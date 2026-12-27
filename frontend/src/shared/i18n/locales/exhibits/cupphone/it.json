@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "cupphone": {
+      "at": {
+        "cups": "Due bicchieri di carta e un filo di cotone in mezzo: a questo telefono non serve altro, nemmeno la corrente. Una persona parla a bassa voce in un bicchiere, l’altra tiene il secondo all’orecchio.",
+        "taut": "Il filo deve essere teso e non toccare nulla. Lo lasci pendere, o lo afferri a metà, e la conversazione è finita.",
+        "you": "Qui vede insieme le due vie della voce, quella del filo e quella dell’aria. Poi tiri più forte che può: serve?"
+      },
+      "view_scene": "Due persone con un bicchiere ciascuna e il filo in mezzo; uno strappo corre lungo il filo mentre il suono si allarga in cerchi nell’aria",
+      "view_levels": "Con quale livello arriva la voce a ogni distanza: lungo il filo cala piano, nell’aria a precipizio",
+      "view_pull": "Quanto del suono di un bicchiere arriva nell’altro secondo la trazione sul filo: il massimo a circa 0,6–1 N",
+      "scene": {
+        "time": "Tempo: {{n}} ms",
+        "thread": "Filo: {{n}} dB",
+        "air": "Aria: {{n}} dB",
+        "nothing": "Filo: niente"
+      },
+      "chart": {
+        "axis_distance": "Distanza, m",
+        "axis_pull": "Trazione, N",
+        "thread": "lungo il filo",
+        "air": "per l’aria",
+        "levels_caption": "I punti sono il Suo telefono. La linea tratteggiata a 30 dB sta per un ambiente silenzioso; questo limite è una nostra ipotesi. Se il filo è tenuto o lento, la sua linea manca. Se un filo più lungo toccasse terra, la linea finisce lì.",
+        "pull_caption": "Livello nel bicchiere di chi ascolta rispetto a quello di chi parla, con 7,5 m di filo. Nove valori che abbiamo letto, con la precisione di circa 1 dB, sulla curva che Onizuka tracciò attraverso i suoi punti misurati nella figura 8. Singoli punti se ne scostano di circa 2 dB."
+      },
+      "play": {
+        "title": "Parli a bassa voce",
+        "hint": "Guardi prima quale via è più veloce e che cosa arriva all’orecchio. Poi tenga fermo il filo e, alla fine, lo tiri con forza.",
+        "caption": "Un suono, molto rallentato: nel filmato la via dell’aria dura sempre sei secondi. Lo strappo nel filo è molto ingrandito. L’anello intorno alla testa indica che il suono è arrivato e spicca sul silenzio. Le altezze sono in scala, la distanza è compressa.",
+        "thread": "Il filo è",
+        "pull": "Trazione sul filo",
+        "pull_hint": "1 N è circa il peso di una tavoletta di cioccolato da 100 g.",
+        "length": "Lunghezza del filo",
+        "length_hint": "Il filo è stato misurato da 5 a 60 m. Oltre, continuiamo a calcolare allo stesso modo.",
+        "level": "Voce a 1 m",
+        "level_hint": "30 dB sono un sussurro, 60 dB una normale conversazione. Di un sussurro un filo vero porta meno di quanto è indicato qui: è ricco di suoni acuti.",
+        "thread_db": "All’orecchio lungo il filo",
+        "air_db": "All’orecchio per l’aria",
+        "thread_ms": "Arrivo lungo il filo",
+        "air_ms": "Arrivo per l’aria",
+        "pluck_ms": "Un pizzico arriverebbe dopo",
+        "pluck_note": "di traverso al filo, non lungo di esso",
+        "sag": "Freccia al centro",
+        "unsteady": "con una trazione così debole l’onda era instabile nella misura",
+        "threads": {
+          "free": "teso",
+          "held": "tenuto",
+          "slack": "lento"
+        },
+        "status": {
+          "heard": "Nel modello il filo porta la voce all’orecchio con circa {{thread}} dB. Per l’aria arriverebbero circa {{air}} dB, che si perderebbero nel silenzio ipotizzato.",
+          "both": "Nel modello il filo porta la voce all’orecchio con circa {{thread}} dB. La si sente anche per l’aria, con circa {{air}} dB.",
+          "faint": "Il filo trasmette, ma arrivano solo circa {{thread}} dB: troppo poco per il silenzio ipotizzato. Per l’aria sarebbero circa {{air}} dB.",
+          "slack": "Il filo è lento. Il bicchiere muove solo il capo allentato e non arriva nulla. Per l’aria sarebbero circa {{air}} dB.",
+          "ground": "Così lungo e tirato così poco, il filo tocca terra al centro, e nel modello lì non passa nulla. Con questa trazione resterebbe libero fino a una lunghezza di {{longest}} m. Per l’aria sarebbero circa {{air}} dB.",
+          "held": "La mano tiene fermo il filo e, nel modello, dietro di essa non arriva più nulla. Per l’aria sarebbero circa {{air}} dB."
+        }
+      },
+      "model": {
+        "along_intro": "La voce fa tremare il fondo del bicchiere, e il fondo tira il filo: ora un po’ di più, ora un po’ di meno. Questo più e meno di trazione corre lungo il filo. Le sue particelle si muovono nella direzione in cui avanza l’onda; si chiama onda longitudinale. Lo è anche il suono nell’aria.",
+        "along": "Un’onda longitudinale è veloce in un materiale rigido e leggero. La trazione sul filo non compare nella formula.",
+        "along_numbers": "Nel filo di cotone si sono misurati 3230 m/s, poco più di nove volte i 343 m/s dell’aria. Su 30 m sono 9,3 ms invece di 87 ms.",
+        "across": "Se si pizzica il filo, corre un’altra onda, di traverso come su una corda di chitarra. Diventa più veloce se si tira di più.",
+        "across_numbers": "Con una trazione di 1 N impiegherebbe 244 ms per 30 m. Quando Onizuka tirò più forte, l’eco nel filo tornò con la stessa rapidità. La voce corre dunque lungo il filo.",
+        "air_intro": "Nell’aria il suono si allarga da ogni lato. La stessa energia si distribuisce su una sfera sempre più grande.",
+        "air": "Il livello per l’aria: cala di 6 dB a ogni raddoppio della distanza. A 30 m l’intensità è un novecentesimo di quella a 1 m.",
+        "thread_intro": "Nel filo non ci sono lati verso cui l’onda possa allargarsi. Perde solo ciò che inghiotte il filo stesso: 0,1 dB al metro secondo la misura. Dopo 30 m c’è ancora metà dell’energia.",
+        "thread": "Il livello lungo il filo. I 26 dB sono il vantaggio nel bicchiere: il suo fondo è, secondo la nostra ipotesi, a soli 5 cm dalla bocca. Il termine e(T) riunisce i due bicchieri e i primi 7,5 m di filo; viene dalla misura.",
+        "thread_numbers": "Una voce di 45 dB ha 71 dB nel bicchiere. Bicchieri e filo ne tolgono circa 6 dB a 1 N e 30 m, ne restano 65 dB. Per l’aria sarebbero 15 dB.",
+        "sag_intro": "Un filo ha un peso e pende sempre un po’. Dove tocca terra, il movimento si perde.",
+        "sag": "La freccia al centro: cresce con il quadrato della lunghezza e diminuisce con la trazione.",
+        "sag_numbers": "Con 1 N il filo pende di 7 cm su 30 m e di 81 cm su 100 m. Se entrambi tengono i bicchieri a 1,2 m di altezza, tocca terra da 122 m in poi."
+      },
+      "symbols": {
+        "c": "velocità dell’onda longitudinale",
+        "E": "rigidità del materiale del filo (modulo di Young)",
+        "rho": "densità del materiale del filo",
+        "v": "velocità dell’onda trasversale",
+        "T": "trazione sul filo",
+        "mu": "massa del filo al metro",
+        "SA": "livello all’orecchio per l’aria",
+        "S": "livello della voce a 1 m",
+        "L": "lunghezza del filo, distanza tra le persone",
+        "SF": "livello all’orecchio lungo il filo",
+        "e": "livello nel secondo bicchiere rispetto al primo, con 7,5 m di filo",
+        "d": "freccia al centro",
+        "g": "accelerazione di gravità"
+      },
+      "computed": {
+        "source": "Tutto ciò che fa qui il filo si basa su un solo lavoro: nel 1986 Shiro Onizuka misurò a Osaka telefoni di bicchieri di carta e filo di cotone, con un altoparlante in un bicchiere e microfoni in entrambi. Altri fili e bicchieri danno altri numeri. Una seconda serie dello stesso lavoro si scosta dal nostro calcolo fino a 5 dB.",
+        "chosen": "Sono ipotesi i 5 cm tra la bocca e il fondo del bicchiere, l’altezza di 1,2 m e i 30 dB dell’ambiente silenzioso. Che una bocca così vicina irradi come un punto è un’idea grossolana; i 26 dB sono perciò una stima. Per la via dell’aria calcoliamo come se la persona parlasse senza bicchiere davanti alla bocca.",
+        "pitch": "I livelli valgono per suoni da 100 a 1000 Hz. Oltre, nella misura il filo peggiorava in fretta. Una voce suona perciò più cupa attraverso il filo, e un sussurro, che contiene molti sibili più acuti, arriva più debole di quanto calcolato.",
+        "left_out": "Sono tralasciati il suolo, le pareti e il vento sulla via dell’aria. Un tocco leggero in realtà lascerebbe passare qualcosa; la nostra mano tiene il filo ben fermo."
+      },
+      "sweet": {
+        "answer": "Il bicchiere raccoglie la voce prima che si disperda. Il suo fondo ne fa un tirare e un allentare, che corre lungo il filo fino all’altro bicchiere. Il fondo di questo si muove allo stesso ritmo e ne rifà un suono. Il trucco è il filo come via stretta: ciò che nell’aria si perde da ogni lato, in esso resta insieme.",
+        "account": "A 30 m e con una trazione di 1 N il filo porta nel modello circa 49 dB in più dell’aria. Di questi, 26 dB vengono dal bicchiere così vicino alla bocca e 29,5 dB dal fatto che il suono non si allarga. Circa 6 dB si perdono di nuovo nei bicchieri e nel filo.",
+        "along": "Il filo deve essere teso perché può solo tirare, non spingere. Se pende lento, il bicchiere non fa che raccogliere filo allentato. Se una mano lo tiene, il movimento si ferma lì.",
+        "pull": "Ma più teso non è meglio. Nella misura arrivava di più a circa 0,6–1 N, il peso di 60–100 g; Onizuka stesso indica circa 100 g. Se si tira con 9,8 N invece che con 1 N, il peso di un chilogrammo, sono 18 dB in meno. La sola misura non poteva dire perché. Onizuka suppone che il fondo di un bicchiere troppo teso non vibri quasi più e che un filo troppo lento abbia gioco.",
+        "far": "E fin dove arriva? In una prova lungo un fiume Onizuka capiva ancora chiaramente le parole a 800 m. Poi il filo si ruppe.",
+        "whisper": "Anche due grandi parabole tengono insieme un sussurro, senza alcun filo:",
+        "string": "E questa è l’altra onda, quella di traverso al filo:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cupphone": {
+          "echo": {
+            "title": "L’eco nel filo: 37,4 ms",
+            "setting": "Un filo teso di 60,4 m; un suono breve va e torna.",
+            "reads": "Onizuka misurò 37,4 ms per andata e ritorno, in due registrazioni.",
+            "why": "Controlla quanto corre veloce la voce nel filo."
+          },
+          "pluck": {
+            "title": "L’onda trasversale: 175 m/s",
+            "setting": "Una trazione con il peso di 200 g su un filo da 0,064 g al metro.",
+            "reads": "Onizuka calcola 175 m/s per questo filo e ne conclude che la voce, molto più veloce, non corre di traverso.",
+            "why": "Controlla la formula del pizzico."
+          },
+          "decay": {
+            "title": "Quanto inghiotte un metro di filo",
+            "setting": "La stessa trazione; si confrontano 10 m e 60 m di filo.",
+            "reads": "Onizuka: 0,1 dB al metro corrispondono a una costante di smorzamento di 0,023 al metro.",
+            "why": "Controlla che ogni metro di filo tolga la stessa quota."
+          },
+          "doubling": {
+            "title": "Il doppio più lontano per l’aria: 6,02 dB in meno",
+            "setting": "Una voce di 45 dB, sentita a 30 m e a 60 m.",
+            "reads": "Secondo Wikipedia la pressione sonora di una sorgente puntiforme si dimezza a distanza doppia; il livello cala di 6,02 dB.",
+            "why": "Controlla la via dell’aria."
+          },
+          "sag": {
+            "title": "La freccia: 7,3 cm",
+            "setting": "30 m di filo, tirati con 1 N.",
+            "reads": "Secondo Wikipedia un cavo con carico uniforme pende a parabola: y = w/(2T)·x².",
+            "why": "Controlla quando il filo tocca terra.",
+            "step": "Nella parabola si mette metà della lunghezza, 15 m, e il peso del filo ricavato dalla sua massa di 0,066 g al metro. La formula vale per una freccia piccola."
+          },
+          "gain": {
+            "title": "Il vantaggio sull’aria: 46,8 dB",
+            "setting": "Una voce di 45 dB, 30 m di filo, una trazione con il peso di 200 g.",
+            "reads": "La curva nella figura 8 di Onizuka mostra circa −6,5 dB a 200 g; si aggiungono 0,1 dB al metro e la legge dell’aria.",
+            "why": "Controlla tutto il calcolo, dalla bocca all’orecchio.",
+            "step": "Da 5 cm a 30 m l’aria perde 55,6 dB. Si tolgono 6,5 dB per i bicchieri con 7,5 m di filo e 2,25 dB per gli altri 22,5 m."
+          }
+        }
+      },
+      "symbols": {
+        "cupphone_t": "tempo di andata e ritorno",
+        "cupphone_L": "lunghezza del filo",
+        "cupphone_c": "velocità dell’onda longitudinale",
+        "cupphone_v": "velocità dell’onda trasversale",
+        "cupphone_T": "trazione sul filo",
+        "cupphone_mu": "massa del filo al metro",
+        "cupphone_I": "intensità dopo il tratto x",
+        "cupphone_I0": "intensità all’inizio",
+        "cupphone_a": "costante di smorzamento",
+        "cupphone_x": "tratto nel filo",
+        "cupphone_dS": "differenza dei livelli",
+        "cupphone_d": "freccia al centro",
+        "cupphone_g": "accelerazione di gravità",
+        "cupphone_G": "vantaggio del filo sull’aria",
+        "cupphone_e": "livello nel secondo bicchiere rispetto al primo, con 7,5 m di filo"
+      }
+    }
+  }
+}

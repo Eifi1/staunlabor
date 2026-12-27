@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "binarycards": {
+      "at": {
+        "cards": "Jemand denkt sich eine Zahl von 1 bis 63. Vor ihm liegen sechs Karten mit je 32 Zahlen, und er sagt nur, auf welchen die seine steht. Schon nennt der Zauberer sie.",
+        "here": "Hier zaubern die Karten. Denken Sie sich eine Zahl und tippen Sie jede Karte an, auf der sie steht. Danach schauen Sie dem Trick mit einer offenen Zahl zu und lassen eine Karte falsch melden."
+      },
+      "view_cards": "Karten mit Zahlen, eine neben der anderen",
+      "view_sum": "Die ersten Zahlen der gemeldeten Karten, aneinandergelegt, und darunter für jede Karte eine Eins oder eine Null",
+      "view_pattern": "Sechs Karten als Zeilen, die Zahlen 0 bis 63 als Spalten",
+      "view": {
+        "card": "Karte {{first}}",
+        "yes": "ja",
+        "no": "nein",
+        "wrong_yes": "falsch: ja",
+        "wrong_no": "falsch: nein"
+      },
+      "play": {
+        "title": "Zahlen erraten",
+        "hint": "Jede Karte heisst nach ihrer ersten Zahl. Tippen Sie alle Karten an, auf denen Ihre Zahl steht, und lassen Sie sie dann nennen.",
+        "mode": "Wer kennt die Zahl?",
+        "modes": {
+          "mine": "Nur ich",
+          "given": "Alle"
+        },
+        "cards": "Karten",
+        "cards_hint": "Mit jeder Karte mehr reichen die Zahlen doppelt so weit. Ändern Sie die Anzahl, beginnt Ihre Auswahl von vorn.",
+        "number": "Zahl",
+        "number_hint": "Diese Zahl wird auf allen Karten eingerahmt, auf denen sie steht.",
+        "slip": "Falsch gemeldete Karte",
+        "slip_none": "keine",
+        "name": "Zahl nennen",
+        "draw": "Andere Zahl",
+        "cards_caption": "Farbig: gemeldete Karten. Eingerahmt ist die Zahl, sobald sie bekannt ist. Gestrichelt: eine falsch gemeldete Karte.",
+        "sum_caption": "Die ersten Zahlen der gemeldeten Karten, aneinandergelegt. Darunter 1 für ja und 0 für nein. Der Strich zeigt eine offene Zahl.",
+        "tiles": {
+          "largest": "grösste Zahl",
+          "each": "Zahlen je Karte",
+          "found": "Summe der ersten Zahlen",
+          "off": "Summe minus Zahl",
+          "count": "Karten mit der Zahl",
+          "alike": "Zahlen auf gleich vielen Karten"
+        },
+        "status": {
+          "think": "Denken Sie sich eine Zahl von 1 bis {{largest}} und tippen Sie jede Karte an, auf der sie steht.",
+          "tapped": "Angetippte Karten: {{told}}. Sind das alle? Dann lassen Sie die Zahl nennen.",
+          "named": "Ihre Zahl ist {{found}}, sofern Sie keine Karte vergessen und keine zu viel angetippt haben.",
+          "single": "{{number}} steht nur auf einer Karte, und mit ihr beginnt sie.",
+          "sum": "{{number}} steht auf den Karten {{told}}. Zusammen ergibt das {{found}}.",
+          "nothing": "Karte {{slip}} fehlt, also ist gar keine gemeldet. Nur so fällt ein Fehler auf: Jede Zahl steht auf mindestens einer Karte.",
+          "wrong": "Karte {{slip}} ist falsch gemeldet. Die Summe ist {{found}} statt {{number}}, genau um {{slip}} daneben."
+        }
+      },
+      "sweet": {
+        "answer": "Jede Zahl von 1 bis 63 lässt sich auf genau eine Art aus 1, 2, 4, 8, 16 und 32 zusammenzählen, wenn man keine zweimal nimmt: 37 zum Beispiel aus 32, 4 und 1. Auf der Karte 4 stehen genau die Zahlen, die dabei die 4 brauchen, und so ist es bei jeder Karte. Wer seine Karten nennt, nennt also die Summanden. Der Zauberer zählt nur noch die ersten Zahlen zusammen.",
+        "caption": "Sechs Karten als Zeilen, die Zahlen 0 bis 63 als Spalten. Gefüllt heisst: Die Zahl steht auf der Karte. Keine zwei Spalten sind gleich. Eingerahmt ist die 37.",
+        "binary": "Lesen Sie die Spalte der 37 von oben nach unten, gefüllt als 1 und leer als 0: 100101. So schreibt man 37 mit Zweiern statt mit Zehnern, und so speichert sie ein Computer. Ja und Nein sind schon die ganze Zahl.",
+        "more": "Sechsmal Ja oder Nein ergibt 64 Muster: die Zahlen 1 bis 63 und «auf keiner Karte». Jede Karte mehr verdoppelt das. Zehn Finger, gestreckt oder gebeugt, zählen so bis 1023. Mit zwanzig Karten käme man über eine Million, aber auf jeder stünden mehr als eine halbe Million Zahlen.",
+        "to_halving": "Auch hier genügen Ja und Nein, doch jede Frage richtet sich nach der letzten Antwort:"
+      },
+      "model": {
+        "intro": "Die ersten Zahlen verdoppeln sich von Karte zu Karte: 1, 2, 4, 8, 16, 32. Aus ihnen lässt sich jede Zahl bis 63 zusammensetzen, und jede auf nur eine Art, wenn man keine zweimal nimmt.",
+        "sum": "Jede Zahl ist eine Summe erster Zahlen, jede höchstens einmal genommen. Für 37 sind es 32, 4 und 1.",
+        "digit": "Eine Zahl steht auf einer Karte, wenn deren erste Zahl ungerade oft ganz in sie passt. Die 4 passt neunmal in 37, also steht 37 auf der Karte 4. Die 8 passt viermal, also steht sie nicht auf der Karte 8.",
+        "largest": "Alle ersten Zahlen zusammen ergeben eine weniger als die nächste, die noch käme. Bei sechs Karten ist das 63.",
+        "only": "Warum geht es nur auf eine Art? 1, 2, 4, 8 und 16 ergeben zusammen 31. Eine Zahl ab 32 braucht also die 32, und eine kleinere hat für sie keinen Platz. Mit dem Rest geht es bei der 16 genauso weiter, bis hinunter zur 1.",
+        "slip": "Ist eine Karte falsch gemeldet, fehlt ihre erste Zahl in der Summe oder ist zu viel darin. Vergisst jemand bei 37 die Karte 4, kommt 33 heraus. Die Karten merken das nicht, denn auch 33 ist eine Zahl von ihnen.",
+        "to_hamming": "Eine siebte Karte mit allen Zahlen, die auf einer, drei oder fünf der sechs stehen, würde verraten, dass eine Karte falsch gemeldet ist. Welche es ist, finden mehrere solche Prüfungen:",
+        "leibniz": "Leibniz beschrieb 1703, wie man mit 0 und 1 allein rechnet. Er erklärte damit, dass je eine Zahl aus 1, 2, 4, 8 und so weiter für alle Zahlen unter dem Doppelten der grössten genügt. Metallprüfer kamen so mit wenigen Gewichten aus. In den Spalten seiner Tabelle sah er auch das Muster der Karten: 01, dann 0011, dann 00001111, immer wieder von vorn.",
+        "to_adder": "Mit denselben Einsen und Nullen rechnen Schalter:"
+      },
+      "computed": {
+        "cards": "Die Seite geht alle Zahlen von 1 bis zur grössten durch und teilt jede durch die erste Zahl der Karte, ohne Rest. Ist das Ergebnis ungerade, kommt die Zahl auf die Karte. Der Zauberer braucht das nicht zu rechnen, er zählt nur zusammen.",
+        "alike": "So viele Zahlen stehen auf genau m von K Karten. 37 steht auf drei der sechs, und das tun insgesamt 20 Zahlen. Wie viele Karten es sind, verrät eine Zahl also nicht. Welche es sind, verrät sie.",
+        "left_out": "Weggelassen ist, was zur Vorführung gehört: das Reden, gemischte Karten, Zahlen in wirrer Reihenfolge. Steht die erste Zahl nicht mehr vorn, findet man sie trotzdem, denn sie ist die kleinste auf ihrer Karte."
+      },
+      "symbols": {
+        "n": "gedachte Zahl",
+        "b": "1, wenn die Zahl auf der Karte steht, sonst 0: b₀ für die Karte 1, b₅ für die Karte 32",
+        "bk": "1, wenn die Zahl auf der Karte mit der ersten Zahl 2ᵏ steht, sonst 0",
+        "k": "Nummer der Karte, von 0 an gezählt",
+        "floor": "abgerundet auf eine ganze Zahl",
+        "mod": "Rest beim Teilen durch 2: 1 bei ungeraden, 0 bei geraden Zahlen",
+        "K": "Anzahl der Karten",
+        "found": "Zahl, die herauskommt",
+        "k_wrong": "Nummer der falsch gemeldeten Karte, von 0 an gezählt",
+        "A": "Anzahl der Zahlen auf gleich vielen Karten",
+        "m": "Anzahl der Karten, auf denen die Zahl steht",
+        "factorial": "Fakultät: 3! ist 3 · 2 · 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "binarycards": {
+          "places": {
+            "title": "100101 ist 37",
+            "setting": "Sechs Karten, Zahl 37, alles richtig gemeldet.",
+            "reads": "Eine Zahl aus Einsen und Nullen ist die Summe der Zweierpotenzen, bei denen eine 1 steht.",
+            "why": "Prüft die Summe an dem Beispiel, das Wikipedia vorrechnet: 37."
+          },
+          "leibniz": {
+            "title": "Leibniz’ 13 aus acht, vier und eins",
+            "setting": "Vier Karten, Zahl 13, alles richtig gemeldet.",
+            "reads": "Leibniz, 1703: 1101 oder 13 ist die Summe von acht, vier und eins.",
+            "why": "Prüft die Summe an einem Beispiel, das über dreihundert Jahre alt ist: 13."
+          },
+          "largest": {
+            "title": "Fünf Karten reichen bis 31",
+            "setting": "Fünf Karten.",
+            "reads": "1, 2, 4, 8 und 16 zusammen, eins weniger als das Doppelte von 16.",
+            "why": "Prüft die grösste Zahl an der veröffentlichten Summe: 31."
+          },
+          "half": {
+            "title": "Auf jeder Karte steht die Hälfte",
+            "setting": "Sechs Karten.",
+            "reads": "Jede Karte trägt genau 32 der Zahlen von 1 bis 63.",
+            "why": "Prüft, wie die Seite die Karten füllt. Von den 64 Zahlen ab 0 ist es die Hälfte: 32."
+          },
+          "slip": {
+            "title": "Eine vergessene Karte: 33 statt 37",
+            "setting": "Sechs Karten, Zahl 37, Karte 4 falsch gemeldet.",
+            "reads": "Die Summe ohne die 4.",
+            "why": "Prüft, dass ein Fehler die Summe um genau die erste Zahl der Karte ändert: 33.",
+            "step": "In 100101 wird die 1 auf dem Platz der 4 zur 0. Es bleiben 32 und 1."
+          },
+          "alike": {
+            "title": "Zwanzig Zahlen stehen auf drei Karten",
+            "setting": "Sechs Karten, Zahl 37.",
+            "reads": "So viele Zahlen aus sechs Einsen oder Nullen haben genau drei Einsen.",
+            "why": "Prüft den Binomialkoeffizienten an einer Zählung von Hand: 20.",
+            "step": "Die Quelle nennt den Binomialkoeffizienten für zehn Stellen mit drei Einsen. Für sechs Stellen: 6 · 5 · 4 Arten, drei Karten nacheinander zu wählen, geteilt durch die 3 · 2 · 1 Reihenfolgen."
+          }
+        }
+      },
+      "symbols": {
+        "binarycards_n": "gedachte Zahl",
+        "binarycards_found": "Zahl, die herauskommt",
+        "binarycards_N": "grösste Zahl auf den Karten",
+        "binarycards_E": "Zahlen auf einer Karte",
+        "binarycards_A": "Zahlen auf gleich vielen Karten"
+      }
+    }
+  }
+}

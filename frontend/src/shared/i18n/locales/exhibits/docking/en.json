@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "docking": {
+      "at": {
+        "ship": "A spacecraft flies 5 km behind a space station, on the same orbit and just as fast. On a road it would be clear what to do: step on it. Here you have four small pushes for the job: ahead, back, away from the Earth and towards it.",
+        "page": "In between, ship and station fly round the Earth with their engines off. Push ahead first and wait for one lap. Everything on this page is computed, and the station's orbit is taken to be an exact circle."
+      },
+      "view_scene": "The ship's path as seen from the station: ahead is to the right, the Earth is below",
+      "view_chart": "Chart: how much nearer the ship comes in the first half hour, pushed ahead and braked",
+      "drawing": {
+        "flight": "direction of flight →",
+        "lap": "lap {{laps}}",
+        "earth": "to the Earth ↓",
+        "start": "start",
+        "station": "station",
+        "ship": "ship"
+      },
+      "chart": {
+        "nearer": "nearer than at the start (m)",
+        "minutes": "minutes after the push",
+        "braked": "braked",
+        "forwards": "pushed ahead",
+        "caption": "The first half hour after a push of 0.3 m/s at a height of 400 km. The ring marks where both ships are as far away again as at the start."
+      },
+      "play": {
+        "title": "Catch up with the station",
+        "hint": "Push the ship as often as you like. One lap round the Earth takes 20 seconds here. You can pause the flight or set the time by hand.",
+        "caption": "The picture flies along with the station, which is why the station stands still. Ahead is to the right, the Earth is below. Arrows show where and which way the ship was pushed. The scale is the same in both directions and changes with the path; ship and station are drawn far too large.",
+        "push_ahead": "Ahead",
+        "push_back": "Brake",
+        "push_up": "Up",
+        "push_down": "Down",
+        "stop": "Stop beside the station",
+        "laps": "Laps until arrival",
+        "fit": "Brake to fit",
+        "push": "Size of a push",
+        "push_hint": "How much one push changes the ship's speed. It applies to the next push.",
+        "time": "Time since the first push",
+        "time_hint": "If you go back and push again, the later pushes are dropped.",
+        "gap": "Distance at the start",
+        "gap_hint": "How far the ship flies behind the station. A change starts the flight anew.",
+        "height": "Height of the station",
+        "height_hint": "Above the ground. The higher, the longer a lap takes. A change starts the flight anew.",
+        "ahead_tile": "Ahead of the station (minus: behind)",
+        "up_tile": "Above the station (minus: below)",
+        "speed_tile": "Speed relative to the station",
+        "spent_tile": "Pushed so far",
+        "brake_tile": "Fitting brake",
+        "both_tile": "… with the push to stop",
+        "hurry_tile": "There in 10 minutes, both pushes",
+        "lap_tile": "One lap",
+        "status": {
+          "waiting": "The ship flies {{gap}} km behind the station. Without a push the distance stays as it is.",
+          "there": "Arrived, after {{min}} minutes: the ship is within 50 m of the station and moving at {{v}} m/s relative to it. Now it only has to stop.",
+          "moored": "Done: the ship flies along beside the station.",
+          "over": "After {{laps}} laps the ship is {{km}} km from the station. The flight ends here.",
+          "past": "The ship is now ahead of the station.",
+          "same": "The ship is as far away as at the start.",
+          "nearer_above": "The ship is nearer than at the start and higher than the station.",
+          "nearer_below": "The ship is nearer than at the start and lower than the station.",
+          "farther_above": "The ship is farther away than at the start and higher than the station.",
+          "farther_below": "The ship is farther away than at the start and lower than the station.",
+          "nearer_level": "The ship is nearer than at the start and as high as the station.",
+          "farther_level": "The ship is farther away than at the start and as high as the station."
+        }
+      },
+      "model": {
+        "intro": "In orbit, speed and height belong together. A push ahead raises the orbit, and on the higher orbit a lap takes longer: the ship falls behind. Braking lowers the orbit, the lap gets shorter, and the ship catches up. After every lap it passes the place of the push again, only earlier or later than the station.",
+        "shift": "This is how far a push shifts the ship in every lap. The minus is the whole surprise: pushed ahead, it falls behind.",
+        "numbers": "At a height of 400 km a lap takes 92.6 minutes. A push of 0.3 m/s ahead, slower than a stroll, costs 5.0 km in that time. A distance of 5 km becomes 10.",
+        "brake": "This is how hard to brake to make up the distance in one, two or three laps. For 5 km in one lap it is 0.30 m/s, in three laps 0.10 m/s. Patience saves fuel.",
+        "height": "This is how far above or below the station the ship is after half a lap. For 0.3 m/s it is 1061 m.",
+        "front": "On its way the braked ship passes below the station, gets 127 m ahead of it and then comes back to it from the front. There it needs a second push, of the same size and ahead. Together they make 0.60 m/s.",
+        "motion": "This is how the ship moves as seen from the station. A ship that is rising is turned backwards; one that is dropping back sinks; and one that is higher is drawn higher still. These are the equations of Clohessy and Wiltshire from 1960.",
+        "updown": "A push away from the Earth does not help either: with 0.3 m/s the ship is a good kilometre farther behind after half a lap, and back where it was after a whole one. A push towards the Earth brings it nearer for half a lap and then back again.",
+        "hurry": "With a lot of force it can also be done faster. To cover the 5 km in 10 minutes, both pushes together take 17.6 m/s, 29 times as much as the way in one lap, and you have to aim obliquely downwards.",
+        "real": "Real spacecraft do not arrive with two pushes. They are launched into a lower orbit, catch up there and approach at the end in many small, supervised steps. This game knows no docking either: here a ship counts as arrived once it is within 50 m.",
+        "orbit": "Why something fast enough falls all the way round the Earth:",
+        "weightless": "Why everything floats in the station:",
+        "slingshot": "Where a probe gets faster without fuel:"
+      },
+      "symbols": {
+        "ds": "shift along the orbit in one lap, positive ahead",
+        "T": "duration of a lap",
+        "dv": "push along the orbit, positive ahead",
+        "brake": "size of the brake",
+        "L": "distance behind the station at the start",
+        "k": "number of laps",
+        "h_half": "height above the station after half a lap, negative below it",
+        "n": "angular speed of the station, 2π divided by the duration of a lap",
+        "s": "place along the orbit, counted ahead from the station",
+        "h": "height above the station",
+        "t": "time since the push"
+      },
+      "computed": {
+        "closed": "The two equations of motion have a ready solution. So between two pushes nothing is followed step by step: place and speed at any time follow directly from place and speed after the last push.",
+        "push": "This is the solution for a single push along the orbit. The part with the sine comes and goes with every lap, the part with 3nt keeps growing. It wins.",
+        "steps": "Every further push changes only the speed, and the solution starts again from there. Whether the ship arrives is checked for every second, for up to 5 laps.",
+        "left_out": "The equations hold for distances that are small compared with the orbit. As a test, ship and station were computed separately round the Earth: at a distance of 5 km the two calculations are less than 1 m apart over a lap, at 20 km less than 15 m. Left out are the last traces of air, the Earth's bulge and ships whose orbit is tilted against the station's."
+      },
+      "sweet": {
+        "why": "The trick is to think not of the way but of the clock. The ship does not have to be faster than the station, it has to be round sooner. For that it gives up speed: it brakes, sinks and gets a shorter lap.",
+        "shorter": "It is a matter of very little. After braking by 0.30 m/s the orbit is 531 m lower on average, and the lap takes 0.65 seconds less. But the station flies 7.67 km every second, and in those 0.65 seconds that is exactly the missing 5 km.",
+        "minutes": "The wrong way looks right at first. Push ahead by 0.3 m/s and you really do come nearer to the station, for 10.6 minutes and by 127 m. After 19 minutes all of it is lost again, and from then on you fall back. With braking it is the other way round: first you drop back.",
+        "gemini": "Astronauts fell for it too. In June 1965 James McDivitt wanted to fly Gemini 4 back to its spent rocket stage and thrust towards it several times, without success. The crew and everyone at the space centre just had not understood the orbital mechanics, the NASA engineer André Meyer said later. Half a year after that, two spacecraft met for the first time."
+      }
+    },
+    "checks": {
+      "cases": {
+        "docking": {
+          "rate": {
+            "title": "Wikipedia's example",
+            "setting": "Height 415 km, that is 6 793 137 m from the Earth's centre.",
+            "reads": "The station turns by 0.00113 radians a second, a lap takes about 93 minutes.",
+            "why": "Checks the station's pace, from which everything else follows. The source gives three digits; the page gets 0.001128."
+          },
+          "above": {
+            "title": "Half a lap after the push",
+            "setting": "Height 400 km, a push of 0.3 m/s ahead, half a lap.",
+            "reads": "The ship is 1061 m above the station.",
+            "why": "Checks that a push ahead lifts the ship, and how far.",
+            "step": "The source's table has (2 − 2 cos τ) times the push, with the time in radians. After half a lap cos τ = −1, which gives 4 · 0.3 m/s. Divided by n = 0.0011314 per second that is 1061 m."
+          },
+          "behind": {
+            "title": "A whole lap after the push",
+            "setting": "Height 400 km, distance 5 km, a push of 0.3 m/s ahead, one lap.",
+            "reads": "The ship is 9998 m behind the station.",
+            "why": "Checks the page's surprise: pushed ahead and yet fallen behind.",
+            "step": "For this the source's table has (4 sin nt − 3nt)/n. After one lap nt = 2π, and −6π · 0.3/n = −4998 m remains, on top of the 5000 m at the start."
+          },
+          "phasing": {
+            "title": "The brake, from the orbits themselves",
+            "setting": "Height 400 km, distance 5 km, in one lap.",
+            "reads": "The ship has to brake by 0.30014 m/s; the page gets 0.30010.",
+            "why": "Another way to the same result: two orbits round the Earth instead of the simplified motion beside the station. The small difference comes from that simplification.",
+            "step": "The station takes 0.65 s for 5 km. The ship's lap has to be shorter by that much. The duration gives half the length of its orbit, and that its speed where the two orbits touch. The difference from the station's speed is the brake."
+          },
+          "upwards": {
+            "title": "Pushed away from the Earth",
+            "setting": "Height 400 km, distance 5 km, a push of 0.3 m/s up, half a lap.",
+            "reads": "The ship is 6061 m behind the station, a good kilometre farther than at the start.",
+            "why": "Checks the pushes across the orbit.",
+            "step": "For this the source's table has 2(cos nt − 1)/n. After half a lap that is −4/n, times 0.3 m/s so −1061 m, on top of the 5000 m."
+          },
+          "hurry": {
+            "title": "There in ten minutes",
+            "setting": "Height 400 km, distance 5 km.",
+            "reads": "Both pushes together take 17.6 m/s.",
+            "why": "Checks the hasty way, on which both pushes point obliquely to the orbit.",
+            "step": "In 10 minutes the station turns by 38.9°. With this angle the source's table is inverted and multiplied by the distance of 5000 m, which gives 8.79 m/s for the first push. The second is just as large, because the way there is a mirror image of the way back."
+          }
+        }
+      },
+      "symbols": {
+        "docking_n": "angular speed of the station",
+        "docking_dv": "size of the push along the orbit",
+        "docking_mu": "the Earth's pull: gravitational constant times mass",
+        "docking_a": "radius of the station's orbit, from the Earth's centre",
+        "docking_L": "distance behind the station at the start",
+        "docking_s": "place along the orbit, counted ahead from the station",
+        "docking_h": "height above the station",
+        "docking_t": "time since the push",
+        "docking_T1": "duration of a lap of the station",
+        "docking_T2": "duration of a lap of the braked ship",
+        "docking_v1": "speed of the station",
+        "docking_a2": "half the length of the ship's orbit",
+        "docking_u": "size of the push away from the Earth",
+        "docking_v0": "first push",
+        "docking_phi": "tables that turn place and speed at the start into the place after 10 minutes",
+        "docking_r0": "place of the ship at the start",
+        "docking_both": "both pushes together"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "bonfire": {
+      "at": {
+        "fire": "Ein grosses Holzfeuer brennt in einer kalten Nacht. Jemand steht davor und schaut in die Flammen. Das Gesicht wird heiss, am Rücken zieht die Kälte hinein.",
+        "page": "Rücken Sie die Person näher ans Feuer oder weiter weg, und sehen Sie nach, welche Seite Wärme gewinnt und welche sie verliert. Stellen Sie auch ein Brett dazwischen."
+      },
+      "view_fire": "Oben ein Feuer und davor eine Person von der Seite, unten ihr Körper von oben mit Balken für Gewinn und Verlust",
+      "view_distance": "Aufnahme vorne und Verlust der Haut über dem Abstand vom Feuer",
+      "view_round": "Aufnahme und Verlust der Haut rund um den Körper, von vorne bis hinten",
+      "view": {
+        "above": "Der Körper von oben",
+        "front": "vorne",
+        "back": "hinten",
+        "gains": "gewinnt Wärme",
+        "loses": "verliert Wärme"
+      },
+      "chart": {
+        "gain": "nimmt die Haut vom Feuer auf",
+        "loss": "verliert die Haut",
+        "way": "Abstand vom Feuer in m",
+        "round": "Rund um den Körper",
+        "side": "Seite",
+        "caption": "Von einer waagrechten Linie zur nächsten ist es zehnmal so viel. Wo sich die Kurven kreuzen, gewinnt die Vorderseite gerade nichts mehr. Der Punkt sind Sie. Das Brett ist hier nicht gerechnet.",
+        "round_caption": "Rund um den Körper, mit Ihrem Feuer und Ihrem Abstand, ohne Brett. Farbig gefüllt ist, was die Haut mehr aufnimmt als verliert."
+      },
+      "play": {
+        "title": "Am grossen Feuer",
+        "hint": "Verändern Sie Abstand, Feuer und Luft. Die Zahlen gelten für einen Quadratmeter nackte Haut.",
+        "between": "Zwischen Feuer und Person",
+        "free": "nichts",
+        "board": "ein Brett",
+        "go_even": "Bis es vorne aufgeht",
+        "distance": "Abstand vom Feuer",
+        "distance_hint": "Vom Rand des Feuers bis zur Haut.",
+        "width": "Breite des Feuers",
+        "width_hint": "Wir nehmen an, dass jeder Quadratmeter Boden gleich heftig brennt. Ein breiteres Feuer gibt also mehr Wärme und hat höhere Flammen.",
+        "height": "Höhe der Stelle am Körper",
+        "height_hint": "0 m sind die Füsse, 1.5 m ist das Gesicht. Der helle Punkt im Bild zeigt die Stelle.",
+        "air": "Temperatur der Luft",
+        "air_hint": "Auch die Umgebung, zu der die Haut strahlt, rechnen wir so kalt wie die Luft.",
+        "wind": "Wind",
+        "wind_hint": "Ein grosses Feuer saugt selbst Luft an. Diesen Zug rechnen wir nicht, Sie können ihn hier einstellen.",
+        "caption": "Oben Feuer und Person in einem Massstab, unten der Körper von oben mit Blick nach links zum Feuer. Der längste Balken ist immer gleich lang.",
+        "arrives_tile": "Kommt vorne an",
+        "loss_tile": "Verliert jede Seite",
+        "turning_tile": "Wer sich ständig dreht",
+        "even_tile": "Vorne geht es auf bei",
+        "heat_tile": "Wärme des Feuers",
+        "flame_tile": "Höhe der Flammen",
+        "view_tile": "Anteil der Flammen an der Sicht",
+        "nowhere": "nirgends",
+        "status": {
+          "board": "Das Brett hält die Strahlung auf. Jetzt verliert die Vorderseite so viel wie der Rücken: {{loss}} W/m².",
+          "even": "Hier geht es vorne gerade auf: Das Feuer ersetzt etwa die {{loss}} W/m², die die Haut verliert. Der Rücken bekommt nichts und kühlt aus.",
+          "cold": "Das reicht nicht: Vorne nimmt die Haut {{taken}} W/m² auf und verliert {{loss}} W/m². Beide Seiten kühlen aus, der Rücken schneller.",
+          "warm": "Vorne nimmt die Haut {{taken}} W/m² auf und verliert {{loss}} W/m². Bis {{angle}}° zur Seite gewinnt sie Wärme, dahinter verliert sie.",
+          "strong": "Vorne kommen {{arrives}} W/m² an, jede Seite verliert {{loss}} W/m². Das US-Ministerium für Wohnungsbau, HUD, nimmt bei Bränden von Flüssigkeiten und Gasen 1400 W/m² als Richtwert für Menschen.",
+          "burns": "Vorne kommen {{arrives}} W/m² an, der Rücken verliert trotzdem {{loss}} W/m². Eine Tabelle der US-Brandschutzorganisation NFPA nennt ab 2500 W/m² Verbrennungen, wenn es lange dauert."
+        }
+      },
+      "sweet": {
+        "answer": "Weil die Wärme als Strahlung kommt, und die geht geradeaus wie Licht. Der Rücken sieht das Feuer nicht, also bekommt er davon nichts. Er verliert aber so viel wie das Gesicht. In unserem Modell nimmt die Haut vorne, 5 m vor einem 1 m breiten Feuer, 1080 W/m² auf und verliert 259. Hinten bleibt nur der Verlust.",
+        "air": "Die Luft hilft kaum. Von der Wärme des Feuers gehen in unserem Modell 35 % als Strahlung weg, die anderen 65 % steigen mit der heissen Luft nach oben. Um die Person herum bleibt die Luft so kalt wie die Nacht. Darum wird es mit dem Brett dazwischen sofort auch vorne kalt.",
+        "side": "Dazwischen geht es allmählich: Je schräger die Strahlung auftrifft, desto mehr Haut teilt sie sich. Im Beispiel gewinnt die Haut bis 76° zur Seite, danach überwiegt der Verlust. Ganz seitlich nimmt sie noch 24 W/m² auf.",
+        "way": "Ein paar Schritte ändern viel. Im doppelten Abstand kommt etwa ein Viertel an: 1102 W/m² bei 5 m, 301 bei 10 m. Bei 10.7 m geht es vorne gerade noch auf. Weht ein Wind von 1 m/s, muss man dafür auf 7.9 m heran.",
+        "turn": "Was hilft? Sich drehen. Wer sich im Beispiel ständig dreht, gewinnt über alle Seiten gemittelt 85 W/m². Der Rücken bekommt seinen Teil, dafür wird das Gesicht weniger heiss.",
+        "link_hotspot": "Auch hier spürt die Hand Strahlung, die durch kühle Luft kommt:"
+      },
+      "model": {
+        "intro": "Wir rechnen für jede Seite des Körpers zweimal: was an Strahlung ankommt und was die Haut abgibt. Das Feuer nehmen wir als stehenden Zylinder aus Flammen, der überall gleich stark strahlt.",
+        "flame": "So hoch wird die Flamme eines runden Feuers, nach der Brandschutznorm EN 1991-1-2. Ein Teil der Wärme verlässt sie als Strahlung, gleichmässig über Mantel und Deckel des Zylinders verteilt.",
+        "flame_numbers": "Ein Quadratmeter Boden gibt bei uns 1270 kW. So viel gab ein brennender Holzstapel im Labor des US-Instituts NIST im heftigsten Augenblick. Ein Feuer von 1 m Breite hat dann rund 1000 kW und 2.7 m hohe Flammen, und jeder Quadratmeter davon strahlt 38 kW ab. Als Anteil der Strahlung nehmen wir 35 %. NIST nennt 30 bis 40 % für Feuer bis etwa 4 m Breite, aber für brennende Flüssigkeiten und Gase, nicht für Holz.",
+        "view": "Was auf der Haut ankommt, hängt davon ab, wie viel ihrer Sicht die Flammen füllen. Strahlung, die schräg auftrifft, zählt weniger.",
+        "view_numbers": "In 5 m Abstand füllt das Feuer im Beispiel 2.9 % der Sicht des Gesichts. Von den 38 kW/m² der Flamme bleiben 1102 W/m². Dreht sich die Haut weg, sinkt der Anteil, und hinten ist er null.",
+        "loss": "Die Haut verliert Wärme an die Luft, die an ihr entlangstreicht, und durch ihre eigene unsichtbare Strahlung.",
+        "loss_numbers": "Bei 5 °C und ohne Wind sind es 98 W/m² an die Luft und 161 W/m² durch Strahlung, zusammen 259. Schon ein Wind von 1 m/s macht daraus 458.",
+        "balance": "Die Bilanz jeder Seite: was sie aufnimmt, weniger was sie verliert. Der Winkel sagt, wie weit die Stelle vom Feuer weggedreht ist.",
+        "balance_numbers": "Im Beispiel sind es vorne +821 W/m² und hinten −259 W/m².",
+        "real": "Wie gut trifft das zu? NIST mass 5 m neben der Mitte des Holzstapels 477 W/m², gemittelt über zwei Minuten um das stärkste Brennen. Unser Modell kommt auf 531, also 11 % zu viel. Ein Teil davon liegt am Vergleich: Wir rechnen mit dem höchsten Wert von 396 kW, in den zwei Minuten waren es im Mittel 377. Damit ergäbe das Modell 504, also 6 % zu viel. Das ist ein einziger Versuch, und seine Wärme steckt schon im Modell: Geprüft sind damit nur Flamme, Strahlungsanteil und Abstand.",
+        "link_chill": "Wie Wind der Haut Wärme nimmt:",
+        "link_thermos": "Wie man auch die Strahlung aufhält:"
+      },
+      "computed": {
+        "how": "Hier läuft keine Zeit, also gibt es keine Differentialgleichung. Für jede Richtung zur Seite rechnen wir genau, wie hoch und wie tief die Flamme reicht. Dann zählen wir über die Breite der Flamme in 64 Schritten zusammen.",
+        "sum": "Der Sichtanteil der Flamme als Summe über ihre Breite. Für die Höhe gibt es eine fertige Formel.",
+        "sources": "Den Abstand, bei dem es vorne aufgeht, und den Winkel suchen wir durch fortgesetztes Halbieren. Für unbewegte Luft nehmen wir 3.4 W/(m²·K), für Wind 10.3 mal Tempo hoch 0.6. Beides wurde an einer beheizten Puppe gemessen. Die Haut hat 307 K, das sind 34 °C.",
+        "left_out": "Weggelassen: Kleider und die Wärme, die der Körper von innen nachschiebt; dass sich die Haut dabei erwärmt; die Glut am Boden; das Flackern, und dass der Wind die Flammen neigt; dass man durch dünne Flammen hindurchsieht; der Himmel, der oft kälter strahlt als die Luft; der Boden und andere Menschen, die mitstrahlen. Dass ein breiteres Feuer pro Quadratmeter gleich heftig brennt, ist unsere Annahme."
+      },
+      "symbols": {
+        "L": "Höhe der Flamme",
+        "D": "Breite des Feuers",
+        "Q": "Wärme, die das Feuer pro Sekunde freisetzt",
+        "E": "Strahlung pro Quadratmeter Flamme",
+        "chi": "Anteil der Wärme, der als Strahlung weggeht, 0.35",
+        "q": "Strahlung, die auf der Haut ankommt",
+        "F": "Anteil der Flammen an der Sicht der Haut (Sichtfaktor)",
+        "Omega": "Raumwinkel, den die Flammen füllen",
+        "omega": "kleines Stück des Raumwinkels",
+        "beta": "Winkel zwischen Strahl und Senkrechter auf der Haut",
+        "V": "Verlust der Haut",
+        "h": "Wärmeübergang an die Luft",
+        "TH": "Temperatur der Haut, 307 K",
+        "TL": "Temperatur der Luft",
+        "eps": "Anteil, den die Haut aufnimmt und abstrahlt, 0.98",
+        "sigma": "Stefan-Boltzmann-Konstante, 5.670·10⁻⁸",
+        "B": "Bilanz der Haut",
+        "phi": "Winkel, um den die Stelle vom Feuer weggedreht ist",
+        "qphi": "Strahlung, die dort ankommt",
+        "psi": "Richtung zur Seite, von der Mitte des Feuers aus",
+        "thetao": "Winkel vom Horizont hinauf zum oberen Rand der Flamme",
+        "thetau": "Winkel vom Horizont hinunter zu ihrem Fuss",
+        "c": "Beitrag der Höhe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bonfire": {
+          "crib": {
+            "title": "Ein brennender Holzstapel bei NIST: 477 W/m²",
+            "setting": "Feuer 0.63 m breit, 4.69 m vom Rand, Stelle auf 1 m Höhe.",
+            "reads": "NIST: Ein Stapel von 22 Zoll im Quadrat gab höchstens 396 kW. Aus den Messdaten lesen wir 5 m neben seiner Mitte 0.477 kW/m², gemittelt über zwei Minuten um das stärkste Brennen.",
+            "why": "Prüft das Modell an einem wirklichen Holzfeuer. Es kommt auf 531 W/m², 11 % mehr. Gerechnet ist mit der Spitze von 396 kW; mit den 377 kW, dem Mittel der zwei Minuten, wären es 504, 6 % mehr. Die Wärme pro Quadratmeter stammt aus demselben Versuch, der Anteil der Strahlung nicht."
+          },
+          "flame": {
+            "title": "Die Höhe der Flamme: 2.69 m",
+            "setting": "Feuer 1 m breit.",
+            "reads": "EN 1991-1-2, nach Molkens: L = −1.02·D + 0.0148·Q^(2/5), mit Q = 997 456 W.",
+            "why": "Prüft die Flammenhöhe, von der abhängt, wie gross das Feuer aussieht."
+          },
+          "wind": {
+            "title": "Wind von 2 m/s: 450 W/m² an die Luft",
+            "setting": "Wie am Anfang, aber mit 2 m/s Wind.",
+            "reads": "De Dear und andere: h = 10.3·v^0.6. Mit 2 m/s und 28.85 K Unterschied ergibt das 450.4 W/m².",
+            "why": "Prüft, wie viel der Wind der Haut nimmt. Gemessen wurde h an einer beheizten Puppe."
+          },
+          "far": {
+            "title": "Ein kleines Feuer in 20 m",
+            "setting": "Feuer 0.3 m breit, 20 m entfernt, Stelle auf halber Höhe der Flamme.",
+            "reads": "Wikipedia: Der Sichtfaktor eines kleinen Flächenstücks ist cos θ₁·cos θ₂/(π·s²) mal seine Fläche. Hier sind beide Winkel null.",
+            "why": "Prüft die Summe über die Flamme dort, wo sie wie ein flaches Blatt wirkt. Erlaubt ist 1 %, weil die Flamme in Wirklichkeit rund ist.",
+            "step": "Die Fläche ist Breite mal Höhe der Flamme. Mal E und geteilt durch π·d², mit d = 20.15 m bis zur Mitte, ergibt das 7.35 W/m²."
+          },
+          "edge": {
+            "title": "Bis wohin die Haut gewinnt: 76°",
+            "setting": "Wie am Anfang.",
+            "reads": "Wikipedia: Schräg auftreffende Strahlung zählt mit dem Kosinus des Winkels. Gewinn und Verlust sind gleich, wenn cos φ = V/(ε·q).",
+            "why": "Prüft den gesuchten Winkel. Die Formel gilt genau, solange die Haut die ganze Flamme noch sieht.",
+            "step": "V/(ε·q) = 259.08/1080.13 = 0.2399, und der Winkel mit diesem Kosinus ist 76.12°."
+          },
+          "turning": {
+            "title": "Wer sich dreht: 85 W/m²",
+            "setting": "Wie am Anfang.",
+            "reads": "Wikipedia: Schräg auftreffende Strahlung zählt mit dem Kosinus des Winkels, und von hinten kommt nichts.",
+            "why": "Prüft den Mittelwert über alle Seiten. Erlaubt ist 1 %, weil man von einer breiten Flamme auch etwas hinter der Seite noch einen Teil sieht.",
+            "step": "Der Kosinus, nur wo er positiv ist, hat über einen ganzen Kreis den Mittelwert 1/π. Also 1080.13/π − 259.08 = 84.7 W/m²."
+          }
+        }
+      },
+      "symbols": {
+        "bonfire_q": "Strahlung, die vorne ankommt",
+        "bonfire_E": "Strahlung pro Quadratmeter Flamme",
+        "bonfire_F": "Anteil der Flammen an der Sicht",
+        "bonfire_D": "Breite des Feuers",
+        "bonfire_L": "Höhe der Flamme",
+        "bonfire_Q": "Wärme, die das Feuer pro Sekunde freisetzt",
+        "bonfire_V": "Verlust der Haut",
+        "bonfire_eps": "Anteil, den die Haut aufnimmt, 0.98",
+        "bonfire_chi": "Anteil der Strahlung an der Wärme, 0.35",
+        "bonfire_VL": "Verlust an die Luft",
+        "bonfire_v": "Wind",
+        "bonfire_TH": "Temperatur der Haut, 307 K",
+        "bonfire_TL": "Temperatur der Luft",
+        "bonfire_d": "Abstand von der Mitte des Feuers",
+        "bonfire_phi": "Winkel, bis zu dem die Haut gewinnt",
+        "bonfire_B": "Bilanz, über alle Seiten gemittelt"
+      }
+    }
+  }
+}

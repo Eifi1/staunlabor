@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "hundredprisoners": {
+      "at": {
+        "game": "Un armario tiene cien cajones numerados, cada uno con un papel con un número del 1 al 100, repartidos al azar. Cien jugadores tienen cada uno uno de esos números. Uno tras otro se acercan al armario, abren hasta cincuenta cajones y los vuelven a cerrar. Nadie puede contar nada a los que esperan. El equipo solo gana si los cien encuentran su número.",
+        "try": "Antes del juego, el equipo puede acordar un plan. Si todos buscan a ciegas, la ronda está prácticamente siempre perdida. Pruebe entonces el plan «De papel en papel»: cada uno empieza por el cajón con su propio número y abre siempre el que indica el papel."
+      },
+      "view_cabinet": "Armario con cajones numerados: los abiertos muestran el papel con un número",
+      "view_loops": "Los jugadores como puntos, ordenados por bucles: llenos los que encuentran su número, vacíos los demás",
+      "view_chart": "Gráfico: probabilidad de que tantos jugadores encuentren su número, con ambos planes",
+      "chart": {
+        "axis": "Tantos encuentran su número",
+        "numbers": "de papel en papel",
+        "blind": "a ciegas",
+        "round": "esta ronda",
+        "caption": "Todas las distribuciones posibles de los papeles juntas, sin intercambio: la probabilidad de cada número de aciertos. La barra del extremo derecho es la victoria."
+      },
+      "play": {
+        "title": "Una ronda ante el armario",
+        "hint": "Cambie de plan y compare. Después vuelva a mezclar o juegue cien rondas de una vez. Al tocar un cajón sale el jugador con ese número.",
+        "caption": "Los cajones que abre el n.º {{player}}. Verde: el papel con su propio número.",
+        "loops_caption": "Cada punto es un jugador, cada grupo un bucle; a la izquierda, su longitud. Lleno: encuentra su número. Con anillo: el n.º {{player}}.",
+        "player": "Jugador n.º",
+        "player_hint": "De quién se muestra el camino. No cambia el resultado de la ronda.",
+        "tries": "Cajones para cada uno",
+        "people": "Jugadores y cajones",
+        "people_hint": "Al cambiar el número de jugadores, los cajones para cada uno vuelven a ser la mitad.",
+        "plan": "Plan del equipo",
+        "plans": {
+          "numbers": "De papel en papel",
+          "blind": "A ciegas"
+        },
+        "shuffle": "Mezclar de nuevo",
+        "series": "{{rounds}} rondas",
+        "swap": "Cambiar dos papeles",
+        "tally": "Ganadas desde el último cambio: {{won}} de {{rounds}} rondas.",
+        "numbers_tile": "Probabilidad de ganar de papel en papel",
+        "blind_tile": "Probabilidad de ganar a ciegas",
+        "average_tile": "Aciertos, media de muchas rondas",
+        "longest_tile": "Bucle más largo de esta ronda",
+        "status": {
+          "running": "El n.º {{player}} abre cajones …",
+          "numbers_won": "Ganada: los {{people}} encuentran su número. Bucle más largo: {{longest}}, permitido: {{tries}}.",
+          "numbers_lost": "Perdida: encuentran su número {{found}} de {{people}}. Bucle más largo: {{longest}}, permitido: {{tries}}.",
+          "blind_won": "Ganada: los {{people}} encuentran su número, cada uno por su propia suerte.",
+          "blind_lost": "Perdida: encuentran su número {{found}} de {{people}}.",
+          "all_open": "Ganada, pero sin mérito: cada uno puede abrir todos los cajones.",
+          "player_finds": "El n.º {{player}} encuentra su número tras {{steps}} cajones.",
+          "player_fails": "El n.º {{player}} abre {{steps}} cajones y no lo encuentra.",
+          "player_finds_first": "El n.º {{player}} encuentra su número ya en el primer cajón.",
+          "player_fails_first": "El n.º {{player}} solo puede abrir un cajón y no lo encuentra.",
+          "swapped": "Se han cambiado los papeles de {{a}} y {{b}}."
+        }
+      },
+      "model": {
+        "intro": "Se calcula con un reparto puramente al azar de los papeles: todos los órdenes son igual de probables. El equipo tiene tantos jugadores como cajones hay.",
+        "blind": "A ciegas, cada uno necesita su propia suerte. Con la mitad de intentos que cajones es como lanzar una moneda, y las cien monedas tendrían que salir cara: una vez en unas 1,3 · 10³⁰ rondas, un número de 31 cifras.",
+        "loops": "De papel en papel es distinto. Cada cajón señala un cajón, y a cada uno lo señala exactamente uno. Por eso el camino siempre se cierra: los papeles forman bucles. Quien empieza por su número está en el bucle correcto, y su último cajón señala de vuelta al primero. Allí está su papel. Así que todos ganan justo cuando ningún bucle es más largo que el número de cajones permitido.",
+        "long": "Esta es la probabilidad de un bucle de exactamente k cajones si abarca más de la mitad. De bucles tan largos cabe como mucho uno.",
+        "sum": "La probabilidad de ganar es lo que queda al restar las de todos los bucles demasiado largos. Con cien cajones y cincuenta intentos es del 31,2 %. La fórmula vale mientras cada uno pueda abrir al menos la mitad.",
+        "limit": "Si cada uno puede abrir la mitad, la probabilidad queda siempre por encima del 30,7 %, incluso con un millón de jugadores. Con diez es del 35,4 %.",
+        "fewer": "El número de intentos importa mucho: con 40 cajones en vez de 50, cien personas ganan todavía el 13,5 % de las rondas; con 60, el 49,2 %.",
+        "swap": "Si alguien puede mirar antes en todos los cajones y cambiar dos papeles, con la mitad de los cajones la victoria es segura. Un cambio corta el bucle más largo en dos mitades, y ninguna supera lo permitido.",
+        "mean": "A la inversa, quien conozca el plan puede engañar al equipo: no reparte los papeles al azar, sino en un único bucle largo. El remedio es renumerar los cajones en secreto y al azar.",
+        "history": "El acertijo se conoce como el problema de los 100 prisioneros. Peter Bro Miltersen y Anna Gál plantearon uno parecido en un artículo de 2003. Miltersen esperaba al principio que la probabilidad cayera deprisa a cero con más jugadores; su colega Sven Skyum le mostró el camino de papel en papel. En 2006 Eugene Curtin y Max Warshauer demostraron que ningún plan es mejor.",
+        "more": "Otro caso en el que se calcula mal la probabilidad de un grupo:"
+      },
+      "computed": {
+        "order": "En cada ronda el navegador mezcla los papeles con un generador de azar y sigue a cada jugador cajón por cajón. Al buscar a ciegas, cada uno tiene su propio orden al azar y no abre ningún cajón dos veces.",
+        "chart": "Las probabilidades de las casillas y del gráfico no salen de rondas jugadas, sino de un cálculo sobre todos los repartos. Vale también cuando cada uno puede abrir menos de la mitad y varios bucles pueden ser demasiado largos.",
+        "share": "La proporción de repartos sin un bucle demasiado largo, de armarios pequeños a grandes: el bucle de un cajón mide 1, 2, … o s con igual probabilidad. Si es lo bastante corto, queda la misma pregunta para los demás cajones. Se empieza con q₀ = 1.",
+        "left_out": "Se deja fuera todo lo humano: nadie se equivoca al contar, olvida el plan ni hace señas a escondidas."
+      },
+      "sweet": {
+        "same": "El plan no da más suerte a nadie por separado. También de papel en papel cada uno encuentra su número solo en la mitad de las rondas si puede abrir la mitad de los cajones.",
+        "average": "Tantos encuentran su número de media, los mismos con ambos planes: con cincuenta intentos, cincuenta de cien.",
+        "lumped": "Pero el plan reparte la suerte de otro modo. A ciegas aciertan entre 35 y 65 personas en el 99,8 % de las rondas, y prácticamente nunca todas. De papel en papel, todos los de un bucle tienen suerte juntos o mala suerte juntos: o encuentran su número los cien, o como mucho 49. En el gráfico queda un hueco en medio.",
+        "answer": "¿Pueden, pues, cien personas tener suerte a la vez? Sí, si su suerte depende de lo mismo: del bucle más largo. Entonces ganan unas tres de cada diez rondas, y las que pierden, las pierden del todo."
+      },
+      "symbols": {
+        "pb": "probabilidad de ganar si todos buscan a ciegas",
+        "m": "cajones que puede abrir cada uno",
+        "n": "número de jugadores y de cajones",
+        "pk": "probabilidad de un bucle de longitud k",
+        "k": "longitud de un bucle, en cajones",
+        "p": "probabilidad de ganar de papel en papel",
+        "ln": "logaritmo natural",
+        "qs": "proporción de repartos de s papeles sin un bucle demasiado largo",
+        "s": "número de cajones del armario más pequeño",
+        "F": "cuántos encuentran su número de media"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hundredprisoners_m": "cajones que puede abrir cada uno",
+        "hundredprisoners_n": "número de jugadores y de cajones",
+        "hundredprisoners_pk": "probabilidad de un bucle de longitud k",
+        "hundredprisoners_k": "longitud de un bucle, en cajones",
+        "hundredprisoners_p": "probabilidad de que todos encuentren su número",
+        "hundredprisoners_F": "cuántos encuentran su número de media",
+        "hundredprisoners_whole": "longitud del único bucle antes del cambio",
+        "hundredprisoners_half": "longitud de cada mitad después del cambio"
+      },
+      "cases": {
+        "hundredprisoners": {
+          "hundred": {
+            "title": "Cien cajones",
+            "setting": "100 jugadores, 50 cajones para cada uno, plan «De papel en papel».",
+            "reads": "Curtin y Warshauer (2006): 1 − (1/51 + 1/52 + … + 1/100), es decir, 31,18 %.",
+            "why": "Comprueba la probabilidad de ganar de la que trata esta página."
+          },
+          "ten": {
+            "title": "Solo diez",
+            "setting": "10 jugadores, 5 cajones para cada uno, plan «De papel en papel».",
+            "reads": "Curtin y Warshauer (2006): 893/2520, es decir, 35,44 %.",
+            "why": "Comprueba la misma probabilidad en un armario pequeño, cuya fracción se puede calcular a mano."
+          },
+          "blind": {
+            "title": "Diez veces cara",
+            "setting": "10 jugadores, 5 cajones para cada uno, plan «A ciegas».",
+            "reads": "Curtin y Warshauer (2006): cada uno encuentra su número con probabilidad 1/2, sin depender de los demás. Entre diez, 1/1024, es decir, 0,098 %.",
+            "why": "Comprueba la búsqueda a ciegas con un número que todavía se puede imaginar."
+          },
+          "six": {
+            "title": "Un bucle de seis",
+            "setting": "10 jugadores, 5 cajones para cada uno, plan «De papel en papel».",
+            "reads": "Curtin y Warshauer (2006): uno de cada seis repartos tiene un bucle de seis cajones, es decir, el 16,7 %. Entonces encuentran su número exactamente cuatro de diez.",
+            "why": "Comprueba una sola barra del gráfico: la de cuatro aciertos."
+          },
+          "swap": {
+            "title": "Un cambio salva a todos",
+            "setting": "100 jugadores, 50 cajones para cada uno, plan «De papel en papel»; todos los papeles en un solo bucle, dos de ellos cambiados.",
+            "reads": "Mendlovic (2024): un cambio que parte el bucle más largo no deja ninguno de más de 50. Así que los 100 encuentran su número.",
+            "why": "Comprueba el cambio en el peor reparto: sin él, aquí nadie encontraría su número."
+          },
+          "average": {
+            "title": "De media, no mejor",
+            "setting": "100 jugadores, 30 cajones para cada uno, plan «De papel en papel».",
+            "reads": "De «Random permutation statistics» (Wikipedia): el bucle de un jugador tiene cada longitud de 1 a 100 con probabilidad 1/100. De media, pues, 30 de 100 encuentran su número.",
+            "why": "Comprueba que el plan no da más suerte a nadie por separado, incluso si varios bucles pueden ser demasiado largos.",
+            "step": "Un jugador acierta si su bucle mide como mucho 30: son 30 de 100 longitudes igual de probables, o sea, 30/100. Cien jugadores con esa probabilidad dan de media 100 · 30/100 = 30, aunque sus aciertos dependan unos de otros."
+          }
+        }
+      }
+    }
+  }
+}

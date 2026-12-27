@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "karate": {
+      "at": {
+        "board": "Une planche de pin, large de 29 cm et épaisse d’à peine 2 cm, repose sur deux appuis. Son fil est parallèle aux appuis, il ne va pas de l’un à l’autre. D’en haut, le tranchant d’une main arrive sur son milieu.",
+        "you": "Vous réglez la vitesse à laquelle la main arrive, sa masse et la force avec laquelle le bras continue de pousser. La planche fléchit, puis elle casse ou renvoie la main.",
+        "no_guide": "Il s’agit ici de la physique du coup. Cette page n’est pas un mode d’emploi, et ses chiffres ne disent pas ce qu’une main supporte."
+      },
+      "view_scene": "Une planche sur deux appuis, vue de côté ; au-dessus, le tranchant d’une main",
+      "view_energy": "Trois barres : ce qu’apporte la main, ce qu’il en reste et ce qu’il faut à la planche",
+      "view_border": "Limite entre tenir et casser, selon la vitesse de la main et la poussée du bras",
+      "scene": {
+        "bent": "fléchie de {{mm}} mm",
+        "broken": "cassée"
+      },
+      "play": {
+        "title": "Frapper",
+        "hint": "L’image est arrêtée au moment de la plus forte flexion ou de la rupture. Le bouton de départ montre le coup depuis le début, 400 fois ralenti.",
+        "enough": "Juste assez",
+        "grain": "Planche",
+        "grains": {
+          "wide": "cernes larges",
+          "narrow": "cernes étroits",
+          "along": "mal tournée"
+        },
+        "caption": "Tous les déplacements verticaux sont dessinés trois fois plus grands que la largeur. Les traits dans la planche en sont le fil ; dans la planche mal tournée, ils vont d’un appui à l’autre. La flèche est la poussée du bras.",
+        "at": "Temps depuis le contact",
+        "at_hint": "Choisit une image du coup, en millièmes de seconde. Avant zéro, la main est encore en route.",
+        "speed": "Vitesse de la main",
+        "speed_hint": "La vitesse à laquelle la main arrive sur la planche. Feld, McNair et Wilk ont calculé en 1979 6,1 m/s pour leur bois ; selon eux, les débutants y parviennent aussi.",
+        "push": "Poussée du bras",
+        "push_hint": "La force avec laquelle le bras continue de pousser dès le contact, toujours la même. 100 N sont le poids d’environ 10 kg.",
+        "hand": "Masse de la main",
+        "hand_hint": "Ce qui accompagne le coup d’un seul bloc. 0,58 kg est une valeur supposée, d’après un exercice trouvé sur un forum de physique ; avec une partie de l’avant-bras, ce serait plus.",
+        "thick": "Épaisseur de la planche",
+        "thick_hint": "Deux fois plus épaisse : quatre fois plus de force jusqu’à la rupture, mais moitié moins de flexion.",
+        "span": "Distance entre les appuis",
+        "span_hint": "Plus écartés, la planche casse avec moins de force, mais fléchit davantage avant.",
+        "status": {
+          "still": "La main est posée sur la planche, sans vitesse ni poussée : il ne se passe rien.",
+          "breaks": "La planche casse après {{ms}} ms, fléchie de {{mm}} mm.",
+          "holds": "La planche tient : elle fléchit de {{peak}} mm et ne casserait qu’à {{limit}} mm.",
+          "kept": "De l’énergie de la main, il reste {{there}} J après le choc ; il en faut {{need}} J à la planche.",
+          "both": "Après le choc et avec la poussée, il y a {{there}} J jusqu’à la rupture, dont {{push}} J du bras ; il en faut {{need}} J à la planche.",
+          "pushed": "Le bras seul, appliqué d’un coup, donne {{there}} J jusqu’à la rupture ; il en faut {{need}} J à la planche."
+        },
+        "tiles": "En chiffres",
+        "least_tile": "Vitesse nécessaire",
+        "least_note": "avec la poussée réglée",
+        "least_push_tile": "Poussée nécessaire",
+        "least_push_note": "à la vitesse réglée",
+        "force_tile": "Force de rupture",
+        "force_note": "appliquée lentement",
+        "stiff_tile": "Raideur",
+        "board_tile": "Planche entraînée",
+        "board_note": "un peu moins de la moitié du morceau entre les appuis",
+        "kept_tile": "Reste après le choc",
+        "kept_note": "de l’énergie de la main",
+        "after_tile": "Vitesse après la rupture",
+        "after_note": "la planche tient"
+      },
+      "energy": {
+        "carried": "La main apporte : {{joules}} J",
+        "kept": "Restent après le choc : {{joules}} J",
+        "kept_pushed": "Après le choc, avec la poussée : {{joules}} J",
+        "stored": "Il faut à la planche : {{joules}} J",
+        "caption": "Trois énergies à la même échelle. En pâle, ce que coûte le choc ; dans la couleur de la flèche, ce que le bras peut ajouter jusqu’à la rupture. Si la barre du milieu atteint la marque en tirets, la planche casse."
+      },
+      "border": {
+        "holds": "tient",
+        "breaks": "casse",
+        "push": "Poussée du bras (N)",
+        "speed": "Vitesse de la main (m/s)",
+        "caption": "La planche du début de la page et une main de 0,58 kg. Sous la ligne, la planche tient ; au-dessus, elle casse. Les points : vitesse seule, poussée seule."
+      },
+      "sweet": {
+        "fast": "L’énergie, c’est la force fois la distance, et la distance est ici minuscule : après 4,9 mm, la planche est cassée. La main doit donc déjà apporter l’énergie. Elle est dans la vitesse, et au carré : deux fois plus vite, c’est quatre fois plus. Dans ce modèle, 3,65 m/s suffisent.",
+        "push": "Si le bras continue de pousser avec 100 N, ces 4,9 mm n’ajoutent que 0,49 J ; cela épargne 0,39 m/s. Sans aucune vitesse, il faudrait d’un coup 500 N sur la planche, le poids de 51 kg. Appliquée lentement, la force devrait même atteindre 1000 N.",
+        "hand": "Et la main ? L’os est très solide : selon Feld, McNair et Wilk, il est cinquante fois plus difficile à casser que le béton. Dans ce modèle, la planche fléchie du départ repousse avec 1000 N au plus, puis elle est en deux. Le dur premier instant du contact peut être plus fort et n’est pas calculé. Mais si la planche tient, elle renvoie la main.",
+        "to_tablecloth": "Là aussi, c’est la brièveté qui décide :"
+      },
+      "model": {
+        "board_intro": "Une planche sur deux appuis, chargée en son milieu, est comprimée en haut et étirée en bas. Elle se déchire en bas dès que la contrainte y atteint la résistance du bois. Jusque-là, elle fléchit comme un ressort : force double, flexion double.",
+        "board": "À gauche, la force à laquelle la planche casse ; à droite, sa flexion à cet instant. Les deux découlent de la résistance, de la raideur et des dimensions de la planche.",
+        "wood": "Les chiffres viennent d’un essai australien (Ackland et Paterson, 2006) : des planches de pin radiata, pressées lentement jusqu’à la rupture. Lu sur leur diagramme, une planche à cernes larges a cassé à 1000 N et 4,9 mm, une autre à cernes étroits à 2000 N et 7,5 mm. Le diagramme est légendé comme une charge au bord. Mais la courbe aux cernes larges ne s’accorde qu’avec la valeur du milieu dans le tableau de l’étude, et nous la prenons ainsi. La planche à cernes étroits, le modèle la traite aussi comme pressée en son milieu. Mal tournée, les fibres d’un appui à l’autre, il a fallu 10,4 kN. De telles planches varient beaucoup : dans deux groupes de trois, les forces s’écartaient d’un quart et d’un tiers.",
+        "stored": "Voilà le travail contenu dans la planche fléchie juste avant la rupture : la moitié de la force fois la distance, car la force ne croît qu’avec la flexion. Ici 2,45 J, avec des cernes étroits 7,5 J, mal tournée 11,7 J.",
+        "knock_intro": "En frappant, la main doit d’abord entraîner la planche au repos. La quantité de mouvement est conservée, mais une partie de l’énergie se perd, comme quand deux boules de pâte se collent.",
+        "knock": "En haut, la quantité de mouvement avant et après le choc. En bas, la masse de planche entraînée au milieu : près des appuis, elle ne bouge presque pas, si bien que du morceau entre eux seuls 17/35 comptent.",
+        "knock_numbers": "Entre les appuis, il y a 0,69 kg de planche, dont 0,33 kg comptent. Une main de 0,58 kg garde ainsi 63 % de son énergie ; plus la planche est lourde par rapport à la main, moins il en reste.",
+        "balance": "La planche casse si l’énergie de la main après le choc, jointe au travail du bras jusqu’à la rupture, atteint au moins l’énergie de la planche fléchie.",
+        "real": "Un vrai coup demande davantage, car la main est ici un bloc dur. Une vraie main cède et absorbe elle-même de l’énergie. Feld, McNair et Wilk ont trouvé en 1979 6,1 m/s pour leur bois et 10,6 m/s pour le béton. Pourtant, le béton casse dès 1 mm de flexion, entre 2500 et 3000 N : fléchi, il n’emmagasine que 1,25 à 1,5 J, leur bois 2,5 J. Le travail de flexion seul n’explique donc pas la vitesse nécessaire.",
+        "to_girder": "Pourquoi l’épaisseur compte autant :"
+      },
+      "computed": {
+        "intro": "À partir du choc, la main et le milieu de la planche oscillent ensemble, la planche servant de ressort, et le bras continue de pousser régulièrement.",
+        "swing": "Une oscillation sous charge constante : la poussée du bras entraîne, la planche freine d’autant plus qu’elle est fléchie. Elle part de zéro avec la vitesse après le choc.",
+        "solved": "La solution est une sinusoïde décalée ; aucun pas de calcul n’est nécessaire. Si son point le plus bas atteint la flexion de rupture, la planche casse : à 5 m/s après 1,7 ms, et la main continue à 2,2 m/s. À 3 m/s, la flexion est la plus forte après 3,3 ms, et la planche tient.",
+        "left_out": "Sont laissés de côté : la main molle, la dureté du premier instant, les bouts de planche qui dépassent, son poids et le fait que le bois résiste autrement à un coup rapide qu’à une pression lente. La densité, 480 kg/m³, et la raideur dans le sens des fibres viennent du Wood Handbook du Forest Products Laboratory. Après la rupture, la main continue ici simplement sur sa lancée."
+      },
+      "symbols": {
+        "F": "force à laquelle la planche casse",
+        "D": "flexion au milieu à la rupture",
+        "sigma": "résistance : la contrainte à laquelle le bois se déchire",
+        "b": "largeur de la planche, 0,29 m",
+        "d": "épaisseur de la planche",
+        "L": "distance entre les appuis",
+        "U": "énergie dans la planche fléchie à la rupture",
+        "m": "masse de la main",
+        "v": "vitesse de la main à l’impact",
+        "M": "masse de la planche entraînée au milieu",
+        "rho": "densité du bois, 480 kg/m³",
+        "P": "poussée du bras",
+        "E": "raideur du bois (module d’élasticité)",
+        "u": "vitesse commune juste après le choc",
+        "x": "flexion au milieu ; avec deux points, son accélération",
+        "k": "raideur de la planche comme ressort"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "karate_F": "force à laquelle la planche casse",
+        "karate_D": "flexion au milieu à la rupture",
+        "karate_sigma": "résistance : la contrainte à laquelle le bois se déchire",
+        "karate_b": "largeur de la planche, 0,29 m",
+        "karate_d": "épaisseur de la planche",
+        "karate_L": "distance entre les appuis",
+        "karate_U": "énergie dans la planche fléchie à la rupture",
+        "karate_m": "masse de la main",
+        "karate_v": "vitesse de la main à l’impact",
+        "karate_M": "masse de la planche entraînée au milieu",
+        "karate_rho": "densité du bois, 480 kg/m³",
+        "karate_P": "poussée du bras",
+        "karate_Q": "énergie que coûte le choc",
+        "karate_s": "endroit sur la planche, 0 à un appui, 1/2 au milieu"
+      },
+      "cases": {
+        "karate": {
+          "centre": {
+            "title": "977 N au milieu",
+            "setting": "Tout comme à l’ouverture de la page.",
+            "reads": "Dans l’essai australien, une planche à cernes larges, pressée en son milieu, a cassé à 977 N.",
+            "why": "Vérifie la force lue sur le diagramme du même essai avec son tableau. 3 % sont admis. Le diagramme indique le bord, mais sa courbe ne s’accorde qu’avec cette valeur du milieu : trois planches pressées au bord ont demandé 1319 N en moyenne. C’est une seule planche."
+          },
+          "work": {
+            "title": "2,5 J jusqu’à la rupture",
+            "setting": "Tout comme à l’ouverture de la page.",
+            "reads": "Le bois de Feld, McNair et Wilk a cassé après environ 1 cm de flexion à 500 N.",
+            "why": "Vérifie si deux bois mesurés indépendamment demandent à peu près le même travail. 5 % sont admis ; un accord aussi bon est aussi de la chance, car la planche à cernes étroits en demande déjà le triple."
+          },
+          "thick": {
+            "title": "25 mm au lieu de 19 mm",
+            "setting": "Planche à cernes étroits, épaisse de 25 mm, le reste comme au début.",
+            "reads": "La contrainte de rupture d’une planche fléchie sur deux appuis est 3FL/(2bd²).",
+            "why": "Vérifie comment la force de rupture croît avec l’épaisseur.",
+            "step": "Même bois, même contrainte : la force croît avec le carré de l’épaisseur. 2000 N à 19 mm deviennent 2000 N fois (25/19)², soit 3463 N."
+          },
+          "knock": {
+            "title": "Ce que coûte le choc",
+            "setting": "Vitesse de la main 6,1 m/s, le reste comme au début.",
+            "reads": "Si deux corps restent collés lors d’un choc, ils perdent ½·m·M/(m + M) fois le carré de leur vitesse relative.",
+            "why": "Vérifie la perte lors du choc et la masse de planche qui y compte.",
+            "step": "La planche est découpée en bandes étroites. Chacune compte selon le carré de sa part de la flexion au milieu, en tout 0,334 kg. La main perd ainsi 3,94 des 10,79 J."
+          },
+          "least": {
+            "title": "La vitesse minimale",
+            "setting": "Tout comme à l’ouverture de la page.",
+            "reads": "Des travaux pratiques universitaires traitent la planche comme un ressort et calculent la vitesse minimale du poing par la conservation de l’énergie.",
+            "why": "Vérifie la vitesse nécessaire affichée sur la page, avec la perte lors du choc.",
+            "step": "Ce qui reste après le choc doit égaler l’énergie de la planche fléchie, 2,45 J. Résolu pour la vitesse, cela donne 3,65 m/s."
+          },
+          "press": {
+            "title": "Seulement poussée",
+            "setting": "Vitesse de la main nulle, poussée du bras 500 N, le reste comme au début.",
+            "reads": "Jusqu’à la rupture, la planche fléchit comme un ressort : la force croît régulièrement avec la flexion.",
+            "why": "Vérifie le cas sans aucune vitesse : quelle force doit peser d’un coup sur la planche ?",
+            "step": "Une force constante fournit sur la distance D le travail P·D ; la planche absorbe ½·F·D. En égalant, P est la moitié de la force de rupture, 500 N."
+          }
+        }
+      }
+    }
+  }
+}

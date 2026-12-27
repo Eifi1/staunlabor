@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "supercooling": {
+      "at": {
+        "tubes": "In un bagno freddo stanno dieci provette di vetro con acqua molto pura. Il bagno è sotto zero, l’acqua pure, eppure è liquida: è sopraffusa. Se si dà un colpetto a una provetta così, spesso la attraversano all’istante aghi di ghiaccio.",
+        "page": "Qui Lei raffredda o riscalda il bagno, dà un colpetto, getta un granello di ghiaccio o aspetta un’ora. Quanto l’acqua attende è stato misurato su una provetta da 0,2 ml, gelata e scongelata più di 290 volte. Da −3,15 °C in giù un colpetto qui funziona sempre; l’abbiamo stabilito noi."
+      },
+      "view_rack": "Dieci provette di vetro in un bagno freddo: azzurre finché l’acqua è liquida, piene di aghi quando c’è ghiaccio",
+      "view_chance": "La probabilità di ghiaccio in un’ora secondo la temperatura del bagno: due curve ripide, quella con ioduro d’argento verso −5 °C, quella dell’acqua pura verso −12 °C; un punto mostra il bagno",
+      "view_seed": "Il più piccolo germe di ghiaccio che cresce, secondo la temperatura: circa 54 nm a −1 °C, 6,7 nm a −8 °C, poco più di 3 nm a −16 °C",
+      "scene": {
+        "bath": "Bagno: {{cold}} °C",
+        "clock": "{{minutes}} min di attesa",
+        "liquid": "Liquide: {{still}}, a {{cold}} °C",
+        "frozen": "Gelate: {{iced}}, a 0 °C, {{ice}} % di ghiaccio",
+        "no_ice": "Gelate: nessuna"
+      },
+      "chart": {
+        "axis_bath": "bagno, °C",
+        "axis_chance": "probabilità di ghiaccio in un’ora, per provetta",
+        "axis_seed": "più piccolo germe che cresce: raggio in nm",
+        "iodide": "con ioduro d’argento",
+        "glass": "acqua pura",
+        "grows": "germe più grande: cresce",
+        "melts": "fonde",
+        "caption": "Con quanta facilità una provetta gela da sola, nel modello: in due o tre gradi si passa da quasi mai a quasi certo. Le misure vanno da circa −4 a −7 °C con lo ioduro d’argento e da −12 a −15 °C senza; il resto è la formula prolungata.",
+        "seed_caption": "Sotto la curva un germe si scioglie di nuovo, sopra cresce. Più l’acqua è fredda, più può essere piccolo."
+      },
+      "play": {
+        "title": "Dia un colpetto all’acqua fredda",
+        "hint": "Dia prima un colpetto a −8 °C. Lasci poi scorrere un’ora senza colpetti e raffreddi il bagno passo per passo.",
+        "caption": "L’ora scorre in 15 secondi. Più aghi, maggiore la parte di ghiaccio; il disegno non mostra la vera velocità del ghiaccio, né che poi il bagno gela lentamente quelle provette del tutto.",
+        "tap": "Colpetto",
+        "ice": "Granello",
+        "water": "Nella provetta",
+        "glass": "acqua pura",
+        "iodide": "con ioduro d’argento",
+        "below": "Gradi sotto zero",
+        "below_hint": "Quanto sono freddi bagno e acqua. 8 vuol dire −8 °C.",
+        "chance": "Probabilità di ghiaccio in un’ora, per provetta",
+        "seed": "Più piccolo germe che cresce: raggio",
+        "molecules": "Molecole in quel germe, circa",
+        "ice_tile": "Ghiaccio subito dopo il gelo",
+        "status": {
+          "start": "Dieci provette a −{{below}} °C, tutte liquide. Dia un colpetto, o lasci scorrere l’ora.",
+          "liquid": "Dopo {{minutes}} min a −{{below}} °C sono tutte e dieci ancora liquide.",
+          "some": "Dopo {{minutes}} min a −{{below}} °C, gelate da sole: {{frozen}} su dieci.",
+          "all": "Tutte e dieci sono gelate da sole. Ognuna si è scaldata a 0 °C, e il {{ice}} % della sua acqua è ghiaccio.",
+          "tap": "Un colpetto, e c’è ghiaccio in tutte e dieci. Si sono scaldate da −{{below}} a 0 °C, e il {{ice}} % dell’acqua è ghiaccio.",
+          "ice": "Un granello di ghiaccio in ogni provetta, e in tutte e dieci cresce ghiaccio. Si sono scaldate da −{{below}} a 0 °C, e il {{ice}} % dell’acqua è ghiaccio.",
+          "weak": "Colpetto dato, e non succede nulla: sopra −{{limit}} °C questa pagina non lascia agire nessun colpetto. Un granello di ghiaccio agisce sempre."
+        }
+      },
+      "model": {
+        "intro": "Il ghiaccio ha bisogno di un inizio: un germe di molte migliaia di molecole, calcolato qui come una sfera; quante ne servano dipende dal freddo. Il suo interno fa risparmiare energia, perché sotto zero il ghiaccio è lo stato più favorevole. La sua superficie ne costa. In un germe piccolo prevale la superficie.",
+        "energy": "Quanto costa un germe in energia: la sua superficie per il suo prezzo, meno il suo volume per il guadagno. Il guadagno cresce con i gradi sotto zero.",
+        "critical": "La cima di questa collina di energia: il raggio dal quale un germe cresce, e l’energia fin lì.",
+        "critical_numbers": "A −8 °C sono 6,7 nm, circa 39 000 molecole, e la collina è circa 1500 volte l’energia termica: in mezzo all’acqua un germe così non si forma mai. Si calcola con 0,030 J/m²; le misure stanno fra 0,025 e 0,035, quindi il raggio fra 5,6 e 7,8 nm.",
+        "rate": "Quante volte al secondo una provetta gela, e la probabilità che sia successo entro il tempo t. Su una superficie della collina resta solo la parte f.",
+        "measured": "Perciò il ghiaccio comincia sul vetro o su un cristallo. Nel 2002 Heneghan, Wilson e Haymet fecero gelare la stessa provetta con 0,2 ml di acqua pura 294 volte, e 354 volte con un cristallo di ioduro d’argento. P e f sono numeri di adattamento, non tentativi contati. Derivano da due tempi di attesa letti sulle curve dei ricercatori: con lo ioduro d’argento l’acqua attende in media 4100 s a −4,8 °C e 770 s a −5,6 °C. Senza il cristallo vale lo stesso 7,65 gradi più in basso.",
+        "rate_numbers": "Così tutto cambia in fretta: nel modello l’acqua pura gela entro un’ora con una probabilità del 2 % a −11 °C, del 26 % a −12 °C e del 94 % a −13 °C. A −8 °C attenderebbe, secondo il calcolo, circa 80 000 anni. È la formula prolungata ben oltre le misure, non una promessa: basta un granello di polvere, e va più in fretta.",
+        "ice": "Quanto diventa subito ghiaccio: l’acqua che gela cede calore. Il ghiaccio cresce finché questo calore ha portato il resto a 0 °C. Partendo da −8 °C un decimo è allora ghiaccio; l’acqua gelerebbe del tutto in un colpo solo a −79 °C.",
+        "tap": "Il colpetto non è calcolato ma fissato: qui agisce ogni volta da −3,15 °C in giù. In vecchi esperimenti raccolti da Claudia Marcolli nel 2017, urti e scosse fecero gelare l’acqua fino a −3 °C. Come ci riescano è discusso; forse l’urto stira l’acqua per un istante, o vi collassano piccole bolle."
+      },
+      "computed": {
+        "closed": "Tutto segue direttamente dalle formule, senza passi di tempo. Le due incognite P e f sono fissate per ogni acqua in modo che la curva passi per le due attese lette.",
+        "draw": "La pagina estrae a sorte quando una provetta gela: in ogni istante la probabilità è la stessa, per quanto abbia già atteso. A ogni riavvio si estrae di nuovo.",
+        "cooled": "Resta una discrepanza. I ricercatori raffreddarono l’acqua in modo costante, di 1,08 gradi al minuto, e da lì calcolarono le curve a temperatura fissa. Metà era gelata a −13,78 °C, con ioduro d’argento a −6,13 °C. Rifacendo il calcolo all’indietro con i tempi di attesa letti, otteniamo −14,9 e −7,7 °C. Il perché non lo sappiamo.",
+        "left_out": "Tralasciati: polvere, altri recipienti e quantità d’acqua maggiori, che di solito gelano prima; che capacità termica e superficie cambiano un po’ con il freddo; la velocità con cui cresce il ghiaccio; e il lento congelamento completo che segue."
+      },
+      "sweet": {
+        "trick": "Sì: l’acqua può restare liquida sotto zero finché le manca un inizio. Zero gradi è la temperatura a cui il ghiaccio fonde. Perché l’acqua geli deve prima esserci un germe, e un germe troppo piccolo è quasi solo superficie e si scioglie di nuovo, anche sotto zero. A −1 °C deve avere 54 nm di raggio, a −8 °C ancora 6,7 nm.",
+        "help": "Un granello di ghiaccio visibile è di gran lunga abbastanza grande e risparmia l’attesa. Su certe superfici, come lo ioduro d’argento, un germe si forma molto più facilmente. Perciò con esso la stessa acqua gela a circa otto gradi in più. L’acqua di rubinetto e la pioggia contengono quasi sempre qualcosa su cui il ghiaccio comincia; Wikipedia indica −5 °C o più per acqua con impurità.",
+        "tenth": "Dopo il colpetto la provetta è più calda di prima. Gelando l’acqua cede calore, e partendo da −8 °C basta a portare tutto a 0 °C appena un decimo è ghiaccio. Altro ne gela solo quando il bagno porta via questo calore.",
+        "to_crystalgrow": "Lo stesso ostacolo ha un cristallo di sale nella sua soluzione:",
+        "to_heatpack": "Un cuscinetto che si usa per questo calore:",
+        "to_lakefreeze": "Come continua su un lago d’inverno:"
+      },
+      "symbols": {
+        "dG": "energia che costa un germe",
+        "r": "raggio del germe",
+        "gamma": "prezzo della superficie fra ghiaccio e acqua, 0,030 J/m²",
+        "dg": "guadagno per volume di ghiaccio",
+        "L": "calore liberato gelando, 333 550 J/kg",
+        "rho": "densità del ghiaccio, 916,7 kg/m³",
+        "dT": "gradi sotto zero",
+        "Tm": "temperatura di fusione, 273,15 K",
+        "rc": "raggio dal quale un germe cresce",
+        "dGc": "altezza della collina di energia",
+        "kT": "energia termica, a −8 °C 3,66·10⁻²¹ J",
+        "t": "tempo di attesa",
+        "x": "parte che diventa ghiaccio",
+        "c": "capacità termica dell’acqua, 4217,6 J/(kg·K)",
+        "k": "tasso con cui una provetta gela",
+        "P": "un numero al secondo, adattato alla misura",
+        "f": "parte della collina che resta sulla superficie: sul vetro circa 1/44, sullo ioduro d’argento circa 1/665",
+        "p": "probabilità che sia gelata entro allora"
+      }
+    },
+    "checks": {
+      "cases": {
+        "supercooling": {
+          "middle": {
+            "title": "Fra i punti d’appoggio: 13,9 % ancora liquido",
+            "setting": "Con ioduro d’argento, 5,1 gradi sotto zero.",
+            "reads": "Heneghan e altri 2002, figura 4, la curva per 5,1 K: dopo 4000 s il 13,9 % è ancora liquido, letto sulla figura.",
+            "why": "Verifica la forma della curva fra le due attese su cui è regolata. La pagina dà 13,5 %."
+          },
+          "held": {
+            "title": "Un’ora a −4,9 °C: 38 % ancora liquido",
+            "setting": "Con ioduro d’argento, 4,9 gradi sotto zero.",
+            "reads": "Heneghan e altri 2002: 248 prove a 4,9 ± 0,1 K sotto zero; dopo 3600 s il 38,3 % era ancora liquido, letto sulla figura.",
+            "why": "Verifica il modello su prove contate. La pagina dà 32 %. Un decimo di grado conta molto: a −4,8 °C sarebbe 42 %, a −5,0 °C 24 %; da qui la tolleranza."
+          },
+          "cooled": {
+            "title": "Raffreddata in modo costante: metà gelata a −13,78 °C",
+            "setting": "Acqua pura, 13,8 gradi sotto zero.",
+            "reads": "Heneghan e altri 2002: raffreddando di 1,08 gradi al minuto, metà era gelata a 13,78 ± 1,4 K sotto zero.",
+            "why": "Risale alla misura da cui i ricercatori hanno calcolato le loro curve: i tassi della pagina si sommano durante il raffreddamento. Risultano 14,9 K, 1,1 gradi troppo freddo; con ioduro d’argento 7,7 invece di 6,13 K, 1,6 gradi troppo freddo."
+          },
+          "radius": {
+            "title": "Germe a −15 °C: 4 nm di raggio",
+            "setting": "Acqua pura, 15,0 gradi sotto zero.",
+            "reads": "Sanz e altri 2013: in una simulazione delle singole molecole d’acqua il germe critico, 15 K sotto la fusione, ha 4 nm di raggio.",
+            "why": "Verifica la grandezza del germe con un calcolo che fa a meno della nostra formula. La pagina dà 3,57 nm; il 4 è arrotondato a una cifra, e il prezzo della superficie in quella simulazione è preciso al 10 %."
+          },
+          "hill": {
+            "title": "La collina a −8 °C: 1541 volte l’energia termica",
+            "setting": "Acqua pura, 8,0 gradi sotto zero.",
+            "reads": "Wikipedia dà l’altezza della collina senza passare dal raggio, e il calore di fusione; il prezzo della superficie è in Heneghan e altri.",
+            "why": "Verifica l’altezza della collina per una seconda via. Esatto a meno dell’arrotondamento.",
+            "step": "Δg = 333 550 · 916,7 · 8 / 273,15 = 8,96·10⁶ J/m³. Allora 16π · 0,030³ / (3 · (8,96·10⁶)²) = 5,64·10⁻¹⁸ J, che diviso 3,66·10⁻²¹ J dà 1541."
+          },
+          "ice": {
+            "title": "Da −8 °C: 10,1 % di ghiaccio",
+            "setting": "Acqua pura, 8,0 gradi sotto zero.",
+            "reads": "Wikipedia dà il calore di fusione, 333,55 kJ/kg, e la capacità termica dell’acqua a 0 °C, 4,2176 J/(g·K).",
+            "why": "Verifica il bilancio del calore dopo il gelo: ciò che si libera contro ciò che scalda l’acqua.",
+            "step": "Per scaldarsi di 8 gradi un chilogrammo richiede 4,2176 · 8 = 33,7 kJ. Diviso per 333,55 kJ per chilogrammo di ghiaccio, fa il 10,1 %."
+          }
+        }
+      },
+      "symbols": {
+        "supercooling_t": "tempo di attesa",
+        "supercooling_dT": "gradi sotto zero",
+        "supercooling_L": "calore liberato gelando, 333 550 J/kg",
+        "supercooling_r": "raggio dal quale un germe cresce",
+        "supercooling_dG": "altezza della collina di energia",
+        "supercooling_kT": "energia termica, a −8 °C 3,66·10⁻²¹ J",
+        "supercooling_gamma": "prezzo della superficie fra ghiaccio e acqua, 0,030 J/m²",
+        "supercooling_dg": "guadagno per volume di ghiaccio",
+        "supercooling_rho": "densità del ghiaccio, 916,7 kg/m³",
+        "supercooling_x": "parte che diventa ghiaccio",
+        "supercooling_c": "capacità termica dell’acqua, 4217,6 J/(kg·K)",
+        "supercooling_u": "parte ancora liquida"
+      }
+    }
+  }
+}

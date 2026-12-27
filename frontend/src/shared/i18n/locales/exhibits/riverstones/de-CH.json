@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "riverstones": {
+      "at": {
+        "river": "Ein Fluss fällt in der Schlucht steil, im Tal flach und vor dem Meer fast gar nicht mehr. In der Schlucht liegen Blöcke, im Tal Kies, und ins Meer kommen Sand und Schlamm.",
+        "do": "Legen Sie einen kantigen Stein an die Quelle und schicken Sie ihn mit dem Hochwasser los. Wo wird er rund, und wo bleibt er liegen? Versuchen Sie es auch mit einem Block, mit Sand und mit Schlamm."
+      },
+      "river": {
+        "view": "Der Fluss von der Seite, von der Quelle bis zum Meer, mit dem Stein auf seinem Grund und demselben Stein vergrössert",
+        "gorge": "Schlucht",
+        "valley": "Tal",
+        "sea": "Meer",
+        "width": "{{size}} mm breit",
+        "largest": "Grösster Stein, der hier noch rollt, in mm",
+        "km": "Kilometer ab der Quelle"
+      },
+      "play": {
+        "title": "Ein Stein auf Reisen",
+        "hint": "Beim Start wandert der Stein von der Quelle flussabwärts. Wer Stein, Abnützung oder Hochwasser ändert, sieht gleich, wo er endet.",
+        "caption": "Gestrichelt: der Stein an der Quelle, ein Würfel. Höhe, Wassertiefe und Steine sind nicht im selben Massstab gezeichnet, und wie oft sich der Stein dreht, ist nur angedeutet.",
+        "kind": "An die Quelle legen",
+        "kinds": {
+          "boulder": "Block",
+          "cobble": "Stein",
+          "pebble": "Kiesel",
+          "sand": "Sand",
+          "mud": "Schlamm"
+        },
+        "km": "Ort im Fluss",
+        "km_hint": "Schiebt den Stein an einen Ort auf seinem Weg. Weiter als bis zu seinem Ende geht es nicht.",
+        "stone": "Breite an der Quelle",
+        "wear": "Abnützung",
+        "wear_unit": "% pro km",
+        "wear_hint": "Um so viel schmaler wird ein runder Stein auf jedem Kilometer, den er rollt. Weiches Gestein nützt sich viel schneller ab als hartes.",
+        "depth": "Tiefe des Hochwassers",
+        "depth_hint": "Im Modell ist das Wasser von der Quelle bis zum Meer gleich tief."
+      },
+      "status": {
+        "start": "An der Quelle: kantig, {{size}} mm breit. Der Weg beginnt.",
+        "stuck": "Bleibt an der Quelle: Dieses Hochwasser rollt auch hier, wo es am steilsten ist, nur Steine bis {{largest}} mm.",
+        "floats": "Kilometer {{km}}: schwebt im Wasser, {{size}} mm breit wie am Anfang.",
+        "sand": "Kilometer {{km}}: rollt am Grund, {{size}} mm breit wie am Anfang. So kleine Körner nützen sich im Modell nicht ab.",
+        "edges": "Kilometer {{km}}: Die Ecken schleifen sich ab. Noch {{left}} % des Gewichts sind übrig, die Breite ist geblieben: {{size}} mm.",
+        "round": "Kilometer {{km}}: rund und {{size}} mm breit. Übrig sind {{left}} % des Gewichts.",
+        "rest": "Kilometer {{km}}: Hier bleibt der Stein liegen, {{size}} mm breit, mit {{left}} % seines Gewichts. Grössere rollt dieses Hochwasser hier nicht mehr.",
+        "sea": "Im Meer, {{size}} mm breit, mit {{left}} % des Gewichts. Hier endet das Gefälle, und was der Fluss noch trug, sinkt zu Boden."
+      },
+      "figures": {
+        "title": "Bei Kilometer {{km}}",
+        "weight": "Gewicht",
+        "left": "Vom Gewicht übrig",
+        "largest": "Hier rollt noch bis",
+        "falls": "Sinkt in ruhigem Wasser",
+        "rolls": "Rollt ab Kilometer",
+        "round": "Letzte Ecke weg bei"
+      },
+      "zones": {
+        "view": "Breite der Steine über dem Weg: oben bleiben sie liegen, in der Mitte rollen sie, unten schweben sie; dazu die Wege von fünf Steinen",
+        "size": "Breite, in mm",
+        "lies": "bleibt liegen",
+        "rolls": "rollt",
+        "floats": "schwebt",
+        "caption": "Gestrichelt fünf Steine, die an der Quelle 500, 200, 30, 1 und 0.02 mm breit sind, bei 2 m Hochwasser und 1 % Abnützung pro km. Der Punkt zeigt, wo jeder endet."
+      },
+      "model": {
+        "intro": "Zwei Dinge geschehen einem Stein im Fluss. Das Wasser zieht an ihm, je flacher der Fluss, desto schwächer. Und jeder Stoss schlägt ein wenig von ihm ab.",
+        "largest": "Wie stark das Wasser am Grund zieht, sagt seine Tiefe mal das Gefälle. Ein Stein rollt, sobald dieser Zug einen festen Teil seines Gewichts unter Wasser erreicht. Albert Shields fand diese Regel; den Wert 0.047 bestimmten Meyer-Peter und Müller. Quarz wiegt unter Wasser 1.65-mal so viel wie das Wasser, das er verdrängt.",
+        "floats": "So schnell sinkt ein Korn in ruhigem Wasser, nach Ferguson und Church. Sinkt es langsamer als die Wurzel aus Fallbeschleunigung, Tiefe und Gefälle, tragen es die Wirbel, und es schwebt. Der Übergang ist in Wirklichkeit fliessend: Nahe der Grenze ist ein Korn bald im Wasser, bald am Grund. Die Seite zieht eine scharfe Linie.",
+        "wear": "Jeder gerollte Kilometer nimmt dem Stein denselben Bruchteil seines Volumens. Sternberg beschrieb so die Breite der Steine; für das Volumen gilt es nach Versuchen von Gábor Domokos und anderen von der ersten Ecke an.",
+        "width": "Zuerst verschwinden nur die Ecken, und die Breite bleibt. Sobald die Kugel übrig ist, die in den Würfel passt, wird auch die Breite kleiner. Diese Kugel hat noch 52 % des Volumens.",
+        "example": "Bei 2 m Tiefe und 3 % Gefälle rollt an der Quelle ein Block von 774 mm. Bei Kilometer 100 sind es noch 44 mm, vor dem Meer 2.6 mm.",
+        "meander_link": "Im flachen Tal legt der Fluss sich selbst in Schlingen:"
+      },
+      "symbols": {
+        "Dmax": "Breite des grössten Steins, der rollt, in m",
+        "h": "Tiefe des Wassers, in m",
+        "S": "Gefälle: Meter Höhe auf einen Meter Weg, eine reine Zahl",
+        "w": "Sinkgeschwindigkeit in ruhigem Wasser, in m/s",
+        "D": "Breite des Korns, in m",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "nu": "Zähigkeit des Wassers, ein Millionstel m²/s",
+        "V": "Volumen des Steins, in m³",
+        "V0": "Volumen an der Quelle, in m³",
+        "alpha": "Abnützung der Breite, 0.01 pro km am Anfang der Seite",
+        "x": "gerollter Weg, in km",
+        "b": "Breite des Steins, in m",
+        "b0": "Breite an der Quelle, in m"
+      },
+      "computed": {
+        "river": "Der Fluss ist erfunden: 200 km lang, an der Quelle 3 % steil, und alle 35 km sinkt das Gefälle auf 37 %. Damit entspringt er 1047 m über dem Meer. Das Hochwasser ist überall gleich tief.",
+        "way": "Für jeden Stein sucht der Browser drei Orte: ab wo er nicht mehr schwebt, wo die letzte Ecke weg ist, und wo er so breit ist wie der grösste Stein, der dort noch rollt. Dort bleibt er liegen. Dafür gibt es Formeln, es muss nichts Schritt für Schritt gerechnet werden.",
+        "shape": "Zwischen Würfel und Kugel zeichnen wir einen Körper dazwischen, der gleich breit ist und genau das übrige Volumen hat. Dass aus dem Würfel eine Kugel wird, ist vereinfacht: Echte Flusssteine sind selten kugelrund.",
+        "left_out": "Weggelassen ist vieles: die Zeit, denn ein Stein liegt zwischen zwei Hochwassern lange still; Steine, die zerbrechen; dass Stösse in der steilen Schlucht heftiger sind; kleine Steine, die sich hinter grossen verstecken; und alles, was Hänge und Seitenbäche unterwegs neu hineinwerfen. Dass Körner unter 2 mm sich nicht abnützen, ist unsere Annahme.",
+        "hjulstrom": "Eine ältere Darstellung ist die Kurve von Filip Hjulström aus dem Jahr 1935, mit der Geschwindigkeit des Wassers statt Tiefe und Gefälle. Sie zeigt etwas, das hier fehlt: Liegt feiner Schlamm einmal am Grund, klebt er zusammen, und es braucht wieder schnelleres Wasser, um ihn zu lösen."
+      },
+      "sweet": {
+        "answer": "Rund macht einen Stein der Weg: Ecken stehen vor, also treffen Stösse zuerst sie. Bis die letzte weg ist, hat ein Würfel fast die Hälfte seines Gewichts verloren und ist noch gleich breit. Dass flussabwärts immer kleinere Steine liegen, macht bei dem Fluss und der Abnützung, die wir gewählt haben, vor allem das Gefälle. Je flacher der Fluss, desto schwächer zieht das Wasser, und die grossen Steine bleiben zurück.",
+        "both": "In unserem Fluss sieht man beides am Stein von 200 mm. Bis er bei Kilometer 61 liegen bleibt, sinkt das, was das Hochwasser rollen kann, von 774 auf 135 mm, auf weniger als ein Fünftel. Der Stein selbst ist nur um ein Drittel schmaler geworden, hat aber 84 % seines Gewichts verloren: 18 von 21 kg wurden zu Sand und Schlamm. Diese Zahlen gelten für unsere Wahl von Fluss und Abnützung.",
+        "nature": "Wie viel davon Abnützung ist und wie viel Sortieren, ist seit Langem umstritten und hängt von Gestein und Fluss ab. In einem tropischen Bergbach waren die Steine nach rund einem Kilometer rund. Aus Form und Grösse der Steine auf rund zehn Kilometern schlossen die Forschenden mit einem Abnützungsmodell: Stösse nahmen ihnen mehr als ein Drittel der Masse, schmaler wurden sie aber vor allem durch das Sortieren. Und in einer Rinne von 21 m Länge, zu kurz für Abnützung, lagen unten feinere Steine als oben.",
+        "mud": "Und der Schlamm? Ein Korn von 0.02 mm braucht in ruhigem Wasser 47 Minuten für einen Meter nach unten. Im Fluss heben es die Wirbel immer wieder an. Erst im Meer kommt es zur Ruhe.",
+        "dunes_link": "Auch der Wind trägt Sand und lässt ihn wieder liegen:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverstones": {
+          "largest": {
+            "title": "An der Quelle rollt ein Block von 774 mm",
+            "setting": "Stein von 200 mm, Abnützung 1 % pro km, 2 m Hochwasser, an der Quelle.",
+            "reads": "«Hier rollt noch bis».",
+            "why": "Prüft, was der Fluss bewegen kann. Von Hand: 2 · 0.03 geteilt durch 1.65 · 0.047 gibt 0.774 m."
+          },
+          "fall": {
+            "title": "Ein Sandkorn sinkt 12.6 cm in der Sekunde",
+            "setting": "Sand von 1 mm, an der Quelle.",
+            "reads": "«Sinkt in ruhigem Wasser».",
+            "why": "Prüft, wann ein Korn schwebt. Die Quelle rechnet mit 9.8 statt 9.81 m/s², darum sind 0.1 % erlaubt."
+          },
+          "first_km": {
+            "title": "Der erste Kilometer nimmt etwa ein Zehntel",
+            "setting": "Stein von 200 mm, Abnützung 3 % pro km, 2 m Hochwasser, Kilometer 1.",
+            "reads": "100 % weniger «Vom Gewicht übrig».",
+            "why": "Prüft die Abnützung an der Abschätzung von Domokos und anderen. Ihr «rund 1 km» ist gerundet, genau wären es 1.17 km; darum sind 15 % erlaubt."
+          },
+          "ball": {
+            "title": "Ohne Ecken bleiben 52 %",
+            "setting": "Stein von 200 mm, Abnützung 1 % pro km, 2 m Hochwasser, Kilometer 21.6.",
+            "reads": "«Vom Gewicht übrig», bei 200 mm Breite.",
+            "why": "Prüft den Ort, an dem aus dem Würfel eine Kugel geworden ist: Sie hat π/6 des Volumens. Der Ort ist auf 0.1 km gerundet, darum sind 0.2 % erlaubt."
+          },
+          "end": {
+            "title": "Der Stein bleibt bei Kilometer 61 liegen",
+            "setting": "Stein von 200 mm, Abnützung 1 % pro km, 2 m Hochwasser, am Ende seines Wegs.",
+            "reads": "Der Kilometer im Satz unter dem Bild.",
+            "why": "Prüft, wie Gefälle und Abnützung zusammenwirken. Ohne Abnützung bliebe der Stein schon bei Kilometer 47 liegen.",
+            "step": "Beide Breiten sinken im Logarithmus geradlinig: die des grössten rollenden Steins um 1/35 pro km, die des runden Steins um 0.01 pro km, aber erst ab Kilometer 21.57, wo die Ecken weg sind. Gleichgesetzt schneiden sich die Geraden bei 61.23 km."
+          },
+          "sand": {
+            "title": "Sand schwebt bis Kilometer 126",
+            "setting": "Sand von 1 mm, 2 m Hochwasser, Kilometer 100.",
+            "reads": "«Rollt ab Kilometer».",
+            "why": "Prüft die Grenze zwischen Schweben und Rollen. Die Tabelle der Quelle nennt ein Korn schon ab der Rouse-Zahl 1.2 nur noch halb schwebend, hier ab etwa Kilometer 75.",
+            "step": "Nach der Quelle rollt ein Korn, sobald seine Rouse-Zahl 2.5 übersteigt, also w grösser ist als 2.5 · 0.4 = 1 mal √(g·h·S). Mit w = 0.1263 m/s ist das bei einem Gefälle von 0.081 % so weit, und dorthin kommt der Fluss bei 126.3 km."
+          }
+        }
+      },
+      "symbols": {
+        "riverstones_D": "Breite des Korns, 0.001 m",
+        "riverstones_Dmax": "Breite des grössten Steins, der rollt, in m",
+        "riverstones_w": "Sinkgeschwindigkeit in ruhigem Wasser, in m/s",
+        "riverstones_left": "Übriger Teil des Volumens, von 0 bis 1",
+        "riverstones_x": "Gesuchter Ort, in km ab der Quelle",
+        "riverstones_x1": "Ort, an dem die letzte Ecke weg ist, in km"
+      }
+    }
+  }
+}

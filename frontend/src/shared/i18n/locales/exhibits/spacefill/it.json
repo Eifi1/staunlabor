@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "spacefill": {
+      "view_ring": "Solidi nello spazio, disposti intorno a uno spigolo verticale comune",
+      "view_block": "Un solido al centro, con un vicino su ognuna delle sue facce",
+      "view_edge": "Gli stessi pezzi visti lungo lo spigolo: i loro angoli e ciò che resta aperto del giro completo",
+      "view_walls": "Superficie di una cella di volume 1: cubo 6, dodecaedro rombico 5,345, ottaedro troncato 5,315, schiuma di Kelvin 5,306, schiuma di Weaire e Phelan 5,288, sfera 4,836",
+      "at": {
+        "blocks": "I cubi si possono impilare fino a riempire lo spazio senza vuoti. Con altri blocchi riesce di rado. Se sia possibile o no, spesso lo rivela già un solo spigolo.",
+        "here": "Qui disponete solidi uguali, pezzo dopo pezzo, intorno a uno spigolo comune. Se il giro si chiude, potete continuare a costruire. Se resta una fessura, non serve né spingere né girare."
+      },
+      "play": {
+        "title": "Disponete solidi intorno a uno spigolo",
+        "hint": "Scegliete un solido e aggiungete un pezzo alla volta. Se il giro si chiude, il pulsante accanto aggiunge un vicino su ogni faccia.",
+        "start": "Gira",
+        "to_ring": "Solo lo spigolo",
+        "to_block": "Circonda tutto",
+        "kit": "Blocco",
+        "kits": {
+          "tetrahedron": "Tetraedro",
+          "cube": "Cubo",
+          "octahedron": "Ottaedro",
+          "dodecahedron": "Dodecaedro",
+          "icosahedron": "Icosaedro",
+          "rhombic": "Dodecaedro rombico",
+          "truncated": "Ottaedro troncato",
+          "mixed": "Tetraedri e ottaedri"
+        },
+        "count": "Pezzi intorno allo spigolo",
+        "count_hint": "Tanti pezzi condividono lo spigolo. Oltre il fine corsa non ce ne sta nessun altro.",
+        "pull": "Distanza, in spigoli",
+        "pull_hint": "Allontana i pezzi per poter guardare dentro. Uno spigolo è lungo 1.",
+        "yaw": "Girarci intorno",
+        "yaw_hint": "Gira solo il vostro sguardo. Nei pezzi non cambia nulla.",
+        "caption_ring": "La linea verticale è lo spigolo comune. Ogni pezzo ha il colore del suo angolo nel disegno qui sotto.",
+        "caption_block": "Al centro un pezzo, su ognuna delle sue facce un vicino. I vicini davanti sono disegnati trasparenti.",
+        "caption_edge": "Visto dall’alto, lungo lo spigolo: ogni settore è l’angolo di un pezzo. Tratteggiato è ciò che resta aperto.",
+        "filled_tile": "Occupato su 360°",
+        "left_tile": "Resta aperto",
+        "surface_tile": "Superficie con volume 1",
+        "status": {
+          "room": "Pezzi inseriti: {{n}}. Restano aperti {{left}}°, il prossimo pezzo richiede {{next}}°.",
+          "crack": "Pezzi inseriti: {{n}}. Restano aperti {{left}}°, un altro pezzo richiederebbe {{next}}°. Questo solido da solo non riempie lo spazio.",
+          "closed": "Pezzi inseriti: {{n}}. Insieme fanno esattamente 360° e il giro è chiuso. Questi blocchi riempiono lo spazio.",
+          "block": "Il pezzo al centro ha su ogni faccia un vicino uguale. Si continua così in tutte le direzioni.",
+          "block_mixed": "L’ottaedro al centro ha un tetraedro su ognuna delle sue 8 facce. Negli angoli che restano entrano altri ottaedri.",
+          "pulled": "Qui i pezzi sono allontanati per poter guardare dentro."
+        }
+      },
+      "model": {
+        "angle": "Due facce che si incontrano in uno spigolo formano un angolo all’interno del solido. Nel cubo è di 90°, nel tetraedro di 70,53°. Lo si legge da due frecce perpendicolari alle facce e rivolte verso l’esterno.",
+        "dihedral": "Più le due frecce divergono, più lo spigolo è acuto. Nel tetraedro il coseno dell’angolo è un terzo.",
+        "round": "I solidi disposti intorno a uno spigolo si dividono il giro completo di 360°. Se avanza qualcosa, lì c’è un vuoto.",
+        "crack": "Cinque tetraedri richiedono 352,64° e restano 7,36°. Tre dodecaedri lasciano 10,30°, tre ottaedri 31,59° e due icosaedri 83,62°. Solo con quattro cubi non resta nulla.",
+        "flat": "Uno spigolo può anche trovarsi in mezzo alla faccia di un vicino. Allora restano da riempire 180°. Nemmeno questo riesce con uno di questi quattro angoli. Perciò, dei cinque solidi regolari, solo il cubo riempie lo spazio da solo.",
+        "two": "Insieme si può di più. Gli angoli del tetraedro e dell’ottaedro sommano esattamente a 180°. E se a un ottaedro si tagliano le sei punte, si ottiene l’ottaedro troncato, con otto esagoni e sei quadrati.",
+        "mixed": "Due tetraedri e due ottaedri, alternati, chiudono il giro: 70,53° e 109,47°, due volte ciascuno.",
+        "truncated": "Con gli ottaedri troncati si incontrano tre pezzi a ogni spigolo. Uno vi ha 109,47° tra due esagoni, due vi hanno 125,26° tra un esagono e un quadrato. Senza arrotondare fanno esattamente 360°.",
+        "proof": "L’angolo può solo escludere un solido. Che gli altri riempiano davvero lo spazio lo mostra la costruzione stessa: il cubo, il dodecaedro rombico e l’ottaedro troncato si spostano attraverso ogni loro faccia senza girarli, e ogni copia combacia esattamente con la successiva."
+      },
+      "computed": {
+        "solved": "La pagina calcola con formule chiuse, senza passi di tempo. Conosce i vertici di ogni solido, ne ricava le facce e gli angoli e dispone i pezzi uno dopo l’altro intorno allo spigolo. Tutti gli spigoli hanno la stessa lunghezza.",
+        "surface": "Questa è la superficie di un solido portato a volume 1. Il cubo ha 6, l’ottaedro troncato 5,315.",
+        "foams": "I valori delle due schiume con pareti curve vengono dalla letteratura; la pagina non li ricalcola. All’icosaedro basterebbe perfino 5,148, ma non riempie lo spazio.",
+        "left_out": "Sono tralasciate le mescolanze di altri solidi e i blocchi che per riempire lo spazio vanno girati o specchiati. I blocchi veri hanno inoltre spigoli arrotondati e un po’ di gioco; una fessura stretta come quella di cinque tetraedri perciò si nota appena."
+      },
+      "sweet": {
+        "answer": "Senza vuoti si uniscono i cubi, i dodecaedri rombici e gli ottaedri troncati, e anche i tetraedri insieme agli ottaedri. Non sono tutti: anche i mattoni e le colonne esagonali riempiono lo spazio. I tetraedri da soli non ci riescono, per quanto sembri buono il risultato.",
+        "aristotle": "Proprio in questo sbagliò Aristotele. Nella sua opera Sul cielo si legge che solo due solidi riempiono lo spazio: la piramide e il cubo. Per piramide si intende il tetraedro regolare. Nel XV secolo Regiomontano avrebbe contraddetto Averroè, il commentatore di Aristotele; lo scritto è perduto. L’impacchettamento di tetraedri più denso trovato finora riempie l’85,63 % dello spazio.",
+        "foam": "Quale suddivisione senza vuoti in celle di uguale grandezza richiede meno parete? Lo chiese Lord Kelvin nel 1887, pensando alla schiuma di sapone. La sua proposta fu l’ottaedro troncato con pareti leggermente curve. La curvatura fa risparmiare poco meno dello 0,2 %.",
+        "weaire": "Per più di cento anni nessuno trovò di meglio. Nel 1993 Denis Weaire e Robert Phelan trovarono al computer una schiuma con due tipi di celle, a 12 e 14 facce, che fa risparmiare un altro 0,3 %. Se si possa fare ancora meglio non è dimostrato. Se si richiedono pareti piane e solo copie spostate di un unico solido, vince l’ottaedro troncato, secondo un preprint del 2026.",
+        "ice": "La chimica conosce lo stesso motivo. In una forma di idrato di gas, per esempio con metano, molecole d’acqua stanno ai vertici di queste celle e il gas è racchiuso nelle gabbie.",
+        "honeycomb_link": "Le api hanno la stessa domanda nel piano:",
+        "packing_link": "Le sfere lasciano sempre vuoti. Quanto pochi possono essere:"
+      },
+      "walls": {
+        "axis": "Superficie di una cella di volume 1",
+        "cube": "Cubo",
+        "rhombic": "Dodecaedro rombico",
+        "truncated": "Ottaedro troncato",
+        "kelvin": "Schiuma di Kelvin, curva",
+        "weaire": "Schiuma di Weaire e Phelan",
+        "ball": "Sfera (lascia vuoti)",
+        "caption": "Più a sinistra significa meno parete. L’asse non comincia da zero. Per la schiuma di Weaire e Phelan è la media delle sue celle."
+      },
+      "symbols": {
+        "theta": "angolo all’interno del solido tra due facce a uno spigolo",
+        "normals": "frecce di lunghezza 1, perpendicolari alle due facce, verso l’esterno",
+        "n": "numero di pezzi intorno allo spigolo",
+        "delta": "angolo che resta aperto",
+        "thetaT": "angolo del tetraedro",
+        "thetaO": "angolo dell’ottaedro",
+        "theta66": "angolo tra due esagoni",
+        "theta46": "angolo tra un quadrato e un esagono",
+        "s": "superficie con volume 1",
+        "A": "superficie del solido",
+        "V": "volume del solido"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacefill": {
+          "tetrahedra": {
+            "title": "Cinque tetraedri",
+            "setting": "Cinque tetraedri intorno a uno spigolo.",
+            "reads": "L’angolo aperto come parte del giro completo.",
+            "why": "Verifica la fessura con il dato di un matematico: 0,020433 del giro."
+          },
+          "dodecahedra": {
+            "title": "Tre dodecaedri",
+            "setting": "Tre dodecaedri intorno a uno spigolo.",
+            "reads": "L’angolo del dodecaedro e ciò che tre di essi lasciano aperto.",
+            "why": "Verifica il vuoto dei dodecaedri: 10,305°.",
+            "step": "La fonte dà l’angolo allo spigolo. Tre di questi si sottraggono da 360°."
+          },
+          "mixed": {
+            "title": "Tetraedri e ottaedri",
+            "setting": "Due di ciascuno, alternati intorno a uno spigolo.",
+            "reads": "La somma dei quattro angoli.",
+            "why": "Verifica che il giro si chiuda: 360°.",
+            "step": "Le fonti danno entrambi gli angoli e dicono che i due solidi insieme riempiono lo spazio. Allo spigolo ce ne sono due di ciascuno e i loro angoli si sommano."
+          },
+          "truncated": {
+            "title": "Tre ottaedri troncati",
+            "setting": "Tre ottaedri troncati intorno a uno spigolo.",
+            "reads": "La somma dei tre angoli.",
+            "why": "Verifica che il giro si chiuda: 360°.",
+            "step": "A ogni spigolo tra i tre pezzi ci sono due esagoni e un quadrato. Un pezzo sta quindi tra due esagoni e due stanno tra un esagono e un quadrato."
+          },
+          "rhombic": {
+            "title": "Parete del dodecaedro rombico",
+            "setting": "Un dodecaedro rombico, circondato da ogni lato.",
+            "reads": "Superficie con volume 1.",
+            "why": "Verifica area e volume con la letteratura: 5,345."
+          },
+          "least": {
+            "title": "Parete dell’ottaedro troncato",
+            "setting": "Un ottaedro troncato, circondato da ogni lato.",
+            "reads": "Superficie con volume 1.",
+            "why": "Verifica area e volume con il teorema del preprint: 5,315."
+          }
+        }
+      },
+      "symbols": {
+        "spacefill_delta": "angolo che resta aperto",
+        "spacefill_theta": "angolo del solido allo spigolo",
+        "spacefill_sum": "somma degli angoli intorno allo spigolo",
+        "spacefill_s": "superficie con volume 1",
+        "spacefill_A": "superficie del solido",
+        "spacefill_V": "volume del solido"
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "atommilk": {
+      "at": {
+        "clinic": "Pour des images de l’intérieur du corps, une clinique a souvent besoin de technétium 99m. Il trahit sa place par des rayons gamma, mais après six heures la moitié s’est déjà désintégrée. Personne ne peut en faire provision.",
+        "page": "C’est pourquoi une petite colonne de molybdène 99 s’y trouve. Il en naît sans cesse du technétium neuf, que de l’eau salée emporte. Les spécialistes appellent l’appareil une vache et le rinçage la traite. Ici, c’est vous qui trayez, pendant une semaine."
+      },
+      "view_cow": "À gauche la colonne avec quatre cents atomes, à droite le flacon avec la dernière portion",
+      "view_week": "Le cours de la semaine : les désintégrations du molybdène et du technétium dans la colonne, avec un trait à l’heure actuelle",
+      "view_growth": "Après la traite : combien d’atomes de technétium 99m naissent et combien se désintègrent ; les lignes se croisent où la colonne est la plus pleine",
+      "chart": {
+        "column": "Colonne",
+        "flask": "Flacon",
+        "mother": "Molybdène 99",
+        "fresh": "Technétium 99m",
+        "spent": "épuisé",
+        "in_column": "Technétium 99m, colonne",
+        "born": "naissent",
+        "die": "se désintègrent"
+      },
+      "play": {
+        "title": "Trayez pendant une semaine",
+        "hint": "Laissez filer le temps et regardez la colonne se remplir à nouveau. Mettez ensuite l’horloge sur 0 et trayez à la main : comment obtenir la plus grande portion, et comment le plus au total ?",
+        "milk": "Traire",
+        "every": "Traire à l’horloge, toutes les",
+        "every_hint": "Sur 0, personne ne trait à part vous. Le rythme vaut pour toute la semaine, y compris les heures déjà passées.",
+        "hours": "Temps depuis le début de la semaine",
+        "hours_hint": "Une semaine a 168 heures. En lecture, trois heures passent chaque seconde.",
+        "caption": "Quatre cents atomes, tirés au sort un à un, en représentent un nombre inimaginable. « Épuisé » : le technétium 99, qui ne rayonne presque plus. Le flacon ne montre que la dernière portion.",
+        "week_caption": "Désintégrations en milliards par seconde (GBq). En pâle : la suite, si le rythme ne change pas. Chaque point est une portion.",
+        "mother": "Molybdène 99 dans la colonne",
+        "column": "Technétium 99m dans la colonne",
+        "portion": "Dernière portion, fraîche",
+        "flask": "Ce qu’il en reste dans le flacon",
+        "total": "Toutes les portions, chacune fraîche",
+        "status": {
+          "start": "Fraîchement rincée : la colonne ne contient pas encore de technétium 99m.",
+          "milked": "Traite à l’instant : {{portion}} GBq sont dans le flacon, la colonne recommence.",
+          "since_start": "Depuis le début de la semaine : {{hours}} h.",
+          "since_milking": "Depuis la dernière traite : {{hours}} h.",
+          "growing": "La colonne est pleine à {{p}} % ; elle le sera le plus dans {{left}} h.",
+          "full": "À 1 % près, la colonne ne sera pas plus pleine pendant ce tour. Un bon moment pour traire.",
+          "past": "Le meilleur moment est passé : il se désintègre plus de technétium 99m qu’il n’en naît. Il reste {{p}} % du maximum de ce tour."
+        }
+      },
+      "model": {
+        "kinds": "Le molybdène 99 a une demi-vie de 66 heures, le technétium 99m de six. Sur cent atomes de molybdène qui se désintègrent, environ 88 deviennent du technétium 99m, les autres passent directement au technétium 99. C’est là que finit aussi le technétium 99m. Le technétium 99 se désintègre si lentement qu’il compte ici comme épuisé.",
+        "chance": "Personne ne sait quand vient le tour d’un atome donné. Dans le dessin, chacun est tiré au sort, si bien que le nombre de gros points varie. Les courbes et les chiffres valent pour la moyenne d’un très grand nombre d’atomes. Comment le hasard donne une courbe lisse, on le voit ici :",
+        "mother": "Le molybdène diminue de moitié toutes les 66 heures. Après un jour, il en reste 78 %, après trois jours 47 %, après une semaine 17 %.",
+        "balance": "Pour le technétium 99m compte ce qui naît moins ce qui se désintègre. Il naît la part p des désintégrations du molybdène. Et plus il y en a déjà, plus il s’en désintègre.",
+        "wash": "La chimie se charge de la séparation : le molybdène, sous forme de molybdate, adhère à l’oxyde d’aluminium, le technétium, sous forme de pertechnétate, bien plus faiblement. L’eau salée n’emporte que le technétium.",
+        "often": "Traire plus souvent donne de plus petites portions, mais davantage au total, car moins de technétium 99m se désintègre dans la colonne. Deux portions le premier jour, à douze heures d’intervalle, font ensemble 1,66 fois l’unique portion après 24 heures, chacune mesurée fraîche.",
+        "chain": "Avec l’uranium, ce ne sont pas deux mais quinze stations qui se suivent :"
+      },
+      "computed": {
+        "solution": "Les deux équations se résolvent exactement. Après la traite, le technétium 99m croît comme la différence de deux courbes : l’une baisse lentement, comme le molybdène, l’autre vite, comme le technétium.",
+        "best": "La colonne est la plus pleine après 22,8 heures. La quantité de molybdène restante ne figure pas dans la formule : le meilleur moment reste le même toute la semaine.",
+        "atoms": "Pour les quatre cents points, un générateur aléatoire tire au sort quand chaque atome se désintègre et ce qu’il devient. Un nouveau départ refait le tirage.",
+        "data": "Les demi-vies, 65,932 et 6,0066 heures, viennent du recueil NUBASE2020, la part de 87,6 % des tables du laboratoire français LNHB, qui la donne à 1,9 point de pourcentage près. Que la colonne commence à 100 GBq est une hypothèse ; avec moins, tous les chiffres seraient réduits dans la même proportion.",
+        "left_out": "Laissé de côté : une vraie traite n’emporte pas tout. Un article de 1976 compte avec 95 %. Ce qui reste compte pour le tour suivant et avance un peu son meilleur moment. Cette page est un modèle, pas un mode d’emploi."
+      },
+      "sweet": {
+        "answer": "La clinique ne fait pas venir le technétium 99m, mais sa mère. Un flacon de technétium 99m seul n’en aurait plus que 6 % après un jour et 0,02 % après trois. Le molybdène dure onze fois plus longtemps et en fournit sans cesse.",
+        "balance": "Pourquoi la colonne ne se remplit-elle pas toujours plus ? Les atomes neufs arrivent presque régulièrement. Mais plus il y en a, plus il s’en désintègre aussi. Après 22,8 heures, il s’en désintègre autant qu’il en naît. Ensuite, les deux baissent.",
+        "caption": "Atomes de technétium 99m, en milliards par seconde (GBq), dans les trois jours après une traite. En gris : de 20 à 27 heures, la colonne garde au moins 99 % du maximum.",
+        "equal": "Au meilleur moment, le bilan est nul : il se désintègre autant d’atomes de technétium qu’il en arrive du molybdène.",
+        "flat": "Le sommet est plat, et c’est la chance des cliniques : un jour correspond presque exactement au meilleur moment. Traire chaque matin à la même heure fait perdre moins d’un millième. Après quatre heures et demie déjà, la colonne est de nouveau à moitié pleine.",
+        "week": "Les portions diminuent quand même, d’un bon cinquième chaque jour, parce que le molybdène lui-même s’épuise. Dans ce modèle, c’est 69 GBq le premier matin et 15 le septième. Voilà pourquoi une nouvelle colonne arrive chaque semaine."
+      },
+      "symbols": {
+        "A1": "désintégrations du molybdène, en milliards par seconde",
+        "A0": "ces désintégrations au début de la semaine",
+        "t": "temps depuis le début de la semaine",
+        "T1": "demi-vie du molybdène 99",
+        "N2": "atomes de technétium 99m dans la colonne",
+        "p": "part des désintégrations du molybdène qui donnent du technétium 99m",
+        "A2": "désintégrations du technétium 99m dans la colonne, en milliards par seconde",
+        "lambda2": "part du technétium 99m qui se désintègre par seconde",
+        "seconds": "temps",
+        "lambdas": "part qui se désintègre par heure, pour le molybdène 99 et le technétium 99m",
+        "Am": "désintégrations du molybdène à la dernière traite",
+        "q": "facteur tiré des deux parts, 1,10",
+        "w": "temps depuis la dernière traite",
+        "best": "attente après laquelle la colonne est la plus pleine"
+      }
+    },
+    "checks": {
+      "cases": {
+        "atommilk": {
+          "fullest": {
+            "title": "La plus pleine après 22,83 heures",
+            "setting": "Personne ne trait ; 22,8 heures depuis le rinçage.",
+            "reads": "Une lettre du Journal of Nuclear Medicine Technology donne 22,83 heures pour le maximum du technétium 99m.",
+            "why": "Vérifie le meilleur moment pour traire. Il ne dépend que des deux demi-vies."
+          },
+          "balance": {
+            "title": "Longtemps sans traite : 0,963 de la mère",
+            "setting": "Personne ne trait pendant une semaine.",
+            "reads": "Au-delà de 60 heures, le LNHB donne un rapport fixe entre les désintégrations du technétium 99m et du molybdène 99 : 0,963, à 0,021 près.",
+            "why": "Vérifie qu’à la fin le technétium 99m diminue au même rythme que le molybdène."
+          },
+          "half_full": {
+            "title": "À moitié pleine après 4,5 heures",
+            "setting": "Personne ne trait ; 4,5 heures depuis le rinçage.",
+            "reads": "Lamson, Hotte et Ice indiquent en 1976 : 4,5 heures après la traite, la moitié du maximum est atteinte.",
+            "why": "Vérifie le début raide de la courbe. La source compte avec des demi-vies un peu plus anciennes."
+          },
+          "three_more": {
+            "title": "Trois heures de patience : 11 % de plus",
+            "setting": "Personne ne trait ; 13 heures depuis le rinçage, comparées à 10.",
+            "reads": "L’exemple de l’article : après une traite à 21 h, traire à 10 h donne 11 % de plus qu’à 7 h.",
+            "why": "Vérifie comment la courbe s’aplatit vers le sommet."
+          },
+          "a_day": {
+            "title": "Après un jour, 93,7 % se sont désintégrés",
+            "setting": "Traite toutes les 48 heures ; 72 heures depuis le début de la semaine, la portion a donc un jour.",
+            "reads": "Wikipédia : en 24 heures, 93,7 % du technétium 99m se désintègrent.",
+            "why": "Vérifie le flacon sans mère : ce qui est rincé ne repousse pas."
+          },
+          "twice": {
+            "title": "Deux fois par jour : 1,66 fois autant",
+            "setting": "Traite toutes les 12 heures, 24 heures depuis le début de la semaine, comparé à une seule fois après 24 heures.",
+            "reads": "Deux portions après 12 heures chacune, divisées par l’unique après 24. Pour la seconde, le molybdène est déjà un peu plus faible.",
+            "why": "Vérifie la somme de plusieurs portions, chacune mesurée fraîche.",
+            "step": "Les demi-vies donnent g(12) = 0,631 et g(24) = 0,714. Après 12 heures, le molybdène garde 0,881 de ses désintégrations. Donc 0,631 · 1,881 / 0,714 = 1,66."
+          }
+        }
+      },
+      "symbols": {
+        "atommilk_T1": "demi-vie du molybdène 99",
+        "atommilk_T2": "demi-vie du technétium 99m",
+        "atommilk_A2": "désintégrations du technétium 99m dans la colonne, w heures après la traite",
+        "atommilk_w": "temps depuis la dernière traite",
+        "atommilk_best": "attente après laquelle la colonne est la plus pleine",
+        "atommilk_pair": "désintégrations du molybdène 99 et du technétium 99m",
+        "atommilk_p": "part des désintégrations du molybdène qui donnent du technétium 99m",
+        "atommilk_g": "ce qui repousse en w heures, à un facteur fixe près"
+      }
+    }
+  }
+}

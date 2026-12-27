@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "cupphone": {
+      "at": {
+        "cups": "Dos vasos de papel y un hilo de algodón entre ellos: este teléfono no necesita nada más, ni siquiera electricidad. Una persona habla en voz baja dentro de un vaso, la otra se acerca el segundo al oído.",
+        "taut": "El hilo debe estar tenso y no tocar nada. Déjelo colgar flojo, o sujételo por el centro, y la conversación se acaba.",
+        "you": "Aquí ve a la vez los dos caminos de la voz, el del hilo y el del aire. Tire después tan fuerte como pueda: ¿ayuda?"
+      },
+      "view_scene": "Dos personas con un vaso cada una y el hilo entre ellas; un tirón recorre el hilo mientras el sonido se extiende en círculos por el aire",
+      "view_levels": "Con qué nivel llega la voz a cada distancia: por el hilo baja despacio, por el aire en picado",
+      "view_pull": "Cuánto del sonido de un vaso llega al otro según el tiro del hilo: lo máximo con unos 0,6 a 1 N",
+      "scene": {
+        "time": "Tiempo: {{n}} ms",
+        "thread": "Hilo: {{n}} dB",
+        "air": "Aire: {{n}} dB",
+        "nothing": "Hilo: nada"
+      },
+      "chart": {
+        "axis_distance": "Distancia, m",
+        "axis_pull": "Tiro, N",
+        "thread": "por el hilo",
+        "air": "por el aire",
+        "levels_caption": "Los puntos son su teléfono. La línea discontinua en 30 dB representa un entorno silencioso; ese límite lo hemos supuesto nosotros. Si el hilo está sujeto o flojo, falta su línea. Si un hilo más largo quedara en el suelo, la línea termina allí.",
+        "pull_caption": "Nivel en el vaso de quien escucha respecto al vaso de quien habla, con 7,5 m de hilo. Nueve valores que hemos leído, con una precisión de 1 dB más o menos, en la curva que Onizuka trazó por sus puntos medidos en la figura 8. Algunos puntos quedan a unos 2 dB de ella."
+      },
+      "play": {
+        "title": "Hable en voz baja",
+        "hint": "Mire primero qué camino es más rápido y qué llega al oído. Sujete luego el hilo y, al final, tire con fuerza.",
+        "caption": "Un sonido, muy ralentizado: en la película el camino por el aire dura siempre seis segundos. El tirón del hilo está muy ampliado. El anillo alrededor de la cabeza indica que el sonido ha llegado y destaca del silencio. Las alturas están a escala, la distancia está comprimida.",
+        "thread": "El hilo está",
+        "pull": "Tiro del hilo",
+        "pull_hint": "1 N es más o menos el peso de una tableta de chocolate de 100 g.",
+        "length": "Longitud del hilo",
+        "length_hint": "El hilo se midió de 5 a 60 m. Más allá seguimos calculando de la misma manera.",
+        "level": "Voz a 1 m",
+        "level_hint": "30 dB son un susurro, 60 dB una conversación corriente. De un susurro un hilo real trae menos de lo que se indica aquí: es rico en tonos agudos.",
+        "thread_db": "En el oído por el hilo",
+        "air_db": "En el oído por el aire",
+        "thread_ms": "Llegada por el hilo",
+        "air_ms": "Llegada por el aire",
+        "pluck_ms": "Una pulsación llegaría en",
+        "pluck_note": "a través del hilo, no a lo largo",
+        "sag": "Flecha en el centro",
+        "unsteady": "con tan poco tiro, la onda fue inestable en la medición",
+        "threads": {
+          "free": "tenso",
+          "held": "sujeto",
+          "slack": "flojo"
+        },
+        "status": {
+          "heard": "En el modelo el hilo lleva la voz al oído con unos {{thread}} dB. Por el aire llegarían unos {{air}} dB, que se perderían en el silencio supuesto.",
+          "both": "En el modelo el hilo lleva la voz al oído con unos {{thread}} dB. También por el aire se oye, con unos {{air}} dB.",
+          "faint": "El hilo transmite, pero solo llegan unos {{thread}} dB: demasiado poco para el silencio supuesto. Por el aire serían unos {{air}} dB.",
+          "slack": "El hilo está flojo. El vaso solo mueve el extremo suelto y no llega nada. Por el aire serían unos {{air}} dB.",
+          "ground": "Tan largo y con tan poco tiro, el hilo toca el suelo en el centro, y en el modelo nada pasa por allí. Con este tiro quedaría libre hasta una longitud de {{longest}} m. Por el aire serían unos {{air}} dB.",
+          "held": "La mano sujeta el hilo y, en el modelo, detrás de ella no llega nada. Por el aire serían unos {{air}} dB."
+        }
+      },
+      "model": {
+        "along_intro": "La voz hace temblar el fondo del vaso, y el fondo tira del hilo: unas veces algo más, otras algo menos. Este más y menos de tiro recorre el hilo. Sus partículas se mueven en la dirección en que avanza la onda; eso se llama onda longitudinal. El sonido en el aire también lo es.",
+        "along": "Una onda longitudinal es rápida en un material rígido y ligero. El tiro del hilo no aparece en la fórmula.",
+        "along_numbers": "En hilo de algodón se midieron 3230 m/s, algo más de nueve veces los 343 m/s del aire. En 30 m son 9,3 ms en lugar de 87 ms.",
+        "across": "Si se pulsa el hilo, corre otra onda, transversal a él como en una cuerda de guitarra. Se vuelve más rápida al tirar más.",
+        "across_numbers": "Con un tiro de 1 N tardaría 244 ms en recorrer 30 m. Cuando Onizuka tiró más fuerte, el eco del hilo volvió igual de rápido. Así pues, la voz corre a lo largo.",
+        "air_intro": "En el aire el sonido se extiende hacia todos lados. La misma energía se reparte en una esfera cada vez mayor.",
+        "air": "El nivel por el aire: baja 6 dB cada vez que se duplica la distancia. A 30 m la intensidad es una novecientava parte de la que hay a 1 m.",
+        "thread_intro": "En el hilo no hay lados hacia los que la onda pueda extenderse. Solo pierde lo que se traga el propio hilo: 0,1 dB por metro, según la medición. Al cabo de 30 m queda aún la mitad de la energía.",
+        "thread": "El nivel por el hilo. Los 26 dB son la ventaja dentro del vaso: su fondo está, según nuestra suposición, a solo 5 cm de la boca. El término e(T) reúne los dos vasos y los primeros 7,5 m de hilo; procede de la medición.",
+        "thread_numbers": "Una voz de 45 dB tiene 71 dB en el vaso. Los vasos y el hilo quitan unos 6 dB con 1 N y 30 m, y quedan 65 dB. Por el aire serían 15 dB.",
+        "sag_intro": "Un hilo pesa y siempre cuelga un poco. Donde toca el suelo, el movimiento se pierde.",
+        "sag": "La flecha en el centro: crece con el cuadrado de la longitud y disminuye con el tiro.",
+        "sag_numbers": "Con 1 N el hilo cuelga 7 cm en 30 m y 81 cm en 100 m. Si ambos sostienen los vasos a 1,2 m de altura, toca el suelo a partir de 122 m."
+      },
+      "symbols": {
+        "c": "velocidad de la onda longitudinal",
+        "E": "rigidez del material del hilo (módulo de Young)",
+        "rho": "densidad del material del hilo",
+        "v": "velocidad de la onda transversal",
+        "T": "tiro del hilo",
+        "mu": "masa del hilo por metro",
+        "SA": "nivel en el oído por el aire",
+        "S": "nivel de la voz a 1 m",
+        "L": "longitud del hilo, distancia entre las personas",
+        "SF": "nivel en el oído por el hilo",
+        "e": "nivel en el segundo vaso respecto al primero, con 7,5 m de hilo",
+        "d": "flecha en el centro",
+        "g": "aceleración de la gravedad"
+      },
+      "computed": {
+        "source": "Todo lo que hace aquí el hilo se apoya en un trabajo: en 1986 Shiro Onizuka midió en Osaka teléfonos de vasos de papel e hilo de algodón, con un altavoz en un vaso y micrófonos en ambos. Otros hilos y vasos dan otros números. Una segunda serie del mismo trabajo se aparta de nuestro cálculo hasta 5 dB.",
+        "chosen": "Hemos supuesto los 5 cm entre la boca y el fondo del vaso, la altura de 1,2 m y los 30 dB del entorno silencioso. Que una boca tan cercana radie como un punto es una idea tosca; por eso los 26 dB son una estimación. Para el camino por el aire calculamos como si la persona hablara sin vaso delante de la boca.",
+        "pitch": "Los niveles valen para tonos de 100 a 1000 Hz. Por encima, el hilo empeoró deprisa en la medición. Por eso una voz suena más apagada por el hilo, y un susurro, que contiene muchos siseos más agudos, llega más débil de lo calculado.",
+        "left_out": "No se tienen en cuenta el suelo, las paredes ni el viento en el camino por el aire. Un roce ligero dejaría pasar algo en la realidad; nuestra mano sujeta el hilo con firmeza."
+      },
+      "sweet": {
+        "answer": "El vaso recoge la voz antes de que se disperse. Su fondo la convierte en tirar y aflojar del hilo, y eso recorre el hilo hasta el otro vaso. El fondo de este se mueve al mismo ritmo y lo convierte de nuevo en sonido. El truco es el hilo como camino estrecho: lo que en el aire se pierde hacia todos lados, en él permanece junto.",
+        "account": "Con 30 m y un tiro de 1 N, el hilo trae en el modelo unos 49 dB más que el aire. De ellos, 26 dB se deben a que el vaso está tan cerca de la boca y 29,5 dB a que el sonido no se extiende. Unos 6 dB se pierden de nuevo en los vasos y el hilo.",
+        "along": "El hilo debe estar tenso porque solo puede tirar, no empujar. Si cuelga flojo, el vaso no hace más que recoger hilo suelto. Si una mano lo sujeta, el movimiento se queda en ella.",
+        "pull": "Pero más tenso no es mejor. En la medición, lo que más llegó fue con unos 0,6 a 1 N, el peso de 60 a 100 g; el propio Onizuka habla de unos 100 g. Si en vez de 1 N se tira con 9,8 N, el peso de un kilogramo, llegan 18 dB menos. La medición por sí sola no permitía decir por qué. Onizuka supone que el fondo de un vaso demasiado tirante apenas vibra y que un hilo demasiado flojo tiene holgura.",
+        "far": "¿Y hasta dónde alcanza? En una prueba junto a un río, Onizuka aún entendió con claridad el habla a 800 m. Entonces se rompió el hilo.",
+        "whisper": "También dos grandes parábolas mantienen junto un susurro, sin hilo alguno:",
+        "string": "Y esta es la otra onda, la transversal al hilo:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cupphone": {
+          "echo": {
+            "title": "El eco en el hilo: 37,4 ms",
+            "setting": "Un hilo tenso de 60,4 m; un sonido breve va y vuelve.",
+            "reads": "Onizuka midió 37,4 ms para la ida y la vuelta, en dos registros.",
+            "why": "Comprueba con qué rapidez corre la voz por el hilo."
+          },
+          "pluck": {
+            "title": "La onda transversal: 175 m/s",
+            "setting": "Un tiro con el peso de 200 g en un hilo de 0,064 g por metro.",
+            "reads": "Onizuka calcula 175 m/s para este hilo y concluye que la voz, mucho más rápida, no corre transversalmente.",
+            "why": "Comprueba la fórmula de la pulsación."
+          },
+          "decay": {
+            "title": "Lo que se traga un metro de hilo",
+            "setting": "El mismo tiro; se comparan 10 m y 60 m de hilo.",
+            "reads": "Onizuka: 0,1 dB por metro corresponden a una constante de amortiguamiento de 0,023 por metro.",
+            "why": "Comprueba que cada metro de hilo quita la misma proporción."
+          },
+          "doubling": {
+            "title": "El doble de lejos por el aire: 6,02 dB menos",
+            "setting": "Una voz de 45 dB, oída a 30 m y a 60 m.",
+            "reads": "Según Wikipedia, la presión sonora de una fuente puntual se reduce a la mitad al doble de distancia; el nivel baja 6,02 dB.",
+            "why": "Comprueba el camino por el aire."
+          },
+          "sag": {
+            "title": "La flecha: 7,3 cm",
+            "setting": "30 m de hilo, con un tiro de 1 N.",
+            "reads": "Según Wikipedia, un cable con carga uniforme cuelga en parábola: y = w/(2T)·x².",
+            "why": "Comprueba cuándo el hilo toca el suelo.",
+            "step": "En la parábola se pone la mitad de la longitud, 15 m, y el peso del hilo a partir de su masa de 0,066 g por metro. La fórmula vale para una flecha pequeña."
+          },
+          "gain": {
+            "title": "La ventaja sobre el aire: 46,8 dB",
+            "setting": "Una voz de 45 dB, 30 m de hilo, un tiro con el peso de 200 g.",
+            "reads": "La curva de la figura 8 de Onizuka muestra unos −6,5 dB con 200 g; se añaden 0,1 dB por metro y la ley del aire.",
+            "why": "Comprueba todo el cálculo, de la boca al oído.",
+            "step": "De 5 cm a 30 m el aire pierde 55,6 dB. De ahí se restan 6,5 dB por los vasos con 7,5 m de hilo y 2,25 dB por los otros 22,5 m."
+          }
+        }
+      },
+      "symbols": {
+        "cupphone_t": "tiempo de ida y vuelta",
+        "cupphone_L": "longitud del hilo",
+        "cupphone_c": "velocidad de la onda longitudinal",
+        "cupphone_v": "velocidad de la onda transversal",
+        "cupphone_T": "tiro del hilo",
+        "cupphone_mu": "masa del hilo por metro",
+        "cupphone_I": "intensidad tras el trayecto x",
+        "cupphone_I0": "intensidad al principio",
+        "cupphone_a": "constante de amortiguamiento",
+        "cupphone_x": "trayecto en el hilo",
+        "cupphone_dS": "diferencia de los niveles",
+        "cupphone_d": "flecha en el centro",
+        "cupphone_g": "aceleración de la gravedad",
+        "cupphone_G": "ventaja del hilo sobre el aire",
+        "cupphone_e": "nivel en el segundo vaso respecto al primero, con 7,5 m de hilo"
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "threeflips": {
+      "at": {
+        "game": "Nennen Sie drei Würfe einer Münze, zum Beispiel KKZ: Kopf, Kopf, Zahl. Dann nennt die Seite drei andere. Nun wird geworfen, bis eine der beiden Reihen dasteht, drei Würfe direkt hintereinander. Wem sie gehört, der gewinnt.",
+        "question": "Bei nur drei Würfen ist jede Reihe gleich wahrscheinlich. Trotzdem gewinnt die Seite auf Dauer mindestens zwei von drei Spielen, was immer Sie nennen. Um Geld geht es hier nicht."
+      },
+      "view": {
+        "game": "Die beiden Reihen, die Würfe des Spiels und der Anteil der Spiele, die die Antwort gewonnen hat",
+        "first": "Ihre drei",
+        "second": "Die Antwort",
+        "tosses": "Spiel {{game}}, Wurf {{toss}}",
+        "share": "Von der Antwort gewonnen, in %",
+        "games": "gespielte Spiele",
+        "circle": "Alle acht Reihen, jede mit einem Pfeil von der Reihe, die sie am besten schlägt"
+      },
+      "legend": {
+        "won": "von der Antwort gewonnen",
+        "expected": "auf Dauer erwartet"
+      },
+      "play": {
+        "title": "Drei nennen und werfen",
+        "hint": "Wählen Sie Ihre drei. Die Seite antwortet nach ihrer Regel, aber Sie können auch die Antwort selbst wählen. Werfen Sie dann einzeln, oder lassen Sie viele Spiele laufen.",
+        "one": "Ein Wurf",
+        "other": "Andere Würfe",
+        "caption": "Oben die beiden Reihen und dazwischen der Stand in Spielen. Farbig umrandet sind die drei Würfe, die das Spiel entscheiden. Bei langen Spielen fehlen die ersten Würfe.",
+        "first": "Ihre drei",
+        "second": "Die Antwort",
+        "games": "Gespielte Spiele",
+        "status": {
+          "running": "Die Spiele laufen.",
+          "start": "Spiel {{game}}: Noch ist kein Wurf gefallen.",
+          "open": "Spiel {{game}}, Wurf {{toss}}: Noch steht keine der beiden Reihen da.",
+          "first": "Spiel {{game}}, Wurf {{toss}}: {{row}} steht da, Sie gewinnen. Stand: Sie {{you}}, die Antwort {{other}}.",
+          "second": "Spiel {{game}}, Wurf {{toss}}: {{row}} steht da, die Antwort gewinnt. Stand: Sie {{you}}, die Antwort {{other}}."
+        }
+      },
+      "figures": {
+        "won": "Von der Antwort gewonnen",
+        "chance": "Auf Dauer erwartet",
+        "drawn": "Würfe pro Spiel bisher",
+        "length": "Würfe pro Spiel, erwartet",
+        "wait_first": "Würfe, bis Ihre drei allein kommen",
+        "wait_second": "Würfe, bis die Antwort allein kommt"
+      },
+      "sweet": {
+        "answer": "Die Regel: Nehmen Sie das Gegenteil der mittleren Münze und dahinter die ersten beiden Münzen des anderen. Aus KKZ wird so ZKK. Diese Reihe kommt mindestens doppelt so oft zuerst, bei drei gleichen Münzen sogar siebenmal so oft.",
+        "caption": "Jeder Pfeil geht von der besten Antwort zu der Reihe, die sie schlägt. Daneben steht, wie viele Spiele sie gegen eines gewinnt. Farbig umrandet sind die beiden Reihen von oben.",
+        "why": "Die letzten beiden Münzen der Antwort sind die ersten beiden Ihrer Reihe. Bei KKZ brauchen Sie also zuerst zweimal Kopf. Ist vorher auch nur einmal Zahl gefallen, dann steht vor den ersten zwei Köpfen eine Zahl, und ZKK ist schon fertig. Sie gewinnen nur, wenn gleich die ersten beiden Würfe Kopf sind, also eines von vier Spielen.",
+        "opposite": "Davor steht das Gegenteil Ihrer mittleren Münze. So ist das Ende der Antwort nie zugleich ihr eigener Anfang, und Ihre letzten beiden Münzen sind nie die ersten beiden der Antwort. Beides würde ihre Chancen verkleinern, wie die Formel im Hintergrund zeigt.",
+        "circle": "Eine beste Reihe gibt es darum nicht. KKZ verliert gegen ZKK, ZKK gegen ZZK, ZZK gegen KZZ, und KZZ verliert wieder gegen KKZ. Wer zuerst nennt, gewinnt gegen die beste Antwort höchstens eines von drei Spielen."
+      },
+      "model": {
+        "intro": "In diesem Modell ist die Münze fair, und kein Wurf hängt vom vorigen ab. Geworfen wird, bis eine der beiden Reihen dasteht.",
+        "rule": "Die Antwort B auf die Reihe A: das Gegenteil der mittleren Münze, dann die ersten beiden. Die dritte Münze von A spielt für die Regel keine Rolle.",
+        "series": "KKZ gewinnt gegen ZKK nur, wenn vor der ersten Zahl mindestens zweimal Kopf kommt: KKZ, KKKZ, KKKKZ und so weiter. Zusammen ist das ein Viertel.",
+        "leading": "John Conways Leitzahl misst, wie weit das Ende der Reihe X der Anfang der Reihe Y ist. Stimmen alle drei Münzen überein, zählt das 4, bei zwei Münzen 2, bei einer 1. Was zutrifft, wird zusammengezählt.",
+        "odds": "So viele Spiele gewinnt B auf Dauer für jedes, das A gewinnt. Conway gab die Formel ohne Beweis an, andere haben sie bewiesen.",
+        "example": "Für A = {{first}} und B = {{second}} ist AA = {{aa}}, AB = {{ab}}, BB = {{bb}} und BA = {{ba}}. Für die Antwort steht es also {{odds}}.",
+        "wait": "So viele Würfe dauert es im Mittel, bis eine Reihe zum ersten Mal dasteht, wenn man nur auf sie wartet: 14 bei KKK und ZZZ, 10 bei KZK und ZKZ, 8 bei den vier anderen.",
+        "wait_misleads": "Die Wartezeit entscheidet aber nicht, wer gewinnt. KKZ und ZKK brauchen allein beide 8 Würfe, und doch steht es 3 : 1 für ZKK. KZK braucht allein 10 Würfe und ZKK nur 8, aber gegeneinander gewinnen sie gleich oft.",
+        "history": "Walter Penney stellte das Spiel 1969 im Journal of Recreational Mathematics vor, in einem Text von nur zehn Zeilen. Ausführlicher beschrieb es Martin Gardner 1974 im Scientific American.",
+        "dice_link": "Auch bei diesen vier Würfeln gewinnt, wer als Zweiter wählt:",
+        "runs_link": "Wie sich echte Münzwürfe von ausgedachten unterscheiden:"
+      },
+      "symbols": {
+        "A": "die Reihe, die zuerst genannt wird",
+        "B": "die Antwort darauf",
+        "abc": "die drei Münzen von A, jede Kopf oder Zahl",
+        "opposite": "das Gegenteil von b: Zahl für Kopf, Kopf für Zahl",
+        "PA": "Chance, dass A zuerst kommt, ohne Einheit",
+        "XY": "Leitzahl von X mit Y, ohne Einheit",
+        "x": "die drei Münzen von X",
+        "y": "die drei Münzen von Y",
+        "bracket": "1, wenn die Aussage in der Klammer stimmt, sonst 0",
+        "chances": "Chancen, dass A oder B zuerst kommt, ohne Einheit",
+        "numbers": "Leitzahlen von A und B mit sich selbst und miteinander, ohne Einheit",
+        "w": "Würfe, bis A allein zum ersten Mal kommt, im Mittel",
+        "AA": "Leitzahl von A mit sich selbst, ohne Einheit",
+        "length": "Würfe pro Spiel, im Mittel"
+      },
+      "computed": {
+        "exact": "Die erwarteten Werte sind nicht ausgezählt, sondern folgen aus den vier Leitzahlen. Geprüft sind sie für alle 56 Paare von Reihen an einer zweiten Rechnung, die die Würfe einzeln verfolgt.",
+        "length": "So lange dauert ein Spiel im Mittel, je nach den beiden Reihen 5 bis 7 Würfe.",
+        "drawn": "Die gespielten Würfe kommen aus einem Zufallsgenerator mit festem Startwert, für jedes Spiel eigene. Nennen Sie eine andere Reihe, dann werden dieselben Würfe neu gewertet.",
+        "left_out": "Nicht im Modell ist eine Münze, die eine Seite bevorzugt. Fällt sie fast immer auf Kopf, kann sogar der Erste im Vorteil sein. Es fehlen auch längere Reihen und die Spielart mit roten und schwarzen Karten."
+      },
+      "coin": {
+        "heads": "K",
+        "tails": "Z"
+      }
+    },
+    "checks": {
+      "cases": {
+        "threeflips": {
+          "heads": {
+            "title": "ZKK schlägt KKK in 87.5 % der Spiele",
+            "setting": "Ihre drei: KKK. Die Antwort: ZKK.",
+            "reads": "Die Chance der Antwort aus den vier Leitzahlen 7, 0, 4 und 3.",
+            "why": "Prüft die Chance gegen dreimal Kopf. KKK gewinnt nur, wenn gleich die ersten drei Würfe Kopf sind, das ist eines von acht Spielen."
+          },
+          "pair": {
+            "title": "ZKK schlägt KKZ in 75 % der Spiele",
+            "setting": "Ihre drei: KKZ. Die Antwort: ZKK.",
+            "reads": "Die Chance der Antwort aus den vier Leitzahlen 4, 1, 4 und 3.",
+            "why": "Prüft die Chance bei zwei Reihen, die allein gleich lange brauchen. Von Hand: 3/(3 + 1)."
+          },
+          "even": {
+            "title": "KZZ und ZKZ stehen gleich",
+            "setting": "Ihre drei: KZZ. Die Antwort: ZKZ, nicht nach der Regel gewählt.",
+            "reads": "Die Chance der Antwort aus den vier Leitzahlen 4, 1, 5 und 2.",
+            "why": "Prüft ein Paar, bei dem keine Reihe im Vorteil ist. Von Hand: 3/(3 + 3)."
+          },
+          "wait": {
+            "title": "Dreimal Kopf braucht im Mittel 14 Würfe",
+            "setting": "Ihre drei: KKK.",
+            "reads": "Das Doppelte der Leitzahl der Reihe mit sich selbst.",
+            "why": "Prüft die Wartezeit einer Reihe allein. Von Hand: AA = 4 + 2 + 1 = 7, also 14 Würfe."
+          },
+          "length": {
+            "title": "KKK gegen ZKK dauert im Mittel 7 Würfe",
+            "setting": "Ihre drei: KKK. Die Antwort: ZKK.",
+            "reads": "Die Würfe pro Spiel, bis eine der beiden Reihen kommt.",
+            "why": "Prüft die mittlere Länge eines Spiels. Sie ist kürzer als beide Wartezeiten, 14 und 8 Würfe, weil jede der beiden Reihen das Spiel beendet.",
+            "step": "Die Quelle rechnet mit Auszahlungen, die doppelt so gross sind wie die Leitzahlen: 14, 0, 8 und 6. Das ergibt (14 · 8 − 0 · 6)/(14 + 8 − 6) = 112/16 = 7."
+          },
+          "drawn": {
+            "title": "In 4096 Spielen gewinnt KKZ rund zwei Drittel",
+            "setting": "Ihre drei: KZZ. Die Antwort: KKZ. 4096 Spiele mit den Würfen vom Anfang der Seite.",
+            "reads": "Der gezählte Anteil der Spiele, die die Antwort gewinnt.",
+            "why": "Prüft die gezogenen Würfe an der Quote 2 : 1. Bei 4096 Spielen schwankt der Anteil um 1.1 % seines Werts. Erlaubt ist das Dreifache."
+          }
+        }
+      },
+      "symbols": {
+        "threeflips_numbers": "Leitzahlen von A und B mit sich selbst und miteinander, ohne Einheit",
+        "threeflips_w": "Würfe, bis A allein zum ersten Mal kommt, im Mittel",
+        "threeflips_AA": "Leitzahl von A mit sich selbst, ohne Einheit",
+        "threeflips_length": "Würfe pro Spiel, im Mittel",
+        "threeflips_PB": "Chance, dass B zuerst kommt, ohne Einheit"
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "fingerprint": {
+      "view_finger": "A la izquierda, el dedo sobre el sensor con sus puntos marcados; a la derecha, los puntos guardados, como anillos, colocados sobre los leídos",
+      "view_errors": "Cuántos puntos coincidieron en cada intento, arriba con el dedo propio, abajo con dedos ajenos",
+      "view_strangers": "Cuántos puntos de dedos ajenos coinciden: calculados en una sola posición y contados en la mejor posición",
+      "at": {
+        "lines": "La yema del dedo está cubierta de finas crestas de piel. Aquí y allá una termina o se divide en dos. Esos lugares se llaman minucias; aquí son simplemente puntos. Las comparaciones automáticas se basan sobre todo en ellos.",
+        "sensor": "Aquí hay un dedo sobre un sensor. Del dedo propio solo se guarda una lista: 36 puntos, de cada uno el lugar y la dirección de la cresta. Coloque el dedo propio o uno ajeno y decida cuántos puntos deben coincidir.",
+        "drawn": "Todos los dedos salen de un sorteo; ninguno es una huella real. Esta página no lee ni guarda nada de su dedo."
+      },
+      "finger": {
+        "sensor": "sobre el sensor",
+        "compared": "comparado",
+        "caption": "Izquierda: los círculos son finales, los cuadrados bifurcaciones; los lugares borrosos no se leyeron. Derecha: los anillos son los puntos guardados, tan grandes como la tolerancia. Relleno significa que coinciden lugar y dirección."
+      },
+      "errors": {
+        "owner": "Dedo propio: {{out}} de {{tries}} rechazados",
+        "strangers": "Dedos ajenos: {{let_in}} de {{tries}} admitidos",
+        "axis": "puntos que coinciden",
+        "caption": "Cada intento cuenta en el número de puntos que alcanzó. A la derecha de la línea discontinua, la cerradura se abre. Los errores tienen otro color."
+      },
+      "strangers": {
+        "once": "en una sola posición (calculado)",
+        "best": "en la mejor posición (100 dedos ajenos)"
+      },
+      "play": {
+        "title": "Colocar un dedo",
+        "hint": "Coloque el dedo propio y luego uno ajeno. Después deje que se cuenten más intentos y mueva el umbral.",
+        "again": "Dedos nuevos",
+        "who": "¿De quién es el dedo?",
+        "owner": "Propio",
+        "stranger": "Ajeno",
+        "needed": "Puntos necesarios",
+        "needed_hint": "Tantos puntos deben coincidir para que la cerradura se abra.",
+        "read": "Puntos leídos",
+        "read_hint": "Tantos de los 36 puntos distingue el sensor en promedio. Con una huella mala son menos. Después el recuento empieza de nuevo.",
+        "tries": "Intentos de cada tipo",
+        "tries_hint": "Tantas veces se colocó el dedo propio, y tantos dedos ajenos. Se dibuja el último intento.",
+        "agree_tile": "Puntos que coinciden",
+        "needed_tile": "De ellos, necesarios",
+        "strangers_tile": "Ajenos admitidos",
+        "owner_tile": "Dedo propio rechazado",
+        "status": {
+          "count": "Puntos que coinciden: {{agree}}; necesarios: {{needed}}.",
+          "owner_open": "Se reconoce el dedo propio.",
+          "owner_shut": "Se rechaza el dedo propio: un error.",
+          "stranger_shut": "El dedo ajeno se queda fuera.",
+          "stranger_open": "Se admite el dedo ajeno: un error."
+        }
+      },
+      "sweet": {
+        "answer": "En este modelo, el teléfono no reconoce el dedo por la imagen entera. Coloca los puntos guardados sobre los leídos de modo que coincidan tantos como sea posible, y los cuenta. Si son suficientes, se abre.",
+        "twelve": "¿Bastan doce? Si los puntos de un dedo ajeno se colocan una sola vez, según el cálculo de un estudio solo coinciden 1,3 en promedio. Doce o más saldrían más o menos una vez en 2000 millones de casos. Pero la comparación busca la mejor entre muchas posiciones, y muchos dedos tienen crestas de trazado parecido. Así, los 100 dedos ajenos del primer sorteo alcanzan en promedio 7,9 puntos, y 4 de ellos llegan a doce.",
+        "caption": "Dedos ajenos cuando se lee el 80 % de los puntos: proporción de casos con tantos puntos que coinciden.",
+        "choice": "Si se exigen más puntos, es más fácil que los ajenos se queden fuera, pero también que se rechace el dedo propio. Si se lee el 80 % de los puntos, cualquier umbral de 14 a 21 puntos acierta en todos los intentos del primer sorteo. Con el 50 % no lo logra ninguno. Entonces solo queda elegir qué error es menos grave."
+      },
+      "model": {
+        "intro": "La piel tiene crestas y, entre ellas, surcos. Donde se añade una cresta, o bien empieza sola, y se ve un final, o bien empieza un surco en medio de una cresta, y la cresta se bifurca. Ambos son el mismo tipo de lugar, y así se puede dibujar una huella entera con una fórmula.",
+        "lines": "Donde el coseno de ψ es positivo hay una cresta; en lo demás, un surco. La primera parte traza crestas uniformes alrededor de un centro. Cada sumando añade una cresta en su punto. Que allí aparezca un final o una bifurcación resulta de los demás puntos.",
+        "tolerance": "Dos huellas del mismo dedo nunca son del todo iguales: la piel se aprieta y se estira, y el sensor no lo lee todo. Por eso la comparación necesita una tolerancia.",
+        "agree": "Dos puntos coinciden si están como mucho a 0,76 mm uno de otro y sus direcciones difieren como mucho en 22,5°. En un estudio, cada una de estas cosas se cumplía en el 97,5 % de los puntos del mismo dedo.",
+        "chance": "¿Con qué frecuencia coinciden por azar puntos de dedos distintos? El estudio divide la huella en M lugares y reparte en ellos los puntos de ambos dedos como cartas sacadas de una baraja.",
+        "once": "Esta es la probabilidad de que en una sola posición fija coincidan exactamente q puntos: primero deben caer en el mismo lugar, después deben encajar también las direcciones.",
+        "study": "Para dos dedos de 36 puntos cada uno, el estudio da 6,1 · 10⁻⁸ para exactamente doce en común. Con huellas reales y un programa que busca la mejor posición encontró muchos más casos: con huellas de 26 puntos en promedio, 3 de cada 100 pares de dedos distintos tenían diez o más en común.",
+        "phone": "Un teléfono puede usar algo más que puntos. Apple escribe que Touch ID observa también variaciones mínimas causadas por los poros y que no guarda ninguna imagen del dedo. La probabilidad de que un dedo ajeno se confunda con uno guardado sería de 1 entre 50 000. Un código de cuatro cifras se adivina con 1 entre 10 000.",
+        "police": "Para la comparación a mano, en Inglaterra y Gales se exigían hasta 2001 al menos 16 puntos en común; desde entonces ya no rige allí un número fijo. Para Francia, Wikipedia menciona 12. En esa comparación las personas buscan también contradicciones. Este modelo solo cuenta lo que encaja.",
+        "touch_link": "Cómo nota el vidrio que hay un dedo:",
+        "birthday_link": "Por qué entre muchos es más fácil que dos encajen:"
+      },
+      "computed": {
+        "fingers": "Cada dedo es un óvalo de 12,2 mm por 15,3 mm con 36 puntos en lugares sorteados, nunca dos a menos de 1 mm. Son 0,246 por milímetro cuadrado, tantos como dio un recuento en 100 huellas reales. Las crestas rodean un centro o dan la vuelta en un bucle. Que dos de cada tres dedos tengan bucle es una suposición.",
+        "place": "En cada intento el dedo cae girado al azar, hasta 20°, y desplazado, hasta 1 mm; también esto es una suposición. Cada punto leído se corre un poco, de modo que el 97,5 % queda dentro de la tolerancia. Una vez colocado el dedo, empieza la comparación.",
+        "best": "Cada punto guardado se coloca sobre cada punto leído, si para ello basta un giro de 30°. En cada posición se cuenta cuántos puntos encuentran pareja. Vale el número más alto.",
+        "fit": "Por último, la mejor posición se ajusta a todos sus pares mientras eso aporte pares nuevos. No se compara si un punto es un final o una bifurcación: en una huella poco limpia no se distinguen con seguridad.",
+        "picked": "El primer sorteo está elegido, porque su dedo propio tiene un verticilo limpio. Los sorteos nuevos ya no lo están.",
+        "left_out": "Se omiten los puntos falsos, que un sensor ve donde no hay ninguno, el estiramiento de la piel y los arcos y triángulos de las huellas reales. En el centro de un bucle, la fórmula dibuja a veces una cresta demasiado ancha."
+      },
+      "symbols": {
+        "psi": "fase del dibujo de crestas",
+        "d": "distancia al centro del dibujo",
+        "w": "distancia de cresta a cresta, 0,463 mm",
+        "pn": "sentido de giro en el punto n, 1 o −1",
+        "alpha": "ángulo con que se ve el lugar desde el punto n",
+        "xy": "lugar en el dedo",
+        "xyn": "lugar del punto n",
+        "dxy": "distancias entre los dos puntos, a lo ancho y a lo largo",
+        "dtheta": "diferencia entre las dos direcciones",
+        "r0": "tolerancia de lugar, 0,762 mm",
+        "theta0": "tolerancia de dirección, 22,5°",
+        "P": "probabilidad de exactamente q puntos que coinciden",
+        "q": "puntos que coinciden en lugar y dirección",
+        "rho": "puntos que coinciden en lugar",
+        "A": "probabilidad de que ρ puntos caigan en el mismo lugar",
+        "B": "probabilidad de que en q de ellos encaje también la dirección",
+        "M": "lugares en la huella",
+        "mn": "puntos guardados y puntos leídos",
+        "l": "probabilidad de que en el mismo lugar encaje también la dirección, 0,267",
+        "N": "puntos que coinciden en la mejor posición",
+        "phi": "giro de los puntos guardados",
+        "v": "desplazamiento de los puntos guardados",
+        "a": "1 si el punto guardado i encuentra pareja, si no 0"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fingerprint_P": "probabilidad de exactamente q puntos que coinciden",
+        "fingerprint_q": "puntos que coinciden en lugar y dirección",
+        "fingerprint_rho": "puntos que coinciden en lugar",
+        "fingerprint_M": "lugares en la huella",
+        "fingerprint_mn": "puntos guardados y puntos leídos",
+        "fingerprint_l": "probabilidad de que en el mismo lugar encaje también la dirección, 0,267",
+        "fingerprint_area": "superficie de la huella",
+        "fingerprint_w": "distancia de cresta a cresta, 0,463 mm",
+        "fingerprint_r0": "tolerancia de lugar, 0,762 mm",
+        "fingerprint_D": "puntos por superficie",
+        "fingerprint_ab": "mitad del ancho y mitad del alto del óvalo",
+        "fingerprint_mean": "número medio de puntos que coinciden",
+        "fingerprint_psi": "fase del dibujo de crestas",
+        "fingerprint_pn": "sentido de giro en el punto n, 1 o −1"
+      },
+      "cases": {
+        "fingerprint": {
+          "shared": {
+            "title": "Doce puntos en común de 36",
+            "setting": "El sexto dedo ajeno del primer sorteo: en su mejor posición coinciden doce puntos.",
+            "reads": "La probabilidad de exactamente doce puntos que coinciden en una sola posición.",
+            "why": "Comprueba el cálculo del estudio en su ejemplo más conocido, 6,10 · 10⁻⁸. La pequeña desviación se debe a que el estudio da 0,267 redondeado."
+          },
+          "guideline": {
+            "title": "Los doce puntos de un rastro",
+            "setting": "El sexto dedo ajeno del primer sorteo: en su mejor posición coinciden doce puntos.",
+            "reads": "La probabilidad de que los doce puntos de una huella pequeña encajen con doce ajenos.",
+            "why": "Comprueba el mismo cálculo allí donde todo debe encajar. El estudio da 1,22 · 10⁻²⁰."
+          },
+          "cells": {
+            "title": "104 lugares en un sensor pequeño",
+            "setting": "El inicio de la página: el dedo propio, el 80 % de los puntos leídos.",
+            "reads": "La longitud total de las crestas, dividida por el doble de la tolerancia.",
+            "why": "Comprueba en cuántos lugares se divide una huella. El sensor del estudio veía en promedio 28 383 píxeles, es decir, 73,2 mm²."
+          },
+          "density": {
+            "title": "36 puntos en el óvalo",
+            "setting": "El dedo propio, todos los puntos leídos.",
+            "reads": "El número de puntos, dividido por la superficie del óvalo.",
+            "why": "Comprueba si los puntos están aquí tan juntos como en los dedos reales. El recuento dio 0,246 por milímetro cuadrado."
+          },
+          "by_chance": {
+            "title": "En promedio, 1,34 puntos por azar",
+            "setting": "El décimo dedo ajeno del primer sorteo.",
+            "reads": "Puntos guardados por puntos leídos por la probabilidad de lugar y dirección.",
+            "why": "Comprueba de una vez toda la distribución para una sola posición. A mano: 36 · 29 · 0,267/208 = 1,34.",
+            "step": "Cada punto leído cae en el lugar de uno guardado con la probabilidad m/M, y con la probabilidad l encaja entonces también la dirección. Eso vale para cada uno de los n puntos, y los promedios se pueden sumar."
+          },
+          "one_line": {
+            "title": "Una vuelta a un punto: una cresta más",
+            "setting": "El dedo propio, todos los puntos leídos.",
+            "reads": "La fase, sumada una vez alrededor del primer punto, en vueltas enteras.",
+            "why": "Comprueba que cada punto añade exactamente una cresta. Sin un punto dentro del círculo saldría 0.",
+            "step": "En la vuelta, el ángulo respecto al propio punto crece una vuelta entera. Todas las demás partes de la fase regresan a su valor inicial. Una vuelta de la fase es una cresta con su surco."
+          }
+        }
+      }
+    }
+  }
+}

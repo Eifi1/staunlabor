@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "docking": {
+      "at": {
+        "ship": "Un vaisseau vole 5 km derrière une station spatiale, sur la même orbite et à la même vitesse. Sur une route, la chose serait claire : accélérer. Ici, vous disposez pour cela de quatre petites poussées : vers l’avant, vers l’arrière, à l’opposé de la Terre et vers elle.",
+        "page": "Entre-temps, le vaisseau et la station tournent autour de la Terre sans propulsion. Poussez d’abord vers l’avant et attendez un tour. Tout sur cette page est calculé, et l’orbite de la station est supposée être un cercle exact."
+      },
+      "view_scene": "Le chemin du vaisseau vu de la station : l’avant est à droite, la Terre est en bas",
+      "view_chart": "Diagramme : de combien le vaisseau se rapproche pendant la première demi-heure, poussé vers l’avant et freiné",
+      "drawing": {
+        "flight": "sens du vol →",
+        "lap": "tour {{laps}}",
+        "earth": "vers la Terre ↓",
+        "start": "départ",
+        "station": "station",
+        "ship": "vaisseau"
+      },
+      "chart": {
+        "nearer": "plus près qu’au départ (m)",
+        "minutes": "minutes après la poussée",
+        "braked": "freiné",
+        "forwards": "poussé vers l’avant",
+        "caption": "La première demi-heure après une poussée de 0,3 m/s à 400 km d’altitude. L’anneau marque le moment où les deux vaisseaux sont de nouveau aussi loin qu’au départ."
+      },
+      "play": {
+        "title": "Rattraper la station",
+        "hint": "Poussez le vaisseau aussi souvent que vous voulez. Un tour de la Terre dure ici 20 secondes. Vous pouvez arrêter le vol ou régler le temps à la main.",
+        "caption": "L’image vole avec la station, c’est pourquoi celle-ci ne bouge pas. L’avant est à droite, la Terre est en bas. Les flèches montrent où et dans quel sens on a poussé. L’échelle est la même dans les deux directions et change avec le chemin ; le vaisseau et la station sont dessinés bien trop grands.",
+        "push_ahead": "En avant",
+        "push_back": "Freiner",
+        "push_up": "Vers le haut",
+        "push_down": "Vers le bas",
+        "stop": "S’arrêter près de la station",
+        "laps": "Arriver après ces tours",
+        "fit": "Freiner juste assez",
+        "push": "Force d’une poussée",
+        "push_hint": "Ce qu’une poussée change à la vitesse du vaisseau. Elle vaut pour la prochaine poussée.",
+        "time": "Temps depuis la première poussée",
+        "time_hint": "Si vous revenez en arrière et poussez de nouveau, les poussées suivantes sont perdues.",
+        "gap": "Distance au départ",
+        "gap_hint": "La distance du vaisseau derrière la station. Tout changement recommence le vol.",
+        "height": "Altitude de la station",
+        "height_hint": "Au-dessus du sol. Plus elle est haute, plus un tour dure longtemps. Tout changement recommence le vol.",
+        "ahead_tile": "Devant la station (moins : derrière)",
+        "up_tile": "Au-dessus de la station (moins : en dessous)",
+        "speed_tile": "Vitesse par rapport à la station",
+        "spent_tile": "Poussé jusqu’ici",
+        "brake_tile": "Freinage adapté",
+        "both_tile": "… avec la poussée d’arrêt",
+        "hurry_tile": "En 10 minutes, les deux poussées",
+        "lap_tile": "Un tour",
+        "status": {
+          "waiting": "Le vaisseau vole {{gap}} km derrière la station. Sans poussée, la distance reste la même.",
+          "there": "Arrivé, après {{min}} minutes : le vaisseau est à moins de 50 m de la station et se déplace à {{v}} m/s par rapport à elle. Il ne reste qu’à s’arrêter.",
+          "moored": "Réussi : le vaisseau vole à côté de la station.",
+          "over": "Après {{laps}} tours, le vaisseau est à {{km}} km de la station. Le vol s’arrête ici.",
+          "past": "Le vaisseau est maintenant devant la station.",
+          "same": "Le vaisseau est aussi loin qu’au départ.",
+          "nearer_above": "Le vaisseau est plus près qu’au départ et plus haut que la station.",
+          "nearer_below": "Le vaisseau est plus près qu’au départ et plus bas que la station.",
+          "farther_above": "Le vaisseau est plus loin qu’au départ et plus haut que la station.",
+          "farther_below": "Le vaisseau est plus loin qu’au départ et plus bas que la station.",
+          "nearer_level": "Le vaisseau est plus près qu’au départ et à la même hauteur que la station.",
+          "farther_level": "Le vaisseau est plus loin qu’au départ et à la même hauteur que la station."
+        }
+      },
+      "model": {
+        "intro": "En orbite, la vitesse et l’altitude vont ensemble. Une poussée vers l’avant élève l’orbite, et sur l’orbite plus haute un tour dure plus longtemps : le vaisseau prend du retard. Freiner abaisse l’orbite, le tour raccourcit et le vaisseau rattrape son retard. Après chaque tour, il repasse à l’endroit de la poussée, mais plus tôt ou plus tard que la station.",
+        "shift": "Voilà de combien une poussée décale le vaisseau à chaque tour. Le signe moins est toute la surprise : poussé vers l’avant, il recule.",
+        "numbers": "À 400 km d’altitude, un tour dure 92,6 minutes. Une poussée de 0,3 m/s vers l’avant, plus lente qu’une promenade, coûte 5,0 km pendant ce temps. De 5 km de distance on passe à 10.",
+        "brake": "Voilà de combien il faut freiner pour rattraper la distance en un, deux ou trois tours. Pour 5 km en un tour, il faut 0,30 m/s, en trois tours 0,10 m/s. La patience économise le carburant.",
+        "height": "Voilà de combien le vaisseau est au-dessus ou au-dessous de la station après un demi-tour. Pour 0,3 m/s, c’est 1061 m.",
+        "front": "En chemin, le vaisseau freiné passe sous la station, prend 127 m d’avance sur elle, puis revient vers elle par l’avant. Là, il lui faut une deuxième poussée, aussi forte et vers l’avant. Les deux ensemble font 0,60 m/s.",
+        "motion": "Voilà comment le vaisseau se déplace, vu de la station. S’il monte, il est dévié vers l’arrière ; s’il prend du retard, il descend ; et s’il est plus haut, il est entraîné plus haut encore. Ce sont les équations de Clohessy et Wiltshire, de 1960.",
+        "updown": "Une poussée à l’opposé de la Terre n’aide pas non plus : avec 0,3 m/s, le vaisseau est un bon kilomètre plus loin derrière après un demi-tour, et de nouveau là où il était après un tour entier. Une poussée vers la Terre le rapproche pendant un demi-tour, puis le ramène.",
+        "hurry": "Avec beaucoup de force, on peut aussi aller plus vite. Pour franchir les 5 km en 10 minutes, il faut 17,6 m/s pour les deux poussées ensemble, 29 fois plus que pour le trajet en un tour, et il faut viser en biais vers le bas.",
+        "real": "Les vrais vaisseaux n’arrivent pas en deux poussées. Ils sont lancés sur une orbite plus basse, y rattrapent leur retard et s’approchent à la fin par de nombreux petits pas surveillés. Ce jeu ne connaît pas non plus l’amarrage : on compte ici comme arrivé à moins de 50 m.",
+        "orbit": "Pourquoi un objet assez rapide tombe tout autour de la Terre :",
+        "weightless": "Pourquoi tout flotte dans la station :",
+        "slingshot": "Où une sonde accélère sans carburant :"
+      },
+      "symbols": {
+        "ds": "décalage le long de l’orbite en un tour, positif vers l’avant",
+        "T": "durée d’un tour",
+        "dv": "poussée le long de l’orbite, positive vers l’avant",
+        "brake": "force du freinage",
+        "L": "distance derrière la station au départ",
+        "k": "nombre de tours",
+        "h_half": "hauteur au-dessus de la station après un demi-tour, négative en dessous",
+        "n": "vitesse angulaire de la station, 2π divisé par la durée d’un tour",
+        "s": "position le long de l’orbite, comptée vers l’avant depuis la station",
+        "h": "hauteur au-dessus de la station",
+        "t": "temps depuis la poussée"
+      },
+      "computed": {
+        "closed": "Les deux équations du mouvement ont une solution toute faite. Entre deux poussées, rien n’est donc suivi pas à pas : position et vitesse à tout instant découlent directement de la position et de la vitesse après la dernière poussée.",
+        "push": "Voilà la solution pour une seule poussée le long de l’orbite. La partie avec le sinus va et vient à chaque tour, la partie avec 3nt grandit sans cesse. C’est elle qui gagne.",
+        "steps": "Chaque nouvelle poussée ne change que la vitesse, et la solution repart de là. La page vérifie à chaque seconde si le vaisseau arrive, pendant 5 tours au plus.",
+        "left_out": "Les équations valent pour des distances petites par rapport à l’orbite. Pour vérifier, le vaisseau et la station ont été calculés séparément autour de la Terre : à 5 km de distance, les deux calculs diffèrent de moins de 1 m sur un tour, à 20 km de moins de 15 m. On a laissé de côté les restes d’air, le renflement de la Terre et les vaisseaux dont l’orbite est inclinée par rapport à celle de la station."
+      },
+      "sweet": {
+        "why": "L’astuce est de ne pas penser au chemin, mais à l’horloge. Le vaisseau n’a pas besoin d’être plus rapide que la station, il doit faire le tour plus tôt. Pour cela il cède de la vitesse : il freine, descend et obtient un tour plus court.",
+        "shorter": "Il s’agit de très peu. Après un freinage de 0,30 m/s, l’orbite est en moyenne 531 m plus basse et le tour dure 0,65 seconde de moins. Mais la station parcourt 7,67 km chaque seconde, et en 0,65 seconde cela fait exactement les 5 km manquants.",
+        "minutes": "Le mauvais chemin a d’abord l’air d’être le bon. Si vous poussez vers l’avant de 0,3 m/s, vous vous rapprochez vraiment de la station, pendant 10,6 minutes et de 127 m. Après 19 minutes, tout est de nouveau perdu, et ensuite vous reculez. Avec le freinage, c’est l’inverse : on prend d’abord du retard.",
+        "gemini": "Des astronautes s’y sont laissé prendre aussi. En juin 1965, James McDivitt voulait ramener Gemini 4 vers l’étage vide de sa fusée et poussa plusieurs fois vers lui, sans succès. L’équipage et tout le monde au centre spatial n’avaient tout simplement pas compris la mécanique orbitale, dit plus tard l’ingénieur de la NASA André Meyer. Une demi-année après, deux vaisseaux spatiaux se rencontrèrent pour la première fois."
+      }
+    },
+    "checks": {
+      "cases": {
+        "docking": {
+          "rate": {
+            "title": "L’exemple de Wikipédia",
+            "setting": "Altitude 415 km, soit 6 793 137 m depuis le centre de la Terre.",
+            "reads": "La station tourne de 0,00113 radian par seconde, un tour dure environ 93 minutes.",
+            "why": "Vérifie l’allure de la station, dont tout le reste découle. La source donne trois chiffres ; la page trouve 0,001128."
+          },
+          "above": {
+            "title": "Un demi-tour après la poussée",
+            "setting": "Altitude 400 km, poussée de 0,3 m/s vers l’avant, un demi-tour.",
+            "reads": "Le vaisseau est 1061 m au-dessus de la station.",
+            "why": "Vérifie qu’une poussée vers l’avant fait monter, et de combien.",
+            "step": "La table de la source contient (2 − 2 cos τ) fois la poussée, avec le temps en radians. Après un demi-tour, cos τ = −1, ce qui donne 4 · 0,3 m/s. Divisé par n = 0,0011314 par seconde, cela fait 1061 m."
+          },
+          "behind": {
+            "title": "Un tour entier après la poussée",
+            "setting": "Altitude 400 km, distance 5 km, poussée de 0,3 m/s vers l’avant, un tour.",
+            "reads": "Le vaisseau est 9998 m derrière la station.",
+            "why": "Vérifie la surprise de la page : poussé vers l’avant et pourtant en retard.",
+            "step": "La table de la source donne pour cela (4 sin nt − 3nt)/n. Après un tour, nt = 2π, et il reste −6π · 0,3/n = −4998 m, en plus des 5000 m du départ."
+          },
+          "phasing": {
+            "title": "Le freinage, à partir des orbites elles-mêmes",
+            "setting": "Altitude 400 km, distance 5 km, en un tour.",
+            "reads": "Le vaisseau doit freiner de 0,30014 m/s ; la page trouve 0,30010.",
+            "why": "Un autre chemin vers le même résultat : deux orbites autour de la Terre au lieu du mouvement simplifié à côté de la station. La petite différence vient de cette simplification.",
+            "step": "La station met 0,65 s pour parcourir 5 km. Le tour du vaisseau doit être plus court d’autant. La durée donne la moitié de la longueur de son orbite, puis sa vitesse là où les deux orbites se touchent. La différence avec la vitesse de la station est le freinage."
+          },
+          "upwards": {
+            "title": "Poussé à l’opposé de la Terre",
+            "setting": "Altitude 400 km, distance 5 km, poussée de 0,3 m/s vers le haut, un demi-tour.",
+            "reads": "Le vaisseau est 6061 m derrière la station, un bon kilomètre de plus qu’au départ.",
+            "why": "Vérifie les poussées en travers de l’orbite.",
+            "step": "La table de la source donne pour cela 2(cos nt − 1)/n. Après un demi-tour, c’est −4/n, fois 0,3 m/s donc −1061 m, en plus des 5000 m."
+          },
+          "hurry": {
+            "title": "Arriver en dix minutes",
+            "setting": "Altitude 400 km, distance 5 km.",
+            "reads": "Les deux poussées ensemble demandent 17,6 m/s.",
+            "why": "Vérifie le trajet pressé, où les deux poussées sont en biais par rapport à l’orbite.",
+            "step": "En 10 minutes, la station tourne de 38,9°. Avec cet angle, on inverse la table de la source et on la multiplie par la distance de 5000 m, ce qui donne 8,79 m/s pour la première poussée. La deuxième est aussi grande, car le trajet aller est l’image en miroir du trajet retour."
+          }
+        }
+      },
+      "symbols": {
+        "docking_n": "vitesse angulaire de la station",
+        "docking_dv": "force de la poussée le long de l’orbite",
+        "docking_mu": "attraction de la Terre : constante de gravitation fois masse",
+        "docking_a": "rayon de l’orbite de la station, depuis le centre de la Terre",
+        "docking_L": "distance derrière la station au départ",
+        "docking_s": "position le long de l’orbite, comptée vers l’avant depuis la station",
+        "docking_h": "hauteur au-dessus de la station",
+        "docking_t": "temps depuis la poussée",
+        "docking_T1": "durée d’un tour de la station",
+        "docking_T2": "durée d’un tour du vaisseau freiné",
+        "docking_v1": "vitesse de la station",
+        "docking_a2": "moitié de la longueur de l’orbite du vaisseau",
+        "docking_u": "force de la poussée à l’opposé de la Terre",
+        "docking_v0": "première poussée",
+        "docking_phi": "tables qui convertissent la position et la vitesse de départ en position après 10 minutes",
+        "docking_r0": "position du vaisseau au départ",
+        "docking_both": "les deux poussées ensemble"
+      }
+    }
+  }
+}

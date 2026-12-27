@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "sunsync": {
+      "at": {
+        "globe": "Tegyen egy földgömb köré egy abroncsot, amely mindkét sark fölött átmegy, és vigye körbe a kettőt egy lámpa körül úgy, hogy az abroncsot nem fordítja. Eleinte a lámpa felé mutat. Negyed körrel később keresztben áll, az este és a reggel fölött.",
+        "satellite": "Így járna egy műhold pályája is, ha a Föld pontos gömb volna: megtartaná irányát a csillagokhoz képest, és a műhold minden nap más időpontban jönne. Sok műhold, amely a Földet fényképezi, mégis mindig ugyanabban a helyi időben érkezik. Itt kipróbálhatja, hogyan. Minden számított, nem mért."
+      },
+      "view_scene": "Balra a Föld a Nap körüli útján a műhold pályájával, jobbra a Föld felülről, a pálya mint óramutató",
+      "view_lap": "Diagram: a helyi idő a műhold alatt egy keringés során, a földrajzi szélesség szerint",
+      "view_tilt": "Diagram: a dőlés, amelynél az időpont megmarad, a pálya magassága szerint",
+      "drawing": {
+        "sun": "Nap",
+        "day": "{{day}}. nap",
+        "equator": "Az egyenlítőnél: {{time}}"
+      },
+      "chart": {
+        "latitude": "földrajzi szélesség",
+        "local": "helyi idő (h)",
+        "lap_caption": "Egy keringés: milyen helyi idő van éppen a műhold alatt. Szürke az éjszaka, ahogy a napéjegyenlőségkor fekszik. Szaggatott az Ön szélességi köre; a pontok a két áthaladás.",
+        "tilt": "dőlés az egyenlítőhöz képest",
+        "height": "magasság a talaj fölött (km)",
+        "end": "vége: {{km}} km",
+        "tilt_caption": "Ennél a dőlésnél az időpont a modellben nem változik. A 90° egyenesen a sarkok fölötti pálya. Minél magasabb a pálya, annál gyengébben hat a Föld hasa, és annál jobban kell dőlnie. A pont a Sentinel-2 a valódi dőlésével."
+      },
+      "play": {
+        "title": "Döntse meg a pályát",
+        "hint": "Hagyjon eltelni egy évet. Egyenesen a sarkok fölött a műhold minden nap kicsit korábban jön. Keresse meg azt a dőlést, amelynél az időpont nem változik.",
+        "caption": "Balra az év, halványan az elmúlt hónapok. Jobbra a Föld észak felől, a Nap mindig balra van, körben a helyi idő. A vastag pont mutatja, hol lépi át a pálya dél felé az egyenlítőt, a külső gyűrű, hol tette ezt az első napon. Egy másodperc alatt 15 nap telik el; maga a műhold túl lassúra van rajzolva.",
+        "tilt": "Dőlés",
+        "tilt_hint": "Az egyenlítőhöz képest. 0° az egyenlítőben fekszik, 90° egyenesen a sarkok fölött megy. Azon túl a műhold a Föld forgásával szemben repül.",
+        "height": "Magasság",
+        "height_hint": "Az egyenlítő fölött. Minél magasabban, annál tovább tart egy keringés, és annál kevésbé érzi a pálya a Föld hasát.",
+        "hour": "Időpont az első napon",
+        "hour_hint": "Helyi idő, amikor a műhold dél felé átlépi az egyenlítőt. 10,5 h azt jelenti: 10:30.",
+        "day": "Napok a kezdet óta",
+        "latitude": "Az Ön szélességi köre",
+        "latitude_hint": "Az egyenlítőtől északra pozitív, délre negatív. A 47. szélességi kör Svájc közepén halad át.",
+        "orbit": "Pálya",
+        "orbits": {
+          "polar": "Sarkok fölött",
+          "sentinel": "Sentinel-2",
+          "station": "Űrállomás"
+        },
+        "fit": "Dőlés beállítása",
+        "lat_n": "északi {{n}}°",
+        "lat_s": "déli {{n}}°",
+        "lat_0": "{{n}}° (egyenlítő)",
+        "place_line": "Itt: {{place}}. Dél felé helyi idő szerint {{south}}-kor halad át, észak felé {{north}}-kor.",
+        "place_none": "Ez a pálya sosem lépi át ezt: {{place}}.",
+        "node_tile": "A pálya napi fordulása",
+        "slip_tile": "Az időpont napi eltolódása",
+        "year_tile": "… és évente",
+        "sync_tile": "Megfelelő dőlés",
+        "lap_tile": "Egy keringés",
+        "laps_tile": "Keringés naponta",
+        "status": {
+          "exact": "Az időpont megmarad: ebben a modellben a műhold egész évben ugyanabban a helyi időben jön.",
+          "kept": "Az időpont szinte megmarad: ebben a modellben egy év alatt csak {{min}} percet tolódik.",
+          "early_round": "A műhold minden nap {{min}} perccel korábban jön. {{days}} nap alatt egyszer körbejárja a 24 órát.",
+          "late_round": "A műhold minden nap {{min}} perccel később jön. {{days}} nap alatt egyszer körbejárja a 24 órát.",
+          "early": "A műhold minden nap {{min}} perccel korábban jön, ez egy év alatt {{hours}} óra.",
+          "late": "A műhold minden nap {{min}} perccel később jön, ez egy év alatt {{hours}} óra.",
+          "none": "Ilyen magasan a modellben semmilyen dőlés nem tartja meg az időpontot.",
+          "flat": "Ez a pálya az egyenlítőben fekszik. A műhold sosem lépi át, ezért nincs megtartható időpont."
+        }
+      },
+      "model": {
+        "intro": "A helyi idő a Naphoz mért szög: 15° egy óra. Mivel a Föld a Nap körül kering, a Nap egy év alatt egyszer körbejár a csillagok előtt, naponta valamivel kevesebb mint egy fokot. Az a pálya, amely megtartja irányát a csillagokhoz képest, minden nap ennyivel lemarad. Ha az időpontnak meg kell maradnia, a pályának is fordulnia kell.",
+        "turns": "Ilyen gyorsan forgatja el a pályát a Föld hasa. Minél közelebb van a Földhöz és az egyenlítőhöz, annál gyorsabban; egyenesen a sarkok fölött egyáltalán nem.",
+        "sides": "Az előjel számít. Ha a műhold a Föld forgásával egy irányba repül, a pálya nyugatra fordul, vagyis rossz irányba. Csak 90° fölött fordul keletre, a Nap után.",
+        "sync": "Ennél a dőlésnél a pálya olyan gyorsan fordul, ahogy a Nap halad.",
+        "numbers": "600 km magasan 97,8°, 800 km magasan 98,6°. Feljebb gyengébben hat a Föld hasa, és a pályának jobban kell dőlnie. 5974 km magasan az egyenlítőben feküdne, 180°-nál. Még feljebb ebben a modellben egyetlen kör alakú pálya sem tart lépést.",
+        "slip": "Így tolódik el az egyenlítői áthaladás időpontja. Ha a pálya nem fordul, a műhold minden nap 3,9 perccel korábban jön, egy hónap alatt 2, egy év alatt 24 órával.",
+        "along": "A ferdeség azt is jelenti, hogy a műhold útközben más délköröket lép át. Ennyivel fekszik egy hely az egyenlítői átlépés pontja mellett.",
+        "places": "A fél tizenegy tehát csak az egyenlítőn igaz. A 47. szélességi kör fölött, a megfelelő dőlésnél, 11:07 van, éjjel, észak felé haladva pedig 21:53. De ezek az időpontok is megmaradnak egész évben. Minden szélességi körnek megvan a sajátja.",
+        "real": "Egy valódi műholdnak többre van szüksége, mint erre az egy dőlésre. A levegő odafent is fékezi még egy kicsit, a Hold és a Nap vonzza, és a Föld nemcsak az egyenlítőnél egyenetlen. Ezért az ilyen műholdaknak hajtóműveik vannak, amelyekkel kiigazítják a pályájukat. A Sentinel-2 98,62°-kal repül; ebben a modellben 98,54° volna.",
+        "gyroscope": "Miért tér ki oldalra, ami köröz, ahelyett hogy felborulna:",
+        "analemma": "Az egyenletesen járó óra idejéről van szó. A napóra néha siet, néha késik:",
+        "geostation": "Egy műhold, amely nem ugyanakkor jön, hanem el sem megy:"
+      },
+      "symbols": {
+        "node": "a pályasík fordulásának üteme a Föld tengelye körül, kelet felé pozitív",
+        "J2": "a Föld hasának mértéke, 0,00108",
+        "R": "a Föld sugara az egyenlítőnél",
+        "a": "a pálya sugara a Föld közepétől",
+        "n": "a műhold szögsebessége",
+        "i": "a pálya dőlése az egyenlítőhöz képest",
+        "i_sun": "dőlés, amelynél az időpont megmarad",
+        "t": "az egyenlítő dél felé való átlépésének helyi ideje",
+        "t0": "ugyanez az első napon",
+        "sun": "a Nap haladása a csillagok előtt, napi 0,9856°",
+        "d": "napok a kezdet óta",
+        "Delta": "a hely és az átlépés délköre közti szög, kelet felé pozitív; 15° egy óra",
+        "phi": "a hely földrajzi szélessége, észak felé pozitív",
+        "mu": "a Föld vonzása: gravitációs állandó szorozva a tömeggel",
+        "h": "magasság az egyenlítő fölött"
+      },
+      "computed": {
+        "closed": "Itt nem követünk pályát lépésről lépésre. A fenti képlet már egy keringés átlagát adja: a keringés egyik részén a Föld hasa jobban fordítja a pályát, máshol egyáltalán nem. A magasságból és a dőlésből adódik a pálya üteme, abból pedig bármely nap időpontja.",
+        "lap": "A műhold sebessége a magasságból következik. 786 km magasan egy keringés 100,6 percig tart, ez napi 14,3 keringés.",
+        "left_out": "Kimaradt: a levegő fékezése, a Hold és a Nap vonzása, a Föld finomabb egyenetlenségei és a nem kör alakú pályák. Próbaképp a lapult Föld vonzását három pályán, 15 keringésen át lépésről lépésre is kiszámoltuk: a képlet ettől kevesebb mint fél százalékkal tér el."
+      },
+      "sweet": {
+        "why": "A trükk az, hogy a pályát szándékosan ferdére állítják. A Föld az egyenlítőnél vastagabb, és ez a has mindkét oldalon egy kicsit az egyenlítő felé húzza a műholdat. Egy álló korongot ez az egyenlítőbe billentene. A keringő műhold pörgettyűként viselkedik: pályája megtartja a dőlését, és ehelyett lassan elfordul a Föld tengelye körül.",
+        "tilt": "Évente egy fordulat kell, naponta valamivel kevesebb mint egy fok. 786 km magasan ehhez a modellben elég egy olyan pálya, amely 8,5°-kal túldől a sarkokon. A műhold ehhez nem használ üzemanyagot: a forgatást a Föld végzi. De pontosnak kell lennie: egy fok eltérés egy év alatt 2,8 órával tolja el az időpontot.",
+        "light": "Megéri, mert így egy hely minden képén hasonlóan esik a fény; csak az évszak változtat még rajta. A Sentinel-2 10:30-kor repül, mert akkor a Nap már elég magasan áll, és gyakran még kevés a felhő. Más műholdak a szürkületet követik, és szinte mindig süti a Nap a napelemeiket. Egy 400 km magas, 51,6°-kal döntött űrállomás nem tartja magát az órához: minden nap 24 perccel korábban jön, és 60 nap alatt körbeér.",
+        "earthbulge": "Honnan van a Föld hasa:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunsync_i": "a pálya dőlése az egyenlítőhöz képest",
+        "sunsync_a": "a pálya sugara a Föld közepétől",
+        "sunsync_R": "a Föld sugara az egyenlítőnél",
+        "sunsync_n": "a műhold szögsebessége",
+        "sunsync_J2": "a Föld hasának mértéke, 0,00108",
+        "sunsync_mu": "a Föld vonzása: gravitációs állandó szorozva a tömeggel",
+        "sunsync_T": "egy keringés ideje",
+        "sunsync_node": "a pályasík fordulásának üteme a Föld tengelye körül, kelet felé pozitív",
+        "sunsync_sun": "a Nap haladása a csillagok előtt, napi 0,9856°",
+        "sunsync_Delta": "a hely és az átlépés délköre közti szög, kelet felé pozitív; 15° egy óra",
+        "sunsync_t": "az egyenlítő dél felé való átlépésének helyi ideje"
+      },
+      "cases": {
+        "sunsync": {
+          "sentinel": {
+            "title": "A Sentinel-2 dőlése",
+            "setting": "Magasság 786 km, dőlés 98,62°, kezdet 10:30-kor.",
+            "reads": "A Copernicus 98,62°-ot ad meg a műholdra. Az oldal képlete a magasságához 98,54°-ot talál.",
+            "why": "Valódi műholddal veti össze a modellt. A modell csak a Föld hasát ismeri, a finomabb egyenetlenségeit nem; ezért 0,2 % megengedett."
+          },
+          "wikipedia": {
+            "title": "A Wikipédia példája",
+            "setting": "Magasság 822 km, vagyis 7200 km a Föld közepétől.",
+            "reads": "7200 km pályasugárnál 98,7° dőlés tartja meg az időpontot.",
+            "why": "A megfelelő dőlés képletét egy másik számítással veti össze."
+          },
+          "lap": {
+            "title": "Napi tizennégy keringés",
+            "setting": "Magasság 894 km, dőlés 99°.",
+            "reads": "A Jet Propulsion Laboratory táblázata 893,79 km-hez 6171,43 s keringési időt ad.",
+            "why": "A pálya fordulásának üteme a műhold sebességétől függ. Itt ezt külön ellenőrizzük."
+          },
+          "westward": {
+            "title": "A rossz irány",
+            "setting": "Magasság 800 km, dőlés 56°.",
+            "reads": "Wikipédia, „Nodal precession”: a pálya naponta 3,683°-ot fordul nyugat felé.",
+            "why": "Az ütemet és az előjelet ellenőrzi egy a Földdel együtt haladó pályán. A forrás közben kerekít."
+          },
+          "limit": {
+            "title": "Feljebb nem megy",
+            "setting": "Magasság 5974 km, dőlés 179°.",
+            "reads": "A Föld közepétől 12 352 km-től egyetlen kör alakú pálya sem tartja meg az időpontot.",
+            "why": "A görbe végét ellenőrzi, ahol már a legkedvezőbb dőlés sem elég."
+          },
+          "latitude": {
+            "title": "Az időpont a 47. szélességi kör fölött",
+            "setting": "Magasság 786 km, dőlés 98,62°, kezdet 10:30-kor, 47. szélességi kör.",
+            "reads": "Dél felé haladva ott 11,12 h van, vagyis 11:07.",
+            "why": "Az oldal a műholdat követi a körén. Itt a gömbi háromszög ugyanarra az eredményre jut.",
+            "step": "A pálya, az egyenlítő és a hely délköre derékszögű háromszöget alkot a gömbön. A tan a = tan A · sin b képletből a = 47° és A = 180° − 98,62° = 81,38° esetén sin b = 0,1626 és b = 9,36°. Óránként 15°-kal ez 0,62 h fél tizenegy után."
+          }
+        }
+      }
+    }
+  }
+}

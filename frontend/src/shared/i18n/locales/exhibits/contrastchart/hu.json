@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "contrastchart": {
+      "at": {
+        "picture": "Szürke kép függőleges csíkokkal. Jobbra egyre finomabbak, felfelé egyre halványabbak, míg végül csak szürke marad. A széle, ahol eltűnnek, olyan, mint egy domb.",
+        "try": "Keresse meg azt a helyet, ahol a legmagasabbra tudja követni a csíkokat, és koppintson rá. Aztán lépjen hátra három métert, és keresse újra. Itt az Ön szeme mér; az oldal semmit sem tárol és nem küld el.",
+        "history": "A kép Fergus Campbellre és John Robsonra megy vissza (1964). Azt sejtették, hogy a széle megmutatja, mennyire érzékeny a szem a széles és a finom csíkokra. 2021-ben Tardif és munkatársai ezt ellenőrizték. Csak nagyjából igaz."
+      },
+      "view": "Függőleges csíkok, jobbra finomabbak, felfelé halványabbak; alattuk, hány csíkpár tölti ki a látómező egy fokát",
+      "chart": {
+        "drawn": "a képre húzva",
+        "measured": "külön-külön mérve",
+        "sensitivity": "érzékenység",
+        "rate": "csíkpár fokonként",
+        "caption": "Mindkét domb ugyanannak a 96 felnőttnek az átlaga. Balra a széles, jobbra a finom csíkok vannak."
+      },
+      "play": {
+        "title": "Hol érnek véget a csíkok?",
+        "hint": "Először vonal nélkül nézze, és tegye ki a jelét. Csak utána jelenítse meg a két domb egyikét.",
+        "far": "Messze (3 m)",
+        "near": "Közel (60 cm)",
+        "line": "96 felnőtt dombja",
+        "line_none": "egyik sem",
+        "line_drawn": "húzott",
+        "line_measured": "mért",
+        "caption": "Lent teljes kontraszt, fent annak ezredrésze. A kép alatti számok azt mutatják, hány csíkpár tölt ki egy fokot a beállított távolságból.",
+        "distance": "A szem távolsága",
+        "distance_hint": "A szemtől a képernyőig. Azt állítsa be, ahol valóban van: a csíkok ettől nem változnak, csak a számok és a vonal.",
+        "width": "A kép szélessége",
+        "width_hint": "Mérje meg vonalzóval a képet a képernyőjén. A számok csak akkor érvényesek Önre.",
+        "across": "Jel, balról",
+        "across_hint": "A kép szélességének százalékában. Közvetlenül a képre is koppinthat.",
+        "up": "Jel, alulról",
+        "up_hint": "A kép magasságának százalékában. Minél magasabbra érnek Önnek a csíkok, annál érzékenyebb rájuk a szeme.",
+        "rate_tile": "Csíkpár fokonként az Ön jelénél",
+        "contrast": "kontraszt ott {{c}} %",
+        "sensitivity_tile": "Érzékenység az Ön jelénél",
+        "average": "a 96 ember mért átlaga ilyen csíkokra: {{s}}",
+        "unseen": "a 96 embernek átlagosan túl finom, teljes kontrasztnál is",
+        "peak_tile": "A legjobban látható csíkpár",
+        "finest": "mért átlag, innen nézve; a legfinomabb még látható {{mm}} mm",
+        "status": {
+          "look": "Kövesse a szemével a csíkok szélét. Önnek hol érnek a legmagasabbra?",
+          "drawn": "Átlagosan így húzta meg a 96 ember a szélet a képén. Innen nézve a csúcs {{mm}} mm széles csíkpároknál van.",
+          "measured": "Ez a 96 ember átlaga, külön-külön mérve. Innen nézve a csúcs {{mm}} mm széles csíkpároknál van.",
+          "left": "Innen nézve a csúcs balra kívül esik a képen: a {{mm}} mm széles csíkpárok látszanának a legjobban, ezek szélesebbek a kép minden csíkjánál.",
+          "right": "Innen nézve a csúcs jobbra kívül esik a képen: a {{mm}} mm széles csíkpárok látszanának a legjobban, ezek finomabbak a kép minden csíkjánál."
+        }
+      },
+      "model": {
+        "intro": "A képen két dolog változik, egymástól függetlenül: felfelé a kontraszt, jobbra a finomság. Mindkettő egyenlő lépésekben szorzódik. Egy csíkpár egy világos és egy sötét csík együtt.",
+        "contrast": "A kontraszt a legvilágosabb fényt hasonlítja a legsötétebbhez: 1 a fehér a fekete mellett, 0 az egyenletes szürke. Az érzékenység egy osztva a legkisebb még látható kontraszttal. Aki az 1 %-ot még látja, annak 100.",
+        "angle": "A szemnek nem a milliméterben mért szélesség számít, hanem a szög. 60 cm-ről egy fok körülbelül egy centiméter a képernyőn. Kétszer olyan messziről kétszer annyi csíkpár tölt ki egy fokot.",
+        "people": "A szem átlagosan azokat a csíkokat látja a legjobban, amelyekből három-négy pár jut egy fokra, 60 cm-ről körülbelül 3 mm széles párokat. A szélesebbekhez és a finomabbakhoz több kontraszt kell. Tardif és munkatársai ezt 96 felnőttnél kétféleképpen állapították meg: külön-külön, kis csíkos mintákkal, amelyeknek az irányát kellett megmondani, és az egész képen, ahol mindenki maga illesztette a vonalat a szélre.",
+        "hill": "Ennek a modellnek a görbéje parabola, ha mindkét tengely logaritmikus. A csúcstól balra csak egy rögzített lépcsőig süllyed, aztán vízszintes marad. A csúcstól β/2 duplázásnyira tizedére esik, balra csak akkor, ha a lépcső mélyebben van.",
+        "numbers": "Külön-külön mérve a csúcs átlagosan fokonként 3,62 párnál és 294-es érzékenységnél van, ez 0,34 % kontraszt. A β 5,13, a bal oldali lépcső a csúcs nyolcadánál van. Emberenként más: a szórás fokonként 0,82 pár, az érzékenységben 135. A képre húzva, a harmadik próbálkozásra 2,96, 723 és 3,19 az érték, a lépcső pedig a csúcs tizedénél van. A magasság itt még jobban szór, 505-tel.",
+        "place": "Ilyen messze van a csúcs a bal széltől. A kép hat duplázást fog át. Ezért a távolság minden megduplázása a kép szélességének hatodával tolja balra a dombot.",
+        "why": "Miért van egyáltalán domb? A finom csíkokat már a szem optikája elmossa. A széleseknél a retina szomszédos helyei gyengítik egymást, ezért a lassú átmenetek kevésbé tűnnek fel. Otto Schade már 1956-ban e kettővel együtt magyarázta a görbét.",
+        "light": "A domb nemcsak a szemen múlik, hanem a fényen is: tízezerszer kevesebb fényben Campbell és Robson alacsonyabbnak és szélesebb csíkoknál találta. A minta mérete is számít. Ha négynél kevesebb csíkpár látszik, több kontraszt kell.",
+        "machbands_link": "Hogyan gyengítik egymást a retina szomszédos helyei:",
+        "weber_link": "Küszöb a kéznek a szem helyett:",
+        "hybrid_link": "Két kép egyben, ezzel a görbével szétválasztva. Az az oldal egy régebbivel számol, amelynek a csúcsa finomabb csíkoknál van:"
+      },
+      "symbols": {
+        "C": "kontraszt, 0-tól 1-ig",
+        "L": "a csíkok legvilágosabb és legsötétebb fénye",
+        "S": "a szem érzékenysége",
+        "f": "egy fokot kitöltő csíkpárok",
+        "per_degree": "fokonként",
+        "n": "ennyi ilyen széles csíkpár férne az egész képbe, 2-től 128-ig",
+        "D": "a szem távolsága",
+        "W": "a kép szélessége",
+        "Sm": "érzékenység a csúcson",
+        "fm": "csíkpár fokonként a csúcson",
+        "beta": "a görbe szélessége a magasság tizedénél",
+        "doublings": "duplázás",
+        "xm": "a csúcs helye, a képszélesség része balról",
+        "f0": "csíkpár fokonként a bal szélen",
+        "light": "fény, a fehér része",
+        "phi": "a hullám fázisa",
+        "x": "hely, a képszélesség része balról"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog, ezért nincs időbeli egyenlet. A kép mindig ugyanaz marad; a vonalat, az alatta lévő számokat és az Ön jelét számítjuk ki.",
+        "picture": "A fény szinuszhullámként ingadozik egy közepes szürke körül, átlagosan mindenütt ugyanolyan világos. A hullám jobbra egyre gyorsabban fut. A fázisát úgy választottuk, hogy minden helyen pontosan az oda való finomság álljon.",
+        "dots": "Egy szokásos képernyő 256 szürkét ismer. A skála közepén már egyetlen lépés is 0,6 % kontraszt, halványabb csíkokat így nem lehetne rajzolni. Ezért az oldal minden képpontnál sorsol a két legközelebbi szürke között, és a szem átlagol. Ettől a kép kissé szemcsés, és az Ön határa alacsonyabban lehet, mint egy kísérletben.",
+        "width": "A cikk a β-t a fél magasságnál mért szélességnek nevezi. A saját képlete szerint, ahogy ki van nyomtatva, ez a tizednél mért szélesség. Az oldal a képletet követi: így a mért domb fokonként 59 csíkpárnál ér véget, közel ahhoz a körülbelül 60-hoz, amelyet a szem határának tartanak. Fél magassággal körülbelül 590 lenne.",
+        "left_out": "Kimaradt: a képernyő és a szoba fényessége, az életkor, a szemüveg, és hogy a kép szélein kissé ferdén nézünk. A vonal átlagolt számokat használ, ez nem pontosan az összes görbe átlaga. Az oldal nem látásvizsgálat."
+      },
+      "sweet": {
+        "trick": "A trükk: minden magasságban pontosan ugyanakkora a kontraszt balról jobbra. Egy műszer vízszintes vonalat találna határnak. A dombot a szem csinálja. Ha hátralép, balra vándorol, pedig senki sem nyúlt a képhez. Tehát nem a kép egy helyéhez tartozik, hanem ahhoz a szöghöz, amelyet a csíkok a szemben kitöltenek.",
+        "twist": "És mégis, a látott szél nem egyszerűen a szem érzékenysége. A képen a 96 ember az első próbálkozásra átlagosan 1,9-szer olyan magasra húzta a csúcsot, mint amennyit külön-külön mértek, a harmadikra 2,5-szer. Fokonként 6,5 pár fölött viszont túl alacsonyan volt a vonaluk. A kutatók lehetséges okokat említenek: az ember maga ítél, ahelyett hogy vizsgálnák, a szem vándorol, és minden finomság csak egy keskeny sávot kap a képen. Mérni nem jó a kép, ámulni igen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrastchart": {
+          "angle": {
+            "title": "10 cm 285 cm-ről: 2 fok",
+            "setting": "Távolság 285 cm, 10 cm széles kép, a jel a bal szélen, ahol két csíkpár töltené ki a képet.",
+            "reads": "Campbell és Robson a saját képernyőjükről azt írják, hogy 10 cm 285 cm-ről 2 fokot tölt ki. Két pár 2 fokon fokonként egy.",
+            "why": "Azt a szöget ellenőrzi, amelyen az összes többi szám múlik. A szerzők a 2,01 fokot 2-re kerekítik."
+          },
+          "peak": {
+            "title": "Csúcs: körülbelül 4 pár fokonként",
+            "setting": "Kezdőértékek, a jel a mért domb csúcsán.",
+            "reads": "Campbell 1968-ban saját magán fokonként 4 csíkpárnál találta a legnagyobb érzékenységet.",
+            "why": "A 96 ember átlagát egy független méréssel veti össze. Megengedett annyi, amennyi a 96 ember szórása: 3,62-ből 0,82."
+          },
+          "finest": {
+            "title": "A legfinomabb csíkok: 0,175 mm",
+            "setting": "Kezdőértékek: 60 cm-ről.",
+            "reads": "A szem határának fokonként körülbelül 60 csíkpárt tartanak.",
+            "why": "Azt ellenőrzi, hol ér véget a mért domb teljes kontrasztnál. A görbe egyetlen számát sem ehhez állították be. Azt, hogy a β a tizednél mért szélesség, az oldal a nyomtatott képletből olvassa ki, és ez az összevetés emellett szól. Ezért nem teljesen független próba."
+          },
+          "foot": {
+            "title": "Széles csíkok: érzékenység 37",
+            "setting": "Kezdőértékek, a jel a bal szélen.",
+            "reads": "A csúcstól balra a görbe vízszintes, 0,90 nagyságrenddel 294,33 alatt.",
+            "why": "A domb bal oldali lépcsőjét ellenőrzi."
+          },
+          "tenth": {
+            "title": "A csúcs mellett: egy tized",
+            "setting": "Távolság 240 cm, a jel fokonként 21,4 párnál.",
+            "reads": "A cikk 1. egyenlete és táblázata.",
+            "why": "Azt ellenőrzi, mit jelent a β: a szélességet a magasság tizedénél.",
+            "step": "A csúcs fölött β/2 = 2,565 duplázásnyira az egyenlet zárójele pontosan 1. Az érzékenység tehát egy nagyságrenddel kisebb, 294 helyett 29,4."
+          },
+          "step_back": {
+            "title": "Négyszer olyan messze: egyharmaddal balra",
+            "setting": "Távolság 240 cm 60 cm helyett.",
+            "reads": "A képen a finomság balról jobbra logaritmikusan nő.",
+            "why": "Azt ellenőrzi, mennyit vándorol a domb, ha hátralépünk.",
+            "step": "Négyszer olyan messze a fokonkénti csíkpárok két duplázását jelenti. A kép hatot fog át, 2-től 128-ig. A domb tehát a szélesség 2/6 részével mozdul el."
+          }
+        }
+      },
+      "symbols": {
+        "contrastchart_f": "csíkpár fokonként",
+        "contrastchart_fm": "csíkpár fokonként a csúcson",
+        "contrastchart_S": "érzékenység, egy osztva a legkisebb látható kontraszttal",
+        "contrastchart_Sm": "érzékenység a csúcson, 294,33",
+        "contrastchart_D": "a szem távolsága",
+        "contrastchart_n": "csíkpárok 10 cm-en",
+        "contrastchart_theta": "a 10 cm által kitöltött szög, fokban",
+        "contrastchart_b": "a legfinomabb látható csíkpár szélessége",
+        "contrastchart_delta": "a lépcső mélysége a csúcs alatt, nagyságrendben",
+        "contrastchart_beta": "a domb szélessége a tizedénél, duplázásban",
+        "contrastchart_dx": "a domb útja, a képszélesség része",
+        "contrastchart_D12": "távolság előtte és utána"
+      }
+    }
+  }
+}

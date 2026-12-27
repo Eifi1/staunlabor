@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "hearingage": {
+      "at": {
+        "tone": "Un suono sale da 1000 Hz, cioè mille oscillazioni al secondo, fino a 16 000 Hz. Ascoltano sei persone fra i 20 e i 70 anni, con orecchie sane tipiche, come le descrive un modello. Una dopo l’altra smette di sentirlo, le più anziane per prime.",
+        "you": "Se attiva il suono, può ascoltare anche Lei. Non è un test dell’udito: il Suo altoparlante può tacere prima del Suo orecchio, e la pagina non sa quanto forte Le arriva il suono. Non chiede nulla, non salva nulla e non invia nulla."
+      },
+      "view": "Sei persone fra i 20 e i 70 anni; sotto, una linea che scende con l’età: il suono più acuto che ogni età sente e, di traverso, il suono che sale",
+      "view_trick": "Tre curve per 20, 40 e 60 anni: quanto forte dev’essere un suono secondo la sua altezza; tutte salgono ripide all’estremità destra",
+      "scene": {
+        "age": "età, anni"
+      },
+      "chart": {
+        "age": "{{age}} anni",
+        "needed": "forza necessaria, dB",
+        "pitch": "altezza del suono, Hz"
+      },
+      "play": {
+        "title": "Faccia salire il suono",
+        "hint": "Secondo Lei, chi lo sentirà per ultimo?",
+        "caption": "Onde accanto all’orecchio: questa persona sente il suono. Pallida: non lo sente più. La superficie colorata mostra quali suoni di questa forza sente l’orecchio tipico di ogni età. A 16 000 Hz finisce il disegno, non l’udito dei giovani.",
+        "ears": "Orecchie di",
+        "men": "Uomini",
+        "women": "Donne",
+        "ears_note": "Fa differenza solo sotto i 9000 Hz. Sopra, il modello ha una sola curva per tutti.",
+        "pitch": "Altezza del suono",
+        "pitch_hint": "Oscillazioni al secondo. Il doppio è un’ottava.",
+        "level": "Forza del suono",
+        "level_hint": "Il livello di pressione sonora all’orecchio dei sei. 10 dB in più sono dieci volte la potenza. Questo cursore non cambia il suono del Suo apparecchio.",
+        "sound_hint": "Un suono puro e debole di questa altezza. Se non lo sente, non alzi il volume: altre persone nella stanza forse lo sentono bene. Quando l’altezza sta ferma per 20 secondi, si spegne da solo.",
+        "last_tile": "Si sente fino all’età di",
+        "last_note": "in questo modello, dall’orecchio tipico",
+        "last_more": "o oltre: qui finiscono le misure",
+        "last_none": "nemmeno a 18 anni",
+        "edge_tile": "Suono più acuto a {{age}} anni",
+        "edge_more": "o più acuto",
+        "needed_tile": "Forza necessaria a {{age}} anni",
+        "status": {
+          "all": "In questo modello tutti e sei sentono il suono di {{hz}} Hz a {{level}} dB.",
+          "some": "In questo modello l’orecchio tipico sente {{hz}} Hz a {{level}} dB fino all’età di {{age}} anni. Lo sentono ancora: {{heard}} su 6.",
+          "none": "In questo modello nemmeno l’orecchio tipico di 18 anni sente {{hz}} Hz a {{level}} dB."
+        }
+      },
+      "sweet": {
+        "trick": "I giovani sentono suoni più acuti perché l’orecchio invecchia a partire dall’estremità alta. Proprio all’ingresso della coclea, nell’orecchio interno, stanno le cellule ciliate per i suoni più acuti. Lì, nel corso della vita, se ne perdono particolarmente tante, e nell’essere umano non ricrescono.",
+        "steep": "In più, lassù è debole anche l’orecchio giovane. A 18 anni all’orecchio tipico bastano 12 dB per 12 500 Hz, ma ne servono 40 per 16 000 Hz e 69 per 18 000 Hz. A 16 000 Hz un suono di 60 dB è quindi, anche per i giovani, solo 20 dB più forte del necessario. In questo modello gli anni hanno consumato quel margine a poco più di 32.",
+        "caption": "Quanto forte dev’essere un suono nel modello perché l’orecchio tipico di un uomo lo senta appena. La linea marcata è quella dei 60 dB; nei punti un suono di quella forza sparisce. La curva dei 60 anni esce dal disegno in alto.",
+        "louder": "Un suono più forte aiuta, ma poco. 80 dB invece di 60 sono cento volte la potenza. Così l’orecchio tipico del modello sente 16 000 Hz fino a 41 anni invece che fino a 32."
+      },
+      "model": {
+        "intro": "La forza che serve a un suono per essere appena sentito si chiama soglia uditiva. Si dà in decibel (dB): 10 dB in più sono dieci volte la potenza. «Tipico» vuol dire qui l’orecchio di mezzo: metà delle orecchie sane di quell’età sente meglio, l’altra metà peggio.",
+        "loss": "Di tanto un suono dev’essere più forte all’età Y che a 18 anni. Ogni altezza ha i suoi α e β. A 14 000 Hz sono 0,32 e 1,5: a 20 anni la perdita è di 0,9 dB, a 40 già di 33 dB. A 1000 Hz è di soli 1,6 dB a 40 anni per l’uomo tipico.",
+        "fits": "Fino a 8000 Hz α e β vengono dalla norma ISO 7029 del 2017, separatamente per uomini e donne. Da 9000 a 16 000 Hz li hanno determinati nel 2014 Milan Jilek, Daniel Šuta e Josef Syka su 411 persone fra i 16 e i 70 anni con orecchie sane, con una sola curva per tutti.",
+        "needed": "Così forte dev’essere il suono all’età Y: la soglia dell’orecchio giovane più quello che hanno aggiunto gli anni. T viene da una seconda norma, la ISO 389-7. Sommare le due cose è il passo proprio di questa pagina.",
+        "last": "La stessa formula, risolta per l’età: tanto è vecchio l’orecchio tipico quando un suono di forza L sparisce. Per 16 000 Hz e 60 dB sono 32,5 anni.",
+        "spread": "Un singolo orecchio può esserne molto lontano. Già fra i giovani dall’udito sano, uno su dieci ha bisogno di almeno 62,6 dB per 16 000 Hz, e un altro su dieci di 17,8 dB al massimo. Perciò nessuno può leggere la propria età nel proprio orecchio.",
+        "groups": "Anche le misure divergono. A 14 000 Hz la soglia mediana degli uomini fra i 30 e i 39 anni in Giappone era 24,6 dB sopra la norma per orecchie giovani, quella di persone fra i 31 e i 40 a Jinan, in Cina, 60 dB. Il modello dà 22,4 dB a 35 anni. E di rado un suono acuto sparisce del tutto: a Ostrava, in Cechia, il 48 % delle orecchie di uomini fra i 55 e i 64 anni sentiva ancora 16 000 Hz se il suono era abbastanza forte.",
+        "cells": "Nel 2020 Pei-zhe Wu e altri hanno contato le cellule in 120 orecchie interne di persone decedute. Quanto udito era mancato si poteva prevedere bene dalle cellule ciliate perdute. Secondo loro non dipende solo dall’età: sospettano il rumore di tutta una vita.",
+        "mosquito": "C’è un apparecchio che sfrutta questa differenza. Il «Mosquito» dovrebbe allontanare i giovani da certi luoghi con un suono di circa 17 400 Hz. È contestato: secondo Wikipedia, l’istituto federale tedesco per la sicurezza e la salute sul lavoro non ha potuto certificarlo come del tutto sicuro. I bambini piccoli sarebbero particolarmente a rischio, perché gli adulti accanto a loro non si accorgono del suono.",
+        "to_cochlea": "Perché i suoni acuti stanno all’ingresso della coclea:",
+        "to_equalloud": "Anche per i suoni gravi l’orecchio ha bisogno di più forza che per quelli medi:"
+      },
+      "computed": {
+        "closed": "Qui non c’è un’equazione differenziale. Ci sono misure a 13 altezze fra 1000 e 16 000 Hz. Fra l’una e l’altra la pagina unisce i valori.",
+        "between": "Fra due altezze misurate la forza necessaria segue una retta sul logaritmo dell’altezza, come si sentono le ottave: altrettanto per ogni passo musicale uguale.",
+        "search": "Il suono udibile più acuto è dove questa linea raggiunge la forza del suono. L’ultima età si trova dimezzando: se l’orecchio a metà dell’intervallo sente ancora il suono, l’età cercata sta sopra, altrimenti sotto. Dopo 60 passi è esatta.",
+        "left_out": "Non è nel modello: quanto differiscono le orecchie della stessa età, il rumore, le malattie, i suoni oltre 16 000 Hz e qualsiasi altoparlante. Per i suoni acuti e le età avanzate la curva è meno sicura, perché lì molti non sentono più nulla che si possa misurare."
+      },
+      "symbols": {
+        "H": "di quanto il suono dev’essere più forte che a 18 anni",
+        "Y": "età in anni",
+        "alpha": "fattore di questa altezza",
+        "beta": "esponente di questa altezza",
+        "T": "soglia dell’orecchio giovane a questa altezza",
+        "Lmin": "soglia uditiva: quanto forte dev’essere il suono",
+        "L": "forza del suono",
+        "Ystar": "fino a questa età il suono si sente",
+        "f": "altezza del suono",
+        "f12": "le altezze misurate sotto e sopra",
+        "L12": "forza necessaria a queste due",
+        "u": "dove sta il suono fra le due, da 0 a 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hearingage": {
+          "fourteen": {
+            "title": "A 40 anni 14 000 Hz richiedono 51,4 dB",
+            "setting": "14 000 Hz, 60 dB.",
+            "reads": "La soglia dell’orecchio giovane, 18,4 dB, più la perdita di 22 anni secondo Jilek, Šuta e Syka, 33 dB.",
+            "why": "Verifica la curva dei suoni acuti. Con l’esponente 2 invece di 1,5 verrebbero 173 dB.",
+            "step": "40 anni sono 22 più di 18. 0,32 per 22 elevato a 1,5 dà una perdita di 33,0 dB. Le fonti danno soglia e perdita ciascuna per sé; sommarle è il passo di questa pagina."
+          },
+          "eight": {
+            "title": "A 40 anni 8000 Hz richiedono 19,4 dB",
+            "setting": "8000 Hz, 60 dB, uomini.",
+            "reads": "La soglia dell’orecchio giovane, 12,6 dB, più la perdita secondo la formula della norma ISO 7029, 6,75 dB.",
+            "why": "Verifica che sotto i 9000 Hz valga la norma, con i numeri degli uomini. Con quelli delle donne sarebbero 17,4 dB.",
+            "step": "0,00506 per 22 elevato a 2,328 dà una perdita di 6,75 dB. La norma dà solo questa, la soglia sta in un’altra fonte; sommare le due è il passo di questa pagina."
+          },
+          "sixteen": {
+            "title": "16 000 Hz a 60 dB si sentono fino a 32,5 anni",
+            "setting": "16 000 Hz, 60 dB.",
+            "reads": "La formula risolta per l’età: il margine di 19,8 dB si consuma in 14,5 anni.",
+            "why": "Verifica il dimezzamento con cui la pagina trova l’età.",
+            "step": "La formula della fonte dà la perdita a un’età. Ponendo la perdita uguale al margine e risolvendo per Y si ha l’età."
+          },
+          "women": {
+            "title": "Le donne sentono 8000 Hz più a lungo",
+            "setting": "8000 Hz, 40 dB, donne.",
+            "reads": "La formula della norma con i numeri delle donne, risolta per l’età: 63,1 anni. Per gli uomini sono 58,2.",
+            "why": "Verifica che la scelta delle orecchie abbia effetto.",
+            "step": "Come nell’esempio precedente: la perdita si pone uguale al margine di 27,4 dB e si risolve la formula per Y."
+          },
+          "edge": {
+            "title": "A 40 anni l’udito finisce a 14 632 Hz",
+            "setting": "60 dB, 40 anni.",
+            "reads": "A 14 000 Hz bastano 51,4 dB, a 16 000 Hz ne servono 77,3. I 60 dB sono a un terzo del percorso.",
+            "why": "Verifica la linea del disegno fra due altezze misurate.",
+            "step": "I due valori seguono dalle fonti. Che fra loro corra una retta sul logaritmo dell’altezza è un’ipotesi di questa pagina."
+          },
+          "japan": {
+            "title": "Misurato in Giappone: 14 000 Hz a 45 anni",
+            "setting": "14 000 Hz, 61,7 dB.",
+            "reads": "Gli uomini fra i 40 e i 49 anni avevano bisogno, in mediana, di 43,3 dB in più di quelli di 18 e 19. Il modello ci arriva a 44,4 anni; il centro del gruppo è 45.",
+            "why": "L’unico esempio di verifica che confronta la curva con persone diverse da quelle da cui viene. Concorda entro l’1,4 %. Altre misure sono molto più lontane.",
+            "step": "La differenza delle due mediane, sommata alla soglia dell’orecchio giovane, dà una forza. La pagina dice a quale età un suono di quella forza sparisce."
+          }
+        }
+      },
+      "symbols": {
+        "hearingage_Lmin": "soglia uditiva: quanto forte dev’essere il suono",
+        "hearingage_T": "soglia dell’orecchio giovane a questa altezza",
+        "hearingage_Ystar": "fino a questa età il suono si sente",
+        "hearingage_fstar": "il suono più acuto che si sente ancora",
+        "hearingage_u": "dove sta il suono fra le due, da 0 a 1",
+        "hearingage_L1416": "forza necessaria a 40 anni a 14 000 e 16 000 Hz, 51,4 e 77,3 dB",
+        "hearingage_H": "di quanto il suono dev’essere più forte che a 18 anni",
+        "hearingage_L": "forza del suono"
+      }
+    }
+  }
+}

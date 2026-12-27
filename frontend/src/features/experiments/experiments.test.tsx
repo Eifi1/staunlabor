@@ -13,7 +13,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import en from "@/shared/i18n/locales/en.json";
 import { mockApi } from "@eifi1/ui-kit/testing";
-import { E, UNCHECKED, mockExperiments, setSlider, sliderText } from "@/test/experiments";
+import { DAILY, E, UNCHECKED, mockExperiments, setSlider, sliderText } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import type { ChairAnalysis } from "@/shared/types";
 import { ChairPage } from "./chair-page";
@@ -51,7 +51,7 @@ import { SkyPage } from "./sky-page";
 import { SlitsPage } from "./slits-page";
 import { BeatsPage } from "./beats-page";
 import { ChladniPage } from "./chladni-page";
-import { weeklyExhibit } from "./weekly";
+import { reckonedDaily } from "./daily";
 import { CheckSection } from "./check-section";
 import { CheckStatus } from "./check-status";
 import { ExhibitPreview } from "./exhibit-preview";
@@ -133,17 +133,20 @@ describe("the overview", { timeout: 480_000 }, () => {
 
   it("shows every exhibit in the list with its own drawing, held still until the card is pointed at", async () => {
     await renderList();
-    const list = document.body;
-    // The headings are found in one pass: a search of the whole page by role once
-    // per exhibit outlasted 480 s with 420 of them under coverage (2026-12-24).
+    // The headings and the drawings are each found in one pass: a search of the whole
+    // page by role once per exhibit outlasted 480 s with 420 of them under coverage
+    // (2026-12-24), one by attribute with 745 (2026-12-25).
     const found = screen.getAllByRole("heading", { level: 3 });
     const headings = new Map(found.map((heading) => [heading.textContent, heading]));
     expect(headings.size).toBe(found.length); // no title twice
+    const stills = [...document.querySelectorAll<HTMLElement>("[data-still]")];
+    const drawings = new Map(stills.map((still) => [still.dataset.still, still]));
+    expect(drawings.size).toBe(stills.length); // no drawing twice
     for (const entry of EXHIBITS) {
       const heading = headings.get(E.exhibits[entry.exhibit].title);
       expect(heading, entry.exhibit).toBeDefined();
-      const drawing = list.querySelector(`[data-still="${entry.exhibit}"]`);
-      expect(drawing?.querySelector("svg, canvas"), entry.exhibit).not.toBeNull();
+      const drawing = drawings.get(entry.exhibit) ?? null;
+      expect(drawing?.querySelector("svg, canvas"), entry.exhibit).toBeInstanceOf(Element);
       // In the exhibit's own card: the smallest box holding both holds no other title.
       let card = heading?.parentElement;
       while (card && !card.contains(drawing)) card = card.parentElement;
@@ -163,21 +166,20 @@ describe("the overview", { timeout: 480_000 }, () => {
     expect(new Set(icons).size).toBe(EXHIBITS.length);
   });
 
-  it("heads the page with what the site is, and shows the week's exhibit on a stage under it", async () => {
+  it("heads the page with what the site is, and shows the day's exhibit on a stage under it", async () => {
     await renderOverview();
-    const today = weeklyExhibit(DAY);
+    const today = DAILY.today.exhibit;
     // The page's one heading of the first rank says what the site is, across
     // the page (Marcel, 2026-11-20), and one line under it.
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(E.overview.claim.replace(/<\/?em>/g, ""));
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByText(E.overview.lead)).toBeInTheDocument();
     expect(E.overview.lead).not.toMatch(/twin/);
-    // The stage: the week, Monday to Sunday (Intl sets thin spaces round the
-    // dash, hence \s), the exhibit's name, the question, the two ways on.
+    // The stage: the day, the exhibit's name, the question, the two ways on.
     const stage = screen.getByRole("region", { name: E.exhibits[today].title });
-    expect(within(stage).getByText(new RegExp(`${E.overview.week.eyebrow} · 5\\s–\\s11 Apr`))).toBeInTheDocument();
+    expect(within(stage).getByText(`${E.overview.day.eyebrow} · Wednesday 7 April`)).toBeInTheDocument();
     expect(within(stage).getByText(E.exhibits[today].question)).toBeInTheDocument();
-    expect(within(stage).getByRole("link", { name: new RegExp(E.overview.week.open) })).toHaveAttribute(
+    expect(within(stage).getByRole("link", { name: new RegExp(E.overview.day.open) })).toHaveAttribute(
       "href",
       exhibitEntry(today).path,
     );
@@ -185,10 +187,25 @@ describe("the overview", { timeout: 480_000 }, () => {
     expect(within(stage).getByRole("link", { name: E.overview.all })).toHaveAttribute("href", "/exhibits");
     // The question alone: the summary is the list's, the longer text the page's.
     expect(within(stage).queryByText(E.exhibits[today].summary)).toBeNull();
-    // The past weeks are not listed: the list below has every exhibit, with
-    // the same cards (Marcel, 2026-11-20), and a dialog only repeated it.
     expect(within(stage).getAllByRole("link")).toHaveLength(2);
     expect(within(stage).queryByRole("button")).toBeNull();
+  });
+
+  it("lists the last days under the stage, each with the way to its exhibit", async () => {
+    await renderOverview();
+    const links = within(screen.getByRole("navigation", { name: E.overview.day.past })).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(
+      DAILY.past.map(({ exhibit }) => exhibitEntry(exhibit).path),
+    );
+    expect(links[0]).toHaveTextContent("Tue 6 Apr");
+    expect(links[0]).toHaveTextContent(E.exhibits[DAILY.past[0].exhibit].title);
+  });
+
+  it("reckons the day's exhibit itself when the server does not answer", async () => {
+    mockExperiments({ daily: null });
+    await renderOverview();
+    const { today } = reckonedDaily(DAY);
+    expect(await screen.findByRole("region", { name: E.exhibits[today.exhibit].title })).toBeInTheDocument();
   });
 
   it("shows six exhibits drawn at random as a part of its own, and the way to all of them", async () => {
@@ -265,10 +282,11 @@ describe("the overview", { timeout: 480_000 }, () => {
   it("counts the site in figures, the checked exhibits as the server says", async () => {
     await renderOverview();
     const band = screen.getByRole("region", { name: E.overview.facts.label });
-    expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.exhibits}\\s*${EXHIBITS.length}`));
-    // The tile writes its figure in the reader's way: past a thousand (the tenth
-    // series, 2026-12-19) with a group separator, "1,064" in English.
-    const equations = new Intl.NumberFormat("en").format(EQUATION_COUNT);
+    // The tile writes its figure in the reader's way: past a thousand (the equations
+    // since the tenth series, the exhibits since the twenty-third) with a group
+    // separator, "1,064" in English.
+    const [exhibits, equations] = [EXHIBITS.length, EQUATION_COUNT].map((n) => new Intl.NumberFormat("en").format(n));
+    expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.exhibits}\\s*${exhibits}`));
     expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.equations}\\s*${equations}`));
     expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.languages}\\s*7`));
     // The topics are the one figure with a page of their own behind it.

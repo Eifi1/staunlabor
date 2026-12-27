@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "weighinorbit": {
+      "names": {
+        "scale": "Scale",
+        "chair": "Swinging chair"
+      },
+      "view_scene": "The same person twice: on a scale, and in a chair that swings between two springs",
+      "view_chart": "The time of one swing over the mass of the person in the chair",
+      "chart": {
+        "swing": "one swing in s",
+        "mass": "mass of the person in kg",
+        "caption": "The line is the formula the chair reads by. The rings are weights that were swung on a prototype for NASA in 1966. Once timed, the person joins them as a dot; the dashed line leads to the reading."
+      },
+      "at": {
+        "float": "In orbit, person and scale fall around the Earth together. Neither presses on the other, and the scale shows zero. Still, one would like to know whether somebody loses weight on a long flight.",
+        "chair": "Beside it stands a chair between two springs. It is pulled aside, let go, and swings to and fro. What can that tell about the kilograms?"
+      },
+      "play": {
+        "title": "One person, two instruments",
+        "hint": "Read the scale first, then start the chair. After that, repeat it on the Moon and on the Earth: what changes, and what stays?",
+        "where": "Place",
+        "where_orbit": "Orbit",
+        "where_moon": "Moon",
+        "where_earth": "Earth",
+        "person": "Mass of the person",
+        "person_hint": "The more mass, the more sluggishly the chair goes to and fro.",
+        "swings": "Swings timed",
+        "swings_hint": "The clock runs over this many swings, and the time is then divided. The prototype could count 1 to 7; 3 worked best.",
+        "loose": "Loose in the body",
+        "loose_hint": "This much of the person is not held firmly, such as organs or fatty tissue. How much it really is we do not know: the value is yours to choose.",
+        "own": "The loose part’s own beat",
+        "own_hint": "How often a second the loose part would swing if the rest of the body kept still. Tight straps make the beat faster. If nothing is loose, this slider has no effect.",
+        "caption": "On the left the person stands or floats at the scale, on the right the same person sits in the chair. The clock runs from pass to pass through the middle. What is loose is drawn as a spot in the belly, its lead over the chair three times too large.",
+        "scale_tile": "The scale shows",
+        "chair_tile": "The chair shows",
+        "swing_tile": "One swing takes",
+        "late_tile": "This much more if stopped by hand 0.1 s late",
+        "sag_tile": "How far the chair would stretch its springs if it hung from them",
+        "status": {
+          "held": "The scale shows {{scale}} kg. The chair is still being held.",
+          "let_go": "Let go. The clock starts at the first pass through the middle.",
+          "timed": "The clock is running: swing {{number}} of {{total}}.",
+          "done": "The chair shows {{chair}} kg, the scale {{scale}} kg.",
+          "hardly": "What is loose in the body puts the chair out by less than 0.1 kg.",
+          "too_much": "On the chair that is {{extra}} kg too much, because something loose in the body swings along."
+        }
+      },
+      "sweet": {
+        "answer": "One does not ask how hard the person presses but how hard the person is to set moving. Pressing takes something that pushes the person against a support. Inertia is there everywhere: the more mass, the more slowly the chair turns back. So one measures the time and converts it into kilograms.",
+        "swing": "A swing on ropes will not do. On the Earth it keeps almost the same time for child and parent, because there gravity does the pulling, and it pulls twice as hard on twice the mass. In orbit the swing does not come back at all. What is needed is a force that does not ask about the mass: the springs.",
+        "why": "Why go to such trouble? The first crew of the space station Skylab lost 3 to 6 pounds in a month in 1973, some 1.4 to 2.7 kg. It was measured with a chair like this. NASA’s device on the International Space Station pulls with a steady force instead and measures how quickly the person picks up speed. That is inertia, too."
+      },
+      "model": {
+        "intro": "Two springs pull the chair back to the middle, and the further away it is, the harder they pull. Gravity does not appear in this calculation, since the chair rolls level.",
+        "swing": "This is how long one swing takes. With 75 kg on the chair it is 1.82 s. With four times as much mass moving, it takes twice as long. How far the chair swings out makes no difference.",
+        "weigh": "The same formula solved for the mass: this is how the chair reads.",
+        "loose": "But a human being is not a block of metal. Organs and fatty tissue lag and slip a little. In this model a part of the body hangs on a spring of its own and swings out a little further than the chair.",
+        "too_much": "The loose part therefore pulls on the chair harder than its mass would suggest, and the reading comes out too large. With 10 kg at a beat of its own of 2 Hz the chair shows 75.8 instead of 75 kg. At 4 Hz it is only 0.2 kg too much. That is why one is strapped in tightly.",
+        "water": "How bad it can get was shown in 1966 by a test with a container partly filled with water. It weighed 8.6 kg, and the chair read 10.9 kg. In the model this fits if the water in the container sloshes by itself at about 1.8 Hz.",
+        "hang": "And what if one simply hung the chair from its springs on the Earth? It would swing in the same time. But even at rest it would pull the springs long.",
+        "sag": "This length depends on gravity: with 75 kg it is 82 cm on the Earth, 14 cm on the Moon and zero in orbit. This is how a spring scale works, and why it fails there. The time stays the same in all three places.",
+        "float_link": "Why nothing presses in orbit, although gravity is almost as strong there as on the ground:"
+      },
+      "computed": {
+        "prototype": "The chair’s numbers come from a prototype that Lockheed built for NASA in 1966 and tested on the ground. It carried weights of up to 250 pounds, and three swings were timed to a thousandth of a second.",
+        "set": "Two measurements set the chair: empty, and with 113.4 kg. From them follow 1020 N/m for both springs together and 10.2 kg for the empty chair. Tested by themselves the springs gave 998 N/m, 2 % less.",
+        "curve": "Between these two points the formula reads up to 0.6 kg too much. So the prototype does not follow it quite. Its builders read the weight from a table fitted to their measurements.",
+        "two": "With something loose, two things swing on each other. This equation has two solutions, a slow and a quick common swing. The page uses only the slow one and leaves friction out.",
+        "late": "This is what an error in timing amounts to. With 75 kg and 3 swings, 0.1 s makes about 3.2 kg, with a single swing almost 10 kg. The 0.1 s by hand is assumed.",
+        "skylab": "On Skylab, according to an account on a NASA site, the measurement was good to 0.1 % when carefully done. For 75 kg that is 75 g. With this chair, one would have to time three swings to 2.4 thousandths of a second for it.",
+        "left_out": "Left out are friction, which slowly brings the chair to rest, breathing, the mass of the springs and the recoil on the space station. The person keeps still. On Skylab the astronauts held their breath while they were measured."
+      },
+      "symbols": {
+        "T": "time of one swing, there and back",
+        "M0": "mass of the empty chair",
+        "m": "mass of the person",
+        "K": "stiffness of both springs together",
+        "mA": "mass the chair shows",
+        "mL": "mass of the loose part",
+        "f": "swings of the chair per second",
+        "fL": "swings of the loose part per second while the rest keeps still",
+        "s": "stretch of the springs at rest",
+        "g": "gravity at the place",
+        "m1": "mass of the weight used for setting",
+        "T1": "time of one swing with this weight",
+        "T0": "time of one swing with the empty chair",
+        "M1": "mass of all that is firm, chair included",
+        "omega": "angular frequency of the common swing, 2π times the swings per second",
+        "b": "short for the second line",
+        "omegaL": "angular frequency of the loose part alone",
+        "dm": "error of the mass",
+        "dt": "error of the measured time",
+        "n": "number of swings timed"
+      }
+    },
+    "checks": {
+      "cases": {
+        "weighinorbit": {
+          "springs": {
+            "title": "Two springs tested by themselves: 998 N/m",
+            "setting": "The prototype of 1966, set with the empty chair and with 250 pounds.",
+            "reads": "Two springs of 2.85 pounds of force per inch make 998 N/m together. From the swings follow 1020 N/m.",
+            "why": "Checks the stiffness the page uses: it comes from measured times, the value it is held against from weights. 2.5 % is allowed, since the springs’ value has only three digits.",
+            "step": "The report gives the stiffness of one spring. That the two add up, and that a pound of force per inch is 175 N/m, is our step."
+          },
+          "hundred": {
+            "title": "100 pounds, three swings: 4.422 s",
+            "setting": "A weight of 45.4 kg on the prototype’s chair.",
+            "reads": "The report measured 4.422 s. The formula gives 4.402 s.",
+            "why": "This measurement was not used to set the chair. The difference of 0.5 % is larger than the scatter of the clock: the prototype does not quite follow the formula."
+          },
+          "people": {
+            "title": "Two people: 29.5 kg apart",
+            "setting": "Two test subjects of 130.4 and 195.4 pounds. The heavier one, 88.6 kg, is set up here.",
+            "reads": "Three swings took 5.037 s and 5.980 s. From that the chair reads a difference of 29.8 kg.",
+            "why": "Checks the reading on people instead of weights. 1.2 % is allowed.",
+            "step": "Both wore the same harness, which swung along. In the difference of the two readings its mass drops out."
+          },
+          "blade": {
+            "title": "70 kg on a hacksaw blade: 18.7 s",
+            "setting": "A NASA classroom question: with 50 g a hacksaw blade swings to and fro in 0.5 s. How long does it take with 70 kg?",
+            "reads": "1400 times the mass, so 37.4 times the time.",
+            "why": "Checks that the time grows with the square root of the mass. “Set it up” puts the 70 kg into this page’s chair, whose springs are far stiffer."
+          },
+          "loose": {
+            "title": "10 kg loose: the chair shows 75.8 kg",
+            "setting": "75 kg, 10 kg of it loose with a beat of its own of 2 Hz.",
+            "reads": "The loose part pulls on the chair like 10.8 kg.",
+            "why": "Checks the solution for two coupled swings by a second route.",
+            "step": "The report says only that loose parts lengthen the swing. By how much follows from the loose part’s equation of motion, which is put in here again and again until nothing changes."
+          },
+          "moon": {
+            "title": "On the Moon: one sixth",
+            "setting": "75 kg on the scale, on the Moon.",
+            "reads": "A spring scale shows one sixth there, 12.5 kg.",
+            "why": "Checks the scale. The page uses 1.625 m/s² and gets 12.4 kg, because the Moon’s gravity is not quite a sixth of the Earth’s."
+          }
+        }
+      },
+      "symbols": {
+        "weighinorbit_K": "stiffness of both springs together",
+        "weighinorbit_k": "stiffness of one spring",
+        "weighinorbit_m1": "mass of the weight used for setting",
+        "weighinorbit_T1": "time of one swing with this weight",
+        "weighinorbit_T0": "time of one swing with the empty chair",
+        "weighinorbit_T": "time of one swing",
+        "weighinorbit_M0": "mass of the empty chair",
+        "weighinorbit_m": "mass of the person or the weight",
+        "weighinorbit_mab": "masses of the two people",
+        "weighinorbit_Tab": "time of one swing with the one and the other person",
+        "weighinorbit_blade_T2": "time of one swing with the person",
+        "weighinorbit_blade_T1": "time of one swing with the small mass",
+        "weighinorbit_blade_m2": "mass of the person",
+        "weighinorbit_blade_m1": "small mass",
+        "weighinorbit_mA": "mass the chair shows",
+        "weighinorbit_mL": "mass of the loose part",
+        "weighinorbit_f": "swings of the chair per second",
+        "weighinorbit_fL": "swings of the loose part per second while the rest keeps still",
+        "weighinorbit_mW": "reading of the scale",
+        "weighinorbit_g": "gravity at the place",
+        "weighinorbit_gE": "gravity on the Earth"
+      }
+    }
+  }
+}

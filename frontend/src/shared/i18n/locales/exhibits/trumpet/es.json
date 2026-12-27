@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "trumpet": {
+      "notes": "do,do♯,re,re♯,mi,fa,fa♯,sol,sol♯,la,la♯,si",
+      "at": {
+        "trumpet": "Una trompeta sin válvulas: algo más de dos metros de tubo con una boquilla y un pabellón. El original es uno de los instrumentos de la familia Besson en el Musée de la musique de París. Unos investigadores midieron su interior; aquí el tubo está estirado en línea recta.",
+        "lips": "Quien sopla hace vibrar los labios, más deprisa o más despacio. Pero el tubo no acepta cualquier altura. Tiene tonos propios, y en este modelo suena siempre el más cercano a los labios."
+      },
+      "view_horn": "El tubo estirado, debajo la oscilación de la presión en su interior y los tonos propios con la altura de los labios",
+      "view_tune": "Las notas de la pieza elegida: pedidas y oídas",
+      "view_rows": "Los tonos propios de un tubo solo, de un tubo con pabellón y de la trompeta entera",
+      "scene": {
+        "sounds": "{{note}}, {{hz}} Hz",
+        "lips": "labios {{hz}} Hz"
+      },
+      "play": {
+        "title": "Busque las notas con los labios",
+        "hint": "Suba los labios despacio: el tono se queda quieto y luego salta. Después toque las tres piezas, también en el tubo solo.",
+        "caption": "Arriba el tubo, dibujado casi cinco veces más grueso. La banda de color muestra con qué fuerza oscila la presión. Abajo, los tonos propios con su número; la barra de debajo indica dónde pueden vibrar los labios para que suene el mismo tono.",
+        "build": "¿Qué tubo?",
+        "build_pipe": "solo tubo",
+        "build_bell": "con pabellón",
+        "build_whole": "trompeta",
+        "tune": "¿Qué pieza?",
+        "tune_call": "fanfarria",
+        "tune_low": "melodía grave",
+        "tune_high": "melodía aguda",
+        "lips": "Altura de los labios",
+        "lips_hint": "Cuántas veces por segundo vibrarían los labios por sí solos.",
+        "extra": "Tubo adicional",
+        "extra_hint": "Un trozo recto antes del pabellón. Una válvula intercala un trozo así.",
+        "sound_hint": "Un tono puro a la altura que halla el modelo. Falta el sonido de una trompeta.",
+        "loud": "Volumen",
+        "tone": "Tono",
+        "tone_note": "{{note}}, {{cents}} cents",
+        "number": "Número del tono propio",
+        "from": "Labios desde",
+        "to": "Labios hasta",
+        "off": "Notas desafinadas de la pieza",
+        "status": {
+          "sounds": "Los labios apuntan a {{lips}} Hz. Suena el tono propio número {{n}}: {{note}}, {{hz}} Hz.",
+          "first": "Este tono propio, el más grave, queda muy por debajo de la serie y apenas se puede tocar.",
+          "row": "Son {{steps}} escalones de {{step}} Hz.",
+          "pipe": "Es {{steps}} veces más alto que el más grave."
+        },
+        "again": "Volver al principio"
+      },
+      "tune": {
+        "axis": "altura",
+        "fits": "Las {{all}} notas aciertan con menos de un cuarto de tono de error.",
+        "off": "Con más de un cuarto de tono de error: {{off}} de {{all}} notas.",
+        "caption": "Rayas: a qué apuntan los labios. Puntos: lo que suena; cuadrados si se desvía más de un cuarto de tono. Abajo, el número del tono propio. La melodía es «Estrellita, ¿dónde estás?»."
+      },
+      "trick": {
+        "pipe": "solo tubo",
+        "bell": "con pabellón",
+        "whole": "trompeta entera",
+        "caption": "Cada punto es un tono propio; el tubo mide lo mismo en las tres filas. Las rayas son escalones enteros de 77,5 Hz."
+      },
+      "sweet": {
+        "pipe": "Un tubo solo, cerrado en los labios y abierto delante, tiene tonos en una proporción de cerca de 1 : 3 : 5 : 7. Con ellos nuestra fanfarria no acierta ni una de sus notas.",
+        "bell": "El pabellón sube todos los tonos, sobre todo los graves: las ondas largas dan la vuelta antes en él, y para ellas el tubo es más corto. La boquilla y el comienzo más estrecho del tubo suben un poco más los siete primeros tonos y bajan los más agudos.",
+        "row": "Así, desde el tercero, los tonos se colocan en escalones enteros, con un 2 % de margen. El segundo queda un 7 % demasiado bajo; el más grave, muy lejos.",
+        "tune": "En hercios los escalones son casi iguales. Para el oído se hacen más pequeños hacia arriba: del tercer tono al cuarto hay cinco semitonos, del octavo al noveno dos. Por eso abajo solo están las notas de una fanfarria, y algo parecido a una escala empieza en el octavo. Las melodías sin válvulas se tocan en lo agudo.",
+        "real": "Tampoco eso es del todo limpio: en el modelo el undécimo tono queda 73 cents demasiado alto para la melodía, casi tres cuartos de semitono. Los músicos expertos lo corrigen con los labios. Nuestra regla del tono propio más cercano no puede hacerlo.",
+        "valve": "Una válvula intercala más tubo y toda la serie baja. Con 24,5 cm más, el quinto tono baja a 348 Hz: una de las tres notas que le faltan a la melodía grave. Pero dos válvulas juntas no bastan del todo. Para bajar un tono entero, el cuarto tono necesita 27 cm; para el siguiente tono entero, 29 cm."
+      },
+      "model": {
+        "intro": "En el tubo el sonido va y viene. Si una onda cabe justo, crece: eso es un tono propio. En los labios el tubo está casi cerrado, y allí la presión varía más. En el extremo abierto se iguala con la de fuera.",
+        "pipe": "En un tubo solo cabe primero un cuarto de onda, luego tres, luego cinco. Eso daría 41, 123 y 206 Hz. La pared frena el sonido, y por eso la página calcula 39, 120 y 202 Hz.",
+        "row": "Con boquilla y pabellón, los tonos están desde el tercero casi en escalones enteros de 77,5 Hz.",
+        "lips": "Mientras los labios vibren entre estos límites, el tono n es el más cercano. El cuarto, de 310 Hz, suena así con todos los labios de 268 a 346 Hz.",
+        "measured": "En el instrumento real, el laboratorio del museo de la música de París midió a qué frecuencias responde el tubo con más fuerza; la medición la publicó el instituto de investigación Inria. Los 13 primeros tonos propios de esta página se apartan de ello un 0,7 % como mucho. Eso sí, Inria había ajustado antes la forma del tubo a esta medición.",
+        "to_clarinet": "También el clarinete es un tubo cerrado en la boca, y conserva los pasos anchos:",
+        "to_pipes": "Tubos con un solo tono, abiertos y cerrados:",
+        "to_overtonesing": "La misma serie, cantada:"
+      },
+      "computed": {
+        "wave": "Un desnivel de presión impulsa el aire, y donde el aire se acumula sube la presión. La forma de la trompeta está en el área S. El navegador corta el tubo en unos 160 trozos y calcula desde los labios hasta el pabellón.",
+        "ends": "En los labios no fluye nada. Delante del pabellón oscila también algo de aire, como si el tubo fuera 0,6133 radios más largo. Solo en los tonos propios se cumplen ambas cosas a la vez. Se buscan cada 12 Hz y luego dividiendo por la mitad.",
+        "drag": "En la pared el aire se adhiere e intercambia calor. Por eso en un tubo estrecho el sonido va más despacio, sobre todo en los tonos graves: el más grave del tubo solo baja un 4 %.",
+        "rule": "Los labios son aquí una regla, no un modelo. Los labios reales pueden llevar el tono un poco hacia arriba y hacia abajo, y casi siempre suena algo por encima del tono propio.",
+        "left_out": "Se ha omitido: la fuerza de los tonos propios (los agudos son débiles), que varios de ellos sostienen juntos una nota fuerte, el grave tono pedal que nace así, el aliento cálido y húmedo (aquí el aire está a 20 °C) y que las ondas se abomban en el pabellón."
+      },
+      "symbols": {
+        "fn": "tono propio n del tubo",
+        "n": "número del tono propio: 1, 2, 3 …",
+        "c": "velocidad del sonido, 343 m/s a 20 °C",
+        "L": "longitud del tubo, 2,09 m",
+        "fs": "escalón de la serie, 77,5 Hz",
+        "fl": "altura de los labios",
+        "p": "variación de la presión; p′ es su pendiente a lo largo del tubo",
+        "U": "aire que pasa por la sección cada segundo; U′ es su cambio a lo largo del tubo",
+        "f": "frecuencia",
+        "rho": "densidad del aire",
+        "S": "sección del tubo en ese lugar",
+        "r": "radio del tubo en ese lugar; al final, el del pabellón",
+        "k": "número de onda: lo rápido que cambia la onda a lo largo del tubo",
+        "ell": "longitud que representa la viscosidad del aire, 4 · 10⁻⁸ m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trumpet": {
+          "fourth": {
+            "title": "El cuarto tono propio: 310 Hz",
+            "setting": "Trompeta entera sin tubo adicional, labios a 310 Hz.",
+            "reads": "Ahí está, en el instrumento real, el cuarto pico de la impedancia medida, es decir, de la respuesta del tubo.",
+            "why": "Comprueba el tubo entero con boquilla, pared y pabellón frente a una medición. La forma se había ajustado a esta medición; lo que se comprueba es el cálculo de esta página."
+          },
+          "eighth": {
+            "title": "El octavo tono propio: 626 Hz",
+            "setting": "Trompeta entera sin tubo adicional, labios a 626 Hz.",
+            "reads": "El octavo pico de la misma medición.",
+            "why": "Comprueba la altura a la que empieza la melodía. Allí la boquilla ya actúa de otro modo que en lo grave."
+          },
+          "first": {
+            "title": "El tono propio más grave: 49 Hz",
+            "setting": "Trompeta entera sin tubo adicional, labios a 49 Hz.",
+            "reads": "El primer pico de la misma medición.",
+            "why": "Comprueba que el tono más grave no pertenece a la serie. La medición solo tiene un valor cada 0,8 Hz, que aquí son un 1,6 %."
+          },
+          "row": {
+            "title": "Seis a cuatro",
+            "setting": "Trompeta entera sin tubo adicional, labios a 470 Hz.",
+            "reads": "Los tonos propios guardan la proporción de sus números: el sexto es al cuarto como 6 a 4.",
+            "why": "Comprueba la serie misma. La página halla 1,516 en vez de 1,5, porque los números enteros son la meta del constructor, no el resultado exacto."
+          },
+          "eleventh": {
+            "title": "El undécimo tono no encaja",
+            "setting": "Trompeta entera sin tubo adicional, labios a 863 Hz.",
+            "reads": "El undécimo tono está más o menos una cuarta y medio semitono por encima del octavo: 500 y 50 cents.",
+            "why": "Comprueba el tono en el que tropieza la melodía aguda. La fuente dice «aproximadamente», de ahí el 5 %."
+          },
+          "pipe": {
+            "title": "El tubo solo en una ecuación",
+            "setting": "Solo tubo, sin tubo adicional, labios a 202 Hz.",
+            "reads": "En el tercer tono se juntan en el tubo frenado, contando el aire ante la abertura, exactamente cinco cuartos de onda.",
+            "why": "Comprueba el cálculo por trozos frente a una sola ecuación para todo el tubo.",
+            "step": "Las fuentes dan la proporción 1 : 3 : 5, la longitud añadida en el extremo abierto y el freno de la pared. Todo junto: la fase kL en el tubo y la fase del aire de delante suman cinco cuartos de onda, o sea 5π/2. El número de onda k sale de la fuente si se pone s = 2πif y se conserva solo el retraso."
+          }
+        }
+      },
+      "symbols": {
+        "trumpet_f": "frecuencia del tono buscado",
+        "trumpet_fn": "tono propio con ese número",
+        "trumpet_k": "número de onda en el tubo, con el freno de la pared",
+        "trumpet_k0": "número de onda en aire libre",
+        "trumpet_L": "longitud del tubo, 2,085 m",
+        "trumpet_r": "radio del tubo, 5,7 mm",
+        "trumpet_c": "velocidad del sonido a 20 °C",
+        "trumpet_ell": "longitud para la viscosidad del aire, 4 · 10⁻⁸ m"
+      }
+    }
+  }
+}

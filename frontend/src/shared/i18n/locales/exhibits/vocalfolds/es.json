@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "vocalfolds": {
+      "at": {
+        "paper": "Sostenga dos hojas de papel una junto a otra y sople entre ellas. Se juntan en vez de separarse. Así se explica a menudo también la voz: en la laringe hay dos pliegues, las cuerdas vocales, y el aliento pasa entre ellos.",
+        "set": "Aquí ve los dos pliegues de frente, en corte y 200 veces más lentos. Usted ajusta cuánto empuja el aliento, lo tensos que están los pliegues y cuánto se separan. Y puede bloquear sus bordes: entonces la voz enmudece."
+      },
+      "view_folds": "Las dos cuerdas vocales de frente, en corte: abajo empuja el aire de los pulmones; cada pliegue tiene un borde inferior y uno superior",
+      "view_trace": "La distancia entre los bordes inferiores y entre los superiores en los últimos 30 milisegundos",
+      "view_loop": "La presión sobre los bordes inferiores según su distancia, durante una oscilación",
+      "scene": {
+        "mouth": "hacia la boca",
+        "lungs": "aire de los pulmones",
+        "width": "Distancia entre los bordes (mm)",
+        "last": "últimos {{time}}",
+        "lower": "bordes inferiores",
+        "upper": "bordes superiores"
+      },
+      "chart": {
+        "push": "Presión en los bordes inferiores (cm de agua)",
+        "width": "Distancia entre los bordes inferiores (mm)",
+        "out": "Ida: la abertura se abre",
+        "back": "Vuelta: la abertura se cierra",
+        "none": "Sin oscilación no hay bucle"
+      },
+      "play": {
+        "title": "Haga sonar los pliegues",
+        "hint": "Bloquee los bordes y observe cómo muere la oscilación. Suéltelos de nuevo. Después tense los pliegues o abra la abertura como para respirar.",
+        "edges": "Borde superior e inferior",
+        "free": "libres",
+        "locked": "bloqueados",
+        "pressure": "Presión del aliento (columna de agua)",
+        "pressure_hint": "Hasta esa altura podría esta presión levantar agua en un tubo. 8 cm es el valor habitual de las fuentes.",
+        "tension": "Tensión de los pliegues",
+        "tension_hint": "1 es el valor habitual de las fuentes. Aquí los pliegues más tensos son también más ligeros: doble tensión, mitad de masa.",
+        "gap": "Abertura en reposo",
+        "gap_hint": "Lo que se separan los pliegues antes de oscilar. Al principio son 0,36 mm, un valor de las fuentes.",
+        "pitch": "Altura del sonido",
+        "threshold": "Presión necesaria (columna de agua)",
+        "widest": "Abertura máxima",
+        "shut": "Tiempo con la abertura cerrada",
+        "flow": "Aire espirado, en promedio",
+        "work": "Energía del aire, por pliegue y oscilación",
+        "sound_hint": "El sonido crudo justo encima de los pliegues, sin garganta ni boca: un zumbido.",
+        "caption": "Las flechas hacia fuera muestran cuánto empuja el aire sobre los bordes inferiores. La forma de los pliegues está simplificada.",
+        "trace_caption": "Con los bordes libres, los inferiores se abren primero y se cierran primero. Cero significa que los bordes se tocan.",
+        "status": {
+          "locked": "Los dos bordes se mueven como uno solo. En este modelo el aire no aporta entonces nada a los pliegues, y toda oscilación se apaga.",
+          "quiet": "Sin sonido: con esta tensión y esta abertura, el modelo necesita al menos {{needs}} cm de presión.",
+          "open": "Los pliegues oscilan {{pitch}} veces por segundo y dejan siempre una abertura.",
+          "shut": "Los pliegues oscilan {{pitch}} veces por segundo y cierran la abertura cada vez."
+        }
+      },
+      "sweet": {
+        "answer": "¿Cómo produce entonces la garganta una voz? En cuanto dos pliegues se separan un poco, el aliento los abre más, estos vuelven como un muelle, y eso más de cien veces por segundo. La abertura corta el aliento en golpes de aire, y esos golpes son el sonido. Ningún nervio marca este ritmo. Solo el aire lo mantiene.",
+        "suction": "La succión entre las hojas de papel todavía no lo explica. Si la fuerza del aire dependiera solo de dónde están los pliegues, los frenaría a la ida exactamente tanto como los ayuda a la vuelta. En total no quedaría nada, y el rozamiento los detendría. El investigador de la voz Ingo Titze escribió en 2019 que la explicación equivocada sigue viva a pesar de todo.",
+        "lag": "El truco son dos bordes. El superior va por detrás del inferior, aquí cerca de un octavo de oscilación. Al abrirse, la abertura es más estrecha arriba, y el aire se acumula y empuja. Al cerrarse es más ancha arriba, y la presión sobre los bordes inferiores desaparece. Así los pliegues reciben más empuje a la ida que a la vuelta, en cada oscilación.",
+        "caption": "Una oscilación de sus pliegues. El área dentro del bucle representa la energía que toman del aire. Con los bordes bloqueados no hay bucle.",
+        "balance": "Con los valores del principio, el aire empuja en promedio con 6,5 cm a la ida y con solo 0,1 cm a la vuelta. Cada pliegue gana así 17,5 microjulios por oscilación, y pierde lo mismo por rozamiento. Por eso la oscilación mantiene su tamaño. Con los bordes bloqueados se reduce cada vez a un tercio.",
+        "real": "Según Titze, una garganta real tiene además un segundo ayudante: la columna de aire sobre los pliegues tiene inercia y tira de ellos al cerrarse. Falta en este modelo.",
+        "links": "Cómo el zumbido se convierte en una voz con vocales:"
+      },
+      "model": {
+        "intro": "El modelo es de Ina Steinecke y Hanspeter Herzel (1995). Cada pliegue consta de dos masas, una sobre otra, cada una con su muelle, y un tercer muelle las une. Izquierda y derecha son iguales. El aire llega de abajo y se separa de los pliegues en el punto más estrecho, en forma de chorro.",
+        "push": "Así de fuerte empuja el aire sobre los bordes inferiores. Con solo los superiores cerrados es toda la presión. Si están la mitad de abiertos que los inferiores, son tres cuartos. Si están igual de abiertos o más, no queda nada. Mientras los bordes inferiores están cerrados, el modelo no cuenta ningún empuje; entonces son los muelles los que separan los pliegues.",
+        "onset": "Al menos esta presión hace falta para que la oscilación no muera: el doble con doble tensión y el doble con doble abertura. Al principio son 2,35 cm. Las personas necesitan unos 2 a 3 cm, según Wikipedia. Con una abertura de 3 mm, el modelo necesitaría 19,6 cm. Por eso puede respirar con los pliegues abiertos sin emitir sonido.",
+        "pitch": "Con los valores del principio, los pliegues oscilan 136 veces por segundo. Las voces masculinas rondan en promedio los 125 Hz, las femeninas los 210 Hz. El modelo llega a 210 Hz si pone la tensión en 1,57. En el cuerpo la causa son pliegues más cortos y finos, que también son más ligeros. Más presión sube el tono solo un poco, aquí 1,4 Hz por centímetro. En las personas son de 3 a 5 Hz según una fuente, probablemente porque la presión también estira los pliegues.",
+        "sources": "Las ecuaciones y los valores proceden de dos trabajos de acceso libre, de Zhang y otros (2018) y de Robertson y otros (2016). Del trabajo de 1995 solo se leyó el resumen."
+      },
+      "computed": {
+        "intro": "Cuatro números describen un pliegue: dónde están sus dos bordes y a qué velocidad se mueven. Dos ecuaciones acopladas dicen cómo sigue.",
+        "system": "El aire empuja la masa inferior, no la superior. Los muelles y el rozamiento retienen a ambas, y el muelle común las acerca entre sí. Donde los bordes se tocan se añade un muelle tres veces más rígido que los separa.",
+        "steps": "La página resuelve las ecuaciones en pasos pequeños de 0,025 ms como máximo, según Runge y Kutta. Tras cada cambio deja oscilar los pliegues medio segundo por adelantado, menos con más tensión, y mide después una sola oscilación: de ahí salen la altura, la abertura y la energía.",
+        "scale": "En las ecuaciones hay un atajo: con doble tensión y doble presión, el mismo movimiento va exactamente al doble de velocidad. Y solo cuenta lo grande que es la presión frente a tensión por abertura. Por eso basta un único número fijo para la presión necesaria; se halló una vez a partir del cálculo.",
+        "sound": "Para el sonido, la página calcula lo rápido que cambia el flujo de aire y lo descompone en el tono fundamental y 23 armónicos. El fundamental es el más fuerte.",
+        "left_out": "No están en el modelo: el aire encima y debajo de los pliegues con su propia resonancia, que los pliegues son bandas tensas con capas y también se mueven arriba y abajo, el rozamiento del aire y las pequeñas diferencias entre izquierda y derecha."
+      },
+      "symbols": {
+        "p1": "presión sobre los bordes inferiores",
+        "p": "presión del aliento",
+        "wmin": "punto más estrecho entre los pliegues",
+        "w1": "distancia entre los bordes inferiores",
+        "pmin": "presión necesaria, en columna de agua",
+        "c": "número fijo del cálculo, 6,53",
+        "Q": "tensión de los pliegues, 1 como en las fuentes",
+        "w0": "abertura en reposo",
+        "x": "cuánto se apartan del reposo el borde inferior y el superior",
+        "m": "masa inferior y superior, 0,125 y 0,025 g",
+        "k": "muelles de la masa inferior y superior, 80 y 8 N/m",
+        "kc": "muelle entre las dos masas, 25 N/m",
+        "r": "rozamiento de cada masa, 0,02 kg/s",
+        "L": "longitud de los pliegues, 14 mm",
+        "d": "altura de la masa inferior, 2,5 mm"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "vocalfolds_p1": "presión sobre los bordes inferiores",
+        "vocalfolds_p": "presión del aliento",
+        "vocalfolds_wmin": "punto más estrecho entre los pliegues",
+        "vocalfolds_w1": "distancia entre los bordes inferiores",
+        "vocalfolds_pmin": "presión necesaria, en columna de agua",
+        "vocalfolds_c": "número fijo del cálculo, 6,53",
+        "vocalfolds_Q": "tensión de los pliegues, 1 como en las fuentes",
+        "vocalfolds_w0": "abertura en reposo",
+        "vocalfolds_m": "masa inferior y superior, 0,125 y 0,025 g",
+        "vocalfolds_k": "muelles de la masa inferior y superior, 80 y 8 N/m",
+        "vocalfolds_L": "longitud de los pliegues, 14 mm",
+        "vocalfolds_f": "altura, oscilaciones por segundo",
+        "vocalfolds_T": "duración de una oscilación",
+        "vocalfolds_U": "flujo de aire",
+        "vocalfolds_rho": "densidad del aire a 37 °C, 1,138 kg/m³",
+        "vocalfolds_x": "desviación tras una oscilación",
+        "vocalfolds_x0": "desviación al principio, 0,1 mm",
+        "vocalfolds_gamma": "lo rápido que se apaga la oscilación",
+        "vocalfolds_r": "rozamiento de una masa, 0,02 kg/s; dos de ellos entre dos veces la masa"
+      },
+      "cases": {
+        "vocalfolds": {
+          "onset": {
+            "title": "La presión necesaria: de 2 a 3 cm",
+            "setting": "Tensión 1, abertura 0,36 mm, bordes libres. La presión está en 2,5 cm, justo por encima.",
+            "reads": "La presión necesaria.",
+            "why": "Comprueba si el modelo empieza a sonar con una presión como la que necesitan las personas. Se compara con el centro del intervalo; el propio intervalo es la tolerancia."
+          },
+          "man": {
+            "title": "Una voz masculina: unos 125 Hz",
+            "setting": "Los valores del principio: 8 cm de presión, tensión 1, abertura 0,36 mm.",
+            "reads": "La altura del sonido.",
+            "why": "Comprueba si las masas y los muelles de las fuentes dan una altura humana. 125 Hz es un promedio de muchos hombres y el modelo un solo pliegue; de ahí la amplia tolerancia."
+          },
+          "push": {
+            "title": "Arriba la mitad de abierto: tres cuartos de la presión",
+            "setting": "8 cm de presión. Los bordes inferiores están a 1 mm, los superiores a 0,5 mm.",
+            "reads": "La presión que la página calcula en ese instante sobre los bordes inferiores.",
+            "why": "Comprueba la ley de Bernoulli en la abertura: donde el aire va más rápido, su presión es menor."
+          },
+          "flow": {
+            "title": "Aire por un milímetro: 0,52 litros por segundo",
+            "setting": "8 cm de presión. El punto más estrecho mide 1 mm de ancho y 14 mm de largo.",
+            "reads": "El flujo de aire que la página calcula en ese instante.",
+            "why": "Comprueba el chorro en la abertura. Va a 37 m/s; en promedio pasa menos, porque la abertura suele ser más estrecha."
+          },
+          "fade": {
+            "title": "Bordes bloqueados: tras una oscilación queda un tercio",
+            "setting": "Bordes bloqueados, tensión 1. Al principio ambos bordes se apartan 0,1 mm del reposo.",
+            "reads": "La desviación de un borde tras exactamente una oscilación.",
+            "why": "Comprueba los pasos del cálculo con una fórmula: con los bordes bloqueados, el pliegue es un simple muelle amortiguado.",
+            "step": "Las dos masas juntas son 0,15 g, los dos muelles 88 N/m. Dos veces 0,02 kg/s de rozamiento entre dos veces la masa da 133 por segundo. Una oscilación dura 8,33 ms. El exponente es 1,11, y 0,1 mm pasan a 0,0329 mm."
+          },
+          "double": {
+            "title": "Doble tensión, doble presión: el doble de agudo",
+            "setting": "16 cm de presión y tensión 2, frente a 8 cm y tensión 1. La abertura sigue en 0,36 mm.",
+            "reads": "La altura, dividida por la del principio.",
+            "why": "Comprueba cómo entra la tensión en el cálculo: hace los muelles más rígidos y las masas más ligeras.",
+            "step": "Muelles dobles y masas a la mitad aceleran cuatro veces más; el rozamiento sobre media masa, el doble. En la mitad de tiempo es el mismo movimiento, si también la presión es doble."
+          }
+        }
+      }
+    }
+  }
+}

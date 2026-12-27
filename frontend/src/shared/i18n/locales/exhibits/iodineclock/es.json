@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "iodineclock": {
+      "view_scene": "Dos vasos con líquido claro o azul, debajo de cada uno una barra para el ayudante, y el reloj",
+      "view_inside": "Cantidad de ayudante, de yodo formado y de yodo sobrante en el vaso izquierdo según el tiempo",
+      "view_warmth": "Espera hasta el azul según la temperatura, con cuatro tiempos medidos",
+      "scene": {
+        "reference": "Comparación",
+        "you": "Su vaso",
+        "helper": "Ayudante"
+      },
+      "at": {
+        "pour": "Ante usted hay dos vasos. En cada uno se vierten juntos dos líquidos claros. Durante un rato no se ve nada. Después el contenido se vuelve azul oscuro en segundos.",
+        "history": "El azul es yodo con almidón; el almidón está en uno de los dos líquidos. Hans Heinrich Landolt fue el primero en observar un reloj de yodo así, en 1886, con otras sustancias que aquí.",
+        "you": "A la izquierda está siempre la misma mezcla, para comparar. A la derecha mezcla usted y elige la temperatura."
+      },
+      "play": {
+        "title": "Verter y esperar",
+        "hint": "Adivine primero: ¿qué vaso se vuelve azul antes? Al principio, el derecho tiene la mitad de yoduro que el izquierdo.",
+        "caption": "La barra muestra cuánto ayudante queda. Lo oscuro que se ve el azul según el yodo está dibujado, no calculado.",
+        "iodide": "Yoduro",
+        "iodide_hint": "De él se forma el yodo. A la izquierda hay 42,1 mmol/l. La unidad mmol/l cuenta las partículas por litro; 1 mmol/l son 1000 µmol/l.",
+        "persulfate": "Persulfato",
+        "persulfate_hint": "Convierte el yoduro en yodo. A la izquierda hay 42,1 mmol/l.",
+        "thiosulfate": "Ayudante (tiosulfato)",
+        "thiosulfate_hint": "Vuelve a convertir el yodo en yoduro y se gasta al hacerlo. A la izquierda hay 1,26 mmol/l. Con cero no hay ayudante.",
+        "celsius": "Temperatura",
+        "wait": "Su vaso: azul tras",
+        "reference": "Comparación: azul tras",
+        "rate": "Yodo que se forma",
+        "rate_note": "al principio, en su vaso",
+        "undone": "Yodo que retira el ayudante",
+        "undone_note": "en total, en su vaso",
+        "seen": "Yodo que ya se ve",
+        "turn": "Del último ayudante al azul",
+        "status": {
+          "ready": "Los dos vasos se acaban de mezclar. El reloj aún no corre.",
+          "none": "Los dos vasos están claros. Ya se forma yodo, pero todavía sobra demasiado poco.",
+          "reference": "El vaso de comparación está azul, tras {{reference}}. El suyo sigue claro.",
+          "you": "Su vaso está azul, tras {{you}}. El de comparación sigue claro.",
+          "both": "Los dos están azules. Su vaso esperó {{ratio}} veces lo que el de comparación."
+        }
+      },
+      "inside": {
+        "time": "tiempo en s",
+        "amount": "cantidad en mmol/l",
+        "blue": "azul",
+        "helper": "ayudante",
+        "made": "todo el yodo",
+        "free": "yodo sobrante",
+        "caption": "El vaso izquierdo en el modelo. A trazos: todo el yodo formado hasta entonces. Se forma desde el principio, a un ritmo casi constante."
+      },
+      "warmth": {
+        "celsius": "temperatura en °C",
+        "wait": "tiempo hasta el azul en s",
+        "caption": "Línea: el modelo. Puntos: tiempos de un informe de laboratorio, cada uno la media de dos pasadas, con 42,1 mmol/l de yoduro y 21,1 mmol/l de persulfato. A 21 °C el modelo tarda un 22 % más que lo medido."
+      },
+      "model": {
+        "answer": "El líquido no espera de verdad. Desde el primer instante hay dos reacciones: una lenta forma yodo y una rápida lo retira. Solo se ve algo cuando a la rápida se le acaba su sustancia.",
+        "slow": "La reacción lenta: el persulfato quita electrones al yoduro. Se forman sulfato y yodo.",
+        "fast": "La reacción rápida: el tiosulfato, el ayudante, devuelve los electrones al yodo. El yodo vuelve a ser yoduro y el ayudante queda gastado.",
+        "rate_intro": "Cuánto tarda lo decide la reacción lenta.",
+        "rate": "Cuanto más persulfato y más yoduro hay, más yodo se forma por segundo.",
+        "wait": "Dos partículas de ayudante retiran un yodo. Cuando se ha formado la mitad de yodo que ayudante había, el ayudante se ha acabado. La fórmula vale mientras se gaste poco persulfato; en el vaso izquierdo es hasta entonces el 1,5 %.",
+        "order": "Así el reloj revela de qué depende la reacción. Con la mitad de yoduro se espera el doble, y con la mitad de persulfato también: la reacción es de primer orden en ambos. Con la mitad de ayudante, el vaso izquierdo tarda en el modelo solo 50 s en vez de 97.",
+        "warmth": "El calor acelera la reacción lenta. Con 10 °C más que en el vaso izquierdo, en el modelo va el doble de rápido: el azul llega a los 48 s en vez de a los 97.",
+        "pulse": "Este reloj suena una vez y el ayudante se acaba. También hay mezclas que cambian de color una y otra vez:",
+        "pulse_link": "La reacción pulsante"
+      },
+      "computed": {
+        "before": "Mientras hay ayudante, cada yoduro gastado vuelve al instante. El yoduro no cambia, pues, y solo disminuye el persulfato.",
+        "gone": "El persulfato cae de forma exponencial. Despejando el tiempo se sabe cuándo se acaba el ayudante: en el vaso izquierdo, a los 94 s.",
+        "after": "Después el yodo sobra, y cada yodo cuesta dos yoduros. También esta ecuación se resuelve en forma cerrada, sin pasos de tiempo.",
+        "seen": "El vaso cuenta como azul a partir de 20 µmol/l de yodo sobrante. Con almidón ya se ve tan poco, según Wikipedia.",
+        "sources": "La rapidez de la reacción viene de un informe de laboratorio del Montgomery College (2010): la recta por cuatro temperaturas de 10 a 40 °C. Por debajo y por encima está prolongada. El modelo sigue esta recta y no cada tiempo medido. Por eso a 21 °C tarda entre un 22 y un 28 % más que los tres experimentos del informe; en las otras temperaturas se aparta como mucho un 4 %.",
+        "left_out": "Se dejan fuera: la mezcla, que el yodo se une al yoduro, que las sales aceleran la reacción y que el azul del almidón palidece con el calor. La reacción rápida se toma como instantánea."
+      },
+      "sweet": {
+        "trick": "En el vaso izquierdo se forma yodo desde el primer segundo. El ayudante lo retira tan rápido como llega: 630 µmol/l, más de treinta veces lo que se podría ver. Solo disminuye el ayudante, y ese no tiene color.",
+        "sudden": "A los 94 s, en el modelo, se ha agotado. Ya no desaparece yodo, y 3 s después se ve el azul, a los 97 s. En el laboratorio la misma mezcla se volvió azul ya a los 75,6 s. Sin ningún ayudante, en el modelo, eso ocurriría ya 3 s después de verter.",
+        "clock": "El ayudante es, pues, el reloj: su cantidad mide cuánto yodo debe formarse hasta que se vea."
+      },
+      "symbols": {
+        "persulfate": "persulfato",
+        "iodide": "yoduro",
+        "sulfate": "sulfato",
+        "iodine": "yodo",
+        "thiosulfate": "tiosulfato, el ayudante",
+        "tetrathionate": "tetrationato",
+        "r": "yodo que se forma por litro y segundo",
+        "k": "constante de velocidad de la reacción lenta",
+        "P": "persulfato",
+        "I": "yoduro",
+        "t": "tiempo desde que se vertió",
+        "S": "ayudante al principio",
+        "A": "factor preexponencial",
+        "E": "energía de activación",
+        "R": "constante de los gases",
+        "T": "temperatura absoluta",
+        "P0": "persulfato al principio",
+        "y": "yodo sobrante",
+        "P1": "persulfato cuando se acaba el ayudante"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iodineclock": {
+          "forty_degrees": {
+            "title": "40 °C: azul a los 52 s",
+            "setting": "42,1 mmol/l de yoduro, 21,1 mmol/l de persulfato, 1,26 mmol/l de ayudante, 39,85 °C (313 K).",
+            "reads": "El informe de laboratorio da para esta mezcla un tiempo de 52 s.",
+            "why": "Comprueba la espera con calor. El modelo sigue la recta por cuatro temperaturas y da 53,9 s."
+          },
+          "thirty_degrees": {
+            "title": "30 °C: azul a los 108 s",
+            "setting": "La misma mezcla a 29,85 °C (303 K).",
+            "reads": "El informe de laboratorio da para ella un tiempo de 107,8 s.",
+            "why": "Comprueba la espera a una segunda temperatura. El modelo da 103,9 s."
+          },
+          "half_iodide": {
+            "title": "La mitad de yoduro: el doble de tiempo",
+            "setting": "21,1 en vez de 42,1 mmol/l de yoduro, lo demás como en la comparación, a 20,85 °C (294 K).",
+            "reads": "El informe da 153,9 y 75,6 s.",
+            "why": "Comprueba cómo depende la espera del yoduro: 2,04 veces lo medido, 2,00 veces en el modelo."
+          },
+          "energy": {
+            "title": "Energía de activación: 51,4 kJ/mol",
+            "setting": "La mezcla del principio.",
+            "reads": "Un laboratorio de Karachi midió en 1979 51,39 kJ/mol, sin sal añadida.",
+            "why": "Comprueba cuánto influye el calor, con una segunda fuente. La página usa 51,7 kJ/mol."
+          },
+          "ten_degrees": {
+            "title": "10 °C más: el doble de rápido",
+            "setting": "La mezcla del principio; se comparan 294 y 304 K.",
+            "reads": "El informe da la recta del logaritmo de la constante de velocidad. Como regla práctica, Wikipedia nombra un factor de dos a tres.",
+            "why": "Comprueba el efecto de la temperatura.",
+            "step": "Dos puntos de la recta, restados, dan el logaritmo de la razón, aquí 2,01."
+          },
+          "summed": {
+            "title": "Paso a paso: 193 s",
+            "setting": "La mezcla del principio.",
+            "reads": "El informe llama a la reacción de primer orden en ambas sustancias, Oxford describe el final del ayudante, Wikipedia la cantidad de yodo que se ve.",
+            "why": "Comprueba la fórmula cerrada de la página con una suma en pasos pequeños.",
+            "step": "Cada pequeña cantidad de yodo tarda lo que resulta de dividirla por la velocidad. Se suma hasta el final del ayudante y más allá, hasta que sobran 20 µmol/l."
+          }
+        }
+      },
+      "symbols": {
+        "iodineclock_t": "tiempo hasta el azul",
+        "iodineclock_S": "ayudante al principio",
+        "iodineclock_k": "constante de velocidad",
+        "iodineclock_P": "persulfato",
+        "iodineclock_I": "yoduro",
+        "iodineclock_thalf": "tiempo con la mitad de yoduro",
+        "iodineclock_twhole": "tiempo con todo el yoduro",
+        "iodineclock_A": "factor preexponencial",
+        "iodineclock_E": "energía de activación",
+        "iodineclock_R": "constante de los gases",
+        "iodineclock_T": "temperatura absoluta",
+        "iodineclock_k1": "constante de velocidad, más frío",
+        "iodineclock_k2": "constante de velocidad, más caliente",
+        "iodineclock_T1": "temperatura más baja",
+        "iodineclock_T2": "temperatura más alta",
+        "iodineclock_dx": "pequeña cantidad de yodo"
+      }
+    }
+  }
+}

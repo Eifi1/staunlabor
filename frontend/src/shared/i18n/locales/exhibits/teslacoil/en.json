@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "teslacoil": {
+      "at": {
+        "coil": "At the bottom lie a few thick turns of wire, in them stands a tall coil of very many thin ones, and on top sits a bare ball or a metal ring. No wire leads from the supply to the tall coil. Yet sparks leap from the ball into the air. Nikola Tesla invented this in 1891.",
+        "page": "Here you see a single discharge, slowed down some 170 000 times: how the energy vanishes below and turns up above. And you can put the two circuits out of tune."
+      },
+      "view_scene": "On the left the lower circuit with capacitor, spark gap and a few turns, in the middle the tall coil with its ball, on the right three bars: where the energy is just now",
+      "view_chart": "Two curves over time: the voltage below dies away while the one above grows, and the other way round",
+      "view_tuning": "The share of the ideal voltage over the mistuning for three couplings: a summit in the middle, the narrower the looser the coupling",
+      "scene": {
+        "gap": "spark gap",
+        "energy": "energy",
+        "below": "below",
+        "above": "above",
+        "heat": "heat"
+      },
+      "chart": {
+        "first": "voltage below, kV",
+        "second": "voltage above, kV",
+        "time": "time since the spark, µs",
+        "caption": "Both voltages over time, each on its own scale. Dashed: from here on the air at the ball breaks down. If the lines are missing, this limit lies above the picture."
+      },
+      "trick": {
+        "axis": "lower circuit faster, %",
+        "caption": "How much of the ideal voltage comes about at most if the lower circuit swings too slowly (left) or too fast (right). Worked out without losses, for three couplings k."
+      },
+      "play": {
+        "title": "Fire the coil",
+        "hint": "First watch the energy wander up and down again. Then put the lower circuit out of tune by 10 % and compare the highest voltage.",
+        "caption": "Some 170 000 times slower than in reality; after 120 µs it begins anew. The sparks on the ball only show that the voltage is high enough for them. They are not part of the calculation.",
+        "time": "Moment",
+        "time_hint": "The time since the spark in the gap. Drag it and the drawing stops.",
+        "tuning": "Mistuning of the lower circuit",
+        "tuning_hint": "How much faster (+) or slower (−) the lower circuit swings on its own than the upper one. At 0 both are in tune. On a real coil one moves a tap along the lower coil for this.",
+        "coupling": "Coupling k",
+        "coupling_hint": "How much of the magnetic field the two coils share: 0 none, 1 all. Marked are 0.05 and 0.2, between which usual Tesla coils lie, and 0.6.",
+        "capacitor": "Lower capacitor C₁",
+        "capacitor_hint": "More capacitance stores more energy at the same voltage. The lower coil is changed along with it, so that the beat stays the same.",
+        "volts": "Charging voltage V₁",
+        "volts_hint": "At this voltage the spark jumps the gap and closes the lower circuit.",
+        "loss": "Loss below per swing",
+        "loss_hint": "By so much the swing of the lower circuit alone would shrink each time, above all through the heat in the spark. Above it is always 1 % here.",
+        "peak_tile": "Highest voltage above",
+        "ideal_tile": "Ideal, without losses",
+        "gain_tile": "Ideal gain √(C₁/C₂)",
+        "joules_tile": "Energy in the capacitor",
+        "handover_tile": "Time of a handover, without losses",
+        "handover_note": "{{n}} swings of the upper circuit",
+        "low_tile": "Lower frequency",
+        "high_tile": "Higher frequency",
+        "first_tile": "Lower coil L₁",
+        "second_tile": "Upper coil L₂",
+        "status": {
+          "peak": "At most {{u}} kV are reached above, {{us}} µs after the spark; {{pct}} % of the energy is there then.",
+          "tuned": "Both circuits are in tune.",
+          "detuned": "The circuits are out of tune: even without losses at most {{pct}} % of the ideal voltage would be possible.",
+          "sparks": "That is enough for sparks: at this ball the air breaks down from {{breaks}} kV.",
+          "dark": "That is not enough for sparks: this ball needs {{breaks}} kV."
+        }
+      },
+      "model": {
+        "intro": "A capacitor and a coil together make a resonant circuit: the charge flows to and fro through the coil like a pendulum. A Tesla coil has two of them. The lower one has a large capacitor and few turns, the upper one very many turns and hardly any capacitance, only that of the turns themselves and of the ball. A transformer charges the lower capacitor until a spark jumps the gap. The spark closes the circuit, and the swinging begins.",
+        "frequency": "How fast a circuit swings on its own is set by coil and capacitor together. Both circuits are built so that f₁ = f₂.",
+        "handover": "The lower coil shares a little of its magnetic field with the upper one. Every swing below gives the upper one a small push. In tune, the pushes add up: above the swing grows, below it dies away, until nearly all the energy is above. Then it all runs backwards, and so it goes to and fro, as with two coupled pendulums.",
+        "energy": "Without losses there is as much energy in the upper circuit at the end as there was in the lower capacitor at the start. A capacitor’s energy is half its capacitance times the voltage squared.",
+        "volts": "Solved for V₂: the same energy in a far smaller capacitance means a far higher voltage. That is the answer to this page’s question. The ratio of the turns, as in an ordinary transformer, is not what counts.",
+        "numbers": "In numbers: below 47 nF at 20 kV, that is 9.4 J. Above 25 pF, 1880 times less. The square root of that is 43.4, so 867 kV would be possible. With the losses assumed here, 86 % of the energy arrives above in this model, and it comes to 805 kV, after 21.6 millionths of a second. The upper circuit has swung 4.7 times by then.",
+        "air": "A real coil that throws sparks does not get that high. Air withstands some 30 kV per centimetre. At a free ball of 15 cm radius that is reached at 450 kV, at an edge or a point much earlier. Then charge drains into the air, and the voltage hardly rises any further. The model reckons without this drain."
+      },
+      "computed": {
+        "circuits": "Both circuits are worked out together, from the spark on. At the start all the energy is in the lower capacitor, and no current flows anywhere.",
+        "equations": "In each circuit the voltages must cancel: at its own coil, through the other’s field, at the resistance and at the capacitor. One dash means the change per second, two dashes the change of that change.",
+        "split": "Joined together, two circuits in tune no longer have one frequency but two: here 209 and 230.5 kHz instead of 218.7. Both at once make a beat. After the time T, half a beat, the energy is on the other side: here after 22.7 µs. With losses the highest point is reached a little earlier.",
+        "detuned": "If the circuits swing at different speeds, only part of the energy goes across. No more than this share of the ideal voltage comes about then. Derived for circuits without losses.",
+        "steps": "With losses the discharge is followed in 1200 steps of 0.1 µs. As the equations are linear, every step is exact but for rounding; the highest voltage is looked for between the steps, too. The magnetic field both coils share counts half for below and half for above in the energy.",
+        "values": "Where the numbers come from: 47 nF, 20 kV and 25 pF stand in a worked example by Richie Burnett, the 218.7 kHz belong to another coil on his pages. The two coils, 11.3 µH and 21.2 mH, follow from them. Assumed are the losses, 2 % a swing below and 1 % above. With them 86 % of the energy arrives above; according to Wikipedia it is over 85 % in modern coils.",
+        "left_out": "Left out: the sparks above, which take energy and limit the voltage; that the spark below does not lose the same share in every swing and goes out at some point; that the tall coil is long and does not carry the same current everywhere; and the recharging before the next spark."
+      },
+      "sweet": {
+        "trick": "It is the timing that counts. Whoever pushes a swing in the right rhythm needs little force. If the lower circuit swings 10 % too slowly, it is half a swing behind after five of the upper one: then every push brakes instead of driving, and the energy flows back before all of it is above. Instead of 805 it comes to 566 kV, and at 20 % too slow to 337 kV. Yet there is as much energy in the capacitor as before.",
+        "coupling": "The tighter the coupling, the quicker the handover: 46 µs at k = 0.05, 23 µs at 0.1 and 11 µs at 0.2. A quick handover forgives more mistuning and loses less on the way. The ideal voltage does not change with it. In 1904 Paul Drude worked out that k = 0.6 is best if the losses are not too large: then the higher frequency is exactly twice the lower.",
+        "quench": "Really the spark below should go out as soon as all the energy is above: then the lower circuit would be open, and the energy could not return. According to Burnett this hardly ever works the first time, because the air in the gap is still too hot. Here the spark burns on, which is why you see the energy come down again."
+      },
+      "symbols": {
+        "f": "frequency of the lower and the upper circuit, each on its own",
+        "L": "inductance of the lower and the upper coil",
+        "C": "capacitance of the lower and the upper circuit",
+        "V1": "voltage at the lower capacitor when the spark strikes",
+        "V2": "ideal voltage above: in tune, without losses",
+        "V": "highest voltage above",
+        "q": "charge in the lower and the upper capacitor",
+        "R": "resistance that stands for the losses below and above",
+        "M": "mutual inductance of the two coils",
+        "k": "coupling, 0 to 1",
+        "fpm": "higher and lower frequency of the joined circuits",
+        "falone": "common frequency of both circuits on their own",
+        "T": "time of a handover",
+        "delta": "measure of the mistuning, 0 in tune"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "teslacoil_V1": "voltage at the lower capacitor when the spark strikes",
+        "teslacoil_V2": "ideal voltage above: in tune, without losses",
+        "teslacoil_V": "highest voltage above",
+        "teslacoil_k": "coupling, 0 to 1",
+        "teslacoil_f": "common frequency of both circuits on their own",
+        "teslacoil_delta": "measure of the mistuning, 0 in tune",
+        "teslacoil_f12": "frequency of the lower and the upper circuit, each on its own",
+        "teslacoil_C1": "capacitance of the lower capacitor",
+        "teslacoil_C2": "capacitance above",
+        "teslacoil_low": "lower frequency of the joined circuits",
+        "teslacoil_high": "higher frequency of the joined circuits",
+        "teslacoil_W": "energy in the charged capacitor"
+      },
+      "cases": {
+        "teslacoil": {
+          "joules": {
+            "title": "Energy in the capacitor: 9.4 J",
+            "setting": "47 nF, charged to 20 kV: this page’s start.",
+            "reads": "The author works out 9.4 J for the same capacitor.",
+            "why": "Checks the energy everything else starts from."
+          },
+          "volts": {
+            "title": "All of it above: 867 kV",
+            "setting": "47 nF at 20 kV below, 25 pF above. Compared is the tile “Ideal, without losses”.",
+            "reads": "With the author, the same 9.4 J in 25 pF make 867 kV.",
+            "why": "Checks the heart of the page: the voltage follows from the ratio of the capacitances. This page gives 867.2 kV, the source rounds to three digits."
+          },
+          "split": {
+            "title": "One frequency becomes two: 209 kHz",
+            "setting": "Both circuits on their own at 218.7 kHz, coupling 0.1. Compared is the lower of the two frequencies.",
+            "reads": "The spectrum has two peaks, at 209 and at 230 kHz.",
+            "why": "Checks how far the coupling parts the frequencies; from that follows how long a handover takes. This page gives 208.5 kHz."
+          },
+          "twice": {
+            "title": "Coupling 0.6: exactly twice",
+            "setting": "Both circuits in tune, coupling 0.6. Compared is the higher frequency divided by the lower.",
+            "reads": "For 2ω₁ = ω₂ the coupling must be 0.6. A 500 kV pulser at the Paul Scherrer Institute in Villigen, Switzerland, is designed this way.",
+            "why": "Checks both frequencies far from loose coupling, where an approximation for small k would fail."
+          },
+          "drude": {
+            "title": "Drude’s reckoning of 1904: 87 %",
+            "setting": "Coupling 0.6 and 25.2 % loss below: with the 1 % above this is on average Drude’s damping of 0.15. Compared is the highest voltage divided by the ideal one.",
+            "reads": "Drude finds 1.74 instead of the 2 that would result without damping: 13 % less.",
+            "why": "Checks the step-by-step run with losses against an independent one by hand. This page gives 0.868; Drude left out that the losses shift the frequencies a little."
+          },
+          "detuned": {
+            "title": "10 % out of tune: 69 % of the voltage",
+            "setting": "The lower circuit 10 % slower than the upper, coupling 0.1. Compared is the share in the status line, without losses.",
+            "reads": "If the circuits are not tuned exactly alike, the energy goes across only in part.",
+            "why": "Checks the formula for circuits out of tune. No source gives the figure.",
+            "step": "The two equations without resistance give two frequencies; the voltage above is the difference of two equally large swings at them. With δ = 0.9 − 1/0.9 = −0.2111 and 2k = 0.2, δ/2k = −1.0556 and the share is 1/√(1 + 1.0556²) = 0.6877."
+          }
+        }
+      }
+    }
+  }
+}

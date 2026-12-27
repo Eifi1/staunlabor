@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "bloodflow": {
+      "at": {
+        "probe": "Una sonda manda ultrasuono in un’arteria, un suono che nessuno sente. Il sangue ne rimanda una piccola parte. Poiché si muove, quest’eco è un po’ più acuta del suono della sonda, o più grave se il sangue si allontana.",
+        "you": "Qui è lei a tenere la sonda. Regola il suo angolo, la velocità del sangue e il suono della sonda. Se attiva l’audio, sente la differenza al ritmo del cuore."
+      },
+      "view_scene": "In alto l’arteria con il sangue che scorre e la sonda al suo angolo; in basso la differenza tra eco e sonda durante un battito",
+      "view_trick": "L’errore sulla velocità in funzione dell’angolo, se lo si prende di 5° troppo grande: moderato fino a 60°, poi ripido",
+      "scene": {
+        "angle": "Angolo {{deg}}°",
+        "probe": "Sonda",
+        "flow": "Il sangue scorre verso destra, ora a {{v}} cm/s",
+        "difference": "Eco meno suono della sonda, come letto, kHz",
+        "time": "tempo nel battito, s"
+      },
+      "chart": {
+        "off": "velocità letta in eccesso, in %",
+        "angle": "angolo vero"
+      },
+      "play": {
+        "title": "Avvicini la sonda all’arteria",
+        "hint": "Porti l’angolo a 90° e poi a 45°. Una volta la differenza sparisce, l’altra la punta della curva salta dall’altra parte.",
+        "caption": "A colori: ciò che legge l’apparecchio. Sottile: la differenza reale, fin dove entra nell’immagine. Tratteggiate: più e meno metà della frequenza degli impulsi; solo in mezzo l’apparecchio può leggere. I globuli sono disegnati molto troppo grandi e molto troppo lenti.",
+        "angle_deg": "Angolo con il flusso",
+        "angle_deg_hint": "A 0° il sangue scorre dritto verso la sonda, a 90° di traverso, a 180° se ne allontana dritto.",
+        "peak_cm_s": "Velocità del sangue, picco",
+        "peak_cm_s_hint": "72 cm/s era la media nella carotide sinistra di 50 uomini sani. Nel momento più lento il sangue ha qui sempre il 29 % del picco.",
+        "mhz": "Suono della sonda",
+        "mhz_hint": "In milioni di oscillazioni al secondo. Un suono più acuto rende più grande la differenza e più piccola la velocità leggibile.",
+        "pulses_khz": "Frequenza degli impulsi",
+        "pulses_khz_hint": "Migliaia di impulsi al secondo. Con più impulsi l’apparecchio legge sangue più veloce, ma senza ambiguità solo a profondità minore.",
+        "volume": "Volume",
+        "sound_hint": "La differenza come suono, acuto quanto lo legge l’apparecchio. In un’arteria non tutto il sangue scorre alla stessa velocità. Lì soffia invece di fischiare.",
+        "shift": "Differenza al picco",
+        "read": "L’apparecchio legge",
+        "speed": "Da qui la velocità",
+        "limit": "Velocità massima leggibile",
+        "depth": "Senza ambiguità fino a",
+        "off": "Errore, angolo 5° in più",
+        "off_none": "così vicino a 90° non si può dire",
+        "across": "di traverso non c’è nulla da leggere",
+        "status": {
+          "silent": "L’eco è praticamente alta quanto il suono della sonda. Non c’è alcun suono udibile, benché il sangue scorra.",
+          "toward": "Al picco l’eco è di {{hz}} Hz più acuta del suono della sonda. Con l’angolo ne segue una velocità di {{speed}} cm/s.",
+          "away": "Al picco l’eco è di {{hz}} Hz più grave del suono della sonda: il sangue se ne allontana, a {{speed}} cm/s.",
+          "backwards": "Al picco la differenza è di {{hz}} Hz, più della metà della frequenza degli impulsi, {{limit}} Hz. L’apparecchio legge {{read}} cm/s invece di {{speed}}: il sangue sembra scorrere all’indietro.",
+          "slower": "Al picco la differenza è di {{hz}} Hz, più della metà della frequenza degli impulsi, {{limit}} Hz. L’apparecchio legge {{read}} cm/s invece di {{speed}}, molto troppo poco."
+        }
+      },
+      "sweet": {
+        "trick": "L’eco è appena più acuta del suono della sonda: con i valori iniziali di questa pagina, 5 000 000 Hz diventano 5 002 338 Hz al picco del battito. È difficile misurare un suono con tanta precisione. Perciò si mescola l’eco con il suono emesso. Insieme crescono e calano 2338 volte al secondo, e questo è un suono che si sente.",
+        "speed": "La velocità del sangue, dalla differenza misurata. L’apparecchio conosce il suono della sonda; l’angolo bisogna indicarglielo.",
+        "angle": "Molto dipende dall’angolo. A 90° la differenza sparisce, per quanto veloce scorra il sangue. E più ci si avvicina a quell’angolo, più caro costa un errore. Chi prende l’angolo di 5° troppo grande legge a 30° il 6 % in più, a 60° il 18 % e a 80° quasi il doppio. Una rassegna specialistica chiede perciò un angolo inferiore a 60°.",
+        "caption": "Di quanto la velocità risulta troppo alta se si prende l’angolo di 5° troppo grande."
+      },
+      "model": {
+        "intro": "Il suono si sposta due volte. Se il sangue scorre verso la sonda, incontra ogni secondo più onde di quante la sonda ne emetta. E mentre le rimanda continua ad avanzare e le stringe ancora una volta. Tutte e due le volte è quasi lo stesso, da qui il due nella formula.",
+        "shift": "Di tanto l’eco è più acuta del suono della sonda; un meno vuol dire più grave. Conta solo la parte della velocità rivolta verso la sonda.",
+        "angle": "Che lo si possa sentire dipende dalle grandezze. Il sangue scorre a 0,72 m/s, il suono corre a 1540 m/s e la sonda oscilla cinque milioni di volte al secondo. A 60° sono 2338 Hz al picco del battito e 682 Hz nel momento più lento, entrambi ben dentro l’udibile.",
+        "pulses": "Per sapere da quale profondità arriva un’eco, l’apparecchio manda impulsi e aspetta. Così sa qualcosa della differenza solo una volta per impulso. Fino all’impulso seguente l’oscillazione della differenza può avanzare al massimo di mezzo giro. Altrimenti non si può dire se andasse avanti o indietro.",
+        "read": "Ciò che legge l’apparecchio: la differenza reale, spostata di tante frequenze degli impulsi intere quante ne servono per cadere tra i due limiti.",
+        "wheel": "All’inizio di questa pagina il limite è di 3000 Hz. Inclinando la sonda da 60° a 45°, la differenza al picco sale a 3306 Hz. Si leggono −2694 Hz, e 72 cm/s in avanti diventano 59 cm/s all’indietro. Salta solo il picco; dove il sangue scorre più lento la curva è giusta.",
+        "depth": "Più impulsi aiutano, ma non all’infinito: l’eco dovrebbe essere tornata prima che parta l’impulso seguente. Con 6000 impulsi al secondo si arriva a 12,8 cm di profondità, con 8000 solo a 9,6 cm.",
+        "fastest": "Il sangue più veloce ancora letto correttamente. Aiuta anche un suono della sonda più grave: proprio di fronte, a 0°, 72 cm/s si leggono male a 5 MHz perfino con 8000 impulsi, e bene a 4 MHz.",
+        "cells": "L’eco viene dai globuli rossi. Shigeo Satomura, che in Giappone costruì con Ziro Kaneko il primo apparecchio di questo tipo, credeva ancora che il rumore venisse da vortici nel sangue. Fu Kanemasa Kato, a Osaka, a chiarire che viene dai globuli, che si muovono a velocità diverse.",
+        "to_doppler": "Lo stesso effetto con un clacson, e che cosa succede oltre la velocità del suono:",
+        "to_ultrasound": "Come da queste eco nasce un’immagine:",
+        "to_strobe": "Anche una ruota sembra girare all’indietro se la si vede troppo di rado:"
+      },
+      "computed": {
+        "beat": "Qui il cuore batte una volta al secondo. La curva della velocità è scelta per questa pagina e non è una misura. Misurati sono solo i suoi due estremi, 72 e 21 cm/s: medie nella carotide comune sinistra di 50 uomini sani in Bangladesh.",
+        "curve": "La velocità del sangue durante un battito: in 0,12 s dal valore più lento al picco, poi a poco a poco indietro.",
+        "closed": "Tutto il resto sono formule, senza passi temporali. La formula della differenza è un’approssimazione. Qui si scosta da quella esatta al massimo dello 0,13 %. Per il suono valgono ovunque 1540 m/s.",
+        "left_out": "Non è nel modello: che il sangue scorre più lento al bordo che al centro. Un apparecchio sente perciò molti suoni insieme. Mancano anche il movimento della parete dell’arteria, l’attenuazione, il rumore e la larghezza del fascio. Se il sangue viene o va, qui lo mostra solo la curva; il suono è uguale nei due casi. La pagina spiega un modo di misurare e non giudica nessuna arteria."
+      },
+      "symbols": {
+        "shift": "differenza tra l’eco e il suono della sonda",
+        "read": "differenza come la legge l’apparecchio",
+        "rate": "frequenza degli impulsi: impulsi al secondo",
+        "c": "velocità del suono nel tessuto",
+        "f0": "suono della sonda",
+        "theta": "angolo tra il flusso e la via verso la sonda",
+        "v": "velocità del sangue",
+        "d": "profondità da cui viene l’eco",
+        "N": "numero intero di cui si sposta la differenza",
+        "vmax": "sangue più veloce letto correttamente",
+        "vt": "velocità del sangue all’istante t",
+        "vs": "velocità più lenta del battito",
+        "vp": "velocità al picco",
+        "t": "tempo dall’inizio del battito",
+        "tau": "tempo fino al picco"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bloodflow_shift": "differenza tra l’eco e il suono della sonda",
+        "bloodflow_read": "differenza come la legge l’apparecchio",
+        "bloodflow_rate": "frequenza degli impulsi: impulsi al secondo",
+        "bloodflow_c": "velocità del suono nel tessuto",
+        "bloodflow_f0": "suono della sonda",
+        "bloodflow_theta": "angolo tra il flusso e la via verso la sonda",
+        "bloodflow_v": "velocità del sangue",
+        "bloodflow_d": "profondità da cui viene l’eco",
+        "bloodflow_q": "quota di cui la velocità è letta in eccesso"
+      },
+      "cases": {
+        "bloodflow": {
+          "echo": {
+            "title": "L’esempio di un manuale: 649 Hz",
+            "setting": "Sangue a 20 cm/s dritto verso la sonda, una sonda da 2,5 MHz.",
+            "reads": "Tanto è grande la differenza quando il sangue scorre dritto verso la sonda. OpenStax calcola con 1540 m/s nel tessuto e trova tra l’eco e il tono della sonda un battimento di 649 Hz.",
+            "why": "Il manuale calcola i due spostamenti uno per uno. Verifica che il fattore due della formula sia giusto; è ammesso lo 0,1 %, perché la fonte arrotonda."
+          },
+          "across": {
+            "title": "Di traverso: niente",
+            "setting": "La sonda esattamente di traverso al flusso, a 90°.",
+            "reads": "La differenza cresce con il coseno dell’angolo, e a 90° questo è zero. Secondo la fonte sembra allora che nel vaso non scorra nulla.",
+            "why": "Verifica che il sangue che scorre sparisca a questo angolo, come dice la fonte."
+          },
+          "twice": {
+            "title": "Almeno due impulsi per oscillazione",
+            "setting": "2000 impulsi al secondo, 5 MHz, 60°. La velocità è scelta perché il picco stia esattamente al limite.",
+            "reads": "Ogni oscillazione della differenza va campionata almeno due volte. Per 1000 Hz la fonte indica almeno 2000 impulsi al secondo.",
+            "why": "Verifica il limite dell’apparecchio con l’esempio della fonte: 1000 Hz richiedono almeno 2000 impulsi al secondo."
+          },
+          "backwards": {
+            "title": "Troppo veloce: −2400 invece di 3600 Hz",
+            "setting": "Sangue a 110,88 cm/s a 60° e 5 MHz, 6000 impulsi al secondo.",
+            "reads": "Ciò che supera il limite, l’apparecchio lo legge spostato di un’intera frequenza degli impulsi. Secondo le fonti appare così sempre entro i limiti.",
+            "why": "Verifica che il sangue troppo veloce appaia con il valore previsto e il segno sbagliato.",
+            "step": "La formula della velocità dà 3600 Hz. Secondo le fonti una differenza appare spostata di frequenze degli impulsi intere entro i limiti ±3000 Hz. Una in meno: 3600 − 6000 = −2400 Hz."
+          },
+          "depth": {
+            "title": "8000 impulsi arrivano a 9,6 cm",
+            "setting": "8000 impulsi al secondo, cioè uno ogni 125 µs.",
+            "reads": "Il suono va e torna, e per questo gli serve il tempo 2d/c. Dalla profondità massima d l’eco arriva appena prima dell’impulso seguente.",
+            "why": "Verifica che cosa costano più impulsi.",
+            "step": "La fonte dà il tempo fino all’eco, t = 2d/c. Può essere al massimo lungo quanto l’intervallo tra due impulsi. Risolto per la profondità: 1540 m/s · 125 µs / 2 = 9,625 cm."
+          },
+          "angle": {
+            "title": "5° di errore a 60°: 18 % in più",
+            "setting": "La sonda a 60°; all’apparecchio sono stati indicati 65°.",
+            "reads": "L’apparecchio divide la differenza per il coseno dell’angolo che gli si indica. Se questo è troppo grande di 5°, legge la velocità troppo alta della quota q.",
+            "why": "Verifica la cifra con cui questa pagina mette in guardia dagli angoli grandi.",
+            "step": "La differenza misurata resta la stessa; l’apparecchio divide solo per il coseno sbagliato. Dalla formula della fonte segue il rapporto delle due velocità: cos 60° / cos 65° = 1,183."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "clingballoon": {
+      "at": {
+        "rub": "A balloon is rubbed on hair and held against the wall. It stays there, without glue and without a string.",
+        "play": "You choose the charge, the balloon and the wall, then let the time run. Watch what the balloon does before it falls."
+      },
+      "view_scene": "Balloon on the wall with the rubbed spot and the opposite charge in the wall",
+      "view_angle": "Angle the balloon has rolled by, over time",
+      "view_forces": "Weight and pull on the balloon with their distances from the point of contact",
+      "view_gap": "The wall’s pull against the distance of the spot, with the weight beside it",
+      "play": {
+        "title": "Let the balloon hang",
+        "hint": "Let the time run and follow the rubbed spot. Then try another wall or less charge.",
+        "caption": "The coloured arc is the rubbed spot with its charge (−). In the wall stands the opposite charge it has drawn forth (+). The signs show where charge sits, and they fade as it dwindles.",
+        "chart_caption": "At first the balloon rolls slowly, then faster and faster. At the dashed line it falls. If it does not hold at all, there is no curve.",
+        "time": "Time since rubbing",
+        "time_hint": "The run is speeded up: it always takes the same time up to the fall.",
+        "density": "Charge per square metre",
+        "density_hint": "What the spot carries right after rubbing. The value at the start is assumed; we found no measurement for a balloon rubbed on hair.",
+        "spot": "Radius of the spot",
+        "spot_hint": "A larger spot carries more charge and turns the balloon back better.",
+        "mass": "Mass of the rubber",
+        "mass_hint": "The weight of the air inside is carried almost wholly by the air around it. What counts is the rubber.",
+        "friction": "Friction coefficient",
+        "friction_hint": "How well the rubber grips the wall: 0 would be perfectly slippery. For dry rubber on concrete Wikipedia gives 1.0 as long as it grips.",
+        "half_life": "Half-life of the charge",
+        "half_life_hint": "After this time half the charge is left. Damp air shortens it. How long it is for a balloon on a wall we do not know.",
+        "wall": "Wall",
+        "walls": {
+          "metal": "Metal",
+          "concrete": "Concrete",
+          "plastic": "Polystyrene",
+          "paper": "Paper stack"
+        },
+        "pull": "Pull of the wall",
+        "least": "Least pull needed",
+        "weight": "Weight",
+        "lasts": "Hangs in all",
+        "charge": "Charge in the spot",
+        "now": "Charge per m² now",
+        "too_little": "too little",
+        "spark_note": "sparks from about {{most}}",
+        "status": {
+          "never_rolls": "It does not hold: the wall pulls too weakly, and the balloon rolls off at once.",
+          "never_slides": "It does not hold: with this friction the wall pulls too weakly, and the balloon slides off at once.",
+          "fresh": "It hangs, rolled down by {{angle}}°. In this model it falls after {{lasts}} min.",
+          "hangs": "After {{time}} min it has rolled by {{angle}}°. It falls after {{lasts}} min.",
+          "brink": "It only just hangs: after {{lasts}} min it falls.",
+          "fell_rolls": "After {{lasts}} min it rolled off and fell. {{left}}% of the charge was still there.",
+          "fell_slides": "After {{lasts}} min it slid off and fell. {{left}}% of the charge was still there."
+        }
+      },
+      "scene": {
+        "time": "After {{minutes}} min",
+        "pull": "Pull: {{force}}",
+        "weight": "Weight: {{force}}",
+        "angle": "Rolled by {{angle}}°",
+        "least": "Pull needed: {{force}}"
+      },
+      "chart": {
+        "angle": "How far the balloon has rolled",
+        "rolls": "Here it rolls off and falls",
+        "slides": "Here it slides off and falls",
+        "time": "Minutes since rubbing",
+        "pull": "Pull of the wall (mN)",
+        "weight": "Weight of the balloon (mN)",
+        "gap": "Distance from the wall (cm)"
+      },
+      "model": {
+        "wall": "Rubbing moves electrons from the hair to the balloon, and the rubbed spot is negatively charged. The wall as a whole is uncharged. Yet in each of its molecules the charges shift a little, the positive ones towards the balloon, the negative ones away from it. In metal the electrons even draw back freely. So an opposite charge faces the spot.",
+        "image": "A thick, flat wall acts like a mirror image of the charge with the opposite sign, as far behind the wall’s surface. It carries the fraction K of the charge: all of it for metal, 64% for concrete, 44% for polystyrene, 17% for paper.",
+        "pull_intro": "Spot and image attract each other. Very close together they would act like two large charged plates. Some of that is lost at the edge and with growing distance.",
+        "pull": "At the same distance the pull grows with the square of the charge: half the charge, a quarter of the pull. For the balloon the page starts with, the wall pulls with 124 mN right after rubbing, a good six times its weight of 19.6 mN.",
+        "balance_intro": "Even so the balloon does not simply stay put. It touches the wall at one place only, and its weight acts well in front of it. So it rolls down a little. This brings the spot above the place of contact, and the pull on it turns the balloon back.",
+        "caption": "The dot is the place of contact. The weight W acts at the distance R from it, the pull F higher than it by Rθ.",
+        "balance": "About the place of contact both forces turn equally strongly. So the angle, in radians, is the weight divided by the pull. Right after rubbing that is 9° here.",
+        "falls": "As charge leaks away, the pull weakens and the angle grows. But rolling also takes the spot away from the wall, and that weakens the pull still more. Up to 26° it can turn this balloon back, and no further. Then the balloon rolls off.",
+        "friction": "Friction carries the weight as long as the wall pulls strongly enough. Here too what counts is the weight divided by the pull. Once that exceeds the friction coefficient, the balloon slides before it rolls off. With a friction coefficient of 0.2 that happens after 4.1 min at 11°."
+      },
+      "computed": {
+        "gap_intro": "The round balloon touches at one place only. On average the spot is a distance d away from the wall:",
+        "gap": "Without rolling it would be 9 mm for a spot of 7 cm radius. Just before the balloon rolls off it is 23 mm.",
+        "share": "S adds up all pairs of charges on two equal discs, the spot and its image. Right after rubbing, 56% of what large plates would give is left.",
+        "leak_intro": "With time the charge leaks away. The model assumes that the same fraction always vanishes in the same time:",
+        "leak": "After every half-life T, half is left. The page finds the angle at any time by halving the possible range again and again.",
+        "unknown": "The model does not say how long the half-life is; the 30 min at the start are chosen. A group around Joshua Méndez Harper let charged grains float freely in the air. In dry air it took 2 to 8 days until half the charge was gone, in nearly saturated air a day or less. From earlier work with clamped or tethered samples it cites seconds to hours. It suspects that charge also drained through the material there.",
+        "assumed": "Also assumed are the balloon with a radius of 14 cm, an evenly charged round spot, and that its mean distance may stand for all its parts. In front of concrete the spot can carry about 32 µC/m² at most, in front of metal 27 µC/m². Beyond that the field exceeds 3 MV/m, and sparks jump in the air.",
+        "left_out": "Left out are: the balloon’s neck and its egg shape, rubber that clings to the wall by itself and hinders the rolling, walls that conduct a little and then act almost like metal, charge outside the spot, and draughts. A real balloon is also pressed a little flat at the wall, which hinders the rolling too."
+      },
+      "sweet": {
+        "answer": "Because it makes the wall attract it. Its charge draws the opposite charge in the wall towards itself and pushes the like charge away. The opposite one is nearer, so the attraction wins. That presses the balloon against the wall, and only then can friction carry its weight.",
+        "caption": "The wall’s pull on your freshly rubbed spot, held flat in front of the wall, and the weight of your balloon.",
+        "close": "This works only from close by. For the balloon the page starts with, the wall pulls with 127 mN from 1 cm away, with 33 mN from 5 cm and with only 12 mN from 10 cm, less than its weight.",
+        "early": "And it ends sooner than one would think. In the model this balloon falls after 12 min, with 75% of the charge still on it. For the pull must also keep the balloon from rolling off. With this spot that takes at least 2.2 times the weight.",
+        "home": "You can check this at home: where the balloon touches the wall, draw a line on it that can be seen from the side, and look every few minutes. The model says that the line slowly turns. If the rubber clings a little by itself, the line may also stay put until the balloon suddenly falls.",
+        "water": "Charged things attract water too, though mostly in another way:"
+      },
+      "symbols": {
+        "F": "the wall’s pull on the spot",
+        "W": "the weight of the balloon",
+        "K": "the fraction of the charge that the image carries",
+        "eps": "how easily the charges in the wall shift (relative permittivity)",
+        "sigma": "the charge per square metre of the spot",
+        "eps0": "the electric constant",
+        "a": "the radius of the spot",
+        "S": "what is left of the pull of large plates",
+        "R": "the radius of the balloon",
+        "theta": "the angle the balloon has rolled by",
+        "d": "the mean distance of the spot from the wall",
+        "h": "distance of the spot from its image, in radii of the spot",
+        "s": "how far two charges lie apart sideways, in radii of the spot",
+        "o": "the fraction of two equal discs that still overlaps when they are shifted by s",
+        "sigma_t": "the charge per square metre at the time t",
+        "sigma_0": "the charge per square metre right after rubbing",
+        "t": "the time since rubbing",
+        "T": "the half-life of the charge"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "clingballoon_K": "the fraction of the charge that the image carries",
+        "clingballoon_W": "the weight of the balloon",
+        "clingballoon_sigma": "the charge per square metre of the spot",
+        "clingballoon_eps0": "the electric constant",
+        "clingballoon_eps": "how easily the charges in the wall shift (relative permittivity)",
+        "clingballoon_a": "the radius of the spot",
+        "clingballoon_T": "the half-life of the charge",
+        "clingballoon_theta": "the angle the balloon has rolled by",
+        "clingballoon_F": "the wall’s pull",
+        "clingballoon_mu": "the friction coefficient",
+        "clingballoon_p": "the pull on each square metre of the spot",
+        "clingballoon_q": "the charge of the whole spot",
+        "clingballoon_d": "the distance of the spot from the wall",
+        "clingballoon_E": "the field at which sparks jump in air",
+        "clingballoon_t": "the time from rubbing to the fall"
+      },
+      "cases": {
+        "clingballoon": {
+          "image": {
+            "title": "Image in concrete: 0.636",
+            "setting": "Concrete wall, relative permittivity 4.5.",
+            "reads": "The fraction of the charge that the image carries.",
+            "why": "Checks how strongly a wall answers that conducts no current. Without this fraction every wall would hold as well as metal."
+          },
+          "pressure": {
+            "title": "Pull on each square metre: 22.6 Pa",
+            "setting": "Metal wall, 20 µC/m².",
+            "reads": "The pull per square metre close to the wall.",
+            "why": "Checks the strength of the pull, from which all else follows.",
+            "step": "A wide charged sheet has the field σ/(2ε₀). The image in metal is such a sheet. So each square metre of the spot, with the charge σ, feels σ times this field."
+          },
+          "far": {
+            "title": "From one metre away: 7.2 µN",
+            "setting": "A spot of 3 cm radius with 20 µC/m², 1 m in front of a metal wall. The page sets the spot and the wall, not the distance.",
+            "reads": "The wall’s pull on the whole spot.",
+            "why": "Checks how the pull falls with distance. From afar the spot must act like a point charge. It is not quite one, so a deviation of a thousandth is allowed.",
+            "step": "The spot carries 56.5 nC. Its image stands 1 m behind the wall, so 2 m from the spot. Coulomb’s law gives the pull between the two."
+          },
+          "spark": {
+            "title": "The air allows no more charge: 26.6 µC/m²",
+            "setting": "Metal wall.",
+            "reads": "The charge per square metre at which sparks jump in the air.",
+            "why": "Checks that the sliders allow only charges that are possible in front of each of these walls."
+          },
+          "slide": {
+            "title": "Slippery wall: 98 mN needed",
+            "setting": "Balloon of 2 g, friction coefficient 0.2.",
+            "reads": "The weakest pull at which the balloon does not yet slide.",
+            "why": "Checks the other way to fall: here the balloon slides before it rolls off.",
+            "step": "Friction carries at most the friction coefficient times the pull. To carry the weight of 19.6 mN, the wall must pull five times as hard."
+          },
+          "lasts": {
+            "title": "Up to the fall: 12.2 min",
+            "setting": "The balloon the page starts with, freshly rubbed.",
+            "reads": "How long the balloon hangs.",
+            "why": "Checks the whole model by a second way of computing. It is no measurement; the half-life of 30 min is chosen too. A thousandth is allowed, as the second way is approximate as well.",
+            "step": "Spot and image are cut into thin rings, and all pairs are added up by Coulomb’s law. The balloon holds as long as pull times angle reaches the weight at some angle. The pull falls with the square of the charge, hence the root."
+          }
+        }
+      }
+    }
+  }
+}

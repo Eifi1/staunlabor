@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "matchstick": {
+      "at": {
+        "match": "A safety match, one stroke along the box, and it burns. Sandpaper rubs just as well, yet there the same head usually stays dark. The strip on the box is not merely rough: it holds red phosphorus.",
+        "page": "Here you strike it yourself, slowly enough to watch. You choose match and surface, set speed and force, and see how hot it gets under the head and how hot it would have to be."
+      },
+      "view_scene": "A match is drawn over a rough surface; at the top left the head from below with the spots that touch, at the right a thermometer with the hottest place and a line at the ignition temperature",
+      "view_chart": "The temperature of the hottest place over the speed of the stroke, with the three ignition temperatures as level lines",
+      "view_trick": "The speed needed by the three pairs as bars: shortest on the striking strip, longest for the same head on sandpaper",
+      "play": {
+        "title": "Strike it",
+        "hint": "Strike it on the strip first, then with the same stroke on sandpaper. How fast do you have to be there for it to light?",
+        "pair": "Which match on which surface",
+        "pair_strip": "Safety match on the strip",
+        "pair_sandpaper": "Safety match on sandpaper",
+        "pair_anywhere": "Strike-anywhere on sandpaper",
+        "surface_strip": "Striking strip with red phosphorus",
+        "surface_sandpaper": "Sandpaper, no phosphorus",
+        "speed_m_s": "Speed of the stroke",
+        "speed_m_s_hint": "Four times as fast warms it about twice as much here. The mark is at 1 m/s.",
+        "force_n": "Force on the head",
+        "force_n_hint": "Four times the force warms it only 1.4 times as much. The mark is at 1 N, about the weight of a bar of chocolate.",
+        "spots": "Spots that touch",
+        "spots_hint": "The fewer there are, the larger and hotter each one is. The mark is at 10; the number is assumed.",
+        "strip_c": "Ignition temperature on the strip",
+        "strip_c_hint": "Assumed, no source gives it. At the left the 34 °C of white phosphorus, at the right the 180 °C of the head alone. The mark is at 100 °C.",
+        "status": {
+          "lights": "It burns: the hottest place reaches {{hot}} °C, and {{need}} °C are enough in this model. A stroke of {{speed}} m/s would do.",
+          "none": "It does not burn: the hottest place reaches {{hot}} °C, and {{need}} °C would be needed. The stroke would have to be {{speed}} m/s fast.",
+          "assumed": "The {{need}} °C on the strip are assumed."
+        },
+        "hottest": "Hottest place",
+        "needed": "Lights from",
+        "needed_speed": "Speed needed",
+        "radius": "Radius of a spot",
+        "contact": "How long a point is rubbed",
+        "heat": "Heat of rubbing per area",
+        "work": "Work of the whole stroke",
+        "warm": "The whole head would warm by",
+        "more": "Head's heat over the stroke's work",
+        "caption": "Every stroke takes 2.4 s here, however fast it is, and if it lights, it does so after just under a third of the way. At the top left the spots that touch, drawn twice as large as on a head of 2.5 mm. At the right the thermometer; it ends at 300 °C, the number runs on."
+      },
+      "chart": {
+        "curve": "hottest place",
+        "strip": "strip (assumed)",
+        "sandpaper": "head alone, 180 °C",
+        "anywhere": "strike-anywhere, 120 °C",
+        "caption": "Where the curve crosses a line, it begins to burn in this model. The curve does not depend on the surface, only the line changes. The picture ends at 300 °C."
+      },
+      "model": {
+        "intro": "Head and surface are rough. They touch only at a few tiny spots, and all the heat of rubbing arises there.",
+        "spots": "Each spot gives way until it carries its share of the force. More force makes it larger, more spots make each one smaller.",
+        "heat": "This much heat arises each second on every square metre of a spot. It grows with the speed.",
+        "flash": "This much warmer than its surroundings the hottest point of a spot becomes. The speed stands below the line as well: the faster the spot moves on, the shorter it heats the same point.",
+        "numbers": "With 1 N, 1 m/s and 10 spots: each has a radius of 36 thousandths of a millimetre and receives 12.5 W per square millimetre. A point is rubbed for only 71 millionths of a second and still reaches 144 °C. In this model that holds for any surface.",
+        "chemistry": "The head holds potassium chlorate, which gives off oxygen, and fuels such as sulphur and glue. In an oven it lights by itself at 180 to 200 °C. Drawn along the strip it picks up a little red phosphorus, which reacts with the chlorate at a lower temperature already. That first spark lights the head. Strike-anywhere matches have a phosphorus compound in the head itself; in an oven they light at about 120 °C.",
+        "history": "The idea of moving the phosphorus to a surface of its own came in 1844 from the Swede Gustaf Erik Pasch. Before that, white phosphorus was in the heads, which catches fire easily and made the people in the factories ill. In 1906 an agreement reached in Bern banned it from matches.",
+        "flame": "What holds back a flame that is already burning is shown by:"
+      },
+      "computed": {
+        "closed": "Everything has closed formulas, nothing is worked out in time steps. The formula for the hottest point is Greenwood’s; it joins two known limits, very slow and very fast.",
+        "speed": "The same formula solved for the speed: this fast the stroke has to be for the hottest point to reach the ignition temperature.",
+        "balance": "The work of the whole stroke spread over the whole head: so little warmer it would become on average.",
+        "values": "From sources: the ignition temperatures in an oven, a head’s mass of 10 to 20 mg, and the 58 J it gives off as it burns. A second source gives about 200 °C for the oven and about 170 °C for strike-anywhere matches; the page takes the lower values. Assumed: friction 0.5, hardness 25 MPa, thermal conductivity 0.5 W/(m·K), density 1800 kg/m³, heat capacity 1000 J/(kg·K), a head of 15 mg, a stroke of 3 cm, and everything set by the sliders. So the temperatures here are orders of magnitude, not measured values.",
+        "open": "Exactly how a match lights is not fully understood. The sources say that it takes a lower temperature with the phosphorus, but not how much lower. Mixing and pressure probably help too, not only the heat.",
+        "left_out": "Left out: that real surfaces are rough on many scales, for which the classical formula can be far off; that part of the heat goes into the surface; that an oven has plenty of time and a rubbed spot only microseconds, for which it would probably have to be hotter; and how the first spark spreads through the head."
+      },
+      "sweet": {
+        "trick": "The strip does not make the stroke hotter. It lowers the bar. With the assumed 100 °C the hottest place has to warm by 80 K, without phosphorus by 160 K, twice as much. Because in a fast stroke the warming grows only roughly with the square root of the speed, the stroke has to be almost four times as fast for that: 1.64 instead of 0.42 m/s.",
+        "caption": "This fast the stroke has to be, worked out for 1 N and 10 spots. After each name stands the temperature to be reached; the one on the strip is assumed.",
+        "speck": "Only a speck gets hot. The whole stroke does 15 mJ of work; spread over the whole head that would be 1 K. The burning head gives off 58 J, almost four thousand times as much. That is enough to light the paraffin in the wood. The hand only gives the nudge.",
+        "without": "So the head is not entirely tied to its box. Struck fast and hard enough, it lights on sandpaper too in this model, and some people really do light one without the strip, on a pane of glass. By accident it almost never happens, and that is why it is called a safety match."
+      },
+      "symbols": {
+        "r": "radius of a spot that touches",
+        "F": "force on the head",
+        "n": "number of spots that touch",
+        "H": "hardness of the head: the pressure at which it gives way",
+        "q": "heat of rubbing per second and area",
+        "mu": "coefficient of friction",
+        "v": "speed of the stroke",
+        "dT": "warming of the hottest place",
+        "kappa": "thermal conductivity of the head",
+        "D": "thermal diffusivity: how fast heat spreads in the head",
+        "vz": "speed needed",
+        "a": "warming per m/s in a very slow stroke",
+        "h": "auxiliary quantity: how much the speed holds back",
+        "dTh": "warming of the whole head",
+        "s": "length of the stroke",
+        "m": "mass of the head",
+        "c": "heat capacity of the head"
+      }
+    },
+    "checks": {
+      "cases": {
+        "matchstick": {
+          "oven": {
+            "title": "The head alone in an oven: about 200 °C",
+            "setting": "A safety match on sandpaper. The tile “Lights from” is compared.",
+            "reads": "Purely by heat, safety matches light at about 200 °C, strike-anywhere matches at about 170 °C. Another source gives 180 to 200 °C and about 120 °C.",
+            "why": "Holds two sources against one another. The page takes the lower end, 180 °C, and so lies 10 % below the patent."
+          },
+          "heat": {
+            "title": "What a head gives off as it burns: 14 cal",
+            "setting": "Holds for every head and depends on no slider.",
+            "reads": "A burning head gives about 58 J, 14 calories.",
+            "why": "Checks only the conversion: 14 calories are 58.6 J. Both numbers stand in the same sentence of the same source; whether a head really gives off that much, this does not show."
+          },
+          "flash": {
+            "title": "The hottest place: 124.4 K warmer",
+            "setting": "1 N, 1 m/s and 10 spots on the strip.",
+            "reads": "The formula joins the known highest temperatures for slow and for fast sliding.",
+            "why": "Checks the page’s core, from the stroke to the temperature.",
+            "step": "A spot has a radius of 35.7 µm. In a very slow stroke there would be 892 K for each m/s. Under the root stands 51.44, the root is 7.17, and 892 divided by 7.17 gives 124.4 K."
+          },
+          "heating": {
+            "title": "A very fast stroke: 746.8 K",
+            "setting": "5 N, 5 m/s and a single spot.",
+            "reads": "A formula from fire safety says how long a material under a flow of heat takes to ignite.",
+            "why": "Checks the fast end in a second way: a point is heated for as long as the spot takes to pass over it. The page arrives at 746.6 K.",
+            "step": "The spot has a radius of 252 µm and has passed in 101 µs. It heats with 62.5 W per mm². The formula solved for the warming gives 746.8 K."
+          },
+          "quick": {
+            "title": "This fast the stroke has to be: 0.425 m/s",
+            "setting": "1 N and 10 spots on the strip, ignition temperature 100 °C.",
+            "reads": "With the phosphorus a lower temperature is enough than for the head alone. How low, the source does not say; 100 °C are assumed.",
+            "why": "Checks the speed needed, which the page gives for each pair.",
+            "step": "Wanted is the speed at which the formula gives 80 K. Halving again and again between 0 and 5 m/s leads to 0.425 m/s."
+          },
+          "warm": {
+            "title": "The whole head: 1 K",
+            "setting": "1 N over 3 cm, a head of 15 mg.",
+            "reads": "A head weighs between 0.01 and 0.02 g.",
+            "why": "Checks that the stroke heats only a speck and not the head.",
+            "step": "0.5 times 1 N times 0.03 m is 15 mJ. To warm the head by 1 K takes 15 mg times 1000 J/(kg·K), also 15 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "matchstick_needed": "ignition temperature",
+        "matchstick_Wh": "energy the head gives off as it burns",
+        "matchstick_t": "time a spot takes to pass over a point",
+        "matchstick_rho": "density of the head",
+        "matchstick_room": "temperature of the surroundings",
+        "matchstick_dT": "warming of the hottest place",
+        "matchstick_q": "heat of rubbing per second and area",
+        "matchstick_r": "radius of a spot that touches",
+        "matchstick_kappa": "thermal conductivity of the head",
+        "matchstick_v": "speed of the stroke",
+        "matchstick_D": "thermal diffusivity: how fast heat spreads in the head",
+        "matchstick_dTh": "warming of the whole head",
+        "matchstick_mu": "coefficient of friction",
+        "matchstick_F": "force on the head",
+        "matchstick_s": "length of the stroke",
+        "matchstick_m": "mass of the head",
+        "matchstick_c": "heat capacity of the head"
+      }
+    }
+  }
+}

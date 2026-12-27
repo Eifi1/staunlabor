@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "stpetersburg": {
+      "at": {
+        "game": "Nel piatto ci sono 2 franchi. Lanciate una moneta. Con croce il piatto raddoppia e si lancia ancora. Con testa la partita finisce e il piatto è vostro.",
+        "question": "Per ogni partita pagate una puntata. Pensateci prima: quanto varrebbe per voi una partita? Qui il denaro è solo calcolato, non è vero."
+      },
+      "view": {
+        "game": "I lanci dell’ultima partita e, sotto, il pagamento medio di tutte le partite finora",
+        "number": "Partita {{game}}",
+        "paid": "Pagamento: {{paid}} franchi",
+        "mean": "Franchi a partita, media di tutte finora",
+        "games": "partite giocate",
+        "steps": "Quanto portano alla media le partite di uno, due, tre e più lanci",
+        "share": "Contributo alla media, franchi a partita",
+        "tosses": "lanci nella partita",
+        "worth": "Il valore di una partita secondo il denaro del banco e secondo il proprio patrimonio",
+        "francs": "Franchi a partita",
+        "money": "franchi del banco o patrimonio proprio"
+      },
+      "legend": {
+        "mean": "pagamento medio",
+        "rule": "regola approssimata di Feller",
+        "stake": "la vostra puntata"
+      },
+      "play": {
+        "title": "Fissare una puntata e giocare",
+        "hint": "Impostate la puntata. Giocate poi qualche partita una per una e dopo fatene scorrere molte, fino a poco più di un milione.",
+        "one": "Una partita",
+        "other": "Altri lanci",
+        "caption": "In alto l’ultima partita: gli anelli sono croce, la moneta piena è testa. In basso ogni segno dell’asse vale cento volte più partite.",
+        "stake": "La vostra puntata a partita",
+        "francs": "franchi",
+        "games": "Partite giocate",
+        "status": {
+          "running": "Le partite scorrono.",
+          "won": "Dopo la partita {{games}}: in media {{mean}} franchi a partita. Con una puntata di {{stake}} franchi siete in attivo di {{balance}} franchi.",
+          "lost": "Dopo la partita {{games}}: in media {{mean}} franchi a partita. Con una puntata di {{stake}} franchi siete in perdita di {{balance}} franchi.",
+          "even": "Dopo la partita {{games}}: in media {{mean}} franchi a partita. Con una puntata di {{stake}} franchi non siete né in attivo né in perdita."
+        }
+      },
+      "figures": {
+        "mean": "Franchi a partita, in media",
+        "largest": "Pagamento più grande",
+        "balance": "Guadagno dopo tutte le puntate",
+        "covers": "Probabilità che una partita copra la puntata"
+      },
+      "worth": {
+        "title": "Quel che resta dell’infinito",
+        "hint": "Nessun banco ha denaro infinito, e per chi possiede già molto un franco conta meno. L’una e l’altra cosa rendono piccolo il valore del gioco.",
+        "caption": "Ogni segno dell’asse vale mille volte più denaro. Le due linee quasi coincidono.",
+        "by_bank": "media, se il banco ha quella somma",
+        "by_wealth": "prezzo secondo Bernoulli, se si possiede quella somma",
+        "says_bank": "Con questo banco una partita paga in media {{value}} franchi.",
+        "says_wealth": "Con questo patrimonio, secondo Bernoulli, una partita conviene fino a {{value}} franchi.",
+        "bank": "Denaro del banco",
+        "wealth": "Il vostro patrimonio",
+        "francs": "franchi"
+      },
+      "sweet": {
+        "answer": "Un solo prezzo giusto non c’è. Ma qui la media inganna: metà delle partite paga solo 2 franchi, e solo una su 16 copre una puntata di 20 franchi. Chi gioca una volta sola riceve quasi certamente poco.",
+        "caption": "Le vostre partite finora: {{games}}. Le barre mostrano quanto hanno portato alla media le partite corte e quelle lunghe, quelle di un lancio {{first}} franchi. Tratteggiato: il franco che ogni lunghezza porta alla lunga.",
+        "why": "Ogni lancio in più è la metà probabile, ma paga il doppio. Perciò ogni lunghezza porta lo stesso: un franco a partita. Le lunghezze sono infinite, quindi la somma non ha fine.",
+        "rare": "Ma quei franchi li vede solo chi arriva a vivere le partite lunghe. Una partita di 20 lanci o più capita in media una volta in poco più di 500 000 partite. Fino ad allora mancano le barre a destra.",
+        "many": "Perciò la media cresce con il numero di partite, ma piano: ogni raddoppio aggiunge circa un franco. Secondo la regola approssimata di Feller una puntata di 10 franchi è equa per 1024 partite, una di 20 franchi solo per circa un milione."
+      },
+      "model": {
+        "intro": "In questo modello la moneta è equilibrata e la partita dura finché esce testa. Testa al primo lancio paga 2 franchi, al secondo 4, al terzo 8 e così via.",
+        "endless": "Ogni pagamento per la sua probabilità, tutto sommato. Ogni termine è 1, e sono infiniti. Il valore atteso è più grande di qualsiasi numero.",
+        "feller": "Tanto pagano all’incirca in media N partite. William Feller dimostrò che più sono le partite, meno è probabile che il rapporto tra i due lati sia lontano da 1. Ma questo avviene molto lentamente. Mille partite danno per lo più una media un po’ sopra i 10 franchi, in otto serie su dieci tra 9 e 27. E anche dopo un milione di partite una sola grossa vincita può portare la media ben al di sopra della regola.",
+        "bank": "Se il banco ha solo W franchi e paga al massimo tutto quello che ha, la somma si interrompe. Con un milione di franchi sono 20,91 franchi a partita, con un miliardo 30,86. Se il banco avesse quanto il mondo intero ha prodotto nel 2020, 83,8 bilioni di dollari, sarebbero {{world}}.",
+        "utility": "Daniel Bernoulli non contò i franchi, ma quello che significano per ciascuno: raddoppiare il patrimonio deve contare sempre lo stesso, per il povero e per il ricco. È ciò che fa il logaritmo. Si cerca la puntata c con cui il gioco, in media, conviene appena. Chi possiede 1000 franchi dovrebbe pagare al massimo 10,95 franchi, chi possiede un milione 20,87.",
+        "open": "Con questo la questione non è chiusa. Karl Menger mostrò nel 1934 che, se i pagamenti crescono ancora più in fretta, la contraddizione torna anche con la misura di Bernoulli.",
+        "people": "Le persone offrono ancora meno. In un esperimento pubblicato nel 2009, la mediana delle offerte di venti persone per una partita vera fu di {{bid}} dollari. Lì il piatto cominciava da 1 dollaro. I ricercatori suppongono che ci si regoli sulla partita di mezzo e non sulla media.",
+        "history": "Nicolaus Bernoulli pose il problema in una lettera del 1713, ancora con un dado. Gabriel Cramer lo portò alla moneta nel 1728. Il nome viene dall’Accademia di San Pietroburgo: nella sua rivista Daniel Bernoulli ne scrisse nel 1738. Il suo piatto cominciava da un ducato, e riteneva che ogni persona ragionevole avrebbe venduto volentieri la propria possibilità per venti ducati.",
+        "buffon": "Il naturalista Buffon fece lanciare 2048 partite a un bambino. Il suo piatto cominciava da uno scudo, una moneta d’argento. In media le partite pagarono {{mean}} scudi. Con 2 franchi nel primo piatto sarebbero 9,8 franchi.",
+        "ruin_link": "Che cosa succede quando giocando finisce il denaro:",
+        "runs_link": "Quante volte di fila esce lo stesso lato di una moneta:"
+      },
+      "buffon": {
+        "table": "Le 2048 partite di Buffon secondo il pagamento",
+        "paid": "Scudi",
+        "counted": "contate",
+        "expected": "attese in media",
+        "more": "di più"
+      },
+      "computed": {
+        "system": "Qui non c’è alcuna equazione differenziale, solo il caso. Un generatore di numeri casuali con un valore iniziale fisso dà per ogni partita un numero di 32 zeri e uni. Zero vuol dire croce, uno vuol dire testa.",
+        "draw": "Il primo uno chiude la partita dopo n lanci. Se tutte e 32 le cifre sono zero, il 33º lancio vale come testa. Capita una volta in poco più di quattro miliardi di partite.",
+        "price": "La puntata secondo Bernoulli si trova per bisezione: l’intervallo in cui deve stare viene dimezzato cinquanta volte. Della somma infinita bastano per questo 60 termini.",
+        "left_out": "Sono lasciati fuori: il tempo che richiedono le partite lunghe, un banco che non paga, il denaro in prestito e altre regole con cui si può decidere. Il prezzo secondo Bernoulli suppone un banco senza limiti."
+      },
+      "symbols": {
+        "n": "numero di lanci in una partita",
+        "E": "valore atteso del pagamento, in franchi",
+        "mean": "pagamento medio a partita, in franchi",
+        "N": "numero di partite giocate",
+        "EW": "valore atteso con un banco finito, in franchi",
+        "W": "denaro del banco, in franchi",
+        "L": "numero di piatti che il banco può pagare per intero",
+        "w": "patrimonio prima della partita, in franchi",
+        "c": "puntata più alta che ancora conviene, in franchi",
+        "x": "pagamento, in franchi"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stpetersburg": {
+          "thousand": {
+            "title": "Con 1000 franchi si paga al massimo 10,95",
+            "setting": "Patrimonio proprio: 1000 franchi.",
+            "reads": "La puntata con cui il logaritmo del patrimonio resta uguale in media.",
+            "why": "Verifica il prezzo secondo Bernoulli con un valore pubblicato. Con c = 10,95 la somma è quasi esattamente zero."
+          },
+          "million": {
+            "title": "Con un milione si paga al massimo 20,88",
+            "setting": "Patrimonio proprio: un milione di franchi.",
+            "reads": "Un patrimonio mille volte più grande fa valere il gioco solo circa 10 franchi in più.",
+            "why": "Verifica lo stesso prezzo con molto patrimonio. La fonte dà 20,88, la pagina trova 20,874. È ammesso lo 0,05 %."
+          },
+          "bank": {
+            "title": "Un banco con 2048 franchi paga in media 12",
+            "setting": "Denaro del banco: 2048 franchi.",
+            "reads": "Undici piatti che portano un franco ciascuno e tutto il banco per il resto.",
+            "why": "Verifica il gioco con un banco finito. Nella fonte il piatto comincia da 1 dollaro e finisce a 1024, e la media è di 6 dollari. Qui tutto è doppio. A mano: 11 + 2048/2048 = 12.",
+            "step": "Ogni piatto da 2 a 2048 franchi porta un franco, quindi L = 11. Una partita ancora aperta dopo undici lanci capita una volta in 2048 partite e riceve tutto il banco."
+          },
+          "covered": {
+            "title": "Un quarto delle partite copre 5 franchi di puntata",
+            "setting": "Puntata: 5 franchi.",
+            "reads": "Tutte le partite tranne quelle che pagano 2 o 4 franchi.",
+            "why": "Verifica la probabilità che una partita copra la sua puntata. Tre quarti delle partite pagano al massimo 4 franchi, il resto paga 8 o più."
+          },
+          "first": {
+            "title": "Le partite più corte portano un franco",
+            "setting": "4096 partite, con i lanci dell’inizio della pagina.",
+            "reads": "Quanto portano alla media le partite di un lancio.",
+            "why": "Verifica le partite estratte. La metà dovrebbe pagare solo 2 franchi, cioè portare un franco a partita. Con 4096 partite questo varia dell’1,6 %. È ammesso il triplo."
+          },
+          "buffon": {
+            "title": "Le partite di Buffon pagarono in media 4,9 scudi",
+            "setting": "2048 partite, quante quelle di Buffon, ma con lanci propri. La loro media è un’altra, perché ogni serie va in modo diverso. Il 4,9 viene dalla tabella delle partite di Buffon.",
+            "reads": "Tutti i pagamenti contati, divisi per il numero di partite.",
+            "why": "Verifica la media di Buffon con i singoli numeri tramandati da Poisson. A mano: 10 057/2048 = 4,91."
+          }
+        }
+      },
+      "symbols": {
+        "stpetersburg_w": "patrimonio proprio, in franchi",
+        "stpetersburg_c": "puntata più alta, in franchi",
+        "stpetersburg_n": "numero di lanci in una partita",
+        "stpetersburg_E": "pagamento medio con questo banco, in franchi",
+        "stpetersburg_L": "numero di piatti che il banco può pagare per intero",
+        "stpetersburg_W": "denaro del banco, in franchi",
+        "stpetersburg_P": "probabilità che una partita paghi almeno 5 franchi",
+        "stpetersburg_e1": "contributo delle partite di un lancio, in franchi a partita",
+        "stpetersburg_mean": "pagamento medio, in scudi",
+        "stpetersburg_a": "numero di partite di n lanci"
+      }
+    }
+  }
+}

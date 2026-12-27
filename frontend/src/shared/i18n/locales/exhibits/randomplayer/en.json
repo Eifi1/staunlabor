@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "randomplayer": {
+      "view_grid": "The grid with its seven columns; over every open column the share of random games won, once it is shown",
+      "view_trap": "The trap: an almost full grid with three open columns and their shares",
+      "view_chart": "How often a hundred searches found the right column in the trap, by the number of random games",
+      "at": {
+        "game": "Four in a row: two players take turns dropping stones into a grid of seven columns and six rows. The first with four in a line, across, up or diagonal, wins.",
+        "here": "Your opponent knows only these rules. It has no idea what a good move is. Before each move it plays the game to its end many times, every move drawn by lot, and then takes the column these games speak for."
+      },
+      "play": {
+        "title": "Play against the dice",
+        "hint": "Start with a thousand games a move, then try ten. After that, set the trap.",
+        "sample": "Show a random game",
+        "trap": "The trap",
+        "games": "Random games per move",
+        "way": "How they are shared out",
+        "ways": {
+          "even": "Evenly",
+          "tree": "As a tree"
+        },
+        "way_hint": {
+          "even": "Every open column gets the same number of games. The one with the best share is taken.",
+          "tree": "Where things go well, more games are played, for the opponent’s answers too. The column with the most games is taken."
+        },
+        "first": "Who begins",
+        "firsts": {
+          "first": "You",
+          "second": "The page"
+        },
+        "open": "Roll for my moves too",
+        "open_hint": "Shows what the dice say about your columns, and outlines the one they would take.",
+        "column": "Column {{n}}, the dice’s choice",
+        "share": "Share won",
+        "count": "Random games",
+        "deepest": "Depth of the tree, in moves",
+        "scatter": "Scatter of the share",
+        "points": "percentage points",
+        "caption": "Full discs belong to whoever began, rings to the other.",
+        "caption_shares": "Above, the share of random games won by the one to move, a draw counting half. Below, the number of games.",
+        "sampled": {
+          "you": "Faint: a random game from here to its end. After {{moves}} moves you win it.",
+          "page": "Faint: a random game from here to its end. After {{moves}} moves the page wins it.",
+          "drawn": "Faint: a random game from here to its end. After {{moves}} moves the grid is full and nobody wins."
+        },
+        "status": {
+          "your_turn": "Your move. Choose a column.",
+          "page_took": "The page has taken column {{n}}. Your move.",
+          "thinking": "The page is rolling. Random games played: {{games}}.",
+          "even": "No column has a better share than column {{n}}: {{share}} % won. The page takes it.",
+          "tree": "No column had more games than column {{n}}: {{games}}. The page takes it.",
+          "end": {
+            "you": "Four in a line: you have won.",
+            "page": "Four in a line: the page has won.",
+            "drawn": "The grid is full. A draw."
+          }
+        }
+      },
+      "scene": {
+        "column": "Column {{n}}, from below: {{stones}}",
+        "empty": "empty",
+        "first": "disc",
+        "second": "ring",
+        "share": "{{share}} % won"
+      },
+      "chart": {
+        "games": "random games per search",
+        "right": "right choices, of 100",
+        "even": "shared out evenly",
+        "tree": "as a tree"
+      },
+      "model": {
+        "intro": "A single random game says next to nothing, since both sides play it miserably. But the side that stands better mostly wins a little more often even so. That shows in the share of many games.",
+        "share": "A column’s share: the games won over all the games that began with it. A draw counts as half a win.",
+        "scatter": "This is how far the share strays from the true value when the games are shared out evenly. A hundred times as many games make the scatter ten times smaller. If two columns lie closer together, luck decides.",
+        "tree": "Shared out evenly, many games are wasted on bad moves. The tree learns on the way: it remembers the positions that follow from the present grid and leads every new game first to where the value U is greatest.",
+        "upper": "First comes the share so far, then a bonus for moves tried seldom. So the best move gets the most games, and none is quite forgotten.",
+        "back": "At the end of the known tree a new position is added, and from there on the moves are drawn by lot. The result counts all the way back, at every move for the one who made it. That is why the tree looks for the opponent’s good answers too.",
+        "limit": "It has been proven that with more and more games the tree’s evaluation approaches that of a faultless player. For a thousand games the proof promises nothing, and the page makes mistakes.",
+        "history": "Rémi Coulom gave the method the name Monte Carlo tree search in 2006. In the same year Levente Kocsis and Csaba Szepesvári described the rule with the bonus. AlphaGo, which beat the Go master Lee Sedol in 2016, combined the tree search with neural networks."
+      },
+      "computed": {
+        "steps": "The page really plays every random game to its end. From the empty grid one takes about 21 moves on average. The lots come from a random generator with a seed.",
+        "strength": "What the number of games is worth shows in a tournament of the page against itself, 40 games, the first move in turn: with 100 games a move the tree won 34 against the tree with 10. Against 100 games shared out evenly it won 18 and lost 22. With so few games no advantage of the tree is to be seen here.",
+        "endless": "When only a few squares are left, the share can be counted out without dice: average over all k moves what the opponent does not get afterwards. This is the value that evenly shared games tend to.",
+        "left_out": "Left out is all knowledge of the game: the page does not even check whether it can win or lose at once. It forgets its tree after every move. Strong programs do not draw blindly either, but prefer good moves."
+      },
+      "sweet": {
+        "answer": "Chance does not play well, it measures. The side that stands better mostly wins more often even among bunglers, and many games make this small difference visible. So the page finds decent moves without understanding anything of the game.",
+        "trap": "Mostly is not always: evenly shared games reckon with an opponent who rolls dice as well. In this position the disc is to move. Column 4 has the best share, 61 %. But whoever takes it loses if the ring takes column 4 straight after. An opponent who rolls dice finds that only one time in three. Column 6 wins for certain with correct play and has only 48 %.",
+        "trap_caption": "The shares that evenly shared games tend to, counted out over every possible continuation.",
+        "tree": "More games do not help here. They only make the page surer of its mistake. The tree notices which answer is good for the opponent, and lets him give it more and more often. With 100 games all hundred searches found column 6.",
+        "chart_caption": "A hundred searches each in the trap. Shared out evenly, not one found the right column with 300 games or more.",
+        "tictactoe_link": "This opponent does not roll dice, it works every game out to its end:",
+        "bandit_link": "The same question, try or stay with the best, at two machines:"
+      },
+      "symbols": {
+        "P": "share of the games won",
+        "w": "games won through this move, a draw a half",
+        "n": "games through this move",
+        "sigma": "scatter of the share (standard deviation)",
+        "U": "value by which the tree chooses the way",
+        "c": "weight of the bonus, here the square root of 2",
+        "N": "games through the position before",
+        "E": "mean win of the one to move if both roll dice",
+        "Ei": "the same value for the opponent after move i",
+        "k": "number of open columns"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomplayer": {
+          "bonus": {
+            "title": "A move’s value in the tree",
+            "setting": "6 of 10 games won, 100 games through the position before.",
+            "reads": "Share plus a bonus for moves tried seldom.",
+            "why": "Checks the rule that chooses the way in the tree against the published formula: 1.560."
+          },
+          "positions": {
+            "title": "Every position after eight moves",
+            "setting": "Empty grid, eight moves.",
+            "reads": "Number of different positions.",
+            "why": "Checks the rules of the game against the published count: 184,275 positions. Whoever has four in a line does not play on."
+          },
+          "opening": {
+            "title": "The first move",
+            "setting": "Empty grid, 1000 games, as a tree.",
+            "reads": "The column the page takes.",
+            "why": "Checks the first move against the solution of the game: with faultless play the middle column wins. Other lots sometimes lead to another column: of 20 searches 18 took the middle."
+          },
+          "trap": {
+            "title": "The way out of the trap",
+            "setting": "The trap, 1000 games, as a tree.",
+            "reads": "The column the page takes.",
+            "why": "Checks that the tree finds the only column that wins for certain: the sixth.",
+            "step": "The source says that the tree’s evaluation approaches that of faultless play. With ten empty squares this can be worked out completely: after columns 4 and 5 the opponent can force a win, after column 6 he can no longer prevent one."
+          },
+          "chance": {
+            "title": "A share by hand",
+            "setting": "Six empty squares, three each in columns 4 and 5.",
+            "reads": "Share of column 5 if both roll dice.",
+            "why": "Checks the counting on a case that can be done in one’s head: a quarter.",
+            "step": "After column 5 the opponent wins at once with column 4, so in half the cases. If he takes column 5, column 4 now wins for the first player, again in half the cases. Otherwise the opponent takes column 4 and wins. That makes a quarter."
+          },
+          "scatter": {
+            "title": "How far a share strays",
+            "setting": "The trap, 100 games, shared out evenly, 400 searches.",
+            "reads": "Scatter of column 4’s share.",
+            "why": "Checks the scatter of the rolled shares against the formula: about 8 percentage points. 400 searches measure it only to within a few per cent.",
+            "step": "Of 100 games 34 begin in column 4. The share counted out, 0.611, and n = 34 give 0.0836 in the source’s formula."
+          }
+        }
+      },
+      "symbols": {
+        "randomplayer_U": "value by which the tree chooses the way",
+        "randomplayer_Z": "number of positions after eight moves",
+        "randomplayer_s": "column taken",
+        "randomplayer_E": "share of column 5 if both roll dice",
+        "randomplayer_sigma": "scatter of the share",
+        "randomplayer_E4": "counted-out share of column 4"
+      }
+    }
+  }
+}

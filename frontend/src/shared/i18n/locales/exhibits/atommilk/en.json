@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "atommilk": {
+      "at": {
+        "clinic": "For pictures from inside the body a clinic often needs technetium-99m. It gives its place away by gamma rays, but after six hours half of it has already decayed. Nobody can lay in a stock of it.",
+        "page": "So a small column of molybdenum-99 stands there. It keeps making new technetium, and salt water washes it out. Specialists call the device a cow and the washing milking. Here you do the milking, for a week."
+      },
+      "view_cow": "On the left the column with four hundred atoms, on the right the flask with the last portion",
+      "view_week": "The course of the week: the decays of the molybdenum and of the technetium in the column, with a line at the present hour",
+      "view_growth": "After a milking: how many atoms of technetium-99m are born and how many decay; the lines cross where the column is fullest",
+      "chart": {
+        "column": "Column",
+        "flask": "Flask",
+        "mother": "Molybdenum-99",
+        "fresh": "Technetium-99m",
+        "spent": "spent",
+        "in_column": "Technetium-99m in the column",
+        "born": "are born",
+        "die": "decay"
+      },
+      "play": {
+        "title": "Do the milking for a week",
+        "hint": "Let the time run and watch the column grow back. Then set the clock to 0 and milk by hand: how do you get the largest single portion, and how the most altogether?",
+        "milk": "Milk",
+        "every": "Milk by the clock, every",
+        "every_hint": "At 0 nobody milks but you. The rhythm holds for the whole week, the hours already past included.",
+        "hours": "Time since the week began",
+        "hours_hint": "A week has 168 hours. While it plays, three hours pass every second.",
+        "caption": "Four hundred atoms, each drawn by lot, stand for unimaginably many. “Spent” is technetium-99, which hardly radiates any more. The flask shows only the last portion.",
+        "week_caption": "Decays in billions per second (GBq). Pale: what is still to come if the rhythm stays. Each dot is a portion.",
+        "mother": "Molybdenum-99 in the column",
+        "column": "Technetium-99m in the column",
+        "portion": "Last portion, when fresh",
+        "flask": "Of it now left in the flask",
+        "total": "All portions together, each when fresh",
+        "status": {
+          "start": "Freshly washed: there is no technetium-99m in the column yet.",
+          "milked": "Just milked: {{portion}} GBq are in the flask, and the column starts afresh.",
+          "since_start": "Since the week began: {{hours}} h.",
+          "since_milking": "Since the last milking: {{hours}} h.",
+          "growing": "The column is {{p}}% full; it will be at its fullest in {{left}} h.",
+          "full": "To within 1%, the column gets no fuller than this in this round. A good moment for milking.",
+          "past": "The best moment has passed: more technetium-99m decays than is born. Left is {{p}}% of this round’s peak."
+        }
+      },
+      "model": {
+        "kinds": "Molybdenum-99 has a half-life of 66 hours, technetium-99m one of six. Of a hundred decaying molybdenum atoms about 88 become technetium-99m, the rest go straight to technetium-99. That is where technetium-99m ends up too. Technetium-99 decays so slowly that it counts as spent here.",
+        "chance": "Nobody knows when a single atom’s turn comes. In the drawing each is drawn by lot, so the number of large dots varies. The curves and figures hold for the average of very many atoms. How chance makes a smooth curve is shown by:",
+        "mother": "The molybdenum halves every 66 hours. After a day 78% of it is left, after three days 47%, after a week 17%.",
+        "balance": "For technetium-99m what counts is what is born minus what decays. Born is the share p of the molybdenum’s decays. And the more there is already, the more of it decays.",
+        "wash": "Chemistry does the separating: molybdenum clings to aluminium oxide as molybdate, technetium as pertechnetate much more weakly. Salt water takes only the technetium along.",
+        "often": "Milking more often gives smaller portions but more altogether, since less technetium-99m decays while still in the column. Two portions on the first day, twelve hours apart, together make 1.66 times the single one after 24 hours, each measured when fresh.",
+        "chain": "With uranium not two but fifteen stations stand in a row:"
+      },
+      "computed": {
+        "solution": "The two equations can be solved exactly. After a milking the technetium-99m grows as the difference of two curves: one falls slowly as the molybdenum does, the other fast as the technetium does.",
+        "best": "The column is fullest after 22.8 hours. How much molybdenum is left does not appear in the formula: the best moment stays the same all week.",
+        "atoms": "For the four hundred dots a random generator draws for each atom when it decays and what it becomes. A fresh start draws anew.",
+        "data": "The half-lives, 65.932 and 6.0066 hours, come from the NUBASE2020 collection, the share of 87.6% from the tables of the French laboratory LNHB, which gives it to within 1.9 percentage points. That the column begins with 100 GBq is assumed; with less, all figures would be smaller in the same proportion.",
+        "left_out": "Left out: a real milking does not get everything. A paper of 1976 reckons with 95%. What stays behind counts towards the next round and brings its best moment forward a little. This page is a model, not instructions."
+      },
+      "sweet": {
+        "answer": "The clinic does not fetch technetium-99m but its mother. A bottle of technetium-99m alone would have 6% left after a day and 0.02% after three. The molybdenum lasts eleven times as long and keeps supplying more.",
+        "balance": "Why does the column not go on filling? New atoms arrive almost steadily. But the more there are, the more decay as well. After 22.8 hours as many decay as are born. From then on both fall.",
+        "caption": "Atoms of technetium-99m, in billions per second (GBq), in the three days after a milking. Grey: from 20 to 27 hours the column holds at least 99% of its peak.",
+        "equal": "At the best moment the balance is naught: as many technetium atoms decay as come in new from the molybdenum.",
+        "flat": "The peak is flat, and that is the clinics’ luck: a day fits the best moment almost exactly. Milking at the same time every morning loses less than a thousandth. After just four and a half hours the column is half full again.",
+        "week": "The portions shrink all the same, by a good fifth every day, because the molybdenum itself dwindles. In this model it is 69 GBq on the first morning and 15 on the seventh. That is why a new column comes every week."
+      },
+      "symbols": {
+        "A1": "decays of the molybdenum, in billions per second",
+        "A0": "these decays as the week began",
+        "t": "time since the week began",
+        "T1": "half-life of molybdenum-99",
+        "N2": "atoms of technetium-99m in the column",
+        "p": "share of the molybdenum’s decays that give technetium-99m",
+        "A2": "decays of the technetium-99m in the column, in billions per second",
+        "lambda2": "share of the technetium-99m that decays per second",
+        "seconds": "time",
+        "lambdas": "share that decays per hour, of molybdenum-99 and of technetium-99m",
+        "Am": "decays of the molybdenum at the last milking",
+        "q": "factor from the two shares, 1.10",
+        "w": "time since the last milking",
+        "best": "wait after which the column is fullest"
+      }
+    },
+    "checks": {
+      "cases": {
+        "atommilk": {
+          "fullest": {
+            "title": "Fullest after 22.83 hours",
+            "setting": "Nobody milks; 22.8 hours since the wash.",
+            "reads": "A letter in the Journal of Nuclear Medicine Technology gives 22.83 hours for the peak of the technetium-99m.",
+            "why": "Checks the best moment for milking. It depends on the two half-lives only."
+          },
+          "balance": {
+            "title": "Long unmilked: 0.963 of the mother",
+            "setting": "Nobody milks, for a week.",
+            "reads": "For the time after 60 hours the LNHB gives a fixed ratio of the decays of technetium-99m and molybdenum-99: 0.963, to within 0.021.",
+            "why": "Checks that in the end the technetium-99m dwindles in step with the molybdenum."
+          },
+          "half_full": {
+            "title": "Half full after 4.5 hours",
+            "setting": "Nobody milks; 4.5 hours since the wash.",
+            "reads": "Lamson, Hotte and Ice state in 1976: 4.5 hours after a milking half the peak is reached.",
+            "why": "Checks the steep beginning of the curve. The source reckons with slightly older half-lives."
+          },
+          "three_more": {
+            "title": "Three hours of patience: 11% more",
+            "setting": "Nobody milks; 13 hours since the wash, compared with 10.",
+            "reads": "The paper’s example: last milked at 9 pm, milking at 10 am yields 11% more than at 7 am.",
+            "why": "Checks how the curve flattens towards the peak."
+          },
+          "a_day": {
+            "title": "After a day 93.7% has decayed",
+            "setting": "Milked every 48 hours; 72 hours since the week began, so the portion is a day old.",
+            "reads": "Wikipedia: of technetium-99m 93.7% decays in 24 hours.",
+            "why": "Checks the flask without a mother: what has been washed out does not grow back."
+          },
+          "twice": {
+            "title": "Twice a day: 1.66 times as much",
+            "setting": "Milked every 12 hours, 24 hours since the week began, compared with once after 24 hours.",
+            "reads": "Two portions after 12 hours each, divided by the one after 24. At the second the molybdenum is already a little weaker.",
+            "why": "Checks the sum over several portions, each measured when fresh.",
+            "step": "The half-lives give g(12) = 0.631 and g(24) = 0.714. After 12 hours the molybdenum still has 0.881 of its decays. So 0.631 · 1.881 / 0.714 = 1.66."
+          }
+        }
+      },
+      "symbols": {
+        "atommilk_T1": "half-life of molybdenum-99",
+        "atommilk_T2": "half-life of technetium-99m",
+        "atommilk_A2": "decays of the technetium-99m in the column, w hours after the milking",
+        "atommilk_w": "time since the last milking",
+        "atommilk_best": "wait after which the column is fullest",
+        "atommilk_pair": "decays of molybdenum-99 and technetium-99m",
+        "atommilk_p": "share of the molybdenum’s decays that give technetium-99m",
+        "atommilk_g": "what grows back in w hours, up to a fixed factor"
+      }
+    }
+  }
+}

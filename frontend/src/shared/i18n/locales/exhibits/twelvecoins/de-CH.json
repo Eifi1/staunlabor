@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "twelvecoins": {
+      "at": {
+        "coins": "Zwölf Münzen sehen gleich aus. Elf wiegen gleich viel, eine ist falsch: ein wenig zu leicht oder ein wenig zu schwer. Daneben steht eine Waage mit zwei Schalen. Sie zeigt keine Gramm, nur welche Schale sinkt.",
+        "try": "Finden Sie die falsche Münze mit möglichst wenigen Wägungen, und finden Sie auch heraus, ob sie zu leicht oder zu schwer ist. Jede Münze kann zweierlei sein, das sind zu Beginn 24 Fälle."
+      },
+      "view_scene": "Waage mit zwei Schalen, darunter die Münzen und für jede die Fälle «zu schwer» und «zu leicht», soweit noch möglich",
+      "view_first": "Diagramm: was die erste Wägung verrät, je nachdem, wie viele Münzen auf den Schalen liegen",
+      "view_tree": "Treppe aus vier Reihen: 24 Fälle, dreimal 8, dann Haufen zu 3 und 2, zuletzt je ein Fall und drei leere Plätze",
+      "answers": {
+        "left": "linke Schale sinkt",
+        "right": "rechte Schale sinkt",
+        "level": "im Gleichgewicht"
+      },
+      "drawing": {
+        "heavy": "falsch und zu schwer",
+        "light": "falsch und zu leicht",
+        "leaves": "{{answer}}: {{left}}"
+      },
+      "chart": {
+        "enough": "So viele Wägungen genügen dann sicher",
+        "placed": "Münzen auf beiden Schalen zusammen",
+        "caption": "Die erste Wägung. Balken: was ihr Ergebnis im Mittel verrät, in Bit; gestrichelt das Höchste, was drei Antworten verraten können. Kräftig: womit man am schnellsten sicher ist. Die gute Münze ist nicht mitgezählt."
+      },
+      "tree": {
+        "caption": "Drei beste Wägungen für zwölf Münzen, von oben nach unten. Jeder Haufen zerfällt in «links sinkt», «gleich», «rechts sinkt». Unten steht die gefundene Münze: + zu schwer, − zu leicht. Gestrichelt: Ergebnisse, die nie vorkommen."
+      },
+      "play": {
+        "title": "Welche Münze ist falsch?",
+        "hint": "Tippen Sie auf eine Münze: einmal für die linke Schale, zweimal für die rechte, dreimal zurück. Auf jede Schale passen sieben.",
+        "caption": "Unter jeder Münze stehen ihre zwei Fälle, soweit sie noch möglich sind. Die Farbe sagt, bei welchem Ergebnis ein Fall übrig bleibt.",
+        "weigh": "Wägen",
+        "best": "Beste Wägung",
+        "again": "Von vorn, dieselbe Münze",
+        "draw": "Neue falsche Münze",
+        "coins_group": "Münzen",
+        "coin_left": "Münze {{coin}}: linke Schale",
+        "coin_right": "Münze {{coin}}: rechte Schale",
+        "coin_off": "Münze {{coin}}: nicht auf der Waage",
+        "done": "Bisherige Wägungen",
+        "done_line": "{{left}} gegen {{right}}: {{answer}}. Mögliche Fälle danach: {{cases}}",
+        "cases_tile": "Mögliche Fälle",
+        "more_tile": "Wägungen, die sicher noch genügen",
+        "bits_tile": "Diese Wägung verrät im Mittel",
+        "done_tile": "Wägungen gemacht",
+        "coins": "Münzen, davon eine falsch",
+        "coins_hint": "Drei bis dreizehn. Eine andere Zahl beginnt von vorn. Bei nur zwei Münzen liesse sich nicht sagen, welche die falsche ist.",
+        "spare": "Eine gute Münze dazu",
+        "spare_hint": "Sie trägt die Nummer 0 und ist sicher echt.",
+        "dodges": "Die Waage weicht aus",
+        "dodges_hint": "Keine Münze ist im Voraus falsch. Die Waage antwortet so, dass möglichst viel zu tun bleibt. Glückstreffer gibt es dann nicht.",
+        "status": {
+          "swinging": "Die Waage schwingt …",
+          "empty": "{{cases}} Fälle sind möglich: Jede der {{coins}} Münzen kann zu leicht oder zu schwer sein. Legen Sie links und rechts gleich viele auf.",
+          "uneven": "Links {{left}}, rechts {{right}}: Die vollere Schale sinkt so oder so. Erst gleich viele Münzen verraten etwas.",
+          "idle": "Diese Wägung verrät nichts: Ihr Ergebnis steht schon fest.",
+          "ready": "Danach bleiben schlimmstenfalls {{most}} von {{cases}} Fällen. Mit dieser Wägung genügen ab jetzt {{total}} Wägungen sicher, sie selbst mitgezählt.",
+          "ready_last": "Nach dieser Wägung steht die Antwort sicher fest.",
+          "after": "Noch {{cases}} Fälle sind möglich, {{more}} Wägungen genügen sicher. Legen Sie neu auf.",
+          "after_last": "Noch {{cases}} Fälle sind möglich, eine Wägung genügt sicher. Legen Sie neu auf.",
+          "which_way": "Münze {{coin}} ist die falsche. Ob zu leicht oder zu schwer, sagt noch eine Wägung gegen eine gute.",
+          "found_heavy": "Gefunden: Münze {{coin}} ist zu schwer. Gebrauchte Wägungen: {{weighings}}.",
+          "found_light": "Gefunden: Münze {{coin}} ist zu leicht. Gebrauchte Wägungen: {{weighings}}."
+        }
+      },
+      "model": {
+        "intro": "Gesucht ist einer von mehreren Fällen: welche Münze, und zu leicht oder zu schwer. Die Waage kennt drei Antworten. Jede Wägung teilt die Fälle also in drei Haufen, und nur einer davon bleibt übrig.",
+        "count": "Es darf höchstens so viele Fälle geben wie verschiedene Folgen von Antworten: drei nach der ersten Wägung, neun nach der zweiten, 27 nach der dritten.",
+        "count_numbers": "Zwölf Münzen geben 24 Fälle. Zwei Wägungen reichen also nie sicher, denn 9 ist weniger als 24. Drei könnten reichen, denn 27 ist mehr. Ob sie es wirklich tun, sagt das Zählen allein noch nicht.",
+        "bits": "So viel verrät ein Ergebnis im Mittel, in Bit. Ein Bit ist eine Ja-Nein-Antwort, bei der beides gleich wahrscheinlich ist. Drei gleich grosse Haufen verraten am meisten.",
+        "bits_numbers": "Dabei gelten hier alle Fälle als gleich wahrscheinlich. Vier gegen vier teilt die 24 Fälle in 8, 8 und 8 und verrät 1.58 Bit. Fünf gegen fünf gibt 10, 10 und 4, das sind 1.48 Bit. Sechs gegen sechs kann nie im Gleichgewicht sein: 12 und 12, nur 1 Bit.",
+        "thirteen": "Bei dreizehn Münzen sind es 26 Fälle, immer noch weniger als 27. Trotzdem braucht es vier Wägungen. Auf beiden Schalen müssen gleich viele Münzen liegen; sinkt eine, bleiben darum immer gerade viele Fälle. Zwei weitere Wägungen schaffen höchstens neun, also dürfen es nur acht sein: vier gegen vier. Dann liegen aber fünf Münzen daneben, und das sind zehn Fälle.",
+        "spare": "Eine sicher gute Münze daneben löst das Problem. Fünf gegen vier und die gute teilt die 26 Fälle in 9, 9 und 8, und drei Wägungen reichen wieder.",
+        "most": "Die grösste Zahl von Münzen, bei der die Wägungen sicher genügen, ohne gute Münze daneben.",
+        "most_numbers": "Zwei Wägungen genügen für drei Münzen, drei für zwölf, vier für 39 und fünf für 120. Jede weitere Wägung schafft dreimal so viele und noch drei dazu.",
+        "history": "Gedruckt findet sich das Rätsel spätestens 1945. Die Mathematiker Richard Guy und Richard Nowakowski erzählen, so zitiert sie Wikipedia, es sei im Zweiten Weltkrieg so beliebt gewesen, dass jemand vorschlug, es über Deutschland abzuwerfen, um dort die Kriegsarbeit zu stören.",
+        "halving": "Dasselbe mit Fragen, die nur Ja oder Nein kennen:",
+        "entropy": "Woher das Mass in Bit kommt:"
+      },
+      "computed": {
+        "marks": "Die Seite führt für jede Münze Buch: noch beides möglich, nur zu leicht, nur zu schwer, oder gut. Sinkt links, so kann eine Münze links nur noch zu schwer sein, eine rechts nur noch zu leicht, und alle daneben sind gut.",
+        "recursion": "Wie viele Wägungen sicher genügen: eine, und dann noch so viele, wie der ungünstigste der drei Haufen braucht. Gewählt wird die Wägung, bei der das am wenigsten ist. Bleibt ein einziger Fall, ist W null.",
+        "all": "Das ist kein Schätzen: Durchprobiert sind alle Wägungen, die sich in der Zahl der Münzen jeder Sorte unterscheiden. So kommt auch heraus, dass bei zwölf Münzen nur vier gegen vier in drei Wägungen sicher ans Ziel führt; jeder andere Anfang kann vier kosten.",
+        "dodge": "Die Waage, die ausweicht, nimmt die Antwort, nach der noch am meisten Wägungen nötig sein können, und bei Gleichstand die mit mehr Fällen. Sie lügt nie: Zu ihren Antworten passt am Ende immer eine Münze.",
+        "left_out": "Weggelassen ist, was eine wirkliche Waage stört: Reibung, Staub, ein Unterschied, der zu klein ist, um etwas zu bewegen. Es gibt genau eine falsche Münze, nie keine und nie zwei. Wer nur die Münze sucht und nicht, ob sie zu leicht oder zu schwer ist, kommt mit drei Wägungen sogar bei dreizehn aus."
+      },
+      "sweet": {
+        "thirds": "Eine Wägung kann bestenfalls garantieren, dass nur ein Drittel der möglichen Fälle übrig bleibt. Mehr verrät die Waage nicht sicher, denn sie hat nur drei Antworten. Die Kunst ist, so aufzulegen, dass alle drei gleich viel übrig lassen: aus 24 werden 8, aus 8 höchstens 3, aus 3 einer.",
+        "off": "Darum gehören auch Münzen neben die Waage. Bleibt sie im Gleichgewicht, sind alle aufgelegten auf einen Schlag gut. Wer sechs gegen sechs wägt, verschenkt diese Antwort und behält zwölf Fälle.",
+        "swap": "Beim zweiten Mal wandern Münzen von einer Schale zur anderen. Sank zuerst 1 2 3 4 gegen 5 6 7 8, so legt man 1 2 5 gegen 3 4 9. Sinkt wieder dieselbe Seite, ist es eine, die liegen blieb. Kippt die Waage auf die andere Seite, ist es eine, die gewechselt hat. Steht sie gleich, ist es eine, die wegkam."
+      },
+      "symbols": {
+        "c": "Zahl der Münzen",
+        "w": "Zahl der Wägungen",
+        "N": "Zahl der Fälle vor der Wägung",
+        "H": "was das Ergebnis im Mittel verrät",
+        "ni": "Zahl der Fälle, die die Antwort i übrig lässt",
+        "cmax": "grösste Zahl von Münzen",
+        "W": "Wägungen, die sicher genügen",
+        "S": "Stand: was über jede Münze bekannt ist",
+        "g": "eine Wägung unter allen möglichen",
+        "i": "Antwort: links sinkt, rechts sinkt, gleich",
+        "Sgi": "Stand nach der Wägung g und der Antwort i"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twelvecoins_c": "Zahl der Münzen",
+        "twelvecoins_w": "Zahl der Wägungen",
+        "twelvecoins_H": "was das Ergebnis im Mittel verrät",
+        "twelvecoins_N": "Fälle, die höchstens übrig bleiben",
+        "twelvecoins_ceil": "aufrunden auf die nächste ganze Zahl"
+      },
+      "cases": {
+        "twelvecoins": {
+          "twelve": {
+            "title": "Zwölf Münzen, drei Wägungen",
+            "setting": "12 Münzen, die Waage leer.",
+            "reads": "Tanya Khovanova nennt für die Münze und ihren Fehler drei Wägungen. Die Formel gibt dasselbe: Der Logarithmus von 27 zur Basis 3 ist 3.",
+            "why": "Prüft die Suche über alle Wägungen am bekannten Rätsel."
+          },
+          "thirteen": {
+            "title": "Dreizehn sind eine zu viel",
+            "setting": "13 Münzen, vier gegen vier.",
+            "reads": "Die Formel aus Wikipedias Tabelle: Der Logarithmus von 29 zur Basis 3 liegt knapp über 3, aufgerundet 4. Sie lässt auch zu, dass keine Münze falsch ist. Für genau eine falsche sagt derselbe Artikel: Bei dreizehn verraten drei Wägungen nicht immer, ob sie zu leicht oder zu schwer ist.",
+            "why": "Prüft, dass die Seite mehr tut als Fälle zählen: 26 Fälle hätten unter 27 Folgen Platz."
+          },
+          "reference": {
+            "title": "Eine gute Münze hilft",
+            "setting": "13 Münzen und eine gute dazu.",
+            "reads": "Wikipedia: Mit einer echten Münze als Vergleich dürfen es dreizehn verdächtige sein, bei drei Wägungen.",
+            "why": "Prüft Wägungen, bei denen eine gute Münze die kürzere Seite auffüllt."
+          },
+          "eights": {
+            "title": "Vier gegen vier",
+            "setting": "12 Münzen, die erste Wägung mit vier auf jeder Schale.",
+            "reads": "David MacKay: Die erste Wägung muss die 24 Fälle in drei Gruppen zu acht teilen.",
+            "why": "Prüft, was eine Antwort übrig lässt, für Münzen links, rechts und daneben."
+          },
+          "half": {
+            "title": "Sechs gegen sechs",
+            "setting": "12 Münzen, alle auf der Waage.",
+            "reads": "MacKay: Diese Wägung schliesst nur die Hälfte der Fälle aus.",
+            "why": "Prüft den Anfang, der auf der Hand liegt und zu wenig verrät."
+          },
+          "second": {
+            "title": "Die zweite Wägung",
+            "setting": "12 Münzen; nach vier gegen vier sank links, die beste zweite Wägung liegt auf.",
+            "reads": "MacKay teilt die acht Fälle in 3, 3 und 2. Daraus folgen 1.56 Bit.",
+            "why": "Prüft, dass die Schaltfläche die beste Wägung findet, wenn Münzen nur noch zu leicht oder nur noch zu schwer sein können.",
+            "step": "Zwei Antworten haben je 3 von 8 Fällen, eine 2 von 8. Jede zählt mit ihrem Anteil mal dem Logarithmus seines Kehrwerts: zweimal 0.5306 und einmal 0.5 geben 1.5613."
+          }
+        }
+      }
+    }
+  }
+}

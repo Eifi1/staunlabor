@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "wifihole": {
+      "view_patch": "Ein Stück des Zimmers von oben: hell, wo das Signal stark ist, schwarz, wo die Verbindung abbricht",
+      "view_line": "Der Pegel entlang der Linie, auf der das Handy liegt",
+      "view_room": "Das Zimmer von oben: Router, Ausschnitt, die direkte Welle und die Echos von den Wänden",
+      "view_dead": "Die Pfeile der dreizehn Wellen im Funkloch: Sie enden fast dort, wo sie beginnen",
+      "view_strong": "Die Pfeile der dreizehn Wellen an einer starken Stelle: Die meisten zeigen ungefähr in dieselbe Richtung",
+      "legend": {
+        "dead": "keine Verbindung (unter {{limit}} dBm)",
+        "weak": "schwach",
+        "strong": "stark"
+      },
+      "chart": {
+        "level": "Pegel, dBm"
+      },
+      "room": {
+        "router": "Router"
+      },
+      "arrows": {
+        "sum": "Zusammen {{percent}} % der direkten Welle",
+        "caption": "Oben oder links: im Funkloch. Unten oder rechts: 16.5 cm weiter links im Zimmer. Jeder dünne Pfeil ist eine Welle. Der dicke Pfeil ist, was das Handy davon empfängt."
+      },
+      "at": {
+        "room": "In einem Zimmer funkt ein WLAN-Router. Sie legen Ihr Handy auf den Tisch, und die Verbindung bricht ab. Sie schieben es eine Handbreit weiter, und sie ist wieder da.",
+        "push": "Hier schieben Sie das Handy über ein Stück Tisch von 60 cm mal 40 cm. Damit der Router im selben Zimmer nicht viel zu stark ist, schwächt die Seite alle Wellen gleich, als stünden noch Wände dazwischen."
+      },
+      "play": {
+        "title": "Das Handy verschieben",
+        "hint": "Schieben Sie das Handy mit dem Finger, der Maus oder den Reglern aus dem schwarzen Fleck. Oder starten Sie, dann gleitet es nach rechts. Schalten Sie danach die Wände aus.",
+        "walls": "Echos",
+        "walls_none": "Keine",
+        "walls_one": "Eine Wand",
+        "walls_all": "Vier Wände",
+        "material": "Wände aus",
+        "concrete": "Beton",
+        "plasterboard": "Gipskarton",
+        "band": "Funkband",
+        "band_24": "2.4 GHz",
+        "band_5": "5 GHz",
+        "antennas": "Antennen im Handy",
+        "antennas_one": "Eine",
+        "antennas_two": "Zwei",
+        "x": "Von links",
+        "x_hint": "Rechts geht es zur Wand hin, links zum Router.",
+        "y": "Von unten",
+        "loss": "Verlust unterwegs",
+        "loss_hint": "So viel schwächer kommen alle Wellen an, etwa durch Wände. 10 dB mehr lassen ein Zehntel der Leistung übrig. 0 dB: freie Sicht zum Router.",
+        "apart": "Abstand der Antennen",
+        "apart_hint": "Die zweite Antenne sitzt rechts von der ersten. Es zählt die bessere.",
+        "level_tile": "Pegel am Handy",
+        "alone_tile": "Nur die direkte Welle",
+        "first_tile": "Erste Antenne",
+        "second_tile": "Zweite Antenne",
+        "dead_tile": "Ausschnitt ohne Verbindung",
+        "dips_tile": "Abstand der Täler auf der Linie, im Mittel",
+        "wavelength_tile": "Wellenlänge",
+        "wall_tile": "Die Wand hinter dem Handy wirft zurück (Amplitude)",
+        "patch_caption": "Der Ausschnitt von oben. Der Ring ist die Antenne, der Massstab unten eine halbe Wellenlänge.",
+        "line_caption": "Der Pegel entlang der gestrichelten Linie. Der Punkt ist das Handy. Unter −82 dBm bricht die Verbindung hier ab: Dort steht die waagrechte Linie, solange sie ins Bild passt. Sehr tiefe Täler sind unten abgeschnitten.",
+        "room_caption": "Das ganze Zimmer. Ausgezogen die direkte Welle, gestrichelt die Echos von je einer Wand. Die acht Wellen, die über zwei Wände kommen, sind nicht gezeichnet. Der kleine Kasten ist der Ausschnitt.",
+        "status": {
+          "holds": "{{level}} dBm: Hier hält die Verbindung.",
+          "left": "{{level}} dBm: Hier bricht die Verbindung ab. {{way}} cm weiter links hält sie wieder.",
+          "right": "{{level}} dBm: Hier bricht die Verbindung ab. {{way}} cm weiter rechts hält sie wieder.",
+          "nowhere": "{{level}} dBm: Hier bricht die Verbindung ab, und auf der ganzen Linie hält sie nirgends."
+        }
+      },
+      "model": {
+        "intro": "Der Router schickt eine Funkwelle in alle Richtungen. Ein Teil erreicht das Handy direkt, andere Teile kommen auf Umwegen über die Wände. Alle schwingen gleich schnell, aber nicht im Takt.",
+        "wavelength": "Die Wellenlänge ist der Weg, den die Welle während einer Schwingung zurücklegt. Bei 2.4 GHz (Kanal 6) sind es 12.3 cm, bei 5 GHz (Kanal 36) 5.8 cm.",
+        "half": "Zwischen Router und Wand läuft die direkte Welle dem Echo entgegen. Schieben Sie das Handy zur Wand, so wird der eine Weg länger und der andere kürzer. Schon nach einer halben Wellenlänge, 6.15 cm, ist der Unterschied eine ganze. Darum folgen sich die Täler mit nur einer Wand alle 6.15 cm. Mit vier Wänden liegen sie unregelmässig, im Mittel 8.1 cm auseinander.",
+        "wall": "So viel von der Amplitude wirft eine glatte Wand zurück, wenn die Welle senkrecht schwingt. Das Minus heisst: Das Echo kommt umgekehrt zurück.",
+        "material": "Trifft die Welle gerade auf, sind es bei Beton 39 %, bei Gipskarton 25 %. Je flacher sie auftrifft, desto mehr kommt zurück.",
+        "sum": "Jede Welle ist ein Pfeil. Seine Länge sagt, wie stark sie ist, seine Richtung, wo sie in ihrer Schwingung steht. Alle Pfeile hintereinandergelegt ergeben den Empfang.",
+        "antennas": "Zwei Antennen liegen selten beide in einem Tal. Nimmt das Handy immer die stärkere, so schrumpft der Teil des Ausschnitts ohne Verbindung in diesem Modell von 16 % auf 1 %, wenn sie 12 cm auseinander liegen. Bei 6 cm hilft es am Startplatz nicht: Dort liegen beide im Tal.",
+        "slits_link": "Auch Licht löscht Licht aus:",
+        "microwave_link": "Dieselben Wellen, aber eingesperrt und viel stärker:"
+      },
+      "computed": {
+        "images": "Jedes Echo läuft so, als käme es von einem Spiegelbild des Routers hinter der Wand. Vier Wände geben vier einfache und acht doppelte Echos, zusammen mit der direkten Welle dreizehn. Eine Zeitschleife braucht es nicht.",
+        "level": "Der Pegel in dBm sagt, wie viel Leistung ankommt: 0 dBm sind ein Milliwatt, und 10 dBm weniger sind ein Zehntel davon. Der Router sendet hier mit 100 mW, dem Höchstwert bei 2.4 GHz in Europa.",
+        "limit": "Bei −82 dBm lässt die Seite die Verbindung abbrechen. So schwache Signale muss ein WLAN-Gerät nach dem Standard mindestens noch verstehen, bei der langsamsten Übertragungsrate und in einem 20 MHz breiten Kanal. Gute Geräte kommen mit weniger aus.",
+        "loss": "Der Verlust von 45 dB ist gewählt. Ganz ohne Verlust bleiben die Täler gleich tief, aber nirgends im Ausschnitt bricht die Verbindung ab. Funklöcher dieser Art stören also erst, wo das Signal ohnehin schwach ist.",
+        "left_out": "Nicht dabei sind Boden, Decke, Möbel und Menschen, Echos über drei und mehr Wände, die Dicke der Wände und die Eigenheiten der Antennen. Rechnet man die dreifachen Echos mit, bleibt das Loch am Startplatz. Ein echter Kanal ist 20 MHz breit, und nicht alle seine Teile fallen am selben Ort aus. Wo die Löcher in Ihrem Zimmer liegen, sagt die Seite nicht."
+      },
+      "sweet": {
+        "answer": "Hier ergeben alle Echos zusammen eine Welle, die fast gleich stark ist wie die direkte und fast genau im Gegentakt zu ihr schwingt. Sie löscht die direkte beinahe aus: Vom Signal bleiben 10 % der Amplitude, also ein Hundertstel der Leistung.",
+        "strong": "Eine starke Stelle bekommt dieselben Wellen. Dort zeigen die meisten ihrer Pfeile ungefähr in dieselbe Richtung, und der Empfang ist besser als ganz ohne Wände.",
+        "move": "Darum hilft Verschieben. In diesem Modell hält die Verbindung schon 1.5 cm weiter links wieder und eine Handbreit, 8 cm, weiter auf beiden Seiten. Das Loch ist kein Ort, den die Funkwellen nicht erreichen: Es sind sogar dreizehn da."
+      },
+      "symbols": {
+        "lambda": "Wellenlänge",
+        "c": "Lichtgeschwindigkeit",
+        "f": "Frequenz, Schwingungen pro Sekunde",
+        "rho": "Anteil der Amplitude, den die Wand zurückwirft",
+        "theta": "Winkel zwischen Welle und Senkrechter auf der Wand",
+        "epsilon": "Permittivität: wie stark das Material auf elektrische Felder reagiert (Beton 5.24, Gipskarton 2.73)",
+        "S": "Amplitude am Handy, verglichen mit der direkten Welle allein",
+        "ak": "Amplitude der Welle Nummer k, verglichen mit der direkten",
+        "rk": "Weg der Welle Nummer k",
+        "r0": "Weg der direkten Welle",
+        "rhok": "was die Wände von der Welle Nummer k übrig lassen (direkt: 1)",
+        "i": "imaginäre Einheit; e hoch i mal Winkel ist ein Pfeil in dieser Richtung",
+        "P": "Pegel am Handy",
+        "P0": "Pegel, mit dem der Router sendet, 20 dBm",
+        "D": "Verlust unterwegs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wifihole": {
+          "wavelength": {
+            "title": "Die Wellenlänge von Kanal 6",
+            "setting": "2.4 GHz, wie am Start.",
+            "reads": "Lichtgeschwindigkeit durch Frequenz.",
+            "why": "Prüft, ob die Seite mit der richtigen Welle rechnet: 12.3 cm."
+          },
+          "half": {
+            "title": "Täler alle 6.15 cm",
+            "setting": "Nur die Wand hinter dem Handy, 2.4 GHz.",
+            "reads": "Zwei Wellen, die einander entgegenlaufen, haben ihre Täler im Abstand einer halben Wellenlänge.",
+            "why": "Prüft den Abstand der Täler auf der Linie. Die Seite sucht sie in Schritten von einem Millimeter, darum die Abweichung unter einem Tausendstel."
+          },
+          "free": {
+            "title": "Ohne Wände: −31.3 dBm",
+            "setting": "Keine Echos, kein Verlust, 3.59 m vom Router.",
+            "reads": "Der Pegel sinkt mit dem Logarithmus von Weg und Frequenz.",
+            "why": "Prüft den Pegel der direkten Welle mit der Formel, die Funktechniker benutzen. Ihre Zahl 92.45 ist gerundet."
+          },
+          "concrete": {
+            "title": "Beton wirft 39 % zurück",
+            "setting": "Nur die Wand hinter dem Handy, aus Beton; die Welle trifft gerade auf.",
+            "reads": "So wird die Formel für die Wand, wenn der Winkel null ist.",
+            "why": "Prüft den Anteil der Amplitude, den Beton zurückwirft, mit den Angaben der Internationalen Fernmeldeunion."
+          },
+          "two": {
+            "title": "Zwei Wellen, von Hand addiert",
+            "setting": "Nur die Wand hinter dem Handy; das Handy am Startplatz.",
+            "reads": "Zwei Pfeile und der Winkel zwischen ihnen geben die Länge der Summe.",
+            "why": "Prüft die Summe von direkter Welle und einem Echo mit dem Kosinussatz: −76.6 dBm.",
+            "step": "Die Quellen sagen, dass sich die Wellen überlagern und wie viel die Wand zurückwirft. Der Kosinussatz macht daraus eine Zahl. Das Minus steht da, weil das Echo umgekehrt zurückkommt. Pegel der direkten Welle und Verlust kommen wie auf der Seite dazu."
+          },
+          "thirteen": {
+            "title": "Alle dreizehn Wellen im Funkloch",
+            "setting": "Die Seite, wie sie startet.",
+            "reads": "Der Router wird Wand für Wand gespiegelt, höchstens zweimal. Jedes Spiegelbild schickt eine Welle.",
+            "why": "Prüft die Antwort auf die Frage der Seite auf einem anderen Rechenweg: −96.5 dBm.",
+            "step": "Die Quellen sagen, dass viele Kopien auf verschiedenen Wegen ankommen und sich überlagern. Hier werden die Wege durch Spiegeln gesucht statt aus einer Liste genommen, jedes Bild zählt einmal, und die Wellen werden als komplexe Zahlen addiert."
+          }
+        }
+      },
+      "symbols": {
+        "wifihole_lambda": "Wellenlänge",
+        "wifihole_c": "Lichtgeschwindigkeit",
+        "wifihole_f": "Frequenz",
+        "wifihole_Delta": "Abstand zweier Täler",
+        "wifihole_P": "Pegel am Handy",
+        "wifihole_P0": "Pegel, mit dem der Router sendet",
+        "wifihole_d": "Weg der direkten Welle",
+        "wifihole_rho": "Anteil der Amplitude, den die Wand zurückwirft",
+        "wifihole_epsilon": "Permittivität der Wand",
+        "wifihole_S": "Amplitude beider Wellen zusammen, verglichen mit der direkten",
+        "wifihole_a": "Amplitude des Echos, verglichen mit der direkten Welle",
+        "wifihole_phi": "Winkel, um den das Echo durch seinen Umweg zurückliegt",
+        "wifihole_r": "Weg der direkten Welle und des Echos",
+        "wifihole_xy": "Ort des Routers und seiner Spiegelbilder",
+        "wifihole_lb": "Länge und Breite des Zimmers",
+        "wifihole_L": "Verlust im freien Raum"
+      }
+    }
+  }
+}

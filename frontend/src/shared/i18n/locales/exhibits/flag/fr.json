@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flag": {
+      "at": {
+        "hold": "Tenez une feuille de papier par un bord devant un ventilateur, verticale comme un drapeau à son mât. Par vent faible, elle reste presque immobile. Augmentez le vent, et soudain elle se met à battre.",
+        "you": "Ici, le drapeau est une feuille de papier de 16 cm de long, vue d’en haut. Elle porte déjà une bosse, si plate qu’on la voit à peine. Réglez le vent et regardez ce qu’elle devient."
+      },
+      "view_scene": "Le drapeau vu d’en haut : à gauche le mât, le vent souffle vers la droite, des ondes courent vers l’arrière de la feuille et l’air s’écarte devant elles",
+      "view_threshold": "Le vent à partir duquel les bosses grandissent, selon la longueur du drapeau, avec un point pour le drapeau réglé",
+      "view_push": "La force avec laquelle l’air et l’inertie poussent une bosse vers l’extérieur selon sa vitesse, par des vents de 3 et 5 m/s, comparée à la rigidité",
+      "scene": {
+        "wind": "Vent {{wind}} m/s",
+        "pole": "Mât"
+      },
+      "chart": {
+        "limit": "limite",
+        "grows": "ici les bosses grandissent",
+        "axis_length": "longueur du drapeau en cm",
+        "threshold_caption": "Le vent limite selon la longueur pour la feuille réglée. Le point est votre drapeau : s’il se trouve dans la zone teintée, la bosse grandit.",
+        "wind": "vent {{wind}} m/s",
+        "stiffness": "rigidité",
+        "axis_push": "vitesse de la bosse en % du vent",
+        "push_caption": "La poussée vers l’extérieur sur un papier de 16 cm de long, rapportée au rappel de la rigidité (tirets : 1). Les points marquent la vitesse la plus favorable."
+      },
+      "play": {
+        "title": "Du vent sur la feuille",
+        "hint": "Commencez avec peu de vent et augmentez-le lentement. Rendez ensuite la feuille plus longue ou plus lourde par le même vent.",
+        "caption": "Ralenti {{times}} fois. À 12 % de la longueur, le dessin arrête la bosse ; dans le modèle elle grandirait encore. Les lignes claires montrent comment l’air s’écarte.",
+        "wind": "Vent",
+        "wind_hint": "5 m/s font 18 km/h.",
+        "length": "Longueur du drapeau",
+        "length_hint": "Du mât au bord libre. Dans le modèle, le drapeau porte exactement une onde.",
+        "mass": "Masse de la feuille",
+        "mass_hint": "Par mètre carré, à rigidité égale, comme si d’étroites bandes de métal étaient collées sur la feuille. Le papier de copie fait le plus souvent 80 g.",
+        "sheet": "Matériau",
+        "paper": "Papier",
+        "film": "Film, 0,16 mm",
+        "thick": "Film, 0,28 mm",
+        "cotton": "Coton",
+        "threshold": "Vent limite",
+        "least": "Poussée minimale",
+        "least_note": "rigidité = 1 ; au-dessus de 1, la bosse grandit",
+        "wave": "Vitesse de la bosse",
+        "beat": "Bosses par seconde",
+        "double": "Double en",
+        "status": {
+          "calm": "Pas de vent : la bosse reste où elle est et ne grandit pas.",
+          "still": "Sous la limite : la bosse court vers l’arrière et ne grandit pas. Le drapeau reste calme.",
+          "grows": "Au-dessus de la limite : toute bosse grandit. Le drapeau bat."
+        },
+        "cloth": "Le calcul vaut pour une étoffe bien étalée. Une vraie pend sous son poids par vent faible."
+      },
+      "model": {
+        "push_intro": "Une petite bosse se trouve dans le vent. Au-dessus d’elle, l’air va plus vite et la pression baisse ; du côté creux, c’est l’inverse. L’air pousse donc la bosse encore plus loin, et la rigidité de la feuille la ramène.",
+        "run_intro": "La bosse peut se dérober en courant avec le vent : moins d’air passe alors le long d’elle. Mais, comme une voiture sur un dos d’âne, la feuille en mouvement tend elle aussi vers l’extérieur. Une bosse qui court sans changer tient en équilibre les deux poussées et le rappel :",
+        "balance": "La pression de l’air et l’inertie de la feuille poussent vers l’extérieur, la rigidité ramène.",
+        "threshold_intro": "Par vent faible, cela se vérifie pour deux vitesses V. Par vent fort, pour aucune : même à la vitesse la plus favorable, la poussée dépasse le rappel et la bosse grandit. La limite se situe à ce vent :",
+        "threshold": "Plus la feuille est rigide et l’onde courte, plus il faut de vent. Davantage de masse et un air plus dense abaissent la limite.",
+        "numbers": "Dans ce modèle, un papier de 16 cm de long bat à partir de 3,9 m/s, un de 10 cm à partir de 7,2 m/s, une feuille A4 dans sa longueur à partir de 1,8 m/s. À 5 m/s, la bosse parcourt les 16 cm à 2,2 m/s, et la feuille bat 13,5 fois par seconde, deux fois plus vite par un vent double.",
+        "real": "Les vraies feuilles ne s’y tiennent qu’à peu près. Dans la soufflerie de l’EPFL à Lausanne, un tel papier de 16 cm de long ne s’est mis à battre qu’à 6,7 m/s. À Marseille, en revanche, un film de 8,6 cm battait déjà à 5,5 m/s, là où le modèle demande 9,8 m/s. Le modèle dit pourquoi il y a une limite et de quoi elle dépend, mais pas exactement où elle se trouve."
+      },
+      "computed": {
+        "equation_intro": "Le modèle est de Shelley, Vandenberghe et Zhang (2005) : une feuille sans fin, le même vent des deux côtés, un air sans frottement. Pour une onde de faible hauteur :",
+        "equation": "Quand cette équation n’a plus de solution réelle pour ω, l’onde grandit au lieu de seulement courir.",
+        "length": "La longueur du drapeau n’intervient que parce qu’il porte exactement une onde. C’est une hypothèse ; sur le papier qui battait à Lausanne, les ondes étaient plus longues que la feuille.",
+        "values": "Les rigidités sont mesurées : le papier à Lausanne, les films à Marseille, le coton, en biais par rapport aux fils, à Kaunas. L’air pèse 1,2 kg/m³. Nous avons choisi la première bosse, haute de 1 % de la longueur, et la hauteur à laquelle le dessin l’arrête. Que l’onde soit petite au mât et plus haute vers l’arrière est dessiné, non calculé.",
+        "left_out": "Ne sont pas dans le modèle : les deux extrémités et la hauteur du drapeau, les tourbillons derrière lui, le frottement qui le tend, son poids et ce qui met fin à la croissance. Sous la limite, la bosse du modèle enfle et désenfle sans fin ; une vraie se calme. Et dans la soufflerie, un drapeau continue de battre quand le vent redescend un peu sous la limite où il a commencé."
+      },
+      "sweet": {
+        "answer": "Parce que le vent pousse la moindre bosse encore plus loin. Tant que la rigidité est la plus forte, le drapeau reste calme. À partir d’un certain vent, la poussée dépasse le rappel à toutes les vitesses de la bosse, et elle grandit.",
+        "chart": "À 3 m/s, il existe une vitesse où la poussée ne vaut que 0,59 de la rigidité : la bosse court et reste petite. À 5 m/s, elle vaut 1,65 même dans le cas le plus favorable.",
+        "heavy": "La surprise, c’est la masse. Dans le modèle, une feuille deux fois plus lourde et tout aussi rigide ne bat pas plus tard, mais plus tôt : à partir de 3,4 au lieu de 3,9 m/s. Une feuille sans aucune masse n’y battrait jamais : ses bosses s’en iraient avec le vent, et alors plus rien ne pousse.",
+        "cloth": "Et un drapeau en étoffe ? Le coton d’ici est environ 35 fois moins rigide que le papier. Étalé à plat dans le vent, long de 16 cm, il battrait dans le modèle dès 0,6 m/s. Si un drapeau reste calme par vent faible, c’est à cause de son poids, absent ici : il pend jusqu’à ce que le vent le soulève.",
+        "pole": "On dit souvent que les tourbillons derrière le mât secouent le drapeau. Ils ne sont pas nécessaires : des expériences dans l’air et dans un film de savon en écoulement ont montré qu’il bat aussi sans eux.",
+        "bridge": "Le vent peut aussi faire osciller un pont de cette façon :",
+        "hose": "Et voici comment s’agite un tuyau parcouru par de l’eau :"
+      },
+      "symbols": {
+        "rho": "masse volumique de l’air",
+        "k": "nombre d’onde : 2π divisé par la longueur d’une onde",
+        "U": "vent",
+        "V": "vitesse de la bosse",
+        "m": "masse de la feuille par surface",
+        "B": "rigidité de flexion de la feuille",
+        "L": "longueur du drapeau",
+        "Uc": "vent limite, à partir duquel les bosses grandissent",
+        "omega": "pulsation de l’onde, 2π fois les battements par seconde"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "flag_rho": "masse volumique de l’air",
+        "flag_k": "nombre d’onde : 2π divisé par la longueur d’une onde",
+        "flag_U": "vent",
+        "flag_V": "vitesse de la bosse",
+        "flag_m": "masse de la feuille par surface",
+        "flag_B": "rigidité de flexion de la feuille",
+        "flag_L": "longueur du drapeau",
+        "flag_Uc": "vent limite, à partir duquel les bosses grandissent",
+        "flag_omega": "pulsation de l’onde, 2π fois les battements par seconde",
+        "flag_Us": "vent limite mesuré, sans unité, 10,9",
+        "flag_ws": "pulsation mesurée, sans unité, 2,5",
+        "flag_f": "battements par seconde",
+        "flag_eta": "hauteur de la bosse",
+        "flag_t": "temps"
+      },
+      "cases": {
+        "flag": {
+          "threshold": {
+            "title": "Le vent limite pour 16 cm de papier : 3,9 m/s",
+            "setting": "Papier, 80 g/m², 16 cm de long.",
+            "reads": "Shelley et ses coauteurs donnent la formule sans unités, Raynaud et Mulleners la rigidité mesurée du papier.",
+            "why": "Vérifie la limite dont parle cette page."
+          },
+          "film": {
+            "title": "Un film dans la soufflerie : 2,8 m/s",
+            "setting": "Film de 0,16 mm d’épaisseur, 140 g/m², 22,6 cm de long.",
+            "reads": "Eloy et ses coauteurs ont mesuré pour ce film le vent limite 10,9, dans des unités faites de longueur, de masse et de rigidité.",
+            "why": "Compare le modèle à une mesure. Le film a des extrémités, le modèle n’en a pas ; un écart de 10 % est donc admis. Le modèle ne tombe pas aussi juste pour toutes les feuilles : pour le papier, il est bien trop bas."
+          },
+          "film_beat": {
+            "title": "À quelle vitesse bat le film : 4,9 Hz",
+            "setting": "Film de 0,16 mm d’épaisseur, 140 g/m², 22,6 cm de long, vent de 2,8 m/s.",
+            "reads": "À la limite, Eloy et ses coauteurs ont mesuré la pulsation 2,5, en unités de vent divisé par longueur.",
+            "why": "Vérifie le rythme des bosses à la limite, avec un écart admis de 10 %."
+          },
+          "paper_beat": {
+            "title": "À quelle vitesse bat le papier : 24,8 Hz",
+            "setting": "Papier, 80 g/m², 16 cm de long, vent de 7,5 m/s.",
+            "reads": "Raynaud et Mulleners ont mesuré que la fréquence fois la longueur divisée par le vent donne toujours environ 0,53.",
+            "why": "Vérifie le plein battement : en soufflerie, 7,5 m/s sont juste au-dessus de la limite mesurée ; dans le modèle, bien au-dessus. Le modèle ne connaît que la première petite bosse et est 18 % trop lent ; 20 % sont admis."
+          },
+          "least": {
+            "title": "La poussée minimale à 3 m/s : 0,59",
+            "setting": "Papier, 80 g/m², 16 cm de long, vent de 3 m/s.",
+            "reads": "Shelley et ses coauteurs donnent l’équation des ondes, d’où découlent les deux poussées.",
+            "why": "Vérifie pourquoi tout reste calme sous la limite.",
+            "step": "Avec ω = kV, l’équation des ondes devient l’équilibre de la poussée et du rappel. Nous cherchons la vitesse V où la poussée est la plus faible, sans utiliser la formule de la limite, et divisons par le rappel. On trouve le carré du vent divisé par le vent limite."
+          },
+          "grown": {
+            "title": "Une bosse après 30 ms : 3,2 % de la longueur",
+            "setting": "Papier, 80 g/m², 16 cm de long, vent de 5 m/s ; la bosse commence à 1 % de la longueur.",
+            "reads": "Shelley et ses coauteurs donnent l’équation des ondes.",
+            "why": "Vérifie à quelle vitesse la bosse grandit au-dessus de la limite.",
+            "step": "L’équation des ondes devient une équation pour la hauteur de la bosse dans le temps. Nous la calculons en 2000 petits pas et comparons avec la formule de la page."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "cablereel": {
+      "view_reel": "Taglio dell’avvolgicavo: gli strati del cavo, colorati secondo la temperatura, e accanto l’apparecchio",
+      "view_chart": "Grafico: le temperature del cavo nel tempo",
+      "view_bars": "Barre: ciò che il cavo sopporta in modo permanente con zero fino a sei strati avvolti",
+      "view": {
+        "air": "Aria: {{c}} °C",
+        "device": "Apparecchio",
+        "off": "srotolato: {{m}} m, {{c}}"
+      },
+      "chart": {
+        "hottest": "punto più caldo",
+        "outer": "strato esterno",
+        "off": "srotolato",
+        "temperature": "Temperatura in °C",
+        "time": "Tempo in min"
+      },
+      "bars": {
+        "layers": "Strati sull’avvolgicavo",
+        "device": "Apparecchio: {{watts}} W"
+      },
+      "at": {
+        "reel": "Un avvolgicavo con 50 m di prolunga. Vi è collegato un apparecchio che richiede molta corrente. Il cavo si può srotolare del tutto, oppure si lascia semplicemente il resto avvolto.",
+        "page": "Qui vedete l’avvolgicavo tagliato. Ogni cerchio è il cavo in sezione, e il colore ne mostra la temperatura. Scegliete quanti strati restano avvolti e accendete."
+      },
+      "play": {
+        "title": "L’avvolgicavo sotto carico",
+        "hint": "Accendete e osservate gli strati di mezzo. Poi srotolate il cavo e confrontate.",
+        "caption": "Taglio della metà superiore dell’avvolgicavo: in basso il nucleo aperto, sopra gli strati. In un secondo passano 12 minuti.",
+        "chart_caption": "A partire dalla temperatura dell’aria. Tratteggiati: 60 °C, la temperatura che il conduttore di questo cavo può avere in modo permanente. La linea verticale è il momento mostrato sopra.",
+        "watts": "Potenza dell’apparecchio",
+        "watts_hint": "È scritta sulla targhetta. Più apparecchi sullo stesso avvolgicavo si sommano.",
+        "layers": "Strati sull’avvolgicavo",
+        "layers_hint": "Sei strati sono tutti i 50 m. Con 0 è tutto srotolato.",
+        "room_c": "Temperatura dell’aria",
+        "room_c_hint": "Più l’aria è fresca, più il cavo sopporta. Spina e presa pongono comunque un limite.",
+        "bears": "Il cavo sopporta in modo permanente",
+        "rest": "Temperatura finale, se è sotto i 160 °C",
+        "lasting": "60 °C raggiunti dopo",
+        "amps": "Corrente",
+        "heat": "Calore in tutto il cavo",
+        "lost": "Tensione che resta nel cavo"
+      },
+      "status": {
+        "start": "Non scorre ancora corrente. Il cavo è ovunque a {{room}} °C, come l’aria.",
+        "warm": "Dopo {{min}} min il punto più caldo è a {{hot}}.",
+        "warm_hot": "Dopo {{min}} min il punto più caldo è a {{hot}}. In modo permanente potrebbe avere solo 60 °C.",
+        "rest": "Dopo {{min}} min non si scalda quasi più. Il punto più caldo è a {{hot}}.",
+        "rest_hot": "Dopo {{min}} min non si scalda quasi più. Il punto più caldo è a {{hot}}, più dei 60 °C ammessi.",
+        "short": "Dopo {{min}} min si raggiungono i 160 °C. Qui il modello si ferma."
+      },
+      "verdict": {
+        "wound": "Avvolto così, nel modello il cavo sopporta {{now}} W in modo permanente; srotolato del tutto, {{free}} W.",
+        "unrolled": "Srotolato del tutto, nel modello il cavo sopporta {{free}} W in modo permanente.",
+        "no_rest": "Con {{watts}} W continua a scaldarsi fino a raggiungere i 160 °C."
+      },
+      "model": {
+        "intro": "La corrente scalda ogni cavo. Quanto si scalda dipende da quanto bene si libera del calore. Per ogni strato avvolto il modello segue ciò che entra e ciò che esce.",
+        "heat": "Il calore che la corrente produce in un metro di cavo. Va e torna, da qui il 2. Una corrente doppia produce quattro volte il calore. La parentesi dice che il rame caldo conduce peggio.",
+        "balance": "A sinistra c’è la rapidità con cui si scalda lo strato k. A destra ciò che porta la corrente, ciò che va all’aria e ciò che i due strati vicini portano o prendono. Solo lo strato più interno e quello più esterno cedono qualcosa all’aria. Per tutti gli altri questa parte è zero."
+      },
+      "computed": {
+        "cable": "Il cavo è un H05VV-F con tre conduttori da 1,5 mm², secondo la scheda tecnica della Klaus Faber AG: 13,3 Ω per chilometro e conduttore, 8,2 mm di spessore, 16 A in aria a 30 °C con al massimo 60 °C sul conduttore. Ne segue quanto calore cede da srotolato. Il PVC conduce il calore con 0,2 W/(K·m), secondo la tabella della norma IEC 60287.",
+        "reel": "L’avvolgicavo è un’ipotesi: un nucleo aperto di 155 mm di diametro e 13 spire affiancate. Così i 50 m stanno in sei strati.",
+        "volts": "Anche srotolato, il cavo tiene per sé un po’ di tensione. Con 2000 W sono circa 12 V su 230 V in 50 m. Se il cavo è caldo, sono di più.",
+        "solved": "Il computer calcola tutti gli strati insieme a passi di 10 secondi, fino a otto ore. La temperatura finale segue direttamente da un sistema di equazioni. A 160 °C il calcolo si ferma: il PVC può essere così caldo al massimo per la durata di un cortocircuito.",
+        "left_out": "Non sono compresi: le pareti laterali dell’avvolgicavo, spine e prese, il sole o una coperta sopra, gli spazi tra le spire e l’interruttore termico. Nel modello l’apparecchio prende sempre la stessa corrente, anche se manca un po’ di tensione."
+      },
+      "sweet": {
+        "answer": "Perché gli strati interni non toccano l’aria. Ogni metro di cavo produce calore, avvolto o no. Se è libero, lo cede tutto intorno. Sull’avvolgicavo il calore di tutti gli strati deve uscire attraverso il più interno e il più esterno. Con aria a 30 °C il cavo srotolato sopporta nel modello 3680 W in modo permanente, con sei strati avvolti solo 1010 W.",
+        "bars_caption": "Ciò che il cavo sopporta nel modello in modo permanente, secondo il numero di strati avvolti. La linea tratteggiata è l’apparecchio dell’inizio.",
+        "skin": "Lo si può contare sulla pelle del cavo. Attorno a un cavo libero misura poco più di 3 diametri. Se è disteso accanto a sé stesso in uno strato, il modello conta solo la larghezza piana sopra e sotto, in tutto 2. Ogni strato in più porta nuovo calore, ma non nuova pelle.",
+        "share": "La parte della corrente del cavo srotolato che resterebbe se contasse solo la pelle: l’80 % con uno strato, il 33 % con sei. Ma il calore deve anche attraversare gli strati. Perciò nel modello è il 27 % con sei strati.",
+        "table": "Gli elettricisti usano una tabella della norma DIN VDE 0298-4. Per uno fino a cinque strati ammette 80, 61, 49, 42 e 38 % della corrente. Il modello di questa pagina arriva a 80, 56, 43, 36 e 31 %. Da due strati in su è più severo della norma.",
+        "slow": "L’insidia è la lentezza. Con 2000 W il punto più caldo è a 46 °C dopo 10 minuti, sopra i 60 °C dopo 20 minuti e a 160 °C dopo 146 minuti. Lo strato esterno, quello che si potrebbe toccare, è allora solo a 121 °C.",
+        "runaway": "Il rame caldo conduce peggio, e così la stessa corrente scalda di più un cavo caldo. Sopra i 1840 W l’avvolgicavo pieno nel modello non si stabilizza più sotto i 160 °C. Con 3500 W non ci sarebbe alcuna temperatura finale: il calore cresce più in fretta di quanto trovi la via d’uscita.",
+        "coil": "L’avvolgicavo agisce come un elettromagnete? Quasi per niente. La corrente va e torna nello stesso cavo, e i due campi magnetici quasi si annullano. È il calore.",
+        "real": "Molti avvolgicavi riportano due numeri, per esempio 1000 W avvolto e 3500 W srotolato. Spesso è incorporato un interruttore termico; quello del produttore Brennenstuhl stacca a circa 65 °C. Sugli avvolgicavi nei cantieri l’Ispettorato federale svizzero degli impianti a corrente forte (ESTI) scrive che con grandi potenze il cavo va srotolato completamente e che vanno seguite le indicazioni del produttore sulla targhetta. Il cavo di questa pagina è per la casa e l’ufficio; per i cantieri lo stesso bollettino lo definisce inadatto.",
+        "fuse": "Che cosa stacca quando è la corrente stessa a essere troppo grande:",
+        "downjacket": "Perché un involucro non scalda eppure tiene caldo:",
+        "powerline": "Perché le linee lunghe hanno bisogno di alta tensione:"
+      },
+      "symbols": {
+        "P": "calore in un metro di cavo",
+        "R": "resistenza di un conduttore per metro, 0,0133 a 20 °C",
+        "I": "corrente",
+        "alpha": "aumento della resistenza per grado, 0,00393",
+        "T": "temperatura del cavo",
+        "Tk": "temperatura dello strato k, contato dall’interno",
+        "t": "tempo",
+        "C": "calore che serve a un metro di cavo per un grado, 81",
+        "G": "ciò che un metro dello strato k cede all’aria per grado: 0,084 all’interno e all’esterno, altrimenti zero",
+        "TL": "temperatura dell’aria",
+        "K": "ciò che passa da strato a strato per metro e grado, 0,2",
+        "UV": "tensione che resta nel cavo",
+        "L": "lunghezza del cavo, 50",
+        "f": "parte della corrente del cavo srotolato",
+        "n": "numero di strati"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cablereel": {
+          "one": {
+            "title": "Uno strato: 80 %",
+            "setting": "Uno strato avvolto, aria a 30 °C.",
+            "reads": "Ciò che il cavo sopporta in modo permanente, diviso per i 3680 W di quello srotolato.",
+            "why": "La norma dà 0,80, il modello arriva a 0,798. Entrambi dicono: disteso accanto a sé stesso, il cavo perde una parte della sua pelle."
+          },
+          "three": {
+            "title": "Tre strati: 49 %",
+            "setting": "Tre strati avvolti, aria a 30 °C.",
+            "reads": "Ciò che il cavo sopporta in modo permanente, diviso per 3680 W.",
+            "why": "Con 0,433 il modello è più severo della norma del 12 %. In esso lo strato di mezzo non tocca affatto l’aria."
+          },
+          "five": {
+            "title": "Cinque strati: 38 %",
+            "setting": "Cinque strati avvolti, aria a 30 °C.",
+            "reads": "Ciò che il cavo sopporta in modo permanente, diviso per 3680 W.",
+            "why": "Qui la distanza dalla norma è massima: il modello arriva a 0,311, cioè il 18 % in meno."
+          },
+          "coiled": {
+            "title": "L’etichetta: 1000 W avvolto",
+            "setting": "Tutti e sei gli strati avvolti, aria a 30 °C.",
+            "reads": "Ciò che il cavo sopporta in modo permanente.",
+            "why": "Il modello arriva a 1012 W. L’etichetta è di un avvolgicavo con 40 m di cavo in gomma, ma lo stesso numero sta anche su avvolgicavi con soli 10 m. Il buon accordo è quindi in parte fortuna."
+          },
+          "unrolled": {
+            "title": "L’etichetta: 3500 W srotolato",
+            "setting": "Tutto srotolato, aria a 30 °C.",
+            "reads": "Ciò che il cavo sopporta in modo permanente.",
+            "why": "Il modello arriva a 3680 W. Sono i 16 A della scheda tecnica per 230 V. Il produttore resta un po’ sotto. L’etichetta è di un avvolgicavo con 40 m di cavo in gomma."
+          },
+          "alone": {
+            "title": "Uno strato per dieci minuti",
+            "setting": "Uno strato avvolto, 2000 W, aria a 30 °C.",
+            "reads": "La temperatura dello strato dopo 10 minuti.",
+            "why": "Verifica il calcolo a piccoli passi su un caso che una formula sa risolvere.",
+            "step": "Un solo strato non ha vicini. Del suo bilancio restano il calore della corrente e due lati verso l’aria. La soluzione è una funzione esponenziale. Dopo 600 s sono 39,1 °C."
+          }
+        }
+      },
+      "symbols": {
+        "cablereel_f": "parte della corrente del cavo srotolato",
+        "cablereel_TL": "temperatura dell’aria",
+        "cablereel_alpha": "aumento della resistenza per grado, 0,00393",
+        "cablereel_C": "calore che serve a un metro di cavo per un grado, 81",
+        "cablereel_Pn": "potenza che il cavo sopporta in modo permanente con n strati",
+        "cablereel_P0": "potenza che sopporta in modo permanente da srotolato",
+        "cablereel_P": "potenza che il cavo sopporta in modo permanente",
+        "cablereel_U": "tensione di rete, 230",
+        "cablereel_I6": "corrente a cui il più caldo di sei strati arriva a 60 °C",
+        "cablereel_I0": "corrente a cui il cavo srotolato arriva a 60 °C",
+        "cablereel_T": "temperatura dello strato",
+        "cablereel_a": "riscaldamento nel primo istante",
+        "cablereel_b": "rapidità con cui il riscaldamento rallenta",
+        "cablereel_t": "tempo dall’accensione, 600",
+        "cablereel_q": "calore per metro di cavo a 20 °C, 2,01",
+        "cablereel_G": "ciò che un metro srotolato cede all’aria per grado, 0,263"
+      }
+    }
+  }
+}

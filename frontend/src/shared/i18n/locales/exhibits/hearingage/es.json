@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "hearingage": {
+      "at": {
+        "tone": "Un tono sube desde 1000 Hz, es decir, mil oscilaciones por segundo, hasta 16 000 Hz. Escuchan seis personas de entre 20 y 70 años, con oídos sanos típicos, como los describe un modelo. Una tras otra deja de oírlo, primero las mayores.",
+        "you": "Si activa el sonido, podrá escuchar también. Esto no es una prueba de audición: su altavoz puede enmudecer antes que su oído, y la página no sabe con qué fuerza le llega el tono. No pregunta nada, no guarda nada y no envía nada."
+      },
+      "view": "Seis personas de entre 20 y 70 años; debajo, una línea que baja con la edad: el tono más agudo que oye cada edad, y cruzándola el tono que sube",
+      "view_trick": "Tres curvas para 20, 40 y 60 años: qué fuerza necesita un tono según su altura; todas suben de golpe en el extremo derecho",
+      "scene": {
+        "age": "edad, años"
+      },
+      "chart": {
+        "age": "{{age}} años",
+        "needed": "fuerza necesaria, dB",
+        "pitch": "altura del tono, Hz"
+      },
+      "play": {
+        "title": "Suba el tono",
+        "hint": "¿Qué cree: quién será el último en oírlo?",
+        "caption": "Ondas junto al oído: esa persona oye el tono. Pálida: ya no. La superficie coloreada muestra qué tonos de esta fuerza oye el oído típico de cada edad. En 16 000 Hz termina el dibujo, no el oído de los jóvenes.",
+        "ears": "Oídos de",
+        "men": "Hombres",
+        "women": "Mujeres",
+        "ears_note": "Solo cambia algo por debajo de 9000 Hz. Por encima, el modelo tiene una sola curva para todos.",
+        "pitch": "Altura del tono",
+        "pitch_hint": "Oscilaciones por segundo. El doble es una octava.",
+        "level": "Fuerza del tono",
+        "level_hint": "El nivel de presión sonora en el oído de los seis. 10 dB más son diez veces la potencia. Este deslizador no cambia el sonido de su dispositivo.",
+        "sound_hint": "Un tono puro y suave de esta altura. Si no lo oye, no suba el volumen: quizá otras personas de la sala lo oigan bien. Cuando la altura lleva 20 segundos quieta, se apaga solo.",
+        "last_tile": "Se oye hasta la edad de",
+        "last_note": "en este modelo, para el oído típico",
+        "last_more": "o más: aquí terminan las mediciones",
+        "last_none": "ni siquiera a los 18 años",
+        "edge_tile": "Tono más agudo a los {{age}}",
+        "edge_more": "o más agudo",
+        "needed_tile": "Fuerza necesaria a los {{age}}",
+        "status": {
+          "all": "En este modelo los seis oyen el tono de {{hz}} Hz a {{level}} dB.",
+          "some": "En este modelo el oído típico oye {{hz}} Hz a {{level}} dB hasta los {{age}} años. Aún lo oyen: {{heard}} de 6.",
+          "none": "En este modelo ni siquiera el oído típico de 18 años oye {{hz}} Hz a {{level}} dB."
+        }
+      },
+      "sweet": {
+        "trick": "Los jóvenes oyen tonos más agudos porque el oído envejece empezando por el extremo de arriba. Justo a la entrada de la cóclea, en el oído interno, están las células ciliadas de los tonos más agudos. Ahí se pierden especialmente muchas a lo largo de la vida, y en el ser humano no vuelven a crecer.",
+        "steep": "Además, ahí arriba también el oído joven es débil. A los 18 años el oído típico necesita solo 12 dB para 12 500 Hz, pero 40 para 16 000 Hz y 69 dB para 18 000 Hz. Por eso, a 16 000 Hz, un tono de 60 dB es solo 20 dB más fuerte de lo necesario, incluso para los jóvenes. En este modelo los años han consumido ese margen a los 32 y pico.",
+        "caption": "Fuerza que necesita un tono en el modelo para que el oído típico de un hombre lo oiga apenas. La línea marcada es la de 60 dB; en los puntos desaparece un tono de esa fuerza. La curva de 60 años se sale por arriba.",
+        "louder": "Un tono más fuerte ayuda, pero poco. 80 dB en vez de 60 son cien veces la potencia. Con eso, el oído típico del modelo oye 16 000 Hz hasta los 41 años en vez de los 32."
+      },
+      "model": {
+        "intro": "La fuerza que necesita un tono para oírse apenas se llama umbral de audición. Se da en decibelios (dB): 10 dB más son diez veces la potencia. «Típico» significa aquí el oído de en medio: la mitad de los oídos sanos de esa edad oye mejor y la otra mitad, peor.",
+        "loss": "Tanto más fuerte que a los 18 debe ser un tono a la edad Y. Cada altura tiene su propia α y su propia β. A 14 000 Hz son 0,32 y 1,5: a los 20 años faltan 0,9 dB, a los 40 ya 33 dB. A 1000 Hz son solo 1,6 dB a los 40 para el hombre típico.",
+        "fits": "Hasta 8000 Hz, α y β proceden de la norma ISO 7029 de 2017, por separado para hombres y mujeres. De 9000 a 16 000 Hz las determinaron en 2014 Milan Jilek, Daniel Šuta y Josef Syka con 411 personas de entre 16 y 70 años con oídos sanos, con una sola curva para ambos.",
+        "needed": "Esta es la fuerza que necesita el tono a la edad Y: el umbral del oído joven más lo que han añadido los años. T procede de una segunda norma, la ISO 389-7. Sumar las dos cosas es el paso propio de esta página.",
+        "last": "La misma fórmula, despejada para la edad: así de viejo es el oído típico cuando desaparece un tono de fuerza L. Para 16 000 Hz y 60 dB son 32,5 años.",
+        "spread": "Un oído concreto puede estar muy lejos de eso. Ya entre jóvenes con buen oído, uno de cada diez necesita al menos 62,6 dB para 16 000 Hz, y otro de cada diez, como mucho 17,8 dB. Por eso nadie puede leer su edad en su propio oído.",
+        "groups": "También las mediciones difieren. A 14 000 Hz, el umbral mediano de los hombres de entre 30 y 39 años en Japón estaba 24,6 dB por encima de la norma para oídos jóvenes; el de personas de entre 31 y 40 en Jinan, China, 60 dB. El modelo tiene 22,4 dB a los 35. Y un tono agudo rara vez desaparece del todo: en Ostrava, en Chequia, el 48 % de los oídos de hombres de entre 55 y 64 años aún oía 16 000 Hz cuando era lo bastante fuerte.",
+        "cells": "En 2020, Pei-zhe Wu y otros contaron las células de 120 oídos internos de personas fallecidas. Cuánta audición había faltado se podía predecir bien a partir de las células ciliadas perdidas. En su opinión no se debe solo a la edad: sospechan del ruido de toda una vida.",
+        "mosquito": "Hay un aparato que aprovecha esta diferencia. El «Mosquito» pretende ahuyentar a los jóvenes de ciertos lugares con un tono de unos 17 400 Hz. Es polémico: según Wikipedia, el instituto federal alemán de seguridad y salud en el trabajo no pudo certificarlo como totalmente seguro. Los niños pequeños correrían un riesgo especial, porque los adultos que están a su lado no notan el tono.",
+        "to_cochlea": "Por qué los tonos agudos están a la entrada de la cóclea:",
+        "to_equalloud": "El oído también necesita más fuerza para los tonos graves que para los medios:"
+      },
+      "computed": {
+        "closed": "Aquí no hay ecuación diferencial. Hay mediciones en 13 alturas entre 1000 y 16 000 Hz. Entre ellas, la página une los valores.",
+        "between": "Entre dos alturas medidas, la fuerza necesaria va en línea recta sobre el logaritmo de la altura, tal como se oyen las octavas: lo mismo para cada paso musical igual.",
+        "search": "El tono más agudo que se oye está donde esa línea alcanza la fuerza del tono. La última edad se halla dividiendo por la mitad: si el oído del centro del intervalo aún oye el tono, la edad buscada está por encima; si no, por debajo. Tras 60 pasos es exacta.",
+        "left_out": "No está en el modelo: cuánto difieren los oídos de una misma edad, el ruido, las enfermedades, los tonos por encima de 16 000 Hz ni ningún altavoz. En tonos agudos y edades altas la curva es menos segura, porque ahí muchas personas ya no oyen nada que se pueda medir."
+      },
+      "symbols": {
+        "H": "cuánto más fuerte que a los 18 debe ser el tono",
+        "Y": "edad en años",
+        "alpha": "factor de esta altura",
+        "beta": "exponente de esta altura",
+        "T": "umbral del oído joven a esta altura",
+        "Lmin": "umbral de audición: fuerza que necesita el tono",
+        "L": "fuerza del tono",
+        "Ystar": "hasta esta edad se oye el tono",
+        "f": "altura del tono",
+        "f12": "las alturas medidas por debajo y por encima",
+        "L12": "fuerza necesaria en esas dos",
+        "u": "a qué distancia está el tono entre las dos, de 0 a 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hearingage": {
+          "fourteen": {
+            "title": "A los 40, 14 000 Hz necesitan 51,4 dB",
+            "setting": "14 000 Hz, 60 dB.",
+            "reads": "El umbral del oído joven, 18,4 dB, más la pérdida de 22 años según Jilek, Šuta y Syka, 33 dB.",
+            "why": "Comprueba la curva de los tonos agudos. Con el exponente 2 en vez de 1,5 saldrían 173 dB.",
+            "step": "40 años son 22 más que 18. 0,32 por 22 elevado a 1,5 da una pérdida de 33,0 dB. Las fuentes dan el umbral y la pérdida por separado; sumarlos es el paso de esta página."
+          },
+          "eight": {
+            "title": "A los 40, 8000 Hz necesitan 19,4 dB",
+            "setting": "8000 Hz, 60 dB, hombres.",
+            "reads": "El umbral del oído joven, 12,6 dB, más la pérdida según la fórmula de la norma ISO 7029, 6,75 dB.",
+            "why": "Comprueba que por debajo de 9000 Hz vale la norma, con los números de los hombres. Con los de las mujeres serían 17,4 dB.",
+            "step": "0,00506 por 22 elevado a 2,328 da una pérdida de 6,75 dB. La norma solo da esta; el umbral está en otra fuente. Sumar ambos es el paso de esta página."
+          },
+          "sixteen": {
+            "title": "16 000 Hz a 60 dB se oyen hasta los 32,5",
+            "setting": "16 000 Hz, 60 dB.",
+            "reads": "La fórmula despejada para la edad: el margen de 19,8 dB se agota en 14,5 años.",
+            "why": "Comprueba la división por la mitad con que la página halla la edad.",
+            "step": "La fórmula de la fuente da la pérdida a una edad. Igualando la pérdida al margen y despejando Y se obtiene la edad."
+          },
+          "women": {
+            "title": "Las mujeres oyen 8000 Hz durante más años",
+            "setting": "8000 Hz, 40 dB, mujeres.",
+            "reads": "La fórmula de la norma con los números de las mujeres, despejada para la edad: 63,1 años. En los hombres son 58,2.",
+            "why": "Comprueba que la elección de los oídos surte efecto.",
+            "step": "Como en el ejemplo anterior: la pérdida se iguala al margen de 27,4 dB y se despeja Y."
+          },
+          "edge": {
+            "title": "A los 40 el oído termina en 14 632 Hz",
+            "setting": "60 dB, 40 años.",
+            "reads": "A 14 000 Hz bastan 51,4 dB; a 16 000 Hz hacen falta 77,3. Los 60 dB están a un tercio del camino.",
+            "why": "Comprueba la línea del dibujo entre dos alturas medidas.",
+            "step": "Los dos valores se siguen de las fuentes. Que entre ellos vaya una recta sobre el logaritmo de la altura es una suposición de esta página."
+          },
+          "japan": {
+            "title": "Medido en Japón: 14 000 Hz a los 45",
+            "setting": "14 000 Hz, 61,7 dB.",
+            "reads": "Los hombres de entre 40 y 49 años necesitaban, en la mediana, 43,3 dB más que los de 18 y 19. El modelo llega ahí a los 44,4 años; el centro del grupo es 45.",
+            "why": "El único ejemplo de comprobación que compara la curva con personas distintas de aquellas de las que procede. Coincide con un 1,4 % de diferencia. Otras mediciones quedan mucho más lejos.",
+            "step": "La diferencia de las dos medianas, sumada al umbral del oído joven, da una fuerza. La página dice a qué edad desaparece un tono de esa fuerza."
+          }
+        }
+      },
+      "symbols": {
+        "hearingage_Lmin": "umbral de audición: fuerza que necesita el tono",
+        "hearingage_T": "umbral del oído joven a esta altura",
+        "hearingage_Ystar": "hasta esta edad se oye el tono",
+        "hearingage_fstar": "el tono más agudo que aún se oye",
+        "hearingage_u": "a qué distancia está el tono entre las dos, de 0 a 1",
+        "hearingage_L1416": "fuerza necesaria a los 40 años a 14 000 y 16 000 Hz, 51,4 y 77,3 dB",
+        "hearingage_H": "cuánto más fuerte que a los 18 debe ser el tono",
+        "hearingage_L": "fuerza del tono"
+      }
+    }
+  }
+}

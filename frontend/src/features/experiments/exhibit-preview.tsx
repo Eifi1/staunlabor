@@ -1,6 +1,6 @@
 /**
  * An exhibit's twin, playing by itself, where the exhibit is advertised: the
- * overview's experiment of the week and its list of every exhibit.
+ * overview's experiment of the day and its list of every exhibit.
  *
  * Each preview is its page's `<X>Preview` (`preview-mode.tsx`), imported
  * lazily from the page's own module (`exhibit-modules.ts`), so it is the chunk

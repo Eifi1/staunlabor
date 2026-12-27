@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "knothold": {
+      "at": {
+        "rope": "Egy kötél fut egy oszlop körül. Az egyik végén teher függ, a másik laza. Szorító nyolcassal van megkötve: a középső szakasz ferdén átmegy a másik kettő fölött.",
+        "play": "Húzza erősebben, válasszon vastagabb oszlopot vagy simább kötelet. Hasonlítsa össze egy olyan kötéllel is, amelyet csak kétszer tekertek az oszlop köré."
+      },
+      "view_scene": {
+        "hitch": "Szorító nyolcas egy vízszintes oszlopon, lent a teher, fent a laza vég",
+        "turns": "Kötél kétszer egy vízszintes oszlop köré tekerve, lent a teher, fent a laza vég"
+      },
+      "view_bars": "A húzóerő a kötél minden szakaszában, a laza végtől a teherig",
+      "view_chart": "Milyen súrlódási együtthatótól tart magától a szorító nyolcas, attól függően, milyen vastag az oszlop a kötélhez képest",
+      "scene": {
+        "holds": "Tart",
+        "slips": "Csúszik",
+        "post": "Oszlop: {{size}}",
+        "rope": "Kötél: {{size}}",
+        "free": "laza vég: {{force}}"
+      },
+      "play": {
+        "title": "Magától tart?",
+        "hint": "Húzza erősebben. Aztán vegyen egyre vastagabb oszlopot, amíg a kötél meg nem csúszik.",
+        "way": "Rögzítés",
+        "harder": "Erősebben húzni",
+        "hold": "A laza véget tartani",
+        "friction": "Súrlódási együttható μ",
+        "friction_hint": "Kötél az oszlopon. A mászókötélé acélon körülbelül 0,25, a poliészteré fán körülbelül 0,4, a nagyon sima Dyneemáé alumíniumon körülbelül 0,085.",
+        "post": "Az oszlop vastagsága",
+        "post_hint": "Az átmérő. 1000 mm egy nagyon vastag fatörzs.",
+        "rope": "A kötél vastagsága",
+        "load": "A teher húzása",
+        "load_hint": "1000 N körülbelül 100 kg súlya.",
+        "hand": "Tartás a laza végen",
+        "hand_hint": "Ekkora erővel tartja valaki a laza véget. 0 N esetén szabadon lóg.",
+        "needed": "Szükséges a laza végen",
+        "gain": "Egyszer körbe: ηε",
+        "press": "Nyomás minden alsó szakaszon",
+        "threshold": "Magától tart ettől: μ",
+        "most": "Ehhez a legvastagabb oszlop",
+        "caption": "A számok a kötelet követik a laza végtől (0) a teherig (4). A nagyon vékony és a nagyon vastag kötelek nem méretarányosak. Hogy milyen gyorsan csúszik a kötél, azt nem számítjuk.",
+        "ways": {
+          "hitch": "Szorító nyolcas",
+          "turns": "Csak feltekerve"
+        },
+        "status": {
+          "locks": "Magától tart: a laza véget senkinek sem kell fognia. Ha a teher erősebben húz, a kötél erősebben szorítja le önmagát.",
+          "held_hitch": "Csak azért tart, mert valaki fogja a laza véget. E nélkül a kéz nélkül a kötél megcsúszna.",
+          "held_turns": "Csak azért tart, mert valaki fogja a laza véget. Csak feltekerve a kötél sosem tart teljesen magától.",
+          "slips_hitch": "Csúszik: ha a laza végen {{need}} N hatna, tartana. Ezen az oszlopon a modellben μ = {{threshold}} értéktől tart magától.",
+          "slips_turns": "Csúszik: ha a laza végen {{need}} N hatna, tartana. Nincs olyan hely, ahol a kötél önmagát szorítaná le."
+        }
+      },
+      "bars": {
+        "caption": "A húzóerő minden szakaszban, ha a súrlódás annyit tart vissza, amennyit csak tud. A 0-nál az áll, amennyi a laza végen legalább kell."
+      },
+      "chart": {
+        "alone": "A szorító nyolcas magától tart",
+        "hand": "A laza véget tartani kell",
+        "axis": "oszlop, kötélvastagságban",
+        "caption": "A határ a szorító nyolcasra vonatkozik. A pont az Ön beállítása; csak feltekert kötélnél üres."
+      },
+      "model": {
+        "intro": "Az oszlop körül feszülő kötél mindenütt súrlódik, ahol hozzáér. Hogy két felület mennyire tapad egymáshoz, azt a μ (mű) súrlódási együttható mondja meg. A súrlódás átvehet egy részt a húzásból, ezért a húzóerő nem mindenütt ugyanakkora a kötélben.",
+        "turn": "Egyik szakasztól a következőig, egy fordulattal odébb, a húzóerő legfeljebb ε-szorosára (epszilon) nőhet. μ = 0,25 esetén ez 4,8.",
+        "turns": "Két fordulat egymagában azonban sosem elég egészen. μ = 0,25 esetén 1000 N teherből 43 N marad a laza végen. Ha ott senki sem tartja, a kötél megcsúszik. Erről bővebben:",
+        "over": "A szorító nyolcasban a középső szakasz (2) a másik kettő fölött fut. Az oszlophoz szorítja őket, és ott még jobban súrlódnak.",
+        "pinch": "A kereszteződés alatt a húzóerő még egyszer nőhet, mégpedig a felső szakasz húzóerejének η (éta) részével.",
+        "loop": "A kötél most önmagának segít: az 1. szakasz megkerüli az oszlopot, és a 2. szakasz lesz belőle, a 2. szakasz pedig újra rányom az 1. szakasz elejére.",
+        "hold": "Egyszer körbe ez az ηε tényezőt adja. Ha ez legalább 1, a laza végen nem marad semmi, amit tartani kellene.",
+        "numbers": "Kezdetben a tényező 1,28, a szorító nyolcas tart. Háromszor olyan vastag oszlopnál csak 0,82, és a laza végen 7,3 N hiányzik.",
+        "scale": "Hogy a teher mekkora erővel húz, az ebben a feltételben nem szerepel. Kétszeres húzás kétszer olyan erősen szorít: ebben a modellben a szorító nyolcas vagy minden teherrel tart, vagy eggyel sem."
+      },
+      "computed": {
+        "sources": "A számítás Benjamin Baymantól ered (1977). A cikke nem szabadon hozzáférhető. Ez az oldal két ismertetését követi, Ben Crowellét és Matt Krauelét.",
+        "kink": "Hogy a kereszteződés mekkora erővel nyom, az itt az alakból következik: a felső szakasz feszes, és megtörik az alsó fölött. Vékony kötélnél ez majdnem pontosan Crowell közelítése. Ha a kötél az oszlophoz képest vastagabb, nálunk kevésbé nyom, mint nála.",
+        "needed": "Ennyi kell a laza végen, amíg ηε kisebb 1-nél. Különben nulla. Kereszteződés nélkül η nulla.",
+        "halving": "Az ηε = 1 feltétel nem oldható meg egyszerűen μ-re. A számítógép 60-szor felezi azt a tartományt, amelyben a megoldás van.",
+        "drawn": "Nyugvó kötélben az erők egymagukban nem szabják meg, hogyan oszlik el a húzóerő. A rajz azt az esetet mutatja, amelyben a súrlódás a tehertől kiindulva annyit tart vissza, amennyit csak tud.",
+        "left_out": "Kimarad a kötél súrlódása a kötélen; ez segíti a tartást. Kimarad az is, hogy a kereszteződés mellett a kötél egy darabon nem ér az oszlophoz, hogy a kereszteződések közel vannak egymáshoz, és hogy a kötél merev vagy puha. A rántások és a lassú kúszás is hiányzik. Crowell szerint valódi köteleknél η többnyire nem jósolható meg pontosan, és a húzóerő fordulatról fordulatra sokkal kevésbé is nőhet, mint amennyit a képlet ad."
+      },
+      "sweet": {
+        "answer": "A szorító nyolcas azért tart, mert maga a teher szorítja a kötelet az oszlophoz. A felső szakasz az alsóra nyom, és minél erősebben húz a teher, annál erősebben.",
+        "thick": "Vastag oszlopon a felső szakasz kevésbé törik meg, ezért gyengébben nyom. Ha az oszlop tízszer olyan vastag, mint a kötél, a modellben elég μ = 0,23; ha százszor olyan vastag, 0,33 kell. Crowell beszámol róla, hogy a varrócérnából ujj köré kötött szorító nyolcas mindig megcsúszik.",
+        "smooth": "Nagyon sima Dyneemával alumíniumon (μ körülbelül 0,085) a szorító nyolcas a modellben egyetlen itt beállítható vastagságnál sem tart. A poliészter fán (körülbelül 0,4) a modellben 10 mm-es kötéllel még egy méter vastag törzsön is tart. Crowell azonban figyelmeztet: aki vastag fatörzsre köt szorító nyolcast, azt kellemetlen meglepetés érheti.",
+        "extra": "Segít-e még egy fordulat? Az angol tengerészek „rolling hitch” nevű csomójában eggyel több van, mint a szorító nyolcasban. Krauel számítása szerint a feltétel mégis ugyanaz: ηε legalább 1 legyen. Az a hurok számít, amelyik önmagát szorítja le.",
+        "reality": "A valóság kuszább. Tomohiko Sano és munkatársai nagyon puha szilikonrudakból kötött szorító nyolcasokra akasztottak súlyokat (2022). A könnyű súlyok megmaradtak, a nehezek megcsúsztak, mégpedig annál hamarabb, minél vékonyabb volt a rúd az oszlophoz képest. Az ő 0,32-es súrlódási együtthatójukkal a modellben mindnek tartania kellene, bármekkora súllyal. Hogy egy csomó biztonságosan megtart-e egy terhet, azt ez az oldal nem mondja meg.",
+        "to_knots": "Két zsinór, amely oszlop nélkül tartja egymást:"
+      },
+      "symbols": {
+        "mu": "a kötél súrlódási együtthatója az oszlopon",
+        "eps": "ennyiszeresére nő legfeljebb a húzóerő egy fordulat alatt",
+        "eta": "a felső húzóerő ekkora részével nő legfeljebb a húzóerő a kereszteződés alatt",
+        "T0": "húzóerő a laza végen",
+        "T1": "húzóerő az első kereszteződés után",
+        "T2": "húzóerő a középső, felső szakaszban",
+        "T4": "a teher húzása",
+        "q": "a kötél vastagsága osztva az oszlopéval"
+      }
+    },
+    "checks": {
+      "cases": {
+        "knothold": {
+          "thin": {
+            "title": "Vékony kötél vastag oszlopon",
+            "setting": "Szorító nyolcas, kötél 2 mm, oszlop 1000 mm, μ = 0,25.",
+            "reads": "Crowell: vékony kötélnél ez a rész körülbelül 4μ-ször a sugarak arányának gyöke, itt 0,0447.",
+            "why": "Azt vizsgálja, mekkora erővel nyom egy kereszteződés. Az oldal a pontos alakkal számol, és 0,4%-kal kisebbet kap."
+          },
+          "turns": {
+            "title": "Két fordulat kereszteződés nélkül",
+            "setting": "Csak feltekerve, μ = 0,25, teher 1000 N.",
+            "reads": "Krauel, 3. egyenlőtlenség: n fordulat alatt a húzóerő legfeljebb εⁿ-szeresére nő.",
+            "why": "A feltekert kötelet vizsgálja, amellyel a szorító nyolcast összehasonlítjuk.",
+            "step": "ε² az e szám 4π · 0,25-ödik, vagyis π-edik hatványa: 23,1. 1000 N osztva 23,1-del 43,2 N."
+          },
+          "walked": {
+            "title": "Szorító nyolcas túl vastag oszlopon",
+            "setting": "Szorító nyolcas, kötél 10 mm, oszlop 300 mm, μ = 0,25, teher 1000 N.",
+            "reads": "Krauel, 5a–5d egyenlőtlenség: a húzóerő szakaszról szakaszra.",
+            "why": "Szakaszonként követi a kötelet, ahelyett hogy a kész képletet venné.",
+            "step": "A felső kötél közepe 155 mm-re van a tengelytől, a kereszteződés fölött 165 mm-re. Ebből η = 0,171; ε 4,81. Ha a laza végen 1 N van, T₂ = 4,81/(1 − 0,825) = 27,4 N és T₄ = 4,98 · 27,4 = 137 N. 1000 N-hoz tehát 7,3 N kell."
+          },
+          "threshold": {
+            "title": "Mikortól tart magától a szorító nyolcas",
+            "setting": "Szorító nyolcas, kötél 10 mm, oszlop 100 mm, μ = 0,23.",
+            "reads": "Crowell: ha a szorzat legalább 1, a csomó nem csúszhat meg, akkor sem, ha a laza végen nincs húzás.",
+            "why": "Más megoldási úton vizsgálja a határt.",
+            "step": "Ezeknél a vastagságoknál η = 1,066 μ. Ha μ = 0,2263, akkor ε = 4,146, és 1,066 · 0,2263 · 4,146 éppen 1,000."
+          },
+          "other": {
+            "title": "Egy másik modell összehasonlításul",
+            "setting": "Szorító nyolcas, kötél 10 mm, oszlop 100 mm, μ = 0,2.",
+            "reads": "Leuthäusser, 1. táblázat: a szorító nyolcas körülbelül 0,2-től tart.",
+            "why": "Leuthäusser a kötél kötélen való súrlódását is számítja, és nem ad meg oszlopvastagságot. Ezen az oldalon 0,226 jön ki. Ezért 15% az engedett eltérés; másik oszlopon más lenne a különbség."
+          },
+          "double": {
+            "title": "Kétszeres teher",
+            "setting": "Szorító nyolcas, kötél 10 mm, oszlop 300 mm, μ = 0,25, teher 2000 N.",
+            "reads": "Sano és mások Maddocks és Keller modelljéről: ha a csomó csúszik, a két végén ható húzóerők egymással arányosak.",
+            "why": "Azt vizsgálja, hogy kétszeres teherhez pontosan kétszeres tartás kell a laza végen. Sano saját kísérletei ellentmondanak ennek az előrejelzésnek."
+          }
+        }
+      },
+      "symbols": {
+        "knothold_mu": "a kötél súrlódási együtthatója az oszlopon",
+        "knothold_eps": "ennyiszeresére nő legfeljebb a húzóerő egy fordulat alatt",
+        "knothold_eta": "a felső húzóerő ekkora részével nő legfeljebb a húzóerő a kereszteződés alatt",
+        "knothold_T0": "húzóerő a laza végen",
+        "knothold_T1": "húzóerő az első kereszteződés után",
+        "knothold_T2": "húzóerő a középső, felső szakaszban",
+        "knothold_T4": "a teher húzása",
+        "knothold_r": "a kötél sugara",
+        "knothold_R": "az oszlop sugara"
+      }
+    }
+  }
+}

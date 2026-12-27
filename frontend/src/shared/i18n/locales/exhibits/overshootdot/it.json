@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "overshootdot": {
+      "at": {
+        "look": "Un punto chiaro attraversa un’immagine scura e si spegne a metà del suo percorso, senza preavviso.",
+        "point": "Indichi il luogo in cui si è spento. Dodici volte, a tre velocità, verso destra e verso sinistra. Solo alla fine saprà di quanto ha sbagliato.",
+        "own": "Le Sue risposte restano su questa pagina: nulla viene salvato, nulla inviato. È un gioco con la percezione, non un esame della vista."
+      },
+      "view": {
+        "scene": "Immagine scura che il punto attraversa e in cui Lei indica un luogo",
+        "tries": "Le Sue dodici risposte in tre righe, una per velocità: a destra del centro troppo avanti, a sinistra troppo indietro",
+        "places": "Primo piano: dove il punto si è spento, dove lo mette la regola e dove hanno indicato le persone in laboratorio",
+        "chart": "Di quanto si è indicato troppo avanti in funzione della velocità: il laboratorio, la regola e le Sue medie",
+        "lead": "Nove barre: il tempo di prolungamento in laboratorio, da 50 ms per il punto più lento a 15 ms per il più veloce"
+      },
+      "run": {
+        "title": "Dove si è spento il punto?",
+        "hint": "Segua il punto con lo sguardo. Dopo lo spegnimento l’immagine resta scura per mezzo secondo, poi indichi il luogo.",
+        "start": "Avvia",
+        "stop": "Ferma",
+        "again": "Mostra ancora questo passaggio",
+        "model": "Far rispondere il modello",
+        "caption": "Faccia clic o tocchi il luogo, oppure metta la croce con il cursore. Conta solo quanto sta a destra o a sinistra.",
+        "cross": "Croce",
+        "cross_hint": "Il luogo nell’immagine, da 0 % al bordo sinistro a 100 % al destro. Il cursore sostituisce il gesto di indicare, per esempio se lavora con la tastiera.",
+        "take": "Si è spento qui",
+        "tiles": "In media troppo avanti",
+        "private": "Si misura in percentuale della larghezza dell’immagine. Sotto zero significa troppo indietro.",
+        "speeds": {
+          "25": "lento, 25 %/s",
+          "50": "medio, 50 %/s",
+          "100": "veloce, 100 %/s"
+        },
+        "status": {
+          "idle": "Avvii la serie e segua il punto con lo sguardo.",
+          "look": "Passaggio {{n}} di {{all}}: segua il punto.",
+          "ask": "Passaggio {{n}} di {{all}}: dove si è spento il punto? Indichi il luogo.",
+          "stopped": "Fermo. Le risposte date finora ci sono ancora.",
+          "you": "Le Sue dodici risposte:",
+          "model": "Dodici risposte del modello:",
+          "ahead": "in media {{pct}} % della larghezza dell’immagine troppo avanti, ± {{band}} %. Lo zero è fuori da questo intervallo: l’errore ha una direzione.",
+          "back": "in media {{pct}} % della larghezza dell’immagine troppo indietro, ± {{band}} %. Lo zero è fuori da questo intervallo: l’errore ha una direzione, ma non quella consueta.",
+          "open": "in media {{pct}} % della larghezza dell’immagine, ± {{band}} %. Lo zero è in questo intervallo: può ancora essere un caso. Una seconda serie aiuta."
+        }
+      },
+      "tries": {
+        "caption": "Percentuale della larghezza dell’immagine, dopo il dodicesimo passaggio. Punti: singole risposte. Rombo: la loro media, la fascia pallida il suo intervallo al 95 %. Ciò che supera l’8 % sta al bordo.",
+        "back": "troppo indietro",
+        "ahead": "troppo avanti"
+      },
+      "play": {
+        "title": "Prosegue sempre per lo stesso tempo?",
+        "hint": "La regola più semplice: si indica dove il punto sarebbe stato un tempo fisso più tardi. La confronti con ciò che hanno fatto 27 studenti in un laboratorio di Treviri.",
+        "caption": "Un ritaglio del 14 % della larghezza dell’immagine. Anello: qui si è spento il punto. Punto chiaro: lì lo mette la regola. Rombo azzurro: la media del laboratorio a questa velocità, se misurata.",
+        "speed": "Velocità",
+        "speed_hint": "In percentuale della larghezza dell’immagine al secondo. I segni sono le tre velocità della Sua serie.",
+        "run_on": "Tempo di prolungamento",
+        "run_on_hint": "Secondo la regola il punto prosegue per questo tempo. Con 50 ms coglie il punto più lento del laboratorio, con 15 ms il più veloce.",
+        "seat": "Distanza in larghezze d’immagine",
+        "seat_hint": "Quante volte la larghezza dell’immagine sta tra il Suo occhio e lo schermo. Basta una stima. Ne segue l’angolo, che è ciò che misura il laboratorio.",
+        "scatter": "Dispersione del modello",
+        "scatter_hint": "Quanto una risposta del modello dista dalla successiva, in percentuale della larghezza dell’immagine. Un numero supposto; conta solo se fa rispondere il modello.",
+        "ahead_tile": "Regola: troppo avanti di",
+        "angle_tile": "Regola, come angolo",
+        "lab_tile": "Laboratorio, come angolo",
+        "time_tile": "Laboratorio, come tempo di prolungamento",
+        "width_tile": "Larghezza dell’immagine, come angolo",
+        "speed_tile": "Velocità all’occhio",
+        "status": {
+          "same": "A {{speed}} °/s la regola mette il punto {{rule}} minuti d’arco troppo avanti. Corrisponde all’incirca al laboratorio: {{lab}}.",
+          "more": "A {{speed}} °/s la regola mette il punto {{rule}} minuti d’arco troppo avanti. È più che in laboratorio: {{lab}}.",
+          "less": "A {{speed}} °/s la regola mette il punto {{rule}} minuti d’arco troppo avanti. È meno che in laboratorio: {{lab}}.",
+          "none": "Senza tempo di prolungamento la regola mette il punto dove si è spento. In laboratorio, a {{speed}} °/s, le persone hanno indicato in media {{lab}} minuti d’arco troppo avanti.",
+          "silent": "A {{speed}} °/s la regola mette il punto {{rule}} minuti d’arco troppo avanti. A una velocità così bassa o così alta il laboratorio non ha misurato."
+        }
+      },
+      "chart": {
+        "laboratory": "laboratorio, 27 persone",
+        "rule": "la regola",
+        "own": "la Sua serie o quella del modello",
+        "shift": "troppo avanti di, in minuti d’arco",
+        "speed": "velocità all’occhio, °/s",
+        "caption": "Un minuto d’arco è un sessantesimo di grado. Area pallida: la deviazione standard tra le persone, verso l’alto e verso il basso. Tratteggio: la velocità scelta, fino a 80 °/s. L’altezza si adatta alla Sua serie; ciò che supera 480 minuti d’arco sta al bordo."
+      },
+      "lead": {
+        "time": "tempo di prolungamento, ms",
+        "speed": "velocità all’occhio, °/s",
+        "caption": "La stessa misura, ogni spostamento diviso per la sua velocità: medie di 27 persone."
+      },
+      "sweet": {
+        "answer": "Due ragioni sono ben documentate, e nessuna basta da sola. Gli occhi seguono il punto e proseguono quando è già sparito. E la mente si aspetta che un movimento continui.",
+        "eyes": "A favore degli occhi: chi tiene lo sguardo su un luogo fisso indica meno avanti, o non più troppo avanti, quando il punto si muove in modo continuo. Ma l’errore c’è anche con singole immagini ferme e con i suoni, e lì questa spiegazione non aiuta.",
+        "expect": "A favore dell’attesa: negli esperimenti si indicava troppo avanti solo se il punto avrebbe presumibilmente proseguito nella stessa direzione, non se ci si aspettava un’inversione. La questione non è definitivamente chiarita.",
+        "time": "La sorpresa è il tempo. Più veloce vuol dire sì più avanti: in laboratorio 6 minuti d’arco per il punto più lento, 62 per il più veloce. Ma questo era 35 volte più veloce e spostato solo dieci volte di più. Contato come tempo, il punto prosegue quindi sempre meno: 50 ms a 2 °/s e solo 15 ms a 69 °/s.",
+        "flashlag": "Un parente stretto, forse addirittura lo stesso effetto:"
+      },
+      "model": {
+        "history": "Nel 1984 Jennifer Freyd e Ronald Finke mostrarono tre rettangoli uno dopo l’altro, ciascuno un po’ più ruotato. Un quarto veniva preso più spesso per uguale al terzo se era ruotato un po’ di più che se era ruotato un po’ all’indietro. Lo chiamarono «representational momentum», dallo slancio delle cose in moto. Nel 1988 Timothy Hubbard e Jamshed Bharucha fecero indicare con il mouse il luogo in cui spariva un bersaglio in movimento: si indicava un po’ troppo avanti, e tanto più quanto più era veloce.",
+        "study": "La pagina confronta con una misura che Simon Merz ha pubblicato nel 2022. 27 studenti videro un quadrato chiaro attraversare uno schermo scuro a nove velocità e poi ne indicarono la fine con il mouse.",
+        "rule": "La regola: il punto è visto troppo avanti di quanto avrebbe ancora percorso nel tempo di prolungamento. 1° sono 60 minuti d’arco.",
+        "fails": "Una regola non è ancora una spiegazione, e questa non regge. Con 30 ms mette il punto lento della Sua serie troppo poco avanti e quello veloce troppo, rispetto al laboratorio (a una distanza di 2,5 larghezze d’immagine). Nessun tempo di prolungamento unico va bene per tutte le velocità.",
+        "angle": "Il laboratorio misura in angoli all’occhio. Quanto larga vi appare un’immagine segue dalla distanza, contata in larghezze d’immagine.",
+        "home": "Lo stesso esperimento è stato fatto anche da 31 persone al proprio computer. Anche loro hanno indicato in media troppo avanti, ma a velocità paragonabili poco meno di un terzo rispetto al laboratorio. Si aspetti quindi piuttosto numeri piccoli. Le persone inoltre differiscono molto: alle sei velocità più basse la deviazione standard è maggiore della media."
+      },
+      "symbols": {
+        "d": "di quanto il punto è visto troppo avanti, come angolo all’occhio",
+        "v": "velocità del punto all’occhio",
+        "T": "tempo di prolungamento",
+        "phi": "angolo sotto cui appare tutta la larghezza dell’immagine",
+        "n": "distanza dall’immagine, in larghezze d’immagine",
+        "x": "di quanto si è indicato in avanti, in percentuale della larghezza dell’immagine",
+        "r": "direzione del punto: 1 verso destra, −1 verso sinistra",
+        "p": "luogo indicato, dal bordo sinistro",
+        "e": "luogo in cui il punto si è spento, dal bordo sinistro",
+        "Delta": "metà della larghezza dell’intervallo al 95 %",
+        "t": "valore dalla tabella della distribuzione t: 3,182 per quattro risposte, 2,201 per dodici",
+        "s": "deviazione standard delle risposte",
+        "N": "numero di risposte"
+      },
+      "computed": {
+        "run": "Ognuna delle tre velocità compare quattro volte, due verso destra e due verso sinistra. Il luogo in cui il punto si spegne è estratto a sorte.",
+        "shift": "Si conta nel verso della corsa. Chi indica sempre un po’ troppo a destra sta una volta avanti e una volta indietro; nella media questo si annulla.",
+        "band": "Con questa precisione è nota la media. Se lo zero è nell’intervallo, la direzione dell’errore è ancora aperta. Nella media di tutte e dodici la deviazione standard contiene anche la differenza tra le velocità.",
+        "model": "Il modello indica secondo la regola e si disperde a caso. Non è un occhio ricostruito, mostra solo come può venire una serie. Tra le velocità misurate in laboratorio la pagina unisce le medie con segmenti.",
+        "screen": "Uno schermo mostra il punto a salti. Come fine vale quindi il luogo in cui è stato disegnato per l’ultima volta. Che parti uguali della larghezza siano angoli uguali è un’approssimazione; lo studio calcola allo stesso modo.",
+        "left_out": "Non sono compresi i movimenti degli occhi e l’attesa prima di indicare. La pagina tralascia anche che in laboratorio si indicava circa 5 minuti d’arco troppo in basso: conta solo in orizzontale."
+      }
+    },
+    "checks": {
+      "cases": {
+        "overshootdot": {
+          "screen": {
+            "title": "Lo schermo del laboratorio: 55,45°",
+            "setting": "A 45 cm da un’immagine larga 47,3 cm, cioè 0,95 larghezze d’immagine.",
+            "reads": "L’angolo sotto cui appare tutta la larghezza.",
+            "why": "Verifica il passaggio dalla distanza all’angolo, su cui poggia ogni confronto con il laboratorio."
+          },
+          "speed": {
+            "title": "Dieci pixel per fotogramma: 19,80 °/s",
+            "setting": "Lo stesso posto; il punto salta 10 pixel su 1680 per fotogramma, a 60 fotogrammi al secondo. È il 35,7 % della larghezza al secondo.",
+            "reads": "La parte della larghezza percorsa in un secondo, per l’angolo della larghezza.",
+            "why": "Verifica che la pagina converta le velocità come lo studio."
+          },
+          "seen": {
+            "title": "Visibile per 450 pixel: 750 ms",
+            "setting": "Il punto salta 10 pixel per fotogramma su un percorso di 450 pixel, cioè il 26,8 % della larghezza.",
+            "reads": "Il percorso diviso per la velocità.",
+            "why": "Verifica l’orologio secondo cui il punto si spegne anche nella Sua serie."
+          },
+          "slow": {
+            "title": "Il punto più lento: 50 ms",
+            "setting": "Un pixel per fotogramma, 1,98 °/s; le persone hanno indicato 5,94 minuti d’arco troppo avanti.",
+            "reads": "Lo spostamento in laboratorio, diviso per la velocità.",
+            "why": "Verifica un capo della serie e il passaggio dai minuti d’arco ai gradi.",
+            "step": "Lo studio dà lo spostamento e la velocità, non il tempo. 5,94 minuti d’arco sono 0,099°. A 1,98 °/s il punto impiega per questo 0,05 s."
+          },
+          "fast": {
+            "title": "Il punto più veloce: 15 ms",
+            "setting": "35 pixel per fotogramma, 69,31 °/s; le persone hanno indicato 62,22 minuti d’arco troppo avanti.",
+            "reads": "Lo spostamento in laboratorio, diviso per la velocità.",
+            "why": "Verifica l’altro capo: lo spostamento è dieci volte quello del punto più lento, ma il tempo è molto più breve.",
+            "step": "62,22 minuti d’arco sono 1,037°. A 69,31 °/s sono 0,015 s. Nemmeno questo tempo è nello studio, segue dai suoi due numeri."
+          }
+        }
+      },
+      "symbols": {
+        "overshootdot_phi": "angolo sotto cui appare tutta la larghezza dell’immagine",
+        "overshootdot_n": "distanza dall’immagine, in larghezze d’immagine",
+        "overshootdot_u": "velocità in percentuale della larghezza dell’immagine al secondo",
+        "overshootdot_v": "velocità all’occhio",
+        "overshootdot_d": "spostamento in avanti, come angolo all’occhio",
+        "overshootdot_T": "tempo di prolungamento",
+        "overshootdot_t": "tempo per cui il punto è visibile",
+        "overshootdot_w": "percorso del punto, in percentuale della larghezza dell’immagine"
+      }
+    }
+  }
+}

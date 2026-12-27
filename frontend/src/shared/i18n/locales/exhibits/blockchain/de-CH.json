@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "blockchain": {
+      "view_chain": "Fünf Blöcke untereinander, jeder nennt den Fingerabdruck des Blocks davor",
+      "view_race": "Wie wahrscheinlich der Fälscher die anderen noch einholt, je nach Zahl ihrer Blöcke",
+      "at": {
+        "book": "Ein Kassenbuch mit fünf Einträgen, jeder in einem eigenen Block. Aus dem ganzen Inhalt eines Blocks wird eine lange Zahl berechnet, sein Fingerabdruck. Der nächste Block nennt diese Zahl. So hängt jeder Block am vorigen: Das ist eine Blockchain, eine Kette aus Blöcken.",
+        "here": "Fälschen Sie einen alten Eintrag: Der Betrag bekommt eine Null mehr. Dann lassen Sie den Fälscher die Kette flicken und sehen zu, wohin der Riss wandert."
+      },
+      "play": {
+        "title": "Fälschen und flicken",
+        "hint": "Wählen Sie den Eintrag, der gefälscht wird. Läuft der Fälscher, macht er Block um Block neu; «Block flicken» macht den nächsten sofort. Von vorn zu beginnen nimmt die Fälschung zurück.",
+        "step": "Block flicken",
+        "altered": "Gefälschter Eintrag",
+        "none": "keiner",
+        "caption": "Links unten in jedem Block steht der Fingerabdruck, den er vom Block davor nennt, rechts unten sein eigener, je die ersten 8 von 64 Zeichen. Gestrichelt ist, was nicht mehr passt.",
+        "bits": "Verlangte Nullen",
+        "bits_hint": "So viele Nullen in Bits muss ein Fingerabdruck am Anfang haben, sonst gilt der Block nicht. Jede weitere verdoppelt die Arbeit.",
+        "share": "Rechenkraft des Fälschers",
+        "share_hint": "Sein Anteil an der Rechenkraft aller, die an der Kette arbeiten.",
+        "behind": "Blöcke der anderen",
+        "behind_hint": "So viele Blöcke haben die anderen gefunden, seit er mit seiner eigenen Kette begonnen hat.",
+        "tries_mean": "Versuche pro Block, im Mittel",
+        "to_remake": "Blöcke, die er neu machen muss",
+        "spent": "seine Versuche bis jetzt",
+        "tries_forged": "seine Versuche, bis alles passt",
+        "bits_turned": "umgesprungen im gefälschten Block, von {{all}}",
+        "status": {
+          "whole": "Alles passt: Jeder Block nennt den Fingerabdruck des Blocks davor.",
+          "idle": "Block {{block}} passt nicht mehr zu seinem Inhalt: Der neue Fingerabdruck beginnt nicht mit genug Nullen.",
+          "crack": "Der Riss liegt vor Block {{block}}: Er nennt noch den alten Fingerabdruck von Block {{old}}.",
+          "working": "Der Fälscher macht Block {{block}} neu: Versuch {{tries}}.",
+          "forged": "Wieder ohne Riss, nach {{tries}} Versuchen. Aber die Kette endet anders als bei allen anderen.",
+          "last": "Kein Riss: Ohne verlangte Nullen fällt eine Fälschung im letzten Block an der Kette selbst nicht auf. Aber sie endet anders als bei allen anderen."
+        },
+        "race": {
+          "level": "Haben die anderen noch keinen Block gefunden, liegt der Fälscher gleichauf.",
+          "sure": "Mit {{share}} % der Rechenkraft holt der Fälscher in diesem Modell jeden Vorsprung einmal auf.",
+          "below": "Rechenkraft {{share}} %, Blöcke der anderen: {{blocks}}. Der Fälscher holt sie mit weniger als {{chance}} % Wahrscheinlichkeit noch ein.",
+          "chance": "Rechenkraft {{share}} %, Blöcke der anderen: {{blocks}}. Der Fälscher holt sie mit {{chance}} % Wahrscheinlichkeit noch ein."
+        }
+      },
+      "scene": {
+        "nonce": "Probierzahl",
+        "before": "davor",
+        "own": "eigener",
+        "others": "Ende bei allen anderen"
+      },
+      "chart": {
+        "blocks": "Blöcke der anderen, seit er begonnen hat",
+        "caption": "So wahrscheinlich holt der Fälscher die anderen je ein. Jede Linie nach unten ist hundertmal weniger; gestrichelt ist ein Promille. Ein Dreieck am unteren Rand heisst: noch weniger."
+      },
+      "model": {
+        "intro": "Ein Fingerabdruck, auch Hash genannt, macht aus jedem Text eine Zahl fester Länge. Hier ist es SHA-256: 256 Bits, geschrieben als 64 Zeichen. Derselbe Text gibt immer dieselbe Zahl. Ändert sich ein Zeichen, springt rund die Hälfte der Bits um; im zweiten Eintrag sind es mit den Nullen der Seite 132.",
+        "print": "Der Fingerabdruck eines Blocks hängt von allem ab, was darin steht, auch vom Fingerabdruck davor. Darum trägt der letzte die ganze Kette in sich.",
+        "work_intro": "Einen Fingerabdruck zu berechnen, ist fast umsonst. Damit das Fälschen etwas kostet, verlangt die Kette Nullen am Anfang. Niemand weiss, welche Probierzahl dazu führt; man muss sie der Reihe nach versuchen. Ob das Ergebnis stimmt, sieht jeder mit einer einzigen Rechnung.",
+        "work": "Jeder Versuch trifft mit der Wahrscheinlichkeit w. Bei 8 Nullen braucht ein Block im Mittel 256 Versuche, bei 12 schon 4096.",
+        "remake": "Wer Block k fälscht, muss ihn und alle danach neu machen. Beim zweiten von fünf sind das 4 Blöcke, im Mittel 1024 Versuche; auf dieser Seite sind es zufällig 735.",
+        "race_intro": "In einem Netz von Rechnern arbeiten die anderen inzwischen weiter, und es gilt die Kette, in der am meisten Arbeit steckt. Der Fälscher muss sie einholen. Satoshi Nakamoto rechnete das 2008 im Aufsatz zu Bitcoin vor.",
+        "ruin": "So wahrscheinlich holt er einen Rückstand von d Blöcken je auf, solange er weniger als die Hälfte der Rechenkraft hat. Es ist die Rechnung vom Spieler, der sein Geld verliert.",
+        "energy": "Diese Sicherheit kostet Strom, denn alle rechnen um die Wette. Das Zentrum für alternative Finanzen in Cambridge schätzte Bitcoins Verbrauch im Bericht von 2025 auf 138 TWh im Jahr, rund 0.5 % des Stroms der Welt. Andere Blockchains losen aus, wer den nächsten Block macht, nach hinterlegtem Guthaben statt nach Rechenarbeit; das braucht viel weniger.",
+        "history": "Die Kette ist älter als Bitcoin. Stuart Haber und W. Scott Stornetta beschrieben 1991, wie man Dokumente so aneinanderhängt, dass niemand sie rückdatieren kann. Ihre Firma liess die Fingerabdrücke ab 1995 jede Woche in der «New York Times» drucken: eine Kopie, die niemand zurückholen kann."
+      },
+      "computed": {
+        "steps": "Die Fingerabdrücke sind echt: Ihr Browser berechnet SHA-256 und zählt für jeden Block die Probierzahl von null aufwärts, bis genug Nullen dastehen. Der Fälscher macht dabei 1000 Versuche pro Sekunde, damit man zusehen kann. Die Chance im Wettlauf ist ausgerechnet, nicht gewürfelt.",
+        "chance": "Die Chance, dass der Fälscher je gleichzieht, nachdem die anderen z Blöcke gefunden haben. Die Hälfte davon ist die Chance, dass er selbst als Erster z Blöcke hat; die andere Hälfte, dass er später aufholt.",
+        "numbers": "Mit 10 % der Rechenkraft und 6 Blöcken sind es 0.059 %, mit 30 % schon 15.6 %. Nakamoto nahm an, dass die anderen genau die mittlere Zeit brauchen, und kam für den ersten Fall auf 0.024 %, zu wenig. Cyril Grunspan und Ricardo Pérez-Marco rechneten es 2017 genau; ihre Formel gibt dasselbe wie diese hier.",
+        "left_out": "Weggelassen sind die Unterschriften, die regeln, wer überhaupt zahlen darf, das Netz mit seinen Verzögerungen und die Belohnung für neue Blöcke. Echte Blöcke enthalten viele Zahlungen. Bitcoin passt die Schwierigkeit laufend an, damit im Mittel alle zehn Minuten ein Block entsteht."
+      },
+      "sweet": {
+        "answer": "Eine Blockchain ist eine Liste, in der jeder Eintrag den Fingerabdruck des vorigen enthält, und von der viele eine Kopie haben. Sie verhindert das Fälschen nicht. Sie macht es sichtbar und teuer.",
+        "crack": "Eine Fälschung macht einen einzigen Riss. Ihn zu flicken, ändert den Fingerabdruck, und der Riss liegt einen Block weiter. Am Ende ist die Kette wieder ganz, nur endet sie anders. Wer die letzte Zahl der echten Kette kennt, merkt es sofort.",
+        "wait": "Teuer wird es durch die Arbeit in jedem Block. Je mehr Blöcke auf einem Eintrag liegen, desto schlechter stehen die Chancen, ihn noch zu ersetzen. Null werden sie nie.",
+        "table": {
+          "caption": "So viele Blöcke braucht es, bis der Fälscher mit weniger als einem Promille Wahrscheinlichkeit aufholt",
+          "share": "seine Rechenkraft",
+          "blocks": "Blöcke",
+          "never": "nie"
+        },
+        "limits": "Ab der Hälfte der Rechenkraft hilft kein Warten mehr. Und die Kette schützt nur, was darin steht: War ein Eintrag von Anfang an falsch, bewahrt sie ihn ebenso treu.",
+        "ruin_link": "Dieselbe Rechnung am Spieltisch:",
+        "padlock_link": "Wie man etwas abschliesst, während alle zusehen:"
+      },
+      "symbols": {
+        "h": "Fingerabdruck des Blocks i",
+        "before": "Fingerabdruck des Blocks davor",
+        "H": "Rechenvorschrift für den Fingerabdruck, SHA-256",
+        "i": "Nummer des Blocks",
+        "e": "sein Eintrag",
+        "x": "seine Probierzahl",
+        "w": "Wahrscheinlichkeit, dass ein Versuch trifft",
+        "b": "verlangte Nullen am Anfang",
+        "N": "Versuche pro Block im Mittel",
+        "Nk": "Versuche im Mittel, wenn Block k gefälscht ist",
+        "n": "Zahl der Blöcke",
+        "k": "Nummer des gefälschten Blocks",
+        "a": "Wahrscheinlichkeit, d Blöcke je aufzuholen",
+        "d": "Rückstand in Blöcken",
+        "q": "Anteil des Fälschers an der Rechenkraft",
+        "p": "Anteil der anderen",
+        "P": "Wahrscheinlichkeit, je aufzuholen",
+        "z": "Blöcke der anderen, seit er begonnen hat",
+        "j": "Blöcke der anderen, bis er selbst z hat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blockchain": {
+          "abc": {
+            "title": "Der Fingerabdruck von «abc»",
+            "setting": "Der Text «abc», ohne Kette.",
+            "reads": "Die ersten 8 der 64 Zeichen, als Zahl gelesen.",
+            "why": "Prüft die Berechnung gegen das Beispiel der amerikanischen Normenbehörde NIST. Schon ein falsches Bit gäbe eine ganz andere Zahl."
+          },
+          "half": {
+            "title": "Eine Null mehr, halb neue Bits",
+            "setting": "8 Nullen, Eintrag 2 gefälscht.",
+            "reads": "Umgesprungene Bits im Fingerabdruck.",
+            "why": "Prüft, ob der Fingerabdruck wie ausgelost ist. 256 Münzwürfe streuen um 8 um die Hälfte; erlaubt ist das Doppelte."
+          },
+          "ten": {
+            "title": "Der Wettlauf mit einem Zehntel",
+            "setting": "10 % der Rechenkraft, 6 Blöcke.",
+            "reads": "Wahrscheinlichkeit, je aufzuholen.",
+            "why": "Prüft die Summe gegen die veröffentlichte Tabelle: 0.0005914."
+          },
+          "thirty": {
+            "title": "Der Wettlauf mit drei Zehnteln",
+            "setting": "30 % der Rechenkraft, 10 Blöcke.",
+            "reads": "Wahrscheinlichkeit, je aufzuholen.",
+            "why": "Prüft die Summe gegen die veröffentlichte Tabelle: 0.0651067."
+          },
+          "wait": {
+            "title": "Wie lange warten?",
+            "setting": "40 % der Rechenkraft.",
+            "reads": "Blöcke, bis die Chance unter einem Promille liegt; sie stehen in der Tabelle beim Trick.",
+            "why": "Prüft das Suchen nach dem ersten Block unter der Schwelle gegen die veröffentlichte Tabelle: 133."
+          },
+          "tries": {
+            "title": "Versuche für 8 Nullen",
+            "setting": "8 verlangte Nullen.",
+            "reads": "Versuche pro Block im Mittel.",
+            "why": "Prüft die Zweierpotenz gegen den ausgezählten Mittelwert: 256.",
+            "step": "Jeder Fingerabdruck ist gleich wahrscheinlich, also beginnt er mit der Wahrscheinlichkeit w mit 8 Nullen. Genau j Versuche braucht es, wenn j − 1 danebengehen und einer trifft. Jede Zahl j mal ihre Wahrscheinlichkeit, alles zusammengezählt, ist der Mittelwert."
+          }
+        }
+      },
+      "symbols": {
+        "blockchain_H": "Rechenvorschrift für den Fingerabdruck, SHA-256",
+        "blockchain_n": "umgesprungene Bits im Mittel",
+        "blockchain_P": "Wahrscheinlichkeit, je aufzuholen",
+        "blockchain_q": "Anteil des Fälschers an der Rechenkraft",
+        "blockchain_p": "Anteil der anderen",
+        "blockchain_z": "Blöcke der anderen, seit er begonnen hat",
+        "blockchain_k": "Blöcke des Fälschers in dieser Zeit",
+        "blockchain_N": "Versuche pro Block im Mittel",
+        "blockchain_j": "Zahl der Versuche",
+        "blockchain_w": "Wahrscheinlichkeit, dass ein Versuch trifft"
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "smallworld": {
+      "view": "{{people}} personas en un anillo con sus enlaces, {{moved}} de ellos cambiados, y un camino más corto desde usted hasta la meta",
+      "view_letters": "Cuántas de las 64 cartas llegaron a través de cuántas personas intermedias, {{mean}} de media",
+      "you": "usted",
+      "goal": "meta",
+      "letters_axis": "personas intermedias",
+      "at": {
+        "ring": "Cien personas forman un anillo. Cada una conoce solo a las dos más cercanas de cada lado. Para llegar a alguien de enfrente hay que pasar de mano en mano: 25 apretones.",
+        "move": "Ahora alguien cambia un vecino por un conocido en cualquier lugar del anillo. Mueva el control hacia la derecha y observe qué pasa con el camino."
+      },
+      "play": {
+        "title": "Cambiar enlaces",
+        "hint": "Cambie los enlaces uno a uno o deje que corra. Toque un punto para elegir otra meta.",
+        "dice": "Repartir de nuevo",
+        "caption": "Cuanto más intenso es un punto, menos apretones de manos hay hasta usted. La línea gruesa es un camino más corto hasta la meta; las finas de color son enlaces cambiados.",
+        "moved": "Enlaces cambiados",
+        "moved_hint": "Un enlace cambiado conserva un extremo. El otro va a una persona elegida al azar.",
+        "one_more": "Uno más",
+        "other": "Lugar de la meta",
+        "other_hint": "Contado desde usted en el sentido de las agujas del reloj.",
+        "people": "Personas en el anillo",
+        "friends": "Conocidos por persona",
+        "mean": "Apretones de media",
+        "farthest": "Apretones como máximo",
+        "clique": "Conocidos que se conocen",
+        "share": "Cambiados"
+      },
+      "status": {
+        "way": "Hasta la meta hay {{steps}} apretones de manos.",
+        "known": "A la meta la conoce usted mismo: un apretón de manos.",
+        "none": "Ningún camino lleva a la meta.",
+        "mean": "De media entre todas las parejas: {{mean}}.",
+        "apart": "Parejas sin camino, no contadas en la media: {{pairs}}."
+      },
+      "curve": {
+        "title": "Los caminos se hunden, los círculos quedan",
+        "hint": "La misma ciudad, desde un enlace cambiado hasta todos.",
+        "mean": "apretones de media",
+        "clique": "conocidos que se conocen",
+        "left": "en % del anillo",
+        "share": "enlaces cambiados en %",
+        "caption": "Las dos líneas muestran cuánto queda del valor del anillo intacto. Línea vertical discontinua: su ajuste."
+      },
+      "sweet": {
+        "answer": "Nadie lo ha medido para el mundo entero. Lo que hay apunta a unos cinco o seis apretones de manos de media, y a más para algunas parejas. El modelo explica por qué pueden ser tan pocos: bastan unos pocos conocidos que estén lejos.",
+        "one": "Un solo enlace cambiado puede hacer mucho. En la primera ciudad, el camino hasta la persona de enfrente baja con el primero de 25 a 17 apretones, y con el segundo a 11. El atajo no sirve solo a sus dos extremos, sino también a sus vecinos y a los vecinos de estos.",
+        "few": "En esta ciudad bastan diez de los 200 enlaces para reducir a la mitad el camino medio, de 12,9 a 6,1. Los círculos apenas lo notan: en lugar del 50 % de los conocidos de una persona, aún se conocen entre sí el 45 %. Si se cambian todos, el camino solo se acorta un poco más, a 3,5, pero de los círculos queda el 3 %.",
+        "letters": "En 1969, Jeffrey Travers y Stanley Milgram publicaron un experimento con cartas. Pidieron a 296 personas de Nebraska y Boston que hicieran llegar un escrito a un corredor de bolsa a través de conocidos personales. 217 lo enviaron y 64 cartas llegaron. Entre el inicio y la meta hubo de media 5,2 personas, es decir, 6,2 apretones de manos.",
+        "caption": "Las 64 cartas que llegaron, leídas en la figura de 1969. Línea discontinua: su media. No se sabe qué longitud habrían tenido las perdidas. Las cadenas largas se rompen más fácilmente, así que la media verdadera puede ser mayor.",
+        "facebook": "En 2011 se analizó Facebook, entonces con 721 millones de personas. De una a otra había de media 4,74 pasos. No toda amistad allí es un apretón de manos, y el mundo es mayor que Facebook.",
+        "world": "Un cálculo aproximado muestra cuánto depende de los enlaces lejanos. Supongamos 8000 millones de personas, cada una con 100 conocidos. Si cada una conoce solo a sus vecinos, el camino es larguísimo. Si los conocidos están repartidos al azar, bastan unos cinco pasos, porque multiplicar cinco veces por cien da 10 000 millones.",
+        "world_title": "El mundo, a ojo",
+        "world_ring": "todos solo con vecinos",
+        "world_random": "todos enlazados al azar"
+      },
+      "model": {
+        "intro": "El modelo es de Duncan Watts y Steven Strogatz, de 1998. Las personas son puntos y los conocidos se unen con líneas. Se cuentan las líneas del camino más corto, que aquí llamamos apretones de manos.",
+        "ring": "En el anillo intacto, el camino medio crece con el número de personas. La fórmula vale para anillos grandes.",
+        "random": "Si todos los enlaces son al azar, cada paso multiplica las personas alcanzadas más o menos por el número de conocidos. Por eso el camino crece solo con el logaritmo. La fórmula dice cómo crece, no el valor exacto.",
+        "size": "La diferencia se ve al ampliar la ciudad. Con 500 personas en lugar de 100, y cuatro conocidos cada una, el camino medio del anillo sube de 12,9 a 62,9. Con todos los enlaces cambiados, en la primera ciudad sube solo de 3,5 a 4,8.",
+        "circle": "En el anillo, muchos conocidos de una persona también se conocen entre sí. Qué parte son depende solo de a cuántos conoce cada uno.",
+        "cubed": "Tres personas siguen conociéndose todas si no se cambió ninguno de sus tres enlaces. De ahí la tercera potencia. Con pocos enlaces cambiados, casi todo queda como estaba.",
+        "why": "¿Por qué no basta un gran círculo de amigos? Porque los conocidos de mis conocidos suelen ser otra vez las mismas personas. Solo quien conoce a alguien lejano pone a gente nueva al alcance.",
+        "real": "Watts y Strogatz hallaron el mismo patrón en redes reales. Entre 225 226 actores de cine, unidos por películas en común, había de media 3,65 pasos, y la parte de conocidos que se conocen era del 79 %. Con otros tantos enlaces al azar serían 2,99 pasos y el 0,027 %.",
+        "epidemic_link": "Por caminos cortos también viaja deprisa una enfermedad. Esta página supone que todos se encuentran con todos:",
+        "pagerank_link": "Otra red en la que los enlaces lo deciden todo:"
+      },
+      "computed": {
+        "moves": "El navegador baraja todos los enlaces del anillo y los cambia uno tras otro. Un extremo queda y el otro va a una persona al azar que aún no era conocida. En el artículo, cada enlace se cambia con una probabilidad fija. Aquí es un número fijo, para que cada enlace más se añada en la misma ciudad.",
+        "ways": "Desde cada persona la búsqueda se extiende paso a paso: primero los conocidos, luego los conocidos de estos. Así salen todos los caminos más cortos, y de ellos la media entre todas las parejas.",
+        "left_out": "Se deja fuera mucho. Algunas personas conocen a muchísimas otras, la mayoría a pocas. Los conocidos llegan por el trabajo, la familia y el barrio, no en un anillo. Y nadie ve la red entera, así que una carta no encuentra necesariamente el camino más corto."
+      },
+      "symbols": {
+        "L": "apretones de manos en el camino más corto, media de todas las parejas",
+        "n": "número de personas",
+        "k": "conocidos por persona",
+        "ln": "logaritmo natural",
+        "C0": "parte de los conocidos que se conocen, en el anillo intacto",
+        "C": "parte de los conocidos que se conocen",
+        "p": "parte de los enlaces cambiados, de 0 a 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallworld": {
+          "sketch": {
+            "title": "Veinte personas, contadas a mano",
+            "setting": "20 personas, 4 conocidos cada una, nada cambiado.",
+            "reads": "Los apretones de manos de una persona a las otras 19, de media.",
+            "why": "Comprueba el recuento de los caminos. A mano: 55/19 = 2,895.",
+            "step": "A cada lado hay nueve personas. De dos en dos están a 1, 2, 3 y 4 apretones, y la novena a 5. Son 25 por lado. Se añade la persona de enfrente con 5, en total 55."
+          },
+          "ring": {
+            "title": "Un anillo grande: 25 apretones",
+            "setting": "500 personas, 10 conocidos cada una, nada cambiado.",
+            "reads": "El camino medio en el anillo sin atajos.",
+            "why": "Comprueba uno de los límites. A mano: 500/(2 · 10) = 25; en la página, 25,45, porque solo cuentan apretones enteros. Se admite un 2 %."
+          },
+          "clique": {
+            "title": "Dos tercios se conocen",
+            "setting": "500 personas, 10 conocidos cada una, nada cambiado.",
+            "reads": "La parte de los conocidos de una persona que también se conocen entre sí.",
+            "why": "Comprueba el recuento de los círculos. A mano: 3 · 8/(4 · 9) = 0,667."
+          },
+          "cubed": {
+            "title": "Una décima parte cambiada, los círculos aguantan",
+            "setting": "500 personas, 10 conocidos cada una, 250 de 2500 enlaces cambiados.",
+            "reads": "La misma parte cuando se ha cambiado uno de cada diez enlaces.",
+            "why": "Comprueba el cambio de enlaces. A mano: 0,667 · 0,9³ = 0,486; en la página, 0,491. Se admite un 5 %, porque es una sola ciudad sorteada."
+          },
+          "random": {
+            "title": "Todo cambiado: casi tres",
+            "setting": "500 personas, 10 conocidos cada una, los 2500 enlaces cambiados.",
+            "reads": "El camino medio cuando todos los enlaces están al azar.",
+            "why": "Comprueba el otro límite. A mano: ln 500/ln 10 = 2,70; en la página, 2,94. La fórmula es una aproximación, por eso se admite un 10 %."
+          },
+          "letters": {
+            "title": "Las cartas de 1969: 5,2 intermedias",
+            "setting": "Las 64 cartas que llegaron, leídas en la figura.",
+            "reads": "La media de personas entre el inicio y la meta.",
+            "why": "Comprueba la lectura de la figura. 330 personas entre 64 cartas son 5,16; el artículo da 5,2, redondeado. Se admite un 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "smallworld_L": "apretones de manos en el camino más corto, de media",
+        "smallworld_S": "suma de los apretones hasta las nueve personas de un lado",
+        "smallworld_n": "número de personas",
+        "smallworld_k": "conocidos por persona",
+        "smallworld_C0": "parte de los conocidos que se conocen, en el anillo intacto",
+        "smallworld_C": "parte de los conocidos que se conocen",
+        "smallworld_p": "parte de los enlaces cambiados",
+        "smallworld_Z": "personas intermedias, de media",
+        "smallworld_z": "personas entre el inicio y la meta de una carta",
+        "smallworld_N": "número de cartas con tantas personas intermedias"
+      }
+    }
+  }
+}

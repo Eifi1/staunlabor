@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "gyrocar": {
+      "at": {
+        "car": "A car has only two wheels, one in front and one behind. It stands still and ought to fall over like a bicycle without a stand. In its middle a heavy steel wheel spins flat, in a frame that can tip forward and back.",
+        "frame": "Hold the frame fast, and the wheel is no use: the car falls. Leave the frame free, and the wheel slowly gives way and holds the car until it lies at its stop. Only with a motor on the frame does the car stay up, even when somebody steps on the running board.",
+        "real": "There was such a car: Pyotr Shilovsky had it built in England and showed it in London in 1914. The weight and the wheel on this page are his. His mechanism was a different one, with pendulums and toothed quadrants."
+      },
+      "view_scene": "On the left the car from behind on one wheel, beside it an upright line, small side wheels at its flanks. On the right its heavy wheel from the side in a frame, with a stop on either side",
+      "view_trace": "Two curves over the last 40 seconds: above, the car's lean with the limit at which a side wheel touches the ground; below, the wheel's tip with its stops",
+      "view_trick": "Two curves of the lean over 20 seconds. If the motor draws the wheel back, the car sways and then falls. If it pushes the wheel on, the car rights itself",
+      "scene": {
+        "behind": "the car from behind",
+        "side": "the wheel, front is right",
+        "lean": "lean: {{deg}}°",
+        "tip": "tip: {{deg}}°",
+        "load": "{{kg}} kg",
+        "down": "lying on its side wheel",
+        "frame_locked": "frame held",
+        "frame_free": "frame free",
+        "frame_driven": "motor on the frame"
+      },
+      "trace": {
+        "lean": "Lean of the car",
+        "tip": "Tip of the wheel",
+        "axis_time": "Seconds",
+        "caption": "Dashed: above, a side wheel touches the ground; below, the wheel lies at its stop."
+      },
+      "trick": {
+        "back": "drawn back",
+        "on": "pushed on",
+        "axis_time": "Seconds",
+        "caption": "Twice the same car and the same motor. Only the way in which the motor pushes the tipped wheel is different."
+      },
+      "play": {
+        "title": "Keep the car upright",
+        "hint": "The car always starts leaning 1° to the right. Put somebody on the running board, then hold the frame fast or leave it free. After that: use the motor to draw the wheel back to the middle.",
+        "caption": "The angles are drawn true, and time runs true. The wheel spins much more slowly here than in reality. The arrow shows which way the motor pushes; at a strong push it stops growing.",
+        "frame": "Frame of the wheel",
+        "locked": "held",
+        "free": "free",
+        "driven": "motor",
+        "load": "Load on the running board",
+        "load_hint": "It stands on the right, 0.8 m from the middle.",
+        "push": "Motor: push per degree of lean",
+        "push_hint": "If the car leans to the right, the motor pushes the frame forward. That is where the wheel is already giving way by itself.",
+        "centre": "Motor: push per degree of tip",
+        "centre_hint": "Above naught the motor pushes the tipped wheel further from the middle, below naught it draws it back to the middle.",
+        "spin": "Speed of the wheel",
+        "spin_hint": "The original spun at 2000 to 3000 turns a minute.",
+        "rpm": "rpm",
+        "brake": "Brake on the frame",
+        "brake_hint": "It slows the tipping of the frame, not the spinning of the wheel.",
+        "momentum_tile": "Angular momentum of the wheel",
+        "topples_tile": "Torque that topples the car at a lean of 1°",
+        "yields_tile": "How fast the wheel gives way to hold a lean of 1°",
+        "least_push_tile": "Push needed per degree of lean: more than",
+        "least_rpm_tile": "Speed needed: more than",
+        "turn_tile": "Fastest turn in the sense of the wheel's spin",
+        "none": "does not apply here",
+        "status": {
+          "falls_locked": "With the frame held, the car falls from its start onto a side wheel after {{s}} s.",
+          "falls_free": "With the frame free, the wheel only puts off the fall. After {{s}} s the car lies on a side wheel.",
+          "falls_driven": "Set like this, even the motor does not help: after {{s}} s the car lies on a side wheel.",
+          "sways": "After two minutes the car still stands, but it sways by up to {{deg}}°.",
+          "leans": "The car stands. It leans {{deg}}° away from the load, and the wheel stays tipped by {{tip}}°.",
+          "tipped": "The car stands upright, but the wheel stays tipped by {{tip}}°.",
+          "stands": "The car rights itself and stands.",
+          "falls_still": "The wheel stands still and is no help: after {{s}} s the car lies on a side wheel."
+        }
+      },
+      "sweet": {
+        "trick": "A spinning wheel answers crosswise. If the car leans to the right, the wheel tips forward. This giving way holds the car, but it needs more and more room, and at the stop it is over.",
+        "wrong": "What should a motor do? The obvious thing would be to draw the tipped wheel back to the middle. That is just what throws the car over: in this model it lies on its side wheel after 13 s, much sooner than with the frame free, where it takes 28 s. The motor has to push the wheel on, the way it is already giving.",
+        "why": "The wheel answers the motor crosswise too. Pushed further forward, it turns the car to the left: the car rights itself and goes a little beyond. Now it leans to the left, and its own weight makes the wheel wander back to the middle. So the wheel comes back because it was first pushed on.",
+        "work": "This is not free of charge. As the car rights itself, its centre of gravity rises. A spring or a brake on the frame alone cannot do that for long; it takes a drive."
+      },
+      "model": {
+        "intro": "The leaning car wants to fall further. The wheel holds against it as long as its frame gives way, and the faster the frame does so, the harder the wheel holds.",
+        "yield": "This is how fast the wheel must give way for the car to keep its lean. On the left stands the torque of the wheel giving way, on the right that of the toppling car. The formula holds for small angles.",
+        "yield_numbers": "At a lean of 1° the weight pulls with 383 N·m, and the wheel gives way by 1.1° a second. With the frame held it cannot give way: the car falls onto its side wheel after 1.1 s, just as with the wheel standing still.",
+        "push": "If a motor pushes on the frame with the torque M, it is the car that turns, not the wheel in the motor's direction. The minus says: a push forward turns the car to the left. The quick trembling at the very start is left out here.",
+        "push_on": "250 N·m turn the car by 0.7° a second. That is how hard the motor pushes at the start for each degree of lean.",
+        "stands": "Two conditions without which the car does not stay up. c is the push for each angle of the wheel: it must point away from the middle. k is the push for each angle of the car: it must be stronger than what the brake b costs. The two are not always enough: if the motor pushes hard and hardly anything brakes, the car wobbles more and more and falls, for example at 600 N·m a degree and a brake of 50 N·m·s after 12 s.",
+        "brake": "Braking alone does harm. With the frame free the car falls after 28 s, with a brake four times as strong after 16 s, with no brake at all after 42 s. Yet without any brake the motor fails as well: the car trembles more and more and falls after 17 s.",
+        "speed": "The wheel must be fast enough. In this model 800 turns a minute are enough with the motor as at the start; at 600 the car falls after 5.7 s.",
+        "load": "If somebody of 75 kg steps on the running board on the right, the car by itself leans 1.5° to the left, away from the load. The wheel stays tipped by 3.8°. With 300 kg it is 6.1° and 15.3°.",
+        "turn": "One drawback remains: the wheel feels bends too. If the car goes round a bend in the sense of the wheel's spin, it may turn by at most 15.9° a second in this model. At 30 km/h that is a circle of 30 m radius. This fits what Shilovsky himself wrote: in the sense of its wheel's spin, to the left, his car could take only gentle bends. Two wheels spinning against each other cancel this fault.",
+        "shipgyro": "A ship rights itself. There it is enough to let the wheel tip and to brake it:",
+        "gyroscope": "How a spinning wheel gives way sideways instead of falling, you can see at",
+        "bicycle": "A bicycle stays upright in another way, and only while it moves:"
+      },
+      "computed": {
+        "pair": "Above, the car's lean φ: inertia and wheel against the toppling weight and the load. Below, the wheel's tip α: inertia and its answer to the car, on the right the motor with k and c and the brake b.",
+        "source": "The equations and the conditions are by S. C. Spry and A. R. Girard (2008), here for a car that stands or drives straight on. Some very small terms are left out. The limit in a bend follows from the same equations.",
+        "steps": "The page reckons in steps of 5 ms with the Runge–Kutta method. The sentence above the sliders comes from a run of its own, two minutes from the start, even if you change something halfway through.",
+        "assumed": "From Shilovsky's car come the weight (2.75 tons, 2.8 t), the wheel (102 cm across, 610 kg) and its 2000 to 3000 turns a minute. Assumed are the centre of gravity at a height of 0.8 m, the inertia of car and frame, the stops at 50°, the side wheels that touch the ground at 12°, and the motor and the brake. All times and angles hold for this model; they were not measured on the real car.",
+        "left_out": "Left out are the inertia of the load, the limits of the motor, springs and tyres, steering, driving off and wind, and the drive that keeps the wheel spinning."
+      },
+      "symbols": {
+        "H": "angular momentum of the wheel",
+        "alpha_rate": "how fast the wheel tips",
+        "W": "weight of the car times the height of its centre of gravity",
+        "phi": "lean of the car",
+        "phi_rate": "how fast the lean changes",
+        "M": "torque of the motor on the frame",
+        "c": "the motor's push for each angle by which the wheel is tipped",
+        "k": "the motor's push for each angle by which the car leans",
+        "b": "brake on the frame",
+        "alpha": "tip of the wheel",
+        "A": "moment of inertia of the car about the line it stands on",
+        "J": "moment of inertia of wheel and frame about the axis they tip on",
+        "ML": "torque of the load on the running board"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocar": {
+          "momentum": {
+            "title": "The wheel has about 20.6 kN·m·s",
+            "setting": "2500 turns a minute.",
+            "reads": "Douglas Self's web page gives a mass of 12 cwt, a diameter of 40 inches and 2000 to 3000 turns a minute.",
+            "why": "Checks the angular momentum, on which all the rest depends.",
+            "step": "The wheel is taken as a disc of even thickness: 609.6 kg and a radius of 0.508 m make 78.7 kg·m². Times 261.8 a second that is 20 594 N·m·s."
+          },
+          "first_second": {
+            "title": "After one second still 0.405°",
+            "setting": "The setting of the start; the car begins at 1°.",
+            "reads": "The paper's linear equations, solved by hand as a series.",
+            "why": "Checks the first steps of the reckoning, the trembling included. The page reckons with sine and cosine, the formula without."
+          },
+          "tip_under_load": {
+            "title": "Under a load the wheel tips 2.5 times as far as the car",
+            "setting": "75 kg on the running board, the motor as at the start.",
+            "reads": "The paper gives the position of rest: the ratio of the two angles is that of the two pushes.",
+            "why": "Checks where the car comes to rest after two minutes."
+          },
+          "least_push": {
+            "title": "The push must be above 9.3 N·m a degree",
+            "setting": "Brake 500 N·m·s, 2500 turns a minute.",
+            "reads": "The paper's fourth condition, for a car that is not in a bend.",
+            "why": "Checks how much the motor needs merely to beat the brake. At the start it is 250, so far more."
+          },
+          "least_speed": {
+            "title": "Below 479 turns a minute it never works",
+            "setting": "The push of the start, 100 N·m a degree of tip.",
+            "reads": "The paper's second condition, solved for the speed.",
+            "why": "Checks the least speed. It is necessary but not enough: at 600 the car still falls.",
+            "step": "With J·W = 1.3 and A·c = 14.2 million, H must be above 3945 N·m·s. That is 479 turns a minute."
+          },
+          "turn": {
+            "title": "At most 15.9° a second in a bend",
+            "setting": "The setting of the start, a bend in the sense of the wheel's spin.",
+            "reads": "The paper's third condition: rate of turn times angular momentum must stay below the push c.",
+            "why": "Checks why a car with a single wheel bears tight bends to one side only."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocar_H": "angular momentum of the wheel",
+        "gyrocar_W": "weight times height of the centre of gravity",
+        "gyrocar_A": "moment of inertia of the car",
+        "gyrocar_J": "moment of inertia of wheel and frame",
+        "gyrocar_k": "push for each angle of the car",
+        "gyrocar_c": "push for each angle of the wheel",
+        "gyrocar_b": "brake on the frame",
+        "gyrocar_m": "mass of the wheel",
+        "gyrocar_r": "radius of the wheel",
+        "gyrocar_n": "speed of the wheel",
+        "gyrocar_phi": "lean of the car",
+        "gyrocar_alpha": "tip of the wheel",
+        "gyrocar_Omega": "rate at which the car turns in the bend"
+      }
+    }
+  }
+}

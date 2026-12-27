@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "ashcloud": {
+      "at": {
+        "cloud": "Un volcan entre en éruption. Des cendres brûlantes et de la vapeur d’eau jaillissent de la cheminée, ensemble quatre fois plus lourdes que l’air voisin. Elles peuvent pourtant former une colonne qui atteint la stratosphère et s’y étale en parapluie.",
+        "you": "Réglez la quantité qui sort, sa vitesse, sa température et la part de vapeur. Cherchez la vitesse à laquelle la colonne tient tout juste. Un peu plus lentement, et elle retombe et dévale les pentes en nuée ardente."
+      },
+      "view_scene": "Un volcan et sa colonne de cendres, avec la hauteur en kilomètres ; si l’élan ne suffit pas, une fontaine basse qui coule sur les deux pentes",
+      "view_density": "La densité de la colonne comparée à l’air voisin, selon la hauteur : bien plus grande à la cheminée, plus faible en haut si la colonne monte",
+      "view_trick": "La hauteur de la colonne selon la quantité par seconde : à 350 m/s elle augmente toujours, à 100 m/s la courbe chute à environ un kilomètre pour les grandes éruptions ; en tirets, la moyenne mesurée",
+      "chart": {
+        "stratosphere": "stratosphère",
+        "density": "Densité, air voisin = 1",
+        "height": "Hauteur",
+        "reach": "Hauteur de la colonne, km",
+        "rate": "Cendres et vapeur, t/s",
+        "fast": "à 350 m/s",
+        "slow": "à 100 m/s",
+        "average": "moyenne de 130 éruptions"
+      },
+      "play": {
+        "title": "Faites entrer le volcan en éruption",
+        "hint": "Ralentissez le jet jusqu’à ce que la colonne tombe. Chaque animation dure 8 s, quelle que soit la durée réelle de la montée ; le temps en haut à droite est le vrai.",
+        "tall": "Haute colonne",
+        "fallen": "Effondrement",
+        "small": "Petite éruption",
+        "rate": "Cendres et vapeur par seconde",
+        "rate_hint": "À vitesse égale, une plus grande quantité veut dire aussi une cheminée plus large.",
+        "speed": "Vitesse à la cheminée",
+        "speed_hint": "À quelle vitesse cendres et vapeur sortent de la montagne. 100 m/s font 360 km/h.",
+        "gas": "Part de vapeur",
+        "gas_hint": "En masse. Le reste est de la cendre. Plus de vapeur allège le mélange.",
+        "heat": "Température à la cheminée",
+        "caption_rises": "Hauteur et largeur à la même échelle ; le parapluie en haut et la montagne en bas ne sont qu’esquissés. Deux couleurs : plus lourde que l’air voisin (tout en bas) et plus légère.",
+        "caption_falls": "La fontaine à l’échelle ; sa tête et la montagne ne sont qu’esquissées. Ce qui coule sur les pentes est dessiné, pas calculé.",
+        "caption_density": "Dans la zone teintée, la colonne est plus légère que l’air voisin et elle est poussée vers le haut. Les deux axes vont par multiples égaux. Le point monte avec elle.",
+        "top_tile": "Hauteur",
+        "usual_note": "éruptions de cette force en moyenne : {{usual}} km",
+        "throw_tile": "Avec le seul élan",
+        "throw_note": "une pierre sans résistance de l’air",
+        "lift_tile": "Plus légère que l’air dès",
+        "never": "ne l’est jamais",
+        "air_tile": "Air aspiré",
+        "air_note": "pour chaque kilogramme sorti",
+        "need_tile": "Vitesse nécessaire",
+        "any_speed": "{{least}} m/s suffisent déjà",
+        "vent_tile": "Largeur de la cheminée",
+        "status": {
+          "rises": "La colonne monte à {{top}} km. Après {{lift}} m, elle est plus légère que l’air voisin.",
+          "barely": "La colonne monte à {{top}} km, mais de justesse : au-dessous de {{need}} m/s, elle retomberait.",
+          "falls": "La colonne retombe : après {{top}} m, son élan est épuisé et elle est encore plus lourde que l’air. Il faudrait au moins {{need}} m/s."
+        }
+      },
+      "sweet": {
+        "answer": "La colonne monte si haut parce qu’elle aspire de l’air froid et le chauffe. L’air se dilate fortement et le mélange devient plus léger que l’air voisin. Dès lors, il se porte lui-même comme une montgolfière, jusque dans l’air rare où il pèse de nouveau autant que ce qui l’entoure. La poussée de la cheminée n’est que l’élan : elle doit durer jusqu’à ce qu’il y ait assez d’air dans le mélange.",
+        "numbers": "En chiffres, pour l’éruption du début de la page : un tiers de sa propre masse en air suffit, et après 610 m le mélange est plus léger que l’air. Jusqu’au sommet, à 29,5 km, il aspire douze fois et demie autant d’air qu’il est sorti de matière. L’élan seul ne porterait une pierre qu’à 6,2 km. Il contient environ un vingtième de l’énergie de la chaleur.",
+        "caption": "Calculé pour 850 °C et 4 % de vapeur. À l’horizontale, chaque pas représente dix fois plus de matière.",
+        "edge": "La chute est soudaine. À 100 m/s, la colonne du modèle monte encore à 31 km avec 165 000 t/s. Avec 175 000 t/s, à peine plus, elle s’arrête à 1,3 km et tombe. Un jet épais a, pour son contenu, moins de bord par où aspirer l’air, et son élan s’épuise avant. Quand une éruption se renforce, sa colonne peut donc s’effondrer.",
+        "sixteen": "Tant que la colonne tient, elle grandit lentement avec la force de l’éruption. Pour doubler la hauteur, il faut environ seize fois plus de matière : dans le modèle, elle monte à 5,5 km avec 100 t/s et à 11,4 km avec 1600 t/s."
+      },
+      "model": {
+        "start": "De la cheminée sort un mélange de roche finement broyée et de vapeur d’eau. Au début de la page, la vapeur ne fait que 4 % de la masse mais occupe plus de 99 % de l’espace. C’est la cendre qui alourdit le mélange.",
+        "density": "Voilà ce que pèse un mètre cube du mélange. La première partie est la place que prend le gaz : plus il est chaud et abondant, plus le mélange est léger. La seconde, la place des grains de cendre, compte à peine. Plus haut, l’air aspiré s’ajoute au gaz.",
+        "draws": "Au bord, des tourbillons entraînent l’air calme. La quantité Q qui traverse une hauteur en une seconde augmente donc vers le haut. On calcule avec la règle éprouvée la plus simple : l’air entre à une fraction fixe de la vitesse de la colonne. À la cheminée, où le mélange du début de la page est quatre fois plus dense que l’air, c’est le double, et un peu moins là où il est plus léger que lui.",
+        "push": "Tant que le mélange est plus lourd que l’air, son poids freine le jet. Dès qu’il est plus léger, la poussée d’Archimède l’entraîne. Le signe de la parenthèse décide donc si la colonne perd ou gagne de l’élan.",
+        "measured": "Cette formule n’est pas démontrée mais ajustée à 130 éruptions observées (Aubry et d’autres, 2023). Une éruption donnée s’en écarte beaucoup, typiquement de moitié environ. Le modèle d’ici est un peu au-dessus de la moyenne : 29,5 au lieu de 26 km au début de la page.",
+        "stops": "En haut, la montée s’arrête d’elle-même. La colonne refroidit parce qu’elle se dilate et prend de l’air froid, et dans la stratosphère l’air alentour redevient plus chaud. Dans l’éruption du début, le mélange pèse autant que son entourage à 20 km. L’élan le porte encore plus haut, puis il s’étale en parapluie.",
+        "real": "L’éruption du début imite celle d’El Chichón, au Mexique, le 4 avril 1982 : d’après les cendres déposées, on a déduit de 28 à 32 km de hauteur et de 100 000 à 230 000 t/s. Pour ces quantités, le modèle donne de 25 à 31 km. Les vraies colonnes sont rarement si calmes : le vent les incline et les gros morceaux tombent en route.",
+        "to_balloon": "Lui aussi est porté par l’air chaud, mais dans une enveloppe :",
+        "to_chimneydraft": "La même colonne légère et chaude, dans une maison :"
+      },
+      "computed": {
+        "steps": "La page calcule la colonne pas à pas depuis la cheminée, en tenant les comptes de la masse, de l’élan et de la chaleur. Un pas mesure au plus 50 m. Là où la vitesse tombe à zéro, c’est la fin. Si le mélange a été plus léger que l’air en chemin, la colonne compte comme montée, sinon comme retombée.",
+        "energy": "Chaleur, mouvement et hauteur se comptent ensemble. À chaque mètre ne s’ajoute que ce que l’air froid apporte du dehors. De E on tire la température à chaque hauteur.",
+        "alpha": "Le nombre le moins sûr est la rapidité avec laquelle la colonne aspire l’air. Les expériences donnent des valeurs entre environ 0,07 et 0,17 ; la page prend partout α = 0,1. Avec 0,07, la colonne du début atteindrait 35 km, avec 0,13 seulement 26 km. La vitesse nécessaire change aussi.",
+        "compared": "Un programme de recherche (FPLUME, 2016) a trouvé pour cette même nuit à El Chichón, avec le vent d’alors, 28 km au-dessus de la mer pour 270 000 t/s. La montagne fait environ 1,2 km de haut, cela donne donc quelque 27 km au-dessus d’elle. Sans vent, la page obtient 31,8 km au-dessus de la cheminée pour cette quantité.",
+        "left_out": "Absents du modèle : le vent, l’humidité de l’air, qui donne encore de la chaleur en se condensant, la cendre qui tombe en route, la surpression dans la cheminée et l’altitude du volcan ; ici, la cheminée est au niveau de la mer. Ce qui retombe n’est pas calculé non plus. Cela peut prendre de l’air au sol et remonter en un second nuage."
+      },
+      "symbols": {
+        "rho": "densité du mélange",
+        "n": "part de la vapeur dans la masse",
+        "R": "constante de gaz de la vapeur, 461,5",
+        "T": "température du mélange",
+        "p": "pression de l’air à cette hauteur",
+        "rhop": "densité des grains de cendre, 2400",
+        "Q": "masse qui traverse cette hauteur en une seconde",
+        "z": "hauteur au-dessus de la cheminée",
+        "r": "rayon de la colonne",
+        "rhoa": "densité de l’air voisin",
+        "ue": "vitesse à laquelle l’air entre",
+        "alpha": "fraction de la vitesse de la colonne, ici 0,1",
+        "u": "vitesse de la colonne",
+        "g": "accélération de la pesanteur",
+        "H": "hauteur de la colonne",
+        "Q0": "cendres et vapeur sorties en une seconde",
+        "E": "énergie qui traverse cette hauteur en une seconde",
+        "ca": "chaleur massique de l’air, 1000",
+        "Ta": "température de l’air voisin",
+        "c": "chaleur massique du mélange"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ashcloud_rho": "densité du mélange",
+        "ashcloud_n": "part de la vapeur dans la masse",
+        "ashcloud_R": "constante de gaz de la vapeur, 461,5",
+        "ashcloud_T": "température du mélange",
+        "ashcloud_p": "pression de l’air à cette hauteur",
+        "ashcloud_rhop": "densité des grains de cendre, 2400",
+        "ashcloud_g": "accélération de la pesanteur",
+        "ashcloud_H": "hauteur de la colonne",
+        "ashcloud_Q0": "cendres et vapeur sorties en une seconde",
+        "ashcloud_ca": "chaleur massique de l’air, 1000",
+        "ashcloud_Ta": "température de l’air voisin",
+        "ashcloud_c": "chaleur massique des cendres et de la vapeur à la cheminée",
+        "ashcloud_T0": "température à la cheminée",
+        "ashcloud_u0": "vitesse à la cheminée",
+        "ashcloud_h": "hauteur d’un jet sans air",
+        "ashcloud_a": "air pour chaque kilogramme sorti de la cheminée",
+        "ashcloud_Ra": "constante de gaz de l’air, 287,05",
+        "ashcloud_H12": "hauteurs des deux colonnes",
+        "ashcloud_Q12": "quantités par seconde, 100 et 1600 t/s"
+      },
+      "cases": {
+        "ashcloud": {
+          "density": {
+            "title": "Le mélange à la cheminée : 4,88 kg/m³",
+            "setting": "200 000 t/s, 350 m/s, 4 % de vapeur, 850 °C, comme au début.",
+            "reads": "Place de la vapeur plus place de la cendre, pour un kilogramme.",
+            "why": "Vérifie que la colonne commence plus lourde que l’air : quatre fois les 1,2 kg/m³ au niveau de la mer."
+          },
+          "throw": {
+            "title": "L’élan seul : 6,2 km",
+            "setting": "200 000 t/s, 350 m/s, 4 % de vapeur, 850 °C, comme au début.",
+            "reads": "Vitesse au carré sur deux fois l’accélération de la pesanteur.",
+            "why": "Montre que la poussée de la cheminée n’explique pas les 29,5 km."
+          },
+          "floats": {
+            "title": "Un tiers d’air suffit",
+            "setting": "200 000 t/s, 350 m/s, 4 % de vapeur, 850 °C, comme au début.",
+            "reads": "En haut : la chaleur se partage entre mélange et air. En bas : il prend alors autant de place que la même masse d’air extérieur.",
+            "why": "Vérifie l’endroit où la colonne commence à flotter. La page donne 3 % de plus, car le mélange y monte encore vite : une partie du mouvement n’est pas encore devenue de la chaleur ; le calcul à la main compte tout comme chaleur.",
+            "step": "La source donne la densité et les chaleurs massiques. En portant T de la ligne du haut dans celle du bas, il reste une équation en a seul ; sa solution est 0,302. À la main, tout est pris au niveau de la mer et sans la place des grains de cendre."
+          },
+          "sixteen": {
+            "title": "Seize fois plus, deux fois plus haut",
+            "setting": "1600 t/s contre 100 t/s, le reste comme au début.",
+            "reads": "La hauteur croît comme la racine quatrième de la quantité.",
+            "why": "Vérifie comment la hauteur croît avec la force. La règle vaut pour un air stratifié régulièrement ; la page prend la stratification réelle et trouve 2,08 fois."
+          },
+          "chichon": {
+            "title": "El Chichón, 4 avril 1982 : 27 km au-dessus de la montagne",
+            "setting": "270 000 t/s, 350 m/s, 4 % de vapeur, 850 °C.",
+            "reads": "Hauteur et quantité trouvées par le programme de recherche FPLUME : 28 km au-dessus de la mer, moins les 1,2 km de la montagne.",
+            "why": "Compare le modèle entier à un autre, plus complet. La page mesure depuis la cheminée et donne 19 % de plus. Une raison est sans doute que l’autre tient compte du vent de cette nuit et d’une aspiration variable, absents ici."
+          },
+          "average": {
+            "title": "La moyenne de 130 éruptions : 25,9 km",
+            "setting": "200 000 t/s, 350 m/s, 4 % de vapeur, 850 °C, comme au début.",
+            "reads": "La formule ajustée aux observations, pour 200 000 t/s.",
+            "why": "Compare le modèle à la nature. Il est 14 % au-dessus de la moyenne. C’est peu face à la dispersion : une éruption s’écarte typiquement de 53 % de la formule."
+          }
+        }
+      }
+    }
+  }
+}

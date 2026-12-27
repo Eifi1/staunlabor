@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "cyclotron": {
+      "view_machine": "Két üreges félből álló korong felülről, benne egy részecske egyre tágabb félkörökön",
+      "view_chart": "Vonal: mennyire hajtja vagy fékezi a részecskét az egyes lökés",
+      "view_circles": "Három részecske három körön, egy vonalban, a külső a leggyorsabb",
+      "at": {
+        "machine": "Egy nagy mágnes pólusai között lapos, légüres kamra fekszik. Benne egy korong két üreges fele van, köztük keskeny réssel. Szinte a közepén indul egy töltött részecske, például egy proton, a hidrogénatom magja.",
+        "push": "A résben olyan feszültség van, amely folyton irányt vált. Valahányszor a részecske átlépi a rést, lökést kap. Közben a mágnes félkörön visszavezeti a réshez.",
+        "guess": "Tippeljen előbb: a részecske egyre gyorsabb. A feszültségnek is egyre gyorsabban kell váltania?"
+      },
+      "play": {
+        "title": "Lökés ütemre",
+        "hint": "Nézze meg először a kis gépet. Azután válassza a nagyot: mi kell ahhoz, hogy a részecske ott is elérje a szélét?",
+        "size": "Gép",
+        "sizes": {
+          "small": "Kicsi",
+          "large": "Nagy"
+        },
+        "field": "Mágneses tér",
+        "fields": {
+          "uniform": "Mindenhol egyforma",
+          "growing": "Kívül erősebb"
+        },
+        "particle": "Részecske",
+        "particles": {
+          "proton": "Proton",
+          "deuteron": "Deuteron",
+          "alpha": "Alfa-részecske"
+        },
+        "pace": "Lefutás",
+        "paces": {
+          "beat": "Ütemre",
+          "whole": "Az egész 10 s alatt"
+        },
+        "captions": {
+          "beat": "Felülnézet, a mágnes nélkül. A + és − jel mutatja a két fél töltését. Itt egy oda-vissza váltás egy másodperc, a valóságban {{swing}} ns, azaz ennyi milliárdod másodperc.",
+          "whole": "Felülnézet, a mágnes nélkül. A vastag kör mutatja, meddig jutott a részecske. Sok körnél nem mindegyik látszik. A valóságban a feszültség egy oda-vissza váltása {{swing}} ns, azaz ennyi milliárdod másodperc."
+        },
+        "gap": "Feszültség a résben",
+        "gap_hint": "A feszültség legnagyobb értéke. 4 kV-nál egy lökés egy protonnak vagy deuteronnak legfeljebb 4 keV energiát ad, a kétszeres töltésű alfa-részecskének 8 keV-ot.",
+        "tuned": "Az ütem elhangolása",
+        "tuned_hint": "Ennyivel gyorsabban vált a feszültség, mint ahogy egy lassú részecske körbeér. A mínusz azt jelenti: lassabban.",
+        "strength": "Tér középen",
+        "strength_hint": "Erősebb térben szűkebbek a körök és gyorsabb az ütem.",
+        "radius": "A kamra sugara",
+        "radius_hint": "Ha egy kör akkora, mint a kamra, a részecske elérte a szélét.",
+        "top_tile": "Legnagyobb energia",
+        "radius_tile": "A kör sugara ekkor",
+        "share_tile": "A fénysebesség része",
+        "pushes_tile": "Lökések addig",
+        "time_tile": "Idő addig",
+        "beat_tile": "Egy lassú részecske üteme",
+        "turn_tile": "A részecske üteme ekkor",
+        "ceiling_tile": "Határ elhangolás nélkül",
+        "ceiling_none": "nincs: minden kör ugyanannyi ideig tart",
+        "edge_tile": "Egy szélső kör energiája",
+        "edge_none": "Ehhez olyan gyorsnak kellene lennie, mint a fény",
+        "status": {
+          "running": "A részecske úton van.",
+          "edge": "Elérte a szélét. Lökések: {{pushes}}. A részecske energiája most {{energy}}, sebessége a fénysebesség {{share}} %-a.",
+          "slipped": "Kiesett az ütemből. A részecske {{energy}} energiánál és {{radius}} sugarú körnél nem jutott tovább. Utána a feszültség újra lefékezte.",
+          "still": "{{pushes}} lökés után a számítás megáll. A részecske még kering, {{energy}} energiával, {{radius}} sugarú körön."
+        }
+      },
+      "scene": {
+        "pushes": "Lökések:"
+      },
+      "chart": {
+        "push": "Lökés a teljes feszültség arányában",
+        "drives": "hajt",
+        "brakes": "fékez",
+        "count": "Lökések:",
+        "caption": "Minden lökés az indulástól a végéig. Az 1-nél a részecske pontosan ütemre érkezik. A nullavonal alatt a feszültség fékezi."
+      },
+      "circles": {
+        "caption": "Három proton a kis gépben. A külső háromszor akkora utat tesz meg, mint a belső, háromszor akkora sebességgel. Fél körhöz mindháromnak 62 ns kell."
+      },
+      "model": {
+        "intro": "A mágneses tér nem gyorsítja a részecskét, csak oldalra téríti. Így lesz belőle kör. A gyorsabb részecske nagyobb körön fut.",
+        "beat": "Ennyiszer ér körbe egy lassú részecske másodpercenként. A sebesség és a sugár nem szerepel benne: az ütem akkor is ugyanaz marad, ha a részecske gyorsul.",
+        "beat_numbers": "A kis gépben, 0,525 T térben egy proton másodpercenként 8,0 milliószor ér körbe. Ez a tér Ernest Lawrence, a ciklotron feltalálója szabadalmában szerepel. Ott egy 37,5 m hosszú rádióhullámmal hozta ütembe a protonokat.",
+        "push": "Minden lökés annyi energiát ad, amennyit a feszültség abban a pillanatban kínál. Ha a részecske éppen a legnagyobb értéknél lépi át a rést, φ nulla, és a lökés teljes.",
+        "edge": "Ennyi energiája van egy lassú részecskének egy r sugarú körön. A feszültség nem szerepel benne: kisebb feszültséggel csak több lökés kell.",
+        "edge_numbers": "A kis gép sugara és feszültsége választott érték: 11,5 cm és 4 kV. A proton 44 lökés után éri el a szélét, 2,7 milliomod másodperc alatt. Ekkor 176 keV energiája van. Egy kiloelektronvolt, röviden keV, az az energia, amelyet egy proton 1000 volttól kap. Így lett 4000 voltból 176 000.",
+        "fast_intro": "Az ütem csak lassú részecskéknél marad teljesen egyforma. Minél közelebb jut egy részecske a fénysebességhez, annál lomhább lesz, és annál tovább tart egy kör.",
+        "fast": "Az energiával nő a γ, és ritkulnak a körök. Egy 29 MeV, azaz 29 millió elektronvolt energiájú protonnál 3 %-kal van belőlük kevesebb.",
+        "large": "Ennyi már elég. A nagy gép sugara 4,5 m, a résben 1,4 millió volt van. Az egyenletes térben a proton mégis csak 29 MeV energiáig és egy 1,4 m sugarú körig jut. Minden körben kicsit később ér a réshez, míg végül a feszültség már váltott, és fékezi.",
+        "growing": "A megoldás olyan tér, amely kifelé erősödik, éppen annyira, amennyire a részecske lomhább lesz. Akkor minden kör megint ugyanannyi ideig tart. A modellben a proton így eléri a szélét, 595 MeV energiával és a fénysebesség 79 %-ával.",
+        "psi": "A minta a svájci Villigenben működő Paul Scherrer Intézet gyűrűs ciklotronja. Ott a protonok 72 MeV energiával, 2,1 m sugárnál lépnek be, és 4,5 m-nél, 590 MeV energiával hagyják el a gépet. A valódi ciklotron nyolc mágnesből álló gyűrű, köztük négy gyorsítóval. Az oldal egész koronggal, egyetlen réssel és nyugalomból induló részecskével számol."
+      },
+      "computed": {
+        "system": "Két lökés között a pálya félkör, és arra kész képletek vannak. Az oldal ezért lökésről lökésre számol. Minden lökés után az energiából következik, mennyit késik a részecske a következőnél.",
+        "slip": "Ennyivel esik ki a részecske az ütemből minden fél körben. A δ megmondja, mennyire van elhangolva az ütem. A kifelé növekvő térben a γ kiesik.",
+        "ceiling_intro": "Sok kis lökésnél az egyenletes térben ebből egy határ adódik. Akkor érvényes, ha a feszültség pontosan egy lassú részecske ütemében vált. Ezt a képletet itt vezettük le.",
+        "ceiling": "Négyszer akkora feszültség csak kétszer annyi energiát ad.",
+        "tuned": "Egy fogással tovább lehet jutni: a feszültség váltson kicsit túl lassan. Akkor a részecske előbb túl korán érkezik, behozza a hibát, és csak azután késik. A nagy gépben 3 %-kal lassabb ütem a modellben 29 helyett 70 MeV energiát ad.",
+        "left_out": "Kimaradt a rés szélessége, a gázmaradék és a részecskék egymás közti taszítása. Egy egyszerű ciklotronnak ráadásul kifelé kissé gyengülő tér kell, különben a nyaláb elhagyja a síkját. Ettől hamarabb kiesik az ütemből. A CERN gyorsítóiskolájának egyik előadása protonokra körülbelül 10 MeV határt ad meg. Az egyenletes tér számai tehát itt túl kedvezőek."
+      },
+      "sweet": {
+        "answer": "Sok kis lökést adnak nekik a megfelelő pillanatban, egyetlen nagy helyett. Ehhez egy mágnes újra meg újra ugyanoda vezeti vissza őket.",
+        "same": "A feszültség makacsul tarthatja ugyanazt az ütemet. A kétszer olyan gyors részecske kétszer akkora körön fut. Az út és a sebesség egyformán nő, ezért a kör ugyanannyi ideig tart.",
+        "limit": "Ez addig igaz, amíg a részecske sokkal lassabb a fénynél. Azután minden kör kicsit tovább tart. A részecske egyre később ér a réshez, és a végén a feszültség hajtás helyett fékez.",
+        "beam_link": "Ugyanez az ütem egy látható nyalábban:"
+      },
+      "symbols": {
+        "f0": "egy lassú részecske körei másodpercenként",
+        "q": "a részecske töltése",
+        "B": "mágneses tér, a növekvő térben a középső",
+        "m": "a nyugvó részecske tömege",
+        "En": "energia az n-edik lökés után",
+        "U": "legnagyobb feszültség a résben",
+        "phi": "mennyire van ütemen kívül a részecske az n-edik lökésnél",
+        "E": "a részecske mozgási energiája",
+        "r": "a kör sugara",
+        "f": "körök másodpercenként",
+        "gamma": "ennyiszer lesz lomhább a részecske",
+        "c": "fénysebesség",
+        "delta": "az ütem elhangolása, a 0,01 azt jelenti: 1 %-kal gyorsabb",
+        "gamma_n": "γ az n-edik lökés után",
+        "Emax": "legnagyobb energia elhangolás nélkül"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cyclotron": {
+          "wave": {
+            "title": "A szabadalom rádióhulláma: 37,5 m",
+            "setting": "A kis gép: egy proton 0,525 T térben.",
+            "reads": "Ilyen hosszú az a rádióhullám, amely a proton ütemében rezeg.",
+            "why": "Az ütemet Lawrence szabadalmával ellenőrzi. A mai állandókkal 37,46 m jön ki, a szabadalom három számjegyet ad meg."
+          },
+          "edge": {
+            "title": "Energia a kis gép szélén",
+            "setting": "Egy proton 0,525 T térben, 11,5 cm sugarú körön.",
+            "reads": "Ennyi energia tartozik ehhez a körhöz, amíg a részecske lassú.",
+            "why": "A szélső energiát ellenőrzi. Az oldal itt is γ-val számol, ezért valamivel kevesebb mint egy tízezreddel kisebb értéket kap."
+          },
+          "slower": {
+            "title": "A gyors protonok ritkábban érnek körbe",
+            "setting": "A nagy gép az egyenletes térben, ahol a proton a leggyorsabb.",
+            "reads": "Így függnek össze a körök, a tér és a sugár, a fénysebesség közelében is.",
+            "why": "Más úton ellenőrzi, hogy a γ jól szerepel-e az ütemben. Másodpercenként 8,38 helyett 8,13 millió kör."
+          },
+          "injected": {
+            "title": "72 MeV a fénysebesség 37 %-a",
+            "setting": "Egy proton, ahogy a Paul Scherrer Intézet nagy gyűrűjébe belép.",
+            "reads": "Így következik a sebesség az energiából.",
+            "why": "A sebességet az intézet adatával ellenőrzi. Az oldal 37,1 %-ot számol."
+          },
+          "ring": {
+            "title": "4,5 m sugárnál: 590 MeV",
+            "setting": "A nagy gép a kifelé növekvő térrel.",
+            "reads": "Ha minden kör ugyanannyi ideig tart, a sugár úgy nő, mint a sebesség.",
+            "why": "A növekvő teret egy valódi gépen ellenőrzi. Az oldal 595 MeV-ot kap, majdnem 1 %-kal többet. A 2,1 m sugár csak két számjegyre ismert, ezért 5 % a megengedett eltérés.",
+            "step": "Az intézet megadja az energiát és a sugarat a belépésnél és a kilépésnél. A belépésből, 72 MeV 2,1 m-nél, következik a középső tér: 0,55 T. Ezzel a térrel számítja ki az oldal a 4,5 m-hez tartozó energiát."
+          },
+          "ceiling": {
+            "title": "A határ az egyenletes térben",
+            "setting": "A nagy gép csak 10 kV feszültséggel a résben, hogy sok lökés legyen.",
+            "reads": "Legfeljebb ennyi energia lehetséges, ha a feszültség egy lassú részecske ütemében vált.",
+            "why": "Az egész futást, 320 egymás utáni lökést, egyetlen képlettel ellenőrzi. Mindkettő 2,44 MeV.",
+            "step": "A forrás megmondja, mennyit ad egy lökés, és mennyire viszi ki egy kör a részecskét az ütemből. Az egyiket a másikkal elosztva és minden lökésre összeadva sin φ = π·E²/(2·q·U·m·c²) adódik. A sin φ = 1 értéknél kezdődik a fékezés."
+          }
+        }
+      },
+      "symbols": {
+        "cyclotron_lambda": "a rádióhullám hossza",
+        "cyclotron_c": "fénysebesség",
+        "cyclotron_f0": "egy lassú részecske körei másodpercenként",
+        "cyclotron_m": "a nyugvó részecske tömege",
+        "cyclotron_q": "a részecske töltése",
+        "cyclotron_B": "mágneses tér",
+        "cyclotron_E": "mozgási energia",
+        "cyclotron_r": "a kör sugara",
+        "cyclotron_f": "körök másodpercenként",
+        "cyclotron_v": "a részecske sebessége",
+        "cyclotron_gamma": "ennyiszer lesz lomhább a részecske",
+        "cyclotron_v12": "sebesség a belépésnél és a kilépésnél",
+        "cyclotron_r12": "sugár a belépésnél és a kilépésnél",
+        "cyclotron_Emax": "legnagyobb energia",
+        "cyclotron_U": "legnagyobb feszültség a résben"
+      }
+    }
+  }
+}

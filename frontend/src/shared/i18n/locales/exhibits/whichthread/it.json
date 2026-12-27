@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "whichthread": {
+      "at": {
+        "ball": "Una sfera pende da un filo. Sotto la sfera pende un secondo filo uguale, e una mano lo tira, sempre più forte e in modo uniforme. A un certo punto uno dei due fili si spezza.",
+        "you": "Tiri una volta piano e una volta con uno strappo, e confronti. Poi cerchi il limite con il cursore: quanto dev’essere rapido il tiro perché si spezzi il filo sotto? Aiuta una sfera più pesante?",
+        "real": "Tutto è calcolato, non misurato. Una mano vera non tira mai in modo del tutto uniforme, e non tutti i pezzi di filo reggono lo stesso."
+      },
+      "view_scene": "Una sfera tra due fili sotto un soffitto, in basso tira una mano. A destra due barre: quanto porta ora ogni filo e quanto regge",
+      "view_forces": "La forza nei due fili dall’inizio del tiro allo strappo, con la linea a cui un filo si spezza",
+      "view_border": "Mappa: durata del tiro verso destra, massa della sfera verso l’alto. A sinistra la zona in cui si spezza il filo sotto, con una punta verso destra a poco più di mezzo chilogrammo, e in basso un secondo campo stretto per le sfere leggere",
+      "scene": {
+        "upper": "filo sopra",
+        "lower": "filo sotto",
+        "holds": "si spezza a {{force}} N"
+      },
+      "chart": {
+        "upper": "filo sopra",
+        "lower": "filo sotto",
+        "axis_force": "forza, in N",
+        "axis_time": "tempo, in s",
+        "caption": "Quanto portano i due fili finché uno si spezza. Tratteggiato: quanto regge ciascuno. Quello sopra parte dal peso della sfera, quello sotto da zero."
+      },
+      "trick": {
+        "axis_mass": "massa della sfera, in kg",
+        "axis_pull": "durata del tiro, in s",
+        "lower": "si spezza sotto",
+        "upper": "si spezza sopra",
+        "caption": "Quale filo si spezza, con filo da cucito lungo 50 cm. Nelle zone colorate è quello sotto. Verso destra il tiro è più lento; ogni passo della scala vale poco più del triplo."
+      },
+      "play": {
+        "title": "Tirare",
+        "hint": "Scelga piano o con uno strappo, o regoli il tiro da sé. All’inizio l’immagine è ferma alla fine di un tiro lento.",
+        "caption": "Le barre mostrano quanto porta ogni filo; la parte grigia è il peso della sfera. L’allungamento dei fili è giusto rispetto alla loro lunghezza, sfera e mano sono uno schizzo. L’immagine si ferma quando un filo si spezza.",
+        "hands": {
+          "slow": "Tirare piano",
+          "jerk": "Dare uno strappo"
+        },
+        "at": "Momento",
+        "at_hint": "A mano lungo il tiro: 0 % è l’inizio, 100 % il momento in cui un filo si spezza.",
+        "pull": "Durata del tiro",
+        "pull_hint": "Il tempo che serve alla mano per tirare forte quanto regge un filo. Se si spezza quello sopra, finisce prima.",
+        "mass": "Massa della sfera",
+        "mass_hint": "Una sfera più pesante ha più inerzia, ma carica di più il filo sopra già prima del tiro.",
+        "length": "Lunghezza di ogni filo",
+        "length_hint": "Un filo più lungo si allunga di più prima di spezzarsi. Perciò la sfera vi oscilla più lentamente.",
+        "thread": "Filo",
+        "threads": {
+          "sewing": "Filo da cucito, 12 N",
+          "fishing": "Lenza, 30 N"
+        },
+        "tiles": "Questo tiro",
+        "border_tile": "Limite",
+        "border_note": "i tiri più brevi spezzano il filo sotto",
+        "border_again": "i tiri più brevi spezzano quello sotto; quelli più lenti di nuovo, in finestre strette ({{more}}), la prima da {{from}} a {{to}} s",
+        "swing_tile": "Un’oscillazione della sfera",
+        "swing_note": "su e giù al filo sopra",
+        "snap_tile": "Si spezza dopo",
+        "upper_tile": "Sopra, quando si spezza",
+        "lower_tile": "Sotto, quando si spezza",
+        "ball_tile": "La sfera è scesa di",
+        "film_tile": "Rallentatore",
+        "status": {
+          "start": "La mano non tira ancora: il filo sopra porta i {{weight}} N della sfera, quello sotto nulla.",
+          "pulling": "Dopo {{time}} s il filo sopra porta {{upper}} N, quello sotto {{lower}} N. Ciascuno si spezza a {{holds}} N.",
+          "upper": "Il filo sopra si spezza dopo {{time}} s. In quel momento porta {{holds}} N e la mano tira con {{lower}} N.",
+          "lower": "Il filo sotto si spezza dopo {{time}} s. In quel momento porta {{holds}} N, quello sopra {{upper}} N.",
+          "again": "Il filo sotto si spezza dopo {{time}} s, anche se un tiro un po’ più rapido può spezzare quello sopra: la sfera oscilla e proprio ora è in ritardo sul tiro. Quello sopra porta {{upper}} N."
+        }
+      },
+      "sweet": {
+        "trick": "Il filo sotto porta solo quanto tira la mano. Quello sopra porta il peso della sfera e in più il tiro, ma solo nella misura in cui la sfera cede: deve scendere per allungarlo. Se si tira piano, ne ha il tempo. Il filo sopra porta allora sempre più di quello sotto e si spezza per primo.",
+        "time": "Con uno strappo non ha questo tempo. Se il tiro dura 50 ms, la sfera da 500 g è scesa di appena 1,0 cm quando il filo si spezza. Dei 12 N della mano ne sono arrivati sopra 1,6 N. L’orologio è la sfera stessa: perché lo strappo riesca, in questo modello il tiro deve finire prima che la sfera possa compiere mezza oscillazione, e con questa sfera già dopo un terzo.",
+        "mass": "Una sfera più pesante aiuta solo fino a un certo punto. Una leggera da 100 g cede in fretta: il limite è già a 0,070 s. Una da 1,2 kg cede lentamente, ma con 11,8 N pesa già quasi quanto regge il filo: il limite è a 0,029 s. Il limite più lontano è quello di una sfera da 0,54 kg. Pesa il 44 % di quanto regge il filo. Con sfere leggere anche alcuni tiri più lenti spezzano il filo sotto; se ne parla più avanti.",
+        "best": "Fin qui arriva il limite con la sfera migliore. Conta ormai solo quanto si allunga un filo prima di spezzarsi. Per il filo da cucito sono 7,1 cm, quindi 0,114 s."
+      },
+      "model": {
+        "intro": "Il modello prende i due fili come molle uguali senza massa. Fino alla forza di rottura si allungano in proporzione alla forza. Il tiro della mano cresce in modo uniforme.",
+        "forces": "Il filo sotto porta il tiro della mano. Quello sopra porta il peso e la forza con cui lo allunga la sfera scesa.",
+        "numbers": "Il filo da cucito regge 12 N, la sfera da 500 g pesa 4,9 N. Se il tiro dura 1 s, il filo sopra si spezza dopo 0,55 s, mentre la mano tira con appena 6,6 N. Se dura 50 ms, si spezza quello sotto, e quello sopra porta appena 6,5 N.",
+        "motion": "Il tiro accelera la sfera verso il basso, il filo sopra, allungato, la frena. Il peso non compare perché il filo sopra lo porta già da prima.",
+        "border": "Il filo sotto si spezza per primo se quello sopra, alla fine del tiro, è ancora sotto la sua forza di rottura. La grandezza u dice quanto dura il tiro rispetto all’oscillazione della sfera.",
+        "border_numbers": "Con i valori iniziali il limite è a 0,114 s. Un’oscillazione della sfera dura 0,34 s, quindi il limite ne è circa un terzo.",
+        "again": "Con sfere leggere la condizione vale di nuovo per alcuni tiri più lenti. Con 100 g, a 0,1 s si spezza il filo sopra, ma tra 0,167 e 0,210 s di nuovo quello sotto. La sfera infatti scende a gradini: una volta per oscillazione si ferma un istante, e poi resta in ritardo sul tiro. Non abbiamo trovato se qualcuno l’abbia misurato su fili veri.",
+        "tablecloth": "Anche qui conta quanto in fretta si tira:"
+      },
+      "computed": {
+        "system": "La sfera è un peso appeso a una molla, tirato da una forza crescente. La soluzione è una formula; non servono passi di tempo.",
+        "solution": "La sfera segue il tiro e oscilla attorno a questa linea retta. Poiché non torna mai indietro, la forza nel filo sopra non diminuisce mai.",
+        "snap": "Quando il filo sopra raggiunge la sua forza di rottura, e dove stanno i limiti, la pagina lo trova dimezzando più e più volte.",
+        "assumed": "Quanto reggono i fili e quanto si allungano viene da un articolo: un filo da cucito da 12 N e una lenza da 30 N. Che entrambi si allunghino in modo uniforme fino a spezzarsi è un’ipotesi. Un filo lungo il doppio è rigido la metà.",
+        "left_out": "Sono tralasciati l’attrito nel filo, che smorza l’oscillazione, la massa dei fili e l’onda che li percorre in uno strappo. I fili veri, poi, non si spezzano sempre alla stessa forza. Quel che succede dopo la rottura non è calcolato."
+      },
+      "symbols": {
+        "Fu": "forza nel filo sotto, il tiro della mano",
+        "Fo": "forza nel filo sopra",
+        "Fb": "forza a cui si spezza un filo",
+        "t": "tempo dall’inizio del tiro",
+        "tau": "durata del tiro, finché la mano tira con la forza di rottura",
+        "m": "massa della sfera",
+        "g": "accelerazione di caduta, 9,80665 m/s²",
+        "k": "costante elastica di un filo",
+        "x": "discesa della sfera",
+        "xdd": "accelerazione della sfera verso il basso",
+        "u": "durata del tiro, misurata sull’oscillazione della sfera; π è mezza oscillazione",
+        "omega": "pulsazione della sfera al filo sopra",
+        "taumax": "tiro più lungo che spezza il filo sotto con la sfera migliore",
+        "d": "allungamento di un filo quando si spezza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whichthread": {
+          "swing": {
+            "title": "0,34 s per un’oscillazione",
+            "setting": "La sfera da 500 g a 50 cm di filo da cucito.",
+            "reads": "Una voce d’enciclopedia dà la formula per un peso appeso a una molla. Una forza costante in più non cambia la durata.",
+            "why": "Verifica l’orologio della sfera, su cui si misura il limite."
+          },
+          "jerk": {
+            "title": "Limite a 0,063 s",
+            "setting": "La sfera più leggera, 50 g, a 1 m di lenza.",
+            "reads": "Un articolo dice quanto in fretta deve crescere il tiro perché si spezzi il filo sotto. Tralascia il peso.",
+            "why": "Verifica il limite tra strappo e tiro lento. È ammesso il 2 %, perché il peso della sfera qui è piccolo, ma non nullo."
+          },
+          "again": {
+            "title": "Da 0,130 s si spezza di nuovo quello sotto",
+            "setting": "La stessa sfera leggera, un tiro più lento.",
+            "reads": "Lo stesso articolo trova una seconda finestra: comincia quando il tiro cresce in fretta la metà che al limite.",
+            "why": "Verifica la prima finestra dei tiri più lenti. È ammesso il 2 %, perché l’articolo tralascia il peso."
+          },
+          "slow": {
+            "title": "Quello sopra si spezza dopo 0,55 s",
+            "setting": "I valori iniziali, un tiro di 1 s.",
+            "reads": "Il filo sopra porta il peso e la forza di richiamo, proporzionale all’allungamento fino alla rottura.",
+            "why": "Verifica il tiro lento.",
+            "step": "Il moto della sfera è calcolato in 4000 passi per tiro, finché il filo sopra porta 12 N. L’ultimo passo è dimezzato finché termina esattamente lì."
+          },
+          "border": {
+            "title": "Limite a 0,114 s",
+            "setting": "La sfera iniziale, un tiro appena sotto il limite.",
+            "reads": "Le stesse ipotesi: fili uguali, un tiro che cresce in modo uniforme.",
+            "why": "Verifica il limite con il peso della sfera.",
+            "step": "Per molti tiri tra 0,05 e 0,2 s il moto è calcolato a passi. Se il filo sopra si spezza prima della fine, il tiro era troppo lento, altrimenti abbastanza rapido. Così si stringe il limite."
+          },
+          "best": {
+            "title": "Con la sfera migliore 0,114 s",
+            "setting": "540 g a 50 cm di filo da cucito, un tiro appena sotto il limite.",
+            "reads": "Le stesse ipotesi: fili uguali, un tiro che cresce in modo uniforme.",
+            "why": "Verifica il tiro più lungo che spezza ancora il filo sotto.",
+            "step": "Nella condizione del limite si esprime la massa con u. La durata cresce allora con la radice di u per sen u. Dove questa è massima vale tan u = −u, che si risolve con il metodo di Newton."
+          }
+        }
+      },
+      "symbols": {
+        "whichthread_T": "durata di un’oscillazione della sfera",
+        "whichthread_tau": "durata del tiro, finché la mano tira con la forza di rottura",
+        "whichthread_omega": "pulsazione della sfera al filo sopra",
+        "whichthread_k": "costante elastica di un filo",
+        "whichthread_m": "massa della sfera",
+        "whichthread_g": "accelerazione di caduta, 9,80665 m/s²",
+        "whichthread_Fb": "forza a cui si spezza un filo",
+        "whichthread_x": "discesa della sfera",
+        "whichthread_xdd": "accelerazione della sfera verso il basso",
+        "whichthread_t": "tempo dall’inizio del tiro",
+        "whichthread_u": "durata del tiro, misurata sull’oscillazione della sfera"
+      }
+    }
+  }
+}

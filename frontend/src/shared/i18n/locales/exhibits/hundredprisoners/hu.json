@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "hundredprisoners": {
+      "at": {
+        "game": "Egy szekrénynek száz számozott fiókja van, mindegyikben egy cédula 1 és 100 közötti számmal, véletlenszerűen elosztva. A száz játékos mindegyikének van egy ilyen száma. Egymás után lépnek a szekrényhez, legfeljebb ötven fiókot kinyitnak, majd visszacsukják. A várakozóknak senki nem árulhat el semmit. A csapat csak akkor nyer, ha mind a százan megtalálják a számukat.",
+        "try": "A játék előtt a csapat megegyezhet egy tervben. Ha mindenki vaktában keres, a kör gyakorlatilag mindig elveszett. Próbálja ki ekkor a „Céduláról cédulára” tervet: mindenki a saját számát viselő fiókkal kezdi, aztán mindig azt nyitja ki, amelynek száma a cédulán áll."
+      },
+      "view_cabinet": "Szekrény számozott fiókokkal: a kinyitottakban látszik a cédula a számmal",
+      "view_loops": "A játékosok pontokként, hurkok szerint rendezve: teli, aki megtalálja a számát, különben üres",
+      "view_chart": "Diagram: milyen valószínű, hogy ennyi játékos találja meg a számát, mindkét tervvel",
+      "chart": {
+        "axis": "Ennyien találják meg a számukat",
+        "numbers": "céduláról cédulára",
+        "blind": "vaktában",
+        "round": "ez a kör",
+        "caption": "A cédulák összes lehetséges elrendezése együtt, csere nélkül: milyen valószínű, hogy éppen ennyien találnak. A jobb szélső oszlop a győzelem."
+      },
+      "play": {
+        "title": "Egy kör a szekrénynél",
+        "hint": "Váltson tervet, és hasonlítsa össze. Aztán keverjen újra, vagy játsszon száz kört egyszerre. Egy fiókra koppintva az ilyen számú játékos indul el.",
+        "caption": "A fiókok, amelyeket a {{player}}. számú játékos kinyit. Zöld: a saját számát viselő cédula.",
+        "loops_caption": "Minden pont egy játékos, minden csoport egy hurok; balra a hossza. Teli: megtalálja a számát. Bekarikázva: a {{player}}. számú játékos.",
+        "player": "Játékos száma",
+        "player_hint": "Kinek az útja látszik. A kör kimenetelén nem változtat.",
+        "tries": "Fiók fejenként",
+        "people": "Játékosok és fiókok",
+        "people_hint": "A játékosok számával a fejenkénti fiókok száma is újra a felére áll.",
+        "plan": "A csapat terve",
+        "plans": {
+          "numbers": "Céduláról cédulára",
+          "blind": "Vaktában"
+        },
+        "shuffle": "Újrakeverés",
+        "series": "{{rounds}} kör",
+        "swap": "Két cédula cseréje",
+        "tally": "Nyert körök az utolsó változtatás óta: {{won}} / {{rounds}}.",
+        "numbers_tile": "Győzelmi esély céduláról cédulára",
+        "blind_tile": "Győzelmi esély vaktában",
+        "average_tile": "Találók sok kör átlagában",
+        "longest_tile": "E kör leghosszabb hurka",
+        "status": {
+          "running": "A {{player}}. számú játékos fiókokat nyit …",
+          "numbers_won": "Megnyerve: mind a {{people}} játékos megtalálja a számát. Leghosszabb hurok: {{longest}}, megengedett: {{tries}}.",
+          "numbers_lost": "Elveszett: {{people}} játékosból {{found}} találja meg a számát. Leghosszabb hurok: {{longest}}, megengedett: {{tries}}.",
+          "blind_won": "Megnyerve: mind a {{people}} játékos megtalálja a számát, mindenki a maga szerencséjével.",
+          "blind_lost": "Elveszett: {{people}} játékosból {{found}} találja meg a számát.",
+          "all_open": "Megnyerve, de nem nagy dolog: mindenki az összes fiókot kinyithatja.",
+          "player_finds": "A {{player}}. számú játékos {{steps}} fiók után megtalálja a számát.",
+          "player_fails": "A {{player}}. számú játékos {{steps}} fiókot nyit ki, és nem találja meg.",
+          "player_finds_first": "A {{player}}. számú játékos már az első fiókban megtalálja a számát.",
+          "player_fails_first": "A {{player}}. számú játékos csak egy fiókot nyithat ki, és nem találja meg.",
+          "swapped": "Kicserélve: a {{a}}. és a {{b}}. fiók cédulája."
+        }
+      },
+      "model": {
+        "intro": "A számítás teljesen véletlen elosztást tételez fel: a cédulák minden sorrendje egyformán valószínű. A csapatban annyi játékos van, ahány fiók.",
+        "blind": "Vaktában mindenkinek magának kell szerencséjének lennie. Feleannyi próbával, mint ahány fiók van, ez olyan, mint egy pénzfeldobás, és mind a száz érmének fejet kellene mutatnia: nagyjából 1,3 · 10³⁰ körből egyszer; ez egy 31 jegyű szám.",
+        "loops": "Céduláról cédulára másképp van. Minden fiók egy fiókra mutat, és mindegyikre pontosan egy mutat. Ezért az út mindig körbeér: a cédulák zárt hurkokat alkotnak. Aki a saját számával kezd, a jó hurokban jár, és annak utolsó fiókja visszamutat az elsőre. Ott van a saját cédulája. Mindenki tehát pontosan akkor nyer, ha egyik hurok sem hosszabb a megengedett fiókok számánál.",
+        "long": "Ennyire valószínű egy pontosan k fiókos hurok, ha a fiókok több mint felét tartalmazza. Ilyen hosszúból legfeljebb egy fér el.",
+        "sum": "A győzelem esélye az, ami marad, ha levonjuk az összes túl hosszú hurok esélyét. Száz fióknál és ötven próbánál ez 31,2 %. A képlet addig érvényes, amíg mindenki legalább a fiókok felét kinyithatja.",
+        "limit": "Ha mindenki a felét kinyithatja, az esély mindig 30,7 % fölött marad, még egymillió játékosnál is. Tíznél 35,4 %.",
+        "fewer": "A próbák száma sokat számít: 50 helyett 40 fiókkal száz ember még a körök 13,5 %-át nyeri meg, 60-nal a 49,2 %-át.",
+        "swap": "Ha előtte valaki minden fiókba belenézhet, és kicserélhet két cédulát, a fiókok felével biztos a győzelem. Egy csere két félre vágja a leghosszabb hurkot, és egyik fél sem hosszabb a megengedettnél.",
+        "mean": "Fordítva, aki ismeri a tervet, becsaphatja a csapatot: nem véletlenszerűen, hanem egyetlen hosszú hurokként rakja el a cédulákat. Ellene az segít, ha a fiókokat titokban és véletlenszerűen átszámozzák.",
+        "history": "A rejtvény a 100 rab problémájaként ismert. Peter Bro Miltersen és Anna Gál 2003-ban egy tudományos cikkben vetett fel egy rokon feladatot. Miltersen először arra számított, hogy több játékosnál az esély gyorsan nullához tart; kollégája, Sven Skyum mutatta meg neki a céduláról cédulára vezető utat. 2006-ban Eugene Curtin és Max Warshauer bebizonyította, hogy nincs jobb terv.",
+        "more": "Még egy eset, amikor rosszul becsüljük meg egy csoport esélyét:"
+      },
+      "computed": {
+        "order": "A böngésző minden körben véletlengenerátorral keveri meg a cédulákat, és fiókról fiókra követ minden játékost. Vaktában mindenki saját véletlen sorrendet kap, és egyik fiókot sem nyitja ki kétszer.",
+        "chart": "A mezőkben és a diagramon szereplő esélyek nem lejátszott körökből, hanem az összes elrendezésre vonatkozó számításból származnak. Ez akkor is érvényes, ha mindenki a felénél kevesebbet nyithat ki, és több hurok is túl hosszú lehet.",
+        "share": "A túl hosszú hurok nélküli elrendezések aránya, a kis szekrényektől a nagyokig: egy fiók hurka egyforma eséllyel 1, 2, … vagy s hosszú. Ha elég rövid, a többi fiókra ugyanaz a kérdés marad. A kezdet q₀ = 1.",
+        "left_out": "Minden emberi kimarad: senki sem számol el semmit, nem felejti el a tervet, és nem ad titkos jelet."
+      },
+      "sweet": {
+        "same": "A terv külön-külön senkit sem tesz szerencsésebbé. Céduláról cédulára is mindenki csak a körök felében találja meg a számát, ha a fiókok felét nyithatja ki.",
+        "average": "Átlagosan ennyien találják meg a számukat, mindkét tervvel ugyanannyian: ötven próbával százból ötvenen.",
+        "lumped": "A terv azonban másképp osztja el a szerencsét. Vaktában a körök 99,8 %-ában 35 és 65 közötti ember jár sikerrel, gyakorlatilag soha nem mindenki. Céduláról cédulára egy hurok minden tagjának együtt van szerencséje vagy együtt nincs: vagy mind a százan megtalálják a számukat, vagy legfeljebb 49-en. A diagramon közöttük rés tátong.",
+        "answer": "Lehet tehát száz embernek egyszerre szerencséje? Igen, ha a szerencséjük ugyanazon múlik: a leghosszabb hurkon. Ekkor tíz körből nagyjából hármat megnyernek, amit pedig elveszítenek, azt alaposan."
+      },
+      "symbols": {
+        "pb": "győzelmi esély, ha mindenki vaktában keres",
+        "m": "fiókok, amelyeket egy játékos kinyithat",
+        "n": "a játékosok és a fiókok száma",
+        "pk": "egy k hosszú hurok esélye",
+        "k": "egy hurok hossza, fiókokban",
+        "p": "győzelmi esély céduláról cédulára",
+        "ln": "természetes logaritmus",
+        "qs": "s cédula túl hosszú hurok nélküli elrendezéseinek aránya",
+        "s": "a kisebb szekrény fiókjainak száma",
+        "F": "átlagosan ennyien találják meg a számukat"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hundredprisoners_m": "fiókok, amelyeket egy játékos kinyithat",
+        "hundredprisoners_n": "a játékosok és a fiókok száma",
+        "hundredprisoners_pk": "egy k hosszú hurok esélye",
+        "hundredprisoners_k": "egy hurok hossza, fiókokban",
+        "hundredprisoners_p": "annak esélye, hogy mindenki megtalálja a számát",
+        "hundredprisoners_F": "átlagosan ennyien találják meg a számukat",
+        "hundredprisoners_whole": "az egyetlen hurok hossza a csere előtt",
+        "hundredprisoners_half": "mindkét fél hossza a csere után"
+      },
+      "cases": {
+        "hundredprisoners": {
+          "hundred": {
+            "title": "Száz fiók",
+            "setting": "100 játékos, fejenként 50 fiók, „Céduláról cédulára” terv.",
+            "reads": "Curtin és Warshauer (2006): 1 − (1/51 + 1/52 + … + 1/100), azaz 31,18 %.",
+            "why": "Azt a győzelmi esélyt ellenőrzi, amelyről ez az oldal szól."
+          },
+          "ten": {
+            "title": "Csak tíz",
+            "setting": "10 játékos, fejenként 5 fiók, „Céduláról cédulára” terv.",
+            "reads": "Curtin és Warshauer (2006): 893/2520, azaz 35,44 %.",
+            "why": "Ugyanezt az esélyt ellenőrzi egy kis szekrényen, amelynek törtje kézzel is kiszámítható."
+          },
+          "blind": {
+            "title": "Tízszer fej",
+            "setting": "10 játékos, fejenként 5 fiók, „Vaktában” terv.",
+            "reads": "Curtin és Warshauer (2006): mindenki 1/2 eséllyel találja meg a számát, a többiektől függetlenül. Tíz játékosnál ez 1/1024, azaz 0,098 %.",
+            "why": "A vaktában keresést olyan számmal ellenőrzi, amely még elképzelhető."
+          },
+          "six": {
+            "title": "Egy hatos hurok",
+            "setting": "10 játékos, fejenként 5 fiók, „Céduláról cédulára” terv.",
+            "reads": "Curtin és Warshauer (2006): minden hatodik elrendezésben van hat fiókból álló hurok, ez 16,7 %. Ekkor tízből pontosan négyen találják meg a számukat.",
+            "why": "A diagram egyetlen oszlopát ellenőrzi: a négy találónál állót."
+          },
+          "swap": {
+            "title": "Egy csere mindenkit megment",
+            "setting": "100 játékos, fejenként 50 fiók, „Céduláról cédulára” terv; minden cédula egyetlen hurokban, kettő kicserélve.",
+            "reads": "Mendlovic (2024): a leghosszabb hurkot kettévágó csere után nem marad 50-nél hosszabb. Így mind a 100 játékos megtalálja a számát.",
+            "why": "A cserét a legrosszabb elrendezésen ellenőrzi: nélküle itt senki sem találná meg a számát."
+          },
+          "average": {
+            "title": "Átlagban nem jobb",
+            "setting": "100 játékos, fejenként 30 fiók, „Céduláról cédulára” terv.",
+            "reads": "A „Random permutation statistics” (Wikipédia) alapján: egy játékos hurka 1-től 100-ig minden hosszúságot 1/100 eséllyel vesz fel. Átlagosan tehát 100-ból 30-an találják meg a számukat.",
+            "why": "Azt ellenőrzi, hogy a terv külön-külön senkit sem tesz szerencsésebbé, akkor sem, ha több hurok is túl hosszú lehet.",
+            "step": "Egy játékos akkor jár sikerrel, ha a hurka legfeljebb 30 hosszú: ez 100 egyformán valószínű hosszból 30, tehát 30/100. Száz ilyen esélyű játékos átlagosan 100 · 30/100 = 30 sikert ad, akkor is, ha a sikereik függnek egymástól."
+          }
+        }
+      }
+    }
+  }
+}

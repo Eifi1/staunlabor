@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "soapboat": {
+      "at": {
+        "dish": "Egy kerek tálban, tiszta vízen könnyű, lapos hajó fekszik. A farára egy kis szappan tapad. Amint a vízhez ér, a hajó elindul, motor és vitorla nélkül.",
+        "you": "Ön állítja be, milyen erősen hat a szappan, mekkora a hajó és milyen széles a tál. Szappan helyett kámfor is tapadhat a farra, egy anyag, amely a vízről újra elpárolog."
+      },
+      "view_dish": "Kerek tál felülről, benne a hajó a pályáján",
+      "view_pull": "A hajó felülről, nyilakkal a víz húzására elöl, hátul és oldalt",
+      "view_speed": "A hajó sebessége 40 másodpercen át",
+      "play": {
+        "title": "Indulhat",
+        "hint": "A hajó nyugton fekszik, amíg Ön el nem indítja. Az óra olyan gyorsan jár, mint a valóságban.",
+        "fuel": "A hajó farán",
+        "fuels": {
+          "soap": "Szappan",
+          "camphor": "Kámfor"
+        },
+        "caption": "Minél erősebben színezett a tál, annál több víz van befedve. Hogy a hajó körbe megy, és hogyan fest a nyoma, az rajz, nem számítás; a számítás egyenes útra szól.",
+        "at": "Idő az indulás óta",
+        "at_hint": "Az út egy pillanatának kiválasztása.",
+        "drop": "Gyengülés hátul",
+        "drop_hint": "Ennyivel húz kevésbé a víz hátul, a hajó szélességének minden méterén. A tiszta vízé 72,8 mN/m. A legtöbb szappan ezt nagyjából felezi; egy kámforhajónál 1,1 mN/m különbséget találtak.",
+        "width": "A hajó szélessége",
+        "width_hint": "Próbálja ki: változtat a szélesség a sebességen?",
+        "length": "A hajó hossza",
+        "length_hint": "Egy hosszabb hajó több vízen súrlódik.",
+        "draft": "Merülés",
+        "draft_hint": "Ilyen mélyen van a lapos fenék a vízben. Ebből adódik a súly: a hajó annyit nyom, mint a víz, amelyet kiszorít.",
+        "dish": "A tál átmérője",
+        "dish_hint": "Egy nagyobb tál később telik meg.",
+        "status": {
+          "still": "Hátul a víz ugyanúgy húz, mint elöl: a hajó a helyén marad.",
+          "ready": "A hajó indulásra kész. Elöl a víz ereje {{front}} mN, hátul {{back}} mN.",
+          "going": "Eltelt idő: {{at}} s, a hajó sebessége {{speed}} cm/s. Elöl a víz ereje {{front}} mN, hátul {{back}} mN.",
+          "coasting": "{{full}} s után az egész tál megtelt szappannal. Azóta a víz elöl és hátul egyformán húz, a hajó lendületből megy, sebessége {{speed}} cm/s.",
+          "stopped": "{{full}} s után az egész tál megtelt szappannal. A hajó gyakorlatilag áll."
+        },
+        "tiles": "A számok",
+        "push_tile": "Húzás előre",
+        "push_note": "induláskor, elöl mínusz hátul",
+        "steady_tile": "Egyensúlyi sebesség",
+        "steady_note": "ha elöl tiszta maradna a víz",
+        "skin_tile": "Súrlódás a fenéken",
+        "bow_tile": "Ellenállás az orrnál",
+        "drag_note": "ennél a sebességnél",
+        "boat_tile": "A hajó súlya",
+        "boat_note": "a felületből és a merülésből",
+        "start_tile": "Gyorsulás induláskor",
+        "full_tile": "A tál megtelik ennyi idő után",
+        "full_note": "A kámfor elég gyorsan eltűnik.",
+        "last_tile": "Tartós sebesség",
+        "last_note": "amíg a készlet tart",
+        "way_tile": "Út 40 s alatt",
+        "last_note_soap": "Addigra a tál megtelt."
+      },
+      "pull": {
+        "front": "elöl {{force}} mN",
+        "back": "hátul {{force}} mN",
+        "caption": "Az elülső és a hátsó nyíl azonos léptékű. Az oldalsó kicsik kioltják egymást."
+      },
+      "speed": {
+        "speed": "Sebesség (cm/s)",
+        "time": "Idő (s)",
+        "full": "tele",
+        "caption": "Vízszintes szaggatott: az a sebesség, amelynél a húzás és az ellenállás tiszta vízben egyenlő lenne. Függőleges szaggatott: a tál megtelt szappannal."
+      },
+      "sweet": {
+        "pull": "Ebben a modellben a szappan egyáltalán nem tol. A víz mindig húzza a hajó minden szélét, csak a húzások kioltják egymást. A szappan a hátsót gyengíti, és az elöl lévő tiszta víz győz. Ha már mindenütt szappan van, a különbség eltűnik, és az útnak vége, még ha a faron maradt is szappan.",
+        "width": "Gyorsabb egy szélesebb hajó? Ebben a modellben nem. Egy ötször olyan széles hajót ötször akkora erő húz, de ötször annyit is nyom, és ötször akkora az ellenállása. A szélesség kiesik.",
+        "no_width": "Húzás és ellenállás, mindkettő a szélesség egy méterére: a szélességből semmi sem marad. Csak a hátsó gyengülés, a hossz és a merülés számít.",
+        "light": "Gyorsabbá a kisebb merülés teszi: 0,5 mm helyett 1 mm merüléssel az egyensúlyi sebesség 25-ről 20,5 cm/s-ra csökken. A fele akkora gyengülés pedig a sebesség kétharmadát hagyja meg, mert az ellenállás a sebességgel meredeken nő.",
+        "to_oilfilm": "Milyen vékonyra és milyen messzire terül szét egy csepp a vízen:"
+      },
+      "model": {
+        "skin_intro": "A víz részecskéi egymást tartják. A felszínen ez húzásként érezhető, ez a felületi feszültség: erő a perem minden méterére. Tiszta, 20 °C-os víznél 72,8 mN/m. A víz tehát körös-körül húzza a hajót. Balra és jobbra ez kioltja egymást, elöl és hátul csak addig, amíg a víz a két végen egyforma.",
+        "pull": "Ami marad, az az elülső és a hátsó feszültség különbsége, szorozva a hajó szélességével.",
+        "soap": "A szappan részecskéi a felszínen gyűlnek össze, és gyengítik a feszültséget, a legtöbb szappannál nagyjából a felére. Az oldal elején látható, 3 cm széles hajón 1,08 mN marad előre. Ez 0,11 g súlya, a hajó pedig 0,9 g. Ennél többre a szappan nem képes: a modell felteszi, hogy a far teljes szélességében teljes erővel hat, és hogy az orr tiszta vízben van.",
+        "drag": "Az első sorban a víz súrlódása a lapos fenéken, Blasius szerint. A másodikban az orr ellenállása, amely feltartja a vizet maga előtt; az 1/2 szorzó a mi feltevésünk.",
+        "even": "A hajó addig gyorsul, amíg az ellenállás akkora nem lesz, mint a húzás. Tiszta vízben, az oldal eleji beállítással ez 25 cm/s-nál lenne, 0,61 mN súrlódással és 0,47 mN-nal az orrnál.",
+        "end": "Ilyen gyors nem marad. A szappan szétfut a vízen, és hamarosan elöl is gyengül a húzás. Egy 40 cm-es tálban 10 s után minden be van fedve, utána a hajó már csak lendületből megy, összesen 1,65 m-t. Ez a 10 s nem eredmény: a szappan terjedését azért választottuk ilyennek, mert Burton és szerzőtársai (2013) nagyjából ennyit adnak meg egy zárt edényben megtett útra.",
+        "camphor": "A kámfor sokkal gyengébben húzza a hajót, a modellben 3,0 cm/s-mal, de magától újra eltűnik a felszínről. Ezért a tál sosem telik meg: a modellben a végén 18 % marad befedve, és a hajó 2,7 cm/s-mal megy tovább, amíg a készlet tart.",
+        "real": "Az igazi szappanhajók többnyire lassabbak: Burton és szerzőtársai körülbelül 10 cm/s-ot adnak meg. Egy szilikonhajó viszont szappanszerű hajtóanyaggal 25 cm/s-ot ért el, annyit, mint a modell. Az erő sem ilyen egyszerű: ennél a hajónál valamivel nagyobb volt, mint a feszültségek különbsége szorozva a szélességgel. A szerzők ezt azzal magyarázzák, hogy a szappan a hajó alatti vizet is mozgásba hozza, és ez az áramlás magával viszi a hajót.",
+        "to_wineglass": "Ugyanez a különbség húzza itt fel a bort a pohár falán:",
+        "to_soap": "Miért ül a szappan a felszínen, és mit tesz még:"
+      },
+      "computed": {
+        "intro": "Az utat századmásodperces lépésekben számoljuk, nyugalomból indulva. Minden lépésben úgy változik a sebesség, ahogy a húzás és az ellenállás megköveteli.",
+        "motion": "A tömeg szorozva a gyorsulással a húzás mínusz az ellenállás. A húzásból hiányzik az a rész, amennyire a víz már be van fedve. A hajó tömege a kiszorított vízé.",
+        "cover": "A befedett rész nő azzal, amit a hajó lead, és csökken azzal, ami újra eltűnik. Mindennél több nem lehet befedve. Szappannál k nulla.",
+        "assumed": "Feltevés: a szappan másodpercenként 125 cm²-t fed be, a kámfor 4 cm²-t, és mindkettő azonnal egyenletesen oszlik el. Hogy a kámfor másodpercenként 0,018 arányban tűnik el, azt Suematsu és szerzőtársai mérték (2014, Shimokawa idézi); 56 s kell, míg valamivel több mint egyharmada marad.",
+        "left_out": "Kimaradt: az áramlás, amelyet maga a szappan indít el, a hajót megkerülve előrejutó szappan, a pálya kanyarjai és a hajó oldala. A hullámok is hiányoznak. A vízen egyik sem lassabb 23 cm/s-nál, egy gyorsabb hajó tehát kelthet hullámokat, és erőt veszít velük."
+      },
+      "symbols": {
+        "F": "előre ható erő",
+        "front": "felületi feszültség elöl",
+        "back": "felületi feszültség hátul",
+        "w": "a hajó szélessége",
+        "R": "a víz ellenállása",
+        "rho": "a víz sűrűsége, 1000 kg/m³",
+        "mu": "a víz viszkozitása, 0,001 Pa·s",
+        "L": "a hajó hossza",
+        "d": "merülés",
+        "v": "a hajó sebessége",
+        "m": "a hajó tömege",
+        "s": "a felszín befedett része",
+        "D": "a feszültség gyengülése a hajó faránál",
+        "c": "másodpercenként befedett terület",
+        "A": "a tál területe",
+        "k": "másodpercenként eltűnő rész"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soapboat": {
+          "pull": {
+            "title": "Egy szilikonhajóra ható erő",
+            "setting": "Gyengülés 46,8 mN/m, a hajó 4,5 cm hosszú, 1,86 cm széles, merülése 0,93 mm, a tál 70 cm.",
+            "reads": "Lyu és szerzőtársai egy 0,78 g-os szilikonhajót filmeztek. A kezdeti gyorsulásból 0,98 mN adódott; a feszültség szorozva a szélességgel becslésük szerint 0,87 mN.",
+            "why": "Az induláskori húzást egy mért erővel veti össze. 12 % megengedett, mert a modell, akárcsak a szerzők becslése, alatta marad. A szélesség nincs benne az olvasott szövegben; a 0,87 mN-ból számoltuk vissza."
+          },
+          "speed": {
+            "title": "25 cm/s csúcssebesség",
+            "setting": "Ugyanaz a szilikonhajó.",
+            "reads": "A 45 mm hosszú hajó csúcssebessége 250 mm/s volt.",
+            "why": "A sebességet egy méréssel veti össze. 2 % megengedett. Hogy ilyen jól egyezik, az szerencse is: az orrnál lévő szorzót mi választottuk, és ez egyetlen hajó."
+          },
+          "skin": {
+            "title": "Súrlódás a fenéken",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "Egy lapon a víz elöl súrlódik a legerősebben; hátrafelé a súrlódás a távolság négyzetgyökével csökken.",
+            "why": "Az egyensúlyi sebességnél fellépő súrlódást ellenőrzi.",
+            "step": "A feneket 1000 csíkra vágjuk, mindegyik a saját helyének súrlódásával. Együtt 0,61 mN-t adnak."
+          },
+          "steady": {
+            "title": "A húzás egyenlő az ellenállással",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "A hajó addig gyorsul, amíg az ellenállás ki nem egyenlíti a húzást. A legtöbb szappan felezi a feszültséget.",
+            "why": "Az egyensúlyi sebességet ellenőrzi.",
+            "step": "A szélesség egy méterére jutó húzást és ellenállást egyenlővé tesszük, és Newton módszerével a sebességre megoldjuk: 25,0 cm/s."
+          },
+          "camphor": {
+            "title": "A kámfor tovább hajt",
+            "setting": "Kámfor 1,1 mN/m-rel, a többi mint az elején.",
+            "reads": "Egy kámforhajót 4,2 µN hajtott, ez 1,1 mN/m-nek felel meg. A kámfor másodpercenként 0,018 arányban tűnik el.",
+            "why": "Azt a sebességet ellenőrzi, amelyet a kámfor tartósan fenntart.",
+            "step": "Hosszú távon annyi kámfor érkezik, amennyi eltűnik. A feltételezett másodpercenkénti 4 cm²-rel ez a tál 17,7 %-a. A húzás többi része 2,70 cm/s-ot tart fenn."
+          },
+          "way": {
+            "title": "Meddig jut a hajó",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "Zárt edényben az út körülbelül 10 s-ig tart, mert a felszín megtelik szappannal.",
+            "why": "A lépésenkénti számítást ellenőrzi.",
+            "step": "Ugyanaz az út más számítási szabállyal és ötször finomabb lépésekkel: 1,648 m 40 s alatt."
+          }
+        }
+      },
+      "symbols": {
+        "soapboat_w": "a hajó szélessége",
+        "soapboat_rho": "a víz sűrűsége, 1000 kg/m³",
+        "soapboat_mu": "a víz viszkozitása, 0,001 Pa·s",
+        "soapboat_L": "a hajó hossza",
+        "soapboat_d": "merülés",
+        "soapboat_v": "a hajó sebessége",
+        "soapboat_s": "a felszín befedett része",
+        "soapboat_D": "a feszültség gyengülése a hajó faránál",
+        "soapboat_c": "másodpercenként befedett terület",
+        "soapboat_A": "a tál területe",
+        "soapboat_k": "másodpercenként eltűnő rész",
+        "soapboat_F": "erő",
+        "soapboat_x": "távolság az orrtól",
+        "soapboat_t": "idő az indulás óta"
+      }
+    }
+  }
+}

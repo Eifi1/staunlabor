@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "moonresonance": {
+      "view_sky": "Giove dall’alto con le lune Io, Europa e Ganimede, due linee verso i loro punti d’incontro e l’angolo tra di esse",
+      "view_angle": "Curva: l’angolo tra i due punti d’incontro per dodici anni",
+      "view_places": "Due linee: in quale direzione si incontrano Io ed Europa e in quale Europa e Ganimede, per 500 giorni",
+      "moons": {
+        "io": "Io",
+        "europa": "Europa",
+        "ganymede": "Ganimede"
+      },
+      "scene": {
+        "day": "Giorno {{value}}",
+        "angle": "Angolo {{value}}°",
+        "inner": "Io incontra Europa",
+        "outer": "Europa incontra Ganimede"
+      },
+      "at": {
+        "moons": "Tre grandi lune girano a tempo intorno a Giove. Mentre Ganimede fa un giro, Europa ne fa quasi esattamente due e Io quattro. Quando una luna sorpassa la successiva, le due sono per un attimo in linea con Giove. Quello è il loro punto d’incontro.",
+        "task": "Due linee mostrano dove Io incontra Europa e dove Europa incontra Ganimede. I due punti stanno uno di fronte all’altro. Faccia perdere il tempo a Io e osservi per dodici anni che cosa succede."
+      },
+      "play": {
+        "title": "Faccia perdere il tempo a Io",
+        "hint": "Metta Io in anticipo o allunghi il suo giro. Le lune si riprendono? Poi spenga la loro attrazione reciproca.",
+        "pace": "Tempo accelerato",
+        "pace_laps": "Giri",
+        "pace_years": "Anni",
+        "caption_laps": "Qui un giorno dura un secondo. Giove e le orbite sono in scala, le lune sono disegnate molto troppo grandi. L’arco mostra l’angolo tra i punti d’incontro.",
+        "caption_years": "Qui tre mesi durano un secondo. A questa velocità le lune sarebbero un vortice. Perciò sono mostrate come stanno a un incontro su due di Io ed Europa.",
+        "ahead": "Io parte in anticipo di",
+        "ahead_hint": "Zero è il posto in cui le tre sono a tempo. Meno significa che Io è in ritardo.",
+        "longer": "Il giro di Io è più lungo di",
+        "longer_hint": "Si intende la durata del giro all’inizio. Un decimo di percento sono due minuti e mezzo. Meno significa più corto.",
+        "pull": "Le lune si attraggono",
+        "pull_hint": "Spento, attrae solo Giove.",
+        "io_tile": "Un giro di Io",
+        "europa_tile": "Un giro di Europa",
+        "ganymede_tile": "Un giro di Ganimede",
+        "swing_tile": "Un’andata e ritorno",
+        "days": "giorni",
+        "years": "anni",
+        "status": {
+          "kept": "A tempo: per dodici anni l’angolo resta a 180°, con uno scarto massimo di {{off}}°.",
+          "swings": "Le tre restano insieme per dodici anni. L’angolo oscilla tra {{low}}° e {{high}}°, andata e ritorno in {{years}} anni.",
+          "swings_long": "Le tre restano insieme per dodici anni. L’angolo oscilla tra {{low}}° e {{high}}°. Per un’andata e ritorno questo tempo non basta.",
+          "lost": "Fuori tempo: dopo {{day}} giorni i due punti d’incontro coincidono. L’angolo non oscilla più, scivola oltre.",
+          "alone": "Ogni luna va per conto suo. In dodici anni l’angolo si sposta di {{turn}}°, e nulla lo riporta indietro."
+        }
+      },
+      "angle": {
+        "axis": "Angolo",
+        "years": "Anni",
+        "caption": "L’angolo tra i due punti d’incontro. La linea verticale è il giorno attuale. Se la curva esce in alto, rientra in basso."
+      },
+      "places": {
+        "axis": "Direzione",
+        "days": "Giorni",
+        "caption": "In quale direzione si trovano i punti d’incontro. Le due linee scendono con la stessa pendenza e restano a 180° l’una dall’altra. Con 1 : 2 : 4 esatto sarebbero orizzontali."
+      },
+      "model": {
+        "intro": "Il tempo dipende da un solo angolo. Per formarlo serve la longitudine media λ di ogni luna. Dice a che punto sarebbe la luna se girasse in modo del tutto uniforme.",
+        "places": "In questa direzione si incontrano Io ed Europa, e in questa Europa e Ganimede. All’incontro le longitudini delle due lune sono uguali, e a destra c’è esattamente quella longitudine. Nel frattempo il valore cambia appena, perché la luna interna va quasi al doppio della velocità.",
+        "angle": "L’angolo dal primo punto al secondo. Si chiama angolo di Laplace.",
+        "paces": "Se l’angolo sta fermo, i due punti si spostano alla stessa velocità. Con 1 : 2 : 4 esatto qui ci sarebbe zero. Si misurano 0,74° al giorno, all’indietro.",
+        "pendulum": "Se si disturba il tempo, l’angolo si comporta all’incirca come un pendolo che riposa a 180°. Nel modello una piccola oscillazione dura 5,6 anni, una grande di più. Il pendolo è solo un’immagine; la pagina calcola con le forze.",
+        "real": "Anche le tre lune vere oscillano, andata e ritorno in circa 2000 giorni. Ma solo di pochi centesimi di grado.",
+        "origin": "Pierre-Simon Laplace fu il primo a capire perché il tempo tiene. Come le lune ci siano entrate è una questione aperta. Forse le maree hanno allargato le loro orbite finché si sono agganciate. Forse accadde già quando le lune si formarono.",
+        "io_link": "Il tempo mantiene l’orbita di Io leggermente ellittica, e questo riscalda la luna:",
+        "kirkwood_link": "Un ritmo simile può anche svuotare delle orbite:"
+      },
+      "computed": {
+        "steps": "La pagina calcola le tre lune per dodici anni, a passi di un decimo di giorno. A ogni passo ciascuna luna percorre un tratto della sua ellisse intorno a Giove. In più riceve una spinta da tutto ciò che quell’ellisse non conosce.",
+        "force": "L’accelerazione di una luna. Prima attrae Giove, come se fosse una palla. La seconda riga è il suo schiacciamento. La terza è l’attrazione delle altre due lune; la sua ultima frazione c’è perché queste tirano anche Giove.",
+        "start": "Le orbite iniziali sono state cercate in modo che i giri durino il tempo misurato e l’angolo sia a riposo. Che il tempo tenga, quanto in fretta oscilla l’angolo e quanto disturbo sopporta viene dal calcolo.",
+        "limits": "Nei dodici anni del calcolo le tre restano insieme se Io parte con 120° di anticipo, a 125° no. Così vicino al limite, però, il tempo può ancora perdersi più tardi: a 120° nel modello succede dopo 23 anni. Per dodici anni il tempo sopporta un giro più lungo dello 0,2 %, ma non uno più corto dello 0,2 %.",
+        "left_out": "Mancano la luna Callisto, il Sole, l’inclinazione delle orbite e le maree. Le maree smorzano l’oscillazione alla lunga. Qui l’angolo continua a oscillare senza smorzarsi."
+      },
+      "sweet": {
+        "answer": "Le lune si attraggono, soprattutto durante il sorpasso. A tempo, i due punti d’incontro stanno sempre uno di fronte all’altro. Perciò i piccoli strattoni non si annullano, ma si sommano. Se Io è in anticipo, i suoi giri si allungano un poco, finché torna indietro. Se è in ritardo, si accorciano. Così l’angolo oscilla intorno a 180° invece di scappare via.",
+        "almost": "Il rapporto 1 : 2 : 4 è solo approssimato. Europa impiega 2,007 volte il tempo di Io, Ganimede 2,015 volte quello di Europa. Perciò i punti d’incontro si spostano lentamente all’indietro, un giro in 487 giorni. Ma tutti e due vanno alla stessa velocità. Fisso è l’angolo tra loro, non il rapporto.",
+        "triple": "Perciò le tre non sono mai in fila dalla stessa parte. Quando Io ed Europa si incontrano, Ganimede è a un quarto di giro."
+      },
+      "symbols": {
+        "lam_i": "longitudine media di Io",
+        "lam_e": "longitudine media di Europa",
+        "lam_g": "longitudine media di Ganimede",
+        "l_ie": "direzione in cui si incontrano Io ed Europa",
+        "l_eg": "direzione in cui si incontrano Europa e Ganimede",
+        "phi": "angolo tra i due punti d’incontro",
+        "n_i": "andatura media di Io, angolo al giorno",
+        "n_e": "andatura media di Europa",
+        "n_g": "andatura media di Ganimede",
+        "omega": "quanto in fretta oscilla il pendolo",
+        "T": "durata di una piccola oscillazione",
+        "r": "posizione della luna i, da Giove",
+        "rj": "posizione di un’altra luna j, da Giove",
+        "rij": "distanza tra le due lune",
+        "gmi": "costante di gravitazione per la massa di Giove e della luna i",
+        "gm": "costante di gravitazione per la massa di Giove",
+        "gmj": "costante di gravitazione per la massa della luna j",
+        "J2": "schiacciamento di Giove, 0,0148",
+        "R": "raggio di Giove all’equatore, 71 492 km"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moonresonance": {
+          "io": {
+            "title": "Il giro di Io: 1,769138 giorni",
+            "setting": "Tutto a tempo, le lune si attraggono.",
+            "reads": "La durata media di un giro è un giro completo diviso per l’andatura media.",
+            "why": "Verifica che l’inizio del calcolo dia il giro misurato. È stato cercato per questo; il caso non dice nulla sul tempo tenuto dalle lune."
+          },
+          "europa": {
+            "title": "Il giro di Europa: 3,551181 giorni",
+            "setting": "Come sopra.",
+            "reads": "Lo stesso per Europa.",
+            "why": "Verifica la seconda luna. Insieme a Io mostra che i giri non stanno esattamente nel rapporto 1 : 2."
+          },
+          "places": {
+            "title": "Il punto d’incontro si sposta di 0,74° al giorno",
+            "setting": "Tutto a tempo.",
+            "reads": "È la velocità con cui arretra il punto in cui Europa incontra Ganimede.",
+            "why": "Verifica il piccolo resto che manca al rapporto esatto. È la differenza di due numeri grandi, perciò qui si nota un errore di un secondo per giro."
+          },
+          "swing": {
+            "title": "Andata e ritorno: circa 2000 giorni",
+            "setting": "Io parte con 20° di anticipo.",
+            "reads": "La durata di un’oscillazione dell’angolo di Laplace.",
+            "why": "Verifica con quanta forza le lune si riportano al loro posto. Nulla è stato regolato su questo valore. È ammesso il 5 %, perché la fonte dice solo «circa 2000 giorni»."
+          },
+          "quarter": {
+            "title": "Ganimede a un quarto di giro",
+            "setting": "Tutto a tempo, al giorno 500.",
+            "reads": "È la distanza di Ganimede da Io ed Europa quando queste si incontrano.",
+            "why": "Verifica che le tre non siano mai in fila dalla stessa parte. L’angolo trema un poco a ogni incontro, perciò è ammesso lo 0,2 %.",
+            "step": "All’incontro il λ di Io e il λ di Europa sono uguali. Dell’angolo di Laplace resta allora due volte la distanza di Ganimede. Due volte la distanza fa 180°, la distanza è quindi 90°."
+          },
+          "alone": {
+            "title": "Io da sola: 1,7733 giorni",
+            "setting": "Senza l’attrazione tra le lune, il giro di Io più lungo dello 0,1 %.",
+            "reads": "La terza legge di Keplero per l’orbita di Io.",
+            "why": "Verifica il calcolo dell’orbita senza le altre lune. La legge vale per un Giove perfettamente rotondo. Il suo schiacciamento accorcia il giro dello 0,13 %, perciò è ammesso lo 0,2 %.",
+            "step": "Il semiasse maggiore all’inizio è 422 053,5 km. Un giro più lungo dello 0,1 % significa che T², e con esso a³, sono maggiori del fattore 1,001²."
+          }
+        }
+      },
+      "symbols": {
+        "moonresonance_T": "durata di un giro",
+        "moonresonance_n": "andatura media, angolo al giorno",
+        "moonresonance_dist": "distanza di Ganimede da Io ed Europa al loro incontro",
+        "moonresonance_Ts": "durata di un’oscillazione",
+        "moonresonance_a": "semiasse maggiore dell’orbita di Io",
+        "moonresonance_GM": "costante di gravitazione per la massa di Giove e di Io",
+        "moonresonance_lam_i": "longitudine media di Io",
+        "moonresonance_lam_e": "longitudine media di Europa",
+        "moonresonance_lam_g": "longitudine media di Ganimede",
+        "moonresonance_phi": "angolo tra i due punti d’incontro",
+        "moonresonance_n_e": "andatura media di Europa",
+        "moonresonance_n_g": "andatura media di Ganimede"
+      }
+    }
+  }
+}

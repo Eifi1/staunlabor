@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "clothesline": {
+      "at": {
+        "line": "Entre dos postes hay tensada una cuerda de tender. En su centro cuelga una toalla mojada de un kilogramo que la hunde.",
+        "pull": "Usted tensa la cuerda cada vez más. La flecha disminuye y la tracción de la cuerda crece. O cambia la cuerda de tender por una slackline con una persona de pie encima."
+      },
+      "view_scene": "Una cuerda entre dos postes, con una carga en el centro; en trazos, el camino recto",
+      "view_close": "La misma cuerda, con la flecha ampliada",
+      "view_chart": "La tracción que la cuerda necesita y la que tiene, según la flecha",
+      "view_triangles": "Tres triángulos de fuerzas con tres flechas distintas",
+      "play": {
+        "title": "Deje la cuerda recta",
+        "hint": "Reduzca la flecha a la mitad varias veces seguidas y observe la tracción. Después quite la toalla.",
+        "halve": "Mitad de flecha",
+        "unload": "Quitar",
+        "caption": "La luz, la flecha y la carga están a la misma escala; la altura de los postes y el grosor de la cuerda, no. En trazos: el camino recto.",
+        "close_caption": "Solo está ampliada la vertical. El número de arriba dice cuánto.",
+        "kind": "Qué se tensa",
+        "kind_line": "Tendedero",
+        "kind_slack": "Slackline",
+        "tight": "Tensión previa",
+        "tight_hint": "La tracción de la cuerda antes de colgar nada. 10 N son más o menos el peso de un kilogramo.",
+        "load": "Ropa mojada en el centro",
+        "person": "Persona en el centro",
+        "load_hint": "Todo cuelga de un solo punto, justo en el centro, y no se mueve.",
+        "span": "Distancia entre los postes",
+        "stiff": "Tracción para estirarla un 1 %",
+        "stiff_hint": "Cuánto cuesta estirar la cuerda. 200 N: un cordón de plástico de casi 4 mm. 2000 N: un alambre de acero de 1 mm² de sección.",
+        "sag": "Flecha",
+        "pull": "Tracción de la cuerda",
+        "weight": "Peso en el centro",
+        "times": "Tracción entre peso",
+        "angle": "Inclinación en el poste",
+        "longer": "Más larga que el camino recto",
+        "halve_needs": "Tensión previa para la mitad de flecha",
+        "status": {
+          "loaded": "La cuerda tiene una flecha de {{sag}} y tira con {{pull}}. Es {{times}} veces el peso de su centro.",
+          "bare": "No cuelga nada y, aun así, la cuerda tiene una flecha de {{sag}}: se sostiene a sí misma. Tira con {{pull}}."
+        }
+      },
+      "scene": {
+        "sizes": "Flecha {{sag}}, tracción {{pull}}",
+        "magnified": "Vertical ampliada {{times}} veces",
+        "to_scale": "Sin ampliar",
+        "sag": "Flecha: {{sag}}",
+        "triangle": "Flecha de {{sag}}: {{times}} veces el peso"
+      },
+      "chart": {
+        "pull": "Tracción (N)",
+        "sag": "Flecha ({{unit}})",
+        "caption": "En trazos: la tracción necesaria con esa flecha para sostener la carga. Continua: la tracción que la cuerda tiene con esa flecha. Donde las líneas se cruzan, la cuerda está en reposo. Es la cuerda que ha ajustado arriba."
+      },
+      "model": {
+        "intro": "Una cuerda solo puede tirar en su propia dirección. Para sostener algo tiene que estar inclinada. Cada mitad lleva la mitad del peso, con la pequeña parte de su tracción que apunta hacia arriba.",
+        "slope": "La tracción de la cuerda es el peso del centro dividido por el doble del seno de la inclinación. Cuanto más plana la cuerda, menor es el seno y mayor la tracción.",
+        "sag_intro": "La flecha es más fácil de medir que la inclinación. Para una cuerda plana se cumple casi exactamente:",
+        "sag": "La tracción es el peso por la luz, dividido por cuatro veces la flecha. Con 5 m de luz y 2,5 cm de flecha son 50 veces el peso.",
+        "posts": "Con la misma fuerza tira la cuerda de sus postes, casi horizontalmente y hacia dentro. En la slackline de esta página son 3,6 kN cuando una persona de 80 kg está quieta en el centro, 4,6 veces su peso. Quien se balancea o salta la carga más; eso la página no lo calcula. No es una herramienta para montar una slackline.",
+        "sideways": "Al revés, así se puede aumentar una fuerza: quien empuja de lado una cuerda tensa por el centro hasta que cada mitad se inclina 5 grados tira de sus extremos con 5,7 veces su propia fuerza. Un libro de física muestra así cómo sacar un coche del barro."
+      },
+      "computed": {
+        "intro": "Cuánto cuelga la cuerda lo decide su estiramiento. Al colgar es más larga que el camino recto y, como un muelle, tira entonces con más fuerza:",
+        "stretch": "La tracción es la tensión previa más una parte que crece con el alargamiento. La longitud de la cuerda que cuelga se deduce del teorema de Pitágoras.",
+        "solved": "Partiendo el intervalo por la mitad, la página busca la flecha con la que la cuerda tira justo con la fuerza que necesita. Más tensión previa sube la línea continua, y el cruce se desplaza a la izquierda. Pero allí la línea de trazos sube sin fin: el cruce nunca llega a la flecha cero.",
+        "assumed": "Del peso de la cuerda, la mitad cuenta en el centro; la otra la llevan los postes. Se han elegido 15 g por metro para la cuerda de tender, y 50 g por metro y 1000 N para un 1 % de estiramiento en la slackline. Los 200 N de la cuerda de tender están calculados para un cordón macizo de polipropileno; uno trenzado puede ser distinto.",
+        "left_out": "No se incluyen: postes que ceden, nudos que resbalan, plástico que se sigue estirando con el tiempo, viento ni movimiento alguno. En este modelo la cuerda tampoco se rompe nunca. Una cuerda real, o su poste, acaba cediendo."
+      },
+      "sweet": {
+        "answer": "Porque una cuerda recta no puede sostener nada. Solo su inclinación aguanta el peso, y del todo recta no tendría ninguna. Cuanto más recta deba quedar, más fuerte tiene que tirar; para quedar del todo recta, la tracción sería infinita.",
+        "caption": "Una cuerda de 5 m con tres flechas. El trazo corto vertical es la mitad del peso, siempre igual de alto. El trazo inclinado es la tracción de la cuerda. Cuanto más plano está, más largo tiene que ser para alcanzar esa altura.",
+        "halves": "Por eso, la mitad de flecha cuesta cerca del doble de tracción, cada vez de nuevo. La cuerda del comienzo tiene una flecha de 10,7 cm y tira con 119 N. Tras reducirla cuatro veces a la mitad quedan 0,7 cm, pero son 1895 N, el peso de casi 200 kg.",
+        "bare": "Tampoco sin toalla queda recta, porque ella misma pesa algo. Con 100 N, la cuerda sola tiene una flecha de 4,6 mm; con 2000 N, todavía de 0,23 mm. Parece recta y no lo es.",
+        "stretch": "Una cuerda sin tensión previa se ayuda a sí misma: cuanto más cuelga, más inclinada está y más se estira. En este modelo, 1 kg la baja 20 cm; ocho veces más, solo 40 cm.",
+        "rope": "Qué curva forma una cuerda que solo se lleva a sí misma, o una carretera, lo muestra:"
+      },
+      "symbols": {
+        "T": "la tracción de la cuerda",
+        "F": "el peso en el centro: la carga y media cuerda",
+        "theta": "la inclinación de la cuerda respecto a la horizontal",
+        "L": "la distancia entre los postes",
+        "s": "la flecha en el centro",
+        "T0": "la tensión previa, sin nada colgado",
+        "K": "la tracción que duplicaría la longitud de la cuerda: 100 veces la tracción para un 1 % de estiramiento",
+        "l": "la longitud de la cuerda que cuelga"
+      }
+    },
+    "checks": {
+      "cases": {
+        "clothesline": {
+          "tightrope": {
+            "title": "En la cuerda, 5 grados de inclinación: 3900 N",
+            "setting": "Slackline de 10 m, una persona de 70 kg, tensada de modo que en el poste se inclina 5 grados.",
+            "reads": "La tracción de la cuerda.",
+            "why": "Comprueba el equilibrio de fuerzas con un ejemplo de un libro de física. El libro redondea 3935 N a 3900; la página suma a la persona 0,25 kg de la cuerda. Por eso da un 1,3 % más."
+          },
+          "slackline": {
+            "title": "Slackline, 2,5 grados de inclinación: 11,5 veces el peso",
+            "setting": "Slackline de 10 m, una persona de 80 kg, inclinación de 2,5 grados, es decir, 22 cm de flecha.",
+            "reads": "La tracción de la cuerda dividida por el peso en el centro.",
+            "why": "Comprueba una fila de una tabla para slacklines. Está redondeada a tres cifras; la página da 11,46."
+          },
+          "fifty": {
+            "title": "2,5 cm de flecha en 5 m: 50 veces el peso",
+            "setting": "Cuerda de tender de 5 m con 1 kg, tensada de modo que su flecha es de 2,5 cm.",
+            "reads": "La tracción de la cuerda dividida por el peso en el centro.",
+            "why": "Comprueba el número en que se apoya el título de esta página."
+          },
+          "eight": {
+            "title": "Ocho veces más peso, el doble de flecha",
+            "setting": "Cuerda de tender de 5 m sin tensión previa. Se comparan dos pesos en el centro, 10 N y 80 N, sin el de la cuerda; se ajustan 8 kg.",
+            "reads": "La flecha con el peso mayor dividida por la del menor.",
+            "why": "Comprueba el estiramiento. La fuente dice que la fuerza crece con el cubo de la desviación; el peso se multiplica, pues, por ocho cuando la flecha se duplica. Vale para flechas pequeñas; la página da 2,009."
+          },
+          "rest": {
+            "title": "La cuerda del comienzo: 10,7 cm de flecha",
+            "setting": "Cuerda de tender de 5 m, 1 kg, 100 N de tensión previa, 200 N para un 1 % de estiramiento.",
+            "reads": "La flecha de la cuerda en reposo.",
+            "why": "Comprueba la búsqueda del reposo por un segundo camino, a través de la tracción y no de la flecha.",
+            "step": "La fuente calcula cables de seguridad de acero para el momento en que termina una caída. Aquí los mismos pasos sirven para una cuerda en reposo: se supone una tracción, de ella sale la longitud, y de esta, la flecha y el peso que la cuerda sostiene así. La tracción se acota por mitades hasta que ese peso es el correcto."
+          },
+          "bare": {
+            "title": "La cuerda sola: 4,6 mm de flecha",
+            "setting": "Cuerda de tender de 5 m, sin nada colgado, 100 N de tensión previa, 15 g por metro.",
+            "reads": "La flecha de la cuerda vacía.",
+            "why": "Comprueba que también el propio peso curva la cuerda.",
+            "step": "La fuente solo dice que el propio peso basta para que cualquier cuerda cuelgue. Media cuerda pesa μ·g·L/2 y actúa a una distancia L/4 del poste. En el centro, la cuerda tira horizontalmente con T, a una distancia s por debajo del poste. Los dos efectos de giro respecto al poste son iguales: T·s = μ·g·L²/8."
+          }
+        }
+      },
+      "symbols": {
+        "clothesline_T": "la tracción de la cuerda",
+        "clothesline_m": "la masa de la persona",
+        "clothesline_g": "la aceleración de la gravedad",
+        "clothesline_theta": "la inclinación de la cuerda respecto a la horizontal",
+        "clothesline_F": "el peso en el centro",
+        "clothesline_L": "la distancia entre los postes",
+        "clothesline_s": "la flecha en el centro",
+        "clothesline_s8": "la flecha con ocho veces el peso",
+        "clothesline_s1": "la flecha con el peso simple",
+        "clothesline_l": "la longitud de la cuerda que cuelga",
+        "clothesline_l0": "la longitud de la cuerda sin tracción alguna",
+        "clothesline_K": "la tracción que duplicaría la longitud de la cuerda",
+        "clothesline_mu": "la masa de la cuerda por metro"
+      }
+    }
+  }
+}

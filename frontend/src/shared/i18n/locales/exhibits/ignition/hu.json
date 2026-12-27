@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "ignition": {
+      "at": {
+        "coil": "A benzinmotorban szikra gyújtja meg a keveréket. A gyertyának ehhez többnyire 12 000–25 000 volt kell, az autó akkumulátora viszont csak 12 voltos. A kettő között ül a gyújtótekercs: két huzaltekercselés egy közös vasmagon.",
+        "page": "Itt Ön zárja az áramkört, hagyja növekedni az áramot a tekercsben, majd megszakítja. Egy szabad levegőn lévő résnél látja, elég-e a feszültség a szikrához.",
+        "model": "A számítás egy Bosch gyújtótekercs adataival dolgozik, de veszteségek nélkül. Egy igazi tekercs ezért e feszültségek alatt marad."
+      },
+      "view_scene": "Áramkör akkumulátorral, kapcsolóval és gyújtótekerccsel, jobb oldalt rés két golyó között",
+      "view_filling": "A tekercs árama, amíg a kapcsoló zárva van",
+      "view_voltage": "A résen lévő feszültség a kapcsoló nyitása utáni mikroszekundumokban",
+      "view_break": "A legnagyobb feszültség aszerint, meddig tart a megszakítás",
+      "scene": {
+        "battery": "Akkumulátor",
+        "capacitor": "Kondenzátor",
+        "closed": "Kapcsoló zárva",
+        "open": "Kapcsoló nyitva",
+        "turns": "1 : {{v}} menet",
+        "spark": "szikra: {{v}}",
+        "most": "legfeljebb {{v}}",
+        "caption": "Bal oldalt az akkumulátor árama folyik a kapcsolón át, a vas színe a mágneses mezőt jelzi. Jobb oldalt a résen lévő feszültség áll. A feltöltődés erősen lassított, a nyitás még sokkal inkább."
+      },
+      "chart": {
+        "amps": "Áram a tekercsben, amperben",
+        "ms": "Ezredmásodpercek a zárás óta",
+        "filling_caption": "Így nő az áram. A pontnál nyit a kapcsoló; szaggatottan az látszik, hogyan folytatódna.",
+        "kv": "Feszültség a résen, kilovoltban",
+        "us": "Mikroszekundumok a nyitás óta",
+        "needs": "{{mm}} mm-hez {{v}} kell",
+        "voltage_caption": "Ha a feszültség eléri a szaggatott vonalat, átugrik a szikra, és a feszültség összeomlik. Pontozva az látszik, hogyan alakulna szikra nélkül.",
+        "peak_kv": "Legnagyobb feszültség, kilovoltban",
+        "break": "Ennyi ideig tart a megszakítás"
+      },
+      "play": {
+        "title": "Az áram megszakítása",
+        "hint": "Szakítsa meg lassabban: mettől marad el a szikra? Aztán változtassa a menetszámot.",
+        "break": "A megszakítás ideje",
+        "break_hint": "Ennyi idő alatt csökken nullára a kapcsoló árama. Ha az érintkezők között ív ég, tovább tart; a mellettük lévő kondenzátor ez ellen segít.",
+        "closed": "A kapcsoló zárva",
+        "closed_hint": "Ennyi ideig töltődik a tekercs. Egy négyütemű, négyhengeres motornak egyetlen tekerccsel percenként 6000 fordulatnál 5 ms-onként kell szikra.",
+        "turns": "Jobb oldali menetek egy bal oldalira",
+        "turns_hint": "A Bosch tekercsében 80 van. 1-nél nincs áttétel, csak a megszakítás hat.",
+        "gap": "Rés",
+        "gap_hint": "Milliméterenként 3 kV-tal számolva, mint golyók között, normál nyomású levegőben. Csúcsok között a szikra már kisebb feszültségnél átugrik.",
+        "amps": "Áram a nyitáskor",
+        "energy": "Energia a tekercsben",
+        "primary": "Legnagyobb feszültség, bal oldal",
+        "peak": "Legnagyobb feszültség, jobb oldal",
+        "reach": "Legszélesebb rés",
+        "closing": "Jobb oldali feszültség záráskor",
+        "status": {
+          "spark": "{{us}} µs után a feszültség eléri azt, ami a résnek kell ({{needed}}): átugrik a szikra. Szikra nélkül eddig emelkedne: {{peak}}.",
+          "none": "A feszültség legfeljebb {{peak}}, a résnek {{needed}} kell: nincs szikra."
+        }
+      },
+      "model": {
+        "intro": "A bal oldali, primer tekercselésnek kevés, vastag menete van. Ezen folyik át az akkumulátor árama. A jobb oldalinak, a szekundernek sok vékony menete van, és a réshez vezet. Mindkettő ugyanazt a vasat, tehát ugyanazt a mágneses mezőt fogja körül.",
+        "filling": "Ha a kapcsoló zárva van, az áram nő, eleinte gyorsan, aztán egyre lassabban, legfeljebb 3,9 A-ig. Közben a mágneses mező energiát tárol: 4 ms után 2,8 A az áram és 38 mJ az energia.",
+        "law": "A tekercs ellenáll az árama minden változásának. Minél gyorsabban változik az áram, annál nagyobb a tekercs feszültsége. Megszakításkor ezért ez a feszültség az akkumulátor nélkül jön létre.",
+        "most": "Nem nő a végtelenségig. Ha a kapcsoló nyitva van, a tekercs árama a kondenzátorba folyik, és feltölti. A feszültség akkor a legnagyobb, amikor minden energia odaért: itt 333 V, az akkumulátor feszültségének 28-szorosa.",
+        "turns": "Minden menetre ugyanakkora feszültség jut. 80-szor annyi menetre tehát 80-szor annyi: 26,7 kV. A jobb oldalnak is van egy kis kapacitása, gyertyával és kábellel 72 pF. Balról nézve a menetszám négyzetével számít.",
+        "gap": "Szabad levegőn, golyók között a szikrához milliméterenként nagyjából 3 kV kell. A 6 mm-es rés tehát 18 kV-ot kíván. Csúcsok között kevesebb is elég, mert ott az elektromos tér összesűrűsödik. A hengerben a keverék össze van sűrítve, ott ugyanekkora réshez több kell.",
+        "real": "A modell nem jár olyan messze: 12 V-os gyújtótekercsekre a Wikipédia 15 000–30 000 V-ot ad meg. A Bosch egyik versenytekercse, a P65, az adatlapja szerint 5 A-nél 24,3 kV-ot, 7 A-nél 33,2 kV-ot ad.",
+        "left_out": "Kimaradt a vas és a huzal vesztesége megszakításkor, a mezőnek az a része, amely nem megy át mindkét tekercselésen, a vas telítődése, és az, amit a szikra tesz, amikor ég. A kapcsoló ívét csak a megszakítás ideje képviseli."
+      },
+      "computed": {
+        "closed": "Mindenre van kész képlet, a csúszkák minden állását újraszámoljuk. Feltesszük, hogy a kapcsoló árama egyenletesen csökken nullára. Amit már nem enged át, az a kapacitást tölti.",
+        "swing": "A megszakítás végéig az első sor érvényes, utána a második. A tekercs és a kapacitás rezgőkört alkot; csak az első kilengése látszik. A résen lévő feszültség n-szer ekkora.",
+        "numbers": "A tekercs a Bosch „K12V” típusa: 9,7 mH, 3,1 Ω, egy menetre 80 menet és 22 pF. Ehhez jön egy 0,22 µF-os kondenzátor, valamint 50 pF a gyertyára és a kábelre. Mi választottuk a kezdést 4 ms-mal, 10 µs-mal és 6 mm-rel, és azt, hogy más menetszám nem változtat a tekercselés kapacitásán."
+      },
+      "sweet": {
+        "answer": "Két lépésben. Először a tekercs néhány ezredmásodpercig energiát gyűjt az akkumulátorból. Aztán megszakad az áram. Mivel a tekercsben nem tud azonnal megállni, tovább nyomul, és a modellben a 12 V-ból 333 V lesz. A második tekercselés 80-szor annyi menettel ebből 26,7 kV-ot csinál.",
+        "speed": "Gyorsnak kell lennie. Ha a megszakítás 10 µs helyett egy ezredmásodpercig tart, 4,3 kV marad, és ez a golyók között csak 1,4 mm-re elég. A 6 mm-es résen 240 µs-tól nincs szikra.",
+        "caption": "A kezdeti tekercs, csak különböző gyorsan megszakítva. Bal oldalt a görbe lapos: a még gyorsabb már nem segít.",
+        "energy": "Energiából ettől nem lesz több. A 38 mJ az akkumulátorból származik, csak sokkal rövidebb idő alatt adódik le. Ezért a több menet is egyre kevesebbet segít: 200 menet 80 helyett 31,2 kV-ot ad 26,7 helyett.",
+        "closing": "A modellben záráskor nem ugrik szikra. Ekkor a bal oldali tekercselésre csak az akkumulátor 12 V-ja jut, és jobb oldalt legfeljebb 960 V van. A valódi gyújtótekercsekben néha dióda vagy második szikraköz van, hogy ez a kis feszültség se gyújtsa meg túl korán a keveréket.",
+        "transformer": "Hogyan alakítja át két tekercs a feszültséget:",
+        "spark": "Mikor ugrik át a szikra:",
+        "piezo": "Szikra egyáltalán akkumulátor nélkül:"
+      },
+      "symbols": {
+        "I": "áram a primer tekercselésben",
+        "Ib": "áram a kapcsoló nyitásakor",
+        "t": "idő a zárás óta",
+        "tb": "idő a nyitás óta",
+        "U": "az akkumulátor feszültsége, 12 V",
+        "R": "a primer tekercselés ellenállása",
+        "L": "a primer tekercselés induktivitása: mennyire áll ellen az áram változásának",
+        "E": "energia a mágneses mezőben",
+        "v": "feszültség a primer tekercselésen",
+        "dI": "az áram változása",
+        "dt": "az idő, amely alatt változik",
+        "C": "a teljes kapacitás, a primer tekercselés felől nézve",
+        "vmax": "legnagyobb feszültség a primer tekercselésen gyors megszakításkor",
+        "U2": "feszültség a szekunder tekercselésen",
+        "n": "a szekunder menetei a primer egy menetére",
+        "C1": "a kapcsoló melletti kondenzátor kapacitása",
+        "C2": "a szekunder tekercselés kapacitása gyertyával és kábellel",
+        "UF": "az a feszültség, amelynél átugrik a szikra",
+        "d": "a rés szélessége",
+        "T": "a megszakítás ideje",
+        "omega": "a tekercs és a kapacitás rezgésének üteme"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ignition": {
+          "turns": {
+            "title": "9,7 mH-ből 62 H",
+            "setting": "A kezdeti tekercs.",
+            "reads": "Az induktivitás a menetszám négyzetével megy.",
+            "why": "A tekercs adatait ellenőrzi: a táblázat a második tekercselésre 62 H-t ad, a modell 62,1 H-t."
+          },
+          "range": {
+            "title": "26,7 kV 12 V-ból",
+            "setting": "Az oldal kezdete: 4 ms töltés, megszakítás 10 µs alatt.",
+            "reads": "Az áram, szorozva az induktivitás és a kapacitás hányadosának gyökével, szorozva a menetszámmal.",
+            "why": "Az eredményt a Wikipédia tartományával veti össze, 15 000–30 000 V. Az összevetés a közepével történik, a teljes tartomány megengedett."
+          },
+          "dwell": {
+            "title": "Egy versenytekercs feltöltődik",
+            "setting": "A Bosch P65 tekercse 0,57 Ω-mal, 12 V-on. Az oldal úgy marad, mint a kezdetkor.",
+            "reads": "Az áram úgy nő, mint az oldalon, csak más értékekkel.",
+            "why": "Az áram növekedését ellenőrzi. Az adatlap nem ad induktivitást; a 2,36 ms utáni 5 A-ből 5,0 mH következik. Ezzel a modell 3,1 ms után 6,3 A-t ad, az adatlap 6-ot. Ott a kapcsoló tranzisztor is benne van."
+          },
+          "ampere": {
+            "title": "Több áram, több feszültség",
+            "setting": "A Bosch P65 tekercse 5 és 7 A-nél. Az oldal úgy marad, mint a kezdetkor.",
+            "reads": "A feszültség az árammal nő.",
+            "why": "Azt ellenőrzi, hogy 1,4-szer annyi áram 1,4-szer annyi feszültséget ad. Az 5 A-nél mért 24,3 kV-ból a modell 7 A-re 34,0 kV-ot kap, az adatlap 33,2-t ad."
+          },
+          "energy": {
+            "title": "Minden energia a kondenzátorban",
+            "setting": "A lehető leggyorsabb megszakítás, 1 µs alatt.",
+            "reads": "A tekercs energiája a kapacitás energiájává lesz.",
+            "why": "Azt a határt ellenőrzi, amelyen a leggyorsabb megszakítás sem jut túl.",
+            "step": "Az ½CU² = ½LI² egyenletből U = I√(L/C). 2,793 A, 9,7 mH és 0,22 µF + 80² · 72 pF = 0,6808 µF esetén ez 333,4 V, 80-nal szorozva 26,67 kV. Mivel 1 µs nem nulla, néhány milliomod hiányzik."
+          },
+          "slope": {
+            "title": "Lassú megszakítás: 433 V",
+            "setting": "A lehető leglassabb megszakítás, 10 ms alatt.",
+            "reads": "Kétszer menetszám, szorozva induktivitással és árammal, osztva az idővel.",
+            "why": "A tekercs törvényét ellenőrzi: a feszültség az induktivitás szorozva az áram időegységre eső változásával.",
+            "step": "9,7 mH · 2,793 A/10 ms az 2,71 V, 80-nal szorozva 217 V. A feszültség nulláról indulva e körül az érték körül leng, csúcsa tehát ennek kétszerese: 433 V."
+          }
+        }
+      },
+      "symbols": {
+        "ignition_L2": "a szekunder tekercselés induktivitása",
+        "ignition_U2": "feszültség a szekunder tekercselésen",
+        "ignition_n": "a szekunder menetei a primer egy menetére",
+        "ignition_L": "a primer tekercselés induktivitása: mennyire áll ellen az áram változásának",
+        "ignition_I": "áram a kapcsoló nyitásakor",
+        "ignition_C": "a teljes kapacitás, a primer tekercselés felől nézve",
+        "ignition_U": "az akkumulátor feszültsége, 12 V",
+        "ignition_R": "a primer tekercselés ellenállása",
+        "ignition_t": "idő a zárás óta",
+        "ignition_T": "a megszakítás ideje"
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "trackballs": {
+      "at": {
+        "field": "Diez bolas iguales están sobre un campo oscuro. Algunas están marcadas en naranja. Después las marcas desaparecen y todas las bolas se mueven mezcladas durante ocho segundos.",
+        "do": "No pierda de vista las bolas marcadas y toque al final cuáles eran. Empiece con cuatro. Pruebe después con más bolas o con bolas más rápidas.",
+        "private": "Sus resultados se quedan en esta página: no se guarda nada, no se envía nada. Una ronda es un experimento, no una prueba de su persona."
+      },
+      "view_field": "Un campo oscuro con bolas iguales",
+      "view_kept": "Cuántas bolas conserva el modelo al final, según el número de bolas que debe seguir",
+      "view_limit": "Cuántas veces por segundo puede otra bola ocupar el sitio: medido, 7, 4 y 2,6 veces con una, dos y tres bolas",
+      "ball": "Bola {{n}}",
+      "chart": {
+        "targets": "Bolas que hay que seguir",
+        "kept": "Todavía correctas al final",
+        "limit": "Bolas por segundo en el mismo sitio",
+        "all": "Ninguna perdida",
+        "model": "Modelo con una mirada que va por turno",
+        "mine": "Usted, sin los aciertos casuales",
+        "model_limit": "Modelo, 70 ms por mirada",
+        "measured": "Medido, Holcombe y Chen 2013"
+      },
+      "run": {
+        "title": "¿Cuáles eran?",
+        "hint": "Fíjese en las bolas naranjas y empiece. Todas van igual de rápido y se esquivan.",
+        "targets": "Bolas a seguir",
+        "speed": "Velocidad",
+        "speed_hint": "Ø es el diámetro de una bola. 4 Ø/s significa que una bola recorre cada segundo cuatro veces su anchura.",
+        "balls": "Bolas en el campo",
+        "balls_hint": "Cuantas más bolas, más se acercan entre sí. Al menos dos no hay que seguirlas.",
+        "start": "Empezar",
+        "stop": "Parar",
+        "solve": "Resolver",
+        "caption": "Naranja con punto: las bolas que debe recordar.",
+        "caption_done": "Naranja con punto: las bolas buscadas. Anillo: las que usted ha tocado.",
+        "right_tile": "Correctas en promedio",
+        "followed_tile": "Seguidas, no adivinadas",
+        "runs_tile": "Rondas así",
+        "status": {
+          "idle": "Listo. Para recordar: {{n}}.",
+          "shown": "Fíjese en las bolas marcadas: {{n}}.",
+          "moving": "No pierda de vista: {{n}}.",
+          "picking": "¿Cuáles eran? Tocadas: {{picked}} de {{n}}.",
+          "all": "Todas encontradas: {{n}} de {{n}}. ¿Y más rápido?",
+          "some": "Correctas: {{right}} de {{n}}. Si adivinó el resto, siguió más o menos {{k}}.",
+          "chance": "Correctas: {{right}} de {{n}}. No más de lo que se acierta en promedio a ciegas."
+        }
+      },
+      "play": {
+        "title": "Un modelo con una sola mirada",
+        "hint": "El modelo mira un momento una bola tras otra y solo recuerda dónde estaba. Al volver, toma la bola más cercana a ese sitio. Después de su ronda recorre el mismo campo, cuatro veces más lento.",
+        "again": "Campo nuevo",
+        "look": "Duración de una mirada",
+        "look_hint": "70 ms concuerdan con el valor medido con una sola bola. Es una suposición del modelo, no una medición de usted.",
+        "round_tile": "De vuelta a la misma bola tras",
+        "gone_tile": "Lo que ha avanzado entretanto",
+        "limit_tile": "Límite para bolas en fila",
+        "kept_tile": "Todavía correctas al final",
+        "kept_note": "de {{n}}, media de {{runs}} campos",
+        "mean": "En promedio sobre {{runs}} campos, el modelo conserva al final {{held}} de {{n}}.",
+        "now": "Todavía correctas: {{held}} de {{n}}.",
+        "end": "Correctas al final: {{held}} de {{n}}.",
+        "caption_field": "Naranja con punto: las bolas que el modelo debe seguir. Anillo: las que toma por ellas. Anillo doble: su mirada.",
+        "caption_kept": "Media de {{runs}} campos, con este número de bolas y esta velocidad. Con muchas bolas, el modelo también acierta algunas por azar; por eso la línea puede volver a subir a la derecha."
+      },
+      "model": {
+        "intro": "El modelo solo tiene una mirada, que va por turno: un momento a la primera bola, un momento a la segunda y así sucesivamente, y luego otra vez a la primera. Entretanto, lo único que sabe de una bola es dónde la vio por última vez.",
+        "round": "Una vuelta dura tanto como todas las miradas juntas.",
+        "keeps": "Si las bolas van una tras otra a igual distancia, la correcta sigue siendo la más cercana mientras recorra en una vuelta menos de la mitad de esa distancia.",
+        "limit": "De ahí se sigue cuántas bolas por segundo pueden pasar como máximo por el mismo sitio. Seguir el doble reduce el límite a la mitad.",
+        "numbers": "Aquí una mirada dura 70 ms. Con cuatro bolas vuelve al cabo de 280 ms; a 4 diámetros por segundo, la bola está entonces 1,12 diámetros más allá. De diez bolas, cuatro de ellas por seguir, el modelo conserva al final 2,9 correctas en promedio. A 1 diámetro por segundo mantiene hasta ocho en los 40 campos; a 8, solo una con seguridad.",
+        "open": "Sigue abierto si la atención va realmente por turno. Pylyshyn y Storm estimaron en 1988 que una mirada así daría en su experimento como mucho un 40 % de respuestas correctas. La gente logró un 87 %, y ambos concluyeron que se siguen varias cosas al mismo tiempo. Los límites de Holcombe y Chen, en cambio, concuerdan con una mirada que va por turno."
+      },
+      "computed": {
+        "balls": "Las bolas van en línea recta y siempre igual de rápido. En el borde dan la vuelta. Si dos se acercan a menos de 1,6 diámetros, cada una invierte la parte de su camino que lleva hacia la otra. El cálculo las hace avanzar cada 10 ms. Los lugares de salida y las direcciones se sortean.",
+        "right": "Quien ha seguido algunas bolas y adivina el resto todavía acierta algunas: en la proporción en que hay bolas buscadas entre las demás.",
+        "followed": "Despejando K: es el número de bolas que probablemente se siguieron. Con tres correctas de cuatro, entre diez bolas, son 2,8. A ciegas se acertarían 1,6 en promedio; esa cantidad o menos cuenta como cero.",
+        "one_run": "Una sola ronda dice poco: a veces las bolas quedan lejos unas de otras, a veces se tiene suerte. Solo la media de varias muestra algo. La página la calcula por separado para cada ajuste.",
+        "left_out": "El modelo solo recuerda lugares, no hacia dónde va una bola. También faltan los movimientos de los ojos, la práctica, el cansancio y las diferencias entre personas."
+      },
+      "sweet": {
+        "answer": "No hay un número fijo. Durante mucho tiempo se tomó como límite unas cuatro. En 2007, Alvarez y Franconeri hallaron que se pueden seguir hasta ocho cosas si son lentas, pero solo una si son muy rápidas.",
+        "trick": "El modelo muestra cómo puede ocurrir. Con dos bolas la mirada vuelve la mitad de veces que con una, y cada bola ha avanzado entretanto el doble. Lo que cuenta es, pues, el número por la velocidad: el doble de bolas, pero a la mitad de velocidad.",
+        "caption": "Cuántas veces por segundo podía otra bola ocupar el sitio de la seguida: medido, 7, 4 y 2,6 veces. El modelo, ajustado con 70 ms al primer valor, da 7,1, 3,6 y 2,4.",
+        "findred": "También al buscar, una mirada puede ir de una cosa a otra:",
+        "sevendigits": "Y cuánto se puede recordar cuando nada se mueve:"
+      },
+      "symbols": {
+        "N": "número de bolas que hay que seguir",
+        "tau": "duración de una mirada",
+        "T": "duración de una vuelta",
+        "v": "velocidad de las bolas, en diámetros por segundo",
+        "d": "distancia de bola a bola, en diámetros",
+        "f": "bolas por segundo que pasan por el mismo sitio",
+        "K": "bolas seguidas de verdad",
+        "n": "número total de bolas en el campo",
+        "c": "bolas tocadas correctamente"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trackballs": {
+          "one": {
+            "title": "Una bola: medido, 7 por segundo",
+            "setting": "1 de 10 bolas por seguir, 70 ms por mirada.",
+            "reads": "Con una bola, la mirada vuelve a los 70 ms.",
+            "why": "Comprueba que 70 ms concuerdan con el primer valor medido. El modelo está ajustado a él, así que aquí la coincidencia no prueba nada."
+          },
+          "two": {
+            "title": "Dos bolas: medido, 4 por segundo",
+            "setting": "2 de 10 bolas por seguir, 70 ms por mirada.",
+            "reads": "Dos bolas, una vuelta el doble de larga, la mitad del límite.",
+            "why": "Comprueba la predicción del modelo con una medición a la que no se ajustó nada. Queda un 11 % por debajo."
+          },
+          "three": {
+            "title": "Tres bolas: medido, 2,6 por segundo",
+            "setting": "3 de 10 bolas por seguir, 70 ms por mirada.",
+            "reads": "Tres bolas, una vuelta el triple de larga, un tercio del límite.",
+            "why": "Comprueba la predicción con la tercera medición. Queda un 8 % por debajo."
+          },
+          "eight": {
+            "title": "Despacio, hasta ocho",
+            "setting": "8 de 16 bolas por seguir, 1 diámetro por segundo, 70 ms por mirada.",
+            "reads": "En 40 campos el modelo no pierde ninguna de las ocho.",
+            "why": "Comprueba que una velocidad lenta permite ocho bolas también en el modelo. Qué velocidad es «lenta» se ha elegido aquí; el resumen leído no da ninguna."
+          },
+          "guess": {
+            "title": "Tres de cuatro correctas: 2,8 seguidas",
+            "setting": "10 bolas, 4 por seguir, 3 de ellas tocadas correctamente.",
+            "reads": "Parte de los tres aciertos pudo ser suerte.",
+            "why": "Comprueba con la fórmula publicada cómo la página descuenta los aciertos casuales. Que alguien adivine de verdad el resto es la suposición de la fórmula."
+          },
+          "row": {
+            "title": "Una fila de bolas hasta que se pierde una",
+            "setting": "4 bolas por seguir, 70 ms por mirada. Se calcula con una larga fila de bolas en vez del campo de la página.",
+            "reads": "Con más de 1,79 bolas por segundo en el mismo sitio, el modelo toma la equivocada.",
+            "why": "Comprueba las propias miradas del modelo: la fila se acelera hasta que pierde una bola, y la velocidad se compara con la fórmula.",
+            "step": "Según la fuente, la mirada solo ve una bola cada vez. Tras 4 · 70 ms = 280 ms está de vuelta. Si la fila se ha movido más de media distancia, la bola siguiente queda más cerca del sitio recordado. Son 0,5 distancias en 0,28 s, es decir, 1,79 por segundo."
+          }
+        }
+      },
+      "symbols": {
+        "trackballs_f": "bolas por segundo que pasan por el mismo sitio",
+        "trackballs_N": "número de bolas que hay que seguir",
+        "trackballs_tau": "duración de una mirada",
+        "trackballs_K": "bolas seguidas de verdad",
+        "trackballs_n": "número total de bolas en el campo",
+        "trackballs_c": "bolas tocadas correctamente",
+        "trackballs_KM": "bolas que el modelo conserva al final, en promedio",
+        "trackballs_Kj": "lo mismo en un solo campo",
+        "trackballs_j": "número del campo"
+      }
+    }
+  }
+}

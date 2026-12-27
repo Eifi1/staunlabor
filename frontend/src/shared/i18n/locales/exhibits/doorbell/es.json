@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "doorbell": {
+      "at": {
+        "press": "Este viejo timbre solo necesita una pila. Usted pulsa el botón una vez, lo mantiene pulsado y suena hasta que lo suelta.",
+        "contact": "La corriente pasa por un contacto en el brazo elástico y luego por un electroimán. El imán tira del brazo hacia la campana. Ya por el camino se abre el contacto: la corriente desaparece, el brazo aún golpea y vuelve atrás, el contacto se cierra y todo empieza de nuevo.",
+        "you": "Mírelo veinte veces más lento y quítele a la bobina su retraso: entonces el timbre enmudece."
+      },
+      "view_scene": "El timbre de frente: a la izquierda la pila y el contacto, en el centro el brazo colgante con el badajo, arriba a la derecha el electroimán, abajo a la derecha la campana",
+      "view_loop": "La atracción del imán según el lugar del badajo, hacia la campana y de vuelta",
+      "view_trace": "El lugar del badajo en el primer medio segundo: con retraso golpea una y otra vez, sin él las oscilaciones se hacen más pequeñas",
+      "scene": {
+        "contact": "Contacto",
+        "gong": "Campana",
+        "magnet": "Imán",
+        "time": "Tiempo: {{n}} s",
+        "current": "Corriente: {{n}} A",
+        "strokes": "Golpes: {{n}}"
+      },
+      "chart": {
+        "axis_place": "Badajo: mm desde el reposo",
+        "axis_time": "Milisegundos desde la pulsación",
+        "towards": "a la campana",
+        "back": "de vuelta",
+        "with": "con retraso",
+        "without": "sin retraso",
+        "loop_caption": "Con qué fuerza tira el imán cuando el timbre ya ha cogido su ritmo. A la derecha de la línea discontinua el contacto está abierto. A la vuelta la corriente apenas está creciendo y el imán frena poco el brazo; a la ida tira más. La superficie coloreada es el trabajo que le queda al brazo en cada vuelta. Sin inductancia la línea es la misma en ambos sentidos y no hay superficie. El punto es el timbre ahora.",
+        "trace_caption": "El mismo timbre dos veces, desde la pulsación; la línea de arriba es la campana. Con 40 mH golpea una y otra vez. Sin inductancia el badajo no alcanza la campana ni una sola vez y se detiene donde se abre el contacto."
+      },
+      "play": {
+        "title": "Pulsar y mantener",
+        "hint": "Primero mire cómo se turnan el contacto y el imán. Después ponga la inductancia a 0 y luego vuelva a subirla despacio.",
+        "caption": "Veinte veces más lento, con los movimientos ampliados. Cuanto más intenso el color de cables y bobina, más corriente pasa. En el contacto salta la chispa cuando se abre. Cada nuevo ajuste vuelve a pulsar el botón, desde el reposo.",
+        "inductance": "Inductancia de la bobina",
+        "inductance_hint": "Lo perezosa que es la corriente en la bobina: cuanto mayor, más tarde llega. A 0, cables y bobina tienen un color fijo, porque si no parpadearían.",
+        "battery": "Tensión de la pila",
+        "battery_hint": "El doble de tensión da al final el doble de corriente y cuatro veces la atracción.",
+        "spring": "Rigidez del muelle",
+        "spring_hint": "La fuerza que devuelve el badajo, por metro de recorrido.",
+        "gong": "Distancia de la campana",
+        "gong_hint": "Del badajo en reposo a la campana. El contacto se abre siempre ya a 1 mm.",
+        "strikes": "Golpes en la campana",
+        "breaks": "Se abre el contacto",
+        "own": "Ritmo propio del brazo",
+        "own_note": "sin imán ni campana",
+        "lag": "Retraso de la corriente",
+        "lag_note": "hasta el 63 % de la corriente plena",
+        "gain": "Le queda al brazo",
+        "gain_note": "trabajo del imán por vuelta",
+        "spark": "Energía de una chispa",
+        "sound_hint": "Los golpes a su ritmo real, tal como se calculan, mientras corre la película. El sonido de la campana es inventado.",
+        "status": {
+          "rings": "Una vez en su ritmo, el timbre suena con {{rate}} golpes por segundo.",
+          "hums": "Una vez en su ritmo, el brazo oscila {{swings}} veces por segundo, pero solo avanza {{reach}} mm. La campana está a {{gong}} mm: zumba, pero no suena.",
+          "stands": "Sin retraso el brazo se detiene: se queda en el contacto, que entonces no está ni del todo abierto ni del todo cerrado. El timbre no sigue sonando.",
+          "held": "El imán es demasiado débil para poner en marcha el brazo desde el reposo: se detiene a {{reach}} mm, el contacto queda cerrado y nada vuelve a empezar."
+        }
+      },
+      "model": {
+        "motion_intro": "Tres fuerzas actúan sobre el brazo: el imán tira de él hacia la campana, el muelle lo devuelve y un pequeño rozamiento lo frena. Su lugar se cuenta desde el reposo hacia la campana.",
+        "motion": "La ley de Newton para el brazo. La atracción del imán crece con el cuadrado de la corriente: depende del cuadrado del campo magnético, y el campo crece con la corriente.",
+        "current_intro": "Con el contacto abierto, en el modelo deja de pasar corriente al instante. Cuando se cierra, la corriente no está ahí enseguida: una bobina se opone a todo cambio de su corriente. Eso se llama autoinducción.",
+        "current": "Tras el cierre, la corriente se acerca a su valor pleno, primero deprisa y luego cada vez más despacio. La constante de tiempo dice cuánto tarda.",
+        "current_numbers": "Con 40 mH y 8 Ω, la corriente está a los 5 ms en el 63 % de su valor pleno de 0,75 A.",
+        "work_intro": "Para que el timbre siga sonando, el imán debe dar al brazo en cada vuelta más trabajo del que le quita. Cuando el brazo va hacia la campana, el imán da; cuando vuelve con el contacto cerrado, el imán lo frena y quita.",
+        "work": "El trabajo de una vuelta entera: fuerza por camino, sumado a la ida y a la vuelta. Es la superficie que encierra la curva de arriba.",
+        "work_numbers": "En el timbre del principio, el imán da 0,51 mJ por vuelta y se lleva 0,21 mJ. Quedan 0,30 mJ, justo lo que consumen el rozamiento y la campana.",
+        "spark_intro": "En el campo magnético de la bobina hay energía. Cuando se corta la corriente, tiene que ir a alguna parte.",
+        "spark": "La energía almacenada crece con el cuadrado de la corriente. En el modelo va entera a la chispa del contacto.",
+        "spark_numbers": "Aquí son 11,2 mJ en cada apertura, mucho más de lo que recibe el brazo. Esas chispas desgastan con el tiempo el contacto; por eso a menudo se pone junto a él un condensador que asume la corriente un instante."
+      },
+      "symbols": {
+        "m": "masa del brazo con el badajo",
+        "x": "lugar del badajo, desde el reposo hacia la campana",
+        "K": "atracción del imán por cuadrado de la corriente",
+        "i": "corriente en la bobina",
+        "k": "rigidez del muelle",
+        "b": "rozamiento por velocidad",
+        "U": "tensión de la pila",
+        "R": "resistencia de la bobina",
+        "t": "tiempo desde que se cerró el contacto",
+        "tau": "constante de tiempo, el retraso de la corriente",
+        "L": "inductancia de la bobina",
+        "W": "trabajo del imán sobre el brazo en una vuelta",
+        "E": "energía en el campo magnético de la bobina"
+      },
+      "computed": {
+        "pieces": "Entre abrir, cerrar y golpear, el movimiento del brazo se puede escribir como fórmula; el momento del siguiente suceso se acota partiendo el tiempo por la mitad. Aquí importa: un cálculo que abriera el contacto un poco tarde introduciría su propio retraso. Los valores junto a los reguladores valen tras cuatro segundos de rodaje.",
+        "chosen": "Todos los datos de este timbre los hemos elegido nosotros, ninguno es de un fabricante: el brazo pesa 10 g, la bobina tiene 8 Ω y tira con 0,4 N a 1 A, el contacto se abre a 1 mm, y el rozamiento es una vigésima parte del que impediría toda oscilación. En la campana, el badajo conserva la mitad de su velocidad.",
+        "left_out": "No se incluye: en realidad la atracción crece cuando el brazo se acerca, y el brazo en movimiento influye en la corriente. La chispa deja pasar la corriente un instante más, y en muchos timbres el contacto está sobre una lámina elástica propia que va detrás del brazo. Ambas cosas añaden retraso; un timbre real no depende, pues, solo de su bobina.",
+        "sound": "El sonido reproduce tantos golpes por segundo como se han calculado. Está en silencio hasta que usted lo activa; no se guarda ni se envía nada."
+      },
+      "sweet": {
+        "answer": "Sigue sonando porque con cada golpe se apaga y se vuelve a encender sola: el brazo abre el contacto que alimenta el imán y lo cierra al volver. Pero eso es solo media respuesta.",
+        "lag": "Si la atracción dependiera solo de dónde está el brazo, el imán quitaría a la vuelta exactamente lo que da a la ida. No quedaría nada para el rozamiento y la campana, y el timbre se dormiría. Pero la corriente necesita tiempo para crecer. Por eso el imán frena poco el brazo que vuelve y después tira con más fuerza. Ese pequeño excedente lo mantiene en marcha.",
+        "rayleigh": "Lo señaló Lord Rayleigh en 1894, en la segunda edición de su «Theory of Sound», con el ejemplo de un diapasón que interrumpe su propia corriente: una explicación sin el retraso de la corriente yerra por completo. En el modelo, el timbre del principio solo suena a partir de 10 mH. Con 9 mH el brazo aún oscila, pero ya no alcanza la campana; sin inductancia se detiene en menos de dos segundos.",
+        "rate": "La rapidez con que suena depende en el modelo sobre todo de la pila y de la distancia de la campana. Pulsado desde el reposo, con 2,3 V el contacto no sigue abriéndose; un brazo que ya oscila continúa hasta unos 2,1 V. Con 4 V son 16 golpes por segundo, con 6 V 21 y con 12 V 37. Un muelle seis veces más rígido, 180 en lugar de 30 N/m, solo da 25 en vez de 20. El brazo solo oscilaría 12 veces por segundo con 60 N/m: la campana lo devuelve antes, y el imán lo recoge antes.",
+        "ticking": "También un intermitente y el corazón se marcan su propio ritmo:",
+        "vacuum": "Y así enmudece un timbre aunque el badajo siga golpeando:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "doorbell": {
+          "undone": {
+            "title": "Sin retraso no queda nada",
+            "setting": "6 V, 60 N/m, sin inductancia, campana a 3 mm; el brazo vuelve a 0,2 m/s por el contacto que se cierra y regresa.",
+            "reads": "Rayleigh: si la fuerza dependiera solo del lugar, el trabajo hecho en cada punto se desharía al regresar.",
+            "why": "Comprueba que el cálculo no introduce ningún retraso propio: lo que el imán quita al brazo dividido por lo que le da debe ser exactamente 1."
+          },
+          "stands": {
+            "title": "Parado en el contacto: 1 mm",
+            "setting": "6 V, 60 N/m, sin inductancia, campana a 3 mm; tras cuatro segundos.",
+            "reads": "La Wikipedia alemana describe para el martillo de Wagner cómo, sin realimentación retardada, se llega a un equilibrio en el que la presión entre los contactos es casi nula.",
+            "why": "Comprueba que sin retraso el timbre enmudece, y dónde: justo donde se abre el contacto."
+          },
+          "lag": {
+            "title": "A los 5 ms es el 63 %",
+            "setting": "6 V, 60 N/m, 40 mH, campana a 3 mm; 5 ms después de pulsar.",
+            "reads": "Según Wikipedia, la constante de tiempo es el tiempo en que la tensión en la resistencia sube a 1 − 1/e de su valor final; la corriente la acompaña.",
+            "why": "Comprueba el retraso de la corriente, del que depende en el modelo que el timbre suene."
+          },
+          "fourfold": {
+            "title": "Doble tensión, cuádruple atracción",
+            "setting": "60 N/m, 40 mH, campana a 3 mm; el brazo en reposo a 2 V comparado con 1 V, ambos demasiado débiles para el contacto.",
+            "reads": "Según Wikipedia, la fuerza de un electroimán crece con el cuadrado del campo, y el campo con la corriente.",
+            "why": "Comprueba la atracción del imán: el muelle cede cuatro veces más."
+          },
+          "spark": {
+            "title": "La primera chispa: 10,3 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, campana a 3 mm; la primera apertura tras pulsar, a los 16 ms.",
+            "reads": "Wikipedia da la energía del campo magnético de una bobina como ½·L·I², y para la corriente, la curva con la constante de tiempo.",
+            "why": "Comprueba cuánta energía acaba en la chispa en cada apertura.",
+            "step": "El momento de la apertura sale de la simulación. De él se obtiene la corriente, y de esta la energía almacenada; que vaya entera a la chispa es un supuesto del modelo."
+          },
+          "balance": {
+            "title": "El excedente cubre las pérdidas: 0,297 mJ",
+            "setting": "6 V, 60 N/m, 40 mH, campana a 3 mm; una vuelta tras cuatro segundos.",
+            "reads": "Rayleigh: por el retraso se gana en un sentido más trabajo del que se pierde en el otro, y ese resto compensa el rozamiento.",
+            "why": "Comprueba el balance completo del timbre en su ritmo: el imán a un lado, el rozamiento y la campana al otro.",
+            "step": "Las pérdidas se leen solo del movimiento: rozamiento por velocidad al cuadrado, sumado en una vuelta, y tres cuartos de la energía de movimiento en el golpe, pues el badajo conserva la mitad de su velocidad. La suma de 5000 pasos explica la pequeña tolerancia."
+          }
+        }
+      },
+      "symbols": {
+        "doorbell_m": "masa del brazo con el badajo",
+        "doorbell_x": "lugar del badajo, desde el reposo hacia la campana",
+        "doorbell_i": "corriente en la bobina",
+        "doorbell_U": "tensión de la pila",
+        "doorbell_R": "resistencia de la bobina",
+        "doorbell_tau": "constante de tiempo, el retraso de la corriente",
+        "doorbell_L": "inductancia de la bobina",
+        "doorbell_W": "trabajo del imán sobre el brazo en una vuelta",
+        "doorbell_E": "energía en el campo magnético de la bobina",
+        "doorbell_b": "rozamiento por velocidad",
+        "doorbell_t": "tiempo",
+        "doorbell_Wplus": "trabajo del imán sobre el brazo hacia la campana",
+        "doorbell_Wminus": "trabajo del imán sobre el brazo a la vuelta, negativo",
+        "doorbell_xK": "lugar donde se abre el contacto",
+        "doorbell_B": "campo magnético",
+        "doorbell_T": "tiempo desde la pulsación hasta la primera apertura",
+        "doorbell_vG": "velocidad al golpear la campana"
+      }
+    }
+  }
+}

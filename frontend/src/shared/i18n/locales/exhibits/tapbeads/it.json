@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "tapbeads": {
+      "at": {
+        "tap": "Chiuda quasi del tutto un rubinetto. In alto esce un filo liscio e limpido. Una spanna più in basso luccica e picchietta: lì sono già gocce separate. L’occhio è troppo lento per vederle.",
+        "page": "Qui il tempo scorre cinquanta volte più lento, e una lente mostra il punto in cui il getto si rompe. Lei regola spessore, velocità e altezza di caduta, e può dare una spinta al getto al rubinetto."
+      },
+      "view_stream": "A sinistra il getto dal rubinetto alla vasca con una scala; a destra una lente sul punto in cui si rompe in gocce",
+      "view_growth": "Curva: quanto in fretta cresce un’onda secondo la sua lunghezza in raggi del getto, con il percorso dell’onda che rompe il getto",
+      "view_neck": "Due getti ondulati: con l’onda corta l’acqua torna nella strozzatura, con quella lunga ne esce",
+      "chart": {
+        "short": "troppo corta",
+        "axis": "lunghezza dell’onda in raggi del getto",
+        "caption": "Più la curva è alta, più in fretta cresce un’onda di quella lunghezza. L’anello segna l’onda che rompe il getto com’è al rubinetto, il punto la stessa onda dove il getto si rompe. Nel mezzo la caduta l’ha allungata."
+      },
+      "trick": {
+        "short": "4 raggi: di nuovo nella strozzatura",
+        "long": "9 raggi: verso i rigonfiamenti"
+      },
+      "play": {
+        "title": "Faccia rompere il getto",
+        "hint": "Apra di più il rubinetto: il getto resiste più a lungo? Poi lo spinga e cerchi l’onda che lo rompe prima.",
+        "to_break": "Lente sulla rottura",
+        "mode": "Il getto",
+        "mode_still": "lasciato in pace",
+        "mode_push": "spinto",
+        "diameter": "Spessore al rubinetto",
+        "speed": "Velocità al rubinetto",
+        "speed_hint": "Poi l’acqua cade liberamente e accelera.",
+        "height": "Altezza sopra la vasca",
+        "wave": "Lunghezza dell’onda in raggi del getto",
+        "wave_hint": "Misurata al rubinetto. Poi la caduta allunga l’onda.",
+        "ripple": "Altezza dell’onda al rubinetto",
+        "ripple_hint": "Un micrometro è un millesimo di millimetro. Le onde proprie dell’acqua sono oltre ventimila volte più basse.",
+        "look": "Lente, distanza dal rubinetto",
+        "caption": "A sinistra tutta la caduta, con il getto disegnato troppo spesso. A destra 3 cm nelle proporzioni vere. In realtà le gocce sono disuguali, spesso con altre piccole in mezzo.",
+        "break": "Si rompe dopo",
+        "after": "Ci mette",
+        "width": "Spessore del getto in quel punto",
+        "drop": "Spessore delle gocce",
+        "rate": "Gocce al secondo",
+        "wave_tile": "Onda al rubinetto",
+        "wave_note": "in raggi del getto",
+        "saved": "Superficie risparmiata",
+        "flow": "Portata d’acqua",
+        "status": {
+          "drips": "Così poca acqua probabilmente non fa un getto: il rubinetto gocciola. In tinta pallida, ciò che il calcolo darebbe per un getto.",
+          "whole": "Il getto cade per {{height}} cm e arriva intero nella vasca. Si romperebbe dopo {{cm}} cm.",
+          "own": "Dopo {{cm}} cm il getto si rompe da solo, in {{drops}} gocce al secondo, ciascuna spessa {{mm}} mm.",
+          "pushed": "La Sua spinta dà il ritmo: dopo {{cm}} cm il getto si rompe, in {{drops}} gocce al secondo, ciascuna spessa {{mm}} mm.",
+          "overtaken": "La Sua spinta arriva tardi, le onde proprie dell’acqua sono più veloci: dopo {{cm}} cm il getto si rompe, in {{drops}} gocce al secondo, ciascuna spessa {{mm}} mm."
+        }
+      },
+      "model": {
+        "skin": "L’acqua tiene la sua superficie più piccola che può. Un getto è una forma poco adatta, le gocce sono migliori. La strada comincia con un’onda bassa sul getto: rigonfiamenti e strozzature si alternano.",
+        "area": "Un’onda bassa riduce la superficie solo se x è minore di 1, cioè se l’onda è più lunga della circonferenza del getto. Sono 6,28 raggi. Un’onda più corta costa superficie e non cresce.",
+        "race": "Tra le onde lunghe vince la più veloce. Appena sopra la circonferenza c’è poco da guadagnare; in quelle lunghissime l’acqua deve andare lontano. La lunghezza migliore è di 9,01 raggi.",
+        "rate": "È la formula di Rayleigh per il tasso di crescita. Su un getto spesso 2 mm l’onda migliore diventa 2,7 volte più alta ogni 10,8 millisecondi.",
+        "falling": "Cadendo, l’acqua accelera e il getto si assottiglia. Ogni onda si allunga con lui.",
+        "stretch": "Per questo al rubinetto di questa pagina vince un’onda di soli 2,7 raggi. Lì è ancora troppo corta per crescere. La caduta la allunga finché, dove il getto si rompe, misura 20 raggi.",
+        "start": "Da dove viene la prima onda? Colpi e rumori possono avviarla. Ma anche l’acqua più calma trema, perché è tiepida. In 158 esperimenti Kooij e altri hanno misurato fin dove un getto resta intero: le lunghezze si accordano con questo tremito, qualunque fosse l’ugello.",
+        "heat": "A 20 °C risultano 0,45 ångström, poco meno di mezzo decimilionesimo di millimetro.",
+        "arcs": "Getti lisci che restano interi a lungo si vedono qui:"
+      },
+      "computed": {
+        "sum": "La pagina segue un’onda a piccoli passi di tempo. A ogni passo il tasso di crescita è quello del raggio e della lunghezza d’onda che il getto ha in quel momento. Prova così molte onde e prende quella la cui strozzatura si chiude per prima.",
+        "breaks": "s è l’altezza dell’onda divisa per il raggio. Quando s arriva a 1, la strozzatura è chiusa e il getto si è rotto.",
+        "drop": "Una goccia contiene l’acqua di una lunghezza d’onda. Ne segue il suo spessore.",
+        "inertia": "Una cosa è semplificata, l’inerzia dell’onda: la pagina la fa crescere subito alla velocità del momento. Contando l’inerzia, il getto si rompe dopo 19 cm invece di 17.",
+        "bottle": "I getti veri si rompono spesso prima. Nel 2023 Paisie e Sergiu hanno fatto uscire acqua da un foro nel tappo di una bottiglia: un getto spesso 2,3 mm è rimasto intero per 14 cm. Il modello gli dà 52 cm se lo disturba solo il calore. Con una spinta da uno a dieci micrometri sono da 19 a 12 cm.",
+        "left_out": "Sono tralasciati la viscosità dell’acqua, l’aria, le gocce piccole tra le grandi e il caso nelle prime onde. Quando un rubinetto gocciola invece di scorrere, la pagina lo prende da fotografie di un solo tubo."
+      },
+      "sweet": {
+        "answer": "Perché le gocce hanno meno superficie di un getto. La tensione superficiale spinge l’acqua fuori da ogni strozzatura appena le onde sul getto sono abbastanza lunghe. Allora la strozzatura si stringe ancora, la pressione al suo interno sale ancora, e alla fine si spezza.",
+        "caption": "Le frecce mostrano dove va l’acqua. Le onde sono disegnate troppo alte.",
+        "necks": "In una strozzatura due curvature lavorano l’una contro l’altra. Tutt’intorno lì il getto è più stretto, e questo alza la pressione. Per il lungo è incavato, e questo la abbassa. Con onde corte l’incavo è netto e vince: la strozzatura si riempie di nuovo. Con onde lunghe vince il giro stretto.",
+        "hill": "Già da 4,5 raggi per goccia le gocce finite avrebbero meno superficie del getto. Eppure un’onda cresce solo da 6,28 raggi in su: una più corta dovrebbe prima ingrandire la superficie. A 9,01 raggi le gocce risparmiano il 21 %.",
+        "late": "In alto il getto sembra liscio, anche se l’onda è già in cammino. Nel modello cresce 22 milioni di volte fino alla rottura. Dopo 14 dei 17 cm è alta solo un ventesimo del raggio. Tutto ciò che si vede accade negli ultimi centimetri.",
+        "printer": "Alcune stampanti a inchiostro lo sfruttano: un elemento vibrante spinge il getto d’inchiostro al ritmo giusto, con onde di circa nove raggi. Così escono gocce uguali. Nell’acqua che cade in questa pagina funziona meglio un’onda più corta, circa sei raggi al rubinetto, perché la caduta la allunga ancora."
+      },
+      "symbols": {
+        "dA": "variazione della superficie, come frazione",
+        "s": "altezza dell’onda divisa per il raggio",
+        "x": "circonferenza del getto divisa per la lunghezza d’onda",
+        "a": "raggio del getto",
+        "lambda": "lunghezza d’onda",
+        "omega": "tasso di crescita dell’onda",
+        "sigma": "tensione superficiale",
+        "rho": "densità dell’acqua",
+        "bessel": "funzioni di Bessel modificate, dal flusso in un getto tondo",
+        "v": "velocità dell’acqua",
+        "g": "accelerazione di gravità",
+        "t": "tempo dal rubinetto",
+        "zero": "velocità, raggio e lunghezza d’onda al rubinetto",
+        "delta": "altezza delle onde dovute al calore",
+        "k": "costante di Boltzmann",
+        "T": "temperatura",
+        "moment": "raggio e lunghezza d’onda all’istante t′",
+        "d": "spessore della goccia",
+        "tap": "raggio e lunghezza d’onda al rubinetto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tapbeads": {
+          "fastest": {
+            "title": "Nove raggi crescono più in fretta",
+            "setting": "Spinto, onda di 9 raggi.",
+            "reads": "Wikipedia dà 9,02 raggi, Eggers e Villermaux 9,01.",
+            "why": "Verifica il tasso di crescita: solo con le funzioni di Bessel giuste il suo massimo è qui."
+          },
+          "shortest": {
+            "title": "Niente di più corto della circonferenza cresce",
+            "setting": "Spinto, onda di 6,3 raggi.",
+            "reads": "Con l’acqua Plateau trovò nel 1873 un limite tra 3,13 e 3,18 volte il diametro. Il centro è a 6,31 raggi.",
+            "why": "Confronta il limite della pagina, 6,28 raggi, con un esperimento."
+          },
+          "efold": {
+            "title": "e volte più alta in 10,8 ms",
+            "setting": "Lasciato in pace, spesso 2 mm.",
+            "reads": "La lezione di Bush dà il tempo in cui l’onda più veloce cresce di un fattore e, 2,7 volte.",
+            "why": "Verifica quanto è rapida la crescita, non solo quale onda vince."
+          },
+          "whole": {
+            "title": "Un getto sottile e veloce",
+            "setting": "Lasciato in pace, spesso 1 mm, a 2 m/s.",
+            "reads": "La legge di Kooij e altri, divisa per la velocità: 60 millisecondi fino alla rottura.",
+            "why": "Verifica insieme l’inizio e la crescita. È ammesso l’8 %, perché il getto della pagina cade e si assottiglia, quello della legge no."
+          },
+          "drop": {
+            "title": "Gocce spesse il doppio del getto",
+            "setting": "Spinto, spesso 2 mm, onda di 9 raggi.",
+            "reads": "Martin, Hoath e Hutchings: con una lunghezza d’onda di nove raggi le gocce hanno circa il doppio del raggio del getto.",
+            "why": "Verifica l’acqua di una goccia. Più precisamente è 1,89 volte; è ammesso il 6 %."
+          },
+          "stretched": {
+            "title": "Con l’inerzia dell’onda",
+            "setting": "Il getto della pagina, lasciato in pace.",
+            "reads": "L’equazione del moto dell’onda allungata, risolta a piccoli passi: il getto si rompe dopo 19 cm.",
+            "why": "Verifica la semplificazione della pagina, che dà 17 cm. È ammesso il 10 %.",
+            "step": "Eggers e Villermaux danno due equazioni per un getto allungato, una per il raggio e una per la velocità. Unite, con g/v come allungamento al secondo e un’onda che si allunga con lui, danno questa equazione per s."
+          }
+        }
+      },
+      "symbols": {
+        "tapbeads_lambda": "lunghezza d’onda",
+        "tapbeads_a": "raggio del getto",
+        "tapbeads_rho": "densità dell’acqua",
+        "tapbeads_sigma": "tensione superficiale",
+        "tapbeads_t": "tempo in cui l’onda cresce di un fattore e",
+        "tapbeads_whole": "tempo fino alla rottura del getto",
+        "tapbeads_D": "diametro del getto",
+        "tapbeads_delta": "altezza delle onde all’inizio",
+        "tapbeads_Z": "numero di Ohnesorge, una misura della viscosità, qui 0,004",
+        "tapbeads_d": "spessore della goccia",
+        "tapbeads_s": "altezza dell’onda divisa per il raggio",
+        "tapbeads_g": "accelerazione di gravità",
+        "tapbeads_v": "velocità dell’acqua",
+        "tapbeads_omega": "tasso di crescita dell’onda, come nella pagina"
+      }
+    }
+  }
+}

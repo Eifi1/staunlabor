@@ -56,7 +56,9 @@ describe("the page for teaching", () => {
       const row = rows.get(E.exhibits[entry.exhibit].title);
       if (!row) throw new Error(`no row for ${entry.exhibit}`);
       expect(row).toHaveAccessibleName(E.exhibits[entry.exhibit].title);
-      expect(within(row).getByText(E.exhibits[entry.exhibit].question)).toBeInTheDocument();
+      // The search reads the page's hard spaces as plain ones, not its own words'.
+      const question = E.exhibits[entry.exhibit].question.replaceAll("\u00a0", " ");
+      expect(within(row).getByText(question)).toBeInTheDocument();
       expect(within(row).getByRole("link", { name: E.teaching_page.sources })).toHaveAttribute(
         "href",
         `${entry.path}#check-it`,

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "flettner": {
+      "at": {
+        "ship": "A fedélzeten két magas henger áll, 15 m magasak és 2,8 m vastagok. Vitorla nincs. A hengereket motor forgatja. Így járt 1924-ben Anton Flettner mérnök „Buckau” nevű hajója; az itteni hajót ennek alapján számoljuk.",
+        "force": "Ha a szél oldalról fúj, a forgó hengerek előre tolják a hajót, a szélre merőlegesen.",
+        "you": "Ön választja meg, milyen gyorsan és merre forogjanak a hengerek, és hogyan fújjon a szél. Az oldal kiszámolja, milyen gyors a hajó, és mennyit kér ehhez a motor."
+      },
+      "view_ship": "A hajó felülről a két forgó hengerrel, a széllel, az előre és az oldalra ható erővel",
+      "view_power": "Mennyit kér a hengerek motorja, és mennyi kellene egy hajócsavarnak ugyanehhez a sebességhez, a fordulatszám szerint",
+      "view_trick": "Vázlat: a forgó henger az egyik oldalra téríti a szelet, őt magát pedig a másik felé tolja",
+      "play": {
+        "title": "Indítsa el a hengereket",
+        "hint": "Forgassa a hengereket gyorsabban, lassabban vagy visszafelé, és fújjon máshonnan a szél.",
+        "side_wind": "Oldalszél",
+        "reverse": "Forgás visszafelé",
+        "close": "Szél majdnem szemből",
+        "turns": "Fordulatszám",
+        "turns_hint": "Percenkénti fordulat; nulla alatt visszafelé. A „Buckau” hengerei 120-ra készültek.",
+        "angle": "A szél iránya",
+        "angle_hint": "0° pontosan szemből, 90° oldalról, 180° hátulról.",
+        "wind": "Szélsebesség",
+        "knots": "csomó",
+        "speed_tile": "A hajó sebessége",
+        "speed_note": "ez {{kmh}} km/h",
+        "motor_tile": "A hengerek motorja",
+        "motor_note": "mai mérések szerint; az 1925-ös úton {{trial}} kW volt",
+        "propeller_tile": "Hajócsavar, ugyanolyan gyorsan",
+        "propeller_note": "szélcsendben, egy 1924-es út alapján számolva",
+        "propeller_none": "A hajó nem halad előre.",
+        "thrust_tile": "Erő előre",
+        "thrust_note": "és {{side}} kN oldalra; ennek a hajótest áll ellen",
+        "thrust_back": "nulla alatt: hátrafelé. Oldalra {{side}} kN",
+        "ratio_tile": "Hengerfal a szélhez képest",
+        "ratio_note": "A fal {{skin}} m/s-mal fut, a fedélzeti szél {{felt}} m/s-mal fúj.",
+        "ratio_beyond": "Fal {{skin}} m/s, fedélzeti szél {{felt}} m/s. A mérések 5-ig tartanak; azon túl az oldal az 5-höz tartozó erőkkel számol.",
+        "least_tile": "Szükséges szög",
+        "least_note": "Legalább ennyire el kell térnie a szélnek a szembeszéltől; most {{now}}°.",
+        "least_none": "csak a helyes forgásiránynál",
+        "caption": "Felülről, a hajó orra jobbra van. Vázlat: a hengerek túl vastagok, és ötször lassabban forognak. Vonalkák: a fedélzeten érzett szél.",
+        "status": {
+          "cheaper": "A hajó {{kn}} csomóval halad. A hengerek motorja {{motor}} kW-ot kér; egy hajócsavarnak ehhez a sebességhez {{propeller}} kW kellene.",
+          "dearer": "A hajó csak {{kn}} csomóval halad. Itt egy hajócsavar takarékosabb lenne: {{propeller}} kW a {{motor}} kW helyett.",
+          "drag": "A hajó {{kn}} csomóval halad, de csak azért, mert a szél hátulról nyomja a hengereket. A szélre merőleges erő itt nem segít.",
+          "ahead": "A hajó nem halad előre. Ennél a fordulatszámnál a szélnek legalább {{deg}}°-kal el kell térnie a szembeszéltől.",
+          "backwards": "A hengerek rossz irányba forognak: a szél hátrafelé tolja a hajót.",
+          "still": "A hengerek állnak. A szél csak arra tolja őket, amerre fúj, és ez itt nem előre van."
+        }
+      },
+      "scene": {
+        "wind": "szél a víz felett",
+        "felt": "a fedélzeten érzett szél",
+        "thrust": "erő előre",
+        "side": "erő oldalra",
+        "push": "erő",
+        "fast": "a levegő vele fut",
+        "slow": "fékezett levegő"
+      },
+      "chart": {
+        "propeller": "egy hajócsavarnak kellene",
+        "motor": "a hengerek motorja kér",
+        "trial": "a hengerek motorja az 1925-ös úton",
+        "turns": "fordulat percenként",
+        "caption": "A beállított szélhez; a pontok az Ön fordulatszámát mutatják. Ahol a hajó nem halad, a hajócsavar nullán áll."
+      },
+      "sweet": {
+        "answer": "Igen, forgó hengerekkel. Az álló hengert a szél csak maga előtt tolja. A forgó henger magával ragadja a levegőt: az egyik oldalon a fala a széllel fut, a másikon vele szemben. Ezért a henger mögött a levegő ferdén távozik, az egyik oldal felé, a hengert pedig a másik felé tolja, a szélre merőlegesen. Ez a Magnus-hatás. 6 m/s-os oldalszélben, percenként 120 fordulattal ez a modellben 14,2 kN előre: a hajó 8,5 csomóval halad, a motor 3,1 kW-ot kér. Egy hajócsavarnak 123,1 kW kellene. A különbséget a szél adja.",
+        "caption": "Egy henger felülről, a szél a kép felső széle felől jön. A levegő vázlat, nem számítás.",
+        "trial": "A tengeren is kipróbálták. 1924 novemberében a „Buckau” hajócsavarral legfeljebb 7,85 csomót ért el, 134 lóerővel. 1925 januárjában csak a hengerekkel 8,2 csomót; a forgatásukhoz 33,4 lóerő kellett, a negyede. Hogy mekkora volt a szél és honnan fújt, a forrás nem írja. 33,4 lóerővel a hajócsavaron az oldal számítása szerint 4,9 csomó lett volna. A 33,4 lóerő 24,6 kW, nyolcszor annyi, mint amennyit a modell a motorra ad; az mai hengereken alapul.",
+        "dispute": "Mégis vitatkoztak róla. F. Ahlborn kutató 1929-ben azt írta, hogy a henger nem szélgép, hanem a motor hajtja, mint egy hajócsavart. W. Hoff a két úttal válaszolt neki. Ahlborn ezt nem fogadta el: a második út szelét nem adták meg, és a szél magát a hajót is tolja. A NASA egyik oldala ma is azt írja, hogy ugyanaz a motor egy hajócsavaron nagyobb tolóerőt adott volna. Ez a két útra nem illik.",
+        "why_not": "A bökkenő: szél kell hozzá, és nem jöhet szemből. Ha 6 m/s-nál csak 20°-kal tér el a szembeszéltől, a hajó ebben a modellben 2,2 csomóval halad, és egy hajócsavar kisebb teljesítménnyel is beérné, mint a hengerek motorja. Ezért a mai, ilyen hengeres teherhajóknak hajócsavarjuk is van: az „E-Ship 1” négy hengert és két hajócsavart visel."
+      },
+      "model": {
+        "intro": "A motor forgatja a hengereket, az erő a széltől jön. Azt a sebességet keressük, amelynél az előre ható erő és a víz ellenállása egyenlő.",
+        "felt": "Amint a hajó halad, hozzáadódik a menetszél. A fedélzeten ezért erősebben és inkább elölről fúj: az oldal kezdő beállításánál 6 helyett 7,4 m/s-mal, és 90° helyett 54°-ból.",
+        "ratio": "Ez az arány számít: milyen gyorsan fut a henger fala a fedélzeti szélhez képest. Az oldal kezdő beállításánál 2,4-szer olyan gyorsan fut.",
+        "forces": "L a fedélzeti szélre merőlegesen hat, D vele egy irányban. Előre csak az számít, ami a haladás irányába mutat: ha a fedélzeti szél ferdén elölről jön, D fékez. Ha a hengerek visszafelé forognak, L negatív.",
+        "least": "Az álló hajót csak akkor tolja előre, ha a szél ennél a szögnél jobban eltér a szembeszéltől: percenként 120 fordulatnál és 6 m/s-nál ez 15,3°. A tengeren több kell, mert a hajó oldalra is sodródik. A „Buckau”-ra 20° és 30° közötti értéket említenek.",
+        "hull": "A hajótest ellenállása a sebesség négyzetével nő. R₀ a hajócsavaros útból adódik: 134 lóerő 7,85 csomónál, ennek a fele hat. Ez 12,2 kN. A fele W. Hoff feltevése, és ő maga is nagyon kicsinek nevezte. Ha 55% hat, a hajó az oldal kezdő beállításánál 8,5 helyett 8,1 csomóval halad.",
+        "power": "P_M az, amit a hengerek motorja kér, P_S az, ami egy hajócsavarnak szélcsendben kellene. Az utóbbi a sebesség köbével nő.",
+        "kin": "Hogyan jut egy vitorlás széllel szemben előre, és hogyan húzza le ugyanez a hatás a teniszlabdát:"
+      },
+      "computed": {
+        "fits": "F. Tillig és J. Ringsberg 2020-ban illesztette ezeket a képleteket áramlási számításokhoz és egy kompon végzett mérésekhez. Olyan hengerekre érvényesek, amelyek hatszor olyan magasak, mint amilyen vastagok, és kétszer olyan széles tárcsájuk van. Az itteniek 5,4-szer olyan magasak, mint amilyen vastagok.",
+        "beyond": "A mérések r = 5-ig tartanak. Azon túl az oldal c_L-t és c_D-t változatlanul hagyja, a teljesítmény pedig a fordulatszám köbével nő; ez feltevés. Kis r-nél c_D túl kicsi: r = 0,5-nél a képlet 0,2-t ad, a mérések 0,5 és 0,8 közé estek.",
+        "solved": "Az oldal a sebességet 0 és 20 m/s között 50 felezéssel keresi: ahol a hengerek még jobban tolnak, mint ahogy a víz fékez, ott a hajó gyorsabb. Ha az álló hajót semmi sem tolja előre, helyben marad; a hátramenetet az oldal nem számolja.",
+        "ship": "A hengerek vastagságát, magasságát és fordulatszámát A. Betz közli 1925-ben. F. Rizzo ugyanabban az évben 15 m helyett 18,5 m magasságot ad meg.",
+        "compared": "A hajó itt valószínűleg túl gyors. 5 m/s-os oldalszélben a modell 7,6 csomót ad. Rizzo 1925-ben 5,9 csomót számolt, és öt-hat csomóról szóló beszámolókat idéz közönséges szélben.",
+        "left_out": "Kimaradt: az oldalra sodródás, a dőlés, a hullámok, a hajótestet és a felépítményt érő szél, a magasban erősebb szél, és hogy a két henger egymás levegőjét is megváltoztatja."
+      },
+      "symbols": {
+        "u": "szélsebesség a fedélzeten",
+        "W": "szélsebesség a víz felett",
+        "V": "a hajó sebessége",
+        "gamma": "a szél eltérése a szembeszéltől",
+        "r": "a hengerfal sebessége osztva a fedélzeti széllel",
+        "d": "egy henger vastagsága, 2,8",
+        "n": "fordulat másodpercenként",
+        "L": "a fedélzeti szélre merőleges erő",
+        "D": "a fedélzeti szél irányába ható erő",
+        "T": "előre ható erő",
+        "rho": "a levegő sűrűsége, 1,225",
+        "cL": "a keresztirányú erő tényezője",
+        "cD": "a széllel egyirányú erő tényezője",
+        "A": "a két henger vastagságszor magassága, 84",
+        "beta": "a fedélzeti szél eltérése a szembeszéltől",
+        "beta0": "szög, amelytől az álló hajót előre tolja a szél",
+        "R0": "ellenállás a hajócsavaros úton, 12 200",
+        "V0": "a hajócsavaros út sebessége, 4,04",
+        "PM": "a hengerek motorjának teljesítménye",
+        "cP": "ennek a teljesítménynek a tényezője",
+        "PS": "a hajócsavarhoz szükséges teljesítmény",
+        "P0": "a hajócsavaros út teljesítménye, 98 600"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "flettner_u": "szélsebesség a fedélzeten",
+        "flettner_r": "a hengerfal sebessége osztva a fedélzeti széllel",
+        "flettner_d": "egy henger vastagsága, 2,8",
+        "flettner_n": "fordulat másodpercenként",
+        "flettner_L": "a fedélzeti szélre merőleges erő",
+        "flettner_T": "előre ható erő",
+        "flettner_rho": "a levegő sűrűsége, 1,225",
+        "flettner_cL": "a keresztirányú erő tényezője",
+        "flettner_cD": "a széllel egyirányú erő tényezője",
+        "flettner_A": "a két henger vastagságszor magassága, 84",
+        "flettner_V": "a hajó sebessége",
+        "flettner_beta0": "szög, amelytől az álló hajót előre tolja a szél",
+        "flettner_P0": "a hajócsavaros út teljesítménye, 98 600",
+        "flettner_V0": "a hajócsavaros út sebessége, 7,85 csomó",
+        "flettner_q": "hányszor többet ad minden lóerő",
+        "flettner_V1": "a hengeres út sebessége, 8,2",
+        "flettner_P1": "a hengerek forgatásának teljesítménye, 24 600",
+        "flettner_Va": "feltételezett sebesség, 12",
+        "flettner_Ra": "ellenállás ennél a sebességnél, Rizzo szerint 55 400",
+        "flettner_eta": "a hajócsavar teljesítményének hatásos része, 0,5"
+      },
+      "cases": {
+        "flettner": {
+          "trial": {
+            "title": "Hengerek a hajócsavar ellen: 4,58-szoros",
+            "setting": "5,7 m/s-os oldalszél, 120 fordulat: így a hajó itt 8,2 csomóval halad, mint a „Buckau” 1925-ben. A szelét a forrás nem közli.",
+            "reads": "W. Hoff 134 lóerőt a hajócsavaron 33,4 lóerővel vetett össze a hengereken. Mivel a teljesítmény a sebesség köbével nő, 4,58-ot kap.",
+            "why": "Azt ellenőrzi, hogyan számolja az oldal a hajócsavar teljesítményét. 4,57-ot kap."
+          },
+          "lift": {
+            "title": "Tényező háromszoros sebességnél: 9,5",
+            "setting": "4,56 m/s-os oldalszél, 120 fordulat: a fal háromszor olyan gyorsan fut, mint a fedélzeti szél.",
+            "reads": "Tillig és Ringsberg a modelljükre mintegy 9,5-öt ad meg. Egy szélcsatornás kísérlet 6,5-öt, egy áramlási számítás 8,5-öt adott.",
+            "why": "Azt ellenőrzi, hogy a képlet helyesen került-e át; az oldal 9,52-ot kap. A szórás mutatja, mennyire bizonytalanok az ilyen tényezők."
+          },
+          "ratio": {
+            "title": "Fal a szélhez képest: 3,45",
+            "setting": "5 m/s-os szél pontosan szemből, 120 fordulat. A hajó áll, így nincs menetszél.",
+            "reads": "F. Rizzo 1925-ben 3,45-dal számol a „Buckau”-ra 5 m/s-os szélben.",
+            "why": "A hengerek vastagságát és fordulatszámát ellenőrzi. Az oldal 3,52-ot kap; Rizzo útközben valószínűleg kerekített."
+          },
+          "speed": {
+            "title": "Sebesség 5 m/s-os szélben: 5,90 csomó",
+            "setting": "5 m/s-os oldalszél, 120 fordulat.",
+            "reads": "Rizzo 1925-ben szélcsatornában mért tényezőkkel 5,90 csomót számolt.",
+            "why": "Két számítást vet össze, nem mérést. Az oldal 7,60 csomót kap, 29%-kal többet. Rizzo elhagyta a menetszelet, magasabb hengerekkel és nagyobb hajótest-ellenállással számolt."
+          },
+          "balance": {
+            "title": "Az erő és az ellenállás egyensúlya: 14,2 kN",
+            "setting": "Az oldal kezdő beállítása: 6 m/s-os oldalszél, 120 fordulat.",
+            "reads": "A 8,45 csomónál fellépő ellenállás a hajócsavaros útból következik.",
+            "why": "Azt ellenőrzi, hogy a sebesség keresése eltalálja-e az egyensúlyt. A természetről nem mond semmit.",
+            "step": "A teljesítmény erő szorozva sebességgel: 134 lóerő fele osztva 7,85 csomóval 12,2 kN. Ez (8,45/7,85)²-nel szorozva 14,2 kN."
+          },
+          "close": {
+            "title": "Ennyire közel a szélhez: 13,5°",
+            "setting": "8 m/s-os szél 20°-ból, 120 fordulat. 13,5° alatt a hajó állva maradna.",
+            "reads": "Az előre ható erő ott nulla, ahol L·sin β = D·cos β.",
+            "why": "Egyszerre ellenőrzi a két tényezőt és az erők felbontását.",
+            "step": "A fal 2,2-szer olyan gyorsan fut, mint a szél. Ehhez a képletek c_L = 6,91-ot és c_D = 1,66-ot adnak, tan β₀ pedig a hányadosuk."
+          }
+        }
+      }
+    }
+  }
+}

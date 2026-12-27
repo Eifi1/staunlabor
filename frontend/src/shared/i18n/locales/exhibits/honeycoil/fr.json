@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "honeycoil": {
+      "view_fall": "Le fil de miel de l’ouverture à l’assiette et, à côté, son pied sous la loupe",
+      "view_chart": "Tours par seconde selon la hauteur de chute, avec votre réglage",
+      "at": {
+        "spoon": "Laissez couler du miel d’une cuillère. Juste au-dessus du pain, le fil ne continue pas tout droit : il se couche en cercles, spire sur spire, comme une corde.",
+        "here": "Ici, vous réglez la hauteur de chute, l’épaisseur du miel et son débit. La loupe montre le pied du fil, au ralenti si nécessaire."
+      },
+      "play": {
+        "title": "Laissez couler le miel",
+        "hint": "Relevez l’ouverture et regardez ce que deviennent le fil, le cercle et la vitesse.",
+        "thick": "Miel épais",
+        "runny": "Miel liquide",
+        "height": "Hauteur de chute",
+        "height_hint": "De l’ouverture jusqu’à l’endroit où le miel se pose.",
+        "viscosity": "Viscosité",
+        "viscosity_hint": "Viscosité cinématique. Les boutons règlent deux miels mesurés : 350 et 60 cm²/s. Un miel chaud est plus liquide.",
+        "flow": "Débit",
+        "flow_hint": "La quantité de miel qui coule par seconde. Une cuillère à café contient environ 5 mL.",
+        "opening": "Ouverture",
+        "opening_hint": "La largeur du fil tout en haut.",
+        "caption_fall": "À gauche, toute la chute à l’échelle, les fils très fins un peu renforcés. À droite, le pied sous la loupe.",
+        "slower": "La rotation est ralentie {{times}} fois.",
+        "real_time": "La rotation est montrée en temps réel.",
+        "caption_chart": "Chaque ligne vers le haut est dix fois plus rapide. Le point est votre réglage. Dans la bande grise, le vrai miel a plusieurs vitesses possibles.",
+        "tiles": {
+          "turns": "Tours par seconde",
+          "coil": "Diamètre du cercle",
+          "thread": "Épaisseur du fil dans le cercle",
+          "hanging": "Épaisseur juste au-dessus",
+          "landing": "Vitesse en bas",
+          "start": "Vitesse dans l’ouverture"
+        },
+        "status": {
+          "none": "Depuis {{height}} cm, le cercle ne serait pas plus large que le fil lui-même. Dans le modèle, aucun tour ne se forme alors.",
+          "push": "Depuis {{height}} cm : {{turns}} tours par seconde. C’est surtout la poussée d’en haut qui entretient le cercle.",
+          "weight": "Depuis {{height}} cm : {{turns}} tours par seconde. C’est surtout le poids du fil qui le courbe en cercle.",
+          "hop": "Depuis {{height}} cm : {{turns}} tours par seconde dans le modèle. Ici, le vrai miel peut avoir deux ou trois vitesses et sauter de l’une à l’autre.",
+          "inertia": "Depuis {{height}} cm : {{turns}} tours par seconde. Ici, c’est surtout l’élan du fil rapide qui compte."
+        }
+      },
+      "chart": {
+        "turns": "Tours par seconde",
+        "height": "Hauteur de chute, cm"
+      },
+      "model": {
+        "fall": "Le fil pend à l’ouverture et tire sur lui-même par son poids. Vers le bas, il va plus vite et devient donc plus fin, car la même quantité de miel traverse chaque section. La viscosité freine cet étirement.",
+        "stretch": "À gauche, l’accélération d’un morceau de miel ; à droite, son poids et la traction visqueuse des morceaux voisins.",
+        "squeezed": "En bas, le fil rapide rencontre du miel déjà posé. Il est comprimé et s’épaissit un peu. Nous avons tiré le facteur 1,2 de deux photos d’une thèse.",
+        "thread": "La moitié du diamètre du fil dans le cercle, d’après le débit et la vitesse en bas.",
+        "circle": "Le cercle doit recevoir exactement autant de fil qu’il en arrive d’en haut.",
+        "laid": "À gauche, la longueur que le cercle dépose par seconde ; à droite, celle qui arrive.",
+        "three": "C’est la résistance du miel à la flexion qui décide de la taille du cercle. Quelque chose l’équilibre : la poussée d’en haut, le poids ou l’inertie. Pour chacun des trois cas, la recherche connaît une vitesse de rotation.",
+        "rates": "Les trois vitesses de rotation : face à la poussée, au poids et à l’inertie.",
+        "joined": "Cette équation relie les trois. Loin dans un domaine, il ne reste presque que la sienne.",
+        "hop": "Entre le poids et l’inertie, cela s’agite. La partie suspendue du fil peut osciller comme un pendule, et le même miel peut prendre deux ou trois vitesses différentes depuis la même hauteur. Le modèle n’en connaît qu’une, et elle est trop élevée : face à des mesures avec de l’huile de silicone, il tourne ici 1,2 à 2 fois plus vite.",
+        "measured": "Hors de cette zone agitée, le modèle retrouve à un peu plus de 10 % près la plupart des points mesurés avec de l’huile de silicone. Ce n’est pas tout à fait indépendant : les facteurs 1,36 et 0,43 viennent des mêmes expériences. Pour le miel épais depuis 7 cm, donc dans la zone agitée, le modèle donne 4,0 tours par seconde. On en a mesuré 2,5, et c’est aussi ce que donne le calcul de la thèse.",
+        "thick": "De plus haut, le fil tourne le plus souvent plus vite, mais pas toujours. Là où c’est surtout la poussée qui entretient le cercle, la vitesse de rotation baisse avec la hauteur. C’est le cas d’un liquide très épais et d’un fil fin, l’ouverture à moins d’un centimètre : dans le modèle, l’huile de silicone de 1000 cm²/s fait 1,3 tour par seconde depuis 0,4 cm, mais seulement 0,8 depuis 0,8 cm (0,0038 mL/s, ouverture de 0,68 mm)."
+      },
+      "computed": {
+        "upwards": "On calcule du pied vers le haut, pas à pas. Tout en bas, plus rien ne tire sur le fil : l’étirement au pied est donc nul.",
+        "system": "La même équation en deux étapes : comment la vitesse change, et comment ce changement change.",
+        "search": "La vitesse au pied n’est pas connue d’avance. La page en essaie une, remonte jusqu’à ce que le fil soit aussi lent que dans l’ouverture et regarde à quelle hauteur c’est. Puis elle corrige jusqu’à ce que la hauteur soit juste. La courbe est faite de 60 fils de ce genre.",
+        "left_out": "Sont laissés de côté la tension superficielle, l’air et le tas, qui raccourcit la chute. Dans le modèle, le fil pend droit, la cuillère ne bouge pas et le miel est partout à la même température. La tour dessinée s’enfonce en bas aussi vite qu’elle grandit en haut."
+      },
+      "table": {
+        "height": "Hauteur, cm",
+        "speed": "Vitesse en bas, cm/s",
+        "thread": "Fil, mm",
+        "coil": "Cercle, mm",
+        "turns": "Tours par s",
+        "caption": "Le même miel épais, chaque fois de deux fois plus haut. Fil et cercle sont des diamètres. 6 cm se trouve dans la zone agitée : le vrai miel y tourne plutôt moins vite qu’ici dans le modèle."
+      },
+      "sweet": {
+        "answer": "Parce que le fil arrive plus vite que le miel ne peut s’écouler en bas. Il rencontre du miel déjà posé. D’en haut, ça pousse encore : son pied est donc comprimé. Un objet aussi élancé n’y résiste pas, il flambe sur le côté. Le fil se couche, et la suite le pousse toujours plus loin. En cercle, cela peut durer sans fin et sans demi-tour. À gauche ou à droite, peu lui importe.",
+        "faster": "Si le miel tombe de plus haut, le fil arrive plus vite et plus fin. De 12 à 24 cm, il va 3,2 fois plus vite en bas et, comme un fil fin se courbe plus facilement, le cercle rétrécit aussi. Plus de fil sur un tour plus court : cela donne 5,5 fois plus de tours par seconde.",
+        "low": "Si vous tenez la cuillère à moins de 1 cm environ, le fil reste épais et aucun cercle ne se forme. Et si vous la déplacez en versant, les cercles s’étirent en boucles et en vagues. Les chercheurs appellent cela la machine à coudre fluide.",
+        "buckling_link": "Une règle en acier flambe aussi quand on appuie dessus :"
+      },
+      "symbols": {
+        "v": "vitesse du miel",
+        "dash": "variation par centimètre vers le bas",
+        "g": "accélération de la pesanteur",
+        "nu": "viscosité cinématique",
+        "v1": "vitesse au pied du fil",
+        "a": "rayon du fil dans le cercle",
+        "Q": "débit",
+        "R": "rayon du cercle",
+        "Omega": "vitesse angulaire, 2π fois les tours par seconde",
+        "OmegaV": "la même quand la poussée compte",
+        "OmegaG": "la même quand le poids compte",
+        "OmegaI": "la même quand l’inertie compte",
+        "H": "hauteur de chute",
+        "u": "logarithme naturel de la vitesse",
+        "s": "étirement : hausse relative de la vitesse par centimètre"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "honeycoil_a": "rayon du fil dans le cercle",
+        "honeycoil_Q": "débit",
+        "honeycoil_v1": "vitesse au pied du fil",
+        "honeycoil_H": "hauteur de chute",
+        "honeycoil_g": "accélération de la pesanteur",
+        "honeycoil_nu": "viscosité cinématique",
+        "honeycoil_n": "tours par seconde",
+        "honeycoil_v0": "vitesse dans l’ouverture",
+        "honeycoil_k": "nombre auxiliaire : à quel point le poids étire le fil"
+      },
+      "cases": {
+        "honeycoil": {
+          "photo": {
+            "title": "Le fil de la photo",
+            "setting": "Huile de silicone de 300 cm²/s depuis 5 cm, 0,093 mL/s par une ouverture de 5 mm.",
+            "reads": "Le diamètre du fil dans le cercle.",
+            "why": "Le facteur 1,2 vient de cette photo et d’une seconde. Le cas montre s’il convient bien."
+          },
+          "slow": {
+            "title": "Très bas, très lent",
+            "setting": "Huile de silicone de 1000 cm²/s depuis 0,48 cm, 0,0038 mL/s par une ouverture de 0,68 mm.",
+            "reads": "Le nombre de tours que l’huile dépose par seconde.",
+            "why": "Lu sur une figure imprimée, un cercle parmi les points mesurés. Deux facteurs du modèle viennent de la même série d’expériences."
+          },
+          "middle": {
+            "title": "De mi-hauteur",
+            "setting": "Huile de silicone de 300 cm²/s depuis 13,9 cm, 0,094 mL/s par une ouverture de 5 mm.",
+            "reads": "Le nombre de tours que l’huile dépose par seconde.",
+            "why": "Lu sur une figure imprimée, un cercle parmi les points mesurés. Deux facteurs du modèle viennent de la même série d’expériences."
+          },
+          "fast": {
+            "title": "De très haut",
+            "setting": "Huile de silicone de 300 cm²/s depuis 20,6 cm, 0,094 mL/s par une ouverture de 5 mm.",
+            "reads": "Le nombre de tours que l’huile dépose par seconde.",
+            "why": "Lu aussi sur la figure. Ici, presque seule l’inertie compte, et un fil à peine plus fin tourne déjà bien plus vite. Deux facteurs du modèle viennent de la même série d’expériences."
+          },
+          "stretch": {
+            "title": "Seule la viscosité freine",
+            "setting": "Le miel le plus épais, 2000 cm²/s, depuis 2 cm, 0,08 mL/s par une ouverture de 8 mm.",
+            "reads": "La vitesse au pied du fil.",
+            "why": "Si lent et si épais, l’inertie ne joue aucun rôle et l’équation se résout à la main.",
+            "step": "La source donne l’équation pour k. Sans inertie et sans traction au pied, l’équation de l’étirement donne v₁ = v₀/cos²(k/2)."
+          },
+          "fall": {
+            "title": "Chute presque libre",
+            "setting": "Le miel le plus liquide, 5 cm²/s, depuis 30 cm, 0,1 mL/s par la plus large ouverture, 50 mm.",
+            "reads": "La vitesse au pied du fil.",
+            "why": "Un miel liquide tombe de haut presque comme une pierre. La viscosité le freine encore un peu.",
+            "step": "La source donne l’épaisseur, a₁ ∼ (Q²/gH)^¼. Avec Q = π·a²·v et la loi de la chute, on obtient v₁ = √(2gH)."
+          }
+        }
+      }
+    }
+  }
+}

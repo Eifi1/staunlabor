@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "hydrogenstore": {
+      "view_way": "Három kilowattóra árama lefelé folyik a hidrogéntárolón át, és minden lépésnél elveszít egy ágat",
+      "view_cost": "Egy leadott kilowattóra költsége három tárolóból, aszerint, hány óráig tart a tároló",
+      "view_back": "Mennyit ad vissza három kilowattórából az akkumulátor, a víztározó és a hidrogén",
+      "view_build": "A három tároló építési költsége aszerint, hány óráig tartanak",
+      "stores": {
+        "battery": "Akkumulátor",
+        "lake": "Víztározó",
+        "hydrogen": "Hidrogén"
+      },
+      "view": {
+        "wind": "Szél: {{energy}}",
+        "store": "hidrogénként: {{energy}}",
+        "back": "vissza: {{energy}}",
+        "rectifier": "elektronika",
+        "splitting": "vízbontás",
+        "squeezing": "összenyomás",
+        "cell": "üzemanyagcella",
+        "inverter": "elektronika"
+      },
+      "chart": {
+        "cost": "Egy leadott kWh költsége (ct)",
+        "build": "Építési költség kW-onként (dollár)",
+        "hours": "Ennyi óráig tart a tároló"
+      },
+      "at": {
+        "detour": "Szeles napokon néha több áram van, mint amennyi éppen kell. Így is el lehet tenni: vizet bontanak vele, a hidrogént egy mélyen a sóban lévő üregbe nyomják, szélcsendben pedig egy üzemanyagcella újra áramot csinál belőle.",
+        "page": "Itt három kilowattórát küldhet végig ezen a kerülőúton, és összevetheti egy akkumulátorral és egy víztározóval, amelybe az árammal vizet szivattyúznak fel."
+      },
+      "play": {
+        "title": "Három kilowattóra a kerülőúton",
+        "hint": "Indítsa el az utat a széltől a konnektorig. A csúszkákkal minden lépést és a tároló feladatát is módosíthatja.",
+        "caption": "A szélesség az energiát mutatja. Az oldalágak a veszteségek kWh-ban, ezekből hő lesz. A magasságnak nincs jelentése.",
+        "cost_caption": "Mindkét tengely tízszeres lépésekben nő. A függőleges vonal a beállított órákat mutatja, az ottani költségek fent állnak. 2021-es árak amerikai centben, egyszerűsített számítással.",
+        "night": "Éjszakára",
+        "lull": "Szélcsend",
+        "electrolyser": "Az elektrolízis hatásfoka",
+        "electrolyser_hint": "Az energia ekkora része van a hidrogénben a vízbontás után. Az USA energiaügyi minisztériumának készült jelentés 72,5 %-kal számol.",
+        "squeeze_kwh_kg": "Áram az összenyomáshoz",
+        "squeeze_kwh_kg_hint": "A jelentés kilogrammonként 5 kWh-val számol 200 barig. Töltőállomásokon 1,7–6,4 kWh-t mértek, a cseppfolyósítás többnyire 10–13 kWh-t kíván.",
+        "cell": "Az üzemanyagcella hatásfoka",
+        "cell_hint": "A hidrogén energiájának ekkora részéből lesz újra áram, a többiből hő. A jelentés 50,7 %-kal számol.",
+        "electronics": "Elektronika, irányonként",
+        "electronics_hint": "A hálózat és a berendezés más feszültséget és áramfajtát használ. Befelé ennyi marad meg, kifelé megint ennyi.",
+        "hours": "Eddig tart a tároló",
+        "hours_hint": "A teli tároló ennyi óráig ad egy kilowattot. Egy éjszaka nagyjából 10 h, két hét 336 h.",
+        "fills": "Feltöltések évente",
+        "fills_hint": "Ennyiszer töltik fel és ürítik ki a tárolót. Minél többször, annál jobban eloszlik az építési költség.",
+        "price_ct": "A szélből nyert áram ára",
+        "price_ct_hint": "Ennyibe kerül az áram, amellyel a tárolót feltöltik. 0-nál a veszteség már alig árt, csak időbe kerül.",
+        "back": "Vissza 3 kWh-ból",
+        "share": "Ennyi jön vissza",
+        "mass": "Hidrogén 3 kWh-ból",
+        "battery": "1 kW építése: akkumulátor",
+        "lake": "1 kW építése: víztározó",
+        "hydrogen": "1 kW építése: hidrogén",
+        "status": {
+          "start": "Három kilowattóra szélből nyert áram készen áll.",
+          "in": "Az áram vizet bont, egy kompresszor összenyomja a hidrogént.",
+          "stored": "{{hydrogen}} kWh van most a tárolóban, {{grams}} g hidrogénben.",
+          "out": "Az üzemanyagcella a hidrogénből újra áramot csinál.",
+          "done": "3 kWh szélből nyert áramból {{back}} kWh jön vissza, ez {{share}} %."
+        }
+      },
+      "verdict": {
+        "battery": "Itt az akkumulátor a legolcsóbb: {{ct}} ct leadott kilowattóránként.",
+        "lake": "Itt a víztározó a legolcsóbb: {{ct}} ct leadott kilowattóránként.",
+        "hydrogen": "Itt a hidrogén a legolcsóbb: {{ct}} ct leadott kilowattóránként.",
+        "from": "Ennyi feltöltésnél a modellben {{hours}} h-tól végig a hidrogén a legolcsóbb tároló.",
+        "never": "Ezekkel az értékekkel a hidrogén még 1000 h-ra sem a legolcsóbb tároló.",
+        "pressed": "A töltés és az ürítés időbe telik. Ezért a számítás évente ennyi feltöltéssel számol: akkumulátor {{battery}}, víztározó {{lake}}, hidrogén {{hydrogen}}."
+      },
+      "model": {
+        "intro": "Egy tárolónak két ára van: az útközben elvesző energia és a pénz, amelybe az építése kerül. A hidrogénnél az első magas, a második attól függ, meddig kell a tárolónak kitartania.",
+        "trip": "Felül az az áram áll, amelyet egy kilogramm hidrogén visszaad, alul az, amelybe került: a vízbontásra és az összenyomásra. Az elektronika kétszer veszi el a részét. Az oldal kezdőértékeivel 31 % marad.",
+        "build": "Egy kilowattos tároló ára egy állandó rész a gépekért, és még egy rész minden további óráért. Mindkettő tárolónként két teljes árból adódik, ugyanabból a jelentésből.",
+        "cost": "Évente az építési költség állandó hányadát kell kifizetni. Ez az év során leadott összes kilowattórára oszlik el. Ehhez jön a vásárolt áram: aki csak 31 %-ot kap vissza, annak minden kilowattórához valamivel több mint hármat kell vennie."
+      },
+      "computed": {
+        "numbers": "Minden ár és veszteség egy 2022-es, az USA energiaügyi minisztériumának készült jelentésből való, 100 MW-os létesítményekre, 2021-es árakon. Ott az akkumulátor 83 %-ot, a víztározó 80 %-ot ad vissza.",
+        "rate": "Évente ekkora részt kell fizetni, hogy az építés 20 év alatt kamatostul megtérüljön. 6,52 %-os kamatnál ez évi 9,1 %.",
+        "fills": "Ennél több feltöltés nem fér egy évbe, ha a tároló ugyanakkora teljesítménnyel tölt, mint amekkorával lead. A hidrogén ilyenkor valamivel több mint háromszor annyi ideig tölt, mint ameddig ad. 365 darab 10 h-s éjszakából 208-at bír.",
+        "search": "A számítógép sok időtartamra kiszámolja ezt 1 és 1000 h között, és megkeresi, honnan marad a hidrogén olcsóbb a másik kettőnél. Ahol a diagramon egy görbe megtörik, ott annak a tárolónak betelt az éve.",
+        "report": "A modell kíméli a hidrogént. Tíz órára maga a jelentés 35 ct-ot kap kilowattóránként, a modell 23-at. A jelentés az elhasznált cellák cseréjét, a karbantartást, az adókat és az építési időt is számolja.",
+        "left_out": "Kimarad még: a szivárgás, az akkumulátor lassú önkisülése, a hulladékhő hasznosítása, és az is, hogy van-e egyáltalán a helyszínen völgy egy tónak vagy só egy üregnek."
+      },
+      "sweet": {
+        "answer": "Valamivel több mint a kétharmada elvész. Három kilowattóra szélből nyert áramból hidrogénen át 0,93 jön vissza, akkumulátorból 2,48, víztározóból 2,40.",
+        "back_caption": "Ennyi jön vissza 3 kWh-ból az oldal kezdőértékeivel.",
+        "steps": "Egyik lépés sem hibás egymaga. A vízbontás 0,73 kWh-ba kerül, az összenyomás 0,24-be, az üzemanyagcella 0,94-be, az elektronika 0,16-ba. Minden lépés elveszi a részét. Összenyomás nélkül is csak 34 % jönne vissza.",
+        "why": "Miért gondolnak rá mégis? Egy tároló gépekből áll, amelyek az áramot átalakítják, és helyből, ahol az energia várakozik. A hidrogénnél a gépek drágák, kilowattonként mintegy 2897 dollár, a hely viszont szinte semmibe sem kerül: kilowattóránként 6 dollár. A víztározónál ez 2000 és 63 dollár, az akkumulátornál 193 és 337.",
+        "build_caption": "Mennyibe kerül egy egykilowattos tároló építése. Az akkumulátor vonala felül kifut a képből.",
+        "lull": "Minden éjjel tíz óra: ekkor a modellben a víztározó nyer kilowattóránként 10 ct-tal, az akkumulátor 12, a hidrogén 23 ct. Két hét szélcsend, évente kétszer: ekkor egy kilowattóra hidrogénből 75 ct, a víztározóból 3,17 dollár, az akkumulátorból 15,36 dollár.",
+        "when": "A modellben ehhez nem kell hetekig tartó szélcsend. Ha a tároló csak évente kétszer kell, a hidrogén 16 h-tól a legolcsóbb. Ha szünet nélkül dolgozik, többet számít az elveszett áram, és ez csak 114 h-nál, majdnem öt napnál jön el. A jelentés, amelyből az árak valók, a karbantartást és az elhasznált cellákat is számolja. Abban szünet nélkül a víztározó 100 h-nál még jóval olcsóbb, mintegy 30 ct a 38-cal szemben. Így számolva a hidrogén csak még hosszabb időtartamnál éri meg. Nagy-Britanniának több tíz terawattórát kellene eltennie: a Royal Society szerint ehhez az akkumulátorok megfizethetetlenek, a víztározóknak pedig túl kevés a hely.",
+        "electrolysis": "Hogyan bontja az áram a vizet:",
+        "fuelcell": "Hogyan csinál belőle újra áramot az üzemanyagcella:",
+        "reservoir": "Hogyan működik egy víztározó:",
+        "lithium": "Mi történik az akkumulátorban:"
+      },
+      "symbols": {
+        "eta": "az áram visszakapott része",
+        "etau": "az elektronika által irányonként meghagyott rész, 0,96",
+        "H": "egy kilogramm hidrogén energiája (égéshő), 39,4 kWh",
+        "etaz": "az üzemanyagcella hatásfoka",
+        "etae": "az elektrolízis hatásfoka",
+        "w": "egy kilogramm összenyomásához kellő áram",
+        "B": "egy kilowatt teljesítmény építési költsége",
+        "a": "a gépek költsége",
+        "b": "a hely költsége kilowattóránként",
+        "h": "ennyi óráig tart a teli tároló",
+        "n": "feltöltések évente",
+        "r": "az építési költség évente fizetendő része",
+        "c": "egy leadott kilowattóra költsége",
+        "p": "a vásárolt áram ára",
+        "i": "évi kamat, 0,0652",
+        "N": "évek, amíg az építés megtérül, 20"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hydrogenstore_eta": "az áram visszakapott része",
+        "hydrogenstore_etau": "az elektronika által irányonként meghagyott rész, 0,96",
+        "hydrogenstore_H": "egy kilogramm hidrogén energiája (égéshő), 39,4 kWh",
+        "hydrogenstore_etaz": "az üzemanyagcella hatásfoka",
+        "hydrogenstore_etae": "az elektrolízis hatásfoka",
+        "hydrogenstore_w": "egy kilogramm összenyomásához kellő áram",
+        "hydrogenstore_B": "egy kilowatt teljesítmény építési költsége",
+        "hydrogenstore_a": "a gépek költsége",
+        "hydrogenstore_b": "a hely költsége kilowattóránként",
+        "hydrogenstore_h": "ennyi óráig tart a teli tároló",
+        "hydrogenstore_n": "feltöltések évente",
+        "hydrogenstore_r": "az építési költség évente fizetendő része",
+        "hydrogenstore_p": "a vásárolt áram ára",
+        "hydrogenstore_i": "évi kamat, 0,0652",
+        "hydrogenstore_N": "évek, amíg az építés megtérül, 20",
+        "hydrogenstore_m": "egy leadott kilowattórához kellő hidrogén",
+        "hydrogenstore_aHS": "a gépek költsége: hidrogén, víztározó",
+        "hydrogenstore_bHS": "a hely költsége kilowattóránként: hidrogén, víztározó",
+        "hydrogenstore_etaHS": "az áram visszakapott része: hidrogén, víztározó"
+      },
+      "cases": {
+        "hydrogenstore": {
+          "trip": {
+            "title": "Oda-vissza: 31 %",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "Az áram visszakapott része.",
+            "why": "Az egész láncot ellenőrzi azzal a jelentéssel, amelyből a láncszemek valók. A jelentés két számjegyre kerekít."
+          },
+          "fuel": {
+            "title": "52 g hidrogén kilowattóránként",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "Az egy leadott kilowattórához kellő hidrogén.",
+            "why": "Csak a visszautat ellenőrzi: üzemanyagcella és elektronika."
+          },
+          "royal": {
+            "title": "A Royal Society: 40,7 %",
+            "setting": "Elektrolízis 74 %, üzemanyagcella 55 %, ahogyan a forrás megadja; az összenyomásra és az elektronikára semmi.",
+            "reads": "Az áram visszakapott része.",
+            "why": "Egy második forrás, 2050-re szóló feltevésekkel. A két hatásfokát a hidrogén alsó fűtőértékére vonatkoztatja, az oldal a sajátjait a nagyobb égéshőre. Ezért egyenként nem vethetők össze. Csak a szorzatuk, a 40,7 % nem függ ettől. Így is több mint a fele elvész."
+          },
+          "lake": {
+            "title": "Egy tó egy napra: 143 dollár",
+            "setting": "A tároló 24 h-ig tart.",
+            "reads": "A víztározó építési költsége 24 h-val osztva.",
+            "why": "A modell egyenest fektet a 10 és a 100 h-s árra. Ez a köztes ár ellenőrzi, szabad-e ezt: 2 %-on belül eltalálja."
+          },
+          "annuity": {
+            "title": "Húsz részlet, egyenként 9,1 %",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "Az építési költség évente fizetendő része.",
+            "why": "Más úton ellenőrzi az évi részlet képletét.",
+            "step": "Egy k év múlva esedékes fizetés ma k évi kamattal kevesebbet ér. Húsz egyenlő részletnek ma együtt az építési költséget kell érnie. Mindegyik tehát egy osztva a húsz leszámítolási tényező összegével."
+          },
+          "pays": {
+            "title": "16 h-tól megéri a kerülőút",
+            "setting": "Két hét szélcsend, évi két feltöltés, 3 ct-os áram.",
+            "reads": "Az az óraszám, amelytől a hidrogén a legolcsóbb tároló.",
+            "why": "A számítógép próbálgatással keresi ezt a pontot. Kézzel egy egyenlet adja meg.",
+            "step": "A víztározóból és a hidrogénből nyert kilowattóra költségét egyenlővé tesszük, és az órákra megoldjuk. Az akkumulátor ott már drágább. Az összevetés addig érvényes, amíg az év minden feltöltésre elég."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "melting": {
+      "at": {
+        "sheet": "Before you lies a sheet of 224 argon atoms, a single atom thick. In the cold they keep an order: each has six neighbours, like the cells of a honeycomb.",
+        "heat": "You heat the sheet. The atoms tremble more and more, and the thermometer rises. Then the lattice gives way: the rows dissolve, the atoms wander about. You can also take the heat out again.",
+        "model": "All of it is computed, not filmed: a model with few atoms, in which seconds show what happens within about a billionth of a second."
+      },
+      "view_scene": "Drawing: the sheet of atoms, a thermometer beside it",
+      "view_chart": "Chart: the temperature over the heat put in",
+      "view_share": "Chart: where the heat goes, into motion or between the atoms",
+      "chart": {
+        "heat": "heat put in (kJ/mol)",
+        "kelvin": "temperature (K)",
+        "yours": "your run",
+        "recorded": "recorded run",
+        "caption": "Your run and an earlier one. Where the line stops rising, the sheet is melting."
+      },
+      "share": {
+        "energy": "energy (kJ/mol)",
+        "motion": "in motion",
+        "stored": "between the atoms",
+        "caption": "Where the heat of the recorded run went. The thermometer shows only the motion."
+      },
+      "play": {
+        "title": "Heat the sheet",
+        "hint": "Let the heater run and watch the thermometer as the rows dissolve. Then take the heat out again.",
+        "caption": "Full discs have six neighbours, rings more or fewer. What leaves on the left comes in on the right.",
+        "sheet": "Sheet",
+        "whole": "Whole",
+        "hole": "With a hole",
+        "heater": "Heater",
+        "warm": "Heat",
+        "off": "Off",
+        "cool": "Cool",
+        "skip": "+{{time}} ns",
+        "heat": "Heat per time",
+        "heat_hint": "How much heat a mole of atoms gets in a nanosecond. Below zero it is taken out.",
+        "kelvin_tile": "Temperature",
+        "order_tile": "Atoms with six neighbours",
+        "heat_tile": "Heat put in",
+        "stored_tile": "Of it between the atoms",
+        "tremble_tile": "Scatter of the distances",
+        "area_tile": "Area per atom, at rest = 100 %",
+        "status": {
+          "holds": "The lattice holds: most atoms have six neighbours.",
+          "partly": "The order has gaps: many atoms lack their six neighbours.",
+          "gone": "The order is gone: fewer than half of the atoms have six neighbours.",
+          "idle": "No heat comes in, and none goes out.",
+          "heating": "The heater is on.",
+          "cooling": "The cooling is on.",
+          "hot": "The heater has switched itself off: much hotter, and the liquid would evaporate.",
+          "cold": "The cooling has switched itself off: it gets no colder here."
+        }
+      },
+      "model": {
+        "intro": "The model knows only atoms and the force between them. Nobody told it that there are solids and liquids.",
+        "pair": "The Lennard-Jones potential: two atoms attract each other until they nearly touch, and then repel each other hard. For argon ε/k = 120 K and σ = 0.34 nm. Two atoms alone rest 0.382 nm apart, in the sheet 0.378 nm.",
+        "newton": "Newton’s law, for every atom by itself: the forces of all its neighbours together accelerate it.",
+        "temperature": "The temperature is nothing but the mean energy of motion. In the flat sheet every atom can move in two directions, so the left side is N·k·T.",
+        "balance": "Where the heat goes: a part into motion, the rest is stored between the atoms, because neighbours move apart against their attraction.",
+        "numbers": "Once the order is gone, our two recorded runs lie at 48.6 K and 48.2 K on average; the single values reach from 47.7 to 49.2 K, and with the hole from 45.8 to 51.0 K. In 2011 Asenjo and others mostly computed 36 864 such atoms, in some runs 90 000. They found the transition at 0.408·ε/k; with our 120 K that is 49.0 K. For a single layer of argon on graphite, Patrykiejew gives 49.7 K as measured.",
+        "real": "A real piece of argon is not flat and melts only at 83.8 K. The same force computed in three dimensions gives 82.8 K. Ice has other forces and another lattice; that heat does not make it warmer while it melts holds there too.",
+        "debated": "Whether a flat crystal melts in one step or in two is debated. With 224 atoms it cannot be settled.",
+        "to_packing": "Balls find the same order without any attraction:"
+      },
+      "symbols": {
+        "V": "energy of two atoms at the distance r",
+        "r": "distance between the two atoms",
+        "eps": "depth of the well: the energy that parts two atoms",
+        "sigma": "distance at which the energy is zero",
+        "m": "mass of an atom",
+        "ai": "acceleration of atom i",
+        "rij": "distance between the atoms i and j",
+        "nabla": "how steeply the energy rises at the place of atom i",
+        "T": "temperature",
+        "N": "number of atoms, 224 or 205",
+        "k": "Boltzmann constant",
+        "vi": "speed of atom i",
+        "Q": "heat put in",
+        "dT": "change of the temperature",
+        "dU": "change of the energy stored between the atoms",
+        "L": "width of the box",
+        "eta": "how fast the box grows",
+        "K": "energy of motion of all atoms",
+        "W": "push of the forces: sum of force times distance over all pairs",
+        "M": "inertia of the box"
+      },
+      "computed": {
+        "steps": "For every atom two places and two speeds: all the equations together are solved step by step, 21.5 millionths of a billionth of a second each. Every step can be taken backwards just as well; so the energy is kept even over tens of thousands of steps.",
+        "box": "The box breathes: when the atoms push outwards it grows, when they pull together it shrinks. So no pressure weighs on the sheet, and it can expand as it melts.",
+        "heater": "After every step the heater makes all atoms faster by the same share, so that exactly the chosen heat is added. No stove heats this fast; computing it more slowly would take far longer.",
+        "reading": "The readings are means over 400 steps. Neighbours are atoms nearer to each other than 0.51 nm. The scatter of the distances follows the Lindemann index, which takes it over time.",
+        "left_out": "Left out: the third dimension and quantum physics, without which cold argon would take up more heat than it really does. The attraction ends at 0.85 nm. With so few atoms the lattice gives way at a slightly different moment after every restart."
+      },
+      "sweet": {
+        "cold": "In the cold lattice every atom trembles about its place. Of the heat you put in, about half goes into this trembling, and only that half shows on the thermometer. The other half sits in the strained forces between the neighbours.",
+        "gives": "Then the lattice gives way. In the recorded run the sheet warms to 53 K; then it loses its order and falls to 48 K while the heater goes on. 0.3 kJ/mol had warmed the cold lattice by 17 K; the last 0.3 kJ/mol of this run make the sheet no warmer. That heat pulls neighbours apart. Once the order is gone, the liquid sheet warms again as the heater goes on, sooner or later from one restart to the next; in the run with the hole it still rises from 45.8 to 51.0 K. At the end of the run without the hole 76 % of all the heat sits between the atoms.",
+        "edge": "That it first grows too warm comes from the missing edge. Try it with the hole: its edges give way sooner, and in the recorded run the sheet stays below 49 K until the order is gone. Real crystals always have a surface; on it an almost liquid film can lie even below the melting point. Take the heat out again, and the atoms find back into rows, sometimes with flaws.",
+        "to_saltice": "Ice can also melt without anyone heating it:",
+        "to_contact": "And how fast the heat finds its way to the ice depends on what lies beneath:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "melting": {
+          "spacing": {
+            "title": "How far apart neighbours are",
+            "setting": "The whole sheet from the start, 2 kJ/mol a nanosecond.",
+            "reads": "Two atoms alone have their least energy at a distance of 2^(1/6)·σ.",
+            "why": "Checks the force and the resting lattice. In the sheet the atoms further off pull too and bring neighbours 0.8 % closer; 1 % is allowed."
+          },
+          "melts": {
+            "title": "Against tens of thousands of atoms",
+            "setting": "The whole sheet from the start, 2 kJ/mol a nanosecond.",
+            "reads": "Asenjo and others found the jump from solid to liquid at 0.40815·ε/k, with ε/k = 120 K for argon.",
+            "why": "Checks the temperature at which the sheet melts: the recorded run’s mean once fewer than half the atoms have six neighbours. 5 % is allowed, since there are only 224 atoms here and a single run."
+          },
+          "layer": {
+            "title": "Against a measured layer",
+            "setting": "The sheet with the hole from the start, 2 kJ/mol a nanosecond.",
+            "reads": "For a not quite full layer of argon on graphite, Patrykiejew gives 49.7 K as measured.",
+            "why": "Checks the model against reality. There the layer lies on graphite and is far larger, and this run’s values reach from 45.8 to 51.0 K; 8 % is allowed."
+          },
+          "half": {
+            "title": "Half goes into the springs",
+            "setting": "The whole sheet at the start: the resting lattice was given a motion of 20 K.",
+            "reads": "With springs, motion and strain hold the same energy on average.",
+            "why": "Checks whether the heat spreads properly in the lattice. 8 % is allowed, since 224 atoms still fluctuate.",
+            "step": "For small excursions the forces between neighbours are like springs. At the start all is motion, 20 K; then motion and springs share the energy, and 10 K are left."
+          },
+          "tremble": {
+            "title": "How much the distances scatter",
+            "setting": "The whole sheet at the start, at about 10 K.",
+            "reads": "Like the Lindemann index: the scatter of the distances over their mean.",
+            "why": "Checks the atoms’ trembling against the stiffness of their forces. 10 % is allowed, since a single moment is counted.",
+            "step": "The springs hold the energy N·k·T on average. It is shared by 3N pairs of neighbours, c·δ²/2 each. So δ² = 2kT/(3c); c is the curvature of the potential at the distance a."
+          },
+          "stored": {
+            "title": "What stays between the atoms",
+            "setting": "The whole sheet from the start, 2 kJ/mol a nanosecond.",
+            "reads": "A liquid has more internal energy than the solid; it must be supplied as it melts.",
+            "why": "Checks the balance at the end of the recorded run: no heat is lost. Half a per cent is allowed for the steps’ errors.",
+            "step": "A mole of atoms with two directions has the energy of motion R·T. 1.36 kJ/mol were put in, and the sheet warmed from 9.6 to 48.9 K. What is not in the motion is stored between the atoms."
+          }
+        }
+      },
+      "symbols": {
+        "melting_T": "temperature",
+        "melting_T0": "temperature that matches the first motion",
+        "melting_T1": "temperature at the start, 9.6 K",
+        "melting_k": "Boltzmann constant",
+        "melting_eps": "depth of the potential’s well",
+        "melting_rmin": "distance of least energy",
+        "melting_sigma": "distance at which the energy is zero",
+        "melting_delta": "scatter of the distance between two neighbours",
+        "melting_a": "distance of the neighbours in the resting lattice",
+        "melting_c": "stiffness of the force between two neighbours",
+        "melting_V": "energy of two atoms, the Lennard-Jones potential",
+        "melting_U": "energy stored between the atoms",
+        "melting_Q": "heat put in",
+        "melting_R": "gas constant"
+      }
+    }
+  }
+}

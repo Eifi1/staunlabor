@@ -1,0 +1,11 @@
+{
+  // The browser ports' test and the engine cases it reads, apart from the rest of
+  // `src` for the memory they take (tsconfig.json says how much).
+  "extends": "./tsconfig.json",
+  // Not incremental: working out the record took longer than the check itself.
+  "compilerOptions": { "incremental": false, "tsBuildInfoFile": null, "types": ["node"] },
+  "include": ["src/vite-env.d.ts"],
+  "files": ["src/features/experiments/simulate/simulate.test.ts", "src/test/engine-cases.ts"],
+  "exclude": [],
+  "references": []
+}

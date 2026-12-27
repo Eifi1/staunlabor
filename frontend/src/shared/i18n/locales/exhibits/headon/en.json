@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "headon": {
+      "at": {
+        "road": "On a road two cars drive straight at each other. Below, the same car as yours drives at a rigid wall. Both run by the same clock.",
+        "you": "You set how heavy and how fast the two are, and how fast the car drives at the wall. Which impact is the harder one for your car?"
+      },
+      "view_crash": "Above, two cars that crash into each other; below, your car at a wall",
+      "view_line": "The speeds of the two cars and of the wreck on one line",
+      "view_bars": "What the front of a car takes up, in three impacts",
+      "scene": {
+        "wall": "rigid wall"
+      },
+      "bars": {
+        "each": "{{speed}} each, head-on: one front",
+        "single": "At the wall at {{speed}} km/h",
+        "twice": "At the wall at {{twice}} km/h",
+        "caption": "Two equal cars crash: each front takes up as much energy as at the wall at the same speed. At twice the speed it is four times as much."
+      },
+      "line": {
+        "axis": "Speed in km/h, positive to the right",
+        "own": "your car: by {{change}} km/h",
+        "other": "the other: by {{change}} km/h",
+        "caption": "Dots: the two cars before the impact. The upright line, seen after the impact, is the wreck. The speed of a car that is pushed back changes by more than it was doing."
+      },
+      "play": {
+        "title": "Let them crash",
+        "hint": "First let it crash with the values on the page. Then look for the speed at the wall that is just as hard. After that, make the other car heavier.",
+        "match": "Wall as hard",
+        "caption": "Slowed 25 times, everything to one scale. Top left is your car, below it the same car at the wall. The drawing folds no front by more than 1 m; the figures go on.",
+        "own_kg": "Mass of your car",
+        "own_kmh": "Speed of your car",
+        "other_kg": "Mass of the other",
+        "other_kg_hint": "Above 3500 kg it is drawn as a lorry.",
+        "other_kmh": "Speed of the other",
+        "other_kmh_hint": "0 means it is parked, with its brakes off.",
+        "wall_kmh": "Speed at the wall",
+        "wall_kmh_hint": "The wall does not give way.",
+        "tiles": "After the impact",
+        "own_change": "Change of your car’s speed",
+        "own_kj": "Energy in your front",
+        "own_crush": "Your front is shorter by",
+        "other_change": "Change of the other’s speed",
+        "other_kj": "Energy in the other front",
+        "other_crush": "The other front is shorter by",
+        "wall_kj": "At the wall: energy in the front",
+        "wall_crush": "At the wall: front shorter by",
+        "status": {
+          "ready": "All three cars are ready.",
+          "runs": "They are moving, and the fronts are about to fold.",
+          "changes": "Your car’s speed changes by {{own}} km/h, the other’s by {{other}} km/h.",
+          "stands": "The wreck practically stays where the two met.",
+          "onward": "The wreck moves on in your direction at {{drift}} km/h.",
+          "back": "The wreck moves against your direction at {{drift}} km/h.",
+          "same": "At the wall at {{wall}} km/h it hits your car just as hard in this model.",
+          "nearly": "At the wall at {{wall}} km/h it hits your car almost as hard.",
+          "harder": "At the wall at {{wall}} km/h your front has to take up {{times}} times as much energy.",
+          "gentler": "At the wall at {{wall}} km/h it is milder for your car: in the crash with the other, your front takes up {{times}} times as much energy."
+        }
+      },
+      "model": {
+        "intro": "In this model the two cars lock together and then move as one wreck. Momentum (mass times velocity) is kept. What comes from the left counts as positive, what comes from the right as negative.",
+        "wreck": "The sum of both momenta, divided by the whole mass, gives the wreck’s speed. If both are equally heavy and equally fast, they cancel, and the wreck stands still.",
+        "changes": "This is how much each car’s speed changes. What counts for your own change is the mass of the other: the heavier it is, the larger the change.",
+        "numbers": "Two cars of 1400 kg at 50 km/h each: each changes its speed by 50 km/h, from 50 to 0. At the wall at 50 km/h it is the same. Whoever drives into an equal parked car at 100 km/h also changes speed by only 50 km/h, because the other one slides along.",
+        "lighter": "If one car is lighter, it is hit harder. With 1000 kg against 2000 kg at 50 km/h each, it is 66.7 km/h for the light one and 33.3 km/h for the heavy one. Against a lorry of 12 t it is 87.0 km/h for a car of 1800 kg, and 13.0 km/h for the lorry.",
+        "energy": "This much energy of motion is lost in the impact. In this model the two fronts take up all of it.",
+        "share": "At 50 km/h each and 1400 kg that is 270 kJ, shared between two fronts: 135 kJ for each. At the wall at 100 km/h one front alone has to take up 540 kJ, four times as much.",
+        "to_airbag": "How crumple zone and belt slow the person in the car is shown by an exhibit of its own:"
+      },
+      "computed": {
+        "intro": "For the speeds, momentum is enough. For the film to know how far a front folds, one has to assume something about how stiff it is.",
+        "front": "The assumption: a front pushes back the harder the further it is folded, like a spring that does not spring back. The folding then runs like a quarter of an oscillation.",
+        "stiff": "How stiff comes from one single test by the US agency NHTSA: a car was 44.7 cm shorter after hitting a wall at 56.66 km/h. It is also assumed that every car gives way equally far at the wall at the same speed, so a heavy one has the stiffer front. That makes 39 cm at 50 km/h and 79 cm at 100 km/h, and the folding always takes 45 ms.",
+        "each": "Under these assumptions each front takes up exactly as much as if its car drove into a wall at its change of speed. For two equal cars the assumptions are not needed; it is enough that they are equal.",
+        "source": "The formulas and the lorry examples are in Leonard Evans, “Traffic Safety” (2004). He too says that two equal cars crashing into each other look much like one car driving into a mirror in front of a wall.",
+        "left_out": "Left out are: springing back, braking, the road’s friction after the impact, crashes at an angle or off-centre, fronts that slide over each other, and the end of the crumple zone. Real cars push into each other and spin away, so it is never exactly as at the wall. This page does not say what a person withstands."
+      },
+      "sweet": {
+        "mirror": "Imagine a thin wall between two equal cars. Both sides push on it equally hard, so it does not move. You can leave it out or build it of concrete: for each car it is the same as a wall at its own speed.",
+        "hundred": "Then where does the 100 come from? That is how fast the two approach each other. But there are also two fronts that fold. The wall does not help; there one front has to take up everything alone.",
+        "unequal": "If the two are unequally heavy, the imagined wall travels with the wreck. Seen from it, each car drives into a standing wall at its change of speed, so the light one does it faster. Only against something very much heavier does one get close to 100 at 50 each."
+      },
+      "symbols": {
+        "V": "speed of the wreck",
+        "m1": "mass of your car",
+        "m2": "mass of the other car",
+        "v1": "speed of your car before the impact",
+        "v2": "speed of the other, towards it",
+        "dv1": "change of your car’s speed",
+        "dv2": "change of the other car’s speed",
+        "E": "energy of motion lost",
+        "mu": "reduced mass, worked out from both masses",
+        "F": "force with which the front pushes back",
+        "k": "stiffness of the front",
+        "x": "how far the front is folded",
+        "omega": "measure of how fast it folds",
+        "m": "mass of a car",
+        "dv": "change of this car’s speed",
+        "t": "time since the touch",
+        "E1": "energy in your front",
+        "E2": "energy in the other front"
+      }
+    },
+    "checks": {
+      "cases": {
+        "headon": {
+          "forty": {
+            "setting": "Two equal cars at 40 km/h each.",
+            "title": "Equal cars: 40 km/h",
+            "reads": "By how much your car’s speed changes.",
+            "why": "Checks the heart of the page: the change is the car’s own speed, not the sum."
+          },
+          "truck": {
+            "setting": "1800 kg against a lorry of 12 t, 50 km/h each.",
+            "title": "Against the lorry: 87.0 km/h",
+            "reads": "By how much the car’s speed changes.",
+            "why": "Checks unequal masses on the book’s example. Worked out it is 86.96."
+          },
+          "small": {
+            "setting": "900 kg against a lorry of 12 t, 50 km/h each.",
+            "title": "The car half as heavy: 93.0 km/h",
+            "reads": "By how much the car’s speed changes.",
+            "why": "Checks that the lighter car comes off worse. Worked out it is 93.02."
+          },
+          "double": {
+            "setting": "1000 kg against 2000 kg, 40 miles per hour each (64.4 km/h).",
+            "title": "Half as heavy: 53 miles per hour",
+            "reads": "By how much the lighter car’s speed changes.",
+            "why": "Checks the ratio of two to one on a second source. It rounds to whole miles; worked out it is 53.3."
+          },
+          "parked": {
+            "setting": "At 100 km/h into an equal parked car.",
+            "title": "The parked car: 50 km/h",
+            "reads": "By how much your car’s speed changes.",
+            "why": "Checks that all that counts is how fast the two approach each other.",
+            "step": "The source says this impact equals that of two at 50 each. There each car comes to a stop, so its speed changes by 50 km/h."
+          },
+          "energy": {
+            "setting": "Two cars of 1400 kg at 50 km/h each.",
+            "title": "In both fronts: 270 kJ",
+            "reads": "How much energy both fronts take up together.",
+            "why": "Checks that the shares of both fronts add up to the energy of motion lost.",
+            "step": "The reduced mass is 1400 · 1400/2800 = 700 kg. The two approach at 100 km/h, which is 27.78 m/s. That gives 270.1 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "headon_m1": "mass of your car",
+        "headon_m2": "mass of the other car",
+        "headon_v1": "speed of your car before the impact",
+        "headon_v2": "speed of the other, towards it",
+        "headon_dv1": "change of your car’s speed",
+        "headon_E": "energy of motion lost",
+        "headon_mu": "reduced mass, worked out from both masses"
+      }
+    }
+  }
+}

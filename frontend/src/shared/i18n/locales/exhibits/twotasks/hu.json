@@ -1,0 +1,212 @@
+{
+  "experiments": {
+    "twotasks": {
+      "at": {
+        "cards": "Egy számjegy négy mezőn vándorol körbe. Két könnyű kérdés tartozik hozzá: kisebb vagy nagyobb 5-nél? Páratlan vagy páros? Először mindkét kérdés külön jön, aztán váltják egymást, a végén megint külön jönnek.",
+        "do": "Válaszoljon az oldal két gombjával vagy a nyílbillentyűkkel: balra a kisebb és a páratlan, jobbra a nagyobb és a páros. Utána három halomban látja az idejeit. Lejjebb egy modell mutatja meg, mi történik, ha két kártya szinte egyszerre jön.",
+        "private": "Minden kártya megvárja a válaszát. Az idejei ezen az oldalon maradnak: semmit sem tárolunk, semmit sem küldünk el. Egy menet kísérlet, nem az Ön személyének tesztje."
+      },
+      "view_run": "Egy számjegy a négy mező egyikében, fölötte és alatta a kérdések; alul a válaszidők három halomban",
+      "view_stages": "A modell: két kártya az időtengelyen, köztük a döntés egyetlen sora",
+      "view_wait": "Mennyi ideig tart a második válasz attól függően, mennyivel később jön a második kártya",
+      "view_measured": "Mért átlagok három oszlopban: feladat egyedül 733 ms, ugyanaz vegyes sorban 800 ms, új feladat 836 ms",
+      "kinds": {
+        "alone": "külön",
+        "same": "ugyanaz a kérdés",
+        "new": "új kérdés"
+      },
+      "questions": {
+        "size": "Kisebb vagy nagyobb 5-nél?",
+        "parity": "Páratlan vagy páros?"
+      },
+      "keys": {
+        "left_size": "kisebb",
+        "right_size": "nagyobb",
+        "left_parity": "páratlan",
+        "right_parity": "páros"
+      },
+      "chart": {
+        "answer": "válaszidő, másodperc",
+        "time": "idő az első kártyától, másodperc",
+        "second": "második válasz a saját kártyája után, másodperc",
+        "delay": "a második kártya késése, másodperc"
+      },
+      "stages": {
+        "first": "1. kártya",
+        "head": "döntés",
+        "second": "2. kártya",
+        "see": "látás",
+        "press": "gombnyomás",
+        "change": "kérdésváltás",
+        "wait": "várakozás"
+      },
+      "trick": {
+        "alone": "egy feladat egyedül",
+        "same": "vegyes sor, ugyanaz a feladat",
+        "new": "vegyes sor, új feladat"
+      },
+      "run": {
+        "title": "Két kérdés váltakozva",
+        "hint": "Válaszoljon olyan gyorsan, ahogy csak tud, találgatás nélkül. A kérdés mindig annál a sornál áll, ahol a számjegy megjelenik: az egyik fent, a másik lent. A számjegy az óramutató járása szerint halad, így mindig tudja, mi következik.",
+        "start": "Indítás",
+        "stop": "Leállítás",
+        "go_on": "Kör kezdése",
+        "answers": "Az Ön válasza",
+        "count": "Kártyák",
+        "round": "{{n}}. kör, összesen {{all}}",
+        "warm_up": "{{n}}. kör, összesen {{all}}: ez a kártya nem számít",
+        "progress": "{{n}}. kártya, összesen {{all}}",
+        "caption": "Minden pont egy válasz, a nyitott karika egy rossz, a vonal a helyesek középső ideje. Ami 5 másodpercnél tovább tartott, a jobb szélen áll.",
+        "alone_tile": "Kérdés külön",
+        "same_tile": "Váltakozva, ugyanaz a kérdés",
+        "new_tile": "Váltakozva, új kérdés",
+        "switching_tile": "A váltás ára",
+        "mixing_tile": "A keverés ára",
+        "wrong": "középső idő; rossz: {{wrong}} / {{all}}",
+        "span": "bizonytalan {{low}} és {{high}} ms között",
+        "status": {
+          "idle": "Így néz ki egy kártya: a 7 a felső sorban áll, tehát az a kérdés, kisebb vagy nagyobb 5-nél. A helyes válasz a jobb oldali.",
+          "ready_alone": "Ebben a körben csak egy kérdés van: {{question}}",
+          "ready_mixed": "Most váltják egymást a kérdések: két kártyán a felső, két kártyán az alsó.",
+          "running": "A menet tart. Minden kártya az Ön válaszára vár.",
+          "few": "Túl kevés a helyes válasz az összehasonlításhoz. Halmonként három kell.",
+          "switching_slower": "Kérdésváltás után {{ms}} ms-mal több időre volt szüksége; {{low}} és {{high}} ms között bármi könnyen lehetséges.",
+          "switching_faster": "Kérdésváltás után itt {{ms}} ms-mal gyorsabb volt; egy második menet megmutatja, így marad-e.",
+          "switching_unsure": "Hogy a kérdésváltás időbe került-e, ez a menet nem mondja meg biztosan: a mért érték {{ms}} ms, könnyen lehet {{low}} és {{high}} ms között.",
+          "mixing_slower": "Maga a keverés, azonos kérdésnél, {{ms}} ms-ba került ({{low}} és {{high}} között).",
+          "mixing_faster": "Azonos kérdésnél a vegyes körben még {{ms}} ms-mal gyorsabb is volt, mint külön (a különbség {{low}} és {{high}} ms közötti).",
+          "mixing_unsure": "Hogy azonos kérdésnél a keverés időbe kerül-e, nyitott marad: a mért érték {{ms}} ms ({{low}} és {{high}} között)."
+        }
+      },
+      "play": {
+        "title": "Két kártya, szinte egyszerre",
+        "hint": "Modell, nem az agy képe. Minden kártyát meglátunk, döntünk róla, majd gombot nyomunk. A látás és a gombnyomás átfedheti egymást, a középső sorban egyszerre csak egy döntés fér el.",
+        "caption_stages": "Fent az első kártya, lent a második. Amíg a középső sorban az elsőről döntünk, majd kérdést váltunk, a második vár (szaggatott).",
+        "caption_wait": "Minél később jön a második kártya, annál rövidebben vár. Szaggatott: ennyi ideig tart egy válasz egyedül. A pont az Ön beállítása.",
+        "delay_ms": "A második kártya késése",
+        "delay_ms_hint": "A 0 azt jelenti, hogy a két kártya ugyanabban a pillanatban jelenik meg.",
+        "see_ms": "Látás",
+        "see_ms_hint": "Amíg kiderül, mi áll a kártyán. Ez a két kártyánál egyszerre is mehet.",
+        "decide_ms": "Döntés",
+        "decide_ms_hint": "Melyik gomb a helyes. Ha a döntés tovább tart, a második kártya is tovább vár.",
+        "switch_ms": "Kérdésváltás",
+        "switch_ms_hint": "A 0 azt jelenti, hogy a két kártyához ugyanaz a kérdés tartozik, vagy a váltás ingyen van.",
+        "press_ms": "Gombnyomás",
+        "press_ms_hint": "A döntéstől a gombnyomásig. Itt semmi sem vár rá: a következő döntés már elkezdődhet.",
+        "first_tile": "Első válasz",
+        "first_note": "annyi, mint egyedül",
+        "second_tile": "Második válasz",
+        "second_note": "a saját kártyájától; ebből várakozás: {{wait}} ms",
+        "both_tile": "Mindkettő kész",
+        "both_note": "az első kártyától; szigorúan egymás után: {{ms}} ms",
+        "free_tile": "Nincs várakozás ettől",
+        "free_note": "a második kártya késése",
+        "status": {
+          "waits": "A modellben a második válasz {{second}} ms-mal a kártyája után jön {{alone}} ms helyett: a döntése a különbséget, {{wait}} ms-ot várja ki.",
+          "free": "Itt egyik döntés sem vár: mire a második kártyát meglátjuk, az elsőről már döntöttünk, és a kérdésváltás is megvolt. Minden válasz {{alone}} ms.",
+          "in_turn": "Egymás után: a második kártya csak akkor jön, amikor az elsőre már megjött a válasz. Minden válasz {{alone}} ms."
+        }
+      },
+      "model": {
+        "intro": "A modell három részre osztja a választ: látás, döntés, gombnyomás. Így írja le Mariano Sigman és Stanislas Dehaene (2005). A látás és a gombnyomás bármi mellett mehet, a döntés viszont szűk keresztmetszet: két döntés nem fér át egymás mellett.",
+        "alone": "Egyetlen kártya: a három rész egymás után jön. A modellben két kártya közül az első is pontosan ennyi ideig tart.",
+        "begins": "A második döntés akkor kezdődik, amikor mindkettő teljesül: az első kártyáról döntöttünk és kérdést váltottunk, a második kártyát pedig megláttuk. A későbbi számít.",
+        "second": "A második döntés kezdetétől még a döntés és a gombnyomás van hátra. Attól a pillanattól számolunk, amikor a második kártya megjelenik.",
+        "wait": "Ennyit vár a második kártya. Minden ezredmásodperc, amivel később jön, egy ezredmásodperc várakozást takarít meg, míg végül nincs mire várni.",
+        "numbers": "Az oldal kezdőértékeivel egy válasz egyedül 700 ms. Ha a két kártya egyszerre jön, a második 1080 ms-ot igényel: 300 ms-ot vár az első döntésre és 80 ms-ot a kérdésváltásra. Mégis mindkettő kész 1080 ms után; szigorúan egymás után 1400 ms lenne. A modellben tehát az átfedés nem hiábavaló. 380 ms késéstől már semmi sem vár.",
+        "assumed": "A csúszkák idejei kerek, feltételezett számok, nem mérések. Csak a kérdésváltás van közel egy méréshez: Patricia Hirsch és munkatársai 2018-ban azt találták, hogy a váltás átlagosan 81 ms-mal késleltette két feladat közül a másodikat.",
+        "other": "A szűk keresztmetszet csak az egyik értelmezés. Egy másik szerint a két feladat a figyelem véges készletén osztozik. És ahol a modell érintetlenül hagyja az első választ, Sigman és Dehaene mást mért: az is lassabban jött, ha még egy második feladat következett."
+      },
+      "computed": {
+        "costs": "Az Ön halmaiból az oldal két különbséget számol ki. A váltás a vegyes körön belül veti össze az új és az azonos kérdést. A keverés az ottani azonos kérdést veti össze a különálló kérdéssel.",
+        "rounds": "A vegyes körben 16 vagy 32 kártya számít, a felük új kérdéssel, és ugyanennyi külön kérdéssel. Minden kör első kártyája nem számít. A külön kérdések a vegyes kör előtt és után jönnek: ha a gyakorlással egyenletesen gyorsul, az mindkét oldalt egyformán érinti.",
+        "sure": "A helyes válaszok középső idejét hasonlítjuk össze; egyetlen nagyon késői alig változtat rajta. Hogy mennyire biztos egy különbség, a gép így vizsgálja: ezerszer újra húz az Ön saját idejeiből, visszatevéssel, és mindig kiszámítja a különbséget. Ezek középső 95 %-a a megadott tartomány. Ilyen kevés kártyánál ez is csak becslés.",
+        "left_out": "Az idejeiben a képernyő és a gomb lomhasága is benne van; ez mindhárom halomban ott van, és a különbségekből nagyrészt kiesik. A két kártya modelljéből hiányzik a véletlen és a hiba, a gyakorlás és a keverés ára. A modell elegendő idő esetén teljesen előre vált kérdést: 600 ms késésnél a kezdőértékekkel a váltás már semmibe sem kerül. Hirsch és munkatársai ott nagyjából ugyanakkora árat találtak, mint 100 ms-nál."
+      },
+      "sweet": {
+        "trick": "Két dolog egyszerre? Látni és gombot nyomni: igen. Dönteni: a modellben nem. Ami egyszerrének érződik, az ott gyors egymásután, és aki közben kérdést vált, azért külön fizet.",
+        "numbers": "Hirsch és munkatársai 32 emberrel válogattattak számjegyeket páros és páratlan, betűket magán- és mássalhangzó szerint. Egyetlen feladattal átlagosan 733 ms kellett. Vegyes sorban 800 ms, akkor is, ha a feladat ugyanaz maradt, és 836 ms, ha új volt. A keverés tehát 67 ms-ba került, a váltás további 36 ms-ba.",
+        "caption": "Hirsch, Nolden, Declerck és Koch 2018: 32 ember átlaga, a hibákkal korrigálva. Zárójelben az, ami a fölötte lévő oszlophoz képest hozzájön.",
+        "together": "Sigman és Dehaene 2006-ban egy számot mutatott, és ugyanabban a pillanatban egy hangot játszott le; mindkettőre gombot kellett nyomni. A próbák mindössze 0,8 %-ában volt a két válasz között 150 ms-nál kevesebb, pedig a résztvevőknek mindkettőre a lehető leggyorsabban kellett válaszolniuk.",
+        "more": "A gyakorlás segít: több vizsgálatban a váltás ára több ülés alatt csökkent. Hogy már egyetlen döntés is miért igényel időt, és mi zavarja meg, azt ezek mutatják:"
+      },
+      "symbols": {
+        "T": "egyetlen válasz ideje",
+        "S": "látás",
+        "E": "döntés",
+        "D": "gombnyomás",
+        "b": "a második döntés kezdete, az első kártyától",
+        "U": "kérdésváltás",
+        "V": "a második kártya késése",
+        "T2": "a második válasz ideje, a saját kártyájától",
+        "W": "a második kártya várakozása",
+        "KU": "a váltás ára",
+        "KM": "a keverés ára",
+        "mn": "középső idő a vegyes körben, új kérdés",
+        "mg": "középső idő a vegyes körben, ugyanaz a kérdés",
+        "ma": "a külön kérdés középső ideje"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twotasks_T2": "a második válasz ideje, a saját kártyájától",
+        "twotasks_U": "kérdésváltás",
+        "twotasks_S": "látás",
+        "twotasks_E": "döntés",
+        "twotasks_D": "gombnyomás",
+        "twotasks_KM": "a keverés ára",
+        "twotasks_mg": "átlagos idő a vegyes sorban, ugyanaz a feladat",
+        "twotasks_ma": "egyetlen feladat átlagos ideje",
+        "twotasks_V1": "a második kártya kisebb késése",
+        "twotasks_V2": "a második kártya nagyobb késése",
+        "twotasks_V0": "a legkisebb késés várakozás nélkül",
+        "twotasks_q": "az új kérdésű kártyák aránya",
+        "twotasks_nn": "a számított kártyák új kérdéssel",
+        "twotasks_n": "a vegyes kör számított kártyái"
+      },
+      "cases": {
+        "twotasks": {
+          "mixing": {
+            "title": "A keverés ára 67 ms",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "Ugyanaz a feladat a vegyes sorban, összevetve az egyedüli feladattal.",
+            "why": "Ellenőrzi, hogy a trükk oszlopai a mért 67 ms-ot mutatják. A modellhez nincs köze."
+          },
+          "change": {
+            "title": "Egy váltás 81 ms késést okoz",
+            "setting": "Késés 100 ms, kérdésváltás 81 ms, egyébként a kezdőértékek.",
+            "reads": "Ennyivel később jön a második válasz, ha közben kérdést váltunk.",
+            "why": "Ellenőrzi, hogy a modell a mért 81 ms többletet teljes egészében továbbadja. Ezt a 100 és a 600 ms-os késés átlagaként mérték; 600 ms-nál a modell semmit sem adna tovább."
+          },
+          "slope": {
+            "title": "200 ms-mal később, 200 ms-mal kevesebb",
+            "setting": "Késés 100 ms, egyébként a kezdőértékek; összevetve a 300 ms késéssel.",
+            "reads": "A várakozás tartományában a második válasz ideje −1 meredekséggel csökken.",
+            "why": "Az ábra ferde vonalát ellenőrzi: a két késés között 200 ms van, és ennyit takarít meg a második válasz."
+          },
+          "second": {
+            "title": "Mindkettő egyszerre: a másodiknak 1080 ms",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "Látás, döntés az első kártyáról, kérdésváltás, aztán a saját döntés és a gombnyomás.",
+            "why": "Az oldal lényegét ellenőrzi: a második válasz 700 ms helyett 1080 ms.",
+            "step": "A két kártyát egyszerre látjuk meg, 200 ms. Az egyik forrás szerint a második döntés csak az első után kezdődik (300 ms), a másik szerint a váltás a kettő közé esik (80 ms). Aztán 300 és 200 ms következik."
+          },
+          "free": {
+            "title": "Nincs várakozás 380 ms-tól",
+            "setting": "Késés 380 ms, egyébként a kezdőértékek.",
+            "reads": "A legkisebb késés, amelynél a második válasz olyan gyors, mint egyedül.",
+            "why": "A vonal törését ellenőrzi 380 ms-nál. Ehhez a modellt ezredmásodpercenként végignézzük.",
+            "step": "Semmi sem vár, ha a késés és a látás együtt annyi, mint a látás, az első döntés és a váltás. A látás mindkét oldalon szerepel, így kiesik: 300 + 80 ms."
+          },
+          "runs": {
+            "title": "A vegyes körben: 50 % új kérdés",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "A vegyes körben számított kártyák közül hány hoz új kérdést.",
+            "why": "Az Ön menetének kártyáit ellenőrzi, itt 32 vegyes kártyával: 50 % új és 50 % azonos kérdés, hogy a két halom egyforma nagy legyen.",
+            "step": "Az AABBAABB mintában minden váltást ismétlés követ. A kör első kártyája nem számít, utána a kettő váltakozik: 32-ből 16."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "karate": {
+      "at": {
+        "board": "A pine board, 29 cm wide and just under 2 cm thick, lies on two supports. Its grain runs along the supports, not from one to the other. The edge of a hand comes down on its middle.",
+        "you": "You set how fast the hand arrives, how heavy it is and how hard the arm goes on pushing. The board bends, and then it breaks or throws the hand back.",
+        "no_guide": "This is about the physics of the blow. The page is no guide, and its numbers do not say what a hand can stand."
+      },
+      "view_scene": "A board on two supports from the side, over it the edge of a hand",
+      "view_energy": "Three bars: what the hand brings, what is left of it and what the board takes",
+      "view_border": "The border between holding and breaking, by the hand's speed and the arm's push",
+      "scene": {
+        "bent": "bent by {{mm}} mm",
+        "broken": "broken"
+      },
+      "play": {
+        "title": "Strike",
+        "hint": "The picture stands at the moment of the greatest bend, or of the break. The start button shows the blow from the beginning, 400 times slower.",
+        "enough": "Just enough",
+        "grain": "Board",
+        "grains": {
+          "wide": "wide rings",
+          "narrow": "narrow rings",
+          "along": "wrong way round"
+        },
+        "caption": "Every way up and down is drawn three times as large as the width. The lines in the board are its grain; in the board turned the wrong way they run from support to support. The arrow is the arm's push.",
+        "at": "Time since the touch",
+        "at_hint": "Picks one picture of the blow, in thousandths of a second. Before naught the hand is still on its way.",
+        "speed": "Speed of the hand",
+        "speed_hint": "How fast the hand arrives at the board. Feld, McNair and Wilk reckoned 6.1 m/s for their wood in 1979, which they say beginners reach too.",
+        "push": "Push of the arm",
+        "push_hint": "How hard the arm goes on pushing from the first touch, always equally hard. 100 N is the weight of some 10 kg.",
+        "hand": "Mass of the hand",
+        "hand_hint": "What comes along in the blow as one piece. 0.58 kg is assumed, after a homework problem in a physics forum; with part of the forearm it would be more.",
+        "thick": "Thickness of the board",
+        "thick_hint": "Twice as thick means four times the force up to the break, but half the bend.",
+        "span": "Distance between the supports",
+        "span_hint": "Further apart, the board breaks at less force but bends further before it does.",
+        "status": {
+          "still": "The hand lies on the board without speed or push: nothing happens.",
+          "breaks": "The board breaks after {{ms}} ms, bent by {{mm}} mm.",
+          "holds": "The board holds: it bends by {{peak}} mm and would break only at {{limit}} mm.",
+          "kept": "After the knock {{there}} J of the hand's energy are left; the board takes {{need}} J.",
+          "both": "After the knock and with the push there are {{there}} J up to the break, {{push}} J of them from the arm; the board takes {{need}} J.",
+          "pushed": "The arm alone, set on at once, gives {{there}} J up to the break; the board takes {{need}} J."
+        },
+        "tiles": "In numbers",
+        "least_tile": "Speed needed",
+        "least_note": "with the push that is set",
+        "least_push_tile": "Push needed",
+        "least_push_note": "at the speed that is set",
+        "force_tile": "Force to break it",
+        "force_note": "put on slowly",
+        "stiff_tile": "Stiffness",
+        "board_tile": "Board moved along",
+        "board_note": "just under half of the piece between the supports",
+        "kept_tile": "Left after the knock",
+        "kept_note": "of the hand's energy",
+        "after_tile": "Speed after the break",
+        "after_note": "the board holds"
+      },
+      "energy": {
+        "carried": "The hand brings: {{joules}} J",
+        "kept": "Left after the knock: {{joules}} J",
+        "kept_pushed": "After the knock, with the push: {{joules}} J",
+        "stored": "The board takes: {{joules}} J",
+        "caption": "Three energies to one scale. Pale is what the knock costs; in the arrow's colour what the arm can add up to the break. If the middle bar reaches the dashed mark, the board breaks."
+      },
+      "border": {
+        "holds": "holds",
+        "breaks": "breaks",
+        "push": "Push of the arm (N)",
+        "speed": "Speed of the hand (m/s)",
+        "caption": "The board the page opens with and a hand of 0.58 kg. Under the line the board holds, over it it breaks. The dots: speed alone, push alone."
+      },
+      "sweet": {
+        "fast": "Energy is force times distance, and the distance is tiny here: after 4.9 mm the board is broken. So the hand has to bring the energy along. It lies in the speed, and in its square: twice as fast means four times as much. In this model 3.65 m/s are enough.",
+        "push": "If the arm pushes on with 100 N, these 4.9 mm add only 0.49 J; that saves 0.39 m/s. With no speed at all, 500 N would have to be on the board at once, the weight of 51 kg. Put on slowly, it would even take 1000 N.",
+        "hand": "And the hand? Bone is very strong: according to Feld, McNair and Wilk it is fifty times harder to break than concrete. In this model the bent board of the start pushes back with 1000 N at most, then it is in two. The hard first instant of the touch can be more and is not worked out. If the board holds, though, it throws the hand back.",
+        "to_tablecloth": "There, too, it is how short it lasts that decides:"
+      },
+      "model": {
+        "board_intro": "A board on two supports, loaded in its middle, is squeezed on top and stretched below. It tears underneath as soon as the stress there reaches the strength of the wood. Until then it bends like a spring: twice the force, twice the bend.",
+        "board": "On the left the force at which the board breaks, on the right how far it is bent by then. Both follow from the board's strength, stiffness and dimensions.",
+        "wood": "The numbers come from an experiment in Australia (Ackland and Paterson, 2006): boards of radiata pine, pressed slowly until they broke. Read off their diagram, a board with wide rings broke at 1000 N and 4.9 mm, one with narrow rings at 2000 N and 7.5 mm. The diagram is labelled as pressed at the edge. Yet the curve with the wide rings fits only the value for the middle in the study’s table, and so we take it. The board with the narrow ones, too, is treated by the model as pressed in its middle. Turned the wrong way, its fibres from support to support, one took 10.4 kN. Such boards vary a lot: in two groups of three the forces lay a quarter and a third apart.",
+        "stored": "This much work is in the bent board just before it breaks: half the force times the distance, for the force only grows with the bend. Here 2.45 J, with narrow rings 7.5 J, the wrong way round 11.7 J.",
+        "knock_intro": "As the hand hits, it first has to carry the resting board along. The momentum is kept, but part of the energy is lost, as when two lumps stick together.",
+        "knock": "Above, the momentum before and after the knock. Below, the mass of the board that goes along in the middle: its ends near the supports hardly move, so only 17/35 of the piece between them count.",
+        "knock_numbers": "Between the supports lie 0.69 kg of board, of which 0.33 kg count. A hand of 0.58 kg so keeps 63 % of its energy; the heavier the board against the hand, the less is left.",
+        "balance": "The board breaks if the hand's energy after the knock, together with the arm's work on the way to the break, comes to at least the energy of the bent board.",
+        "real": "A real blow needs more, for here the hand is one hard lump. A true one gives way and takes up energy itself. Feld, McNair and Wilk got 6.1 m/s for their wood in 1979 and 10.6 m/s for concrete. Yet concrete breaks after a bend of only 1 mm, at 2500 to 3000 N: bent, it stores just 1.25 to 1.5 J, their wood 2.5 J. So the work of bending alone does not explain the speed needed.",
+        "to_girder": "Why the thickness matters so much:"
+      },
+      "computed": {
+        "intro": "From the knock on, the hand and the board's middle swing together on the board as a spring, and the arm goes on pushing evenly.",
+        "swing": "A swing under a steady load: the arm's push drives it, the bent board slows it, the harder the further it is bent. It starts at naught with the speed after the knock.",
+        "solved": "The solution is a shifted sine curve; no steps are needed. If its lowest point reaches the bend of the break, the board breaks: at 5 m/s after 1.7 ms, and the hand flies on at 2.2 m/s. At 3 m/s it is bent furthest after 3.3 ms and holds.",
+        "left_out": "Left out are: the soft hand, how hard the first instant is, the board's overhang, its weight, and that wood resists a quick blow otherwise than slow pressing. The density, 480 kg/m³, and the stiffness along the fibres are from the Forest Products Laboratory's Wood Handbook. After the break the hand simply glides on here."
+      },
+      "symbols": {
+        "F": "force at which the board breaks",
+        "D": "bend in the middle at the break",
+        "sigma": "strength: the stress at which the wood tears",
+        "b": "width of the board, 0.29 m",
+        "d": "thickness of the board",
+        "L": "distance between the supports",
+        "U": "energy in the bent board at the break",
+        "m": "mass of the hand",
+        "v": "speed of the hand as it hits",
+        "M": "mass of the board that goes along in the middle",
+        "rho": "density of the wood, 480 kg/m³",
+        "P": "push of the arm",
+        "E": "stiffness of the wood (Young's modulus)",
+        "u": "common speed just after the knock",
+        "x": "bend in the middle, with two dots its acceleration",
+        "k": "stiffness of the board as a spring"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "karate_F": "force at which the board breaks",
+        "karate_D": "bend in the middle at the break",
+        "karate_sigma": "strength: the stress at which the wood tears",
+        "karate_b": "width of the board, 0.29 m",
+        "karate_d": "thickness of the board",
+        "karate_L": "distance between the supports",
+        "karate_U": "energy in the bent board at the break",
+        "karate_m": "mass of the hand",
+        "karate_v": "speed of the hand as it hits",
+        "karate_M": "mass of the board that goes along in the middle",
+        "karate_rho": "density of the wood, 480 kg/m³",
+        "karate_P": "push of the arm",
+        "karate_Q": "energy the knock costs",
+        "karate_s": "place on the board, 0 at one support, 1/2 in the middle"
+      },
+      "cases": {
+        "karate": {
+          "centre": {
+            "title": "977 N in the middle",
+            "setting": "Everything as the page opens.",
+            "reads": "In the Australian experiment a board with wide rings, pressed in its middle, broke at 977 N.",
+            "why": "Checks the force read off the same experiment's diagram against its table. 3 % are allowed. The diagram names the edge as the place, but its curve fits only this value from the middle: three boards pressed at the edge took 1319 N on average. It is a single board."
+          },
+          "work": {
+            "title": "2.5 J up to the break",
+            "setting": "Everything as the page opens.",
+            "reads": "The wood of Feld, McNair and Wilk broke after a bend of about 1 cm at 500 N.",
+            "why": "Checks whether two woods, measured independently, take about the same work. 5 % are allowed; that they come so close is luck as well, for the board with narrow rings already takes three times as much."
+          },
+          "thick": {
+            "title": "25 mm instead of 19 mm",
+            "setting": "Board with narrow rings, 25 mm thick, otherwise as the page opens.",
+            "reads": "The stress at the break of a board bent on two supports is 3FL/(2bd²).",
+            "why": "Checks how the breaking force grows with the thickness.",
+            "step": "The same wood, the same stress: the force grows with the square of the thickness. 2000 N at 19 mm become 2000 N times (25/19)², that is 3463 N."
+          },
+          "knock": {
+            "title": "What the knock costs",
+            "setting": "Speed of the hand 6.1 m/s, otherwise as the page opens.",
+            "reads": "If two bodies stick together in a collision, they lose ½·m·M/(m + M) times the square of their speed towards each other.",
+            "why": "Checks the loss in the knock and the mass of the board that counts in it.",
+            "step": "The board is cut into narrow strips. Each counts by the square of its share of the bend in the middle, 0.334 kg together. With that the hand loses 3.94 of 10.79 J."
+          },
+          "least": {
+            "title": "The lowest speed",
+            "setting": "Everything as the page opens.",
+            "reads": "A student laboratory treats the board as a spring and works out the fist's lowest speed from the conservation of energy.",
+            "why": "Checks the speed needed that the page shows, with the loss in the knock.",
+            "step": "What is left after the knock has to make up the energy of the bent board, 2.45 J. Solved for the speed, that is 3.65 m/s."
+          },
+          "press": {
+            "title": "Pushed only",
+            "setting": "Speed of the hand naught, push of the arm 500 N, otherwise as the page opens.",
+            "reads": "Up to the break the board bends like a spring; the force grows evenly with the bend.",
+            "why": "Checks the case without any speed: how much has to be on the board at once?",
+            "step": "A steady force does the work P·D over the distance D, the board takes up ½·F·D. Set equal, P is half the breaking force, 500 N."
+          }
+        }
+      }
+    }
+  }
+}

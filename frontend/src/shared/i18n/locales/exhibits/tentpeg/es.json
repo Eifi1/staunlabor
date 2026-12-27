@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "tentpeg": {
+      "at": {
+        "line": "Una cuerda baja en diagonal desde el borde de una tienda hasta una piqueta clavada en el suelo. El viento empuja la tienda y la cuerda la retiene.",
+        "play": "Usted clava la piqueta más cerca o más lejos de la tienda, la inclina y deja que el viento crezca hasta que la piqueta cede."
+      },
+      "view_scene": "Borde de la tienda con su poste, la cuerda y la piqueta en el suelo, el viento como flecha",
+      "view_chart": "Tracción de la cuerda y aguante de la piqueta según la inclinación de la cuerda",
+      "view_forces": "La tracción en la piqueta, separada en una parte a lo largo y otra de través",
+      "view_lean": "Aguante de la piqueta según su inclinación, en el modelo y en un manual",
+      "play": {
+        "title": "Sujete la tienda",
+        "hint": "Deje crecer el viento hasta que la piqueta ceda. Luego tienda más la cuerda y mire si vuelve a aguantar.",
+        "until": "Viento hasta que ceda",
+        "square": "Poner en ángulo recto",
+        "caption": "La flecha es el viento. Los ángulos son correctos, la piqueta está dibujada demasiado grande. Cuando cede, asoma un trozo del suelo; a trazos, donde estaba.",
+        "slope": "Inclinación de la cuerda",
+        "slope_hint": "Medida respecto al suelo. Con la piqueta más lejos de la tienda, la cuerda queda más tendida.",
+        "lean": "Inclinación de la piqueta",
+        "lean_hint": "Cero es vertical. Con valores positivos la cabeza se aleja de la tienda; con negativos se acerca.",
+        "wind": "Viento en esta cuerda",
+        "wind_hint": "La fuerza horizontal que debe soportar esta única cuerda. 10 N son más o menos el peso de un kilogramo.",
+        "ground": "Suelo",
+        "loam": "Franco",
+        "sand": "Arenoso",
+        "size": "Largo de la piqueta",
+        "long": "23 cm",
+        "short": "15 cm",
+        "pull": "Tracción de la cuerda",
+        "hold": "Aguante de la piqueta",
+        "most": "Aguanta viento hasta",
+        "lift": "Tracción hacia arriba",
+        "reach": "Distancia por metro de poste",
+        "best": "Mejor inclinación en el modelo",
+        "status": {
+          "calm": "Sin viento: la cuerda no tira.",
+          "holds": "La cuerda tira con {{pull}}. La piqueta aguanta hasta {{hold}}: no se mueve.",
+          "limit": "La cuerda tira con {{pull}}. La piqueta no aguanta más.",
+          "gives": "La cuerda tira con {{pull}}. La piqueta solo aguanta {{hold}}: cede."
+        }
+      },
+      "scene": {
+        "forces": "La cuerda tira {{pull}}, la piqueta aguanta {{hold}}",
+        "line": "Cuerda {{angle}}",
+        "peg": "Piqueta {{angle}}",
+        "whole": "Tracción de la cuerda: {{force}}",
+        "across": "De través a la piqueta: {{force}}",
+        "out": "A lo largo, hacia fuera del suelo: {{force}}",
+        "in": "A lo largo, hacia dentro del suelo: {{force}}"
+      },
+      "chart": {
+        "hold": "Aguante de la piqueta (N)",
+        "pull": "Tracción de la cuerda (N)",
+        "slope": "Inclinación de la cuerda (°)",
+        "caption": "Para su viento y su piqueta. Donde la línea de trazos queda por encima de la continua, la piqueta cede. Los puntos marcan su cuerda.",
+        "model": "Modelo, su piqueta",
+        "measured": "Manual, estacas de acero de 0,9 m",
+        "lean": "Inclinación de la piqueta (°)"
+      },
+      "model": {
+        "intro": "Una cuerda solo tira en su propia dirección. Contra el viento ayuda únicamente la parte horizontal. Cuanto más empinada la cuerda, menor es esa parte y más fuerte debe tirar en total.",
+        "pull": "La tracción es la fuerza del viento dividida por el coseno de la inclinación. Con 40 N de viento son 46 N si la cuerda está a 30 grados y 80 N si está a 60.",
+        "parts_intro": "En la piqueta la tracción actúa de dos maneras a la vez: la saca a lo largo y la empuja de lado a través del suelo.",
+        "caption": "Su cuerda y su piqueta. Las flechas muestran cómo se reparte la tracción. Su longitud es la parte del total, no su valor en newtons.",
+        "parts": "Lo que cuenta es cuánto le falta a la piqueta para estar en ángulo recto con la cuerda. Si lo está, nada tira ya de ella a lo largo.",
+        "measured": "El suelo se resiste a ambas cosas de forma muy distinta. Ryan Jordan lo midió con piquetas verticales: en suelo franco, 54 N sacaron la larga a lo largo; de lado hicieron falta 243 N. En los cuatro casos, dos longitudes en dos suelos, hizo falta de lado entre 2,4 y 4,5 veces más.",
+        "twice": "Por eso, con la piqueta vertical, la cuerda tendida gana dos veces: tira menos y tira más de lado. En el modelo, la piqueta larga en suelo franco resiste 31 N de viento con la cuerda a 60 grados y 88 N con la cuerda a 30."
+      },
+      "computed": {
+        "intro": "La tracción actúa a lo largo y de lado a la vez. Su efecto conjunto se estima con una aproximación que Meyerhof propuso para pilotes cargados en oblicuo. La piqueta cede en cuanto:",
+        "both": "Cada parte de la tracción se compara con lo que la piqueta aguanta solo en esa dirección. Los cuadrados de ambas proporciones suman uno.",
+        "compared": "En los mismos cuatro casos Jordan tiró también a 45 grados. Esas medidas no están en el modelo, que las acierta con un error del 2 al 14 por ciento. Para sus medias de seis ensayos cada una, él mismo da un error del 15 al 25 por ciento. Para la inclinación que más aguanta resulta:",
+        "best": "Si la piqueta no tuviera ningún agarre a lo largo, lo mejor sería ponerla justo en ángulo recto con la cuerda. Como algo agarra, e inclinada llega menos hondo, en el modelo queda un poco más vertical.",
+        "assumed": "Se supone que el suelo gana firmeza de manera uniforme con la profundidad. Una piqueta inclinada llega menos hondo y por eso aguanta menos, según el coseno de su inclinación. Si se inclina más allá del ángulo recto con la cuerda, la tracción la hunde en el suelo; en el modelo eso no aporta nada. La aproximación procede de pilotes hincados a presión en arena. Aplicarla a una piqueta de la que se tira es un paso propio de esta página.",
+        "left_out": "No se incluyen: ráfagas y sacudidas, que aflojan poco a poco la piqueta, suelo mojado, una cuerda que tire por encima del suelo, piquetas que se doblan o tienen otra forma, ni las demás cuerdas de la tienda. La página no sirve para asegurar una tienda real."
+      },
+      "sweet": {
+        "answer": "En el modelo, lo mejor es ponerla casi en ángulo recto con la cuerda, con la cabeza hacia fuera de la tienda: con una cuerda a 45 grados, la larga en suelo franco se inclina 42 grados y la corta en arena, 35. Así casi nada la saca a lo largo.",
+        "caption": "Aguante con la cuerda a 45 grados, comparado con la piqueta vertical, que vale 1. Las dos curvas se contradicen.",
+        "disagree": "Un manual del sector de alquiler de carpas lo ve de otro modo. Para estacas de acero clavadas a 0,9 m de profundidad da el mismo aguante hasta 15 grados y un 23 por ciento menos a 30. El modelo predice ahí más. Quizá una piqueta inclinada pierde más suelo que la sostenga de lo que supone el modelo. No hay, pues, un único número correcto, y Jordan escribe lo mismo.",
+        "line": "En el ángulo de la cuerda, modelo y medidas apuntan en la misma dirección: mejor más tendida. El manual da a una cuerda a 53 grados un 15 por ciento menos de aguante que a una a 45. En un estudio del sector estadounidense de alquiler, las estacas verticales aguantaron menos a 60 grados que a 45 en los siete lugares mostrados, por lo general entre un 10 y un 50 por ciento, y un 81 en el caso más alto. Para la piqueta larga en suelo franco el modelo predice un 17 por ciento, hacia el extremo bajo de lo habitual.",
+        "washing": "Con una cuerda de tender ocurre al revés: tiene que sostener un peso, y cuanto más plana está, más fuerte tira."
+      },
+      "symbols": {
+        "T": "la tracción de la cuerda",
+        "H": "la fuerza horizontal del viento en esta cuerda",
+        "beta": "la inclinación de la cuerda respecto al suelo",
+        "alpha": "la inclinación de la piqueta respecto a la vertical, con la cabeza hacia fuera",
+        "Ta": "la parte de la tracción a lo largo de la piqueta, hacia fuera del suelo",
+        "Tb": "la parte de la tracción de través a la piqueta",
+        "A": "lo que saca a lo largo la piqueta vertical",
+        "B": "lo que arranca de lado la piqueta vertical",
+        "best": "la inclinación con la que la piqueta aguanta más en el modelo",
+        "a": "el inverso del cuadrado de A",
+        "b": "el inverso del cuadrado de B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tentpeg": {
+          "pull": {
+            "title": "Cuerda empinada: el doble de tracción",
+            "setting": "30 N de viento, cuerda a 60 grados.",
+            "reads": "La tracción de la cuerda.",
+            "why": "Comprueba que una cuerda empinada tira más fuerte y no menos.",
+            "step": "La parte horizontal de una fuerza es la fuerza por el coseno de su ángulo. Debe ser igual al viento. El coseno de 60 grados es un medio, así que la tracción es el doble: 60 N."
+          },
+          "loam_long": {
+            "title": "Piqueta larga en suelo franco: 72,5 N",
+            "setting": "Piqueta vertical de 23 cm en suelo franco, cuerda a 45 grados.",
+            "reads": "La tracción con la que cede la piqueta.",
+            "why": "Comprueba el modelo con una medida que no contiene. Obtiene 74,9 N. Se admite un 25 por ciento, el mayor error que la fuente da para sus medias."
+          },
+          "loam_short": {
+            "title": "Piqueta corta en suelo franco: 37,8 N",
+            "setting": "Piqueta vertical de 15 cm en suelo franco, cuerda a 45 grados.",
+            "reads": "La tracción con la que cede la piqueta.",
+            "why": "La misma comprobación con otra piqueta. El modelo obtiene 33,2 N; se admite de nuevo un 25 por ciento."
+          },
+          "sand_long": {
+            "title": "Piqueta larga en arena: 57,8 N",
+            "setting": "Piqueta vertical de 23 cm en suelo arenoso, cuerda a 45 grados.",
+            "reads": "La tracción con la que cede la piqueta.",
+            "why": "La misma comprobación con otra piqueta. El modelo obtiene 49,9 N; se admite de nuevo un 25 por ciento."
+          },
+          "steeper": {
+            "title": "Cuerda más empinada: 0,85 veces el aguante",
+            "setting": "Piqueta vertical de 23 cm en suelo franco. La cuerda sube 3 m en 2 m.",
+            "reads": "El aguante dividido por el de 45 grados.",
+            "why": "Comprueba el efecto de la cuerda con un manual para estacas mucho mayores. Dice 53 grados, pero 3 m en 2 m son 56; ahí el modelo da 0,86, y a 53 grados 0,89. Por eso se admite un 5 por ciento."
+          },
+          "square": {
+            "title": "En ángulo recto con la cuerda: 172 N",
+            "setting": "Piqueta de 23 cm en suelo franco, inclinada 45 grados, cuerda a 45 grados.",
+            "reads": "La tracción con la que cede la piqueta.",
+            "why": "Comprueba que aquí la tracción actúa solo de lado. Es una consecuencia de los supuestos, no una medida.",
+            "step": "De lado, la piqueta vertical aguanta 54,7 libras, es decir, 243 N. Inclinada 45 grados llega solo a 0,71 veces la profundidad. La página supone que su aguante baja en la misma medida: a 172 N."
+          }
+        }
+      },
+      "symbols": {
+        "tentpeg_T": "la tracción de la cuerda",
+        "tentpeg_H": "la fuerza horizontal del viento en esta cuerda",
+        "tentpeg_beta": "la inclinación de la cuerda respecto al suelo",
+        "tentpeg_alpha": "la inclinación de la piqueta respecto a la vertical, con la cabeza hacia fuera",
+        "tentpeg_A": "lo que saca a lo largo la piqueta vertical",
+        "tentpeg_B": "lo que arranca de lado la piqueta vertical",
+        "tentpeg_P": "la tracción con la que cede la piqueta",
+        "tentpeg_Cl": "el aguante comparado con el de 45 grados"
+      }
+    }
+  }
+}

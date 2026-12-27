@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "parking": {
+      "at": {
+        "gap": "Una strada vista dall’alto, due auto parcheggiate e un posto in mezzo. Lei è nella terza auto e vuole entrare con una sola manovra: in retromarcia, prima con il volante tutto verso il marciapiede, poi tutto verso la strada.",
+        "page": "Tre cose sono in mano Sua: il posto, il punto in cui comincia e il momento in cui controsterza. Il primo tentativo va male. Qui tutto è geometria, con auto che sono rettangoli esatti e ruote che non slittano mai."
+      },
+      "view_scene": "La strada dall’alto: due auto parcheggiate lungo il marciapiede e l’auto che entra in retromarcia fra loro",
+      "view_trick": "Disegno: il cerchio su cui lo spigolo anteriore passa appena l’auto davanti",
+      "drawing": {
+        "kerb": "Cordolo",
+        "to_kerb": "1° arco: volante tutto verso il marciapiede",
+        "to_road": "2° arco: volante tutto verso la strada",
+        "centre": "centro del cerchio"
+      },
+      "play": {
+        "title": "Parcheggiare con una sola manovra",
+        "hint": "Regoli il posto e il percorso e faccia partire la manovra. Al primo contatto l’auto si ferma. Se poi cambia qualcosa, l’immagine mostra subito come finisce il nuovo percorso.",
+        "caption": "L’auto colorata va in retromarcia, quindi verso sinistra. La linea tratteggiata è il percorso del suo spigolo anteriore dal lato del marciapiede.",
+        "car": "La Sua auto",
+        "compact": "Compatta",
+        "small": "Microvettura",
+        "fit": "Sterzare giusto",
+        "least": "Posto minimo",
+        "gap": "Posto",
+        "gap_hint": "Dal paraurti posteriore dell’auto davanti a quello anteriore dell’auto dietro.",
+        "ahead": "Partenza oltre la coda dell’auto davanti",
+        "ahead_hint": "A 0 la Sua coda è all’altezza di quella dell’auto davanti. Meno significa più indietro. Di lato c’è mezzo metro fra le due auto.",
+        "angle": "Controsterzare a",
+        "angle_hint": "Di quanto l’auto è di traverso quando il volante passa dall’altra parte.",
+        "way": "Percorso",
+        "way_hint": "Qui può far avanzare e arretrare la manovra a mano. A metà percorso si controsterza.",
+        "circle": "Diametro di sterzata",
+        "circle_hint": "Il cerchio della ruota anteriore esterna a tutto sterzo, fra marciapiedi. Più l’auto è lunga e larga, meno stretto lo permette questa pagina.",
+        "wheelbase": "Passo",
+        "wheelbase_hint": "Dall’asse posteriore a quello anteriore. Allunga anche l’auto.",
+        "front": "Sbalzo anteriore",
+        "front_hint": "Dall’asse anteriore al paraurti anteriore. Anche questo allunga l’auto.",
+        "parked": "Larghezza delle auto parcheggiate",
+        "parked_hint": "Più l’auto davanti è larga, più il suo spigolo sporge nel Suo percorso.",
+        "least_tile": "Posto minimo",
+        "extra_tile": "… di cui in più dell’auto",
+        "long_tile": "Lunghezza dell’auto",
+        "fit_tile": "Angolo giusto",
+        "swing_tile": "Il muso si allarga sulla strada",
+        "nose_tile": "In avanti: ruota oltre la linea",
+        "status": {
+          "waiting": "L’auto è pronta accanto alla fila, con il volante tutto verso il marciapiede.",
+          "first": "La coda va verso il marciapiede e il muso si allarga sulla strada.",
+          "second": "Controsterzato: l’auto si raddrizza e il muso rientra dalla strada.",
+          "short": "Urtata l’auto davanti. Questo posto è troppo corto di almeno {{cm}} cm per una sola manovra.",
+          "front": "Urtata l’auto davanti. Il posto sarebbe abbastanza lungo, è solo questo percorso che non va.",
+          "behind": "Urtata l’auto dietro.",
+          "kerb": "Una ruota è contro il cordolo prima che l’auto sia dritta.",
+          "far": "Nessun contatto, ma l’auto è a {{kerb}} m dal cordolo.",
+          "parked": "Parcheggiata: a {{kerb}} cm dal cordolo, {{ahead}} m liberi davanti e {{behind}} m dietro."
+        },
+        "least_note": "arrotondato al centimetro superiore"
+      },
+      "model": {
+        "intro": "A tutto sterzo l’intera auto gira attorno a un punto al suo fianco. Sta sul prolungamento dell’asse posteriore, perché le ruote posteriori non sterzano e possono rotolare solo ad angolo retto rispetto a esso. Ogni parte dell’auto percorre il proprio cerchio attorno a quel punto.",
+        "wheel": "Questo è il cerchio della ruota posteriore dal lato del marciapiede nel secondo arco, con il volante girato tutto verso la strada. È più piccolo di quello della ruota anteriore che la precede, dato dai costruttori come diametro di sterzata fra marciapiedi: le ruote posteriori tagliano la curva.",
+        "corner": "Il cerchio più grande lo percorre allora lo spigolo anteriore dallo stesso lato, perché sta all’esterno ed è il più lontano dall’asse posteriore.",
+        "circles": "Per la compatta, con le misure di una VW Golf, sono 4,89 m per la ruota posteriore e 6,00 m per lo spigolo.",
+        "gap": "Se l’auto finisce a ridosso di quella dietro, il suo spigolo anteriore ha appena evitato quello dell’auto davanti. Da questo cerchio segue il posto minimo. La formula è del matematico Simon Blackburn, che la scrisse nel 2009 su incarico della casa automobilistica Vauxhall.",
+        "numbers": "Per la compatta risultano 5,95 m, arrotondati al centimetro superiore: 4,28 m di auto e poco più di 1,66 m. Alla microvettura, con le misure di una Smart Fortwo, servono 3,95 m fra le stesse vicine. La larghezza della propria auto non compare nella formula, e lo sbalzo posteriore conta solo come lunghezza.",
+        "arcs": "Dentro portano due archi della stessa lunghezza. Il primo mette l’auto di traverso, il secondo la raddrizza, e tutti e due insieme la spostano di lato.",
+        "turn": "Di tanto l’auto deve essere di traverso per finire in fila con le altre. Per la compatta sono 44,5°.",
+        "start": "Nel posto minimo comincia con la coda 35 cm dietro quella dell’auto davanti, quindi quasi alla stessa altezza. Nel primo arco il muso si allarga fino a 1,11 m in più sulla strada. Nel secondo lo spigolo posteriore supera di circa 7 cm la linea delle auto parcheggiate; il cordolo qui sta 20 cm più in là.",
+        "real": "È il limite al millimetro, non un consiglio. E vale solo per una manovra unica: in questo modello, chi va avanti e indietro abbastanza volte entra in ogni posto anche solo un poco più lungo dell’auto.",
+        "differential": "Perché le ruote interne ed esterne devono girare a velocità diverse:"
+      },
+      "symbols": {
+        "rho": "distanza della ruota posteriore dal lato del marciapiede dal centro del cerchio, nel secondo arco",
+        "R": "distanza dello spigolo anteriore dal centro del cerchio, nel secondo arco",
+        "r": "metà del diametro di sterzata fra marciapiedi",
+        "l": "passo",
+        "k": "sbalzo anteriore",
+        "G": "posto minimo",
+        "L": "lunghezza dell’auto",
+        "b": "larghezza delle auto parcheggiate",
+        "phi": "angolo a cui si controsterza",
+        "c": "distanza laterale dall’auto davanti alla partenza, qui 0,5 m",
+        "m": "raggio degli archi percorsi dal centro dell’asse posteriore",
+        "w": "larghezza della propria auto",
+        "x": "posizione dell’asse posteriore lungo la strada",
+        "y": "posizione dell’asse posteriore attraverso la strada",
+        "start": "posizione dell’asse posteriore alla partenza",
+        "psi": "rotazione dell’auto dalla partenza"
+      },
+      "computed": {
+        "closed": "I cerchi non richiedono un calcolo a piccoli passi: in ogni punto del percorso la posizione dell’auto segue direttamente dall’angolo di cui è girata.",
+        "arc": "Questo è il primo arco, per il centro dell’asse posteriore. Il secondo è lo stesso, girato di mezzo giro.",
+        "steps": "In 800 punti del percorso la pagina controlla se l’auto urta qualcosa. Conta come contatto se due rettangoli si sovrappongono per più di un millimetro, o se una ruota supera di altrettanto il bordo del cordolo.",
+        "left_out": "Sono tralasciati la larghezza degli pneumatici e il loro slittamento, gli spigoli arrotondati, gli specchietti e il traffico. Le ruote sono qui a filo della fiancata, e il volante si gira da fermi. Quanta parte della Golf stia davanti all’asse anteriore è un’ipotesi: 85 cm. Dieci centimetri in più o in meno spostano gli 1,66 m di 3 cm."
+      },
+      "sweet": {
+        "corner": "Parcheggiando si guarda indietro, ma quanto debba essere lungo il posto si decide davanti: lo spigolo dal lato del marciapiede percorre il cerchio più grande e deve passare lo spigolo dell’auto davanti. Sul percorso giusto la coda arriva da sé al suo posto nel secondo arco. Con una partenza o un angolo sbagliati può però toccare anche dietro o al cordolo.",
+        "caption": "L’auto alla fine del percorso, senza margine dietro. I due punti stanno sul cerchio dello spigolo anteriore. La lunghezza fra loro è lo spazio che serve in più.",
+        "backwards": "Per questo si entra in retromarcia. In avanti l’auto dovrebbe raddrizzarsi sullo stesso cerchio con la ruota anteriore in testa: andrebbe 0,66 m oltre la linea a cui stanno le auto, cioè sul marciapiede. In retromarcia vanno in testa le ruote posteriori, e restano entro la linea.",
+        "tighter": "Sterzare stretto aiuta: con un diametro di sterzata di 10,1 invece di 11,1 m, alla compatta servono 20 cm in meno. Una vicina larga dà fastidio: se l’auto davanti è larga 2,00 m invece di 1,79 m, sono 12 cm in più."
+      }
+    },
+    "checks": {
+      "cases": {
+        "parking": {
+          "typical": {
+            "title": "L’esempio della fonte",
+            "setting": "Diametro di sterzata 10,8 m, passo 2,6 m, sbalzo anteriore 1,3 m, auto davanti larga 1,7 m.",
+            "reads": "Il posto deve essere più lungo dell’auto di 1,43 m.",
+            "why": "Verifica la formula della pagina con il numero calcolato dal suo stesso autore. Nel posto di 6,50 m, con questo percorso, l’auto urta comunque."
+          },
+          "compact": {
+            "title": "La compatta",
+            "setting": "Diametro di sterzata 11,1 m, passo 2,62 m, sbalzo anteriore 0,85 m, lunghezza 4,282 m, auto larghe 1,789 m.",
+            "reads": "Il posto minimo è lungo 5,945 m.",
+            "why": "Verifica il numero di cui tratta la pagina, con le misure di un’auto vera.",
+            "step": "Le misure entrano nella formula della fonte; lo sbalzo anteriore è un’ipotesi. La ruota posteriore gira a 4,893 m dal centro, lo spigolo a 5,998 m. Ne vengono 5,133 m fino allo spigolo dell’auto davanti, meno 3,47 m, cioè 1,663 m più della lunghezza."
+          },
+          "wall": {
+            "title": "Il cerchio dello spigolo della microvettura",
+            "setting": "Diametro di sterzata 6,95 m, passo 1,873 m, sbalzo anteriore 0,424 m.",
+            "reads": "Fra muri all’auto serve un cerchio di 7,30 m di diametro.",
+            "why": "Verifica il cerchio dello spigolo anteriore, da cui segue tutto. La pagina trova 7,44 m, perché la sua auto ha spigoli vivi e quella vera arrotondati."
+          },
+          "turn": {
+            "title": "L’angolo per controsterzare",
+            "setting": "Compatta, 0,5 m di fianco all’auto davanti.",
+            "reads": "Si controsterza quando l’auto è di traverso di 44,46°.",
+            "why": "Verifica che i due archi spostino l’auto proprio nella fila delle auto parcheggiate.",
+            "step": "Secondo la fonte il centro dell’asse posteriore percorre due archi opposti, qui con un raggio di 3,998 m. Ciascuno lo sposta di lato di m(1 − cos φ), tutti e due insieme di 1,789 m + 0,5 m. Ne segue l’angolo."
+          },
+          "rolled": {
+            "title": "Rotolata passo per passo",
+            "setting": "Compatta, posto di 6,50 m, partenza alla stessa altezza, controsterzo a 38°.",
+            "reads": "L’intero percorso finisce 0,641 m dietro l’auto davanti.",
+            "why": "Verifica la posizione dell’auto per un’altra via, senza i cerchi già pronti. L’auto viene fermata prima, perché urta.",
+            "step": "L’auto rotola all’indietro in 40 000 piccoli passi, sempre nella direzione in cui punta, e a ognuno gira del percorso diviso per il raggio degli archi della fonte."
+          }
+        }
+      },
+      "symbols": {
+        "parking_r": "metà del diametro di sterzata",
+        "parking_l": "passo",
+        "parking_k": "sbalzo anteriore",
+        "parking_b": "larghezza dell’auto parcheggiata",
+        "parking_rho": "distanza della ruota posteriore esterna dal centro del cerchio",
+        "parking_R": "distanza dello spigolo anteriore dal centro del cerchio",
+        "parking_e": "spazio che serve oltre alla lunghezza dell’auto",
+        "parking_m": "raggio degli archi dell’asse posteriore",
+        "parking_w": "larghezza della propria auto",
+        "parking_G": "posto minimo",
+        "parking_L": "lunghezza dell’auto",
+        "parking_D": "diametro di sterzata fra muri",
+        "parking_phi": "angolo a cui si controsterza",
+        "parking_c": "distanza laterale alla partenza",
+        "parking_x": "posizione dell’asse posteriore lungo la strada",
+        "parking_psi": "rotazione dell’auto dalla partenza",
+        "parking_ds": "percorso in un passo"
+      }
+    }
+  }
+}

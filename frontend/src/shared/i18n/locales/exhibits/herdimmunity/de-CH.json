@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "herdimmunity": {
+      "view": "Stadt mit {{people}} Leuten, davon {{open}} ungeschützt; jetzt krank: {{ill}}, schon krank gewesen: {{had}}",
+      "view_hundred": "Balken: wie viele von hundert Ausbrüchen welchen Anteil der Ungeschützten erreichten",
+      "hundred_axis": "krank gewordene Ungeschützte, %",
+      "chart": {
+        "view": "Der nötige Anteil Immuner steigt mit R₀ erst steil, dann flach gegen 100 %",
+        "axis_share": "nötige Immune, %",
+        "axis_r0": "Ansteckungen pro Person, R₀",
+        "flu": "Grippe, zusätzlich",
+        "measles": "Masern"
+      },
+      "at": {
+        "town": "Eine Stadt mit 1600 Leuten. Grüne Quadrate sind geimpft, blaue Punkte nicht. Eine ungeschützte Person bekommt die Masern und steckt andere an, diese wieder andere.",
+        "do": "Starten Sie den Ausbruch. Heben Sie dann den Anteil der Geimpften, bis die Ketten abreissen. Und lassen Sie zuletzt die Ungeschützten beisammen wohnen."
+      },
+      "play": {
+        "title": "Reisst die Kette ab?",
+        "hint": "Beim Start läuft der Ausbruch Runde um Runde. Der Würfel lost einen anderen Ausbruch in derselben Stadt aus. «Ans Ende» zeigt sofort, wie es ausgeht.",
+        "caption": "Grüne Quadrate: geimpft. Blaue Punkte: ungeschützt. Rot: jetzt krank, mit Linien von der Person, die sie angesteckt hat. Ringe: krank gewesen und nun immun. Wer am Rand wohnt, hat seine Nachbarn am Rand gegenüber.",
+        "dice": "Anderer Ausbruch",
+        "to_end": "Ans Ende",
+        "measles": "Masern",
+        "flu": "Grippe",
+        "r0": "Ansteckung R₀",
+        "r0_hint": "So viele steckt eine kranke Person im Mittel an, solange niemand immun ist. Die Marken: 15 für Masern und 1.3 für die saisonale Grippe. Die 1.3 wurden gemessen, als viele schon immun waren.",
+        "vaccinated": "Geimpft",
+        "vaccinated_hint": "Im Modell schützt die Impfung vollständig. Wer nicht geimpft ist, gilt als ungeschützt.",
+        "clustered": "Beisammen",
+        "clustered_hint": "Dieser Teil der Ungeschützten wohnt in vier Gruppen. Bei 0 % wohnen alle zufällig verstreut.",
+        "meet": "Wer trifft wen?",
+        "neighbours": "meist Nachbarn",
+        "anyone": "alle gleich oft"
+      },
+      "status": {
+        "start": "Eine von {{all}} ungeschützten Personen ist krank. Unter den ansteckenden Kontakten einer kranken Person sind anfangs im Mittel {{met}} mit Ungeschützten.",
+        "fades": "Das ist weniger als einer: Die meisten Ketten reissen bald ab.",
+        "even": "Das ist gerade einer: Meist bleibt es klein.",
+        "grows": "Das ist mehr als einer: Daraus kann ein grosser Ausbruch werden.",
+        "gap": "Nach der einfachen Formel wären genug geimpft, doch die Ungeschützten wohnen beisammen.",
+        "round": "Runde {{round}}: neu krank {{fresh}}, bisher {{sofar}} von {{all}} Ungeschützten.",
+        "over": "Vorbei. Krank waren {{ill}} von {{all}} Ungeschützten, verschont blieben {{spared}}.",
+        "all": "Vorbei. Krank waren alle {{all}} Ungeschützten."
+      },
+      "figures": {
+        "title": "Dieselbe Stadt, hundert Ausbrüche",
+        "threshold": "Immun nötig, 1 − 1/R₀",
+        "mean": "Ungeschützte krank, im Mittel",
+        "small": "Ausbrüche unter einem Zehntel",
+        "caption": "Von hundert Ausbrüchen: links die kleinen, rechts jene, die fast alle Ungeschützten erreichten. Umrandet ist der Balken Ihres Ausbruchs, sobald er vorbei ist."
+      },
+      "model": {
+        "intro": "Eine kranke Person hat eine Anzahl ansteckender Kontakte. Trifft ein solcher Kontakt jemand Ungeschützten, wird dieser Mensch krank. Trifft er jemand Geimpften oder jemand, der die Krankheit hinter sich hat, endet die Kette dort. Dieser Schutz auch für Ungeimpfte heisst Herdenschutz oder Herdenimmunität.",
+        "threshold": "Ohne Immune steckt eine Person im Mittel R₀ andere an. Ist der Anteil p immun, bleiben davon R₀·(1 − p). Liegt das unter 1, werden die Kranken von Runde zu Runde weniger. Vorausgesetzt ist, dass alle einander gleich oft treffen.",
+        "threshold_numbers": "Für Masern rechnet man meist mit einem R₀ von 12 bis 18, das ergibt 92 bis 94 % Immune. Für die saisonale Grippe lässt sich R₀ nicht bestimmen, weil viele von früher oder durch eine Impfung immun sind. Trotz dieser Immunität steckte eine Person im Mittel noch 1.3 andere an (Vertrauensbereich 1.2 bis 1.4). Von den noch Ungeschützten müssten also zusätzlich 23 % immun werden, zwischen 17 und 29 %. Auch bei Masern hängt R₀ davon ab, wie Menschen leben, und wird je nach Verfahren anders geschätzt.",
+        "effect": "Schützt eine Impfung nicht alle, braucht es mehr Geimpfte als Immune. Ist E kleiner als p_c, reicht es auch dann nicht, wenn alle geimpft sind.",
+        "effect_numbers": "Ein Beispiel mit einer angenommenen Zahl: Würden von 100 Geimpften 95 immun, müssten bei R₀ = 15 gut 98 % geimpft sein statt 93 %. In der Stadt oben schützt die Impfung vollständig, also E = 1.",
+        "met": "Wohnen Ungeschützte beisammen, treffen sie öfter auf andere Ungeschützte. Dann zählt nicht ihr Anteil an der Stadt, sondern ihr Anteil unter den Kontakten einer kranken Person.",
+        "met_numbers": "In der Stadt mit 95 % Geimpften und R₀ = 15 sind es bei verstreuten Ungeschützten 0.73 Kontakte mit Ungeschützten, bei vier Gruppen 4.53. Geimpft sind in beiden Fällen gleich viele. Die vier Gruppen sind ein Extremfall, den wir gewählt haben.",
+        "epidemic_link": "Wie eine Welle steigt und fällt, wenn alle einander gleich oft treffen:"
+      },
+      "symbols": {
+        "r0": "Ansteckungen durch eine kranke Person, im Mittel, wenn niemand immun ist",
+        "p": "Anteil der Immunen",
+        "pc": "nötiger Anteil Immuner",
+        "vc": "nötiger Anteil Geimpfter",
+        "e": "Anteil der Geimpften, die immun werden",
+        "r": "ansteckende Kontakte einer kranken Person mit Ungeschützten, im Mittel am Anfang",
+        "q": "Anteil der Kontakte, die auf Ungeschützte treffen",
+        "pk": "Wahrscheinlichkeit für genau k ansteckende Kontakte",
+        "k": "Zahl der ansteckenden Kontakte einer kranken Person",
+        "euler": "Eulersche Zahl, 2.718"
+      },
+      "computed": {
+        "town": "Die Stadt ist ein Quadrat von 40 mal 40 Plätzen. Wer meist Nachbarn trifft, hat 8 von 10 Kontakten unter den 48 Leuten ringsum und die übrigen irgendwo. Diese Zahlen und die vier Gruppen haben wir gewählt, sie sind nicht gemessen.",
+        "lot": "Wie viele ansteckende Kontakte eine kranke Person hat, wird ausgelost, mit R₀ als Mittel. Danach wird für jeden Kontakt ausgelost, wen er trifft.",
+        "hundred": "Der Browser rechnet jede Stadt hundertmal durch, jedes Mal mit einer anderen ersten Person und anderen Kontakten. Der Würfel geht diese hundert Ausbrüche der Reihe nach durch.",
+        "mean": "Die Zahl der Kontakte mit Ungeschützten ist ein Mittel über alle Ungeschützten am Anfang. Mitten in einer Gruppe sind es mehr. Zudem kann derselbe Nachbar zweimal getroffen werden, darum werden etwas weniger Leute krank, als die Zahl erwarten lässt.",
+        "left_out": "Weggelassen ist vieles: Impfungen, deren Schutz unvollständig ist oder nachlässt, wie lange jemand krank ist, Familien, Schulen und Reisen. Auch dass Kranke zu Hause bleiben und dass manche Menschen viel mehr Leute treffen als andere, kommt nicht vor."
+      },
+      "sweet": {
+        "answer": "Ansteckungsketten enden bei Geimpften. Sind genug Leute geimpft, trifft eine kranke Person im Mittel weniger als eine ungeschützte. Dann reisst die Kette meist ab, bevor sie zu den übrigen Ungeschützten kommt.",
+        "town": "In der Stadt oben, mit Masern und verstreuten Ungeschützten, hilft das lange wenig: Bei 80 % Geimpften werden im Mittel von hundert Ausbrüchen noch 83 % der Ungeschützten krank. Bei 90 % sind es 13 %, bei 95 % noch 3 %.",
+        "caption": "Über der Kurve sind genug Leute immun, wenn alle einander gleich oft treffen. Dick: die Bereiche für Grippe und Masern. Bei der Grippe kommt der Anteil zur schon vorhandenen Immunität hinzu. Der grüne Punkt ist Ihre Stadt.",
+        "clusters": "Der Anteil allein genügt aber nicht. Wohnen in diesem Modell bei 95 % Geimpften alle Ungeschützten in den vier Gruppen, werden im Mittel 85 % von ihnen krank statt 3 %. Das ist ein Extremfall mit Gruppen und Kontakten, die wir gewählt haben: Eine kranke Person trifft dort rund 6-mal so viele Ungeschützte. Treffen dagegen alle einander gleich oft, ändern die Gruppen kaum etwas.",
+        "truelove": "Shaun Truelove und Kollegen haben das 2019 für Masern gerechnet, mit R₀ = 15 und 95 % Immunen: Starke Häufung hob die Ansteckungen pro Person von 0.75 auf 1.29, also nur auf das 1.7-Fache, und die nötige Immunität von 93 auf 96 %. Sie erinnern an Ohio, wo 2014 in einer Amischen-Gemeinschaft 380 Menschen an Masern erkrankten, obwohl im ganzen Staat über 92 % der Kinder im Kindergarten geimpft waren.",
+        "who": "Die Weltgesundheitsorganisation nennt für Masern mindestens 95 % mit zwei Impfdosen. Sie warnt auch, dass ein hoher Landesdurchschnitt Lücken in einzelnen Gemeinschaften verdecken kann.",
+        "friends_link": "Warum gut vernetzte Leute dabei besonders zählen:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "herdimmunity": {
+          "measles": {
+            "title": "Masern: 93 % Immune",
+            "setting": "R₀ = 15. Der Knopf stellt dazu 94 % Geimpfte ein, knapp darüber.",
+            "reads": "Den Anteil Immuner, ab dem eine kranke Person im Mittel weniger als eine andere ansteckt.",
+            "why": "Prüft die Schwelle. Von Hand: 14/15 = 0.9333, die Quelle rundet auf 93 %. Erlaubt ist 0.5 %."
+          },
+          "flu": {
+            "title": "Grippe: 23 % zusätzlich",
+            "setting": "1.3 Ansteckungen pro Person, obwohl ein Teil schon immun ist. Der Knopf stellt dazu 24 % Geimpfte ein, knapp darüber; die Stadt steht dann für die noch Ungeschützten.",
+            "reads": "Den Anteil der noch Ungeschützten, der zusätzlich immun werden muss, damit eine kranke Person im Mittel weniger als eine andere ansteckt.",
+            "why": "Prüft dieselbe Formel bei kleiner Ansteckung. Die 1.3 stammen von Chowell und Kollegen. Von Hand: 0.3/1.3 = 0.2308, die Tabelle bei Wikipedia rundet auf 23 %. Erlaubt ist 0.5 %."
+          },
+          "met": {
+            "title": "95 % geimpft: 0.75 Kontakte",
+            "setting": "R₀ = 15, 95 % geimpft, verstreut, und alle treffen einander gleich oft.",
+            "reads": "Wie viele ansteckende Kontakte einer kranken Person auf Ungeschützte treffen, gezählt in der Stadt.",
+            "why": "Prüft das Zählen in der Stadt. Niemand trifft sich selbst, darum sind es 79 von 1599 statt 80 von 1600, also 0.741. Erlaubt sind 2 %."
+          },
+          "clusters": {
+            "title": "Beisammen: 96 % statt 93 %",
+            "setting": "R₀ = 15. Durch die Häufung trifft eine kranke Person 1.72-mal so viele Ungeschützte, nach Truelove und Kollegen.",
+            "reads": "Den nötigen Anteil Immuner mit dieser Häufung.",
+            "why": "Prüft die Schwelle für Ungeschützte, die beisammen leben. Von Hand: 1 − 1/25.8 = 0.961. Erlaubt ist 0.5 %."
+          },
+          "wave": {
+            "title": "Ohne Impfung: 80 % werden krank",
+            "setting": "R₀ = 2, niemand geimpft, alle treffen einander gleich oft.",
+            "reads": "Den Anteil, der krank wird, im Mittel über jene der hundert Ausbrüche, die mehr als ein Zehntel erreichten.",
+            "why": "Prüft die ausgelosten Ausbrüche an der Formel für das Ende einer Welle, die r = 0.797 ergibt. Sie kennt keine Ketten, die zufällig früh abreissen, darum zählen diese nicht mit. Erlaubt ist 1 %."
+          },
+          "who": {
+            "title": "Die 95 % der WHO",
+            "setting": "R₀ = 18, das obere Ende für Masern, und 95 % geimpft.",
+            "reads": "Den nötigen Anteil Immuner bei der höchsten Ansteckung.",
+            "why": "Vergleicht die Schwelle mit dem Ziel der Weltgesundheitsorganisation. Von Hand: 17/18 = 0.944, knapp unter der runden Zahl 95 %. Erlaubt ist 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "herdimmunity_R0": "Ansteckungen durch eine kranke Person, im Mittel, wenn niemand immun ist",
+        "herdimmunity_pc": "nötiger Anteil Immuner",
+        "herdimmunity_v": "Anteil der Geimpften",
+        "herdimmunity_R": "ansteckende Kontakte einer kranken Person mit Ungeschützten, im Mittel",
+        "herdimmunity_pcs": "nötiger Anteil Immuner, wenn Ungeschützte beisammen leben",
+        "herdimmunity_phi": "wievielmal öfter ein Kontakt auf Ungeschützte trifft als bei verstreuten",
+        "herdimmunity_r": "Anteil, der am Ende krank gewesen ist",
+        "herdimmunity_Rp": "Ansteckungen durch eine kranke Person am Anfang, im Mittel, wenn ein Teil schon immun ist",
+        "herdimmunity_extra": "Anteil der noch Ungeschützten, der zusätzlich immun werden muss"
+      }
+    }
+  }
+}

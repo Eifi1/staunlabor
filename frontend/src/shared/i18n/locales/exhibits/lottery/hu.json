@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "lottery": {
+      "view_ticket": "Lottószelvény 1-től 42-ig számokkal és 1-től 6-ig szerencseszámokkal, az Ön jelöléseivel és az utolsó húzással",
+      "view_wait": "Görbék az évek fölött: mekkora eséllyel volt már legalább egyszer három, négy, öt, hat találat vagy főnyeremény",
+      "at": {
+        "slip": "Ön kitölt egy tippet: hat számot és egy szerencseszámot, ez a szelvényen a csillagos sor. A tipp aztán minden húzáson játszik, hetente kétszer, évről évre.",
+        "guess": "Először tippeljen: hány év múlva jön a főnyeremény?",
+        "free": "Itt nincs valódi tét, és semmit sem tárolunk."
+      },
+      "play": {
+        "title": "Egy tipp játszik",
+        "hint": "Jelölje be a számokat, indítsa el, majd gyorsítsa fel az időt. Másodpercenként 10 000 évvel a főnyeremény átlagosan fél percig várat magára.",
+        "caption": "Kitöltve: az Ön számai. Gyűrű: egy húzás. A szelvény másodpercenként legfeljebb nagyjából két húzást mutat, de mind számít.",
+        "number": "{{number}}. szám",
+        "lucky": "{{number}}. szerencseszám",
+        "quick": "Véletlen tipp",
+        "row": "1, 2, 3, 4, 5, 6 bejelölése",
+        "clear": "Szelvény törlése",
+        "speed": "Egy másodperc alatt eltelik",
+        "speeds": {
+          "week": "1 hét",
+          "year": "1 év",
+          "century": "100 év",
+          "myriad": "10 000 év"
+        },
+        "years_tile": "Játszott évek",
+        "staked_tile": "Tét",
+        "won_tile": "Nyeremény, főnyeremény nélkül",
+        "expected_tile": "3–8. fokozat, átlagosan várható",
+        "chance_tile": "A főnyeremény esélye addig",
+        "status": {
+          "choose": "Még hiányzik: szám {{numbers}}, szerencseszám {{lucky}}.",
+          "guess": "A tipp kész. Meddig tart a főnyereményig?",
+          "running": "Heti két húzás, főnyeremény még nem volt.",
+          "paused": "Játszott évek: {{years}}. Tét: {{staked}} frank, nyeremény: {{won}} frank. Főnyeremény nem volt.",
+          "jackpot": "Főnyeremény! Játszott évek: {{years}}. Addig {{staked}} frank volt a tét és {{won}} frank a nyeremény, a főnyeremény nélkül."
+        }
+      },
+      "ranks": {
+        "right": "Találat",
+        "one_in": "1 tipp ennyiből",
+        "prize": "Nyeremény, CHF",
+        "yours": "Az Ön nyerései",
+        "jackpot": "Főnyeremény",
+        "caption": "★ a szerencseszám; ★ nélkül nem talált. A nyeremények átlagok, 6 találatnál ★ nélkül a legnagyobb összeg."
+      },
+      "wait": {
+        "axis": "Évek, heti két húzással",
+        "caption": "Mekkora eséllyel volt addig egy tippnek legalább egyszer ennyi vagy több találata. A görbénél áll, hogy mennyi; a 6 + ★ a főnyeremény. Egyik évszámtól a következőig százszor annyi idő telik el. Szaggatottan: 60 év."
+      },
+      "model": {
+        "intro": "A svájci lottón 42 számból hatot húznak, és hozzá hat szerencseszámból egyet. A sorrend nem számít. A főnyeremény azé, akinek minden száma talált.",
+        "count": "Ennyi különböző tipp létezik. Hat számot 5 245 786-féleképpen lehet bejelölni, és mindegyikhez hat szerencseszám tartozik. Ez 31 474 716 tipp, és közülük pontosan egynek talál minden száma.",
+        "matches": "Ekkora a pontosan k találat valószínűsége. A találatok az Ön hat száma közül valók, a húzás többi száma a másik 36 közül.",
+        "row": "Minden tipp egyforma eséllyel nyer. Az 1, 2, 3, 4, 5, 6 is ugyanolyan gyakran jön ki, mint bármelyik másik. Csak nem látszik véletlennek.",
+        "money": "Ennyit hoz átlagosan egy 2,50 frankos tipp a 3–8. fokozatban: nagyjából 60 centime-ot. A számítás azokkal a nyereményekkel dolgozik, amelyeket a Swisslos átlagosan vár.",
+        "rules": "Ez egyezik a játékszabállyal. Eszerint a tétek 24 %-a a 3–8. fokozatra jut, 30,5 %-a pedig a két legfelsőre, a főnyereményt is beleértve. Összesen tehát 54,5 % jut vissza a játékosokhoz.",
+        "shared": "Az esélyen nem lehet változtatni. De akik ugyanabban a fokozatban nyernek, osztoznak az összegen, és a népszerű tippek többfelé osztoznak. A holland lottón, ahol 45-ből 6 a nyerő, egy tanulmány 5,1 millió tipp között pontosan 1944-szer találta meg az 1, 2, 3, 4, 5, 6 sort. Ha mindenki véletlenszerűen jelölne, egy tipp átlagosan 0,63-szor fordulna elő.",
+        "album_link": "A gyűjtésnél is az utolsóra kell a legtöbbet várni:"
+      },
+      "computed": {
+        "draws": "Az oldal valóban húz: minden húzáshoz hét véletlen számot, akkor is, ha egy másodperc alatt sok év telik el. Minden újraindítás új véletlen számokkal kezdődik. Lassú készüléken az évek lassabban telnek.",
+        "by_then": "Annak esélye, hogy n húzás után legalább egyszer nyertünk. Sosem nyerni annyi, mint n-szer egymás után veszíteni. Ami ezután megmarad, az a keresett esély.",
+        "prizes": "Egy nyerés itt annyit ér, amennyit a Swisslos átlagosan vár; hat találatnál szerencseszám nélkül a legnagyobb összeget, egymillió frankot. A főnyeremény mindig más, ezt nem számoljuk be.",
+        "left_out": "Kimarad a Replay-szám, amely új tippként visszaadhatja a tétet. Egy igazi szelvényen legalább két tipp van, itt csak egy játszik. Hogy egy nyeremény valójában mennyi, az attól is függ, hányan játszanak és hányan nyernek.",
+        "source": "Az alap a Swisslos játékszabálya (3.6-os változat) és a „Swiss Lotto kurz erklärt” oldal, 2026 decemberében olvasva. 1986-tól 2013 elejéig Svájcban 45-ből 6 számot húztak, szerencseszám nélkül."
+      },
+      "sweet": {
+        "answer": "Átlagosan nagyjából 300 000 év, minden húzáson egy tippel. Volna, akinek sokkal hamarabb jönne, másnak sokkal később. A tippek fele nagyjából 210 000 év után érné el.",
+        "wait": "Átlagosan annyi húzás kell, ahány tipp létezik. Heti két húzással, évi 104-gyel ez 302 642 év.",
+        "memory": "A várakozás nem segít. A húzások nem tudnak egymásról. Aki 300 000 évig nem nyerte meg a főnyereményt, onnantól átlagosan még egyszer ennyit vár.",
+        "life": "Aki 60 éven át minden húzáson egy tippel játszik, 15 600 frankot tesz fel. A 3–8. fokozat ebből átlagosan nagyjából 3750 frankot hoz vissza. Ennyi idő alatt nagyjából minden 5000. ilyen tipp éri el a főnyereményt."
+      },
+      "symbols": {
+        "N": "A különböző tippek száma, szerencseszámmal együtt",
+        "choose": "ennyiféleképpen választható ki 42 számból 6",
+        "Pk": "A pontosan k találat valószínűsége",
+        "k": "A találatok száma, 0-tól 6-ig",
+        "mine": "ennyiféleképpen találhat k az Ön hat száma közül",
+        "others": "ennyiféleképpen jön a többi a másik 36 közül",
+        "g_mean": "amennyit egy tipp a 3–8. fokozatban átlagosan hoz",
+        "i": "A fokozat száma, az 1. a főnyeremény",
+        "g_i": "az átlagos nyeremény ebben a fokozatban",
+        "N_i": "ennyi tippből egy kerül ebbe a fokozatba",
+        "Pn": "Annak esélye, hogy n húzás után legalább egyszer nyertünk",
+        "p": "Esély egyetlen húzáson",
+        "n": "A húzások száma",
+        "T": "az átlagos várakozás években",
+        "year": "Húzások egy évben: 52 héten át heti 2"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lottery_N": "A különböző tippek száma, szerencseszámmal együtt",
+        "lottery_choose": "ennyiféleképpen választható ki 42 számból 6",
+        "lottery_gmean": "amennyit egy tipp a 3–8. fokozatban átlagosan hoz",
+        "lottery_i": "A fokozat száma, az 1. a főnyeremény",
+        "lottery_gi": "az átlagos nyeremény ebben a fokozatban",
+        "lottery_Ni": "ennyi tippből egy kerül ebbe a fokozatba",
+        "lottery_Pn": "Annak esélye, hogy n húzás után legalább egyszer nyertünk",
+        "lottery_p": "Esély egyetlen húzáson",
+        "lottery_n": "A húzások száma",
+        "lottery_T": "az átlagos várakozás években",
+        "lottery_N3": "ennyi tippből egynek van öt találata és szerencseszáma",
+        "lottery_five": "ennyiféleképpen találhat öt a hat szám közül",
+        "lottery_one": "ennyi téves szám jöhet a hatodik helyére",
+        "lottery_Nany": "ennyi tippből egy nyer valamit",
+        "lottery_j": "A hiábavaló húzások száma az első főnyeremény előtt"
+      },
+      "cases": {
+        "lottery": {
+          "jackpot": {
+            "title": "A főnyeremény: 1 a 31 474 716-hoz",
+            "setting": "A kezdő tipp, 1000 éven át játszva.",
+            "reads": "42 számból hat kiválasztásának összes módja, szorozva hat szerencseszámmal.",
+            "why": "Azt a számot veti össze a német Wikipédia táblázatával, amelyen az egész oldal múlik."
+          },
+          "five": {
+            "title": "Öt találat és a szerencseszám: 1 a 145 716-hoz",
+            "setting": "A kezdő tipp, 100 éven át játszva.",
+            "reads": "A hat saját szám közül öt talál, a hatodik kihúzott szám a másik 36 egyike.",
+            "why": "Azt ellenőrzi, hogy az oldal helyesen választja-e szét a fokozatokat, szerencseszámmal és anélkül is."
+          },
+          "any": {
+            "title": "Bármilyen nyeremény: 1 a 34-hez",
+            "setting": "Az 1–6 sor, egy évig játszva.",
+            "reads": "Mind a nyolc fokozat esélye összeadva.",
+            "why": "Az összes fokozat összegét ellenőrzi. A táblázatban 34,41 áll, két tizedesre kerekítve."
+          },
+          "back": {
+            "title": "24 % tér vissza kis nyereményként",
+            "setting": "A kezdő tipp, tíz évig játszva.",
+            "reads": "A 3–8. fokozat átlagos nyereménye, osztva egy tipp árával.",
+            "why": "A Swisslos két külön adata: az átlagos nyeremények, és az a rész, amelyet a szabály ezeknek a fokozatoknak ad. Az oldal 24,03 %-ot kap, mert a nyeremények kerekítettek."
+          },
+          "wait": {
+            "title": "Átlagosan 302 642 év",
+            "setting": "A kezdő tipp, 10 000 éven át játszva.",
+            "reads": "Annyi húzás, ahány tipp van, 52 héten át hetente kettővel.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi.",
+            "step": "Az éveket egyik forrás sem mondja ki. A szabály 42 számot, 6 szerencseszámot és heti két húzást ad meg. Ami minden húzáson 1/N eséllyel következik be, arra átlagosan N húzást kell várni. Kézzel: 31 474 716 / 104 = 302 641,5."
+          },
+          "sixty": {
+            "title": "60 év alatt: 0,02 %",
+            "setting": "A kezdő tipp, 60 éven át játszva.",
+            "reads": "Az első főnyeremény az első húzáson jön, vagy egy hiábavaló után, vagy kettő után, és így tovább: minden esetet összeadunk.",
+            "why": "Az addigi esélyt más úton ellenőrzi: 6240 eset egyenként, hatvány helyett.",
+            "step": "A szabály megadja a számokat, a szerencseszámokat és a heti húzásokat. Ebből p = 1/31 474 716 és n = 60 · 104 = 6240. Az összeg 0,000198, vagyis 5000 ilyen tippre nagyjából egy főnyeremény jut."
+          }
+        }
+      }
+    }
+  }
+}

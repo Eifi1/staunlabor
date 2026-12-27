@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "spacethrow": {
+      "names": {
+        "ship": "Űrhajó"
+      },
+      "view_scene": "Egy űrhajó, egy űrhajósnő a szerszámaival és a köztük lévő távolság",
+      "view_gap": "Az űrhajósnő távolsága az űrhajótól az idő múlásával",
+      "gap": {
+        "axis": "Távolság az űrhajótól, m",
+        "caption": "Az első dobás óta eltelt idő. Minden pont egy dobás: ott törik meg a vonal."
+      },
+      "at": {
+        "adrift": "Egy űrhajósnő elszakadt az űrhajótól, és lassan távolodik. Körülötte nincs semmi, amibe kapaszkodhatna vagy amitől ellökhetné magát. De vannak nála szerszámok.",
+        "guess": "Tízmásodpercenként eldobhat egy szerszámot. Merre kell annak repülnie, hogy ő az űrhajóhoz érjen, és elég-e egyetlenegy?"
+      },
+      "play": {
+        "title": "Vissza az űrhajóhoz",
+        "hint": "Válassza ki a dobás irányát, tippelje meg, mi történik, majd indítsa el. Az első dobás azonnal jön.",
+        "way": "Merre dob",
+        "way_away": "az űrhajótól el",
+        "way_towards": "az űrhajó felé",
+        "tools": "A szerszámok száma",
+        "tools_hint": "Egymás után dobja el őket, tízmásodpercenként. Ez az ütem feltevés.",
+        "tool": "Egy szerszám tömege",
+        "tool_hint": "Három 4 kg-os együtt körülbelül annyi, mint az a 13 kg-os szerszámostáska, amely 2008-ban ellebegett az űrállomástól.",
+        "throw": "A dobás sebessége",
+        "throw_hint": "Ilyen gyorsan távolodik tőle a szerszám a dobás után. Az 5 m/s egy tankönyvi feladatból való. Merev kesztyűben kevesebb is lehet.",
+        "drift": "A távolodás sebessége",
+        "drift_hint": "Ilyen gyorsan távolodik az űrhajótól az első dobás előtt. A NASA archívumának egyik tanulmánya 0,76 m/s-ot ad meg lehetséges sebességként.",
+        "gap": "Távolság az elején",
+        "gap_hint": "Az űrhajótól őhozzá, az első dobáskor.",
+        "astronaut": "Tömeg űrruhával",
+        "astronaut_hint": "A szerszámok nélkül. A 225 kg egy 80 kg-os ember (feltevés) az űrállomás 145 kg-os űrruhájában.",
+        "caption": "A fölötte lévő nyíl mutatja, merre mozog, a mellette lévő színes pedig röviddel minden dobás után azt, merre repül a szerszám. Az űrhajó, az űrhajósnő és a szerszámok nagyobbak a rajzon, mint ami a távolsághoz illene.",
+        "first_tile": "Az első dobásból nyert sebesség",
+        "gain_tile": "Az összes dobásból nyert sebesség",
+        "bundle_tile": "Minden egy dobással, azonos dobási sebesség",
+        "same_work_tile": "Minden egy dobással, egyetlen dobás munkájával",
+        "limit_tile": "Ugyanaz a tömeg végtelen sok szemcsében",
+        "home_speed_tile": "Sebesség az űrhajó felé, ha mindent eldobott",
+        "home_tile": "Ennyi idő múlva ér az űrhajóhoz",
+        "status": {
+          "guess": "Távolodik az űrhajótól. Mi történik, ha dob?",
+          "guess_still": "Mozdulatlanul lebeg az űrhajó mellett. Mi történik, ha dob?",
+          "thrown": "Eldobva: {{thrown}}, összesen: {{tools}}.",
+          "leaving": "Távolodik az űrhajótól.",
+          "coming": "Közeledik az űrhajóhoz.",
+          "standing": "Egy helyben áll.",
+          "home": "{{seconds}} s múlva az űrhajónál van.",
+          "turned": "Ettől a dobástól kezdve közeledik hozzá: {{number}}.",
+          "late": "Közeledik az űrhajóhoz, de túl lassan: feltesszük, hogy már csak az űrruha tartaléka maradt, és az {{minutes}} min múlva kiürül.",
+          "lost": "Mindent eldobott, és továbbra is távolodik az űrhajótól.",
+          "stands": "Mindent eldobott, és egy helyben áll. Így nem jut el az űrhajóhoz."
+        }
+      },
+      "sweet": {
+        "answer": "Az űrhajótól el. Amit eldob, őt az ellenkező irányba löki. Nem kell hozzá se támasz, se levegő, csak valami, amitől megválhat. A kezdőértékekkel az első dobás csak lassítja, a második fordítja vissza.",
+        "parts": "Egymás után vagy mindent egyszerre? Azonos dobási sebességnél alig számít: három dobás 0,258 m/s-ot ad, egyetlen dobás mindennel 0,253 m/s-ot. Ha viszont a nagy dobásba csak egy egyszerű dobás munkáját teszi, a nehéz csomag lassabban repül, és neki 0,149 m/s marad.",
+        "jet": "Többet ér, ami gyorsabban távozik. A NASA mentőhátizsákja 1,4 kg nitrogénnel nagyjából 3 m/s-mal változtatja meg a sebességet. Ugyanez az 1,4 kg kézzel, 5 m/s-mal eldobva ennek csak körülbelül a századát adná. Ugyanezen az elven repül a rakéta:"
+      },
+      "model": {
+        "intro": "Ebben a modellben kívülről nem hat erő. Ekkor az egésznek a lendülete, a tömeg szorozva a sebességgel, mindig ugyanannyi marad. Ha a szerszám kap belőle az egyik irányba, ő ugyanannyit kap a másikba.",
+        "one": "Ennyi sebességet ad neki egy dobás. Mivel ő sokkal nehezebb a szerszámnál, ez kicsi: a kezdőértékekkel az első dobás 0,084 m/s-ot ad, kevesebbet, mint a 0,1 m/s, amellyel távolodik.",
+        "lighter": "Minden dobás után egy kicsit könnyebb, és a következő egy kicsit többet ad: 0,084, 0,086 és 0,087 m/s.",
+        "sum": "Ha az űrhajótól elfelé dob, a dobások összeadódnak, a távolodás pedig levonódik. A kezdőértékekkel 0,158 m/s marad az űrhajó felé.",
+        "time": "Ennyi ideig tart az út hátralévő része az utolsó dobás után. A kezdőértékekkel ekkor még 9,45 m van hátra, az 60 s, az utolsó dobásig eltelt 20 s-mal együtt 80 s.",
+        "together": "Az űrhajósnő és a szerszámok közös tömegközéppontja mindebből semmit sem vesz észre. Továbbra is 0,1 m/s-mal távolodik az űrhajótól.",
+        "real": "Az igazi űrhajósok ki vannak kötve. Ha a kötél nem tartana, az űrállomásnál egy kis gázfúvókás hátizsák van rajtuk, a SAFER. Vészhelyzetben eddig még sosem volt rá szükség. Azt a bukfencezést is meg tudja állítani, amelyet a tömegközéppont mellett elengedett dobás okoz, és amely itt hiányzik. 0,76 m/s-os távolodásnál három szerszám nem elég. Tíz 4 kg-os a modellben 15 min alatt visszavinné.",
+        "docking_link": "A modell minden bolygótól távol érvényes. Föld körüli pályán az út elgörbül: 80 s sodródás után az eltérés az út akár 9 %-a, később sokkal több. Hogyan lehet ott megérkezni:",
+        "boatwalk_link": "A csónakban is önmagát löki el, aki elindul benne:"
+      },
+      "computed": {
+        "steps": "Két dobás között minden egyenes vonalban, egyenletesen mozog. Az oldal dobástól dobásig illeszti össze a szakaszokat, időlépések nélkül.",
+        "limit": "Ebből a tömegből ezzel a dobási sebességgel nem lehet többet kihozni, még végtelen sok szemcsében sem. Ez a rakétaegyenlet. A kezdőértékekkel 0,260 m/s, alig több, mint három dobással.",
+        "work": "Ennyi munka van egy dobásban. Egy szerszámnál a kezdőértékekkel 49 J. Ugyanennyi munkával a három együtt csak 2,9 m/s-mal repül el.",
+        "sources": "A kezdeti távolság, a távolodás és a dobás sebessége egy tankönyvi feladatból való, az űrruha tömege és a 30 min tartalék a Wikipédiából. Hogy már csak ez a tartaléka maradt, az feltevés; az űrruha rendesen körülbelül 8 óráig elég. Valódi űrbeli dobás mérését nem találtuk: a példák a modellt ellenőrzik, nem egy mentést.",
+        "left_out": "Kimaradt: a bukfencezés, a pálya görbülete, a kötél és a gázfúvókák, az űrhajó vonzása, és az, hogy a nehéz tárgyak lassabban hagyják el a kezet, mint a könnyűek. Minden egy egyenes mentén történik. Ha az űrhajó felé dob, a szerszám nekiütközne; ez is hiányzik."
+      },
+      "symbols": {
+        "dv": "a sebességének változása egy dobástól",
+        "u": "a dobás sebessége, tőle nézve",
+        "m": "egy szerszám tömege",
+        "M": "az ő tömege mindazzal, ami a dobás előtt még nála van",
+        "v": "a sebessége az űrhajó felé az összes dobás után",
+        "M_first": "az ő és az összes szerszám tömege az elején",
+        "v0": "a távolodás sebessége az elején",
+        "t": "az utolsó dobástól az űrhajóig eltelt idő",
+        "d": "távolság az űrhajótól az utolsó dobáskor",
+        "vinf": "végtelen sok apró dobásból nyert sebesség",
+        "M1": "az ő tömege szerszámok nélkül",
+        "W": "egy dobás munkája",
+        "m_thrown": "az eldobott tömeg"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacethrow": {
+          "exercise": {
+            "title": "Vissza egy 10 kg-os táskával: 22,5 s",
+            "setting": "100 kg a táskával együtt, 10 m-re az űrhajótól, 0,1 m/s-mal távolodva. A táska az űrhajóról nézve 5 m/s-mal repül; tőle nézve ez 5,44 m/s.",
+            "reads": "A dobás előtti lendület egyenlő a táska és az űrhajósnő utána mért lendületével. Ebből adódik a sebessége, a távolságból pedig az idő.",
+            "why": "Az űrhajóig eltelt időt ellenőrzi egyetlen dobásnál. Kézzel: (50 − 10)/90 = 0,444 m/s, 10 m-hez tehát 22,5 s.",
+            "step": "A könyv csak a feladatot adja meg, megoldás nélkül. A 100 kg-ot a táskával együtt, az 5 m/s-ot az űrhajóról nézve értjük. Az idő ekkor a lendület megmaradásából következik."
+          },
+          "minutes": {
+            "title": "200 m, mielőtt elfogy a levegő: 225 s",
+            "setting": "80 kg a szerszámosláda nélkül, 200 m-re az állomástól, nyugalomban. A 10 kg-os láda tőle nézve 8 m/s-mal repül el.",
+            "reads": "Előtte a lendület nulla. Ezért annyit kap, mint a láda, csak az ellenkező irányba. A feladat megoldása 0,89 m/s-ot és 225 s-ot ad.",
+            "why": "Egy második feladatot ellenőriz, hosszú úttal. Kézzel: 8 · 10/90 = 0,889 m/s, 200 m-hez tehát 225 s. Ez 3,75 min, a feladatban szereplő 4 min levegő elég."
+          },
+          "momentum": {
+            "title": "Az egész lendülete megmarad: 23,7 kg·m/s",
+            "setting": "Az oldal kezdőállása, 25 s-mal az első dobás után. Mindhárom szerszám úton van.",
+            "reads": "Előtte mind a 237 kg 0,1 m/s-mal távolodik az űrhajótól. A dobások után a szerszámoknak és az űrhajósnőnek együtt ugyanannyi a lendülete.",
+            "why": "Az oldal által rajzolt helyeket ellenőrzi: két, egymástól 1 s-ra lévő helyből adódik mind a négy sebesség. Kézzel: 237 · 0,1 = 23,7 kg·m/s."
+          },
+          "limit": {
+            "title": "0,260 m/s-nál nincs több",
+            "setting": "12 kg, 10 000 részre osztva, mindegyik 5 m/s-mal eldobva. Az űrhajósnő 225 kg.",
+            "reads": "Sok apró dobás megközelíti a rakétaegyenletet.",
+            "why": "A dobások összegét ellenőrzi. Kézzel: 5 · ln(237/225) = 0,260 m/s. 10 000 dobás sem végtelen sok, ezért körülbelül három milliomod hiányzik."
+          },
+          "work": {
+            "title": "Minden egyszerre, egy dobás munkájával: 0,149 m/s",
+            "setting": "Az oldal kezdőállása. Mindhárom szerszám együtt repül, egyetlen dobás munkájával eldobva.",
+            "reads": "A forrás az elrepülő tömegre jutó munkával számol. Itt 49,2 J oszlik meg 12 kg-on.",
+            "why": "Az egyetlen nagy dobással való összehasonlítást ellenőrzi. Kézzel: a csomag 2,94 m/s-mal repül el, szorozva 12/237-tel ez 0,149 m/s.",
+            "step": "A forrás egy darab hajtóanyagra adja meg a képletet. Az egyszerű dobás munkája ugyanebből a képletből következik 4 kg-mal és 5 m/s-mal."
+          }
+        }
+      },
+      "symbols": {
+        "spacethrow_M": "mindennek a tömege a dobás előtt",
+        "spacethrow_v0": "a sebesség, amellyel az elején minden távolodik",
+        "spacethrow_m": "egy szerszám tömege",
+        "spacethrow_w": "a szerszám sebessége, az űrhajóról nézve",
+        "spacethrow_v": "az űrhajósnő sebessége az űrhajó felé",
+        "spacethrow_d": "távolság az űrhajótól",
+        "spacethrow_t": "az űrhajóig eltelt idő",
+        "spacethrow_p": "az egésznek a lendülete, az űrhajótól elfelé számolva",
+        "spacethrow_ws": "a három szerszám sebessége, az űrhajótól elfelé",
+        "spacethrow_M1": "az űrhajósnő tömege szerszámok nélkül",
+        "spacethrow_vinf": "végtelen sok apró dobásból nyert sebesség",
+        "spacethrow_u": "a dobás sebessége, tőle nézve",
+        "spacethrow_dv": "a sebességének változása",
+        "spacethrow_veff": "az eldobott tömegre jutó munkának megfelelő sebesség",
+        "spacethrow_B": "az összes szerszám tömege",
+        "spacethrow_W": "egyetlen dobás munkája"
+      }
+    }
+  }
+}

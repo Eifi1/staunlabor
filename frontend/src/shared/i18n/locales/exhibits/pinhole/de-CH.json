@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pinhole": {
+      "at": {
+        "tree": "Die Sonne scheint durch ein Laubdach. Die Lücken zwischen den Blättern sind eckig und schief, doch am Boden liegen lauter runde Flecken.",
+        "card": "Hier ist es eine einzige Lücke: ein Loch in einem Karton, dahinter ein Schirm, der zur Sonne schaut. Sie wählen die Form des Lochs und rücken den Schirm weg. Schieben Sie auch einmal den Mond vor die Sonne."
+      },
+      "view_spot": "Links die Sonne am Himmel und das Loch, rechts der Lichtfleck auf dem Schirm",
+      "view_widths": "Diagramm: Breite von Loch, Sonnenbild und Lichtausbreitung bei jedem Abstand",
+      "view_discs": "Ein dreieckiges Loch, von dessen Rand überall runde Sonnen ausgehen, bei drei Abständen",
+      "scene": {
+        "sun": "Sonne",
+        "hole": "Loch {{size}}",
+        "away": "Abstand"
+      },
+      "discs": {
+        "near": "nah",
+        "even": "gleich breit",
+        "far": "weit weg"
+      },
+      "chart": {
+        "sun": "Bild der Sonne",
+        "hole": "Loch",
+        "spread": "Ausbreitung des Lichts"
+      },
+      "play": {
+        "title": "Vom Loch zur Sonne",
+        "hint": "Rücken Sie den Schirm weg und sehen Sie zu, wie aus dem Dreieck ein Kreis wird. Dann schieben Sie den Mond vor die Sonne.",
+        "further": "Weiter",
+        "nearer": "Näher",
+        "moon_on": "Mond davor",
+        "moon_off": "Mond weg",
+        "best": "Bestes Loch",
+        "shape": "Form des Lochs",
+        "triangle": "Dreieck",
+        "square": "Quadrat",
+        "round": "Rund",
+        "caption": "Gestrichelt, im gleichen Massstab: das Loch und das Bild, das ein einzelner Punkt des Lochs von der ganzen Sonne wirft. Der Ausschnitt wächst mit dem Fleck, und die hellste Stelle ist immer gleich hell gezeichnet.",
+        "chart_caption": "Beide Skalen in Zehnerpotenzen, gestrichelt der jetzige Abstand. Bis {{even}} ist das Loch breiter als das Bild der Sonne, danach ist es umgekehrt.",
+        "distance": "Abstand zum Schirm",
+        "distance_hint": "Vom Loch bis zum Schirm. Unter einem Baum ist es der Weg des Lichts von der Lücke im Laub bis zum Boden.",
+        "hole": "Breite des Lochs",
+        "hole_hint": "Die Seite des Dreiecks oder Quadrats, beim runden Loch der Durchmesser.",
+        "covered": "Vom Mond bedeckt",
+        "covered_hint": "Anteil der Sonnenbreite. Der Mond kommt hier von oben; am Himmel kann er von jeder Seite kommen.",
+        "sun": "Bild der Sonne, Breite",
+        "blur": "Unschärfe",
+        "details": "Bild der Sonne, in Unschärfen",
+        "spot": "Fleck von Rand zu Rand",
+        "even": "Loch und Sonne gleich breit bei",
+        "best_tile": "Schärfstes Loch hier",
+        "fainter": "Schwächer als volles Sonnenlicht, Faktor",
+        "shining": "Sonne noch frei",
+        "status": {
+          "moving": "Der Schirm ist unterwegs.",
+          "hole": "Das Loch ist mit {{hole}} breiter als das Bild der Sonne ({{sun}}): Der Fleck hat die Form des Lochs, nur mit weichem Rand.",
+          "mixed": "Das Loch ({{hole}}) und das Bild der Sonne ({{sun}}) mischen sich im Fleck. Keine der beiden Formen setzt sich klar durch.",
+          "soft": "Hinter dem feinen Loch läuft das Licht {{spread}} weit auseinander. Das Bild der Sonne ({{sun}}) ist stark verwischt.",
+          "washed": "Das Loch ist so fein, dass das Licht dahinter {{spread}} weit auseinanderläuft, weiter, als das Bild der Sonne breit ist ({{sun}}). Es bleibt ein verwaschener Fleck.",
+          "sun": "Der Fleck ist ein Bild der Sonne: {{sun}} breit, um {{blur}} verwischt.",
+          "eclipsed": "Der Fleck ist ein Bild der Sonne mit dem Mond davor: {{sun}} breit, um {{blur}} verwischt. Am Himmel fehlt es oben, im Fleck unten, denn das Bild steht auf dem Kopf.",
+          "faint": "Der Fleck ist ein Bild der Sonne, {{sun}} breit. Das Schmalste daran misst {{finest}}, nicht mehr als die Unschärfe von {{blur}}: Der Mond ist nur undeutlich zu erkennen."
+        }
+      },
+      "model": {
+        "sun_intro": "Die Sonne ist kein Punkt. Sie steht 0.533° breit am Himmel, und so breit fächert ihr Licht hinter jedem Punkt des Lochs auf.",
+        "sun": "Das Bild der Sonne ist so breit wie der Abstand mal der Winkel, unter dem man sie sieht. 0.533° sind 0.0093 rad, also gibt jeder Meter Abstand gut 9 mm: bei 0.5 m sind es 4.7 mm, bei 10 m 93 mm.",
+        "hole_intro": "Jeder Punkt des Lochs wirft so ein Bild, jeder ein wenig versetzt. Zusammen ist das die Form des Lochs, mit der Form der Sonne verschmiert.",
+        "edge": "Von Rand zu Rand ist der Fleck so breit wie das Bild der Sonne und das Loch zusammen.",
+        "even": "Beide sind gleich breit bei rund 107 Lochbreiten Abstand, bei einem Loch von 10 mm also bei 1.07 m. Näher am Loch siegt seine Form, viel weiter weg die der Sonne.",
+        "wave_intro": "Ein kleineres Loch macht das Bild schärfer, aber nicht endlos. Licht ist eine Welle, und hinter einem engen Loch läuft es auseinander.",
+        "spread": "Die Scheibe, zu der ein Punkt durch das Loch wird, ist umso breiter, je enger das Loch ist. Gerechnet ist mit grünem Licht von 550 nm.",
+        "best": "Am schärfsten ist das Bild etwa dort, wo Loch und Ausbreitung gleich breit sind. Bei 10 m ist das ein Loch von 3.7 mm. So rechnete Young mit dem Faktor √2.44 = 1.56; Petzval kam auf 1.41, Rayleigh auf 2.",
+        "limit": "In diesem Modell gibt es eine Grenze, der kein Abstand abhilft: Unter 0.14 mm läuft das Licht immer weiter auseinander, als das Bild der Sonne breit ist.",
+        "slant": "Der Schirm schaut hier zur Sonne. Auf ebenem Boden wird aus dem Kreis eine Ellipse: Steht die Sonne 30° hoch, ist sie doppelt so lang wie breit. Und sie wandert, in gut zwei Minuten um ihre eigene Breite."
+      },
+      "computed": {
+        "intro": "Die Seite rechnet umgekehrt, vom Schirm aus. Von jeder Stelle des Schirms schaut man durch das Loch zurück und sieht einen Teil der Sonne, oder keinen.",
+        "light": "Die Stelle ist so hell wie der Anteil der Sonnenscheibe, den man von ihr aus sieht. Bei 0.5 m sieht die Mitte hinter dem dreieckigen Loch von 10 mm die ganze Sonne. Bei 10 m ist es noch ein 157stel.",
+        "strips": "Dieser Teil wird in 24 waagrechte Streifen zerlegt, für jede von 80 mal 80 Stellen. Vom Streifen der Sonne geht ab, was der Mond verdeckt. Danach verwischt eine Glockenkurve das Bild so weit, wie das Licht auseinanderläuft.",
+        "blur": "Loch und Ausbreitung zusammen geben die Unschärfe. Dass man sie wie die Seiten eines rechtwinkligen Dreiecks zusammenzählt, ist eine Faustregel. Als Bild der Sonne gilt der Fleck hier, sobald es dreimal so breit ist wie seine Unschärfe.",
+        "left_out": "Weggelassen sind: der dunklere Rand der Sonne, die Farben, die Dicke des Kartons und fremdes Licht auf dem Schirm. Die Ausbreitung ist für runde Löcher berechnet und gilt hier für alle drei Formen. Hinter weiten Löchern hat der Rand in Wirklichkeit feine Säume, bei 10 m etwa 2.3 mm breit."
+      },
+      "sweet": {
+        "answer": "Weil jeder Fleck ein Bild der Sonne ist. Jeder Punkt einer Lücke wirft eine runde Sonne auf den Boden. Alle diese Sonnen liegen fast aufeinander, nur um die Breite der Lücke versetzt.",
+        "caption": "Von Punkten am Rand eines Dreiecks geht je eine runde Sonne aus. Nah am Loch zeichnen kleine Sonnen das Dreieck nach. Weit weg sind die Sonnen gross, und das Dreieck geht in ihnen unter.",
+        "far": "Mit dem Abstand wächst das Bild der Sonne, die Lücke aber bleibt, wie sie ist. Eine Lücke von 1 cm gibt nach 5 m Weg des Lichts eine Sonne von 4.7 cm. Dass die Lücke eckig ist, sieht man nur noch am weichen Rand.",
+        "eclipse": "Die Probe macht der Mond. Bei einer teilweisen Sonnenfinsternis liegen unter den Bäumen lauter Sicheln, auch wenn sich an den Lücken nichts geändert hat.",
+        "history": "Die Frage ist alt. Schon in den «Problemata», die unter dem Namen des Aristoteles überliefert sind, heisst es: Warum gibt die Sonne durch viereckige Lücken im Flechtwerk runde Flecken? Ibn al-Haytham untersuchte im frühen 11. Jahrhundert das Bild der verfinsterten Sonne. In Europa klärten es Francesco Maurolico und Johannes Kepler. Kepler erkannte auch, warum der Mond in solchen Bildern zu klein herauskam: Der Schirm stand zu nahe am Loch.",
+        "eyes": "Für die Augen: Schauen Sie auf den Schirm, nie durch das Loch. Nach der NASA ist es nicht sicher, ohne besonderen Augenschutz für die Sonnenbeobachtung direkt in die Sonne zu schauen."
+      },
+      "links": {
+        "camera": "Was eine Linse im Loch ändert:",
+        "eclipse": "Wann der Mond vor der Sonne steht:",
+        "eye": "Das Loch im Auge:"
+      },
+      "symbols": {
+        "s": "die Breite des Bildes der Sonne",
+        "theta": "der Winkel, unter dem man die Sonne sieht",
+        "L": "der Abstand vom Loch zum Schirm",
+        "B": "die Breite des Flecks von Rand zu Rand",
+        "d": "die Breite des Lochs",
+        "Leven": "der Abstand, bei dem Loch und Bild der Sonne gleich breit sind",
+        "a": "wie weit das Licht hinter dem Loch auseinanderläuft",
+        "db": "die Breite des schärfsten Lochs",
+        "E": "die Helligkeit an einer Stelle des Schirms",
+        "E0": "die Helligkeit im vollen Sonnenlicht",
+        "Aseen": "der Teil der Sonnenscheibe, den man von dort durch das Loch sieht",
+        "Asun": "die ganze Sonnenscheibe, im selben Massstab",
+        "b": "die Unschärfe",
+        "lambda": "die Wellenlänge des Lichts"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pinhole": {
+          "image": {
+            "title": "Eine Sonne von 56 cm",
+            "setting": "Rundes Loch von 15 mm, Schirm 60 m dahinter.",
+            "reads": "Die Breite des Sonnenbildes, ohne die des Lochs.",
+            "why": "Prüft die Breite des Sonnenbildes an der Rechnung der Arbeit, die denselben Winkel von 0.533° annimmt. Sie kommt für diesen Aufbau auf 0.558 m, auf den Millimeter gerundet."
+          },
+          "edge": {
+            "title": "Dieselbe Sonne von Rand zu Rand",
+            "setting": "Rundes Loch von 15 mm, Schirm 60 m dahinter.",
+            "reads": "Die Breite des Flecks von Rand zu Rand.",
+            "why": "Prüft, dass die Breite des Lochs zum Bild der Sonne dazukommt. Die Arbeit gibt 0.573 m an, noch ohne die Ausbreitung des Lichts."
+          },
+          "ruler": {
+            "title": "Auf dem Schirm gemessen: 3.2 cm",
+            "setting": "Rundes Loch von 5 mm, Schirm 2.96 m dahinter.",
+            "reads": "Die Breite des Flecks von Rand zu Rand.",
+            "why": "Prüft das Modell an einer wirklichen Messung an einem weichen Rand. Gerechnet sind 3.25 cm; ohne das Loch wären es nur 2.75 cm."
+          },
+          "best": {
+            "title": "Youngs bestes Loch bei 10 m",
+            "setting": "Schirm 10 m hinter dem Loch.",
+            "reads": "Das Loch, bei dem die Unschärfe am kleinsten ist.",
+            "why": "Prüft die Formel für das beste Loch mit dem Faktor von Young und grünem Licht von 550 nm."
+          },
+          "even": {
+            "title": "Loch und Sonne gleich breit",
+            "setting": "Dreieckiges Loch von 10 mm.",
+            "reads": "Der Abstand, bei dem das Bild der Sonne so breit ist wie das Loch.",
+            "why": "Prüft die Grenze, an der die Form des Lochs der Form der Sonne weicht.",
+            "step": "Das Bild ist θ mal L breit. Setzt man es gleich d, folgt L = d/θ, mit 0.533° = 0.009303 rad also 0.010 m durch 0.009303."
+          },
+          "middle": {
+            "title": "Die Mitte des Flecks bei 10 m",
+            "setting": "Rundes Loch von 10 mm, Schirm 10 m dahinter.",
+            "reads": "Die Helligkeit der hellsten Stelle, in Prozent des vollen Sonnenlichts.",
+            "why": "Prüft das gezeichnete Bild selbst, Streifen für Streifen zusammengezählt.",
+            "step": "Von der Mitte aus sieht man durch das ganze Loch auf die Sonne. Loch und Sonnenbild sind Kreise, also ist der Anteil das Quadrat ihrer Breiten: 10 mm zu 93.03 mm."
+          }
+        }
+      },
+      "symbols": {
+        "pinhole_s": "die Breite des Bildes der Sonne",
+        "pinhole_d": "die Breite des Lochs",
+        "pinhole_L": "der Abstand vom Loch zum Schirm",
+        "pinhole_theta": "der Winkel, unter dem man die Sonne sieht",
+        "pinhole_B": "die Breite des Flecks von Rand zu Rand",
+        "pinhole_db": "die Breite des schärfsten Lochs",
+        "pinhole_lambda": "die Wellenlänge des Lichts",
+        "pinhole_Leven": "der Abstand, bei dem Loch und Bild der Sonne gleich breit sind",
+        "pinhole_E": "die Helligkeit an einer Stelle des Schirms",
+        "pinhole_E0": "die Helligkeit im vollen Sonnenlicht"
+      }
+    }
+  }
+}

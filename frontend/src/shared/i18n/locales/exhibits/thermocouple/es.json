@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "thermocouple": {
+      "at": {
+        "wires": "Dos hilos de metales distintos están unidos por un extremo. Esa punta está dentro del horno; los otros extremos se sujetan fuera, en un borne. Un medidor situado detrás del borne muestra unas milésimas de voltio. El conjunto se llama termopar.",
+        "page": "Aquí usted calienta el horno, cambia los hilos y calienta el borne. Se calcula con las tablas del instituto estadounidense de normas NIST para dos pares de hilos normalizados."
+      },
+      "metals": {
+        "nicr": "Níquel-cromo",
+        "ni": "Níquel",
+        "ptrh": "Platino-rodio",
+        "pt": "Platino"
+      },
+      "terminal": "Borne",
+      "view_scene": "A la izquierda, el horno abierto con la punta de los dos hilos; en el centro, el borne; a la derecha, el medidor con milivoltios y grados",
+      "view_chart": "Las tablas de los dos pares: la tensión crece con la temperatura, mucho más en el par de níquel que en el de platino",
+      "view_trick": "Tres barras para un borne a 0, 20 y 50 °C: la tensión medida es distinta, pero sumada a la parte del borne es siempre la misma",
+      "chart_caption": "La tensión según la temperatura, contada desde 0 °C. Los puntos son los dos extremos de los hilos; la línea vertical es la tensión en el medidor.",
+      "play": {
+        "title": "Caliente el horno",
+        "hint": "Compare primero los grados del medidor con los del horno. Después cambie la temperatura del borne e inclúyala en el cálculo.",
+        "pair": "Los dos hilos",
+        "pairs": {
+          "k": "Níquel-cromo y níquel",
+          "s": "Platino-rodio y platino",
+          "same": "Dos veces el mismo hilo"
+        },
+        "counting": "El medidor calcula",
+        "countings": {
+          "without": "Sin el borne",
+          "with": "Con el borne"
+        },
+        "caption": "La línea superior del medidor es la tensión; la inferior, la temperatura que deduce de ella. El color de la incandescencia está calculado; su brillo, no.",
+        "hot": "Temperatura en el horno",
+        "hot_hint": "El extremo caliente de los hilos. Está marcado 1000 °C.",
+        "cold": "Temperatura del borne",
+        "cold_hint": "El extremo frío de los hilos. Está marcado 20 °C, una habitación.",
+        "volts": "Tensión en el medidor",
+        "cold_mv": "Valor de tabla del borne",
+        "hot_mv": "Valor de tabla del horno",
+        "slope": "Tensión por grado en el horno",
+        "uncorrected": "Leído sin el borne",
+        "added": "Con los grados del borne sumados",
+        "status": {
+          "same": "Dos veces el mismo hilo: la ida y la vuelta se anulan y el medidor no muestra nada, por muy caliente que esté el horno.",
+          "counted": "{{u}} mV medidos, más {{cold}} mV por el borne: según la tabla, la suma corresponde a {{hot}} °C, la temperatura del horno.",
+          "level": "Los dos extremos están a {{hot}} °C. Sin diferencia no hay tensión, y el medidor lee 0 °C.",
+          "ice": "{{u}} mV. El borne está a 0 °C, donde también empieza la tabla: el medidor lee correctamente {{hot}} °C.",
+          "alone": "{{u}} mV. El medidor lee {{read}} °C, {{off}} °C de menos: falta la temperatura del borne."
+        }
+      },
+      "model": {
+        "intro": "Donde un hilo va de lo caliente a lo frío, aparece a lo largo de la caída de temperatura una pequeña tensión eléctrica: el efecto Seebeck. Su valor por grado depende del metal.",
+        "along": "El medidor ve la diferencia entre los dos hilos, sumada sobre todos los grados entre el borne y el horno. Donde la temperatura no cambia no se añade nada, ni siquiera en la propia punta.",
+        "difference": "Por eso basta una sola tabla E para un par de hilos, que empieza en cero a 0 °C. La tensión es la diferencia de dos valores de la tabla.",
+        "reading": "Dándole la vuelta, esto es la medición: a la tensión se suma el valor de tabla del borne, cuya temperatura mide un termómetro corriente. Junto a la suma, la tabla da la temperatura del horno.",
+        "numbers": "Con 1000 °C en el horno y 20 °C en el borne, el par de níquel-cromo y níquel da 40,48 mV y el de platino 9,47 mV. Un grado más en el horno aporta 39 y 11,5 microvoltios, millonésimas de voltio. En esta página, «níquel» es la forma corta de alumel, una aleación con cerca de un 95 % de níquel y algo de aluminio, manganeso y silicio.",
+        "flame": "Algunos aparatos de gas también tienen un termopar: su punta está en la llama piloto y su corriente mantiene abierta una válvula magnética. Si la llama se apaga, la punta se enfría y la válvula se cierra. Para esas válvulas, Wikipedia da como típicos 25 mV sin bobina conectada. El par de níquel de esta página necesitaría para ello unos 620 °C en la punta, con 20 °C en el borne."
+      },
+      "computed": {
+        "table": "La tabla del par de níquel (tipo K) es una fórmula que el NIST ajustó a mediciones: nueve potencias de la temperatura, una constante y una pequeña curva de campana en torno a 127 °C. Para el par de platino (tipo S) son dos polinomios que se unen a 1064,18 °C.",
+        "slope": "Lo que aporta un grado más es la pendiente de la tabla, la diferencia entre los coeficientes de Seebeck de los dos hilos.",
+        "backwards": "De la tensión a la temperatura no hay aquí fórmula. El intervalo de 0 a 1300 °C se divide por la mitad 60 veces, y cada vez queda la mitad donde está la tensión buscada.",
+        "real": "Los hilos reales se apartan de la tabla: para el tipo K, la clase de tolerancia más estrecha permite un 0,4 % de la temperatura y la más amplia un 0,75 %, es decir, 4 y 7,5 °C a 1000 °C (cifras de Wikipedia). Además, en un horno caliente los hilos envejecen y su tensión se desplaza.",
+        "left_out": "No se calcula cuánto tarda la punta en estar tan caliente como el horno, ni la pequeña corriente que pasa por el medidor, ni el error del termómetro del borne."
+      },
+      "symbols": {
+        "V": "tensión en el medidor",
+        "Splus": "coeficiente de Seebeck del hilo del polo positivo",
+        "Sminus": "coeficiente de Seebeck del hilo del polo negativo",
+        "Th": "temperatura en el horno",
+        "Tk": "temperatura del borne",
+        "E": "tabla del par de hilos, cero a 0 °C",
+        "T": "temperatura",
+        "ci": "números ajustados del polinomio",
+        "a0": "altura de la curva de campana",
+        "a1": "estrechez de la curva de campana, negativa",
+        "a2": "centro de la curva de campana",
+        "S": "tensión del par por grado"
+      },
+      "sweet": {
+        "trick": "Así se miden 1000 grados: solo se mide una diferencia y se suma el extremo frío. Los dos hilos dicen cuánto más caliente está el horno que el borne. Si el borne está en agua con hielo, eso basta. Si está más caliente falta un trozo, y ese trozo está en la misma tabla.",
+        "caption": "Siempre 1000 °C en el horno, con el borne a 0, 20 y 50 °C. Barra larga: tensión medida. Trozo corto al final: valor de tabla del borne.",
+        "degrees": "Pero solo se pueden sumar milivoltios, no grados. Con el par de platino y 50 °C en el borne, el medidor muestra 9,288 mV; por sí solos significarían 974 °C. 974 y 50 son 1024, es decir, 24 grados de más. Y es que a 50 °C un grado aporta solo 6,5 microvoltios, y a 1000 °C son 11,5.",
+        "myth": "A menudo se dice que la tensión nace en la punta unida. En realidad nace a lo largo de los hilos, donde cambia la temperatura. Por eso hacen falta dos metales distintos: el mismo hilo de ida y de vuelta se anula."
+      }
+    },
+    "checks": {
+      "symbols": {
+        "thermocouple_V": "tensión en el medidor",
+        "thermocouple_E": "tabla del par de hilos, cero a 0 °C",
+        "thermocouple_Th": "temperatura en el horno",
+        "thermocouple_Tk": "temperatura del borne",
+        "thermocouple_S": "tensión del par por grado",
+        "thermocouple_T0": "temperatura leída sin el borne",
+        "thermocouple_dn": "números del NIST para el camino inverso, de d₀ a d₉"
+      },
+      "cases": {
+        "thermocouple": {
+          "table_k": {
+            "title": "Par de níquel a 1000 °C: 41,276 mV",
+            "setting": "Níquel-cromo y níquel, 1000 °C en el horno, 0 °C en el borne.",
+            "reads": "La tabla del tipo K da 41,276 mV a 1000 °C.",
+            "why": "Comprueba la fórmula del par de níquel con la tabla impresa. Aquí son 41,2756 mV; se admite el redondeo de la tabla."
+          },
+          "table_s": {
+            "title": "Par de platino a 1000 °C: 9,587 mV",
+            "setting": "Platino-rodio y platino, 1000 °C en el horno, 0 °C en el borne.",
+            "reads": "La tabla del tipo S da 9,587 mV a 1000 °C.",
+            "why": "Comprueba la fórmula del par de platino con la tabla impresa. Aquí son 9,5871 mV; se admite el redondeo de la tabla."
+          },
+          "cold_end": {
+            "title": "El borne cuenta: 40,478 mV",
+            "setting": "Níquel-cromo y níquel, 1000 °C en el horno, 20 °C en el borne.",
+            "reads": "La tensión es E(1000 °C) − E(20 °C), es decir, 41,276 − 0,798 mV.",
+            "why": "Comprueba que el medidor ve una diferencia. Aquí son 40,4775 mV; se admite el redondeo de los dos valores de la tabla."
+          },
+          "forgotten": {
+            "title": "El borne olvidado: 974,0 °C",
+            "setting": "Platino-rodio y platino, 1000 °C en el horno, 50 °C en el borne. Se compara la casilla «Leído sin el borne».",
+            "reads": "El NIST da números propios para pasar de la tensión a la temperatura. Con ellos, 9,587 − 0,299 = 9,288 mV llevan a 974,0 °C.",
+            "why": "Comprueba la lectura inversa de la tabla, que aquí se hace sin la fórmula inversa del NIST. Se admite lo que suponen las tensiones redondeadas, cerca de una décima de grado."
+          },
+          "sensitivity": {
+            "title": "Unos 41 microvoltios por grado",
+            "setting": "Níquel-cromo y níquel, 100 °C en el horno, 0 °C en el borne.",
+            "reads": "Wikipedia da al tipo K una sensibilidad de aproximadamente 41 µV/°C. En 100 °C son 4,1 mV.",
+            "why": "Compara la tabla con la regla práctica habitual. Aquí son 4,096 mV; se admite el redondeo de 41."
+          },
+          "slope": {
+            "title": "Un grado más a 1000 °C: 39,0 µV",
+            "setting": "Níquel-cromo y níquel, 1000 °C en el horno. Se compara la casilla «Tensión por grado en el horno».",
+            "reads": "La tabla E es la integral de los coeficientes de Seebeck, así que su pendiente es la diferencia entre ambos.",
+            "why": "Comprueba la pendiente de la fórmula con los valores vecinos de la tabla. Aquí son 38,98 µV/K; el redondeo de la tabla admite 0,05.",
+            "step": "La tabla da 40,885 mV a 990 °C y 41,665 mV a 1010 °C. La diferencia es de 0,780 mV en 20 °C, o sea, 0,0390 mV o 39,0 µV por grado."
+          }
+        }
+      }
+    }
+  }
+}

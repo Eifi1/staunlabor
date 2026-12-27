@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "rulercompass": {
+      "view_halve": "Un ángulo con las líneas halladas al dividir en dos y, a trazos, la línea del tercio",
+      "view_approach": "El ángulo hallado tras cada bisección: alternando por encima y por debajo del tercio, cada vez más cerca",
+      "view_ruler": "Una regla con dos marcas sobre una circunferencia y la recta prolongada",
+      "view_paper": "Una hoja cuadrada con la esquina inferior izquierda doblada sobre un pliegue",
+      "view_dial": "Un cuarto de círculo con todos los grados enteros; líneas largas en los múltiplos de 9°",
+      "names": {
+        "angle": "Ángulo",
+        "found": "Hallado",
+        "halvings": "Bisecciones"
+      },
+      "at": {
+        "tools": "Sobre la mesa hay un compás y una regla sin graduar. Con ellos se puede dividir en dos cualquier ángulo. En tres partes iguales, no todos.",
+        "here": "Aquí divide un ángulo en dos una y otra vez y ve cuánto se acerca al tercio. Después recurre a algo que la antigua regla no permite: dos marcas en la regla o una hoja de papel doblada. Así sí se puede."
+      },
+      "play": {
+        "title": "Busque el tercio",
+        "hint": "Elija con qué busca. Deslice usted mismo o déjelo correr.",
+        "way": "Herramientas",
+        "ways": {
+          "halve": "Regla y compás",
+          "ruler": "Regla con marcas",
+          "paper": "Papel"
+        },
+        "start_halve": "Seguir dividiendo",
+        "start_ruler": "Ajustar la regla",
+        "start_paper": "Ajustar el papel",
+        "angle": "Ángulo",
+        "angle_hint": "El ángulo que hay que dividir en tres partes iguales.",
+        "steps": "Bisecciones",
+        "steps_hint": "Cada una divide en dos el ángulo entre las dos últimas líneas.",
+        "mark": "Lugar de la primera marca",
+        "mark_hint": "Distancia al vértice del ángulo, sobre la recta prolongada. La regla pasa siempre por el punto en que el lado superior corta la circunferencia.",
+        "corner": "Lugar de la esquina",
+        "corner_hint": "Dónde cae la esquina sobre el primer pliegue, medido desde el borde izquierdo.",
+        "caption_halve": "En grueso, el ángulo y la última línea; dos pequeños arcos de compás se cortan en ella. A trazos, el tercio verdadero.",
+        "caption_approach": "El ángulo hallado tras 1 a 8 bisecciones; a trazos, el tercio.",
+        "caption_ruler": "La primera marca está sobre la recta. La segunda debe caer justo en el anillo pequeño, donde la regla entra en la circunferencia.",
+        "caption_paper": "La esquina está sobre el primer pliegue. El punto del borde izquierdo que estaba en el segundo pliegue debe caer sobre el lado del ángulo.",
+        "status": {
+          "halve": "Bisecciones: {{steps}}. Se obtienen {{found}}°; un tercio serían {{third}}°. En una circunferencia de 5 cm de radio la línea se desvía {{off}} mm.",
+          "ruler_misses": "De la recta a la circunferencia la regla mide {{between}} cm; sus marcas distan 5 cm. Aún no encaja.",
+          "ruler_fits": "Las dos marcas encajan. La regla está a {{found}}°, un tercio de {{angle}}°.",
+          "paper_misses": "La esquina está sobre el primer pliegue, pero el segundo punto aún queda a {{off}} cm del lado.",
+          "paper_fits": "Los dos puntos están sobre sus líneas. De la esquina vieja a la nueva se va con {{found}}°, un tercio de {{angle}}°.",
+          "can": "Para {{angle}}° también hay un camino exacto solo con regla y compás.",
+          "cannot": "Solo con regla y compás no hay ningún camino exacto para {{angle}}°."
+        }
+      },
+      "model": {
+        "halving": "Dividir en dos siempre se puede: dos arcos iguales de compás, con centro en puntos de las dos líneas a igual distancia del vértice, se cortan justo en el medio. Aquí se divide siempre el ángulo entre las dos últimas líneas.",
+        "series": "El ángulo tras n bisecciones. Lo que falta para el tercio se reduce a la mitad cada vez, pero nunca llega a cero.",
+        "steps": "Cada paso con regla y compás corta rectas y circunferencias entre sí. Para calcular el punto de corte bastan la suma, la resta, la multiplicación, la división y las raíces cuadradas.",
+        "root": "Así es una longitud nueva: p y q se forman con las longitudes ya existentes mediante las cuatro operaciones.",
+        "third": "Dibujar un ángulo es dibujar su coseno como longitud. El coseno de un ángulo y el de su tercio guardan una relación fija.",
+        "triple": "c es el coseno del tercio. Aparece elevado al cubo.",
+        "sixty": "El coseno de 60° es un medio. Se busca entonces el coseno de 20°, unos 0,9397.",
+        "cubic": "La ecuación del tercio de 60°. Ninguna fracción la cumple.",
+        "degree": "Una cadena de raíces cuadradas lleva a números cuya ecuación más simple es de grado 1, 2, 4, 8, etcétera. La ecuación de 20° es de grado 3 y no se puede simplificar, porque ninguna fracción la cumple. El 3 no está en esa serie. Por eso ninguna construcción lleva al tercio de 60°.",
+        "ruler": "Con la regla marcada, el anillo de la circunferencia está tan lejos de la primera marca como del vértice. Se forman así dos triángulos isósceles. El primero tiene el ángulo β en la marca y en el vértice; el segundo, el ángulo 2β en sus dos puntos de la circunferencia.",
+        "neusis": "El ángulo es exterior al triángulo grande formado por la marca, el vértice y el punto superior de la circunferencia. Vale lo que suman sus ángulos en la marca y en la circunferencia.",
+        "paper": "Con el papel, el doblez encaja cuando los dos puntos están sobre sus líneas. Entonces tres triángulos rectángulos iguales llenan el ángulo, todos con la punta en la esquina vieja. Frente a la punta, cada uno tiene un lado tan largo como la distancia entre los pliegues.",
+        "fold": "El lugar x donde debe caer la esquina sobre el primer pliegue y la distancia h entre pliegues dan el tercio."
+      },
+      "computed": {
+        "closed": "Todo son fórmulas directas. Con la regla, la página calcula cuánto hay sobre ella de la recta a la circunferencia; con el papel, adónde lleva el doblez el segundo punto. Si falta menos de 0,005 cm, se considera que encaja. La circunferencia tiene 5 cm de radio y los pliegues distan 3 cm.",
+        "degrees": "Un teorema conocido dice si un ángulo se puede dividir exactamente en tres con regla y compás: 360°/N se puede si, y solo si, N no es divisible por 3. Para grados enteros se deduce que se puede con los múltiplos de 9° y con ningún otro. De 1° a 90° son 10 de 90.",
+        "left_out": "Aquí las líneas no tienen grosor y nada se mueve. Tras la octava bisección, con 60° solo faltan 0,07 mm en la circunferencia. En un dibujo nadie lo ve; el camino exacto lo pide la matemática. De su demostración se cuenta aquí solo la idea."
+      },
+      "sweet": {
+        "answer": "Porque la regla y el compás solo dan raíces cuadradas. Para dividir en dos basta una raíz cuadrada. El tercio exige en general la solución de una ecuación de tercer grado, y ninguna cadena de raíces cuadradas, por larga que sea, la da. No falta, pues, habilidad: no hay un camino para todos los ángulos.",
+        "some": "Con algunos ángulos, aun así, se puede. Un ángulo recto se deja dividir en tres, porque 30° se pueden dibujar directamente. Con 60° no se puede. Y quien divide en dos las veces suficientes se acerca al tercio cuanto quiera, pero nunca lo alcanza con exactitud.",
+        "caption": "Los grados enteros de 1° a 90°. Líneas largas: se dividen exactamente en tres con regla y compás. Son 10, los múltiplos de 9°.",
+        "more": "Dos marcas en la regla o una hoja de papel bastan, en cambio, para todos los ángulos de esta página. Ambas resuelven ecuaciones de tercer grado, porque dos cosas deben encajar a la vez: las dos marcas o los dos puntos. Esa posición se encuentra deslizando. Justo eso no lo permite la antigua regla: solo admite rectas por dos puntos y circunferencias alrededor de un punto.",
+        "history": "El camino se buscaba desde la Antigüedad. En 1837 el francés Pierre Wantzel demostró que no existe. La regla con marcas figura en el «Libro de los lemas», atribuido a Arquímedes; es dudoso que sea suyo. El doblez es de H. Abe y se publicó en 1980.",
+        "bridges_link": "Otro camino del que se puede demostrar que no existe:",
+        "linkage_link": "Una línea recta sin ninguna regla:"
+      },
+      "symbols": {
+        "theta": "Ángulo que hay que dividir en tres",
+        "beta": "Ángulo entre la regla y la recta",
+        "a": "Ángulo tras n bisecciones",
+        "n": "Número de bisecciones",
+        "p": "Número formado con las longitudes existentes",
+        "q": "Segundo número así, no negativo",
+        "s": "Longitud nueva",
+        "c": "Coseno del tercio",
+        "h": "Distancia entre los pliegues",
+        "x": "Lugar de la esquina sobre el primer pliegue, desde el borde izquierdo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulercompass_theta": "Ángulo que hay que dividir en tres",
+        "rulercompass_c": "Coseno de 20°",
+        "rulercompass_r": "Radio de la circunferencia, también distancia entre las dos marcas",
+        "rulercompass_d": "Distancia de la primera marca al vértice",
+        "rulercompass_g": "Longitud sobre la regla de la recta a la circunferencia",
+        "rulercompass_N": "Cuántas veces cabe el ángulo en el círculo completo",
+        "rulercompass_x": "Segundo punto tras el doblez, desde el borde izquierdo",
+        "rulercompass_y": "Segundo punto tras el doblez, desde el borde inferior"
+      },
+      "cases": {
+        "rulercompass": {
+          "ruler": {
+            "title": "Las dos marcas encajan",
+            "setting": "Regla con marcas, ángulo 60°, primera marca a 9,397 cm del vértice.",
+            "reads": "Longitud sobre la regla de la recta a la circunferencia.",
+            "why": "Comprueba que a un tercio de 60° la regla encaja de verdad: allí mide 5 cm, lo mismo que el radio."
+          },
+          "paper": {
+            "title": "El segundo punto del doblez",
+            "setting": "Papel, ángulo 75°. La esquina cae a 6,434 cm del borde izquierdo.",
+            "reads": "Ángulo en que se ve el segundo punto desde la esquina vieja.",
+            "why": "Comprueba que el segundo punto cae sobre el lado a 75° cuando la esquina está a un tercio, 25°."
+          },
+          "series": {
+            "title": "Cuatro bisecciones",
+            "setting": "Regla y compás, ángulo 60°, 4 bisecciones.",
+            "reads": "Ángulo hallado tras la cuarta bisección.",
+            "why": "Comprueba las bisecciones con la serie que tiende a un tercio: 18,75°."
+          },
+          "cubic": {
+            "title": "La marca y la ecuación",
+            "setting": "Regla con marcas, ángulo 60°, primera marca donde encaja.",
+            "reads": "Distancia de la primera marca al vértice cuando ambas encajan.",
+            "why": "Comprueba que la regla resuelve la ecuación de tercer grado: 9,397 cm.",
+            "step": "La marca, el punto de la circunferencia y el vértice forman un triángulo con dos lados de longitud r y dos ángulos de 20°. Su tercer lado es 2r por el coseno de 20°. Ese coseno es la solución de la ecuación entre 0,9 y 1."
+          },
+          "which": {
+            "title": "Qué grados enteros se pueden",
+            "setting": "Regla y compás, ángulo 72°, 1 bisección. Se cuentan todos los grados enteros de 1° a 90°.",
+            "reads": "Número de ángulos que se dividen exactamente en tres con regla y compás.",
+            "why": "Comprueba la regla de la página, múltiplos de 9°, con el teorema sobre 360°/N: son 10.",
+            "step": "72° es un quinto del círculo, y 5 no es divisible por 3. Con otros grados enteros se simplifica la fracción grados entre 360; decide su denominador. Pues de un ángulo de p/q del círculo se obtiene 1/q llevándolo una y otra vez, y al revés."
+          }
+        }
+      }
+    }
+  }
+}

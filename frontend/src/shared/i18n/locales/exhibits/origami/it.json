@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "origami": {
+      "at": {
+        "map": "Una mappa in formato A3 è piegata in un piccolo pacchetto. Alcune pieghe corrono diritte, le altre le attraversano a zigzag.",
+        "play": "Lei tira due angoli opposti e tutta la mappa si apre. Poi mette le pieghe trasversali ad angolo retto, come in una mappa comune, e confronta."
+      },
+      "view_sheet": "La mappa piegata nello spazio, due angoli con frecce, tratteggiata la mappa aperta",
+      "view_packet": "Il pacchetto chiuso visto di fronte, davanti alla mappa aperta",
+      "view_chart": "Parte aperta della lunghezza rispetto a quella della larghezza, per tre angoli delle pieghe",
+      "play": {
+        "title": "Apra la mappa tirando",
+        "hint": "Apra la mappa e la richiuda. Poi metta le pieghe trasversali ad angolo retto e riprovi.",
+        "open": "Apri",
+        "close": "Ripiega",
+        "stop": "Ferma",
+        "caption": "Tratteggiata è la mappa aperta nella stessa scala. I suoi bordi corti seguono qui lo zigzag delle pieghe.",
+        "packet_caption": "Del tutto piegata, di fronte. Le pieghe oblique spostano ogni colonna un po’ rispetto alla precedente, quelle ad angolo retto no.",
+        "kind": "Pieghe trasversali",
+        "slanted": "Oblique",
+        "right": "Ad angolo retto",
+        "pull": "Apertura",
+        "pull_hint": "Zero è del tutto piegata, 100 del tutto piatta. Si misura la media degli angoli alle due specie di pieghe.",
+        "slant": "Angolo delle pieghe",
+        "slant_hint": "L’angolo tra le pieghe diritte e lo zigzag. A 90 gradi lo zigzag diventa una retta.",
+        "columns": "Colonne",
+        "columns_hint": "Pannelli lungo la mappa, separati dalle pieghe trasversali.",
+        "strips": "Strisce",
+        "strips_hint": "Pannelli nella larghezza della mappa, separati dalle pieghe diritte.",
+        "sheet": "Spessore del foglio",
+        "sheet_hint": "Conta solo per l’altezza della pila. La piegatura è calcolata senza spessore.",
+        "strip_angle": "Angolo alle pieghe diritte",
+        "column_angle": "Angolo alle pieghe trasversali",
+        "smaller": "Superficie: mappa su pacchetto",
+        "layers": "Pannelli nella pila",
+        "stack": "Pila, al massimo",
+        "status": {
+          "closed": "Ripiegata: un pacchetto di {{long}} × {{high}} mm.",
+          "open": "Aperta: tutta la mappa è piatta.",
+          "both": "Si aprono insieme in un solo gesto: la larghezza al {{width}} %, la lunghezza al {{length}} %.",
+          "first": "Prima la larghezza: è aperta al {{width}} %. La lunghezza resta chiusa.",
+          "between": "La larghezza è aperta, la lunghezza ancora del tutto chiusa. Ora serve un secondo gesto.",
+          "second": "Poi la lunghezza, con il secondo gesto: è aperta al {{length}} %."
+        }
+      },
+      "scene": {
+        "size": "Lunga {{long}} mm, larga {{wide}} mm, alta {{high}} mm",
+        "open": "Mappa aperta",
+        "packet": "Pacchetto: {{long}} × {{high}} mm"
+      },
+      "chart": {
+        "length": "Lunghezza (%)",
+        "width": "Larghezza aperta (%)"
+      },
+      "model": {
+        "intro": "Ogni pannello della mappa è un parallelogramma che resta piatto; solo le pieghe sono cerniere. In ogni angolo interno si incontrano quattro pieghe. Se quelle trasversali sono oblique, nessuna può muoversi da sola: l’angolo alle pieghe diritte fissa quello alle pieghe trasversali.",
+        "link": "Quando una piega si apre, si apre anche l’altra. Entrambe sono del tutto chiuse insieme e del tutto piatte insieme.",
+        "right": "A 90 gradi il coseno è zero. Allora le pieghe trasversali restano chiuse finché quelle diritte non sono del tutto piatte. Solo dopo si possono aprire, con un movimento a sé. È la mappa comune.",
+        "shares": "Dall’angolo alle pieghe diritte segue quanto si estende ancora un pannello: in larghezza e in lunghezza, ciascuna come parte del suo lato.",
+        "widening": "Chi tira sulla lunghezza allarga anche la mappa, invece di restringerla come un elastico. Il numero dice di quanti per cento quando la lunghezza cresce dell’uno per cento.",
+        "widening_now": "Con la Sua impostazione, l’uno per cento di lunghezza in più dà il {{share}} per cento di larghezza in più. Il bordo a zigzag non è contato.",
+        "widening_none": "Con la Sua impostazione questo numero non ha valore: la mappa è del tutto chiusa o le sue pieghe sono ad angolo retto.",
+        "packet": "Del tutto chiusa, ogni colonna è un po’ spostata sulla precedente. In tutto fa la lunghezza della mappa per il coseno, in quante colonne la si divida.",
+        "cost": "A 84 gradi sono 44 mm. Il pacchetto misura 104 per 60 mm e la mappa è 20 volte più grande del pacchetto. Piegata ad angolo retto sarebbero 59 per 60 mm, e 35 volte."
+      },
+      "computed": {
+        "intro": "Nulla è calcolato passo per passo: un solo numero, l’apertura, fissa tutta la forma. Questa pagina prende la media dei due angoli, come parte di 180 gradi. Da lì seguono subito entrambi.",
+        "pull": "Dalla semisomma degli angoli segue la loro semidifferenza. Vale anche a 90 gradi, dove le formule per le parti non funzionano più appena le pieghe diritte sono piatte.",
+        "rigid": "Le formule per le lunghezze sono di Wei e altri. Valgono per pannelli rigidi su cerniere senza attrito. Una mappa vera si flette, le sue pieghe fanno da molla e la carta permette più di questo modello.",
+        "left_out": "Sono tralasciati lo spessore durante la piegatura, la forza per tirare e i bordi diritti di una mappa vera. Ad angolo retto questa pagina apre tutte le strisce insieme; in realtà ogni piega diritta potrebbe muoversi da sola."
+      },
+      "sweet": {
+        "answer": "Si mettono oblique le pieghe trasversali. Allora tutte le pieghe sono legate tra loro, e un solo gesto a due estremità apre il tutto. Bastano pochi gradi di scarto dall’angolo retto.",
+        "caption": "Ogni linea è il percorso da chiusa (in basso a sinistra) ad aperta (in alto a destra). A 90 gradi gira l’angolo: prima la larghezza, poi la lunghezza. Il punto è la Sua mappa, la linea sottile il suo percorso.",
+        "cost": "L’angolo obliquo ha il suo prezzo: il pacchetto si allunga. Una mappa di 15 per 15 pannelli è solo 70 volte più grande del suo pacchetto a 84 gradi, 129 volte a 88 e 225 volte ad angolo retto. Più fitta è la piegatura, più l’angolo dovrebbe avvicinarsi a 90 gradi. Ma non deve arrivarci.",
+        "history": "Koryo Miura e Masamori Sakamaki studiavano come impacchettare cose grandi e piatte per lo spazio e mostrarono la piega su una mappa. Il New Scientist ne parlò nel 1980 e indicò circa 84 gradi per la mappa. Nel 1995 fu lanciato il satellite giapponese Space Flyer Unit con una membrana triangolare piegata così.",
+        "lightsail": "Che cosa spinge una vela nello spazio lo mostra un altro exhibit:"
+      },
+      "symbols": {
+        "alpha": "l’angolo tra una piega diritta e lo zigzag",
+        "theta": "l’angolo tra due pannelli a una piega diritta",
+        "beta": "l’angolo tra due pannelli a una piega trasversale",
+        "xi": "quanto si estende un pannello in larghezza, come parte del lato obliquo",
+        "zeta": "quanto si estende un pannello in lunghezza, come parte del suo lato",
+        "b": "il lato di un pannello sullo zigzag",
+        "q": "aumento della larghezza per ogni per cento di lunghezza, in per cento",
+        "L": "la lunghezza della mappa aperta lungo le pieghe diritte",
+        "l": "la lunghezza del pacchetto chiuso"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "origami_alpha": "l’angolo tra una piega diritta e lo zigzag",
+        "origami_theta": "l’angolo tra due pannelli a una piega diritta",
+        "origami_beta": "l’angolo tra due pannelli a una piega trasversale",
+        "origami_xi": "quanto si estende un pannello in larghezza, come parte del lato obliquo",
+        "origami_zeta": "quanto si estende un pannello in lunghezza, come parte del suo lato",
+        "origami_b": "il lato di un pannello sullo zigzag",
+        "origami_q": "aumento della larghezza per ogni per cento di lunghezza, in per cento",
+        "origami_L": "la lunghezza della mappa aperta lungo le pieghe diritte",
+        "origami_a": "il lato di un pannello su una piega diritta",
+        "origami_h": "l’altezza della mappa sul tavolo",
+        "origami_W": "la larghezza della mappa aperta",
+        "origami_n": "quante volte la mappa è più grande del suo pacchetto"
+      },
+      "cases": {
+        "origami": {
+          "angle": {
+            "setting": "Pieghe a 60 gradi, 7 colonne e 5 strisce, aperta a metà.",
+            "title": "A metà: 109,5 gradi",
+            "reads": "L’angolo alle pieghe diritte.",
+            "why": "Verifica che le due specie di pieghe si muovano insieme.",
+            "step": "Dalle prime due formule della fonte segue che la tangente di un semiangolo è quella dell’altro per il coseno dell’inclinazione. Aperta a metà significa qui che i semiangoli sommano a 90 gradi. Allora il prodotto delle loro tangenti è uno. A 60 gradi il coseno è un mezzo, quindi la tangente alle pieghe diritte è la radice di 2."
+          },
+          "length": {
+            "setting": "Pieghe a 60 gradi, 7 colonne e 5 strisce, aperta a metà.",
+            "title": "A metà: 0,707 della lunghezza",
+            "reads": "La parte aperta della lunghezza.",
+            "why": "Verifica la lunghezza con la formula della fonte, che usa solo l’angolo alle pieghe diritte."
+          },
+          "height": {
+            "setting": "Pieghe a 60 gradi, 7 colonne e 5 strisce, aperta a metà.",
+            "title": "A metà: alta 42,4 mm",
+            "reads": "L’altezza della mappa piegata.",
+            "why": "Verifica che i pannelli mantengano la loro misura: quel che manca in lunghezza sta nell’altezza."
+          },
+          "widening": {
+            "setting": "Pieghe a 60 gradi, 7 colonne e 5 strisce, aperta a metà.",
+            "title": "A metà: uno per cento per uno per cento",
+            "reads": "Aumento della larghezza per ogni per cento di lunghezza.",
+            "why": "Verifica che la mappa si allarghi quando la si tira, e non si restringa. La fonte chiama coefficiente di Poisson lo stesso numero con segno opposto."
+          },
+          "closed": {
+            "setting": "Pieghe a 84 gradi, 7 colonne e 5 strisce, del tutto ripiegata.",
+            "title": "Del tutto chiusa: ancora 0,105 della lunghezza",
+            "reads": "La parte aperta della lunghezza.",
+            "why": "Verifica la fine del movimento: le pieghe oblique non si ripiegano del tutto su una sola colonna."
+          },
+          "smaller": {
+            "setting": "Pieghe a 84 gradi, 7 colonne e 5 strisce, del tutto ripiegata.",
+            "title": "Del tutto chiusa: 20 a 1",
+            "reads": "La superficie della mappa divisa per quella del pacchetto.",
+            "why": "Verifica quanto spazio costa la piega obliqua. Ad angolo retto sarebbe esattamente 35.",
+            "step": "Chiusa, ogni colonna avanza, secondo la fonte, del suo lato per il coseno. Sette colonne fanno 43,9 mm, a cui si aggiunge un lato obliquo di 59,7 mm. In altezza il pacchetto misura un lato per il seno, 59,7 mm. La superficie della mappa, 420 per 297 mm, si divide per questo rettangolo."
+          }
+        }
+      }
+    }
+  }
+}

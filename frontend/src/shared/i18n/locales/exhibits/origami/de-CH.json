@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "origami": {
+      "at": {
+        "map": "Eine Landkarte im Format A3 ist zu einem kleinen Paket gefaltet. Die einen Falten laufen gerade durch, die anderen im Zickzack quer dazu.",
+        "play": "Sie ziehen an zwei gegenüberliegenden Ecken, und die ganze Karte geht auf. Dann stellen Sie die Querfalten rechtwinklig, wie bei einer gewöhnlichen Karte, und vergleichen."
+      },
+      "view_sheet": "Die gefaltete Karte im Raum, zwei Ecken mit Pfeilen, gestrichelt die offene Karte",
+      "view_packet": "Das geschlossene Paket von vorn, vor der offenen Karte",
+      "view_chart": "Offener Anteil der Länge über dem offenen Anteil der Breite, für drei Winkel der Falten",
+      "play": {
+        "title": "Ziehen Sie die Karte auf",
+        "hint": "Ziehen Sie die Karte auf und wieder zu. Stellen Sie die Querfalten dann rechtwinklig und versuchen Sie es noch einmal.",
+        "open": "Aufziehen",
+        "close": "Zusammenlegen",
+        "stop": "Anhalten",
+        "caption": "Gestrichelt ist die offene Karte im selben Massstab. Ihre kurzen Ränder folgen hier dem Zickzack der Falten.",
+        "packet_caption": "Ganz zusammengelegt, von vorn. Schräge Falten versetzen jede Spalte ein Stück gegen die vorige, rechtwinklige nicht.",
+        "kind": "Querfalten",
+        "slanted": "Schräg",
+        "right": "Rechtwinklig",
+        "pull": "Aufgezogen",
+        "pull_hint": "Null ist ganz zusammengelegt, 100 ganz flach. Gemessen wird das Mittel der Winkel an den beiden Arten von Falten.",
+        "slant": "Winkel der Falten",
+        "slant_hint": "Der Winkel zwischen den geraden Falten und dem Zickzack. Bei 90 Grad wird aus dem Zickzack eine Gerade.",
+        "columns": "Spalten",
+        "columns_hint": "Felder in der Länge der Karte, getrennt durch die Querfalten.",
+        "strips": "Streifen",
+        "strips_hint": "Felder in der Breite der Karte, getrennt durch die geraden Falten.",
+        "sheet": "Dicke des Blattes",
+        "sheet_hint": "Sie zählt nur für die Höhe des Stapels. Beim Falten rechnet das Modell ohne Dicke.",
+        "strip_angle": "Winkel an den geraden Falten",
+        "column_angle": "Winkel an den Querfalten",
+        "smaller": "Fläche: Karte zu Paket",
+        "layers": "Felder im Stapel",
+        "stack": "Stapel höchstens",
+        "status": {
+          "closed": "Zusammengelegt: ein Paket von {{long}} × {{high}} mm.",
+          "open": "Offen: Die ganze Karte liegt flach.",
+          "both": "Beides öffnet sich in einem Zug: die Breite zu {{width}} %, die Länge zu {{length}} %.",
+          "first": "Erst die Breite: Sie ist zu {{width}} % offen. Die Länge bleibt zu.",
+          "between": "Die Breite ist offen, die Länge noch ganz zu. Jetzt braucht es einen zweiten Zug.",
+          "second": "Dann die Länge, im zweiten Zug: Sie ist zu {{length}} % offen."
+        }
+      },
+      "scene": {
+        "size": "{{long}} mm lang, {{wide}} mm breit, {{high}} mm hoch",
+        "open": "Offene Karte",
+        "packet": "Paket: {{long}} × {{high}} mm"
+      },
+      "chart": {
+        "length": "Länge offen (%)",
+        "width": "Breite offen (%)"
+      },
+      "model": {
+        "intro": "Jedes Feld der Karte ist ein Parallelogramm, das flach bleibt; nur die Falten sind Scharniere. An jeder Ecke im Innern treffen sich vier Falten. Stehen die Querfalten schräg, kann sich keine allein bewegen: Der Winkel an den geraden Falten legt den an den Querfalten fest.",
+        "link": "Öffnet sich die eine Falte, öffnet sich auch die andere. Beide sind zugleich ganz zu und zugleich ganz flach.",
+        "right": "Bei 90 Grad ist der Kosinus null. Dann bleiben die Querfalten zu, solange die geraden Falten nicht ganz flach liegen. Erst danach lassen sie sich öffnen, in einer eigenen Bewegung. So ist es bei der gewöhnlichen Landkarte.",
+        "shares": "Aus dem Winkel an den geraden Falten folgt, wie weit ein Feld noch reicht: quer dazu und der Länge nach, je als Anteil seiner Seite.",
+        "widening": "Wer an der Länge zieht, macht die Karte auch breiter, nicht schmaler wie ein Gummiband. Die Zahl sagt, um wie viel Prozent, wenn die Länge um ein Prozent wächst.",
+        "widening_now": "Bei Ihrer Einstellung bringt ein Prozent mehr Länge {{share}} Prozent mehr Breite. Der Zickzackrand ist dabei nicht mitgezählt.",
+        "widening_none": "Bei Ihrer Einstellung hat diese Zahl keinen Wert: Die Karte ist ganz zu, oder ihre Falten stehen rechtwinklig.",
+        "packet": "Ganz zu liegt jede Spalte um ein Stück versetzt auf der vorigen. Zusammen macht das die Länge der Karte mal den Kosinus aus, gleich in wie viele Spalten man sie teilt.",
+        "cost": "Bei 84 Grad sind das 44 mm. Das Paket misst 104 mal 60 mm, und die Karte ist 20-mal so gross wie das Paket. Rechtwinklig gefaltet wären es 59 mal 60 mm und das 35-Fache."
+      },
+      "computed": {
+        "intro": "Nichts wird Schritt für Schritt gerechnet: Eine einzige Zahl, der Zug, legt die ganze Form fest. Diese Seite nimmt dafür das Mittel der beiden Winkel, als Anteil von 180 Grad. Daraus folgen beide Winkel sofort.",
+        "pull": "Aus der halben Summe der Winkel folgt ihre halbe Differenz. Das gilt auch bei 90 Grad, wo die Formeln für die Anteile versagen, sobald die geraden Falten flach sind.",
+        "rigid": "Die Formeln für die Längen stammen von Wei und anderen. Sie gelten für steife Felder mit reibungslosen Scharnieren. Eine wirkliche Karte biegt sich, ihre Falten federn, und Papier lässt mehr zu als dieses Modell.",
+        "left_out": "Weggelassen sind die Dicke beim Falten, die Kraft am Zug und die gerade geschnittenen Ränder einer wirklichen Karte. Im rechten Winkel öffnet diese Seite alle Streifen zusammen; in Wirklichkeit liesse sich dort jede gerade Falte für sich bewegen."
+      },
+      "sweet": {
+        "answer": "Man stellt die Querfalten schräg. Dann hängen alle Falten zusammen, und ein Zug an zwei Enden öffnet das Ganze. Schon wenige Grad Abweichung vom rechten Winkel genügen dafür.",
+        "caption": "Jede Linie ist der Weg von zu (links unten) bis offen (rechts oben). Bei 90 Grad läuft er um die Ecke: erst die Breite, dann die Länge. Der Punkt ist Ihre Karte, die feine Linie ihr Weg.",
+        "cost": "Der schräge Winkel hat seinen Preis: Das Paket wird länger. Eine Karte mit 15 mal 15 Feldern ist bei 84 Grad nur 70-mal so gross wie ihr Paket, bei 88 Grad 129-mal und rechtwinklig 225-mal. Je feiner man faltet, desto näher sollte der Winkel bei 90 Grad liegen. Ganz erreichen darf er ihn nicht.",
+        "history": "Koryo Miura und Masamori Sakamaki befassten sich mit dem Verpacken grosser, flacher Dinge für den Weltraum und zeigten die Faltung an einer Landkarte. Der «New Scientist» berichtete 1980 darüber und nannte für die Karte etwa 84 Grad. 1995 startete der japanische Satellit Space Flyer Unit mit einer dreieckigen Membran, die so gefaltet war.",
+        "lightsail": "Was ein Segel im Weltraum antreibt, zeigt ein anderes Exponat:"
+      },
+      "symbols": {
+        "alpha": "der Winkel zwischen einer geraden Falte und dem Zickzack",
+        "theta": "der Winkel zwischen zwei Feldern an einer geraden Falte",
+        "beta": "der Winkel zwischen zwei Feldern an einer Querfalte",
+        "xi": "wie weit ein Feld quer reicht, als Anteil seiner schrägen Seite",
+        "zeta": "wie weit ein Feld der Länge nach reicht, als Anteil seiner Seite",
+        "b": "die Seite eines Feldes am Zickzack",
+        "q": "Zuwachs der Breite je Prozent Länge, in Prozent",
+        "L": "die Länge der offenen Karte entlang der geraden Falten",
+        "l": "die Länge des geschlossenen Pakets"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "origami_alpha": "der Winkel zwischen einer geraden Falte und dem Zickzack",
+        "origami_theta": "der Winkel zwischen zwei Feldern an einer geraden Falte",
+        "origami_beta": "der Winkel zwischen zwei Feldern an einer Querfalte",
+        "origami_xi": "wie weit ein Feld quer reicht, als Anteil seiner schrägen Seite",
+        "origami_zeta": "wie weit ein Feld der Länge nach reicht, als Anteil seiner Seite",
+        "origami_b": "die Seite eines Feldes am Zickzack",
+        "origami_q": "Zuwachs der Breite je Prozent Länge, in Prozent",
+        "origami_L": "die Länge der offenen Karte entlang der geraden Falten",
+        "origami_a": "die Seite eines Feldes an einer geraden Falte",
+        "origami_h": "die Höhe der Karte über dem Tisch",
+        "origami_W": "die Breite der offenen Karte",
+        "origami_n": "wievielmal so gross die Karte ist wie ihr Paket"
+      },
+      "cases": {
+        "origami": {
+          "angle": {
+            "setting": "Falten mit 60 Grad, 7 Spalten und 5 Streifen, halb aufgezogen.",
+            "title": "Halb offen: 109.5 Grad",
+            "reads": "Der Winkel an den geraden Falten.",
+            "why": "Prüft, dass sich beide Arten von Falten zusammen bewegen.",
+            "step": "Aus der ersten und der zweiten Formel der Quelle folgt, dass der Tangens des einen halben Winkels der des anderen mal der Kosinus der Schräge ist. Halb aufgezogen heisst hier: Die halben Winkel geben zusammen 90 Grad. Dann ist das Produkt ihrer Tangens eins. Bei 60 Grad ist der Kosinus ein Halb, der Tangens an den geraden Falten also die Wurzel aus 2."
+          },
+          "length": {
+            "setting": "Falten mit 60 Grad, 7 Spalten und 5 Streifen, halb aufgezogen.",
+            "title": "Halb offen: 0.707 der Länge",
+            "reads": "Der offene Anteil der Länge.",
+            "why": "Prüft die Länge an der Formel der Quelle, die sie nur aus dem Winkel an den geraden Falten rechnet."
+          },
+          "height": {
+            "setting": "Falten mit 60 Grad, 7 Spalten und 5 Streifen, halb aufgezogen.",
+            "title": "Halb offen: 42.4 mm hoch",
+            "reads": "Die Höhe der gefalteten Karte.",
+            "why": "Prüft, dass die Felder ihre Grösse behalten: Was an Länge fehlt, steht in der Höhe."
+          },
+          "widening": {
+            "setting": "Falten mit 60 Grad, 7 Spalten und 5 Streifen, halb aufgezogen.",
+            "title": "Halb offen: ein Prozent bringt ein Prozent",
+            "reads": "Zuwachs der Breite je Prozent Länge.",
+            "why": "Prüft, dass die Karte beim Ziehen breiter wird und nicht schmaler. Die Quelle nennt dieselbe Zahl mit umgekehrtem Vorzeichen Poissonzahl."
+          },
+          "closed": {
+            "setting": "Falten mit 84 Grad, 7 Spalten und 5 Streifen, ganz zusammengelegt.",
+            "title": "Ganz zu: noch 0.105 der Länge",
+            "reads": "Der offene Anteil der Länge.",
+            "why": "Prüft das Ende der Bewegung: Schräge Falten lassen sich nicht ganz auf eine Spalte zusammenlegen."
+          },
+          "smaller": {
+            "setting": "Falten mit 84 Grad, 7 Spalten und 5 Streifen, ganz zusammengelegt.",
+            "title": "Ganz zu: Karte zu Paket 20 zu 1",
+            "reads": "Die Fläche der Karte, geteilt durch die des Pakets.",
+            "why": "Prüft, was die schräge Faltung an Platz kostet. Rechtwinklig wäre es genau 35.",
+            "step": "Geschlossen reicht jede Spalte nach der Quelle um ihre Seite mal den Kosinus weiter. Sieben Spalten ergeben 43.9 mm, dazu kommt eine schräge Seite von 59.7 mm. Hoch ist das Paket eine Seite mal den Sinus, 59.7 mm. Durch dieses Rechteck wird die Fläche der Karte geteilt, 420 mal 297 mm."
+          }
+        }
+      }
+    }
+  }
+}

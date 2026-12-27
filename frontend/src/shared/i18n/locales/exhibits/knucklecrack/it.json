@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "knucklecrack": {
+      "at": {
+        "finger": "Qualcuno tira un dito, e l’articolazione alla base scrocchia. Se tira di nuovo subito, non si sente nulla. Solo dopo un po’ scrocchia ancora; si riportano circa 20 minuti.",
+        "you": "Qui Lei tira un’articolazione calcolata e guarda dentro. Poi aspetta quanto vuole e tira di nuovo. Se far scrocchiare le dita faccia bene o male non è l’argomento qui."
+      },
+      "view_scene": "L’articolazione del dito in sezione: a sinistra l’osso della mano, a destra quello del dito, in mezzo il liquido e, dopo lo scrocchio, il gas",
+      "view_chart": "La larghezza della fessura secondo la trazione: con un salto la prima volta, poi senza",
+      "view_cameras": "Quanto dura una sola immagine in quattro riprese, a confronto con la durata dello scrocchio",
+      "scene": {
+        "crack": "Crac!",
+        "pull": "Trazione {{n}} N",
+        "hand": "Mano",
+        "finger": "Dito",
+        "gap": "Fessura {{mm}} mm"
+      },
+      "chart": {
+        "gap": "fessura al centro, mm",
+        "first": "primo strappo",
+        "again": "con gas in mezzo",
+        "pull": "trazione, N",
+        "caption": "La prima volta l’articolazione resiste e poi si apre di scatto. Se contiene ancora gas, si apre senza salto. La retta tratteggiata è disegnata, non calcolata."
+      },
+      "cameras": {
+        "mri": "risonanza magnetica, un’immagine",
+        "crack": "tutto lo scrocchio, circa",
+        "xray": "film a raggi X, un’immagine",
+        "ultrasound": "ecografia del 2016, un’immagine",
+        "needed": "servirebbe al massimo",
+        "axis": "millisecondi, dieci volte di più a ogni tacca",
+        "fastest": "ecografia del 2014, un’immagine"
+      },
+      "play": {
+        "title": "Tiri il dito",
+        "hint": "Tiri finché non scrocchia. Poi riprovi subito e scopra quanto deve aspettare.",
+        "caption": "Più intenso è il colore del liquido, più bassa è la pressione. Il gas è disegnato schiacciato e arriva al massimo al bordo della fessura.",
+        "at_once": "Subito di nuovo",
+        "after": "Dopo {{min}} minuti",
+        "pull_n": "Trazione sul dito",
+        "pull_n_hint": "Nel modello il liquido ne porta il 15 %. 10 N sono circa il peso di un chilogrammo.",
+        "minutes": "Tempo dall’ultimo scrocchio",
+        "minutes_hint": "Durante l’attesa nessuno tira.",
+        "gap_mm": "Fessura a riposo",
+        "gap_mm_hint": "Misurato poco prima dello scrocchio: 0,93 mm in media.",
+        "bubble_mm": "Gas dello scrocchio, come sfera",
+        "bubble_mm_hint": "Il raggio. 2,5 mm riempiono lo spazio di cui si apre l’articolazione.",
+        "dissolved": "Gas già nel liquido",
+        "dissolved_hint": "Quota di ciò che può assorbire. Più è pieno, più lentamente si scioglie la bolla.",
+        "centre": "Pressione al centro",
+        "centre_gas": "non calcolata con gas",
+        "needed": "Si lacera a",
+        "needed_note": "sotto zero da {{n}} N",
+        "gap": "Fessura ora",
+        "gas": "Gas ora, raggio",
+        "life": "Gas sciolto dopo",
+        "status": {
+          "rest": "Nessuno tira e nella fessura non c’è gas. L’articolazione è pronta.",
+          "sticks": "{{pull}} N di trazione: la fessura tiene e la pressione al centro scende a {{kpa}} kPa.",
+          "tension": "{{pull}} N di trazione: il liquido è teso, {{kpa}} kPa al centro. Regge ancora.",
+          "cracks": "Scrocchia. Il liquido si è lacerato, il gas riempie la fessura, aperta di {{mm}} mm.",
+          "gas": "C’è ancora gas dell’ultimo scrocchio: una sfera di {{gas}} mm di raggio. Sarà sciolto entro {{wait}} min.",
+          "opens": "Silenzio. Nella fessura c’è ancora gas, e si apre senza scatti fino a {{mm}} mm. Aspetti ancora fino a {{wait}} min."
+        }
+      },
+      "model": {
+        "intro": "Nell’articolazione la testa rotonda di un osso sta nella coppa dell’altro, con un velo sottile di liquido articolare in mezzo. Se si allontanano le ossa, altro liquido dovrebbe entrare nella fessura. Ci riesce appena, e così la pressione scende, soprattutto al centro.",
+        "pressure": "La pressione al centro: quella dell’aria, meno un termine che cresce con il carico sul liquido. Più stretta è la fessura, più agisce lo stesso carico.",
+        "tears": "Da 14,5 N di trazione la pressione in questo modello è sotto zero: il liquido è teso come una corda. A −460 kPa lo lasciamo lacerare. Nessuno ha misurato questo valore; è scelto perché l’articolazione scrocchi a circa 80 N, come fu registrato per un’articolazione nel 1947. Allora la fessura si apre di scatto di 0,96 mm, la media di dieci articolazioni filmate in risonanza magnetica, e il gas che era disciolto nel liquido riempie la cavità.",
+        "width": "Una fessura più larga richiede più trazione: 95 N a 1,4 mm, 107 N a 2 mm. Nelle dita vere, le articolazioni con più di circa 1,4 mm di distanza non si sono potute far scrocchiare. Il modello non ha un limite così netto.",
+        "dissolves": "Perché poi c’è silenzio: finché nella fessura c’è gas, tirando esso si espande, e il liquido non deve più lacerarsi. L’equazione dice quanto in fretta la bolla si restringe mentre il suo gas torna nel liquido.",
+        "wait": "Per una sfera di anidride carbonica grande quanto lo spazio aperto (2,5 mm di raggio) si ottengono 12,8 minuti; se il liquido contiene già tre decimi di quanto può assorbire, 21 minuti. È l’ordine di grandezza dei 20 minuti riportati, non di più: nell’articolazione il gas è piatto, poco liquido lo circonda, e uno studio ecografico ha trovato che l’attesa può essere molto più lunga.",
+        "to_pistolshrimp": "Una bolla che schiocca davvero quando collassa:",
+        "to_soda": "Come esce il gas da un liquido quando scende la pressione:"
+      },
+      "computed": {
+        "numbers": "La testa ha un raggio di 6,44 mm, la coppa di 11,46 mm; si fronteggiano per 45° da ogni lato. Le misure e la formula della pressione vengono dal lavoro di Chandran Suja e Barakat (2018), che ha ripreso la formula da Unsworth, Dowson e Wright (1971). Il liquido porta il 15 % della trazione, la stima approssimativa dello stesso lavoro.",
+        "whole": "Il numero A fa sì che il calo di pressione su tutta la superficie dia esattamente il carico.",
+        "life": "L’equazione della bolla si risolve in forma chiusa; questo è il tempo dopo il quale è scomparsa. Raggio doppio, tempo quadruplo.",
+        "sound": "Questa pagina non calcola lo schiocco. Chandran Suja e Barakat lo hanno simulato. Con i numeri che pubblicano, la loro formula dà −388 kPa sotto un carico di 13 N, e anche la pressione del gas della loro bolla sarebbe all’inizio sotto zero. Perciò non abbiamo potuto ripetere il loro calcolo.",
+        "left_out": "Non sono nel modello: legamenti e capsula, la viscosità del liquido e la rapidità della trazione, la forma piatta del gas e gli altri suoi componenti. Diffusione e solubilità sono quelle dell’anidride carbonica in acqua a 25 °C, non nel liquido articolare caldo. Che il gas resti nella fessura anche ad articolazione rilassata, finché non si è sciolto, è un’ipotesi del modello."
+      },
+      "sweet": {
+        "birth": "Schiocca quando nasce la cavità? Così lo lessero Kawchuk e colleghi nel 2015 da dieci articolazioni filmate in risonanza magnetica: la cavità apparve allo scrocchio e rimase visibile finché si tirava. Al rilascio, di solito spariva dall’immagine; se si fosse sciolta o spostata verso il bordo, il film non lo mostrò. Ma scrissero anche che il loro lavoro non spiega perché sia così forte.",
+        "collapse": "Oppure schiocca quando la bolla ricade subito su se stessa? A favore parla la simulazione di Chandran Suja e Barakat del 2018: già un collasso parziale dava uno schiocco simile alle loro registrazioni e lasciava una piccola bolla.",
+        "caption": "Quanto dura un’immagine, a confronto con tutto lo scrocchio.",
+        "open": "Un film potrebbe decidere, se fosse abbastanza veloce. Per distinguere ciò che accade servono, secondo un lavoro precedente, almeno 1200 immagini al secondo. Il film a raggi X era troppo lento, e un’immagine del film in risonanza dura oltre trenta volte tutto lo scrocchio. Un film ecografico della base del pollice, del 2014, era abbastanza veloce con 15 000 immagini al secondo, ma i suoi autori non riferirono quando si formò la bolla. Uno più lento, del 2016, mostrò un lampo nella fessura solo dopo lo scrocchio udibile, fra 4,3 e 8,6 ms più tardi. Così la domanda qui resta aperta."
+      },
+      "symbols": {
+        "p": "pressione al centro della fessura",
+        "p0": "pressione dell’aria",
+        "w": "carico sul liquido, 15 % della trazione",
+        "h": "larghezza della fessura al centro",
+        "rm": "raggio della testa dell’osso",
+        "rp": "raggio della coppa",
+        "eps": "quanto sono vicine le superfici: 1 a contatto",
+        "theta1": "angolo dal centro al bordo, 45°",
+        "a": "numero con cui il totale dà il carico",
+        "b": "quanto più tira il centro rispetto al bordo",
+        "r": "raggio della bolla",
+        "time": "tempo dallo scrocchio",
+        "d": "coefficiente di diffusione del gas",
+        "lambda": "solubilità del gas, per la quota ancora libera",
+        "t": "tempo finché la bolla è sciolta",
+        "r0": "raggio della bolla subito dopo lo scrocchio",
+        "nf": "abbreviazioni per il centro e il bordo",
+        "ab": "abbreviazioni"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knucklecrack_p": "pressione al centro della fessura",
+        "knucklecrack_p0": "pressione dell’aria",
+        "knucklecrack_w": "carico sul liquido, 15 % della trazione",
+        "knucklecrack_h": "larghezza della fessura al centro",
+        "knucklecrack_rm": "raggio della testa dell’osso",
+        "knucklecrack_eps": "quanto sono vicine le superfici: 1 a contatto",
+        "knucklecrack_theta1": "angolo dal centro al bordo, 45°",
+        "knucklecrack_a": "numero con cui il totale dà il carico",
+        "knucklecrack_b": "quanto più tira il centro rispetto al bordo",
+        "knucklecrack_r": "raggio della bolla",
+        "knucklecrack_time": "tempo dallo scrocchio",
+        "knucklecrack_d": "coefficiente di diffusione del gas",
+        "knucklecrack_lambda": "solubilità del gas, per la quota ancora libera",
+        "knucklecrack_t": "tempo finché la bolla è sciolta",
+        "knucklecrack_r0": "raggio della bolla subito dopo lo scrocchio",
+        "knucklecrack_dp": "calo di pressione rispetto all’aria",
+        "knucklecrack_theta": "angolo a partire dal centro",
+        "knucklecrack_ds": "pezzo di superficie ad anello",
+        "knucklecrack_dh": "di quanto si apre la fessura"
+      },
+      "cases": {
+        "knucklecrack": {
+          "centre": {
+            "title": "Carico di 13 N: −388 kPa",
+            "setting": "Una fessura di 1,6 mm e 87 N di trazione, di cui il liquido porta 13 N: il caso del lavoro del 2018.",
+            "reads": "La pressione al centro della fessura.",
+            "why": "Verifica la formula della pressione con le misure pubblicate. Il lavoro non dà un valore, dice solo che è ben sotto la pressione di vapore."
+          },
+          "load": {
+            "title": "Tutto insieme: 12 N",
+            "setting": "L’articolazione della pagina, 80 N di trazione.",
+            "reads": "Il calo di pressione, sommato su tutta la superficie nella direzione della trazione.",
+            "why": "Trova un errore nel lungo numero A che al solo centro non si noterebbe.",
+            "step": "Il liquido porta il 15 % della trazione. Questo carico deve risultare sommando il calo di pressione sulla superficie, anello per anello."
+          },
+          "jump": {
+            "title": "Si apre a 1,89 mm",
+            "setting": "L’articolazione della pagina, 100 N di trazione.",
+            "reads": "La larghezza della fessura dopo lo scrocchio.",
+            "why": "Il salto è misurato, non calcolato: la media di dieci articolazioni di una persona, con una dispersione di 0,59 mm."
+          },
+          "room": {
+            "title": "Spazio per un raggio di 2,5 mm",
+            "setting": "L’articolazione della pagina, un’ora dopo l’ultimo scrocchio.",
+            "reads": "Il raggio della sfera di gas con cui la pagina comincia.",
+            "why": "La bolla non è adattata ai 20 minuti: segue dal salto misurato. È ammesso il 2 % perché la pagina arrotonda 2,46 mm a 2,5 mm.",
+            "step": "L’area su cui le ossa si fronteggiano, per il salto di 0,96 mm, dà 62,5 mm³. Una sfera di questo volume ha un raggio di 2,46 mm."
+          },
+          "wait": {
+            "title": "Sciolta dopo 12,8 min",
+            "setting": "Una sfera di anidride carbonica di 2,5 mm di raggio, 5 minuti dopo lo scrocchio.",
+            "reads": "Tutto il tempo finché la bolla scompare.",
+            "why": "La pagina usa una formula chiusa; qui la stessa equazione avanza a piccoli passi di tempo.",
+            "step": "Nell’equazione di Epstein e Plesset si omette la tensione superficiale, e all’inizio il liquido non contiene gas. Restano solo la solubilità e la diffusione delle tabelle."
+          },
+          "half": {
+            "title": "Grande la metà: 3,2 min",
+            "setting": "Una sfera di 1,25 mm di raggio, 2 minuti dopo lo scrocchio.",
+            "reads": "Tutto il tempo finché la bolla scompare.",
+            "why": "Verifica che l’attesa cresca con il quadrato del raggio.",
+            "step": "Se si misurano le lunghezze nel raggio iniziale e i tempi in R₀²/D, l’equazione è uguale per ogni bolla. Metà raggio significa quindi un quarto del tempo."
+          }
+        }
+      }
+    }
+  }
+}

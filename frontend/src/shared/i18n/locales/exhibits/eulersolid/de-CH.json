@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "eulersolid": {
+      "view_solid": "Der Körper im Raum mit seinen Schnittflächen und Dächern",
+      "view_ring": "Ein eckiger Ring mit einem Loch in der Mitte, mit seinen Schnittflächen und Dächern",
+      "view_tally": "Zwei Balken: oben Ecken und Flächen aneinandergelegt, darunter die Kanten",
+      "view_shares": "Anteil einer Fläche: Dreieck ein Halb, Viereck ein Drittel, Fünfeck ein Sechstel, Sechseck null, Siebeneck minus ein Sechstel",
+      "at": {
+        "count": "Ein Würfel hat 8 Ecken, 12 Kanten und 6 Flächen. 8 minus 12 plus 6 gibt 2. Beim Tetraeder, einer Pyramide aus vier Dreiecken, sind es 4 minus 6 plus 4: wieder 2.",
+        "here": "Hier schneiden Sie Ecken ab und setzen flache Dächer auf. Ecken, Kanten und Flächen werden immer mehr. Versuchen Sie, die 2 zu ändern. Beim Ring steht etwas anderes da."
+      },
+      "play": {
+        "title": "Schneiden und bauen Sie",
+        "hint": "Wählen Sie einen Körper, schneiden Sie Ecken ab und setzen Sie Dächer auf. Der Knopf «Fussball» schneidet dem Ikosaeder alle zwölf Ecken ab.",
+        "start": "Drehen",
+        "football": "Fussball",
+        "solid": "Körper",
+        "solids": {
+          "tetrahedron": "Tetraeder",
+          "cube": "Würfel",
+          "octahedron": "Oktaeder",
+          "dodecahedron": "Dodekaeder",
+          "icosahedron": "Ikosaeder",
+          "ring": "Ring"
+        },
+        "cuts": "Abgeschnittene Ecken",
+        "cuts_hint": "Von oben nach unten. Beim Ring lassen sich nur die acht äusseren Ecken mit einem geraden Schnitt abnehmen.",
+        "roofs": "Aufgesetzte Dächer",
+        "roofs_hint": "Jedes Dach ist eine flache Pyramide. Sie steht auf einer der ursprünglichen Flächen.",
+        "yaw": "Darum herumgehen",
+        "yaw_hint": "Dreht nur Ihren Blick.",
+        "tilt": "Von oben oder von unten",
+        "tilt_hint": "Bei Werten unter null sehen Sie den Körper von unten.",
+        "caption_solid": "Ursprüngliche Flächen, Schnittflächen und Dächer haben je eine eigene Farbe.",
+        "caption_ring": "Oben und unten hat der Ring je vier Flächen. Eine einzige Fläche rund um das Loch hätte selbst ein Loch, und dann stimmt die Zählung nicht.",
+        "caption_tally": "Oben liegen Ecken und Flächen aneinander, darunter die Kanten. Gestrichelt ist, was den Kanten fehlt.",
+        "corners_tile": "Ecken",
+        "edges_tile": "Kanten",
+        "faces_tile": "Flächen",
+        "status": {
+          "sum": "{{v}} Ecken − {{e}} Kanten + {{f}} Flächen = {{x}}.",
+          "solid": "Die 2 bleibt, wie viele Ecken Sie auch abschneiden und wie viele Dächer Sie aufsetzen.",
+          "ring": "Durch den Ring geht ein Loch. Darum bleibt hier 0 statt 2, auch mit Schnitten und Dächern.",
+          "ball": "Nur Fünfecke und Sechsecke, an jeder Ecke drei Flächen. Fünfecke: {{five}}, Sechsecke: {{six}}.",
+          "dome": "Lauter Dreiecke. Ecken mit fünf Dreiecken: {{five}}, Ecken mit sechs: {{six}}."
+        }
+      },
+      "tally": {
+        "corners": "Ecken",
+        "edges": "Kanten",
+        "faces": "Flächen",
+        "balance": "Es bleibt"
+      },
+      "shares": {
+        "caption": "Wenn sich an jeder Ecke drei Flächen treffen: Oben steht, was eine Fläche zur Summe beiträgt, darunter, wie viele davon 2 ergeben. Mit Sechsecken allein gelingt es nie."
+      },
+      "model": {
+        "count": "Ein Körper mit ebenen Flächen hat Ecken, Kanten dazwischen und Flächen. Man zählt alle drei. Die Regel gilt für Körper ohne Loch und ohne Hohlraum im Innern, deren Flächen selbst keine Löcher haben.",
+        "balance": "Ecken minus Kanten plus Flächen gibt 2.",
+        "moves": "Ein Schnitt ändert alle drei Zahlen, aber immer passend zueinander. Treffen sich an der abgeschnittenen Ecke drei Kanten, kommen zwei Ecken, drei Kanten und eine Fläche hinzu.",
+        "cut": "Ein Schnitt an einer Ecke mit q Kanten: Statt einer Ecke sind es q, dazu kommen q Kanten und eine Fläche. Die Summe ändert sich nicht.",
+        "roof": "Ein Dach auf einer Fläche mit n Ecken: eine Ecke mehr, n Kanten mehr, und statt einer Fläche sind es n. Auch das hebt sich auf.",
+        "why": "Dass es bei jedem Körper dieser Art 2 ist, zeigt ein Beweis von Cauchy aus dem Jahr 1811. Nehmen Sie in Gedanken eine Fläche weg und breiten Sie den Rest flach aus. Teilen Sie alle Flächen in Dreiecke und nehmen Sie diese von aussen her weg. Kein Schritt ändert die Summe. Am Ende bleibt ein Dreieck: 3 minus 3 plus 1 gibt 1. Mit der weggenommenen Fläche sind es 2.",
+        "hole": "Beim Ring geht dieses Ausbreiten nicht, denn durch ihn führt ein Loch. Seine Zählung gibt 0. Jedes weitere Loch dieser Art nimmt noch einmal 2 weg.",
+        "ring": "Mit g Löchern, die durch den Körper hindurchgehen, bleibt 2 minus 2g. Ohne Loch ist das 2, beim Ring 0.",
+        "pattern": "Beim Fussball aus Fünfecken und Sechsecken treffen sich an jeder Ecke drei Flächen und an jeder Kante zwei. Teilt man Ecken und Kanten gerecht auf, gehört jeder Fläche ein Drittel jeder ihrer Ecken und die Hälfte jeder ihrer Kanten.",
+        "share": "So viel trägt eine Fläche mit n Ecken zur Summe bei: ein Fünfeck ein Sechstel, ein Sechseck nichts.",
+        "pentagons": "Die Summe muss 2 sein, und nur die Fünfecke tragen etwas bei. Also sind es zwölf.",
+        "regular": "Dieselbe Regel begrenzt die regelmässigen Körper. Bei ihnen haben alle Flächen gleich viele Ecken, und an jeder Ecke treffen sich gleich viele Kanten.",
+        "five": "Links muss mehr als ein Halb stehen. Mit mindestens 3 Ecken und mindestens 3 Kanten geht das nur auf fünf Arten: Tetraeder, Würfel, Oktaeder, Dodekaeder und Ikosaeder."
+      },
+      "computed": {
+        "counted": "Die Seite rechnet nicht mit der Formel. Sie baut den Körper aus Ecken und Flächen, schneidet und setzt auf und zählt danach jede Ecke, Kante und Fläche neu.",
+        "shape": "Jeder Schnitt geht bei einem Drittel der kürzesten Kante durch. So wird aus dem Ikosaeder ein Fussball mit lauter regelmässigen Flächen. Für die Zählung ist die Tiefe gleichgültig, solange sich zwei Schnitte nicht berühren.",
+        "left_out": "Weggelassen sind Körper mit einem Hohlraum im Innern, solche mit mehreren Löchern und solche, deren Flächen einander durchdringen. Ein echter Fussball ist zudem aufgeblasen und rund. Gezählt werden dann seine Nähte."
+      },
+      "sweet": {
+        "answer": "Zwölf Fünfecke braucht es, weil jedes nur ein Sechstel zur Summe beiträgt und 2 herauskommen muss. Die Sechsecke tragen nichts bei. Das gilt, sobald alle Flächen Fünfecke oder Sechsecke sind und sich an jeder Ecke drei treffen.",
+        "hexagons": "Wie viele Sechsecke dazukommen, ist fast frei: jede Anzahl ausser genau einem. Ohne Sechseck ist es das Dodekaeder, mit 20 der klassische Fussball. Auch die Natur baut so. Im Molekül C60 sitzen 60 Kohlenstoffatome an den Ecken eines solchen Fussballs.",
+        "dome": "Vertauscht man Ecken und Flächen, kommt man zu den Kuppeln aus Dreiecken. Setzen Sie auf alle zwölf Flächen des Dodekaeders ein Dach: An 12 Ecken treffen sich fünf Dreiecke, an 20 sechs. Auch feinere Kugeln aus Dreiecken haben meist überall sechs, nur an zwölf Ecken fünf.",
+        "balls": "Nicht jeder Fussball ist so genäht. Der Telstar mit 12 schwarzen Fünfecken und 20 weissen Sechsecken war 1970 der Ball der Weltmeisterschaft; heute gibt es Bälle mit ganz anderen Stücken. Bei seinem Muster grenzen Fünfecke nur an Sechsecke, und rund um jedes Sechseck wechseln Fünfecke und Sechsecke ab. Treffen sich an jeder Ecke drei Stücke, gibt es nur dieses eine solche Muster; dürften es mehr sein, gäbe es unendlich viele.",
+        "history": "Für die regelmässigen Körper schrieb Francesco Maurolico die Regel schon 1537 in einem Manuskript auf, das nicht gedruckt wurde. Leonhard Euler veröffentlichte sie 1758 allgemeiner; streng beweisen konnte er sie nicht. Sein Name blieb ihr trotzdem.",
+        "honeycomb_link": "Aus Sechsecken allein wird keine Kugel, aber eine ebene Wabe:",
+        "spacefill_link": "Welche dieser Körper lückenlos aneinanderpassen:"
+      },
+      "symbols": {
+        "V": "Zahl der Ecken",
+        "E": "Zahl der Kanten",
+        "F": "Zahl der Flächen",
+        "q": "Zahl der Kanten an einer Ecke",
+        "n": "Zahl der Ecken einer Fläche",
+        "P": "Zahl der Fünfecke",
+        "g": "Zahl der Löcher, die durch den Körper gehen"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eulersolid_V": "Zahl der Ecken",
+        "eulersolid_E": "Zahl der Kanten",
+        "eulersolid_F": "Zahl der Flächen",
+        "eulersolid_q": "Zahl der Kanten an einer Ecke",
+        "eulersolid_n": "Zahl der Ecken einer Fläche",
+        "eulersolid_P": "Zahl der Fünfecke",
+        "eulersolid_H": "Zahl der Sechsecke",
+        "eulersolid_V5": "Zahl der Ecken mit fünf Dreiecken"
+      },
+      "cases": {
+        "eulersolid": {
+          "convex": {
+            "title": "Geschnitten und bebaut",
+            "setting": "Ein Dodekaeder, 7 Ecken abgeschnitten, 5 Dächer aufgesetzt.",
+            "reads": "Ecken minus Kanten plus Flächen.",
+            "why": "Prüft die Zählung am veränderten Körper gegen Eulers Regel: 2."
+          },
+          "ring": {
+            "title": "Der Ring",
+            "setting": "Der eckige Ring, ganz.",
+            "reads": "Ecken minus Kanten plus Flächen.",
+            "why": "Prüft, dass ein Körper mit einem Loch auf 0 kommt."
+          },
+          "corners": {
+            "title": "Die Ecken des Fussballs",
+            "setting": "Ein Ikosaeder, alle zwölf Ecken abgeschnitten.",
+            "reads": "Die Zahl der Ecken.",
+            "why": "Prüft den geschnittenen Körper gegen die Literatur: 60 Ecken."
+          },
+          "pentagons": {
+            "title": "Die Fünfecke des Fussballs",
+            "setting": "Ein Ikosaeder, alle zwölf Ecken abgeschnitten.",
+            "reads": "Die Zahl der Flächen mit fünf Ecken.",
+            "why": "Prüft die Antwort auf die Frage der Seite: 12."
+          },
+          "dome": {
+            "title": "Die Kugel aus Dreiecken",
+            "setting": "Ein Dodekaeder, ein Dach auf jeder der zwölf Flächen.",
+            "reads": "Die Zahl der Ecken, an denen sich fünf Dreiecke treffen.",
+            "why": "Prüft die besonderen Ecken der Kuppeln gegen die Literatur: 12."
+          },
+          "regular": {
+            "title": "Die Kanten des Ikosaeders",
+            "setting": "Ein Ikosaeder, ganz.",
+            "reads": "Die Zahl der Kanten.",
+            "why": "Prüft den gezählten Körper gegen die Formel: 30 Kanten.",
+            "step": "Die Quelle nennt die Gleichung für regelmässige Körper. Hier haben die Flächen 3 Ecken, und an jeder Ecke treffen sich 5 Kanten; nach der Zahl der Kanten aufgelöst gibt das 30."
+          }
+        }
+      }
+    }
+  }
+}

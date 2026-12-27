@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "parking": {
+      "at": {
+        "gap": "A street from above, two parked cars and a gap between them. You sit in the third car and want to get in with a single move: backwards, first with the wheel turned all the way towards the kerb, then all the way towards the road.",
+        "page": "Three things are in your hands: the gap, the place where you begin, and the moment you turn the wheel over. The first try goes wrong. Everything here is geometry, with cars as exact rectangles and wheels that never slip."
+      },
+      "view_scene": "The street from above: two parked cars at the kerb and the car backing in between them",
+      "view_trick": "Drawing: the circle on which the front corner just gets past the car in front",
+      "drawing": {
+        "kerb": "Kerb",
+        "to_kerb": "1st arc: wheel all the way towards the kerb",
+        "to_road": "2nd arc: wheel all the way towards the road",
+        "centre": "centre of the circle"
+      },
+      "play": {
+        "title": "Park in a single move",
+        "hint": "Set the gap and the way in, and start the drive. At the first touch the car stops. Change something afterwards and the picture shows at once how the new way ends.",
+        "caption": "The coloured car drives backwards, so to the left. The dashed line is the way of its front corner on the kerb side.",
+        "car": "Your car",
+        "compact": "Compact car",
+        "small": "Tiny car",
+        "fit": "Steer to fit",
+        "least": "Smallest gap",
+        "gap": "Gap",
+        "gap_hint": "From the rear bumper of the car in front to the front bumper of the car behind.",
+        "ahead": "Start ahead of the front car's rear",
+        "ahead_hint": "At 0 your rear is level with that of the car in front. Minus means farther back. Sideways there is half a metre between the two cars.",
+        "angle": "Turn the wheel over at",
+        "angle_hint": "How far the car stands at a slant when the wheel goes to the other side.",
+        "way": "Way",
+        "way_hint": "Push the drive forwards and back by hand here. At half the way the wheel is turned over.",
+        "circle": "Diameter of the turning circle",
+        "circle_hint": "The circle of the outer front wheel at full lock, kerb to kerb. The longer and wider the car, the less tight this page lets it be.",
+        "wheelbase": "Wheelbase",
+        "wheelbase_hint": "From the rear axle to the front axle. It makes the car longer too.",
+        "front": "Front overhang",
+        "front_hint": "From the front axle to the front bumper. It makes the car longer too.",
+        "parked": "Width of the parked cars",
+        "parked_hint": "The wider the car in front, the farther its corner reaches into your way.",
+        "least_tile": "Smallest gap",
+        "extra_tile": "… of it more than the car",
+        "long_tile": "Length of the car",
+        "fit_tile": "Angle that fits",
+        "swing_tile": "Front swings out into the road",
+        "nose_tile": "Nose first: wheel beyond the parking line",
+        "status": {
+          "waiting": "The car stands ready beside the row, its wheel turned all the way towards the kerb.",
+          "first": "The rear heads for the kerb and the nose swings out into the road.",
+          "second": "Wheel turned over: the car straightens again and its nose comes back from the road.",
+          "short": "Bumped the car in front. This gap is at least {{cm}} cm too short for a single move.",
+          "front": "Bumped the car in front. The gap would be long enough, only this way in does not fit.",
+          "behind": "Bumped the car behind.",
+          "kerb": "A wheel is at the kerb before the car is straight.",
+          "far": "Nothing touched, but the car stands {{kerb}} m away from the kerb.",
+          "parked": "Parked: {{kerb}} cm from the kerb, {{ahead}} m of room in front and {{behind}} m behind."
+        },
+        "least_note": "rounded up to the centimetre"
+      },
+      "model": {
+        "intro": "At full lock the whole car turns about a point beside it. That point lies on the line through the rear axle, because the rear wheels do not steer and can only roll at right angles to it. Every part of the car runs on its own circle about this point.",
+        "wheel": "This is the circle of the rear wheel on the kerb side on the second arc, with the wheel turned fully towards the road. It is smaller than that of the front wheel ahead of it, which makers give as the kerb-to-kerb turning circle: rear wheels cut the corner.",
+        "corner": "The front corner on the same side then runs on the largest circle, because it is on the outside and farthest from the rear axle.",
+        "circles": "For the compact car, with the measures of a VW Golf, that is 4.89 m for the rear wheel and 6.00 m for the corner.",
+        "gap": "If the car ends right up against the one behind, its front corner has just missed the corner of the car in front. The smallest gap follows from this circle. The formula is by the mathematician Simon Blackburn, who wrote it down in 2009 for the car maker Vauxhall.",
+        "numbers": "For the compact car it gives 5.95 m, rounded up to the centimetre: 4.28 m of car and a little over 1.66 m more. The tiny car, with the measures of a Smart Fortwo, needs 3.95 m between the same neighbours. The car's own width does not appear in the formula, and the rear overhang counts only as length.",
+        "arcs": "Two arcs of equal length lead in. The first sets the car at a slant, the second straightens it again, and both together shift it sideways.",
+        "turn": "This is how far the car has to stand at a slant so that it ends in line with the others. For the compact car it is 44.5°.",
+        "start": "In the smallest gap it begins with its rear 35 cm behind that of the car in front, so nearly level. On the first arc its nose swings up to 1.11 m farther out into the road. On the second its rear corner reaches some 7 cm beyond the line of the parked cars; the kerb here lies 20 cm behind that line.",
+        "real": "This is the limit to the millimetre, and no advice. And it holds only for a single move: whoever drives to and fro often enough gets, in this model, into any gap that is even a little longer than the car.",
+        "differential": "Why the inner and the outer wheels have to turn at different speeds:"
+      },
+      "symbols": {
+        "rho": "distance of the kerb-side rear wheel from the circle's centre, on the second arc",
+        "R": "distance of the front corner from the circle's centre, on the second arc",
+        "r": "half the diameter of the turning circle, kerb to kerb",
+        "l": "wheelbase",
+        "k": "front overhang",
+        "G": "smallest gap",
+        "L": "length of the car",
+        "b": "width of the parked cars",
+        "phi": "angle at which the wheel is turned over",
+        "c": "sideways distance to the car in front at the start, here 0.5 m",
+        "m": "radius of the arcs on which the middle of the rear axle runs",
+        "w": "width of the car itself",
+        "x": "place of the rear axle along the street",
+        "y": "place of the rear axle across the street",
+        "start": "place of the rear axle at the start",
+        "psi": "how far the car has turned since the start"
+      },
+      "computed": {
+        "closed": "Circles need no reckoning in small steps: where the car stands follows at every place on the way directly from the angle it has turned by.",
+        "arc": "This is the first arc, for the middle of the rear axle. The second is the same one, turned by half a revolution.",
+        "steps": "Whether the car bumps into something is checked at 800 places on the way. It counts as a touch when two rectangles overlap by more than a millimetre, or a wheel gets that far over the edge of the kerb.",
+        "left_out": "Left out are the width of the tyres and their slip, rounded corners, mirrors and traffic. The wheels are flush with the car's side here, and the steering wheel is turned while the car stands. How much of the Golf lies ahead of the front axle is assumed: 85 cm. Ten centimetres more or less shift the 1.66 m by 3 cm."
+      },
+      "sweet": {
+        "corner": "When parking one looks back, but how long the gap has to be is decided at the front: the corner on the kerb side runs on the largest circle and has to get past the corner of the car in front. On the way that fits, the rear comes to its place by itself on the second arc. With a wrong start or angle it can also touch behind or at the kerb.",
+        "caption": "The car at the end of its way, with no room to spare behind. Both dots lie on the circle of the front corner. The length between them is the extra room the gap needs.",
+        "backwards": "That is why one goes in backwards. Forwards, the car would have to straighten on the same circle with the front wheel going ahead: it would get 0.66 m beyond the line at which the cars stand, so onto the pavement. Backwards the rear wheels go ahead, and they stay within the line.",
+        "tighter": "Turning tightly helps: with a turning circle of 10.1 instead of 11.1 m across, the compact car needs 20 cm less. A wide neighbour hurts: if the car in front is 2.00 m wide instead of 1.79 m, it is 12 cm more."
+      }
+    },
+    "checks": {
+      "cases": {
+        "parking": {
+          "typical": {
+            "title": "The source's own example",
+            "setting": "Turning circle 10.8 m, wheelbase 2.6 m, front overhang 1.3 m, car in front 1.7 m wide.",
+            "reads": "The gap has to be 1.43 m longer than the car.",
+            "why": "Checks the page's formula against the number its author worked out himself. In the gap of 6.50 m the car still bumps on this way in."
+          },
+          "compact": {
+            "title": "The compact car",
+            "setting": "Turning circle 11.1 m, wheelbase 2.62 m, front overhang 0.85 m, length 4.282 m, cars 1.789 m wide.",
+            "reads": "The smallest gap is 5.945 m long.",
+            "why": "Checks the number this page is about, with the measures of a real car.",
+            "step": "The measures go into the source's formula; the front overhang is assumed. The rear wheel runs 4.893 m from the centre, the corner 5.998 m. That gives 5.133 m to the corner of the car in front, less 3.47 m, so 1.663 m more than the length."
+          },
+          "wall": {
+            "title": "The corner's circle for the tiny car",
+            "setting": "Turning circle 6.95 m, wheelbase 1.873 m, front overhang 0.424 m.",
+            "reads": "Between walls the car needs a circle 7.30 m across.",
+            "why": "Checks the circle of the front corner, from which everything follows. The page gets 7.44 m, because its car has sharp corners and the real one rounded ones."
+          },
+          "turn": {
+            "title": "The angle to turn the wheel over",
+            "setting": "Compact car, 0.5 m beside the car in front.",
+            "reads": "The wheel is turned over when the car stands at a slant of 44.46°.",
+            "why": "Checks that the two arcs shift the car exactly into the row of parked cars.",
+            "step": "According to the source the middle of the rear axle runs on two opposite arcs, here with a radius of 3.998 m. Each shifts it sideways by m(1 − cos φ), both together by 1.789 m + 0.5 m. The angle follows from that."
+          },
+          "rolled": {
+            "title": "Rolled step by step",
+            "setting": "Compact car, gap 6.50 m, start level with the car in front, wheel turned over at 38°.",
+            "reads": "The whole way ends 0.641 m behind the car in front.",
+            "why": "Checks the car's place by a second route, without the ready-made circles. It is stopped before that, because it bumps.",
+            "step": "The car rolls backwards in 40 000 small steps, always the way it happens to point, and turns with each by the distance over the radius of the source's arcs."
+          }
+        }
+      },
+      "symbols": {
+        "parking_r": "half the diameter of the turning circle",
+        "parking_l": "wheelbase",
+        "parking_k": "front overhang",
+        "parking_b": "width of the parked car",
+        "parking_rho": "distance of the outer rear wheel from the circle's centre",
+        "parking_R": "distance of the front corner from the circle's centre",
+        "parking_e": "room the gap needs beyond the car's length",
+        "parking_m": "radius of the rear axle's arcs",
+        "parking_w": "width of the car itself",
+        "parking_G": "smallest gap",
+        "parking_L": "length of the car",
+        "parking_D": "diameter of the turning circle between walls",
+        "parking_phi": "angle at which the wheel is turned over",
+        "parking_c": "sideways distance at the start",
+        "parking_x": "place of the rear axle along the street",
+        "parking_psi": "how far the car has turned since the start",
+        "parking_ds": "way in one step"
+      }
+    }
+  }
+}

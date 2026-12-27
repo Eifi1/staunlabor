@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "dough": {
+      "at": {
+        "dough": "Une pâte de 500 g de farine, 300 g d’eau et un peu de levure. La levure change du sucre en gaz, le gaz gonfle des bulles, et la pâte lève. Mais elle ne peut lever que tant que tiennent les parois entre les bulles.",
+        "you": "Laissez lever la pâte et observez l’endroit le plus mince de la paroi. Prenez ensuite une pâte qui ne se raidit pas quand on l’étire : jusqu’où va-t-elle avec la même levure ?"
+      },
+      "view_dough": "À gauche, la pâte dans son bocal avec ses bulles et, en tirets, sa hauteur au début ; à droite, agrandie, une paroi entre deux bulles avec son endroit le plus mince",
+      "view_rise": "La taille de la pâte pendant quatre heures ; en tirets, sa taille si aucun gaz ne s’échappait",
+      "view_trick": "Courbe : plus une pâte se raidit quand on l’étire, plus elle lève avant qu’une paroi se déchire",
+      "chart": {
+        "wall_title": "Paroi entre deux bulles",
+        "bubble": "bulle",
+        "wall": "Paroi, calculée",
+        "spot": "Point le plus mince",
+        "torn": "déchiré",
+        "size": "Taille, fraîche = 1",
+        "time": "Temps, h",
+        "size_end": "Taille quand une paroi se déchire",
+        "stiffening": "Raidissement m",
+        "none": "aucun",
+        "vivant": "Vivant",
+        "hereward": "Hereward"
+      },
+      "play": {
+        "title": "Laissez lever la pâte",
+        "hint": "Elle est à 30 °C. Un quart d’heure passe en une seconde.",
+        "none": "Sans raidissement",
+        "vivant": "Comme le blé Vivant",
+        "hereward": "Comme le blé Hereward",
+        "hours": "Temps depuis le pétrissage",
+        "stiffening": "Raidissement à l’étirement",
+        "stiffening_hint": "La vitesse à laquelle la contrainte croît avec l’étirement. Mesuré : 1,6 pour le blé Vivant, 1,8 pour Hereward et 2,0 pour du gluten presque pur de Hereward. Les boutons ne changent que ce nombre.",
+        "thinner": "Point le plus mince, plus mince de",
+        "thinner_hint": "C’est ce qui manque à la paroi à cet endroit, au début, par rapport à son entourage. Le nombre est notre hypothèse.",
+        "yeast": "Levure fraîche",
+        "yeast_hint": "Pour 500 g de farine. Plus de levure rend ici la pâte plus rapide, mais pas plus grande.",
+        "caption_dough": "À gauche, la pâte dans son bocal ; les quelques bulles en représentent un très grand nombre. À droite, une paroi fortement agrandie. Son épaisseur est calculée : la pâte de chaque bulle, répartie sur sa surface. Dans la pâte fraîche, les bulles sont plus proches à l’endroit le plus étroit. En tirets : la hauteur de la pâte au début.",
+        "caption_rise": "Trait plein : votre pâte, le point avance avec elle. Tirets : si toutes les parois tenaient.",
+        "size_tile": "Taille de la pâte",
+        "size_note": "fois celle de la pâte juste pétrie",
+        "share_tile": "Gaz dans la pâte",
+        "made_tile": "Gaz de la levure",
+        "made_note": "dissous dans l’eau : {{dissolved}} L",
+        "lost_tile": "Échappé",
+        "end_tile": "Se déchire à la taille",
+        "end_note": "après {{hours}} h",
+        "sugar_tile": "Sucre consommé",
+        "sugar_note": "compté en glucose",
+        "status": {
+          "dissolving": "Rien ne lève encore : le premier gaz se dissout dans l’eau de la pâte. Après {{from}} min, la pâte commence à grandir.",
+          "rising": "Les parois tiennent : la pâte fait {{rise}} fois sa taille du début, et le point le plus mince mesure encore {{thin}} µm.",
+          "torn": "À {{rise}} fois sa taille, le point le plus mince se déchire. Dès maintenant, dans ce modèle, tout le gaz nouveau s’échappe.",
+          "leaking": "À {{rise}} fois sa taille, le point le plus mince s’est déchiré. Depuis, la pâte ne grandit plus, et {{lost}} L de gaz se sont échappés."
+        }
+      },
+      "sweet": {
+        "answer": "Pour lever, il faut deux choses : du gaz, et des parois qui le retiennent. Aucune paroi n’a partout la même épaisseur, et la contrainte est la plus forte au point le plus mince. Si la pâte restait aussi molle en s’étirant, ce point céderait de plus en plus vite et se déchirerait bientôt. Mais une pâte avec du gluten se raidit à mesure qu’on l’étire. Le point mince, déjà plus étiré, résiste davantage, et le reste de la paroi doit suivre. Ainsi toute la paroi s’amincit avant qu’un point se déchire.",
+        "caption": "Jusqu’où une pâte lève dans ce modèle avant que la première paroi se déchire. Les points les plus minces le sont de 1 % au début. À la verticale : la limite 2, à partir de laquelle un point mince ne s’emballe plus.",
+        "numbers": "En chiffres, avec des points plus minces de 1 % au début : une pâte imaginaire sans raidissement se déchire à 1,2 fois sa taille. L’épaisseur calculée de ses parois vaut alors encore presque six fois celle du point déchiré. Avec le raidissement de Vivant, elle atteint 3,6 fois sa taille ; avec celui de Hereward, 4,2 fois.",
+        "more": "Le raidissement n’est pas tout. Une troisième farine de la même étude ne se raidissait que comme Vivant et a pourtant donné le plus gros pain des trois. Mais sa contrainte croissait plus fortement avec l’allure de l’étirement, et cela aussi freine un point mince. Si l’on prend là aussi la valeur mesurée de chaque farine, la troisième atteint dans le modèle 4,2 fois sa taille et Hereward 4,1 fois. Et des pâtes sans gluten peuvent aussi lever si autre chose les aide à retenir le gaz : dans un essai avec du quinoa, du riz et de la fécule de pomme de terre, c’étaient des épaississants."
+      },
+      "model": {
+        "gas": "Dans la pâte, la levure vit de sucre. Elle le scinde en alcool et en dioxyde de carbone. Le premier gaz se dissout dans l’eau de la pâte, environ 0,2 L. Tout le reste va dans les bulles nées au pétrissage ; il ne s’en ajoute pas de nouvelles.",
+        "ferment": "Une molécule de glucose donne deux molécules d’alcool et deux de dioxyde de carbone.",
+        "rate": "Un gramme de levure fraîche produit environ 75 mL de gaz par heure à 30 °C. C’est la moyenne d’une mesure de trois heures sur une pâte sucrée ; ici, elle vaut de façon égale dès le début.",
+        "wall": "Quand une bulle grandit, sa paroi s’étire dans deux directions et s’amincit. La suite dépend de la réponse de la pâte à l’étirement.",
+        "thins": "La déformation ε compte de combien le rayon a grandi. Comme la paroi grandit en longueur et en largeur, son épaisseur diminue deux fois plus vite.",
+        "stiffens": "La contrainte dans la pâte croît avec l’étirement et avec son allure. m est le raidissement du curseur ; p vaut ici toujours 0,24, comme mesuré sur Vivant ; pour les deux autres farines, c’était 0,22 (Hereward) et 0,33.",
+        "two": "Van Vliet et ses collègues ont montré en 1992 que m devrait dépasser 2 pour qu’un point mince ne s’emballe pas. Les trois pâtes de farine de l’étude restaient en dessous, de 1,6 à 1,8. Pourtant, les pâtes atteignent en fermentant quatre à cinq fois leur taille. La thèse d’où viennent les nombres juge donc la limite moins stricte en réalité. Dans notre modèle, des parois d’épaisseur presque égale tiennent un moment même si m est inférieur à 2.",
+        "warmth": "Cette page ne calcule qu’à 30 °C. Dans des essais, la levure dans la pâte produisait d’autant plus de gaz qu’il faisait chaud, jusqu’à 40 °C, et moins au-delà. Au four, le gaz se dilate et la vapeur s’y ajoute.",
+        "to_bakingpowder": "Du gaz sans levure, et ce qu’ajoute la vapeur au four :",
+        "to_yeast": "Comment la levure se multiplie jusqu’à n’en plus pouvoir :"
+      },
+      "computed": {
+        "closed": "Tout a une solution exacte ; rien n’est calculé pas à pas. La levure et le temps donnent le gaz, le gaz la déformation des parois, et celle-ci la déformation du point le plus mince.",
+        "pull": "Chaque partie de la paroi est tirée par la même force par largeur. À gauche le point mince, à droite la paroi autour. Les points sur les lettres désignent l’allure de la déformation.",
+        "solution": "Voici comment les deux déformations sont liées si toutes deux partent de zéro. Si m est inférieur à 2, a croît au-delà de toute mesure à partir d’une certaine déformation ε. Pour m = 2, les deux gardent le même rapport.",
+        "granule": "Une paroi est considérée comme déchirée quand son point le plus mince ne mesure plus que 30 µm, l’épaisseur d’un gros grain d’amidon. L’épaisseur est une valeur calculée : la pâte qui revient à une bulle, répartie sur la moitié de sa surface. Au début, cela fait 372 µm. Cela découle du gaz dans la pâte fraîche, un dixième, et du nombre de bulles. Mais à l’endroit le plus étroit, deux bulles fraîches de même taille ne sont séparées que de 90 à 120 µm environ. Ce nombre n’approche une vraie paroi que lorsque les bulles ont grandi au point de se toucher.",
+        "assumed": "Nous avons supposé quatre choses : 100 bulles par millimètre cube, le bas des 100 à 100 000 de la source ; 1,25 g/mL pour la pâte sans bulles ; que tout le gaz nouveau s’échappe après la première déchirure ; et les 1 % des points les plus minces. Ce nombre est choisi pour qu’une pâte forte atteigne un peu plus de quatre fois sa taille, comme le décrit la source.",
+        "left_out": "Absents du modèle : dans la pâte, des bulles se rejoignent avant que du gaz sorte ; une pâte levée trop longtemps retombe ; le gaz perdu par la surface ; le démarrage lent de la levure ; le sucre qui vient à manquer ; les bulles de tailles différentes ; les parois minces au milieu et épaisses au bord ; et la pâte s’étire bien plus lentement en levant que lors de la mesure."
+      },
+      "symbols": {
+        "glucose": "glucose, un sucre",
+        "ethanol": "alcool (éthanol)",
+        "co2": "dioxyde de carbone, le gaz des bulles",
+        "V": "gaz produit par la levure",
+        "g": "gaz par gramme de levure et par heure",
+        "H": "masse de la levure fraîche",
+        "t": "temps depuis le pétrissage",
+        "strain": "déformation de la paroi",
+        "r": "rayon de la bulle",
+        "r0": "rayon de la bulle au début",
+        "h": "épaisseur de la paroi",
+        "h0": "épaisseur de la paroi au début",
+        "sigma": "contrainte dans la paroi",
+        "K": "fermeté de la pâte, elle s’élimine",
+        "m": "raidissement à l’étirement",
+        "pace": "allure de la déformation",
+        "p": "combien la contrainte croît avec l’allure",
+        "a": "déformation du point le plus mince",
+        "u": "part dont le point est plus mince au début",
+        "q": "distance à la limite 2, divisée par p",
+        "X": "handicap du point mince ; 1 serait aucun"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dough": {
+          "safe": {
+            "title": "À partir de 2, le point mince ne s’emballe plus",
+            "setting": "Raidissement 2,0, point plus mince de 1 %, 15 g de levure, 1,5 h.",
+            "reads": "La contrainte doit croître plus vite que la paroi ne s’amincit : deux fois plus vite que la déformation.",
+            "why": "Vérifie le cœur du modèle. La page cherche le raidissement pour lequel le point mince a, en proportion, la même avance après une heure et demie qu’après une demi-heure."
+          },
+          "dissolved": {
+            "title": "0,2 L de gaz se dissolvent dans l’eau de la pâte",
+            "setting": "300 g d’eau, 30 °C, après 1 h.",
+            "reads": "La valeur du tableau en litres par litre, convertie de 0 à 30 °C : 218 mL.",
+            "why": "La page part de l’autre colonne du tableau, les grammes, et trouve 213 mL. Les 2 % d’écart viennent du tableau et de ce que la page compte avec un gaz parfait."
+          },
+          "share": {
+            "title": "Quatre fois plus grande : plus de trois quarts de gaz",
+            "setting": "Comme Hereward, 15 g de levure, 2,08 h.",
+            "reads": "Un dixième de la pâte fraîche est du gaz. À quatre fois la taille, il reste à la pâte elle-même 0,9 part sur 4.",
+            "why": "Vérifie les comptes de volumes avec ce que la source donne pour la fin de la fermentation : quatre à cinq fois la taille, 75 à 80 % de gaz."
+          },
+          "sugar": {
+            "title": "4,5 L de gaz demandent 16 g de sucre",
+            "setting": "20 g de levure, 3 h.",
+            "reads": "Une molécule de sucre donne deux molécules de gaz.",
+            "why": "Vérifie le gaz de la levure et le sucre qu’il a fallu.",
+            "step": "La mesure donne 157,7 mL pour 0,7 g de levure en trois heures, donc 4506 mL pour 20 g. Une mole de gaz occupe 24,88 L à 30 °C. Deux fois moins de moles de sucre, à 180,16 g, donnent la masse."
+          },
+          "wall": {
+            "title": "La paroi fraîche, calculée : 372 µm",
+            "setting": "Juste pétrie, 0 h.",
+            "reads": "La pâte qui revient à une bulle, répartie sur la moitié de sa surface.",
+            "why": "Vérifie le point de départ de la paroi qui s’amincit. C’est une valeur calculée : à l’endroit le plus étroit, deux bulles fraîches ne sont séparées que de 90 à 120 µm environ.",
+            "step": "Avec 100 bulles par millimètre cube et un dixième de gaz, chaque bulle a 0,001 mm³ et 0,009 mm³ de pâte autour d’elle. Chaque paroi appartient à deux bulles, donc seule la moitié de la surface compte."
+          },
+          "tear": {
+            "title": "La pâte comme Vivant se déchire à 3,6 fois sa taille",
+            "setting": "Raidissement 1,6, point plus mince de 1 %, 1,85 h.",
+            "reads": "De combien la paroi autour est étirée quand le point mince n’a plus que 30 µm.",
+            "why": "Vérifie la solution exacte, et avec elle le nombre le plus important de la page.",
+            "step": "La contrainte mesurée et la même force en chaque point donnent l’allure à laquelle la paroi s’étire pendant que le point mince s’étire. La vérification suit ce chemin en 4000 petits pas ; la page le calcule d’un coup."
+          }
+        }
+      },
+      "symbols": {
+        "dough_strain": "déformation de la paroi",
+        "dough_m": "raidissement à l’étirement",
+        "dough_h0": "épaisseur de la paroi au début",
+        "dough_sigma": "contrainte dans la paroi",
+        "dough_V": "gaz dissous à 30 °C",
+        "dough_Vw": "eau dans la pâte",
+        "dough_T": "température de la pâte",
+        "dough_T0": "température pour laquelle vaut le tableau, 0 °C",
+        "dough_four": "taille de la pâte, fraîche = 1",
+        "dough_Vmade": "gaz de la levure",
+        "dough_mz": "sucre consommé",
+        "dough_Vm": "volume d’une mole de gaz",
+        "dough_Mz": "masse d’une mole de sucre",
+        "dough_r0": "rayon de la bulle au début",
+        "dough_a": "déformation du point le plus mince",
+        "dough_q": "distance à la limite 2, divisée par p",
+        "dough_X": "handicap du point mince",
+        "dough_p": "combien la contrainte croît avec l’allure"
+      }
+    }
+  }
+}

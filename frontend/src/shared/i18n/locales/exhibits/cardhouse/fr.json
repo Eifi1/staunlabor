@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cardhouse": {
+      "at": {
+        "house": "Deux cartes à jouer s’appuient l’une contre l’autre. Ni colle ni pli : sur une nappe elles restent debout, sur une plaque de verre leurs pieds s’écartent facilement. Par-dessus viennent d’autres cartes, et sur celles-ci la paire suivante.",
+        "you": "Ici, vous construisez le château étage par étage. Vous réglez l’inclinaison des cartes et l’adhérence de la table et des cartes."
+      },
+      "view_scene": "Un château de cartes vu de côté. Les paires dont les pieds demandent plus de frottement qu’il n’y en a sont en couleur ; dessous, deux barres montrent le frottement nécessaire et le frottement disponible",
+      "view_chart": "Le coefficient de frottement nécessaire à l’étage du bas pour un à huit étages, avec sa limite et ce que donne la table",
+      "view_trick": "Une carte de l’inclinaison et du coefficient de frottement en trois zones : aucune paire ne tient, seul un château bas tient, toute hauteur tient",
+      "scene": {
+        "table": "table : il faut {{need}}, il y a {{there}}",
+        "card": "cartes : il faut {{need}}, il y a {{there}}",
+        "cards": "{{n}} cartes",
+        "height": "{{cm}} cm de haut"
+      },
+      "chart": {
+        "need": "nécessaire à l’étage du bas, à {{deg}}°",
+        "ceiling": "limite : jamais tout à fait atteinte",
+        "table": "ce que donne la table",
+        "storeys": "étages",
+        "caption": "Le frottement qu’il faut aux pieds sur la table selon le nombre d’étages. Le gros point est votre château."
+      },
+      "trick": {
+        "friction": "coefficient de frottement",
+        "any": "toute hauteur tient",
+        "low": "bas seulement",
+        "none": "pas même une paire",
+        "lean": "inclinaison par rapport à la verticale",
+        "caption": "Ligne du haut : tan θ. Ligne du bas : la moitié. Entre les deux, une paire seule tient, mais un château haut glisse. Table et cartes adhèrent ici autant l’une que l’autre."
+      },
+      "play": {
+        "title": "Construisez plus haut",
+        "hint": "Démarrez : le château grandit étage par étage. Prenez ensuite une autre table, ou redressez les cartes.",
+        "caption": "Le château debout est à l’échelle, et l’échelle change avec la hauteur. Barre : frottement nécessaire ; cadre : frottement disponible. Les flèches montrent où poussent les pieds les plus chargés. Le moment où le château glisse est calculé ; sa chute est seulement dessinée.",
+        "slippery": "Lisse, {{mu}}",
+        "middle": "Moyenne, {{mu}}",
+        "grippy": "Adhérente, {{mu}}",
+        "enough": "Assez raide",
+        "storeys": "Étages",
+        "storeys_hint": "Un château de n étages a n paires en bas.",
+        "lean": "Inclinaison des cartes",
+        "lean_hint": "Par rapport à la verticale. Au-delà de 30°, aucune carte n’atteint le faîte voisin.",
+        "table": "Coefficient de frottement de la table",
+        "table_hint": "Le plus grand frottement divisé par le poids sur le pied. Toutes les valeurs sont supposées, non mesurées.",
+        "card": "Coefficient de frottement sur les cartes",
+        "card_hint": "Pour tous les pieds posés sur une carte à plat.",
+        "need": "Nécessaire sur la table",
+        "need_note": "coefficient de frottement, étage du bas",
+        "upstairs": "Nécessaire sur les cartes",
+        "upstairs_note": "coefficient de frottement, deuxième étage",
+        "push": "Poussée vers l’extérieur",
+        "push_note": "poids de carte, pour {{press}} vers le bas",
+        "ceiling": "Limite",
+        "ceiling_note": "coefficient nécessaire quand le château monte sans fin",
+        "any": "Toute hauteur tient jusqu’à",
+        "any_note": "inclinaison, pour la table et les cartes à la fois",
+        "status": {
+          "none": "Sur cette table, pas même une paire seule ne tient : il lui faut {{bare}}, il y a {{table}}.",
+          "table": "Écroulé : l’étage du bas demande {{need}}, la table ne donne que {{table}}. Plus grand nombre d’étages qui tient ici : {{tallest}}.",
+          "card": "Écroulé bien que la table tienne : le deuxième étage demande {{upstairs}}, les cartes ne donnent que {{card}}. Plus grand nombre d’étages qui tient ici : {{tallest}}.",
+          "wide": "La paire tient : nécessaire {{need}}, disponible {{table}}. On ne peut pas monter plus haut, car aucune carte n’est assez longue.",
+          "any": "Il tient, et dans ce modèle il tiendrait à toute hauteur : il lui faut toujours moins de {{ceiling}}.",
+          "eight": "Il tient : nécessaire {{need}}, disponible {{table}}. Huit étages tiennent aussi ; cette page ne calcule pas plus haut.",
+          "last": "Il tient tout juste : nécessaire {{need}}, disponible {{table}}. Un étage de plus et il glisse.",
+          "holds": "Il tient : nécessaire {{need}}, disponible {{table}}. Plus grand nombre d’étages qui tient ici : {{tallest}}."
+        }
+      },
+      "sweet": {
+        "trick": "C’est le frottement qui fait tenir un château de cartes, et plus de poids ne l’aide pas. Le poids presse certes les pieds sur la table, mais il les écarte aussi, et cela croît plus vite. Dans un château de trois étages, les pieds de la paire du milieu, en bas, pressent 3,25 fois autant que sans charge et poussent vers l’extérieur 5,5 fois autant. C’est que le poids propre d’une carte se trouve à mi-hauteur, la charge tout en haut, au faîte.",
+        "steep": "Cette poussée a pourtant une limite. Une paire seule demande la moitié de tan θ et, quelle que soit la charge, jamais tout à fait tan θ. Si les cartes sont assez raides pour que le frottement suffise à tan θ, toute hauteur tient dans le modèle. Vous pouvez essayer : posez une carte sur une planche et inclinez-la jusqu’à ce que la carte glisse. Recommencez avec une carte posée sur une carte collée à la planche, car dès le deuxième étage les pieds reposent sur des cartes. C’est le plus petit des deux angles qui compte : les cartes peuvent pencher à peu près d’autant par rapport à la verticale, pourvu que leur tranche adhère aussi bien que leur face.",
+        "berg": "Selon Wikipédia, le bâtisseur de châteaux de cartes Bryan Berg dit qu’une tour devient plus solide à chaque carte, parce que le poids augmente le frottement à la base ; bien empilées, les cartes agiraient en outre comme des murs de contreventement. Pour des paires appuyées l’une contre l’autre, cela ne découle pas de ce modèle."
+      },
+      "model": {
+        "intro": "Deux cartes égales s’appuient l’une contre l’autre, toutes deux inclinées de θ par rapport à la verticale. Comme la gauche et la droite sont pareilles, chacune ne pousse l’autre qu’à l’horizontale. Pour chaque carte, l’autre est comme un mur lisse.",
+        "press": "Un pied porte sa propre carte et la moitié de ce qui repose sur le faîte.",
+        "turning": "Autour du pied, deux effets de rotation se compensent : les poids font tomber la carte, la poussée de l’autre carte la retient. Le pied est poussé vers l’extérieur avec la même force, et le frottement doit le retenir. La poussée R ne compte la carte elle-même que pour moitié, la charge comme un poids au faîte.",
+        "need": "Le coefficient de frottement nécessaire : poussée vers l’extérieur divisée par appui vers le bas. La longueur et le poids de la carte s’éliminent ; il ne reste que le rapport de la charge au poids d’une carte.",
+        "between": "Sans charge, la fraction vaut ½ ; quand la charge croît, elle s’approche de 1. À 25°, cela fait 0,233 pour une paire, 0,333 pour deux étages, 0,395 pour trois, 0,441 pour huit, et jamais tout à fait 0,466.",
+        "upstairs": "Aux étages supérieurs, les deux pieds d’une paire reposent sur la même carte à plat. Leur poussée ne fait que tirer sur cette carte ; seul le poids descend. Le deuxième étage demande donc aux cartes exactement ce que l’étage du bas d’un château moins haut d’un étage demande à la table. Sur une table adhérente à 0,60, le château monte ainsi à quatre étages à 25°. Au cinquième, c’est le deuxième étage qui glisse : il lui faut 0,411, les cartes donnent 0,40.",
+        "reach": "La carte à plat doit aller d’un faîte à l’autre. À 30°, deux cartes et l’espace au-dessous forment un triangle équilatéral. Aucun château de ce genre ne demande donc plus de tan 30° = 0,577.",
+        "to_ladder": "Une échelle contre un mur lisse tient exactement comme l’une de ces cartes :",
+        "to_overhang": "Sans colle aussi, mais là ce n’est pas le frottement qui décide :"
+      },
+      "computed": {
+        "down": "Le calcul va de haut en bas : du faîte libre de la paire la plus haute jusqu’aux pieds sur la table. Il n’y a pas de pas de temps.",
+        "ridge": "Sur un faîte intérieur aboutissent deux cartes à plat. Chacune apporte l’appui d’un pied et la moitié de son propre poids. Au bord il n’y en a qu’une, c’est pourquoi le milieu porte le plus.",
+        "count": "Voici combien de cartes demande un château de n étages : 2, 7, 15, 26 et ainsi de suite, 100 pour huit.",
+        "assumed": "Les coefficients de frottement 0,20, 0,35 et 0,60 pour la table et 0,40 pour les cartes sont supposés. Nous n’avons trouvé de valeur mesurée pour des cartes à jouer dans aucune source que nous ayons pu lire.",
+        "left_out": "Hors du modèle : des cartes épaisses ou qui plient, une construction de travers, les courants d’air, un coup de côté, deux bords du faîte qui glissent l’un sur l’autre, et des pieds de paires voisines qui se touchent et se soutiennent. Le modèle ne dit donc pas qu’un château très raide se renverse facilement."
+      },
+      "symbols": {
+        "N": "appui d’un pied sur son support",
+        "G": "poids d’une carte",
+        "A": "charge sur le faîte, venant d’en haut",
+        "R": "poussée du pied vers l’extérieur, égale au frottement nécessaire",
+        "L": "longueur de la carte",
+        "theta": "inclinaison de la carte par rapport à la verticale",
+        "need": "coefficient de frottement nécessaire au pied",
+        "tan": "distance du pied au milieu, divisée par la hauteur du faîte",
+        "Ai": "charge sur le faîte numéro i",
+        "Ni": "appui d’un pied de chacune des deux paires situées à gauche et à droite au-dessus de ce faîte",
+        "Z": "nombre de cartes",
+        "n": "nombre d’étages"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cardhouse": {
+          "ladder": {
+            "title": "Échelle de manuel : coefficient 0,377",
+            "setting": "Une paire sans charge, inclinée de 37° par rapport à la verticale. Cela fait 53° avec la table.",
+            "reads": "Le coefficient de frottement qu’il faut à un pied.",
+            "why": "Vérifie l’équilibre d’une carte sur une échelle calculée dans un manuel. Son mur est ce qu’est ici l’autre carte."
+          },
+          "ceiling": {
+            "title": "La limite à 25° : 0,466",
+            "setting": "Deux étages, les cartes inclinées de 25°.",
+            "reads": "Le coefficient de frottement dont s’approche un château toujours plus haut.",
+            "why": "Vérifie la limite sur une échelle sans poids avec quelqu’un tout en haut.",
+            "step": "La source demande tan α > 1/μ, avec α mesuré depuis le sol. À α = 65°, la limite est μ = 1/tan 65° = 0,466."
+          },
+          "count": {
+            "title": "Quatre étages : 26 cartes",
+            "setting": "Un château de quatre étages sur une table adhérente.",
+            "reads": "Le nombre de cartes.",
+            "why": "Vérifie le plan de construction sur la suite de nombres répertoriée pour les châteaux de cartes."
+          },
+          "second": {
+            "title": "Le deuxième étage : 0,333",
+            "setting": "Deux étages, les cartes inclinées de 25°.",
+            "reads": "Le coefficient de frottement qu’il faut à l’étage du bas.",
+            "why": "Vérifie ce qu’ajoute la première paire du dessus : 43 % de plus qu’une paire seule.",
+            "step": "Sur chacun des deux faîtes reposent une demi-carte à plat et le pied d’une carte du dessus, soit 1½ poids de carte. La fraction vaut alors 2½ sur 3½, c’est-à-dire 5/7 de tan 25°."
+          },
+          "reach": {
+            "title": "À 30°, la carte suffit tout juste",
+            "setting": "Deux étages à la plus grande inclinaison possible.",
+            "reads": "La distance d’un faîte à l’autre en longueurs de carte.",
+            "why": "Vérifie jusqu’où peuvent pencher les cartes d’un château avec des cartes à plat entre les étages.",
+            "step": "Deux cartes inclinées de 30° chacune forment avec la table un triangle équilatéral. La distance vaut donc exactement une longueur de carte."
+          },
+          "tilt": {
+            "title": "Toute hauteur tient jusqu’à 19,3°",
+            "setting": "Huit étages à 19°, table 0,35, cartes 0,40.",
+            "reads": "La plus grande inclinaison à laquelle toute hauteur tient.",
+            "why": "La compare à l’angle de frottement, auquel un objet commence à glisser sur un plan incliné.",
+            "step": "L’angle de frottement vérifie tan θ = μ. C’est le plus petit coefficient qui décide, 0,35 sur la table : 19,3°."
+          }
+        }
+      },
+      "symbols": {
+        "cardhouse_theta": "inclinaison par rapport à la verticale",
+        "cardhouse_need": "coefficient de frottement nécessaire au pied",
+        "cardhouse_mu": "coefficient de frottement disponible",
+        "cardhouse_count": "nombre de cartes",
+        "cardhouse_storeys": "nombre d’étages",
+        "cardhouse_load": "charge sur le faîte",
+        "cardhouse_weight": "poids d’une carte",
+        "cardhouse_gap": "distance d’un faîte à l’autre",
+        "cardhouse_long": "longueur d’une carte"
+      }
+    }
+  }
+}

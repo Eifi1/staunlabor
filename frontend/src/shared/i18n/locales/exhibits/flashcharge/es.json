@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flashcharge": {
+      "at": {
+        "camera": "Una cámara con flash incorporado lleva solo una pila pequeña. Después de cada destello hay que esperar unos segundos hasta que el siguiente esté listo. El destello mismo termina antes de que uno lo haya visto bien.",
+        "page": "Aquí se ve lo que ocurre durante la espera. Se calcula con los datos de una cámara desechable de unas prácticas universitarias: un condensador de 160 µF cargado a 320 V, alrededor de 1 Ω en el tubo encendido y unos 7 s de carga. Una de verdad se deja cerrada: su condensador, advierte la Universidad de Colorado, puede dar una descarga dolorosa incluso sin la pila."
+      },
+      "view_scene": "A la izquierda la pila, en el centro el condensador con su nivel, a la derecha el tubo de flash delante de su reflector. Entre ellos figura la potencia con la que se llena y se vacía",
+      "view_chart": "A la izquierda, la energía del condensador, que crece de manera uniforme durante segundos. A la derecha, la potencia en el tubo, que se apaga en fracciones de milisegundo",
+      "view_trick": "Cuatro rectángulos de igual área: 1 W durante 8 s, 2 W durante 4 s, 4 W durante 2 s, 8 W durante 1 s",
+      "play": {
+        "title": "Cargar y disparar",
+        "hint": "Dispare primero con el condensador lleno. Después dispare otra vez enseguida, antes de que vuelva a estar lleno.",
+        "flash": "Disparar",
+        "fill": "Llenar",
+        "waited": "Tiempo de carga",
+        "waited_hint": "Cuánto tiempo lleva cargándose el condensador, contado desde vacío. Está marcada la mitad del tiempo de carga.",
+        "volts": "Tensión al estar lleno",
+        "volts_hint": "A esta tensión termina la carga. El doble de tensión es cuatro veces la energía. Marcados: 160 y 320 V.",
+        "capacitance": "Capacidad del condensador",
+        "capacitance_hint": "Cuánta carga admite por voltio. Marcados: la cámara desechable con 160 µF y un flash grande con 930 µF.",
+        "power": "Potencia de carga",
+        "power_hint": "Lo que llega al condensador. La pila da más, porque el propio circuito de carga se calienta. Está marcada la cámara desechable.",
+        "tube": "Resistencia del tubo",
+        "tube_hint": "La del gas encendido. Están marcados tres tipos: 0,5 Ω para series rápidas, 1 Ω el habitual, 1,5 Ω para destellos más largos.",
+        "status": {
+          "full": "El condensador está lleno: {{e}} J.",
+          "part": "Aún no está lleno: de vacío a {{e}} J tarda {{s}} s.",
+          "empty": "El condensador está vacío, así que no hay destello. Llenarlo tarda {{s}} s.",
+          "last": "El último destello: {{e}} J en unos {{ms}} ms, es decir, {{kw}} kW.",
+          "early": "Llegó demasiado pronto y tenía solo el {{pct}} % de la energía completa."
+        },
+        "stored": "Energía en el condensador",
+        "stops": "{{n}} pasos por debajo del máximo",
+        "volts_now": "Tensión",
+        "left": "Espera restante",
+        "tau": "Duración del destello, R·C",
+        "tenth": "Por encima de un décimo del pico",
+        "mean": "Potencia del destello, E/RC",
+        "peak": "Potencia en el primer instante",
+        "amps": "con {{a}} A",
+        "squeeze": "Potencia frente a la carga",
+        "cells": "Pilas AA para la misma potencia",
+        "lamp": "Tiempo que una lámpara de 800 lúmenes tarda en dar tanta luz",
+        "caption": "El nivel muestra la energía y la carga transcurre en tiempo real. El destello está dibujado mucho más largo y suave de lo que es. El número de la derecha vale para un destello disparado ahora."
+      },
+      "chart": {
+        "fill": "Carga",
+        "flash": "Destello",
+        "caption": "A la izquierda segundos, a la derecha milisegundos. El área bajo la curva derecha es la energía ahorrada a la izquierda. Si se dispara demasiado pronto, la curva queda más baja."
+      },
+      "trick": {
+        "caption": "Todos los rectángulos tienen la misma área, y el área es la energía: 8 J. La mitad de largo significa el doble de alto."
+      },
+      "model": {
+        "intro": "Un condensador guarda carga eléctrica en dos superficies metálicas muy próximas. Un circuito eleva la pequeña tensión de la pila a unos cientos de voltios y así lo va llenando. Cuando se enciende el tubo, el gas que contiene empieza a conducir y toda la carga se precipita de golpe a través de él.",
+        "energy": "La energía guardada crece con la capacidad y con el cuadrado de la tensión.",
+        "wait": "La espera: energía dividida entre potencia de carga. Que esta potencia sea siempre la misma es una suposición de esta página.",
+        "flash": "La potencia del destello, calculada como si toda la energía llegara de manera uniforme en el tiempo R·C. En realidad fluye más al principio y menos al final.",
+        "numbers": "La cámara desechable en este modelo: con 1,2 W se reúnen 8,2 J en 6,8 s. El destello los devuelve en unos 0,16 ms, con 51 kW, y en el primerísimo instante con 102 kW. La energía es la misma las dos veces. Solo el tiempo es unas 43 000 veces menor, y por eso la potencia es otras tantas veces mayor.",
+        "early": "Si se dispara tras la mitad del tiempo de carga, solo está la mitad de la energía. En fotografía se dice: un paso menos. La tensión está ya en el 71 %, porque sube deprisa al principio y luego cada vez más despacio."
+      },
+      "computed": {
+        "circuit": "Se calculan dos circuitos sencillos: primero una fuente de potencia constante en el condensador, luego el condensador en una resistencia fija. Ambos tienen fórmulas cerradas; nada se calcula por pasos de tiempo.",
+        "filling": "Durante la carga la energía crece de manera uniforme con el tiempo, y la tensión, por tanto, con su raíz, hasta que el circuito se detiene en la tensión máxima.",
+        "emptying": "En el destello, la tensión baja a 1/e, el 37 %, en cada tiempo R·C. La potencia va con el cuadrado de la tensión y por eso cae el doble de rápido; después de R·C se ha entregado el 86 % de la energía.",
+        "battery": "Lo máximo que puede dar una pila: cuando lo que alimenta tiene la misma resistencia que ella por dentro.",
+        "values": "La capacidad, la tensión, el tubo y el tiempo de carga proceden de unas prácticas del Rensselaer Polytechnic Institute. Los 1,2 W se han calculado a partir de ellos, no se han medido. Para la pila AA se toman 1,5 V y 0,2 Ω; Energizer indica de 0,15 a 0,3 Ω para pilas nuevas, según el tamaño.",
+        "real": "Según Wikipedia, los flashes incorporados duran a plena potencia alrededor de 1 ms, unas seis veces más que aquí. Con los mismos 8,2 J la potencia sería entonces de solo unos 8 kW. También la forma es otra, pues el tubo no es una resistencia fija y los cables no dejan que la corriente suba al instante. Un ejemplo de cálculo de Wikipedia está 0,8 ms por encima de la mitad del pico y 2,2 ms por encima de un décimo, 2,7 veces más. En este modelo la relación es siempre 3,3.",
+        "left_out": "Se han omitido el encendido, la resistencia del propio condensador, la tensión que queda cuando el tubo se apaga, la pila que se agota y la electrónica que corta un destello antes de tiempo."
+      },
+      "sweet": {
+        "trick": "El condensador no crea energía, la ahorra. Si se reduce a la mitad el tiempo en que se entrega, la potencia se duplica. Del tiempo de carga de la cámara desechable a su destello hay algo más de 15 reducciones a la mitad.",
+        "battery": "¿Por qué no disparar directamente con la pila? Una pila AA puede dar como mucho unos 2,8 W, frenada por su propia resistencia. Para los 51 kW que tiene el destello en este modelo harían falta unas 18 000 pilas, todas al límite. Por eso el flash tiene que cargarse antes.",
+        "light": "El destello deslumbra, pero no es mucha luz. Según una regla práctica prudente para tubos de flash, 35 lúmenes por vatio, una lámpara de 800 lúmenes da la misma luz en 0,36 s. Solo que en ese tiempo todo lo que se mueve sale borroso.",
+        "charged": "El desfibrilador, que tiene aquí su propia página, usa el mismo truco: también ahorra primero y luego lo entrega todo en milisegundos."
+      },
+      "symbols": {
+        "E": "energía en el condensador",
+        "C": "capacidad del condensador",
+        "U": "tensión en el condensador",
+        "t": "tiempo desde el inicio de la carga",
+        "Pin": "potencia con la que se llena",
+        "Pmean": "potencia del destello",
+        "R": "resistencia del tubo encendido",
+        "P": "potencia en el tubo",
+        "U0": "tensión al disparar",
+        "tflash": "tiempo desde el disparo",
+        "Pmax": "potencia máxima de la pila",
+        "UB": "tensión de la pila",
+        "r": "resistencia interna de la pila"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashcharge": {
+          "camera": {
+            "title": "Una cámara corriente: casi 15 J",
+            "setting": "330 µF cargados a 300 V.",
+            "reads": "330 µF a 300 V, habituales en cámaras, guardan casi 15 J.",
+            "why": "Compara la energía con una cifra publicada. El cálculo exacto da 14,85 J, un 1,0 % menos que el 15 redondo."
+          },
+          "gun": {
+            "title": "Un flash grande: 60 J",
+            "setting": "930 µF a 360 V, con un tubo de 1,5 Ω y 6 W de carga, que no influyen en la energía.",
+            "reads": "El fabricante del tubo calcula 60 vatios segundo por destello; un vatio segundo es un julio.",
+            "why": "Comprueba la energía con un condensador mucho mayor. La fuente redondea: exactamente son 60,26 J, un 0,4 % más."
+          },
+          "beacon": {
+            "title": "Una baliza: un destello por segundo",
+            "setting": "100 µF, 500 V y 12,5 W de carga.",
+            "reads": "12,5 vatios segundo por destello y un destello por segundo son 12,5 W de media.",
+            "why": "Comprueba el tiempo de carga: lo que se gasta en un segundo hay que reponerlo en un segundo."
+          },
+          "tenth": {
+            "title": "Por encima de un décimo del pico: 0,1842 ms",
+            "setting": "La cámara desechable: 160 µF y 1 Ω.",
+            "reads": "La tensión cae como e elevado a −t/RC, y t₀.₁ es el tiempo en que la luz supera un décimo de su pico.",
+            "why": "Comprueba lo rápido que se apaga el destello.",
+            "step": "La potencia va con el cuadrado de la tensión, es decir, como e elevado a −2t/RC. Se llega a un décimo cuando 2t/RC = ln 10, o sea en t = 1,1513 · RC. Con RC = 0,16 ms son 0,1842 ms. Se supone que la luz sigue a la potencia."
+          },
+          "early": {
+            "title": "Un paso demasiado pronto: 226,3 V",
+            "setting": "La cámara desechable tras 3,41 s, la mitad del tiempo de carga.",
+            "reads": "Un paso menos es la mitad de la energía, y la energía va con el cuadrado de la tensión.",
+            "why": "Comprueba el curso de la carga: mitad de tiempo, mitad de energía, pero no mitad de tensión.",
+            "step": "Con potencia de carga constante, tras la mitad del tiempo está la mitad de la energía. La tensión es entonces 320 V entre √2, es decir, 226,3 V."
+          },
+          "sum": {
+            "title": "No se pierde nada: 8,192 J",
+            "setting": "La cámara desechable, del todo cargada.",
+            "reads": "Se guarda ½ · C · U²; en la descarga la tensión cae como e elevado a −t/RC.",
+            "why": "Comprueba que el destello entrega exactamente lo ahorrado.",
+            "step": "La potencia U²/R · e elevado a −2t/RC, sumada en todo el tiempo, es U²/R · RC/2 = ½ · C · U². La página la suma en 2000 pasos; se compara con ½ · 160 µF · (320 V)² = 8,192 J."
+          }
+        }
+      },
+      "symbols": {
+        "flashcharge_E": "energía en el condensador",
+        "flashcharge_C": "capacidad del condensador",
+        "flashcharge_U": "tensión máxima en el condensador",
+        "flashcharge_R": "resistencia del tubo encendido",
+        "flashcharge_t": "tiempo de carga de vacío a lleno",
+        "flashcharge_Pin": "potencia con la que se llena",
+        "flashcharge_t01": "tiempo en que la potencia supera un décimo del pico",
+        "flashcharge_Uhalf": "tensión tras la mitad del tiempo de carga",
+        "flashcharge_tflash": "tiempo desde el disparo"
+      }
+    }
+  }
+}

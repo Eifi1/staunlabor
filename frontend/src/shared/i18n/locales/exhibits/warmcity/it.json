@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "warmcity": {
+      "at": {
+        "night": "Una limpida notte d’estate. Sul prato fuori città è fresco, tra le case fa ancora caldo. Nelle città svizzere, secondo MeteoSvizzera, di notte fa fino a 5-7 °C più caldo che nei dintorni.",
+        "page": "Qui costruisce Lei la strada: quanto sono alte le case, di che cosa sono fatte, quanta acqua evapora. A sinistra c’è la città, a destra il prato, ed entrambi hanno la stessa giornata serena. Tutte le temperature sono calcolate, non misurate."
+      },
+      "view_scene": "A sinistra una strada tra due case, a destra un prato; sopra le temperature dell’aria, sotto frecce per il calore nel suolo",
+      "view_day": "Le temperature dell’aria in città, sul prato e sopra i tetti nel corso della giornata",
+      "view_causes": "Barre: di quanto ogni causa da sola riscalda l’aria a mezzanotte, e tutte insieme",
+      "scene": {
+        "town": "Città",
+        "meadow": "Prato",
+        "surface": "Superficie {{celsius}}",
+        "takes": "assorbe: {{watts}}",
+        "gives": "cede: {{watts}}"
+      },
+      "chart": {
+        "town": "Aria in città, °C",
+        "meadow": "Aria sul prato",
+        "above": "Aria sopra i tetti",
+        "hour": "Ora del giorno"
+      },
+      "causes": {
+        "stone": "Solo la pietra al posto del suolo del prato",
+        "dry": "Solo l’evaporazione che manca",
+        "walls": "Solo le case ai due lati",
+        "dark": "Solo il colore più scuro",
+        "together": "Tutto insieme: la Sua città"
+      },
+      "play": {
+        "title": "Costruisca la città",
+        "hint": "È mezzanotte. Lasci scorrere la giornata e guardi quando la pietra assorbe calore e quando lo cede. Poi provi a rendere la notte in città fresca come sul prato.",
+        "caption": "In alto l’aria, in basso il calore nel suolo, per la città muri compresi, per metro quadrato di pianta. La freccia mostra dove va. Le superfici vanno dal blu (5 °C) al rosso (45 °C).",
+        "chart_caption": "Ogni giorno è uguale al precedente. L’aria sopra i tetti è la stessa per città e prato, e qui è data.",
+        "walls": "Altezza delle case, in larghezze di strada",
+        "walls_hint": "1 significa alte quanto è larga la strada. A 0 la città è una piazza vuota di pietra.",
+        "stone": "Quanto calore accumula la pietra",
+        "stone_hint": "L’effusività termica in J/(m²·K·√s). Il mattone ha da 1000 a 1600, il calcestruzzo denso 2000, il granito da 2000 a 3000. Il suolo del prato qui ha 700.",
+        "green": "Evaporazione in città",
+        "green_hint": "Quanta parte dell’energia solare assorbita fa evaporare acqua invece di scaldare la città. Sul prato qui è il 60 %.",
+        "wind_m_s": "Vento",
+        "wind_m_s_hint": "Il vento porta via il calore più in fretta, in città come sul prato. Con 8 m/s la città iniziale a mezzanotte è più calda di soli 2,3 gradi.",
+        "sun_w_m2": "Sole a mezzogiorno",
+        "sun_w_m2_hint": "Quanto arriva a mezzogiorno su ogni metro quadrato di suolo aperto. Alle 6 e alle 18 qui è zero.",
+        "hour": "Ora",
+        "hour_hint": "0 e 24 sono mezzanotte, 12 è mezzogiorno.",
+        "midnight": "Città rispetto al prato a mezzanotte",
+        "widest": "Differenza massima",
+        "widest_at": "alle {{clock}}",
+        "stored": "Accumulato in città ogni giorno",
+        "town_share": "Città: quota della radiazione che va nella pietra",
+        "town_share_air": "una parte viene dall’aria",
+        "meadow_share": "Prato: quota che va nel suolo",
+        "sky": "Cielo visto da suolo e muri",
+        "status": {
+          "warmer": "{{clock}}: in città l’aria è più calda che sul prato, di {{gap}} gradi.",
+          "cooler": "{{clock}}: in città l’aria è più fresca che sul prato, di {{gap}} gradi.",
+          "same": "{{clock}}: in città l’aria è calda come sul prato.",
+          "takes": "Suolo e muri assorbono calore: {{watts}} W per metro quadrato di pianta.",
+          "gives": "Suolo e muri cedono calore: {{watts}} W per metro quadrato di pianta.",
+          "still": "In questo momento suolo e muri non assorbono né cedono calore."
+        }
+      },
+      "model": {
+        "intro": "Città e prato seguono lo stesso bilancio. Ogni metro quadrato di superficie assorbe sole, irradia verso il cielo, scalda o raffredda l’aria, e quel che resta va nel suolo o nel muro.",
+        "balance": "Quel che resta del sole dopo riflessione ed evaporazione, meno ciò che va al cielo, all’aria e come radiazione in più, entra nel suolo. Di notte B è negativo: il calore ritorna.",
+        "numbers": "A mezzanotte suolo e muri della città iniziale cedono 194 W per metro quadrato di pianta. Di questi, 114 si irradiano verso il cielo e 80 salgono con l’aria. Il suolo del prato cede 37 W.",
+        "sky": "Ecco quanto cielo vedono in media suolo e muri: l’apertura in alto, divisa per tutte le superfici che se la spartiscono. Anche il sole entra solo da lì.",
+        "street": "Se le case sono alte quanto è larga la strada, resta in media un terzo del cielo. In compenso, per ogni metro quadrato di pianta ci sono tre metri quadrati di pietra che di giorno assorbono calore e di notte scaldano l’aria.",
+        "air": "L’aria tra le case sta tra la temperatura delle superfici e quella dell’aria sopra i tetti. Più superficie la scalda, più si avvicina alla pietra.",
+        "mixing": "La facilità con cui l’aria passa il calore verso l’alto è scelta: m è 2 di notte e sale con il sole fino a 8 a mezzogiorno. Ne segue k = h·m/(A + m), e h cresce con il vento: 10,8 W/(m²·K) a 1 m/s.",
+        "swing": "Ecco di quanto oscilla una superficie in su e in giù quando il calore che vi entra oscilla di q al ritmo del giorno. Chi accumula di più oscilla di meno.",
+        "late": "Con 100 W/m² sono 5,9 gradi per il calcestruzzo denso e 16,8 gradi per il suolo del prato. La superficie è più calda solo 3 ore dopo che è entrato più calore."
+      },
+      "computed": {
+        "solve": "La giornata è divisa in 96 quarti d’ora e si ripete. Quanto calore entra ora nella pietra dipende dalle sue temperature in tutti i quarti d’ora precedenti; K dice quanto. Ne nascono 96 equazioni risolte insieme, una volta per la città e una per il prato.",
+        "system": "Per ogni quarto d’ora i: ciò che va nel suolo e ciò che va ad aria e cielo danno insieme quel che arriva.",
+        "chosen": "Scelto, non misurato: il 60 % dell’energia solare assorbita dal prato fa evaporare acqua. Il suo suolo accumula così poco che di giorno vi entra l’11 % della radiazione netta; la FAO calcola il 10 % sotto erba fitta. La città rimanda il 15 % della luce, il prato il 23 %. L’aria sopra i tetti oscilla tra 16 e 24 °C.",
+        "measured": "MeteoSvizzera indica per le città svizzere fino a 5-7 °C di differenza di notte; il modello parte da 4,9 gradi. Non è una prova: la facilità con cui di notte l’aria passa il calore verso l’alto è scelta in modo che l’ordine di grandezza torni.",
+        "compared": "Secondo una formula di T. R. Oke la differenza massima cresce con le case: 4,70, 7,45 e 10,20 °C quando sono alte la metà, quanto e il doppio della larghezza della strada. Senza vento il modello dà 5,1, 5,9 e 7,0. La direzione è giusta, la crescita troppo debole.",
+        "left_out": "Sono tralasciati le nuvole, il calore di scarto di riscaldamenti, traffico e climatizzatori, i tetti, l’ombra di un muro sull’altro, la rugiada e l’aria che va dalla città al prato. I muri valgono come infinitamente spessi."
+      },
+      "sweet": {
+        "answer": "Perché di giorno la città mette molto calore nel suolo e nei muri e di notte lo restituisce. Tre cose agiscono insieme: la pietra accumula più del suolo sotto l’erba, quasi non evapora acqua, e le case offrono all’aria molta superficie calda che vede poco cielo.",
+        "caption": "Ecco di quanto l’aria è più calda a mezzanotte se il prato riceve una sola proprietà della Sua città, e infine con tutte.",
+        "together": "Nella città iniziale ogni causa da sola porta meno di un grado, sommate 2,6 gradi. Quando agiscono tutte insieme sono 4,9. Si rafforzano: ciò che non evapora la pietra può accumularlo, e più muri di notte lo passano all’aria.",
+        "day": "A mezzogiorno la differenza è minore, 1,6 gradi alle 12 all’inizio: allora la pietra assorbe calore invece di cederlo, e il sole rimescola l’aria con più forza. Quanta di più, nel modello è scelto.",
+        "green": "Se in città evapora quanto sul prato, nel modello la differenza a mezzanotte scende da 4,9 a 2,3 gradi. Non sparisce del tutto, perché pietra e muri restano.",
+        "cellar": "Come il calore di un anno intero scende nel suolo:",
+        "coolroof": "E quanto può perdere una superficie verso il cielo aperto:"
+      },
+      "symbols": {
+        "psi": "la parte di cielo che una superficie vede in media",
+        "mu": "l’effusività termica: quanto calore accumula il materiale",
+        "omega": "il ritmo del giorno, 2π diviso 86 400 s",
+        "H": "l’altezza delle case",
+        "b": "la larghezza della strada",
+        "B": "il calore che entra nel suolo o nel muro",
+        "dT": "di quanto oscilla in su e in giù la temperatura della superficie",
+        "q": "di quanto oscilla il calore che entra nella superficie",
+        "a": "la parte di luce rimandata",
+        "e": "la parte del resto che fa evaporare acqua",
+        "S": "il sole su suolo aperto",
+        "L": "ciò che una superficie calda come l’aria perde verso tutto il cielo sereno; qui 80",
+        "k": "il calore che sale attraverso l’aria per ogni grado",
+        "r": "la radiazione termica in più per ogni grado, 5,4",
+        "T": "la temperatura della superficie",
+        "T0": "la temperatura dell’aria sopra i tetti",
+        "A": "la superficie di suolo e muri per metro quadrato di pianta",
+        "TL": "la temperatura dell’aria tra le case o sull’erba",
+        "m": "la facilità con cui l’aria passa calore verso l’alto, rispetto allo scambio su un metro quadrato di superficie",
+        "K": "quanto un riscaldamento nel quarto d’ora j cambia il flusso di calore nel quarto d’ora i, con μ = 1",
+        "theta": "di quanto la superficie è più calda di 20 °C",
+        "G": "ciò che entrerebbe se la superficie fosse a 20 °C"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "warmcity_psi": "la parte di cielo che una superficie vede in media",
+        "warmcity_mu": "l’effusività termica: quanto calore accumula il materiale",
+        "warmcity_omega": "il ritmo del giorno, 2π diviso 86 400 s",
+        "warmcity_H": "l’altezza delle case",
+        "warmcity_b": "la larghezza della strada",
+        "warmcity_B": "il calore che entra nel suolo o nel muro",
+        "warmcity_dT": "di quanto oscilla in su e in giù la temperatura della superficie",
+        "warmcity_q": "di quanto oscilla il calore che entra nella superficie",
+        "warmcity_Q": "la radiazione netta: sole assorbito meno radiazione termica persa",
+        "warmcity_g": "la parte che ne va nel suolo",
+        "warmcity_dTmax": "la differenza massima tra città e campagna",
+        "warmcity_t": "di quanto più tardi la superficie è più calda",
+        "warmcity_P": "la durata di un giorno, 24 h",
+        "warmcity_psib": "la parte di cielo vista dalla strada",
+        "warmcity_psiH": "la parte di cielo vista da un muro"
+      },
+      "cases": {
+        "warmcity": {
+          "grass_day": {
+            "title": "Sotto l’erba, di giorno: 10 %",
+            "setting": "Il prato nella giornata iniziale: 850 W/m² di sole a mezzogiorno, 1 m/s di vento.",
+            "reads": "Quanta radiazione netta entra nel suolo dall’alba al tramonto.",
+            "why": "Verifica che il suolo del prato sia scelto bene: è stato adattato a questa regola pratica della FAO."
+          },
+          "grass_night": {
+            "title": "Sotto l’erba, di notte: 50 %",
+            "setting": "Il prato nella giornata iniziale: 850 W/m² di sole a mezzogiorno, 1 m/s di vento.",
+            "reads": "Quanta parte del calore irradiato di notte viene dal suolo.",
+            "why": "Verifica la notte del prato, per cui nulla è stato adattato. Con il 56 % il modello è un po’ sopra la regola."
+          },
+          "oke": {
+            "title": "La formula di Oke: 7,45 °C",
+            "setting": "La città iniziale senza vento, case alte quanto è larga la strada.",
+            "reads": "La differenza massima tra città e prato nel corso della giornata.",
+            "why": "Verifica l’ordine di grandezza con una formula per città reali. Con 5,9 °C il modello resta sotto; gli manca per esempio il calore di scarto."
+          },
+          "swing": {
+            "title": "Calcestruzzo a 100 W/m²: 5,9 gradi su e giù",
+            "setting": "La città iniziale: case alte quanto è larga la strada, calcestruzzo denso, 1 m/s di vento, 850 W/m² di sole.",
+            "reads": "La parte della temperatura della superficie che oscilla una volta al giorno, per ogni 100 W/m² che oscillano dentro e fuori dalla pietra.",
+            "why": "Verifica che le 96 equazioni facciano accumulare la pietra correttamente: la formula vale per un corpo infinitamente spesso."
+          },
+          "lag": {
+            "title": "Tre ore in ritardo",
+            "setting": "La città iniziale: case alte quanto è larga la strada, calcestruzzo denso, 1 m/s di vento, 850 W/m² di sole.",
+            "reads": "Quanto tempo dopo l’afflusso più forte la superficie è più calda, nella parte che oscilla una volta al giorno.",
+            "why": "Verifica il ritardo che ha ogni pietra spessa, che accumuli bene o male: un ottavo del giorno."
+          },
+          "sky": {
+            "title": "Un terzo del cielo: 33,3 %",
+            "setting": "La città iniziale: case alte quanto è larga la strada, calcestruzzo denso, 1 m/s di vento, 850 W/m² di sole.",
+            "reads": "La parte di cielo che strada e muri vedono in media.",
+            "why": "Verifica la formula breve 1/(1 + 2H/b) per un’altra via: punto per punto, secondo l’angolo aperto verso il cielo.",
+            "step": "La fonte dà la vista dal centro della strada. Qui si fa la media su 20 000 punti: la strada vede il 41,4 %, ogni muro il 29,3 %. La strada e i due muri sono uguali, quindi (41,4 + 2 · 29,3) / 3 = 33,3 %."
+          }
+        }
+      }
+    }
+  }
+}

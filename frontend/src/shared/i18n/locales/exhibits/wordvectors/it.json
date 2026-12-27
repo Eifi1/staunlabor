@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "wordvectors": {
+      "words": {
+        "king": "re",
+        "queen": "regina",
+        "prince": "principe",
+        "princess": "principessa",
+        "man": "uomo",
+        "woman": "donna",
+        "boy": "ragazzo",
+        "girl": "ragazza",
+        "pawn": "pedone"
+      },
+      "near": {
+        "crown": "corona",
+        "throne": "trono",
+        "castle": "castello",
+        "father": "padre",
+        "brother": "fratello",
+        "mother": "madre",
+        "sister": "sorella",
+        "house": "casa",
+        "work": "lavoro",
+        "bread": "pane",
+        "school": "scuola",
+        "game": "gioco",
+        "chess": "scacchi",
+        "board": "scacchiera"
+      },
+      "result": "risultato",
+      "view": "Mappa delle nove parole per {{question}}, risposta: {{answer}}",
+      "view_likeness": "Somiglianza di ogni parola con {{question}}",
+      "at": {
+        "words": "Nove parole sono davanti a lei come punti: re, regina, uomo, donna e altre cinque. Ne sceglie tre e fa i conti con loro, per esempio re − uomo + donna.",
+        "counts": "Il calcolo non sa che cosa sia un re. Ha solo un breve testo e conta quali parole vi stanno una accanto all’altra. Dove cade il risultato?"
+      },
+      "play": {
+        "title": "Calcolare con le parole",
+        "hint": "Scelga tre parole. La prima meno la seconda più la terza dà un punto nuovo, e si cerca la parola che gli somiglia di più.",
+        "other": "Un altro calcolo",
+        "again": "Torna all’inizio",
+        "map": "Le due frecce sono lunghe uguali e puntano nella stessa direzione: dalla seconda parola alla prima, poi di nuovo a partire dalla terza. Il cerchio segna la risposta. Più un punto è pallido, più in realtà sta lontano sopra o sotto questo foglio.",
+        "map_alone": "Senza calcolo: si cerca la parola che somiglia di più alla prima. Il cerchio segna la risposta. Più un punto è pallido, più in realtà sta lontano sopra o sotto questo foglio.",
+        "bars": "Somiglianza di ogni parola con {{question}}. 1 vuol dire stesse proporzioni di vicine, 0 né simile né opposta. Sotto 0 prevalgono le vicine sottratte. In pallido le parole della domanda, che non valgono come risposta.",
+        "bars_open": "Somiglianza di ogni parola con {{question}}. 1 vuol dire stesse proporzioni di vicine, 0 né simile né opposta. Sotto 0 prevalgono le vicine sottratte. Valgono anche le parole della domanda.",
+        "a": "Prima parola",
+        "b": "meno",
+        "c": "più",
+        "rule": "Che cosa vale come risposta",
+        "rules": {
+          "usual": "Tutte tranne le tre parole",
+          "open": "Tutte e nove le parole",
+          "alone": "Senza calcolo: solo la prima"
+        },
+        "chess": "Righe sugli scacchi",
+        "chess_hint": "Tante volte re compare nel testo anche come pezzo degli scacchi, oltre alle sue altre 4 righe.",
+        "bars_alone": "Somiglianza di ogni parola con {{question}}. 1 vuol dire stesse proporzioni di vicine, 0 niente in comune. In pallido le parole della domanda, che non valgono come risposta."
+      },
+      "status": {
+        "answer": "{{question}}: la più simile è {{answer}} ({{value}}).",
+        "alone": "Senza calcolo, solo {{question}}: la più simile è {{answer}} ({{value}}).",
+        "barred": "Ancora più simile sarebbe {{first}}, una parola della domanda, che non vale.",
+        "own": "La parola {{first}} è già nella domanda."
+      },
+      "text": {
+        "title": "Il testo e i suoi numeri",
+        "hint": "Ogni numero dice quante volte la vicina a sinistra compare nelle righe della parola. Il conto si fa riga per riga.",
+        "table": "Le vicine delle parole e il risultato",
+        "neighbour": "Vicina",
+        "lines": "Il testo intero: lo abbiamo inventato. Ogni riga è fatta di una delle nove parole e di tre vicine, come se da una frase si fossero cancellate le parole piccole.",
+        "chess": "{{times}} × {{line}}"
+      },
+      "score": {
+        "usual": "Senza le tre parole della domanda",
+        "open": "Con tutte e nove le parole ammesse",
+        "alone": "Senza calcolo, solo con la prima parola",
+        "of": "{{right}} su {{all}}"
+      },
+      "sweet": {
+        "count": "Le parole diventano numeri contando le loro vicine. Nel nostro testo re compare 3 volte con corona, 3 volte con trono e mai con madre. Le parole in compagnia simile ricevono numeri simili.",
+        "direction": "Se da re si toglie uomo, resta soprattutto ciò che ha solo il re: corona, trono, castello. Questa differenza è una direzione. Facendo la stessa strada a partire da donna, nel nostro testo si arriva vicino a regina.",
+        "ours": "Che funzioni così bene dipende anche dal nostro testo. È inventato, e più ordinato di qualsiasi testo vero.",
+        "caption": "Tanti di 72 calcoli di questo tipo riescono. Righe sugli scacchi nel testo: {{lines}}.",
+        "score": "Le barre svelano un piccolo imbroglio. Senza scacchi nel testo sono giusti 67 calcoli su 72, ma solo perché le tre parole della domanda non valgono come risposta. Se si ammettono, sono 50. E senza alcun calcolo, solo con la parola più simile alla prima, 32 sono già giusti.",
+        "real": "Con testi veri conta ancora di più: in uno studio del 2016, senza questo divieto, nel 98 % dei casi la più vicina era una delle parole della domanda.",
+        "two": "E qui ogni parola ha un solo punto, anche se significa due cose. Se re compare come pezzo degli scacchi in 3 righe, la risposta non è più regina, ma principessa. Da 4 righe in poi è pedone."
+      },
+      "model": {
+        "company": "Dietro c’è un’idea della linguistica: le parole che compaiono in contesti simili hanno significati simili. Nel 1957 John Rupert Firth scrisse che una parola si riconosce dalla compagnia che frequenta. In questa pagina le vicine possibili sono 14, quindi ogni parola ha 14 numeri.",
+        "reckon": "Il conto si fa per ogni vicina separatamente. Per corona, ad esempio: re 3, uomo 0, donna 0, fa 3. Per madre: 0 − 0 + 3 = 3.",
+        "likeness": "Vale come risposta la parola con la somiglianza maggiore. È il coseno dell’angolo tra le due file di numeri, pensate come frecce dal punto zero. Così nel confronto non importa quante volte una parola compare, ma solo la proporzione delle sue vicine. Perciò la risposta non è sempre il punto più vicino sulla mappa.",
+        "history": "Il calcolo divenne noto nel 2013 con un lavoro di Tomáš Mikolov, Wen-tau Yih e Geoffrey Zweig. Lì una rete neurale aveva imparato i numeri da 320 milioni di parole di notiziari, fino a 1600 per ogni parola. Di 8000 domande di grammatica di questo tipo il metodo ne risolse quasi il 40 %.",
+        "bias": "Con i testi si imparano anche i loro pregiudizi. Nel 2016 fece il giro un esempio in inglese: uomo sta a programmatore come donna sta a casalinga. Un lavoro del 2020 lo ha verificato. Se le parole della domanda possono rispondere, esce di nuovo programmatore. In quei numeri i pregiudizi ci sono comunque, ma questo calcolo li misura male.",
+        "real": "Nei testi veri le parole frequenti stanno accanto a quasi tutto. Perciò lì si dà più peso alle vicine insolite, oppure si lascia che un programma cerchi numeri con cui prevedere bene le vicine di una parola.",
+        "babble_link": "Anche qui si conta solo ciò che sta vicino, lettere invece di parole:",
+        "recommender_link": "Qui si calcola con la somiglianza tra persone:"
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale, solo contare, sommare e confrontare. Ogni modifica viene ricalcolata subito nel browser, dalle righe del testo fino alla mappa.",
+        "sheet": "Nessuno può disegnare punti con 14 numeri. La mappa è quindi il foglio piano su cui stanno le tre parole della domanda. Ci sta anche il risultato, e le due frecce sono esatte. Tutte le altre parole si vedono in verticale, dall’alto.",
+        "questions": "I 72 calcoli nascono da otto parole, senza pedone. In ognuno due coppie differiscono allo stesso modo: maschile e femminile, di corte o no, adulto e bambino. È giusta la parola che combacia secondo questi tratti.",
+        "left_out": "Sono tralasciati i pesi per le vicine insolite, le parole piccole come «il» ed «e», l’ordine nella frase e l’apprendimento dei numeri da grandi quantità di testo."
+      },
+      "symbols": {
+        "z": "fila di numeri del risultato, uno per vicina",
+        "a": "fila di numeri della prima parola",
+        "b": "fila di numeri della seconda parola, che si sottrae",
+        "c": "fila di numeri della terza parola, che si aggiunge",
+        "w": "somiglianza, da −1 a 1",
+        "u": "fila di numeri della parola che si confronta o si disegna",
+        "xy": "posto sulla mappa verso destra e verso l’alto, in numero di vicine",
+        "e1": "direzione di lunghezza 1 dalla seconda parola alla terza",
+        "e2": "direzione di lunghezza 1 sul foglio, perpendicolare a quella, verso la prima parola"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wordvectors": {
+          "royal": {
+            "title": "Re e regina: 0,75",
+            "setting": "Prima parola re, senza calcolo, 0 righe sugli scacchi.",
+            "reads": "Le vicine comuni moltiplicate e sommate, divise per le due lunghezze.",
+            "why": "Verifica il conteggio e il coseno. A mano: corona 3 · 3, trono 3 · 2, castello 2 · 3, in tutto 21. I quadrati di ogni fila danno 28, quindi 21/28 = 0,75."
+          },
+          "nothing": {
+            "title": "Re e pedone: niente in comune",
+            "setting": "Prima parola re, senza calcolo, 0 righe sugli scacchi.",
+            "reads": "Senza vicine comuni le due frecce sono perpendicolari.",
+            "why": "Verifica il caso limite. Pedone sta con scacchi, scacchiera, gioco e casa; re, senza righe sugli scacchi, con nessuna di queste."
+          },
+          "chess": {
+            "title": "Quattro righe di scacchi: re somiglia a pedone",
+            "setting": "Prima parola re, senza calcolo, 4 righe sugli scacchi.",
+            "reads": "Ogni riga aggiunge a re uno scacchi, uno scacchiera e un gioco.",
+            "why": "Verifica che le righe nuove contino. A mano: 4 · 4 + 4 · 4 + 4 · 3 = 44, i quadrati 28 + 48 = 76 e 42, quindi 44/√(76 · 42) = 0,779."
+          },
+          "queen": {
+            "title": "Re − uomo + donna e regina: 0,88",
+            "setting": "Re − uomo + donna, 0 righe sugli scacchi.",
+            "reads": "Prima si calcola per ogni vicina, poi si confronta con regina.",
+            "why": "Verifica l’intero calcolo. A mano: i quadrati del risultato danno 36, quelli di regina 28. In comune ci sono 9 + 6 + 6 + 6 + 1 = 28, quindi 28/√(36 · 28) = 0,882."
+          },
+          "flip": {
+            "title": "Tre righe di scacchi: resta solo 2/3",
+            "setting": "Re − uomo + donna, 3 righe sugli scacchi.",
+            "reads": "La somiglianza con regina cala a ogni riga sugli scacchi.",
+            "why": "Verifica il punto in cui la risposta cambia. A mano: 28/√(63 · 28) = 2/3. Principessa è allora in testa con 0,70.",
+            "step": "Con n righe il risultato ha n volte scacchi, scacchiera e gioco, che prima erano 0. I quadrati crescono da 36 a 36 + 3n². Regina non ha nessuna di queste vicine, quindi sopra resta 28."
+          },
+          "sheet": {
+            "title": "Da uomo a re: 6,78 sulla mappa",
+            "setting": "Re − uomo + donna, 0 righe sugli scacchi.",
+            "reads": "La distanza sulla mappa è la distanza tra le due file di numeri.",
+            "why": "Verifica che la mappa non deformi questo tratto. A mano: √(9 + 9 + 4 + 1 + 9 + 9 + 4 + 1) = √46 = 6,78.",
+            "step": "Le due parole stanno sul foglio della mappa. La strada dall’una all’altra non lo lascia, quindi la sua lunghezza resta uguale."
+          }
+        }
+      },
+      "symbols": {
+        "wordvectors_w": "somiglianza, da −1 a 1",
+        "wordvectors_u": "fila di numeri della parola confrontata",
+        "wordvectors_z": "fila di numeri del punto cercato",
+        "wordvectors_n": "numero di righe sugli scacchi",
+        "wordvectors_d": "distanza tra le due parole, in numero di vicine",
+        "wordvectors_a": "numero della vicina i per la prima parola",
+        "wordvectors_b": "numero della vicina i per la seconda parola"
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "superball": {
+      "view_table": "A table from the side, a ball flying under it and bouncing off the floor and the tabletop",
+      "view_bars": "Bars for the speed along the floor and the speed of the ball’s edge, at the throw and after each bounce",
+      "view_touch": "The ball at three bounces: the speed of the touching point before and after",
+      "bars": {
+        "hand": "Throw",
+        "floor": "Floor",
+        "table": "Table",
+        "along": "Speed along the floor, m/s",
+        "edge": "Speed of the edge from the spin, m/s",
+        "caption": "Bars up: to the right, under the table, and topspin. Down: back, and backspin. Shown are the throw and at most three bounces."
+      },
+      "touch": {
+        "caption": "A ball with grip 1, thrown without spin. At the surface the speed of the touching point, dashed before, solid after. Inside the ball its own speed after. All numbers are multiples of its speed along the floor at the throw."
+      },
+      "at": {
+        "table": "You throw a super ball down at a slant, so that it flies under a table. It bounces off the floor, then off the underside of the tabletop, then off the floor again.",
+        "guess": "Guess first: does it fly out on the other side, or does it come back?"
+      },
+      "play": {
+        "title": "Throw it under the table",
+        "hint": "Guess where the ball comes out, then start. Afterwards compare it with the smooth ball.",
+        "now": "Along the floor:",
+        "hand": "Hand",
+        "caption": "Seen from the side. The dashed circle shows where the hand lets the ball go. The ball is drawn larger than it is, so that its spin can be seen.",
+        "kind": "Ball",
+        "grip": "Grip",
+        "grip_hint": "How much of the touching point’s speed a bounce turns round. 1: all of it. 0: the ball rolls off. −1: it is perfectly smooth and nothing changes.",
+        "lift": "Bounciness",
+        "lift_hint": "How much of the speed across the surface is left after a bounce.",
+        "spin": "Spin at the throw",
+        "spin_hint": "Turns a second. Plus is topspin, minus is backspin.",
+        "angle": "Angle downwards",
+        "speed": "Speed of the throw",
+        "along_tile": "Speed along the floor, against the throw",
+        "bounces_tile": "Bounces",
+        "deepest_tile": "Farthest under the table",
+        "end_spin_tile": "Spin at the end",
+        "kept_tile": "Energy left",
+        "friction_tile": "Friction coefficient needed",
+        "kinds": {
+          "real": "Super ball",
+          "ideal": "Ideal",
+          "smooth": "Perfectly smooth"
+        },
+        "status": {
+          "guess": "The ball is in the hand. Where does it come out?",
+          "running": "The ball is on its way.",
+          "back": "After bounce number {{bounces}} the ball comes back. It flies at {{speed}} m/s along the floor and is {{height}} cm high at the table’s edge.",
+          "through": "After bounce number {{bounces}} the ball flies out on the other side, at {{speed}} m/s along the floor and {{height}} cm high.",
+          "stays": "After {{bounces}} bounces the ball is still under the table. It is not followed any further here."
+        }
+      },
+      "model": {
+        "intro": "What matters is the point where the ball touches the surface. It moves differently from the ball as soon as the ball spins.",
+        "touch": "On the floor the ball touches with its underside. Topspin moves that backwards, hence the minus. Under the tabletop it touches with its top, and topspin moves that forwards, hence the plus.",
+        "reversed": "The bounce turns the speed of this point round. The grip says how much of it comes back.",
+        "grip": "Grip 1 would mean perfectly rough and elastic. At grip 0 the touching point stands still after the bounce and the ball rolls off. At grip −1 it slides on as before.",
+        "kept": "Friction acts exactly at the touching point. It cannot turn anything about that point, so the angular momentum about it stays the same. What the ball loses in speed it gains in spin.",
+        "after": "Together the two give the speed and the spin after every bounce.",
+        "numbers": "An ideal ball without spin keeps 43 % of its speed along the floor after the first bounce. After the table it flies backwards at 63 %, after the third bounce at 97 %. This page’s super ball with grip 0.76 comes back at 67 %. In the model a ball without spin turns round under the table once its grip is above about 0.36.",
+        "real": "The physicist Rod Cross measured the grip of 0.76 on a super ball. For a tennis ball he found values from −0.51 to +0.24, depending on the angle and the friction. This page uses the same grip for every bounce. A real ball may slide when it lands at a flat angle, and then it turns round less well.",
+        "bounce_link": "How a ball bounces that only goes up and down:"
+      },
+      "computed": {
+        "system": "Between two bounces the ball flies on a parabola and its spin stays. That is why no time steps are needed: every bounce has a ready formula.",
+        "flight": "The height tells when the ball reaches the tabletop or the floor. There its speed up or down turns round as well. By its maker’s word a super ball bounces 92 % as high each time as the time before. That gives a bounciness of 0.96.",
+        "ideal": "This is how it goes for the ideal ball without spin: at the throw, after the floor, after the table, after the floor. Minus means back.",
+        "friction": "For the touching point not to slip away, there has to be enough friction. With the starting values the friction coefficient must be at least 0.52, for a throw at 30° already about 1. The model does not check whether your floor has that.",
+        "left_out": "Assumed are 70 cm of room under the table, a table 1.6 m long, a solid ball 5 cm across and a hand 45 cm above the floor, right at the table’s edge. Left out are the air, the table’s legs, its rim, throws to the side and the short time for which the ball is squashed."
+      },
+      "sweet": {
+        "answer": "A rough, elastic ball comes back because every bounce turns round the motion of the point that is touching. Under the table that is enough to turn the whole ball round.",
+        "steps": "1. The floor throws the underside back. The ball gets slower and gains topspin. 2. At the table it touches with its top. Because of the spin, the top runs forwards faster than the ball itself. Turned round, it pulls the whole ball backwards. 3. On the floor the new spin pushes the ball back once more.",
+        "rubber": "For this the rubber has to grip, give way along the surface and spring back. A perfectly smooth ball gains no spin. It flies out on the other side."
+      },
+      "symbols": {
+        "s": "speed of the touching point along the surface",
+        "v": "speed of the ball along the floor, to the right positive",
+        "R": "radius of the ball",
+        "omega": "angular velocity, topspin positive",
+        "sides": "bounce on the floor, bounce under the tabletop",
+        "s_both": "speed of the touching point, before and after",
+        "ex": "grip, the coefficient of restitution along the surface",
+        "v_both": "speed of the ball along the floor, before and after",
+        "omega_both": "angular velocity, before and after",
+        "pm": "plus on the floor, minus at the table",
+        "share": "share of m·R² that is a solid ball’s moment of inertia",
+        "xy": "place of the ball’s centre, along the floor and in height",
+        "xy0": "place at the last bounce",
+        "t": "time since the last bounce",
+        "w": "speed upwards, as the flight begins",
+        "w_both": "speed upwards on landing and after the bounce",
+        "g": "acceleration of free fall",
+        "ey": "bounciness, the coefficient of restitution across the surface",
+        "v0": "speed along the floor at the throw"
+      }
+    },
+    "checks": {
+      "cases": {
+        "superball": {
+          "grip": {
+            "title": "The measured grip: 0.76",
+            "setting": "This page’s super ball, thrown without spin.",
+            "reads": "The coefficient of restitution along the surface: the touching point’s speed after over the one before, with the sign turned round.",
+            "why": "Checks whether the first bounce turns the touching point round as far as Cross measured."
+          },
+          "twice": {
+            "title": "Ideal means twice the spin",
+            "setting": "An ideal ball against one that rolls after the bounce.",
+            "reads": "A perfectly elastic ball spins twice as fast after the bounce as one with grip 0.",
+            "why": "Checks the spin after the first bounce at grip 1 against the one at grip 0."
+          },
+          "billiard": {
+            "title": "Backwards after the table: −0.633",
+            "setting": "An ideal ball without spin, after floor and table.",
+            "reads": "This is how motion and spin are exchanged in a bounce without slipping. W is the weighted speed of the edge; its sign changes between floor and table.",
+            "why": "Checks the speed after the second bounce with a formula from mathematics. By hand: 9/49 − 40/49 = −31/49."
+          },
+          "energy": {
+            "title": "The ideal ball loses no energy",
+            "setting": "An ideal ball, from the throw to the table’s edge.",
+            "reads": "Flight, spin and height together: the sum stays the same.",
+            "why": "Checks that three bounces only share the energy out anew. Garwin’s ball keeps its kinetic energy, so the result has to be 1."
+          },
+          "height": {
+            "title": "Every bounce 92 % as high",
+            "setting": "This page’s super ball at its first bounce.",
+            "reads": "The height goes with the square of the speed upwards.",
+            "why": "Checks the bounciness against the maker’s word. The page rounds √0.92 to 0.96, which gives 0.9216."
+          },
+          "third": {
+            "title": "After three bounces: 97 % back",
+            "setting": "An ideal ball without spin, after floor, table and floor.",
+            "reads": "Two things stay the same at every bounce: the angular momentum about the touching point and the energy. Plus holds on the floor, minus at the table.",
+            "why": "Checks the answer to the page’s question in another way. By hand: −333/343 = −0.971.",
+            "step": "Garwin’s abstract only says that the ball returns to the hand. Here the two conditions, angular momentum and energy, are solved for every bounce. There are always exactly two solutions: the state before and the state after."
+          }
+        }
+      },
+      "symbols": {
+        "superball_ex": "grip, the coefficient of restitution along the surface",
+        "superball_s": "speed of the touching point, before and after",
+        "superball_v": "speed of the ball along the floor",
+        "superball_R": "radius of the ball",
+        "superball_omega": "angular velocity of the ball",
+        "superball_omega1": "angular velocity after the bounce",
+        "superball_u": "speed along the surface, before and after",
+        "superball_W": "speed of the edge times γ, before and after",
+        "superball_cs": "numbers of the map, 3/7 and 0.904 for a solid ball",
+        "superball_gamma": "square root of the solid ball’s share 2/5",
+        "superball_E": "energy of the ball, before and after",
+        "superball_m": "mass of the ball",
+        "superball_w": "speed up or down",
+        "superball_g": "acceleration of free fall",
+        "superball_y": "height of the ball’s centre",
+        "superball_h": "height of the bounce, before and after",
+        "superball_ey": "bounciness, the coefficient of restitution across the surface"
+      }
+    }
+  }
+}

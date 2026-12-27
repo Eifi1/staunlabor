@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "routefinder": {
+      "at": {
+        "town": "Vous voyez une ville d’en haut : 357 carrefours, trois larges axes de transit, une rivière avec trois ponts. D’innombrables chemins mènent de A à B. Lequel est le plus rapide ?",
+        "try": "Laissez l’ordinateur chercher, une fois également de tous les côtés, une fois avec un but. Faites glisser A et B ailleurs, ou touchez une rue pour la fermer."
+      },
+      "view_plan": "Plan de la ville vu d’en haut avec les carrefours examinés et le chemin trouvé",
+      "view_chart": "Part des carrefours examinés sans but et avec but, pour quatre vitesses des axes de transit",
+      "scene": {
+        "start": "Départ A. À déplacer avec les flèches du clavier.",
+        "goal": "Arrivée B. À déplacer avec les flèches du clavier."
+      },
+      "chart": {
+        "even": "également",
+        "aimed": "avec un but",
+        "axis": "axes de transit, km/h",
+        "caption": "Part de tous les carrefours que la recherche examine, en moyenne sur 60 trajets dans cette ville avec sa rivière."
+      },
+      "play": {
+        "title": "Chercher le chemin le plus rapide",
+        "hint": "Faites glisser A ou B, touchez une rue, ou laissez la recherche avancer pas à pas.",
+        "method": "Recherche",
+        "methods": {
+          "even": "Également",
+          "aimed": "Avec un but",
+          "hasty": "À la hâte"
+        },
+        "rule": {
+          "even": "C’est toujours le tour du carrefour atteint le plus tôt depuis le départ.",
+          "aimed": "Au temps depuis le départ s’ajoute une estimation du reste : comme si tout était axe de transit jusqu’au but. Elle n’est jamais trop longue.",
+          "hasty": "L’estimation compte le reste à 30 km/h, la vitesse des petites rues. Elle peut être trop longue, sauf si l’on roule partout à 30 km/h."
+        },
+        "caption": "Bleu : carrefours examinés, les premiers en plus soutenu. Trait épais : le chemin trouvé. Croix : rue fermée. Un pâté de maisons mesure 500 m.",
+        "fast": "Vitesse des axes de transit, km/h",
+        "river": "Rivière",
+        "river_hint": "Trois ponts seulement la traversent.",
+        "block": "Fermer une rue du chemin",
+        "clear": "Rouvrir toutes les rues",
+        "table": {
+          "search": "Recherche",
+          "looked": "Carrefours",
+          "min": "min",
+          "km": "km",
+          "note": "Le même trajet avec les trois recherches. La ville a {{all}} carrefours."
+        },
+        "status": {
+          "running": "La recherche est en cours.",
+          "waiting": "La recherche est arrêtée.",
+          "none": "Aucun chemin ne mène au but. Carrefours examinés : {{looked}}.",
+          "found": "Trouvé : {{min}} min, {{km}} km. Carrefours examinés : {{looked}}.",
+          "slower": "Le chemin le plus rapide ne prend que {{min}} min.",
+          "lucky": "Cette fois, c’est un chemin des plus rapides.",
+          "longer": "Le chemin le plus court ne fait que {{km}} km, mais il n’est pas plus rapide."
+        }
+      },
+      "model": {
+        "intro": "Pour l’ordinateur, la ville est un réseau de carrefours et de rues. Chaque rue coûte du temps : sa longueur divisée par la vitesse. On cherche le chemin dont la somme est la plus petite. Edsger Dijkstra a décrit cette recherche en 1959.",
+        "settle": "Chaque carrefour retient le temps le plus court trouvé jusqu’ici depuis le départ. L’ordinateur prend toujours celui dont le temps est le plus petit et examine de là tous ses voisins.",
+        "why": "Le temps du carrefour choisi est alors définitif. Tout autre chemin jusqu’à lui passerait par un carrefour qui n’est pas atteint plus tôt. Quand vient le tour du but, le chemin le plus rapide est trouvé. Le long des axes de transit, l’encre court devant.",
+        "aim": "Avec un but, le temps depuis le départ ne compte pas seul. S’y ajoute le temps des pâtés de maisons qui manquent au moins jusqu’au but, à une vitesse estimée. Si c’est la plus élevée de la ville, l’estimation n’est jamais trop longue, et le chemin trouvé est à coup sûr l’un des plus rapides.",
+        "area": "Si toutes les rues sont aussi rapides et que le bord de la ville est loin, la recherche égale remplit une surface, la recherche avec but trace une ligne. Pour 5 pâtés de maisons tout droit, c’est 42 carrefours contre 6.",
+        "hasty": "Qui estime le reste trop lent cherche le plus souvent encore moins, mais le chemin peut durer plus longtemps. Au pire, il dure autant de fois plus longtemps que l’estimation est trop lente.",
+        "hasty_numbers": "Pour le trajet du début, la recherche à la hâte n’examine que 17 carrefours. Son chemin traverse la ville et dure 16 minutes au lieu de 11,5. Au pire, ce serait ici 2,7 fois plus.",
+        "others": "À voir aussi :"
+      },
+      "computed": {
+        "system": "Aucune équation différentielle ici. L’ordinateur va de carrefour en carrefour et tient une liste de ceux qui sont ouverts. Le même calcul sert aux trois recherches ; seule l’estimation change.",
+        "exact": "Chaque rue prend ici un nombre entier de demi-secondes : des chemins aussi rapides le sont donc vraiment. En cas d’égalité, le but passe d’abord, puis le carrefour le plus proche de lui. Le nombre de carrefours examinés dépend aussi de cette règle.",
+        "average": "Les barres de l’astuce sont des moyennes sur 60 trajets fixes dans cette seule ville. Une autre ville donnerait d’autres nombres.",
+        "sources": "La page s’appuie sur l’article de Dijkstra de 1959, sur Wikipédia pour la recherche avec but (A*, lire « A étoile ») et sur la synthèse de Hannah Bast et d’autres, « Route Planning in Transportation Networks » (2015).",
+        "left_out": "Laissés de côté : les sens uniques, les feux, les virages, les bouchons et les rues qui ne forment pas un damier. Ce que calcule tel ou tel navigateur à l’intérieur, cette page ne le sait pas."
+      },
+      "survey": {
+        "caption": "Mesuré sur le réseau routier d’Europe de l’Ouest, 18 millions de carrefours, moyennes sur des trajets au hasard (Bast et d’autres, 2015).",
+        "search": "Recherche",
+        "looked": "Carrefours",
+        "ms": "Millisecondes",
+        "even": "également",
+        "shortcuts": "avec raccourcis"
+      },
+      "sweet": {
+        "trick": "Le but n’aide qu’autant que vaut l’estimation. Si toutes les rues sont aussi rapides, elle tombe souvent juste : la recherche avec but examine en moyenne 4 % des carrefours au lieu de 46 %. Avec des axes rapides, elle doit faire comme s’il y en avait partout. À 120 km/h, c’est 23 % au lieu de 47 %.",
+        "price": "Dans de vrais réseaux routiers, cette estimation simple du temps de trajet apporte peu ou rien, dit la synthèse. Les planificateurs rapides préparent donc le réseau : ils calculent longtemps une fois et retiennent des raccourcis par-dessus les carrefours sans importance.",
+        "answer": "Comment un navigateur trouve-t-il donc le chemin le plus rapide ? Il n’essaie pas tous les chemins. Il parcourt les carrefours tour à tour, les plus tôt atteints d’abord, jusqu’au tour du but. Pour que ce soit rapide aussi sur un continent, un travail préalable aide : 280 carrefours en 0,11 milliseconde au lieu de 2,2 secondes."
+      },
+      "symbols": {
+        "tj": "temps le plus court du départ au carrefour j, en s",
+        "ti": "temps le plus court du départ au carrefour voisin i, en s",
+        "l": "longueur d’un pâté de maisons, 500 m",
+        "vij": "vitesse dans la rue de i à j, en m/s",
+        "f": "temps estimé du trajet entier par ce carrefour, en s",
+        "t": "temps du départ à ce carrefour, en s",
+        "n": "pâtés de maisons qui manquent au moins jusqu’au but",
+        "g": "vitesse estimée pour le reste, en m/s",
+        "N0": "carrefours examinés sans but",
+        "N1": "carrefours examinés avec un but",
+        "D": "pâtés de maisons du départ au but, tout droit",
+        "Th": "temps du chemin trouvé à la hâte, en s",
+        "T": "temps du chemin le plus rapide, en s",
+        "v1": "vitesse des axes de transit, en m/s",
+        "v0": "vitesse des petites rues, en m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "routefinder": {
+          "ink": {
+            "title": "42 carrefours pour 5 pâtés de maisons",
+            "setting": "Toutes les rues à 30 km/h, sans rivière, 5 pâtés de maisons tout droit, recherche égale.",
+            "reads": "Bast et d’autres : la recherche examine tous les carrefours plus proches que le but. Wikipédia : dans un damier de rues, la distance est la longueur du plus court chemin par les rues.",
+            "why": "Vérifie que la recherche va exactement aussi loin qu’il faut. Exactement pareil.",
+            "step": "Aux distances 1, 2, 3 et 4 se trouvent 4, 8, 12 et 16 carrefours ; s’y ajoutent le départ et le but."
+          },
+          "line": {
+            "title": "Avec un but, 6 carrefours seulement",
+            "setting": "Le même trajet, recherche avec but.",
+            "reads": "Bast et d’autres : si l’estimation est exacte, seuls des carrefours sur les plus courts chemins sont examinés.",
+            "why": "Vérifie la recherche avec but dans le meilleur cas. Exactement pareil.",
+            "step": "Tout droit, il n’y a qu’un plus court chemin, et 5 pâtés de maisons ont 6 carrefours."
+          },
+          "closed": {
+            "title": "Une fermeture coûte deux pâtés de maisons",
+            "setting": "Le même trajet, la rue du milieu fermée, recherche égale.",
+            "reads": "Wikipédia : dans un damier de rues, la distance est la longueur du plus court chemin par les rues.",
+            "why": "Vérifie le détour autour d’une rue fermée : 7 pâtés de maisons de 500 m à 30 km/h prennent 420 s. Exactement pareil.",
+            "step": "Pour contourner la fermeture, il faut un pâté de maisons sur le côté et un pour revenir."
+          },
+          "rounds": {
+            "title": "690 s, trouvées tout autrement",
+            "setting": "Le trajet du début : axes de transit à 80 km/h, avec la rivière.",
+            "reads": "Bast et d’autres décrivent la méthode de Bellman et Ford : elle ne trie rien et améliore tous les temps tour après tour.",
+            "why": "Vérifie l’ordre de Dijkstra par une méthode sans ordre. Exactement pareil."
+          },
+          "reduced": {
+            "title": "Le but, compté dans les rues",
+            "setting": "Le même trajet, axes de transit à 120 km/h, recherche avec but.",
+            "reads": "Wikipédia : la recherche avec but équivaut à celle de Dijkstra sur des temps de rue modifiés.",
+            "why": "Vérifie la recherche avec but : les temps modifiés, améliorés tour après tour sans ordre, donnent 540 s comme la page. Exactement pareil."
+          },
+          "europe": {
+            "title": "Environ la moitié de tous les carrefours",
+            "setting": "Recherche égale, axes de transit à 80 km/h, avec la rivière ; moyenne sur 60 trajets.",
+            "reads": "Bast et d’autres, 2015 : dans le réseau d’Europe de l’Ouest, 18,0 millions de carrefours, la recherche de Dijkstra en examine 9 326 696 en moyenne, soit 51,8 %.",
+            "why": "Vérifie si la petite ville convient : elle donne 48,0 %, soit 7 % de moins. 10 % sont permis, car 60 trajets se dispersent, et une ville n’est pas un continent."
+          }
+        }
+      },
+      "symbols": {
+        "routefinder_N0": "carrefours examinés sans but",
+        "routefinder_N1": "carrefours examinés avec un but",
+        "routefinder_D": "pâtés de maisons du départ au but, tout droit",
+        "routefinder_T": "temps du chemin le plus rapide, en s",
+        "routefinder_l": "longueur d’un pâté de maisons, 500 m",
+        "routefinder_v0": "vitesse des petites rues, en m/s",
+        "routefinder_tj": "temps le plus court du départ au carrefour j, en s",
+        "routefinder_ti": "temps le plus court du départ au carrefour voisin i, en s",
+        "routefinder_vij": "vitesse dans la rue de i à j, en m/s",
+        "routefinder_dr": "temps modifié de la rue de i à j, en s",
+        "routefinder_d": "temps de la rue de i à j, en s",
+        "routefinder_s": "temps estimé du reste depuis i et depuis j, en s",
+        "routefinder_p": "part des carrefours examinés, en %",
+        "routefinder_N": "tous les carrefours du réseau"
+      }
+    }
+  }
+}

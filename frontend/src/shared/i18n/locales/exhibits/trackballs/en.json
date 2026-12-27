@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "trackballs": {
+      "at": {
+        "field": "Ten like balls lie on a dark field. Some are marked in orange. Then the marks go, and all the balls move about for eight seconds.",
+        "do": "Keep the marked balls in sight and tap at the end which ones they were. Begin with four. Then try more balls, or faster ones.",
+        "private": "Your results stay on this page: nothing is stored, nothing is sent. A run is an experiment, not a test of you."
+      },
+      "view_field": "A dark field with like balls",
+      "view_kept": "How many balls the model still has at the end, over the number to be followed",
+      "view_limit": "How many times a second another ball may take the place: measured 7, 4 and 2.6 times with one, two and three balls",
+      "ball": "Ball {{n}}",
+      "chart": {
+        "targets": "Balls to be followed",
+        "kept": "Still right at the end",
+        "limit": "Balls a second at the same place",
+        "all": "None lost",
+        "model": "Model with one look going round",
+        "mine": "You, lucky hits taken out",
+        "model_limit": "Model, 70 ms a look",
+        "measured": "Measured, Holcombe and Chen 2013"
+      },
+      "run": {
+        "title": "Which ones were they?",
+        "hint": "Remember the orange balls and start. All balls go equally fast and turn away from each other.",
+        "targets": "To be followed",
+        "speed": "Speed",
+        "speed_hint": "Ø is the diameter of a ball. 4 Ø/s means that a ball goes four times its own width every second.",
+        "balls": "Balls in the field",
+        "balls_hint": "The more balls, the nearer they come to each other. At least two are not to be followed.",
+        "start": "Go",
+        "stop": "Stop",
+        "solve": "Reveal",
+        "caption": "Orange with a dot: the balls to remember.",
+        "caption_done": "Orange with a dot: the balls asked for. Ring: the balls you tapped.",
+        "right_tile": "Right on average",
+        "followed_tile": "Followed, not guessed",
+        "runs_tile": "Runs like this",
+        "status": {
+          "idle": "Ready. To remember: {{n}}.",
+          "shown": "Take note of the marked balls: {{n}}.",
+          "moving": "Keep in sight: {{n}}.",
+          "picking": "Which ones were they? Tapped: {{picked}} of {{n}}.",
+          "all": "All found: {{n}} of {{n}}. Can you do it faster, too?",
+          "some": "Right: {{right}} of {{n}}. If you guessed the rest, you followed about {{k}}.",
+          "chance": "Right: {{right}} of {{n}}. No more than blind guessing hits on average."
+        }
+      },
+      "play": {
+        "title": "A model with a single look",
+        "hint": "The model looks at one ball after another for a moment and remembers only where it was. When it comes back, it takes the ball nearest to that place. After your run it goes through the same field, slowed down four times.",
+        "again": "New field",
+        "look": "Length of a look",
+        "look_hint": "70 ms fit the value measured with a single ball. It is an assumption of the model, not a measurement of you.",
+        "round_tile": "Back at the same ball after",
+        "gone_tile": "How far it has gone by then",
+        "limit_tile": "Limit for balls in a row",
+        "kept_tile": "Still right at the end",
+        "kept_note": "of {{n}}, mean of {{runs}} fields",
+        "mean": "On average over {{runs}} fields the model still has {{held}} of {{n}} at the end.",
+        "now": "Still right: {{held}} of {{n}}.",
+        "end": "Still right at the end: {{held}} of {{n}}.",
+        "caption_field": "Orange with a dot: the balls the model should follow. Ring: the balls it takes for them. Double ring: its look.",
+        "caption_kept": "Mean of {{runs}} fields, at this number of balls and this speed. With many balls the model also has some right by chance; so the line may rise again on the right."
+      },
+      "model": {
+        "intro": "The model has only one look. It goes round: a moment on the first ball, a moment on the second and so on, then back to the first. In between, all the model knows of a ball is where it last saw it.",
+        "round": "A round takes as long as all the looks together.",
+        "keeps": "If balls follow each other at an even distance, the right one is still the nearest as long as it goes less than half that distance in a round.",
+        "limit": "From this follows how many balls a second may pass the same place at most. Following twice as many halves the limit.",
+        "numbers": "Here a look takes 70 ms. With four balls it comes back after 280 ms; at 4 diameters a second the ball is 1.12 diameters further by then. Of ten balls, four of them to be followed, the model still has 2.9 right at the end on average. At 1 diameter a second it keeps up to eight in the 40 fields, at 8 only a single one safely.",
+        "open": "Whether attention really goes round is open. Pylyshyn and Storm estimated in 1988 that such a look would give about 40 % right answers at most in their experiment. People managed 87 %, and the two concluded that one follows several things at the same time. Holcombe and Chen’s limits, however, fit a look that goes round."
+      },
+      "computed": {
+        "balls": "The balls go straight and always at the same speed. At the edge they turn back. If two come nearer than 1.6 diameters, each turns round the part of its way that leads to the other. The computer moves them on every 10 ms. Starting places and directions are drawn by lot.",
+        "right": "Someone who followed some balls and guesses the rest still hits a few of those: as many as there are balls asked for among the others.",
+        "followed": "Solved for K: this is how many balls one is likely to have followed. With three right of four, among ten balls, it is 2.8. Blind guessing would hit 1.6 on average; that many or fewer count as naught.",
+        "one_run": "A single run says little: one time the balls stay far apart, another time one is lucky. Only the mean of several shows something. The page works it out for each setting apart.",
+        "left_out": "The model remembers places only, not where a ball is heading. Also missing are the eyes’ movements, practice, tiredness and the differences between people."
+      },
+      "sweet": {
+        "answer": "There is no fixed number. For a long time about four was taken as the limit. In 2007 Alvarez and Franconeri found that one can follow up to eight things if they are slow, but only a single one if they are very fast.",
+        "trick": "The model shows how that may come about. With two balls the look comes back half as often as with one, and each ball has gone twice as far by then. So what counts is number times speed: twice as many balls, but only half as fast.",
+        "caption": "How many times a second another ball could take the place of the one followed: measured 7, 4 and 2.6 times. The model, set to the first value by its 70 ms, gives 7.1, 3.6 and 2.4.",
+        "findred": "In searching, too, a look may go from one thing to the next:",
+        "sevendigits": "And how much one can remember when nothing moves:"
+      },
+      "symbols": {
+        "N": "number of balls to be followed",
+        "tau": "length of a look",
+        "T": "length of a round",
+        "v": "speed of the balls, in diameters a second",
+        "d": "distance from ball to ball, in diameters",
+        "f": "balls a second that pass the same place",
+        "K": "balls really followed",
+        "n": "number of all balls in the field",
+        "c": "balls tapped rightly"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trackballs": {
+          "one": {
+            "title": "One ball: measured 7 a second",
+            "setting": "1 of 10 balls to be followed, 70 ms a look.",
+            "reads": "With one ball the look is back after 70 ms.",
+            "why": "Checks that 70 ms fit the first measured value. The model is set by it, so the agreement proves nothing here."
+          },
+          "two": {
+            "title": "Two balls: measured 4 a second",
+            "setting": "2 of 10 balls to be followed, 70 ms a look.",
+            "reads": "Two balls, a round twice as long, half the limit.",
+            "why": "Checks the model’s prediction against a measurement to which nothing was fitted. It lies 11 % too low."
+          },
+          "three": {
+            "title": "Three balls: measured 2.6 a second",
+            "setting": "3 of 10 balls to be followed, 70 ms a look.",
+            "reads": "Three balls, a round three times as long, a third of the limit.",
+            "why": "Checks the prediction against the third measurement. It lies 8 % too low."
+          },
+          "eight": {
+            "title": "Up to eight if they are slow",
+            "setting": "8 of 16 balls to be followed, 1 diameter a second, 70 ms a look.",
+            "reads": "In 40 fields the model loses none of the eight.",
+            "why": "Checks that a slow speed allows eight balls in the model, too. Which speed is “slow” is chosen here; the abstract we read names none."
+          },
+          "guess": {
+            "title": "Three of four right: 2.8 followed",
+            "setting": "10 balls, 4 to be followed, 3 of them tapped rightly.",
+            "reads": "Part of the three hits may have been luck.",
+            "why": "Checks how the page takes out lucky hits against the published formula. That someone really guesses the rest is its assumption."
+          },
+          "row": {
+            "title": "A row of balls until one is lost",
+            "setting": "4 balls to be followed, 70 ms a look. The calculation takes a long row of balls instead of the page’s field.",
+            "reads": "More than 1.79 balls a second at the same place, and the model takes the wrong one.",
+            "why": "Checks the model’s looks themselves: the row is sped up until a ball is lost, and the speed is compared with the formula.",
+            "step": "In the source’s reading the look sees only one ball at a time. After 4 · 70 ms = 280 ms it is back. If the row has moved by more than half the distance, the next ball is nearer to the remembered place. That is 0.5 distances in 0.28 s, so 1.79 a second."
+          }
+        }
+      },
+      "symbols": {
+        "trackballs_f": "balls a second that pass the same place",
+        "trackballs_N": "number of balls to be followed",
+        "trackballs_tau": "length of a look",
+        "trackballs_K": "balls really followed",
+        "trackballs_n": "number of all balls in the field",
+        "trackballs_c": "balls tapped rightly",
+        "trackballs_KM": "balls the model still has at the end, on average",
+        "trackballs_Kj": "the same in a single field",
+        "trackballs_j": "number of the field"
+      }
+    }
+  }
+}

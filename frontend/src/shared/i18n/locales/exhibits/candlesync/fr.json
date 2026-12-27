@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "candlesync": {
+      "at": {
+        "bundle": "Une bougie seule brûle calmement. Serrez-en trois au point que leurs flammes n’en fassent qu’une : celle-ci vacille une dizaine de fois par seconde, d’elle-même et sans fin.",
+        "pair": "Deux de ces faisceaux côte à côte trouvent une cadence commune. Tout près, ils vacillent en même temps. Un peu plus loin, ils alternent : quand une flamme est haute, l’autre est basse.",
+        "slow": "Ici, les faisceaux brûlent au ralenti, car à dix fois par seconde l’œil ne voit qu’un tremblement. Tout est calculé, rien n’est filmé."
+      },
+      "view_scene": "Dessin : un ou deux faisceaux de bougies avec leurs flammes",
+      "view_trace": "Diagramme : la température des flammes pendant les derniers dixièmes de seconde",
+      "view_leap": "Diagramme : la fréquence de deux faisceaux selon leur distance",
+      "view_count": "Diagramme : la fréquence d’un faisceau selon le nombre de ses bougies",
+      "chart": {
+        "seconds": "secondes jusqu’à maintenant",
+        "heat": "température (× celle de la pièce)",
+        "first": "faisceau de gauche",
+        "second": "faisceau de droite",
+        "caption": "Les 0,8 dernières secondes : combien de fois la flamme est plus chaude que la pièce, en kelvins."
+      },
+      "leap": {
+        "together": "ensemble",
+        "in_turn": "à tour de rôle",
+        "alone": "un faisceau seul",
+        "distance": "distance (cm)",
+        "rate": "pulsations par seconde",
+        "caption": "Deux faisceaux de six bougies dans le modèle, partis avec un dixième de pulsation d’écart. En gris, la zone où une expérience a trouvé le saut."
+      },
+      "count": {
+        "candles": "bougies du faisceau",
+        "rate": "pulsations par seconde",
+        "still": "calme",
+        "caption": "Un faisceau seul dans le modèle : dès trois bougies la flamme vacille, et au-delà de quatre de plus en plus lentement."
+      },
+      "play": {
+        "title": "Allumer deux faisceaux",
+        "hint": "Laissez brûler les deux faisceaux jusqu’à ce qu’ils s’accordent. Écartez-les ensuite, puis rapprochez-les.",
+        "caption": "Ralenti. Plus la flamme du modèle est chaude, plus elle est dessinée haute. La distance va d’un bord à l’autre ; le ruban de couleur renvoie à la courbe du diagramme.",
+        "bundles": "Faisceaux",
+        "one": "Un",
+        "two": "Deux",
+        "near": "Près",
+        "far": "Plus loin",
+        "skip": "+{{seconds}} s",
+        "candles": "Bougies du faisceau",
+        "candles_hint": "Liées si serré qu’elles n’ont qu’une seule flamme.",
+        "distance": "Distance",
+        "distance_hint": "Entre deux faisceaux de six bougies chacun. En les déplaçant, on donne à la flamme de droite un souffle d’air.",
+        "lag": "Avance au départ",
+        "lag_hint": "De quelle part d’une pulsation la flamme de gauche est en avance au début. 50 % veut dire alterner exactement.",
+        "coupled": "Les flammes se sentent",
+        "coupled_hint": "Désactivé, chaque faisceau brûle comme s’il était seul.",
+        "hz_tile": "Pulsations par seconde",
+        "lag_tile": "Écart dans le temps",
+        "alone_tile": "Un faisceau seul",
+        "heat_tile": "Flamme de gauche, fois la température de la pièce",
+        "still_note": "brûle calmement",
+        "status": {
+          "one_still": "Une bougie seule brûle calmement.",
+          "two_still": "Dans le modèle, deux bougies brûlent encore calmement.",
+          "flickers": "{{candles}} bougies vacillent d’elles-mêmes, {{hz}} fois par seconde.",
+          "start": "Les deux flammes viennent de commencer.",
+          "uncoupled": "Chacune vacille pour elle-même. L’écart reste ce qu’il était : {{lag}} % d’une pulsation.",
+          "together": "Elles vacillent ensemble, {{hz}} fois par seconde.",
+          "in_turn": "Elles alternent, chacune {{hz}} fois par seconde.",
+          "between": "Pas encore d’accord : {{lag}} % d’une pulsation les séparent."
+        }
+      },
+      "model": {
+        "intro": "Le modèle ne connaît que deux choses de chaque flamme : sa chaleur et l’oxygène qui lui reste. Il vient de Gergely et d’autres (2022), qui ont amélioré celui de Kitahata et d’autres (2009).",
+        "heat": "La flamme perd de la chaleur et en regagne grâce à l’oxygène. Plus elle est chaude, plus elle brûle vite. Le petit facteur de gauche fait que la température suit presque aussitôt.",
+        "oxygen": "L’air arrive et la flamme consomme l’oxygène. C’est bien plus lent, et voilà pourquoi la flamme vacille : elle s’élève, manque d’air, retombe, et s’élève de nouveau dès qu’il y a assez d’air.",
+        "candles": "Plus de bougies consomment plus d’oxygène. Dans le modèle, une et deux bougies brûlent calmement, trois vacillent 9,8 fois par seconde, douze 8,5 fois. Pour trois bougies, on a mesuré 10,19 Hz, avec une dispersion de 0,29 Hz. Pour quatre bougies, d’autres ont mesuré 11,6 Hz ; le modèle ne donne que 10,0. À partir de 13 bougies, la flamme du modèle redeviendrait calme ; dans l’expérience, un anneau de 14 vacillait encore.",
+        "neighbour": "Voici l’influence de la voisine : chaque changement de sa flamme déplace l’air et apporte de l’oxygène à l’autre. Deux fois plus loin, elle n’agit plus qu’au quart. Pour la seconde flamme, c’est la même chose en sens inverse.",
+        "cause": "Pourquoi les flammes se sentent n’est pas définitivement établi. Kitahata et d’autres pensaient au rayonnement de chaleur. Pour le vérifier, Gergely et d’autres ont placé près d’un faisceau une lampe qui pulsait comme une flamme ; les bougies ne l’ont pas suivie. D’autres chercheurs expliquent la cadence par des tourbillons d’air qui montent le long des flammes.",
+        "real": "De vraies flammes savent faire plus que ce modèle. Entre les deux cadences, des faisceaux de quatre bougies se sont complètement calmés dans une expérience, et ils alternaient dès 2 cm. À plus de 5 cm environ, ils ne gardaient plus de cadence commune. Et ensemble, ils vacillaient un peu plus lentement que seuls ; dans le modèle, un peu plus vite : 10,1 fois au lieu de 9,6 par seconde. La température du modèle varie aussi trop fort, de 1,1 à 6,4 fois celle de la pièce ; une vraie flamme ne devient pas presque froide entre-temps.",
+        "to_candle": "Ce qui brûle dans la flamme, et ce qu’il en reste :"
+      },
+      "symbols": {
+        "u": "température de la flamme au-dessus de celle de la pièce, sans unité",
+        "udot": "vitesse à laquelle elle change",
+        "v": "oxygène dans la flamme, en part de celui de l’air ambiant",
+        "e": "vitesse de combustion à cette température",
+        "eps": "petit nombre, 0,001 : la température suit bien plus vite que l’oxygène",
+        "au": "chaleur de la combustion, 10",
+        "c": "mesure du seuil d’allumage, 5,1",
+        "vdot": "vitesse à laquelle l’oxygène change",
+        "av": "consommation d’oxygène, un tiers par bougie",
+        "v1": "oxygène dans la première flamme",
+        "u1": "température de la première flamme au-dessus de celle de la pièce",
+        "u2dot": "vitesse à laquelle change la température de la seconde flamme",
+        "gamma": "force de l’influence, 0,00252",
+        "x": "distance des faisceaux",
+        "f": "pulsations par seconde",
+        "t": "instants de la première, de la huitième et de la neuvième des neuf dernières pulsations de la flamme de gauche",
+        "tp": "la pulsation la plus proche de la flamme de droite",
+        "phi": "écart dans le temps, en part d’une pulsation"
+      },
+      "computed": {
+        "steps": "Quatre équations, deux par flamme, sont résolues pas à pas par la méthode classique de Runge-Kutta, à raison de 0,38 milliseconde par pas. Chaque flamme commence telle qu’elle brûle seule.",
+        "pulses": "Une pulsation compte à l’instant où la flamme, en s’élevant, franchit une température fixe. Les neuf dernières donnent la cadence et l’écart.",
+        "seconds": "Les auteurs du modèle ont choisi ses nombres pour qu’ils conviennent à deux faisceaux de six bougies ; le saut n’est donc pas une prédiction. Nous lisons une unité de temps du modèle comme 1,9 seconde, car c’est ainsi seulement qu’on retrouve les dix à quatorze pulsations par seconde de leur figure.",
+        "left_out": "Laissés de côté : l’écoulement lui-même, les courants d’air et le hasard. Que la consommation croisse d’autant à chaque bougie suit les auteurs ; prendre six bougies comme point de départ est notre choix. Pour deux faisceaux d’une autre taille, ils ne donnent pas de nombres ; ici, les deux en ont donc toujours six."
+      },
+      "sweet": {
+        "why": "Oui, et personne ne la leur donne. Une grande flamme consomme l’oxygène plus vite que l’air n’arrive. Elle retombe, l’air revient, et elle s’élève de nouveau. Une bougie seule a besoin de si peu que l’air suffit toujours.",
+        "neighbour": "Si un second faisceau brûle à côté, chacun de ses élans apporte de l’air frais. Tout près, cette poussée est forte et les deux s’élèvent en même temps. Plus loin, elles alternent. Le passage est un saut : dans le modèle il se trouve à 3,0 cm, et la cadence saute de 10,3 à 14,2 pulsations par seconde. Dans une expérience, le saut se trouvait entre 3 et 4 cm ; dans une autre, plus près.",
+        "both": "Entre les deux, dans le modèle, c’est le passé qui décide. À 2,5 cm, des faisceaux partis presque en même temps restent ensemble. S’ils viennent de plus loin en alternant, ils continuent d’alterner, 18,3 fois par seconde, et ne se rejoignent qu’à 2,3 cm. Nous n’avons trouvé aucune mesure à ce sujet.",
+        "to_metronomes": "Des pendules trouvent aussi une cadence, s’ils sont posés sur la même planche :",
+        "to_firefly": "Et des êtres vivants qui ne font que se voir :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "candlesync": {
+          "least": {
+            "title": "À partir de trois bougies",
+            "setting": "Un faisceau de deux bougies ; ajoutez-en ensuite une troisième.",
+            "reads": "Chen et d’autres ont constaté par l’expérience : à moins de trois bougies la flamme reste calme, à partir de trois elle vacille.",
+            "why": "Vérifie où commence le vacillement. Ce nombre n’est pas entré dans le choix des nombres du modèle."
+          },
+          "three": {
+            "title": "Combien de fois vacillent trois bougies",
+            "setting": "Un faisceau de trois bougies.",
+            "reads": "Gergely et d’autres ont mesuré dans un tube 10,19 Hz en moyenne.",
+            "why": "Vérifie la cadence sur une mesure. On admet le double de sa dispersion de 0,29 Hz."
+          },
+          "still": {
+            "title": "La flamme calme",
+            "setting": "Un faisceau d’une seule bougie.",
+            "reads": "Quand plus rien ne change, la flamme du modèle est 6,66 fois aussi chaude que la pièce, en kelvins.",
+            "why": "Vérifie le calcul pas à pas en un point que l’on trouve sans lui.",
+            "step": "Si l’oxygène ne change pas, v = 1/(1 + a_v·e(u)). Mis dans l’équation de la température, il reste une équation pour u seul. Avec a_u = 10, a_v = 1/3 et c = 5,1, des divisions par deux répétées donnent u = 28,86, et T/T₀ = 1 + u/c."
+          },
+          "together": {
+            "title": "Près : ensemble",
+            "setting": "Deux faisceaux à 2,2 cm, partis avec 25 % d’avance, après 8 secondes.",
+            "reads": "Gergely et d’autres ont trouvé des faisceaux de 3 et de 6 bougies en phase à petite distance ; cela ne change qu’entre 3 et 4 cm.",
+            "why": "Vérifie que les faisceaux perdent leur avance. On admet un demi pour cent d’une pulsation. Avec les faisceaux de quatre bougies de Manoj et d’autres, cela ne valait que jusqu’à 1 cm ; dès 2 cm, ils alternaient déjà."
+          },
+          "in_turn": {
+            "title": "Plus loin : à tour de rôle",
+            "setting": "Deux faisceaux à 4 cm, partis avec 25 % d’avance, après 8 secondes.",
+            "reads": "Entre 2 et 5 cm, Manoj et d’autres ont mesuré presque 180 degrés, une demi-pulsation.",
+            "why": "Vérifie la seconde cadence à partir du même départ."
+          },
+          "leap": {
+            "title": "Où la cadence saute",
+            "setting": "Deux faisceaux à 3,1 cm, partis avec 10 % d’avance ; à 2,9 cm ils se rejoignent encore.",
+            "reads": "Gergely et d’autres ont trouvé le passage entre 3 et 4 cm.",
+            "why": "Vérifie la distance du saut par rapport au milieu de la zone mesurée, avec un demi-centimètre de marge."
+          }
+        }
+      },
+      "symbols": {
+        "candlesync_Nmin": "plus petit nombre de bougies dont la flamme vacille",
+        "candlesync_f": "pulsations par seconde",
+        "candlesync_N": "bougies du faisceau",
+        "candlesync_u": "température de la flamme au-dessus de celle de la pièce, sans unité",
+        "candlesync_au": "chaleur de la combustion, 10",
+        "candlesync_av": "consommation d’oxygène, un tiers par bougie",
+        "candlesync_c": "mesure du seuil d’allumage, 5,1",
+        "candlesync_T": "température de la flamme",
+        "candlesync_T0": "température de la pièce",
+        "candlesync_phi": "écart dans le temps, en part d’une pulsation",
+        "candlesync_x": "distance des faisceaux",
+        "candlesync_xstar": "distance à laquelle la cadence saute"
+      }
+    }
+  }
+}

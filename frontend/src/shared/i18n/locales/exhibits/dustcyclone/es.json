@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "dustcyclone": {
+      "at": {
+        "pot": "Un recipiente transparente que abajo se estrecha en un embudo. El aire con polvo entra por un lado, gira y sale del recipiente por un tubo en el centro. Un recipiente así se llama ciclón.",
+        "play": "Haga los granos más pequeños hasta que muchos salgan con el aire. Reparta después el aire entre varios ciclones pequeños. ¿Qué cambia?"
+      },
+      "view_cyclone": "A la izquierda, un ciclón visto de lado: los granos de polvo bajan girando, unos caen en el depósito y otros salen por el tubo del centro. A la derecha, el mismo ciclón visto desde arriba con la trayectoria de un grano",
+      "view_catch": "La parte de los granos que se queda en el ciclón según su tamaño: de los más pequeños casi ninguno, de los más grandes casi todos",
+      "view_rows": "Tres curvas según el tamaño de los granos: cuatro ciclones pequeños atrapan más que uno grande, y doce aún más pequeños son los que más atrapan",
+      "drawn": {
+        "in": "Aire con polvo",
+        "out": "Sale: {{share}} %",
+        "out_least": "Sale: menos del 0,1 %",
+        "bin": "Depósito de polvo",
+        "above": "Desde arriba: ruta de un grano",
+        "reaches": "en la pared tras {{turns}} vueltas",
+        "at_once": "enseguida en la pared",
+        "misses": "no llega a la pared",
+        "no_model": "aquí el modelo no calcula",
+        "single": "1 ciclón de {{wide}} cm",
+        "several": "{{number}} ciclones de {{wide}} cm"
+      },
+      "chart": {
+        "caught": "Se queda en el ciclón, %",
+        "size": "Tamaño de los granos, µm",
+        "catch_caption": "El punto muestra sus granos. Donde la curva cruza la línea discontinua se queda justo la mitad.",
+        "one": "1 ciclón, 10 cm",
+        "four": "4 ciclones, 5 cm",
+        "twelve": "12 ciclones, 3 cm",
+        "rows_caption": "Los tres casos con 17 L de aire por segundo y el mismo polvo."
+      },
+      "play": {
+        "title": "Haga girar el polvo",
+        "hint": "Empiece por el tamaño de los granos.",
+        "caption": "Se dibuja uno de los ciclones, siempre del mismo tamaño. Cuántos granos se quedan y hasta dónde llega hacia fuera, en seis vueltas, el grano visto desde arriba está calculado. El ritmo y el tamaño de los granos y su salida del remolino solo están dibujados.",
+        "grain": "Tamaño de los granos",
+        "grain_hint": "1 µm es una milésima de milímetro. Aquí todos los granos son iguales; el polvo real está mezclado.",
+        "cyclones": "Número de ciclones",
+        "cyclones_hint": "Están uno al lado del otro y se reparten el aire.",
+        "wide": "Anchura de un ciclón",
+        "wide_hint": "Las demás medidas crecen con ella: la entrada tiene un cuarto de esa anchura, y el ciclón entero es cuatro veces más alto que ancho.",
+        "air": "Aire por todos juntos",
+        "air_hint": "17 L por segundo son alrededor de 1 m³ por minuto, como en una medición con ciclones de aspiradora.",
+        "dust": "Densidad del polvo",
+        "dust_hint": "1500 kg/m³ es una suposición. Para el polvo de madera, un curso universitario toma 730.",
+        "cut_tile": "De estos queda la mitad",
+        "speed_tile": "Velocidad en la entrada",
+        "pull_tile": "Tirón en la pared, Tierra = 1",
+        "pressure_tile": "Presión perdida",
+        "power_tile": "Potencia para ello",
+        "no_model": "solo donde vale el modelo",
+        "status": {
+          "works": "En este modelo, el {{caught}} % de los granos se queda en el ciclón y el {{escaped}} % sale con el aire.",
+          "clean": "En este modelo sale con el aire menos del 0,1 % de los granos.",
+          "least": "En este modelo se queda en el ciclón menos del 0,1 % de los granos.",
+          "calm": "Muy poco remolino: en la pared, el tirón hacia fuera es más débil que la gravedad. Para eso no vale este modelo.",
+          "gale": "Demasiado aire para tan poco espacio: tendría que entrar a {{speed}} m/s. Por encima de 100 m/s no vale este modelo."
+        }
+      },
+      "model": {
+        "intro": "¿Cómo atrapa el polvo un ciclón sin filtro? Hace correr el aire en círculo. El aire toma la curva con facilidad, un grano de polvo pesado no: deriva hacia fuera hasta la pared, resbala por el embudo y cae en el depósito. Abajo el aire da la vuelta y sale por el tubo del centro. Lo que hasta entonces no ha llegado a la pared se va con él.",
+        "to_spindryer": "También aquí algo sale lanzado contra una pared:",
+        "drift": "Así de rápido deriva un grano hacia fuera a través del aire. En la curva algo tira de él como un peso, y el aire lo frena. Con los valores del principio, el tirón en la pared es unas 380 veces más fuerte que la gravedad. El tamaño del grano cuenta al cuadrado: con la mitad de tamaño, un cuarto de la velocidad.",
+        "to_centrifuge": "Lo mismo en un tubo de ensayo:",
+        "cut": "En un ciclón de esta forma el aire da unas seis vueltas. Esta fórmula de C. E. Lapple da el tamaño de los granos de los que se atrapa justo la mitad: en seis vueltas, un grano así avanza hacia fuera la mitad de la anchura de la entrada. Aquí son 2,3 µm.",
+        "share": "Los granos más grandes se quedan más a menudo, los más pequeños menos. La curva está ajustada a mediciones. En este modelo, con los valores del principio, se queda el 95 % de los granos de 10 µm, pero solo el 16 % de los de 1 µm.",
+        "filter": "Con polvo fino, pues, no se puede prescindir del todo del filtro. La agencia ambiental de EE. UU., la EPA, menciona los ciclones en general para partículas de más de 10 µm y a menudo como limpiadores previos. También en la aspiradora alivian a un filtro, que se obstruye menos deprisa.",
+        "to_smokefilter": "El polvo aún más fino se saca del aire de otra manera:"
+      },
+      "computed": {
+        "speed": "El aire se reparte entre todos los ciclones y pasa por cada entrada a la misma velocidad. Cuatro ciclones de la mitad de anchura tienen juntos tanta entrada como uno grande.",
+        "way": "El camino hacia fuera en seis vueltas. El radio se cancela: más afuera el tirón es más débil, pero la vuelta dura más. Si nada se mezclara por el camino, se quedaría todo grano más de 1,4 veces mayor que d₅₀. La curva medida sube con menos pendiente.",
+        "pressure": "El remolino cuesta presión. El número 6,8 sale de una fórmula ajustada a 98 ciclones medidos. En un ciclón de casi esta forma se midió 7,6. En otros dos con la misma entrada, pero con el tubo mucho más hondo, fueron 5,7 y 6,5; para ellos la fórmula daría 9,1. En un ciclón concreto puede, pues, equivocarse bastante. A eso se suman las pérdidas del ventilador.",
+        "newer": "Una fórmula más reciente, ajustada a mediciones, da para el ciclón del principio 1,8 en vez de 2,3 µm: sería, pues, algo mejor de lo que dice esta página. La fórmula de Lapple está aquí porque deja ver por qué funciona.",
+        "limits": "Donde el tirón en la pared es más débil que la gravedad, o el aire va a más de 100 m/s, la página no calcula nada. Estos límites los hemos puesto nosotros.",
+        "left_out": "Se deja fuera que el aire también fluye hacia dentro y gira más deprisa en el centro, que los granos se pegan entre sí, rebotan o vuelven a levantarse, y que los granos de menos de 1 µm se cuelan mejor por el aire."
+      },
+      "sweet": {
+        "small": "El truco: muchos pequeños en vez de uno grande. Suponemos un polvo de 1500 kg/m³. En nuestro modelo, un ciclón de 10 cm retiene entonces el 62 % de los granos de 3 µm. Si cuatro ciclones de 5 cm se reparten el mismo aire, es el 77 %, a la misma velocidad y con la misma pérdida de presión. Con doce ciclones de 3 cm es el 84 %.",
+        "why": "¿Por qué? Con la mitad de anchura, la curva es el doble de cerrada y el tirón el doble de fuerte. El camino hasta la pared es la mitad de largo, pero seis vueltas también duran solo la mitad: eso se compensa. Queda el doble de tirón, y así llegan a tiempo también granos más pequeños. En este modelo, la mitad se queda ya con 1,6 en vez de 2,3 µm.",
+        "measured": "Que los ciclones más estrechos atrapan polvo más fino se ha medido también en ciclones para aspiradoras. No pudimos leer si el aire iba igual de rápido en todos. Un ciclón doble retuvo la mitad de las partículas de 1,5 µm con 1 m³ de aire por minuto. Tampoco sabemos qué anchura tenía, por eso no figura entre las comprobaciones.",
+        "sawmill": "Según Wikipedia, a James Dyson le vino la idea a finales de los años setenta por un aserradero, donde unos ciclones sacaban el polvo del aire. Tras unos 5127 prototipos, su primera aspiradora de este tipo salió en 1983."
+      },
+      "symbols": {
+        "w": "velocidad del grano hacia fuera",
+        "rhos": "densidad del polvo",
+        "rho": "densidad del aire",
+        "d": "diámetro de un grano",
+        "eta": "viscosidad del aire",
+        "v": "velocidad del aire en la entrada y en la pared",
+        "r": "radio de la curva",
+        "d50": "tamaño de los granos de los que se queda la mitad",
+        "b": "anchura de la entrada",
+        "N": "vueltas del aire, aquí 6",
+        "A": "parte de los granos que se queda en el ciclón",
+        "Q": "aire que pasa en un segundo por todos los ciclones",
+        "n": "número de ciclones",
+        "h": "altura de la entrada",
+        "D": "anchura de un ciclón",
+        "x": "camino hacia fuera en seis vueltas",
+        "dp": "presión perdida",
+        "P": "potencia para el remolino"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dustcyclone": {
+          "cut": {
+            "title": "¿De qué granos se queda la mitad?",
+            "setting": "Polvo de madera de 730 kg/m³, un ciclón de 45 cm, 550 L de aire por segundo.",
+            "reads": "J. M. Cimbala, Penn State, ejemplo de clase: 5,60 µm.",
+            "why": "Comprueba la fórmula de Lapple con un ejemplo resuelto."
+          },
+          "share": {
+            "title": "¿Cuánto se queda con 10 µm?",
+            "setting": "El mismo ciclón, granos de 10 µm.",
+            "reads": "El mismo ejemplo: 76,1 %.",
+            "why": "Comprueba la curva que dice cuántos granos se quedan."
+          },
+          "four": {
+            "title": "Cuatro pequeños en vez de uno grande",
+            "setting": "111 L por segundo por cuatro ciclones de 7,782 cm, comparados con uno de 12,352 cm. Ambos retienen el 80 % de los granos de 2,5 µm.",
+            "reads": "Clase 29: 9,649 kW para los cuatro, 24,3 kW para el único, es decir, 0,397 veces.",
+            "why": "Comprueba que los ciclones pequeños necesitan menos potencia para el mismo efecto. Solo se compara la proporción: la presión misma, la clase la pone más de diez veces más alta que las mediciones."
+          },
+          "pressure": {
+            "title": "¿Cuánta presión cuesta el remolino?",
+            "setting": "El ciclón del principio. Se compara la presión perdida, dividida por la presión dinámica del aire en la entrada.",
+            "reads": "Ramachandran, Dirgo y Leith (1990), tabla 1: 7,6 en un ciclón de casi la misma forma.",
+            "why": "Compara la fórmula ajustada con un ciclón medido. El modelo da 6,8; otros dos con la misma entrada tienen 5,7 y 6,5."
+          },
+          "walk": {
+            "title": "El camino a la pared en pasos pequeños",
+            "setting": "El ciclón del principio.",
+            "reads": "Wikipedia: el movimiento hacia fuera a partir del tirón, la resistencia del aire y el empuje. Penn State: las medidas del ciclón y unas seis vueltas.",
+            "why": "Comprueba si la fórmula vale aunque deje fuera la inercia del grano.",
+            "step": "Un grano parte del centro de la entrada sin velocidad hacia fuera y da seis vueltas en 6000 pasos. Se busca el tamaño con el que llega justo a la pared."
+          },
+          "newer": {
+            "title": "Una fórmula más reciente",
+            "setting": "El ciclón del principio.",
+            "reads": "Iozia y Leith, en el informe de 1990: fórmula para el tamaño de los granos de los que se queda la mitad, ajustada a mediciones.",
+            "why": "Muestra lo aproximada que es la fórmula sencilla: da 2,33 µm, la más reciente 1,77 µm.",
+            "step": "La fuente da las fórmulas sin ejemplo. Se han puesto las medidas del ciclón de esta página."
+          }
+        }
+      },
+      "symbols": {
+        "dustcyclone_d50": "tamaño de los granos de los que se queda la mitad",
+        "dustcyclone_eta": "viscosidad del aire",
+        "dustcyclone_D": "anchura de un ciclón",
+        "dustcyclone_Q": "aire que pasa en un segundo",
+        "dustcyclone_rhos": "densidad del polvo",
+        "dustcyclone_rho": "densidad del aire",
+        "dustcyclone_v": "velocidad del aire en la entrada",
+        "dustcyclone_A": "parte de los granos que se queda en el ciclón",
+        "dustcyclone_d": "diámetro de un grano",
+        "dustcyclone_P": "potencia con cuatro ciclones y con uno",
+        "dustcyclone_D41": "anchura de los cuatro ciclones pequeños y del grande",
+        "dustcyclone_dp": "presión perdida",
+        "dustcyclone_r": "distancia del grano al centro",
+        "dustcyclone_tau": "tiempo en que el grano se adapta al aire",
+        "dustcyclone_z": "longitud del núcleo del remolino",
+        "dustcyclone_vm": "velocidad más alta en el remolino"
+      }
+    }
+  }
+}

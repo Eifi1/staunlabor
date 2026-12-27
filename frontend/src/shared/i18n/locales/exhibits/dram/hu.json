@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "dram": {
+      "at": {
+        "memory": "Minden, amin a számítógép éppen dolgozik, a memóriájában áll: több milliárd parányi cellában. Itt a feltöltött cella 1-et jelent, az üres 0-t. A cellák azonban szivárognak. Ezért a memória folyton kiolvassa önmagát, és feltölti, ami még tele van.",
+        "you": "Itt 40 teli cella őriz egy szívet. Kapcsolja ki az áramot, és nézze, hogyan tűnik el. Vagy hagyja bekapcsolva, és frissítsen túl ritkán."
+      },
+      "view_scene": "Balra 80 memóriacella, bennük teli cellákból egy szív, mindegyik a töltése szerint megtöltve; jobbra a leggyengébb cella nagyítva",
+      "view_chart": "A leggyengébb és a középső cella töltése az idő függvényében, a fele szaggatott vonallal",
+      "view_trick": "Három oszlop: egy 32 GB-os memória összes cellája, és az a néhány, amely 256 vagy 128 ezredmásodpercet nem bírna ki",
+      "scene": {
+        "on": "Áram be",
+        "off": "Áram ki",
+        "weakest": "leggyengébb cella"
+      },
+      "chart": {
+        "charge": "töltés",
+        "time": "idő az írás óta",
+        "weakest": "leggyengébb",
+        "middle": "középső",
+        "caption_on": "Négy időköz. Ha egy cella a frissítéskor még a fele fölött áll, újra megtelik. Ha alatta van, kiürül.",
+        "caption_off": "Áram nélkül semmi sem töltődik újra. A fele alatt a cellát üresnek olvasnák."
+      },
+      "weak": {
+        "all": "egy 32 GB-os memória összes cellája",
+        "lost": "túl gyenge {{interval}} időközhöz"
+      },
+      "play": {
+        "title": "Szív a memóriában",
+        "hint": "Kapcsolja ki az áramot. Aztán keresse meg a leghosszabb időközt, amellyel bekapcsolt áramnál egyetlen bit sem vész el, melegben sem.",
+        "caption": "Egy másodperc a képernyőn {{each}} a memóriában. Vastag keret: félig sincs tele, üresnek olvasnák. A háromszög az utoljára frissített sort mutatja. Ha a sorok túl gyorsan követik egymást, nem látszik, és a kép mindig ugyanazt a pillanatot mutatja két frissítés között.",
+        "power": "Áram",
+        "power_on": "be",
+        "power_off": "ki",
+        "case_standard": "64 ms-onként",
+        "case_late": "Túl ritkán",
+        "case_cold": "Lehűtve, áram nélkül",
+        "time": "Idő",
+        "time_hint": "Megáll, és kézzel állítja be a pillanatot.",
+        "interval": "Frissítési időköz",
+        "interval_hint": "Ennyi idő múlva kerül újra sorra minden sor. A szokásos 0,064 s. Állításkor a kép a futás végére ugrik. Áram nélkül nem változtat semmin.",
+        "temperature": "Hőmérséklet",
+        "temperature_hint": "Melegben a cellák gyorsabban szivárognak. Ezt 50 és 70 °C között mérték; azon túl meghosszabbítás.",
+        "wrong": "Elveszett bitek",
+        "wrong_note": "{{full}} teli cellából",
+        "weakest": "A leggyengébb cella kitart",
+        "weakest_note": "a középső: {{middle}}",
+        "nudge": "Jel olvasáskor",
+        "nudge_note": "leggyengébb cella, {{charge}} %-os",
+        "row": "Egy chipben: soronként",
+        "row_note": "8192 sor, régebbi SDRAM-nál az idő {{busy}} %-a",
+        "row_off": "áram nélkül egy sem",
+        "tested": "Legrövidebb vizsgált idő",
+        "tested_note": "45 °C-ról óvatosan átszámítva",
+        "status": {
+          "start_on": "A szív most íródott be: {{full}} cella van tele. Az áram be van kapcsolva, a frissítési időköz {{interval}}.",
+          "start_off": "A szív most íródott be: {{full}} cella van tele. Ebben a pillanatban megszűnik az áram.",
+          "on_keeps": "{{time}} után mind a {{full}} teli cella olvasható még. A leggyengébb is kitart ennyi ideig: {{weakest}}, az időköz pedig {{interval}}: mindig időben.",
+          "on_fine": "{{time}} után még semmi sem veszett el. De a leggyengébb cella csak eddig tart ki: {{weakest}}, az időköz pedig {{interval}}.",
+          "on_lost": "{{time}} után {{full}} bitből {{wrong}} elveszett, pedig van áram. Számukra a frissítés túl későn jön.",
+          "off_fine": "{{time}} áram nélkül, és még minden olvasható. A leggyengébb cella eddig tart ki: {{weakest}}.",
+          "off_lost": "{{time}} áram nélkül: {{full}} bitből {{wrong}} elveszett. Ha most visszajönne az áram, üresnek olvasnák őket.",
+          "off_gone": "{{time}} áram nélkül: a szív eltűnt. Mind a {{full}} cellát üresnek olvasnák."
+        }
+      },
+      "sweet": {
+        "trick": "Itt az olvasás egyben újraírás. A vezeték végén álló erősítő csak egyet kérdez: több mint félig tele van, vagy kevésbé? Amiben több van, azt egészen feltölti, amiben kevesebb, azt egészen kiüríti. Így a 70 %-ból újra 100 % lesz, a veszteség nyomtalanul eltűnik. A 49 %-ból viszont 0 % lesz. A túl késői frissítés nem menti meg a bitet: véglegesíti a hibát.",
+        "pace": "Akkor miért 64 ezredmásodpercenként, ha a legtöbb cella sokkal tovább kitart? Mert mindet ugyanabban az ütemben frissítik, és azt a leggyengébb szabja meg. Egy 32 GB-os memóriában, azaz 275 milliárd cellában átlagosan csak mintegy 30 nem bírná a kétszeres időközt: 9 milliárdból egy.",
+        "caption": "Minden oszlop cellák számát jelenti; itt az egyenlő lépések mindig tízszer többet jelentenek. Az adatok Liu és mások (2012) nyomán, kerekítve.",
+        "margin": "Ebben a modellben a 40 teli cella közül a leggyengébb szabja meg az ütemet: 45 °C-on 2,2 másodpercig tart ki. Ha csak 10 másodpercenként frissítünk, a végén a fél szív eltűnik, pedig az áram sosem ment el. 64 ezredmásodpercnél legfeljebb 2 %-ot veszít, és jóval a fele fölött marad."
+      },
+      "model": {
+        "answer": "A számítógép azért felejt áram nélkül, mert a memóriája nem rögzíti a biteket, csak folyton megújítja őket. Minden cella egy parányi kondenzátor egy kapcsoló, egy tranzisztor mögött. A tranzisztor kikapcsolva is átenged egy keveset, és a töltés elszivárog. Ha elmegy az áram, semmi sem pótolja.",
+        "leak": "Így ürül ki egy teli cella ebben a modellben: minden T tartási idő után csak a fele marad. Hogy a veszteség mindig a töltéssel arányos, az feltevés.",
+        "read": "Az olvasáshoz a cellát egy hosszú vezetékkel kötik össze, amely fél feszültségen várakozik. A vezeték sokkal több töltést fogad be, mint a cella, ezért csak kicsit mozdul el.",
+        "nudge": "Ennyivel tolja el egy cella a vezetékét: felfelé, ha a feszültség több mint fele megvan, különben lefelé. Az itt hibátlan erősítő az előjelet olvassa le.",
+        "electrons": "Egy közzétett szimuláció értékeivel (24 femtofarad a cellában, 144 a vezetékben, 1,2 volt) mintegy 180 000 elektron választja el a telit az ürestől. Egy teli cella 86 millivolttal tolja el a vezetéket. A valódi erősítők zajosak, és már valamivel a fele fölött elvesztik a bitet.",
+        "warmth": "Hogyan csökken a tartási idő a hőmérséklettel: tíz fokkal több itt 39 %-ot vesz el belőle. A legtöbb megmért cella így viselkedett; a legrosszabbak 46 %-ot veszítettek.",
+        "measured": "Liu és mások 2013-ban mérték ezt memóriachipeken, 50 és 70 °C között. 45 °C-on egyetlen cellájuk sem hibázott 1,5 másodpercen belül. Óvatosan átszámítva ez 85 °C-on 126 ezredmásodperc, még mindig majdnem kétszerese az előírt 64-nek. 85 °C fölött a DDR3 szabvány kétszer olyan gyakori frissítést ír elő.",
+        "cold": "A felejtéshez tehát idő kell. Halderman és mások 2008-ban 25 és 44 °C közötti számítógépeket kapcsoltak ki: géptől függően csak 2,5–35 másodperc után veszett el minden. Egy körülbelül −50 °C-ra hűtött memóriában egy perc után egyetlen bit sem volt hibás, a melegben már 41 %; 50 %-nál minden elveszett, mert a fele véletlenül egyezik. Itt −50 °C-on a leggyengébb cella 4 percig tart ki, a középső 19-ig. Ez messze a mért tartományon túli számítás.",
+        "to_hamming": "Ha egy bit mégis átbillen, egy számítás segít megtalálni:",
+        "to_transistor": "A kapcsoló minden cella előtt:"
+      },
+      "computed": {
+        "solved": "Minden töltés egy képlet; egyik lépés sem épül az előzőre. A nyolc sor egymás után kerül sorra, egyenletesen elosztva az időközben. Ha két frissítés között több idő telik el, mint egy cella tartási ideje, a cella utána üres, és az is marad.",
+        "busy": "Az idő azon része, amelyet egy chip frissítéssel tölt. Egy régebbi SDRAM-chipnél 8192 sorral, soronként 30 nanoszekundummal és 64 ezredmásodperccel ez 0,38 %, 7,8 mikroszekundumonként egy sor. A 2012-es DRAM-ban Liu és mások szerint egy frissítési parancs mintegy 300 nanoszekundumig tartott, szintén 7,8 mikroszekundumonként: az idő csaknem 4 %-a.",
+        "chosen": "A 80 cella tartási ideje választott: 45 °C-on középen körülbelül 10 másodperc, a teliknél 2-től 46-ig, hogy követni lehessen. A sorrendjük rögzített, nem sorsoljuk ki minden futásnál.",
+        "left_out": "Nincs a modellben: cellák, amelyek üres állapota 1-et jelent, egymást zavaró szomszédok, ugráló tartási idejű cellák, sugárzástól átbillenő bitek és egyes memóriák hibajavítása."
+      },
+      "symbols": {
+        "V": "a cella feszültsége",
+        "V0": "a teli cella feszültsége",
+        "t": "az utolsó frissítés óta eltelt idő",
+        "T": "tartási idő: a töltés feléig",
+        "dV": "a vezeték elmozdulása olvasáskor",
+        "C": "a cella kapacitása",
+        "CL": "a vezeték kapacitása",
+        "T45": "tartási idő 45 °C-on",
+        "theta": "a memória hőmérséklete",
+        "b": "a frissítésre fordított idő aránya",
+        "N": "a sorok száma",
+        "tz": "egy sorra fordított idő",
+        "I": "frissítési időköz"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dram_V": "a cella feszültsége",
+        "dram_V0": "a teli cella feszültsége",
+        "dram_T": "tartási idő: a töltés feléig",
+        "dram_dV": "a vezeték elmozdulása olvasáskor",
+        "dram_C": "a cella kapacitása",
+        "dram_CL": "a vezeték kapacitása",
+        "dram_T45": "tartási idő 45 °C-on",
+        "dram_theta": "a memória hőmérséklete",
+        "dram_N": "a sorok száma",
+        "dram_tz": "egy sorra fordított idő",
+        "dram_I": "frissítési időköz",
+        "dram_T85": "tartási idő 85 °C-on",
+        "dram_gap": "az egyik sortól a következőig eltelt idő",
+        "dram_S": "az összes sorra fordított idő"
+      },
+      "cases": {
+        "dram": {
+          "gap": {
+            "title": "7,8 µs-onként egy sor",
+            "setting": "Áram be, 45 °C, frissítés 64 ms-onként; 8192 soros chip.",
+            "reads": "Az egyik sortól a következőig eltelt idő.",
+            "why": "Azt ellenőrzi, hogyan osztja el a memória a munkáját. A források a 7,8125-öt 7,8-ra kerekítik."
+          },
+          "busy": {
+            "title": "0,246 ms az összes sorra",
+            "setting": "Mint előbb, soronként 4 ütem 133 MHz-en.",
+            "reads": "A frissítés ideje 64 ms-ból.",
+            "why": "Azt ellenőrzi, milyen kevés időbe kerül az utántöltés egy régebbi SDRAM-chipnek; az újabbaknak több kell. A forrás három jegyre kerekít."
+          },
+          "ten_warmer": {
+            "title": "Tíz fokkal melegebb: 39,2 %-kal rövidebb",
+            "setting": "A középső cella 50 és 60 °C-on.",
+            "reads": "Mennyivel rövidül a tartási ideje.",
+            "why": "A meleg hatását ellenőrzi a mért tartományban."
+          },
+          "hot": {
+            "title": "Legrövidebb tartás 85 °C-on: 126 ms",
+            "setting": "Áram be, 85 °C. 45 °C-on legalább 24, egyenként 64 ms-os kört vizsgáltak.",
+            "reads": "A legrövidebb vizsgált tartási idő, 85 °C-ra átszámítva.",
+            "why": "Az óvatos átszámítást ellenőrzi a meredekebb törvénnyel."
+          },
+          "nudge": {
+            "title": "Egy teli cella 85,7 mV-tal tol el",
+            "setting": "Frissen írva: 1,2 V a cellában, 0,6 V a vezetéken.",
+            "reads": "A vezeték elmozdulását olvasáskor.",
+            "why": "Azt ellenőrzi, milyen kicsi a jel, amelyet az erősítőnek le kell olvasnia."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "tesseract": {
+      "view_shadow": "La sombra del cubo de cuatro dimensiones: 16 vértices y 32 aristas en el espacio, dos de sus ocho cubos en color, A y B",
+      "view_sheet": "Un cubo corriente bajo la misma luz y su sombra plana sobre una hoja",
+      "view_trick": "El tamaño de las sombras de A y B a lo largo de media vuelta: A empieza grande, pasa por cero a 70,5° y acaba pequeña; B, al revés",
+      "at": {
+        "shadow": "Bajo una lámpara, un cubo de alambre proyecta una sombra plana sobre la mesa: un cuadrado dentro de otro. Un cubo con una dirección más que nuestras tres proyectaría su sombra en el espacio: un cubo dentro de otro.",
+        "here": "Nadie tiene un cuerpo así, pero se puede calcular con él como con uno corriente. Aquí usted lo gira bajo la lámpara y camina alrededor de su sombra. Dos de sus ocho cubos están en color y se llaman A y B."
+      },
+      "play": {
+        "title": "Girar el cuerpo bajo la lámpara",
+        "hint": "Gire el cuerpo y mire A: el cubo exterior se convierte en el interior. «A plana» se detiene en el momento en que su sombra no tiene volumen.",
+        "start": "Girar",
+        "flatten": "A plana",
+        "pose": "Bajo la lámpara está",
+        "poses": {
+          "cell": "un cubo",
+          "face": "una cara",
+          "edge": "una arista",
+          "corner": "un vértice"
+        },
+        "light": "Luz",
+        "lights": {
+          "lamp": "Lámpara",
+          "sun": "Sol"
+        },
+        "turn": "Giro",
+        "turn_hint": "Gira el cuerpo en el plano de x y w, la cuarta dirección. y y z se quedan como están.",
+        "second": "Segundo giro",
+        "second_hint": "Gira después en el plano de y y w.",
+        "third": "Tercer giro",
+        "third_hint": "Gira por último en el plano de z y w. El cubo corriente no tiene este giro.",
+        "lamp": "Distancia de la lámpara en aristas",
+        "lamp_hint": "Medida desde el centro del cuerpo. Cuanto más cerca está la lámpara, más pequeño es al principio el cubo interior frente al exterior.",
+        "yaw": "Caminar alrededor de la sombra",
+        "yaw_hint": "Solo gira su mirada. En la sombra no cambia nada.",
+        "caption_shadow": "La sombra es un sólido en el espacio, visto aquí de lado. Las aristas gruesas son de A y B; las finas unen los dos.",
+        "caption_sheet": "Lo mismo con una dirección menos: un cubo corriente bajo la misma luz y su sombra plana. Aquí A y B son dos de sus caras.",
+        "a_tile": "Sombra de A (el cubo mismo: 1)",
+        "b_tile": "Sombra de B (el cubo mismo: 1)",
+        "whole_tile": "Sombra entera",
+        "facing_tile": "Cubos de cara a la luz, de 8",
+        "status": {
+          "a_outside": "A está fuera y B metido dentro. Sus sombras tienen un volumen de {{a}} y {{b}}, aunque los dos cubos son iguales: B solo está más lejos de la lámpara.",
+          "b_outside": "Ahora B está fuera y A metido dentro. A solo conserva un volumen de {{a}}; B tiene {{b}}. A está vuelto del revés: izquierda y derecha se han cambiado.",
+          "flat_a": "La sombra de A es plana: la lámpara está en el propio espacio de A. Un poco más allá es su propia imagen en el espejo.",
+          "flat_b": "La sombra de B es plana: la lámpara está en el propio espacio de B. Un poco más allá es su propia imagen en el espejo.",
+          "a_front": "A está de cara a la lámpara y B de espaldas. Sus sombras tienen un volumen de {{a}} y {{b}}.",
+          "b_front": "B está de cara a la lámpara y A de espaldas. Las sombras de A y B tienen un volumen de {{a}} y {{b}}.",
+          "aside": "A y B están los dos de espaldas a la lámpara. Sus sombras tienen un volumen de {{a}} y {{b}}; ahora son otros cubos los que están de cara a la lámpara.",
+          "sun_same": "A la luz del sol, las sombras de A y B coinciden exactamente, las dos con un volumen de {{a}}. No se ve qué cubo está más cerca del sol.",
+          "sun_apart": "A la luz del sol, las sombras de A y B son iguales, con un volumen de {{a}}, pero están desplazadas.",
+          "sun_flat": "La luz del sol pasa justo a lo largo de A y B. Las dos sombras son planas."
+        }
+      },
+      "model": {
+        "body": "Un segmento desplazado de lado da un cuadrado. Un cuadrado desplazado de lado da un cubo. Si se desplaza el cubo una vez más, en ángulo recto con las tres direcciones, resulta el cubo de cuatro dimensiones, el teseracto. Su cuarta dirección w es aquí una dirección del espacio, no el tiempo.",
+        "count": "Tantas partes de dimensión m tiene un cubo de dimensión n. Para n = 4 son 16 vértices, 32 aristas, 24 cuadrados y 8 cubos.",
+        "turning": "En nuestro espacio, un cuerpo gira alrededor de un eje y todo se mueve en planos perpendiculares a él. En cuatro dimensiones, un giro simple no deja quieto un eje, sino un plano entero.",
+        "turn": "El primer giro mezcla x y w. y y z se quedan como están. Del mismo modo, el segundo mezcla y con w y el tercero z con w.",
+        "light": "La lámpara está sobre el centro del cuerpo en la dirección w. La sombra cae en el espacio que pasa por el centro, donde w es cero. Si ese espacio estuviera más abajo, la sombra solo sería mayor. Todas las longitudes se miden en aristas del cubo.",
+        "shadow": "Triángulos semejantes: un vértice más cercano a la lámpara queda más hacia fuera en la sombra.",
+        "nested": "Al principio A está media arista por encima del centro y B media por debajo. Con la lámpara a 1,5 aristas, la arista del cubo interior mide la mitad que la del exterior.",
+        "inside_out": "Los otros seis cubos son al principio seis troncos de pirámide entre el grande y el pequeño. En realidad también ellos son cubos iguales. Al girar, la sombra de A se vuelve primero plana, luego un tronco de esos y por último el cubo interior.",
+        "flat": "Con este giro la lámpara está justo en el propio espacio de A, como un ojo que ve una hoja de papel de canto. Para D = 1,5 son 70,5°. La fórmula vale cuando el segundo y el tercer giro son cero."
+      },
+      "computed": {
+        "solved": "La página calcula con fórmulas cerradas, sin pasos de tiempo. Gira 16 vértices, halla sus sombras y traza las 32 aristas entre ellas. La sombra de cada uno de los ocho cubos se corta en seis tetraedros, y de ahí sale su volumen. Los cubos que están de cara a la luz llenan la sombra entera exactamente una vez.",
+        "sun": "A la luz del sol, el volumen de la sombra entera resulta así de sencillo. Cada sumando es la sombra de un par de cubos opuestos.",
+        "bodies": "Con un cubo hacia el sol, la sombra es a su vez un cubo de volumen 1. Con una cara es un ortoedro de 1,41; con una arista, un prisma hexagonal de 1,73. Con un vértice es un dodecaedro rómbico de 2, y a la luz del sol esa es la mayor.",
+        "left_out": "Se deja fuera lo que tiene una lámpara de verdad: su tamaño, su brillo y los bordes borrosos. Que la luz iría recta también en cuatro dimensiones es una suposición. La página muestra geometría, no un cuerpo que alguien pudiera construir."
+      },
+      "sweet": {
+        "answer": "El cuerpo mismo no lo puede ver nadie, pero su sombra sí. Al principio es un cubo pequeño dentro de uno grande, unidos vértice con vértice. En ella hay ocho cubos del mismo tamaño. Que parezcan desiguales y torcidos se debe solo a la proyección de la sombra.",
+        "sheet": "El cubo corriente lo enseña. También en su sombra hay un cuadrado pequeño dentro de uno grande. Pero el pequeño es de una cara igual de grande que está más lejos de la lámpara. En esta sombra, «dentro» significa «más lejos». Tras media vuelta, los dos han cambiado de sitio.",
+        "flat": "Al cambiar de sitio no se rompe nada. La sombra de A es cada vez más delgada, por un momento es del todo plana y se abre de nuevo al otro lado como su propia imagen en el espejo. Un guante derecho se volvería izquierdo. El cuerpo mismo sigue siempre rígido.",
+        "screen": "En la pantalla, por cierto, usted ve la sombra aplanada una vez más. Por eso ayuda caminar alrededor de ella.",
+        "necker_link": "También doce líneas planas dejan abierto qué está delante y qué detrás:",
+        "rupert_link": "Qué más revelan las sombras de un cubo corriente:"
+      },
+      "trick": {
+        "size": "Sombra (el cubo mismo: 1)",
+        "turn": "Giro",
+        "away": "de espaldas a la lámpara",
+        "flat": "{{name}} plana: {{deg}}°",
+        "caption": "La lámpara está a 1,5 aristas. Donde una curva pasa por cero, la sombra se vuelve del revés. Por debajo de cero, el volumen cuenta como negativo."
+      },
+      "symbols": {
+        "E": "número de partes",
+        "n": "dimensión del cubo",
+        "m": "dimensión de las partes contadas: 0 para vértices, 1 para aristas, 2 para caras, 3 para cubos",
+        "x": "lugar en la primera dirección, en aristas",
+        "w": "lugar en la cuarta dirección, hacia la lámpara, en aristas",
+        "turned": "los mismos lugares después del giro",
+        "alpha": "ángulo del primer giro",
+        "XYZ": "lugar de la sombra, en aristas",
+        "xyz": "lugar en nuestras tres direcciones, en aristas",
+        "D": "distancia de la lámpara al centro, en aristas",
+        "k": "arista del cubo interior dividida por la del exterior",
+        "V": "volumen de la sombra entera; el cubo mismo tiene 1",
+        "u": "cuánto apunta la dirección hacia el sol a lo largo de cada una de las cuatro direcciones de las aristas; su longitud es 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tesseract": {
+          "edges": {
+            "title": "32 aristas",
+            "setting": "El cuerpo sin girar.",
+            "reads": "2 elevado a 3, por 4.",
+            "why": "Comprueba que la página dibuja una vez cada arista del cuerpo."
+          },
+          "nested": {
+            "title": "Un cubo dentro de otro",
+            "setting": "Sin girar, lámpara a 1,5 aristas.",
+            "reads": "La razón de las dos aristas, al cubo.",
+            "why": "Comprueba la sombra de B frente a la de A: un octavo, 0,125.",
+            "step": "Triángulos semejantes: la sombra crece en la misma medida en que mengua la distancia a la lámpara. A está a 1 arista de ella y B a 2 aristas. Así, la arista interior mide la mitad y el volumen es un octavo."
+          },
+          "frustum": {
+            "title": "Un tronco tras un cuarto de vuelta",
+            "setting": "Primer giro 90°, lámpara a 1,5 aristas.",
+            "reads": "El volumen de un tronco de pirámide cuadrada.",
+            "why": "Comprueba uno de los seis cubos entre el grande y el pequeño: 0,492.",
+            "step": "Tras un cuarto de vuelta, A está donde al principio estaba uno de los seis cubos laterales. El cubo grande tiene la arista 1,5 y el pequeño 0,75. El tronco entre ambos tiene de altura la mitad de su diferencia, 0,375."
+          },
+          "flat": {
+            "title": "Una sombra plana",
+            "setting": "Primer giro 70,53°, lámpara a 1,5 aristas.",
+            "reads": "Si la lámpara está en el espacio de A, su sombra no tiene volumen.",
+            "why": "Comprueba el momento en que A se vuelve del revés: el volumen es 0.",
+            "step": "El espacio de A está a media arista del centro. La lámpara está en él cuando su distancia, medida sobre la perpendicular a ese espacio, es también media arista. Con 1,5, el coseno tiene que ser un tercio."
+          },
+          "cellfirst": {
+            "title": "Un cubo hacia el sol",
+            "setting": "Sin girar, luz del sol.",
+            "reads": "La sombra es un cubo de arista 1.",
+            "why": "Comprueba la envolvente que nombra la fuente: un cubo de volumen 1."
+          },
+          "cornerfirst": {
+            "title": "Un vértice hacia el sol",
+            "setting": "Giros de 45°, 35,26° y 30°, luz del sol.",
+            "reads": "El volumen de un dodecaedro rómbico cuyas aristas son aristas acortadas del cubo.",
+            "why": "Comprueba la mayor sombra a la luz del sol: 2.",
+            "step": "Las fuentes nombran la forma y su volumen. Con un vértice hacia el sol, todas las aristas están igual de inclinadas respecto a la luz, cada una con el coseno ½. La sombra de cada una mide, pues, √(1 − ¼) = 0,866."
+          }
+        }
+      },
+      "symbols": {
+        "tesseract_E": "número de aristas",
+        "tesseract_n": "dimensión del cuerpo, aquí 4",
+        "tesseract_m": "dimensión de una arista, 1",
+        "tesseract_D": "distancia de la lámpara al centro, en aristas",
+        "tesseract_q": "volumen de la sombra de B dividido por el de la de A",
+        "tesseract_V": "volumen de la sombra entera",
+        "tesseract_VA": "volumen de la sombra de A",
+        "tesseract_a": "arista de la cara grande del tronco",
+        "tesseract_b": "arista de la cara pequeña del tronco",
+        "tesseract_h": "altura del tronco",
+        "tesseract_s": "arista del dodecaedro rómbico",
+        "tesseract_alpha": "ángulo del primer giro"
+      }
+    }
+  }
+}

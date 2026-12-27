@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "electricfence": {
+      "at": {
+        "fence": "Ein Weidezaun tickt: Etwa einmal in der Sekunde gibt das Gerät einen Puls auf den Draht, einige Tausend Volt stark. Wer den Draht berührt und auf dem Boden steht, schliesst den Stromkreis und bekommt einen Schlag.",
+        "page": "Hier liegt eine Hand am Draht, und Sie sehen in die Millisekunde hinein, in der alles geschieht. Darunter steht, wie viel elektrische Ladung dabei durch den Körper fliesst, im Vergleich zur Steckdose.",
+        "model": "Es ist ein Rechenmodell und keine Auskunft darüber, was ungefährlich ist. Am echten Zaun kommt es auf das Gerät, die Haut, die Schuhe, den Boden und den Menschen an."
+      },
+      "view_scene": "Ein Weidezaun von der Seite: das Gerät mit seinem Erdstab, der Draht und ein Mensch daneben",
+      "view_current": "Der Strom durch den Körper während eines Pulses",
+      "view_charge": "Die geflossene Ladung von Zaun und Steckdose und die Linie, ab der im Modell Flimmern einsetzt",
+      "view_trick": "Der Strom zweier Pulse mit gleicher Energie, einer mit 5 und einer mit 10 Kilovolt",
+      "scene": {
+        "device": "Weidezaungerät",
+        "volts": "im Puls {{v}} kV",
+        "amps": "im Puls {{v}} A durch den Körper",
+        "none": "kein Strom durch den Körper",
+        "rod": "Erdstab",
+        "back": "zurück durch die Erde",
+        "caption": "Im Gerät füllt sich der Kondensator eine Sekunde lang, der Puls leert ihn. Das Aufleuchten ist stark verlängert, es dauert hier 0.2 s."
+      },
+      "chart": {
+        "current": "Strom durch den Körper, in Ampere",
+        "socket_a": "Steckdose: {{v}} A",
+        "ms": "Millisekunden",
+        "current_caption": "So fliesst der Strom, wenn jemand den Draht berührt. Die gefärbte Fläche ist die Ladung.",
+        "charge": "Geflossene Ladung, in Millicoulomb",
+        "since": "Zeit seit dem Beginn",
+        "fence": "Zaun, ein Puls",
+        "socket": "Steckdose, 230 V durch 1000 Ω",
+        "line": "ab hier Flimmern im Modell",
+        "charge_caption": "Beide Achsen gehen in Zehnerpotenzen. Die Kurve des Zauns wird flach, sobald der Kondensator leer ist. Die Steckdose liefert weiter und erreicht die Linie beim Punkt."
+      },
+      "play": {
+        "title": "Eine Hand am Draht",
+        "hint": "Lassen Sie die Energie stehen und verdoppeln Sie die Spannung: Was macht die Ladung? Ändern Sie dann den Widerstand des Körpers.",
+        "hand": "Die Hand",
+        "hand_on": "am Draht",
+        "hand_off": "weg vom Draht",
+        "voltage": "Spannung am unberührten Draht",
+        "voltage_hint": "Der Ratgeber «Sichere Weidezäune» nennt für 12-Volt-Geräte höchstens 7 bis 15 kV, je nach Gerät.",
+        "energy": "Energie im Kondensator",
+        "energy_hint": "12-Volt-Geräte speichern laut demselben Ratgeber 1 bis 8 J.",
+        "body": "Widerstand des Körpers",
+        "body_hint": "Von der Hand bis in den Boden. Die Norm prüft mit 500 Ω. Kroll und andere rechnen von 400 Ω für ein barfüssiges Kind bis 2000 Ω für Erwachsene, die den Zaun nur berühren.",
+        "peak": "Strom am Anfang",
+        "touched": "Spannung am berührten Draht",
+        "duration": "Dauer des Pulses",
+        "charge": "Ladung pro Puls",
+        "given": "Energie im Körper pro Puls",
+        "nearest": "Höchster Anteil an der Linie",
+        "status": {
+          "away": "Niemand berührt den Draht: Im Puls steht er unter {{kv}} kV, aber es fliesst kein Strom durch den Körper.",
+          "under": "Am Anfang {{amps}} A, nach {{ms}} ms fast vorbei: {{charge}} mC. In diesem Modell sind das höchstens {{share}} % der Ladung, ab der Flimmern einsetzt.",
+          "over": "Am Anfang {{amps}} A, nach {{ms}} ms fast vorbei: {{charge}} mC. In diesem Modell kommt der Puls auf {{share}} % der Ladung, ab der Flimmern einsetzt."
+        }
+      },
+      "model": {
+        "intro": "Vom Zaun aus gesehen ist das Gerät hier ein einziger geladener Kondensator, ein Speicher für elektrische Ladung. In Wirklichkeit liegt noch ein Transformator dazwischen, der die Spannung erst erhöht. Für ihn, den Draht und den Erdstab steht ein Widerstand von 500 Ω. Diesen Wert haben wir gewählt: Mit einem Körper von 500 Ω bleiben dann 4 von 8 kV auf dem Draht. Der Ratgeber «Sichere Weidezäune» nennt für 12-Volt-Geräte 3.5 bis 5 kV.",
+        "capacitor": "Energie und Spannung legen fest, wie gross der Kondensator vom Zaun aus gesehen ist: 3 J bei 8 kV ergeben 94 nF.",
+        "current": "Der Strom ist am Anfang am stärksten, 8 A, und fällt dann ab. Nach der Zeit τ, hier 0.094 ms, sind noch 37 % davon da.",
+        "charge": "Was im Kondensator war, fliesst einmal durch: 0.75 mC. Der Widerstand des Körpers kommt nicht vor. Er ändert, wie stark und wie lang der Strom fliesst, nicht die Ladung.",
+        "body": "Körper und Gerät teilen sich die Energie nach ihrem Widerstand, hier je 1.5 J. Als Dauer eines Pulses gilt in der Norm die kürzeste Zeit, in der 95 % seiner Energie stecken: 0.14 ms. Dehnte man die Sekunde auf einen Tag, flösse 12 Sekunden lang Strom.",
+        "rules": "Eine Norm begrenzt solche Geräte, IEC 60335-2-76. Gelesen haben wir die indische Ausgabe von 1999. Sie erlaubt höchstens einen Puls pro Sekunde und bei Geräten mittlerer Leistung höchstens 5 J in einem Prüfwiderstand von 500 Ω.",
+        "limits": "Ab wann setzt Herzkammerflimmern ein? Bei kurzen Stössen zählt die Ladung. Panescu und andere (2015) haben Tierversuche und weitere Studien zu einem Modell vereint: 1 mC bei einer Mikrosekunde, mehr bei längeren Stössen. Andere setzen die Grenze für kurze Pulse höher: Eine Patentschrift nennt 2.5 mC als Vorschrift in Neuseeland, Kroll und andere (2020) nennen 4 mC als Vorschlag. Die Linie trennt also nicht harmlos von tödlich. Mit 5 kV und 5 J kommt der Puls hier auf 124 % der Linie und bleibt trotzdem unter den 5 J der Norm.",
+        "left_out": "Nicht gerechnet sind Haut und Schuhe für sich, der Weg durch den Körper, der Zeitpunkt im Herzschlag und das Gras am Draht. Echte Pulse steigen weniger jäh an."
+      },
+      "computed": {
+        "closed": "Für den Puls gibt es fertige Formeln. Jede Stellung der Regler wird neu ausgerechnet, ohne Zeitschritte. Die Linie besteht aus drei Stücken.",
+        "line": "Bei kurzen Stössen beginnt die Linie bei 1 mC und wächst um 0.494 mC pro Millisekunde. Dann bleibt sie bei 100 mC, und für lange Stösse gilt ein Strom von 38 mA. Beim Wechselstrom der Steckdose zählt der Effektivwert mal die Zeit.",
+        "nearest": "Wann kommt die Ladung der Linie am nächsten? Die linke Seite fällt mit x nur ab, also findet wiederholtes Halbieren die Stelle. Beim Puls vom Anfang ist es nach 0.30 ms, mit 63 %.",
+        "joined": "Von der Arbeit haben wir nur die Zusammenfassung gelesen. Die Steigung 0.494 stammt aus Vortragsfolien von Maytum (2018). Die Zusammenfassung lässt die 100 mC schon ab 10 ms gelten, wir verlängern das erste Stück, bis es sie trifft. Am Vergleich von Zaun und Steckdose ändert das nichts."
+      },
+      "sweet": {
+        "answer": "Weil gleich nichts mehr nachkommt. Der Kondensator im Gerät ist nach einem Bruchteil einer Millisekunde leer. Im Modell fliessen am Anfang 8 A, 35-mal so viel wie aus der Steckdose durch 1000 Ω. Nach 0.14 ms ist der Puls fast vorbei, und 0.75 mC sind geflossen. Der Strom ist also nicht klein, er ist kurz. Nur über die ganze Sekunde gemittelt ist er winzig: 0.75 mA.",
+        "time": "Flösse er in voller Stärke weiter, wäre die Linie des Modells nach 0.13 ms erreicht. Der Puls kommt höchstens auf 63 % davon. Die Steckdose hört nicht auf: Ihre Ladung erreicht die Linie nach 0.43 s. Auch die Pause hilft. Pulse, die mehr als 0.3 s auseinanderliegen, zählen für das Herz einzeln, schreibt Maytum über die Norm IEC TS 60479-2.",
+        "volts": "Und die vielen Volt? Der Zaun braucht sie, damit ein Funke durch das Fell schlägt. Mehr Ladung bringen sie nicht: Bei gleicher Energie heisst doppelte Spannung halbe Ladung.",
+        "harm": "Harmlos heisst das nicht. Eine zu hohe Impulsenergie kann laut dem Ratgeber «Sichere Weidezäune» eventuell zu gesundheitlichen Schäden führen, insbesondere bei Kindern oder Kranken. Todesfälle an Weidezäunen sind laut Burke und anderen (2017) sehr selten, aber es gibt sie. Und Zäune, die dauernd unter Hochspannung standen, wie der an der belgisch-niederländischen Grenze im Ersten Weltkrieg, haben viele Menschen getötet.",
+        "feel": "Wie wenig Strom man schon spürt:",
+        "defib": "Ein Kondensator, der das Flimmern beendet:",
+        "rcd": "Was an der Steckdose rechtzeitig abschalten soll:"
+      },
+      "trick": {
+        "low": "5 kV: 1.2 mC",
+        "high": "10 kV: 0.6 mC",
+        "caption": "Zwei Pulse mit je 3 J im Kondensator, durch 500 Ω. Die Fläche unter der Kurve ist die Ladung."
+      },
+      "symbols": {
+        "E": "Energie im Kondensator",
+        "C": "Kapazität des Kondensators, vom Zaun aus gesehen",
+        "U0": "Spannung am unberührten Draht",
+        "I": "Strom durch den Körper",
+        "t": "Zeit seit dem Beginn",
+        "Ri": "Widerstand von Gerät, Draht und Erdstab, 500 Ω",
+        "R": "Widerstand des Körpers",
+        "tau": "Zeit, bis der Strom auf 37 % gefallen ist",
+        "Q": "Ladung, die im Ganzen fliesst",
+        "ER": "Energie, die der Körper bekommt",
+        "T95": "Dauer des Pulses: darin stecken 95 % der Energie",
+        "QF": "Ladung, ab der im Modell Flimmern einsetzt",
+        "QW": "diese Ladung bei ganz kurzen Stössen, 1 mC",
+        "k": "so viel kommt pro Millisekunde dazu, 0.494 mC",
+        "QP": "diese Ladung bei mittellangen Stössen, 100 mC",
+        "IL": "Strom, ab dem bei langen Stössen Flimmern einsetzt, 38 mA",
+        "x": "Zeit, in Vielfachen von τ",
+        "cc": "Wachstum der Linie in der Zeit τ, geteilt durch ihren Anfang"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electricfence": {
+          "touched": {
+            "title": "4000 Volt am berührten Draht",
+            "setting": "Der Zaun vom Anfang: 8 kV, 3 J, 500 Ω.",
+            "reads": "Die Spannung teilt sich auf Gerät und Körper auf, je nach Widerstand.",
+            "why": "Prüft, wie viel Spannung bei einer Berührung bleibt. Der Ratgeber nennt 3500 bis 5000 Volt an 500 Ω; verglichen wird mit der Mitte, erlaubt ist die ganze Spanne. Der Innenwiderstand ist so gewählt, dass der Wert in dieser Spanne liegt; geprüft ist also nur, wie sich die Spannung aufteilt."
+          },
+          "charge": {
+            "title": "5 J bei 10 kV: ein Millicoulomb",
+            "setting": "Ein voller Kondensator: 10 kV, 5 J, 500 Ω.",
+            "reads": "Zweimal die Energie, geteilt durch die Spannung.",
+            "why": "Prüft, dass die ganze Ladung einmal durch den Körper fliesst.",
+            "step": "Aus E = ½CU² folgt C = 2E/U². Im Kondensator liegt die Ladung CU, also 2E/U = 10 J/10 000 V = 1 mC."
+          },
+          "duration": {
+            "title": "Der Puls dauert 0.14 ms",
+            "setting": "Der Zaun vom Anfang: 8 kV, 3 J, 500 Ω.",
+            "reads": "Die halbe Abklingzeit mal den Logarithmus von 20.",
+            "why": "Prüft die Dauer, wie die Norm sie zählt: die kürzeste Zeit mit 95 % der Energie.",
+            "step": "Die Energie geht mit dem Quadrat des Stroms, der Rest fällt wie e^(−2t/τ). 5 % sind übrig, wenn 2t/τ = ln 20 ist. Mit τ = 0.09375 ms gibt das 0.1404 ms."
+          },
+          "short": {
+            "title": "1 mC bei einer Mikrosekunde",
+            "setting": "Die Linie im linken Teil der unteren Kurve. Der Zaun steht wie am Anfang.",
+            "reads": "Der Anfang der Linie und ein wenig Zuwachs.",
+            "why": "Prüft das linke Ende der Linie gegen das Modell von Panescu und anderen."
+          },
+          "long": {
+            "title": "10 Coulomb in fünf Minuten",
+            "setting": "Die Linie bei 300 s, weit rechts von der Zeichnung. Der Zaun steht wie am Anfang.",
+            "reads": "Ein Strom von 38 mA, mal die Zeit.",
+            "why": "Prüft das andere Ende der Linie. Die Seite kommt auf 11.4 Coulomb, denn die 38 mA sind schon in der Quelle eine Näherung."
+          },
+          "socket": {
+            "title": "Die Steckdose erreicht die Linie nach 435 ms",
+            "setting": "230 V durch 1000 Ω. Der Zaun steht wie am Anfang.",
+            "reads": "Die Ladung der Linie, geteilt durch den Strom.",
+            "why": "Prüft den Punkt, an dem sich die beiden Kurven treffen.",
+            "step": "230 V durch 1000 Ω treiben 0.23 A. Zwischen 10 ms und 5 s liegt die Linie der Quelle bei 100 mC. 100 mC geteilt durch 0.23 A sind 435 ms."
+          }
+        }
+      },
+      "symbols": {
+        "electricfence_UR": "Spannung am berührten Draht",
+        "electricfence_U0": "Spannung am unberührten Draht",
+        "electricfence_R": "Widerstand des Körpers",
+        "electricfence_Ri": "Widerstand von Gerät, Draht und Erdstab, 500 Ω",
+        "electricfence_Q": "Ladung, die im Ganzen fliesst",
+        "electricfence_E": "Energie im Kondensator",
+        "electricfence_T95": "Dauer des Pulses: darin stecken 95 % der Energie",
+        "electricfence_tau": "Zeit, bis der Strom auf 37 % gefallen ist",
+        "electricfence_QF": "Ladung, ab der im Modell Flimmern einsetzt",
+        "electricfence_QW": "diese Ladung bei ganz kurzen Stössen, 1 mC",
+        "electricfence_k": "so viel kommt pro Millisekunde dazu, 0.494 mC",
+        "electricfence_t": "Zeit seit dem Beginn",
+        "electricfence_IL": "Strom, ab dem bei langen Stössen Flimmern einsetzt, 38 mA",
+        "electricfence_U": "Spannung der Steckdose, 230 V"
+      }
+    }
+  }
+}

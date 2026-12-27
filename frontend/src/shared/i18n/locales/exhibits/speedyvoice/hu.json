@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "speedyvoice": {
+      "at": {
+        "player": "Egy hangüzenetet ma dupla sebességgel is meghallgathatunk, és még mindig ugyanaz a hang beszél. A magnószalaggal ez másképp volt: ha gyorsabban futott, mindenki úgy cincogott, mint a rajzfilmfigurák.",
+        "try": "Itt egy számított hang öt magánhangzót mond: a, i, o, u, e. Játssza le háromféleképpen gyorsabban, és hallgassa, nézze meg, mi lesz belőle."
+      },
+      "view_phrase": "Fent a felvétel, lent a lejátszott hang, köztük, hogy melyik darab honnan való",
+      "view_seam": "A másodperc huszadrésze közelről: a darabok és az összegük",
+      "view_luck": "Mennyit hagynak a vak illesztések a legmélyebb hangból a darabok hosszától függően",
+      "phrase": {
+        "recording": "Felvétel: {{time}} s, {{pitch}} Hz",
+        "played": "Lejátszva: {{time}} s, mérve {{pitch}} Hz"
+      },
+      "seam": {
+        "recording": "A felvétel",
+        "pieces": "A darabok, be- és kiúsztatva",
+        "played": "Ez szól",
+        "period": "a hang egy periódusa: {{ms}} ms",
+        "caption": "Az első magánhangzó huszadmásodperce. Ahol két darab átfedi egymást, összeadódnak. Ha hegy hegyre esik, a hullám simán fut tovább; ha hegy völgyre, kioltódik."
+      },
+      "play": {
+        "title": "Gyorsítsa fel a hangot",
+        "hint": "Válassza ki, hogyan rövidüljön a felvétel, és milyen sebességgel. Kapcsolja be a hangot, és hasonlítsa össze a felvétellel.",
+        "method": "A lejátszás módja",
+        "methods": {
+          "tape": "Gyorsabban futtatva",
+          "blind": "Vakon darabolva",
+          "matched": "Illesztve darabolva"
+        },
+        "speed": "Sebesség",
+        "speed_hint": "Az 1 a felvétel saját sebessége. Alatta a felvétel megnyúlik: egyes darabok kétszer szerepelnek.",
+        "pitch": "A hang magassága",
+        "pitch_hint": "Ennyiszer ismétlődik másodpercenként a felvétel hulláma.",
+        "piece": "Egy darab hossza",
+        "piece_hint": "Minden darab félig átfedi a következőt.",
+        "tolerance": "Legfeljebb ennyit tolva",
+        "tolerance_hint": "Minden darabot ennyivel korábbról vagy későbbről lehet venni. 0-nál vakon vágunk.",
+        "status": {
+          "same": "Eredeti sebesség: mindhárom mód változatlanul adja vissza a felvételt, {{pitch}} Hz-cel.",
+          "raised": "{{speed}}-szoros sebesség, és minden hang {{speed}}-szor olyan magas: {{pitch}} Hz-ből {{heard}} Hz lesz. Az egész hang magasabbnak hallatszik.",
+          "lowered": "{{speed}}-szoros sebesség, vagyis lassabb, és minden hang vele süllyed: {{pitch}} Hz-ből {{heard}} Hz lesz. Az egész hang mélyebbnek hallatszik.",
+          "torn": "Az illesztések széttépik a hangot: ami szól, másodpercenként {{heard}}-szor ismétlődik {{pitch}} helyett.",
+          "rough": "A mért hangmagasság {{heard}} Hz marad, de minden illesztés {{periods}} periódust ugrik át vagy ismétel. A közepén a legmélyebb hangnak csak {{seam}} %-a marad.",
+          "luck": "Szerencse: illesztésenként {{periods}} periódus majdnem vagy pontosan egész szám, és a hang {{heard}} Hz marad. Más hanghoz más darabok kellenének.",
+          "kept": "{{time}} s {{before}} s helyett, és a hang {{heard}} Hz marad: minden darabot onnan veszünk, ahol a hullámok illeszkednek.",
+          "short": "Nem minden darab találja meg a helyét: akár {{enough}} ms-mal is el kellene tudni tolni. Egy illesztés közepén a legmélyebb hangnak átlagosan {{seam}} %-a marad."
+        },
+        "heard_tile": "Mért hangmagasság",
+        "time_tile": "Időtartam",
+        "syllables_tile": "Szótagok",
+        "cuts_tile": "Illesztések",
+        "skipped_tile": "Átugorva illesztésenként",
+        "periods_tile": "Ez periódusban",
+        "seam_tile": "Legmélyebb hang az illesztésben",
+        "sound_hint": "A számított hang újra és újra, közben szünettel.",
+        "heard": "Hallható",
+        "heard_recording": "a felvétel",
+        "heard_played": "a lejátszott",
+        "caption": "A két sor időléptéke azonos. A vonalak a felvételtől oda vezetnek, ahol megszólal: darabok nélkül minden szótag elejét, különben a darabok közepét jelzik, ha nagyon sok van, csak némelyikét."
+      },
+      "luck": {
+        "periods": "Az illesztésenként átugrott egész periódusok",
+        "axis": "Egy darab hossza, ms",
+        "caption": "Vakon vágva, dupla sebességgel, 120 Hz-es hangnál: ennyi marad a legmélyebb hangból egy illesztés közepén. A pont: 25 ms-os darabok."
+      },
+      "sweet": {
+        "trick": "A trükk: a hang ismétli önmagát. Egy kitartott magánhangzó másodpercenként nagyjából százszor vagy többször szinte ugyanaz a hullám. Ha egész ismétléseket hagyunk el, csak idő hiányzik, és ami marad, ugyanolyan gyorsan rezeg, mint előtte. A számítógép ezért minden darabhoz azt a helyet keresi, amely leginkább úgy folytatódik, mint az előző. Fél ismétléseknél hegy esik völgyre.",
+        "luck": "A vak vágás csak véletlenül sikerül. Dupla sebességnél minden illesztés fél darabot ugrik át. Egy 120 Hz-es hangnál ez 16,7, 33,3, 50,0 és 66,7 ms-os daraboknál egész periódus, és semmi sem vész el. Ugyanez az 50 ms egy 110 Hz-es hang legmélyebb hangjából az illesztés közepén csak 71 %-ot hagy.",
+        "heard": "Dupla sebességnél ez itt másodpercenként 8 szótag. Hogy ebből mennyi érthető, azt ez az oldal nem számítja ki. Egy hallásvizsgálatban 14 fiatal felnőttnek másodpercenként 2,5 szótagos mondatokat rövidítettek egy rokon eljárással: 6,6 szótagnál a kulcsszavak 99,8 %-át ismételték helyesen, 15,6-nál még 41,9 %-át (Gransier és mások, 2023).",
+        "helium": "Itt is cincogónak hat a hang, de a magassága megmarad:",
+        "pitchfinder": "Hogyan találja meg egy készülék a hangmagasságot eltolással:"
+      },
+      "model": {
+        "intro": "A felvétel számok hosszú sora, itt másodpercenként 16 000. Ha gyorsabban játsszuk le, minden rezgés összetorlódik, és a hangok megemelkednek.",
+        "tape": "Ami a t időpontban szól, a felvételen r · t-nél volt. Minden frekvencia megszorzódik a sebességgel: duplánál 120 Hz-ből 240 Hz lesz.",
+        "pieces_intro": "A darabokat viszont nem játsszuk gyorsabban. Mindegyik úgy szól, mint a felvételen, csak nagyobb közökkel vesszük ki őket, mint ahogy lerakjuk.",
+        "pieces": "H időközönként lerakunk egy 2H hosszú darabot. Az m_k helyről vesszük: r · H távolságonként, plusz a δ_k eltolás, amely vak vágásnál 0. A w súly be- és kiúsztatja; két szomszéd összege mindig 1.",
+        "seam_intro": "A döntő az illesztés. A közepén mindkét darab félig számít.",
+        "seam": "Vak vágásnál minden illesztés n periódust ugrik át. Ha n egész, a legmélyebb hang teljesen megmarad; fél periódussal többnél középen kioltódik. 25 ms-os darabokkal, dupla sebességgel és 120 Hz-cel n = 1,5.",
+        "hum": "A vak illesztések szabályosan jönnek, másodpercenként 1/H, és rányomják ütemüket a kitartott magánhangzóra: a h-adik részhang helyett olyan hangok szólnak, amelyek a felemelt hangtól 1/H többszöröseire vannak, a leghangosabbak az eredeti közelében.",
+        "hum_numbers": "25 ms-os daraboknál másodpercenként 80 illesztés van, és 240 Hz éppen háromszor 80. Minden, ami marad, 80 Hz többszöröseire esik: a mérés 80 Hz-et ad 120 helyett.",
+        "enough": "Ha minden darab Δ-val korábbról vagy későbbről vehető, fél periódus elég: a legközelebbi illeszkedő hely sosincs messzebb.",
+        "enough_numbers": "120 Hz-nél ez 4,2 ms, 90 Hz-nél, a szokásos férfihangok alsó határán, 5,56 ms. Gyakran kevesebb is elég, de az nem biztos."
+      },
+      "computed": {
+        "voice": "A hang számított, nem felvett: öt magánhangzó, másodpercenként négy, ami az angolban szokásos beszédtempó. Részhangjai a beszélő csövek megmért hangcsatornáiból valók; minden magánhangzó felerősödik és elhal, a magasság nem változik.",
+        "search": "A számítógép minden darabnál kipróbál minden eltolást Δ-ig, 1/16 ms-os lépésekben. Azt választja, amelynek első fele a legkevésbé tér el attól, ami a felvételen az előző darabot követi.",
+        "pitch": "A hangmagasságot a lejátszott hangon mérjük: önmagához képest toljuk el, amíg a legjobban fedi magát; a legrövidebb eltolás, amely majdnem olyan jó, mint a legjobb, számít periódusnak. Széttépett hangnál ez a szakadások ütemét adja, nem feltétlenül azt, amit a fül hangnak hall.",
+        "private": "Minden az Ön böngészőjében történik. Semmit nem veszünk fel, tárolunk vagy küldünk el.",
+        "left_out": "Kihagyva: a mássalhangzók, amelyek rövid pattanásait az illesztett darabolás megkettőzheti, így dadog; a beszéd közben változó hangmagasság; több hang és a zene; a spektrumon dolgozó eljárások, például a fázisvokóder. Egy valódi felvétel nehezebb ennél a hangnál. Hogy egy adott készülék melyik eljárást használja, azt az oldal nem mondja meg."
+      },
+      "symbols": {
+        "x": "a felvétel",
+        "y": "ami megszólal",
+        "t": "lejátszási idő",
+        "r": "sebesség, 1 az eredeti",
+        "f": "egy hang frekvenciája",
+        "fp": "ugyanez a lejátszottban",
+        "k": "a darab sorszáma",
+        "H": "egy darab fél hossza, egyben az illesztések távolsága",
+        "m": "a k-adik darab közepe a felvételen",
+        "delta": "a k-adik darab eltolása",
+        "w": "az úsztatás súlya (Hann-ablak)",
+        "s": "idő a darab közepétől",
+        "n": "illesztésenként átugrott periódusok",
+        "f0": "a hang magassága",
+        "A": "a legmélyebb hang maradéka az illesztés közepén, 0–1",
+        "h": "a részhang sorszáma",
+        "j": "egy egész szám",
+        "Delta": "a legnagyobb megengedett eltolás",
+        "before": "az előző darab közepe a felvételen",
+        "sample": "idő, mintáról mintára"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "speedyvoice_fp": "ugyanez a lejátszottban",
+        "speedyvoice_r": "sebesség, 1 az eredeti",
+        "speedyvoice_f0": "a hang magassága",
+        "speedyvoice_A": "a legmélyebb hang maradéka az illesztés közepén, 0–1",
+        "speedyvoice_n": "illesztésenként átugrott periódusok",
+        "speedyvoice_H": "egy darab fél hossza, egyben az illesztések távolsága",
+        "speedyvoice_f": "egy hang frekvenciája",
+        "speedyvoice_h": "a részhang sorszáma",
+        "speedyvoice_j": "egy egész szám",
+        "speedyvoice_Delta": "a legnagyobb megengedett eltolás",
+        "speedyvoice_T": "a felvétel időtartama",
+        "speedyvoice_Tp": "időtartam lejátszáskor"
+      },
+      "cases": {
+        "speedyvoice": {
+          "tape": {
+            "title": "Kétszer olyan gyorsan: 240 Hz",
+            "setting": "Gyorsabban futtatva, 2-es sebesség, 120 Hz-es hang.",
+            "reads": "Gyorsabb lejátszásnál minden frekvencia ugyanolyan arányban változik, mint a sebesség.",
+            "why": "Azt ellenőrzi, hogy az oldal jól méri-e a lejátszott hang magasságát. A mintákból olvassa ki, és a 240 Hz-et tízezredrésznyi pontossággal találja el."
+          },
+          "quarter": {
+            "title": "Negyedével rövidebb: 0,94 s",
+            "setting": "Illesztve darabolva, 20/15-ös, azaz 1,33-as sebesség.",
+            "reads": "Ami 20 s-ig tart, 15 s alatt előadva 25 %-kal rövidebb.",
+            "why": "A sebesség és a megtakarított idő különbségét ellenőrzi: negyedével kevesebb idő harmadával nagyobb sebesség. 1,25 s-ból 0,9375 s lesz."
+          },
+          "kept": {
+            "title": "Illesztve darabolva: marad 120 Hz",
+            "setting": "Illesztve darabolva, 2-es sebesség, 120 Hz, 25 ms-os darabok, legfeljebb 5 ms-mal eltolva.",
+            "reads": "Ha a rezgések egy részét átugorjuk, a beszéd felgyorsul, a hangmagasság pedig nem változik.",
+            "why": "Az oldal lényegét a kész hangon ellenőrzi. Ugyanaz a mérés, amely gyorsabb futtatásnál 240 Hz-et ad, itt 120 Hz-et kell adjon."
+          },
+          "seam": {
+            "title": "Egy vak illesztés 81 %-ot hagy",
+            "setting": "Vakon darabolva, 2-es sebesség, 120 Hz, 30 ms-os darabok.",
+            "reads": "A változtatás nélkül összeadott darabok fázisa többnyire nem egyezik; a szabályos rezgések nem maradnak meg.",
+            "why": "Azt ellenőrzi, mennyibe kerül egy rossz illesztés; itt koszinusz helyett két nyíllal számolva.",
+            "step": "Az illesztés 15 ms-ot ugrik át, ez n = 1,8 periódus. A közepén mindkét darab súlya ½: két ½ hosszú nyíl, egymáshoz képest 1,8 fordulattal elforgatva. Együtt |cos(1,8π)| = 0,809 hosszúak."
+          },
+          "hum": {
+            "title": "A vak illesztések 80 Hz-en búgnak",
+            "setting": "Vakon darabolva, 2-es sebesség, 120 Hz, 25 ms-os darabok.",
+            "reads": "Vak átfedésnél a felvétel szabályos rezgései nem maradnak meg.",
+            "why": "A mintákon ellenőrzi, mi lép a hang helyére. Az oldal 80,01 Hz-et mér; egy ezredrész megengedett, mert a magánhangzók erősödnek és elhalnak.",
+            "step": "H = 12,5 ms-onként ismétlődik az eljárás, másodpercenként 80-szor. Illesztéstől illesztésig a h-adik részhang r · h · f₀ · H rezgéssel halad tovább, itt 3h-val, ami egész szám. Így 12,5 ms után minden ismétlődik, előbb nem: 80 Hz."
+          },
+          "enough": {
+            "title": "Ennyit kell tudni tolni egy darabot: 5,56 ms",
+            "setting": "Illesztve darabolva, 2-es sebesség, 90 Hz-es hang, legfeljebb 6 ms-mal eltolva.",
+            "reads": "A férfihangok általában 90 és 155 Hz között vannak. Minden darab legfeljebb Δ-val tolható el a felvételen, hogy a lehető legjobban illeszkedjen.",
+            "why": "Azt ellenőrzi, mekkora mozgástér elég biztosan a legmélyebb szokásos férfihangnak is.",
+            "step": "Az illeszkedő helyek egy periódusra vannak egymástól, 1/90 s = 11,11 ms. A legközelebbi így legfeljebb fél periódusnyira van: 5,56 ms."
+          }
+        }
+      }
+    }
+  }
+}

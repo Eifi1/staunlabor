@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "rectifier": {
+      "at": {
+        "socket": "A konnektorból váltakozó áram jön: másodpercenként ötvenszer lök az egyik irányba, majd húz vissza. Egy telefonnak olyan áram kell, amely mindig ugyanabba az irányba folyik. A töltő az egyiket a másikká alakítja.",
+        "page": "Itt egy ilyen kapcsolás fekszik nyitva, a hálózati feszültség helyett 12 V-tal. Válasszon nulla, egy vagy négy diódát, és kapcsolja be vagy ki a kondenzátort. Lassítva látszik, merre megy az áram, és mi jut el a készülékhez."
+      },
+      "view_scene": "A kapcsolás: balra a forrás, középen a diódák, aztán a kondenzátor, jobbra a készülék; az áram útja ki van emelve",
+      "view_wave": "A forrás feszültsége és a készüléken mérhető feszültség két rezgés alatt",
+      "view_capacitor": "Mennyire ingadozik a feszültség a kondenzátor méretétől függően, 50 és 100 000 Hz-en",
+      "circuits": {
+        "old": "Mint régen: 50 Hz",
+        "new": "Mint ma: 100 kHz"
+      },
+      "scene": {
+        "source": "forrás",
+        "diodes": "diódák",
+        "diode": "dióda",
+        "capacitor": "kondenzátor",
+        "device": "készülék",
+        "forth": "áram oda",
+        "back": "áram vissza",
+        "fed": "A forrás táplálja a készüléket",
+        "stored": "A kondenzátor táplálja a készüléket",
+        "shut": "Zárt diódák: nincs áram",
+        "fills": "és tölti a kondenzátort"
+      },
+      "chart": {
+        "volts": "Feszültség, V",
+        "source": "forrás",
+        "fed": "a készüléken, a forrás táplálja",
+        "shut": "a készüléken, zárt diódák mellett",
+        "wave_caption": "A függőleges vonal az a pillanat, amelyet a fenti rajz mutat.",
+        "varies": "Ingadozás, V",
+        "size": "Kondenzátor, µF",
+        "pace": "{{hertz}} Hz-en",
+        "own": "ahogy fent be van állítva",
+        "capacitor_caption": "Mindkét tengely tízszeres lépésekben halad, a fent beállított készülékre. A két görbe ugyanaz, csak 2000-szeresen eltolva. 0,01 V alatt le vannak vágva."
+      },
+      "play": {
+        "title": "Váltóáramból egyenáram",
+        "hint": "Kezdje dióda nélkül, aztán vegyen egyet, majd négyet, végül kapcsolja be a kondenzátort. Utána hasonlítsa össze az 50 Hz-et a 100 kHz-cel.",
+        "caption": "Lassítva: egy rezgés itt {{slow}} másodpercig tart, a valóságban ennyi: {{real}}. A nyitott diódák színesek. A kondenzátor olyan magasan van tele, amekkora a feszültsége.",
+        "diodes": "Diódák",
+        "none": "Nincs",
+        "one": "Egy",
+        "four": "Négy",
+        "smoothed": "Kondenzátor bekapcsolva",
+        "smoothed_hint": "A forrásból töltődik, és táplálja a készüléket, amíg a diódák zárva vannak.",
+        "smoothed_bare": "Csak diódával: nélküle nincs kondenzátor a kapcsolásban.",
+        "capacitor": "A kondenzátor mérete",
+        "capacitor_hint": "Mennyi töltést vesz fel voltonként.",
+        "load": "A készülék ellenállása",
+        "load_hint": "Minél kisebb, annál több áramot vesz fel a készülék.",
+        "hertz": "A forrás frekvenciája",
+        "hertz_hint": "Az európai hálózat 50 Hz-es. Egy mai töltőben az áram másodpercenként több tízezerszer vagy százezerszer rezeg.",
+        "drop": "Egy dióda által megtartott feszültség",
+        "drop_hint": "A közönséges szilíciumdiódák kb. 0,7 V-ot, a Schottky-diódák kb. 0,3 V-ot. 0 V-nál a dióda tökéletes volna.",
+        "mean_tile": "Átlagos feszültség a készüléken",
+        "current_tile": "Átlagos áram a készüléken át",
+        "ripple_tile": "A feszültség ingadozása",
+        "rule_tile": "Ingadozás az ökölszabály szerint",
+        "rule_note": "csak kondenzátor mögötti kis ingadozásra érvényes",
+        "feeding_tile": "Az idő, amíg a forrás táplál",
+        "status": {
+          "alternating": "Ide-oda: a készüléken a feszültség {{low}} és {{high}} V között jár, másodpercenként {{pulses}} alkalommal. Átlagban semmi sem marad.",
+          "pulsing": "Már csak előre, de lökésekben: a feszültség másodpercenként {{pulses}} alkalommal {{high}} V-ra emelkedik, és visszaesik nullára.",
+          "rippled": "Mindig előre: a készüléken a feszültség {{low}} és {{high}} V között ingadozik, másodpercenként {{pulses}} alkalommal.",
+          "steady": "Majdnem mint egy elemből: {{high}} V, és a feszültség {{least}} V-nál kevesebbet ingadozik."
+        }
+      },
+      "sweet": {
+        "answer": "Négy szelep és egy tartalék. A szelepeket diódának hívják, és csak egy irányban engedik át az áramot. Ha a forrás az egyik irányba lök, kettő nyílik ki; ha visszahúz, a másik kettő. A készüléken az áram mindkétszer ugyanúgy folyik át. Közben a feszültség nullára esne. Ezért áll mögöttük a tartalék, egy kondenzátor: a hullám minden csúcsa közelében megtelik, és a következőig táplálja a készüléket.",
+        "faster": "Minél gyorsabban jönnek a hullámok, annál kisebb lehet a tartalék. 50 Hz-en a híd mögött két csúcs között 10 ms telik el, 100 000 Hz-en csak 5 µs. Ezért 2000-szer nagyobb frekvencián 1,1 µF-os kondenzátorral ugyanannyit ingadozik a feszültség, mint 50 Hz-en 2200 µF-dal.",
+        "charger": "Ezért egy mai töltő többnyire kétszer egyenirányít. Először a hálózati feszültséget: a 230 V-os váltakozó feszültségből, amelynek csúcsa 325 V, magas egyenfeszültség lesz. Egy elektronikus kapcsoló ebből újra váltóáramot csinál, most már másodpercenként több tízezer vagy százezer rezgéssel. Egy kis transzformátor alacsony feszültségre hozza, aztán még egyszer egyenirányítják és simítják. Ez az oldal csak egy ilyen fokozatot számol, 12 V-tal.",
+        "price": "Ennek ára van. Egy ilyen kapcsoláshoz sokkal több alkatrész kell, és ugyanolyan erős mágneses térnél minél nagyobb a frekvencia, annál több energia vész el a transzformátor magjában. Alacsony feszültségnél gyakran Schottky-diódákat használnak: gyorsabban váltanak, és kevesebb feszültséget tartanak meg.",
+        "history": "A négy diódából álló hidat gyakran Leo Graetzről nevezik el, aki 1897-ben közölte. Karol Pollak azonban már 1895 decemberében szabadalmaztatta Nagy-Britanniában.",
+        "link_mains": "Honnan jön a hálózat ide-odája:",
+        "link_lithium": "Mit csinál aztán az egyenáram a telefonban:"
+      },
+      "model": {
+        "valve": "A dióda az áramnak az, ami a visszacsapó szelep a víznek: az egyik irányban kinyílik, a másikban zárva marad. Egy közönséges szilíciumdióda közben kb. 0,7 V-ot megtart magának. A modellben ez az érték állandó.",
+        "bridge": "Egyetlen dióda csak minden második félhullámot enged át, a másikban nem folyik semmi. Négy dióda azt is átfordítja. Cserébe az áram útjában mindig kettő áll, és ez 1,4 V-ba kerül: a forrás csúcsán mért 17,0 V-ból 15,6 V marad.",
+        "turned": "A készülék feszültsége négy dióda mögött, kondenzátor nélkül: a forrás hulláma, minden második fele átfordítva, mínusz két dióda. Ahol ez nulla alatt volna, minden dióda zárva van, és a készüléken 0 V van. Átlagban 9,4 V, egyetlen diódával 5,1 V.",
+        "store": "A kondenzátor töltést tart készenlétben. Ha a forrás a feszültsége fölé emelkedik, a diódák kinyílnak, a forrás feltölti, és közben a készüléket is táplálja. Ha megint süllyed, a diódák bezárnak, és a kondenzátor egyedül táplálja a készüléket. Közben csökken a feszültsége.",
+        "rule": "Nagyjából ennyit ingadozik a feszültség: kétszeres áramnál kétszer annyit, kétszeres kondenzátorral vagy kétszeres frekvencián feleannyit. A szabály úgy tesz, mintha a kondenzátor csúcstól csúcsig egyedül táplálná a készüléket, ezért kissé sokat mond: 2200 µF-dal és 20 Ω-mal 3,3 V-ot, ahol a modell 2,6 V-ot ad. Minél kisebb az ingadozás, annál jobban igaz. Egyetlen dióda mögött a 2 elmarad.",
+        "transformer": "Ekkora váltakozó feszültséget ad egy vasmag köré tekert tekercs. Nagyobb frekvencián ugyanahhoz a feszültséghez vékonyabb mag is elég, ha a menetszám és a mágneses tér ugyanaz marad. A régi adapterekben az 50 Hz-es transzformátor adta a súly és a méret nagy részét.",
+        "link_transformer": "Hogyan jut át az áram a transzformátoron drót nélkül:",
+        "link_led": "Van olyan dióda is, amely világít:"
+      },
+      "computed": {
+        "how": "Az oldal képletekkel számol, időlépések nélkül, és a bekapcsolás után jóval beállt állapotot mutatja. Amíg vannak nyitott diódák, a készülék feszültsége követi a forrást. Azt kell kiszámolni, mikor zárnak be a diódák, és mikor nyílnak ki újra.",
+        "lets_go": "A hullámnak ezen az α pontján, a csúcs után, a két nyitott dióda bezár: innentől a forrás gyorsabban süllyedne, mint ahogy a készülék kiüríti a kondenzátort. Egyetlen diódánál a dióda feszültsége előtti 2 elmarad.",
+        "falls": "Ezután a készülék egyedül üríti a kondenzátort, eleinte gyorsabban, aztán lassabban. R-szer C idő alatt a feszültség 37 %-ra csökken.",
+        "meets": "Ahol ez a görbe találkozik a következő emelkedő félhullámmal, a diódák újra kinyílnak. Ezt a pontot az oldal úgy keresi meg, hogy hatvanszor megfelezi a lehetséges tartományt.",
+        "left_out": "Kihagyva: a forrásnak és a vezetékeknek itt nincs ellenállásuk. Egy valódi transzformátor ellaposítja a csúcsokat, és a kondenzátor lassabban és hosszabban töltődik. Egy valódi dióda nagyobb áramnál kicsit több feszültséget tart meg, és időbe telik, míg átvált. A töltő szaggatóját, transzformátorát és szabályozását az oldal leírja, de nem számolja.",
+        "sources": "Az átlagok képletei és a 0,7 V a Wikipédia „Rectifier” szócikkében állnak, az ökölszabály a „Ripple (electrical)” alatt. A forrás 12 V-ja, a 2200 µF és a 20 Ω ennek az oldalnak a feltevései."
+      },
+      "symbols": {
+        "U": "feszültség a készüléken",
+        "crest": "a forrás feszültsége a csúcson, 17,0",
+        "f": "frekvencia",
+        "t": "idő",
+        "UD": "egy dióda által megtartott feszültség, 0,7",
+        "dU": "a készülék feszültségének ingadozása",
+        "I": "áram a készüléken át",
+        "C": "a kondenzátor kapacitása",
+        "E": "egy tekercs váltakozó feszültsége",
+        "N": "menetszám",
+        "A": "a mag keresztmetszete",
+        "B": "a legnagyobb mágneses tér a magban",
+        "R": "a készülék ellenállása",
+        "alpha": "a hullám pontja, ahol a diódák bezárnak",
+        "U0": "feszültség, amikor a diódák bezárnak",
+        "waited": "a diódák zárása óta eltelt idő"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rectifier_crest": "a forrás feszültsége a csúcson, 17,0",
+        "rectifier_dU": "a készülék feszültségének ingadozása",
+        "rectifier_I": "áram a készüléken át",
+        "rectifier_f": "frekvencia",
+        "rectifier_C": "a kondenzátor kapacitása",
+        "rectifier_R": "a készülék ellenállása",
+        "rectifier_alpha": "a hullám pontja, ahol a diódák bezárnak",
+        "rectifier_UD": "egy dióda által megtartott feszültség",
+        "rectifier_mean": "átlagos feszültség a készüléken",
+        "rectifier_Um": "a legnagyobb feszültség a készüléken",
+        "rectifier_US": "a forrás feszültsége, ahogy a műszer mutatja, 12",
+        "rectifier_g": "az áram nélküli idő aránya",
+        "rectifier_q": "a frekvencia, az ellenállás és a kapacitás szorzata",
+        "rectifier_v": "a csúcs két dióda által megtartott része",
+        "rectifier_beta": "a következő félhullám pontja, ahol a diódák kinyílnak"
+      },
+      "cases": {
+        "rectifier": {
+          "four": {
+            "title": "Négy tökéletes dióda: átlagban 10,8 V",
+            "setting": "Négy dióda, amely nem tart meg feszültséget, kondenzátor nélkül.",
+            "reads": "A készülék átlagos feszültsége.",
+            "why": "Az átfordított hullámot a tankönyvi képlettel veti össze."
+          },
+          "one": {
+            "title": "Egy tökéletes dióda: a fele",
+            "setting": "Egy dióda, amely nem tart meg feszültséget, kondenzátor nélkül.",
+            "reads": "A készülék átlagos feszültsége.",
+            "why": "Azt ellenőrzi, hogy egyetlen dióda pontosan feleannyit ad, mint négy tökéletes."
+          },
+          "rule": {
+            "title": "Kevés áramot fogyasztó készülék",
+            "setting": "Négy dióda, 2200 µF, 50 Hz és egy 200 Ω-os készülék.",
+            "reads": "A készülék feszültségének ingadozása.",
+            "why": "Az ingadozást az ökölszabállyal veti össze. A szabály szerint a kondenzátor a következő csúcsig egyedül táplál, ezért kissé sokat mond; innen a tág határ."
+          },
+          "crest": {
+            "title": "Két dióda az útban: legfeljebb 15,6 V",
+            "setting": "Négy 0,7 V-os dióda, kondenzátor nélkül, a hullám csúcsán.",
+            "reads": "A készülék legnagyobb feszültsége.",
+            "why": "Azt ellenőrzi, mennyibe kerül a híd.",
+            "step": "A szinuszhullám csúcsa a mért feszültség gyök 2-szerese. Ebből a forrásmű szerint két, egyenként 0,7 V-os dióda jön le."
+          },
+          "gaps": {
+            "title": "Összesen az idő 5,3 %-a hézag",
+            "setting": "Négy 0,7 V-os dióda, kondenzátor nélkül, ahol a forrás átmegy a nullán.",
+            "reads": "Az idő aránya, amikor minden dióda zárva van.",
+            "why": "Azt ellenőrzi, mikor nyílnak és zárnak a diódák.",
+            "step": "A diódák zárva vannak, amíg a forrás 1,4 V alatt van. Minden félhullám elején és végén ez 1,4 per 17,0 arkusz szinuszáig tart."
+          },
+          "fast": {
+            "title": "100 kHz-en elég 1,1 µF",
+            "setting": "Négy dióda, 1,1 µF, 100 kHz és egy 20 Ω-os készülék.",
+            "reads": "A készülék feszültségének ingadozása.",
+            "why": "Az oldal trükkjét ellenőrzi: a feszültség 2,6 V-ot ingadozik, ugyanannyit, mint 50 Hz-en 2200 µF-dal.",
+            "step": "A diódák ott zárnak be, ahol a kondenzátor egyedül adja a készülék áramát. Onnan a feszültség addig esik, amíg a következő félhullám el nem éri. Mindkét pontot ismételt visszahelyettesítéssel számoltuk, nem úgy, ahogy az oldal."
+          }
+        }
+      }
+    }
+  }
+}

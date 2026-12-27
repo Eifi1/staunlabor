@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "rectifier": {
+      "at": {
+        "socket": "The socket gives alternating current: fifty times a second it pushes forth and pulls back again. A telephone needs a current that always flows the same way. The charger turns the one into the other.",
+        "page": "Here such a circuit lies open, at 12 V instead of the mains voltage. Choose no diode, one or four, and switch the capacitor in and out. In slow motion you see which way the current takes and what arrives at the device."
+      },
+      "view_scene": "The circuit: the source at the left, the diodes in the middle, then the capacitor and the device at the right; the current’s way is highlighted",
+      "view_wave": "The source’s voltage and the voltage at the device over two swings",
+      "view_capacitor": "How much the voltage varies with the size of the capacitor, at 50 and at 100,000 Hz",
+      "circuits": {
+        "old": "As it was: 50 Hz",
+        "new": "As it is: 100 kHz"
+      },
+      "scene": {
+        "source": "source",
+        "diodes": "diodes",
+        "diode": "diode",
+        "capacitor": "capacitor",
+        "device": "device",
+        "forth": "current forth",
+        "back": "current back",
+        "fed": "The source feeds the device",
+        "stored": "The capacitor feeds the device",
+        "shut": "Diodes shut: no current",
+        "fills": "and fills the capacitor"
+      },
+      "chart": {
+        "volts": "Voltage, V",
+        "source": "source",
+        "fed": "at the device, fed by the source",
+        "shut": "at the device while the diodes are shut",
+        "wave_caption": "The upright line is the moment the drawing above shows.",
+        "varies": "Variation, V",
+        "size": "Capacitor, µF",
+        "pace": "at {{hertz}} Hz",
+        "own": "as set above",
+        "capacitor_caption": "Both axes go in steps of ten, for the device as set above. The two curves are the same, only shifted by a factor of 2000. Below 0.01 V they are cut off."
+      },
+      "play": {
+        "title": "From alternating to direct current",
+        "hint": "Begin without a diode, then take one, then four, and last add the capacitor. After that compare 50 Hz with 100 kHz.",
+        "caption": "Slow motion: one swing takes {{slow}} seconds here, in reality {{real}}. Open diodes are coloured. The capacitor is filled as high as its voltage.",
+        "diodes": "Diodes",
+        "none": "None",
+        "one": "One",
+        "four": "Four",
+        "smoothed": "Capacitor switched in",
+        "smoothed_hint": "It fills from the source and feeds the device while the diodes are shut.",
+        "smoothed_bare": "Only with a diode: without one there is no capacitor in the circuit.",
+        "capacitor": "Size of the capacitor",
+        "capacitor_hint": "How much charge it takes in for each volt.",
+        "load": "Resistance of the device",
+        "load_hint": "The smaller it is, the more current the device draws.",
+        "hertz": "Frequency of the source",
+        "hertz_hint": "The mains in Europe has 50 Hz. In a charger of today the current swings tens or hundreds of thousands of times a second.",
+        "drop": "Voltage one diode keeps",
+        "drop_hint": "Ordinary silicon diodes about 0.7 V, Schottky diodes about 0.3 V. At 0 V the diode would be perfect.",
+        "mean_tile": "Voltage at the device, on average",
+        "current_tile": "Current through the device, on average",
+        "ripple_tile": "Variation of the voltage",
+        "rule_tile": "Variation by the rule of thumb",
+        "rule_note": "holds only for small variations behind a capacitor",
+        "feeding_tile": "Time in which the source feeds",
+        "status": {
+          "alternating": "To and fro: the voltage at the device goes from {{low}} to {{high}} V and back, {{pulses}} times a second. On average nothing is left.",
+          "pulsing": "Forwards only, but in pushes: {{pulses}} times a second the voltage rises to {{high}} V and falls back to naught.",
+          "rippled": "Always forwards: the voltage at the device varies between {{low}} and {{high}} V, {{pulses}} times a second.",
+          "steady": "Almost as from a battery: {{high}} V, and the voltage varies by less than {{least}} V."
+        }
+      },
+      "sweet": {
+        "answer": "Four valves and a store. The valves are called diodes and let the current through one way only. When the source pushes forth, two of them open; when it pulls back, the two others. Through the device the current flows the same way round both times. In between the voltage would fall to naught. That is why there is a store behind them, a capacitor: it fills near each crest of the wave and feeds the device until the next.",
+        "faster": "The faster the waves come, the smaller the store may be. At 50 Hz two crests behind the bridge are 10 ms apart, at 100,000 Hz only 5 µs. So at 2000 times the frequency the voltage varies as much with a capacitor of 1.1 µF as it does at 50 Hz with 2200 µF.",
+        "charger": "That is why a charger of today mostly rectifies twice. First the mains: 230 V alternating, 325 V at the crest, become a high direct voltage. An electronic switch turns that into alternating current again, now with tens or hundreds of thousands of swings a second. A small transformer brings it to the low voltage, and then it is rectified and smoothed once more. This page reckons one such stage only, at 12 V.",
+        "price": "It does not come free. Such a circuit needs many more parts, and with an equally strong magnetic field, the higher the frequency, the more energy is lost in the transformer’s core. For low voltages Schottky diodes are often taken: they switch over faster and keep less voltage for themselves.",
+        "history": "The bridge of four diodes is often named after Leo Graetz, who published it in 1897. But Karol Pollak had already patented it in Great Britain in December 1895.",
+        "link_mains": "Where the mains gets its to-and-fro:",
+        "link_lithium": "What the direct current then does in the telephone:"
+      },
+      "model": {
+        "valve": "A diode is to a current what a non-return valve is to water: one way it opens, the other way it stays shut. An ordinary silicon diode keeps about 0.7 V for itself. In the model that amount is fixed.",
+        "bridge": "A single diode lets only every other half wave through, and in the other nothing flows. Four diodes fold that one over as well. In return two always stand in the current’s way, and that costs 1.4 V: of 17.0 V at the source’s crest 15.6 V are left.",
+        "turned": "The voltage at the device behind four diodes, without a capacitor: the source’s wave, every other half folded over, less two diodes. Where that would be below naught, all the diodes are shut and the device has 0 V. On average it is 9.4 V, with a single diode 5.1 V.",
+        "store": "The capacitor holds charge ready. When the source rises above its voltage, the diodes open, and the source fills it and feeds the device at the same time. When the source sinks again, the diodes shut and the capacitor feeds the device alone. Its voltage falls meanwhile.",
+        "rule": "This is roughly how much the voltage varies: twice as much at twice the current, half as much with twice the capacitor or twice the frequency. The rule pretends that the capacitor feeds the device alone from crest to crest, and so says a little too much: with 2200 µF and 20 Ω 3.3 V, where the model gives 2.6 V. The smaller the variation, the better it holds. Behind a single diode the 2 drops out.",
+        "transformer": "This is the alternating voltage a winding round an iron core gives. At a higher frequency a thinner core is enough for the same voltage, if the turns and the magnetic field stay the same. In old adapters the transformer for 50 Hz made up most of the weight and size.",
+        "link_transformer": "How a current gets through a transformer without a wire:",
+        "link_led": "There are diodes that shine, too:"
+      },
+      "computed": {
+        "how": "The page reckons with formulas, without steps in time, and shows the state long after switching on. While diodes are open, the voltage at the device follows the source. What is left to reckon is when the diodes shut and when they open again.",
+        "lets_go": "At this point α of the wave, past the crest, the two open diodes shut: from here on the source would sink faster than the device empties the capacitor. With a single diode the 2 before the diode’s voltage drops out.",
+        "falls": "After that the device empties the capacitor alone, faster at first, then more slowly. In the time R times C the voltage sinks to 37 %.",
+        "meets": "Where this curve meets the next rising half wave, the diodes open again. The page looks for that point by halving the possible range sixty times.",
+        "left_out": "Left out: source and wires have no resistance here. A real transformer flattens the crests, and the capacitor fills more slowly and for longer. A real diode keeps a little more voltage at a larger current and needs time to switch over. A charger’s chopper, transformer and regulator are described but not reckoned.",
+        "sources": "The formulas for the averages and the 0.7 V are in Wikipedia under “Rectifier”, the rule of thumb under “Ripple (electrical)”. The source’s 12 V, 2200 µF and 20 Ω are this page’s assumptions."
+      },
+      "symbols": {
+        "U": "voltage at the device",
+        "crest": "the source’s voltage at the crest, 17.0",
+        "f": "frequency",
+        "t": "time",
+        "UD": "voltage one diode keeps, 0.7",
+        "dU": "variation of the voltage at the device",
+        "I": "current through the device",
+        "C": "capacitance of the capacitor",
+        "E": "alternating voltage of a winding",
+        "N": "number of turns",
+        "A": "cross-section of the core",
+        "B": "largest magnetic field in the core",
+        "R": "resistance of the device",
+        "alpha": "point of the wave at which the diodes shut",
+        "U0": "voltage when the diodes shut",
+        "waited": "time since the diodes shut"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rectifier_crest": "the source’s voltage at the crest, 17.0",
+        "rectifier_dU": "variation of the voltage at the device",
+        "rectifier_I": "current through the device",
+        "rectifier_f": "frequency",
+        "rectifier_C": "capacitance of the capacitor",
+        "rectifier_R": "resistance of the device",
+        "rectifier_alpha": "point of the wave at which the diodes shut",
+        "rectifier_UD": "voltage one diode keeps",
+        "rectifier_mean": "voltage at the device, on average",
+        "rectifier_Um": "highest voltage at the device",
+        "rectifier_US": "the source’s voltage as a meter shows it, 12",
+        "rectifier_g": "share of the time without current",
+        "rectifier_q": "product of frequency, resistance and capacitance",
+        "rectifier_v": "share of the crest two diodes keep",
+        "rectifier_beta": "point of the next half wave at which the diodes open"
+      },
+      "cases": {
+        "rectifier": {
+          "four": {
+            "title": "Four perfect diodes: 10.8 V on average",
+            "setting": "Four diodes that keep no voltage, without a capacitor.",
+            "reads": "The voltage at the device, on average.",
+            "why": "Checks the wave folded over against the textbook’s formula."
+          },
+          "one": {
+            "title": "One perfect diode: half of that",
+            "setting": "One diode that keeps no voltage, without a capacitor.",
+            "reads": "The voltage at the device, on average.",
+            "why": "Checks that a single diode gives exactly half of what four perfect ones do."
+          },
+          "rule": {
+            "title": "A device that draws little current",
+            "setting": "Four diodes, 2200 µF, 50 Hz and a device of 200 Ω.",
+            "reads": "The variation of the voltage at the device.",
+            "why": "Checks the variation against the rule of thumb. The rule lets the capacitor feed alone until the next crest and so says a little too much; hence the wide limit."
+          },
+          "crest": {
+            "title": "Two diodes in the way: 15.6 V at most",
+            "setting": "Four diodes of 0.7 V, without a capacitor, at the wave’s crest.",
+            "reads": "The highest voltage at the device.",
+            "why": "Checks what the bridge costs.",
+            "step": "The crest of a sine wave is the root of 2 times the measured voltage. From that, says the source, two diodes of 0.7 V each are taken off."
+          },
+          "gaps": {
+            "title": "Gaps of 5.3 % of the time in all",
+            "setting": "Four diodes of 0.7 V, without a capacitor, where the source passes naught.",
+            "reads": "The share of the time in which all the diodes are shut.",
+            "why": "Checks when the diodes open and shut.",
+            "step": "The diodes are shut while the source is below 1.4 V. At the beginning and the end of each half wave that lasts the arcsine of 1.4 over 17.0."
+          },
+          "fast": {
+            "title": "At 100 kHz 1.1 µF will do",
+            "setting": "Four diodes, 1.1 µF, 100 kHz and a device of 20 Ω.",
+            "reads": "The variation of the voltage at the device.",
+            "why": "Checks the page’s trick: the voltage varies by 2.6 V, as much as at 50 Hz with 2200 µF.",
+            "step": "The diodes shut where the capacitor alone supplies the device’s current. From there the voltage falls until the next half wave meets it. Both points were reckoned by putting the result in again and again, not as on the page."
+          }
+        }
+      }
+    }
+  }
+}

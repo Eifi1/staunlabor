@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "peltier": {
+      "at": {
+        "module": "Zwischen zwei Keramikplatten stehen viele kleine Säulen aus Halbleiter. Fliesst Gleichstrom hindurch, wird die eine Platte kalt und die andere heiss. Kein Kompressor läuft, kein Kältemittel fliesst.",
+        "sink": "An der heissen Seite sitzt ein Kühlkörper, der die Wärme an den Raum abgibt. Der Raum hat hier 25 °C.",
+        "you": "Drehen Sie den Strom langsam auf. Wie kalt wird die Platte, und was geschieht, wenn Sie weiterdrehen?"
+      },
+      "view_scene": "Das Modul: oben die kalte Platte, darunter sechs Säulen mit wandernden Ladungsträgern, dann die warme Platte mit dem Kühlkörper",
+      "view_heat": "Zwei gleich lange Balken: Wärme, die die kalte Platte verlässt, und Wärme, die zu ihr kommt",
+      "view_chart": "Temperatur der kalten und der warmen Seite je nach Strom; ein Ring am kältesten Punkt",
+      "view_prices": "Strom für 10 W Kälte: Modul bei 1.8 A 7.1 W, Modul bei 6.4 A 19.9 W, Kompressor 1.8 W",
+      "scene": {
+        "cold": "Kalte Platte",
+        "hot": "Warme Seite",
+        "current": "Strom",
+        "drawn": "Elektrische Leistung",
+        "given": "Abwärme an den Raum"
+      },
+      "heat": {
+        "out": "Aus der kalten Platte hinaus",
+        "into": "In die kalte Platte hinein",
+        "lifted": "vom Strom herausgehoben",
+        "load": "Last, die gekühlt wird",
+        "heating": "halbe Stromwärme des Moduls",
+        "back": "durch die Säulen zurück",
+        "away": "durch die Säulen hinaus",
+        "caption": "Die Temperatur stellt sich so ein, dass beide Balken gleich lang sind. Drehen Sie den Strom auf: Die Stromwärme des Moduls wächst mit dem Quadrat des Stroms."
+      },
+      "chart": {
+        "axis_current": "Strom in Ampere",
+        "cold": "kalte Platte",
+        "hot": "warme Seite",
+        "caption": "Beide Temperaturen für Ihre Last und Ihren Kühlkörper. Der Ring zeigt den kältesten Punkt, der Punkt Ihren Strom, die kräftige Linie die 25 °C des Raums. Was über 100 °C liegt, ist nicht gezeichnet."
+      },
+      "prices": {
+        "module": "Modul bei {{amps}}",
+        "compressor": "Kompressor",
+        "caption": "Strom für je 10 W Wärme, die aus einer 5 °C kalten Box geholt werden, bei 25 °C an der warmen Seite. Der Kompressor ist mit 40 % des theoretisch Möglichen gerechnet."
+      },
+      "play": {
+        "title": "Drehen Sie den Strom auf",
+        "hint": "Suchen Sie den kältesten Punkt. Drehen Sie dann bis 10 A weiter. Machen Sie zuletzt den Kühlkörper schlechter und suchen Sie noch einmal.",
+        "caption": "Ladungsträger mit Plus und Minus wandern in ihren Säulen beide nach unten und nehmen Wärme mit. Gezeigt ist der Zustand, der sich nach einer Weile einstellt; gezeichnet sind nur sechs Säulen.",
+        "current": "Strom",
+        "current_hint": "Bis 6.4 A erlaubt ihn das Datenblatt des Moduls. Darüber rechnet das Modell nur weiter.",
+        "load": "Last",
+        "load_hint": "So viel Wärme kommt von dem, was gekühlt wird, und muss ständig weg.",
+        "sink": "Kühlkörper",
+        "sink_hint": "Um so viele Grad wird die warme Seite pro Watt wärmer als der Raum. Bei 0 bliebe sie bei 25 °C, was kein wirklicher Kühlkörper schafft.",
+        "best_a": "Am kältesten bei",
+        "best_c": "Dann hat die Platte",
+        "drawn": "Elektrische Leistung",
+        "given": "Abwärme an den Raum",
+        "given_note": "Last und Strom zusammen",
+        "apart": "Unterschied der Seiten",
+        "cop": "Kälte pro Watt Strom",
+        "cop_note": "Last durch elektrische Leistung",
+        "cop_none": "kein Strom",
+        "status": {
+          "off": "Es fliesst kein Strom. Die Platte steht bei {{cold}} °C.",
+          "helps": "Die Platte hat {{cold}} °C. Mehr Strom macht sie noch kälter.",
+          "best": "Kälter geht es mit dieser Last und diesem Kühlkörper nicht: {{cold}} °C.",
+          "over": "Zu viel Strom: Die Platte hat {{cold}} °C. Am kältesten wäre sie bei {{amps}} A.",
+          "warm": "Viel zu viel Strom: Die Platte ist mit {{cold}} °C nicht mehr kälter als der Raum.",
+          "solder": "Die warme Seite käme auf {{hot}} °C. Bei 138 °C schmilzt das Lot, das Modul wäre zerstört.",
+          "generates": "Die Last heizt die Platte auf {{cold}} °C, so viel wärmer als die andere Seite, dass das Modul selbst Strom liefert. Mehr Strom kühlt sie.",
+          "helps_warm": "Die Platte hat {{cold}} °C und ist noch nicht kälter als der Raum. Mehr Strom kühlt sie.",
+          "best_warm": "Kälter als {{cold}} °C wird die Platte mit dieser Last und diesem Kühlkörper nicht: Unter die Raumtemperatur kommt sie nie."
+        },
+        "cop_generates": "das Modul liefert selbst",
+        "drawn_generates": "negativ: Das Modul liefert"
+      },
+      "model": {
+        "answer": "Ja, aber der Strom vernichtet die Wärme nicht, er trägt sie nur weg. Was auf der kalten Seite verschwindet, kommt auf der warmen wieder heraus, und die elektrische Energie dazu.",
+        "carriers": "Wo der Strom an der kalten Platte von einem Halbleiter in den anderen übertritt, nehmen die Ladungsträger Wärme auf. An der warmen Platte geben sie sie ab. Das ist der Peltier-Effekt. Zwei Dinge arbeiten dagegen: Der Strom heizt das Modul, und Wärme fliesst durch die Säulen zurück.",
+        "balance": "Was der Strom aus der Platte hebt, muss für drei Dinge reichen: für die Hälfte seiner eigenen Wärme, für die zurückfliessende Wärme und für die Last. Die andere Hälfte der Stromwärme geht zur warmen Seite.",
+        "square": "Doppelter Strom hebt bei gleicher Temperatur doppelt so viel Wärme, heizt aber viermal so stark. Darum gewinnt am Ende immer das Heizen. Im Modell mit 10 W Last und einem Kühlkörper von 0.3 K/W hat die Platte bei 2 A 6 °C, bei 5.1 A −12 °C und bei 10 A 15 °C.",
+        "best": "Bleibt die warme Seite gleich warm, ist die Platte bei diesem Strom am kältesten. Mit einem wirklichen Kühlkörper liegt der beste Strom tiefer, weil sich auch die warme Seite aufheizt.",
+        "limit_intro": "Auch der beste Strom kommt nicht beliebig tief. Je kälter die Platte, desto mehr Wärme fliesst zurück.",
+        "limit": "So gross wird der Unterschied zwischen den Seiten höchstens, ohne jede Last. Gut ist ein Material, das viel Wärme mitnimmt, den Strom gut leitet und die Wärme schlecht. Bei diesem Modul sind es 66 Grad.",
+        "sink": "Der Kühlkörper entscheidet mit. Am kältesten Punkt muss er 70 W loswerden, damit 10 W Last verschwinden. Bliebe die warme Seite bei 25 °C, käme die Platte mit derselben Last auf −29 °C statt −12 °C. Mit 0.5 K/W sind es nur noch −3 °C, und über 8.7 A ist sie wärmer als der Raum.",
+        "backwards": "Es geht auch umgekehrt: Ein Temperaturunterschied erzeugt eine Spannung.",
+        "compressor": "Dasselbe mit Kompressor und Kältemittel:"
+      },
+      "symbols": {
+        "q": "Last, die Wärme von aussen",
+        "alpha": "Spannung pro Grad Unterschied (Seebeck-Koeffizient), 0.0483 für das ganze Modul",
+        "I": "Strom",
+        "Tc": "Temperatur der kalten Platte, ab dem absoluten Nullpunkt",
+        "Th": "Temperatur der warmen Seite, ab dem absoluten Nullpunkt",
+        "R": "elektrischer Widerstand, 1.75 für das ganze Modul",
+        "K": "Wärme, die pro Grad durch die Säulen fliesst, 0.544 für das ganze Modul",
+        "Ibest": "Strom, bei dem die Platte am kältesten ist",
+        "dTmax": "grösster Unterschied der beiden Seiten",
+        "Tr": "Temperatur des Raums, ab dem absoluten Nullpunkt",
+        "r": "Erwärmung des Kühlkörpers pro Watt",
+        "P": "elektrische Leistung"
+      },
+      "computed": {
+        "sheet": "Die drei Zahlen des Moduls folgen aus drei Angaben im Datenblatt des TEC1-12706 von Hebei I.T.: höchstens 66 Grad Unterschied, erreicht mit 6.4 A und 14.4 V, bei 25 °C auf der warmen Seite.",
+        "hot_intro": "Für die warme Seite gilt eine zweite Bilanz. Aus beiden zusammen folgen die zwei Temperaturen in einem Zug. Der beste Strom wird durch fortgesetztes Halbieren gesucht.",
+        "hot": "Der Kühlkörper bekommt die Last und alles, was an elektrischer Leistung hineingeht, und wird entsprechend wärmer als der Raum.",
+        "against": "Geprüft an dem, was nicht hineingesteckt wurde: Bei 6 A und 20 Grad Unterschied trägt das Modul laut Kurve im Datenblatt 40 W, im Modell 38.2 W. Bei 3 A ohne Last zeigt die Kurve rund 45 Grad Unterschied, das Modell 51. Das Datenblatt ist mit sich selbst nicht einig: Ohne Temperaturunterschied nennt die Tabelle 50 W, die Kurve für 6 A zeigt etwa 56 W, das Modell gibt dort 55 W.",
+        "left_out": "Weggelassen ist, dass sich die Eigenschaften des Materials mit der Temperatur ändern, dass Kontaktstellen Wärme aufhalten und dass Luftfeuchtigkeit auf der kalten Platte gefriert. Auch wie lange es dauert, bis sich alles einstellt, zeigt das Modell nicht."
+      },
+      "sweet": {
+        "trick": "Am kältesten ist nicht am sparsamsten. Halten Sie eine Box 20 Grad kälter als die warme Seite: Mit 1.8 A holt ein Modul im Modell 10.5 W Wärme heraus. Mit 6.4 A sind es 39 W, aber jedes Watt davon kostet fast dreimal so viel Strom.",
+        "compressor": "Auch sanft betrieben erreicht das Modul nur 10 % dessen, was theoretisch möglich wäre. Ein Bericht des Pacific Northwest National Laboratory von 2010 nennt für solche Kühler 10 bis 15 %, für kleinere luftgekühlte Maschinen mit Kompressor gegen 40 %. Damit gerechnet kommt der Kompressor mit rund einem Viertel des Stroms aus.",
+        "why": "Dafür hat das Modul keine beweglichen Teile, ist klein und lässt sich mit dem Strom fein regeln. Polt man es um, tauschen die Seiten, und es heizt, wo es vorher kühlte."
+      }
+    },
+    "checks": {
+      "cases": {
+        "peltier": {
+          "largest": {
+            "title": "Höchstens 66 Grad Unterschied",
+            "setting": "6.4 A, keine Last, eine warme Seite, die bei 25 °C bleibt.",
+            "reads": "Snyder und andere geben den grössten Unterschied als halbe Gütezahl mal Quadrat der kalten Temperatur an. Die Zahlen des Moduls stammen aus dem Datenblatt.",
+            "why": "Prüft, dass die Suche nach dem kältesten Punkt dasselbe findet wie die Formel. Die 66 Grad stehen schon in den Zahlen des Moduls; über das wirkliche Modul sagt dieser Fall nichts."
+          },
+          "merit": {
+            "title": "Die Gütezahl bei 300 K: 0.74",
+            "setting": "6.4 A, keine Last, eine warme Seite, die bei 25 °C bleibt.",
+            "reads": "Snyder und andere nennen für die besten käuflichen Materialien 65 Grad Unterschied und eine Gütezahl von 0.74 bei 300 K.",
+            "why": "Prüft das Modul an einer zweiten Quelle. Sie geht von 65 statt 66 Grad aus und rundet; erlaubt ist 1 %."
+          },
+          "curve": {
+            "title": "6 A und 20 Grad Unterschied: 40 W",
+            "setting": "6 A, 38.2 W Last, eine warme Seite bei 25 °C. Die Platte steht dann bei 5 °C.",
+            "reads": "Die Kurve für 6 A im Datenblatt des Moduls geht bei 20 Grad Unterschied durch 40 W.",
+            "why": "Prüft das Modell an einem Wert, der nicht hineingesteckt wurde. Abgelesen ist auf etwa ein Watt genau, und ein wirkliches Modul ändert seine Eigenschaften mit der Temperatur; erlaubt sind 6 %."
+          },
+          "share": {
+            "title": "Nur 10 bis 15 % des Möglichen",
+            "setting": "1.8 A, 10.5 W Last, eine warme Seite bei 25 °C. Die Platte steht dann bei 5 °C.",
+            "reads": "Der Bericht des Pacific Northwest National Laboratory nennt für käufliche Kühler 10 bis 15 % des theoretisch Möglichen.",
+            "why": "Prüft, wie sparsam das Modul bestenfalls ist. Verglichen wird mit der Mitte, 12.5 %; erlaubt ist die ganze Spanne."
+          },
+          "loaded": {
+            "title": "Mit 20 W Last: 43 Grad",
+            "setting": "7 A, 20 W Last, eine warme Seite, die bei 25 °C bleibt.",
+            "reads": "Die Bilanz der kalten Platte und der beste Strom nach Snyder und anderen.",
+            "why": "Prüft den kältesten Punkt dort, wo das Datenblatt keine Zahl nennt.",
+            "step": "Setzt man den besten Strom in die Bilanz ein, bleibt eine quadratische Gleichung für die kalte Temperatur. Ihre Lösung liegt 43.0 Grad unter der warmen Seite."
+          },
+          "sink": {
+            "title": "Der Kühlkörper bei 3 A: 34.4 °C",
+            "setting": "3 A, 10 W Last, Kühlkörper mit 0.3 K/W.",
+            "reads": "Die Formeln für aufgenommene Wärme und elektrische Leistung, wie Wikipedia sie angibt.",
+            "why": "Prüft, dass beide Bilanzen zugleich stimmen.",
+            "step": "Man rät die warme Seite, rechnet daraus die kalte und die elektrische Leistung und damit wieder die warme. Nach einigen Runden ändert sich nichts mehr: Der Kühlkörper gibt 31.4 W ab und ist 9.4 Grad wärmer als der Raum."
+          }
+        }
+      },
+      "symbols": {
+        "peltier_Z": "Gütezahl des Moduls",
+        "peltier_alpha": "Spannung pro Grad Unterschied",
+        "peltier_R": "elektrischer Widerstand des Moduls",
+        "peltier_K": "Wärme, die pro Grad durch die Säulen fliesst",
+        "peltier_Tc": "Temperatur der kalten Platte",
+        "peltier_Th": "Temperatur der warmen Seite",
+        "peltier_dTmax": "grösster Unterschied der beiden Seiten",
+        "peltier_I": "Strom",
+        "peltier_q": "Last",
+        "peltier_g": "Anteil am theoretisch Möglichen",
+        "peltier_P": "elektrische Leistung",
+        "peltier_Tr": "Temperatur des Raums",
+        "peltier_r": "Erwärmung des Kühlkörpers pro Watt"
+      }
+    }
+  }
+}

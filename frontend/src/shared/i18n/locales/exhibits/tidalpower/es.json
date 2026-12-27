@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "tidalpower": {
+      "view_scene": "Un dique en corte, a la izquierda el mar, a la derecha el embalse; en el dique, una compuerta arriba y una turbina abajo",
+      "view_course": "Una marea de pleamar a pleamar: los niveles del mar y del embalse y la potencia",
+      "view_waits": "La electricidad de un reflujo según la espera, para dos mareas de distinta altura",
+      "view": {
+        "since": "{{hours}} h tras la pleamar",
+        "sea": "Mar",
+        "basin": "Embalse"
+      },
+      "chart": {
+        "sea": "Mar (m)",
+        "basin": "Embalse (m)",
+        "power": "Potencia (MW)",
+        "hours": "Horas tras la pleamar",
+        "tide": "Amplitud de marea {{range}} m",
+        "given": "Electricidad de un reflujo (MWh)",
+        "along": "Espera tras la pleamar (h)"
+      },
+      "at": {
+        "dam": "Un dique cierra una bahía. La marea la llena por compuertas abiertas. En pleamar las compuertas se cierran y fuera el mar baja. Dentro el agua sigue alta hasta que se la deja salir por las turbinas. El modelo real está desde 1966 en el Rance, en Bretaña: 24 turbinas, 240 MW en total.",
+        "page": "En esta página abre usted las turbinas. ¿Cuál es el mejor momento?"
+      },
+      "play": {
+        "title": "Esperar el momento justo",
+        "hint": "Empiece en pleamar. Cuando todo esté cerrado, puede abrir las turbinas a mano; si no, se abren tras la espera fijada.",
+        "caption": "Las alturas del mar y del embalse están a escala, lo demás es esquemático. Una marea dura aquí 24 segundos en vez de 12 horas y 25 minutos.",
+        "course_caption": "Una marea con la espera fijada. Las alturas se cuentan desde el punto medio entre pleamar y bajamar; la línea vertical marca el momento de la imagen de arriba.",
+        "open": "Abrir ahora",
+        "wait": "Espera tras la pleamar",
+        "wait_hint": "Durante este tiempo las turbinas siguen cerradas.",
+        "range": "Amplitud de marea",
+        "range_hint": "Cuánto más alto está el mar en pleamar que en bajamar. En el Rance son 8 m de media y 13,5 m como máximo.",
+        "area": "Superficie del embalse",
+        "area_hint": "El embalse del Rance mide 22 km² lleno y se estrecha hacia abajo. Un embalse de paredes verticales contiene lo mismo con 13,6 km².",
+        "turbines": "Turbinas",
+        "turbines_hint": "Cada una da como máximo 10 MW. Con más turbinas el embalse se vacía antes y conviene esperar más.",
+        "tide": "Electricidad de un reflujo",
+        "share": "Parte de lo posible",
+        "best": "Mejor espera",
+        "best_tide": "Electricidad con la mejor espera",
+        "opened": "Salto al abrir",
+        "ran": "Turbinas en marcha",
+        "mean": "Potencia media",
+        "year": "En un año de mareas así",
+        "status": {
+          "top": "Es pleamar. Las compuertas siguen abiertas hasta que el mar baja por debajo del embalse.",
+          "hold": "Todo está cerrado y el mar baja. Está {{head}} m por debajo del embalse.",
+          "run": "El agua cae {{head}} m por las turbinas: {{power}} MW.",
+          "fill": "La marea llena el embalse. El último reflujo dio {{given}} MWh de electricidad."
+        }
+      },
+      "model": {
+        "intro": "El agua que está en alto puede realizar trabajo al caer. Una central mareomotriz retiene la pleamar hasta que el mar, al lado, está lo bastante bajo.",
+        "energy": "Esta es la energía de un embalse lleno que se vaciara de golpe en bajamar. La amplitud de la marea cuenta dos veces: fija cuánta agua cae y desde qué altura. Al vaciarse, el salto se reduce, de media a la mitad; de ahí el factor ½. Con los valores iniciales de la página son 1216 MWh.",
+        "power": "La potencia es el agua por segundo multiplicada por el salto. Hacen falta las dos cosas a la vez: mucha agua y una diferencia de altura. En el modelo se pierde una décima parte.",
+        "turbines": "Como por cualquier abertura, a mayor salto pasa más agua. Desde 4,0 m cada turbina da sus 10 MW. Si el agua está aún más alta, se deja pasar menos y la potencia no cambia.",
+        "basin": "Lo que pasa por las turbinas falta en el embalse: su nivel baja. Cuanto mayor es el embalse, más despacio."
+      },
+      "computed": {
+        "steps": "El ordenador divide una marea en 720 pasos de 62 s. En cada uno compara el mar y el embalse, deja fluir el agua y suma la electricidad. Calcula tantas mareas como hagan falta para que cada una sea igual a la anterior.",
+        "sea": "En el modelo el mar sube y baja como un coseno, al compás de la Luna: una pleamar cada 12 h 25 min.",
+        "filling": "Cuando el mar está más alto, H es negativa y el agua entra por las compuertas y las turbinas abiertas. En el modelo esto no da electricidad.",
+        "rance": "Las turbinas, las compuertas y el contenido del embalse son los del Rance. Con 3 h de espera el modelo da 539 GWh al año; la central real, unos 500 GWh. Con la mejor espera del modelo, 3,7 h, serían 608 GWh, claramente demasiado. Que se acerque tanto es, pues, en parte suerte, ya que el modelo omite cosas que dan más electricidad y otras que dan menos.",
+        "left_out": "No se calcula: el turbinado con la marea entrante y el bombeo, que en el Rance existen; las mareas vivas y muertas; el río; las paradas por reparación; que las turbinas reales rinden peor con poco salto y se detienen antes; y que el dique puede cambiar la marea de fuera."
+      },
+      "sweet": {
+        "answer": "El secreto es la paciencia. Si se abre en plena pleamar, el agua se va con poco salto, en el modelo nunca más de 2,7 m: 454 MWh. Si se esperan seis horas, hay casi 8 m de salto, pero la marea vuelve antes de que el embalse se vacíe: 616 MWh. Lo mejor está en medio: en este modelo, 3,7 h y 862 MWh.",
+        "caption": "Un embalse, dos mareas. El punto marca la mejor espera.",
+        "square": "Con la mitad de amplitud solo hay en el embalse una cuarta parte de la energía, 304 en vez de 1216 MWh. Por eso convienen sobre todo las costas donde el mar sube y baja mucho. Con 4 m conviene esperar más, 5,0 h: poca agua sale pronto y cada metro de salto cuenta.",
+        "clock": "Esta electricidad es puntual, pero no según nuestro reloj: llega con cada reflujo, dos veces en algo más de un día, y cada día unos 50 minutos más tarde. Entretanto, un solo embalse no da nada.",
+        "real": "La central del Rance puede más: funciona también con la marea entrante y a veces bombea al embalse agua que luego cae más de lo que se elevó. Aun así, la electricidad tiene su precio: tras el dique se deposita lodo, y los lanzones y las sollas han desaparecido, aunque las lubinas y las sepias han vuelto.",
+        "tides": "Por qué el mar sube dos veces al día:",
+        "fundy": "Por qué en algunos lugares sube tanto:",
+        "reservoir": "Cómo guardar la electricidad hasta que haga falta:"
+      },
+      "symbols": {
+        "W": "energía del embalse lleno",
+        "rho": "densidad del agua de mar, 1025 kg/m³",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "A": "superficie del embalse",
+        "R": "amplitud de marea",
+        "H": "salto: embalse menos mar",
+        "t": "tiempo tras la pleamar",
+        "T": "tiempo de pleamar a pleamar, 12,42 h",
+        "P": "potencia",
+        "eta": "parte que se convierte en electricidad, 0,9",
+        "Q": "agua que sale por segundo",
+        "Q0": "caudal máximo de todas las turbinas, 275 m³/s cada una",
+        "H0": "salto desde el que las turbinas trabajan a plena potencia, 4,0 m",
+        "z": "nivel del embalse",
+        "zsea": "nivel del mar sobre el punto medio de la marea",
+        "k": "caudal de las compuertas con 1 m de diferencia, 4293 m³/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tidalpower": {
+          "basin": {
+            "title": "Embalse de 9 km²: 4,5 billones de julios",
+            "setting": "Amplitud 10 m, embalse 9 km².",
+            "reads": "La energía del embalse lleno, vaciado en bajamar.",
+            "why": "Comprueba la fórmula con un ejemplo resuelto. La fuente redondea a dos cifras."
+          },
+          "pool": {
+            "title": "Estanque de marea: 1,8 vatios por metro cuadrado",
+            "setting": "Amplitud 4 m, sin pérdidas, solo en el reflujo.",
+            "reads": "La energía del embalse lleno, repartida entre la superficie y la duración de una marea.",
+            "why": "Una segunda deducción, independiente. Un físico obtiene 3,6 W/m² con flujo y reflujo juntos, y la mitad solo con el reflujo. Calcula con agua dulce y mareas de 12 h."
+          },
+          "year": {
+            "title": "Un año en el Rance: 500 GWh",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "La electricidad de un año de mareas todas iguales.",
+            "why": "Compara todo el modelo con una central real. Da 539 GWh, un 8 % más. Con la mejor espera del modelo, 3,7 h, serían 608 GWh, un 22 % de más. La cercanía es, pues, en parte suerte: el modelo no bombea y solo funciona en el reflujo, pero tampoco se detiene nunca."
+          },
+          "ebb": {
+            "title": "Una bahía de Australia: 61 % en el reflujo",
+            "setting": "Amplitud 6,71 m, 4 h de espera, 24 turbinas para 6,5 km².",
+            "reads": "La electricidad como parte de la energía del embalse lleno.",
+            "why": "Compara con un estudio que calcula un año entero de mareas reales. Halla el 30,37 % de la energía de flujo y reflujo juntos, es decir, el 61 % de la del reflujo solo. El modelo da el 71 %: sus turbinas son otras y sus mareas siempre iguales."
+          },
+          "head": {
+            "title": "Tras tres horas: 3,79 m de salto",
+            "setting": "Amplitud 8 m, 3 h de espera.",
+            "reads": "La diferencia de altura cuando se abren las turbinas.",
+            "why": "Comprueba por separado el mar y la espera. En el modelo las compuertas se cierran 6 minutos después de la pleamar, unos milímetros más abajo.",
+            "step": "La fuente da la duración de la marea. Si el mar baja como un coseno y el embalse sigue en pleamar, el salto es la mitad de la amplitud por uno menos el coseno."
+          }
+        }
+      },
+      "symbols": {
+        "tidalpower_W": "energía del embalse lleno",
+        "tidalpower_rho": "densidad del agua de mar, 1025 kg/m³",
+        "tidalpower_g": "aceleración de la gravedad, 9,81 m/s²",
+        "tidalpower_A": "superficie del embalse",
+        "tidalpower_R": "amplitud de marea",
+        "tidalpower_H": "salto: embalse menos mar",
+        "tidalpower_t": "tiempo tras la pleamar",
+        "tidalpower_T": "tiempo de pleamar a pleamar, 12,42 h",
+        "tidalpower_p": "potencia media por metro cuadrado de embalse",
+        "tidalpower_E": "electricidad de un reflujo",
+        "tidalpower_Ea": "electricidad de un año",
+        "tidalpower_Ta": "un año, 8766 h",
+        "tidalpower_s": "parte de lo posible"
+      }
+    }
+  }
+}

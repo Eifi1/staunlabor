@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "peltier": {
+      "at": {
+        "module": "Tra due piastre di ceramica stanno tante piccole colonne di semiconduttore. Quando le attraversa una corrente continua, una piastra diventa fredda e l’altra calda. Nessun compressore gira, nessun refrigerante scorre.",
+        "sink": "Sul lato caldo c’è un dissipatore che cede il calore alla stanza. Qui la stanza è a 25 °C.",
+        "you": "Aumenti lentamente la corrente. Quanto si raffredda la piastra, e che cosa succede se continua ad aumentarla?"
+      },
+      "view_scene": "Il modulo: in alto la piastra fredda, sotto sei colonne con portatori di carica in movimento, poi la piastra calda con il dissipatore",
+      "view_heat": "Due barre di uguale lunghezza: il calore che lascia la piastra fredda e quello che le arriva",
+      "view_chart": "Temperatura del lato freddo e del lato caldo secondo la corrente; un anello nel punto più freddo",
+      "view_prices": "Elettricità per 10 W di freddo: modulo a 1,8 A 7,1 W, modulo a 6,4 A 19,9 W, compressore 1,8 W",
+      "scene": {
+        "cold": "Piastra fredda",
+        "hot": "Lato caldo",
+        "current": "Corrente",
+        "drawn": "Potenza elettrica",
+        "given": "Calore ceduto alla stanza"
+      },
+      "heat": {
+        "out": "Lascia la piastra fredda",
+        "into": "Arriva alla piastra fredda",
+        "lifted": "portato via dalla corrente",
+        "load": "carico da raffreddare",
+        "heating": "metà del calore proprio del modulo",
+        "back": "ritorna dalle colonne",
+        "away": "esce dalle colonne",
+        "caption": "La temperatura si assesta in modo che le due barre siano lunghe uguali. Aumenti la corrente: il calore proprio del modulo cresce con il quadrato della corrente."
+      },
+      "chart": {
+        "axis_current": "Corrente in ampere",
+        "cold": "piastra fredda",
+        "hot": "lato caldo",
+        "caption": "Le due temperature per il Suo carico e il Suo dissipatore. L’anello segna il punto più freddo, il punto la Sua corrente, la linea marcata i 25 °C della stanza. Ciò che supera i 100 °C non è disegnato."
+      },
+      "prices": {
+        "module": "Modulo a {{amps}}",
+        "compressor": "Compressore",
+        "caption": "Elettricità per ogni 10 W di calore tolti da una scatola a 5 °C, con il lato caldo a 25 °C. Il compressore è calcolato al 40 % di quanto è possibile in teoria."
+      },
+      "play": {
+        "title": "Aumenti la corrente",
+        "hint": "Cerchi il punto più freddo. Poi prosegua fino a 10 A. Infine peggiori il dissipatore e cerchi di nuovo.",
+        "caption": "I portatori di carica con il più e con il meno scendono tutti nelle loro colonne e portano con sé calore. Si vede lo stato che si raggiunge dopo un po’; sono disegnate solo sei colonne.",
+        "current": "Corrente",
+        "current_hint": "La scheda tecnica del modulo la ammette fino a 6,4 A. Oltre, il modello continua semplicemente a calcolare.",
+        "load": "Carico",
+        "load_hint": "È il calore che viene da ciò che si raffredda e che va portato via di continuo.",
+        "sink": "Dissipatore",
+        "sink_hint": "Di quanti gradi per watt il lato caldo supera la stanza. Con 0 resterebbe a 25 °C, cosa che nessun dissipatore reale riesce a fare.",
+        "best_a": "Più freddo a",
+        "best_c": "La piastra è allora a",
+        "drawn": "Potenza elettrica",
+        "given": "Calore ceduto alla stanza",
+        "given_note": "carico ed elettricità insieme",
+        "apart": "Differenza tra i lati",
+        "cop": "Freddo per watt elettrico",
+        "cop_note": "carico diviso potenza elettrica",
+        "cop_none": "nessuna corrente",
+        "status": {
+          "off": "Non passa corrente. La piastra è a {{cold}} °C.",
+          "helps": "La piastra è a {{cold}} °C. Con più corrente si raffredda ancora.",
+          "best": "Con questo carico e questo dissipatore più fredda non diventa: {{cold}} °C.",
+          "over": "Troppa corrente: la piastra è a {{cold}} °C. Sarebbe più fredda che mai a {{amps}} A.",
+          "warm": "Decisamente troppa corrente: con {{cold}} °C la piastra non sta più sotto la temperatura della stanza.",
+          "solder": "Il lato caldo arriverebbe a {{hot}} °C. A 138 °C la saldatura fonde e il modulo sarebbe distrutto.",
+          "generates": "Il carico scalda la piastra a {{cold}} °C, tanto più dell’altro lato che il modulo stesso fornisce elettricità. Con più corrente si raffredda.",
+          "helps_warm": "La piastra è a {{cold}} °C, non ancora più fredda della stanza. Con più corrente si raffredda.",
+          "best_warm": "Con questo carico e questo dissipatore la piastra non scende sotto {{cold}} °C: non diventa mai più fredda della stanza."
+        },
+        "cop_generates": "il modulo ne fornisce",
+        "drawn_generates": "negativa: la fornisce il modulo"
+      },
+      "model": {
+        "answer": "Sì, ma la corrente non distrugge il calore, lo porta soltanto via. Ciò che sparisce sul lato freddo riesce su quello caldo, insieme all’energia elettrica.",
+        "carriers": "Dove la corrente passa da un semiconduttore all’altro, alla piastra fredda, i portatori di carica assorbono calore. Alla piastra calda lo cedono. È l’effetto Peltier. Due cose lavorano contro: la corrente scalda il modulo, e del calore ritorna attraverso le colonne.",
+        "balance": "Ciò che la corrente toglie alla piastra deve bastare per tre cose: metà del suo stesso calore, il calore che ritorna e il carico. L’altra metà del calore della corrente va al lato caldo.",
+        "square": "Il doppio della corrente toglie il doppio del calore alla stessa temperatura, ma scalda quattro volte tanto. Per questo alla fine vince sempre il riscaldamento. Nel modello, con un carico di 10 W e un dissipatore da 0,3 K/W, la piastra è a 6 °C con 2 A, a −12 °C con 5,1 A e a 15 °C con 10 A.",
+        "best": "Se il lato caldo resta alla stessa temperatura, la piastra è più fredda che mai con questa corrente. Con un dissipatore reale la corrente migliore è più bassa, perché si scalda anche il lato caldo.",
+        "limit_intro": "Nemmeno la corrente migliore scende quanto si vuole. Più fredda è la piastra, più calore ritorna.",
+        "limit": "È la massima differenza possibile tra i lati, senza alcun carico. Un buon materiale porta con sé molto calore, conduce bene la corrente e male il calore. Per questo modulo sono 66 gradi.",
+        "sink": "Anche il dissipatore decide. Nel punto più freddo deve smaltire 70 W perché sparisca un carico di 10 W. Se il lato caldo restasse a 25 °C, con lo stesso carico la piastra arriverebbe a −29 °C invece che a −12 °C. Con 0,5 K/W si ferma a −3 °C, e oltre 8,7 A è più calda della stanza.",
+        "backwards": "Funziona anche al contrario: una differenza di temperatura produce una tensione.",
+        "compressor": "Lo stesso con compressore e refrigerante:"
+      },
+      "symbols": {
+        "q": "carico, il calore dall’esterno",
+        "alpha": "tensione per grado di differenza (coefficiente di Seebeck), 0,0483 per tutto il modulo",
+        "I": "corrente",
+        "Tc": "temperatura della piastra fredda, dallo zero assoluto",
+        "Th": "temperatura del lato caldo, dallo zero assoluto",
+        "R": "resistenza elettrica, 1,75 per tutto il modulo",
+        "K": "calore che passa dalle colonne per grado, 0,544 per tutto il modulo",
+        "Ibest": "corrente alla quale la piastra è più fredda",
+        "dTmax": "massima differenza tra i due lati",
+        "Tr": "temperatura della stanza, dallo zero assoluto",
+        "r": "riscaldamento del dissipatore per watt",
+        "P": "potenza elettrica"
+      },
+      "computed": {
+        "sheet": "I tre numeri del modulo seguono da tre dati della scheda tecnica del TEC1-12706 di Hebei I.T.: al massimo 66 gradi di differenza, raggiunti con 6,4 A e 14,4 V, con 25 °C sul lato caldo.",
+        "hot_intro": "Per il lato caldo vale un secondo bilancio. Dai due insieme si ricavano in un colpo solo entrambe le temperature. La corrente migliore si cerca dimezzando più e più volte l’intervallo.",
+        "hot": "Il dissipatore riceve il carico e tutta la potenza elettrica che entra, e diventa di altrettanto più caldo della stanza.",
+        "against": "Verificato su ciò che non è stato inserito: a 6 A e 20 gradi di differenza il modulo sopporta 40 W secondo la curva della scheda tecnica, 38,2 W nel modello. A 3 A senza carico la curva mostra circa 45 gradi di differenza, il modello 51. La scheda non va d’accordo con se stessa: senza differenza di temperatura la tabella indica 50 W, la curva per 6 A mostra circa 56 W, e lì il modello dà 55 W.",
+        "left_out": "Sono tralasciati il fatto che le proprietà del materiale cambiano con la temperatura, che i contatti frenano il calore e che l’umidità dell’aria gela sulla piastra fredda. Il modello non mostra nemmeno quanto tempo ci vuole perché tutto si assesti."
+      },
+      "sweet": {
+        "trick": "Il più freddo non è il più parsimonioso. Tenga una scatola 20 gradi più fredda del lato caldo: con 1,8 A nel modello un modulo ne toglie 10,5 W di calore. Con 6,4 A sono 39 W, ma ogni watt costa quasi il triplo dell’elettricità.",
+        "compressor": "Anche usato con dolcezza, il modulo arriva solo al 10 % di quanto sarebbe possibile in teoria. Un rapporto del Pacific Northwest National Laboratory del 2010 indica dal 10 al 15 % per questi refrigeratori, e quasi il 40 % per macchine più piccole a compressore raffreddate ad aria. Con questo valore il compressore se la cava con circa un quarto dell’elettricità.",
+        "why": "In compenso il modulo non ha parti mobili, è piccolo e si regola finemente con la corrente. Se si inverte la corrente i lati si scambiano, e scalda dove prima raffreddava."
+      }
+    },
+    "checks": {
+      "cases": {
+        "peltier": {
+          "largest": {
+            "title": "Al massimo 66 gradi di differenza",
+            "setting": "6,4 A, nessun carico, un lato caldo che resta a 25 °C.",
+            "reads": "Snyder e altri danno la massima differenza come metà della cifra di merito per il quadrato della temperatura fredda. I numeri del modulo vengono dalla scheda tecnica.",
+            "why": "Verifica che la ricerca del punto più freddo trovi lo stesso della formula. I 66 gradi sono già nei numeri del modulo; sul modulo reale questo caso non dice nulla."
+          },
+          "merit": {
+            "title": "La cifra di merito a 300 K: 0,74",
+            "setting": "6,4 A, nessun carico, un lato caldo che resta a 25 °C.",
+            "reads": "Per i migliori materiali in commercio Snyder e altri indicano 65 gradi di differenza e una cifra di merito di 0,74 a 300 K.",
+            "why": "Confronta il modulo con una seconda fonte. Questa parte da 65 gradi invece di 66 e arrotonda; è ammesso l’1 %."
+          },
+          "curve": {
+            "title": "6 A e 20 gradi di differenza: 40 W",
+            "setting": "6 A, 38,2 W di carico, lato caldo a 25 °C. La piastra è allora a 5 °C.",
+            "reads": "La curva per 6 A nella scheda tecnica del modulo passa per 40 W a 20 gradi di differenza.",
+            "why": "Confronta il modello con un valore che non vi è stato inserito. La lettura è precisa a circa un watt, e un modulo reale cambia le sue proprietà con la temperatura; è ammesso il 6 %."
+          },
+          "share": {
+            "title": "Solo dal 10 al 15 % del possibile",
+            "setting": "1,8 A, 10,5 W di carico, lato caldo a 25 °C. La piastra è allora a 5 °C.",
+            "reads": "Il rapporto del Pacific Northwest National Laboratory indica, per i refrigeratori in commercio, dal 10 al 15 % di quanto è possibile in teoria.",
+            "why": "Verifica quanto è parsimonioso il modulo nel caso migliore. Si confronta con il centro, 12,5 %; è ammesso tutto l’intervallo."
+          },
+          "loaded": {
+            "title": "Con 20 W di carico: 43 gradi",
+            "setting": "7 A, 20 W di carico, un lato caldo che resta a 25 °C.",
+            "reads": "Il bilancio della piastra fredda e la corrente migliore secondo Snyder e altri.",
+            "why": "Verifica il punto più freddo là dove la scheda tecnica non dà numeri.",
+            "step": "Mettendo la corrente migliore nel bilancio resta un’equazione di secondo grado per la temperatura fredda. La sua soluzione sta 43,0 gradi sotto il lato caldo."
+          },
+          "sink": {
+            "title": "Il dissipatore a 3 A: 34,4 °C",
+            "setting": "3 A, 10 W di carico, dissipatore da 0,3 K/W.",
+            "reads": "Le formule del calore assorbito e della potenza elettrica, come le dà Wikipedia.",
+            "why": "Verifica che i due bilanci valgano insieme.",
+            "step": "Si suppone il lato caldo, se ne ricavano quello freddo e la potenza elettrica, e da questi di nuovo il lato caldo. Dopo qualche giro non cambia più nulla: il dissipatore cede 31,4 W ed è 9,4 gradi più caldo della stanza."
+          }
+        }
+      },
+      "symbols": {
+        "peltier_Z": "cifra di merito del modulo",
+        "peltier_alpha": "tensione per grado di differenza",
+        "peltier_R": "resistenza elettrica del modulo",
+        "peltier_K": "calore che passa dalle colonne per grado",
+        "peltier_Tc": "temperatura della piastra fredda",
+        "peltier_Th": "temperatura del lato caldo",
+        "peltier_dTmax": "massima differenza tra i due lati",
+        "peltier_I": "corrente",
+        "peltier_q": "carico",
+        "peltier_g": "parte di quanto è possibile in teoria",
+        "peltier_P": "potenza elettrica",
+        "peltier_Tr": "temperatura della stanza",
+        "peltier_r": "riscaldamento del dissipatore per watt"
+      }
+    }
+  }
+}

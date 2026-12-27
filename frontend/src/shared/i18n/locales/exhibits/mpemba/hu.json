@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "mpemba": {
+      "at": {
+        "freezer": "Két egyforma pohár áll a fagyasztóban, mindkettőben ugyanannyi víz. Az egyiket forró, a másikat hideg vízzel töltötték meg. Melyik fagy meg előbb? Az egyik kísérlet szerint a forró. A következő szerint a hideg.",
+        "clocks": "Három stopper fut. Az első akkor áll meg, amikor a víz eléri a 0 °C-ot, a második az első jégnél, a harmadik, amikor már minden jég. A „megfagyott” bármelyiket jelentheti.",
+        "model": "Ez egy kiszámolt modell, nem egy kísérlet filmje. A poharak akkorák, mint egy 2016-os mérésben. Hogy a jég milyen hőmérsékleten kezdődik, azt minden pohárnál sorsolás dönti el."
+      },
+      "view_scene": "Két pohár habon a fagyasztóban, balra a forrón, jobbra a hidegen indult, alattuk a hőmérsékletük",
+      "view_chart": "A két pohár hőmérséklete az idő függvényében, a töltéstől addig, amíg minden jég",
+      "view_board": "Kinek volt előbb jege, és ki fagyott át előbb az eddigi kísérletekben",
+      "view_start": "Mennyivel tart tovább az átfagyás, mint 35 °C-ról, a kezdő hőmérséklet függvényében, három pohárra",
+      "scene": {
+        "hot": "forrón indult",
+        "cold": "hidegen indult",
+        "ice": "jég",
+        "caption": "A jeget felülről növő rétegként rajzoltuk. Csak az aránya van kiszámolva, az alakja nincs."
+      },
+      "clocks": {
+        "caption": "Stopperek, percben",
+        "hot": "forró",
+        "cold": "hideg",
+        "winner": "előbb",
+        "zero": "elérte a 0 °C-ot",
+        "first": "első jég",
+        "solid": "minden jég"
+      },
+      "chart": {
+        "hours": "óra",
+        "caption": "A pont az első jeget jelöli, a négyzet a fagyás végét. Az első jégnél a hőmérséklet 0 °C-ra ugrik. A szaggatott vonal a fagyasztó levegője."
+      },
+      "board": {
+        "caption": "Lejátszott kísérletek: {{played}}. Első jég a forró vízben: {{first}}. A forró fagyott át előbb: {{solid}}."
+      },
+      "start": {
+        "percent": "ennyi %-kal tart tovább, mint 35 °C-ról",
+        "celsius": "kezdő hőmérséklet, °C",
+        "lid": "fedő, szigetelt",
+        "glass": "nyitott, üveg",
+        "foam": "nyitott, szigetelt",
+        "caption": "Túlhűtés nélkül, −18 °C-on. A nulla alatt azt jelenti: előbb fagy át, mint a 35 °C-ról induló víz."
+      },
+      "play": {
+        "title": "Három stopper két pohárhoz",
+        "hint": "Játsszon le több kísérletet egymás után. Aztán tegyen rá fedőt, vagy állítsa a túlhűtést 0 K-re.",
+        "next": "Következő kísérlet",
+        "all": "Mind a 20",
+        "lid": "Fedő",
+        "lid_open": "nyitott",
+        "lid_on": "fedővel",
+        "wall": "Hő a falon át",
+        "wall_hint": "A 0 azt jelenti: körben jól szigetelt. A 4,5 a 2016-os mérés üvegéhez illik.",
+        "hot": "Forró víz",
+        "cold": "Hideg víz",
+        "air": "Fagyasztó",
+        "below": "Legnagyobb túlhűtés",
+        "below_hint": "Ennyivel 0 °C alatt maradhat még folyékony a víz. Minden pohár a kettő között húz értéket, mindegyik egyformán valószínű. Ez feltevés.",
+        "chance_first": "Esély: a forróban van előbb jég",
+        "chance_solid": "Esély: a forró előbb lesz egészen jég",
+        "lost_hot": "Forró: elpárolgott 0 °C-ig",
+        "lost_cold": "Hideg: elpárolgott 0 °C-ig",
+        "status": {
+          "running": "Kísérlet: {{run}} / {{runs}}. A stopperek futnak.",
+          "hot_hot": "Kísérlet: {{run}} / {{runs}}. A forró vízben van előbb jég, és az is fagy át előbb.",
+          "hot_cold": "Kísérlet: {{run}} / {{runs}}. A forró vízben van előbb jég. A hideg fagy át előbb.",
+          "cold_hot": "Kísérlet: {{run}} / {{runs}}. A hideg vízben van előbb jég. A forró fagy át előbb.",
+          "cold_cold": "Kísérlet: {{run}} / {{runs}}. A hideg vízben van előbb jég, és az is fagy át előbb."
+        }
+      },
+      "model": {
+        "intro": "A forró víznek előbb olyan hidegre kell hűlnie, amilyen a hideg az elején volt. Addigra a hideg előnyben van. A forró csak akkor érheti utol, ha közben valami megváltozott, például a víz mennyisége.",
+        "cooling": "A pohár hőt ad le a hidegebb levegőnek a felszínén és a falán át, és azzal a vízzel, amely elpárolog. Minden leadott hő csökkenti a hőmérsékletet.",
+        "evaporation": "Minél melegebb a víz, annál több gőz van fölötte, és annál gyorsabban párolog. A végén a forró pohárból a víz 12 %-a hiányzik, a hidegből 5 %, ha mindkettő nyitott és szigetelt, és 0 °C-on kezd fagyni. Fedővel a modellben semmi sem párolog el.",
+        "chance": "0 °C-on a víz többnyire még nem fagy meg. Tovább hűl, amíg valahol egy első jégkristály keletkezik. Hogy ez milyen hőmérsékleten történik, pohárról pohárra változik. Itt sorsolás dönti el, mindkét pohárnál ugyanazzal a szabállyal.",
+        "first": "Az első jéggel hő szabadul fel, és a víz visszaugrik 0 °C-ra. 8 K túlhűtés után egy tizede rögtön jég.",
+        "solid": "A többi olyan gyorsan fagy meg, ahogy 0 °C-on a hő távozik. A kevesebb víz előbb kész. A fagyáshoz annyi hőt kell elvonni, mint a 80-ról 0 °C-ra hűtéshez.",
+        "measured": "Burridge és Linden 2016-ban három, egyenként 400 g vizet tartalmazó pohárral mért −18 °C-on: 6397 s 21,8-ról 0 °C-ra, 9504 s 57,3 °C-ról, 10 812 s 84,7 °C-ról. A modell két számát úgy választottuk, hogy mindhárom időt 5 %-on belül eltalálja.",
+        "left_out": "Nincs benne, hogy a jég szigeteli az alatta lévő vizet, hogy a pohárban meleg és hideg rétegek alakulnak ki, hogy a forró víz felmelegíti a fagyasztót, vagy megolvasztja maga alatt a zúzmarát. A modell a mért időktől legfeljebb 4 %-kal tér el. A forró víz itteni előnye túlhűtés nélkül csak 1,6 %. Ezzel tehát nincs bizonyítva."
+      },
+      "computed": {
+        "steps": "A számítás 240 egyenlő lépésben halad, y-ban, nem az időben. Fedővel ez pontosan Newton lehűlési törvénye.",
+        "draws": "Az esélyek a fagyási hőmérsékletek összes párját számolják, poharanként 200-at. Egy sorozat 20 kísérletét sorsoljuk."
+      },
+      "sweet": {
+        "answer": "Néha, és attól függ, mit jelent a „megfagyott”. Ebben a modellben 0 °C-ig mindig a hideg víz a gyorsabb. Az első jég a véletlenen múlik: a kezdő értékekkel a forró nagyjából minden harmadik kísérletet megnyeri.",
+        "water": "Előbb átfagyni azért tud a forró, mert kevesebb maradt belőle. Ha mindkettő 0 °C-on kezd fagyni, a 90 °C-ról induló víz 1146 perc alatt kész, a 35 °C-ról induló 1164 perc alatt. Ez 18 perc 19 óra alatt. Fedővel a forró 216 perccel később végez. Fedő nélkül is csak azért nyer, mert a hideg már langyosan, 35 °C-ról indul: 20 °C-ról a hideg a modellben 22 perccel a forró előtt végezne.",
+        "history": "Erasto Mpemba tanzániai diák 1963-ban vette észre, hogy a forrón betett fagylaltkeveréke fagyott meg előbb. Denis Osborne fizikussal 1969-ben mérést közölt: 90 °C-ról 30 perc a fagyásig, 20 °C-ról 100 perc. Burridge és Linden szerint ilyen nagynak azóta senki sem mérte. Következtetésük: nincs bizonyíték a hatás érdemi megfigyelésére. Egy 1 cm-rel rossz helyen lévő hőmérő elég ahhoz, hogy a látszatát keltse.",
+        "open": "A vita nincs eldöntve. James Brownridge 28 kísérletből 28-szor elérte, hogy a forró víz fagyjon meg előbb. Ehhez két olyan kémcsövet választott, amelyek közül az egyik átlagosan nagyjából 5,5 K-nel magasabb hőmérsékleten fagyott meg. 2025-ben másokkal arról számolt be, hogy jégcsírákkal teli fagyasztóban a forró víz később kezd fagyni, és mégis gyorsabban és mélyebbre fagy át.",
+        "supercooling": "Miért marad a víz nulla alatt is folyékony:",
+        "coffee": "Két csésze másik versenye:"
+      },
+      "symbols": {
+        "Q": "a pohár másodpercenként leadott hője",
+        "G": "hő másodpercenként és fok különbségenként, a felszínen és a falon át",
+        "T": "a víz hőmérséklete",
+        "TL": "a fagyasztó levegőjének hőmérséklete",
+        "Lv": "a hő, amelyet egy kilogramm párolgás közben magával visz",
+        "mdot": "a másodpercenként elpárolgó víz",
+        "m": "a pohárban lévő víz tömege",
+        "c": "a hő, amely egy kilogramm vizet egy fokkal melegít",
+        "t": "idő",
+        "beta": "milyen gyorsan távozik a gőz a felszínről",
+        "A": "vízfelszín",
+        "rho": "gőz egy köbméter telített levegőben",
+        "x": "a rögtön jéggé váló rész",
+        "dT": "túlhűtés 0 °C alatt",
+        "L": "egy kilogramm megfagyásakor felszabaduló hő",
+        "te": "az első jégtől addig eltelt idő, amíg minden jég",
+        "Q0": "0 °C-on másodpercenként távozó hő",
+        "m0": "0 °C-on másodpercenként elpárolgó víz",
+        "y": "a levegőtől való távolság logaritmusa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mpemba": {
+          "measured_cold": {
+            "title": "A mérés 21,8 °C-ról",
+            "setting": "Hideg víz 21,8 °C, fagyasztó −18 °C, nyitott, üvegfal 4,5 W/(m²·K).",
+            "reads": "A 0 °C-ig mért idő.",
+            "why": "A lehűlést egy olyan méréssel veti össze, amelyhez a modell két számát illesztettük. Azt mutatja, hogy a modell követni tudja, nem azt, hogy megjósolja."
+          },
+          "measured_hot": {
+            "title": "A mérés 84,7 °C-ról",
+            "setting": "Forró víz 84,7 °C, a többi, mint az előző példában.",
+            "reads": "A 0 °C-ig mért idő.",
+            "why": "Ugyanezt ellenőrzi a három mért pohár közül a legforróbbra. Newton törvénye párolgás nélkül nem találná el egyszerre mindkét időt."
+          },
+          "evaporated": {
+            "title": "Ami a szabadban elpárolog",
+            "setting": "80 °C, levegő −6,5 °C, nyitott és körben szigetelt.",
+            "reads": "A mért vízveszteség.",
+            "why": "A párolgást G. S. Kell 1969-es kísérletével veti össze, amelyet nyitott hőszigetelt edényben végzett. Hogy meddig mért, a forrásunk nem írja. Az oldal 0 °C-ig számol, és 8 %-ot kap."
+          },
+          "newton": {
+            "title": "Newton törvénye a fedő alatt",
+            "setting": "90 °C, levegő −18 °C, fedővel, üvegfal 4,5 W/(m²·K).",
+            "reads": "Idő 0 °C-ig Newton lehűlési törvénye szerint.",
+            "why": "A számítás lépéseit ellenőrzi: párolgás nélkül kész képlet van.",
+            "step": "A forrás T(t) képlete az időre megoldva, a pohár vízmennyiségével és G = 0,17 W/K-nel."
+          },
+          "freezing": {
+            "title": "Ennyi ideig tart a fagyás",
+            "setting": "90 °C, levegő −18 °C, fedővel, üvegfal 4,5 W/(m²·K), túlhűtés 0 K.",
+            "reads": "Az első jégtől addig eltelt idő, amíg minden jég.",
+            "why": "A harmadik stoppert ellenőrzi. Fedővel ez az idő mindkét pohárnál ugyanannyi.",
+            "step": "Az összes víz fagyáshője osztva a 0 °C-on távozó hővel."
+          },
+          "luck": {
+            "title": "A forró víz esélye",
+            "setting": "90 a 35 °C ellen, levegő −12,5 °C, fedővel, szigetelt, túlhűtés 12 K-ig.",
+            "reads": "A fagyási hőmérsékletek összes párjának az a része, ahol a forróban van előbb jég.",
+            "why": "A megszámolt esélyt egy kézzel kiszámolható területtel veti össze. Az oldal 200 értéket számol, ezért nem minden számjegy egyezik.",
+            "step": "A forró akkor az első, ha a hideg, a levegőtől számítva, a forró fagyási hőmérsékletének r-szerese alatt fagy meg. Ez egy háromszög egy négyzetben."
+          }
+        }
+      },
+      "symbols": {
+        "mpemba_t0": "idő 0 °C-ig",
+        "mpemba_m": "a víz tömege",
+        "mpemba_G": "hő másodpercenként és fok különbségenként",
+        "mpemba_T1": "hőmérséklet az elején",
+        "mpemba_TL": "a levegő hőmérséklete",
+        "mpemba_dm": "elpárolgott víz",
+        "mpemba_c": "a hő, amely egy kilogramm vizet egy fokkal melegít",
+        "mpemba_te": "a fagyás ideje",
+        "mpemba_L": "egy kilogramm megfagyásakor felszabaduló hő",
+        "mpemba_r": "a levegőtől való távolságok aránya az elején, hideg osztva forróval",
+        "mpemba_P": "annak esélye, hogy a forró vízben van előbb jég"
+      }
+    }
+  }
+}

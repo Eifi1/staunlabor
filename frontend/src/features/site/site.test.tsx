@@ -230,24 +230,7 @@ describe("the privacy policy", () => {
 });
 
 describe("the routes", () => {
-  // `EXHIBITS` names each exhibit's path, and the link pages, the overview and
-  // the daily pick all follow it; the routes are written apart from it, and a
-  // path without its route would ship a 404 behind a share card.
-  it.each(EXHIBITS.map((entry) => [entry.path, entry.exhibit] as const))(
-    "opens %s on its exhibit's page",
-    async (path, exhibit) => {
-      renderWithProviders(
-        <Routes>
-          <Route path="*" element={<AppRoutes />} />
-        </Routes>,
-        { initialEntries: [path] },
-      );
-      expect(
-        await screen.findByRole("heading", { level: 1, name: en.experiments.exhibits[exhibit].title }),
-      ).toBeInTheDocument();
-    },
-  );
-
+  // Each exhibit's own route: `routes-1.test.tsx` to `-4`.
   it("goes on from /random to an exhibit's page, never to the one it came from", async () => {
     renderWithProviders(
       <Routes>

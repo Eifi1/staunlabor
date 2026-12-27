@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "stutterbrake": {
+      "at": {
+        "cars": "Two identical cars drive towards the same obstacle. At the same moment both drivers stamp on the brake and steer equally far to the left. The first car’s wheels lock. The second has an antilock system, ABS, that keeps letting the brake go for a moment.",
+        "you": "You set the speed, the road, how far they steer and how far away the obstacle is. From above you see which car gets past it.",
+        "no_advice": "This is a model, not a driving lesson: it reckons with a single wheel instead of four, and a real ABS works more finely than this one."
+      },
+      "view_scene": "Two roads from above: a car with locked wheels and one with ABS, an obstacle ahead of each",
+      "view_wheels": "Speed of the car and of the wheels over time, and below it the brake torque",
+      "view_shares": "Grip for braking and for steering, by the wheel’s slip",
+      "cars": {
+        "locked": "wheels locked",
+        "antilock": "with ABS"
+      },
+      "scene": {
+        "hit": "hits at {{v}} km/h",
+        "speed": "{{v}} km/h",
+        "ahead": "{{m}} m to the obstacle"
+      },
+      "play": {
+        "title": "Brake and swerve",
+        "hint": "Both pedals go down at the same moment. Any change sends the cars back. Slow motion shows how the front wheels are turned.",
+        "speed": "Speed",
+        "speed_hint": "How fast both cars are going when the drivers hit the brake.",
+        "steer": "Steering angle",
+        "steer_hint": "How far the drivers turn the front wheels away from the direction of travel. At 0° both brake straight ahead.",
+        "ahead": "Distance to the obstacle",
+        "ahead_hint": "From the car’s nose at the moment the brake goes down. The reaction time is already over.",
+        "road": "Road",
+        "roads": {
+          "dry": "dry",
+          "wet": "wet",
+          "gravel": "gravel"
+        },
+        "caption": "Across the road the scale differs from that along it, and the front wheels’ angle is drawn four times as large. Solid tracks: the wheels are sliding. A car gets past if it has moved at least 2 m aside by the time it reaches the obstacle.",
+        "status": {
+          "drive": "Both cars are braking.",
+          "locked": {
+            "stops": "With locked wheels the car stops after {{way}} m, short of the obstacle.",
+            "passes": "With locked wheels the car slides past the obstacle, {{side}} m to the side.",
+            "hits": "With locked wheels the car hits at {{kmh}} km/h, having moved {{side}} m aside."
+          },
+          "antilock": {
+            "stops": "With ABS it stops after {{way}} m, short of the obstacle.",
+            "passes": "With ABS it drives past the obstacle at {{kmh}} km/h, {{side}} m to the side.",
+            "hits": "With ABS it hits at {{kmh}} km/h, having moved {{side}} m aside."
+          }
+        },
+        "locked_side_tile": "Aside, locked",
+        "antilock_side_tile": "Aside, with ABS",
+        "locked_way_tile": "Stopping distance, locked",
+        "antilock_way_tile": "Stopping distance, ABS",
+        "lock_tile": "Wheel stands after",
+        "rate_tile": "ABS lets go",
+        "longer_tile": "Way with ABS longer by",
+        "note": "“Aside” holds at the obstacle, or where the car stops before it; the stopping distances hold without an obstacle. Until it stands, this ABS lets the brake go {{times}} times. This road cannot hold more than {{hold}} N·m of brake torque."
+      },
+      "chart": {
+        "car": "car (ABS)",
+        "rim_abs": "wheel with ABS",
+        "rim_locked": "wheel locked",
+        "torque": "brake torque (N·m)",
+        "time": "time (s)",
+        "works": "ABS",
+        "braking": "brakes",
+        "steering": "steers",
+        "grip": "grip",
+        "slip": "slip (%)",
+        "wheels_caption": "Above, the speed: one wheel locks at once, the other is caught again and again. Below, how hard the brake pulls. Above the dashed line the road can no longer hold against it; whatever is higher than the picture is cut off at its edge. Below 6 km/h the ABS switches off."
+      },
+      "sweet": {
+        "share": "A wheel can share out its grip as long as it rolls: part of it brakes, part of it pushes the car sideways. At a steering angle of 5° and 14 % slip on a wet road these are 0.69 and 0.36 of the weight. If the wheel stands still, the tyre simply slides where the car is going. Then it still brakes with 0.64 but steers with nothing, however far the steering wheel is turned.",
+        "caption": "Wet road, steering angle 5°. At the far left the wheel rolls freely, at the far right it stands. This page’s ABS works in the grey strip.",
+        "pedal": "That is why the pedal judders: the ABS lets the brake go as soon as a wheel begins to lock and grips again as soon as it rolls, about ten times a second. The fluid it lets out it pumps back towards the pedal, and that is what the foot feels.",
+        "way": "In this model what is gained is above all steering, hardly any distance, for on a wet road this ABS works above the best slip of 9 %. Going straight at 70 km/h, the cars stop on a wet road after 30.7 m locked and 29.6 m with ABS, on a dry one after 22.0 and 22.2 m. On gravel the ABS needs 27 % more: there a standing wheel pushes a wedge ahead of itself that helps to brake. A real ABS can shorten the stopping distance on a wet road; on a dry road or loose ground it can get longer."
+      },
+      "model": {
+        "wheel_intro": "Two things pull at every braked wheel: the road turns it on, the brake holds it back. The model takes a quarter of a car, 400 kg on one wheel.",
+        "wheel": "The wheel slows down as soon as the brake pulls harder than the road.",
+        "slip": "The slip says how much slower the wheel runs than the car: 0 means it rolls freely, 1 means it stands still.",
+        "runaway": "At first grip grows with slip, and the wheel finds a balance. On a wet road it is greatest at 9 %, on a dry one at 18 %. Beyond that it falls: the wheel slows, loses grip and slows faster still. With the pedal fully down it stands still here after 0.16 s. Only letting the brake go gets it rolling again.",
+        "shares_intro": "When a tyre steers and brakes at once, what counts is where it slides over the road: along, across or at a slant. This model is Kiencke and Nielsen’s.",
+        "slips": "The slip along and across the direction of travel, and both together. If the wheel stands, u is naught, and so is the slip across.",
+        "shares": "The grip belongs to the whole slip and points exactly against it. So it splits into a part that brakes and a part that steers. The curve is Pacejka’s “Magic Formula”.",
+        "shares_numbers": "With a standing wheel the steering part is naught, at any steering angle. The car slides on in the direction it had when the wheels locked. As it had steered a little by then, it still gets 0.7 m aside here, with ABS 2.5 m.",
+        "gravel": "The curve for gravel is not a measurement. It rises all the way to the standing wheel, because a wedge piles up in front of it, and is chosen so that the way with ABS at 70 km/h becomes 27 % longer. That is the average a study by the US road safety agency NHTSA found; we know it only from English Wikipedia.",
+        "to_brakes": "What speed does to the stopping distance:"
+      },
+      "computed": {
+        "intro": "For each car six quantities run through time: speed, direction, two coordinates, the wheel’s rotation and the brake torque.",
+        "way": "The braking part of the grip takes speed from the car, the steering part turns its direction, the faster the slower the car goes.",
+        "valve": "The ABS knows only two thresholds. When the slip falls below 0.10 it builds the brake up; when it rises above 0.18 it lets it go. In between it keeps doing what it is doing. We chose the thresholds and the rates so that it works about ten times a second. Below 6 km/h it switches off.",
+        "driver": "The driver is a rule too: he steers out until the car has moved 1.5 m aside or turned by 12°, and then steers back. At 70 km/h and a steering angle of at least 3°, with ABS he so ends up 2 to 3 m to the side, going straight again; at low speed the car stops before that. With locked wheels it does him no good.",
+        "steps": "It is solved step by step after Runge and Kutta, every 0.25 milliseconds. Smaller steps change the stopping distance by less than 5 cm.",
+        "left_out": "Left out are: the load that shifts to the front in braking, four wheels that differ, the car’s turning about its own axis, the springs, water and heat under the tyre, and that grip depends on speed. A real ABS also holds the pressure constant now and then and watches how fast a wheel is slowing. The collision is not computed."
+      },
+      "symbols": {
+        "sL": "slip along the direction of travel",
+        "sS": "slip across the direction of travel",
+        "s": "whole slip",
+        "u": "speed of the wheel’s rim, divided by the car’s",
+        "alpha": "angle between wheel and direction of travel",
+        "muL": "braking part of the grip",
+        "muS": "steering part of the grip",
+        "mu": "grip: force on the tyre, divided by the load",
+        "phi": "an intermediate quantity",
+        "BCDE": "four constants of the road",
+        "J": "the wheel’s moment of inertia, 1 kg·m²",
+        "omegadot": "how fast the rotation changes",
+        "r": "radius of the wheel, 0.3 m",
+        "F": "force of the road in the wheel’s plane",
+        "M": "brake torque",
+        "kappa": "slip of the wheel",
+        "omega": "rotation of the wheel",
+        "v": "speed of the car",
+        "theta": "direction of travel, against the road",
+        "x": "way along the road",
+        "y": "way to the side",
+        "g": "acceleration of free fall",
+        "Mdot": "how fast the brake torque changes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stutterbrake": {
+          "cycle": {
+            "title": "About ten times a second",
+            "setting": "Wet road, 70 km/h, straight ahead.",
+            "reads": "An ABS repeats its working cycle about ten times a second.",
+            "why": "Checks how often the ABS lets the brake go. It is no confirmation, since the thresholds and rates are chosen for it; road and speed change the rhythm, so 25 % is allowed."
+          },
+          "skid": {
+            "title": "The way with standing wheels",
+            "setting": "Wet road, 70 km/h, straight ahead.",
+            "reads": "The braking distance is the square of the speed, divided by twice the grip times the acceleration of free fall.",
+            "why": "Checks the way computed step by step against the formula. 3 % is allowed, because the formula has the wheels stand at once, while in the model it takes them 0.17 s."
+          },
+          "gravel": {
+            "title": "Longer on gravel",
+            "setting": "Gravel, 70 km/h, straight ahead.",
+            "reads": "An NHTSA study of June 1999 found stopping distances with ABS on loose gravel longer by 27.2 % on average.",
+            "why": "Checks whether the curve chosen for gravel meets this average. It is chosen for that; at another speed something else comes out."
+          },
+          "hold": {
+            "title": "What the road can hold",
+            "setting": "Everything as at the start of the page.",
+            "reads": "The wheel turns steadily when the road pulls at its radius as hard as the brake does.",
+            "why": "Checks the greatest brake torque that the wet road withstands.",
+            "step": "The wet road gives no more than 0.82 of the load of 400 kg. At the radius of 0.3 m that is 965 N·m."
+          },
+          "side": {
+            "title": "The steering part",
+            "setting": "Everything as at the start of the page; the slip midway between the ABS’s thresholds, 14 %.",
+            "reads": "The whole slip is the root of the sum of the squares, and the force lies on the same line as it.",
+            "why": "Checks how the grip is shared between braking and steering.",
+            "step": "Take the triangle of the car’s speed, 1, and the rim’s, 0.86, with 5° between them: the law of cosines gives the whole slip, the sine its part across. Times the grip that is 0.358."
+          },
+          "locked": {
+            "title": "A standing wheel does not steer",
+            "setting": "Wet road, 70 km/h, steering angle 8°.",
+            "reads": "When the tyres lock, no sideways forces can be passed on; turning the steering wheel changes no direction.",
+            "why": "Checks the sentence this page is about: the steering part of the grip is exactly naught."
+          }
+        }
+      },
+      "symbols": {
+        "stutterbrake_f": "how often a second the brake is let go",
+        "stutterbrake_n": "how often it is let go in all",
+        "stutterbrake_t1": "moment of the first letting go",
+        "stutterbrake_tn": "moment of the last letting go",
+        "stutterbrake_s": "braking distance",
+        "stutterbrake_v": "speed at the start",
+        "stutterbrake_mu": "grip",
+        "stutterbrake_g": "acceleration of free fall",
+        "stutterbrake_p": "how much longer the way with ABS is",
+        "stutterbrake_sA": "way with ABS",
+        "stutterbrake_sB": "way with locked wheels",
+        "stutterbrake_M": "greatest brake torque the road holds",
+        "stutterbrake_D": "greatest grip of the road",
+        "stutterbrake_r": "radius of the wheel",
+        "stutterbrake_m": "mass on one wheel",
+        "stutterbrake_muS": "steering part of the grip",
+        "stutterbrake_u": "speed of the wheel’s rim, divided by the car’s",
+        "stutterbrake_alpha": "angle between wheel and direction of travel",
+        "stutterbrake_slip": "whole slip",
+        "stutterbrake_sS": "slip across the direction of travel"
+      }
+    }
+  }
+}

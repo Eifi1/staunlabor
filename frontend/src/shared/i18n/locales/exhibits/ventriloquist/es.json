@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "ventriloquist": {
+      "at": {
+        "stage": "Una persona está sentada en un escenario con un muñeco al lado. El muñeco abre y cierra la boca, y se le oye hablar. Sin embargo, cada palabra sale de la boca vecina, que apenas se mueve.",
+        "you": "Aquí usted está sentado en la sala. Cada palabra recibe tres puntos: dónde la sitúa el oído solo, dónde ve el ojo la boca y dónde se la oye. Luego usted hace borrosa la imagen. Los puntos salen de un modelo, no de sus propios oídos."
+      },
+      "view_stage": "Un ventrílocuo y su muñeco, y debajo tres campanas: dónde sitúan la voz el oído, el ojo y los dos juntos",
+      "view_trick": "Cuánto cuenta el ojo según lo borrosa que es la imagen: una curva que cae de casi el cien por cien hacia cero",
+      "scene": {
+        "performer": "ventrílocuo",
+        "puppet": "muñeco",
+        "heard": "aquí se la oye",
+        "ear": "oído",
+        "eye": "ojo",
+        "both": "juntos",
+        "axis": "al lado de la boca del ventrílocuo, °"
+      },
+      "chart": {
+        "share": "cuánto cuenta el ojo",
+        "blur": "dispersión del ojo, °"
+      },
+      "play": {
+        "title": "Haga hablar al muñeco",
+        "hint": "¿Qué cree usted: de dónde viene la voz cuando la imagen se vuelve borrosa?",
+        "caption": "Cada campana muestra con qué frecuencia cae una lectura en cada sitio; cuanto más estrecha, más precisa. Cada palabra pone un punto en cada fila, la última uno grande. Los puntos fuera de la escala no se dibujan. Lo borroso del escenario solo insinúa la dispersión del ojo.",
+        "clear": "Nítido",
+        "equal": "Como el oído",
+        "fog": "Niebla densa",
+        "eye": "Dispersión del ojo",
+        "eye_hint": "Esto es lo que suele errar el ojo al decir dónde se mueve la boca. Cuanto más borrosa la imagen, más.",
+        "ear": "Dispersión del oído",
+        "ear_hint": "Esto es lo que suele errar el oído solo al decir de dónde viene la voz.",
+        "apart": "Distancia entre las dos bocas",
+        "apart_hint": "Visto desde su asiento, hacia un lado. A 3 m de distancia, 8° son 42 cm.",
+        "heard_tile": "Se la oye a",
+        "heard_note": "de media, desde la boca del ventrílocuo",
+        "share_tile": "Cuánto cuenta el ojo",
+        "share_note": "el resto cuenta el oído",
+        "spread_tile": "Dispersión de los dos juntos",
+        "spread_note": "menor que la de cada sentido por separado",
+        "status": {
+          "eye": "El ojo es más preciso que el oído. En este modelo la voz se oye de media a {{heard}}° del ventrílocuo; la boca del muñeco está a {{apart}}°.",
+          "ear": "Ahora el oído es más preciso que el ojo. En este modelo la voz se oye de media a solo {{heard}}° del ventrílocuo; la boca del muñeco está a {{apart}}°.",
+          "middle": "El ojo y el oído son igual de precisos. En este modelo la voz se oye de media a {{heard}}°, a medio camino entre el ventrílocuo y la boca del muñeco, que está a {{apart}}°."
+        },
+        "silent": "El muñeco todavía no ha dicho nada.",
+        "counted": "Palabras dichas: {{said}}. Oídas más cerca del muñeco que del ventrílocuo: {{heard}}. Solo con el oído serían {{ear}}."
+      },
+      "sweet": {
+        "trick": "Nadie lanza la voz. El cerebro tiene dos indicaciones de dónde viene y hace la media, y la más precisa cuenta más. Con buena visión, casi siempre es el ojo: en este modelo cuenta un 95 %, y la voz se desplaza 7,6 de los 8° hacia el muñeco.",
+        "blur": "Pero el ojo no gana por ser el ojo. Si la imagen es tan borrosa que ambos se dispersan por igual, la voz se oye en el centro. Con una dispersión de 30° el ojo cuenta solo un 9 %, y la voz se queda casi en el ventrílocuo.",
+        "caption": "Cuánto cuenta el ojo en este modelo cuando el oído se dispersa 9,2°. Los tres puntos son las tres imágenes de arriba: nítida, como el oído y niebla densa.",
+        "gain": "El error es el precio de algo útil. Cuando imagen y sonido van de verdad juntos, la media es más precisa que cada sentido por separado. Aquí, con buena visión, en el modelo 96 de cada 100 palabras caen más cerca del muñeco; solo con el oído serían 33. La televisión se aprovecha de lo mismo: las voces parecen salir de los labios, no del altavoz."
+      },
+      "model": {
+        "intro": "Si se pregunta a alguien una y otra vez de dónde viene un sonido, las respuestas no caen todas en el mismo punto. Se dispersan a su alrededor como una campana. Con el ojo pasa lo mismo, solo que casi siempre en menor medida. La anchura de la campana la da su dispersión σ: unos dos tercios de las respuestas se desvían como mucho eso. Al principio el ojo se dispersa aquí 2,14° y el oído 9,2°, 4,3 veces más.",
+        "weight": "Cuánto cuenta el ojo. Cada sentido cuenta uno partido por el cuadrado de su dispersión. Con buena visión, el ojo cuenta por eso unas 18 veces más que el oído, 95 % frente a 5 %.",
+        "place": "Ahí se oye la voz de media, medido desde la boca del ventrílocuo: desplazada hacia el muñeco en la proporción que cuenta el ojo.",
+        "spread": "Cuánto se dispersa la media. Siempre es menos que con cada sentido por separado. Con buena visión el oído aporta poco: 2,08° en lugar de 2,14°. Si ambos se dispersan 9,2°, quedan 6,5°.",
+        "measured": "David Alais y David Burr (2004) lo midieron con manchas de luz y chasquidos. Las manchas bien visibles atraían el sonido. Con las muy borrosas era al revés, el sonido atraía la imagen. Entre medias, la respuesta quedaba en el centro. Las dispersiones del principio, 2,14° y 9,2°, proceden de otro trabajo, de Konrad Körding y otros (2007), con imágenes y ruidos breves en un laboratorio, no en un escenario.",
+        "untrained": "Las personas no siempre calculan con tanta limpieza. David Meijer y otros repitieron el experimento en 2019 con 36 personas sin entrenar. De media, la dispersión bajó como dice el modelo. Pero el ojo contó más de lo que el modelo le concede.",
+        "one_source": "Y el modelo da por hecho que boca y voz van juntas. En realidad, el cerebro también tiene que decidir eso. En el experimento de Körding y otros, la imagen desplazó el sonido menos que si las personas hubieran estado seguras de ello. Por eso, en el escenario, el ventrílocuo mueve la boca del muñeco al compás de las palabras y la suya apenas.",
+        "to_locate": "Cómo nota el oído de dónde viene un sonido:",
+        "to_soundflash": "También el oído puede engañar al ojo, y allí el cerebro decide si ambas cosas van juntas:"
+      },
+      "computed": {
+        "closed": "Aquí no hay ninguna ecuación diferencial. Lugar y dispersión se siguen de las tres fórmulas del trasfondo. Solo las palabras sueltas se sortean.",
+        "word": "Una palabra: el oído lee un lugar que se dispersa en torno al ventrílocuo; el ojo, uno en torno al muñeco. La palabra se oye en la media ponderada de ambos.",
+        "draws": "Los dos números aleatorios de una palabra vienen de un generador y siguen la campana. Siguen siendo los mismos cuando usted mueve un regulador: los puntos se desplazan, la suerte no cambia. Al reiniciar se sacan otros.",
+        "left_out": "No está en el modelo: si el cerebro llega a asociar boca y voz, que las personas sin entrenar confían más en el ojo, la altura y la distancia, y el arte de hablar casi sin labios. Por eso aquí la atracción hacia el muñeco no cede ni con una gran separación."
+      },
+      "symbols": {
+        "wV": "peso del ojo, entre 0 y 1",
+        "sV": "dispersión del ojo",
+        "sA": "dispersión del oído",
+        "sAV": "dispersión de los dos juntos",
+        "d": "distancia de la boca del ventrílocuo a la del muñeco",
+        "heard": "dónde se oye la voz de media",
+        "both_spreads": "dispersión del oído y del ojo",
+        "xA": "dónde sitúa el oído esta palabra",
+        "xV": "dónde la ve el ojo",
+        "s": "dónde se la oye",
+        "z": "dos números aleatorios de la campana en torno a cero con dispersión 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ventriloquist_wV": "peso del ojo, entre 0 y 1",
+        "ventriloquist_sV": "dispersión del ojo",
+        "ventriloquist_sA": "dispersión del oído",
+        "ventriloquist_sAV": "dispersión de los dos juntos",
+        "ventriloquist_d": "distancia de la boca del ventrílocuo a la del muñeco",
+        "ventriloquist_heard": "dónde se oye la voz de media",
+        "ventriloquist_x": "un lugar, desde la boca del ventrílocuo",
+        "ventriloquist_p": "las dos campanas multiplicadas entre sí",
+        "ventriloquist_w": "un peso cualquiera del ojo, entre 0 y 1"
+      },
+      "cases": {
+        "ventriloquist": {
+          "weight": {
+            "title": "Con buena visión el ojo cuenta un 95 %",
+            "setting": "Ojo 2,14°, oído 9,2°, distancia 8°.",
+            "reads": "El peso del ojo: el cuadrado de la dispersión del oído dividido por la suma de los dos cuadrados.",
+            "why": "Comprueba que cuenta más el sentido más preciso, no el menos preciso. Con los dos cuadrados intercambiados saldría un 5 %."
+          },
+          "spread": {
+            "title": "Juntos se dispersan 2,08°",
+            "setting": "Ojo 2,14°, oído 9,2°, distancia 8°.",
+            "reads": "El producto de las dos dispersiones dividido por la raíz de la suma de sus cuadrados.",
+            "why": "Comprueba que dos sentidos juntos son más precisos que el mejor solo. Una media simple que contara ambos por igual se dispersaría aquí 4,7°, más que el ojo solo."
+          },
+          "middle": {
+            "title": "Si ambos se dispersan igual, la voz viene del centro",
+            "setting": "Ojo 9,2°, oído 9,2°, distancia 8°.",
+            "reads": "La mitad de la distancia entre las dos bocas.",
+            "why": "Comprueba el caso que Alais y Burr hallaron entre los extremos: ningún sentido domina y la respuesta sigue la posición media. Si el ojo tuviera prioridad por sí mismo, quedaría en el muñeco."
+          },
+          "product": {
+            "title": "Dos campanas multiplicadas dan 7,59°",
+            "setting": "Ojo 2,14°, oído 9,2°, distancia 8°.",
+            "reads": "El centro de la curva que resulta de multiplicar las dos campanas lugar por lugar.",
+            "why": "Comprueba la media ponderada por otro camino: un lugar es probable si encaja con las dos lecturas.",
+            "step": "Que el producto de dos campanas es otra campana consta en el trabajo de Körding y otros. Aquí se suma punto por punto, en pasos de una centésima de grado de −80° a 80°, sin la fórmula del peso."
+          },
+          "least": {
+            "title": "Ningún otro peso dispersa menos",
+            "setting": "Ojo 2,14°, oído 9,2°, distancia 8°.",
+            "reads": "La menor dispersión que se puede alcanzar con algún peso del ojo.",
+            "why": "Comprueba que el modelo toma de verdad la mejor media posible, no solo una razonable.",
+            "step": "Que esta media es la que menos se dispersa lo dice el trabajo de Meijer y otros. Aquí el peso se busca en lugar de calcularse: el intervalo de 0 a 1 se acorta un tercio 80 veces, siempre por el lado peor."
+          },
+          "swapped": {
+            "title": "Ojo y oído intercambiados: la voz se queda en 0,41°",
+            "setting": "Ojo 9,2°, oído 2,14°, distancia 8°.",
+            "reads": "La distancia por el peso que con buena visión le quedaba al oído.",
+            "why": "Comprueba que el modelo no favorece a ningún sentido. Los mismos números, intercambiados, deben dar la imagen especular, como hallaron Alais y Burr con imágenes muy borrosas: el sonido atrae la imagen.",
+            "step": "La fórmula de los pesos consta en el trabajo de Meijer y otros. Si ojo y oído intercambian sus dispersiones, intercambian también los pesos: el 5,1 % de 8°."
+          }
+        }
+      }
+    }
+  }
+}

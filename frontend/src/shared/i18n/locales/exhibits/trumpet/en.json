@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "trumpet": {
+      "notes": "C,C♯,D,D♯,E,F,F♯,G,G♯,A,A♯,B",
+      "at": {
+        "trumpet": "A trumpet without valves: a good two metres of tube with a mouthpiece and a bell. The original is one of the Besson family’s instruments in the Musée de la musique in Paris. Researchers measured its inside; here the tube lies pulled out straight.",
+        "lips": "Whoever blows into it makes the lips vibrate, faster or slower. But the tube does not go along with every pitch. It has tones of its own, and in this model the one nearest to the lips always sounds."
+      },
+      "view_horn": "The tube pulled out straight, below it the swing of the pressure inside and the tube’s own tones with the pitch of the lips",
+      "view_tune": "The notes of the chosen piece: asked for and heard",
+      "view_rows": "The own tones of a bare tube, a tube with a bell and the whole trumpet",
+      "scene": {
+        "sounds": "{{note}}, {{hz}} Hz",
+        "lips": "lips {{hz}} Hz"
+      },
+      "play": {
+        "title": "Find the notes with your lips",
+        "hint": "Move the lips slowly higher: the tone stays, then jumps. After that play the three pieces, on the bare tube too.",
+        "caption": "At the top the tube, drawn almost five times too thick. The coloured band shows how strongly the pressure swings in it. Below, the tube’s own tones with their numbers; the bar under them shows where the lips may vibrate for the same tone to sound.",
+        "build": "Which tube?",
+        "build_pipe": "tube only",
+        "build_bell": "with bell",
+        "build_whole": "trumpet",
+        "tune": "Which piece?",
+        "tune_call": "fanfare",
+        "tune_low": "melody, low",
+        "tune_high": "melody, high",
+        "lips": "Pitch of the lips",
+        "lips_hint": "How often a second the lips would vibrate by themselves.",
+        "extra": "Extra tube",
+        "extra_hint": "A straight piece before the bell. A valve switches in a piece like this.",
+        "sound_hint": "A pure tone at the pitch the model finds. The sound of a trumpet is missing.",
+        "loud": "Volume",
+        "tone": "Tone",
+        "tone_note": "{{note}}, {{cents}} cents",
+        "number": "Number of the own tone",
+        "from": "Lips from",
+        "to": "Lips to",
+        "off": "Notes of the piece that are off",
+        "status": {
+          "sounds": "The lips aim at {{lips}} Hz. The tube’s own tone number {{n}} sounds: {{note}}, {{hz}} Hz.",
+          "first": "This lowest own tone lies far below the row and can hardly be played.",
+          "row": "That is {{steps}} steps of {{step}} Hz.",
+          "pipe": "It is {{steps}} times as high as the lowest."
+        },
+        "again": "Back to the start"
+      },
+      "tune": {
+        "axis": "pitch",
+        "fits": "All {{all}} notes are right to within a quarter tone.",
+        "off": "Off by more than a quarter tone: {{off}} of {{all}} notes.",
+        "caption": "Dashes: what the lips aim at. Dots: what sounds; square where it is off by more than a quarter tone. Below, the number of the own tone. The melody is “Twinkle, Twinkle, Little Star”."
+      },
+      "trick": {
+        "pipe": "tube only",
+        "bell": "with bell",
+        "whole": "whole trumpet",
+        "caption": "Each dot is one of the tube’s own tones; the tube is equally long in all three rows. The lines are whole steps of 77.5 Hz."
+      },
+      "sweet": {
+        "pipe": "A bare tube, shut at the lips and open in front, has tones in a ratio of about 1 : 3 : 5 : 7. On them our fanfare does not hit a single one of its notes.",
+        "bell": "The bell raises all the tones, the low ones most: long waves turn back earlier in it, so for them the tube is shorter. The mouthpiece and the narrower beginning of the tube raise the first seven tones a little more and lower the higher ones.",
+        "row": "So from the third on the tones move onto whole steps, to within 2 %. The second is 7 % too low, the lowest far off.",
+        "tune": "In hertz the steps are almost equally high. To the ear they get smaller towards the top: from the third tone to the fourth it is five semitones, from the eighth to the ninth two. That is why low down there are only the notes of a fanfare, and something like a scale only from the eighth on. Melodies without valves are played high up.",
+        "real": "Even that is not quite clean: in the model the eleventh tone is 73 cents too high for the melody, almost three quarters of a semitone. Skilled players pull it into tune with their lips. Our rule of the nearest own tone cannot do that.",
+        "valve": "A valve switches in more tube, and the whole row moves down. With 24.5 cm more the fifth tone sinks to 348 Hz: one of the three notes the low melody lacks. But two valves together are not quite enough. To sink by a whole tone the fourth tone needs 27 cm, for the next whole tone 29 cm."
+      },
+      "model": {
+        "intro": "In the tube, sound runs to and fro. If a wave just fits, it builds up: that is an own tone. At the lips the tube is almost shut, and there the pressure varies most. At the open end it evens out with the outside.",
+        "pipe": "Into a bare tube a quarter wave fits first, then three, then five. That would give 41, 123 and 206 Hz. The wall slows the sound down, so the page computes 39, 120 and 202 Hz.",
+        "row": "With mouthpiece and bell the tones from the third on stand almost on whole steps of 77.5 Hz.",
+        "lips": "As long as the lips vibrate between these limits, the n-th tone is the nearest to them. The fourth, 310 Hz, sounds in this way for all lips from 268 to 346 Hz.",
+        "measured": "On the real instrument the laboratory of the music museum in Paris measured at which frequencies the tube answers most strongly; the research institute Inria published the measurement. The first 13 own tones of this page differ from that by at most 0.7 %. Inria had, however, fitted the shape of the tube to this measurement beforehand.",
+        "to_clarinet": "The clarinet too is a tube shut at the mouth, and it keeps the wide steps:",
+        "to_pipes": "Tubes with one tone only, open and shut:",
+        "to_overtonesing": "The same row, sung:"
+      },
+      "computed": {
+        "wave": "A slope in the pressure drives the air, and where air piles up the pressure rises. The shape of the trumpet is in the area S. The browser cuts the tube into about 160 pieces and works from the lips to the bell.",
+        "ends": "At the lips nothing flows. In front of the bell air swings along, as if the tube were 0.6133 radii longer. Only at the own tones do both work out at once. They are sought every 12 Hz, then by halving.",
+        "drag": "At the wall the air sticks and exchanges heat. In a narrow tube sound therefore runs more slowly, most clearly for low tones: the lowest of the bare tube sinks by 4 %.",
+        "rule": "The lips are a rule here, not a model. Real lips can pull the tone up and down a little, and mostly it sounds slightly above the own tone.",
+        "left_out": "Left out are: how strong the own tones are (the high ones are weak), that several of them hold a loud note together, the low pedal tone that arises in this way, the warm, moist breath (the air here is at 20 °C), and that the waves bulge in the bell."
+      },
+      "symbols": {
+        "fn": "the tube’s n-th own tone",
+        "n": "number of the own tone: 1, 2, 3 …",
+        "c": "speed of sound, 343 m/s at 20 °C",
+        "L": "length of the tube, 2.09 m",
+        "fs": "step of the row, 77.5 Hz",
+        "fl": "pitch of the lips",
+        "p": "variation of the pressure; p′ is its slope along the tube",
+        "U": "air flowing through the cross-section each second; U′ is its change along the tube",
+        "f": "frequency",
+        "rho": "density of the air",
+        "S": "cross-section of the tube at this place",
+        "r": "radius of the tube at this place; at the end that of the bell",
+        "k": "wave number: how fast the wave changes along the tube",
+        "ell": "a length that stands for the viscosity of the air, 4 · 10⁻⁸ m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trumpet": {
+          "fourth": {
+            "title": "The fourth own tone: 310 Hz",
+            "setting": "Whole trumpet without extra tube, lips at 310 Hz.",
+            "reads": "This is where the fourth peak of the measured impedance, that is of the tube’s answer, lies on the real instrument.",
+            "why": "Checks the whole tube with mouthpiece, wall and bell against a measurement. The shape had been fitted to this measurement; so what is checked is this page’s calculation."
+          },
+          "eighth": {
+            "title": "The eighth own tone: 626 Hz",
+            "setting": "Whole trumpet without extra tube, lips at 626 Hz.",
+            "reads": "The eighth peak of the same measurement.",
+            "why": "Checks the height at which the melody begins. The mouthpiece already acts differently there than low down."
+          },
+          "first": {
+            "title": "The lowest own tone: 49 Hz",
+            "setting": "Whole trumpet without extra tube, lips at 49 Hz.",
+            "reads": "The first peak of the same measurement.",
+            "why": "Checks that the lowest tone does not belong to the row. The measurement has a value only every 0.8 Hz, which is 1.6 % here."
+          },
+          "row": {
+            "title": "Six to four",
+            "setting": "Whole trumpet without extra tube, lips at 470 Hz.",
+            "reads": "The own tones are in the ratio of their numbers: the sixth to the fourth as 6 to 4.",
+            "why": "Checks the row itself. The page finds 1.516 instead of 1.5, since the whole numbers are the instrument maker’s aim, not the exact result."
+          },
+          "eleventh": {
+            "title": "The eleventh tone does not fit",
+            "setting": "Whole trumpet without extra tube, lips at 863 Hz.",
+            "reads": "The eleventh tone lies about a fourth and half a semitone above the eighth: 500 and 50 cents.",
+            "why": "Checks the tone on which the high melody stumbles. The source says “approximately”, hence the 5 %."
+          },
+          "pipe": {
+            "title": "The bare tube in one equation",
+            "setting": "Tube only, without extra tube, lips at 202 Hz.",
+            "reads": "At the third tone exactly five quarter waves come together in the tube with its drag, counting the air in front of the opening.",
+            "why": "Checks the calculation in pieces against one equation for the whole tube at once.",
+            "step": "The sources give the ratio 1 : 3 : 5, the added length at the open end and the drag of the wall. Put together: the phase kL in the tube and the phase of the air in front of it make five quarter waves, that is 5π/2. The wave number k follows from the source if one puts in s = 2πif and keeps only the delay."
+          }
+        }
+      },
+      "symbols": {
+        "trumpet_f": "frequency of the tone sought",
+        "trumpet_fn": "own tone with this number",
+        "trumpet_k": "wave number in the tube, with the drag of the wall",
+        "trumpet_k0": "wave number in free air",
+        "trumpet_L": "length of the tube, 2.085 m",
+        "trumpet_r": "radius of the tube, 5.7 mm",
+        "trumpet_c": "speed of sound at 20 °C",
+        "trumpet_ell": "length for the viscosity of the air, 4 · 10⁻⁸ m"
+      }
+    }
+  }
+}

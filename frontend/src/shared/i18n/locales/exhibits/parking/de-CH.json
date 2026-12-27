@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "parking": {
+      "at": {
+        "gap": "Eine Strasse von oben, zwei parkierte Autos und dazwischen eine Lücke. Sie sitzen im dritten Auto und wollen in einem einzigen Zug hinein: rückwärts, zuerst mit dem Lenkrad ganz zum Randstein, dann ganz zur Strasse.",
+        "page": "Drei Dinge haben Sie in der Hand: die Lücke, den Ort, an dem Sie anfangen, und den Moment, in dem Sie umlenken. Der erste Versuch geht schief. Alles hier ist Geometrie, mit Autos als genauen Rechtecken und Rädern, die nie rutschen."
+      },
+      "view_scene": "Die Strasse von oben: zwei parkierte Autos am Randstein und das Auto, das rückwärts dazwischenfährt",
+      "view_trick": "Zeichnung: der Kreis, auf dem die vordere Ecke knapp am vorderen Auto vorbeikommt",
+      "drawing": {
+        "kerb": "Randstein",
+        "to_kerb": "1. Bogen: Lenkrad ganz zum Randstein",
+        "to_road": "2. Bogen: Lenkrad ganz zur Strasse",
+        "centre": "Mitte des Kreises"
+      },
+      "play": {
+        "title": "In einem Zug einparken",
+        "hint": "Stellen Sie die Lücke und den Weg ein und starten Sie die Fahrt. Bei der ersten Berührung hält das Auto an. Verstellen Sie danach etwas, zeigt das Bild sofort, wie der neue Weg endet.",
+        "caption": "Das farbige Auto fährt rückwärts, also nach links. Die gestrichelte Linie ist der Weg seiner vorderen Ecke auf der Seite des Randsteins.",
+        "car": "Ihr Auto",
+        "compact": "Kompaktwagen",
+        "small": "Kleinstwagen",
+        "fit": "Passend lenken",
+        "least": "Kleinste Lücke",
+        "gap": "Lücke",
+        "gap_hint": "Von der hinteren Stossstange des vorderen Autos bis zur vorderen des hinteren.",
+        "ahead": "Start vor dem Heck des vorderen Autos",
+        "ahead_hint": "Bei 0 stehen Ihr Heck und das des vorderen Autos auf gleicher Höhe. Minus heisst weiter hinten. Zwischen den beiden Autos liegt seitlich ein halber Meter.",
+        "angle": "Umlenken bei",
+        "angle_hint": "So weit steht das Auto schräg, wenn das Lenkrad auf die andere Seite geht.",
+        "way": "Weg",
+        "way_hint": "Hier können Sie die Fahrt von Hand vor- und zurückschieben. Bei der Hälfte wird umgelenkt.",
+        "circle": "Durchmesser des Spurkreises",
+        "circle_hint": "Der Kreis des äusseren Vorderrads bei vollem Einschlag. Je länger und breiter das Auto, desto weniger eng lässt ihn diese Seite zu.",
+        "wheelbase": "Radstand",
+        "wheelbase_hint": "Von der Hinterachse zur Vorderachse. Er verlängert auch das Auto.",
+        "front": "Überhang vorn",
+        "front_hint": "Von der Vorderachse bis zur vorderen Stossstange. Auch er verlängert das Auto.",
+        "parked": "Breite der parkierten Autos",
+        "parked_hint": "Je breiter das vordere Auto, desto weiter ragt seine Ecke in Ihren Weg.",
+        "least_tile": "Kleinste Lücke",
+        "extra_tile": "… davon mehr als das Auto",
+        "long_tile": "Länge des Autos",
+        "fit_tile": "Passendes Umlenken",
+        "swing_tile": "Schwenkt vorn in die Strasse aus",
+        "nose_tile": "Vorwärts: Rad über die Parklinie hinaus",
+        "status": {
+          "waiting": "Das Auto steht neben der Reihe bereit, das Lenkrad ganz zum Randstein gedreht.",
+          "first": "Das Heck fährt zum Randstein, und die Nase schwenkt in die Strasse aus.",
+          "second": "Umgelenkt: Das Auto dreht sich wieder gerade, und die Nase kommt von der Strasse zurück.",
+          "short": "Angestossen am vorderen Auto. Diese Lücke ist mindestens {{cm}} cm zu kurz für einen einzigen Zug.",
+          "front": "Angestossen am vorderen Auto. Die Lücke wäre lang genug, nur passt dieser Weg nicht.",
+          "behind": "Angestossen am hinteren Auto.",
+          "kerb": "Ein Rad ist am Randstein, bevor das Auto gerade steht.",
+          "far": "Nichts berührt, aber das Auto steht {{kerb}} m vom Randstein weg.",
+          "parked": "Eingeparkt: {{kerb}} cm vom Randstein, vorn {{ahead}} m Platz und hinten {{behind}} m."
+        },
+        "least_note": "auf den Zentimeter aufgerundet"
+      },
+      "model": {
+        "intro": "Bei vollem Einschlag dreht sich das ganze Auto um einen Punkt neben ihm. Er liegt auf der verlängerten Hinterachse, denn die Hinterräder lenken nicht und können nur quer zu ihr rollen. Jeder Teil des Autos fährt um diesen Punkt seinen eigenen Kreis.",
+        "wheel": "Das ist der Kreis des Hinterrads auf der Seite des Randsteins im zweiten Bogen, mit dem Lenkrad ganz zur Strasse. Er ist kleiner als der des Vorderrads davor, den die Hersteller als Spurkreis angeben: Hinterräder schneiden die Kurve.",
+        "corner": "Den grössten Kreis fährt dabei die vordere Ecke auf derselben Seite, denn sie liegt aussen und am weitesten von der Hinterachse weg.",
+        "circles": "Beim Kompaktwagen, mit den Massen eines VW Golf, sind das 4.89 m für das Hinterrad und 6.00 m für die Ecke.",
+        "gap": "Steht das Auto am Ende hinten an, hat seine vordere Ecke knapp die Ecke des vorderen Autos verfehlt. Aus diesem Kreis folgt die kleinste Lücke. Die Formel stammt vom Mathematiker Simon Blackburn, der sie 2009 im Auftrag des Autoherstellers Vauxhall aufschrieb.",
+        "numbers": "Für den Kompaktwagen kommen, auf den Zentimeter aufgerundet, 5.95 m heraus: 4.28 m Auto und gut 1.66 m dazu. Der Kleinstwagen, mit den Massen eines Smart Fortwo, braucht zwischen denselben Nachbarn 3.95 m. Die eigene Breite kommt in der Formel nicht vor, und der Überhang hinten zählt nur als Länge.",
+        "arcs": "Hinein führen zwei gleich lange Bögen. Der erste stellt das Auto schräg, der zweite stellt es wieder gerade, und beide zusammen versetzen es zur Seite.",
+        "turn": "So weit muss das Auto schräg stehen, damit es am Ende in der Reihe der anderen steht. Beim Kompaktwagen sind es 44.5°.",
+        "start": "In der kleinsten Lücke fängt er so an, dass sein Heck 35 cm hinter dem des vorderen Autos liegt, also fast auf gleicher Höhe. Beim ersten Bogen schwenkt seine Nase bis zu 1.11 m weiter in die Strasse aus. Das Heck ragt beim zweiten Bogen etwa 7 cm über die Linie der parkierten Autos; der Randstein liegt hier 20 cm dahinter.",
+        "real": "Das ist die Grenze auf den Millimeter und kein Ratschlag. Und sie gilt nur für einen einzigen Zug: Wer oft genug vor- und zurückfährt, kommt in diesem Modell in jede Lücke, die auch nur ein wenig länger ist als das Auto.",
+        "differential": "Warum die Räder innen und aussen verschieden schnell drehen müssen:"
+      },
+      "symbols": {
+        "rho": "Abstand des Hinterrads auf der Seite des Randsteins von der Kreismitte, im zweiten Bogen",
+        "R": "Abstand der vorderen Ecke von der Kreismitte, im zweiten Bogen",
+        "r": "halber Durchmesser des Spurkreises",
+        "l": "Radstand",
+        "k": "Überhang vorn",
+        "G": "kleinste Lücke",
+        "L": "Länge des Autos",
+        "b": "Breite der parkierten Autos",
+        "phi": "Winkel, bei dem umgelenkt wird",
+        "c": "seitlicher Abstand zum vorderen Auto am Start, hier 0.5 m",
+        "m": "Radius der Bögen, die die Mitte der Hinterachse fährt",
+        "w": "Breite des eigenen Autos",
+        "x": "Ort der Hinterachse entlang der Strasse",
+        "y": "Ort der Hinterachse quer zur Strasse",
+        "start": "Ort der Hinterachse am Start",
+        "psi": "Drehung des Autos seit dem Start"
+      },
+      "computed": {
+        "closed": "Kreise brauchen keine Rechnung in kleinen Schritten: Wo das Auto steht, folgt an jeder Stelle des Wegs direkt aus dem Winkel, um den es sich gedreht hat.",
+        "arc": "Das ist der erste Bogen, für die Mitte der Hinterachse. Der zweite ist derselbe, um eine halbe Umdrehung gedreht.",
+        "steps": "Ob das Auto irgendwo anstösst, prüft die Seite an 800 Stellen des Wegs. Als Berührung zählt, wenn sich zwei Rechtecke um mehr als einen Millimeter überdecken oder ein Rad so weit über die Kante des Randsteins kommt.",
+        "left_out": "Weggelassen sind die Breite der Reifen und ihr Schlupf, gerundete Ecken, Spiegel und der Verkehr. Die Räder sitzen hier bündig mit der Seite des Autos, und das Lenkrad dreht im Stehen. Wie viel vom Golf vor der Vorderachse liegt, ist angenommen: 85 cm. Zehn Zentimeter mehr oder weniger verschieben die 1.66 m um 3 cm."
+      },
+      "sweet": {
+        "corner": "Der Blick geht beim Einparken nach hinten, aber wie lang die Lücke sein muss, entscheidet sich vorn: Die Ecke auf der Seite des Randsteins fährt den grössten Kreis und muss an der Ecke des vorderen Autos vorbei. Auf dem passenden Weg kommt das Heck im zweiten Bogen von selbst an seinen Platz. Bei falschem Start oder Winkel kann es aber auch hinten oder am Randstein anstossen.",
+        "caption": "Das Auto am Ende des Wegs, hinten ohne Spielraum. Beide Punkte liegen auf dem Kreis der vorderen Ecke. Was zwischen ihnen in der Länge liegt, ist der Platz, den die Lücke zusätzlich braucht.",
+        "backwards": "Darum fährt man rückwärts hinein. Vorwärts müsste das Auto auf demselben Kreis gerade werden, und das Vorderrad ginge voraus: Es käme 0.66 m über die Linie hinaus, an der die Autos stehen, also auf das Trottoir. Rückwärts gehen die Hinterräder voraus, und sie bleiben innerhalb der Linie.",
+        "tighter": "Eng lenken hilft: Mit einem Spurkreis von 10.1 statt 11.1 m Durchmesser braucht der Kompaktwagen 20 cm weniger. Ein breiter Nachbar schadet: Ist das vordere Auto 2.00 m breit statt 1.79 m, sind es 12 cm mehr."
+      }
+    },
+    "checks": {
+      "cases": {
+        "parking": {
+          "typical": {
+            "title": "Das Beispiel aus der Quelle",
+            "setting": "Spurkreis 10.8 m, Radstand 2.6 m, Überhang vorn 1.3 m, vorderes Auto 1.7 m breit.",
+            "reads": "Die Lücke muss 1.43 m länger sein als das Auto.",
+            "why": "Prüft die Formel der Seite an der Zahl, die ihr Autor selbst ausgerechnet hat. In der Lücke von 6.50 m stösst das Auto mit diesem Weg trotzdem an."
+          },
+          "compact": {
+            "title": "Der Kompaktwagen",
+            "setting": "Spurkreis 11.1 m, Radstand 2.62 m, Überhang vorn 0.85 m, Länge 4.282 m, Autos 1.789 m breit.",
+            "reads": "Die kleinste Lücke ist 5.945 m lang.",
+            "why": "Prüft die Zahl, um die es auf der Seite geht, mit den Massen eines wirklichen Autos.",
+            "step": "Die Masse kommen in die Formel der Quelle. Der Überhang vorn ist angenommen. Das Hinterrad fährt 4.893 m um die Mitte, die Ecke 5.998 m. Das ergibt 5.133 m bis zur Ecke des vorderen Autos, abzüglich 3.47 m, also 1.663 m mehr als die Länge."
+          },
+          "wall": {
+            "title": "Der Kreis der Ecke beim Kleinstwagen",
+            "setting": "Spurkreis 6.95 m, Radstand 1.873 m, Überhang vorn 0.424 m.",
+            "reads": "Zwischen Mauern braucht das Auto einen Kreis von 7.30 m Durchmesser.",
+            "why": "Prüft den Kreis der vorderen Ecke, aus dem alles folgt. Die Seite kommt auf 7.44 m, weil ihr Auto scharfe Ecken hat und das wirkliche gerundete."
+          },
+          "turn": {
+            "title": "Der Winkel zum Umlenken",
+            "setting": "Kompaktwagen, 0.5 m neben dem vorderen Auto.",
+            "reads": "Umgelenkt wird, wenn das Auto 44.46° schräg steht.",
+            "why": "Prüft, dass die zwei Bögen das Auto genau in die Reihe der parkierten Autos versetzen.",
+            "step": "Nach der Quelle fährt die Mitte der Hinterachse zwei entgegengesetzte Bögen, hier mit 3.998 m Radius. Jeder versetzt sie um m(1 − cos φ) zur Seite, beide zusammen um 1.789 m + 0.5 m. Daraus folgt der Winkel."
+          },
+          "rolled": {
+            "title": "Schritt für Schritt gerollt",
+            "setting": "Kompaktwagen, Lücke 6.50 m, Start auf gleicher Höhe, Umlenken bei 38°.",
+            "reads": "Der ganze Weg endet 0.641 m hinter dem vorderen Auto.",
+            "why": "Prüft den Ort des Autos auf einem zweiten Weg, ohne die fertigen Kreise. Angehalten wird es schon vorher, weil es anstösst.",
+            "step": "Das Auto rollt in 40 000 kleinen Schritten rückwärts, immer in die Richtung, in die es gerade zeigt, und dreht sich dabei um den Weg durch den Radius der Bögen aus der Quelle."
+          }
+        }
+      },
+      "symbols": {
+        "parking_r": "halber Durchmesser des Spurkreises",
+        "parking_l": "Radstand",
+        "parking_k": "Überhang vorn",
+        "parking_b": "Breite des parkierten Autos",
+        "parking_rho": "Abstand des kurvenäusseren Hinterrads von der Kreismitte",
+        "parking_R": "Abstand der vorderen Ecke von der Kreismitte",
+        "parking_e": "Platz, den die Lücke über die Länge des Autos hinaus braucht",
+        "parking_m": "Radius der Bögen der Hinterachse",
+        "parking_w": "Breite des eigenen Autos",
+        "parking_G": "kleinste Lücke",
+        "parking_L": "Länge des Autos",
+        "parking_D": "Durchmesser des Wendekreises zwischen Mauern",
+        "parking_phi": "Winkel, bei dem umgelenkt wird",
+        "parking_c": "seitlicher Abstand am Start",
+        "parking_x": "Ort der Hinterachse entlang der Strasse",
+        "parking_psi": "Drehung des Autos seit dem Start",
+        "parking_ds": "Weg in einem Schritt"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "centrifuge": {
+      "at": {
+        "blood": "Lässt man ein Röhrchen Blut stehen, das nicht gerinnen kann, sinken die roten Zellen langsam nach unten. Oben bleibt eine gelbliche Flüssigkeit, das Plasma. Im Labor will niemand so lange warten. Dort kommt das Röhrchen in eine Zentrifuge.",
+        "you": "Hier sind zwei gleiche Röhrchen: eines steht im Ständer, das andere dreht sich. Lassen Sie die Zeit laufen und vergleichen Sie die beiden. Dann ändern Sie die Drehzahl."
+      },
+      "view_scene": "Oben die Zentrifuge von der Seite, die Röhrchen schwingen nach aussen; unten das Röhrchen aus dem Ständer neben dem aus der Zentrifuge",
+      "view_clear": "Zwei Kurven: wie viel Plasma nach welcher Zeit klar ist, in der Zentrifuge und viel später im Ständer",
+      "view_half": "Zwei fallende Geraden: wie lange die Hälfte des Plasmas braucht, je nach Zug, für Klumpen und für einzelne Zellen",
+      "units": {
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "day": "Tag",
+        "days": "Tage",
+        "rpm": "U/min"
+      },
+      "scene": {
+        "clear": "{{p}} % klar",
+        "rack": "im Ständer",
+        "spun": "in der Zentrifuge",
+        "speed": "{{rpm}} U/min · {{rcf}} g",
+        "since": "seit dem Mischen"
+      },
+      "chart": {
+        "clear": "Klares Plasma, %",
+        "time": "Zeit seit dem Mischen",
+        "rack": "im Ständer",
+        "spun": "in der Zentrifuge",
+        "caption": "Wie viel vom Plasma klar über den Zellen steht, wenn die jetzige Drehzahl von Anfang an gilt. Jeder Strich der Zeitachse ist ein Vielfaches des vorigen. Die Punkte sind die beiden Röhrchen in diesem Moment."
+      },
+      "play": {
+        "title": "Zwei Röhrchen Blut",
+        "hint": "Lassen Sie die Zeit laufen oder springen Sie zehn Minuten weiter. Vergleichen Sie danach mit einem Tag.",
+        "ten_minutes": "+10 min",
+        "one_day": "+1 Tag",
+        "caption": "Die Zeit läuft 20-mal so schnell wie in Wirklichkeit. Das rechte Röhrchen ist zum Vergleichen aufrecht gezeichnet; oben liegt es so, wie es sich dreht. Der helle Strich zwischen Plasma und Zellen steht für weisse Zellen und Blutplättchen. Er ist nur gezeichnet, nicht berechnet.",
+        "rpm": "Drehzahl",
+        "rpm_hint": "Umdrehungen in der Minute. Doppelt so schnell gedreht zieht viermal so stark. Bei 0 steht die Zentrifuge, und beide Röhrchen spüren nur die Erde.",
+        "radius_cm": "Abstand von der Achse",
+        "radius_cm_hint": "Von der Achse bis zur Mitte des ausgeschwungenen Röhrchens. Doppelt so weit aussen zieht es doppelt so stark.",
+        "cells": "Zellen, die zusammenkleben",
+        "cells_hint": "Rote Zellen kleben im Plasma aneinander. In ruhendem Blut schloss eine Messung auf Klumpen von mindestens etwa 15. Wie viele in der Zentrifuge zusammenhalten, ist hier angenommen. Mit 1 sinkt jede Zelle für sich. Eine Änderung mischt neu.",
+        "haematocrit_pct": "Anteil der Zellen am Blut",
+        "haematocrit_pct_hint": "Der Hämatokrit: wie viel vom Blut rote Zellen sind. Je mehr es sind, desto stärker bremsen sie einander. Eine Änderung mischt neu.",
+        "rcf": "Zug nach aussen",
+        "crowd": "So schnell sinken die Zellen am Anfang",
+        "alone": "So schnell sänke ein Klumpen allein",
+        "clear": "Klares Plasma in der Zentrifuge",
+        "half": "Halbes Plasma klar, Zentrifuge",
+        "rack_half": "Halbes Plasma klar, Ständer",
+        "same": "Gleich weit wäre der Ständer nach",
+        "status": {
+          "mixed": "Beide Röhrchen sind frisch gemischt.",
+          "standing": "Die Zentrifuge steht. Beide Röhrchen spüren jetzt nur die Schwere der Erde. In der Zentrifuge sind {{spun}} % des Plasmas klar, im Ständer {{rack}} %.",
+          "spinning": "In der Zentrifuge sind {{spun}} % des Plasmas klar, im Ständer {{rack}} %.",
+          "separated": "In der Zentrifuge ist das Blut weitgehend getrennt: {{spun}} % des Plasmas sind klar. Im Ständer sind es {{rack}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Eine Zentrifuge macht nichts Neues. Sie macht alles schwerer, und das Dichtere zieht es dabei stärker nach aussen. Rote Zellen sind nur rund 5 % dichter als das Plasma. Auf der Erde sinken sie darum kaum. Bei 3000 Umdrehungen in der Minute zieht es 1409-mal so stark, und sie sinken 1409-mal so schnell.",
+        "why": "So sammeln sich die Zellen aussen, am Boden des Röhrchens, und das Plasma bleibt innen, also oben. Dazwischen liegt eine dünne helle Schicht aus weissen Zellen und Blutplättchen.",
+        "caption": "Wie lange es im Modell dauert, bis die Hälfte des Plasmas klar ist, bei 45 % Zellen. Die Punkte: links im Ständer, rechts in der Zentrifuge mit 3000 U/min. Beide Achsen gehen in Vielfachen.",
+        "exchange": "Im Modell zählt nur eines: Zug mal Zeit. Zehn Minuten in dieser Zentrifuge leisten so viel wie 9.8 Tage im Ständer. Die Hälfte des Plasmas ist nach anderthalb Minuten klar statt nach 35 Stunden, wenn je 15 Zellen zusammenkleben. Sinkt jede Zelle für sich, sind es 9.2 Minuten statt 9 Tage.",
+        "speed": "Darum steht in Laborvorschriften oft der Zug in g und nicht die Drehzahl. Dieselbe Drehzahl zieht in einer grösseren Zentrifuge stärker."
+      },
+      "half": {
+        "title": "Zeit, bis die Hälfte des Plasmas klar ist",
+        "axis": "Zug, 1 ist die Erdschwere",
+        "lone": "einzelne Zellen",
+        "clumps": "Klumpen von 15 Zellen"
+      },
+      "model": {
+        "circle": "Was sich im Kreis dreht, will geradeaus weiter. Im Röhrchen fühlt sich das an wie ein Zug nach aussen. Er wächst mit dem Abstand von der Achse und mit dem Quadrat der Drehzahl.",
+        "pull": "Der Zug nach aussen, gemessen an der Erdschwere. Er heisst auch relative Zentrifugalbeschleunigung.",
+        "both": "Mit 3000 Umdrehungen in der Minute und 14 cm Abstand sind es 1409 g. Die Erde zieht daneben weiter nach unten. Das Röhrchen hängt beweglich und stellt sich in die Richtung, in die beide zusammen ziehen. Hier liegt es fast waagrecht.",
+        "cell": "Auf eine Zelle im Plasma wirken zwei Kräfte: Was sie schwerer ist als ebenso viel Plasma, zieht sie hinunter. Die zähe Flüssigkeit bremst sie. Fast sofort sinkt sie gleichmässig.",
+        "stokes": "So schnell sinkt eine Kugel nach dem Gesetz von Stokes. Im Ständer ist a gleich g, in der Zentrifuge entsprechend grösser. Die rote Zelle ist flach; das berücksichtigt f.",
+        "clump": "Eine einzelne Zelle sinkt im Ständer 0.46 µm in der Sekunde. Für ein Röhrchen von 80 mm bräuchte sie zwei Tage. Ein Klumpen aus 15 Zellen sinkt rund 6-mal so schnell, denn mit der Grösse wächst das Gewicht schneller als die Bremsung.",
+        "crowd": "Im Blut sinken die Zellen aber nicht allein. Wo sie hinunter wollen, muss Plasma hinauf, zwischen ihnen hindurch. Das bremst alle.",
+        "slowed": "Das Gedränge nach Richardson und Zaki. Bei 45 % Zellen sinken sie rund 16-mal langsamer als eine allein.",
+        "measured": "Die Zahlen für Zelle und Plasma stammen von Zhbanov und Yang. Sie massen auch nach: In Salzwasser, wo nichts zusammenklebt, sank die Grenze um 0.06 µm in der Sekunde; die Formel gibt 0.057. Eine andere Arbeit, über Blut in der Zentrifuge, rechnet mit Zellen, die 7-mal so schnell sinken wie hier eine einzelne, und passt damit zu Versuchen. Das liegt nahe bei den Klumpen von 15.",
+        "rack_test": "Wie schnell Blut im Ständer sinkt, ist selbst ein Bluttest, die Blutsenkung. Bei Entzündungen kleben die Zellen stärker zusammen, und es geht schneller. Es kann aber auch andere Gründe haben. In einem wirklichen Ständer wachsen die Klumpen weiter, und das Blut setzt sich eher wie ein lockeres Gel. Die Stunden im Ständer sind hier darum die des Modells; wirkliches Blut kann viel schneller sinken.",
+        "to_spindryer": "Dieselbe Kraft presst das Wasser aus der Wäsche:",
+        "to_oxygen": "Wozu die roten Zellen da sind:"
+      },
+      "symbols": {
+        "RCF": "Zug nach aussen als Vielfaches der Erdschwere",
+        "omega": "Winkelgeschwindigkeit, 2π mal Umdrehungen in der Sekunde",
+        "r": "Abstand der Röhrchenmitte von der Achse",
+        "g": "Erdschwere, 9.81",
+        "v": "Geschwindigkeit einer Zelle oder eines Klumpens allein",
+        "rhoc": "Dichte der roten Zellen, 1095",
+        "rhop": "Dichte des Plasmas, 1045",
+        "a": "Beschleunigung entlang des Röhrchens, g · √(1 + RCF²)",
+        "R": "Radius einer Kugel vom Volumen der Zelle, 2.78 µm, oder des Klumpens",
+        "eta": "Zähigkeit des Plasmas bei 24 °C, 0.00165",
+        "f": "Korrektur für die flache Form, 1.111",
+        "w": "Geschwindigkeit im Gedränge",
+        "phi": "Anteil der Zellen am Volumen an dieser Stelle",
+        "n": "gemessener Exponent, 4.65",
+        "u": "wie schnell eine Schicht mit dem Anteil φ vom Boden aufsteigt",
+        "t": "Zeit, zu der die Grenze des Plasmas auf diese Schicht trifft",
+        "phi0": "Anteil der Zellen beim Mischen",
+        "H": "Höhe des Bluts, 80 mm",
+        "h": "Höhe der Grenze über dem Boden"
+      },
+      "computed": {
+        "pile": "Zuerst sinkt die Grenze zwischen Plasma und Zellen gleichmässig. Unten stauen sich die Zellen derweil, und der Stau wächst nach oben. Trifft er die Grenze, geht es nur noch langsam weiter: Je dichter die Zellen liegen, desto mühsamer kommt das Plasma heraus.",
+        "edge": "Nach der Theorie von Kynch steigt jede Schicht mit festem Anteil φ mit fester Geschwindigkeit auf. Die Seite sucht die Schicht, auf die die Grenze zur Zeit t gerade trifft; das gibt deren Höhe h.",
+        "path": "Alles hängt nur vom Weg v · t ab, den ein Klumpen allein gesunken wäre. Darum rechnet die Seite für jedes Röhrchen nur diesen Weg mit, auch wenn Sie die Drehzahl unterwegs ändern.",
+        "recipe": "Ein Vergleich mit der Praxis: Eine Laboranleitung für Plasma verlangt 10 Minuten bei 1000 bis 2000 g. Im Modell sind dann 78 bis 84 % des Plasmas klar, wenn je 15 Zellen zusammenkleben, und 39 bis 63 %, wenn jede für sich sinkt.",
+        "left_out": "Nicht im Modell: dass der Zug bei 14 cm Abstand am oberen Ende des Bluts 29 % schwächer und am Boden 29 % stärker ist als in der Mitte; das Anlaufen und Bremsen; Klumpen, die wachsen oder zerfallen; die Wand des Röhrchens. Das Gesetz fürs Gedränge gilt für harte Kugeln. Rote Zellen sind weich und lassen sich enger packen. Den letzten Rest Plasma presst eine echte Zentrifuge darum wohl schneller heraus als das Modell."
+      }
+    },
+    "checks": {
+      "cases": {
+        "centrifuge": {
+          "rcf": {
+            "title": "3000 Umdrehungen ziehen mit 1409 g",
+            "setting": "14 cm Abstand, 3000 U/min.",
+            "reads": "Die Faustformel für den Zug, mit dem Abstand in Millimetern.",
+            "why": "Prüft den Zug nach aussen. Die Faustformel ist gerundet."
+          },
+          "lone": {
+            "title": "Eine Zelle allein: 0.459 µm/s",
+            "setting": "Zentrifuge steht, jede Zelle für sich.",
+            "reads": "Eine Kugel vom Volumen einer roten Zelle, mit der Korrektur für die flache Form.",
+            "why": "Prüft Dichten, Zähigkeit und Grösse gegen die Tabelle der Quelle."
+          },
+          "crowd": {
+            "title": "Im Gedränge 40-mal langsamer",
+            "setting": "55 % Zellen.",
+            "reads": "Wie viel schneller eine Zelle allein sänke.",
+            "why": "Prüft das Gesetz fürs Gedränge. Die Quelle rundet 41 auf 40."
+          },
+          "clump": {
+            "title": "15 Zellen sinken 6.1-mal so schnell",
+            "setting": "Klumpen von 15 Zellen.",
+            "reads": "Klumpen gegen einzelne Zelle.",
+            "why": "Prüft, wie die Grösse zählt. Die Quelle schliesst umgekehrt vom Verhältnis 6.1 auf etwa 15 Zellen."
+          },
+          "volume": {
+            "title": "Keine Zelle geht verloren",
+            "setting": "Nach 10 Minuten bei 3000 U/min.",
+            "reads": "Alle Zellen vom Boden bis zur Grenze, als Höhe ohne Plasma dazwischen.",
+            "why": "Prüft die Schichten im Röhrchen: zusammen müssen sie so viele Zellen enthalten wie beim Mischen.",
+            "step": "Der Anteil der Zellen wird über die Höhe aufsummiert. Es kommt nichts hinzu und nichts weg, also bleiben 45 % von 80 mm."
+          },
+          "minutes": {
+            "title": "10 Minuten sind 9.8 Tage",
+            "setting": "3000 U/min, 14 cm.",
+            "reads": "Wie lange der Ständer für dasselbe braucht.",
+            "why": "Prüft, dass nur Zug mal Zeit zählt.",
+            "step": "Die Geschwindigkeit wächst im gleichen Mass wie der Zug. Der Zug der Erde und der nach aussen stehen senkrecht aufeinander, darum die Wurzel."
+          }
+        }
+      },
+      "symbols": {
+        "centrifuge_rcf": "Zug nach aussen als Vielfaches der Erdschwere",
+        "centrifuge_r": "Abstand von der Achse",
+        "centrifuge_Nr": "Umdrehungen in der Minute",
+        "centrifuge_v": "Geschwindigkeit allein",
+        "centrifuge_rhoc": "Dichte der roten Zellen, 1095",
+        "centrifuge_rhop": "Dichte des Plasmas, 1045",
+        "centrifuge_g": "Erdschwere, 9.81",
+        "centrifuge_R": "Radius einer Kugel vom Volumen der Zelle",
+        "centrifuge_eta": "Zähigkeit des Plasmas, 0.00165",
+        "centrifuge_f": "Korrektur für die flache Form, 1.111",
+        "centrifuge_w": "Geschwindigkeit im Gedränge",
+        "centrifuge_phi": "Anteil der Zellen am Volumen",
+        "centrifuge_vN": "Geschwindigkeit des Klumpens",
+        "centrifuge_v1": "Geschwindigkeit einer Zelle",
+        "centrifuge_N": "Zellen im Klumpen",
+        "centrifuge_x": "Höhe über dem Boden",
+        "centrifuge_h": "Höhe der Grenze zum Plasma",
+        "centrifuge_phi0": "Anteil der Zellen beim Mischen",
+        "centrifuge_H": "Höhe des Bluts",
+        "centrifuge_t1": "Zeit im Ständer",
+        "centrifuge_t": "Zeit in der Zentrifuge"
+      }
+    }
+  }
+}

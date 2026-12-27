@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pinhole": {
+      "at": {
+        "tree": "Il Sole splende attraverso la chioma di un albero. I varchi tra le foglie sono spigolosi e storti, eppure a terra ci sono solo macchie rotonde.",
+        "card": "Qui il varco è uno solo: un foro in un cartone e, dietro, uno schermo rivolto al Sole. Scegliete la forma del foro e allontanate lo schermo. Provate anche a mettere la Luna davanti al Sole."
+      },
+      "view_spot": "A sinistra il Sole nel cielo e il foro, a destra la macchia di luce sullo schermo",
+      "view_widths": "Grafico: larghezza del foro, dell’immagine del Sole e dell’allargamento della luce a ogni distanza",
+      "view_discs": "Un foro triangolare dal cui bordo partono ovunque Soli rotondi, a tre distanze",
+      "scene": {
+        "sun": "Sole",
+        "hole": "Foro {{size}}",
+        "away": "Distanza"
+      },
+      "discs": {
+        "near": "vicino",
+        "even": "larghi uguali",
+        "far": "lontano"
+      },
+      "chart": {
+        "sun": "Immagine del Sole",
+        "hole": "Foro",
+        "spread": "Allargamento della luce"
+      },
+      "play": {
+        "title": "Dal foro al Sole",
+        "hint": "Allontanate lo schermo e guardate il triangolo diventare un cerchio. Poi mettete la Luna davanti al Sole.",
+        "further": "Allontana",
+        "nearer": "Avvicina",
+        "moon_on": "Metti Luna",
+        "moon_off": "Togli Luna",
+        "best": "Più nitido",
+        "shape": "Forma del foro",
+        "triangle": "Triangolo",
+        "square": "Quadrato",
+        "round": "Rotondo",
+        "caption": "Tratteggiati, nella stessa scala: il foro e l’immagine del Sole intero data da un solo punto del foro. L’inquadratura cresce con la macchia, e il punto più chiaro è disegnato sempre ugualmente chiaro.",
+        "chart_caption": "Entrambe le scale in potenze di dieci; tratteggiata, la distanza attuale. Fino a {{even}} il foro è più largo dell’immagine del Sole, oltre è il contrario.",
+        "distance": "Distanza dello schermo",
+        "distance_hint": "Dal foro allo schermo. Sotto un albero è il percorso della luce dal varco tra le foglie fino a terra.",
+        "hole": "Larghezza del foro",
+        "hole_hint": "Il lato del triangolo o del quadrato; per il foro rotondo, il diametro.",
+        "covered": "Coperto dalla Luna",
+        "covered_hint": "Parte della larghezza del Sole. Qui la Luna arriva dall’alto; nel cielo può arrivare da qualsiasi lato.",
+        "sun": "Immagine del Sole, larghezza",
+        "blur": "Sfocatura",
+        "details": "Immagine del Sole, in sfocature",
+        "spot": "Macchia da bordo a bordo",
+        "even": "Foro e Sole uguali a",
+        "best_tile": "Foro più nitido qui",
+        "fainter": "Più debole che in pieno sole, fattore",
+        "shining": "Sole ancora scoperto",
+        "status": {
+          "moving": "Lo schermo è in viaggio.",
+          "hole": "Con {{hole}} il foro è più largo dell’immagine del Sole ({{sun}}): la macchia ha la forma del foro, solo con il bordo morbido.",
+          "mixed": "Il foro ({{hole}}) e l’immagine del Sole ({{sun}}) si mescolano nella macchia. Nessuna delle due forme prevale chiaramente.",
+          "soft": "Dietro il foro sottile la luce si allarga di {{spread}}. L’immagine del Sole ({{sun}}) è molto sfocata.",
+          "washed": "Il foro è così sottile che dietro la luce si allarga di {{spread}}, più della larghezza dell’immagine del Sole ({{sun}}). Resta solo una macchia slavata.",
+          "sun": "La macchia è un’immagine del Sole: larga {{sun}}, con una sfocatura di {{blur}}.",
+          "eclipsed": "La macchia è un’immagine del Sole con la Luna davanti: larga {{sun}}, con una sfocatura di {{blur}}. Nel cielo manca la parte alta, nella macchia quella bassa, perché l’immagine è capovolta.",
+          "faint": "La macchia è un’immagine del Sole, larga {{sun}}. La sua parte più stretta misura {{finest}}, non più della sfocatura di {{blur}}: la Luna si distingue appena."
+        }
+      },
+      "model": {
+        "sun_intro": "Il Sole non è un punto. Nel cielo è largo 0,533°, e di altrettanto si apre la sua luce dietro ogni punto del foro.",
+        "sun": "L’immagine del Sole è larga quanto la distanza per l’angolo sotto cui lo si vede. 0,533° sono 0,0093 rad, quindi ogni metro di distanza aggiunge poco più di 9 mm: a 0,5 m sono 4,7 mm, a 10 m 93 mm.",
+        "hole_intro": "Ogni punto del foro dà un’immagine così, ognuna un po’ spostata. Insieme danno la forma del foro, sbavata con quella del Sole.",
+        "edge": "Da bordo a bordo la macchia è larga quanto l’immagine del Sole e il foro insieme.",
+        "even": "I due sono ugualmente larghi a una distanza di circa 107 larghezze del foro, cioè a 1,07 m per un foro di 10 mm. Più vicino vince la forma del foro, molto più lontano quella del Sole.",
+        "wave_intro": "Un foro più piccolo rende l’immagine più nitida, ma non all’infinito. La luce è un’onda, e dietro un foro stretto si allarga.",
+        "spread": "Il disco in cui il foro trasforma un punto è tanto più largo quanto più il foro è stretto. Il calcolo usa luce verde di 550 nm.",
+        "best": "L’immagine è più nitida all’incirca dove foro e allargamento sono ugualmente larghi. A 10 m è un foro di 3,7 mm. È il calcolo di Young, con il fattore √2,44 = 1,56; Petzval trovò 1,41, Rayleigh 2.",
+        "limit": "In questo modello c’è un limite a cui nessuna distanza rimedia: sotto 0,14 mm la luce si allarga sempre più della larghezza dell’immagine del Sole.",
+        "slant": "Qui lo schermo è rivolto al Sole. Su un terreno piano il cerchio diventa un’ellisse: con il Sole a 30° di altezza è lunga il doppio della larghezza. E si sposta della propria larghezza in poco più di due minuti."
+      },
+      "computed": {
+        "intro": "La pagina calcola al contrario, partendo dallo schermo. Da ogni punto dello schermo si guarda indietro attraverso il foro e si vede una parte del Sole, o nessuna.",
+        "light": "Un punto è chiaro quanto la parte del disco solare che si vede da lì. A 0,5 m il centro vede tutto il Sole attraverso il foro triangolare di 10 mm. A 10 m ne vede solo una parte su 157.",
+        "strips": "Questa parte è tagliata in 24 strisce orizzontali, per ognuno degli 80 per 80 punti. Dalla striscia del Sole si toglie ciò che la Luna nasconde. Poi una curva a campana sfoca l’immagine di quanto la luce si allarga.",
+        "blur": "Foro e allargamento danno insieme la sfocatura. Sommarli come i lati di un triangolo rettangolo è una regola pratica. Qui la macchia vale come immagine del Sole quando questa è tre volte più larga della sua sfocatura.",
+        "left_out": "Sono tralasciati: il bordo più scuro del Sole, i colori, lo spessore del cartone e altra luce sullo schermo. L’allargamento è calcolato per fori rotondi e usato qui per tutte e tre le forme. Dietro fori larghi il bordo ha in realtà frange sottili, a 10 m larghe circa 2,3 mm."
+      },
+      "sweet": {
+        "answer": "Perché ogni macchia è un’immagine del Sole. Ogni punto di un varco proietta a terra un Sole rotondo. Tutti questi Soli stanno quasi uno sull’altro, spostati solo della larghezza del varco.",
+        "caption": "Da ogni punto disegnato sul bordo di un triangolo parte un Sole rotondo. Vicino al foro piccoli Soli ricalcano il triangolo. Lontano i Soli sono grandi e il triangolo vi si perde.",
+        "far": "Con la distanza l’immagine del Sole cresce, ma il varco resta com’è. Un varco di 1 cm dà, dopo 5 m di percorso della luce, un Sole di 4,7 cm. Che il varco sia spigoloso si nota solo nel bordo morbido.",
+        "eclipse": "La prova la dà la Luna. Durante un’eclissi parziale di Sole il terreno sotto gli alberi è pieno di falci, anche se nei varchi non è cambiato nulla.",
+        "history": "La domanda è antica. Già i «Problemi», tramandati sotto il nome di Aristotele, chiedono perché il Sole dia macchie rotonde attraverso i varchi quadrati del vimini. Ibn al-Haytham studiò l’immagine del Sole eclissato all’inizio dell’XI secolo. In Europa la chiarirono Francesco Maurolico e Johannes Kepler. Kepler capì anche perché in queste immagini la Luna risultava troppo piccola: lo schermo era troppo vicino al foro.",
+        "eyes": "Per gli occhi: guardate lo schermo, mai attraverso il foro. Secondo la NASA non è sicuro guardare direttamente il Sole senza una protezione speciale per l’osservazione solare."
+      },
+      "links": {
+        "camera": "Che cosa cambia una lente nel foro:",
+        "eclipse": "Quando la Luna sta davanti al Sole:",
+        "eye": "Il foro dell’occhio:"
+      },
+      "symbols": {
+        "s": "la larghezza dell’immagine del Sole",
+        "theta": "l’angolo sotto cui si vede il Sole",
+        "L": "la distanza dal foro allo schermo",
+        "B": "la larghezza della macchia da bordo a bordo",
+        "d": "la larghezza del foro",
+        "Leven": "la distanza a cui foro e immagine del Sole sono ugualmente larghi",
+        "a": "di quanto la luce si allarga dietro il foro",
+        "db": "la larghezza del foro più nitido",
+        "E": "la luminosità in un punto dello schermo",
+        "E0": "la luminosità in pieno sole",
+        "Aseen": "la parte del disco solare vista da lì attraverso il foro",
+        "Asun": "l’intero disco solare, nella stessa scala",
+        "b": "la sfocatura",
+        "lambda": "la lunghezza d’onda della luce"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pinhole": {
+          "image": {
+            "title": "Un Sole di 56 cm",
+            "setting": "Foro rotondo di 15 mm, schermo 60 m dietro.",
+            "reads": "La larghezza dell’immagine del Sole, senza quella del foro.",
+            "why": "Verifica la larghezza dell’immagine del Sole con il calcolo dell’articolo, che assume lo stesso angolo di 0,533°. Per questo allestimento dà 0,558 m, arrotondati al millimetro."
+          },
+          "edge": {
+            "title": "Lo stesso Sole da bordo a bordo",
+            "setting": "Foro rotondo di 15 mm, schermo 60 m dietro.",
+            "reads": "La larghezza della macchia da bordo a bordo.",
+            "why": "Verifica che la larghezza del foro si aggiunge all’immagine del Sole. L’articolo dà 0,573 m, ancora senza l’allargamento della luce."
+          },
+          "ruler": {
+            "title": "Misurato sullo schermo: 3,2 cm",
+            "setting": "Foro rotondo di 5 mm, schermo 2,96 m dietro.",
+            "reads": "La larghezza della macchia da bordo a bordo.",
+            "why": "Verifica il modello con una misura reale su un bordo morbido. La pagina calcola 3,25 cm; senza il foro sarebbero solo 2,75 cm."
+          },
+          "best": {
+            "title": "Il foro migliore di Young a 10 m",
+            "setting": "Schermo 10 m dietro il foro.",
+            "reads": "Il foro con la sfocatura più piccola.",
+            "why": "Verifica la formula del foro migliore con il fattore di Young e luce verde di 550 nm."
+          },
+          "even": {
+            "title": "Foro e Sole ugualmente larghi",
+            "setting": "Foro triangolare di 10 mm.",
+            "reads": "La distanza a cui l’immagine del Sole è larga quanto il foro.",
+            "why": "Verifica il confine in cui la forma del foro cede a quella del Sole.",
+            "step": "L’immagine è larga θ per L. Posta uguale a d dà L = d/θ, quindi con 0,533° = 0,009303 rad sono 0,010 m diviso 0,009303."
+          },
+          "middle": {
+            "title": "Il centro della macchia a 10 m",
+            "setting": "Foro rotondo di 10 mm, schermo 10 m dietro.",
+            "reads": "La luminosità del punto più chiaro, in percentuale del pieno sole.",
+            "why": "Verifica l’immagine disegnata stessa, sommata striscia per striscia.",
+            "step": "Dal centro si vede il Sole attraverso tutto il foro. Foro e immagine del Sole sono cerchi, quindi la parte è il quadrato delle loro larghezze: 10 mm su 93,03 mm."
+          }
+        }
+      },
+      "symbols": {
+        "pinhole_s": "la larghezza dell’immagine del Sole",
+        "pinhole_d": "la larghezza del foro",
+        "pinhole_L": "la distanza dal foro allo schermo",
+        "pinhole_theta": "l’angolo sotto cui si vede il Sole",
+        "pinhole_B": "la larghezza della macchia da bordo a bordo",
+        "pinhole_db": "la larghezza del foro più nitido",
+        "pinhole_lambda": "la lunghezza d’onda della luce",
+        "pinhole_Leven": "la distanza a cui foro e immagine del Sole sono ugualmente larghi",
+        "pinhole_E": "la luminosità in un punto dello schermo",
+        "pinhole_E0": "la luminosità in pieno sole"
+      }
+    }
+  }
+}

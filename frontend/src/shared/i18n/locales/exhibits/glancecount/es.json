@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "glancecount": {
+      "view_card": "Una tarjeta con puntos y, al lado, sus respuestas según el número mostrado",
+      "view_answers": "Con qué frecuencia el modelo dice cada número cuando se muestran tantos puntos",
+      "view_shares": "Con qué frecuencia se acierta exactamente cada número: en el modelo y medido",
+      "view_cost": "Cuánta información cuesta cada número del 1 al 15 y cuánta da un vistazo",
+      "percent": "{{pct}} %",
+      "chart": {
+        "answers": "Respuestas del modelo, en %",
+        "named": "número dicho",
+        "exact": "Aciertos exactos, en %",
+        "dots": "puntos en la tarjeta",
+        "model": "Modelo con sus ajustes",
+        "people": "Medido, 120 personas",
+        "bits": "Información necesaria, en bits",
+        "budget": "Un vistazo da {{bits}} bits"
+      },
+      "at": {
+        "card": "En una tarjeta aparecen puntos durante 0,2 segundos y luego los tapa un dibujo. Diga cuántos había. Apenas da tiempo a contar. Son de 1 a 15, cada número igual de a menudo.",
+        "private": "Sus respuestas se quedan en esta página: no se guarda ni se envía nada. Es un experimento, no un examen.",
+        "flash": "La tarjeta solo destella cuando usted empieza, como mucho una vez por segundo, y puede parar en cualquier momento. El modelo de abajo no destella."
+      },
+      "run": {
+        "title": "¿Cuántos puntos había?",
+        "hint": "Mire la cruz. Después de cada tarjeta, pulse el número. Luego los puntos se muestran otra vez.",
+        "start": "Empezar",
+        "stop": "Parar",
+        "wipe": "Borrar respuestas",
+        "count": "Tarjetas por ronda",
+        "pad": "Respuestas del 1 al 20",
+        "progress": "Tarjeta {{n}} de {{all}}",
+        "said": "Dicho",
+        "shown": "Mostrado",
+        "caption": "Cada círculo es una respuesta. En la línea discontinua era exacta. Para comparar, hemos contado los datos abiertos de un estudio: 120 personas que vieron los puntos de 0,16 a 0,64 segundos acertaron exactamente en el 93 % de los casos con 1 a 4 puntos y en el 30 % con 5 a 15.",
+        "status": {
+          "idle": "Listo. Cada tarjeta muestra de 1 a 15 puntos.",
+          "lead": "Mire la cruz.",
+          "dropped": "La pantalla mostró los puntos demasiado tiempo. Esta tarjeta no cuenta; viene otra.",
+          "look": "¿Cuántos?",
+          "answer": "¿Cuántos había? No lo piense mucho, estime.",
+          "right": "Exacto: {{shown}}.",
+          "wrong": "Había {{shown}}, usted dijo {{said}}.",
+          "few": "Aún son pocas tarjetas para decir algo. Haga una ronda entera.",
+          "found": "De 1 a 4 puntos: {{few_right}} de {{few_all}} exactas. De 5 a 15 puntos: {{many_right}} de {{many_all}} exactas, con un error medio del {{off}} %. Las rondas siguientes se suman."
+        }
+      },
+      "play": {
+        "title": "Un vistazo con presupuesto limitado",
+        "hint": "El modelo recibe poca información en cada vistazo. Ajuste lo que ve.",
+        "shown": "Puntos en la tarjeta",
+        "time": "Tiempo",
+        "time_hint": "Hasta el límite del vistazo cada milisegundo aporta algo; después, nada.",
+        "most_bits": "Límite de un vistazo",
+        "most_bits_hint": "Un bit es la respuesta a una pregunta de sí o no. Estimado en experimentos: 4,2 de media, de 2,8 a 5,7 según la persona.",
+        "exact_tile": "Acierto exacto",
+        "mean_tile": "Respuesta media",
+        "spread_tile": "Dispersión, parte del número",
+        "glance_tile": "Exacto 9 de cada 10 veces, hasta",
+        "caption_answers": "Con qué frecuencia el modelo dice cada número. En color intenso, el correcto.",
+        "caption_shares": "El punto grande es su ajuste. Los círculos están medidos, con 0,16 segundos o más.",
+        "status": {
+          "sure": "El vistazo da {{bits}} bits y el número exacto necesita {{need}}. El modelo lo dice siempre.",
+          "mostly": "El vistazo da {{bits}} bits y el número exacto necesitaría {{need}}. El modelo suele acertarlo, en el {{exact}} % de los casos.",
+          "estimate": "El vistazo da {{bits}} bits y el número exacto necesitaría {{need}}. El modelo estima y lo acierta en el {{exact}} % de los casos."
+        }
+      },
+      "model": {
+        "intro": "En 2020, Samuel Cheyette y Steven Piantadosi presentaron un modelo en el que el cuatro no aparece por ningún lado. Resulta de tres supuestos.",
+        "prior": "Primero: los números pequeños se encuentran mucho más a menudo que los grandes; el siete, unas 49 veces menos que el uno.",
+        "budget": "Segundo: un vistazo solo da una cantidad limitada de información. Crece con el tiempo hasta llegar a un límite.",
+        "bound": "Solo hasta aquí puede alejarse la respuesta de lo que se diría sin mirar. Se mide en bits.",
+        "best": "Tercero: de todas las respuestas permitidas, el modelo toma las que menos se equivocan de media. Cuantos más bits, mayor es β y menor la dispersión.",
+        "numbers": "Con 4,2 bits el modelo acierta siempre el uno, el dos y el tres, el cuatro en el 92 % de los casos, el cinco en el 74 % y el siete en el 40 %.",
+        "time": "A los 40 ms solo hay 1,9 bits y únicamente el uno es seguro. A los 87 ms se alcanza el límite. Las personas responden al tiempo de forma más gradual, como escriben los propios autores.",
+        "open": "La cuestión no está zanjada. Susannah Revkin y sus colegas concluyeron en 2008 que hay un sistema propio para los números pequeños: si solo contara la proporción, 10, 20 y 30 serían tan fáciles de decir como 1, 2 y 3. No lo fueron. El modelo de aquí se arregla con un solo sistema, porque en él lo raro cuesta más."
+      },
+      "computed": {
+        "solved": "La página calcula con los números del 1 al 100. Encuentra β dividiendo un intervalo por la mitad 60 veces, hasta que la información queda justo agotada.",
+        "fitted": "Los autores ajustaron los 4,2 bits y los 48,6 bits por segundo a las respuestas de 100 personas. Los círculos de la imagen los hemos contado en sus datos abiertos: 120 personas que respondieron a todas las tarjetas. El estudio dejó fuera a las diez personas con mayor error; este recuento no. El modelo se aparta de media 4,4 puntos porcentuales. No es una prueba independiente: es el mismo experimento.",
+        "scatter": "Por encima de cuatro, las respuestas del modelo se dispersan algo más deprisa de lo que crece el número: un 10 % del número con 5 puntos, un 18 % con 10 y un 23 % con 15.",
+        "left_out": "Faltan las distracciones, la práctica y las diferencias entre personas. También los dibujos conocidos: el seis de un dado se reconoce sin contar. Y la página le dice el número después de cada tarjeta; el estudio no lo hacía."
+      },
+      "sweet": {
+        "answer": "Unos cuatro. Hasta ahí se acierta el número casi siempre, sin contar. A partir de ahí se estima, y cuantos más son, más a bulto.",
+        "why": "En este modelo cada número cuesta información, y los raros cuestan más. El uno necesita 0,7 bits, el tres 3,9, el cuatro 4,7 y el siete 6,3. Un vistazo da 4,2. Alcanza para tres y casi para cuatro.",
+        "caption": "Barras llenas: lo que cubre el vistazo. Partes pálidas: lo que falta para el número exacto.",
+        "cost": "Esta es la información que necesita el número exacto n. Cada duplicación cuesta dos bits más.",
+        "people": "El presupuesto no es igual para todos. Se estimaron de 2,8 a 5,7 bits: en el modelo alcanza para dos, o para cinco y casi para seis.",
+        "weber": "También con los pesos la incertidumbre crece con el tamaño:",
+        "guess": "Y cuando son cientos:"
+      },
+      "symbols": {
+        "P": "con qué frecuencia se encuentra el número k, como proporción",
+        "Z": "suma de todos los 1/k² con k de 1 a 100, 1,635",
+        "k": "número dicho",
+        "I": "información de un vistazo",
+        "B": "límite de un vistazo, 4,2 bits",
+        "R": "ritmo, 48,6 bits por segundo",
+        "t": "tiempo durante el que se ven los puntos",
+        "Q": "con qué frecuencia se dice el número k ante n puntos, como proporción",
+        "n": "puntos en la tarjeta",
+        "beta": "con qué fuerza se acercan las respuestas a n",
+        "K": "información que necesita el número exacto n"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glancecount": {
+          "group": {
+            "title": "De media, el vistazo llega a cuatro",
+            "setting": "4 puntos, 4,2 bits.",
+            "reads": "Cuatro es el mayor número que se acierta al menos nueve de cada diez veces.",
+            "why": "Comprueba si de la información estimada sale el límite que da el estudio. El umbral de nueve de cada diez es nuestra lectura."
+          },
+          "least": {
+            "title": "Con el menor presupuesto llega a dos",
+            "setting": "2 puntos, 2,8 bits.",
+            "reads": "Dos es aquí el mayor número que se acierta al menos nueve de cada diez veces.",
+            "why": "Comprueba el mismo límite para la persona con menos información estimada."
+          },
+          "four": {
+            "title": "Cuatro puntos: casi sin errores",
+            "setting": "4 puntos, 4,2 bits.",
+            "reads": "La proporción de respuestas exactas con cuatro puntos.",
+            "why": "Compara con otro laboratorio, donde hasta cuatro no hubo prácticamente errores. El modelo solo acierta en el 92 % de los casos: un 8 % menos; se permite un 10."
+          },
+          "seven": {
+            "title": "El siete es 49 veces más raro",
+            "setting": "7 puntos.",
+            "reads": "Cuánto más a menudo se encuentra el uno que el siete.",
+            "why": "Comprueba el supuesto sobre la frecuencia, calculado a partir de los bits que cuestan el uno y el siete."
+          },
+          "spread": {
+            "title": "Dispersión por encima de cuatro: 17 %",
+            "setting": "4,2 bits, media de 5 a 15 puntos. Aquí se ajustan 10.",
+            "reads": "La dispersión de las respuestas como parte del número, promediada.",
+            "why": "Comprueba lo a bulto que estima el modelo. Da 0,175, un 3 % más que el estudio; se permite un 5 %, porque el estudio no dice sobre qué números promedia."
+          },
+          "by_hand": {
+            "title": "Calculado aparte: cinco puntos",
+            "setting": "5 puntos, 4,2 bits.",
+            "reads": "La proporción de respuestas exactas con cinco puntos.",
+            "why": "Comprueba si la página resuelve bien las ecuaciones del estudio.",
+            "step": "Las frecuencias 1/k² del 1 al 100 se convierten en proporciones y se ponderan con e elevado a −β(5 − k)². β se busca con el método de la secante en vez de por mitades, hasta que la suma da 4,2 bits. Entonces 0,737 de las respuestas caen en el cinco."
+          }
+        }
+      },
+      "symbols": {
+        "glancecount_G": "mayor número que se acierta al menos nueve de cada diez veces",
+        "glancecount_I": "información de un vistazo, en bits",
+        "glancecount_Q": "con qué frecuencia se dice el número k ante n puntos, como proporción",
+        "glancecount_P": "con qué frecuencia se encuentra el número k, como proporción",
+        "glancecount_n": "puntos en la tarjeta",
+        "glancecount_k": "número dicho",
+        "glancecount_beta": "con qué fuerza se acercan las respuestas al número mostrado",
+        "glancecount_s": "dispersión de las respuestas ante n puntos (desviación típica)"
+      }
+    }
+  }
+}

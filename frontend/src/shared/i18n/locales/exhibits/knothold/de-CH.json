@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "knothold": {
+      "at": {
+        "rope": "Ein Seil liegt um einen Pfosten. An einem Ende hängt eine Last, das andere ist lose. Festgemacht ist es mit einem Mastwurf: Das mittlere Stück läuft schräg über die beiden anderen.",
+        "play": "Ziehen Sie stärker, nehmen Sie einen dickeren Pfosten oder ein glatteres Seil. Vergleichen Sie auch mit einem Seil, das nur zweimal um den Pfosten gewickelt ist."
+      },
+      "view_scene": {
+        "hitch": "Ein Mastwurf an einem waagrechten Pfosten, unten die Last, oben das lose Ende",
+        "turns": "Ein Seil, zweimal um einen waagrechten Pfosten gewickelt, unten die Last, oben das lose Ende"
+      },
+      "view_bars": "Der Zug in jedem Stück des Seils, vom losen Ende bis zur Last",
+      "view_chart": "Ab welcher Reibungszahl der Mastwurf von selbst hält, je nachdem, wie dick der Pfosten im Vergleich zum Seil ist",
+      "scene": {
+        "holds": "Hält",
+        "slips": "Rutscht",
+        "post": "Pfosten: {{size}}",
+        "rope": "Seil: {{size}}",
+        "free": "loses Ende: {{force}}"
+      },
+      "play": {
+        "title": "Hält es von selbst?",
+        "hint": "Ziehen Sie stärker. Machen Sie dann den Pfosten dicker, bis das Seil rutscht.",
+        "way": "Befestigung",
+        "harder": "Stärker ziehen",
+        "hold": "Loses Ende halten",
+        "friction": "Reibungszahl μ",
+        "friction_hint": "Seil auf Pfosten. Kletterseil auf Stahl hat etwa 0.25, Polyester auf Holz etwa 0.4, sehr glattes Dyneema auf Aluminium etwa 0.085.",
+        "post": "Dicke des Pfostens",
+        "post_hint": "Der Durchmesser. 1000 mm ist ein sehr dicker Baumstamm.",
+        "rope": "Dicke des Seils",
+        "load": "Zug der Last",
+        "load_hint": "1000 N ist etwa das Gewicht von 100 kg.",
+        "hand": "Halt am losen Ende",
+        "hand_hint": "So stark hält jemand das lose Ende fest. Bei 0 N hängt es frei.",
+        "needed": "Nötig am losen Ende",
+        "gain": "Einmal rundherum: ηε",
+        "press": "Druck auf jedes untere Stück",
+        "threshold": "Hält von selbst ab μ",
+        "most": "Dickster Pfosten dafür",
+        "caption": "Die Zahlen folgen dem Seil vom losen Ende (0) zur Last (4). Sehr dünne und sehr dicke Seile sind nicht massstäblich gezeichnet. Wie schnell das Seil rutscht, ist nicht gerechnet.",
+        "ways": {
+          "hitch": "Mastwurf",
+          "turns": "Nur gewickelt"
+        },
+        "status": {
+          "locks": "Hält von selbst: Das lose Ende braucht niemanden, der es hält. Zieht die Last stärker, drückt das Seil sich stärker fest.",
+          "held_hitch": "Hält nur, weil jemand das lose Ende hält. Ohne diese Hand würde das Seil rutschen.",
+          "held_turns": "Hält nur, weil jemand das lose Ende hält. Nur gewickelt hält das Seil nie ganz von selbst.",
+          "slips_hitch": "Rutscht: Mit {{need}} N am losen Ende würde es halten. Von selbst hält es an diesem Pfosten im Modell ab μ = {{threshold}}.",
+          "slips_turns": "Rutscht: Mit {{need}} N am losen Ende würde es halten. Es gibt keine Stelle, an der das Seil sich selbst festklemmt."
+        }
+      },
+      "bars": {
+        "caption": "Der Zug in jedem Stück, wenn die Reibung so viel zurückhält, wie sie kann. Bei 0 steht, was das lose Ende mindestens braucht."
+      },
+      "chart": {
+        "alone": "Mastwurf hält von selbst",
+        "hand": "Loses Ende muss gehalten werden",
+        "axis": "Pfosten, in Seildicken",
+        "caption": "Die Grenze gilt für den Mastwurf. Der Punkt ist Ihre Einstellung; nur gewickelt ist er leer."
+      },
+      "model": {
+        "intro": "Ein Seil, das straff um einen Pfosten liegt, reibt überall, wo es anliegt. Wie gut zwei Flächen aneinander haften, sagt die Reibungszahl μ (Mü). Die Reibung kann einen Teil des Zugs übernehmen, und so ist der Zug im Seil nicht überall gleich.",
+        "turn": "Von einem Stück zum nächsten, eine Umdrehung weiter, kann der Zug höchstens auf das ε-Fache (Epsilon) wachsen. Bei μ = 0.25 ist das das 4.8-Fache.",
+        "turns": "Zwei Umdrehungen allein genügen aber nie ganz. Bei μ = 0.25 bleiben von 1000 N Last am losen Ende 43 N übrig. Hält dort niemand, rutscht das Seil. Mehr dazu:",
+        "over": "Beim Mastwurf läuft das mittlere Stück (2) über die beiden anderen. Es presst sie an den Pfosten, und dort reiben sie zusätzlich.",
+        "pinch": "Unter der Kreuzung kann der Zug noch einmal wachsen, und zwar um einen Anteil η (Eta) des Zugs im oberen Stück.",
+        "loop": "Nun hilft das Seil sich selbst: Stück 1 führt um den Pfosten herum und wird zu Stück 2, und Stück 2 drückt wieder auf den Anfang von Stück 1.",
+        "hold": "Einmal rundherum ergibt das den Faktor ηε. Ist er mindestens 1, bleibt für das lose Ende nichts zu halten übrig.",
+        "numbers": "Am Anfang beträgt der Faktor 1.28, der Mastwurf hält. Ist der Pfosten dreimal so dick, sind es nur 0.82, und am losen Ende fehlen 7.3 N.",
+        "scale": "Wie stark die Last zieht, kommt in dieser Bedingung nicht vor. Doppelter Zug presst doppelt so stark: In diesem Modell hält der Mastwurf entweder bei jeder Last oder bei keiner."
+      },
+      "computed": {
+        "sources": "Die Rechnung geht auf Benjamin Bayman zurück (1977). Sein Aufsatz ist nicht frei zugänglich. Diese Seite folgt zwei Darstellungen davon, von Ben Crowell und von Matt Krauel.",
+        "kink": "Wie stark die Kreuzung presst, folgt hier aus der Form: Das obere Stück ist straff und knickt über das untere. Für dünne Seile gibt das fast genau Crowells Näherung. Ist das Seil im Vergleich zum Pfosten dicker, presst es bei uns weniger als bei ihm.",
+        "needed": "So viel braucht das lose Ende, solange ηε kleiner als 1 ist. Sonst ist es null. Ohne Kreuzung ist η null.",
+        "halving": "Die Bedingung ηε = 1 lässt sich nicht einfach nach μ auflösen. Der Computer halbiert den Bereich, in dem die Lösung liegt, 60-mal.",
+        "drawn": "Bei einem ruhenden Seil legen die Kräfte allein nicht fest, wie der Zug sich verteilt. Gezeichnet ist der Fall, in dem die Reibung von der Last her so viel zurückhält, wie sie kann.",
+        "left_out": "Weggelassen ist die Reibung von Seil auf Seil; sie hilft beim Halten. Weggelassen ist auch, dass das Seil neben einer Kreuzung ein Stück weit nicht anliegt, dass die Kreuzungen dicht beieinander liegen und dass ein Seil steif oder weich ist. Rucke und langsames Kriechen fehlen ebenfalls. Nach Crowell lässt sich η für echte Seile meist nicht genau vorhersagen, und der Zug kann von Umdrehung zu Umdrehung viel weniger wachsen, als die Formel angibt."
+      },
+      "sweet": {
+        "answer": "Der Mastwurf hält, weil die Last selbst das Seil an den Pfosten presst. Das obere Stück drückt auf das untere, und je stärker die Last zieht, desto stärker drückt es.",
+        "thick": "An einem dicken Pfosten knickt das obere Stück weniger und presst darum schwächer. Ist der Pfosten zehnmal so dick wie das Seil, genügt im Modell μ = 0.23; ist er hundertmal so dick, braucht es 0.33. Crowell berichtet, dass ein Mastwurf aus Nähfaden um einen Finger immer rutscht.",
+        "smooth": "Mit sehr glattem Dyneema auf Aluminium (μ etwa 0.085) hält der Mastwurf im Modell bei keiner Dicke, die sich hier einstellen lässt. Polyester auf Holz (etwa 0.4) hält im Modell mit 10 mm Seil sogar an einem Stamm von einem Meter Dicke. Crowell warnt aber: Wer einen Mastwurf um einen dicken Baumstamm legt, kann eine böse Überraschung erleben.",
+        "extra": "Hilft eine Umdrehung mehr? Der Stopperstek hat eine mehr als der Mastwurf. Nach Krauels Rechnung ist die Bedingung trotzdem dieselbe: ηε muss mindestens 1 sein. Es zählt die Schlaufe, die sich selbst festklemmt.",
+        "reality": "Die Wirklichkeit ist verwickelter. Tomohiko Sano und Kollegen hängten Gewichte an Mastwürfe aus sehr weichen Silikonstäben (2022). Leichte Gewichte hielten, schwere rutschten, und zwar umso eher, je dünner der Stab im Vergleich zum Pfosten war. Bei ihrer Reibungszahl von 0.32 müssten im Modell alle halten, bei jedem Gewicht. Ob ein Knoten eine Last sicher trägt, sagt diese Seite nicht.",
+        "to_knots": "Zwei Schnüre, die ohne Pfosten aneinander halten:"
+      },
+      "symbols": {
+        "mu": "Reibungszahl von Seil auf Pfosten",
+        "eps": "Faktor, um den der Zug pro Umdrehung höchstens wächst",
+        "eta": "Anteil des oberen Zugs, um den der Zug unter der Kreuzung höchstens wächst",
+        "T0": "Zug am losen Ende",
+        "T1": "Zug nach der ersten Kreuzung",
+        "T2": "Zug im oberen, mittleren Stück",
+        "T4": "Zug der Last",
+        "q": "Dicke des Seils geteilt durch Dicke des Pfostens"
+      }
+    },
+    "checks": {
+      "cases": {
+        "knothold": {
+          "thin": {
+            "title": "Ein dünnes Seil am dicken Pfosten",
+            "setting": "Mastwurf, Seil 2 mm, Pfosten 1000 mm, μ = 0.25.",
+            "reads": "Crowell: Für ein dünnes Seil ist der Anteil etwa 4μ mal die Wurzel aus dem Verhältnis der Radien, hier 0.0447.",
+            "why": "Prüft, wie stark eine Kreuzung presst. Die Seite rechnet mit der genauen Form und liegt 0.4 % tiefer."
+          },
+          "turns": {
+            "title": "Zwei Umdrehungen ohne Kreuzung",
+            "setting": "Nur gewickelt, μ = 0.25, Last 1000 N.",
+            "reads": "Krauel, Ungleichung 3: Über n Umdrehungen wächst der Zug höchstens auf das εⁿ-Fache.",
+            "why": "Prüft das gewickelte Seil, mit dem der Mastwurf verglichen wird.",
+            "step": "ε² ist e hoch 4π · 0.25, also e hoch π = 23.1. 1000 N geteilt durch 23.1 sind 43.2 N."
+          },
+          "walked": {
+            "title": "Der Mastwurf am zu dicken Pfosten",
+            "setting": "Mastwurf, Seil 10 mm, Pfosten 300 mm, μ = 0.25, Last 1000 N.",
+            "reads": "Krauel, Ungleichungen 5a bis 5d: der Zug von Stück zu Stück.",
+            "why": "Geht dem Seil Stück für Stück nach, statt die fertige Formel zu nehmen.",
+            "step": "Die Mitte des oberen Seils liegt 155 mm von der Achse, über der Kreuzung 165 mm. Das gibt η = 0.171; ε ist 4.81. Mit 1 N am losen Ende wird T₂ = 4.81/(1 − 0.825) = 27.4 N und T₄ = 4.98 · 27.4 = 137 N. Für 1000 N braucht es also 7.3 N."
+          },
+          "threshold": {
+            "title": "Ab wann der Mastwurf von selbst hält",
+            "setting": "Mastwurf, Seil 10 mm, Pfosten 100 mm, μ = 0.23.",
+            "reads": "Crowell: Ist das Produkt mindestens 1, kann der Knoten nicht rutschen, auch ohne Zug am losen Ende.",
+            "why": "Prüft die Grenze mit einem anderen Lösungsweg.",
+            "step": "Bei diesen Dicken ist η = 1.066 μ. Setzt man μ = 0.2263 ein, ist ε = 4.146, und 1.066 · 0.2263 · 4.146 ergibt 1.000."
+          },
+          "other": {
+            "title": "Ein anderes Modell zum Vergleich",
+            "setting": "Mastwurf, Seil 10 mm, Pfosten 100 mm, μ = 0.2.",
+            "reads": "Leuthäusser, Tabelle 1: Der Mastwurf hält ab etwa 0.2.",
+            "why": "Leuthäusser rechnet auch die Reibung von Seil auf Seil und nennt keine Dicke des Pfostens. Bei dieser Seite sind es 0.226. Erlaubt sind darum 15 %; an einem anderen Pfosten wäre der Abstand ein anderer."
+          },
+          "double": {
+            "title": "Doppelte Last",
+            "setting": "Mastwurf, Seil 10 mm, Pfosten 300 mm, μ = 0.25, Last 2000 N.",
+            "reads": "Sano und andere über das Modell von Maddocks und Keller: Rutscht der Knoten, sind die Züge an beiden Enden proportional zueinander.",
+            "why": "Prüft, dass doppelte Last genau doppelt so viel Halt am losen Ende braucht. Sanos eigene Versuche widersprechen dieser Vorhersage."
+          }
+        }
+      },
+      "symbols": {
+        "knothold_mu": "Reibungszahl von Seil auf Pfosten",
+        "knothold_eps": "Faktor, um den der Zug pro Umdrehung höchstens wächst",
+        "knothold_eta": "Anteil des oberen Zugs, um den der Zug unter der Kreuzung höchstens wächst",
+        "knothold_T0": "Zug am losen Ende",
+        "knothold_T1": "Zug nach der ersten Kreuzung",
+        "knothold_T2": "Zug im oberen, mittleren Stück",
+        "knothold_T4": "Zug der Last",
+        "knothold_r": "Radius des Seils",
+        "knothold_R": "Radius des Pfostens"
+      }
+    }
+  }
+}

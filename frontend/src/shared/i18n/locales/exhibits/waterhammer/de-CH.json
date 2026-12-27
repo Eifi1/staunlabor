@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "waterhammer": {
+      "at": {
+        "wall": "Die Waschmaschine hat genug Wasser, ihr Ventil schnappt zu, und in der Wand knallt es. Eben war das Wasser im Rohr noch in Fahrt, jetzt soll es auf der Stelle stehen. Das kann es nicht: Zuerst hält nur das Wasser am Ventil an, und der Rest drängt nach.",
+        "you": "Hier sehen Sie ein Kupferrohr von 10 m zwischen der Hauptleitung und dem Hahn. Sie bestimmen, wie rasch der Hahn schliesst, und sehen die Druckwelle im Rohr hin und her laufen."
+      },
+      "view_scene": "Oben das Rohr von der Hauptleitung zum Hahn mit Druck und Strömung, unten der Druck am Hahn über der Zeit",
+      "view_trick": "Der Druckanstieg am Hahn über der Schliesszeit, für Kupfer und weichen Kunststoff: erst gleichbleibend, dann fallend, zuletzt für beide gleich",
+      "scene": {
+        "main": "Hauptleitung: {{bar}} bar",
+        "tap": "am Hahn: {{bar}} bar",
+        "pressure": "Druck am Hahn, bar",
+        "time": "Zeit, ms"
+      },
+      "chart": {
+        "surge": "Druckanstieg, bar",
+        "close": "Schliesszeit, ms",
+        "blink": "Wimpernschlag",
+        "copper": "Kupfer",
+        "pe": "weicher Kunststoff (PE)"
+      },
+      "play": {
+        "title": "Schliessen Sie den Hahn",
+        "hint": "Lassen Sie die Welle laufen. Schliessen Sie den Hahn dann langsamer, bis vom Schlag wenig übrig bleibt.",
+        "material": "Das Rohr",
+        "materials": {
+          "copper": "Kupfer",
+          "steel": "Stahl",
+          "pvc": "Hart-PVC",
+          "pe": "Weiches PE"
+        },
+        "caption": "Die ganze Kurve dauert in Wirklichkeit {{ms}} ms, hier {{s}} s. Grau: Der Hahn schliesst gerade. Die eine Farbe im Rohr heisst mehr Druck als in der Hauptleitung, die andere weniger; die Pfeile zeigen, wohin das Wasser fliesst. Die Lücke am Hahn ist vergrössert gezeichnet.",
+        "close_ms": "Schliesszeit des Hahns",
+        "close_ms_hint": "In dieser Zeit wird das Wasser am Hahn gleichmässig langsamer, bis es steht. Marken: 5 ms, ein Magnetventil, und 100 ms, ein kurzer Wimpernschlag.",
+        "speed_m_s": "Tempo des Wassers",
+        "speed_m_s_hint": "So rasch fliesst das Wasser im Rohr, bevor der Hahn schliesst. Doppelt so schnell heisst doppelter Druckanstieg.",
+        "length_m": "Länge des Rohrs",
+        "length_m_hint": "Von der Hauptleitung bis zum Hahn. Im langen Rohr braucht die Welle länger, und auch ein langsamerer Hahn schlägt noch.",
+        "bore_mm": "Innendurchmesser",
+        "bore_mm_hint": "Ein weites Rohr gibt bei gleicher Wand stärker nach. Und derselbe Druck stösst auf eine grössere Fläche.",
+        "wall_mm": "Wandstärke",
+        "wall_mm_hint": "Eine dünne Wand gibt nach und bremst die Welle.",
+        "main_bar": "Druck in der Hauptleitung",
+        "main_bar_hint": "Über dem Druck der Luft. Er ändert den ersten Schlag nicht. Aber je höher er ist, desto rascher schliesst er die Lücke am Hahn.",
+        "surge": "Druckanstieg",
+        "force": "Stoss auf das Rohrende",
+        "force_note": "Druckanstieg mal Querschnitt",
+        "wave": "Tempo der Welle",
+        "round": "Welle hin und zurück",
+        "highest": "Höchster Druck am Hahn",
+        "highest_note": "im Modell ohne Reibung",
+        "gap": "Grösste Lücke am Hahn",
+        "gap_note": "wo das Wasser abreisst",
+        "status": {
+          "full": "Der Hahn ist nach {{close}} ms zu, noch bevor die Welle nach {{round}} ms zurück ist. Der Druck steigt um die vollen {{surge}} bar.",
+          "part": "Die Welle ist nach {{round}} ms zurück, bevor der Hahn ganz zu ist, und entlastet ihn. Der Druck steigt nur um {{surge}} bar.",
+          "torn": "Danach reisst das Wasser vom Hahn ab, und es öffnet sich eine Lücke."
+        }
+      },
+      "sweet": {
+        "trick": "Das Wasser ganz hinten merkt erst, dass der Hahn zu ist, wenn die Druckwelle bei ihm ankommt. Sie läuft hier mit 1334 m/s, und für die 10 m hin und zurück braucht sie 15 ms. Ist der Hahn vorher zu, steigt der Druck um volle 20 bar, gleichgültig, wie lang das Rohr ist. Schliesst er langsamer, kommt die Welle rechtzeitig zurück und bringt Entlastung.",
+        "blink": "Ein Wimpernschlag dauert 100 ms oder länger. Schliesst der Hahn in 100 ms, bleiben hier noch 3 bar. Von Hand kommt man an die 15 ms kaum heran; auch darum nennt der Pumpenhersteller KSB Druckstösse in Hausleitungen unbedeutend. Die Magnetventile von Wasch- und Geschirrspülmaschinen schliessen aber in Millisekunden, und dann knallt es.",
+        "caption": "Das Rohr dieser Seite, in Kupfer und in weichem Kunststoff. Solange der Hahn schneller schliesst, als die Welle hin und zurück läuft, bleibt der Anstieg gleich. Danach fällt er. Im Kunststoff ist der schnelle Schlag viel kleiner. Bei langsamem Schliessen hilft die weiche Wand nicht mehr.",
+        "slow": "Der Anstieg, wenn der Hahn langsamer schliesst, als die Welle hin und zurück läuft (Michauds Formel). Sie nimmt an, dass das Wasser gleichmässig langsamer wird. Viele Ventile drosseln das meiste erst auf dem letzten Stück; dann ist der Schlag grösser."
+      },
+      "model": {
+        "intro": "Schliesst der Hahn, hält zuerst das Wasser direkt bei ihm an. Das nachdrängende Wasser drückt es zusammen und weitet das Rohr ein wenig. Dann steht auch die nächste Schicht. So läuft eine Grenze durch das Rohr: Dahinter steht das Wasser unter hohem Druck, davor fliesst es noch, als wäre nichts geschehen.",
+        "surge": "Der Druckanstieg, wenn Wasser auf einen Schlag anhält (Joukowskys Formel). Die Länge des Rohrs kommt nicht vor.",
+        "numbers": "Das Wasser ist hier mit 1.5 m/s unterwegs, so schnell wie ein Fussgänger. Trotzdem gibt es 20 bar, weil die Welle in jeder Sekunde 1334 m Wasser anhalten würde. Auf das Ende des Rohrs von 13 mm stösst dieser Druck mit 265 N, so viel, wie 27 kg wiegen.",
+        "wave": "Das Tempo der Druckwelle (Kortewegs Formel). Oben steht, wie steif das Wasser ist, unten, wie weit die Wand nachgibt.",
+        "walls": "In freiem Wasser wären es 1485 m/s. Die Kupferwand gibt kaum nach. In einem gleich grossen Rohr aus weichem Polyethylen läuft die Welle nur mit 237 m/s, und aus den 20 bar werden 3.6. Kunststoffrohre haben aber dickere Wände, und auf dünne ist die Formel zugeschnitten. Schon wenig Luft im Wasser bremst die Welle stark; das fehlt hier.",
+        "round": "Die Zeit, nach der die Welle zurück am Hahn ist. In der Hauptleitung bleibt der Druck gleich; dort kehrt die Welle um und bringt den niedrigen Druck mit. Für das Kupferrohr sind es 15 ms, für das weiche Rohr 84 ms.",
+        "gap": "Kommt die Welle zurück, fliesst das Wasser rückwärts und zerrt am geschlossenen Hahn. Eigentlich müsste der Druck dort so tief fallen, wie er vorher gestiegen ist. Aber unter etwa −1 bar gegenüber der Luft verdampft Wasser. Es reisst ab, eine Lücke öffnet sich, und wenn das Wasser zurückkehrt, schlägt es noch einmal zu. Der zweite Schlag kann den ersten übertreffen: Im Modell sind es am Anfang der Seite 31 bar statt 23. Diese Spitzen hängen an Kleinigkeiten, und Reibung macht sie in Wirklichkeit kleiner.",
+        "noise": "Den Knall selbst rechnet das Modell nicht. Man hört ihn, wenn die Welle auf Ventile, Bögen und Halterungen trifft und das Rohr ruckt. Hält man das Rohr gut fest, knallt es kaum noch, aber der Druck ist derselbe.",
+        "to_ram": "Derselbe Schlag als Pumpe:",
+        "to_cableecho": "Auch eine Spannung läuft als Welle und kehrt am Ende um:"
+      },
+      "computed": {
+        "system": "Druck und Strömung hängen in jedem Punkt des Rohrs zusammen, und beides ändert sich nur, wenn eine Welle vorbeikommt. Das Rohr ist in 32 Stücke geteilt. Ein Zeitschritt dauert genau so lange, wie die Welle für ein Stück braucht.",
+        "step": "Der neue Druck an einer Stelle, aus den Werten ihrer beiden Nachbarn einen Schritt früher (Verfahren der Charakteristiken). Ähnlich folgt die neue Strömung.",
+        "solved": "An der Hauptleitung bleibt der Druck fest, am Hahn ist die Strömung vorgegeben. Fällt der Druck irgendwo unter −0.99 bar, wird er dort festgehalten. Dann öffnet sich eine Lücke, und das Wasser läuft auf beiden Seiten verschieden schnell, bis sie wieder zu ist. Gerechnet wird, bis die Welle nach dem Schliessen noch zwölfmal hin und zurück gelaufen ist.",
+        "left_out": "Nicht im Modell: die Reibung, darum klopft es hier endlos weiter, während es in Wirklichkeit abklingt. Auch Luft im Wasser, Bögen und Abzweigungen, das Rucken des Rohrs und die Art, wie ein echtes Ventil schliesst, fehlen.",
+        "values": "Gerechnet wird mit diesen Steifigkeiten: Wasser K = 2.2 GPa, Kupfer E = 120 GPa, Stahl 200 GPa, PVC 3 GPa. Die 0.75 GPa für weiches Polyethylen stehen in keiner Tabelle: Sie sind aus den 231 m/s zurückgerechnet, die Bergant und andere für das Kunststoffrohr ihrer Versuchsanlage angeben."
+      },
+      "symbols": {
+        "dp": "Druckanstieg am Hahn",
+        "rho": "Dichte des Wassers",
+        "c": "Tempo der Druckwelle im Rohr",
+        "v": "Tempo des Wassers vor dem Schliessen",
+        "K": "Kompressionsmodul des Wassers: wie stark es sich gegen das Zusammendrücken wehrt",
+        "D": "Innendurchmesser des Rohrs",
+        "E": "Elastizitätsmodul der Wand: wie steif ihr Material ist",
+        "e": "Wandstärke",
+        "L": "Länge des Rohrs",
+        "tc": "Schliesszeit des Hahns",
+        "T": "Zeit der Welle hin und zurück",
+        "p": "neuer Druck an der Stelle",
+        "pAB": "Druck bei den Nachbarn, A gegen die Hauptleitung, B gegen den Hahn",
+        "uAB": "Strömung bei den Nachbarn, zum Hahn hin gezählt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "waterhammer_dp": "Druckanstieg am Hahn",
+        "waterhammer_rho": "Dichte des Wassers",
+        "waterhammer_c": "Tempo der Druckwelle im Rohr",
+        "waterhammer_v": "Tempo des Wassers vor dem Schliessen",
+        "waterhammer_K": "Kompressionsmodul des Wassers: wie stark es sich gegen das Zusammendrücken wehrt",
+        "waterhammer_D": "Innendurchmesser des Rohrs",
+        "waterhammer_E": "Elastizitätsmodul der Wand: wie steif ihr Material ist",
+        "waterhammer_e": "Wandstärke",
+        "waterhammer_L": "Länge des Rohrs",
+        "waterhammer_tc": "Schliesszeit des Hahns",
+        "waterhammer_H": "Druckhöhe: so hoch steht eine Wassersäule mit diesem Druck",
+        "waterhammer_g": "Fallbeschleunigung",
+        "waterhammer_p": "höchster Druck am Hahn"
+      },
+      "cases": {
+        "waterhammer": {
+          "speed": {
+            "title": "Stahlrohr: 1315 m/s",
+            "setting": "Ein Stahlrohr, innen 100 mm weit, Wand 4 mm, Wasser mit 2 m/s, geschlossen in 5 ms. Das Beispiel ist 500 m lang, hier sind es 50; beim schnellen Schliessen zählt die Länge nicht.",
+            "reads": "Das Tempo der Druckwelle.",
+            "why": "Prüft, ob die nachgebende Wand die Welle so weit bremst wie im durchgerechneten Beispiel eines Softwareherstellers."
+          },
+          "surge": {
+            "title": "Stahlrohr: 26.2 bar",
+            "setting": "Ein Stahlrohr, innen 100 mm weit, Wand 4 mm, Wasser mit 2 m/s, geschlossen in 5 ms. Das Beispiel ist 500 m lang, hier sind es 50; beim schnellen Schliessen zählt die Länge nicht.",
+            "reads": "Den Druckanstieg am Hahn.",
+            "why": "Prüft Joukowskys Formel, von der diese Seite handelt. Die Quelle rundet auf 26.2 bar."
+          },
+          "plastic": {
+            "title": "PVC-Rohr: 7.5 bar",
+            "setting": "Dieselbe Leitung aus PVC, Wand 5 mm, wieder 2 m/s und 5 ms.",
+            "reads": "Den Druckanstieg am Hahn.",
+            "why": "Prüft, ob eine weiche Wand den schnellen Schlag so stark mildert wie in der Quelle."
+          },
+          "slow": {
+            "title": "In 100 ms geschlossen: 2.99 bar",
+            "setting": "Das Kupferrohr dieser Seite, 10 m lang, Wasser mit 1.5 m/s.",
+            "reads": "Den höchsten Druck am Hahn, minus den der Hauptleitung.",
+            "why": "Prüft, ob die Schritt für Schritt gerechnete Welle beim langsamen Schliessen auf Michauds Formel führt."
+          },
+          "bench": {
+            "title": "Prüfstand in Adelaide: 5.77 bar",
+            "setting": "Ein Kupferrohr von 37.2 m, innen 22 mm, Wand 1.6 mm; Wasser mit 0.2 m/s, 32 m Druckhöhe, geschlossen in 9 ms.",
+            "reads": "Den höchsten Druck am Hahn, über dem der Luft.",
+            "why": "Vergleicht mit der Rechnung einer Forschungsgruppe für ihr Versuchsrohr: 58.9 m Druckhöhe. Sie nimmt 1319 m/s für die Welle, die Formel gibt 1327; erlaubt sind 0.4 %."
+          },
+          "torn": {
+            "title": "Abgerissene Wassersäule: 10.1 bar",
+            "setting": "Dasselbe Kupferrohr mit 0.3 m/s und nur 22 m Druckhöhe: Das Wasser reisst vom Ventil ab.",
+            "reads": "Den höchsten Druck am Hahn, über dem der Luft.",
+            "why": "Prüft die Lücke am Hahn: Die Spitze nach dem Abreissen soll den ersten Schlag so weit übertreffen wie in der Rechnung der Forschungsgruppe, 102.7 m. Hier sind es 110 m, weil die Reibung fehlt; erlaubt sind 8 %."
+          }
+        }
+      }
+    }
+  }
+}

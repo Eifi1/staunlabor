@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "decaychain": {
+      "at": {
+        "stone": "Un atome d’uranium 238 se désintègre et devient un autre atome. Celui-ci se désintègre aussi, puis le suivant. Après quatorze désintégrations, c’est du plomb, et il le reste.",
+        "page": "Ici, vous partez d’un échantillon pur, par exemple uniquement de l’uranium 238, et vous le laissez vieillir, de dix secondes à dix milliards d’années. Vous voyez à quelle fréquence chaque station de la chaîne se désintègre et combien d’atomes s’y trouvent."
+      },
+      "view_chain": "Les quatorze stations de la chaîne et le plomb, l’une sous l’autre : demi-vie, une barre pour les désintégrations, une barre pour les atomes",
+      "view_course": "Évolution dans le temps : fréquence des désintégrations de chaque station, avec un trait à l’âge de l’échantillon",
+      "view_gram": "Quatorze barres : combien d’atomes de chaque station accompagnent un gramme de vieil uranium, par pas de dix",
+      "units": {
+        "days": "jours",
+        "years": "ans",
+        "myr": "millions d’années",
+        "gyr": "milliards d’années",
+        "gyr_short": "10⁹ ans"
+      },
+      "axis": {
+        "minute": "1 min",
+        "hour": "1 h",
+        "day": "1 jour",
+        "year": "1 an",
+        "kyr": "1000 ans",
+        "myr": "10⁶ ans",
+        "gyr": "10⁹ ans"
+      },
+      "chart": {
+        "half_life": "Demi-vie",
+        "ticks": "Désintégr.",
+        "atoms": "Atomes",
+        "lasts": "stable"
+      },
+      "play": {
+        "title": "Laissez vieillir un échantillon",
+        "hint": "Laissez filer le temps et regardez les stations rattraper la première l’une après l’autre. Commencez ensuite par le radon 222 : que se passe-t-il dans les premières heures ?",
+        "beginning": "L’échantillon pur est en",
+        "age": "Âge de l’échantillon",
+        "age_hint": "Le curseur avance par pas de dix. Pendant la lecture, l’échantillon devient dix fois plus vieux chaque seconde.",
+        "caption": "Une barre pleine à gauche signifie : cette station se désintègre aussi souvent que l’échantillon pur au début. À droite, les atomes par pas de dix, d’un sur 10²² des atomes du début jusqu’à tous. α et β sont deux sortes de désintégration. En pâle : les stations avant l’échantillon pur.",
+        "course_caption": "Fréquence des désintégrations de chaque station, rapportée au début. En gras : l’échantillon pur. Un nom figure là où une station atteint la moitié de la hauteur. Certaines lignes se superposent, un nom manque alors ; d’autres restent trop basses pour être vues.",
+        "left": "Reste de {{name}}",
+        "lead": "Déjà du plomb 206",
+        "total": "Toutes les désintégrations, rapportées au début",
+        "status": {
+          "age": "Âge de l’échantillon : {{time}}.",
+          "gone": "{{name}} a presque entièrement disparu.",
+          "lead": "Pratiquement tout est du plomb 206.",
+          "most": "L’essentiel est maintenant : {{most}}.",
+          "untouched": "{{name}} est encore là pratiquement en entier.",
+          "left": "Il reste {{p}} % de {{name}}.",
+          "all": "En cadence, c’est-à-dire aussi souvent que {{name}} à 2 % près : les {{n}} stations suivantes.",
+          "some": "En cadence, c’est-à-dire aussi souvent que {{name}} à 2 % près : {{k}} des {{n}} stations suivantes."
+        }
+      },
+      "model": {
+        "kinds": "Il y a deux sortes de désintégration. Avec α, le noyau expulse un paquet de deux protons et deux neutrons. Avec β, un neutron devient un proton et un électron s’envole. Le nombre après le nom compte ensemble protons et neutrons ; β ne le change pas.",
+        "sum": "Voilà pourquoi il y en a quatorze : pour passer de 238 particules à 206, il faut huit α. Elles emportent 16 protons. Pour que les 92 de l’uranium deviennent les 82 du plomb, il faut ajouter six β.",
+        "chance": "Personne ne peut prédire quand un atome donné se désintègre. Cette page calcule avec un très grand nombre d’atomes, où seule compte la moyenne. Comment le hasard devient une courbe lisse, c’est ce que montre :",
+        "activity": "La fréquence des désintégrations d’une station dépend de deux choses : combien d’atomes s’y trouvent et combien leur demi-vie est courte. Dans un gramme d’uranium 238 pur, il y a environ 12 400 désintégrations par seconde.",
+        "change": "Chaque station reçoit ce que perd la précédente et perd ce qui s’y désintègre.",
+        "uranium": "L’uranium 238 pur a vite de la compagnie : après un peu plus de quatre mois, les deux premières stations suivantes sont en cadence et l’échantillon rayonne trois fois plus souvent qu’au début. Puis il ne se passe rien pendant longtemps. L’uranium 234 et le thorium 230 ont besoin de centaines de milliers d’années. Ce n’est qu’après 1,5 million d’années que les treize sont en cadence.",
+        "radium": "Le radium 226 pur a cinq stations suivantes en cadence après 22 jours. Les trois dernières attendent le plomb 210 et sa demi-vie de 22 ans ; toutes les huit y sont après 110 ans.",
+        "gas": "Après cinq heures, le radon 222 pur et ses stations suivantes se désintègrent ensemble presque cinq fois plus souvent qu’au début, alors que rien n’a été ajouté. Le radon est la seule station qui soit un gaz. Ce qu’il fait dans une maison, c’est ce que montre :"
+      },
+      "computed": {
+        "system": "Le modèle est un système de quinze équations, une par station et une pour le plomb. Harry Bateman en a trouvé une formule en 1910.",
+        "doubling": "Le tableau P dit quelle part des atomes passe d’une station à une autre en un temps donné. Deux fois de suite le même temps, c’est le double du temps. Ainsi, quelque soixante-dix doublements mènent d’un dixième de milliseconde à dix milliards d’années.",
+        "digits": "La formule de Bateman elle-même se prête mal au calcul ici : tout au début, ses termes s’annulent presque et il ne reste aucun chiffre juste. En doublant, on ne fait qu’additionner et multiplier, jamais soustraire.",
+        "data": "Les demi-vies viennent du recueil NUBASE2020. La limite de 2 % pour « en cadence » est notre choix.",
+        "natural": "Dans la nature, aucune roche ne commence avec de l’uranium 238 pur. L’uranium 234 est aussi de l’uranium et l’accompagne toujours. Le thorium 230 est alors la station la plus lente, et un rapport pour l’agence américaine de l’environnement (EPA) donne environ 500 000 ans jusqu’à l’équilibre si rien n’interfère.",
+        "left_out": "Laissés de côté : de rares branches latérales, 0,16 % au plus à une station ; l’eau et le radon qui s’échappe, qui emportent des stations, ce qui est courant dans les minerais ; et les chaînes de l’uranium 235 et du thorium 232, qui finissent en d’autres sortes de plomb."
+      },
+      "sweet": {
+        "answer": "L’uranium devient du plomb, mais pas d’un coup. Après 4,46 milliards d’années, seule la moitié y est arrivée. En chemin se trouvent treize stations et, au bout d’un long temps, elles se désintègrent toutes aussi souvent, que leur demi-vie soit de 245 500 ans ou de 0,16 milliseconde.",
+        "fills": "Cela se règle tout seul. Une station se remplit tant qu’elle reçoit plus que ce qui s’y désintègre. Plus d’atomes, c’est plus de désintégrations, jusqu’à ce qu’il en parte autant qu’il en arrive. Et ce qui arrive est fixé par le lent uranium du début.",
+        "balance": "Si toutes se désintègrent aussi souvent, les quantités sont dans le rapport des demi-vies : ce qui dure longtemps s’accumule, ce qui se désintègre vite n’est presque jamais là.",
+        "caption": "Atomes de chaque station qui accompagnent un gramme d’uranium 238 quand toutes sont en cadence. Les barres vont par pas de dix ; chacune de ces stations se désintègre environ 12 400 fois par seconde.",
+        "few": "Du polonium 214, il n’y a en moyenne que trois atomes dans le gramme d’uranium. Pourtant, il s’en désintègre chaque seconde autant que de l’uranium lui-même, parce qu’il s’en forme sans cesse.",
+        "radium": "Le radium 226 atteint 0,34 gramme par tonne d’uranium. Voilà le peu que peut extraire celui qui veut tirer du radium du minerai.",
+        "clock": "Tout cela vaut pour une roche dont rien ne s’échappe. Le plomb accumulé révèle alors aussi l’âge de la roche, à condition de savoir combien de plomb elle contenait déjà au début :"
+      },
+      "symbols": {
+        "nucleons": "protons et neutrons dans le noyau d’uranium et dans celui de plomb",
+        "protons": "protons dans le noyau d’uranium et dans celui de plomb",
+        "A": "désintégrations de la station i par seconde",
+        "N": "atomes à la station i",
+        "lambda": "part qui se désintègre par seconde",
+        "T": "demi-vie de la station i",
+        "before": "atomes à la station précédente",
+        "t": "temps",
+        "P": "tableau des parts qui passent de station en station pendant le temps t",
+        "pair_N": "atomes à la station i et atomes d’uranium 238",
+        "pair_lambda": "part qui se désintègre par seconde, là et pour l’uranium 238",
+        "pair_T": "demi-vies, là et pour l’uranium 238"
+      }
+    },
+    "checks": {
+      "cases": {
+        "decaychain": {
+          "fourteen": {
+            "title": "Le vieil uranium se désintègre quatorze fois plus",
+            "setting": "Uranium 238 pur, âgé de dix millions d’années.",
+            "reads": "De l’uranium au plomb 206, il y a 8 désintégrations α et 6 β, et à l’équilibre chaque station se désintègre aussi souvent.",
+            "why": "Vérifie qu’à la fin les quatorze stations se désintègrent aussi souvent. La page est 0,15 % plus bas, car un peu d’uranium a déjà disparu."
+          },
+          "three": {
+            "title": "Après un an, trois fois plus de désintégrations",
+            "setting": "Uranium 238 pur, âgé d’un an.",
+            "reads": "Une fois les deux premières stations suivantes à l’équilibre, l’uranium 238 pur rayonne trois fois plus que l’uranium seul.",
+            "why": "Vérifie le début de la chaîne : le thorium 234 et le protactinium 234m sont là, tout le reste pas encore."
+          },
+          "radium": {
+            "title": "Radium dans le vieil uranium : 0,339 mg par kg",
+            "setting": "Uranium 238 pur, âgé de dix millions d’années.",
+            "reads": "L’institut géologique américain (USGS) donne 3,39 · 10⁻⁷ pour cent de radium 226 pour un pour cent d’uranium.",
+            "why": "Vérifie la quantité à la sixième station. La source, de 1959, compte tout l’uranium et utilise les demi-vies de l’époque."
+          },
+          "natural": {
+            "title": "Uranium 234 dans l’uranium naturel : 0,0054 %",
+            "setting": "Uranium 238 pur, âgé de dix millions d’années ; 99,2742 % de celui-ci, la part de l’uranium 238 dans l’uranium naturel.",
+            "reads": "On mesure dans l’uranium naturel 0,0054 ± 0,0005 % d’uranium 234.",
+            "why": "Vérifie que la chaîne explique la part mesurée. La page arrive à 0,00546 %."
+          },
+          "progeny": {
+            "title": "Les descendants du radon après 4½ heures : 97 %",
+            "setting": "Radon 222 pur, âgé de 4½ heures.",
+            "reads": "L’agence américaine de l’environnement (EPA) compte le radon 4½ heures après l’avoir séparé ; les produits à vie courte ont alors atteint plus de 97 % de l’équilibre.",
+            "why": "Vérifie le bismuth 214 par rapport au radon frais. La source ne dit pas à quoi se rapportent les 97 %."
+          },
+          "month": {
+            "title": "Le radium retrouve son radon en un mois",
+            "setting": "Radium 226 pur, âgé de 30 jours.",
+            "reads": "On laisse le radon atteindre l’équilibre pendant environ 30 jours ; demi-vies de 3,8215 jours et 1600 ans.",
+            "why": "Vérifie le doublement avec la formule de Bateman pour deux stations.",
+            "step": "Après 30 jours, il manque encore 2 puissance −30/3,8215, soit 0,43 %. Le radon se désintègre donc à 99,57 % aussi souvent que le radium."
+          }
+        }
+      },
+      "symbols": {
+        "decaychain_T": "demi-vies",
+        "decaychain_A": "désintégrations de la station i par seconde",
+        "decaychain_A0": "désintégrations de l’uranium pur au début",
+        "decaychain_m": "masses du radium 226 et de l’uranium",
+        "decaychain_N": "atomes d’uranium 234 et d’uranium 238",
+        "decaychain_ABi": "désintégrations du bismuth 214 après 4½ heures",
+        "decaychain_ARn": "désintégrations du radon au début",
+        "decaychain_Apair": "désintégrations du radon 222 et du radium 226",
+        "decaychain_lambda": "part qui se désintègre par seconde",
+        "decaychain_t": "âge de l’échantillon",
+        "decaychain_q": "facteur, ici presque exactement 1"
+      }
+    }
+  }
+}

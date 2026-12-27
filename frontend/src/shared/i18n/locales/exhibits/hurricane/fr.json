@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "hurricane": {
+      "at": {
+        "ring": "Un anneau d’air est au repos sur la mer, à 500 km du centre d’une dépression profonde, à 15° au nord de l’équateur. Au repos veut dire : il tourne avec la Terre.",
+        "pull": "Lâchez-le. Au centre, la pression est de 60 hPa plus basse que très loin, et cela attire l’anneau vers l’intérieur. Plus il se resserre, plus il tourne vite, comme une patineuse qui ramène les bras.",
+        "look": "Regardez jusqu’où il s’approche du centre. Essayez ensuite à l’équateur."
+      },
+      "view_scene": "L’anneau d’air vu d’en haut en chemin vers l’intérieur, entier à gauche, le centre agrandi à droite.",
+      "view_chart": "La vitesse de rotation de l’anneau selon sa distance au centre.",
+      "view_trick": "Vitesse nécessaire et vitesse possible selon la distance au centre.",
+      "scene": {
+        "whole": "Rayon de {{km}} km",
+        "zoom": "Agrandi : rayon de {{km}} km",
+        "distance": "à {{km}} km du centre",
+        "round": "tourne à {{v}} m/s"
+      },
+      "chart": {
+        "ring": "l’anneau",
+        "bare": "un anneau sans frottement",
+        "bound": "ce que la mer peut entretenir",
+        "axis": "Distance au centre (km)",
+        "caption": "À quelle vitesse l’anneau tourne autour du centre, selon sa distance. Le point est l’anneau maintenant. En pointillé : le vent le plus fort qu’une mer aussi chaude peut entretenir durablement, d’après Emanuel."
+      },
+      "trick": {
+        "demand": "exigé par le moment cinétique",
+        "given": "le maximum donné par la pression",
+        "caption": "Sans frottement, pour votre tempête : en tirets, la vitesse qu’exige le moment cinétique ; en trait plein, celle que la pression peut donner. Là où elles se rencontrent, l’anneau n’avance plus. À l’équateur, le moment cinétique n’exige rien et la ligne en tirets reste à zéro."
+      },
+      "play": {
+        "title": "Un anneau d’air",
+        "hint": "Lancez l’anneau et regardez-le aller vers l’intérieur. Les curseurs changent le lieu, la mer et la dépression.",
+        "equator": "À l’équateur",
+        "smooth": "Sans frottement",
+        "as_first": "Comme au début",
+        "caption": "Vu d’en haut : 14 morceaux de l’anneau et leurs chemins. Tout à gauche, le centre agrandi à droite. Le cercle clair à la fin est le centre qui reste libre. Le chemin entier dure ici 8 secondes, quelle que soit sa durée réelle.",
+        "latitude": "Latitude",
+        "latitude_hint": "Degrés au nord de l’équateur. À l’équateur (0°), l’anneau au repos ne tourne pas autour du centre.",
+        "drag": "Frottement sur la mer",
+        "drag_hint": "Le coefficient de frottement en millièmes. Smith et Vogl prennent 2,0 pour des vents de plus de 20 m/s ; 0 est une mer sans frottement.",
+        "low": "Creux de la dépression",
+        "low_hint": "De combien la pression au centre est plus basse que très loin. Ici elle est donnée et ne change pas.",
+        "start": "Départ de l’anneau",
+        "start_hint": "À quelle distance du centre l’anneau est lâché.",
+        "sea": "Chaleur de la mer",
+        "sea_hint": "Elle ne change que la limite en pointillé, pas le chemin de l’anneau : sa dépression est donnée.",
+        "eye_tile": "Centre libre, largeur",
+        "bare_tile": "Sans frottement, ce serait",
+        "round_tile": "Tourne à la fin à",
+        "top_tile": "Vent maximal en chemin",
+        "kept_tile": "Moment cinétique restant",
+        "hours_tile": "Durée",
+        "bound_tile": "Limite de la mer",
+        "none": "aucun : jusqu’au centre",
+        "no_spin": "aucun apporté",
+        "bound_note": "d’après Emanuel",
+        "status": {
+          "ready": "L’anneau est au repos à {{r}} km du centre. La Terre l’emporte autour du centre à {{v}} m/s.",
+          "ready_equator": "L’anneau est au repos à {{r}} km du centre. À l’équateur, la Terre ne l’emporte pas autour du centre.",
+          "coming": "Encore {{r}} km jusqu’au centre. L’anneau tourne à {{v}} m/s.",
+          "turned": "Après {{h}} heures, l’anneau ne s’approche plus : à {{r}} km du centre, il tourne à {{v}} m/s. Un centre large de {{eye}} km reste libre.",
+          "far": "Après {{h}} heures, l’anneau ne s’approche déjà plus, à {{r}} km du centre. La dépression est trop faible pour autant de rotation.",
+          "middle": "Après {{h}} heures, l’anneau est au centre, à moins de 5 km. Aucun œil ne reste libre."
+        }
+      },
+      "model": {
+        "intro": "Le modèle suit un seul anneau d’air, du repos jusqu’à l’endroit où il ne s’approche plus. La pression dans la dépression est donnée. Elle baisse jusqu’au centre même ; aucun œil n’y est déjà caché.",
+        "spin": "Le moment cinétique M de l’anneau, par kilogramme d’air, se compose de sa propre rotation et de celle de la Terre. Sans frottement, il se conserve. Si r diminue, v doit augmenter.",
+        "spin_numbers": "À 15°, la Terre emporte déjà l’anneau au repos autour du centre à 9,4 m/s. Sans frottement, il tournerait à 45 m/s, soit 163 km/h, à 100 km du centre.",
+        "given": "L’anneau n’accélère que parce que la pression le pousse vers l’intérieur. La vitesse que cela donne au plus jusqu’à la distance r, sans frottement, découle de l’énergie (Bernoulli). La forme p(r) de la dépression a été choisie par cette page, avec a = 100 km.",
+        "given_numbers": "Vers le centre, la vitesse qu’exige le moment cinétique croît sans limite. La vitesse possible, non. Sans frottement, les deux se rencontrent à 70 km du centre, à 66 m/s. L’anneau ne s’approche pas davantage.",
+        "friction": "La mer freine l’air et retire du moment cinétique à l’anneau : d’autant plus qu’il est rapide et que la mer est agitée. Le coefficient C_D et l’épaisseur δ de la couche freinée viennent de Smith et Vogl (2008).",
+        "friction_numbers": "À la fin, l’anneau ne garde ainsi que 30 % de son moment cinétique. C’est pourquoi il s’approche davantage : jusqu’à 27 km, à 53 m/s, soit 189 km/h. Le frottement rétrécit donc le centre libre : 54 km de large au lieu de 139. Les yeux typiques mesurent de 30 à 65 km. La qualité de l’accord dépend aussi de la dépression choisie.",
+        "sea_intro": "Qu’est-ce qui maintient la dépression si creuse ? La mer chaude. Son eau s’évapore, la vapeur monte et cède sa chaleur dans les nuages. On peut décrire la tempête comme une machine thermique entre la mer chaude et l’air froid en altitude. Le calcul de l’anneau n’en tient pas compte.",
+        "bound": "À un certain vent, le frottement dépense juste ce que la machine fournit. La mer ne peut pas entretenir davantage durablement. Cette limite est de Kerry Emanuel.",
+        "bound_numbers": "Sur une eau à 28 °C, c’est ici 88 m/s, à 20 °C 66 et à 32 °C 102 m/s. On pose pour cela C_k/C_D = 1, et un air aussi chaud que la mer et humide à 75 %. Avec les coefficients de Smith et Vogl, ce ne serait que 66 m/s à 28 °C. C’est une limite supérieure : la grande majorité des ouragans ne l’atteint pas, écrit Emanuel. Et l’eau chaude seule ne fait pas une tempête.",
+        "equator": "À l’équateur, l’anneau n’apporte aucun moment cinétique, car f est nul. Il se précipite tout droit au centre, à une vitesse allant jusqu’à 67 m/s. À 5°, 16 km restent libres dans le modèle, à 10° 34 km, à 20° 75 km. En réalité, les cyclones tropicaux se forment rarement à moins de 5° de l’équateur, car il y manque la rotation de la Terre qui les fait tourner.",
+        "more": "Là où l’ouragan est plus que le modèle : dans un œil réel, l’air descend, il y fait plus chaud et il n’y pleut presque pas. Comment un œil naît en détail n’est pas élucidé ; il y a plusieurs théories. L’anneau montre seulement pourquoi l’air venu de loin n’arrive pas au centre. Au sud de l’équateur, une telle tempête tourne dans l’autre sens.",
+        "link_lows": "Pourquoi le vent tourne autour d’une dépression, c’est ce que montre :",
+        "link_tornado": "Comment l’air qui afflue fait tourner une flamme, c’est ce que montre :"
+      },
+      "computed": {
+        "system": "Quatre grandeurs changent avec le temps : la distance, l’angle et les deux vitesses, vers l’extérieur et autour. Les équations sont celles de la couche de frottement de Smith et Vogl, ici pour un seul anneau.",
+        "equation": "La rotation pousse l’anneau vers l’extérieur (v²/r), la rotation de la Terre le dévie (f v et f u), la pression le pousse vers l’intérieur. K freine les deux vitesses.",
+        "solved": "Le calcul suit la méthode classique de Runge-Kutta, 20 s par pas. Des pas dix fois plus fins changent le point le plus proche de moins d’un mètre. Il s’arrête là où u devient nul, ou à 5 km du centre. L’air doit alors s’échapper vers le haut, et la page ne calcule pas plus loin.",
+        "left_out": "Laissés de côté : l’air qui arrive d’en haut et apporte un nouveau moment cinétique ; la montée dans le mur de l’œil ; le fait que l’anneau change lui-même la pression ; une tempête qui se déplace. La couche freinée a partout 550 m d’épaisseur."
+      },
+      "sweet": {
+        "trick": "L’air apporte avec lui la rotation de la Terre et tourne d’autant plus vite qu’il s’approche du centre. Vient un moment où il lui faudrait pour cela plus de vitesse que la pression ne peut lui en donner. Là, il n’avance plus et doit monter : c’est là que se dresse le mur de nuages, et le centre reste libre. Voilà ce que l’anneau explique ; comment l’œil naît en détail n’est pas encore élucidé.",
+        "numbers": "À 27 km du centre, un anneau qui n’aurait rien perdu devrait tourner à 174 m/s. La pression peut lui donner au plus 80 m/s jusque-là. Si l’anneau du modèle va quand même aussi loin, il le doit au frottement, qui lui a pris 70 % de son moment cinétique."
+      },
+      "symbols": {
+        "M": "moment cinétique par kilogramme d’air, celui de la Terre compris",
+        "r": "distance au centre",
+        "v": "vitesse autour du centre",
+        "f": "paramètre de Coriolis : la vitesse à laquelle la Terre y tourne autour de la verticale, fois deux",
+        "R": "distance à laquelle l’anneau est lâché",
+        "Omega": "rotation de la Terre, 7,292·10⁻⁵ rad/s",
+        "phi": "latitude",
+        "p": "pression de l’air à la distance entre parenthèses",
+        "rho": "masse volumique de l’air, 1,15 kg/m³",
+        "p0": "pression de l’air très loin",
+        "dp": "de combien la pression est plus basse au centre",
+        "a": "largeur de la dépression, 100 km",
+        "CD": "coefficient de frottement de la mer",
+        "delta": "épaisseur de la couche d’air freinée, 550 m",
+        "V": "vitesse totale de l’anneau",
+        "t": "temps",
+        "vp": "vent le plus fort que la mer entretient durablement",
+        "Ck": "coefficient de la chaleur qui passe de la mer à l’air",
+        "Ts": "température de la mer",
+        "To": "température de l’air qui s’écoule en altitude, 200 K",
+        "dk": "de combien l’air saturé au ras de l’eau contient plus de chaleur (celle de la vapeur comprise) que l’air au-dessus",
+        "u": "vitesse vers l’extérieur, négative vers l’intérieur",
+        "theta": "angle parcouru par l’anneau",
+        "K": "freinage par mètre de chemin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hurricane": {
+          "spin": {
+            "title": "Sans frottement : le moment cinétique reste",
+            "setting": "15° de latitude, 60 hPa, départ à 500 km, sans frottement.",
+            "reads": "Emanuel (1991) écrit le moment cinétique M = rV + ½ f r². Smith et Vogl (2008) : sans frottement, les anneaux d’air le conservent et tournent de plus en plus vite.",
+            "why": "Vérifie la rotation à la fin du chemin calculé : du moment cinétique du départ découlent là 66,4 m/s, et c’est bien la vitesse de l’anneau après tous les pas."
+          },
+          "nearest": {
+            "title": "Sans frottement : 69,66 km, pas plus près",
+            "setting": "15° de latitude, 60 hPa, départ à 500 km, sans frottement.",
+            "reads": "Le moment cinétique d’après Emanuel ; avec lui, l’équation de Bernoulli : ½ v² + p/ρ se conserve.",
+            "why": "Vérifie le point le plus proche : calculé pas à pas, l’anneau va exactement aussi loin que le moment cinétique et l’énergie le permettent.",
+            "step": "Aucune source n’écrit le calcul ainsi. Au point le plus proche, l’anneau ne fait plus que tourner. Sa vitesse doit donc être à la fois celle du moment cinétique et celle de la pression. Une dichotomie trouve la distance où les deux sont égales : 69,66 km."
+          },
+          "friction": {
+            "title": "Avec frottement : il reste 30,4 % du moment cinétique",
+            "setting": "La tempête du début, avec un coefficient de frottement de 2,0 millièmes.",
+            "reads": "Chen et Chavas (2022) : dans une couche freinée, le moment cinétique diminue comme C_d |V| r V, divisé par l’épaisseur. Le coefficient et l’épaisseur, 550 m, figurent chez Smith et Vogl.",
+            "why": "Vérifie ce que le frottement prend à l’anneau : il reste 30,4 % par les deux voies. Un millième est admis, la seconde voie étant plus grossière.",
+            "step": "La source écrit le bilan pour une couche stationnaire. Pour un anneau qui se déplace avec l’air, il devient une perte au cours du temps. Ici, c’est le moment cinétique lui-même qui est calculé pas à pas, toutes les 5 s par la méthode de Heun, au lieu d’être tiré de la vitesse et du lieu."
+          },
+          "equator": {
+            "title": "À l’équateur : tout droit au centre",
+            "setting": "0° de latitude, 60 hPa, départ à 500 km, sans frottement.",
+            "reads": "Wikipédia, équation de Bernoulli : v²/2 + gz + p/ρ se conserve.",
+            "why": "Vérifie la pression seule : à 5 km du centre, elle est de 47,1 hPa plus basse qu’au départ. Cela donne 90,55 m/s, tous vers l’intérieur. Rien n’arrête l’anneau."
+          },
+          "eye": {
+            "title": "Le centre libre : 54 km",
+            "setting": "La tempête du début.",
+            "reads": "Wikipédia : l’œil d’une tempête mesure typiquement de 30 à 65 km.",
+            "why": "Compare le centre libre à de vrais yeux : la page trouve 54,0 km. Toute la fourchette de la source est admise, un bon tiers de part et d’autre de son milieu. La forme de la dépression est un choix de la page ; que cela concorde ne prouve pas le modèle."
+          },
+          "bound": {
+            "title": "Ce que la mer entretient : environ 80 m/s",
+            "setting": "Une mer à 26,85 °C, soit 300 K.",
+            "reads": "Wikipédia : sont caractéristiques 300 K pour la mer, 200 K en altitude, un rapport des coefficients de 1 et une limite de 80 m/s.",
+            "why": "Vérifie la limite d’Emanuel : la page trouve 84,8 m/s avec un air humide à 75 %, sa propre hypothèse. 10 % sont admis."
+          }
+        }
+      },
+      "symbols": {
+        "hurricane_M": "moment cinétique par kilogramme d’air, celui de la Terre compris",
+        "hurricane_r": "distance au centre",
+        "hurricane_v": "vitesse autour du centre",
+        "hurricane_f": "paramètre de Coriolis : la vitesse à laquelle la Terre y tourne autour de la verticale, fois deux",
+        "hurricane_R": "distance à laquelle l’anneau est lâché",
+        "hurricane_p": "pression de l’air à la distance entre parenthèses",
+        "hurricane_rho": "masse volumique de l’air, 1,15 kg/m³",
+        "hurricane_CD": "coefficient de frottement de la mer",
+        "hurricane_delta": "épaisseur de la couche d’air freinée, 550 m",
+        "hurricane_V": "vitesse totale de l’anneau",
+        "hurricane_t": "temps",
+        "hurricane_vp": "vent le plus fort que la mer entretient durablement",
+        "hurricane_Ck": "coefficient de la chaleur qui passe de la mer à l’air",
+        "hurricane_Ts": "température de la mer",
+        "hurricane_To": "température de l’air qui s’écoule en altitude, 200 K",
+        "hurricane_dk": "de combien l’air saturé au ras de l’eau contient plus de chaleur (celle de la vapeur comprise) que l’air au-dessus",
+        "hurricane_D": "largeur du centre libre",
+        "hurricane_u": "vitesse vers l’intérieur, à 5 km du centre"
+      }
+    }
+  }
+}

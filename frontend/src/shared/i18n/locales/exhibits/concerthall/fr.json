@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "concerthall": {
+      "at": {
+        "hall": "Quelqu’un frappe une fois dans ses mains sur la scène. Le son qui vole tout droit vous parvient en premier. Peu après, le même claquement arrive encore une fois des murs et du plafond, puis tant de réflexions qu’elles se fondent en réverbération.",
+        "you": "Choisissez une salle ou réglez vous-même sa taille, sa réverbération et votre place. Quels murs répondent en moins de 80 ms ? Et comment amener le mur du fond à lancer un écho ? On n’entend rien ici, la page ne fait que calculer."
+      },
+      "view_hall": "Une salle vue d’en haut avec les chemins du son de la scène à la place par quatre murs ; dessous, des barres pour l’arrivée de cinq réflexions",
+      "view_width": "Retard des deux murs latéraux selon la largeur de la salle",
+      "scene": {
+        "early": "tôt",
+        "late": "tard",
+        "axis": "ms après le son direct"
+      },
+      "chart": {
+        "far": "mur latéral éloigné",
+        "near": "mur latéral proche",
+        "delay": "retard, ms",
+        "width": "largeur de la salle, m"
+      },
+      "sweet": {
+        "answer": "Quand elle arrive tard et ressort seule. À l’avant de la première salle, à 5 m de la scène, le mur du fond ne répond qu’après 218 ms. Pourtant, dans le modèle, ce n’est pas un écho : la réverbération encore à venir est plus forte de 17 dB et la couvre. Elle ne ressort que si un mur courbe concentre le son. Ou si l’on amortit fortement la salle : quand elle ne résonne plus que 0,6 s, il reste trop peu de réverbération pour le couvrir. Si le mur du fond reste dur, le même mur plat devient un écho.",
+        "sides": "Une salle étroite a un avantage : ses murs latéraux répondent tôt. Dans la première salle, le plus éloigné arrive après 28 ms. Si la salle avait 38 m de large, il arriverait après plus de 80 ms.",
+        "caption": "Le retard des murs latéraux si l’on élargit la première salle, assis à 20 m de la scène. Les points sont la salle telle qu’elle est ; dans la bande colorée, la réflexion arrive tôt.",
+        "same": "La clarté C₈₀ n’en remarque rien : la salle étroite a −0,4 dB, la large 0,1 dB. Elle compte seulement quand le son arrive, pas d’où. Or le son précoce venu de côté fait paraître la source plus large, ce qui passe pour décisif dans les bonnes salles. Les spécialistes le mesurent donc par un nombre à part, que cette page ne calcule pas."
+      },
+      "model": {
+        "walls": "Le son parcourt 343 m en une seconde. Le chemin par un mur est plus long que le chemin droit : la réflexion arrive donc plus tard et, comme le son se répartit en route, plus faible aussi.",
+        "delay": "Une réflexion arrive d’autant plus tard : le détour divisé par la vitesse du son. 80 ms font 27,4 m de détour.",
+        "early": "Tous les points par lesquels le détour vaut exactement 27,4 m se trouvent sur une ellipse autour de la scène et de la place, en pointillé sur le dessin. Un mur qui y entre répond tôt.",
+        "late": "En musique, l’oreille ne sépare guère du son direct ce qui arrive tôt ; cela rend le son plus plein. Le son tardif n’est pas mauvais pour autant : de nombreuses réflexions serrées forment la réverbération qui nous enveloppe. Une bonne salle a besoin des deux.",
+        "clarity": "La clarté compare les deux : le son des 80 premières millisecondes, son direct compris, et tout ce qui suit. À 0 dB, ils sont aussi forts l’un que l’autre. Pour les salles de concert, l’acousticien Michael Barron recommande de −2 à +2 dB.",
+        "eighty": "Les 80 ms ne sont pas une limite nette de l’oreille. C’est une convention, une moyenne utilisable pour la musique d’orchestre. Pour la parole, on entend un écho dès 50 ms environ, pour la musique dès 100 ms environ.",
+        "albert": "Le Royal Albert Hall de Londres avait un écho célèbre : sa grande coupole courbe concentrait le son et le renvoyait environ 170 ms plus tard, après 58 m de détour. Un matériau absorbant et 134 soucoupes suspendues l’ont en grande partie supprimé.",
+        "to_precedence": "Deux sons égaux qui se suivent de près, et ce que l’oreille en fait :",
+        "to_reverb": "Combien de temps une pièce résonne, et pourquoi :",
+        "to_echo": "Un écho qui arrive vraiment tard :"
+      },
+      "computed": {
+        "mirror": "Un mur plat renvoie le son comme s’il venait d’une image de la scène dans un miroir, derrière lui. Le chemin d’une réflexion est donc une ligne droite de cette image à la place. On calcule les premières réflexions de quatre murs et du plafond, dans une salle en forme de boîte.",
+        "barron": "Le précoce et le tardif selon les formules de Barron, par rapport au son direct à 10 m. Il ne leur faut que le volume, le temps de réverbération et la distance. Sur 212 mesures dans 19 salles, la clarté tirée de ces formules s’écartait de 1,4 dB en moyenne quadratique.",
+        "stands_out": "En haut, le niveau d’une réflexion ; en bas, la réverbération encore à venir après le temps t, tous deux par rapport au son direct. Pendant le temps de réverbération, elle baisse de 60 dB. Le nombre arrondi de Barron, 1,11, en fait 60,3 dB, et la page calcule avec lui.",
+        "own_rule": "Cette page appelle écho une réflexion qui arrive au moins 100 ms après le son direct et qui est plus forte que toute la réverbération encore à venir. Les 100 ms sont le repère habituel pour la musique. La seconde condition est fixée par cette page, ce n’est pas une valeur mesurée.",
+        "good": "Aucun de ces nombres ne dit à lui seul ce qui sonne bien. Barron a trouvé des auditeurs qui aiment beaucoup de réverbération, d’autres qui cherchent la proximité, et d’autres encore pour qui la clarté compte le plus.",
+        "left_out": "Absents du modèle : le sol et les sièges, les balcons, les réflexions par plusieurs murs comme barres à part, ce qu’absorbent les cinq surfaces, les sons graves et aigus et la direction où rayonnent les instruments. Si le mur du fond concentre le son, cela ne compte ni dans la clarté ni dans la force sonore."
+      },
+      "symbols": {
+        "ti": "retard de la réflexion",
+        "ri": "chemin de la réflexion",
+        "r": "chemin droit de la scène à la place",
+        "c": "vitesse du son, 343 m/s",
+        "C80": "clarté",
+        "d": "son direct, par rapport à celui à 10 m",
+        "er": "réflexions jusqu’à 80 ms, mesurées de même",
+        "l": "son après 80 ms, mesuré de même",
+        "lg": "logarithme de base 10",
+        "e": "toutes les réflexions ensemble",
+        "T": "temps de réverbération, jusqu’à ce que le son ait baissé de 60 dB",
+        "V": "volume de la salle",
+        "Li": "niveau de la réflexion par rapport au son direct",
+        "g": "concentration, pour le mur du fond seulement",
+        "N": "réverbération encore à venir, par rapport au son direct",
+        "t": "temps après le son direct"
+      },
+      "play": {
+        "title": "La salle",
+        "hint": "Un claquement de mains sur la scène, ralenti 25 fois.",
+        "narrow": "Salle étroite",
+        "chamber": "Salle de chambre",
+        "wide": "Salle large",
+        "curved": "Fond courbe",
+        "damped": "Salle amortie",
+        "caption": "En haut, la salle vue d’en haut : le point à gauche est la scène, l’anneau votre place. Dans l’ellipse en pointillé, le son revient en moins de 80 ms. En bas, ce qui arrive et quand, avec les numéros du tableau ; le plafond, numéro 5, manque sur le plan. La barre épaisse à 0 est le son direct, la surface grise la réverbération encore à venir.",
+        "seat_m": "Place depuis la scène",
+        "seat_m_hint": "Distance à la scène dans la longueur de la salle. La place est à un sixième de la largeur du milieu.",
+        "width_m": "Largeur",
+        "width_m_hint": "D’un mur latéral à l’autre. La première salle est aussi grande que la grande salle du Musikverein de Vienne.",
+        "length_m": "Longueur",
+        "length_m_hint": "Du mur derrière la scène au mur du fond. La dernière place est à 2 m du mur du fond.",
+        "height_m": "Hauteur",
+        "height_m_hint": "Du sol au plafond. La scène et l’oreille sont à 1,2 m du sol.",
+        "reverb_s": "Temps de réverbération",
+        "reverb_s_hint": "Le temps que met le son à baisser de 60 dB. Pour les salles de concert, Barron recommande de 1,8 à 2,2 s.",
+        "focus_db": "Concentration par le fond",
+        "focus_db_hint": "0 dB, c’est un mur plat. Un mur courbe concentre le son, sa réflexion est plus forte d’autant.",
+        "clarity": "Clarté C₈₀",
+        "clarity_note": "Recommandé : de −2 à +2 dB.",
+        "early": "Son précoce",
+        "early_note": "Part des 80 premières millisecondes dans tout le son.",
+        "strength": "Force sonore G",
+        "strength_note": "Par rapport au son direct à 10 m ; recommandé au-dessus de 0 dB.",
+        "loner": "Réflexion tardive",
+        "loner_note": "La plus marquante après 100 ms, par rapport à la réverbération encore à venir. Au-dessus de 0 dB : écho.",
+        "table": {
+          "wall": "Mur",
+          "counts": "compte comme"
+        },
+        "walls": {
+          "front": "mur avant",
+          "near": "côté proche",
+          "far": "côté éloigné",
+          "back": "mur du fond",
+          "ceiling": "plafond"
+        },
+        "kinds": {
+          "early": "précoce",
+          "late": "tardif",
+          "echo": "écho"
+        },
+        "status": {
+          "echo": "Écho : {{wall}}, {{ms}} ms après le son direct et plus fort que toute la réverbération encore à venir.",
+          "blurred": "La réverbération domine : la clarté est au-dessous des −2 dB recommandés.",
+          "balanced": "Équilibré : la clarté est entre −2 et +2 dB, comme on le recommande pour les salles de concert.",
+          "clear": "Très clair : la clarté est au-dessus de +2 dB. Le son précoce domine, la réverbération enveloppe moins."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "concerthall": {
+          "albert": {
+            "title": "Royal Albert Hall : sous 0 dB dès 17 m",
+            "setting": "Une salle de 86 650 m³ et 2,4 s de réverbération, place à 17 m de la scène.",
+            "reads": "À cette distance, tout le son ensemble est aussi fort que le son direct à 10 m.",
+            "why": "Vérifie la force sonore à un endroit que Barron cite pour sa théorie. Il donne des mètres entiers, d’où 3 % de tolérance."
+          },
+          "forty": {
+            "title": "0 dB à 40 m de distance",
+            "setting": "Une salle de 30 000 m³ et 2 s de réverbération, place à 40 m de la scène.",
+            "reads": "La limite de Barron pour la force sonore nécessaire atteint 0 dB à 40 m.",
+            "why": "Vérifie la baisse avec la distance, loin derrière. Avec une réverbération aussi forte partout, on aurait 3,3 dB."
+          },
+          "decay": {
+            "title": "10 dB dans les 330 premières ms",
+            "setting": "La première salle avec 2 s de réverbération.",
+            "reads": "Avec 2 s de réverbération, elle baisse de 10 dB en 330 ms.",
+            "why": "Vérifie la vitesse à laquelle la réverbération baisse sur le dessin. La source arrondit, d’où 2 % de tolérance."
+          },
+          "clarity": {
+            "title": "Clarté à 20 m de distance",
+            "setting": "Une salle de 16 000 m³ et 2 s de réverbération, place à 20 m de la scène.",
+            "reads": "Le son précoce divisé par le tardif, en niveau ; ici calculé à la main avec les formules de Barron.",
+            "why": "Vérifie que le son direct compte comme précoce. Sans lui, on aurait −1,3 dB."
+          },
+          "ceiling": {
+            "title": "Le plafond répond après 26 ms",
+            "setting": "Plafond à 10,5 m au-dessus des oreilles, place à 20 m de la scène.",
+            "reads": "Le chemin par le plafond est aussi long que le chemin droit jusqu’à l’image au-dessus de lui ; on en retire le chemin direct.",
+            "why": "Vérifie l’image dans le miroir. En ne prenant la hauteur qu’une fois, on obtient 7,5 ms.",
+            "step": "Les sources donnent l’image dans le miroir et la loi de la réflexion, pas ce chemin. L’image est à 21 m au-dessus des oreilles. 20 m et 21 m sont les petits côtés d’un triangle rectangle dont le grand mesure 29 m. Le détour est donc de 9 m, divisé par 343 m/s."
+          },
+          "ellipse": {
+            "title": "La largeur de l’ellipse",
+            "setting": "Place à 20 m de la scène.",
+            "reads": "La demi-largeur de l’ellipse dans laquelle toute réflexion est précoce.",
+            "why": "Vérifie la ligne en pointillé du dessin. En prenant 80 ms pour le chemin entier et non pour le détour, on n’obtient que 9,4 m.",
+            "step": "La scène et la place sont les foyers. Sur l’ellipse, le chemin par le bord est partout le même, 20 m plus 343 m/s fois 0,08 s. À l’endroit le plus large, les deux moitiés sont égales, et Pythagore donne la demi-largeur."
+          }
+        }
+      },
+      "symbols": {
+        "concerthall_r": "chemin droit de la scène à la place",
+        "concerthall_T": "temps de réverbération",
+        "concerthall_V": "volume de la salle",
+        "concerthall_G": "force sonore par rapport au son direct à 10 m",
+        "concerthall_lg": "logarithme de base 10",
+        "concerthall_c": "vitesse du son, 343 m/s",
+        "concerthall_N": "réverbération encore à venir",
+        "concerthall_C80": "clarté",
+        "concerthall_d": "son direct",
+        "concerthall_er": "réflexions jusqu’à 80 ms",
+        "concerthall_l": "son après 80 ms",
+        "concerthall_t": "retard de la réflexion",
+        "concerthall_h": "hauteur du plafond au-dessus des oreilles",
+        "concerthall_b": "demi-largeur de l’ellipse",
+        "concerthall_a": "demi-longueur de l’ellipse"
+      }
+    }
+  }
+}

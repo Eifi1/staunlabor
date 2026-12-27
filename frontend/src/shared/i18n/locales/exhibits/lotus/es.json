@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "lotus": {
+      "at": {
+        "leaf": "Una hoja de loto con polvo, algo inclinada, y encima una gota de agua. Descansa en la hoja como una perla. Suéltela y rueda hacia abajo, y detrás de ella la hoja queda limpia.",
+        "you": "Incline la hoja, cambie la gota y, para comparar, póngala sobre cera lisa o meta el agua a presión entre las puntas de la hoja. ¿Cuándo corre la gota y qué pasa con el polvo?"
+      },
+      "view_scene": "Una hoja inclinada vista de lado, con una gota de agua y granos de polvo",
+      "view_contact": "Muy ampliado: lo que hay debajo de la gota",
+      "view_chart": "La inclinación a partir de la cual corre la gota, según la parte sólida que hay debajo, para tres superficies",
+      "play": {
+        "title": "¿Con qué inclinación corre la gota?",
+        "hint": "Elija una superficie y una inclinación, y ponga en marcha la gota. Solo se puede si la inclinación basta.",
+        "surface": "Superficie",
+        "surfaces": {
+          "air": "rugosa, con aire",
+          "wet": "rugosa, empapada",
+          "smooth": "cera lisa"
+        },
+        "tilt": "Inclinación de la hoja",
+        "tilt_hint": "0° es horizontal, 90° vertical.",
+        "volume": "Tamaño de la gota",
+        "volume_hint": "10 µL forman una bola de 2,7 mm de diámetro.",
+        "share": "Parte sólida bajo la gota",
+        "share_hint": "Esta parte de la superficie son puntas, el resto es aire. Solo cuenta en la hoja rugosa con aire.",
+        "wax": "Ángulo de contacto en cera lisa",
+        "wax_hint": "El ángulo con que el agua se apoya en el material liso. Hasta 90° el agua se mete en los huecos y el aire se pierde.",
+        "roughness": "Rugosidad",
+        "roughness_hint": "Cuántas veces es mayor la superficie real que la planta que ocupa. Solo cuenta si la hoja está empapada.",
+        "dirty": "Polvo en la hoja",
+        "dirty_hint": "Una capa suelta de granos de 50 µm de diámetro.",
+        "status": {
+          "crept": "Con este ángulo de contacto el agua se mete entre las puntas; la hoja está empapada.",
+          "sticks": "La gota se agarra tanto que se queda incluso en una hoja vertical.",
+          "holds": "La gota se queda. Solo corre a partir de {{roll}}°; la inclinación es de {{tilt}}°.",
+          "runs": "La gota corre a partir de {{roll}}°; la inclinación es de {{tilt}}°.",
+          "washes": "La gota corre a partir de {{roll}}°; la inclinación es de {{tilt}}°. Levanta los granos que encuentra y se los lleva.",
+          "smears": "La gota corre a partir de {{roll}}°; la inclinación es de {{tilt}}°. Al pasar moja la hoja. Lo que ocurre con los granos no lo calcula aquí el modelo.",
+          "leaves": "La gota corre a partir de {{roll}}°; la inclinación es de {{tilt}}°. En este modelo deja los granos donde están: se pegan a la cera con algo más de fuerza de la que puede ejercer el agua."
+        },
+        "tiles": "Cifras",
+        "roll_tile": "Corre a partir de",
+        "roll_never": "se queda incluso en una hoja vertical",
+        "angle_tile": "Ángulo de la gota",
+        "base_tile": "Anchura en la base",
+        "weight_tile": "Peso",
+        "hold_tile": "Agarre del borde",
+        "dirt_tile": "Agarre por los granos",
+        "grip_tile": "Adherencia de un grano",
+        "grip_note": "frente al mayor tirón del agua",
+        "grains_tile": "Granos en su camino",
+        "grains_note": "por centímetro, en una capa suelta",
+        "air_tile": "El aire se queda solo",
+        "air_note": "solo desde esta rugosidad",
+        "air_never": "nunca con este ángulo de contacto"
+      },
+      "scene": {
+        "tilt": "Inclinación {{tilt}}°",
+        "from": "corre desde {{roll}}°",
+        "never": "se queda incluso en vertical",
+        "caption": "El tamaño y la forma de la gota están calculados, para una hoja horizontal. Los granos son seis veces demasiado grandes y muchos menos que en realidad. La rapidez de la gota no está calculada."
+      },
+      "contact": {
+        "water": "Agua",
+        "air": "Aire",
+        "leaf": "Hoja",
+        "wax": "Cera lisa",
+        "caption": "Debajo de la gota, muy ampliado. Vistas desde arriba, las puntas ocupan la parte elegida; por eso en el corte son más anchas. Su altura es solo un dibujo."
+      },
+      "chart": {
+        "air": "Rugosa, aire bajo la gota",
+        "wet": "Rugosa, empapada",
+        "smooth": "Cera lisa",
+        "stays": "siempre se queda",
+        "no_air": "sin aire",
+        "axis": "parte sólida bajo la gota",
+        "caption": "Inclinación a partir de la cual corre esta gota. La curva vale para la hoja rugosa con aire y termina donde la gota se queda incluso en vertical. El punto es su ajuste."
+      },
+      "model": {
+        "intro": "Una gota toca su apoyo con un ángulo, medido a través del agua. Cuanto mayor es este ángulo de contacto, más se parece la gota a una bola. En materiales lisos el agua no pasa de unos 120°. La hoja de loto sí, porque es rugosa: tiene bultos diminutos y sobre ellos tubitos de cera aún más finos.",
+        "tops": "Si la gota descansa solo en las puntas, estas son la parte sólida φ, y el resto debajo de ella es aire. Con un 2 % y 105° el ángulo sube a 170°. Es la fórmula de Cassie y Baxter.",
+        "soaked": "Si el agua llena también los huecos, vale la fórmula de Wenzel: la rugosidad r solo refuerza lo que la cera ya hace. Con r = 2, los 105° se quedan en 121°.",
+        "which": "Estas fórmulas no dicen por sí solas qué caso se da. Por sí mismo, el aire se quedaría aquí solo a partir de una rugosidad de 3,8. Por debajo, la hoja empapada sería el estado más favorable, pero primero hay que meter el agua a presión. Hasta entonces la gota descansa en aire.",
+        "edge": "Lo que sujeta una gota es su borde. Por delante solo avanza cuando está más empinado que el ángulo de avance; por detrás solo se suelta cuando está más plano que el ángulo de retroceso. El agarre es menor cuanto más estrecha es la base de la gota y cuanto más cerca están los dos ángulos. En las puntas se cumplen ambas cosas.",
+        "roll": "La gota corre en cuanto la parte de su peso que tira hoja abajo vence el agarre del borde y el de los granos.",
+        "numbers": "La gota de 10 µL pesa 98 µN. En la hoja se apoya en solo 1,2 mm, en cera lisa en 3,1 mm. En la hoja corre a partir de 8,6°, sin polvo ya desde 3,9°, en cera lisa solo desde 20,8°. Si la hoja está empapada hacen falta incluso 37,2°: la rugosidad sin aire lo empeora. Las gotas pequeñas lo tienen más difícil: en la hoja con polvo, 1 µL solo corre desde 25°, 50 µL ya desde 4,2°.",
+        "real": "El modelo pide más bien demasiada inclinación. En pilares que ocupan una decimosexta parte de la superficie, Geyer y sus coautores midieron de 9° a 10° para 6 µL; el modelo da 14°. Para la hoja de loto se citan unos 3° y ángulos de 162° a 164°. Que aquí una gota limpia corra desde 3,9° no prueba nada: la parte del 2 % se eligió para eso. En la hoja real los bultos tienen alturas distintas y sueltan el agua uno tras otro, lo que sujeta menos.",
+        "to_rainwindow": "Por qué las gotas pequeñas se quedan en el cristal:",
+        "to_waterstrider": "Quién se sostiene sobre patas que el agua no moja:"
+      },
+      "computed": {
+        "intro": "Primero viene la forma de la gota. Ni siquiera con un ángulo cercano a 180° se apoya en un punto, porque su peso la aplana. Se sigue su costado desde lo alto hasta el borde en 120 pasos, y la curvatura en lo alto se va acotando hasta que el volumen es el correcto.",
+        "shape": "La ecuación de Young y Laplace: cuanto más abajo, mayor es la presión y mayor la curvatura.",
+        "spread": "La diferencia de los cosenos en las puntas, según Reyssat y Quéré, cuyas medidas dieron a = 3,8. Conocemos su trabajo solo por lo que cuentan otros. La fórmula sirve hasta una parte sólida de alrededor del 40 %.",
+        "dirt": "Para los granos calculamos como Geyer y sus coautores: la piel de la gota tira de cada grano como un muelle hasta que se suelta, y ese trabajo frena. Para su gota, que se apoyaba en 0,5 mm, da sus 3 µN aproximados. La nuestra se apoya en 1,2 mm y recoge casi 2000 granos por centímetro; por eso son 7,9 µN.",
+        "assumed": "Suponemos: 105° para la cera del loto si fuera lisa; una rugosidad de 2; en cera lisa, los dos ángulos del borde a 6° del intermedio, como se midió en teflón; y que el polvo se pega a la cera como al recubrimiento de Geyer, con 0,11 N/m. Bultos y tubitos cuentan juntos como una sola parte.",
+        "left_out": "No se incluye: la rapidez de la gota, su asimetría en la pendiente ni el golpe de la lluvia. Tampoco una gota ya llena de granos: sobre una capa gruesa de suciedad se quedó atascada en los ensayos de Geyer, y entonces hacen falta más gotas. Los granos menores que los huecos entre las puntas pueden quedarse en ellos."
+      },
+      "sweet": {
+        "flat": "Liso no quiere decir limpio. En cera lisa un grano se apoya de lleno y en el modelo el agua pasa de largo. En las puntas solo toca la hoja en unos pocos sitios. En ese mismo lugar la gota tira con toda su piel.",
+        "grain": "A la izquierda, lo que se pega el grano; a la derecha, lo más que tira el agua. El radio R se cancela: no importa el tamaño del grano, solo que toque de verdad menos del 88 % de su apoyo. En la hoja rugosa contamos con un 20 %. Allí el agua podría tirar 4,4 veces más fuerte de lo que se pega el grano; en cera lisa, solo 0,88 veces. Es un margen estrecho: el trabajo de adhesión es solo una estimación. Si fuera algo menor, la gota se llevaría los granos también allí.",
+        "both": "Así que la rugosidad ayuda dos veces: la gota apenas se agarra a la hoja y corre, y la suciedad apenas se agarra a la hoja y se va con ella. Las dos cosas necesitan el aire bajo la gota.",
+        "history": "Al principio muchos no quisieron creer que lo rugoso queda más limpio. El botánico Wilhelm Barthlott cuenta que su trabajo con Christoph Neinhuis fue rechazado varias veces; un revisor escribió que el efecto loto solo existía en la fantasía de los autores. Se publicó en 1997."
+      },
+      "symbols": {
+        "shown": "ángulo con que se apoya la gota",
+        "theta": "ángulo de contacto en cera lisa",
+        "phi": "parte sólida de la superficie bajo la gota",
+        "r": "rugosidad: superficie real entre la planta que ocupa",
+        "FK": "agarre del borde",
+        "kF": "factor de forma, 24/π³ = 0,77",
+        "gamma": "tensión superficial del agua, 0,0728 N/m",
+        "w": "anchura en que se apoya la gota",
+        "Delta": "diferencia de los cosenos en el borde",
+        "advancing": "ángulo de avance, en el borde delantero",
+        "receding": "ángulo de retroceso, en el borde trasero",
+        "alpha": "inclinación a partir de la cual corre la gota",
+        "FS": "agarre por los granos",
+        "rho": "densidad del agua, 998 kg/m³",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "V": "volumen de la gota",
+        "psi": "inclinación de la piel de la gota en ese punto",
+        "along": "camino a lo largo de la piel, desde lo alto",
+        "b": "radio de curvatura en lo alto",
+        "z": "profundidad desde lo alto",
+        "x": "distancia al eje central",
+        "a": "número medido, 3,8",
+        "R": "radio de un grano",
+        "sigma": "parte del apoyo de un grano que toca de verdad",
+        "work": "trabajo de adhesión entre grano y cera, 0,11 N/m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lotus": {
+          "tops": {
+            "title": "Sobre las puntas",
+            "setting": "Todo como al principio de la página.",
+            "reads": "Si el líquido descansa en las puntas, cos θ* = φ (cos θ + 1) − 1.",
+            "why": "Comprueba el ángulo de la gota sobre aire: 170,1°."
+          },
+          "soaked": {
+            "title": "La hoja empapada",
+            "setting": "Rugosa y empapada, lo demás como al principio.",
+            "reads": "Si el líquido toca toda la superficie rugosa, cos θ* = r cos θ.",
+            "why": "Comprueba el ángulo de la gota sin aire: 121,2°."
+          },
+          "air": {
+            "title": "Cuándo se queda solo el aire",
+            "setting": "Todo como al principio de la página.",
+            "reads": "El aire bajo la gota es más favorable en cuanto la rugosidad supera un límite.",
+            "why": "Comprueba ese límite: 3,81."
+          },
+          "dust": {
+            "title": "El agarre por los granos",
+            "setting": "Una gota de 1,95 µL, lo demás como al principio. Se apoya en 0,5 mm, como la de la fuente.",
+            "reads": "Con 0,5 mm de anchura y granos de 25 µm de radio, el polvo retiene la gota con unos 3 µN.",
+            "why": "Comprueba la fuerza que cuesta levantar los granos: 3,25 µN. Se admite un 1 % porque la fuente redondea sus números."
+          },
+          "edge": {
+            "title": "El agarre del borde",
+            "setting": "Todo como al principio de la página.",
+            "reads": "El agarre es factor de forma por tensión superficial por anchura por diferencia de los cosenos; en las puntas, esta sale de la parte sólida.",
+            "why": "Comprueba el agarre de la gota limpia y con él la anchura en que se apoya.",
+            "step": "La anchura se halla por otro camino, con pasos de igual longitud en la piel de la gota en vez de giros iguales: 1,226 mm. Con ella la fórmula da 6,64 µN."
+          },
+          "grain": {
+            "title": "Un grano en cera lisa",
+            "setting": "Cera lisa, lo demás como al principio.",
+            "reads": "Un grano se pega con tres medios por π por su radio por el trabajo de adhesión, por la parte que toca de verdad.",
+            "why": "Comprueba si la gota puede llevarse el grano. Por encima de 1 no puede. Aquí es por poco.",
+            "step": "El agua tira como mucho con todo el contorno del grano por la tensión superficial. El radio se cancela y queda 1,13."
+          }
+        }
+      },
+      "symbols": {
+        "lotus_theta": "ángulo de contacto en cera lisa",
+        "lotus_shown": "ángulo con que se apoya la gota",
+        "lotus_phi": "parte sólida de la superficie bajo la gota",
+        "lotus_r": "rugosidad: superficie real entre la planta que ocupa",
+        "lotus_w": "anchura en que se apoya la gota",
+        "lotus_gamma": "tensión superficial del agua",
+        "lotus_work": "trabajo de adhesión entre grano y cera",
+        "lotus_sigma": "parte del apoyo de un grano que toca de verdad",
+        "lotus_FS": "agarre por los granos",
+        "lotus_k": "constante de muelle de la piel de la gota en un grano",
+        "lotus_FK": "agarre del borde",
+        "lotus_a": "número medido, 3,8",
+        "lotus_R": "radio de un grano"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "driftillusion": {
+      "at": {
+        "wheels": "Une image immobile avec deux roues. Dans chaque anneau, quatre tons se répètent : noir, gris foncé, blanc, gris clair. La roue de droite est l’image en miroir de celle de gauche.",
+        "look": "Regardez le point jaune d’une roue, puis celui de l’autre, et ainsi de suite. Beaucoup voient alors avancer lentement la roue qu’ils ne regardent pas. Tout le monde ne le voit pas aussi bien, et l’effet faiblit avec l’âge.",
+        "history": "Fraser et Wilcox ont décrit de telles images en 1979. Elles sont devenues célèbres avec les « Rotating Snakes » d’Akiyoshi Kitaoka, en 2003. Les roues d’ici sont nos propres dessins, selon le même principe. Ce que vous voyez et réglez reste sur la page."
+      },
+      "view_wheels": "Deux roues faites d’anneaux en noir, deux gris et blanc, celle de droite en miroir, un point jaune au centre de chacune",
+      "view_gone": "Seulement le fond gris avec les deux points jaunes ; les roues ont disparu",
+      "view_map": "Toutes les paires de gris, colorées selon le sens que signale le modèle, avec les zones mesurées et votre paire",
+      "view_row": "Noir, gris, blanc, gris, noir côte à côte ; à chaque frontière, le signal d’un détecteur de mouvement avant et après la courbe ; à droite, la somme",
+      "map": {
+        "first": "premier gris, % de la lumière du blanc",
+        "second": "second gris, %",
+        "along": "roue gauche dans le sens horaire",
+        "against": "roue gauche dans le sens antihoraire",
+        "caption": "Les couleurs montrent ce que signale le modèle, d’autant plus vives que c’est fort. L’anneau est votre paire. En tirets : là où l’illusion était nette en 2017. Losanges : là où elle était la plus forte (à gauche) et là où elle allait faiblement dans l’autre sens (à droite). On n’a mesuré qu’avec le gris le plus foncé en premier."
+      },
+      "row": {
+        "right": "vers la droite",
+        "left": "vers la gauche",
+        "before": "avant",
+        "after": "après",
+        "sum": "Somme"
+      },
+      "play": {
+        "title": "Est-ce que ça tourne ?",
+        "hint": "Laissez votre regard sauter d’un point jaune à l’autre. Ou faites disparaître l’image un instant : à son retour, elle semble souvent bouger.",
+        "blink": "Masquer",
+        "swap": "Échanger",
+        "curve": "Les signaux forts sont",
+        "curves": {
+          "saturating": "comprimés",
+          "straight": "inchangés",
+          "accelerating": "exagérés"
+        },
+        "caption_still": "Les roues sont immobiles, même si elles n’en ont pas l’air. Démarrez pour les faire vraiment tourner, contre l’illusion habituelle.",
+        "caption_turning": "Maintenant, les roues tournent vraiment. Si la roue que vous ne regardez pas semble immobile, vous venez de compenser votre illusion.",
+        "first": "Premier gris",
+        "second": "Second gris",
+        "grey_hint": "Part de la lumière du blanc. Dans la roue de gauche, l’ordre est, dans le sens horaire, noir, premier gris, blanc, second gris.",
+        "turn": "Rotation contraire",
+        "turn_hint": "La vitesse à laquelle les roues tournent vraiment une fois démarrées : pour des valeurs positives, celle de gauche dans le sens antihoraire, celle de droite dans le sens horaire. On a mesuré environ 1 ° par seconde.",
+        "steepness": "Force de la courbe",
+        "steepness_hint": "À quel point les grands signaux sont comprimés ou exagérés. La valeur de départ 3 est supposée, non mesurée.",
+        "along_tile": "Pour",
+        "along_note": "tire la roue gauche dans le sens horaire",
+        "against_tile": "Contre",
+        "against_note": "la tire dans le sens antihoraire",
+        "net_tile": "Ce qui reste",
+        "net_note": "pour moins contre, sans unité",
+        "share_tile": "Part du maximum",
+        "share_note": "par rapport au noir et au gris à 50 % avec la même courbe",
+        "status": {
+          "along": "À {{first}} % et {{second}} %, le modèle signale un mouvement : la roue gauche dans le sens horaire, la droite dans l’autre.",
+          "against": "À {{first}} % et {{second}} %, le modèle signale un mouvement : la roue gauche dans le sens antihoraire, la droite dans le sens horaire.",
+          "straight": "Si les signaux restent tels quels, ils s’annulent dans le modèle, pour toute paire de gris.",
+          "equal": "Les deux gris sont identiques. L’ordre est le même dans les deux sens, et le modèle ne signale rien.",
+          "balanced": "Les deux gris font ensemble 100 %. Les écarts se compensent alors exactement dans le modèle, et il ne signale rien."
+        }
+      },
+      "model": {
+        "intro": "L’œil n’a pas de capteur de mouvement. Le système visuel doit le déduire de luminosités qui changent. Un modèle simple en est le détecteur de mouvement de Hassenstein et Reichardt : il compare ce qu’un endroit voyait il y a un instant avec ce que l’endroit voisin voit maintenant. En 2020, Michael Bach et Lea Atala-Gérard ont placé une rangée de tels détecteurs devant le motif. On retrouve le même détecteur ici :",
+        "detector": "Avant, tous les endroits voient le même gris moyen ; puis le motif apparaît, comme après un clignement. Le détecteur à la frontière de deux cases donne alors la moitié de la différence, ici gauche moins droite. Qu’une valeur positive signifie « vers la droite » est une convention de Bach et Atala-Gérard, fixée pour une forme sombre sur fond clair. Pris à la lettre, comme sur la page en lien, le détecteur donne le signe contraire. Rien n’a bougé, mais le détecteur ne le sait pas.",
+        "curve": "Les signaux forts sont comprimés, comme c’est souvent le cas dans les cellules nerveuses. Bach et Atala-Gérard ont constaté que beaucoup de courbes de ce genre donnent la même image ; celle-ci en est une.",
+        "sum": "Ce n’est qu’après la courbe que l’on additionne les quatre détecteurs d’une répétition. Il reste une comparaison des deux gris : comprimé, un gris perd le moins s’il est à mi-chemin entre le noir et le blanc.",
+        "naught": "Il ne reste rien si les deux gris sont égaux ou s’ils font ensemble du blanc. Sur la carte, ce sont les deux diagonales.",
+        "measured": "Voici comment Atala-Gérard et Bach ont mesuré en 2017 : le disque tournait vraiment, et les participants le réglaient jusqu’à ce qu’il paraisse immobile pendant que leur regard sautait d’un côté à l’autre près de lui. Il fallait environ 1 ° par seconde. L’illusion était nette avec un premier gris de 0 à 25 % et un second de 20 à 75 %, la plus forte vers 20 et 60 %. Vers 70 et 95 %, elle allait faiblement dans l’autre sens.",
+        "fails": "Le modèle dit que les deux zones mesurées vont en sens opposés. Dans quel sens va chacune dépend de la convention de signe. Il ne trouve pas les intensités. Avec les valeurs de départ, il ne donne que 35 % de son signal le plus fort à 20 et 60 %, et 65 % dans l’autre sens à 70 et 95 %. Chez l’être humain, c’est l’inverse. Dans le modèle, l’illusion serait la plus forte avec du noir et 50 %.",
+        "others": "La question n’est pas tranchée. En 1999, Faubert et Herbert ont supposé que le clair et le foncé sont traités à des vitesses différentes. En 2005, Conway et d’autres ont trouvé dans le cortex visuel de macaques des cellules qui répondent à de telles paires immobiles comme si elles bougeaient. En 2025, George Mather et Patrick Cavanagh ont objecté que ces retards sont bien plus courts que l’illusion, qui dure des secondes. Pour eux, la cause est la pupille : après un clignement ou un saut du regard, elle se resserre puis s’élargit lentement, et la lumière sur la rétine change avec elle."
+      },
+      "symbols": {
+        "x": "signal d’un détecteur, sans unité",
+        "gl": "lumière de la case de gauche, 0 noir, 1 blanc",
+        "gr": "lumière de la case de droite",
+        "half": "le gris moyen d’avant",
+        "f": "signal après la courbe",
+        "k": "force de la courbe, sans unité",
+        "D": "ce qui reste après l’addition ; positif : dans l’ordre noir, premier gris, blanc, second gris",
+        "S": "ce qu’un gris apporte à son sens",
+        "g1": "lumière du premier gris, de 0 à 1",
+        "g2": "lumière du second gris, de 0 à 1",
+        "g12": "lumière des deux gris",
+        "inverse": "signal après la courbe inverse",
+        "n": "nombre envoyé à l’écran, de 0 à 255",
+        "g": "part de la lumière du blanc"
+      },
+      "computed": {
+        "solved": "Ici, tout est calculé directement, sans pas de temps : quatre différences, une courbe, une somme. Pour la carte, on le fait pour 400 paires de gris.",
+        "inverse": "« Exagérés » désigne la courbe inverse : elle rend les signaux forts encore plus forts en proportion. Dans le modèle, chaque sens s’inverse alors.",
+        "screen": "Pour qu’un gris émette vraiment cette part de la lumière du blanc, il est converti selon la norme d’écran sRGB. Tout près du noir, un segment droit remplace la puissance. Si votre écran n’est pas tout à fait juste, les parts ne le sont pas non plus.",
+        "left_out": "Laissés de côté : le saut du regard lui-même (ici, le motif apparaît à partir du gris ; Bach et Atala-Gérard ont aussi calculé avec des motifs décalés), les couleurs, qui peuvent encore renforcer l’effet, la vision plus grossière au bord du champ visuel et la vitesse apparente de la rotation."
+      },
+      "sweet": {
+        "trick": "L’astuce est dans l’ordre des tons. Avec des gris à 20 et 60 % et le signe convenu, deux détecteurs tirent vers la gauche, avec 0,10 et 0,40, et deux vers la droite, avec 0,20 et 0,30. Cela fait 0,5 des deux côtés, et il en va ainsi pour toute paire de gris. Additionnés tels quels, ils signalent donc : immobile.",
+        "caption": "Quatre détecteurs aux quatre frontières, pour vos gris et votre courbe. Barres vides : avant la courbe. Barres pleines : après. Tout à droite, la somme.",
+        "why": "Quand on comprime les signaux forts, c’est le 0,40 qui perd le plus. Avec les valeurs de départ, il reste 0,93 à gauche et 1,02 à droite. Ensemble, les détecteurs signalent un mouvement qui n’existe pas. Échangez les deux gris, et cela va dans l’autre sens. Dans les images ordinaires, de telles erreurs pointent dans toutes les directions ; ici, elles vont toutes dans le même sens de rotation."
+      }
+    },
+    "checks": {
+      "cases": {
+        "driftillusion": {
+          "straight": {
+            "title": "Sans courbe, il ne reste rien",
+            "setting": "Signaux forts « inchangés », 20 et 60 %.",
+            "reads": "Si la courbe est une droite, la somme des quatre détecteurs se réduit à zéro.",
+            "why": "Vérifie que, dans le modèle, l’illusion vient de la seule courbe. Aucune paire de gris n’y suffit."
+          },
+          "valley": {
+            "title": "25 et 75 % : la vallée",
+            "setting": "25 et 75 %, sinon les valeurs de départ.",
+            "reads": "Pour cette paire, la somme est nulle pour des raisons de symétrie.",
+            "why": "Vérifie la frontière entre les deux sens. Ici, la courbe comprime autant des deux côtés."
+          },
+          "opposite": {
+            "title": "70 et 95 % : dans l’autre sens",
+            "setting": "70 et 95 %, sinon les valeurs de départ.",
+            "reads": "On y a mesuré une illusion plus faible en sens contraire ; −1 veut dire dans l’autre sens.",
+            "why": "Vérifie sur une mesure que les deux zones vont en sens opposés. Le modèle ne trouve pas l’intensité."
+          },
+          "as_strong": {
+            "title": "Les deux sens aussi forts",
+            "setting": "50 et 100 %, sinon les valeurs de départ.",
+            "reads": "Le modèle prédit la même intensité maximale pour la rotation contraire.",
+            "why": "Vérifie la plus grande valeur du sens contraire par rapport à celle du sens habituel. Chez l’être humain, la rotation contraire est nettement plus faible ; c’est une faiblesse du modèle."
+          },
+          "accelerating": {
+            "title": "Exagérés : sens contraire",
+            "setting": "Signaux forts « exagérés », 20 et 60 %.",
+            "reads": "Une courbe de plus en plus raide inverse le signe ; −1 veut dire dans l’autre sens.",
+            "why": "Vérifie que c’est la façon dont la courbe se plie qui compte."
+          },
+          "by_hand": {
+            "title": "Les valeurs de départ à la main",
+            "setting": "20 et 60 %, signaux comprimés, force 3.",
+            "reads": "Quatre signaux passés par l’arc tangente, puis additionnés.",
+            "why": "Vérifie à la calculatrice, en radians, le nombre qui reste sur la page.",
+            "step": "Les différences sont 0,1, 0,4, 0,2 et 0,3. Fois 3, cela fait 0,3, 1,2, 0,6 et 0,9. On prend l’arc tangente, les deux dernières en plus, les deux premières en moins, le tout divisé par arctan 3 : 0,0846."
+          }
+        }
+      },
+      "symbols": {
+        "driftillusion_D": "somme des quatre détecteurs",
+        "driftillusion_f": "signal après la courbe",
+        "driftillusion_sgn": "sens : 1 l’habituel, −1 l’autre",
+        "driftillusion_Dg": "somme pour le premier gris g₁ et le second gris g₂"
+      }
+    }
+  }
+}

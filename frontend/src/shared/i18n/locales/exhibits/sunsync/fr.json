@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "sunsync": {
+      "at": {
+        "globe": "Passez autour d’un globe un cerceau qui survole les deux pôles, et portez le tout en cercle autour d’une lampe sans tourner le cerceau. D’abord il pointe vers la lampe. Un quart de tour plus loin, il est en travers, au-dessus du soir et du matin.",
+        "satellite": "Il en irait de même de l’orbite d’un satellite si la Terre était une boule parfaite : elle garderait sa direction par rapport aux étoiles, et le satellite passerait chaque jour à une autre heure. Pourtant, beaucoup de satellites qui photographient la Terre passent toujours à la même heure locale. Essayez ici comment. Tout est calculé, non mesuré."
+      },
+      "view_scene": "À gauche la Terre sur son chemin autour du Soleil avec l’orbite du satellite, à droite la Terre vue d’en haut avec l’orbite comme aiguille d’horloge",
+      "view_lap": "Diagramme : l’heure locale sous le satellite pendant un tour, selon la latitude",
+      "view_tilt": "Diagramme : l’inclinaison à laquelle l’heure reste, selon l’altitude de l’orbite",
+      "drawing": {
+        "sun": "Soleil",
+        "day": "Jour {{day}}",
+        "equator": "À l’équateur : {{time}}"
+      },
+      "chart": {
+        "latitude": "latitude",
+        "local": "heure locale (h)",
+        "lap_caption": "Un tour : quelle heure locale il est sous le satellite. En gris, la nuit telle qu’elle est à l’équinoxe. En tirets, votre latitude ; les points sont les deux passages.",
+        "tilt": "inclinaison sur l’équateur",
+        "height": "altitude au-dessus du sol (km)",
+        "end": "fin à {{km}} km",
+        "tilt_caption": "À cette inclinaison, l’heure ne bouge plus dans le modèle. 90° veut dire droit au-dessus des pôles. Plus l’orbite est haute, plus le renflement agit faiblement et plus elle doit pencher. Le point est Sentinel-2 avec son inclinaison réelle."
+      },
+      "play": {
+        "title": "Incliner l’orbite",
+        "hint": "Laissez passer une année. Droit au-dessus des pôles, le satellite passe chaque jour un peu plus tôt. Cherchez l’inclinaison à laquelle l’heure ne bouge plus.",
+        "caption": "À gauche l’année, les mois passés en pâle. À droite la Terre vue du nord, le Soleil toujours à gauche, autour l’heure locale. Le gros point montre où l’orbite franchit l’équateur vers le sud, l’anneau du cadran où elle le faisait le premier jour. 15 jours passent en une seconde ; le satellite lui-même est dessiné bien trop lent.",
+        "tilt": "Inclinaison",
+        "tilt_hint": "Par rapport à l’équateur. 0° est dans l’équateur, 90° passe droit au-dessus des pôles. Au-delà, le satellite vole contre le sens de rotation de la Terre.",
+        "height": "Altitude",
+        "height_hint": "Au-dessus de l’équateur. Plus c’est haut, plus un tour dure et moins l’orbite sent le renflement de la Terre.",
+        "hour": "Heure du premier jour",
+        "hour_hint": "Heure locale à laquelle le satellite franchit l’équateur vers le sud. 10,5 h veut dire 10:30.",
+        "day": "Jours depuis le départ",
+        "latitude": "Votre latitude",
+        "latitude_hint": "Au nord de l’équateur positive, au sud négative. Le 47e parallèle passe par le milieu de la Suisse.",
+        "orbit": "Orbite",
+        "orbits": {
+          "polar": "Par les pôles",
+          "sentinel": "Sentinel-2",
+          "station": "Station spatiale"
+        },
+        "fit": "Ajuster l’inclinaison",
+        "lat_n": "{{n}}° nord",
+        "lat_s": "{{n}}° sud",
+        "lat_0": "{{n}}° (équateur)",
+        "place_line": "À {{place}}, il passe vers le sud à {{south}} heure locale, vers le nord à {{north}}.",
+        "place_none": "Cette orbite ne franchit jamais {{place}}.",
+        "node_tile": "L’orbite tourne par jour",
+        "slip_tile": "L’heure se décale par jour",
+        "year_tile": "… et par an",
+        "sync_tile": "Inclinaison voulue",
+        "lap_tile": "Un tour",
+        "laps_tile": "Tours par jour",
+        "status": {
+          "exact": "L’heure reste : dans ce modèle, le satellite passe toute l’année à la même heure locale.",
+          "kept": "L’heure reste presque : dans ce modèle, elle ne se décale que de {{min}} minutes en un an.",
+          "early_round": "Chaque jour, le satellite passe {{min}} minutes plus tôt. Après {{days}} jours, il a fait le tour du cadran de 24 heures.",
+          "late_round": "Chaque jour, le satellite passe {{min}} minutes plus tard. Après {{days}} jours, il a fait le tour du cadran de 24 heures.",
+          "early": "Chaque jour, le satellite passe {{min}} minutes plus tôt, ce qui fait {{hours}} heures en un an.",
+          "late": "Chaque jour, le satellite passe {{min}} minutes plus tard, ce qui fait {{hours}} heures en un an.",
+          "none": "À cette altitude, aucune inclinaison ne garde l’heure dans le modèle.",
+          "flat": "Cette orbite est dans l’équateur. Le satellite ne le franchit jamais : il n’y a donc pas d’heure à garder."
+        }
+      },
+      "model": {
+        "intro": "L’heure locale est l’angle par rapport au Soleil : 15° font une heure. Comme la Terre tourne autour du Soleil, celui-ci fait en un an le tour des étoiles, un peu moins d’un degré par jour. Une orbite qui garde sa direction par rapport aux étoiles prend donc chaque jour ce degré de retard. Pour que l’heure reste, l’orbite doit tourner aussi.",
+        "turns": "Voilà à quelle vitesse le renflement de la Terre fait tourner l’orbite. Plus elle est basse et proche de l’équateur, plus vite ; droit au-dessus des pôles, pas du tout.",
+        "sides": "Le signe compte. Si le satellite vole dans le sens de la rotation terrestre, l’orbite tourne vers l’ouest, du mauvais côté. Au-delà de 90° seulement, elle tourne vers l’est, à la suite du Soleil.",
+        "sync": "À cette inclinaison, l’orbite tourne aussi vite que le Soleil avance.",
+        "numbers": "À 600 km d’altitude, c’est 97,8°, à 800 km 98,6°. Plus haut, le renflement agit plus faiblement et l’orbite doit pencher davantage. À 5974 km, elle serait dans l’équateur, à 180°. Plus haut encore, aucune orbite circulaire ne tient le rythme dans ce modèle.",
+        "slip": "Voilà comment se décale l’heure du passage à l’équateur. Si l’orbite ne tourne pas, le satellite passe chaque jour 3,9 minutes plus tôt, 2 heures en un mois, 24 en un an.",
+        "along": "Inclinée veut dire aussi qu’en chemin le satellite franchit d’autres méridiens. C’est l’angle entre un lieu et le point où le satellite franchit l’équateur.",
+        "places": "Dix heures et demie ne vaut donc qu’à l’équateur. Au-dessus du 47e parallèle, à l’inclinaison voulue, il est 11:07 et, la nuit, en route vers le nord, 21:53. Mais ces heures aussi restent toute l’année. Chaque latitude a les siennes.",
+        "real": "Un vrai satellite a besoin de plus que cette seule inclinaison. Même là-haut, l’air le freine encore un peu, la Lune et le Soleil l’attirent, et la Terre n’est pas irrégulière qu’à l’équateur. Ces satellites ont donc des propulseurs pour corriger leur orbite. Sentinel-2 vole à 98,62° ; dans ce modèle, ce serait 98,54°.",
+        "gyroscope": "Pourquoi une chose qui tourne s’écarte de côté au lieu de basculer :",
+        "analemma": "Il s’agit de l’heure d’une horloge régulière. Un cadran solaire avance parfois et retarde parfois :",
+        "geostation": "Un satellite qui ne passe pas à la même heure, mais ne s’en va jamais :"
+      },
+      "symbols": {
+        "node": "vitesse à laquelle le plan de l’orbite tourne autour de l’axe terrestre, positive vers l’est",
+        "J2": "mesure du renflement de la Terre, 0,00108",
+        "R": "rayon de la Terre à l’équateur",
+        "a": "rayon de l’orbite, depuis le centre de la Terre",
+        "n": "vitesse angulaire du satellite",
+        "i": "inclinaison de l’orbite sur l’équateur",
+        "i_sun": "inclinaison à laquelle l’heure reste",
+        "t": "heure locale du passage de l’équateur vers le sud",
+        "t0": "la même heure le premier jour",
+        "sun": "vitesse du Soleil devant les étoiles, 0,9856° par jour",
+        "d": "jours depuis le départ",
+        "Delta": "angle entre les méridiens du lieu et du passage, positif vers l’est ; 15° font une heure",
+        "phi": "latitude du lieu, positive vers le nord",
+        "mu": "attraction de la Terre : constante de gravitation fois masse",
+        "h": "altitude au-dessus de l’équateur"
+      },
+      "computed": {
+        "closed": "Aucune orbite n’est suivie pas à pas ici. La formule ci-dessus donne déjà la moyenne sur un tour : sur une partie du tour, le renflement fait tourner l’orbite davantage, sur une autre pas du tout. L’altitude et l’inclinaison donnent la vitesse de l’orbite, et celle-ci l’heure de chaque jour.",
+        "lap": "La vitesse du satellite découle de l’altitude. À 786 km, un tour dure 100,6 minutes, soit 14,3 tours par jour.",
+        "left_out": "Laissés de côté : le freinage par l’air, l’attraction de la Lune et du Soleil, les irrégularités plus fines de la Terre et les orbites qui ne sont pas des cercles. Pour vérifier, l’attraction de la Terre aplatie a été calculée pas à pas pour trois orbites sur 15 tours : la formule s’en écarte de moins d’un demi pour cent."
+      },
+      "sweet": {
+        "why": "L’astuce, c’est de mettre l’orbite de travers exprès. La Terre est plus épaisse à l’équateur, et ce renflement tire le satellite un peu vers l’équateur, des deux côtés. Un disque au repos basculerait ainsi dans l’équateur. Le satellite qui tourne se comporte comme un gyroscope : son orbite garde son inclinaison et tourne lentement autour de l’axe de la Terre.",
+        "tilt": "Il faut un tour par an, un peu moins d’un degré par jour. À 786 km, il suffit dans le modèle d’une orbite inclinée de 8,5° au-delà des pôles. Le satellite n’y dépense pas de carburant : c’est la Terre qui fait tourner. Mais il faut être précis : un degré d’écart décale l’heure de 2,8 heures en un an.",
+        "light": "Cela en vaut la peine, car la lumière tombe alors presque de la même façon sur toutes les images d’un lieu ; seule la saison la change encore. Sentinel-2 passe à 10:30, car le Soleil est alors assez haut et il y a souvent encore peu de nuages. D’autres satellites suivent le crépuscule et ont presque toujours du soleil sur leurs cellules solaires. Une station spatiale à 400 km, inclinée de 51,6°, ne suit aucune horloge : elle passe chaque jour 24 minutes plus tôt et boucle le tour en 60 jours.",
+        "earthbulge": "D’où vient le renflement de la Terre :"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunsync_i": "inclinaison de l’orbite sur l’équateur",
+        "sunsync_a": "rayon de l’orbite, depuis le centre de la Terre",
+        "sunsync_R": "rayon de la Terre à l’équateur",
+        "sunsync_n": "vitesse angulaire du satellite",
+        "sunsync_J2": "mesure du renflement de la Terre, 0,00108",
+        "sunsync_mu": "attraction de la Terre : constante de gravitation fois masse",
+        "sunsync_T": "durée d’un tour",
+        "sunsync_node": "vitesse à laquelle le plan de l’orbite tourne autour de l’axe terrestre, positive vers l’est",
+        "sunsync_sun": "vitesse du Soleil devant les étoiles, 0,9856° par jour",
+        "sunsync_Delta": "angle entre les méridiens du lieu et du passage, positif vers l’est ; 15° font une heure",
+        "sunsync_t": "heure locale du passage de l’équateur vers le sud"
+      },
+      "cases": {
+        "sunsync": {
+          "sentinel": {
+            "title": "L’inclinaison de Sentinel-2",
+            "setting": "Altitude 786 km, inclinaison 98,62°, départ à 10:30.",
+            "reads": "Copernicus indique 98,62° pour le satellite. La formule de la page trouve 98,54° pour son altitude.",
+            "why": "Confronte le modèle à un vrai satellite. Le modèle ne connaît que le renflement de la Terre, pas ses irrégularités plus fines ; 0,2 % est donc admis."
+          },
+          "wikipedia": {
+            "title": "L’exemple de Wikipédia",
+            "setting": "Altitude 822 km, soit 7200 km du centre de la Terre.",
+            "reads": "Pour un rayon de 7200 km, une inclinaison de 98,7° garde l’heure.",
+            "why": "Confronte la formule de l’inclinaison voulue à un autre calcul."
+          },
+          "lap": {
+            "title": "Quatorze tours par jour",
+            "setting": "Altitude 894 km, inclinaison 99°.",
+            "reads": "Un tableau du Jet Propulsion Laboratory donne pour 893,79 km un tour de 6171,43 s.",
+            "why": "La vitesse à laquelle l’orbite tourne dépend de celle du satellite. Ici, celle-ci est vérifiée seule."
+          },
+          "westward": {
+            "title": "Le mauvais sens",
+            "setting": "Altitude 800 km, inclinaison 56°.",
+            "reads": "Wikipédia, « Nodal precession » : l’orbite tourne de 3,683° par jour vers l’ouest.",
+            "why": "Vérifie la vitesse et le signe pour une orbite qui vole avec la Terre. La source arrondit en chemin."
+          },
+          "limit": {
+            "title": "Pas plus haut",
+            "setting": "Altitude 5974 km, inclinaison 179°.",
+            "reads": "À partir de 12 352 km du centre de la Terre, aucune orbite circulaire ne garde plus l’heure.",
+            "why": "Vérifie la fin de la courbe, où même la meilleure inclinaison ne suffit plus."
+          },
+          "latitude": {
+            "title": "L’heure au-dessus du 47e parallèle",
+            "setting": "Altitude 786 km, inclinaison 98,62°, départ à 10:30, latitude 47.",
+            "reads": "En route vers le sud, il y est 11,12 h, soit 11:07.",
+            "why": "La page suit le satellite sur son cercle. Ici, le triangle sur la sphère arrive au même résultat.",
+            "step": "L’orbite, l’équateur et le méridien du lieu forment un triangle rectangle sur la sphère. Avec tan a = tan A · sin b, a = 47° et A = 180° − 98,62° = 81,38°, on a sin b = 0,1626 et b = 9,36°. À 15° par heure, cela fait 0,62 h après dix heures et demie."
+          }
+        }
+      }
+    }
+  }
+}

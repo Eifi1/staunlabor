@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "lotus": {
+      "at": {
+        "leaf": "Une feuille de lotus poussiéreuse, un peu inclinée, et dessus une goutte d’eau. Elle est posée là comme une perle. Lâchez-la : elle roule vers le bas, et derrière elle la feuille est propre.",
+        "you": "Inclinez la feuille, changez la goutte et, pour comparer, posez-la sur de la cire lisse ou enfoncez l’eau entre les pointes de la feuille. Quand la goutte part-elle, et que devient la poussière ?"
+      },
+      "view_scene": "Une feuille inclinée vue de côté, avec une goutte d’eau et des grains de poussière",
+      "view_contact": "Très agrandi : ce qu’il y a sous la goutte",
+      "view_chart": "L’inclinaison à partir de laquelle la goutte part, selon la part solide sous elle, pour trois surfaces",
+      "play": {
+        "title": "À quelle inclinaison la goutte part-elle ?",
+        "hint": "Choisissez une surface et une inclinaison, puis lancez la goutte. Elle ne se lance que si l’inclinaison suffit.",
+        "surface": "Surface",
+        "surfaces": {
+          "air": "rugueuse, avec air",
+          "wet": "rugueuse, trempée",
+          "smooth": "cire lisse"
+        },
+        "tilt": "Inclinaison de la feuille",
+        "tilt_hint": "0° est horizontal, 90° vertical.",
+        "volume": "Taille de la goutte",
+        "volume_hint": "10 µL forment une boule de 2,7 mm de diamètre.",
+        "share": "Part solide sous la goutte",
+        "share_hint": "Cette part de la surface est faite de pointes, le reste est de l’air. Ne compte que sur la feuille rugueuse avec air.",
+        "wax": "Angle de contact sur cire lisse",
+        "wax_hint": "L’angle sous lequel l’eau se tient sur la matière lisse. Jusqu’à 90°, elle s’insinue dans les creux et l’air est perdu.",
+        "roughness": "Rugosité",
+        "roughness_hint": "Combien de fois la surface réelle est plus grande que son emprise au sol. Ne compte que si la feuille est trempée.",
+        "dirty": "Poussière sur la feuille",
+        "dirty_hint": "Une couche lâche de grains de 50 µm de diamètre.",
+        "status": {
+          "crept": "Avec cet angle de contact, l’eau s’insinue entre les pointes ; la feuille est trempée.",
+          "sticks": "La goutte tient si fort qu’elle reste même sur une feuille verticale.",
+          "holds": "La goutte reste en place. Elle ne part qu’à partir de {{roll}}° ; l’inclinaison est de {{tilt}}°.",
+          "runs": "La goutte part à partir de {{roll}}° ; l’inclinaison est de {{tilt}}°.",
+          "washes": "La goutte part à partir de {{roll}}° ; l’inclinaison est de {{tilt}}°. Elle soulève les grains sur son chemin et les emporte.",
+          "smears": "La goutte part à partir de {{roll}}° ; l’inclinaison est de {{tilt}}°. Elle mouille la feuille en passant. Ce que deviennent les grains, le modèle ne le calcule pas ici.",
+          "leaves": "La goutte part à partir de {{roll}}° ; l’inclinaison est de {{tilt}}°. Dans ce modèle, elle laisse les grains sur place : ils adhèrent à la cire un peu plus fort que l’eau ne peut tirer."
+        },
+        "tiles": "Quelques chiffres",
+        "roll_tile": "Part à partir de",
+        "roll_never": "reste même sur une feuille verticale",
+        "angle_tile": "Angle de la goutte",
+        "base_tile": "Largeur au sol",
+        "weight_tile": "Poids",
+        "hold_tile": "Retenue du bord",
+        "dirt_tile": "Retenue par les grains",
+        "grip_tile": "Adhérence d’un grain",
+        "grip_note": "face à la plus forte traction de l’eau",
+        "grains_tile": "Grains sur son chemin",
+        "grains_note": "par centimètre, en couche lâche",
+        "air_tile": "L’air reste de lui-même",
+        "air_note": "seulement dès cette rugosité",
+        "air_never": "jamais avec cet angle de contact"
+      },
+      "scene": {
+        "tilt": "Inclinaison {{tilt}}°",
+        "from": "part à partir de {{roll}}°",
+        "never": "reste même à la verticale",
+        "caption": "La taille et la forme de la goutte sont calculées, pour une feuille horizontale. Les grains sont six fois trop gros et bien trop peu nombreux. La vitesse de la goutte n’est pas calculée."
+      },
+      "contact": {
+        "water": "Eau",
+        "air": "Air",
+        "leaf": "Feuille",
+        "wax": "Cire lisse",
+        "caption": "Sous la goutte, très agrandi. Vues d’en haut, les pointes occupent la part choisie ; dans cette coupe, elles sont donc plus larges. Leur hauteur n’est que dessinée."
+      },
+      "chart": {
+        "air": "Rugueuse, air sous la goutte",
+        "wet": "Rugueuse, trempée",
+        "smooth": "Cire lisse",
+        "stays": "reste toujours",
+        "no_air": "pas d’air",
+        "axis": "part solide sous la goutte",
+        "caption": "Inclinaison à partir de laquelle cette goutte part. La courbe vaut pour la feuille rugueuse avec air et s’arrête là où la goutte reste même à la verticale. Le point est votre réglage."
+      },
+      "model": {
+        "intro": "Une goutte touche son support sous un angle, mesuré à travers l’eau. Plus cet angle de contact est grand, plus la goutte ressemble à une boule. Sur les matières lisses, l’eau ne dépasse pas environ 120°. La feuille de lotus fait mieux, parce qu’elle est rugueuse : elle a de minuscules bosses, et sur elles des tubules de cire plus fins encore.",
+        "tops": "Si la goutte ne repose que sur les pointes, celles-ci forment la part solide φ, et le reste sous elle est de l’air. Avec 2 % et 105°, l’angle monte à 170°. C’est la formule de Cassie et Baxter.",
+        "soaked": "Si l’eau remplit aussi les creux, c’est la formule de Wenzel qui vaut : la rugosité r ne fait que renforcer ce que la cire fait déjà. Avec r = 2, les 105° ne deviennent que 121°.",
+        "which": "À elles seules, ces formules ne disent pas quel cas se produit. De lui-même, l’air ne resterait ici qu’à partir d’une rugosité de 3,8. En dessous, la feuille trempée serait l’état le plus favorable, mais il faut d’abord y enfoncer l’eau. Jusque-là, la goutte repose sur de l’air.",
+        "edge": "Ce qui retient une goutte, c’est son bord. Devant, il n’avance que s’il est plus raide que l’angle d’avancée ; derrière, il ne lâche que s’il est plus plat que l’angle de reculée. La retenue est d’autant plus faible que la base de la goutte est étroite et que ces deux angles sont proches. Sur les pointes, les deux sont vrais.",
+        "roll": "La goutte part dès que la part de son poids qui tire vers le bas de la feuille l’emporte sur la retenue du bord et sur celle des grains.",
+        "numbers": "La goutte de 10 µL pèse 98 µN. Sur la feuille, elle ne repose que sur 1,2 mm, sur la cire lisse sur 3,1 mm. Sur la feuille, elle part à partir de 8,6°, sans poussière dès 3,9°, sur la cire lisse seulement à partir de 20,8°. Si la feuille est trempée, il faut même 37,2° : la rugosité sans air aggrave les choses. Les petites gouttes ont plus de mal : sur la feuille poussiéreuse, 1 µL ne part qu’à partir de 25°, 50 µL dès 4,2°.",
+        "real": "Le modèle demande plutôt trop d’inclinaison. Sur des piliers qui occupent un seizième de la surface, Geyer et ses coauteurs ont mesuré 9° à 10° pour 6 µL ; le modèle donne 14°. Pour la feuille de lotus, on cite environ 3° et des angles de 162° à 164°. Qu’une goutte propre parte ici dès 3,9° ne prouve rien : la part de 2 % a été choisie pour cela. Sur la vraie feuille, les bosses sont de hauteurs différentes et lâchent l’eau l’une après l’autre, ce qui retient moins.",
+        "to_rainwindow": "Pourquoi les petites gouttes restent sur la vitre :",
+        "to_waterstrider": "Qui se tient sur des pattes que l’eau ne mouille pas :"
+      },
+      "computed": {
+        "intro": "D’abord vient la forme de la goutte. Même avec un angle proche de 180°, elle ne repose pas sur un point, car son poids l’aplatit. On suit son flanc du sommet au bord en 120 pas, et on resserre la courbure du sommet jusqu’à ce que le volume soit juste.",
+        "shape": "L’équation de Young et Laplace : plus on descend sous le sommet, plus la pression est élevée et plus la courbure est forte.",
+        "spread": "La différence des cosinus sur les pointes, d’après Reyssat et Quéré, dont les mesures ont donné a = 3,8. Nous ne connaissons leur travail que par ce qu’en disent d’autres. La formule convient jusqu’à une part d’environ 40 %.",
+        "dirt": "Pour les grains, nous calculons comme Geyer et ses coauteurs : la peau de la goutte tire sur chaque grain comme un ressort jusqu’à ce qu’il se détache, et ce travail freine. Pour leur goutte, posée sur 0,5 mm, cela donne leurs 3 µN environ. La nôtre repose sur 1,2 mm et ramasse près de 2000 grains par centimètre ; cela fait donc 7,9 µN.",
+        "assumed": "Nous supposons : 105° pour la cire du lotus si elle était lisse ; une rugosité de 2 ; sur la cire lisse, les deux angles du bord à 6° de celui du milieu, comme mesuré sur du téflon ; et que la poussière adhère à la cire comme au revêtement de Geyer, avec 0,11 N/m. Bosses et tubules comptent ensemble comme une seule part.",
+        "left_out": "Laissés de côté : la vitesse de la goutte, sa dissymétrie sur la pente et le choc de la pluie. Il manque aussi une goutte déjà couverte de grains : sur une couche épaisse de saleté, elle est restée bloquée dans les essais de Geyer, et il faut alors d’autres gouttes. Des grains plus petits que les intervalles entre les pointes peuvent y rester pris."
+      },
+      "sweet": {
+        "flat": "Lisse ne veut pas dire propre. Sur la cire lisse, un grain est bien à plat, et dans le modèle, l’eau passe à côté. Sur les pointes, il ne touche la feuille qu’en quelques endroits. Au même endroit, la goutte tire avec toute sa peau.",
+        "grain": "À gauche, l’adhérence du grain ; à droite, la plus forte traction de l’eau. Le rayon R se simplifie : la taille du grain n’importe pas, il suffit que moins de 88 % de son appui touche vraiment. Sur la feuille rugueuse, nous comptons 20 %. L’eau pourrait y tirer 4,4 fois plus fort que le grain n’adhère, sur la cire lisse seulement 0,88 fois. C’est serré : le travail d’adhésion n’est qu’une estimation. S’il était un peu plus faible, la goutte emporterait les grains là aussi.",
+        "both": "La rugosité aide donc deux fois : la goutte n’adhère presque pas à la feuille et file, la saleté n’adhère presque pas à la feuille et part avec elle. Les deux ont besoin de l’air sous la goutte.",
+        "history": "Au début, beaucoup n’ont pas voulu croire que ce qui est rugueux reste plus propre. Le botaniste Wilhelm Barthlott raconte que son article avec Christoph Neinhuis a été refusé plusieurs fois ; un relecteur a écrit que l’effet lotus n’existait que dans l’imagination des auteurs. Il a paru en 1997."
+      },
+      "symbols": {
+        "shown": "angle sous lequel la goutte se tient",
+        "theta": "angle de contact sur la cire lisse",
+        "phi": "part solide de la surface sous la goutte",
+        "r": "rugosité : surface réelle divisée par son emprise au sol",
+        "FK": "retenue du bord",
+        "kF": "facteur de forme, 24/π³ = 0,77",
+        "gamma": "tension superficielle de l’eau, 0,0728 N/m",
+        "w": "largeur sur laquelle la goutte repose",
+        "Delta": "différence des cosinus au bord",
+        "advancing": "angle d’avancée, au bord avant",
+        "receding": "angle de reculée, au bord arrière",
+        "alpha": "inclinaison à partir de laquelle la goutte part",
+        "FS": "retenue par les grains",
+        "rho": "masse volumique de l’eau, 998 kg/m³",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "V": "volume de la goutte",
+        "psi": "pente de la peau de la goutte à cet endroit",
+        "along": "chemin le long de la peau, depuis le sommet",
+        "b": "rayon de courbure au sommet",
+        "z": "profondeur sous le sommet",
+        "x": "distance à l’axe central",
+        "a": "nombre mesuré, 3,8",
+        "R": "rayon d’un grain",
+        "sigma": "part de l’appui d’un grain qui touche vraiment",
+        "work": "travail d’adhésion entre le grain et la cire, 0,11 N/m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lotus": {
+          "tops": {
+            "title": "Sur les pointes",
+            "setting": "Tout comme au début de la page.",
+            "reads": "Si le liquide repose sur les pointes, cos θ* = φ (cos θ + 1) − 1.",
+            "why": "Vérifie l’angle de la goutte sur l’air : 170,1°."
+          },
+          "soaked": {
+            "title": "La feuille trempée",
+            "setting": "Rugueuse et trempée, le reste comme au début.",
+            "reads": "Si le liquide touche toute la surface rugueuse, cos θ* = r cos θ.",
+            "why": "Vérifie l’angle de la goutte sans air : 121,2°."
+          },
+          "air": {
+            "title": "Quand l’air reste de lui-même",
+            "setting": "Tout comme au début de la page.",
+            "reads": "L’air sous la goutte est plus favorable dès que la rugosité dépasse une limite.",
+            "why": "Vérifie cette limite : 3,81."
+          },
+          "dust": {
+            "title": "La retenue par les grains",
+            "setting": "Une goutte de 1,95 µL, le reste comme au début. Elle repose sur 0,5 mm, comme celle de la source.",
+            "reads": "Avec 0,5 mm de largeur et des grains de 25 µm de rayon, la poussière retient la goutte avec environ 3 µN.",
+            "why": "Vérifie la force que coûte le décollement des grains : 3,25 µN. On admet 1 %, car la source arrondit ses nombres."
+          },
+          "edge": {
+            "title": "La retenue du bord",
+            "setting": "Tout comme au début de la page.",
+            "reads": "La retenue est le facteur de forme fois la tension superficielle fois la largeur fois la différence des cosinus ; sur des pointes, celle-ci découle de la part solide.",
+            "why": "Vérifie la retenue de la goutte propre et, avec elle, la largeur sur laquelle elle repose.",
+            "step": "La largeur est trouvée d’une seconde manière, par pas de longueur égale le long de la peau au lieu de rotations égales : 1,226 mm. Avec elle, la formule donne 6,64 µN."
+          },
+          "grain": {
+            "title": "Un grain sur la cire lisse",
+            "setting": "Cire lisse, le reste comme au début.",
+            "reads": "Un grain adhère avec trois demis fois π fois son rayon fois le travail d’adhésion, fois la part qui touche vraiment.",
+            "why": "Vérifie si la goutte peut emporter le grain. Au-dessus de 1, elle ne le peut pas. Ici, c’est de peu.",
+            "step": "L’eau tire au plus avec tout le tour du grain fois la tension superficielle. Le rayon se simplifie, il reste 1,13."
+          }
+        }
+      },
+      "symbols": {
+        "lotus_theta": "angle de contact sur la cire lisse",
+        "lotus_shown": "angle sous lequel la goutte se tient",
+        "lotus_phi": "part solide de la surface sous la goutte",
+        "lotus_r": "rugosité : surface réelle divisée par son emprise au sol",
+        "lotus_w": "largeur sur laquelle la goutte repose",
+        "lotus_gamma": "tension superficielle de l’eau",
+        "lotus_work": "travail d’adhésion entre le grain et la cire",
+        "lotus_sigma": "part de l’appui d’un grain qui touche vraiment",
+        "lotus_FS": "retenue par les grains",
+        "lotus_k": "raideur de la peau de la goutte sur un grain",
+        "lotus_FK": "retenue du bord",
+        "lotus_a": "nombre mesuré, 3,8",
+        "lotus_R": "rayon d’un grain"
+      }
+    }
+  }
+}

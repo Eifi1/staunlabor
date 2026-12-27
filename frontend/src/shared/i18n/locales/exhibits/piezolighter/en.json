@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "piezolighter": {
+      "at": {
+        "lighter": "Many gas lighters and grill igniters have no battery and no flint. Pressing the button tensions a spring. With a click it lets go and throws a small hammer against a little rod of ceramic. A spark jumps between two wires, and the gas burns.",
+        "page": "Here you strike it yourself, slowly enough to watch, or press the rod with a thumb alone. You set how hard the hammer hits, how large the rod is and how far the spark has to jump."
+      },
+      "view_scene": "At the left the hammer on its spring, or the thumb; in the middle the ceramic rod, from whose ends two wires lead to the gap at the right, where the spark jumps",
+      "view_chart": "The voltage across the gap over the force: it rises in a straight line until the gap breaks down, then starts again from zero",
+      "view_trick": "Force and path of the thumb on the button and of the hammer on the rod, as bars in steps of ten",
+      "play": {
+        "title": "Strike it",
+        "hint": "Press with the thumb first. Then take the hammer and make the gap wider and narrower: does the spark still jump, and is it enough for the gas?",
+        "by": "What presses on the rod",
+        "by_thumb": "Only the thumb",
+        "by_hammer": "The hammer",
+        "force_n": "Force on the rod",
+        "force_n_hint": "At the far left the thumb with 10 N. Marked are 1000 N, assumed for the hammer.",
+        "gap_mm": "Gap",
+        "gap_mm_hint": "How far the spark has to jump. Marked are 3 mm.",
+        "length_mm": "Length of the rod",
+        "length_mm_hint": "Twice as long gives twice the voltage. Marked are 8 and 16 mm.",
+        "diameter_mm": "Diameter of the rod",
+        "diameter_mm_hint": "Half as thick gives four times the voltage. Marked are 6.5 mm.",
+        "status": {
+          "none": "No spark: there are {{volts}} kV across the gap, and it holds up to {{need}} kV. It would take {{newton}} N.",
+          "weak": "At {{newton}} N a spark jumps, but it has only {{energy}} mJ. Butane needs at least {{least}} mJ.",
+          "lights": "At {{newton}} N the spark jumps, with {{energy}} mJ. In this model that is enough: butane needs at least {{least}} mJ.",
+          "beyond": "The rod is under {{stress}} MPa. The reckoning is backed only up to {{straight}} MPa; beyond that the numbers are uncertain."
+        },
+        "open": "Voltage without a spark",
+        "breakdown": "The gap breaks down at",
+        "spark_n": "First spark at",
+        "sparks": "Sparks up to the full force",
+        "spark_mj": "Energy of one spark",
+        "stress": "Pressure in the rod",
+        "charge": "Charge moved",
+        "capacitance": "Capacitance of the rod",
+        "squeeze": "Squeeze of the rod",
+        "work_note": "Work {{work}} mJ; the spring holds {{spring}} mJ",
+        "caption": "Winding up and striking are slowed down. The force takes 3 s to rise here, and some 6 µs in an igniter that was measured: half a million times less. After the strike the spark stays, paler. Rod and gap are drawn to one scale; the squeeze is too small for it."
+      },
+      "chart": {
+        "across": "Voltage across the gap",
+        "open": "without a spark",
+        "limit": "here the gap breaks down",
+        "caption": "The voltage over the force. In this model every spark sets it to zero, then the growing force charges the rod anew."
+      },
+      "trick": {
+        "thumb": "Thumb on the button",
+        "hammer": "Hammer on the rod",
+        "force": "Force",
+        "path": "Path",
+        "caption": "Every tenfold is drawn equally long. The hammer’s path is the squeeze of the rod, worked out for 1000 N, a length of 16 mm and a diameter of 6.5 mm."
+      },
+      "model": {
+        "intro": "Squeezing some crystals shifts the positive charges in them against the negative ones, and charge appears at the two ends. This is piezoelectricity; Jacques and Pierre Curie discovered it in 1880.",
+        "charge": "The charge grows in step with the force. The size of the rod plays no part in it.",
+        "capacitor": "The two ends are also the plates of a capacitor, with the ceramic between them. Its capacitance says how much charge it takes for each volt. A long, thin rod takes very little.",
+        "voltage": "A little charge on even less capacitance makes a high voltage. More force, a longer rod or a thinner one: each of the three raises it.",
+        "numbers": "For a rod 16 mm long and 6.5 mm across: 1000 N move 385 nC, a few ten-millionths of a coulomb. But the rod holds only 32 pF, so there are 12.0 kV. The 3 mm of air in the gap withstand about 9 kV, and those are reached at 751 N already: the spark jumps.",
+        "quartz": "It works the other way round too: put a voltage on the crystal and it changes its shape. That is how a quartz is kept vibrating:"
+      },
+      "computed": {
+        "ceramic": "Strictly, the little rod is not one crystal but a ceramic of many tiny ones, lead zirconate titanate. A high voltage lines them up when it is made. Everything has closed formulas; nothing is worked out in steps of time. After each spark the voltage starts from zero here. That is a simplification: as the ceramic then gives way, part of the voltage returns, and further sparks would come sooner and in greater number.",
+        "gap": "Air withstands about 3 million volts a metre, that is 3 kV a millimetre. Beyond that it begins to conduct.",
+        "energy": "The energy of a spark is that of a charged capacitor. But the spark is so short that the ceramic cannot move meanwhile; held still, it gives only the part 1 − k², here 49 %.",
+        "squeeze": "This is how much the rod is squeezed as long as no charge flows off. Half the force times this path is the work that goes into it.",
+        "values": "The ceramic’s values come from a Philips data handbook of 1986, for the grade PXE 21, developed for ignition: d = 385 · 10⁻¹² C/N, ε 1750 times that of empty space, s = 18.6 · 10⁻¹² per Pa. The size of the rod and the 1000 N are assumed here. From 0.25 mJ on, butane in air can be lit if the mixture is at its best.",
+        "real": "A grill igniter has been measured (Jaenicke and others, 2020): 10 N on the button, a spring holding 62 mJ, a rise over some 6 µs. There two sparks jumped at once, one at each end of the rod, with 0.96 mJ together, 1.5 % of the spring’s energy. Here it is one spark of 0.63 mJ. The size of that rod is not given, so no more than the order of magnitude can be compared.",
+        "air": "The 3 kV a millimetre are a round rule, and narrow gaps withstand more. Between two balls 1 mm apart Paschen measured 5.0 kV; at the grill igniter it was some 5 kV over 1.3 mm. What it depends on is shown by:",
+        "left_out": "Left out: how the blow runs through the rod as a wave, what happens when the force lets go, losses in the wire, pointed or dirty wires and damp air, and how the gas flows to the gap."
+      },
+      "sweet": {
+        "trick": "Why does the thumb not simply press on the crystal itself? Its 10 N would give 120 V. That is too little for any gap such as a lighter has: by Paschen’s curve air needs at least some 330 V. The button trades path for force: the thumb tensions the spring over 12 mm. The hammer is stopped within a little over 4 thousandths of a millimetre, and over so short a path little energy is enough for 1000 N. In this model it is 2.2 of the spring’s 62 mJ.",
+        "slow": "Speed does not matter here, only force. A weight of 77 kg, set slowly on the rod, would give the same spark in this model. There would be time enough: through the ceramic itself the charge takes some 26 minutes to fall to a little over a third. Over a damp or dirty surface it can flow off faster.",
+        "gap": "A narrow gap helps the spark and harms the flame. At 1 mm the spark jumps at 250 N already, but it has only 0.07 mJ, too little for butane. In this model it is enough from about 1.9 mm. At 4 mm the 1000 N then just fall short."
+      },
+      "symbols": {
+        "Q": "charge at each end of the rod",
+        "d": "charge per newton, fixed for the ceramic",
+        "F": "force on the rod",
+        "C": "capacitance of the rod",
+        "epsilon": "permittivity of the ceramic: how well it helps to store charge",
+        "A": "area of one end of the rod",
+        "h": "length of the rod",
+        "U": "voltage between the ends",
+        "Ud": "voltage at which the gap breaks down",
+        "Ed": "field that air withstands",
+        "a": "width of the gap",
+        "W": "energy of one spark",
+        "k": "coupling factor: how closely pressure and voltage are linked",
+        "s": "compliance of the ceramic: how easily it gives",
+        "y": "squeeze of the rod"
+      }
+    },
+    "checks": {
+      "cases": {
+        "piezolighter": {
+          "cylinder": {
+            "title": "The handbook’s cylinder: 25 kV",
+            "setting": "A rod 20 mm long under 50 MPa; at a diameter of 6.5 mm that is 1659 N. The tile “Voltage without a spark” is compared.",
+            "reads": "A cylinder 20 mm long gives 25 kV at 50 000 kPa, and up to there the voltage is proportional to the pressure.",
+            "why": "Tests the heart of the page, force to voltage, against a maker’s curve. Which grade it shows is not said; the page reckons with PXE 21 and gets 24.86 kV, 0.6 % less."
+          },
+          "coupling": {
+            "title": "The coupling factor: 0.72",
+            "setting": "It belongs to the ceramic and depends on no slider.",
+            "reads": "The table gives a coupling factor of 0.72 for PXE 21.",
+            "why": "Tests that charge per newton, permittivity and compliance were read correctly: they give 0.717. How much energy the spark gets depends on the coupling factor."
+          },
+          "leak": {
+            "title": "How long the charge stays: over 25 min",
+            "setting": "This time too belongs to the ceramic and depends on no slider.",
+            "reads": "The table gives a time constant of more than 25 minutes for PXE 21.",
+            "why": "Tests the resistivity and the sentence about pressing slowly. The table gives a lower bound; the reckoning gives 25.8 minutes, a little above it."
+          },
+          "spring": {
+            "title": "The grill igniter’s spring: 62.4 mJ",
+            "setting": "867 N/m, tensioned by 12 mm.",
+            "reads": "The measured spring constant and the measured path give 62.4 mJ, to within 4.1 mJ.",
+            "why": "Tests the store that hammer and spark draw on."
+          },
+          "thumb": {
+            "title": "The thumb on the rod: 119.9 V",
+            "setting": "10 N on the rod 16 mm long and 6.5 mm across.",
+            "reads": "It takes 10 N to compress the igniter’s springs.",
+            "why": "Tests why it does not work without the hammer.",
+            "step": "The charge is 385 · 10⁻¹² C/N times 10 N, that is 3.85 nC. The capacitance is 1750 · 8.85 · 10⁻¹² F/m times 33.18 mm² over 16 mm, that is 32.12 pF. One divided by the other is 119.9 V."
+          },
+          "spark": {
+            "title": "The energy of one spark: 0.632 mJ",
+            "setting": "A gap of 3 mm at the rod 16 mm long and 6.5 mm across.",
+            "reads": "Air begins to break down at about 3 kV a millimetre.",
+            "why": "Tests the number that decides whether the gas burns.",
+            "step": "3 mm hold 9 kV. k² = (385 · 10⁻¹²)² / (18.6 · 10⁻¹² · 1750 · 8.85 · 10⁻¹²) = 0.5145. So 15.59 pF are left of the 32.12 pF. Half of that times 9000² gives 0.632 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "piezolighter_U": "voltage between the ends",
+        "piezolighter_d": "charge per newton, fixed for the ceramic",
+        "piezolighter_epsilon": "permittivity of the ceramic: how well it helps to store charge",
+        "piezolighter_F": "force on the rod",
+        "piezolighter_h": "length of the rod",
+        "piezolighter_A": "area of one end of the rod",
+        "piezolighter_C": "capacitance of the rod",
+        "piezolighter_k": "coupling factor: how closely pressure and voltage are linked",
+        "piezolighter_s": "compliance of the ceramic: how easily it gives",
+        "piezolighter_W": "energy of one spark",
+        "piezolighter_sigma": "pressure in the rod",
+        "piezolighter_tau": "time in which the charge falls to a little over a third",
+        "piezolighter_rho": "resistivity of the ceramic",
+        "piezolighter_Wf": "energy of the tensioned spring",
+        "piezolighter_c": "spring constant",
+        "piezolighter_x": "path over which the spring is tensioned"
+      }
+    }
+  }
+}

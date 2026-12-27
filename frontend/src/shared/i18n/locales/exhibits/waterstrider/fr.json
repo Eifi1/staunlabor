@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "waterstrider": {
+      "at": {
+        "pond": "Un gerris se tient sur un étang. Il ne nage pas ; ses pattes ne sont même pas mouillées. Sous chaque patte, il n’y a qu’un creux peu profond dans l’eau.",
+        "you": "Posez d’autres gerris sur son dos, agrandissez-le ou mettez du savon dans l’eau. Vous avez le choix entre trois espèces que des chercheurs ont pesées et mesurées : Aquarius paludum, de Corée, ainsi que Ptilomera tigrina et Gigantometra gigas, le plus grand de tous, du Vietnam."
+      },
+      "view_scene": "Un gerris vu de côté, avec sa charge sur le dos",
+      "view_dimple": "Coupe à travers une patte dans son creux, avec deux flèches pour la traction de la surface",
+      "view_chart": "Combien de fois sa charge la surface pourrait porter, selon la masse de l’animal",
+      "play": {
+        "title": "Combien l’eau porte-t-elle ?",
+        "hint": "+1 ajoute sur le dos un autre gerris de la même taille.",
+        "animal": "Espèce",
+        "one_more": "Un de plus sur le dos",
+        "soap": "Ajouter du savon",
+        "clean": "Eau propre",
+        "riders": "Autres sur le dos",
+        "riders_hint": "Tous aussi grands et aussi lourds que l’animal lui-même.",
+        "times": "Taille par rapport à la nature",
+        "times_hint": "Agrandi autant dans toutes les directions, les pattes aussi. Deux fois plus grand veut dire huit fois plus lourd.",
+        "tension": "Tension superficielle",
+        "tension_hint": "L’eau propre a 72,8 mN/m. La plupart des savons la réduisent à peu près de moitié.",
+        "contact": "Angle de contact à la patte",
+        "contact_hint": "À 0°, l’eau mouille la patte entièrement, à 180° pas du tout. Sur les pattes de gerris, on a mesuré 168°. Ajoutez du savon, puis ramenez seulement cet angle à 168°.",
+        "status": {
+          "stands": "Le gerris tient. La charge est de {{load}} mN ; sous ses quatre longues pattes, l’eau pourrait porter {{most}} mN.",
+          "carries": "Autres sur le dos : {{riders}}. Le gerris tient. La charge est de {{load}} mN ; l’eau pourrait porter {{most}} mN.",
+          "sinks": "Le gerris crève la surface : la charge est de {{load}} mN, et l’eau porte au plus {{most}} mN.",
+          "wet": "L’eau mouille entièrement les pattes et ne les porte plus. Le gerris coule."
+        },
+        "tiles": "Les chiffres",
+        "margin_tile": "Force portante",
+        "margin_note": "autant de fois le poids d’un animal",
+        "weight_tile": "Poids",
+        "mass_tile": "Masse",
+        "alone_note": "un animal seul",
+        "body_tile": "Longueur du corps",
+        "legs_tile": "Patte sur l’eau",
+        "legs_note": "les quatre ensemble",
+        "needed_tile": "Longueur de patte nécessaire",
+        "needed_note": "pour cette charge",
+        "needed_never": "Aucune longueur ne suffit.",
+        "break_tile": "Maximum par mètre de patte",
+        "slope_tile": "Pente à la patte",
+        "none_note": "L’animal a crevé la surface.",
+        "hollow_tile": "Volume des creux",
+        "hollow_note": "Autant d’eau pèse autant que la charge.",
+        "limit_tile": "Limite de taille",
+        "limit_note": "seul, dans cette eau"
+      },
+      "scene": {
+        "load": "Charge {{force}} mN",
+        "most": "L’eau porte jusqu’à {{force}} mN",
+        "caption": "L’animal est une esquisse, ses creux sont très exagérés. Il grandit moins sur le dessin que dans le calcul."
+      },
+      "dimple": {
+        "now": "Creux de {{depth}} mm",
+        "none": "surface crevée",
+        "deepest": "creux maximal {{depth}} mm",
+        "caption": "Coupe à travers une patte, à l’échelle ; seule la patte est dessinée trop épaisse. Les flèches montrent dans quel sens tire la surface. Plus elles sont raides, plus elles portent."
+      },
+      "chart": {
+        "reserve": "Force portante sur charge",
+        "stands": "tient",
+        "sinks": "coule",
+        "mass": "Masse de l’animal (mg)",
+        "caption": "Points : les trois espèces mesurées, seules. En tirets : l’espèce choisie, plus petite et plus grande, de même forme. Anneau : votre animal avec sa charge. Les valeurs sous 0,1 sont placées au bord inférieur."
+      },
+      "sweet": {
+        "edge": "Ce n’est pas la surface de ses pieds qui porte le gerris, mais leur bord : seul compte le nombre de millimètres de patte posés sur l’eau. C’est pourquoi il a de longues pattes fines et pas de pieds larges.",
+        "ratio": "Si un animal devient s fois plus grand, le bord porte s fois plus, mais le poids croît avec le cube de s. La réserve diminue avec le carré de la taille.",
+        "large": "À une taille double, l’eau pourrait encore porter 3,5 fois le poids d’Aquarius paludum ; à 3,76 fois sa taille, ce serait fini, avec un corps de 58 mm et 2,6 g. Le plus grand gerris, Gigantometra gigas, pèse 414 mg, plus de huit fois autant. De même forme, il aurait 94 mm de patte sur l’eau et une réserve de 3,4. Mais il en a 254 mm et, dans le modèle, une réserve de 9,1 : les grands ont des pattes bien plus longues en proportion.",
+        "human": "Selon le même calcul, il faudrait à une personne de 70 kg 4,7 km de patte sur l’eau.",
+        "to_scaling": "Pourquoi, sur terre non plus, on ne peut pas simplement agrandir un animal :"
+      },
+      "model": {
+        "intro": "Les particules de l’eau se retiennent les unes les autres, et à la surface cela se ressent comme une traction, la tension superficielle : 72,8 mN pour chaque mètre de bord à 20 °C. Une patte posée dessus forme un creux. Des deux côtés, la surface tire alors en biais vers le haut, et cette traction porte la patte.",
+        "force": "Chaque mètre de patte est tiré par deux bords. Vers le haut, seule compte la part sin ψ : plus la surface monte raide à la patte, plus elle porte.",
+        "numbers": "Plus raide que la verticale, c’est impossible. Un mètre de patte porte donc au plus 145,6 mN ; Koh et ses coauteurs donnent 144 mN, puis la surface se rompt. Aquarius paludum a une masse de 48 mg, soit un poids de 0,47 mN, et 45,8 mm de patte sur l’eau. Cela pourrait porter 6,67 mN, soit 14,2 fois plus. Il suffirait de 3,2 mm.",
+        "depth": "Le creux est d’autant plus profond que son bord est raide. L’échelle est donnée par la longueur capillaire ℓ, 2,72 mm dans l’eau : jusque-là, la tension superficielle se fait sentir face à la pesanteur.",
+        "hollow": "Sous l’animal au repos, le creux n’a que 0,19 mm de profondeur, et la surface monte à 4,0°. Le creux le plus profond avant la rupture mesure 3,85 mm. L’eau qui manque dans tous les creux ensemble pèse exactement autant que l’animal : 48 mm³ pour 48 mg. Le principe d’Archimède vaut donc ici aussi, sauf que l’eau manque à côté de la patte.",
+        "wetting": "Tout cela ne vaut que tant que l’eau ne mouille pas les pattes. L’angle de contact θ dit à quel point elle le fait. La surface ne peut pas monter d’une patte fine plus raide que cet angle, sinon elle se referme dessus.",
+        "most": "Au-dessous de 90°, l’eau porte moins. À partir de 90°, la limite est toujours la même. Les poils fins qui portent l’angle à 168° n’augmentent pas la force portante maximale dans ce modèle ; ils gardent la patte au sec.",
+        "soap": "Le savon réduit la tension à peu près de moitié. Cela seul ne ferait pas couler le gerris ; il resterait une réserve de 7,0. Mais l’eau savonneuse s’insinue entre les poils et mouille la patte. Ce n’est qu’au-dessous d’un angle de contact de 8,2° qu’elle ne tient plus l’animal, mais l’eau savonneuse mouille presque entièrement la patte. Hu et Bush ont vu des gerris couler après l’ajout de détergent, et l’expliquent exactement ainsi.",
+        "real": "La force portante est une limite supérieure. Le modèle répartit la charge également sur toute la longueur des pattes médianes et postérieures. Les vraies pattes plient, et quand l’animal glisse ou saute, elles appuient inégalement et bien plus fort. C’est à cela que sert la réserve : les espèces plus petites, comme Aquarius paludum, décollent sans rompre la surface. Les deux grandes, Ptilomera tigrina et Gigantometra gigas, la rompent presque toujours en sautant, et s’appuient alors aussi sur la résistance de l’eau. Sur une seule patte d’une autre espèce, Gerris remigis, Feng et ses coauteurs ont mesuré jusqu’à 1,52 mN, environ 15 fois l’insecte entier, qui ne pesait donc qu’environ 10 mg.",
+        "to_tension": "Comment la surface retient un anneau que l’on en retire :",
+        "to_soapboat": "Comment le savon fait avancer un bateau en affaiblissant la surface :"
+      },
+      "computed": {
+        "intro": "L’espèce et la taille donnent le poids et la longueur de patte, et ceux-ci la pente de la surface et la profondeur du creux. Si la charge dépasse la force portante, l’animal crève la surface. Il n’y a pas de pas de temps.",
+        "shape": "La forme dessinée du creux, pour une longue patte : la distance à la patte où la surface a encore la pente φ.",
+        "data": "Les masses et longueurs de patte sont des moyennes de Kim et ses coauteurs (prépublication d’un article de 2023). Comme patte sur l’eau comptent le tibia et le tarse des pattes médianes et postérieures. Pour l’eau savonneuse, nous supposons 36 mN/m et un angle de contact de 0°.",
+        "left_out": "Laissés de côté : les courtes pattes avant, les extrémités des pattes, leur épaisseur et leur flexion, les creux qui se touchent, et tout mouvement, c’est-à-dire ramer, sauter et les vagues."
+      },
+      "symbols": {
+        "F": "force avec laquelle l’eau porte les pattes",
+        "Fmax": "plus grande force que l’eau peut porter",
+        "gamma": "tension superficielle",
+        "L": "longueur de toutes les pattes sur l’eau",
+        "psi": "pente de la surface à la patte",
+        "h": "profondeur du creux",
+        "ell": "longueur capillaire",
+        "rho": "masse volumique de l’eau, 1000 kg/m³",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "theta": "angle de contact",
+        "x": "distance à la patte",
+        "X": "grandeur auxiliaire pour la distance",
+        "phi": "pente de la surface à cet endroit",
+        "G": "poids de l’animal",
+        "s": "agrandissement de l’animal"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waterstrider": {
+          "breaks": {
+            "title": "Quand la surface se rompt",
+            "setting": "Tout comme au début de la page.",
+            "reads": "Au décollage, les gerris étudiés appuyaient avec une force juste inférieure à celle qui rompt la surface : 144 mN par mètre de patte.",
+            "why": "Vérifie la plus grande force par mètre de patte. On admet 1,2 % : le modèle donne 145,6 mN, car il calcule avec 72,8 mN/m."
+          },
+          "giant": {
+            "title": "Le plus grand gerris",
+            "setting": "Gigantometra gigas, le reste comme au début.",
+            "reads": "16 mâles pesaient en moyenne 414 mg. Le tibia et le tarse mesuraient 5,35 cm à la patte médiane et 7,35 cm à la patte postérieure.",
+            "why": "Vérifie la réserve sur une espèce mesurée.",
+            "step": "Deux fois la tension fois 254 mm de patte font 37,0 mN, divisés par 4,06 mN de poids : 9,11."
+          },
+          "limit": {
+            "title": "Trop grand pour l’eau",
+            "setting": "Tout comme au début de la page.",
+            "reads": "La masse croît avec le cube de la longueur, le bord des pattes seulement avec la longueur.",
+            "why": "Vérifie à quelle taille l’animal crève la surface.",
+            "step": "Le poids et la force portante de l’animal agrandi sont comparés et encadrés jusqu’à être égaux : à 3,76 fois la taille."
+          },
+          "deepest": {
+            "title": "Le creux le plus profond",
+            "setting": "Tout comme au début de la page.",
+            "reads": "Juste avant la rupture, le creux a une profondeur de √2 longueurs capillaires.",
+            "why": "Vérifie la limite tracée en tirets sur le dessin.",
+            "step": "La surface est suivie en 20 000 pas, de plate à verticale : 3,85 mm."
+          },
+          "hollow": {
+            "title": "L’eau qui manque",
+            "setting": "Tout comme au début de la page.",
+            "reads": "La force de la surface est exactement égale au poids de l’eau déplacée à côté de la patte.",
+            "why": "Vérifie la forme du creux avec le poids de l’animal.",
+            "step": "48 mg d’eau remplissent 48 mm³."
+          },
+          "loaded": {
+            "title": "Dix sur le dos",
+            "setting": "Dix autres sur le dos, le reste comme au début.",
+            "reads": "L’eau déplacée pèse autant que la charge.",
+            "why": "Vérifie la profondeur dessinée sous une lourde charge.",
+            "step": "L’eau qui manque est pesée en 4000 couches, et l’on cherche la profondeur à laquelle elle équilibre onze animaux : 2,34 mm."
+          }
+        }
+      },
+      "symbols": {
+        "waterstrider_gamma": "tension superficielle",
+        "waterstrider_L": "longueur de toutes les pattes sur l’eau",
+        "waterstrider_m": "masse d’un animal",
+        "waterstrider_g": "accélération de la pesanteur, 9,81 m/s²",
+        "waterstrider_rho": "masse volumique de l’eau, 1000 kg/m³",
+        "waterstrider_ell": "longueur capillaire",
+        "waterstrider_z": "profondeur sous le niveau de l’eau",
+        "waterstrider_phi": "pente de la surface à cette profondeur",
+        "waterstrider_f": "plus grande force par mètre de patte",
+        "waterstrider_s": "agrandissement de l’animal",
+        "waterstrider_V": "volume de tous les creux",
+        "waterstrider_h": "profondeur du creux à la patte"
+      }
+    }
+  }
+}

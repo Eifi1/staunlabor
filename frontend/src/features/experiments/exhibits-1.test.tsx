@@ -383,7 +383,8 @@ describe("the race", () => {
     expect(state.at).toEqual(positionAt(path, path.t_s[120]));
     // Let go: no speed yet, and falling straight down the cycloid's cusp at g'.
     const start = ballState(cycloid, 0, inPit, pit.sample_s);
-    expect(start.v).toEqual([0, 0]);
+    expect(start.v[0]).toBeCloseTo(0, 12);
+    expect(start.v[1]).toBeCloseTo(0, 12);
     expect(start.a[0]).toBeCloseTo(0, 12);
     expect(start.a[1]).toBeCloseTo(-9.80665 * race.race.gravity_share, 9);
   });

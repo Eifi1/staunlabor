@@ -1,0 +1,142 @@
+[
+ {
+  "key": "tape",
+  "unit": "Hz",
+  "expected": 240.0,
+  "measured": 239.975092612,
+  "deviation": 0.000103780783739,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "method": "tape",
+   "speed": 2.0,
+   "pitch_hz": 120.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Audio time stretching and pitch scaling”, §Resampling",
+    "url": "https://en.wikipedia.org/wiki/Audio_time_stretching_and_pitch_scaling",
+    "quote": "When using this method, the frequencies in the recording are always scaled at the same ratio as the speed, transposing its pitch up or down in the process."
+   }
+  ]
+ },
+ {
+  "key": "quarter",
+  "unit": "s",
+  "expected": 0.9375,
+  "measured": 0.9375,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "method": "matched",
+   "speed": 1.3333333333333333
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Time-compressed speech”, introduction",
+    "url": "https://en.wikipedia.org/wiki/Time-compressed_speech",
+    "quote": "For example: a paragraph that might normally be expected to take 20 seconds to read, might instead be presented in 15 seconds, which would represent a time-compression of 25% (5 seconds out of 20)."
+   }
+  ]
+ },
+ {
+  "key": "kept",
+  "unit": "Hz",
+  "expected": 120.0,
+  "measured": 120.012505082,
+  "deviation": 0.000104209013619,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "method": "matched",
+   "speed": 2.0,
+   "pitch_hz": 120.0,
+   "piece_ms": 25.0,
+   "tolerance_ms": 5.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Time-compressed speech”, §Methods",
+    "url": "https://en.wikipedia.org/wiki/Time-compressed_speech",
+    "quote": "DSP systems can detect the beginning and end of each cycle and then skip over some fraction of those cycles, causing the material to be presented at a faster rate, without changing the pitch"
+   },
+   {
+    "cite": "J. Driedger and M. Müller (2014), §2.2",
+    "url": "https://dafx14.fau.de/papers/dafx14_jonathan_driedger_tsm_toolbox_matlab_imple.pdf",
+    "quote": "The position of each analysis frame in the input signal may be shifted on the time-axis by some ∆∈[−∆max :∆max ] such that the waveforms of two overlapping synthesis frames are as similar as possible in the overlapping regions."
+   }
+  ]
+ },
+ {
+  "key": "seam",
+  "unit": "",
+  "expected": 0.809016994375,
+  "measured": 0.809016994375,
+  "deviation": 8.23386677173e-16,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "method": "blind",
+   "speed": 2.0,
+   "pitch_hz": 120.0,
+   "piece_ms": 30.0
+  },
+  "sources": [
+   {
+    "cite": "J. Driedger and M. Müller, “TSM Toolbox: MATLAB implementations of time-scale modification algorithms”, Proc. DAFx-14, Erlangen (2014), §2.1",
+    "url": "https://dafx14.fau.de/papers/dafx14_jonathan_driedger_tsm_toolbox_matlab_imple.pdf",
+    "quote": "In OLA, the synthesis frames are computed by just windowing the analysis frames with a window function w and not processing them any further. Although OLA is very efficient, adding up the unmodified synthesis frames usually introduces phase discontinuities into the output signal. Periodic, and therefore harmonic structures in the input signal are not preserved"
+   }
+  ]
+ },
+ {
+  "key": "hum",
+  "unit": "Hz",
+  "expected": 80.0,
+  "measured": 80.0053692805,
+  "deviation": 6.71160066185e-05,
+  "tolerance": 0.001,
+  "derived": true,
+  "setting": {
+   "method": "blind",
+   "speed": 2.0,
+   "pitch_hz": 120.0,
+   "piece_ms": 25.0
+  },
+  "sources": [
+   {
+    "cite": "J. Driedger and M. Müller, “TSM Toolbox: MATLAB implementations of time-scale modification algorithms”, Proc. DAFx-14, Erlangen (2014), §2.1",
+    "url": "https://dafx14.fau.de/papers/dafx14_jonathan_driedger_tsm_toolbox_matlab_imple.pdf",
+    "quote": "In OLA, the synthesis frames are computed by just windowing the analysis frames with a window function w and not processing them any further. Although OLA is very efficient, adding up the unmodified synthesis frames usually introduces phase discontinuities into the output signal. Periodic, and therefore harmonic structures in the input signal are not preserved"
+   }
+  ]
+ },
+ {
+  "key": "enough",
+  "unit": "ms",
+  "expected": 5.55555555556,
+  "measured": 5.55555555556,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "method": "matched",
+   "speed": 2.0,
+   "pitch_hz": 90.0,
+   "tolerance_ms": 6.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Voice frequency”, §Fundamental frequency",
+    "url": "https://en.wikipedia.org/wiki/Voice_frequency",
+    "quote": "The voiced speech of a typical adult male will have a fundamental frequency from 90 to 155 Hz, and that of a typical adult female from 165 to 255 Hz."
+   },
+   {
+    "cite": "J. Driedger and M. Müller (2014), §2.2",
+    "url": "https://dafx14.fau.de/papers/dafx14_jonathan_driedger_tsm_toolbox_matlab_imple.pdf",
+    "quote": "The position of each analysis frame in the input signal may be shifted on the time-axis by some ∆∈[−∆max :∆max ] such that the waveforms of two overlapping synthesis frames are as similar as possible in the overlapping regions."
+   }
+  ]
+ }
+]

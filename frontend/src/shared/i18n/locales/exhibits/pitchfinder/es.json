@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pitchfinder": {
+      "notes": "Do Do♯ Re Re♯ Mi Fa Fa♯ Sol Sol♯ La La♯ Si",
+      "view": "El sonido, su copia desplazada y la pantalla del afinador",
+      "view_match": "Cómo encaja la copia con cada desplazamiento",
+      "view_trick": "Respuestas correctas y erróneas según lo que se dé por bueno",
+      "at": {
+        "numbers": "Suena una cuerda de guitarra y el afinador muestra la nota. No tiene oído musical. Solo tiene una larga fila de números, aquí 22 050 por segundo: cuánto oscilaba el sonido ahora y cuánto un instante después.",
+        "shift": "Aquí se ven 25 milisegundos y, encima, una copia. Desplace la copia hasta que encaje con el sonido. Entonces habrá encontrado lo que dura una vibración, o dos."
+      },
+      "play": {
+        "title": "Desplazar hasta que encaje",
+        "hint": "Mueva la copia con el primer control y compare con lo que encuentra el afinador.",
+        "snap": "Encajar",
+        "fresh": "Otro ruido",
+        "string": "Cuerda",
+        "sound": "Sonido",
+        "sound_pure": "Tono puro",
+        "sound_full": "Muchos parciales",
+        "sound_octave": "Octava fuerte",
+        "sound_missing": "Sin fundamental",
+        "sound_hint": "La cuerda como tono continuo, sin el ruido.",
+        "shift": "Desplazamiento",
+        "cents": "Desafinación de la cuerda",
+        "cents_hint": "100 cents son un semitono.",
+        "hiss": "Ruido",
+        "hiss_hint": "Su intensidad media, comparada con la del sonido.",
+        "enough": "Basta a partir de",
+        "enough_hint": "El afinador toma el primer pico que alcanza esta parte del más alto.",
+        "hand_match": "Su copia encaja al",
+        "hand_hz": "Tono de su desplazamiento",
+        "found_hz": "El afinador oye",
+        "whole": "Solo con muestras enteras",
+        "caption": "En gris el sonido, en color su copia, movida a la izquierda según su desplazamiento. Arriba el afinador muestra lo que encuentra él mismo: la nota, la frecuencia y la distancia a la nota en cents. El número cuenta la octava; La4 son 440 Hz.",
+        "match_caption": "Cómo encaja la copia: 100 % es perfecto, en 0 no tienen nada en común, por debajo está más bien cabeza abajo. Círculos: los picos. Línea discontinua: lo que basta. Con anillo: el pico que toma el afinador. Punto de color: su desplazamiento.",
+        "status": {
+          "right": "El afinador muestra {{note}}, {{cents}} cents. Esa es la cuerda, afinada a {{truth}} cents. La copia encaja lo bastante por primera vez tras {{ms}} ms, al {{match}} %.",
+          "edge": "El afinador se equivoca en menos de medio semitono, pero ahora la nota vecina queda más cerca: muestra {{note}}, {{cents}} cents, en vez de {{played}}, {{truth}} cents.",
+          "pushed": "El ruido ha movido el pico: el afinador muestra {{note}}, {{cents}} cents; lo tocado es {{played}}, {{truth}} cents.",
+          "high": "Demasiado alto. Ya tras {{ms}} ms la copia encaja al {{match}} %, y eso le basta al afinador. Muestra {{note}} en vez de {{played}}.",
+          "low": "Demasiado bajo. El afinador no toma hasta el pico tras {{ms}} ms: son {{periods}} vibraciones en vez de una. Muestra {{note}} en vez de {{played}}."
+        }
+      },
+      "model": {
+        "intro": "Un tono es una vibración que se repite. Quien sabe al cabo de cuánto tiempo conoce la altura. El afinador de esta página prueba todos los tiempos: pone un trozo del sonido sobre el que empieza un poco después y mide cuánto se parecen.",
+        "match": "La coincidencia n: ambos trozos multiplicados punto por punto y sumados, dividido por lo que daría la igualdad completa. Es 1 si todo encaja y −1 si un trozo es el otro cabeza abajo.",
+        "again": "Tras dos vibraciones la copia encaja tan bien como tras una, y tras tres también. Qué pico es el más alto lo deciden azares como el ruido. Por eso el afinador no toma el más alto, sino el primero que es lo bastante alto.",
+        "choice": "De todos los picos que alcanzan al menos la parte k del más alto, vale el de menor desplazamiento.",
+        "half": "Tampoco debe conformarse con poco. En el sonido «Octava fuerte» el segundo parcial es cuatro veces más fuerte que el fundamental. Ya tras media vibración la copia encaja al 85 %, y quien se conforma con eso oye la octava superior.",
+        "pitch": "La altura: las muestras de un segundo divididas por las muestras de una vibración.",
+        "keys": "Qué nota es lo dice el temperamento igual: de tecla a tecla del piano la frecuencia crece por el mismo factor, y doce teclas la duplican. El afinador toma la tecla más cercana.",
+        "cents": "Cuánto se desvía la cuerda se da en cents: 100 son un semitono, 1200 una octava.",
+        "real": "Philip McLeod y Geoff Wyvill describieron este camino para la música en 2005; Alain de Cheveigné y Hideki Kawahara habían publicado en 2002 uno emparentado para el habla y la música. Según Wikipedia, los afinadores corrientes también miden cuánto dura de media una vibración; con qué método lo hace un aparato concreto no lo dicen las fuentes de esta página. Hay otros caminos: un afinador estroboscópico hace destellar lámparas al ritmo del tono ante un disco que gira de manera uniforme.",
+        "links": "Cómo el oído completa un fundamental ausente, cuán juntas deben estar las muestras y un tono casi sin parciales:"
+      },
+      "computed": {
+        "steps": "El sonido está calculado, con 22 050 muestras por segundo. La página compara 551 de ellas, es decir 25 ms, con las 551 que empiezan 0, 1, 2 y hasta 551 muestras después. Cada arco de la curva por encima de cero da un pico; el primero, casi sin desplazamiento, no cuenta. No busca más allá, por eso no encuentra tonos por debajo de 40 Hz.",
+        "parabola": "El pico verdadero suele estar entre dos muestras. Por el punto más alto y sus dos vecinos pasa exactamente una parábola; su vértice queda a δ de distancia.",
+        "whole": "Solo con muestras enteras, la cuerda {{note}} quedaría a 5,7 cents sin ruido; con la parábola, a menos de 0,1.",
+        "left_out": "Se omite lo que hace una cuerda real: se apaga, sus parciales a ritmos distintos, y los superiores quedan algo altos. Las intensidades de los parciales las eligió esta página, no se midieron en una guitarra. Los afinadores reales toman varias vibraciones y promedian."
+      },
+      "sweet": {
+        "answer": "Un afinador puede encontrar la nota sin saber nada de música: busca el tiempo tras el cual el sonido se repite. En la cuerda {{note}} son 9,1 ms, es decir, 110 vibraciones por segundo. Luego mira qué nota queda más cerca.",
+        "first": "El truco está en una palabra: no toma la mejor coincidencia, sino la primera que basta. Pues dos vibraciones encajan tan bien como una.",
+        "caption": "Cien fragmentos de la cuerda {{note}} con octava fuerte, cada uno con su propio ruido del 20 %. Abajo: a partir de qué parte del pico más alto basta.",
+        "right": "correcto",
+        "high": "demasiado alto",
+        "low": "demasiado bajo",
+        "between": "En este cálculo, hasta el 82 % el afinador se conforma siempre demasiado pronto y dice la octava superior. Del 88 al 98 % todas las respuestas son correctas. Si exige lo mejor de todo, el 100 %, adivina: 48 de cada cien respuestas son demasiado bajas."
+      },
+      "symbols": {
+        "n": "coincidencia del sonido y la copia, 1 es perfecta",
+        "tau": "desplazamiento, en muestras",
+        "x": "oscilación del sonido en la muestra j",
+        "j": "número de la muestra",
+        "taustar": "desplazamiento elegido, en muestras",
+        "taui": "desplazamiento en el pico número i (o j)",
+        "k": "parte del pico más alto que basta",
+        "f": "altura encontrada",
+        "fs": "muestras por segundo, aquí 22 050",
+        "fm": "altura de la tecla m",
+        "m": "número de la tecla del piano desde la izquierda, 49 es La4",
+        "c": "distancia a la nota",
+        "delta": "distancia del vértice a la muestra más alta, en muestras",
+        "n0": "coincidencia en la muestra más alta",
+        "npm": "coincidencia una muestra antes y después"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pitchfinder_fm": "altura de la tecla m",
+        "pitchfinder_m": "número de la tecla del piano desde la izquierda, 49 es La4",
+        "pitchfinder_f": "altura encontrada",
+        "pitchfinder_n": "coincidencia del sonido y la copia, 1 es perfecta",
+        "pitchfinder_c": "distancia a la nota",
+        "pitchfinder_fs": "muestras por segundo, aquí 22 050",
+        "pitchfinder_gcd": "máximo común divisor",
+        "pitchfinder_G": "intensidades de los parciales pares, al cuadrado y sumadas",
+        "pitchfinder_U": "intensidades de los parciales impares, al cuadrado y sumadas",
+        "pitchfinder_r": "intensidad del ruido comparada con el sonido"
+      },
+      "cases": {
+        "pitchfinder": {
+          "lowe": {
+            "title": "La cuerda más grave: 82,4 Hz",
+            "setting": "Cuerda más grave, muchos parciales, sin ruido, basta a partir del 90 %.",
+            "reads": "La tecla 20 del piano está 29 teclas por debajo de La4.",
+            "why": "Comprueba todo el camino del sonido a la altura con la vibración más larga. Lo que queda es de la parábola."
+          },
+          "missing": {
+            "title": "Sin fundamental: aun así 110 Hz",
+            "setting": "Segunda cuerda más grave, sin fundamental, sin ruido, basta a partir del 90 %.",
+            "reads": "El máximo común divisor de los cinco parciales de 220 a 660 Hz.",
+            "why": "Comprueba que se busca cuándo se repite el sonido y no cuál es el parcial más grave. La fuente habla del oído y dice que ese tono no siempre se percibe."
+          },
+          "half": {
+            "title": "Media vibración encaja al 0,845",
+            "setting": "Segunda cuerda más grave, octava fuerte, sin ruido, basta a partir del 80 %.",
+            "reads": "Tras media vibración los parciales pares encajan exactamente y los impares están cabeza abajo.",
+            "why": "Comprueba por qué aquí el afinador sube una octava. 25 ms no son un múltiplo entero de la vibración, por eso queda un resto.",
+            "step": "La fuente solo muestra el caso en una figura. La potencia de cada parcial es el cuadrado de su intensidad; los pares cuentan enteros, los impares en negativo, dividido por todos."
+          },
+          "hiss": {
+            "title": "Un tercio de ruido deja 0,90",
+            "setting": "Segunda cuerda más grave, muchos parciales, 33 % de ruido, basta a partir del 90 %.",
+            "reads": "Solo se repite el sonido, el ruido no: queda la parte del sonido en la potencia total.",
+            "why": "Comprueba cómo el ruido baja la coincidencia. Se permite un 1 %, pues cada ruido sale algo distinto.",
+            "step": "La fuente divide la potencia en una parte que se repite y otra que no. Con el sonido como 1 y el ruido como r², la primera es 1/(1 + r²)."
+          },
+          "second": {
+            "title": "Solo lo mejor: una octava más abajo",
+            "setting": "Tercera cuerda más grave, muchos parciales, sin ruido, solo basta el 100 %.",
+            "reads": "El segundo pico está tras dos vibraciones, o sea la mitad de la altura.",
+            "why": "Comprueba el error que evita «lo que basta». Sin ruido decide qué pico está más cerca de una muestra; aquí es el segundo.",
+            "step": "La fuente da picos en todos los múltiplos de la vibración. En el doble, la altura es la mitad de 146,8324 Hz."
+          },
+          "whole": {
+            "title": "Solo muestras enteras: 5,7 cents de error",
+            "setting": "Segunda cuerda más aguda, muchos parciales, sin ruido, basta a partir del 90 %.",
+            "reads": "Una vibración dura 89,29 muestras; sin la parábola quedan 89.",
+            "why": "Comprueba el dato «Solo con muestras enteras» y, con ello, para qué sirve la parábola.",
+            "step": "La fuente dice que el error llega a media muestra. Aquí es 0,29: 22 050 entre 89 da 247,75 Hz, 5,7 cents por encima de 246,9417."
+          }
+        }
+      }
+    }
+  }
+}

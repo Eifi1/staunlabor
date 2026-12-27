@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "trackballs": {
+      "at": {
+        "field": "Dieci palline uguali stanno su un campo scuro. Alcune sono segnate in arancione. Poi i segni spariscono e tutte le palline si mescolano per otto secondi.",
+        "do": "Tenga d’occhio le palline segnate e alla fine tocchi quali erano. Cominci con quattro. Poi provi con più palline o con palline più veloci.",
+        "private": "I Suoi risultati restano in questa pagina: niente viene salvato, niente viene inviato. Una prova è un esperimento, non un esame della Sua persona."
+      },
+      "view_field": "Un campo scuro con palline uguali",
+      "view_kept": "Quante palline ha ancora il modello alla fine, secondo il numero da seguire",
+      "view_limit": "Quante volte al secondo un’altra pallina può prendere il posto: misurato, 7, 4 e 2,6 volte con una, due e tre palline",
+      "ball": "Pallina {{n}}",
+      "chart": {
+        "targets": "Palline da seguire",
+        "kept": "Ancora giuste alla fine",
+        "limit": "Palline al secondo nello stesso posto",
+        "all": "Nessuna persa",
+        "model": "Modello con uno sguardo che fa il giro",
+        "mine": "Lei, senza i colpi di fortuna",
+        "model_limit": "Modello, 70 ms per sguardo",
+        "measured": "Misurato, Holcombe e Chen 2013"
+      },
+      "run": {
+        "title": "Quali erano?",
+        "hint": "Tenga a mente le palline arancioni e cominci. Tutte vanno alla stessa velocità e si evitano.",
+        "targets": "Da seguire",
+        "speed": "Velocità",
+        "speed_hint": "Ø è il diametro di una pallina. 4 Ø/s vuol dire che ogni secondo una pallina percorre quattro volte la sua larghezza.",
+        "balls": "Palline nel campo",
+        "balls_hint": "Più palline ci sono, più si avvicinano. Almeno due non sono da seguire.",
+        "start": "Via",
+        "stop": "Stop",
+        "solve": "Scopri",
+        "caption": "Arancione con un punto: le palline da ricordare.",
+        "caption_done": "Arancione con un punto: le palline cercate. Anello: quelle che ha toccato.",
+        "right_tile": "Giuste in media",
+        "followed_tile": "Seguite, non indovinate",
+        "runs_tile": "Prove così",
+        "status": {
+          "idle": "Pronto. Da ricordare: {{n}}.",
+          "shown": "Memorizzi le palline segnate: {{n}}.",
+          "moving": "Da tenere d’occhio: {{n}}.",
+          "picking": "Quali erano? Toccate: {{picked}} su {{n}}.",
+          "all": "Tutte trovate: {{n}} su {{n}}. E più veloce?",
+          "some": "Giuste: {{right}} su {{n}}. Se ha tirato a indovinare il resto, ne ha seguite circa {{k}}.",
+          "chance": "Giuste: {{right}} su {{n}}. Non più di quante se ne indovinano in media alla cieca."
+        }
+      },
+      "play": {
+        "title": "Un modello con un solo sguardo",
+        "hint": "Il modello guarda per un attimo una pallina dopo l’altra e ricorda solo dov’era. Quando torna, prende la pallina più vicina a quel punto. Dopo la Sua prova percorre lo stesso campo, rallentato quattro volte.",
+        "again": "Nuovo campo",
+        "look": "Durata di uno sguardo",
+        "look_hint": "70 ms corrispondono al valore misurato con una sola pallina. È un’ipotesi del modello, non una misura su di Lei.",
+        "round_tile": "Di nuovo alla stessa pallina dopo",
+        "gone_tile": "Strada fatta nel frattempo",
+        "limit_tile": "Limite per palline in fila",
+        "kept_tile": "Ancora giuste alla fine",
+        "kept_note": "su {{n}}, media di {{runs}} campi",
+        "mean": "In media su {{runs}} campi, alla fine il modello ne ha ancora {{held}} su {{n}}.",
+        "now": "Ancora giuste: {{held}} su {{n}}.",
+        "end": "Ancora giuste alla fine: {{held}} su {{n}}.",
+        "caption_field": "Arancione con un punto: le palline che il modello deve seguire. Anello: quelle che scambia per loro. Doppio anello: il suo sguardo.",
+        "caption_kept": "Media di {{runs}} campi, con questo numero di palline e questa velocità. Con molte palline il modello ne ha alcune giuste anche per caso; perciò a destra la linea può risalire."
+      },
+      "model": {
+        "intro": "Il modello ha un solo sguardo. Fa il giro: un attimo alla prima pallina, un attimo alla seconda e così via, poi di nuovo alla prima. Nel frattempo di una pallina sa solo dove l’ha vista l’ultima volta.",
+        "round": "Un giro dura quanto tutti gli sguardi insieme.",
+        "keeps": "Se le palline si seguono a distanza uguale, quella giusta resta la più vicina finché in un giro percorre meno di metà di quella distanza.",
+        "limit": "Ne segue quante palline al secondo possono passare al massimo nello stesso punto. Seguirne il doppio dimezza il limite.",
+        "numbers": "Qui uno sguardo dura 70 ms. Con quattro palline torna dopo 280 ms; a 4 diametri al secondo la pallina è allora 1,12 diametri più in là. Di dieci palline, quattro da seguire, alla fine il modello ne ha ancora in media 2,9 giuste. A 1 diametro al secondo ne tiene fino a otto nei 40 campi, a 8 una sola con sicurezza.",
+        "open": "Se l’attenzione faccia davvero il giro è una questione aperta. Pylyshyn e Storm stimarono nel 1988 che uno sguardo simile avrebbe dato nel loro esperimento al massimo circa il 40 % di risposte giuste. Le persone arrivarono all’87 %, e i due ne conclusero che si seguono più cose nello stesso momento. I limiti di Holcombe e Chen si accordano invece con uno sguardo che fa il giro."
+      },
+      "computed": {
+        "balls": "Le palline vanno dritte e sempre alla stessa velocità. Al bordo tornano indietro. Se due si avvicinano a meno di 1,6 diametri, ognuna inverte la parte del suo cammino che porta all’altra. Il calcolo le fa avanzare ogni 10 ms. I posti di partenza e le direzioni sono sorteggiati.",
+        "right": "Chi ha seguito alcune palline e indovina il resto ne azzecca ancora qualcuna: nella proporzione delle palline cercate fra le altre.",
+        "followed": "Risolta per K: è il numero di palline che probabilmente si sono seguite. Con tre giuste su quattro, fra dieci palline, sono 2,8. Alla cieca se ne azzeccherebbero in media 1,6; tante così o meno contano zero.",
+        "one_run": "Una sola prova dice poco: a volte le palline restano lontane, a volte si ha fortuna. Solo la media di più prove mostra qualcosa. La pagina la calcola a parte per ogni impostazione.",
+        "left_out": "Il modello ricorda solo i luoghi, non dove va una pallina. Mancano anche i movimenti degli occhi, l’esercizio, la stanchezza e le differenze fra le persone."
+      },
+      "sweet": {
+        "answer": "Non c’è un numero fisso. A lungo si è considerato come limite circa quattro. Nel 2007 Alvarez e Franconeri trovarono che si possono seguire fino a otto cose se sono lente, ma una sola se sono molto veloci.",
+        "trick": "Il modello mostra come può succedere. Con due palline lo sguardo torna la metà delle volte che con una, e ogni pallina ha fatto intanto il doppio della strada. Conta dunque il numero per la velocità: il doppio delle palline, ma a metà velocità.",
+        "caption": "Quante volte al secondo un’altra pallina poteva prendere il posto di quella seguita: misurato, 7, 4 e 2,6 volte. Il modello, regolato con 70 ms sul primo valore, dà 7,1, 3,6 e 2,4.",
+        "findred": "Anche quando si cerca, uno sguardo può andare da una cosa all’altra:",
+        "sevendigits": "E quanto si può ricordare quando niente si muove:"
+      },
+      "symbols": {
+        "N": "numero di palline da seguire",
+        "tau": "durata di uno sguardo",
+        "T": "durata di un giro",
+        "v": "velocità delle palline, in diametri al secondo",
+        "d": "distanza da pallina a pallina, in diametri",
+        "f": "palline al secondo che passano nello stesso punto",
+        "K": "palline davvero seguite",
+        "n": "numero di tutte le palline nel campo",
+        "c": "palline toccate correttamente"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trackballs": {
+          "one": {
+            "title": "Una pallina: misurato, 7 al secondo",
+            "setting": "1 pallina su 10 da seguire, 70 ms per sguardo.",
+            "reads": "Con una pallina lo sguardo torna dopo 70 ms.",
+            "why": "Verifica che 70 ms corrispondano al primo valore misurato. Il modello è regolato su di esso, quindi qui l’accordo non prova nulla."
+          },
+          "two": {
+            "title": "Due palline: misurato, 4 al secondo",
+            "setting": "2 palline su 10 da seguire, 70 ms per sguardo.",
+            "reads": "Due palline, un giro lungo il doppio, limite dimezzato.",
+            "why": "Verifica la previsione del modello su una misura a cui nulla è stato adattato. È dell’11 % troppo bassa."
+          },
+          "three": {
+            "title": "Tre palline: misurato, 2,6 al secondo",
+            "setting": "3 palline su 10 da seguire, 70 ms per sguardo.",
+            "reads": "Tre palline, un giro lungo il triplo, un terzo del limite.",
+            "why": "Verifica la previsione sulla terza misura. È dell’8 % troppo bassa."
+          },
+          "eight": {
+            "title": "Lentamente, fino a otto",
+            "setting": "8 palline su 16 da seguire, 1 diametro al secondo, 70 ms per sguardo.",
+            "reads": "In 40 campi il modello non perde nessuna delle otto.",
+            "why": "Verifica che una velocità lenta permetta otto palline anche nel modello. Quale velocità sia «lenta» è scelto qui; il riassunto letto non ne indica nessuna."
+          },
+          "guess": {
+            "title": "Tre giuste su quattro: 2,8 seguite",
+            "setting": "10 palline, 4 da seguire, 3 delle quali toccate correttamente.",
+            "reads": "Una parte dei tre successi può essere stata fortuna.",
+            "why": "Verifica con la formula pubblicata come la pagina toglie i colpi di fortuna. Che si tiri davvero a indovinare il resto è l’ipotesi della formula."
+          },
+          "row": {
+            "title": "Una fila di palline finché se ne perde una",
+            "setting": "4 palline da seguire, 70 ms per sguardo. Il calcolo usa una lunga fila di palline invece del campo della pagina.",
+            "reads": "Oltre 1,79 palline al secondo nello stesso punto, il modello prende quella sbagliata.",
+            "why": "Verifica gli sguardi stessi del modello: la fila accelera finché perde una pallina, e la velocità si confronta con la formula.",
+            "step": "Secondo la fonte lo sguardo vede una sola pallina alla volta. Dopo 4 · 70 ms = 280 ms è di ritorno. Se la fila si è spostata di più di metà della distanza, la pallina successiva è più vicina al punto ricordato. Sono 0,5 distanze in 0,28 s, cioè 1,79 al secondo."
+          }
+        }
+      },
+      "symbols": {
+        "trackballs_f": "palline al secondo che passano nello stesso punto",
+        "trackballs_N": "numero di palline da seguire",
+        "trackballs_tau": "durata di uno sguardo",
+        "trackballs_K": "palline davvero seguite",
+        "trackballs_n": "numero di tutte le palline nel campo",
+        "trackballs_c": "palline toccate correttamente",
+        "trackballs_KM": "palline che il modello ha ancora alla fine, in media",
+        "trackballs_Kj": "lo stesso in un solo campo",
+        "trackballs_j": "numero del campo"
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "permafrost": {
+      "at": {
+        "meadow": "Eine Wiese im hohen Norden, aufgeschnitten. Im Winter liegt Schnee darauf, und der Boden ist hart gefroren. Im Sommer wächst Gras, und oben taut der Boden auf, aber nur ein Stück weit.",
+        "you": "Sie lassen das Jahr laufen und stellen ein, wie kalt die Luft ist und wie viel Winterkälte der Schnee durchlässt. Rechts sehen Sie denselben Boden bis in einen Kilometer Tiefe. Versuchen Sie, den Dauerfrost zum Verschwinden zu bringen, ohne die Luft wärmer zu machen."
+      },
+      "view_ground": "Eine Wiese im Schnitt, links die obersten Meter, rechts der erste Kilometer, aufgetaut braun und gefroren blau",
+      "view_year": "Wie tief der Boden aufgetaut und gefroren ist, von Januar bis Dezember",
+      "view_snow": "Tiefe des Dauerfrosts über dem Anteil der Winterkälte, den der Schnee durchlässt",
+      "scene": {
+        "air": "Luft {{air}} °C",
+        "thawed": "aufgetaut",
+        "frozen": "gefroren",
+        "for_good": "ganzes Jahr gefroren",
+        "never": "gefriert nie",
+        "frost_to": "gefroren bis {{base}} m",
+        "no_frost": "kein Dauerfrost"
+      },
+      "play": {
+        "title": "Eine Wiese durch das Jahr",
+        "hint": "Das Jahr läuft mit 30 Tagen in der Sekunde. Der tiefe Dauerfrost rechts springt gleich auf den Stand, der zu Ihrem Klima passt. In Wirklichkeit braucht er dafür sehr viele Jahrtausende.",
+        "caption": "Links die obersten Meter, rechts der erste Kilometer. Die gestrichelte Linie zeigt, bis wohin der Boden jedes Jahr auftaut und wieder gefriert. Je weniger Kälte der Schnee durchlässt, desto dicker ist er gezeichnet; ein Massstab ist das nicht.",
+        "bare": "Ohne Schnee",
+        "deep_snow": "Viel Schnee",
+        "soil": "Boden",
+        "soils": {
+          "peat": "Torf",
+          "silt": "Schluff",
+          "gravel": "Kies"
+        },
+        "snow": "Winterkälte, die durch den Schnee kommt",
+        "snow_hint": "100 % heisst nackter Boden. Gemessen wurden in Nordkanada im Mittel (Median) 29 %, bei einem Viertel der Werte 15 % oder weniger. Der Knopf «Viel Schnee» stellt 15 % ein.",
+        "mean": "Luft im Jahresmittel",
+        "mean_hint": "Der Durchschnitt über das ganze Jahr, Sommer und Winter zusammen.",
+        "swing": "Abstand von Sommer und Winter zum Mittel",
+        "swing_hint": "So viel wärmer als im Jahresmittel ist es Mitte Juli, und so viel kälter Mitte Januar.",
+        "day": "Tag im Jahr",
+        "day_hint": "Tage seit Neujahr. Im Bild: {{date}}. Sobald Sie hier etwas einstellen, hält das Jahr an.",
+        "status": {
+          "for_good": "Im Sommer taut der Boden im Modell {{layer}} m tief auf. Darunter bleibt er das ganze Jahr gefroren, bis in {{base}} m Tiefe.",
+          "always": "Der Boden taut im Modell nie auf. Gefroren ist er von der Oberfläche bis in {{base}} m Tiefe.",
+          "winter": "Kein Dauerfrost: Der Winter friert den Boden im Modell {{layer}} m tief, und der Sommer taut ihn wieder ganz auf.",
+          "edge": "Genau an der Grenze: {{layer}} m tauen und gefrieren jedes Jahr. Darunter hat der Boden im Modell ziemlich genau 0 °C.",
+          "never": "Der Boden gefriert im Modell nie: Auch im Winter ist es nicht kälter als 0 °C."
+        },
+        "tiles": "Zahlen dazu",
+        "thawed_tile": "An diesem Tag aufgetaut, von oben",
+        "frozen_tile": "An diesem Tag wieder gefroren, von oben",
+        "layer_tile": "Taut und gefriert jedes Jahr",
+        "base_tile": "Dauerfrost reicht bis",
+        "base_none": "kein Dauerfrost",
+        "top_tile": "Jahresmittel unter dieser Schicht",
+        "warmth_tile": "Wärme des Sommers",
+        "cold_tile": "Kälte des Winters unter dem Schnee",
+        "least_tile": "Für Dauerfrost muss der Schnee durchlassen",
+        "least_none": "hier gibt es auch ohne Schnee keinen"
+      },
+      "year": {
+        "depth": "Tiefe",
+        "caption": "Dasselbe über das ganze Jahr: aufgetaut braun, gefroren blau. Im Herbst schliesst sich der Boden wieder von oben, während es darunter noch eine Weile offen bleibt. Der senkrechte Strich ist der Tag im Bild darüber."
+      },
+      "snow": {
+        "depth": "Tiefe",
+        "share": "Winterkälte durch den Schnee (%)",
+        "frozen": "bleibt gefroren",
+        "thawed": "nicht gefroren",
+        "caption": "Der Dauerfrost beim Klima und beim Boden, mit denen die Seite beginnt: links viel Schnee, rechts nackter Boden. Kommen weniger als 24 % der Winterkälte durch, gibt es im Modell keinen."
+      },
+      "model": {
+        "what": "Dauerfrost, auch Permafrost genannt, ist Boden, der mindestens zwei Jahre lang durchgehend unter 0 °C bleibt. Meist ist er kein reines Eis, sondern gewöhnliche Erde oder Fels, in denen das Wasser gefroren ist.",
+        "warmth_intro": "Wie viel Wärme bringt ein Sommer? Man zählt für jeden Tag die Grade über null zusammen: Zehn Tage mit 8 °C geben 80 Gradtage. Die Kälte des Winters zählt man genauso.",
+        "warmth": "Die Luft folgt im Modell einer Kosinuslinie, am wärmsten Mitte Juli. Beim Klima, mit dem die Seite beginnt, kommen 896 Gradtage Wärme zusammen und 3086 Gradtage Kälte.",
+        "thaw_intro": "Diese Wärme schmilzt das Eis im Boden, von oben nach unten. Ihr Weg führt durch die Schicht, die schon aufgetaut ist.",
+        "thaw": "Die Tiefe wächst mit der Wurzel aus der Wärme. Je besser der Boden leitet und je weniger Wasser er enthält, desto tiefer taut er. In Torf kommen beim Klima zu Beginn 0.76 m heraus, in Schluff 1.26 m, in Kies 1.96 m. Für die Rechnung zählt ein Tag 86 400 Sekunden.",
+        "to_ice": "Nach demselben Gesetz wird das Eis auf einem See dicker:",
+        "below_intro": "Ob der Boden unter dieser Schicht gefroren bleibt, entscheidet der Winter. Er muss zuerst wieder einfrieren, was der Sommer aufgetaut hat, und erst was übrig bleibt, kühlt den Boden darunter.",
+        "below": "Das Jahresmittel der Temperatur unter der Schicht. Der Sommer zählt weniger als der Winter, denn gefrorener Boden leitet besser als aufgetauter, in Schluff um rund ein Fünftel. Kommt mehr als 0 °C heraus, gibt es keinen Dauerfrost; dann taut der Sommer die ganze Winterschicht auf, und die Seite rechnet mit vertauschten Rollen.",
+        "deep_intro": "Wie tief reicht der Dauerfrost? Aus dem Innern der Erde kommt ständig etwas Wärme herauf. Darum wird es nach unten wärmer, und irgendwo sind wieder 0 °C erreicht.",
+        "deep": "Je kälter es unter der Wiese ist und je besser der Grund leitet, desto tiefer reicht der Frost. Beim Klima zu Beginn sind es −2.2 °C und 135 m. Für den tiefen Grund stehen immer die Werte von Prudhoe Bay in Alaska, gleich welchen Boden Sie oben wählen.",
+        "bay": "Prudhoe Bay liegt am Eismeer. Dort fanden Bohrungen den Dauerfrost bis in rund 600 m Tiefe. Aus den Messwerten von dort macht die Formel 666 m, also etwas zu viel; ihre Autoren nennen sie selbst eine Näherung. Der Dauerfrost ist dort ungewöhnlich tief, weil der Grund die Wärme besonders gut leitet. Anderswo reicht er bei gleicher Kälte oft weniger tief.",
+        "time": "Oben und unten gehen verschieden schnell. Die Schicht, die jedes Jahr taut, folgt einem wärmeren Sommer sofort. Der tiefe Frost braucht Jahrtausende: Nach einer Berechnung dauerte es bei Prudhoe Bay über eine halbe Million Jahre, bis er so tief reichte. Er ist also ein Rest aus älteren Zeiten, und die Zahl der Seite gilt für ein Klima, das sehr lange gleich bleibt.",
+        "to_cellar": "Wie Sommer und Winter in den Boden sinken, wenn nichts darin gefriert:",
+        "left_out": "Weggelassen ist einiges. Die Wärme, die der Boden selbst speichert, würde das Tauen etwas bremsen, die Tiefen sind darum eher zu gross. Im Sommer gilt der Boden an der Oberfläche als so warm wie die Luft; Messungen in Nordkanada geben im Mittel (Median) nur 79 % der Wärme, damit taut es rund ein Zehntel weniger tief. Schichten aus verschiedenem Boden, versickerndes Wasser, Hänge, Seen und das Gefrieren von unten fehlen ebenfalls."
+      },
+      "computed": {
+        "front_intro": "Wie schnell sinkt die Grenze zwischen aufgetaut und gefroren? Die Wärme, die durch die aufgetaute Schicht ankommt, schmilzt an ihrem unteren Rand Eis.",
+        "front": "Links die Wärme, die das Schmelzen in jeder Sekunde braucht, rechts die, die ankommt. Doppelt so dick heisst halb so schnell. Zählt man die Wärme von Tag zu Tag zusammen, wird daraus die Wurzel aus dem mathematischen Hintergrund. Die Gleichung nennt man nach Josef Stefan.",
+        "solved": "Im Herbst beginnt dasselbe von vorn, mit Kälte statt Wärme und der Leitfähigkeit des gefrorenen Bodens. So sinkt eine neue Frostgrenze von oben, bis sie den Dauerfrost erreicht. In Wirklichkeit gefriert die Schicht dabei auch von unten.",
+        "numbers": "Alle Zahlen folgen direkt aus diesen Formeln, ohne Zeitschritte. Leitfähigkeit und Wassergehalt der drei Böden stammen aus einer Arbeit über Tauen und Gefrieren an Orten in China, teils dort gemessen, teils aus Tabellen; Torf leitet danach 0.79 aufgetaut und 1.38 gefroren, in W/(m·K)."
+      },
+      "sweet": {
+        "brake": "Weil sich das Tauen selbst bremst. Die Wärme muss durch alles hindurch, was schon aufgetaut ist. Je dicker diese Schicht wird, desto langsamer kommt Wärme unten an: Für die doppelte Tiefe braucht es viermal so viel davon. Beim Klima zu Beginn ist der Sommer im Modell nach 1.26 m vorbei.",
+        "balance": "Damit es darunter gefroren bleibt, muss im Winter aber genug Kälte in den Boden kommen, um diese Schicht wieder einzufrieren und noch etwas mehr. Genau da greift der Schnee ein.",
+        "snow": "Schnee ist eine Decke: Er hält den Boden im Winter warm, und im Sommer ist er weg. Bei gleicher Luft und gleichem Boden reicht der Frost im Modell auf die Dauer ohne Schnee bis in 393 m Tiefe. Lässt der Schnee 29 % der Kälte durch, sind es noch 27 m. Bei 15 % gefriert der Boden im Winter nur noch 0.99 m tief und taut im Sommer wieder ganz auf.",
+        "soil": "Auch der Boden hilft mit. Gefroren leitet Torf die Wärme viel besser als aufgetaut, so geht im Winter leichter Wärme hinaus als im Sommer hinein. Unter nacktem Torf bleibt es im Modell sogar dann gefroren, wenn die Luft im Jahresmittel 0.5 °C hat (bei 15 K Abstand von Sommer und Winter)."
+      },
+      "symbols": {
+        "It": "Wärme des Sommers: Grade über null, über alle Tage summiert",
+        "If": "Kälte des Winters: Grade unter null, über alle Tage summiert",
+        "P": "ein Jahr, 365 Tage",
+        "A": "Abstand von Sommer und Winter zum Jahresmittel",
+        "Tm": "Jahresmittel der Luft",
+        "a": "halber Sommer als Winkel, das ganze Jahr ist 2π",
+        "kt": "Wärmeleitfähigkeit des aufgetauten Bodens",
+        "kf": "Wärmeleitfähigkeit des gefrorenen Bodens",
+        "xi": "Tiefe, bis zu der der Boden im Sommer auftaut",
+        "L": "Wärme, die ein Kilogramm Eis zum Schmelzen braucht",
+        "phi": "Anteil des Wassers am Volumen des Bodens",
+        "rho": "Dichte des Wassers",
+        "n": "Anteil der Winterkälte, den der Schnee durchlässt",
+        "Tu": "Jahresmittel der Temperatur unter der Schicht, die taut und gefriert",
+        "z": "Tiefe, bis zu der der Boden gefroren bleibt",
+        "K": "Wärmeleitfähigkeit des gefrorenen Grundes in der Tiefe, 3.37 W/(m·K)",
+        "q": "Wärme aus dem Erdinnern, 0.055 W/m²",
+        "x": "Tiefe, bis zu der es in diesem Augenblick aufgetaut ist",
+        "t": "Zeit",
+        "T": "Temperatur an der Oberfläche"
+      }
+    },
+    "checks": {
+      "cases": {
+        "permafrost": {
+          "warmth": {
+            "title": "Die Wärme eines Sommers",
+            "setting": "Schluff, Jahresmittel −3 °C, Sommer und Winter 15 K davon entfernt, ohne Schnee.",
+            "reads": "Alle Grade über null, Tag für Tag summiert. Die Quelle nennt für genau diesen Verlauf 1230 Gradtage.",
+            "why": "Prüft, wie viel Wärme die Seite einem Sommer zuschreibt."
+          },
+          "depth": {
+            "title": "Wie tief dieser Sommer taut",
+            "setting": "Schluff, Jahresmittel −3 °C, Sommer und Winter 15 K davon entfernt, ohne Schnee.",
+            "reads": "Stefans Gleichung mit 1230 Gradtagen und dem Schluff der Seite, mit 455 kg Wasser im Kubikmeter: 1.47 m.",
+            "why": "Prüft die Tiefe, um die sich die Seite dreht, samt der Umrechnung von Tagen in Sekunden."
+          },
+          "below": {
+            "title": "Kälter als an der Oberfläche",
+            "setting": "Schluff, Jahresmittel −3 °C, Sommer und Winter 15 K davon entfernt, ohne Schnee.",
+            "reads": "An der Oberfläche sind es im Jahresmittel −3 °C, unter der Schicht −3.6 °C, denn der Sommer zählt nur mit 1.55/1.87 = 0.829.",
+            "why": "Prüft die Temperatur, die über Dauerfrost entscheidet."
+          },
+          "prudhoe": {
+            "title": "Der tiefe Frost bei Prudhoe Bay",
+            "setting": "Jahresmittel −10.9 °C, Sommer und Winter 10 K davon entfernt, ohne Schnee. So taut nichts auf, und das Mittel der Oberfläche gilt auch darunter.",
+            "reads": "Mit den Mittelwerten der Quelle gibt ihre Näherung 666 m. In den Bohrungen endete das Eis bei rund 600 m.",
+            "why": "Prüft, wie die Seite aus der Kälte die Tiefe des Dauerfrosts macht, und zeigt, wie grob das ist."
+          },
+          "snow": {
+            "title": "Ab wann der Schnee zu dick ist",
+            "setting": "Schluff, Jahresmittel −6 °C, Sommer und Winter 16 K davon entfernt, der Schnee lässt 24 % durch.",
+            "reads": "Bei 24.07 % der Winterkälte reicht sie gerade aus, um wieder einzufrieren, was der Sommer aufgetaut hat. Ein Viertel der Messwerte aus Nordkanada liegt bei 15 % oder darunter.",
+            "why": "Prüft die Grenze, an der der Dauerfrost verschwindet.",
+            "step": "Die Quelle sagt, dass vom Winter der Teil (k_t/k_f)·I_t zum Einfrieren verbraucht wird. Setzt man ihn der ganzen Kälte n·I_f gleich, die durch den Schnee kommt, bleibt nichts übrig. Aufgelöst nach n gibt das die Formel oben."
+          },
+          "peat": {
+            "title": "Gefroren trotz milder Luft",
+            "setting": "Torf, Jahresmittel 0.5 °C, Sommer und Winter 15 K davon entfernt, ohne Schnee.",
+            "reads": "Unter der Schicht sind es −1.6 °C, obwohl die Oberfläche im Mittel über null liegt. Die Quelle sagt, dass das vorkommen kann.",
+            "why": "Prüft, wie stark der Boden selbst mitredet.",
+            "step": "Die Formel steht in der Quelle, der Fall nicht. Eingesetzt sind der Torf der Seite mit 0.79/1.38 = 0.572, die Wärme 1835 Gradtage aus der Kosinuslinie und die Kälte, die 0.5 · 365 kleiner ist."
+          }
+        }
+      },
+      "symbols": {
+        "permafrost_It": "Wärme des Sommers: Grade über null, über alle Tage summiert",
+        "permafrost_If": "Kälte des Winters: Grade unter null, über alle Tage summiert",
+        "permafrost_P": "ein Jahr, 365 Tage",
+        "permafrost_A": "Abstand von Sommer und Winter zum Jahresmittel",
+        "permafrost_Tm": "Jahresmittel der Luft",
+        "permafrost_a": "halber Sommer als Winkel, das ganze Jahr ist 2π",
+        "permafrost_kt": "Wärmeleitfähigkeit des aufgetauten Bodens",
+        "permafrost_kf": "Wärmeleitfähigkeit des gefrorenen Bodens",
+        "permafrost_xi": "Tiefe, bis zu der der Boden im Sommer auftaut",
+        "permafrost_L": "Wärme, die ein Kilogramm Eis zum Schmelzen braucht",
+        "permafrost_phi": "Anteil des Wassers am Volumen des Bodens",
+        "permafrost_rho": "Dichte des Wassers",
+        "permafrost_n": "Anteil der Winterkälte, den der Schnee durchlässt",
+        "permafrost_Tu": "Jahresmittel der Temperatur unter der Schicht, die taut und gefriert",
+        "permafrost_z": "Tiefe, bis zu der der Boden gefroren bleibt",
+        "permafrost_K": "Wärmeleitfähigkeit des gefrorenen Grundes in der Tiefe, 3.37 W/(m·K)",
+        "permafrost_q": "Wärme aus dem Erdinnern, 0.055 W/m²"
+      }
+    }
+  }
+}

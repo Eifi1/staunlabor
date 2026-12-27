@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "carballoon": {
+      "at": {
+        "seat": "El coche arranca y usted queda apretado contra el asiento. Una bola colgada del techo con un hilo oscila hacia atrás.",
+        "balloon": "Un globo de helio atado al suelo hace lo contrario: se inclina hacia delante, en el sentido de la marcha. Al frenar, se inclina hacia atrás.",
+        "you": "Elija un trayecto y compare los dos hilos. Luego ponga el coche en marcha: ambos oscilan en torno a la misma línea inclinada."
+      },
+      "play": {
+        "title": "Globo y bola en el coche",
+        "hint": "Tras cada cambio, la imagen muestra dónde quedarían en reposo si el empuje durara lo suficiente. Inicie el trayecto para verlos oscilar.",
+        "caption": "A trazos, la línea en torno a la cual oscila cada hilo. Las líneas finas unen puntos de igual presión del aire, con 2 Pa de una a la siguiente.",
+        "chart_caption": "Inclinación de ambos hilos a lo largo del tiempo. Por encima de cero, el globo está delante y la bola detrás.",
+        "drive": "Trayecto",
+        "drives": {
+          "gentle": "Arranque suave",
+          "brisk": "Arranque vivo",
+          "brake": "Frenada fuerte",
+          "steady": "Velocidad constante"
+        },
+        "accel": "Aceleración",
+        "accel_hint": "Por debajo de cero, el coche frena.",
+        "push": "Duración del empuje",
+        "string": "Longitud de los hilos",
+        "string_hint": "Desde el nudo hasta el centro del globo y de la bola.",
+        "diameter": "Diámetro del globo",
+        "diameter_hint": "Cambia el empuje ascendente y la oscilación, no la línea inclinada.",
+        "status": {
+          "steady": "Velocidad constante, sea cual sea: ambos hilos quedan verticales.",
+          "faster": "El coche acelera: el globo se inclina hacia delante y la bola cuelga hacia atrás. Ambos hilos oscilan en torno a una línea inclinada {{lean}}°.",
+          "slower": "El coche frena: el globo se inclina hacia atrás y la bola cuelga hacia delante. Ambos hilos oscilan en torno a una línea inclinada {{lean}}°.",
+          "over": "El empuje ha terminado y el coche sigue a velocidad constante: ambos hilos oscilan en torno a la vertical."
+        },
+        "lean_tile": "Línea inclinada",
+        "balloon_tile": "El globo llega a",
+        "ball_tile": "La bola llega a",
+        "pressure_tile": "Presión de más detrás que delante",
+        "slope_tile": "Misma imagen aparcado en pendiente de",
+        "bend_tile": "Misma inclinación en curva a 50 km/h, radio",
+        "period_tile": "Globo, una ida y vuelta",
+        "lift_tile": "El globo podría levantar"
+      },
+      "scene": {
+        "rear": "detrás",
+        "front": "delante",
+        "settled": "en reposo"
+      },
+      "chart": {
+        "axis_time": "tiempo (s)",
+        "balloon": "globo",
+        "ball": "bola",
+        "line": "línea de reposo"
+      },
+      "view_car": "Un coche de lado; dentro, un globo atado al suelo y una bola colgada del techo",
+      "view_chart": "Inclinación del globo y de la bola en el tiempo",
+      "view_slope": "El mismo coche aparcado en una pendiente, con ambos hilos verticales",
+      "model": {
+        "air": "También hay que acelerar el aire del coche cerrado. Algo debe empujarlo, y lo hace la pared trasera: la presión sube detrás y baja delante.",
+        "pressure": "La diferencia de presión entre detrás y delante es la densidad del aire por la aceleración por la longitud del habitáculo.",
+        "pressure_numbers": "Con 3 m/s² y un habitáculo de 2,5 m son 9,0 Pa. Es poco, pero del mismo orden que la diferencia que hace subir los globos: un metro más arriba, la presión del aire es 11,8 Pa menor.",
+        "slant": "La caída de presión hacia arriba y la caída hacia delante forman juntas una caída inclinada, hacia arriba y hacia delante. La tangente de su ángulo es la aceleración dividida por la de la gravedad.",
+        "slant_numbers": "Con 3 m/s², más o menos de 0 a 100 km/h en 9 s, la línea se inclina 17,0°; con 6 m/s², 31,5°. Ni el tamaño del globo ni el peso de la bola aparecen en la fórmula.",
+        "sign": "Todo lo que pesa menos que el aire que desaloja es empujado por esta línea hacia arriba y hacia delante: el globo de helio. Lo que pesa más se queda atrás y tira hacia abajo y hacia atrás: la bola, un globo lleno de aire y usted.",
+        "bend": "Una curva también es una aceleración, hacia el centro de la curva: el cuadrado de la velocidad dividido por el radio.",
+        "bend_numbers": "A 50 km/h por una curva de 64 m de radio son otra vez 3 m/s² y 17,0°. A usted lo empuja hacia fuera; el globo se inclina hacia dentro."
+      },
+      "computed": {
+        "system": "La línea dice dónde quedan en reposo. Como en este modelo el empuje empieza de golpe y ambos parten de la vertical, primero la sobrepasan. El globo y la bola obedecen a la misma ecuación.",
+        "swing": "El hilo vuelve hacia la línea inclinada, tanto más rápido cuanto mayor es k y más corto es. La última parte es la resistencia del aire, que crece con el cuadrado de la velocidad.",
+        "moved": "k compara lo que tira con lo que hay que mover: al propio cuerpo se suma la mitad de la masa del aire desalojado, que una esfera arrastra al oscilar.",
+        "numbers": "Un globo de 28 cm pesa 4,9 g con piel y helio, desaloja 13,8 g de aire y arrastra 6,9 g: k vale 0,75, y para la bola casi 1. Con los valores iniciales de la página, el globo llega a 29,6°; tras algo más de cuatro segundos, su oscilación en torno a la línea inclinada es solo la mitad de amplia. La bola llega a 34,0° y sigue casi sin frenarse.",
+        "left_out": "Se suponen 3 g de piel, una bola de madera de 80 g y 6 cm y un coeficiente de resistencia fijo de 0,47. Se omiten el peso del hilo, las corrientes y la ventilación, el cabeceo del coche y los choques con las paredes o entre sí. No hemos hallado ninguna fuente con ángulos medidos en un coche."
+      },
+      "sweet": {
+        "slope": "El truco: aparque el coche en una pendiente. Ya no hay ningún misterio: el globo apunta recto hacia arriba, la bola cuelga recta hacia abajo y solo el coche está inclinado.",
+        "caption": "Con el motor apagado, en una pendiente del 31 %: dentro del coche todo se ve igual que al arrancar con 3 m/s².",
+        "same": "Dentro de un coche cerrado, el ángulo no permite distinguir entre acelerar y estar inclinado. Solo el tirón conjunto es algo más fuerte al arrancar: aquí, 1,05 veces el peso.",
+        "fall": "¿Y si la gravedad no se nota en absoluto, como en un ascensor en caída libre? Entonces la presión del aire es igual en todas partes y el globo no distingue arriba de abajo: no sube.",
+        "ear": "El oído interno tampoco distingue los dos casos, y en un avión eso resulta peligroso:"
+      },
+      "symbols": {
+        "dp": "diferencia de presión entre detrás y delante",
+        "rho": "densidad del aire",
+        "a": "aceleración del coche hacia delante",
+        "cabin": "longitud del habitáculo",
+        "phi": "inclinación de la línea respecto a la vertical",
+        "g": "aceleración de la gravedad",
+        "a_side": "aceleración hacia el centro de la curva",
+        "v": "velocidad",
+        "r": "radio de la curva",
+        "l": "longitud del hilo hasta el centro del cuerpo",
+        "k": "tirón en proporción a la masa movida",
+        "m": "masa del cuerpo; en el globo, con el helio",
+        "volume": "volumen del cuerpo",
+        "phi_now": "inclinación del hilo; los puntos indican derivadas respecto al tiempo",
+        "c": "intensidad de la resistencia del aire",
+        "drag": "coeficiente de resistencia de una esfera",
+        "area": "sección del cuerpo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "carballoon_a": "aceleración del coche hacia delante",
+        "carballoon_g": "aceleración de la gravedad",
+        "carballoon_rho": "densidad del aire",
+        "carballoon_m": "masa del cuerpo; en el globo, con el helio",
+        "carballoon_v_volume": "volumen del cuerpo",
+        "carballoon_phi": "inclinación de la línea respecto a la vertical",
+        "carballoon_dp": "diferencia de presión entre detrás y delante",
+        "carballoon_l_cabin": "longitud del habitáculo",
+        "carballoon_r": "radio de la curva",
+        "carballoon_v": "velocidad",
+        "carballoon_a_side": "aceleración hacia el centro de la curva",
+        "carballoon_l": "longitud del hilo hasta el centro del cuerpo",
+        "carballoon_k": "tirón en proporción a la masa movida",
+        "carballoon_d": "diámetro del globo",
+        "carballoon_t": "duración de una oscilación de ida y vuelta"
+      },
+      "cases": {
+        "carballoon": {
+          "slant": {
+            "title": "La línea se inclina 17,0°",
+            "setting": "3 m/s², globo de 28 cm, hilos de 0,6 m.",
+            "reads": "El campo de presión en un recipiente acelerado, según Pickett.",
+            "why": "Comprueba el ángulo del que trata toda la página.",
+            "step": "La presión cae hacia arriba con g y hacia delante con a. Cae más deprisa en la dirección cuya tangente es a/g."
+          },
+          "pressure": {
+            "title": "Al frenar, 18,1 Pa más delante",
+            "setting": "Frenada de 6 m/s², habitáculo de 2,5 m.",
+            "reads": "El mismo campo de presión, a lo largo del habitáculo. El signo menos indica menos detrás que delante.",
+            "why": "Comprueba lo que empuja el globo y que al frenar se invierte.",
+            "step": "Densidad de 1,2041 kg/m³ por −6 m/s² por 2,5 m."
+          },
+          "lift": {
+            "title": "El globo levanta 8,9 g",
+            "setting": "3 m/s², globo de 28 cm, hilos de 0,6 m.",
+            "reads": "Lo que levanta un metro cúbico de helio a 0 °C, según Wikipedia.",
+            "why": "Comprueba lo que tensa el hilo del globo. La fuente redondea; de ahí el margen del 0,1 %.",
+            "step": "A 20 °C ambos gases son menos densos en 273,15/293,15. Eso por 11,5 litros, menos 3 g de piel."
+          },
+          "bend": {
+            "title": "La misma inclinación en una curva de 161 m",
+            "setting": "Arranque suave de 1,2 m/s²; curva a 50 km/h.",
+            "reads": "La fórmula de la aceleración en una trayectoria circular, despejando el radio.",
+            "why": "Comprueba que una curva cuenta como un arranque, solo que de lado."
+          },
+          "period": {
+            "title": "El globo va y vuelve en 1,75 s",
+            "setting": "3 m/s², globo de 28 cm, hilos de 0,6 m.",
+            "reads": "La fórmula del péndulo simple y el aire que arrastra una esfera.",
+            "why": "Comprueba la ecuación de la oscilación, para amplitudes pequeñas y sin resistencia.",
+            "step": "En lugar del peso tira el empuje ascendente, reforzado por la aceleración. Se mueven el globo y la mitad del aire desalojado."
+          }
+        }
+      }
+    }
+  }
+}

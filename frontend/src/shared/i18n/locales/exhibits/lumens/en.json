@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "lumens": {
+      "at": {
+        "lamps": "Three lamps hang in a dark room: one with a glowing wire, one with a light-emitting diode and one that sends a single colour. Each is given 100 watts.",
+        "page": "Choose a lamp and see where its 100 watts go. Heat up the wire, improve the diode, or look for the colour that seems brightest."
+      },
+      "view_lamp": "A lit lamp and a hundred squares that show where 100 watts go",
+      "view_spectrum": "The lamp’s radiation over the wavelength, and beside it the eye’s sensitivity",
+      "view_trick": "Lumens per watt of a glowing body over its temperature",
+      "lamp": {
+        "title": "Where 100 W go",
+        "lumens": "{{lm}} lumens",
+        "from": "from 100 W",
+        "visible": "visible: {{watts}} W",
+        "infrared": "infrared: {{watts}} W",
+        "ultraviolet": "ultraviolet: {{watts}} W",
+        "kept": "heat in the lamp: {{watts}} W"
+      },
+      "spectrum": {
+        "lamp": "the lamp’s radiation",
+        "eye": "the eye’s sensitivity",
+        "along": "Wavelength in nm",
+        "caption": "What the lamp sends at each wavelength, the strongest always drawn equally high. In colour is what one sees. With the glowing wire the infrared runs on past the right edge."
+      },
+      "trick": {
+        "body": "glowing body",
+        "up": "Lumens per watt",
+        "melts": "here tungsten is liquid",
+        "along": "Temperature in K",
+        "caption": "Lumens per watt of a glowing body. In the grey part tungsten, the metal with the highest melting point, would have melted. The dot is your wire, if you have chosen one."
+      },
+      "play": {
+        "title": "Three lamps, 100 watts each",
+        "hint": "Choose a lamp and change it. The squares show what becomes of the electricity.",
+        "bulb": "Old bulb",
+        "halogen": "Halogen bulb",
+        "diode": "LED bulb",
+        "best": "Best green",
+        "kind": "Kind of lamp",
+        "wire": "Glowing wire",
+        "led": "Diode",
+        "line": "One colour",
+        "temperature": "Temperature of the wire",
+        "temperature_hint": "Kelvin (K) counts from absolute zero. The marks belong to the light of an old bulb (2700 K) and of a halogen bulb (2920 K).",
+        "share": "Power turned into light",
+        "share_hint": "The rest stays in the lamp as heat. 40 % is our assumption for the start.",
+        "wavelength": "Wavelength of the colour",
+        "wavelength_hint": "From violet (420 nm) to red (680 nm). The mark is the colour the eye is most sensitive to.",
+        "caption": "On the left the lamp and its brightness in lumens, on the right its 100 W: one square is one watt. The glow round the lamp is only a hint.",
+        "lm_w_tile": "Lumens per watt of power",
+        "of_most_tile": "Of the most possible",
+        "sent_tile": "Lumens per watt radiated",
+        "watts_tile": "For 800 lumens",
+        "peak_tile": "Strongest radiation at",
+        "status": {
+          "wire": "Of 100 W, {{unseen}} W leave as invisible radiation and {{seen}} W are visible light. For 800 lumens this wire needs {{watts}} W.",
+          "wire_melts": "No wire stays solid at this heat: tungsten melts at 3695 K. By the sum, of 100 W {{unseen}} W would leave as invisible radiation and {{seen}} W would be visible. For 800 lumens: {{watts}} W.",
+          "led": "Of 100 W, {{light}} W turn into light and {{kept}} W stay in the lamp as heat. For 800 lumens it needs {{watts}} W.",
+          "line": "All of it is light, but at {{nm}} nm it counts for the eye only {{share}} % of the best. For 800 lumens it takes {{watts}} W.",
+          "line_best": "There is no more to be had: at {{nm}} nm the eye is most sensitive. For 800 lumens {{watts}} W are enough, if nothing is lost."
+        }
+      },
+      "sweet": {
+        "answer": "It depends on which light the watt becomes. At most it is 683 lumens, and only if all of it is green at 555 nm. The glowing wire gives 12 lumens in our model, a diode that turns 40 % of its power into light 125.",
+        "tail": "The glowing wire does not hold its watt back; here it radiates all of it. But of 100 W, 93 W are infrared, and nobody sees that. Wire and diode look the same warm white, because the eye does not notice the long tail in the infrared.",
+        "hotter": "Hotter helps, but not enough. At 2920 K, as in a halogen bulb’s light, it is 18 lumens per watt in our model, at tungsten’s melting point 44. Best is a glowing body of some 6600 K with 95. Even that one sends 37 % into the infrared and 16 % into the ultraviolet.",
+        "diode": "A diode need not glow with heat to shine. Its light lies almost wholly in the visible: a watt of it has 312 lumens, 25 times as many as a watt from the glowing wire. It has losses too; they stay in the lamp as heat.",
+        "white": "White light never reaches 683, for it cannot be made of green at 555 nm alone. Blue and yellow together already look white, but colours look bad in it. For light with all the colours in between, the physicist Thomas Murphy reckons with a limit of 250 to 370 lumens per watt, depending on how good colours are to look in it.",
+        "link_tubelight": "This lamp, too, shines without glowing hot:"
+      },
+      "model": {
+        "intro": "A watt measures power, a lumen measures light by how bright the eye sees it. Between them stand two questions: how much of the electricity becomes radiation? And how much of that does the eye see?",
+        "eye": "Lumens per watt: the radiation at each wavelength counts as much as the eye is sensitive there. Only green at 555 nm counts in full.",
+        "eye_numbers": "A watt of green at 555 nm gives 683 lumens, a watt of red at 650 nm 73, a watt of blue at 450 nm 26 and a watt of infrared none. The eye’s curve holds for bright light and an average person.",
+        "planck": "This is how a glowing wire spreads its power over the wavelengths, by its temperature alone. We reckon it as a black body.",
+        "planck_numbers": "At 2700 K the peak lies at 1073 nm, in the infrared. 7.0 % of the power is visible, 92.9 % infrared. That makes 12.4 lumens per watt.",
+        "diode": "In the diode only the share s of the power becomes light; the rest becomes heat in the lamp.",
+        "diode_numbers": "The light is that of the warm white diode LED-B1, one of the typical spectra of the International Commission on Illumination (CIE). A watt of it has 312 lumens. With s = 40 %, our assumption, the lamp gives 125 lumens per watt.",
+        "need": "This is the power a lamp needs for the brightness wanted.",
+        "need_numbers": "For 800 lumens, about the brightness of an old 60-watt bulb, our glowing wire needs 65 W, the diode 6.4 W and the best green 1.17 W.",
+        "real": "Lamps from the shop for comparison, from a table on Wikipedia: an old bulb of 60 W gave 860 lumens, so 14.3 per watt, a halogen bulb of 43 W 750 lumens, so 17.4. An LED bulb of 6.5 W gave 800 lumens, a very thrifty one of 4 W 840, so 210 per watt. If its light were spread like ours, two thirds of its power would become light.",
+        "link_glow": "Why the hill of a glow moves with the heat:",
+        "link_led": "How a crystal shines without glowing hot:"
+      },
+      "computed": {
+        "how": "Nothing moves here, so there is no differential equation. We cut the light from 380 to 780 nm into steps of 5 nm, weight each by the eye’s sensitivity and add them up. We call 380 to 750 nm visible.",
+        "sum": "The integral above as a sum over 81 wavelengths.",
+        "sources": "The eye’s curve and the diode’s spectrum are tables of the CIE. The 683 lumens per watt are fixed by the definition of the unit candela.",
+        "left_out": "Left out: real tungsten is no black body. It sends a larger part in the visible and, according to Murphy, reaches 15 lumens per watt at some 2500 K already, our wire only at 2800 K. At the melting point, says Wikipedia, tungsten could reach 52 at most, not 44. Against that, the gas in the bulb carries heat away. Glass, lampshade and ageing are missing too. For the single colour we assume that the whole watt becomes light; a real lamp has losses."
+      },
+      "symbols": {
+        "eta": "luminous efficacy",
+        "Km": "greatest possible luminous efficacy, 683",
+        "P": "power the lamp takes",
+        "V": "sensitivity of the eye, 1 at most",
+        "Pl": "the lamp’s radiation per wavelength",
+        "lambda": "wavelength",
+        "T": "temperature of the wire",
+        "h": "Planck constant",
+        "c": "speed of light",
+        "k": "Boltzmann constant",
+        "sigma": "Stefan–Boltzmann constant, 5.670·10⁻⁸",
+        "e": "Euler’s number, 2.718",
+        "s": "share of the power that becomes light",
+        "etaS": "lumens per watt of the light sent out",
+        "Phi": "light wanted (luminous flux)",
+        "li": "the wavelengths 380, 385 … 780 nm",
+        "step": "step of the sum, 5 nm"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lumens": {
+          "wire": {
+            "title": "A wire at 2800 K: 15 lumens per watt",
+            "setting": "Glowing wire, 2800 K.",
+            "reads": "Murphy: a light bulb at 2800 K, reckoned as a black body, has 15 lm/W.",
+            "why": "Checks the sum over the spectrum with the eye’s curve. The source gives two digits; the page gets 14.9."
+          },
+          "real": {
+            "title": "A bulb from the shop: 14.3 lumens per watt",
+            "setting": "Glowing wire, 2700 K.",
+            "reads": "Wikipedia: a bulb of 60 W, 860 lumens and light of 2700 K. 860 / 60 = 14.3 lm/W.",
+            "why": "Checks how close the black wire comes to a real bulb. It gives 12.4, because tungsten radiates a larger part in the visible."
+          },
+          "hottest": {
+            "title": "The best glowing body: 95 lumens per watt",
+            "setting": "Glowing wire, 6600 K, reckoned as if it were still solid.",
+            "reads": "Wikipedia, after Klipstein: an ideal radiator is best at some 6600 K and reaches 95 lm/W.",
+            "why": "Checks the limit no glowing body passes. The page gets 95.4."
+          },
+          "laser": {
+            "title": "A green laser: 604 lumens per watt",
+            "setting": "One colour, 532 nm.",
+            "reads": "Murphy: at 532 nm the eye has 88.5 % of its sensitivity, which is 604 lm/W.",
+            "why": "Checks the eye’s curve beside its peak. Between the table’s steps of 5 nm we go straight."
+          },
+          "diode": {
+            "title": "A diode at 30 %: about 100 lumens per watt",
+            "setting": "Diode, 30 % of the power becomes light.",
+            "reads": "Murphy: from a share of about 0.3 on, lamps with such spectra pass 100 lm/W.",
+            "why": "Checks the diode’s spectrum against a rule of thumb for several lamps. Ours gets 93.5."
+          },
+          "least": {
+            "title": "The least for 800 lumens: 1.17 W",
+            "setting": "One colour, 555 nm.",
+            "reads": "Wikipedia: there is no more than 683.002 lm/W. 800 / 683.002 = 1.1713 W.",
+            "why": "Checks how little power is enough, at best, for the brightness of an old 60-watt bulb.",
+            "step": "At 555 nm the sensitivity is 1, so the efficacy is the greatest possible. The lumens wanted divided by it give the power."
+          }
+        }
+      },
+      "symbols": {
+        "lumens_eta": "luminous efficacy",
+        "lumens_Km": "greatest possible luminous efficacy, 683",
+        "lumens_P": "power the lamp takes",
+        "lumens_V": "sensitivity of the eye, 1 at most",
+        "lumens_Pl": "the lamp’s radiation per wavelength",
+        "lumens_lambda": "wavelength",
+        "lumens_s": "share of the power that becomes light",
+        "lumens_etaS": "lumens per watt of the light sent out",
+        "lumens_Phi": "light wanted (luminous flux)"
+      }
+    }
+  }
+}

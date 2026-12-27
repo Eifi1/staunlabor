@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "retainingwall": {
+      "at": {
+        "wall": "A wall stands at the foot of a garden and holds back the soil behind it. For years it does not stir. Then it rains for a long time, and it slides forward or tips over. The soil is still the same. What is pushing now?",
+        "page": "Here a concrete wall is cut through, with the soil on its left. Let it rain: the water fills the pores behind the wall. Then open the holes at the foot and try again. You set the height, the foot and the soil yourself.",
+        "no_guide": "This page cannot say whether a real wall will hold: it works out a much simplified one."
+      },
+      "view_scene": "Section through a wall with soil and water behind it; above, two bars for the push and for the hold at the foot",
+      "view_factor": "Hold divided by push against the height of the water: both curves, against sliding and against tipping, fall; below one the wall gives way",
+      "view_push": "Three bars for the push on the wall: without water, with soil that is only heavier, and with water to the top",
+      "scene": {
+        "push": "Push: {{kn}} kN",
+        "hold": "Hold at the foot: {{kn}} kN",
+        "tip": "Hold against tipping: {{factor}} times",
+        "level": "Water: {{level}} m",
+        "metre": "1 m"
+      },
+      "chart": {
+        "up": "Hold divided by push",
+        "slide": "against sliding",
+        "tip": "against tipping",
+        "even": "1: below it the wall gives way",
+        "water": "Water behind the wall, m",
+        "caption": "The dot is now, on the lower of the two curves. Values above 3 are not drawn.",
+        "drained": "without water: {{kn}} kN",
+        "heavier": "if the soil were only heavier: {{kn}} kN",
+        "soaked": "water to the top: {{kn}} kN",
+        "by_soil": "from the grains",
+        "by_water": "from the water"
+      },
+      "play": {
+        "title": "Rain behind the wall",
+        "hint": "Let it rain, or drag the “Water behind the wall” slider.",
+        "holes": "Holes at the foot",
+        "holes_closed": "closed",
+        "holes_open": "open",
+        "enough": "Foot wide enough",
+        "caption": "Wall and soil are drawn to the same scale; the forces are for one metre of wall. Orange is the push of the grains, blue that of the water; the wider the area, the stronger. How fast the water rises and how the wall then moves is not worked out here.",
+        "water": "Water behind the wall",
+        "water_hint": "The pores are full up to this height. With the holes open the water stays at their height, 0.1 m.",
+        "foot": "Width of the foot",
+        "foot_hint": "At the top the wall is always 0.4 m thick. A wider foot makes it heavier.",
+        "height": "Height of the wall",
+        "height_hint": "Up to the surface of the soil behind it.",
+        "friction": "Soil’s angle of friction",
+        "friction_hint": "The larger it is, the more the soil holds itself. Loose sand has about 30° to 35°.",
+        "density": "Density of the soil",
+        "density_hint": "Without the water the rain brings. Full of water it is 0.2 t/m³ more.",
+        "grip": "Friction at the foot",
+        "grip_hint": "How much push each unit of weight holds back on the ground. A manual gives 0.55 to 0.60 for concrete on coarse sand and gravel.",
+        "dry_tile": "push without water",
+        "full_tile": "push with water to the top",
+        "ratio_tile": "times as much",
+        "critical_tile": "gives way from this much water",
+        "critical_none": "holds even with water to the top",
+        "foot_holes_tile": "foot needed with holes",
+        "foot_full_tile": "foot needed without holes",
+        "foot_none": "wider than 20 m",
+        "status": {
+          "holds": "With {{level}} m of water the wall holds: its hold is {{factor}} times what it needs.",
+          "drained": "Any more water runs out through the holes.",
+          "even_full": "It would hold even with water to the top.",
+          "gave_slide": "At {{level}} m of water the wall slid forward: the push was as large as the friction at its foot.",
+          "gave_tip": "At {{level}} m of water the wall tipped over its front edge.",
+          "weak_slide": "This wall slides even without water: the friction at its foot is not enough.",
+          "weak_tip": "This wall tips even without water: its foot is too narrow."
+        }
+      },
+      "sweet": {
+        "answer": "Grains rub against each other. So the soil largely holds itself, and with this sand only a third of its weight pushes on the wall. Water knows no such friction: it pushes sideways as hard as downwards, with all of its weight.",
+        "caption": "Your wall, three times. The lengths are to the same scale.",
+        "weight": "Is wet soil not simply heavier? That too, but it matters little: 11 % more push on the wall from the start of the page. In the water the grains even push less, because it carries part of them: 6.5 instead of 11.8 kN. But the water itself pushes with 19.6 kN. Together that is 2.2 times as much. Depending on the soil you set here, it is 1.8 to 3.5 times as much.",
+        "half": "It need not fill up for that. Without water this wall holds 1.54 times what it needs, and it slides once the water stands half way up, at 1.01 m. It would tip only later; with a narrower foot on rougher ground it tips first.",
+        "holes": "Two ways help in this model: more wall or less water. Against water to the top the foot would have to be 2.78 m wide, more than the wall is high. With holes at the foot 0.59 m are enough, if one leaves no margin. That is why retaining walls often have small holes, or gravel and a pipe behind them.",
+        "honest": "That water really is often to blame shows in a collection of 320 failed walls of another kind, in which plastic sheets or grids hold the soil: in 63 % water was the cause. Nearly all had been wrongly designed or built.",
+        "link_sandpile": "How steep sand stands with no wall at all:"
+      },
+      "model": {
+        "intro": "What lies behind a metre of wall pushes on it, the harder the deeper. The wall holds by its weight alone: that presses it on the ground and gives it friction there.",
+        "share": "The part of its weight with which the soil pushes sideways as soon as the wall gives a little. At 30° it is exactly a third, at 40° only 0.22.",
+        "dry": "The push without water. It grows with the square of the height: a wall twice as high has to bear four times as much.",
+        "water": "When water stands in the pores, its pressure is added. At the same time it carries part of the grains, and that part no longer pushes.",
+        "wet": "Both together: the push as without water, and on top of it that of a liquid a little lighter than water.",
+        "numbers": "On the wall from the start of the page that is 11.8 kN without water and 26.2 kN with water to the top. For every metre it is to rise, 200 mm of water are needed here. If less rain falls, the rest has to come down the slope.",
+        "slide": "The hold against sliding: the friction at the foot, divided by the push. Below 1 the wall slides.",
+        "lift": "The water also presses under the foot and lifts the wall a little; once it has risen to the top it takes 9.8 of its 33.0 kN away. For a design the manual asks for at least 1.5 against sliding. The wall from the start of the page meets that without water and with holes.",
+        "link_dam": "A wall with nothing but water behind it:",
+        "link_landslide": "What water does to a slope without a wall:"
+      },
+      "computed": {
+        "how": "The page uses formulas, no time steps. It finds the water at which the wall gives way, and the foot needed, by halving the range again and again.",
+        "tip": "The hold against tipping: how strongly the weight turns the wall back about its front edge, divided by what throws it over. Below 1 it tips.",
+        "sources": "Push, water pressure, friction at the foot and the weight of concrete are in a manual of the US road authority FHWA, the density of sandy soil in a list of the TU Bergakademie Freiberg. Chosen for this page are the wall’s dimensions, the 0.2 t/m³ of water in the pores, and two assumptions: the pressure under the foot falls evenly to nothing at the front, and the holes swallow all that comes.",
+        "left_out": "Left out: loamy or damp soil sticks together and holds itself even better. Soil also rubs on the wall itself and lies in front of its foot. A rising garden, frost, loads and roots push as well. On soft ground the front edge sinks in, and the wall tips sooner. Blocked holes are no help."
+      },
+      "symbols": {
+        "K": "part of its weight with which the soil pushes sideways",
+        "phi": "soil’s angle of friction",
+        "F": "push on a metre of wall",
+        "gamma": "weight of the soil without water, density times 9.81",
+        "H": "height of the wall",
+        "Gamma": "weight of the imagined liquid, here 7.2 kN/m³",
+        "h": "height of the water behind the wall",
+        "gammaw": "weight of water, 9.81 kN/m³",
+        "s": "density the water in the pores adds, divided by that of water, 0.2",
+        "S": "hold against sliding",
+        "mu": "friction at the foot",
+        "W": "weight of a metre of wall",
+        "U": "lift under the foot",
+        "b": "width of the foot",
+        "T": "hold against tipping",
+        "x": "distance of the centre of mass from the front edge",
+        "M": "what turns the wall about its front edge"
+      }
+    },
+    "checks": {
+      "cases": {
+        "retainingwall": {
+          "share": {
+            "title": "A third of the weight pushes sideways",
+            "setting": "Angle of friction 30°.",
+            "reads": "The push without water: the weight, times this part.",
+            "why": "Checks the part against the second form of the formula, which stands beside it in the manual."
+          },
+          "pressure": {
+            "title": "Under twelve feet of water the pressure is 35.9 kPa",
+            "setting": "Wall 3.66 m high, water to the top.",
+            "reads": "Pressure of the water at the foot.",
+            "why": "Checks the water pressure against an example in the manual, 748.8 pounds on the square foot. The deviation comes from the rounded weight of water."
+          },
+          "double": {
+            "title": "With water the push is 2.22 times as strong",
+            "setting": "Angle of friction 30°, density 1.8 t/m³, full of water 2.0 t/m³.",
+            "reads": "“times as much”.",
+            "why": "Checks that the water carries the grains and at the same time pushes itself.",
+            "step": "Full of water, a third of 2.0 − 1.0 pushes, and with it all of the water, 1.0; without water a third of 1.8. That is 1.333 divided by 0.6."
+          },
+          "slides": {
+            "title": "Without water the wall holds 1.54 times",
+            "setting": "Wall 2 m high, foot 1 m, friction at the foot 0.55.",
+            "reads": "Hold against sliding, without water.",
+            "why": "Checks weight, friction and push together: 0.55 times 33.0 kN against 11.8 kN."
+          },
+          "half": {
+            "title": "At 1.01 m of water it slides",
+            "setting": "Wall 2 m high, foot 1 m, friction at the foot 0.55.",
+            "reads": "“gives way from this much water”.",
+            "why": "Checks where hold and push are equal when the water stands under the foot too.",
+            "step": "Hold and push are set equal. That is a quadratic equation for the height of the water: 0.3667 h² + 0.275 h = 0.648."
+          },
+          "tips": {
+            "title": "A narrow wall tips at 1.03 m",
+            "setting": "Wall 2 m high, foot 0.7 m, friction at the foot 0.7.",
+            "reads": "“gives way from this much water”.",
+            "why": "Checks the tipping against a second reckoning that adds up the pressure strip by strip.",
+            "step": "The wall is cut into thin strips. The pressure on each, times its height above the foot, is added up, and the lift with it. Sought is the height of the water at which the sum just balances the weight."
+          }
+        }
+      },
+      "symbols": {
+        "retainingwall_K": "part of its weight with which the soil pushes sideways",
+        "retainingwall_phi": "soil’s angle of friction",
+        "retainingwall_F": "push on a metre of wall",
+        "retainingwall_gamma": "weight of the soil without water, density times 9.81",
+        "retainingwall_H": "height of the wall",
+        "retainingwall_Gamma": "weight of the imagined liquid, here 7.2 kN/m³",
+        "retainingwall_h": "height of the water behind the wall",
+        "retainingwall_gammaw": "weight of water, 9.81 kN/m³",
+        "retainingwall_S": "hold against sliding",
+        "retainingwall_mu": "friction at the foot",
+        "retainingwall_W": "weight of a metre of wall",
+        "retainingwall_b": "width of the foot",
+        "retainingwall_x": "distance of the centre of mass from the front edge",
+        "retainingwall_p": "pressure of the water at the foot",
+        "retainingwall_F1": "push with water to the top",
+        "retainingwall_F0": "push without water",
+        "retainingwall_gamma1": "weight of the soil full of water"
+      }
+    }
+  }
+}

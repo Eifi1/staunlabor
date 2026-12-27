@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "antenna": {
+      "at": {
+        "rod": "A metal rod, cut in the middle, stands in a radio wave. The wave pushes the electrons in the rod to and fro. The receiver sits in the middle and gets more or less of it.",
+        "you": "Choose what you would like to receive and change the length of the rod. At first it is 15 cm long, about like a phone, and is meant to receive FM radio. That hardly works at all. At which length does it swing along properly?"
+      },
+      "view_scene": "A radio wave, below it a metal rod cut in the middle with a band that shows the current on it, and the receiver at the bottom",
+      "view_chart": "Curve: how much reaches the receiver, by the length of the rod in wavelengths, without and with a coil",
+      "view_rods": "The fitting rods for FM radio, digital radio, two phone networks and Wi-Fi under one another, all to one scale",
+      "scene": {
+        "half": "half a wave: {{cm}}",
+        "receiver": "receiver",
+        "rod": "rod: {{cm}}"
+      },
+      "chart": {
+        "coil": "with coil",
+        "bare": "without coil",
+        "share": "arrives, %",
+        "waves": "length of the rod in wavelengths",
+        "caption": "How much reaches the receiver, compared with a lossless, matched rod of exactly half a wave. The dot is your rod. Measured in wavelengths, the curve holds in this model for every frequency."
+      },
+      "play": {
+        "title": "A rod in the wave",
+        "hint": "Change the length until the coloured band swells. Then switch from the radio to the phone.",
+        "fit": "Fitting length",
+        "service": "Receive",
+        "services": {
+          "fm": "FM radio",
+          "dab": "Digital radio",
+          "phone900": "Phone 900",
+          "phone1800": "Phone 1800",
+          "wifi": "Wi-Fi"
+        },
+        "caption": "The coloured band shows how strongly the current goes to and fro at each place on the rod. The picture is always the same number of wavelengths wide; the bar at the bottom left says how large that is in reality.",
+        "length": "Length of the rod",
+        "length_hint": "From tip to tip. The slider goes from a twenty-fifth of the wave to one and a half waves.",
+        "frequency": "Frequency",
+        "frequency_hint": "How often the wave swings in a second. The more often, the shorter it is. If the rod is then too long or too short for the model, it is adjusted.",
+        "coil": "Coil at the foot of the rod",
+        "coil_hint": "Brings a rod that is too short into step. On a rod that is long enough it does nothing here.",
+        "share": "Reaches the receiver",
+        "heat": "Heats the coil when sending",
+        "no_coil": "no coil at work",
+        "waves": "Length in waves",
+        "wave": "Whole wave",
+        "fit_long": "Fitting length",
+        "radiation": "Resistance R",
+        "reactance": "Reactance X",
+        "status": {
+          "short": "Too short: the current is not in step with the wave. {{got}} % arrives.",
+          "fits": "The rod swings along, it is about half a wave long. {{got}} % arrives.",
+          "long": "Too long: the current is no longer in step with the wave. {{got}} % arrives.",
+          "full": "About a whole wave long: current flows on both halves, but only a little in the middle, at the receiver.",
+          "three": "About one and a half waves long: the rod swings along again, in three loops. {{got}} % arrives.",
+          "coil": "The coil brings the short rod into step: {{got}} % arrives instead of {{bare}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Because their waves are short. A rod swings along best when it is just under half a wave long. The wave of FM radio is 3 m long, that of a phone at 1800 MHz 17 cm, eighteen times shorter. So the rod shrinks to an eighteenth too.",
+        "caption": "The fitting rods to one scale: FM radio at 100 MHz, digital radio at 200 MHz, phone at 900 and 1800 MHz, Wi-Fi at 2442 MHz.",
+        "why": "Why half a wave? The current runs along the rod at almost the speed of light, turns round at the tip and runs back. There and back along a rod of half a wave makes a whole wave. Then the current is back just when the wave gives the next push, as on a swing.",
+        "phone": "There is no such rod in a phone. A quarter of a wave is often enough, 4 cm at 1800 MHz, if a metal surface beside it stands in for the other half. A common form is a metal strip, bent over to lie beside the circuit board.",
+        "short": "Shorter works too, but at a price. At half the fitting length the rod still delivers 1 % in this model. With a coil it is 64 %. At 15 cm for FM radio even the coil helps little: 2 % arrives, because the coil has a resistance of its own."
+      },
+      "model": {
+        "intro": "A radio wave is light one cannot see: an electric field that swings to and fro and travels at the speed of light. If a metal rod lies along the field, it drives the electrons in it to and fro.",
+        "half": "The fitting length is about half the wavelength, which is the speed of light over twice the frequency.",
+        "half_numbers": "For FM radio, 100 MHz, half a wave is 150 cm long, for the phone at 1800 MHz 8.3 cm. This page’s rod is a thousandth of the wave thick, 3 mm for FM radio. It fits at 4 % under half a wave already, at 144 cm and 8.0 cm.",
+        "against": "Two things hold the current up. The rod sends out waves itself, and that brakes like a resistance R. And charge piles up at the tips while the current builds a magnetic field around it. Both put it out of step, in opposite directions. Which one wins is told by the reactance X. Around half a wave, below zero means too short, above zero too long. Where X is zero, the rod fits. Between 1.1 and 1.4 waves X is below zero again, although the rod is too long.",
+        "share": "The share that reaches the receiver. On top stands how much voltage the rod catches, below what is in the current’s way.",
+        "share_numbers": "With the fitting rod R is 65 Ω and X is zero: 99 % arrives. At exactly half a wave X is 42.5 Ω, and it is 92 %.",
+        "short": "A short rod sends badly: half the length means a quarter of the resistance R. The formula holds up to about a tenth of the wavelength.",
+        "coil": "A coil cancels X but has the resistance of its own wire. When sending, the share h heats the coil. When receiving, the same share is lost.",
+        "coil_numbers": "A tenth of the wave, 30 cm for FM radio: the rod has 2 Ω, the coil’s wire 13 Ω. 87 % of the power heats the coil. 12 % arrives, without a coil 0.03 %. That the coil has a quality factor of 100 is an assumption of this page.",
+        "to_string": "A cord, too, stands in loops only at certain lengths or pulls:",
+        "to_radio": "How a radio picks one station out of all the waves at the aerial:",
+        "to_fmradio": "How FM radio packs the tune into the wave:",
+        "to_wifihole": "Why reception in a room is different a hand’s breadth away:"
+      },
+      "computed": {
+        "system": "The model is a straight rod, free in space, with the wave coming from the side. The current on it has the shape of a piece of a sine curve.",
+        "current": "The current at every place: zero at both tips, as it cannot go on there.",
+        "solved": "From this shape R and X follow as ready formulas with sine and cosine integrals, which the browser works out as series. No time steps are needed. According to Wikipedia the method is good to about 10 % as long as the wave is more than 60 times as long as the rod is thick; here it is a thousand times as long. The receiver is set to 73 Ω, with a coil to what rod and coil have together.",
+        "left_out": "Not reckoned are the resistance of the rod itself, ground, walls, hand and case, and waves from other directions. At a whole wave the model lets no current at all through the middle, a real rod a little. A short rod with a coil also receives only a narrow range of frequencies; the page does not show that."
+      },
+      "symbols": {
+        "l": "length of the rod from tip to tip",
+        "lambda": "wavelength",
+        "c": "speed of light",
+        "f": "frequency",
+        "p": "share that arrives, compared with a matched rod of exactly half a wave",
+        "R": "resistance by which the rod sends out waves",
+        "X": "reactance: how far the current is out of step",
+        "R0": "resistance R at exactly half a wave, and the receiver’s too, 73.1 Ω",
+        "h": "share of the power that heats the coil",
+        "Rc": "resistance of the coil’s wire",
+        "Q": "quality factor of the coil, here 100",
+        "I": "current at the place z",
+        "I0": "current at its strongest",
+        "z": "distance from the middle of the rod"
+      }
+    },
+    "checks": {
+      "cases": {
+        "antenna": {
+          "half": {
+            "title": "Half a wave of FM radio: 1.5 m",
+            "setting": "100 MHz, the rod half a wave long.",
+            "reads": "Speed of light over twice the frequency.",
+            "why": "Checks half the wavelength in the middle of the FM band."
+          },
+          "resistance": {
+            "title": "Half a wave has 73 Ω",
+            "setting": "100 MHz, the rod exactly half a wave long.",
+            "reads": "The resistance follows from everything the rod sends out around it; the integral sums it up.",
+            "why": "Checks the resistance R. The integral is summed here by hand with Simpson’s rule."
+          },
+          "reactance": {
+            "title": "Exactly half a wave is a little too long",
+            "setting": "100 MHz, the rod exactly half a wave long.",
+            "reads": "The whole rod has twice what half of it has, standing on a metal surface.",
+            "why": "Checks the reactance X, 42.5 Ω. The bracket Wikipedia sets beside the 21.25 Ω would give 54 Ω; the number is right, the bracket is not."
+          },
+          "short": {
+            "title": "A tenth of the wave has only 2 Ω",
+            "setting": "100 MHz, the rod a tenth of the wave long, 30 cm.",
+            "reads": "The resistance grows with the square of the length.",
+            "why": "Checks the short rod. The formula takes the current as falling evenly; the page uses the sine and gets 1 % more."
+          },
+          "cut": {
+            "title": "The rule of thumb for cutting: 143 cm",
+            "setting": "100 MHz, the rod 143 cm long.",
+            "reads": "143 over the frequency in MHz gives the length in metres.",
+            "why": "Checks the fitting length. The rule is for usual thicknesses; this page’s rod fits at 144 cm."
+          },
+          "coil": {
+            "title": "Short rod: 87 % heats the coil",
+            "setting": "100 MHz, the rod a tenth of the wave long, with a coil.",
+            "reads": "The resistance of the coil’s wire over the whole resistance.",
+            "why": "Checks what the coil costs.",
+            "step": "The rod is a hundred times as long as it is thick. That gives a reactance of 1377 Ω, twice that of half the rod on a metal surface. With a quality factor of 100 the coil’s wire has a hundredth of it, 13.8 Ω. Beside it stand 1.97 Ω by which the rod sends. Both of the sources’ formulas are approximations for short rods, hence the difference of under 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "antenna_zeta": "impedance of empty space, 376.73 Ω",
+        "antenna_theta": "angle summed over",
+        "antenna_quarter": "reactance of a rod of a quarter of a wave on a metal surface",
+        "antenna_fMHz": "frequency in MHz",
+        "antenna_d": "thickness of the rod",
+        "antenna_l": "length of the rod from tip to tip",
+        "antenna_lambda": "wavelength",
+        "antenna_R": "resistance by which the rod sends out waves",
+        "antenna_c": "speed of light",
+        "antenna_f": "frequency",
+        "antenna_R0": "resistance R at exactly half a wave, and the receiver’s too, 73.1 Ω",
+        "antenna_X": "reactance: how far the current is out of step",
+        "antenna_h": "share of the power that heats the coil",
+        "antenna_Rc": "resistance of the coil’s wire",
+        "antenna_Q": "quality factor of the coil, here 100"
+      }
+    }
+  }
+}

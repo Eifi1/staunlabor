@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flashcharge": {
+      "at": {
+        "camera": "In einem Fotoapparat mit eingebautem Blitz steckt nur eine kleine Batterie. Nach jedem Blitz heisst es ein paar Sekunden warten, bis der nächste bereit ist. Der Blitz selbst ist vorbei, ehe man ihn recht gesehen hat.",
+        "page": "Hier sehen Sie, was in der Wartezeit geschieht. Gerechnet wird mit den Angaben zu einer Einwegkamera aus einem Hochschulpraktikum: ein Kondensator von 160 µF, geladen auf 320 V, etwa 1 Ω in der leuchtenden Röhre, rund 7 s Ladezeit. Ein echtes Gerät bleibt zu: Sein Kondensator kann, so warnt die Universität von Colorado, auch ohne Batterie noch einen schmerzhaften Schlag geben."
+      },
+      "view_scene": "Links die Batterie, in der Mitte der Kondensator mit seinem Füllstand, rechts die Blitzröhre vor ihrem Spiegel. Dazwischen steht, mit welcher Leistung er gefüllt und geleert wird",
+      "view_chart": "Links die Energie im Kondensator, die in Sekunden gleichmässig wächst. Rechts die Leistung in der Röhre, die in Bruchteilen einer Millisekunde abklingt",
+      "view_trick": "Vier Rechtecke mit gleicher Fläche: 1 W während 8 s, 2 W während 4 s, 4 W während 2 s, 8 W während 1 s",
+      "play": {
+        "title": "Laden und blitzen",
+        "hint": "Blitzen Sie zuerst mit vollem Kondensator. Blitzen Sie dann gleich noch einmal, bevor er wieder voll ist.",
+        "flash": "Blitzen",
+        "fill": "Voll laden",
+        "waited": "Geladen seit",
+        "waited_hint": "So lange lädt der Kondensator schon, von leer an gerechnet. Markiert ist die halbe Ladezeit.",
+        "volts": "Spannung, wenn voll",
+        "volts_hint": "Bei dieser Spannung hört das Laden auf. Doppelte Spannung ist vierfache Energie. Markiert: 160 und 320 V.",
+        "capacitance": "Kapazität des Kondensators",
+        "capacitance_hint": "Wie viel Ladung er je Volt fasst. Markiert: die Einwegkamera mit 160 µF und ein grosses Blitzgerät mit 930 µF.",
+        "power": "Ladeleistung",
+        "power_hint": "Was im Kondensator ankommt. Die Batterie gibt mehr ab, weil die Ladeschaltung selbst warm wird. Markiert ist die Einwegkamera.",
+        "tube": "Widerstand der Röhre",
+        "tube_hint": "Des leuchtenden Gases. Markiert sind drei Bauarten: 0.5 Ω für schnelle Blitzfolgen, 1 Ω üblich, 1.5 Ω für längere Blitze.",
+        "status": {
+          "full": "Der Kondensator ist voll: {{e}} J.",
+          "part": "Noch nicht voll: Von leer bis {{e}} J dauert es {{s}} s.",
+          "empty": "Der Kondensator ist leer, so gibt es keinen Blitz. Bis er voll ist, dauert es {{s}} s.",
+          "last": "Der letzte Blitz: {{e}} J in rund {{ms}} ms, das sind {{kw}} kW.",
+          "early": "Er kam zu früh und hatte nur {{pct}} % der vollen Energie."
+        },
+        "stored": "Energie im Kondensator",
+        "stops": "{{n}} Blenden unter voll",
+        "volts_now": "Spannung",
+        "left": "Noch zu warten",
+        "tau": "Dauer des Blitzes, R·C",
+        "tenth": "Über einem Zehntel der Spitze",
+        "mean": "Leistung des Blitzes, E/RC",
+        "peak": "Leistung im ersten Augenblick",
+        "amps": "bei {{a}} A",
+        "squeeze": "Leistung gegenüber dem Laden",
+        "cells": "AA-Batterien für dieselbe Leistung",
+        "lamp": "So lang leuchtet dafür eine Lampe mit 800 Lumen",
+        "caption": "Der Füllstand zeigt die Energie, das Laden läuft in echter Zeit. Der Blitz ist viel länger und sanfter gezeichnet, als er ist. Die Zahl rechts gilt für einen Blitz, den Sie jetzt auslösen."
+      },
+      "chart": {
+        "fill": "Laden",
+        "flash": "Blitz",
+        "caption": "Links Sekunden, rechts Millisekunden. Die Fläche unter der rechten Kurve ist die Energie, die links gesammelt wurde. Zu früh ausgelöst, bleibt sie niedriger."
+      },
+      "trick": {
+        "caption": "Jedes Rechteck hat dieselbe Fläche, und die Fläche ist die Energie: 8 J. Halb so lang heisst doppelt so hoch."
+      },
+      "model": {
+        "intro": "Ein Kondensator speichert elektrische Ladung auf zwei Metallflächen, die einander sehr nahe sind. Eine Schaltung hebt die kleine Spannung der Batterie auf einige hundert Volt und füllt ihn damit nach und nach. Zündet die Röhre, wird das Gas darin leitend, und die ganze Ladung stürzt auf einmal hindurch.",
+        "energy": "Die gespeicherte Energie wächst mit der Kapazität und mit dem Quadrat der Spannung.",
+        "wait": "Die Wartezeit: Energie durch Ladeleistung. Dass die Leistung immer gleich bleibt, ist eine Annahme dieser Seite.",
+        "flash": "Die Leistung des Blitzes, gerechnet, als käme die ganze Energie gleichmässig in der Zeit R·C. In Wahrheit fliesst am Anfang mehr und am Schluss weniger.",
+        "numbers": "Die Einwegkamera in diesem Modell: Mit 1.2 W kommen in 6.8 s 8.2 J zusammen. Der Blitz gibt sie in rund 0.16 ms wieder ab, mit 51 kW, im ersten Augenblick sogar mit 102 kW. Die Energie ist beide Male dieselbe. Nur die Zeit ist rund 43 000-mal kürzer, und darum ist die Leistung ebenso viele Male grösser.",
+        "early": "Lösen Sie nach der halben Ladezeit aus, ist erst die halbe Energie da. Fotografinnen und Fotografen sagen: eine Blende zu wenig. Die Spannung steht dann schon bei 71 %, denn sie steigt am Anfang schnell und danach immer langsamer."
+      },
+      "computed": {
+        "circuit": "Gerechnet wird mit zwei einfachen Stromkreisen: erst eine Quelle mit gleichbleibender Leistung am Kondensator, dann der Kondensator an einem festen Widerstand. Für beide gibt es fertige Formeln, nichts wird in Zeitschritten gerechnet.",
+        "filling": "Beim Laden wächst die Energie gleichmässig mit der Zeit, die Spannung also mit deren Wurzel, bis die Schaltung bei der vollen Spannung aufhört.",
+        "emptying": "Beim Blitz fällt die Spannung in jeder Zeit R·C auf 1/e, das sind 37 %. Die Leistung geht mit dem Quadrat der Spannung und fällt darum doppelt so schnell; nach R·C sind 86 % der Energie abgegeben.",
+        "battery": "Das Meiste, was eine Batterie abgeben kann: wenn der Verbraucher denselben Widerstand hat wie sie innen.",
+        "values": "Kapazität, Spannung, Röhre und Ladezeit stammen aus einem Praktikum am Rensselaer Polytechnic Institute. Die 1.2 W sind daraus gerechnet, nicht gemessen. Für die AA-Zelle stehen 1.5 V und 0.2 Ω; Energizer nennt für frische Zellen je nach Grösse 0.15 bis 0.3 Ω.",
+        "real": "Eingebaute Blitze dauern nach Wikipedia bei voller Leistung rund 1 ms, etwa sechsmal so lang wie hier. Mit denselben 8.2 J wäre die Leistung dann nur rund 8 kW. Auch die Form ist anders, denn die Röhre ist kein fester Widerstand, und die Drähte lassen den Strom nicht augenblicklich ansteigen. Ein Rechenbeispiel von Wikipedia bleibt 0.8 ms über der halben und 2.2 ms über einem Zehntel der Spitze, also 2.7-mal so lang. In diesem Modell ist das Verhältnis immer 3.3.",
+        "left_out": "Weggelassen sind das Zünden, der Widerstand des Kondensators selbst, der Rest Spannung, bei dem die Röhre erlischt, die schwächer werdende Batterie und die Elektronik, die einen Blitz vorzeitig abschneidet."
+      },
+      "sweet": {
+        "trick": "Der Kondensator macht keine Energie, er sammelt sie. Halbiert man die Zeit, in der sie abgegeben wird, verdoppelt sich die Leistung. Von der Ladezeit der Einwegkamera bis zu ihrem Blitz sind es etwas mehr als 15 solche Halbierungen.",
+        "battery": "Warum nicht gleich mit der Batterie blitzen? Eine AA-Zelle kann höchstens etwa 2.8 W abgeben, denn ihr eigener Widerstand bremst sie. Für die 51 kW, die der Blitz in diesem Modell hat, brauchte es rund 18 000 solche Zellen, jede am Anschlag. Darum muss der Blitz erst laden.",
+        "light": "Der Blitz ist grell, aber nicht viel Licht. Nach einer vorsichtigen Faustregel für Blitzröhren, 35 Lumen je Watt, gibt eine Lampe mit 800 Lumen gleich viel Licht in 0.36 s. Nur verwischt in dieser Zeit alles, was sich bewegt.",
+        "charged": "Denselben Trick braucht der Defibrillator, der hier eine eigene Seite hat: Auch er sammelt erst und gibt dann alles in Millisekunden ab."
+      },
+      "symbols": {
+        "E": "Energie im Kondensator",
+        "C": "Kapazität des Kondensators",
+        "U": "Spannung am Kondensator",
+        "t": "Zeit seit Beginn des Ladens",
+        "Pin": "Leistung, mit der er gefüllt wird",
+        "Pmean": "Leistung des Blitzes",
+        "R": "Widerstand der leuchtenden Röhre",
+        "P": "Leistung in der Röhre",
+        "U0": "Spannung beim Auslösen",
+        "tflash": "Zeit seit dem Auslösen",
+        "Pmax": "grösste Leistung der Batterie",
+        "UB": "Spannung der Batterie",
+        "r": "Widerstand im Innern der Batterie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashcharge": {
+          "camera": {
+            "title": "Eine übliche Kamera: fast 15 J",
+            "setting": "330 µF, geladen auf 300 V.",
+            "reads": "In Kameras übliche 330 µF bei 300 V speichern fast 15 J.",
+            "why": "Prüft die Energie an einer veröffentlichten Zahl. Genau gerechnet sind es 14.85 J, 1.0 % weniger als die runde 15."
+          },
+          "gun": {
+            "title": "Ein grosses Blitzgerät: 60 J",
+            "setting": "930 µF bei 360 V, dazu eine Röhre mit 1.5 Ω und 6 W Ladeleistung, die für die Energie keine Rolle spielen.",
+            "reads": "Der Hersteller der Röhre rechnet mit 60 Wattsekunden je Blitz; eine Wattsekunde ist ein Joule.",
+            "why": "Prüft die Energie an einem viel grösseren Kondensator. Die Quelle rundet: genau sind es 60.26 J, 0.4 % mehr."
+          },
+          "beacon": {
+            "title": "Ein Warnlicht: jede Sekunde ein Blitz",
+            "setting": "100 µF, 500 V und 12.5 W Ladeleistung.",
+            "reads": "12.5 Wattsekunden je Blitz und ein Blitz je Sekunde sind im Mittel 12.5 W.",
+            "why": "Prüft die Ladezeit: Was in einer Sekunde verblitzt wird, muss in einer Sekunde nachkommen."
+          },
+          "tenth": {
+            "title": "Über einem Zehntel der Spitze: 0.1842 ms",
+            "setting": "Die Einwegkamera: 160 µF und 1 Ω.",
+            "reads": "Die Spannung fällt mit e hoch −t/RC, und t₀.₁ ist die Zeit, in der das Licht über einem Zehntel seiner Spitze liegt.",
+            "why": "Prüft, wie schnell der Blitz abklingt.",
+            "step": "Die Leistung geht mit dem Quadrat der Spannung, also mit e hoch −2t/RC. Ein Zehntel ist erreicht, wenn 2t/RC = ln 10 ist, also bei t = 1.1513 · RC. Mit RC = 0.16 ms sind das 0.1842 ms. Das Licht wird dabei der Leistung gleichgesetzt."
+          },
+          "early": {
+            "title": "Eine Blende zu früh: 226.3 V",
+            "setting": "Die Einwegkamera nach 3.41 s, der halben Ladezeit.",
+            "reads": "Eine Blende weniger ist die halbe Energie, und die Energie geht mit dem Quadrat der Spannung.",
+            "why": "Prüft den Verlauf des Ladens: halbe Zeit, halbe Energie, aber nicht halbe Spannung.",
+            "step": "Bei gleichbleibender Ladeleistung ist nach der halben Zeit die halbe Energie da. Die Spannung ist dann 320 V durch √2, also 226.3 V."
+          },
+          "sum": {
+            "title": "Nichts geht verloren: 8.192 J",
+            "setting": "Die Einwegkamera, voll geladen.",
+            "reads": "Gespeichert ist ½ · C · U²; beim Entladen fällt die Spannung mit e hoch −t/RC.",
+            "why": "Prüft, dass der Blitz genau das abgibt, was gesammelt wurde.",
+            "step": "Die Leistung U²/R · e hoch −2t/RC, über die ganze Zeit zusammengezählt, ist U²/R · RC/2 = ½ · C · U². Die Seite zählt sie in 2000 Schritten zusammen; verglichen wird mit ½ · 160 µF · (320 V)² = 8.192 J."
+          }
+        }
+      },
+      "symbols": {
+        "flashcharge_E": "Energie im Kondensator",
+        "flashcharge_C": "Kapazität des Kondensators",
+        "flashcharge_U": "volle Spannung am Kondensator",
+        "flashcharge_R": "Widerstand der leuchtenden Röhre",
+        "flashcharge_t": "Ladezeit von leer bis voll",
+        "flashcharge_Pin": "Leistung, mit der er gefüllt wird",
+        "flashcharge_t01": "Zeit, in der die Leistung über einem Zehntel der Spitze liegt",
+        "flashcharge_Uhalf": "Spannung nach der halben Ladezeit",
+        "flashcharge_tflash": "Zeit seit dem Auslösen"
+      }
+    }
+  }
+}

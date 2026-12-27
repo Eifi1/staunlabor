@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "fourdegrees": {
+      "at": {
+        "flask": "Un matraz de vidrio está lleno de agua hasta dentro de un tubo fino. Con que el agua crezca apenas una gota, sube centímetros por el tubo.",
+        "cool": "Enfríe el matraz y no pierda de vista el nivel. Baja, da la vuelta y vuelve a subir, mucho antes de que el agua se congele."
+      },
+      "view": {
+        "flask": "Un matraz con agua y un tubo, con el nivel y el nivel más bajo marcados",
+        "chart": "El nivel en el tubo según la temperatura, para tres recipientes",
+        "lattice": "A la izquierda una red abierta de bolas, a la derecha las mismas bolas apretadas"
+      },
+      "play": {
+        "title": "Enfríe el agua",
+        "hint": "Ponga en marcha y observe el nivel del tubo. También puede ajustar la temperatura a mano y cambiar de recipiente.",
+        "caption": "250 mL de agua; el tubo mide 1,5 mm de ancho y aquí está dibujado demasiado grueso. El hielo crece desde la pared. En la realidad, enfriar y congelar dura mucho más.",
+        "vessel": "El matraz es de",
+        "vessels": {
+          "quartz": "Cuarzo",
+          "lab": "Vidrio de laboratorio",
+          "glass": "Vidrio corriente"
+        },
+        "temperature": "Temperatura",
+        "frozen": "Ya congelado",
+        "frozen_hint": "La parte del agua que es hielo. Aquí solo hay hielo a 0 °C: este control pone la temperatura en ese valor.",
+        "density": "Densidad en el matraz",
+        "swollen": "Más espacio que en el volumen mínimo",
+        "above": "Por encima del nivel más bajo, como si el tubo no acabara",
+        "lowest": "Nivel más bajo en este matraz a",
+        "spilled": "Derramado por arriba",
+        "status": {
+          "contracts": "Faltan {{above}} mm para el nivel más bajo. Si se enfría más, el agua sigue contrayéndose.",
+          "lowest": "Nivel más bajo: en este matraz el agua da la vuelta a {{lowest}} °C.",
+          "vessel": "El nivel ya sube, {{above}} mm por encima del más bajo: ahora el vidrio se contrae más deprisa que el agua.",
+          "swells": "Más fría y, aun así, el agua crece: está {{above}} mm por encima del nivel más bajo.",
+          "freezing": "El {{share}} % es hielo, y el agua ya está {{above}} mm por encima del nivel más bajo.",
+          "over": "El {{share}} % es hielo, y el tubo se desborda.",
+          "solid": "Todo es hielo. {{spilled}} mL se quedaron sin sitio; para contenerlos, el tubo tendría que medir {{metres}} m. Un matraz real se habría roto mucho antes."
+        },
+        "reading": "Lo mismo, medido por el fabricante",
+        "no_reading": "solo para vidrio de laboratorio desde 0,5 °C y sin hielo"
+      },
+      "scene": {
+        "lowest": "nivel más bajo a",
+        "over": "se desborda",
+        "ice": "{{share}} % hielo"
+      },
+      "chart": {
+        "level": "Nivel en el tubo (mm)",
+        "temperature": "Temperatura (°C)",
+        "caption": "Gruesa: su matraz; finas: los otros dos. Puntos con el vidrio de laboratorio: mediciones de un fabricante, con su mínimo puesto sobre el de la curva. El anillo es su agua; una flecha indica que ha salido de la imagen por arriba."
+      },
+      "lattice": {
+        "ice": "Hielo: 4 vecinos",
+        "tight": "apretadas: 12",
+        "caption": "Cada bola es una molécula de agua. En un dibujo plano, a la del centro le quedan 3 de sus 4 vecinos a la izquierda y 6 de 12 a la derecha. Lo de la derecha es solo imaginado: el agua no se agrupa así."
+      },
+      "model": {
+        "intro": "El tubo no muestra solo el agua. También el matraz crece y se contrae con la temperatura, solo que mucho menos. Lo que se ve es la diferencia.",
+        "level": "El nivel es lo que el agua crece más que el matraz, dividido por la sección del tubo. El tubo es tan fino que un mililitro ocupa 566 mm.",
+        "turn_intro": "Por eso el agua no alcanza su nivel más bajo justo donde es más densa, a 3,98 °C, sino un poco por encima:",
+        "turn": "La vuelta está donde el agua crece tan deprisa como su recipiente. En este modelo es a 4,1 °C con cuarzo, a 4,6 °C con vidrio de laboratorio y a 5,6 °C con vidrio corriente.",
+        "freeze_intro": "Al congelarse se añade un paso mucho mayor. Parte hielo, parte agua a 0 °C, juntos ocupan:",
+        "freeze": "De 4 a 0 °C los 250 mL crecen 0,033 mL. Congelados del todo son 22,7 mL, casi 700 veces más. Con el vidrio de laboratorio, el tubo se desborda aquí ya con un 2,6 % congelado.",
+        "bottle": "Por eso revientan las botellas llenas y las tuberías. Para que el hielo formado con agua a 0 °C quepa justo, un recipiente cerrado y rígido puede estar lleno como mucho al 91,7 %."
+      },
+      "computed": {
+        "intro": "La densidad del agua sale de una fórmula ajustada a mediciones precisas entre 0 y 40 °C:",
+        "density": "A 3,98 °C el agua es más densa que nunca, con 999,975 kg/m³. En ambos sentidos la densidad baja, primero apenas, luego cada vez más deprisa. La página halla el nivel más bajo dividiendo por la mitad una y otra vez.",
+        "readings": "Un fabricante midió los puntos del gráfico con un matraz así. Bajan y suben como la curva, pero no encajan del todo: a 12 °C el agua estaba 63,9 mm por encima de su nivel más bajo; en el modelo son 56,4 mm. El nivel más bajo fue a 4,0 °C y no a 4,6 °C. La fuente no dice por qué.",
+        "lattice_intro": "La densidad del hielo se deduce de la distancia entre las moléculas y de su disposición:",
+        "lattice": "En el hielo cada molécula está en medio de cuatro vecinas, a 2,77 Å (diezmillonésimas de milímetro). Unas bolas a la misma distancia, lo más apretadas posible, pesarían 1996 en vez de 917 kg/m³.",
+        "left_out": "Se ha omitido: que también crece el agua del propio tubo, que el matraz va con retraso respecto al baño, el aire disuelto, la presión, el agua que sigue líquida por debajo de 0 °C y cuándo se rompe el vidrio. Que el agua esté a 40 mm en el tubo a 3,98 °C es una elección."
+      },
+      "sweet": {
+        "answer": "El hielo flota porque es un 8,3 % menos denso que el agua a 0 °C. Sus moléculas pesan lo mismo, pero están más separadas: cada una se sujeta solo a cuatro vecinas, y entre ellas queda mucho hueco.",
+        "four": "También en el agua líquida fría muchas moléculas ya se sujetan así. Al calentarse se rompen enlaces y otras moléculas entran en los huecos: eso hace el agua más densa. A la vez todas se agitan más y necesitan más sitio. Por debajo de 4 °C gana lo primero; por encima, lo segundo.",
+        "scale": "La vuelta a los 4 °C es, pues, un anuncio discreto. Lo que revienta botellas y hace flotar el hielo ocurre solo al congelarse, cuando todas las moléculas entran en la red abierta.",
+        "lakefreeze": "Lo que esto significa para un lago en invierno:",
+        "heavywater": "Hielo que sí se hunde:",
+        "supercooling": "Agua que sigue líquida bajo cero:"
+      },
+      "symbols": {
+        "h": "el nivel sobre el pie del tubo",
+        "h0": "el nivel a 3,98 °C, aquí 40 mm",
+        "V0": "el volumen mínimo del agua, 250 mL",
+        "A": "la sección del tubo",
+        "rho": "la densidad del agua a la temperatura T",
+        "rhom": "la densidad máxima del agua",
+        "gamma": "la parte que crece el matraz por grado",
+        "T": "la temperatura",
+        "Tm": "la temperatura de la densidad máxima, 3,98 °C",
+        "V": "el espacio que ocupan juntos el hielo y el agua",
+        "f": "la parte de la masa congelada",
+        "rhoi": "la densidad del hielo a 0 °C, 916,7 kg/m³",
+        "rhow": "la densidad del agua a 0 °C, 999,84 kg/m³",
+        "ac": "dos números ajustados, 301,797 °C y 69,349 °C",
+        "b": "un tercer número ajustado, 522 528,9 K²",
+        "rhod": "la densidad de las mismas moléculas, lo más apretadas posible",
+        "m": "la masa de una molécula de agua",
+        "L": "la distancia entre dos vecinas"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fourdegrees_h": "el nivel sobre el pie del tubo",
+        "fourdegrees_rho": "la densidad del agua a la temperatura T",
+        "fourdegrees_rhom": "la densidad máxima del agua",
+        "fourdegrees_gamma": "la parte que crece el matraz por grado",
+        "fourdegrees_T": "la temperatura",
+        "fourdegrees_V0": "el volumen mínimo del agua, 250 mL",
+        "fourdegrees_rhoi": "la densidad del hielo a 0 °C, 916,7 kg/m³",
+        "fourdegrees_rhow": "la densidad del agua a 0 °C, 999,84 kg/m³",
+        "fourdegrees_m": "la masa de una molécula de agua",
+        "fourdegrees_L": "la distancia entre dos vecinas",
+        "fourdegrees_h12": "el nivel leído a 12 y a 4 °C",
+        "fourdegrees_dV": "cuánto crece el agua"
+      },
+      "cases": {
+        "fourdegrees": {
+          "quartz": {
+            "title": "La vuelta en un matraz de cuarzo: unos 4 °C",
+            "setting": "Matraz de cuarzo, 4,1 °C.",
+            "reads": "La temperatura a la que el nivel es más bajo.",
+            "why": "Compara el modelo con una demostración de la Universidad de Maryland. Allí se leen «unos 4 grados»; la página da 4,09 °C, porque también el cuarzo crece un poco."
+          },
+          "reading": {
+            "title": "Medido a 12 °C: 63,9 mm",
+            "setting": "Matraz de vidrio de laboratorio, 12 °C.",
+            "reads": "A qué altura está el agua sobre su nivel más bajo.",
+            "why": "Muestra cuánto se aparta el modelo de un matraz real: da 56,4 mm, un 12 % menos. El volumen y el diámetro son los del fabricante; que el capilar sea el tubo de subida lo supone la página."
+          },
+          "glass": {
+            "title": "La vuelta en vidrio corriente: 5,62 °C",
+            "setting": "Matraz de vidrio corriente, 5,6 °C.",
+            "reads": "La temperatura a la que el nivel es más bajo.",
+            "why": "Comprueba que la página tiene en cuenta el recipiente: sin el vidrio, la vuelta estaría a 3,98 °C.",
+            "step": "El vidrio crece 25,5 millonésimas por grado. La fórmula de la densidad da cuánto crece el agua: nada a 3,98 °C, luego más con cada grado. A 5,62 °C son también 25,5 millonésimas."
+          },
+          "swells": {
+            "title": "De 4 a 0 °C: 0,033 mL más",
+            "setting": "Matraz de vidrio de laboratorio, 0 °C, aún sin hielo.",
+            "reads": "Cuánto más espacio ocupa el agua que en su volumen mínimo.",
+            "why": "Comprueba el crecimiento por debajo de 4 °C con dos densidades medidas.",
+            "step": "La misma masa ocupa tanto más espacio cuanto menor es su densidad. De 0,99997495 y 0,99984283 g/mL salen 132 millonésimas más de volumen; de 250 mL son 0,0330 mL."
+          },
+          "freezes": {
+            "title": "El agua se hace hielo: un 9 % más de espacio",
+            "setting": "0 °C, congelado del todo.",
+            "reads": "Cuánto más espacio ocupa el hielo que la misma agua a 0 °C.",
+            "why": "Comprueba la densidad del hielo. La fuente redondea a enteros; la página da un 9,07 %."
+          },
+          "lattice": {
+            "title": "Distancia entre vecinas en el hielo: 2,767 Å",
+            "setting": "0 °C, congelado del todo.",
+            "reads": "La distancia que se deduce de la densidad del hielo y de su red.",
+            "why": "Comprueba la imagen de la red abierta: cuatro vecinas y ocho cubos de arista L/√3 por molécula."
+          }
+        }
+      }
+    }
+  }
+}

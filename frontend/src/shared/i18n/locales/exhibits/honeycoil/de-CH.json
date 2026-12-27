@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "honeycoil": {
+      "view_fall": "Der Honigfaden von der Öffnung bis zum Teller, daneben sein Fuss unter der Lupe",
+      "view_chart": "Windungen in der Sekunde über der Fallhöhe, mit Ihrer Einstellung",
+      "at": {
+        "spoon": "Lassen Sie Honig vom Löffel laufen. Kurz über dem Brot läuft der Faden nicht einfach geradeaus weiter: Er legt sich im Kreis ab, Windung auf Windung, wie ein Seil.",
+        "here": "Hier stellen Sie ein, wie hoch er fällt, wie zäh der Honig ist und wie viel davon fliesst. Die Lupe zeigt den Fuss des Fadens, wenn nötig in Zeitlupe."
+      },
+      "play": {
+        "title": "Lassen Sie den Honig laufen",
+        "hint": "Heben Sie die Öffnung an und schauen Sie, was aus Faden, Kreis und Tempo wird.",
+        "thick": "Zäher Honig",
+        "runny": "Flüssiger Honig",
+        "height": "Fallhöhe",
+        "height_hint": "Von der Öffnung bis dorthin, wo der Honig liegen bleibt.",
+        "viscosity": "Zähigkeit",
+        "viscosity_hint": "Kinematische Viskosität. Die Knöpfe stellen zwei gemessene Honige ein: 350 und 60 cm²/s. Warmer Honig ist flüssiger.",
+        "flow": "Durchfluss",
+        "flow_hint": "So viel Honig fliesst in der Sekunde. Ein Teelöffel fasst rund 5 mL.",
+        "opening": "Öffnung",
+        "opening_hint": "So breit ist der Faden ganz oben.",
+        "caption_fall": "Links der ganze Fall im richtigen Verhältnis, sehr dünne Fäden etwas verstärkt. Rechts der Fuss unter der Lupe.",
+        "slower": "Die Drehung ist {{times}}-mal verlangsamt.",
+        "real_time": "Die Drehung läuft in Echtzeit.",
+        "caption_chart": "Jeder Strich nach oben ist zehnmal so schnell. Der Punkt ist Ihre Einstellung. Im grauen Bereich hat echter Honig mehrere mögliche Tempi.",
+        "tiles": {
+          "turns": "Windungen in der Sekunde",
+          "coil": "Durchmesser des Kreises",
+          "thread": "Dicke des Fadens im Kreis",
+          "hanging": "Dicke kurz über dem Kreis",
+          "landing": "Tempo unten",
+          "start": "Tempo in der Öffnung"
+        },
+        "status": {
+          "none": "Aus {{height}} cm wäre der Kreis nicht breiter als der Faden selbst. Im Modell entsteht so keine Windung.",
+          "push": "Aus {{height}} cm: {{turns}} Windungen in der Sekunde. Vor allem das Nachschieben von oben hält den Kreis in Gang.",
+          "weight": "Aus {{height}} cm: {{turns}} Windungen in der Sekunde. Vor allem das Gewicht des Fadens biegt ihn zum Kreis.",
+          "hop": "Aus {{height}} cm: im Modell {{turns}} Windungen in der Sekunde. Echter Honig kann hier zwei oder drei Tempi haben und zwischen ihnen springen.",
+          "inertia": "Aus {{height}} cm: {{turns}} Windungen in der Sekunde. Hier zählt vor allem der Schwung des schnellen Fadens."
+        }
+      },
+      "chart": {
+        "turns": "Windungen in der Sekunde",
+        "height": "Fallhöhe, cm"
+      },
+      "model": {
+        "fall": "Der Faden hängt an der Öffnung und zieht mit seinem Gewicht an sich selbst. Er wird nach unten schneller und darum dünner, denn durch jeden Querschnitt fliesst gleich viel Honig. Die Zähigkeit bremst dieses Strecken.",
+        "stretch": "Links die Beschleunigung eines Stücks Honig, rechts das Gewicht und der zähe Zug der Nachbarstücke.",
+        "squeezed": "Unten trifft der schnelle Faden auf Honig, der schon liegt. Er wird gestaucht und dabei etwas dicker. Den Faktor 1.2 haben wir aus zwei Fotos einer Doktorarbeit bestimmt.",
+        "thread": "Der halbe Durchmesser des Fadens im Kreis, aus dem Durchfluss und dem Tempo unten.",
+        "circle": "Der Kreis muss genau so viel Faden aufnehmen, wie von oben nachkommt.",
+        "laid": "Links die Länge, die der Kreis in der Sekunde ablegt, rechts die Länge, die ankommt.",
+        "three": "Wie eng der Kreis wird, entscheidet der Widerstand des Honigs gegen das Biegen. Ihm hält etwas die Waage: der Schub von oben, das Gewicht oder der Schwung. Für jeden der drei Fälle kennt die Forschung ein Tempo.",
+        "rates": "Die drei Tempi: gegen den Schub, gegen das Gewicht, gegen den Schwung.",
+        "joined": "Diese Gleichung verbindet die drei. Weit in einem Bereich bleibt fast nur dessen Tempo übrig.",
+        "hop": "Zwischen Gewicht und Schwung wird es unruhig. Dort kann der hängende Teil des Fadens mitschwingen wie ein Pendel, und derselbe Honig kann aus derselben Höhe zwei oder drei verschiedene Tempi annehmen. Das Modell kennt nur eines, und das ist zu schnell: Gegen Messungen mit Silikonöl dreht es hier 1.2- bis 2-mal so schnell.",
+        "measured": "Ausserhalb dieses unruhigen Bereichs trifft das Modell die meisten Messpunkte mit Silikonöl auf gut 10 % genau. Ganz unabhängig ist das nicht: Die Faktoren 1.36 und 0.43 stammen aus denselben Versuchen. Beim zähen Honig aus 7 cm Höhe, also im unruhigen Bereich, sagt das Modell 4.0 Windungen in der Sekunde. Gemessen wurden 2.5, und so viele sagt auch die Rechnung der Doktorarbeit.",
+        "thick": "Meist dreht der Faden aus grösserer Höhe schneller, aber nicht immer. Hält vor allem der Schub den Kreis in Gang, sinkt das Tempo mit der Höhe. So ist es bei sehr zäher Flüssigkeit und feinem Faden, wenn die Öffnung keinen Zentimeter hoch steht: Silikonöl mit 1000 cm²/s dreht im Modell aus 0.4 cm 1.3-mal in der Sekunde, aus 0.8 cm nur 0.8-mal (0.0038 mL/s, Öffnung 0.68 mm)."
+      },
+      "computed": {
+        "upwards": "Gerechnet wird vom Fuss aus nach oben, Schritt für Schritt. Dort unten zieht nichts mehr am Faden, also ist die Dehnung am Fuss null.",
+        "system": "Dieselbe Gleichung, in zwei Schritte zerlegt: wie sich das Tempo ändert und wie sich diese Änderung ändert.",
+        "search": "Das Tempo am Fuss kennt man vorher nicht. Die Seite probiert eines aus, rechnet hinauf, bis der Faden so langsam ist wie in der Öffnung, und schaut, wie hoch das ist. Dann bessert sie nach, bis die Höhe stimmt. Die Kurve besteht aus 60 solchen Fäden.",
+        "left_out": "Weggelassen sind die Oberflächenspannung, die Luft und der Haufen, der die Fallhöhe verkürzt. Der Faden hängt im Modell gerade, der Löffel hält still, und der Honig ist überall gleich warm. Der gezeichnete Turm sinkt unten so schnell ein, wie er oben wächst."
+      },
+      "table": {
+        "height": "Höhe, cm",
+        "speed": "Tempo unten, cm/s",
+        "thread": "Faden, mm",
+        "coil": "Kreis, mm",
+        "turns": "Win­dungen je s",
+        "caption": "Derselbe zähe Honig, jedes Mal aus doppelter Höhe. Faden und Kreis sind Durchmesser. 6 cm liegen im unruhigen Bereich: Dort dreht echter Honig eher langsamer als hier im Modell."
+      },
+      "sweet": {
+        "answer": "Weil der Faden unten schneller ankommt, als der Honig dort wegfliessen kann. Er trifft auf Honig, der schon liegt. Von oben schiebt es nach, also wird sein Fuss gestaucht. Etwas so Schlankes hält das nicht aus: Es knickt zur Seite aus. Der Faden legt sich quer, und der Nachschub drängt ihn immer weiter. Im Kreis kann das ohne Umkehren endlos weitergehen. Links- oder rechtsherum ist ihm gleich.",
+        "faster": "Fällt der Honig aus grösserer Höhe, kommt der Faden schneller und dünner an. Von 12 auf 24 cm wird er unten 3.2-mal so schnell, und weil ein dünner Faden sich leichter biegt, schrumpft auch der Kreis. Mehr Faden auf kürzerem Umfang: Das gibt 5.5-mal so viele Windungen in der Sekunde.",
+        "low": "Halten Sie den Löffel weniger als etwa 1 cm hoch, bleibt der Faden dick und kein Kreis entsteht. Und wenn Sie ihn beim Giessen bewegen, zieht es die Kreise zu Schlaufen und Wellen auseinander. In der Forschung heisst das die flüssige Nähmaschine.",
+        "buckling_link": "Auch ein Stahllineal knickt aus, wenn man es von oben drückt:"
+      },
+      "symbols": {
+        "v": "Tempo des Honigs",
+        "dash": "Änderung je Zentimeter nach unten",
+        "g": "Fallbeschleunigung",
+        "nu": "kinematische Viskosität",
+        "v1": "Tempo am Fuss des Fadens",
+        "a": "Radius des Fadens im Kreis",
+        "Q": "Durchfluss",
+        "R": "Radius des Kreises",
+        "Omega": "Winkelgeschwindigkeit, 2π mal die Windungen in der Sekunde",
+        "OmegaV": "dasselbe, wenn der Schub zählt",
+        "OmegaG": "dasselbe, wenn das Gewicht zählt",
+        "OmegaI": "dasselbe, wenn der Schwung zählt",
+        "H": "Fallhöhe",
+        "u": "natürlicher Logarithmus des Tempos",
+        "s": "Dehnung: relative Zunahme des Tempos je Zentimeter"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "honeycoil_a": "Radius des Fadens im Kreis",
+        "honeycoil_Q": "Durchfluss",
+        "honeycoil_v1": "Tempo am Fuss des Fadens",
+        "honeycoil_H": "Fallhöhe",
+        "honeycoil_g": "Fallbeschleunigung",
+        "honeycoil_nu": "kinematische Viskosität",
+        "honeycoil_n": "Windungen in der Sekunde",
+        "honeycoil_v0": "Tempo in der Öffnung",
+        "honeycoil_k": "Hilfsgrösse: wie stark das Gewicht den Faden streckt"
+      },
+      "cases": {
+        "honeycoil": {
+          "photo": {
+            "title": "Der Faden auf dem Foto",
+            "setting": "Silikonöl mit 300 cm²/s aus 5 cm Höhe, 0.093 mL/s aus einer Öffnung von 5 mm.",
+            "reads": "Der Durchmesser des Fadens im Kreis.",
+            "why": "Aus diesem und einem zweiten Foto stammt der Faktor 1.2. Der Fall zeigt, wie gut er passt."
+          },
+          "slow": {
+            "title": "Ganz tief, ganz langsam",
+            "setting": "Silikonöl mit 1000 cm²/s aus 0.48 cm Höhe, 0.0038 mL/s aus einer Öffnung von 0.68 mm.",
+            "reads": "So viele Windungen legt das Öl in der Sekunde.",
+            "why": "Abgelesen aus einer gedruckten Abbildung, einem Kreis unter den Messpunkten. Zwei Faktoren des Modells stammen aus derselben Versuchsreihe."
+          },
+          "middle": {
+            "title": "Aus mittlerer Höhe",
+            "setting": "Silikonöl mit 300 cm²/s aus 13.9 cm Höhe, 0.094 mL/s aus einer Öffnung von 5 mm.",
+            "reads": "So viele Windungen legt das Öl in der Sekunde.",
+            "why": "Abgelesen aus einer gedruckten Abbildung, einem Kreis unter den Messpunkten. Zwei Faktoren des Modells stammen aus derselben Versuchsreihe."
+          },
+          "fast": {
+            "title": "Aus grosser Höhe",
+            "setting": "Silikonöl mit 300 cm²/s aus 20.6 cm Höhe, 0.094 mL/s aus einer Öffnung von 5 mm.",
+            "reads": "So viele Windungen legt das Öl in der Sekunde.",
+            "why": "Ebenfalls abgelesen. Hier zählt fast nur der Schwung, und schon ein wenig dünnerer Faden dreht viel schneller. Zwei Faktoren des Modells stammen aus derselben Versuchsreihe."
+          },
+          "stretch": {
+            "title": "Nur die Zähigkeit bremst",
+            "setting": "Der zäheste Honig, 2000 cm²/s, aus 2 cm Höhe, 0.08 mL/s aus einer Öffnung von 8 mm.",
+            "reads": "Das Tempo am Fuss des Fadens.",
+            "why": "So langsam und zäh spielt die Trägheit keine Rolle, und die Gleichung lässt sich von Hand lösen.",
+            "step": "Die Quelle gibt die Gleichung für k. Ohne Trägheit und ohne Zug am Fuss folgt aus der Streckgleichung v₁ = v₀/cos²(k/2)."
+          },
+          "fall": {
+            "title": "Fast freier Fall",
+            "setting": "Der flüssigste Honig, 5 cm²/s, aus 30 cm Höhe, 0.1 mL/s aus der weitesten Öffnung, 50 mm.",
+            "reads": "Das Tempo am Fuss des Fadens.",
+            "why": "Flüssiger Honig aus grosser Höhe fällt fast wie ein Stein. Ein wenig bremst die Zähigkeit noch.",
+            "step": "Die Quelle gibt die Dicke, a₁ ∼ (Q²/gH)^¼. Mit Q = π·a²·v und der Fallformel folgt v₁ = √(2gH)."
+          }
+        }
+      }
+    }
+  }
+}

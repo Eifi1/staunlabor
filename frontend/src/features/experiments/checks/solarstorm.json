@@ -1,0 +1,160 @@
+[
+ {
+  "key": "two_grounds",
+  "unit": "V/km",
+  "expected": 14.0,
+  "measured": 14.1421371088,
+  "deviation": 0.0101526506266,
+  "tolerance": 0.011,
+  "derived": false,
+  "setting": {
+   "swing_nt": 489.898,
+   "period_min": 2.0,
+   "ground_ohm_m": 20000.0,
+   "length_km": 300.0,
+   "line_kv": 765
+  },
+  "sources": [
+   {
+    "cite": "P. R. Barnes et al., “Electric Utility Industry Experience with Geomagnetic Disturbances”, ORNL-6665, 1991, §3.8, p. 37",
+    "url": "https://info.ornl.gov/sites/publications/Files/Pub57561.pdf",
+    "quote": "The electric field components were calculated for a ground conductivity of 1.0 x 10⁻⁴ mhos per meter. … It can therefore be concluded from the available data that the HQ power system was shut down by a severe geomagnetic storm with fields on the order of 10 V/km (14 V/km for a ground conductivity of 5.0 x 10⁻⁵ mhos per meter)."
+   }
+  ]
+ },
+ {
+  "key": "in_time",
+  "unit": "V/km",
+  "expected": 1.29099444887,
+  "measured": 1.29099444874,
+  "deviation": 1.05518767487e-10,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "swing_nt": 100.0,
+   "period_min": 5.0,
+   "ground_ohm_m": 10000.0,
+   "length_km": 300.0,
+   "line_kv": 765
+  },
+  "sources": [
+   {
+    "cite": "S. P. Blake et al., “Geomagnetically Induced Currents in the Irish Power Network during Geomagnetic Storms”, 2016, equation 7",
+    "url": "https://arxiv.org/abs/1611.08587",
+    "quote": "E(t) = ± 1/√(πµ₀σ) ∫₀^∞ 1/√τ · dB(t − τ)/dt dτ, where dB/dt is the varying magnetic field component perpendicular to E, τ is a time increment and σ is a single conductivity value. This equation is the plane wave approximation assuming a uniform Earth."
+   }
+  ]
+ },
+ {
+  "key": "depth",
+  "unit": "km",
+  "expected": 871.221556207,
+  "measured": 871.727524699,
+  "deviation": 0.000580757544474,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "swing_nt": 100.0,
+   "period_min": 5.0,
+   "ground_ohm_m": 10000.0,
+   "length_km": 300.0,
+   "line_kv": 765
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Skin effect”",
+    "url": "https://en.wikipedia.org/wiki/Skin_effect",
+    "quote": "δ = 1/√(π f µ σ) ≈ 503 √(ρ/(µ_r f)) … δ = the skin depth in meters"
+   }
+  ]
+ },
+ {
+  "key": "two_stations",
+  "unit": "A",
+  "expected": 82.4039009831,
+  "measured": 82.4039009831,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "swing_nt": 100.0,
+   "period_min": 5.0,
+   "ground_ohm_m": 10000.0,
+   "length_km": 200.0,
+   "line_kv": 500
+  },
+  "sources": [
+   {
+    "cite": "S. P. Blake et al., “Geomagnetically Induced Currents in the Irish Power Network during Geomagnetic Storms”, 2016, equations 8 to 12, after Lehtinen and Pirjola 1985",
+    "url": "https://arxiv.org/abs/1611.08587",
+    "quote": "A power transmission system can be represented as a discrete system with N earthed nodes (transformer substations). GICs can be calculated as follows I = (1 + YZ)⁻¹ J, where 1 is the unit matrix, Y is the network admittance matrix, and Z is the earthing impedance matrix."
+   },
+   {
+    "cite": "S. P. Blake et al., “Geomagnetically Induced Currents in the Irish Power Network during Geomagnetic Storms”, 2016, §2.3",
+    "url": "https://arxiv.org/abs/1611.08587",
+    "quote": "Grounding resistances for all transformers were assumed to be 0.1 Ω, with transformer resistances assumed to be 0.5 Ω. These are approximate values which are used frequently where true resistances are not known"
+   },
+   {
+    "cite": "University of Utah, ECE 3600, Transmission Line notes (2025), “Transmission Line Typical Values”",
+    "url": "https://my.ece.utah.edu/~ece3600/Notes_TransmissionLines_S25.pdf",
+    "quote": "Nominal Voltages … r Ω/km … 230. kV 1 0.055 … 345. kV 2 0.037 … 500. kV 3 0.029 … 765. kV 4 0.013"
+   }
+  ]
+ },
+ {
+  "key": "severe",
+  "unit": "A",
+  "expected": 60.0,
+  "measured": 59.9999998006,
+  "deviation": 3.3240738162e-09,
+  "tolerance": 0.0001,
+  "derived": false,
+  "setting": {
+   "swing_nt": 464.758,
+   "period_min": 5.0,
+   "ground_ohm_m": 10000.0,
+   "length_km": 14.693877551020408,
+   "line_kv": 230
+  },
+  "sources": [
+   {
+    "cite": "P. R. Barnes et al., “Electric Utility Industry Experience with Geomagnetic Disturbances”, ORNL-6665, 1991, §3.3, p. 28",
+    "url": "https://info.ornl.gov/sites/publications/Files/Pub57561.pdf",
+    "quote": "In Fig. 3.3(b), peak current is about 3.5 A and the corresponding field is about 0.35 V/km. For a very severe K-9 storm with an electric field of 6 V/km, peak currents on the order of 60 A to 80 A can be expected."
+   }
+  ]
+ },
+ {
+  "key": "halfway",
+  "unit": "A",
+  "expected": 49.6536326437,
+  "measured": 49.6536326437,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "swing_nt": 100.0,
+   "period_min": 5.0,
+   "ground_ohm_m": 10000.0,
+   "length_km": 276.9230769230769,
+   "line_kv": 765
+  },
+  "sources": [
+   {
+    "cite": "S. P. Blake et al., “Geomagnetically Induced Currents in the Irish Power Network during Geomagnetic Storms”, 2016, equations 8 to 12, after Lehtinen and Pirjola 1985",
+    "url": "https://arxiv.org/abs/1611.08587",
+    "quote": "A power transmission system can be represented as a discrete system with N earthed nodes (transformer substations). GICs can be calculated as follows I = (1 + YZ)⁻¹ J, where 1 is the unit matrix, Y is the network admittance matrix, and Z is the earthing impedance matrix."
+   },
+   {
+    "cite": "S. P. Blake et al., “Geomagnetically Induced Currents in the Irish Power Network during Geomagnetic Storms”, 2016, §2.3",
+    "url": "https://arxiv.org/abs/1611.08587",
+    "quote": "Grounding resistances for all transformers were assumed to be 0.1 Ω, with transformer resistances assumed to be 0.5 Ω. These are approximate values which are used frequently where true resistances are not known"
+   },
+   {
+    "cite": "University of Utah, ECE 3600, Transmission Line notes (2025), “Transmission Line Typical Values”",
+    "url": "https://my.ece.utah.edu/~ece3600/Notes_TransmissionLines_S25.pdf",
+    "quote": "Nominal Voltages … r Ω/km … 230. kV 1 0.055 … 345. kV 2 0.037 … 500. kV 3 0.029 … 765. kV 4 0.013"
+   }
+  ]
+ }
+]

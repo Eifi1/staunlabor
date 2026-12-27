@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "atommilk": {
+      "at": {
+        "clinic": "Per le immagini dall’interno del corpo una clinica ha spesso bisogno di tecnezio-99m. Rivela la sua posizione con raggi gamma, ma dopo sei ore metà è già decaduta. Nessuno può farne scorta.",
+        "page": "Perciò lì c’è una piccola colonna con molibdeno-99. Ne nasce di continuo tecnezio nuovo, e dell’acqua salata lo porta via. Gli specialisti chiamano mucca l’apparecchio e mungitura il lavaggio. Qui munge Lei, per una settimana."
+      },
+      "view_cow": "A sinistra la colonna con quattrocento atomi, a destra il flacone con l’ultima porzione",
+      "view_week": "Andamento della settimana: i decadimenti del molibdeno e del tecnezio nella colonna, con una linea all’ora attuale",
+      "view_growth": "Dopo la mungitura: quanti atomi di tecnezio-99m nascono e quanti decadono; le linee si incrociano dove la colonna è più piena",
+      "chart": {
+        "column": "Colonna",
+        "flask": "Flacone",
+        "mother": "Molibdeno-99",
+        "fresh": "Tecnezio-99m",
+        "spent": "esaurito",
+        "in_column": "Tecnezio-99m nella colonna",
+        "born": "nascono",
+        "die": "decadono"
+      },
+      "play": {
+        "title": "Munga per una settimana",
+        "hint": "Lasci scorrere il tempo e guardi la colonna riempirsi di nuovo. Poi metta l’orologio a 0 e munga a mano: come ottiene la porzione singola più grande, e come il massimo in totale?",
+        "milk": "Mungere",
+        "every": "Mungere a orologio, ogni",
+        "every_hint": "Con 0 munge solo Lei. Il ritmo vale per tutta la settimana, anche per le ore già trascorse.",
+        "hours": "Tempo dall’inizio della settimana",
+        "hours_hint": "Una settimana ha 168 ore. Durante la riproduzione passano tre ore al secondo.",
+        "caption": "Quattrocento atomi, sorteggiati uno a uno, ne rappresentano un numero inimmaginabile. «Esaurito» è il tecnezio-99, che non irradia quasi più. Il flacone mostra solo l’ultima porzione.",
+        "week_caption": "Decadimenti in miliardi al secondo (GBq). Pallido: ciò che verrà se il ritmo resta uguale. Ogni punto è una porzione.",
+        "mother": "Molibdeno-99 nella colonna",
+        "column": "Tecnezio-99m nella colonna",
+        "portion": "Ultima porzione, appena munta",
+        "flask": "Quanto ne resta nel flacone",
+        "total": "Tutte le porzioni, ognuna appena munta",
+        "status": {
+          "start": "Appena lavata: nella colonna non c’è ancora tecnezio-99m.",
+          "milked": "Appena munta: {{portion}} GBq sono nel flacone, la colonna ricomincia da capo.",
+          "since_start": "Dall’inizio della settimana: {{hours}} h.",
+          "since_milking": "Dall’ultima mungitura: {{hours}} h.",
+          "growing": "La colonna è piena al {{p}} %; sarà al massimo tra {{left}} h.",
+          "full": "Con un margine dell’1 %, in questo giro la colonna non sarà più piena di così. Un buon momento per mungere.",
+          "past": "Il momento migliore è passato: decade più tecnezio-99m di quanto ne nasca. Resta il {{p}} % del massimo di questo giro."
+        }
+      },
+      "model": {
+        "kinds": "Il molibdeno-99 ha un tempo di dimezzamento di 66 ore, il tecnezio-99m di sei. Di cento atomi di molibdeno che decadono, circa 88 diventano tecnezio-99m, gli altri passano direttamente a tecnezio-99. Lì finisce anche il tecnezio-99m. Il tecnezio-99 decade così lentamente che qui vale come esaurito.",
+        "chance": "Nessuno sa quando tocca a un singolo atomo. Nel disegno ognuno è sorteggiato, perciò il numero dei punti grandi varia. Le curve e le cifre valgono per la media di moltissimi atomi. Come dal caso nasca una curva liscia lo mostra:",
+        "mother": "Il molibdeno si dimezza ogni 66 ore. Dopo un giorno ne resta il 78 %, dopo tre giorni il 47 %, dopo una settimana il 17 %.",
+        "balance": "Per il tecnezio-99m conta ciò che nasce meno ciò che decade. Nasce la parte p dei decadimenti del molibdeno. E più ce n’è già, più ne decade.",
+        "wash": "A separare ci pensa la chimica: il molibdeno, come molibdato, aderisce all’ossido di alluminio; il tecnezio, come pertecnetato, molto meno. L’acqua salata porta via solo il tecnezio.",
+        "often": "Chi munge più spesso ottiene porzioni più piccole, ma di più in totale, perché meno tecnezio-99m decade già nella colonna. Due porzioni il primo giorno, a dodici ore di distanza, fanno insieme 1,66 volte quella unica dopo 24 ore, ognuna misurata appena munta.",
+        "chain": "Con l’uranio le stazioni in fila non sono due, ma quindici:"
+      },
+      "computed": {
+        "solution": "Le due equazioni si risolvono esattamente. Dopo la mungitura il tecnezio-99m cresce come differenza di due curve: una scende lentamente come il molibdeno, l’altra in fretta come il tecnezio.",
+        "best": "La colonna è più piena dopo 22,8 ore. Quanto molibdeno resta non compare nella formula: il momento migliore è lo stesso per tutta la settimana.",
+        "atoms": "Per i quattrocento punti un generatore casuale sorteggia quando ogni atomo decade e che cosa diventa. Ricominciando si sorteggia di nuovo.",
+        "data": "I tempi di dimezzamento, 65,932 e 6,0066 ore, vengono dalla raccolta NUBASE2020, la parte dell’87,6 % dalle tabelle del laboratorio francese LNHB, che la dà entro 1,9 punti percentuali. Che la colonna cominci con 100 GBq è un’ipotesi; con meno, tutte le cifre sarebbero più piccole nella stessa proporzione.",
+        "left_out": "Tralasciato: una vera mungitura non porta via tutto. Un lavoro del 1976 calcola con il 95 %. Ciò che resta conta per il giro successivo e ne anticipa un po’ il momento migliore. Questa pagina è un modello, non un’istruzione."
+      },
+      "sweet": {
+        "answer": "La clinica non fa arrivare il tecnezio-99m, ma sua madre. Una bottiglia di solo tecnezio-99m ne avrebbe ancora il 6 % dopo un giorno e lo 0,02 % dopo tre. Il molibdeno dura undici volte tanto e ne fornisce di continuo.",
+        "balance": "Perché la colonna non continua a riempirsi? Gli atomi nuovi arrivano quasi regolarmente. Ma più ce ne sono, più ne decadono. Dopo 22,8 ore ne decadono tanti quanti ne nascono. Poi calano entrambi.",
+        "caption": "Atomi di tecnezio-99m, in miliardi al secondo (GBq), nei tre giorni dopo una mungitura. In grigio: da 20 a 27 ore la colonna ha almeno il 99 % del massimo.",
+        "equal": "Nel momento migliore il bilancio è zero: decadono tanti atomi di tecnezio quanti ne arrivano dal molibdeno.",
+        "flat": "La cima è piatta, ed è la fortuna delle cliniche: un giorno coincide quasi esattamente con il momento migliore. Chi munge ogni mattina alla stessa ora perde meno di un millesimo. Già dopo quattro ore e mezza la colonna è di nuovo piena a metà.",
+        "week": "Le porzioni calano comunque, di un buon quinto ogni giorno, perché il molibdeno stesso diminuisce. In questo modello sono 69 GBq la prima mattina e 15 la settima. Per questo ogni settimana arriva una colonna nuova."
+      },
+      "symbols": {
+        "A1": "decadimenti del molibdeno, in miliardi al secondo",
+        "A0": "questi decadimenti all’inizio della settimana",
+        "t": "tempo dall’inizio della settimana",
+        "T1": "tempo di dimezzamento del molibdeno-99",
+        "N2": "atomi di tecnezio-99m nella colonna",
+        "p": "parte dei decadimenti del molibdeno che danno tecnezio-99m",
+        "A2": "decadimenti del tecnezio-99m nella colonna, in miliardi al secondo",
+        "lambda2": "parte del tecnezio-99m che decade al secondo",
+        "seconds": "tempo",
+        "lambdas": "parte che decade all’ora, del molibdeno-99 e del tecnezio-99m",
+        "Am": "decadimenti del molibdeno all’ultima mungitura",
+        "q": "fattore dalle due parti, 1,10",
+        "w": "tempo dall’ultima mungitura",
+        "best": "attesa dopo la quale la colonna è più piena"
+      }
+    },
+    "checks": {
+      "cases": {
+        "atommilk": {
+          "fullest": {
+            "title": "Più piena dopo 22,83 ore",
+            "setting": "Nessuno munge; 22,8 ore dal lavaggio.",
+            "reads": "Una lettera nel Journal of Nuclear Medicine Technology dà 22,83 ore per il massimo del tecnezio-99m.",
+            "why": "Verifica il momento migliore per mungere. Dipende solo dai due tempi di dimezzamento."
+          },
+          "balance": {
+            "title": "A lungo non munta: 0,963 della madre",
+            "setting": "Nessuno munge per una settimana.",
+            "reads": "Per il tempo dopo 60 ore il LNHB dà un rapporto fisso tra i decadimenti del tecnezio-99m e del molibdeno-99: 0,963, entro 0,021.",
+            "why": "Verifica che alla fine il tecnezio-99m diminuisca allo stesso ritmo del molibdeno."
+          },
+          "half_full": {
+            "title": "Piena a metà dopo 4,5 ore",
+            "setting": "Nessuno munge; 4,5 ore dal lavaggio.",
+            "reads": "Lamson, Hotte e Ice indicano nel 1976: 4,5 ore dopo la mungitura è raggiunta la metà del massimo.",
+            "why": "Verifica l’inizio ripido della curva. La fonte calcola con tempi di dimezzamento un po’ più vecchi."
+          },
+          "three_more": {
+            "title": "Tre ore di pazienza: l’11 % in più",
+            "setting": "Nessuno munge; 13 ore dal lavaggio, confrontate con 10.",
+            "reads": "L’esempio del lavoro: dopo una mungitura alle 21, mungere alle 10 rende l’11 % in più che alle 7.",
+            "why": "Verifica come la curva si appiattisce verso la cima."
+          },
+          "a_day": {
+            "title": "Dopo un giorno è decaduto il 93,7 %",
+            "setting": "Munta ogni 48 ore; 72 ore dall’inizio della settimana, quindi la porzione ha un giorno.",
+            "reads": "Wikipedia: in 24 ore decade il 93,7 % del tecnezio-99m.",
+            "why": "Verifica il flacone senza madre: ciò che è stato lavato via non ricresce."
+          },
+          "twice": {
+            "title": "Due volte al giorno: 1,66 volte tanto",
+            "setting": "Munta ogni 12 ore, 24 ore dall’inizio della settimana, confrontata con una volta dopo 24 ore.",
+            "reads": "Due porzioni dopo 12 ore ciascuna, divise per quella unica dopo 24. Alla seconda il molibdeno è già un po’ più debole.",
+            "why": "Verifica la somma di più porzioni, ognuna misurata appena munta.",
+            "step": "Dai tempi di dimezzamento segue g(12) = 0,631 e g(24) = 0,714. Dopo 12 ore il molibdeno ha ancora 0,881 dei suoi decadimenti. Quindi 0,631 · 1,881 / 0,714 = 1,66."
+          }
+        }
+      },
+      "symbols": {
+        "atommilk_T1": "tempo di dimezzamento del molibdeno-99",
+        "atommilk_T2": "tempo di dimezzamento del tecnezio-99m",
+        "atommilk_A2": "decadimenti del tecnezio-99m nella colonna, w ore dopo la mungitura",
+        "atommilk_w": "tempo dall’ultima mungitura",
+        "atommilk_best": "attesa dopo la quale la colonna è più piena",
+        "atommilk_pair": "decadimenti del molibdeno-99 e del tecnezio-99m",
+        "atommilk_p": "parte dei decadimenti del molibdeno che danno tecnezio-99m",
+        "atommilk_g": "ciò che ricresce in w ore, a meno di un fattore fisso"
+      }
+    }
+  }
+}

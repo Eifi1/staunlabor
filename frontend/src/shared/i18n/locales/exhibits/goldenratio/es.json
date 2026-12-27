@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "goldenratio": {
+      "at": {
+        "claim": "Si una línea se divide de modo que el total es a la parte mayor como la mayor es a la menor, se tiene la proporción áurea: unos 1,618 a 1. Se dice que se esconde en templos, cuadros y caracolas. Aquí lo mide usted: en una estrella de cinco puntas, en el Partenón de Atenas y en palitos de longitud sorteada.",
+        "try": "Elija dos longitudes y vea cuántas veces cabe la corta en la larga. Abajo, cada pareja del objeto es una raya. Después reduzca la tolerancia, es decir, afine la regla, y observe qué aciertos quedan."
+      },
+      "lengths": {
+        "whole": "línea entera",
+        "long": "parte larga hasta el corte",
+        "short": "parte corta hasta el corte",
+        "middle": "parte central entre los cortes",
+        "low_step": "ancho del escalón inferior",
+        "top_step": "ancho del escalón superior",
+        "column": "grosor de una columna",
+        "gap": "hueco entre dos columnas",
+        "height": "altura: {{from}} → {{to}}",
+        "ground": "suelo",
+        "step": "escalón superior",
+        "capital": "final de las columnas",
+        "beam": "borde superior de las vigas",
+        "apex": "punta del frontón",
+        "stick": "palito {{number}}"
+      },
+      "view": {
+        "beyond": "{{number}} más por encima de 4"
+      },
+      "view_pentagram": "Una estrella de cinco puntas con dos longitudes marcadas en color; debajo, las proporciones de todas las parejas en una escala de 1 a 4.",
+      "view_parthenon": "La fachada del Partenón en esquema con dos longitudes marcadas en color; debajo, las proporciones de todas las parejas en una escala de 1 a 4.",
+      "view_sticks": "Palitos de longitud sorteada uno junto a otro, dos en color; debajo, las proporciones de todas las parejas en una escala de 1 a 4.",
+      "view_trick": "Cuántas parejas aciertan la proporción áurea cuando la tolerancia baja del 10 % al 0,01 %: en la estrella quedan 3, en los palitos sorteados el número cae hacia cero. La línea del Partenón va cerca de la de los palitos y termina en el 1 %.",
+      "trick": {
+        "pentagram": "estrella, 6 parejas",
+        "parthenon": "Partenón, 91 parejas",
+        "lots": "palitos sorteados, 91 parejas, media",
+        "axis": "tolerancia",
+        "caption": "Aciertos de la proporción áurea. Hacia la izquierda la regla es más fina, diez veces en cada paso del eje. La línea del Partenón termina en el 1 %, porque aquí sus medidas no se conocen con más precisión."
+      },
+      "play": {
+        "title": "Ponga la cinta métrica",
+        "hint": "Siempre se compara la longitud mayor con la menor.",
+        "thing": "Se mide",
+        "things": {
+          "pentagram": "Estrella",
+          "parthenon": "Partenón",
+          "sticks": "Palitos"
+        },
+        "first": "Longitud A",
+        "second": "Longitud B",
+        "tolerance": "Tolerancia",
+        "tolerance_hint": "Una proporción puede apartarse esto de la buscada y aún cuenta como acierto.",
+        "target": "Proporción buscada",
+        "sticks": "Número de palitos",
+        "sticks_hint": "Toda longitud hasta un metro es igual de probable.",
+        "next": "Siguiente acierto",
+        "draw": "Otros palitos",
+        "caption": "Abajo: cada raya es una pareja, la banda de color la tolerancia, el triángulo pequeño la pareja mostrada. La fachada del Partenón es solo un esquema. Sus medidas están en su mayoría redondeadas a pies enteros: por debajo de un 1 % de tolerancia, más o menos, los aciertos allí no dicen nada.",
+        "ratio_tile": "Proporción de A y B",
+        "hits_tile": "Aciertos",
+        "expected_tile": "Palitos sorteados, media",
+        "status": {
+          "hits": "Aciertos para {{target}} ± {{tolerance}} %: {{hits}} de {{pairs}} parejas.",
+          "exact": "La pareja mostrada: {{ratio}}, a menos de un 0,01 % de {{target}}.",
+          "above": "La pareja mostrada: {{ratio}}, un {{off}} % por encima de {{target}}.",
+          "below": "La pareja mostrada: {{ratio}}, un {{off}} % por debajo de {{target}}.",
+          "counts": "Cuenta.",
+          "misses": "No cuenta."
+        }
+      },
+      "sweet": {
+        "answer": "No, no en todas partes. En la estrella de cinco puntas está de verdad: allí se puede demostrar, y los tres aciertos quedan por fina que sea la regla. En el Partenón también hay aciertos, pero no más de los que cabe esperar con palitos sorteados.",
+        "numbers": "De 14 longitudes del Partenón salen 91 parejas. Con una tolerancia del 2 %, 2 de ellas aciertan la proporción áurea. Si fueran palitos sorteados, acertarían 2,25 de media. Se encuentra lo mismo, pues, donde no hay nada escondido. Una regla más fina no ayuda aquí: las columnas y la altura total están redondeadas a pies enteros, y por debajo de un 1 %, más o menos, es el redondeo el que decide qué acierta. Eso no refuta una intención, solo falta la prueba.",
+        "others": "Busque √3 en vez de φ en el Partenón: con el 2 % hay 4 aciertos, más que con la proporción áurea. Quien solo busca un número no lo nota."
+      },
+      "model": {
+        "intro": "La proporción áurea es una regla para dividir. De ella sale exactamente un número.",
+        "definition": "Si se divide la parte mayor entre la menor, sale lo mismo que al dividir las dos juntas entre la mayor. De ahí resulta una ecuación para φ con una sola solución positiva.",
+        "star": "En la estrella de cinco puntas no es intención, sino consecuencia de los ángulos. El pentágono regular que la rodea tiene lados tan largos como la parte larga de cada línea. Y el triángulo formado por dos líneas y un lado contiene otro menor de la misma forma.",
+        "cuts": "De los triángulos semejantes sale la línea de arriba, la misma regla de antes. Y continúa: cada longitud sobre la línea es φ veces la siguiente más corta. Esos son los tres aciertos.",
+        "hit": "Ninguna medida es exacta, así que hace falta una tolerancia. Una pareja acierta si su proporción se aparta de la buscada como mucho en esta parte. George Markowsky admitió alrededor del 2 % en su crítica de 1992; con eso empieza esta página.",
+        "tape": "En el Partenón el resultado depende de dónde empieza la cinta. El escalón superior mide 101 pies de ancho. Hasta el borde superior de las vigas, eso es 2,25 veces la altura; hasta la punta del frontón, 1,72 veces. Si la altura se cuenta desde el suelo y no desde el escalón superior, es 1,56 veces. En algún lugar de los escalones hay, pues, un comienzo que da 1,618.",
+        "disputed": "Adolf Zeising sostuvo en el siglo XIX que el final de las columnas divide la altura total en proporción áurea. Con las medidas redondeadas de esta página sale: 65 entre 40 pies son 1,625. Los dos aciertos con el 2 % son esta única división, leída dos veces. Si los constructores lo quisieron así es objeto de disputa.",
+        "beauty": "¿Y gusta más? Hacia 1876 Gustav Fechner halló que los rectángulos cercanos a la proporción áurea eran los más elegidos. Experimentos posteriores se contradijeron. Christopher Green concluyó en una revisión de 1995 que tales efectos parecen existir, pero que son sensibles a métodos descuidados.",
+        "nature": "También se cita a menudo la concha del nautilo. Crece como una espiral logarítmica, pero las mediciones no respaldan en ella la proporción áurea. En las espirales de muchas plantas, en cambio, sí está.",
+        "to_sunflower": "Cómo llega a ella un girasol:",
+        "to_penrose": "Un dibujo que no puede prescindir de ella:"
+      },
+      "computed": {
+        "lengths": "De la estrella solo se dan cinco puntos en una circunferencia. Los cortes y las longitudes se calculan a partir de ellos; φ no aparece en ningún lugar del cálculo. Del Partenón se toman cinco alturas y cuatro anchos de dos libros, y cuenta toda distancia entre dos alturas. La longitud de los palitos se sortea.",
+        "chance": "Así de a menudo acierta una pareja de palitos sorteados. Que el largo sea más de r veces el corto tiene la probabilidad 1/r. La diferencia entre los valores en los dos bordes de la tolerancia es la probabilidad de quedar entre ellos. Este paso se deduce aquí.",
+        "expected": "Entre n palitos hay n(n − 1)/2 parejas. De media aciertan tantas, aunque dos parejas compartan un palito.",
+        "numbers": "Para φ y el 2 %, una pareja acierta con una probabilidad del 2,47 %. Con solo 10 palitos hay 45 parejas, y en unos dos de cada tres sorteos acierta al menos una. Para 3 : 2 la probabilidad es aún un 8 % mayor que para φ: las proporciones pequeñas salen más a menudo.",
+        "left_out": "Las longitudes del Partenón no son sorteadas ni independientes entre sí. Por eso la comparación con los palitos es una referencia, no una prueba. Las fuentes redondean de forma distinta, y la altura total de 65 pies viene de un folleto sobre la réplica de Nashville. Lo que querían los constructores no lo dice ninguna medida."
+      },
+      "symbols": {
+        "larger": "parte mayor",
+        "smaller": "parte menor",
+        "phi": "proporción áurea, 1,618…",
+        "whole": "línea entera de la estrella",
+        "side": "lado del pentágono que rodea la estrella",
+        "long": "parte larga de la línea",
+        "short": "parte corta de la línea",
+        "middle": "parte central entre los dos cortes",
+        "r": "proporción de la longitud mayor a la menor",
+        "z": "proporción buscada",
+        "t": "tolerancia como fracción, 0,02 para el 2 %",
+        "p": "probabilidad de que una pareja acierte",
+        "E": "aciertos de media",
+        "n": "número de palitos"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "goldenratio_a": "línea entera de la estrella",
+        "goldenratio_b": "parte larga de la línea",
+        "goldenratio_c": "parte corta de la línea",
+        "goldenratio_m": "parte central entre los dos cortes",
+        "goldenratio_phi": "proporción áurea, 1,618…",
+        "goldenratio_w": "ancho del escalón superior",
+        "goldenratio_h": "altura sobre el escalón superior",
+        "goldenratio_H": "altura total",
+        "goldenratio_s": "altura de los tres escalones, 65 − 59",
+        "goldenratio_d": "altura de las columnas",
+        "goldenratio_E": "aciertos de media",
+        "goldenratio_n": "número de palitos",
+        "goldenratio_t": "tolerancia como fracción"
+      },
+      "cases": {
+        "goldenratio": {
+          "cosine": {
+            "title": "Estrella: 1,618034",
+            "setting": "La estrella, la línea entera y su parte larga.",
+            "reads": "Wikipedia: la proporción áurea es dos veces el coseno de 36°, y cada corte de la estrella divide así la línea.",
+            "why": "Comprueba las longitudes medidas con un ángulo y no con φ mismo."
+          },
+          "cuts": {
+            "title": "Tres aciertos con la regla más fina",
+            "setting": "La estrella con la tolerancia mínima, 0,01 %.",
+            "reads": "Wikipedia: línea y parte larga, larga y corta, corta y parte central están todas en la proporción φ.",
+            "why": "Comprueba que estas tres parejas quedan y que no se añade ninguna otra."
+          },
+          "front": {
+            "title": "Partenón hasta las vigas: 2,25",
+            "setting": "El ancho del escalón superior y la altura desde allí hasta el borde superior de las vigas.",
+            "reads": "Livio: 101 pies y 3,75 pulgadas entre 45 pies y 1 pulgada son unos 2,25.",
+            "why": "Comprueba las medidas de la fachada con una proporción calculada en un libro, que redondea a dos decimales."
+          },
+          "gable": {
+            "title": "Partenón hasta el frontón: 1,72",
+            "setting": "El mismo ancho, la altura ahora hasta la punta del frontón.",
+            "reads": "Livio según Markowsky: con 59 pies de altura son unos 1,72.",
+            "why": "Comprueba que otro final de la cinta da otra proporción. El libro redondea a dos decimales."
+          },
+          "column": {
+            "title": "La división de Zeising: 1,625",
+            "setting": "La altura total del suelo a la punta del frontón y la parte hasta el final de las columnas.",
+            "reads": "Livio: Zeising veía la altura total dividida en proporción áurea por el final de las columnas. Wilson: 65 pies en total, columnas de 34 pies.",
+            "why": "Comprueba el mejor acierto en el Partenón.",
+            "step": "Los escalones miden 65 − 59 = 6 pies de alto. El final de las columnas está, pues, a 6 + 34 = 40 pies, y 65/40 = 1,625."
+          },
+          "lots": {
+            "title": "Por sorteo: 2,25 aciertos de media",
+            "setting": "14 palitos sorteados, tolerancia del 2 %.",
+            "reads": "Wikipedia: dos cantidades están en proporción áurea si su proporción es igual a la de su suma con la mayor, es decir, φ.",
+            "why": "Comprueba cuántos aciertos da solo el azar.",
+            "step": "El mayor de dos palitos es más de r veces más largo con la probabilidad 1/r. Entre 0,98 φ y 1,02 φ está el 2,47 % de las parejas, y 14 palitos forman 91 parejas."
+          }
+        }
+      }
+    }
+  }
+}

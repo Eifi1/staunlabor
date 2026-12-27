@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "flashmemory": {
+      "at": {
+        "cell": "Una chiavetta USB è fatta di molti miliardi di celle minuscole. Eccone una di tipo classico, tagliata a metà. Al centro c’è un’isola di silicio, chiusa nel vetro da ogni lato. Nessun filo arriva fin lì.",
+        "you": "Porti elettroni sull’isola, tolga la corrente e aspetti mille anni. Una foto da 3 megabyte richiede 12 milioni di celle come questa."
+      },
+      "view_scene": "Una cella di memoria in sezione: in alto la piastra, sotto, nel vetro, l’isola con i suoi elettroni, poi la parete di vetro e il silicio; in basso il livello che si legge",
+      "view_wait": "Quanto impiega in media un elettrone ad attraversare la parete, secondo la tensione sulla parete, con 8 e 4,5 nm di vetro",
+      "time": {
+        "days": "giorni",
+        "years": "anni"
+      },
+      "scene": {
+        "plate": "Piastra",
+        "island": "Isola",
+        "wall": "Parete, {{nm}} nm",
+        "silicon": "Silicio",
+        "read": "Livello letto",
+        "switches": "spostamento della soglia di commutazione"
+      },
+      "chart": {
+        "axis_wait": "Attesa per un elettrone",
+        "axis_volts": "Tensione sulla parete in volt",
+        "year": "1 anno",
+        "rest": "senza corrente",
+        "write": "scrittura",
+        "wall": "Parete {{nm}} nm",
+        "caption": "L’attesa nel modello. Ogni passo sull’asse verticale è un fattore di un miliardo. I punti sono della cella iniziale: il primo elettrone che entra durante la scrittura e il primo che lascia un’isola piena senza corrente."
+      },
+      "play": {
+        "title": "Scrivere e aspettare",
+        "hint": "Riempia la cella e la lasci a riposo. Provi poi con una parete di 5 e di 4,5 nm.",
+        "write": "Scrivere",
+        "rest": "Aspettare",
+        "erase": "Cancellare",
+        "bits": "Bit per cella",
+        "caption": "Ogni punto è un elettrone. L’orologio va sempre più veloce: ogni secondo qui è un multiplo del precedente. Isola e parete non sono disegnate nella stessa scala.",
+        "wall": "Spessore della parete",
+        "wall_hint": "Di solito sono 7–8 nm. Più la parete è sottile, più facilmente passano gli elettroni, verso l’interno come verso l’esterno.",
+        "volts": "Tensione per scrivere",
+        "volts_hint": "È applicata alla piastra. Per cancellare si applica al contrario. Una piccola differenza cambia molto.",
+        "size": "Larghezza dell’isola",
+        "size_hint": "Un’isola più piccola contiene meno elettroni. Allora ognuno conta di più.",
+        "electrons": "Elettroni, isola piena",
+        "step": "Elettroni da livello a livello",
+        "written_in": "Riempimento",
+        "erased_in": "Cancellazione",
+        "first_out": "Primo di nuovo fuori dopo",
+        "misread": "Letta male dopo",
+        "kept": "Rimasti dopo 10 anni",
+        "shift": "Un elettrone sposta di",
+        "status": {
+          "empty": "L’isola è vuota. Si legge il livello 0.",
+          "writing": "La tensione è applicata. Sull’isola ci sono {{held}} elettroni su {{most}}.",
+          "written": "Piena dopo {{time}}: {{most}} elettroni. Si legge il livello {{level}}. Ora la tensione è tolta.",
+          "resting": "Senza corrente da {{time}}. Restano {{held}} elettroni su {{most}}.",
+          "resting_wrong": "Senza corrente da {{time}}. Restano {{held}} elettroni su {{most}}. Si legge il livello {{level}} invece di {{top}}.",
+          "kept": "{{time}} senza corrente, e in questo modello non se n’è andato nemmeno uno dei {{most}} elettroni.",
+          "rested": "Dopo {{time}} restano {{held}} elettroni su {{most}}. Il livello {{top}} si legge ancora bene.",
+          "forgotten": "Dopo {{time}} restano {{held}} elettroni su {{most}}. Si legge il livello {{level}} invece di {{top}}: la cella ha dimenticato.",
+          "erasing": "La tensione è applicata al contrario. Sull’isola restano {{held}} elettroni.",
+          "erased": "Dopo {{time}} l’isola è vuota. Si legge il livello 0."
+        }
+      },
+      "model": {
+        "answer": "La chiavetta ricorda perché degli elettroni sono prigionieri su un’isola nel vetro. Per restarci non hanno bisogno di corrente. Serve solo per far loro passare la parete, in un senso o nell’altro, e per controllare se ci sono.",
+        "tunnel": "Nessun elettrone passa sopra la parete: gli manca l’energia. Ma con una probabilità piccolissima può comparire dall’altra parte. Si chiama effetto tunnel e ha una pagina sua:",
+        "wall_intro": "Quanto è probabile dipende dalla tensione sulla parete. Vi contribuiscono due cose: la piastra e gli elettroni già presenti sull’isola.",
+        "wall": "Nella scrittura vale il meno: più l’isola è piena, più respinge altri elettroni. Nella cancellazione vale il più. Senza corrente la prima parte sparisce e resta solo l’effetto degli elettroni stessi.",
+        "wall_numbers": "Nella cella iniziale, dei 16 V della piastra 9,6 V stanno sulla parete. Senza corrente e con l’isola piena restano 1,8 V.",
+        "current_intro": "La tensione inclina la parete e la rende così più sottile per l’elettrone. Nel 1928 Ralph Fowler e Lothar Nordheim calcolarono la corrente attraverso una pendenza simile.",
+        "current": "Il campo sta al denominatore dell’esponente. Per questo anche poca tensione cambia enormemente la corrente. Sotto 2,9 V la pendenza non attraversa più tutta la parete, e la corrente cala in modo un po’ diverso.",
+        "current_numbers": "Con 12 V sulla piastra invece di 16 V, la scrittura dura 13 s invece di 0,26 ms, circa 51 000 volte tanto.",
+        "read_intro": "Si legge senza toccare l’isola. Sotto c’è un transistor, un rubinetto per la corrente. Gli elettroni dell’isola schermano la piastra, e il rubinetto si apre solo a una tensione più alta.",
+        "read": "Di tanto n elettroni spostano la tensione a cui il transistor commuta. Nella cella iniziale un solo elettrone vale 27 mV.",
+        "levels": "Se si divide lo spostamento completo in più livelli, in una cella stanno più bit. Quattro bit richiedono 16 livelli. A 30 nm tra due livelli ci sono allora solo 7,3 elettroni, e appena ne mancano quattro la lettura è sbagliata.",
+        "dram": "La memoria principale di un computer tiene la carica solo per poco e va rinfrescata di continuo:"
+      },
+      "symbols": {
+        "U": "tensione sulla parete",
+        "UP": "tensione sulla piastra, zero senza corrente",
+        "d": "spessore della parete",
+        "do": "spessore dello strato sopra l’isola, qui 5,3 nm",
+        "n": "elettroni sull’isola",
+        "e": "carica di un elettrone",
+        "CoCW": "capacità dell’isola verso l’alto e attraverso la parete",
+        "j": "corrente per superficie",
+        "E": "campo nella parete",
+        "A": "prefattore, fisso per il vetro",
+        "B": "ripidità, fissa per il vetro",
+        "dUS": "spostamento della tensione di commutazione",
+        "Co": "capacità dell’isola verso l’alto",
+        "t": "tempo finché tutti sono passati",
+        "Un": "tensione sulla parete con n elettroni",
+        "S": "superficie dell’isola"
+      },
+      "computed": {
+        "sum_intro": "Dalla corrente segue quanto ci vuole in media perché l’elettrone successivo attraversi la parete. Dopo ognuno si ricalcola, perché la tensione sulla parete è cambiata.",
+        "sum": "Le attese di tutti gli elettroni vengono sommate. Così si ottengono i tempi di scrittura, cancellazione e riposo.",
+        "low": "Sotto 2,9 V il calcolo aggiunge due correzioni di Schuegraf e Hu, come le riporta Andreas Gehring nella sua tesi. Per gli ultimissimi elettroni sull’isola non valgono più: nel modello questi se ne vanno un po’ troppo presto.",
+        "sources": "Il vetro è diossido di silicio. Prendiamo 2,9 eV per l’altezza della barriera e metà della massa consueta per l’elettrone al suo interno. Con questi valori Islamov e colleghi hanno riprodotto nel 2016 correnti misurate attraverso un vetro simile.",
+        "chosen": "Due numeri li abbiamo scelti noi: lo strato sopra l’isola, 5,3 nm, e lo spostamento a isola piena, 3 V. Ne seguono 110 elettroni a 30 nm e 988 a 90 nm. Un brevetto ne indica circa 100 e 1000. Un altro lavoro ne indica circa 200 a 20 nm, il nostro modello solo 49: tanto diverse sono le celle e le cifre.",
+        "left_out": "In realtà ogni elettrone se ne va in un momento casuale; qui sempre dopo il tempo medio. I chip veri scrivono a molti piccoli passi e misurano tra l’uno e l’altro. Distribuiscono i dati in modo da poter riparare singoli errori. Nel modello mancano le celle vicine, il calore e i danni nel vetro. Molti chip più recenti trattengono gli elettroni in uno strato di nitruro di silicio invece che su un’isola."
+      },
+      "sweet": {
+        "trick": "La stessa parete deve essere aperta durante la scrittura e chiusa dopo. Riesce perché l’attesa dipende moltissimo dalla tensione. Con 9,6 V sulla parete il primo elettrone è passato dopo 95 ns. Con 1,8 V nel modello ci vogliono 5500 miliardi di anni. Da un quinto della tensione nasce un numero con 27 zeri.",
+        "thin": "Se la parete è troppo sottile, non funziona. A 4,5 nm, nel modello, il primo elettrone se n’è andato dopo 2,9 giorni, e dopo 109 giorni la cella con due bit è letta male. A 5 nm resiste 56 anni, ma con quattro bit solo 5,8.",
+        "real": "Una chiavetta vera non dura migliaia di miliardi di anni. A ogni scrittura un campo di circa 10 milioni di volt per centimetro tira il vetro e col tempo lo danneggia. Dai punti danneggiati gli elettroni scappano molto prima. Per queste celle Wikipedia indica per lo più oltre 10 anni. Uno studio del 2015 indica tipicamente 1 anno a temperatura ambiente per le memorie di allora."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashmemory": {
+          "shift": {
+            "title": "Un elettrone sposta di 27 mV",
+            "setting": "Parete di 8 nm, isola larga 30 nm.",
+            "reads": "Spinelli e colleghi: la tensione di commutazione si sposta della carica divisa per la capacità verso la piastra.",
+            "why": "Verifica quanto conta un solo elettrone. La capacità segue da 5,3 nm di diossido di silicio sulla superficie dell’isola."
+          },
+          "levels": {
+            "title": "Quattro bit: 7,3 elettroni da livello a livello",
+            "setting": "Isola larga 30 nm, quattro bit per cella.",
+            "reads": "Secondo Wikipedia una cella con quattro bit distingue 16 livelli di carica.",
+            "why": "Verifica i livelli. Tra 16 livelli ci sono 15 passi, e 110 elettroni si dividono fra essi."
+          },
+          "patent": {
+            "title": "Circa 1000 elettroni a 90 nm",
+            "setting": "Isola larga 90 nm.",
+            "reads": "Un brevetto statunitense indica circa 1000 elettroni per celle della tecnica a 90 nm e circa 100 per 30 nm.",
+            "why": "Verifica se i due numeri scelti da noi vanno bene per celle vere. Il brevetto arrotonda; è ammesso il 10 %."
+          },
+          "thinnest": {
+            "title": "Quanto sottile può essere la parete? Circa 4 nm",
+            "setting": "Un bit per cella, isola di 30 nm. Si cerca la parete più sottile che dopo dieci anni si legge ancora bene; sono impostati 4,5 nm.",
+            "reads": "Spinelli e colleghi: per dieci anni basterebbero da 3,5 a 4,5 nm. Si confronta con il centro.",
+            "why": "Verifica la dimenticanza su valori pubblicati. Il modello dà 4,57 nm, appena sopra l’estremo superiore; è ammesso il 15 %."
+          },
+          "into": {
+            "title": "Il primo elettrone entra: 95 ns",
+            "setting": "Parete di 8 nm, isola di 30 nm, 16 V sulla piastra.",
+            "reads": "La formula di Fowler e Nordheim con i valori trovati da Islamov e colleghi per il diossido di silicio.",
+            "why": "Verifica la corrente durante la scrittura.",
+            "step": "Di 16 V la quota 8/(8 + 5,3) sta sulla parete, cioè 9,62 V. La formula dà la corrente per superficie. La carica di un elettrone divisa per corrente per superficie è l’attesa. L’esponente lo calcoliamo a mano come somma lungo la parete."
+          },
+          "out": {
+            "title": "Il primo elettrone esce: 1,7 · 10²⁰ s",
+            "setting": "Parete di 8 nm, isola di 30 nm, 110 elettroni, senza corrente.",
+            "reads": "Le correzioni di Schuegraf e Hu secondo la tesi di Gehring, per tensioni sotto l’altezza della barriera.",
+            "why": "Verifica il riposo: la stessa parete a bassa tensione.",
+            "step": "110 elettroni divisi per la somma delle due capacità danno 1,81 V. È meno di 2,9 V, quindi la barriera arriva fino all’altro lato. In 2000 passi sommiamo quanto l’onda si attenua lungo la via."
+          }
+        }
+      },
+      "symbols": {
+        "flashmemory_dU": "spostamento della tensione di commutazione per un elettrone",
+        "flashmemory_e": "carica di un elettrone",
+        "flashmemory_Co": "capacità dell’isola verso la piastra",
+        "flashmemory_s": "elettroni da un livello al successivo",
+        "flashmemory_N": "elettroni sull’isola piena",
+        "flashmemory_d": "spessore della parete più sottile",
+        "flashmemory_t": "attesa media per un elettrone",
+        "flashmemory_S": "superficie dell’isola",
+        "flashmemory_E": "campo nella parete, U diviso per il suo spessore",
+        "flashmemory_U": "tensione sulla parete",
+        "flashmemory_Phi": "altezza della barriera, 2,9 eV",
+        "flashmemory_A": "prefattore per questa barriera",
+        "flashmemory_B": "ripidità per questa barriera e questa massa",
+        "flashmemory_b12": "correzioni per una barriera che arriva fino all’altro lato"
+      }
+    }
+  }
+}

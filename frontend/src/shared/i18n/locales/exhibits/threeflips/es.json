@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "threeflips": {
+      "at": {
+        "game": "Nombre tres lanzamientos de una moneda, por ejemplo CCX: cara, cara, cruz. Luego la página nombra otros tres. Ahora se lanza hasta que aparezca una de las dos ternas, tres lanzamientos seguidos. Gana quien la nombró.",
+        "question": "Con solo tres lanzamientos, todas las ternas son igual de probables. Aun así, a la larga la página gana al menos dos de cada tres partidas, nombre usted lo que nombre. Aquí no se juega dinero."
+      },
+      "view": {
+        "game": "Las dos ternas, los lanzamientos de la partida y la parte de las partidas que ha ganado la respuesta",
+        "first": "Sus tres",
+        "second": "La respuesta",
+        "tosses": "Partida {{game}}, lanzamiento {{toss}}",
+        "share": "Ganadas por la respuesta, en %",
+        "games": "partidas jugadas",
+        "circle": "Las ocho ternas, cada una con una flecha desde la terna que mejor la vence"
+      },
+      "legend": {
+        "won": "ganadas por la respuesta",
+        "expected": "esperado a la larga"
+      },
+      "play": {
+        "title": "Nombrar tres y lanzar",
+        "hint": "Elija sus tres. La página responde según su regla, pero también puede elegir usted la respuesta. Después lance uno a uno o deje correr muchas partidas.",
+        "one": "Lanzar",
+        "other": "Otros lanzamientos",
+        "caption": "Arriba, las dos ternas y entre ellas el marcador en partidas. Los tres lanzamientos que deciden la partida llevan un borde de color. En las partidas largas no se ven los primeros lanzamientos.",
+        "first": "Sus tres",
+        "second": "La respuesta",
+        "games": "Partidas jugadas",
+        "status": {
+          "running": "Las partidas están en marcha.",
+          "start": "Partida {{game}}: todavía no hay ningún lanzamiento.",
+          "open": "Partida {{game}}, lanzamiento {{toss}}: todavía no aparece ninguna de las dos ternas.",
+          "first": "Partida {{game}}, lanzamiento {{toss}}: aparece {{row}}, gana usted. Marcador: usted {{you}}, la respuesta {{other}}.",
+          "second": "Partida {{game}}, lanzamiento {{toss}}: aparece {{row}}, gana la respuesta. Marcador: usted {{you}}, la respuesta {{other}}."
+        }
+      },
+      "figures": {
+        "won": "Ganadas por la respuesta",
+        "chance": "Esperado a la larga",
+        "drawn": "Lanzamientos por partida hasta ahora",
+        "length": "Lanzamientos por partida, esperados",
+        "wait_first": "Lanzamientos hasta que salen sus tres solas",
+        "wait_second": "Lanzamientos hasta que sale la respuesta sola"
+      },
+      "sweet": {
+        "answer": "La regla: tome lo contrario de la moneda del medio y ponga detrás las dos primeras monedas del otro. Así, CCX se convierte en XCC. Esta terna sale primero al menos el doble de veces, y contra tres monedas iguales incluso siete veces más.",
+        "caption": "Cada flecha va de la mejor respuesta a la terna que vence. Al lado figura cuántas partidas gana por cada una que pierde. Las dos ternas de arriba llevan un marco de color.",
+        "why": "Las dos últimas monedas de la respuesta son las dos primeras de su terna. Con CCX usted necesita primero dos caras. Si antes ha salido aunque sea una sola cruz, delante de las dos primeras caras hay una cruz, y XCC ya está completa. Usted gana solo si los dos primeros lanzamientos son cara, es decir, una de cada cuatro partidas.",
+        "opposite": "Delante va lo contrario de su moneda del medio. Así, el final de la respuesta nunca es a la vez su propio principio, y sus dos últimas monedas nunca son las dos primeras de la respuesta. Ambas cosas reducirían las posibilidades de la respuesta, como muestra la fórmula en el trasfondo.",
+        "circle": "Por eso no hay una terna mejor que todas. CCX pierde contra XCC, XCC contra XXC, XXC contra CXX, y CXX pierde de nuevo contra CCX. Quien nombra primero gana, contra la mejor respuesta, como mucho una de cada tres partidas."
+      },
+      "model": {
+        "intro": "En este modelo la moneda es justa y ningún lanzamiento depende del anterior. Se lanza hasta que aparece una de las dos ternas.",
+        "rule": "La respuesta B a la terna A: lo contrario de la moneda del medio y luego las dos primeras. La tercera moneda de A no cuenta para la regla.",
+        "series": "CCX gana contra XCC solo si antes de la primera cruz salen al menos dos caras: CCX, CCCX, CCCCX, etcétera. En total es una cuarta parte.",
+        "leading": "El número de Conway mide hasta qué punto el final de la terna X es el principio de la terna Y. Si coinciden las tres monedas, cuenta 4; si coinciden dos, 2; si coincide una, 1. Se suma todo lo que se cumple.",
+        "odds": "Tantas partidas gana B a la larga por cada una que gana A. John Conway dio la fórmula sin demostración; otros la han demostrado.",
+        "example": "Para A = {{first}} y B = {{second}}, AA = {{aa}}, AB = {{ab}}, BB = {{bb}} y BA = {{ba}}. Así, la respuesta está {{odds}}.",
+        "wait": "Tantos lanzamientos hacen falta de media hasta que una terna aparece por primera vez, si se espera solo a ella: 14 para CCC y XXX, 10 para CXC y XCX, 8 para las otras cuatro.",
+        "wait_misleads": "Pero la espera no decide quién gana. Por separado, CCX y XCC necesitan ambas 8 lanzamientos, y sin embargo están 3 : 1 a favor de XCC. Por separado, CXC necesita 10 lanzamientos y XCC solo 8, pero una contra otra ganan igual de a menudo.",
+        "history": "Walter Penney presentó el juego en 1969 en el Journal of Recreational Mathematics, en un texto de solo diez líneas. Martin Gardner lo describió con más detalle en Scientific American en 1974.",
+        "dice_link": "También con estos cuatro dados gana quien elige segundo:",
+        "runs_link": "En qué se distinguen los lanzamientos reales de los inventados:"
+      },
+      "symbols": {
+        "A": "la terna que se nombra primero",
+        "B": "la respuesta a ella",
+        "abc": "las tres monedas de A, cada una cara o cruz",
+        "opposite": "lo contrario de b: cruz por cara, cara por cruz",
+        "PA": "probabilidad de que A salga primero, sin unidad",
+        "XY": "número de Conway de X con Y, sin unidad",
+        "x": "las tres monedas de X",
+        "y": "las tres monedas de Y",
+        "bracket": "1 si se cumple lo que está entre corchetes, si no 0",
+        "chances": "probabilidades de que A o B salga primero, sin unidad",
+        "numbers": "números de Conway de A y B consigo mismas y entre sí, sin unidad",
+        "w": "lanzamientos hasta que A sola sale por primera vez, de media",
+        "AA": "número de Conway de A consigo misma, sin unidad",
+        "length": "lanzamientos por partida, de media"
+      },
+      "computed": {
+        "exact": "Los valores esperados no se han contado: se deducen de los cuatro números de Conway. Se han comprobado para las 56 parejas de ternas con un segundo cálculo que sigue los lanzamientos uno a uno.",
+        "length": "Esto dura una partida de media: de 5 a 7 lanzamientos, según las dos ternas.",
+        "drawn": "Los lanzamientos jugados proceden de un generador aleatorio con un valor inicial fijo, propios para cada partida. Si nombra otra terna, se valoran de nuevo los mismos lanzamientos.",
+        "left_out": "El modelo no incluye una moneda que favorezca un lado. Si cae casi siempre en cara, incluso el primero puede tener ventaja. También faltan las filas más largas y la variante con cartas rojas y negras."
+      },
+      "coin": {
+        "heads": "C",
+        "tails": "X"
+      }
+    },
+    "checks": {
+      "cases": {
+        "threeflips": {
+          "heads": {
+            "title": "XCC vence a CCC en el 87,5 % de las partidas",
+            "setting": "Sus tres: CCC. La respuesta: XCC.",
+            "reads": "La probabilidad de la respuesta a partir de los cuatro números de Conway 7, 0, 4 y 3.",
+            "why": "Comprueba la probabilidad contra tres caras. CCC gana solo si los tres primeros lanzamientos son cara, o sea, una de cada ocho partidas."
+          },
+          "pair": {
+            "title": "XCC vence a CCX en el 75 % de las partidas",
+            "setting": "Sus tres: CCX. La respuesta: XCC.",
+            "reads": "La probabilidad de la respuesta a partir de los cuatro números de Conway 4, 1, 4 y 3.",
+            "why": "Comprueba la probabilidad con dos ternas que por separado tardan lo mismo. A mano: 3/(3 + 1)."
+          },
+          "even": {
+            "title": "CXX y XCX están igualadas",
+            "setting": "Sus tres: CXX. La respuesta: XCX, no elegida según la regla.",
+            "reads": "La probabilidad de la respuesta a partir de los cuatro números de Conway 4, 1, 5 y 2.",
+            "why": "Comprueba una pareja en la que ninguna terna tiene ventaja. A mano: 3/(3 + 3)."
+          },
+          "wait": {
+            "title": "Tres caras necesitan 14 lanzamientos de media",
+            "setting": "Sus tres: CCC.",
+            "reads": "El doble del número de Conway de la terna consigo misma.",
+            "why": "Comprueba la espera de una terna sola. A mano: AA = 4 + 2 + 1 = 7, es decir, 14 lanzamientos."
+          },
+          "length": {
+            "title": "CCC contra XCC dura 7 lanzamientos de media",
+            "setting": "Sus tres: CCC. La respuesta: XCC.",
+            "reads": "Los lanzamientos por partida hasta que sale una de las dos ternas.",
+            "why": "Comprueba la duración media de una partida. Es más corta que ambas esperas, 14 y 8 lanzamientos, porque cualquiera de las dos ternas termina la partida.",
+            "step": "La fuente calcula con pagos que son el doble de los números de Conway: 14, 0, 8 y 6. Resulta (14 · 8 − 0 · 6)/(14 + 8 − 6) = 112/16 = 7."
+          },
+          "drawn": {
+            "title": "En 4096 partidas, CCX gana unos dos tercios",
+            "setting": "Sus tres: CXX. La respuesta: CCX. 4096 partidas con los lanzamientos del inicio de la página.",
+            "reads": "La parte contada de las partidas que gana la respuesta.",
+            "why": "Comprueba los lanzamientos sorteados con la proporción 2 : 1. En 4096 partidas, la parte oscila un 1,1 % de su valor. Se permite el triple."
+          }
+        }
+      },
+      "symbols": {
+        "threeflips_numbers": "números de Conway de A y B consigo mismas y entre sí, sin unidad",
+        "threeflips_w": "lanzamientos hasta que A sola sale por primera vez, de media",
+        "threeflips_AA": "número de Conway de A consigo misma, sin unidad",
+        "threeflips_length": "lanzamientos por partida, de media",
+        "threeflips_PB": "probabilidad de que B salga primero, sin unidad"
+      }
+    }
+  }
+}

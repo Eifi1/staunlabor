@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "welding": {
+      "at": {
+        "arc": "Due lamiere d’acciaio stanno una accanto all’altra. Tra un filo e l’acciaio arde un arco elettrico: la corrente attraversa l’aria e scalda tanto che l’acciaio sotto fonde.",
+        "joint": "L’arco avanza lungo il giunto. Sotto di esso i due bordi diventano un unico bagno fuso, e dietro il bagno si solidifica in un pezzo solo.",
+        "you": "Scelga l’andatura, la corrente e lo spessore delle lamiere, e saldi. Il bagno arriva alla faccia inferiore senza cadere?"
+      },
+      "view_scene": "In alto le due lamiere viste da sopra, con l’arco sul giunto e il cordone dietro; in basso il taglio attraverso il cordone",
+      "view_current": "Tra quali due andature il cordone riesce con ogni corrente, e dove si trova la Sua impostazione",
+      "view_plate": "Tra quali due andature il cordone riesce con ogni spessore di lamiera: la fascia si restringe sempre più con lo spessore",
+      "scene": {
+        "above": "Da sopra",
+        "across": "Taglio del cordone",
+        "bears": "La pelle regge fino a {{mm}} mm"
+      },
+      "chart": {
+        "axis_pace": "Andatura in mm/s",
+        "axis_current_a": "Corrente in ampere",
+        "axis_plate_mm": "Spessore delle lamiere in mm",
+        "shallow": "non passa",
+        "falls": "cade",
+        "current_caption": "Nella fascia colorata il cordone riesce: sopra la linea continua il bagno non arriva in fondo, sotto quella tratteggiata cade. Il punto è la Sua impostazione. Ogni tacca dell’andatura è un multiplo della precedente.",
+        "plate_caption": "La stessa fascia a 200 A per lamiere di spessore diverso. A 2 mm è larga, a 8 mm è quasi solo una linea."
+      },
+      "play": {
+        "title": "La Sua andatura è giusta?",
+        "hint": "Saldi prima così com’è impostato. Provi poi 10 e 3 mm/s. Infine prenda lamiere da 8 mm e cerchi l’andatura.",
+        "weld": "Saldare",
+        "caption": "Ciò che brilla è liquido. Il cordone è grigio medio; accanto, un po’ più scuro della lamiera, c’è l’acciaio che ha superato 727 °C. Dove manca un pezzo, è caduto. Qui l’arco va tre volte più veloce che nella realtà.",
+        "speed": "Andatura",
+        "speed_hint": "È la strada che l’arco fa in un secondo.",
+        "current": "Corrente",
+        "current_hint": "La tensione resta a 24 V. Più corrente vuol dire più calore.",
+        "plate": "Spessore delle lamiere",
+        "plate_hint": "Le due lamiere hanno lo stesso spessore e si toccano senza fessura.",
+        "depth": "Fuso fino a",
+        "energy": "Calore per millimetro di cordone",
+        "energy_note": "quello che arriva nell’acciaio",
+        "top": "Larghezza sopra",
+        "root": "Larghezza sotto",
+        "least": "Andatura più lenta",
+        "least_note": "più piano il bagno cade",
+        "most": "Andatura più veloce",
+        "most_note": "più in fretta non passa",
+        "status": {
+          "off": "L’arco non arde ancora. Tra le lamiere c’è un giunto.",
+          "runs": "L’arco avanza lungo il giunto.",
+          "shallow": "Troppo veloce per questa corrente: sono fusi solo {{depth}} mm su {{plate}}. Più sotto il giunto è ancora aperto.",
+          "good": "Saldato da parte a parte: sotto il bagno è largo {{root}} mm, e la sua pelle regge fino a {{bears}} mm.",
+          "falls": "Troppo lento per questa corrente: sotto il bagno è largo {{root}} mm, e la pelle regge solo {{bears}} mm. L’acciaio liquido cade."
+        }
+      },
+      "model": {
+        "answer": "La corrente in sé non unisce nulla. Produce solo calore, ma così tanto in così poco spazio che i bordi delle due lamiere fondono. Il metallo fuso si unisce e si solidifica. Dopo non c’è più un giunto, ma un solo pezzo d’acciaio.",
+        "heat_intro": "Quanto fonde dipende dalla corrente e da quanto tempo l’arco resta sopra uno stesso punto.",
+        "heat": "Questo è il calore che riceve ogni millimetro di cordone: la potenza dell’arco divisa per la sua andatura. Nella saldatura sotto gas protettivo con un filo che fonde si conta l’80 % della potenza; il resto va nell’ambiente.",
+        "heat_numbers": "Con 200 A e 24 V arrivano nell’acciaio 3840 W, quindi a 5,5 mm/s ogni millimetro riceve 0,70 kJ. Ma lo stesso calore non significa la stessa profondità. Con 100 A il cordone attraversa 5 mm d’acciaio solo a 2,4 mm/s o meno e gli servono 0,80 kJ per millimetro. Con 200 A ci riesce già a 6,1 mm/s e gli bastano 0,63 kJ: il calore ha meno tempo per andarsene ai lati.",
+        "skin_intro": "Quando il bagno arriva alla faccia inferiore, sotto non c’è più acciaio solido. Il metallo fuso resta appeso solo alla sua superficie, che si comporta come una pelle tesa.",
+        "skin": "Questa è la larghezza massima che la striscia liquida può avere in basso. La pelle tira verso l’alto ai due bordi, il peso dell’acciaio tira verso il basso. Lamiere spesse il doppio permettono solo metà larghezza.",
+        "skin_numbers": "Con 5 mm d’acciaio sono 5,1 mm, con 2 mm 12,8 mm. Si conta con la calamina, lo strato di ossido sulla lamiera. Indebolisce la pelle: il ferro pulito reggerebbe più del doppio.",
+        "altered": "Anche l’acciaio accanto al cordone si scalda, senza fondere. Sopra 727 °C cambia la sua struttura interna. Con l’impostazione iniziale questa striscia è larga in alto 3,0 mm per lato.",
+        "link_steel": "Che cosa fa un raffreddamento rapido all’acciaio rovente:",
+        "link_solder": "Unire senza che fondano i pezzi stessi:"
+      },
+      "symbols": {
+        "Q": "calore per millimetro di cordone",
+        "q": "potenza che arriva nell’acciaio",
+        "v": "andatura dell’arco",
+        "eta": "parte che arriva nell’acciaio, qui 0,8",
+        "U": "tensione, qui 24 V",
+        "I": "corrente",
+        "w": "larghezza massima che regge ancora in basso",
+        "gamma": "tiro della pelle, qui 0,88",
+        "rho": "densità dell’acciaio liquido, 7030",
+        "g": "accelerazione di gravità, 9,81",
+        "d": "spessore delle lamiere",
+        "T": "temperatura in un punto",
+        "T0": "temperatura della lamiera fredda, 23",
+        "k": "conducibilità termica dell’acciaio, 44",
+        "R": "distanza dall’arco",
+        "xi": "distanza davanti all’arco; negativa dietro",
+        "a": "diffusività termica dell’acciaio, 0,0000062"
+      },
+      "computed": {
+        "source": "Qui l’arco è un punto che avanza da molto tempo alla stessa andatura. Per questo caso Daniel Rosenthal trovò una formula.",
+        "rosenthal": "Così caldo è intorno all’arco in una lamiera molto spessa. Davanti la temperatura crolla, dietro lascia una lunga scia.",
+        "mirror": "Una lamiera sottile ha una faccia inferiore da cui qui non esce calore. Lo si calcola con archi riflessi sopra e sotto la lamiera, sommandone il calore. È fuso ciò che prima o poi raggiunge 1503 °C.",
+        "steel": "I due numeri per l’acciaio vengono da prove: Phillip Fuerschbach e Richard Eisler adattarono la formula di Rosenthal a cordoni misurati nell’acciaio HY-80.",
+        "measured": "Nel 1962 Harold Gurev misurò cordoni su una lamiera d’acciaio di 25,4 mm. A 300 A e 6,35 mm/s l’acciaio era fuso per 5,3 mm; nel modello sono 4,2 mm. Tra 4,2 e 14 mm/s i suoi cordoni erano dal 13 al 47 % più profondi che nel modello, e larghi da poco più di una volta e mezza a quasi il doppio. Più piano ancora si inverte: a 1,27 mm/s si restava a 5,3 mm, secondo Gurev perché il metallo liquido sotto l’arco protegge l’acciaio sottostante. Il modello non ne sa nulla e lì fonde 12 mm da parte a parte.",
+        "left_out": "Sono tralasciati il filo che fonde nel cordone, una fessura tra le lamiere, le correnti nel bagno e la pressione dell’arco. Questa pressione aiuta il bagno a cadere. La larghezza che la pelle regge è quindi un limite superiore, e la fascia delle buone andature una stima, non un’istruzione di saldatura."
+      },
+      "sweet": {
+        "trick": "Non c’è una sola andatura giusta, ma una fascia, e quanto è larga lo decide lo spessore. A 200 A, 2 mm riescono nel modello da 6,8 a 42 mm/s, cioè oltre sei volte tanto. Con 5 mm restano da 4,8 a 6,1 mm/s. Con 8 mm i due limiti distano appena il 4 %.",
+        "why": "Si sommano due cose. Il bagno in una lamiera spessa pesa di più, quindi in basso può essere meno largo. E lì si allarga molto in fretta: appena tocca la faccia inferiore, il calore non può proseguire e si accumula. In 8 mm d’acciaio basta allora andare un po’ più piano.",
+        "passes": "Qualcosa di simile accadde con un laser da solo: Jared Blecher e i suoi colleghi saldarono da parte a parte lamiere di 4,8 mm senza perdite, mentre a 9,5 mm l’acciaio uscì da sotto. La lamiera spessa richiese però anche più potenza e un’andatura più lenta, e il bagno era più pesante. Per questo i pezzi spessi spesso non si saldano in una volta sola. Si smussano i bordi per formare una scanalatura a V e la si riempie strato dopo strato."
+      }
+    },
+    "checks": {
+      "cases": {
+        "welding": {
+          "heat": {
+            "title": "Calore per millimetro: 0,70 kJ",
+            "setting": "200 A, 24 V, 5,5 mm/s, cioè 330 mm al minuto.",
+            "reads": "La formula del calore apportato come la dà Wikipedia secondo l’istituto di saldatura TWI, con un rendimento di 0,8.",
+            "why": "Verifica la potenza, il rendimento e la conversione dell’andatura."
+          },
+          "thick": {
+            "title": "Lamiera spessa: 3,4 mm di profondità",
+            "setting": "12 mm d’acciaio, 300 A, 10 mm/s.",
+            "reads": "La formula di Rosenthal per una lamiera molto spessa, risolta a mano per il bordo del bagno. Si cerca la massima distanza dal percorso dell’arco.",
+            "why": "Verifica come il modello trova il bordo del bagno. La faccia inferiore, a 12 mm, a questa andatura conta appena."
+          },
+          "measured": {
+            "title": "Misurato nel 1962: 5,3 mm di profondità",
+            "setting": "12 mm d’acciaio, 300 A, 24 V, 6,35 mm/s, cioè 15 pollici al minuto.",
+            "reads": "Il cordone A-8 di Gurev, su una lamiera di 25,4 mm, era fuso per 0,207 pollici.",
+            "why": "Verifica il modello su un cordone vero. Il modello dà 4,2 mm; nella realtà il bagno scorre e l’arco vi preme dentro. Perciò si ammette il 25 %."
+          },
+          "thin": {
+            "title": "Lamiera sottile: 8,7 mm di larghezza",
+            "setting": "2 mm d’acciaio, 200 A, 10 mm/s.",
+            "reads": "La seconda formula di Rosenthal, per lamiera sottile ugualmente calda sopra e sotto. Invece di un punto scalda una linea attraverso tutta la lamiera.",
+            "why": "Verifica gli archi riflessi: insieme devono agire quasi come una linea. In alto il bagno è un po’ più largo; si ammette l’1 %."
+          },
+          "skin": {
+            "title": "Che cosa regge la pelle: 5,1 mm",
+            "setting": "5 mm d’acciaio, 200 A, 4,5 mm/s.",
+            "reads": "Secondo Nunes e Coan la tensione superficiale trattiene il bagno alla faccia inferiore. Blecher e i suoi colleghi prendono 0,88 N/m per lamiera con calamina.",
+            "why": "Verifica il limite tra reggere e cadere.",
+            "step": "Su un metro di cordone la pelle tira verso l’alto ai due bordi con al massimo 2 · 0,88 N in tutto. Una striscia larga 1 mm vi pesa 7030 · 9,81 · 0,005 · 0,001 N, cioè 0,345 N. I 1,76 N reggono dunque 5,1 mm."
+          },
+          "pace": {
+            "title": "Andatura più veloce: 6,1 mm/s",
+            "setting": "5 mm d’acciaio, 200 A. Si cerca l’andatura alla quale la faccia inferiore fonde appena; sono impostati 6 mm/s.",
+            "reads": "Nunes e Coan sostituiscono la lamiera con una fila di archi distanti il doppio del suo spessore.",
+            "why": "Verifica lo stesso calore per una seconda via.",
+            "step": "Una fila di punti a distanza fissa si può scrivere anche come valore medio e onde attraverso lo spessore. Il valore medio è la formula di Rosenthal per lamiera sottile; ogni onda si spegne con un proprio K₀. Bastano dodici onde. Poi si cerca l’andatura alla quale la faccia inferiore arriva al massimo a 1503 °C."
+          }
+        }
+      },
+      "symbols": {
+        "welding_Q": "calore per millimetro di cordone",
+        "welding_U": "tensione",
+        "welding_I": "corrente",
+        "welding_S": "andatura in millimetri al minuto",
+        "welding_eta": "rendimento, 0,8",
+        "welding_r": "profondità della striscia fusa",
+        "welding_TS": "temperatura di fusione, 1503",
+        "welding_T0": "temperatura della lamiera fredda, 23",
+        "welding_q": "potenza che arriva nell’acciaio",
+        "welding_k": "conducibilità termica, 44",
+        "welding_a": "diffusività termica, 0,0000062",
+        "welding_v": "andatura dell’arco",
+        "welding_R": "distanza dall’arco",
+        "welding_xi": "distanza davanti all’arco",
+        "welding_t": "profondità misurata",
+        "welding_b": "larghezza della striscia fusa",
+        "welding_K0": "funzione di Bessel, che cala con la distanza",
+        "welding_d": "spessore delle lamiere",
+        "welding_w": "larghezza massima che regge in basso",
+        "welding_gamma": "tiro della pelle, 0,88",
+        "welding_rho": "densità dell’acciaio liquido, 7030",
+        "welding_g": "accelerazione di gravità, 9,81",
+        "welding_v_most": "andatura cercata",
+        "welding_c": "quanto in fretta si spengono valore medio e onde",
+        "welding_n": "numero dell’onda"
+      }
+    }
+  }
+}

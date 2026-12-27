@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "flashmemory": {
+      "at": {
+        "cell": "Egy pendrive sok milliárd parányi cellából áll. Itt az egyik látható félbevágva, a klasszikus fajtából. Középen egy szilíciumsziget fekszik, minden oldalról üveg veszi körül. Semmilyen vezeték nem visz hozzá.",
+        "you": "Vigyen elektronokat a szigetre, vegye el az áramot, és várjon ezer évet. Egy 3 megabájtos fényképhez 12 millió ilyen cella kell."
+      },
+      "view_scene": "Egy memóriacella metszetben: fent a lemez, alatta az üvegben a sziget az elektronjaival, majd az üvegfal és a szilícium; alul a kiolvasott szint",
+      "view_wait": "Átlagosan mennyi idő alatt jut át egy elektron a falon a falra jutó feszültség szerint, 8 és 4,5 nm üvegnél",
+      "time": {
+        "days": "nap",
+        "years": "év"
+      },
+      "scene": {
+        "plate": "Lemez",
+        "island": "Sziget",
+        "wall": "Fal, {{nm}} nm",
+        "silicon": "Szilícium",
+        "read": "Kiolvasott szint",
+        "switches": "ennyit tolódott a kapcsolási küszöb"
+      },
+      "chart": {
+        "axis_wait": "Várakozás egy elektronra",
+        "axis_volts": "Feszültség a falon, volt",
+        "year": "1 év",
+        "rest": "áram nélkül",
+        "write": "íráskor",
+        "wall": "Fal {{nm}} nm",
+        "caption": "A várakozás a modellben. A függőleges tengely minden lépése milliárdszoros. A pontok a kezdeti cellához tartoznak: az első elektron íráskor befelé, és az első, amely áram nélkül elhagyja a teli szigetet."
+      },
+      "play": {
+        "title": "Írás és várakozás",
+        "hint": "Írja tele a cellát, és hagyja pihenni. Aztán próbálja ki 5 és 4,5 nm-es fallal.",
+        "write": "Írás",
+        "rest": "Várakozás",
+        "erase": "Törlés",
+        "bits": "Bit cellánként",
+        "caption": "Minden pont egy elektron. Az óra egyre gyorsabban jár: itt minden másodperc az előzőnek a többszöröse. A sziget és a fal nem azonos léptékű.",
+        "wall": "A fal vastagsága",
+        "wall_hint": "Általában 7–8 nm. Minél vékonyabb a fal, annál könnyebben jutnak át az elektronok, befelé és kifelé egyaránt.",
+        "volts": "Feszültség az íráshoz",
+        "volts_hint": "A lemezre kerül. Törléskor fordítva kapcsolják rá. Kis különbség is sokat számít.",
+        "size": "A sziget szélessége",
+        "size_hint": "Kisebb szigeten kevesebb elektron fér el. Ilyenkor mindegyik többet számít.",
+        "electrons": "Elektronok, teli sziget",
+        "step": "Elektronok szinttől szintig",
+        "written_in": "Teleírás",
+        "erased_in": "Törlés",
+        "first_out": "Az első kijut ennyi idő után",
+        "misread": "Hibás olvasás ennyi után",
+        "kept": "10 év után még megvan",
+        "shift": "Egy elektron eltolása",
+        "status": {
+          "empty": "A sziget üres. A kiolvasott szint 0.",
+          "writing": "A feszültség be van kapcsolva. A szigeten {{held}} elektron van a {{most}} közül.",
+          "written": "Megtelt, az írás ideje {{time}}. Elektronok: {{most}}. A kiolvasott szint {{level}}. A feszültség most ki van kapcsolva.",
+          "resting": "Áram nélkül eltelt: {{time}}. Még {{held}} elektron van meg a {{most}} közül.",
+          "resting_wrong": "Áram nélkül eltelt: {{time}}. Még {{held}} elektron van meg a {{most}} közül. A kiolvasott szint {{level}}, nem {{top}}.",
+          "kept": "{{time}} telt el áram nélkül, és ebben a modellben a {{most}} elektronból egy sem tűnt el.",
+          "rested": "{{time}} után még {{held}} elektron van meg a {{most}} közül. A(z) {{top}}. szint még helyesen olvasható.",
+          "forgotten": "{{time}} után még {{held}} elektron van meg a {{most}} közül. A kiolvasott szint {{level}}, nem {{top}}: a cella felejtett.",
+          "erasing": "A feszültség fordítva van rákapcsolva. Még {{held}} elektron van a szigeten.",
+          "erased": "{{time}} után a sziget üres. A kiolvasott szint 0."
+        }
+      },
+      "model": {
+        "answer": "A pendrive azért emlékszik, mert elektronok vannak fogságban egy üvegbe zárt szigeten. Ahhoz, hogy ott maradjanak, nem kell áram. Csak ahhoz kell, hogy átjussanak a falon, be vagy ki, és hogy meg lehessen nézni, ott vannak-e.",
+        "tunnel": "A fal fölött egy elektron sem jut át: ehhez nincs elég energiája. De nagyon kis valószínűséggel felbukkanhat a túloldalon. Ezt alagúthatásnak hívják, és saját oldala van:",
+        "wall_intro": "Hogy ez mennyire valószínű, az a falra jutó feszültségtől függ. Ehhez két dolog járul hozzá: a lemez és a szigeten már ott ülő elektronok.",
+        "wall": "Íráskor a mínusz érvényes: minél telibb a sziget, annál jobban taszítja a további elektronokat. Törléskor a plusz. Áram nélkül az első rész eltűnik, és csak az marad, amit maguk az elektronok okoznak.",
+        "wall_numbers": "A kezdeti cellában a lemez 16 V-jából 9,6 V jut a falra. Áram nélkül, teli szigetnél 1,8 V marad.",
+        "current_intro": "A feszültség ferdévé, és így az elektron számára vékonyabbá teszi a falat. Ralph Fowler és Lothar Nordheim 1928-ban számította ki az áramot egy ilyen lejtőn át.",
+        "current": "A térerősség a kitevő nevezőjében áll. Ezért már kevés feszültség is óriásit változtat az áramon. 2,9 V alatt a lejtő már nem ér át a falon, és az áram kissé másképp csökken tovább.",
+        "current_numbers": "Ha a lemezen 16 V helyett 12 V van, az írás 0,26 ms helyett 13 s-ig tart, nagyjából 51 000-szer annyi ideig.",
+        "read_intro": "Az olvasás nem nyúl a szigethez. Alatta egy tranzisztor van, az áram csapja. A sziget elektronjai leárnyékolják a lemezt, és a csap csak nagyobb feszültségnél nyílik.",
+        "read": "Ennyivel tolja el n elektron azt a feszültséget, amelynél a tranzisztor kapcsol. A kezdeti cellában egyetlen elektron 27 mV-ot jelent.",
+        "levels": "Ha a teljes eltolódást több szintre osztjuk, több bit fér egy cellába. Négy bithez 16 szint kell. 30 nm-nél ekkor két szint között csak 7,3 elektron van, és ha már négy hiányzik, az olvasás hibás.",
+        "dram": "A számítógép fő memóriája csak rövid ideig tartja a töltését, és folyton frissíteni kell:"
+      },
+      "symbols": {
+        "U": "feszültség a falon",
+        "UP": "feszültség a lemezen, áram nélkül nulla",
+        "d": "a fal vastagsága",
+        "do": "a sziget fölötti réteg vastagsága, itt 5,3 nm",
+        "n": "elektronok a szigeten",
+        "e": "egy elektron töltése",
+        "CoCW": "a sziget kapacitása felfelé és a falon át",
+        "j": "áram felületegységenként",
+        "E": "térerősség a falban",
+        "A": "előtényező, az üvegre állandó",
+        "B": "meredekség, az üvegre állandó",
+        "dUS": "a kapcsolási feszültség eltolódása",
+        "Co": "a sziget kapacitása felfelé",
+        "t": "idő, amíg mind átjut",
+        "Un": "feszültség a falon n elektronnál",
+        "S": "a sziget területe"
+      },
+      "computed": {
+        "sum_intro": "Az áramból következik, hogy átlagosan mennyi idő múlva jut át a következő elektron a falon. Mindegyik után újra számolunk, mert a falra jutó feszültség megváltozott.",
+        "sum": "Az összes elektron várakozását összeadjuk. Így kapjuk meg az írás, a törlés és a pihentetés idejét.",
+        "low": "2,9 V alatt a számítás Schuegraf és Hu két javítását is használja, ahogy Andreas Gehring a disszertációjában megadja. A sziget utolsó néhány elektronjára ezek már nem érvényesek: azok a modellben kissé túl korán mennek el.",
+        "sources": "Az üveg szilícium-dioxid. A gát magasságát 2,9 eV-nak vesszük, az elektron tömegét benne a szokásos felének. Ezekkel az értékekkel Islamov és munkatársai 2016-ban ilyen üvegen át mért áramokat számoltak vissza.",
+        "chosen": "Két számot mi választottunk: a sziget fölötti réteget, 5,3 nm, és a teli sziget eltolását, 3 V. Ebből 30 nm-nél 110, 90 nm-nél 988 elektron következik. Egy szabadalom nagyjából 100-at és 1000-et említ. Egy másik munka 20 nm-re körülbelül 200-at, a mi modellünk csak 49-et: ennyire különböznek a cellák és az adatok.",
+        "left_out": "A valóságban minden elektron véletlen pillanatban távozik, itt mindig az átlagos idő után. Az igazi chipek sok kis lépésben írnak, és közben mérnek. Az adatokat úgy osztják szét, hogy az egyes hibák javíthatók legyenek. A szomszédos cellák, a hő és az üveg sérülései hiányoznak a modellből. Sok újabb chip nem szigeten, hanem egy szilícium-nitrid rétegben tartja fogva az elektronokat."
+      },
+      "sweet": {
+        "trick": "Ugyanannak a falnak íráskor nyitva, utána zárva kell lennie. Ez azért sikerül, mert a várakozás nagyon erősen függ a feszültségtől. Ha a falra 9,6 V jut, az első elektron 95 ns alatt átér. 1,8 V-nál ez a modellben 5,5 billió évig tart. A feszültség ötödéből 27 nullás szám lesz.",
+        "thin": "Ha a fal túl vékony, ez nem sikerül. 4,5 nm-nél a modellben az első elektron 2,9 nap után eltűnik, és 109 nap után a kétbites cellát hibásan olvassuk. 5 nm-nél 56 évig bírja, négy bittel viszont csak 5,8 évig.",
+        "real": "Egy igazi pendrive nem bírja billió évekig. Minden íráskor centiméterenként körülbelül 10 millió voltos tér húzza az üveget, és idővel károsítja. A sérült helyeken az elektronok jóval korábban megszöknek. Ilyen cellákra a Wikipédia többnyire több mint 10 évet ad meg. Egy 2015-ös vizsgálat az akkori memóriákra szobahőmérsékleten jellemzően 1 évet ad."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashmemory": {
+          "shift": {
+            "title": "Egy elektron 27 mV-ot tol el",
+            "setting": "A fal 8 nm, a sziget 30 nm széles.",
+            "reads": "Spinelli és munkatársai: a kapcsolási feszültség a töltés és a lemez felé mért kapacitás hányadosával tolódik el.",
+            "why": "Azt ellenőrzi, mennyit számít egyetlen elektron. A kapacitás a sziget területe fölötti 5,3 nm szilícium-dioxidból következik."
+          },
+          "levels": {
+            "title": "Négy bit: 7,3 elektron szinttől szintig",
+            "setting": "A sziget 30 nm széles, cellánként négy bit.",
+            "reads": "A Wikipédia szerint egy négybites cella 16 töltésszintet különböztet meg.",
+            "why": "A szinteket ellenőrzi. 16 szint között 15 lépés van, és 110 elektron oszlik el rajtuk."
+          },
+          "patent": {
+            "title": "Nagyjából 1000 elektron 90 nm-nél",
+            "setting": "A sziget 90 nm széles.",
+            "reads": "Egy amerikai szabadalom a 90 nm-es technika celláira körülbelül 1000, 30 nm-re körülbelül 100 elektront ad meg.",
+            "why": "Azt ellenőrzi, hogy a két választott szám illik-e valódi cellákhoz. A szabadalom kerekít; 10 % megengedett."
+          },
+          "thinnest": {
+            "title": "Milyen vékony lehet a fal? Kb. 4 nm",
+            "setting": "Cellánként egy bit, a sziget 30 nm. A legvékonyabb falat keressük, amellyel tíz év után még helyes az olvasás; 4,5 nm van beállítva.",
+            "reads": "Spinelli és munkatársai: tíz évre 3,5–4,5 nm elég lenne. A közepével hasonlítjuk össze.",
+            "why": "A felejtést ellenőrzi közölt értékeken. A modell 4,57 nm-t ad, épp a felső határ fölött; 15 % megengedett."
+          },
+          "into": {
+            "title": "Az első elektron be: 95 ns",
+            "setting": "A fal 8 nm, a sziget 30 nm, a lemezen 16 V.",
+            "reads": "Fowler és Nordheim képlete azokkal az értékekkel, amelyeket Islamov és munkatársai szilícium-dioxidra találtak.",
+            "why": "Az írás közbeni áramot ellenőrzi.",
+            "step": "A 16 V-ból 8/(8 + 5,3) rész jut a falra, ez 9,62 V. A képlet a felületegységre jutó áramot adja. Egy elektron töltése osztva az áram és a terület szorzatával a várakozás. A kitevőt kézzel, a falon át vett összegként számoljuk."
+          },
+          "out": {
+            "title": "Az első elektron ki: 1,7 · 10²⁰ s",
+            "setting": "A fal 8 nm, a sziget 30 nm, 110 elektron, áram nélkül.",
+            "reads": "Schuegraf és Hu javításai Gehring disszertációja szerint, a gát magassága alatti feszültségekre.",
+            "why": "A nyugalmat ellenőrzi: ugyanaz a fal kis feszültségnél.",
+            "step": "110 elektron osztva a két kapacitás összegével 1,81 V-ot ad. Ez kevesebb, mint 2,9 V, így a gát a túloldalig ér. 2000 lépésben összeadjuk, mennyit gyengül a hullám útközben."
+          }
+        }
+      },
+      "symbols": {
+        "flashmemory_dU": "a kapcsolási feszültség eltolódása egy elektrontól",
+        "flashmemory_e": "egy elektron töltése",
+        "flashmemory_Co": "a sziget kapacitása a lemez felé",
+        "flashmemory_s": "elektronok egyik szinttől a következőig",
+        "flashmemory_N": "elektronok a teli szigeten",
+        "flashmemory_d": "a legvékonyabb fal vastagsága",
+        "flashmemory_t": "átlagos várakozás egy elektronra",
+        "flashmemory_S": "a sziget területe",
+        "flashmemory_E": "térerősség a falban, U osztva a vastagságával",
+        "flashmemory_U": "feszültség a falon",
+        "flashmemory_Phi": "a gát magassága, 2,9 eV",
+        "flashmemory_A": "előtényező ehhez a gáthoz",
+        "flashmemory_B": "meredekség ehhez a gáthoz és tömeghez",
+        "flashmemory_b12": "javítások a túloldalig érő gáthoz"
+      }
+    }
+  }
+}

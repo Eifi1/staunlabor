@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "tictactoe": {
+      "at": {
+        "board": "Nueve casillas, dos signos: empieza la cruz y luego se alternan. Gana quien tiene tres en línea, en horizontal, en vertical o en diagonal. Si el tablero se llena sin que nadie lo consiga, hay empate.",
+        "play": "Aquí juega usted contra la página. No conoce trucos ni aprende nada. Antes de cada jugada juega por adelantado, hasta el final, todas las partidas aún posibles. Así no se la puede vencer. Deje que sortee una parte de sus jugadas y entonces sí."
+      },
+      "view_board": "El tablero de nueve casillas",
+      "view_chart": "Lo que consigue quien solo adivina: victoria, empate y derrota, según la frecuencia con que la página sortea su jugada",
+      "view_tree": "Tres casillas vacías y le toca a la cruz: todas las jugadas y respuestas en forma de árbol, con dos ramas cortadas",
+      "scene": {
+        "empty": "Casilla {{n}}, vacía",
+        "worth": "Casilla {{n}}, vacía, valor {{value}}",
+        "cross": "Casilla {{n}}, cruz",
+        "nought": "Casilla {{n}}, círculo"
+      },
+      "chart": {
+        "share": "Jugadas que la página sortea, en %",
+        "chance": "Probabilidad en %",
+        "wins": "gana usted",
+        "draws": "empate",
+        "losses": "gana la página"
+      },
+      "play": {
+        "title": "Juegue contra la página",
+        "hint": "Toque una casilla vacía. Con el teclado: tabulador e Intro. De su partida no se guarda ni se envía nada.",
+        "open": "Mostrar los valores también en mi turno",
+        "open_hint": "En su propio turno la página siempre muestra lo que ha calculado.",
+        "caption": "Las casillas están numeradas del 1 al 9.",
+        "caption_open": "Número grande: lo que vale la casilla para quien tiene el turno. Más es victoria, 0 empate, menos derrota, si después ambos juegan sin errores. Número pequeño: cuántas partidas siguen siendo posibles.",
+        "chart_caption": "Así acaba si usted sortea todas sus jugadas. La línea vertical marca el ajuste actual.",
+        "mistakes": "Jugadas sorteadas de la página",
+        "mistakes_hint": "Con 0 % la página juega siempre una de las mejores jugadas. Con 100 % toma cualquier casilla vacía.",
+        "first": "Empieza",
+        "firsts": {
+          "x": "Yo",
+          "o": "La página"
+        },
+        "ahead": "Lo que aún puede venir desde aquí",
+        "games": "Partidas posibles",
+        "positions": "Posiciones en todas las partidas",
+        "pruned": "Posiciones si se cortan ramas",
+        "different": "Posiciones distintas",
+        "ends": "Así acaban estas partidas: gana × {{cross}}, gana ○ {{nought}}, empate {{drawn}}.",
+        "guess": "Si desde este inicio usted solo adivina",
+        "wins": "Gana usted",
+        "draws": "Empate",
+        "losses": "Gana la página",
+        "status": {
+          "your_turn": "Le toca a usted. Su signo es {{mark}}.",
+          "page_sees": "La página ve todas las partidas aún posibles: {{games}}. Juega en la casilla {{square}}.",
+          "page_draws": "La página sortea esta jugada: casilla {{square}}.",
+          "page_took": "La página jugó en la casilla {{square}}. Le toca a usted.",
+          "page_drew": "La página jugó por sorteo en la casilla {{square}}. Le toca a usted.",
+          "end": {
+            "you": "Ha ganado usted.",
+            "page": "Ha ganado la página.",
+            "drawn": "Empate."
+          }
+        }
+      },
+      "model": {
+        "intro": "Un juego entre dos rivales puede dibujarse como un árbol: de cada posición sale una rama por cada jugada permitida, hasta que la partida termina. Allí ya se sabe quién ha ganado. Por eso el ordenador calcula de atrás hacia delante.",
+        "end": "Cada final recibe un número, visto desde la cruz. Una victoria vale más cuantas más casillas queden vacías, y una derrota pesa más del mismo modo. Así la página toma la victoria rápida y aplaza la derrota. Esta gradación la hemos elegido nosotros; para saber quién gana bastan +1, 0 y −1.",
+        "minimax": "Las demás posiciones reciben su número de las que están una jugada más allá. La cruz toma el valor más grande, el círculo el más pequeño. De ahí el nombre de minimax.",
+        "least_bad": "La página supone, pues, que usted siempre responde lo mejor posible y elige la jugada que entonces hace menos daño. No tiende trampas: si varias jugadas son igual de buenas, sortea una de ellas.",
+        "cut": "Mucho ni siquiera hay que mirarlo. Si la cruz ya tiene una jugada que le asegura α y el círculo encuentra para otra jugada una respuesta que solo da β, no más que α, esa otra jugada queda descartada. Sus demás respuestas ya no cambian nada. Al revés vale lo mismo. Se llama poda alfa-beta y elige tan bien como la búsqueda entera.",
+        "draw": "Si ambos juegan sin errores, el tres en raya acaba en empate, empiece donde empiece la cruz. Si empieza en una esquina, al círculo solo lo salva el centro.",
+        "bigger": "En el ajedrez esto no funciona, el árbol es demasiado grande. Un programa que busca así solo mira un número de jugadas por delante y luego estima lo buena que es la posición. Para las damas inglesas, de 64 casillas, se demostró en 2007 que también allí ambos pueden forzar el empate.",
+        "history": "Ya en 1952 un ordenador de la Universidad de Cambridge jugaba a esto sin errores. A. S. Douglas lo había programado para su tesis sobre el trato entre personas y ordenadores.",
+        "others": "Emparentados: un juego al que le basta una regla, una máquina que aprende de sus errores y la más sencilla que puede calcularlo todo:"
+      },
+      "computed": {
+        "system": "Aquí no corre ninguna ecuación diferencial. Desde la posición actual la página prueba cada jugada, cada respuesta y así sucesivamente, y lleva la cuenta.",
+        "count": "El número de partidas es la suma sobre todas las jugadas siguientes; un final cuenta como una. Desde el tablero vacío son 255 168. Nueve casillas podrían llenarse en 362 880 órdenes, pero muchas partidas acaban antes. La cruz gana 131 184 de ellas, el círculo 77 904, y 46 080 acaban en empate.",
+        "cost": "Quien recorre todas estas partidas encuentra 549 946 posiciones. Cortando ramas son 20 866, es decir, el 3,8 %. Cuántas sean depende del orden en que se revisen las casillas; la página va del 1 al 9. Realmente distintas son solo 5478. Por eso la página recuerda lo que ya ha calculado.",
+        "guess": "Para quien solo adivina, la probabilidad en su turno es la media sobre todas las casillas vacías. En el turno de la página se mezclan dos medias: la de todas las casillas, cuando sortea, y la de las mejores, cuando calcula.",
+        "results": "Contra la página sin errores nadie gana así. Si empieza usted, alcanza para el empate en el 22 % de las partidas; si no, en el 3 %. Si la página sortea la mitad de sus jugadas y empieza usted, gana el 28 %. Si ambos adivinan, quien empieza gana el 58 % y el otro el 29 %.",
+        "left_out": "Queda fuera: que muchas posiciones salen unas de otras por giro y reflejo, lo que ahorra aún más trabajo, los tableros más grandes y cómo juega de verdad la gente. Las jugadas sorteadas son solo un sustituto sencillo de eso."
+      },
+      "symbols": {
+        "V": "valor de la posición para la cruz, si después nadie comete errores",
+        "f": "casillas que siguen vacías al final",
+        "ends": "final: gana la cruz, no gana nadie, gana el círculo",
+        "Vi": "valores de las posiciones tras cada jugada posible i",
+        "movers": "le toca a la cruz, le toca al círculo",
+        "alpha": "valor que la cruz ya tiene asegurado",
+        "beta": "valor al que el círculo ya puede limitarla",
+        "N": "número de partidas posibles desde una posición",
+        "Ni": "número de partidas tras la jugada i",
+        "Z": "número de jugadas posibles",
+        "W": "probabilidad cuando le toca a la página",
+        "m": "proporción de jugadas que la página sortea",
+        "Wall": "probabilidad media sobre todas las casillas vacías",
+        "Wbest": "probabilidad media sobre las mejores jugadas de la página"
+      },
+      "sweet": {
+        "trick": "Quedan tres casillas vacías y le toca a la cruz. El círculo tiene dos en la fila de arriba. Lea el árbol desde abajo: el círculo toma siempre el número más pequeño y después la cruz el más grande.",
+        "caption": "Arriba la cruz, abajo las respuestas del círculo. −2: gana el círculo y queda una casilla vacía. 0: empate, también tras la última jugada. Con trazos y signo de interrogación: ya nadie necesita mirar estas ramas.",
+        "answer": "Así juega el ordenador a este juego: lo prueba todo hasta el final, cuenta con la mejor respuesta y toma la jugada que entonces hace menos daño. Aquí la cruz ya no puede ganar. Pero una jugada mantiene el empate y las otras dos pierden. En cuanto el círculo tiene una respuesta ganadora a una de ellas, queda tachada. En juegos grandes como el ajedrez esto no funciona: allí, un programa que busca así solo mira un número de jugadas por delante y luego estima."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tictactoe": {
+          "games": {
+            "title": "255 168 partidas",
+            "setting": "Tablero vacío; el número está en «Partidas posibles».",
+            "reads": "Wikipedia, Game complexity: un recuento exacto da 255 168 partidas posibles.",
+            "why": "Comprueba que la página cuenta todas las partidas y ninguna más allá de su final. Exactamente igual."
+          },
+          "first": {
+            "title": "La cruz gana 131 184",
+            "setting": "Tablero vacío; el número está bajo las cifras, en «Así acaban estas partidas».",
+            "reads": "OEIS, A061527: en el tablero de tres por tres casillas la cruz gana 131 184 partidas.",
+            "why": "Comprueba que cada final se apunta al signo correcto. Exactamente igual."
+          },
+          "positions": {
+            "title": "5478 posiciones",
+            "setting": "Tablero vacío; el número está en «Posiciones distintas».",
+            "reads": "Wikipedia, Game complexity: sin las no permitidas quedan 5478 posiciones.",
+            "why": "Comprueba que la misma posición de partidas distintas cuenta una sola vez y que nadie sigue jugando tras una victoria. Exactamente igual."
+          },
+          "edge": {
+            "title": "Cuatro respuestas al borde",
+            "setting": "Cruz en la casilla 2, usted es el círculo; cuente las casillas con un 0.",
+            "reads": "Wikipedia, Tic-tac-toe: a un inicio en el borde solo se responde bien con el centro, una esquina contigua o el borde opuesto.",
+            "why": "Comprueba el minimax con un consejo que podría estar en cualquier libro sin cálculo. Exactamente igual."
+          },
+          "cut": {
+            "title": "Diez posiciones en vez de catorce",
+            "setting": "El tablero de «El truco»; el número está en «Posiciones si se cortan ramas».",
+            "reads": "Wikipedia, Alpha–beta pruning: una jugada deja de revisarse en cuanto se demuestra peor que otra ya revisada.",
+            "why": "Comprueba la poda en un árbol que cabe en una hoja. Exactamente igual.",
+            "step": "El árbol entero tiene el tablero, 3 jugadas, 6 respuestas y 4 últimas jugadas, 14 en total. Con dos de las jugadas la cruz pierde ya ante la primera respuesta. La segunda y la última jugada que la sigue sobran, 2 posiciones cada vez."
+          },
+          "guess": {
+            "title": "Mitad por sorteo, mitad perdidas",
+            "setting": "El mismo tablero, la página sortea el 50 % de sus jugadas; el número está en «Gana la página».",
+            "reads": "Wikipedia, Tic-tac-toe: si el rival tiene dos en línea, hay que ocupar uno mismo la tercera casilla.",
+            "why": "Comprueba las probabilidades al adivinar en un inicio cuyas partidas pueden escribirse todas. Igual salvo redondeo.",
+            "step": "Dos de las tres casillas adivinadas no impiden la línea. Entonces gana la página, salvo que sortee (la mitad de las veces) y dé con la casilla equivocada de las dos (otra mitad): 2/3 · 3/4 = 1/2."
+          }
+        }
+      },
+      "symbols": {
+        "tictactoe_N": "número de partidas posibles",
+        "tictactoe_orders": "órdenes en que se pueden llenar nueve casillas: 362 880",
+        "tictactoe_Nx": "partidas que gana la cruz",
+        "tictactoe_S": "número de posiciones distintas",
+        "tictactoe_R": "respuestas que mantienen el empate",
+        "tictactoe_K": "posiciones revisadas cortando ramas",
+        "tictactoe_P": "probabilidad de que gane la página",
+        "tictactoe_m": "proporción de jugadas sorteadas"
+      }
+    }
+  }
+}

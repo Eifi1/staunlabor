@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "flush": {
+      "view_scene": "Un water in sezione: in alto la cassetta con valvola, galleggiante e rubinetto, in basso la tazza e dietro un tubo che sale oltre una soglia e scende allo scarico.",
+      "view_levels": "Il livello dell’acqua nella tazza nei primi sei secondi, con uno scarico rapido e uno lento",
+      "view": {
+        "full": "Tubo pieno fino in cima",
+        "edge": "Soglia nel tubo",
+        "mouth": "Qui entra aria",
+        "drain": "Scarico"
+      },
+      "chart": {
+        "quick": "Valvola di 75 mm: veloce",
+        "slow": "Valvola di 40 mm: lento",
+        "level": "Livello sopra la soglia (mm)",
+        "seconds": "Secondi dall’apertura"
+      },
+      "at": {
+        "toilet": "Un water in sezione: in alto la cassetta, in basso la tazza e dietro un tubo che prima sale e poi scende. Si apre soltanto una valvola. L’acqua precipita nella tazza, questa si svuota gorgogliando e la cassetta si riempie di nuovo. Poi tutto si ferma da solo.",
+        "page": "In questa pagina Lei regola quanto si apre la valvola, quanto è largo il tubo e quanto è alta l’acqua nella cassetta.",
+        "here": "Così funzionano soprattutto i water del Nord America. In Europa è più diffuso il water a cacciata: lì l’acqua spinge il contenuto oltre la soglia, senza che il tubo cominci a tirare."
+      },
+      "play": {
+        "title": "Uno scarico",
+        "hint": "Scarichi una volta in fretta e una volta lentamente. Nella cassetta c’è tutte e due le volte la stessa acqua.",
+        "caption": "Cassetta, tazza e tubo sono disegnati nella stessa scala; il condotto fra loro, il galleggiante e il rubinetto no. I primi tre secondi e lo svuotamento scorrono a metà della velocità reale, tutto il resto più in fretta.",
+        "quick": "Veloce",
+        "slow": "Lento",
+        "valve": "Apertura della valvola",
+        "valve_hint": "Più è aperta, più in fretta esce la stessa acqua.",
+        "bore": "Larghezza del tubo",
+        "bore_hint": "Un tubo stretto si riempie più facilmente. In sette water misurati era da 49 a 57 mm.",
+        "level": "Livello dell’acqua nella cassetta",
+        "level_hint": "A questo livello il galleggiante chiude il rubinetto. 10 mm sono 0,4 litri.",
+        "poured": "Dalla cassetta all’inizio",
+        "rule": "Un produttore richiede",
+        "narrowest": "Valvola più stretta che basta",
+        "top": "Livello massimo sopra la soglia",
+        "ran": "Il tubo tira per",
+        "least": "Minimo d’acqua nella tazza",
+        "tap": "Acqua dal rubinetto",
+        "shut": "Rubinetto chiuso dopo",
+        "status": {
+          "ready": "La cassetta è piena, la valvola chiusa. Lo scarico può cominciare.",
+          "rising": "L’acqua è {{above}} mm sopra la soglia. Il tubo è pieno a {{bore}} mm.",
+          "siphon": "Il tubo è pieno e svuota la tazza, a {{drain}} l/s.",
+          "broken": "Nel tubo è entrata aria e non tira più. Il rubinetto riempie.",
+          "over": "Il tubo non si è riempito: l’acqua è salita al massimo {{top}} mm sopra la soglia e se ne va soltanto passandoci sopra. Il rubinetto riempie.",
+          "done_full": "Finito. Il galleggiante ha chiuso il rubinetto e la tazza è di nuovo piena.",
+          "done_short": "Finito. Il galleggiante ha chiuso il rubinetto. Nella tazza mancano {{short}} mm alla soglia.",
+          "done_over": "Finito, ma non si è svuotato nulla: l’acqua nella tazza non è mai scesa sotto la soglia."
+        }
+      },
+      "model": {
+        "intro": "Dietro la tazza un tubo sale oltre una soglia e poi scende allo scarico. L’acqua nella tazza arriva fino a quella soglia. Se ne entra più di quanta ne passa sopra, sale.",
+        "pour": "Più è alta l’acqua nella cassetta e più si apre la valvola, più acqua esce (legge di Torricelli). Con i valori iniziali della pagina sono all’inizio 6,3 l/s.",
+        "balance": "L’acqua nella tazza aumenta finché ne entra più di quanta ne esce. Entra dalla cassetta e in parte direttamente dal rubinetto.",
+        "spill": "Finché in cima al tubo c’è aria, l’acqua passa sopra la soglia come su uno stramazzo. Il modello lo prende largo quanto il tubo. Con l’acqua quasi in cima al tubo sono 0,95 l/s.",
+        "draw": "Quando l’acqua arriva in cima, il modello considera pieno il tubo. Ora è un sifone: tutto il dislivello fino all’uscita spinge l’acqua, e passano fino a 3,4 l/s, più del triplo.",
+        "stop": "Il sifone tira finché il livello nella tazza scende al bordo superiore della bocca del tubo. Allora entra aria e si interrompe. Dei 2,5 l nella tazza ne restano 0,4 l."
+      },
+      "computed": {
+        "steps": "Il computer calcola cassetta e tazza a passi di 0,005 s. A ogni passo entra ed esce acqua, e ne risultano i nuovi livelli.",
+        "bowl": "Nel modello la tazza è stretta in basso e larga in alto. Fino alla soglia contiene 2,5 l. In diciassette water di un brevetto sono da 2,1 a 3,0 l.",
+        "float": "Il galleggiante è un regolatore. Se nella cassetta manca molta acqua, il rubinetto è tutto aperto. Negli ultimi 20 mm ne dà tanto meno quanto meno ne manca.",
+        "closing": "In questi ultimi 20 mm ciò che manca si riduce a poco più di un terzo ogni 10,3 s. Quando mancano solo 0,5 mm, il rubinetto conta come chiuso. Succede dopo 80 s, e sono passati 6,2 l.",
+        "measured": "Alcune cifre vengono da brevetti di produttori. Sette water hanno scaricato al massimo da 3,1 a 4,0 l/s; su di essi è adattata la perdita nel tubo. Per un tubo di 55 mm un produttore prende una valvola da 70 a 75 mm; al modello ne servono 74,7 mm. In parte è fortuna, perché la forma della tazza è supposta.",
+        "left_out": "Secondo Wikipedia uno scarico reale dura da 4 a 7 s; nel modello la tazza è svuotata dopo 2,7 s. Non sono calcolati l’aria che l’acqua deve spazzare via dal tubo, il getto di molte tazze, i fori del bordo, l’inerzia dell’acqua, quella che ricade dal tubo e tutto ciò che deve andarsene oltre all’acqua."
+      },
+      "sweet": {
+        "answer": "Il water non ha bisogno di una pompa: l’acqua nella cassetta sta più in alto della tazza. Ma deve arrivare in fretta. Dalla valvola larga è 50 mm sopra la soglia dopo 0,8 s, il tubo è pieno e svuota la tazza. Dalla valvola stretta la stessa acqua sale solo a 42 mm e se ne va sopra la soglia. In questo modello il limite è a 59 mm.",
+        "caption": "Due volte la stessa acqua nella cassetta, una volta in fretta e una lentamente. Solo la curva veloce raggiunge la linea in alto, e poi precipita.",
+        "twice": "Lo sciacquone si ferma da solo due volte. Il sifone tira finché ha svuotato la tazza tanto che entra aria. E l’acqua che sale nella cassetta solleva il galleggiante, che chiude il rubinetto. Tutte e due le volte l’acqua mette fine a ciò che ha cominciato.",
+        "maker": "Un produttore richiede più di questo modello: 0,24 l/s per ogni cm² del tubo, qui 4,7 l/s. Il modello comincia a tirare già con 3,9 l/s, perché non conta l’aria che l’acqua deve prima cacciare dal tubo.",
+        "siphon": "Perché l’acqua in un tubo pieno sale oltre una soglia:",
+        "governor": "Un altro regolatore che fa a meno dell’elettricità:"
+      },
+      "symbols": {
+        "q": "acqua che esce dalla cassetta al secondo",
+        "D": "apertura della valvola",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "h": "livello dell’acqua nella cassetta",
+        "V": "acqua nella tazza",
+        "t": "tempo dall’apertura",
+        "a": "acqua che se ne va al secondo",
+        "s": "parte dell’acqua del rubinetto che va nella tazza, 0,35",
+        "w": "acqua dal rubinetto al secondo",
+        "w0": "acqua dal rubinetto tutto aperto al secondo, 0,00012 m³/s",
+        "d": "larghezza del tubo",
+        "y": "livello dell’acqua nella tazza sopra la soglia",
+        "H": "altezza della soglia sopra l’uscita, 0,25 m",
+        "zeta": "perdita nelle curve e nella bocca, 2; senza perdita sarebbe 1",
+        "beta": "forma della tazza, 0,25 m",
+        "y0": "profondità della tazza sotto la soglia, 0,1 m",
+        "m": "ciò che manca alla cassetta per essere piena",
+        "b": "tratto in cui il rubinetto si chiude, 0,02 m",
+        "t_last": "tempo da quando mancano 20 mm",
+        "tau": "costante di tempo, 10,3 s",
+        "A": "superficie del fondo della cassetta, 0,04 m²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flush": {
+          "valve": {
+            "title": "Quale valvola basta: 72,5 mm",
+            "setting": "Tubo di 55 mm, cassetta piena fino a 110 mm.",
+            "reads": "La valvola più stretta con cui il tubo si riempie.",
+            "why": "Per questo tubo e questa cassetta un produttore prende da 70 a 75 mm; il confronto è con il centro. Al modello servono 74,7 mm. Poiché la forma della tazza è supposta, c’entra anche la fortuna."
+          },
+          "rule": {
+            "title": "La regola del produttore: 181 litri al minuto",
+            "setting": "Tubo di 40 mm.",
+            "reads": "Ciò che la regola richiede per questo tubo, in litri al minuto.",
+            "why": "Verifica che la pagina legga bene la regola. Il brevetto scrive 0,24 litri al minuto per ogni cm², ma intende al secondo: solo così risultano i suoi stessi 181 litri."
+          },
+          "peak": {
+            "title": "Sette water misurati: 3,54 l/s",
+            "setting": "Cassetta piena, valvola più larga, sette tubi da 49 a 57 mm; si imposta 50,8 mm.",
+            "reads": "Il massimo che il tubo pieno scarica, in media sui sette.",
+            "why": "Il modello dà 3,65 l/s. La verifica non è indipendente, perché la perdita nel tubo è adattata a queste misure. Singoli water se ne scostano fino al 13 %."
+          },
+          "spill": {
+            "title": "Un filo d’acqua sta a 28 mm",
+            "setting": "Tubo di 50 mm, entrano 0,4 l/s costanti.",
+            "reads": "L’altezza sopra la soglia alla quale ne esce altrettanta.",
+            "why": "Mostra perché uno scarico lento non basta: l’acqua trova un’altezza ben sotto i 50 mm alla quale se ne va sopra la soglia.",
+            "step": "La fonte dà la portata dall’altezza. Qui la formula è risolta per l’altezza, con la larghezza del tubo come larghezza dello stramazzo. La pagina cerca la stessa altezza per bisezione."
+          },
+          "closing": {
+            "title": "Il rubinetto si chiude in 37,8 s",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "Il tempo in cui ciò che manca passa da 20 a 0,5 mm.",
+            "why": "Verifica i passi di tempo su un tratto che si può calcolare esattamente.",
+            "step": "La fonte chiama il galleggiante un regolatore proporzionale: la portata è proporzionale a ciò che manca. Perciò ciò che manca si riduce lungo una curva esponenziale, e il logaritmo ne è l’inversa."
+          }
+        }
+      },
+      "symbols": {
+        "flush_y": "livello dell’acqua nella tazza sopra la soglia",
+        "flush_t": "tempo dall’apertura",
+        "flush_D": "apertura della valvola",
+        "flush_d": "larghezza del tubo",
+        "flush_a": "acqua che se ne va al secondo",
+        "flush_g": "accelerazione di gravità, 9,81 m/s²",
+        "flush_H": "altezza della soglia sopra l’uscita, 0,25 m",
+        "flush_zeta": "perdita nelle curve e nella bocca, 2; senza perdita sarebbe 1",
+        "flush_t_last": "tempo da quando mancano 20 mm",
+        "flush_b": "tratto in cui il rubinetto si chiude, 0,02 m",
+        "flush_A": "superficie del fondo della cassetta, 0,04 m²",
+        "flush_s": "parte dell’acqua del rubinetto che va nella tazza, 0,35",
+        "flush_w0": "acqua dal rubinetto tutto aperto al secondo, 0,00012 m³/s",
+        "flush_m": "ciò che manca alla cassetta per essere piena",
+        "flush_qr": "ciò che la regola richiede per tutto il tubo",
+        "flush_r": "ciò che la regola richiede per ogni centimetro quadrato, 0,24"
+      }
+    }
+  }
+}

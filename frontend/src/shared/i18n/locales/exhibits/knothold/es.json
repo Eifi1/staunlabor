@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "knothold": {
+      "at": {
+        "rope": "Una cuerda rodea un poste. De un extremo cuelga una carga, el otro está suelto. Está atada con un ballestrinque: el tramo central pasa en diagonal por encima de los otros dos.",
+        "play": "Tire más fuerte, elija un poste más grueso o una cuerda más lisa. Compare también con una cuerda que solo da dos vueltas al poste."
+      },
+      "view_scene": {
+        "hitch": "Un ballestrinque en un poste horizontal, abajo la carga, arriba el extremo suelto",
+        "turns": "Una cuerda con dos vueltas en un poste horizontal, abajo la carga, arriba el extremo suelto"
+      },
+      "view_bars": "La tensión en cada tramo de la cuerda, del extremo suelto a la carga",
+      "view_chart": "A partir de qué coeficiente de rozamiento aguanta solo el ballestrinque, según el grosor del poste comparado con la cuerda",
+      "scene": {
+        "holds": "Aguanta",
+        "slips": "Resbala",
+        "post": "Poste: {{size}}",
+        "rope": "Cuerda: {{size}}",
+        "free": "extremo suelto: {{force}}"
+      },
+      "play": {
+        "title": "¿Aguanta solo?",
+        "hint": "Tire más fuerte. Después haga el poste más grueso hasta que la cuerda resbale.",
+        "way": "Sujeción",
+        "harder": "Tirar más fuerte",
+        "hold": "Sujetar el extremo suelto",
+        "friction": "Coeficiente de rozamiento μ",
+        "friction_hint": "Cuerda sobre poste. La cuerda de escalada sobre acero tiene cerca de 0,25, el poliéster sobre madera cerca de 0,4, el Dyneema, muy liso, sobre aluminio cerca de 0,085.",
+        "post": "Grosor del poste",
+        "post_hint": "El diámetro. 1000 mm es un tronco de árbol muy grueso.",
+        "rope": "Grosor de la cuerda",
+        "load": "Tirón de la carga",
+        "load_hint": "1000 N es más o menos el peso de 100 kg.",
+        "hand": "Fuerza en el extremo suelto",
+        "hand_hint": "La fuerza con que alguien sujeta el extremo suelto. Con 0 N cuelga libre.",
+        "needed": "Necesario en el extremo suelto",
+        "gain": "Una vuelta completa: ηε",
+        "press": "Presión sobre cada tramo inferior",
+        "threshold": "Aguanta solo desde μ",
+        "most": "Poste más grueso para ello",
+        "caption": "Los números siguen la cuerda del extremo suelto (0) a la carga (4). Las cuerdas muy finas y muy gruesas no están dibujadas a escala. La rapidez con que resbala no está calculada.",
+        "ways": {
+          "hitch": "Ballestrinque",
+          "turns": "Solo enrollada"
+        },
+        "status": {
+          "locks": "Aguanta solo: nadie tiene que sujetar el extremo suelto. Si la carga tira más fuerte, la cuerda se aprieta más contra el poste.",
+          "held_hitch": "Solo aguanta porque alguien sujeta el extremo suelto. Sin esa mano la cuerda resbalaría.",
+          "held_turns": "Solo aguanta porque alguien sujeta el extremo suelto. Solo enrollada, la cuerda nunca aguanta del todo por sí misma.",
+          "slips_hitch": "Resbala: con {{need}} N en el extremo suelto aguantaría. Por sí solo aguanta en este poste, según el modelo, desde μ = {{threshold}}.",
+          "slips_turns": "Resbala: con {{need}} N en el extremo suelto aguantaría. No hay ningún punto en el que la cuerda se aprisione a sí misma."
+        }
+      },
+      "bars": {
+        "caption": "La tensión en cada tramo cuando el rozamiento retiene todo lo que puede. En 0 está lo que el extremo suelto necesita como mínimo."
+      },
+      "chart": {
+        "alone": "El ballestrinque aguanta solo",
+        "hand": "Hay que sujetar el extremo suelto",
+        "axis": "poste, en grosores de cuerda",
+        "caption": "El límite vale para el ballestrinque. El punto es su ajuste; con la cuerda solo enrollada está hueco."
+      },
+      "model": {
+        "intro": "Una cuerda tensa alrededor de un poste roza en todas partes donde lo toca. Lo bien que se agarran dos superficies lo dice el coeficiente de rozamiento μ (mi). El rozamiento puede asumir una parte del tirón, y por eso la tensión no es igual en toda la cuerda.",
+        "turn": "De un tramo al siguiente, una vuelta más allá, la tensión puede crecer como máximo por el factor ε (épsilon). Con μ = 0,25 es 4,8.",
+        "turns": "Pero dos vueltas solas nunca bastan del todo. Con μ = 0,25, de una carga de 1000 N quedan 43 N en el extremo suelto. Si nadie sujeta allí, la cuerda resbala. Más sobre esto:",
+        "over": "En el ballestrinque, el tramo central (2) pasa por encima de los otros dos. Los aprieta contra el poste, y allí rozan todavía más.",
+        "pinch": "Bajo el cruce la tensión puede crecer otra vez, en una parte η (eta) de la tensión del tramo de encima.",
+        "loop": "Ahora la cuerda se ayuda a sí misma: el tramo 1 rodea el poste y se convierte en el tramo 2, y el tramo 2 vuelve a apretar el comienzo del tramo 1.",
+        "hold": "En una vuelta completa resulta el factor ηε. Si es al menos 1, al extremo suelto no le queda nada que sujetar.",
+        "numbers": "Al principio el factor es 1,28 y el ballestrinque aguanta. Con un poste tres veces más grueso es solo 0,82, y en el extremo suelto faltan 7,3 N.",
+        "scale": "La fuerza con que tira la carga no aparece en esta condición. El doble de tirón aprieta el doble: en este modelo el ballestrinque aguanta con cualquier carga o con ninguna."
+      },
+      "computed": {
+        "sources": "El cálculo se remonta a Benjamin Bayman (1977). Su artículo no es de acceso libre. Esta página sigue dos exposiciones de él, de Ben Crowell y de Matt Krauel.",
+        "kink": "Cuánto aprieta el cruce se deduce aquí de la forma: el tramo de encima está tenso y se dobla sobre el de abajo. Para cuerdas finas sale casi exactamente la aproximación de Crowell. Si la cuerda es más gruesa comparada con el poste, aquí aprieta menos que en la suya.",
+        "needed": "Esto necesita el extremo suelto mientras ηε sea menor que 1. Si no, es cero. Sin cruce, η es cero.",
+        "halving": "La condición ηε = 1 no se puede despejar sin más para μ. El ordenador divide por dos 60 veces el intervalo en el que está la solución.",
+        "drawn": "En una cuerda en reposo, las fuerzas por sí solas no fijan cómo se reparte la tensión. Se dibuja el caso en que el rozamiento retiene todo lo que puede, empezando por la carga.",
+        "left_out": "No se cuenta el rozamiento de cuerda sobre cuerda, que ayuda a aguantar. Tampoco que junto a un cruce la cuerda no toca el poste en un pequeño trecho, que los cruces están muy juntos y que una cuerda es rígida o blanda. Faltan también los tirones bruscos y el deslizamiento lento. Según Crowell, para cuerdas reales η no suele poder predecirse con exactitud, y la tensión puede crecer de vuelta en vuelta mucho menos de lo que dice la fórmula."
+      },
+      "sweet": {
+        "answer": "El ballestrinque aguanta porque la propia carga aprieta la cuerda contra el poste. El tramo de encima aprieta el de abajo, y cuanto más fuerte tira la carga, más aprieta.",
+        "thick": "En un poste grueso el tramo de encima se dobla menos y por eso aprieta menos. Si el poste es diez veces más grueso que la cuerda, en el modelo basta μ = 0,23; si es cien veces más grueso, hace falta 0,33. Crowell cuenta que un ballestrinque de hilo de coser alrededor de un dedo siempre resbala.",
+        "smooth": "Con Dyneema muy liso sobre aluminio (μ cerca de 0,085), el ballestrinque no aguanta en el modelo con ningún grosor que se pueda ajustar aquí. El poliéster sobre madera (cerca de 0,4) aguanta en el modelo con 10 mm de cuerda incluso en un tronco de un metro de grosor. Pero Crowell advierte: quien ata un ballestrinque a un tronco grueso puede llevarse una sorpresa desagradable.",
+        "extra": "¿Ayuda una vuelta más? El nudo que los marinos ingleses llaman «rolling hitch» tiene una más que el ballestrinque. Según el cálculo de Krauel, la condición sigue siendo la misma: ηε debe ser al menos 1. Lo que cuenta es el lazo que se aprisiona a sí mismo.",
+        "reality": "La realidad es más enredada. Tomohiko Sano y sus colegas colgaron pesos de ballestrinques hechos con varillas de silicona muy blandas (2022). Los pesos ligeros aguantaron, los pesados resbalaron, y tanto antes cuanto más fina era la varilla comparada con el poste. Con su coeficiente de rozamiento de 0,32, en el modelo tendrían que aguantar todos, con cualquier peso. Esta página no dice si un nudo sostiene una carga con seguridad.",
+        "to_knots": "Dos cuerdas que se sujetan entre sí sin poste:"
+      },
+      "symbols": {
+        "mu": "coeficiente de rozamiento de la cuerda sobre el poste",
+        "eps": "factor por el que crece como máximo la tensión en una vuelta",
+        "eta": "parte de la tensión de encima en que crece como máximo la tensión bajo el cruce",
+        "T0": "tensión en el extremo suelto",
+        "T1": "tensión después del primer cruce",
+        "T2": "tensión en el tramo central, el de encima",
+        "T4": "tirón de la carga",
+        "q": "grosor de la cuerda dividido por el del poste"
+      }
+    },
+    "checks": {
+      "cases": {
+        "knothold": {
+          "thin": {
+            "title": "Una cuerda fina en un poste grueso",
+            "setting": "Ballestrinque, cuerda de 2 mm, poste de 1000 mm, μ = 0,25.",
+            "reads": "Crowell: para una cuerda fina, la parte es cerca de 4μ por la raíz de la razón de los radios, aquí 0,0447.",
+            "why": "Comprueba cuánto aprieta un cruce. La página usa la forma exacta y queda un 0,4 % por debajo."
+          },
+          "turns": {
+            "title": "Dos vueltas sin cruce",
+            "setting": "Solo enrollada, μ = 0,25, carga de 1000 N.",
+            "reads": "Krauel, desigualdad 3: en n vueltas la tensión crece como máximo por el factor εⁿ.",
+            "why": "Comprueba la cuerda enrollada con la que se compara el ballestrinque.",
+            "step": "ε² es e elevado a 4π · 0,25, es decir, e elevado a π = 23,1. 1000 N dividido por 23,1 son 43,2 N."
+          },
+          "walked": {
+            "title": "El ballestrinque en un poste demasiado grueso",
+            "setting": "Ballestrinque, cuerda de 10 mm, poste de 300 mm, μ = 0,25, carga de 1000 N.",
+            "reads": "Krauel, desigualdades 5a a 5d: la tensión de tramo en tramo.",
+            "why": "Sigue la cuerda tramo a tramo en lugar de tomar la fórmula acabada.",
+            "step": "El centro de la cuerda de encima está a 155 mm del eje, sobre el cruce a 165 mm. Eso da η = 0,171; ε es 4,81. Con 1 N en el extremo suelto, T₂ = 4,81/(1 − 0,825) = 27,4 N y T₄ = 4,98 · 27,4 = 137 N. Para 1000 N hacen falta, pues, 7,3 N."
+          },
+          "threshold": {
+            "title": "Cuándo aguanta solo el ballestrinque",
+            "setting": "Ballestrinque, cuerda de 10 mm, poste de 100 mm, μ = 0,23.",
+            "reads": "Crowell: si el producto es al menos 1, el nudo no puede resbalar, ni siquiera sin tensión en el extremo suelto.",
+            "why": "Comprueba el límite resolviéndolo por otro camino.",
+            "step": "Con estos grosores η = 1,066 μ. Con μ = 0,2263, ε = 4,146, y 1,066 · 0,2263 · 4,146 da 1,000."
+          },
+          "other": {
+            "title": "Otro modelo para comparar",
+            "setting": "Ballestrinque, cuerda de 10 mm, poste de 100 mm, μ = 0,2.",
+            "reads": "Leuthäusser, tabla 1: el ballestrinque aguanta desde cerca de 0,2.",
+            "why": "Leuthäusser cuenta también el rozamiento de cuerda sobre cuerda y no da ningún grosor del poste. En esta página son 0,226. Por eso se permite un 15 %; en otro poste la diferencia sería otra."
+          },
+          "double": {
+            "title": "El doble de carga",
+            "setting": "Ballestrinque, cuerda de 10 mm, poste de 300 mm, μ = 0,25, carga de 2000 N.",
+            "reads": "Sano y otros sobre el modelo de Maddocks y Keller: cuando el nudo resbala, las tensiones de los dos extremos son proporcionales entre sí.",
+            "why": "Comprueba que el doble de carga necesita exactamente el doble de fuerza en el extremo suelto. Los propios experimentos de Sano contradicen esta predicción."
+          }
+        }
+      },
+      "symbols": {
+        "knothold_mu": "coeficiente de rozamiento de la cuerda sobre el poste",
+        "knothold_eps": "factor por el que crece como máximo la tensión en una vuelta",
+        "knothold_eta": "parte de la tensión de encima en que crece como máximo la tensión bajo el cruce",
+        "knothold_T0": "tensión en el extremo suelto",
+        "knothold_T1": "tensión después del primer cruce",
+        "knothold_T2": "tensión en el tramo central, el de encima",
+        "knothold_T4": "tirón de la carga",
+        "knothold_r": "radio de la cuerda",
+        "knothold_R": "radio del poste"
+      }
+    }
+  }
+}

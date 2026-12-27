@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "carballoon": {
+      "at": {
+        "seat": "L’auto parte e Lei viene premuto contro il sedile. Una pallina appesa al soffitto con un filo oscilla all’indietro.",
+        "balloon": "Un palloncino a elio legato al pavimento fa il contrario: si piega in avanti, nel senso di marcia. In frenata si piega all’indietro.",
+        "you": "Scelga un tragitto e confronti i due fili. Poi faccia partire l’auto: entrambi oscillano attorno alla stessa linea inclinata."
+      },
+      "play": {
+        "title": "Palloncino e pallina in auto",
+        "hint": "Dopo ogni modifica l’immagine mostra dove si fermerebbero entrambi se la spinta durasse abbastanza a lungo. Avvii il tragitto per vederli oscillare.",
+        "caption": "Tratteggiata la linea attorno a cui oscilla ogni filo. Le linee sottili uniscono punti di uguale pressione dell’aria, 2 Pa dall’una all’altra.",
+        "chart_caption": "Inclinazione dei due fili nel tempo. Sopra lo zero il palloncino è verso l’avanti e la pallina verso il retro.",
+        "drive": "Tragitto",
+        "drives": {
+          "gentle": "Partenza dolce",
+          "brisk": "Partenza decisa",
+          "brake": "Frenata forte",
+          "steady": "Velocità costante"
+        },
+        "accel": "Accelerazione",
+        "accel_hint": "Sotto lo zero l’auto frena.",
+        "push": "Durata della spinta",
+        "string": "Lunghezza dei fili",
+        "string_hint": "Dal nodo al centro del palloncino e della pallina.",
+        "diameter": "Diametro del palloncino",
+        "diameter_hint": "Cambia la spinta verso l’alto e l’oscillazione, non la linea inclinata.",
+        "status": {
+          "steady": "Velocità costante, qualunque sia: i due fili stanno verticali.",
+          "faster": "L’auto accelera: il palloncino si piega in avanti, la pallina pende all’indietro. I due fili oscillano attorno a una linea inclinata di {{lean}}°.",
+          "slower": "L’auto frena: il palloncino si piega all’indietro, la pallina pende in avanti. I due fili oscillano attorno a una linea inclinata di {{lean}}°.",
+          "over": "La spinta è finita, l’auto prosegue a velocità costante: i due fili oscillano attorno alla verticale."
+        },
+        "lean_tile": "Linea inclinata",
+        "balloon_tile": "Il palloncino arriva a",
+        "ball_tile": "La pallina arriva a",
+        "pressure_tile": "Pressione in più dietro",
+        "slope_tile": "Stessa immagine parcheggiati su pendenza",
+        "bend_tile": "Stessa inclinazione in curva a 50 km/h, raggio",
+        "period_tile": "Palloncino, un’andata e ritorno",
+        "lift_tile": "Il palloncino potrebbe reggere"
+      },
+      "scene": {
+        "rear": "dietro",
+        "front": "davanti",
+        "settled": "fermi"
+      },
+      "chart": {
+        "axis_time": "tempo (s)",
+        "balloon": "palloncino",
+        "ball": "pallina",
+        "line": "linea di riposo"
+      },
+      "view_car": "Un’auto di lato; dentro, un palloncino legato al pavimento e una pallina appesa al soffitto",
+      "view_chart": "Inclinazione di palloncino e pallina nel tempo",
+      "view_slope": "La stessa auto parcheggiata in salita, i due fili verticali",
+      "model": {
+        "air": "Anche l’aria nell’auto chiusa va accelerata. Qualcosa deve spingerla, e lo fa la parete posteriore: la pressione sale dietro e scende davanti.",
+        "pressure": "La differenza di pressione tra dietro e davanti è la densità dell’aria per l’accelerazione per la lunghezza dell’abitacolo.",
+        "pressure_numbers": "Con 3 m/s² e un abitacolo di 2,5 m sono 9,0 Pa. È poco, ma dello stesso ordine della differenza che fa salire i palloncini: un metro più in alto la pressione dell’aria è minore di 11,8 Pa.",
+        "slant": "Il calo di pressione verso l’alto e quello verso l’avanti formano insieme un calo obliquo, in alto e in avanti. La tangente del suo angolo è l’accelerazione divisa per quella di gravità.",
+        "slant_numbers": "Con 3 m/s², circa da 0 a 100 km/h in 9 s, la linea è inclinata di 17,0°; con 6 m/s² di 31,5°. Né la grandezza del palloncino né il peso della pallina compaiono nella formula.",
+        "sign": "Tutto ciò che è più leggero dell’aria che sposta è spinto lungo questa linea, in alto e in avanti: il palloncino a elio. Ciò che è più pesante resta indietro e tira in basso e all’indietro: la pallina, un palloncino pieno d’aria e Lei.",
+        "bend": "Anche una curva è un’accelerazione, verso il centro della curva: il quadrato della velocità diviso per il raggio.",
+        "bend_numbers": "A 50 km/h in una curva di 64 m di raggio sono di nuovo 3 m/s² e 17,0°. Lei è spinto verso l’esterno, il palloncino si piega verso l’interno."
+      },
+      "computed": {
+        "system": "La linea dice dove entrambi si fermano. Poiché in questo modello la spinta inizia di colpo ed entrambi partono dalla verticale, prima la superano. Palloncino e pallina obbediscono alla stessa equazione.",
+        "swing": "Il filo è riportato verso la linea inclinata, tanto più in fretta quanto più k è grande e il filo è corto. L’ultima parte è la resistenza dell’aria, che cresce con il quadrato della velocità.",
+        "moved": "k confronta ciò che tira con ciò che va mosso: al corpo stesso si aggiunge metà della massa dell’aria spostata, che una sfera trascina con sé oscillando.",
+        "numbers": "Un palloncino di 28 cm pesa 4,9 g con pelle ed elio, sposta 13,8 g d’aria e ne trascina 6,9 g: k vale 0,75, per la pallina quasi 1. Con i valori iniziali della pagina il palloncino arriva a 29,6°; dopo poco più di quattro secondi la sua oscillazione attorno alla linea inclinata è ampia solo la metà. La pallina arriva a 34,0° e continua quasi senza freno.",
+        "left_out": "Si suppongono 3 g di pelle, una pallina di legno di 80 g e 6 cm e un coefficiente di resistenza fisso di 0,47. Si trascurano il peso del filo, le correnti e la ventilazione, il beccheggio dell’auto e gli urti contro le pareti o tra loro. Non abbiamo trovato fonti con angoli misurati in un’auto."
+      },
+      "sweet": {
+        "slope": "Il trucco: parcheggi l’auto in salita. Ora non c’è più nulla di strano: il palloncino punta dritto in alto, la pallina pende dritta in basso e solo l’auto è inclinata.",
+        "caption": "A motore spento, su una pendenza del 31 %: dentro l’auto tutto appare come alla partenza con 3 m/s².",
+        "same": "In un’auto chiusa l’angolo non permette di distinguere l’accelerazione dall’inclinazione. Solo la trazione complessiva è un po’ più forte alla partenza, qui 1,05 volte il peso.",
+        "fall": "E se la gravità non si sente affatto, come in un ascensore in caduta libera? Allora la pressione dell’aria è uguale ovunque e il palloncino non distingue l’alto dal basso: non sale.",
+        "ear": "Nemmeno l’orecchio interno distingue i due casi, e in aereo questo diventa pericoloso:"
+      },
+      "symbols": {
+        "dp": "differenza di pressione tra dietro e davanti",
+        "rho": "densità dell’aria",
+        "a": "accelerazione dell’auto in avanti",
+        "cabin": "lunghezza dell’abitacolo",
+        "phi": "inclinazione della linea rispetto alla verticale",
+        "g": "accelerazione di gravità",
+        "a_side": "accelerazione verso il centro della curva",
+        "v": "velocità",
+        "r": "raggio della curva",
+        "l": "lunghezza del filo fino al centro del corpo",
+        "k": "trazione in rapporto alla massa mossa",
+        "m": "massa del corpo, per il palloncino con l’elio",
+        "volume": "volume del corpo",
+        "phi_now": "inclinazione del filo; i punti indicano derivate rispetto al tempo",
+        "c": "intensità della resistenza dell’aria",
+        "drag": "coefficiente di resistenza di una sfera",
+        "area": "sezione del corpo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "carballoon_a": "accelerazione dell’auto in avanti",
+        "carballoon_g": "accelerazione di gravità",
+        "carballoon_rho": "densità dell’aria",
+        "carballoon_m": "massa del corpo, per il palloncino con l’elio",
+        "carballoon_v_volume": "volume del corpo",
+        "carballoon_phi": "inclinazione della linea rispetto alla verticale",
+        "carballoon_dp": "differenza di pressione tra dietro e davanti",
+        "carballoon_l_cabin": "lunghezza dell’abitacolo",
+        "carballoon_r": "raggio della curva",
+        "carballoon_v": "velocità",
+        "carballoon_a_side": "accelerazione verso il centro della curva",
+        "carballoon_l": "lunghezza del filo fino al centro del corpo",
+        "carballoon_k": "trazione in rapporto alla massa mossa",
+        "carballoon_d": "diametro del palloncino",
+        "carballoon_t": "durata di un’oscillazione di andata e ritorno"
+      },
+      "cases": {
+        "carballoon": {
+          "slant": {
+            "title": "La linea è inclinata di 17,0°",
+            "setting": "3 m/s², palloncino di 28 cm, fili di 0,6 m.",
+            "reads": "Il campo di pressione in un recipiente accelerato, secondo Pickett.",
+            "why": "Verifica l’angolo di cui parla tutta la pagina.",
+            "step": "La pressione cala verso l’alto con g e verso l’avanti con a. Cala più in fretta nella direzione la cui tangente è a/g."
+          },
+          "pressure": {
+            "title": "In frenata 18,1 Pa in più davanti",
+            "setting": "Frenata di 6 m/s², abitacolo di 2,5 m.",
+            "reads": "Lo stesso campo di pressione, lungo l’abitacolo. Il meno significa meno dietro che davanti.",
+            "why": "Verifica ciò che spinge il palloncino e che in frenata si inverte.",
+            "step": "Densità di 1,2041 kg/m³ per −6 m/s² per 2,5 m."
+          },
+          "lift": {
+            "title": "Il palloncino regge 8,9 g",
+            "setting": "3 m/s², palloncino di 28 cm, fili di 0,6 m.",
+            "reads": "Ciò che solleva un metro cubo di elio a 0 °C, secondo Wikipedia.",
+            "why": "Verifica ciò che tende il filo del palloncino. La fonte arrotonda, da cui il margine dello 0,1 %.",
+            "step": "A 20 °C entrambi i gas sono meno densi di un fattore 273,15/293,15. Questo per 11,5 litri, meno 3 g di pelle."
+          },
+          "bend": {
+            "title": "La stessa inclinazione in una curva di 161 m",
+            "setting": "Partenza dolce a 1,2 m/s²; curva a 50 km/h.",
+            "reads": "La formula dell’accelerazione su un cerchio, risolta per il raggio.",
+            "why": "Verifica che una curva conta come una partenza, solo di lato."
+          },
+          "period": {
+            "title": "Il palloncino va e torna in 1,75 s",
+            "setting": "3 m/s², palloncino di 28 cm, fili di 0,6 m.",
+            "reads": "La formula del pendolo semplice e l’aria che una sfera trascina.",
+            "why": "Verifica l’equazione dell’oscillazione, per piccole ampiezze e senza resistenza.",
+            "step": "Al posto del peso tira la spinta dell’aria, rafforzata dall’accelerazione. Si muovono il palloncino e metà dell’aria spostata."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "karate": {
+      "at": {
+        "board": "Ein Kiefernbrett, 29 cm breit und knapp 2 cm dick, liegt auf zwei Stützen. Seine Fasern laufen längs der Stützen, nicht von einer zur anderen. Von oben kommt eine Handkante auf seine Mitte zu.",
+        "you": "Sie bestimmen, wie schnell die Hand ankommt, wie schwer sie ist und wie stark der Arm dabei noch drückt. Das Brett biegt sich, und dann bricht es, oder es wirft die Hand zurück.",
+        "no_guide": "Hier geht es um die Physik des Schlags. Die Seite ist keine Anleitung, und ihre Zahlen sagen nicht, was eine Hand aushält."
+      },
+      "view_scene": "Ein Brett auf zwei Stützen von der Seite, darüber eine Handkante",
+      "view_energy": "Drei Balken: was die Hand mitbringt, was davon bleibt und was das Brett braucht",
+      "view_border": "Grenze zwischen Halten und Brechen, nach Tempo der Hand und Druck des Arms",
+      "scene": {
+        "bent": "{{mm}} mm gebogen",
+        "broken": "gebrochen"
+      },
+      "play": {
+        "title": "Zuschlagen",
+        "hint": "Das Bild steht im Augenblick der stärksten Biegung oder des Bruchs. Der Startknopf zeigt den Schlag von vorn, 400-mal verlangsamt.",
+        "enough": "Gerade genug",
+        "grain": "Brett",
+        "grains": {
+          "wide": "weite Jahrringe",
+          "narrow": "enge Jahrringe",
+          "along": "falsch herum"
+        },
+        "caption": "Alle Wege auf und ab sind dreimal so gross gezeichnet wie die Breite. Die Striche im Brett sind die Jahrringe; beim falsch gedrehten Brett laufen sie von Stütze zu Stütze. Der Pfeil ist der Druck des Arms.",
+        "at": "Zeit seit der Berührung",
+        "at_hint": "Ein Bild des Schlags auswählen, in Tausendstelsekunden. Vor null ist die Hand noch unterwegs.",
+        "speed": "Tempo der Hand",
+        "speed_hint": "So schnell kommt die Hand am Brett an. Feld, McNair und Wilk rechneten 1979 mit 6.1 m/s für ihr Holz; das können nach ihnen auch Anfänger.",
+        "push": "Druck des Arms",
+        "push_hint": "So stark drückt der Arm vom ersten Kontakt an weiter, immer gleich stark. 100 N sind das Gewicht von etwa 10 kg.",
+        "hand": "Masse der Hand",
+        "hand_hint": "Was beim Schlag als ein Stück mitkommt. 0.58 kg ist angenommen, nach einer Übungsaufgabe aus einem Physikforum; mit einem Teil des Unterarms wäre es mehr.",
+        "thick": "Dicke des Bretts",
+        "thick_hint": "Doppelt so dick heisst viermal so viel Kraft bis zum Bruch, aber halb so viel Biegung.",
+        "span": "Abstand der Stützen",
+        "span_hint": "Weiter auseinander bricht das Brett bei weniger Kraft, biegt sich vorher aber weiter durch.",
+        "status": {
+          "still": "Die Hand liegt auf dem Brett, ohne Tempo und ohne Druck: Es geschieht nichts.",
+          "breaks": "Das Brett bricht nach {{ms}} ms, um {{mm}} mm gebogen.",
+          "holds": "Das Brett hält: Es biegt sich um {{peak}} mm, erst bei {{limit}} mm bräche es.",
+          "kept": "Von der Energie der Hand bleiben nach dem Stoss {{there}} J, das Brett braucht {{need}} J.",
+          "both": "Nach dem Stoss und mit dem Druck sind bis zum Bruch {{there}} J da, davon {{push}} J vom Arm; das Brett braucht {{need}} J.",
+          "pushed": "Der Arm allein, plötzlich angesetzt, gibt bis zum Bruch {{there}} J; das Brett braucht {{need}} J."
+        },
+        "tiles": "Zahlen dazu",
+        "least_tile": "Nötiges Tempo",
+        "least_note": "mit dem eingestellten Druck",
+        "least_push_tile": "Nötiger Druck",
+        "least_push_note": "bei dem eingestellten Tempo",
+        "force_tile": "Kraft zum Brechen",
+        "force_note": "langsam aufgelegt",
+        "stiff_tile": "Steifigkeit",
+        "board_tile": "Mitbewegtes Brett",
+        "board_note": "knapp die Hälfte des Stücks zwischen den Stützen",
+        "kept_tile": "Bleibt nach dem Stoss",
+        "kept_note": "der Energie der Hand",
+        "after_tile": "Tempo nach dem Bruch",
+        "after_note": "das Brett hält"
+      },
+      "energy": {
+        "carried": "Die Hand bringt mit: {{joules}} J",
+        "kept": "Nach dem Stoss bleiben: {{joules}} J",
+        "kept_pushed": "Nach dem Stoss, mit dem Druck: {{joules}} J",
+        "stored": "Das Brett braucht: {{joules}} J",
+        "caption": "Drei Energien im gleichen Massstab. Blass ist, was der Stoss kostet; in der Farbe des Pfeils, was der Arm bis zum Bruch beitragen kann. Reicht der mittlere Balken bis zur gestrichelten Marke, bricht das Brett."
+      },
+      "border": {
+        "holds": "hält",
+        "breaks": "bricht",
+        "push": "Druck des Arms (N)",
+        "speed": "Tempo der Hand (m/s)",
+        "caption": "Das Brett vom Anfang der Seite und eine Hand von 0.58 kg. Unter der Linie hält das Brett, darüber bricht es. Die Punkte: nur Tempo, nur Druck."
+      },
+      "sweet": {
+        "fast": "Energie ist Kraft mal Weg, und der Weg ist hier winzig: Nach 4.9 mm ist das Brett gebrochen. Darum muss die Hand die Energie schon mitbringen. Sie steckt im Tempo, und zwar im Quadrat: Doppelt so schnell heisst viermal so viel. In diesem Modell reichen 3.65 m/s.",
+        "push": "Drückt der Arm mit 100 N nach, kommen auf diesen 4.9 mm nur 0.49 J dazu; das spart 0.39 m/s. Ganz ohne Tempo müssten plötzlich 500 N auf dem Brett stehen, das Gewicht von 51 kg. Langsam aufgelegt wären es sogar 1000 N.",
+        "hand": "Und die Hand? Knochen sind sehr fest: Nach Feld, McNair und Wilk sind sie fünfzigmal schwerer zu brechen als Beton. In diesem Modell drückt das gebogene Brett vom Anfang höchstens mit 1000 N zurück, dann ist es entzwei. Der erste harte Augenblick der Berührung kann mehr sein und ist nicht gerechnet. Hält das Brett dagegen, wirft es die Hand zurück.",
+        "to_tablecloth": "Auch dort entscheidet, wie kurz es dauert:"
+      },
+      "model": {
+        "board_intro": "Ein Brett auf zwei Stützen, in der Mitte belastet, wird oben gestaucht und unten gedehnt. Unten reisst es, sobald die Spannung dort die Festigkeit des Holzes erreicht. Bis dahin biegt es sich wie eine Feder: doppelte Kraft, doppelte Biegung.",
+        "board": "Links die Kraft, bei der das Brett bricht, rechts, wie weit es dann gebogen ist. Beide folgen aus Festigkeit, Steifigkeit und Abmessungen des Bretts.",
+        "wood": "Die Zahlen stammen aus einem Versuch in Australien (Ackland und Paterson, 2006): Bretter aus Radiatakiefer, langsam bis zum Bruch gedrückt. Aus ihrem Diagramm abgelesen, brach ein Brett mit weiten Jahrringen bei 1000 N und 4.9 mm, eines mit engen bei 2000 N und 7.5 mm. Das Diagramm ist mit «am Rand gedrückt» beschriftet. Die Kurve mit den weiten Jahrringen passt aber nur zum Wert für die Mitte in der Tabelle der Arbeit, und so nehmen wir sie. Auch das Brett mit den engen rechnet das Modell, als wäre es in der Mitte gedrückt. Falsch herum gedreht, mit den Fasern von Stütze zu Stütze, brauchte eines 10.4 kN. Solche Bretter streuen stark: In zwei Dreiergruppen lagen die Kräfte um ein Viertel und ein Drittel auseinander.",
+        "stored": "So viel Arbeit steckt im gebogenen Brett, kurz bevor es bricht: die halbe Kraft mal der Weg, denn die Kraft wächst erst mit der Biegung. Hier 2.45 J, mit engen Jahrringen 7.5 J, falsch herum 11.7 J.",
+        "knock_intro": "Trifft die Hand auf, muss sie das ruhende Brett erst mitreissen. Der Impuls bleibt dabei erhalten, von der Energie geht ein Teil verloren, wie wenn zwei Klumpen zusammenkleben.",
+        "knock": "Oben der Impuls vor und nach dem Stoss. Unten die Masse des Bretts, die in der Mitte mitgeht: Die Enden bei den Stützen bewegen sich kaum, darum zählen vom Stück dazwischen nur 17/35.",
+        "knock_numbers": "Zwischen den Stützen liegen 0.69 kg Brett, davon zählen 0.33 kg. Eine Hand von 0.58 kg behält so 63 % ihrer Energie; je schwerer das Brett gegen die Hand, desto weniger bleibt.",
+        "balance": "Das Brett bricht, wenn die Energie der Hand nach dem Stoss, zusammen mit der Arbeit des Arms auf dem Weg bis zum Bruch, mindestens die Energie des gebogenen Bretts ergibt.",
+        "real": "Ein echter Schlag braucht mehr, denn hier ist die Hand ein harter Klumpen. Eine richtige gibt nach und nimmt selbst Energie auf. Feld, McNair und Wilk kamen 1979 für ihr Holz auf 6.1 m/s, für Beton auf 10.6 m/s. Dabei bricht Beton schon nach 1 mm Biegung, bei 2500 bis 3000 N: Gebogen speichert er nur 1.25 bis 1.5 J, ihr Holz 2.5 J. Biegearbeit allein erklärt das nötige Tempo also nicht.",
+        "to_girder": "Warum die Dicke so viel ausmacht:"
+      },
+      "computed": {
+        "intro": "Vom Stoss an schwingen Hand und Brettmitte gemeinsam auf dem Brett als Feder, und der Arm drückt gleichmässig weiter.",
+        "swing": "Eine Schwingung mit fester Last: Der Druck des Arms treibt, das gebogene Brett bremst umso stärker, je weiter es gebogen ist. Sie beginnt bei null mit dem Tempo nach dem Stoss.",
+        "solved": "Die Lösung ist eine verschobene Sinuskurve, es braucht keine Schritte. Reicht ihr tiefster Punkt bis zur Bruchbiegung, bricht das Brett: bei 5 m/s nach 1.7 ms, und die Hand fliegt mit 2.2 m/s weiter. Bei 3 m/s ist es nach 3.3 ms am weitesten gebogen und hält.",
+        "left_out": "Weggelassen sind: die weiche Hand, die Härte des ersten Augenblicks, das überstehende Brett, sein Gewicht und dass Holz einem schnellen Schlag anders widersteht als langsamem Druck. Die Dichte, 480 kg/m³, und die Steifigkeit längs der Fasern stammen aus dem Wood Handbook des Forest Products Laboratory. Nach dem Bruch gleitet die Hand hier einfach weiter."
+      },
+      "symbols": {
+        "F": "Kraft, bei der das Brett bricht",
+        "D": "Biegung in der Mitte beim Bruch",
+        "sigma": "Festigkeit: die Spannung, bei der das Holz reisst",
+        "b": "Breite des Bretts, 0.29 m",
+        "d": "Dicke des Bretts",
+        "L": "Abstand der Stützen",
+        "U": "Energie im gebogenen Brett beim Bruch",
+        "m": "Masse der Hand",
+        "v": "Tempo der Hand beim Auftreffen",
+        "M": "Masse des Bretts, die in der Mitte mitgeht",
+        "rho": "Dichte des Holzes, 480 kg/m³",
+        "P": "Druck des Arms",
+        "E": "Steifigkeit des Holzes (Elastizitätsmodul)",
+        "u": "gemeinsames Tempo gleich nach dem Stoss",
+        "x": "Biegung in der Mitte, zwei Punkte darüber: ihre Beschleunigung",
+        "k": "Steifigkeit des Bretts als Feder"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "karate_F": "Kraft, bei der das Brett bricht",
+        "karate_D": "Biegung in der Mitte beim Bruch",
+        "karate_sigma": "Festigkeit: die Spannung, bei der das Holz reisst",
+        "karate_b": "Breite des Bretts, 0.29 m",
+        "karate_d": "Dicke des Bretts",
+        "karate_L": "Abstand der Stützen",
+        "karate_U": "Energie im gebogenen Brett beim Bruch",
+        "karate_m": "Masse der Hand",
+        "karate_v": "Tempo der Hand beim Auftreffen",
+        "karate_M": "Masse des Bretts, die in der Mitte mitgeht",
+        "karate_rho": "Dichte des Holzes, 480 kg/m³",
+        "karate_P": "Druck des Arms",
+        "karate_Q": "Energie, die der Stoss kostet",
+        "karate_s": "Ort auf dem Brett, 0 an der einen Stütze, 1/2 in der Mitte"
+      },
+      "cases": {
+        "karate": {
+          "centre": {
+            "title": "977 N in der Mitte",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Im australischen Versuch brach ein Brett mit weiten Jahrringen, in der Mitte gedrückt, bei 977 N.",
+            "why": "Prüft die Kraft, die aus dem Diagramm desselben Versuchs abgelesen ist, an seiner Tabelle. Erlaubt sind 3 %. Das Diagramm nennt als Ort den Rand, doch seine Kurve passt nur zu diesem Wert aus der Mitte: Drei am Rand gedrückte Bretter brauchten im Mittel 1319 N. Es ist ein einziges Brett."
+          },
+          "work": {
+            "title": "2.5 J bis zum Bruch",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Das Holz von Feld, McNair und Wilk brach nach rund 1 cm Biegung bei 500 N.",
+            "why": "Prüft, ob zwei unabhängig gemessene Hölzer etwa gleich viel Arbeit brauchen. Erlaubt sind 5 %; dass sie so nahe liegen, ist auch Glück, denn schon die engen Jahrringe brauchen das Dreifache."
+          },
+          "thick": {
+            "title": "25 mm statt 19 mm",
+            "setting": "Brett mit engen Jahrringen, 25 mm dick, sonst wie am Anfang.",
+            "reads": "Die Bruchspannung eines auf zwei Stützen gebogenen Bretts ist 3FL/(2bd²).",
+            "why": "Prüft, wie die Bruchkraft mit der Dicke wächst.",
+            "step": "Gleiches Holz, gleiche Spannung: Die Kraft wächst mit dem Quadrat der Dicke. Aus 2000 N bei 19 mm werden 2000 N mal (25/19)², also 3463 N."
+          },
+          "knock": {
+            "title": "Was der Stoss kostet",
+            "setting": "Tempo der Hand 6.1 m/s, sonst wie am Anfang.",
+            "reads": "Kleben zwei Körper beim Stoss zusammen, verlieren sie ½·m·M/(m + M) mal das Quadrat ihres Tempos zueinander.",
+            "why": "Prüft den Verlust beim Stoss und die Masse des Bretts, die dabei zählt.",
+            "step": "Das Brett wird in schmale Streifen zerlegt. Jeder zählt mit dem Quadrat seines Anteils an der Biegung in der Mitte, zusammen 0.334 kg. Damit verliert die Hand 3.94 von 10.79 J."
+          },
+          "least": {
+            "title": "Das kleinste Tempo",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Ein Praktikum für Studierende behandelt das Brett als Feder und berechnet das kleinste Tempo der Faust aus der Erhaltung der Energie.",
+            "why": "Prüft das nötige Tempo, das auf der Seite steht, mit dem Verlust beim Stoss.",
+            "step": "Was nach dem Stoss bleibt, muss die Energie des gebogenen Bretts ergeben, 2.45 J. Nach dem Tempo aufgelöst sind das 3.65 m/s."
+          },
+          "press": {
+            "title": "Nur gedrückt",
+            "setting": "Tempo der Hand null, Druck des Arms 500 N, sonst wie am Anfang.",
+            "reads": "Das Brett biegt sich bis zum Bruch wie eine Feder, die Kraft wächst gleichmässig mit der Biegung.",
+            "why": "Prüft den Fall ganz ohne Tempo: Wie viel muss plötzlich auf dem Brett lasten?",
+            "step": "Eine feste Kraft leistet auf dem Weg D die Arbeit P·D, das Brett nimmt ½·F·D auf. Gleichgesetzt: P ist die halbe Bruchkraft, 500 N."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "whichthread": {
+      "at": {
+        "ball": "Una bola cuelga de un hilo. De la parte de abajo de la bola cuelga un segundo hilo igual, y una mano tira de él, cada vez con más fuerza y de forma uniforme. En algún momento se rompe uno de los dos hilos.",
+        "you": "Tire una vez despacio y otra con un tirón, y compare. Busque después el límite con el control: ¿cómo de rápido hay que tirar para que se rompa el hilo de abajo? ¿Ayuda una bola más pesada?",
+        "real": "Todo está calculado, no medido. Una mano de verdad nunca tira del todo uniforme, y no todos los trozos de hilo aguantan lo mismo."
+      },
+      "view_scene": "Una bola entre dos hilos bajo un techo, abajo tira una mano. A la derecha dos barras: lo que soporta cada hilo ahora y cuánto aguanta",
+      "view_forces": "La fuerza en ambos hilos desde el comienzo del tirón hasta la rotura, con la línea en la que se rompe un hilo",
+      "view_border": "Mapa: duración del tirón hacia la derecha, masa de la bola hacia arriba. A la izquierda, la zona en la que se rompe el hilo de abajo, con una punta a la derecha en algo más de medio kilogramo, y debajo un segundo campo estrecho para bolas ligeras",
+      "scene": {
+        "upper": "hilo de arriba",
+        "lower": "hilo de abajo",
+        "holds": "se rompe a {{force}} N"
+      },
+      "chart": {
+        "upper": "hilo de arriba",
+        "lower": "hilo de abajo",
+        "axis_force": "fuerza, en N",
+        "axis_time": "tiempo, en s",
+        "caption": "Lo que soportan ambos hilos hasta que uno se rompe. A trazos: lo que aguanta cada uno. El de arriba empieza con el peso de la bola, el de abajo en cero."
+      },
+      "trick": {
+        "axis_mass": "masa de la bola, en kg",
+        "axis_pull": "duración del tirón, en s",
+        "lower": "se rompe abajo",
+        "upper": "se rompe arriba",
+        "caption": "Qué hilo se rompe, con hilo de coser de 50 cm. En las zonas de color es el de abajo. Hacia la derecha se tira más despacio; cada paso de la escala es algo más del triple."
+      },
+      "play": {
+        "title": "Tirar",
+        "hint": "Elija despacio o con un tirón, o ajuste usted la duración. Al principio la imagen está al final de un tirón lento.",
+        "caption": "Las barras muestran lo que soporta cada hilo; la parte gris es el peso de la bola. El estiramiento de los hilos es fiel a su longitud; la bola y la mano son un esbozo. La imagen se detiene en la rotura.",
+        "hands": {
+          "slow": "Tirar despacio",
+          "jerk": "Dar un tirón"
+        },
+        "at": "Momento",
+        "at_hint": "Recorra el tirón a mano: 0 % es el comienzo, 100 % la rotura.",
+        "pull": "Duración del tirón",
+        "pull_hint": "Lo que tarda la mano en tirar con la fuerza que aguanta un hilo. Si se rompe el de arriba, termina antes.",
+        "mass": "Masa de la bola",
+        "mass_hint": "Una bola más pesada tiene más inercia, pero también carga más el hilo de arriba antes de que nadie tire.",
+        "length": "Longitud de cada hilo",
+        "length_hint": "Un hilo más largo se estira más antes de romperse. Por eso la bola oscila en él más despacio.",
+        "thread": "Hilo",
+        "threads": {
+          "sewing": "Hilo de coser, 12 N",
+          "fishing": "Sedal, 30 N"
+        },
+        "tiles": "Este tirón",
+        "border_tile": "Límite",
+        "border_note": "los tirones más cortos rompen el hilo de abajo",
+        "border_again": "los tirones más cortos rompen el de abajo; los más lentos, otra vez, en ventanas estrechas ({{more}}), la primera de {{from}} a {{to}} s",
+        "swing_tile": "Una oscilación de la bola",
+        "swing_note": "arriba y abajo en el hilo de arriba",
+        "snap_tile": "Se rompe a los",
+        "upper_tile": "Arriba, en la rotura",
+        "lower_tile": "Abajo, en la rotura",
+        "ball_tile": "La bola ha bajado",
+        "film_tile": "Cámara lenta",
+        "status": {
+          "start": "La mano aún no tira: el hilo de arriba soporta los {{weight}} N de la bola, el de abajo nada.",
+          "pulling": "A los {{time}} s el hilo de arriba soporta {{upper}} N y el de abajo {{lower}} N. Cada uno se rompe a {{holds}} N.",
+          "upper": "El hilo de arriba se rompe a los {{time}} s. En ese momento soporta {{holds}} N y la mano tira con {{lower}} N.",
+          "lower": "El hilo de abajo se rompe a los {{time}} s. En ese momento soporta {{holds}} N, y el de arriba {{upper}} N.",
+          "again": "El hilo de abajo se rompe a los {{time}} s, aunque un tirón algo más rápido puede romper el de arriba: la bola oscila y justo ahora va por detrás del tirón. El de arriba soporta {{upper}} N."
+        }
+      },
+      "sweet": {
+        "trick": "El hilo de abajo soporta solo lo que tira la mano. El de arriba soporta el peso de la bola y además el tirón, pero solo en la medida en que la bola cede: tiene que bajar para estirarlo. Si se tira despacio, tiene tiempo. Entonces el hilo de arriba soporta siempre más que el de abajo y se rompe primero.",
+        "time": "Con un tirón brusco no tiene ese tiempo. Si dura 50 ms, la bola de 500 g solo ha bajado 1,0 cm en la rotura. De los 12 N de la mano han llegado arriba 1,6 N. El reloj es la propia bola: para que el tirón brusco funcione, en este modelo debe acabar antes de que ella hubiera hecho media oscilación, y con esta bola ya tras un tercio.",
+        "mass": "Una bola más pesada ayuda solo hasta cierto punto. Una ligera de 100 g cede deprisa: el límite está ya en 0,070 s. Una de 1,2 kg cede despacio, pero con 11,8 N pesa ya casi lo que aguanta el hilo: el límite está en 0,029 s. El límite más lejano es el de una bola de 0,54 kg. Pesa el 44 % de lo que aguanta el hilo. Con bolas ligeras, también algunos tirones más lentos rompen el hilo de abajo; más sobre ello después.",
+        "best": "Hasta aquí llega el límite con la mejor bola. Ya solo cuenta cuánto se estira un hilo hasta romperse. En el hilo de coser son 7,1 cm, es decir, 0,114 s."
+      },
+      "model": {
+        "intro": "El modelo toma ambos hilos como muelles iguales sin masa. Hasta la fuerza de rotura se estiran en proporción a la fuerza. El tirón de la mano crece de forma uniforme.",
+        "forces": "El hilo de abajo soporta el tirón de la mano. El de arriba soporta el peso y la fuerza con la que lo estira la bola al bajar.",
+        "numbers": "El hilo de coser aguanta 12 N, la bola de 500 g pesa 4,9 N. Si el tirón dura 1 s, el hilo de arriba se rompe a los 0,55 s, cuando la mano tira con solo 6,6 N. Si dura 50 ms, se rompe el de abajo, y el de arriba soporta solo 6,5 N.",
+        "motion": "El tirón acelera la bola hacia abajo, el hilo de arriba estirado la frena. El peso no aparece porque el hilo de arriba ya lo soporta desde antes.",
+        "border": "El hilo de abajo se rompe primero si el de arriba está todavía por debajo de su límite al final del tirón. La magnitud u dice cuánto dura el tirón comparado con la oscilación de la bola.",
+        "border_numbers": "Con los valores del principio el límite está en 0,114 s. Una oscilación de la bola dura 0,34 s, así que el límite es más o menos un tercio.",
+        "again": "Con bolas ligeras la condición vuelve a cumplirse para algunos tirones más lentos. Con 100 g, a 0,1 s se rompe el hilo de arriba, pero entre 0,167 y 0,210 s otra vez el de abajo. Es que la bola baja a escalones: una vez por oscilación se queda quieta un momento, y después va por detrás del tirón. No hemos encontrado si alguien lo ha medido con hilos de verdad.",
+        "tablecloth": "También aquí importa lo rápido que se tira:"
+      },
+      "computed": {
+        "system": "La bola es un peso en un muelle del que tira una fuerza creciente. La solución es una fórmula; no hacen falta pasos de tiempo.",
+        "solution": "La bola sigue al tirón y oscila alrededor de esa línea recta. Como nunca retrocede, la fuerza en el hilo de arriba nunca baja.",
+        "snap": "Cuándo llega el hilo de arriba a su límite, y dónde están los límites del tirón, lo encuentra la página dividiendo por la mitad una y otra vez.",
+        "assumed": "Lo que aguantan y se estiran los hilos viene de un artículo: un hilo de coser de 12 N y un sedal de 30 N. Que ambos se estiren de manera uniforme hasta romperse es un supuesto. Un hilo el doble de largo es la mitad de rígido.",
+        "left_out": "Se dejan fuera el rozamiento en el hilo, que amortigua la oscilación, la masa de los hilos y la onda que los recorre en un tirón brusco. Los hilos de verdad tampoco se rompen siempre con la misma fuerza. Lo que pasa después de la rotura no está calculado."
+      },
+      "symbols": {
+        "Fu": "fuerza en el hilo de abajo, el tirón de la mano",
+        "Fo": "fuerza en el hilo de arriba",
+        "Fb": "fuerza a la que se rompe un hilo",
+        "t": "tiempo desde el comienzo del tirón",
+        "tau": "duración del tirón, hasta que la mano tira con la fuerza de rotura",
+        "m": "masa de la bola",
+        "g": "aceleración de caída, 9,80665 m/s²",
+        "k": "constante elástica de un hilo",
+        "x": "lo que ha bajado la bola",
+        "xdd": "aceleración de la bola hacia abajo",
+        "u": "duración del tirón, medida con la oscilación de la bola; π es media oscilación",
+        "omega": "frecuencia angular de la bola en el hilo de arriba",
+        "taumax": "tirón más largo que rompe el hilo de abajo con la mejor bola",
+        "d": "estiramiento de un hilo al romperse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whichthread": {
+          "swing": {
+            "title": "0,34 s para una oscilación",
+            "setting": "La bola de 500 g en 50 cm de hilo de coser.",
+            "reads": "Un artículo de enciclopedia da la fórmula para un peso en un muelle. Una fuerza constante adicional no cambia la duración.",
+            "why": "Comprueba el reloj de la bola, con el que se mide el límite."
+          },
+          "jerk": {
+            "title": "Límite en 0,063 s",
+            "setting": "La bola más ligera, 50 g, en 1 m de sedal.",
+            "reads": "Un artículo dice con qué rapidez debe crecer el tirón para que se rompa el hilo de abajo. Deja fuera el peso.",
+            "why": "Comprueba el límite entre el tirón brusco y el lento. Se permite un 2 %, porque el peso de la bola aquí es pequeño, pero no nulo."
+          },
+          "again": {
+            "title": "Desde 0,130 s se rompe otra vez el de abajo",
+            "setting": "La misma bola ligera, un tirón más lento.",
+            "reads": "El mismo artículo encuentra una segunda ventana: empieza cuando el tirón crece la mitad de rápido que en el límite.",
+            "why": "Comprueba la primera ventana de los tirones más lentos. Se permite un 2 %, porque el artículo deja fuera el peso."
+          },
+          "slow": {
+            "title": "El de arriba se rompe a los 0,55 s",
+            "setting": "Los valores del principio, un tirón de 1 s.",
+            "reads": "El hilo de arriba soporta el peso y la fuerza recuperadora, proporcional al estiramiento hasta la rotura.",
+            "why": "Comprueba el tirón lento.",
+            "step": "El movimiento de la bola se calcula en 4000 pasos por tirón hasta que el hilo de arriba soporta 12 N. El último paso se divide por la mitad hasta que acaba justo ahí."
+          },
+          "border": {
+            "title": "Límite en 0,114 s",
+            "setting": "La bola del principio, un tirón justo por debajo del límite.",
+            "reads": "Los mismos supuestos: hilos iguales, un tirón que crece de forma uniforme.",
+            "why": "Comprueba el límite con el peso de la bola incluido.",
+            "step": "Para muchos tirones entre 0,05 y 0,2 s se calcula el movimiento por pasos. Si el hilo de arriba se rompe antes del final, el tirón era demasiado lento; si no, lo bastante rápido. Así se va encerrando el límite."
+          },
+          "best": {
+            "title": "Con la mejor bola, 0,114 s",
+            "setting": "540 g en 50 cm de hilo de coser, un tirón justo por debajo del límite.",
+            "reads": "Los mismos supuestos: hilos iguales, un tirón que crece de forma uniforme.",
+            "why": "Comprueba el tirón más largo que aún rompe el hilo de abajo.",
+            "step": "En la condición del límite se expresa la masa mediante u. La duración crece entonces con la raíz de u por sen u. Donde esta es máxima vale tan u = −u, que se resuelve con el método de Newton."
+          }
+        }
+      },
+      "symbols": {
+        "whichthread_T": "duración de una oscilación de la bola",
+        "whichthread_tau": "duración del tirón, hasta que la mano tira con la fuerza de rotura",
+        "whichthread_omega": "frecuencia angular de la bola en el hilo de arriba",
+        "whichthread_k": "constante elástica de un hilo",
+        "whichthread_m": "masa de la bola",
+        "whichthread_g": "aceleración de caída, 9,80665 m/s²",
+        "whichthread_Fb": "fuerza a la que se rompe un hilo",
+        "whichthread_x": "lo que ha bajado la bola",
+        "whichthread_xdd": "aceleración de la bola hacia abajo",
+        "whichthread_t": "tiempo desde el comienzo del tirón",
+        "whichthread_u": "duración del tirón, medida con la oscilación de la bola"
+      }
+    }
+  }
+}

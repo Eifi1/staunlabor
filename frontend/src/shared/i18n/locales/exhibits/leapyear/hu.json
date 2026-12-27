@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "leapyear": {
+      "at": {
+        "calendar": "A naptári év 365 napos, néha 366. Az évszakok nem ehhez igazodnak: tavasztól tavaszig átlagosan 365 nap és majdnem hat óra telik el. Ezek az órák egyetlen naptárban sem szerepelnek.",
+        "try": "Hagyja telni az éveket, először szökőnapok nélkül. Hová vándorol a karácsony? Aztán válasszon másik szabályt. Itt minden számítás, nem mérés."
+      },
+      "view_scene": "Kívül a négy évszak álló gyűrűként, belül a tizenkét hónap gyűrűként, amely hozzájuk képest eltolódik; egy pont jelzi december 25-ét",
+      "view_chart": "Grafikon: hány nappal tolódott el a tavasz kezdete a naptárban az évek során",
+      "seasons": {
+        "spring": "Tavasz",
+        "summer": "Nyár",
+        "autumn": "Ősz",
+        "winter": "Tél"
+      },
+      "drawing": {
+        "spring": "A tavasz kezdete: {{date}}"
+      },
+      "chart": {
+        "drift": "nappal később, mint az elején",
+        "year": "év",
+        "caption": "A szaggatott vonal fölött a tavasz később kezdődik a naptárban, alatta korábban. A pont a képen látható év. Ha a szakasz már nem elég hosszú, a grafikon tízszer annyi évet mutat."
+      },
+      "play": {
+        "title": "A naptár az évszakok ellenében",
+        "hint": "Hagyja futni az éveket, és váltson szabályt. Az évek közben nem változnak, így összehasonlíthatja a naptárakat.",
+        "caption": "Kívül az északi félteke évszakai, ezek állnak. Belül a naptár, ez elfordul hozzájuk képest. A vastag vonal a tavasz kezdete, a pont december 25.",
+        "rule": "Szökőévek",
+        "rules": {
+          "none": "nincs",
+          "julian": "minden 4. év",
+          "gregorian": "mai szabály",
+          "own": "saját"
+        },
+        "reform": "Az 1582-es reformig",
+        "leap": "Szökőnapok",
+        "cycle": "… ennyi év alatt",
+        "cycle_hint": "A szökőnapok a lehető legegyenletesebben oszlanak el. Próbálja ki: 8 nap 33 év alatt vagy 31 nap 128 év alatt.",
+        "years": "Eltelt évek",
+        "from": "Kezdő év",
+        "from_hint": "Ebben az évben a tavasz a modellben március 21-én kezdődik. A kezdő évtől függ, mely évek szökőévek.",
+        "year_days": "Az évszakok körének hossza",
+        "year_days_hint": "365,2422 nap az átlagos napév. Az egyik márciusi tavaszkezdettől a következőig ma 365,24237 nap telik el.",
+        "drift_tile": "A tavasz ennyivel később",
+        "leaps_tile": "Szökőnapok eddig",
+        "mean_tile": "Átlagos naptári év",
+        "century_tile": "Eltolódás 100 év alatt",
+        "apart_tile": "Ennyi év, míg egy nap az eltérés",
+        "status": {
+          "running": "Telnek az évek…",
+          "start": "Év: {{year}}. A tavasz március 21-én kezdődik, a karácsony télen van.",
+          "kept": "Év: {{year}}. A tavasz kezdete kevesebb mint két napra van március 21-től.",
+          "later": "Év: {{year}}. A tavasz kezdete {{days}} nappal későbbre tolódott a naptárban ({{date}}).",
+          "earlier": "Év: {{year}}. A tavasz kezdete {{days}} nappal korábbra tolódott a naptárban ({{date}})."
+        },
+        "christmas": {
+          "spring": "A karácsony tavaszra esik.",
+          "summer": "A karácsony nyárra esik.",
+          "autumn": "A karácsony őszre esik.",
+          "winter": "A karácsony télre esik."
+        }
+      },
+      "model": {
+        "intro": "Az évszakok akkor térnek vissza, amikor a Nap a Földről nézve egyszer teljesen körbevándorolt. Ez átlagosan 365,2422 napig tart, vagyis 365 nap, 5 óra és 49 percig: ez a napév. A naptár csak egész napokat tud számolni.",
+        "drift": "Ennyi nappal később kezdődik a tavasz a naptárban n év után. Elöl az áll, mennyi időre volt szükségük az évszakoknak, a zárójelben az, amennyit a naptár számolt.",
+        "none": "Szökőnapok nélkül évente 0,2422 nap adódik hozzá, száz év alatt 24. A naptár túl korán ér a végére, és visszacsúszik az évszakokhoz képest. Ebben a modellben a karácsony 12 év után ősszel van, 383 év után nyáron. 1508 év után a naptár egyszer teljesen körbeért. Ez az északi féltekére értendő; délen a karácsony már ma is nyáron van.",
+        "julian": "Julius Caesar minden negyedik évben beiktatott egy napot. A naptári év így átlagosan 365,25 napig tart, 11 perccel és 14 másodperccel tovább a kelleténél. Ebből 128 év alatt egy nap lesz, 400 év alatt valamivel több mint három.",
+        "reform": "1582-re a tavasz kezdete így március 21-ről, a 325-ös niceai zsinat korának dátumáról március 10-re vagy 11-re csúszott. A modell 9,6 napot ad. XIII. Gergely pápa tíz naptári napot kihagyott: 1582. október 4., csütörtök után október 15., péntek következett.",
+        "gregorian": "Ezzel jött a ma is érvényes szabály: minden negyedik év szökőév, de a kerek évszázadok csak akkor, ha 400-zal oszthatók. 1900 nem volt az, 2000 igen. Így 400 évre 97 szökőnap jut, és átlagosan ilyen hosszú a naptári év.",
+        "apart": "Ennyi év után van a naptár és az évszakok között átlagosan egy nap eltérés. Szökőnapok nélkül ez 4 év, minden negyedik évvel 128, a mai szabállyal 3333.",
+        "wavers": "A tavasz mégsem marad soha pontosan ugyanazon a dátumon. Évről évre majdnem negyed nappal később jön, egy szökőnap visszahozza, és a kihagyott évszázadok körül jobban ingadozik. A 2000-től számított 400 évben ez a modellben valamivel több mint két nap.",
+        "real": "A modell mindig egyforma hosszú évvel számol. A valóságban a napév lassan rövidül, a napok pedig hosszabbodnak. Évezredeken át ezért a számítás csak becslés.",
+        "seasons": "Honnan jönnek az évszakok:",
+        "analemma": "A déli Nap sem tartja magát az órához:",
+        "precession": "Miért nem ugyanakkora az évszakok éve és a csillagoké:"
+      },
+      "computed": {
+        "closed": "Itt semmit sem követünk lépésről lépésre. A két dátum közötti szökőévek maradék nélküli osztással megszámolhatók. A kezdő időpont március 21. délben.",
+        "own": "Ennyi szökőnapja van a saját szabálynak n év után: a tört egész része. Így egyenletesen oszlanak el.",
+        "left_out": "Kimaradtak a többi bolygó okozta kis ingadozások, az év változása az évezredek során, és minden más, amit egy naptár rendez: hetek, holdhónapok, húsvét. Az évszakok a mai hosszukkal szerepelnek."
+      },
+      "sweet": {
+        "why": "A szökőév nem pontosabbá teszi az évet, hanem behozza a lemaradást. Minden évben majdnem negyed nap marad ki. Négy év után ebből majdnem egy egész nap lesz, és ezt iktatják be. Mivel csak majdnem egy, a beiktatást időnként el kell hagyni.",
+        "fraction": "Lényegében egy 0,2422-höz közeli törtet keresünk: szökőnapok osztva évekkel. Az 1/4 a legegyszerűbb. A 97/400 sokkal közelebb van, és leolvasható az évszámról.",
+        "closer": "Lehet még pontosabban: 33 évenként 8 szökőnappal csak 4459 év után lesz egy nap az eltérés, 128 évenként 31-gyel csak 80 000 év után. Ennyi ideig azonban maga az év sem marad ugyanolyan. És aki a tavasz kezdetét akarja rögzíteni, annak 365,24237 nappal kell számolnia. Ehhez mérve a mai szabály csak körülbelül 7700 év után téved egy napot."
+      },
+      "symbols": {
+        "d": "a tavaszkezdet eltolódása a naptárban; a pozitív későbbit jelent",
+        "n": "az eltelt évek száma",
+        "T": "az évszakok egy körének hossza",
+        "L": "szökőnapok ezekben az években",
+        "Y": "a naptári év átlagos hossza",
+        "N": "az évek száma, míg a naptár és az évszakok között egy nap az eltérés",
+        "k": "szökőnapok a saját szabály egy ciklusában",
+        "m": "évek a saját szabály egy ciklusában"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "leapyear_d": "a tavaszkezdet eltolódása a naptárban; a pozitív későbbit jelent",
+        "leapyear_T": "az évszakok egy körének hossza",
+        "leapyear_L": "szökőnapok ezekben az években",
+        "leapyear_Y": "a naptári év átlagos hossza",
+        "leapyear_c": "napok a tavasz kezdetétől december 25-ig",
+        "leapyear_N": "az évek száma, míg a naptár és az évszakok között egy nap az eltérés"
+      },
+      "cases": {
+        "leapyear": {
+          "century": {
+            "title": "Egy évszázad szökőnapok nélkül",
+            "setting": "Nincs szökőév, 100 év 2000-től.",
+            "reads": "A US Naval Observatory körülbelül 24 nappal számol.",
+            "why": "Az eltolódást ellenőrzi mindenféle szabály nélkül. A forrás egész napokra kerekít."
+          },
+          "julian": {
+            "title": "Egy nap 128 év alatt",
+            "setting": "Minden 4. év szökőév.",
+            "reads": "Wikipédia, „Julian calendar”: a naptár 128 évente egy napot nyer.",
+            "why": "A naptári év átlagos hosszát ellenőrzi. A forrás egész évekre kerekít."
+          },
+          "reform": {
+            "title": "Az 1582-es tíz nap",
+            "setting": "Minden 4. év szökőév, 1257 év 325-től.",
+            "reads": "A reformig a tavasz kezdete 10 nappal korábbra csúszott.",
+            "why": "A modellt a történelemmel veti össze. 9,55 napot ad; a forrás egész napokat mond, ezért 5 % eltérés megengedett."
+          },
+          "gregorian": {
+            "title": "A mai szabály hosszú távon",
+            "setting": "Mai szabály, 3300 év 2000-től.",
+            "reads": "US Naval Observatory: csak mintegy 3300 év után tér el egy nappal a naptár és az évszakok járása.",
+            "why": "Itt évi 26 másodperc számít. A szabály kis hibája is azonnal feltűnne."
+          },
+          "march": {
+            "title": "A tavaszhoz mérve",
+            "setting": "Mai szabály, 365,24237 napos kör.",
+            "reads": "Wikipédia, „Gregorian calendar”: egy nap 7700 év alatt.",
+            "why": "Ugyanaz a szabály egy kissé eltérő évvel. A forrás két számjegyre kerekít."
+          },
+          "christmas": {
+            "title": "Karácsony nyáron",
+            "setting": "Nincs szökőév, 383 év 2000-től.",
+            "reads": "December 25. 186,24 nappal van a tavasz kezdete után, éppen az ősz előtt.",
+            "why": "Azt ellenőrzi, hogy a karácsony a megfelelő évben kerül-e át a nyárba.",
+            "step": "Március 21-től december 25-ig 279 nap van. 383 év után a tavasz 383 · 0,2422 = 92,76 nappal később kezdődik, marad 186,24. A tavasz és a nyár együtt 92,75 + 93,65 = 186,40 napig tart."
+          }
+        }
+      }
+    }
+  }
+}

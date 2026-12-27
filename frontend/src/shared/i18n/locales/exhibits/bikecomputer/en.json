@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bikecomputer": {
+      "at": {
+        "bicycle": "A small magnet sits on a spoke, a switch on the fork. At every turn of the wheel the magnet passes the switch once, and the little computer on the handlebar gets one click. That is all it is told.",
+        "here": "Here a bike rides evenly, brakes and stops. You watch the computer reckon, put on other tyres, type in the wrong circumference, and let it time the gap between clicks or count the clicks."
+      },
+      "view_wheel": "The front wheel with its magnet and switch, the computer's display beside it",
+      "view_ride": "The whole ride: true speed, display and clicks over time",
+      "view_methods": "What the display can show at each speed when it times or counts",
+      "play": {
+        "title": "Ride, brake, stand",
+        "hint": "Choose the tyre, the circumference typed in and the speed. The display has only the clicks and that circumference to go by.",
+        "caption": "The front wheel at half pace. Top right, the switch on the fork, enlarged: it closes while the magnet is beside it.",
+        "open": "switch open",
+        "closed": "switch closed: click",
+        "display": "display",
+        "truly": "truly",
+        "method": "The computer",
+        "method_time": "times the gap",
+        "method_count": "counts clicks",
+        "gate": "It counts for",
+        "tyre": "Tyre on the wheel (width-rim in mm)",
+        "correct": "Set it right",
+        "entered": "Circumference typed in",
+        "entered_hint": "How far the computer believes the wheel rolls in one turn. The tick marks the circumference of the tyre chosen.",
+        "speed": "Speed before braking",
+        "speed_hint": "The bike goes at this speed for four seconds, then it brakes.",
+        "clock": "Moment of the ride",
+        "clock_hint": "Drag through the ride. The motion pauses while you do.",
+        "period": "Time between two clicks",
+        "error": "Error from the circumference",
+        "hundred": "Counts for a true 100 km",
+        "step": "One more click adds",
+        "patience": "Waits for the next click",
+        "stop": "The bike stands after",
+        "zero": "The display stays at 0 after",
+        "status": {
+          "slow": "Even riding at {{truly}} km/h: the computer makes it less than 4.0 km/h and shows 0.",
+          "right": "Even riding: a click every {{period}} s, {{metres}} m each time. That makes {{display}} km/h, and that is how fast the bike goes.",
+          "close": "The circumference typed in is off by {{error}} %. On the rounded display it does not show: {{display}} km/h.",
+          "high": "The circumference typed in is too large: the display says {{display}} instead of {{truly}} km/h, {{error}} % too much.",
+          "low": "The circumference typed in is too small: the display says {{display}} instead of {{truly}} km/h, {{error}} % too little.",
+          "jump": "Number of clicks in {{gate}} s: {{fewest}} or {{most}}. The display can only say {{low}} or {{high}} km/h; the bike goes at {{truly}}.",
+          "even": "Number of clicks in {{gate}} s: always {{most}}. The display says {{high}} km/h; the bike goes at {{truly}}.",
+          "lag": "After braking the bike stands, and only {{lag}} s later does the display stay at 0."
+        }
+      },
+      "chart": {
+        "axis": "seconds since the start",
+        "caption": "Between two clicks (strokes below) the display stands still, even if the bike has long slowed down. The dashed line is the moment shown above."
+      },
+      "model": {
+        "answer": "The bike knows nothing of speed. It only notices when the wheel has gone round once more. With every turn the wheel rolls its circumference off on the road, which is a known distance. Distance over time is the speed.",
+        "switch": "The switch is often a reed switch: two thin metal tongues in a small glass tube that attract and touch each other in the magnet's field. Other sensors feel the magnetic field without moving parts:",
+        "rule": "The speed shown is the circumference typed in, divided by the time between two clicks.",
+        "example": "A wheel with a 25 mm tyre rolls 2.105 m in one turn. If it clicks every 0.379 s, the bike goes at 20 km/h.",
+        "share": "If the wheel really rolls another length, the display is wrong by exactly that share, at every speed and over every distance.",
+        "tyre": "Change from 25 to 28 mm tyres without typing anything in, and the wheel rolls 2.136 m a click while the computer goes on reckoning with 2.105. It shows 19.7 instead of 20 km/h, and for 100 km it counts only 98.5.",
+        "tables": "The circumference is usually read from a table. Two published tables give the same 25 mm tyre 2105 and 2146 mm, almost 2 % apart. How far the wheel really rolls also depends on the tyre's pressure and the rider's weight. To know it exactly, someone sits on the bike, the wheel rolls straight ahead for one turn, and the distance is measured.",
+        "silence": "Between two clicks the computer knows nothing. And when the bike stands, no click comes at all, not even one to say “stop”. It can only wait. The longer the silence, the slower the wheel must have been since the last click.",
+        "wait": "After this wait the wheel was on average slower than the lowest speed the computer shows. Then it shows 0.",
+        "lag": "For its bike computer Velo 9, CatEye gives 4.0 km/h as the lowest speed above nought. This page uses that and waits 1.9 s with this wheel. When the bike here brakes from 20 km/h, it already stands while the display still says 11.3 km/h for 0.66 s: the speed of the last whole turn.",
+        "count": "The other way: count the clicks for a fixed time. The number of clicks times the circumference, divided by the counting time, is a speed again, but only in whole clicks.",
+        "real": "What a given computer does between two clicks, its maker rarely says. It could also average over several turns: the display would then jitter less and lag more. This page shows the two simplest ways.",
+        "gps": "A device with GPS needs no circumference. It finds its place from the signals of satellites:"
+      },
+      "computed": {
+        "ride": "The ride is made up: four seconds at an even speed, then the bike brakes at 2 m/s² to a standstill, 16 s in all. It was going just as fast before. The last click before the start lies half a turn back.",
+        "reads": "To every click belongs a distance rolled. From it follows the moment: in the even ride by dividing, under braking from the formula for the braking distance.",
+        "display": "The display is made from the moments of the clicks: when timing, a new number at each click and a 0 after the wait; when counting, a new number at the end of each counting time. The browser reckons this without time steps.",
+        "left_out": "Not reckoned: a switch that bounces or misses a click, locked and skidding wheels, a winding track, the fineness of the clock, and how the circumference changes with pressure and load. The brake, the counting times and the moment of the first click are assumed."
+      },
+      "sweet": {
+        "trick": "The obvious way would be to count the clicks: so many in a second, times the circumference. But clicks come only whole. At 20 km/h there are 2 or 3 in a second, and the display would jump between 15.2 and 22.7 km/h. So the question is turned round: not how many clicks in a second, but how much time for one click. A clock divides far more finely than a handful of clicks.",
+        "axis": "true speed (km/h)",
+        "timed": "gap timed",
+        "counted": "counted for 1 s",
+        "caption": "A computer that counts for one second can only show the level steps. The dots: both possibilities at 20 km/h.",
+        "longer": "Counting for longer makes the steps finer and the display more sluggish. With 5 s the steps are 1.5 km/h, but once the bike has braked from 20 km/h it takes the model another 8.2 s until the display stays at 0."
+      },
+      "symbols": {
+        "V": "speed shown",
+        "Cset": "circumference typed in",
+        "T": "time between two clicks",
+        "v": "true speed",
+        "C": "true circumference: way per turn",
+        "tw": "wait until the 0",
+        "Vmin": "lowest speed shown",
+        "n": "number of clicks in the counting time",
+        "G": "counting time",
+        "sn": "distance rolled at the click",
+        "tn": "moment of the click",
+        "nth": "number of the click",
+        "tb": "start of braking, 4",
+        "a": "braking deceleration, 2"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bikecomputer": {
+          "ticks": {
+            "title": "Two time stamps from a wireless sensor",
+            "setting": "A circumference of 210.5 cm; 388 ticks of 1/1024 s pass between two clicks.",
+            "reads": "The chip maker's formula gives 20.0 km/h.",
+            "why": "Tests the basic rule on the page's own clicks."
+          },
+          "tables": {
+            "title": "Two tables, one tyre",
+            "setting": "The wheel rolls 2105 mm (CatEye), 2146 mm are typed in (German Wikipedia).",
+            "reads": "2146 over 2105: 1.95 % too much.",
+            "why": "Tests the error from the circumference. It lies within the one or two per cent quoted for such tables."
+          },
+          "course": {
+            "title": "Corrected on a measured course",
+            "setting": "A 28 mm tyre, 2136 mm, still 2105 mm in the computer; 100 km ridden.",
+            "reads": "True distance over distance shown, times the old circumference: 2136 mm.",
+            "why": "Tests the distance counted: the correction must give the true circumference back."
+          },
+          "slowest": {
+            "title": "The lowest speed",
+            "setting": "A wheel of 2.155 m and the lowest speed of CatEye's Velo 9, 4.0 km/h.",
+            "reads": "One turn then takes 1.94 s.",
+            "why": "Tests how long the computer waits for a click.",
+            "step": "Circumference over speed, 4.0 km/h being 4000 m in 3600 s. That the computer waits exactly this long is our reading of the maker's figure."
+          },
+          "whole": {
+            "title": "One click more",
+            "setting": "A wheel of 2.105 m, counted for one second.",
+            "reads": "One click more means 7.578 km/h more.",
+            "why": "Tests the steps when counting.",
+            "step": "A count is uncertain by up to one click. One click is 2.105 m, so in one second it is 2.105 m/s."
+          },
+          "standstill": {
+            "title": "The display lags",
+            "setting": "Braked from 20 km/h, the circumference of 2.105 m typed in correctly.",
+            "reads": "The display goes to 0 0.66 s after the standstill.",
+            "why": "Tests clicks, brake and wait together.",
+            "step": "Reckoned back from the standstill: the rest of the way after the last click takes 1.23 s, the wait is 1.89 s; the difference is left."
+          }
+        }
+      },
+      "symbols": {
+        "bikecomputer_V": "speed shown",
+        "bikecomputer_Cset": "circumference typed in",
+        "bikecomputer_tw": "wait until the 0",
+        "bikecomputer_C": "true circumference: way per turn",
+        "bikecomputer_Vmin": "lowest speed shown",
+        "bikecomputer_G": "counting time",
+        "bikecomputer_a": "braking deceleration, 2",
+        "bikecomputer_e": "error of the display, as a share",
+        "bikecomputer_C1": "corrected circumference",
+        "bikecomputer_d": "true distance",
+        "bikecomputer_dshown": "distance shown",
+        "bikecomputer_dV": "step of the display",
+        "bikecomputer_dt": "time from the standstill to the 0",
+        "bikecomputer_x": "way from the last click to the standstill"
+      }
+    }
+  }
+}

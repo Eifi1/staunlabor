@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "hattile": {
+      "at": {
+        "tile": "Imaginez un sol dont tous les carreaux ont la même forme : treize coins, un peu comme un chapeau. Certains sont retournés en miroir ; il n’y a pas d’autre différence. La page calcule ce sol et le pose.",
+        "foil": "Sur le sol se trouve un film transparent avec le même motif. Avec le carrelage d’une salle de bains, il suffit de le glisser d’un carreau et tout coïncide à nouveau.",
+        "try": "Faites grandir le sol, glissez le film et cherchez un endroit où il coïncide à nouveau tout entier."
+      },
+      "view_floor": "Le sol de chapeaux vu d’en haut, avec le film par-dessus",
+      "play": {
+        "title": "Poser et glisser",
+        "hint": "Tirez la poignée ronde : le film saute d’une place à l’autre. Les chapeaux du film qui tombent exactement sur un chapeau sont remplis de couleur.",
+        "grow": "Poser la suite",
+        "shrink": "Retirer",
+        "steps": "Étapes",
+        "steps_hint": "Chaque étape pose de nouveaux chapeaux autour des anciens, qui ne bougent pas. Le plus grand sol compte 7921 chapeaux.",
+        "columns": "Film vers la droite",
+        "columns_hint": "Le film ne saute qu’aux places où un chapeau peut tomber sur un autre. Un pas vers la droite fait 3 petits côtés du chapeau, un pas vers le haut 3,46. À chaque pas de côté, le film se décale en outre d’une demi-rangée, tour à tour vers le haut et en retour.",
+        "rows": "Film vers le haut",
+        "good": "Bon endroit suivant",
+        "back": "Film en place",
+        "grip": "Poignée du film",
+        "colours": "Les couleurs montrent",
+        "zoom": "Agrandissement",
+        "zoom_hint": "Agrandit le milieu du sol. La poignée peut sortir de l’image ; les curseurs déplacent toujours le film.",
+        "caption_hands": "Les chapeaux en miroir sont dispersés, chacun entouré de chapeaux ordinaires.",
+        "caption_turns": "Chaque couleur est l’une des six directions des chapeaux ordinaires. Les semblables forment de longues chaînes.",
+        "caption_foil": "Seuls comptent les chapeaux du film posés tout entiers sur le sol.",
+        "plain": "Chapeaux ordinaires",
+        "mirrored": "Chapeaux en miroir",
+        "foil": "Film",
+        "fits": "Tombe juste",
+        "hats": "Chapeaux",
+        "ratio": "Ordinaires par chapeau en miroir",
+        "length": "Déplacement (petits côtés)",
+        "inside": "Tout entiers sur le sol",
+        "matched": "Dont exactement sur un chapeau",
+        "share": "Part qui coïncide",
+        "colours_of": {
+          "hands": "En miroir",
+          "turns": "Directions"
+        },
+        "status": {
+          "grown": "{{hats}} chapeaux, dont {{mirrored}} en miroir : {{ratio}} ordinaires pour un en miroir.",
+          "moved": "Déplacé de {{length}} petits côtés du chapeau : des {{inside}} chapeaux du film posés tout entiers sur le sol, {{matched}} coïncident, soit {{share}} %.",
+          "away": "Plus aucun chapeau du film n’est tout entier sur le sol.",
+          "rim": "Chapeaux du film tout entiers sur le sol : {{inside}}, et cela coïncide. Si peu, au bord, ne dit rien du sol entier."
+        }
+      },
+      "trick": {
+        "axis_share": "Chapeaux qui coïncident (%)",
+        "axis_length": "Déplacement (petits côtés du chapeau)",
+        "whole": "tous",
+        "caption": "Les bons endroits sur le sol de 7921 chapeaux : chacun coïncide mieux que tout déplacement plus court, aucun ne coïncide tout entier."
+      },
+      "model": {
+        "tile": "Le chapeau est fait de huit cerfs-volants égaux. On en obtient six en découpant un hexagone régulier de son centre aux milieux de ses côtés. Les côtés du chapeau mesurent 1, 2 et √3 ; celui de longueur 2 compte pour deux de longueur 1.",
+        "area": "L’aire d’un carreau de ce type, de côtés a et b. Pour le chapeau, ce sont huit cerfs-volants d’aire √3 chacun.",
+        "grow": "Quatre petits groupes de chapeaux s’assemblent en quatre plus grands du même genre, et ceux-ci en de plus grands encore. La page commence par un groupe de quatre chapeaux, dont un en miroir ; les quatre étapes les portent à 25, 169, 1156 et 7921.",
+        "rules": "Il y a plus simple pour compter : on réunit chaque chapeau en miroir et un voisin déterminé en une paire. À chaque étape, une paire devient une paire et cinq chapeaux seuls, et un chapeau seul une paire et six chapeaux seuls.",
+        "pairs": "Les paires et les chapeaux seuls après l’étape suivante.",
+        "limit": "À la longue, tout grandit à chaque étape du même facteur x, la plus grande solution de l’équation. C’est aussi le nombre de chapeaux ordinaires pour un en miroir.",
+        "fraction": "φ⁴ n’est pas une fraction de nombres entiers. Un sol qui se répète est fait de cellules égales, et le rapport de ses chapeaux serait celui d’une cellule, une fraction. Un sol qui grandit sans fin selon ces règles ne peut donc pas se répéter.",
+        "proof": "Pourrait-on poser les chapeaux selon d’autres règles ? Non : tout sol de chapeaux sans trou obéit à celles-ci, les découvreurs l’ont démontré à l’aide de l’ordinateur. La page reprend cette démonstration, elle ne la refait pas."
+      },
+      "computed": {
+        "grid": "Tous les coins des chapeaux se trouvent sur un réseau de triangles équilatéraux de côté 1. Chaque coin est donc donné par deux nombres entiers, et rien n’est arrondi quand on tourne, retourne ou déplace un chapeau.",
+        "turn": "Un coin comme nombre complexe ; une rotation de 60° et une réflexion changent des nombres entiers en nombres entiers.",
+        "parts": "La place des parties d’un groupe figure dans un tableau pour chacune des quatre étapes, car les grands groupes ne sont pas des agrandissements exacts des petits. Le tableau a été calculé d’après la construction des découvreurs, en fractions exactes. Un test vérifie qu’aucun cerf-volant n’est couvert deux fois et qu’il ne reste aucun trou.",
+        "foil": "Un chapeau du film coïncide si un chapeau de même rotation se trouve à la même place, en miroir ou non comme lui. Ceux qui dépassent du bord ne comptent pas.",
+        "share": "La part des chapeaux qui coïncident.",
+        "left_out": "Laissés de côté : la démonstration ; la pose à la main, avec ses impasses ; un film que l’on tournerait aussi ; et tout ce qui se trouverait hors du morceau posé. Ce que la page compte vaut pour ce morceau."
+      },
+      "sweet": {
+        "answer": "Oui. Le chapeau couvre le sol sans trou aussi loin qu’on veut, et aucun déplacement ne superpose le motif entier à lui-même. David Smith a trouvé la forme en 2022 ; il l’a démontré en 2023 avec Joseph Samuel Myers, Craig Kaplan et Chaim Goodman-Strauss. Le film ne peut que le montrer, pas le démontrer.",
+        "nearly": "Il s’en approche pourtant sans cesse. Sur le plus grand sol, 8 % des chapeaux coïncident après 3,5 petits côtés, 38 % après 12,5, déjà 77 % après 55,7 et même 92 % après 145,6. À partir du quatrième bon endroit, sur ce sol, chaque suivant est environ 1,6 fois plus loin que le précédent, à peu près le nombre d’or. C’est relevé ici, pas démontré.",
+        "pieces": "Des morceaux du motif reviennent en revanche souvent : les 25 premiers chapeaux se retrouvent 32 fois dans la même direction sur le plus grand sol, les 169 premiers sept fois. Seul l’ensemble ne revient jamais.",
+        "spectre": "Le chapeau a un défaut : environ un sur huit est en miroir, et un carreau émaillé ne se retourne pas. En 2023 encore, les quatre mêmes ont trouvé une forme parente qui se passe de son image, le « spectre » : on ne fait que la tourner et la déplacer, et son motif ne se répète jamais non plus.",
+        "penrose": "Avec deux formes au lieu d’une, on y était arrivé bien plus tôt :"
+      },
+      "symbols": {
+        "A": "aire du carreau (petit côté au carré)",
+        "a": "petit côté du chapeau, ici 1",
+        "b": "grand côté du chapeau, ici √3",
+        "p": "paires d’un chapeau en miroir et de son voisin après n étapes",
+        "s": "chapeaux seuls après n étapes",
+        "n": "nombre d’étapes",
+        "x": "croissance par étape à la longue",
+        "phi": "nombre d’or, 1,618…",
+        "z": "un coin comme nombre complexe",
+        "xy": "nombres entiers",
+        "zeta": "un pas de longueur 1, tourné de 60°",
+        "zbar": "le coin réfléchi par rapport à l’horizontale",
+        "q": "part qui coïncide",
+        "T": "chapeaux du film exactement sur un chapeau",
+        "N": "chapeaux du film tout entiers sur le sol"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hattile": {
+          "area": {
+            "title": "L’aire : 8√3",
+            "setting": "Le sol tel qu’il commence.",
+            "reads": "Smith et les autres : un carreau de côtés a et b a pour aire √3(2a² + √3ab + b²), et le chapeau est celui où a = 1 et b = √3.",
+            "why": "Vérifie les treize coins de la page : ils donnent l’aire 13,856, exactement huit cerfs-volants. Un coin faux la changerait."
+          },
+          "laid": {
+            "title": "Rien n’est posé deux fois",
+            "setting": "Quatre étapes, 7921 chapeaux.",
+            "reads": "Smith et les autres : les chapeaux portés par leurs groupes s’assemblent sans trou ni chevauchement.",
+            "why": "Vérifie le tableau de la page : 7921 chapeaux couvrent 63 368 cerfs-volants différents, huit par chapeau. Si un seul était couvert deux fois, il y en aurait moins."
+          },
+          "growth": {
+            "title": "Une étape : φ⁴ fois plus",
+            "setting": "Quatre étapes, 7921 chapeaux.",
+            "reads": "Smith et les autres : à la longue, chaque étape multiplie l’aire par φ⁴.",
+            "why": "Vérifie la croissance : de la troisième à la quatrième étape 7921/1156 = 6,8521, attendu 6,8541. Le facteur de la source est une limite ; un millième est admis."
+          },
+          "mirrored": {
+            "title": "Ordinaires par chapeau en miroir : φ⁴",
+            "setting": "Quatre étapes, 7921 chapeaux.",
+            "reads": "Smith et les autres : une paire de deux chapeaux est remplacée par une paire et cinq chapeaux, un chapeau seul par une paire et six chapeaux.",
+            "why": "Vérifie combien de chapeaux sont en miroir : 6912 ordinaires pour 1009 en miroir, 6,8503, attendu 6,8541. Les règles valent pour le sol sans fin et celui-ci a un bord ; un millième est admis.",
+            "step": "La source ne donne pas ce rapport. L’étape : chaque paire contient exactement un chapeau en miroir. On applique les deux règles jusqu’à ce que le rapport ne change plus ; p paires et s chapeaux seuls contiennent p chapeaux en miroir et p + s ordinaires."
+          },
+          "shell": {
+            "title": "Trois voisins autour de chaque chapeau en miroir",
+            "setting": "Quatre étapes, 7921 chapeaux.",
+            "reads": "Smith et les autres : chaque chapeau en miroir se trouve dans une coque de trois ordinaires ; ces coques sont toutes pareilles et ne se chevauchent pas.",
+            "why": "Vérifie la place des chapeaux : autour des 1009 en miroir, les trois voisins sont là où ils doivent être, 3027 chapeaux différents. S’il en manquait un, la part serait inférieure à 1."
+          },
+          "ways": {
+            "title": "Six directions",
+            "setting": "Deux étapes, 169 chapeaux.",
+            "reads": "Smith et les autres : les chapeaux suivent le réseau des cerfs-volants, les ordinaires ont donc six directions.",
+            "why": "Vérifie les rotations : parmi 169 chapeaux seulement, les six apparaissent, et aucune autre."
+          }
+        }
+      },
+      "symbols": {
+        "hattile_A": "aire du carreau (petit côté au carré)",
+        "hattile_a": "petit côté, ici 1",
+        "hattile_b": "grand côté, ici √3",
+        "hattile_K": "cerfs-volants différents couverts",
+        "hattile_N": "chapeaux",
+        "hattile_Nn": "chapeaux après n étapes",
+        "hattile_phi": "nombre d’or, 1,618…",
+        "hattile_ps": "paires et chapeaux seuls",
+        "hattile_next": "paires et chapeaux seuls après l’étape suivante",
+        "hattile_H": "chapeaux ordinaires différents dans les coques",
+        "hattile_M": "chapeaux en miroir",
+        "hattile_W": "directions des chapeaux ordinaires"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "juggling": {
+      "view_scene": "Deux mains qui jonglent, vues de face, avec une échelle à partir des mains",
+      "view_ladder": "Les lancers en arcs au-dessus des temps",
+      "view_chart": "Hauteur des lancers pour trois à neuf balles",
+      "at": {
+        "juggler": "Quelqu’un jongle : deux mains lancent à tour de rôle, et il y a plus de balles en jeu que de mains. Ce qu’aucune main ne tient doit être en l’air.",
+        "you": "Vous choisissez une suite de chiffres. Chaque chiffre est un lancer et dit au bout de combien de temps cette balle est relancée. 3 est la figure ordinaire à trois balles, 5 celle à cinq.",
+        "real": "Dans le modèle, le rythme et les lancers sont parfaitement réguliers. Une personne s’écarte et corrige au lancer suivant. Selon Beek et Lewbel, on apprend souvent trois balles en quelques heures ou jours, cinq en quelques mois ou années."
+      },
+      "play": {
+        "title": "Deux mains, beaucoup de balles",
+        "hint": "Choisissez d’abord 3, puis 5. Ou tapez votre propre suite et voyez si elle marche.",
+        "caption": "De face, à l’échelle ; seules les balles sont un peu trop grandes. En tirets : la hauteur du lancer le plus haut au-dessus des mains.",
+        "rows": "Suite",
+        "own": "Votre suite",
+        "own_hint": "1 à 7 chiffres. 0 : main vide, 1 : passer à l’autre main, 2 : garder, dès 3 : lancer. Les impairs vont à l’autre main, les pairs à la même.",
+        "at": "Temps",
+        "at_hint": "Nombre de temps écoulés depuis le premier lancer.",
+        "rate": "Lancers par main",
+        "rate_hint": "Tiemann et Magnusson jugent 2,5 par seconde typique. Des mains plus rapides se contentent de lancers plus bas.",
+        "dwell": "Balle en main",
+        "dwell_hint": "Part du temps où une main tient une balle ; Beek a mesuré environ 50 à 80 %. Au même rythme, une balle tenue plus longtemps vole moins longtemps et moins haut.",
+        "status": {
+          "works": "La suite marche. Balles : {{balls}}. Lancer le plus haut : le {{top}}, {{height}} cm au-dessus des mains.",
+          "low": "La suite marche. Balles : {{balls}}. Aucune ne doit voler : on les garde ou on les passe d’une main à l’autre.",
+          "none": "Rien que des mains vides : cette suite n’a besoin d’aucune balle.",
+          "crash": "La suite échoue : au temps {{beat}}, {{landing}} balles arrivent ensemble dans la même main.",
+          "gap": "La suite échoue : au temps {{beat}}, la main devrait être vide, mais une balle y arrive."
+        },
+        "tile": {
+          "balls": "Balles",
+          "mean": "Moyenne des chiffres : {{mean}}",
+          "height": "Lancer le plus haut",
+          "times": "Face au 3",
+          "times_note": "la hauteur du lancer 3",
+          "flight": "Temps de vol",
+          "hold": "Temps en main",
+          "empty": "Main vide",
+          "launch": "Vitesse de départ",
+          "aim": "1° d’écart",
+          "aim_note": "distance à la main"
+        }
+      },
+      "table": {
+        "throw": "Lancer",
+        "place": "Place",
+        "lands": "arrive en",
+        "caption": "Lancer plus place, comptés à partir de 0 ; passé la fin, on reprend au début. Si aucune place d’arrivée ne revient, la suite marche."
+      },
+      "ladder": {
+        "caption": "Chaque arc est une balle, d’un lancer au suivant. Chiffres du haut : lancers, du bas : temps. Point plein : main droite, vide : gauche."
+      },
+      "model": {
+        "intro": "Une main est tour à tour pleine et vide, une balle tour à tour en main et en l’air. Claude Shannon a comparé les deux points de vue. Si tous les lancers sont pareils, il en sort un calcul simple.",
+        "shannon": "Temps de vol plus temps en main, fois le nombre de mains, égale temps vide plus temps en main, fois le nombre de balles.",
+        "flight": "Un lancer de chiffre n est relancé après n temps. À la fin, la balle reste en main le temps de tenue ; le reste, elle vole. Cela vaut dès n = 3.",
+        "numbers": "Avec 2,5 lancers par main et par seconde, un temps dure 0,2 s. Si la main est pleine la moitié du temps, elle tient 0,2 s et reste vide 0,2 s. Trois balles volent alors 0,4 s, cinq 0,8 s.",
+        "height": "La moitié du temps de vol, la balle monte ; l’autre moitié, elle retombe. Un temps de vol double veut donc dire une hauteur quadruple.",
+        "height_numbers": "0,4 s donnent 20 cm, 0,8 s donnent 78 cm. Si la main est pleine les deux tiers du temps, c’est 14 et 66 cm : 4,8 fois plus haut.",
+        "rows_intro": "On peut mélanger les lancers, mais toutes les suites ne marchent pas. Jamais deux balles ne doivent arriver ensemble dans la même main.",
+        "rule": "Au chiffre de chaque lancer, on ajoute sa place dans la suite. Le reste de la division par la longueur de la suite est la place d’arrivée, et deux lancers ne doivent jamais avoir la même.",
+        "mean": "Si la suite marche, il lui faut autant de balles que la moyenne de ses chiffres.",
+        "rows_numbers": "441 arrive aux places 1, 2 et 0 et demande trois balles. 543 a pour moyenne 4, mais les trois lancers arrivent à la place 2 : la moyenne seule ne suffit pas. Les mêmes lancers en 534 marchent.",
+        "tapping": "La précision avec laquelle on tient un rythme, une autre expérience la montre :"
+      },
+      "computed": {
+        "system": "L’ordinateur joue la suite temps par temps. Si une balle est prête, elle est lancée ; sinon, la main en prend une nouvelle. Il compte ainsi les balles au lieu de se fier à la moyenne. Pour toutes les suites jusqu’à trois chiffres, nous avons vérifié que les deux concordent.",
+        "ratio": "Cinq balles contre trois au même rythme ; k est la part du temps où la main est pleine. Pour k = 1/2 on trouve 4, pour k = 2/3 on trouve 4,84. Ce ne serait 2,8 que si les mains ne tenaient pas du tout les balles.",
+        "aim": "C’est à cette distance de la main que retombe un lancer voulu vertical et dévié du petit angle δ.",
+        "aim_numbers": "Au rythme de départ de la page, un degré fait 1,4 cm avec trois balles et 5,5 cm avec cinq.",
+        "assumed": "Le rythme et le temps en main du départ sont les valeurs que Tiemann et Magnusson jugent typiques. L’écart des mains et la durée du passage d’une main à l’autre sont choisis par nous ; ils ne changent rien aux hauteurs.",
+        "left_out": "Ne sont pas calculés : l’air, les chocs en vol, les écarts et corrections d’une personne, ni les lancers de plusieurs balles à la fois."
+      },
+      "sweet": {
+        "trick": "On jongle avec cinq balles en lançant plus haut. La hauteur, c’est du temps : si la main est pleine la moitié du temps, chaque balle doit, au même rythme, voler deux fois plus longtemps qu’avec trois, et deux fois plus longtemps veut dire quatre fois plus haut, dans le modèle 78 au lieu de 20 cm. Si la main tient les balles plus longtemps, le rapport grandit encore.",
+        "price": "Cela a son prix : un degré d’écart retombe à 5,5 au lieu de 1,4 cm de la main. Qui ne veut pas lancer plus haut doit, à part de tenue égale, lancer deux fois plus vite, 5 fois au lieu de 2,5 par main et par seconde.",
+        "learn": "Comme préparation aux cinq balles, Beek et Lewbel citent la suite 5551. Elle ne demande que quatre balles, mais trois lancers sur quatre sont déjà aussi hauts qu’avec cinq."
+      },
+      "chart": {
+        "caption": "Hauteur nécessaire au-dessus des mains : 2,5 lancers par main et par seconde, la main pleine la moitié du temps.",
+        "balls": "Nombre de balles",
+        "height": "Hauteur en cm"
+      },
+      "symbols": {
+        "F": "temps de vol d’une balle",
+        "D": "temps qu’une balle passe en main",
+        "V": "temps où une main est vide",
+        "H": "nombre de mains",
+        "N": "nombre de balles",
+        "tau": "un temps, d’un lancer au suivant",
+        "h": "hauteur du lancer au-dessus de la main",
+        "g": "accélération de la pesanteur",
+        "a": "chiffre du lancer à la place i",
+        "i": "place dans la suite, comptée à partir de 0",
+        "k": "part du temps où une main est pleine",
+        "h5": "hauteur avec cinq balles",
+        "h3": "hauteur avec trois balles",
+        "n": "chiffre du lancer : nombre de temps avant que la balle soit relancée",
+        "j": "une autre place dans la suite",
+        "p": "longueur de la suite",
+        "mod": "reste de la division par p",
+        "dx": "distance à la main",
+        "delta": "angle dont le lancer dévie"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "juggling_F": "temps de vol d’une balle",
+        "juggling_D": "temps qu’une balle passe en main",
+        "juggling_V": "temps où une main est vide",
+        "juggling_H": "nombre de mains",
+        "juggling_N": "nombre de balles",
+        "juggling_tau": "un temps, d’un lancer au suivant",
+        "juggling_h": "hauteur du lancer au-dessus de la main",
+        "juggling_g": "accélération de la pesanteur",
+        "juggling_a": "chiffre du lancer à la place i",
+        "juggling_i": "place dans la suite, comptée à partir de 0",
+        "juggling_k": "part du temps où une main est pleine",
+        "juggling_h5": "hauteur avec cinq balles",
+        "juggling_h3": "hauteur avec trois balles"
+      },
+      "cases": {
+        "juggling": {
+          "two_inches": {
+            "title": "Le 2 lancé",
+            "setting": "Suite 2 : 2,5 lancers par main et par seconde, main pleine la moitié du temps.",
+            "reads": "Tiemann et Magnusson (1991) : un 2 lancé ne monterait que de deux pouces, 5,1 cm.",
+            "why": "Vérifie le temps de vol et la hauteur sur un chiffre de la source. Le modèle donne 4,9 cm ; la source arrondit. Sur la page, le 2 est gardé en main, comme d’habitude."
+          },
+          "twice": {
+            "title": "Deux fois plus longtemps en l’air",
+            "setting": "Suite 3 : 2,5 lancers par main et par seconde, main pleine la moitié du temps.",
+            "reads": "Beek et Lewbel (1995) : avec trois balles, une balle peut passer en l’air jusqu’à deux fois plus de temps qu’en main.",
+            "why": "Vérifie le vol par rapport à la tenue, avec la plus courte que Beek ait mesurée, environ la moitié du temps."
+          },
+          "shannon": {
+            "title": "Le théorème de Shannon",
+            "setting": "Suite 3 : 2,5 lancers par main et par seconde, main pleine les trois quarts du temps.",
+            "reads": "Wikipédia fait le calcul : (3 + 3) · 2 = (1 + 3) · 3. Vol et tenue sont égaux, trois quarts d’un cycle de la main de 0,4 s, soit 0,3 s.",
+            "why": "Vérifie le temps de vol sur un exemple calculé du théorème."
+          },
+          "higher": {
+            "title": "Cinq contre trois",
+            "setting": "Suite 5 : 2,5 lancers par main et par seconde, main pleine les deux tiers du temps.",
+            "reads": "D’après le théorème de Shannon et la chute libre : 4,84 fois la hauteur avec trois balles.",
+            "why": "Vérifie la réponse de la page pour une part de tenue que Beek a souvent observée.",
+            "step": "Compté en cycles de la main, le temps de vol est N/2 − 2/3 : 11/6 avec cinq balles, 5/6 avec trois. La hauteur croît avec le carré : (11/5)² = 4,84."
+          },
+          "three_balls": {
+            "title": "45141 demande trois balles",
+            "setting": "Suite 45141 : 2,5 lancers par main et par seconde, main pleine la moitié du temps.",
+            "reads": "Beek et Lewbel (1995) : (4 + 5 + 1 + 4 + 1)/5, soit trois balles.",
+            "why": "Compare la moyenne aux balles que l’ordinateur compte en jouant la suite."
+          },
+          "together": {
+            "title": "543 échoue",
+            "setting": "Suite 543 : 2,5 lancers par main et par seconde, main pleine la moitié du temps.",
+            "reads": "Wikipédia : 543 a pour moyenne entière 4, mais ses trois lancers arrivent au même moment.",
+            "why": "Vérifie que le modèle repère l’échec et compte les balles qui se rencontrent."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "bombtest": {
+      "view_chain": "Due binari orizzontali con divisori di fascio in mezzo, due rivelatori a destra e un fotone in viaggio",
+      "view_tally": "Barre: come sono finiti finora i fotoni, con un trattino alla quota attesa",
+      "view_efficiency": "Curve: quota dei sensori trovati senza farli scattare, con 2 fino a 50 divisori di fascio",
+      "at": {
+        "ways": "Un singolo fotone, la più piccola porzione di luce, arriva a un divisore di fascio. È uno specchio che lascia passare una parte della luce. Dietro ci sono due binari. Un secondo divisore li riunisce, e a ciascuna delle due uscite c’è un rivelatore che fa clic quando arriva un fotone.",
+        "sensor": "Con i due binari liberi fa clic solo il rivelatore chiaro, quello scuro tace. Il montaggio è regolato così. Ma nel binario in basso può esserci un sensore. Inghiotte ogni fotone che trova e scatta. Nel 1993 Avshalom Elitzur e Lev Vaidman immaginarono al suo posto una bomba.",
+        "guess": "Prima provi a indovinare: si può scoprire se il sensore c’è senza farlo scattare?"
+      },
+      "play": {
+        "title": "Inviare fotoni",
+        "hint": "Osservi qualche fotone, poi ne mandi cento in una volta. Dopo, tolga il sensore.",
+        "many": "Altri cento fotoni",
+        "way": "Nel binario in basso",
+        "ways": {
+          "sensor": "un sensore",
+          "empty": "niente"
+        },
+        "splitters": "Numero di divisori",
+        "splitters_hint": "Più ce ne sono, meno luce ciascuno lascia passare nell’altro binario. Con i binari liberi e senza perdita arriva comunque sempre tutto in basso.",
+        "loss": "Perdita per tratto",
+        "loss_hint": "Tanti fotoni si perdono da un divisore al successivo, per esempio sugli specchi.",
+        "caption": "L’area dei punti mostra la probabilità di trovare il fotone in quel binario. Con più di due divisori il percorso è srotolato: il fotone ripassa sempre accanto allo stesso sensore. Se è scattato, viene sostituito per il fotone successivo.",
+        "tally_caption": "Così sono finiti finora i fotoni. Il trattino mostra la quota che il modello si aspetta.",
+        "dark_tile": "Clic al rivelatore scuro",
+        "swallowed_tile": "Il sensore scatta",
+        "efficiency_tile": "Trovato prima che scatti",
+        "crossing_tile": "Luce che un divisore lascia passare nell’altro binario",
+        "status": {
+          "none": "Nessun fotone è ancora arrivato.",
+          "empty": "Fotoni finora: {{sent}}. Nessun clic al rivelatore scuro, perché i due binari sono liberi.",
+          "quiet": "Fotoni finora: {{sent}}. Ancora nessun clic al rivelatore scuro.",
+          "found": "Fotoni finora: {{sent}}. Clic al rivelatore scuro: {{dark}}. Ognuno tradisce il sensore senza averlo fatto scattare."
+        }
+      },
+      "scene": {
+        "sensor": "sensore",
+        "dark": "rivelatore scuro",
+        "bright": "rivelatore chiaro"
+      },
+      "ends": {
+        "dark": "Clic al rivelatore scuro",
+        "bright": "Clic al rivelatore chiaro",
+        "swallowed": "Inghiottito dal sensore",
+        "lost": "Perso per strada"
+      },
+      "trick_chart": {
+        "share": "Trovato prima che scatti, in %",
+        "splitters": "Numero di divisori di fascio",
+        "half": "due disuguali: al massimo",
+        "lossless": "senza perdita",
+        "loss": "{{loss}} % di perdita",
+        "caption": "Si mandano fotoni finché il rivelatore scuro fa clic o il sensore scatta. Le curve mostrano quanto spesso il rivelatore arriva per primo. Tratteggiato: il limite con solo due divisori, se si sceglie liberamente quanta luce lasciano passare."
+      },
+      "model": {
+        "intro": "Il modello descrive il fotone con due numeri, uno per ogni binario. Il loro quadrato è la probabilità di trovarlo lì.",
+        "crossing": "Tanta luce lascia passare un divisore nell’altro binario. Con due divisori è la metà, con 50 solo lo 0,1 %.",
+        "empty": "Con i binari liberi i divisori si sommano: N volte α dà 90°. Se nulla si perde, ogni fotone finisce al rivelatore chiaro.",
+        "dark": "Con il sensore il fotone deve restare N volte nel binario in alto e non perdersi su N−1 tratti. Con due divisori senza perdita risulta un quarto, con 20 è l’88 %.",
+        "swallowed": "Su ogni tratto il sensore può trovare il fotone, se a quel punto è ancora in viaggio. Le probabilità di tutti i tratti si sommano.",
+        "efficiency": "Se si mandano fotoni finché il rivelatore scuro fa clic o il sensore scatta, questa è la probabilità che il clic arrivi prima.",
+        "touch": "La luce non ha davvero toccato il sensore? Non ha inghiottito nulla, altrimenti nessun rivelatore avrebbe fatto clic. Ma si discute se si possa dire «senza contatto». Gli stessi Elitzur e Vaidman scrissero che dipende da come si interpreta la fisica quantistica. Una cosa è chiara: il sensore agisce solo perché potrebbe togliere il fotone dal binario inferiore. Se lo lasciasse passare immutato, il rivelatore scuro resterebbe muto.",
+        "history": "Nel 1994 Paul Kwiat, Harald Weinfurter, Anton Zeilinger e Thomas Herzog provarono l’idea con fotoni singoli. Al posto di un sensore c’era un piccolo specchio che portava a un altro rivelatore. Lì finì circa la metà dei fotoni, al rivelatore scuro circa un quarto."
+      },
+      "computed": {
+        "system": "La pagina calcola di divisore in divisore e porta con sé i due numeri. All’inizio quello in alto è uno e quello in basso zero.",
+        "step": "Un divisore ruota i due numeri dell’angolo α. È il segno meno a permettere che alcune parti si annullino.",
+        "sensor": "Poi viene il sensore. Gli si attribuisce la probabilità del binario in basso. Se non trova nulla, il fotone è tutto in alto, e i due numeri tornano a uno e zero. La perdita colpisce allo stesso modo i due binari.",
+        "photons": "Come finisce un singolo fotone lo decide un numero a caso. Per questo il conteggio si scosta dalla quota attesa.",
+        "left_out": "È tralasciato ciò che disturba gli apparecchi veri: binari di lunghezza diversa, divisori imprecisi e rivelatori che mancano un fotone o fanno clic senza. Un vero rivelatore scuro non tace mai del tutto. Manca anche un sensore che lasci passare un po’ di luce."
+      },
+      "sweet": {
+        "answer": "In questo senso sì: se il rivelatore scuro fa clic, il sensore c’è, perché con i binari liberi non lo fa mai. E il sensore non ha trovato il fotone. Altrimenti l’avrebbe inghiottito e nessun rivelatore avrebbe fatto clic.",
+        "waves": "Con i binari liberi, qualcosa arriva da entrambi al secondo divisore. All’uscita scura le parti si annullano, come la cresta e il cavo di un’onda. Il sensore toglie la parte in basso. A quella in alto manca allora la controparte, e il rivelatore scuro può fare clic.",
+        "price": "Con due divisori uguali questo ha un prezzo: per metà dei fotoni il sensore scatta, e solo un quarto fa clic al rivelatore scuro. Chi manda fotoni finché succede una delle due cose trova un terzo dei sensori prima che scattino. Con due disuguali si arriva quasi alla metà.",
+        "chain": "Più divisori aiutano. Ognuno lascia passare poca luce nel binario in basso, e ogni volta che il sensore non trova nulla il fotone ricomincia tutto in alto. Con 20 si trova l’89 % dei sensori prima che scattino, con 50 il 95 %.",
+        "real": "Questo vale finché nulla si perde. Con il 5 % di perdita per tratto, in questo modello il meglio sono 32 divisori, con l’83,5 %. Oltre peggiora, perché per un clic il fotone deve fare tutta la strada. Nel 1999 Kwiat e i suoi colleghi misurarono fino a 74,4 ± 1,2 %. Tenendo conto anche dei fotoni che i loro rivelatori mancavano, restava nel caso migliore il 62,9 ± 1,3 %.",
+        "zeno_link": "Che guardare possa trattenere un processo lo mostra anche:",
+        "electrons_link": "Particelle che arrivano una alla volta eppure si annullano:"
+      },
+      "symbols": {
+        "N": "numero di divisori di fascio",
+        "alpha": "rotazione per divisore",
+        "q": "quota che un divisore lascia passare nell’altro binario",
+        "PH": "probabilità di un clic al rivelatore chiaro, con i binari liberi",
+        "PD": "probabilità di un clic al rivelatore scuro",
+        "PS": "probabilità che il sensore scatti",
+        "T": "quota che supera un tratto",
+        "k": "numero del tratto",
+        "eta": "quota dei sensori trovati prima che scattino",
+        "before": "numeri del binario in alto e di quello in basso prima del divisore",
+        "after": "gli stessi numeri dopo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bombtest": {
+          "quarter": {
+            "title": "Clic al rivelatore scuro: un quarto",
+            "setting": "Sensore sulla strada, due divisori, nessuna perdita.",
+            "reads": "Il fotone deve restare due volte nel binario in alto, ogni volta con probabilità ½.",
+            "why": "Verifica il numero indicato da Elitzur e Vaidman nel 1993."
+          },
+          "half": {
+            "title": "Il sensore scatta: la metà",
+            "setting": "Sensore sulla strada, due divisori, nessuna perdita.",
+            "reads": "Il primo divisore manda la metà nel binario in basso.",
+            "why": "Verifica il prezzo del montaggio semplice."
+          },
+          "third": {
+            "title": "Trovato prima che scatti: un terzo",
+            "setting": "Sensore sulla strada, due divisori, nessuna perdita.",
+            "reads": "Con ogni fotone è un quarto, e un quarto resta aperto per il successivo.",
+            "why": "Verifica che cosa risulta se si mandano fotoni finché la questione è decisa."
+          },
+          "six": {
+            "title": "Sei divisori: 66,0 %",
+            "setting": "Sensore sulla strada, sei divisori, nessuna perdita.",
+            "reads": "Sei volte il fotone deve restare in alto, ogni volta con probabilità cos² 15°.",
+            "why": "Verifica il calcolo di divisore in divisore con la formula chiusa di Paul Kwiat."
+          },
+          "empty": {
+            "title": "Niente sulla strada: tutto al rivelatore chiaro",
+            "setting": "Binari liberi, sei divisori, nessuna perdita.",
+            "reads": "Tutti i fotoni arrivano al rivelatore chiaro, nessuno a quello scuro.",
+            "why": "Verifica ciò su cui poggia tutta la prova: senza sensore il rivelatore scuro non fa mai clic."
+          },
+          "loss": {
+            "title": "Con il 5 % di perdita: 83,5 %",
+            "setting": "Sensore sulla strada, 32 divisori, 5 % di perdita per tratto.",
+            "reads": "Tanti sensori si trovano prima che scattino, con il numero migliore di divisori.",
+            "why": "Verifica la perdita, che impedisce che più divisori siano sempre meglio.",
+            "step": "La fonte conta i giri: in ognuno il fotone incontra il sensore e la perdita. Qui tra N divisori ci sono solo N−1 tratti. Perciò N−1 sta con la perdita e con il sensore, e per il clic si aggiunge ancora una volta l’ultimo divisore."
+          }
+        }
+      },
+      "symbols": {
+        "bombtest_PD": "probabilità di un clic al rivelatore scuro",
+        "bombtest_PS": "probabilità che il sensore scatti",
+        "bombtest_PH": "probabilità di un clic al rivelatore chiaro",
+        "bombtest_eta": "quota dei sensori trovati prima che scattino",
+        "bombtest_N": "numero di divisori di fascio",
+        "bombtest_c": "probabilità di restare nel binario in alto a un divisore",
+        "bombtest_T": "quota che supera un tratto"
+      }
+    }
+  }
+}

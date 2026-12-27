@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "recommender": {
+      "view": "Csillagok táblázata: felül az Ön sora a western becslésével ({{guess}}), alatta még {{others}} sor, mindegyik mellett, mennyire hasonlít Önhöz",
+      "view_pushes": "Hogyan tolják a többiek a becslést az Ön {{mean}} átlagától eddig: {{guess}}",
+      "alike": "hasonló",
+      "you": "Ön",
+      "films": {
+        "space": "Világűr",
+        "love": "Románc",
+        "heist": "Rablás",
+        "horror": "Horror",
+        "animals": "Állatok",
+        "western": "Western"
+      },
+      "rules": {
+        "film": "a film átlaga",
+        "strict": "a film átlaga, az Ön szigorához igazítva",
+        "like": "hasonlóság szerint súlyozva"
+      },
+      "at": {
+        "rate": "Ön öt filmfajtának ad csillagokat, ahogy tetszenek: világűr, románc, rablás, horror, állatok. A westernről nem mond semmit. Mégis azonnal megjelenik ott egy szám.",
+        "others": "A számítás semmit sem tud magukról a filmekről. Csak nyolc másik ember csillagait ismeri, akiket mi találtunk ki. Eltalálja az Ön ízlését?"
+      },
+      "play": {
+        "title": "Öt filmet értékelni, a hatodikat kitaláltatni",
+        "hint": "Állítsa be a csillagait, és figyelje a western becslését. Semmit nem tárolunk és nem küldünk el.",
+        "turn": "Mindent megfordít",
+        "again": "Vissza az elejére",
+        "caption": "Jobbra az áll, mennyire hasonlóan ítél valaki: +1 pontosan úgy, mint Ön, −1 pontosan fordítva, 0 egyik sem.",
+        "unseen": "A 0 azt jelenti: nem látta. Ekkor a film nem számít.",
+        "table": "A többiek",
+        "tables": {
+          "eight": "Nyolc kitalált",
+          "paper": "1994-es példa"
+        },
+        "paper": "Példa az 1994-es szakcikkből. Ott Ken, Lee, Meg és Nan hálózati hozzászólásokat értékel, nem filmeket. Ön Ken: 1, 5, 0, 2 és 4 csillag. Nan a hatodikat nem értékelte, ezért nem számít.",
+        "guess": "Becslés Önnek",
+        "everyone": "A többiek átlaga"
+      },
+      "status": {
+        "none": "Még nem lehet összehasonlítani. Két olyan film kell hozzá, amelynek Ön különböző számú csillagot ad, és amelyet mások is értékeltek.",
+        "guess": "A western becslése: {{stars}} csillag. A legnagyobb súllyal: {{names}}.",
+        "edge": "A számítás eredménye {{value}}, de a skála itt véget ér: {{stars}}."
+      },
+      "town": {
+        "title": "Eltalálja a becslés?",
+        "hint": "Egy kitalált város: 200 ember minden filmet látott, 100 újonc csak néhányat. Minden újoncnál további tíz filmet becslünk meg, és összevetjük azzal, hány csillagot ad ő maga.",
+        "other": "Másik város",
+        "miss": "jellemző hiba csillagban",
+        "films": "értékelt filmek",
+        "caption": "Minél lejjebb a vonal, annál jobb a becslés. Függőleges szaggatott: a filmek beállított száma.",
+        "rated": "Egy újonc értékelt filmjei",
+        "taste": "Az ízlések különbsége",
+        "taste_hint": "Jellemzően ennyi csillaggal tolja el az értékelést a saját ízlés. 0-nál mindenkié ugyanolyan.",
+        "chance": "Véletlen minden értékelésben",
+        "chance_hint": "Jellemzően ennyi csillaggal ingadozik egy értékelés minden ok nélkül, például hangulat szerint.",
+        "figures": "Jellemző hiba csillagban"
+      },
+      "sweet": {
+        "answer": "Ez az eljárás semmit sem tud a filmekről. Olyan embereket keres, akiknek a csillagai az Önéivel együtt nőnek és csökkennek, és megnézi, mit adtak annak a filmnek, amelyet Ön még nem ismer.",
+        "opposite": "Aki mindig fordítva ítél, ugyanúgy segít. Az oldal elején Dan számít a legtöbbet, −0,91-gyel. Dan csak egy csillagot ad a westernnek, a saját átlagánál 1,8-del kevesebbet. Ez 0,29 csillaggal emeli az Ön becslését.",
+        "none": "Amint lehet összehasonlítani, itt látszik, ki merre tolja a becslést.",
+        "caption": "Az Ön átlagától a becslésig. Az első szám azt mondja meg, mennyire hasonlóan ítél valaki, a második azt, mennyivel van a western az illető saját átlaga fölött vagy alatt. Két azonos előjel felfelé tol, két különböző lefelé.",
+        "own_mean": "A saját átlagtól mért távolságokkal számolunk. Ezért nem baj, ha valaki szigorú: adjon mind az öt filmnek egy csillaggal többet, és a becslés egy csillaggal nő, amíg minden az 1-től 5-ig tartó skálán marad. A hasonlóságok nem változnak.",
+        "few": "Öt film azonban kevés. A fenti első városban a becslés két film után jellemzően 1,01 csillaggal téved, nem jobb, mint a film átlaga 0,99-dal. Öt film után 0,92, negyven után 0,71. Ezek a számok a város feltevéseiből következnek.",
+        "same": "Ahol pedig mindenkinek ugyanaz az ízlése, ott a hasonlóságok különbsége puszta véletlen. Ilyenkor árt aszerint súlyozni, amíg kevés a film: 0 különbségnél az első városban öt film után a becslés 0,85 csillaggal téved, a szigorhoz igazított átlag csak 0,71-dal. A legtöbb más városban kisebb az eltérés, negyven film után pedig eltűnik."
+      },
+      "pushes": {
+        "mean": "Az Ön átlaga",
+        "guess": "Becslés"
+      },
+      "model": {
+        "intro": "Az eljárás neve kollaboratív szűrés. Azt feltételezi, hogy akik eddig hasonlóan ítéltek, a következő filmnél is valószínűleg így tesznek. Ez gyakran igaz, de nem mindig.",
+        "likeness": "Két ember hasonlósága a csillagaik korrelációja mindazokon a filmeken, amelyeket mindketten értékeltek. −1 és +1 között van. Csak két közös filmnél mindig −1 vagy +1, ha mindketten különböző számú csillagot adtak rájuk. Ez még keveset mond.",
+        "guess": "A becslés az Ön átlagától indul. Ehhez jön, mennyire tér el a többiek csillaga a hatodik filmnél a saját átlaguktól, a hasonlósággal súlyozva. A negatív súly megfordítja az eltérést. Ami 1 alatt vagy 5 fölött jön ki, a skála szélére kerül.",
+        "history": "Így számolt 1994-ben a GroupLens, egy szolgáltatás hálózati vitacsoportok hozzászólásaihoz. A szakcikk példája fent választható: Kennek 4,56 a jóslat, mert Meg pontosan úgy ítél, mint ő, Lee pedig majdnem fordítva.",
+        "factors": "Egy másik eljárás rejtett jellemzőket keres. Minden film és minden ember kap néhány számot, úgy, hogy együtt a lehető legjobban kiadják az ismert csillagokat. Előre senki sem mondja meg, mit jelentenek a számok.",
+        "hidden": "A kitalált város lakói e képlet szerint adnak csillagokat; ehhez jön a véletlen, és 1-től 5-ig egész csillagra kerekítünk. A becslés nem ismeri a képletet, csak a csillagokat látja.",
+        "prize": "Egy versenyhez a Netflix több mint 100 millió értékelést adott ki mintegy 480 000 felhasználótól. 2009-ben egymillió dollárt kapott egy csapat, amely mintegy 10 %-kal jobban becsült, mint a Netflix saját eljárása.",
+        "real": "Ahol nincsenek csillagok, a szolgáltatók a viselkedésből következtetnek: mit vesz, néz vagy keres valaki. A legtöbb ma több eljárást kever. Ez az oldal csak egyet mutat be.",
+        "bubble": "Egyre szűkebb lesz így a választék? A GroupLens kutatói ezt 2014-ben a MovieLens filmszolgáltatáson vizsgálták. Az ajánlások idővel valóban szűkültek, és az értékelt filmek köre is. De azoknál, akik követték az ajánlásokat, kevésbé szűkült, mint azoknál, akik nem használták őket.",
+        "guess_link": "Itt is sokan együtt többet tudnak, mint egyvalaki:",
+        "pagerank_link": "Itt is kapcsolatok táblázata dönti el, mi kerül legfelülre:"
+      },
+      "computed": {
+        "system": "Itt nincs differenciálegyenlet. A csillagok minden változtatása újraszámolja a hasonlóságokat és a becslést, közvetlenül a böngészőben.",
+        "town": "A városhoz egy rögzített kezdőértékű véletlengenerátor kihúzza minden film és minden ember rejtett számait, majd minden értékelést. Az újoncoktól a becslés csak az első filmeket látja. Tíz másikon mérjük meg.",
+        "miss": "A jellemző hiba az eltérések négyzetének átlagából vont gyök. Az átlag 100 újoncra és fejenként tíz filmre vonatkozik.",
+        "left_out": "Kimaradt: a hézagok a 200 ember táblázatában, a filmek saját adatai, a változó ízlés, és a rejtett számok megtanulása a csillagokból."
+      },
+      "symbols": {
+        "w": "két ember hasonlósága, −1-től +1-ig",
+        "a": "az Ön csillagai egy filmre",
+        "abar": "az Ön átlaga",
+        "b": "a másik ember csillagai ugyanarra a filmre",
+        "bbar": "a másik ember átlaga",
+        "guess": "becsült csillagok",
+        "b6": "a másik ember csillagai a hatodik filmre",
+        "r": "értékelés csillagban, kerekítés előtt",
+        "mu": "átlag minden filmre és emberre, csillagban",
+        "f": "a film része, csillagban: némelyik mindenkinek jobban tetszik",
+        "s": "az ember része, csillagban: némelyek minden filmnek többet adnak",
+        "p": "az ember két kedvelt vonása",
+        "q": "a film két jellemzője",
+        "F": "jellemző hiba csillagban",
+        "n": "a becsült értékelések száma",
+        "given": "a valóban adott csillagok"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recommender": {
+          "ken": {
+            "title": "Ken jóslata 4,56",
+            "setting": "1994-es példa, az Ön csillagai: 1, 5, 0, 2, 4.",
+            "reads": "Ken átlaga meg Lee és Meg súlyozott eltérései.",
+            "why": "A becslést a szakcikk példáján ellenőrzi. Kézzel: 3 + (2 · 1 + 1 · 0,8)/(1 + 0,8) = 4,56."
+          },
+          "lee": {
+            "title": "Lee majdnem fordítva ítél: −0,8",
+            "setting": "1994-es példa, az Ön csillagai: 1, 5, 0, 2, 4.",
+            "reads": "Ken és Lee korrelációja azon a négy hozzászóláson, amelyet mindketten értékeltek.",
+            "why": "Egy negatív hasonlóságot ellenőriz. Kézzel: (−2 − 2 − 2 − 2)/(√10 · √10) = −0,8."
+          },
+          "meg": {
+            "title": "Meg pontosan úgy ítél, mint Ken: 1",
+            "setting": "1994-es példa, az Ön csillagai: 1, 5, 0, 2, 4.",
+            "reads": "Ken és Meg korrelációja azon a két hozzászóláson, amelyet mindketten értékeltek.",
+            "why": "Azt ellenőrzi, hogy csak a közös hozzászólások számítanak. Kézzel: Ken 1-et és 5-öt ad, Meg 2-t és 4-et; az eltérések −2, 2 és −1, 1, tehát 4/(√8 · √2) = 1."
+          },
+          "turned": {
+            "title": "Minden megfordítva 1,44",
+            "setting": "1994-es példa, az Ön csillagai: 5, 1, 0, 4, 2.",
+            "reads": "Minden s csillagból 6 − s lesz, és így a becslésből is.",
+            "why": "Azt ellenőrzi, hogy a csillagokkal minden előjel megfordul. Kézzel: 6 − 4,56 = 1,44.",
+            "step": "Az a értékből 6 − a lesz, az átlagból 6 mínusz az átlag. Minden eltérés előjelet vált, és vele minden hasonlóság és minden tolás. Marad 6 mínusz a régi becslés."
+          },
+          "strict": {
+            "title": "Egy csillaggal szigorúbb, egy csillaggal lejjebb",
+            "setting": "Nyolc kitalált, az Ön csillagai: 4, 2, 3, 3, 1.",
+            "reads": "A becslés olyasvalakinek, aki minden filmnek egy csillaggal kevesebbet ad.",
+            "why": "Azt ellenőrzi, hogy a szigor nem változtat a hasonlóságon. Az 5, 3, 4, 4, 2 csillagokra egy másik korrelációs eljárással 4,46 jön ki, tehát itt 3,46.",
+            "step": "Az állandó levonás minden átlagtól való eltérésből kiesik. A hasonlóságok nem változnak, csak a saját átlag az összeg előtt csökken eggyel."
+          },
+          "shares": {
+            "title": "Ízlés és véletlen nélkül 0,577 marad",
+            "setting": "Első város, az ízlések különbsége 0, véletlen 0.",
+            "reads": "A filmátlag hibája, ha az emberek csak a szigorukban különböznek.",
+            "why": "A kihúzott várost ellenőrzi. Kézzel: √(0,5² + 1/12) = 0,577, az oldalon 0,573. 10 % megengedett, mert 100 újonc és tíz film hagy némi véletlent.",
+            "step": "A szigor jellemzően 0,5 csillaggal ingadozik. Az egész csillagra kerekítés egy −½ és ½ közötti egyenletes eltérést ad hozzá, ennek szórásnégyzete 1/12. A független szórásnégyzetek összeadódnak."
+          }
+        }
+      },
+      "symbols": {
+        "recommender_w": "két ember hasonlósága",
+        "recommender_a": "saját csillagok egy filmre",
+        "recommender_b": "a másik ember csillagai ugyanarra a filmre",
+        "recommender_abar": "saját átlag",
+        "recommender_bbar": "a másik ember átlaga",
+        "recommender_guess": "becsült csillagok",
+        "recommender_turned": "becsült csillagok a változtatás után",
+        "recommender_F": "a filmátlag jellemző hibája, csillagban",
+        "recommender_s": "a szigor jellemző nagysága, csillagban"
+      }
+    }
+  }
+}

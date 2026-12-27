@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "mandelbrot": {
+      "view_map": "Mappa dei luoghi: in nero una figura fatta di un cuore e di dischi, intorno colori per il giro in cui un luogo vola via",
+      "view_plane": "Il cammino di z come linea chiara da punto a punto, sotto in nero gli inizi che restano, e un cerchio tratteggiato",
+      "view_near": "Tre curve seguono giro dopo giro la stessa linea a zigzag e la lasciano una dopo l’altra",
+      "at": {
+        "rule": "Prenda un numero, lo elevi al quadrato e aggiunga un numero fisso c. Con il risultato faccia lo stesso, e così via. Si parte da zero. Con c = 1 vengono 0, 1, 2, 5, 26: vola via. Con c = −1 vengono 0, −1, 0, −1: resta.",
+        "map": "Qui c può stare su un intero piano, non solo sulla retta dei numeri. Per ogni luogo c la mappa pone la stessa domanda. Nero è ciò che resta: l’insieme di Mandelbrot. I colori dicono in quale giro un luogo vola via.",
+        "history": "Nel 1978 Robert Brooks e Peter Matelski furono i primi a definire e a disegnare l’insieme. Nel 1980 Benoît Mandelbrot ne fece alla IBM immagini molto più fini. Porta il suo nome."
+      },
+      "play": {
+        "title": "Resta o vola via?",
+        "hint": "Tocchi la mappa o trascini su di essa. La seconda immagine mostra subito quale cammino prende z in quel luogo. Vicino al bordo nero cambia di più.",
+        "one": "Un giro",
+        "looks": "Luoghi da vedere",
+        "look": {
+          "whole": "Insieme intero",
+          "valley": "Fessura",
+          "spiral": "Spirale",
+          "copy": "Piccola copia",
+          "end": "Fine dei numeri"
+        },
+        "re": "c di lato",
+        "re_hint": "Arriva fin dove arriva la mappa. Oltre 12 zeri di ingrandimento il cursore è troppo grossolano; allora serve toccare la mappa.",
+        "im": "c verso l’alto",
+        "im_hint": "Sotto lo zero c’è l’immagine speculare: l’insieme è uguale sopra e sotto.",
+        "zeros": "Zeri di ingrandimento",
+        "zeros_hint": "3 vuol dire mille volte, 6 un milione di volte. Si ingrandisce intorno al luogo scelto.",
+        "limit": "Giri per la mappa",
+        "limit_hint": "Ciò che a quel punto c’è ancora diventa nero. Con troppo pochi giri l’insieme sembra troppo grosso.",
+        "shown": "Giri disegnati",
+        "shown_hint": "La seconda immagine mostra questo numero di passi di z, al massimo finché z vola via.",
+        "distance_tile": "Distanza di z dallo zero",
+        "flown_tile": "Giro in cui z vola via",
+        "grain_tile": "Numeri per punto dell’immagine",
+        "blocks": "Qui più punti dell’immagine cadono sullo stesso numero. I blocchi non appartengono all’insieme, vengono dal computer.",
+        "caption_map": "La mappa dei luoghi c. L’anello è il Suo luogo. Stesso colore vuol dire stesso giro. Dopo 42 giri i colori ricominciano.",
+        "caption_whole": "Il cammino di z, dallo zero al punto arancione. Il cerchio tratteggiato dista 2 dallo zero. Nero: inizi ancora lì dopo 150 giri.",
+        "caption_dust": "Il cammino di z finché lascia il cerchio tratteggiato, a distanza 2 dallo zero. Neri sarebbero gli inizi ancora lì dopo 150 giri. Ciò che resta per sempre qui è solo polvere.",
+        "status": {
+          "flies": "Questo luogo vola via: nel giro {{rounds}} z dista per la prima volta più di 2 dallo zero.",
+          "sure": "Questo luogo resta, è dimostrato: sta nel cuore grande o nel disco alla sua sinistra.",
+          "sure_one": "Questo luogo resta, è dimostrato: z si ferma infine in un solo punto.",
+          "sure_many": "Questo luogo resta, è dimostrato: alla fine z salta a turno su {{places}} punti.",
+          "still_one": "Dopo {{rounds}} giri z è ancora lì, fermo in un solo punto.",
+          "still_many": "Dopo {{rounds}} giri z è ancora lì e salta a turno su {{places}} punti.",
+          "open": "Dopo {{rounds}} giri z è ancora lì, e non si vede alcuna ripetizione. Se mai volerà via, il calcolo non lo dice."
+        }
+      },
+      "model": {
+        "plane": "z e c sono luoghi di un piano. Elevare al quadrato lì vuol dire moltiplicare la distanza dallo zero per sé stessa e raddoppiare l’angolo. Poi c sposta il risultato e comincia il giro seguente.",
+        "rule": "Questa è tutta la regola. Il primo luogo di z è lo zero.",
+        "numbers": "Per il computer ogni luogo è fatto di due numeri comuni: quanto di lato, quanto verso l’alto.",
+        "parts": "Così dai vecchi x e y si ottengono i nuovi. a e b sono i due numeri di c.",
+        "far": "Una volta che z dista più di 2 dallo zero, non torna più.",
+        "escape": "Vale quando z è lontano almeno quanto c. Oltre 2 la parentesi è maggiore di 1, e ogni giro porta z ancora più lontano.",
+        "stay": "Il volo via si può dunque dimostrare con un numero finito di giri. Il restare no: potrebbe essere proprio il giro dopo. Solo per alcune zone ci sono formule.",
+        "sure": "Le prime due righe descrivono il cuore grande, la terza il disco alla sua sinistra. Altrove il nero sulla mappa vuol dire soltanto: ancora lì dopo i giri impostati.",
+        "julia": "Nella seconda immagine c resta fisso, e ogni punto è un altro inizio per z. Gli inizi che non volano mai via formano l’insieme di Julia pieno di c. È tutto d’un pezzo esattamente quando c appartiene all’insieme di Mandelbrot. Altrimenti si riduce in polvere."
+      },
+      "computed": {
+        "solved": "Per ognuno dei 128 000 punti della mappa (400 × 320) la pagina calcola giro dopo giro, finché z supera 2 o i giri impostati sono finiti. Il Suo luogo lo segue fino a 100 000 giri. Poi guarda se z torna nello stesso punto dopo al massimo altri 64 giri. Nel cuore grande e nel disco accanto non conta: lì è la dimostrazione stessa a dare un punto o due.",
+        "honest": "Nel computer un numero ha 53 cifre binarie. Tra 0,5 e 1 due vicini distano 2⁻⁵³, circa un decimo di milionesimo di miliardesimo. Perciò nella spirale, da poco meno di 14 zeri in poi, più punti dell’immagine cadono sullo stesso numero. Anche ogni giro viene arrotondato: vicino al bordo un luogo può quindi finire diversamente che con numeri esatti.",
+        "grain": "Tanti numeri del computer toccano a ogni punto dell’immagine, se il numero più grande della mappa sta tra 0,5 e 1. Sotto 1 non bastano più per tutti.",
+        "left_out": "Sono tralasciati i numeri con più cifre, con cui altri programmi scendono ancora più in profondità, e i colori sfumati tra due giri."
+      },
+      "sweet": {
+        "answer": "La regola è corta, ma viene applicata sempre di nuovo al proprio risultato. Chi scrive dieci giri in un’unica formula vi trova c già alla potenza 512, dopo venti giri alla potenza 524 288. L’immagine non mostra quell’unica riga, ma ciò che ne è diventato dopo centinaia di giri.",
+        "degree": "La potenza più alta di c dopo n giri. Ogni giro la raddoppia.",
+        "near": "A questo si aggiunge il bordo. Il luogo con 0 di lato e 1 verso l’alto sta esattamente lì, e il suo z salta in eterno tra due punti. Un millesimo più a destra z vola via nel giro 11, un milionesimo nel giro 19, un miliardesimo nel giro 26. Mille volte più vicino costa qui solo sette o otto giri in più, e poi decide anche quella minuscola differenza.",
+        "copies": "Per questo il bordo non finisce mai: è così contorto da avere dimensione 2, come una superficie, come ha dimostrato Mitsuhiro Shishikura. Contiene copie dell’intera figura piccole quanto si vuole, ognuna un po’ diversa. Il pulsante «Piccola copia» porta a una di esse. Ma infinitamente fine è solo l’insieme della matematica; il computer ne mostra sempre soltanto un inizio.",
+        "pi": "Persino il numero pi greco vi si nasconde. Nella fessura tra cuore e disco, a −0,75 di lato e 0,0001 verso l’alto, ci vogliono 31 417 giri. Per 0,0001 fa 3,1417. Più si è vicini al punto in cui cuore e disco si toccano, più esatto viene pi greco.",
+        "chaos_link": "Anche qui da quasi nulla nasce una grande differenza:",
+        "kochisland_link": "Un altro bordo che non finisce mai, da una regola altrettanto corta:",
+        "chaosgame_link": "E una regola che fa disegnare il suo motivo dal caso:"
+      },
+      "near": {
+        "far": "Distanza di z dallo zero",
+        "round": "Giro",
+        "caption": "Tratteggiato, il luogo sul bordo. A colori tre luoghi alla sua destra: a un millesimo (10⁻³), un milionesimo (10⁻⁶) e un miliardesimo (10⁻⁹). Fin poco prima di volare via le loro curve coincidono."
+      },
+      "symbols": {
+        "z": "luogo di z dopo n giri",
+        "next": "luogo di z un giro dopo",
+        "c": "il luogo scelto sulla mappa",
+        "x": "z di lato e verso l’alto",
+        "new": "gli stessi un giro dopo",
+        "a": "c di lato e verso l’alto",
+        "q": "distanza del luogo c dalla tacca del cuore, al quadrato",
+        "G": "potenza più alta di c",
+        "n": "numero di giri",
+        "g": "numeri per punto dell’immagine",
+        "w": "larghezza della mappa, 400 punti"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mandelbrot": {
+          "flight": {
+            "title": "Tre giri con c = 1",
+            "setting": "c = 1, tre giri.",
+            "reads": "Elevare al quadrato e aggiungere 1, tre volte.",
+            "why": "Controlla la regola stessa: dopo tre giri z è a 5."
+          },
+          "two": {
+            "title": "Avanti e indietro con c = −1",
+            "setting": "c = −1.",
+            "reads": "La successione si ripete dopo due giri.",
+            "why": "Controlla il calcolo giro per giro: z tocca solo 2 punti."
+          },
+          "rabbit": {
+            "title": "Il coniglio di Douady",
+            "setting": "c = −0,123 di lato, 0,745 verso l’alto.",
+            "reads": "Numero di punti tra cui z salta alla fine.",
+            "why": "Controlla un luogo fuori dal cuore e dal disco grande: secondo la letteratura la sua zona ha 3 punti."
+          },
+          "cusp": {
+            "title": "Vicinissimo alla tacca",
+            "setting": "c = 0,2501, a un decimillesimo dalla tacca del cuore.",
+            "reads": "Giro in cui z supera 2.",
+            "why": "Controlla il conteggio dei giri: la letteratura dà 312."
+          },
+          "valley": {
+            "title": "Pi greco nella fessura",
+            "setting": "c = −0,75 di lato, 0,0001 verso l’alto.",
+            "reads": "Giri per la distanza dal centro della fessura.",
+            "why": "Controlla 31 417 giri di fila: il prodotto è 3,1417 e secondo la letteratura si avvicina a pi greco al diminuire della distanza."
+          },
+          "grain": {
+            "title": "Numeri per punto dell’immagine",
+            "setting": "Alla spirale, 13 zeri di ingrandimento.",
+            "reads": "Larghezza di un punto dell’immagine divisa per la distanza tra due numeri.",
+            "why": "Controlla quanto è vicina la fine dei numeri: ne restano 6,76 per ogni punto.",
+            "step": "Senza ingrandimento la mappa è larga 3, quindi qui 3 · 10⁻¹³, divisa in 400 punti. La fonte dà la distanza tra due numeri da 2ⁿ a 2ⁿ⁺¹ come 2ⁿ⁻⁵². Il numero più grande della mappa è 0,7757, tra 2⁻¹ e 1. La distanza è quindi 2⁻⁵³."
+          }
+        }
+      },
+      "symbols": {
+        "mandelbrot_z3": "distanza di z dallo zero dopo tre giri",
+        "mandelbrot_p": "numero di punti su cui z salta alla fine",
+        "mandelbrot_N": "giro in cui z vola via",
+        "mandelbrot_e": "distanza dal centro della fessura",
+        "mandelbrot_g": "numeri per punto dell’immagine"
+      }
+    }
+  }
+}

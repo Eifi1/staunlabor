@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sofa": {
+      "view_corner": "Dall’alto: un corridoio ad angolo retto e il divano che lo percorre",
+      "view_ride": "Visto dal divano: sta fermo e il corridoio gli gira attorno",
+      "view_trick": "L’area del divano secondo il raggio dell’incavo: sale, ha il massimo a 0,64 e poi scende; appena sopra c’è il divano di Gerver",
+      "scene": {
+        "width": "corridoio {{m}} m",
+        "area": "{{area}} m²",
+        "passes": "passa",
+        "stuck": "si incastra"
+      },
+      "trick": {
+        "area": "area in quadrati di corridoio",
+        "hole": "raggio dell’incavo in larghezze di corridoio",
+        "half": "mezzo disco {{area}}",
+        "best": "incavo migliore {{area}}",
+        "gerver": "Gerver {{area}}",
+        "caption": "Ogni punto della curva è un divano il cui pezzo centrale è lungo quanto l’incavo permette."
+      },
+      "at": {
+        "corridor": "Un corridoio svolta ad angolo retto ed è largo uguale prima e dopo. Davanti c’è un divano. Si può spingere e girare, ma non inclinare né sollevare.",
+        "shape": "Visto dall’alto, il divano è solo una forma piatta. Quanto posto a sedere può avere e girare lo stesso l’angolo?"
+      },
+      "play": {
+        "title": "Spingere il divano",
+        "hint": "Spinga il divano oltre l’angolo. Poi allunghi il pezzo centrale della cornetta e guardi quanto deve essere grande l’incavo.",
+        "caption": "Il punto è l’angolo interno, il tratteggio il suo percorso sul divano. In rosso, ciò che starebbe dentro il muro.",
+        "push": "Spingere il divano",
+        "best": "Incavo migliore",
+        "shape": "La forma",
+        "shapes": {
+          "square": "Quadrato",
+          "halfdisc": "Mezzo disco",
+          "handset": "Cornetta",
+          "gerver": "Gerver"
+        },
+        "ride": "Seguire il divano",
+        "ride_hint": "Il divano sta fermo e gira il corridoio.",
+        "way": "Percorso oltre l’angolo",
+        "way_hint": "Spingere a mano, avanti e indietro.",
+        "middle": "Pezzo centrale in larghezze di corridoio",
+        "middle_hint": "Quanto sono allontanate le due estremità rotonde.",
+        "hole": "Raggio dell’incavo in larghezze di corridoio",
+        "hole_hint": "Un incavo semicircolare al centro del lato anteriore.",
+        "width": "Larghezza del corridoio",
+        "width_hint": "Tutte le forme crescono con il corridoio.",
+        "area_tile": "Area del divano",
+        "squares_tile": "Area in quadrati di corridoio",
+        "length_tile": "Lunghezza del divano",
+        "neck_tile": "Spessore al centro",
+        "cut_tile": "Quanto entrerebbe l’angolo",
+        "status": {
+          "square": "Il quadrato passa senza girare affatto: {{area}} m².",
+          "halfdisc": "Il mezzo disco gira attorno all’angolo interno e passa: {{area}} m².",
+          "gerver": "Il divano di Gerver passa: {{area}} m². Nessuno conosce una forma più grande.",
+          "cut": "Così non passa. L’angolo interno dovrebbe entrare di {{cut}} cm nel divano. Il raggio dell’incavo deve essere almeno metà del pezzo centrale.",
+          "spare": "Passa: {{area}} m². L’incavo è più grande del necessario.",
+          "fits": "Passa: {{area}} m². L’incavo non potrebbe essere più piccolo.",
+          "best": "Passa: {{area}} m². Con un incavo rotondo non si ottiene di più."
+        }
+      },
+      "model": {
+        "square": "Un quadrato largo quanto il corridoio scivola fino alla parete di fondo e poi via di lato. Non gira mai. Mezzo disco è più grande perché gira: il suo centro sta sull’angolo interno e il suo bordo sfiora le pareti esterne.",
+        "half": "L’area del mezzo disco. Il suo raggio è la larghezza del corridoio. Con 1 m sono 1,57 m².",
+        "handset": "Ora si sega in due il mezzo disco, si allontanano le metà e si riempie il vuoto con un pezzo centrale. Girando, le estremità rotonde toccano entrambe le pareti esterne, e questo fissa dove sta l’angolo interno: dentro il divano. Lì serve dunque un incavo. John Hammersley propose una forma così nel 1968. Somiglia a una vecchia cornetta del telefono.",
+        "path": "Il percorso dell’angolo interno, visto dal divano e misurato dal centro del lato anteriore: un semicerchio sul pezzo centrale. Quando il divano ha girato di φ, l’angolo vi è già avanzato del doppio.",
+        "fits": "L’incavo deve contenere tutto questo semicerchio, altrimenti il divano si incastra girando.",
+        "area": "Due quarti di disco più il pezzo centrale, meno l’incavo semicircolare.",
+        "best": "Qui guadagno e perdita si equivalgono. Se il raggio cresce un poco, il pezzo centrale può crescere del doppio e l’incavo toglie πr volte quel poco. Sono uguali con r = 2/π, cioè 0,64 larghezze di corridoio."
+      },
+      "computed": {
+        "solved": "La pagina usa formule chiuse, senza passi di tempo. Disegna il contorno punto per punto, e dai punti segue l’area.",
+        "largest": "Ecco quanto diventa grande la cornetta con l’incavo migliore: 2,2074 quadrati della larghezza del corridoio.",
+        "gerver": "Per il divano di Gerver la pagina usa i numeri di Dan Romik (2016). Lì il percorso dell’angolo interno è fatto di cinque tratti invece di un semicerchio. Dove le pareti toccano il divano lungo la via, lì è il suo bordo.",
+        "left_out": "È tralasciato ciò che hanno i mobili veri: altezza, piedi e cuscini morbidi. Un divano vero si può inclinare, sollevare o mettere in piedi. E qui tutto passa a filo; in realtà serve un po’ di gioco."
+      },
+      "sweet": {
+        "answer": "In un corridoio largo 1 m un divano piatto di 2,22 m² gira l’angolo. È più del doppio del quadrato, e non si conosce una forma più grande.",
+        "hole": "Il trucco è togliere qualcosa. Girando, l’angolo interno disegna un arco nel divano. Se lo si ritaglia, il divano può allungarsi, e all’inizio questo rende più di quanto costi l’incavo.",
+        "gerver": "L’incavo rotondo non è proprio il massimo. Nel 1992 Joseph Gerver trovò una forma più grande di poco più di mezzo per cento. Il suo bordo è fatto di 3 tratti diritti e 15 curvi.",
+        "proof": "A lungo non si è saputo se ne esistesse uno più grande. Un calcolo del 2018 mostra solo che oltre 2,37 quadrati di corridoio non si va. Nel novembre 2024 Jineon Baek ha presentato una dimostrazione di 119 pagine che il divano di Gerver è il più grande. Nel dicembre 2026 Jerry Anunrojwong è giunto allo stesso risultato in un lavoro sui corridoi di angolo qualsiasi. Entrambi i lavori sono usciti come preprint.",
+        "rupert_link": "Un’altra cosa che passa per un’apertura in cui non sembra entrare:"
+      },
+      "symbols": {
+        "A": "area del divano",
+        "w": "larghezza del corridoio",
+        "m": "lunghezza del pezzo centrale in larghezze di corridoio",
+        "r": "raggio dell’incavo in larghezze di corridoio",
+        "x": "posizione dell’angolo interno lungo il lato anteriore, in larghezze di corridoio",
+        "y": "posizione dell’angolo interno dal davanti verso il dietro, in larghezze di corridoio",
+        "phi": "angolo di cui il divano ha girato"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sofa_A": "area del divano",
+        "sofa_w": "larghezza del corridoio",
+        "sofa_m": "lunghezza del pezzo centrale in larghezze di corridoio",
+        "sofa_r": "raggio dell’incavo in larghezze di corridoio",
+        "sofa_d": "profondità di cui l’angolo entrerebbe nel divano",
+        "sofa_G": "area del divano di Gerver in quadrati di corridoio, 2,21953166"
+      },
+      "cases": {
+        "sofa": {
+          "half": {
+            "title": "Il mezzo disco",
+            "setting": "Mezzo disco, corridoio largo 1 m.",
+            "reads": "Mezzo cerchio con la larghezza del corridoio come raggio.",
+            "why": "Verifica l’area che la pagina ricava dal contorno disegnato: 1,571 m²."
+          },
+          "family": {
+            "title": "Cornetta con incavo più piccolo",
+            "setting": "Pezzo centrale 1, incavo 0,5, corridoio largo 1 m.",
+            "reads": "Due quarti di disco e il pezzo centrale, meno l’incavo.",
+            "why": "Verifica la formula di Hammersley su una forma che non è la migliore: 2,178 m²."
+          },
+          "largest": {
+            "title": "Il miglior incavo rotondo",
+            "setting": "Pezzo centrale 4/π, incavo 2/π, corridoio largo 1 m.",
+            "reads": "Il mezzo disco più ciò che rende l’incavo migliore.",
+            "why": "Verifica il divano di Hammersley del 1968: 2,207 m²."
+          },
+          "gerver": {
+            "title": "Il divano di Gerver",
+            "setting": "La forma di Gerver, corridoio largo 1 m.",
+            "reads": "Il numero della fonte per la larghezza del corridoio al quadrato.",
+            "why": "Verifica il contorno di 18 tratti: la sua area è 2,2195 m², come nella fonte."
+          },
+          "stuck": {
+            "title": "L’incavo è troppo piccolo",
+            "setting": "Pezzo centrale 1, incavo 0,3, corridoio largo 1 m.",
+            "reads": "Metà del pezzo centrale meno il raggio dell’incavo, per la larghezza del corridoio.",
+            "why": "Verifica quanto entrerebbe l’angolo: 0,2 m. Questo divano avrebbe 2,43 m², ma non passa.",
+            "step": "La fonte dice che le pareti esterne toccano due quarti di cerchio di raggio 1. A 45° queste pareti si incontrano a 0,5 + √2 sopra il centro del lato anteriore. L’angolo interno sta √2 più in basso, cioè a 0,5. L’incavo arriva solo a 0,3."
+          },
+          "narrow": {
+            "title": "Un corridoio più stretto",
+            "setting": "La forma di Gerver, corridoio largo 0,8 m.",
+            "reads": "Il numero della fonte per la larghezza del corridoio al quadrato.",
+            "why": "Verifica quanto in fretta cala lo spazio: un quinto di larghezza in meno lascia solo 1,42 m², oltre un terzo in meno.",
+            "step": "Una fonte dà l’area per un corridoio di larghezza 1. L’altra dice che le aree di figure simili vanno con il quadrato delle lunghezze. 0,8 al quadrato fa 0,64."
+          }
+        }
+      }
+    }
+  }
+}

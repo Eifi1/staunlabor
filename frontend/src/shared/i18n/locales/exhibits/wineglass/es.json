@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "wineglass": {
+      "at": {
+        "glass": "Agite una copa de vino y déjela en la mesa. Por encima del vino queda una fina película en el cristal. En su borde superior el líquido se acumula en un reborde, y de él bajan gotas. Se las llama lágrimas o piernas.",
+        "you": "Aquí ve la pared de la copa muy ampliada. Elija una bebida, ponga la tapa y cambie el aire, la pared y la película."
+      },
+      "view_scene": "A la izquierda, la pared de la copa de frente con vino, película, reborde y lágrimas; a la derecha, la película en corte con su velocidad",
+      "view_chart": "La velocidad de la película según el grado de alcohol",
+      "scene": {
+        "now": "{{s}} s, película de {{mm}} mm",
+        "lid": "Tapa",
+        "front": "La copa de frente",
+        "skin": "Superficie {{v}} mm/s",
+        "cut": "Película en corte, {{um}} μm"
+      },
+      "chart": {
+        "caption": "Lo rápido que sube la película sin tapa, según el grado de alcohol. El punto es su bebida; con la tapa puesta, un anillo muestra cómo sería sin ella.",
+        "best": "máximo al {{pct}} %",
+        "speed": "Velocidad media, mm/s",
+        "strength": "Alcohol, porcentaje en volumen"
+      },
+      "play": {
+        "title": "Haga llorar al vino",
+        "hint": "Mire cómo sube la película y ponga luego la tapa. Otra bebida o la tapa empiezan desde el principio.",
+        "caption": "La película sube 10 mm; de lado está enormemente ensanchada. Las flechas muestran hacia dónde fluye a cada profundidad. La rapidez de una lágrima está dibujada, no calculada.",
+        "beer": "Cerveza",
+        "wine": "Vino",
+        "port": "Oporto",
+        "spirit": "Aguardiente",
+        "lid": "Con tapa",
+        "lid_hint": "El aire de debajo está saturado de alcohol; ya no se evapora nada.",
+        "strength_pct": "Grado de alcohol",
+        "strength_pct_hint": "En porcentaje de volumen, como en la botella.",
+        "air_mm": "Aire quieto sobre la película",
+        "air_mm_hint": "El alcohol tiene que salir a través de esta capa. Una corriente la adelgaza y se evapora más.",
+        "slope_deg": "Inclinación de la pared",
+        "slope_deg_hint": "90° es vertical. En una pared empinada el peso tira más.",
+        "film_um": "Grosor de la película",
+        "film_um_hint": "En milésimas de milímetro. En una copa real se ajusta sola.",
+        "status": {
+          "climbs": "La película sube a {{v}} mm/s de media.",
+          "gathers": "La película está arriba y llena el reborde.",
+          "weeps": "En el modelo se desprenden lágrimas nuevas cada {{every}} s.",
+          "drains": "Nada se evapora, nada tira. La película baja a {{v}} mm/s.",
+          "dry": "La película se ha escurrido. Quite la tapa."
+        },
+        "mean": "Velocidad media",
+        "mean_up": "hacia arriba",
+        "mean_down": "hacia abajo",
+        "stress": "Tirón en la superficie",
+        "stress_note": "para subir hacen falta {{need}} Pa",
+        "leaves": "Alcohol que se evapora",
+        "tension": "Tensión superficial",
+        "back": "Capa que baja junto al cristal",
+        "cold": "Tirón debido al enfriamiento",
+        "every": "Tiempo entre lágrimas"
+      },
+      "sweet": {
+        "trick": "Porque antes ha subido. De la fina película se evapora alcohol, y queda más agua. El agua tiene la tensión superficial más fuerte: la superficie de la película es arrastrada hacia arriba y se lleva el líquido. Arriba se acumula hasta que el reborde se rompe en gotas, y su peso las hace bajar.",
+        "lid": "La prueba es una tapa. Debajo, el aire se satura de alcohol, ya no se evapora nada y falta el tirón. En este modelo la película baja entonces a 1,3 mm/s, en vez de subir a 0,68 mm/s de media. Que un vino con muchas lágrimas sea mejor, por cierto, no es verdad."
+      },
+      "model": {
+        "intro": "El modelo considera el tramo de película entre el vino y el reborde, de grosor uniforme. Sigue el razonamiento de Venerus y Nieto Simavilla, de 2015.",
+        "film": "El tirón en la superficie empuja la película hacia arriba, su peso la arrastra hacia abajo y la viscosidad frena ambas cosas. Resulta su velocidad media, positiva hacia arriba.",
+        "numbers": "El vino de esta página tiene un 13 % de alcohol, su película mide 30 μm de grosor y la pared tiene 45° de inclinación. Para subir, la película necesita un tirón de 0,14 Pa y recibe 0,21 Pa. Así sube a 0,68 mm/s de media, y su superficie a 2,0 mm/s.",
+        "pull": "El tirón se crea solo. En su camino hacia arriba la película pierde alcohol, la primera parte del corchete, y se enfría al evaporarse, la segunda. Ambas cosas aumentan su tensión superficial. Cuanto más despacio sube, mayores son las diferencias y más fuerte el tirón.",
+        "best": "En este modelo sube más rápido una bebida con cerca de un 10 % de alcohol, casi un vino. De las más fuertes se evapora más, pero su tensión superficial cambia menos, y hasta el 40 % se vuelven más viscosas. La cima es plana: una cerveza de 5 % llegaría a 0,60 mm/s, un aguardiente de 40 % a 0,50 mm/s. En la vida diaria tienen fama de llorar los vinos fuertes; eso no lo explica este modelo.",
+        "cooling": "Aquí el 16 % del tirón viene del enfriamiento. Venerus y Nieto Simavilla estiman su parte más alta, de tamaño parecido a la del alcohol. Sin embargo, en el modelo la película se enfría incluso demasiado: 3,4 °C por centímetro, algo más del triple de lo que vio su cámara infrarroja. El modelo omite que el cristal y el aire vuelven a calentar la película.",
+        "tears": "Arriba la película llena un reborde de sección A. Tras el tiempo T está lleno. Entonces se rompe, como un chorro de líquido de radio R, en gotas separadas por λ.",
+        "ridge": "El modelo no calcula el tamaño del reborde. Se supone un arco plano de 1,5 mm de radio que toca el cristal a 30°; el radio está leído en una foto de los dos investigadores. Con ello se desprenden lágrimas cada 10 segundos, a 14 mm unas de otras y de 3 mm³ cada una.",
+        "link_tension": "Con cuánta fuerza sujeta una superficie de agua:",
+        "link_still": "Por qué el alcohol escapa más fácilmente que el agua:"
+      },
+      "computed": {
+        "speed": "Al poner el tirón en la primera ecuación queda una ecuación de segundo grado para la velocidad. V es la velocidad con la que la película baja sin tirón. Deducida para esta página, porque las fórmulas del artículo faltaban en el texto leído.",
+        "leaves": "Tanto alcohol se evapora por metro cuadrado: el vapor sobre el líquido se aleja a través de una capa de aire quieto.",
+        "table": "La densidad, la tensión superficial y la viscosidad proceden de una tabla para etanol en agua. Por sus tensiones superficiales pasa una curva propia, que en ningún punto se aparta más de 0,5 mN/m. Por cada grado de enfriamiento la tensión sube 0,1 mN/m; es un supuesto, entre los valores del agua y del etanol.",
+        "left_out": "No está en el modelo: el agua que también se evapora, el calor del cristal y del aire, el pie curvo de la película, lo que sujeta el reborde y la rapidez de una lágrima. Sin tapa, en el modelo la película siempre sube, aunque a veces muy despacio. En una copa real, ya su limpieza puede decidir si se ven lágrimas."
+      },
+      "symbols": {
+        "v": "velocidad media de la película, positiva hacia arriba",
+        "tau": "tirón en la superficie de la película, por área",
+        "h": "grosor de la película",
+        "mu": "viscosidad",
+        "G": "peso por volumen, la parte a lo largo de la pared",
+        "rho": "densidad",
+        "g": "aceleración de la gravedad",
+        "alpha": "inclinación de la pared respecto a la horizontal",
+        "S": "lo que la evaporación aporta de tirón",
+        "F": "alcohol que se evapora por área y tiempo",
+        "gw": "cuánto baja la tensión superficial con el alcohol",
+        "w": "proporción de alcohol en peso",
+        "gT": "cuánto sube la tensión superficial por grado de enfriamiento",
+        "L": "calor de vaporización del alcohol",
+        "c": "calor específico de la película",
+        "T": "tiempo entre dos hileras de lágrimas",
+        "A": "sección del reborde lleno",
+        "R": "radio del reborde",
+        "V": "velocidad con la que la película baja sin tirón",
+        "D": "con qué rapidez se difunde el vapor de alcohol en el aire",
+        "ell": "grosor de la capa de aire quieto",
+        "x": "proporción de alcohol entre las moléculas",
+        "a": "cuánto más fácilmente escapa el alcohol de la mezcla que del alcohol puro",
+        "p": "presión de vapor del alcohol puro",
+        "M": "masa molar del alcohol",
+        "Rg": "constante de los gases",
+        "T0": "temperatura de la sala, 298 K",
+        "lambda": "distancia entre las lágrimas"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wineglass_v": "velocidad media de la película, positiva hacia arriba",
+        "wineglass_rho": "densidad",
+        "wineglass_g": "aceleración de la gravedad",
+        "wineglass_alpha": "inclinación de la pared respecto a la horizontal",
+        "wineglass_h": "grosor de la película",
+        "wineglass_mu": "viscosidad",
+        "wineglass_tau": "tirón en la superficie de la película, por área",
+        "wineglass_tau0": "tirón a partir del cual la superficie fluye hacia arriba",
+        "wineglass_gamma": "tensión superficial",
+        "wineglass_w": "proporción de alcohol en peso",
+        "wineglass_F": "alcohol que se evapora por área y tiempo",
+        "wineglass_lambda": "distancia entre las lágrimas",
+        "wineglass_R": "radio del reborde"
+      },
+      "cases": {
+        "wineglass": {
+          "lid": {
+            "title": "Bajo la tapa",
+            "setting": "El vino de esta página, con la tapa puesta.",
+            "reads": "La velocidad media de la película; negativa significa hacia abajo.",
+            "why": "Comprueba el peso y la viscosidad, sin ningún tirón."
+          },
+          "film": {
+            "title": "Tirón contra peso",
+            "setting": "El vino de esta página sin tapa.",
+            "reads": "La velocidad media de la película.",
+            "why": "Comprueba que la velocidad de la página cumpla la ley de la película cuando el tirón se calcula a mano con los mismos supuestos.",
+            "step": "La evaporación indica cuánto se debilita y se enfría la película en su camino, y de ahí sale el tirón: cuanto más lenta la película, más fuerte es. Se busca la velocidad a la que el tirón y la ley de la película concuerdan. Eso ocurre con 0,2051 Pa: 2,012 mm/s hacia arriba y 1,335 mm/s hacia abajo."
+          },
+          "skin": {
+            "title": "Lo que necesita la superficie",
+            "setting": "El vino de esta página sin tapa.",
+            "reads": "El tirón a partir del cual sube la superficie de la película.",
+            "why": "Compara con la estimación aproximada de Venerus y Nieto Simavilla."
+          },
+          "tension": {
+            "title": "El vino tira menos que el agua",
+            "setting": "13,8 % en volumen, es decir, 11,1 % en peso.",
+            "reads": "La tensión superficial de la bebida.",
+            "why": "Comprueba la curva de la página con un valor que no está en su tabla."
+          },
+          "evaporation": {
+            "title": "En la balanza del laboratorio",
+            "setting": "60 % en volumen, es decir, 52 % en peso, bajo 2,2 mm de aire quieto.",
+            "reads": "El alcohol que se evapora por metro cuadrado y segundo.",
+            "why": "Compara con una pesada de Hosoi y Bush. Los 2,2 mm se han elegido para que el alcohol puro se evapore en el modelo tan rápido como en su experimento. Su 60 % se lee aquí como volumen, tal como su tabla 3 cuenta la concentración; junto a la medición misma no se indica."
+          },
+          "spacing": {
+            "title": "Lágrimas a distancia",
+            "setting": "El vino de esta página sin tapa.",
+            "reads": "La distancia de lágrima a lágrima.",
+            "why": "Comprueba la ley de Rayleigh sobre la rotura de un chorro. El radio, 1,5 mm, es un supuesto."
+          }
+        }
+      }
+    }
+  }
+}

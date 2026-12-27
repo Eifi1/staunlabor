@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "flytrap": {
+      "at": {
+        "plant": "The leaf of the Venus flytrap has two lobes with teeth along the edge. Inside, each lobe usually carries three fine hairs. Touch one of them briefly, once, and nothing happens.",
+        "you": "Touch a hair and wait a little. Then touch it again. How long may you wait and still see the trap shut? After that, let a clock do the touching and look for the beat at which the trap stays open."
+      },
+      "view_trap": "The trap cut across: two lobes of the leaf with hairs, a fly on the right-hand one, charge and time at the top right",
+      "view_charge": "The charge in the leaf over time, with the threshold at which the trap shuts",
+      "view_shapes": "The bend of three leaves while the plant tries to turn them over: a flat, a typical and a strongly bulged one",
+      "chart": {
+        "charge": "Charge (µC)",
+        "time": "Time (s)",
+        "threshold": "Threshold: the trap shuts",
+        "alone": "Above this, one touch is enough",
+        "bend": "Bend of the leaf (open = 1)",
+        "natural": "Bend the leaf would like to have",
+        "flat": "flat, 7 1/m: glides",
+        "typical": "typical, 10 1/m: flips",
+        "bulged": "strongly bulged, 15 1/m: sticks"
+      },
+      "play": {
+        "title": "Touch the hairs",
+        "hint": "Every touch brings charge into the leaf, and the charge fades again. Once it reaches the threshold, the trap shuts.",
+        "touch": "Touch a hair",
+        "replay": "The closing in slow motion",
+        "by": "Who touches?",
+        "touchers": {
+          "hand": "You",
+          "clock": "a clock"
+        },
+        "gap": "Time between touches",
+        "gap_hint": "How long the clock waits from one touch to the next. It stops after eight.",
+        "bulge": "Bulge of the open leaf",
+        "bulge_hint": "10 1/m means bent like a ball of 10 cm radius. The leaf here is 1 cm in size and 1 mm thick.",
+        "caption_trap": "Cut across, the bulge strongly exaggerated. The ring marks the hair being touched. Once the lobes are close, the drawing goes on with their bend only.",
+        "caption_charge": "The charge of the last minute. Each signal lifts it by 6 µC, then it fades.",
+        "charge_tile": "Charge in the leaf",
+        "charge_note": "threshold: {{threshold}} µC",
+        "left_tile": "One more touch is still enough for",
+        "left_done": "already set off",
+        "needed_tile": "Touches until it shuts",
+        "needed_note": "at this beat",
+        "needed_never": "never enough, in this model",
+        "quick_tile": "Middle part",
+        "quick_note": "for three fifths of the way",
+        "quick_stuck": "does not flip",
+        "alpha_tile": "How dear stretching is (α)",
+        "alpha_note": "flips from about {{critical}}",
+        "status": {
+          "idle": "The trap stands open. Nothing has touched a hair yet.",
+          "ready": "The trap stands open. Start the clock: it touches a hair every {{gap}} s.",
+          "soon": "That was too soon after the last signal: this touch sets off no new one.",
+          "holds": "The trap remembers. As long as the curve is above the lower line, one more touch is enough.",
+          "faded": "Too much charge has faded: a single further touch is no longer enough.",
+          "never": "Still open after {{beats}} touches: every {{gap}} s is too seldom. In this model no number of touches is enough then.",
+          "moving": "The threshold is reached, the leaf begins to move.",
+          "snap": "Shut, after {{signals}} signals. First the leaf creeps, then it flips: three fifths of the way in {{quick}} s.",
+          "smooth": "Shut, after {{signals}} signals. This leaf is so flat that it glides shut instead of flipping: three fifths of the way in {{quick}} s.",
+          "stuck": "Set off, after {{signals}} signals, but stuck: this leaf bulges so strongly that it does not flip."
+        }
+      },
+      "model": {
+        "signal": "A quick touch bends a hair, and an electrical signal runs through the leaf. It is always the same size. In the model it leaves a fixed amount of charge in the leaf, and this charge is the trap’s memory: it fades slowly, and a second signal comes on top.",
+        "charge": "The charge in the leaf: every signal adds 6 µC, and what it added falls to a little over a third in 39.7 s. At 10 µC the trap shuts.",
+        "window": "Two signals are enough together only if they are at most 16.1 s apart. If touches come at an even beat more than 36.4 s apart, then in this model not even any number of them is enough.",
+        "reports": "Research gives different times: one paper 15 to 20 s, several about 30 s. The charges in the model are not readings; they were set and fitted so that the model matches experiments with single and double touches. With the other numbers unchanged, 30 s would need the charge to fade almost twice as slowly, with 74 s instead of 39.7 s.",
+        "leaf": "The closing is mechanics. Each lobe is bent in two directions like a shallow bowl, outwards when open. The plant changes how strongly the lobe would like to be bent across the midrib. But a bowl cannot be turned inside out without stretching, and the leaf resists that.",
+        "energy": "What a shape costs the leaf: departing from the bend it would like to have, across and along, and stretching. The leaf rests where the cost is least. All bends are measured in units of the open leaf’s bulge.",
+        "alpha": "How dear stretching is compared with bending. Large, strongly bulged and thin leaves have a large α. For the typical leaf with 1 cm, 1 mm and 10 1/m it is 1.",
+        "two_shapes": "Below α ≈ 0.8 the leaf glides steadily from open to shut. Above it there are, for a while, two shapes to rest in, an open and a closed one. The leaf stays in the open one until that vanishes, and then jumps to the other. For the size of leaf here the limit lies at a bulge of 8.9 1/m. From 14.1 1/m on the plant in the model does not bend far enough: the leaf sticks. In real traps, too, leaves were seen that began and did not flip; a squeeze with the fingers helped.",
+        "real_count": "The real trap can do more. If a hair is bent slowly, a single touch can set off two signals and shut the trap. Warmth changes the counting. And experiments of 1916 with pauses of up to 20 minutes point to a second, much slower memory: the “never” holds in the model only.",
+        "real_leaf": "What changes the bend inside the leaf was an open question for a long time. A paper of 2026 finds that the cell walls of the outer skin soften within about a second and so release stored tension. Flowing water would be too slow for that. The model here says nothing about it; it takes the change for granted.",
+        "to_nerve": "How such a signal runs, all or nothing, is shown by:",
+        "to_dose": "Something else that adds up and fades:",
+        "to_buckling": "Something else that holds for long and then suddenly gives way:"
+      },
+      "computed": {
+        "closed": "The charge has a closed formula, and the page works it out anew for every moment. Signals follow one another after 1.03 s at the earliest, as in the source’s model. How far apart three or more touches may lie the page finds by halving.",
+        "motion": "The leaf moves to where the cost is lower, the faster the more steeply the cost falls. The water in the tissue brakes it. The page works this motion out in 4000 small steps over 2 s (Runge and Kutta).",
+        "fit": "The researchers fitted the numbers 3 and 0.05 and the time of 1/94 s to one filmed leaf. That the typical leaf here takes 0.10 s for three fifths of the way, like the filmed one, is therefore no independent prediction. The first fifth takes 0.22 s here; about a third of a second was filmed. We work out the brake more simply than the source, in which the flowing water has a short memory.",
+        "left_out": "Not in the model: the slow bending of a hair, the influence of warmth, the slower second memory, the time the signal takes to travel, differences between plants, and everything that comes after the closing. It is assumed that every leaf is bent over as strongly as the filmed one."
+      },
+      "sweet": {
+        "answer": "With a short memory and a leaf that flips. One touch alone moves nothing. Only when a second follows soon, as from a fly that crawls about, is there enough charge, and the leaf jumps into its second shape.",
+        "touches": "Touches",
+        "apart": "at most apart",
+        "any": "any number",
+        "why": "This is how far apart evenly spaced touches may lie in this model. A single signal, researchers think, is not reason enough to shut the trap: it could come from anything, and every trap that shuts on nothing costs the plant something.",
+        "flip": "And the speed? The plant itself bends only slowly. Because the leaf resists, tension builds up in it, and when it flips the tension is released all at once.",
+        "caption": "From left to right the plant tries to bend the leaf over more and more. Only shapes in which it can rest are drawn. For the typical leaf the upper branch ends: there it jumps to the lower one. For the strongly bulged leaf it reaches the edge.",
+        "on": "The trap goes on counting. If the animal struggles and touches the hairs several more times, it closes more tightly, and after about five signals the plant makes the substances for digesting. If nothing stirs any more, it opens again after a few hours."
+      },
+      "symbols": {
+        "Q": "charge in the leaf",
+        "Qs": "charge one signal brings (6 µC)",
+        "Qc": "charge at which the trap shuts (10 µC)",
+        "t": "time",
+        "ti": "moment of signal number i",
+        "tau": "time in which the charge fades to 37 % (39.71 s)",
+        "T2": "greatest spacing at which two signals are enough",
+        "Tinf": "spacing from which not even any number is enough",
+        "U": "cost of the shape (elastic energy, no unit)",
+        "Kx": "bend across the midrib (open = 1)",
+        "Ky": "bend along the midrib (open = 1)",
+        "Kn": "bend across that the leaf would like to have",
+        "alpha": "how dear stretching is compared with bending",
+        "L": "size of the leaf",
+        "kappa": "bulge of the open leaf",
+        "h": "thickness of the leaf",
+        "Kdot": "how fast the two bends change",
+        "A": "brake number of the flowing water (2.01)",
+        "tP": "time scale of the water in the tissue (1/94 s)",
+        "t_shut": "time since the threshold was reached"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flytrap": {
+          "window": {
+            "title": "Two touches: at most 16 s apart",
+            "setting": "A clock touches every 16 s.",
+            "reads": "Two signals are enough up to this spacing.",
+            "why": "Checks the trap’s memory against what is observed: one paper gives 15 to 20 s. It is compared with the middle, and the whole range is allowed. Other papers give about 30 s, which this model does not meet."
+          },
+          "three": {
+            "title": "Three touches: at most 31.1 s",
+            "setting": "A clock touches every 31 s.",
+            "reads": "What is left of three signals just adds up to the threshold.",
+            "why": "Checks the adding up over more than two signals.",
+            "step": "From one touch to the next the fraction r is left. Three signals give a quadratic equation for r, and from r follows the spacing. The numbers 6, 10 and 39.71 stand in the source; the page finds the spacing by halving."
+          },
+          "never": {
+            "title": "From 36.4 s no number is enough",
+            "setting": "A clock touches every 36.5 s.",
+            "reads": "Endlessly many signals just add up to the threshold.",
+            "why": "Checks the limit from which the trap stays open in the model. For real traps it is not strict: they have a second, slower memory.",
+            "step": "Endlessly many signals at an even beat are a geometric series with the sum 1/(1 − r). It reaches the threshold only if at least 0.4 of the charge is left from one touch to the next."
+          },
+          "typical": {
+            "title": "The typical leaf: α = 1",
+            "setting": "Leaf 1 cm in size, 1 mm thick, bulge 10 1/m.",
+            "reads": "Size to the fourth power times bulge squared, over thickness squared.",
+            "why": "Checks the number that decides between gliding and flipping, on the source’s own example."
+          },
+          "critical": {
+            "title": "Flipping from α = 0.8",
+            "setting": "Bulge 8.9 1/m, just below it.",
+            "reads": "From here on the leaf has two shapes to rest in for a while.",
+            "why": "Checks the limit between gliding and flipping. The page looks for the α from which the curve of the resting shapes runs back, and finds the source’s value."
+          },
+          "quick": {
+            "title": "Three fifths of the way in 0.1 s",
+            "setting": "The typical leaf, touches every 5 s.",
+            "reads": "The quick middle part of the motion.",
+            "why": "Checks the motion against the filmed leaf. The model’s numbers were fitted to that leaf, so the agreement shows that the simpler reckoning is good enough here."
+          }
+        }
+      },
+      "symbols": {
+        "flytrap_Qs": "charge one signal brings",
+        "flytrap_Qc": "charge at which the trap shuts",
+        "flytrap_tau": "time in which the charge fades to 37 %",
+        "flytrap_T2": "greatest spacing at which two signals are enough",
+        "flytrap_T3": "greatest spacing at which three signals are enough",
+        "flytrap_Tinf": "spacing from which no number is enough",
+        "flytrap_r": "fraction of the charge left until the next touch",
+        "flytrap_alpha": "how dear stretching is compared with bending",
+        "flytrap_alphac": "value of α from which the leaf flips",
+        "flytrap_L": "size of the leaf",
+        "flytrap_kappa": "bulge of the open leaf",
+        "flytrap_h": "thickness of the leaf",
+        "flytrap_tq": "time for the middle three fifths of the way"
+      }
+    }
+  }
+}

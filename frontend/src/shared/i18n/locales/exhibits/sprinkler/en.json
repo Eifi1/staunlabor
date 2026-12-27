@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "sprinkler": {
+      "at": {
+        "lawn": "A lawn sprinkler with two bent arms turns by itself: the water shoots out on one side, and the arm backs away to the other.",
+        "tank": "Now it lies entirely under water, and the pump runs backwards: it sucks the water in through its arms. Does it then turn the other way, the same way or not at all?",
+        "you": "Guess first. Then let the sprinkler blow and suck, and change its bearing."
+      },
+      "play": {
+        "title": "Sprinkler in a tank",
+        "hint": "After every change the picture shows how the sprinkler turns in the long run. Start the pump to see it start up and stop as well.",
+        "caption": "Seen from above. The dots are water; in the arms they run ten times slower than the water itself. The arrow shows which way the sprinkler turns.",
+        "chart_caption": "Turning speed over time: above zero the sprinkler backs away from its jets, below zero it turns towards the incoming water. Dashed, the speed in the long run.",
+        "pump": "Pump",
+        "modes": {
+          "blow": "Blow",
+          "suck": "Suck"
+        },
+        "bearing": "Bearing",
+        "bearings": {
+          "fine": "Almost frictionless",
+          "common": "Ordinary"
+        },
+        "flow": "Water through both arms",
+        "flow_hint": "Twice the water pushes four times as hard: there is more of it, and it is faster.",
+        "arm": "Length of an arm",
+        "offset": "Inner jets off the middle",
+        "offset_hint": "How far past the middle the two jets inside the hub aim while it sucks. At zero they meet head-on. 0.031 mm is chosen so that the sprinkler turns about 50 times slower, as the measured one did.",
+        "status": {
+          "blow": "The water shoots out, and the sprinkler backs away from its jets: {{blow}} turns a minute in the long run.",
+          "blow_off": "The pump is off. The water in the arms comes to a stop and slows the sprinkler with a jerk; the water in the tank and the bearing slow it too.",
+          "jerk": "A jerk at the start: the water sets off, and the sprinkler turns towards it at up to {{jerk}} turns a minute.",
+          "suck": "The sprinkler sucks and turns towards the water, the other way round than when it blows: {{suck}} turns a minute in the long run, {{slower}} times slower.",
+          "stands_after": "The sprinkler sucks. After the jerk at the start it comes to rest, although the water goes on flowing through it.",
+          "stands": "The sprinkler sucks and does not stir: the bearing holds it.",
+          "suck_off": "The pump is off. The water in the arms comes to a stop and jerks the sprinkler the other way.",
+          "off": "The pump is off, the sprinkler stands still."
+        },
+        "stands": "stands still",
+        "never": "at no flow",
+        "blow_tile": "Blowing, in the long run",
+        "suck_tile": "Sucking, backwards in the long run",
+        "slower_tile": "Slower backwards",
+        "jerk_tile": "Jerk as sucking starts, at most",
+        "jets_tile": "Torque of the jets, arms at rest",
+        "inner_tile": "Torque while sucking",
+        "water_tile": "Water in the tube",
+        "least_tile": "Keeps turning while sucking from"
+      },
+      "scene": {
+        "blow": "Pump blowing",
+        "suck": "Pump sucking",
+        "off": "Pump off",
+        "settled": "in the long run",
+        "per_minute": "turns a minute"
+      },
+      "chart": {
+        "axis_time": "Time (s)",
+        "axis_speed": "Turns a minute",
+        "off": "grey: pump off"
+      },
+      "bend": {
+        "blow": "Blowing",
+        "suck": "Sucking",
+        "jet": "Recoil",
+        "pull": "Pull to the mouth",
+        "impact": "Impact",
+        "rest_blow": "The arm is pushed.",
+        "rest_suck": "The two cancel out."
+      },
+      "view_tank": "The sprinkler from above in its tank, with the water in its arms and at their mouths",
+      "view_chart": "The sprinkler’s turning speed over time",
+      "view_bend": "The forces on one bent tip, blowing on the left, sucking on the right",
+      "model": {
+        "blow": "Blowing, the water carries angular momentum away: it flies off one way, so the sprinkler turns the other. The torque is what the jets take with them every second.",
+        "jets": "The torque is the mass of water a second times its speed times the lever arm. Once the sprinkler turns, it takes some of the jets’ speed away, and the torque falls.",
+        "jets_numbers": "100 mL of water a second run at 0.99 m/s through the two tubes of 8 mm. On arms of 10 cm at rest that acts with 9947 µN·m. In this model the water in the tank holds the sprinkler back, and it stays at 40.9 turns a minute.",
+        "start": "Sucking, the water comes from rest and gives its angular momentum back to the arm in the bend. While it flows steadily, nothing is left for the sprinkler. Only when the flow changes does it get a jerk.",
+        "stream": "The water in the two bent tips carries this angular momentum. As it sets off, the arms get as much the other way; as it stops, they give it back.",
+        "start_numbers": "With nothing to hold it back that would give 17.9 turns a minute here. With the pump starting up in half a second, it is 11.9 in the water, and soon the swing is almost used up.",
+        "measured": "And yet it keeps turning. In 2024 a team at New York University measured a sprinkler with an almost frictionless bearing: sucking, it turns backwards for as long as one likes, about 50 times slower than when it blows. In the bend, centrifugal force crowds the water to one side. So the two jets inside the hub do not meet quite head-on.",
+        "inner": "The angular momentum the water still keeps inside the hub is what the arm lacks: the mass of water a second times its speed times the inner jets’ distance from the middle. The minus means: towards the water.",
+        "fitted": "The distance of 0.031 mm is not measured. It is chosen so that our sprinkler, too, turns about 50 times slower, at 0.81 turns a minute. The torque is then 3.1 µN·m, a good 3000 times smaller than that of the jets while it blows. An ordinary bearing, here with 300 µN·m, holds that with ease.",
+        "history": "That is why people argued for so long. In 1883 Ernst Mach saw no distinct rotation while sucking. Richard Feynman tried it at Princeton in the early 1940s until his bottle burst. John Wheeler later told of a little tremor at the start and of no movement after it."
+      },
+      "computed": {
+        "system": "A single equation describes the sprinkler both ways: the angular momentum the arms gain is the sum of all torques. While it sucks, the flow counts as negative.",
+        "balance": "First the jerk while the flow changes, then the torque M of the streaming water from above. Against them act the water in the tank, with the square of the turning speed, and the bearing’s friction, always against the motion.",
+        "drag": "This is how strongly the still water holds back the two arms, reckoned piece by piece like a rod across a stream.",
+        "solved": "It is worked out in steps of 0.01 s with the Runge–Kutta method. Where the torque does not exceed the friction, the arms stand still. The speed in the long run follows directly from the equation once nothing changes any more.",
+        "left_out": "Assumed are tubes of acrylic glass, 8 mm inside and 10 mm outside, bent tips of 3 cm and a drag coefficient of 1.15. Left out are the hub, the tank’s walls and the eddies the jets leave in it. The real sprinkler turns unsteadily while it sucks, and at low flow not at all, because the eddies in its hub are then symmetrical. Our model knows nothing of these eddies; at low flow only the friction holds it here."
+      },
+      "sweet": {
+        "backwards": "One would like simply to run the film backwards: water in instead of out, so turning the other way, just as fast. But sucking is not blowing in reverse. While it sucks, two forces act on the bent tip.",
+        "caption": "The forces along the bent tip, for one arm at 100 mL/s. While it sucks, the small remainder is not drawn.",
+        "cancel": "The pressure in the tube is lower than outside, which pulls the tip towards its mouth, towards the water. But the incoming water hits the wall in the bend and pushes back just as hard: here 50 mN each. The jet of the blowing sprinkler has no such counterweight, for it hits nothing that belongs to the sprinkler.",
+        "rest": "While it sucks only a tiny remainder is left, because the water does not give all of its angular momentum back. It turns the sprinkler backwards, towards the water, if the bearing lets it.",
+        "hose": "How hard a jet pushes back, firefighters feel:"
+      },
+      "symbols": {
+        "torque": "torque of the streaming water on the arms",
+        "rho": "density of the water",
+        "flow": "water a second through both arms together",
+        "flow_signed": "water a second through both arms, negative while sucking",
+        "speed": "speed of the water in the tube",
+        "arm": "length of an arm from the middle to the bend",
+        "tip": "length of the bent tip",
+        "omega": "turning speed, positive away from the jets",
+        "stream": "angular momentum of the water in the bent tips",
+        "offset": "distance of the inner jets from the middle",
+        "inertia": "moment of inertia of the arms with the water in them and the water they take along",
+        "time": "time",
+        "drag": "how strongly the still water holds the arms back",
+        "friction": "friction in the bearing",
+        "drag_coefficient": "drag coefficient of a tube across the stream",
+        "outer": "diameter of the tube, outside"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sprinkler_m": "torque of the streaming water on the arms",
+        "sprinkler_rho": "density of the water",
+        "sprinkler_q": "water a second through both arms together",
+        "sprinkler_w": "speed of the water in the tube",
+        "sprinkler_r": "length of an arm from the middle to the bend",
+        "sprinkler_l": "length of the bent tip",
+        "sprinkler_omega": "turning speed, positive away from the jets",
+        "sprinkler_e": "distance of the inner jets from the middle",
+        "sprinkler_j": "moment of inertia of the arms with the water in them and the water they take along",
+        "sprinkler_k": "how strongly the still water holds the arms back",
+        "sprinkler_friction": "friction in the bearing",
+        "sprinkler_cd": "drag coefficient of a tube across the stream",
+        "sprinkler_d": "diameter of the tube, outside",
+        "sprinkler_a": "cross-section of one tube, inside",
+        "sprinkler_dp": "pressure outside less the pressure in the tube",
+        "sprinkler_out": "turning speed while blowing",
+        "sprinkler_in": "turning speed while sucking"
+      },
+      "cases": {
+        "sprinkler": {
+          "suction": {
+            "title": "989 Pa less in the sucking tube",
+            "setting": "Sucking, 100 mL/s, arms of 0.10 m, almost frictionless.",
+            "reads": "The pressure difference Jenkins derives for a sucking tube.",
+            "why": "Checks the pull that cancels against the impact."
+          },
+          "jets": {
+            "title": "The jets turn it with 9947 µN·m",
+            "setting": "Blowing, 100 mL/s, arms of 0.10 m, almost frictionless.",
+            "reads": "Euler’s equation for turbines, for arms at rest: the water arrives in the middle without angular momentum.",
+            "why": "Checks what drives the blowing sprinkler."
+          },
+          "blowing": {
+            "title": "Blowing, 40.9 turns a minute",
+            "setting": "Blowing, 100 mL/s, arms of 0.10 m, almost frictionless.",
+            "reads": "Euler’s equation for turning arms, and Wikipedia’s drag coefficient for wires and cables.",
+            "why": "Checks where drive and drag balance.",
+            "step": "The torque of the jets, less what the turning takes from it, equals the drag of the two arms and the bearing’s friction. That gives a quadratic equation for the turning speed."
+          },
+          "start": {
+            "title": "Unhindered, the jerk would give 17.9 turns a minute",
+            "setting": "Sucking, 100 mL/s, arms of 0.10 m, almost frictionless.",
+            "reads": "Jenkins: as the water sets off, the sprinkler gets the angular momentum the other way.",
+            "why": "Checks the jerk at the start, before water and bearing slow it.",
+            "step": "The water in the two tips runs across the arm, with the arm as its lever. Its angular momentum divided by the moment of inertia of the tubes, their filling and the displaced water is the turning speed."
+          },
+          "slower": {
+            "title": "Backwards, about 50 times slower",
+            "setting": "Sucking, 100 mL/s, arms of 0.10 m, almost frictionless.",
+            "reads": "What the team at New York University measured in 2024.",
+            "why": "Not a prediction: the inner jets’ distance is chosen so that this ratio comes out. The case makes sure that it still fits."
+          },
+          "least": {
+            "title": "Below 57 mL/s the bearing holds it",
+            "setting": "Sucking, 100 mL/s, arms of 0.10 m, almost frictionless.",
+            "reads": "The drive by the inner jets’ angular momentum that the measurement of 2024 found.",
+            "why": "Checks from which flow on the sucking sprinkler keeps turning in this model.",
+            "step": "The torque grows with the square of the flow. What is sought is the flow at which it just equals the bearing’s friction."
+          }
+        }
+      }
+    }
+  }
+}

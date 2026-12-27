@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "trampoline": {
+      "at": {
+        "mat": "Alguien salta en una cama elástica, veinte saltos seguidos. La lona cede y empuja de vuelta como un muelle. La flecha de color muestra cuánto empuja; la flecha corta de la izquierda es el peso del cuerpo.",
+        "you": "Inicie los saltos y mire cómo crecen. Después cambie el momento en que se estiran las piernas. ¿Qué queda de la altura ganada si se estiran ya al tocar la lona?",
+        "real": "Todo está calculado; la figura es un esquema. Las piernas de verdad necesitan tiempo para estirarse, y los brazos ayudan."
+      },
+      "view_scene": "Alguien sobre una cama elástica: la lona está hundida, una flecha larga muestra su empuje y una corta el peso del cuerpo. A la derecha, una escala de altura",
+      "view_chart": "La altura de cada salto como un punto, del primero al vigésimo",
+      "view_trick": "La altura ganada con las piernas según el momento del estiramiento: un arco, más alto en el centro",
+      "scene": {
+        "standing": "de pie"
+      },
+      "chart": {
+        "axis_height": "altura, en m",
+        "axis_jumps": "saltos",
+        "caption": "Hasta dónde se sube después de cada salto. En la línea discontinua, ganancia y pérdida serían iguales; si queda muy lejos, no aparece."
+      },
+      "trick": {
+        "axis_lift": "altura ganada, en cm",
+        "axis_moment": "momento del estiramiento",
+        "ground": "en suelo firme: {{cm}} cm",
+        "touch": "contacto",
+        "deepest": "punto más bajo",
+        "leave": "despegue",
+        "caption": "El mismo estiramiento de 7 cm, tras una caída desde 2 m. Línea discontinua: lo que aporta si uno se estira despacio en suelo firme."
+      },
+      "play": {
+        "title": "Saltar",
+        "hint": "Inicie los saltos o recórralos a mano. Al principio, la imagen está en el último salto, con la lona en su punto más bajo.",
+        "caption": "Flecha de color: empuje de la lona, en pesos corporales. Flecha corta: el peso. Punto: el centro de masas. Línea discontinua en la escala: hasta dónde se sube después de este salto. La imagen está a escala.",
+        "stretch": "Estiramiento de las piernas",
+        "stretch_hint": "Cuánto se estiran las piernas sobre la lona en cada salto. En el aire se vuelven a encoger.",
+        "moment": "Momento del estiramiento",
+        "moment_hint": "0 % es el contacto, 50 % el punto más bajo, 100 % el despegue.",
+        "loss": "Pérdida por salto",
+        "loss_hint": "Esta parte de la energía de movimiento se pierde en cada salto. El 15 % es un supuesto.",
+        "mass": "Masa",
+        "mass_hint": "Un cuerpo más pesado hunde más la misma lona, pero esta le devuelve menos pesos corporales.",
+        "first": "Altura de la primera caída",
+        "first_hint": "A qué altura sobre la posición de pie empieza el primer salto.",
+        "at": "Saltos hasta ahora",
+        "at_hint": "A mano por todos los saltos, de punto más alto a punto más alto.",
+        "tiles": "Salto {{number}}",
+        "peak_tile": "Mayor empuje de la lona",
+        "peak_note": "pesos corporales",
+        "deep_tile": "Lona en su punto más bajo",
+        "deep_note": "{{time}} s después del contacto",
+        "work_tile": "Trabajo de las piernas",
+        "lift_tile": "Altura ganada con las piernas",
+        "lost_tile": "Altura perdida",
+        "contact_tile": "Tiempo en la lona",
+        "flight_tile": "Tiempo en el aire",
+        "level_tile": "Ganancia igual a pérdida",
+        "level_note": "a esta altura",
+        "level_none": "sin pérdida no existe tal altura",
+        "status": {
+          "start": "Antes del primer salto: {{from}} m por encima de la posición de pie.",
+          "jump": "Salto {{number}}, desde {{from}} m: la lona empuja con hasta {{peak}} pesos corporales. Las piernas aportan {{lift}} cm y se pierden {{lost}} cm. Después se sube a {{next}} m.",
+          "end": "Número de saltos: {{number}}. Ahora se sube a {{next}} m.",
+          "floor": "En el salto {{number}} la lona bajaría {{deep}} m. Pero debajo solo hay 1,15 m: aquí termina el modelo."
+        }
+      },
+      "sweet": {
+        "trick": "Las piernas hacen trabajo cuando se estiran contra una fuerza. Cuanto más empuja la lona, más trabajo hay en el mismo estiramiento. En el punto más bajo del último salto empuja, en este modelo, con nueve veces el peso del cuerpo. Por eso 7 cm de estiramiento dan allí 66 cm de altura.",
+        "moment": "Lo que cuenta es el momento. Tras una caída desde 2 m, el estiramiento aporta 54 cm en el punto más bajo, pero solo 2 cm al tocar la lona o al despegar. En suelo firme, estirarse despacio 7 cm eleva el cuerpo 7 cm.",
+        "grows": "Así cada salto crece a partir del anterior: quien cae de más alto hunde más la lona, ella empuja con más fuerza y las piernas aportan más. En veinte saltos se pasa así de 30 cm a 3,3 m. Sin estirarse, al final no quedaría casi nada."
+      },
+      "model": {
+        "intro": "El modelo toma la lona como un muelle sin masa. Solo empuja, nunca tira: cuando vuelve a estar plana, el cuerpo vuela libremente.",
+        "mat": "Cuanto más hundida está la lona, más empuja. N dice cuántos pesos corporales son.",
+        "measured": "Los 5690 N/m proceden de una medición con pesas de hasta 260 kg en el centro de una lona de trampolín. La lona solo cedió unos 46 cm, y ya ahí se volvía más rígida. Esta página prolonga el muelle recto: en el último salto la lona baja 1,01 m y empuja con hasta 9,7 pesos corporales. En un gimnasta de élite se midieron de 6 a 11 pesos corporales en saltos en el centro de la lona.",
+        "work": "Las piernas se estiran s, y la lona baja otro tanto. El trabajo es fuerza por distancia; la fuerza aún crece un poco por el camino, de ahí s/2.",
+        "lift": "Si se divide el trabajo por el peso, queda una altura: aproximadamente N veces el estiramiento.",
+        "lift_numbers": "Tras una caída desde 2 m, la lona está a 77 cm de profundidad al estirarse las piernas y empuja con 7,4 pesos corporales. Las piernas hacen un trabajo de 319 J, es decir, 54 cm de altura.",
+        "loss": "Una parte se pierde en cada salto. Lo que queda es la altura siguiente.",
+        "level": "La pérdida crece con la altura; la ganancia, más despacio. Con los valores iniciales son iguales a 4,1 m: hacia allí crecen los saltos, cada vez más despacio.",
+        "pumping": "También en un columpio cuenta el momento en que se hace trabajo:"
+      },
+      "computed": {
+        "system": "En la lona el cuerpo oscila como un peso en un muelle; en el aire cae libremente. Ambas cosas se calculan sin pasos de tiempo.",
+        "swing": "En la lona el peso tira hacia abajo, y la lona empuja hacia arriba tanto más cuanto más hundida está.",
+        "contact": "Esto dura un contacto sin estiramiento. El estiramiento lo divide en dos tramos así: el cuerpo conserva su altura y su velocidad, y la lona baja s más.",
+        "row": "La altura después de un salto es la caída del siguiente. Los veinte duran juntos 33 s. Si la lona tuviera que bajar más de los 1,15 m que hay hasta el suelo, la serie termina con ese salto.",
+        "assumed": "Se suponen 60 kg, 7 cm de estiramiento y un 15 % de pérdida. Un cuerpo de prueba de 14,7 kg perdió un 14 y un 18 % en una lona de trampolín; en una persona puede ser distinto.",
+        "left_out": "No se tiene en cuenta que una lona real se vuelve más rígida cuanto más baja, ni que tiene masa propia y sigue oscilando. Tampoco los brazos, el aire, ni si las piernas tienen fuerza y rapidez para un estiramiento tan repentino. Todas las alturas son las del centro de masas, medidas desde la posición de pie en la lona."
+      },
+      "symbols": {
+        "F": "fuerza de la lona hacia arriba",
+        "k": "constante elástica de la lona, 5690 N/m",
+        "z": "profundidad de la lona bajo su reposo",
+        "N": "fuerza de la lona, en pesos corporales",
+        "m": "masa del cuerpo",
+        "g": "aceleración de la gravedad, 9,80665 m/s²",
+        "W": "trabajo de las piernas",
+        "s": "estiramiento de las piernas",
+        "dh": "altura ganada con las piernas",
+        "h2": "altura del salto siguiente",
+        "h": "altura desde la que se cae, sobre la posición de pie",
+        "lambda": "parte que se pierde en cada salto",
+        "zdd": "aceleración hacia abajo",
+        "T": "tiempo en la lona",
+        "omega": "frecuencia angular de la oscilación en la lona",
+        "v": "velocidad al tocar la lona"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trampoline": {
+          "contact": {
+            "title": "0,36 s en la lona",
+            "setting": "Piernas rígidas, sin pérdida. La caída es justo la que hace que la lona empuje con siete pesos corporales.",
+            "reads": "Un artículo de dos especialistas da la fórmula del tiempo en la lona.",
+            "why": "Comprueba el tiempo en la lona. El artículo lo calcula a partir del mayor empuje; la página, a partir de la velocidad al tocarla."
+          },
+          "flight": {
+            "title": "1,22 s en el aire",
+            "setting": "Los mismos saltos: piernas rígidas, sin pérdida, siete pesos corporales.",
+            "reads": "El mismo artículo da la fórmula del tiempo en el aire.",
+            "why": "Comprueba el tiempo en el aire, del despegue al contacto siguiente."
+          },
+          "deepest": {
+            "title": "0,18 s hasta el punto más bajo",
+            "setting": "60,1 kg, piernas rígidas, una caída desde 4,13 m: contacto a 9 m/s.",
+            "reads": "Una tesis doctoral cuenta con unos 180 ms del contacto al punto más bajo. Los 9 m/s proceden de otro ejemplo de la tesis; es esta página la que junta ambos.",
+            "why": "Comprueba el modelo con saltos reales. Se admite un 10 %, porque el valor está redondeado y una lona real tiene masa."
+          },
+          "depth": {
+            "title": "75 cm de profundidad",
+            "setting": "Piernas rígidas, sin pérdida, una caída desde 2 m.",
+            "reads": "La energía de un muelle es la mitad de su constante por el cuadrado de la deformación.",
+            "why": "Comprueba hasta dónde baja la lona.",
+            "step": "En el punto más bajo el cuerpo se detiene un instante. Toda la energía de la caída, también la del último tramo dentro de la lona, está entonces en el muelle. Eso da una ecuación de segundo grado para la profundidad."
+          },
+          "stretch": {
+            "title": "Tras 2,00 m se sube a 2,16 m",
+            "setting": "Una caída desde 2 m; las piernas se estiran 7 cm en el punto más bajo.",
+            "reads": "Se añade energía al elevar el centro de masas mientras la fuerza es máxima, por ejemplo estirando las piernas.",
+            "why": "Comprueba un salto entero con estiramiento y pérdida.",
+            "step": "El movimiento en la lona se calcula en pasos de 0,1 ms: hasta el punto más bajo, luego 7 cm más abajo, luego hasta el despegue. Del cuadrado de la velocidad queda el 85 %, y de ahí sale la altura."
+          },
+          "level": {
+            "title": "A 4,1 m ganancia y pérdida son iguales",
+            "setting": "Los valores iniciales.",
+            "reads": "Las piernas aportan energía y la lona pierde una parte.",
+            "why": "Comprueba la altura a la que tienden los saltos.",
+            "step": "Se iguala la pérdida a la ganancia y la energía de la caída a la del muelle. Juntas dan una ecuación de segundo grado, resuelta a mano."
+          }
+        }
+      },
+      "symbols": {
+        "trampoline_k": "constante elástica de la lona, 5690 N/m",
+        "trampoline_z": "profundidad de la lona bajo su reposo",
+        "trampoline_N": "fuerza de la lona, en pesos corporales",
+        "trampoline_m": "masa del cuerpo",
+        "trampoline_g": "aceleración de la gravedad, 9,80665 m/s²",
+        "trampoline_s": "estiramiento de las piernas",
+        "trampoline_dh": "altura ganada con las piernas",
+        "trampoline_h2": "altura del salto siguiente",
+        "trampoline_h": "altura desde la que se cae, sobre la posición de pie",
+        "trampoline_lambda": "parte que se pierde en cada salto",
+        "trampoline_zdd": "aceleración hacia abajo",
+        "trampoline_T": "tiempo en la lona",
+        "trampoline_omega": "frecuencia angular de la oscilación en la lona",
+        "trampoline_v": "velocidad al tocar la lona",
+        "trampoline_t": "tiempo en el aire",
+        "trampoline_td": "tiempo del contacto al punto más bajo",
+        "trampoline_v2": "velocidad con la que la lona suelta el cuerpo, antes de la pérdida"
+      }
+    }
+  }
+}

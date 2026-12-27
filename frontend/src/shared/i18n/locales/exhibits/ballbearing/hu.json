@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ballbearing": {
+      "view_bearing": "Golyóscsapágy oldalról: két gyűrű, köztük golyók, mellettük három számláló",
+      "view_coast": "Sávok: meddig forog tovább a kerék golyókon, olajozott és száraz acélon",
+      "view_trick": "Golyó két sín között: alul áll, középen fele olyan gyors, mint felül",
+      "at": {
+        "bearing": "A golyóscsapágy két gyűrűből és a köztük futó golyósorból áll. A golyókat kosár tartja távol egymástól. Ha a belső gyűrű a tengellyel együtt forog, a golyók gördülnek, és nem acél súrlódik acélon.",
+        "you": "Forgassa a belső vagy a külső gyűrűt, és olvassa le a számlálókról, meddig jutnak a golyók. Alatta látható, meddig forog tovább egy nehéz kerék ezen a csapágyon."
+      },
+      "play": {
+        "title": "A csapágy",
+        "hint": "Számolja Ön is: a gyűrű egy fordulata alatt meddig jut a színes szélű golyó?",
+        "caption": "Minél erősebb egy golyó színe, annál több terhet visz. A kép lassabban forog, mint az igazi csapágy.",
+        "driven": "Mi forog",
+        "inner": "Tengely (belül)",
+        "outer": "Agy (kívül)",
+        "ball_size": "A golyók átmérője",
+        "ball_size_hint": "A kör, amelyen futnak, 39,0 mm átmérőjű marad. Nagy golyóból kevesebb fér el.",
+        "balls": "Golyók száma",
+        "mass": "A kerék tömege",
+        "mass_hint": "A golyók terhelését változtatja, azt nem, hogy meddig forog tovább a kerék.",
+        "turns": "Fordulatszám",
+        "turns_hint": "A számokra és a kifutásra érvényes, a kép tempójára nem.",
+        "one_turn": "Egy fordulat",
+        "cage_tile": "Kosár",
+        "cage_note": "ennyiszer futnak körbe a golyók",
+        "ball_tile": "Saját forgás",
+        "ball_note": "minden golyóé, a kosárhoz képest",
+        "passes_tile": "Áthaladások",
+        "passes_note": "Ennyiszer gördül golyó az álló gyűrű ugyanazon pontjára. Az ottani sérülés ebben az ütemben kopog.",
+        "heaviest_tile": "Legnagyobb teher",
+        "heaviest_note": "a pontosan a teher irányában álló golyón, {{weight}} N súlyból",
+        "carrying_tile": "Terhelt golyók",
+        "carrying_note": "összesen {{balls}} közül, ha egy pontosan a teher irányában áll",
+        "moment_tile": "Súrlódás",
+        "moment_note": "fékező nyomaték; olajozott acélon 20-szor ekkora lenne",
+        "status": {
+          "inner": "A tengely egy fordulata alatt a golyók {{cage}} kört tesznek meg: kevesebbet a felénél.",
+          "outer": "Az agy egy fordulata alatt a golyók {{cage}} kört tesznek meg: többet a felénél."
+        }
+      },
+      "scene": {
+        "inner": "Tengely",
+        "outer": "Agy",
+        "cage": "Golyók a kosárban",
+        "ball": "Golyó önmaga körül",
+        "load": "A kerék súlya",
+        "carries": "ez viszi a legtöbbet",
+        "full": "Tengely: teljes tempó",
+        "half": "Golyó közepe: fél tempó",
+        "still": "Külső gyűrű: áll"
+      },
+      "chart": {
+        "rolling": "Golyókon",
+        "oiled": "Acél olajozott acélon",
+        "dry": "Acél száraz acélon",
+        "caption": "Ennyi ideig forogna tovább egy 40 cm átmérőjű kerék, ha csak ez a súrlódás fékezné. Az igazi kereket a levegő és a tömítések hamarabb megállítják."
+      },
+      "model": {
+        "intro": "A modell feltevése, hogy a golyók mindkét gyűrűn csúszás nélkül gördülnek. Minden más, ami a sebességükről tudható, ebből a geometriával adódik.",
+        "middle": "Az álló külső gyűrűn a golyó az érintkezési pontban áll, a belsőn olyan gyors, mint annak a pereme. A közepe a kettő között van, és fele akkora a sebessége.",
+        "cage": "A golyóközéppontok köre nagyobb a belső gyűrűnél. Ezért a fordulatoknak a felénél kevesebb marad: ennél a csapágynál 0,398. Ha a külső gyűrű forog, akkor több a felénél, 0,602. A kettő együtt pontosan egy.",
+        "spin": "Közben minden golyó önmaga körül is forog, a kosárhoz képest 2,36-szor a tengely egy fordulata alatt. A kis golyók többször fordulnak.",
+        "load": "A súly alatt a tengely kissé lesüllyed, és megnyomja az alatta lévő golyókat. Minél messzebb van egy golyó a teher irányától, annál kevesebbet visz; 90°-tól semmit. Kilenc golyónál és 981 N súlynál a legalsó legfeljebb 478 N-t visz, majdnem a felét. Ha az agy forog, a kerék a külső gyűrűn függ, és a legfelső golyók viszik a terhet.",
+        "moment": "Gördüléskor is marad némi súrlódás. A csúszáshoz hasonlóan a teher törtrészeként adjuk meg, a tengely peremére vonatkoztatva: golyóknál 0,0015, olajozott acélnál 0,03, száraz acélnál 0,3.",
+        "coast": "Ez a nyomaték egyenletesen emészti fel a kerék perdületét. A nehéz keréknek nagyobb a perdülete, de ugyanannyival nagyobb a súrlódása is: a tömeg kiesik. Percenként 300 fordulatnál ez golyókon 57 min, olajozott acélon 171 s, száraz acélon 17 s.",
+        "kin": "Ugyanez a számítás golyók helyett fogakkal, és egy kerék, amelynek sokáig kell forognia:"
+      },
+      "computed": {
+        "bearing": "A csapágy egy közönséges típus, a 6205: 25 mm-es furat, kilenc 7,94 mm-es golyó egy 39,0 mm-es körön. A méretek a Case Western Reserve University egyik próbapadjának listájából valók.",
+        "direct": "Itt semmit sem lépésenként oldunk meg: minden szám közvetlenül egy képletből adódik. Csak a terhet osztjuk el képről képre újra a golyók között. A forrás úgy számol, hogy egy golyó pontosan a teher irányában áll; az oldal közben is ugyanezt a szabályt használja, és a teherre merőleges kis maradékot elhagyja.",
+        "friction": "A 0,0015 A. Palmgrentől származik. B. J. Hamrock és W. J. Anderson, a NASA munkatársai durva, de hasznos értéknek nevezik; a kenéstől függően a súrlódás 5-szörös arányban is eltérhet. Az acél és acél közti értékek tankönyviek. Ha egy siklócsapágyban a tengely teljesen olajon úszik, jóval kisebb a súrlódása, mint ami itt áll.",
+        "left_out": "Nem számoljuk a levegőt, a tömítéseket és a sűrű zsírt, a golyók és gyűrűk közti hézagot, a hornyokban fellépő enyhe csúszást és a golyók centrifugális erejét. A csúszka csak azt nézi, elférnek-e a golyók egymás mellett; egy igazi csapágyba gyakran kevesebb férne be."
+      },
+      "sweet": {
+        "answer": "Nem egészen félszer. A gördülő golyó olyan, mint egy emelő, amely alul az álló gyűrűn támaszkodik: felül a tengely teljes tempóval tolja, a közepe fele olyan gyorsan halad.",
+        "caption": "Golyó a két gyűrű között, kiegyenesítve rajzolva. A nyilak a sebességet mutatják.",
+        "circle": "A kerek csapágyban a golyóknak ráadásul hosszabb az útjuk körbe, mint a belső gyűrű peremének. Ezért lesz itt a feléből csak 0,398. Minél kisebbek a golyók, annál közelebb jutunk a 0,5-höz.",
+        "sliding": "Mivel a golyók gördülnek, alig kell valaminek csúsznia. Az oldal értékeivel a golyóscsapágyban 20-szor kisebb a súrlódás, mint olajozott, és 200-szor kisebb, mint száraz acélfelületek között."
+      },
+      "symbols": {
+        "vM": "a golyó közepének sebessége",
+        "v": "sebesség a belső gyűrű peremén",
+        "n": "a gyűrű fordulatai másodpercenként",
+        "D": "a golyóközéppontok körének átmérője",
+        "d": "egy golyó átmérője",
+        "nK": "a kosár fordulatai, ha a belső gyűrű forog",
+        "nKo": "a kosár fordulatai, ha a külső gyűrű forog",
+        "nB": "egy golyó fordulatai önmaga körül, a kosárhoz képest",
+        "Q": "egy golyó terhe",
+        "Q0": "a pontosan a teher irányában álló golyó terhe",
+        "psi": "egy golyó szöge a teher irányától, 90 alatt",
+        "F": "a csapágyra nehezedő súly",
+        "M": "fékező nyomaték",
+        "mu": "súrlódási tényező",
+        "r": "a tengely sugara, 0,0125",
+        "t": "idő a megállásig",
+        "m": "a kerék tömege",
+        "R": "a kerék sugara, 0,2",
+        "g": "nehézségi gyorsulás, 9,81"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ballbearing_d": "egy golyó átmérője",
+        "ballbearing_D": "a golyóközéppontok körének átmérője",
+        "ballbearing_n": "a gyűrű fordulatai másodpercenként",
+        "ballbearing_Q0": "a pontosan a teher irányában álló golyó terhe",
+        "ballbearing_F": "a csapágyra nehezedő súly",
+        "ballbearing_psi": "egy golyó szöge a teher irányától, 90 alatt",
+        "ballbearing_t": "idő a megállásig",
+        "ballbearing_R": "a kerék sugara, 0,2",
+        "ballbearing_mu": "súrlódási tényező",
+        "ballbearing_g": "nehézségi gyorsulás, 9,81",
+        "ballbearing_r": "a tengely sugara, 0,0125",
+        "ballbearing_k": "a kosár fordulatai a gyűrű egy fordulatára",
+        "ballbearing_b": "egy golyó fordulatai a gyűrű egy fordulatára, a kosárhoz képest",
+        "ballbearing_f": "másodpercenként az álló gyűrű egy pontján áthaladó golyók",
+        "ballbearing_z": "a golyók száma"
+      },
+      "cases": {
+        "ballbearing": {
+          "cage": {
+            "title": "A kosár: 0,39828",
+            "setting": "Az oldal kiindulása: kilenc 7,94 mm-es golyó, a tengely forog.",
+            "reads": "A próbapad listája a 6205 kosarára a tengely fordulatszámának 0,39828-szorosát adja meg.",
+            "why": "Az oldal kérdésére adott választ egy valódi csapágyon ellenőrzi. A lista is valószínűleg számított, nem mért."
+          },
+          "spin": {
+            "title": "A golyó mindkét gyűrűn: 4,7135",
+            "setting": "Az oldal kiindulása: kilenc 7,94 mm-es golyó, a tengely forog.",
+            "reads": "Egy golyó egy pontjára a lista a tengely fordulatszámának 4,7135-szörösét adja meg.",
+            "why": "A golyók saját forgását ellenőrzi. Minden saját fordulat alatt a pont egyszer a belső, egyszer a külső gyűrűt éri; ezért kell a kétszerese."
+          },
+          "passes": {
+            "title": "Áthaladások: 35,848 másodpercenként",
+            "setting": "Ugyanez a csapágy percenként 600, azaz másodpercenként tíz fordulattal.",
+            "reads": "A külső gyűrűre a lista a tengely fordulatszámának 3,5848-szorosát adja meg, szorozva tízzel.",
+            "why": "A golyók számát ellenőrzi: csak kilenccel jön ki. Az ilyen frekvenciákról ismerhető fel a csapágy sérülése."
+          },
+          "hub": {
+            "title": "Ha az agy forog: 0,628",
+            "setting": "A külső gyűrű forog, a kilenc golyó 10 mm-es.",
+            "reads": "Hamrock és Anderson a képletet egyszerre mindkét gyűrűre megadja. Itt a belső áll.",
+            "why": "Az előjelet ellenőrzi: most több a felénél, és vastagabb golyókkal még több."
+          },
+          "heaviest": {
+            "title": "A teher irányában álló golyó: 956 N",
+            "setting": "Kilenc golyó és egy 200 kg-os kerék, azaz 1962 N súly.",
+            "reads": "Oswald, Zaretsky és Poplawski táblázata kilenc golyóra a 2,052 összeget adja. Ennyiszer van meg a legnagyobb teher a súlyban.",
+            "why": "A súly eloszlását ellenőrzi. Ha mind a kilenc egyformán vinné, csak 218 N jutna egyre."
+          },
+          "coast": {
+            "title": "Kifutás 600 fordulatról: 6832 s",
+            "setting": "100 kg-os, 40 cm átmérőjű kerék percenként 600 fordulattal, golyókon.",
+            "reads": "A 0,0015 súrlódási tényező a csapágy furatára vonatkozik. Ebből adódik a fékező nyomaték.",
+            "why": "A perdülettel végzett számítást ellenőrzi. Az igazi kereket a levegő és a tömítések is fékezik, és a súrlódási együttható csak durva érték.",
+            "step": "A perdület ½·100·0,2²·2π·10 = 125,7 kg·m²/s, a nyomaték 0,0015·981·0,0125 = 0,0184 N·m. Elosztva ez 6832 s."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "waterhammer": {
+      "at": {
+        "wall": "La lavatrice ha abbastanza acqua, la sua valvola scatta e nel muro si sente un botto. Un attimo fa l’acqua nel tubo correva, adesso dovrebbe fermarsi di colpo. Non può: prima si ferma solo l’acqua vicino alla valvola, e il resto spinge da dietro.",
+        "you": "Qui vede un tubo di rame di 10 m tra la condotta principale e il rubinetto. Lei decide quanto in fretta si chiude il rubinetto e vede l’onda di pressione andare e venire nel tubo."
+      },
+      "view_scene": "In alto il tubo dalla condotta principale al rubinetto con pressione e corrente; in basso la pressione al rubinetto nel tempo",
+      "view_trick": "L’aumento di pressione al rubinetto secondo il tempo di chiusura, per rame e plastica morbida: prima costante, poi in calo, infine uguale per entrambi",
+      "scene": {
+        "main": "Condotta principale: {{bar}} bar",
+        "tap": "al rubinetto: {{bar}} bar",
+        "pressure": "Pressione al rubinetto, bar",
+        "time": "Tempo, ms"
+      },
+      "chart": {
+        "surge": "Aumento di pressione, bar",
+        "close": "Tempo di chiusura, ms",
+        "blink": "batter d’occhio",
+        "copper": "rame",
+        "pe": "plastica morbida (PE)"
+      },
+      "play": {
+        "title": "Chiuda il rubinetto",
+        "hint": "Lasci correre l’onda. Poi chiuda il rubinetto più lentamente, finché del colpo resta poco.",
+        "material": "Il tubo",
+        "materials": {
+          "copper": "Rame",
+          "steel": "Acciaio",
+          "pvc": "PVC rigido",
+          "pe": "PE morbido"
+        },
+        "caption": "In realtà tutta la curva dura {{ms}} ms, qui {{s}} s. In grigio il rubinetto si sta chiudendo. Un colore nel tubo indica più pressione che nella condotta principale, l’altro meno; le frecce mostrano dove va l’acqua. Il vuoto al rubinetto è disegnato più grande.",
+        "close_ms": "Tempo di chiusura del rubinetto",
+        "close_ms_hint": "In questo tempo l’acqua al rubinetto rallenta in modo uniforme fino a fermarsi. Tacche: 5 ms, un’elettrovalvola, e 100 ms, un breve batter d’occhio.",
+        "speed_m_s": "Velocità dell’acqua",
+        "speed_m_s_hint": "La velocità dell’acqua nel tubo prima della chiusura. Il doppio della velocità dà il doppio dell’aumento di pressione.",
+        "length_m": "Lunghezza del tubo",
+        "length_m_hint": "Dalla condotta principale al rubinetto. In un tubo lungo l’onda ci mette di più, e anche un rubinetto più lento colpisce ancora.",
+        "bore_mm": "Diametro interno",
+        "bore_mm_hint": "A parità di parete, un tubo largo cede di più. E la stessa pressione spinge su una superficie maggiore.",
+        "wall_mm": "Spessore della parete",
+        "wall_mm_hint": "Una parete sottile cede e rallenta l’onda.",
+        "main_bar": "Pressione nella condotta principale",
+        "main_bar_hint": "Oltre la pressione dell’aria. Non cambia il primo colpo. Ma più è alta, prima richiude il vuoto al rubinetto.",
+        "surge": "Aumento di pressione",
+        "force": "Spinta sull’estremità",
+        "force_note": "aumento di pressione per sezione",
+        "wave": "Velocità dell’onda",
+        "round": "Andata e ritorno dell’onda",
+        "highest": "Pressione massima al rubinetto",
+        "highest_note": "nel modello, senza attrito",
+        "gap": "Vuoto più grande al rubinetto",
+        "gap_note": "dove l’acqua si stacca",
+        "status": {
+          "full": "Il rubinetto è chiuso dopo {{close}} ms, prima che l’onda torni a {{round}} ms. La pressione sale di tutti i {{surge}} bar.",
+          "part": "L’onda torna dopo {{round}} ms, prima che il rubinetto sia del tutto chiuso, e lo scarica. La pressione sale solo di {{surge}} bar.",
+          "torn": "Poi l’acqua si stacca dal rubinetto e si apre un vuoto."
+        }
+      },
+      "sweet": {
+        "trick": "L’acqua in fondo si accorge che il rubinetto è chiuso solo quando la raggiunge l’onda di pressione. Qui corre a 1334 m/s e per i 10 m di andata e ritorno le servono 15 ms. Se il rubinetto è chiuso prima, la pressione sale di tutti i 20 bar, qualunque sia la lunghezza del tubo. Se si chiude più lentamente, l’onda torna in tempo e porta sollievo.",
+        "blink": "Un batter d’occhio dura 100 ms o più. Se il rubinetto si chiude in 100 ms, qui restano 3 bar. A mano è quasi impossibile avvicinarsi ai 15 ms; anche per questo il costruttore di pompe KSB definisce insignificanti i colpi di pressione nei tubi di casa. Ma le elettrovalvole di lavatrici e lavastoviglie si chiudono in millisecondi, e allora si sente il botto.",
+        "caption": "Il tubo di questa pagina, in rame e in plastica morbida. Finché il rubinetto si chiude prima che l’onda vada e torni, l’aumento resta uguale. Poi cala. Nella plastica il colpo rapido è molto più piccolo. Se si chiude lentamente, la parete morbida non aiuta più.",
+        "slow": "L’aumento quando il rubinetto si chiude più lentamente di quanto l’onda vada e torni (formula di Michaud). Suppone che l’acqua rallenti in modo uniforme. Molte valvole riducono quasi tutto solo nell’ultimo tratto; allora il colpo è più forte."
+      },
+      "model": {
+        "intro": "Quando il rubinetto si chiude, si ferma prima l’acqua accanto. Quella che spinge da dietro la comprime e allarga un poco il tubo. Poi si ferma anche lo strato successivo. Così un confine corre nel tubo: dietro l’acqua è ferma sotto alta pressione, davanti scorre ancora come se nulla fosse.",
+        "surge": "L’aumento di pressione quando l’acqua si ferma di colpo (formula di Joukowsky). La lunghezza del tubo non compare.",
+        "numbers": "L’acqua qui va a 1,5 m/s, veloce come chi cammina. Eppure sono 20 bar, perché in ogni secondo l’onda fermerebbe 1334 m d’acqua. Sull’estremità del tubo di 13 mm questa pressione spinge con 265 N, quanto pesano 27 kg.",
+        "wave": "La velocità dell’onda di pressione (formula di Korteweg). Sopra c’è quanto è rigida l’acqua, sotto quanto cede la parete.",
+        "walls": "In acqua libera sarebbero 1485 m/s. La parete di rame cede appena. In un tubo uguale di polietilene morbido l’onda corre solo a 237 m/s, e i 20 bar diventano 3,6. Ma i tubi di plastica hanno pareti più spesse, e la formula è fatta per quelle sottili. Basta poca aria nell’acqua per rallentare molto l’onda; qui manca.",
+        "round": "Il tempo dopo il quale l’onda è di nuovo al rubinetto. Nella condotta principale la pressione resta uguale; lì l’onda si gira e porta con sé la pressione bassa. Per il tubo di rame sono 15 ms, per quello morbido 84 ms.",
+        "gap": "Quando l’onda torna, l’acqua scorre all’indietro e tira il rubinetto chiuso. Lì la pressione dovrebbe scendere quanto prima era salita. Ma sotto circa −1 bar rispetto all’aria l’acqua diventa vapore. Si stacca, si apre un vuoto e, quando l’acqua ritorna, colpisce di nuovo. Il secondo colpo può superare il primo: nel modello, con i valori iniziali, sono 31 bar invece di 23. Questi picchi dipendono da piccolezze, e in realtà l’attrito li riduce.",
+        "noise": "Il botto in sé non è nel modello. Si sente quando l’onda incontra valvole, curve e supporti e il tubo sobbalza. Se il tubo è ben fissato, quasi non si sente più, ma la pressione è la stessa.",
+        "to_ram": "Lo stesso colpo, usato come pompa:",
+        "to_cableecho": "Anche una tensione corre come un’onda e torna indietro alla fine:"
+      },
+      "computed": {
+        "system": "Pressione e corrente sono legate in ogni punto del tubo, ed entrambe cambiano solo quando passa un’onda. Il tubo è diviso in 32 pezzi. Un passo di tempo dura esattamente quanto l’onda impiega per un pezzo.",
+        "step": "La nuova pressione in un punto, dai valori dei suoi due vicini un passo prima (metodo delle caratteristiche). In modo simile si ottiene la nuova corrente.",
+        "solved": "Alla condotta principale la pressione è fissa, al rubinetto la corrente è data. Se da qualche parte la pressione scende sotto −0,99 bar, lì viene bloccata. Allora si apre un vuoto, e l’acqua ai due lati corre a velocità diverse finché si richiude. Il calcolo prosegue finché l’onda è andata e tornata altre dodici volte dopo la chiusura.",
+        "left_out": "Non sono nel modello: l’attrito, perciò qui i colpi non finiscono mai, mentre in realtà si smorzano. Mancano anche l’aria nell’acqua, le curve e le diramazioni, i sobbalzi del tubo e il modo in cui si chiude una valvola vera.",
+        "values": "Si calcola con queste rigidezze: acqua K = 2,2 GPa, rame E = 120 GPa, acciaio 200 GPa, PVC 3 GPa. Gli 0,75 GPa del polietilene morbido non vengono da una tabella: sono ricavati dai 231 m/s che Bergant e altri indicano per il tubo di plastica del loro impianto di prova."
+      },
+      "symbols": {
+        "dp": "aumento di pressione al rubinetto",
+        "rho": "densità dell’acqua",
+        "c": "velocità dell’onda di pressione nel tubo",
+        "v": "velocità dell’acqua prima della chiusura",
+        "K": "modulo di comprimibilità dell’acqua: quanto resiste alla compressione",
+        "D": "diametro interno del tubo",
+        "E": "modulo di elasticità della parete: quanto è rigido il materiale",
+        "e": "spessore della parete",
+        "L": "lunghezza del tubo",
+        "tc": "tempo di chiusura del rubinetto",
+        "T": "tempo di andata e ritorno dell’onda",
+        "p": "nuova pressione nel punto",
+        "pAB": "pressione nei vicini, A verso la condotta principale, B verso il rubinetto",
+        "uAB": "corrente nei vicini, contata verso il rubinetto"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "waterhammer_dp": "aumento di pressione al rubinetto",
+        "waterhammer_rho": "densità dell’acqua",
+        "waterhammer_c": "velocità dell’onda di pressione nel tubo",
+        "waterhammer_v": "velocità dell’acqua prima della chiusura",
+        "waterhammer_K": "modulo di comprimibilità dell’acqua: quanto resiste alla compressione",
+        "waterhammer_D": "diametro interno del tubo",
+        "waterhammer_E": "modulo di elasticità della parete: quanto è rigido il materiale",
+        "waterhammer_e": "spessore della parete",
+        "waterhammer_L": "lunghezza del tubo",
+        "waterhammer_tc": "tempo di chiusura del rubinetto",
+        "waterhammer_H": "altezza di pressione: quella di una colonna d’acqua con questa pressione",
+        "waterhammer_g": "accelerazione di gravità",
+        "waterhammer_p": "pressione massima al rubinetto"
+      },
+      "cases": {
+        "waterhammer": {
+          "speed": {
+            "title": "Tubo d’acciaio: 1315 m/s",
+            "setting": "Un tubo d’acciaio di 100 mm di diametro interno, parete di 4 mm, acqua a 2 m/s, chiuso in 5 ms. Quello dell’esempio è lungo 500 m, qui 50; in una chiusura rapida la lunghezza non conta.",
+            "reads": "La velocità dell’onda di pressione.",
+            "why": "Verifica se la parete che cede rallenta l’onda quanto nell’esempio svolto da un produttore di software."
+          },
+          "surge": {
+            "title": "Tubo d’acciaio: 26,2 bar",
+            "setting": "Un tubo d’acciaio di 100 mm di diametro interno, parete di 4 mm, acqua a 2 m/s, chiuso in 5 ms. Quello dell’esempio è lungo 500 m, qui 50; in una chiusura rapida la lunghezza non conta.",
+            "reads": "L’aumento di pressione al rubinetto.",
+            "why": "Verifica la formula di Joukowsky, di cui parla questa pagina. La fonte arrotonda a 26,2 bar."
+          },
+          "plastic": {
+            "title": "Tubo di PVC: 7,5 bar",
+            "setting": "La stessa condotta in PVC, parete di 5 mm, ancora 2 m/s e 5 ms.",
+            "reads": "L’aumento di pressione al rubinetto.",
+            "why": "Verifica se una parete morbida attenua il colpo rapido quanto nella fonte."
+          },
+          "slow": {
+            "title": "Chiuso in 100 ms: 2,99 bar",
+            "setting": "Il tubo di rame di questa pagina, lungo 10 m, acqua a 1,5 m/s.",
+            "reads": "La pressione massima al rubinetto, meno quella della condotta principale.",
+            "why": "Verifica se l’onda calcolata passo dopo passo porta alla formula di Michaud in una chiusura lenta."
+          },
+          "bench": {
+            "title": "Banco di prova di Adelaide: 5,77 bar",
+            "setting": "Un tubo di rame di 37,2 m, 22 mm all’interno, parete di 1,6 mm; acqua a 0,2 m/s, 32 m di altezza di pressione, chiuso in 9 ms.",
+            "reads": "La pressione massima al rubinetto, oltre quella dell’aria.",
+            "why": "Confronta con il calcolo di un gruppo di ricerca per il suo tubo di prova: 58,9 m di altezza di pressione. Prende 1319 m/s per l’onda, la formula dà 1327; è ammesso lo 0,4 %."
+          },
+          "torn": {
+            "title": "Colonna d’acqua spezzata: 10,1 bar",
+            "setting": "Lo stesso tubo di rame a 0,3 m/s e con soli 22 m di altezza di pressione: l’acqua si stacca dalla valvola.",
+            "reads": "La pressione massima al rubinetto, oltre quella dell’aria.",
+            "why": "Verifica il vuoto al rubinetto: il picco dopo il distacco deve superare il primo colpo quanto nel calcolo del gruppo, 102,7 m. Qui sono 110 m, perché manca l’attrito; è ammesso l’8 %."
+          }
+        }
+      }
+    }
+  }
+}

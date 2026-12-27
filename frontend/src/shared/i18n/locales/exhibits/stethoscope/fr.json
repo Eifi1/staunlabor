@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "stethoscope": {
+      "at": {
+        "setup": "À gauche, une poitrine où bat un cœur. Un morceau de peau tremble avec les bruits du cœur, très faiblement. En haut, la cloche d’un stéthoscope, une coupe peu profonde, est posée dessus, et un tuyau mène à l’oreille. En bas, la même peau est nue, et une oreille écoute sans tuyau, à la même distance.",
+        "you": "Réglez la hauteur du son, la longueur du tuyau et la force avec laquelle la cloche est appuyée. La page calcule un modèle fait de peau et d’air. Elle ne mesure rien sur vous et ne dit rien de votre santé."
+      },
+      "view": "La même peau deux fois : en haut avec une cloche et un tuyau jusqu’à l’oreille, en bas libre, avec des couches d’air qui s’étendent et pâlissent",
+      "view_pitch": "Courbe : ce qui arrive à l’oreille selon la hauteur du son, avec plusieurs pics ; en tirets, la même chose avec la cloche posée légèrement",
+      "view_trick": "Deux courbes selon la distance à l’oreille : dans le tuyau, le niveau reste proche de zéro ; à l’air libre, il est bien plus bas et diminue",
+      "scene": {
+        "chest": "poitrine",
+        "tube": "par le tuyau",
+        "open": "par l’air",
+        "ear": "à l’oreille {{level}} dB",
+        "way": "{{cm}} cm"
+      },
+      "chart": {
+        "level": "niveau à l’oreille, dB",
+        "pitch": "hauteur du son, Hz",
+        "way": "distance à l’oreille, cm"
+      },
+      "play": {
+        "title": "Avec et sans tuyau",
+        "hint": "À votre avis, combien perd-on dans un tuyau deux fois plus long ?",
+        "caption": "Les points sont l’air dans le tuyau : il se resserre quand la peau se soulève. À l’air libre, la poussée se disperse. Tout est au ralenti, le mouvement énormément exagéré, le tuyau et la cloche plus épais qu’à l’échelle de la longueur. 0 dB est la pression sous la peau.",
+        "caption_pitch": "Ce qui arrive à l’oreille par le tuyau. Le point est votre réglage, en tirets la cloche posée légèrement. Les pics sont des sons propres au tuyau ; dans un vrai, ils sont plus plats.",
+        "loose": "Posée légèrement",
+        "pressed": "Appuyée fermement",
+        "pitch": "Hauteur du son",
+        "pitch_hint": "Vibrations par seconde. Les bruits normaux du cœur se situent entre 20 et 200 Hz environ.",
+        "tension": "Tension de la peau",
+        "tension_hint": "À quel point la peau est tendue sous la cloche. Plus on appuie, plus elle est tendue.",
+        "length": "Longueur du tuyau",
+        "length_hint": "L’oreille sans tuyau est à la même distance.",
+        "bell": "Largeur de la cloche",
+        "bell_hint": "Le morceau de peau nue a la même largeur.",
+        "tube_tile": "Par le tuyau",
+        "tube_note": "par rapport à la pression sous la peau",
+        "open_tile": "À l’air libre",
+        "open_note": "à la même distance",
+        "wave_tile": "Longueur de l’onde sonore",
+        "air_tile": "Air enfermé",
+        "lows_tile": "Sons graves par rapport à léger",
+        "lows_note": "moyenne de 20 à 100 Hz",
+        "highs_tile": "Sons aigus par rapport à léger",
+        "highs_note": "moyenne de 500 à 1000 Hz",
+        "status": {
+          "alike": "Dans le modèle, {{tube}} dB arrivent par le tuyau et {{open}} dB par l’air libre. Le tuyau apporte {{lead}} dB de plus. La pression est presque la même à ses deux bouts.",
+          "waves": "Dans le modèle, {{tube}} dB arrivent par le tuyau et {{open}} dB par l’air libre. Le tuyau apporte {{lead}} dB de plus. Sa longueur vaut {{share}} % d’une onde, la pression n’y est donc pas la même partout."
+        }
+      },
+      "sweet": {
+        "room": "Devant la peau nue, l’air peut s’écarter. Ce que la peau pousse se répartit de tous côtés, et chaque doublement de la distance divise la pression par deux. Dans le tuyau, l’air n’a nulle part où aller : à un bout la peau pousse, l’autre est fermé par l’oreille. Il est donc comprimé.",
+        "long_wave": "À 50 Hz, un son grave comme en produit le cœur, une onde sonore mesure 6,9 m. Un tuyau de 60 cm est court à côté, la pression y monte et y descend donc presque partout en même temps. Dans le modèle, il arrive à l’oreille 85 dB de plus que par l’air libre, soit environ 17 000 fois la pression.",
+        "caption": "Dans le modèle à 50 Hz, avec une cloche de 30 mm posée légèrement. Le tuyau ne perd rien avec la longueur. Il gagne même un peu, car il s’approche d’un quart d’onde.",
+        "pressing": "Si l’on appuie fermement la cloche, la peau se tend et cède moins aux sons graves. Dans le modèle, il manque alors en moyenne 7,4 dB entre 20 et 100 Hz, et seulement 1,6 entre 500 et 1000 Hz. La valeur exacte dépend des tensions que nous avons choisies. Le modèle traite le disque de l’autre côté du pavillon comme une peau plus tendue : il n’ajoute pas de sons aigus, il enlève des graves.",
+        "measured": "On dit souvent : la cloche pour les sons graves, le disque pour les aigus. En 2018, L. J. Nowak et K. M. Nowak ont comparé les deux faces d’un stéthoscope avec de vrais bruits du cœur. Dans les sons les plus graves, elles différaient d’au plus 8 dB ; au-dessus de 200 Hz, elles étaient presque égales."
+      },
+      "model": {
+        "intro": "Tous les niveaux sont comparés à la pression sous la peau. 0 dB signifie qu’elle est aussi grande à l’oreille. 20 dB de moins, c’est un dixième de la pression.",
+        "closed": "La pression dans le tuyau : la peau prend à l’air enfermé le volume ΔV. Plus l’espace V est petit, plus la pression monte. Au départ, la cloche et le tuyau contiennent ensemble 16 ml. Ce n’est aussi simple que tant que le tuyau est bien plus court que l’onde.",
+        "open": "La pression à l’air libre à la distance r. Elle croît avec l’air U que la peau déplace d’avant en arrière par seconde, et avec la hauteur du son. Cela vaut si le morceau de peau est petit devant l’onde et la distance et si la poitrine se tient derrière comme un mur.",
+        "skin": "Dans le modèle, la peau sous la cloche est une membrane ronde et tendue. En haut, le volume dont elle se bombe par pascal : bien tendue, elle cède peu. En bas, la vitesse à laquelle elle oscille seule : 57 Hz posée légèrement, 255 Hz appuyée fermement.",
+        "own_tones": "Un tuyau a aussi ses propres sons. À 60 cm, le premier se trouve dans le modèle à 125 Hz, et il y a alors à l’oreille 17 dB de plus que sous la peau. Un quart d’onde tient dans le tuyau à 143 Hz ; le son est un peu plus grave parce que l’air de la cloche participe. Les parois souples et les fuites manquent dans le modèle ; elles aplatissent ces pics.",
+        "laennec": "En 1816, le médecin René Laennec roula un cahier de papier en cylindre, parce qu’il n’était pas convenable de poser l’oreille sur la poitrine d’une jeune patiente. Il entendit le cœur plus nettement que jamais à l’oreille nue, écrivit-il. Son premier instrument fut un cylindre de bois creux, long de 25 cm et épais de 2,5 cm.",
+        "to_megaphone": "Le pendant, un son qui doit sortir d’un tube :",
+        "to_heart": "Ce que fait le cœur pendant ce temps :",
+        "to_bloodflow": "Le sang lui-même peut s’entendre, mais avec des ultrasons :"
+      },
+      "computed": {
+        "no_time": "Ici, le temps ne s’écoule pas. Pour chaque hauteur de son, la page calcule avec quelle force la peau et l’air oscillent ensemble. Elle utilise des nombres complexes : un seul porte la force et le retard d’une vibration.",
+        "skin": "C’est la pression qu’il faut à la peau pour chaque débit d’air qu’elle pousse : un ressort amorti avec une masse, comme dans le cours. En dessous de sa propre hauteur de son, c’est la tension qui compte ; bien au-dessus, seulement la masse. C’est pourquoi appuyer coûte surtout des sons graves.",
+        "tube": "La pression sous la peau par rapport à celle à l’oreille. B dit combien la pression dans la cloche est plus grande qu’à l’oreille. F est le débit d’air que le tuyau et la cloche demandent à la peau par pascal à l’oreille. Γ contient la longueur de l’onde et le frottement contre la paroi étroite.",
+        "chosen": "Sont choisis, et non mesurés : 2 kg de tissu oscillant par mètre carré, l’amortissement ζ = 0,5, le diamètre intérieur de 5 mm, la profondeur de la cloche de 6 mm et les tensions : 10 N/m posée légèrement, 200 N/m appuyée fermement. Au bras, C. Flynn et d’autres ont trouvé en 2011 de 5,6 à 11,4 N/m selon l’endroit. Avec d’autres valeurs, les nombres changent. Mais à tous les réglages de cette page, le tuyau apporte plus de 50 dB.",
+        "left_out": "Ne sont pas dans le modèle : la fourche vers les deux oreilles, le tympan qui cède, les parois souples du tuyau, les fuites, le bruit de la pièce, le disque comme plaque à part et le trajet du son du cœur à la peau."
+      },
+      "symbols": {
+        "p": "pression dans le tuyau",
+        "p_open": "pression à l’air libre",
+        "rho": "masse volumique de l’air, 1,2",
+        "c": "vitesse du son, 343,2",
+        "dV": "volume dont la peau se bombe vers l’intérieur",
+        "V": "volume d’air dans la cloche et le tuyau",
+        "f": "hauteur du son",
+        "U": "débit d’air que pousse la peau",
+        "r": "distance à l’oreille",
+        "Cs": "souplesse de la peau : volume par pascal",
+        "a": "rayon de la cloche",
+        "T": "tension de la peau",
+        "f0": "hauteur à laquelle la peau oscille seule",
+        "sigma": "masse oscillante par mètre carré, 2",
+        "p0": "pression sous la peau",
+        "L": "longueur du tuyau",
+        "p_ear": "pression à l’oreille",
+        "omega": "2π fois la hauteur du son",
+        "Zs": "résistance de la peau : pression par débit",
+        "x": "hauteur du son rapportée à celle de la peau",
+        "zeta": "amortissement, 0,5",
+        "B": "pression dans la cloche rapportée à celle à l’oreille",
+        "F": "débit que fournit la peau par pascal à l’oreille",
+        "Gamma": "amortissement et rotation de l’onde par mètre",
+        "S": "section du tuyau",
+        "VB": "volume de la cloche"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "stethoscope_rho": "masse volumique de l’air, 1,2",
+        "stethoscope_c": "vitesse du son, 343,2",
+        "stethoscope_V": "volume d’air dans la cloche et le tuyau",
+        "stethoscope_f": "hauteur du son",
+        "stethoscope_U": "débit d’air que pousse la peau",
+        "stethoscope_r": "distance à l’oreille",
+        "stethoscope_Cs": "souplesse de la peau : volume par pascal",
+        "stethoscope_a": "rayon de la cloche",
+        "stethoscope_T": "tension de la peau",
+        "stethoscope_f0": "hauteur à laquelle la peau oscille seule",
+        "stethoscope_sigma": "masse oscillante par mètre carré, 2",
+        "stethoscope_p0": "pression sous la peau",
+        "stethoscope_L": "longueur du tuyau",
+        "stethoscope_C": "souplesse de l’air : volume par pression",
+        "stethoscope_gamma": "rapport des capacités thermiques de l’air",
+        "stethoscope_P": "pression de l’air au niveau de la mer",
+        "stethoscope_D": "perte contre la paroi du tuyau",
+        "stethoscope_level": "niveau à l’oreille par rapport à la pression sous la peau",
+        "stethoscope_along": "niveau à l’oreille par rapport à celui dans la cloche",
+        "stethoscope_alpha": "amortissement de l’onde par mètre",
+        "stethoscope_beta": "rotation de l’onde par mètre",
+        "stethoscope_d": "diamètre intérieur du tuyau, 0,005",
+        "stethoscope_nu": "viscosité de l’air"
+      },
+      "cases": {
+        "stethoscope": {
+          "spring": {
+            "title": "L’air du tuyau est un ressort",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "16,0 ml d’air cèdent de 0,113 ml par kilopascal.",
+            "why": "Vérifie le volume de la cloche et du tuyau et la raideur de l’air. La page utilise ρc² à 20 °C au lieu de γP au niveau de la mer, ce qui fait 0,4 %."
+          },
+          "skin": {
+            "title": "La peau peu tendue oscille à 57 Hz",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Une membrane ronde de 30 mm oscille seule 57,1 fois par seconde.",
+            "why": "Vérifie la formule du tambour. Avec le diamètre au lieu du rayon, on trouverait la moitié."
+          },
+          "wall": {
+            "title": "La paroi n’absorbe que 0,4 dB",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Sur 60 cm, une onde de 50 Hz perd 0,43 dB par frottement et chaleur.",
+            "why": "Vérifie la formule de Kirchhoff pour un tube étroit. Elle dit pourquoi la longueur coûte si peu."
+          },
+          "open": {
+            "title": "Sans tuyau, il reste −83 dB",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Le débit d’air de la peau nue, réparti sur la demi-sphère devant la poitrine, à 60 cm : −83,24 dB.",
+            "why": "Vérifie l’autre moitié de la comparaison. Sans la poitrine comme mur, ce serait 6 dB de moins.",
+            "step": "La référence donne la pression d’une source ponctuelle dans tout l’espace. Devant un mur, tout part vers l’avant, donc deux fois plus. Le débit découle de la peau amortie avec ζ = 0,5."
+          },
+          "quarter": {
+            "title": "Un quart d’onde dans le tuyau",
+            "setting": "143 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "À l’oreille, la pression est de 18,5 dB plus grande que dans la cloche.",
+            "why": "Vérifie l’onde dans le tuyau là où il n’est plus court. Sans perte à la paroi, il n’y aurait presque pas de limite.",
+            "step": "Les ondes aller et retour, fermées à l’oreille, donnent ensemble cosh(α + iβ)L. Son module au carré est sinh² αL + cos² βL."
+          },
+          "springs": {
+            "title": "Deux ressorts l’un contre l’autre",
+            "setting": "20 Hz, 500 N/m, 10 cm, 30 mm.",
+            "reads": "La peau tendue cède moins que l’air devant elle : il reste −6,5 dB.",
+            "why": "Vérifie qu’une peau tendue coûte des sons graves. La page donne −6,7 dB, soit 3 % d’écart, car la paroi étroite réchauffe et refroidit l’air et le rend un peu plus souple.",
+            "step": "Un ressort est la peau, l’autre l’air devant elle. La pression se partage selon ce que chacun cède. Masse, frottement et onde sont omis ; à 20 Hz et 10 cm, ils comptent à peine."
+          }
+        }
+      }
+    }
+  }
+}

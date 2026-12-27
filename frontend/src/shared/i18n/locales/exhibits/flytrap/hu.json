@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "flytrap": {
+      "at": {
+        "plant": "A Vénusz légycsapójának levele két lebenyből áll, a szélükön fogakkal. Belül mindegyik lebenyen többnyire három finom szőrszál áll. Ha egyhez egyszer, röviden hozzáérünk, nem történik semmi.",
+        "you": "Érintsen meg egy szőrszálat, és várjon egy kicsit. Aztán érintse meg újra. Meddig várhat, hogy a csapda még becsukódjon? Utána hagyja, hogy egy óra érintse meg egyenletes ütemben, és keresse meg azt az ütemet, amelynél nyitva marad."
+      },
+      "view_trap": "A csapda keresztmetszete: két levéllebeny szőrszálakkal, a jobb oldalin egy légy, jobbra fent a töltés és az idő",
+      "view_charge": "A töltés a levélben az idő folyamán, a küszöbbel, amelynél a csapda becsukódik",
+      "view_shapes": "Három levél görbülete, miközben a növény át akarja fordítani őket: egy lapos, egy jellemző és egy erősen domború",
+      "chart": {
+        "charge": "Töltés (µC)",
+        "time": "Idő (s)",
+        "threshold": "Küszöb: a csapda becsukódik",
+        "alone": "E fölött egy érintés elég",
+        "bend": "A levél görbülete (nyitva = 1)",
+        "natural": "Görbület, amelyet a levél szeretne",
+        "flat": "lapos, 7 1/m: átsiklik",
+        "typical": "jellemző, 10 1/m: átcsapódik",
+        "bulged": "erősen domború, 15 1/m: elakad"
+      },
+      "play": {
+        "title": "Érintse meg a szőrszálakat",
+        "hint": "Minden érintés töltést visz a levélbe, és a töltés lassan elhalványul. Ha eléri a küszöböt, a csapda becsukódik.",
+        "touch": "Szőrszál érintése",
+        "replay": "A csukódás lassítva",
+        "by": "Ki érinti?",
+        "touchers": {
+          "hand": "Ön",
+          "clock": "egy óra"
+        },
+        "gap": "Idő két érintés között",
+        "gap_hint": "Ennyit vár az óra két érintés között. Nyolc után abbahagyja.",
+        "bulge": "A nyitott levél domborulata",
+        "bulge_hint": "A 10 1/m azt jelenti: úgy görbül, mint egy 10 cm sugarú gömb. A levél itt 1 cm nagy és 1 mm vastag.",
+        "caption_trap": "Keresztmetszet, a domborulat erősen eltúlozva. A kör a megérintett szőrszálat jelöli. Ha a lebenyek közel vannak, a rajz már csak a görbületüket változtatja.",
+        "caption_charge": "Az utolsó perc töltése. Minden jel 6 µC-bal emeli, aztán elhalványul.",
+        "charge_tile": "Töltés a levélben",
+        "charge_note": "küszöb: {{threshold}} µC",
+        "left_tile": "Még egy érintés elég eddig",
+        "left_done": "már kioldott",
+        "needed_tile": "Érintések a csukódásig",
+        "needed_note": "ebben az ütemben",
+        "needed_never": "sosem elég, ebben a modellben",
+        "quick_tile": "Középső szakasz",
+        "quick_note": "az út háromötöde",
+        "quick_stuck": "nem csapódik át",
+        "alpha_tile": "Mennyibe kerül a nyúlás (α)",
+        "alpha_note": "átcsapódik nagyjából innen: {{critical}}",
+        "status": {
+          "idle": "A csapda nyitva áll. Még semmi sem ért szőrszálhoz.",
+          "ready": "A csapda nyitva áll. Indítsa el az órát: ennyi időnként ér egy szőrszálhoz: {{gap}} s.",
+          "soon": "Ez túl hamar jött az utolsó jel után: ez az érintés nem vált ki újat.",
+          "holds": "A csapda emlékszik rá. Amíg a görbe az alsó vonal fölött van, elég még egy érintés.",
+          "faded": "Túl sok töltés halványult el: egyetlen további érintés már nem elég.",
+          "never": "Ennyi érintés után is nyitva: {{beats}}. Túl ritkák, ennyi idő telik el köztük: {{gap}} s. Ebben a modellben ilyenkor semmennyi érintés nem elég.",
+          "moving": "Elérte a küszöböt, a levél mozdulni kezd.",
+          "snap": "Zárva, ennyi jel után: {{signals}}. A levél előbb kúszik, aztán átcsapódik: az út háromötöde {{quick}} s.",
+          "smooth": "Zárva, ennyi jel után: {{signals}}. Ez a levél olyan lapos, hogy átsiklik, nem átcsapódik: az út háromötöde {{quick}} s.",
+          "stuck": "Kioldott, ennyi jel után: {{signals}}, de elakadt: ez a levél olyan domború, hogy nem csapódik át."
+        }
+      },
+      "model": {
+        "signal": "Egy gyors érintés meghajlít egy szőrszálat, és a levélben elektromos jel fut végig. Mindig ugyanakkora. A modellben a jel meghatározott mennyiségű töltést hagy a levélben, és ez a töltés a csapda emlékezete: lassan halványul, és egy második jel hozzáadódik.",
+        "charge": "A töltés a levélben: minden jel 6 µC-ot ad hozzá, és amit hozzáadott, 39,7 s alatt valamivel több mint a harmadára csökken. 10 µC-nál a csapda becsukódik.",
+        "window": "Két jel együtt csak akkor elég, ha legfeljebb 16,1 s van köztük. Ha az érintések egyenletes ütemben, 36,4 s-nál ritkábban jönnek, akkor ebben a modellben végtelen sok sem elég.",
+        "reports": "A kutatások különböző időket adnak meg: egy munka 15–20 s-ot, több másik nagyjából 30 s-ot. A modell töltései nem mért értékek, hanem úgy rögzítették és illesztették őket, hogy a modell egyezzen az egyszeres és kétszeres érintéssel végzett kísérletekkel. A többi szám változatlansága mellett 30 s-hoz a töltésnek majdnem kétszer olyan lassan kellene halványulnia, 39,7 s helyett 74 s-mal.",
+        "leaf": "A csukódás mechanika. Mindkét lebeny két irányban görbül, mint egy lapos tál, nyitott állapotban kifelé. A növény azt változtatja meg, mennyire szeretne a lebeny a középérre keresztben görbülni. Egy tálat azonban nem lehet kifordítani anélkül, hogy megnyúlna, és ennek a levél ellenáll.",
+        "energy": "Mennyibe kerül a levélnek egy alak: eltérni attól a görbülettől, amelyet szeretne, keresztben és hosszában, és megnyúlni. A levél ott nyugszik, ahol a költség a legkisebb. Minden görbületet a nyitott levél domborulatának egységében mérünk.",
+        "alpha": "Mennyibe kerül a nyúlás a hajlításhoz képest. A nagy, erősen domború és vékony levelek α-ja nagy. A jellemző levélnél, 1 cm, 1 mm és 10 1/m mellett, 1.",
+        "two_shapes": "α ≈ 0,8 alatt a levél folyamatosan siklik át nyitottból zártba. Fölötte egy ideig két nyugalmi alak létezik, egy nyitott és egy zárt. A levél a nyitottban marad, amíg az el nem tűnik, aztán a másikba ugrik. Az itteni levélméretnél a határ 8,9 1/m domborulatnál van. 14,1 1/m-től a modell növénye nem hajlít eleget: a levél elakad. Valódi csapdákon is láttak leveleket, amelyek elindultak, de nem csapódtak át; ujjal megnyomva sikerült.",
+        "real_count": "A valódi csapda többet tud. Ha lassan hajlítanak meg egy szőrszálat, egyetlen érintés is kiválthat két jelet, és bezárhatja a csapdát. A meleg megváltoztatja a számolást. És 1916-os kísérletek, akár 20 perces szünetekkel, egy második, sokkal lassabb emlékezetre utalnak: a „soha” csak a modellben érvényes.",
+        "real_leaf": "Hogy mi változtatja meg a görbületet a levélben, sokáig nyitott kérdés volt. Egy 2026-os munka szerint a külső bőr sejtfalai nagyjából egy másodperc alatt meglágyulnak, és így tárolt feszültséget szabadítanak fel. Az áramló víz ehhez túl lassú volna. Az itteni modell erről nem mond semmit, a változást adottnak veszi.",
+        "to_nerve": "Hogyan fut egy ilyen jel, mindent vagy semmit, azt ez mutatja:",
+        "to_dose": "Más, ami összeadódik és elhalványul:",
+        "to_buckling": "Más, ami sokáig tart, aztán hirtelen enged:"
+      },
+      "computed": {
+        "closed": "A töltésnek zárt képlete van, az oldal minden pillanatra újra kiszámolja. A jelek legkorábban 1,03 s után követik egymást, ahogy a forrás modelljében. Hogy három vagy több érintés milyen messze lehet egymástól, azt az oldal felezéssel keresi meg.",
+        "motion": "A levél arra mozdul, ahol kisebb a költség, annál gyorsabban, minél meredekebben csökken. A szövetben lévő víz fékezi. Az oldal ezt a mozgást 4000 kis lépésben számolja ki 2 s-ra (Runge és Kutta).",
+        "fit": "A 3-as és a 0,05-os számot és az 1/94 s időt a kutatók egy lefilmezett levélhez illesztették. Hogy a jellemző levél itt az út háromötödét 0,10 s alatt teszi meg, mint a lefilmezett, az ezért nem független jóslat. Az első ötöd itt 0,22 s; a filmen nagyjából egyharmad másodperc volt. A fékezést egyszerűbben számoljuk, mint a forrás: ott az áramló víznek rövid emlékezete van.",
+        "left_out": "Nincs a modellben: egy szőrszál lassú hajlítása, a meleg hatása, a lassabb második emlékezet, a jel futási ideje, a növények közti különbségek és minden, ami a csukódás után jön. Feltevés, hogy minden levél annyira hajlik át, mint a lefilmezett."
+      },
+      "sweet": {
+        "answer": "Rövid emlékezettel és egy levéllel, amely átcsapódik. Egy érintés egymagában semmit sem mozdít. Csak ha hamarosan követi egy második, mint egy mászkáló légynél, akkor elég a töltés, és a levél a második alakjába ugrik.",
+        "touches": "Érintések",
+        "apart": "legfeljebb ennyi időre",
+        "any": "akármennyi",
+        "why": "Ilyen messze lehetnek egymástól ebben a modellben az egyenletes érintések. Egyetlen jel a kutatók szerint nem elég ok arra, hogy a csapda becsukódjon: bármitől származhat, és minden üresen becsukódó csapda kerül valamibe a növénynek.",
+        "flip": "És a gyorsaság? Maga a növény csak lassan hajlít. Mivel a levél ellenáll, feszültség gyűlik benne, és az átcsapódáskor egyszerre szabadul fel.",
+        "caption": "Balról jobbra a növény egyre jobban át akarja hajlítani a levelet. Csak olyan alakokat rajzoltunk, amelyekben nyugodni tud. A jellemző levélnél a felső ág véget ér: ott az alsóra ugrik. Az erősen domborúnál a szélig tart.",
+        "on": "A csapda tovább számol. Ha az állat vergődik, és még többször a szőrszálakhoz ér, szorosabbra zárul, és nagyjából öt jel után a növény előállítja az emésztéshez való anyagokat. Ha már semmi sem mozdul, néhány óra múlva újra kinyílik."
+      },
+      "symbols": {
+        "Q": "töltés a levélben",
+        "Qs": "egy jel által hozott töltés (6 µC)",
+        "Qc": "töltés, amelynél a csapda becsukódik (10 µC)",
+        "t": "idő",
+        "ti": "az i-edik jel időpontja",
+        "tau": "idő, amíg a töltés 37 %-ra csökken (39,71 s)",
+        "T2": "a legnagyobb időköz, amelynél két jel elég",
+        "Tinf": "időköz, amelytől végtelen sok sem elég",
+        "U": "az alak költsége (rugalmas energia, mértékegység nélkül)",
+        "Kx": "görbület a középérre keresztben (nyitva = 1)",
+        "Ky": "görbület a középér mentén (nyitva = 1)",
+        "Kn": "keresztirányú görbület, amelyet a levél szeretne",
+        "alpha": "mennyibe kerül a nyúlás a hajlításhoz képest",
+        "L": "a levél mérete",
+        "kappa": "a nyitott levél domborulata",
+        "h": "a levél vastagsága",
+        "Kdot": "milyen gyorsan változik a két görbület",
+        "A": "az áramló víz fékszáma (2,01)",
+        "tP": "a szövetben lévő víz időléptéke (1/94 s)",
+        "t_shut": "a küszöb elérése óta eltelt idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flytrap": {
+          "window": {
+            "title": "Két érintés: legfeljebb 16 s",
+            "setting": "Egy óra 16 s-onként érint.",
+            "reads": "Két jel eddig az időközig elég.",
+            "why": "A csapda emlékezetét a megfigyeltekkel veti össze: egy munka 15–20 s-ot ad meg. Az összevetés a középértékkel történik, az egész tartomány megengedett. Más munkák nagyjából 30 s-ot írnak, ezt a modell nem éri el."
+          },
+          "three": {
+            "title": "Három érintés: legfeljebb 31,1 s",
+            "setting": "Egy óra 31 s-onként érint.",
+            "reads": "Ami három jelből megmaradt, együtt épp a küszöböt adja.",
+            "why": "Kettőnél több jel összeadódását ellenőrzi.",
+            "step": "Egyik érintéstől a másikig az r hányad marad meg. Három jel másodfokú egyenletet ad r-re, és r-ből következik az időköz. A 6, a 10 és a 39,71 a forrásban áll; az oldal az időközt felezéssel keresi meg."
+          },
+          "never": {
+            "title": "36,4 s-tól semmennyi sem elég",
+            "setting": "Egy óra 36,5 s-onként érint.",
+            "reads": "Végtelen sok jel együtt épp a küszöböt adja.",
+            "why": "Azt a határt ellenőrzi, amelytől a modell csapdája nyitva marad. Valódi csapdákra nem szigorú: van egy második, lassabb emlékezetük.",
+            "step": "Végtelen sok jel egyenletes ütemben mértani sor, összege 1/(1 − r). Csak akkor éri el a küszöböt, ha egyik érintéstől a másikig a töltésnek legalább 0,4 része megmarad."
+          },
+          "typical": {
+            "title": "A jellemző levél: α = 1",
+            "setting": "1 cm nagy, 1 mm vastag levél, domborulat 10 1/m.",
+            "reads": "A méret negyedik hatványa szorozva a domborulat négyzetével, osztva a vastagság négyzetével.",
+            "why": "Azt a számot ellenőrzi a forrás példáján, amely az átsiklás és az átcsapódás között dönt."
+          },
+          "critical": {
+            "title": "Átcsapódás α = 0,8-tól",
+            "setting": "Domborulat 8,9 1/m, épp alatta.",
+            "reads": "Innentől a levélnek egy ideig két nyugalmi alakja van.",
+            "why": "Az átsiklás és az átcsapódás határát ellenőrzi. Az oldal megkeresi, melyik α-tól fut vissza a nyugalmi alakok görbéje, és a forrás értékét kapja."
+          },
+          "quick": {
+            "title": "Az út háromötöde 0,1 s alatt",
+            "setting": "A jellemző levél, érintés 5 s-onként.",
+            "reads": "A mozgás gyors középső szakasza.",
+            "why": "A mozgást a lefilmezett levéllel veti össze. A modell számait ehhez a levélhez illesztették, az egyezés tehát azt mutatja, hogy itt az egyszerűbb számítás is elég."
+          }
+        }
+      },
+      "symbols": {
+        "flytrap_Qs": "egy jel által hozott töltés",
+        "flytrap_Qc": "töltés, amelynél a csapda becsukódik",
+        "flytrap_tau": "idő, amíg a töltés 37 %-ra csökken",
+        "flytrap_T2": "a legnagyobb időköz, amelynél két jel elég",
+        "flytrap_T3": "a legnagyobb időköz, amelynél három jel elég",
+        "flytrap_Tinf": "időköz, amelytől semmennyi sem elég",
+        "flytrap_r": "a töltésnek a következő érintésig megmaradó hányada",
+        "flytrap_alpha": "mennyibe kerül a nyúlás a hajlításhoz képest",
+        "flytrap_alphac": "az az α, amelytől a levél átcsapódik",
+        "flytrap_L": "a levél mérete",
+        "flytrap_kappa": "a nyitott levél domborulata",
+        "flytrap_h": "a levél vastagsága",
+        "flytrap_tq": "az út középső háromötödének ideje"
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "melting": {
+      "at": {
+        "sheet": "Vor Ihnen liegt eine Schicht aus 224 Argonatomen, nur ein Atom dick. In der Kälte halten sie Ordnung: Jedes hat sechs Nachbarn, wie die Zellen einer Bienenwabe.",
+        "heat": "Sie heizen die Schicht. Die Atome zittern immer stärker, und das Thermometer steigt. Dann gibt das Gitter nach: Die Reihen lösen sich auf, die Atome wandern durcheinander. Sie können die Wärme auch wieder entziehen.",
+        "model": "Alles ist gerechnet, nicht gefilmt: ein Modell mit wenigen Atomen, in dem Sekunden zeigen, was in rund einer Milliardstelsekunde geschieht."
+      },
+      "view_scene": "Zeichnung: die Schicht aus Atomen, daneben ein Thermometer",
+      "view_chart": "Diagramm: die Temperatur über der zugeführten Wärme",
+      "view_share": "Diagramm: wohin die Wärme geht, in Bewegung oder zwischen die Atome",
+      "chart": {
+        "heat": "zugeführte Wärme (kJ/mol)",
+        "kelvin": "Temperatur (K)",
+        "yours": "Ihr Versuch",
+        "recorded": "aufgezeichneter Lauf",
+        "caption": "Ihr Versuch und ein früherer Lauf. Wo die Linie nicht mehr steigt, schmilzt die Schicht."
+      },
+      "share": {
+        "energy": "Energie (kJ/mol)",
+        "motion": "in Bewegung",
+        "stored": "zwischen den Atomen",
+        "caption": "Wohin die Wärme im aufgezeichneten Lauf ging. Nur die Bewegung zeigt das Thermometer an."
+      },
+      "play": {
+        "title": "Die Schicht heizen",
+        "hint": "Lassen Sie die Heizung laufen und achten Sie auf das Thermometer, wenn die Reihen sich auflösen. Entziehen Sie danach die Wärme wieder.",
+        "caption": "Volle Scheiben haben sechs Nachbarn, Ringe mehr oder weniger. Was links hinausgeht, kommt rechts herein.",
+        "sheet": "Schicht",
+        "whole": "Ganz",
+        "hole": "Mit Loch",
+        "heater": "Heizung",
+        "warm": "Heizen",
+        "off": "Aus",
+        "cool": "Kühlen",
+        "skip": "+{{time}} ns",
+        "heat": "Wärme je Zeit",
+        "heat_hint": "Wie viel Wärme ein Mol Atome in einer Nanosekunde bekommt. Unter null wird sie entzogen.",
+        "kelvin_tile": "Temperatur",
+        "order_tile": "Atome mit sechs Nachbarn",
+        "heat_tile": "Zugeführte Wärme",
+        "stored_tile": "Davon zwischen den Atomen",
+        "tremble_tile": "Schwankung der Abstände",
+        "area_tile": "Fläche je Atom, ruhend = 100 %",
+        "status": {
+          "holds": "Das Gitter hält: Die meisten Atome haben sechs Nachbarn.",
+          "partly": "Die Ordnung hat Lücken: Vielen Atomen fehlen die sechs Nachbarn.",
+          "gone": "Die Ordnung ist weg: Weniger als die Hälfte der Atome hat sechs Nachbarn.",
+          "idle": "Es kommt keine Wärme dazu, und keine geht weg.",
+          "heating": "Die Heizung ist an.",
+          "cooling": "Die Kühlung ist an.",
+          "hot": "Die Heizung hat sich abgeschaltet: Viel heisser würde die Flüssigkeit verdampfen.",
+          "cold": "Die Kühlung hat sich abgeschaltet: Kälter wird es hier nicht."
+        }
+      },
+      "model": {
+        "intro": "Das Modell kennt nur Atome und die Kraft zwischen ihnen. Dass es Festes und Flüssiges gibt, wurde ihm nicht gesagt.",
+        "pair": "Das Lennard-Jones-Potential: Zwei Atome ziehen einander an, bis sie sich fast berühren, und stossen sich dann heftig ab. Für Argon ist ε/k = 120 K und σ = 0.34 nm. Zwei Atome allein ruhen im Abstand von 0.382 nm, in der Schicht sind es 0.378 nm.",
+        "newton": "Newtons Gesetz, für jedes Atom einzeln: Die Kräfte aller Nachbarn zusammen beschleunigen es.",
+        "temperature": "Die Temperatur ist nichts anderes als die mittlere Bewegungsenergie. In der flachen Schicht kann sich jedes Atom in zwei Richtungen bewegen, darum steht links N·k·T.",
+        "balance": "Wohin die Wärme geht: ein Teil in die Bewegung, der Rest wird zwischen den Atomen gespeichert, weil Nachbarn sich gegen ihre Anziehung voneinander entfernen.",
+        "numbers": "Nachdem die Ordnung weg ist, liegen unsere beiden aufgezeichneten Läufe im Mittel bei 48.6 K und 48.2 K; die einzelnen Werte reichen von 47.7 bis 49.2 K und mit Loch von 45.8 bis 51.0 K. Asenjo und andere rechneten 2011 meist mit 36 864 solchen Atomen, in einigen Läufen mit 90 000. Sie fanden den Übergang bei 0.408·ε/k; mit unseren 120 K sind das 49.0 K. Für eine einzelne Lage Argon auf Graphit nennt Patrykiejew 49.7 K als gemessen.",
+        "real": "Ein wirkliches Stück Argon ist nicht flach und schmilzt erst bei 83.8 K. Dieselbe Kraft in drei Dimensionen gerechnet ergibt 82.8 K. Eis hat andere Kräfte und ein anderes Gitter; dass die Wärme beim Schmelzen nicht wärmer macht, gilt auch dort.",
+        "debated": "Ob ein flacher Kristall in einem Schritt schmilzt oder in zweien, darüber wird gestritten. Mit 224 Atomen lässt es sich nicht entscheiden.",
+        "to_packing": "Kugeln finden dieselbe Ordnung auch ohne Anziehung:"
+      },
+      "symbols": {
+        "V": "Energie zweier Atome im Abstand r",
+        "r": "Abstand der beiden Atome",
+        "eps": "Tiefe der Mulde: so viel Energie trennt zwei Atome",
+        "sigma": "Abstand, bei dem die Energie null ist",
+        "m": "Masse eines Atoms",
+        "ai": "Beschleunigung des Atoms i",
+        "rij": "Abstand der Atome i und j",
+        "nabla": "wie steil die Energie am Ort des Atoms i ansteigt",
+        "T": "Temperatur",
+        "N": "Zahl der Atome, 224 oder 205",
+        "k": "Boltzmann-Konstante",
+        "vi": "Geschwindigkeit des Atoms i",
+        "Q": "zugeführte Wärme",
+        "dT": "Änderung der Temperatur",
+        "dU": "Änderung der zwischen den Atomen gespeicherten Energie",
+        "L": "Breite des Kastens",
+        "eta": "wie schnell der Kasten wächst",
+        "K": "Bewegungsenergie aller Atome",
+        "W": "Druck der Kräfte: Summe aus Kraft mal Abstand über alle Paare",
+        "M": "Trägheit des Kastens"
+      },
+      "computed": {
+        "steps": "Für jedes Atom zwei Orte und zwei Geschwindigkeiten: Alle Gleichungen zusammen werden Schritt für Schritt gelöst, je 21.5 Billiardstelsekunden. Jeder Schritt lässt sich genauso rückwärts gehen; darum bleibt die Energie auch über Zehntausende Schritte erhalten.",
+        "box": "Der Kasten atmet: Drängen die Atome nach aussen, wächst er, ziehen sie sich zusammen, schrumpft er. So lastet auf der Schicht kein Druck, und sie kann sich beim Schmelzen ausdehnen.",
+        "heater": "Die Heizung macht nach jedem Schritt alle Atome um den gleichen Anteil schneller, sodass genau die eingestellte Wärme dazukommt. Kein Herd heizt so rasch; langsamer zu rechnen, würde viel länger dauern.",
+        "reading": "Die Anzeige mittelt über 400 Schritte. Nachbarn sind Atome, die näher als 0.51 nm beieinander sind. Die Schwankung der Abstände ist dem Lindemann-Index nachempfunden, der sie über die Zeit nimmt.",
+        "left_out": "Weggelassen: die dritte Dimension und die Quantenphysik, ohne die kaltes Argon mehr Wärme aufnehmen würde, als es wirklich tut. Die Anziehung endet bei 0.85 nm. Mit so wenigen Atomen gibt das Gitter bei jedem Neustart in einem etwas anderen Augenblick nach."
+      },
+      "sweet": {
+        "cold": "Im kalten Gitter zittert jedes Atom um seinen Platz. Von der Wärme, die Sie zuführen, geht etwa die Hälfte in dieses Zittern, und nur sie zeigt das Thermometer. Die andere Hälfte steckt in den gespannten Kräften zwischen den Nachbarn.",
+        "gives": "Dann gibt das Gitter nach. Im aufgezeichneten Lauf wird die Schicht 53 K warm; dann verliert sie ihre Ordnung und fällt auf 48 K, während die Heizung weiterläuft. 0.3 kJ/mol hatten das kalte Gitter um 17 K erwärmt; die letzten 0.3 kJ/mol dieses Laufs machen die Schicht nicht wärmer. Diese Wärme zieht Nachbarn auseinander. Ist die Ordnung weg, erwärmt sich die flüssige Schicht beim Weiterheizen wieder, je nach Neustart früher oder später; im Lauf mit Loch steigt sie noch von 45.8 auf 51.0 K. Am Ende des Laufs ohne Loch stecken 76 % der ganzen Wärme zwischen den Atomen.",
+        "edge": "Dass es zuerst zu warm wird, liegt am fehlenden Rand. Versuchen Sie es mit dem Loch: Seine Ränder geben früher nach, und im aufgezeichneten Lauf bleibt die Schicht unter 49 K, bis die Ordnung weg ist. Wirkliche Kristalle haben immer eine Oberfläche; auf ihr kann schon unter dem Schmelzpunkt ein fast flüssiger Film liegen. Entziehen Sie die Wärme wieder, finden die Atome in die Reihen zurück, manchmal mit Fehlern.",
+        "to_saltice": "Eis kann auch schmelzen, ohne dass jemand heizt:",
+        "to_contact": "Und wie rasch die Wärme zum Eis findet, hängt von der Unterlage ab:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "melting": {
+          "spacing": {
+            "title": "Wie weit Nachbarn auseinander sind",
+            "setting": "Die ganze Schicht vom Anfang an, 2 kJ/mol je Nanosekunde.",
+            "reads": "Zwei Atome allein haben ihre kleinste Energie im Abstand von 2^(1/6)·σ.",
+            "why": "Prüft die Kraft und das ruhende Gitter. In der Schicht ziehen auch die entfernteren Atome mit und rücken die Nachbarn 0.8 % näher zusammen; erlaubt ist 1 %."
+          },
+          "melts": {
+            "title": "Gegen Zehntausende von Atomen",
+            "setting": "Die ganze Schicht vom Anfang an, 2 kJ/mol je Nanosekunde.",
+            "reads": "Asenjo und andere fanden den Sprung vom Festen zum Flüssigen bei 0.40815·ε/k, mit ε/k = 120 K für Argon.",
+            "why": "Prüft die Temperatur, bei der die Schicht schmilzt: das Mittel des aufgezeichneten Laufs, nachdem weniger als die Hälfte der Atome sechs Nachbarn hat. Erlaubt sind 5 %, denn hier sind es nur 224 Atome und ein einziger Lauf."
+          },
+          "layer": {
+            "title": "Gegen eine gemessene Schicht",
+            "setting": "Die Schicht mit Loch vom Anfang an, 2 kJ/mol je Nanosekunde.",
+            "reads": "Patrykiejew nennt für eine nicht ganz volle Lage Argon auf Graphit 49.7 K als gemessen.",
+            "why": "Prüft das Modell an der Wirklichkeit. Dort liegt die Schicht auf Graphit und ist viel grösser, und die Werte dieses Laufs reichen von 45.8 bis 51.0 K; erlaubt sind 8 %."
+          },
+          "half": {
+            "title": "Die Hälfte geht in die Federn",
+            "setting": "Die ganze Schicht am Anfang: Das ruhende Gitter hat eine Bewegung von 20 K erhalten.",
+            "reads": "Bei Federn steckt im Mittel gleich viel Energie in der Bewegung wie in der Spannung.",
+            "why": "Prüft, ob sich die Wärme im Gitter richtig verteilt. Erlaubt sind 8 %, denn 224 Atome schwanken noch.",
+            "step": "Für kleine Ausschläge sind die Kräfte zwischen Nachbarn wie Federn. Am Anfang ist alles Bewegung, 20 K; danach teilen sich Bewegung und Federn die Energie, und es bleiben 10 K."
+          },
+          "tremble": {
+            "title": "Wie stark die Abstände schwanken",
+            "setting": "Die ganze Schicht am Anfang, rund 10 K warm.",
+            "reads": "Wie der Lindemann-Index: die Streuung der Abstände, geteilt durch ihr Mittel.",
+            "why": "Prüft das Zittern der Atome an der Steifigkeit ihrer Kräfte. Erlaubt sind 10 %, denn gezählt wird ein einziger Augenblick.",
+            "step": "In den Federn steckt im Mittel die Energie N·k·T. Sie verteilt sich auf 3N Paare von Nachbarn, je c·δ²/2. Daraus folgt δ² = 2kT/(3c); c ist die Krümmung des Potentials im Abstand a."
+          },
+          "stored": {
+            "title": "Was zwischen den Atomen bleibt",
+            "setting": "Die ganze Schicht vom Anfang an, 2 kJ/mol je Nanosekunde.",
+            "reads": "Was flüssig ist, hat mehr innere Energie als das Feste; sie muss beim Schmelzen zugeführt werden.",
+            "why": "Prüft die Bilanz am Ende des aufgezeichneten Laufs: Keine Wärme geht verloren. Erlaubt ist ein halbes Prozent für die Fehler der Schritte.",
+            "step": "Ein Mol Atome mit zwei Richtungen hat die Bewegungsenergie R·T. Zugeführt wurden 1.36 kJ/mol, und die Schicht erwärmte sich von 9.6 auf 48.9 K. Was davon nicht in der Bewegung steckt, ist zwischen den Atomen gespeichert."
+          }
+        }
+      },
+      "symbols": {
+        "melting_T": "Temperatur",
+        "melting_T0": "Temperatur, die der ersten Bewegung entspricht",
+        "melting_T1": "Temperatur am Anfang, 9.6 K",
+        "melting_k": "Boltzmann-Konstante",
+        "melting_eps": "Tiefe der Mulde im Potential",
+        "melting_rmin": "Abstand mit der kleinsten Energie",
+        "melting_sigma": "Abstand, bei dem die Energie null ist",
+        "melting_delta": "Streuung des Abstands zweier Nachbarn",
+        "melting_a": "Abstand der Nachbarn im ruhenden Gitter",
+        "melting_c": "Steifigkeit der Kraft zwischen zwei Nachbarn",
+        "melting_V": "Energie zweier Atome, das Lennard-Jones-Potential",
+        "melting_U": "zwischen den Atomen gespeicherte Energie",
+        "melting_Q": "zugeführte Wärme",
+        "melting_R": "Gaskonstante"
+      }
+    }
+  }
+}

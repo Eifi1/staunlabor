@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "hundredprisoners": {
+      "at": {
+        "game": "A cabinet has a hundred numbered drawers, each with a slip bearing a number from 1 to 100, spread at random. A hundred players have one of these numbers each. One after another they step up to the cabinet, open up to fifty drawers and close them again. Nobody may tell those waiting anything. The team wins only if all hundred find their number.",
+        "try": "Before the game the team may agree on a plan. If everyone searches blindly, the round is as good as always lost. Then try the plan “From slip to slip”: each player starts with the drawer bearing their own number and then always opens the one whose number is on the slip."
+      },
+      "view_cabinet": "Cabinet with numbered drawers: the opened ones show the slip with a number",
+      "view_loops": "The players as dots, sorted by loops: filled for those who find their own number, otherwise empty",
+      "view_chart": "Chart: how likely it is that so many players find their number, with both plans",
+      "chart": {
+        "axis": "So many find their number",
+        "numbers": "from slip to slip",
+        "blind": "blindly",
+        "round": "this round",
+        "caption": "All possible arrangements of the slips taken together, without a swap: how likely each number of finders is. The bar at the far right is the win."
+      },
+      "play": {
+        "title": "A round at the cabinet",
+        "hint": "Change the plan and compare. Then shuffle again, or play a hundred rounds at once. A tap on a drawer sends the player with that number.",
+        "caption": "The drawers no. {{player}} opens. Green: the slip with the player’s own number.",
+        "loops_caption": "Each dot is a player, each group a loop; its length stands on the left. Filled: finds their own number. Ringed: no. {{player}}.",
+        "player": "Player no.",
+        "player_hint": "Whose way is shown. It does not change how the round ends.",
+        "tries": "Drawers for each",
+        "people": "Players and drawers",
+        "people_hint": "Changing the number of players also resets how many drawers each may open: half of them.",
+        "plan": "The team’s plan",
+        "plans": {
+          "numbers": "From slip to slip",
+          "blind": "Blindly"
+        },
+        "shuffle": "Shuffle again",
+        "series": "{{rounds}} rounds",
+        "swap": "Swap two slips",
+        "tally": "Won since the last change: {{won}} of {{rounds}} rounds.",
+        "numbers_tile": "Chance to win from slip to slip",
+        "blind_tile": "Chance to win blindly",
+        "average_tile": "Finders, average of many rounds",
+        "longest_tile": "Longest loop of this round",
+        "status": {
+          "running": "No. {{player}} is opening drawers …",
+          "numbers_won": "Won: all {{people}} find their number. Longest loop: {{longest}}, allowed: {{tries}}.",
+          "numbers_lost": "Lost: {{found}} of {{people}} find their number. Longest loop: {{longest}}, allowed: {{tries}}.",
+          "blind_won": "Won: all {{people}} find their number, each by their own luck.",
+          "blind_lost": "Lost: {{found}} of {{people}} find their number.",
+          "all_open": "Won, but no feat: everyone may open all the drawers.",
+          "player_finds": "No. {{player}} finds their own number after {{steps}} drawers.",
+          "player_fails": "No. {{player}} opens {{steps}} drawers and does not find it.",
+          "player_finds_first": "No. {{player}} finds their own number in the very first drawer.",
+          "player_fails_first": "No. {{player}} may open only one drawer and does not find it.",
+          "swapped": "The slips in {{a}} and {{b}} have been swapped."
+        }
+      },
+      "model": {
+        "intro": "The calculation assumes that the slips are spread purely at random: every order is equally likely. The team has as many players as there are drawers.",
+        "blind": "Searching blindly, each player has to be lucky alone. With half as many tries as drawers that is like tossing a coin, and all hundred coins would have to show heads: once in about 1.3 · 10³⁰ rounds, a number with 31 digits.",
+        "loops": "From slip to slip it is different. Every drawer points to a drawer, and every drawer is pointed to by exactly one. So the way always leads round in a circle: the slips form closed loops. Whoever starts with their own number is in the right loop, and its last drawer points back to the first. That is where their own slip lies. So everyone wins exactly when no loop is longer than the number of drawers allowed.",
+        "long": "This is how likely a loop of exactly k drawers is if it takes in more than half of them. There is room for at most one loop that long.",
+        "sum": "The chance to win is what remains after taking away the chances of all loops that are too long. With a hundred drawers and fifty tries it is 31.2 %. The formula holds as long as each may open at least half.",
+        "limit": "If each may open half, the chance always stays above 30.7 %, even with a million players. With ten it is 35.4 %.",
+        "fewer": "The number of tries matters a great deal: with 40 drawers instead of 50, a hundred people still win 13.5 % of the rounds, with 60 they win 49.2 %.",
+        "swap": "If someone may look into all the drawers beforehand and swap two slips, half the drawers are enough for a certain win. One swap cuts the longest loop into two halves, and neither is longer than allowed.",
+        "mean": "Conversely, someone who knows the plan can trick the team by laying the slips not at random but as one single long loop. The remedy is to renumber the drawers secretly and at random.",
+        "history": "The puzzle is known as the 100 prisoners problem. Peter Bro Miltersen and Anna Gál posed a related problem in a research paper in 2003. Miltersen first expected the chance to fall quickly to zero with more players; his colleague Sven Skyum showed him the way from slip to slip. In 2006 Eugene Curtin and Max Warshauer proved that no plan is better.",
+        "more": "Another case in which one misjudges a group’s chance:"
+      },
+      "computed": {
+        "order": "For every round the browser shuffles the slips with a random generator and follows each player drawer by drawer. When searching blindly, each has a random order of their own and opens no drawer twice.",
+        "chart": "The chances in the tiles and the chart do not come from rounds played but from a calculation over all arrangements. It also holds when each may open fewer than half and several loops can be too long.",
+        "share": "The share of arrangements without a loop that is too long, from small cabinets to large ones: the loop of any one drawer has the length 1, 2, … or s with equal chance. If it is short enough, the same question remains for the other drawers. It starts with q₀ = 1.",
+        "left_out": "Everything human is left out: nobody miscounts, forgets the plan or gives a secret sign."
+      },
+      "sweet": {
+        "same": "The plan makes no single player any luckier. From slip to slip, too, each finds their own number in only half of the rounds if they may open half of the drawers.",
+        "average": "This is how many find their number on average, the same with both plans: with fifty tries, fifty out of a hundred.",
+        "lumped": "But the plan spreads the luck differently. Blindly, between 35 and 65 people succeed in 99.8 % of the rounds, and practically never all of them. From slip to slip, everyone in a loop is lucky together or unlucky together: either all hundred find their number or at most 49. In the chart a gap lies in between.",
+        "answer": "So can a hundred people be lucky together? Yes, if their luck hangs on the same thing: the longest loop. Then they win about three rounds out of ten, and those they lose they lose thoroughly."
+      },
+      "symbols": {
+        "pb": "chance to win if everyone searches blindly",
+        "m": "drawers each may open",
+        "n": "number of players and of drawers",
+        "pk": "chance of a loop of length k",
+        "k": "length of a loop, in drawers",
+        "p": "chance to win from slip to slip",
+        "ln": "natural logarithm",
+        "qs": "share of the arrangements of s slips without a loop that is too long",
+        "s": "number of drawers in the smaller cabinet",
+        "F": "how many find their number on average"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hundredprisoners_m": "drawers each may open",
+        "hundredprisoners_n": "number of players and of drawers",
+        "hundredprisoners_pk": "chance of a loop of length k",
+        "hundredprisoners_k": "length of a loop, in drawers",
+        "hundredprisoners_p": "chance that all find their number",
+        "hundredprisoners_F": "how many find their number on average",
+        "hundredprisoners_whole": "length of the single loop before the swap",
+        "hundredprisoners_half": "length of each half after the swap"
+      },
+      "cases": {
+        "hundredprisoners": {
+          "hundred": {
+            "title": "A hundred drawers",
+            "setting": "100 players, 50 drawers each, plan “From slip to slip”.",
+            "reads": "Curtin and Warshauer (2006): 1 − (1/51 + 1/52 + … + 1/100), which is 31.18 %.",
+            "why": "Checks the chance to win that this page is about."
+          },
+          "ten": {
+            "title": "Only ten",
+            "setting": "10 players, 5 drawers each, plan “From slip to slip”.",
+            "reads": "Curtin and Warshauer (2006): 893/2520, which is 35.44 %.",
+            "why": "Checks the same chance on a small cabinet whose fraction can be worked out by hand."
+          },
+          "blind": {
+            "title": "Ten heads in a row",
+            "setting": "10 players, 5 drawers each, plan “Blindly”.",
+            "reads": "Curtin and Warshauer (2006): each finds their own number with the chance 1/2, independently of the others. For ten that is 1/1024, or 0.098 %.",
+            "why": "Checks the blind search with a number one can still picture."
+          },
+          "six": {
+            "title": "A loop of six",
+            "setting": "10 players, 5 drawers each, plan “From slip to slip”.",
+            "reads": "Curtin and Warshauer (2006): one arrangement in six has a loop of six drawers, which is 16.7 %. Then exactly four out of ten find their number.",
+            "why": "Checks a single bar of the chart: the one at four finders."
+          },
+          "swap": {
+            "title": "One swap saves everyone",
+            "setting": "100 players, 50 drawers each, plan “From slip to slip”; all slips in one single loop, two of them swapped.",
+            "reads": "Mendlovic (2024): a swap that splits the longest loop leaves none longer than 50. So all 100 find their number.",
+            "why": "Checks the swap on the worst arrangement: without it nobody here would find their own number."
+          },
+          "average": {
+            "title": "No better on average",
+            "setting": "100 players, 30 drawers each, plan “From slip to slip”.",
+            "reads": "From “Random permutation statistics” (Wikipedia): a player’s loop has every length from 1 to 100 with the chance 1/100. So on average 30 out of 100 find their number.",
+            "why": "Checks that the plan makes no single player luckier, even where several loops can be too long.",
+            "step": "A player succeeds if their own loop is at most 30 long: that is 30 of 100 equally likely lengths, so 30/100. A hundred players with this chance give 100 · 30/100 = 30 on average, even though their successes depend on one another."
+          }
+        }
+      }
+    }
+  }
+}

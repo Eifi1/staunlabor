@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "illusorytriangle": {
+      "view_scene": "Three black discs with a notch each on white ground, at the corners of a triangle",
+      "view_side": "One side of the triangle: its drawn ends and the added piece",
+      "view_leeway": "How far the discs can be turned, by the width of the notches",
+      "at": {
+        "discs": "Three black discs on white paper, a wedge cut out of each. When the notches face one another, most people see a white triangle lying on the discs, often brighter than the paper. Yet nothing is drawn between the discs, and the white is the same everywhere.",
+        "turn": "Turn the discs and the triangle falls apart, although every disc keeps just as much black and the same notch. So it is not in the discs, but in how their edges stand to one another."
+      },
+      "play": {
+        "title": "Turn the notches",
+        "hint": "Look without the guide lines first, and turn slowly. At what angle is the triangle gone for you? The page works with the geometry only; it does not know what you see, and it stores nothing.",
+        "aligned": "Fitting",
+        "twisted": "Twisted",
+        "away": "Turned away",
+        "opened": "Wide open",
+        "lines": "Show guide lines",
+        "lines_hint": "Carries the drawn edges on and draws the curve that could join them.",
+        "caption": "Only the three discs are drawn. The white is the same everywhere.",
+        "caption_lines": "Blue: the drawn edges, carried on. Orange: a curve that joins them and bends one way only. If it is missing, there is none.",
+        "turn_deg": "Turn of the discs",
+        "turn_deg_hint": "All three discs turn equally far, in the same sense. At 180° the notches point outwards.",
+        "notch_deg": "Width of the notch",
+        "notch_deg_hint": "60° fits the corner of the triangle. Wider notches bow the sides outwards, narrower ones inwards.",
+        "share": "Diameter of the discs",
+        "share_hint": "In per cent of the triangle’s side, measured from disc centre to disc centre.",
+        "side_cm": "Side of the triangle",
+        "side_cm_hint": "Measure on your screen from disc centre to disc centre. The drawing does not change, only the reckoning.",
+        "distance_cm": "Distance of the eyes",
+        "distance_cm_hint": "From your eyes to the screen.",
+        "support": "Drawn share",
+        "gap": "Added piece",
+        "miss": "Offset at the eye",
+        "bend": "Bend of the curve",
+        "free": "Can turn, strictly",
+        "limit": "Can turn, with tolerance",
+        "picture": "Triangle at the eye",
+        "status": {
+          "joins": "The edges lie on one line. {{support}}% of each side is drawn, and in this model the eye can add the rest.",
+          "bent": "A curve bending by {{bend}}° joins the edges. {{support}}% of each side is drawn, and in this model the eye can add the rest.",
+          "close": "The edges miss each other by {{miss}} minutes of arc. Up to about {{most}} the model still joins them, but more weakly.",
+          "apart": "The edges miss each other by {{miss}} minutes of arc, more than the {{most}} or so that still pass. In this model nothing joins them.",
+          "sharp": "The curve would have to bend by {{bend}}°, more than 90°. In this model nothing joins the edges.",
+          "away": "The edges no longer lead towards each other. In this model nothing joins them."
+        }
+      },
+      "strip": {
+        "none": "Nothing joins the edges",
+        "drawn": "drawn: {{share}}%",
+        "added": "added: {{share}}%",
+        "caption": "One side, laid out straight: thick what is drawn, thin what the eye would have to add."
+      },
+      "trick": {
+        "turn": "turn of the discs",
+        "wedge": "width of the notch",
+        "fits": "fits exactly",
+        "caption": "Dark: a curve that bends one way only joins the edges. Pale: with the tolerance of 15 minutes of arc. To the right of 150° it would have to bend too far. Computed for the page’s start."
+      },
+      "sweet": {
+        "answer": "An edge that breaks off suddenly in the middle of a disc hints at something lying in front. If the edge of one disc continues in the edge of the next, vision treats the two as one and adds the missing piece. Three such sides make a triangle that nobody drew.",
+        "leeway": "Notches that fit exactly are the most delicate case: strictly they could not be turned at all, and with the eye’s tolerance only by 1.9° (a side of 8 cm seen from 60 cm). Opened to 100°, with discs of 60% of the side, they leave 8.9° of leeway even without the tolerance, because a curved side can bend a little more here or there. With smaller discs (30% of the side) it is 14.5°, with larger ones (90%) only 3.2°."
+      },
+      "model": {
+        "intro": "In 1991 Philip Kellman and Thomas Shipley described which edges vision joins: those with room between them for a smooth curve that bends one way only, and by 90° at most. As a formula, with the perpendiculars at the ends of the two edges:",
+        "relatable": "The perpendicular at one end, projected onto that at the other, must not reach beyond it. Otherwise the curve would have to bend there and back, like an S.",
+        "nature": "Why this rule? In pictures of nature, two pieces of edge that belong to the same outline meet it far more often than not. So whoever fills in this way is mostly right.",
+        "miss": "As the discs turn, the edges of one side run past each other in parallel. Strictly that is never allowed. In an experiment by Shipley and Kellman (1992), though, the edge did not vanish at once: its clarity dropped rapidly as the edges moved out of line, and beyond about 15 minutes of arc it was weak or gone.",
+        "doubt": "At a distance of 60 cm and with a side of 8 cm that is a turn of 1.9°; at 5° the offset is already 40 minutes of arc. From 120 cm, by this reckoning, 3.8° would be allowed. Whether a fixed angle at the eye is really what counts, the researchers themselves doubt: more likely it is the offset compared with the gap. For curved sides this page has carried the tolerance over; that has not been measured.",
+        "support": "How clear the edge appears depends above all on how much of it is drawn.",
+        "measured": "Over a wide range of picture sizes the strength of the added edge grows evenly with this share. Takayuki Takiura found the same growth in 2013, but at small shares also an advantage for larger pictures. He showed squares made of four discs, not triangles. The page therefore gives the share and no strength.",
+        "brain": "Where in the brain this happens is not finally settled; early areas of the visual cortex, V1 and V2, are thought to do it. The model says nothing about that. It only works out whether the edges fit each other.",
+        "see_also": "Also seen otherwise than drawn:"
+      },
+      "computed": {
+        "system": "All three sides are alike, so one is enough. The two edges, carried on, must meet ahead of both ends. From this follows how far the discs can be turned:",
+        "free": "With the fitting notch β is zero, and so is the leeway. The further the notch is from the fitting angle, the more there is, and large discs use it up.",
+        "arc": "Without a turn the added piece is an arc of a circle that touches both edges. With a turn a straight piece is added.",
+        "left_out": "An arc and a straight line are one permitted form; the curve somebody really sees may differ. Not in the model: how bright the triangle looks, how far in front it seems to lie, where and for how long you look. In the experiments the limits are gradual; only the formula makes a sharp line of them."
+      },
+      "symbols": {
+        "R": "perpendicular at the end of one edge up to where they meet, the longer one",
+        "r": "perpendicular at the end of the other edge, the shorter one",
+        "theta": "angle between the perpendiculars, which is also the bend of the curve",
+        "m": "offset of the parallel edges",
+        "L": "side of the triangle, from disc centre to disc centre",
+        "phi": "turn of the discs",
+        "D": "distance of the eyes",
+        "S": "drawn share of a side",
+        "d": "drawn length of a side, one disc diameter",
+        "g": "added piece",
+        "phi0": "largest turn without tolerance",
+        "beta": "lean of each edge against the side",
+        "beta_rad": "lean of each edge against the side, in radians",
+        "kappa": "width of the notch",
+        "disc": "diameter of the discs",
+        "t": "length from the end of an edge to where the two lines meet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "illusorytriangle": {
+          "large": {
+            "title": "Large discs: 80% drawn",
+            "setting": "Discs of 1.40 cm, centre to centre 1.75 cm, seen from 57.3 cm, where 1 cm is just 1°.",
+            "reads": "The drawn share of a side.",
+            "why": "Checks the share against a number Takiura gives for his figures. He showed squares; for one side the reckoning is the same."
+          },
+          "small": {
+            "title": "Small discs: 20% drawn",
+            "setting": "The same discs of 1.40 cm, centre to centre 7.00 cm, seen from 57.3 cm.",
+            "reads": "The drawn share of a side.",
+            "why": "Checks the share at the other end of Takiura’s experiment, where the edge was rated much weaker."
+          },
+          "tolerance": {
+            "title": "After 1.9° it is over",
+            "setting": "The page’s discs, fitting notches, a side of 8 cm, a distance of 60 cm.",
+            "reads": "The turn up to which the tolerance reaches.",
+            "why": "Checks the limit of the turn against the measured 15 minutes of arc.",
+            "step": "The source gives the offset at the eye. Turned by φ, the two edges lie L·sin φ apart; seen from the distance D that may look 15 minutes of arc wide at most."
+          },
+          "leeway": {
+            "title": "Wide open: 8.9° of leeway",
+            "setting": "Notches of 100°, discs 60% of the side.",
+            "reads": "The turn up to which a curve still fits, without tolerance.",
+            "why": "Checks the page’s formula against the original inequality with the two perpendiculars.",
+            "step": "The reckoning by hand puts the perpendiculars at both ends, finds where they cross, and turns until R·cos θ ≤ r becomes an equation."
+          },
+          "widest": {
+            "title": "The widest notch: 150°",
+            "setting": "Notches of 150°, not turned.",
+            "reads": "The bend of the joining curve.",
+            "why": "Checks where the limit of 90° lies on this page.",
+            "step": "A notch of 60° fits the triangle. Every degree more is shared between its two edges, and at one side two such edges meet: the curve bends by as much as the notch is wider than 60°."
+          },
+          "bent": {
+            "title": "A curved side: 57% drawn",
+            "setting": "Notches of 100°, discs 60% of the side, not turned.",
+            "reads": "The drawn share of a side.",
+            "why": "Checks the length of the added arc.",
+            "step": "The source divides the drawn length by the drawn length plus the gap. The gap here is an arc of a circle that touches both edges: radius t/tan β, angle 2β."
+          }
+        }
+      },
+      "symbols": {
+        "illusorytriangle_S": "drawn share of a side",
+        "illusorytriangle_d": "diameter of the discs",
+        "illusorytriangle_L": "distance between the disc centres, the side of the triangle",
+        "illusorytriangle_phi": "turn of the discs",
+        "illusorytriangle_D": "distance of the eyes",
+        "illusorytriangle_R": "perpendicular at the end of an edge, the longer one",
+        "illusorytriangle_r": "perpendicular at the end of an edge, the shorter one",
+        "illusorytriangle_theta": "angle between the perpendiculars",
+        "illusorytriangle_beta": "lean of each edge against the side",
+        "illusorytriangle_g": "added piece",
+        "illusorytriangle_t": "length from the end of an edge to where the two lines meet"
+      }
+    }
+  }
+}

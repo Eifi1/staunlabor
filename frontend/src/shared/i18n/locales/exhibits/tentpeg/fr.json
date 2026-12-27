@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "tentpeg": {
+      "at": {
+        "line": "Une corde descend en biais du bord d’une tente jusqu’à une sardine, le piquet planté dans le sol. Le vent pousse la tente, et la corde la retient.",
+        "play": "Vous plantez la sardine plus près ou plus loin de la tente, vous l’inclinez, et vous laissez le vent forcir jusqu’à ce qu’elle cède."
+      },
+      "view_scene": "Le bord de la tente avec son mât, la corde et la sardine dans le sol, le vent en flèche",
+      "view_chart": "Traction de la corde et tenue de la sardine selon la pente de la corde",
+      "view_forces": "La traction sur la sardine, décomposée en une part dans sa longueur et une part en travers",
+      "view_lean": "Tenue de la sardine selon son inclinaison, d’après le modèle et d’après un guide",
+      "play": {
+        "title": "Retenez la tente",
+        "hint": "Laissez le vent forcir jusqu’à ce que la sardine cède. Couchez alors la corde et regardez si elle tient de nouveau.",
+        "until": "Vent jusqu’à céder",
+        "square": "Mettre d’équerre",
+        "caption": "La flèche est le vent. Les angles sont justes, la sardine est dessinée bien trop grande. Quand elle cède, elle sort en partie du sol ; en tirets, sa place d’avant.",
+        "slope": "Pente de la corde",
+        "slope_hint": "Mesurée par rapport au sol. Plus la sardine est loin de la tente, plus la corde est couchée.",
+        "lean": "Inclinaison de la sardine",
+        "lean_hint": "Zéro : droite. Valeurs positives : la tête penche à l’opposé de la tente ; négatives : vers elle.",
+        "wind": "Vent sur cette corde",
+        "wind_hint": "La force horizontale que cette seule corde doit reprendre. 10 N, c’est à peu près le poids d’un kilogramme.",
+        "ground": "Sol",
+        "loam": "Limoneux",
+        "sand": "Sableux",
+        "size": "Longueur de la sardine",
+        "long": "23 cm",
+        "short": "15 cm",
+        "pull": "Traction de la corde",
+        "hold": "Tenue de la sardine",
+        "most": "Tient au vent jusqu’à",
+        "lift": "Traction vers le haut",
+        "reach": "Distance par mètre de mât",
+        "best": "Meilleure inclinaison du modèle",
+        "status": {
+          "calm": "Pas de vent : la corde ne tire pas.",
+          "holds": "La corde tire avec {{pull}}. La sardine tient jusqu’à {{hold}} : elle reste en place.",
+          "limit": "La corde tire avec {{pull}}. La sardine ne tient pas plus.",
+          "gives": "La corde tire avec {{pull}}. La sardine ne tient que {{hold}} : elle cède."
+        }
+      },
+      "scene": {
+        "forces": "La corde tire {{pull}}, la sardine tient {{hold}}",
+        "line": "Corde {{angle}}",
+        "peg": "Sardine {{angle}}",
+        "whole": "Traction de la corde : {{force}}",
+        "across": "En travers de la sardine : {{force}}",
+        "out": "Dans sa longueur, hors du sol : {{force}}",
+        "in": "Dans sa longueur, vers le sol : {{force}}"
+      },
+      "chart": {
+        "hold": "Tenue de la sardine (N)",
+        "pull": "Traction de la corde (N)",
+        "slope": "Pente de la corde (°)",
+        "caption": "Pour votre vent et votre sardine. Là où la courbe en tirets passe au-dessus de l’autre, la sardine cède. Les points montrent votre corde.",
+        "model": "Modèle, votre sardine",
+        "measured": "Guide, piquets d’acier de 0,9 m",
+        "lean": "Inclinaison de la sardine (°)"
+      },
+      "model": {
+        "intro": "Une corde ne tire que dans sa propre direction. Contre le vent, seule la part horizontale sert. Plus la corde est raide, plus cette part est petite et plus elle doit tirer en tout.",
+        "pull": "La traction est la force du vent divisée par le cosinus de la pente. Avec 40 N de vent, cela fait 46 N pour une corde à 30 degrés et 80 N pour une corde à 60 degrés.",
+        "parts_intro": "Sur la sardine, la traction agit de deux façons à la fois : elle la tire dehors dans sa longueur et la pousse en travers du sol.",
+        "caption": "Votre corde et votre sardine. Les flèches montrent comment la traction se partage. Leur longueur est la part du total, non sa valeur en newtons.",
+        "parts": "Ce qui compte, c’est l’écart entre la sardine et l’angle droit avec la corde. Si elle est d’équerre, plus rien ne la tire dans sa longueur.",
+        "measured": "Le sol résiste très différemment aux deux. Ryan Jordan l’a mesuré avec des sardines droites : en sol limoneux, 54 N ont sorti la longue dans sa longueur ; en travers, il en a fallu 243 N. Dans les quatre cas, deux longueurs dans deux sols, il a fallu en travers 2,4 à 4,5 fois plus.",
+        "twice": "Avec une sardine droite, la corde couchée gagne donc deux fois : elle tire moins, et elle tire davantage en travers. Dans le modèle, la longue sardine en sol limoneux résiste à 31 N de vent avec une corde à 60 degrés, et à 88 N avec une corde à 30 degrés."
+      },
+      "computed": {
+        "intro": "La traction agit en long et en travers à la fois. Leur effet commun est estimé par une approximation que Meyerhof a proposée pour des pieux chargés de biais. La sardine cède dès que :",
+        "both": "Chaque part de la traction est comparée à ce que la sardine supporte dans cette seule direction. Les carrés des deux rapports font ensemble un.",
+        "compared": "Dans les quatre mêmes cas, Jordan a aussi tiré à 45 degrés. Ces mesures ne sont pas dans le modèle, qui les retrouve à 2 à 14 pour cent près. Pour ses moyennes de six essais chacune, il donne lui-même une erreur de 15 à 25 pour cent. Pour l’inclinaison qui tient le mieux, il vient :",
+        "best": "Si la sardine n’avait aucune tenue en long, elle serait au mieux exactement d’équerre avec la corde. Comme elle en a un peu, et qu’inclinée elle descend moins profond, elle est dans le modèle un peu plus droite.",
+        "assumed": "On suppose que le sol devient régulièrement plus ferme avec la profondeur. Une sardine inclinée descend moins profond et tient donc moins, selon le cosinus de son inclinaison. Si elle penche au-delà de l’équerre avec la corde, la traction l’enfonce dans le sol ; dans le modèle, cela n’apporte rien. L’approximation vient de pieux enfoncés dans du sable. L’appliquer à une sardine que l’on tire est un pas propre à cette page.",
+        "left_out": "Sont laissés de côté : les rafales et les secousses, qui desserrent peu à peu une sardine, le sol mouillé, une corde attachée au-dessus du sol, les sardines qui plient ou d’une autre forme, et les autres cordes de la tente. La page ne sert pas à arrimer une vraie tente."
+      },
+      "sweet": {
+        "answer": "Dans le modèle, elle est au mieux presque d’équerre avec la corde, la tête à l’opposé de la tente : avec une corde à 45 degrés, la longue en sol limoneux penche de 42 degrés, la courte dans le sable de 35. Alors presque rien ne la tire dans sa longueur.",
+        "caption": "Tenue avec une corde à 45 degrés, comparée à la sardine droite, qui vaut 1. Les deux courbes se contredisent.",
+        "disagree": "Un guide des loueurs de tentes voit la chose autrement. Pour des piquets d’acier enfoncés de 0,9 m, il donne la même tenue jusqu’à 15 degrés et 23 pour cent de moins à 30 degrés. Le modèle en prévoit là davantage. Peut-être qu’un piquet incliné perd plus de sol pour le soutenir que le modèle ne le suppose. Il n’y a donc pas un seul bon chiffre, et Jordan écrit la même chose.",
+        "line": "Sur l’angle de la corde, modèle et mesures vont dans le même sens : plus couchée, c’est mieux. Le guide donne à une corde à 53 degrés 15 pour cent de tenue de moins qu’à 45. Dans une étude des loueurs américains, des piquets droits ont moins tenu à 60 degrés qu’à 45 dans les sept sites montrés, en général de 10 à 50 pour cent, et de 81 au plus. Pour la longue sardine en sol limoneux, le modèle prévoit 17 pour cent, plutôt vers le bas de la fourchette habituelle.",
+        "washing": "Avec une corde à linge, c’est l’inverse : elle doit porter un poids, et plus elle est plate, plus elle tire fort."
+      },
+      "symbols": {
+        "T": "la traction de la corde",
+        "H": "la force horizontale du vent sur cette corde",
+        "beta": "la pente de la corde par rapport au sol",
+        "alpha": "l’inclinaison de la sardine par rapport à la verticale, tête à l’opposé de la tente",
+        "Ta": "la part de la traction dans la longueur de la sardine, hors du sol",
+        "Tb": "la part de la traction en travers de la sardine",
+        "A": "ce qui sort la sardine droite dans sa longueur",
+        "B": "ce qui arrache la sardine droite en travers",
+        "best": "l’inclinaison à laquelle la sardine tient le mieux dans le modèle",
+        "a": "l’inverse du carré de A",
+        "b": "l’inverse du carré de B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tentpeg": {
+          "pull": {
+            "title": "Corde raide : traction double",
+            "setting": "30 N de vent, corde à 60 degrés.",
+            "reads": "La traction de la corde.",
+            "why": "Vérifie qu’une corde raide tire plus fort et non moins.",
+            "step": "La part horizontale d’une force est la force multipliée par le cosinus de son angle. Elle doit égaler le vent. Le cosinus de 60 degrés vaut un demi, la traction est donc double : 60 N."
+          },
+          "loam_long": {
+            "title": "Longue sardine, sol limoneux : 72,5 N",
+            "setting": "Sardine droite de 23 cm en sol limoneux, corde à 45 degrés.",
+            "reads": "La traction à laquelle la sardine cède.",
+            "why": "Vérifie le modèle sur une mesure qu’il ne contient pas. Il trouve 74,9 N. On admet 25 pour cent, la plus grande erreur que la source donne pour ses moyennes."
+          },
+          "loam_short": {
+            "title": "Courte sardine, sol limoneux : 37,8 N",
+            "setting": "Sardine droite de 15 cm en sol limoneux, corde à 45 degrés.",
+            "reads": "La traction à laquelle la sardine cède.",
+            "why": "La même vérification sur une autre sardine. Le modèle trouve 33,2 N ; on admet de nouveau 25 pour cent."
+          },
+          "sand_long": {
+            "title": "Longue sardine, sol sableux : 57,8 N",
+            "setting": "Sardine droite de 23 cm en sol sableux, corde à 45 degrés.",
+            "reads": "La traction à laquelle la sardine cède.",
+            "why": "La même vérification sur une autre sardine. Le modèle trouve 49,9 N ; on admet de nouveau 25 pour cent."
+          },
+          "steeper": {
+            "title": "Corde plus raide : 0,85 fois la tenue",
+            "setting": "Sardine droite de 23 cm en sol limoneux. La corde monte de 3 m sur 2 m.",
+            "reads": "La tenue divisée par celle à 45 degrés.",
+            "why": "Vérifie l’effet de la corde sur un guide pour des piquets bien plus grands. Il écrit 53 degrés, mais 3 m sur 2 m font 56 degrés ; le modèle y trouve 0,86, et 0,89 à 53 degrés. On admet donc 5 pour cent."
+          },
+          "square": {
+            "title": "D’équerre avec la corde : 172 N",
+            "setting": "Sardine de 23 cm en sol limoneux, inclinée de 45 degrés, corde à 45 degrés.",
+            "reads": "La traction à laquelle la sardine cède.",
+            "why": "Vérifie qu’ici la traction n’agit plus qu’en travers. C’est une conséquence des hypothèses, non une mesure.",
+            "step": "En travers, la sardine droite tient 54,7 livres, soit 243 N. Inclinée de 45 degrés, elle n’atteint que 0,71 fois la profondeur. La page suppose que sa tenue baisse d’autant : à 172 N."
+          }
+        }
+      },
+      "symbols": {
+        "tentpeg_T": "la traction de la corde",
+        "tentpeg_H": "la force horizontale du vent sur cette corde",
+        "tentpeg_beta": "la pente de la corde par rapport au sol",
+        "tentpeg_alpha": "l’inclinaison de la sardine par rapport à la verticale, tête à l’opposé de la tente",
+        "tentpeg_A": "ce qui sort la sardine droite dans sa longueur",
+        "tentpeg_B": "ce qui arrache la sardine droite en travers",
+        "tentpeg_P": "la traction à laquelle la sardine cède",
+        "tentpeg_Cl": "la tenue comparée à celle à 45 degrés"
+      }
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "stutterbrake": {
+      "at": {
+        "cars": "Két egyforma autó tart ugyanafelé az akadály felé. A két vezető ugyanabban a pillanatban tövig nyomja a féket, és egyformán balra kormányoz. Az első autónak blokkolnak a kerekei. A másodikban ABS van, amely a féket újra meg újra elengedi egy pillanatra.",
+        "you": "Ön állítja be a sebességet, az utat, a kormányzás szögét és az akadály távolságát. Felülről látszik, melyik autó jut el mellette.",
+        "no_advice": "Ez modell, nem vezetési lecke: négy kerék helyett eggyel számol, és egy igazi ABS finomabban szabályoz ennél."
+      },
+      "view_scene": "Két út felülről: egy autó blokkolt kerekekkel és egy ABS-szel, mindkettő előtt akadály",
+      "view_wheels": "Az autó és a kerekek sebessége az időben, alatta a féknyomaték",
+      "view_shares": "Tapadás fékezéskor és kormányzáskor, a kerék csúszása szerint",
+      "cars": {
+        "locked": "blokkolt kerekek",
+        "antilock": "ABS-szel"
+      },
+      "scene": {
+        "hit": "ütközés: {{v}} km/h",
+        "speed": "{{v}} km/h",
+        "ahead": "{{m}} m az akadályig"
+      },
+      "play": {
+        "title": "Fékezni és kitérni",
+        "hint": "A két pedált ugyanabban a pillanatban nyomják le. Minden változtatás visszaállítja az autókat. Lassítva látszik, hogyan állnak az első kerekek.",
+        "speed": "Sebesség",
+        "speed_hint": "Ennyivel megy mindkét autó, amikor a vezetők a fékre lépnek.",
+        "steer": "Kormányzási szög",
+        "steer_hint": "Ennyire fordítják el a vezetők az első kerekeket a haladás irányától. 0°-nál mindkettő egyenesen fékez.",
+        "ahead": "Az akadály távolsága",
+        "ahead_hint": "Az autó orrától, a fék lenyomásának pillanatában. A reakcióidő már letelt.",
+        "road": "Út",
+        "roads": {
+          "dry": "száraz",
+          "wet": "nedves",
+          "gravel": "kavics"
+        },
+        "caption": "Az úton keresztben más a lépték, mint hosszában, és az első kerekek elfordítása négyszeres nagyságú a rajzon. Folytonos nyom: a kerekek csúsznak. Az az autó jut el az akadály mellett, amely addig legalább 2 m-t mozdult oldalra.",
+        "status": {
+          "drive": "Mindkét autó fékez.",
+          "locked": {
+            "stops": "Blokkolt kerekekkel az autó {{way}} m után áll meg, az akadály előtt.",
+            "passes": "Blokkolt kerekekkel az autó elcsúszik az akadály mellett, {{side}} m-re tőle.",
+            "hits": "Blokkolt kerekekkel az autó {{kmh}} km/h-val ütközik; {{side}} m-t mozdult oldalra."
+          },
+          "antilock": {
+            "stops": "ABS-szel {{way}} m után áll meg, az akadály előtt.",
+            "passes": "ABS-szel {{kmh}} km/h-val elmegy az akadály mellett, {{side}} m-re tőle.",
+            "hits": "ABS-szel {{kmh}} km/h-val ütközik; {{side}} m-t mozdult oldalra."
+          }
+        },
+        "locked_side_tile": "Oldalra, blokkolva",
+        "antilock_side_tile": "Oldalra, ABS-szel",
+        "locked_way_tile": "Fékút, blokkolva",
+        "antilock_way_tile": "Fékút, ABS-szel",
+        "lock_tile": "A kerék megáll",
+        "rate_tile": "Az ABS elengedi a féket",
+        "longer_tile": "ABS-szel hosszabb",
+        "note": "Az „oldalra” az akadálynál érvényes, vagy ott, ahol az autó előtte megáll; a fékutak akadály nélkül értendők. A megállásig ez az ABS {{times}} alkalommal engedi el a féket. {{hold}} N·m-nél nagyobb féknyomatékot az út nem bír."
+      },
+      "chart": {
+        "car": "autó (ABS)",
+        "rim_abs": "ABS-es kerék",
+        "rim_locked": "blokkolt kerék",
+        "torque": "féknyomaték (N·m)",
+        "time": "idő (s)",
+        "works": "ABS",
+        "braking": "fékez",
+        "steering": "kormányoz",
+        "grip": "tapadás",
+        "slip": "csúszás (%)",
+        "wheels_caption": "Fent a sebesség: az egyik kerék azonnal blokkol, a másikat újra meg újra elkapják. Lent, hogy mekkora erővel fékeznek. A szaggatott vonal fölött az út már nem tart ellen; ami a képnél magasabb, azt a széle levágja. 6 km/h alatt az ABS kikapcsol."
+      },
+      "sweet": {
+        "share": "A kerék megoszthatja a tapadását, amíg gördül: egy része fékez, egy része oldalra tolja az autót. 5°-os kormányzásnál és 14 % csúszásnál nedves úton ez a súly 0,69 és 0,36 része. Ha a kerék áll, a gumi egyszerűen arra csúszik, amerre az autó megy. Ekkor még 0,64-dal fékez, de semmivel sem kormányoz, akárhogy is tekerik a kormányt.",
+        "caption": "Nedves út, 5°-os kormányzás. Bal szélen a kerék szabadon gördül, jobb szélen áll. A szürke sávban dolgozik ennek az oldalnak az ABS-e.",
+        "pedal": "Ezért remeg a pedál: az ABS elengedi a féket, amint egy kerék blokkolni kezd, és újra megfogja, amint gördül, másodpercenként nagyjából tízszer. A közben leengedett folyadékot visszaszivattyúzza a pedál felé, és ezt érzi a láb.",
+        "way": "Ebben a modellben főleg a kormányozhatóság a nyereség, út alig, mert nedves úton ez az ABS a legjobb, 9 %-os csúszás fölött dolgozik. Egyenesen, 70 km/h-ról az autók nedves úton 30,7 m után állnak meg blokkolva és 29,6 m után ABS-szel, szárazon 22,0 és 22,2 m után. Kavicson az ABS-nek 27 %-kal több kell: ott az álló kerék éket tol maga előtt, amely segít fékezni. Egy igazi ABS nedves úton rövidítheti a fékutat; száraz úton vagy laza talajon a fékút hosszabb is lehet."
+      },
+      "model": {
+        "wheel_intro": "Minden fékezett kereket ketten húznak: az út forgatja, a fék visszatartja. A számítás egy negyed autóval folyik, 400 kg egy keréken.",
+        "wheel": "A kerék lassul, amint a fék erősebben húz, mint az út.",
+        "slip": "A csúszás megmondja, mennyivel lassabban fut a kerék, mint az autó: 0, ha szabadon gördül, 1, ha áll.",
+        "runaway": "A csúszással a tapadás eleinte nő, és a kerék egyensúlyt talál. Nedves úton 9 %-nál a legnagyobb, szárazon 18 %-nál. Azután csökken: a kerék lassul, veszít a tapadásából, és még gyorsabban lassul. Tövig nyomott pedálnál itt 0,16 s után áll. Csak a fék elengedésétől kezd újra gördülni.",
+        "shares_intro": "Ha a gumi egyszerre kormányoz és fékez, az számít, merre csúszik az úton: hosszában, keresztben vagy ferdén. Ez a modell Kienckétől és Nielsentől való.",
+        "slips": "A csúszás a haladás irányában és arra keresztben, meg a kettő együtt. Ha a kerék áll, u nulla, és így a keresztirányú csúszás is.",
+        "shares": "A tapadás a teljes csúszáshoz tartozik, és pontosan vele szemben mutat. Így oszlik egy fékező és egy kormányzó részre. A görbe Pacejka „Magic Formulája”.",
+        "shares_numbers": "Álló kerékkel a kormányzó rész nulla, bármilyen szögnél. Az autó abba az irányba csúszik tovább, amerre a blokkoláskor tartott. Mivel addigra már kissé elfordult, itt így is 0,7 m-t mozdul oldalra, ABS-szel 2,5 m-t.",
+        "gravel": "A kavics görbéje nem mérés. Egészen az álló kerékig emelkedik, mert az előtt ék torlódik fel, és úgy van megválasztva, hogy 70 km/h-nál az ABS-es út 27 %-kal hosszabb legyen. Ennyit talált átlagosan az amerikai közlekedésbiztonsági hivatal, az NHTSA egyik vizsgálata; mi csak az angol Wikipédiából ismerjük.",
+        "to_brakes": "Mit tesz a sebesség a fékúttal:"
+      },
+      "computed": {
+        "intro": "Minden autónál hat mennyiség fut az időben: a sebesség, az irány, két koordináta, a kerék forgása és a féknyomaték.",
+        "way": "A tapadás fékező része a sebességet csökkenti, a kormányzó része az irányt fordítja, annál gyorsabban, minél lassabban megy az autó.",
+        "valve": "Az ABS csak két küszöböt ismer. Ha a csúszás 0,10 alá esik, növeli a fékerőt; ha 0,18 fölé nő, elengedi a féket. Közben azt folytatja, amit éppen csinál. A küszöböket és az ütemeket úgy választottuk, hogy másodpercenként nagyjából tízszer dolgozzon. 6 km/h alatt kikapcsol.",
+        "driver": "A vezető is szabály: addig kormányoz kifelé, amíg az autó 1,5 m-t nem mozdult oldalra vagy 12°-ot nem fordult, aztán visszakormányoz. 70 km/h-nál és legalább 3°-os kormányszögnél ABS-szel így 2–3 m-rel odébb ér véget az útja, ismét egyenesen; kis sebességnél az autó már előbb megáll. Blokkolt kerekekkel ez semmit sem ér.",
+        "steps": "A megoldás lépésenként készül Runge és Kutta szerint, 0,25 ezredmásodpercenként. Kisebb lépések a fékutat 5 cm-nél kevesebbel változtatják.",
+        "left_out": "Kimaradt: a fékezéskor előrekerülő terhelés, a négy különböző kerék, az autó forgása a saját tengelye körül, a rugózás, a víz és a hő a gumi alatt, és az, hogy a tapadás függ a sebességtől. Egy igazi ABS időnként állandó értéken is tartja a nyomást, és figyeli, milyen gyorsan lassul a kerék. Az ütközést nem számítjuk ki."
+      },
+      "symbols": {
+        "sL": "csúszás a haladás irányában",
+        "sS": "csúszás keresztben",
+        "s": "teljes csúszás",
+        "u": "a kerék peremének sebessége, osztva az autóéval",
+        "alpha": "a kerék és a haladási irány közti szög",
+        "muL": "a tapadás fékező része",
+        "muS": "a tapadás kormányzó része",
+        "mu": "tapadás: a gumira ható erő osztva a terheléssel",
+        "phi": "közbenső mennyiség",
+        "BCDE": "az út négy állandója",
+        "J": "a kerék tehetetlenségi nyomatéka, 1 kg·m²",
+        "omegadot": "milyen gyorsan változik a forgás",
+        "r": "a kerék sugara, 0,3 m",
+        "F": "az út ereje a kerék síkjában",
+        "M": "féknyomaték",
+        "kappa": "a kerék csúszása",
+        "omega": "a kerék forgása",
+        "v": "az autó sebessége",
+        "theta": "haladási irány az úthoz képest",
+        "x": "megtett út az út mentén",
+        "y": "megtett út oldalra",
+        "g": "nehézségi gyorsulás",
+        "Mdot": "milyen gyorsan változik a féknyomaték"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stutterbrake": {
+          "cycle": {
+            "title": "Másodpercenként nagyjából tízszer",
+            "setting": "Nedves út, 70 km/h, egyenesen.",
+            "reads": "Az ABS munkaciklusa másodpercenként nagyjából tízszer ismétlődik.",
+            "why": "Azt ellenőrzi, hányszor engedi el a féket az ABS. Ez nem bizonyíték, mert a küszöbök és az ütemek erre vannak választva; az út és a sebesség változtatja a ritmust, ezért 25 % eltérés megengedett."
+          },
+          "skid": {
+            "title": "Az út álló kerekekkel",
+            "setting": "Nedves út, 70 km/h, egyenesen.",
+            "reads": "A fékút a sebesség négyzete, osztva a tapadás és a nehézségi gyorsulás szorzatának kétszeresével.",
+            "why": "A lépésenként számolt utat veti össze a képlettel. 3 % eltérés megengedett, mert a képletben a kerekek azonnal állnak, a modellben ehhez 0,17 s kell."
+          },
+          "gravel": {
+            "title": "Kavicson hosszabb",
+            "setting": "Kavics, 70 km/h, egyenesen.",
+            "reads": "Az NHTSA 1999. júniusi vizsgálata laza kavicson ABS-szel átlagosan 27,2 %-kal hosszabb utakat talált.",
+            "why": "Azt ellenőrzi, hogy a kavicsra választott görbe kiadja-e ezt az átlagot. Erre van választva; más sebességnél más jön ki."
+          },
+          "hold": {
+            "title": "Amennyit az út megtart",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "A kerék egyenletesen forog, ha az út a sugarán ugyanakkora nyomatékkal húzza, mint a fék.",
+            "why": "A legnagyobb féknyomatékot ellenőrzi, amelynek a nedves út ellenáll.",
+            "step": "A nedves út a 400 kg-os terhelés 0,82 részénél többet nem ad. A 0,3 m-es sugáron ez 965 N·m."
+          },
+          "side": {
+            "title": "A kormányzó rész",
+            "setting": "Minden úgy, mint az oldal elején; a csúszás félúton az ABS küszöbei között, 14 %.",
+            "reads": "A teljes csúszás a négyzetek összegének gyöke, és az erő vele egy egyenesen fekszik.",
+            "why": "Azt ellenőrzi, hogyan oszlik meg a tapadás fékezés és kormányzás között.",
+            "step": "Az autó sebességének, 1, és a kerékperem sebességének, 0,86, háromszöge 5°-kal köztük: a koszinusztétel adja a teljes csúszást, a szinusz a keresztirányú részét. A tapadással szorozva 0,358."
+          },
+          "locked": {
+            "title": "Az álló kerék nem kormányoz",
+            "setting": "Nedves út, 70 km/h, kormányzási szög 8°.",
+            "reads": "Ha a gumik blokkolnak, nem vihetők át oldalerők; a kormány elfordítása nem változtat irányt.",
+            "why": "Azt a mondatot ellenőrzi, amelyről az oldal szól: a tapadás kormányzó része pontosan nulla."
+          }
+        }
+      },
+      "symbols": {
+        "stutterbrake_f": "másodpercenként hányszor engedik el a féket",
+        "stutterbrake_n": "összesen hányszor engedik el",
+        "stutterbrake_t1": "az első elengedés időpontja",
+        "stutterbrake_tn": "az utolsó elengedés időpontja",
+        "stutterbrake_s": "fékút",
+        "stutterbrake_v": "kezdősebesség",
+        "stutterbrake_mu": "tapadás",
+        "stutterbrake_g": "nehézségi gyorsulás",
+        "stutterbrake_p": "mennyivel hosszabb az ABS-es út",
+        "stutterbrake_sA": "út ABS-szel",
+        "stutterbrake_sB": "út blokkolt kerekekkel",
+        "stutterbrake_M": "a legnagyobb féknyomaték, amelyet az út megtart",
+        "stutterbrake_D": "az út legnagyobb tapadása",
+        "stutterbrake_r": "a kerék sugara",
+        "stutterbrake_m": "egy kerékre jutó tömeg",
+        "stutterbrake_muS": "a tapadás kormányzó része",
+        "stutterbrake_u": "a kerék peremének sebessége, osztva az autóéval",
+        "stutterbrake_alpha": "a kerék és a haladási irány közti szög",
+        "stutterbrake_slip": "teljes csúszás",
+        "stutterbrake_sS": "csúszás keresztben"
+      }
+    }
+  }
+}

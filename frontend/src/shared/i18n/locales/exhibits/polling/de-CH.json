@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "polling": {
+      "view": "Die sechzehn letzten Umfragen untereinander, jede mit ihrem Fehlerbereich, dazu eine senkrechte Linie beim wahren Anteil im Land",
+      "axes": {
+        "truth": "im Land: {{share}} %",
+        "yes": "Ja, in % der Befragten",
+        "million": "1 Million",
+        "billion": "1 Milliarde"
+      },
+      "at": {
+        "country": "Ein erfundenes Land mit 8 Millionen Leuten soll Ja oder Nein sagen. 55 % sind für Ja, doch das weiss niemand. Eine Umfrage lost 1000 Leute aus und fragt sie. Hier darf man die Umfrage beliebig oft wiederholen und mit der Wahrheit vergleichen.",
+        "do": "Machen Sie das Land kleiner oder grösser: Was ändert sich an den Fehlerbereichen? Dann lassen Sie die Nein-Seite etwas lieber antworten als die Ja-Seite, und fragen Sie mehr Leute. Hilft das?"
+      },
+      "play": {
+        "title": "Umfrage um Umfrage",
+        "hint": "Beim Start kommt Umfrage um Umfrage dazu, erst einzeln, dann in grösseren Schritten.",
+        "caption": "Jede Zeile ist eine Umfrage, die neuste zuoberst: in der Mitte ihr Ergebnis, links und rechts ihr Fehlerbereich. Punkt: Der Bereich enthält den wahren Anteil. Raute: Er verfehlt ihn.",
+        "next": "Noch eine Umfrage",
+        "people": "Leute im Land",
+        "people_hint": "Vom Dorf mit 1000 Leuten bis zu einer Milliarde. Kann man nicht mehr so viele fragen, werden alle gefragt.",
+        "asked": "Befragte",
+        "asked_hint": "So viele Antworten hat jede Umfrage. Niemand wird zweimal gefragt.",
+        "eager": "Eifer der Nein-Seite",
+        "eager_hint": "So viel lieber antworten die Leute, die Nein sagen. Bei 1 antworten alle gleich gern: Die Befragten sind ausgelost.",
+        "share": "Ja im ganzen Land",
+        "digest": "Die Umfrage von 1936",
+        "digest_note": "1936: Ja steht für Roosevelt, Nein für Landon."
+      },
+      "status": {
+        "latest": "Letzte Umfrage: {{result}} % Ja, ± {{margin}}. Im Land sind es {{truth}} %.",
+        "hit": "Das liegt im Fehlerbereich.",
+        "miss": "Das liegt ausserhalb des Fehlerbereichs.",
+        "hits": "Bisher Treffer: {{hits}} von {{polls}}.",
+        "everyone": "Alle Leute im Land sind gefragt: {{result}} % Ja. Da bleibt dem Zufall nichts."
+      },
+      "figures": {
+        "poll_title": "Was solche Umfragen taugen",
+        "margin": "Fehlerbereich ±",
+        "points": "Punkte",
+        "lean": "Schieflage im Mittel",
+        "worth": "Irrt wie so viele Ausgeloste",
+        "so_far_title": "Alle Umfragen bisher",
+        "polls": "Umfragen",
+        "hits": "Treffer"
+      },
+      "size": {
+        "view": "Der Fehlerbereich gegen die Grösse des Landes: Die Linien für 1000 und für 4000 Befragte steigen zuerst und verlaufen dann flach",
+        "axis": "Leute im Land",
+        "up": "Fehlerbereich, ± Punkte",
+        "asked": "{{asked}} Befragte",
+        "caption": "Bei 50 % Ja. Die beiden Punkte: eine Stadt mit 20 000 Leuten und ein Land mit 8 Millionen."
+      },
+      "more": {
+        "view": "Der mittlere Fehler gegen die Zahl der Befragten: Bei Ausgelosten sinkt er gegen null, bei einer eifrigeren Seite bleibt er bei gut vier Punkten stehen",
+        "axis": "Befragte",
+        "up": "mittlerer Fehler, Punkte",
+        "fair": "ausgelost",
+        "lopsided": "Nein-Seite 1.2-mal so eifrig",
+        "caption": "Im erfundenen Land mit 8 Millionen Leuten und 55 % Ja."
+      },
+      "model": {
+        "intro": "Jede Umfrage nennt neben ihrem Ergebnis einen Fehlerbereich. Er ist so breit gewählt, dass er bei sehr vielen ausgelosten Umfragen in rund 95 von 100 den wahren Anteil enthält. Fünf von 100 liegen also daneben, auch wenn niemand einen Fehler macht.",
+        "margin": "Der Fehlerbereich hängt vom Ergebnis und von der Zahl der Befragten ab. Die Grösse des Landes kommt nicht vor. 1.96 Streuungen nach jeder Seite umfassen 95 % einer Glockenkurve.",
+        "root": "Wegen der Wurzel braucht der halbe Fehler viermal so viele Befragte: Bei 50 % Ja sind es ± 3.1 Punkte mit 1000 und ± 1.5 mit 4000. Für ± 1 braucht es rund 10 000.",
+        "finite": "Erst wenn die Befragten einen guten Teil des Landes ausmachen, wird der Fehlerbereich schmaler. Sind alle gefragt, ist er null.",
+        "vanishes": "Schon in einer Stadt mit 20 000 Leuten macht das bei 1000 Befragten nur noch 2.5 % des Fehlerbereichs aus.",
+        "lean": "Antwortet eine Seite lieber, mitteln sich die Umfragen auf einen falschen Wert. Die Formel gilt, solange nur ein kleiner Teil des Landes gefragt ist. Wie viele es sind, kommt in ihr nicht vor: Mehr zu fragen, rückt nichts gerade.",
+        "worth": "So viele Ausgeloste irren im Mittel gleich weit wie die schiefe Umfrage. Schieflage und Zufall zählen beide, im Quadrat. Die Formel gilt für ein grosses Land."
+      },
+      "symbols": {
+        "M": "Fehlerbereich nach jeder Seite, ein Anteil",
+        "MN": "Fehlerbereich in einem Land mit N Leuten, ein Anteil",
+        "q": "Anteil Ja in der Umfrage",
+        "p": "Anteil Ja im ganzen Land",
+        "n": "Zahl der Befragten",
+        "N": "Zahl der Leute im Land",
+        "mean": "Anteil Ja im Mittel vieler solcher Umfragen",
+        "r": "Eifer der Nein-Seite: wie viel Mal lieber sie antwortet",
+        "m": "Zahl der Ausgelosten mit demselben mittleren Fehler",
+        "s": "Streuung der Umfragen um ihr Mittel, ein Anteil"
+      },
+      "computed": {
+        "lot": "Die Zahl der Ja-Stimmen in einer Umfrage wird nach der hypergeometrischen Verteilung gezogen, der genauen Rechnung für ein Ziehen ohne Zurücklegen. Niemand wird also zweimal gefragt, auch im Dorf nicht. Ein Zufallsgenerator im Browser wählt die Zahl, der Fehlerbereich folgt aus der Formel.",
+        "eager": "Ist die Nein-Seite eifriger, entscheidet jede Person für sich, ob sie antwortet, und die Umfrage zählt, was zurückkommt. Das ergibt eine verwandte Verteilung, nach Ronald Fisher benannt. Der Eifer ist genau genommen ein Verhältnis von Quoten; solange nur wenige antworten, ist er das Verhältnis der Chancen, dass jemand antwortet.",
+        "left_out": "Weggelassen ist vieles, was echte Umfragen schwer macht: wie man überhaupt jemanden auslost und erreicht, Leute, die es nicht wissen oder nicht sagen, mehr als zwei Antworten und Meinungen, die sich bis zum Wahltag ändern. Auch rücken echte Umfragen eine schiefe Auswahl mit Gewichten teilweise gerade; hier geschieht das nicht."
+      },
+      "sweet": {
+        "answer": "1000 Leute können für ein Land sprechen, wenn das Los sie bestimmt. Der Zufall schwankt mit der Zahl der Gefragten, nicht mit der Zahl der Ungefragten. Es ist wie beim Abschmecken: Ist die Suppe gut gerührt, genügt ein Löffel, aus der Pfanne wie aus dem Kessel.",
+        "numbers": "Bei 1000 Befragten und 50 % Ja ist der Fehlerbereich im Land mit 8 Millionen ± 3.10 Punkte, in der Stadt mit 20 000 Leuten ± 3.02. Erst in einem Ort mit 2000 Leuten, wo jede zweite Person gefragt ist, sinkt er auf ± 2.19. Viermal so viele zu fragen, hilft mehr: ± 1.55.",
+        "lopsided": "Eine schiefe Auswahl heilt die Menge nicht. Antwortet die Nein-Seite im Modell 1.2-mal so gern, zeigen die Umfragen im Mittel 4.5 Punkte zu wenig Ja. Mit 1000 Befragten treffen noch 17 von 100. Mit 10 000 trifft praktisch keine mehr: Der Fehlerbereich wird schmaler, der Irrtum bleibt.",
+        "digest": "1936 verschickte die amerikanische Zeitschrift «Literary Digest» zehn Millionen Stimmzettel, fast 2.4 Millionen kamen zurück. Zählt man nur die beiden grossen Kandidaten, gaben sie Franklin Roosevelt 42.9 % und Alfred Landon den Sieg. Gewählt wurde Roosevelt, mit 62.5 %. So weit daneben liegen im Mittel sechs ausgeloste Leute.",
+        "why": "Die Adressen stammten vor allem aus Telefonbüchern und Autoregistern, und nur 24 % antworteten. Eine Untersuchung von 2012 gibt vor allem den Zetteln die Schuld, die nicht zurückkamen: Sie fehlten meist bei Roosevelts Leuten. Der Schieberegler steht für beides zusammen; für 1936 ist er so gestellt, dass 42.9 % herauskommen. George Gallup sagte den Sieger mit 50 000 Befragten richtig voraus, doch auch er lag 6.8 Punkte daneben.",
+        "today": "Auch heute sagt der genannte Fehlerbereich nur, was der Zufall anrichtet. Bei 4221 Umfragen aus den letzten drei Wochen vor 608 Wahlen in US-Gliedstaaten von 1998 bis 2014 war der Fehler im Mittel rund 3.5 Punkte, etwa doppelt so gross, wie die meisten genannten Fehlerbereiche erwarten liessen.",
+        "villages_link": "Was geschieht, wenn man grosse und kleine Gruppen in eine Rangliste stellt:",
+        "vote_link": "Auch wenn alle stimmen, kommt es noch auf das Auszählen an:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polling": {
+          "thousand": {
+            "title": "1013 Befragte: ± 3.1 Punkte",
+            "setting": "8 Millionen Leute, 50 % Ja, 1013 ausgeloste Befragte.",
+            "reads": "Der Fehlerbereich nach jeder Seite.",
+            "why": "Prüft die Formel des Fehlerbereichs. Von Hand: 0.98/√1013 = 0.0308. Die Quelle rechnet mit einem unendlich grossen Land, darum sind 0.01 % erlaubt."
+          },
+          "ten_thousand": {
+            "title": "Für ± 1 Punkt braucht es 10 000",
+            "setting": "8 Millionen Leute, 50 % Ja, 10 000 ausgeloste Befragte.",
+            "reads": "Der Fehlerbereich nach jeder Seite.",
+            "why": "Prüft die Wurzel: ein Drittel des Fehlers, rund zehnmal so viele Befragte. Die Quelle sagt «rund 10 000» und rundet 1.96 auf 2, darum sind 3 % erlaubt."
+          },
+          "quarter": {
+            "title": "Fast jede vierte Person gefragt: ± 0.32 Punkte",
+            "setting": "300 000 Leute, 50 % Ja, 72 000 ausgeloste Befragte.",
+            "reads": "Der Fehlerbereich nach jeder Seite.",
+            "why": "Prüft die Korrektur für kleine Länder. Ohne sie wären es ± 0.37 Punkte."
+          },
+          "town": {
+            "title": "Die Stadt hat 97.5 % vom Fehlerbereich des Landes",
+            "setting": "1000 Befragte bei 50 % Ja, einmal in einer Stadt mit 20 000 Leuten, einmal im Land mit 8 Millionen.",
+            "reads": "Das Verhältnis der beiden Fehlerbereiche.",
+            "why": "Prüft den Kern der Seite: Das Land ist 400-mal so gross, der Fehlerbereich kaum breiter.",
+            "step": "In beiden Fehlerbereichen steht dieselbe Wurzel aus 0.25/1000; sie kürzt sich weg. Es bleibt die Korrektur der Stadt, √(19 000/19 999) = 0.9747. Die des Landes weicht nur 0.006 % von 1 ab, darum sind 0.01 % erlaubt."
+          },
+          "cover": {
+            "title": "95 von 100 Umfragen treffen",
+            "setting": "8 Millionen Leute, 55 % Ja, 1000 ausgeloste Befragte, 10 000 Umfragen.",
+            "reads": "Anteil der Umfragen, deren Fehlerbereich den wahren Anteil enthält.",
+            "why": "Prüft das Ziehen und den Fehlerbereich zusammen. Es ist ausgelost, und Leute zählt man in ganzen Zahlen, darum ist 1 % erlaubt."
+          },
+          "digest": {
+            "title": "Zwei Millionen Stimmzettel, so gut wie sechs Leute",
+            "setting": "1936, nur Roosevelt und Landon: 44.4 Millionen Stimmen, davon 62.46 % für Roosevelt; 2 266 566 Zettel, die Gegenseite 2.314-mal so eifrig.",
+            "reads": "«Irrt wie so viele Ausgeloste».",
+            "why": "Prüft, was eine schiefe Auswahl wert ist. Der Eifer ist so gewählt, dass 42.9 % für Roosevelt herauskommen; er ist gerundet, darum sind 0.1 % erlaubt.",
+            "step": "Ausgeloste irren im Mittel um √(p(1 − p)/m). Setzt man das dem Fehler von 1936 gleich, 62.46 − 42.92 Punkte, und löst nach m auf, bleibt 0.2345/0.1953² = 6.15. Der Zufall kommt bei so vielen Zetteln kaum dazu."
+          }
+        }
+      },
+      "symbols": {
+        "polling_M": "Fehlerbereich nach jeder Seite",
+        "polling_MS": "Fehlerbereich in der Stadt",
+        "polling_ML": "Fehlerbereich im Land",
+        "polling_n": "Zahl der Befragten",
+        "polling_P": "Chance, dass das in der Klammer gilt",
+        "polling_q": "Anteil Ja in der Umfrage",
+        "polling_p": "Anteil Ja im ganzen Land",
+        "polling_m": "Zahl der Ausgelosten mit demselben mittleren Fehler"
+      }
+    }
+  }
+}

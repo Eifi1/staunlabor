@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cablestay": {
+      "at": {
+        "bridge": "Una carretera cuelga de cables rectos, y todos suben inclinados hasta una torre alta, el pilono. Ninguno lleva toda la carretera: cada uno sostiene solo el trozo al que está sujeto.",
+        "set": "Construya el puente desde el pilono hacia fuera, siempre un cable a la izquierda y otro a la derecha. Tres flechas muestran lo que ocurre en el cable exterior. Los escalones bajo la carretera muestran con cuánta fuerza se comprime en cada punto."
+      },
+      "view_scene": "Puente atirantado con las fuerzas en el cable exterior y, debajo, la compresión en la carretera",
+      "view_chart": "Acero de los cables según la altura del pilono, para abanico y arpa, con su puente",
+      "scene": {
+        "pull": "El cable exterior tira: {{force}}, {{angle}}",
+        "weight": "Lleva: {{force}}",
+        "push": "Comprime: {{force}}",
+        "deck": "Compresión en la carretera, en el pilono {{force}}"
+      },
+      "chart": {
+        "up": "Acero de los cables, t",
+        "along": "Pilono, % de la luz",
+        "fan": "Abanico",
+        "harp": "Arpa",
+        "real": "reales"
+      },
+      "play": {
+        "title": "Par a par",
+        "hint": "Deje crecer el puente par a par. Después baje el pilono, o disponga los cables en arpa, y observe los escalones bajo la carretera.",
+        "caption": "A la derecha, en el cable exterior: su tracción, el peso de su trozo de carretera y el empuje sobre la carretera; las flechas guardan la proporción entre sí. Debajo, la compresión en la carretera, escalón a escalón. A trazos: la que tendría en el pilono un arpa terminada con el mismo pilono.",
+        "arrangement": "Disposición",
+        "fan": "Abanico",
+        "semi": "Semiabanico",
+        "harp": "Arpa",
+        "spread": "Repartidos por el pilono",
+        "spread_hint": "Con 0 % todos los cables salen de la punta: el abanico. Con 100 % se reparten por todo el pilono y son paralelos: el arpa. Muchos puentes reales quedan en medio, porque en la punta no hay sitio para todos los cables.",
+        "height": "Pilono sobre la carretera",
+        "height_hint": "Cuanto más bajo el pilono, más tendidos los cables y más fuerte tiran. En el modelo, la mitad de altura significa el doble de compresión en la carretera.",
+        "arm": "Carretera a cada lado",
+        "arm_hint": "Desde el pilono hasta el extremo exterior. Dos puentes así, extremo con extremo, forman un vano principal del doble de longitud.",
+        "cables": "Cables a cada lado",
+        "cables_hint": "Más cables dividen la misma carretera en trozos más cortos. Cada uno lleva menos, y la compresión en el pilono sigue igual; con el semiabanico, casi igual.",
+        "built": "Pares ya montados",
+        "built_hint": "Contados desde el pilono hacia fuera. A izquierda y derecha cuelga siempre lo mismo, por eso el pilono no vuelca.",
+        "piece": "Peso por cable",
+        "angle": "Ángulo, cable exterior",
+        "pull": "Tracción, cable exterior",
+        "push": "Empuje, cable exterior",
+        "deck": "Compresión en el pilono",
+        "steel": "Acero de todos los cables",
+        "status": {
+          "building": "Cuelgan {{built}} de {{all}} pares de cables. La carretera empuja contra el pilono con {{deck}} desde ambos lados.",
+          "done": "El puente está en pie: el pilono lleva {{pylon}}, y la carretera empuja contra él con {{deck}} desde ambos lados."
+        }
+      },
+      "model": {
+        "intro": "De cada cable cuelga un trozo de carretera de la misma longitud. Un cable solo puede tirar en su propia dirección, es decir, en diagonal, hacia arriba y hacia el pilono. Hacia arriba debe aportar justo el peso del trozo. Cuanto más tendido está, más fuerte tiene que tirar para lograrlo.",
+        "pull": "La tracción del cable. A 30° es el doble del peso. Al principio cada cable lleva 1250 kN: el interior, a 82°, está casi vertical y tira con 1262 kN; el exterior está a 26° y tira con 2889 kN.",
+        "push": "Con esta fuerza el cable atrae la carretera hacia el pilono. La carretera tiene que resistirla: queda comprimida. En el cable exterior son al principio 2604 kN, algo más del doble del peso.",
+        "sum": "Cada cable añade su empuje. En el extremo exterior la carretera apenas lo nota, en el pilono es máximo: 11,1 MN al principio.",
+        "balance": "En el pilono las dos mitades empujan una contra otra con la misma fuerza, y los cables tiran de él por igual hacia ambos lados. Solo queda el peso, 20 MN, y ese lo lleva el pilono al suelo."
+      },
+      "computed": {
+        "intro": "Se calcula un puente de un solo pilono, en reposo. En el modelo la carretera pesa 100 kN por metro, algo más de diez toneladas; ese número es un supuesto. Todas las fuerzas crecen en proporción a él.",
+        "fan": "En el abanico los cables se pueden sumar. El doble de longitud con el mismo pilono significa cuatro veces la compresión. En un arpa de la misma altura es el doble que en el abanico, porque sus cables interiores se sujetan más abajo en el pilono y están más tendidos.",
+        "steel": "Un cable necesita más acero cuanto más fuerte tira y cuanto más largo es. Se supone un acero que puede soportar 500 MPa y pesa 80 kN por metro cúbico, como en un estudio sobre puentes muy largos. Al principio son 38,7 t para unas 2000 t de carretera.",
+        "left_out": "Se omiten el peso propio y la flecha de los cables, la rigidez de la carretera, que en los puentes reales lleva por sí misma parte de la carga, los camiones en un solo lado, el viento y el pandeo de la carretera comprimida. En el modelo el pilono lo lleva todo, también el trozo que tiene al lado. Se calcula una sola fila de cables; muchos puentes tienen dos."
+      },
+      "sweet": {
+        "answer": "Un puente atirantado se sostiene porque cada cable lleva su trozo de carretera y la propia carretera resiste la compresión que eso produce. En un puente colgante corriente los cables principales tiran de pesados anclajes en el suelo. Aquí las dos mitades de la carretera se apoyan una contra otra, y esos anclajes no hacen falta.",
+        "caption": "Líneas: el acero de los cables de su puente al subir el pilono. Zona sombreada: la altura habitual de los pilonos. Anillo: su puente, si su altura cabe en el eje. La luz es el doble de la carretera a cada lado.",
+        "height": "¿Qué altura debe tener el pilono? Si es bajo, los cables tiran fuerte; si es alto, se alargan. En el modelo el abanico necesita el mínimo de acero en los cables con el 29 % de la luz; el arpa, solo con la mitad. Por debajo del 29 % gasta menos el abanico; por encima, el arpa. Si se cuentan también la carretera y el pilono, y la carretera puede trabajar a tracción en el centro de la luz, el arpa es más económica con el 43 %; así calcula la comprobación. Lo habitual es del 20 al 29 %: los pilonos altos son difíciles de construir.",
+        "size": "Un puente de la misma forma y el doble de grande tiene el doble de compresión en la carretera y cuatro veces más acero en los cables. El puente Russki de Vladivostok salva 1104 m, 4,4 veces la altura de sus pilonos sobre la carretera. El puente del principio tiene casi la misma forma.",
+        "links": "La otra manera de colgar una carretera, por qué una cuerda tendida tira tan fuerte y un puente hecho de triángulos:"
+      },
+      "symbols": {
+        "T": "la tracción del cable",
+        "P": "el peso del trozo de carretera de un cable",
+        "alpha": "el ángulo entre el cable y la carretera",
+        "N": "el empuje que un cable introduce en la carretera",
+        "D": "la compresión de la carretera en el pilono",
+        "w": "el peso de la carretera por metro",
+        "a": "la longitud de carretera a cada lado",
+        "H": "la altura del pilono sobre la carretera",
+        "G": "el peso de todos los cables",
+        "gamma": "el peso de un metro cúbico de acero",
+        "sigma": "la tensión que puede soportar el acero",
+        "l": "la longitud de un cable",
+        "k": "el número del cable, contado desde el pilono"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cablestay_T": "la tracción del cable",
+        "cablestay_P": "el peso del trozo de carretera de un cable",
+        "cablestay_alpha": "el ángulo entre el cable y la carretera",
+        "cablestay_D": "la compresión de la carretera en el pilono",
+        "cablestay_w": "el peso de la carretera por metro",
+        "cablestay_a": "la longitud de carretera a cada lado",
+        "cablestay_H": "la altura del pilono sobre la carretera",
+        "cablestay_k": "el número del cable, contado desde el pilono",
+        "cablestay_v": "el material del puente, como número sin unidad",
+        "cablestay_K": "fuerza por longitud, de todos los cables juntos",
+        "cablestay_F": "fuerza por longitud, de la carretera comprimida",
+        "cablestay_M": "fuerza por longitud, del pilono sobre la carretera",
+        "cablestay_L": "la luz, el doble de la carretera a cada lado"
+      },
+      "cases": {
+        "cablestay": {
+          "deck": {
+            "title": "La compresión en la carretera: del 55 al 65 % del peso",
+            "setting": "El puente del principio: abanico, 100 m a cada lado, pilono de 45 m.",
+            "reads": "La compresión en el pilono dividida por el peso que lleva el pilono.",
+            "why": "Una revista técnica da aproximadamente del 55 al 65 % del peso del vano principal, según la luz, el número de cables y la altura. La página calcula 55,6 %, en la parte baja de ese intervalo."
+          },
+          "angle": {
+            "title": "Un cable a 30° tira con el doble del peso",
+            "setting": "Arpa, 100 m a cada lado, pilono de 57,7 m: todos los cables están a 30°.",
+            "reads": "La tracción del cable exterior.",
+            "why": "Comprueba el triángulo de fuerzas con un ángulo que se puede calcular de cabeza.",
+            "step": "Ocho cables se reparten 100 m de carretera a 100 kN por metro, así que cada uno lleva 1250 kN. La tracción es el peso dividido por el seno del ángulo. El seno de 30° es 1/2, así que cada cable tira con 2500 kN."
+          },
+          "lever": {
+            "title": "Medio puente como palanca: 22 500 kN",
+            "setting": "Abanico, 150 m a cada lado, pilono de 50 m.",
+            "reads": "La compresión de la carretera en el pilono.",
+            "why": "Llega a la misma compresión sin los cables sueltos: un lado del puente, en conjunto, no debe girar en torno al pilono.",
+            "step": "Un lado pesa 150 · 100 = 15 000 kN, y su centro de gravedad está a 75 m del pilono. En la punta del pilono, 50 m sobre la carretera, los cables lo retienen en horizontal. El equilibrio exige 15 000 · 75 / 50 = 22 500 kN, y con esa misma fuerza se comprime la carretera."
+          },
+          "harp": {
+            "title": "El material de un arpa: 1,052273",
+            "setting": "Arpa, luz de 200 m, 4,4 veces la altura del pilono.",
+            "reads": "El material de cables, carretera y pilono, dividido por el peso por metro y por el cuadrado de la luz.",
+            "why": "Comprueba las tres cantidades de material con una tabla para puentes cuyos cables no pesan.",
+            "step": "La tabla solo da el total. Aquí resulta si a la carretera, en el centro del vano, se le permite trabajar a tracción y no solo a compresión: entonces necesita la mitad del material que con pura compresión. Cables + media carretera + pilono, dividido por 100 · 200², da 1,052273."
+          },
+          "best": {
+            "title": "El arpa con menos material: 0,866025",
+            "setting": "Arpa, luz de 200 m, pilono de 86,6 m.",
+            "reads": "El mismo número que en el caso anterior.",
+            "why": "Comprueba la altura con la que ese total es mínimo: luz entre altura igual a 4/√3, es decir, 2,31.",
+            "step": "Con r = luz entre altura, el total es 3r/16 + 1/r. Es mínimo con r = 4/√3, y allí vale √3/2 = 0,866025."
+          }
+        }
+      }
+    }
+  }
+}

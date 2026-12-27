@@ -1,0 +1,212 @@
+{
+  "experiments": {
+    "twotasks": {
+      "at": {
+        "cards": "Eine Ziffer wandert durch vier Felder. Zu ihr gibt es zwei leichte Fragen: Ist sie kleiner oder grösser als 5? Ist sie ungerade oder gerade? Zuerst kommt jede Frage allein, dann wechseln sie sich ab, zum Schluss kommt wieder jede allein.",
+        "do": "Antworten Sie mit den zwei Tasten auf der Seite oder mit den Pfeiltasten: links für kleiner und für ungerade, rechts für grösser und für gerade. Danach sehen Sie Ihre Zeiten in drei Haufen. Weiter unten zeigt ein Modell, was geschieht, wenn zwei Karten fast zugleich kommen.",
+        "private": "Jede Karte wartet, bis Sie antworten. Ihre Zeiten bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Ein Durchgang ist ein Versuch, kein Test Ihrer Person."
+      },
+      "view_run": "Eine Ziffer in einem von vier Feldern, darüber und darunter die Fragen; unten die Antwortzeiten in drei Haufen",
+      "view_stages": "Das Modell: zwei Karten auf einer Zeitachse, dazwischen die eine Zeile für das Entscheiden",
+      "view_wait": "Wie lange die zweite Antwort braucht, je nachdem, wie viel später die zweite Karte kommt",
+      "view_measured": "Gemessene Mittelwerte als drei Balken: Aufgabe allein 733 ms, gleiche Aufgabe im Wechsel 800 ms, neue Aufgabe 836 ms",
+      "kinds": {
+        "alone": "Frage allein",
+        "same": "gleiche Frage",
+        "new": "neue Frage"
+      },
+      "questions": {
+        "size": "Kleiner oder grösser als 5?",
+        "parity": "Ungerade oder gerade?"
+      },
+      "keys": {
+        "left_size": "kleiner",
+        "right_size": "grösser",
+        "left_parity": "ungerade",
+        "right_parity": "gerade"
+      },
+      "chart": {
+        "answer": "Antwortzeit, Sekunden",
+        "time": "Zeit ab der ersten Karte, Sekunden",
+        "second": "Zweite Antwort nach ihrer Karte, Sekunden",
+        "delay": "Abstand der zweiten Karte, Sekunden"
+      },
+      "stages": {
+        "first": "1. Karte",
+        "head": "Entscheid",
+        "second": "2. Karte",
+        "see": "sehen",
+        "press": "drücken",
+        "change": "Frage wechseln",
+        "wait": "warten"
+      },
+      "trick": {
+        "alone": "eine Aufgabe allein",
+        "same": "im Wechsel, gleiche Aufgabe wie zuvor",
+        "new": "im Wechsel, neue Aufgabe"
+      },
+      "run": {
+        "title": "Zwei Fragen im Wechsel",
+        "hint": "Antworten Sie so rasch Sie können, ohne zu raten. Die Frage steht immer bei der Zeile, in der die Ziffer erscheint: oben die eine, unten die andere. Die Ziffer geht im Uhrzeigersinn herum, Sie wissen also immer, was als Nächstes kommt.",
+        "start": "Start",
+        "stop": "Abbrechen",
+        "go_on": "Runde beginnen",
+        "answers": "Ihre Antwort",
+        "count": "Karten",
+        "round": "Runde {{n}} von {{all}}",
+        "warm_up": "Runde {{n}} von {{all}}: Diese Karte zählt nicht",
+        "progress": "Karte {{n}} von {{all}}",
+        "caption": "Jeder Punkt ist eine Antwort, ein offener Ring eine falsche, der Strich die mittlere Zeit der richtigen. Was länger als 5 Sekunden dauerte, steht ganz rechts.",
+        "alone_tile": "Frage allein",
+        "same_tile": "Im Wechsel, gleiche Frage",
+        "new_tile": "Im Wechsel, neue Frage",
+        "switching_tile": "Kosten des Umstellens",
+        "mixing_tile": "Kosten des Mischens",
+        "wrong": "mittlere Zeit; falsch: {{wrong}} von {{all}}",
+        "span": "unsicher zwischen {{low}} und {{high}} ms",
+        "status": {
+          "idle": "So sieht eine Karte aus: Die 7 steht in der oberen Zeile, gefragt ist also, ob sie kleiner oder grösser als 5 ist. Richtig wäre rechts.",
+          "ready_alone": "In dieser Runde gilt nur eine Frage: {{question}}",
+          "ready_mixed": "Jetzt wechseln sich die Fragen ab: zwei Karten die obere, zwei Karten die untere.",
+          "running": "Der Durchgang läuft. Jede Karte wartet auf Ihre Antwort.",
+          "few": "Zu wenige richtige Antworten für einen Vergleich. Nötig sind drei in jedem Haufen.",
+          "switching_slower": "Nach einem Wechsel der Frage brauchten Sie {{ms}} ms länger; gut möglich ist alles zwischen {{low}} und {{high}} ms.",
+          "switching_faster": "Nach einem Wechsel der Frage waren Sie hier {{ms}} ms rascher; ein zweiter Durchgang zeigt, ob es so bleibt.",
+          "switching_unsure": "Ob der Wechsel der Frage Sie Zeit kostete, sagt dieser Durchgang nicht sicher: gemessen {{ms}} ms, gut möglich zwischen {{low}} und {{high}} ms.",
+          "mixing_slower": "Das Mischen allein kostete bei gleicher Frage {{ms}} ms ({{low}} bis {{high}}).",
+          "mixing_faster": "Bei gleicher Frage waren Sie im Wechsel sogar {{ms}} ms rascher als allein ({{low}} bis {{high}} ms Unterschied).",
+          "mixing_unsure": "Ob das Mischen bei gleicher Frage Zeit kostet, bleibt offen: gemessen {{ms}} ms ({{low}} bis {{high}})."
+        }
+      },
+      "play": {
+        "title": "Zwei Karten, fast zugleich",
+        "hint": "Ein Modell, kein Bild des Gehirns. Jede Karte wird gesehen, entschieden und mit einem Druck beantwortet. Sehen und Drücken dürfen sich überlappen, in der mittleren Zeile hat immer nur ein Entscheid Platz.",
+        "caption_stages": "Oben die erste Karte, unten die zweite. Solange in der mittleren Zeile über die erste entschieden und dann die Frage gewechselt wird, wartet die zweite (gestrichelt).",
+        "caption_wait": "Je später die zweite Karte kommt, desto kürzer wartet sie. Gestrichelt: so lange dauert eine Antwort allein. Der Punkt ist Ihre Einstellung.",
+        "delay_ms": "Abstand der zweiten Karte",
+        "delay_ms_hint": "0 heisst: Beide Karten erscheinen im selben Augenblick.",
+        "see_ms": "Sehen",
+        "see_ms_hint": "Bis klar ist, was auf der Karte steht. Das geht bei beiden Karten auch gleichzeitig.",
+        "decide_ms": "Entscheiden",
+        "decide_ms_hint": "Welche Taste die richtige ist. Länger entscheiden heisst: Auch die zweite Karte wartet länger.",
+        "switch_ms": "Frage wechseln",
+        "switch_ms_hint": "0 heisst: Zu beiden Karten gehört dieselbe Frage, oder der Wechsel kostet nichts.",
+        "press_ms": "Drücken",
+        "press_ms_hint": "Vom Entscheid bis zum Druck. Hier wartet niemand darauf: Der nächste Entscheid kann schon beginnen.",
+        "first_tile": "Erste Antwort",
+        "first_note": "so lange wie allein",
+        "second_tile": "Zweite Antwort",
+        "second_note": "ab ihrer Karte; davon gewartet: {{wait}} ms",
+        "both_tile": "Beide fertig",
+        "both_note": "ab der ersten Karte; strikt nacheinander: {{ms}} ms",
+        "free_tile": "Kein Warten ab",
+        "free_note": "Abstand der zweiten Karte",
+        "status": {
+          "waits": "Im Modell kommt die zweite Antwort {{second}} ms nach ihrer Karte statt nach {{alone}} ms: So lange, {{wait}} ms, wartet ihr Entscheid.",
+          "free": "Hier wartet kein Entscheid: Bis die zweite Karte gesehen ist, ist über die erste entschieden und die Frage gewechselt. Jede Antwort braucht {{alone}} ms.",
+          "in_turn": "Eins nach dem anderen: Die zweite Karte kommt erst, wenn die erste beantwortet ist. Jede Antwort braucht {{alone}} ms."
+        }
+      },
+      "model": {
+        "intro": "Das Modell teilt eine Antwort in drei Stücke: sehen, entscheiden, drücken. So beschreiben es Mariano Sigman und Stanislas Dehaene (2005). Sehen und Drücken gehen neben allem anderen her, das Entscheiden ist ein Engpass: Zwei Entscheide passen nicht nebeneinander hindurch.",
+        "alone": "Eine Karte allein: Die drei Stücke folgen aufeinander. Im Modell braucht auch die erste von zwei Karten genau so lange.",
+        "begins": "Der zweite Entscheid beginnt, sobald beides erfüllt ist: Über die erste Karte ist entschieden und die Frage gewechselt, und die zweite Karte ist gesehen. Das Spätere von beiden zählt.",
+        "second": "Vom Beginn des zweiten Entscheids an fehlen noch Entscheiden und Drücken. Gezählt wird ab dem Augenblick, in dem die zweite Karte erscheint.",
+        "wait": "So lange wartet die zweite Karte. Jede Millisekunde, die sie später kommt, spart ihr eine Millisekunde Warten, bis nichts mehr zu warten ist.",
+        "numbers": "Mit den Anfangswerten der Seite dauert eine Antwort allein 700 ms. Kommen beide Karten zugleich, braucht die zweite 1080 ms: Sie wartet 300 ms auf den ersten Entscheid und 80 ms auf den Wechsel der Frage. Trotzdem sind beide nach 1080 ms fertig, strikt nacheinander wären es 1400 ms. Ganz umsonst ist das Überlappen im Modell also nicht. Ab einem Abstand von 380 ms wartet nichts mehr.",
+        "assumed": "Die Zeiten der Regler sind runde, angenommene Zahlen, keine Messwerte. Nur der Wechsel der Frage liegt nahe an einer Messung: Patricia Hirsch und andere fanden 2018, dass ein Wechsel die zweite von zwei Aufgaben im Mittel um 81 ms verzögerte.",
+        "other": "Der Engpass ist eine Deutung. Eine andere sagt, dass sich beide Aufgaben einen begrenzten Vorrat an Aufmerksamkeit teilen. Und wo das Modell die erste Antwort unberührt lässt, massen Sigman und Dehaene etwas anderes: Auch sie kam langsamer, wenn noch eine zweite Aufgabe folgte."
+      },
+      "computed": {
+        "costs": "Für Ihre Haufen rechnet die Seite zwei Unterschiede aus. Das Umstellen vergleicht neue und gleiche Frage in der gemischten Runde. Das Mischen vergleicht die gleiche Frage dort mit der Frage allein.",
+        "rounds": "Gezählt werden in der gemischten Runde 16 oder 32 Karten, die Hälfte davon mit neuer Frage, und ebenso viele allein. Die erste Karte jeder Runde zählt nicht. Die einzelnen Fragen kommen vor und nach der gemischten Runde: So trifft es beide Seiten gleich, wenn Sie mit der Übung stetig rascher werden.",
+        "sure": "Verglichen wird die mittlere Zeit der richtigen Antworten; eine einzelne sehr späte ändert sie kaum. Wie sicher ein Unterschied ist, prüft der Rechner so: Er zieht aus Ihren eigenen Zeiten tausendmal neu, mit Zurücklegen, und bildet jedes Mal den Unterschied. Die mittleren 95 % davon sind die genannte Spanne. Bei so wenigen Karten ist auch sie nur eine Schätzung.",
+        "left_out": "Ihre Zeiten enthalten auch die Trägheit von Bildschirm und Taste; sie steckt in allen drei Haufen und fällt bei den Unterschieden weitgehend weg. Im Modell der zwei Karten fehlen Zufall und Fehler, die Übung und die Kosten des Mischens. Es wechselt die Frage auch ganz im Voraus, wenn genug Zeit ist: Bei 600 ms Abstand kostet der Wechsel mit den Anfangswerten nichts mehr. Hirsch und andere fanden dort etwa gleich viel wie bei 100 ms."
+      },
+      "sweet": {
+        "trick": "Zwei Dinge zugleich? Sehen und Drücken: ja. Entscheiden: im Modell nein. Was sich wie zugleich anfühlt, ist dort ein rasches Nacheinander, und wer dazwischen die Frage wechselt, zahlt dafür noch einmal.",
+        "numbers": "Hirsch und andere liessen 32 Personen Ziffern nach gerade und ungerade ordnen und Buchstaben nach Vokal und Konsonant. Allein brauchten sie im Mittel 733 ms. Im Wechsel waren es 800 ms, auch wenn die Aufgabe gleich blieb, und 836 ms, wenn sie neu war. Das Mischen kostete also 67 ms, das Umstellen weitere 36 ms.",
+        "caption": "Hirsch, Nolden, Declerck und Koch 2018: Mittelwerte von 32 Personen, für Fehler korrigiert. In Klammern steht, was gegenüber dem Balken darüber dazukommt.",
+        "together": "Sigman und Dehaene zeigten 2006 eine Zahl und spielten im selben Augenblick einen Ton; zu beidem war eine Taste zu drücken. Nur in 0.8 % der Durchgänge lagen die zwei Antworten weniger als 150 ms auseinander, obwohl die Teilnehmenden auf beides so rasch wie möglich antworten sollten.",
+        "more": "Übung hilft: In mehreren Studien schrumpften die Kosten des Umstellens über mehrere Sitzungen. Warum schon ein einzelner Entscheid Zeit braucht und was ihn stört, zeigen:"
+      },
+      "symbols": {
+        "T": "Zeit einer Antwort allein",
+        "S": "Sehen",
+        "E": "Entscheiden",
+        "D": "Drücken",
+        "b": "Beginn des zweiten Entscheids, ab der ersten Karte",
+        "U": "Wechsel der Frage",
+        "V": "Abstand der zweiten Karte",
+        "T2": "Zeit der zweiten Antwort, ab ihrer Karte",
+        "W": "Warten der zweiten Karte",
+        "KU": "Kosten des Umstellens",
+        "KM": "Kosten des Mischens",
+        "mn": "mittlere Zeit im Wechsel, neue Frage",
+        "mg": "mittlere Zeit im Wechsel, gleiche Frage",
+        "ma": "mittlere Zeit der Frage allein"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twotasks_T2": "Zeit der zweiten Antwort, ab ihrer Karte",
+        "twotasks_U": "Wechsel der Frage",
+        "twotasks_S": "Sehen",
+        "twotasks_E": "Entscheiden",
+        "twotasks_D": "Drücken",
+        "twotasks_KM": "Kosten des Mischens",
+        "twotasks_mg": "mittlere Zeit im Wechsel, gleiche Aufgabe",
+        "twotasks_ma": "mittlere Zeit einer Aufgabe allein",
+        "twotasks_V1": "kleinerer Abstand der zweiten Karte",
+        "twotasks_V2": "grösserer Abstand der zweiten Karte",
+        "twotasks_V0": "kleinster Abstand ohne Warten",
+        "twotasks_q": "Anteil der Karten mit neuer Frage",
+        "twotasks_nn": "gezählte Karten mit neuer Frage",
+        "twotasks_n": "gezählte Karten der gemischten Runde"
+      },
+      "cases": {
+        "twotasks": {
+          "mixing": {
+            "title": "Mischen kostet 67 ms",
+            "setting": "Die Anfangswerte der Seite.",
+            "reads": "Die gleiche Aufgabe in der gemischten Reihe, verglichen mit der Aufgabe allein.",
+            "why": "Prüft, dass die Balken beim Trick die 67 ms der Messung zeigen. Mit dem Modell hat das nichts zu tun."
+          },
+          "change": {
+            "title": "Ein Wechsel verzögert um 81 ms",
+            "setting": "Abstand 100 ms, Wechsel der Frage 81 ms, sonst die Anfangswerte.",
+            "reads": "Um so viel später kommt die zweite Antwort, wenn dazwischen die Frage wechselt.",
+            "why": "Prüft, dass das Modell den gemessenen Zuschlag von 81 ms voll weitergibt. Gemessen wurde er als Mittel über Abstände von 100 und 600 ms; bei 600 ms gäbe das Modell nichts weiter."
+          },
+          "slope": {
+            "title": "200 ms später, 200 ms weniger",
+            "setting": "Abstand 100 ms, sonst die Anfangswerte; verglichen mit dem Abstand 300 ms.",
+            "reads": "Im Bereich des Wartens fällt die Zeit der zweiten Antwort mit der Steigung −1.",
+            "why": "Prüft die schräge Linie im Bild: Zwischen den beiden Abständen liegen 200 ms, und so viel spart die zweite Antwort."
+          },
+          "second": {
+            "title": "Beide zugleich: 1080 ms für die zweite",
+            "setting": "Die Anfangswerte der Seite.",
+            "reads": "Sehen, der Entscheid zur ersten Karte, der Wechsel der Frage, dann der eigene Entscheid und der Druck.",
+            "why": "Prüft den Kern der Seite: Die zweite Antwort braucht 1080 ms statt 700 ms.",
+            "step": "Beide Karten werden zugleich gesehen, 200 ms. Nach der Quelle beginnt der zweite Entscheid erst nach dem ersten (300 ms), nach der anderen liegt der Wechsel dazwischen (80 ms). Dann folgen 300 und 200 ms."
+          },
+          "free": {
+            "title": "Kein Warten ab 380 ms",
+            "setting": "Abstand 380 ms, sonst die Anfangswerte.",
+            "reads": "Der kleinste Abstand, bei dem die zweite Antwort so rasch kommt wie allein.",
+            "why": "Prüft den Knick der Linie bei 380 ms. Das Modell wird dafür Millisekunde um Millisekunde abgesucht.",
+            "step": "Nichts wartet, wenn Abstand und Sehen zusammen so lange dauern wie Sehen, erster Entscheid und Wechsel. Das Sehen steht auf beiden Seiten und fällt weg: 300 + 80 ms."
+          },
+          "runs": {
+            "title": "Im Wechsel: 50 % neue Fragen",
+            "setting": "Die Anfangswerte der Seite.",
+            "reads": "Wie viele der gezählten Karten in der gemischten Runde eine neue Frage bringen.",
+            "why": "Prüft die Karten Ihres Durchgangs, hier mit 32 gemischten: 50 % neue und 50 % gleiche Fragen, damit beide Haufen gleich gross sind.",
+            "step": "Im Muster AABBAABB folgt auf jeden Wechsel eine Wiederholung. Die erste Karte der Runde zählt nicht, danach wechseln sich beide ab: 16 von 32."
+          }
+        }
+      }
+    }
+  }
+}

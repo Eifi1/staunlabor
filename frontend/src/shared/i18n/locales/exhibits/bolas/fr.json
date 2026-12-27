@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "bolas": {
+      "names": {
+        "ball": "Boule {{number}}"
+      },
+      "view_scene": "Une bola vue d’en haut : trois boules au bout de cordes réunies par un nœud, et un poteau",
+      "view_turns": "Combien de fois chaque corde a fait le tour du poteau, au fil du temps",
+      "view_split": "La vitesse d’une boule, séparée en une part le long de la corde et une part en travers",
+      "turns": {
+        "up": "Tours dans le sens antihoraire",
+        "down": "Tours dans le sens horaire",
+        "caption": "Temps depuis le choc. Chaque ligne est de plus en plus raide : les tours se suivent de plus en plus vite."
+      },
+      "split": {
+        "cord": "corde",
+        "flight": "vol",
+        "across": "en travers : reste",
+        "along": "le long : se perd",
+        "caption": "Une boule vue d’en haut au moment où sa corde se tend. Le dessin est un croquis, il n’est pas à l’échelle."
+      },
+      "at": {
+        "bola": "Une bola est faite de boules au bout de cordes réunies par un nœud. En Amérique du Sud, on la lançait pour capturer des animaux : elle s’enroule autour de leurs pattes. Ici, une bola à trois boules vole vers un poteau.",
+        "guess": "En vol, les boules tournent autour du nœud. Le nœud frappe exactement le milieu du poteau. Que font ensuite les trois boules ?"
+      },
+      "play": {
+        "title": "Lancer la bola",
+        "hint": "Devinez d’abord où iront les trois boules, puis lancez. En temps réel, tout est fini en deux secondes ; la page commence donc au ralenti.",
+        "spin": "Rotations en vol",
+        "spin_hint": "Combien de fois par seconde les boules tournent autour du nœud, dans le sens antihoraire vu d’en haut. La valeur de départ est supposée.",
+        "speed": "Vitesse de la bola",
+        "speed_hint": "La vitesse à laquelle le nœud vole vers le poteau. La valeur de départ est supposée.",
+        "angle": "Angle de la première corde",
+        "angle_hint": "L’angle entre la corde 1 et la direction du vol au moment du choc. Après 120°, les trois cordes sont de nouveau placées de même.",
+        "cord": "Longueur d’une corde",
+        "cord_hint": "Du poteau à la boule. 1,2 m, c’est la moitié des huit pieds que Darwin donne pour la bola plus simple, à deux boules.",
+        "post": "Diamètre du poteau",
+        "post_hint": "Autour d’un gros poteau, la corde est enroulée en moins de tours.",
+        "caption": "Vu d’en haut, sans pesanteur. Les lignes de couleur sont les trajets des boules depuis le choc. Les boules et les poteaux minces sont dessinés plus gros qu’ils ne sont.",
+        "ball_tile": "Vitesse en travers de la corde, boule {{number}}",
+        "turns_tile": "Tours jusqu’à ce qu’une boule touche le poteau",
+        "quicker_tile": "Tours par seconde, fin par rapport au début",
+        "half_tile": "Temps pour la première moitié des tours",
+        "kept_tile": "Énergie qui reste une fois les cordes tendues",
+        "status": {
+          "guess": "La bola vole vers la droite, vers le poteau. Que feront les boules après le choc ?",
+          "flying": "La bola vole et tourne.",
+          "winding": "Le nœud est arrêté. Les boules continuent de voler.",
+          "ways": "Boules dans le sens antihoraire : {{left}}, dans le sens horaire : {{right}}.",
+          "turns": "Chaque boule qui touche le poteau en a fait {{turns}} fois le tour.",
+          "under_way": "Encore en route après {{seconds}} s : {{balls}}.",
+          "strikes": "Volé tout droit dans le poteau : {{balls}}.",
+          "hangs": "Sans vitesse en travers de la corde, donc à l’arrêt : {{balls}}.",
+          "sags": "Si lentes qu’au début la corde tire moins que le poids de la boule : {{balls}}. En réalité, elles descendraient."
+        },
+        "kept_note": "toutes les cordes ne se tendent pas"
+      },
+      "sweet": {
+        "answer": "Le poteau n’arrête que le nœud, pas les boules. Elles continuent de voler et, comme la corde les retient, il ne leur reste que le chemin autour du poteau.",
+        "cross": "Avec les valeurs de départ, deux boules tournent dans un sens et une dans l’autre. Les cordes se croisent donc et se retiennent l’une l’autre. Darwin, qui observait les gauchos, décrivait déjà ce croisement qui retient ; que les boules tournent en sens différents découle de ce modèle. Si, en vol, les boules tournent plus vite que la bola n’avance, toutes trois partent dans le même sens.",
+        "faster": "Aucune boule n’accélère pour autant. Seule la corde raccourcit, et chaque tour avec elle. Une boule qui fait au début 1,5 tour par seconde en fait à la fin 26 par seconde, à la même vitesse. La première moitié des tours prend donc 72 % du temps."
+      },
+      "model": {
+        "intro": "Dans ce modèle, il se passe deux choses : d’abord chaque corde se tend d’un coup, puis elle s’enroule.",
+        "strike": "D’abord l’à-coup. Une corde ne peut tirer que dans sa propre direction. Elle enlève à la boule la vitesse le long de la corde et lui laisse celle en travers. Celle-ci se compose de la rotation et du vol.",
+        "across": "Voilà ce qui reste à une boule. Si la valeur est positive, elle tourne dans le sens antihoraire, si elle est négative, dans le sens horaire. Les trois angles sont écartés de 120°.",
+        "numbers": "Avec les valeurs de départ, il reste à la première boule 6,9 m/s dans le sens horaire, à la deuxième 11,4 m/s et à la troisième 18,1 m/s dans le sens antihoraire.",
+        "energy": "Voilà l’énergie qui reste aux trois boules ensemble, quelle que soit la position des cordes au moment du choc, tant qu’aucune boule ne vole tout droit dans le poteau. L’énergie de la rotation reste entière, celle du vol à moitié. Avec les valeurs de départ, c’est 60 %.",
+        "winding": "Maintenant l’enroulement. La corde va tout droit du bord du poteau à la boule, et la boule vole toujours en travers d’elle. La corde ne la freine donc pas et ne la pousse pas non plus.",
+        "rate": "Le nombre de tours que la boule fait par seconde. La vitesse reste, la corde libre raccourcit, donc ce nombre augmente. Avec les valeurs de départ, il est à la fin un peu plus de 17 fois plus grand qu’au début.",
+        "turns": "Le nombre de tours de chaque boule avant de toucher le poteau. La vitesse n’y figure pas : avec les valeurs de départ, c’est 3,6 tours pour toutes les trois. La plus rapide le touche après 0,79 s, la plus lente après 2,07 s.",
+        "real": "Une vraie bola est plus désordonnée. Il est rare que ce soit justement le nœud qui frappe, une corde qui cède renvoie un peu la boule, et boules et cordes se heurtent. La pesanteur gêne moins ici : avec les valeurs de départ, chaque corde tire dès le début avec plus de quatre fois le poids de sa boule. Au-dessous de 3,4 m/s, ce serait moins que ce poids.",
+        "tetherball_link": "Pourquoi une corde qui s’enroule n’accélère pas la balle, alors qu’une corde qu’on tire l’accélère :",
+        "capstan_link": "Pourquoi une corde enroulée ne glisse presque plus :"
+      },
+      "computed": {
+        "slack": "Si une boule vole vers le poteau au moment du choc, sa corde se détend d’abord. La boule continue tout droit jusqu’à ce que la corde soit de nouveau tendue de l’autre côté. L’à-coup lui enlève alors autant de vitesse qu’il l’aurait fait tout de suite. Si le trajet droit mène dans le poteau, le calcul s’arrête là.",
+        "slack_time": "Voilà combien de temps la corde reste détendue. Pour la deuxième boule, c’est 0,10 s avec les valeurs de départ.",
+        "cord": "Plus la corde libre est courte, plus vite elle diminue. La solution est une formule toute faite, sans pas de temps.",
+        "sources": "Nous n’avons pas trouvé de mesures sur une bola en vol. Les exemples vérifient donc les étapes du modèle, pas une vraie bola. La page calcule au plus 4 s après le choc.",
+        "left_out": "Sont laissés de côté : la pesanteur et l’air, la masse, l’épaisseur et l’allongement des cordes, un choc à côté du nœud, un nœud qui glisse et les chocs entre boules et cordes. Toutes les boules ont le même poids et un rayon de 3,5 cm, valeur supposée."
+      },
+      "symbols": {
+        "vq": "vitesse de la boule en travers de la corde",
+        "omega": "vitesse angulaire en vol, 2π fois les tours par seconde",
+        "l": "longueur de la corde du poteau à la boule",
+        "V": "vitesse de la bola",
+        "phi": "angle entre la corde et la direction du vol au moment du choc",
+        "E": "énergie des trois boules avant le choc",
+        "E1": "énergie des trois boules une fois toutes les cordes tendues",
+        "n": "tours par seconde",
+        "s": "longueur libre de la corde",
+        "N": "tours jusqu’à ce que la boule touche le poteau",
+        "s1": "corde libre quand la boule touche le poteau",
+        "a": "rayon du poteau",
+        "b": "rayon d’une boule",
+        "t1": "temps pendant lequel la corde est détendue",
+        "vl": "vitesse de la boule le long de la corde",
+        "t": "temps depuis que la corde s’enroule"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bolas": {
+          "across": {
+            "title": "En travers de la corde, il reste 14,489 m/s",
+            "setting": "La bola de la page, mais lancée sans rotation. Au moment du choc, la corde 1 fait 75° avec la direction du vol.",
+            "reads": "Quand une corde se tend, la vitesse dans sa direction disparaît. Il reste la part en travers.",
+            "why": "Vérifie la vitesse de la première boule après l’à-coup. À la main : 15 · sin 75° = 14,489 m/s."
+          },
+          "half": {
+            "title": "Du vol, il reste la moitié de l’énergie",
+            "setting": "La bola de la page, mais lancée sans rotation.",
+            "reads": "Chaque boule ne garde que sa vitesse en travers de la corde. Son énergie croît comme le carré du sinus.",
+            "why": "Vérifie l’énergie qui reste une fois les cordes tendues. À la main : (0,933 + 0,067 + 0,5)/3 = 0,5.",
+            "step": "La source dit seulement que la vitesse le long de la corde disparaît. Sans rotation, toutes les boules vont d’abord à la même vitesse, la part est donc la moyenne des trois carrés."
+          },
+          "slack": {
+            "title": "La corde est détendue pendant 0,102 s",
+            "setting": "Le départ de la page, la deuxième boule.",
+            "reads": "Corde détendue, rien ne tire sur la boule, elle vole tout droit. La corde est de nouveau tendue quand la boule est aussi loin qu’au début.",
+            "why": "Vérifie quand la deuxième boule commence à s’enrouler. À la main : le lieu et la vitesse mis dans la formule sous forme de vecteurs.",
+            "step": "Les sources disent qu’une force dirigée vers le centre ne change pas le moment cinétique, et ce que l’à-coup enlève. Le temps découle du trajet droit à travers le cercle."
+          },
+          "kept_speed": {
+            "title": "L’enroulement garde la vitesse : 18,146 m/s",
+            "setting": "Le départ de la page, la troisième boule, un millième de seconde avant qu’elle touche le poteau.",
+            "reads": "Le poteau ne fournit aucun travail à la corde, ni la corde à la boule. À la fin, elle est aussi rapide qu’au début.",
+            "why": "Vérifie la vitesse lue sur deux lieux que la page dessine l’un après l’autre. À la main : 2π · 1,2 + 15 · sin 45° = 18,146 m/s."
+          },
+          "turns": {
+            "title": "Chaque corde fait 3,601 tours",
+            "setting": "Le départ de la page.",
+            "reads": "Une corde qui s’enroule raccourcit exactement de l’arc sur lequel elle repose ensuite.",
+            "why": "Vérifie les tours jusqu’à ce qu’une boule touche le poteau. À la main : il reste alors 6,9 cm de corde libre. Les autres 1,131 m divisés par le pourtour de 0,314 m font 3,601."
+          },
+          "winding_time": {
+            "title": "L’enroulement dure 0,791 s",
+            "setting": "Le départ de la page, la troisième boule.",
+            "reads": "La longueur de la développante du cercle, divisée par la vitesse de la boule.",
+            "why": "Vérifie la durée de l’enroulement. À la main : 0,025 · (24² − 1,375²) = 14,353 m, soit 0,791 s à 18,146 m/s.",
+            "step": "La source ne donne que la longueur de la courbe. Le trajet jusqu’au contact est la différence de deux de ces longueurs. Comme la vitesse reste, la longueur divisée par la vitesse donne le temps."
+          }
+        }
+      },
+      "symbols": {
+        "bolas_vq": "vitesse en travers de la corde",
+        "bolas_V": "vitesse de la bola",
+        "bolas_phi": "angle entre la corde et la direction du vol",
+        "bolas_E": "énergie avant le choc",
+        "bolas_E1": "énergie une fois toutes les cordes tendues",
+        "bolas_phis": "angles des trois cordes",
+        "bolas_p": "lieu de la boule au moment du choc, depuis le nœud",
+        "bolas_u": "vitesse de la boule au moment du choc, avec sa direction",
+        "bolas_t_slack": "temps avec la corde détendue",
+        "bolas_vend": "vitesse de la boule à la fin",
+        "bolas_omega": "vitesse angulaire en vol",
+        "bolas_l": "longueur de la corde",
+        "bolas_N": "tours",
+        "bolas_s1": "corde libre quand la boule touche le poteau",
+        "bolas_a": "rayon du poteau",
+        "bolas_b": "rayon de la boule",
+        "bolas_t_wind": "durée de l’enroulement",
+        "bolas_w": "corde libre divisée par le rayon du poteau, au début et à la fin"
+      }
+    }
+  }
+}

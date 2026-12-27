@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "ionwind": {
+      "at": {
+        "wires": "A few thin wires, an earthed grid behind them, nothing but air in between. Put the wires at 20,000 volts, and the candle’s flame behind the grid leans aside. Nothing turns.",
+        "page": "Here you set the voltage and the gap and see how much wind comes of it and what it costs. The page explains the experiment; it is not a guide to building one."
+      },
+      "view_scene": "The wires, the grid, the ions between them and the candle behind",
+      "view_chart": "The wind at every voltage",
+      "view_trick": "One ion’s way in air and in a vacuum",
+      "play": {
+        "title": "Switch on the voltage",
+        "hint": "Turn up the voltage and bring the wires closer to the grid. Too close, and there are sparks instead of wind.",
+        "edge": "Just short of a spark",
+        "voltage": "Voltage",
+        "voltage_hint": "Between the wires and the earthed grid. The wind grows with what lies above the onset.",
+        "gap": "Gap",
+        "gap_hint": "From the wires to the grid. Closer means more wind, but less push for a watt.",
+        "onset": "Onset voltage",
+        "onset_hint": "From here on the wire makes ions. It depends on the wire, the gap and the air; the page assumes 7 kV.",
+        "area": "Face",
+        "area_hint": "The wind comes out of this face. It changes the push and the power, not the speed.",
+        "wind_short": "Wind",
+        "caption": "On the left the thin wires seen end on, as dots, in the middle the grid. Between them the ions drift (the more push, the more dots); the strokes are the air dragged along. Both are drawn far slower than they are.",
+        "status": {
+          "wind": "It blows at {{wind}} m/s. The push of {{force}} mN would hold up {{grams}} g and takes {{power}} W.",
+          "off": "Up to {{onset}} kV the wire makes no ions here: no current, no wind, the flame stands upright.",
+          "spark": "{{kv}} kV across {{gap}} mm: sparks jump over, and the page reckons no wind any more. This gap holds no more than {{limit}} kV here."
+        },
+        "tiles": {
+          "wind": "Wind",
+          "ions": "Ions on average",
+          "force": "Push",
+          "current": "Current",
+          "power": "Power",
+          "economy": "Push for a kilowatt",
+          "share": "Power in the wind"
+        }
+      },
+      "chart": {
+        "wind": "Wind, m/s",
+        "voltage": "Voltage, kV",
+        "spark": "grey: sparks",
+        "caption": "The wind at every voltage, for the gap and the onset you have chosen. The dot is your setting."
+      },
+      "trick": {
+        "air": "in air",
+        "vacuum": "in a vacuum",
+        "caption": "One ion on its way from the wire to the grid. Above, it knocks on molecule after molecule; below, it falls freely, faster and faster. At the right, how much momentum it hands on, with the vacuum’s counted as one."
+      },
+      "model": {
+        "intro": "Close to a thin wire the electric field is so strong that it charges molecules of air. Such charged particles are called ions. The field pulls them to the grid, but on the way they keep running into other molecules. So they do not go faster and faster; they drift only as fast as the field is strong where they are. Whatever the field pulls on them, they hand on to the air, knock by knock.",
+        "current": "The current through the face A. No more gets across in this model: the ions in the gap hold the next ones back with their own charge. Only above the onset V₀ does the wire make ions. The page assumes that this highest current flows over the whole face.",
+        "push": "The push on the air. The longer the way, the longer the field pulls on each ion; and the less mobile the ion, the later it arrives and the more it hands on.",
+        "wind": "The most wind the push can drive behind the grid: its pressure F/A turns wholly into motion.",
+        "numbers": "The page starts with 20 kV across 3 cm and a face of 100 cm². Then 94 µA flow. They push with 19 mN, the weight of 1.9 g, and the wind reaches 1.8 m/s. The ions themselves drift at 65 m/s on average. In this model they are always 37 times as fast as the wind.",
+        "cost": "What the wind costs: current times voltage. A watt pushes the more, the wider the gap and the lower the voltage. η is the share of the power that is in the wind. The 2 is there because at the open grid the air is only half as fast as it ends up.",
+        "cost_numbers": "With the values from the start that is 1.9 W: 10 N of push for a kilowatt, and 0.9 % of the power is in the wind. The rest becomes heat. This model never gets above 1.4 %. In 2018 a researcher told Physics World of “only a few per cent” for ionic wind.",
+        "measured": "It has been measured too. In 2013 a metre of wire pushed with some 57.5 mN for Moreau and colleagues, at 20 kV and a gap of 3 cm (read off a chart). Give the wire a strip as wide as the gap, and the model comes to 56 mN. It is not always that close. At 10 kV Moreau measured some 8.5 mN, and the model gives only 3 mN. And at 24 kV across 2 cm, past this page’s spark limit, it would give 144 mN where about 119 mN were measured."
+      },
+      "computed": {
+        "closed": "Nothing is simulated step by step here: current, push, wind and cost follow straight from the formulas. Put the current into the push, and the ions’ mobility drops out.",
+        "pressure": "In this model the push on each square metre depends only on the voltage above V₀ and on the gap. At twice the gap a quarter of the push is left and half the wind, but every watt pushes twice as much.",
+        "assumed": "Three values are assumed. 7 kV before ions appear: that is what an experiment with a wire 0.1 mm thin took before a push could be measured. Sparks above 1 kV a millimetre, because such devices mostly have 1 mm of gap per kilovolt. And hot gas rising in the flame at 1.5 m/s; only the lean of the drawn flame depends on it.",
+        "left_out": "Left out are the drag of the wires and the grid, how V₀ depends on the wire, the gap and the weather, that the wind slackens behind the grid, and the hiss, the glow and the ozone at the wires. A flame holds ions too, on which a field pulls; that is why the candle stands behind the earthed grid here. Whether the wind blows it out, the page does not work out."
+      },
+      "sweet": {
+        "trick": "Yes, electricity can make wind, precisely because the ions cannot get on as they would. In a vacuum an ion would fall to the grid faster and faster and give up its momentum only there. In air it keeps hitting molecules. So it takes far longer, the field pulls on it all the while, and all of that goes into the air.",
+        "ion": "On the left the momentum one ion hands on to the air along the way, on the right the one it would arrive with in a vacuum, if it were as heavy as a nitrogen molecule. At 20 kV and 3 cm the left one is 1860 times as large, for the same energy.",
+        "price": "The wind does not get strong all the same. At 1 kV a millimetre a square metre would hold up 1 kg at most in this model, take 1.5 kW for it and blow at 4.1 m/s. More voltage would give sparks.",
+        "plane": "It was enough for an aeroplane: in 2018 one with a span of 5 m and 40,000 volts stayed up over 60 m at MIT, with no moving parts in its drive. Five years before, 110 N for a kilowatt had been measured there, against a jet engine’s 2 N. In this page’s model that would take a gap of 33 cm at 20 kV, and each square metre would keep a 121st of the push at 3 cm. Thrifty and strong at once does not work here.",
+        "links": "Ions that push in empty space:"
+      },
+      "symbols": {
+        "I": "current",
+        "mu": "mobility of the ions in air: their speed per unit of field strength",
+        "eps": "electric constant",
+        "V": "voltage between the wires and the grid",
+        "V0": "onset voltage, above which ions are made",
+        "d": "gap from the wires to the grid",
+        "A": "face the wind comes out of",
+        "F": "push on the air",
+        "v": "speed of the wind",
+        "rho": "density of the air",
+        "P": "electric power",
+        "eta": "share of the power that is in the wind",
+        "e": "charge of an ion, one elementary charge",
+        "m": "mass of the ion, here a nitrogen molecule’s",
+        "pair": "momentum one ion hands on in air",
+        "pvac": "momentum it would arrive with in a vacuum"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ionwind_I": "current",
+        "ionwind_mu": "mobility of the ions in air: their speed per unit of field strength",
+        "ionwind_eps": "electric constant",
+        "ionwind_V": "voltage between the wires and the grid",
+        "ionwind_V0": "onset voltage, above which ions are made",
+        "ionwind_d": "gap from the wires to the grid",
+        "ionwind_A": "face the wind comes out of",
+        "ionwind_F": "push on the air",
+        "ionwind_v": "speed of the wind",
+        "ionwind_rho": "density of the air",
+        "ionwind_P": "electric power",
+        "ionwind_eta": "share of the power that is in the wind",
+        "ionwind_e": "charge of an ion, one elementary charge",
+        "ionwind_m": "mass of the ion, here a nitrogen molecule’s",
+        "ionwind_pair": "momentum one ion hands on in air",
+        "ionwind_pvac": "momentum it would arrive with in a vacuum"
+      },
+      "cases": {
+        "ionwind": {
+          "current": {
+            "title": "The current across the gap: 93.5 µA",
+            "setting": "The page as it starts: 20 kV across 30 mm, an onset of 7 kV, 100 cm².",
+            "reads": "The ion current per area is 9·µ·ε·(φ − φ₀)²/(8·x³): the law of Mott and Gurney, the limit set by the space charge, reckoned from the onset voltage. The push was measurable from 7 kV.",
+            "why": "Checks the current all the rest follows from. By hand: 13,000 V across 0.03 m give 9.35 mA a square metre, so 93.5 µA on 0.01 m²."
+          },
+          "wind": {
+            "title": "The wind: 1.76 m/s",
+            "setting": "The page as it starts: 20 kV across 30 mm, an onset of 7 kV, 100 cm².",
+            "reads": "The mean speed of the electric wind is v = √(2·I·d/(µ·ρ·A)). Dry air at 20 °C has a density of 1.2041 kg/m³.",
+            "why": "Checks the speed in the drawing and the chart. By hand: I·d/µ = 18.7 mN on 0.01 m² is 1.87 Pa, and √(2 · 1.87/1.204) = 1.76 m/s."
+          },
+          "wire": {
+            "title": "A metre of wire, measured: 57.5 mN",
+            "setting": "20 kV across 30 mm. The face is 300 cm²: a strip 1 m long and 3 cm wide, as wide as the gap.",
+            "reads": "Moreau’s measurements at 30 mm stand in figure 4 of the source beside its model. For them the authors fitted a width of 17 mm and counted the drag as well. This page takes the strip that fitted their own measurements: as wide as the gap, and without drag.",
+            "why": "Checks the push against a measurement instead of a formula. The page comes to 56.1 mN. The tolerance of 10 % is its own choice: the measured value is read off the figure, and the strip’s width is carried over."
+          },
+          "share": {
+            "title": "What reaches the wind: 0.88 %",
+            "setting": "The page as it starts: 20 kV across 30 mm, an onset of 7 kV, 100 cm².",
+            "reads": "A stationary open rotor needs at least the power √(T³/(2·ρ·A)) for the thrust T. A researcher gives “only a few per cent” as the yield of ionic wind.",
+            "why": "Checks how little is in the wind. By hand: 18.7 mN take 16.5 mW in the wind, and 1.87 W are put in.",
+            "step": "To the air the gap is like an open rotor of the same area: both only raise the pressure. Its power, divided by current times voltage, is the share."
+          },
+          "economy": {
+            "title": "Push for a kilowatt at the spark’s edge: 6.67 N",
+            "setting": "20 kV across 20 mm: 1 mm of gap per kilovolt.",
+            "reads": "The force is F = I·d/k with the mobility k = 1.5·10⁻⁴ m²/(V·s) for air, the gap typically 1 mm per kV. At MIT 110 N for a kilowatt were measured; a jet engine has 2 N. In 2018 an aeroplane flew that way there.",
+            "why": "Checks what a kilowatt pushes when the wind is strongest. By hand: 10⁻⁶ m/V divided by 1.5·10⁻⁴ is 6.67 mN for a watt. The measured 110 N take a far wider gap.",
+            "step": "The power is current times voltage. Divide the push I·d/µ by I·V, the current drops out, and d/(µ·V) is left."
+          },
+          "ion": {
+            "title": "One ion in air and in a vacuum: 1856 to 1",
+            "setting": "The page as it starts: 20 kV across 30 mm, an onset of 7 kV, 100 cm².",
+            "reads": "A charged particle in a gas is accelerated only until it has the constant drift speed v = µ·E. The collisions with neutral molecules give these the momentum.",
+            "why": "Checks the number beside the trick’s drawing. By hand: 3.20·10⁻¹⁷ N·s in air against 1.73·10⁻²⁰ N·s in a vacuum.",
+            "step": "In air the field pulls with e·E, and the ion gets on by µ·E a second: over the way d that makes e·d/µ. In a vacuum the energy e·V turns wholly into motion, m·v²/2 = e·V, so m·v = √(2·e·m·V)."
+          }
+        }
+      }
+    }
+  }
+}

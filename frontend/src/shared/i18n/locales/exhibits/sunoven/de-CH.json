@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "sunoven": {
+      "at": {
+        "dish": "Eine glänzende Schüssel schaut zur Sonne. Über ihrer Mitte steht ein schwarzer Topf mit einem Liter Wasser, genau dort, wohin der Spiegel alles Licht lenkt.",
+        "page": "Hier läuft die Zeit schneller. Sie wählen den Spiegel, die Sonne und das Wasser, und Sie können den Spiegel jederzeit beschatten. Die Seite rechnet; eine Bauanleitung ist sie nicht."
+      },
+      "view_scene": "Eine Spiegelschüssel im Schnitt, die Sonnenstrahlen auf einen Topf lenkt, daneben ein Thermometer",
+      "view_warming": "Die Temperatur des Wassers über die Minuten",
+      "view_balance": "Was in den Topf hineinkommt und was er verliert, über seine Temperatur",
+      "scene": {
+        "in": "In den Topf: {{power}}",
+        "out": "Wieder verloren: {{power}}"
+      },
+      "chart": {
+        "water": "Wasser, °C",
+        "minutes": "Minuten",
+        "in": "Kommt herein: {{power}}",
+        "out": "Geht verloren: {{loss}} W je Grad über der Luft",
+        "pot": "Temperatur des Topfs, °C"
+      },
+      "play": {
+        "title": "Setzen Sie Wasser auf",
+        "hint": "Lassen Sie die Zeit laufen. Machen Sie danach den Spiegel kleiner, bis das Wasser nicht mehr kocht. Jede Änderung setzt kaltes Wasser auf.",
+        "cover": "Beschatten",
+        "uncover": "In die Sonne",
+        "caption": "Spiegel und Topf in einem Massstab. Je stärker die Sonne, desto kräftiger die Strahlen.",
+        "chart_caption": "Blass: immer in der Sonne. Kräftig: Ihr Versuch. Gestrichelt: 100 °C. Die Sonne bleibt gleich stark, auch über Stunden.",
+        "dish_m": "Spiegel, Durchmesser",
+        "dish_m_hint": "Die Öffnung der Schüssel. Doppelt so breit fängt sie viermal so viel Licht.",
+        "sun_w_m2": "Sonne",
+        "sun_w_m2_hint": "Die direkte Sonne auf einer Fläche, die genau zu ihr schaut. Licht vom hellen Himmel kann der Spiegel nicht bündeln.",
+        "water_kg": "Wasser",
+        "water_kg_hint": "Ein Kilogramm ist ein Liter. Der Topf bleibt derselbe.",
+        "share": "Anteil des Lichts im Topf",
+        "share_hint": "So viel vom Licht auf dem Spiegel wird zu Wärme im Topf. Ein matter oder schlecht gerichteter Spiegel schafft weniger. 0.42 wurde 1991 an einem anderen Kocher gemessen; ein zweiter schaffte nur etwa 0.23. Damit braucht der Liter beim Spiegel von 1 m 66 min.",
+        "loss_w_k": "Verlust je Grad",
+        "loss_w_k_hint": "So viel verliert der Topf für jedes Grad, das er wärmer ist als die Luft. 0.92 W/K ist an einem Topf mit Deckel gemessen; Wind macht mehr daraus.",
+        "air_c": "Luft",
+        "air_c_hint": "So warm ist auch das Wasser, wenn es aufgesetzt wird.",
+        "sunlight": "Licht auf dem Spiegel",
+        "net": "Bleibt dem Topf übrig",
+        "kj": "Wärme im Wasser",
+        "boil": "Kocht, kalt aufgesetzt, nach",
+        "boil_never": "kocht nie",
+        "hottest": "Höchste Temperatur, wenn nichts kochte",
+        "hottest_more": "mehr als 160 °C",
+        "least": "Kleinster Spiegel, der es schafft",
+        "status": {
+          "shade_cold": "Im Schatten: Das Wasser bleibt so kalt wie die Luft.",
+          "shade": "Im Schatten: {{water}}, und der Topf kühlt aus.",
+          "boils": "Das Wasser kocht: {{steam}} g Dampf in der Minute.",
+          "will": "Kalt aufgesetzt kocht das Wasser nach {{minutes}} min.",
+          "never": "Dieses Wasser kocht nie: Bei {{hottest}} verliert der Topf so viel, wie er bekommt."
+        }
+      },
+      "model": {
+        "intro": "Der Spiegel sammelt Licht von einer grossen Fläche auf einen kleinen Topf. Was davon als Wärme ankommt, hängt an der Öffnung der Schüssel, an der Sonne und daran, wie gut Spiegel und Topf sind.",
+        "power": "Sonne mal Öffnung ist das Licht auf dem Spiegel, der Anteil davon die Wärme im Topf.",
+        "share": "Beim Spiegel von einem Meter fallen 668 W auf die Öffnung. Mit dem Anteil 0.42 kommen 280 W im Topf an, und zwar immer gleich viel, ob er kalt ist oder heiss. Die 0.42 stammen von einem anderen Kocher. Mit 0.23, dem Wert eines zweiten, kocht der Liter erst nach 66 statt 31 min.",
+        "balance": "Was hereinkommt, weniger was verloren geht, wärmt Wasser und Topf. Verloren geht umso mehr, je wärmer der Topf ist als die Luft: Newtons Abkühlungsgesetz.",
+        "hottest": "Hier hat der Verlust aufgeholt: Es geht so viel hinaus, wie hereinkommt, und wärmer wird der Topf nicht.",
+        "boil": "Liegt dieser Wert über 100 °C, so kocht das Wasser. Es bleibt dann bei 100 °C, und was übrig ist, macht Dampf. Liegt er darunter, hilft auch langes Warten nicht."
+      },
+      "computed": {
+        "intro": "Die Gleichung ist linear, darum gibt es für sie eine fertige Lösung. Gerechnet wird ohne kleine Zeitschritte.",
+        "way": "Was bis zur höchsten Temperatur fehlt, schrumpft in gleichen Zeiten um den gleichen Anteil. So steigt die Kurve erst rasch und dann immer langsamer.",
+        "time": "So lange braucht kaltes Wasser bis 100 °C. Die Formel gilt nur, wenn die höchste Temperatur darüber liegt.",
+        "measured": "Der Verlust stammt aus einer indischen Masterarbeit von 2019. Dort kühlte ein Liter Wasser in einem schwarzen Topf im Schatten in 100 min von 96 auf 55 °C ab. An die 37 Messwerte angepasst ergibt das 0.92 W/K. Die Arbeit selbst kommt auf das Fünffache; sie hat offenbar den Abstand zweier Messungen, fünf Minuten, für eine Minute genommen.",
+        "compared": "Der Anteil 0.42 ist ein Messwert von 1991, den die Arbeit anführt. Ihr eigener Spiegel brachte nur etwa 0.23 zustande, wenn man die Sonne zu 435 W/m² annimmt; damit bräuchte der Liter hier 66 statt 31 min. In einer anderen Studie wurde ein Liter unter einem Spiegel derselben Bauart, 1.4 m breit, in 10 bis 15 min 90 °C heiss. Mit 0.42 ist das Modell nach 12.5 min bei 94 °C, mit 0.23 erst bei 63 °C. Die beiden Messungen passen also nicht zusammen, und die Übereinstimmung zeigt nur, dass ein Anteil um 0.42 erreichbar ist.",
+        "hot": "Weit über 100 °C taugt die gerade Linie nicht mehr, denn ein heisser Topf strahlt viel mehr Wärme ab. Im leeren Topf jener Arbeit wurde die Luft rund 160 °C heiss. Darüber nennt diese Seite keine Zahl.",
+        "left_out": "Weggelassen sind: Wind und Wolken, die Wanderung der Sonne, das Licht, das direkt auf den Topf fällt, und der Schatten, den der Topf auf den Spiegel wirft."
+      },
+      "sweet": {
+        "answer": "Ja, wenn der Spiegel gross genug ist. Er schickt immer gleich viel Wärme in den Topf. Der Topf aber verliert umso mehr, je heisser er wird. Entscheidend ist, ob bei 100 °C noch etwas übrig bleibt.",
+        "caption": "Ihr Kocher von oben. Der Ring zeigt, was der Topf bei 100 °C verliert. Liegt die waagrechte Linie darüber, kocht das Wasser. Der Punkt zeigt, wo die Linien sich treffen, falls das unter 160 °C geschieht.",
+        "size": "Der Topf dieser Seite verliert bei 100 °C 74 W. Dafür reicht bei dieser Sonne und dem Anteil 0.42 ein Spiegel von gut 51 cm. Mit 40 cm bleibt das Wasser bei 69 °C stehen.",
+        "water": "Mehr Wasser ändert daran nichts, es dauert nur länger: ein halber Liter 19 min, vier Liter 100 min.",
+        "hotspot": "Wo ein Hohlspiegel sein Licht sammelt:",
+        "cooker": "Und wie Wasser heisser als 100 °C wird:"
+      },
+      "symbols": {
+        "P": "die Wärme, die der Topf bekommt",
+        "C": "die Wärme, die Wasser und Topf je Grad aufnehmen",
+        "T": "die Temperatur des Wassers",
+        "t": "die Zeit",
+        "k": "der Verlust je Grad über der Luft",
+        "Ta": "die Temperatur der Luft",
+        "T0": "die Temperatur des Wassers am Anfang",
+        "s": "der Anteil des Lichts, der im Topf zu Wärme wird",
+        "G": "die direkte Sonne auf einer Fläche, die zu ihr schaut",
+        "D": "der Durchmesser des Spiegels",
+        "Tmax": "die höchste Temperatur, wenn nichts kochte",
+        "tb": "die Zeit, bis das Wasser kocht"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunoven_P": "die Wärme, die der Topf bekommt",
+        "sunoven_C": "die Wärme, die Wasser und Topf je Grad aufnehmen",
+        "sunoven_T": "die Temperatur des Wassers",
+        "sunoven_t": "die Zeit",
+        "sunoven_k": "der Verlust je Grad über der Luft",
+        "sunoven_Ta": "die Temperatur der Luft",
+        "sunoven_T0": "die Temperatur des Wassers am Anfang",
+        "sunoven_Pnet": "was dem Topf übrig bleibt",
+        "sunoven_Q": "die Wärme im Wasser",
+        "sunoven_m": "die Masse des Wassers",
+        "sunoven_c": "die Wärmekapazität des Wassers"
+      },
+      "cases": {
+        "sunoven": {
+          "cooling": {
+            "title": "100 Minuten im Schatten: 55.4 °C",
+            "setting": "Ein Liter Wasser von 96.3 °C, Luft 30.8 °C, der Spiegel im Schatten, 100 min später.",
+            "reads": "Die Temperatur des Wassers.",
+            "why": "Prüft das Abkühlen an einem Messwert. Der Verlust wurde an dieselbe Messreihe angepasst, unabhängig ist der Vergleich also nicht."
+          },
+          "ninety": {
+            "title": "Ein Liter unter 1.4 m Spiegel: 90 °C nach 10 bis 15 min",
+            "setting": "Spiegel 1.4 m, Sonne 850 W/m², ein Liter ab 25 °C, nach 12.5 min. Den Anteil 0.42 und die 25 °C am Anfang nennt die Studie für diesen Versuch nicht.",
+            "reads": "Die Temperatur des Wassers.",
+            "why": "Vergleicht das Modell mit einem Versuch, der nicht in seine Zahlen eingeflossen ist. Es ist nach 10 min bei 81 °C und kocht vor der 15. Minute. Der Spiegel ist von derselben Bauart wie jener der Masterarbeit. Mit deren Anteil 0.23 wären es nach 12.5 min nur 63 °C: Der Vergleich zeigt also nur, dass ein Anteil um 0.42 erreichbar ist."
+          },
+          "line": {
+            "title": "Die Gerade der Prüfnorm: 58 W",
+            "setting": "Ein Kocher, der kalt 86.2 W bekommt und 0.57 W je Grad verliert, 50 Grad wärmer als die Luft. Hier ist das ein Spiegel von 0.61 m bei 700 W/m².",
+            "reads": "Was dem Topf übrig bleibt.",
+            "why": "Prüft, dass der Verlust eine gerade Linie ist, wie sie die Norm an gemessene Kocher legt. Das Beispiel ist ein Kocher mit Spiegelflächen, keine Schüssel."
+          },
+          "energy": {
+            "title": "Ein Liter von 25 auf 90 °C: 272 kJ",
+            "setting": "Spiegel 1.4 m, Sonne 850 W/m², ein Liter ab 25 °C, nach 11.7 min.",
+            "reads": "Die Wärme im Wasser.",
+            "why": "Prüft die Wärmekapazität des Wassers und die Zeit, nach der das Modell 90 °C erreicht."
+          },
+          "rest": {
+            "title": "Der kleine Spiegel: bei 68.8 °C ist Schluss",
+            "setting": "Spiegel 40 cm, sonst wie am Anfang, nach 50 Stunden.",
+            "reads": "Die Temperatur des Wassers.",
+            "why": "Prüft, dass langes Warten zur Temperatur führt, bei der der Topf so viel verliert, wie er bekommt.",
+            "step": "850 W/m² auf 0.126 m² sind 107 W, davon 0.42 sind 44.9 W. Je Grad gehen 0.92 W verloren, also reicht das für 48.8 Grad über der Luft von 20 °C."
+          },
+          "boil": {
+            "title": "Der Liter der Seite: 31.0 min bis zum Kochen",
+            "setting": "Spiegel 1 m, Sonne 850 W/m², Anteil 0.42, ein Liter ab 20 °C.",
+            "reads": "Die Zeit, bis das Wasser kocht.",
+            "why": "Prüft die Formel mit dem Logarithmus auf einem anderen Weg.",
+            "step": "Die Bilanz wird Sekunde für Sekunde zusammengezählt: 280 W herein, 0.92 W je Grad hinaus, 5621 J wärmen Wasser und Topf um ein Grad. Gezählt wird, bis 100 °C erreicht sind."
+          }
+        }
+      }
+    }
+  }
+}

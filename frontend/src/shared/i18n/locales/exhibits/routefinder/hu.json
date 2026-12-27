@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "routefinder": {
+      "at": {
+        "town": "Egy várost lát felülről: 357 kereszteződés, három széles átmenő út, egy folyó három híddal. A-ból B-be számtalan út vezet. Melyik a leggyorsabb?",
+        "try": "Hagyja keresni a számítógépet, egyszer egyenletesen minden irányba, egyszer céllal. Húzza A-t és B-t máshová, vagy koppintson egy utcára, hogy lezárja."
+      },
+      "view_plan": "Várostérkép felülről a megnézett kereszteződésekkel és a megtalált úttal",
+      "view_chart": "A megnézett kereszteződések aránya cél nélkül és céllal, az átmenő utak négy sebességénél",
+      "scene": {
+        "start": "A, a rajt. A nyílbillentyűkkel mozgatható.",
+        "goal": "B, a cél. A nyílbillentyűkkel mozgatható."
+      },
+      "chart": {
+        "even": "egyenletesen",
+        "aimed": "céllal",
+        "axis": "átmenő utak, km/h",
+        "caption": "Az összes kereszteződésnek ekkora részét nézi meg a keresés, 60 út átlagában ebben a folyós városban."
+      },
+      "play": {
+        "title": "A leggyorsabb út keresése",
+        "hint": "Húzza A-t vagy B-t, koppintson egy utcára, vagy hagyja lépésről lépésre futni a keresést.",
+        "method": "Keresés",
+        "methods": {
+          "even": "Egyenletes",
+          "aimed": "Céllal",
+          "hasty": "Elhamarkodott"
+        },
+        "rule": {
+          "even": "Mindig az a kereszteződés következik, amelyik a rajttól a leghamarabb elérhető.",
+          "aimed": "A rajttól mért időhöz a maradék becslése jön: mintha a célig végig átmenő út volna. Ez sosem túl hosszú.",
+          "hasty": "A becslés a maradékot 30 km/h-val számolja, a mellékutcák sebességével. Lehet túl hosszú, kivéve, ha mindenütt 30 km/h a sebesség."
+        },
+        "caption": "Kék: megnézett kereszteződések, az elsők a legélénkebbek. Vastag vonal: a megtalált út. Kereszt: lezárva. Egy háztömb 500 m hosszú.",
+        "fast": "Az átmenő utak sebessége, km/h",
+        "river": "Folyó",
+        "river_hint": "Csak három híd vezet át rajta.",
+        "block": "Egy utca lezárása az úton",
+        "clear": "Minden utca megnyitása",
+        "table": {
+          "search": "Keresés",
+          "looked": "Kereszteződés",
+          "min": "min",
+          "km": "km",
+          "note": "Ugyanaz az út mindhárom kereséssel. A városban {{all}} kereszteződés van."
+        },
+        "status": {
+          "running": "A keresés fut.",
+          "waiting": "A keresés áll.",
+          "none": "Nem vezet út a célhoz. Megnézett kereszteződések: {{looked}}.",
+          "found": "Megvan: {{min}} min, {{km}} km. Megnézett kereszteződések: {{looked}}.",
+          "slower": "A leggyorsabb út csak {{min}} min.",
+          "lucky": "Ezúttal ez az egyik leggyorsabb út.",
+          "longer": "A legrövidebb út csak {{km}} km, de nem gyorsabb."
+        }
+      },
+      "model": {
+        "intro": "A számítógépnek a város kereszteződések és utcák hálója. Minden utca időbe kerül: a hossza osztva a sebességgel. A legkisebb összegű utat keressük. Edsger Dijkstra 1959-ben írta le ezt a keresést.",
+        "settle": "Minden kereszteződés megjegyzi a rajttól eddig talált legrövidebb időt. A számítógép mindig a legkisebb idejűt veszi elő, és onnan megnézi az összes szomszédot.",
+        "why": "A kiválasztott kereszteződés ideje ezzel végleges. Minden más út oda olyan kereszteződésen át vezetne, amely maga sem érhető el hamarabb. Amikor a cél kerül sorra, megvan a leggyorsabb út. Az átmenő utakon a tinta előreszalad.",
+        "aim": "Céllal nemcsak a rajttól mért idő számít. Hozzájön a célig legalább hiányzó háztömbök ideje, becsült sebességgel. Ha ez a város legnagyobb sebessége, a becslés sosem túl hosszú, és a talált út biztosan az egyik leggyorsabb.",
+        "area": "Ha minden utca egyformán gyors, és a város széle messze van, az egyenletes keresés egy területet tölt ki, a célzott egy vonalat húz. 5 háztömbnyi egyenes úton ez 42 kereszteződés 6 ellenében.",
+        "hasty": "Aki a maradékot túl lassúnak becsli, többnyire még kevesebbet keres, de az út tovább tarthat. Legrosszabb esetben annyiszor tart tovább, ahányszor lassabb a becslés a kelleténél.",
+        "hasty_numbers": "A kezdeti úton az elhamarkodott keresés csak 17 kereszteződést néz meg. Útja átvág a városon, és 11,5 perc helyett 16 percig tart. Legrosszabb esetben itt 2,7-szer annyi volna.",
+        "others": "Rokon:"
+      },
+      "computed": {
+        "system": "Itt nem fut differenciálegyenlet. A számítógép kereszteződésről kereszteződésre halad, és listát vezet a nyitottakról. Mindhárom keresésnél ugyanaz a számítás fut, csak a becslés más.",
+        "exact": "Itt minden utca egész számú fél másodpercig tart, ezért az egyformán gyors utak valóban egyformák. Holtversenynél a cél megy előre, aztán a hozzá legközelebbi kereszteződés. A megnézett kereszteződések száma ezen a szabályon is múlik.",
+        "average": "A trükk oszlopai 60 rögzített út átlagai ebben az egy városban. Egy másik város más számokat adna.",
+        "sources": "Az alap Dijkstra 1959-es cikke, a célzott keresésről (A*, ejtsd „A csillag”) a Wikipédia, valamint Hannah Bast és mások áttekintése: „Route Planning in Transportation Networks” (2015).",
+        "left_out": "Kimaradtak az egyirányú utcák, a lámpák, a kanyarodás, a dugók és a nem sakktáblaszerű utcák. Hogy egy adott navigáció belül mit számol, azt ez az oldal nem tudja."
+      },
+      "survey": {
+        "caption": "Nyugat-Európa úthálózatán mérve, 18 millió kereszteződéssel, véletlen utak átlaga (Bast és mások, 2015).",
+        "search": "Keresés",
+        "looked": "Kereszteződés",
+        "ms": "Ezredmásodperc",
+        "even": "egyenletesen",
+        "shortcuts": "rövidítésekkel"
+      },
+      "sweet": {
+        "trick": "A cél csak annyit segít, amennyit a becslés ér. Ha minden utca egyformán gyors, gyakran pontosan talál: a célzott keresés átlagosan a kereszteződések 4 %-át nézi meg 46 % helyett. Gyors utaknál úgy kell tennie, mintha mindenütt ilyenek volnának. 120 km/h-nál ez 23 % a 47 % helyett.",
+        "price": "Valódi úthálózatokon ez az egyszerű becslés a menetidőre az áttekintés szerint keveset vagy semmit sem hoz. A gyors útvonaltervezők ezért előkészítik a hálózatot: egyszer sokáig számolnak, és megjegyzik a lényegtelen kereszteződéseket átugró rövidítéseket.",
+        "answer": "Hogyan találja meg tehát a navigáció a leggyorsabb utat? Nem próbál ki minden utat. Sorra veszi a kereszteződéseket, a leghamarabb elérhetőket előbb, amíg a cél sorra nem kerül. Hogy ez egy földrészen is gyors legyen, előmunka segít: 280 kereszteződés 0,11 ezredmásodperc alatt 2,2 másodperc helyett."
+      },
+      "symbols": {
+        "tj": "legrövidebb idő a rajttól a j kereszteződésig, s",
+        "ti": "legrövidebb idő a rajttól a szomszédos i kereszteződésig, s",
+        "l": "egy háztömb hossza, 500 m",
+        "vij": "sebesség az i-ből j-be vezető utcán, m/s",
+        "f": "a teljes út becsült ideje ezen a kereszteződésen át, s",
+        "t": "idő a rajttól eddig a kereszteződésig, s",
+        "n": "a célig legalább hiányzó háztömbök",
+        "g": "a maradék becsült sebessége, m/s",
+        "N0": "cél nélkül megnézett kereszteződések",
+        "N1": "céllal megnézett kereszteződések",
+        "D": "háztömbök a rajttól a célig, egyenesen",
+        "Th": "az elhamarkodva talált út ideje, s",
+        "T": "a leggyorsabb út ideje, s",
+        "v1": "az átmenő utak sebessége, m/s",
+        "v0": "a mellékutcák sebessége, m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "routefinder": {
+          "ink": {
+            "title": "42 kereszteződés 5 háztömbhöz",
+            "setting": "Minden utca 30 km/h, nincs folyó, 5 háztömb egyenesen, egyenletes keresés.",
+            "reads": "Bast és mások: a keresés minden olyan kereszteződést megnéz, amely közelebb van a célnál. Wikipédia: az utcák sakktábláján a távolság a legrövidebb út hossza az utcákon.",
+            "why": "Ellenőrzi, hogy a keresés pontosan addig megy, ameddig kell. Pontosan egyezik.",
+            "step": "1, 2, 3 és 4 távolságra 4, 8, 12 és 16 kereszteződés van; ehhez jön a rajt és a cél."
+          },
+          "line": {
+            "title": "Céllal csak 6 kereszteződés",
+            "setting": "Ugyanaz az út, keresés céllal.",
+            "reads": "Bast és mások: ha a becslés pontos, csak a legrövidebb utak kereszteződéseit nézi meg.",
+            "why": "A célzott keresést a legjobb esetben ellenőrzi. Pontosan egyezik.",
+            "step": "Egyenesen csak egy legrövidebb út van, és 5 háztömbnek 6 kereszteződése van."
+          },
+          "closed": {
+            "title": "Egy lezárás két háztömbbe kerül",
+            "setting": "Ugyanaz az út, a középső utca lezárva, egyenletes keresés.",
+            "reads": "Wikipédia: az utcák sakktábláján a távolság a legrövidebb út hossza az utcákon.",
+            "why": "A lezárás körüli kerülőt ellenőrzi: 7 háztömb, egyenként 500 m, 30 km/h-val 420 s. Pontosan egyezik.",
+            "step": "Aki ki akarja kerülni a lezárást, egy háztömböt oldalra megy, egyet vissza."
+          },
+          "rounds": {
+            "title": "690 s, egészen más módon",
+            "setting": "A kezdeti út: átmenő utak 80 km/h, folyóval.",
+            "reads": "Bast és mások leírják Bellman és Ford eljárását: semmit sem rendez, és körről körre javít minden időt.",
+            "why": "Dijkstra sorrendjét egy sorrend nélküli eljárással ellenőrzi. Pontosan egyezik."
+          },
+          "reduced": {
+            "title": "A cél, beszámítva az utcákba",
+            "setting": "Ugyanaz az út, átmenő utak 120 km/h, keresés céllal.",
+            "reads": "Wikipédia: a célzott keresés ugyanaz, mint Dijkstra keresése módosított utcaidőkkel.",
+            "why": "A célzott keresést ellenőrzi: a módosított idők, körről körre, sorrend nélkül javítva 540 s-ot adnak, mint az oldal. Pontosan egyezik."
+          },
+          "europe": {
+            "title": "Az összes kereszteződés nagyjából fele",
+            "setting": "Egyenletes keresés, átmenő utak 80 km/h, folyóval; 60 út átlaga.",
+            "reads": "Bast és mások, 2015: Nyugat-Európa 18,0 millió kereszteződéses úthálózatán Dijkstra keresése átlagosan 9 326 696 kereszteződést néz meg, ez 51,8 %.",
+            "why": "Azt ellenőrzi, megfelel-e a kis város: 48,0 %-ot ad, ez 7 %-kal kevesebb. 10 % megengedett, mert 60 út szór, és egy város nem földrész."
+          }
+        }
+      },
+      "symbols": {
+        "routefinder_N0": "cél nélkül megnézett kereszteződések",
+        "routefinder_N1": "céllal megnézett kereszteződések",
+        "routefinder_D": "háztömbök a rajttól a célig, egyenesen",
+        "routefinder_T": "a leggyorsabb út ideje, s",
+        "routefinder_l": "egy háztömb hossza, 500 m",
+        "routefinder_v0": "a mellékutcák sebessége, m/s",
+        "routefinder_tj": "legrövidebb idő a rajttól a j kereszteződésig, s",
+        "routefinder_ti": "legrövidebb idő a rajttól a szomszédos i kereszteződésig, s",
+        "routefinder_vij": "sebesség az i-ből j-be vezető utcán, m/s",
+        "routefinder_dr": "az i-ből j-be vezető utca módosított ideje, s",
+        "routefinder_d": "az i-ből j-be vezető utca ideje, s",
+        "routefinder_s": "a maradék becsült ideje i-től és j-től, s",
+        "routefinder_p": "a megnézett kereszteződések aránya, %",
+        "routefinder_N": "a háló összes kereszteződése"
+      }
+    }
+  }
+}

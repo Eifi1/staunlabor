@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "vocalfolds": {
+      "at": {
+        "paper": "Tartson két papírlapot egymás mellett, és fújjon közéjük. Összehúzódnak, nem szétnyílnak. Gyakran így magyarázzák a hangot is: a gégében két redő van, a hangszalagok, és a lélegzet közöttük áramlik át.",
+        "set": "Itt szemből látja a két redőt, felvágva és 200-szorosan lelassítva. Ön állítja be, mennyire nyom a lélegzet, milyen feszesek a redők, és milyen messze állnak egymástól. Az éleiket össze is ragaszthatja: ekkor a hang elnémul."
+      },
+      "view_folds": "A két hangszalag szemből, metszetben: alul a tüdő levegője nyom, minden redőnek van egy alsó és egy felső éle",
+      "view_trace": "Az alsó és a felső élek távolsága az utolsó 30 ezredmásodpercben",
+      "view_loop": "Az alsó élekre ható nyomás a távolságuk függvényében, egy rezgés alatt",
+      "scene": {
+        "mouth": "a száj felé",
+        "lungs": "levegő a tüdőből",
+        "width": "Az élek távolsága (mm)",
+        "last": "utolsó {{time}}",
+        "lower": "alsó élek",
+        "upper": "felső élek"
+      },
+      "chart": {
+        "push": "Nyomás az alsó éleken (vízoszlop-cm)",
+        "width": "Az alsó élek távolsága (mm)",
+        "out": "Kifelé: a rés nyílik",
+        "back": "Visszafelé: a rés záródik",
+        "none": "Nincs rezgés, nincs hurok"
+      },
+      "play": {
+        "title": "Szólaltassa meg a redőket",
+        "hint": "Ragassza össze az éleket, és nézze, hogyan hal el a rezgés. Engedje el őket újra. Aztán feszítse meg a redőket, vagy nyissa ki a rést, mint légzéskor.",
+        "edges": "Felső és alsó él",
+        "free": "szabad",
+        "locked": "összeragasztva",
+        "pressure": "A lélegzet nyomása (vízoszlop)",
+        "pressure_hint": "Ilyen magasra emelhetné ez a nyomás a vizet egy csőben. A források szokásos értéke 8 cm.",
+        "tension": "A redők feszessége",
+        "tension_hint": "Az 1 a források szokásos értéke. A feszesebb redők itt könnyebbek is: kétszeres feszesség, fele tömeg.",
+        "gap": "Rés nyugalomban",
+        "gap_hint": "Ennyire állnak egymástól a redők, mielőtt rezegnének. Kezdetben 0,36 mm, a források értéke.",
+        "pitch": "Hangmagasság",
+        "threshold": "Szükséges nyomás (vízoszlop)",
+        "widest": "Legnagyobb nyílás",
+        "shut": "Ennyi ideig zárt a rés",
+        "flow": "Átáramló levegő átlagosan",
+        "work": "Energia a levegőből, redőnként és rezgésenként",
+        "sound_hint": "A nyers hang közvetlenül a redők fölött, garat és száj nélkül: berregés.",
+        "caption": "A kifelé mutató nyilak azt mutatják, mennyire nyomja a levegő az alsó éleket. A redők alakja egyszerűsített.",
+        "trace_caption": "Szabad éleknél az alsók nyílnak és záródnak először. A nulla azt jelenti: az élek összeérnek.",
+        "status": {
+          "locked": "A két él egyként mozog. Ebben a modellben a levegő így semmit sem ad a redőknek, és minden rezgés elhal.",
+          "quiet": "Nincs hang: ekkora feszességnél és résnél a modellben legalább {{needs}} cm nyomás kell.",
+          "open": "Másodpercenkénti rezgések száma: {{pitch}}. A redők között mindig marad nyitott rés.",
+          "shut": "Másodpercenkénti rezgések száma: {{pitch}}. A redők minden alkalommal elzárják a rést."
+        }
+      },
+      "sweet": {
+        "answer": "Hogyan lesz tehát hang a torokban? Amint két redő kissé szétnyílik, a lélegzet tovább nyomja szét őket, azok visszarugóznak, méghozzá másodpercenként több mint százszor. A rés lökésekre szabdalja a lélegzetet, és ezek a lökések adják a hangot. Ezt az ütemet nem ideg diktálja. A levegő egymaga tartja fenn.",
+        "suction": "A papírlapok közötti szívás ezt még nem magyarázza meg. Ha a levegő ereje csak attól függne, hol vannak éppen a redők, kifelé pontosan annyira fékezné őket, amennyire visszafelé segíti. Összességében semmi sem maradna, és a súrlódás megállítaná a redőket. Ingo Titze hangkutató 2019-ben azt írta, hogy a téves magyarázat ennek ellenére tovább él.",
+        "lag": "A trükk a két él. A felső lemarad az alsó mögött, itt körülbelül egy nyolcad rezgéssel. Amikor a rés nyílik, felül szűkebb, a levegő feltorlódik és nyom. Amikor záródik, felül tágabb, és az alsó élekről eltűnik a nyomás. Így a redők kifelé nagyobb lökést kapnak, mint visszafelé, minden egyes rezgésnél.",
+        "caption": "A redői egy rezgése. A hurok területe azt az energiát jelzi, amelyet a levegőtől elvesznek. Összeragasztott éleknél nincs hurok.",
+        "balance": "A kezdeti értékekkel a levegő kifelé átlagosan 6,5 cm-rel nyom, visszafelé csak 0,1 cm-rel. Így minden redő rezgésenként 17,5 mikrojoule-t nyer, és ugyanennyit veszít a súrlódás miatt. Ezért marad a rezgés ugyanakkora. Összeragasztott éleknél minden alkalommal a harmadára csökken.",
+        "real": "Titze szerint a valódi toroknak van egy második segítője is: a redők fölötti levegőoszlop tehetetlen, és záródáskor maga is húzza őket. Ez a modellből hiányzik.",
+        "links": "Hogyan lesz a berregésből magánhangzós beszédhang:"
+      },
+      "model": {
+        "intro": "A modell Ina Steinecke és Hanspeter Herzel munkája (1995). Minden redő két egymás fölötti tömegből áll, mindkettő egy-egy rugón, és egy harmadik rugó köti össze őket. A bal és a jobb oldal egyforma. A levegő alulról jön, és a legszűkebb helyen sugárként válik el a redőktől.",
+        "push": "Ennyire nyomja a levegő az alsó éleket. Ha csak a felsők vannak zárva, ez a teljes nyomás. Ha a felsők feleannyira nyitottak, mint az alsók, akkor a háromnegyede. Ha ugyanannyira vagy jobban nyitottak, semmi sem marad. Amíg az alsó élek zárva vannak, a modell nem számol nyomással; ilyenkor a rugók nyitják ki a rést.",
+        "onset": "Legalább ekkora nyomás kell, hogy a rezgés ne haljon el: kétszeres feszességnél kétszer ennyi, kétszeres résnél szintén kétszer ennyi. Kezdetben ez 2,35 cm. Az embereknél a Wikipédia szerint körülbelül 2–3 cm kell. Ha a rés 3 mm-re nyitva áll, a modellben 19,6 cm kellene. Ezért tud nyitott redőkkel hang nélkül lélegezni.",
+        "pitch": "A kezdeti értékekkel a redők másodpercenként 136-szor rezegnek. A férfihangok átlagosan 125 Hz, a női hangok 210 Hz körül vannak. A modell akkor éri el a 210 Hz-et, ha a feszességet 1,57-re állítja. A testben a rövidebb és vékonyabb redők az ok; ezek könnyebbek is. A nagyobb nyomás csak kissé emeli a hangot, itt centiméterenként 1,4 Hz-cel. Embereknél egy forrás szerint ez 3–5 Hz, valószínűleg azért, mert a nyomás a redőket is megnyújtja.",
+        "sources": "Az egyenletek és az értékek két szabadon olvasható munkából származnak: Zhang és társai (2018), valamint Robertson és társai (2016). Magából az 1995-ös cikkből csak az összefoglalót olvastuk."
+      },
+      "computed": {
+        "intro": "Egy redőt négy szám ír le: hol van a két éle, és milyen gyorsan mozognak. Két csatolt egyenlet mondja meg a folytatást.",
+        "system": "A levegő az alsó tömeget nyomja, a felsőt nem. Mindkettőt rugók és súrlódás fékezik, a közös rugó pedig egymás felé húzza őket. Ahol az élek összeérnek, egy háromszor olyan merev rugó is belép, amely szétnyomja őket.",
+        "steps": "Az oldal legfeljebb 0,025 ms-os kis lépésekben oldja meg az egyenleteket, Runge és Kutta módszerével. Minden változtatás után előre fél másodpercig hagyja rezegni a redőket, nagyobb feszességnél rövidebb ideig, majd egyetlen rezgést mér ki: ebből adódik a hangmagasság, a nyílás és az energia.",
+        "scale": "Az egyenletekben van egy rövidítés: kétszeres feszességnél és kétszeres nyomásnál ugyanaz a mozgás pontosan kétszer olyan gyors. És csak az számít, mekkora a nyomás a feszesség és a rés szorzatához képest. Ezért a szükséges nyomáshoz egyetlen állandó szám elég; ezt egyszer határoztuk meg a számításból.",
+        "sound": "A hanghoz az oldal kiszámítja, milyen gyorsan változik a légáram, és ezt az alaphangra és 23 felhangra bontja. Az alaphang a legerősebb.",
+        "left_out": "Nincs a modellben: a redők fölötti és alatti levegő a maga rezonanciájával, hogy a redők réteges, feszes szalagok, és fel-le is mozognak, a levegő súrlódása, valamint a bal és a jobb oldal kis eltérései."
+      },
+      "symbols": {
+        "p1": "nyomás az alsó éleken",
+        "p": "a lélegzet nyomása",
+        "wmin": "a redők közötti legszűkebb hely",
+        "w1": "az alsó élek távolsága",
+        "pmin": "szükséges nyomás, vízoszlopban",
+        "c": "állandó szám a számításból, 6,53",
+        "Q": "a redők feszessége, 1 a forrásokban",
+        "w0": "rés nyugalomban",
+        "x": "az alsó és a felső él kitérése a nyugalmi helyzetből",
+        "m": "alsó és felső tömeg, 0,125 és 0,025 g",
+        "k": "az alsó és a felső tömeg rugója, 80 és 8 N/m",
+        "kc": "a két tömeg közötti rugó, 25 N/m",
+        "r": "mindkét tömeg súrlódása, 0,02 kg/s",
+        "L": "a redők hossza, 14 mm",
+        "d": "az alsó tömeg magassága, 2,5 mm"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "vocalfolds_p1": "nyomás az alsó éleken",
+        "vocalfolds_p": "a lélegzet nyomása",
+        "vocalfolds_wmin": "a redők közötti legszűkebb hely",
+        "vocalfolds_w1": "az alsó élek távolsága",
+        "vocalfolds_pmin": "szükséges nyomás, vízoszlopban",
+        "vocalfolds_c": "állandó szám a számításból, 6,53",
+        "vocalfolds_Q": "a redők feszessége, 1 a forrásokban",
+        "vocalfolds_w0": "rés nyugalomban",
+        "vocalfolds_m": "alsó és felső tömeg, 0,125 és 0,025 g",
+        "vocalfolds_k": "az alsó és a felső tömeg rugója, 80 és 8 N/m",
+        "vocalfolds_L": "a redők hossza, 14 mm",
+        "vocalfolds_f": "hangmagasság, rezgések másodpercenként",
+        "vocalfolds_T": "egy rezgés ideje",
+        "vocalfolds_U": "légáram",
+        "vocalfolds_rho": "a levegő sűrűsége 37 °C-on, 1,138 kg/m³",
+        "vocalfolds_x": "kitérés egy rezgés után",
+        "vocalfolds_x0": "kezdeti kitérés, 0,1 mm",
+        "vocalfolds_gamma": "milyen gyorsan hal el a rezgés",
+        "vocalfolds_r": "egy tömeg súrlódása, 0,02 kg/s; kettő osztva a tömeg kétszeresével"
+      },
+      "cases": {
+        "vocalfolds": {
+          "onset": {
+            "title": "A szükséges nyomás: 2–3 cm",
+            "setting": "Feszesség 1, rés 0,36 mm, szabad élek. A nyomás 2,5 cm, épp fölötte.",
+            "reads": "A szükséges nyomást.",
+            "why": "Azt ellenőrzi, hogy a modell olyan nyomásnál kezd-e szólni, amilyen az embereknek kell. Az összehasonlítás a tartomány közepével történik; maga a tartomány a tűrés."
+          },
+          "man": {
+            "title": "Egy férfihang: körülbelül 125 Hz",
+            "setting": "A kezdeti értékek: 8 cm nyomás, feszesség 1, rés 0,36 mm.",
+            "reads": "A hangmagasságot.",
+            "why": "Azt ellenőrzi, hogy a források tömegei és rugói emberi hangmagasságot adnak-e. A 125 Hz sok férfi átlaga, a modell egyetlen redő; ezért tág a tűrés."
+          },
+          "push": {
+            "title": "Felül feleannyira nyitva: a nyomás háromnegyede",
+            "setting": "8 cm nyomás. Az alsó élek 1 mm-re, a felsők 0,5 mm-re vannak egymástól.",
+            "reads": "Azt a nyomást, amelyet az oldal ebben a pillanatban az alsó élekre számít.",
+            "why": "Bernoulli törvényét ellenőrzi a résben: ahol a levegő gyorsabban áramlik, ott kisebb a nyomása."
+          },
+          "flow": {
+            "title": "Levegő egy milliméteren át: 0,52 liter másodpercenként",
+            "setting": "8 cm nyomás. A legszűkebb hely 1 mm széles és 14 mm hosszú.",
+            "reads": "Azt a légáramot, amelyet az oldal ebben a pillanatban számít.",
+            "why": "A résben lévő sugarat ellenőrzi. Sebessége 37 m/s; egy rezgésre átlagolva kevesebb folyik át, mert a rés többnyire szűkebb."
+          },
+          "fade": {
+            "title": "Összeragasztott élek: egy rezgés után egyharmad marad",
+            "setting": "Összeragasztott élek, feszesség 1. Kezdetben mindkét él 0,1 mm-re van kitérítve.",
+            "reads": "Egy él kitérését pontosan egy rezgés után.",
+            "why": "A számítás lépéseit egy képlettel ellenőrzi: összeragasztott éleknél a redő egyszerű csillapított rugó.",
+            "step": "A két tömeg együtt 0,15 g, a két rugó 88 N/m. Kétszer 0,02 kg/s súrlódás osztva a tömeg kétszeresével 133 másodpercenként. Egy rezgés 8,33 ms. A kitevő 1,11, így a 0,1 mm-ből 0,0329 mm lesz."
+          },
+          "double": {
+            "title": "Kétszeres feszesség, kétszeres nyomás: kétszer olyan magas",
+            "setting": "16 cm nyomás és 2-es feszesség, összevetve 8 cm-rel és 1-gyel. A rés 0,36 mm marad.",
+            "reads": "A hangmagasságot, osztva a kezdetivel.",
+            "why": "Azt ellenőrzi, hogyan számít bele a feszesség: merevebbé teszi a rugókat és könnyebbé a tömegeket.",
+            "step": "A kétszeres rugók és a fele tömegek négyszer akkora gyorsulást adnak, a súrlódás fele tömegen kétszer akkorát. Fele idő alatt ez ugyanaz a mozgás, ha a nyomás is kétszeres."
+          }
+        }
+      }
+    }
+  }
+}

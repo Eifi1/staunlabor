@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "oberth": {
+      "view_flight": "Deux sondes tombent autour d’une planète sur la même trajectoire. L’une allume son moteur au point le plus bas, l’autre plus tard ; ensuite leurs chemins se séparent.",
+      "view_wait": "Courbe : la vitesse au loin selon le temps que la sonde attend après le point le plus bas avant d’allumer",
+      "view_energy": "Barres : l’énergie que la sonde et le gaz gagnent ou perdent à l’allumage, au point le plus bas, plus tard et loin de toute planète",
+      "at": {
+        "fall": "Deux sondes identiques viennent de très loin et tombent autour de la Terre sur la même trajectoire. Plus elles descendent, plus elles vont vite. Ensuite elles remontent et ralentissent.",
+        "you": "Chacune a du carburant pour une seule poussée brève. L’une allume au point le plus bas. C’est vous qui décidez quand l’autre allume. Laquelle est la plus rapide à la fin ?"
+      },
+      "play": {
+        "title": "Choisissez le moment",
+        "hint": "Faites allumer votre sonde plus tôt ou plus tard. La poussée est toujours la même pour les deux.",
+        "caption": "L’anneau montre où une sonde a allumé son moteur. La planète et les trajectoires sont à l’échelle, les sondes sont bien trop grandes.",
+        "planet": "Planète",
+        "earth": "Terre",
+        "jupiter": "Jupiter",
+        "wait": "Attente après le point le plus bas",
+        "wait_hint": "Zéro signifie que votre sonde allume au point le plus bas, comme l’autre.",
+        "push": "Poussée",
+        "push_hint": "Le carburant accélère une sonde d’autant, où qu’elle allume.",
+        "now_deep": "Allume au point le plus bas",
+        "now_late": "Votre sonde",
+        "fly": "Voler",
+        "radii": "rayons de la planète",
+        "fuel_note": "pour chaque kilogramme qui continue",
+        "tile_deep": "Au loin : allumée en bas",
+        "tile_late": "Au loin : votre sonde",
+        "tile_burn_speed": "Votre vitesse avant l’allumage",
+        "tile_burn_radii": "Votre distance à l’allumage, depuis le centre",
+        "tile_ahead": "Distance de l’autre à ce moment",
+        "tile_fuel": "Carburant",
+        "status": {
+          "together": "Les deux allument au point le plus bas. Au loin, il leur reste {{deep}} km/s, soit {{times}} fois la poussée de {{push}} km/s.",
+          "late": "Votre sonde allume {{minutes}} minutes après le point le plus bas. Au loin, il lui reste {{late}} km/s, à l’autre {{deep}} km/s."
+        }
+      },
+      "chart": {
+        "axis_speed": "Vitesse au loin, km/s",
+        "axis_wait": "Attente, minutes",
+        "alone": "sans planète : {{speed}}",
+        "caption": "La vitesse qui reste au loin selon l’attente. En pointillé : la même poussée dans l’espace vide, loin de toute planète."
+      },
+      "energy": {
+        "deep": "Au point le plus bas",
+        "late": "{{minutes}} minutes plus tard",
+        "free": "Loin de toute planète",
+        "probe": "Sonde",
+        "gas": "Gaz"
+      },
+      "model": {
+        "intro": "Les sondes viennent de si loin qu’elles y étaient presque immobiles. Toute leur vitesse vient de la chute. Elle suffit juste pour repartir tout à fait, et sans poussée il ne resterait rien au loin.",
+        "fall": "Voici la vitesse d’une sonde à la distance r du centre de la planète. C’est aussi la vitesse de libération à cet endroit. Elle est la plus grande près de la planète.",
+        "gain": "Voici l’énergie de mouvement que chaque kilogramme de la sonde gagne avec la poussée. La première partie contient la vitesse v : qui va déjà vite gagne plus d’énergie avec la même poussée.",
+        "example": "L’énergie de mouvement croît avec le carré de la vitesse. Passer de 10 à 11 km/s demande donc 21 fois plus d’énergie que passer de 0 à 1 km/s.",
+        "far": "Pendant l’éloignement, la planète reprend exactement l’énergie qu’elle a donnée à la sonde dans sa chute. Le gain dû à la poussée reste. Il fixe la vitesse au loin.",
+        "numbers": "À 300 km au-dessus de la Terre, la sonde va à 10,9 km/s. Une poussée de 2,7 km/s lui laisse 8,1 km/s au loin, trois fois plus. Deux heures plus tard, elle ne va plus qu’à 4,5 km/s, et la même poussée lui laisse 5,6 km/s.",
+        "jupiter": "Près de Jupiter, l’effet est plus fort, car on y tombe plus vite. Si la sonde atteint 50 km/s, une poussée de 5 km/s devient 22,9 km/s au loin.",
+        "slingshot_link": "Aller plus vite sans carburant, parce que la planète elle-même se déplace :",
+        "staging_link": "Combien de poussée une fusée peut fournir :"
+      },
+      "computed": {
+        "barker": "Voici le temps écoulé depuis le point le plus bas quand la sonde est à la distance r. La page résout l’équation pour D et sait ainsi où est votre sonde après l’attente.",
+        "hyperbola": "Après la poussée, la trajectoire est une hyperbole. La grandeur auxiliaire H dit où la sonde s’y trouve. La page trouve H en améliorant une estimation jusqu’à ce que l’équation soit vérifiée.",
+        "fuel": "En haut : le carburant pour chaque kilogramme qui continue. En bas : l’énergie du jet se partage entre la sonde et le gaz. Ce que la sonde reçoit en plus manque au gaz.",
+        "constants": "Le gaz quitte la tuyère à 4,44 km/s, comme au moteur principal de la navette spatiale dans le vide. La Terre est contournée à 300 km d’altitude, Jupiter là où la sonde atteint 50 km/s.",
+        "left_out": "Dans le modèle, la poussée ne prend aucun temps. En réalité, un moteur brûle pendant des minutes, et la sonde remonte déjà. L’air, le Soleil, les lunes et l’aplatissement des planètes sont aussi laissés de côté."
+      },
+      "sweet": {
+        "answer": "Une fusée qui veut s’éloigner le plus vite possible doit allumer là où elle va le plus vite, donc au point le plus bas de sa trajectoire. Le même carburant lui apporte là le plus d’énergie. C’est l’effet Oberth, du nom du pionnier des fusées Hermann Oberth. Pour d’autres buts, comme incliner l’orbite, un autre endroit convient mieux.",
+        "question": "Le même carburant et pourtant plus d’énergie : d’où vient-elle ? Les barres montrent qui gagne et qui perd à l’allumage.",
+        "caption": "Gain et perte à l’allumage, en mégajoules pour chaque kilogramme qui continue. Terre, poussée de 2,7 km/s. Les deux barres font toujours ensemble 8,2 MJ.",
+        "gas": "Le carburant fournit partout autant, 8,2 MJ. Mais tout en bas, la sonde gagne 33,1 MJ, quatre fois plus. C’est le gaz qui paie le reste. Comme carburant, il est tombé avec la sonde et allait aussi vite. Éjecté vers l’arrière, il perd de la vitesse et ne peut plus quitter la Terre. La planète ne donne rien.",
+        "limits": "Cela ne marche qu’avec un moteur puissant. Un moteur faible, ionique par exemple, met si longtemps à donner la même poussée que la sonde est depuis longtemps remontée et lente."
+      },
+      "symbols": {
+        "v": "vitesse de la sonde avant la poussée",
+        "GM": "constante de gravitation fois masse de la planète",
+        "r": "distance au centre de la planète",
+        "dE": "énergie gagnée par la sonde, par kilogramme",
+        "dv": "poussée : ce que la sonde gagne en vitesse",
+        "vinf": "vitesse au loin",
+        "t": "temps depuis le point le plus bas",
+        "q": "distance au point le plus bas, depuis le centre",
+        "D": "grandeur auxiliaire pour la place sur la trajectoire, 0 au point le plus bas",
+        "H": "grandeur auxiliaire pour la place sur l’hyperbole",
+        "e": "excentricité : l’ouverture de l’hyperbole",
+        "a": "demi-axe de l’hyperbole",
+        "tau": "temps depuis le point de l’hyperbole le plus proche de la planète",
+        "m": "carburant par kilogramme qui continue",
+        "u": "vitesse du gaz, vue de la sonde",
+        "Egas": "énergie gagnée par le gaz, par kilogramme de sonde ; négative s’il en perd"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oberth": {
+          "jupiter": {
+            "title": "Jupiter : 5 deviennent 22,9 km/s",
+            "setting": "Jupiter, les deux allument au point le plus bas, poussée de 5 km/s.",
+            "reads": "La vitesse au loin si la sonde, à 50 km/s, gagne 5 km/s.",
+            "why": "Vérifie la vitesse au loin sur l’exemple de la source. Elle donne trois chiffres, d’où les 0,2 pour cent admis."
+          },
+          "escape": {
+            "title": "À 300 km au-dessus de la Terre : 10,93 km/s",
+            "setting": "Terre, les deux allument au point le plus bas, poussée de 2,7 km/s.",
+            "reads": "La vitesse de la sonde en chute au point le plus bas.",
+            "why": "Vérifie la chute seule. C’est la vitesse de libération à cette altitude, telle que la source la donne."
+          },
+          "climbed": {
+            "title": "Après deux heures : 6,23 rayons terrestres",
+            "setting": "Terre, votre sonde attend 120 minutes.",
+            "reads": "Le temps donne A et B, ceux-ci l’angle depuis le point le plus bas, et cet angle la distance au centre de la Terre.",
+            "why": "Vérifie où la sonde allume, par une autre voie que la page, qui calcule avec D et non avec l’angle."
+          },
+          "gain": {
+            "title": "Allumée en bas : 33,2 MJ par kilogramme",
+            "setting": "Terre, les deux allument au point le plus bas, poussée de 2,7 km/s.",
+            "reads": "L’énergie gagnée, d’après la vitesse et la poussée.",
+            "why": "Vérifie le gain avec la vitesse de la source, 10,93 km/s. Elle est arrondie, d’où un petit écart."
+          },
+          "gas": {
+            "title": "Le gaz perd 24,9 MJ",
+            "setting": "Terre, les deux allument au point le plus bas, poussée de 2,7 km/s.",
+            "reads": "Chaque petite bouffée de gaz est plus lente, de u, que la sonde à ce moment. Sa perte d’énergie de mouvement est additionnée sur toute la poussée.",
+            "why": "Vérifie que le gaz paie ce que la sonde gagne au-delà de ce que fournit le carburant.",
+            "step": "La poussée est découpée en 20 000 petites bouffées. Pour chacune, on calcule l’énergie avant et après. La page fait l’inverse : énergie du jet moins gain de la sonde."
+          },
+          "ahead": {
+            "title": "L’autre est déjà à 10,73 rayons terrestres",
+            "setting": "Terre, votre sonde attend 120 minutes, poussée de 2,7 km/s.",
+            "reads": "La gravitation de Newton : la planète attire avec une force qui diminue comme le carré de la distance.",
+            "why": "Vérifie la trajectoire après la poussée, l’hyperbole et son équation du temps.",
+            "step": "Le vol est calculé depuis le point le plus bas en 20 000 pas avec la loi de Newton, sans hyperbole. Après deux heures, on relève la distance."
+          }
+        }
+      },
+      "symbols": {
+        "oberth_v": "vitesse de la sonde avant la poussée",
+        "oberth_dv": "poussée : ce que la sonde gagne en vitesse",
+        "oberth_GM": "constante de gravitation fois masse de la planète",
+        "oberth_q": "distance au point le plus bas, depuis le centre",
+        "oberth_vinf": "vitesse au loin",
+        "oberth_r": "distance au centre de la planète",
+        "oberth_t": "temps depuis le point le plus bas",
+        "oberth_dE": "énergie gagnée par la sonde, par kilogramme",
+        "oberth_Egas": "énergie gagnée par le gaz, par kilogramme de sonde ; négative s’il en perd",
+        "oberth_u": "vitesse du gaz, vue de la sonde",
+        "oberth_AB": "grandeurs auxiliaires",
+        "oberth_nu": "angle depuis le point le plus bas, vu de la planète",
+        "oberth_w": "part de la poussée déjà donnée",
+        "oberth_place": "position de la sonde, depuis le centre de la planète"
+      }
+    }
+  }
+}

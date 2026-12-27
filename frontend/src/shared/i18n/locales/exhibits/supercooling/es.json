@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "supercooling": {
+      "at": {
+        "tubes": "En un baño frío hay diez tubitos de vidrio con agua muy pura. El baño está bajo cero, el agua también, y aun así es líquida: está sobreenfriada. Si se golpea un tubito así, a menudo lo atraviesan al instante agujas de hielo.",
+        "page": "Aquí usted enfría o calienta el baño, golpea, echa un grano de hielo o espera una hora. Cuánto aguarda el agua se midió en un tubito de 0,2 ml, congelado y descongelado más de 290 veces. Desde −3,15 °C hacia abajo, aquí un golpe funciona siempre; así lo hemos fijado."
+      },
+      "view_rack": "Diez tubitos de vidrio en un baño frío: azules mientras el agua es líquida, llenos de agujas cuando hay hielo",
+      "view_chance": "La probabilidad de hielo en una hora según la temperatura del baño: dos curvas empinadas, la del yoduro de plata hacia −5 °C, la del agua pura hacia −12 °C; un punto muestra el baño",
+      "view_seed": "El menor germen de hielo que crece, según la temperatura: unos 54 nm a −1 °C, 6,7 nm a −8 °C, algo más de 3 nm a −16 °C",
+      "scene": {
+        "bath": "Baño: {{cold}} °C",
+        "clock": "{{minutes}} min de espera",
+        "liquid": "Líquidos: {{still}}, a {{cold}} °C",
+        "frozen": "Congelados: {{iced}}, a 0 °C, {{ice}} % de hielo",
+        "no_ice": "Congelados: ninguno"
+      },
+      "chart": {
+        "axis_bath": "baño, °C",
+        "axis_chance": "probabilidad de hielo en una hora, por tubito",
+        "axis_seed": "menor germen que crece: radio en nm",
+        "iodide": "con yoduro de plata",
+        "glass": "agua pura",
+        "grows": "germen mayor: crece",
+        "melts": "se funde",
+        "caption": "Con qué facilidad se congela un tubito por sí solo, en el modelo: en dos o tres grados pasa de casi nunca a casi seguro. Lo medido va de unos −4 a −7 °C con yoduro de plata y de −12 a −15 °C sin él; lo demás es la fórmula prolongada.",
+        "seed_caption": "Bajo la curva un germen vuelve a fundirse, por encima crece. Cuanto más fría el agua, más pequeño puede ser."
+      },
+      "play": {
+        "title": "Golpee el agua fría",
+        "hint": "Golpee primero a −8 °C. Deje luego correr una hora sin golpear y enfríe el baño paso a paso.",
+        "caption": "La hora pasa en 15 segundos. Cuantas más agujas, mayor la parte de hielo; el dibujo no muestra a qué velocidad crece de verdad el hielo, ni que después el baño congela poco a poco esos tubitos por completo.",
+        "tap": "Golpear",
+        "ice": "Grano de hielo",
+        "water": "En el tubito",
+        "glass": "agua pura",
+        "iodide": "con yoduro de plata",
+        "below": "Grados bajo cero",
+        "below_hint": "Así de fríos están el baño y el agua. 8 significa −8 °C.",
+        "chance": "Probabilidad de hielo en una hora, por tubito",
+        "seed": "Menor germen que crece: radio",
+        "molecules": "Moléculas en ese germen, unas",
+        "ice_tile": "Hielo justo tras congelarse",
+        "status": {
+          "start": "Diez tubitos a −{{below}} °C, todos líquidos. Golpee, o deje correr la hora.",
+          "liquid": "Tras {{minutes}} min a −{{below}} °C los diez siguen líquidos.",
+          "some": "Tras {{minutes}} min a −{{below}} °C, congelados por sí solos: {{frozen}} de diez.",
+          "all": "Los diez se congelaron por sí solos. Cada uno se calentó a 0 °C, y el {{ice}} % de su agua es hielo.",
+          "tap": "Un golpecito, y hay hielo en los diez. Se han calentado de −{{below}} a 0 °C, y el {{ice}} % del agua es hielo.",
+          "ice": "Un grano de hielo en cada tubito, y en los diez crece hielo. Se han calentado de −{{below}} a 0 °C, y el {{ice}} % del agua es hielo.",
+          "weak": "Ha golpeado y no pasa nada: por encima de −{{limit}} °C esta página no deja que un golpe actúe. Un grano de hielo actúa siempre."
+        }
+      },
+      "model": {
+        "intro": "El hielo necesita un comienzo: un germen de muchos miles de moléculas, calculado aquí como una esfera; cuántas hacen falta depende del frío. Su interior ahorra energía, pues bajo cero el hielo es el estado más favorable. Su superficie la cuesta. En un germen pequeño pesa más la superficie.",
+        "energy": "Lo que cuesta un germen en energía: su superficie por su precio, menos su volumen por la ganancia. La ganancia crece con los grados bajo cero.",
+        "critical": "La cima de este monte de energía: el radio a partir del cual un germen crece, y la energía hasta allí.",
+        "critical_numbers": "A −8 °C son 6,7 nm, unas 39 000 moléculas, y el monte es unas 1500 veces la energía térmica: en medio del agua un germen así no se forma nunca. Se calcula con 0,030 J/m²; las mediciones están entre 0,025 y 0,035, es decir, el radio entre 5,6 y 7,8 nm.",
+        "rate": "Con qué frecuencia por segundo se congela un tubito, y la probabilidad de que haya ocurrido hasta el tiempo t. Sobre una superficie solo queda la parte f del monte.",
+        "measured": "Por eso el hielo empieza en el vidrio o en un cristal. En 2002 Heneghan, Wilson y Haymet dejaron congelar el mismo tubito con 0,2 ml de agua pura 294 veces, y 354 veces con un cristal de yoduro de plata. P y f son números de ajuste, no intentos contados. Salen de dos tiempos de espera leídos en las curvas de los investigadores: con yoduro de plata el agua espera de media 4100 s a −4,8 °C y 770 s a −5,6 °C. Sin el cristal vale lo mismo 7,65 grados más abajo.",
+        "rate_numbers": "Así, todo cambia deprisa: en el modelo el agua pura se congela en una hora con un 2 % de probabilidad a −11 °C, un 26 % a −12 °C y un 94 % a −13 °C. A −8 °C esperaría, según el cálculo, unos 80 000 años. Eso es la fórmula llevada mucho más allá de lo medido, no una promesa: basta una mota de polvo para que vaya más rápido.",
+        "ice": "Cuánto se vuelve hielo de inmediato: el agua que se congela desprende calor. El hielo crece hasta que ese calor ha llevado el resto a 0 °C. Desde −8 °C es entonces hielo una décima parte; de golpe y por completo solo se congelaría el agua a −79 °C.",
+        "tap": "El golpe no se calcula, se fija: aquí actúa siempre desde −3,15 °C hacia abajo. En experimentos antiguos que Claudia Marcolli reunió en 2017, choques y sacudidas congelaron agua hasta a −3 °C. Cómo lo hacen es objeto de debate; quizá el choque estira el agua por un instante, o en ella se colapsan pequeñas burbujas."
+      },
+      "computed": {
+        "closed": "Todo se deduce directamente de las fórmulas, sin pasos de tiempo. Las dos incógnitas P y f se fijan para cada agua de modo que la curva pase por las dos esperas leídas.",
+        "draw": "La página sortea cuándo se congela un tubito: en cada instante la probabilidad es la misma, por mucho que lleve esperando. Al reiniciar se vuelve a sortear.",
+        "cooled": "Queda una discrepancia. Los investigadores enfriaron el agua de forma constante, 1,08 grados por minuto, y de ahí calcularon las curvas de temperatura fija. La mitad estaba congelada a −13,78 °C, y con yoduro de plata a −6,13 °C. Si calculamos hacia atrás con los tiempos de espera leídos, salen −14,9 y −7,7 °C. No sabemos por qué.",
+        "left_out": "Se deja fuera: el polvo, otros recipientes y cantidades mayores de agua, que suelen congelarse antes; que la capacidad calorífica y la superficie cambian algo con el frío; a qué velocidad crece el hielo; y la lenta congelación completa posterior."
+      },
+      "sweet": {
+        "trick": "Sí: el agua puede seguir líquida bajo cero mientras le falte un comienzo. Cero grados es la temperatura a la que el hielo se funde. Para que el agua se congele tiene que haber antes un germen, y uno demasiado pequeño es casi solo superficie y vuelve a fundirse, incluso bajo cero. A −1 °C debe tener 54 nm de radio; a −8 °C, todavía 6,7 nm.",
+        "help": "Un grano de hielo visible es de sobra lo bastante grande y ahorra la espera. En algunas superficies, como el yoduro de plata, un germen se forma mucho más fácilmente. Por eso la misma agua se congela con él unos ocho grados más caliente. El agua del grifo y la lluvia casi siempre contienen algo en lo que empieza el hielo; Wikipedia da −5 °C o más para agua con impurezas.",
+        "tenth": "Tras el golpe el tubito está más caliente que antes. El agua desprende calor al congelarse, y desde −8 °C basta para llevarlo todo a 0 °C en cuanto una décima parte es hielo. Más se congela solo cuando el baño se lleva ese calor.",
+        "to_crystalgrow": "El mismo obstáculo tiene un cristal de sal en su disolución:",
+        "to_heatpack": "Una almohadilla que se usa por ese calor:",
+        "to_lakefreeze": "Cómo sigue en un lago en invierno:"
+      },
+      "symbols": {
+        "dG": "energía que cuesta un germen",
+        "r": "radio del germen",
+        "gamma": "precio de la superficie entre hielo y agua, 0,030 J/m²",
+        "dg": "ganancia por volumen de hielo",
+        "L": "calor que se libera al congelarse, 333 550 J/kg",
+        "rho": "densidad del hielo, 916,7 kg/m³",
+        "dT": "grados bajo cero",
+        "Tm": "temperatura de fusión, 273,15 K",
+        "rc": "radio desde el que un germen crece",
+        "dGc": "altura del monte de energía",
+        "kT": "energía térmica, a −8 °C 3,66·10⁻²¹ J",
+        "t": "tiempo de espera",
+        "x": "parte que se vuelve hielo",
+        "c": "capacidad calorífica del agua, 4217,6 J/(kg·K)",
+        "k": "tasa a la que se congela un tubito",
+        "P": "un número por segundo, ajustado a la medición",
+        "f": "parte del monte que queda en la superficie: en el vidrio 1/44, en el yoduro de plata 1/665, aprox.",
+        "p": "probabilidad de que ya esté congelado"
+      }
+    },
+    "checks": {
+      "cases": {
+        "supercooling": {
+          "middle": {
+            "title": "Entre los puntos de apoyo: 13,9 % aún líquido",
+            "setting": "Con yoduro de plata, 5,1 grados bajo cero.",
+            "reads": "Heneghan y otros 2002, figura 4, la curva de 5,1 K: tras 4000 s queda un 13,9 % líquido, leído en la figura.",
+            "why": "Comprueba la forma de la curva entre las dos esperas con las que se ajusta. La página da 13,5 %."
+          },
+          "held": {
+            "title": "Una hora a −4,9 °C: 38 % aún líquido",
+            "setting": "Con yoduro de plata, 4,9 grados bajo cero.",
+            "reads": "Heneghan y otros 2002: 248 ensayos a 4,9 ± 0,1 K bajo cero; tras 3600 s un 38,3 % seguía líquido, leído en la figura.",
+            "why": "Comprueba el modelo con ensayos contados. La página da 32 %. Una décima de grado importa mucho: a −4,8 °C sería 42 %, a −5,0 °C 24 %; de ahí la tolerancia."
+          },
+          "cooled": {
+            "title": "Enfriada de forma constante: la mitad congelada a −13,78 °C",
+            "setting": "Agua pura, 13,8 grados bajo cero.",
+            "reads": "Heneghan y otros 2002: enfriando 1,08 grados por minuto, la mitad estaba congelada a 13,78 ± 1,4 K bajo cero.",
+            "why": "Calcula hacia atrás hasta la medición de la que los investigadores obtuvieron sus curvas: se suman las tasas de la página durante el enfriamiento. El modelo da 14,9 K, 1,1 grados de más; con yoduro de plata 7,7 en vez de 6,13 K, 1,6 grados de más."
+          },
+          "radius": {
+            "title": "Germen a −15 °C: 4 nm de radio",
+            "setting": "Agua pura, 15,0 grados bajo cero.",
+            "reads": "Sanz y otros 2013: en una simulación de moléculas de agua una a una, el germen crítico 15 K bajo la fusión tiene 4 nm de radio.",
+            "why": "Comprueba el tamaño del germen con un cálculo que no usa nuestra fórmula. La página da 3,57 nm; el 4 está redondeado a una cifra y el precio de la superficie en esa simulación es exacto al 10 %."
+          },
+          "hill": {
+            "title": "El monte a −8 °C: 1541 veces la energía térmica",
+            "setting": "Agua pura, 8,0 grados bajo cero.",
+            "reads": "Wikipedia da la altura del monte sin pasar por el radio, y el calor de fusión; el precio de la superficie está en Heneghan y otros.",
+            "why": "Comprueba la altura del monte por un segundo camino. Exacto salvo redondeo.",
+            "step": "Δg = 333 550 · 916,7 · 8 / 273,15 = 8,96·10⁶ J/m³. Entonces 16π · 0,030³ / (3 · (8,96·10⁶)²) = 5,64·10⁻¹⁸ J, que entre 3,66·10⁻²¹ J da 1541."
+          },
+          "ice": {
+            "title": "Desde −8 °C: 10,1 % de hielo",
+            "setting": "Agua pura, 8,0 grados bajo cero.",
+            "reads": "Wikipedia da el calor de fusión, 333,55 kJ/kg, y la capacidad calorífica del agua a 0 °C, 4,2176 J/(g·K).",
+            "why": "Comprueba el balance de calor tras congelarse: lo que se libera frente a lo que calienta el agua.",
+            "step": "Para calentarse 8 grados, un kilogramo necesita 4,2176 · 8 = 33,7 kJ. Dividido por 333,55 kJ por kilogramo de hielo, es un 10,1 %."
+          }
+        }
+      },
+      "symbols": {
+        "supercooling_t": "tiempo de espera",
+        "supercooling_dT": "grados bajo cero",
+        "supercooling_L": "calor que se libera al congelarse, 333 550 J/kg",
+        "supercooling_r": "radio desde el que un germen crece",
+        "supercooling_dG": "altura del monte de energía",
+        "supercooling_kT": "energía térmica, a −8 °C 3,66·10⁻²¹ J",
+        "supercooling_gamma": "precio de la superficie entre hielo y agua, 0,030 J/m²",
+        "supercooling_dg": "ganancia por volumen de hielo",
+        "supercooling_rho": "densidad del hielo, 916,7 kg/m³",
+        "supercooling_x": "parte que se vuelve hielo",
+        "supercooling_c": "capacidad calorífica del agua, 4217,6 J/(kg·K)",
+        "supercooling_u": "parte aún líquida"
+      }
+    }
+  }
+}

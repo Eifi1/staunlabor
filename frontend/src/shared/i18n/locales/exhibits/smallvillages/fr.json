@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "smallvillages": {
+      "view": "Cent écoles par taille, chacune avec la part d’élèves qui ont réussi, et l’entonnoir du hasard",
+      "axes": {
+        "passed": "réussite, en %",
+        "size": "Élèves, écoles par ordre de taille"
+      },
+      "at": {
+        "league": "Cent écoles passent chaque année le même test. Ici, chaque élève réussit avec la même chance, 60 sur 100. Aucune école n’est donc meilleure qu’une autre. Il y a pourtant un classement.",
+        "do": "Laissez passer des années et regardez d’où viennent les dix meilleures et les dix dernières. Qu’est-ce qui change si toutes les écoles ont la même taille ? Et si certaines sont vraiment meilleures ?"
+      },
+      "play": {
+        "title": "Cent écoles, un test",
+        "hint": "Une fois lancé, les années passent, d’abord une à une, puis à plus grands pas. Touchez une école pour la choisir.",
+        "caption": "Chaque marque est une école. Triangles vers le haut : les dix meilleures de l’année ; vers le bas : les dix dernières. L’anneau montre l’école choisie. Entre les lignes en tirets, dans l’entonnoir, se trouvent presque toutes les écoles tant que seul le hasard les distingue.",
+        "next": "Un an de plus",
+        "smallest": "Plus petite école",
+        "smallest_hint": "La plus grande a toujours 1000 élèves, les autres se situent entre les deux. Tout à droite, toutes ont la même taille.",
+        "pupils": "élèves",
+        "differ": "Vraies différences",
+        "differ_hint": "De combien les vraies chances des écoles se dispersent, en points de pourcentage. Elles n’ont rien à voir avec la taille. À 0, toutes se valent.",
+        "points": "points",
+        "chance": "Chance de réussir",
+        "chosen": "École choisie",
+        "chosen_hint": "Le numéro 1 est la plus petite, le numéro 100 la plus grande."
+      },
+      "status": {
+        "year": "Année {{year}}.",
+        "school": "École choisie : {{passed}} élèves sur {{size}} ont réussi, {{share}} %, rang {{place}} sur 100.",
+        "ends": "Des vingt plus petites écoles viennent {{best}} des dix meilleures et {{worst}} des dix dernières.",
+        "equal": "Toutes les écoles ont à peu près la même taille. Ce n’est pas elle qui décide qui finit à un bout."
+      },
+      "figures": {
+        "school_title": "Le hasard dans l’école choisie",
+        "spread": "Dispersion",
+        "points": "points",
+        "above": "Chance d’être 10 points au-dessus ou plus",
+        "below": "Chance d’être 10 points au-dessous ou plus",
+        "years_title": "Toutes les années jusqu’ici",
+        "years": "Années",
+        "outside": "Écoles hors de l’entonnoir, par an"
+      },
+      "fifths": {
+        "view": "Barres pour cinq tailles d’école : à gauche leur part des places parmi les dix meilleures, à droite parmi les dix dernières",
+        "axis": "Élèves par école, vingt écoles à chaque fois",
+        "best": "parmi les dix meilleures",
+        "worst": "parmi les dix dernières",
+        "caption": "D’où venaient les meilleures et les dernières, en pour cent, sur toutes les années jusqu’ici. En tirets : 20 %, ce que ce serait si la taille ne jouait aucun rôle."
+      },
+      "chance": {
+        "view": "Barres pour des écoles de 10 à 1000 élèves : à gauche la chance d’un résultat au moins 10 points au-dessus de la vraie chance, à droite au moins 10 points au-dessous",
+        "axis": "Élèves par école",
+        "best": "70 % ou plus réussissent",
+        "worst": "50 % ou moins réussissent",
+        "caption": "Quelle est la probabilité d’un résultat aussi écarté par le seul hasard, en pour cent, si chaque élève réussit avec une chance de 60 %."
+      },
+      "model": {
+        "intro": "Chaque élève est comme un lancer d’une pièce truquée : il réussit avec la chance p, indépendamment des autres. L’école compte combien sur n ont réussi et annonce la proportion. C’est tout le modèle.",
+        "binomial": "La chance que k élèves sur n réussissent exactement. Le premier facteur compte quels k cela peut être, les deux autres donnent la chance de chacun de ces choix.",
+        "spread": "Voilà de combien la proportion d’une école s’écarte d’ordinaire de la vraie chance. Le nombre d’élèves est sous la racine : avec quatre fois plus d’élèves, la dispersion est divisée par deux.",
+        "example": "Avec une chance de 60 %, cela fait 11,0 points pour 20 élèves et seulement 1,5 pour 1000.",
+        "funnel": "L’entonnoir s’étend à trois dispersions de chaque côté. Si seul le hasard règne, environ 99,7 % des écoles s’y trouvent. Il est large à gauche et étroit à droite, parce que n est petit à gauche.",
+        "real": "Si les écoles diffèrent vraiment, l’entonnoir le trahit. Avec de vraies différences de 5 points, dans la ligue tirée ici, 12 écoles sur 100 en moyenne sont dehors au lieu de 0,3, et le plus souvent de grandes. Dans une petite école, la même différence se noie dans le hasard.",
+        "galton_link": "Comment de nombreux petits hasards donnent une dispersion, des billes sur une planche à clous le montrent :"
+      },
+      "symbols": {
+        "P": "chance que k élèves exactement réussissent",
+        "k": "nombre d’élèves qui ont réussi",
+        "n": "nombre d’élèves de l’école",
+        "p": "chance de réussir de chaque élève, de 0 à 1",
+        "sigma": "dispersion de la proportion (écart type) ; 0,01 vaut un point de pourcentage",
+        "share": "part des élèves qui ont réussi"
+      },
+      "computed": {
+        "league": "Les tailles montent de la plus petite école jusqu’à 1000 élèves selon des rapports égaux. Les vraies différences sont tirées une fois et restent au fil des ans. Les deux sont notre choix.",
+        "years": "Pour chaque école et chaque année, le navigateur tire un nombre au hasard et lit dans la première formule combien réussissent. Puis il classe les proportions ; les égalités sont départagées par le sort. Et cela jusqu’à 1000 ans.",
+        "left_out": "On laisse de côté que les élèves d’une école se ressemblent, suivent les mêmes cours et sont en partie encore là l’année suivante. Les deux premiers points dispersent davantage les vraies écoles, le troisième rend les années successives plus semblables. Les avantages et inconvénients dus à la taille elle-même manquent aussi."
+      },
+      "sweet": {
+        "answer": "Parce que dans une petite école, quelques élèves déplacent beaucoup le résultat. Sur 20 élèves, chaque réussite de plus élève la proportion de 5 points, sur 1000 de 0,1. Les petites écoles se trouvent donc souvent bien au-dessus ou bien au-dessous de la moyenne, les grandes presque jamais. Les deux bouts du classement appartiennent aux petites.",
+        "long_run": "Dans la ligue ci-dessus, avec 20 à 1000 élèves et des écoles toutes aussi bonnes, les vingt plus petites fournissent sur 1000 ans 50 % des dix meilleures et 49 % des dix dernières. Les vingt plus grandes arrivent à 0,4 % à chaque bout.",
+        "hospitals": "En 1974, Amos Tversky et Daniel Kahneman ont demandé : dans un hôpital naissent environ 45 bébés par jour, dans un autre environ 15. Lequel compte dans l’année le plus de jours avec plus de 60 % de garçons ? Sur 95 étudiants, 53 ont répondu à peu près autant. En comptant des chances égales pour garçons et filles, on trouve 55 jours dans le petit et 25 dans le grand.",
+        "counties": "Le statisticien Howard Wainer l’a montré en 2007 avec le cancer du rein dans les comtés des États-Unis. Ceux aux taux les plus bas sont pour la plupart très ruraux, et l’on pense au bon air. Mais ceux aux taux les plus hauts le sont aussi. Leur point commun : peu de gens y vivent.",
+        "schools": "Vers l’an 2000, de grosses sommes sont allées à des écoles plus petites aux États-Unis, en partie parce que beaucoup des meilleures étaient petites. Wainer et Harris Zwerling ont examiné 1662 écoles de Pennsylvanie. Parmi les 50 meilleures de cinquième année, il y avait quatre fois plus des plus petites que prévu, parmi les 50 dernières plus encore. Dans l’ensemble, le résultat n’y dépendait guère de la taille ; en onzième année, les grandes écoles faisaient mieux.",
+        "judge": "Un classement dit donc peu tant que les tailles manquent. C’est pourquoi on compare par exemple des hôpitaux à l’aide d’un graphique en entonnoir. Qui est dehors mérite un examen plus attentif. Qui est dedans peut tout de même être meilleur ou moins bon ; simplement, cela ne se voit pas.",
+        "regression_link": "Pourquoi une année record est le plus souvent suivie d’une année moyenne :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallvillages": {
+          "coin": {
+            "title": "Six lancers, quatre fois face : 5,95 %",
+            "setting": "Une pièce truquée qui tombe sur face avec la chance 0,3, lancée six fois.",
+            "reads": "La chance d’obtenir exactement quatre fois face.",
+            "why": "Vérifie la formule selon laquelle les écoles sont tirées. À la main : 15 · 0,0081 · 0,49 = 0,059535."
+          },
+          "spread": {
+            "title": "100 élèves : 5 points de dispersion",
+            "setting": "La plus petite école a 100 élèves, la chance de réussir est de 50 %.",
+            "reads": "« Dispersion » de l’école choisie si c’est la plus petite.",
+            "why": "Vérifie la racine. À la main : √(0,25/100) = 0,05."
+          },
+          "small": {
+            "title": "Petit hôpital : 55 jours",
+            "setting": "15 naissances par jour, garçons et filles également probables, pendant un an. Comme école : 15 élèves, chance de 50 %.",
+            "reads": "Jours avec plus de 60 % de garçons.",
+            "why": "Vérifie le bord de la distribution avec peu d’enfants.",
+            "step": "Tversky et Kahneman disent seulement qu’il y en a plus dans le petit hôpital. Plus de 60 % de 15, c’est 10 garçons ou plus. Sur les 32 768 ordres possibles, 4944 en ont autant, soit 15,1 % ; fois 365 jours."
+          },
+          "large": {
+            "title": "Grand hôpital : 25 jours",
+            "setting": "45 naissances par jour, garçons et filles également probables, pendant un an. Comme école : 45 élèves, chance de 50 %.",
+            "reads": "Jours avec plus de 60 % de garçons.",
+            "why": "Vérifie que trois fois plus de naissances rendent les écarts plus rares.",
+            "step": "Plus de 60 % de 45, c’est 28 garçons ou plus. En additionnant les ordres avec 28 à 45 garçons et en divisant par 2⁴⁵, il reste 6,8 % ; fois 365 jours."
+          },
+          "funnel": {
+            "title": "99,7 % sont dans l’entonnoir",
+            "setting": "Toutes les écoles ont 1000 élèves, la chance de réussir est de 60 %.",
+            "reads": "La chance de se trouver à trois dispersions au plus de la vraie chance.",
+            "why": "Vérifie la largeur de l’entonnoir. La source calcule avec la courbe en cloche ; les élèves se comptent en nombres entiers, d’où les 0,1 % admis."
+          },
+          "equal": {
+            "title": "Toutes de même taille : 20 sur 100",
+            "setting": "Toutes les écoles ont 1000 élèves, la chance est de 60 %, pendant 1000 ans.",
+            "reads": "Part des vingt premières écoles dans les places parmi les dix meilleures.",
+            "why": "Vérifie que l’avance des petites disparaît quand aucune n’est petite. C’est un tirage au sort, d’où les 5 % admis.",
+            "step": "Wainer attend des 3 % d’écoles les plus petites 3 % des places si la taille ne joue aucun rôle. De même, vingt écoles sur cent ont droit à 20 % des places."
+          }
+        }
+      },
+      "symbols": {
+        "smallvillages_p": "chance de réussir de chaque élève",
+        "smallvillages_n": "nombre d’élèves de l’école",
+        "smallvillages_k": "nombre de garçons, ou d’élèves qui réussissent",
+        "smallvillages_T": "jours dans l’année",
+        "smallvillages_sigma": "dispersion de la proportion (écart type)",
+        "smallvillages_P4": "chance d’obtenir exactement quatre fois face",
+        "smallvillages_P": "chance que ce qui est entre parenthèses soit vrai",
+        "smallvillages_A": "part des places parmi les dix meilleures"
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "hammernail": {
+      "at": {
+        "nails": "Three equal nails stand on the same wood. A hammer drives the first one in. On the second the hand presses with exactly the force it otherwise swings the hammer with. On the third a person of 75 kg leans with all their weight.",
+        "you": "Strike, and compare how deep the three nails get. You set the force of the hand, the length of the swing and the mass of the hammer."
+      },
+      "view_scene": "Three nails in the wood: one under the hammer, one under the hand, one under a person’s weight",
+      "view_chart": "The wood’s force over the depth of the nail, below it the work of each blow as an area",
+      "view_trick": "Two rectangles of almost the same area: a small force over a long way, a large force over a short one",
+      "scene": {
+        "struck": "struck",
+        "pressed": "pressed",
+        "leaned": "leaned on",
+        "swing": "{{push}} over {{path}} cm",
+        "count": "Blows: {{n}} of {{of}}"
+      },
+      "chart": {
+        "axis": "Force in N",
+        "foot": "Depth of the nail in mm",
+        "caption": "The deeper the nail sits, the more strongly the wood holds against it. Each filled area is the work of one blow. All are equally large, only the last blow often has just a small rest left. So they get ever narrower. Dashed: the weight of a person of 75 kg. Just above zero: the force of the hand."
+      },
+      "trick": {
+        "hand": "the hand: {{force}} N over {{way}} mm",
+        "wood": "the wood: {{force}} N over {{way}} mm",
+        "foot": "Way in mm",
+        "caption": "The fourth blow of the setting at the start, to scale. The flat and the narrow rectangle have almost the same area: 99% of the hand’s work arrives in the wood. The wood’s force is averaged over the way."
+      },
+      "play": {
+        "title": "Drive the nail in",
+        "hint": "Strike once, and then once more: the second blow already brings less. Then make the swing longer.",
+        "caption": "The depths are to scale, the swing and the hands are not. In reality a blow here lasts only milliseconds. The dashed line is the goal, 50 mm deep.",
+        "once": "Strike once",
+        "fresh": "New nail",
+        "push": "Force of the hand",
+        "push_hint": "The hand pushes the hammer with this force over the whole swing, and with the same force it presses on the second nail. 25 N is the weight of about 2.5 kg.",
+        "path": "Length of the swing",
+        "path_hint": "Over this way the hammer gathers the work of the hand.",
+        "hammer": "Mass of the hammer",
+        "hammer_hint": "The arm is missing in the model. In reality the hand has to speed it up too, so a light hammer never gets as fast as here.",
+        "energy": "Work of the hand per blow",
+        "speed": "Speed at the impact",
+        "share": "Left after the collision with the nail",
+        "pressed": "Pressed instead of struck",
+        "advance": "Blow {{n}}: deeper by",
+        "mean": "Blow {{n}}: mean force",
+        "peak": "Blow {{n}}: largest force of the wood",
+        "lasts": "Blow {{n}}: duration",
+        "status": {
+          "one": "A single blow drives the nail all the way in. At the end the wood holds against it with {{goal}} N, {{gain}} times as strongly as the hand pushes. Without a swing the same {{push}} N would get only {{pressed}} mm deep.",
+          "more": "{{n}} blows drive the nail all the way in. At the end the wood holds against it with {{goal}} N, {{gain}} times as strongly as the hand pushes. Without a swing the same {{push}} N would get only {{pressed}} mm deep."
+        }
+      },
+      "sweet": {
+        "same": "The hand is no stronger when it strikes than when it presses. It only pushes in another place: on the hammer, for half a metre, while nothing holds against it yet. After that this work is in the hammer as motion. But the nail gives way by only a few millimetres, and on this short way the hammer has to hand over everything again. What the way loses, the force gains.",
+        "wood": "So it is the wood that sets how large the force becomes, not the hammer. For this nail it is 2310 N at the end, as much as the weight of three people. Someone who leans on it with 75 kg brings 735 N and gets 13.4 mm deep in this model.",
+        "time": "The time shrinks as well. The swing lasts 0.14 s, the fourth blow in the wood 1.8 ms, about 80 times less. Force times time is the same both times: as much momentum as the hand gives the hammer, the wood takes from it again.",
+        "hold": "Pressed nails do exist, by the way, in testing machines. In a paper from Kyoto of 1961 the nails driven by blows held on average about 90% as firmly as the pressed ones."
+      },
+      "model": {
+        "intro": "In the model the hand pushes with a steady force over the whole swing. After that hammer and nail go into the wood together until all the energy is used up. Only the last blow may have energy to spare at 50 mm.",
+        "work": "This is the answer in one line: work is force times way, and but for a small loss it stays the same. If the way in the wood is 80 times shorter than the swing, the mean force is about 80 times larger.",
+        "share": "The hammer first has to take the resting nail along, and that costs energy. A nail of 4.4 g costs a hammer of 500 g not even 1%, one of 100 g already 4.2%. So the hammer should be clearly heavier than the nail.",
+        "speed": "The work of the hand becomes the motion of the hammer. With the same force a hammer four times as heavy arrives only half as fast, but brings as much energy. So in this model the nail goes almost equally deep, the blow just lasts twice as long.",
+        "rough": "The forces hold for a nail of 65 mm in a particular softwood, pressed in slowly. That the wood resists a fast blow just as strongly is an assumption. With another nail and another wood much changes: in a lecture demonstration in Santa Barbara a nail needed 2000 N on average over 36 mm, this one here 910 N.",
+        "to_hammer": "What happens when the hammer bounces back:",
+        "to_karate": "The same sum with the bare hand:"
+      },
+      "computed": {
+        "wood": "This is how strongly the wood holds against the nail. Over the first centimetre the point pushes the fibres apart, after that ever more shank rubs in the wood. The two straight lines are read off a measured curve, which lies up to a tenth higher in between.",
+        "depth": "After n blows the work of the wood equals the energy of all the blows together. The depth follows from that without small steps of time. Down to 50 mm it is 61 J.",
+        "time": "How long a blow lasts follows from the slowing down of hammer and nail. Because the force grows in a straight line on each stretch, as with a spring, the motion there is a piece of a sine curve.",
+        "numbers": "Chosen are the depth of 50 mm, the 75 kg of the person and the nail of steel, 65 mm long and 3.3 mm thick, which makes 4.4 g.",
+        "left_out": "Left out are the arm, the weight and the push of the hand during the blow, the bounce of steel on steel, bent nails and split wood. The very short, far higher force at the moment when steel meets steel is missing too."
+      },
+      "symbols": {
+        "F": "force of the hand",
+        "s": "length of the swing",
+        "Rm": "mean force of the wood",
+        "d": "way of the nail in this blow",
+        "eta": "share of the energy left after the collision",
+        "M": "mass of the hammer",
+        "m": "mass of the nail, 0.0044 kg",
+        "v": "speed at the impact",
+        "R": "force of the wood",
+        "x": "depth of the nail",
+        "xn": "depth after n blows",
+        "n": "number of blows",
+        "t": "time"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hammernail_x": "depth of the nail",
+        "hammernail_R": "force of the wood",
+        "hammernail_F": "force of the hand",
+        "hammernail_s": "length of the swing",
+        "hammernail_M": "mass of the hammer",
+        "hammernail_m": "mass of the nail, 0.0044 kg",
+        "hammernail_eta": "share of the energy left after the collision",
+        "hammernail_n": "number of blows",
+        "hammernail_t": "time",
+        "hammernail_v": "speed of hammer and nail in the wood",
+        "hammernail_W": "work against the wood down to a depth",
+        "hammernail_x12": "depth before and after the blow",
+        "hammernail_K": "mass of the person, 75 kg",
+        "hammernail_g": "acceleration of gravity, 9.81 m/s²"
+      },
+      "cases": {
+        "hammernail": {
+          "curve": {
+            "title": "The measured curve in the middle",
+            "setting": "25 N over 50 cm, hammer 0.5 kg, after the second blow.",
+            "reads": "With what force the wood holds against the nail at a depth of 25.5 mm.",
+            "why": "Checks the two straight lines where they were not fitted. The figure reads 138 kgf, which is 1353 N. The page lies a little below."
+          },
+          "textbook": {
+            "title": "The hammer from the textbook",
+            "setting": "22.5 N over 49 cm, hammer 0.45 kg, second blow.",
+            "reads": "How far a hammer that arrives at 7 m/s drives the nail.",
+            "why": "Shows that the order of magnitude is right. The exercise gives 1.00 cm, but neither nail nor wood nor how deep the nail already sat. Here the second blow fits it."
+          },
+          "blows": {
+            "title": "Five blows to the goal",
+            "setting": "25 N over 50 cm, hammer 0.5 kg, all blows.",
+            "reads": "How many blows the nail needs down to 50 mm.",
+            "why": "The page’s whole sum by hand: work of the wood divided by work per blow.",
+            "step": "Down to 10 mm it is 2.95 J, from there to 50 mm 23.6 J and 34.4 J, together 60.95 J. Each blow brings 12.5 J times 0.991, so 12.39 J. That goes 4.92 times, so it takes five blows."
+          },
+          "leaned": {
+            "title": "With all the weight",
+            "setting": "The third nail, 75 kg, before the first blow.",
+            "reads": "How deep a person presses the nail who leans on it with all their weight.",
+            "why": "The counter-check to striking: pressing ends where the wood holds against it as strongly as the weight.",
+            "step": "75 kg weigh 735.5 N. After 10 mm the wood holds against it with 590 N, after that 43 N are added per millimetre. The remaining 145.5 N are enough for 3.4 mm more, together 13.4 mm."
+          },
+          "share": {
+            "title": "A hammer of 100 g",
+            "setting": "25 N over 50 cm, hammer 0.1 kg.",
+            "reads": "What part of the energy is left after the collision with the nail.",
+            "why": "Checks the loss to the nail’s mass. The source says that both stick together afterwards; the share follows from the conservation of momentum.",
+            "step": "The momentum stays the same, the mass grows from 100 g to 104.4 g. The energy is momentum squared over twice the mass, so 100 over 104.4 is left, which is 95.8%."
+          },
+          "time": {
+            "title": "The second blow in small steps",
+            "setting": "25 N over 50 cm, hammer 0.5 kg, second blow.",
+            "reads": "How long hammer and nail are on their way in the wood.",
+            "why": "The page works out the duration with a piece of a sine curve. Here it follows in a quite different way.",
+            "step": "The blow begins at 21.3 mm with 12.39 J, which is 7.0 m/s. Every 0.0001 ms the speed falls by the wood’s force over 0.5044 kg and the depth grows by the speed. After 2.62 ms the nail stands still."
+          }
+        }
+      }
+    }
+  }
+}

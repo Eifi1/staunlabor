@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "microphone": {
+      "view_scene": "Un microfono aperto: aria, membrana tesa, piastra carica e l’andamento di pressione e tensione",
+      "view_chart": "Grafico: tensione per pascal per toni da 10 a 100 000 Hz",
+      "view_atoms": "La membrana come strati di atomi di nichel e il tragitto che compie, nella stessa scala",
+      "scene": {
+        "skin": "Membrana",
+        "plate": "Piastra",
+        "pressure": "Pressione",
+        "voltage": "Tensione"
+      },
+      "chart": {
+        "axis_mv": "mV per Pa",
+        "start": "tratteggiata: all’inizio",
+        "resonance": "Risonanza",
+        "axis_hz": "tono, Hz",
+        "caption": "La tensione che il microfono dà a ogni tono per 1 Pa di pressione sonora. Il punto è il Suo tono. Ciò che sta sotto 0,1 mV corre lungo il bordo inferiore."
+      },
+      "atoms": {
+        "caption": "A sinistra la membrana alla fine della sua corsa, tratteggiato il suo strato esterno a riposo. Sotto, la larghezza di un atomo di nichel e la corsa al suono di una conversazione ad alta voce (60 dB). Entrambe sono nella stessa scala."
+      },
+      "at": {
+        "skin": "Davanti a Lei c’è un microfono di misura, aperto. Dietro una membrana metallica tesa, larga 9 mm e spessa pochi millesimi di millimetro, sta una piastra carica. In mezzo c’è un cinquantesimo di millimetro d’aria.",
+        "guess": "Provi a indovinare: di quanto si muove la membrana quando qualcuno parla a un metro di distanza?"
+      },
+      "play": {
+        "title": "Guardare il microfono mentre sente",
+        "hint": "Cambi il tono e il livello. Poi lasci sfuggire la carica, o tenda di più la membrana.",
+        "caption": "La corsa della membrana è ingrandita molte migliaia di volte e cresce con i decibel. Anche la curva della tensione cresce per fattori di dieci. Il tempo è molto rallentato.",
+        "level": "Livello sonoro",
+        "level_hint": "Una conversazione a un metro ha da 40 a 60 dB. A 94 dB la pressione sonora è di 1 Pa.",
+        "tone": "Tono",
+        "tone_hint": "L’orecchio sente al massimo fino a circa 20 000 Hz. Il cursore va un’ottava oltre, così può superare anche la risonanza della membrana molto tesa.",
+        "tension": "Trazione della membrana",
+        "tension_hint": "Più tesa vuol dire che la membrana cede meno e oscilla più in fretta. 513 N/m sono del microfono della pagina, 3160 N/m di un altro microfono di misura, il tipo 4134.",
+        "gap": "Distanza dalla piastra",
+        "gap_hint": "Più piccola è la distanza, più tensione dà la stessa corsa.",
+        "volts": "Tensione sulla piastra",
+        "volts_hint": "Porta la carica su membrana e piastra. A 0 V non ce n’è.",
+        "resistor": "Resistenza",
+        "resistor_hint": "Attraverso di essa la carica arriva sulla piastra, e da lì potrebbe andarsene. Di solito sono da 1 a 10 GΩ.",
+        "to_resonance": "Alla risonanza",
+        "to_leak": "Fuga di carica",
+        "sensitivity": "Tensione per pascal, pressione lenta",
+        "resonance": "Risonanza della membrana",
+        "quality": "Fattore di qualità",
+        "cutoff": "Al di sotto la carica sfugge",
+        "charge": "Carica",
+        "hiss": "Fruscio della membrana, fino a 20 kHz",
+        "status": {
+          "moves": "La membrana va avanti e indietro di {{travel}}, cioè {{atoms}} larghezze d’atomo per parte. Il microfono dà {{volts}}.",
+          "mute": "La membrana si muove di {{travel}}, cioè {{atoms}} larghezze d’atomo. Senza carica non esce comunque alcuna tensione.",
+          "leaks": "Sotto circa {{cutoff}} Hz la carica scorre attraverso la resistenza al ritmo del tono. Qui resta il {{kept}} % della tensione.",
+          "hiss": "Questo tono è più debole del fruscio della membrana, {{hiss}} dB in tutto.",
+          "overshoots": "La risonanza a {{resonance}} kHz aiuta: la membrana oscilla {{gain}} volte quanto cede a una pressione lenta.",
+          "heavy": "Il tono sta sopra la risonanza di {{resonance}} kHz. La massa trattiene la membrana, che arriva solo al {{share}} % di quanto cede a una pressione lenta."
+        }
+      },
+      "model": {
+        "intro": "Membrana e piastra formano un condensatore. Porta una carica che non può andarsene. Il suono spinge la membrana avanti e indietro e cambia così la distanza.",
+        "voltage": "La carica q resta la stessa. Se la distanza cresce, il condensatore contiene meno carica a parità di tensione, quindi la tensione deve salire. Segue esattamente la corsa della membrana, anche quando è grande. Se il suono spinge la membrana verso la piastra, la tensione cala.",
+        "travel": "Di tanto cede la membrana a una pressione lenta, in media sulla sua superficie. È tesa come la pelle di un tamburo. Anche l’aria chiusa dietro fa da molla: conta per un decimo della rigidezza.",
+        "numbers": "Un tono di 60 dB, forte come una conversazione ad alta voce a un metro, muove la membrana di 0,13 nm nel modello. Un atomo di nichel è largo 0,25 nm, quindi è mezza larghezza d’atomo. È la media: il centro della membrana va due volte più lontano. Ne escono 0,9 mV. A 0 dB la corsa è circa 2000 volte più piccola di un atomo; a 140 dB è di 1,3 µm e il microfono dà 8,9 V.",
+        "resonance": "La membrana e l’aria che si muove con essa hanno una massa, e la trazione della membrana è la molla. Fin vicino a questa frequenza la membrana segue il suono. Al di sopra non ce la fa più: a 20 000 Hz compie solo il 28 % della corsa.",
+        "tension": "Una membrana più tesa sente toni più acuti e dà meno tensione. Con sei volte la trazione, nel modello la risonanza sale da 10 a 24 kHz e la tensione per pascal scende a meno di un quinto.",
+        "cutoff": "I toni sotto questa frequenza lasciano alla carica il tempo di defluire attraverso la resistenza. Con 10 GΩ sta a 0,9 Hz, molto sotto tutto ciò che si sente. Con un millesimo sta a 940 Hz, e un tono di 100 Hz conserva solo l’11 % della sua tensione.",
+        "electret": "Molti microfoni non hanno bisogno di una tensione applicata: un elettrete, una plastica con una carica incorporata in modo permanente, mantiene il campo. Gerhard Sessler e James West inventarono il microfono a elettrete a pellicola all’inizio degli anni 1960 ai Bell Laboratories.",
+        "coil_link": "Un microfono dinamico funziona in un altro modo. Alla sua membrana è fissata una bobina in un campo magnetico, come un altoparlante al contrario:"
+      },
+      "computed": {
+        "system": "La pagina calcola con formule chiuse, senza passi di tempo. La membrana conta come un solo corpo su una molla, frenato dall’aria nella fessura.",
+        "response": "Fin qui arriva la membrana con un tono, rispetto a una pressione lenta. La curva del grafico è questa formula, per la parte di tensione che la resistenza lascia.",
+        "hiss": "L’aria nella fessura frena la membrana, e la stessa aria la urta di continuo con il suo calore. Sommato su 20 kHz equivale nel modello a un suono di 17 dB. Qui manca che frusciano anche l’amplificatore e la resistenza. Nel campo udibile la resistenza è più silenziosa della membrana con 10 GΩ, e già più rumorosa con 1 GΩ.",
+        "source": "Massa, cedevolezza e attrito vengono dal manuale di Brüel & Kjær, per un microfono di misura da mezzo pollice. Il costruttore indica 50 mV per pascal, il modello arriva a 44. Con la membrana molto tesa lo scarto è maggiore: 7,9 mV invece dei 12,5 mV che l’Università di Aalborg indica per il tipo 4134.",
+        "left_out": "Si trascura che la carica attira la membrana: a riposo si incurva di un buon micrometro, 1,4 µm secondo il calcolo. Si trascurano anche il fatto che la piastra è più piccola della membrana e ne sente soprattutto il centro, che una fessura più stretta frena di più, le vibrazioni superiori della membrana e l’involucro nel campo sonoro."
+      },
+      "sweet": {
+        "answer": "Un microfono sente con una membrana che segue il suono. La sua corsa è minuscola. Al suono di una conversazione ad alta voce è, nel modello, metà di un atomo della membrana, in media su tutta la membrana.",
+        "charge": "Il trucco è la carica che non può andarsene, nel modello 3,4 nC, cioè circa 21 miliardi di elettroni. Poiché resta, ogni micrometro di corsa diventa una tensione di 10 V, senza che la membrana debba toccare nulla.",
+        "field": "Tra membrana e piastra ci sono 200 V su 20 µm, cioè 10 kV per millimetro. Di solito nell’aria una scintilla scocca già a un terzo o un quarto di tanto. In una fessura così stretta, dice il manuale, non riesce a innescarsi."
+      },
+      "symbols": {
+        "q": "carica sulla piastra",
+        "Cm": "capacità di membrana e piastra",
+        "E": "tensione tra membrana e piastra",
+        "epsilon": "permittività dell’aria",
+        "A": "superficie della piastra",
+        "D": "distanza a riposo",
+        "x": "corsa della membrana, in media sulla sua superficie; nella prima formula, allontanandosi dalla piastra",
+        "e": "variazione della tensione, il segnale",
+        "E0": "tensione a riposo",
+        "p": "pressione sonora",
+        "C": "cedevolezza: volume spostato per pressione",
+        "a": "raggio della membrana",
+        "T": "trazione della membrana, forza per lunghezza",
+        "Cc": "cedevolezza dell’aria chiusa",
+        "f0": "frequenza di risonanza della membrana",
+        "L": "massa mossa, divisa per la superficie al quadrato",
+        "Q": "fattore di qualità: quanto poco la membrana è frenata",
+        "Ra": "attrito dell’aria nella fessura",
+        "fc": "frequenza di taglio, sotto cui la carica defluisce",
+        "R": "resistenza",
+        "xf": "corsa della membrana al tono f",
+        "x0": "corsa della membrana sotto una pressione lenta",
+        "r": "tono rispetto alla risonanza",
+        "f": "frequenza del tono",
+        "pn": "fruscio come pressione sonora",
+        "k": "costante di Boltzmann",
+        "Tr": "temperatura ambiente",
+        "df": "ampiezza dell’intervallo di frequenze"
+      }
+    },
+    "checks": {
+      "cases": {
+        "microphone": {
+          "resonance": {
+            "title": "La risonanza del manuale: 10 kHz",
+            "setting": "Il microfono della pagina, un tono di 10 000 Hz.",
+            "reads": "Massa e cedevolezza danno la frequenza a cui la membrana oscilla da sola.",
+            "why": "Verifica che trazione e raggio della membrana, insieme all’aria chiusa, diano la risonanza indicata dal costruttore."
+          },
+          "quality": {
+            "title": "Frenata al punto giusto: fattore di qualità 1",
+            "setting": "Il microfono della pagina, come all’inizio.",
+            "reads": "Massa e cedevolezza contro l’attrito dell’aria nella fessura.",
+            "why": "Verifica l’attrito: con un fattore di qualità 1 la curva resta quasi piatta fin vicino alla risonanza, al massimo circa il 15 % sopra."
+          },
+          "sensitivity": {
+            "title": "50 mV per pascal, quasi",
+            "setting": "Il microfono della pagina, come all’inizio.",
+            "reads": "La corsa a 1 Pa, per la tensione per corsa.",
+            "why": "Verifica insieme membrana e tensione. Il modello arriva a 44, l’11 % in meno: prende la corsa media di tutta la membrana, mentre la vera piastra ne sente soprattutto il centro."
+          },
+          "gap": {
+            "title": "10 mV per ogni nanometro",
+            "setting": "140 dB e 100 Hz: la membrana si muove di più di un micrometro.",
+            "reads": "200 V su 20 µm: ogni nanometro di corsa dà 10 mV.",
+            "why": "Verifica che la tensione segua la corsa in linea retta anche con un suono molto forte."
+          },
+          "travel": {
+            "title": "La corsa al suono di una conversazione ad alta voce",
+            "setting": "60 dB, 100 Hz.",
+            "reads": "60 dB sono 0,02 Pa. La pressione per la cedevolezza, divisa per la superficie, dà la corsa media; la radice di 2 trasforma il valore efficace nel punto più lontano.",
+            "why": "Verifica a mano la risposta alla domanda della pagina: 0,126 nm.",
+            "step": "Il manuale dà la cedevolezza come volume per pressione, la documentazione di COMSOL il raggio di 4,5 mm. Volume diviso superficie è la corsa."
+          },
+          "hiss": {
+            "title": "Il fruscio della membrana: 16,6 dB",
+            "setting": "Un tono di 17 dB, appena sopra il fruscio.",
+            "reads": "Attrito, calore e intervallo di frequenze danno una pressione di fruscio, espressa in decibel.",
+            "why": "Verifica da quando un tono è più forte della membrana stessa.",
+            "step": "La formula sta nel manuale. L’attrito viene dalla sua tabella, con 20 °C e un intervallo di 20 kHz scelto dalla pagina."
+          }
+        }
+      },
+      "symbols": {
+        "microphone_f0": "frequenza di risonanza della membrana",
+        "microphone_L": "massa mossa, divisa per la superficie al quadrato",
+        "microphone_C": "cedevolezza: volume spostato per pressione",
+        "microphone_Q": "fattore di qualità",
+        "microphone_Ra": "attrito dell’aria nella fessura",
+        "microphone_S": "tensione per pressione sonora",
+        "microphone_E0": "tensione a riposo",
+        "microphone_D": "distanza tra membrana e piastra",
+        "microphone_a": "raggio della membrana",
+        "microphone_e": "tensione del segnale",
+        "microphone_x": "corsa della membrana, in media sulla sua superficie",
+        "microphone_p": "pressione sonora, valore efficace",
+        "microphone_pn": "fruscio come pressione sonora",
+        "microphone_k": "costante di Boltzmann",
+        "microphone_T": "temperatura ambiente",
+        "microphone_df": "ampiezza dell’intervallo di frequenze",
+        "microphone_Ln": "livello del fruscio"
+      }
+    }
+  }
+}

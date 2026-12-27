@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ballbearing": {
+      "view_bearing": "Roulement à billes vu de côté : deux bagues, des billes entre elles, trois compteurs à côté",
+      "view_coast": "Barres : combien de temps la roue continue de tourner sur billes, sur acier huilé et sur acier sec",
+      "view_trick": "Une bille entre deux rails : immobile en bas, au milieu deux fois moins rapide qu’en haut",
+      "at": {
+        "bearing": "Un roulement à billes se compose de deux bagues et d’une rangée de billes entre elles. Une cage tient les billes à distance. Quand la bague intérieure tourne avec l’arbre, les billes roulent, au lieu que l’acier frotte sur l’acier.",
+        "you": "Faites tourner la bague intérieure ou extérieure et lisez sur les compteurs jusqu’où vont les billes. En dessous figure le temps pendant lequel une roue lourde continue de tourner sur ce roulement."
+      },
+      "play": {
+        "title": "Le roulement",
+        "hint": "Comptez : un tour de la bague, et jusqu’où va la bille cerclée ?",
+        "caption": "Plus la couleur d’une bille est intense, plus elle porte de charge. L’image tourne plus lentement que le vrai roulement.",
+        "driven": "Ce qui tourne",
+        "inner": "Arbre (dedans)",
+        "outer": "Moyeu (dehors)",
+        "ball_size": "Diamètre des billes",
+        "ball_size_hint": "Le cercle qu’elles parcourent garde ses 39,0 mm de diamètre. Des grosses billes, il en tient moins.",
+        "balls": "Nombre de billes",
+        "mass": "Masse de la roue",
+        "mass_hint": "Elle change la charge sur les billes, mais pas le temps pendant lequel la roue continue de tourner.",
+        "turns": "Vitesse de rotation",
+        "turns_hint": "Vaut pour les chiffres et la rotation libre, pas pour l’allure de l’image.",
+        "one_turn": "Un tour",
+        "cage_tile": "Cage",
+        "cage_note": "autant de tours font les billes",
+        "ball_tile": "Rotation propre",
+        "ball_note": "de chaque bille, comptée depuis la cage",
+        "passes_tile": "Passages",
+        "passes_note": "Autant de fois une bille passe sur le même point de la bague immobile. Un défaut y cogne à ce rythme.",
+        "heaviest_tile": "Plus forte charge",
+        "heaviest_note": "sur la bille exactement dans l’axe de la charge, sur {{weight}} N de poids",
+        "carrying_tile": "Billes qui portent",
+        "carrying_note": "sur {{balls}}, quand l’une est exactement dans l’axe de la charge",
+        "moment_tile": "Frottement",
+        "moment_note": "couple de freinage ; sur acier huilé, il serait 20 fois plus grand",
+        "status": {
+          "inner": "Un tour de l’arbre fait avancer les billes de {{cage}} tour : moins de la moitié.",
+          "outer": "Un tour du moyeu fait avancer les billes de {{cage}} tour : plus de la moitié."
+        }
+      },
+      "scene": {
+        "inner": "Arbre",
+        "outer": "Moyeu",
+        "cage": "Billes dans la cage",
+        "ball": "Bille sur elle-même",
+        "load": "Poids de la roue",
+        "carries": "porte le plus",
+        "full": "Arbre : pleine vitesse",
+        "half": "Centre de la bille : moitié",
+        "still": "Bague extérieure : immobile"
+      },
+      "chart": {
+        "rolling": "Sur billes",
+        "oiled": "Acier sur acier huilé",
+        "dry": "Acier sur acier sec",
+        "caption": "C’est le temps pendant lequel une roue de 40 cm de diamètre continuerait de tourner si seul ce frottement la freinait. L’air et les joints arrêtent plus tôt une vraie roue."
+      },
+      "model": {
+        "intro": "Le modèle suppose que les billes roulent sur les deux bagues sans glisser. Tout le reste sur leur vitesse découle alors de la géométrie.",
+        "middle": "Contre la bague extérieure, immobile, la bille est au repos au point de contact ; contre la bague intérieure, elle va aussi vite que son bord. Son centre, entre les deux, a la moitié de la vitesse.",
+        "cage": "Le cercle des centres des billes est plus grand que la bague intérieure. Il reste donc moins de la moitié des tours : 0,398 pour ce roulement. Si c’est la bague extérieure qui tourne, c’est plus de la moitié, 0,602. Les deux font ensemble exactement un.",
+        "spin": "En même temps, chaque bille tourne sur elle-même, 2,36 fois par tour de l’arbre, comptées depuis la cage. Les petites billes tournent plus souvent.",
+        "load": "Sous le poids, l’arbre s’enfonce un peu et presse les billes qui sont dessous. Plus une bille est loin de la direction de la charge, moins elle porte ; à partir de 90°, elle ne porte rien. Avec neuf billes et un poids de 981 N, la plus basse porte jusqu’à 478 N, presque la moitié. Si c’est le moyeu qui tourne, la roue pend à la bague extérieure, et ce sont les billes du haut qui portent.",
+        "moment": "Même en roulant, il reste un peu de frottement. Comme pour le glissement, on le donne en fraction de la charge, rapportée au bord de l’arbre : 0,0015 pour des billes, 0,03 pour l’acier huilé et 0,3 pour l’acier sec.",
+        "coast": "Ce couple épuise régulièrement le moment cinétique de la roue. Une roue lourde a plus de moment cinétique, mais aussi plus de frottement dans la même mesure : la masse s’élimine. À 300 tours par minute, cela donne 57 min sur billes, 171 s sur acier huilé et 17 s sur acier sec.",
+        "kin": "Le même calcul avec des dents au lieu de billes, et une roue faite pour tourner longtemps :"
+      },
+      "computed": {
+        "bearing": "Le roulement est un modèle courant, le 6205 : 25 mm d’alésage, neuf billes de 7,94 mm sur un cercle de 39,0 mm. Les dimensions viennent de la liste d’un banc d’essai de la Case Western Reserve University.",
+        "direct": "Ici, rien n’est résolu pas à pas : chaque chiffre découle directement d’une formule. Seule la charge est répartie à nouveau entre les billes à chaque image. La source calcule avec une bille exactement dans l’axe de la charge ; la page applique la même règle entre-temps et néglige le petit reste en travers.",
+        "friction": "La valeur 0,0015 est d’A. Palmgren. B. J. Hamrock et W. J. Anderson, de la NASA, la disent grossière mais utile ; selon la lubrification, le frottement peut varier d’un facteur 5. Les valeurs pour l’acier sur l’acier viennent d’un manuel. Si, dans un palier lisse, l’arbre flotte entièrement sur l’huile, il frotte bien moins que ce qui est indiqué ici.",
+        "left_out": "Ne sont pas comptés l’air, les joints et la graisse épaisse, le jeu entre billes et bagues, le léger glissement dans les gorges et la force centrifuge des billes. Le curseur vérifie seulement que les billes tiennent côte à côte ; dans un vrai roulement, on en mettrait souvent moins."
+      },
+      "sweet": {
+        "answer": "Un peu moins d’un demi-tour. Une bille qui roule est comme un levier appuyé en bas sur la bague immobile : en haut, l’arbre pousse à pleine vitesse, et le milieu avance deux fois moins vite.",
+        "caption": "Une bille entre les deux bagues, dessinées droites. Les flèches montrent la vitesse.",
+        "circle": "Dans le roulement, rond, les billes ont en plus un tour plus long que le bord de la bague intérieure. La moitié n’est donc ici que 0,398. Plus les billes sont petites, plus on s’approche de 0,5.",
+        "sliding": "Comme les billes roulent, presque rien n’a besoin de glisser. Avec les valeurs de cette page, le roulement frotte 20 fois moins que des surfaces d’acier huilées et 200 fois moins que des surfaces sèches."
+      },
+      "symbols": {
+        "vM": "vitesse du centre de la bille",
+        "v": "vitesse au bord de la bague intérieure",
+        "n": "tours de la bague par seconde",
+        "D": "diamètre du cercle des centres des billes",
+        "d": "diamètre d’une bille",
+        "nK": "tours de la cage quand la bague intérieure tourne",
+        "nKo": "tours de la cage quand la bague extérieure tourne",
+        "nB": "tours d’une bille sur elle-même, vus de la cage",
+        "Q": "charge sur une bille",
+        "Q0": "charge sur la bille exactement dans l’axe de la charge",
+        "psi": "angle d’une bille par rapport à la direction de la charge, sous 90",
+        "F": "poids qui repose sur le roulement",
+        "M": "couple de freinage",
+        "mu": "coefficient de frottement",
+        "r": "rayon de l’arbre, 0,0125",
+        "t": "temps jusqu’à l’arrêt",
+        "m": "masse de la roue",
+        "R": "rayon de la roue, 0,2",
+        "g": "accélération de la pesanteur, 9,81"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ballbearing_d": "diamètre d’une bille",
+        "ballbearing_D": "diamètre du cercle des centres des billes",
+        "ballbearing_n": "tours de la bague par seconde",
+        "ballbearing_Q0": "charge sur la bille exactement dans l’axe de la charge",
+        "ballbearing_F": "poids qui repose sur le roulement",
+        "ballbearing_psi": "angle d’une bille par rapport à la direction de la charge, sous 90",
+        "ballbearing_t": "temps jusqu’à l’arrêt",
+        "ballbearing_R": "rayon de la roue, 0,2",
+        "ballbearing_mu": "coefficient de frottement",
+        "ballbearing_g": "accélération de la pesanteur, 9,81",
+        "ballbearing_r": "rayon de l’arbre, 0,0125",
+        "ballbearing_k": "tours de la cage par tour de la bague",
+        "ballbearing_b": "tours d’une bille par tour de la bague, vus de la cage",
+        "ballbearing_f": "billes qui passent chaque seconde sur un point de la bague immobile",
+        "ballbearing_z": "nombre de billes"
+      },
+      "cases": {
+        "ballbearing": {
+          "cage": {
+            "title": "La cage : 0,39828",
+            "setting": "Le départ de cette page : neuf billes de 7,94 mm, l’arbre tourne.",
+            "reads": "La liste du banc d’essai donne pour la cage du 6205 0,39828 fois la vitesse de l’arbre.",
+            "why": "Vérifie la réponse à la question de la page sur un vrai roulement. La liste aussi est sans doute calculée, et non mesurée."
+          },
+          "spin": {
+            "title": "La bille sur les deux bagues : 4,7135",
+            "setting": "Le départ de cette page : neuf billes de 7,94 mm, l’arbre tourne.",
+            "reads": "Pour un point d’une bille, la liste donne 4,7135 fois la vitesse de l’arbre.",
+            "why": "Vérifie la rotation propre des billes. À chaque tour sur elle-même, le point touche une fois la bague intérieure et une fois l’extérieure ; d’où le double."
+          },
+          "passes": {
+            "title": "Passages : 35,848 par seconde",
+            "setting": "Le même roulement à 600 tours par minute, soit dix par seconde.",
+            "reads": "Pour la bague extérieure, la liste donne 3,5848 fois la vitesse de l’arbre, fois dix.",
+            "why": "Vérifie le nombre de billes : seul neuf donne ce chiffre. C’est à de telles fréquences qu’on reconnaît les défauts d’un roulement."
+          },
+          "hub": {
+            "title": "Quand le moyeu tourne : 0,628",
+            "setting": "La bague extérieure tourne, les neuf billes font 10 mm.",
+            "reads": "Hamrock et Anderson donnent la formule pour les deux bagues à la fois. Ici, l’intérieure est immobile.",
+            "why": "Vérifie le signe : c’est maintenant plus de la moitié, et de plus grosses billes l’augmentent encore."
+          },
+          "heaviest": {
+            "title": "La bille dans l’axe de la charge : 956 N",
+            "setting": "Neuf billes et une roue de 200 kg, soit un poids de 1962 N.",
+            "reads": "Le tableau d’Oswald, Zaretsky et Poplawski donne pour neuf billes la somme 2,052. C’est le nombre de fois que la plus forte charge tient dans le poids.",
+            "why": "Vérifie comment le poids se répartit. Si les neuf portaient autant, ce ne serait que 218 N."
+          },
+          "coast": {
+            "title": "Rotation libre depuis 600 tours : 6832 s",
+            "setting": "Une roue de 100 kg et de 40 cm de diamètre à 600 tours par minute, sur billes.",
+            "reads": "Le coefficient de frottement 0,0015 se rapporte à l’alésage du roulement. Il en découle le couple de freinage.",
+            "why": "Vérifie le calcul avec le moment cinétique. Une vraie roue est aussi freinée par l’air et les joints, et le coefficient de frottement n’est qu’une valeur approximative.",
+            "step": "Le moment cinétique est ½·100·0,2²·2π·10 = 125,7 kg·m²/s, le couple 0,0015·981·0,0125 = 0,0184 N·m. En divisant, on obtient 6832 s."
+          }
+        }
+      }
+    }
+  }
+}

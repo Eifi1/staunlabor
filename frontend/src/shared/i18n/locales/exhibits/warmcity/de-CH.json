@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "warmcity": {
+      "at": {
+        "night": "Eine klare Sommernacht. Auf der Wiese vor der Stadt ist es kühl, zwischen den Häusern noch warm. In Schweizer Städten ist es nachts laut MeteoSchweiz bis zu 5 bis 7 °C wärmer als im Umland.",
+        "page": "Hier bauen Sie die Strasse selbst: wie hoch die Häuser sind, woraus sie bestehen, wie viel Wasser verdunstet. Links steht die Stadt, rechts die Wiese, und beide haben denselben klaren Tag. Alle Temperaturen sind gerechnet, nicht gemessen."
+      },
+      "view_scene": "Links eine Strasse zwischen zwei Häusern, rechts eine Wiese, darüber die Lufttemperaturen, darunter Pfeile für die Wärme im Boden",
+      "view_day": "Die Lufttemperaturen in der Stadt, über der Wiese und über den Dächern im Lauf des Tages",
+      "view_causes": "Balken: um wie viel jede Ursache allein die Luft um Mitternacht erwärmt, und alle zusammen",
+      "scene": {
+        "town": "Stadt",
+        "meadow": "Wiese",
+        "surface": "Oberfläche {{celsius}}",
+        "takes": "nimmt auf: {{watts}}",
+        "gives": "gibt ab: {{watts}}"
+      },
+      "chart": {
+        "town": "Luft in der Stadt, °C",
+        "meadow": "Luft über der Wiese",
+        "above": "Luft über den Dächern",
+        "hour": "Stunde des Tages"
+      },
+      "causes": {
+        "stone": "Nur der Stein statt des Wiesenbodens",
+        "dry": "Nur das fehlende Verdunsten",
+        "walls": "Nur die Häuser rechts und links",
+        "dark": "Nur die dunklere Farbe",
+        "together": "Alles zusammen: Ihre Stadt"
+      },
+      "play": {
+        "title": "Bauen Sie die Stadt",
+        "hint": "Es ist Mitternacht. Lassen Sie den Tag ablaufen und sehen Sie, wann der Stein Wärme aufnimmt und wann er sie abgibt. Versuchen Sie danach, die Nacht in der Stadt so kühl zu machen wie auf der Wiese.",
+        "caption": "Oben die Luft, unten die Wärme im Boden, für die Stadt samt Mauern auf jeden Quadratmeter Grundfläche gerechnet. Der Pfeil zeigt, wohin sie fliesst. Die Oberflächen sind von Blau (5 °C) bis Rot (45 °C) gefärbt.",
+        "chart_caption": "Jeder Tag gleicht dem vorigen. Die Luft über den Dächern ist für Stadt und Wiese dieselbe und hier vorgegeben.",
+        "walls": "Höhe der Häuser, in Strassenbreiten",
+        "walls_hint": "1 heisst: so hoch, wie die Strasse breit ist. Bei 0 ist die Stadt ein leerer Platz aus Stein.",
+        "stone": "Wie gut der Stein Wärme speichert",
+        "stone_hint": "Die Wärmeeindringzahl in J/(m²·K·√s). Backstein hat 1000 bis 1600, dichter Beton 2000, Granit 2000 bis 3000. Der Boden der Wiese hat hier 700.",
+        "green": "Verdunstung in der Stadt",
+        "green_hint": "Wie viel von der aufgenommenen Sonnenenergie Wasser verdunstet, statt die Stadt zu wärmen. Auf der Wiese sind es hier 60 %.",
+        "wind_m_s": "Wind",
+        "wind_m_s_hint": "Wind trägt die Wärme schneller fort, in der Stadt wie auf der Wiese. Bei 8 m/s ist der Unterschied um Mitternacht zu Beginn nur noch 2.3 Grad.",
+        "sun_w_m2": "Sonne am Mittag",
+        "sun_w_m2_hint": "Was mittags auf jeden Quadratmeter offenen Bodens fällt. Um 6 und um 18 Uhr ist es hier null.",
+        "hour": "Uhrzeit",
+        "hour_hint": "0 und 24 sind Mitternacht, 12 ist Mittag.",
+        "midnight": "Stadt gegenüber Wiese um Mitternacht",
+        "widest": "Grösster Unterschied",
+        "widest_at": "um {{clock}} Uhr",
+        "stored": "In der Stadt gespeichert, jeden Tag",
+        "town_share": "Stadt: Anteil der Strahlung, der in den Stein geht",
+        "town_share_air": "ein Teil kommt aus der Luft",
+        "meadow_share": "Wiese: Anteil, der in den Boden geht",
+        "sky": "Himmel, den Boden und Mauern sehen",
+        "status": {
+          "warmer": "{{clock}} Uhr: In der Stadt ist die Luft {{gap}} Grad wärmer als über der Wiese.",
+          "cooler": "{{clock}} Uhr: In der Stadt ist die Luft {{gap}} Grad kühler als über der Wiese.",
+          "same": "{{clock}} Uhr: In der Stadt ist die Luft so warm wie über der Wiese.",
+          "takes": "Boden und Mauern nehmen Wärme auf, {{watts}} W auf jeden Quadratmeter Grundfläche.",
+          "gives": "Boden und Mauern geben Wärme ab, {{watts}} W auf jeden Quadratmeter Grundfläche.",
+          "still": "Boden und Mauern nehmen gerade weder Wärme auf noch geben sie welche ab."
+        }
+      },
+      "model": {
+        "intro": "Stadt und Wiese folgen derselben Bilanz. Jeder Quadratmeter Oberfläche nimmt Sonne auf, strahlt zum Himmel, wärmt oder kühlt die Luft, und was übrig bleibt, geht in den Boden oder in die Mauer.",
+        "balance": "Was von der Sonne nach Reflexion und Verdunstung bleibt, weniger was zum Himmel, zur Luft und als zusätzliche Strahlung geht, fliesst in den Boden. Nachts ist B negativ: Die Wärme kommt zurück.",
+        "numbers": "Um Mitternacht geben Boden und Mauern der Stadt zu Beginn 194 W auf jeden Quadratmeter Grundfläche ab. 114 davon strahlen zum Himmel, 80 gehen über die Luft nach oben. Der Boden der Wiese gibt 37 W ab.",
+        "sky": "So viel vom Himmel sehen Boden und Mauern im Mittel: die Öffnung oben, geteilt durch alle Flächen, die sich diese Öffnung teilen. Auch die Sonne kommt nur durch sie herein.",
+        "street": "Sind die Häuser so hoch, wie die Strasse breit ist, bleibt im Mittel ein Drittel des Himmels. Dafür liegen über jedem Quadratmeter Grundfläche drei Quadratmeter Stein, die tags Wärme aufnehmen und nachts die Luft wärmen.",
+        "air": "Die Luft zwischen den Häusern liegt zwischen der Temperatur der Flächen und der Luft über den Dächern. Je mehr Fläche sie wärmt, desto näher kommt sie dem Stein.",
+        "mixing": "Wie leicht die Luft ihre Wärme nach oben weitergibt, ist gewählt: m ist 2 in der Nacht und steigt mit der Sonne bis 8 am Mittag. Daraus folgt k = h·m/(A + m), und h wächst mit dem Wind: 10.8 W/(m²·K) bei 1 m/s.",
+        "swing": "So weit schwankt eine Oberfläche nach oben und unten, wenn die Wärme, die in sie fliesst, im Takt des Tages um q schwankt. Wer mehr speichert, schwankt weniger.",
+        "late": "Bei 100 W/m² sind das 5.9 Grad für dichten Beton und 16.8 Grad für den Boden der Wiese. Am wärmsten ist die Oberfläche erst 3 Stunden, nachdem am meisten Wärme hineinfliesst."
+      },
+      "computed": {
+        "solve": "Der Tag ist in 96 Viertelstunden geteilt und wiederholt sich. Wie viel Wärme gerade in den Stein fliesst, hängt von seinen Temperaturen in allen Viertelstunden davor ab; K sagt, wie stark. So entstehen 96 Gleichungen, die zusammen gelöst werden, einmal für die Stadt und einmal für die Wiese.",
+        "system": "Für jede Viertelstunde i: Was in den Boden geht und was an Luft und Himmel geht, ergibt zusammen das, was hereinkommt.",
+        "chosen": "Gewählt, nicht gemessen: 60 % der Sonnenenergie, die die Wiese aufnimmt, verdunstet Wasser. Ihr Boden speichert so wenig, dass am Tag 11 % der Strahlungsbilanz hineingehen; die FAO rechnet unter dichtem Gras mit 10 %. Die Stadt wirft 15 % des Lichts zurück, die Wiese 23 %. Die Luft über den Dächern schwankt zwischen 16 und 24 °C.",
+        "measured": "MeteoSchweiz nennt für Schweizer Städte nachts bis zu 5 bis 7 °C Unterschied, das Modell kommt zu Beginn auf 4.9 Grad. Ein Beweis ist das nicht: Wie leicht die Luft nachts Wärme nach oben weitergibt, ist so gewählt, dass die Grössenordnung passt.",
+        "compared": "Nach einer Formel von T. R. Oke wächst der grösste Unterschied mit den Häusern: 4.70, 7.45 und 10.20 °C, wenn sie halb, genau und doppelt so hoch sind, wie die Strasse breit ist. Das Modell gibt ohne Wind 5.1, 5.9 und 7.0. Die Richtung stimmt, der Anstieg ist zu schwach.",
+        "left_out": "Weggelassen sind Wolken, die Abwärme von Heizungen, Verkehr und Klimaanlagen, die Dächer, der Schatten einer Hauswand auf der anderen, Tau und die Luft, die von der Stadt zur Wiese zieht. Mauern gelten als beliebig dick."
+      },
+      "sweet": {
+        "answer": "Weil die Stadt am Tag viel Wärme in Boden und Mauern steckt und sie nachts wieder hergibt. Drei Dinge wirken zusammen: Stein speichert mehr als der Boden unter dem Gras, es verdunstet kaum Wasser, und Häuser bringen viel warme Fläche an die Luft, die nur wenig vom Himmel sieht.",
+        "caption": "So viel wärmer ist die Luft um Mitternacht, wenn die Wiese nur eine Eigenschaft Ihrer Stadt bekommt, und zuletzt mit allen.",
+        "together": "In der Stadt vom Anfang bringt jede Ursache für sich weniger als ein Grad, zusammengezählt 2.6 Grad. Wirken alle zugleich, sind es 4.9. Sie verstärken sich: Was nicht verdunstet, kann der Stein speichern, und mehr Mauern reichen es nachts an die Luft weiter.",
+        "day": "Mittags ist der Unterschied kleiner, zu Beginn 1.6 Grad um 12 Uhr: Dann nimmt der Stein Wärme auf, statt sie abzugeben, und die Sonne mischt die Luft kräftiger durch. Wie viel kräftiger, ist im Modell gewählt.",
+        "green": "Verdunstet in der Stadt so viel wie auf der Wiese, sinkt der Unterschied um Mitternacht im Modell von 4.9 auf 2.3 Grad. Ganz verschwindet er nicht, denn Stein und Mauern bleiben.",
+        "cellar": "Wie die Wärme des ganzen Jahres in den Boden wandert:",
+        "coolroof": "Und wie viel eine Fläche an den offenen Himmel verlieren kann:"
+      },
+      "symbols": {
+        "psi": "der Teil des Himmels, den eine Fläche im Mittel sieht",
+        "mu": "die Wärmeeindringzahl: wie gut das Material Wärme speichert",
+        "omega": "der Takt des Tages, 2π durch 86 400 s",
+        "H": "die Höhe der Häuser",
+        "b": "die Breite der Strasse",
+        "B": "die Wärme, die in den Boden oder die Mauer fliesst",
+        "dT": "wie weit die Temperatur der Oberfläche nach oben und unten schwankt",
+        "q": "wie weit die Wärme schwankt, die in die Oberfläche fliesst",
+        "a": "der Teil des Lichts, der zurückgeworfen wird",
+        "e": "der Teil des Rests, der Wasser verdunstet",
+        "S": "die Sonne auf offenem Boden",
+        "L": "was eine Fläche, so warm wie die Luft, an den ganzen klaren Himmel verliert; hier 80",
+        "k": "die Wärme, die für jedes Grad über die Luft nach oben geht",
+        "r": "die zusätzliche Wärmestrahlung für jedes Grad, 5.4",
+        "T": "die Temperatur der Oberfläche",
+        "T0": "die Temperatur der Luft über den Dächern",
+        "A": "die Fläche von Boden und Mauern über jedem Quadratmeter Grundfläche",
+        "TL": "die Temperatur der Luft zwischen den Häusern oder über dem Gras",
+        "m": "wie leicht die Luft Wärme nach oben weitergibt, verglichen mit dem Austausch an einem Quadratmeter Fläche",
+        "K": "wie stark eine Erwärmung in der Viertelstunde j den Wärmestrom in der Viertelstunde i ändert, bei μ = 1",
+        "theta": "um wie viel die Oberfläche wärmer ist als 20 °C",
+        "G": "was hereinkäme, wäre die Oberfläche 20 °C warm"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "warmcity_psi": "der Teil des Himmels, den eine Fläche im Mittel sieht",
+        "warmcity_mu": "die Wärmeeindringzahl: wie gut das Material Wärme speichert",
+        "warmcity_omega": "der Takt des Tages, 2π durch 86 400 s",
+        "warmcity_H": "die Höhe der Häuser",
+        "warmcity_b": "die Breite der Strasse",
+        "warmcity_B": "die Wärme, die in den Boden oder die Mauer fliesst",
+        "warmcity_dT": "wie weit die Temperatur der Oberfläche nach oben und unten schwankt",
+        "warmcity_q": "wie weit die Wärme schwankt, die in die Oberfläche fliesst",
+        "warmcity_Q": "die Strahlungsbilanz: aufgenommene Sonne weniger verlorene Wärmestrahlung",
+        "warmcity_g": "der Teil davon, der in den Boden geht",
+        "warmcity_dTmax": "der grösste Unterschied zwischen Stadt und Land",
+        "warmcity_t": "um wie viel später die Oberfläche am wärmsten ist",
+        "warmcity_P": "die Dauer eines Tages, 24 h",
+        "warmcity_psib": "der Teil des Himmels, den die Strasse sieht",
+        "warmcity_psiH": "der Teil des Himmels, den eine Mauer sieht"
+      },
+      "cases": {
+        "warmcity": {
+          "grass_day": {
+            "title": "Unter Gras am Tag: 10 %",
+            "setting": "Die Wiese am Tag vom Anfang: 850 W/m² Sonne am Mittag, 1 m/s Wind.",
+            "reads": "Wie viel der Strahlungsbilanz von Sonnenaufgang bis Sonnenuntergang in den Boden geht.",
+            "why": "Prüft, dass der Boden der Wiese richtig gewählt ist: Er wurde an diese Faustregel der FAO angepasst."
+          },
+          "grass_night": {
+            "title": "Unter Gras in der Nacht: 50 %",
+            "setting": "Die Wiese am Tag vom Anfang: 850 W/m² Sonne am Mittag, 1 m/s Wind.",
+            "reads": "Wie viel der nachts abgestrahlten Wärme aus dem Boden kommt.",
+            "why": "Prüft die Nacht der Wiese, für die nichts angepasst wurde. Das Modell liegt mit 56 % etwas über der Faustregel."
+          },
+          "oke": {
+            "title": "Okes Formel: 7.45 °C",
+            "setting": "Die Stadt vom Anfang ohne Wind, Häuser so hoch, wie die Strasse breit ist.",
+            "reads": "Der grösste Unterschied zwischen Stadt und Wiese im Lauf des Tages.",
+            "why": "Prüft die Grössenordnung an einer Formel für wirkliche Städte. Das Modell bleibt mit 5.9 °C darunter; ihm fehlt etwa die Abwärme."
+          },
+          "swing": {
+            "title": "Beton bei 100 W/m²: 5.9 Grad auf und ab",
+            "setting": "Die Stadt vom Anfang: Häuser so hoch, wie die Strasse breit ist, dichter Beton, 1 m/s Wind, 850 W/m² Sonne.",
+            "reads": "Der Teil der Oberflächentemperatur, der einmal am Tag schwankt, für je 100 W/m², die in den Stein hinein und heraus schwanken.",
+            "why": "Prüft, dass die 96 Gleichungen den Stein richtig speichern lassen: Die Formel gilt für einen beliebig dicken Körper."
+          },
+          "lag": {
+            "title": "Drei Stunden zu spät",
+            "setting": "Die Stadt vom Anfang: Häuser so hoch, wie die Strasse breit ist, dichter Beton, 1 m/s Wind, 850 W/m² Sonne.",
+            "reads": "Wie lange nach dem stärksten Zustrom die Oberfläche am wärmsten ist, im Teil, der einmal am Tag schwankt.",
+            "why": "Prüft die Verspätung, die jeder dicke Stein hat, ob er gut speichert oder schlecht: ein Achtel des Tages."
+          },
+          "sky": {
+            "title": "Ein Drittel des Himmels: 33.3 %",
+            "setting": "Die Stadt vom Anfang: Häuser so hoch, wie die Strasse breit ist, dichter Beton, 1 m/s Wind, 850 W/m² Sonne.",
+            "reads": "Der Teil des Himmels, den Strasse und beide Mauern im Mittel sehen.",
+            "why": "Prüft die kurze Formel 1/(1 + 2H/b) auf einem anderen Weg: Ort für Ort nachgemessen, welcher Winkel zum Himmel offen ist.",
+            "step": "Die Quelle gibt den Blick von der Mitte der Strasse. Hier wird über 20 000 Orte gemittelt: Die Strasse sieht 41.4 %, jede Mauer 29.3 %. Strasse und zwei Mauern sind gleich gross, also (41.4 + 2 · 29.3) / 3 = 33.3 %."
+          }
+        }
+      }
+    }
+  }
+}

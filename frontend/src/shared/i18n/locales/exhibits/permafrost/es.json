@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "permafrost": {
+      "at": {
+        "meadow": "Una pradera del extremo norte, cortada por la mitad. En invierno la cubre la nieve y el suelo está helado y duro. En verano crece la hierba y el suelo se descongela desde arriba, pero solo un trecho.",
+        "you": "Usted deja pasar el año y elige lo frío que es el aire y cuánto frío del invierno deja pasar la nieve. A la derecha ve el mismo suelo hasta un kilómetro de profundidad. Intente que el permafrost desaparezca sin calentar el aire."
+      },
+      "view_ground": "Una pradera en sección: a la izquierda los primeros metros, a la derecha el primer kilómetro, marrón lo descongelado y azul lo helado",
+      "view_year": "Hasta dónde está descongelado y helado el suelo, de enero a diciembre",
+      "view_snow": "Profundidad del permafrost según la parte del frío invernal que deja pasar la nieve",
+      "scene": {
+        "air": "Aire {{air}} °C",
+        "thawed": "descongelado",
+        "frozen": "helado",
+        "for_good": "helado todo el año",
+        "never": "nunca se hiela",
+        "frost_to": "helado hasta {{base}} m",
+        "no_frost": "sin permafrost"
+      },
+      "play": {
+        "title": "Una pradera a lo largo del año",
+        "hint": "El año pasa a 30 días por segundo. El permafrost profundo de la derecha salta enseguida al estado que corresponde a su clima. En la realidad tarda muchísimos milenios.",
+        "caption": "A la izquierda los primeros metros, a la derecha el primer kilómetro. La línea discontinua marca hasta dónde se descongela y se vuelve a helar el suelo cada año. Cuanto menos frío deja pasar la nieve, más gruesa se dibuja; no está a escala.",
+        "bare": "Sin nieve",
+        "deep_snow": "Mucha nieve",
+        "soil": "Suelo",
+        "soils": {
+          "peat": "Turba",
+          "silt": "Limo",
+          "gravel": "Grava"
+        },
+        "snow": "Frío del invierno que atraviesa la nieve",
+        "snow_hint": "100 % significa suelo desnudo. En el norte de Canadá la mediana medida es del 29 %, y una cuarta parte de los valores es del 15 % o menos. El botón «Mucha nieve» pone el 15 %.",
+        "mean": "Aire, media del año",
+        "mean_hint": "El promedio de todo el año, verano e invierno juntos.",
+        "swing": "Distancia del verano y del invierno a la media",
+        "swing_hint": "A mediados de julio hace esto más que la media anual, y a mediados de enero esto menos.",
+        "day": "Día del año",
+        "day_hint": "Días desde Año Nuevo. En el dibujo: {{date}}. En cuanto ajuste algo aquí, el año se detiene.",
+        "status": {
+          "for_good": "En este modelo el suelo se descongela en verano hasta {{layer}} m. Debajo sigue helado todo el año, hasta {{base}} m de profundidad.",
+          "always": "En este modelo el suelo no se descongela nunca. Está helado desde la superficie hasta {{base}} m de profundidad.",
+          "winter": "Sin permafrost: en este modelo el invierno hiela el suelo hasta {{layer}} m, y el verano lo vuelve a descongelar del todo.",
+          "edge": "Justo en el límite: {{layer}} m se descongelan y se hielan cada año. Debajo, el suelo de este modelo está casi exactamente a 0 °C.",
+          "never": "En este modelo el suelo no se hiela nunca: ni en invierno baja de 0 °C."
+        },
+        "tiles": "En cifras",
+        "thawed_tile": "Descongelado ese día, desde arriba",
+        "frozen_tile": "Helado de nuevo ese día, desde arriba",
+        "layer_tile": "Se descongela y se hiela cada año",
+        "base_tile": "El permafrost llega hasta",
+        "base_none": "sin permafrost",
+        "top_tile": "Media anual bajo esa capa",
+        "warmth_tile": "Calor del verano",
+        "cold_tile": "Frío del invierno bajo la nieve",
+        "least_tile": "Para que haya permafrost, la nieve debe dejar pasar",
+        "least_none": "aquí no lo hay ni sin nieve"
+      },
+      "year": {
+        "depth": "Profundidad",
+        "caption": "Lo mismo durante todo el año: marrón lo descongelado, azul lo helado. En otoño el suelo se cierra otra vez desde arriba, mientras debajo sigue abierto un tiempo. La línea vertical es el día del dibujo de arriba."
+      },
+      "snow": {
+        "depth": "Profundidad",
+        "share": "Frío del invierno a través de la nieve (%)",
+        "frozen": "sigue helado",
+        "thawed": "no helado",
+        "caption": "El permafrost con el clima y el suelo con los que empieza la página: a la izquierda mucha nieve, a la derecha suelo desnudo. Si pasa menos del 24 % del frío invernal, en este modelo no lo hay."
+      },
+      "model": {
+        "what": "El permafrost es un suelo que permanece por debajo de 0 °C al menos dos años seguidos. Por lo general no es hielo puro, sino tierra o roca corriente con el agua congelada.",
+        "warmth_intro": "¿Cuánto calor trae un verano? Se suman, día a día, los grados sobre cero: diez días a 8 °C dan 80 grados-día. El frío del invierno se cuenta igual.",
+        "warmth": "En el modelo el aire sigue una curva de coseno, con el máximo a mediados de julio. Con el clima inicial de la página se reúnen 896 grados-día de calor y 3086 de frío.",
+        "thaw_intro": "Ese calor funde el hielo del suelo de arriba abajo. Su camino atraviesa la capa ya descongelada.",
+        "thaw": "La profundidad crece con la raíz cuadrada del calor. Cuanto mejor conduce el suelo y menos agua contiene, más hondo se descongela. Con el clima inicial salen 0,76 m en turba, 1,26 m en limo y 1,96 m en grava. En el cálculo, un día son 86 400 segundos.",
+        "to_ice": "El hielo de un lago engrosa según la misma ley:",
+        "below_intro": "Que el suelo bajo esa capa siga helado lo decide el invierno. Primero tiene que volver a helar lo que el verano descongeló, y solo lo que sobra enfría el suelo de debajo.",
+        "below": "La temperatura media anual bajo la capa. El verano cuenta menos que el invierno, porque el suelo helado conduce mejor que el descongelado, en limo alrededor de una quinta parte más. Si sale más de 0 °C, no hay permafrost; entonces el verano descongela toda la capa del invierno y la página calcula con los papeles cambiados.",
+        "deep_intro": "¿Hasta dónde llega el permafrost? Del interior de la Tierra sube siempre algo de calor. Por eso hacia abajo hace más calor, y en algún punto se vuelve a llegar a 0 °C.",
+        "deep": "Cuanto más frío hay bajo la pradera y mejor conduce el terreno, más hondo llega el hielo. Con el clima inicial son −2,2 °C y 135 m. Para el terreno profundo valen siempre los datos de Prudhoe Bay, en Alaska, sea cual sea el suelo que elija arriba.",
+        "bay": "Prudhoe Bay está a orillas del océano Ártico. Allí las perforaciones encontraron permafrost hasta unos 600 m de profundidad. Con los valores medidos allí, la fórmula da 666 m, algo de más; sus propios autores la llaman aproximada. El permafrost es allí inusualmente profundo porque el terreno conduce muy bien el calor. En otros lugares, con el mismo frío, suele llegar menos hondo.",
+        "time": "Arriba y abajo van a ritmos distintos. La capa que se descongela cada año sigue enseguida a un verano más cálido. El hielo profundo necesita milenios: según un cálculo, en Prudhoe Bay tardó más de medio millón de años en llegar tan hondo. Es, pues, un resto de tiempos más antiguos, y la cifra de la página vale para un clima que no cambia durante muchísimo tiempo.",
+        "to_cellar": "Cómo bajan el verano y el invierno por el suelo cuando nada se hiela en él:",
+        "left_out": "Faltan varias cosas. El calor que almacena el propio suelo frenaría un poco el deshielo, así que las profundidades son más bien excesivas. En verano se toma la superficie tan caliente como el aire; en el norte de Canadá la mediana medida es solo el 79 % del calor, y con ello se descongela alrededor de una décima parte menos. Tampoco están las capas de suelos distintos, el agua que se filtra, las laderas, los lagos ni la congelación desde abajo."
+      },
+      "computed": {
+        "front_intro": "¿A qué velocidad baja el límite entre lo descongelado y lo helado? El calor que llega a través de la capa descongelada funde hielo en su borde inferior.",
+        "front": "A la izquierda, el calor que necesita la fusión cada segundo; a la derecha, el que llega. El doble de gruesa significa la mitad de rápido. Al sumar el calor día a día, sale la raíz cuadrada del trasfondo matemático. La ecuación lleva el nombre de Josef Stefan.",
+        "solved": "En otoño empieza lo mismo de nuevo, con frío en vez de calor y la conductividad del suelo helado. Un nuevo límite de hielo baja desde arriba hasta alcanzar el permafrost. En la realidad, la capa se hiela también desde abajo.",
+        "numbers": "Todas las cifras salen directamente de estas fórmulas, sin pasos de tiempo. La conductividad y el contenido de agua de los tres suelos son de un estudio del deshielo y la helada en lugares de China, en parte medidos allí y en parte de tablas; según él, la turba conduce 0,79 descongelada y 1,38 helada, en W/(m·K)."
+      },
+      "sweet": {
+        "brake": "Porque el deshielo se frena a sí mismo. El calor tiene que atravesar todo lo ya descongelado. Cuanto más gruesa es esa capa, más despacio llega el calor abajo: para el doble de profundidad hace falta cuatro veces más. Con el clima inicial, en el modelo el verano termina a los 1,26 m.",
+        "balance": "Pero para que debajo siga helado, en invierno tiene que entrar suficiente frío para volver a helar esa capa, y algo más. Justo ahí interviene la nieve.",
+        "snow": "La nieve es una manta: mantiene el suelo caliente en invierno y en verano ya no está. Con el mismo aire y el mismo suelo, sin nieve el hielo llega a la larga en el modelo hasta 393 m. Si la nieve deja pasar el 29 % del frío, quedan 27 m. Con el 15 %, el suelo solo se hiela en invierno hasta 0,99 m y en verano se vuelve a descongelar del todo.",
+        "soil": "El suelo también ayuda. Helada, la turba conduce el calor mucho mejor que descongelada, así que en invierno el calor sale con más facilidad de la que entra en verano. Bajo turba desnuda, en el modelo sigue helado incluso con una media anual del aire de 0,5 °C (con verano e invierno a 15 K de ella)."
+      },
+      "symbols": {
+        "It": "calor del verano: grados sobre cero, sumados todos los días",
+        "If": "frío del invierno: grados bajo cero, sumados todos los días",
+        "P": "un año, 365 días",
+        "A": "distancia del verano y del invierno a la media anual",
+        "Tm": "media anual del aire",
+        "a": "medio verano como ángulo; el año entero es 2π",
+        "kt": "conductividad térmica del suelo descongelado",
+        "kf": "conductividad térmica del suelo helado",
+        "xi": "profundidad hasta la que se descongela el suelo en verano",
+        "L": "calor necesario para fundir un kilogramo de hielo",
+        "phi": "parte del volumen del suelo que es agua",
+        "rho": "densidad del agua",
+        "n": "parte del frío invernal que deja pasar la nieve",
+        "Tu": "temperatura media anual bajo la capa que se descongela y se hiela",
+        "z": "profundidad hasta la que el suelo sigue helado",
+        "K": "conductividad térmica del terreno helado profundo, 3,37 W/(m·K)",
+        "q": "calor del interior de la Tierra, 0,055 W/m²",
+        "x": "profundidad descongelada en ese momento",
+        "t": "tiempo",
+        "T": "temperatura en la superficie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "permafrost": {
+          "warmth": {
+            "title": "El calor de un verano",
+            "setting": "Limo, media anual de −3 °C, verano e invierno a 15 K de ella, sin nieve.",
+            "reads": "Todos los grados sobre cero, sumados día a día. La fuente da 1230 grados-día para exactamente este curso.",
+            "why": "Comprueba cuánto calor atribuye la página a un verano."
+          },
+          "depth": {
+            "title": "Hasta dónde descongela ese verano",
+            "setting": "Limo, media anual de −3 °C, verano e invierno a 15 K de ella, sin nieve.",
+            "reads": "La ecuación de Stefan con 1230 grados-día y el limo de la página, con 455 kg de agua por metro cúbico: 1,47 m.",
+            "why": "Comprueba la profundidad de la que trata la página, incluida la conversión de días en segundos."
+          },
+          "below": {
+            "title": "Más frío que en la superficie",
+            "setting": "Limo, media anual de −3 °C, verano e invierno a 15 K de ella, sin nieve.",
+            "reads": "En la superficie la media anual es −3 °C, bajo la capa −3,6 °C, porque el verano cuenta solo con 1,55/1,87 = 0,829.",
+            "why": "Comprueba la temperatura que decide si hay permafrost."
+          },
+          "prudhoe": {
+            "title": "El hielo profundo de Prudhoe Bay",
+            "setting": "Media anual de −10,9 °C, verano e invierno a 10 K de ella, sin nieve. Así no se descongela nada, y la media de la superficie vale también debajo.",
+            "reads": "Con los valores medios de la fuente, su aproximación da 666 m. En las perforaciones el hielo terminaba a unos 600 m.",
+            "why": "Comprueba cómo la página convierte el frío en la profundidad del permafrost, y muestra lo aproximado que es."
+          },
+          "snow": {
+            "title": "Cuándo hay demasiada nieve",
+            "setting": "Limo, media anual de −6 °C, verano e invierno a 16 K de ella, la nieve deja pasar el 24 %.",
+            "reads": "Con el 24,07 % del frío invernal alcanza justo para volver a helar lo que el verano descongeló. Una cuarta parte de los valores medidos en el norte de Canadá es del 15 % o menos.",
+            "why": "Comprueba el límite en el que desaparece el permafrost.",
+            "step": "La fuente dice que la parte (k_t/k_f)·I_t del invierno se gasta en helar. Si se iguala a todo el frío n·I_f que atraviesa la nieve, no sobra nada. Despejando n sale la fórmula de arriba."
+          },
+          "peat": {
+            "title": "Helado pese al aire templado",
+            "setting": "Turba, media anual de 0,5 °C, verano e invierno a 15 K de ella, sin nieve.",
+            "reads": "Bajo la capa hay −1,6 °C, aunque la superficie está de media sobre cero. La fuente dice que esto puede ocurrir.",
+            "why": "Comprueba cuánto influye el propio suelo.",
+            "step": "La fórmula está en la fuente; el caso, no. Se han puesto la turba de la página con 0,79/1,38 = 0,572, el calor de 1835 grados-día de la curva de coseno y el frío, que es 0,5 · 365 menor."
+          }
+        }
+      },
+      "symbols": {
+        "permafrost_It": "calor del verano: grados sobre cero, sumados todos los días",
+        "permafrost_If": "frío del invierno: grados bajo cero, sumados todos los días",
+        "permafrost_P": "un año, 365 días",
+        "permafrost_A": "distancia del verano y del invierno a la media anual",
+        "permafrost_Tm": "media anual del aire",
+        "permafrost_a": "medio verano como ángulo; el año entero es 2π",
+        "permafrost_kt": "conductividad térmica del suelo descongelado",
+        "permafrost_kf": "conductividad térmica del suelo helado",
+        "permafrost_xi": "profundidad hasta la que se descongela el suelo en verano",
+        "permafrost_L": "calor necesario para fundir un kilogramo de hielo",
+        "permafrost_phi": "parte del volumen del suelo que es agua",
+        "permafrost_rho": "densidad del agua",
+        "permafrost_n": "parte del frío invernal que deja pasar la nieve",
+        "permafrost_Tu": "temperatura media anual bajo la capa que se descongela y se hiela",
+        "permafrost_z": "profundidad hasta la que el suelo sigue helado",
+        "permafrost_K": "conductividad térmica del terreno helado profundo, 3,37 W/(m·K)",
+        "permafrost_q": "calor del interior de la Tierra, 0,055 W/m²"
+      }
+    }
+  }
+}

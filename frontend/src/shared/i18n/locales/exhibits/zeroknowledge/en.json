@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "zeroknowledge": {
+      "at": {
+        "game": "A map is coloured with three colours so that no two neighbours are alike. The person opposite claims to know such a colouring but will not show it: every country is covered by a cap. You name a border, and the caps on its two countries are lifted. If the colours are the same, it was a bluff.",
+        "try": "Then everything is covered again, and the three colours are swapped among each other at random. Then you ask again. First let someone answer who knows the colouring, and then someone who is bluffing."
+      },
+      "view_map": "Map with covered countries: at the border asked for, two are uncovered",
+      "view_notes": "Your notes on the map: which colours each country has shown so far",
+      "view_chart": "Chart: the chance of a bluff surviving so many rounds",
+      "view_tapes": "Two films of eight rounds each: always two different colours at a border",
+      "chart": {
+        "axis": "Rounds",
+        "map": "on this map",
+        "half": "if every other question hits the bluff",
+        "enough": "1 % left",
+        "now": "so far"
+      },
+      "play": {
+        "title": "Ask about a border",
+        "hint": "Tap a border, or let chance ask. Disc, square and triangle always stand for the same three colours.",
+        "ask": "Random border",
+        "series": "+{{rounds}} rounds",
+        "caption": "Grey with a question mark: covered. Thick line: the border asked for, red if both colours are the same. Empty areas are lakes.",
+        "notes_caption": "Your notes: how often each country has shown which colour. As the colours are swapped every time, in time every country shows all three, and that says nothing.",
+        "notes_caption_known": "Your notes: without the swap, every colour seen still holds in the next round. Piece by piece the colouring appears.",
+        "chart_caption": "How likely a bluff with just one wrong border is to go unnoticed for so many rounds.",
+        "prover": "The person opposite",
+        "provers": {
+          "knows": "Knows a colouring",
+          "cheats": "Is bluffing"
+        },
+        "map": "Map",
+        "map_borders": "{{borders}} borders",
+        "shuffle": "Swap the colours before every round",
+        "shuffle_hint": "Without the swap the proof gives the whole secret away bit by bit.",
+        "shuffle_cheat": "A bluffer always swaps: otherwise a country’s colours would contradict each other in time.",
+        "peek": "Look under all the caps",
+        "peek_hint": "Only to understand it: in the real proof you never get to see this. In a bluff the wrong border is red.",
+        "rounds_tile": "Rounds played",
+        "cheat_tile": "Chance of a bluff getting this far",
+        "half_tile": "The same if every other question hits",
+        "needed_tile": "Rounds until it is 1 % at most",
+        "status": {
+          "start": "Everything is still covered. Which border will you ask about?",
+          "running": "Random borders are being uncovered …",
+          "passed": "Round {{round}} passed: two different colours. With random questions a bluff would get this far with a chance of {{percent}} %.",
+          "passed_tiny": "Round {{round}} passed: two different colours. With random questions a bluff would get this far with a chance of less than 0.01 %.",
+          "caught": "Round {{round}}: the same colour twice. The bluff is exposed.",
+          "known_some": "But you already know the colour of {{known}} of the {{countries}} countries.",
+          "known_all": "But you now know the colours of all {{countries}} countries: the secret is out."
+        }
+      },
+      "model": {
+        "intro": "A map has m borders. Only one sentence is to be proved: “I know a colouring with three colours in which no two neighbours are alike.” The colouring itself is to stay secret.",
+        "honest": "Whoever knows a colouring passes every round: at every border there are two different colours, after the swap too. Whoever knows none has at least one border with two equal colours and can only hope that you do not ask about it.",
+        "one": "This is a bluff’s chance of surviving one round if just one of the borders is wrong and you ask at random. With 20 borders it is 95 %.",
+        "many": "With every round the chance shrinks by the same factor. After 20 rounds, with 20 borders, it is still 35.8 %. Nobody can be sure yet.",
+        "enough": "This many rounds are needed until a bluff’s chance is 1 % at most: 44 with 10 borders, 90 with 20 and 136 with 30. After 270 rounds, with 20 borders, it is below one in a million.",
+        "meaning": "The figure says how often a bluff would get this far. It does not say how likely the person opposite is to be bluffing. A bluff is never entirely ruled out.",
+        "cave": "It goes faster if every other question hits a bluff. The well-known example is a ring-shaped cave with a door that only a magic word opens: someone goes in on the left or the right, and only then do you call out on which side they should come out. Without the word that works only every other time.",
+        "half": "In the cave every round halves the chance. After 20 rounds about one in a million is left.",
+        "caps": "Everything depends on the caps: you must not look under them, and the person opposite must not change anything there once you have asked. Between computers their place is taken by an encrypted message that can be opened later but no longer exchanged. The proof is then as safe as that encryption.",
+        "history": "The idea of such proofs without telling comes from Shafi Goldwasser, Silvio Micali and Charles Rackoff (1985). Oded Goldreich, Silvio Micali and Avi Wigderson found the proof with the three colours. It reaches far: a whole class of problems whose solutions can be checked quickly can be translated into such a colouring, provided that secure encryption exists.",
+        "use": "With related methods one can prove to a website that one is over 18 without giving a name or country of origin: all that is proved is that one holds a validly signed passport with that age.",
+        "more": "More on maps and on shared secrets:"
+      },
+      "computed": {
+        "maps": "The three maps were drawn for this page: 7, 12 and 17 countries with 10, 20 and 30 borders. The browser looks for a colouring country by country and takes a colour back when it gets stuck.",
+        "rounds": "In every round a random generator draws one of the six ways to swap three colours among each other and, if you like, the border. After 400 rounds it ends.",
+        "cheat": "The bluff here is as good as it can be: just a single border is wrong, and in every round it is drawn anew. A worse bluff is exposed sooner.",
+        "left_out": "Anyone can colour maps this small; the secret here is only make-believe. The proof becomes useful for problems whose solution not even a computer finds in a reasonable time."
+      },
+      "sweet": {
+        "films": "What have you really seen after many rounds? Here are two films. One shows eight rounds with someone who knows the colouring. The other is made up: drawn by lot without any map. Which one is real?",
+        "film_a": "Film A",
+        "film_b": "Film B",
+        "caption": "Above each pair stands the number of the border asked for, below it the two colours.",
+        "which": "Film A is the real one, but you cannot see it. Because of the swap, every border shows each of the six possible pairs of colours equally often, whether someone knows a colouring or merely throws dice.",
+        "pairs": "The first colour is one of three, the second one of the two left. So each pair turns up in a sixth of the rounds.",
+        "live": "What you could just as well have drawn by lot yourself tells you nothing new. You were convinced only because you asked the questions yourself, and only once everything was covered. That is why the film convinces nobody else: the questions could have been arranged.",
+        "answer": "So can you prove a secret without giving it away? Yes, except for a remnant of doubt, which you make smaller with every round. All that is given away is that the person opposite knows the colouring."
+      },
+      "symbols": {
+        "m": "number of borders on the map",
+        "n": "number of rounds",
+        "N": "rounds needed, a whole number",
+        "p1": "chance of a bluff surviving one round",
+        "pn": "chance of a bluff surviving n rounds",
+        "hn": "the same chance if every other question hits",
+        "ln": "natural logarithm",
+        "w": "share of the rounds with a given pair of colours"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zeroknowledge_m": "number of borders on the map",
+        "zeroknowledge_n": "number of rounds",
+        "zeroknowledge_N": "rounds needed, a whole number",
+        "zeroknowledge_p": "chance of a bluff surviving so many rounds",
+        "zeroknowledge_R": "rounds passed"
+      },
+      "cases": {
+        "zeroknowledge": {
+          "one": {
+            "title": "One round",
+            "setting": "Map with 20 borders, 1 round with someone who knows a colouring.",
+            "reads": "Lecture notes from Cornell University (2011): in every round a bluff passes with the chance 1 − 1/m. With 20 borders that is 95 %.",
+            "why": "Checks the building block from which all other figures follow."
+          },
+          "two": {
+            "title": "Lucky twice",
+            "setting": "Map with 30 borders, 2 rounds with someone who knows a colouring.",
+            "reads": "Matthew Green (2014): the bluff works twice in a row with the chance (E − 1)/E · (E − 1)/E. With 30 borders instead of 1000 that is 93.4 %.",
+            "why": "Checks that the chances of the rounds multiply."
+          },
+          "many": {
+            "title": "Five times as many rounds as borders",
+            "setting": "Map with 10 borders, 50 rounds with someone who knows a colouring.",
+            "reads": "Lecture notes from Cornell University (2011): (1 − 1/m) to the power of the number of rounds. 0.9 to the power of 50 leaves 0.515 %.",
+            "why": "Checks the curve where it is almost down to nothing."
+          },
+          "half": {
+            "title": "Twenty times in the cave",
+            "setting": "Map with 20 borders, 20 rounds with someone who knows a colouring.",
+            "reads": "Wikipedia: whoever gets through only every other time manages it twenty times in a row with a chance of 1 in 2²⁰, about one in a million.",
+            "why": "Checks the dashed curve and the tile that goes with it."
+          },
+          "honest": {
+            "title": "Whoever knows always passes",
+            "setting": "Map with 30 borders, 400 rounds with someone who knows a colouring.",
+            "reads": "Wikipedia: if the statement is true, an honest verifier will be convinced by an honest prover. So all 400 rounds must be passed.",
+            "why": "Checks the colouring and the swap: a single mistake would end the proof earlier."
+          },
+          "enough": {
+            "title": "When is it enough?",
+            "setting": "Map with 20 borders, 90 rounds with someone who knows a colouring.",
+            "reads": "By hand: at a chance of 0.95 per round it first falls to 1 % at most after 90 rounds.",
+            "why": "Checks the dashed vertical line in the chart.",
+            "step": "We look for the smallest whole number n with 0.95ⁿ ≤ 0.01. Taking logarithms: n ≥ ln 100 / −ln 0.95 = 4.6052 / 0.051293 = 89.78, so 90 rounds."
+          }
+        }
+      }
+    }
+  }
+}

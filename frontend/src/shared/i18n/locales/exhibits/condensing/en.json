@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "condensing": {
+      "at": {
+        "box": "Before you is a box with 216 argon atoms. They fly about, repel each other when they touch, and attract each other when they come near.",
+        "squeeze": "You squeeze the box, down to less than half its width, and hold it warm or cool. In the warm box the atoms only crowd closer. In the cool one they fall together into a drop by themselves.",
+        "model": "All of it is computed, not filmed: a model with few atoms. One second of the film shows what happens in 0.024 billionths of a second. “Warm” here means 180 K, that is −93 °C: warm for argon."
+      },
+      "view_scene": "Drawing: the box with the atoms, from the front",
+      "view_chart": "Chart: the pressure over the volume",
+      "view_vdw": "Chart: van der Waals’ curves for carbon dioxide",
+      "chart": {
+        "bar": "pressure (bar)",
+        "volume": "volume (l/mol)",
+        "yours": "your gas",
+        "warm": "recorded, 180 K",
+        "cool": "recorded, 120 K",
+        "caption": "From right to left the box gets narrower. Warm, the pressure rises on and on; cool, it does not. What lies outside is drawn at the edge."
+      },
+      "vdw": {
+        "warm": "50 °C",
+        "critical": "30.4 °C, critical",
+        "cold": "0 °C",
+        "loop": "the equation’s loop",
+        "caption": "Below the critical temperature the curve has a loop. A level line takes its place: there the gas turns liquid. The dot is the critical point."
+      },
+      "play": {
+        "title": "Squeeze the gas",
+        "hint": "Make the box narrower, once cool and once warm, and let the atoms run.",
+        "caption": "Full discs have at least six near neighbours, rings fewer. What flies out on the left comes in on the right. The dotted frame shows the widest box.",
+        "bath": "The box is held",
+        "cool": "Cool",
+        "warm": "Warm",
+        "skip": "+{{time}} ns",
+        "width": "Width of the box",
+        "width_hint": "The box is a cube and shrinks in all three directions.",
+        "kelvin": "Temperature of the bath",
+        "kelvin_hint": "Argon’s critical temperature is 150.7 K. The switch sets 120 K for “Cool” and 180 K for “Warm”.",
+        "bar_tile": "Pressure",
+        "volume_tile": "Volume",
+        "crowded_tile": "Atoms with six near neighbours or more",
+        "kelvin_tile": "Temperature",
+        "status": {
+          "gas": "Still a gas: the atoms meet and part again.",
+          "clumps": "First clumps form. Some hold, some fall apart.",
+          "close": "Just below the critical temperature: clumps come and go.",
+          "drop": "Liquid: many atoms lie close together, with thin gas in the rest of the box.",
+          "warm": "Above the critical temperature: the atoms crowd closer, but no drop lasts.",
+          "dissolving": "Too warm for a drop: it is dissolving."
+        }
+      },
+      "model": {
+        "intro": "The model knows only atoms and the force between them. Nobody told it that there are liquids.",
+        "pair": "The Lennard-Jones potential: two atoms attract each other until they nearly touch, and then repel each other hard. For argon σ = 0.34 nm. The depth ε/k = 139.8 K is chosen so that the model’s critical temperature is argon’s, 150.7 K. Pressures and densities come out by themselves.",
+        "motion": "Motion works against it. At 120 K an atom has 1.3 ε on average, at 180 K 1.9 ε. A single neighbour cannot hold more than 1 ε. But in a clump many pull at once.",
+        "pressure": "The pressure comes from the motion and from the forces. Where the atoms attract each other more than they repel, W is negative: the gas pushes less than it would without attraction.",
+        "warm": "Squeezed warm: in our recording at 180 K the pressure rises from 12 to 93 bar, and no drop lasts. In the box 3.6 nm wide it is 75.2 bar; for real argon at the same volume NIST’s table leads to 74.6 bar.",
+        "cool": "Squeezed cool: at 120 K the pressure rises only to 19 bar. Then the atoms fall together, and it sinks again. In a cold, narrow box it can even go below zero: the liquid then pulls the box together.",
+        "real": "Here the small box differs from a real vessel. At 120 K real argon turns liquid at 12.1 bar already, and the pressure stays there until all is liquid. Ours stays a gas for longer, because a first drop must form by chance; and over the drop in the box 4.0 nm wide there are still 17 bar. So small a drop evaporates more easily than a large surface.",
+        "to_melting": "What happens when such atoms are warmed from the cold:",
+        "to_dryice": "Why carbon dioxide never turns liquid in the open air:"
+      },
+      "symbols": {
+        "V": "energy of two atoms at the distance r",
+        "r": "distance between the two atoms",
+        "eps": "depth of the well: the energy that parts two atoms",
+        "sigma": "distance at which the energy is zero",
+        "E": "mean energy of motion of an atom",
+        "k": "Boltzmann constant",
+        "T": "temperature",
+        "p": "pressure",
+        "N": "number of atoms, 216",
+        "W": "effect of the forces: sum of force times distance over all pairs",
+        "L": "width of the box",
+        "v": "speed of an atom before and after the bath",
+        "lambda": "stretch of the speeds",
+        "dt": "length of a step",
+        "tau": "time in which the bath evens out",
+        "T0": "temperature set",
+        "vm": "volume of a mole",
+        "a": "strength of the attraction",
+        "b": "a mole of molecules’ own volume",
+        "R": "gas constant",
+        "Tc": "critical temperature",
+        "pc": "critical pressure"
+      },
+      "computed": {
+        "steps": "Newton’s law holds for every atom. All the equations together are solved step by step, each about 20 millionths of a billionth of a second long.",
+        "box": "The box has no walls. As it narrows, all atoms move together in the same proportion, by at most one five-thousandth a step.",
+        "bath": "The bath: after every step all speeds are stretched or shortened a little, towards the temperature set. So the heat goes away that squeezing and condensing set free.",
+        "reading": "Pressure and temperature are means over 400 steps; with 216 atoms they swing a lot. Neighbours are atoms nearer to each other than 0.51 nm. The two recorded lines each join eight runs of 40 000 steps; the mean is taken over the second half.",
+        "left_out": "Left out are quantum physics, the attraction beyond 0.85 nm, and all that real vapour first condenses on: walls and dust. No piston squeezes this fast. Close to the critical temperature 216 atoms are too few for a clear picture."
+      },
+      "sweet": {
+        "contest": "Two things contend: the attraction would hold the atoms together, the motion carries them apart. Squeezing brings them near each other. Whether they stay is up to the temperature. A slow atom that strays into a clump mostly sticks, a fast one flies on.",
+        "limit": "That is why every gas has a critical temperature. Below it, it is enough to squeeze hard enough: the gas turns liquid, or solid if it is very cold. Above it no pressure helps. The gas gets ever denser, but a surface with liquid below and gas above never appears.",
+        "vdw": "Johannes Diderik van der Waals put this into an equation in 1873. Only two things are added to the gas law: the molecules attract each other, that is a, and they need room themselves, that is b.",
+        "critical": "The critical point follows from a and b. With the table’s values for carbon dioxide it lies at 30.4 °C and 73.9 bar. In 1869 Thomas Andrews had put it at 30.92 °C from his measurements.",
+        "loop": "No substance that has time enough follows the loop below the critical temperature. A level line takes its place, which cuts off equal areas above and below; so Maxwell argued. On the left it ends at the liquid, on the right at the gas. For 0 °C the equation gives 47.8 bar, measured are 34.9 bar: the story is right, the number only roughly.",
+        "everyday": "At room temperature nitrogen and oxygen are far above their critical temperatures of −146.9 and −118.6 °C. No pressure makes them liquid there; they must be cooled. For carbon dioxide it is 31 °C, just above room temperature: at 20 °C it turns liquid under pressure. Water can be liquefied up to 374 °C.",
+        "to_gasspeeds": "How fast the particles of a gas fly:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "condensing": {
+          "squeezed": {
+            "title": "Warm and narrow",
+            "setting": "180 K, the box 3.6 nm wide.",
+            "reads": "For argon at 180 K NIST gives 74.5 bar at 0.13039 l/mol and 75.0 bar at 0.12901 l/mol; our volume lies between.",
+            "why": "Checks the dense gas’s pressure against measured argon. 3 % are allowed, since 216 atoms fluctuate and their attraction is cut off."
+          },
+          "thin": {
+            "title": "Cool and wide",
+            "setting": "120 K, the box 7.5 nm wide.",
+            "reads": "For argon at 120 K NIST gives 7.5 bar at 1.1854 l/mol and 8.0 bar at 1.1011 l/mol; our volume lies between.",
+            "why": "Checks the thin gas before it turns liquid. 2 % are allowed."
+          },
+          "virial": {
+            "title": "The first departure from the ideal gas",
+            "setting": "180 K, the box 7.5 nm wide.",
+            "reads": "The second virial coefficient says how much attraction and repulsion change the pressure of a thin gas.",
+            "why": "Checks the force and the pressure reading against a sum without any motion. 1 % is allowed, since meetings of three are left out.",
+            "step": "B₂ is worked out from the potential V(r) by a sum over all distances, with the model’s numbers. The pressure is then the ideal gas’s times (1 + B₂/v)."
+          },
+          "andrews": {
+            "title": "Andrews’ critical temperature",
+            "setting": "Nothing to set: the equation with the table’s values for carbon dioxide.",
+            "reads": "Andrews estimated the critical point at 30.92 °C, that is 304.07 K.",
+            "why": "Checks van der Waals’ equation against a measurement. 0.3 % are allowed, since b has only three digits in the table."
+          },
+          "pressure": {
+            "title": "The critical pressure",
+            "setting": "Nothing to set: the equation with the table’s values for carbon dioxide.",
+            "reads": "The table gives 72.8 atm, that is 73.8 bar.",
+            "why": "Checks the critical point’s second formula. 0.5 % are allowed."
+          },
+          "line": {
+            "title": "Equal areas",
+            "setting": "Nothing to set: carbon dioxide at 0 °C.",
+            "reads": "The level line also has a closed solution, by Lekner.",
+            "why": "Checks the line in the chart by quite another way.",
+            "step": "Lekner’s formulas give temperature and pressure from a single auxiliary quantity. It is sought so that the temperature is 273.15 K; the pressure follows."
+          }
+        }
+      },
+      "symbols": {
+        "condensing_p": "pressure",
+        "condensing_v": "volume of a mole",
+        "condensing_T": "temperature",
+        "condensing_R": "gas constant",
+        "condensing_a": "strength of the attraction",
+        "condensing_b": "a mole of molecules’ own volume",
+        "condensing_B2": "second virial coefficient",
+        "condensing_NA": "Avogadro constant",
+        "condensing_V": "energy of two atoms",
+        "condensing_k": "Boltzmann constant",
+        "condensing_r": "distance between two atoms",
+        "condensing_Tc": "critical temperature",
+        "condensing_pc": "critical pressure",
+        "condensing_ps": "pressure of the level line",
+        "condensing_v1": "volume of the liquid",
+        "condensing_v2": "volume of the gas"
+      }
+    }
+  }
+}

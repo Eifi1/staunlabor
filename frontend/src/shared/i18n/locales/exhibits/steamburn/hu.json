@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "steamburn": {
+      "at": {
+        "steam": "A gőz és a forrásban lévő víz egyformán forró, mindkettő 100 °C-os. Egy gramm gőznek mégis sokkal több leadható hője van.",
+        "page": "Hagyjon lehűlni egy-egy grammot, és hasonlítsa össze őket. Utána melegítsen fel két kancsó tejet, az egyiket gőzzel, mint a kávégépen, a másikat forrásban lévő vízzel. Előbb tippelje meg, mennyi víz kerül a tejbe."
+      },
+      "view_gram": "Két oszlop: az eddig leadott hő egy gramm gőznél és egy gramm forrásban lévő víznél",
+      "view_milk": "Két kancsó tej hőmérőkkel: balra gőz áramlik be, jobbra forrásban lévő víz",
+      "view_heat": "Diagram: egy gramm gőz és egy gramm forrásban lévő víz hője a véghőmérséklet szerint; a távolság állandó",
+      "play": {
+        "title": "Gőz és forrásban lévő víz",
+        "hint": "Előbb tippeljen, aztán indítsa el. Utána váltson a tejre.",
+        "scene": "Mit hasonlít össze",
+        "scenes": {
+          "gram": "Egy-egy gramm",
+          "milk": "Két kancsó tej"
+        },
+        "end_c": "Eddig hűl le",
+        "end_hint": "A 0 °C jéghideg. A bőrre ez az oldal 35 °C-ot feltételez.",
+        "milk_g": "Tej a kancsóban",
+        "start_c": "A tej kezdetben",
+        "goal_c": "A tej a végén",
+        "dry": "Gőz cseppek nélkül",
+        "dry_hint": "Ha a gőz vízcseppeket sodor magával, az a rész már víz: csak a forrásban lévő víz hőjét hozza.",
+        "caption_gram": "A szaggatott oszlopok a végső értéket mutatják. Itt mindkettő egyforma gyorsan ad le hőt; ez csak a rajz, a valóságban a sebesség eltér.",
+        "caption_milk": "A hozzáadott víz kék rétegként látszik; a valóságban elkeveredik a tejjel. A hőmérőn a vonal a cél.",
+        "status": {
+          "gram_ready": "Egy-egy gramm, mindkettő 100 °C-os. Mennyivel több hőt ad le a gőz?",
+          "gram_both": "A víz hűl. A gőz előbb vízzé válik, és közben 100 °C-os marad.",
+          "gram_condensing": "A forrásban lévő víz már mindent leadott. A gőz még mindig vízzé válik.",
+          "gram_cooling": "A gőz most már víz. Csak most hűl, ahogy előbb a forrásban lévő víz.",
+          "gram_done": "{{end}} °C-ig az egy gramm gőz {{steam}} J hőt adott le, az egy gramm forrásban lévő víz {{water}} J-t. A gőzből {{times}}-szer annyi jött.",
+          "milk_ready": "Kétszer {{milk}} g tej, {{start}} °C-os. Mennyi gőz és mennyi forrásban lévő víz kell, hogy {{goal}} °C-os legyen?",
+          "milk_both": "Mindkét kancsóba ugyanannyi kerül: balra gőz, jobbra forrásban lévő víz.",
+          "milk_pouring": "Balra megvan a {{goal}} °C. Ugyanennyi forrásban lévő víztől a jobb oldali tej csak {{cold}} °C-os lett; most gyorsabban ömlik.",
+          "milk_done": "Mindkét kancsó {{goal}} °C-os: balra {{steam}} g gőztől, jobbra {{water}} g forrásban lévő víztől."
+        },
+        "tiles": {
+          "steam_j": "1 g gőz",
+          "water_j": "1 g forrásban lévő víz",
+          "times": "Gőz a vízhez képest",
+          "latent_share": "A lecsapódás része",
+          "steam_g": "Szükséges gőz",
+          "water_g": "Szükséges forrásban lévő víz",
+          "steam_share": "Gőz a tejhez képest",
+          "water_share": "Víz a tejhez képest",
+          "heat_kj": "Hő a tejnek"
+        }
+      },
+      "scene": {
+        "axis": "Hő, J",
+        "condensing": "Lecsapódás",
+        "cooling": "Lehűlés",
+        "steam": "Gőz",
+        "water": "Forrásban lévő víz",
+        "added": "+ {{grams}} g"
+      },
+      "heat": {
+        "axis_x": "Eddig hűl le, °C",
+        "axis_y": "Egy gramm hője, J",
+        "latent": "Lecsapódás: mindenütt 2257 J",
+        "caption": "Jobbra a véghőmérséklet közelebb van a 100 °C-hoz. Ott a víznek már alig van leadható hője, a gőznek még sok. A számok azt mondják, hányszor annyit hoz a gőz."
+      },
+      "model": {
+        "intro": "A gőz is víz, csak gáz alakban. Ha hidegebb dologhoz ér, két lépésben adja le a hőjét.",
+        "condense": "Előbb vízzé válik: lecsapódik. Közben leadja a latens, vagyis rejtett hőjét, anélkül hogy hűlne.",
+        "condense_numbers": "1 g esetén ez 2257 J. Pontosan ennyi kellett előtte a gramm elpárologtatásához.",
+        "cool": "Az új víz még 100 °C-os. Csak most hűl le, és még annyi hőt ad le, amennyit egy gramm forrásban lévő víz.",
+        "cool_numbers": "0 °C-ig ez 418 J. A lecsapódás egymaga tehát 5,4-szer annyit hoz, mint a lehűlés, a kettő együtt 6,4-szer annyit: 2675 J.",
+        "skin": "És a bőrön? Tegyük fel, hogy 35 °C-os. Addig egy gramm gőz 2529 J hőt ad le, egy gramm forrásban lévő víz 272 J-t. A gőz 9,3-szer annyi hőt hoz, pedig egyformán forrón érkeznek.",
+        "burn": "Ez az oldal nem számolja ki, milyen súlyos egy égés. Az attól is függ, mennyi gőz éri a bőrt, mennyi ideig, és milyen mélyre jut. Sertésbőrön végzett kísérletek szerint a gőz mélyebbre és sokkal gyorsabban hatolhat be, mint a hasonló száraz hő; forrásban lévő vízzel a tanulmány nem hasonlította össze.",
+        "white": "A gőz láthatatlan. A fazék feletti fehér felhő apró cseppekből áll: ezek már vízből vannak, és leadták a rejtett hőjüket. Köztük azonban még lehet láthatatlan gőz.",
+        "link": "Fordítva a víz magával viszi ezt a hőt, amikor elpárolog. Hogy mit lehet így hűteni, azt itt láthatja:"
+      },
+      "computed": {
+        "closed": "Minden szám egy képletből adódik, semmi sem időlépésről időlépésre számolódik. A folyamat csak rajz.",
+        "milk": "A tej annyi hőt vesz fel, amennyit a gőz lead. Ebből adódik, mennyi gőz kell. Forrásban lévő víznél az x·L kiesik.",
+        "milk_numbers": "200 g tejet 5-ről 60 °C-ra melegíteni 41,5 kJ. Ezt 17,1 g gőz hozza, a tej 8,6 %-a, vagy 248 g forrásban lévő víz, több, mint maga a tej. Csak 17,1 g forrásban lévő víztől 13,2 °C-os lenne.",
+        "measured": "Egy kávéiskola lemérte: egy gőzölő készülékkel 250 g tejből 267 g lett, vagyis 17 g jött hozzá. A modell 20,2 g-ot ad, ha a tej 8-ról 60 °C-ra melegszik, 19 %-kal többet. A mérlegelés mellett azonban nincs hőmérséklet; ezek ugyanannak a tesztnek egy másik méréséből valók.",
+        "wet": "A szokásos gépekre ugyanez az iskola 10–12 % vizet ír, a modell 8,1 %-ot ad. A gőzben lévő cseppek lehetnek az egyik ok: ha a gőz 10 %-a már víz volna, a 200 g tejhez 17,1 g helyett 18,9 g kellene.",
+        "left_out": "Nem számoljuk a kancsónak és a levegőnek átadott hőt, az elszökő gőzt, a hab levegőjét és azt, milyen gyorsan veszi fel a bőr a hőt. A latens hő normál légnyomásra érvényes, a hőkapacitásokat állandónak vesszük. Égési sérülésekről ez az oldal nem ad tanácsot.",
+        "link": "Hogy a forró kávé és a hideg tej hogyan jut közös hőmérsékletre, azt itt láthatja:"
+      },
+      "sweet": {
+        "trick": "A gőz hőjének szinte egésze a lecsapódásban rejlik. Ezt a részt minden, ami 100 °C alatt van, teljes egészében megkapja. A forrásban lévő víznek viszont annál kevesebb a leadható hője, minél melegebb már a célpont.",
+        "ratio": "Ennyiszer annyi hőt hoz egy gramm gőz, mint egy gramm forrásban lévő víz.",
+        "numbers": "0 °C-ig 6,4-szer annyi, és ennek 84 %-a a lecsapódásból jön. 35 °C-ig 9,3-szer, 60 °C-ig 14,5-ször annyi.",
+        "milk": "Ezért olyan jó a gőz a forró tejhez: felmelegíti, de alig hígítja. Forrásban lévő vízzel, ha a tejet 5-ről 60 °C-ra melegítjük, a végén a kancsó több mint fele a vízforralóból való víz lenne."
+      },
+      "symbols": {
+        "QK": "A lecsapódás hője",
+        "m": "Tömeg",
+        "L": "A víz latens hője, 2257",
+        "QA": "A lehűlés hője",
+        "c": "A víz hőkapacitása, 4,184",
+        "TS": "Forráspont, 100",
+        "T": "Véghőmérséklet",
+        "QD": "A gőz hője",
+        "QW": "A forrásban lévő víz hője",
+        "mD": "Szükséges gőz",
+        "mM": "Tej",
+        "cM": "A teljes tej hőkapacitása, 3,77",
+        "TZ": "A tej a végén",
+        "T0": "A tej kezdetben",
+        "x": "A gőz cseppek nélküli része"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steamburn_QK": "A lecsapódás hője",
+        "steamburn_m": "Tömeg",
+        "steamburn_L": "A víz latens hője, 2257",
+        "steamburn_c": "A víz hőkapacitása, 4,184",
+        "steamburn_TS": "Forráspont, 100",
+        "steamburn_T": "Véghőmérséklet",
+        "steamburn_QD": "A gőz hője",
+        "steamburn_QW": "A forrásban lévő víz hője",
+        "steamburn_mD": "Szükséges gőz",
+        "steamburn_mW": "Szükséges forrásban lévő víz",
+        "steamburn_mM": "Tej",
+        "steamburn_cM": "A teljes tej hőkapacitása, 3,77",
+        "steamburn_TZ": "A tej a végén",
+        "steamburn_T0": "A tej kezdetben",
+        "steamburn_x": "A gőz cseppek nélküli része",
+        "steamburn_QA": "A lehűlés hője"
+      },
+      "cases": {
+        "steamburn": {
+          "five": {
+            "title": "Lecsapódás és lehűlés: 5,4-szeres",
+            "setting": "Egy-egy gramm, 0 °C-ra hűtve.",
+            "reads": "Hányszor annyi hőt hoz a lecsapódás, mint a lehűlés 100-ról 0 °C-ra.",
+            "why": "Az oldal fő állítását ellenőrzi. A forrás mólra és a 25 °C-os hőkapacitással számol, ezért az eltérés egy ezreléknél kisebb."
+          },
+          "table": {
+            "title": "Gőztáblázat: 2528 J 35 °C-ig",
+            "setting": "Egy-egy gramm, 35 °C-ra hűtve.",
+            "reads": "Egy gramm gőz hője.",
+            "why": "A két lépést együtt ellenőrzi táblázati értékeken: a táblázat a 100 °C-os gőz és a 35 °C-os víz energiatartalmát adja meg, a különbség szabadul fel. 1 barra szól, ami kicsit kevesebb a normál légnyomásnál."
+          },
+          "machine": {
+            "title": "Lemérve: 17 g víz 250 g tejben",
+            "setting": "250 g tej 8-ról 60 °C-ra, gőz cseppek nélkül.",
+            "reads": "A tejben vízzé váló gőz.",
+            "why": "A modellt egy mérlegelésen ellenőrzi. 19 %-kal fölötte van, 25 % a megengedett: egyetlen kancsót mértek le, és a hőmérsékletek nem ott, hanem ugyanannak a tesztnek egy másik mérésénél szerepelnek."
+          },
+          "skin": {
+            "title": "35 °C-ig: 9,3-szeres hő",
+            "setting": "Egy-egy gramm, 35 °C-ra hűtve.",
+            "reads": "Hányszor annyi hőt hoz a gőz, mint a forrásban lévő víz.",
+            "why": "Azt ellenőrzi, hogy a gőz előnye nő, ha a célpont melegebb. A bőr 35 °C-a feltevés.",
+            "step": "Lehűlés: 4,184 J/(g·K) · 65 K = 272 J. Lecsapódás: 2257 J. (2257 + 272) / 272 = 9,30."
+          },
+          "jug": {
+            "title": "Egy kancsó tej: 17,1 g gőz",
+            "setting": "200 g tej 5-ről 60 °C-ra, gőz cseppek nélkül.",
+            "reads": "A szükséges gőz.",
+            "why": "Azt ellenőrzi, hogy a tej pontosan annyi hőt vesz fel, amennyit a gőz lead.",
+            "step": "Tej: 200 g · 3,77 J/(g·K) · 55 K = 41 470 J. 60 °C-ig egy gramm gőz 2257 J + 4,184 J/(g·K) · 40 K = 2424,4 J hőt ad le. 41 470 / 2424,4 = 17,1 g."
+          },
+          "pour": {
+            "title": "Ugyanaz a kancsó: 248 g forrásban lévő víz",
+            "setting": "200 g tej 5-ről 60 °C-ra, gőz cseppek nélkül.",
+            "reads": "A szükséges forrásban lévő víz.",
+            "why": "Ugyanezt a számítást ellenőrzi lecsapódás nélkül.",
+            "step": "Tej: 41 470 J, mint a gőznél. 60 °C-ig egy gramm forrásban lévő víz 4,184 J/(g·K) · 40 K = 167,4 J hőt ad le. 41 470 / 167,36 = 247,8 g."
+          }
+        }
+      }
+    }
+  }
+}

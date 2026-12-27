@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "clingballoon": {
+      "at": {
+        "rub": "Egy lufit a hajunkhoz dörzsölünk, és a falhoz tartjuk. Ott marad, ragasztó és zsinór nélkül.",
+        "play": "Ön megválasztja a töltést, a lufit és a falat, majd elindítja az időt. Figyelje meg, mit csinál a lufi, mielőtt leesik."
+      },
+      "view_scene": "Lufi a falon a megdörzsölt folttal és a fal ellentétes töltésével",
+      "view_angle": "A lufi elfordulásának szöge az idő függvényében",
+      "view_forces": "A lufira ható súly és húzóerő az érintkezési ponttól mért távolságukkal",
+      "view_gap": "A fal húzóereje a folt távolságának függvényében, mellette a súly",
+      "play": {
+        "title": "Hagyja lógni a lufit",
+        "hint": "Indítsa el az időt, és kövesse a megdörzsölt foltot. Aztán próbáljon ki egy másik falat vagy kevesebb töltést.",
+        "caption": "A színes ív a megdörzsölt folt a töltésével (−). A falban az előcsalt ellentétes töltés látható (+). A jelek azt mutatják, hol van töltés, és halványulnak, ahogy fogy.",
+        "chart_caption": "A lufi először lassan gördül, aztán egyre gyorsabban. A szaggatott vonalnál leesik. Ha egyáltalán nem tapad meg, nincs görbe.",
+        "time": "A dörzsölés óta eltelt idő",
+        "time_hint": "A lejátszás gyorsított: az esésig mindig ugyanannyi ideig tart.",
+        "density": "Töltés négyzetméterenként",
+        "density_hint": "Ennyit hordoz a folt közvetlenül a dörzsölés után. A kezdőérték feltevés; hajhoz dörzsölt lufira nem találtunk mérést.",
+        "spot": "A folt sugara",
+        "spot_hint": "A nagyobb folt több töltést hordoz, és jobban visszafordítja a lufit.",
+        "mass": "A gumi tömege",
+        "mass_hint": "A lufiban lévő levegő súlyát szinte teljesen a környező levegő tartja. A gumi számít.",
+        "friction": "Súrlódási együttható",
+        "friction_hint": "Mennyire tapad a gumi a falon: a 0 teljesen csúszós lenne. Száraz gumira betonon a Wikipédia 1,0-t ad meg, amíg tapad.",
+        "half_life": "A töltés felezési ideje",
+        "half_life_hint": "Ennyi idő után a töltés fele marad meg. A párás levegő rövidíti. Hogy falon lógó lufinál mekkora, nem tudjuk.",
+        "wall": "Fal",
+        "walls": {
+          "metal": "Fém",
+          "concrete": "Beton",
+          "plastic": "Polisztirol",
+          "paper": "Papírköteg"
+        },
+        "pull": "A fal húzóereje",
+        "least": "Legalább szükséges húzóerő",
+        "weight": "Súly",
+        "lasts": "Összesen ennyit lóg",
+        "charge": "Töltés a foltban",
+        "now": "Töltés m²-enként most",
+        "too_little": "túl kevés",
+        "spark_note": "szikra kb. {{most}} fölött",
+        "status": {
+          "never_rolls": "Nem tapad meg: a fal túl gyengén húz, a lufi azonnal legördül.",
+          "never_slides": "Nem tapad meg: ekkora súrlódáshoz a fal túl gyengén húz, a lufi azonnal lecsúszik.",
+          "fresh": "Lóg, {{angle}}°-kal legördülve. Ebben a modellben {{lasts}} min után esik le.",
+          "hangs": "{{time}} min után {{angle}}°-kal gördült le. {{lasts}} min után esik le.",
+          "brink": "Éppen hogy lóg: {{lasts}} min után leesik.",
+          "fell_rolls": "{{lasts}} min után legördült és leesett. A töltés {{left}} %-a még megvolt.",
+          "fell_slides": "{{lasts}} min után lecsúszott és leesett. A töltés {{left}} %-a még megvolt."
+        }
+      },
+      "scene": {
+        "time": "{{minutes}} min után",
+        "pull": "Húzóerő: {{force}}",
+        "weight": "Súly: {{force}}",
+        "angle": "Legördült: {{angle}}°",
+        "least": "Szükséges: {{force}}"
+      },
+      "chart": {
+        "angle": "Ennyit gördült le a lufi",
+        "rolls": "Itt legördül és leesik",
+        "slides": "Itt lecsúszik és leesik",
+        "time": "A dörzsölés óta eltelt percek",
+        "pull": "A fal húzóereje (mN)",
+        "weight": "A lufi súlya (mN)",
+        "gap": "Távolság a faltól (cm)"
+      },
+      "model": {
+        "wall": "Dörzsöléskor elektronok mennek át a hajról a lufira, és a megdörzsölt folt negatív töltésű lesz. A fal egészében töltetlen. De minden molekulájában kissé eltolódnak a töltések, a pozitívak a lufi felé, a negatívak tőle el. Fémben az elektronok akár szabadon hátra is húzódnak. Így a folttal ellentétes töltés néz szembe.",
+        "image": "A vastag, sík fal úgy hat, mint a töltés ellentétes előjelű tükörképe, ugyanolyan messze a fal felszíne mögött. A töltés K hányadát hordozza: fémnél az egészet, betonnál 64 %-ot, polisztirolnál 44 %-ot, papírnál 17 %-ot.",
+        "pull_intro": "A folt és a tükörképe vonzza egymást. Egészen közel olyanok lennének, mint két nagy töltött lemez. A szélén és a távolság növekedésével ebből elvész valamennyi.",
+        "pull": "Azonos távolságnál a húzóerő a töltés négyzetével nő: fele töltés, negyed húzóerő. Az oldal kezdő lufiját a fal közvetlenül a dörzsölés után 124 mN erővel húzza, ez valamivel több, mint 19,6 mN-os súlyának hatszorosa.",
+        "balance_intro": "A lufi mégsem marad egyszerűen a helyén. Csak egy ponton ér a falhoz, a súlya pedig jóval előtte támad. Ezért kissé legördül. A folt így az érintkezési pont fölé kerül, és a rá ható húzóerő visszafordítja a lufit.",
+        "caption": "A pont az érintkezés helye. A W súly tőle R távolságban támad, az F húzóerő Rθ-val magasabban.",
+        "balance": "Az érintkezési pont körül a két erő egyformán forgat. A szög radiánban tehát a súly osztva a húzóerővel. Közvetlenül a dörzsölés után ez itt 9°.",
+        "falls": "Ahogy a töltés elszivárog, a húzóerő gyengül, a szög nő. A gördüléssel azonban a folt a faltól is távolodik, és ez tovább gyengíti a húzóerőt. 26°-ig tudja visszafordítani ezt a lufit, tovább nem. Akkor a lufi legördül.",
+        "friction": "A súrlódás addig tartja a súlyt, amíg a fal elég erősen húz. Itt is a súly és a húzóerő hányadosa számít. Ha ez meghaladja a súrlódási együtthatót, a lufi lecsúszik, mielőtt legördülne. 0,2-es együtthatónál ez 4,1 min után, 11°-nál történik."
+      },
+      "computed": {
+        "gap_intro": "A kerek lufi csak egy ponton ér a falhoz. A folt átlagosan d távolságra van a faltól:",
+        "gap": "Gördülés nélkül egy 7 cm sugarú foltnál 9 mm lenne. Közvetlenül a legördülés előtt 23 mm.",
+        "share": "Az S két egyforma korong, a folt és a tükörképe összes töltéspárját összegzi. Közvetlenül a dörzsölés után a nagy lemezek erejének 56 %-a marad meg.",
+        "leak_intro": "Idővel a töltés elszivárog. A modell feltevése szerint egyenlő idők alatt mindig ugyanakkora hányad tűnik el:",
+        "leak": "Minden T felezési idő után a fele marad. Az oldal úgy keresi meg az adott időhöz tartozó szöget, hogy a lehetséges tartományt újra meg újra felezi.",
+        "unknown": "A modell nem mondja meg, mekkora a felezési idő; a kezdeti 30 min választott érték. Joshua Méndez Harper csoportja töltött szemcséket lebegtetett szabadon a levegőben. Száraz levegőben 2–8 nap kellett ahhoz, hogy a töltés fele eltűnjön, csaknem telített levegőben egy nap vagy kevesebb. Befogott vagy rögzített mintákkal végzett korábbi munkákból másodperceket és órákat idéz. Úgy sejti, hogy ott a töltés az anyagon át is elfolyt.",
+        "assumed": "Feltevés a 14 cm sugarú lufi, az egyenletesen töltött kerek folt, és az is, hogy átlagos távolsága minden részére érvényes. Beton előtt a folt legfeljebb kb. 32 µC/m² töltést hordozhat, fém előtt 27 µC/m²-t. E fölött a tér meghaladja a 3 MV/m-t, és a levegőben szikrák ugranak át.",
+        "left_out": "Kimaradt: a lufi nyaka és tojásalakja, a magától is a falhoz tapadó gumi, amely fékezi a gördülést, a kissé vezető falak, amelyek majdnem fémként hatnak, a folton kívüli töltés és a huzat. Az igazi lufi ráadásul kissé belapul a falnál, és ez is fékezi a gördülést."
+      },
+      "sweet": {
+        "answer": "Mert ráveszi a falat, hogy vonzza. Töltése a falban magához húzza az ellentétes töltést, és eltaszítja az azonosat. Az ellentétes van közelebb, ezért a vonzás győz. Ez a falhoz szorítja a lufit, és a súrlódás csak így tarthatja meg a súlyát.",
+        "caption": "A fal húzóereje az Ön frissen dörzsölt, laposan a fal elé tartott foltjára, és a lufija súlya.",
+        "close": "Ez csak közelről hat. Az oldal kezdő lufiját a fal 1 cm-ről 127 mN, 5 cm-ről 33 mN, 10 cm-ről már csak 12 mN erővel húzza, ez kevesebb a súlyánál.",
+        "early": "És hamarabb véget ér, mint gondolnánk. A modellben ez a lufi 12 min után leesik, amikor a töltés 75 %-a még rajta van. A húzóerőnek ugyanis azt is meg kell akadályoznia, hogy a lufi legördüljön. Ennél a foltnál ehhez legalább a súly 2,2-szerese kell.",
+        "home": "Otthon ellenőrizheti: húzzon a lufira ott, ahol a falhoz ér, egy oldalról is látható vonalat, és nézze meg néhány percenként. A modell szerint a vonal lassan elfordul. Ha a gumi magától is tapad egy kicsit, a vonal a helyén is maradhat, amíg a lufi hirtelen le nem esik.",
+        "water": "A töltött tárgyak a vizet is vonzzák, de főleg más módon:"
+      },
+      "symbols": {
+        "F": "a fal húzóereje a foltra",
+        "W": "a lufi súlya",
+        "K": "a töltés mekkora hányadát hordozza a tükörkép",
+        "eps": "mennyire tolhatók el a töltések a falban (relatív permittivitás)",
+        "sigma": "a folt töltése négyzetméterenként",
+        "eps0": "az elektromos állandó",
+        "a": "a folt sugara",
+        "S": "ami a nagy lemezek húzóerejéből megmarad",
+        "R": "a lufi sugara",
+        "theta": "a szög, amellyel a lufi legördült",
+        "d": "a folt átlagos távolsága a faltól",
+        "h": "a folt távolsága a tükörképétől, a folt sugarában mérve",
+        "s": "két töltés oldalirányú távolsága, a folt sugarában mérve",
+        "o": "két egyforma korong mekkora hányada fedi még egymást s eltolásnál",
+        "sigma_t": "a négyzetméterenkénti töltés t időben",
+        "sigma_0": "a négyzetméterenkénti töltés közvetlenül a dörzsölés után",
+        "t": "a dörzsölés óta eltelt idő",
+        "T": "a töltés felezési ideje"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "clingballoon_K": "a töltés mekkora hányadát hordozza a tükörkép",
+        "clingballoon_W": "a lufi súlya",
+        "clingballoon_sigma": "a folt töltése négyzetméterenként",
+        "clingballoon_eps0": "az elektromos állandó",
+        "clingballoon_eps": "mennyire tolhatók el a töltések a falban (relatív permittivitás)",
+        "clingballoon_a": "a folt sugara",
+        "clingballoon_T": "a töltés felezési ideje",
+        "clingballoon_theta": "a szög, amellyel a lufi legördült",
+        "clingballoon_F": "a fal húzóereje",
+        "clingballoon_mu": "a súrlódási együttható",
+        "clingballoon_p": "a húzóerő a folt minden négyzetméterén",
+        "clingballoon_q": "az egész folt töltése",
+        "clingballoon_d": "a folt távolsága a faltól",
+        "clingballoon_E": "az a tér, amelynél a levegőben szikra ugrik át",
+        "clingballoon_t": "a dörzsöléstől az esésig eltelt idő"
+      },
+      "cases": {
+        "clingballoon": {
+          "image": {
+            "title": "Tükörkép betonban: 0,636",
+            "setting": "Betonfal, relatív permittivitása 4,5.",
+            "reads": "A töltés tükörképre jutó hányada.",
+            "why": "Azt ellenőrzi, milyen erősen válaszol egy nem vezető fal. E hányad nélkül minden fal olyan jól tartana, mint a fém."
+          },
+          "pressure": {
+            "title": "Húzóerő négyzetméterenként: 22,6 Pa",
+            "setting": "Fémfal, 20 µC/m².",
+            "reads": "A négyzetméterenkénti húzóerő közvetlenül a falnál.",
+            "why": "A húzóerő nagyságát ellenőrzi, amelyből minden más következik.",
+            "step": "Egy nagy töltött felület tere σ/(2ε₀). A fémbeli tükörkép ilyen felület. A folt minden σ töltésű négyzetméterére tehát σ-szor ekkora tér hat."
+          },
+          "far": {
+            "title": "Egy méter távolságból: 7,2 µN",
+            "setting": "Egy 3 cm sugarú, 20 µC/m² töltésű folt 1 m-re egy fémfaltól. Az oldal a foltot és a falat állítja be, a távolságot nem.",
+            "reads": "A fal húzóereje az egész foltra.",
+            "why": "Azt ellenőrzi, hogyan csökken a húzóerő a távolsággal. Messziről a foltnak ponttöltésként kell hatnia. Egészen nem az, ezért egy ezrelék eltérés megengedett.",
+            "step": "A folt töltése 56,5 nC. Tükörképe 1 m-rel a fal mögött, vagyis a folttól 2 m-re van. A kettő közti húzóerőt a Coulomb-törvény adja meg."
+          },
+          "spark": {
+            "title": "Ennél több töltést a levegő nem enged: 26,6 µC/m²",
+            "setting": "Fémfal.",
+            "reads": "Az a négyzetméterenkénti töltés, amelynél a levegőben szikra ugrik át.",
+            "why": "Azt ellenőrzi, hogy a csúszkák csak olyan töltést engednek, amely mindegyik fal előtt lehetséges."
+          },
+          "slide": {
+            "title": "Csúszós fal: 98 mN kell",
+            "setting": "2 g-os lufi, 0,2-es súrlódási együttható.",
+            "reads": "A leggyengébb húzóerő, amelynél a lufi még nem csúszik.",
+            "why": "Az esés másik módját ellenőrzi: itt a lufi lecsúszik, mielőtt legördülne.",
+            "step": "A súrlódás legfeljebb az együttható és a húzóerő szorzatát tartja meg. A 19,6 mN-os súlyhoz a falnak ötször akkora erővel kell húznia."
+          },
+          "lasts": {
+            "title": "Az esésig: 12,2 min",
+            "setting": "Az oldal kezdő lufija, frissen dörzsölve.",
+            "reads": "Meddig lóg a lufi.",
+            "why": "Az egész modellt ellenőrzi egy második számítási úton. Ez nem mérés; a 30 min felezési idő is választott érték. Egy ezrelék megengedett, mert a második út is közelítő.",
+            "step": "A foltot és tükörképét vékony gyűrűkre bontjuk, és a Coulomb-törvény szerint minden párt összeadunk. A lufi addig tart, amíg a húzóerő és a szög szorzata valamelyik szögnél eléri a súlyt. A húzóerő a töltés négyzetével csökken, ezért kell a gyök."
+          }
+        }
+      }
+    }
+  }
+}

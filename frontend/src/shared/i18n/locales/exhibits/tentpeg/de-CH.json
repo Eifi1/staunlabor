@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "tentpeg": {
+      "at": {
+        "line": "Eine Schnur führt vom Rand eines Zeltes schräg hinunter zu einem Hering, dem Pflock im Boden. Der Wind drückt das Zelt weg, und die Schnur hält es zurück.",
+        "play": "Sie setzen den Hering näher ans Zelt oder weiter weg, neigen ihn und lassen den Wind stärker werden, bis der Hering nachgibt."
+      },
+      "view_scene": "Zeltrand mit Stange, Schnur und Hering im Boden, der Wind als Pfeil",
+      "view_chart": "Zug der Schnur und Halt des Herings, aufgetragen über der Neigung der Schnur",
+      "view_forces": "Der Zug am Hering, zerlegt in einen Teil längs und einen quer zum Hering",
+      "view_lean": "Halt des Herings über seiner Neigung, nach dem Modell und nach einem Handbuch",
+      "play": {
+        "title": "Halten Sie das Zelt fest",
+        "hint": "Lassen Sie den Wind wachsen, bis der Hering nachgibt. Legen Sie die Schnur dann flacher und schauen Sie, ob er wieder hält.",
+        "until": "Wind, bis er nachgibt",
+        "square": "Rechtwinklig stellen",
+        "caption": "Der Pfeil ist der Wind. Die Winkel stimmen, der Hering ist viel zu gross gezeichnet. Gibt er nach, steht er ein Stück aus dem Boden; gestrichelt, wo er war.",
+        "slope": "Neigung der Schnur",
+        "slope_hint": "Gemessen gegen den Boden. Weiter weg vom Zelt gesteckt, liegt die Schnur flacher.",
+        "lean": "Neigung des Herings",
+        "lean_hint": "Null ist aufrecht. Bei positiven Werten neigt sich der Kopf vom Zelt weg, bei negativen zum Zelt hin.",
+        "wind": "Wind an dieser Schnur",
+        "wind_hint": "Die waagrechte Kraft, die diese eine Schnur aufnehmen muss. 10 N sind etwa das Gewicht von einem Kilogramm.",
+        "ground": "Boden",
+        "loam": "Lehmig",
+        "sand": "Sandig",
+        "size": "Länge des Herings",
+        "long": "23 cm",
+        "short": "15 cm",
+        "pull": "Zug der Schnur",
+        "hold": "Halt des Herings",
+        "most": "Hält Wind bis",
+        "lift": "Zug nach oben",
+        "reach": "Abstand je Meter Stange",
+        "best": "Beste Neigung im Modell",
+        "status": {
+          "calm": "Windstille: Die Schnur zieht nicht.",
+          "holds": "Die Schnur zieht mit {{pull}}. Der Hering hält bis {{hold}}: Er bleibt stecken.",
+          "limit": "Die Schnur zieht mit {{pull}}. Mehr hält der Hering nicht.",
+          "gives": "Die Schnur zieht mit {{pull}}. Der Hering hält nur {{hold}}: Er gibt nach."
+        }
+      },
+      "scene": {
+        "forces": "Die Schnur zieht {{pull}}, der Hering hält {{hold}}",
+        "line": "Schnur {{angle}}",
+        "peg": "Hering {{angle}}",
+        "whole": "Zug der Schnur: {{force}}",
+        "across": "Quer zum Hering: {{force}}",
+        "out": "Längs, aus dem Boden heraus: {{force}}",
+        "in": "Längs, in den Boden hinein: {{force}}"
+      },
+      "chart": {
+        "hold": "Halt des Herings (N)",
+        "pull": "Zug der Schnur (N)",
+        "slope": "Neigung der Schnur (°)",
+        "caption": "Für Ihren Wind und Ihren Hering. Wo die gestrichelte Linie über der ausgezogenen liegt, gibt der Hering nach. Die Punkte zeigen Ihre Schnur.",
+        "model": "Modell, Ihr Hering",
+        "measured": "Handbuch, Stahlheringe von 0.9 m",
+        "lean": "Neigung des Herings (°)"
+      },
+      "model": {
+        "intro": "Eine Schnur zieht nur in ihrer eigenen Richtung. Gegen den Wind hilft davon allein der waagrechte Teil. Je steiler die Schnur, desto kleiner ist dieser Teil und desto härter muss sie im Ganzen ziehen.",
+        "pull": "Der Zug ist die Kraft des Windes, geteilt durch den Kosinus der Neigung. Bei 40 N Wind sind das 46 N mit einer Schnur von 30 Grad und 80 N mit einer von 60 Grad.",
+        "parts_intro": "Am Hering wirkt der Zug auf zwei Arten zugleich: Er zieht ihn der Länge nach heraus, und er drückt ihn quer durch den Boden.",
+        "caption": "Ihre Schnur und Ihr Hering. Die Pfeile zeigen, wie sich der Zug aufteilt. Ihre Länge ist der Anteil am ganzen Zug, nicht seine Grösse in Newton.",
+        "parts": "Es zählt der Winkel zwischen der Schnur und der Senkrechten auf den Hering. Steht der Hering rechtwinklig zur Schnur, zieht nichts mehr an ihm der Länge nach.",
+        "measured": "Der Boden wehrt sich gegen beides sehr verschieden. Ryan Jordan hat es mit aufrechten Heringen gemessen: Den langen zogen im lehmigen Boden 54 N der Länge nach heraus, quer brauchte es 243 N. In allen vier Fällen, zwei Längen in zwei Böden, brauchte es quer 2.4- bis 4.5-mal so viel.",
+        "twice": "Darum gewinnt die flache Schnur beim aufrechten Hering doppelt: Sie zieht weniger, und sie zieht mehr quer. Im Modell hält der lange Hering im Lehm mit einer Schnur von 60 Grad einen Wind von 31 N aus, mit einer von 30 Grad 88 N."
+      },
+      "computed": {
+        "intro": "Der Zug wirkt längs und quer zugleich. Wie sich beides zusammen auswirkt, schätzt eine Näherung, die Meyerhof für schräg belastete Pfähle vorgeschlagen hat. Der Hering gibt nach, sobald gilt:",
+        "both": "Jeder Teil des Zuges wird mit dem verglichen, was der Hering allein in dieser Richtung aushält. Die Quadrate der beiden Anteile ergeben zusammen eins.",
+        "compared": "Jordan hat in denselben vier Fällen auch unter 45 Grad gezogen. Diese Messungen stecken nicht im Modell, und es trifft sie auf 2 bis 14 Prozent genau. Für seine Mittelwerte aus je sechs Versuchen nennt er selbst einen Fehler von 15 bis 25 Prozent. Für die Neigung mit dem meisten Halt folgt:",
+        "best": "Wäre der Hering der Länge nach gar nicht zu halten, stünde er am besten genau rechtwinklig zur Schnur. Weil er auch so etwas hält und schräg weniger tief reicht, steht er im Modell etwas aufrechter.",
+        "assumed": "Angenommen ist, dass der Boden gleichmässig mit der Tiefe fester wird. Ein geneigter Hering reicht weniger tief und hält darum um den Kosinus seiner Neigung weniger. Neigt er sich weiter als rechtwinklig zur Schnur, drückt ihn der Zug in den Boden; das bringt im Modell keinen Gewinn. Die Näherung stammt von Pfählen, die in Sand gedrückt werden. Sie auf einen gezogenen Hering anzuwenden, ist ein Schritt dieser Seite.",
+        "left_out": "Weggelassen sind: Böen und Rütteln, die einen Hering nach und nach lockern, nasser Boden, eine Schnur, die über dem Boden angreift, Heringe, die sich biegen oder eine andere Form haben, und die übrigen Schnüre des Zeltes. Die Seite taugt nicht dazu, ein wirkliches Zelt zu sichern."
+      },
+      "sweet": {
+        "answer": "Im Modell steht er am besten fast rechtwinklig zur Schnur, den Kopf vom Zelt weg: bei einer Schnur von 45 Grad der lange Hering im Lehm um 42 Grad geneigt, der kurze im Sand um 35 Grad. So zieht ihn kaum etwas der Länge nach heraus.",
+        "caption": "Halt bei einer Schnur von 45 Grad, verglichen mit dem aufrechten Hering, der bei 1 steht. Die beiden Kurven widersprechen sich.",
+        "disagree": "Ein Handbuch der Zeltvermieter sieht es anders. Es gibt für Stahlheringe, die 0.9 m tief stecken, bis 15 Grad gleich viel Halt an und bei 30 Grad 23 Prozent weniger. Das Modell sagt dort mehr voraus. Vielleicht verliert ein geneigter Hering mehr Boden, der ihn stützt, als das Modell annimmt. Eine einzige richtige Zahl gibt es also nicht, und Jordan schreibt dasselbe.",
+        "line": "Beim Winkel der Schnur gehen Modell und Messungen in dieselbe Richtung: Flacher ist besser. Das Handbuch gibt einer Schnur mit 53 Grad 15 Prozent weniger Halt als einer mit 45 Grad. In einer Studie der amerikanischen Vermieter hielten aufrechte Heringe unter 60 Grad an allen sieben gezeigten Orten weniger als unter 45 Grad, typischerweise um 10 bis 50 Prozent, im höchsten Fall um 81. Das Modell sagt für den langen Hering im Lehm 17 Prozent voraus, eher am unteren Ende des Üblichen.",
+        "washing": "Bei einer Wäscheleine ist es umgekehrt: Sie muss ein Gewicht tragen, und je flacher sie liegt, desto härter zieht sie."
+      },
+      "symbols": {
+        "T": "der Zug der Schnur",
+        "H": "die waagrechte Kraft des Windes an dieser Schnur",
+        "beta": "die Neigung der Schnur gegen den Boden",
+        "alpha": "die Neigung des Herings gegen die Senkrechte, Kopf vom Zelt weg",
+        "Ta": "der Teil des Zuges längs des Herings, aus dem Boden heraus",
+        "Tb": "der Teil des Zuges quer zum Hering",
+        "A": "was den aufrechten Hering der Länge nach herauszieht",
+        "B": "was den aufrechten Hering quer aus dem Boden hebelt",
+        "best": "die Neigung, bei der der Hering im Modell am meisten hält",
+        "a": "Kehrwert des Quadrats von A",
+        "b": "Kehrwert des Quadrats von B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tentpeg": {
+          "pull": {
+            "title": "Steile Schnur: doppelter Zug",
+            "setting": "30 N Wind, Schnur mit 60 Grad.",
+            "reads": "Der Zug der Schnur.",
+            "why": "Prüft, dass eine steile Schnur härter zieht und nicht schwächer.",
+            "step": "Der waagrechte Teil einer Kraft ist die Kraft mal der Kosinus ihres Winkels. Er muss so gross sein wie der Wind. Der Kosinus von 60 Grad ist ein Halb, also ist der Zug doppelt so gross: 60 N."
+          },
+          "loam_long": {
+            "title": "Langer Hering im Lehm: 72.5 N",
+            "setting": "Aufrechter Hering von 23 cm in lehmigem Boden, Schnur mit 45 Grad.",
+            "reads": "Der Zug, bei dem der Hering nachgibt.",
+            "why": "Prüft das Modell an einer Messung, die nicht in ihm steckt. Es kommt auf 74.9 N. Erlaubt sind 25 Prozent, der grösste Fehler, den die Quelle für ihre Mittelwerte nennt."
+          },
+          "loam_short": {
+            "title": "Kurzer Hering im Lehm: 37.8 N",
+            "setting": "Aufrechter Hering von 15 cm in lehmigem Boden, Schnur mit 45 Grad.",
+            "reads": "Der Zug, bei dem der Hering nachgibt.",
+            "why": "Dieselbe Prüfung an einem anderen Hering. Das Modell kommt auf 33.2 N, erlaubt sind wieder 25 Prozent."
+          },
+          "sand_long": {
+            "title": "Langer Hering im Sand: 57.8 N",
+            "setting": "Aufrechter Hering von 23 cm in sandigem Boden, Schnur mit 45 Grad.",
+            "reads": "Der Zug, bei dem der Hering nachgibt.",
+            "why": "Dieselbe Prüfung an einem anderen Hering. Das Modell kommt auf 49.9 N, erlaubt sind wieder 25 Prozent."
+          },
+          "steeper": {
+            "title": "Steilere Schnur: 0.85-mal so viel Halt",
+            "setting": "Aufrechter Hering von 23 cm in lehmigem Boden. Die Schnur steigt auf 2 m um 3 m.",
+            "reads": "Der Halt, geteilt durch den bei 45 Grad.",
+            "why": "Prüft den Einfluss der Schnur an einem Handbuch für viel grössere Heringe. Es schreibt 53 Grad, doch 3 m auf 2 m sind 56 Grad; dort kommt das Modell auf 0.86, bei 53 Grad auf 0.89. Darum sind 5 Prozent erlaubt."
+          },
+          "square": {
+            "title": "Rechtwinklig zur Schnur: 172 N",
+            "setting": "Hering von 23 cm in lehmigem Boden, um 45 Grad geneigt, Schnur mit 45 Grad.",
+            "reads": "Der Zug, bei dem der Hering nachgibt.",
+            "why": "Prüft, dass der Zug hier nur noch quer wirkt. Das ist eine Folge der Annahmen und keine Messung.",
+            "step": "Quer hält der aufrechte Hering 54.7 Pfund, das sind 243 N. Um 45 Grad geneigt reicht er nur noch 0.71-mal so tief. Die Seite nimmt an, dass sein Halt im selben Mass sinkt: auf 172 N."
+          }
+        }
+      },
+      "symbols": {
+        "tentpeg_T": "der Zug der Schnur",
+        "tentpeg_H": "die waagrechte Kraft des Windes an dieser Schnur",
+        "tentpeg_beta": "die Neigung der Schnur gegen den Boden",
+        "tentpeg_alpha": "die Neigung des Herings gegen die Senkrechte, Kopf vom Zelt weg",
+        "tentpeg_A": "was den aufrechten Hering der Länge nach herauszieht",
+        "tentpeg_B": "was den aufrechten Hering quer aus dem Boden hebelt",
+        "tentpeg_P": "der Zug, bei dem der Hering nachgibt",
+        "tentpeg_Cl": "der Halt, verglichen mit dem bei 45 Grad"
+      }
+    }
+  }
+}

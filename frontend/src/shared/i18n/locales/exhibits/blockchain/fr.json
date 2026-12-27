@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "blockchain": {
+      "view_chain": "Cinq blocs l’un sous l’autre, chacun cite l’empreinte du bloc précédent",
+      "view_race": "Probabilité que le faussaire rattrape encore les autres, selon le nombre de leurs blocs",
+      "at": {
+        "book": "Un livre de caisse avec cinq écritures, chacune dans son propre bloc. De tout le contenu d’un bloc, on calcule un long nombre, son empreinte. Le bloc suivant cite ce nombre. Chaque bloc tient ainsi au précédent : c’est une blockchain, une chaîne de blocs.",
+        "here": "Falsifiez une vieille écriture : son montant reçoit un zéro de plus. Laissez ensuite le faussaire réparer la chaîne et regardez où va la fissure."
+      },
+      "play": {
+        "title": "Falsifier et réparer",
+        "hint": "Choisissez l’écriture à falsifier. Une fois en marche, le faussaire refait bloc après bloc ; « Réparer un bloc » refait le suivant aussitôt. Revenir au début annule la falsification.",
+        "step": "Réparer un bloc",
+        "altered": "Écriture falsifiée",
+        "none": "aucune",
+        "caption": "En bas à gauche de chaque bloc figure l’empreinte qu’il cite du bloc précédent, en bas à droite la sienne, à chaque fois les 8 premiers caractères sur 64. En tirets, ce qui ne concorde plus.",
+        "bits": "Zéros exigés",
+        "bits_hint": "Une empreinte doit commencer par autant de bits à zéro, sinon le bloc ne compte pas. Chaque zéro de plus double le travail.",
+        "share": "Puissance du faussaire",
+        "share_hint": "Sa part de la puissance de calcul de tous ceux qui travaillent à la chaîne.",
+        "behind": "Blocs des autres",
+        "behind_hint": "Le nombre de blocs que les autres ont trouvés depuis qu’il a commencé sa propre chaîne.",
+        "tries_mean": "essais par bloc, en moyenne",
+        "to_remake": "blocs qu’il doit refaire",
+        "spent": "ses essais jusqu’ici",
+        "tries_forged": "ses essais jusqu’à ce que tout concorde",
+        "bits_turned": "basculés dans le bloc falsifié, sur {{all}}",
+        "status": {
+          "whole": "Tout concorde : chaque bloc cite l’empreinte du bloc précédent.",
+          "idle": "Le bloc {{block}} ne correspond plus à son contenu : la nouvelle empreinte ne commence pas par assez de zéros.",
+          "crack": "La fissure est avant le bloc {{block}} : il cite encore l’ancienne empreinte du bloc {{old}}.",
+          "working": "Le faussaire refait le bloc {{block}} : essai {{tries}}.",
+          "forged": "Plus de fissure ; nombre d’essais : {{tries}}. Mais la chaîne se termine autrement que chez tous les autres.",
+          "last": "Pas de fissure : si aucun zéro n’est exigé, une falsification dans le dernier bloc ne se voit pas dans la chaîne elle-même. Mais la chaîne se termine autrement que chez tous les autres."
+        },
+        "race": {
+          "level": "Tant que les autres n’ont trouvé aucun bloc, le faussaire est à égalité.",
+          "sure": "Avec {{share}} % de la puissance de calcul, le faussaire rattrape tôt ou tard toute avance, dans ce modèle.",
+          "below": "Puissance : {{share}} %, blocs des autres : {{blocks}}. Le faussaire les rattrape encore avec une probabilité inférieure à {{chance}} %.",
+          "chance": "Puissance : {{share}} %, blocs des autres : {{blocks}}. Le faussaire les rattrape encore avec une probabilité de {{chance}} %."
+        }
+      },
+      "scene": {
+        "nonce": "nonce",
+        "before": "précédente",
+        "own": "propre",
+        "others": "Fin chez tous les autres"
+      },
+      "chart": {
+        "blocks": "blocs des autres depuis qu’il a commencé",
+        "caption": "Probabilité que le faussaire rattrape un jour les autres. Chaque ligne plus bas vaut cent fois moins ; celle en tirets est un pour mille. Un triangle au bord inférieur signifie encore moins."
+      },
+      "model": {
+        "intro": "Une empreinte, aussi appelée hash, fait de tout texte un nombre de longueur fixe. Ici, c’est SHA-256 : 256 bits, écrits en 64 caractères. Le même texte donne toujours le même nombre. Si un caractère change, la moitié des bits environ bascule ; dans la deuxième écriture, avec les zéros de départ de la page, il y en a 132.",
+        "print": "L’empreinte d’un bloc dépend de tout ce qu’il contient, y compris de l’empreinte précédente. C’est pourquoi la dernière porte en elle toute la chaîne.",
+        "work_intro": "Calculer une empreinte ne coûte presque rien. Pour que falsifier coûte quelque chose, la chaîne exige des zéros au début. Personne ne sait quel nonce, un nombre d’essai, y mène ; il faut les essayer l’un après l’autre. Que le résultat soit juste, chacun le voit en un seul calcul.",
+        "work": "Chaque essai réussit avec la probabilité w. Avec 8 zéros, un bloc demande 256 essais en moyenne, avec 12 déjà 4096.",
+        "remake": "Qui falsifie le bloc k doit le refaire, lui et tous les suivants. Pour le deuxième sur cinq, cela fait 4 blocs, 1024 essais en moyenne ; sur cette page, il se trouve que c’est 735.",
+        "race_intro": "Dans un réseau d’ordinateurs, les autres continuent de travailler pendant ce temps, et c’est la chaîne contenant le plus de travail qui compte. Le faussaire doit la rattraper. Satoshi Nakamoto a fait ce calcul en 2008 dans l’article sur Bitcoin.",
+        "ruin": "C’est la probabilité qu’il comble un jour un retard de d blocs, tant qu’il a moins de la moitié de la puissance de calcul. C’est le calcul du joueur qui perd son argent.",
+        "energy": "Cette sécurité coûte de l’électricité, car tous calculent à qui mieux mieux. Le Centre de finance alternative de Cambridge estimait dans son rapport de 2025 la consommation de Bitcoin à 138 TWh par an, environ 0,5 % de l’électricité mondiale. D’autres blockchains tirent au sort qui fait le bloc suivant, selon l’argent mis en dépôt et non selon le calcul ; cela en demande bien moins.",
+        "history": "La chaîne est plus ancienne que Bitcoin. Stuart Haber et W. Scott Stornetta ont décrit en 1991 comment enchaîner des documents de sorte que personne ne puisse les antidater. Dès 1995, leur entreprise a fait imprimer les empreintes chaque semaine dans le New York Times : une copie que personne ne peut reprendre."
+      },
+      "computed": {
+        "steps": "Les empreintes sont vraies : votre navigateur calcule SHA-256 et compte le nonce de chaque bloc à partir de zéro jusqu’à ce qu’il y ait assez de zéros. Le faussaire fait ici 1000 essais par seconde, pour qu’on puisse regarder. La probabilité dans la course est calculée, pas tirée au sort.",
+        "chance": "La probabilité que le faussaire revienne un jour à égalité, après que les autres ont trouvé z blocs. La moitié est la probabilité qu’il soit lui-même le premier à avoir z blocs ; l’autre moitié, qu’il les rattrape plus tard.",
+        "numbers": "Avec 10 % de la puissance de calcul et 6 blocs, c’est 0,059 %, avec 30 % déjà 15,6 %. Nakamoto supposait que les autres mettent exactement le temps moyen et obtenait 0,024 % pour le premier cas, trop peu. Cyril Grunspan et Ricardo Pérez-Marco ont fait le calcul exact en 2017 ; leur formule donne la même chose que celle-ci.",
+        "left_out": "Sont laissés de côté les signatures, qui règlent qui a le droit de payer, le réseau avec ses retards et la récompense pour les nouveaux blocs. Les vrais blocs contiennent beaucoup de paiements. Bitcoin ajuste sans cesse la difficulté pour qu’un bloc apparaisse toutes les dix minutes en moyenne."
+      },
+      "sweet": {
+        "answer": "Une blockchain est une liste où chaque écriture contient l’empreinte de la précédente, et dont beaucoup de gens ont une copie. Elle n’empêche pas de falsifier. Elle le rend visible et cher.",
+        "crack": "Une falsification ouvre une seule fissure. La réparer change l’empreinte, et la fissure se trouve un bloc plus loin. À la fin, la chaîne est de nouveau entière, mais elle se termine autrement. Qui connaît le dernier nombre de la vraie chaîne le remarque aussitôt.",
+        "wait": "Ce qui coûte cher, c’est le travail contenu dans chaque bloc. Plus il y a de blocs sur une écriture, plus les chances de la remplacer encore sont faibles. Elles ne deviennent jamais nulles.",
+        "table": {
+          "caption": "Nombre de blocs nécessaires pour que le faussaire ait moins d’une chance sur mille de rattraper les autres",
+          "share": "sa puissance",
+          "blocks": "blocs",
+          "never": "jamais"
+        },
+        "limits": "À partir de la moitié de la puissance de calcul, attendre ne sert plus à rien. Et la chaîne ne protège que ce qu’elle contient : si une écriture était fausse dès le début, elle la garde tout aussi fidèlement.",
+        "ruin_link": "Le même calcul à la table de jeu :",
+        "padlock_link": "Comment fermer quelque chose sous les yeux de tous :"
+      },
+      "symbols": {
+        "h": "empreinte du bloc i",
+        "before": "empreinte du bloc précédent",
+        "H": "règle de calcul de l’empreinte, SHA-256",
+        "i": "numéro du bloc",
+        "e": "son écriture",
+        "x": "son nonce, le nombre essayé",
+        "w": "probabilité qu’un essai réussisse",
+        "b": "zéros exigés au début",
+        "N": "essais par bloc, en moyenne",
+        "Nk": "essais en moyenne si le bloc k est falsifié",
+        "n": "nombre de blocs",
+        "k": "numéro du bloc falsifié",
+        "a": "probabilité de combler un jour d blocs",
+        "d": "retard en blocs",
+        "q": "part du faussaire dans la puissance de calcul",
+        "p": "part des autres",
+        "P": "probabilité de rattraper un jour",
+        "z": "blocs des autres depuis qu’il a commencé",
+        "j": "blocs des autres quand il en a lui-même z"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blockchain": {
+          "abc": {
+            "title": "L’empreinte de « abc »",
+            "setting": "Le texte « abc », sans chaîne.",
+            "reads": "Les 8 premiers des 64 caractères, lus comme un nombre.",
+            "why": "Vérifie le calcul avec l’exemple du NIST, l’agence américaine des normes. Un seul bit faux donnerait un tout autre nombre."
+          },
+          "half": {
+            "title": "Un zéro de plus, la moitié des bits changés",
+            "setting": "8 zéros, écriture 2 falsifiée.",
+            "reads": "Bits basculés dans l’empreinte.",
+            "why": "Vérifie que l’empreinte est comme tirée au sort. 256 lancers d’une pièce se dispersent de 8 autour de la moitié ; le double est admis."
+          },
+          "ten": {
+            "title": "La course avec un dixième",
+            "setting": "10 % de la puissance de calcul, 6 blocs.",
+            "reads": "Probabilité de rattraper un jour.",
+            "why": "Vérifie la somme avec la table publiée : 0,0005914."
+          },
+          "thirty": {
+            "title": "La course avec trois dixièmes",
+            "setting": "30 % de la puissance de calcul, 10 blocs.",
+            "reads": "Probabilité de rattraper un jour.",
+            "why": "Vérifie la somme avec la table publiée : 0,0651067."
+          },
+          "wait": {
+            "title": "Combien de temps attendre ?",
+            "setting": "40 % de la puissance de calcul.",
+            "reads": "Blocs jusqu’à ce que la probabilité passe sous un pour mille ; ils figurent dans le tableau du tour.",
+            "why": "Vérifie la recherche du premier bloc sous le seuil avec la table publiée : 133."
+          },
+          "tries": {
+            "title": "Essais pour 8 zéros",
+            "setting": "8 zéros exigés.",
+            "reads": "Essais par bloc, en moyenne.",
+            "why": "Vérifie la puissance de deux avec la moyenne comptée : 256.",
+            "step": "Toutes les empreintes sont également probables, donc une empreinte commence par 8 zéros avec la probabilité w. Il faut exactement j essais si j − 1 échouent et qu’un réussit. Chaque nombre j multiplié par sa probabilité, le tout additionné, donne la moyenne."
+          }
+        }
+      },
+      "symbols": {
+        "blockchain_H": "règle de calcul de l’empreinte, SHA-256",
+        "blockchain_n": "bits basculés, en moyenne",
+        "blockchain_P": "probabilité de rattraper un jour",
+        "blockchain_q": "part du faussaire dans la puissance de calcul",
+        "blockchain_p": "part des autres",
+        "blockchain_z": "blocs des autres depuis qu’il a commencé",
+        "blockchain_k": "blocs du faussaire pendant ce temps",
+        "blockchain_N": "essais par bloc, en moyenne",
+        "blockchain_j": "nombre d’essais",
+        "blockchain_w": "probabilité qu’un essai réussisse"
+      }
+    }
+  }
+}

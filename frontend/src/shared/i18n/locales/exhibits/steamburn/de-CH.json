@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "steamburn": {
+      "at": {
+        "steam": "Dampf und kochendes Wasser sind gleich heiss, beide 100 °C. Trotzdem hat ein Gramm Dampf viel mehr Wärme abzugeben.",
+        "page": "Lassen Sie je ein Gramm abkühlen und vergleichen Sie. Danach erhitzen Sie zwei Krüge Milch, den einen mit Dampf wie an der Kaffeemaschine, den anderen mit kochendem Wasser. Schätzen Sie zuerst, wie viel Wasser dabei in die Milch kommt."
+      },
+      "view_gram": "Zwei Säulen: die Wärme, die ein Gramm Dampf und ein Gramm kochendes Wasser bisher abgegeben haben",
+      "view_milk": "Zwei Krüge Milch mit Thermometern: Links strömt Dampf hinein, rechts kochendes Wasser",
+      "view_heat": "Diagramm: Wärme eines Gramms Dampf und eines Gramms kochenden Wassers je nach Endtemperatur; der Abstand bleibt gleich",
+      "play": {
+        "title": "Dampf gegen kochendes Wasser",
+        "hint": "Schätzen Sie zuerst, dann starten Sie. Wechseln Sie danach zur Milch.",
+        "scene": "Was Sie vergleichen",
+        "scenes": {
+          "gram": "Je ein Gramm",
+          "milk": "Zwei Krüge Milch"
+        },
+        "end_c": "Kühlt ab bis auf",
+        "end_hint": "0 °C ist eiskalt. Für Haut nimmt diese Seite 35 °C an.",
+        "milk_g": "Milch im Krug",
+        "start_c": "Milch am Anfang",
+        "goal_c": "Milch am Schluss",
+        "dry": "Dampf ohne Tropfen",
+        "dry_hint": "Reisst der Dampf Wassertropfen mit, ist dieser Teil schon Wasser: Er bringt nur die Wärme von kochendem Wasser.",
+        "caption_gram": "Die gestrichelten Säulen zeigen, wie viel es am Schluss ist. Beide geben hier gleich schnell Wärme ab; das ist so gezeichnet, in Wirklichkeit geht es verschieden schnell.",
+        "caption_milk": "Das dazugekommene Wasser ist als blaue Schicht gezeichnet; in Wirklichkeit mischt es sich mit der Milch. Der Strich am Thermometer ist das Ziel.",
+        "status": {
+          "gram_ready": "Je ein Gramm, beide 100 °C heiss. Wie viel mehr Wärme gibt der Dampf ab?",
+          "gram_both": "Das Wasser kühlt ab. Der Dampf wird erst zu Wasser und bleibt dabei 100 °C heiss.",
+          "gram_condensing": "Das kochende Wasser hat alles abgegeben. Der Dampf wird noch immer zu Wasser.",
+          "gram_cooling": "Der Dampf ist jetzt Wasser. Erst jetzt kühlt er ab, wie vorher das kochende Wasser.",
+          "gram_done": "Bis auf {{end}} °C gab das Gramm Dampf {{steam}} J ab, das Gramm kochendes Wasser {{water}} J. Der Dampf brachte {{times}}-mal so viel.",
+          "milk_ready": "Zweimal {{milk}} g Milch von {{start}} °C. Wie viel Dampf und wie viel kochendes Wasser braucht es bis {{goal}} °C?",
+          "milk_both": "In beide Krüge kommt gleich viel: links Dampf, rechts kochendes Wasser.",
+          "milk_pouring": "Links sind {{goal}} °C erreicht. Mit gleich viel kochendem Wasser kam die Milch rechts erst auf {{cold}} °C; jetzt fliesst es schneller nach.",
+          "milk_done": "Beide Krüge sind {{goal}} °C warm: links mit {{steam}} g Dampf, rechts mit {{water}} g kochendem Wasser."
+        },
+        "tiles": {
+          "steam_j": "1 g Dampf",
+          "water_j": "1 g kochendes Wasser",
+          "times": "Dampf gegen Wasser",
+          "latent_share": "Anteil aus dem Kondensieren",
+          "steam_g": "Nötiger Dampf",
+          "water_g": "Nötiges kochendes Wasser",
+          "steam_share": "Dampf im Vergleich zur Milch",
+          "water_share": "Wasser im Vergleich zur Milch",
+          "heat_kj": "Wärme für die Milch"
+        }
+      },
+      "scene": {
+        "axis": "Wärme in J",
+        "condensing": "Kondensieren",
+        "cooling": "Abkühlen",
+        "steam": "Dampf",
+        "water": "Kochendes Wasser",
+        "added": "dazu {{grams}} g"
+      },
+      "heat": {
+        "axis_x": "Kühlt ab bis auf, in °C",
+        "axis_y": "Wärme eines Gramms in J",
+        "latent": "Kondensieren: überall 2257 J",
+        "caption": "Rechts liegt das Ziel näher an 100 °C. Das Wasser hat dort fast nichts mehr zu geben, der Dampf noch immer viel. Angeschrieben ist, wievielmal so viel der Dampf bringt."
+      },
+      "model": {
+        "intro": "Auch Dampf ist Wasser, nur als Gas. Trifft er auf etwas Kühleres, gibt er seine Wärme in zwei Schritten ab.",
+        "condense": "Erst wird er zu Wasser, er kondensiert. Dabei gibt er seine latente, das heisst verborgene Wärme ab, ohne kälter zu werden.",
+        "condense_numbers": "Für 1 g sind das 2257 J. Genau so viel brauchte es vorher, um das Gramm zu verdampfen.",
+        "cool": "Das neue Wasser ist noch 100 °C heiss. Erst jetzt kühlt es ab und gibt noch einmal so viel ab wie ein Gramm kochendes Wasser.",
+        "cool_numbers": "Bis auf 0 °C sind das 418 J. Das Kondensieren allein bringt also 5.4-mal so viel wie das Abkühlen, beides zusammen 6.4-mal so viel: 2675 J.",
+        "skin": "Und auf der Haut? Nehmen wir an, sie sei 35 °C warm. Bis dahin gibt ein Gramm Dampf 2529 J ab, ein Gramm kochendes Wasser 272 J. Der Dampf bringt 9.3-mal so viel Wärme, und dies, obwohl beide gleich heiss ankommen.",
+        "burn": "Wie schlimm eine Verbrennung wird, rechnet diese Seite nicht aus. Es hängt auch davon ab, wie viel Dampf die Haut trifft, wie lange und wie tief er dringt. Nach Versuchen an Schweinehaut kann Dampf tiefer und viel schneller eindringen als vergleichbare trockene Hitze; mit kochendem Wasser verglich die Studie ihn nicht.",
+        "white": "Dampf ist unsichtbar. Die weisse Wolke über dem Topf besteht aus feinen Tropfen: Sie sind schon Wasser und haben ihre verborgene Wärme abgegeben. Dazwischen kann aber noch unsichtbarer Dampf sein.",
+        "link": "Umgekehrt nimmt Wasser diese Wärme mit, wenn es verdunstet. Was sich damit kühlen lässt, zeigt"
+      },
+      "computed": {
+        "closed": "Jede Zahl folgt aus einer Formel, nichts wird Schritt für Schritt durch die Zeit gerechnet. Der Ablauf ist nur gezeichnet.",
+        "milk": "Die Milch nimmt so viel Wärme auf, wie der Dampf abgibt. Daraus folgt, wie viel Dampf es braucht. Für kochendes Wasser fällt x·L weg.",
+        "milk_numbers": "200 g Milch von 5 auf 60 °C zu bringen, braucht 41.5 kJ. Das leisten 17.1 g Dampf, 8.6 % der Milch, oder 248 g kochendes Wasser, mehr als die Milch selbst. Mit nur 17.1 g kochendem Wasser käme sie auf 13.2 °C.",
+        "measured": "Eine Kaffeeschule wog nach: Aus 250 g Milch wurden mit einem Dampfgerät 267 g, also 17 g dazu. Das Modell gibt 20.2 g, wenn die Milch von 8 auf 60 °C kommt, 19 % mehr. Bei der Wägung stehen aber keine Temperaturen; diese stammen aus einer anderen Messung desselben Tests.",
+        "wet": "Für übliche Maschinen nennt dieselbe Schule 10 bis 12 % Wasser, das Modell kommt auf 8.1 %. Tropfen im Dampf können ein Grund sein: Wären 10 % des Dampfs schon Wasser, brauchten die 200 g Milch 18.9 g statt 17.1 g.",
+        "left_out": "Nicht gerechnet sind die Wärme, die an Krug und Luft geht, Dampf, der entweicht, die Luft im Schaum und wie schnell Haut Wärme aufnimmt. Die latente Wärme gilt für normalen Luftdruck, die Wärmekapazitäten sind als fest angenommen. Ratschläge zu Verbrennungen gibt diese Seite nicht.",
+        "link": "Wie heisser Kaffee und kalte Milch zu einer Temperatur finden, zeigt"
+      },
+      "sweet": {
+        "trick": "Fast die ganze Wärme des Dampfs steckt im Kondensieren. Diesen Teil bekommt jedes Ding unter 100 °C in voller Höhe. Kochendes Wasser dagegen hat umso weniger zu geben, je wärmer das Ziel schon ist.",
+        "ratio": "So viele Male bringt ein Gramm Dampf die Wärme eines Gramms kochendes Wasser.",
+        "numbers": "Bis auf 0 °C ist es 6.4-mal so viel, und 84 % davon kommen aus dem Kondensieren. Bis auf 35 °C ist es 9.3-mal so viel, bis auf 60 °C 14.5-mal.",
+        "milk": "Darum eignet sich Dampf so gut für heisse Milch: Er wärmt sie, ohne sie stark zu verdünnen. Mit kochendem Wasser wäre bei Milch, die von 5 auf 60 °C kommen soll, am Schluss mehr als die Hälfte im Krug Wasser aus dem Kocher."
+      },
+      "symbols": {
+        "QK": "Wärme aus dem Kondensieren",
+        "m": "Masse",
+        "L": "Latente Wärme von Wasser, 2257",
+        "QA": "Wärme aus dem Abkühlen",
+        "c": "Wärmekapazität von Wasser, 4.184",
+        "TS": "Siedetemperatur, 100",
+        "T": "Temperatur am Schluss",
+        "QD": "Wärme aus dem Dampf",
+        "QW": "Wärme aus dem kochenden Wasser",
+        "mD": "Nötiger Dampf",
+        "mM": "Milch",
+        "cM": "Wärmekapazität von Vollmilch, 3.77",
+        "TZ": "Milch am Schluss",
+        "T0": "Milch am Anfang",
+        "x": "Anteil des Dampfs ohne Tropfen"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steamburn_QK": "Wärme aus dem Kondensieren",
+        "steamburn_m": "Masse",
+        "steamburn_L": "Latente Wärme von Wasser, 2257",
+        "steamburn_c": "Wärmekapazität von Wasser, 4.184",
+        "steamburn_TS": "Siedetemperatur, 100",
+        "steamburn_T": "Temperatur am Schluss",
+        "steamburn_QD": "Wärme aus dem Dampf",
+        "steamburn_QW": "Wärme aus dem kochenden Wasser",
+        "steamburn_mD": "Nötiger Dampf",
+        "steamburn_mW": "Nötiges kochendes Wasser",
+        "steamburn_mM": "Milch",
+        "steamburn_cM": "Wärmekapazität von Vollmilch, 3.77",
+        "steamburn_TZ": "Milch am Schluss",
+        "steamburn_T0": "Milch am Anfang",
+        "steamburn_x": "Anteil des Dampfs ohne Tropfen",
+        "steamburn_QA": "Wärme aus dem Abkühlen"
+      },
+      "cases": {
+        "steamburn": {
+          "five": {
+            "title": "Kondensieren gegen Abkühlen: 5.4-mal",
+            "setting": "Je ein Gramm, abgekühlt bis auf 0 °C.",
+            "reads": "Wievielmal so viel Wärme das Kondensieren bringt wie das Abkühlen von 100 auf 0 °C.",
+            "why": "Prüft die Hauptaussage dieser Seite. Die Quelle rechnet pro Mol und mit der Wärmekapazität bei 25 °C, darum weicht sie um weniger als ein Promille ab."
+          },
+          "table": {
+            "title": "Dampftafel: 2528 J bis auf 35 °C",
+            "setting": "Je ein Gramm, abgekühlt bis auf 35 °C.",
+            "reads": "Die Wärme aus einem Gramm Dampf.",
+            "why": "Prüft beide Schritte zusammen an gemessenen Stoffwerten: Die Tafel nennt den Energieinhalt des Dampfs bei 100 °C und des Wassers bei 35 °C, die Differenz wird frei. Sie gilt für 1 bar, etwas weniger als normaler Luftdruck."
+          },
+          "machine": {
+            "title": "Gewogen: 17 g Wasser in 250 g Milch",
+            "setting": "250 g Milch von 8 auf 60 °C, Dampf ohne Tropfen.",
+            "reads": "Der Dampf, der in der Milch zu Wasser wird.",
+            "why": "Prüft das Modell an einer Wägung. Es liegt 19 % darüber, erlaubt sind 25 %: Gewogen wurde ein einziger Krug, und die Temperaturen stehen nicht dabei, sondern bei einer anderen Messung desselben Tests."
+          },
+          "skin": {
+            "title": "Bis auf 35 °C: 9.3-mal so viel Wärme",
+            "setting": "Je ein Gramm, abgekühlt bis auf 35 °C.",
+            "reads": "Wievielmal so viel Wärme der Dampf bringt wie kochendes Wasser.",
+            "why": "Prüft, dass der Vorsprung des Dampfs wächst, wenn das Ziel wärmer ist. Die 35 °C für Haut sind angenommen.",
+            "step": "Abkühlen: 4.184 J/(g·K) · 65 K = 272 J. Kondensieren: 2257 J. (2257 + 272) / 272 = 9.30."
+          },
+          "jug": {
+            "title": "Ein Krug Milch: 17.1 g Dampf",
+            "setting": "200 g Milch von 5 auf 60 °C, Dampf ohne Tropfen.",
+            "reads": "Der nötige Dampf.",
+            "why": "Prüft, dass die Milch genau die Wärme aufnimmt, die der Dampf abgibt.",
+            "step": "Milch: 200 g · 3.77 J/(g·K) · 55 K = 41 470 J. Ein Gramm Dampf gibt bis 60 °C 2257 J + 4.184 J/(g·K) · 40 K = 2424.4 J ab. 41 470 / 2424.4 = 17.1 g."
+          },
+          "pour": {
+            "title": "Derselbe Krug: 248 g kochendes Wasser",
+            "setting": "200 g Milch von 5 auf 60 °C, Dampf ohne Tropfen.",
+            "reads": "Das nötige kochende Wasser.",
+            "why": "Prüft dieselbe Rechnung ohne Kondensieren.",
+            "step": "Milch: 41 470 J wie beim Dampf. Ein Gramm kochendes Wasser gibt bis 60 °C 4.184 J/(g·K) · 40 K = 167.4 J ab. 41 470 / 167.36 = 247.8 g."
+          }
+        }
+      }
+    }
+  }
+}

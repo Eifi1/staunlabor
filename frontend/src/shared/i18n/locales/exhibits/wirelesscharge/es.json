@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wirelesscharge": {
+      "at": {
+        "device": "En el cargador hay una bobina plana de hilo y en la espalda del teléfono, otra. Entre las dos solo hay plástico, vidrio o el tablero de una mesa. La corriente alterna de la bobina de abajo crea un campo magnético, y ese campo mueve una corriente en la de arriba.",
+        "you": "Desplace el teléfono hacia un lado y levántelo. Busque el lugar en el que no llega nada y siga desplazándolo."
+      },
+      "view_table": "Cargador y teléfono en corte, con sus bobinas, las líneas de campo y la parte que llega",
+      "view_share": "La parte que llega según lo desplazado que está el teléfono: con condensador, sin él y con la misma corriente en el cargador",
+      "view_coupling": "El acoplamiento según el desplazamiento: baja, pasa por cero y más afuera es ligeramente negativo",
+      "scene": {
+        "phone": "Teléfono",
+        "charger": "Cargador",
+        "arrives": "Llega el {{share}} %"
+      },
+      "chart": {
+        "with": "con condensador",
+        "without": "sin condensador",
+        "held": "potencia con la misma corriente en el cargador",
+        "percent": "parte que llega, %",
+        "aside": "desplazamiento, mm",
+        "coupling": "Acoplamiento k",
+        "from_below": "más campo desde abajo",
+        "from_behind": "más desde atrás"
+      },
+      "play": {
+        "title": "Desplazar el teléfono",
+        "hint": "¿Hasta qué distancia sigue llegando algo?",
+        "to_middle": "Centro",
+        "to_shifted": "2 cm al lado",
+        "to_spot": "Punto muerto",
+        "capacitor": "La bobina del teléfono está",
+        "with": "con condensador",
+        "without": "sin condensador",
+        "caption_table": "En corte, visto de lado; los puntos son los hilos. Flechas: hacia dónde atraviesa el campo del cargador la bobina del teléfono, no su intensidad. La barra muestra la parte que llega en el mejor caso.",
+        "caption_share": "En grueso, su ajuste; el punto es su teléfono. La tercera curva muestra lo que quedaría de la potencia del centro si el cargador no reajustara su corriente.",
+        "offset": "Desplazamiento",
+        "offset_hint": "Del centro de una bobina al centro de la otra.",
+        "gap": "Distancia entre las bobinas",
+        "gap_hint": "En vertical: la carcasa, una funda o el tablero de una mesa.",
+        "quality": "Calidad de las bobinas",
+        "quality_hint": "Cuanto más alta, menos calor produce el hilo. En la fabricación en serie cabe esperar valores de alrededor de 100.",
+        "share_tile": "Llega, como máximo",
+        "share_note_without": "sin condensador: {{other}} %",
+        "share_note_with": "con condensador: {{other}} %",
+        "heat_tile": "Calor en las bobinas",
+        "heat_note": "para que lleguen {{watts}} W",
+        "heat_none": "llegaría menos del 1 %",
+        "held_tile": "Potencia con la misma corriente",
+        "held_note": "frente al centro a la misma altura",
+        "coupling_tile": "Acoplamiento k",
+        "coupling_note": "en el centro: {{middle}}",
+        "merit_tile": "Acoplamiento por calidad, U",
+        "merit_note": "con condensador, la parte depende solo de esto",
+        "spot_tile": "Punto muerto",
+        "spot_note": "a esta distancia del centro, con esta separación",
+        "status": {
+          "middle": "Justo una encima de la otra: en el mejor caso llega el {{share}} %.",
+          "aside": "A {{aside}} mm del centro: en el mejor caso aún llega el {{share}} %; en el centro, el {{middle}} %.",
+          "dead": "Punto muerto a {{spot}} mm: por la bobina sube tanto campo como baja. No llega casi nada.",
+          "little": "Aquí llega menos del 1 %: las bobinas comparten muy poco campo.",
+          "beyond": "A {{aside}} mm, pasado el punto muerto de {{spot}} mm: el campo que regresa vuelve a traer, en el mejor caso, el {{share}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Por medio del campo magnético. Sube por el centro de la bobina de abajo y regresa por fuera. Si el teléfono está encima, el campo atraviesa su bobina y, como cambia sin cesar, mueve en ella una corriente. Una mesa de madera apenas lo estorba.",
+        "caption": "El acoplamiento de las dos bobinas a 4 mm: qué parte del campo tienen en común. Por debajo de cero, atraviesa el teléfono más campo desde atrás que desde abajo.",
+        "spot": "La clave es el camino de vuelta. Al lado de la bobina, el mismo campo vuelve a bajar. Con 4 mm de separación, los dos caminos se anulan a 25,0 mm del centro, aunque las bobinas todavía se solapan: allí no llega nada. A 30 mm domina el regreso y, en el mejor caso, vuelve a llegar el 66,8 %.",
+        "real": "Esto vale para el modelo de dos bobinas redondas iguales en el aire. En bobinas reales de 30 mm de diámetro se midió el mismo recorrido: bajada, paso por cero y luego valores ligeramente negativos. Algunos cargadores más nuevos no dejan que ocurra: un anillo de imanes lleva el teléfono al centro."
+      },
+      "model": {
+        "intro": "Aquí cada bobina tiene diez espiras redondas en un plano, de 19 a 40 mm de diámetro. Primero se calcula cuánto campo comparten las dos bobinas; luego, cuánta potencia se convierte en calor en su hilo por el camino.",
+        "turns": "Lo que una espira transmite a otra: se suma sobre todos los pares de trozos cortos de hilo. Los que van en el mismo sentido cuentan positivo; los opuestos, negativo; los cercanos, más que los lejanos.",
+        "coupling": "Todos los pares de espiras juntos, comparados con una bobina sola. 1 significaría que todo el campo es común. En el centro aquí es 0,625; a 20 mm, 0,103. Se consideran típicos valores de 0,3 a 0,6.",
+        "losses": "Un acoplamiento débil no significa todavía que la potencia se pierda. El campo que no pasa por el teléfono vuelve a la bobina. En este modelo solo se pierde lo que la corriente convierte en calor en el hilo. Con acoplamiento débil hace falta más corriente y, por tanto, hay más calor.",
+        "merit": "Acoplamiento por calidad. La calidad compara la tensión que genera la bobina con la que gasta su hilo. Dos bobinas el doble de buenas compensan la mitad de acoplamiento.",
+        "share": "La mayor parte que puede llegar, con un condensador en el teléfono y la carga más favorable. Depende solo de U.",
+        "numbers": "Con calidad 100 y 4 mm de separación, es el 96,9 % en el centro y todavía el 82,4 % a 20 mm. Para que lleguen 5 W, 0,2 W se convierten en calor en las bobinas; al lado, 1,1 W. Incluso a través de 20 mm de mesa llegaría en el centro, como máximo, el 85,9 %.",
+        "capacitor": "El condensador es la resonancia. La bobina del teléfono se resiste a la misma corriente que debe entregar; un condensador adecuado lo anula exactamente, como un columpio empujado al ritmo justo. Sin él, en el centro todavía llega el 94,3 %, pero a 20 mm solo el 34,5 %, y 5 W cuestan 9,5 W de calor.",
+        "held": "Si el cargador mantuviera su corriente y la carga no cambiara, la potencia bajaría con el cuadrado del acoplamiento: a 9 mm, a cerca de la mitad; a 20 mm, al 2,7 %. Por eso un cargador se reajusta.",
+        "to_transformer": "Con hierro a través de las dos bobinas, casi ningún campo se desvía:",
+        "to_rfid": "Con mucha menos potencia, una tarjeta vive del campo de su lector:"
+      },
+      "computed": {
+        "closed": "Entre las dos bobinas hay cien pares de espiras. El campo de una espira está dado por una fórmula; a lo largo de la segunda se suma en 32 pasos iguales sobre media vuelta. La página busca el punto muerto dividiendo un tramo por la mitad treinta veces. No hacen falta pasos en el tiempo.",
+        "potential": "El potencial vector de una espira. Sumado a lo largo de una segunda espira da M₁₂ por amperio. K y E se calculan con la media aritmético-geométrica.",
+        "general": "La parte para ambos casos: σ es 0 con condensador y 1 sin él. x es la carga más favorable. Con σ = 0 queda la fórmula sencilla de arriba.",
+        "assumed": "Hemos elegido: dos bobinas iguales, diez espiras en una capa, hilo de 1 mm, calidad 100, 4 mm de separación y 5 W para el teléfono. Los diámetros de 19 y 40 mm son los que da Wikipedia para una bobina de referencia en un cargador; allí son 20 espiras en dos capas y, en el teléfono, un rectángulo.",
+        "left_out": "No están en el modelo: las láminas magnéticas detrás de las bobinas, que hacen pasar más campo, el metal del teléfono, las pérdidas de la electrónica y que una carga real rara vez es la más favorable. Además, muchos cargadores trabajan a propósito algo fuera de la resonancia. Un condensador también en el cargador no cambiaría aquí la parte, solo la tensión necesaria. Un aparato real da, pues, otras cifras, no solo algo más bajas."
+      },
+      "symbols": {
+        "M12": "lo que dos espiras se transmiten",
+        "M": "lo que las bobinas enteras se transmiten (inductancia mutua)",
+        "mu0": "constante magnética",
+        "l": "trozos cortos de los dos hilos, con su dirección",
+        "s": "distancia entre los dos trozos",
+        "k": "acoplamiento de las dos bobinas",
+        "L": "inductancia de una bobina",
+        "U": "acoplamiento por calidad",
+        "Q": "calidad de una bobina",
+        "omega": "frecuencia angular de la corriente alterna",
+        "R": "resistencia de una bobina",
+        "eta": "parte de la potencia que llega",
+        "P": "potencia en el teléfono, aquí y en el centro",
+        "k0": "acoplamiento aquí y en el centro",
+        "A": "potencial vector de la espira",
+        "I": "corriente en la espira",
+        "a": "radio de la espira",
+        "r": "distancia a su eje",
+        "z": "altura sobre su plano",
+        "g": "número que dan las dos integrales",
+        "KE": "integrales elípticas completas de m",
+        "m": "medida de la posición, de 0 a 1",
+        "x": "carga más favorable, en relación con la resistencia de la bobina",
+        "N": "denominador: toda la potencia que entra",
+        "sigma": "0 con condensador, 1 sin él"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wirelesscharge_mu0": "constante magnética",
+        "wirelesscharge_l": "trozos cortos de los dos hilos, con su dirección",
+        "wirelesscharge_s": "distancia entre los dos trozos",
+        "wirelesscharge_k": "acoplamiento de las dos bobinas",
+        "wirelesscharge_L": "inductancia de una bobina",
+        "wirelesscharge_U": "acoplamiento por calidad",
+        "wirelesscharge_Q": "calidad de una bobina",
+        "wirelesscharge_omega": "frecuencia angular de la corriente alterna",
+        "wirelesscharge_R": "resistencia de una bobina",
+        "wirelesscharge_eta": "parte de la potencia que llega",
+        "wirelesscharge_M": "inductancia mutua",
+        "wirelesscharge_Mij": "inductancia mutua de las espiras i y j",
+        "wirelesscharge_r": "radio de ambas espiras",
+        "wirelesscharge_z": "distancia entre los dos planos",
+        "wirelesscharge_d": "desplazamiento entre los dos centros",
+        "wirelesscharge_I1": "corriente en la bobina del cargador",
+        "wirelesscharge_I2": "corriente en la bobina del teléfono",
+        "wirelesscharge_RL": "resistencia de la carga"
+      },
+      "cases": {
+        "wirelesscharge": {
+          "turns": {
+            "title": "Dos espiras una junto a otra: −24,57 nH",
+            "setting": "Teléfono a 30 mm, donde el acoplamiento también es negativo. Se calcula con las medidas de la fuente.",
+            "reads": "La suma sobre todos los pares de trozos cortos de hilo de los dos círculos.",
+            "why": "Comprueba la pieza de la que sale todo, incluido el signo: el campo llega desde atrás. El número figura en un artículo que recalcula un ejemplo de un manual."
+          },
+          "share": {
+            "title": "A 20 mm: el 82,4 %",
+            "setting": "4 mm de separación, calidad 100, con condensador.",
+            "reads": "La mayor parte posible, solo a partir de acoplamiento por calidad.",
+            "why": "Comprueba la fórmula que fija la parte con condensador. El U procede de la propia página."
+          },
+          "coils": {
+            "title": "Las bobinas enteras, trozo a trozo: 0,161",
+            "setting": "10 mm de separación, a 15 mm del centro.",
+            "reads": "Los cien pares de espiras, divididos por la inductancia de una bobina.",
+            "why": "Comprueba el acoplamiento por otro camino, sin integrales elípticas.",
+            "step": "Cada espira se corta en 64 trozos rectos y la fórmula para dos círculos se suma sobre todos los pares. A ello se añade la inductancia: cada espira por sí sola, según la fórmula para un círculo de hilo redondo, y lo que las espiras de una bobina se transmiten entre sí."
+          },
+          "bare": {
+            "title": "Sin condensador: el 34,5 %",
+            "setting": "A 20 mm, 4 mm de separación, calidad 100, sin condensador.",
+            "reads": "La corriente en el teléfono a partir de la tensión transmitida; luego, la mayor parte entre todas las cargas.",
+            "why": "Comprueba lo que aporta el condensador. El acoplamiento procede de la propia página.",
+            "step": "Las fuentes dicen que el campo crea una tensión en la bobina de arriba y que la resonancia ayuda cuando el acoplamiento es débil. Con eso se plantea el circuito, y la mejor carga se acota probando, no con la fórmula de la página."
+          },
+          "measured": {
+            "title": "Medido en bobinas reales: 0,43",
+            "setting": "Teléfono en el centro, 6,7 mm de separación.",
+            "reads": "La distancia se amplía en la proporción de los diámetros; el acoplamiento no cambia.",
+            "why": "Compara el modelo con una medición. Con 0,46 queda un 8 % más alto; la fuente no da las espiras ni el diámetro interior de las bobinas medidas.",
+            "step": "El valor se ha leído en un gráfico, con una precisión de 0,01 aproximadamente: bobinas de 30 mm de diámetro, a 5 mm, sin desplazar. Las de la página miden 40 mm. Si todas las longitudes crecen en la misma proporción, el acoplamiento no cambia; así, 5 pasan a ser 6,7 mm."
+          }
+        }
+      }
+    }
+  }
+}

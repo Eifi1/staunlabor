@@ -14,6 +14,8 @@ the port follows.
 from __future__ import annotations
 
 import json
+import re
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -33,7 +35,12 @@ def stored(writer: Any) -> Any:
     return writer.stored()
 
 
-def test_the_browser_s_cases_are_what_the_engine_answers(writer: Any, stored: Any):
+#: The cases are worked out in this many parts, side by side under ``-n``.
+SHARES = 8
+
+
+@pytest.mark.parametrize("number", range(SHARES))
+def test_the_browser_s_cases_are_what_the_engine_answers(writer: Any, stored: Any, number: int):
     """Held as `simulate.test.ts` holds the ports: within 1e-9, a curve's points
     within 1e-9 of the curve's largest value. Point by point to 1e-12, CI's
     Ubuntu 26.04 (CPython 3.14.4) failed what this machine wrote: the lasso's
@@ -41,13 +48,23 @@ def test_the_browser_s_cases_are_what_the_engine_answers(writer: Any, stored: An
     slot's 1.4e-17, a hyperbola's crossing of zero, as 2.8e-17. A changed model
     moves its numbers by far more."""
     # Through JSON, as the files went.
-    fresh = json.loads(json.dumps(writer.cases()))
-    found = differences(stored, fresh, rel_tol=1e-9, curves=True)
+    fresh = json.loads(json.dumps(writer.share(number, SHARES)))
+    held = {name: stored.get(name) for name in fresh}
+    held["constants"] = {name: stored["constants"].get(name) for name in fresh["constants"]}
+    found = differences(held, fresh, rel_tol=1e-9, curves=True)
     assert not found, (
         "simulate/cases/*.json are not what the engine answers; run "
         "`cd backend && uv run python ../scripts/write-experiments-cases.py`, then make the port agree:\n"
         + "\n".join(found[:20])
     )
+
+
+def test_no_case_is_left_from_an_exhibit_nobody_writes_any_more(writer: Any, stored: Any):
+    """The parts above compare what they write; a file or a constant whose writer has
+    gone would answer to nobody."""
+    source = Path(writer.__file__).read_text(encoding="utf-8")
+    named = set(re.findall(r'"(\w+)"', source))
+    assert set(stored) | set(stored["constants"]) <= named
 
 
 def test_the_cases_cross_every_branch_a_page_can_reach(stored: Any):

@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "secretshare": {
+      "at": {
+        "safe": "A safe opens only with its number. Nobody is to know it alone, and yet it should not matter if someone is ill. So each of five people is given a number of their own, their share. Any three shares give the safe’s number, two say nothing about it.",
+        "play": "Choose who is there with their share, and have every number tried: which one agrees with the shares? Then bring in a third person. After that, reckon the same without remainders.",
+        "small": "Real secrets, the key of a password store for instance, are far larger. Here the numbers are small enough to try them all: a demonstration, not for real secrets."
+      },
+      "view_safe": "A curve from the safe to the people’s shares, below it the five people and a strip of the numbers still possible",
+      "view_locks": "A table: a row for each person, a column for each padlock, filled where they have a key",
+      "view_fan": "Nine curves go through the same two points and start at the safe at nine different heights",
+      "scene": {
+        "share": "share",
+        "safe": "safe",
+        "locks": "padlocks",
+        "person": "person"
+      },
+      "play": {
+        "title": "Who is there, and what do they know?",
+        "hint": "Start tries every number in turn: is there a curve that begins there and goes through the shares? “Deal again” draws another curve for the same number, and everybody gets a new share.",
+        "deal": "Deal again",
+        "people": "There with their share",
+        "person": "Person {{person}}",
+        "caption_remainders": "On the left, above the safe, the curve begins at the number tried; the points are the shares. Top and bottom are joined as on a roll; between the people the line only guides the eye. Strip: the numbers still possible.",
+        "caption_plain": "On the left, above the safe, the curve begins at the number tried; the points are the shares. Dashed: a curve like this was certainly not drawn. Strip: the numbers still possible.",
+        "guess": "Number tried",
+        "guess_hint": "A number it could be. The curve drawn begins there and goes through the first two shares; with fewer it is the straightest one.",
+        "secret": "The safe’s number",
+        "secret_hint": "The secret. You deal it out; the people know only their shares.",
+        "reckoning": "Reckoning",
+        "reckonings": {
+          "remainders": "with remainders",
+          "plain": "without remainders"
+        },
+        "size": "Numbers of the safe",
+        "size_to": "0 to {{last}}",
+        "possible_tile": "Still possible",
+        "gone_tile": "Ruled out",
+        "largest_tile": "Largest share",
+        "status": {
+          "trying": "One number after another is being tried.",
+          "open": "Only one curve goes through all these points, and it begins at {{secret}}: the safe is open.",
+          "miss": "The curve from {{guess}} meets the first two points and misses the rest. Only one single number agrees with them all.",
+          "nobody": "Nobody is there. All {{all}} numbers are possible.",
+          "one": "From {{guess}}, too, a curve goes through this point. All {{all}} numbers are still possible, each as well as any other.",
+          "two": "From {{guess}}, too, exactly one curve goes through both points. All {{all}} numbers are still possible, each as well as any other.",
+          "only": "Without remainders, what should be secret is already out here: only one single number is still possible.",
+          "out": "{{guess}} is ruled out: no curve with whole numbers from 0 to {{last}} agrees with it. Of {{all}} numbers {{left}} are left.",
+          "all": "{{guess}} is possible, and no number is ruled out yet. But they are no longer equally likely.",
+          "left": "{{guess}} is possible, but of {{all}} numbers only {{left}} are left. They are too few to open the safe, and yet they already know something."
+        }
+      },
+      "locks": {
+        "title": "The same with padlocks",
+        "hint": "A cabinet with many padlocks can do it too: it opens only once enough people are there with their keys. Count what that takes.",
+        "caption": "Each column is a padlock, each row a person; filled means they have the key. Every group that is one person short is one key short.",
+        "people": "People",
+        "needed": "So many open it",
+        "needed_hint": "So many people must be there, no matter which.",
+        "locks_tile": "Padlocks",
+        "keys_tile": "Keys each",
+        "shares_tile": "Shares each"
+      },
+      "model": {
+        "intro": "Adi Shamir described this way in 1979. The people are called 1 to 5 and stand in a line; the safe stands at 0. A curve that begins at the secret number passes over them all, and each person is given the height of the curve at their place.",
+        "share": "The share of person x: the number S, plus two numbers drawn by chance, one multiplied by x, one by x · x, and of that the remainder on dividing by the prime p. With 71 and 18 and p = 101, 37 becomes the shares 25, 49, 8, 3 and 34.",
+        "open": "Three points fix such a curve. This formula works out its beginning straight from three places and three shares. A fraction here means: times the number that takes the place of dividing when one reckons with remainders.",
+        "two": "And with two? For every curve through two points there are others through the same points: one for each number c. At the safe they lie c · x₁ · x₂ apart. As c runs from 0 to p − 1, with remainders each of the p numbers comes up exactly once. That is why two shares say nothing.",
+        "plain": "Without remainders c has to be a whole number, and the possible numbers lie x₁ · x₂ apart. So persons 2 and 4 give away that only every eighth number will do: 12 of 101. Person 2 alone already tells whether the number is even.",
+        "locks": "With padlocks: every group of k − 1 people must be kept out by a padlock to which all the others have the key. For three of five that is 10 padlocks and 6 keys each. Shamir’s paper begins with six of eleven: 462 padlocks and 252 keys each.",
+        "to_padlock": "A lock made of numbers that anybody can press shut and only one person can open:",
+        "to_keys": "How two people agree on a secret while everybody listens:"
+      },
+      "symbols": {
+        "y": "share of person x",
+        "x": "the person’s place, 1 to 5",
+        "S": "the safe’s number",
+        "a": "two whole numbers from 0 to p − 1, drawn by chance",
+        "p": "a prime larger than every number: 101 or 1613",
+        "mod": "the remainder on dividing by p",
+        "xs": "places of the three people",
+        "ys": "their shares",
+        "S2": "another number that agrees just as well",
+        "c": "a whole number from 0 to p − 1",
+        "xs2": "places of the two people",
+        "N": "number of padlocks",
+        "K": "keys each person carries",
+        "n": "people",
+        "k": "so many must be there",
+        "binom": "in how many ways k can be chosen out of n",
+        "b": "the number one divides by, no multiple of p"
+      },
+      "computed": {
+        "way": "All numbers are whole, and after every step only the remainder on dividing by p counts. Because p is a prime, every division comes out, except by 0.",
+        "divide": "Instead of dividing by b one multiplies by the number that together with b leaves the remainder 1. A theorem by Fermat names it: b to the power p − 2. With p = 101 a third is 34, since 3 · 34 = 102.",
+        "example": "By hand for persons 2, 4 and 5: the formula’s three fractions are 10/3, −5 and 8/3, so with remainders 37, 96 and 70. 37 · 49 + 96 · 3 + 70 · 34 = 4481, and on dividing by 101 that leaves the remainder 37.",
+        "count": "For the strip every number is tested on its own: is there a curve that begins there, goes through all the shares and may have been drawn? Without remainders this page assumes that there, too, numbers from 0 to p − 1 are drawn and that everybody knows it.",
+        "left_out": "Not included is a guard against wrong shares: if person 5 says 35 instead of 34 here, the number 6 comes out instead of 37, and three people notice only that the safe stays shut. Also, the number stands whole in one place once when it is dealt out and once when it is put together. And the curves here are drawn as well as a demonstration needs."
+      },
+      "sweet": {
+        "fan": "Any number of such curves go through two points, and at the safe they arrive at every height. So whoever knows two points can think of a fitting curve for every number. The third point lies on only one of them.",
+        "caption": "The filled points are known. Curves from every height go through them; nine are shown. The open point of person 5 picks the one from 37. A flatter curve than above, so that all of it fits into the picture.",
+        "roll": "So that really no number is favoured, one reckons with remainders. The numbers then lie as on a roll: after 100 comes 0 again. Each of the 101 numbers has equally many curves, and two people know just as little as someone with no share at all.",
+        "use": "Shamir proposed this for companies where three signatures are needed: any three shares will do, and whoever is to have more weight is given several. Today the key to a password store, for example, is split up in this way."
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretshare": {
+          "share": {
+            "title": "The share 329",
+            "setting": "Number 1234, p = 1613, with remainders; person 2 is there.",
+            "reads": "The share of person 2 in the English Wikipedia’s example.",
+            "why": "Tests the dealing out with remainders."
+          },
+          "back": {
+            "title": "Three shares give 1234",
+            "setting": "The same number without remainders; persons 2, 4 and 5 are there.",
+            "reads": "The number that three shares give.",
+            "why": "Tests the putting together on Wikipedia’s three points 1942, 3402 and 4414."
+          },
+          "every": {
+            "title": "Two know nothing: 101 of 101",
+            "setting": "Number 37, p = 101, with remainders; persons 2 and 4 are there.",
+            "reads": "How many numbers are still possible after two shares.",
+            "why": "Tests Shamir’s statement: for every number from 0 to p − 1 there is exactly one curve through the known points."
+          },
+          "even": {
+            "title": "Without remainders: only even numbers",
+            "setting": "Number 1234 without remainders; only person 2 is there.",
+            "reads": "How many of the 1613 numbers are still possible after one share.",
+            "why": "Tests the leak Wikipedia describes: a single share gives away that the number is even.",
+            "step": "S = 1942 − 2a₁ − 4a₂ is always even. With a₂ = 0 and a₁ from 165 to 971 every even number from 0 to 1612 already comes up; that makes 807."
+          },
+          "twelve": {
+            "title": "Without remainders: 12 of 101",
+            "setting": "Number 37, p = 101, without remainders; persons 2 and 4 are there.",
+            "reads": "How many numbers are still possible after two shares.",
+            "why": "Tests the page’s counting by going through every pair a₁, a₂ from 0 to 100.",
+            "step": "The shares are 251 and 609. Counted are the numbers that satisfy both equations with the same a₁ and a₂: 5, 13, 21 and so on up to 93, always 2 · 4 = 8 further."
+          },
+          "locks": {
+            "title": "462 padlocks",
+            "setting": "Eleven people, six of whom open the cabinet.",
+            "reads": "The number of padlocks at the beginning of Shamir’s paper.",
+            "why": "Tests the counting of the groups that must lack a key."
+          }
+        }
+      },
+      "symbols": {
+        "secretshare_y": "share of person x",
+        "secretshare_x": "the person’s place",
+        "secretshare_S": "the safe’s number",
+        "secretshare_ys": "shares of persons 2, 4 and 5",
+        "secretshare_N": "numbers still possible",
+        "secretshare_p": "prime, here 101",
+        "secretshare_a": "the two numbers drawn, whole and from 0 to p − 1",
+        "secretshare_locks": "padlocks: so many groups of five there are among eleven"
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "beerfoam": {
+      "view_foam": "Söröspohár habbal, mellette a hab hat percen át mért magassága és a választott szabály görbéje",
+      "view_halves": "A három sör habmagassága hat percen át, olyan tengelyen, amelyen minden feleződés egyforma lépés",
+      "at": {
+        "mug": "Frissen töltött sör egyenes falú pohárban, 14–17 cm magas habbal. A hab süllyed, és egy idő után a fele eltűnt.",
+        "guess": "Előbb tippeljen: ugyanennyi idő múlva az egész eltűnik, vagy csak a maradék fele? A pontok három sörből származnak, amelyeket Arnd Leike müncheni fizikus mért meg. Ezért kapta 2002-ben a fizikai Ig Nobel-díjat."
+      },
+      "play": {
+        "title": "Fektesse a görbét a pontokra",
+        "hint": "Válasszon sört és szabályt, és állítsa be, mikorra tűnik el a hab fele. A pontok mért értékek, a görbe számított.",
+        "best": "Legjobb görbe",
+        "beer": "Sör",
+        "beer_erdinger": "Erdinger",
+        "beer_augustiner": "Augustiner",
+        "beer_budvar": "Budvar",
+        "law": "Egyenlő idő alatt eltűnik",
+        "law_halves": "mindig a fele",
+        "law_same": "mindig ugyanannyi",
+        "half": "A fele eltűnt ennyi idő után",
+        "half_hint": "Másodpercben (s). A „Legjobb görbe” azt az értéket keresi, amely a legközelebb jut a mért pontokhoz.",
+        "time": "A kezdet óta eltelt idő",
+        "time_hint": "Másodpercben (s), 360-ig. Eddig tartott a mérés.",
+        "caption": "A pohár és a grafikon léptéke azonos, csak a hab alatti sör rövidebb. Kis pontok: mért értékek hibasávval. A nagy pont a pohárban lévő habot mutatja. 1/2, 1/4, 1/8: ennyi marad a szabály szerint. A buborékok csak rajzok. Hat perc tizenkét másodperc alatt telik el.",
+        "height_tile": "Habmagasság",
+        "left_tile": "Megmaradt",
+        "misfit_tile": "Eltérés, χ²",
+        "misfit_note": "8 és 18 között lenne jó",
+        "tau_tile": "Élettartam, τ",
+        "gone_tile": "Minden eltűnt ennyi után",
+        "status": {
+          "now": "{{time}} s után a szabály szerint {{height}} cm hab marad; kezdetben {{start}} cm volt.",
+          "best": "Ez a szabály nem juthat közelebb a pontokhoz, és összhangban van a méréssel: χ² = {{misfit}}.",
+          "best_poor": "Ez a szabály nem juthat közelebb a pontokhoz. χ² = {{misfit}} mellett mégis jobban eltér, mint amit a mérési hibák alapján várnánk.",
+          "good": "A görbe összhangban van a méréssel, de még kicsit közelebb juthatna: χ² = {{misfit}}.",
+          "poor": "A görbe elkerüli a pontokat: χ² = {{misfit}}. Egy másik idő jobban illik."
+        }
+      },
+      "chart": {
+        "height": "A hab magassága, cm",
+        "time": "Idő, min"
+      },
+      "sweet": {
+        "answer": "A jobbik szabály szerint nincs rögzített vége, csak felezési ideje. A kísérletben, 19 °C-on, ez az Erdinger Weissbiernél nagyjából 191 másodperc volt, a Budweiser Budvarnál 116, az Augustinerbräunál 85. Hat perc után a 17 cm-ből 5,2 maradt, a másik kettő 14 cm-éből 0,9 és 0,7.",
+        "why": "Ami egy másodperc alatt eltűnik, az nem állandó mennyiség, hanem a maradék állandó hányada: a sok hab sokat veszít, a kevés keveset. Ha mindig ugyanannyi tűnne el, kétszer annyi idő után semmi sem maradna. Ez az egyenes mindhárom sört egyértelműen elhibázza.",
+        "caption": "Ezen a tengelyen minden feleződés egyforma lépés, és a feleződés szabálya egyenessé válik. Pontok: mért értékek hibasávval, amely az alsó szélen véget ér. Egyenesek: a feleződés legjobb szabálya mindegyik sörre.",
+        "end": "Nem megy pontosan óramű szerint. A Budvar habja két perc alatt 14-ről 7 cm-re süllyedt, a következő kettőben 3,5-re. Újabb két perc múlva 1,75 cm-nek kellett volna lennie; 0,9-et mértek, 0,4-es hibával. Az utolsó maradék tehát inkább gyorsabban tűnt el.",
+        "dice": "Ugyanez a szabály érvényes az atommagokra, és a kockákra is, ha minden dobás után elvesszük a hatosokat. Ott abból következik, hogy sem az atommag, sem a kocka nem öregszik. A hab buborékai öregszenek, a faluk vékonyodik. Hogy a szabály ilyen jól illik a sörre, azt mérték, nem levezették:"
+      },
+      "model": {
+        "measured": "Leike egy 7,2 cm átmérőjű, egyenes falú korsót töltött meg frissen felbontott palackból, és hat perc alatt 15-ször olvasta le a hab magasságát. Az Erdinger értékei hét kísérlet átlagai, a többié négy-négyé. Az óra akkor indul, amikor a hab már süllyed.",
+        "share_reads": "Minél magasabb a hab, annál gyorsabban süllyed: minden másodpercben ugyanakkora hányad vész el.",
+        "halves_reads": "Ebből következik a feleződés szabálya: minden felezési idő után eltűnt a maradék fele. A τ élettartam után 37 % marad.",
+        "line": "Összehasonlításul az egyszerűbb feltevés, hogy minden másodpercben ugyanannyi hab tűnik el:",
+        "line_reads": "A magasság egyenes mentén csökken. A felezési idő kétszerese után semmi sem marad, és ez így is marad.",
+        "causes": "Hogy miért tűnik el a hab, azt egyik szabály sem mondja meg. A buborékok között folyadék csurog lefelé, a falak elvékonyodnak, és a buborékok összeolvadnak. Emellett gáz vándorol a kis buborékokból a nagyokba, mert a kicsikben nagyobb a nyomás. Mindkettő lassítható, de meg nem állítható.",
+        "soda": "A sörhab percekig tart, mert a malátából származó fehérjék megtámasztják a buborékok falát: ahol a fal elvékonyodik, oda folyadék áramlik vissza. Az üdítő és a pezsgő is gyöngyözik, de a habjuk gyorsan eltűnik. Róluk itt nincs mérés."
+      },
+      "computed": {
+        "search": "Hogy egy görbe illik-e, azt a χ² eltérés mondja meg. Ez az oldal kiszámítja, és felezéssel megkeresi azt az időt, amelynél a legkisebb.",
+        "misfit_reads": "Minden pont távolsága a görbétől, a saját hibájához mérve, négyzetre emelve és a kezdet utáni 14 pontra összeadva. A hibával egyenlő távolság 1-nek számít. Egy illesztett számmal nagyjából 13 várható; 8 és 18 között jó.",
+        "results": "A feleződés szabályával az oldal χ² = 11,1, 12,5 és 24,4 értéket talál az Erdingerre, az Augustinerre és a Budvarra, az egyenessel 129, 86 és 161 értéket. Ezek Leike saját értékei. Az egyenes kiesik. A Budvarnál a feleződés szabálya is határeset: ekkora vagy nagyobb eltérés véletlenül csak az esetek nagyjából 3 %-ában fordulna elő. Három sörnél viszont könnyebben megesik, hogy az egyiket eléri; Leike ezért mindhárommal összeegyeztethetőnek tartotta a szabályt.",
+        "pattern": "Az eltérések nem is keverednek jól. Az Erdingernél a kezdet utáni első kilenc pont a legjobb görbe alatt van, az utolsó öt fölötte. Ez részben abból ered, hogy minden pont ugyanazokból a kísérletekből származik, és együtt lehetnek túl magasan vagy túl alacsonyan.",
+        "other": "Egy brémai csoport, Sauerbrei, Hass és Plath 2006-ban szintén sörhabot mért, és ellentmondott: a hab nem egyszerű exponenciális függvényt követ. A csökkenésben két folyamatot látnak: a folyadék lecsurog, és a buborékok átrendeződnek. A munkájuknak csak az összefoglalóját tudtuk elolvasni, ezért az oldal nem rajzolja meg a görbéjüket.",
+        "left_out": "Kimaradt: az első másodpercek, amikor a hab még emelkedik, a pohár alakja és tisztasága, a töltés módja és a sör kora. Egyetlen, 11 °C-on végzett mérés az Erdingernél 276 helyett 255 s élettartamot adott, 14 s hibával. A felezési idő semmit sem mond arról, milyen jó egy sör."
+      },
+      "symbols": {
+        "h": "a hab magassága",
+        "t": "a kezdet óta eltelt idő",
+        "h0": "magasság a kezdetkor, mért érték",
+        "half": "felezési idő: utána a fele eltűnt",
+        "tau": "élettartam: utána 37 % marad",
+        "chi": "a görbe eltérése a pontoktól",
+        "mi": "az i-edik pont mért magassága",
+        "hi": "a görbe magassága e pont idejében",
+        "sigma": "e mérés hibája"
+      }
+    },
+    "checks": {
+      "cases": {
+        "beerfoam": {
+          "erdinger": {
+            "title": "Erdinger: 276 s élettartam",
+            "setting": "Erdinger, mindig a fele, a fele eltűnt 191 s után.",
+            "reads": "A legjobb görbe élettartama ugyanaz, mint Leikénél. A hab fele tehát nagyjából 191 s után tűnt el.",
+            "why": "Együtt ellenőrzi az átvett mérési értékeket, a szabályt és a legjobb görbe keresését."
+          },
+          "budvar": {
+            "title": "Budvar: 168 s élettartam",
+            "setting": "Budvar, mindig a fele, a fele eltűnt 116 s után.",
+            "reads": "Az oldal 167,6 s-ot talál; Leike egész másodperceket ad meg.",
+            "why": "Ugyanezt ellenőrzi egy olyan sörön, amelynek pontjai kevésbé illenek a szabályra."
+          },
+          "misfit": {
+            "title": "Budvar: 24,4 eltérés",
+            "setting": "Budvar, mindig a fele, a fele eltűnt 116 s után.",
+            "reads": "Ennél kisebb nem lehet az eltérés. Nagyjából 13 lenne várható.",
+            "why": "Ellenőrzi a mind a 14 pontra vett összeget a hibáikkal."
+          },
+          "straight": {
+            "title": "Erdinger: az egyenes elkerüli a pontokat",
+            "setting": "Erdinger, mindig ugyanannyi, a fele eltűnt 207 s után.",
+            "reads": "Még a legjobb egyenes eltérése is 129, a várhatónak nagyjából a tízszerese.",
+            "why": "Ellenőrzi a második szabályt, azzal a hellyel együtt, ahol már nincs hab."
+          },
+          "six_minutes": {
+            "title": "Erdinger hat perc után: 4,6 cm",
+            "setting": "Erdinger, mindig a fele, a fele eltűnt 191 s után, idő 360 s.",
+            "reads": "A szabály szerint 4,60 cm marad. 5,2 cm-t mértek, 0,5-ös hibával.",
+            "why": "Ellenőrzi, hogy a feleződés szabálya ugyanaz, mint Leike képlete az exponenciális függvénnyel.",
+            "step": "Leike képletébe τ = 191 s / ln 2 = 275,6 s kerül: 17 cm · e a −(360 / 275,6) hatványon = 4,60 cm."
+          },
+          "line_height": {
+            "title": "Budvar az egyenesen: 3,5 cm 200 s után",
+            "setting": "Budvar, mindig ugyanannyi, a fele eltűnt 133 s után, idő 200 s.",
+            "reads": "Az egyenes szerint 3,47 cm marad.",
+            "why": "Az egyenest olyan pontban ellenőrzi, amely nem a fele.",
+            "step": "2 · 133 = 266 s után minden eltűnt, tehát másodpercenként 14 / 266 = 0,0526 cm tűnik el. 200 s alatt ez 10,53 cm, marad 3,47 cm."
+          }
+        }
+      },
+      "symbols": {
+        "beerfoam_h": "a hab magassága",
+        "beerfoam_t": "a kezdet óta eltelt idő",
+        "beerfoam_h0": "magasság a kezdetkor, mért érték",
+        "beerfoam_half": "felezési idő: utána a fele eltűnt",
+        "beerfoam_tau": "élettartam: utána 37 % marad",
+        "beerfoam_chi": "a görbe eltérése a pontoktól",
+        "beerfoam_mi": "az i-edik pont mért magassága",
+        "beerfoam_hi": "a görbe magassága e pont idejében",
+        "beerfoam_sigma": "e mérés hibája"
+      }
+    }
+  }
+}

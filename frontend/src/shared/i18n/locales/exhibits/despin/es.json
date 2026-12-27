@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "despin": {
+      "at": {
+        "spin": "Las últimas etapas de los cohetes suelen girar en vuelo como una peonza para mantener la dirección. Después también gira el satélite que llevan en la punta, y a menudo más rápido de lo que le conviene.",
+        "weights": "Un freno sencillo no necesita toberas ni combustible: alrededor del satélite hay dos cuerdas enrolladas, con un peso en cada una. Al soltarlos, los pesos salen hacia fuera, las cuerdas se desenrollan y al final se desenganchan. Los ingenieros espaciales lo llaman yoyó.",
+        "you": "Aquí usted decide la longitud de las cuerdas. Al principio miden 3 m, y después el satélite sigue girando despacio. ¿Qué longitud lo detiene? ¿Y hace falta otra si gira el doble de rápido?"
+      },
+      "view_scene": "El satélite de frente con dos pesos en sus cuerdas; al lado, el satélite ampliado, su giro y la longitud de cuerda libre",
+      "view_spin": "El giro del satélite desde que se sueltan los pesos hasta poco después de desengancharse",
+      "view_cords": "El giro que queda al final según la longitud de las cuerdas, para tres giros iniciales",
+      "play": {
+        "title": "Detenga el satélite",
+        "hint": "Los pesos están sujetos al satélite y se sueltan al empezar. Cada cambio vuelve a enrollar las cuerdas. Un signo menos delante del giro significa: al revés.",
+        "rpm_unit": "rpm",
+        "scene_spin": "Giro del satélite",
+        "scene_free": "Longitud libre de cada cuerda",
+        "scene_slower": "Mostrado {{times}} veces más lento",
+        "scene_real": "Mostrado en tiempo real",
+        "to_end": "Hasta desenganchar",
+        "set_stop": "Ajustar las cuerdas",
+        "caption": "A la izquierda, el satélite y las cuerdas están a escala; solo los pesos se dibujan más grandes de lo que son. A la derecha, el satélite ampliado, con lo que queda de las cuerdas enrolladas.",
+        "cord": "Longitud de cada cuerda",
+        "cord_hint": "Si son demasiado cortas, el satélite sigue girando. Si son demasiado largas, acaba girando al revés.",
+        "spin": "Giro al principio",
+        "spin_hint": "Más rápido significa que todo ocurre más rápido. La longitud adecuada no cambia.",
+        "weight": "Cada uno de los dos pesos",
+        "weight_hint": "Unos pesos mayores necesitan cuerdas más cortas.",
+        "inertia": "Momento de inercia del satélite",
+        "inertia_hint": "Lo que cuesta hacer girar el satélite y detenerlo. Crece con su masa y con lo lejos del eje que esté.",
+        "radius": "Radio del satélite",
+        "radius_hint": "La distancia al eje a la que están enrolladas las cuerdas.",
+        "stop_tile": "Cuerda que lo detiene",
+        "left_tile": "Giro al final",
+        "unwound_tile": "Giro al salir el último tramo de cuerda",
+        "release_tile": "Tiempo hasta desengancharse",
+        "speed_tile": "Velocidad de los pesos al final",
+        "momentum_tile": "Momento angular en los pesos",
+        "energy_tile": "Energía en los pesos",
+        "windings_tile": "Vueltas de cada cuerda",
+        "status": {
+          "wound": "Las cuerdas están enrolladas y el satélite gira a {{now}} rpm.",
+          "unwinding": "Hay {{free}} m libres de cada cuerda. Giro del satélite: {{now}} rpm.",
+          "swinging": "Las cuerdas están desenrolladas y se abren hacia fuera. Giro del satélite: {{now}} rpm.",
+          "still": "Las cuerdas se han desenganchado y el satélite está quieto.",
+          "onward": "Las cuerdas se han desenganchado y el satélite sigue girando a {{left}} rpm. Eran demasiado cortas para detenerlo.",
+          "backwards": "Las cuerdas se han desenganchado y el satélite gira al revés a {{left}} rpm. Eran demasiado largas para detenerlo."
+        }
+      },
+      "chart": {
+        "spin": "Giro del satélite, rpm",
+        "time": "Tiempo hasta",
+        "spin_caption": "Hasta la primera línea discontinua las cuerdas se desenrollan, hasta la segunda se abren hacia fuera y luego se desenganchan. La línea vertical continua marca el instante mostrado arriba.",
+        "cord": "Longitud de cuerda hasta",
+        "cords_caption": "Tres giros al principio, tres curvas para el giro al final. Todas pasan por cero en 4,00 m."
+      },
+      "sweet": {
+        "same": "Al final cada peso está a 4 m de cuerda y 0,5 m de radio del eje, 4,5 m en total. Un kilogramo a esa distancia tiene un momento de inercia de 1 kg por (4,5 m)², es decir, 20,25 kg·m². Es justo lo que tenía todo al principio: 20 el satélite y 0,25 los pesos pegados a él. Si los pesos dan vueltas allí fuera tan rápido como antes giraba el satélite, llevan todo el impulso y toda la energía. Para el satélite no queda nada.",
+        "film": "En todo esto no ha aparecido ningún giro concreto. Si el satélite gira el doble de rápido, en el modelo la misma película pasa el doble de rápido, y al final el satélite vuelve a quedar quieto. Con 30, 60 o 120 rpm, 4 m de cuerda lo detienen.",
+        "miss": "Con 10 cm de cuerda de más acaba girando al revés a 1,3 rpm después de 60 rpm. En el espacio, lo más delicado es el momento de inercia: si queda combustible en la etapa del cohete, no se conoce con exactitud, y queda algo de giro."
+      },
+      "model": {
+        "kept": "Nada hace girar el satélite desde fuera y, en el modelo, nada roza. Por eso dos magnitudes no cambian si se cuentan juntos el satélite y los pesos: el momento angular, es decir, el impulso del giro, y la energía cinética.",
+        "both": "Arriba, el momento angular; abajo, el doble de la energía cinética: a la izquierda, en el instante en que las cuerdas estiradas se desenganchan; a la derecha, antes de soltar.",
+        "still": "Buscamos un satélite quieto al final, o sea, ω = 0. Si entonces se divide el cuadrado de la línea de arriba por la de abajo, desaparecen ω₀ y v.",
+        "cord": "La cuerda que lo detiene depende del momento de inercia, de los pesos y del radio. El giro inicial no aparece.",
+        "numbers": "Para el satélite con que empieza esta página: 20 kg·m² entre 1 kg, más (0,5 m)², son 20,25 m². Así λ = 4,5 m, y la cuerda mide 4 m. Desde 60 rpm, los pesos salen entonces a 28,3 m/s.",
+        "unwinding": "Así se frena el satélite mientras las cuerdas se desenrollan. La cuerda libre se alarga a ritmo constante.",
+        "last": "Con 4 m de cuerda todo está desenrollado tras 1,27 segundos, y el satélite aún gira a 7,0 rpm. Los pesos solo se llevan el resto cuando las cuerdas se abren hacia fuera: tras 1,51 segundos está quieto.",
+        "dawn": "En la sonda Dawn, en 2007, eran dos cables de 12,15 m con 1,44 kg en el extremo de cada uno. De 46 rpm hicieron 3 rpm en sentido contrario. A los 4 segundos estaban desenrollados, escribe el Jet Propulsion Laboratory de la NASA.",
+        "to_platform": "Quien se inclina hacia fuera en la plataforma giratoria también gira más despacio, pero conserva el impulso:",
+        "to_reactionwheel": "Una rueda en el interior puede absorber el impulso sin que nada salga volando:",
+        "to_explorer": "Lo que puede pasarle a un satélite que sigue girando:"
+      },
+      "computed": {
+        "system": "Mientras las cuerdas se desenrollan hay fórmulas cerradas, también para el ángulo del satélite. Después cada cuerda se abre alrededor del punto en que está fijada. El ángulo u dice cuánto: a 0 toca el satélite como una tangente, a 90° apunta recta hacia fuera.",
+        "swing": "El momento angular y la energía dan juntos las dos velocidades de giro para cada ángulo u. Solo el tiempo se calcula en 60 pasos, con el método de Runge y Kutta.",
+        "sources": "El modelo es el de J. V. Fedor, de la NASA, de 1961. Su ejemplo, el satélite S-30, debía pasar de 450 a 100 rpm. Con sus números esta página llega a 100,8, porque él usó una fórmula simplificada y un peso redondeado. Si al final quedan menos de 0,05 rpm, la página dice que está quieto.",
+        "left_out": "Se dejan fuera la masa de las cuerdas (Fedor cuenta un tercio con los pesos), el aire, el rozamiento, un satélite que se tambalea, el combustible que chapotea y la técnica de los ganchos. Se supone que las dos cuerdas se desenganchan justo cuando apuntan rectas hacia fuera."
+      },
+      "symbols": {
+        "I": "momento de inercia del satélite sin los pesos",
+        "m": "masa de los dos pesos juntos",
+        "a": "radio del satélite",
+        "ell": "longitud de cada cuerda",
+        "omega0": "velocidad de giro del satélite al principio",
+        "omega": "velocidad de giro del satélite",
+        "v": "velocidad de los pesos al desengancharse",
+        "lambda": "distancia al eje a la que los pesos tienen todo el impulso",
+        "l": "longitud libre de la cuerda",
+        "t": "tiempo desde que se sueltan",
+        "u": "ángulo entre la cuerda y la tangente",
+        "s": "velocidad de giro de la cuerda respecto al satélite",
+        "k": "abreviatura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "despin": {
+          "stop_cord": {
+            "title": "4 m de cuerda lo detienen",
+            "setting": "60 rpm, cuerdas de 4 m, pesos de 0,5 kg cada uno, momento de inercia 20 kg·m², radio 0,5 m.",
+            "reads": "La ecuación de Fedor para la longitud de la cuerda, con giro nulo al final.",
+            "why": "Comprueba la longitud de la que trata esta página. La fórmula no contiene ningún giro inicial."
+          },
+          "unwound": {
+            "title": "Todo desenrollado: aún 7,03 rpm",
+            "setting": "60 rpm, cuerdas de 4 m, pesos de 0,5 kg cada uno, momento de inercia 20 kg·m², radio 0,5 m.",
+            "reads": "La fórmula de Fedor para el desenrollado, para toda la cuerda.",
+            "why": "Comprueba el primer tramo por separado: antes de que las cuerdas se abran hacia fuera, el satélite todavía no está quieto."
+          },
+          "s30": {
+            "title": "El satélite S-30: de 450 a 100 rpm",
+            "setting": "450 rpm, cuerdas de 206 pulgadas (5,23 m), los dos pesos juntos 0,151 libras (68,5 g), momento de inercia 2,5 slug·ft² (3,39 kg·m²), radio 1,25 pies (0,381 m).",
+            "reads": "La velocidad de giro deseada al final, 10π/3 rad/s, en vueltas por minuto.",
+            "why": "Compara con el ejemplo calculado de la NASA. La página llega a 100,8. Se admite un 2 %, porque Fedor leyó un valor en una curva, simplificó la fórmula y redondeó el peso."
+          },
+          "too_fast": {
+            "title": "Un 26 % de más al principio, un 26 % de más al final",
+            "setting": "Como S-30, pero con 567 en vez de 450 rpm.",
+            "reads": "El giro deseado al final, por el real entre el deseado al principio.",
+            "why": "Comprueba que un error al principio aparece en la misma proporción al final. Explorer XII giraba así de rápido: 189 en vez de 150 rpm. Por eso cero sigue siendo cero. Se admite un 2 %, como en S-30.",
+            "step": "De Explorer XII, Fedor solo da los giros al principio y dice que el error aparece en la misma proporción al final. Aquí ese error se traslada a S-30: 100 rpm · 189/150 = 126 rpm."
+          },
+          "dawn": {
+            "title": "Dawn: desenrollado a los 4 segundos",
+            "setting": "46 rpm, cables de 12,15 m, pesos de 1,44 kg cada uno, radio 0,61 m, momento de inercia 411 kg·m².",
+            "reads": "La longitud de los cables, dividida por el radio por la velocidad de giro.",
+            "why": "Compara con una sonda real: el modelo da 4,13 s, un 3,4 % más. El radio es supuesto, es el del motor cohete Star 48. El momento de inercia no estaba en ninguna fuente; 411 es el valor que da en el modelo las 3 rpm al revés, y no cuenta para el tiempo. Se admite un 10 %, porque «4 segundos» está redondeado."
+          },
+          "speed": {
+            "title": "Los pesos salen a 28,3 m/s",
+            "setting": "60 rpm, cuerdas de 4 m, pesos de 0,5 kg cada uno, momento de inercia 20 kg·m², radio 0,5 m.",
+            "reads": "La velocidad de giro al principio, por la raíz de todo el momento de inercia entre la masa de los pesos.",
+            "why": "Comprueba que toda la energía está en los pesos cuando el satélite queda quieto. Son 4,5 m por la velocidad de giro de 60 rpm.",
+            "step": "Fedor escribe la conservación de la energía. Si el satélite está quieto al final, su parte desaparece, y ½·m·v² es igual a toda la energía del principio, ½·(I + m·a²)·ω₀²."
+          }
+        }
+      },
+      "symbols": {
+        "despin_I": "momento de inercia del satélite sin los pesos",
+        "despin_m": "masa de los dos pesos juntos",
+        "despin_a": "radio del satélite",
+        "despin_ell": "longitud de cada cuerda",
+        "despin_omega0": "velocidad de giro del satélite al principio",
+        "despin_v": "velocidad de los pesos al desengancharse",
+        "despin_lambda": "distancia al eje a la que los pesos tienen todo el impulso",
+        "despin_omega_end": "velocidad de giro del satélite cuando la cuerda está toda desenrollada",
+        "despin_omega_f": "velocidad de giro del satélite tras soltarse las cuerdas",
+        "despin_n0": "giro deseado al principio",
+        "despin_n": "giro real al principio",
+        "despin_nf": "giro deseado al final",
+        "despin_nr": "giro real al final",
+        "despin_T": "tiempo hasta que las cuerdas están desenrolladas"
+      }
+    }
+  }
+}

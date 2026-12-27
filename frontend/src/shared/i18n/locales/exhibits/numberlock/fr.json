@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "numberlock": {
+      "view_lock": "Le cadenas à combinaison : des disques à encoche côte à côte, au-dessus le verrou et ses dents",
+      "view_chart": "Probabilité d’avoir trouvé le code après tant d’essais, pour les deux cadenas",
+      "at": {
+        "lock": "Sur l’axe du cadenas se trouvent des disques, chacun avec une encoche à un endroit différent. Au-dessus repose un verrou muni de dents. Il ne s’enfonce que lorsque toutes les encoches sont en même temps sous les dents : le cadenas est alors ouvert.",
+        "here": "Tournez les molettes à la main ou laissez une machine essayer tous les codes dans l’ordre. Prenez ensuite un cadenas qui dit de chaque molette si elle est bien placée."
+      },
+      "play": {
+        "title": "Tourner et essayer",
+        "hint": "Chaque paire de flèches tourne une molette. Lancez la machine : elle essaie un code après l’autre, en accéléré. Le dé tire un nouveau code.",
+        "draw": "Nouveau code",
+        "up": "Molette {{wheel}} en avant",
+        "down": "Molette {{wheel}} en arrière",
+        "way": "Le cadenas répond",
+        "ways": {
+          "whole": "pour toutes à la fois",
+          "wheels": "pour chaque molette"
+        },
+        "way_hint": {
+          "whole": "Il dit seulement « ouvert » ou « fermé », comme un cadenas idéal.",
+          "wheels": "Un cadenas imaginaire : une coche apparaît sous chaque molette bien placée."
+        },
+        "housing": "Boîtier",
+        "housings": {
+          "glass": "transparent",
+          "shut": "fermé"
+        },
+        "wheels": "Molettes",
+        "wheels_hint": "Combien de disques à encoche se trouvent sur l’axe.",
+        "positions": "Positions par molette",
+        "positions_hint": "Sur les valises et les vélos, le plus souvent dix chiffres. Le repère à 40 : c’est tout ce que l’on distingue sur certaines serrures de coffre à 100 graduations.",
+        "try_s": "Durée d’un essai",
+        "try_hint": "Une hypothèse, pas une mesure. Les durées ci-dessous croissent en proportion.",
+        "settings": "codes possibles",
+        "bits": "questions oui-non dans le code",
+        "whole_mean": "essais en moyenne, toutes à la fois",
+        "whole_time": "cela dure",
+        "wheels_mean": "essais en moyenne, molette par molette",
+        "wheels_time": "cela dure, molette par molette",
+        "safe_most": "serrure de coffre selon Blaze, au plus",
+        "units": {
+          "s": "s",
+          "min": "min",
+          "h": "h",
+          "days": "jours",
+          "years": "ans",
+          "million": "millions"
+        },
+        "caption": "Les disques sont posés côte à côte ; dans le cadenas, ils sont l’un derrière l’autre. Un tiret désigne une molette entre deux chiffres, un point une molette qui tourne trop vite.",
+        "caption_shut": "De l’extérieur, on ne voit que les chiffres et si le verrou s’est enfoncé.",
+        "caption_wide": "Les encoches sont dessinées plus larges qu’elles ne le sont.",
+        "status": {
+          "no": "Fermé. Ce cadenas n’en dit pas plus.",
+          "told": "Fermé. Le cadenas révèle : molettes bien placées, {{right}} sur {{all}}.",
+          "open": "Ouvert : les {{all}} encoches sont sous les dents.",
+          "trying": "Essai {{tries}} sur {{most}} au plus : fermé.",
+          "found": "Ouvert à l’essai {{tries}}. La moyenne sur tous les codes est de {{mean}}, le maximum de {{most}}."
+        }
+      },
+      "scene": {
+        "open": "ouvert",
+        "closed": "fermé"
+      },
+      "chart": {
+        "tries": "essais",
+        "whole": "toutes à la fois",
+        "wheels": "molette par molette",
+        "caption": "Probabilité d’avoir trouvé un code tiré au sort après tant d’essais. Chaque pas vers la droite multiplie les essais par dix ou plus ; le point est la machine."
+      },
+      "model": {
+        "intro": "Le cadenas ne compare aucun chiffre. Il vérifie une seule chose : si, dans la rangée de disques, une encoche se trouve sous chaque dent. Avec un cadenas idéal, qui n’a pas le code ne peut que les essayer tous.",
+        "settings": "Chaque molette de plus multiplie les codes possibles : quatre molettes à dix chiffres en ont 10 000.",
+        "mean": "Un code tiré au sort se trouve aussi souvent à chaque place de la suite. Il faut donc en moyenne un peu plus de la moitié des essais : 5000,5 sur 10 000. À 2 s par essai, valeur supposée, cela fait 2,8 h.",
+        "told_intro": "Voici maintenant le cadenas imaginaire qui répond pour chaque molette. On peut régler une molette après l’autre.",
+        "told": "Les molettes ne se multiplient plus, elles s’additionnent : 40 essais au plus, 22 en moyenne. À 2 s par essai, cela fait 44 s.",
+        "bits": "Voilà combien de questions oui-non contient le code si tous sont également probables : 13,3 pour quatre chiffres. Un « non » du cadenas entier n’en résout presque aucune, car il n’élimine qu’un code sur 10 000.",
+        "real": "Les serrures mécaniques réelles se situent entre les deux. Matt Blaze explique pourquoi dans son étude sur les serrures de coffre : aucun disque n’est parfaitement rond et chaque pièce a un peu de jeu. La serrure trahit donc un peu chacune de ses molettes. Pour une serrure de coffre courante, il donne une limite :",
+        "safe": "Selon Blaze, ce nombre d’essais suffit au plus lorsque chaque molette se trahit et qu’il reste seulement à savoir quel nombre va avec quelle molette. Pour 3 molettes à 66 positions distinctes, c’est 203 au lieu de 287 496.",
+        "history": "Les serrures à combinaison sont anciennes : la première que l’on connaisse a été enterrée avec une femme à Athènes à l’époque impériale romaine et avait deux cadrans. L’ingénieur al-Jazari en a décrit une dans son livre sur les machines en 1206."
+      },
+      "computed": {
+        "steps": "Le code est tiré molette par molette, tous les chiffres étant également probables. La machine compte à partir de zéro ou, sur le cadenas qui trahit chaque molette, les règle l’une après l’autre. Les probabilités sont dénombrées, pas simulées.",
+        "chance": "La probabilité d’avoir fini après k essais : en haut toutes les molettes à la fois, en bas molette par molette. On y compte les codes dont les essais sur chaque molette totalisent au plus k.",
+        "numbers": "Après 40 essais, le cadenas qui trahit chaque molette est ouvert à coup sûr. L’autre l’est alors avec une probabilité de 0,4 %.",
+        "left_out": "Le jeu des encoches est laissé de côté : une vraie molette convient encore juste à côté du repère. C’est pourquoi une serrure de coffre à 100 graduations et trois molettes n’a parfois que 64 000 codes au lieu de 1 000 000. Sont aussi laissés de côté le fait que les gens ne tirent pas leur code au sort, et la façon dont une vraie serrure se trahit."
+      },
+      "sweet": {
+        "answer": "Le cadenas ne connaît pas du tout son code. Celui-ci est dans la position des encoches, et le cadenas vérifie seulement si toutes sont en même temps sous le verrou.",
+        "silence": "Sa force est d’en dire si peu. Trois molettes justes sur quatre reçoivent la même réponse qu’aucune. C’est pourquoi les molettes se multiplient. Si un cadenas dit quelque chose de chaque molette, elles ne font plus que s’additionner : une cinquième molette n’apporte alors pas 90 000 codes de plus, mais 10 essais.",
+        "table": {
+          "caption": "Essais nécessaires au plus, avec dix chiffres par molette",
+          "wheels": "molettes",
+          "whole": "toutes à la fois",
+          "each": "molette par molette"
+        },
+        "elsewhere": "Une serrure mécanique ne peut pas se taire tout à fait : de petites imprécisions trahissent toujours quelque chose. Les bonnes serrures en trahissent moins.",
+        "lock_link": "Là aussi, tout doit être juste en même temps, mais c’est une clé qui vérifie :",
+        "zero_link": "Combien peu une réponse peut révéler, on le voit dans :"
+      },
+      "symbols": {
+        "K": "nombre de codes possibles",
+        "M": "positions par molette",
+        "N": "nombre de molettes",
+        "mean": "essais en moyenne, toutes les molettes à la fois",
+        "told": "essais en moyenne, molette par molette",
+        "most": "essais au plus, molette par molette",
+        "H": "questions oui-non dans le code",
+        "safe": "essais au plus sur une serrure de coffre, selon Blaze",
+        "P": "probabilité après k essais, toutes à la fois",
+        "Pr": "probabilité après k essais, molette par molette",
+        "k": "nombre d’essais",
+        "A": "combien de codes demandent exactement s essais, molette par molette"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numberlock": {
+          "million": {
+            "title": "Une serrure de coffre à trois nombres",
+            "setting": "3 molettes, 100 positions.",
+            "reads": "Nombre de codes possibles.",
+            "why": "Vérifie la multiplication avec le nombre publié : 1 000 000."
+          },
+          "coarse": {
+            "title": "La même serrure, moins précise",
+            "setting": "3 molettes, 40 positions distinctes.",
+            "reads": "Nombre de codes possibles.",
+            "why": "Vérifie avec le nombre publié pour une serrure que les graduations voisines ouvrent aussi : 64 000."
+          },
+          "told": {
+            "title": "Quand chaque molette se trahit",
+            "setting": "3 molettes, 66 positions.",
+            "reads": "Essais au plus sur une serrure de coffre.",
+            "why": "Vérifie la limite avec l’exemple chiffré de Blaze : 203."
+          },
+          "bits": {
+            "title": "Les questions dans quatre chiffres",
+            "setting": "4 molettes, 10 positions.",
+            "reads": "Questions oui-non dans le code.",
+            "why": "Vérifie le logarithme avec la formule des mots de passe aléatoires : 13,29 bit."
+          },
+          "mean_whole": {
+            "title": "Toutes à la fois, en moyenne",
+            "setting": "4 molettes, 10 positions, une réponse pour toutes.",
+            "reads": "Nombre moyen d’essais.",
+            "why": "Vérifie les probabilités dénombrées avec la moyenne de la loi uniforme : 5000,5.",
+            "step": "Le bon essai est n’importe lequel de 1 à 10 000, tous aussi souvent. La source donne pour moyenne (a + b)/2, ici 10 001/2."
+          },
+          "mean_wheels": {
+            "title": "Molette par molette, en moyenne",
+            "setting": "4 molettes, 10 positions, une réponse pour chacune.",
+            "reads": "Nombre moyen d’essais.",
+            "why": "Vérifie les probabilités dénombrées avec quatre moyennes : 22.",
+            "step": "Chaque molette demande de 1 à 10 essais, tous aussi souvent, donc 5,5 en moyenne selon la formule de la source. Quatre molettes à la suite en demandent quatre fois plus."
+          }
+        }
+      },
+      "symbols": {
+        "numberlock_K": "nombre de codes possibles",
+        "numberlock_M": "positions par molette",
+        "numberlock_N": "nombre de molettes",
+        "numberlock_a": "plus petit nombre d’essais",
+        "numberlock_b": "plus grand nombre d’essais",
+        "numberlock_ns": "essais au plus sur une serrure de coffre",
+        "numberlock_H": "questions oui-non dans le code",
+        "numberlock_mean": "essais en moyenne, toutes à la fois",
+        "numberlock_told": "essais en moyenne, molette par molette"
+      }
+    }
+  }
+}

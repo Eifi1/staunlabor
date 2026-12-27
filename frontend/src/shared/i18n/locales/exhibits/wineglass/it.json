@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "wineglass": {
+      "at": {
+        "glass": "Faccia roteare un bicchiere di vino e lo posi. Sopra il vino resta sul vetro un velo sottile. Al suo bordo superiore il liquido si raccoglie in un cordone, dal quale ridiscendono gocce. Si chiamano lacrime o archetti.",
+        "you": "Qui vede la parete del bicchiere molto ingrandita. Scelga una bevanda, metta il coperchio e cambi l’aria, la parete e il velo."
+      },
+      "view_scene": "A sinistra la parete del bicchiere di fronte con vino, velo, cordone e lacrime; a destra il velo in sezione con la sua velocità",
+      "view_chart": "La velocità del velo secondo il grado alcolico",
+      "scene": {
+        "now": "{{s}} s, velo alto {{mm}} mm",
+        "lid": "Coperchio",
+        "front": "Il bicchiere di fronte",
+        "skin": "Superficie {{v}} mm/s",
+        "cut": "Velo in sezione, {{um}} μm"
+      },
+      "chart": {
+        "caption": "Quanto rapidamente sale il velo senza coperchio, secondo il grado alcolico. Il punto è la Sua bevanda; con il coperchio, un anello mostra come sarebbe senza.",
+        "best": "massimo al {{pct}} %",
+        "speed": "Velocità media, mm/s",
+        "strength": "Alcol, percento in volume"
+      },
+      "play": {
+        "title": "Faccia piangere il vino",
+        "hint": "Guardi il velo salire, poi metta il coperchio. Un’altra bevanda o il coperchio fanno ricominciare da capo.",
+        "caption": "Il velo sale di 10 mm; di lato è enormemente allargato. Le frecce mostrano verso dove scorre a ogni profondità. La velocità di una lacrima è disegnata, non calcolata.",
+        "beer": "Birra",
+        "wine": "Vino",
+        "port": "Porto",
+        "spirit": "Grappa",
+        "lid": "Coperchio chiuso",
+        "lid_hint": "L’aria sotto è satura di alcol; non evapora più nulla.",
+        "strength_pct": "Grado alcolico",
+        "strength_pct_hint": "In percento del volume, come sulla bottiglia.",
+        "air_mm": "Aria ferma sopra il velo",
+        "air_mm_hint": "L’alcol deve uscire attraverso questo strato. Una corrente lo assottiglia, e ne evapora di più.",
+        "slope_deg": "Pendenza della parete",
+        "slope_deg_hint": "90° è verticale. Su una parete ripida il peso tira di più.",
+        "film_um": "Spessore del velo",
+        "film_um_hint": "In millesimi di millimetro. In un bicchiere vero si regola da sé.",
+        "status": {
+          "climbs": "Il velo sale in media a {{v}} mm/s.",
+          "gathers": "Il velo è in cima e riempie il cordone.",
+          "weeps": "Nel modello si staccano nuove lacrime ogni {{every}} s.",
+          "drains": "Nulla evapora, nulla tira. Il velo scende a {{v}} mm/s.",
+          "dry": "Il velo è scolato via. Tolga il coperchio."
+        },
+        "mean": "Velocità media",
+        "mean_up": "verso l’alto",
+        "mean_down": "verso il basso",
+        "stress": "Trazione in superficie",
+        "stress_note": "per salire servono {{need}} Pa",
+        "leaves": "Alcol che evapora",
+        "tension": "Tensione superficiale",
+        "back": "Strato che scende lungo il vetro",
+        "cold": "Trazione dovuta al raffreddamento",
+        "every": "Tempo tra le lacrime"
+      },
+      "sweet": {
+        "trick": "Perché prima è salito. Dal velo sottile evapora alcol, e resta più acqua. L’acqua ha la tensione superficiale più forte: la superficie del velo viene tirata verso l’alto e trascina con sé il liquido. In cima si accumula finché il cordone si rompe in gocce, che il loro peso fa scendere.",
+        "lid": "La prova è un coperchio. Sotto, l’aria si satura di alcol, non evapora più nulla e la trazione manca. In questo modello il velo scende allora a 1,3 mm/s, invece di salire in media a 0,68 mm/s. Che un vino con molte lacrime sia migliore, tra l’altro, non è vero."
+      },
+      "model": {
+        "intro": "Il modello considera il tratto di velo tra il vino e il cordone, ovunque dello stesso spessore. Segue il ragionamento di Venerus e Nieto Simavilla del 2015.",
+        "film": "La trazione in superficie spinge il velo verso l’alto, il suo peso lo tira giù, la viscosità frena entrambi. Ne risulta la velocità media, positiva verso l’alto.",
+        "numbers": "Il vino di questa pagina ha il 13 % di alcol, il suo velo è spesso 30 μm, la parete è inclinata di 45°. Per salire il velo ha bisogno di una trazione di 0,14 Pa, e ne riceve 0,21. Così sale in media a 0,68 mm/s, la sua superficie a 2,0 mm/s.",
+        "pull": "La trazione si crea da sé. Salendo, il velo perde alcol, il primo termine tra parentesi, e si raffredda evaporando, il secondo. Entrambe le cose aumentano la sua tensione superficiale. Più lentamente sale, più grandi sono le differenze e più forte la trazione.",
+        "best": "In questo modello sale più in fretta una bevanda con circa il 10 % di alcol, quasi un vino. Da quelle più forti ne evapora di più, ma la loro tensione superficiale cambia meno, e fino al 40 % diventano più viscose. La cima è piatta: una birra al 5 % arriverebbe a 0,60 mm/s, una grappa al 40 % a 0,50 mm/s. Nella vita di tutti i giorni sono i vini forti ad avere fama di lacrimare; questo il modello non lo spiega.",
+        "cooling": "Qui il 16 % della trazione viene dal raffreddamento. Venerus e Nieto Simavilla ne stimano la parte più alta, simile a quella dell’alcol. Eppure nel modello il velo si raffredda persino troppo: di 3,4 °C per centimetro, poco più del triplo di quanto vide la loro termocamera. Il modello trascura che vetro e aria riscaldano di nuovo il velo.",
+        "tears": "In cima il velo riempie un cordone di sezione A. Dopo il tempo T è pieno. Allora si rompe come un getto di liquido di raggio R in gocce distanti λ.",
+        "ridge": "Il modello non calcola quanto diventa grande il cordone. Si suppone un arco piatto di 1,5 mm di raggio che tocca il vetro a 30°; il raggio è letto su una foto dei due ricercatori. Così si staccano lacrime ogni 10 secondi, a 14 mm l’una dall’altra e di 3 mm³ ciascuna.",
+        "link_tension": "Con quanta forza trattiene una superficie d’acqua:",
+        "link_still": "Perché l’alcol sfugge più facilmente dell’acqua:"
+      },
+      "computed": {
+        "speed": "Mettendo la trazione nella prima equazione resta un’equazione di secondo grado per la velocità. V è la velocità con cui il velo scende senza trazione. Ricavata per questa pagina, perché le formule dell’articolo mancavano nel testo letto.",
+        "leaves": "Tanto alcol evapora per metro quadrato: il vapore sopra il liquido se ne va attraverso uno strato di aria ferma.",
+        "table": "Densità, tensione superficiale e viscosità vengono da una tabella per l’etanolo in acqua. Per le sue tensioni superficiali passa una curva di questa pagina, mai più di 0,5 mN/m lontana. Per ogni grado di raffreddamento la tensione sale di 0,1 mN/m; è un’ipotesi, tra i valori dell’acqua e dell’etanolo.",
+        "left_out": "Non sono nel modello: l’acqua che evapora anch’essa, il calore del vetro e dell’aria, il piede curvo del velo, ciò che trattiene il cordone e la velocità di una lacrima. Senza coperchio, nel modello il velo sale sempre, anche se a volte molto lentamente. Su un bicchiere vero già la sua pulizia può decidere se si vedono lacrime."
+      },
+      "symbols": {
+        "v": "velocità media del velo, positiva verso l’alto",
+        "tau": "trazione alla superficie del velo, per area",
+        "h": "spessore del velo",
+        "mu": "viscosità",
+        "G": "peso per volume, la parte lungo la parete",
+        "rho": "densità",
+        "g": "accelerazione di gravità",
+        "alpha": "pendenza della parete rispetto all’orizzontale",
+        "S": "ciò che l’evaporazione fornisce di trazione",
+        "F": "alcol che evapora per area e tempo",
+        "gw": "quanto la tensione superficiale cala con l’alcol",
+        "w": "quota di alcol in peso",
+        "gT": "quanto la tensione superficiale sale per grado di raffreddamento",
+        "L": "calore di evaporazione dell’alcol",
+        "c": "calore specifico del velo",
+        "T": "tempo tra due file di lacrime",
+        "A": "sezione del cordone pieno",
+        "R": "raggio del cordone",
+        "V": "velocità con cui il velo scende senza trazione",
+        "D": "quanto rapidamente il vapore di alcol si diffonde nell’aria",
+        "ell": "spessore dello strato di aria ferma",
+        "x": "quota di alcol tra le molecole",
+        "a": "quanto più volentieri l’alcol lascia la miscela rispetto all’alcol puro",
+        "p": "tensione di vapore dell’alcol puro",
+        "M": "massa molare dell’alcol",
+        "Rg": "costante dei gas",
+        "T0": "temperatura della stanza, 298 K",
+        "lambda": "distanza tra le lacrime"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wineglass_v": "velocità media del velo, positiva verso l’alto",
+        "wineglass_rho": "densità",
+        "wineglass_g": "accelerazione di gravità",
+        "wineglass_alpha": "pendenza della parete rispetto all’orizzontale",
+        "wineglass_h": "spessore del velo",
+        "wineglass_mu": "viscosità",
+        "wineglass_tau": "trazione alla superficie del velo, per area",
+        "wineglass_tau0": "trazione oltre la quale la superficie scorre verso l’alto",
+        "wineglass_gamma": "tensione superficiale",
+        "wineglass_w": "quota di alcol in peso",
+        "wineglass_F": "alcol che evapora per area e tempo",
+        "wineglass_lambda": "distanza tra le lacrime",
+        "wineglass_R": "raggio del cordone"
+      },
+      "cases": {
+        "wineglass": {
+          "lid": {
+            "title": "Sotto il coperchio",
+            "setting": "Il vino di questa pagina, con il coperchio.",
+            "reads": "La velocità media del velo; negativa significa verso il basso.",
+            "why": "Verifica peso e viscosità, senza alcuna trazione."
+          },
+          "film": {
+            "title": "Trazione contro peso",
+            "setting": "Il vino di questa pagina senza coperchio.",
+            "reads": "La velocità media del velo.",
+            "why": "Verifica che la velocità della pagina segua la legge del velo quando la trazione si calcola a mano con le stesse ipotesi.",
+            "step": "L’evaporazione dice di quanto il velo si indebolisce e si raffredda lungo il cammino, e da lì viene la trazione: più il velo è lento, più è forte. Si cerca la velocità alla quale la trazione e la legge del velo si accordano. Accade a 0,2051 Pa: 2,012 mm/s verso l’alto, 1,335 mm/s verso il basso."
+          },
+          "skin": {
+            "title": "Ciò che serve alla superficie",
+            "setting": "Il vino di questa pagina senza coperchio.",
+            "reads": "La trazione oltre la quale la superficie del velo sale.",
+            "why": "Confronta con la stima approssimativa di Venerus e Nieto Simavilla."
+          },
+          "tension": {
+            "title": "Il vino tira meno dell’acqua",
+            "setting": "13,8 % in volume, cioè 11,1 % in peso.",
+            "reads": "La tensione superficiale della bevanda.",
+            "why": "Verifica la curva della pagina su un valore che non è nella sua tabella."
+          },
+          "evaporation": {
+            "title": "Sulla bilancia del laboratorio",
+            "setting": "60 % in volume, cioè 52 % in peso, sotto 2,2 mm di aria ferma.",
+            "reads": "L’alcol che evapora per metro quadrato e secondo.",
+            "why": "Confronta con una pesata di Hosoi e Bush. I 2,2 mm sono scelti perché l’alcol puro evapori nel modello tanto in fretta quanto da loro. Il loro 60 % è letto qui in volume, come la loro tabella 3 conta la concentrazione; accanto alla misura stessa non è indicato."
+          },
+          "spacing": {
+            "title": "Lacrime a distanza",
+            "setting": "Il vino di questa pagina senza coperchio.",
+            "reads": "La distanza da lacrima a lacrima.",
+            "why": "Verifica la legge di Rayleigh sulla rottura di un getto. Il raggio, 1,5 mm, è ipotizzato."
+          }
+        }
+      }
+    }
+  }
+}

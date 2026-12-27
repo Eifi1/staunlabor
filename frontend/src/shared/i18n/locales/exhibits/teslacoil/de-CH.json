@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "teslacoil": {
+      "at": {
+        "coil": "Unten liegen einige dicke Drahtwindungen, darin steht eine hohe Spule aus sehr vielen dünnen, obenauf sitzt eine blanke Kugel oder ein Metallring. Kein Draht führt von der Stromquelle zur hohen Spule. Trotzdem zucken von der Kugel Blitze in die Luft. Nikola Tesla hat das 1891 erfunden.",
+        "page": "Hier sehen Sie eine einzige Entladung, rund 170 000-mal verlangsamt: wie die Energie unten verschwindet und oben auftaucht. Und Sie können die beiden Kreise verstimmen."
+      },
+      "view_scene": "Links der untere Kreis mit Kondensator, Funkenstrecke und wenigen Windungen, in der Mitte die hohe Spule mit der Kugel, rechts drei Balken: wo die Energie gerade ist",
+      "view_chart": "Zwei Kurven über der Zeit: Die Spannung unten klingt ab, während die Spannung oben anwächst, und umgekehrt",
+      "view_tuning": "Der Anteil der idealen Spannung über der Verstimmung für drei Kopplungen: ein Gipfel in der Mitte, umso schmaler, je loser die Kopplung",
+      "scene": {
+        "gap": "Funkenstrecke",
+        "energy": "Energie",
+        "below": "unten",
+        "above": "oben",
+        "heat": "Wärme"
+      },
+      "chart": {
+        "first": "Spannung unten, kV",
+        "second": "Spannung oben, kV",
+        "time": "Zeit seit dem Funken, µs",
+        "caption": "Beide Spannungen über der Zeit, jede in ihrem eigenen Massstab. Gestrichelt: ab hier schlägt die Luft an der Kugel durch. Fehlen die Linien, liegt diese Grenze über dem Bild."
+      },
+      "trick": {
+        "axis": "unterer Kreis schneller, %",
+        "caption": "Wie viel von der idealen Spannung höchstens zustande kommt, wenn der untere Kreis zu langsam (links) oder zu schnell (rechts) schwingt. Ohne Verluste gerechnet, für drei Kopplungen k."
+      },
+      "play": {
+        "title": "Zünden Sie die Spule",
+        "hint": "Schauen Sie zuerst zu, wie die Energie hinauf- und wieder herunterwandert. Dann verstimmen Sie den unteren Kreis um 10 % und vergleichen die höchste Spannung.",
+        "caption": "Rund 170 000-mal langsamer als in Wirklichkeit; nach 120 µs beginnt es von vorn. Die Blitze an der Kugel zeigen nur an, dass die Spannung hoch genug für sie ist. Gerechnet sind sie nicht.",
+        "time": "Zeitpunkt",
+        "time_hint": "Die Zeit seit dem Funken in der Funkenstrecke. Ziehen Sie daran, hält die Zeichnung an.",
+        "tuning": "Verstimmung des unteren Kreises",
+        "tuning_hint": "Um wie viel schneller (+) oder langsamer (−) der untere Kreis für sich allein schwingt als der obere. Bei 0 sind beide im Takt. An einer wirklichen Spule verschiebt man dazu einen Anschluss an der unteren Spule.",
+        "coupling": "Kopplung k",
+        "coupling_hint": "Wie viel vom Magnetfeld die beiden Spulen teilen: 0 nichts, 1 alles. Markiert sind 0.05 und 0.2, dazwischen liegen übliche Teslaspulen, und 0.6.",
+        "capacitor": "Unterer Kondensator C₁",
+        "capacitor_hint": "Mehr Kapazität speichert bei gleicher Spannung mehr Energie. Die untere Spule wird mitgeändert, damit der Takt gleich bleibt.",
+        "volts": "Ladespannung V₁",
+        "volts_hint": "Bei dieser Spannung springt der Funke in der Funkenstrecke über und schliesst den unteren Kreis.",
+        "loss": "Verlust unten je Schwingung",
+        "loss_hint": "Um so viel nähme die Schwingung im unteren Kreis allein jedes Mal ab, vor allem durch die Wärme im Funken. Oben ist es hier immer 1 %.",
+        "peak_tile": "Höchste Spannung oben",
+        "ideal_tile": "Ideal, ohne Verluste",
+        "gain_tile": "Ideale Verstärkung √(C₁/C₂)",
+        "joules_tile": "Energie im Kondensator",
+        "handover_tile": "Dauer einer Übergabe, ohne Verluste",
+        "handover_note": "{{n}} Schwingungen des oberen Kreises",
+        "low_tile": "Tiefere Frequenz",
+        "high_tile": "Höhere Frequenz",
+        "first_tile": "Untere Spule L₁",
+        "second_tile": "Obere Spule L₂",
+        "status": {
+          "peak": "Oben werden höchstens {{u}} kV erreicht, {{us}} µs nach dem Funken; dann stecken {{pct}} % der Energie dort.",
+          "tuned": "Beide Kreise sind im Takt.",
+          "detuned": "Die Kreise sind verstimmt: Selbst ohne Verluste wären höchstens {{pct}} % der idealen Spannung möglich.",
+          "sparks": "Das reicht für Blitze: An dieser Kugel schlägt die Luft ab {{breaks}} kV durch.",
+          "dark": "Für Blitze reicht das nicht: An dieser Kugel braucht es {{breaks}} kV."
+        }
+      },
+      "model": {
+        "intro": "Ein Kondensator und eine Spule bilden zusammen einen Schwingkreis: Die Ladung fliesst durch die Spule hin und her wie ein Pendel. In der Teslaspule stehen zwei davon. Der untere hat einen grossen Kondensator und wenige Windungen, der obere sehr viele Windungen und fast keine Kapazität, nur die der Windungen selbst und der Kugel. Ein Trafo lädt den unteren Kondensator, bis in der Funkenstrecke ein Funke überspringt. Der Funke schliesst den Kreis, und die Schwingung beginnt.",
+        "frequency": "Wie schnell ein Kreis für sich allein schwingt, bestimmen Spule und Kondensator zusammen. Beide Kreise werden so gebaut, dass f₁ = f₂ ist.",
+        "handover": "Die untere Spule teilt ein wenig von ihrem Magnetfeld mit der oberen. Jede Schwingung unten gibt der oberen einen kleinen Stoss. Im gleichen Takt addieren sich die Stösse: Oben wächst die Schwingung, unten klingt sie ab, bis fast alle Energie oben ist. Danach läuft das Ganze rückwärts, und so geht es hin und her, wie bei zwei gekoppelten Pendeln.",
+        "energy": "Ohne Verluste steckt am Ende gleich viel Energie im oberen Kreis wie am Anfang im unteren Kondensator. Die Energie eines Kondensators ist seine halbe Kapazität mal die Spannung im Quadrat.",
+        "volts": "Nach V₂ aufgelöst: Dieselbe Energie in einer viel kleineren Kapazität bedeutet eine viel höhere Spannung. Das ist die Antwort auf die Frage dieser Seite. Auf das Verhältnis der Windungszahlen wie beim gewöhnlichen Transformator kommt es nicht an.",
+        "numbers": "In Zahlen: Unten 47 nF bei 20 kV, das sind 9.4 J. Oben 25 pF, 1880-mal weniger. Die Wurzel daraus ist 43.4, und so wären 867 kV möglich. Mit den hier angenommenen Verlusten kommen in diesem Modell 86 % der Energie oben an, und es werden 805 kV, nach 21.6 Millionstelsekunden. Der obere Kreis hat bis dahin 4.7-mal geschwungen.",
+        "air": "Eine wirkliche Spule, die Blitze wirft, kommt nicht so hoch. Luft hält rund 30 kV je Zentimeter aus. An einer freien Kugel mit 15 cm Radius ist das bei 450 kV erreicht, an einer Kante oder Spitze viel früher. Dann fliesst Ladung in die Luft ab, und die Spannung steigt kaum weiter. Das Modell rechnet ohne diesen Abfluss."
+      },
+      "computed": {
+        "circuits": "Gerechnet werden beide Kreise zusammen, vom Funken an. Am Anfang ist alle Energie im unteren Kondensator, und nirgends fliesst Strom.",
+        "equations": "In jedem Kreis müssen sich die Spannungen aufheben: an der eigenen Spule, durch das Feld der anderen, am Widerstand und am Kondensator. Ein Strich bedeutet die Änderung pro Sekunde, zwei Striche die Änderung dieser Änderung.",
+        "split": "Zusammengeschaltet haben zwei gleich gestimmte Kreise nicht mehr eine Frequenz, sondern zwei: hier 209 und 230.5 kHz statt 218.7. Beide zugleich ergeben eine Schwebung. Nach der Zeit T, einer halben Schwebung, ist die Energie drüben: hier nach 22.7 µs. Mit Verlusten ist der höchste Punkt etwas früher erreicht.",
+        "detuned": "Schwingen die Kreise verschieden schnell, geht nur ein Teil der Energie hinüber. Mehr als dieser Anteil der idealen Spannung kommt dann nicht zustande. Hergeleitet für Kreise ohne Verluste.",
+        "steps": "Mit Verlusten wird die Entladung in 1200 Schritten zu 0.1 µs verfolgt. Weil die Gleichungen linear sind, ist jeder Schritt bis auf Rundung genau; die höchste Spannung wird auch zwischen den Schritten gesucht. Das Magnetfeld, das beide Spulen teilen, zählt bei der Energie je zur Hälfte für unten und oben.",
+        "values": "Woher die Zahlen kommen: 47 nF, 20 kV und 25 pF stehen in einem Rechenbeispiel von Richie Burnett, die 218.7 kHz gehören zu einer anderen Spule auf seinen Seiten. Die beiden Spulen, 11.3 µH und 21.2 mH, folgen daraus. Angenommen sind die Verluste, 2 % je Schwingung unten und 1 % oben. Damit kommen 86 % der Energie oben an; laut Wikipedia sind es bei modernen Spulen über 85 %.",
+        "left_out": "Weggelassen: die Blitze oben, die Energie entnehmen und die Spannung begrenzen; dass der Funke unten nicht bei jeder Schwingung den gleichen Anteil verliert und irgendwann erlischt; dass die hohe Spule lang ist und nicht überall denselben Strom führt; und das Nachladen bis zum nächsten Funken."
+      },
+      "sweet": {
+        "trick": "Es kommt auf den Takt an. Wer eine Schaukel im richtigen Rhythmus anstösst, braucht nur wenig Kraft. Schwingt der untere Kreis 10 % zu langsam, ist er nach fünf Schwingungen des oberen um eine halbe zurück: Dann bremst jeder Stoss, statt anzutreiben, und die Energie fliesst zurück, bevor alles oben ist. Statt 805 werden es 566 kV, bei 20 % zu langsam 337 kV. Dabei steckt im Kondensator gleich viel Energie wie vorher.",
+        "coupling": "Je fester die Kopplung, desto schneller die Übergabe: 46 µs bei k = 0.05, 23 µs bei 0.1 und 11 µs bei 0.2. Eine schnelle Übergabe verzeiht mehr Verstimmung und verliert unterwegs weniger. Die ideale Spannung ändert sich dabei nicht. 1904 rechnete Paul Drude vor, dass bei nicht zu grossen Verlusten k = 0.6 am günstigsten ist: Dann ist die höhere Frequenz genau das Doppelte der tieferen.",
+        "quench": "Eigentlich müsste der Funke unten erlöschen, sobald alle Energie oben ist: Dann wäre der untere Kreis offen, und sie könnte nicht mehr zurück. Nach Burnett gelingt das beim ersten Mal kaum, weil die Luft in der Funkenstrecke noch zu heiss ist. Hier brennt der Funke weiter, darum sehen Sie die Energie wieder herunterkommen."
+      },
+      "symbols": {
+        "f": "Frequenz des unteren und des oberen Kreises, jeder für sich",
+        "L": "Induktivität der unteren und der oberen Spule",
+        "C": "Kapazität des unteren und des oberen Kreises",
+        "V1": "Spannung am unteren Kondensator beim Zünden",
+        "V2": "ideale Spannung oben: im Takt, ohne Verluste",
+        "V": "höchste Spannung oben",
+        "q": "Ladung im unteren und im oberen Kondensator",
+        "R": "Widerstand, der für die Verluste unten und oben steht",
+        "M": "Gegeninduktivität der beiden Spulen",
+        "k": "Kopplung, 0 bis 1",
+        "fpm": "höhere und tiefere Frequenz der verbundenen Kreise",
+        "falone": "gemeinsame Frequenz beider Kreise für sich allein",
+        "T": "Dauer einer Übergabe",
+        "delta": "Mass der Verstimmung, 0 im Takt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "teslacoil_V1": "Spannung am unteren Kondensator beim Zünden",
+        "teslacoil_V2": "ideale Spannung oben: im Takt, ohne Verluste",
+        "teslacoil_V": "höchste Spannung oben",
+        "teslacoil_k": "Kopplung, 0 bis 1",
+        "teslacoil_f": "gemeinsame Frequenz beider Kreise für sich allein",
+        "teslacoil_delta": "Mass der Verstimmung, 0 im Takt",
+        "teslacoil_f12": "Frequenz des unteren und des oberen Kreises, jeder für sich",
+        "teslacoil_C1": "Kapazität des unteren Kondensators",
+        "teslacoil_C2": "Kapazität oben",
+        "teslacoil_low": "tiefere Frequenz der verbundenen Kreise",
+        "teslacoil_high": "höhere Frequenz der verbundenen Kreise",
+        "teslacoil_W": "Energie im geladenen Kondensator"
+      },
+      "cases": {
+        "teslacoil": {
+          "joules": {
+            "title": "Energie im Kondensator: 9.4 J",
+            "setting": "47 nF, geladen auf 20 kV: der Anfang dieser Seite.",
+            "reads": "Der Autor rechnet für denselben Kondensator 9.4 J aus.",
+            "why": "Prüft die Energie, von der alles Weitere ausgeht."
+          },
+          "volts": {
+            "title": "Alles nach oben: 867 kV",
+            "setting": "47 nF bei 20 kV unten, 25 pF oben. Verglichen wird die Kachel «Ideal, ohne Verluste».",
+            "reads": "Dieselben 9.4 J in 25 pF ergeben beim Autor 867 kV.",
+            "why": "Prüft den Kern der Seite: Die Spannung folgt aus dem Verhältnis der Kapazitäten. Diese Seite gibt 867.2 kV, die Quelle rundet auf drei Stellen."
+          },
+          "split": {
+            "title": "Aus einer Frequenz werden zwei: 209 kHz",
+            "setting": "Beide Kreise allein bei 218.7 kHz, Kopplung 0.1. Verglichen wird die tiefere der beiden Frequenzen.",
+            "reads": "Das Spektrum hat zwei Spitzen, bei 209 und bei 230 kHz.",
+            "why": "Prüft, wie stark die Kopplung die Frequenzen trennt; daraus folgt, wie lange eine Übergabe dauert. Diese Seite gibt 208.5 kHz."
+          },
+          "twice": {
+            "title": "Kopplung 0.6: genau das Doppelte",
+            "setting": "Beide Kreise im Takt, Kopplung 0.6. Verglichen wird die höhere Frequenz geteilt durch die tiefere.",
+            "reads": "Für 2ω₁ = ω₂ muss die Kopplung 0.6 sein. So ist ein Impulsgerät für 500 kV am Paul Scherrer Institut in Villigen ausgelegt.",
+            "why": "Prüft die beiden Frequenzen weit weg von der losen Kopplung, wo eine Näherung für kleine k versagen würde."
+          },
+          "drude": {
+            "title": "Drudes Rechnung von 1904: 87 %",
+            "setting": "Kopplung 0.6 und 25.2 % Verlust unten: Mit dem 1 % oben entspricht das im Mittel Drudes Dämpfung 0.15. Verglichen wird die höchste Spannung geteilt durch die ideale.",
+            "reads": "Drude findet 1.74 statt der 2, die ohne Dämpfung herauskämen: 13 % weniger.",
+            "why": "Prüft die schrittweise Rechnung mit Verlusten gegen eine unabhängige von Hand. Diese Seite gibt 0.868; Drude liess weg, dass die Verluste die Frequenzen ein wenig verschieben."
+          },
+          "detuned": {
+            "title": "10 % verstimmt: 69 % der Spannung",
+            "setting": "Der untere Kreis 10 % langsamer als der obere, Kopplung 0.1. Verglichen wird der Anteil aus der Statuszeile, ohne Verluste.",
+            "reads": "Sind die Kreise nicht genau gleich gestimmt, geht die Energie nur unvollständig über.",
+            "why": "Prüft die Formel für verstimmte Kreise. Den Zahlenwert nennt keine Quelle.",
+            "step": "Aus den beiden Gleichungen ohne Widerstand folgen zwei Frequenzen; die Spannung oben ist die Differenz zweier gleich grosser Schwingungen mit ihnen. Mit δ = 0.9 − 1/0.9 = −0.2111 und 2k = 0.2 ist δ/2k = −1.0556 und der Anteil 1/√(1 + 1.0556²) = 0.6877."
+          }
+        }
+      }
+    }
+  }
+}

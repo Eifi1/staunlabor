@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pinhole": {
+      "at": {
+        "tree": "Le Soleil brille à travers le feuillage d’un arbre. Les trous entre les feuilles sont anguleux et tordus, et pourtant le sol est couvert de taches rondes.",
+        "card": "Ici, il n’y a qu’un seul trou, dans un carton, et derrière lui un écran tourné vers le Soleil. Vous choisissez la forme du trou et vous éloignez l’écran. Essayez aussi de glisser la Lune devant le Soleil."
+      },
+      "view_spot": "À gauche le Soleil dans le ciel et le trou, à droite la tache de lumière sur l’écran",
+      "view_widths": "Graphique : largeur du trou, de l’image du Soleil et de l’étalement de la lumière à chaque distance",
+      "view_discs": "Un trou triangulaire dont tout le bord émet des Soleils ronds, à trois distances",
+      "scene": {
+        "sun": "Soleil",
+        "hole": "Trou {{size}}",
+        "away": "Distance"
+      },
+      "discs": {
+        "near": "près",
+        "even": "même largeur",
+        "far": "loin"
+      },
+      "chart": {
+        "sun": "Image du Soleil",
+        "hole": "Trou",
+        "spread": "Étalement de la lumière"
+      },
+      "play": {
+        "title": "Du trou au Soleil",
+        "hint": "Éloignez l’écran et regardez le triangle devenir un cercle. Puis glissez la Lune devant le Soleil.",
+        "further": "Éloigner",
+        "nearer": "Rapprocher",
+        "moon_on": "Avec Lune",
+        "moon_off": "Sans Lune",
+        "best": "Trou idéal",
+        "shape": "Forme du trou",
+        "triangle": "Triangle",
+        "square": "Carré",
+        "round": "Rond",
+        "caption": "En tirets, à la même échelle : le trou, et l’image du Soleil entier que donne un seul point du trou. Le cadre grandit avec la tache, et l’endroit le plus clair est toujours dessiné aussi clair.",
+        "chart_caption": "Les deux échelles sont en puissances de dix ; en tirets, la distance actuelle. Jusqu’à {{even}}, le trou est plus large que l’image du Soleil ; au-delà, c’est l’inverse.",
+        "distance": "Distance de l’écran",
+        "distance_hint": "Du trou à l’écran. Sous un arbre, c’est le chemin de la lumière du trou dans le feuillage jusqu’au sol.",
+        "hole": "Largeur du trou",
+        "hole_hint": "Le côté du triangle ou du carré ; pour le trou rond, son diamètre.",
+        "covered": "Caché par la Lune",
+        "covered_hint": "Part de la largeur du Soleil. Ici, la Lune arrive par le haut ; dans le ciel, elle peut arriver de n’importe quel côté.",
+        "sun": "Image du Soleil, largeur",
+        "blur": "Flou",
+        "details": "Image du Soleil, en flous",
+        "spot": "Tache de bord à bord",
+        "even": "Trou et Soleil égaux à",
+        "best_tile": "Trou le plus net ici",
+        "fainter": "Plus faible qu’en plein soleil, facteur",
+        "shining": "Soleil encore visible",
+        "status": {
+          "moving": "L’écran est en route.",
+          "hole": "Avec {{hole}}, le trou est plus large que l’image du Soleil ({{sun}}) : la tache a la forme du trou, avec seulement un bord doux.",
+          "mixed": "Le trou ({{hole}}) et l’image du Soleil ({{sun}}) se mélangent dans la tache. Aucune des deux formes ne l’emporte nettement.",
+          "soft": "Derrière ce trou fin, la lumière s’étale sur {{spread}}. L’image du Soleil ({{sun}}) est très floue.",
+          "washed": "Le trou est si fin que la lumière s’étale derrière lui sur {{spread}}, plus que la largeur de l’image du Soleil ({{sun}}). Il ne reste qu’une tache délavée.",
+          "sun": "La tache est une image du Soleil : {{sun}} de large, avec un flou de {{blur}}.",
+          "eclipsed": "La tache est une image du Soleil avec la Lune devant : {{sun}} de large, avec un flou de {{blur}}. Dans le ciel il manque le haut, dans la tache le bas, car l’image est à l’envers.",
+          "faint": "La tache est une image du Soleil, large de {{sun}}. Sa partie la plus étroite mesure {{finest}}, pas plus que le flou de {{blur}} : la Lune se devine à peine."
+        }
+      },
+      "model": {
+        "sun_intro": "Le Soleil n’est pas un point. Il occupe 0,533° dans le ciel, et sa lumière s’ouvre d’autant derrière chaque point du trou.",
+        "sun": "L’image du Soleil est aussi large que la distance multipliée par l’angle sous lequel on le voit. 0,533° font 0,0093 rad, donc chaque mètre de distance ajoute un peu plus de 9 mm : à 0,5 m, 4,7 mm, à 10 m, 93 mm.",
+        "hole_intro": "Chaque point du trou donne une telle image, chacune un peu décalée. Ensemble, elles donnent la forme du trou, étalée par celle du Soleil.",
+        "edge": "De bord à bord, la tache est aussi large que l’image du Soleil et le trou réunis.",
+        "even": "Les deux ont la même largeur à une distance d’environ 107 largeurs de trou, donc à 1,07 m pour un trou de 10 mm. Plus près, la forme du trou l’emporte ; beaucoup plus loin, celle du Soleil.",
+        "wave_intro": "Un trou plus petit rend l’image plus nette, mais pas sans fin. La lumière est une onde, et derrière un trou étroit elle s’étale.",
+        "spread": "Le disque auquel le trou réduit un point est d’autant plus large que le trou est étroit. Le calcul prend une lumière verte de 550 nm.",
+        "best": "L’image est la plus nette à peu près là où le trou et l’étalement ont la même largeur. À 10 m, c’est un trou de 3,7 mm. C’est le calcul de Young, avec le facteur √2,44 = 1,56 ; Petzval trouvait 1,41, Rayleigh 2.",
+        "limit": "Dans ce modèle, il y a une limite qu’aucune distance ne corrige : au-dessous de 0,14 mm, la lumière s’étale toujours plus que la largeur de l’image du Soleil.",
+        "slant": "Ici, l’écran fait face au Soleil. Sur un sol plat, le cercle devient une ellipse : avec le Soleil à 30° de hauteur, elle est deux fois plus longue que large. Et elle se déplace de sa propre largeur en un peu plus de deux minutes."
+      },
+      "computed": {
+        "intro": "La page calcule à l’envers, depuis l’écran. De chaque point de l’écran, on regarde en arrière à travers le trou et l’on voit une partie du Soleil, ou rien.",
+        "light": "Un point est aussi clair que la part du disque solaire que l’on voit depuis lui. À 0,5 m, le milieu voit tout le Soleil à travers le trou triangulaire de 10 mm. À 10 m, il n’en voit plus qu’une part sur 157.",
+        "strips": "Cette partie est coupée en 24 bandes horizontales, pour chacun des 80 fois 80 points. De la bande du Soleil, on retire ce que cache la Lune. Ensuite, une courbe en cloche floute l’image autant que la lumière s’étale.",
+        "blur": "Le trou et l’étalement donnent ensemble le flou. Les additionner comme les côtés d’un triangle rectangle est une règle empirique. Ici, la tache compte comme image du Soleil dès que celle-ci est trois fois plus large que son flou.",
+        "left_out": "Sont laissés de côté : le bord plus sombre du Soleil, les couleurs, l’épaisseur du carton et toute autre lumière sur l’écran. L’étalement est calculé pour des trous ronds et sert ici aux trois formes. Derrière un trou large, le bord porte en réalité de fines franges, d’environ 2,3 mm à 10 m."
+      },
+      "sweet": {
+        "answer": "Parce que chaque tache est une image du Soleil. Chaque point d’un trou du feuillage projette au sol un Soleil rond. Tous ces Soleils se recouvrent presque, décalés seulement de la largeur du trou.",
+        "caption": "De chaque point dessiné au bord d’un triangle part un Soleil rond. Près du trou, de petits Soleils suivent le triangle. Loin, les Soleils sont grands et le triangle s’y perd.",
+        "far": "Avec la distance, l’image du Soleil grandit, mais le trou reste ce qu’il est. Un trou de 1 cm donne, après 5 m de chemin de la lumière, un Soleil de 4,7 cm. Que le trou soit anguleux ne se voit plus qu’au bord doux.",
+        "eclipse": "La Lune en donne la preuve. Pendant une éclipse partielle de Soleil, le sol sous les arbres est plein de croissants, alors que rien n’a changé aux trous.",
+        "history": "La question est ancienne. Les « Problèmes », transmis sous le nom d’Aristote, demandent déjà pourquoi le Soleil donne des taches rondes à travers les trous carrés de la vannerie. Ibn al-Haytham étudia l’image du Soleil éclipsé au début du XIe siècle. En Europe, Francesco Maurolico et Johannes Kepler élucidèrent la question. Kepler comprit aussi pourquoi la Lune sortait trop petite sur ces images : l’écran était trop près du trou.",
+        "eyes": "Pour les yeux : regardez l’écran, jamais à travers le trou. D’après la NASA, il n’est pas sûr de regarder directement le Soleil sans protection spéciale pour l’observation solaire."
+      },
+      "links": {
+        "camera": "Ce que change une lentille dans le trou :",
+        "eclipse": "Quand la Lune est devant le Soleil :",
+        "eye": "Le trou de l’œil :"
+      },
+      "symbols": {
+        "s": "la largeur de l’image du Soleil",
+        "theta": "l’angle sous lequel on voit le Soleil",
+        "L": "la distance du trou à l’écran",
+        "B": "la largeur de la tache de bord à bord",
+        "d": "la largeur du trou",
+        "Leven": "la distance où le trou et l’image du Soleil ont la même largeur",
+        "a": "l’étalement de la lumière derrière le trou",
+        "db": "la largeur du trou le plus net",
+        "E": "la clarté en un point de l’écran",
+        "E0": "la clarté en plein soleil",
+        "Aseen": "la partie du disque solaire vue de là à travers le trou",
+        "Asun": "tout le disque solaire, à la même échelle",
+        "b": "le flou",
+        "lambda": "la longueur d’onde de la lumière"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pinhole": {
+          "image": {
+            "title": "Un Soleil de 56 cm",
+            "setting": "Trou rond de 15 mm, écran 60 m derrière.",
+            "reads": "La largeur de l’image du Soleil, sans celle du trou.",
+            "why": "Vérifie la largeur de l’image du Soleil avec le calcul de l’article, qui suppose le même angle de 0,533°. Il donne 0,558 m pour ce montage, arrondi au millimètre."
+          },
+          "edge": {
+            "title": "Le même Soleil de bord à bord",
+            "setting": "Trou rond de 15 mm, écran 60 m derrière.",
+            "reads": "La largeur de la tache de bord à bord.",
+            "why": "Vérifie que la largeur du trou s’ajoute à l’image du Soleil. L’article donne 0,573 m, encore sans l’étalement de la lumière."
+          },
+          "ruler": {
+            "title": "Mesuré sur l’écran : 3,2 cm",
+            "setting": "Trou rond de 5 mm, écran 2,96 m derrière.",
+            "reads": "La largeur de la tache de bord à bord.",
+            "why": "Vérifie le modèle avec une vraie mesure sur un bord doux. La page calcule 3,25 cm ; sans le trou, ce ne serait que 2,75 cm."
+          },
+          "best": {
+            "title": "Le meilleur trou de Young à 10 m",
+            "setting": "Écran 10 m derrière le trou.",
+            "reads": "Le trou qui donne le plus petit flou.",
+            "why": "Vérifie la formule du meilleur trou avec le facteur de Young et une lumière verte de 550 nm."
+          },
+          "even": {
+            "title": "Trou et Soleil de même largeur",
+            "setting": "Trou triangulaire de 10 mm.",
+            "reads": "La distance où l’image du Soleil est aussi large que le trou.",
+            "why": "Vérifie la limite où la forme du trou cède à celle du Soleil.",
+            "step": "L’image est large de θ fois L. Égalée à d, elle donne L = d/θ, donc avec 0,533° = 0,009303 rad, 0,010 m divisé par 0,009303."
+          },
+          "middle": {
+            "title": "Le milieu de la tache à 10 m",
+            "setting": "Trou rond de 10 mm, écran 10 m derrière.",
+            "reads": "La clarté de l’endroit le plus clair, en pour cent du plein soleil.",
+            "why": "Vérifie l’image dessinée elle-même, additionnée bande par bande.",
+            "step": "Du milieu, on voit le Soleil à travers tout le trou. Le trou et l’image du Soleil sont des cercles, la part est donc le carré de leurs largeurs : 10 mm sur 93,03 mm."
+          }
+        }
+      },
+      "symbols": {
+        "pinhole_s": "la largeur de l’image du Soleil",
+        "pinhole_d": "la largeur du trou",
+        "pinhole_L": "la distance du trou à l’écran",
+        "pinhole_theta": "l’angle sous lequel on voit le Soleil",
+        "pinhole_B": "la largeur de la tache de bord à bord",
+        "pinhole_db": "la largeur du trou le plus net",
+        "pinhole_lambda": "la longueur d’onde de la lumière",
+        "pinhole_Leven": "la distance où le trou et l’image du Soleil ont la même largeur",
+        "pinhole_E": "la clarté en un point de l’écran",
+        "pinhole_E0": "la clarté en plein soleil"
+      }
+    }
+  }
+}

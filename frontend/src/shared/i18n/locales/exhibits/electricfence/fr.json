@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "electricfence": {
+      "at": {
+        "fence": "Une clôture électrique fait tic : environ une fois par seconde, l’appareil envoie dans le fil une impulsion de plusieurs milliers de volts. Qui touche le fil, les pieds au sol, ferme le circuit et reçoit une secousse.",
+        "page": "Ici, une main est posée sur le fil, et vous regardez dans la milliseconde où tout se passe. En dessous, on voit combien de charge électrique traverse le corps, comparé à une prise de courant.",
+        "model": "C’est un modèle de calcul, qui ne dit pas ce qui est sans danger. À une vraie clôture, tout dépend de l’appareil, de la peau, des chaussures, du sol et de la personne."
+      },
+      "view_scene": "Une clôture électrique vue de côté : l’appareil avec son piquet de terre, le fil et une personne à côté",
+      "view_current": "Le courant à travers le corps pendant une impulsion",
+      "view_charge": "La charge passée depuis la clôture et depuis la prise, et la ligne à partir de laquelle la fibrillation commence dans le modèle",
+      "view_trick": "Le courant de deux impulsions de même énergie, l’une à 5 et l’autre à 10 kilovolts",
+      "scene": {
+        "device": "Électrificateur",
+        "volts": "pendant l’impulsion {{v}} kV",
+        "amps": "pendant l’impulsion {{v}} A dans le corps",
+        "none": "aucun courant dans le corps",
+        "rod": "Piquet de terre",
+        "back": "retour par la terre",
+        "caption": "Dans l’appareil, le condensateur se remplit pendant une seconde et l’impulsion le vide. L’éclair est très allongé : il dure ici 0,2 s."
+      },
+      "chart": {
+        "current": "Courant à travers le corps, en ampères",
+        "socket_a": "Prise : {{v}} A",
+        "ms": "Millisecondes",
+        "current_caption": "Voici comment le courant passe quand quelqu’un touche le fil. La surface colorée est la charge.",
+        "charge": "Charge passée, en millicoulombs",
+        "since": "Temps depuis le début",
+        "fence": "clôture, une impulsion",
+        "socket": "prise, 230 V à travers 1000 Ω",
+        "line": "à partir d’ici, fibrillation dans le modèle",
+        "charge_caption": "Les deux axes vont en puissances de dix. La courbe de la clôture s’aplatit dès que le condensateur est vide. La prise continue de fournir et atteint la ligne au point marqué."
+      },
+      "play": {
+        "title": "Une main sur le fil",
+        "hint": "Laissez l’énergie telle quelle et doublez la tension : que fait la charge ? Changez ensuite la résistance du corps.",
+        "hand": "La main",
+        "hand_on": "sur le fil",
+        "hand_off": "loin du fil",
+        "voltage": "Tension du fil non touché",
+        "voltage_hint": "Le guide « Sichere Weidezäune » indique pour les appareils de 12 volts un maximum de 7 à 15 kV, selon le modèle.",
+        "energy": "Énergie dans le condensateur",
+        "energy_hint": "Selon le même guide, les appareils de 12 volts stockent de 1 à 8 J.",
+        "body": "Résistance du corps",
+        "body_hint": "De la main jusque dans le sol. La norme teste avec 500 Ω. Kroll et d’autres comptent de 400 Ω pour un enfant pieds nus à 2000 Ω pour un adulte qui ne fait que toucher la clôture.",
+        "peak": "Courant au début",
+        "touched": "Tension du fil touché",
+        "duration": "Durée de l’impulsion",
+        "charge": "Charge par impulsion",
+        "given": "Énergie dans le corps par impulsion",
+        "nearest": "Plus grande part de la ligne",
+        "status": {
+          "away": "Personne ne touche le fil : pendant l’impulsion il est à {{kv}} kV, mais aucun courant ne traverse le corps.",
+          "under": "{{amps}} A au début, presque fini après {{ms}} ms : {{charge}} mC. Dans ce modèle, c’est au plus {{share}} % de la charge à partir de laquelle la fibrillation commence.",
+          "over": "{{amps}} A au début, presque fini après {{ms}} ms : {{charge}} mC. Dans ce modèle, l’impulsion arrive à {{share}} % de la charge à partir de laquelle la fibrillation commence."
+        }
+      },
+      "model": {
+        "intro": "Vu de la clôture, l’appareil est ici un seul condensateur chargé, un réservoir de charge électrique. En réalité, un transformateur se trouve entre les deux et élève d’abord la tension. Une résistance de 500 Ω le remplace, avec le fil et le piquet de terre. Cette valeur est notre choix : avec un corps de 500 Ω, il reste alors sur le fil 4 des 8 kV. Le guide « Sichere Weidezäune » indique 3,5 à 5 kV pour les appareils de 12 volts.",
+        "capacitor": "L’énergie et la tension fixent la taille du condensateur, vu de la clôture : 3 J sous 8 kV donnent 94 nF.",
+        "current": "Le courant est le plus fort au début, 8 A, puis il baisse. Après le temps τ, ici 0,094 ms, il en reste 37 %.",
+        "charge": "Ce qui était dans le condensateur passe une fois : 0,75 mC. La résistance du corps n’apparaît pas. Elle change la force et la durée du courant, pas la charge.",
+        "body": "Le corps et l’appareil se partagent l’énergie selon leur résistance, ici 1,5 J chacun. La norme compte comme durée d’une impulsion le temps le plus court qui contient 95 % de son énergie : 0,14 ms. Si l’on étirait la seconde à une journée, le courant passerait pendant 12 secondes.",
+        "rules": "Une norme limite ces appareils, la CEI 60335-2-76. Nous avons lu l’édition indienne de 1999. Elle permet au plus une impulsion par seconde et, pour les appareils de puissance moyenne, au plus 5 J dans une résistance d’essai de 500 Ω.",
+        "limits": "Quand la fibrillation ventriculaire commence-t-elle ? Pour les chocs courts, c’est la charge qui compte. Panescu et d’autres (2015) ont réuni des essais sur des animaux et d’autres études en un modèle : 1 mC pour une microseconde, plus pour des chocs plus longs. D’autres placent plus haut la limite des impulsions courtes : un brevet cite 2,5 mC comme règle en Nouvelle-Zélande, Kroll et d’autres (2020) citent 4 mC comme proposition. La ligne ne sépare donc pas l’inoffensif du mortel. Avec 5 kV et 5 J, l’impulsion arrive ici à 124 % de la ligne et reste pourtant sous les 5 J de la norme.",
+        "left_out": "Ne sont pas calculés : la peau et les chaussures à part, le chemin à travers le corps, le moment du battement et l’herbe sur le fil. Les vraies impulsions montent moins brusquement."
+      },
+      "computed": {
+        "closed": "Pour l’impulsion, il existe des formules toutes faites. Chaque position des curseurs est recalculée, sans pas de temps. La ligne se compose de trois morceaux.",
+        "line": "Pour les chocs courts, la ligne commence à 1 mC et augmente de 0,494 mC par milliseconde. Puis elle reste à 100 mC, et pour les chocs longs vaut un courant de 38 mA. Pour le courant alternatif de la prise, c’est la valeur efficace multipliée par le temps qui compte.",
+        "nearest": "Quand la charge est-elle la plus proche de la ligne ? Le côté gauche ne fait que baisser avec x, si bien qu’on trouve l’endroit en coupant en deux, encore et encore. Pour l’impulsion du début, c’est après 0,30 ms, avec 63 %.",
+        "joined": "De l’article, nous n’avons lu que le résumé. La pente de 0,494 vient de diapositives de Maytum (2018). Le résumé fait valoir les 100 mC dès 10 ms ; nous prolongeons le premier morceau jusqu’à ce qu’il les atteigne. Cela ne change rien à la comparaison entre clôture et prise."
+      },
+      "sweet": {
+        "answer": "Parce que plus rien ne suit au bout d’un instant. Le condensateur de l’appareil est vide en une fraction de milliseconde. Dans le modèle, 8 A passent au début, 35 fois plus que depuis la prise à travers 1000 Ω. Après 0,14 ms, l’impulsion est presque finie, et 0,75 mC sont passés. Le courant n’est donc pas petit, il est bref. Ce n’est qu’en moyenne sur la seconde entière qu’il est minuscule : 0,75 mA.",
+        "time": "S’il continuait à pleine force, la ligne du modèle serait atteinte après 0,13 ms. L’impulsion arrive au plus à 63 %. La prise, elle, ne s’arrête pas : sa charge atteint la ligne après 0,43 s. La pause aide aussi. Des impulsions séparées de plus de 0,3 s comptent une à une pour le cœur, écrit Maytum à propos de la norme CEI TS 60479-2.",
+        "volts": "Et tous ces volts ? La clôture en a besoin pour qu’une étincelle traverse le pelage. Ils n’apportent pas plus de charge : à énergie égale, une tension double veut dire une charge deux fois plus petite.",
+        "harm": "Cela ne la rend pas inoffensive. Une énergie d’impulsion trop élevée peut éventuellement nuire à la santé, surtout celle des enfants ou des malades, dit le guide « Sichere Weidezäune ». Les décès aux clôtures agricoles sont très rares selon Burke et d’autres (2017), mais il y en a. Et des clôtures sans cesse sous haute tension, comme celle de la frontière entre la Belgique et les Pays-Bas pendant la Première Guerre mondiale, ont tué beaucoup de gens.",
+        "feel": "Combien peu de courant on sent déjà :",
+        "defib": "Un condensateur qui met fin à la fibrillation :",
+        "rcd": "Ce qui doit couper la prise à temps :"
+      },
+      "trick": {
+        "low": "5 kV : 1,2 mC",
+        "high": "10 kV : 0,6 mC",
+        "caption": "Deux impulsions avec 3 J chacune dans le condensateur, à travers 500 Ω. La surface sous la courbe est la charge."
+      },
+      "symbols": {
+        "E": "énergie dans le condensateur",
+        "C": "capacité du condensateur, vue de la clôture",
+        "U0": "tension du fil non touché",
+        "I": "courant à travers le corps",
+        "t": "temps depuis le début",
+        "Ri": "résistance de l’appareil, du fil et du piquet de terre, 500 Ω",
+        "R": "résistance du corps",
+        "tau": "temps jusqu’à ce que le courant soit tombé à 37 %",
+        "Q": "charge qui passe en tout",
+        "ER": "énergie que reçoit le corps",
+        "T95": "durée de l’impulsion : elle contient 95 % de l’énergie",
+        "QF": "charge à partir de laquelle la fibrillation commence dans le modèle",
+        "QW": "cette charge pour des chocs très courts, 1 mC",
+        "k": "ce qui s’ajoute par milliseconde, 0,494 mC",
+        "QP": "cette charge pour des chocs de durée moyenne, 100 mC",
+        "IL": "courant à partir duquel la fibrillation commence pour les chocs longs, 38 mA",
+        "x": "temps, en multiples de τ",
+        "cc": "croissance de la ligne pendant le temps τ, divisée par son début"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electricfence": {
+          "touched": {
+            "title": "4000 volts sur le fil touché",
+            "setting": "La clôture du début : 8 kV, 3 J, 500 Ω.",
+            "reads": "La tension se partage entre l’appareil et le corps selon leur résistance.",
+            "why": "Vérifie combien de tension reste au contact. Le guide indique 3500 à 5000 volts sous 500 Ω ; on compare au milieu, et toute la plage est admise. La résistance interne est choisie pour que la valeur tombe dans cette plage ; on ne vérifie donc que le partage de la tension."
+          },
+          "charge": {
+            "title": "5 J sous 10 kV : un millicoulomb",
+            "setting": "Un condensateur plein : 10 kV, 5 J, 500 Ω.",
+            "reads": "Deux fois l’énergie, divisé par la tension.",
+            "why": "Vérifie que toute la charge traverse une fois le corps.",
+            "step": "De E = ½CU² vient C = 2E/U². Le condensateur contient la charge CU, soit 2E/U = 10 J/10 000 V = 1 mC."
+          },
+          "duration": {
+            "title": "L’impulsion dure 0,14 ms",
+            "setting": "La clôture du début : 8 kV, 3 J, 500 Ω.",
+            "reads": "La moitié du temps de chute, multipliée par le logarithme de 20.",
+            "why": "Vérifie la durée comme la norme la compte : le temps le plus court avec 95 % de l’énergie.",
+            "step": "L’énergie suit le carré du courant, le reste baisse comme e^(−2t/τ). Il reste 5 % quand 2t/τ = ln 20. Avec τ = 0,09375 ms, cela donne 0,1404 ms."
+          },
+          "short": {
+            "title": "1 mC pour une microseconde",
+            "setting": "La ligne à gauche du graphique du bas. La clôture est comme au début.",
+            "reads": "Le début de la ligne et un peu de croissance.",
+            "why": "Vérifie le bout gauche de la ligne avec le modèle de Panescu et d’autres."
+          },
+          "long": {
+            "title": "10 coulombs en cinq minutes",
+            "setting": "La ligne à 300 s, loin à droite du dessin. La clôture est comme au début.",
+            "reads": "Un courant de 38 mA, multiplié par le temps.",
+            "why": "Vérifie l’autre bout de la ligne. La page trouve 11,4 coulombs, car les 38 mA sont déjà une approximation dans la source."
+          },
+          "socket": {
+            "title": "La prise atteint la ligne après 435 ms",
+            "setting": "230 V à travers 1000 Ω. La clôture est comme au début.",
+            "reads": "La charge de la ligne, divisée par le courant.",
+            "why": "Vérifie le point où les deux courbes se rencontrent.",
+            "step": "230 V à travers 1000 Ω font passer 0,23 A. Entre 10 ms et 5 s, la ligne de la source est à 100 mC. 100 mC divisés par 0,23 A font 435 ms."
+          }
+        }
+      },
+      "symbols": {
+        "electricfence_UR": "tension du fil touché",
+        "electricfence_U0": "tension du fil non touché",
+        "electricfence_R": "résistance du corps",
+        "electricfence_Ri": "résistance de l’appareil, du fil et du piquet de terre, 500 Ω",
+        "electricfence_Q": "charge qui passe en tout",
+        "electricfence_E": "énergie dans le condensateur",
+        "electricfence_T95": "durée de l’impulsion : elle contient 95 % de l’énergie",
+        "electricfence_tau": "temps jusqu’à ce que le courant soit tombé à 37 %",
+        "electricfence_QF": "charge à partir de laquelle la fibrillation commence dans le modèle",
+        "electricfence_QW": "cette charge pour des chocs très courts, 1 mC",
+        "electricfence_k": "ce qui s’ajoute par milliseconde, 0,494 mC",
+        "electricfence_t": "temps depuis le début",
+        "electricfence_IL": "courant à partir duquel la fibrillation commence pour les chocs longs, 38 mA",
+        "electricfence_U": "tension de la prise, 230 V"
+      }
+    }
+  }
+}

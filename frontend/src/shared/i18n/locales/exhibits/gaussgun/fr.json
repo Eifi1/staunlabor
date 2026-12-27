@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "gaussgun": {
+      "at": {
+        "rail": "Sur un rail est fixé un aimant puissant, aussi gros que les billes d’acier à côté de lui. D’un côté, trois d’entre elles y adhèrent en rangée. De l’autre, vous laissez rouler lentement une quatrième bille d’acier.",
+        "you": "Un claquement, et la bille du bout part à toute vitesse. Envoyez-en tout de suite une autre, sans rien remettre en place. Que se passe-t-il ?"
+      },
+      "view_row": "La rangée sur le rail et, dessous, l’énergie des billes dans le champ magnétique",
+      "view_stages": "La vitesse de la dernière bille après un à dix canons à la suite",
+      "view_blow": "Ce qui arrive à la dernière bille et ce que coûte l’arrachement, pour deux billes l’une après l’autre",
+      "scene": {
+        "energy": "Énergie de la bille dans le champ magnétique"
+      },
+      "stages": {
+        "speed": "Vitesse en m/s après 1 à 10 canons",
+        "caption": "Dix canons identiques à la suite, chacun reçoit la bille du précédent. Dans ce calcul, rien ne se perd en chemin."
+      },
+      "blow": {
+        "first": "Première bille",
+        "second": "Deuxième bille, rien remis en place",
+        "passed": "arrive à la dernière bille",
+        "leave": "il lui faut pour s’arracher",
+        "caption": "Avec la première bille, il arrive bien plus que ne coûte l’arrachement. Avec la deuxième, cela ne suffit pas."
+      },
+      "play": {
+        "title": "Lâchez une bille",
+        "hint": "Envoyez d’abord une bille, puis aussitôt la suivante. Ensuite, remettez la rangée en place à la main et réessayez.",
+        "send": "Lâcher la bille",
+        "next": "Bille suivante",
+        "reset": "Remettre à la main",
+        "caption": "Ralenti dix fois. En couleur : la bille qui arrive, l’aimant et la dernière bille. En bas, la première tombe dans un creux à gauche, la dernière doit sortir du sien à droite. Une bille lente est encore dans l’image à la fin du film.",
+        "middle": "Au milieu",
+        "magnet": "Aimant",
+        "steel": "Bille d’acier",
+        "behind": "Billes derrière le milieu",
+        "behind_hint": "Plus la dernière bille est loin de l’aimant, plus elle s’arrache facilement. Mais chaque bille absorbe un peu du choc. Devant et derrière, il y en a 9 au plus en tout.",
+        "front": "Billes devant le milieu",
+        "front_hint": "C’est ici qu’arrive la nouvelle bille. Avec un aimant au milieu, elle y reste collée, et il y en a une de plus.",
+        "push": "Vitesse au lâcher",
+        "push_hint": "La vitesse de la bille tant qu’elle est loin de l’aimant.",
+        "tiles": "Ce tir",
+        "impact_tile": "Vitesse à l’impact",
+        "exit_tile": "Vitesse de la dernière bille",
+        "pull_tile": "Traction de l’aimant à l’impact",
+        "pulled_tile": "Énergie du champ magnétique",
+        "share_tile": "Traverse la rangée",
+        "lost_tile": "Perdue dans la rangée",
+        "leave_tile": "Coût de l’arrachement",
+        "reset_tile": "Travail de la main pour remettre en place",
+        "reset_note": "sous zéro : ici l’aimant aide plus qu’il ne coûte",
+        "settles_tile": "Après un très grand nombre de canons",
+        "status": {
+          "ready": "La bille est prête. Billes d’acier devant le milieu : {{front}}, derrière : {{behind}}.",
+          "rolls": "La bille approche, et l’aimant l’attire de plus en plus fort.",
+          "rolls_steel": "La bille approche à vitesse constante. Rien ne l’attire.",
+          "times": "La dernière bille part à {{exit}} m/s, soit {{times}} fois la vitesse à laquelle vous avez lâché la première ({{push}} m/s).",
+          "faster": "La dernière bille part à {{exit}} m/s, à peine plus vite que la première quand vous l’avez lâchée ({{push}} m/s).",
+          "same": "La dernière bille part à {{exit}} m/s, pratiquement aussi vite que la première quand vous l’avez lâchée.",
+          "slower": "La dernière bille part à {{exit}} m/s, moins vite que la première quand vous l’avez lâchée ({{push}} m/s).",
+          "held": "Aucune bille ne part. La dernière reçoit {{passed}} mJ, mais s’arracher coûterait {{leave}} mJ. La nouvelle bille reste collée elle aussi.",
+          "full": "Il n’y a plus de place pour une bille. Remettez la rangée en place à la main."
+        }
+      },
+      "model": {
+        "in_intro": "Loin de l’aimant, la bille ne le sent presque pas. Plus elle s’approche, plus il tire fort. Sur ce chemin, le champ magnétique lui donne de l’énergie, et elle accélère.",
+        "in": "À l’énergie du départ s’ajoute celle du champ magnétique. La somme donne la vitesse à l’impact.",
+        "wells": "Un groupe de Lyon a mesuré l’attraction sur des billes d’acier de 28 g et en a tiré l’énergie : 72 mJ si la bille frappe l’aimant lui-même, 7,2 mJ avec une bille entre les deux, 1,4 mJ avec deux. Pour chaque bille de plus, cette page suppose que la valeur baisse encore dans le même rapport qu’avec la deuxième. La première bille frappe ainsi à 2,27 m/s.",
+        "through_intro": "Le choc passe de bille en bille comme une onde de pression. En chemin, une partie de l’énergie se perd, nettement plus avec un aimant dans la rangée que sans.",
+        "through": "C’est la part de l’énergie qui arrive à la dernière bille. Chaque bille de la rangée coûte 2,4 points de pourcentage. Sans aimant, on met 0,95 au lieu de 0,61. Avec l’aimant et trois billes derrière, 51 % passent.",
+        "to_cradle": "Le même choc, sans aucun aimant :",
+        "out": "Ce qui arrive, moins ce qu’il faut à la dernière bille pour s’éloigner de l’aimant. Si ce n’est pas plus que zéro, elle reste collée.",
+        "numbers": "Avec trois billes derrière l’aimant et 0,10 m/s au lâcher : le champ magnétique donne 72,0 mJ, 35,1 mJ se perdent dans la rangée, l’arrachement coûte 1,4 mJ. Il reste 35,7 mJ, soit 1,60 m/s, 16 fois la vitesse du lâcher.",
+        "hand": "C’est le travail de la main qui arrache la bille collée devant et la replace derrière. Ici, 70,6 mJ. Le même travail soulève la bille de 26 cm.",
+        "momentum": "L’élan non plus ne vient pas de rien. Pendant que l’aimant attire la bille, elle tire sur lui tout aussi fort. S’il ne glisse pas, c’est qu’il est fixé au rail. C’est donc le rail qui reçoit l’élan opposé."
+      },
+      "computed": {
+        "intro": "Pour le résultat, les énergies avant et après le choc suffisent. Seul le film demande de savoir quand la bille est où.",
+        "way": "L’énergie dans le champ magnétique diminue comme la puissance six de la distance. Elle donne la vitesse en chaque point, et la vitesse donne le temps.",
+        "sum": "Le temps est additionné par pas de 2 mm. Si la bille frappe l’aimant lui-même, cette loi suit la force mesurée. S’il y a déjà des billes entre les deux, la page suppose la même forme. Le choc traverse la rangée si vite qu’il est dessiné comme un instant.",
+        "stages": "Si plusieurs canons identiques se suivent, chacun part de l’énergie du précédent. On perd toujours la même part, on ajoute toujours la même énergie. La bille s’approche donc d’une limite. Ici, c’est 2,29 m/s, et après cinq canons elle en a 98 %.",
+        "source": "Le modèle et les mesures sont d’Arsène Chemin et de quatre autres chercheurs (American Journal of Physics, 2017). Ils n’indiquent pas la vitesse de la dernière bille après un seul canon de cette taille. Elle est ici calculée à partir de leurs chiffres. La perte avec aimant vient d’une seule rangée de sept billes. Ils ont mesuré dix canons à la suite avec des billes plus petites : là aussi, la vitesse n’augmentait plus à la fin.",
+        "left_out": "Sont laissés de côté : le frottement, l’air et le roulement des billes, d’autres billes qui se détachent avec la dernière, et un aimant qui glisse quand même un peu."
+      },
+      "sweet": {
+        "near_far": "L’astuce, c’est la distance. La première bille tombe jusqu’à l’aimant, là où il tire le plus fort. La dernière part deux billes plus loin, là où il ne tire plus que faiblement. Le champ magnétique donne donc beaucoup et reprend peu.",
+        "second": "Ensuite, la première bille reste collée à l’aimant. La suivante la frappe et ne reçoit plus que 7,2 mJ. C’est exactement ce que la dernière devrait payer maintenant, car il y a une bille entre les deux de chaque côté. Comme le choc en perd une partie, un départ en douceur ne suffit pas.",
+        "hand": "L’énergie vient donc du champ magnétique, et c’est la main qui l’y a mise. Celui qui arrache la bille de l’aimant et la replace derrière recharge le canon. Aucun tir n’est gratuit."
+      },
+      "symbols": {
+        "K0": "énergie de la bille au lâcher",
+        "K1": "énergie à l’impact",
+        "Un": "énergie du champ magnétique, avec n billes entre les deux",
+        "Um": "énergie d’arrachement, avec m − 1 billes entre les deux",
+        "n": "billes d’acier devant le milieu",
+        "m": "billes d’acier derrière le milieu",
+        "v1": "vitesse à l’impact",
+        "M": "masse d’une bille",
+        "eta": "part de l’énergie qui traverse la rangée",
+        "K": "énergie qui reste à la dernière bille",
+        "W": "travail de la main",
+        "x": "distance du centre de la bille à l’aimant",
+        "x0": "cette distance au contact de la rangée",
+        "Ux": "énergie du champ magnétique jusqu’à ce point",
+        "vx": "vitesse en ce point",
+        "t": "temps",
+        "Ki": "énergie après le canon numéro i",
+        "Kinf": "énergie après un très grand nombre de canons"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gaussgun_K0": "énergie de la bille au lâcher",
+        "gaussgun_v1": "vitesse à l’impact",
+        "gaussgun_M": "masse d’une bille",
+        "gaussgun_eta": "part de l’énergie qui traverse la rangée",
+        "gaussgun_n": "billes d’acier devant le milieu",
+        "gaussgun_m": "billes d’acier derrière le milieu",
+        "gaussgun_K": "énergie qui reste à la dernière bille",
+        "gaussgun_W": "travail de la main",
+        "gaussgun_Kinf": "énergie après un très grand nombre de canons",
+        "gaussgun_U0": "énergie du champ magnétique quand la bille touche l’aimant",
+        "gaussgun_U2": "énergie d’arrachement avec deux billes entre les deux",
+        "gaussgun_F": "traction de l’aimant au contact",
+        "gaussgun_R": "rayon d’une bille",
+        "gaussgun_vinf": "vitesse après un très grand nombre de canons"
+      },
+      "cases": {
+        "gaussgun": {
+          "impact": {
+            "setting": "Aimant, trois billes derrière, lâcher à 0,10 m/s.",
+            "title": "L’impact : 2,27 m/s",
+            "reads": "La vitesse de la première bille quand elle touche l’aimant.",
+            "why": "Vérifie que toute l’énergie du champ magnétique devient mouvement. Le groupe l’a confirmé avec une caméra rapide."
+          },
+          "pull": {
+            "setting": "Aimant, trois billes derrière, lâcher à 0,10 m/s.",
+            "title": "La traction au contact : environ 25 N",
+            "reads": "La force avec laquelle l’aimant attire la bille qui le touche.",
+            "why": "Vérifie l’évolution de l’énergie avec la distance. La page donne 22,7 N, la source dit « typiquement 25 N »."
+          },
+          "out": {
+            "setting": "Aimant, trois billes derrière, lâcher à 0,10 m/s.",
+            "title": "Ce qui reste à la dernière bille : 35,7 mJ",
+            "reads": "L’énergie de mouvement de la dernière bille loin de l’aimant.",
+            "why": "Vérifie tout le calcul d’un tir. La source n’en donne pas de valeur mesurée.",
+            "step": "Quatre billes avec l’aimant laissent passer 0,61 − 0,024 · 4 = 0,514 de l’énergie. Sur 72,14 mJ, cela fait 37,1 mJ, et l’arrachement coûte 1,4 mJ."
+          },
+          "many": {
+            "setting": "Aimant, trois billes derrière, lâcher à 0,10 m/s.",
+            "title": "Après un très grand nombre de canons : 2,29 m/s",
+            "reads": "La vitesse vers laquelle tend la bille.",
+            "why": "Vérifie où la suite de canons cesse d’accélérer la bille.",
+            "step": "À la limite, chaque canon prend autant qu’il donne. De K = 0,514 · (K + 72) − 1,4 on tire K = 73,3 mJ, puis la vitesse."
+          },
+          "hand": {
+            "setting": "Aimant, trois billes derrière, lâcher à 0,10 m/s.",
+            "title": "Remettre en place à la main : 70,6 mJ",
+            "reads": "Le travail pour remettre la rangée comme avant le tir.",
+            "why": "Vérifie d’où vient finalement l’énergie du tir.",
+            "step": "Arracher la bille de l’aimant coûte 72 mJ. Quand on la replace derrière, avec deux billes entre les deux, le champ magnétique rend 1,4 mJ."
+          },
+          "seven": {
+            "setting": "Aimant, deux billes devant, quatre derrière.",
+            "title": "Sept billes avec aimant : 44 % passent",
+            "reads": "La part de l’énergie qui arrive à la dernière bille.",
+            "why": "Vérifie la formule de la perte sur la seule rangée mesurée avec aimant. La page donne 44,2 %."
+          }
+        }
+      }
+    }
+  }
+}

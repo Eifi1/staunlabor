@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "highjump": {
+      "at": {
+        "bar": "Quelqu’un saute par-dessus une barre, sur le dos. Vous voyez le saut de côté et la barre par son extrémité. Le point clair est le centre de masse, la ligne pointillée son chemin.",
+        "you": "Lancez le saut. Tendez ensuite le corps : de combien faut-il baisser la barre ? Changez aussi le moment où le corps se replie.",
+        "real": "Tout est calculé : un corps en huit pièces, aussi grand que les finalistes d’un championnat du monde et montant autant qu’on l’a mesuré chez eux. L’épaisseur du corps est notre hypothèse."
+      },
+      "view_scene": "Une personne de côté, courbée sur le dos autour d’une barre, avec son centre de masse et sa trajectoire ; à droite, un tapis et une échelle de hauteur",
+      "view_pass": "Ce qui se trouve au-dessus de la barre à chaque instant : une bande entre dos et ventre, la hauteur du centre de masse en arc et la barre en ligne",
+      "view_bend": "À quelle hauteur au-dessus ou au-dessous du sommet du centre de masse la barre peut se trouver, pour chaque courbure : deux courbes qui montent vite, puis de moins en moins, et redescendent légèrement tout à la fin",
+      "pass": {
+        "bar": "barre",
+        "centre": "centre de masse",
+        "axis_height": "hauteur, en m",
+        "axis_time": "temps après le sommet, en s",
+        "caption": "L’endroit au-dessus de la barre, instant par instant : le corps y passe, de la tête aux pieds. Son bord inférieur doit toujours rester au-dessus de la barre. Le centre de masse n’y est qu’un instant."
+      },
+      "bend": {
+        "centre": "centre de masse, sommet",
+        "straight": "genoux tendus",
+        "axis_over": "barre la plus haute, en cm",
+        "axis_bend": "courbure du corps",
+        "caption": "À quelle hauteur la barre peut se trouver, mesurée depuis le sommet du centre de masse, pour le saut du début. Trait plein : genoux pliés de 70°. Tirets : genoux tendus."
+      },
+      "play": {
+        "title": "Sauter",
+        "hint": "Lancez le saut ou parcourez-le à la main. Au début, l’image est au point le plus haut.",
+        "caption": "De côté et à l’échelle. Si le dos touche la barre, elle tombe ; cette chute est seulement dessinée et ne change pas le saut.",
+        "flat": "Tendu",
+        "bent": "Courbé",
+        "bend": "Courbure du corps",
+        "bend_hint": "Angle vers l’arrière entre les cuisses et la tête, réparti entre hanches, reins, thorax et cou. Il croît de l’envol au point le plus haut.",
+        "knee": "Flexion des genoux",
+        "knee_hint": "Genoux pliés, les jambes pendent du côté de l’élan.",
+        "unbend": "Repli du corps",
+        "unbend_hint": "Temps après le sommet où le corps commence à ramener les jambes vers le haut et l’avant. Cela dure 0,2 s. Négatif : déjà avant.",
+        "speed": "Vitesse vers le haut",
+        "speed_hint": "À l’envol. Elle seule décide de combien le centre de masse monte encore.",
+        "peak": "Sommet derrière la barre",
+        "peak_hint": "0 signifie juste au-dessus de la barre. Négatif : avant, l’envol était trop loin.",
+        "bar": "Hauteur de la barre",
+        "bar_hint": "Jusqu’au bord supérieur.",
+        "at": "Temps après le sommet",
+        "at_hint": "À la main à travers le saut, de l’envol au tapis.",
+        "tiles": "Ce saut",
+        "peak_tile": "Centre de masse au plus haut",
+        "clear_tile": "Barre la plus haute possible",
+        "board_tile": "Tendu",
+        "board_note": "barre la plus haute avec le même envol",
+        "upright_tile": "Debout",
+        "upright_note": "les pieds arriveraient à cette hauteur",
+        "hips_tile": "Hanches au-dessus du centre de masse",
+        "hips_note": "au point le plus haut",
+        "turn_tile": "Rotation en montée",
+        "turn_note": "en moyenne, de debout à l’horizontale",
+        "below_tile": "Corps sous la barre",
+        "below_note": "part de la masse, à cet instant",
+        "status": {
+          "stays": "La barre tient, jusqu’à {{clear}} m.",
+          "falls": "La barre tombe. Au plus bas : {{part}}, {{cm}} cm trop bas. Jusqu’à {{clear}} m, elle tiendrait.",
+          "above": "Le centre de masse monte à {{peak}} m, soit {{cm}} cm de plus que cette barre la plus haute.",
+          "level": "Le centre de masse monte à {{peak}} m, aussi haut que cette barre la plus haute.",
+          "below": "Le centre de masse ne monte qu’à {{peak}} m et reste {{cm}} cm sous cette barre la plus haute.",
+          "part": {
+            "head": "la tête",
+            "neck": "la nuque",
+            "back": "le dos",
+            "loin": "les reins",
+            "seat": "les fesses",
+            "knees": "le creux des genoux",
+            "heels": "les talons",
+            "toes": "les pieds"
+          }
+        }
+      },
+      "sweet": {
+        "trick": "Parce que le corps peut ainsi contourner la barre morceau par morceau. Il n’a jamais besoin d’être tout entier au-dessus : la tête et les épaules redescendent déjà quand les hanches la passent et que les jambes suivent encore. Dans ce modèle, au moins 18 % de la masse est toujours plus bas que la barre à 2,30 m.",
+        "numbers": "L’envol fixe la hauteur atteinte par le centre de masse : ici 2,32 m. Ce qu’elle vaut dépend de la posture. Dans ce modèle, elle suffit pour 2,31 m courbé, 2,20 m tendu et 1,24 m debout. Pour passer 2,31 m tendu, il faudrait environ 4,6 m/s vers le haut au lieu des 4,37 de cette page.",
+        "timing": "La courbure seule ne suffit pas. Si le corps reste courbé, les pieds font tomber la barre ; s’il se replie trop tôt, il s’assied dessus. Commencer 0,1 s avant le sommet au lieu de 0,1 s après coûte ici 24 cm, et 0,3 s après, presque autant.",
+        "why": "Sur le dos n’est pas la seule façon. Dans les années 1960, on sautait face à la barre, en rouleau ventral, en courbant de même le corps autour d’elle. Selon le biomécanicien Jesús Dapena, le flop, le saut sur le dos, fait 5 à 7 cm de mieux au-dessus de la barre que le dernier rouleau ventral, mais perd à peu près autant à l’envol. Il s’est imposé, dit-il, parce qu’il est bien plus facile à apprendre. Les tapis de mousse l’ont rendu possible : on retombe sur le dos."
+      },
+      "model": {
+        "intro": "L’envol fixe la trajectoire du centre de masse. En l’air, aucun mouvement ne peut plus l’élever ; abaisser une partie du corps ne fait que relever les autres.",
+        "rise": "Après l’envol, le centre de masse monte jusqu’à épuiser sa vitesse vers le haut. 4,37 m/s donnent 0,97 m, en plus des 1,35 m où il se trouve déjà à l’envol. Cette vitesse est choisie : 0,97 m, c’est la montée moyenne des finalistes des Mondiaux en salle de 2018. La même étude a mesuré chez eux 4,62 m/s, ce qui donnerait 1,09 m. Les deux moyennes ne s’accordent donc pas tout à fait.",
+        "centre": "Le centre de masse est la moyenne de toutes les parties du corps, chacune comptée selon sa masse. Il n’est pas forcément dans le corps : dans un arc, il est dans le creux.",
+        "bent": "Au point le plus haut, les hanches sont dans ce modèle 14 cm au-dessus du centre de masse. Mais le corps y descend d’environ 12 cm. Le centre de masse s’approche donc de la barre, mais dans le saut du début il reste 1 cm au-dessus de la plus haute possible.",
+        "clear": "Le corps passe devant la barre. L’endroit le plus bas où le dos traverse son plan est la barre la plus haute qui tient.",
+        "measured": "On dit souvent que le centre de masse passe sous la barre. C’est possible : à 3,4 m/s, il reste dans le modèle environ 1 cm sous la barre la plus haute. Ce n’est pas l’habitude. En finale des Mondiaux en salle de 2018, le centre de masse de sept hommes est monté en moyenne à 2,33 m, pour des barres vers 2,25 m. Selon Dapena, la barre la plus haute possible se trouve d’ordinaire sous le sommet du centre de masse ; chez l’un de ses sauteurs, les deux étaient à la même hauteur.",
+        "straddle": "Le prix du flop : à l’envol, les bras et la jambe montent moins haut qu’en rouleau ventral, et le centre de masse part de plus bas. Selon Dapena, une course d’élan plus rapide compense cela. La courbe de l’élan aide à être bas avant l’envol et incliné à l’opposé de la barre ; c’est ainsi que naît la rotation.",
+        "to_somersault": "Dans un salto aussi, la posture décide de ce que devient le même envol :",
+        "to_standup": "La place du centre de masse compte déjà quand on se lève d’une chaise :"
+      },
+      "computed": {
+        "body": "Huit pièces : la tête, trois morceaux de tronc, les cuisses, les jambes, les pieds et les bras le long du dos. Leurs masses et leurs centres viennent d’un tableau d’hommes mesurés, étiré à 1,94 m, la taille moyenne de sept finalistes. Les longueurs de la tête, du tronc et des jambes, nous les avons fixées nous-mêmes ; elles n’ont pas été vérifiées dans une source.",
+        "path": "Le centre de masse vole régulièrement vers la barre, à 2,67 m/s, et descend des deux côtés du sommet.",
+        "momentum": "En l’air, le moment cinétique ne change pas. Si une partie bouge par rapport aux autres, tout le corps tourne d’autant plus vite ou plus lentement. Il est choisi ici pour que le corps soit debout à l’envol et à plat au point le plus haut.",
+        "turn": "Un quart de tour dans le temps qui mène au sommet : à 4,37 m/s, cela fait 0,45 s et en moyenne environ 200° par seconde.",
+        "steps": "La rotation est calculée par petits pas, 110 jusqu’au sommet et 150 ensuite. À chaque pas, on regarde lequel des 85 points du dos traverse le plan de la barre, et à quelle hauteur.",
+        "assumed": "Sont supposées l’épaisseur du corps, 24 cm aux hanches, la longueur des bras et des pieds, la répartition égale de la courbure et la façon dont le corps se replie. Chaque centimètre d’épaisseur vers le bas coûte un centimètre de barre : le modèle ne dit donc pas avec certitude si le centre de masse passe juste au-dessus ou juste au-dessous.",
+        "left_out": "On laisse de côté l’élan et l’impulsion, la rotation autour de l’axe du corps en montée, tout ce qui est latéral et l’air. Les bras et la jambe libre ne sont pas levés à l’envol, c’est pourquoi la figure flotte un peu au début. Une vraie barre peut être effleurée tant qu’elle ne tombe pas."
+      },
+      "symbols": {
+        "H": "hauteur maximale du centre de masse",
+        "h0": "hauteur du centre de masse à l’envol, 1,35 m",
+        "v": "vitesse vers le haut à l’envol",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "rS": "position du centre de masse",
+        "ri": "position d’une partie du corps (son propre centre)",
+        "share": "part de cette pièce dans la masse",
+        "hL": "barre la plus haute qui tient",
+        "zR": "hauteur du dos dans le plan de la barre, à l’instant t",
+        "place": "distance du centre de masse au plan de la barre, et sa hauteur",
+        "u": "vitesse vers la barre, 2,67 m/s",
+        "t": "temps après le sommet",
+        "x0": "distance du sommet derrière la barre",
+        "L": "moment cinétique autour du centre de masse",
+        "I": "moment d’inertie dans cette posture",
+        "omega": "vitesse de rotation du corps entier",
+        "Li": "moment cinétique du mouvement des parties entre elles",
+        "omega_mean": "rotation moyenne en montée"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "highjump_H": "hauteur maximale du centre de masse",
+        "highjump_h0": "hauteur du centre de masse à l’envol, 1,35 m",
+        "highjump_v": "vitesse vers le haut à l’envol",
+        "highjump_g": "accélération de la pesanteur, 9,80665 m/s²",
+        "highjump_hL": "barre la plus haute qui tient",
+        "highjump_u": "vitesse vers la barre, 2,67 m/s",
+        "highjump_t": "temps après le sommet",
+        "highjump_hS": "hauteur du centre de masse debout",
+        "highjump_h": "taille du corps",
+        "highjump_mi": "part d’une pièce dans la masse",
+        "highjump_zi": "hauteur du centre de cette pièce",
+        "highjump_zih": "hauteur du centre de cette pièce, depuis les hanches",
+        "highjump_zk": "hauteur d’une articulation, comptée depuis les hanches",
+        "highjump_lk": "longueur du morceau de tronc jusqu’à l’articulation suivante",
+        "highjump_beta": "courbure à chacune des quatre articulations",
+        "highjump_d": "hauteur des hanches au-dessus du centre de masse",
+        "highjump_zH": "hauteur des hanches",
+        "highjump_z": "hauteur d’un point du dos, depuis le sommet du centre de masse",
+        "highjump_s": "place de ce point le long du corps, du centre de masse vers la tête",
+        "highjump_r": "demi-épaisseur du corps à cet endroit",
+        "highjump_omega": "vitesse de rotation, un quart de tour jusqu’au sommet"
+      },
+      "cases": {
+        "highjump": {
+          "rise": {
+            "title": "0,97 m de montée",
+            "setting": "4,62 m/s vers le haut, la moyenne des essais réussis en finale des Mondiaux en salle de 2018.",
+            "reads": "On a mesuré sur des films de combien le centre de masse montait encore après l’envol.",
+            "why": "Vérifie la montée. On admet 13 % : les moyennes de l’étude ne concordent pas tout à fait entre elles, car 4,62 m/s élèvent de 1,09 m."
+          },
+          "standing": {
+            "title": "Le centre de masse à 56 % de la taille",
+            "setting": "Le corps de la page, debout et droit.",
+            "reads": "Dans une expérience d’élèves, le centre de masse des hommes se trouvait en moyenne à 0,560 de la taille.",
+            "why": "Vérifie que les huit pièces forment un corps crédible. On admet 2 %."
+          },
+          "hips": {
+            "title": "Les hanches 14 cm au-dessus du centre de masse",
+            "setting": "Le saut du début, au point le plus haut.",
+            "reads": "En finale de 2018, le bassin est monté en moyenne à 2,47 m, le centre de masse à 2,33 m.",
+            "why": "Vérifie que la courbure du début correspond à de vrais sauts. On admet 10 %, car les valeurs individuelles varient de 4 à 7 cm."
+          },
+          "level": {
+            "title": "Barre et centre de masse à la même hauteur",
+            "setting": "Le saut du début.",
+            "reads": "Dans une étude de 1980, Dapena a filmé un sauteur qui passait la barre alors que son centre de masse ne montait qu’à sa hauteur.",
+            "why": "Vérifie l’essentiel de la page : un corps courbé passe presque aussi haut que monte son centre de masse. On admet 1 %, soit un peu plus de 2 cm."
+          },
+          "bow": {
+            "title": "Un arc de 100°",
+            "setting": "Corps courbé de 100°, genoux tendus.",
+            "reads": "Un tableau donne la masse de chaque partie du corps et la place de son centre.",
+            "why": "Vérifie où se trouve le centre de masse d’un corps courbé.",
+            "step": "Depuis les hanches, on enchaîne pièce après pièce, chacune inclinée de 25° de plus. Chaque hauteur fois sa part de masse, le tout additionné : c’est la distance du centre de masse sous les hanches."
+          },
+          "board": {
+            "title": "Tendu par-dessus 2,20 m",
+            "setting": "Aucune courbure, genoux tendus, pour le reste le saut du début.",
+            "reads": "Un corps lancé monte de v²/(2g) ; un tableau donne la masse et le centre de chaque partie du corps.",
+            "why": "Vérifie tout le vol et la barre la plus haute. On admet un cent-millième : la page calcule par pas, à quelques centièmes de millimètre près.",
+            "step": "Un corps droit tourne régulièrement, un quart de tour jusqu’au sommet. Pour 2800 points de son dos, on cherche par dichotomie l’instant où ils traversent le plan de la barre. La plus basse de ces hauteurs compte."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+[
+ {
+  "key": "speed",
+  "unit": "m/s",
+  "expected": 1315.0,
+  "measured": 1314.89470767,
+  "deviation": 8.00702116604e-05,
+  "tolerance": 0.0005,
+  "derived": false,
+  "setting": {
+   "material": "steel",
+   "length_m": 50.0,
+   "bore_mm": 100.0,
+   "wall_mm": 4.0,
+   "speed_m_s": 2.0,
+   "close_ms": 5.0,
+   "main_bar": 3.0
+  },
+  "sources": [
+   {
+    "cite": "SimScale, SimWiki, “What is Water Hammer?”, “Worked example”, step 1",
+    "url": "https://www.simscale.com/docs/simwiki/cfd-computational-fluid-dynamics/what-is-water-hammer/",
+    "quote": "A 500 m steel water line (DN100, internal diameter 100 mm, wall thickness 4 mm) carries water at 2.0 m/s. … With K = 2.2 GPa, ρ = 998 kg/m³, E = 200 GPa and c = 1, equation (3) gives: … ≈ 1,315 m/s"
+   }
+  ]
+ },
+ {
+  "key": "surge",
+  "unit": "bar",
+  "expected": 26.2,
+  "measured": 26.2452983651,
+  "deviation": 0.00172894523383,
+  "tolerance": 0.002,
+  "derived": false,
+  "setting": {
+   "material": "steel",
+   "length_m": 50.0,
+   "bore_mm": 100.0,
+   "wall_mm": 4.0,
+   "speed_m_s": 2.0,
+   "close_ms": 5.0,
+   "main_bar": 3.0
+  },
+  "sources": [
+   {
+    "cite": "SimScale, SimWiki, “What is Water Hammer?”, “Worked example”, step 3",
+    "url": "https://www.simscale.com/docs/simwiki/cfd-computational-fluid-dynamics/what-is-water-hammer/",
+    "quote": "The flow stops completely, so Δv = 2.0 m/s: Δp = 998 × 1,315 × 2.0 ≈ 2.62×10⁶ Pa = 26.2 bar"
+   },
+   {
+    "cite": "SimScale, SimWiki, “What is Water Hammer?”, “Water hammer equation”",
+    "url": "https://www.simscale.com/docs/simwiki/cfd-computational-fluid-dynamics/what-is-water-hammer/",
+    "quote": "Equation (1) has no pipe length in it. For a fast closure, a long pipe and a short pipe see the same peak pressure. Length only sets how fast “fast” has to be."
+   }
+  ]
+ },
+ {
+  "key": "plastic",
+  "unit": "bar",
+  "expected": 7.5,
+  "measured": 7.48718053345,
+  "deviation": 0.00170926220709,
+  "tolerance": 0.002,
+  "derived": false,
+  "setting": {
+   "material": "pvc",
+   "length_m": 50.0,
+   "bore_mm": 100.0,
+   "wall_mm": 5.0,
+   "speed_m_s": 2.0,
+   "close_ms": 5.0,
+   "main_bar": 3.0
+  },
+  "sources": [
+   {
+    "cite": "SimScale, SimWiki, “What is Water Hammer?”, table 1",
+    "url": "https://www.simscale.com/docs/simwiki/cfd-computational-fluid-dynamics/what-is-water-hammer/",
+    "quote": "PVC (E = 3 GPa, e = 5 mm), fast closure … 375 … 7.5 bar … Table 1: Pressure rise for the 500 m DN100 line at 2.0 m/s"
+   }
+  ]
+ },
+ {
+  "key": "slow",
+  "unit": "bar",
+  "expected": 2.994,
+  "measured": 2.994,
+  "deviation": 1.63159028335e-15,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "material": "copper",
+   "length_m": 10.0,
+   "bore_mm": 13.0,
+   "wall_mm": 1.0,
+   "speed_m_s": 1.5,
+   "close_ms": 100.0,
+   "main_bar": 3.0
+  },
+  "sources": [
+   {
+    "cite": "SimScale, SimWiki, “What is Water Hammer?”, “Slow valve closure”",
+    "url": "https://www.simscale.com/docs/simwiki/cfd-computational-fluid-dynamics/what-is-water-hammer/",
+    "quote": "When the closure time t_c is longer than 2L/a, the reflected low-pressure wave gets back to the valve before it is fully shut and partly cancels the surge. Michaud’s formula is a quick first estimate for a linear decrease in velocity: Δp ≈ 2ρLv₀/t_c"
+   }
+  ]
+ },
+ {
+  "key": "bench",
+  "unit": "bar",
+  "expected": 5.76653382,
+  "measured": 5.78043607358,
+  "deviation": 0.00241085095734,
+  "tolerance": 0.004,
+  "derived": false,
+  "setting": {
+   "material": "copper",
+   "length_m": 37.2,
+   "bore_mm": 22.0,
+   "wall_mm": 1.6,
+   "speed_m_s": 0.19993017644601732,
+   "close_ms": 9.0,
+   "main_bar": 3.1329216000000004
+  },
+  "sources": [
+   {
+    "cite": "A. Bergant and others, “Parameters affecting water-hammer wave attenuation, shape and timing — Part 2: Case studies”, J. Hydraulic Research 46, 382–391 (2008), §3.2.1",
+    "url": "https://www.win.tue.nl/~atijssel/pdf_files/Bergant-et-al_2008b.pdf",
+    "quote": "‘classical model’: H_ve,max = 58.9 m"
+   },
+   {
+    "cite": "A. Bergant and others, “Parameters affecting water-hammer wave attenuation, shape and timing — Part 2: Case studies”, J. Hydraulic Research 46, 382–391 (2008), §1.1",
+    "url": "https://www.win.tue.nl/~atijssel/pdf_files/Bergant-et-al_2008b.pdf",
+    "quote": "a straight L = 37.2 m long sloping copper pipeline of D = 22 mm internal diameter and e = 1.6 mm wall thickness connecting two tanks … The initial discharge in the case studies is Q₀ = 0.076 × 10⁻³ m³/s … and the static head in tank 2 is H_T2 = 32 m …; however, to obtain liquid column separation, Q₀ = 0.114 × 10⁻³ m³/s … and H_T2 = 22 m … were used. The valve closure time for all cases is t_c = 0.009 s."
+   }
+  ]
+ },
+ {
+  "key": "torn",
+  "unit": "bar",
+  "expected": 10.05472026,
+  "measured": 10.7581462896,
+  "deviation": 0.0699597812211,
+  "tolerance": 0.08,
+  "derived": false,
+  "setting": {
+   "material": "copper",
+   "length_m": 37.2,
+   "bore_mm": 22.0,
+   "wall_mm": 1.6,
+   "speed_m_s": 0.299895264669026,
+   "close_ms": 9.0,
+   "main_bar": 2.1538836000000003
+  },
+  "sources": [
+   {
+    "cite": "A. Bergant and others, “Parameters affecting water-hammer wave attenuation, shape and timing — Part 2: Case studies”, J. Hydraulic Research 46, 382–391 (2008), §3.1",
+    "url": "https://www.win.tue.nl/~atijssel/pdf_files/Bergant-et-al_2008b.pdf",
+    "quote": "The actual flow situation concerns a column separation case with a maximum head significantly larger than the water-hammer head in pure liquid (at the valve - DVCM: H_ve,max = 102.7 m; ‘classical model’: H_ve,max = 62.3 m)."
+   },
+   {
+    "cite": "A. Bergant and others, “Parameters affecting water-hammer wave attenuation, shape and timing — Part 2: Case studies”, J. Hydraulic Research 46, 382–391 (2008), §1.1",
+    "url": "https://www.win.tue.nl/~atijssel/pdf_files/Bergant-et-al_2008b.pdf",
+    "quote": "a straight L = 37.2 m long sloping copper pipeline of D = 22 mm internal diameter and e = 1.6 mm wall thickness connecting two tanks … The initial discharge in the case studies is Q₀ = 0.076 × 10⁻³ m³/s … and the static head in tank 2 is H_T2 = 32 m …; however, to obtain liquid column separation, Q₀ = 0.114 × 10⁻³ m³/s … and H_T2 = 22 m … were used. The valve closure time for all cases is t_c = 0.009 s."
+   }
+  ]
+ }
+]

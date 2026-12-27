@@ -1,0 +1,202 @@
+{
+  "experiments": {
+    "zeeman": {
+      "view_spectrum": "Ein Sonnenfleck mit einem Spalt darüber, daneben sein Spektrum: Die dunkle Linie spaltet sich im Fleck auf",
+      "view_chart": "Eine Kurve: das Licht neben der Linie und in ihr, mit einem Lineal darüber",
+      "view_levels": "Zwei Zeichnungen: ohne Feld ein Sprung zwischen zwei Stufen, im Feld drei verschieden lange",
+      "at": {
+        "slit": "Links liegt ein schmaler Spalt quer über einem Sonnenfleck. Nur das Licht aus dem Spalt geht weiter. Ein Spektrograf zerlegt es in seine Farben. Rechts sieht man davon ein winziges Stück.",
+        "line": "Der dunkle Strich darin kommt von Eisen. Eisenatome in der Sonne schlucken genau diese Farbe. Ausserhalb des Flecks ist es ein einzelner Strich.",
+        "guess": "Raten Sie zuerst: Woran erkennt man, ob der Magnet im Fleck stark oder schwach ist?"
+      },
+      "play": {
+        "title": "Die Linie ausmessen",
+        "hint": "Legen Sie das Lineal auf die beiden äusseren Linien und lesen Sie das Feld ab. Würfeln Sie danach einen unbekannten Fleck.",
+        "line": "Eisenlinie",
+        "lines": {
+          "fe6302": "630.2 nm",
+          "fe5250": "525.0 nm",
+          "fe15648": "1564.9 nm, infrarot",
+          "fe5434": "543.5 nm"
+        },
+        "filter": "Filter für kreisendes Licht",
+        "filters": {
+          "none": "Keiner",
+          "one": "Drehsinn A",
+          "other": "Drehsinn B"
+        },
+        "unknown": "Unbekannter Fleck",
+        "tell": "Auflösen",
+        "ruler": "Lineal",
+        "ruler_hint": "Der Abstand zwischen den beiden gestrichelten Linien. Ein Pikometer (pm) ist ein Tausendstel Nanometer.",
+        "across": "Stelle im Spalt",
+        "across_hint": "0 ist die Mitte des Flecks, 1 und −1 sind sein Rand. Weiter aussen ist im Modell kein Feld.",
+        "field": "Feld in der Mitte",
+        "field_hint": "0.29 T fand George Ellery Hale 1908. 0.625 T mass eine Studie von 2018 in einer hellen Brücke zwischen zwei dunklen Kernen eines Flecks.",
+        "field_hidden": "Das Feld ist ausgewürfelt. Messen Sie es mit dem Lineal.",
+        "angle": "Winkel des Feldes",
+        "angle_hint": "0° zeigt zu uns, 90° quer dazu, 180° von uns weg.",
+        "kelvin": "Temperatur",
+        "kelvin_hint": "In heissem Gas fliegen die Atome schneller durcheinander. Das macht jede Linie breiter.",
+        "motion": "Übrige Unruhe",
+        "motion_hint": "Strudel im Gas und die Unschärfe des Geräts, zusammengezählt. 2 km/s sind angenommen.",
+        "reads_tile": "Feld nach dem Lineal",
+        "here_tile": "Feld an dieser Stelle",
+        "apart_tile": "Abstand der äusseren Linien",
+        "wide_tile": "Breite einer Linie",
+        "parts_tile": "Zwei Linien ab (längs gesehen)",
+        "jump_tile": "Sprung von Filter B zu A",
+        "deaf_note": "Diese Linie spürt kein Feld",
+        "status": {
+          "deaf": "Diese Linie spürt kein Magnetfeld. Sie bleibt auch im Fleck ein einzelner Strich.",
+          "hidden": "Ein unbekannter Fleck. Schieben Sie das Lineal auf die äusseren Linien und lesen Sie sein Feld ab.",
+          "free": "Hier ist kein Feld. Es bleibt bei einer Linie.",
+          "told": "An dieser Stelle sind es {{field}} T. Ihr Lineal sagt {{reads}} T. Abweichung: {{off}} %.",
+          "seen_1": "Hier hebt sich nur eine dunkle Linie ab.",
+          "seen_2": "Hier stehen zwei dunkle Linien nebeneinander.",
+          "seen_3": "Hier stehen drei dunkle Linien nebeneinander.",
+          "apart": "Das Feld von {{field}} T schiebt die beiden äusseren Teile {{apart}} pm auseinander."
+        }
+      },
+      "scene": {
+        "sun": "Auf der Sonne",
+        "spectrum": "Licht aus dem Spalt",
+        "field": "Feld:",
+        "towards": "zu uns",
+        "slant_towards": "schräg zu uns",
+        "across": "quer",
+        "slant_away": "schräg von uns weg",
+        "away": "von uns weg",
+        "infrared": "infrarot, grau gezeigt",
+        "longer": "längere Wellen →",
+        "caption": "Jede Zeile rechts gehört zu einer Stelle im Spalt links. Das Pfeilchen zeigt die Zeile, die unten als Kurve steht. Der Fleck ist heller gezeichnet, als er ist."
+      },
+      "chart": {
+        "light": "Licht (1 = neben der Linie)",
+        "offset": "Abstand vom Platz der Linie, pm",
+        "caption": "Das Licht in der gewählten Zeile. Jede Delle ist eine dunkle Linie. Darüber liegt das Lineal."
+      },
+      "levels": {
+        "without": "ohne Feld",
+        "within": "im Feld",
+        "without_colours": "eine Farbe",
+        "within_colours": "drei Farben",
+        "caption": "Zwei Energiestufen eines Eisenatoms, hier für die Linie 630.2 nm. Der Pfeil ist der Sprung, für den es Licht schluckt. Die Aufspaltung ist stark übertrieben."
+      },
+      "model": {
+        "intro": "Ein Atom schluckt nur Licht, dessen Farbe zu einem Sprung zwischen zwei seiner Energiestufen passt. In einem Magnetfeld verschieben sich manche Stufen. Dann passen etwas andere Farben. Pieter Zeeman hat das 1896 entdeckt.",
+        "shift": "So weit rückt jede der beiden äusseren Linien zur Seite, die eine zu längeren, die andere zu kürzeren Wellen. Doppeltes Feld heisst doppelter Abstand.",
+        "shift_numbers": "Für die Linie bei 630.2 nm ist g = 2.5. Bei 0.29 T stehen die äusseren Linien 26.9 pm auseinander. Das ist rund 23 000-mal weniger als die Wellenlänge selbst.",
+        "back": "Umgekehrt gelesen wird aus dem Abstand das Feld. So rechnet das Lineal.",
+        "hale": "George Ellery Hale machte es 1908 ohne diese Formel. Er liess im Labor einen Funken zwischen Eisenspitzen in einem starken Magneten leuchten, bei rund 15 000 Gauss, also 1.5 T. Dort standen die Linienpaare 5.1-mal so weit auseinander wie im Fleck. So kam er auf rund 2900 Gauss, 0.29 T. Er warnte, dass sein Laborfeld um 1000 Gauss falsch sein könne. Eines seiner Paare war im Fleck 25.2 pm breit. Die heutige Formel macht daraus 0.272 T.",
+        "sides_intro": "Wie viele Linien man sieht, hängt davon ab, von wo man auf das Feld schaut. Im Kern eines Flecks steht es ungefähr senkrecht auf der Sonne. Liegt der Fleck mitten auf der Sonnenscheibe, schauen wir längs des Feldes. Nahe am Rand schauen wir von der Seite.",
+        "shares": "Das sind die Anteile der mittleren und jeder äusseren Linie. Längs des Feldes verschwindet die mittlere ganz, und es bleibt ein Paar. Von der Seite gesehen ist sie die stärkste.",
+        "filter": "Die beiden äusseren Linien haben noch ein Merkmal: Ihr Licht ist kreisend polarisiert, längs des Feldes ganz und in entgegengesetztem Sinn. Ein Filter lässt nur einen Drehsinn durch. Schaut man längs des Feldes, verschwindet damit eine der beiden Linien. Zeigt das Feld von uns weg statt zu uns, verschwindet die andere. So erkannte Hale, dass wirklich ein Magnetfeld die Linien spaltet.",
+        "blur": "So breit verschmiert jede Linie, von ihrer Mitte bis dorthin, wo noch 37 % ihrer Tiefe übrig sind. Atome, die auf uns zufliegen, schlucken eine etwas andere Farbe als solche, die wegfliegen.",
+        "blur_numbers": "Die Wärme allein macht bei 4000 K eine Linie 3.8 pm breit, gemessen auf halber Tiefe. Mit den angenommenen 2 km/s übriger Unruhe sind es 8.0 pm. Längs des Feldes gesehen beginnen sich zwei Linien dann ab 0.073 T zu trennen. Darunter wird die eine Linie nur breiter.",
+        "infrared": "Lange Wellen helfen: Die Aufspaltung wächst mit dem Quadrat der Wellenlänge, die Unschärfe nur mit der Wellenlänge selbst. Bei 1564.9 nm im Infraroten liegen die Linien 7.4-mal so weit auseinander, sind aber nur 2.5-mal so breit."
+      },
+      "computed": {
+        "system": "Die Seite rechnet für jede Stelle im Spalt das Feld, daraus die Verschiebung und daraus das Licht.",
+        "spot": "Vom Rand zur Mitte verdoppelt sich das Feld. Diese Form haben Beckers und Schröter 1969 aus Messungen abgelesen. Ausserhalb des Flecks setzt die Seite das Feld auf null.",
+        "sum_intro": "Das Licht um die Linie ist dann eine Summe aus drei Dellen.",
+        "sum": "Jede Delle ist eine Glockenkurve. Der Filter verschiebt die Anteile der beiden äusseren gegeneinander.",
+        "seen": "Eine Linie zählt als sichtbar, wenn sie um mindestens 2 % des Lichts daneben dunkler ist als beide Seiten. Diese Schwelle ist gewählt.",
+        "left_out": "Weggelassen ist einiges. In der echten Sonnenluft werden tiefe Linien nicht einfach zusammengezählt, darum weichen die Anteile dort ab. Die Tiefen der Linien stammen von der ruhigen Sonne, nicht aus einem Fleck. Der Winkel ist hier im ganzen Fleck gleich, in Wirklichkeit legt sich das Feld nach aussen fast flach. Strömungen und Streulicht fehlen."
+      },
+      "sweet": {
+        "answer": "Man misst nicht den Magneten, sondern das Licht, das bei ihm war. Je stärker das Feld, desto weiter stehen die Linien auseinander.",
+        "why": "Ein Eisenatom ist selbst ein kleiner Magnet. Bei der Linie 630.2 nm kann es sich auf der unteren der beiden Stufen auf genau drei Arten zum Feld stellen. Jede hat eine etwas andere Energie. Aus einem Sprung werden drei, aus einer Farbe drei. Bei 525.0 nm spaltet sich die obere Stufe, bei 1564.9 nm beide gleich weit: Auch das gibt drei Farben.",
+        "far": "Der weite Weg ändert daran nichts. Er macht das Licht schwächer, aber der Abstand der Linien bleibt. Bewegt sich der Fleck auf uns zu, rücken alle drei gemeinsam.",
+        "spin_link": "Warum es genau drei sind und nichts dazwischen:",
+        "sunspots_link": "Was Sonnenflecken noch verraten:"
+      },
+      "symbols": {
+        "shift": "Verschiebung einer äusseren Linie",
+        "e": "Ladung des Elektrons",
+        "me": "Masse des Elektrons",
+        "c": "Lichtgeschwindigkeit",
+        "g": "wie stark die Linie auf ein Feld antwortet (Landé-Faktor)",
+        "lambda": "Wellenlänge der Linie",
+        "B": "Magnetfeld",
+        "D": "Abstand der beiden äusseren Linien",
+        "a0": "Anteil der mittleren Linie",
+        "apm": "Anteil jeder äusseren Linie, ohne Filter",
+        "gamma": "Winkel zwischen Feld und Blick",
+        "w": "Unschärfe einer Linie",
+        "k": "Boltzmann-Konstante",
+        "T": "Temperatur des Gases",
+        "m": "Masse eines Eisenatoms",
+        "xi": "übrige Unruhe",
+        "B0": "Feld in der Mitte des Flecks",
+        "rho": "Abstand von der Mitte, 1 am Rand des Flecks",
+        "I": "Licht, 1 neben der Linie",
+        "x": "Abstand vom Platz der Linie",
+        "d": "Tiefe der Linie ohne Feld",
+        "a": "Anteile der drei Linien"
+      }
+    },
+    "checks": {
+      "cases": {
+        "zeeman": {
+          "apart": {
+            "title": "Abstand der Linien bei 2900 Gauss",
+            "setting": "Die Linie bei 630.2 nm in der Mitte des Flecks, 0.29 T.",
+            "reads": "So weit stehen die beiden äusseren Linien auseinander.",
+            "why": "Prüft die Aufspaltung gegen die Formel, wie Sonnenforscher sie schreiben. Die Quelle rundet ihre Konstante auf drei Stellen."
+          },
+          "hale": {
+            "title": "Hales Linienpaar von 1908",
+            "setting": "Das Lineal auf 25.2 pm, dem Abstand aus Hales Tabelle.",
+            "reads": "So wird aus dem Abstand das Feld.",
+            "why": "Prüft das Ablesen gegen Hales eigenes Ergebnis von rund 2900 Gauss. Die Seite kommt auf 0.272 T. Hale hielt sein Laborfeld auf 1000 von 15 000 Gauss für unsicher, so viel ist erlaubt."
+          },
+          "heat": {
+            "title": "Wärme allein",
+            "setting": "4000 K, keine übrige Unruhe.",
+            "reads": "So breit ist eine Linie auf halber Tiefe, wenn nur die Wärme sie verschmiert.",
+            "why": "Prüft die Unschärfe gegen die Formel für bewegte Atome."
+          },
+          "edge": {
+            "title": "Am Rand des Flecks: das halbe Feld",
+            "setting": "0.29 T in der Mitte, die Marke am Rand.",
+            "reads": "So nimmt das Feld nach aussen ab.",
+            "why": "Prüft das Feld im Fleck gegen die gemessene Form von Beckers und Schröter."
+          },
+          "gravity": {
+            "title": "Der Sprung zwischen den Filtern",
+            "setting": "0.29 T unter 60°. Einmal der eine Drehsinn, einmal der andere.",
+            "reads": "Der Schwerpunkt der dunklen Linie springt um das, was das Feld in Blickrichtung ausmacht.",
+            "why": "Prüft die gezeichnete Kurve samt den Anteilen der drei Linien. Heraus kommt die Hälfte des Feldes, weil cos 60° ein Halb ist.",
+            "step": "Die Quelle gibt das Feld in Blickrichtung aus den Schwerpunkten der beiden Bilder. Hier werden sie aus der Kurve der Seite zusammengezählt, in Schritten von 0.05 pm."
+          },
+          "parting": {
+            "title": "Ab wann zwei Linien daraus werden",
+            "setting": "Längs des Feldes gesehen, 4000 K und 2 km/s. Die Seite steht auf 0.09 T, knapp darüber.",
+            "reads": "Bei diesem Feld beginnt sich die Delle in zwei zu teilen.",
+            "why": "Prüft, wie Aufspaltung und Unschärfe zusammenspielen. Beide Rechnungen geben 0.073 T.",
+            "step": "Zwei gleiche Glockenkurven haben zusammen nur einen tiefsten Punkt, solange ihre Mitten weniger als √2·w auseinander liegen. Diesen Abstand setzt man in die Formel für das Feld ein."
+          }
+        }
+      },
+      "symbols": {
+        "zeeman_D": "Abstand der beiden äusseren Linien",
+        "zeeman_g": "wie stark die Linie auf ein Feld antwortet",
+        "zeeman_lambda": "Wellenlänge der Linie",
+        "zeeman_K": "Konstante e/(4π·mₑ·c)",
+        "zeeman_c": "Lichtgeschwindigkeit",
+        "zeeman_k": "Boltzmann-Konstante",
+        "zeeman_T": "Temperatur des Gases",
+        "zeeman_m": "Masse eines Eisenatoms",
+        "zeeman_B": "Magnetfeld",
+        "zeeman_b": "Breite auf halber Tiefe",
+        "zeeman_B0": "Feld in der Mitte des Flecks",
+        "zeeman_rho": "Abstand von der Mitte, 1 am Rand",
+        "zeeman_gamma": "Winkel zwischen Feld und Blick",
+        "zeeman_lambda12": "Schwerpunkte der Linie für die beiden Drehsinne",
+        "zeeman_w": "Unschärfe einer Linie",
+        "zeeman_xi": "übrige Unruhe"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "longrail": {
+      "at": {
+        "track": "Sie sehen 40 Meter Gleis von oben. Zwei Stahlschienen sind auf Schwellen geklemmt, und die Schwellen liegen in Schotter. Die Schienen sind zu einem langen Stück verschweisst, ohne Lücken für den Sommer.",
+        "play": "Sie machen die Schiene heiss oder kalt und wählen, bei welcher Temperatur sie verlegt wurde. Dann drücken Sie das Gleis zur Seite. Entweder federt es zurück, oder es knickt aus."
+      },
+      "view_track": "Gleis von oben mit Schienen, Schwellen und Schotter; Pfeile zeigen die Kraft in den Schienen",
+      "view_scale": "Temperaturskala der Schiene mit drei Bereichen",
+      "view_chart": "Erwärmung, bei der ein Bogen in Ruhe bleibt, aufgetragen über seiner Auslenkung",
+      "scene": {
+        "heat": "Schiene {{rail}}, verlegt bei {{laid}}",
+        "pushes": "Jede Schiene drückt mit {{force}}",
+        "pulls": "Jede Schiene zieht mit {{force}}",
+        "calm": "Keine Kraft in den Schienen",
+        "zone_cold": "kälter als verlegt: Die Schiene zieht",
+        "zone_safe": "wärmer: Sie drückt, das Gleis bleibt gerade",
+        "zone_hot": "noch wärmer: Ein Stoss kann genügen"
+      },
+      "chart": {
+        "shapes": "gebogene Formen, in denen das Gleis ruhen kann",
+        "yours": "Ihre Erwärmung über die Verlegetemperatur",
+        "out": "nach jeder Seite in cm; Höhe: Erwärmung in K"
+      },
+      "play": {
+        "title": "Drücken Sie ein heisses Gleis zur Seite",
+        "hint": "Drücken Sie das Gleis zur Seite. Wählen Sie dann den frisch gestopften Schotter und drücken Sie noch einmal.",
+        "push": "Wegdrücken",
+        "straighten": "Geraderichten",
+        "caption": "Seitlich ist alles achtmal so gross gezeichnet wie der Länge nach. Die Kräfte stehen als Gewicht: 1 t entspricht 9.8 kN. Wohin das Gleis geht, ist gerechnet, die Bewegung dorthin nur gezeichnet.",
+        "scale_caption": "Die Temperatur der Schiene in °C. Der dritte Bereich fehlt, wenn er erst über 70 °C beginnt.",
+        "rail_c": "Temperatur der Schiene",
+        "rail_c_hint": "In der Sonne wird die Schiene heisser als die Luft.",
+        "neutral_c": "Verlegt bei",
+        "neutral_c_hint": "Bei dieser Temperatur wurde die Schiene festgeklemmt. Dann ist sie frei von Kraft.",
+        "push_cm": "Stoss zur Seite",
+        "push_cm_hint": "So weit wird das Gleis zur Seite gedrückt und dann losgelassen.",
+        "across_kn_m": "Schotter hält seitlich",
+        "across_kn_m_hint": "Die Kraft, mit der sich jeder Meter Gleis gegen das Verschieben zur Seite wehrt.",
+        "along_kn_m": "Schotter hält längs",
+        "along_kn_m_hint": "Die Kraft, mit der sich jeder Meter Gleis gegen das Rutschen in Fahrtrichtung wehrt.",
+        "settled": "Eingefahrener Schotter",
+        "tamped": "Frisch gestopft",
+        "rail": "Schienenprofil",
+        "rails": {
+          "s49": "S 49",
+          "uic54": "UIC 54",
+          "uic60": "UIC 60",
+          "re132": "132 RE"
+        },
+        "force": "Kraft je Schiene, solange gerade",
+        "stress": "Spannung im Stahl",
+        "limit": "Im Modell sicher bis",
+        "need": "Stoss, der genügt",
+        "never": "keiner genügt",
+        "free": "Freier Kilometer: länger um",
+        "end": "Im Schotter: jedes Ende kriecht",
+        "status": {
+          "cold": "Die Schiene ist kälter als beim Verlegen, jede zieht mit {{force}}. So kann das Gleis nicht ausknicken.",
+          "calm": "Die Schiene ist so warm wie beim Verlegen. Sie drückt nicht und zieht nicht.",
+          "safe": "Jede Schiene drückt mit {{force}}. In diesem Modell federt das Gleis bis {{limit}} nach jedem Stoss zurück.",
+          "short": "Jede Schiene drückt mit {{force}}. Ein Stoss von {{push}} ist zu klein: Erst ab {{need}} knickt das Gleis aus.",
+          "ready": "Jede Schiene drückt mit {{force}}. Ein Stoss von {{push}} genügt: Ab {{need}} knickt das Gleis aus.",
+          "bent": "Das Gleis ist ausgeknickt, {{out}} nach jeder Seite. Im Bogen drückt jede Schiene nur noch mit {{left}}."
+        }
+      },
+      "model": {
+        "intro": "Warmer Stahl braucht mehr Platz. Eine freie Schiene wird umso länger, je länger sie schon ist und je stärker sie sich erwärmt.",
+        "growth": "Das Wachstum ist Länge mal Erwärmung mal ein kleiner Faktor: Jeder Meter Stahl wächst je Grad um gut ein Hundertstel Millimeter.",
+        "held": "Im Gleis kann die Schiene nicht wachsen, denn Schwellen und Schotter halten sie fest. Man kann sich denken, sie sei frei gewachsen und dann auf ihre alte Länge zurückgedrückt worden. Die Kraft dafür steckt nun in ihr.",
+        "force": "Steifigkeit mal Querschnitt mal das verhinderte Wachstum je Meter. A gilt hier für beide Schienen zusammen. Ist die Schiene kälter als beim Verlegen, wird aus dem Druck ein Zug.",
+        "length": "Die Länge kommt in dieser Formel nicht vor. Ist das Gleis lang genug, drückt ein Kilometer so stark wie hundert. Nur nahe an einem freien Ende bewegt sich etwas, denn dort muss der Schotter die Kraft erst Meter um Meter aufbauen.",
+        "ends": "Auf der Strecke b wächst die Kraft vom freien Ende her auf ihren vollen Wert. Das Ende selbst kriecht dabei nur um u hinaus.",
+        "example": "Mit den Werten vom Anfang, 35 Grad über der Verlegetemperatur: Ein freier Kilometer würde 40 cm länger, bei 70 °C sogar 52 cm. Beide Schienen drücken zusammen mit 130 t. Hat der Kilometer freie Enden, bewegen sich im Schotter nur die äussersten 127 m, und jedes Ende kriecht 2.6 cm."
+      },
+      "computed": {
+        "intro": "Der Ingenieur Arnold Kerr rechnete 1976 beide Schienen als einen einzigen biegsamen Balken. Der Schotter wehrt sich im Modell gegen jede Verschiebung mit derselben Kraft je Meter. Das ausgeknickte Gleis ist ein S aus zwei gleichen Hälften. Kerrs Bericht von 1978, auf den sich diese Seite stützt, zeigt nur die Kurven; die Formeln dazu sind für diese Seite hergeleitet.",
+        "shape": "Ein langer Bogen braucht weniger Druck als ein kurzer und steht viel weiter hinaus: Doppelt so lang heisst ein Viertel des Drucks und sechzehnmal so weit.",
+        "length": "Ein Bogen ist länger als die gerade Strecke darunter. Diese Länge liefert der Stahl selbst: Im Bogen und daneben lässt der Druck nach, und die Schiene rutscht von beiden Seiten nach, gegen den Halt des Schotters.",
+        "balance": "Oben steht links die Länge, die der entlastete Stahl hergibt, und rechts die Länge, die eine Hälfte des Bogens braucht. Daraus folgt D. Zusammen mit P ergibt es den Druck vor dem Ausknicken und so die Erwärmung.",
+        "search": "Zu jeder Länge des Bogens gehört also genau eine Erwärmung. Die Seite sucht die kleinste davon und die beiden Bögen, die zu Ihrer Erwärmung passen, durch fortgesetztes Halbieren. Ob ein Stoss genügt, entscheidet sie nur danach, ob er weiter reicht als der kleinere Bogen. Das ist eine Vereinfachung dieser Seite.",
+        "compared": "Für Kerrs eigenes Gleis kommt die Seite auf 48.6, 33.4 und 37.1 Grad sichere Erwärmung, je nach Schotter. In seinem Bericht stehen 48.5, 33.5 und 37.",
+        "left_out": "Nicht gerechnet sind Kurven, schon verbogene Stellen, Züge, der Widerstand der Klemmen gegen das Verdrehen, Schotter, der nach dem ersten Rutschen schwächer hält, und Stahl, der verbogen bleibt."
+      },
+      "sweet": {
+        "answer": "Zwei Dinge halten die Schiene gerade. Sie wurde bei mittlerer Temperatur festgeklemmt, also ist der heisseste Tag nur einige Dutzend Grad davon entfernt. Und der Schotter hält die Schwellen auch seitlich fest.",
+        "why": "Wer ausweicht, wird länger, und damit lässt der Druck nach. Unter einer bestimmten Erwärmung bleibt zu wenig Druck übrig, um den Bogen gegen den Schotter zu halten. Dann gibt es in diesem Modell keine gebogene Form, in der das Gleis ruhen kann. Es federt zurück.",
+        "caption": "Unter dem tiefsten Punkt der Kurve gibt es nur das gerade Gleis. Liegt Ihre Linie darüber, trifft sie zwei Bögen: Bis zum kleinen muss ein Stoss reichen, im grossen bleibt das Gleis liegen.",
+        "tamped": "Beim Stopfen wird der Schotter unter den Schwellen aufgelockert und neu gepackt. Danach hält er schwächer; die Seite rechnet nach Kerrs Beispiel mit der Hälfte. Mit den Werten vom Anfang sinkt die sichere Erwärmung dadurch von 50 auf 35 Grad. Am selben Tag mit 60 °C genügt dann ein Stoss von 13 cm. Einige Bahnen liessen solche Arbeiten im Sommer sein, schrieb Kerr.",
+        "cold": "Im Winter kehrt sich alles um. Bei −20 °C zieht jede Schiene mit 84 t. Ausknicken kann sie dann nicht, aber reissen. Darum wird sie nicht für den heissesten Tag verlegt, sondern für die Mitte.",
+        "bound": "Die Grenze gilt für ein gerades Gleis und ist vorsichtig: Zwölf beheizte Versuchsgleise auf Holzschwellen in Karlsruhe knickten laut Kerr erst bei mehr als 65 Grad Erwärmung aus. Kurven und krumme Stellen lassen ein Gleis dagegen früher nachgeben, und Züge fehlen in diesem Modell ganz. Dass verschweisste Gleise trotzdem ausknicken können, steht auch bei Kerr: In England führte das an heissen Sommertagen 1969 zu drei Entgleisungen.",
+        "ruler": "Ein Lineal knickt ohne Halt von der Seite. Was dann zählt, zeigt"
+      },
+      "symbols": {
+        "dL": "um wie viel die freie Schiene länger wird",
+        "alpha": "Wachstum des Stahls je Meter und Grad, 1.15 · 10⁻⁵",
+        "L": "Länge der Schiene beim Verlegen",
+        "dT": "Erwärmung über die Verlegetemperatur",
+        "N": "Druck in beiden Schienen zusammen, solange das Gleis gerade ist",
+        "E": "Steifigkeit des Stahls (Elastizitätsmodul)",
+        "A": "Querschnitt beider Schienen zusammen",
+        "b": "Strecke am freien Ende, auf der sich das Gleis bewegt",
+        "u": "wie weit das freie Ende hinauskriecht",
+        "r": "Halt des Schotters längs, je Meter Gleis",
+        "p": "Halt des Schotters zur Seite, je Meter Gleis",
+        "P": "Druck, der im Bogen bleibt",
+        "D": "um wie viel der Druck im Bogen nachgelassen hat",
+        "v": "grösste Auslenkung des Bogens",
+        "I": "Biegesteifigkeit der Form, beide Schienen, seitlich (Flächenträgheitsmoment)",
+        "half": "Länge einer Hälfte des Bogens"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "longrail_dL": "um wie viel die freie Schiene länger wird",
+        "longrail_alpha": "Wachstum des Stahls je Meter und Grad, 1.15 · 10⁻⁵",
+        "longrail_L": "Länge der Schiene beim Verlegen",
+        "longrail_dT": "Erwärmung über die Verlegetemperatur",
+        "longrail_N": "Druck in beiden Schienen zusammen, solange das Gleis gerade ist",
+        "longrail_E": "Steifigkeit des Stahls (Elastizitätsmodul)",
+        "longrail_A": "Querschnitt beider Schienen zusammen",
+        "longrail_b": "Strecke am freien Ende, auf der sich das Gleis bewegt",
+        "longrail_r": "Halt des Schotters längs, je Meter Gleis",
+        "longrail_p": "Halt des Schotters zur Seite, je Meter Gleis",
+        "longrail_P": "Druck, der im Bogen bleibt",
+        "longrail_D": "um wie viel der Druck im Bogen nachgelassen hat",
+        "longrail_v": "grösste Auslenkung des Bogens",
+        "longrail_I": "Biegesteifigkeit der Form, beide Schienen, seitlich (Flächenträgheitsmoment)",
+        "longrail_half": "Länge einer Hälfte des Bogens",
+        "longrail_least": "kleinste Erwärmung, bei der ein Bogen ruhen kann"
+      },
+      "cases": {
+        "longrail": {
+          "growth": {
+            "title": "Ein Kilometer, 35 Grad wärmer: 40.25 cm",
+            "setting": "Verlegt bei 25 °C, jetzt 60 °C.",
+            "reads": "Um wie viel ein freier Kilometer Schiene länger wäre.",
+            "why": "Prüft die Ausdehnung, mit der alles anfängt.",
+            "step": "Kerr nennt 1.15 · 10⁻⁵ je Grad. Mal 100 000 cm mal 35 Grad ergibt 40.25 cm."
+          },
+          "force": {
+            "title": "Der Druck in Kerrs Gleis: 202 t",
+            "setting": "Kerrs Gleis (132 RE), 50 Grad über der Verlegetemperatur.",
+            "reads": "Der Druck in beiden Schienen zusammen, als Gewicht.",
+            "why": "Prüft die Kraft an Kerrs eigenem Beispiel. Er rundet auf ganze Tonnen, die Seite kommt auf 201.8."
+          },
+          "ends": {
+            "title": "Das Ende, das sich bewegt: 252 m",
+            "setting": "Kerrs Gleis (132 RE), 50 Grad über der Verlegetemperatur, Schotter mit 7.8 kN/m längs.",
+            "reads": "Wie weit vom freien Ende das Gleis sich überhaupt bewegt.",
+            "why": "Prüft, dass die Mitte eines langen Gleises stillsteht. Kerr hat 252 m, die Seite 252.2."
+          },
+          "settled": {
+            "title": "Ungestörter Schotter: sicher bis 48.5 Grad",
+            "setting": "Kerrs Gleis (132 RE), 50 Grad über der Verlegetemperatur, Schotter mit 11.8 kN/m seitlich und 9.8 kN/m längs.",
+            "reads": "Die Erwärmung, unter der es keinen Bogen gibt, in dem das Gleis ruhen kann.",
+            "why": "Prüft die Grenze, um die es auf dieser Seite geht. Kerr liest sie aus einer Kurve ab, die Seite kommt auf 48.6. Erlaubt ist ein Prozent."
+          },
+          "tamped": {
+            "title": "Frisch gestopft: nur noch 33.5 Grad",
+            "setting": "Kerrs Gleis (132 RE), 50 Grad über der Verlegetemperatur, Schotter mit 5.9 kN/m seitlich und 4.9 kN/m längs.",
+            "reads": "Die Erwärmung, unter der es keinen Bogen gibt, in dem das Gleis ruhen kann.",
+            "why": "Dieselbe Prüfung mit halb so festem Schotter. Die Seite kommt auf 33.4, erlaubt ist wieder ein Prozent."
+          },
+          "bow": {
+            "title": "Ausgeknickt: 32 cm nach jeder Seite",
+            "setting": "Kerrs Gleis (132 RE), 50 Grad über der Verlegetemperatur, Schotter mit 8.8 kN/m seitlich und 9.8 kN/m längs.",
+            "reads": "Wie weit das Gleis nach dem Ausknicken hinaussteht.",
+            "why": "Prüft den grösseren der beiden Bögen. Die Seite kommt auf 31.8 cm, erlaubt sind zwei Prozent, denn Kerr gibt ganze Zentimeter an."
+          }
+        }
+      }
+    }
+  }
+}

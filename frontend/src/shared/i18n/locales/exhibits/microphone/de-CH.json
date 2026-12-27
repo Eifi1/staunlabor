@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "microphone": {
+      "view_scene": "Ein aufgeschnittenes Mikrofon: Luft, gespannte Haut, geladene Platte, dazu der Verlauf von Druck und Spannung",
+      "view_chart": "Diagramm: Spannung pro Pascal für Töne von 10 bis 100 000 Hz",
+      "view_atoms": "Die Haut als Schichten von Nickelatomen und der Weg, den sie zurücklegt, im selben Massstab",
+      "scene": {
+        "skin": "Haut",
+        "plate": "Platte",
+        "pressure": "Druck",
+        "voltage": "Spannung"
+      },
+      "chart": {
+        "axis_mv": "mV pro Pa",
+        "start": "gestrichelt: zu Beginn",
+        "resonance": "Resonanz",
+        "axis_hz": "Ton, Hz",
+        "caption": "So viel Spannung gibt das Mikrofon bei jedem Ton für 1 Pa Schalldruck. Der Punkt ist Ihr Ton. Was unter 0.1 mV liegt, läuft am unteren Rand entlang."
+      },
+      "atoms": {
+        "caption": "Links die Haut am Ende ihres Wegs, gestrichelt ihre äusserste Schicht in Ruhe. Darunter die Breite eines Nickelatoms und der Weg beim Schall eines lauten Gesprächs (60 dB). Beides hat denselben Massstab."
+      },
+      "at": {
+        "skin": "Vor Ihnen liegt ein Messmikrofon, aufgeschnitten. Hinter einer gespannten Metallhaut, 9 mm breit und wenige Tausendstelmillimeter dick, steht eine geladene Platte. Dazwischen ist ein fünfzigstel Millimeter Luft.",
+        "guess": "Raten Sie: Wie weit bewegt sich die Haut, wenn jemand in einem Meter Abstand spricht?"
+      },
+      "play": {
+        "title": "Dem Mikrofon beim Hören zusehen",
+        "hint": "Ändern Sie Ton und Pegel. Lassen Sie dann die Ladung abfliessen, oder spannen Sie die Haut straffer.",
+        "caption": "Der Weg der Haut ist vieltausendfach vergrössert und wächst mit den Dezibel. Auch die Kurve der Spannung wächst in Zehnerschritten. Die Zeit ist stark verlangsamt.",
+        "level": "Schallpegel",
+        "level_hint": "Ein Gespräch in einem Meter Abstand hat 40 bis 60 dB. Bei 94 dB beträgt der Schalldruck 1 Pa.",
+        "tone": "Ton",
+        "tone_hint": "Das Ohr hört höchstens bis etwa 20 000 Hz. Der Regler geht eine Oktave weiter, damit Sie auch über die Resonanz der straffen Haut kommen.",
+        "tension": "Zug in der Haut",
+        "tension_hint": "Straffer heisst: Die Haut gibt weniger nach und schwingt schneller. 513 N/m gehören zum Mikrofon der Seite, 3160 N/m zu einem anderen Messmikrofon, dem Typ 4134.",
+        "gap": "Abstand zur Platte",
+        "gap_hint": "Je kleiner der Abstand, desto mehr Spannung gibt derselbe Weg.",
+        "volts": "Spannung an der Platte",
+        "volts_hint": "Sie bringt die Ladung auf Haut und Platte. Bei 0 V ist keine da.",
+        "resistor": "Widerstand",
+        "resistor_hint": "Durch ihn kommt die Ladung auf die Platte, und durch ihn könnte sie wieder abfliessen. Üblich sind 1 bis 10 GΩ.",
+        "to_resonance": "Zur Resonanz",
+        "to_leak": "Mit Leck",
+        "sensitivity": "Spannung pro Pascal, langsamer Druck",
+        "resonance": "Resonanz der Haut",
+        "quality": "Güte",
+        "cutoff": "Darunter fliesst die Ladung ab",
+        "charge": "Ladung",
+        "hiss": "Rauschen der Haut, bis 20 kHz",
+        "status": {
+          "moves": "Die Haut bewegt sich um {{travel}} hin und her, das sind {{atoms}} Atombreiten nach jeder Seite. Das Mikrofon gibt {{volts}}.",
+          "mute": "Die Haut bewegt sich um {{travel}}, das sind {{atoms}} Atombreiten. Ohne Ladung kommt trotzdem keine Spannung heraus.",
+          "leaks": "Unter rund {{cutoff}} Hz fliesst die Ladung im Takt des Tons durch den Widerstand. Von der Spannung bleiben hier {{kept}} %.",
+          "hiss": "Dieser Ton ist leiser als das Rauschen der Haut, zusammen {{hiss}} dB.",
+          "overshoots": "Die Resonanz bei {{resonance}} kHz hilft mit: Die Haut schwingt {{gain}}-mal so weit wie unter einem langsamen Druck.",
+          "heavy": "Der Ton liegt über der Resonanz von {{resonance}} kHz. Die Masse hält die Haut zurück, sie kommt noch {{share}} % so weit wie unter einem langsamen Druck."
+        }
+      },
+      "model": {
+        "intro": "Haut und Platte bilden einen Kondensator. Er trägt eine Ladung, die nicht wegkann. Schall drückt die Haut hin und her und ändert so den Abstand.",
+        "voltage": "Die Ladung q bleibt gleich. Wächst der Abstand, fasst der Kondensator bei gleicher Spannung weniger Ladung, also muss die Spannung steigen. Sie folgt dem Weg der Haut genau, auch bei grossen Wegen. Drückt der Schall die Haut zur Platte hin, sinkt die Spannung.",
+        "travel": "So weit gibt die Haut einem langsamen Druck nach, im Mittel über ihre Fläche. Sie ist gespannt wie ein Trommelfell. Dahinter ist Luft eingeschlossen, die mitfedert; sie macht ein Zehntel der Steife aus.",
+        "numbers": "Ein Ton von 60 dB, wie bei einem lauten Gespräch in einem Meter Abstand, bewegt die Haut im Modell um 0.13 nm. Ein Nickelatom ist 0.25 nm breit, also ist es eine halbe Atombreite. Das ist der Mittelwert, die Mitte der Haut geht doppelt so weit. Heraus kommen 0.9 mV. Bei 0 dB ist der Weg rund 2000-mal kleiner als ein Atom, bei 140 dB 1.3 µm, und das Mikrofon gibt 8.9 V.",
+        "resonance": "Haut und mitbewegte Luft haben eine Masse, der Zug in der Haut ist die Feder. Bis nahe an diese Frequenz folgt die Haut dem Schall. Darüber kommt sie nicht mehr mit: Bei 20 000 Hz sind es noch 28 % des Wegs.",
+        "tension": "Eine straffere Haut hört höhere Töne und gibt weniger Spannung. Mit sechsmal so viel Zug steigt die Resonanz im Modell von 10 auf 24 kHz, und die Spannung pro Pascal sinkt auf weniger als ein Fünftel.",
+        "cutoff": "Töne unter dieser Frequenz lassen der Ladung Zeit, durch den Widerstand abzufliessen. Mit 10 GΩ liegt sie bei 0.9 Hz, weit unter allem Hörbaren. Mit einem Tausendstel davon liegt sie bei 940 Hz, und ein Ton von 100 Hz behält noch 11 % seiner Spannung.",
+        "electret": "Viele Mikrofone brauchen keine angelegte Spannung: Ein Elektret, ein Kunststoff mit dauerhaft eingebauter Ladung, hält das Feld aufrecht. Das Elektretmikrofon mit Folie erfanden Gerhard Sessler und James West Anfang der 1960er-Jahre an den Bell Laboratories.",
+        "coil_link": "Ein dynamisches Mikrofon arbeitet anders. An seiner Haut hängt eine Spule in einem Magnetfeld, wie ein Lautsprecher, der rückwärts läuft:"
+      },
+      "computed": {
+        "system": "Die Seite rechnet mit fertigen Formeln, ohne Zeitschritte. Die Haut zählt als ein einziger Körper an einer Feder, gebremst von der Luft im Spalt.",
+        "response": "So weit kommt die Haut bei einem Ton, verglichen mit einem langsamen Druck. Die Kurve im Diagramm ist diese Formel, mal dem Teil der Spannung, den der Widerstand übrig lässt.",
+        "hiss": "Die Luft im Spalt bremst die Haut, und dieselbe Luft stösst sie durch ihre Wärme ständig an. Über 20 kHz zusammengezählt entspricht das im Modell einem Schall von 17 dB. Hier fehlt, dass auch Verstärker und Widerstand rauschen. Der Widerstand ist im Hörbereich bei 10 GΩ leiser als die Haut, bei 1 GΩ schon lauter.",
+        "source": "Masse, Nachgiebigkeit und Reibung stammen aus dem Handbuch von Brüel & Kjær, für ein Messmikrofon von einem halben Zoll. Der Hersteller gibt dafür 50 mV pro Pascal an, das Modell kommt auf 44. Bei straffer Haut liegt es weiter daneben: 7.9 mV statt der 12.5 mV, die die Universität Aalborg für den Typ 4134 nennt.",
+        "left_out": "Weggelassen ist, dass die Ladung die Haut anzieht: Sie hängt in Ruhe um gut einen Mikrometer durch, nachgerechnet 1.4 µm. Weggelassen ist auch, dass die Platte kleiner ist als die Haut und vor allem deren Mitte spürt, dass ein engerer Spalt stärker bremst, die höheren Schwingungen der Haut und das Gehäuse im Schallfeld."
+      },
+      "sweet": {
+        "answer": "Ein Mikrofon hört mit einer Haut, die dem Schall folgt. Ihr Weg ist winzig. Beim Schall eines lauten Gesprächs ist er im Modell halb so gross wie ein Atom der Haut, im Mittel über die ganze Haut.",
+        "charge": "Der Kniff ist die Ladung, die nicht wegkann, im Modell 3.4 nC oder rund 21 Milliarden Elektronen. Weil sie bleibt, wird aus jedem Mikrometer Weg eine Spannung von 10 V, ohne dass die Haut etwas berühren muss.",
+        "field": "Zwischen Haut und Platte liegen 200 V auf 20 µm, das sind 10 kV pro Millimeter. Gewöhnlich schlägt in Luft schon bei einem Drittel bis einem Viertel davon ein Funke über. In einem so engen Spalt kommt er laut Handbuch nicht in Gang."
+      },
+      "symbols": {
+        "q": "Ladung auf der Platte",
+        "Cm": "Kapazität von Haut und Platte",
+        "E": "Spannung zwischen Haut und Platte",
+        "epsilon": "elektrische Feldkonstante der Luft",
+        "A": "Fläche der Platte",
+        "D": "Abstand in Ruhe",
+        "x": "Weg der Haut, im Mittel über ihre Fläche; in der ersten Formel von der Platte weg",
+        "e": "Änderung der Spannung, das Signal",
+        "E0": "Spannung in Ruhe",
+        "p": "Schalldruck",
+        "C": "Nachgiebigkeit: verdrängtes Volumen pro Druck",
+        "a": "Radius der Haut",
+        "T": "Zug in der Haut, Kraft pro Länge",
+        "Cc": "Nachgiebigkeit der eingeschlossenen Luft",
+        "f0": "Resonanzfrequenz der Haut",
+        "L": "mitbewegte Masse, geteilt durch die Fläche im Quadrat",
+        "Q": "Güte: wie wenig die Haut gebremst ist",
+        "Ra": "Reibung der Luft im Spalt",
+        "fc": "Grenzfrequenz, unter der die Ladung abfliesst",
+        "R": "Widerstand",
+        "xf": "Weg der Haut beim Ton f",
+        "x0": "Weg der Haut unter einem langsamen Druck",
+        "r": "Ton im Verhältnis zur Resonanz",
+        "f": "Frequenz des Tons",
+        "pn": "Rauschen als Schalldruck",
+        "k": "Boltzmann-Konstante",
+        "Tr": "Raumtemperatur",
+        "df": "Breite des Frequenzbereichs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "microphone": {
+          "resonance": {
+            "title": "Die Resonanz des Handbuchs: 10 kHz",
+            "setting": "Das Mikrofon der Seite, ein Ton von 10 000 Hz.",
+            "reads": "Masse und Nachgiebigkeit geben die Frequenz, bei der die Haut von selbst schwingt.",
+            "why": "Prüft, ob Zug und Radius der Haut zusammen mit der eingeschlossenen Luft die Resonanz ergeben, die der Hersteller nennt."
+          },
+          "quality": {
+            "title": "Gerade richtig gebremst: Güte 1",
+            "setting": "Das Mikrofon der Seite, wie zu Beginn.",
+            "reads": "Masse und Nachgiebigkeit gegen die Reibung der Luft im Spalt.",
+            "why": "Prüft die Reibung: Bei Güte 1 bleibt die Kurve bis nahe an die Resonanz fast flach, höchstens etwa 15 % darüber."
+          },
+          "sensitivity": {
+            "title": "50 mV pro Pascal, fast",
+            "setting": "Das Mikrofon der Seite, wie zu Beginn.",
+            "reads": "Der Weg bei 1 Pa, mal die Spannung pro Weg.",
+            "why": "Prüft Haut und Spannung zusammen. Das Modell kommt auf 44 und liegt damit 11 % darunter: Es nimmt den mittleren Weg der ganzen Haut, die echte Platte spürt vor allem die Mitte."
+          },
+          "gap": {
+            "title": "10 mV für jeden Nanometer",
+            "setting": "140 dB und 100 Hz: Die Haut bewegt sich mehr als einen Mikrometer weit.",
+            "reads": "200 V auf 20 µm: Jeder Nanometer Weg gibt 10 mV.",
+            "why": "Prüft, ob die Spannung dem Weg auch bei sehr lautem Schall gerade folgt."
+          },
+          "travel": {
+            "title": "Der Weg beim Schall eines lauten Gesprächs",
+            "setting": "60 dB, 100 Hz.",
+            "reads": "60 dB sind 0.02 Pa. Der Druck mal die Nachgiebigkeit, geteilt durch die Fläche, gibt den mittleren Weg; die Wurzel aus 2 macht aus dem Effektivwert den grössten Weg.",
+            "why": "Prüft die Antwort auf die Frage der Seite von Hand: 0.126 nm.",
+            "step": "Das Handbuch nennt die Nachgiebigkeit als Volumen pro Druck, die Unterlagen von COMSOL nennen den Radius 4.5 mm. Volumen durch Fläche gibt den Weg."
+          },
+          "hiss": {
+            "title": "Das Rauschen der Haut: 16.6 dB",
+            "setting": "Ein Ton von 17 dB, knapp über dem Rauschen.",
+            "reads": "Reibung, Wärme und Frequenzbereich geben einen Rauschdruck, ausgedrückt in Dezibel.",
+            "why": "Prüft, ab wann ein Ton lauter ist als die Haut selbst.",
+            "step": "Die Formel steht im Handbuch. Die Reibung kommt aus seiner Tabelle, dazu 20 °C und ein Bereich von 20 kHz, den die Seite wählt."
+          }
+        }
+      },
+      "symbols": {
+        "microphone_f0": "Resonanzfrequenz der Haut",
+        "microphone_L": "mitbewegte Masse, geteilt durch die Fläche im Quadrat",
+        "microphone_C": "Nachgiebigkeit: verdrängtes Volumen pro Druck",
+        "microphone_Q": "Güte",
+        "microphone_Ra": "Reibung der Luft im Spalt",
+        "microphone_S": "Spannung pro Schalldruck",
+        "microphone_E0": "Spannung in Ruhe",
+        "microphone_D": "Abstand von Haut und Platte",
+        "microphone_a": "Radius der Haut",
+        "microphone_e": "Signalspannung",
+        "microphone_x": "Weg der Haut, im Mittel über ihre Fläche",
+        "microphone_p": "Schalldruck, Effektivwert",
+        "microphone_pn": "Rauschen als Schalldruck",
+        "microphone_k": "Boltzmann-Konstante",
+        "microphone_T": "Raumtemperatur",
+        "microphone_df": "Breite des Frequenzbereichs",
+        "microphone_Ln": "Rauschpegel"
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+[
+ {
+  "key": "gap",
+  "unit": "µs",
+  "expected": 7.8125,
+  "measured": 7.8125,
+  "deviation": 0.0,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "power": "on",
+   "interval_s": 0.064,
+   "temperature_c": 45.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Memory refresh”, § Refresh operation",
+    "url": "https://en.wikipedia.org/wiki/Memory_refresh",
+    "quote": "For example, DDR SDRAM has a refresh time of 64 ms and 8,192 rows, so the refresh cycle interval is 7.8 μs."
+   },
+   {
+    "cite": "J. Liu, B. Jaiyen, Y. Kim, C. Wilkerson, O. Mutlu, “An Experimental Study of Data Retention Behavior in Modern DRAM Devices”, ISCA 2013, §2.2",
+    "url": "https://courses.grainger.illinois.edu/CS534/fa2021/reading_list/9c.pdf",
+    "quote": "This implies that each row is refreshed by every 8192nd refresh command, since 8192 × 7.8 µs ≈ 64 ms"
+   }
+  ]
+ },
+ {
+  "key": "busy",
+  "unit": "ms",
+  "expected": 0.246,
+  "measured": 0.24637593985,
+  "deviation": 0.00152821077083,
+  "tolerance": 0.0021,
+  "derived": false,
+  "setting": {
+   "power": "on",
+   "interval_s": 0.064,
+   "temperature_c": 45.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Memory refresh”, § Refresh overhead",
+    "url": "https://en.wikipedia.org/wiki/Memory_refresh",
+    "quote": "For example, an SDRAM chip has 2^13=8,192 rows, a refresh interval of 64 ms, the memory bus runs at 133 MHz, and the refresh cycle takes 4 clock cycles. … (30 ns)(8192)=0.246 ms. So less than 0.4% of the memory chip's time will be taken by refresh cycles."
+   }
+  ]
+ },
+ {
+  "key": "ten_warmer",
+  "unit": "%",
+  "expected": 39.2255065098,
+  "measured": 39.2255065098,
+  "deviation": 0.0,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "power": "on",
+   "interval_s": 0.064,
+   "temperature_c": 60.0
+  },
+  "sources": [
+   {
+    "cite": "J. Liu, B. Jaiyen, Y. Kim, C. Wilkerson, O. Mutlu, “An Experimental Study of Data Retention Behavior in Modern DRAM Devices”, ISCA 2013, §4.1",
+    "url": "https://courses.grainger.illinois.edu/CS534/fa2021/reading_list/9c.pdf",
+    "quote": "The best-fit “peak” curve is of the form A e^(−0.0498T) + C, while the best-fit “tail” curve is of the form A e^(−0.0625T) + C. This implies that every 10 °C increase in temperature results in a reduction in retention time of 1 − e^(−0.498) = 39.2% in the “common case”, and 1 − e^(−0.625) = 46.5% in the worst case."
+   }
+  ]
+ },
+ {
+  "key": "hot",
+  "unit": "ms",
+  "expected": 126.0,
+  "measured": 126.082557886,
+  "deviation": 0.000655221319909,
+  "tolerance": 0.004,
+  "derived": false,
+  "setting": {
+   "power": "on",
+   "interval_s": 0.064,
+   "temperature_c": 85.0
+  },
+  "sources": [
+   {
+    "cite": "J. Liu, B. Jaiyen, Y. Kim, C. Wilkerson, O. Mutlu, “An Experimental Study of Data Retention Behavior in Modern DRAM Devices”, ISCA 2013, §4.2",
+    "url": "https://courses.grainger.illinois.edu/CS534/fa2021/reading_list/9c.pdf",
+    "quote": "Our minimum tested retention time of ≈ 1.5 s therefore translates to a retention time of ≈ 126 ms at 85 °C"
+   },
+   {
+    "cite": "J. Liu, B. Jaiyen, Y. Kim, C. Wilkerson, O. Mutlu, “An Experimental Study of Data Retention Behavior in Modern DRAM Devices”, ISCA 2013, §4.1",
+    "url": "https://courses.grainger.illinois.edu/CS534/fa2021/reading_list/9c.pdf",
+    "quote": "The best-fit “peak” curve is of the form A e^(−0.0498T) + C, while the best-fit “tail” curve is of the form A e^(−0.0625T) + C. This implies that every 10 °C increase in temperature results in a reduction in retention time of 1 − e^(−0.498) = 39.2% in the “common case”, and 1 − e^(−0.625) = 46.5% in the worst case."
+   }
+  ]
+ },
+ {
+  "key": "nudge",
+  "unit": "mV",
+  "expected": 85.7142857143,
+  "measured": 85.7142857143,
+  "deviation": 1.65793305011e-16,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "power": "on",
+   "interval_s": 0.064,
+   "temperature_c": 45.0
+  },
+  "sources": [
+   {
+    "cite": "US patent 7 692 990 B2, “Memory cell access circuit”, description",
+    "url": "https://patents.google.com/patent/US7692990B2/en",
+    "quote": "ΔVb1=(Vcell−Vb1h)*(Ccell/(Cb1+Ccell))"
+   },
+   {
+    "cite": "US patent 6 618 307 B2, “Dynamic DRAM sense amplifier”, description",
+    "url": "https://patents.google.com/patent/US6618307B2/en",
+    "quote": "Typically all bit lines are precharged to a mid point voltage level approximately equal to one half of a high voltage level (Vdd)"
+   },
+   {
+    "cite": "D. Lee et al., “Understanding and Exploiting Design-Induced Latency Variation in Modern DRAM Chips”, arXiv:1610.09604, Simulation Methodology",
+    "url": "https://arxiv.org/pdf/1610.09604",
+    "quote": "We assume that the cell capacitance is 24 fF, and the bitline capacitance is 144 fF [96]. The cell and sense amplifier operating voltage is 1.2V"
+   }
+  ]
+ }
+]

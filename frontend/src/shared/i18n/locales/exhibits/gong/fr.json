@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gong": {
+      "view_sheet": "Une tôle d’acier frappée, vue de biais d’en haut, avec la mailloche",
+      "view_shares": "Répartition de l’énergie entre les seize modes",
+      "view_brightness": "Fréquence moyenne depuis le coup",
+      "view_strokes": "Fréquence moyenne après trois coups de force différente",
+      "shares": {
+        "up": "Part de l’énergie",
+        "along": "Modes, du grave à l’aigu",
+        "caption": "Plein : la dernière mesure. Contour : la première après le coup. Les modes aigus sont ceux dès dix fois le son le plus grave."
+      },
+      "brightness": {
+        "up": "Fréquence moyenne, Hz",
+        "along": "Temps depuis le coup",
+        "caption": "Chaque mesure est la moyenne d’un vingtième de seconde."
+      },
+      "at": {
+        "stand": "Un grand disque de métal plat est suspendu dans un cadre : un tam-tam, le grand gong de l’orchestre. On le frappe au centre avec une mailloche lourde et molle.",
+        "hear": "Après un coup fort vient d’abord un choc sourd et grave. En une seconde environ, il s’épanouit en un son clair et scintillant, alors que plus personne ne frappe. Après un coup doux, on n’entend guère que les sons graves.",
+        "twin": "Ici, vous frappez une tôle d’acier plate à la place du gong. Elle n’est que calculée et reste muette. En revanche, vous voyez où va l’énergie du coup."
+      },
+      "play": {
+        "title": "Frapper la tôle",
+        "hint": "Frappez une fois doucement et une fois fort. Observez combien les ondes de la tôle deviennent fines.",
+        "caption": "Dix fois ralenti. Le bord est tenu, la déformation est dessinée quinze fois trop grande.",
+        "force": "Force du coup",
+        "force_hint": "La plus grande force avec laquelle la mailloche appuie.",
+        "contact": "Durée du contact",
+        "contact_hint": "Une mailloche molle et lourde reste plus longtemps sur la tôle.",
+        "thickness": "Épaisseur de la tôle",
+        "thickness_hint": "À force égale, une tôle plus mince oscille plus loin.",
+        "first": "Fréquence moyenne au début",
+        "now": "Fréquence moyenne maintenant",
+        "high": "Énergie des modes aigus",
+        "energy": "Énergie dans la tôle",
+        "swing": "Plus grande oscillation, en épaisseurs de tôle",
+        "lowest": "Son le plus grave de la tôle",
+        "soft": "Doux",
+        "hard": "Fort",
+        "status": {
+          "wait": "La tôle est au repos. Frappez-la.",
+          "running": "La tôle oscille.",
+          "early": "Pas encore de mesure : le coup vient d’avoir lieu.",
+          "bloom": "Il s’est épanoui : la fréquence moyenne est passée de {{first}} à {{now}} Hz.",
+          "little": "Un peu plus clair : la fréquence moyenne est passée de {{first}} à {{now}} Hz.",
+          "plain": "Pas d’épanouissement : la fréquence moyenne était de {{first}} Hz au début et vaut maintenant {{now}} Hz."
+        }
+      },
+      "sweet": {
+        "answer": "Le son s’éclaircit parce que de l’énergie passe des vibrations graves aux aiguës. La mailloche met surtout les graves en mouvement. Les aiguës ne reçoivent leur part que peu à peu, de la tôle elle-même.",
+        "caption": "Trois coups sur la même tôle, de 24 ms chacun. À 10 N, la fréquence moyenne reste basse ; à 80 N, elle monte dans la première seconde à environ quatre fois sa valeur.",
+        "why": "Après un coup doux, la tôle plie peu et chaque vibration reste à part. Après un coup fort, le métal doit aussi s’étirer. L’étirement dépend de toutes les vibrations à la fois, et ainsi l’une met l’autre en mouvement.",
+        "limit": "Sur cette tôle, le passage se situe entre 35 et 60 N. Si l’épanouissement dure ici environ une seconde, cela tient à la tôle et au coup choisis. Une grande oscillation ne suffit pas dans ce modèle : 120 N pendant 40 ms plient la tôle de six épaisseurs, et elle ne s’éclaircit guère."
+      },
+      "model": {
+        "intro": "Une tôle peut vibrer de bien des façons. Chacune s’appelle un mode et a son propre son. Un coup exactement au centre ne met en mouvement que les modes qui ont le même aspect vers les quatre côtés. Cette page en calcule seize.",
+        "notes": "Plus il y a de demi-ondes sur la tôle, plus le son est aigu. Pour 1 mm d’épaisseur, les seize sons vont de 22 à 1061 Hz.",
+        "stretch": "Tant que la tôle plie peu, chaque mode vibre à part. Si elle plie de plusieurs épaisseurs, le métal s’allonge. Il tire alors en arrière comme une toile tendue.",
+        "coupled": "À gauche, chaque mode pour lui-même ; à droite, la mailloche et la traction du métal étiré. Celle-ci contient des produits de trois écarts. C’est ainsi que les modes graves entraînent les aigus.",
+        "ratio": "Pour le mode le plus grave seul : à une oscillation de 2,9 épaisseurs, l’étirement tire autant que la flexion. À la moitié de cette oscillation, c’est encore un quart.",
+        "swings": "Le coup doux de 10 N déplace le centre de 1,4 épaisseur au plus, le coup fort de 80 N de 5,3.",
+        "mean": "La fréquence moyenne sert de mesure de la brillance. Chaque son compte autant que son mode a d’énergie. On compte les sons d’une petite oscillation, sans l’énergie de l’étirement. Après un coup fort, la tôle oscille d’abord plus vite que ne le disent ces sons.",
+        "numbers": "Après le coup fort, la fréquence moyenne commence à 42 Hz et dépasse 160 Hz une seconde plus tard. Pendant ce temps, l’énergie de la tôle ne cesse de baisser : de 254 mJ après un dixième de seconde à 60 mJ après une seconde. Plus clair ne veut donc pas dire plus d’énergie, mais une énergie autrement répartie.",
+        "loss": "Dans le modèle, tous les modes perdent leur vibration aussi vite, jusqu’à un millième en 9,2 s. Ici, le son ne s’éclaircit donc pas parce que les graves s’éteindraient d’abord.",
+        "real": "Sur un vrai tam-tam, Legge et Fletcher ont mesuré en 1989 que les sons aigus grandissent réellement après le coup. Ils nomment deux causes. L’une est le passage d’énergie que montre cette page. L’autre : les fortes vibrations passent à des fractions de leur fréquence, et même au chaos. Un gong a en outre un dôme, un rebord, des bosses martelées et bien plus de modes.",
+        "chladni_link": "L’aspect des modes d’une plaque, pris un à un, est montré ici par le sable :"
+      },
+      "computed": {
+        "system": "On calcule une tôle d’acier de 60 sur 40 cm, tirée d’une étude sur le son des gongs, avec les équations de von Kármán pour les plaques minces.",
+        "karman": "La première ligne est le mouvement de la tôle : inertie, flexion et perte, puis étirement et mailloche. La seconde dit quelle tension une déformation crée dans le métal.",
+        "step": "Un pas de temps : une demi-impulsion de l’étirement et de la mailloche, puis chaque mode continue de vibrer à part, puis la seconde demi-impulsion. La partie centrale est exacte.",
+        "reading": "Le navigateur calcule 12 000 de ces pas par seconde de la tôle. Après un coup fort, une force un peu différente change les valeurs exactes à la fin, mais pas l’épanouissement.",
+        "left_out": "Sont laissés de côté la forme du gong, les modes non symétriques, l’air et le son émis. L’énergie qui arrive dans les plus aigus des seize modes ne peut pas aller plus loin ici. À plusieurs épaisseurs d’oscillation, les équations sont à la limite de leur domaine."
+      },
+      "symbols": {
+        "fmn": "son du mode à m et n demi-ondes",
+        "mn": "demi-ondes le long des deux côtés",
+        "ab": "côtés de la tôle",
+        "h": "épaisseur de la tôle",
+        "D": "rigidité de flexion",
+        "rho": "masse volumique de l’acier",
+        "qk": "écart du mode k",
+        "omega": "pulsation du mode k",
+        "gamma": "rythme auquel la vibration s’éteint",
+        "pk": "accélération due à la mailloche",
+        "Gamma": "à quel point les modes i, j et l entraînent le mode k",
+        "Fs": "rappel par étirement",
+        "Fb": "rappel par flexion",
+        "w": "oscillation du centre",
+        "fbar": "fréquence moyenne",
+        "fk": "son du mode k",
+        "Ek": "énergie du mode k",
+        "wxy": "écart en chaque point",
+        "F": "fonction de contrainte du métal étiré",
+        "L": "produit des courbures de deux surfaces",
+        "P": "pression de la mailloche",
+        "E": "module de Young de l’acier",
+        "vk": "vitesse du mode k",
+        "dt": "pas de temps",
+        "ck": "accélération due à l’étirement, la somme ci-dessus",
+        "Rk": "vibration amortie du mode k pendant un pas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gong": {
+          "note": {
+            "title": "Le son le plus grave : 21,65 Hz",
+            "setting": "La tôle de 1 mm, frappée doucement à 1 N.",
+            "reads": "La rigidité, la masse volumique et la taille de la tôle fixent son son le plus grave.",
+            "why": "Vérifie les sons de la tôle. À la main : une demi-onde le long de chaque côté, avec les valeurs de l’étude."
+          },
+          "coupling": {
+            "title": "Le couplage du mode le plus grave : 20,034",
+            "setting": "La tôle et le coup de départ de la page.",
+            "reads": "Le nombre dit à quel point l’étirement agit en retour sur le mode le plus grave. Multiplié par le cube de l’aire, il n’a pas d’unité.",
+            "why": "Vérifie le cœur du modèle avec un tableau publié. La page prend 25 termes pour la contrainte, l’étude 625 ; l’écart est de 0,2 %."
+          },
+          "soft_swing": {
+            "title": "Un coup très doux : 0,154 épaisseur",
+            "setting": "1 N pendant 24 ms sur la tôle de 1 mm.",
+            "reads": "Chaque mode à part : on additionne les poussées de la mailloche, et chacune se prolonge en vibration amortie.",
+            "why": "Vérifie l’oscillation du centre, calculée sans aucun étirement.",
+            "step": "La source donne le cours de la force, les sons et la perte. Pour un seul mode amorti, l’intégrale en découle. Les seize modes sont additionnés au centre. Le petit reste est l’étirement."
+          },
+          "plain": {
+            "title": "Le coup doux reste sourd : 21,8 Hz",
+            "setting": "1 N pendant 24 ms, une demi-seconde après le coup.",
+            "reads": "La moyenne des sons, chacun pondéré par l’énergie de son mode.",
+            "why": "Vérifie que sans étirement sensible rien ne s’éclaircit.",
+            "step": "Si chaque mode vibre à part et si tous s’éteignent aussi vite, l’énergie reste répartie comme la mailloche l’a laissée. Cela découle de l’intégrale de l’exemple précédent."
+          },
+          "balance": {
+            "title": "Le compte d’énergie est bon : 198 mJ",
+            "setting": "80 N pendant 24 ms, un quart de seconde après le coup.",
+            "reads": "Le travail de la mailloche, moins ce que prend l’amortissement de tous les modes.",
+            "why": "Vérifie que l’étirement ne fait que déplacer l’énergie et n’en crée pas.",
+            "step": "La force fois la vitesse du centre est la puissance de la mailloche. L’amortissement prend à chaque mode 2γM fois sa vitesse au carré. Les deux sont additionnés à chaque pas et comparés à l’énergie de mouvement, de flexion et d’étirement."
+          }
+        }
+      },
+      "symbols": {
+        "gong_f": "son le plus grave",
+        "gong_D": "rigidité de flexion",
+        "gong_rho": "masse volumique",
+        "gong_h": "épaisseur de la tôle",
+        "gong_ab": "côtés de la tôle",
+        "gong_E": "module de Young",
+        "gong_nu": "coefficient de Poisson",
+        "gong_Gammabar": "couplage sans unité",
+        "gong_Gamma": "couplage du mode le plus grave avec lui-même, tel que l’étude le définit",
+        "gong_qk": "écart du mode k",
+        "gong_P": "force de la mailloche et sa plus grande valeur",
+        "gong_T": "durée du contact",
+        "gong_M": "masse qui vibre dans un mode",
+        "gong_dk": "pulsation du mode k amorti",
+        "gong_gk": "vibration amortie après une brève poussée",
+        "gong_gamma": "rythme auquel la vibration s’éteint",
+        "gong_t": "temps",
+        "gong_fbar": "fréquence moyenne",
+        "gong_fk": "son du mode k",
+        "gong_Ek": "énergie du mode k",
+        "gong_omega": "pulsation du mode k",
+        "gong_W": "énergie de la tôle",
+        "gong_v": "vitesse du centre"
+      }
+    }
+  }
+}

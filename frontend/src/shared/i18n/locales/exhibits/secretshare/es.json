@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "secretshare": {
+      "at": {
+        "safe": "Una caja fuerte solo se abre con su número. Nadie debe saberlo a solas, y tampoco debe importar que alguien esté enfermo. Por eso cada una de cinco personas recibe un número propio, su parte. Tres partes cualesquiera dan el número de la caja; dos no dicen nada de él.",
+        "play": "Elija quién está con su parte y haga probar todos los números: ¿cuál concuerda con las partes? Traiga después a una tercera persona. Luego calcule lo mismo sin restos.",
+        "small": "Los secretos de verdad, como la clave de un gestor de contraseñas, son mucho más grandes. Aquí los números son tan pequeños que se pueden probar todos: una demostración, no para secretos de verdad."
+      },
+      "view_safe": "Una curva que va de la caja fuerte a las partes de las personas; debajo, las cinco personas y una franja con los números aún posibles",
+      "view_locks": "Una tabla: una fila por persona y una columna por candado, rellena donde la persona tiene llave",
+      "view_fan": "Nueve curvas pasan por los mismos dos puntos y empiezan en la caja fuerte a nueve alturas distintas",
+      "scene": {
+        "share": "parte",
+        "safe": "caja",
+        "locks": "candados",
+        "person": "persona"
+      },
+      "play": {
+        "title": "¿Quién está y qué saben?",
+        "hint": "Iniciar prueba un número tras otro: ¿hay una curva que empiece ahí y pase por las partes? «Repartir de nuevo» sortea otra curva para el mismo número, y todos reciben partes nuevas.",
+        "deal": "Repartir de nuevo",
+        "people": "Están con su parte",
+        "person": "Persona {{person}}",
+        "caption_remainders": "A la izquierda, sobre la caja, la curva empieza en el número probado; los puntos son las partes. Arriba y abajo están unidos como en un rodillo; entre las personas, la línea solo guía la vista. Franja: los números aún posibles.",
+        "caption_plain": "A la izquierda, sobre la caja, la curva empieza en el número probado; los puntos son las partes. A trazos: una curva así seguro que no se sorteó. Franja: los números aún posibles.",
+        "guess": "Número probado",
+        "guess_hint": "Un número que podría ser. La curva dibujada empieza ahí y pasa por las dos primeras partes; si hay menos, es la más recta.",
+        "secret": "Número de la caja",
+        "secret_hint": "El secreto. Usted lo reparte; las personas solo conocen sus partes.",
+        "reckoning": "Cálculo",
+        "reckonings": {
+          "remainders": "con restos",
+          "plain": "sin restos"
+        },
+        "size": "Números de la caja",
+        "size_to": "de 0 a {{last}}",
+        "possible_tile": "Aún posibles",
+        "gone_tile": "Descartados",
+        "largest_tile": "Parte más grande",
+        "status": {
+          "trying": "Se prueba un número tras otro.",
+          "open": "Solo una curva pasa por todos estos puntos, y empieza en {{secret}}: la caja está abierta.",
+          "miss": "La curva desde {{guess}} da en los dos primeros puntos y falla en el resto. Con todos concuerda un único número.",
+          "nobody": "No hay nadie. Los {{all}} números son posibles.",
+          "one": "También desde {{guess}} pasa una curva por este punto. Los {{all}} números siguen siendo posibles, todos por igual.",
+          "two": "También desde {{guess}} pasa exactamente una curva por los dos puntos. Los {{all}} números siguen siendo posibles, todos por igual.",
+          "only": "Sin restos, aquí ya se sabe lo que debía ser secreto: solo queda un único número posible.",
+          "out": "{{guess}} queda descartado: ninguna curva con números enteros de 0 a {{last}} concuerda con él. De {{all}} números quedan {{left}}.",
+          "all": "{{guess}} es posible y aún no se ha descartado ningún número. Pero ya no son igual de probables.",
+          "left": "{{guess}} es posible, pero de {{all}} números solo quedan {{left}}. Son demasiado pocas personas para abrir la caja y, sin embargo, ya saben algo."
+        }
+      },
+      "locks": {
+        "title": "Lo mismo con candados",
+        "hint": "Un armario con muchos candados también sirve: solo se abre cuando hay bastantes personas con sus llaves. Cuente lo que hace falta.",
+        "caption": "Cada columna es un candado, cada fila una persona; relleno significa que tiene la llave. A cada grupo al que le falta una persona le falta exactamente una llave.",
+        "people": "Personas",
+        "needed": "Cuántas lo abren",
+        "needed_hint": "Cuántas personas deben estar, sin importar cuáles.",
+        "locks_tile": "Candados",
+        "keys_tile": "Llaves por persona",
+        "shares_tile": "Partes por persona"
+      },
+      "model": {
+        "intro": "Adi Shamir describió este método en 1979. Las personas se llaman 1 a 5 y están en fila; la caja fuerte está en el 0. Una curva que empieza en el número secreto pasa sobre todas, y cada persona recibe la altura de la curva en su sitio.",
+        "share": "La parte de la persona x: el número S más dos números sorteados, uno multiplicado por x y otro por x · x, y de todo ello el resto al dividir por el primo p. Con 71 y 18 y p = 101, el 37 se convierte en las partes 25, 49, 8, 3 y 34.",
+        "open": "Tres puntos fijan una curva así. Esta fórmula calcula directamente su comienzo con tres sitios y tres partes. Una fracción significa aquí: multiplicar por el número que sustituye a la división cuando se calcula con restos.",
+        "two": "¿Y con dos? Para cada curva por dos puntos hay otras por los mismos puntos: una por cada número c. En la caja se separan en c · x₁ · x₂. Cuando c va de 0 a p − 1, con restos cada uno de los p números sale exactamente una vez. Por eso dos partes no dicen nada.",
+        "plain": "Sin restos, c tiene que ser un número entero, y los números posibles se separan en x₁ · x₂. Así, las personas 2 y 4 revelan que solo vale uno de cada ocho números: 12 de 101. La persona 2 sola ya revela si el número es par.",
+        "locks": "Con candados: a cada grupo de k − 1 personas debe cerrarle el paso un candado cuya llave tienen todas las demás. Para tres de cinco son 10 candados y 6 llaves por persona. El artículo de Shamir empieza con seis de once: 462 candados y 252 llaves por persona.",
+        "to_padlock": "Un candado hecho de números que cualquiera puede cerrar y solo una persona puede abrir:",
+        "to_keys": "Cómo dos personas acuerdan un secreto mientras todos escuchan:"
+      },
+      "symbols": {
+        "y": "parte de la persona x",
+        "x": "sitio de la persona, de 1 a 5",
+        "S": "número de la caja",
+        "a": "dos números enteros de 0 a p − 1, sorteados",
+        "p": "un primo mayor que cualquier número: 101 o 1613",
+        "mod": "el resto al dividir por p",
+        "xs": "sitios de las tres personas",
+        "ys": "sus partes",
+        "S2": "otro número que concuerda igual de bien",
+        "c": "un número entero de 0 a p − 1",
+        "xs2": "sitios de las dos personas",
+        "N": "cantidad de candados",
+        "K": "llaves por persona",
+        "n": "personas",
+        "k": "cuántas deben estar",
+        "binom": "de cuántas maneras se pueden elegir k entre n",
+        "b": "el número por el que se divide, que no es múltiplo de p"
+      },
+      "computed": {
+        "way": "Todos los números son enteros, y tras cada paso solo cuenta el resto al dividir por p. Como p es primo, toda división sale exacta, salvo por 0.",
+        "divide": "En vez de dividir por b se multiplica por el número que junto con b deja el resto 1. Un teorema de Fermat lo da: b elevado a p − 2. Con p = 101, un tercio es 34, pues 3 · 34 = 102.",
+        "example": "A mano para las personas 2, 4 y 5: las tres fracciones de la fórmula son 10/3, −5 y 8/3; con restos, 37, 96 y 70. 37 · 49 + 96 · 3 + 70 · 34 = 4481, y eso deja, al dividir por 101, el resto 37.",
+        "count": "Para la franja se examina cada número por separado: ¿hay una curva que empiece ahí, pase por todas las partes y pueda haberse sorteado? Sin restos, esta página supone que también se sortean números de 0 a p − 1 y que todos lo saben.",
+        "left_out": "No se incluye una protección contra partes falsas: si aquí la persona 5 dice 35 en vez de 34, sale el número 6 en vez de 37, y entre tres solo se nota que la caja no se abre. Además, el número está entero en un solo lugar una vez al repartirlo y otra al recomponerlo. Y las curvas se sortean aquí como basta para una demostración."
+      },
+      "sweet": {
+        "fan": "Por dos puntos pasan cuantas curvas de estas se quiera, y en la caja llegan a todas las alturas. Quien conoce dos puntos puede imaginar una curva para cualquier número. El tercer punto está en una sola de ellas.",
+        "caption": "Los puntos rellenos se conocen. Por ellos pasan curvas desde todas las alturas; se muestran nueve. El punto abierto de la persona 5 elige la que sale de 37. Una curva más plana que la de arriba, para que quepa todo en la imagen.",
+        "roll": "Para que de verdad ningún número tenga ventaja, se calcula con restos. Los números están entonces como en un rodillo: tras el 100 vuelve el 0. A cada uno de los 101 números le corresponden las mismas curvas, y dos personas saben tan poco como quien no tiene ninguna parte.",
+        "use": "Shamir lo propuso para empresas donde hacen falta tres firmas: bastan tres partes cualesquiera, y quien deba pesar más recibe varias. Hoy se reparte así, por ejemplo, la clave de un gestor de contraseñas."
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretshare": {
+          "share": {
+            "title": "La parte 329",
+            "setting": "Número 1234, p = 1613, con restos; está la persona 2.",
+            "reads": "La parte de la persona 2 en el ejemplo de la Wikipedia en inglés.",
+            "why": "Comprueba el reparto con restos."
+          },
+          "back": {
+            "title": "De tres partes sale 1234",
+            "setting": "El mismo número sin restos; están las personas 2, 4 y 5.",
+            "reads": "El número que dan tres partes.",
+            "why": "Comprueba la recomposición con los tres puntos 1942, 3402 y 4414 de la Wikipedia."
+          },
+          "every": {
+            "title": "Dos no saben nada: 101 de 101",
+            "setting": "Número 37, p = 101, con restos; están las personas 2 y 4.",
+            "reads": "Cuántos números siguen siendo posibles tras dos partes.",
+            "why": "Comprueba la afirmación de Shamir: para cada número de 0 a p − 1 hay exactamente una curva por los puntos conocidos."
+          },
+          "even": {
+            "title": "Sin restos: solo números pares",
+            "setting": "Número 1234 sin restos; solo está la persona 2.",
+            "reads": "Cuántos de los 1613 números siguen siendo posibles tras una parte.",
+            "why": "Comprueba la fuga que describe la Wikipedia: una sola parte revela que el número es par.",
+            "step": "S = 1942 − 2a₁ − 4a₂ siempre es par. Ya con a₂ = 0 y a₁ de 165 a 971 sale cada número par de 0 a 1612; son 807."
+          },
+          "twelve": {
+            "title": "Sin restos: 12 de 101",
+            "setting": "Número 37, p = 101, sin restos; están las personas 2 y 4.",
+            "reads": "Cuántos números siguen siendo posibles tras dos partes.",
+            "why": "Comprueba el recuento de la página recorriendo cada par a₁, a₂ de 0 a 100.",
+            "step": "Las partes son 251 y 609. Se cuentan los números que cumplen ambas ecuaciones con los mismos a₁ y a₂: 5, 13, 21 y así hasta 93, siempre 2 · 4 = 8 más."
+          },
+          "locks": {
+            "title": "462 candados",
+            "setting": "Once personas, de las que seis abren el armario.",
+            "reads": "La cantidad de candados al comienzo del artículo de Shamir.",
+            "why": "Comprueba el recuento de los grupos a los que debe faltarles una llave."
+          }
+        }
+      },
+      "symbols": {
+        "secretshare_y": "parte de la persona x",
+        "secretshare_x": "sitio de la persona",
+        "secretshare_S": "número de la caja",
+        "secretshare_ys": "partes de las personas 2, 4 y 5",
+        "secretshare_N": "números aún posibles",
+        "secretshare_p": "primo, aquí 101",
+        "secretshare_a": "los dos números sorteados, enteros y de 0 a p − 1",
+        "secretshare_locks": "candados: tantos grupos de cinco hay entre once"
+      }
+    }
+  }
+}

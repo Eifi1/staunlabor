@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "retainingwall": {
+      "at": {
+        "wall": "Un mur au pied d’un jardin retient le sol derrière lui. Pendant des années, il ne bouge pas. Puis il pleut longtemps, et il glisse en avant ou bascule. Le sol est resté le même. Qu’est-ce qui pousse maintenant ?",
+        "page": "Voici un mur en béton vu en coupe, avec le sol à sa gauche. Faites pleuvoir : l’eau remplit les pores derrière le mur. Ouvrez ensuite les trous au pied et réessayez. Vous réglez vous-même la hauteur, le pied et le sol.",
+        "no_guide": "Cette page ne peut pas dire si un vrai mur tiendra : elle en calcule un très simplifié."
+      },
+      "view_scene": "Coupe d’un mur avec du sol et de l’eau derrière lui ; au-dessus, deux barres pour la poussée et pour la retenue au pied",
+      "view_factor": "Retenue divisée par poussée selon la hauteur de l’eau : les deux courbes, contre le glissement et contre le basculement, descendent ; au-dessous de un, le mur cède",
+      "view_push": "Trois barres pour la poussée sur le mur : sans eau, avec un sol seulement plus lourd et avec de l’eau jusqu’en haut",
+      "scene": {
+        "push": "Poussée : {{kn}} kN",
+        "hold": "Retenue au pied : {{kn}} kN",
+        "tip": "Retenue contre le basculement : {{factor}} fois",
+        "level": "Eau : {{level}} m",
+        "metre": "1 m"
+      },
+      "chart": {
+        "up": "Retenue divisée par poussée",
+        "slide": "contre le glissement",
+        "tip": "contre le basculement",
+        "even": "1 : au-dessous, le mur cède",
+        "water": "Eau derrière le mur, m",
+        "caption": "Le point marque l’instant présent, sur la plus basse des deux courbes. Les valeurs au-dessus de 3 ne sont pas dessinées.",
+        "drained": "sans eau : {{kn}} kN",
+        "heavier": "si le sol était seulement plus lourd : {{kn}} kN",
+        "soaked": "eau jusqu’en haut : {{kn}} kN",
+        "by_soil": "due aux grains",
+        "by_water": "due à l’eau"
+      },
+      "play": {
+        "title": "La pluie derrière le mur",
+        "hint": "Faites pleuvoir, ou déplacez le curseur « Eau derrière le mur ».",
+        "holes": "Trous au pied",
+        "holes_closed": "fermés",
+        "holes_open": "ouverts",
+        "enough": "Pied assez large",
+        "caption": "Le mur et le sol sont dessinés à la même échelle ; les forces valent pour un mètre de mur. En orange poussent les grains, en bleu l’eau ; plus la surface est large, plus c’est fort. La page ne calcule ni la vitesse à laquelle l’eau monte ni la façon dont le mur bouge ensuite.",
+        "water": "Eau derrière le mur",
+        "water_hint": "Les pores sont pleins jusqu’à cette hauteur. Trous ouverts, l’eau reste à leur niveau, 0,1 m.",
+        "foot": "Largeur du pied",
+        "foot_hint": "En haut, le mur a toujours 0,4 m d’épaisseur. Un pied plus large le rend plus lourd.",
+        "height": "Hauteur du mur",
+        "height_hint": "Jusqu’à la surface du sol derrière lui.",
+        "friction": "Angle de frottement du sol",
+        "friction_hint": "Plus il est grand, plus le sol se retient seul. Le sable meuble a environ 30° à 35°.",
+        "density": "Densité du sol",
+        "density_hint": "Sans l’eau qu’apporte la pluie. Plein d’eau, c’est 0,2 t/m³ de plus.",
+        "grip": "Frottement au pied",
+        "grip_hint": "La poussée que chaque unité de poids retient sur le terrain. Pour du béton sur du sable grossier et du gravier, un manuel donne 0,55 à 0,60.",
+        "dry_tile": "poussée sans eau",
+        "full_tile": "poussée, eau jusqu’en haut",
+        "ratio_tile": "fois plus de poussée",
+        "critical_tile": "cède à partir de cette eau",
+        "critical_none": "tient même avec l’eau jusqu’en haut",
+        "foot_holes_tile": "pied nécessaire avec trous",
+        "foot_full_tile": "pied nécessaire sans trous",
+        "foot_none": "plus large que 20 m",
+        "status": {
+          "holds": "Avec {{level}} m d’eau, le mur tient : la retenue vaut {{factor}} fois ce qu’il faut.",
+          "drained": "L’eau qui arrive encore s’écoule par les trous.",
+          "even_full": "Il tiendrait même avec de l’eau jusqu’en haut.",
+          "gave_slide": "À {{level}} m d’eau, le mur a glissé en avant : la poussée était aussi grande que le frottement au pied.",
+          "gave_tip": "À {{level}} m d’eau, le mur a basculé par-dessus son bord avant.",
+          "weak_slide": "Ce mur glisse même sans eau : le frottement au pied ne suffit pas.",
+          "weak_tip": "Ce mur bascule même sans eau : son pied est trop étroit."
+        }
+      },
+      "sweet": {
+        "answer": "Les grains frottent entre eux. Le sol se retient donc en grande partie seul, et avec ce sable, un tiers seulement de son poids pousse sur le mur. L’eau ne connaît pas ce frottement : elle pousse de côté aussi fort que vers le bas, de tout son poids.",
+        "caption": "Votre mur, trois fois. Les longueurs sont à la même échelle.",
+        "weight": "Le sol mouillé n’est-il pas simplement plus lourd ? Si, mais cela compte peu : 11 % de poussée en plus sur le mur du début de la page. Dans l’eau, les grains poussent même moins, car elle en porte une partie : 6,5 au lieu de 11,8 kN. Mais l’eau elle-même pousse avec 19,6 kN. En tout, c’est 2,2 fois plus. Selon le sol que vous réglez ici, c’est de 1,8 à 3,5 fois.",
+        "half": "Il n’est pas nécessaire que tout se remplisse. Sans eau, ce mur retient 1,54 fois ce qu’il faut, et il glisse dès que l’eau arrive à mi-hauteur, à 1,01 m. Il ne basculerait que plus tard ; avec un pied plus étroit sur un terrain plus rugueux, il bascule d’abord.",
+        "holes": "Deux moyens aident dans ce modèle : plus de mur ou moins d’eau. Contre l’eau jusqu’en haut, le pied devrait avoir 2,78 m de large, plus que la hauteur du mur. Avec des trous au pied, 0,59 m suffisent, si on ne garde aucune marge. C’est pourquoi les murs de soutènement ont souvent de petits trous, ou du gravier et un tuyau derrière eux.",
+        "honest": "L’eau est vraiment souvent en cause : un recueil de 320 murs endommagés d’un autre type, où des nappes ou des grilles en plastique retiennent le sol, le montre. Dans 63 % des cas, l’eau en était la cause. Presque tous étaient mal conçus ou mal construits.",
+        "link_sandpile": "Jusqu’à quelle pente le sable tient sans aucun mur :"
+      },
+      "model": {
+        "intro": "Ce qui se trouve derrière un mètre de mur pousse sur lui, d’autant plus fort que c’est profond. Le mur ne tient que par son poids : celui-ci le presse sur le terrain et lui donne là du frottement.",
+        "share": "La part de son poids avec laquelle le sol pousse de côté dès que le mur cède un peu. À 30°, c’est exactement un tiers ; à 40°, seulement 0,22.",
+        "dry": "La poussée sans eau. Elle croît avec le carré de la hauteur : un mur deux fois plus haut doit supporter quatre fois plus.",
+        "water": "Si de l’eau se trouve dans les pores, sa pression s’ajoute. En même temps, elle porte une partie des grains, et cette partie ne pousse plus.",
+        "wet": "Les deux ensemble : la poussée comme sans eau, et en plus celle d’un liquide un peu plus léger que l’eau.",
+        "numbers": "Sur le mur du début de la page, c’est 11,8 kN sans eau et 26,2 kN avec de l’eau jusqu’en haut. Pour chaque mètre dont elle doit monter, il faut ici 200 mm d’eau. S’il pleut moins, le reste doit venir de la pente.",
+        "slide": "La retenue contre le glissement : le frottement au pied divisé par la poussée. Au-dessous de 1, le mur glisse.",
+        "lift": "L’eau presse aussi sous le pied et soulève un peu le mur ; montée jusqu’en haut, elle lui enlève 9,8 de ses 33,0 kN. Pour un projet, le manuel exige au moins 1,5 contre le glissement. Le mur du début de la page y répond sans eau et avec des trous.",
+        "link_dam": "Un mur qui n’a que de l’eau derrière lui :",
+        "link_landslide": "Ce que l’eau fait d’une pente sans mur :"
+      },
+      "computed": {
+        "how": "La page calcule avec des formules, sans pas de temps. Elle trouve le niveau d’eau auquel le mur cède, et le pied nécessaire, en coupant sans cesse l’intervalle en deux.",
+        "tip": "La retenue contre le basculement : la force avec laquelle le poids fait tourner le mur en arrière autour de son bord avant, divisée par ce qui le renverse. Au-dessous de 1, il bascule.",
+        "sources": "La poussée, la pression de l’eau, le frottement au pied et le poids du béton figurent dans un manuel de l’administration routière américaine FHWA, la densité du sol sableux dans une liste de la TU Bergakademie Freiberg. Sont choisis pour cette page les dimensions du mur, les 0,2 t/m³ d’eau dans les pores et deux hypothèses : la pression sous le pied diminue régulièrement jusqu’à zéro à l’avant, et les trous avalent tout ce qui arrive.",
+        "left_out": "Laissé de côté : un sol argileux ou humide colle et se retient encore mieux. Le sol frotte aussi contre le mur lui-même, et il y en a devant son pied. Un jardin en pente, le gel, des charges et des racines poussent en plus. Sur un terrain mou, le bord avant s’enfonce et le mur bascule plus tôt. Des trous bouchés n’aident pas."
+      },
+      "symbols": {
+        "K": "part de son poids avec laquelle le sol pousse de côté",
+        "phi": "angle de frottement du sol",
+        "F": "poussée sur un mètre de mur",
+        "gamma": "poids du sol sans eau, densité fois 9,81",
+        "H": "hauteur du mur",
+        "Gamma": "poids du liquide imaginé, ici 7,2 kN/m³",
+        "h": "hauteur de l’eau derrière le mur",
+        "gammaw": "poids de l’eau, 9,81 kN/m³",
+        "s": "densité qu’ajoute l’eau dans les pores, divisée par celle de l’eau, 0,2",
+        "S": "retenue contre le glissement",
+        "mu": "frottement au pied",
+        "W": "poids d’un mètre de mur",
+        "U": "poussée vers le haut sous le pied",
+        "b": "largeur du pied",
+        "T": "retenue contre le basculement",
+        "x": "distance du centre de masse au bord avant",
+        "M": "ce qui fait tourner le mur autour de son bord avant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "retainingwall": {
+          "share": {
+            "title": "Un tiers du poids pousse de côté",
+            "setting": "Angle de frottement 30°.",
+            "reads": "La poussée sans eau : le poids multiplié par cette part.",
+            "why": "Vérifie cette part avec la seconde forme de la formule, qui figure à côté dans le manuel."
+          },
+          "pressure": {
+            "title": "Sous douze pieds d’eau, la pression est de 35,9 kPa",
+            "setting": "Mur de 3,66 m de haut, eau jusqu’en haut.",
+            "reads": "Pression de l’eau au pied.",
+            "why": "Vérifie la pression de l’eau sur un exemple du manuel, 748,8 livres par pied carré. L’écart vient du poids arrondi de l’eau."
+          },
+          "double": {
+            "title": "Avec l’eau, la poussée est 2,22 fois plus forte",
+            "setting": "Angle de frottement 30°, densité 1,8 t/m³, plein d’eau 2,0 t/m³.",
+            "reads": "« fois plus de poussée ».",
+            "why": "Vérifie que l’eau porte les grains et pousse en même temps elle-même.",
+            "step": "Plein d’eau, un tiers de 2,0 − 1,0 pousse, et avec lui toute l’eau, 1,0 ; sans eau, un tiers de 1,8. Cela donne 1,333 divisé par 0,6."
+          },
+          "slides": {
+            "title": "Sans eau, le mur retient 1,54 fois",
+            "setting": "Mur de 2 m de haut, pied de 1 m, frottement au pied 0,55.",
+            "reads": "Retenue contre le glissement, sans eau.",
+            "why": "Vérifie ensemble le poids, le frottement et la poussée : 0,55 fois 33,0 kN contre 11,8 kN."
+          },
+          "half": {
+            "title": "À 1,01 m d’eau, il glisse",
+            "setting": "Mur de 2 m de haut, pied de 1 m, frottement au pied 0,55.",
+            "reads": "« cède à partir de cette eau ».",
+            "why": "Vérifie où retenue et poussée sont égales quand l’eau se trouve aussi sous le pied.",
+            "step": "On égale retenue et poussée. C’est une équation du second degré pour la hauteur de l’eau : 0,3667 h² + 0,275 h = 0,648."
+          },
+          "tips": {
+            "title": "Un mur étroit bascule à 1,03 m",
+            "setting": "Mur de 2 m de haut, pied de 0,7 m, frottement au pied 0,7.",
+            "reads": "« cède à partir de cette eau ».",
+            "why": "Vérifie le basculement par un second calcul qui additionne la pression bande par bande.",
+            "step": "Le mur est coupé en bandes minces. On additionne la pression sur chacune, multipliée par sa hauteur au-dessus du pied, puis la poussée vers le haut. On cherche la hauteur de l’eau à laquelle la somme équilibre tout juste le poids."
+          }
+        }
+      },
+      "symbols": {
+        "retainingwall_K": "part de son poids avec laquelle le sol pousse de côté",
+        "retainingwall_phi": "angle de frottement du sol",
+        "retainingwall_F": "poussée sur un mètre de mur",
+        "retainingwall_gamma": "poids du sol sans eau, densité fois 9,81",
+        "retainingwall_H": "hauteur du mur",
+        "retainingwall_Gamma": "poids du liquide imaginé, ici 7,2 kN/m³",
+        "retainingwall_h": "hauteur de l’eau derrière le mur",
+        "retainingwall_gammaw": "poids de l’eau, 9,81 kN/m³",
+        "retainingwall_S": "retenue contre le glissement",
+        "retainingwall_mu": "frottement au pied",
+        "retainingwall_W": "poids d’un mètre de mur",
+        "retainingwall_b": "largeur du pied",
+        "retainingwall_x": "distance du centre de masse au bord avant",
+        "retainingwall_p": "pression de l’eau au pied",
+        "retainingwall_F1": "poussée avec de l’eau jusqu’en haut",
+        "retainingwall_F0": "poussée sans eau",
+        "retainingwall_gamma1": "poids du sol plein d’eau"
+      }
+    }
+  }
+}

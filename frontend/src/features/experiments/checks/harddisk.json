@@ -1,0 +1,138 @@
+[
+ {
+  "key": "average",
+  "unit": "ms",
+  "expected": 8.9,
+  "measured": 9.4830607412,
+  "deviation": 0.0655124428311,
+  "tolerance": 0.07,
+  "derived": false,
+  "setting": {
+   "pieces": 1000,
+   "used_percent": 100.0,
+   "height_nm": 3.0
+  },
+  "sources": [
+   {
+    "cite": "Samsung, “SpinPoint F3 Desktop Class”, data sheet for the HD754JJ and HD103SJ (in a copy at the Internet Archive)",
+    "url": "https://archive.org/download/manualsonline-id-8609f1c3-7392-45d9-9b35-e22966c7a3e8/8609f1c3-7392-45d9-9b35-e22966c7a3e8.pdf",
+    "quote": "Average Seek time (typical) 8.9 ms"
+   }
+  ]
+ },
+ {
+  "key": "half",
+  "unit": "",
+  "expected": 1.2,
+  "measured": 1.222724701,
+  "deviation": 0.0189372508336,
+  "tolerance": 0.03,
+  "derived": false,
+  "setting": {
+   "pieces": 1000,
+   "used_percent": 50.0,
+   "height_nm": 3.0
+  },
+  "sources": [
+   {
+    "cite": "H. Wong, “Discovering Hard Disk Physical Geometry through Microbenchmarking”, 6 September 2019, “Short stroking” (Samsung HD103SJ)",
+    "url": "https://blog.stuffedcow.net/2019/09/hard-disk-geometry-microbenchmarking/",
+    "quote": "For example, when the beginning of the disk is used, IOPS improves by about 20% when half the disk is used, 55% when 10% of the disk is used, and doubles when only 0.07% of the disk is used."
+   }
+  ]
+ },
+ {
+  "key": "middle",
+  "unit": "",
+  "expected": 2.47,
+  "measured": 2.50433229828,
+  "deviation": 0.0138997159039,
+  "tolerance": 0.02,
+  "derived": false,
+  "setting": {
+   "pieces": 1000,
+   "used_percent": 100.0,
+   "height_nm": 3.0
+  },
+  "sources": [
+   {
+    "cite": "H. Wong, “Discovering Hard Disk Physical Geometry through Microbenchmarking”, 6 September 2019, “Access Time” (Samsung HD103SJ)",
+    "url": "https://blog.stuffedcow.net/2019/09/hard-disk-geometry-microbenchmarking/",
+    "quote": "The access time to the innermost track is slightly longer (~2.47 revolutions) than to the outermost track (~2.42 revolutions) because the middle of the disk by sector count is closer to the outside by physical distance (track number)."
+   }
+  ]
+ },
+ {
+  "key": "bit",
+  "unit": "nm",
+  "expected": 24.0,
+  "measured": 23.7644282767,
+  "deviation": 0.00981548846901,
+  "tolerance": 0.02,
+  "derived": false,
+  "setting": {
+   "pieces": 1000,
+   "used_percent": 100.0,
+   "height_nm": 3.0
+  },
+  "sources": [
+   {
+    "cite": "H. Wong, “Discovering Hard Disk Physical Geometry through Microbenchmarking”, 6 September 2019, the table under “Track pitch and bit density”",
+    "url": "https://blog.stuffedcow.net/2019/09/hard-disk-geometry-microbenchmarking/",
+    "quote": "OD (mm) … OD track size (sectors) … OD linear density (nm/bit) … Samsung SpinPoint F3 HD103SJ … 91 … 2937 … 24"
+   }
+  ]
+ },
+ {
+  "key": "spacing",
+  "unit": "",
+  "expected": 0.266447777603,
+  "measured": 0.266608831001,
+  "deviation": 0.00060444639301,
+  "tolerance": 0.001,
+  "derived": false,
+  "setting": {
+   "pieces": 1000,
+   "used_percent": 100.0,
+   "height_nm": 10.0
+  },
+  "sources": [
+   {
+    "cite": "US patent 7,852,581 B2, “Method and system for measuring spacing in a perpendicular magnetic recording”, equations 1 and 2",
+    "url": "https://patents.google.com/patent/US7852581B2/en",
+    "quote": "The Wallace equation is shown in Equation 1: Amplitude=exp (−2π·HMS/λ) … nm/dB=λ/{2π·20Log10(e)}=λ/54.6"
+   }
+  ]
+ },
+ {
+  "key": "pieces",
+  "unit": "s",
+  "expected": 14.4296766494,
+  "measured": 14.4296766605,
+  "deviation": 7.67623461448e-10,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "pieces": 1000,
+   "used_percent": 100.0,
+   "height_nm": 3.0
+  },
+  "sources": [
+   {
+    "cite": "H. Wong, “Discovering Hard Disk Physical Geometry through Microbenchmarking”, 6 September 2019, “Access Time” and “Seek Time” (Samsung HD103SJ)",
+    "url": "https://blog.stuffedcow.net/2019/09/hard-disk-geometry-microbenchmarking/",
+    "quote": "the disk head can reach only a tiny group of outside tracks within half a rotation, about 19% of tracks after one full revolution … For the Samsung F3, the increase is 21% (17.3 ms to 21.0 ms)."
+   },
+   {
+    "cite": "C. Ruemmler and J. Wilkes, “An introduction to disk drive modeling”, IEEE Computer 27 (1994)",
+    "url": "https://pages.cs.wisc.edu/~dusseau/Classes/CS537-F05/Readings/ruemmler94introduction.pdf",
+    "quote": "their time is proportional to the square root of the seek distance plus the settle time. Long seeks spend most of their time moving at a constant speed, taking time that is proportional to distance plus a constant overhead."
+   },
+   {
+    "cite": "H. Wong, “Discovering Hard Disk Physical Geometry through Microbenchmarking”, 6 September 2019, the table under “Track pitch and bit density”",
+    "url": "https://blog.stuffedcow.net/2019/09/hard-disk-geometry-microbenchmarking/",
+    "quote": "OD (mm) … OD track size (sectors) … OD linear density (nm/bit) … Samsung SpinPoint F3 HD103SJ … 91 … 2937 … 24"
+   }
+  ]
+ }
+]

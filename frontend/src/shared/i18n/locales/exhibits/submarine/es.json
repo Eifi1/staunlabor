@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "submarine": {
+      "at": {
+        "boat": "Un submarino está en el mar con los motores parados, a 50 m de profundidad. En un tanque lleva justo el agua necesaria para no tener que bajar ni subir. Solo que está un metro demasiado abajo.",
+        "you": "Usted suelta el barco y maneja la bomba: agua al tanque lo hace más pesado, agua fuera lo aligera. Intente mantenerlo diez minutos entre 40 y 60 m."
+      },
+      "view_sea": "El submarino de lado a su profundidad, los 50 metros a trazos",
+      "play": {
+        "title": "Mantenga el barco",
+        "hint": "Un segundo aquí es un minuto en el mar. El barco está quieto hasta que lo suelte.",
+        "caption": "Barco y profundidad a la misma escala, 50 m a trazos. Cuanto más oscura el agua de abajo, más densa es.",
+        "boats": {
+          "steel": "Casco de acero",
+          "rigid": "Casco rígido",
+          "layered": "Agua densa abajo"
+        },
+        "ballast": "Agua en el tanque",
+        "ballast_hint": "Cuánta más o menos que en equilibrio a 50 m. En marcha usted fija la meta; la bomba mueve 454 kg por minuto.",
+        "offset": "Inicio: demasiado abajo",
+        "offset_hint": "Por debajo de cero, el barco está demasiado arriba.",
+        "squeeze": "Pérdida por la presión",
+        "squeeze_hint": "El agua sostiene el barco en esta cantidad menos por metro de profundidad, porque el casco se encoge. Marcas: un casco pesado de 1943, uno ligero y un barco viejo convertido al mismo tamaño.",
+        "layer": "Abajo más densa en",
+        "layer_hint": "Entre 40 y 60 m la densidad del agua aumenta en esta cantidad, porque se vuelve más fría o más salada.",
+        "status": {
+          "ready": "El barco está a {{depth}} m y espera.",
+          "sinks": "El barco está a {{depth}} m y baja a {{speed}} cm/s.",
+          "rises": "El barco está a {{depth}} m y sube a {{speed}} cm/s.",
+          "still": "El barco está a {{depth}} m y apenas se mueve.",
+          "heavy": "Aquí pesa {{kg}} kg de más.",
+          "light": "Aquí pesa {{kg}} kg de menos.",
+          "even": "Aquí pesa lo mismo que el agua que desplaza.",
+          "top": "A los {{minutes}} min el barco ha subido a {{depth}} m. Aquí termina la prueba.",
+          "bottom": "A los {{minutes}} min el barco ha bajado a {{depth}} m. Aquí termina la prueba.",
+          "over": "Han pasado dos horas y el barco está a {{depth}} m. Aquí termina la prueba."
+        },
+        "tiles": "Las cifras",
+        "slope_tile": "Más pesado por metro",
+        "slope_heavier": "a 50 m; se escapa",
+        "slope_lighter": "a 50 m; vuelve",
+        "slope_even": "a 50 m; casi igual",
+        "doubling_tile": "La distancia se duplica en",
+        "swing_tile": "Un vaivén completo en",
+        "pace_note": "cerca de 50 m, bomba parada",
+        "reach_tile": "Suelto hasta el final",
+        "reach_top": "a 10 m",
+        "reach_bottom": "a 90 m",
+        "reach_never": "Se queda en medio dos horas.",
+        "arrival_tile": "Velocidad al final",
+        "deep_tile": "De más a 90 m",
+        "deep_note": "con el tanque como en equilibrio; bajo cero, de menos",
+        "pump_tile": "Tiempo de bombeo para eso",
+        "pump_note": "a 454 kg por minuto",
+        "needed_tile": "Capa que apenas sostiene",
+        "needed_note": "más densa de 40 a 60 m; con cero no hace falta",
+        "settled_tile": "Velocidad que iguala la resistencia",
+        "settled_note": "para lo que sobra o falta al inicio"
+      },
+      "chart": {
+        "view": "Cuánto le sobra o falta de peso al barco a cada profundidad",
+        "light": "ligero: arriba",
+        "heavy": "pesado: abajo",
+        "kg": "Peso de más (kg)",
+        "caption": "El punto es el barco. El agua en el tanque desplaza toda la línea a la derecha."
+      },
+      "sweet": {
+        "hill": "El barco no está en un hoyo, sino en una cima. Un metro más abajo el agua aprieta un poco más el casco. Desplaza menos agua y recibe menos sostén, pero pesa lo mismo. Así, cada desviación lo aleja más. Equilibrarlo con mucha exactitud no basta: hay que corregir sin parar.",
+        "steel": "Casco de acero: se escapa",
+        "rigid": "Casco rígido: vuelve",
+        "layered": "Agua densa abajo: queda sujeto",
+        "caption": "A la derecha el barco pesa de más, a la izquierda de menos. Si a 50 m la línea baja hacia la derecha, nada lo sujeta.",
+        "water": "También el agua se comprime en la profundidad y se vuelve algo más densa. Eso ayuda, pero en estos barcos no basta: devuelve 7,6 kg por metro, y el casco pierde 38,7 kg. Un casco del todo rígido, en cambio, se quedaría en el modelo por sí solo cerca de su profundidad.",
+        "layer": "A menudo el agua de abajo es más fría o más salada y por eso más densa. Entonces sostiene más al barco que baja. Para el barco del inicio de la página basta en el modelo que el agua entre 40 y 60 m gane 0,26 kg por metro cúbico. Un metro cúbico de agua de mar pesa algo más de una tonelada.",
+        "condition": "A la izquierda, lo que la capa sostiene de más por metro; a la derecha, lo que al barco le falta por metro. Si la izquierda es mayor, vuelve solo.",
+        "used": "Con 1 kg por metro cúbico el barco del modelo oscila despacio alrededor de los 50 m, un vaivén en 7,7 minutos. Los submarinos lo aprovecharon: el informe en que se basa esta página cuenta decenas que se posaron en una capa así en la Segunda Guerra Mundial, uno de ellos 17 horas. Con demasiada agua en el tanque, el barco la atraviesa.",
+        "to_lake": "Por qué el agua fría suele estar abajo, y cuándo no:"
+      },
+      "model": {
+        "balance": "El agua sostiene un barco con tanta fuerza como pesa el agua desplazada. Bajo el agua, un barco solo queda suspendido si pesa exactamente lo mismo que esa agua. Con un tanque en el que se deja entrar agua o del que se bombea fuera, la tripulación ajusta el peso.",
+        "squeeze": "Este barco pesa sumergido 2450 toneladas. A 50 m está en equilibrio. Cada metro más abajo encoge un poco el casco: desplaza 38,7 kg menos de agua. A la vez, el agua allí es algo más densa y sostiene 7,6 kg más. Faltan, pues, 31 kg por metro.",
+        "excess": "Esto es lo que al barco le sobra de peso: lo añadido en el tanque y el empuje que falta por el camino hacia abajo. Por encima de los 50 m se convierte en peso de menos.",
+        "grows": "Un metro demasiado abajo son solo 31 kg en 2450 toneladas. El barco empieza a moverse casi sin que se note. Pero la distancia crece como un ahorro con interés compuesto: en el modelo, una pequeña, ya en marcha, se duplica más o menos cada 88 segundos si el barco arrastra tanta agua como pesa. Una grande tarda más, porque el agua frena.",
+        "doubling": "En este tiempo se duplica una distancia pequeña, mientras la resistencia del agua aún sea pequeña. Más masa inerte lo hace más lento; un casco más blando, más rápido.",
+        "pump": "Si se le deja, el barco del modelo está a 90 m a los 12 minutos y allí pesa 1244 kg de más. Bombear eso fuera lleva 2,7 minutos, y mientras tanto sigue bajando. Quien interviene pronto tampoco ha terminado: si a los 55 m saca 400 kg y no hace nada más, a los 17 minutos llega a 10 m.",
+        "real": "Un submarino en marcha lo tiene más fácil: sus timones de profundidad lo guían en el agua como a un avión en el aire. Aquí está parado. En la realidad nota además cada ola, cada fuga y cada cambio de temperatura.",
+        "to_diver": "Lo mismo en pequeño, con una burbuja de aire en una botella:"
+      },
+      "computed": {
+        "intro": "Se calcula en pasos de medio segundo: cuánto le sobra de peso al barco en ese momento, cómo cambia eso su movimiento y cuánto ha hecho entretanto la bomba.",
+        "motion": "A la izquierda, masa por aceleración; a la derecha, el peso de más y la resistencia del agua, que crece con el cuadrado de la velocidad.",
+        "source": "Las cifras proceden de un informe de 1946 sobre submarinos estadounidenses de la Segunda Guerra Mundial. Los barcos de casco ligero perdían de media 948 kg en 30,5 m, contada ya el agua, y sacar 454 kg con la bomba llevaba hasta un minuto.",
+        "assumed": "Supuesto: el barco arrastra tanta agua como pesa él mismo. El tanque se llena tan deprisa como se vacía. Elegimos la resistencia de modo que un barco con 1406 kg de más alcance 15,2 cm/s, como en el informe. Con 5443 kg el modelo da 30 cm/s; se midieron 25. Con 227 kg llegaría a 6,1 cm/s y el informe da 1,7: las desviaciones pequeñas van en el mar más despacio que aquí.",
+        "left_out": "No se incluye: timones y hélice, olas y corrientes, aire atrapado, la altura del casco, sobre la que se reparte una capa, ni el agua de los tanques, que poco a poco se enfría como la capa y hace bajar más al barco."
+      },
+      "symbols": {
+        "dm": "peso de más del barco",
+        "w": "agua añadida en el tanque",
+        "s": "empuje que pierde el casco por metro",
+        "c": "lo que devuelve por metro el agua más densa",
+        "z": "profundidad del barco",
+        "z0": "profundidad de equilibrio, 50 m",
+        "t2": "tiempo en que se duplica la distancia",
+        "I": "masa del barco y del agua que arrastra",
+        "g": "aceleración de la gravedad",
+        "b": "resistencia entre velocidad al cuadrado",
+        "v": "velocidad hacia abajo",
+        "K": "volumen del barco",
+        "drho": "lo que gana en densidad el agua bajo la capa",
+        "h": "espesor de la capa, 20 m"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "submarine_dm": "peso de más del barco",
+        "submarine_s": "empuje que pierde el casco por metro",
+        "submarine_c": "lo que devuelve por metro el agua más densa",
+        "submarine_t2": "tiempo en que se duplica la distancia",
+        "submarine_I": "masa del barco y del agua que arrastra",
+        "submarine_b": "resistencia entre velocidad al cuadrado",
+        "submarine_v": "velocidad hacia abajo",
+        "submarine_K": "volumen del barco",
+        "submarine_drho": "lo que gana en densidad el agua bajo la capa",
+        "submarine_h": "espesor de la capa, 20 m",
+        "submarine_dz": "diferencia de profundidad",
+        "submarine_T": "tiempo de un vaivén",
+        "submarine_k": "lo que se aligera el barco por metro",
+        "submarine_x": "distancia por debajo de 50 m",
+        "submarine_x0": "esa distancia al inicio",
+        "submarine_beta": "rapidez con que la resistencia se iguala por el camino"
+      },
+      "cases": {
+        "submarine": {
+          "water": {
+            "title": "Lo que devuelve el agua más densa",
+            "setting": "Casco rígido, sin capa.",
+            "reads": "El informe calcula 512 libras más de empuje en 100 pies de profundidad, es decir 232 kg en 30,5 m.",
+            "why": "Comprueba cuánto se densifica el agua por la presión. Los factores impresos dan 511,2 libras en vez de las 512 impresas; de ahí el 0,2 % permitido."
+          },
+          "layer": {
+            "title": "Lo que una capa sostiene de más",
+            "setting": "Casco de acero, agua abajo más densa en 0,4 kg/m³.",
+            "reads": "En una inmersión de medida el agua se volvió 0,0004 más densa; el informe lo valora en 2160 libras, 980 kg.",
+            "why": "Comprueba con cuánta fuerza el agua más densa sostiene el barco: a lo largo de toda la capa de 40 a 60 m."
+          },
+          "sinking": {
+            "title": "Cinco toneladas y media de más",
+            "setting": "Casco de acero, sin capa, inicio a 50 m con 5443 kg de más en el tanque.",
+            "reads": "Un barco con 12 000 libras de más bajaba a 50 pies por minuto, 25,4 cm/s.",
+            "why": "Comprueba la resistencia con una medida. Está ajustada a otra línea de la misma tabla, así que solo se prueba que crece con el cuadrado de la velocidad. El modelo da un 18 % más; se permite el 20 %."
+          },
+          "doubling": {
+            "title": "Con qué rapidez crece la distancia",
+            "setting": "Casco de acero, sin capa, inicio 0,1 m demasiado abajo.",
+            "reads": "El informe da la pérdida de 2090 libras en 100 pies y dice que toda desviación se agranda sola. El tiempo no lo da.",
+            "why": "Comprueba los pasos de tiempo de la página con la fórmula. Para ello el barco calculado empieza solo una milésima de milímetro demasiado abajo, para que la resistencia no intervenga.",
+            "step": "De masa por aceleración igual al empuje que falta sale un crecimiento como el interés compuesto; ln 2 lo convierte en el tiempo de una duplicación."
+          },
+          "swing": {
+            "title": "Arriba y abajo en la capa",
+            "setting": "Casco de acero, agua abajo más densa en 1 kg/m³, inicio 1 m demasiado abajo.",
+            "reads": "El informe dice que, si el agua de abajo es bastante más densa, el barco vuelve solo a su profundidad. No dice cuánto dura la oscilación.",
+            "why": "Comprueba que una capa hace volver al barco en el modelo, y con qué lentitud. También aquí el barco calculado empieza solo a una milésima de milímetro.",
+            "step": "Lo que la capa sostiene de más por metro, menos lo que le falta al barco por metro, actúa como un muelle; el tiempo sale como para un peso en un muelle."
+          },
+          "speed": {
+            "title": "Qué velocidad lleva a 90 m",
+            "setting": "Casco de acero, sin capa, inicio 1 m demasiado abajo, nadie en la bomba.",
+            "reads": "El informe da la pérdida con la profundidad y la velocidad de un barco con 3100 libras de más. La velocidad a 90 m solo sale de ahí calculando.",
+            "why": "Comprueba toda la bajada con resistencia: la página la calcula por pasos, la fórmula de una vez.",
+            "step": "Tomada por el camino y no por el tiempo, la ecuación del cuadrado de la velocidad se vuelve lineal y se puede resolver."
+          }
+        }
+      }
+    }
+  }
+}

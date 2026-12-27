@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pitchfinder": {
+      "notes": "C Cis D Dis E F Fis G Gis A Ais H",
+      "view": "Der Klang, seine verschobene Kopie und die Anzeige des Stimmgeräts",
+      "view_match": "Wie gut die Kopie nach jeder Verschiebung passt",
+      "view_trick": "Richtige und falsche Antworten, je nachdem, was gut genug ist",
+      "at": {
+        "numbers": "Eine Gitarrensaite erklingt, und das Stimmgerät zeigt die Note. Ein Ohr für Musik hat es nicht. Es hat nur eine lange Reihe von Zahlen, hier 22 050 in der Sekunde: so weit schlug der Schall gerade aus, und so weit gleich danach.",
+        "shift": "Hier sehen Sie 25 Millisekunden davon und darüber eine Kopie. Schieben Sie die Kopie, bis sie auf den Klang passt. Dann haben Sie die Dauer einer Schwingung gefunden, oder von zweien."
+      },
+      "play": {
+        "title": "Verschieben, bis es passt",
+        "hint": "Schieben Sie die Kopie mit dem ersten Regler und vergleichen Sie mit dem, was das Stimmgerät findet.",
+        "snap": "Passend schieben",
+        "fresh": "Neues Rauschen",
+        "string": "Saite",
+        "sound": "Klang",
+        "sound_pure": "Reiner Ton",
+        "sound_full": "Viele Teiltöne",
+        "sound_octave": "Starke Oktave",
+        "sound_missing": "Ohne Grundton",
+        "sound_hint": "Die Saite als Dauerton, ohne das Rauschen.",
+        "shift": "Verschiebung",
+        "cents": "Verstimmung der Saite",
+        "cents_hint": "100 Cent sind ein Halbton.",
+        "hiss": "Rauschen",
+        "hiss_hint": "Wie stark es im Mittel ist, verglichen mit dem Klang.",
+        "enough": "Gut genug ab",
+        "enough_hint": "Das Stimmgerät nimmt den ersten Gipfel, der diesen Anteil des höchsten erreicht.",
+        "hand_match": "Ihre Kopie passt zu",
+        "hand_hz": "Ton zu Ihrer Verschiebung",
+        "found_hz": "Das Stimmgerät hört",
+        "whole": "Nur mit ganzen Messpunkten",
+        "caption": "Grau der Klang, farbig seine Kopie, um Ihre Verschiebung nach links gerückt. Darüber zeigt das Stimmgerät, was es selbst findet: Note, Tonhöhe und Abstand von der Note in Cent. Die Zahl zählt die Oktave, A4 hat 440 Hz.",
+        "match_caption": "Wie gut die Kopie passt: 100 % ist vollkommen, bei 0 haben beide nichts gemeinsam, darunter steht sie eher auf dem Kopf. Kreise: die Gipfel. Gestrichelt: gut genug. Im Ring: der Gipfel, den das Stimmgerät nimmt. Farbiger Punkt: Ihre Verschiebung.",
+        "status": {
+          "right": "Das Stimmgerät zeigt {{note}}, {{cents}} Cent. Das ist die gespielte Saite, sie steht auf {{truth}} Cent. Gut genug passt die Kopie zum ersten Mal nach {{ms}} ms, zu {{match}} %.",
+          "edge": "Die Tonhöhe trifft das Stimmgerät auf weniger als einen halben Halbton, aber nun liegt der Nachbarton näher: Es zeigt {{note}}, {{cents}} Cent, statt {{played}}, {{truth}} Cent.",
+          "pushed": "Das Rauschen hat den Gipfel verschoben: Das Stimmgerät zeigt {{note}}, {{cents}} Cent, gespielt ist {{played}}, {{truth}} Cent.",
+          "high": "Zu hoch. Schon nach {{ms}} ms passt die Kopie zu {{match}} %, und das ist dem Stimmgerät gut genug. Es zeigt {{note}} statt {{played}}.",
+          "low": "Zu tief. Das Stimmgerät nimmt erst den Gipfel nach {{ms}} ms: Das sind {{periods}} Schwingungen statt einer. Es zeigt {{note}} statt {{played}}."
+        }
+      },
+      "model": {
+        "intro": "Ein Ton ist eine Schwingung, die sich wiederholt. Wer weiss, nach welcher Zeit, kennt die Tonhöhe. Das Stimmgerät dieser Seite probiert alle Zeiten durch: Es legt ein Stück des Klangs auf das Stück, das etwas später beginnt, und misst, wie ähnlich sie sind.",
+        "match": "Die Übereinstimmung n: beide Stücke Punkt für Punkt malgenommen und zusammengezählt, geteilt durch das, was bei völliger Gleichheit herauskäme. Sie ist 1, wenn alles passt, und −1, wenn das eine Stück das andere auf dem Kopf ist.",
+        "again": "Nach zwei Schwingungen passt die Kopie so gut wie nach einer, nach dreien ebenso. Welcher Gipfel der allerhöchste ist, entscheiden Zufälle wie das Rauschen. Das Stimmgerät nimmt deshalb nicht den höchsten, sondern den ersten, der hoch genug ist.",
+        "choice": "Von allen Gipfeln, die mindestens den Anteil k des höchsten erreichen, gilt der mit der kleinsten Verschiebung.",
+        "half": "Zu bescheiden darf es auch nicht sein. Beim Klang «Starke Oktave» ist der zweite Teilton viermal so stark wie der Grundton. Schon nach einer halben Schwingung passt die Kopie zu 85 %, und wer sich damit begnügt, hört die Oktave darüber.",
+        "pitch": "Die Tonhöhe: so viele Messpunkte in der Sekunde, geteilt durch die Messpunkte einer Schwingung.",
+        "keys": "Welche Note das ist, sagt die gleichstufige Stimmung: Von Taste zu Taste des Klaviers wächst die Frequenz um den gleichen Faktor, und zwölf Tasten verdoppeln sie. Das Stimmgerät nimmt die nächste Taste.",
+        "cents": "Wie weit die Saite daneben liegt, steht in Cent: 100 sind ein Halbton, 1200 eine Oktave.",
+        "real": "Diesen Weg beschrieben Philip McLeod und Geoff Wyvill 2005 für Musik; Alain de Cheveigné und Hideki Kawahara hatten 2002 einen verwandten für Sprache und Musik veröffentlicht. Gewöhnliche Stimmgeräte messen laut Wikipedia ebenfalls, wie lange eine Schwingung im Mittel dauert; mit welchem Verfahren ein bestimmtes Gerät das tut, sagen die Quellen dieser Seite nicht. Es geht auch anders: Ein Stroboskop-Stimmgerät lässt Lampen im Takt des Tons vor einer Scheibe blitzen, die sich gleichmässig dreht.",
+        "links": "Wie das Ohr einen fehlenden Grundton ergänzt, wie dicht die Messpunkte liegen müssen, und ein Ton fast ohne Teiltöne:"
+      },
+      "computed": {
+        "steps": "Der Klang ist gerechnet, mit 22 050 Messpunkten in der Sekunde. Die Seite vergleicht 551 davon, das sind 25 ms, mit den 551, die 0, 1, 2 und bis zu 551 Punkte später beginnen. Jeder Bogen der Kurve über null liefert einen Gipfel; der erste, noch fast ohne Verschiebung, zählt nicht. Weiter sucht sie nicht, darum findet sie keinen Ton unter 40 Hz.",
+        "parabola": "Der wahre Gipfel liegt meist zwischen zwei Messpunkten. Durch den höchsten Punkt und seine beiden Nachbarn geht genau eine Parabel; ihr Scheitel liegt um δ daneben.",
+        "whole": "Mit ganzen Messpunkten allein läge die Saite {{note}} ohne Rauschen 5.7 Cent daneben, mit der Parabel weniger als 0.1.",
+        "left_out": "Weggelassen ist, was eine echte Saite tut: Sie klingt aus, ihre Teiltöne verschieden schnell, und die oberen liegen etwas zu hoch. Die Stärken der Teiltöne sind von dieser Seite gewählt, an keiner Gitarre gemessen. Wirkliche Stimmgeräte werten mehrere Schwingungen aus und mitteln."
+      },
+      "sweet": {
+        "answer": "Ein Stimmgerät kann den Ton finden, ohne etwas von Musik zu wissen: Es sucht die Zeit, nach der sich der Klang wiederholt. Bei der Saite {{note}} sind das 9.1 ms, also 110 Schwingungen in der Sekunde. Dann schlägt es nach, welche Note am nächsten liegt.",
+        "first": "Der Trick steckt in einem Wort: Es nimmt nicht die beste Übereinstimmung, sondern die erste, die gut genug ist. Denn zwei Schwingungen passen so gut wie eine.",
+        "caption": "Hundert Schnipsel der Saite {{note}} mit starker Oktave, jeder mit eigenem Rauschen von 20 %. Unten: ab welchem Anteil des höchsten Gipfels es gut genug ist.",
+        "right": "richtig",
+        "high": "zu hoch",
+        "low": "zu tief",
+        "between": "In dieser Rechnung ist das Stimmgerät bis 82 % jedes Mal zu schnell zufrieden und nennt die Oktave darüber. Von 88 bis 98 % stimmt jede Antwort. Verlangt es das Allerbeste, 100 %, so rät es: 48 von hundert Antworten sind zu tief."
+      },
+      "symbols": {
+        "n": "Übereinstimmung von Klang und Kopie, 1 heisst vollkommen",
+        "tau": "Verschiebung, in Messpunkten",
+        "x": "Ausschlag des Schalls am Messpunkt j",
+        "j": "Nummer des Messpunkts",
+        "taustar": "gewählte Verschiebung, in Messpunkten",
+        "taui": "Verschiebung am Gipfel Nummer i (oder j)",
+        "k": "Anteil des höchsten Gipfels, der gut genug ist",
+        "f": "gefundene Tonhöhe",
+        "fs": "Messpunkte in der Sekunde, hier 22 050",
+        "fm": "Tonhöhe der Taste m",
+        "m": "Nummer der Klaviertaste von links, 49 ist A4",
+        "c": "Abstand von der Note",
+        "delta": "Abstand des Scheitels vom höchsten Messpunkt, in Messpunkten",
+        "n0": "Übereinstimmung am höchsten Messpunkt",
+        "npm": "Übereinstimmung einen Messpunkt davor und danach"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pitchfinder_fm": "Tonhöhe der Taste m",
+        "pitchfinder_m": "Nummer der Klaviertaste von links, 49 ist A4",
+        "pitchfinder_f": "gefundene Tonhöhe",
+        "pitchfinder_n": "Übereinstimmung von Klang und Kopie, 1 heisst vollkommen",
+        "pitchfinder_c": "Abstand von der Note",
+        "pitchfinder_fs": "Messpunkte in der Sekunde, hier 22 050",
+        "pitchfinder_gcd": "grösster gemeinsamer Teiler",
+        "pitchfinder_G": "Stärken der geraden Teiltöne, quadriert und zusammengezählt",
+        "pitchfinder_U": "Stärken der ungeraden Teiltöne, quadriert und zusammengezählt",
+        "pitchfinder_r": "Stärke des Rauschens, verglichen mit dem Klang"
+      },
+      "cases": {
+        "pitchfinder": {
+          "lowe": {
+            "title": "Die tiefste Saite: 82.4 Hz",
+            "setting": "Tiefste Saite, viele Teiltöne, kein Rauschen, gut genug ab 90 %.",
+            "reads": "Die Taste 20 des Klaviers liegt 29 Tasten unter A4.",
+            "why": "Prüft den ganzen Weg vom Klang bis zur Tonhöhe an der längsten Schwingung. Der Rest ist die Parabel."
+          },
+          "missing": {
+            "title": "Ohne Grundton: trotzdem 110 Hz",
+            "setting": "Zweittiefste Saite, ohne Grundton, kein Rauschen, gut genug ab 90 %.",
+            "reads": "Der grösste gemeinsame Teiler der fünf Teiltöne von 220 bis 660 Hz.",
+            "why": "Prüft, dass gesucht wird, wann sich der Klang wiederholt, und nicht, welcher Teilton der tiefste ist. Die Quelle spricht vom Gehör und sagt, dass nicht jeder diesen Ton hört."
+          },
+          "half": {
+            "title": "Eine halbe Schwingung passt zu 0.845",
+            "setting": "Zweittiefste Saite, starke Oktave, kein Rauschen, gut genug ab 80 %.",
+            "reads": "Nach einer halben Schwingung passen die geraden Teiltöne genau, die ungeraden stehen auf dem Kopf.",
+            "why": "Prüft, warum das Stimmgerät hier eine Oktave zu hoch greift. 25 ms sind kein ganzes Vielfaches der Schwingung, darum bleibt ein Rest.",
+            "step": "Die Quelle zeigt den Fall nur als Bild. Die Leistung jedes Teiltons ist das Quadrat seiner Stärke; die geraden zählen voll, die ungeraden negativ, geteilt durch alle."
+          },
+          "hiss": {
+            "title": "Ein Drittel Rauschen lässt 0.90 übrig",
+            "setting": "Zweittiefste Saite, viele Teiltöne, 33 % Rauschen, gut genug ab 90 %.",
+            "reads": "Nur der Klang wiederholt sich, das Rauschen nicht: Es bleibt der Anteil des Klangs an der ganzen Leistung.",
+            "why": "Prüft, wie das Rauschen die Übereinstimmung drückt. Erlaubt ist 1 %, denn jedes Rauschen fällt ein wenig anders aus.",
+            "step": "Die Quelle teilt die Leistung in einen Teil, der sich wiederholt, und einen, der es nicht tut. Mit dem Klang als 1 und dem Rauschen als r² ist der erste 1/(1 + r²)."
+          },
+          "second": {
+            "title": "Nur das Beste: eine Oktave zu tief",
+            "setting": "Dritttiefste Saite, viele Teiltöne, kein Rauschen, gut genug erst bei 100 %.",
+            "reads": "Der zweite Gipfel steht nach zwei Schwingungen, das ist die halbe Tonhöhe.",
+            "why": "Prüft den Fehler, den «gut genug» verhindert. Ohne Rauschen entscheidet, welcher Gipfel näher bei einem Messpunkt liegt; hier ist es der zweite.",
+            "step": "Die Quelle nennt Gipfel bei allen Vielfachen der Schwingung. Beim Doppelten ist die Tonhöhe die Hälfte von 146.8324 Hz."
+          },
+          "whole": {
+            "title": "Nur ganze Messpunkte: 5.7 Cent daneben",
+            "setting": "Zweithöchste Saite, viele Teiltöne, kein Rauschen, gut genug ab 90 %.",
+            "reads": "Eine Schwingung dauert 89.29 Messpunkte; ohne Parabel bleiben 89.",
+            "why": "Prüft die Kachel «Nur mit ganzen Messpunkten» und damit, wozu die Parabel da ist.",
+            "step": "Die Quelle sagt, der Fehler reiche bis zu einem halben Messpunkt. Hier sind es 0.29: 22 050 durch 89 gibt 247.75 Hz, und das liegt 5.7 Cent über 246.9417."
+          }
+        }
+      }
+    }
+  }
+}

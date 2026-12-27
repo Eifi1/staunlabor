@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "matchstick": {
+      "at": {
+        "match": "Un fiammifero di sicurezza, una strisciata sulla scatola, e brucia. La carta vetrata sfrega altrettanto bene, ma lì la stessa capocchia di solito non si accende. La striscia della scatola non è solo ruvida: contiene fosforo rosso.",
+        "page": "Qui strisciate voi, abbastanza piano da poter guardare. Scegliete fiammifero e superficie, regolate velocità e forza, e vedete quanto si scalda sotto la capocchia e quanto dovrebbe scaldarsi."
+      },
+      "view_scene": "Un fiammifero striscia su una superficie ruvida; in alto a sinistra la capocchia vista da sotto con i punti che toccano, a destra un termometro con il posto più caldo e un tratto alla temperatura di accensione",
+      "view_chart": "La temperatura del posto più caldo secondo la velocità della strisciata, con le tre temperature di accensione come linee orizzontali",
+      "view_trick": "La velocità necessaria per le tre coppie, a barre: la più corta sulla striscia, la più lunga per la stessa capocchia sulla carta vetrata",
+      "play": {
+        "title": "Accendete il fiammifero",
+        "hint": "Strisciate prima sulla striscia, poi allo stesso modo sulla carta vetrata. Quanto veloci dovete essere lì perché si accenda?",
+        "pair": "Quale fiammifero su quale superficie",
+        "pair_strip": "Di sicurezza sulla striscia",
+        "pair_sandpaper": "Di sicurezza su carta vetrata",
+        "pair_anywhere": "Universale su carta vetrata",
+        "surface_strip": "Striscia con fosforo rosso",
+        "surface_sandpaper": "Carta vetrata, senza fosforo",
+        "speed_m_s": "Velocità della strisciata",
+        "speed_m_s_hint": "Quattro volte più veloce scalda qui circa il doppio. Il segno è a 1 m/s.",
+        "force_n": "Forza sulla capocchia",
+        "force_n_hint": "Quattro volte la forza scalda solo 1,4 volte tanto. Il segno è a 1 N, circa il peso di una tavoletta di cioccolato.",
+        "spots": "Punti che toccano",
+        "spots_hint": "Meno sono, più ciascuno è grande e caldo. Il segno è a 10; il numero è ipotizzato.",
+        "strip_c": "Temperatura di accensione sulla striscia",
+        "strip_c_hint": "Ipotizzata, nessuna fonte la indica. A sinistra i 34 °C del fosforo bianco, a destra i 180 °C della sola capocchia. Il segno è a 100 °C.",
+        "status": {
+          "lights": "Brucia: il posto più caldo arriva a {{hot}} °C, e in questo modello bastano {{need}} °C. Per questo bastano {{speed}} m/s.",
+          "none": "Non brucia: il posto più caldo arriva a {{hot}} °C, ne servirebbero {{need}} °C. La strisciata dovrebbe andare a {{speed}} m/s.",
+          "assumed": "I {{need}} °C sulla striscia sono ipotizzati."
+        },
+        "hottest": "Posto più caldo",
+        "needed": "Si accende da",
+        "needed_speed": "Velocità necessaria",
+        "radius": "Raggio di un punto di contatto",
+        "contact": "Quanto a lungo si sfrega un posto",
+        "heat": "Calore di attrito per superficie",
+        "work": "Lavoro di tutta la strisciata",
+        "warm": "L’intera capocchia si scalderebbe di",
+        "more": "Calore della capocchia su lavoro",
+        "caption": "Qui ogni strisciata dura 2,4 s, qualunque sia la sua velocità, e se il fiammifero si accende, lo fa dopo poco meno di un terzo del percorso. In alto a sinistra i punti che toccano, disegnati grandi il doppio che su una capocchia di 2,5 mm. A destra il termometro; finisce a 300 °C, il numero continua."
+      },
+      "chart": {
+        "curve": "posto più caldo",
+        "strip": "striscia (ipotizzata)",
+        "sandpaper": "sola capocchia, 180 °C",
+        "anywhere": "universale, 120 °C",
+        "caption": "Dove la curva taglia una linea, in questo modello comincia a bruciare. La curva non dipende dalla superficie, cambia solo la linea. L’immagine finisce a 300 °C."
+      },
+      "model": {
+        "intro": "Capocchia e superficie sono ruvide. Si toccano solo in pochi punti minuscoli, e lì nasce tutto il calore dell’attrito.",
+        "spots": "Ogni punto cede finché regge la sua parte della forza. Più forza lo ingrandisce, più punti rendono ciascuno più piccolo.",
+        "heat": "Tanto calore nasce ogni secondo su ogni metro quadrato di un punto di contatto. Cresce con la velocità.",
+        "flash": "Di tanto il posto più caldo di un contatto supera ciò che lo circonda. La velocità sta anche al denominatore: più in fretta avanza il contatto, meno a lungo scalda lo stesso posto.",
+        "numbers": "Con 1 N, 1 m/s e 10 punti: ciascuno ha un raggio di 36 millesimi di millimetro e riceve 12,5 W per millimetro quadrato. Un posto viene sfregato solo per 71 milionesimi di secondo eppure arriva a 144 °C. In questo modello vale per qualsiasi superficie.",
+        "chemistry": "La capocchia contiene clorato di potassio, che cede ossigeno, e combustibili come zolfo e colla. In forno si accende da sola tra 180 e 200 °C. Strisciando sulla scatola le si mescola un po’ di fosforo rosso, che reagisce con il clorato già a temperatura più bassa. Questa prima scintilla accende la capocchia. I fiammiferi universali hanno un composto del fosforo nella capocchia stessa; in forno si accendono a circa 120 °C.",
+        "history": "L’idea di spostare il fosforo su una superficie a parte venne nel 1844 allo svedese Gustaf Erik Pasch. Prima le capocchie contenevano fosforo bianco, che si infiamma facilmente e faceva ammalare chi lavorava nelle fabbriche. Nel 1906 un accordo concluso a Berna lo vietò nei fiammiferi.",
+        "flame": "Che cosa ferma una fiamma già accesa lo mostra:"
+      },
+      "computed": {
+        "closed": "Tutto ha formule chiuse, nulla è calcolato a passi di tempo. La formula del posto più caldo è di Greenwood e unisce due limiti noti, molto lento e molto veloce.",
+        "speed": "La stessa formula risolta per la velocità: così veloce deve essere la strisciata perché il posto più caldo raggiunga la temperatura di accensione.",
+        "balance": "Il lavoro di tutta la strisciata distribuito su tutta la capocchia: di così poco si scalderebbe in media.",
+        "values": "Da fonti: le temperature di accensione in forno, la massa di una capocchia, da 10 a 20 mg, e i 58 J che cede bruciando. Una seconda fonte dà circa 200 °C per il forno e circa 170 °C per i fiammiferi universali; la pagina prende i valori più bassi. Ipotizzati: attrito 0,5, durezza 25 MPa, conducibilità termica 0,5 W/(m·K), densità 1800 kg/m³, capacità termica 1000 J/(kg·K), una capocchia di 15 mg, una strisciata di 3 cm e tutto ciò che sta sui cursori. Perciò le temperature qui sono ordini di grandezza, non misure.",
+        "open": "Come si accenda esattamente un fiammifero non è del tutto chiarito. Le fonti dicono che con il fosforo serve una temperatura più bassa, ma non di quanto. Probabilmente aiutano anche il mescolarsi e la pressione, non solo il calore.",
+        "left_out": "Tralasciati: che le superfici vere sono ruvide su molte scale, per cui la formula classica può sbagliare di molto; che parte del calore va nella superficie; che un forno ha molto tempo e un punto sfregato solo microsecondi, per cui probabilmente servirebbe più calore; e come la prima scintilla si propaga nella capocchia."
+      },
+      "sweet": {
+        "trick": "La striscia non rende più calda la strisciata. Abbassa l’asticella. Con i 100 °C ipotizzati il posto più caldo deve scaldarsi di 80 K, senza fosforo di 160 K, il doppio. Poiché in una strisciata veloce il riscaldamento cresce solo circa con la radice quadrata della velocità, per questo bisogna andare quasi quattro volte più veloci: 1,64 invece di 0,42 m/s.",
+        "caption": "Così veloce deve essere la strisciata, calcolata per 1 N e 10 punti. Dopo ogni nome sta la temperatura da raggiungere; quella sulla striscia è ipotizzata.",
+        "speck": "Si scalda solo una macchiolina. Tutta la strisciata compie un lavoro di 15 mJ; distribuito su tutta la capocchia sarebbe 1 K. La capocchia che brucia cede 58 J, quasi quattromila volte tanto. Basta per accendere la paraffina del legno. La mano dà solo la spinta.",
+        "without": "La capocchia non è dunque del tutto legata alla sua scatola. Strisciata abbastanza in fretta e con forza, nel modello si accende anche sulla carta vetrata, e qualcuno lo accende davvero senza la striscia, su una lastra di vetro. Per caso non succede quasi mai, e perciò si chiama fiammifero di sicurezza."
+      },
+      "symbols": {
+        "r": "raggio di un punto che tocca",
+        "F": "forza sulla capocchia",
+        "n": "numero di punti che toccano",
+        "H": "durezza della capocchia: la pressione a cui cede",
+        "q": "calore di attrito per secondo e superficie",
+        "mu": "coefficiente di attrito",
+        "v": "velocità della strisciata",
+        "dT": "riscaldamento del posto più caldo",
+        "kappa": "conducibilità termica della capocchia",
+        "D": "diffusività termica: quanto in fretta il calore si estende nella capocchia",
+        "vz": "velocità necessaria",
+        "a": "riscaldamento per ogni m/s in una strisciata molto lenta",
+        "h": "grandezza ausiliaria: quanto frena la velocità",
+        "dTh": "riscaldamento di tutta la capocchia",
+        "s": "lunghezza della strisciata",
+        "m": "massa della capocchia",
+        "c": "capacità termica della capocchia"
+      }
+    },
+    "checks": {
+      "cases": {
+        "matchstick": {
+          "oven": {
+            "title": "La sola capocchia in forno: circa 200 °C",
+            "setting": "Un fiammifero di sicurezza sulla carta vetrata. Si confronta la casella «Si accende da».",
+            "reads": "Per solo calore i fiammiferi di sicurezza si accendono a circa 200 °C, gli universali a circa 170 °C. Un’altra fonte dà da 180 a 200 °C e circa 120 °C.",
+            "why": "Mette a confronto due fonti. La pagina prende l’estremo inferiore, 180 °C, e resta così il 10 % sotto il brevetto."
+          },
+          "heat": {
+            "title": "Quanto cede una capocchia bruciando: 14 cal",
+            "setting": "Vale per ogni capocchia e non dipende da alcun cursore.",
+            "reads": "Una capocchia che brucia fornisce circa 58 J, 14 calorie.",
+            "why": "Verifica solo la conversione: 14 calorie sono 58,6 J. Entrambi i numeri stanno nella stessa frase della stessa fonte; che una capocchia ceda davvero tanto, questo non lo mostra."
+          },
+          "flash": {
+            "title": "Il posto più caldo: 124,4 K in più",
+            "setting": "1 N, 1 m/s e 10 punti sulla striscia.",
+            "reads": "La formula unisce le temperature massime note per lo scorrimento lento e per quello veloce.",
+            "why": "Verifica il cuore della pagina, dalla strisciata alla temperatura.",
+            "step": "Un punto ha un raggio di 35,7 µm. In una strisciata molto lenta sarebbero 892 K per ogni m/s. Sotto la radice sta 51,44, la radice è 7,17, e 892 diviso 7,17 dà 124,4 K."
+          },
+          "heating": {
+            "title": "Una strisciata molto veloce: 746,8 K",
+            "setting": "5 N, 5 m/s e un solo punto.",
+            "reads": "Una formula della protezione antincendio dice quanto impiega un materiale sotto un flusso di calore ad accendersi.",
+            "why": "Verifica l’estremo veloce per un’altra via: un posto viene scaldato finché il contatto gli passa sopra. La pagina arriva a 746,6 K.",
+            "step": "Il contatto ha un raggio di 252 µm ed è passato in 101 µs. Scalda con 62,5 W per mm². La formula risolta per il riscaldamento dà 746,8 K."
+          },
+          "quick": {
+            "title": "Così veloce deve essere la strisciata: 0,425 m/s",
+            "setting": "1 N e 10 punti sulla striscia, temperatura di accensione 100 °C.",
+            "reads": "Con il fosforo basta una temperatura più bassa che per la sola capocchia. Quanto più bassa, la fonte non lo dice; i 100 °C sono ipotizzati.",
+            "why": "Verifica la velocità necessaria, che la pagina indica per ogni coppia.",
+            "step": "Si cerca la velocità a cui la formula dà 80 K. Dimezzando più volte tra 0 e 5 m/s si arriva a 0,425 m/s."
+          },
+          "warm": {
+            "title": "Tutta la capocchia: 1 K",
+            "setting": "1 N su 3 cm, una capocchia di 15 mg.",
+            "reads": "Una capocchia pesa tra 0,01 e 0,02 g.",
+            "why": "Verifica che la strisciata scalda solo una macchiolina e non la capocchia.",
+            "step": "0,5 per 1 N per 0,03 m fanno 15 mJ. Scaldare la capocchia di 1 K richiede 15 mg per 1000 J/(kg·K), anch’essi 15 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "matchstick_needed": "temperatura di accensione",
+        "matchstick_Wh": "energia che la capocchia cede bruciando",
+        "matchstick_t": "tempo che un contatto impiega a passare su un posto",
+        "matchstick_rho": "densità della capocchia",
+        "matchstick_room": "temperatura dell’ambiente",
+        "matchstick_dT": "riscaldamento del posto più caldo",
+        "matchstick_q": "calore di attrito per secondo e superficie",
+        "matchstick_r": "raggio di un punto che tocca",
+        "matchstick_kappa": "conducibilità termica della capocchia",
+        "matchstick_v": "velocità della strisciata",
+        "matchstick_D": "diffusività termica: quanto in fretta il calore si estende nella capocchia",
+        "matchstick_dTh": "riscaldamento di tutta la capocchia",
+        "matchstick_mu": "coefficiente di attrito",
+        "matchstick_F": "forza sulla capocchia",
+        "matchstick_s": "lunghezza della strisciata",
+        "matchstick_m": "massa della capocchia",
+        "matchstick_c": "capacità termica della capocchia"
+      }
+    }
+  }
+}

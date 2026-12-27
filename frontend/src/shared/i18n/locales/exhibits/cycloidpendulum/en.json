@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "cycloidpendulum": {
+      "names": {
+        "wide": "wide",
+        "narrow": "narrow"
+      },
+      "view_scene": "Two pendulums at the same point, one swinging wide, one narrow; on either side, depending on the setting, a curved cheek",
+      "view_rate": "Error of a pendulum clock per day, the wider the pendulum swings",
+      "view_pull": "Force back to the middle, the further the pendulum is from it",
+      "rate": {
+        "up": "Error per day, min",
+        "along": "Swing to each side",
+        "free": "free string",
+        "yours": "Your setting",
+        "caption": "How much a clock gains (up) or loses (down) per day if it is set right for very small swings. The dots are your two pendulums."
+      },
+      "pull": {
+        "up": "Force back",
+        "along": "Way to the middle",
+        "free": "free string",
+        "cheeks": "between cheeks",
+        "caption": "Up to a swing of 70°. Between the cheeks the line is straight: twice the way, twice the force. On the free string it bends down."
+      },
+      "at": {
+        "two": "Two equally heavy balls hang one behind the other on strings of equal length. One is pulled far out, the other only a little. Then both are let go at the same moment.",
+        "cheeks": "Next, a curved cheek is added on either side of the point they hang from. As a pendulum swings out, its string lies against the cheek.",
+        "huygens": "Christiaan Huygens described the experiment with the two strings in 1673, in his book on the pendulum clock. The cheeks were his solution."
+      },
+      "play": {
+        "title": "Let go of two pendulums",
+        "hint": "Start and watch whether the two stay in step. Then add the cheeks.",
+        "minute": "One minute on",
+        "minute_short": "+1 min",
+        "add": "With cheeks",
+        "remove": "No cheeks",
+        "cheeks": "Size of the cheeks",
+        "cheeks_hint": "100 % is the size Huygens gave. At 0 % there is no cheek.",
+        "wide": "Swing of the wide pendulum",
+        "wide_hint": "Measured from the middle. Old clocks swung up to 50° to each side.",
+        "narrow": "Swing of the narrow pendulum",
+        "narrow_hint": "Later clocks swung only 2 to 3° to each side.",
+        "length": "Length of the strings",
+        "caption": "Thin dashes: the arc of a circle on a free string. Thick dashes: the path of the wide pendulum.",
+        "wide_period": "One swing, wide",
+        "narrow_period": "One swing, narrow",
+        "wide_rate": "Clock with the wide pendulum",
+        "narrow_rate": "Clock with the narrow pendulum",
+        "rate_note": "per day; with a minus it is slow",
+        "wide_sag": "Wide, a tenth smaller",
+        "narrow_sag": "Narrow, a tenth smaller",
+        "sag_note": "change of the clock’s rate per day",
+        "free": "Free string, far out",
+        "touch": "Cheek beside the vertical",
+        "touch_note": "where the narrow pendulum’s string leaves it",
+        "opposed": "First opposed after",
+        "never": "never",
+        "status": {
+          "wait": "One pendulum is pulled out {{wide}}°, the other {{narrow}}°. Will they stay in step?",
+          "go": "Both are swinging.",
+          "step": "After {{seconds}} s the two are in step. Each swing takes {{period}} s.",
+          "behind": "After {{seconds}} s the wide pendulum is {{lag}} swings behind.",
+          "ahead": "After {{seconds}} s the wide pendulum is {{lag}} swings ahead.",
+          "barely": "After {{seconds}} s the pendulums are less than {{lag}} swings apart."
+        }
+      },
+      "sweet": {
+        "answer": "There are two ways. Guide the string along curved cheeks, and every swing takes the same time. Or let the pendulum swing only very little, and the error is small by itself.",
+        "pull": "A pendulum keeps the beat if the force back grows exactly as the way does. Twice as far out, pulled twice as hard: then the longer way costs no time. On a free string the force grows too little, and the wide swing comes back late. The cheeks make the string shorter further out, and that makes the path steeper.",
+        "small": "Take a clock with a free string, set right for very small swings. At 50° it then loses 68 minutes per day. A shorter pendulum could make up for that. But when the drive gets weaker, the pendulum swings less far. A tenth less, and the clock runs 13 minutes per day faster. At 3° it is only 2.8 seconds.",
+        "clocks": "That is why the second way won. With the anchor escapement the pendulum swung only 2 to 3° to each side. At 3° and with 1 m of string only the top 1.4 mm of the cheek would be in use, and there it would be 0.05 mm away from the vertical. It can hardly be shaped that finely."
+      },
+      "model": {
+        "intro": "The model knows only the string, the ball as a point, and gravity. First the pendulum on a free string.",
+        "longer": "The wider the pendulum swings, the longer it takes. For small swings the extra part almost vanishes.",
+        "longer_numbers": "With 1 m of string and 50°, one swing takes 2.106 s; at 10° it takes 2.010 s. After 22 seconds the two swing against each other. For the way from the horizontal to the middle, Huygens gave a ratio of 34 to 29 to the smallest swing, that is 1.172. Computed exactly it is 1.180.",
+        "cheek": "This is the shape of the cheek, seen from the point the string hangs from. It is a cycloid: the curve drawn by a point on the rim of a rolling wheel.",
+        "cheek_intro": "Now the cheeks. The string lies against them at the top and leaves where it runs straight on.",
+        "free": "The further the pendulum swings out, the more string lies on the cheek and the shorter the free part is.",
+        "free_numbers": "At 50°, with Huygens’ cheeks, 64 cm of 1 m of string are still free.",
+        "way_intro": "What counts now is how long the ball’s way to the middle is, and how hard gravity pulls it along its path.",
+        "way": "The more the string is slanted, the more strongly the ball is slowed down or sped up along its path.",
+        "even": "At k = 1 only the sine is left of the way, and the sine is in the force too. The force grows exactly as the way does, and the swing’s width no longer appears in its time. The ball now runs on a cycloid as well.",
+        "size": "The size has to be right. If the cheeks are a tenth too small, about a tenth of the error is left in this model: at 50° still 7 minutes per day. Cheeks that are too big make the wide pendulum run ahead.",
+        "real": "A real pendulum has more to it. The string is stiff and does not lie flat everywhere, the ball turns with it, the air slows it down, and the clockwork pushes the pendulum.",
+        "race_link": "On the same curve, balls roll to the middle in the same time from anywhere:",
+        "escapement_link": "How the clockwork drives the pendulum:"
+      },
+      "computed": {
+        "intro": "The time of a swing follows from the energy: what the ball loses in height, it gains in speed.",
+        "integral": "The sum runs over a quarter of a swing, at 64 places. With the auxiliary quantity u the expression stays smooth even at the turning point.",
+        "step_intro": "Where a pendulum is at a given moment is computed in small steps of time.",
+        "step": "This is the equation of motion for the angle. The second part is there because the free string gets shorter and longer. A quarter of a swing is cut into 200 steps at most (Runge–Kutta); the rest follows by symmetry.",
+        "left_out": "Left out are air, friction and the drive; the weight, thickness, stiffness and stretch of the string; the size of the ball; and cheeks on which the string does not lie cleanly."
+      },
+      "symbols": {
+        "T": "time of one swing, out and back",
+        "L": "length of the string",
+        "g": "acceleration of free fall, 9.80665 m/s²",
+        "theta0": "swing when let go",
+        "theta": "angle of the free string from the vertical",
+        "xy": "point of the cheek, sideways and down",
+        "r": "radius of the rolling wheel",
+        "k": "size of the cheeks, 1 as Huygens gave it",
+        "rho": "length of the free string",
+        "s": "way of the ball from the middle",
+        "t": "time",
+        "u": "auxiliary quantity, 0 in the middle, π/2 at the turning point",
+        "q": "short for the second line"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cycloidpendulum": {
+          "free": {
+            "title": "Free string at 10°: 2.0102 s",
+            "setting": "1 m of string, no cheeks, a swing of 10°.",
+            "reads": "The exact time of a swing, written as a series. At 10° it is a little longer than that of the smallest swing, 2.0064 s.",
+            "why": "Checks the time of a swing without cheeks against a worked example. The source gives five digits."
+          },
+          "four_to_three": {
+            "title": "From 4° to 3°: about 12 seconds per day",
+            "setting": "1 m of string, no cheeks, one pendulum at 4°, one at 3°.",
+            "reads": "If the pendulum swings only 3° instead of 4°, the clock runs faster.",
+            "why": "Checks the clock’s error. The source says “about 12 seconds”, the page computes 11.5. That is why 5 % are allowed."
+          },
+          "same_time": {
+            "title": "70° between cheeks: 2.0064 s",
+            "setting": "1 m of string, Huygens’ cheeks, a swing of 70°.",
+            "reads": "From anywhere on the cycloid the way to the middle takes the same time. One swing is four times this way.",
+            "why": "Checks the page’s promise at the widest swing. By hand: 4 · π · √(0.25/9.80665) = 2.0064 s."
+          },
+          "path": {
+            "title": "The ball runs on a cycloid: 0.740 m",
+            "setting": "1 m of string, Huygens’ cheeks, a swing of 60°.",
+            "reads": "If the string hangs between the cheeks, the ball itself follows a cycloid.",
+            "why": "Checks where the page draws the ball. By hand: 0.25 · (2.0944 + 0.8660) = 0.740 m."
+          },
+          "moment": {
+            "title": "After a quarter of a second: 37.87°",
+            "setting": "1 m of string, Huygens’ cheeks, a swing of 60°, 0.25 s after letting go.",
+            "reads": "Between Huygens’ cheeks the sine of the angle swings exactly like a cosine curve.",
+            "why": "Checks the page’s time steps against the ready formula. By hand: sin 60° · cos(3.1316 · 0.25) = 0.6139."
+          },
+          "too_small": {
+            "title": "Cheeks a tenth too small: 2.0162 s",
+            "setting": "1 m of string, cheeks at 90 % of the size, a swing of 50°.",
+            "reads": "Newton’s law along the path. The way s depends on the size of the cheeks.",
+            "why": "Checks the time of a swing where no source has a formula, by a quite different calculation.",
+            "step": "The sources know only cheeks of the right size. Here the ball moves along its path in steps of a ten-thousandth of a second until it reaches the middle. Four times that time is one swing."
+          }
+        }
+      },
+      "symbols": {
+        "cycloidpendulum_T": "time of one swing",
+        "cycloidpendulum_L": "length of the string",
+        "cycloidpendulum_g": "acceleration of free fall",
+        "cycloidpendulum_theta0": "swing when let go",
+        "cycloidpendulum_dR": "difference between two clocks per day",
+        "cycloidpendulum_T34": "time of one swing at 3° and at 4°",
+        "cycloidpendulum_r": "radius of the rolling wheel that draws the cheek",
+        "cycloidpendulum_x": "distance of the ball from the vertical",
+        "cycloidpendulum_theta": "angle of the free string from the vertical",
+        "cycloidpendulum_t": "time since it was let go",
+        "cycloidpendulum_s": "way of the ball from the middle",
+        "cycloidpendulum_k": "size of the cheeks, 1 as Huygens gave it",
+        "cycloidpendulum_T0": "time of the smallest swing"
+      }
+    }
+  }
+}

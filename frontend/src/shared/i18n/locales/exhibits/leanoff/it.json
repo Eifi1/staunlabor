@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "leanoff": {
+      "at": {
+        "bend": "In pista il pilota scivola dalla sella prima della curva e si sporge verso l’interno, accanto alla moto, finché il ginocchio striscia sull’asfalto. Sembra che voglia piegare la moto ancora di più. È il contrario.",
+        "here": "Qui una moto percorre una curva a destra, vista da dietro. Lei sposta il pilota dalla sella: verso l’interno, verso l’esterno o per niente. Velocità e curva restano uguali. Guardi che cosa fa la moto."
+      },
+      "view_bend": "Una moto e il suo pilota da dietro in una curva a destra",
+      "view_chart": "L’inclinazione secondo la velocità",
+      "view_trick": "Tre piloti nella stessa curva, ciascuno seduto in modo diverso",
+      "legend": {
+        "bike": "Moto: {{deg}}°",
+        "inline": "Moto, pilota in linea: {{deg}}°",
+        "line": "Dalla gomma al centro di massa: {{deg}}°"
+      },
+      "play": {
+        "title": "Piegare in curva",
+        "hint": "Scelga come sta seduto il pilota. Velocità, curva e gomme si regolano con i cursori.",
+        "seat": "Come sta seduto il pilota",
+        "seats": {
+          "outside": "all’esterno",
+          "inline": "in linea",
+          "inside": "all’interno"
+        },
+        "caption": "Inclinazione e gomme in scala, corpo e macchina semplificati. Il punto è il centro di massa comune. Il ginocchio è disegnato in modo da non finire mai sotto la strada. Se la curva chiede più presa di quella delle gomme, l’immagine si ferma alla massima velocità possibile.",
+        "shift": "Pilota verso l’interno",
+        "shift_hint": "Distanza del centro di massa del pilota dal piano mediano della moto. Meno vuol dire verso l’esterno della curva.",
+        "speed": "Velocità",
+        "speed_hint": "Costante per tutta la curva, senza accelerare né frenare.",
+        "radius": "Raggio della curva",
+        "radius_hint": "Una curva stretta ha un raggio piccolo.",
+        "tyre": "Larghezza delle gomme",
+        "tyre_hint": "La media fra davanti e dietro. Zero è una gomma immaginaria, sottile come una linea.",
+        "height": "Altezza del centro di massa",
+        "height_hint": "Di moto e pilota insieme, sopra la strada, con la moto diritta.",
+        "lean": "Inclinazione della moto",
+        "inline_lean": "Con il pilota in linea",
+        "faster": "Velocità con l’inclinazione «in linea»",
+        "faster_note": "le gomme non tengono di più",
+        "grip": "Presa necessaria",
+        "grip_note": "il modello dà al massimo 1,2",
+        "hold": "Al massimo in questa curva",
+        "status": {
+          "slides": "Questa curva chiede una presa di {{needs}}, le gomme danno al massimo {{grip}}. Qui non si va oltre {{kmh}} km/h, comunque sieda il pilota.",
+          "inline": "Il pilota sta in linea con la moto. Questa si inclina di {{lean}}°, per la larghezza delle gomme {{added}}° più della linea dalla gomma al centro di massa.",
+          "even": "Il pilota sta in linea con la moto, e questa si inclina quanto la linea dalla gomma al centro di massa: {{lean}}°.",
+          "inside": "Il pilota si sporge all’interno. La moto si inclina solo di {{lean}}° invece di {{inline}}°, cioè {{apart}}° in meno.",
+          "outside": "Il pilota resta all’esterno. La moto deve inclinarsi di {{lean}}° invece di {{inline}}°, cioè {{apart}}° in più.",
+          "away": "A una velocità così bassa la curva non chiede quasi inclinazione. Il pilota si sporge all’interno e la moto, per compensare, si inclina di {{lean}}° verso l’esterno."
+        }
+      },
+      "chart": {
+        "axis": "velocità in km/h",
+        "limit": "presa {{grip}}: fine",
+        "caption": "I colori sono quelli dell’immagine sopra, il punto è la Sua moto. Il tratto orizzontale mostra come cambia la velocità a pari inclinazione."
+      },
+      "model": {
+        "answer": "I piloti si sporgono verso l’interno perché la moto debba inclinarsi meno. Così pedane e carena toccano terra più tardi, oppure vanno più veloci a pari inclinazione. La curva in sé non diventa più facile: quello che chiede dipende solo da velocità e raggio.",
+        "line": "In curva il peso e la forza centrifuga tirano insieme in obliquo, verso il basso e l’esterno. Nessuno si rovescia se questo tiro va dal centro di massa comune proprio dove la gomma tocca la strada. Quanto è inclinata questa linea lo dicono velocità e raggio; la massa si semplifica.",
+        "grip": "Lo stesso numero è la presa di cui le gomme hanno bisogno: forza laterale divisa per carico. Su asfalto asciutto si sono misurati valori massimi di 1,2 per le gomme da moto. Nel modello ogni linea finisce quindi a 50,2°. Come siede il pilota non cambia nulla.",
+        "tyre_intro": "Ora la gomma ha una larghezza. Inclinata, non poggia più sul centro ma sul fianco, un po’ più all’interno. Perché la linea arrivi lì, la moto deve inclinarsi più della linea:",
+        "tyre": "Più la gomma è larga e più il centro di massa è basso, più se ne aggiunge. La sezione della gomma vale qui come un cerchio.",
+        "body_intro": "Nel modello il pilota è un terzo di tutta la massa. Se si sposta di lato, il centro di massa comune si sposta di un terzo. Sta allora accanto al piano mediano della moto, e la macchina può restare più diritta:",
+        "body": "La seconda parte è di nuovo la gomma, la terza il corpo. Agiscono l’una contro l’altra.",
+        "numbers": "A 90 km/h e con 70 m di raggio la linea è inclinata di 42,3°. Gomme larghe 16 cm aggiungono circa 6°: 48,3°. Se il pilota si sporge di 15 cm all’interno, se ne vanno poco più di 5°: 42,7°. Se resta 10 cm all’esterno e spinge la macchina in curva sotto di sé, ci vogliono 51,9°. Oppure tiene i 48,3° e, sporgendosi, va a 98 km/h; ma allora le gomme devono reggere 1,08 invece di 0,91.",
+        "racing": "Sporgersi divenne comune con le gomme larghe: secondo Wikipedia si allargarono negli anni 1970, e questo cambiò la tecnica in curva. Alcuni, come John Surtees, si sporgevano già negli anni 1950. Oggi le MotoGP si inclinano fino a 65°, secondo il campionato stesso. Ci vogliono gomme da corsa che tengono meglio dell’1,2 di qui: una linea di soli 60° chiede già 1,7.",
+        "real": "In prove su un parcheggio due moto si inclinarono quasi sempre più di quanto dice la formula semplice. La larghezza delle gomme ne spiegava una parte, non tutto, e i valori erano molto dispersi. Per il pilota che si sporge non abbiamo trovato misure. Una tesi della TU Delft dà, da un modello più dettagliato, circa 1° per 5 cm, senza indicare le masse; qui sono 1,8°. E questo è un modello, non istruzioni di guida.",
+        "countersteer": "Come fa la moto a inclinarsi:",
+        "wheelie": "Che cosa fa il centro di massa quando si dà gas:"
+      },
+      "computed": {
+        "backwards": "Sono tutte formule chiuse; nulla si calcola passo per passo. Per la velocità a pari inclinazione il conto va all’indietro: la moto tiene l’inclinazione che ha con il pilota in linea, il pilota si sposta di lato, e la nuova posizione del centro di massa dice a quale velocità corrisponde.",
+        "reads": "x dice quanto all’interno sta il centro di massa, y quanto in alto, tutti e due dal contatto della gomma. Se sta più all’interno e più in basso, gli corrisponde una velocità maggiore. Il massimo è la velocità che la presa permette.",
+        "assumed": "Moto e pilota hanno insieme una massa di 240 kg, come in un modello da corsa dell’Università di Berkeley. Sono supposti gli 80 kg del pilota con l’equipaggiamento, il centro di massa a 0,6 m sopra la strada e i 16 cm di larghezza delle gomme. In quel modello il centro di massa comune si sposta al massimo di 5 cm; qui sono 15 cm per il pilota.",
+        "left_out": "Non calcolati: le forze giroscopiche delle ruote, che chiedono un po’ più di inclinazione; che il corpo, sporgendosi, scende anche; la vera forma delle gomme e che cedono; la differenza fra davanti e dietro; sospensioni, aria e curve sopraelevate; e che parti della moto toccano la strada."
+      },
+      "sweet": {
+        "trick": "La curva non stabilisce quanto si inclina la moto. Stabilisce solo dove sta il centro di massa comune: sulla linea. Come moto e pilota si dispongono lì è libero. Se il corpo va all’interno, la macchina si raddrizza.",
+        "outside": "all’esterno",
+        "inline": "in linea",
+        "inside": "all’interno",
+        "caption": "La stessa curva, la stessa velocità, la stessa linea: 90 km/h, 70 m di raggio. Sotto, l’inclinazione della moto.",
+        "not_grip": "Sporgersi non dà più presa in questo modello. Le gomme devono reggere di lato esattamente lo stesso."
+      },
+      "symbols": {
+        "phi": "inclinazione della linea dalla gomma al centro di massa comune, rispetto alla verticale",
+        "mu0": "inclinazione della moto con il pilota in linea",
+        "mu": "inclinazione della moto",
+        "t": "metà larghezza della gomma",
+        "h": "altezza del centro di massa comune con la moto diritta",
+        "rho": "distanza del centro di massa dal centro della sezione della gomma",
+        "d": "distanza del centro di massa comune dal piano mediano della moto",
+        "s": "spostamento del pilota verso l’interno",
+        "x": "centro di massa verso l’interno, dal contatto della gomma",
+        "y": "altezza del centro di massa sopra la strada",
+        "v": "velocità",
+        "g": "accelerazione di gravità, 9,81",
+        "r": "raggio della curva"
+      }
+    },
+    "checks": {
+      "cases": {
+        "leanoff": {
+          "lean": {
+            "title": "La curva semplice",
+            "setting": "10 m/s, 10 m di raggio, gomme senza larghezza, pilota in linea.",
+            "reads": "La fonte dà 45,6°.",
+            "why": "Verifica l’inclinazione della linea."
+          },
+          "wide_tyre": {
+            "title": "Una gomma da 12 pollici",
+            "setting": "Centro di massa a 26 pollici, la linea inclinata di 25°, pilota in linea.",
+            "reads": "La fonte dà 7,28° in più.",
+            "why": "Verifica l’effetto di una gomma larga."
+          },
+          "narrow_tyre": {
+            "title": "Una gomma da 6 pollici",
+            "setting": "Come prima, con gomme larghe la metà.",
+            "reads": "La fonte dà 3,16° in più.",
+            "why": "Verifica che la larghezza non agisca semplicemente in proporzione."
+          },
+          "grip": {
+            "title": "Dove le gomme cedono",
+            "setting": "Presa 1,2, curva piana di 250 piedi di raggio, cioè 76,2 m.",
+            "reads": "La fonte dà 67 miglia all’ora, cioè 107,8 km/h.",
+            "why": "Verifica la massima velocità in curva."
+          },
+          "hang": {
+            "title": "Il pilota che si sporge",
+            "setting": "90 km/h, 70 m di raggio, gomme da 16 cm, pilota 15 cm all’interno.",
+            "reads": "Calcolato a mano: 42,74°.",
+            "why": "Verifica l’inclinazione con il pilota fuori dalla sella.",
+            "step": "Moto e pilota poggiano sul contatto della gomma come due masse: 160 kg a 0,5 m di altezza, 80 kg a 0,8 m. L’inclinazione si cerca per bisezione, finché i pesi girano verso l’interno con la stessa forza con cui le forze centrifughe girano verso l’esterno."
+          },
+          "faster": {
+            "title": "Più veloce a pari inclinazione",
+            "setting": "La stessa curva. La moto si inclina come con il pilota in linea, ma lui si sporge di 15 cm all’interno.",
+            "reads": "Calcolato a mano: 98,2 km/h.",
+            "why": "Verifica il conto all’indietro.",
+            "step": "Di nuovo con due masse: l’inclinazione senza sporgersi si cerca per bisezione e si tiene ferma, poi allo stesso modo la velocità a cui gli effetti di rotazione si annullano con il pilota che si sporge."
+          }
+        }
+      },
+      "symbols": {
+        "leanoff_mu": "inclinazione della moto",
+        "leanoff_phi": "inclinazione della linea dalla gomma al centro di massa comune, rispetto alla verticale",
+        "leanoff_v": "velocità",
+        "leanoff_r": "raggio della curva",
+        "leanoff_g": "accelerazione di gravità, 9,81",
+        "leanoff_t": "metà larghezza della gomma",
+        "leanoff_h": "altezza del centro di massa comune con la moto diritta",
+        "leanoff_M": "massa della moto e del pilota",
+        "leanoff_x": "quanto all’interno sta il centro di massa della moto e del pilota, dal contatto della gomma",
+        "leanoff_y": "quanto in alto sta sopra la strada"
+      }
+    }
+  }
+}

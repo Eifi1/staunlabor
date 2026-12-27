@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "papertowel": {
+      "at": {
+        "dish": "Egy tál vízben egy nagyon szűk üvegcső és egy papírcsík áll. Senki sem szivattyúz, a víz mégis mindkettőben emelkedik.",
+        "play": "Ön elindítja az időt, és megnézi, hol gyorsabb a víz, és hol jut magasabbra. Ezután megváltoztatja a cső szélességét, a papír száradását és azt, mennyire nedvesít a víz."
+      },
+      "view_scene": "Üvegcső és papírcsík egy tálban, bennük a víz különböző magasságban, mellettük mérce",
+      "view_height": "A víz magassága a papírban az idő függvényében, mellette a gyöktörvény",
+      "view_width": "A víz magassága üvegcsövekben egy másodperc, egy perc és egy óra után, a szélesség függvényében",
+      "play": {
+        "title": "Hagyja emelkedni a vizet",
+        "hint": "Kezdje elölről, és hasonlítsa össze az üveget a papírral. Azután szűkítse a csövet.",
+        "caption": "A szaggatott jelek mutatják, hol ér véget az emelkedés. A magasságok a mércéhez igazodnak, a szélességek nem: a csövet túl szélesnek rajzoltuk.",
+        "chart_caption": "A pont a választott idő. Csak a szaggatott görbe emelkedik a végtelenségig.",
+        "time": "Idő a vízben",
+        "time_hint": "Futás közben másodpercenként 4 perc telik el.",
+        "width": "A cső belső szélessége",
+        "width_hint": "A csövet mindig egyforma szélesnek rajzoljuk.",
+        "drying": "Száradás oldalanként",
+        "drying_hint": "Ennyi vizet ad le a nedves papír egy-egy oldala. A 0 zárt, nedves edényben volna igaz. A kezdőértéket választottuk, nem mértük.",
+        "angle": "Érintkezési szög",
+        "angle_hint": "Ebben a szögben találkozik a víz az üveggel és a rostokkal. 0°-nál teljesen szétterül, mint a tiszta üvegen. 90°-nál már semmi sem emelkedik.",
+        "tube_end": "Végső magasság az üvegben",
+        "tube_most": "Ennek kilenctizede ennyi idő után",
+        "paper_end": "Végső magasság a papírban",
+        "paper_lift": "Papír száradás nélkül",
+        "speed": "A papírban most ennyivel emelkedik",
+        "best": "Most ebben a csőben a legmagasabb",
+        "best_note": "{{height}} cm magasan",
+        "status": {
+          "touch": "Az üveg és a papír a vízhez ér. Indítsa el az időt.",
+          "never": "A víz nem emelkedik: 90°-nál a felszíne nem húzza felfelé.",
+          "stands": "{{time}} min után a víz az üvegben {{tube}} cm, a papírban {{paper}} cm magasan áll.",
+          "climbs": "A papírban még percenként {{speed}} mm-t emelkedik.",
+          "stops": "A papírban már alig emelkedik."
+        }
+      },
+      "scene": {
+        "time": "{{minutes}} min után",
+        "tube": "Az üvegben: {{height}} cm",
+        "paper": "A papírban: {{height}} cm",
+        "glass": "Üveg",
+        "strip": "Papír"
+      },
+      "chart": {
+        "paper": "Víz a papírban (cm)",
+        "root": "Gyöktörvény, súly és száradás nélkül",
+        "time": "Percek a vízben",
+        "end": "Végső magasság (cm)",
+        "hour": "1 óra után",
+        "minute": "1 perc után",
+        "second": "1 másodperc után",
+        "width": "A cső belső szélessége (mm)"
+      },
+      "model": {
+        "wets": "A víz megtapad a tiszta üvegen és a papír rostjain. A szélén felhúzódik rajtuk, felszíne pedig homorúan feszül át a résen. Mint egy kifeszített hártya, maga után húzza az alatta lévő vizet, annál erősebben, minél szűkebb a rés. A csőben a víz addig emelkedik, amíg a súlya egyenlő nem lesz ezzel a húzással.",
+        "jurin": "Ez Jurin törvénye: feleakkora szélesség, kétszeres magasság. Egy 0,4 mm széles csőben a víz 7,4 cm-t emelkedik, egy 0,1 mm-esben 29,7 cm-t.",
+        "rubs": "Hogy milyen gyorsan emelkedik, az más kérdés. A víz súrlódik a falon, és minél messzebb jutott, annál hosszabb szakaszon súrlódik. Ha elhagyjuk a súlyt és a száradást, a Washburn-egyenlet adódik:",
+        "root": "A magasság az idő négyzetgyökével nő: kétszeres úthoz a víznek négyszeres idő kell. És itt a széles cső segít, nem a szűk.",
+        "both": "A modellben a papír ilyen csövecskék kötege. A húzással, a súllyal és a száradással együtt:",
+        "balance": "A húzásból (a) lejön a súly (b·h) és a száradás (c·h²). Minél magasabban áll a víz, annál kevesebb marad. Az oldal elején választott papírban az első centiméter 11 s, a 8 cm eléréséhez 18 min kell.",
+        "drying": "A száradás négyzetesen számít: a hosszabb nedves szakasz több vizet ad le, és ennek a víznek több papíron is kell feljutnia. A húzás egymaga itt 23 cm magasra vinné a vizet. Ha minden oldal négyzetméterenként és óránként 50 g-ot ad le, ahogy az elején választottuk, 12 cm-nél ér véget."
+      },
+      "computed": {
+        "tube_intro": "Az üvegcsőnél mindkét szám a sugárból és a vízből következik. Ott a modell semmit sem hagy száradni.",
+        "tube": "A húzás (a) a sugárral nő, a súly része (b) a sugár négyzetével. Az a/b hányados a Jurin-féle magasság.",
+        "paper_intro": "A papírnál a húzás és a tempó nem illik egyetlen csövecskéhez. Ezért a modell két adatot vesz: a húzáshoz 64 µm sugarat, a tempóhoz 30 min alatt 13 cm-t.",
+        "paper": "Súly és száradás nélkül a víznek a papírban 248-szor annyi idő kell, mint egy 64 µm sugarú sima csőben. Az utak benne kanyargósak és helyenként szűkek.",
+        "solved": "Így pontosan kiszámítható, mennyi idő kell az egyes magasságokig; h₁ a végső magasság. Száradás nélkül ez marad: −(h₁·ln(1 − h/h₁) + h)/b. Az adott időhöz tartozó magasságot az oldal úgy találja meg, hogy a lehetséges tartományt újra meg újra megfelezi.",
+        "sources": "A papír itt laboratóriumi (Whatman, 1-es fokozat), nem konyhai; konyhai papírról nem találtunk ilyen adatokat. A sugarat R. S. Chandra Murthy és N. Kumar határozta meg abból, ahogyan az etanol ilyen fokozatú szűrőpapírban emelkedik. A tempó a vízé, ugyanilyen fokozatú és ugyanolyan vastag, 0,18 mm-es kromatográfiás papírban. A modell a kettőt ugyanannak a papírnak veszi.",
+        "unsure": "Éppen erről az emelkedésről nem találtunk mérést. Durva feltevés, hogy a papír mindenütt egyformán szárad: egy korábbi kísérletben, amelyről ugyanezek a szerzők számolnak be, egy ilyen modell nagyjából 35 %-kal túl nagy magasságot adott. A sajátjukban az etanol 15 mm-nél megállt; a húzás egymaga 88 mm-re vitte volna.",
+        "left_out": "Kimaradt: a víz tehetetlensége (becslésünk szerint a 0,95 mm-nél szélesebb csövekben túllendül a végső magasságon, ezért ér véget a csúszka 0,9 mm-nél), a feljebb üresen maradó rések, a rostok duzzadása és a huzat. A víz 20 °C-os."
+      },
+      "sweet": {
+        "answer": "Mert tele van szűk résekkel, és a víz megtapad a rostjain. A víz minden résben homorúan feszül rosttól rostig, és ez a felszín húzza tovább. A papír nem szivattyúz. Csak olyan rostok kellenek hozzá, amelyeket a víz nedvesít.",
+        "trade": "A szűk rések erősebben húznak, de még jobban fékeznek. Széles csőben a víz azonnal célba ér, csakhogy a cél alacsonyan van. Szűk csőben magasan van, és a víz még sokáig úton lesz. Ezért minden pillanatban más csőben áll a legmagasabban.",
+        "caption": "A víz magassága különböző szélességű üvegcsövekben, három időpontban. Mindegyik görbe csúcsa más szélességnél van.",
+        "best": "Egy másodperc után a modellben a 0,34 mm széles cső vezet, csaknem 6 cm-rel. Egy perc után egy 0,086 mm-es 22 cm-rel, egy óra után egy 0,022 mm-es 87 cm-rel. Hatvanszor annyi idő alatt tehát a víz még a mindenkori legjobb csőben sem jut egészen négyszer olyan magasra.",
+        "paper": "A papír minden ilyen csőnél lassabb. Laboratóriumi papírunk úgy húz, mint egy 0,13 mm széles cső, de a víz csak olyan lassan halad benne, mint egy 0,0005 mm-es sima csőben. Cserébe rengeteg útja van egymás mellett: egy négyzetméter 86 g vizet fogad be.",
+        "home": "Otthon is kipróbálhatja: lógasson egy csík konyhai papírtörlőt az alsó végével vízbe, és percenként jelölje meg a nedves szélét. A jelek egyre közelebb kerülnek egymáshoz. Hogy milyen magasan vannak, az a papírtól függ.",
+        "tree": "A fában is homorú felszíneken függ a víz, ott több mint száz méter magasan:",
+        "pen": "Amit a papírban kúszó víz magával visz, útközben szétválik:"
+      },
+      "symbols": {
+        "H": "a végső magasság, ha csak a súly korlátozza",
+        "gamma": "a víz felületi feszültsége",
+        "theta": "a víz és a fal érintkezési szöge",
+        "rho": "a víz sűrűsége",
+        "g": "a nehézségi gyorsulás",
+        "r": "a cső belső sugara",
+        "h": "milyen magasan áll a víz",
+        "eta": "a víz viszkozitása",
+        "t": "a vízben töltött idő",
+        "a": "a felszín húzása, osztva a súrlódással",
+        "b": "a súly része",
+        "c": "a száradás része",
+        "L": "meddig jut a víz a megadott idő alatt, 0,13 m",
+        "T": "ez az idő, 1800 s",
+        "R": "az a sugár, amely szerint a papír húz",
+        "e": "a papír egyik oldala által leadott víz",
+        "phi": "a rések aránya a papírban, 0,48",
+        "d": "a papír vastagsága",
+        "h1": "a végső magasság súllyal és száradással",
+        "h2": "egy második hossz ugyanabból az egyenletből, saját jelentése nincs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papertowel": {
+          "jurin": {
+            "title": "0,4 mm széles cső: 7,4 cm",
+            "setting": "0,4 mm belső szélességű üvegcső, érintkezési szög 0°.",
+            "reads": "A végső magasság az üvegben.",
+            "why": "Jurin törvényét egy olyan csövön ellenőrzi, amelyet maga a forrás említ. A 7,4 cm a képletéből adódik: 1,48·10⁻⁵ m² osztva 0,2 mm-rel. A szövegében ezt tovább kerekíti, 70 mm-re. Az 1,48 is kerekített, ezért fél százalék eltérés megengedett."
+          },
+          "quarter": {
+            "title": "Negyedannyi idő, fele út: 6,5 cm",
+            "setting": "Papír 7,5 min után, súly és száradás nélkül.",
+            "reads": "A diagram szaggatott görbéje.",
+            "why": "A gyöktörvényt ellenőrzi a papírban.",
+            "step": "30 min alatt a víz 13 cm-re jut. Az út az idő négyzetgyökével nő, így negyedannyi idő feleakkora utat ad."
+          },
+          "most": {
+            "title": "Kilenctized az üvegben: 2,27 min",
+            "setting": "0,1 mm belső szélességű üvegcső, érintkezési szög 0°.",
+            "reads": "Mikor éri el a víz az üvegben a végső magasság kilenctizedét.",
+            "why": "A csőbeli tempót ellenőrzi, amikor a súly is számít.",
+            "step": "A súllyal együtt a végső magasság y részéig szükséges idő 8ηH/(ρgr²) szorozva ezzel: (−y − ln(1 − y)). Ha y = 0,9, a zárójel értéke ln 10 − 0,9."
+          },
+          "lift": {
+            "title": "Papír száradás nélkül: 23,2 cm",
+            "setting": "Papír, száradás 0, érintkezési szög 0°.",
+            "reads": "A végső magasság a papírban.",
+            "why": "Azt ellenőrzi, meddig ér el egymagában a papír húzása.",
+            "step": "Jurin törvényébe az a 64 µm-es sugár kerül, amelyet a forrás az ilyen fokozatú papírra megad."
+          },
+          "drying": {
+            "title": "A száradás véget vet az emelkedésnek: 11,9 cm",
+            "setting": "Papír, amely oldalanként, óránként és négyzetméterenként 50 g-ot ad le.",
+            "reads": "A végső magasság a papírban.",
+            "why": "Azt ellenőrzi, hogy a száradás hamarabb véget vet az emelkedésnek, mint a súly.",
+            "step": "A végén már semmi sem emelkedik, tehát a = b·h + c·h². Ez másodfokú egyenlet, egy pozitív megoldással."
+          },
+          "climb": {
+            "title": "Papír tíz perc után: 6,42 cm",
+            "setting": "Az oldal elején választott üveg és papír, 10 min után.",
+            "reads": "A víz magassága a papírban.",
+            "why": "A papír teljes modelljét ellenőrzi egy második számítással. Ez nem mérés.",
+            "step": "Az utat rövid darabokra osztjuk, és összeadjuk az egyes darabokhoz szükséges időt. Azt a magasságot keressük, amelynél összejön a 600 s."
+          }
+        }
+      },
+      "symbols": {
+        "papertowel_H": "a végső magasság, ha csak a súly korlátozza",
+        "papertowel_r": "a cső belső sugara",
+        "papertowel_t": "a vízben töltött idő",
+        "papertowel_h": "milyen magasan áll a víz",
+        "papertowel_gamma": "a víz felületi feszültsége",
+        "papertowel_rho": "a víz sűrűsége",
+        "papertowel_g": "a nehézségi gyorsulás",
+        "papertowel_a": "a felszín húzása, osztva a súrlódással",
+        "papertowel_b": "a súly része",
+        "papertowel_c": "a száradás része",
+        "papertowel_L": "a víz útja a megadott idő alatt",
+        "papertowel_T": "a megadott idő",
+        "papertowel_eta": "a víz viszkozitása",
+        "papertowel_R": "az a sugár, amely szerint a papír húz",
+        "papertowel_h1": "a végső magasság súllyal és száradással",
+        "papertowel_x": "minden magasság a felfelé vezető úton"
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "buswait": {
+      "at": {
+        "stop": "Egy megálló menetrend nélkül. Átlagosan tízpercenként jön egy busz, hol röviddel az előző után, hol sokkal később. Az emberek bármikor érkezhetnek, és mindenki a következő buszra száll fel.",
+        "you": "Hagyja futni az időt, és menjen ki a megállóba egyszer, kétszer, tízszer. Ez számítás, nem valódi buszjárat. Az Ön várakozási idői ezen az oldalon maradnak, semmit nem tárolunk és nem küldünk el."
+      },
+      "view_scene": "A megálló időszalagja: az utolsó buszok és minden emberhez egy sáv, amely olyan hosszú, mint a várakozása",
+      "view_shares": "Két sáv: a hosszú követési idők aránya és azoké, akik hosszú követési idő alatt érkeznek",
+      "view_chart": "Az átlagos várakozás a követési idők szórása szerint, a tokiói villamosok két pontjával 1922-ből",
+      "scene": {
+        "every": "{{m}} min, átlagos követési idő",
+        "now": "most"
+      },
+      "shares": {
+        "gaps": "Hosszú követési idők: az összes {{p}} %-a",
+        "people": "Akik hosszúba csöppennek: {{p}} %"
+      },
+      "chart": {
+        "wait": "Átlagos várakozás, átlagos követési időben",
+        "spread": "A követési idők szórása, az átlag %-a",
+        "half": "fél követési idő",
+        "north": "Tokió 1922, észak felé",
+        "south": "Tokió 1922, dél felé"
+      },
+      "play": {
+        "title": "A megállóban",
+        "hint": "Hagyja futni az időt, és érkezzen valamikor. Az ugrás nagyjából 10 000 buszt enged el.",
+        "caption": "Minden sáv egy ember: akkor kezdődik, amikor megérkezik, és a buszával ér véget. Ha a követési idő hosszabb az átlagosnál, a szín megváltozik. Az Ön sávja a legalsó, a szöveg színével. Az egymás alatti buszok egyszerre jöttek.",
+        "shares_caption": "A hosszú azt jelenti: hosszabb az átlagos követési időnél. Mindkét arány hosszú távra szól, nem csak a képen látható buszokra.",
+        "come": "Jövök",
+        "jump": "Ugrás",
+        "slow": "Lassú",
+        "fast": "Gyors",
+        "spread": "A követési idők szórása",
+        "spread_hint": "A szórás az átlagos követési idő százalékában. 0 % óramű, 100 % tiszta véletlen; efölött egyes buszok együtt jönnek. A módosítás elölről kezdi.",
+        "every": "Átlagos követési idő",
+        "every_hint": "Átlagosan ennyi perc telik el két busz között. Minden idő ugyanígy nő vele.",
+        "half": "Fél követési idő",
+        "wait": "Várakozás hosszú távon",
+        "over": "{{m}} percnél tovább vár",
+        "buses": "Buszok eddig",
+        "mean_gap": "Átlagos követési idő eddig",
+        "mean_wait": "Átlagos várakozás eddig",
+        "rides": "Az Ön utazásai",
+        "my_wait": "Az Ön átlagos várakozása",
+        "status": {
+          "clock": "A buszok óramű pontossággal járnak. Átlagosan {{wait}} percet várunk, pontosan a fél követési időt.",
+          "uneven": "A követési idők ingadoznak. Hosszú távon átlagosan {{wait}} percet várunk, {{extra}} %-kal többet a fél követési időnél.",
+          "chance": "A buszok teljesen véletlenszerűen jönnek. Hosszú távon átlagosan {{wait}} percet várunk, annyit, mint a teljes átlagos követési idő.",
+          "together": "Egyes buszok egyszerre jönnek, utána nagy a szünet. Hosszú távon átlagosan {{wait}} percet várunk, többet az átlagos követési időnél."
+        }
+      },
+      "sweet": {
+        "long": "A hosszú követési idő tovább tart. Ezért több ember érkezik alatta, és mindegyikük tovább is vár. Teljesen véletlen buszoknál ebben a modellben a követési időknek csak 37 %-a hosszabb az átlagosnál. Az embereknek mégis 74 %-a ilyenbe csöppen.",
+        "caption": "Az átlagos várakozás a szórással nő. A pontokat azokból a követési időkből számolták, amelyeket Torahiko Terada jegyzett fel 1922-ben a tokiói villamosoknál.",
+        "answer": "A fele idő tehát csak akkor igaz, ha a buszok óramű pontossággal járnak. Minden egyenetlenség megnyújtja a várakozást, még ha átlagosan ugyanannyi busz jön is. Tiszta véletlennél kétszer annyi: öt perc helyett tíz."
+      },
+      "model": {
+        "intro": "Aki menetrend nélkül megy a megállóba, valahol két busz közti időben érkezik. Átlagosan ekkor éppen ennek a követési időnek a felét várja. Csakhogy ez nem átlagos követési idő: a hosszúakba gyakrabban botlunk. A szakemberek ezt várakozási paradoxonnak nevezik.",
+        "gaps": "Az átlagos várakozás, W, adott X követési időknél. A kétszer olyan hosszú négyszeresen számít: kétszer annyian érkeznek, és mindenki átlagosan kétszer annyit vár.",
+        "example": "Naoki Masuda és Mason Porter példája: egy óra alatt hatszor 4 perc és háromszor 12 perc telik el a buszok között. Csak minden harmadik követési idő hosszú, de a hosszúak a 60 percből 36-ot kitöltenek. Így átlagosan 4 perc 24 másodpercet várunk 3 perc 20 helyett.",
+        "spread": "Ugyanez hosszú távon: csak az átlagos követési idő, m, és a szórás, s számít. Ha s nulla, marad a fél követési idő. Ha s egy, a teljes lesz belőle.",
+        "chance": "Tiszta véletlennél a megállónak nincs emlékezete: a következő busz átlagosan ugyanolyan messze van, bármikor ment is el az előző. Az sem segít, ha már régóta várunk.",
+        "tokyo": "Torahiko Terada fizikus már 1922-ben leírta ezt. Egy tokiói megállóban egy este feljegyezte, mikor jönnek a villamosok. Naoki Masuda és Takayuki Hiraoka újra kiértékelte az adatait: dél felé átlagosan 130 másodperc telt el a kocsik között, de aki véletlenszerűen érkezett, átlagosan 149 másodpercet várt volna. Észak felé 147 és 108 volt. A megfigyelés kezdetétől az első kocsiig eltelt időt is követési időnek számították, és a minta kicsi.",
+        "seattle": "Az igazi buszok azonban nem teljesen véletlenszerűen járnak, nagyjából tartják a menetrendet. Jake VanderPlas seattle-i érkezési adatokból kiszámolta, mennyit várunk tízperces követésnél: átlagosan 5,5–7,8 percet, vonaltól és iránytól függően. Ez több ötnél, de kevesebb tíznél. A fenti képletben 32–75 %-os szórás tartozik hozzá.",
+        "elsewhere": "Ugyanez a torzítás sok mindenben ott van, amit találomra választunk ki. A barátainak átlagosan inkább több barátjuk van, mint Önnek, hiszen akinek sok barátja van, az gyakrabban az Öné is.",
+        "to_queue": "A pénztárnál is a véletlen nyújtja meg a várakozást:",
+        "to_geiger": "Események, amelyek tényleg menetrend nélkül jönnek:"
+      },
+      "computed": {
+        "gaps": "Minden követési időt külön sorsolunk. 100 % szórásig egy állandó és egy véletlen részből áll. Efölött egyes buszok az előzővel együtt jönnek, a többi annál hosszabb idő után. Ez a keverék a mi választásunk. Az átlagos várakozás csak az átlagtól és a szórástól függ, a sávok arányai az eloszlás alakjától is.",
+        "draw": "Így lesz egy véletlen számból, U-ból X követési idő. 100 % szórás fölött ez csak a buszok q hányadára igaz, a többi az előzővel együtt jön.",
+        "people": "Az emberek véletlen időpontokban jönnek, követési időnként átlagosan hárman. A számítás eseményről eseményre halad: jön egy ember, elmegy egy busz. Így semmi nem függ attól, milyen gyorsan fut a kép.",
+        "long_run": "A hosszú távú értékek képletek, az eddigiek számlálásból jönnek. Az ugrás után a kettő közel van egymáshoz: húsz kisorsolt futásnál, véletlen buszokkal, a számolt várakozás legfeljebb 5 %-kal tért el.",
+        "left_out": "Nincs a modellben: tele buszok, emberek, akik elolvassák a menetrendet vagy gyalog mennek tovább. És a valóságban a követési idők függnek egymástól. A késő buszt többen várják, tovább áll, és még jobban lemarad, közben a következő utoléri."
+      },
+      "symbols": {
+        "W": "átlagos várakozás",
+        "X": "két busz közti követési idő",
+        "n": "a követési idők száma",
+        "m": "átlagos követési idő",
+        "s": "a követési idők szórása az átlaghoz képest, az 1 azt jelenti: 100 %",
+        "sigma": "a követési idők szórása (percben)",
+        "U": "0 és 1 közötti véletlen szám, mind egyformán valószínű",
+        "q": "azoknak a buszoknak az aránya, amelyek nem az előzővel együtt jönnek"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "buswait_wait": "átlagos várakozás",
+        "buswait_spread": "a követési idők szórása, osztva az átlagukkal",
+        "buswait_mean": "átlagos követési idő: 10 min",
+        "buswait_sigma": "a követési idők szórása: 10 min",
+        "buswait_people": "a hosszú követési idő alatt érkezők aránya",
+        "buswait_random": "a követési idő véletlen része, a saját átlagához képest"
+      },
+      "cases": {
+        "buswait": {
+          "timetable": {
+            "title": "Hatszor 4, háromszor 12 perc: 4,4 min",
+            "setting": "Átlagos követési idő 6,7 min, szórás 57 %: ennyi ennél a kilenc követési időnél.",
+            "reads": "Az átlagos várakozás hosszú távon.",
+            "why": "Egy kiszámolt menetrenden ellenőrzi a képletet. Az oldal más követési időket sorsol, de ugyanazzal az átlaggal és szórással, és csak ezek számítanak."
+          },
+          "random": {
+            "title": "Teljesen véletlen buszok: 10 min",
+            "setting": "Átlagosan 10 percenként egy busz, 100 % szórás.",
+            "reads": "Az átlagos várakozás hosszú távon.",
+            "why": "A fő esetet ellenőrzi. Ugyanez a forrás a valódi seattle-i buszoknál rövidebb várakozást talált: azok nem teljesen véletlenszerűen járnak."
+          },
+          "south": {
+            "title": "Tokió 1922, dél felé: 149 s",
+            "setting": "Átlagos követési idő 130,1 s, azaz 2,2 min, szórás 114 %.",
+            "reads": "Az átlagos várakozás hosszú távon.",
+            "why": "Itt az átlagos követési időnél is tovább várunk. A cikk a várakozást a követési időkből számolta, nem mérte. A szórást két tizedesre kerekítette, ezért 0,5 % megengedett."
+          },
+          "north": {
+            "title": "Tokió 1922, észak felé: 108 s",
+            "setting": "Átlagos követési idő 146,9 s, azaz 2,4 min, szórás 69 %.",
+            "reads": "Az átlagos várakozás hosszú távon.",
+            "why": "Ugyanez a táblázat a másik irányra, egyenletesebb követéssel: bár ritkábban jött kocsi, rövidebb volt a várakozás."
+          },
+          "people": {
+            "title": "Az emberek 55 %-a hosszú követési időbe csöppen",
+            "setting": "Átlagosan 10 percenként egy busz, 50 % szórás.",
+            "reads": "A két sáv közül az alsó.",
+            "why": "Azt ellenőrzi, miért várunk tovább: a hosszú követési idők több embert fognak be. Maguknak a követési időknek csak 37 %-a hosszú.",
+            "step": "A forrás szerint minden követési idő a hosszával számít. Ebben a modellben 50 % szórásnál a fele állandó, a fele véletlen. Az átlagnál hosszabbakat mind összeadjuk."
+          },
+          "stop": {
+            "title": "Sokáig a megállóban: 10 min",
+            "setting": "Átlagosan 10 percenként egy busz, 100 % szórás, nagyjából 20 000 busz után.",
+            "reads": "A megállóban várók megszámolt átlagos várakozása.",
+            "why": "Magát a kisorsolt megállót ellenőrzi, nem csak a képletet. Ennyi busz után is ingadozik még az érték, ezért 3 % megengedett.",
+            "step": "Tiszta véletlennél a szórás akkora, mint az átlag, mindkettő 10 min. A forrás képletébe írva: 5 min meg 5 min."
+          }
+        }
+      }
+    }
+  }
+}

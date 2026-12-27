@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "waterhammer": {
+      "at": {
+        "wall": "La lavadora ya tiene bastante agua, su válvula se cierra de golpe y algo retumba en la pared. Hace un momento el agua del tubo iba lanzada y ahora debería pararse en el acto. No puede: primero se detiene solo el agua junto a la válvula, y el resto sigue empujando.",
+        "you": "Aquí ve un tubo de cobre de 10 m entre la red y el grifo. Usted decide con qué rapidez se cierra el grifo y ve cómo la onda de presión va y viene por el tubo."
+      },
+      "view_scene": "Arriba, el tubo de la red al grifo con su presión y su corriente; abajo, la presión en el grifo a lo largo del tiempo",
+      "view_trick": "La subida de presión en el grifo según el tiempo de cierre, para cobre y plástico blando: primero constante, luego descendente, al final igual para ambos",
+      "scene": {
+        "main": "Red: {{bar}} bar",
+        "tap": "en el grifo: {{bar}} bar",
+        "pressure": "Presión en el grifo, bar",
+        "time": "Tiempo, ms"
+      },
+      "chart": {
+        "surge": "Subida de presión, bar",
+        "close": "Tiempo de cierre, ms",
+        "blink": "parpadeo",
+        "copper": "cobre",
+        "pe": "plástico blando (PE)"
+      },
+      "play": {
+        "title": "Cierre el grifo",
+        "hint": "Deje correr la onda. Después cierre el grifo más despacio, hasta que quede poco del golpe.",
+        "material": "El tubo",
+        "materials": {
+          "copper": "Cobre",
+          "steel": "Acero",
+          "pvc": "PVC rígido",
+          "pe": "PE blando"
+        },
+        "caption": "En realidad toda la curva dura {{ms}} ms, aquí {{s}} s. En gris, el grifo se está cerrando. Un color en el tubo significa más presión que en la red, el otro menos; las flechas muestran hacia dónde corre el agua. El hueco junto al grifo está dibujado más grande.",
+        "close_ms": "Tiempo de cierre del grifo",
+        "close_ms_hint": "En este tiempo el agua junto al grifo se frena de manera uniforme hasta pararse. Marcas: 5 ms, una electroválvula, y 100 ms, un parpadeo corto.",
+        "speed_m_s": "Velocidad del agua",
+        "speed_m_s_hint": "La velocidad del agua en el tubo antes de cerrar el grifo. El doble de velocidad da el doble de subida de presión.",
+        "length_m": "Longitud del tubo",
+        "length_m_hint": "De la red al grifo. En un tubo largo la onda tarda más, y hasta un grifo más lento sigue dando golpe.",
+        "bore_mm": "Diámetro interior",
+        "bore_mm_hint": "Con la misma pared, un tubo ancho cede más. Y la misma presión empuja sobre una superficie mayor.",
+        "wall_mm": "Espesor de la pared",
+        "wall_mm_hint": "Una pared fina cede y frena la onda.",
+        "main_bar": "Presión en la red",
+        "main_bar_hint": "Por encima de la presión del aire. No cambia el primer golpe. Pero cuanto más alta es, antes cierra el hueco junto al grifo.",
+        "surge": "Subida de presión",
+        "force": "Empuje sobre el extremo",
+        "force_note": "subida de presión por sección",
+        "wave": "Velocidad de la onda",
+        "round": "Onda, ida y vuelta",
+        "highest": "Presión máxima en el grifo",
+        "highest_note": "en el modelo, sin rozamiento",
+        "gap": "Mayor hueco junto al grifo",
+        "gap_note": "donde el agua se desprende",
+        "status": {
+          "full": "El grifo está cerrado a los {{close}} ms, antes de que la onda vuelva a los {{round}} ms. La presión sube los {{surge}} bar completos.",
+          "part": "La onda vuelve a los {{round}} ms, antes de que el grifo esté del todo cerrado, y lo alivia. La presión sube solo {{surge}} bar.",
+          "torn": "Después el agua se desprende del grifo y se abre un hueco."
+        }
+      },
+      "sweet": {
+        "trick": "El agua del fondo solo se entera de que el grifo está cerrado cuando le llega la onda de presión. Aquí corre a 1334 m/s y tarda 15 ms en recorrer los 10 m de ida y vuelta. Si el grifo se cierra antes, la presión sube los 20 bar completos, sea cual sea la longitud del tubo. Si se cierra más despacio, la onda vuelve a tiempo y trae alivio.",
+        "blink": "Un parpadeo dura 100 ms o más. Si el grifo se cierra en 100 ms, aquí quedan 3 bar. A mano es casi imposible acercarse a los 15 ms; en parte por eso el fabricante de bombas KSB considera insignificantes los golpes de presión en las tuberías domésticas. Pero las electroválvulas de lavadoras y lavavajillas se cierran en milisegundos, y entonces suena el golpe.",
+        "caption": "El tubo de esta página, en cobre y en plástico blando. Mientras el grifo se cierre antes de que la onda vaya y vuelva, la subida es la misma. Después baja. En el plástico el golpe rápido es mucho menor. Si se cierra despacio, la pared blanda ya no ayuda.",
+        "slow": "La subida cuando el grifo se cierra más despacio de lo que la onda va y vuelve (fórmula de Michaud). Supone que el agua se frena de manera uniforme. Muchas válvulas cortan la mayor parte solo en el último tramo; entonces el golpe es mayor."
+      },
+      "model": {
+        "intro": "Cuando el grifo se cierra, primero se para el agua que está a su lado. La que viene detrás la comprime y ensancha un poco el tubo. Luego se detiene también la capa siguiente. Así recorre el tubo una frontera: detrás de ella el agua está quieta a alta presión, delante sigue corriendo como si nada.",
+        "surge": "La subida de presión cuando el agua se para de golpe (fórmula de Joukowsky). La longitud del tubo no aparece.",
+        "numbers": "El agua va aquí a 1,5 m/s, tan deprisa como una persona a pie. Aun así son 20 bar, porque en cada segundo la onda detendría 1334 m de agua. Sobre el extremo del tubo de 13 mm esa presión empuja con 265 N, lo que pesan 27 kg.",
+        "wave": "La velocidad de la onda de presión (fórmula de Korteweg). Arriba está lo rígida que es el agua; abajo, cuánto cede la pared.",
+        "walls": "En agua libre serían 1485 m/s. La pared de cobre apenas cede. En un tubo igual de polietileno blando la onda corre a solo 237 m/s, y los 20 bar se quedan en 3,6. Pero los tubos de plástico tienen paredes más gruesas, y la fórmula está hecha para las finas. Basta un poco de aire en el agua para frenar mucho la onda; eso falta aquí.",
+        "round": "El tiempo que tarda la onda en volver al grifo. En la red la presión no cambia; allí la onda da la vuelta y trae consigo la presión baja. En el tubo de cobre son 15 ms; en el blando, 84 ms.",
+        "gap": "Cuando la onda vuelve, el agua corre hacia atrás y tira del grifo cerrado. La presión debería bajar allí tanto como subió antes. Pero por debajo de unos −1 bar respecto al aire, el agua se evapora. Se desprende, se abre un hueco y, cuando el agua regresa, golpea otra vez. El segundo golpe puede superar al primero: en el modelo, con los valores iniciales, son 31 bar en vez de 23. Estos picos dependen de pequeñeces, y en la realidad el rozamiento los reduce.",
+        "noise": "El golpe sonoro no está en el modelo. Se oye cuando la onda llega a válvulas, codos y soportes y el tubo da una sacudida. Con el tubo bien sujeto casi no suena, pero la presión es la misma.",
+        "to_ram": "El mismo golpe, como bomba:",
+        "to_cableecho": "También una tensión corre como onda y da la vuelta al final:"
+      },
+      "computed": {
+        "system": "Presión y corriente van unidas en cada punto del tubo, y ambas cambian solo cuando pasa una onda. El tubo está dividido en 32 trozos. Un paso de tiempo dura justo lo que tarda la onda en recorrer un trozo.",
+        "step": "La nueva presión en un punto, a partir de los valores de sus dos vecinos un paso antes (método de las características). La nueva corriente se obtiene de forma parecida.",
+        "solved": "En la red la presión está fija; en el grifo la corriente viene dada. Si en algún punto la presión baja de −0,99 bar, se mantiene ahí. Entonces se abre un hueco, y el agua corre a distinta velocidad a cada lado hasta que se cierra. El cálculo sigue hasta que la onda ha ido y vuelto doce veces más tras el cierre.",
+        "left_out": "No están en el modelo: el rozamiento, por eso aquí el golpeteo no acaba nunca, mientras que en la realidad se apaga. También faltan el aire en el agua, los codos y ramales, las sacudidas del tubo y la manera en que cierra una válvula real.",
+        "values": "Se calcula con estas rigideces: agua K = 2,2 GPa, cobre E = 120 GPa, acero 200 GPa, PVC 3 GPa. Los 0,75 GPa del polietileno blando no vienen de ninguna tabla: se han deducido de los 231 m/s que Bergant y otros indican para el tubo de plástico de su instalación de ensayo."
+      },
+      "symbols": {
+        "dp": "subida de presión en el grifo",
+        "rho": "densidad del agua",
+        "c": "velocidad de la onda de presión en el tubo",
+        "v": "velocidad del agua antes del cierre",
+        "K": "módulo de compresibilidad del agua: cuánto se resiste a ser comprimida",
+        "D": "diámetro interior del tubo",
+        "E": "módulo de elasticidad de la pared: lo rígido que es su material",
+        "e": "espesor de la pared",
+        "L": "longitud del tubo",
+        "tc": "tiempo de cierre del grifo",
+        "T": "tiempo de ida y vuelta de la onda",
+        "p": "nueva presión en el punto",
+        "pAB": "presión en los vecinos, A hacia la red, B hacia el grifo",
+        "uAB": "corriente en los vecinos, contada hacia el grifo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "waterhammer_dp": "subida de presión en el grifo",
+        "waterhammer_rho": "densidad del agua",
+        "waterhammer_c": "velocidad de la onda de presión en el tubo",
+        "waterhammer_v": "velocidad del agua antes del cierre",
+        "waterhammer_K": "módulo de compresibilidad del agua: cuánto se resiste a ser comprimida",
+        "waterhammer_D": "diámetro interior del tubo",
+        "waterhammer_E": "módulo de elasticidad de la pared: lo rígido que es su material",
+        "waterhammer_e": "espesor de la pared",
+        "waterhammer_L": "longitud del tubo",
+        "waterhammer_tc": "tiempo de cierre del grifo",
+        "waterhammer_H": "altura de presión: la de una columna de agua con esa presión",
+        "waterhammer_g": "aceleración de la gravedad",
+        "waterhammer_p": "presión máxima en el grifo"
+      },
+      "cases": {
+        "waterhammer": {
+          "speed": {
+            "title": "Tubo de acero: 1315 m/s",
+            "setting": "Un tubo de acero de 100 mm de diámetro interior y pared de 4 mm, agua a 2 m/s, cerrado en 5 ms. El del ejemplo mide 500 m, aquí son 50; en un cierre rápido la longitud no cuenta.",
+            "reads": "La velocidad de la onda de presión.",
+            "why": "Comprueba si la pared que cede frena la onda tanto como en el ejemplo resuelto de un fabricante de software."
+          },
+          "surge": {
+            "title": "Tubo de acero: 26,2 bar",
+            "setting": "Un tubo de acero de 100 mm de diámetro interior y pared de 4 mm, agua a 2 m/s, cerrado en 5 ms. El del ejemplo mide 500 m, aquí son 50; en un cierre rápido la longitud no cuenta.",
+            "reads": "La subida de presión en el grifo.",
+            "why": "Comprueba la fórmula de Joukowsky, de la que trata esta página. La fuente redondea a 26,2 bar."
+          },
+          "plastic": {
+            "title": "Tubo de PVC: 7,5 bar",
+            "setting": "La misma conducción en PVC, pared de 5 mm, otra vez 2 m/s y 5 ms.",
+            "reads": "La subida de presión en el grifo.",
+            "why": "Comprueba si una pared blanda suaviza el golpe rápido tanto como en la fuente."
+          },
+          "slow": {
+            "title": "Cerrado en 100 ms: 2,99 bar",
+            "setting": "El tubo de cobre de esta página, de 10 m, agua a 1,5 m/s.",
+            "reads": "La presión máxima en el grifo, menos la de la red.",
+            "why": "Comprueba si la onda calculada paso a paso lleva a la fórmula de Michaud en un cierre lento."
+          },
+          "bench": {
+            "title": "Banco de ensayo de Adelaida: 5,77 bar",
+            "setting": "Un tubo de cobre de 37,2 m, 22 mm por dentro, pared de 1,6 mm; agua a 0,2 m/s, 32 m de altura de presión, cerrado en 9 ms.",
+            "reads": "La presión máxima en el grifo, por encima de la del aire.",
+            "why": "Compara con el cálculo de un grupo de investigación para su tubo de ensayo: 58,9 m de altura de presión. Toma 1319 m/s para la onda, la fórmula da 1327; se admite un 0,4 %."
+          },
+          "torn": {
+            "title": "Columna de agua rota: 10,1 bar",
+            "setting": "El mismo tubo de cobre con 0,3 m/s y solo 22 m de altura de presión: el agua se desprende de la válvula.",
+            "reads": "La presión máxima en el grifo, por encima de la del aire.",
+            "why": "Comprueba el hueco junto al grifo: el pico tras el desprendimiento debe superar al primer golpe tanto como en el cálculo del grupo, 102,7 m. Aquí son 110 m, porque falta el rozamiento; se admite un 8 %."
+          }
+        }
+      }
+    }
+  }
+}

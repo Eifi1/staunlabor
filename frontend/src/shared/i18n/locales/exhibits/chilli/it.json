@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "chilli": {
+      "at": {
+        "bite": "Morde un peperoncino e la bocca brucia. Il peperoncino non è più caldo di un cetriolo. Nelle terminazioni nervose ci sono canali che si aprono con il calore e così avvertono di una scottatura. La capsaicina del peperoncino apre gli stessi canali.",
+        "you": "Qui Lei regola quanto è calda la bocca e quanta capsaicina arriva ai canali. Quanti sono aperti lo dice un modello i cui numeri vengono da misure su cellule in coltura; la tensione della cellula nervosa è supposta. Quanto brucia non lo dice."
+      },
+      "view_scene": "A sinistra un termometro con la temperatura della bocca e quella simulata dal peperoncino; a destra venti canali, aperti o chiusi",
+      "view_chart": "Quanti canali sono aperti in funzione della temperatura, con e senza peperoncino",
+      "view_trick": "Quale temperatura simula la capsaicina a 37 °C, in funzione della quantità",
+      "scene": {
+        "mouth": "In bocca",
+        "channels": "20 canali del nervo",
+        "degrees": "{{t}} °C",
+        "like": "come {{t}} °C",
+        "open": "{{n}} su {{all}} aperti"
+      },
+      "chart": {
+        "open": "canali aperti, %",
+        "temperature": "temperatura in bocca, °C",
+        "with": "con peperoncino",
+        "without": "senza",
+        "like": "agisce come, °C",
+        "capsaicin": "capsaicina al canale, nmol/L",
+        "caption": "Il punto pieno è la Sua bocca. Segua l’orizzontale verso destra: al punto vuoto sono aperti altrettanti canali senza peperoncino. Oltre 45 °C esce dall’immagine."
+      },
+      "play": {
+        "title": "Peperoncino o calore?",
+        "hint": "Apra lo stesso numero di canali, una volta con il calore e una con il peperoncino.",
+        "caption": "Un punto sopra la pelle della cellula nervosa sta per 5 nmol/L di capsaicina. Dei venti canali sono aperti, arrotondando, quanti ne dice il modello. In realtà ognuno si apre e si chiude di continuo.",
+        "choice": {
+          "plain": "Niente",
+          "chilli": "Peperoncino",
+          "soup": "Zuppa calda",
+          "both": "Zuppa calda con peperoncino",
+          "cold": "Peperoncino e acqua fredda"
+        },
+        "temperature_c": "Temperatura in bocca",
+        "temperature_c_hint": "Senza mangiare né bere qui sono 37 °C.",
+        "capsaicin_nm": "Capsaicina al canale",
+        "capsaicin_nm_hint": "10 nmol/L sono circa 3 milionesimi di grammo in un litro.",
+        "voltage_mv": "Tensione della cellula nervosa",
+        "voltage_mv_hint": "Dentro rispetto a fuori. Qui si assumono −60 mV.",
+        "open": "Canali aperti",
+        "open_without": "Senza peperoncino sarebbero",
+        "like": "Agisce come",
+        "like_note": "così caldo senza peperoncino",
+        "half": "Metà aperti da",
+        "cool": "Raffreddare lo annulla a",
+        "cool_note": "allora come a 37 °C senza peperoncino",
+        "shift": "Spostamento del peperoncino",
+        "beyond": "Oltre 45 °C il modello non è stato confrontato con misure. Questa temperatura è solo calcolata.",
+        "status": {
+          "plain": "{{t}} °C, senza peperoncino: in questo modello è aperto il {{open}} % dei canali.",
+          "chilli": "{{t}} °C con peperoncino: in questo modello è aperto il {{open}} % dei canali, tanti quanti a {{like}} °C senza peperoncino.",
+          "cooled": "{{t}} °C con peperoncino: in questo modello è aperto il {{open}} % dei canali, non più che a 37 °C senza peperoncino ({{usual}} %). La capsaicina c’è ancora."
+        }
+      },
+      "sweet": {
+        "trick": "Il canale ha una sola risposta: aperto. Il nervo non vede se lo ha aperto il calore o la capsaicina. Perciò a ogni quantità di capsaicina si può assegnare una temperatura. In questo modello, a 37 °C, 10 nmol/L agiscono come 43 °C e 28,5 nmol/L come circa 49 °C. La bocca non si scalda per questo.",
+        "caption": "Quanto calda sembra in questo modello una bocca a 37 °C, secondo la quantità di capsaicina. Il punto è a 10 nmol/L. Oltre 45 °C la curva è solo calcolata.",
+        "cold": "Funziona anche al contrario. Se la bocca si raffredda da 37 a circa 31 °C, in questo modello non sono aperti più canali del solito, nonostante i 10 nmol/L. Ma la capsaicina resta dov’è. Quando la bocca si riscalda, si riaprono.",
+        "milk": "E il latte? Nel 2019 Nolden e altri fecero bere sette bevande dopo un succo di pomodoro piccante. Tutte calmarono il bruciore, soprattutto il latte intero, quello scremato e Kool-Aid, una bevanda al gusto di frutta. Che lo scremato tenesse il passo parla, secondo l’articolo, più per le proteine che per il grasso. Cita anche lo zucchero come possibile ragione. Non è chiarito, e questo modello non ne dice nulla."
+      },
+      "model": {
+        "intro": "Il canale si chiama TRPV1. Nel 2004 Thomas Voets e altri misero il canale umano in cellule coltivate e misurarono quanta corrente lascia passare a calore e tensione diversi. Bastò loro un modello con due stati: chiuso e aperto. I due si alternano di continuo, e più caldo vuol dire più spesso aperto.",
+        "gate": "La quota P dei canali aperti. Aprire costa energia: 184 800 J/mol in più che chiudere. Più fa caldo, più è facile trovarla. La tensione aiuta, perché nel canale c’è carica elettrica. Il numero 71,9 viene dalle velocità misurate di apertura e chiusura.",
+        "shift": "La capsaicina agisce come una tensione aggiuntiva ΔV, al massimo circa 200 mV. La metà si raggiunge a 28,5 nmol/L. Entrambi i numeri sono nell’articolo. La forma della curva tra loro è aggiunta qui.",
+        "measured": "Quanto è giusto? Il modello si scosta dai sette punti misurati dell’articolo, per cellule a temperature diverse, al massimo di circa 25 mV. Corrisponde a circa 3 °C. Con questa precisione vanno lette anche le temperature di questa pagina.",
+        "threshold": "Si legge spesso che il canale si apre da 43 °C in su. In questo modello una soglia così non c’è: senza peperoncino a 37 °C è già aperto il 20 %, a 43 °C circa la metà. Queste quote dipendono dalla tensione assunta. A −100 mV sarebbero l’8 e il 26 %. Quanti canali aperti servono a un nervo per segnalare il calore, il modello non lo dice.",
+        "birds": "Gli uccelli mangiano i peperoncini senza fastidio. Nel 2002 Jordt e Julius mostrarono il perché nel pollo: il suo canale si apre con il calore, ma non con la capsaicina. Gli uccelli diffondono i semi.",
+        "scoville": "La scala Scoville non misura il canale ma la lingua: si diluisce un estratto con acqua zuccherata finché almeno tre assaggiatori su cinque non sentono più nulla. Alla capsaicina pura si attribuiscono 16 milioni. Ci vorrebbero quindi circa 16 tonnellate di acqua zuccherata perché i più non sentano più un grammo.",
+        "to_contact": "Anche senza peperoncino la pelle non segnala semplicemente la temperatura:",
+        "to_nerve": "Come il segnale corre poi lungo il nervo:"
+      },
+      "computed": {
+        "closed": "Qui nulla si muove e nulla si calcola passo per passo. Ogni numero viene direttamente da una formula. Si mostra lo stato che si raggiunge a calore fisso, quando si aprono tanti canali quanti se ne chiudono.",
+        "like": "La temperatura T* alla quale sono aperti altrettanti canali senza capsaicina. La capsaicina abbassa l’energia E necessaria, e questo conta quanto una temperatura assoluta più alta nello stesso rapporto. Con 10 nmol/L è l’1,9 % in più: 310 K diventano 316 K.",
+        "assumed": "La tensione della cellula nervosa, −60 mV, è assunta. Cambia molto le quote, quasi per nulla la temperatura T*. Si assume anche che la capsaicina sposti altrettanto a ogni calore; fu misurato da 24 a 26 °C.",
+        "left_out": "Non è nel modello che il canale si stanca con molta capsaicina, secondo l’articolo nettamente oltre 100 nmol/L; per questo il cursore finisce lì. Mancano anche l’acido, che pure apre il canale, quanta capsaicina di un boccone arriva al nervo, e la sensazione stessa."
+      },
+      "symbols": {
+        "P": "quota dei canali aperti, da 0 a 1",
+        "dE": "energia per aprire meno energia per chiudere: 184 800 J/mol",
+        "z": "carica che si sposta all’apertura, in cariche elementari: 0,71",
+        "F": "costante di Faraday: 96 500 C/mol",
+        "V": "tensione della cellula nervosa, dentro rispetto a fuori",
+        "dV": "spostamento dovuto alla capsaicina",
+        "R": "costante dei gas: 8,31 J/(mol K)",
+        "T": "temperatura assoluta in bocca: °C più 273,15",
+        "c": "capsaicina al canale",
+        "like": "temperatura assoluta che apre altrettanti canali senza capsaicina",
+        "E": "energia che manca per aprire alla tensione V"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chilli_middle": "tensione alla quale è aperta metà dei canali",
+        "chilli_half": "temperatura alla quale è aperta metà dei canali",
+        "chilli_ratio": "canali aperti diviso quelli chiusi",
+        "chilli_cool": "temperatura assoluta della bocca raffreddata",
+        "chilli_shift": "spostamento dovuto alla capsaicina",
+        "chilli_like": "temperatura assoluta che apre altrettanti canali senza capsaicina",
+        "chilli_energy": "energia che manca per aprire alla tensione V",
+        "chilli_charge": "carica che si sposta all’apertura, in cariche elementari: 0,71",
+        "chilli_faraday": "costante di Faraday: 96 500 C/mol"
+      },
+      "cases": {
+        "chilli": {
+          "middle": {
+            "title": "A 22 °C servono circa 118 mV",
+            "setting": "22 °C, senza capsaicina.",
+            "reads": "La tensione alla quale è aperta metà dei canali, letta dal grafico dell’articolo.",
+            "why": "Confronta il modello con un punto misurato. È ammessa la sua barra d’errore, 14 mV. Altri punti li coglie meno bene; a 25 °C è fuori di 19 mV."
+          },
+          "shift": {
+            "title": "100 nmol/L spostano di circa 152 mV",
+            "setting": "25 °C, 100 nmol/L di capsaicina.",
+            "reads": "Di quanto la capsaicina sposta la curva verso tensioni più basse, letto dal grafico dell’articolo.",
+            "why": "Verifica la forma della curva aggiunta qui; dà 156 mV. È ammessa la barra d’errore, 19 mV. A 1 nmol/L dà troppo poco: 7 invece di circa 17 mV."
+          },
+          "threshold": {
+            "title": "Metà aperti a circa 43 °C",
+            "setting": "43 °C, senza capsaicina, −60 mV.",
+            "reads": "La temperatura alla quale è aperta metà dei canali senza capsaicina.",
+            "why": "Confronta il modello con il valore consueto, «oltre 43 °C». Il modello non ha soglia, e l’accordo dipende dalla tensione assunta: a −100 mV sarebbero 48 °C."
+          },
+          "steep": {
+            "title": "Dieci gradi in più: circa undici volte più aperti",
+            "setting": "Da 25 a 35 °C, senza capsaicina, 0 mV.",
+            "reads": "Canali aperti diviso quelli chiusi a 35 °C, confrontati con 25 °C.",
+            "why": "Verifica quanto ripidamente il calore apre il canale. È ammesso il 5 %, perché il fattore dipende un po’ da quali dieci gradi si intendono, e l’articolo non li nomina.",
+            "step": "Secondo l’articolo, con dieci gradi in più il canale si apre 14,8 volte più in fretta e si chiude 1,35 volte più in fretta. In equilibrio conta il rapporto: 14,8/1,35 = 10,96. Questi fattori vengono dalle sole energie; perciò il confronto vale a 0 mV."
+          },
+          "like": {
+            "title": "10 nmol/L a 37 °C agiscono come 42,96 °C",
+            "setting": "37 °C, 10 nmol/L di capsaicina, −60 mV.",
+            "reads": "La temperatura che apre altrettanti canali senza capsaicina.",
+            "why": "Verifica il cuore della pagina. La pagina calcola T* direttamente. Qui si cerca la temperatura alla quale le due velocità dell’articolo hanno lo stesso rapporto.",
+            "step": "Le velocità e lo spostamento sono nell’articolo; −60 mV e la forma dello spostamento sono assunti. La temperatura si trova dimezzando."
+          },
+          "cool": {
+            "title": "A 31,16 °C il peperoncino è annullato",
+            "setting": "10 nmol/L di capsaicina, −60 mV; il pulsante imposta 31 °C.",
+            "reads": "La temperatura alla quale, nonostante la capsaicina, sono aperti solo tanti canali quanti di solito a 37 °C.",
+            "why": "Verifica la via inversa: quanto raffreddamento compensa la capsaicina finché dura.",
+            "step": "Dagli stessi numeri di prima. Si cerca la temperatura alla quale, con la capsaicina, il rapporto delle velocità è lo stesso che senza a 37 °C."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "horsecart": {
+      "view_scene": "Un caballo delante de un carro, vistos de lado",
+      "view_pairs": "Carro, caballo y suelo dibujados por separado, cada uno con las fuerzas que actúan sobre él",
+      "view_chart": "Gráfico: lo que el hielo da al caballo según la fuerza con que empuja",
+      "view": {
+        "speed": "{{value}} km/h",
+        "way": "{{value}} m",
+        "cart": "Carro",
+        "horse": "Caballo",
+        "ground": "Suelo",
+        "together": "Caballo y carro juntos",
+        "sum": "Suma:"
+      },
+      "chart": {
+        "gives": "lo que el suelo da al caballo (N)",
+        "needs": "lo que el carro necesita para rodar (N)",
+        "push": "fuerza con que el caballo quiere empujar (N)"
+      },
+      "at": {
+        "cart": "Un caballo está delante de un carro. Tira de él y, según la tercera ley de Newton, el carro tira del caballo con la misma fuerza. Se podría pensar que las dos fuerzas se anulan y no pasa nada. Sin embargo, se ponen en marcha.",
+        "page": "Arriba se ve a los dos en camino. Debajo, el carro, el caballo y el suelo están separados, cada uno solo con las fuerzas que actúan sobre él. Elija el suelo y la fuerza con que empuja el caballo, y deje que arranque."
+      },
+      "play": {
+        "title": "Ponerse en marcha",
+        "hint": "Sume para cada cuerpo solo sus propias flechas. Después ponga el caballo sobre hielo.",
+        "scene_caption": "La cámara los acompaña. Entre dos postes hay 4 m.",
+        "pairs_caption": "El mismo color significa una pareja: iguales y opuestas, pero sobre dos cuerpos distintos. Hacia delante cuenta como más, hacia atrás como menos.",
+        "bodies": "¿Qué miramos?",
+        "apart": "Cada uno por separado",
+        "together": "Caballo y carro como uno",
+        "ground": "Suelo",
+        "grounds": {
+          "firm": "firme",
+          "ice": "hielo",
+          "smooth": "sin ningún agarre"
+        },
+        "push_n": "Fuerza con que el caballo quiere empujar",
+        "push_n_hint": "Los cascos empujan el suelo hacia atrás, y el suelo empuja al caballo hacia delante con la misma fuerza. Si los cascos resbalan, las dos fuerzas son menores que lo ajustado aquí.",
+        "cart_kg": "Masa del carro",
+        "cart_kg_hint": "Cuanto más pesa el carro, más se frenan sus ruedas y más despacio gana velocidad.",
+        "horse_kg": "Masa del caballo",
+        "horse_kg_hint": "Un caballo pesado tiene más agarre, pero también tiene que ponerse en movimiento a sí mismo.",
+        "rolling": "Resistencia a la rodadura",
+        "rolling_hint": "La parte del peso del carro con que el suelo retiene las ruedas. Para una diligencia en un camino de tierra era de unos 0,04, con nieve blanda hasta 0,07.",
+        "ground_n": "El suelo empuja al caballo",
+        "trace_n": "Tirón en el carro y en el caballo",
+        "wheels_n": "El suelo retiene las ruedas",
+        "grip_n": "Los cascos resbalan desde",
+        "accel": "Aceleración al arrancar",
+        "walk_s": "7 km/h alcanzados tras"
+      },
+      "status": {
+        "start": "Los dos están quietos. Las flechas muestran las fuerzas en el instante en que el caballo empieza a empujar.",
+        "stuck": "No arrancan. El suelo empuja al caballo con {{ground}} y retiene las ruedas con la misma fuerza. El carro solo rueda con más de {{wheels}}.",
+        "stuck_slips": "Los cascos resbalan. El caballo quiere empujar con {{push}}, pero solo encuentra agarre para {{ground}}. El carro solo rueda con más de {{wheels}}.",
+        "smooth": "Los cascos no encuentran agarre. El suelo no empuja al caballo, el caballo no puede tirar del carro y todas las fuerzas son cero.",
+        "gathers": "{{speed}} km/h. El suelo empuja al caballo con {{ground}} y retiene las ruedas solo con {{wheels}}. Lo que sobra hace que los dos ganen velocidad.",
+        "slips": "{{speed}} km/h, y los cascos resbalan. El caballo quiere empujar con {{push}}, pero solo encuentra agarre para {{ground}}. El suelo retiene las ruedas con {{wheels}}, así que avanzan de todos modos.",
+        "walk": "7 km/h, un paso tranquilo. El caballo ya solo empuja con la fuerza con que el suelo retiene las ruedas: {{wheels}}. Todas las sumas son cero, y los dos siguen a la misma velocidad."
+      },
+      "model": {
+        "intro": "La tercera ley de Newton dice que las fuerzas siempre van de dos en dos, iguales y opuestas. Pero las dos actúan sobre dos cuerpos distintos. Si un cuerpo gana velocidad lo dice la segunda ley, y ahí solo cuentan las fuerzas que actúan sobre él. Por eso cada cuerpo tiene su propia cuenta.",
+        "apart": "Arriba, el caballo: el suelo lo empuja y el carro tira de él hacia atrás. Abajo, el carro: el caballo tira de él y el suelo retiene las ruedas. Los dos ganan velocidad por igual, porque están unidos.",
+        "together": "Si se suman las dos líneas, el tirón T desaparece. Para los dos juntos solo cuenta lo que hace el suelo: empuja en el casco y retiene en la rueda."
+      },
+      "computed": {
+        "trace": "El tirón entre el caballo y el carro. Vence lo que retiene las ruedas y hace que el carro gane velocidad. Al arrancar es menor que el empuje del suelo, porque una parte de este pone en movimiento al propio caballo.",
+        "wheels": "Con esta fuerza retiene el suelo las ruedas que ruedan. Si el carro está parado, retienen exactamente tanto como se tira, pero como máximo este valor. Que arrancar no cueste más que rodar es una simplificación.",
+        "grip": "Los cascos no pueden empujar más fuerte sin resbalar. Si resbalan, vale el número menor, el del resbalamiento, y vale para las dos fuerzas de la pareja.",
+        "grounds": "No hemos encontrado valores medidos para cascos. Por eso la página toma los valores aproximados que el libro de texto de OpenStax da para zapatos: 0,9 sobre madera, 0,7 al resbalar, y 0,1 sobre hielo, 0,05 al resbalar. La resistencia a la rodadura no cambia aquí con el suelo, para que se vea solo el efecto del agarre.",
+        "walk": "El caballo empuja de manera uniforme hasta que los dos van a 7 km/h, más o menos la velocidad de un caballo al paso. Después solo empuja con la fuerza con que se retienen las ruedas.",
+        "left_out": "No se calculan las pendientes, el aire, los tirones de cada paso, el peso y el estiramiento de los tirantes ni que tiran en oblicuo. El modelo no dice cuánto tiempo puede un caballo empujar con tanta fuerza."
+      },
+      "sweet": {
+        "answer": "Porque las dos fuerzas no tiran del mismo cuerpo. El tirón hacia delante actúa sobre el carro; el tirón hacia atrás, sobre el caballo. Solo pueden anularse fuerzas sobre el mismo cuerpo. El carro arranca en cuanto el caballo tira de él con más fuerza que la que retiene sus ruedas. El caballo arranca en cuanto el suelo lo empuja con más fuerza que la que ejerce el carro hacia atrás.",
+        "numbers": "Con los números del principio: el caballo empuja el suelo hacia atrás con 1000 N, y el suelo lo empuja hacia delante con 1000 N. El carro tira hacia atrás con 750 N; al caballo le quedan 250 N. Los mismos 750 N tiran del carro hacia delante, las ruedas retienen 392 N y al carro le quedan 358 N.",
+        "together": "Si se miran el caballo y el carro como uno solo, los 750 N sí se anulan, porque ahora las dos fuerzas actúan dentro del mismo conjunto. Quedan 1000 menos 392, es decir, 608 N, y vienen del suelo.",
+        "steady": "El carro siempre tira hacia atrás con la misma fuerza, también en marcha. A paso uniforme no sobra nada en ningún cuerpo: el caballo y el carro tiran uno del otro con 392 N, y los dos siguen simplemente a la misma velocidad. Solo hace falta una fuerza sobrante para ir más rápido.",
+        "ice": "En el hielo se ve que decide el suelo. Con los números de esta página, los cascos aguantan allí hasta 686 N. Si el caballo empuja con 600 N, arrancan. Si quiere empujar con 1000 N, los cascos resbalan y solo encuentran agarre para 343 N. Pero el carro necesita más de 392 N y se queda quieto. Aquí empujar menos ayuda más.",
+        "chart_caption": "El caballo del principio sobre hielo. Solo arrancan donde la línea continua está por encima de la discontinua.",
+        "earth": "¿Y el suelo? Sobre él actúan 608 N hacia atrás, y forma parte de la Tierra. Así que también la Tierra se mueve, pero tan poco que no se puede medir: con el impulso que recibe hasta que los dos van a 7 km/h, no recorrería ni dos centésimas de milímetro en mil millones de años. Cuando los dos se paran, también ese impulso vuelve.",
+        "newton": "El ejemplo es tan antiguo como la ley. Newton escribió que un caballo que tira de una piedra con una cuerda es arrastrado por igual hacia la piedra.",
+        "tugofwar": "Dos personas tiran de una cuerda, y también allí deciden los pies:",
+        "fanboat": "Cuando una fuerza se queda en el propio carro y no consigue nada:"
+      },
+      "symbols": {
+        "m": "masa del caballo",
+        "M": "masa del carro",
+        "a": "aceleración de los dos",
+        "F": "empuje del suelo sobre el caballo",
+        "T": "tirón entre el caballo y el carro",
+        "R": "fuerza con que el suelo retiene las ruedas",
+        "g": "aceleración de la gravedad, 9,81",
+        "c": "resistencia a la rodadura, parte del peso del carro",
+        "Fmax": "empuje máximo sin resbalar",
+        "mus": "coeficiente de rozamiento estático: lo bien que agarra el suelo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "horsecart": {
+          "professor": {
+            "title": "Una profesora empuja un carro",
+            "setting": "Una profesora de 65 kg hace de caballo, su carro es de 19 kg. Empuja con 150 N; en total la frenan 24 N.",
+            "reads": "La aceleración de los dos.",
+            "why": "El mismo enigma con números más pequeños, de un libro de texto. En la página, los 24 N equivalen a una resistencia a la rodadura de 0,129."
+          },
+          "hands": {
+            "title": "Lo que llega al carro",
+            "setting": "La misma profesora con el mismo carro.",
+            "reads": "La fuerza entre ella y el carro.",
+            "why": "El libro redondea por el camino y obtiene 53 N; el modelo, 52,5 N. El resto de los 150 N pone en movimiento a la propia profesora."
+          },
+          "tow": {
+            "title": "Un carro a velocidad uniforme",
+            "setting": "Un carro de 1000 libras, es decir, 454 kg, con una resistencia a la rodadura de 0,01.",
+            "reads": "El tirón en el carro a velocidad uniforme.",
+            "why": "La fuente da 10 libras de fuerza, es decir, 44,5 N. Basta con tan poco cuando ya nada tiene que ganar velocidad."
+          },
+          "slip": {
+            "title": "Cuándo resbalan los cascos en el hielo",
+            "setting": "El caballo de 700 kg sobre hielo; empuja con 680 N, justo por debajo del límite.",
+            "reads": "El empuje máximo sin resbalar.",
+            "why": "De este límite depende que arranquen sobre hielo.",
+            "step": "La tabla da 0,1 para zapatos sobre hielo. Por 700 kg y por 9,81 m/s² son 686 N."
+          },
+          "walk": {
+            "title": "Cuánto tardan en ir al paso",
+            "setting": "Los números del principio: 1000 N, 700 kg y 1000 kg sobre suelo firme.",
+            "reads": "El tiempo hasta que los dos van a 7 km/h.",
+            "why": "Comprueba el movimiento con el impulso en lugar de la aceleración.",
+            "step": "Sobran 608 N. Los dos juntos tienen 1700 kg y, para ir a 1,94 m/s, necesitan un impulso de 3306 kg·m/s. Dividido entre 608 N son 5,4 s."
+          }
+        }
+      },
+      "symbols": {
+        "horsecart_F": "empuje del suelo sobre el caballo; en el libro, sobre la profesora",
+        "horsecart_m": "masa del caballo; en el libro, de la profesora",
+        "horsecart_M": "masa del carro",
+        "horsecart_R": "fuerza con que el suelo retiene las ruedas",
+        "horsecart_a": "aceleración de los dos",
+        "horsecart_T": "tirón entre el caballo y el carro",
+        "horsecart_g": "aceleración de la gravedad, 9,81",
+        "horsecart_c": "resistencia a la rodadura, parte del peso del carro",
+        "horsecart_Fmax": "empuje máximo sin resbalar",
+        "horsecart_mus": "coeficiente de rozamiento estático, 0,1",
+        "horsecart_t": "tiempo hasta ir al paso",
+        "horsecart_v": "velocidad al paso, 1,94"
+      }
+    }
+  }
+}

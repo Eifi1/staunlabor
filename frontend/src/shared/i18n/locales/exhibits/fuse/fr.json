@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "fuse": {
+      "at": {
+        "wire": "Dans un fusible se trouve un mince fil de métal. S’il passe trop de courant, il fond et coupe le circuit. Le fusible est alors usé.",
+        "cable": "Derrière lui, un câble porte le même courant dans le mur. Son cuivre chauffe aussi, et sa gaine en PVC ne supporte durablement que 70 °C.",
+        "you": "Réglez un courant et enclenchez-le. Qui est au bout le premier, le fil ou le câble ?"
+      },
+      "view_scene": "En haut, le fil du fusible entre deux bornes ; en dessous, le câble dans sa gaine ; pour chacun, la température et une barre jusqu’à la limite",
+      "view_times": "Combien de temps le fil et le câble supportent un courant, et depuis combien de temps il passe",
+      "view_trick": "Combien de temps un fil de 0,5 mm, un de 0,8 mm et le câble supportent un courant : le fil plus épais passe au-dessus du câble entre 33 et 62 A",
+      "scene": {
+        "wire": "Fil du fusible",
+        "cable": "Cuivre du câble"
+      },
+      "chart": {
+        "axis_time": "Temps jusqu’à la limite",
+        "axis_current": "Courant en ampères",
+        "wire": "Fil {{mm}} mm",
+        "cable": "Câble {{mm2}} mm²",
+        "caption": "Combien de temps il faut au fil pour fondre et au câble (en tirets) pour atteindre 160 °C. Chaque trait des axes est un multiple du précédent. Le point monte tant que votre courant passe ; la courbe qu’il touche d’abord est celle du premier arrivé au bout.",
+        "trick_caption": "Deux fils devant le même câble. Le mince est plus rapide que le câble à tout courant. L’épais l’est aussi en court-circuit, mais pas entre 33 et 62 A."
+      },
+      "play": {
+        "title": "Qui est au bout le premier ?",
+        "hint": "Enclenchez le courant. Essayez ensuite 25, 29 et 566 A. Pour finir, prenez un fil de 0,8 mm à 40 A.",
+        "switch_on": "Enclencher",
+        "cable": "Câble",
+        "cable_15": "1,5 mm²",
+        "cable_25": "2,5 mm²",
+        "caption": "Le cuivre du fil et celui du câble sont dessinés à la même échelle. Les barres montrent où en est chacun, des 20 °C de la pièce jusqu’à sa limite.",
+        "slower": "Ici, le temps passe {{n}} fois plus lentement qu’en réalité.",
+        "faster": "Ici, le temps passe {{n}} fois plus vite qu’en réalité.",
+        "real_time": "Ici, tout va en temps réel.",
+        "current": "Courant",
+        "current_hint": "Il passe à la fois dans le fil et dans le câble. Quelques centaines d’ampères représentent ici un court-circuit.",
+        "wire": "Épaisseur du fil",
+        "wire_hint": "Plus il est épais, plus il faut de courant pour le fondre.",
+        "bears": "Le fil tient durablement",
+        "bears_note": "nu, à l’air, d’après Preece",
+        "lasting": "Le câble tient durablement",
+        "lasting_note": "à l’air libre, jusqu’à 70 °C",
+        "melts": "Le fil fond après",
+        "burns": "Le câble atteint 160 °C après",
+        "never": "jamais",
+        "melt_a2s": "Courant² fois temps, fil",
+        "cable_a2s": "Courant² fois temps, câble",
+        "status": {
+          "off": "Éteint. Le fil et le câble sont à 20 °C.",
+          "warms": "Il passe {{amps}} A. Le fil et le câble chauffent.",
+          "wire": "Après {{time}}, le fil est à son point de fusion et coupe le courant. Le câble est monté à {{cable}} °C.",
+          "cable": "Après {{time}}, le câble est à 160 °C. Le fil est à {{wire}} °C et tient encore : ainsi, il ne protège pas le câble.",
+          "rests": "Rien ne fond. Le fil reste à {{wire}} °C et le câble à {{cable}} °C, ce qu’il supporte durablement.",
+          "rests_hot": "Le fil tient, à {{wire}} °C. Le câble reste à {{cable}} °C, et c’est plus qu’il ne supporte durablement."
+        }
+      },
+      "model": {
+        "answer": "Le fusible du tableau électrique protège surtout le câble. Son fil mince est exprès le point le plus faible : il doit avoir fondu avant que le câble dans le mur ne devienne trop chaud. Dans bien des logements, un disjoncteur qui saute de lui-même s’en charge aujourd’hui ; cette page montre le fil.",
+        "balance_intro": "Le courant chauffe tout fil, et l’air le refroidit. La chaleur qui reste le rend plus chaud.",
+        "balance": "À gauche, la vitesse à laquelle un mètre de fil se réchauffe. À droite, le courant apporte de la chaleur, d’autant plus que le cuivre est déjà chaud, car sa résistance augmente. On retranche ce qui part dans l’entourage.",
+        "preece_intro": "À faible courant, chauffage et refroidissement s’équilibrent, et le fil reste tiède. Pour un certain courant, cet équilibre se trouverait juste au point de fusion.",
+        "preece": "C’est le courant qu’un fil de cuivre nu, à l’air, supporte tout juste. William Preece a trouvé le nombre par des essais en 1888 ; converti en millimètres, il vaut environ 80.",
+        "preece_numbers": "Un fil de 0,5 mm supporte donc 28,3 A. Dans le modèle, à 28 A il ne fond jamais, à 29 A après 18 s. Le câble de 1,5 mm² finit au-dessus de 70 °C dès 21,8 A, et à 90 °C avec 25 A. Dans cette plage, le fil tient encore et le câble chauffe plus qu’il ne lui convient. Les 21,8 A valent pour un câble à l’air libre ; enfermé dans un mur, il évacue moins bien sa chaleur et supporte moins.",
+        "integral_intro": "Avec un courant très fort, tout va si vite que presque aucune chaleur ne s’échappe. Une seule chose compte alors : la quantité de cuivre à chauffer.",
+        "integral": "Le courant au carré fois le temps est alors un nombre fixe pour chaque fil. Il ne dépend que du métal et de la section, pas de la longueur. Deux fois plus de courant, quatre fois moins de temps.",
+        "integral_numbers": "Pour atteindre son point de fusion, le fil de 0,5 mm demande environ 3200 A²s ; le câble de 1,5 mm², environ 50 000 pour atteindre 160 °C. À 566 A, vingt fois ce que le fil supporte, il y est après 10 ms. À 29 A, il faut 15 100 A²s, car le plus gros se perd dans l’air.",
+        "person": "Les courants dangereux pour l’être humain sont bien plus faibles. Un fil qui supporte 28 A n’en remarque rien. Un autre interrupteur les surveille :",
+        "inrush": "Un fil qui doit chauffer, et qui grille pourtant parfois :"
+      },
+      "symbols": {
+        "C": "chaleur qu’un mètre de conducteur absorbe par degré",
+        "theta": "température au-dessus de celle de la pièce",
+        "I": "courant",
+        "R": "résistance d’un mètre à 20 °C",
+        "alpha": "hausse de la résistance par degré, 0,00393",
+        "G": "chaleur qu’un mètre cède par degré au-dessus de la pièce",
+        "I0": "courant que le fil supporte tout juste durablement",
+        "d": "épaisseur du fil",
+        "t": "temps",
+        "A": "section",
+        "K": "nombre fixe du métal ; cuivre de 20 °C à son point de fusion : environ 83 000",
+        "a": "échauffement au premier instant",
+        "b": "vitesse à laquelle l’échauffement faiblit"
+      },
+      "computed": {
+        "closed": "La même équation vaut pour le fil et pour le câble, seuls les nombres changent. Elle se résout d’un seul coup. À l’écran, chaque essai dure cinq secondes, quelle que soit sa durée réelle.",
+        "time": "C’est le temps qu’il faut au conducteur pour être plus chaud que la pièce de ϑ. Si b fois ϑ est égal ou supérieur à a, il n’y arrive jamais.",
+        "sources": "Le fil perd juste assez de chaleur pour que le courant de Preece le tienne au point de fusion. Le câble en perd juste assez pour atteindre 70 °C dans l’air à 30 °C avec 19,5 A dans 1,5 mm² ou 25 A dans 2,5 mm². Ces valeurs et les 160 °C du court-circuit figurent dans une fiche technique de Bayerische Kabelwerke d’après HD 603 S1. La pièce est ici à 20 °C.",
+        "real": "Un vrai fusible est plus qu’un fil nu : son élément a une forme étudiée et repose souvent dans du sable de quartz. Selon le fabricant Mersen, un fusible de 25 A doit tenir 52 A pendant dix secondes d’après la norme IEC 60269, et couper 260 A en 0,1 s. Dans le modèle, un fil nu qui supporte durablement 40 A ne tiendrait les 52 A que 5,1 s, et il lui faudrait 0,12 s à 260 A.",
+        "left_out": "Le calcul va jusqu’au point de fusion. Fondre le fil de part en part demande en court-circuit environ un quart de temps en plus, puis un arc électrique brûle encore un instant. Les bornes refroidissent un fil court par ses bouts ; il supporte donc plus que celui du modèle, qui n’a pas de bouts. La chaleur absorbée par la gaine du câble est aussi laissée de côté ; un vrai câble chauffe donc plus lentement. Et les 160 °C valent pour les courts-circuits, pas pour une longue surcharge. Enfin, le courant est ici constant ; le courant alternatif du réseau monte et descend une fois par centième de seconde."
+      },
+      "sweet": {
+        "trick": "Personne n’a besoin de mesurer la chaleur du câble dans le mur. Le même courant passe dans le fusible, et son fil est si fin qu’il vit la même chose bien plus vite.",
+        "middle": "Si l’on met un fil trop épais, un court-circuit ne le trahit pas : un fil de 0,8 mm fond dans le modèle après 85 ms à 500 A, bien avant le câble de 1,5 mm². Mais entre 33 et 62 A, c’est le câble qui atteint d’abord sa limite. À 40 A, il est à 160 °C après 52 s. Le fil est alors à 185 °C et ne fondrait jamais.",
+        "why": "En court-circuit, seule compte la quantité de cuivre à chauffer ; là, dans le modèle, le fil pourrait avoir un peu plus de la moitié de la section du câble. Lors d’une surcharge modérée, ce qui compte est la façon dont chacun évacue sa chaleur. Un fil nu peut rougir et en cède alors beaucoup ; le câble, dans sa gaine, ne le peut pas."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuse": {
+          "preece": {
+            "title": "Ce que le fil supporte tout juste : 28,3 A",
+            "setting": "Fil de 0,5 mm. On cherche le plus petit courant qui l’amène au point de fusion ; on règle 29 A.",
+            "reads": "La formule de Preece avec son nombre pour le cuivre, 10 244, et l’épaisseur en pouces, telle que la donnent Brooks et Adam.",
+            "why": "Vérifie qu’à faible courant le calcul bascule bien là où Preece le dit."
+          },
+          "onderdonk": {
+            "title": "Court-circuit de 1000 A : 3,2 ms",
+            "setting": "Fil de 0,5 mm, 1000 A.",
+            "reads": "L’équation d’Onderdonk sans aucun refroidissement, telle que Brooks l’écrit pour le cuivre à partir de 20 °C. La section est en carrés d’un millième de pouce.",
+            "why": "Vérifie le côté rapide. Brooks arrondit et prend des valeurs un peu différentes pour le cuivre ; un écart de 1 % est donc admis."
+          },
+          "second": {
+            "title": "Une seconde jusqu’à 160 °C",
+            "setting": "Câble de 1,5 mm², 225 A, soit 150 A par millimètre carré, à partir de 20 °C. Le fil, de 1,5 mm, est assez épais pour tenir plus longtemps.",
+            "reads": "Le tableau d’après HD 603 S1 donne 150 A/mm² pendant une seconde pour du cuivre dans du PVC à partir de 20 °C.",
+            "why": "Vérifie le câble avec une valeur publiée. Le tableau est arrondi à l’ampère et calcule sans pertes ; 2 % sont admis."
+          },
+          "sixteen": {
+            "title": "Deux fois plus épais : 16 fois plus long",
+            "setting": "Fil de 1 mm contre 0,5 mm, tous deux à 1000 A.",
+            "reads": "Selon la Wikipédia allemande, l’intégrale de fusion ne dépend que de la section et du matériau. La section est quatre fois plus grande, son carré seize fois.",
+            "why": "Vérifie que la section compte au carré. Le fil épais met plus de temps et perd un peu de chaleur ; 1 % est admis."
+          },
+          "lasting": {
+            "title": "Ce qui tient le câble à 160 °C : 32,1 A",
+            "setting": "Câble de 1,5 mm². On cherche le plus petit courant qui l’amène un jour à 160 °C ; on règle 33 A et un fil de 0,8 mm.",
+            "reads": "Le tableau d’après HD 603 S1 : 19,5 A pour 70 °C dans l’air à 30 °C, et 160 °C comme limite.",
+            "why": "Vérifie le câble du côté lent.",
+            "step": "19,5 A tiennent le cuivre 40 degrés au-dessus de l’air. Pour 140 degrés au-dessus de la pièce, il faut 140/40 fois plus de chaleur, et la résistance est alors plus grande dans le rapport de 1,550 à 1,197. La racine carrée de cela fois 19,5 A donne 32,05 A."
+          },
+          "double": {
+            "title": "Le double de ce qu’il supporte : 1,2 s",
+            "setting": "Fil de 0,5 mm, 56,6 A, le double de 28,3 A.",
+            "reads": "Le bilan de chaleur de Brooks et Adam, avec une perte qui croît avec la température et s’accorde au courant de Preece.",
+            "why": "Vérifie la solution exacte là où chauffage et refroidissement comptent tous deux.",
+            "step": "Pour 2000 petits pas de température, on calcule la durée de chacun : chaleur par degré, divisée par ce qui reste du chauffage après la perte. La somme est le temps."
+          }
+        }
+      },
+      "symbols": {
+        "fuse_I0": "courant que le fil supporte tout juste durablement",
+        "fuse_d_inch": "épaisseur du fil en pouces",
+        "fuse_t": "temps jusqu’au point de fusion",
+        "fuse_A_mil": "section en carrés d’un millième de pouce",
+        "fuse_I": "courant",
+        "fuse_t_cable": "temps jusqu’à 160 °C",
+        "fuse_j": "courant par section que le câble supporte une seconde",
+        "fuse_S": "section de cuivre du câble",
+        "fuse_t12": "temps du fil mince et du fil épais",
+        "fuse_A12": "sections du fil mince et du fil épais",
+        "fuse_I_hold": "courant qui tient le câble à 160 °C",
+        "fuse_IZ": "courant du tableau, pour 70 °C dans l’air à 30 °C",
+        "fuse_alpha": "hausse de la résistance par degré, 0,00393",
+        "fuse_theta": "température au-dessus de celle de la pièce",
+        "fuse_theta_melt": "point de fusion au-dessus de la température de la pièce",
+        "fuse_C": "chaleur qu’un mètre de fil absorbe par degré",
+        "fuse_P": "chauffage moins perte, pour un mètre",
+        "fuse_R": "résistance d’un mètre à 20 °C",
+        "fuse_G": "chaleur qu’un mètre cède par degré"
+      }
+    }
+  }
+}

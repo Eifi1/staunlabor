@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "wheelie": {
+      "at": {
+        "bike": "Una moto con il suo pilota, vista di lato. Sotto le ruote, due barre mostrano quanto porta ciascuna. Il punto in mezzo è il centro di massa: lì si può immaginare raccolta tutta la massa.",
+        "you": "Dia sempre più gas e guardi che cosa resta davanti. Poi freni: ora è la ruota dietro ad alleggerirsi. Sposti il centro di massa, e il limite si sposta con lui.",
+        "real": "La nostra moto è calcolata: un corpo rigido su due ruote, senza sospensioni e senza vento. I numeri non dicono nulla di una moto reale precisa."
+      },
+      "view_scene": "Una moto con il suo pilota, di lato. Una freccia inclinata va dal centro di massa alla strada, e sotto ogni ruota una barra indica il suo carico",
+      "view_load": "Il carico sulla ruota dietro e su quella davanti per ogni accelerata e ogni frenata: uno sale mentre l’altro scende",
+      "view_hold": "La spinta che tiene in aria la ruota alzata, secondo il suo angolo: scende a zero nel punto di equilibrio",
+      "view_trick": "Un triangolo formato dal centro di massa e dai due punti in cui le gomme toccano la strada",
+      "scene": {
+        "rear": "dietro {{n}} N",
+        "front": "davanti {{n}} N",
+        "time": "tempo: {{s}} s",
+        "angle": "inclinata: {{deg}}°"
+      },
+      "chart": {
+        "rear": "ruota dietro",
+        "front": "ruota davanti",
+        "needed": "regge la ruota",
+        "held": "il Suo gas o freno",
+        "axis_push": "freno (−) e gas (+), m/s²",
+        "axis_load": "carico, 100 % = tutto il peso",
+        "axis_angle": "angolo della ruota alzata, gradi",
+        "axis_hold": "gas, m/s²",
+        "axis_brake": "freno, m/s²",
+        "load_caption": "Chi porta quanto? Le linee finiscono dove la gomma non trasmette più altra spinta. È mostrato il carico nell’istante in cui la spinta comincia.",
+        "hold_caption": "Finché la linea tratteggiata sta sopra la curva, la ruota continua a salire. La distanza cresce a ogni grado."
+      },
+      "trick": {
+        "centre": "centro di massa",
+        "throttle": "gas: {{g}} g",
+        "brake": "freno: {{g}} g",
+        "front_lifts": "si alza la ruota davanti",
+        "rear_lifts": "si alza la ruota dietro",
+        "caption": "La moto dell’inizio. Tratteggiato il tiro verso il basso da ferma, a colori il tiro inclinato ai due limiti."
+      },
+      "play": {
+        "title": "Dia gas",
+        "hint": "Sposti il cursore lentamente verso destra, finché la ruota davanti si alza. Poi verso sinistra: che cosa si alza quando si frena?",
+        "caption": "Ruote, interasse e centro di massa sono nella stessa scala; macchina e pilota sono uno schizzo. La freccia è il tiro di peso e inerzia insieme. Nel punto di equilibrio l’immagine si ferma. Il modello gira attorno a un punto fisso, perciò la gomma affonda un poco nella strada.",
+        "machine": "Veicolo",
+        "machines": {
+          "sport": "moto",
+          "bicycle": "bicicletta",
+          "long": "lunga e bassa"
+        },
+        "just_up": "Gas finché si alza",
+        "just_over": "Freno finché si alza",
+        "push": "Gas (+) e freno (−)",
+        "push_hint": "Con che ritmo il veicolo deve guadagnare o perdere velocità. 9,8 m/s² sono 1 g, quanto la caduta libera.",
+        "height": "Altezza del centro di massa",
+        "height_hint": "Sopra la strada, pilota compreso.",
+        "centre": "Centro di massa davanti alla ruota dietro",
+        "centre_hint": "Misurato in orizzontale, dal punto in cui la gomma dietro tocca la strada.",
+        "wheelbase": "Interasse",
+        "wheelbase_hint": "Da ruota a ruota. Cambia il carico, ma non il limite quando si dà gas.",
+        "mass": "Massa con pilota",
+        "mass_hint": "Cambia il carico, ma nessuno dei due limiti.",
+        "grip": "Presa delle gomme",
+        "grip_hint": "Una gomma spinge al massimo questo numero di volte il suo carico. 1,2 è supposto, per una gomma molto aderente su strada asciutta.",
+        "in_g": "= {{g}} g",
+        "liftoff_tile": "La ruota davanti si alza a",
+        "tip_tile": "La ruota dietro si alza in frenata a",
+        "drive_tile": "La gomma dietro non trasmette più di",
+        "brake_tile": "La gomma davanti da sola non frena più di",
+        "foot_tile": "La freccia tocca la strada a questa distanza davanti alla ruota dietro",
+        "balance_tile": "Punto di equilibrio della ruota davanti",
+        "hold_tile": "Gas che regge la ruota a metà strada",
+        "power_tile": "Potenza per alzarla a 50 km/h",
+        "status": {
+          "rest": "Senza gas né freno la ruota davanti porta il {{front}} % del peso, quella dietro il {{rear}} %.",
+          "drive": "La ruota davanti porta ancora il {{share}} % del peso. A {{a}} m/s² non resta nulla.",
+          "drive_never": "La ruota davanti porta ancora il {{share}} % del peso. Qui non può alzarsi: sopra {{a}} m/s² slitta prima quella dietro.",
+          "drive_slip": "La ruota dietro slitta: la gomma non trasmette più di {{a}} m/s². La ruota davanti resta a terra.",
+          "drive_up": "La ruota davanti si alza. Se il gas resta così, il punto di equilibrio è raggiunto dopo {{s}} s.",
+          "drive_slow": "La ruota davanti si alza, ma lentamente: dopo {{s}} s il punto di equilibrio non è ancora raggiunto.",
+          "brake": "La ruota dietro porta ancora il {{share}} % del peso. Con una frenata di {{a}} m/s² non resta nulla.",
+          "brake_never": "La ruota dietro porta ancora il {{share}} % del peso. Qui non può alzarsi: sopra {{a}} m/s² scivola prima quella davanti.",
+          "brake_slip": "La ruota davanti scivola: da sola non frena più di {{a}} m/s². La ruota dietro resta a terra.",
+          "brake_up": "La ruota dietro si alza. Se il freno resta così, il punto di equilibrio è raggiunto dopo {{s}} s.",
+          "brake_slow": "La ruota dietro si alza, ma lentamente: dopo {{s}} s il punto di equilibrio non è ancora raggiunto.",
+          "slip_too": "Intanto la gomma scivola e trasmette solo {{a}} m/s²."
+        }
+      },
+      "sweet": {
+        "trick": "La strada spinge proprio in basso, sulla gomma dietro. La massa che deve accelerare sta più in alto. La spinta in basso e la massa pigra in alto fanno girare la moto all’indietro, e solo il suo peso si oppone.",
+        "pull": "Lo si legge da una sola freccia. Prenda insieme il peso, che tira in basso, e l’inerzia, che quando si dà gas tira all’indietro: ne viene un tiro inclinato. Finché tocca la strada fra le ruote, tutte e due restano a terra. Se cade proprio sotto la ruota dietro, quella davanti non porta più nulla.",
+        "foot": "A questa distanza davanti alla ruota dietro il tiro inclinato tocca la strada. Senza gas è la distanza b, a ogni po’ di gas è meno, e a zero la ruota davanti si alza.",
+        "after": "Poi la cosa si fa delicata. Con la ruota in aria il centro di massa è più in alto e più indietro, e già meno gas la reggerebbe lì. Chi lascia il gas com’è si ribalta perciò sempre più in fretta. Nel punto di equilibrio il centro di massa è proprio sopra la ruota dietro, e non servirebbe più alcun gas."
+      },
+      "model": {
+        "intro": "Due ruote portano il peso, e la strada spinge su quella dietro. Se si calcola la rotazione attorno al punto in cui appoggia una gomma, resta solo il carico dell’altra ruota.",
+        "loads": "Il carico davanti e dietro. Insieme sono tutto il peso. Ciò che sparisce davanti si aggiunge dietro: per una spinta a, la quantità m·a·h/L. In frenata a è negativa, e tutto va al contrario.",
+        "load_numbers": "Con i valori dell’inizio ogni ruota porta da ferma 1177 N. A 5 m/s² restano 577 N davanti e ce ne sono 1777 dietro.",
+        "limits": "Alla prima accelerazione la ruota davanti non porta più nulla, alla seconda decelerazione quella dietro. La massa non compare in nessuna delle due.",
+        "limit_numbers": "Il nostro centro di massa sta 70 cm davanti alla ruota dietro e a 70 cm di altezza, il che dà 1,00 g. Se arretra di 10 cm bastano 0,86 g. Su una bicicletta dalla posizione eretta sta, secondo Wikipedia, circa 60 cm dietro la ruota davanti e a 120 cm di altezza: in frenata la ruota dietro si alza allora già a 0,5 g.",
+        "measured": "Uno studio d’ingegneria l’ha misurato su tre moto sportive, frenate davanti fino al ribaltamento: in media da 0,80 a 0,86 g. La nostra moto arriverebbe a 1,00 g. Il riassunto non dice dove stava il centro di massa delle tre, e il nostro è supposto.",
+        "grip_intro": "Perché la ruota si alzi, anche la strada deve reggere la spinta. Una gomma spinge al massimo μ volte il suo carico.",
+        "grip": "Così forte può accelerare la gomma dietro finché tutte e due le ruote sono a terra. Più carico passa dietro, meglio tiene. Se μ è grande almeno quanto b/h, la ruota davanti si alza prima che quella dietro slitti.",
+        "grip_numbers": "Per questo la nostra moto ha bisogno di una presa di almeno 1,0. Per la gomma su asfalto asciutto Wikipedia dà spesso da 0,5 a 0,8. Con 0,8 sarebbero possibili solo 6,5 m/s², e la ruota davanti resterebbe giù. Per questo le macchine lunghe e basse tendono a scivolare piuttosto che ad alzare una ruota.",
+        "power": "La potenza minima che serve per alzarla. Cresce con la velocità: perciò riesce più facilmente piano che forte. Il vento non è contato.",
+        "power_numbers": "Alla nostra moto servono 32,7 kW a 50 km/h, e il doppio a 100 km/h.",
+        "countersteer": "Come una moto entra in curva lo mostra"
+      },
+      "computed": {
+        "system": "Dopo il distacco la moto gira come un corpo rigido attorno al punto in cui appoggia l’altra ruota.",
+        "turn": "La spinta fa salire la moto, il peso la riporta giù. A ogni grado il braccio della spinta si allunga e quello del peso si accorcia.",
+        "turn_numbers": "A 11 m/s² la nostra moto è nel punto di equilibrio dopo 0,99 s, a 45°, e lì gira a 161 gradi al secondo.",
+        "hold": "Questo gas terrebbe la ruota in aria all’angolo θ. A terra è il limite per alzarsi, nel punto di equilibrio è zero.",
+        "cartpole": "Un carrello che tiene dritta un’asta risolve lo stesso compito:",
+        "solved": "I carichi e i limiti sono formule. La rotazione la calcola la pagina a passi di 1 ms con il metodo di Runge-Kutta, fino al punto di equilibrio, per 3 s al massimo. Si frena da 90 km/h, e solo con il freno davanti.",
+        "assumed": "La massa di 240 kg e l’inerzia al ribaltamento vengono da un modello pubblicato per moto da corsa. L’interasse di 1,4 m è quello di una moto sportiva. Sono supposti la posizione del centro di massa e la presa, per la bicicletta anche massa e interasse, e tutto ciò che riguarda la macchina lunga e bassa.",
+        "left_out": "Sono lasciati fuori le sospensioni, il tiro della catena, il vento e i movimenti del pilota. Manca anche il fatto che le ruote stesse devono girare più in fretta: questo alza la ruota davanti un po’ prima. E il carico che la rotazione verso l’alto cambia sulla gomma non è contato nella presa."
+      },
+      "symbols": {
+        "Nf": "carico sulla ruota davanti",
+        "Nr": "carico sulla ruota dietro",
+        "m": "massa con pilota",
+        "a": "accelerazione, negativa in frenata",
+        "g": "accelerazione di gravità, 9,80665 m/s²",
+        "L": "interasse",
+        "b": "distanza del centro di massa davanti alla ruota dietro",
+        "h": "altezza del centro di massa",
+        "amax": "accelerazione a cui la ruota davanti si alza",
+        "dmax": "decelerazione a cui la ruota dietro si alza",
+        "amu": "massima accelerazione trasmessa dalla gomma dietro",
+        "mu": "presa della gomma, senza unità",
+        "P": "potenza necessaria",
+        "v": "velocità",
+        "theta": "angolo di cui la moto si è inclinata",
+        "phi": "angolo del centro di massa sopra la strada, visto dalla ruota dietro, a terra",
+        "r": "distanza del centro di massa dal punto in cui appoggia la gomma",
+        "k": "raggio d’inerzia, 0,5 m: quanto la massa è distribuita attorno al suo centro",
+        "ahold": "gas che tiene la ruota in aria",
+        "x": "punto in cui il tiro inclinato tocca la strada, misurato davanti alla ruota dietro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelie": {
+          "liftoff": {
+            "title": "Si alza a 14,7 m/s²",
+            "setting": "Interasse 1,5 m, centro di massa 75 cm davanti alla ruota dietro e a 50 cm di altezza: le misure di un modello pubblicato.",
+            "reads": "La formula di Wikipedia, «Wheelie».",
+            "why": "Verifica il limite in cui la ruota davanti non porta più nulla."
+          },
+          "transfer": {
+            "title": "A 5 m/s² passano dietro 600 N",
+            "setting": "La moto dell’inizio, gas 5 m/s².",
+            "reads": "L’equazione del trasferimento di carico di Wikipedia.",
+            "why": "Verifica quanto carico perde la ruota davanti quando si dà gas."
+          },
+          "bicycle": {
+            "title": "La bicicletta eretta si ribalta a mezzo g",
+            "setting": "Centro di massa 60 cm dietro la ruota davanti e a 120 cm di altezza.",
+            "reads": "Per queste misure Wikipedia dà al massimo 0,5 g.",
+            "why": "Verifica il limite in frenata in cui la ruota dietro si alza."
+          },
+          "sliding": {
+            "title": "Le due ruote scivolano: dietro restano 235 N",
+            "setting": "La moto dell’inizio, frenata a 0,8 g; il cursore mostra −7,8.",
+            "reads": "La formula di Wikipedia per due ruote bloccate con una presa di 0,8.",
+            "why": "Verifica il carico sulla ruota dietro poco prima del limite."
+          },
+          "power": {
+            "title": "32,7 kW per alzarla a 50 km/h",
+            "setting": "La moto dell’inizio.",
+            "reads": "La potenza minima di Wikipedia, «Wheelie».",
+            "why": "Verifica la potenza minima che serve."
+          },
+          "turning": {
+            "title": "Nel punto di equilibrio a 2,81 rad/s",
+            "setting": "La moto dell’inizio, gas 11 m/s².",
+            "reads": "L’energia: il lavoro fatto fin lì da spinta e peso.",
+            "why": "Verifica la rotazione che la pagina calcola passo per passo.",
+            "step": "Per chilogrammo la spinta compie il lavoro a·b, perché il centro di massa arretra di b. Il peso ne toglie g·(r − h), perché sale di r − h. Ciò che resta è l’energia della rotazione."
+          }
+        }
+      },
+      "symbols": {
+        "wheelie_a": "accelerazione",
+        "wheelie_g": "accelerazione di gravità",
+        "wheelie_b": "distanza del centro di massa davanti alla ruota dietro",
+        "wheelie_h": "altezza del centro di massa",
+        "wheelie_L": "interasse",
+        "wheelie_m": "massa con pilota",
+        "wheelie_amin": "minima accelerazione che alza la ruota",
+        "wheelie_dN": "carico che passa dalla ruota davanti a quella dietro",
+        "wheelie_dmax": "massima decelerazione prima del ribaltamento",
+        "wheelie_c": "distanza del centro di massa dietro la ruota davanti",
+        "wheelie_Nr": "carico sulla ruota dietro",
+        "wheelie_mu": "presa delle gomme",
+        "wheelie_P": "potenza minima necessaria",
+        "wheelie_v": "velocità",
+        "wheelie_omega": "velocità di rotazione nel punto di equilibrio",
+        "wheelie_k": "raggio d’inerzia",
+        "wheelie_r": "distanza del centro di massa dall’appoggio della ruota dietro"
+      }
+    }
+  }
+}

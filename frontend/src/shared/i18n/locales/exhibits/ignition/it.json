@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "ignition": {
+      "at": {
+        "coil": "Nel motore a benzina una scintilla accende la miscela. Una candela di solito ha bisogno di 12 000–25 000 volt, ma la batteria dell’auto ne ha solo 12. In mezzo c’è la bobina d’accensione: due avvolgimenti di filo su uno stesso nucleo di ferro.",
+        "page": "Qui Lei chiude il circuito, lascia crescere la corrente nella bobina e la interrompe. A una fessura nell’aria libera vede se la tensione basta per una scintilla.",
+        "model": "Si calcola con i dati di una bobina d’accensione Bosch, ma senza perdite. Una bobina vera resta perciò sotto queste tensioni."
+      },
+      "view_scene": "Un circuito con batteria, interruttore e bobina d’accensione; a destra una fessura tra due sfere",
+      "view_filling": "La corrente nella bobina mentre l’interruttore è chiuso",
+      "view_voltage": "La tensione alla fessura nei microsecondi dopo l’apertura dell’interruttore",
+      "view_break": "La tensione massima secondo la durata dell’interruzione",
+      "scene": {
+        "battery": "Batteria",
+        "capacitor": "Condensatore",
+        "closed": "Interruttore chiuso",
+        "open": "Interruttore aperto",
+        "turns": "1 : {{v}} spire",
+        "spark": "scintilla a {{v}}",
+        "most": "al massimo {{v}}",
+        "caption": "A sinistra la corrente della batteria passa per l’interruttore; il colore nel ferro accenna al campo magnetico. A destra c’è la tensione alla fessura. Il riempimento è molto rallentato, l’apertura molto di più ancora."
+      },
+      "chart": {
+        "amps": "Corrente nella bobina, in ampere",
+        "ms": "Millisecondi dalla chiusura",
+        "filling_caption": "Così cresce la corrente. Al punto l’interruttore si apre; a trattini, come continuerebbe.",
+        "kv": "Tensione alla fessura, in kilovolt",
+        "us": "Microsecondi dall’apertura",
+        "needs": "{{mm}} mm richiedono {{v}}",
+        "voltage_caption": "Se la tensione arriva alla linea a trattini, scocca la scintilla e la tensione crolla. A puntini, come andrebbe senza scintilla.",
+        "peak_kv": "Tensione massima, in kilovolt",
+        "break": "Durata dell’interruzione"
+      },
+      "play": {
+        "title": "Interrompere la corrente",
+        "hint": "Interrompa più lentamente: da quando manca la scintilla? Poi cambi le spire.",
+        "break": "Durata dell’interruzione",
+        "break_hint": "Il tempo in cui la corrente dell’interruttore scende a zero. Se tra i contatti brucia un arco, dura di più; il condensatore accanto aiuta a evitarlo.",
+        "closed": "Interruttore chiuso per",
+        "closed_hint": "Per questo tempo la bobina si riempie. Un motore a quattro tempi con quattro cilindri e una sola bobina vuole una scintilla ogni 5 ms a 6000 giri al minuto.",
+        "turns": "Spire a destra per ogni spira a sinistra",
+        "turns_hint": "La bobina Bosch ne ha 80. Con 1 non c’è elevazione: agisce solo l’interruzione.",
+        "gap": "Fessura",
+        "gap_hint": "Calcolata con 3 kV per millimetro, come tra sfere nell’aria a pressione normale. Tra punte la scintilla scocca già con meno.",
+        "amps": "Corrente all’apertura",
+        "energy": "Energia nella bobina",
+        "primary": "Tensione massima, a sinistra",
+        "peak": "Tensione massima, a destra",
+        "reach": "Fessura più larga",
+        "closing": "Tensione a destra alla chiusura",
+        "status": {
+          "spark": "Dopo {{us}} µs la tensione arriva a {{needed}}, quanto richiede la fessura: scocca la scintilla. Senza scintilla salirebbe a {{peak}}.",
+          "none": "La tensione sale al massimo a {{peak}}, la fessura richiede {{needed}}: nessuna scintilla."
+        }
+      },
+      "model": {
+        "intro": "L’avvolgimento di sinistra, il primario, ha poche spire grosse. Vi scorre la corrente della batteria. Quello di destra, il secondario, ha molte spire sottili e porta alla fessura. Entrambi circondano lo stesso ferro e quindi lo stesso campo magnetico.",
+        "filling": "A interruttore chiuso la corrente cresce, prima in fretta, poi sempre più piano, fino a 3,9 A al massimo. Intanto il campo magnetico accumula energia: dopo 4 ms ci sono 2,8 A e 38 mJ.",
+        "law": "Una bobina si oppone a ogni cambiamento della sua corrente. Più in fretta cambia, più grande è la tensione della bobina. All’interruzione questa tensione nasce quindi senza la batteria.",
+        "most": "Non sale all’infinito. A interruttore aperto la corrente della bobina va nel condensatore e lo carica. La tensione è massima quando tutta l’energia è arrivata lì: qui 333 V, 28 volte la tensione della batteria.",
+        "turns": "Ogni spira riceve la stessa tensione. Una quantità di spire 80 volte maggiore ha quindi 80 volte tanto: 26,7 kV. Anche il lato destro ha una piccola capacità, 72 pF con candela e cavo. Vista da sinistra conta con il quadrato del numero di spire.",
+        "gap": "Nell’aria libera una scintilla tra due sfere richiede circa 3 kV per millimetro. La fessura di 6 mm vuole quindi 18 kV. Tra punte ne basta meno, perché lì il campo elettrico si concentra. Nel cilindro la miscela è compressa e la stessa fessura richiede di più.",
+        "real": "Il modello non è così lontano: per le bobine d’accensione a 12 V Wikipedia indica da 15 000 a 30 000 V. Una bobina da corsa Bosch, la P65, dà secondo la scheda tecnica 24,3 kV a 5 A e 33,2 kV a 7 A.",
+        "left_out": "Sono tralasciate le perdite nel ferro e nel filo durante l’interruzione, il campo che non attraversa entrambi gli avvolgimenti, la saturazione del ferro e ciò che fa la scintilla quando brucia. L’arco all’interruttore è rappresentato solo dalla durata dell’interruzione."
+      },
+      "computed": {
+        "closed": "Per tutto ci sono formule pronte, e ogni posizione dei cursori viene ricalcolata. Si suppone che la corrente dell’interruttore scenda a zero in modo uniforme. Ciò che non lascia più passare carica la capacità.",
+        "swing": "Fino alla fine dell’interruzione vale la prima riga, poi la seconda. Bobina e capacità formano un circuito oscillante; è mostrata solo la prima oscillazione. La tensione alla fessura è n volte più grande.",
+        "numbers": "La bobina è la «K12V» di Bosch: 9,7 mH, 3,1 Ω, 80 spire per ciascuna e 22 pF. Si aggiungono un condensatore da 0,22 µF e 50 pF per candela e cavo. Abbiamo scelto noi l’inizio con 4 ms, 10 µs e 6 mm, e che altri numeri di spire non cambino la capacità dell’avvolgimento."
+      },
+      "sweet": {
+        "answer": "In due passi. Prima la bobina raccoglie energia dalla batteria per qualche millisecondo. Poi la corrente viene interrotta. Poiché nella bobina non può fermarsi di colpo, continua a spingere, e nel modello i 12 V diventano 333 V. Il secondo avvolgimento, con una quantità di spire 80 volte maggiore, ne fa 26,7 kV.",
+        "speed": "Bisogna essere rapidi. Se l’interruzione dura un millisecondo invece di 10 µs, restano 4,3 kV, che tra le sfere bastano solo per 1,4 mm. La fessura di 6 mm resta senza scintilla da 240 µs in poi.",
+        "caption": "La bobina dell’inizio, interrotta più o meno in fretta. A sinistra la curva è piatta: essere ancora più rapidi non aiuta più.",
+        "energy": "Non c’è più energia per questo. I 38 mJ vengono dalla batteria; sono solo ceduti in molto meno tempo. Perciò anche più spire aiutano sempre meno: 200 invece di 80 danno 31,2 invece di 26,7 kV.",
+        "closing": "Nel modello alla chiusura non scocca nessuna scintilla. Allora sull’avvolgimento di sinistra ci sono solo i 12 V della batteria, e a destra al massimo 960 V. Le bobine vere hanno a volte un diodo o una seconda fessura, perché nemmeno questa piccola tensione accenda la miscela troppo presto.",
+        "transformer": "Come due bobine trasformano una tensione:",
+        "spark": "Quando scocca una scintilla:",
+        "piezo": "Una scintilla senza alcuna batteria:"
+      },
+      "symbols": {
+        "I": "corrente nell’avvolgimento primario",
+        "Ib": "corrente all’apertura dell’interruttore",
+        "t": "tempo dalla chiusura",
+        "tb": "tempo dall’apertura",
+        "U": "tensione della batteria, 12 V",
+        "R": "resistenza dell’avvolgimento primario",
+        "L": "induttanza dell’avvolgimento primario: quanto si oppone ai cambiamenti della corrente",
+        "E": "energia nel campo magnetico",
+        "v": "tensione sull’avvolgimento primario",
+        "dI": "cambiamento della corrente",
+        "dt": "tempo in cui cambia",
+        "C": "capacità totale, vista dall’avvolgimento primario",
+        "vmax": "tensione massima sul primario con un’interruzione rapida",
+        "U2": "tensione sull’avvolgimento secondario",
+        "n": "spire del secondario per ogni spira del primario",
+        "C1": "capacità del condensatore all’interruttore",
+        "C2": "capacità dell’avvolgimento secondario con candela e cavo",
+        "UF": "tensione a cui scocca la scintilla",
+        "d": "larghezza della fessura",
+        "T": "durata dell’interruzione",
+        "omega": "ritmo dell’oscillazione di bobina e capacità"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ignition": {
+          "turns": {
+            "title": "Da 9,7 mH a 62 H",
+            "setting": "La bobina dell’inizio.",
+            "reads": "L’induttanza va con il quadrato del numero di spire.",
+            "why": "Verifica i dati della bobina: la tabella dà 62 H per il secondo avvolgimento, il modello trova 62,1 H."
+          },
+          "range": {
+            "title": "26,7 kV da 12 V",
+            "setting": "L’inizio della pagina: 4 ms di riempimento, interruzione in 10 µs.",
+            "reads": "La corrente, per la radice di induttanza su capacità, per le spire.",
+            "why": "Verifica il risultato con l’intervallo di Wikipedia, da 15 000 a 30 000 V. Il confronto è con il centro, è ammesso tutto l’intervallo."
+          },
+          "dwell": {
+            "title": "Una bobina da corsa si riempie",
+            "setting": "La bobina P65 di Bosch, con 0,57 Ω a 12 V. La pagina resta come all’inizio.",
+            "reads": "La corrente cresce come sulla pagina, solo con altri valori.",
+            "why": "Verifica la crescita della corrente. La scheda tecnica non dà l’induttanza; da 5 A dopo 2,36 ms risultano 5,0 mH. Con questo il modello dà 6,3 A dopo 3,1 ms, la scheda 6. Lì è compreso anche il transistor che commuta."
+          },
+          "ampere": {
+            "title": "Più corrente, più tensione",
+            "setting": "La bobina P65 di Bosch a 5 e a 7 A. La pagina resta come all’inizio.",
+            "reads": "La tensione cresce con la corrente.",
+            "why": "Verifica che 1,4 volte la corrente dia 1,4 volte la tensione. Da 24,3 kV a 5 A il modello ricava 34,0 kV a 7 A; la scheda tecnica dà 33,2."
+          },
+          "energy": {
+            "title": "Tutta l’energia nel condensatore",
+            "setting": "L’interruzione più rapida possibile, in 1 µs.",
+            "reads": "L’energia della bobina diventa quella della capacità.",
+            "why": "Verifica il limite che neppure l’interruzione più rapida supera.",
+            "step": "Da ½CU² = ½LI² segue U = I√(L/C). Con 2,793 A, 9,7 mH e 0,22 µF + 80² · 72 pF = 0,6808 µF sono 333,4 V, per 80 quindi 26,67 kV. Poiché 1 µs non è zero, mancano alcuni milionesimi."
+          },
+          "slope": {
+            "title": "Interruzione lenta: 433 V",
+            "setting": "L’interruzione più lenta possibile, in 10 ms.",
+            "reads": "Due volte spire per induttanza per corrente, diviso per la durata.",
+            "why": "Verifica la legge della bobina: tensione uguale a induttanza per cambiamento della corrente nel tempo.",
+            "step": "9,7 mH · 2,793 A/10 ms sono 2,71 V, per 80 fanno 217 V. La tensione oscilla attorno a questo valore partendo da zero, quindi il suo picco è al doppio: 433 V."
+          }
+        }
+      },
+      "symbols": {
+        "ignition_L2": "induttanza dell’avvolgimento secondario",
+        "ignition_U2": "tensione sull’avvolgimento secondario",
+        "ignition_n": "spire del secondario per ogni spira del primario",
+        "ignition_L": "induttanza dell’avvolgimento primario: quanto si oppone ai cambiamenti della corrente",
+        "ignition_I": "corrente all’apertura dell’interruttore",
+        "ignition_C": "capacità totale, vista dall’avvolgimento primario",
+        "ignition_U": "tensione della batteria, 12 V",
+        "ignition_R": "resistenza dell’avvolgimento primario",
+        "ignition_t": "tempo dalla chiusura",
+        "ignition_T": "durata dell’interruzione"
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "glassbreak": {
+      "view_glass": "Un altavoz ante una copa y, al lado, el borde de la copa visto desde arriba, que se deforma en un óvalo",
+      "view_stress": "Curva de la tensión en el borde a lo largo del tiempo y, encima, la línea en la que se rompe",
+      "view_need": "Dos curvas: qué volumen hace falta según lo lejos que esté el tono de la nota de la copa",
+      "at": {
+        "glass": "Si se golpea suavemente una copa, suena con una nota propia. Aquí se le envía justo ese tono, durante 10 s como mucho.",
+        "guess": "Adivine primero: ¿basta una voz muy fuerte, de 105 dB, para romper la copa?"
+      },
+      "scene": {
+        "side": "Copa de lado",
+        "top": "Borde desde arriba"
+      },
+      "stress": {
+        "limit": "Lo que aguanta el borde: {{mpa}} MPa",
+        "seconds": "Segundos"
+      },
+      "need": {
+        "ordinary": "Copa corriente, pared 1 mm, arañazo 15 µm",
+        "thin": "Copa fina, pared 0,5 mm, arañazo 100 µm",
+        "voice": "Voz, 105 dB",
+        "axis": "Distancia a la nota, Hz",
+        "caption": "Hacia arriba, el volumen en decibelios con el que la copa se rompe en 10 s en este modelo. Solo muy cerca de su nota hace falta poco."
+      },
+      "play": {
+        "title": "Mantener el tono",
+        "hint": "Adivine y ponga en marcha el tono. Compare después los cuatro casos. No se oye nada: estos volúmenes dañarían el oído.",
+        "kind": "Caso",
+        "caption": "La oscilación está dibujada cinco veces más ancha de lo que es, pero como mucho el 30 % del radio, y muy ralentizada. La cifra la da de un extremo al otro. El círculo discontinuo es el borde en reposo. El lugar de los trozos está dibujado, no calculado.",
+        "stress_caption": "La tensión en el borde mientras suena el tono. Cuando alcanza la línea discontinua, la copa se rompe.",
+        "level": "Volumen en la copa",
+        "level_hint": "105 dB se midieron a un cantante de rock que rompió una copa. No se sabe dónde se midió; la página supone que junto a la copa. A unos 125 dB, las copas finas estallan ante un altavoz.",
+        "off": "Distancia a la nota",
+        "off_hint": "0 significa exactamente la nota que la copa tiene en ese momento. Aquí 6,5 Hz son un 1 % de desvío.",
+        "quality": "Calidad de la copa",
+        "quality_hint": "Cuanto más alta, más tiempo sigue sonando la copa. Se han medido valores de unos 1800 a 4200.",
+        "wall": "Grosor de la pared",
+        "scratch": "Arañazo más profundo del borde",
+        "scratch_hint": "La mayoría no se ven a simple vista.",
+        "own_tile": "Nota de la copa",
+        "width_tile": "Anchura de la resonancia",
+        "ring_tile": "Resonar hasta el 37 %",
+        "bears_tile": "Lo que aguanta el borde",
+        "stress_tile": "Mayor tensión en el borde",
+        "needed_tile": "Volumen necesario con este tono",
+        "kinds": {
+          "voice": "Voz",
+          "speaker": "Altavoz",
+          "beside": "1 % de desvío",
+          "thin": "Copa fina, voz"
+        },
+        "status": {
+          "guess": "Todo está en silencio. ¿Se romperá la copa?",
+          "sounds": "El tono suena, el borde oscila.",
+          "holds": "La copa aguanta 10 s. En este modelo, con este tono solo se rompe a partir de {{needed}} dB.",
+          "breaks": "A los {{time}} s la copa se rompe. El borde oscilaba {{swing}} mm de un extremo al otro."
+        }
+      },
+      "model": {
+        "intro": "El borde de una copa puede oscilar como un muelle: del círculo al óvalo y al óvalo atravesado. Si un tono da exactamente en su nota, cada empujón de la onda sonora llega en el momento justo.",
+        "note": "Esta nota depende de la rigidez, la densidad y la forma. Para la copa de la página son 647 Hz. Una pared el doble de gruesa suena el doble de aguda, una octava más arriba.",
+        "grow": "Así crece la oscilación. El tono aporta energía sin parar y la copa pierde energía sin parar. Si el tono está desviado, aparece además un batido.",
+        "grow_numbers": "Para la copa de la página, el tiempo τ es de 1,5 s. En la nota exacta, para entonces se alcanza el 63 % de la oscilación máxima. Por eso hay que mantener el tono varios segundos.",
+        "beside": "Fuera de la nota no queda casi nada, porque los empujones llegan pronto en mal momento.",
+        "beside_numbers": "La resonancia solo tiene 0,22 Hz de ancho. Con un 1 % de desvío, 6,5 Hz, queda una sesentava parte. La copa solo se rompe entonces con 30 dB más, que serían 155 dB.",
+        "bend": "El óvalo dobla la pared. Su superficie se estira, tanto más cuanto más gruesa es la pared y más estrecho el borde.",
+        "scratch": "El vidrio se rompe por su peor arañazo. En su punta se concentra la tensión. Un arañazo cuatro veces más profundo reduce a la mitad lo que aguanta el borde.",
+        "scratch_numbers": "Se supone un arañazo de 15 µm. Con él, el borde aguanta 97 MPa. La voz de 105 dB lo lleva a 10 MPa, con 0,2 mm de oscilación. El altavoz de 125 dB lo rompe a los 5,4 s, con 1,9 mm.",
+        "real": "Copas distintas aguantan muy distinto: algunas llegaron a oscilar casi 1 cm, otras se rompieron ya con algo más de 2 mm. Por eso no se puede predecir qué copa se romperá ni cuándo.",
+        "glass_link": "Por qué canta una copa y por qué el agua baja su tono:"
+      },
+      "computed": {
+        "loud": "Todo salvo el volumen sale de fórmulas. Con qué fuerza un tono agarra la copa se toma, en cambio, de una medición: investigadores de Glasgow vieron estallar copas finas normalmente a 125 dB, las más débiles con algo más de 2 mm de oscilación.",
+        "scale": "La página une ambas cosas, para una pared de 1 mm y una calidad de 3000. 20 dB más significan diez veces la presión sonora y, por tanto, diez veces la oscilación. Una pared la mitad de gruesa oscila ocho veces más y soporta cuatro veces más tensión.",
+        "doubt": "Lo incierto que es esto lo muestra una segunda medición del mismo grupo: unos 0,5 mm a cerca de 120 dB, cuando la oscilación aún crecía. Este modelo llega al final a 1,1 mm. Eso equivale a 7 dB.",
+        "follow": "Una copa real suena más grave cuando oscila mucho: se midieron de 1 a 2 Hz menos. Es más que la anchura de la resonancia. En esta página el tono sigue a la nota; quien se quedara fijo en la nota inicial lo tendría más difícil.",
+        "left_out": "Se suponen un borde de 3 cm de radio, un cáliz de 6,7 cm de altura, un aliento de 10 s y, en la copa corriente, un arañazo de 15 µm. Se omiten la segunda nota, algo distinta, de una copa no del todo redonda, los arañazos que crecen al oscilar y cómo el tamaño y la altura del tono cambian lo bien que el sonido agarra la copa."
+      },
+      "sweet": {
+        "answer": "Sí, pero casi ninguna copa sirve. En este modelo, una voz de 105 dB lleva una copa corriente a solo una décima parte de lo que aguanta. Se supone para ello un arañazo de 15 µm. Si la pared es la mitad de gruesa y el arañazo del borde tiene 0,1 mm de profundidad, se rompe a los 8,4 s. Una sola de las dos cosas no basta.",
+        "swing": "Es como un columpio: bastan empujones pequeños si cada uno llega a tiempo. Aquí son unos 650 por segundo. Casi igual de importante es que la copa siga sonando mucho tiempo y pierda así poco de ellos.",
+        "record": "En 2005, el cantante de rock Jamie Vendera rompió una copa solo con su voz en el programa MythBusters; se midieron 105 dB. No se sabe dónde se midió; la página supone que junto a la copa. Según Scientific American, fue la primera prueba en vídeo. Lo intentó con doce copas hasta dar con la adecuada.",
+        "care": "No lo imite, por favor: saltan esquirlas y un ruido así daña el oído. El instituto estadounidense NIDCD da de 110 a 129 dBA para las sirenas y advierte de pérdida auditiva ya desde 85 dBA si la exposición es larga o repetida."
+      },
+      "symbols": {
+        "f": "nota de la copa",
+        "E": "módulo de Young del vidrio",
+        "rho": "densidad del vidrio",
+        "a": "grosor de la pared",
+        "R": "radio del borde",
+        "H": "altura del cáliz de grosor uniforme",
+        "k": "número de la forma del cáliz",
+        "A": "desviación del borde desde el reposo",
+        "Ainf": "desviación en la que se estabiliza",
+        "t": "tiempo desde el inicio del tono",
+        "tau": "tiempo en que el sonido cae al 37 %",
+        "Q": "calidad de la copa",
+        "df": "distancia del tono a la nota",
+        "i": "unidad imaginaria",
+        "A0": "desviación en la que se estabiliza justo en la nota",
+        "sigma": "tensión en la superficie de la pared",
+        "sigmaB": "tensión a la que se rompe el vidrio",
+        "K": "tenacidad de fractura del vidrio, 0,75 MPa·√m",
+        "c": "profundidad del arañazo",
+        "L": "nivel sonoro en la copa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glassbreak": {
+          "note": {
+            "title": "La nota de la copa: 650 Hz",
+            "setting": "La copa de la página: pared de 1 mm, radio de 3 cm.",
+            "reads": "La fórmula de la oscilación más grave de un cáliz, según A. P. French.",
+            "why": "Comprueba la nota con la que da el grupo de Glasgow para una copa así. No indica la altura del cáliz, de ahí un 0,4 % de diferencia."
+          },
+          "width": {
+            "title": "Así de estrecha es la resonancia",
+            "setting": "La copa de la página; el tono se desafina poco a poco.",
+            "reads": "La anchura de la resonancia es la nota dividida por la calidad.",
+            "why": "Comprueba con qué desvío queda aún la mitad de la potencia. El grupo da 0,25 Hz como típico de sus copas."
+          },
+          "ring": {
+            "title": "Cuánto sigue sonando: 1,5 s",
+            "setting": "La copa de la página, con calidad 3000.",
+            "reads": "El tiempo en que la oscilación cae al 37 %.",
+            "why": "Comprueba lo que sigue sonando con lo medido. Allí la nota era de unos 630 Hz, de ahí la pequeña diferencia."
+          },
+          "voice": {
+            "title": "La voz: una décima de la oscilación",
+            "setting": "105 dB en vez de 125 dB, la misma copa, justo en la nota.",
+            "reads": "20 dB menos son una décima de la presión sonora.",
+            "why": "Comprueba cómo cambia la oscilación con el volumen.",
+            "step": "10 dB menos son una décima de la potencia sonora; 20 dB, una centésima. La oscilación va con la raíz, es decir, una décima: 0,2 mm en vez de 2 mm."
+          },
+          "bend": {
+            "title": "El borde doblado: 100 MPa",
+            "setting": "Pared de 1 mm, 2 mm de oscilación de un extremo al otro.",
+            "reads": "Estiramiento por módulo de Young. La desviación desde el reposo es la mitad, 1 mm.",
+            "why": "Comprueba la fórmula de flexión con la propia curva.",
+            "step": "Se calcula la curvatura del óvalo donde más oscila, hacia fuera y hacia dentro, y se compara con la del círculo. Por medio grosor y por el módulo de Young da 100,4 MPa. La página omite los pequeños términos superiores."
+          },
+          "scratch": {
+            "title": "Decide el arañazo: 97 MPa",
+            "setting": "Un arañazo de 15 µm, 125 dB.",
+            "reads": "La tensión a la que avanza una grieta en el borde de una placa.",
+            "why": "Comprueba a qué tensión se rompe la copa de la página.",
+            "step": "La tenacidad de 0,75 MPa·√m procede de la oficina de normas de EE. UU.; el factor 1,122, de la fórmula de una grieta corta en un borde. Ambos juntos dan 97,4 MPa."
+          }
+        }
+      },
+      "symbols": {
+        "glassbreak_f": "nota de la copa",
+        "glassbreak_Q": "calidad de la copa",
+        "glassbreak_E": "módulo de Young, 60 GPa",
+        "glassbreak_rho": "densidad, 2700 kg/m³",
+        "glassbreak_a": "grosor de la pared",
+        "glassbreak_R": "radio del borde",
+        "glassbreak_H": "altura del cáliz de grosor uniforme",
+        "glassbreak_k": "número de la forma del cáliz",
+        "glassbreak_A": "desviación desde el reposo",
+        "glassbreak_width": "anchura de la resonancia",
+        "glassbreak_tau": "tiempo en que el sonido cae al 37 %",
+        "glassbreak_s": "oscilación de un extremo al otro, con los dos niveles",
+        "glassbreak_L": "los dos niveles sonoros",
+        "glassbreak_sigma": "tensión en la superficie de la pared",
+        "glassbreak_sigmaB": "tensión a la que se rompe el vidrio",
+        "glassbreak_K": "tenacidad de fractura del vidrio",
+        "glassbreak_c": "profundidad del arañazo"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gong": {
+      "view_sheet": "A struck steel sheet seen at an angle from above, with the beater",
+      "view_shares": "How the energy is spread over the sixteen modes",
+      "view_brightness": "Mean frequency since the stroke",
+      "view_strokes": "Mean frequency after three strokes of different strength",
+      "shares": {
+        "up": "Share of the energy",
+        "along": "Modes, in order of pitch",
+        "caption": "Filled: the latest reading. Outlined: the first after the stroke. High modes are those from ten times the lowest note."
+      },
+      "brightness": {
+        "up": "Mean frequency, Hz",
+        "along": "Time since the stroke",
+        "caption": "Each reading is averaged over a twentieth of a second."
+      },
+      "at": {
+        "stand": "A large, flat metal disc hangs in a frame: a tam-tam, the big gong of the orchestra. It is struck in the middle with a heavy, soft beater.",
+        "hear": "After a hard stroke there is first a dull, low thump. Within about a second it blooms into a bright, shimmering sound, although nobody strikes any more. After a gentle stroke little more than the low notes is heard.",
+        "twin": "Here you strike a flat steel sheet instead of the gong. It is only computed and stays silent. In return you see where the energy of the stroke goes."
+      },
+      "play": {
+        "title": "Strike the sheet",
+        "hint": "Strike once softly and once hard. Watch how fine the waves on the sheet become.",
+        "caption": "Slowed down ten times. The edge is held, the deflection is drawn fifteen times too large.",
+        "force": "Force of the stroke",
+        "force_hint": "The greatest force with which the beater pushes.",
+        "contact": "Time of contact",
+        "contact_hint": "A soft, heavy beater stays on the sheet for longer.",
+        "thickness": "Thickness of the sheet",
+        "thickness_hint": "At the same force a thinner sheet swings further.",
+        "first": "Mean frequency at first",
+        "now": "Mean frequency now",
+        "high": "Energy in high modes",
+        "energy": "Energy in the sheet",
+        "swing": "Largest swing, in sheet thicknesses",
+        "lowest": "Lowest note of the sheet",
+        "soft": "Soft",
+        "hard": "Hard",
+        "status": {
+          "wait": "The sheet is at rest. Strike it.",
+          "running": "The sheet is swinging.",
+          "early": "No reading yet: the stroke was only just now.",
+          "bloom": "It has bloomed: the mean frequency rose from {{first}} to {{now}} Hz.",
+          "little": "A little brighter: the mean frequency rose from {{first}} to {{now}} Hz.",
+          "plain": "No bloom: the mean frequency was {{first}} Hz at first and is {{now}} Hz now."
+        }
+      },
+      "sweet": {
+        "answer": "The sound gets brighter because energy moves from the low vibrations to the high ones. The beater mostly sets the low ones going. The high ones get their part only bit by bit, from the sheet itself.",
+        "caption": "Three strokes on the same sheet, 24 ms each. At 10 N the mean frequency stays low, at 80 N it rises to about four times its value in the first second.",
+        "why": "After a gentle stroke the sheet bends only a little, and each vibration keeps to itself. After a hard one the metal must stretch as well. The stretching depends on all vibrations at once, and so one sets the other going.",
+        "limit": "On this sheet the change lies between 35 and 60 N. That the bloom takes about a second here is due to the sheet and the stroke chosen. A large swing alone is not enough in this model: 120 N over 40 ms bend the sheet by six thicknesses, and it hardly gets brighter."
+      },
+      "model": {
+        "intro": "A sheet can vibrate in many ways. Each such way is called a mode and has a note of its own. A stroke exactly in the middle moves only the modes that look the same towards all four sides. This page computes sixteen of them.",
+        "notes": "The more half waves fit on the sheet, the higher the note. At a thickness of 1 mm the sixteen notes reach from 22 to 1061 Hz.",
+        "stretch": "As long as the sheet bends little, each mode vibrates by itself. When it bends by several thicknesses, the metal gets longer. It pulls back like a taut cloth.",
+        "coupled": "On the left stands each mode by itself, on the right the beater and the pull of the stretched metal. That pull contains products of three deflections. This is how low modes drive high ones.",
+        "ratio": "For the lowest mode alone: at a swing of 2.9 thicknesses the stretching pulls back as hard as the bending. At half that swing it is a quarter as much.",
+        "swings": "The soft stroke of 10 N moves the middle by at most 1.4 thicknesses, the hard one of 80 N by 5.3.",
+        "mean": "The mean frequency serves as a measure of brightness. Each note counts for as much as its mode has energy. The notes are those of a small swing, and the energy of the stretching is not counted. After a hard stroke the sheet at first swings faster than these notes say.",
+        "numbers": "After the hard stroke the mean frequency begins at 42 Hz and is above 160 Hz a second later. During this time the energy of the sheet keeps falling: from 254 mJ after a tenth of a second to 60 mJ after one second. So brighter does not mean more energy, but energy spread differently.",
+        "loss": "In the model all modes lose their vibration equally fast, down to a thousandth in 9.2 s. So the sound does not get brighter here because the low notes die away first.",
+        "real": "On a real tam-tam Legge and Fletcher measured in 1989 that the high notes really do build up after the stroke. They name two causes. One is the movement of energy that this page shows. The other: strong vibrations go over into fractions of their frequency, and even into chaos. A gong also has a dome, a rim, hammered bumps and many more modes.",
+        "chladni_link": "What single modes of a plate look like is shown by the sand here:"
+      },
+      "computed": {
+        "system": "The page computes a steel sheet of 60 by 40 cm from a study of gong sounds, with von Kármán’s equations for thin plates.",
+        "karman": "The first line is the motion of the sheet: inertia, bending and loss, then stretching and beater. The second says what tension in the metal a deflection creates.",
+        "step": "One time step: half a kick from stretching and beater, then each mode vibrates on by itself, then the second half kick. The middle part is exact.",
+        "reading": "The browser computes 12,000 such steps for a second of the sheet’s time. After a hard stroke a slightly different force changes the exact values at the end, but not the bloom.",
+        "left_out": "Left out are the shape of the gong, modes that are not symmetric, the air and the sound given off. Energy that arrives in the highest of the sixteen modes can go no further here. At a swing of several thicknesses the equations are at the edge of their range."
+      },
+      "symbols": {
+        "fmn": "note of the mode with m and n half waves",
+        "mn": "half waves along the two sides",
+        "ab": "sides of the sheet",
+        "h": "thickness of the sheet",
+        "D": "bending stiffness",
+        "rho": "density of the steel",
+        "qk": "deflection of mode k",
+        "omega": "angular frequency of mode k",
+        "gamma": "rate at which the vibration dies away",
+        "pk": "acceleration by the beater",
+        "Gamma": "how strongly modes i, j and l drive mode k",
+        "Fs": "pull back by stretching",
+        "Fb": "pull back by bending",
+        "w": "swing of the middle",
+        "fbar": "mean frequency",
+        "fk": "note of mode k",
+        "Ek": "energy of mode k",
+        "wxy": "deflection at every point",
+        "F": "stress function of the stretched metal",
+        "L": "product of the curvatures of two surfaces",
+        "P": "pressure of the beater",
+        "E": "Young’s modulus of the steel",
+        "vk": "speed of mode k",
+        "dt": "time step",
+        "ck": "acceleration by stretching, the sum from above",
+        "Rk": "damped vibration of mode k over one time step"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gong": {
+          "note": {
+            "title": "The lowest note: 21.65 Hz",
+            "setting": "The sheet 1 mm thick, struck softly with 1 N.",
+            "reads": "Stiffness, density and size of the sheet set its lowest note.",
+            "why": "Checks the notes of the sheet. By hand: half a wave along each side, with the study’s values."
+          },
+          "coupling": {
+            "title": "The coupling of the lowest mode: 20.034",
+            "setting": "The page’s starting sheet and stroke.",
+            "reads": "The number says how strongly stretching acts back on the lowest mode. Times the area cubed it has no unit.",
+            "why": "Checks the heart of the model against a published table. The page takes 25 terms for the stress, the study 625; that makes a difference of 0.2%."
+          },
+          "soft_swing": {
+            "title": "A very soft stroke: 0.154 thicknesses",
+            "setting": "1 N for 24 ms on the sheet of 1 mm.",
+            "reads": "Each mode by itself: the pushes of the beater are added up, and each goes on as a damped vibration.",
+            "why": "Checks the swing of the middle, worked out without any stretching.",
+            "step": "The source gives the course of the force, the notes and the loss. For a single damped mode the integral follows. The sixteen modes are added up at the middle. The small rest is the stretching."
+          },
+          "plain": {
+            "title": "The soft stroke stays dull: 21.8 Hz",
+            "setting": "1 N for 24 ms, half a second after the stroke.",
+            "reads": "The mean of the notes, each weighted by the energy of its mode.",
+            "why": "Checks that without noticeable stretching nothing gets brighter.",
+            "step": "If each mode vibrates by itself and all die away equally fast, the energy stays spread as the beater left it. That follows from the integral of the previous example."
+          },
+          "balance": {
+            "title": "The energy adds up: 198 mJ",
+            "setting": "80 N for 24 ms, a quarter of a second after the stroke.",
+            "reads": "The work of the beater, less what the damping of all modes takes away.",
+            "why": "Checks that stretching only moves energy about and creates none.",
+            "step": "Force times the speed of the middle is the power of the beater. Damping takes 2γM times the speed squared from each mode. Both are added up at every step and compared with the energy of motion, bending and stretching."
+          }
+        }
+      },
+      "symbols": {
+        "gong_f": "lowest note",
+        "gong_D": "bending stiffness",
+        "gong_rho": "density",
+        "gong_h": "thickness of the sheet",
+        "gong_ab": "sides of the sheet",
+        "gong_E": "Young’s modulus",
+        "gong_nu": "Poisson’s ratio",
+        "gong_Gammabar": "coupling without a unit",
+        "gong_Gamma": "coupling of the lowest mode to itself, as the study defines it",
+        "gong_qk": "deflection of mode k",
+        "gong_P": "force of the beater and its greatest value",
+        "gong_T": "time of contact",
+        "gong_M": "mass that vibrates in a mode",
+        "gong_dk": "angular frequency of the damped mode k",
+        "gong_gk": "damped vibration after a short push",
+        "gong_gamma": "rate at which the vibration dies away",
+        "gong_t": "times",
+        "gong_fbar": "mean frequency",
+        "gong_fk": "note of mode k",
+        "gong_Ek": "energy of mode k",
+        "gong_omega": "angular frequency of mode k",
+        "gong_W": "energy of the sheet",
+        "gong_v": "speed of the middle"
+      }
+    }
+  }
+}

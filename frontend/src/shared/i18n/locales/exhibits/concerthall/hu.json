@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "concerthall": {
+      "at": {
+        "hall": "Valaki egyszer tapsol a színpadon. Elsőként az egyenesen repülő hang ér Önhöz. Röviddel utána ugyanaz a taps megérkezik a falakról és a mennyezetről is, majd annyi visszaverődés követi, hogy utózengéssé olvadnak össze.",
+        "you": "Válasszon termet, vagy állítsa be maga a méretét, az utózengését és a helyét. Mely falak válaszolnak 80 ms-on belül? És hogyan vehető rá a hátsó fal, hogy visszhangot adjon? Itt semmi sem hallható, az oldal csak számol."
+      },
+      "view_hall": "Egy terem felülnézetben, a hang útjaival a színpadtól négy falon át az ülőhelyig, alatta oszlopok öt visszaverődés érkezéséről",
+      "view_width": "A két oldalfal késése a terem szélessége szerint",
+      "scene": {
+        "early": "korai",
+        "late": "késői",
+        "axis": "ms a közvetlen hang után"
+      },
+      "chart": {
+        "far": "távoli oldalfal",
+        "near": "közeli oldalfal",
+        "delay": "késés, ms",
+        "width": "a terem szélessége, m"
+      },
+      "sweet": {
+        "answer": "Ha későn jön, és egyedül kiemelkedik. Az első terem elején, 5 m-re a színpadtól a hátsó fal csak 218 ms után válaszol. A modellben ez mégsem visszhang: az ezután még érkező utózengés 17 dB-lel erősebb, és elfedi. Csak akkor emelkedik ki, ha egy ívelt fal összegyűjti a hangot. Vagy ha a termet erősen csillapítják: ha már csak 0,6 s-ig zeng, túl kevés utózengés marad, amely elfedné. Ha közben a hátsó fal kemény marad, ugyanabból a sík falból visszhang lesz.",
+        "sides": "A keskeny teremnek van egy előnye: az oldalfalai korán válaszolnak. Az első teremben a távoli fal 28 ms után érkezik. Ha a terem 38 m széles volna, több mint 80 ms után érkezne.",
+        "caption": "Mennyire későn válaszolnak az oldalfalak, ha az első termet szélesítjük, és 20 m-re ülünk a színpadtól. A pontok a termet mutatják, ahogy van; a színes sávban a visszaverődés korai.",
+        "same": "A C₈₀ tisztaság ebből semmit sem vesz észre: a keskeny teremben −0,4 dB, a szélesben 0,1 dB. Csak azt számolja, mikor jön a hang, azt nem, hogy honnan. Pedig az oldalról érkező korai hang szélesebbnek mutatja a hangforrást, és ezt a jó termekben döntőnek tartják. A szakemberek ezért külön számmal mérik, amelyet ez az oldal nem számol ki."
+      },
+      "model": {
+        "walls": "A hang egy másodperc alatt 343 m-t tesz meg. A falon át vezető út hosszabb az egyenesnél, ezért a visszaverődés később érkezik, és mivel a hang útközben szétoszlik, halkabb is.",
+        "delay": "Ennyivel később érkezik egy visszaverődés: a kerülő osztva a hangsebességgel. 80 ms 27,4 m kerülő.",
+        "early": "Azok a pontok, amelyeken át a kerülő pontosan 27,4 m, egy ellipszisen fekszenek a színpad és az ülőhely körül; a rajzon szaggatott vonal jelöli. Az a fal, amely belenyúlik, korán válaszol.",
+        "late": "Zenénél a fül alig választja el a közvetlen hangtól azt, ami korán jön; ettől teltebb a hangzás. A késői hang ettől még nem rossz: a sok sűrű visszaverődésből lesz az utózengés, amely körülöleli az embert. Egy jó teremnek mindkettőre szüksége van.",
+        "clarity": "A tisztaság a kettőt hasonlítja össze: az első 80 ms hangját, a közvetlent is beleértve, minden későbbivel. 0 dB-nél egyforma erősek. Hangversenytermekhez Michael Barron akusztikus −2 és +2 dB közötti értéket ajánl.",
+        "eighty": "A 80 ms nem éles határ a fülben. Megállapodás, használható átlag zenekari zenéhez. Beszédnél már nagyjából 50 ms-tól hallani visszhangot, zenénél nagyjából 100 ms-tól.",
+        "albert": "Híres visszhangja volt a londoni Royal Albert Hallnak: nagy, ívelt kupolája összegyűjtötte a hangot, és nagyjából 170 ms-mal később dobta vissza, 58 m kerülő után. Hangelnyelő anyag és 134 felfüggesztett tányér nagyrészt megszüntette.",
+        "to_precedence": "Két egyforma hang röviddel egymás után, és amit a fül kihoz belőlük:",
+        "to_reverb": "Meddig zeng egy tér, és miért:",
+        "to_echo": "Egy visszhang, amely tényleg későn jön:"
+      },
+      "computed": {
+        "mirror": "A sík fal úgy veri vissza a hangot, mintha a színpad mögötte lévő tükörképéből jönne. A visszaverődés útja ezért egyenes vonal ettől a tükörképtől az ülőhelyig. Az oldal négy fal és a mennyezet első visszaverődését számolja ki, doboz alakú teremben.",
+        "barron": "A korai és a késői hang Barron képletei szerint, a 10 m-re mért közvetlen hanghoz képest. Csak a térfogat, az utózengési idő és a távolság kell hozzájuk. 19 terem 212 mérésénél az ezekből kapott tisztaság négyzetes átlagban 1,4 dB-lel tért el.",
+        "stands_out": "Fent egy visszaverődés szintje, lent a t idő után még érkező utózengés, mindkettő a közvetlen hanghoz képest. Az utózengési idő alatt 60 dB-t esik. Barron kerekített 1,11-es számából 60,3 dB lesz, és az oldal ezzel számol.",
+        "own_rule": "Ez az oldal azt a visszaverődést nevezi visszhangnak, amely legalább 100 ms-mal a közvetlen hang után jön, és erősebb minden ezután még érkező utózengésnél. A 100 ms a zenénél szokásos irányérték. A második feltételt ez az oldal szabta meg, nem mért érték.",
+        "good": "Hogy mi szól jól, azt egyik szám sem mondja meg egymagában. Barron talált olyan hallgatókat, akik a sok utózengést kedvelik, másokat, akik a közelséget keresik, és megint másokat, akiknek a tisztaság a legfontosabb.",
+        "left_out": "Nincs a modellben: a padló és az ülések, az erkélyek, a több falon át érkező visszaverődések külön oszlopként, amit az öt felület elnyel, a mély és a magas hangok, és hogy merre sugároznak a hangszerek. Ha a hátsó fal összegyűjti a hangot, az sem a tisztaságba, sem a hangerőbe nem számít bele."
+      },
+      "symbols": {
+        "ti": "a visszaverődés késése",
+        "ri": "a visszaverődés útja",
+        "r": "egyenes út a színpadtól az ülőhelyig",
+        "c": "hangsebesség, 343 m/s",
+        "C80": "tisztaság",
+        "d": "közvetlen hang, a 10 m-re mérthez képest",
+        "er": "visszaverődések 80 ms-ig, ugyanígy mérve",
+        "l": "hang 80 ms után, ugyanígy mérve",
+        "lg": "tízes alapú logaritmus",
+        "e": "az összes visszaverődés együtt",
+        "T": "utózengési idő, amíg a hang 60 dB-t esik",
+        "V": "a terem térfogata",
+        "Li": "a visszaverődés szintje a közvetlen hanghoz képest",
+        "g": "összegyűjtés, csak a hátsó falnál",
+        "N": "a még érkező utózengés a közvetlen hanghoz képest",
+        "t": "a közvetlen hang óta eltelt idő"
+      },
+      "play": {
+        "title": "A terem",
+        "hint": "Egy taps a színpadon, 25-szörösen lassítva.",
+        "narrow": "Keskeny terem",
+        "chamber": "Kamaraterem",
+        "wide": "Széles terem",
+        "curved": "Ívelt hátsó fal",
+        "damped": "Csillapított terem",
+        "caption": "Fent a terem felülnézetben: balra a pont a színpad, a gyűrű az Ön helye. A szaggatott ellipszisen belül a hang 80 ms-on belül visszaér. Lent, hogy mi mikor érkezik, a táblázat számaival; a mennyezet, az 5-ös szám, hiányzik az alaprajzról. A 0-nál álló vastag oszlop a közvetlen hang, a szürke terület a még érkező utózengés.",
+        "seat_m": "Hely a színpadtól",
+        "seat_m_hint": "Távolság a színpadtól a terem hosszában. A hely a szélesség hatodával esik a középvonal mellé.",
+        "width_m": "Szélesség",
+        "width_m_hint": "Oldalfaltól oldalfalig. Az első terem akkora, mint a bécsi Musikverein nagyterme.",
+        "length_m": "Hosszúság",
+        "length_m_hint": "A színpad mögötti faltól a hátsó falig. Az utolsó hely 2 m-re van a hátsó faltól.",
+        "height_m": "Magasság",
+        "height_m_hint": "A padlótól a mennyezetig. A színpad és a fül 1,2 m-re van a padlótól.",
+        "reverb_s": "Utózengési idő",
+        "reverb_s_hint": "Ennyi idő alatt esik a hang 60 dB-t. Hangversenytermekhez Barron 1,8 és 2,2 s közötti értéket ajánl.",
+        "focus_db": "A hátsó fal összegyűjtése",
+        "focus_db_hint": "0 dB a sík fal. Az ívelt fal összegyűjti a hangot, és a visszaverődése ennyivel erősebb.",
+        "clarity": "C₈₀ tisztaság",
+        "clarity_note": "Ajánlott: −2 és +2 dB között.",
+        "early": "Korai hang",
+        "early_note": "Az első 80 ms része az összes hangban.",
+        "strength": "G hangerő",
+        "strength_note": "A 10 m-re mért közvetlen hanghoz képest; 0 dB fölött ajánlott.",
+        "loner": "Késői visszaverődés",
+        "loner_note": "A legfeltűnőbb 100 ms után, a még érkező utózengéshez képest. 0 dB fölött: visszhang.",
+        "table": {
+          "wall": "Fal",
+          "counts": "minek számít"
+        },
+        "walls": {
+          "front": "elülső fal",
+          "near": "közeli oldal",
+          "far": "távoli oldal",
+          "back": "hátsó fal",
+          "ceiling": "mennyezet"
+        },
+        "kinds": {
+          "early": "korai",
+          "late": "késői",
+          "echo": "visszhang"
+        },
+        "status": {
+          "echo": "Visszhang: {{wall}}, {{ms}} ms a közvetlen hang után, és erősebb minden ezután még érkező utózengésnél.",
+          "blurred": "Az utózengés a túlsúlyos: a tisztaság az ajánlott −2 dB alatt van.",
+          "balanced": "Kiegyensúlyozott: a tisztaság −2 és +2 dB között van, ahogy hangversenytermekhez ajánlják.",
+          "clear": "Nagyon tiszta: a tisztaság +2 dB fölött van. A korai hang a túlsúlyos, az utózengés kevésbé ölel körül."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "concerthall": {
+          "albert": {
+            "title": "Royal Albert Hall: 17 m-től 0 dB alatt",
+            "setting": "86 650 m³-es terem 2,4 s utózengéssel, a hely 17 m-re a színpadtól.",
+            "reads": "Ebben a távolságban az összes hang együtt olyan erős, mint a közvetlen 10 m-re.",
+            "why": "A hangerőt ellenőrzi azon a helyen, amelyet Barron az elméletéhez megnevez. Egész métert ad meg, ezért 3 % az engedett eltérés."
+          },
+          "forty": {
+            "title": "0 dB 40 m távolságban",
+            "setting": "30 000 m³-es terem 2 s utózengéssel, a hely 40 m-re a színpadtól.",
+            "reads": "Barron határa a szükséges hangerőre 40 m-nél éri el a 0 dB-t.",
+            "why": "A távolsággal való esést ellenőrzi messze hátul. Mindenütt egyforma erős utózengéssel 3,3 dB jönne ki."
+          },
+          "decay": {
+            "title": "10 dB az első 330 ms-ban",
+            "setting": "Az első terem 2 s utózengéssel.",
+            "reads": "2 s utózengésnél 330 ms alatt 10 dB az esés.",
+            "why": "Azt ellenőrzi, milyen gyorsan süllyed az utózengés a rajzon. A forrás kerekít, ezért 2 % az engedett eltérés."
+          },
+          "clarity": {
+            "title": "Tisztaság 20 m távolságban",
+            "setting": "16 000 m³-es terem 2 s utózengéssel, a hely 20 m-re a színpadtól.",
+            "reads": "A korai hang osztva a késővel, szintként; itt kézzel számolva Barron képleteiből.",
+            "why": "Azt ellenőrzi, hogy a közvetlen hang a koraihoz számít. Nélküle −1,3 dB volna."
+          },
+          "ceiling": {
+            "title": "A mennyezet 26 ms után válaszol",
+            "setting": "A mennyezet 10,5 m-rel a fülek fölött, a hely 20 m-re a színpadtól.",
+            "reads": "A mennyezeten át vezető út olyan hosszú, mint az egyenes a fölötte lévő tükörképig; ebből levonjuk a közvetlen utat.",
+            "why": "A tükörképet ellenőrzi. Aki a magasságot csak egyszer veszi, 7,5 ms-ot kap.",
+            "step": "A források a tükörképet és a visszaverődés törvényét adják meg, ezt az utat nem. A tükörkép 21 m-rel van a fülek fölött. 20 m és 21 m egy derékszögű háromszög rövid oldalai, a hosszú 29 m. A kerülő tehát 9 m, osztva 343 m/s-mal."
+          },
+          "ellipse": {
+            "title": "Ilyen széles az ellipszis",
+            "setting": "A hely 20 m-re a színpadtól.",
+            "reads": "Annak az ellipszisnek a fél szélessége, amelyben minden visszaverődés korai.",
+            "why": "A rajz szaggatott vonalát ellenőrzi. Aki a 80 ms-ot a teljes útnak veszi a kerülő helyett, csak 9,4 m-t kap.",
+            "step": "A színpad és az ülőhely a két fókusz. Az ellipszisen a peremen át vezető út mindenütt egyforma hosszú: 20 m meg 343 m/s szorozva 0,08 s-mal. A legszélesebb helyen a két fele egyenlő, és Pitagorasz tétele megadja a fél szélességet."
+          }
+        }
+      },
+      "symbols": {
+        "concerthall_r": "egyenes út a színpadtól az ülőhelyig",
+        "concerthall_T": "utózengési idő",
+        "concerthall_V": "a terem térfogata",
+        "concerthall_G": "hangerő a 10 m-re mért közvetlen hanghoz képest",
+        "concerthall_lg": "tízes alapú logaritmus",
+        "concerthall_c": "hangsebesség, 343 m/s",
+        "concerthall_N": "a még érkező utózengés",
+        "concerthall_C80": "tisztaság",
+        "concerthall_d": "közvetlen hang",
+        "concerthall_er": "visszaverődések 80 ms-ig",
+        "concerthall_l": "hang 80 ms után",
+        "concerthall_t": "a visszaverődés késése",
+        "concerthall_h": "a mennyezet magassága a fülek fölött",
+        "concerthall_b": "az ellipszis fél szélessége",
+        "concerthall_a": "az ellipszis fél hosszúsága"
+      }
+    }
+  }
+}

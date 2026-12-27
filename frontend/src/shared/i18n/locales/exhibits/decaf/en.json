@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "decaf": {
+      "at": {
+        "plant": "A pressure tank full of green coffee beans, swollen in steam and not yet roasted. Carbon dioxide streams through, the same gas as in fizzy water, but squeezed to hundreds of times the pressure of the air. It takes caffeine along and hands it over to water in the tower beside it.",
+        "play": "Watch the orange dots move from the beans into the water. Then take pressure away: how long does it take at 200 bar, and how long at 100?"
+      },
+      "view_plant": "On the left a tank of coffee beans, on the right a wash tower with water at its foot; two pipes join them into a loop",
+      "view_time": "The caffeine left in the beans over 24 hours, with a dashed line at the aim",
+      "view_pressure": "Two curves over the pressure: the gas's density rises early, the caffeine it carries later and more steeply",
+      "view_dissolve": "Seven measured points and a rising curve: caffeine in a kilogram of carbon dioxide over the gas's density",
+      "view_wash": "Two bars: the water takes nearly all the caffeine and hardly any of what else was dissolved",
+      "drawn": {
+        "beans": "beans",
+        "water": "water",
+        "share": "{{share}}% of the caffeine",
+        "caffeine": "caffeine",
+        "other": "everything else dissolved in the gas"
+      },
+      "chart": {
+        "hours": "time, hours",
+        "left": "caffeine in the beans, %",
+        "beans": "still in the beans",
+        "aim": "aim: 3% left",
+        "time_caption": "In every hour the same share of what is still there goes. The dot shows the time in the tank.",
+        "pressure": "pressure, bar",
+        "compared": "compared with 350 bar, %",
+        "density": "density of the gas",
+        "carried": "caffeine it carries in the model",
+        "critical": "critical pressure, 74 bar",
+        "pressure_caption": "Carbon dioxide at 85 °C, calculated. Both curves are measured against their value at 350 bar.",
+        "density_axis": "density, kg/m³",
+        "grams": "caffeine, g per kg of gas",
+        "measured": "measured",
+        "fitted": "curve through the points",
+        "dissolve_caption": "Pure caffeine in carbon dioxide at 40 °C and 100 to 300 bar, measured by Burgos-Solórzano, Brennecke and Stadtherr.",
+        "wash_caption": "What the water took out of the gas, from the readings in a patent of 1989. The dashed frame is all that was dissolved."
+      },
+      "play": {
+        "title": "Set the pressure",
+        "hint": "One second is two hours in the tank. As soon as you move a slider, fresh beans go in.",
+        "caption": "Every orange dot in beans and water is one eightieth of the caffeine; in truth it is white. The more grey dots, the denser the gas. At the top it flows to the tower with caffeine, at the bottom it comes back washed.",
+        "pressure": "Pressure in the tank",
+        "pressure_hint": "The tank always stays at 85 °C. The air around us presses with about 1 bar.",
+        "flow": "Gas per hour",
+        "flow_hint": "So many kilograms of carbon dioxide pass one kilogram of coffee every hour. It is the same gas again and again.",
+        "density_tile": "Density of the gas",
+        "most_tile": "Caffeine a kg of gas carries at most",
+        "half_tile": "Half is out after",
+        "goal_tile": "97% is out after",
+        "goal_kg_tile": "Gas that passes for it",
+        "counter_tile": "Gas if the beans move against it",
+        "per_coffee": "for one kg of coffee",
+        "status": {
+          "done": "In this model 97% of the caffeine is out after {{hours}} hours.",
+          "slow": "A day is too short for this gas: in the model 97% would be out only after some {{hours}} hours.",
+          "gas": "Below 74 bar the carbon dioxide is an ordinary gas and carries almost nothing: 97% would take some {{hours}} hours in the model."
+        }
+      },
+      "model": {
+        "intro": "How does the caffeine get out of the coffee? It dissolves in strongly squeezed carbon dioxide, which creeps through the swollen beans as a gas and yet is dense enough to dissolve things as a liquid does. Water then washes the caffeine out of the gas, and the gas goes back to the beans. This is one of several processes; others work with water, ethyl acetate or dichloromethane.",
+        "critical": "Above 31 °C carbon dioxide cannot be made liquid, however hard it is squeezed. It does not boil and forms no drops, it only grows steadily denser. If the pressure is above 74 bar as well, it is called supercritical. At 85 °C and 250 bar it reaches 637 kg/m³ in the model, nearly two thirds of the density of water.",
+        "to_condensing": "What happens below that temperature:",
+        "power": "The denser the gas, the more caffeine every kilogram of it carries, and a great deal more: at 40 °C the amount grows about as the density to the power of 4.41. By this rule twice the density means some 21 times the caffeine. This page worked the exponent out from seven measured points.",
+        "beans": "Inside a bean the water holds on to the caffeine much harder than the gas does. A patent of 1989 gives the ratio as 0.026 at 85 °C and 250 bar: with 1.08% of caffeine in the beans, a kilogram of gas carries at most 281 mg. That is why it has to go round so often.",
+        "halves": "The less caffeine there is left, the less the gas takes along. So the same share goes in equal times: as the page opens, half in 2.5 hours and 97% in 12.7.",
+        "counter": "In the tank the gas soon meets beans that are almost empty, and stays almost empty itself. It is better to let the beans move against the gas: then it always leaves from the freshest ones. For 97% the model needs 53 kg of gas for a kilogram of coffee at 250 bar instead of 190 kg. The patent's plant used about 50 kg.",
+        "to_counter": "The same principle keeps ducks warm:",
+        "charcoal": "Instead of water, activated charcoal can clean the gas, or the pressure is lowered: then the gas grows thin and lets the caffeine drop.",
+        "to_charcoal": "Why charcoal holds so much:"
+      },
+      "computed": {
+        "state": "The density comes from Peng and Robinson's equation. From the pressure the particles exert in little room it takes away what their attraction amounts to. At 85 °C it is at most 6% off NIST's table up to 350 bar.",
+        "assumed": "The value 0.026 holds only for 85 °C and 250 bar. That it changes with the density as it does for pure caffeine at 40 °C is an assumption of this page. Below about 245 bar, moreover, the gas here is thinner than at any measured point: the long times there extend the rule and are no measurement.",
+        "scatter": "Between water and gas there are measurements, and they scatter widely. From 190 to 280 bar the share in the gas rose 2.9-fold at 80 °C, 2.4-fold at 60 °C and not at all at 50 °C. The model gives 3.4, 2.3 and 1.9. In real beans the pressure may therefore matter less than here.",
+        "left_out": "The model also takes it that the gas leaves the tank 71% full. That much was measured in the patent's plant; how long the caffeine takes to get through the bean is contained in this number alone. Left out are the steaming, the drying, and that the washed gas still holds a little caffeine.",
+        "patent": "An earlier patent gives 5 to 30 hours for 120 to 180 atm. With the stream the page opens with, the model needs far longer: 41 hours at 180 atm and 437 at 120. Part of this is the temperature, as the patent works at 40 to 80 °C, where the gas is denser than at 85. But it may also mean that the model makes the pressure count too much."
+      },
+      "sweet": {
+        "dense": "The pressure is the switch. From 100 to 250 bar the gas becomes almost three times as dense in this model, yet it carries some 120 times as much caffeine. Squeeze it and it dissolves; release it and it lets go.",
+        "taste": "And the taste? The gas is choosy only in part: in the patent's plant it carried 348 mg of other substances per kilogram beside 200 mg of caffeine. It is the water that is choosy. It took 91% of the caffeine out of the gas and only 5% of the rest.",
+        "full": "So the gas comes back to the beans without caffeine but laden with the other substances. It is already full of those and, by the patent, fetches hardly any more. The inventors' tasters found such coffee better than one whose gas had been cleaned completely with charcoal. It does not become quite free of caffeine: with 3% left, 1.08% of caffeine becomes 0.03%. By Pietsch's account, Europe allows at most 0.1% of the dry beans."
+      },
+      "symbols": {
+        "c": "caffeine in a kilogram of gas",
+        "c0": "caffeine in a kilogram of gas at the density compared with",
+        "rho": "density of the gas",
+        "rho0": "density compared with",
+        "m": "caffeine in the beans",
+        "t": "time",
+        "eta": "filling: how full the gas leaves the tank, 0.71",
+        "K": "ratio of the caffeine's share in the gas to that in the beans",
+        "q": "kilograms of gas an hour for a kilogram of coffee",
+        "half": "time in which half goes",
+        "p": "pressure",
+        "T": "temperature, counted from −273.15 °C",
+        "v": "room that a mole of the gas takes up",
+        "R": "gas constant",
+        "a": "measure of the particles' attraction, which falls with the temperature",
+        "b": "room that a mole's particles need themselves"
+      }
+    },
+    "checks": {
+      "cases": {
+        "decaf": {
+          "density": {
+            "title": "How dense the gas is",
+            "setting": "250 bar, 85 °C.",
+            "reads": "NIST, data for carbon dioxide at 85 °C and 250 bar: 660.98 kg/m³.",
+            "why": "Tests the equation for the density. It is 3.7% too low here, which is usual for dense gases."
+          },
+          "load": {
+            "title": "What a kilogram of gas carries",
+            "setting": "250 bar, 85 °C, beans with 1.08% of caffeine.",
+            "reads": "Patent US 4,820,537, example 1: at most about 280 ppm of caffeine in the gas, which is 280 mg per kilogram.",
+            "why": "Tests that the page applies the ratio 0.026 as the patent does."
+          },
+          "counter": {
+            "title": "Gas against the stream of beans",
+            "setting": "250 bar, 85 °C, 97% of the caffeine is to go.",
+            "reads": "Patent US 4,820,537, example 1: about 50 kg of carbon dioxide for a kilogram of coffee, at least 97% removed.",
+            "why": "Tests the caffeine's balance on a real plant. That its gas was 71% full the page takes from the same patent."
+          },
+          "purity": {
+            "title": "What the water fetches",
+            "setting": "The readings at the wash tower, whatever the page's pressure.",
+            "reads": "Patent US 4,820,537, example 2: the caffeine gained is about 88% pure.",
+            "why": "Tests the page's bars: the readings before and after the tower give 92%. They are rounded."
+          },
+          "pressure": {
+            "title": "More pressure, more caffeine in the gas",
+            "setting": "80 °C, 280 against 190 bar, between water and gas.",
+            "reads": "Pietsch (2018), figure 8, read off: 0.0444 at 28 MPa, 0.0155 at 19 MPa, so 2.9-fold.",
+            "why": "Tests the page's least certain assumption. The model gives 18% more, and at other temperatures the readings scatter more widely."
+          },
+          "hours": {
+            "title": "The hours to the aim",
+            "setting": "250 bar, 15 kg of gas an hour.",
+            "reads": "From the balance: in every short time the gas takes 0.71 times 0.026 times 15 of what is left per hour.",
+            "why": "Tests the formula with the logarithm against a sum over 4000 small steps.",
+            "step": "Peker and others calculate with a flow in proportion to what is left. The way from 100% to 3% is cut into steps, the time of each is worked out, and they are added up."
+          }
+        }
+      },
+      "symbols": {
+        "decaf_rho": "density of the gas",
+        "decaf_p": "pressure",
+        "decaf_T": "temperature",
+        "decaf_K": "ratio of the caffeine's share in the gas to that in the beans",
+        "decaf_eta": "filling: how full the gas leaves the tank",
+        "decaf_y": "caffeine in the gas, at most",
+        "decaf_x": "caffeine in the beans",
+        "decaf_G": "gas for a kilogram of coffee",
+        "decaf_P": "purity of the caffeine",
+        "decaf_dy": "caffeine the water takes out of the gas",
+        "decaf_dz": "other substances the water takes out of the gas",
+        "decaf_K_p": "ratio of the caffeine's share in the gas to that in the water, at 280 and at 190 bar",
+        "decaf_rho_p": "density of the gas at 280 and at 190 bar",
+        "decaf_t": "time until 3% is left",
+        "decaf_s": "caffeine left, as a share",
+        "decaf_q": "kilograms of gas an hour for a kilogram of coffee"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "docking": {
+      "at": {
+        "ship": "Una nave vuela 5 km por detrás de una estación espacial, en la misma órbita e igual de rápido. En una carretera estaría claro qué hacer: acelerar. Aquí dispone para ello de cuatro pequeños empujones: hacia delante, hacia atrás, alejándose de la Tierra y acercándose a ella.",
+        "page": "Entre medias, la nave y la estación giran alrededor de la Tierra sin propulsión. Empuje primero hacia delante y espere una vuelta. Todo en esta página está calculado, y la órbita de la estación se toma como un círculo exacto."
+      },
+      "view_scene": "El camino de la nave visto desde la estación: delante es a la derecha, la Tierra está abajo",
+      "view_chart": "Diagrama: cuánto se acerca la nave en la primera media hora, empujada hacia delante y frenada",
+      "drawing": {
+        "flight": "sentido de vuelo →",
+        "lap": "vuelta {{laps}}",
+        "earth": "hacia la Tierra ↓",
+        "start": "inicio",
+        "station": "estación",
+        "ship": "nave"
+      },
+      "chart": {
+        "nearer": "más cerca que al principio (m)",
+        "minutes": "minutos tras el empujón",
+        "braked": "frenada",
+        "forwards": "empujada hacia delante",
+        "caption": "La primera media hora tras un empujón de 0,3 m/s a 400 km de altura. El anillo marca cuándo ambas naves vuelven a estar tan lejos como al principio."
+      },
+      "play": {
+        "title": "Alcanzar la estación",
+        "hint": "Empuje la nave tantas veces como quiera. Una vuelta a la Tierra dura aquí 20 segundos. Puede detener el vuelo o ajustar el tiempo a mano.",
+        "caption": "La imagen vuela junto con la estación, por eso esta no se mueve. Delante es a la derecha, la Tierra está abajo. Las flechas muestran dónde y hacia dónde se empujó. La escala es la misma en ambas direcciones y cambia con el camino; la nave y la estación están dibujadas demasiado grandes.",
+        "push_ahead": "Adelante",
+        "push_back": "Frenar",
+        "push_up": "Arriba",
+        "push_down": "Abajo",
+        "stop": "Parar junto a la estación",
+        "laps": "Llegar tras estas vueltas",
+        "fit": "Frenar lo justo",
+        "push": "Fuerza de un empujón",
+        "push_hint": "Lo que cambia la velocidad de la nave con un empujón. Vale para el próximo.",
+        "time": "Tiempo desde el primer empujón",
+        "time_hint": "Si retrocede y vuelve a empujar, los empujones posteriores se pierden.",
+        "gap": "Distancia al principio",
+        "gap_hint": "Lo que la nave va por detrás de la estación. Un cambio empieza el vuelo de nuevo.",
+        "height": "Altura de la estación",
+        "height_hint": "Sobre el suelo. Cuanto más alta, más dura una vuelta. Un cambio empieza el vuelo de nuevo.",
+        "ahead_tile": "Delante de la estación (menos: detrás)",
+        "up_tile": "Encima de la estación (menos: debajo)",
+        "speed_tile": "Velocidad respecto a la estación",
+        "spent_tile": "Empujado hasta ahora",
+        "brake_tile": "Frenado justo",
+        "both_tile": "… con el empujón para parar",
+        "hurry_tile": "Llegar en 10 minutos, ambos empujones",
+        "lap_tile": "Una vuelta",
+        "status": {
+          "waiting": "La nave vuela {{gap}} km por detrás de la estación. Sin empujón, la distancia no cambia.",
+          "there": "Ha llegado, tras {{min}} minutos: la nave está a menos de 50 m de la estación y se mueve a {{v}} m/s respecto a ella. Solo falta parar.",
+          "moored": "Conseguido: la nave vuela junto a la estación.",
+          "over": "Tras {{laps}} vueltas, la nave está a {{km}} km de la estación. Aquí termina el vuelo.",
+          "past": "La nave está ahora por delante de la estación.",
+          "same": "La nave está tan lejos como al principio.",
+          "nearer_above": "La nave está más cerca que al principio y más alta que la estación.",
+          "nearer_below": "La nave está más cerca que al principio y más baja que la estación.",
+          "farther_above": "La nave está más lejos que al principio y más alta que la estación.",
+          "farther_below": "La nave está más lejos que al principio y más baja que la estación.",
+          "nearer_level": "La nave está más cerca que al principio y a la misma altura que la estación.",
+          "farther_level": "La nave está más lejos que al principio y a la misma altura que la estación."
+        }
+      },
+      "model": {
+        "intro": "En órbita, la velocidad y la altura van unidas. Un empujón hacia delante eleva la órbita, y en la órbita más alta una vuelta dura más: la nave se queda atrás. Frenar baja la órbita, la vuelta se acorta y la nave recupera terreno. Tras cada vuelta vuelve a pasar por el lugar del empujón, solo que antes o después que la estación.",
+        "shift": "Esto es lo que un empujón desplaza la nave en cada vuelta. El signo menos es toda la sorpresa: empujada hacia delante, se queda atrás.",
+        "numbers": "A 400 km de altura, una vuelta dura 92,6 minutos. Un empujón de 0,3 m/s hacia delante, más lento que un paseo, cuesta en ese tiempo 5,0 km. De 5 km de distancia se pasa a 10.",
+        "brake": "Así de fuerte hay que frenar para recuperar la distancia en una, dos o tres vueltas. Para 5 km en una vuelta son 0,30 m/s, en tres vueltas 0,10 m/s. La paciencia ahorra combustible.",
+        "height": "Esto es lo que la nave queda por encima o por debajo de la estación tras media vuelta. Con 0,3 m/s son 1061 m.",
+        "front": "Por el camino, la nave frenada pasa por debajo de la estación, se le adelanta 127 m y luego vuelve hacia ella por delante. Allí necesita un segundo empujón, igual de fuerte y hacia delante. Entre los dos suman 0,60 m/s.",
+        "motion": "Así se mueve la nave vista desde la estación. La que sube se desvía hacia atrás; la que se retrasa, baja; y la que está más alta es llevada aún más arriba. Son las ecuaciones de Clohessy y Wiltshire, de 1960.",
+        "updown": "Un empujón que aleja de la Tierra tampoco ayuda: con 0,3 m/s, tras media vuelta la nave está algo más de un kilómetro más atrás, y tras una vuelta entera, donde estaba. Un empujón hacia la Tierra la acerca durante media vuelta y luego la devuelve.",
+        "hurry": "Con mucha fuerza también se puede ir más deprisa. Para cubrir los 5 km en 10 minutos, los dos empujones suman 17,6 m/s, 29 veces más que para el camino en una vuelta, y hay que apuntar en diagonal hacia abajo.",
+        "real": "Las naves de verdad no llegan con dos empujones. Se lanzan a una órbita más baja, recuperan allí el terreno y al final se acercan en muchos pasos pequeños y vigilados. Este juego tampoco conoce el acoplamiento: aquí se considera que ha llegado quien está a menos de 50 m.",
+        "orbit": "Por qué algo lo bastante rápido cae alrededor de la Tierra:",
+        "weightless": "Por qué en la estación todo flota:",
+        "slingshot": "Dónde una sonda gana velocidad sin combustible:"
+      },
+      "symbols": {
+        "ds": "desplazamiento a lo largo de la órbita en una vuelta, positivo hacia delante",
+        "T": "duración de una vuelta",
+        "dv": "empujón a lo largo de la órbita, positivo hacia delante",
+        "brake": "fuerza del frenado",
+        "L": "distancia por detrás de la estación al principio",
+        "k": "número de vueltas",
+        "h_half": "altura sobre la estación tras media vuelta, negativa por debajo",
+        "n": "velocidad angular de la estación, 2π entre la duración de una vuelta",
+        "s": "lugar a lo largo de la órbita, contado desde la estación hacia delante",
+        "h": "altura sobre la estación",
+        "t": "tiempo desde el empujón"
+      },
+      "computed": {
+        "closed": "Las dos ecuaciones del movimiento tienen una solución ya hecha. Por eso, entre dos empujones no se sigue nada paso a paso: el lugar y la velocidad en cada momento se obtienen directamente del lugar y la velocidad tras el último empujón.",
+        "push": "Esta es la solución para un solo empujón a lo largo de la órbita. La parte con el seno va y viene en cada vuelta, la parte con 3nt crece sin parar. Y gana.",
+        "steps": "Cada nuevo empujón cambia solo la velocidad, y la solución vuelve a empezar desde allí. Si la nave llega, la página lo comprueba segundo a segundo, durante un máximo de 5 vueltas.",
+        "left_out": "Las ecuaciones valen para distancias pequeñas frente a la órbita. Como prueba se calcularon la nave y la estación por separado alrededor de la Tierra: con 5 km de distancia, los dos cálculos difieren menos de 1 m en una vuelta; con 20 km, menos de 15 m. Se han omitido los restos de aire, el abultamiento de la Tierra y las naves cuya órbita está inclinada respecto a la de la estación."
+      },
+      "sweet": {
+        "why": "El truco es no pensar en el camino, sino en el reloj. La nave no tiene que ser más rápida que la estación, sino dar la vuelta antes. Para ello cede velocidad: frena, baja y consigue una vuelta más corta.",
+        "shorter": "Se trata de muy poco. Tras frenar 0,30 m/s, la órbita queda de media 531 m más baja y la vuelta dura 0,65 segundos menos. Pero la estación recorre 7,67 km cada segundo, y en esos 0,65 segundos son justo los 5 km que faltan.",
+        "minutes": "El camino equivocado parece correcto al principio. Quien empuja hacia delante con 0,3 m/s se acerca de verdad a la estación, durante 10,6 minutos y 127 m. A los 19 minutos todo se ha perdido otra vez, y a partir de ahí se queda atrás. Al frenar ocurre lo contrario: primero uno se retrasa.",
+        "gemini": "También los astronautas cayeron en ello. En junio de 1965, James McDivitt quiso volver con la Gemini 4 a la etapa agotada de su cohete y empujó varias veces hacia ella, sin éxito. La tripulación y todos en el centro espacial sencillamente no habían entendido la mecánica orbital, dijo más tarde el ingeniero de la NASA André Meyer. Medio año después se logró el primer encuentro de dos naves espaciales."
+      }
+    },
+    "checks": {
+      "cases": {
+        "docking": {
+          "rate": {
+            "title": "El ejemplo de Wikipedia",
+            "setting": "Altura 415 km, es decir, 6 793 137 m desde el centro de la Tierra.",
+            "reads": "La estación gira 0,00113 radianes por segundo; una vuelta dura unos 93 minutos.",
+            "why": "Comprueba el ritmo de la estación, del que se deduce todo lo demás. La fuente da tres cifras; la página obtiene 0,001128."
+          },
+          "above": {
+            "title": "Media vuelta después del empujón",
+            "setting": "Altura 400 km, empujón de 0,3 m/s hacia delante, media vuelta.",
+            "reads": "La nave está 1061 m por encima de la estación.",
+            "why": "Comprueba que un empujón hacia delante eleva, y cuánto.",
+            "step": "En la tabla de la fuente figura (2 − 2 cos τ) por el empujón, con el tiempo en radianes. Tras media vuelta cos τ = −1, lo que da 4 · 0,3 m/s. Dividido entre n = 0,0011314 por segundo son 1061 m."
+          },
+          "behind": {
+            "title": "Una vuelta entera después del empujón",
+            "setting": "Altura 400 km, distancia 5 km, empujón de 0,3 m/s hacia delante, una vuelta.",
+            "reads": "La nave está 9998 m por detrás de la estación.",
+            "why": "Comprueba la sorpresa de la página: empujada hacia delante y, aun así, rezagada.",
+            "step": "La tabla de la fuente tiene para ello (4 sin nt − 3nt)/n. Tras una vuelta nt = 2π, y queda −6π · 0,3/n = −4998 m, que se suman a los 5000 m del principio."
+          },
+          "phasing": {
+            "title": "El frenado, a partir de las propias órbitas",
+            "setting": "Altura 400 km, distancia 5 km, en una vuelta.",
+            "reads": "La nave tiene que frenar 0,30014 m/s; la página obtiene 0,30010.",
+            "why": "Otro camino al mismo resultado: dos órbitas alrededor de la Tierra en lugar del movimiento simplificado junto a la estación. La pequeña diferencia viene de esa simplificación.",
+            "step": "La estación tarda 0,65 s en recorrer 5 km. La vuelta de la nave debe ser más corta en ese tiempo. De la duración se obtiene la mitad de la longitud de su órbita, y de ahí su velocidad donde ambas órbitas se tocan. La diferencia con la velocidad de la estación es el frenado."
+          },
+          "upwards": {
+            "title": "Empujada lejos de la Tierra",
+            "setting": "Altura 400 km, distancia 5 km, empujón de 0,3 m/s hacia arriba, media vuelta.",
+            "reads": "La nave está 6061 m por detrás de la estación, algo más de un kilómetro más que al principio.",
+            "why": "Comprueba los empujones transversales a la órbita.",
+            "step": "La tabla de la fuente tiene para ello 2(cos nt − 1)/n. Tras media vuelta es −4/n, por 0,3 m/s son −1061 m, que se suman a los 5000 m."
+          },
+          "hurry": {
+            "title": "Llegar en diez minutos",
+            "setting": "Altura 400 km, distancia 5 km.",
+            "reads": "Los dos empujones juntos necesitan 17,6 m/s.",
+            "why": "Comprueba el camino con prisa, en el que ambos empujones van en diagonal a la órbita.",
+            "step": "En 10 minutos la estación gira 38,9°. Con ese ángulo se invierte la tabla de la fuente y se multiplica por la distancia de 5000 m, lo que da 8,79 m/s para el primer empujón. El segundo es igual de grande, porque el camino de ida es la imagen especular del de vuelta."
+          }
+        }
+      },
+      "symbols": {
+        "docking_n": "velocidad angular de la estación",
+        "docking_dv": "fuerza del empujón a lo largo de la órbita",
+        "docking_mu": "atracción de la Tierra: constante de gravitación por masa",
+        "docking_a": "radio de la órbita de la estación, desde el centro de la Tierra",
+        "docking_L": "distancia por detrás de la estación al principio",
+        "docking_s": "lugar a lo largo de la órbita, contado desde la estación hacia delante",
+        "docking_h": "altura sobre la estación",
+        "docking_t": "tiempo desde el empujón",
+        "docking_T1": "duración de una vuelta de la estación",
+        "docking_T2": "duración de una vuelta de la nave frenada",
+        "docking_v1": "velocidad de la estación",
+        "docking_a2": "mitad de la longitud de la órbita de la nave",
+        "docking_u": "fuerza del empujón que aleja de la Tierra",
+        "docking_v0": "primer empujón",
+        "docking_phi": "tablas que convierten el lugar y la velocidad iniciales en el lugar tras 10 minutos",
+        "docking_r0": "lugar de la nave al principio",
+        "docking_both": "los dos empujones juntos"
+      }
+    }
+  }
+}

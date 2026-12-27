@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "glugging": {
+      "at": {
+        "bottles": "Deux bouteilles identiques sont tête en bas, pleines d’eau. L’une est simplement ouverte : elle fait glouglou. L’autre a d’abord été remuée en cercle, et l’eau y tourne. Laquelle est vide la première ?",
+        "you": "Ici, vous retirez les deux bouchons en même temps. Vous choisissez la bouteille, son ouverture et la force avec laquelle l’eau tourne."
+      },
+      "view_scene": "Deux bouteilles tête en bas : à gauche l’eau sort par à-coups, à droite en tourbillon autour d’un cœur d’air",
+      "view_chart": "Combien d’eau reste dans les deux bouteilles, au fil du temps",
+      "view_trick": "Le temps que met la bouteille à tourbillon selon la largeur du cœur d’air, comparé à celle qui fait glouglou",
+      "scene": {
+        "glugging": "glouglou",
+        "swirled": "en tourbillon",
+        "left": "reste {{percent}} %",
+        "empty": "vide après {{s}} s"
+      },
+      "chart": {
+        "time": "temps, s",
+        "water": "eau, %",
+        "core": "largeur du cœur d’air, % de l’ouverture",
+        "empty": "vide après, s",
+        "glugging_line": "en glouglou : {{s}} s",
+        "caption": "En glouglou, l’eau descend régulièrement ; en tourbillon, de plus en plus lentement : moins il y a d’eau au-dessus, moins elle pousse."
+      },
+      "play": {
+        "title": "Deux bouteilles font la course",
+        "hint": "Ouvrez les deux bouteilles. Cherchez ensuite un tourbillon plus lent que le glouglou.",
+        "caption": "Une bulle par glou, au rythme et à la taille du modèle. La position des bulles n’est qu’esquissée. Les petites bouteilles sont agrandies, les grandes réduites.",
+        "half_litre": "Demi-litre",
+        "narrow": "Goulot étroit",
+        "strong": "Fort tourbillon",
+        "time": "Temps",
+        "time_hint": "Arrête les deux bouteilles et déplace le temps à la main.",
+        "core_percent": "Largeur du cœur d’air",
+        "core_percent_hint": "Quelle part de la largeur de l’ouverture l’air occupe dans le tourbillon. Un tourbillon plus fort a un cœur plus large.",
+        "opening_mm": "Ouverture",
+        "opening_mm_hint": "La largeur de l’ouverture et du goulot, mesurée à l’intérieur.",
+        "height_cm": "Hauteur de la bouteille",
+        "height_cm_hint": "Le corps de la bouteille sans le goulot.",
+        "width_cm": "Largeur de la bouteille",
+        "width_cm_hint": "Le corps de la bouteille, mesuré à l’intérieur.",
+        "neck_cm": "Longueur du goulot",
+        "neck_cm_hint": "Ne change dans ce modèle que le rythme du glouglou, pas les temps.",
+        "litres": "Contenu",
+        "glug": "En glouglou, vide après",
+        "swirl": "En tourbillon, vide après",
+        "holds": "Un air plus ténu d’autant retient l’eau",
+        "holds_note": "bouteille pleine : {{pa}} Pa de moins que dehors",
+        "rhythm": "Rythme du glouglou",
+        "rhythm_note": "à moitié vide ; {{ml}} mL par glou",
+        "per_second": "par s",
+        "turns": "Tours du tourbillon",
+        "turns_note": "le long de la paroi, au début",
+        "status": {
+          "ready": "Les deux bouteilles sont pleines et fermées. Ouvrez-les.",
+          "both": "À gauche, l’eau et l’air passent chacun leur tour. À droite, les deux passent l’ouverture en même temps.",
+          "swirled_empty": "La bouteille à tourbillon est vide après {{swirl}} s. L’autre continue son glouglou.",
+          "glugged_empty": "La bouteille qui fait glouglou est vide après {{glug}} s. Ce tourbillon met plus de temps.",
+          "end_faster": "En tourbillon {{swirl}} s, en glouglou {{glug}} s : {{times}} fois plus de temps.",
+          "end_slower": "En glouglou {{glug}} s, en tourbillon {{swirl}} s : {{times}} fois plus de temps. Ce tourbillon ne vaut pas la peine.",
+          "end_even": "Presque à égalité : en glouglou {{glug}} s, en tourbillon {{swirl}} s."
+        }
+      },
+      "sweet": {
+        "turns": "Une bouteille fait glouglou parce que l’eau et l’air doivent passer par la même ouverture. Quand l’eau sort, l’air dans la bouteille a plus de place et se raréfie. Avec 16 cm d’eau, il suffit que sa pression soit de 1,5 % inférieure à celle du dehors : l’air sous l’ouverture retient alors l’eau. Elle ne coule de nouveau que lorsqu’une bulle entre. Chaque bulle est un glou.",
+        "side": "Quand l’eau tourne, elle est poussée vers l’extérieur et un cœur d’air reste libre au milieu. L’air y monte pendant que l’eau descend tout autour. Plus personne ne doit attendre. Avec un cœur deux fois moins large que l’ouverture, la bouteille est vide dans ce modèle après 2,6 s au lieu de 8,5 s.",
+        "caption": "Pour la bouteille d’un demi-litre. En pointillé : en tourbillon. Le point est le cœur avec lequel la page commence.",
+        "too_much": "Mais plus d’élan n’aide pas toujours. Avec un cœur de 15 à 65 % de la largeur, la bouteille se vide ici au moins deux fois plus vite. À partir de 80 %, l’eau ne sort plus qu’en un mince anneau, et le glouglou serait plus rapide. Un cœur très étroit freine l’air. Le modèle ne dit pas jusqu’où il peut se rétrécir avant de se rompre et de laisser la bouteille faire glouglou."
+      },
+      "model": {
+        "intro": "Le modèle prend la bouteille comme un tube rigide à fond plat avec une seule ouverture, exactement vertical. Il calcule deux façons : l’eau et l’air chacun leur tour, et les deux côte à côte.",
+        "time_intro": "En glouglou, l’eau descend régulièrement, du plein au vide. En 2004, Clanet et Searby ont montré avec des tubes de laboratoire que c’est surtout l’ouverture qui fixe la durée.",
+        "time": "Le temps croît avec le contenu et chute fortement avec l’ouverture : une ouverture 1,5 fois plus large vide la bouteille 2,8 fois plus vite.",
+        "time_measured": "Le nombre 3,7 vient de 454 bouteilles que Hans Mayer et ses étudiants ont vidées (publié en 2019). Une bouteille isolée peut s’en écarter nettement : une bouteille de sirop de 375 mL était vide après 6,6 s, la règle dit 9,8 s. Pour celle d’un demi-litre, elle dit 8,5 s ; on en a filmé environ 8. Avec une ouverture de 30 mm, ce serait 3,7 s.",
+        "rhythm": "Le temps d’un glou au suivant. L’air au-dessus de l’eau est le ressort, l’eau la masse qui y oscille. Plus d’air fait un ressort plus mou, qui oscille plus lentement.",
+        "rhythm_measured": "À moitié vide, la bouteille d’un demi-litre arrive ainsi à 10 glous par seconde, de 5,7 mL chacun : une bulle de 22 mm, aussi large que l’ouverture. Dans un tube de 4,25 litres, des chercheurs de Lyon en ont mesuré environ 6 par seconde ; le modèle dit 5,4. Les bouteilles souples font glouglou moins souvent et à plus grandes gorgées ; le modèle ne le calcule pas.",
+        "swirl_intro": "La référence est une bouteille sans fond : l’air suit par le haut et l’eau s’écoule librement.",
+        "open": "Le temps de Torricelli. Pour la bouteille d’un demi-litre, il est de 1,5 s. Dans ce modèle, on ne peut pas aller plus vite. Filmée avec le fond coupé, cette bouteille était vide après 1 s environ déjà ; le modèle met donc environ une fois et demie ce temps.",
+        "swirl": "Le tourbillon met plus de temps, car il ne reste à l’eau qu’un anneau. Le premier terme sous la racine est cet anneau, le second la pression que l’air perd dans un cœur étroit.",
+        "swirl_measured": "Cette formule est établie ici et n’est vérifiée par aucune mesure. Que les choses soient plus compliquées, Caquas, Pastur et Genty l’ont constaté en 2024 : une bouteille qui tourne se vide de trois façons différentes, et celle qui domine décide de la vitesse.",
+        "to_vessel": "Pourquoi un récipient ouvert se vide de plus en plus lentement :",
+        "to_drain": "D’où vient l’entonnoir au milieu :",
+        "to_bottles": "Là aussi, l’air dans la bouteille est un ressort, et on l’entend comme un son :"
+      },
+      "computed": {
+        "spring": "Si l’eau se déplace de ξ, l’air au-dessus est comprimé ou détendu et la ramène. L’air se détend si vite qu’il ne peut pas se réchauffer ; c’est pourquoi γ figure dans la formule.",
+        "motion": "La masse fois l’accélération est la force de rappel de l’air, toutes deux par surface. C’est l’équation d’un ressort, et son oscillation dure le T ci-dessus. Elle vaut pour de petites oscillations.",
+        "levels": "Tout le reste tient en formules sans pas de temps : le niveau de l’eau en glouglou est une droite, en tourbillon un carré qui finit à vide, et le nombre de glous la somme de tous les cycles.",
+        "core": "Dans le tourbillon, l’eau tourne d’autant plus vite qu’elle est proche du centre, comme 1/r. De tous les cœurs que permet alors la loi de Bernoulli, le modèle prend celui qui laisse sortir le plus d’eau. À chaque cœur correspond ainsi un élan : avec celui de moitié de largeur, l’eau fait au début un tour par seconde le long de la paroi.",
+        "left_out": "Absents du modèle : l’épaule de la bouteille, une paroi souple, la mousse, la viscosité, l’eau du goulot comme hauteur supplémentaire et un tourbillon qui faiblit ou se rompt en route. Ici, le cœur garde la même largeur du début à la fin ; c’est une hypothèse."
+      },
+      "symbols": {
+        "te": "temps jusqu’à ce que la bouteille en glouglou soit vide",
+        "t0": "temps jusqu’à ce que la bouteille sans fond soit vide",
+        "ts": "temps jusqu’à ce que la bouteille à tourbillon soit vide",
+        "volume": "contenu de la bouteille",
+        "hole": "largeur de l’ouverture",
+        "g": "accélération de la pesanteur",
+        "period": "temps d’un glou au suivant",
+        "rho": "masse volumique de l’eau",
+        "rhoa": "masse volumique de l’air",
+        "air": "hauteur de l’air au-dessus de l’eau",
+        "water": "hauteur de l’eau",
+        "mass": "hauteur d’eau que comptent en plus le goulot et l’ouverture : (D/d)²·(l + πd/4), l étant la longueur du goulot",
+        "gamma": "rapport des chaleurs massiques de l’air, 1,4",
+        "p0": "pression de l’air au-dehors",
+        "width": "largeur de la bouteille",
+        "height": "hauteur de la bouteille",
+        "core": "part de la surface de l’ouverture occupée par le cœur d’air",
+        "xi": "déplacement de l’eau"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "glugging_te": "temps jusqu’à ce que la bouteille en glouglou soit vide",
+        "glugging_t0": "temps jusqu’à ce que la bouteille sans fond soit vide",
+        "glugging_ts": "temps jusqu’à ce que la bouteille à tourbillon soit vide",
+        "glugging_volume": "contenu de la bouteille",
+        "glugging_hole": "largeur de l’ouverture",
+        "glugging_g": "accélération de la pesanteur",
+        "glugging_period": "temps d’un glou au suivant",
+        "glugging_rho": "masse volumique de l’eau",
+        "glugging_rhoa": "masse volumique de l’air",
+        "glugging_air": "hauteur de l’air au-dessus de l’eau",
+        "glugging_water": "hauteur de l’eau",
+        "glugging_mass": "hauteur d’eau que comptent en plus le goulot et l’ouverture : (D/d)²·(l + πd/4), l étant la longueur du goulot",
+        "glugging_gamma": "rapport des chaleurs massiques de l’air, 1,4",
+        "glugging_p0": "pression de l’air au-dehors",
+        "glugging_width": "largeur de la bouteille",
+        "glugging_height": "hauteur de la bouteille",
+        "glugging_core": "part de la surface de l’ouverture occupée par le cœur d’air",
+        "glugging_neck": "longueur du goulot",
+        "glugging_f": "glous par seconde"
+      },
+      "cases": {
+        "glugging": {
+          "scaling": {
+            "title": "Un tube de 4,25 litres : 33,2 s",
+            "setting": "Un tube de laboratoire haut de 44,7 cm et large de 11 cm, avec un trou de 30 mm et sans goulot.",
+            "reads": "Le temps jusqu’à ce que le tube se soit vidé en glouglou, selon Clanet et Searby.",
+            "why": "Compare deux règles obtenues avec des bouteilles différentes. Cette page arrive à 32,2 s ; les deux nombres sont arrondis, 5 % sont admis."
+          },
+          "filmed": {
+            "title": "Filmé : environ 8 s",
+            "setting": "La bouteille d’un demi-litre, haute de 16 cm et large de 6,25 cm, ouverture de 21,6 mm.",
+            "reads": "Le temps jusqu’à ce que la bouteille se soit vidée en glouglou.",
+            "why": "Compare la règle à une seule bouteille, filmée par des chercheurs en Californie. Elle était haute de 17,4 cm et se rétrécissait ; ici, c’est un tube droit de même contenu. 8 % sont admis."
+          },
+          "rhythm": {
+            "title": "Mesuré : 6 glous par seconde",
+            "setting": "Un tube de laboratoire haut de 44,7 cm et large de 11 cm, avec un trou de 30 mm et sans goulot.",
+            "reads": "À quelle fréquence le tube fait glouglou quand il contient 21 cm d’eau.",
+            "why": "Compare le ressort d’air à des mesures de pression faites à Lyon. Un dixième du mélange y était fait de petites billes. Le modèle arrive à 5,4 par seconde ; 15 % sont admis."
+          },
+          "spring": {
+            "title": "À moitié vide : 0,098 s par glou",
+            "setting": "La bouteille d’un demi-litre, haute de 16 cm et large de 6,25 cm, ouverture de 21,6 mm.",
+            "reads": "Le temps d’un glou au suivant avec 8 cm d’air sur 8 cm d’eau et un goulot de 2,5 cm.",
+            "why": "Vérifie le rythme auquel les bulles arrivent sur cette page.",
+            "step": "Clanet et Searby désignent l’air comme ressort, Kenton la loi P·V^γ. Un déplacement ξ change la pression de γ·p₀·ξ/z. Elle entraîne la colonne h et en plus l’eau du goulot, qui compte (D/d)² fois. Cela donne l’oscillation d’une masse sur un ressort."
+          },
+          "torricelli": {
+            "title": "Sans fond : 1,51 s",
+            "setting": "La bouteille d’un demi-litre, haute de 16 cm et large de 6,25 cm, ouverture de 21,6 mm.",
+            "reads": "Le temps jusqu’à ce que l’eau se soit écoulée librement.",
+            "why": "Vérifie la référence à laquelle cette page mesure le tourbillon, avec la formule et non avec une mesure : filmée avec le fond coupé, la bouteille était vide après 1 s environ."
+          },
+          "swirl": {
+            "title": "Avec un cœur de moitié de largeur : 2,62 s",
+            "setting": "La bouteille d’un demi-litre, haute de 16 cm et large de 6,25 cm, ouverture de 21,6 mm.",
+            "reads": "Le temps jusqu’à ce que la bouteille à tourbillon soit vide.",
+            "why": "Vérifie à la main le calcul du tourbillon. Aucune mesure n’a été trouvée.",
+            "step": "La moitié de la largeur signifie x = 1/4 de la surface. Bernoulli avec une rotation en 1/r laisse passer par un anneau de cœur y la part (1−y)·√(1−S/y) du débit de Torricelli ; le maximum est √((1−x)³/(1+x)). S’y ajoute la pression que l’air perd dans le cœur, avec les coefficients 1 et 1,2 de la source."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "wordvectors": {
+      "words": {
+        "king": "king",
+        "queen": "queen",
+        "prince": "prince",
+        "princess": "princess",
+        "man": "man",
+        "woman": "woman",
+        "boy": "boy",
+        "girl": "girl",
+        "pawn": "pawn"
+      },
+      "near": {
+        "crown": "crown",
+        "throne": "throne",
+        "castle": "castle",
+        "father": "father",
+        "brother": "brother",
+        "mother": "mother",
+        "sister": "sister",
+        "house": "house",
+        "work": "work",
+        "bread": "bread",
+        "school": "school",
+        "game": "game",
+        "chess": "chess",
+        "board": "board"
+      },
+      "result": "result",
+      "view": "Map of the nine words for {{question}}, answer: {{answer}}",
+      "view_likeness": "Likeness of every word to {{question}}",
+      "at": {
+        "words": "Nine words lie before you as points: king, queen, man, woman and five more. You choose three of them and reckon with them, for example king − man + woman.",
+        "counts": "The calculation does not know what a king is. All it has is a short text, in which it counts which words stand side by side. Where does the result land?"
+      },
+      "play": {
+        "title": "Reckon with words",
+        "hint": "Choose three words. The first minus the second plus the third gives a new point, and what is sought is the word most like it.",
+        "other": "Another sum",
+        "again": "Back to the start",
+        "map": "Both arrows are equally long and point the same way: from the second word to the first, then once more from the third. The circle marks the answer. The paler a dot, the further it really lies above or below this sheet.",
+        "map_alone": "Without reckoning: what is sought is the word most like the first. The circle marks the answer. The paler a dot, the further it really lies above or below this sheet.",
+        "bars": "Likeness of every word to {{question}}. 1 means the same proportions of neighbours, 0 neither alike nor opposite. Below 0, neighbours that were taken away outweigh the rest. The question’s own words are pale, they do not count as an answer.",
+        "bars_open": "Likeness of every word to {{question}}. 1 means the same proportions of neighbours, 0 neither alike nor opposite. Below 0, neighbours that were taken away outweigh the rest. The question’s own words count too.",
+        "a": "First word",
+        "b": "minus",
+        "c": "plus",
+        "rule": "What counts as an answer",
+        "rules": {
+          "usual": "All but the three words",
+          "open": "All nine words",
+          "alone": "No reckoning: first word only"
+        },
+        "chess": "Lines about chess",
+        "chess_hint": "So often king also occurs in the text as a chess piece, on top of its 4 other lines.",
+        "bars_alone": "Likeness of every word to {{question}}. 1 means the same proportions of neighbours, 0 nothing in common. The question’s own words are pale, they do not count as an answer."
+      },
+      "status": {
+        "answer": "{{question}}: most alike is {{answer}} ({{value}}).",
+        "alone": "Without reckoning, only {{question}}: most alike is {{answer}} ({{value}}).",
+        "barred": "Even more alike would be {{first}}, a word of the question, which does not count.",
+        "own": "The word {{first}} is itself in the question."
+      },
+      "text": {
+        "title": "The text and its numbers",
+        "hint": "Each number says how often the neighbour on the left stands in the word’s lines. The reckoning is done row by row.",
+        "table": "The words’ neighbours and the result",
+        "neighbour": "Neighbour",
+        "lines": "The whole text: we made it up. Each line is one of the nine words and three neighbours, as if the small words had been struck out of a sentence.",
+        "chess": "{{times}} × {{line}}"
+      },
+      "score": {
+        "usual": "Without the question’s three words",
+        "open": "All nine words allowed",
+        "alone": "Without reckoning, with the first word only",
+        "of": "{{right}} of {{all}}"
+      },
+      "sweet": {
+        "count": "Words become numbers by counting their neighbours. In our text king stands 3 times with crown, 3 times with throne and never with mother. Words in similar company get similar numbers.",
+        "direction": "Take man away from king, and what mostly remains is what only the king has: crown, throne, castle. This difference is a direction. Go the same way from woman, and in our text you come close to queen.",
+        "ours": "That it works so well is also down to our text. It is made up, and tidier than any real one.",
+        "caption": "So many of 72 such sums come out right. Lines about chess in the text: {{lines}}.",
+        "score": "The bars give away a bit of cheating. Without chess in the text 67 of 72 sums are right, but only because the question’s three words are not allowed as an answer. Allow them, and it is 50. And with no reckoning at all, just the word most like the first, 32 are already right.",
+        "real": "With real texts this matters even more: in a study of 2016, without this ban one of the question’s own words was nearest in 98% of the cases.",
+        "two": "And every word has just one single point here, even if it means two things. If king occurs as a chess piece in 3 lines, the answer is no longer queen but princess. From 4 lines on it is pawn."
+      },
+      "model": {
+        "company": "Behind it is an idea from linguistics: words that occur in similar surroundings have similar meanings. In 1957 John Rupert Firth wrote that a word is known by the company it keeps. On this page there are 14 possible neighbours, so every word has 14 numbers.",
+        "reckon": "The reckoning is done for each neighbour on its own. For crown, say: king 3, man 0, woman 0, makes 3. For mother: 0 − 0 + 3 = 3.",
+        "likeness": "The answer is the word with the greatest likeness. That is the cosine of the angle between the two rows of numbers, thought of as arrows from the zero point. In the comparison it then makes no difference how often a word occurs, only the proportions of its neighbours count. That is why the answer is not always the point nearest on the map.",
+        "history": "The sum became known through a paper of 2013 by Tomáš Mikolov, Wen-tau Yih and Geoffrey Zweig. There a neural network had learned the numbers from 320 million words of news text, up to 1600 for each word. Of 8000 grammar questions of this kind the method solved almost 40%.",
+        "bias": "With the texts one also learns their prejudices. In 2016 an example made the rounds: man is to computer programmer as woman is to homemaker. A paper of 2020 checked it. If the question’s own words may answer, computer programmer comes out again. There are prejudices in such numbers all the same, but this sum is a poor way to measure them.",
+        "real": "In real texts common words stand beside almost everything. So striking neighbours are given more weight there, or a program is left to look for numbers that predict a word’s neighbours well.",
+        "babble_link": "Here too all that is counted is what stands side by side, letters instead of words:",
+        "recommender_link": "Here the reckoning is done with the likeness of people:"
+      },
+      "computed": {
+        "system": "There is no differential equation here, only counting, adding and comparing. Every change is worked out anew in the browser at once, from the lines of the text to the map.",
+        "sheet": "Nobody can draw points with 14 numbers. So the map is the flat sheet on which the question’s three words lie. The result lies on it too, and the two arrows are exact. All other words are seen straight from above.",
+        "questions": "The 72 sums are made from eight words, without the pawn. In each, two pairs differ in the same way: male and female, of the court and not, grown up and child. Right is the word that fits by these traits.",
+        "left_out": "Left out are weights for striking neighbours, small words such as “the” and “and”, the order in the sentence, and learning the numbers from large amounts of text."
+      },
+      "symbols": {
+        "z": "row of numbers of the result, one for each neighbour",
+        "a": "row of numbers of the first word",
+        "b": "row of numbers of the second word, which is taken away",
+        "c": "row of numbers of the third word, which is added",
+        "w": "likeness, from −1 to 1",
+        "u": "row of numbers of the word compared or drawn",
+        "xy": "place on the map to the right and upwards, in counts of neighbours",
+        "e1": "direction of length 1 from the second word to the third",
+        "e2": "direction of length 1 on the sheet at right angles to it, towards the first word"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wordvectors": {
+          "royal": {
+            "title": "King and queen: 0.75",
+            "setting": "First word king, no reckoning, 0 lines about chess.",
+            "reads": "The shared neighbours multiplied and added up, divided by both lengths.",
+            "why": "Checks the counting and the cosine. By hand: crown 3 · 3, throne 3 · 2, castle 2 · 3, together 21. The squares of either row add up to 28, so 21/28 = 0.75."
+          },
+          "nothing": {
+            "title": "King and pawn: nothing in common",
+            "setting": "First word king, no reckoning, 0 lines about chess.",
+            "reads": "With no neighbour in common the two arrows are at right angles.",
+            "why": "Checks the limiting case. The pawn stands with chess, board, game and house, the king without lines about chess with none of them."
+          },
+          "chess": {
+            "title": "Four lines of chess: king grows like pawn",
+            "setting": "First word king, no reckoning, 4 lines about chess.",
+            "reads": "Every line gives king one more chess, board and game each.",
+            "why": "Checks that the new lines count. By hand: 4 · 4 + 4 · 4 + 4 · 3 = 44, the squares 28 + 48 = 76 and 42, so 44/√(76 · 42) = 0.779."
+          },
+          "queen": {
+            "title": "King − man + woman and queen: 0.88",
+            "setting": "King − man + woman, 0 lines about chess.",
+            "reads": "First the reckoning for each neighbour, then the comparison with queen.",
+            "why": "Checks the whole sum. By hand: the squares of the result add up to 36, those of queen to 28. In common are 9 + 6 + 6 + 6 + 1 = 28, so 28/√(36 · 28) = 0.882."
+          },
+          "flip": {
+            "title": "Three lines of chess: only 2/3 left",
+            "setting": "King − man + woman, 3 lines about chess.",
+            "reads": "The likeness to queen falls with every line about chess.",
+            "why": "Checks the point at which the answer flips. By hand: 28/√(63 · 28) = 2/3. Princess is then ahead with 0.70.",
+            "step": "With n lines the result has chess, board and game n times each, which were 0 before. The squares grow from 36 to 36 + 3n². Queen has none of these neighbours, so the 28 on top stays."
+          },
+          "sheet": {
+            "title": "From man to king: 6.78 on the map",
+            "setting": "King − man + woman, 0 lines about chess.",
+            "reads": "The distance on the map is the distance between the two rows of numbers.",
+            "why": "Checks that the map does not distort this length. By hand: √(9 + 9 + 4 + 1 + 9 + 9 + 4 + 1) = √46 = 6.78.",
+            "step": "Both words lie on the map’s sheet. The way from one to the other does not leave it, so its length is kept."
+          }
+        }
+      },
+      "symbols": {
+        "wordvectors_w": "likeness, from −1 to 1",
+        "wordvectors_u": "row of numbers of the word compared",
+        "wordvectors_z": "row of numbers of the point sought",
+        "wordvectors_n": "number of lines about chess",
+        "wordvectors_d": "distance between the two words, in counts of neighbours",
+        "wordvectors_a": "count of neighbour i for the first word",
+        "wordvectors_b": "count of neighbour i for the second word"
+      }
+    }
+  }
+}

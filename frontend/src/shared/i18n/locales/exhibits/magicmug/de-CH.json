@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "magicmug": {
+      "at": {
+        "mug": "Eine dunkle Tasse mit einem Überzug, der auf Wärme anspricht. Kommt heisser Tee hinein, verschwindet das Dunkel, und ein Bild erscheint. Daneben zeigt eine Lupe die winzigen Kapseln, aus denen der Überzug besteht.",
+        "play": "Giessen Sie Tee ein und warten Sie, bis er kalt ist. Nehmen Sie dann als Überzug die Tinte eines radierbaren Stifts. Kommt die Farbe auch da zurück?"
+      },
+      "view_mug": "Eine Tasse mit einem Getränk; durch ihren dunklen Überzug scheint je nach Wärme ein Bild, daneben unter einer Lupe vierzig Kapseln, farbig oder farblos",
+      "view_loop": "Der farbige Anteil über der Temperatur: eine Linie beim Erwärmen, eine zweite, weiter links, beim Abkühlen, und der Weg der Tasse",
+      "view_memory": "Drei Überzüge, je mit einem Streifen fürs Erwärmen und einem fürs Abkühlen, die zeigen, bei welcher Temperatur sie farbig sind; eine Linie steht bei der Zimmertemperatur",
+      "drawn": {
+        "seconds": "nach {{value}} s",
+        "minutes": "nach {{value}} min",
+        "hours": "nach {{hours}} h {{minutes}} min",
+        "coloured": "{{value}} % farbig",
+        "wall": "Tasse: {{value}} °C",
+        "drink": "Getränk: {{value}} °C"
+      },
+      "chart": {
+        "share": "farbig, %",
+        "temperature": "Temperatur des Überzugs, °C",
+        "warming": "beim Erwärmen",
+        "cooling": "beim Abkühlen",
+        "room": "Zimmer {{value}} °C",
+        "loop_caption": "Der Punkt ist die Tasse in diesem Moment, das breite Band ihr Weg bis hierher. Die gepunktete Linie steht bei der Zimmertemperatur.",
+        "memory_caption": "Je höher der Streifen, desto mehr ist farbig. Im Zimmer ist die radierbare Tinte zu {{cold}} % farbig, wenn sie aus der Kälte kommt, und zu {{hot}} %, wenn sie heiss war."
+      },
+      "play": {
+        "title": "Giessen Sie Tee ein",
+        "hint": "Am Anfang läuft die Uhr wie in Wirklichkeit, dann immer schneller, bis vier Stunden um sind. Sobald Sie etwas ändern, beginnt es von vorn.",
+        "caption": "Vierzig Kapseln stehen für alle: volle Kreise sind farbig, leere farblos. Tasse und Bild sind eine Skizze. Oberhalb des Getränks rechnet das Modell nicht; dort bleibt der Überzug, wie er am Anfang war.",
+        "coating": "Der Überzug ist",
+        "mixture": "Gemessene Mischung",
+        "capsules": "Mischung für die Kälte",
+        "pen": "Radierbare Tinte",
+        "before": "Davor war die Tasse",
+        "cold": "im Gefrierfach",
+        "hot": "sehr heiss",
+        "drink": "Temperatur des Getränks",
+        "drink_hint": "250 g, beim Eingiessen. Unter der Zimmertemperatur ist es ein kaltes Getränk.",
+        "room": "Temperatur im Zimmer",
+        "room_hint": "So warm ist auch die Tasse, bevor etwas hineinkommt.",
+        "warmest_tile": "Tasse, am wärmsten",
+        "coldest_tile": "Tasse, am kältesten",
+        "clear_tile": "Letzte Farbe weg nach",
+        "back_tile": "Farbe kommt zurück nach",
+        "never": "kommt hier nicht vor",
+        "final_tile": "Farbig, wenn alles wieder so warm ist wie das Zimmer",
+        "width_tile": "Abstand zwischen Verblassen und Zurückkommen",
+        "status": {
+          "start": "Frisch eingegossen: {{share}} % der Kapseln sind farbig.",
+          "same": "Getränk und Zimmer sind gleich warm. Es bleibt bei {{share}} % farbigen Kapseln.",
+          "iced": "Das Getränk ist kälter als das Zimmer. Im Moment sind {{share}} % der Kapseln farbig.",
+          "dark": "Alle Kapseln sind farbig. Vom Bild ist nichts zu sehen.",
+          "fading": "Kapsel um Kapsel verblasst: {{share}} % sind noch farbig.",
+          "clear": "Keine Kapsel ist farbig. Das Bild ist ganz zu sehen.",
+          "kept": "Die Tasse ist nur noch bei {{wall}} °C, und das Bild ist trotzdem ganz zu sehen. Käme sie aus der Kälte, wäre sie jetzt ganz dunkel.",
+          "returning": "Kapsel um Kapsel bekommt wieder Farbe: {{share}} % sind farbig.",
+          "holds": "{{share}} % der Kapseln sind farbig, und im Moment ändert sich das nicht."
+        }
+      },
+      "model": {
+        "three": "Wie kann eine Farbe verschwinden? Im Überzug stecken drei Stoffe beisammen: ein Farbstoff, eine schwache Säure und ein wachsartiges Lösungsmittel. Der Farbstoff hat nur Farbe, solange er an die Säure gebunden ist.",
+        "melting": "Ist das Lösungsmittel fest, lässt es die beiden zusammen. Schmilzt es, zieht es die Säure an sich. Im Molekül des Farbstoffs schliesst sich ein Ring, und er wird farblos. Verbraucht wird dabei nichts: Wird das Lösungsmittel wieder fest, kommt auch die Farbe zurück.",
+        "to_glasses": "Hier färbt Licht, und Wärme entfärbt:",
+        "warming": "Im Modell schmilzt jede Kapsel bei ihrer eigenen Temperatur. Beim Erwärmen ist dieser Anteil noch farbig. Bei der gemessenen Mischung beginnt das Verblassen bei 22 °C, und bei 38 °C ist die letzte Farbe weg. In Wirklichkeit verblasst sie also schon, solange sie noch fest ist; nur das Ende fällt mit dem Schmelzen zusammen. Die verschiedenen Kapseln stehen im Modell für diesen allmählichen Verlauf.",
+        "cooling": "Beim Abkühlen gilt eine andere Linie. Bei der gemessenen Mischung kommt die Farbe ab 36 °C zurück und ist bei 20 °C vollständig. Das hängt mit dem Festwerden zusammen: Diese Mischung schmilzt bei 37.7 °C, wird aber erst ab 34.5 °C wieder fest, am stärksten bei 33.4 °C. Die erste Farbe zeigte sich schon kurz davor.",
+        "to_heatpack": "Noch etwas, das weit unter seinem Schmelzpunkt flüssig bleibt:",
+        "receipt": "Auf manchen Kassenzetteln geht es umgekehrt: Dort bringt das Schmelzen die Farbe. Der Drucker erhitzt einen Punkt, Farbstoff und Säure finden im Geschmolzenen zusammen, und wenn es rasch genug erstarrt, bleibt der Punkt dunkel."
+      },
+      "computed": {
+        "heat": "Getränk und Tassenwand haben im Modell je eine einzige Temperatur. Das Getränk wärmt die Wand, die Wand gibt Wärme an das Zimmer ab. Bei Tee von 90 °C und einem Zimmer von 20 °C ist die Wand nach 96 s am wärmsten, mit 70.6 °C.",
+        "to_coffee": "Wie ein Becher Kaffee auskühlt:",
+        "held": "Zwischen den beiden Linien bleibt jede Kapsel, wie sie war. Darum gilt der alte Anteil weiter, bis er an eine der Linien stösst.",
+        "straight": "Gemessen sind die vier Temperaturen, dazwischen zieht das Modell gerade Linien. Echte Kurven sind gebogen: Bei der gemessenen Mischung ändert sich die Farbe zwischen etwa 30 und 35 °C am raschesten, ein paar Grad unter dem Schmelzpunkt. Dort ändert das noch feste Lösungsmittel wohl seinen inneren Aufbau. Farbe und Schmelzen hängen auch sonst nicht immer eng zusammen: Eine andere Mischung wurde wieder farbig, als sie noch flüssig war.",
+        "assumed": "Angenommen sind 250 g Getränk, eine Wand aus 300 g Porzellan und 0.5 W/K an das Zimmer. Innen berührt das Getränk 0.025 m² mit 500 W/(m²·K), dem unteren Ende dessen, was Wikipedia für Wasser nennt. Was auf einer gekauften Tasse steckt, ist uns nicht bekannt; die gemessene Mischung steht an seiner Stelle. Bei der radierbaren Tinte ist angenommen, dass sie bei 50 °C zu verblassen beginnt.",
+        "left_out": "Weggelassen ist die Zeit, die Wärme durch die Wand braucht. Im Modell ist das Bild nach 8 s ganz da; in einem Video auf Wikipedia dauert es rund 20 s, bis der grösste Teil der Tasse hell ist. Weggelassen sind auch die Verdunstung, die heissen Tee am Anfang rascher kühlt, und dass der Farbstoff unter ultraviolettem Licht mit der Zeit leidet."
+      },
+      "sweet": {
+        "memory": "Der Trick: Die Farbe geht und kommt nicht bei derselben Temperatur. Dazwischen zählt, wo die Tasse vorher war. Liegt die Zimmertemperatur unter dieser Lücke, kommt die Farbe von selbst zurück. Liegt sie mitten darin, bleibt alles, wie es ist.",
+        "pen": "Davon lebt die radierbare Tinte. Laut Hersteller wird sie über 60 °C unsichtbar, und so heiss macht sie das Reiben. Zurück kommt sie erst unter −10 °C, ganz bei etwa −20 °C. Im Zimmer bleibt darum die Schrift sichtbar und das Ausradierte unsichtbar.",
+        "capsules": "Auch die Kapseln machen die Lücke breiter. Forschende massen eine Mischung offen und in Kapseln von etwa 9 Tausendstelmillimetern. In den Kapseln wurde das meiste erst rund 20 °C tiefer fest. Unsere Tasse rechnet mit einer Mischung, die offen gemessen wurde. Eine echte Tasse mit Kapseln kann ihr Bild also länger behalten als die 56 Minuten, nach denen hier die Farbe zurückzukommen beginnt."
+      },
+      "symbols": {
+        "f_up": "farbiger Anteil beim Erwärmen",
+        "f_down": "farbiger Anteil beim Abkühlen",
+        "T": "Temperatur von Tassenwand und Überzug",
+        "T1": "hier beginnt das Verblassen",
+        "T2": "hier ist die letzte Farbe weg",
+        "T3": "hier beginnt die Farbe zurückzukommen",
+        "T4": "hier ist alles wieder farbig",
+        "Td": "Temperatur des Getränks",
+        "Tr": "Temperatur im Zimmer",
+        "dT": "Änderung der beiden Temperaturen pro Sekunde",
+        "C": "Wärme, die Getränk und Wand pro Grad aufnehmen",
+        "G": "Wärme, die pro Sekunde und Grad Unterschied vom Getränk in die Wand fliesst",
+        "K": "Wärme, die pro Sekunde und Grad Unterschied an das Zimmer geht",
+        "f": "farbiger Anteil jetzt",
+        "f_old": "farbiger Anteil davor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magicmug": {
+          "melting": {
+            "title": "Farblos, wenn es geschmolzen ist",
+            "setting": "Gemessene Mischung, Tee von 90 °C, nach 9 s.",
+            "reads": "Panák und andere (2017): Die Mischung schmilzt bei 37.7 °C.",
+            "why": "Prüft, ob die letzte Farbe dort verschwindet, wo die Mischung schmilzt. Die Farben sind in der Quelle nur auf ganze Grad angegeben."
+          },
+          "width": {
+            "title": "Die Lücke in Kapseln",
+            "setting": "Mischung für die Kälte.",
+            "reads": "Bašnec und andere (2018): In Mikrokapseln wird die Lücke 18 °C breit.",
+            "why": "Prüft, wie weit Verblassen und Zurückkommen auseinanderliegen. Das Modell zieht gerade Linien zwischen vier gemessenen Temperaturen, die echten Kurven sind gebogen; darum ist die Abweichung gross."
+          },
+          "pen": {
+            "title": "Ausradiert bleibt ausradiert",
+            "setting": "Radierbare Tinte, Tee von 90 °C, nach vier Stunden.",
+            "reads": "Pilot: Die Tinte wird über 60 °C unsichtbar und erscheint unter −10 °C wieder.",
+            "why": "Prüft, dass die Tinte im Zimmer nicht von selbst zurückkommt."
+          },
+          "warm_day": {
+            "title": "Ein sehr warmer Tag",
+            "setting": "Gemessene Mischung, Zimmer von 30 °C, der Tee ist eben erst eingegossen.",
+            "reads": "Panák und andere (2017): Verblassen von 22 bis 38 °C.",
+            "why": "Prüft den farbigen Anteil auf halbem Weg.",
+            "step": "30 °C liegt genau in der Mitte zwischen 22 und 38 °C. Im Modell schmelzen die Kapseln gleichmässig verteilt, also ist noch die Hälfte farbig. Die gemessene Kurve ist gebogen und liegt bei 30 °C etwas höher."
+          },
+          "evening": {
+            "title": "Tee und Tasse gleichen sich aus",
+            "setting": "Tee von 90 °C, Zimmer von 20 °C, nach 96 s.",
+            "reads": "Wikipedia: Mischungsregel, Wasser 4184 J/(kg·K). Engineering ToolBox: Porzellan 1.07 kJ/(kg·K).",
+            "why": "Prüft, wie warm die Tasse höchstens wird.",
+            "step": "250 g Wasser und 300 g Porzellan teilen sich die Wärme, als ginge nichts verloren. In Wirklichkeit gibt die Tasse in dieser Zeit schon Wärme an das Zimmer ab, darum bleibt sie im Modell etwas kühler."
+          },
+          "returning": {
+            "title": "Wann die Farbe zurückkommt",
+            "setting": "Gemessene Mischung, Tee von 90 °C, nach 56 Minuten.",
+            "reads": "Wikipedia: Newtons Abkühlungsgesetz. Panák und andere (2017): Farbe ab 36 °C.",
+            "why": "Prüft die Abkühlung mit einem einzigen Logarithmus.",
+            "step": "Getränk und Wand gelten von Anfang an als ein Körper mit der gemeinsamen Temperatur von 73.6 °C. Er kühlt bis 36 °C ab. Dass die Wand im Modell dem Getränk etwas nachläuft, macht den kleinen Unterschied."
+          }
+        }
+      },
+      "symbols": {
+        "magicmug_Tclear": "Temperatur der Tasse, wenn die letzte Farbe weg ist",
+        "magicmug_Tmelt": "Schmelzpunkt der Mischung",
+        "magicmug_width": "Abstand der beiden Linien bei halber Farbe",
+        "magicmug_T1": "hier beginnt das Verblassen",
+        "magicmug_T2": "hier ist die letzte Farbe weg",
+        "magicmug_T3": "hier beginnt die Farbe zurückzukommen",
+        "magicmug_T4": "hier ist alles wieder farbig",
+        "magicmug_f": "farbiger Anteil",
+        "magicmug_Tmax": "höchste Temperatur der Tasse",
+        "magicmug_T": "Temperatur der Tasse",
+        "magicmug_Tm": "gemeinsame Temperatur von Getränk und Tasse",
+        "magicmug_Td": "Temperatur des Getränks beim Eingiessen",
+        "magicmug_Tr": "Temperatur im Zimmer",
+        "magicmug_Cd": "Wärme, die das Getränk pro Grad aufnimmt: 1046 J/K",
+        "magicmug_Cw": "Wärme, die die Wand pro Grad aufnimmt: 321 J/K",
+        "magicmug_K": "Wärme, die pro Sekunde und Grad an das Zimmer geht: 0.5 W/K",
+        "magicmug_t": "Zeit, bis die Farbe zurückzukommen beginnt"
+      }
+    }
+  }
+}

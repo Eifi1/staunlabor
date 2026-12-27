@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "spacefill": {
+      "view_ring": "Cuerpos en el espacio, colocados alrededor de una arista vertical común",
+      "view_block": "Un cuerpo en el centro, con un vecino en cada una de sus caras",
+      "view_edge": "Las mismas piezas vistas a lo largo de la arista: sus ángulos y lo que queda abierto de la vuelta completa",
+      "view_walls": "Superficie de una celda de volumen 1: cubo 6, dodecaedro rómbico 5,345, octaedro truncado 5,315, espuma de Kelvin 5,306, espuma de Weaire y Phelan 5,288, esfera 4,836",
+      "at": {
+        "blocks": "Los cubos se pueden apilar hasta llenar el espacio sin huecos. Con otras piezas eso rara vez funciona. Si es posible o no, lo delata a menudo una sola arista.",
+        "here": "Aquí coloca cuerpos iguales, pieza a pieza, alrededor de una arista común. Si la vuelta se cierra, puede seguir construyendo. Si queda una rendija, no sirve empujar ni girar."
+      },
+      "play": {
+        "title": "Coloque cuerpos alrededor de una arista",
+        "hint": "Elija un cuerpo y añada pieza tras pieza. Si la vuelta se cierra, el botón de al lado añade un vecino en cada cara.",
+        "start": "Girar",
+        "to_ring": "Solo la arista",
+        "to_block": "Rodear por completo",
+        "kit": "Pieza",
+        "kits": {
+          "tetrahedron": "Tetraedro",
+          "cube": "Cubo",
+          "octahedron": "Octaedro",
+          "dodecahedron": "Dodecaedro",
+          "icosahedron": "Icosaedro",
+          "rhombic": "Dodecaedro rómbico",
+          "truncated": "Octaedro truncado",
+          "mixed": "Tetraedros y octaedros"
+        },
+        "count": "Piezas alrededor de la arista",
+        "count_hint": "Tantas piezas comparten la arista. Más allá del tope no cabe ninguna otra.",
+        "pull": "Separación, en aristas",
+        "pull_hint": "Separa las piezas para poder mirar dentro. Una arista mide 1.",
+        "yaw": "Dar la vuelta alrededor",
+        "yaw_hint": "Solo gira su mirada. En las piezas no cambia nada.",
+        "caption_ring": "La línea vertical es la arista común. Cada pieza tiene el color de su ángulo en el dibujo de abajo.",
+        "caption_block": "En el centro una pieza, en cada una de sus caras un vecino. Los vecinos de delante se dibujan transparentes.",
+        "caption_edge": "Visto desde arriba, a lo largo de la arista: cada sector es el ángulo de una pieza. A trazos, lo que queda abierto.",
+        "filled_tile": "Ocupado de 360°",
+        "left_tile": "Queda abierto",
+        "surface_tile": "Superficie con volumen 1",
+        "status": {
+          "room": "Colocadas: {{n}}. Quedan abiertos {{left}}°, la pieza siguiente necesita {{next}}°.",
+          "crack": "Colocadas: {{n}}. Quedan abiertos {{left}}°, otra pieza necesitaría {{next}}°. Este cuerpo solo no llena el espacio.",
+          "closed": "Colocadas: {{n}}. Juntas suman exactamente 360° y la vuelta queda cerrada. Estas piezas llenan el espacio.",
+          "block": "La pieza del centro tiene en cada cara un vecino igual. Así continúa en todas las direcciones.",
+          "block_mixed": "El octaedro del centro tiene un tetraedro en cada una de sus 8 caras. En los ángulos que quedan caben más octaedros.",
+          "pulled": "Aquí las piezas están separadas para poder mirar dentro."
+        }
+      },
+      "model": {
+        "angle": "Dos caras que se encuentran en una arista forman un ángulo en el interior del cuerpo. En el cubo son 90°, en el tetraedro 70,53°. Se lee en dos flechas perpendiculares a las caras que apuntan hacia fuera.",
+        "dihedral": "Cuanto más divergen las dos flechas, más aguda es la arista. En el tetraedro, el coseno del ángulo es un tercio.",
+        "round": "Los cuerpos colocados alrededor de una arista se reparten la vuelta completa de 360°. Si sobra algo, allí hay un hueco.",
+        "crack": "Cinco tetraedros necesitan 352,64° y quedan 7,36°. Tres dodecaedros dejan 10,30°, tres octaedros 31,59° y dos icosaedros 83,62°. Solo con cuatro cubos no queda nada.",
+        "flat": "Una arista también puede quedar en medio de la cara de un vecino. Entonces hay que llenar 180°. Tampoco eso sale con ninguno de estos cuatro ángulos. Por eso, de los cinco cuerpos regulares solo el cubo llena el espacio por sí solo.",
+        "two": "Juntos se puede más. Los ángulos del tetraedro y del octaedro suman exactamente 180°. Y si a un octaedro se le cortan las seis puntas, resulta el octaedro truncado, con ocho hexágonos y seis cuadrados.",
+        "mixed": "Dos tetraedros y dos octaedros, alternados, cierran la vuelta: 70,53° y 109,47°, dos veces cada uno.",
+        "truncated": "Con octaedros truncados se encuentran tres piezas en cada arista. Una tiene allí 109,47°, entre dos hexágonos, y dos tienen 125,26°, entre un hexágono y un cuadrado. Sin redondear, son exactamente 360°.",
+        "proof": "El ángulo solo puede descartar un cuerpo. Que los demás llenan de verdad el espacio lo muestra la propia construcción: el cubo, el dodecaedro rómbico y el octaedro truncado se desplazan a través de cada cara sin girar, y cada copia encaja exactamente con la siguiente."
+      },
+      "computed": {
+        "solved": "La página calcula con fórmulas cerradas, sin pasos de tiempo. Conoce los vértices de cada cuerpo, halla con ellos las caras y los ángulos y coloca las piezas una tras otra alrededor de la arista. Todas las aristas son igual de largas.",
+        "surface": "Esta es la superficie de un cuerpo llevado a volumen 1. El cubo tiene 6, el octaedro truncado 5,315.",
+        "foams": "Los valores de las dos espumas de paredes curvas proceden de la bibliografía; la página no los calcula. Al icosaedro le bastaría incluso con 5,148, pero no llena el espacio.",
+        "left_out": "Se omiten las mezclas de otros cuerpos y las piezas que hay que girar o reflejar para llenar el espacio. Además, los bloques reales tienen aristas redondeadas y algo de holgura; por eso una rendija tan estrecha como la de cinco tetraedros apenas se nota."
+      },
+      "sweet": {
+        "answer": "Sin huecos encajan los cubos, los dodecaedros rómbicos y los octaedros truncados, y también los tetraedros junto con los octaedros. No son todos: los ladrillos y las columnas hexagonales también llenan el espacio. Los tetraedros solos no lo consiguen, por bien que se vea.",
+        "aristotle": "Justo en eso se equivocó Aristóteles. En su obra Acerca del cielo se dice que solo dos cuerpos llenan el espacio: la pirámide y el cubo. Por pirámide se entiende el tetraedro regular. En el siglo XV, según se cuenta, Regiomontano contradijo a Averroes, el comentarista de Aristóteles; el escrito se ha perdido. El empaquetamiento de tetraedros más denso hallado hasta ahora llena el 85,63 % del espacio.",
+        "foam": "¿Qué división sin huecos en celdas de igual tamaño necesita menos pared? Lo preguntó Lord Kelvin en 1887, pensando en la espuma de jabón. Su propuesta fue el octaedro truncado con paredes ligeramente curvas. La curvatura ahorra algo menos del 0,2 %.",
+        "weaire": "Durante más de cien años nadie encontró nada mejor. En 1993 Denis Weaire y Robert Phelan hallaron por ordenador una espuma de dos tipos de celdas, con 12 y 14 caras, que ahorra otro 0,3 %. No está demostrado si se puede mejorar. Si se exigen paredes planas y solo copias desplazadas de un cuerpo, gana el octaedro truncado, según un preprint de 2026.",
+        "ice": "La química conoce el mismo patrón. En una forma de hidrato de gas, por ejemplo con metano, hay moléculas de agua en los vértices de esas celdas y el gas queda dentro de las jaulas.",
+        "honeycomb_link": "Las abejas tienen la misma pregunta en el plano:",
+        "packing_link": "Las esferas siempre dejan huecos. Qué pocos pueden ser:"
+      },
+      "walls": {
+        "axis": "Superficie de una celda de volumen 1",
+        "cube": "Cubo",
+        "rhombic": "Dodecaedro rómbico",
+        "truncated": "Octaedro truncado",
+        "kelvin": "Espuma de Kelvin, curvada",
+        "weaire": "Espuma de Weaire y Phelan",
+        "ball": "Esfera (deja huecos)",
+        "caption": "Más a la izquierda significa menos pared. El eje no empieza en cero. En la espuma de Weaire y Phelan es la media de sus celdas."
+      },
+      "symbols": {
+        "theta": "ángulo en el interior del cuerpo entre dos caras en una arista",
+        "normals": "flechas de longitud 1, perpendiculares a las dos caras, hacia fuera",
+        "n": "número de piezas alrededor de la arista",
+        "delta": "ángulo que queda abierto",
+        "thetaT": "ángulo del tetraedro",
+        "thetaO": "ángulo del octaedro",
+        "theta66": "ángulo entre dos hexágonos",
+        "theta46": "ángulo entre un cuadrado y un hexágono",
+        "s": "superficie con volumen 1",
+        "A": "superficie del cuerpo",
+        "V": "volumen del cuerpo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacefill": {
+          "tetrahedra": {
+            "title": "Cinco tetraedros",
+            "setting": "Cinco tetraedros alrededor de una arista.",
+            "reads": "El ángulo abierto como parte de la vuelta completa.",
+            "why": "Comprueba la rendija con el dato de un matemático: 0,020433 de la vuelta."
+          },
+          "dodecahedra": {
+            "title": "Tres dodecaedros",
+            "setting": "Tres dodecaedros alrededor de una arista.",
+            "reads": "El ángulo del dodecaedro y lo que tres de ellos dejan abierto.",
+            "why": "Comprueba el hueco de los dodecaedros: 10,305°.",
+            "step": "La fuente da el ángulo en la arista. Tres de ellos se restan de 360°."
+          },
+          "mixed": {
+            "title": "Tetraedros y octaedros",
+            "setting": "Dos de cada uno, alternados alrededor de una arista.",
+            "reads": "La suma de los cuatro ángulos.",
+            "why": "Comprueba que la vuelta se cierra: 360°.",
+            "step": "Las fuentes dan ambos ángulos y dicen que los dos cuerpos juntos llenan el espacio. En la arista hay dos de cada uno y se suman sus ángulos."
+          },
+          "truncated": {
+            "title": "Tres octaedros truncados",
+            "setting": "Tres octaedros truncados alrededor de una arista.",
+            "reads": "La suma de los tres ángulos.",
+            "why": "Comprueba que la vuelta se cierra: 360°.",
+            "step": "En cada arista hay dos hexágonos y un cuadrado entre las tres piezas. Así, una pieza está entre dos hexágonos y dos están entre un hexágono y un cuadrado."
+          },
+          "rhombic": {
+            "title": "Pared del dodecaedro rómbico",
+            "setting": "Un dodecaedro rómbico, rodeado por completo.",
+            "reads": "Superficie con volumen 1.",
+            "why": "Comprueba el área y el volumen con la bibliografía: 5,345."
+          },
+          "least": {
+            "title": "Pared del octaedro truncado",
+            "setting": "Un octaedro truncado, rodeado por completo.",
+            "reads": "Superficie con volumen 1.",
+            "why": "Comprueba el área y el volumen con el teorema del preprint: 5,315."
+          }
+        }
+      },
+      "symbols": {
+        "spacefill_delta": "ángulo que queda abierto",
+        "spacefill_theta": "ángulo del cuerpo en la arista",
+        "spacefill_sum": "suma de los ángulos alrededor de la arista",
+        "spacefill_s": "superficie con volumen 1",
+        "spacefill_A": "superficie del cuerpo",
+        "spacefill_V": "volumen del cuerpo"
+      }
+    }
+  }
+}

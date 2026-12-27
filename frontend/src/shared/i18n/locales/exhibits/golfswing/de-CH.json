@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "golfswing": {
+      "at": {
+        "swing": "Ein Golfschlag, vereinfacht zu zwei Pendeln: Die Arme schwingen um die Schultern, der Schläger um die Handgelenke. Oben steht alles still, der Schläger ist gegen die Arme angewinkelt.",
+        "page": "Dann drehen die Schultern die Arme nach unten. Sie sehen den Schwung in Zeitlupe und bestimmen, wie stark der Schläger angewinkelt ist und ob und wann die Handgelenke nachschieben."
+      },
+      "view_scene": "Ein Golfschwung von vorn: Arme und Schläger von oben bis zum Ball, die früheren Stellungen blass dahinter, dazu das Tempo von Schlägerkopf und Händen",
+      "view_speeds": "Tempo von Schlägerkopf und Händen über die Zeit, von oben bis zum Ball",
+      "view_timing": "Tempo des Schlägerkopfs am Ball, je nachdem, ab welcher Drehung der Arme die Handgelenke schieben",
+      "view_energy": "Bewegungsenergie von Schläger und Armen über die Zeit, von oben bis zum Ball",
+      "scene": {
+        "head": "Schlägerkopf",
+        "hands": "Hände",
+        "target": "zum Ziel"
+      },
+      "chart": {
+        "speed": "Tempo in m/s",
+        "energy": "Energie in J",
+        "impact": "Kopf am Ball, m/s",
+        "time": "Zeit in Sekunden",
+        "from": "Drehung der Arme, ab der die Handgelenke schieben",
+        "release": "Schläger klappt auf",
+        "free": "ohne Schieben",
+        "push": "Schub {{push}} N·m",
+        "club": "Schläger",
+        "arms": "Arme"
+      },
+      "play": {
+        "title": "Von oben bis zum Ball",
+        "hint": "Achten Sie zuerst auf die Hände kurz vor dem Ball. Lassen Sie dann die Handgelenke schieben: einmal von Anfang an, einmal spät.",
+        "cock": "Winkel zwischen Armen und Schläger",
+        "cock_hint": "Solange die Handgelenke halten. 90° ist ein rechter Winkel, bei 180° wären Arme und Schläger eine gerade Linie.",
+        "push": "Schub der Handgelenke",
+        "push_hint": "Das Drehmoment, mit dem die Handgelenke den Schläger nach vorn drehen. Bei 0 lassen sie ihn nur los.",
+        "from": "Schub ab einer Drehung der Arme von",
+        "from_hint": "Oben ist 0°, senkrecht nach unten zeigen die Arme bei 180°. Von da an schieben die Handgelenke bis zum Ball.",
+        "shoulder": "Drehmoment der Schultern",
+        "shoulder_hint": "Bleibt während des ganzen Schwungs gleich. 110 N·m ergeben ein Tempo wie bei Profis.",
+        "way_free": "Nur loslassen",
+        "way_early": "Von Anfang an schieben",
+        "way_late": "Spät schieben",
+        "status": {
+          "slowing": "Nach {{deg}}° Drehung der Arme klappt der Schläger von selbst auf. Am Ball ist sein Kopf in diesem Modell {{head}} m/s schnell; die Hände sind da schon wieder langsamer, {{hands}} statt {{top}} m/s.",
+          "steady": "Nach {{deg}}° Drehung der Arme klappt der Schläger von selbst auf. Am Ball ist sein Kopf in diesem Modell {{head}} m/s schnell. So wenig angewinkelt bremst er die Hände nicht: Sie sind am Ball am schnellsten, {{hands}} m/s.",
+          "gain": "Das Schieben bringt hier {{change}} m/s: Der Kopf trifft den Ball mit {{head}} statt {{free}} m/s.",
+          "loss": "Das Schieben kostet hier {{change}} m/s: Der Kopf trifft den Ball nur mit {{head}} statt {{free}} m/s.",
+          "alike": "So geschoben ändert sich fast nichts: Der Kopf trifft den Ball mit {{head}} m/s, wie ohne Schieben."
+        },
+        "speed": "Schlägerkopf am Ball",
+        "speed_note": "{{kmh}} km/h, Richtung Ziel",
+        "hands": "Hände am Ball",
+        "hands_note": "höchstens {{top}} m/s",
+        "release": "Arme gedreht, wenn der Schläger aufklappt",
+        "release_note": "nach {{time}} von {{whole}} s",
+        "share": "Bewegungsenergie im Schläger",
+        "share_note": "am Ball: {{club}} J, in den Armen {{arms}} J",
+        "work": "Arbeit der Schultern",
+        "work_note": "dazu Handgelenke {{wrist}} J, Schwerkraft {{gravity}} J",
+        "stiff": "Arme und Schläger als gerader Stab",
+        "stiff_note": "gleiches Drehmoment der Schultern",
+        "coast": "Ohne Antrieb: Energie im Kopf",
+        "coast_note": "einfachstes Modell; mit {{kg}} kg am Kopf stünden die Arme still",
+        "caption": "Gesehen senkrecht zur Ebene des Schwungs. Zwischen zwei blassen Bildern liegen immer 0.02 s. Der Mensch dahinter ist nur angedeutet und bewegt sich nicht.",
+        "speeds_caption": "Das Tempo in jedem Moment. Unten rechts steht die Dauer bis zum Ball.",
+        "timing_caption": "Wann schieben? Tempo am Ball für einen Schub, der bei verschiedenen Drehungen der Arme beginnt. Solange die Handgelenke nicht schieben, ist die Kurve für 15 N·m gezeichnet."
+      },
+      "model": {
+        "intro": "Zwei starre Stäbe mit einem Scharnier: Die Schultern drehen den ersten, die Arme, mit gleichbleibendem Drehmoment. Der zweite, der Schläger, hängt an den Handgelenken.",
+        "hold": "Zuerst müssen die Handgelenke den Schläger stützen, sonst fiele er nach innen. Je schneller sich alles dreht, desto stärker zieht es ihn nach aussen, und desto weniger müssen sie halten. Ist kein Halten mehr nötig, klappt er von selbst auf, bei diesem Schwung nach 54° Drehung der Arme.",
+        "hold_reads": "Das Drehmoment, mit dem die Handgelenke halten müssen. Der mittlere Teil ist negativ und wächst mit dem Quadrat der Drehgeschwindigkeit. Sinkt M auf das, womit sie ohnehin schieben, kommt der Schläger frei.",
+        "free": "Von da an gehen zwei Dinge zugleich vor sich: Die Schultern treiben weiter an, und der Schläger eilt den Armen voraus. Dabei zieht er an den Händen nach hinten. Er wird schneller, sie werden langsamer.",
+        "energy_reads": "Woher die Bewegungsenergie von Armen und Schläger kommt: von den Schultern, von den Handgelenken, falls sie schieben, und vom Fallen. Bei diesem Schwung sind es 386 J von den Schultern und 46 J vom Fallen; am Ball stecken 67 % davon im Schläger.",
+        "push": "Und wenn die Handgelenke schieben? Mit 15 N·m von Anfang an klappt der Schläger schon nach 20° auf. Dann haben sich die Arme am Ball erst um 175° gedreht statt um 201°, die Schultern leisten weniger Arbeit, und der Kopf ist mit 45.8 m/s langsamer als ohne Schieben. Ab 120° geschoben sind es 49.7 m/s.",
+        "coast": "Braucht es die Schultern für dieses Vorauseilen überhaupt? Nein, zeigte Rod White 2006 mit dem einfachsten Modell: zwei Massen, die sich zuerst gemeinsam drehen und die dann nichts mehr antreibt. Der Schläger klappt auf, und schon Energie und Drehimpuls legen fest, wie schnell er am Ende ist.",
+        "coast_reads": "Vorher drehen sich beide gleich schnell, nachher ist der Schläger gestreckt und jeder für sich. Zwei Gleichungen für zwei Unbekannte. Mit rechtem Winkel und einem Kopf von 0.2 kg landen 67 % der Energie im Kopf, mit 150° nur 42 %.",
+        "stop_reads": "So schwer müsste der Kopf sein, damit die Arme am Ende ganz stillstehen und er alles bekommt. Bei rechtem Winkel wären es 1.005 kg, fünfmal so viel wie die 0.2 kg des Modells.",
+        "coast_real": "Im Schwung oben ziehen die Schultern bis zum Ball weiter. Darum werden die Arme nur etwas langsamer und bleiben nicht stehen."
+      },
+      "computed": {
+        "system": "Zwei Winkel, zwei Gleichungen: für das ganze Gebilde um die Schultern und für den Schläger um die Handgelenke. Sie hängen aneinander, denn jede enthält beide Beschleunigungen.",
+        "system_reads": "Links die Trägheit, rechts die Drehmomente: Schultern, Handgelenke, Schwerkraft und die Teile mit k, über die Arme und Schläger aneinander ziehen. Solange die Handgelenke halten, bleibt θ₂ stehen, und es gilt nur die erste Gleichung.",
+        "values": "Gleichungen und Masse stammen aus einer Arbeit von Chen, Inoue und Shibara von 2007: Arme 7.312 kg und 0.615 m, Schläger 0.394 kg und 1.105 m, Schwungebene um 60° geneigt, Beginn aus der Ruhe mit den Armen senkrecht nach oben. Die 110 N·m der Schultern haben die Autoren so gewählt, dass der Schwung dem eines Profis ähnelt; gemessen sind sie nicht.",
+        "solved": "Gerechnet wird in Schritten von einer Millisekunde mit dem klassischen Runge-Kutta-Verfahren. Den Augenblick, in dem der Schläger freikommt, und den, in dem der Schaft am Ball senkrecht steht, sucht die Rechnung innerhalb eines Schritts durch Halbieren.",
+        "left_out": "Weggelassen sind der Rumpf, der sich in Wirklichkeit mitdreht, das Biegen des Schafts, die Luft und der Ball selbst. Muskeln ziehen bei schneller Bewegung schwächer; hier bleibt das Drehmoment gleich. Und wie weit sich ein Handgelenk drehen lässt, weiss das Modell nicht."
+      },
+      "sweet": {
+        "answer": "Weil am Schluss alles in den leichten Schläger geht, was die Schultern noch leisten. Zuerst dreht sich alles gemeinsam und gemächlich. Dann klappt der Schläger auf, eilt voraus und zieht dabei die Arme zurück. So nimmt er ihnen auch noch etwas von ihrem eigenen Schwung ab.",
+        "handover": "Die Kurven zeigen die Übergabe beim Schwung vom Anfang der Seite. In den letzten 0.065 s leisten die Schultern noch 116 J. Trotzdem verlieren die Arme 24 J. Beides geht an den Schläger, dazu etwas vom Fallen: zusammen 147 J. Wären Arme und Schläger ein gerader Stab, käme der Kopf bei gleichem Drehmoment nur auf 34.5 statt 47.1 m/s.",
+        "caption": "Bewegungsenergie beim Schwung vom Anfang der Seite. Kurz vor dem Ball sinkt die Kurve der Arme, während die des Schlägers steil steigt.",
+        "early": "Darum hilft Ungeduld nicht: Wer bei diesem Schwung von Anfang an schiebt, klappt den Schläger auf, bevor viel Energie zum Übergeben da ist. Das gilt für einen stark angewinkelten Schläger; bei wenig Winkel nützt in diesem Modell auch frühes Schieben. Ob die Handgelenke bloss etwas früher oder später loslassen, macht nach White wenig aus.",
+        "near": "Schwung, der von einem schweren Teil in einen leichten wandert, gibt es auch hier:"
+      },
+      "symbols": {
+        "arm": "Winkel der Arme, gemessen von der Richtung zum Ziel aus",
+        "wrist": "Winkel des Schlägers gegen die Verlängerung der Arme",
+        "arm_rate": "Drehgeschwindigkeit der Arme",
+        "arm_gain": "Drehbeschleunigung der Arme",
+        "wrist_rate": "Drehgeschwindigkeit des Schlägers gegen die Arme",
+        "wrist_gain": "Drehbeschleunigung des Schlägers gegen die Arme",
+        "club": "Trägheitsmoment des Schlägers um die Handgelenke, hier 0.300",
+        "coupling": "Kopplung: Masse des Schlägers mal Armlänge mal Abstand seines Schwerpunkts von den Händen, hier 0.182",
+        "club_weight": "grösstes Drehmoment des Schlägergewichts um die Handgelenke, in der geneigten Ebene",
+        "arm_weight": "dasselbe für die Arme um die Schultern, mit dem Schläger in den Händen",
+        "shoulder": "Drehmoment der Schultern",
+        "push": "Drehmoment, mit dem die Handgelenke schieben",
+        "holding": "Drehmoment, mit dem die Handgelenke halten müssen",
+        "arm_energy": "Bewegungsenergie der Arme",
+        "club_energy": "Bewegungsenergie des Schlägers",
+        "arm_turned": "Winkel, um den sich die Arme gedreht haben",
+        "wrist_turned": "Winkel, um den sich der Schläger geöffnet hat, während die Handgelenke schieben",
+        "gravity": "Arbeit der Schwerkraft",
+        "arm_mass": "Masse der Arme, hier 3 kg in einem Punkt",
+        "head_mass": "Masse des Schlägerkopfs",
+        "arm_length": "Länge der Arme, hier 0.67 m",
+        "club_length": "Länge des Schlägers, hier 1 m",
+        "inertia": "Trägheitsmoment beider Massen um die Schultern, solange der Schläger angewinkelt ist",
+        "together": "gemeinsame Drehgeschwindigkeit am Anfang",
+        "arm_after": "Drehgeschwindigkeit der Arme am Ende",
+        "club_after": "Drehgeschwindigkeit des Kopfs um die Schultern am Ende",
+        "cock": "Winkel zwischen Armen und Schläger am Anfang",
+        "whole": "Trägheitsmoment von Armen und Schläger um die Schultern; es hängt von θ₂ ab",
+        "both": "der Anteil, der beide Drehungen verbindet: J + k cos θ₂"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "golfswing_v": "Tempo des Schlägerkopfs am Ball, Richtung Ziel",
+        "golfswing_a1": "Länge der Arme, 0.615 m",
+        "golfswing_a2": "Länge des Schlägers, 1.105 m",
+        "golfswing_MS": "Drehmoment der Schultern",
+        "golfswing_arm_rate": "Drehgeschwindigkeit der Arme",
+        "golfswing_wrist_rate": "Drehgeschwindigkeit des Schlägers gegen die Arme",
+        "golfswing_arm": "Winkel der Arme, gemessen von der Richtung zum Ziel aus",
+        "golfswing_E1": "Bewegungsenergie der Arme",
+        "golfswing_turned": "Winkel, um den sich die Arme gedreht haben",
+        "golfswing_cock": "Winkel zwischen Armen und Schläger am Anfang",
+        "golfswing_m2": "Masse des Schlägerkopfs",
+        "golfswing_m1": "Masse der Arme, hier 3 kg in einem Punkt",
+        "golfswing_L1": "Länge der Arme, hier 0.67 m",
+        "golfswing_L2": "Länge des Schlägers, hier 1 m",
+        "golfswing_I1": "Trägheitsmoment der Arme um die Schultern, 1.150 kg·m²",
+        "golfswing_W": "Arbeit der Schultern",
+        "golfswing_W_all": "Arbeit der Schultern und der Schwerkraft über eine halbe Drehung",
+        "golfswing_I": "Trägheitsmoment des geraden Stabs um die Schultern",
+        "golfswing_g": "Fallbeschleunigung in der um 60° geneigten Ebene",
+        "golfswing_S": "Summe aus jeder Masse mal ihrem Abstand von den Schultern"
+      },
+      "cases": {
+        "golfswing": {
+          "speed": {
+            "title": "47.07 m/s am Ball",
+            "setting": "Der Schwung vom Anfang der Seite.",
+            "reads": "Am Ball steht der Schaft senkrecht; das Tempo des Kopfs setzt sich aus der Drehung der Arme und der des Schlägers zusammen. Die Quelle nennt 47.0741 m/s.",
+            "why": "Prüft die ganze Rechnung an einer veröffentlichten mit denselben Massen und Längen. Dort ist das höchste Tempo angegeben und der Wert der Fallbeschleunigung nicht; darum sind 0.05 % Abweichung erlaubt."
+          },
+          "arms": {
+            "title": "142.7 J bleiben in den Armen",
+            "setting": "Der Schwung vom Anfang der Seite.",
+            "reads": "Die Bewegungsenergie der Arme, wenn der Schläger den Ball trifft.",
+            "why": "Prüft die Übergabe: Vorher waren in den Armen schon 166 J."
+          },
+          "shoulders": {
+            "title": "386 J von den Schultern",
+            "setting": "Der Schwung vom Anfang der Seite.",
+            "reads": "Arbeit ist Drehmoment mal Winkel: 110 N·m, bis die Arme sich um 201° gedreht haben.",
+            "why": "Prüft, wo die Arme am Ball stehen: 21° weiter als senkrecht nach unten."
+          },
+          "late": {
+            "title": "Spät schieben bringt 5.6 %",
+            "setting": "15 N·m der Handgelenke, sobald die Arme sich um 120° gedreht haben.",
+            "reads": "Die Quelle nennt für den besten Zeitpunkt 5.6 % mehr als 47.0741 m/s, also 49.71 m/s.",
+            "why": "Prüft den Schub der Handgelenke und seinen Zeitpunkt. Die Quelle nimmt das höchste Tempo, das bis zu 0.08 m/s über dem bei senkrechtem Schaft liegt; darum sind 0.2 % erlaubt."
+          },
+          "standing": {
+            "title": "Mit 1.005 kg stünden die Arme still",
+            "setting": "Whites einfachstes Modell, der Schläger im rechten Winkel zu den Armen.",
+            "reads": "Bei dieser Masse des Kopfs geht alle Energie der Arme in ihn über.",
+            "why": "Prüft den Kern: Energie und Drehimpuls allein genügen, damit der Schläger den Armen Schwung abnimmt. Von Hand: 3 · 0.67 / (2 · 1 · 1) = 1.005."
+          },
+          "stiff": {
+            "title": "Als gerader Stab nur 34.50 m/s",
+            "setting": "Arme und Schläger in einer Linie, 110 N·m, eine halbe Drehung von oben bis unten.",
+            "reads": "Alle Arbeit der Schultern und der Schwerkraft steckt am Ende in der Drehung eines einzigen Körpers.",
+            "why": "Gibt den Vergleich: So viel fehlt, wenn der Schläger den Armen nicht vorauseilen kann.",
+            "step": "S = 7.312 · 0.326 + 0.394 · (0.615 + 0.753) = 2.923 kg·m; g′ = 9.80665 · sin 60° = 8.493 m/s². W = π · 110 + 2 · 8.493 · 2.923 = 395.2 J. I = 1.150 + 0.077 + 0.394 · 1.368² = 1.964 kg·m². Also v = 1.72 · √(2 · 395.2 / 1.964) = 34.50 m/s."
+          }
+        }
+      }
+    }
+  }
+}

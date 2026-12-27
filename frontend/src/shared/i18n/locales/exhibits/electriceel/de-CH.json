@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "electriceel": {
+      "at": {
+        "fish": "Ein Zitteraal im Süsswasser. Die farbigen Striche in seinem Körper sind Zellen, die Strom machen. Jede gibt nur 0.15 Volt, aber sie liegen zu Tausenden hintereinander.",
+        "you": "Stapeln Sie die Zellen um: mehr in eine Reihe oder mehr Reihen nebeneinander. Setzen Sie den Fisch dann ins Meer, und schauen Sie, was dort von seinen Volt übrig bleibt.",
+        "real": "Unser Zitteraal ist gerechnet, mit Werten, die an echten gemessen wurden, und einigen angenommenen. Wie gefährlich ein Schlag für einen Menschen ist, sagt die Seite nicht."
+      },
+      "view_scene": {
+        "water": "Ein Zitteraal im Wasser, sein Körper voller Zellen. Punkte laufen als Strom vom Kopf durch das Wasser zum Schwanz zurück",
+        "leap": "Ein Zitteraal, der mit dem Kopf voran aus dem Wasser an eine Platte springt. Der Strom läuft über seine nasse Haut zurück ins Wasser",
+        "arm": "Ein Zitteraal, der aus dem Wasser an einen Arm springt. Ein Teil des Stroms läuft über seine Haut zurück, der andere durch den Arm"
+      },
+      "view_chart": "Die Leistung ausserhalb des Fisches, je nachdem wie viele seiner Zellen in einer Reihe liegen: ein Hügel, der im Meerwasser weit links liegt",
+      "view_cell": "Eine Zelle in Ruhe und dieselbe beim Zünden, mit den Vorzeichen auf beiden Seiten ihrer zwei Häute",
+      "scene": {
+        "open": "ohne Strom: {{v}}",
+        "left": "mit Strom: {{v}}",
+        "current": "Strom: {{a}}",
+        "arm": "durch den Arm: {{a}}"
+      },
+      "chart": {
+        "axis_cells": "Zellen in einer Reihe",
+        "axis_power": "Leistung aussen, 100 % = mehr geben die Zellen nie",
+        "now": "Weg des Stroms jetzt",
+        "sea": "im Meerwasser",
+        "caption": "Immer gleich viele Zellen, nur anders gestapelt. Der Punkt ist Ihr Fisch. Süsswasser verlangt lange Reihen, Meerwasser kurze und viele davon."
+      },
+      "cell": {
+        "rest": "in Ruhe",
+        "fires": "beim Zünden",
+        "tail": "← Schwanz",
+        "head": "Kopf →",
+        "caption": "In Ruhe heben sich die beiden Häute der Zelle auf. Beim Zünden dreht die farbige, dem Schwanz zugewandte ihre Spannung um."
+      },
+      "play": {
+        "title": "Stapeln Sie die Zellen",
+        "hint": "Beginnen Sie mit dem Meerwasser: Die Volt fallen zusammen. Stapeln Sie dann um.",
+        "caption": "Ein Strich steht für 200 Zellen einer Reihe, ein Band für 35 Reihen. Gezeichnet sind immer mindestens ein Strich und höchstens zwölf Bänder. Je grösser die Punkte, desto mehr Strom, nur bei sehr starkem wachsen sie nicht weiter. Sie laufen stark verlangsamt: Ein Schlag dauert in Wirklichkeit etwa zwei Tausendstelsekunden. Die Wege sind eine Skizze.",
+        "fish": "Fisch",
+        "fishes": {
+          "large": "gross",
+          "small": "klein, 40 cm"
+        },
+        "contact": "Wohin fliesst der Strom?",
+        "contacts": {
+          "water": "ins Wasser",
+          "leap": "Sprung an eine Platte",
+          "arm": "Sprung an einen Arm"
+        },
+        "kind": "Wasser",
+        "kinds": {
+          "fresh": "Süsswasser",
+          "sea": "Meerwasser"
+        },
+        "restack": "Günstigste Stapelung",
+        "cells": "Zellen in einer Reihe",
+        "cells_hint": "Jede Zelle mehr gibt 0.15 V dazu, aber auch ihren eigenen Widerstand.",
+        "columns": "Reihen nebeneinander",
+        "columns_hint": "Mehr Reihen geben nicht mehr Volt, aber sie teilen sich den Strom.",
+        "water": "Leitfähigkeit des Wassers",
+        "water_hint": "100 µS/cm hatte das Wasser bei den Messungen, Meerwasser hat rund 50 000.",
+        "cell_ohm": "Widerstand einer Zelle",
+        "cell_ohm_hint": "So stark bremst eine Zelle den Strom, der durch sie fliesst. Der Wert ist aus Messungen am ganzen Fisch zurückgerechnet.",
+        "tiles": {
+          "open": "Spannung ohne Strom",
+          "left": "Spannung mit Strom",
+          "current": "Strom durch den Fisch",
+          "inner": "Widerstand im Fisch",
+          "outer": "Widerstand aussen",
+          "outside": "Leistung aussen",
+          "inside": "Leistung im Fisch",
+          "pulse": "Energie eines Schlags"
+        },
+        "status": {
+          "row": "Zellen in einer Reihe: {{cells}}, zusammen {{open}}.",
+          "water": "Im Wasser fliessen {{current}}, und zwischen Kopf und Schwanz bleiben {{left}}.",
+          "leap": "Im Sprung fliessen {{current}}, und zwischen Kopf und Wasser liegen {{contact}}.",
+          "arm": "Von {{current}} gehen {{target}} durch den Arm.",
+          "share": "Aussen kommen {{power}} an, {{share}} % von dem, was die gleichen Zellen für diesen Weg höchstens gäben."
+        }
+      },
+      "model": {
+        "intro": "Im Modell ist der Fisch eine Batterie: n Zellen hintereinander, m solche Reihen nebeneinander.",
+        "stack": "Hintereinander zählen sich die Spannungen zusammen, die Widerstände auch. Nebeneinander teilen sich die Reihen den Strom, und der Widerstand sinkt.",
+        "stack_numbers": "Mit 4000 Zellen zu 0.15 V sind es 600 V. Bei 70 Reihen hat der ganze Stapel 540 Ω.",
+        "counted": "Wikipedia nennt sogar rund 6000 Zellen in einer Reihe. Das gäbe 900 V. Der höchste gemessene Schlag hatte 860 V, bei der 2019 beschriebenen Art Electrophorus voltai. Meist werden 600 V genannt.",
+        "circuit": "Der Strom muss durch den Fisch und durch alles, was aussen liegt. Was die eigenen Zellen dabei verbrauchen, fehlt aussen.",
+        "circuit_numbers": "In unserem Süsswasser, 400 Ω, fliessen 0.64 A. Von den 600 V bleiben zwischen Kopf und Schwanz 255 V, der Rest geht im Fisch selbst verloren.",
+        "power": "Auf diese Leistung kommt es aussen an, nicht auf die Volt allein.",
+        "power_numbers": "Im Süsswasser sind es 163 W. Im Meerwasser ist der Widerstand aussen 500-mal kleiner: Es fliesst mehr Strom, 1.1 A, aber aussen kommt nur noch 1 W an. Dieselben Zellen, zu 154 in einer Reihe und 1818 Reihen gestapelt, gäben im Modell nur 23 V, dafür 14 A und wieder 167 W.",
+        "ray": "Die Richtung stimmt mit der Natur überein. Zitterrochen leben im Meer, und ihre Stapel sind kürzer: 500 bis über 1000 Platten, je nach Art 8 bis 220 V. Die 154 sind aber eine Zahl unseres Modells und nicht die eines Rochens, der auch ganz anders gebaut ist.",
+        "voltaic": "Zellen in einer Reihe gibt es auch aus Obst:"
+      },
+      "computed": {
+        "water_intro": "Kenneth Catania hat 2017 einen 40 cm langen Zitteraal vermessen wie eine Batterie: 198 V ohne Strom, 960 Ω im Fisch. Für das Wasser nimmt er rund 400 Ω aus einer früheren Arbeit.",
+        "water": "Je besser das Wasser leitet, desto kleiner sein Widerstand. Wir nehmen an, dass er genau im gleichen Verhältnis sinkt und für jeden Fisch gleich ist.",
+        "leap": "Springt der Fisch aus dem Wasser, muss der Strom über die nasse Haut zurück. Berührt er dabei einen Arm, liegen Haut und Arm nebeneinander. Im Sprung an die Platte fällt der Arm weg, und es bleiben Wasser und Haut, hintereinander.",
+        "leap_numbers": "Beim kleinen Aal ergibt das 42.6 mA durch den Arm. Catania hat am Arm eines Mannes 43 mA gemessen. Den Widerstand des Arms hat er aber aus eben dieser Messung bestimmt: Die Übereinstimmung prüft die Rechnung, nicht das Modell.",
+        "best": "Mit N Zellen im Ganzen kommt aussen am meisten an, wenn der Fisch innen gleich viel Widerstand hat wie sein Weg aussen. Wie viel das ist, hängt nur von den Zellen ab, nicht vom Wasser.",
+        "best_numbers": "Für unseren grossen Aal wären es 3443 Zellen in einer Reihe. Mit 4000 erreicht er 98 % des Möglichen. Das ist auch Glück bei den angenommenen Werten: Der kleine, gemessene Aal käme im gleichen Wasser auf 83 %.",
+        "assumed": "Die Zellen hat an diesen Fischen niemand gezählt: Wir teilen die gemessene Spannung durch 0.15 V. Die 70 Reihen folgen Wikipedia, 35 auf jeder Seite. Eine andere Quelle nennt etwa doppelt so viele. Der grosse Aal ist zusammengesetzt: 4000 Zellen nach einer Arbeit von 2024, der Widerstand je Zelle aus Catanias Schätzung für ein grösseres Tier mit 500 V und 450 Ω.",
+        "left_out": "Weggelassen ist der Verlauf des Schlags: Gezeigt ist seine Spitze, und alle Zellen zünden genau zugleich. Auch die Form des Feldes im Wasser, Ströme, die im Fisch an den Zellen vorbeifliessen, und seine beiden kleineren Organe fehlen."
+      },
+      "sweet": {
+        "cell": "Eine Zelle in Ruhe trägt an jeder ihrer beiden Häute knapp 0.1 V, aber entgegengesetzt: Von aussen misst man nichts. Kommt der Befehl vom Nerv, strömt Natrium durch die eine Haut, und ihre Spannung kehrt sich um. Jetzt ziehen beide am gleichen Strick, und es sind etwa 0.15 V.",
+        "row": "Das ist wenig. Aber die Zellen liegen wie Batterien in einer Taschenlampe, und sie zünden fast im gleichen Augenblick. Darum braucht es für hohe Spannung keine besondere Zelle, nur viele. Süsswasser leitet schlecht, und erst mit Hunderten Volt fliesst darin genug Strom.",
+        "itself": "Warum betäubt er sich nicht selbst? Das ist nicht geklärt. Der Forscher Angel Caputi schreibt, er kenne keine Untersuchung dazu, und vermutet: Der Strom verteilt sich im grossen Körper und dauert nur etwa zwei Tausendstelsekunden. Ein kleines Beutetier bekommt für seine Grösse viel mehr ab.",
+        "nerve": "Wie eine Haut ihre Spannung umkehrt, zeigt"
+      },
+      "symbols": {
+        "U0": "Spannung ohne Strom",
+        "n": "Zellen in einer Reihe",
+        "e": "Spannung einer Zelle, 0.15 V",
+        "Ri": "Widerstand des ganzen Stapels",
+        "r": "Widerstand einer Zelle",
+        "m": "Reihen nebeneinander",
+        "I": "Strom",
+        "Ra": "Widerstand ausserhalb des Fisches",
+        "U": "Spannung zwischen Kopf und Schwanz, während Strom fliesst",
+        "P": "Leistung ausserhalb des Fisches",
+        "Rw": "Widerstand des Wassers",
+        "kappa": "Leitfähigkeit des Wassers",
+        "Ro": "Widerstand des Rückwegs über die Haut",
+        "Rz": "Widerstand des Arms",
+        "nbest": "günstigste Zahl Zellen in einer Reihe",
+        "N": "alle Zellen zusammen, n mal m",
+        "Pmax": "grösste Leistung aussen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electriceel": {
+          "stack": {
+            "title": "4000 Zellen geben 600 V",
+            "setting": "Der grosse Aal vom Anfang.",
+            "reads": "Eine Arbeit von 2024 nennt rund 150 mV je Zelle und 600 V bei mehr als 4000 in einer Reihe.",
+            "why": "Prüft, dass sich die Spannungen einer Reihe zusammenzählen."
+          },
+          "series": {
+            "title": "Zwei Zellen hintereinander",
+            "setting": "Zwei künstliche Zellen aus dem Labor in einer Reihe, jede mit 906 Ω.",
+            "reads": "Gemessen wurden 1790 Ω für beide zusammen.",
+            "why": "Prüft, dass sich die Widerstände einer Reihe zusammenzählen. Die Messung weicht von genau dem Doppelten um gut ein Prozent ab."
+          },
+          "parallel": {
+            "title": "Zwei Zellen nebeneinander",
+            "setting": "Dieselben künstlichen Zellen, nun zwei Reihen zu einer Zelle.",
+            "reads": "Gemessen wurden 467 Ω für beide zusammen.",
+            "why": "Prüft, dass Reihen nebeneinander den Widerstand teilen. Die Messung liegt drei Prozent über der genauen Hälfte."
+          },
+          "arm": {
+            "title": "43 mA durch einen Arm",
+            "setting": "Der kleine Aal, 198 V und 960 Ω, im Sprung an einen Arm.",
+            "reads": "Catania mass 2017 in der Spitze 43 mA.",
+            "why": "Prüft den verzweigten Stromkreis. Den Widerstand des Arms hat Catania aus derselben Messung bestimmt, über den Arm sagt der Fall also nichts."
+          },
+          "large": {
+            "title": "Ein grösserer Aal: 0.25 A",
+            "setting": "500 V und 450 Ω, der Rückweg 5000 Ω, das Ziel 1000 Ω.",
+            "reads": "Catania rechnet für ein grösseres Tier mit 0.25 A.",
+            "why": "Prüft denselben Stromkreis mit anderen Werten. Auch das ist eine Rechnung, keine Messung."
+          },
+          "matched": {
+            "title": "Mehr als 56 W geben sie nicht",
+            "setting": "2000 Zellen in einer Reihe, 50 Reihen, 10 Ω je Zelle: innen und aussen je 400 Ω.",
+            "reads": "Der Satz von der grössten Leistung: Der Widerstand aussen ist gleich gross wie jener der Quelle.",
+            "why": "Prüft die günstigste Stapelung.",
+            "step": "Sind beide Widerstände gleich, liegt aussen die halbe Spannung, 150 V. Im Quadrat geteilt durch 400 Ω sind das 56.25 W."
+          }
+        }
+      },
+      "symbols": {
+        "electriceel_U0": "Spannung ohne Strom",
+        "electriceel_n": "Zellen in einer Reihe",
+        "electriceel_e": "Spannung einer Zelle",
+        "electriceel_Ri": "Widerstand im Fisch",
+        "electriceel_r": "Widerstand einer Zelle",
+        "electriceel_Rw": "Widerstand des Wassers",
+        "electriceel_Ro": "Widerstand des Rückwegs über die Haut",
+        "electriceel_Rz": "Widerstand des Arms oder Ziels",
+        "electriceel_Iz": "Strom durch den Arm oder das Ziel",
+        "electriceel_Rp": "Rückweg und Ziel nebeneinander",
+        "electriceel_P": "grösste Leistung aussen"
+      }
+    }
+  }
+}

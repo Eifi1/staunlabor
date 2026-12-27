@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "topspin": {
+      "at": {
+        "hit": "Vous êtes sur la ligne de fond d’un court de tennis et vous frappez à 108 km/h. La balle doit passer le filet et tomber avant la ligne de l’autre côté, à 23,77 m au plus.",
+        "spin": "Le lift est un effet vers l’avant : le dessus de la balle tourne dans le sens du vol. La balle descend ainsi plus tôt qu’avec la même frappe sans effet.",
+        "you": "Vous choisissez l’effet, l’angle, la vitesse et la hauteur de frappe. En pointillé, vous voyez la même frappe sans effet."
+      },
+      "view_court": "Le court de tennis vu de côté : le chemin de la balle par-dessus le filet et après le rebond, et en pointillé la même frappe sans effet",
+      "view_window": "Les angles qui tombent dans le court selon l’effet, et la frappe réglée en ce moment",
+      "view_trick": "Croquis : derrière une balle liftée, l’air est dévié vers le haut et la balle est poussée vers le bas",
+      "play": {
+        "title": "À vous de frapper",
+        "hint": "Chaque réglage lance une nouvelle frappe. Jusqu’où peut-on frapper à plat ou en hauteur, avec effet et sans ?",
+        "topspin": "Lift",
+        "no_spin": "Sans effet",
+        "hard": "Plus fort, plus de lift",
+        "spin": "Effet",
+        "spin_hint": "Tours par seconde. Au-dessus de zéro, c’est le lift ; au-dessous, l’effet arrière, appelé slice au tennis.",
+        "angle": "Angle",
+        "angle_hint": "L’inclinaison de la balle à la sortie de la raquette, mesurée depuis l’horizontale.",
+        "speed": "Vitesse de frappe",
+        "height": "Hauteur de frappe",
+        "court": "Sol",
+        "clay": "Terre battue",
+        "grass": "Gazon",
+        "land_tile": "Tombe à",
+        "land_note": "La ligne est à 23,77 m.",
+        "land_net": "s’il n’y avait pas de filet",
+        "net_tile": "Au-dessus du bord du filet",
+        "net_note": "sous zéro : en dessous",
+        "net_none": "n’arrive pas jusqu’au filet",
+        "window_tile": "Marge pour l’angle",
+        "window_note": "de {{low}}° à {{high}}° ; sans effet {{plain}}°",
+        "window_none": "Aucun angle ne tombe dans le court. Sans effet : {{plain}}°",
+        "force_tile": "Force due à l’effet",
+        "force_down": "vers le bas, à la frappe ; la balle pèse 0,56 N",
+        "force_up": "vers le haut, à la frappe ; la balle pèse 0,56 N",
+        "force_none": "Sans effet, elle n’existe pas.",
+        "after_tile": "Vitesse après le rebond",
+        "after_note": "avant {{before}} ; même chute sans effet {{plain}} km/h",
+        "kick_tile": "Rebondit ensuite à",
+        "kick_note": "calculé avec l’air et l’effet",
+        "out_note": "seulement pour les balles dans le court",
+        "caption": "Deux fois plus lent qu’en réalité. Les hauteurs sont étirées et la balle est agrandie. La flèche est la force due à l’effet. Ce qui vole plus loin sort de l’image.",
+        "status": {
+          "in": "Dans le court : la balle tombe {{m}} m avant la ligne de fond.",
+          "net": "Filet : la balle ne passe pas.",
+          "long": "Dehors : la balle tombe {{m}} m derrière la ligne de fond.",
+          "plain_in": "La même frappe sans effet : dans le court, {{m}} m avant la ligne.",
+          "plain_net": "La même frappe sans effet : dans le filet.",
+          "plain_long": "La même frappe sans effet : dehors, {{m}} m derrière la ligne.",
+          "still": "Elle ne tourne pas, aucun effet ne la pousse donc."
+        }
+      },
+      "scene": {
+        "spun": "cette frappe",
+        "plain": "sans effet",
+        "net": "filet",
+        "line": "ligne de fond",
+        "time": "{{t}} s",
+        "force": "force",
+        "air": "air"
+      },
+      "chart": {
+        "caption": "En gris : les angles qui tombent dans le court à cette vitesse et à cette hauteur. Le point est votre frappe.",
+        "spin": "Tours par seconde",
+        "flat": "trop à plat : filet",
+        "steep": "trop haut : dehors"
+      },
+      "sweet": {
+        "answer": "Parce que la balle projette l’air vers le haut. Son dessus tourne contre l’air qui passe, son dessous l’accompagne. En bas, l’air reste donc plus longtemps contre la balle et il est dévié vers le haut derrière elle. Qui projette de l’air vers le haut est poussé vers le bas. C’est l’effet Magnus. Pour la frappe de cette page, cela fait 0,33 N au départ, 59 % du poids de la balle, et le poids s’y ajoute.",
+        "caption": "La balle vue de côté, elle vole vers la droite. L’air est un croquis, il n’est pas calculé.",
+        "window": "C’est utile, car une frappe peut échouer de deux façons : trop à plat, elle va dans le filet ; trop haut, elle sort. Depuis 1 m de haut et à 108 km/h, seuls les angles de 4,0° à 8,2° tombent dans le court sans effet dans ce modèle. Avec 40 tours par seconde, c’est de 6,6° à 15,0°, soit environ deux fois plus de marge. À 144 km/h, il reste 1,4° sans effet et 4,7° avec 50 tours.",
+        "kick": "On peut aussi toucher le même endroit sans effet, avec une frappe plus à plat, à 5,1°. Mais elle ne passe que 23 cm au-dessus du filet au lieu de 71 cm. Et elle arrive plus à plat, à 13° au lieu de 20°. Sur terre battue, elle rebondit ensuite à 0,6 m, la balle liftée à 1,0 m."
+      },
+      "model": {
+        "intro": "Sur la balle en vol agissent son poids et l’air. L’air la freine et, si elle tourne, il la pousse aussi en travers de son vol.",
+        "forces": "Les deux forces de l’air croissent avec le carré de la vitesse. L est la force de Magnus : vers le bas pour le lift, vers le haut pour l’effet arrière.",
+        "lift": "Ce qui compte, c’est la vitesse que la rotation donne à la peau de la balle, comparée au vol. Le coefficient reste toujours sous 0,5. Pour la frappe de cette page, la peau va à 8,3 m/s et le coefficient vaut 0,18.",
+        "drag": "L’effet freine aussi : pour la frappe de cette page, le coefficient de traînée passe de 0,55 à 0,69. Les deux formules sont données par le physicien Rod Cross, la seconde d’après des mesures d’A. Stepanek.",
+        "measured": "Est-ce juste ? Cross et C. Lindsey ont filmé des balles de tennis en vol. Quand la peau allait 0,14 à 0,53 fois aussi vite que la balle, ils ont trouvé des coefficients de Magnus de 0,1 à 0,3, très différents d’une frappe à l’autre. La formule y donne 0,11 à 0,26.",
+        "bounce": "Au rebond, c’est le point qui touche le sol qui compte. Sans effet, il glisse à la pleine vitesse de la balle ; avec du lift, plus lentement. Si la balle accroche, elle perd la part de la deuxième ligne. Mais le frottement ne peut pas prendre plus que la troisième ligne : la balle glisse alors jusqu’au bout.",
+        "courts": "Pour la frappe de cette page, la vitesse tombe sur terre battue de 63 à 47 km/h. Si la balle arrivait de la même façon mais sans effet, il resterait 33 km/h. Sur gazon, elle rebondit moins haut, à 0,7 m au lieu de 1,0 m. Comment une balle peut même faire demi-tour au rebond :"
+      },
+      "computed": {
+        "motion": "Le poids tire vers le bas, la traînée contre le vol, la force de Magnus en travers.",
+        "solved": "Le calcul se fait par la méthode de Runge-Kutta par pas de 10 ms, une fois avec l’effet et une fois sans. La balle pèse 57 g et a 3,3 cm de rayon. Le filet est haut de 0,914 m au milieu et se trouve à 11,887 m de la ligne de fond. La page cherche les angles limites par dichotomie.",
+        "ground": "Pour la terre battue, on prend ici ceci : 0,85 de la vitesse vers le bas revient, et le coefficient de frottement est 0,9 ; pour le gazon, 0,675 et 0,55. Pour la terre battue, ce sont les nombres de Cross, 0,9 étant le maximum qu’il donne ; pour le gazon, le milieu de ses fourchettes. Le 0,2 avec lequel le point de contact rebondit est le milieu de ce qu’il donne pour la plupart des balles. La balle compte comme une sphère creuse et mince.",
+        "disagree": "Les mesures se contredisent : en vol, Cross et Lindsey ont trouvé un coefficient de traînée d’environ 0,51 qui n’augmentait pas avec l’effet. En calculant ainsi, 40 tours par seconde laissent 6,8° de marge au lieu de 8,4°, et sans effet 4,0° au lieu de 4,2°. Le gain diminue, mais il reste.",
+        "left_out": "Laissés de côté : le vent, l’effet latéral, les frappes croisées, la taille de la balle au filet et sur la ligne, et le fait que la rotation s’affaiblit en vol. Pour les balles lentes avec énormément de lift, la page va au-delà des mesures. Le même effet, de côté au lieu de vers le bas :"
+      },
+      "symbols": {
+        "L": "force de Magnus, en travers du vol",
+        "D": "traînée de l’air, contre le vol",
+        "rho": "masse volumique de l’air, 1,21",
+        "CL": "coefficient de la force de Magnus",
+        "CD": "coefficient de traînée",
+        "A": "section de la balle",
+        "v": "vitesse de la balle",
+        "u": "vitesse de la peau due à l’effet",
+        "r": "rayon de la balle, 0,033",
+        "omega": "vitesse de rotation, l’effet",
+        "s": "vitesse du point qui touche le sol",
+        "vx": "vitesse le long du sol au rebond",
+        "dv": "vitesse que la balle perd le long du sol",
+        "ex": "part avec laquelle le point de contact repart en arrière, 0,2",
+        "mu": "coefficient de frottement du sol",
+        "ey": "part de la vitesse vers le bas qui repart vers le haut",
+        "w": "vitesse vers le bas au rebond",
+        "m": "masse de la balle, 0,057",
+        "vec_v": "vitesse sous forme de flèche ; avec un point, sa variation",
+        "g": "accélération de la pesanteur, vers le bas",
+        "vhat": "direction du vol, une flèche de longueur 1",
+        "nhat": "flèche de longueur 1 en travers du vol, vers le bas pour le lift"
+      }
+    },
+    "checks": {
+      "cases": {
+        "topspin": {
+          "level": {
+            "title": "Frappée à l’horizontale : 10,85 m",
+            "setting": "108 km/h, 20 tours par seconde, depuis 1 m de haut, à l’horizontale. Imaginez qu’il n’y a pas de filet.",
+            "reads": "Rod Cross calcule pour cette frappe 10,85 m jusqu’au rebond.",
+            "why": "Teste ensemble le vol et la force de Magnus. La page trouve 10,79 m. Cross utilise les mêmes formules : cela teste le calcul, pas la nature."
+          },
+          "spun": {
+            "title": "La marge avec lift : 6,4°",
+            "setting": "108 km/h, 20 tours par seconde, depuis 1 m de haut.",
+            "reads": "Cross : il faut frapper la balle à 5,5° au moins et à 11,9° au plus.",
+            "why": "Teste le cœur de la page. Elle trouve 6,7°, de 5,5° à 12,2°."
+          },
+          "plain": {
+            "title": "La marge sans effet : 4,1°",
+            "setting": "La même frappe sans effet.",
+            "reads": "Cross : de 4,0° à 8,1°.",
+            "why": "La valeur de comparaison. La page trouve 4,2°, de 4,0° à 8,2°."
+          },
+          "lift": {
+            "title": "Le coefficient de la force de Magnus : 0,20",
+            "setting": "30 m/s et 300 rad/s, soit 48 tours par seconde.",
+            "reads": "Cross calcule cet exemple : la peau va à 9,9 m/s, le coefficient vaut 0,20.",
+            "why": "Teste si la formule est bien reprise."
+          },
+          "drag": {
+            "title": "La traînée à 30 m/s : 1,026 N",
+            "setting": "108 km/h sans effet.",
+            "reads": "Cross : 0,00114 fois le carré de la vitesse, 1,026 N à 30 m/s.",
+            "why": "Presque le double du poids de la balle. La page trouve 1,025 N ; Cross arrondit en chemin."
+          },
+          "bounce": {
+            "title": "Après le rebond : 13,0 m/s",
+            "setting": "La frappe de cette page, sur terre battue.",
+            "reads": "D’après la règle de Cross pour les balles qui accrochent et la sphère creuse, résolu à la main.",
+            "why": "Teste le calcul du rebond, pas la nature : un mauvais signe de l’effet se verrait ici.",
+            "step": "Le point de contact repart avec 0,2 de sa vitesse. Le moment cinétique par rapport à lui est conservé. Cela fait deux équations pour la vitesse et la rotation après."
+          }
+        }
+      },
+      "symbols": {
+        "topspin_L": "force de Magnus, en travers du vol",
+        "topspin_D": "traînée de l’air, contre le vol",
+        "topspin_rho": "masse volumique de l’air, 1,21",
+        "topspin_CL": "coefficient de la force de Magnus",
+        "topspin_CD": "coefficient de traînée",
+        "topspin_A": "section de la balle",
+        "topspin_v": "vitesse de la balle",
+        "topspin_u": "vitesse de la peau due à l’effet",
+        "topspin_r": "rayon de la balle, 0,033",
+        "topspin_omega": "vitesse de rotation, l’effet",
+        "topspin_m": "masse de la balle, 0,057",
+        "topspin_vecv": "vitesse sous forme de flèche ; avec un point, sa variation",
+        "topspin_g": "accélération de la pesanteur, vers le bas",
+        "topspin_vhat": "direction du vol, une flèche de longueur 1",
+        "topspin_nhat": "flèche de longueur 1 en travers du vol, vers le bas pour le lift",
+        "topspin_ex": "part avec laquelle le point de contact repart en arrière, 0,2",
+        "topspin_vx": "vitesse le long du sol au rebond",
+        "topspin_alpha": "marge pour l’angle",
+        "topspin_a2": "plus grand angle qui tombe encore dans le court",
+        "topspin_a1": "plus petit angle qui passe le filet",
+        "topspin_v1": "vitesse le long du sol après",
+        "topspin_u1": "vitesse de la peau due à l’effet après"
+      }
+    }
+  }
+}

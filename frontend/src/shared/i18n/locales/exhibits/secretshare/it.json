@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "secretshare": {
+      "at": {
+        "safe": "Una cassaforte si apre solo con il suo numero. Nessuno deve conoscerlo da solo, eppure non deve importare se qualcuno è malato. Perciò ognuna di cinque persone riceve un numero proprio, la sua parte. Tre parti qualsiasi danno il numero della cassaforte, due non ne dicono nulla.",
+        "play": "Scelga chi è presente con la sua parte e faccia provare tutti i numeri: quale si accorda con le parti? Faccia poi venire una terza persona. Infine calcoli la stessa cosa senza resti.",
+        "small": "I segreti veri, per esempio la chiave di un gestore di password, sono molto più grandi. Qui i numeri sono così piccoli che si possono provare tutti: una dimostrazione, non per segreti veri."
+      },
+      "view_safe": "Una curva dalla cassaforte alle parti delle persone; sotto, le cinque persone e una striscia con i numeri ancora possibili",
+      "view_locks": "Una tabella: una riga per persona, una colonna per lucchetto, piena dove la persona ha la chiave",
+      "view_fan": "Nove curve passano per gli stessi due punti e partono dalla cassaforte a nove altezze diverse",
+      "scene": {
+        "share": "parte",
+        "safe": "cassaforte",
+        "locks": "lucchetti",
+        "person": "persona"
+      },
+      "play": {
+        "title": "Chi c’è, e che cosa sanno?",
+        "hint": "Avvia prova un numero dopo l’altro: c’è una curva che comincia lì e passa per le parti? «Ridistribuisci» sorteggia un’altra curva per lo stesso numero, e tutti ricevono parti nuove.",
+        "deal": "Ridistribuisci",
+        "people": "Presenti con la loro parte",
+        "person": "Persona {{person}}",
+        "caption_remainders": "A sinistra, sopra la cassaforte, la curva comincia dal numero provato; i punti sono le parti. In alto e in basso è unita come su un rullo; tra le persone la linea guida solo l’occhio. Striscia: i numeri ancora possibili.",
+        "caption_plain": "A sinistra, sopra la cassaforte, la curva comincia dal numero provato; i punti sono le parti. Tratteggiata: una curva così di certo non è stata sorteggiata. Striscia: i numeri ancora possibili.",
+        "guess": "Numero provato",
+        "guess_hint": "Un numero che potrebbe essere quello giusto. La curva disegnata comincia lì e passa per le prime due parti; se sono meno, è la più dritta.",
+        "secret": "Numero della cassaforte",
+        "secret_hint": "Il segreto. Lo distribuisce Lei; le persone conoscono solo le loro parti.",
+        "reckoning": "Calcolo",
+        "reckonings": {
+          "remainders": "con i resti",
+          "plain": "senza resti"
+        },
+        "size": "Numeri della cassaforte",
+        "size_to": "da 0 a {{last}}",
+        "possible_tile": "Ancora possibili",
+        "gone_tile": "Esclusi",
+        "largest_tile": "Parte più grande",
+        "status": {
+          "trying": "Si prova un numero dopo l’altro.",
+          "open": "Una sola curva passa per tutti questi punti, e comincia da {{secret}}: la cassaforte è aperta.",
+          "miss": "La curva da {{guess}} tocca i primi due punti e manca gli altri. Con tutti si accorda un solo numero.",
+          "nobody": "Non c’è nessuno. Tutti i {{all}} numeri sono possibili.",
+          "one": "Anche da {{guess}} una curva passa per questo punto. Tutti i {{all}} numeri sono ancora possibili, uno quanto l’altro.",
+          "two": "Anche da {{guess}} esattamente una curva passa per entrambi i punti. Tutti i {{all}} numeri sono ancora possibili, uno quanto l’altro.",
+          "only": "Senza resti, qui è già svelato ciò che doveva restare segreto: è possibile ormai un solo numero.",
+          "out": "{{guess}} è escluso: nessuna curva con numeri interi da 0 a {{last}} si accorda con esso. Di {{all}} numeri ne restano {{left}}.",
+          "all": "{{guess}} è possibile, e nessun numero è ancora escluso. Ma non sono più ugualmente probabili.",
+          "left": "{{guess}} è possibile, ma di {{all}} numeri ne restano solo {{left}}. Le persone sono troppo poche per aprire la cassaforte, eppure sanno già qualcosa."
+        }
+      },
+      "locks": {
+        "title": "La stessa cosa con i lucchetti",
+        "hint": "Anche un armadio con molti lucchetti ci riesce: si apre solo quando ci sono abbastanza persone con le loro chiavi. Conti che cosa serve.",
+        "caption": "Ogni colonna è un lucchetto, ogni riga una persona; pieno vuol dire che ha la chiave. A ogni gruppo a cui manca una persona manca esattamente una chiave.",
+        "people": "Persone",
+        "needed": "Quante lo aprono",
+        "needed_hint": "Quante persone devono esserci, non importa quali.",
+        "locks_tile": "Lucchetti",
+        "keys_tile": "Chiavi a persona",
+        "shares_tile": "Parti a persona"
+      },
+      "model": {
+        "intro": "Adi Shamir ha descritto questo metodo nel 1979. Le persone si chiamano da 1 a 5 e stanno in fila; la cassaforte sta a 0. Una curva che comincia dal numero segreto passa sopra tutte, e ogni persona riceve l’altezza della curva al suo posto.",
+        "share": "La parte della persona x: il numero S, più due numeri sorteggiati, uno moltiplicato per x, l’altro per x · x, e di tutto questo il resto della divisione per il numero primo p. Con 71 e 18 e p = 101, da 37 nascono le parti 25, 49, 8, 3 e 34.",
+        "open": "Tre punti fissano una curva così. Questa formula ne calcola direttamente l’inizio da tre posti e tre parti. Una frazione qui vuol dire: per il numero che prende il posto della divisione quando si calcola con i resti.",
+        "two": "E con due? Per ogni curva per due punti ce ne sono altre per gli stessi punti: una per ogni numero c. Alla cassaforte distano c · x₁ · x₂. Quando c va da 0 a p − 1, con i resti ognuno dei p numeri compare esattamente una volta. Perciò due parti non dicono nulla.",
+        "plain": "Senza resti c deve essere un numero intero, e i numeri possibili distano x₁ · x₂. Così le persone 2 e 4 rivelano che va bene solo un numero ogni otto: 12 su 101. Già la persona 2 da sola rivela se il numero è pari.",
+        "locks": "Con i lucchetti: ogni gruppo di k − 1 persone deve essere fermato da un lucchetto di cui tutte le altre hanno la chiave. Per tre su cinque sono 10 lucchetti e 6 chiavi a persona. L’articolo di Shamir comincia con sei su undici: 462 lucchetti e 252 chiavi a persona.",
+        "to_padlock": "Un lucchetto fatto di numeri che chiunque può chiudere e una sola persona può aprire:",
+        "to_keys": "Come due persone concordano un segreto mentre tutti ascoltano:"
+      },
+      "symbols": {
+        "y": "parte della persona x",
+        "x": "posto della persona, da 1 a 5",
+        "S": "numero della cassaforte",
+        "a": "due numeri interi da 0 a p − 1, sorteggiati",
+        "p": "un numero primo più grande di ogni numero: 101 o 1613",
+        "mod": "il resto della divisione per p",
+        "xs": "posti delle tre persone",
+        "ys": "le loro parti",
+        "S2": "un altro numero che si accorda altrettanto bene",
+        "c": "un numero intero da 0 a p − 1",
+        "xs2": "posti delle due persone",
+        "N": "quantità di lucchetti",
+        "K": "chiavi a persona",
+        "n": "persone",
+        "k": "quante devono esserci",
+        "binom": "in quanti modi si possono scegliere k tra n",
+        "b": "il numero per cui si divide, non multiplo di p"
+      },
+      "computed": {
+        "way": "Tutti i numeri sono interi, e dopo ogni passo conta solo il resto della divisione per p. Poiché p è un numero primo, ogni divisione riesce, tranne quella per 0.",
+        "divide": "Invece di dividere per b si moltiplica per il numero che insieme a b lascia il resto 1. Un teorema di Fermat lo indica: b alla p − 2. Con p = 101 un terzo è 34, perché 3 · 34 = 102.",
+        "example": "A mano per le persone 2, 4 e 5: le tre frazioni della formula sono 10/3, −5 e 8/3, quindi con i resti 37, 96 e 70. 37 · 49 + 96 · 3 + 70 · 34 = 4481, che diviso per 101 lascia il resto 37.",
+        "count": "Per la striscia si esamina ogni numero da solo: c’è una curva che comincia lì, passa per tutte le parti e può essere stata sorteggiata? Senza resti questa pagina suppone che anche lì si sorteggino numeri da 0 a p − 1 e che tutti lo sappiano.",
+        "left_out": "Manca una protezione contro le parti false: se qui la persona 5 dice 35 invece di 34, viene fuori il numero 6 invece di 37, e in tre si nota soltanto che la cassaforte resta chiusa. Inoltre il numero sta per intero in un solo luogo una volta quando lo si distribuisce e una quando lo si ricompone. E le curve qui sono sorteggiate quanto basta per una dimostrazione."
+      },
+      "sweet": {
+        "fan": "Per due punti passano quante curve si vuole di questo tipo, e alla cassaforte arrivano a ogni altezza. Chi conosce due punti può quindi immaginare una curva adatta per ogni numero. Il terzo punto sta su una sola di esse.",
+        "caption": "I punti pieni si conoscono. Vi passano curve da ogni altezza; se ne mostrano nove. Il punto aperto della persona 5 sceglie quella che parte da 37. Una curva più piatta di quella sopra, perché tutto stia nell’immagine.",
+        "roll": "Perché davvero nessun numero sia favorito, si calcola con i resti. I numeri stanno allora come su un rullo: dopo 100 torna 0. A ognuno dei 101 numeri corrispondono altrettante curve, e due persone sanno tanto poco quanto chi non ha nessuna parte.",
+        "use": "Shamir lo propose per aziende in cui servono tre firme: bastano tre parti qualsiasi, e chi deve contare di più ne riceve diverse. Oggi si divide così, per esempio, la chiave di un gestore di password."
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretshare": {
+          "share": {
+            "title": "La parte 329",
+            "setting": "Numero 1234, p = 1613, con i resti; c’è la persona 2.",
+            "reads": "La parte della persona 2 nell’esempio della Wikipedia inglese.",
+            "why": "Verifica la distribuzione con i resti."
+          },
+          "back": {
+            "title": "Tre parti danno 1234",
+            "setting": "Lo stesso numero senza resti; ci sono le persone 2, 4 e 5.",
+            "reads": "Il numero che danno tre parti.",
+            "why": "Verifica la ricomposizione sui tre punti 1942, 3402 e 4414 di Wikipedia."
+          },
+          "every": {
+            "title": "Due non sanno nulla: 101 su 101",
+            "setting": "Numero 37, p = 101, con i resti; ci sono le persone 2 e 4.",
+            "reads": "Quanti numeri sono ancora possibili dopo due parti.",
+            "why": "Verifica l’affermazione di Shamir: per ogni numero da 0 a p − 1 c’è esattamente una curva per i punti noti."
+          },
+          "even": {
+            "title": "Senza resti: solo numeri pari",
+            "setting": "Numero 1234 senza resti; c’è solo la persona 2.",
+            "reads": "Quanti dei 1613 numeri sono ancora possibili dopo una parte.",
+            "why": "Verifica la falla descritta da Wikipedia: una sola parte rivela che il numero è pari.",
+            "step": "S = 1942 − 2a₁ − 4a₂ è sempre pari. Già con a₂ = 0 e a₁ da 165 a 971 compare ogni numero pari da 0 a 1612; sono 807."
+          },
+          "twelve": {
+            "title": "Senza resti: 12 su 101",
+            "setting": "Numero 37, p = 101, senza resti; ci sono le persone 2 e 4.",
+            "reads": "Quanti numeri sono ancora possibili dopo due parti.",
+            "why": "Verifica il conteggio della pagina passando in rassegna ogni coppia a₁, a₂ da 0 a 100.",
+            "step": "Le parti sono 251 e 609. Si contano i numeri che soddisfano entrambe le equazioni con gli stessi a₁ e a₂: 5, 13, 21 e così via fino a 93, sempre 2 · 4 = 8 più avanti."
+          },
+          "locks": {
+            "title": "462 lucchetti",
+            "setting": "Undici persone, di cui sei aprono l’armadio.",
+            "reads": "La quantità di lucchetti all’inizio dell’articolo di Shamir.",
+            "why": "Verifica il conteggio dei gruppi a cui deve mancare una chiave."
+          }
+        }
+      },
+      "symbols": {
+        "secretshare_y": "parte della persona x",
+        "secretshare_x": "posto della persona",
+        "secretshare_S": "numero della cassaforte",
+        "secretshare_ys": "parti delle persone 2, 4 e 5",
+        "secretshare_N": "numeri ancora possibili",
+        "secretshare_p": "numero primo, qui 101",
+        "secretshare_a": "i due numeri sorteggiati, interi e da 0 a p − 1",
+        "secretshare_locks": "lucchetti: tanti sono i gruppi di cinque tra undici"
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "franckhertz": {
+      "at": {
+        "tube": "Un tubo de vidrio sin aire, con un poco de vapor de mercurio. A la izquierda, un hilo incandescente emite electrones. Una tensión los atrae hacia una rejilla, a la derecha. Los que la cruzan deben vencer aún una pequeña tensión contraria para alcanzar la placa. Lo que llega allí se mide como corriente.",
+        "history": "En 1914, en Berlín, James Franck y Gustav Hertz fueron subiendo la tensión y leyendo la corriente. Subía, caía, volvía a subir y volvía a caer, a intervalos de 4,8 a 5,0 voltios. Aquí cuenta usted mismo los electrones."
+      },
+      "view_tube": "El tubo de lado: los electrones vuelan del hilo a la rejilla a través del gas; debajo, la energía de uno de ellos",
+      "view_curve": "Cuántos electrones llegan con cada tensión",
+      "view_trick": "Un diente de sierra: la energía que le queda a un electrón en la rejilla, según la tensión",
+      "scene": {
+        "wire": "Hilo caliente",
+        "mesh": "Rejilla",
+        "plate": "Placa",
+        "energy": "Energía de un electrón, eV",
+        "way": "Del hilo a la rejilla: 7 mm",
+        "counted": "{{n}} de 200 llegados"
+      },
+      "play": {
+        "title": "Suba la tensión",
+        "hint": "La tensión sube sola hasta 40 voltios, y en cada paso se cuentan 200 electrones. O ajústela con el control. Al empezar de nuevo vuelve a cero, con otros electrones.",
+        "gas": "Qué hay en el tubo",
+        "mercury": "Mercurio",
+        "neon": "Neón",
+        "empty": "nada",
+        "volts": "Tensión",
+        "volts_hint": "Entre el hilo y la rejilla. Cada voltio da a un electrón un electronvoltio (eV) de energía en todo el camino. Las marcas: porciones enteras del gas.",
+        "hold": "Tensión contraria",
+        "hold_hint": "Entre la rejilla y la placa. Detiene a los que llegan con poca energía. Sin ella no se verían las caídas.",
+        "way": "Camino hasta el choque",
+        "way_hint": "Lo que un electrón recorre aún, de media, cuando su energía basta para una porción. Un vapor más caliente es más denso, y el camino más corto.",
+        "caption": "Franjas luminosas: ahí los electrones entregan su porción. La luz del mercurio es ultravioleta e invisible; aquí está coloreada. Todos los electrones se dibujan igual de rápidos; su estela es más larga cuanta más energía tienen.",
+        "status": {
+          "zero": "Todavía no hay tensión que atraiga a los electrones.",
+          "weak": "{{volts}} es demasiado poco: ningún electrón vence la tensión contraria de {{hold}}.",
+          "empty": "Nada se interpone: con {{volts}} llegan todos los electrones. Más tensión no cambia nada, y no hay ninguna caída.",
+          "bounce": "{{volts}} no bastan para una porción entera de {{step}}. Los electrones rebotan y conservan su energía. Llega el {{share}} %.",
+          "stuck": "Porciones enteras de {{step}} para las que bastan {{volts}}: {{n}}. Quien las ha entregado todas conserva {{left}}, demasiado poco para la placa. Llega el {{share}} %.",
+          "again": "Porciones enteras de {{step}} para las que bastan {{volts}}: {{n}}. Quien las ha entregado todas conserva {{left}}; basta si vuela bien hacia delante. Llega el {{share}} %."
+        },
+        "share": "Llegan, según el cálculo",
+        "counted": "Contados de 200",
+        "left": "Queda en la rejilla",
+        "first": "Primera porción a los",
+        "spacing": "De pico a pico",
+        "wave": "Luz de los átomos",
+        "speed": "Velocidad con una porción"
+      },
+      "chart": {
+        "caption": "Puntos: 200 electrones cada uno, contados. Línea: calculada. A trazos: las tensiones en que cae la proporción.",
+        "axis_share": "Llegados, %",
+        "axis_volts": "Tensión, V"
+      },
+      "trick": {
+        "caption": "La energía en la rejilla tras todas las porciones debidas, para el mercurio. Más tensión no siempre significa más energía al final.",
+        "too_little": "demasiado poco para la placa",
+        "axis_left": "Energía en la rejilla, eV"
+      },
+      "sweet": {
+        "answer": "Se ve en que la corriente cae a ciertas tensiones. Si un átomo de mercurio aceptara cualquier cantidad de energía, por pequeña que fuera, los electrones se frenarían poco a poco, un poco con cada tensión. Pero no acepta nada hasta que un electrón trae 4,9 electronvoltios, y entonces los toma todos de golpe.",
+        "numbers": "En este modelo, a 4,9 voltios llega aún el 69 % de los electrones; a 5,0 voltios, el 4 %. Justo antes de la rejilla han entregado toda su energía y ya no vencen la tensión contraria. Con más tensión, eso ocurre antes, y en el resto del camino reúnen energía nueva. A 9,8 voltios basta para la segunda porción.",
+        "light": "Y la porción vuelve a salir: el átomo la emite como luz. Franck y Hertz vieron que 4,9 voltios concuerdan con una línea ultravioleta ya conocida del mercurio, 253,6 nm. Con el tubo vacío no hay caídas; pruébelo arriba."
+      },
+      "model": {
+        "gain": "La tensión tira igual en todas partes. Un electrón que no entrega nada por el camino gana la misma energía en cada milímetro. En la rejilla tiene tantos electronvoltios como voltios se aplican.",
+        "bounce": "Por debajo de 4,9 eV rebota en los átomos como una pelota de ping-pong en un coche. Un átomo de mercurio pesa unas 366 000 veces más, así que un rebote cuesta de media solo una parte en unas 180 000 de la energía. El modelo la toma por cero.",
+        "hit": "A partir de 4,9 eV un choque puede subir el átomo a su escalón. No ocurre enseguida, sino en el siguiente choque adecuado: con cada tramo disminuye la proporción de electrones que aún conservan su porción. En el modelo, un choque le cuesta al electrón exactamente 4,9 eV.",
+        "through": "Tras tantos choques, los electrones llegan a la rejilla en todas direcciones. Contra la tensión contraria solo cuenta el movimiento hacia delante. Por eso, incluso de los rápidos llega solo una parte: en el modelo, el 69 % con 4,9 eV contra 1,5 voltios.",
+        "wave": "El átomo vuelve a bajar y emite la porción como luz. A 4,9 eV le corresponde una onda de 253 nm; lo medido son 253,6. La diferencia se debe a que 4,9 está redondeado.",
+        "neon": "Con neón la luz se hace visible. Su porción es mayor, 18,7 eV. El átomo baja primero solo hasta 16,6 eV y brilla entonces de color naranja. A 37,4 voltios flotan en el tubo dos capas luminosas, una en el centro y otra en la rejilla.",
+        "meaning": "Franck y Hertz tomaron al principio los 4,9 voltios por la tensión que arranca un electrón al átomo. En 1915 Niels Bohr los interpretó como un salto a un escalón más alto dentro del átomo, y así se entienden hoy.",
+        "to_balmer": "Los escalones de un átomo, leídos en su luz:",
+        "to_photoeffect": "También la luz entrega su energía solo en porciones:",
+        "to_millikan": "Y la carga también viene solo en porciones:"
+      },
+      "computed": {
+        "queue": "Cada electrón se calcula por separado. Cada 4,9 voltios del camino vence una porción. Solo se paga en el siguiente choque, un trecho al azar más allá, y nunca antes que la anterior. Es una cola, como en una caja. El azar sale de un generador de números aleatorios.",
+        "sum": "La línea del gráfico no necesita azar. Para cada número de porciones aún debidas, su probabilidad se lleva de un vencimiento al siguiente. Luego se suma la parte de cada grupo que alcanza la placa.",
+        "real": "Un tubo real es más que el modelo. El mercurio tiene tres escalones muy juntos, a 4,67, 4,89 y 5,46 eV. En una medición de 2006 la distancia de caída a caída creció de 4,78 a 5,03 voltios. Los investigadores lo explican con electrones que chocan tarde y entregan entonces más que el escalón más bajo. En el modelo todos pierden lo mismo y, si el camino hasta el choque es corto, la distancia no cambia.",
+        "left_out": "El camino medio hasta el choque empieza en 0,05 mm; aquella medición halló 0,097 mm a 145 °C y 0,022 mm a 190 °C. Para el neón halló de 0,17 a 0,18 mm, en un tubo de 6 mm. La página empieza también ahí con 0,05 mm y calcula con los mismos 7 mm. Se omiten la energía de los electrones al salir del hilo, la tensión entre metales distintos, que desplaza toda la curva, y la rotura de átomos. Se muestra la proporción, no la corriente: en el tubo real sus picos son cada vez más altos."
+      },
+      "symbols": {
+        "E": "energía del electrón",
+        "e": "carga del electrón, en valor absoluto",
+        "U": "tensión entre hilo y rejilla",
+        "x": "lugar, desde el hilo",
+        "L": "distancia del hilo a la rejilla",
+        "dE": "energía que cuesta de media un rebote",
+        "m": "masa del electrón",
+        "M": "masa del átomo",
+        "q": "proporción de electrones que tras el camino s aún tienen su porción",
+        "s": "camino desde que la energía basta para la porción",
+        "ell": "camino medio hasta el choque",
+        "P": "proporción que alcanza la placa",
+        "V": "tensión contraria",
+        "lambda": "longitud de onda de la luz",
+        "h": "constante de Planck",
+        "c": "velocidad de la luz",
+        "E1": "una porción: 4,9 eV en el mercurio, 18,7 eV en el neón",
+        "xk": "lugar donde se entrega la porción número k",
+        "sk": "camino al azar hasta el choque, de media ℓ",
+        "k": "número de la porción",
+        "n": "número de porciones aún debidas",
+        "pn": "probabilidad de que en la rejilla se deban aún n porciones",
+        "r": "lo que queda en la rejilla una vez entregadas todas las porciones"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "franckhertz_e": "carga del electrón, en valor absoluto",
+        "franckhertz_E1": "una porción: 4,9 eV en el mercurio, 18,7 eV en el neón",
+        "franckhertz_lambda": "longitud de onda de la luz",
+        "franckhertz_h": "constante de Planck",
+        "franckhertz_c": "velocidad de la luz",
+        "franckhertz_m": "masa del electrón",
+        "franckhertz_L": "distancia del hilo a la rejilla",
+        "franckhertz_U": "tensión entre hilo y rejilla",
+        "franckhertz_P": "proporción que alcanza la placa",
+        "franckhertz_V": "tensión contraria",
+        "franckhertz_ell": "camino medio hasta el choque",
+        "franckhertz_r": "lo que queda en la rejilla una vez entregadas todas las porciones",
+        "franckhertz_U1": "tensión a la que la proporción cae por primera vez",
+        "franckhertz_dU": "distancia media de caída a caída",
+        "franckhertz_U412": "tensiones en la 4.ª y en la 12.ª caída",
+        "franckhertz_v": "velocidad del electrón",
+        "franckhertz_x1": "lugar de la primera capa luminosa, desde el hilo",
+        "franckhertz_q0": "proporción que aún tiene su porción en la rejilla"
+      },
+      "cases": {
+        "franckhertz": {
+          "first": {
+            "title": "La primera caída: 4,9 V",
+            "setting": "En el tubo, mercurio; tensión 4,9 V, tensión contraria 1,5 V, camino hasta el choque 0,05 mm.",
+            "reads": "La proporción cae en cuanto la tensión basta para una porción entera.",
+            "why": "Comprueba dónde cae por primera vez la curva calculada. Se recorre en pasos de una décima de voltio."
+          },
+          "spacing": {
+            "title": "De caída a caída: 4,89 V medidos",
+            "setting": "En el tubo, mercurio; tensión 40 V, tensión contraria 1,5 V, camino hasta el choque 0,05 mm.",
+            "reads": "La tensión de la 4.ª a la 12.ª caída de un tubo real, dividida entre ocho.",
+            "why": "Comprueba la distancia con una medición de 2006. La página tiene siempre 4,9; se admite un 0,5 %, porque las distancias reales crecen de 4,78 a 5,03 V y solo se compara su media."
+          },
+          "light": {
+            "title": "La luz del mercurio: 253,6 nm",
+            "setting": "En el tubo, mercurio; tensión 4,9 V, tensión contraria 1,5 V, camino hasta el choque 0,05 mm.",
+            "reads": "Cuanto mayor es la porción, más corta es la onda de la luz que se la lleva.",
+            "why": "Comprueba si 4,9 eV concuerdan con la línea que nombran Franck y Hertz. La página da 253,0 nm; se admite un 0,3 % porque 4,9 está redondeado."
+          },
+          "speed": {
+            "title": "Velocidad de un electrón de 4,9 eV: 1,3 millones de m/s",
+            "setting": "En el tubo, mercurio; tensión 4,9 V, tensión contraria 1,5 V, camino hasta el choque 0,05 mm.",
+            "reads": "La velocidad se deduce de la energía de movimiento.",
+            "why": "Comprueba la conversión de energía en velocidad. La página da 1,313 millones de m/s; se admite un 1,5 % porque la fuente redondea a dos cifras."
+          },
+          "neon": {
+            "title": "Neón a 37,4 V: la primera capa a 3,5 mm",
+            "setting": "En el tubo, neón; tensión 37,4 V, tensión contraria 1,5 V, camino hasta el choque 0,05 mm.",
+            "reads": "Donde la energía ganada basta por primera vez para una porción, el gas brilla.",
+            "why": "Comprueba el lugar de la capa luminosa. La fuente la sitúa a 37,4 voltios a medio camino entre el hilo y la rejilla; con los 7 mm con que calcula esta página son 3,5 mm."
+          },
+          "share": {
+            "title": "Vapor tenue a 6,9 V: llega el 25,9 %",
+            "setting": "En el tubo, mercurio; tensión 6,9 V, tensión contraria 1,5 V, camino hasta el choque 0,5 mm.",
+            "reads": "Dos grupos: quien aún tiene su porción sigue con toda la energía; los demás, con el resto.",
+            "why": "Comprueba la proporción allí donde vence como mucho una porción y se puede calcular a mano. Para ello, el camino hasta el choque es diez veces más largo que al principio.",
+            "step": "Ninguna fuente da este número. A 6,9 V vence una porción en los últimos 2,0 V del camino, es decir, 2,03 mm. Tras 2,03 mm, un 1,7 % aún no la ha entregado. De ambos grupos, la tensión contraria quita la parte cuyo movimiento hacia delante no basta."
+          }
+        }
+      }
+    }
+  }
+}

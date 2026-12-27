@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "layerprint": {
+      "view_section": "La esfera cortada, hasta donde está impresa, sobre la base de impresión, con sus soportes",
+      "view_threads": "El borde de las últimas capas, ampliado: hilo sobre hilo",
+      "at": {
+        "printer": "La impresora 3D funde un filamento de plástico y lo deposita por una boquilla fina. Cuando ha dibujado una capa, sigue un poco más arriba. Así crece un cuerpo hecho solo de rodajas.",
+        "here": "Aquí imprime una esfera hueca, entera o en dos mitades. La lupa muestra si el hilo exterior aún se apoya en la capa de abajo."
+      },
+      "play": {
+        "title": "Imprima la esfera",
+        "hint": "Deje crecer la esfera y mire qué pasa bajo el techo del hueco. Después imprima dos mitades.",
+        "way": "Se imprime",
+        "ways": {
+          "whole": "Esfera entera",
+          "domes": "Mitades, abertura abajo",
+          "bowls": "Mitades, abertura arriba"
+        },
+        "support": "Soportes",
+        "supports": {
+          "on": "Imprimirlos",
+          "off": "Omitirlos"
+        },
+        "done": "Impreso",
+        "done_hint": "Parte de las capas que ya está puesta. Las dos mitades crecen a la vez.",
+        "layer": "Altura de capa",
+        "layer_hint": "Las capas finas dan escalones finos y tardan más.",
+        "width": "Anchura del hilo",
+        "width_hint": "Lo ancho que queda el hilo una vez apretado contra la capa de abajo.",
+        "diameter": "Diámetro de la esfera",
+        "wall": "Grosor de la pared",
+        "caption_section": "Corte por el centro. A trazos, la forma que debe salir; el anillo indica adónde mira la lupa.",
+        "caption_threads": "La lupa: el borde de la última capa y de las de abajo. Arriba se lee cuánto sobresale la última de la anterior. Los hilos rojos necesitan soporte.",
+        "tiles": {
+          "held": "Hilo del borde apoyado",
+          "ridge": "Escalón en el exterior",
+          "limit": "Inclinación máxima sin soporte, desde la vertical",
+          "hanging": "Capas que sobresalen demasiado, por pieza",
+          "wall": "Plástico de la esfera",
+          "support": "Plástico de los soportes",
+          "filament": "Filamento de la bobina",
+          "minutes": "Tiempo de impresión puro"
+        },
+        "status": {
+          "start": "La base está vacía. Serán {{all}} capas.",
+          "first": "Capa {{n}} de {{all}}: está sobre la base.",
+          "resting": "Capa {{n}} de {{all}}: su borde descansa por completo en la capa de abajo.",
+          "holds": "Capa {{n}} de {{all}}: su borde sobresale {{step}} mm. Al menos medio hilo se apoya, y aguanta.",
+          "carried": "Capa {{n}} de {{all}}: su borde sobresale {{step}} mm, más de medio hilo queda en el aire. Lo lleva un soporte.",
+          "sags": "Capa {{n}} de {{all}}: su borde sobresale {{step}} mm, más de medio hilo queda en el aire. Sin soporte, en este modelo se descuelga.",
+          "done_whole": "Lista. Los soportes de fuera se pueden romper. Los de dentro quedan encerrados: {{inside}} g de plástico.",
+          "done_domes": "Listo. Los soportes están dentro de las mitades y se pueden sacar por abajo. Luego se pega.",
+          "done_bowls": "Listo. Los soportes están fuera, bajo las mitades, y el hueco queda vacío. Luego se pega.",
+          "done_off": "Terminado, pero no logrado. Capas con más de medio hilo del borde en el aire, por pieza: {{hung}}."
+        }
+      },
+      "legend": {
+        "wall": "Hilo que aguanta",
+        "support": "Soporte",
+        "air": "Más de la mitad en el aire"
+      },
+      "model": {
+        "slices": "Primero, un programa corta la esfera en capas planas. Cada una es un anillo: por fuera, tan ancho como la esfera a esa altura; por dentro, como el hueco.",
+        "radius": "El radio de una capa a la altura z, contada desde el centro de la esfera. Vale por fuera y, con el radio del hueco, también por dentro.",
+        "rim": "Abajo, cada capa es más ancha que la anterior y su borde sobresale. En el techo del hueco es al revés: el borde avanza hacia dentro, también sobre la nada.",
+        "reach": "Esto sobresale una capa. En una pared vertical, nada; a 45°, justo la altura de una capa; y cuanto más plana la superficie, más.",
+        "half": "¿Cuándo aguanta el hilo exterior? Tomamos una regla de la literatura técnica: cuando al menos la mitad de su anchura se apoya en el hilo de abajo.",
+        "limit": "Es la mayor inclinación que en este modelo aguanta sin soporte. Con 0,45 mm de anchura y 0,2 mm de altura son 48° desde la vertical.",
+        "zones": "Una esfera tiene todas las inclinaciones, desde el costado vertical hasta la cima horizontal. Por eso siempre hay dos zonas planas: por fuera, abajo del todo, y por dentro, arriba del todo. Bajo ellas van soportes.",
+        "inside": "Este espacio ocupa el soporte dentro de una esfera entera. Cuanto mayor es la inclinación que aún aguanta, más estrecha es la columna.",
+        "steps": "Aun donde todo aguanta, la superficie sigue siendo una escalera.",
+        "ridge": "Esta es la altura de un escalón, medida en perpendicular a la superficie. En el costado empinado apenas se ve, cerca de la cima mide una capa entera."
+      },
+      "computed": {
+        "layers": "La página calcula capa por capa: radio, saliente, soporte. Al principio son 200 capas. Una esfera de 100 mm tiene 1000 con capas de 0,1 mm, y así calculada tarda unas 9 horas.",
+        "thread": "El hilo se toma como un rectángulo con extremos semicirculares. Uno junto a otro, los hilos se solapan lo justo para llenar la capa. Dos valores los hemos elegido nosotros: 60 mm de hilo por segundo y soportes con un 20 % de plástico en su espacio.",
+        "area": "La sección del hilo. Con 0,45 mm de anchura y 0,2 mm de altura son 0,081 mm².",
+        "time": "El plástico dividido por lo que sale de la boquilla cada segundo. Para la esfera del principio son 42 minutos, soportes incluidos.",
+        "filament": "El mismo volumen como filamento en la bobina, de 1,75 mm de grosor. Con sus soportes, la esfera del principio gasta 5,1 m.",
+        "left_out": "Quedan fuera los recorridos sin imprimir, el frenado en las curvas, la deformación al enfriarse y los puentes, es decir, tramos cortos que un hilo salva al aire. Por eso las impresiones reales tardan más, y un agujero pequeño en el techo se cierra también sin soporte."
+      },
+      "table": {
+        "layer": "Altura de capa, mm",
+        "slope": "Aguanta hasta, °",
+        "support": "Soportes, g",
+        "time": "Tiempo, min",
+        "caption": "La misma esfera entera, de 40 mm, con capas de tres alturas. La inclinación se cuenta desde la vertical."
+      },
+      "sweet": {
+        "answer": "Se imprime anillo a anillo, de abajo arriba, y cada anillo debe apoyarse en el anterior. En los costados eso sale solo. Pero bajo la cima del hueco el techo se vuelve tan plano que el anillo siguiente quedaría casi del todo en el aire. Allí hace falta un soporte, y de la esfera cerrada ya no sale. En nuestro cálculo son 3,5 g en una esfera cuya pared pesa 11,3 g.",
+        "ways": "Por eso se imprimen dos mitades. Con la abertura abajo se llega a los soportes. Con la abertura arriba el hueco no necesita ninguno, y por fuera bastan 0,67 g. El precio es una costura pegada. O se deja el soporte dentro: muchos programas rellenan de todos modos el interior de un cuerpo con una rejilla suelta.",
+        "thin": "También ayudan las capas más finas. Cada una avanza menos y el hilo sigue igual de ancho. Así aguanta en el modelo un techo más plano y el soporte se estrecha. A cambio, la impresión tarda más.",
+        "rule": "Entre quienes imprimen, la regla general es 45°. En el modelo sale cuando el hilo es el doble de ancho que la altura de la capa. Un fabricante, Prusa, da de 45 a 60°, según la boquilla y los ajustes, y hasta 75° para sus impresoras con refrigeración muy fuerte. Con los valores iniciales, nuestro modelo aguanta hasta 48°; una impresora bien refrigerada puede más. Con capas muy finas, en cambio, promete más que el fabricante: 77° con 0,05 mm. Solo conoce la geometría, no el enfriamiento ni el hundimiento del hilo.",
+        "steppermotor_link": "Cómo sabe el cabezal dónde está:",
+        "overhang_link": "También aquí cada pieza sobresale un poco de la de abajo:"
+      },
+      "symbols": {
+        "r": "radio de la capa",
+        "R": "radio de la esfera",
+        "z": "altura de la capa sobre el centro de la esfera",
+        "delta": "saliente sobre la capa de abajo",
+        "h": "altura de capa",
+        "alpha": "inclinación de la superficie, desde la vertical",
+        "limit": "mayor inclinación que aguanta sin soporte",
+        "w": "anchura del hilo",
+        "Vs": "espacio del soporte interior",
+        "Ri": "radio del hueco",
+        "s": "altura del escalón, perpendicular a la superficie",
+        "A": "sección del hilo",
+        "t": "tiempo de impresión",
+        "V": "volumen del plástico, con soportes",
+        "v": "velocidad de la boquilla",
+        "L": "longitud del filamento",
+        "d": "diámetro del filamento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "layerprint": {
+          "slope": {
+            "title": "La regla de los 45°",
+            "setting": "Altura de capa 0,25 mm, anchura del hilo 0,5 mm.",
+            "reads": "Media anchura del hilo dividida por la altura de capa.",
+            "why": "Comprueba la mayor inclinación sin soporte: 45° si el hilo es el doble de ancho que la altura de la capa.",
+            "step": "La fuente pide que se apoye medio hilo. Entonces una capa puede avanzar w/2 mientras sube h. La razón de ambos es la tangente de la inclinación."
+          },
+          "thread": {
+            "title": "Sección del hilo",
+            "setting": "Altura de capa 0,2 mm, anchura del hilo 0,45 mm.",
+            "reads": "Un rectángulo y dos semicírculos.",
+            "why": "Comprueba la sección de la que sale el tiempo de impresión: 0,0814 mm²."
+          },
+          "wall": {
+            "title": "Peso de la esfera",
+            "setting": "Esfera entera, 40 mm, pared 2 mm, altura de capa 0,2 mm.",
+            "reads": "Esfera grande menos esfera pequeña, por la densidad.",
+            "why": "Comprueba que 200 anillos planos pesan juntos lo mismo que la cáscara redonda: 11,26 g."
+          },
+          "spool": {
+            "title": "Un kilogramo de filamento",
+            "setting": "La esfera entera del principio, con soportes.",
+            "reads": "Masa dividida por la densidad y por la sección del filamento.",
+            "why": "Comprueba cómo la página pasa de gramos a metros: 335 m por kilogramo."
+          },
+          "ridge": {
+            "title": "Altura de un escalón",
+            "setting": "La esfera del principio, capa 171 de 200: 14,1 mm sobre el centro.",
+            "reads": "Altura de capa por el coseno del ángulo entre la vertical y la normal a la superficie, en la esfera z entre R.",
+            "why": "Comprueba la escalera del exterior con la fórmula de la literatura técnica: 0,141 mm."
+          },
+          "inside": {
+            "title": "El soporte encerrado",
+            "setting": "Esfera entera, 40 mm, pared 2 mm, altura de capa 0,2 mm, anchura del hilo 0,45 mm.",
+            "reads": "Una columna a través del hueco, con un 20 % de plástico.",
+            "why": "Comprueba el soporte que ya no sale: 3,5 g. Se admite un 2 %, porque la página calcula con capas enteras.",
+            "step": "El soporte llega tan lejos del eje como el techo es demasiado plano: hasta el radio Rᵢ · cos α. La parte del hueco dentro de esta columna es todo el hueco menos el anillo que la rodea, cuyo volumen va con sin³ α."
+          }
+        }
+      },
+      "symbols": {
+        "layerprint_limit": "mayor inclinación sin soporte, desde la vertical",
+        "layerprint_w": "anchura del hilo",
+        "layerprint_h": "altura de capa",
+        "layerprint_A": "sección del hilo",
+        "layerprint_m": "masa del plástico",
+        "layerprint_rho": "densidad del plástico",
+        "layerprint_R": "radio de la esfera",
+        "layerprint_Ri": "radio del hueco",
+        "layerprint_L": "longitud del filamento",
+        "layerprint_d": "diámetro del filamento",
+        "layerprint_s": "altura del escalón",
+        "layerprint_z": "altura de la capa sobre el centro",
+        "layerprint_f": "parte de plástico en el espacio del soporte"
+      }
+    }
+  }
+}

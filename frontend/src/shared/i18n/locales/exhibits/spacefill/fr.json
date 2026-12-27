@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "spacefill": {
+      "view_ring": "Des solides dans l’espace, placés autour d’une arête verticale commune",
+      "view_block": "Un solide au milieu, avec un voisin sur chacune de ses faces",
+      "view_edge": "Les mêmes pièces vues le long de l’arête : leurs angles et ce qui reste ouvert du tour complet",
+      "view_walls": "Surface d’une cellule de volume 1 : cube 6, dodécaèdre rhombique 5,345, octaèdre tronqué 5,315, mousse de Kelvin 5,306, mousse de Weaire et Phelan 5,288, boule 4,836",
+      "at": {
+        "blocks": "On peut empiler des cubes jusqu’à remplir l’espace sans aucun vide. Avec d’autres blocs, cela marche rarement. Une seule arête révèle souvent si c’est possible ou non.",
+        "here": "Ici, vous placez des solides égaux, pièce par pièce, autour d’une arête commune. Si le tour se ferme, vous pouvez continuer à construire. S’il reste une fente, ni pousser ni tourner n’y change rien."
+      },
+      "play": {
+        "title": "Placez des solides autour d’une arête",
+        "hint": "Choisissez un solide et ajoutez pièce après pièce. Si le tour se ferme, le bouton à côté ajoute un voisin sur chaque face.",
+        "start": "Tourner",
+        "to_ring": "Autour de l’arête",
+        "to_block": "Entourer partout",
+        "kit": "Bloc",
+        "kits": {
+          "tetrahedron": "Tétraèdre",
+          "cube": "Cube",
+          "octahedron": "Octaèdre",
+          "dodecahedron": "Dodécaèdre",
+          "icosahedron": "Icosaèdre",
+          "rhombic": "Dodécaèdre rhombique",
+          "truncated": "Octaèdre tronqué",
+          "mixed": "Tétraèdres et octaèdres"
+        },
+        "count": "Pièces autour de l’arête",
+        "count_hint": "Autant de pièces se partagent l’arête. Au-delà de la butée, aucune autre n’entre.",
+        "pull": "Écartement, en arêtes",
+        "pull_hint": "Écarte les pièces pour que l’on voie à l’intérieur. Une arête mesure 1.",
+        "yaw": "En faire le tour",
+        "yaw_hint": "Tourne seulement votre regard. Rien ne change aux pièces.",
+        "caption_ring": "Le trait vertical est l’arête commune. Chaque pièce a la couleur de son angle dans l’image du dessous.",
+        "caption_block": "Au milieu une pièce, sur chacune de ses faces un voisin. Les voisins de devant sont dessinés transparents.",
+        "caption_edge": "Vu d’en haut, le long de l’arête : chaque secteur est l’angle d’une pièce. En pointillé, ce qui reste ouvert.",
+        "filled_tile": "Occupé sur 360°",
+        "left_tile": "Reste ouvert",
+        "surface_tile": "Surface pour un volume 1",
+        "status": {
+          "room": "Pièces placées : {{n}}. Il reste {{left}}°, la pièce suivante demande {{next}}°.",
+          "crack": "Pièces placées : {{n}}. Il reste {{left}}°, une pièce de plus demanderait {{next}}°. Ce solide seul ne remplit pas l’espace.",
+          "closed": "Pièces placées : {{n}}. Ensemble, cela fait exactement 360° et le tour est fermé. Ces blocs remplissent l’espace.",
+          "block": "La pièce du milieu a un voisin identique sur chaque face. Cela continue ainsi dans toutes les directions.",
+          "block_mixed": "L’octaèdre du milieu a un tétraèdre sur chacune de ses 8 faces. D’autres octaèdres entrent dans les angles qui restent.",
+          "pulled": "Ici, les pièces sont écartées pour que l’on voie à l’intérieur."
+        }
+      },
+      "model": {
+        "angle": "Deux faces qui se rencontrent sur une arête forment un angle à l’intérieur du solide. Pour le cube, c’est 90°, pour le tétraèdre 70,53°. On le lit sur deux flèches perpendiculaires aux faces et tournées vers l’extérieur.",
+        "dihedral": "Plus les deux flèches s’écartent l’une de l’autre, plus l’arête est aiguë. Pour le tétraèdre, le cosinus de l’angle vaut un tiers.",
+        "round": "Des solides placés autour d’une arête se partagent le tour complet de 360°. S’il reste quelque chose, il y a là un trou.",
+        "crack": "Cinq tétraèdres demandent 352,64°, il reste 7,36°. Trois dodécaèdres laissent 10,30°, trois octaèdres 31,59° et deux icosaèdres 83,62°. Seuls quatre cubes ne laissent rien.",
+        "flat": "Une arête peut aussi se trouver au milieu de la face d’un voisin. Il reste alors 180° à remplir. Cela ne tombe pas juste non plus avec l’un de ces quatre angles. Des cinq solides réguliers, seul le cube remplit donc l’espace à lui seul.",
+        "two": "Ensemble, on peut davantage. Les angles du tétraèdre et de l’octaèdre font exactement 180° à eux deux. Et si l’on coupe les six pointes d’un octaèdre, on obtient l’octaèdre tronqué, avec huit hexagones et six carrés.",
+        "mixed": "Deux tétraèdres et deux octaèdres, en alternance, ferment le tour : 70,53° et 109,47°, deux fois chacun.",
+        "truncated": "Avec des octaèdres tronqués, trois pièces se rencontrent à chaque arête. L’une y a 109,47° entre deux hexagones, deux y ont 125,26° entre un hexagone et un carré. Sans arrondi, cela fait exactement 360°.",
+        "proof": "L’angle peut seulement exclure un solide. Que les autres remplissent vraiment l’espace, c’est la construction elle-même qui le montre : on pousse le cube, le dodécaèdre rhombique et l’octaèdre tronqué à travers chacune de leurs faces, sans les tourner, et chaque copie s’ajuste exactement à la suivante."
+      },
+      "computed": {
+        "solved": "La page calcule avec des formules fermées, sans pas de temps. Elle connaît les sommets de chaque solide, en tire les faces et les angles et place les pièces l’une après l’autre autour de l’arête. Toutes les arêtes ont la même longueur.",
+        "surface": "Voilà la surface d’un solide ramené au volume 1. Le cube a 6, l’octaèdre tronqué 5,315.",
+        "foams": "Les valeurs des deux mousses aux parois courbes viennent de la littérature ; la page ne les recalcule pas. L’icosaèdre se contenterait même de 5,148, mais il ne remplit pas l’espace.",
+        "left_out": "Sont laissés de côté les mélanges d’autres solides et les blocs qu’il faut tourner ou refléter pour remplir l’espace. Les vrais blocs ont en outre des arêtes arrondies et un peu de jeu ; une fente aussi étroite que celle de cinq tétraèdres se remarque donc à peine."
+      },
+      "sweet": {
+        "answer": "Les cubes, les dodécaèdres rhombiques et les octaèdres tronqués s’assemblent sans vide, de même que les tétraèdres avec les octaèdres. Ce ne sont pas les seuls : les briques et les colonnes hexagonales remplissent aussi l’espace. Les tétraèdres seuls n’y arrivent pas, si bien que cela paraisse.",
+        "aristotle": "C’est justement là qu’Aristote s’est trompé. Son traité Du ciel dit que deux solides seulement remplissent l’espace : la pyramide et le cube. Par pyramide, on entend le tétraèdre régulier. Au XVe siècle, Regiomontanus aurait contredit Averroès, le commentateur d’Aristote ; l’écrit est perdu. L’empilement de tétraèdres le plus dense trouvé jusqu’ici remplit 85,63 % de l’espace.",
+        "foam": "Quel partage sans vide en cellules de même taille demande le moins de paroi ? Lord Kelvin a posé la question en 1887, en pensant à la mousse de savon. Il proposait l’octaèdre tronqué aux parois légèrement courbes. La courbure économise un peu moins de 0,2 %.",
+        "weaire": "Pendant plus de cent ans, personne n’a trouvé mieux. En 1993, Denis Weaire et Robert Phelan ont trouvé par ordinateur une mousse faite de deux sortes de cellules, à 12 et 14 faces, qui économise encore 0,3 %. Peut-on faire mieux ? Ce n’est pas démontré. Si l’on exige des parois planes et seulement des copies décalées d’un même solide, c’est l’octaèdre tronqué qui gagne, selon une prépublication de 2026.",
+        "ice": "La chimie connaît le même motif. Dans une forme d’hydrate de gaz, par exemple avec du méthane, des molécules d’eau occupent les sommets de telles cellules et le gaz est retenu dans les cages.",
+        "honeycomb_link": "Les abeilles ont la même question dans le plan :",
+        "packing_link": "Les boules laissent toujours des vides. Combien peu il peut en rester :"
+      },
+      "walls": {
+        "axis": "Surface d’une cellule de volume 1",
+        "cube": "Cube",
+        "rhombic": "Dodécaèdre rhombique",
+        "truncated": "Octaèdre tronqué",
+        "kelvin": "Mousse de Kelvin, courbe",
+        "weaire": "Mousse de Weaire et Phelan",
+        "ball": "Boule (laisse des vides)",
+        "caption": "Plus à gauche signifie moins de paroi. L’axe ne commence pas à zéro. Pour la mousse de Weaire et Phelan, c’est la moyenne de ses cellules."
+      },
+      "symbols": {
+        "theta": "angle à l’intérieur du solide entre deux faces à une arête",
+        "normals": "flèches de longueur 1, perpendiculaires aux deux faces, vers l’extérieur",
+        "n": "nombre de pièces autour de l’arête",
+        "delta": "angle qui reste ouvert",
+        "thetaT": "angle du tétraèdre",
+        "thetaO": "angle de l’octaèdre",
+        "theta66": "angle entre deux hexagones",
+        "theta46": "angle entre un carré et un hexagone",
+        "s": "surface pour un volume 1",
+        "A": "surface du solide",
+        "V": "volume du solide"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacefill": {
+          "tetrahedra": {
+            "title": "Cinq tétraèdres",
+            "setting": "Cinq tétraèdres autour d’une arête.",
+            "reads": "L’angle ouvert, en part du tour complet.",
+            "why": "Vérifie la fente d’après la valeur d’un mathématicien : 0,020433 du tour."
+          },
+          "dodecahedra": {
+            "title": "Trois dodécaèdres",
+            "setting": "Trois dodécaèdres autour d’une arête.",
+            "reads": "L’angle du dodécaèdre et ce que trois d’entre eux laissent ouvert.",
+            "why": "Vérifie le vide des dodécaèdres : 10,305°.",
+            "step": "La source donne l’angle à l’arête. On en retire trois de 360°."
+          },
+          "mixed": {
+            "title": "Tétraèdres et octaèdres",
+            "setting": "Deux de chaque, en alternance autour d’une arête.",
+            "reads": "La somme des quatre angles.",
+            "why": "Vérifie que le tour se ferme : 360°.",
+            "step": "Les sources donnent les deux angles et disent que les deux solides remplissent ensemble l’espace. À l’arête, il y en a deux de chaque, et l’on additionne leurs angles."
+          },
+          "truncated": {
+            "title": "Trois octaèdres tronqués",
+            "setting": "Trois octaèdres tronqués autour d’une arête.",
+            "reads": "La somme des trois angles.",
+            "why": "Vérifie que le tour se ferme : 360°.",
+            "step": "À chaque arête, deux hexagones et un carré se trouvent entre les trois pièces. Une pièce est donc entre deux hexagones, et deux sont entre un hexagone et un carré."
+          },
+          "rhombic": {
+            "title": "Paroi du dodécaèdre rhombique",
+            "setting": "Un dodécaèdre rhombique, entouré partout.",
+            "reads": "Surface pour un volume 1.",
+            "why": "Vérifie l’aire et le volume d’après la littérature : 5,345."
+          },
+          "least": {
+            "title": "Paroi de l’octaèdre tronqué",
+            "setting": "Un octaèdre tronqué, entouré partout.",
+            "reads": "Surface pour un volume 1.",
+            "why": "Vérifie l’aire et le volume d’après le théorème de la prépublication : 5,315."
+          }
+        }
+      },
+      "symbols": {
+        "spacefill_delta": "angle qui reste ouvert",
+        "spacefill_theta": "angle du solide à l’arête",
+        "spacefill_sum": "somme des angles autour de l’arête",
+        "spacefill_s": "surface pour un volume 1",
+        "spacefill_A": "surface du solide",
+        "spacefill_V": "volume du solide"
+      }
+    }
+  }
+}

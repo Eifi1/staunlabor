@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "migrationbird": {
+      "at": {
+        "bird": "Le traquet motteux est un petit oiseau chanteur. Il niche aussi au Groenland et en Alaska, et chaque automne il vole vers l’Afrique. Les oiseaux migrateurs se guident sur les étoiles, sur le soleil et sur le champ magnétique de la Terre.",
+        "page": "Sur une boule, le chemin le plus court est un arc : le cap tourne en route. Qui garde toujours la même direction vole plus loin. Choisissez une boussole et un cap pour le premier soir, et voyez où l’oiseau se pose."
+      },
+      "view_globe": "Le globe vu d’en haut : terres et mers, en tirets le chemin le plus court vers l’Afrique, en couleur la route de l’oiseau",
+      "view_map": "Les deux mêmes routes sur la carte de Mercator, la ligne droite du cap fixe et l’arc du chemin le plus court",
+      "view_clock": "Deux roses des vents avec le soleil et le cap : à gauche ce que l’oiseau connaît de chez lui, à droite le soir plus à l’est, où le soleil et le cap ont tourné du même angle",
+      "view": {
+        "bird": "l’oiseau",
+        "shortest": "le plus court",
+        "home": {
+          "greenland": "Groenland",
+          "alaska": "Alaska"
+        },
+        "goal": {
+          "greenland": "Afrique de l’Ouest",
+          "alaska": "Afrique de l’Est"
+        },
+        "north": "N",
+        "at_home": "chez lui",
+        "further_east": "{{east}}° plus à l’est",
+        "course": "cap {{course}}°"
+      },
+      "play": {
+        "title": "Voler vers l’Afrique",
+        "hint": "Laissez le cap et ne changez que la boussole. Laquelle amène l’oiseau à son but ?",
+        "compass": "L’oiseau se guide sur",
+        "compasses": {
+          "stars": "les étoiles",
+          "sunset": "le coucher du soleil",
+          "home_clock": "soleil et heure de chez lui"
+        },
+        "journey": "Départ et but",
+        "journeys": {
+          "greenland": "Groenland – Afrique de l’Ouest",
+          "alaska": "Alaska – Afrique de l’Est"
+        },
+        "aim": "Cap vers le but",
+        "course": "Cap du premier soir",
+        "course_hint": "0° est le nord, 90° l’est, 180° le sud, 270° l’ouest. « Cap vers le but » cherche le cap qui arrive par temps sans vent.",
+        "wind": "Vent d’ouest",
+        "wind_unit": "km par nuit",
+        "wind_hint": "La distance dont un vent d’ouest régulier porte l’oiseau vers l’est chaque nuit. Un signe moins veut dire vent d’est.",
+        "flown": "Volé",
+        "shortest": "Chemin le plus court",
+        "beside": "À côté du but (vers l’est)",
+        "first": "Le plus court commence au",
+        "turned": "Cap tourné de",
+        "nights": "Nuits",
+        "globe_caption": "Vue au-dessus du milieu du chemin le plus court ; la croix est le pôle Nord. Le vol finit dès que l’oiseau est aussi au sud que le but. En pâle : la route sur la face cachée.",
+        "map_caption": "Les mêmes routes sur la carte de Mercator. Un cap fixe y est une ligne droite. Ce qui sort du bord se voit sur le globe.",
+        "status": {
+          "flying": "Nuit {{night}} : cap {{course}}°.",
+          "there": "Après {{nights}} nuits et {{flown}} km, il est arrivé, à {{beside}} km du but. Le chemin le plus court mesure {{shortest}} km.",
+          "east": "Après {{nights}} nuits et {{flown}} km, il est aussi au sud que le but, mais {{beside}} km trop à l’est.",
+          "west": "Après {{nights}} nuits et {{flown}} km, il est aussi au sud que le but, mais {{beside}} km trop à l’ouest.",
+          "pole": "Après {{nights}} nuits, il est au pôle Nord. De là, toutes les directions mènent au sud, et le modèle s’arrête.",
+          "lost": "Après {{nights}} nuits, il n’est toujours pas aussi au sud que le but."
+        }
+      },
+      "sweet": {
+        "answer": "Dans le modèle, une erreur apparente l’aide : il ne règle pas son horloge interne en route. S’il quitte le Groenland au cap du chemin le plus court, 135,4°, et le garde d’après les étoiles, il se pose 4727 km trop à l’est. Avec l’heure de chez lui, il se pose à 161 km seulement du but, à l’ouest.",
+        "clock": "Pour se guider sur le soleil, il faut connaître l’heure, car le soleil se déplace. 30° plus à l’est, l’horloge de chez lui retarde de deux heures. Ici, le soleil se couche déjà ; d’après l’horloge de l’oiseau, il devrait être encore 28° plus à gauche. L’oiseau ne remarque pas la différence et tourne son cap des mêmes 28° vers la droite.",
+        "caption": "À gauche, le soleil tel que l’oiseau le connaît de chez lui à cette heure. À droite, le vrai soleil du même soir : l’angle entre le soleil et le cap reste, le cap tourne donc avec lui. En tirets, le cap de chez lui.",
+        "great": "Le chemin le plus court tourne exactement ainsi. À 70° de latitude nord, c’est environ 14° pour 15° vers l’est, et de moins en moins vers le sud. C’est pourquoi la route épouse l’arc sans que l’oiseau le connaisse.",
+        "real": "On ignore si les oiseaux le font. Cinq traquets d’Alaska suivis par des chercheurs ont parcouru en automne, selon les estimations, 12 840 à 14 440 km. L’heure de chez eux les aurait menés par-dessus l’océan Arctique en 11 425 km. Dans cette étude, l’angle fixe avec le coucher du soleil convenait le mieux ; d’autres travaux sont arrivés à la boussole magnétique. Chez des limicoles de l’Arctique, on a décrit des routes proches de l’arc."
+      },
+      "model": {
+        "intro": "L’oiseau fixe son cap au coucher du soleil et le garde pendant une nuit, 200 km. Le soir suivant, il regarde de nouveau. Muheim, Schmaljohann et Alerstam (2018) calculent ainsi.",
+        "course": "Le cap est celui du premier soir, tourné de la différence entre le soleil que l’oiseau voit et celui qu’il attend.",
+        "turn": "Avec l’heure de chez lui, le cap tourne à peu près des degrés de longitude parcourus multipliés par le sinus de la latitude. Pour le chemin le plus court, il en va de même de pas en pas. À l’équateur, le sinus est nul : là, plus rien ne tourne.",
+        "shortest": "La longueur du chemin le plus court sur la boule. Du Groenland à l’Afrique de l’Ouest, c’est 6672 km, de l’Alaska à l’Afrique de l’Est 11 386 km.",
+        "compasses": "D’après les étoiles, le cap ne tourne jamais. Avec un angle fixe par rapport au coucher du soleil, il tourne au fil des semaines, car en automne le soleil se couche chaque soir plus au sud. Avec le bon premier cap pour chacune, les trois arrivent depuis le Groenland ; le détour est de 1 % d’après les étoiles, de 9 % d’après le coucher du soleil et de moins de 1 % avec l’heure de chez lui. Depuis l’Alaska, c’est 32 %, 14 % et moins de 1 %.",
+        "wind": "Si un vent d’ouest porte l’oiseau de 20 km vers l’est chaque nuit, il manque son but en Afrique de l’Ouest de 990 km d’après les étoiles. Avec l’heure de chez lui, ce n’est que 484 km : plus il dérive vers l’est, plus son cap revient en arrière."
+      },
+      "computed": {
+        "nights": "Le calcul va de nuit en nuit à partir du 1er août, sur une boule de 6371 km de rayon, pendant cent nuits au plus.",
+        "step": "Une nuit à cap fixe : tant vers le nord, tant vers l’est, plus le vent. Plus on est près du pôle, plus le même kilomètre fait de degrés de longitude.",
+        "sunset": "De combien le soleil a tourné depuis midi quand il se couche. Son centre est alors à 0,833° sous l’horizon. Là où il ne se couche pas, son point le plus bas compte.",
+        "azimuth": "La direction du soleil à cet angle. Pour l’heure de chez lui, elle est calculée une seconde fois, avec la latitude, le jour et l’heure de chez lui. atan2 est l’angle dont la tangente est sin H sur x, dans le bon quart.",
+        "aim": "La page trouve le cap vers le but en essayant : chaque degré entier une fois, puis en coupant en deux entre deux voisins, jusqu’au dixième de degré.",
+        "left_out": "On a laissé de côté la boussole magnétique, les repères du paysage, les odeurs, les haltes, les nuages, les erreurs et tout ce qu’un oiseau apprend. La place du soleil est juste à un degré près environ. Les oiseaux ont plusieurs boussoles et règlent l’une sur l’autre ; on ne sait pas laquelle commande."
+      },
+      "symbols": {
+        "alpha": "cap, depuis le nord en passant par l’est",
+        "alpha0": "cap du premier soir",
+        "A": "où est le soleil, depuis le nord en passant par l’est",
+        "A_home": "où l’oiseau l’attend",
+        "d_alpha": "de combien le cap tourne",
+        "d_lambda": "degrés de longitude vers l’est",
+        "phi": "latitude",
+        "d": "longueur du chemin le plus court",
+        "R": "rayon de la Terre",
+        "phi12": "latitudes du départ et du but",
+        "lambda12": "différence de leurs longitudes",
+        "d_phi": "latitude gagnée",
+        "s": "vol d’une nuit",
+        "w": "vent par nuit, vers l’est",
+        "phi_m": "latitude moyenne de la nuit",
+        "H": "rotation du soleil depuis midi",
+        "h": "hauteur du soleil au coucher",
+        "delta": "de combien le soleil est au nord de l’équateur",
+        "x": "grandeur auxiliaire"
+      },
+      "links": {
+        "worldmap": "Pourquoi une ligne droite sur la carte est un détour :",
+        "waggle": "Les abeilles aussi lisent la direction sur le soleil :",
+        "sextant": "Comment les marins trouvaient leur place avec le soleil et l’horloge :",
+        "jetlag": "Quand l’horloge interne retarde :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "migrationbird": {
+          "shortest": {
+            "title": "Le chemin le plus court : 6672 km",
+            "setting": "De 70° nord, 54° ouest à 15° nord, 15° ouest.",
+            "reads": "La loi des cosinus sur la boule. L’étude donne la même longueur.",
+            "why": "Vérifie la mesure à laquelle tous les détours sont comparés."
+          },
+          "stars": {
+            "title": "D’après les étoiles : 1,01 fois la distance",
+            "setting": "Groenland, cap 155,2° tout le voyage, sans vent.",
+            "reads": "Route volée sur chemin le plus court, comme dans le tableau de l’étude.",
+            "why": "Vérifie le vol à cap fixe, nuit après nuit."
+          },
+          "clock": {
+            "title": "Avec l’heure de chez lui : 1,00 fois la distance",
+            "setting": "Groenland, premier cap 133,7°, départ le 1er août, sans vent.",
+            "reads": "Route volée sur chemin le plus court, arrondi à deux décimales.",
+            "why": "Vérifie le cœur de la page : l’horloge jamais réglée mène presque par le chemin le plus court."
+          },
+          "sunset": {
+            "title": "Angle fixe avec le coucher du soleil : 1,09 fois la distance",
+            "setting": "Groenland, premier cap 195,7°, départ le 1er août, sans vent.",
+            "reads": "Route volée sur chemin le plus court, comme dans le tableau de l’étude.",
+            "why": "Vérifie où le soleil se couche chaque soir."
+          },
+          "turn": {
+            "title": "Une heure de retard : une rotation de 14,1°",
+            "setting": "Le premier soir, 15° à l’est de chez lui, à 70° nord.",
+            "reads": "Degrés de longitude multipliés par le sinus de la latitude. La source le donne comme approximation, un pour cent est donc admis.",
+            "why": "Vérifie à quelle vitesse le cap tourne."
+          },
+          "wind": {
+            "title": "Vent d’ouest, vol d’après les étoiles : 990 km à côté",
+            "setting": "Groenland, cap 155,2°, 20 km de vent d’ouest par nuit.",
+            "reads": "Sur la carte de Mercator, la route reste droite, seule sa pente change.",
+            "why": "Vérifie comment le vent s’ajoute au vol.",
+            "step": "Le cap et le vent sont les mêmes chaque nuit, donc aussi l’angle β sous lequel l’oiseau avance vraiment sur la carte. Avec cet angle, la formule de la ligne à cap constant donne la longitude à laquelle il atteint la latitude du but. La distance au but suit de la loi des cosinus."
+          }
+        }
+      },
+      "symbols": {
+        "migrationbird_d": "longueur du chemin le plus court",
+        "migrationbird_R": "rayon de la Terre, 6371 km",
+        "migrationbird_phi1": "latitude du départ",
+        "migrationbird_phi2": "latitude du but",
+        "migrationbird_lambda12": "différence des longitudes",
+        "migrationbird_L": "route volée",
+        "migrationbird_alpha": "cap de chaque nuit",
+        "migrationbird_alpha0": "cap du premier soir",
+        "migrationbird_dalpha": "de combien le cap tourne",
+        "migrationbird_dlambda": "degrés de longitude vers l’est",
+        "migrationbird_beta": "angle de la route au sol",
+        "migrationbird_s": "vol d’une nuit, 200 km",
+        "migrationbird_w": "vent par nuit, 20 km",
+        "migrationbird_psi": "hauteur sur la carte de Mercator, départ 1, but 2",
+        "migrationbird_phi": "latitude",
+        "migrationbird_lambda": "longitudes du départ et de l’arrivée"
+      }
+    }
+  }
+}

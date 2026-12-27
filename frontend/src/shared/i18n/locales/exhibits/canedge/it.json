@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "canedge": {
+      "at": {
+        "trick": "Un trucco da festa: qualcuno beve una parte della lattina, la inclina sullo spigolo inferiore, la lascia, e lei resta lì, inclinata. Niente colla, niente filo. Con una lattina piena non riesce, e con una vuota nemmeno.",
+        "here": "Qui Lei tiene la lattina inclinata sullo spigolo. Regoli quanta acqua c’è dentro e la lasci."
+      },
+      "view_edge": "Lattina tagliata, inclinata sul tavolo, con l’acqua e il baricentro",
+      "view_chart": "Posizione del baricentro secondo la quantità d’acqua",
+      "view_trick": "La stessa lattina inclinata: vuota, piena per un terzo e piena",
+      "strip": "Baricentro sopra il tavolo, a colori lo spigolo",
+      "play": {
+        "title": "Metterla sullo spigolo",
+        "hint": "Scelga una lattina, versi l’acqua e lasci la presa. Se sta in piedi, può continuare a cambiare l’acqua finché si ribalta.",
+        "can": "Lattina",
+        "caption": "Il punto è il baricentro comune di lattina e acqua; la linea tratteggiata scende da lì al tavolo. La scala sotto è ingrandita e vale per la lattina sullo spigolo; 0 è il piede interno. La lattina è considerata chiusa. La caduta è solo disegnata, non calcolata.",
+        "water": "Acqua nella lattina",
+        "water_hint": "Da vuota alla quantità stampata sulla lattina.",
+        "shell": "Peso della lattina vuota",
+        "shell_hint": "Una piccola lattina di alluminio pesa circa 14 g.",
+        "let_go": "Lasciare",
+        "hold": "Tenere",
+        "lowest": "Sta in piedi da",
+        "highest": "Sta in piedi fino a",
+        "share": "Parte del contenuto che va bene",
+        "tilt": "Inclinazione sullo spigolo",
+        "contact": "Distanza tra i due piedi",
+        "brim": "Piena fino all’orlo",
+        "status": {
+          "held_over": "Lei tiene la lattina. Il baricentro è sopra lo spigolo, a {{mm}} mm dal piede esterno.",
+          "held_beside": "Lei tiene la lattina. Il baricentro è fuori dallo spigolo, {{mm}} mm oltre il piede esterno.",
+          "stands": "La lattina sta in piedi da sola. Al baricentro restano {{mm}} mm fino al piede esterno.",
+          "never": "La lattina si ribalta su un fianco. Con quello che pesa da vuota, non sta in piedi con nessuna quantità d’acqua.",
+          "too_little": "Troppo poca acqua: il baricentro è {{mm}} mm fuori dallo spigolo e la lattina si ribalta su un fianco.",
+          "too_much": "Troppa acqua: il baricentro è {{mm}} mm fuori dallo spigolo e la lattina si ribalta su un fianco."
+        }
+      },
+      "chart": {
+        "axis": "Acqua in ml",
+        "caption": "A quanti millimetri dal piede interno si trova il baricentro. La fascia colorata è lo spigolo: la lattina sta in piedi solo finché la linea vi passa dentro."
+      },
+      "model": {
+        "answer": "La lattina resta in piedi perché il suo spigolo non è una linea ma un gradino stretto, e perché un po’ d’acqua porta il baricentro proprio sopra quel gradino. Da vuota è troppo alto, da piena anche. In mezzo è abbastanza basso.",
+        "step": "In basso la lattina ha un anello stretto, sul quale sta di solito, e più in fuori una spalla arrotondata. Inclinata, tocca il tavolo con entrambi: due piedi, nel modello a 8,5 mm l’uno dall’altro, con un’inclinazione di 38,9°. Sta in piedi finché il baricentro comune è sopra il tratto fra i piedi:",
+        "rule": "x è la posizione del baricentro, misurata sul tavolo dal piede interno. È la media pesata della posizione della lattina e di quella dell’acqua. Se x supera b, la lattina si ribalta su un fianco.",
+        "water": "In una lattina inclinata, in alto vuol dire anche lontano verso l’esterno. Il baricentro della lattina vuota è a metà altezza e quindi fuori dallo spigolo. La prima acqua si raccoglie in basso, vicino ai piedi, e lo riporta indietro. Se ne arriva di più, la superficie sale, l’acqua nuova sta sempre più in alto e spinge di nuovo fuori il baricentro.",
+        "numbers": "Nella lattina da 330 ml è 8,4 mm fuori dallo spigolo da vuota e 7,5 mm da piena. Con 26 fino a 219 ml d’acqua sta in piedi nel modello. Il punto più vicino al piede interno è a circa 100 ml, poco meno di un terzo.",
+        "tall": "Le lattine alte sono più delicate. Quella da 500 ml sta in piedi solo con 55 fino a 204 ml, se anch’essa pesa 14 g da vuota. Da 34 g in su non andrebbe bene nessuna quantità.",
+        "chance": "Bisogna mirare con precisione? No. Per la lattina da 330 ml va bene il 59 % del contenuto. Chi la posasse a una quantità a caso, tutte ugualmente probabili, nel modello ne avrebbe una che sta in piedi in 59 casi su 100.",
+        "real": "L’ingegnere Said Shakerin scrisse nel 2013 che per la lattina da 12 once, 355 ml, va bene qualsiasi quantità fra circa 40 e 210 ml. Il modello dà da 31 a 218 ml. La differenza può dipendere dalla mano, perché alle estremità la lattina sta in piedi per un pelo anche nel modello, oppure dal fondo un po’ diverso della sua lattina. Le dimostrazioni di due università usano circa 150 e 165 ml e consigliano di provare un po’ con altre lattine.",
+        "forks": "Un baricentro che pende sotto l’appoggio invece di starci sopra:",
+        "crane": "La stessa regola, molto più in grande:"
+      },
+      "computed": {
+        "tilt_intro": "In sezione, anello e spalla sono due archi di cerchio. L’inclinazione segue dal fatto che il tavolo li tocca entrambi da sotto:",
+        "tilt": "La prima parte è la direzione da un centro all’altro, la seconda tiene conto che la spalla è molto più tonda dell’anello.",
+        "slices_intro": "La superficie dell’acqua resta orizzontale anche nella lattina inclinata. Perciò la lattina viene tagliata di traverso all’asse in 400 fette. In ognuna l’acqua sta da un lato di una linea retta:",
+        "slices": "È l’area bagnata di una fetta. Tutte insieme danno la quantità e il baricentro dell’acqua. L’altezza della superficie si cerca dimezzando, finché la quantità è giusta.",
+        "assumed": "Le misure del fondo vengono dal brevetto di un produttore per una lattina da 12 once, altezze e collo da dati di produttori e venditori. Si suppone che le tre lattine abbiano lo stesso fondo, che il baricentro della lattina vuota sia a metà altezza e che un millilitro pesi un grammo.",
+        "left_out": "Non calcolati: lo sciabordio, la spinta quando si lascia, la caduta, le ammaccature e un tavolo morbido. Mancano anche l’apertura e la linguetta. Spostano un poco il baricentro da un lato; per questo una lattina vera a volte rotola sullo spigolo verso una posizione preferita. Nel modello sta in piedi allo stesso modo in ogni direzione."
+      },
+      "sweet": {
+        "trick": "Qui l’acqua non è una zavorra che aggiunge soltanto peso. Conta dove si trova. Con un terzo d’acqua, quasi tutta sta in basso e vicino ai piedi.",
+        "caption": "La stessa lattina da 330 ml, tenuta alla stessa inclinazione. Il filo a piombo mostra se il baricentro è sopra lo spigolo.",
+        "try": "E per provare non serve un misurino: l’intervallo è così ampio che bastano alcune buone sorsate.",
+        "stands": "sta in piedi",
+        "falls": "cade"
+      },
+      "symbols": {
+        "x": "posizione del baricentro comune, dal piede interno",
+        "b": "distanza tra i due piedi",
+        "m": "massa della lattina vuota",
+        "M": "massa dell’acqua",
+        "xD": "posizione del baricentro della lattina vuota, dal piede interno",
+        "xW": "posizione del baricentro dell’acqua, dal piede interno",
+        "beta": "inclinazione della lattina sullo spigolo",
+        "a": "di quanto il centro del cerchio della spalla è più in fuori di quello dell’anello",
+        "u": "di quanto è più in alto",
+        "R": "raggio della spalla",
+        "rho": "raggio dell’arrotondamento dell’anello",
+        "A": "area bagnata di una fetta",
+        "r": "raggio della fetta",
+        "q": "distanza della linea dell’acqua dall’asse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "canedge": {
+          "contact": {
+            "title": "Due piedi",
+            "setting": "Lattina da 355 ml, sullo spigolo.",
+            "reads": "La fonte dice circa 1 cm.",
+            "why": "Verifica quanto è largo lo spigolo. Il modello dà 8,5 mm."
+          },
+          "lowest": {
+            "title": "Acqua appena sufficiente",
+            "setting": "Lattina da 355 ml, 40 ml d’acqua.",
+            "reads": "La fonte dà circa 40 ml come quantità minima.",
+            "why": "Verifica l’estremo inferiore. Il modello dà 31 ml, dove il baricentro è proprio al limite. Che la fonte dia di più può dipendere dalla mano o da un fondo della lattina un po’ diverso."
+          },
+          "highest": {
+            "title": "Non ancora troppa",
+            "setting": "Lattina da 355 ml, 210 ml d’acqua.",
+            "reads": "La fonte dà circa 210 ml come quantità massima.",
+            "why": "Verifica l’estremo superiore. Il modello dà 218 ml, anche qui proprio al limite."
+          },
+          "tilt": {
+            "title": "Quanto si inclina",
+            "setting": "Il fondo secondo il brevetto.",
+            "reads": "Calcolato a mano: 38,9°.",
+            "why": "Verifica la formula dell’inclinazione.",
+            "step": "Il brevetto dà posizione e raggio dei due arrotondamenti. Dimezzando si cerca l’inclinazione alla quale i loro punti più bassi sono alla stessa altezza."
+          },
+          "empty": {
+            "title": "La lattina vuota",
+            "setting": "Lattina da 330 ml, senza acqua.",
+            "reads": "Calcolato a mano: 16,9 mm dal piede interno, quello esterno è a 8,5 mm.",
+            "why": "Verifica perché la lattina vuota cade.",
+            "step": "Il baricentro è a metà dei 115,2 mm. Con l’inclinazione del brevetto lo si riporta a piombo sul tavolo."
+          },
+          "brim": {
+            "title": "Quanto ci sta",
+            "setting": "Lattina da 355 ml, piena fino all’orlo.",
+            "reads": "Calcolato a mano: 384,6 ml.",
+            "why": "Verifica la forma della lattina. Il modello dà 386,7 ml; il collo vero è curvo.",
+            "step": "Ai 355 ml si aggiunge lo spazio vuoto sopra, alto 0,46 pollici secondo la scheda, calcolato come tronco di cono nel collo."
+          }
+        }
+      },
+      "symbols": {
+        "canedge_b": "distanza tra i due piedi",
+        "canedge_m": "massa della lattina vuota",
+        "canedge_M": "massa dell’acqua",
+        "canedge_xD": "posizione del baricentro della lattina vuota, dal piede interno",
+        "canedge_xW": "posizione del baricentro dell’acqua, dal piede interno",
+        "canedge_beta": "inclinazione della lattina sullo spigolo",
+        "canedge_a": "di quanto il centro del cerchio della spalla è più in fuori di quello dell’anello",
+        "canedge_u": "di quanto è più in alto",
+        "canedge_R": "raggio della spalla",
+        "canedge_rho": "raggio dell’arrotondamento dell’anello",
+        "canedge_H": "altezza della lattina",
+        "canedge_rS": "raggio dell’anello su cui sta dritta",
+        "canedge_V": "contenuto fino all’orlo",
+        "canedge_h": "altezza dello spazio vuoto",
+        "canedge_r12": "raggio del collo in cima e in fondo allo spazio vuoto"
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "waterhammer": {
+      "at": {
+        "wall": "The washing machine has enough water, its valve snaps shut, and there is a bang in the wall. A moment ago the water in the pipe was on its way, now it is meant to stand still at once. It cannot: at first only the water at the valve stops, and the rest pushes on from behind.",
+        "you": "Here you see a copper pipe of 10 m between the main and the tap. You decide how fast the tap shuts, and watch the pressure wave run to and fro in the pipe."
+      },
+      "view_scene": "Above, the pipe from the main to the tap with its pressure and flow; below, the pressure at the tap over time",
+      "view_trick": "The rise in pressure at the tap over the closing time, for copper and soft plastic: level at first, then falling, in the end the same for both",
+      "scene": {
+        "main": "Main: {{bar}} bar",
+        "tap": "at the tap: {{bar}} bar",
+        "pressure": "Pressure at the tap, bar",
+        "time": "Time, ms"
+      },
+      "chart": {
+        "surge": "Rise in pressure, bar",
+        "close": "Closing time, ms",
+        "blink": "blink of an eye",
+        "copper": "copper",
+        "pe": "soft plastic (PE)"
+      },
+      "play": {
+        "title": "Shut the tap",
+        "hint": "Let the wave run. Then shut the tap more slowly, until little is left of the blow.",
+        "material": "The pipe",
+        "materials": {
+          "copper": "Copper",
+          "steel": "Steel",
+          "pvc": "Rigid PVC",
+          "pe": "Soft PE"
+        },
+        "caption": "In reality the whole curve takes {{ms}} ms, here {{s}} s. Grey: the tap is shutting. One colour in the pipe means more pressure than in the main, the other less; the arrows show where the water flows. The gap at the tap is drawn larger than it is.",
+        "close_ms": "Closing time of the tap",
+        "close_ms_hint": "In this time the water at the tap slows down evenly until it stands. Marks: 5 ms, a solenoid valve, and 100 ms, a short blink.",
+        "speed_m_s": "Speed of the water",
+        "speed_m_s_hint": "How fast the water flows in the pipe before the tap shuts. Twice as fast means twice the rise in pressure.",
+        "length_m": "Length of the pipe",
+        "length_m_hint": "From the main to the tap. In a long pipe the wave takes longer, and even a slower tap still strikes.",
+        "bore_mm": "Inner diameter",
+        "bore_mm_hint": "With the same wall, a wide pipe gives way more. And the same pressure pushes on a larger area.",
+        "wall_mm": "Wall thickness",
+        "wall_mm_hint": "A thin wall gives way and slows the wave.",
+        "main_bar": "Pressure in the main",
+        "main_bar_hint": "Above the pressure of the air. It does not change the first blow. But the higher it is, the sooner it shuts the gap at the tap.",
+        "surge": "Rise in pressure",
+        "force": "Push on the pipe’s end",
+        "force_note": "rise in pressure times cross-section",
+        "wave": "Speed of the wave",
+        "round": "Wave there and back",
+        "highest": "Highest pressure at the tap",
+        "highest_note": "in the model, without friction",
+        "gap": "Widest gap at the tap",
+        "gap_note": "where the water tears off",
+        "status": {
+          "full": "The tap is shut after {{close}} ms, before the wave is back at {{round}} ms. The pressure rises by the full {{surge}} bar.",
+          "part": "The wave is back after {{round}} ms, before the tap is fully shut, and relieves it. The pressure rises by only {{surge}} bar.",
+          "torn": "After that the water tears off the tap, and a gap opens."
+        }
+      },
+      "sweet": {
+        "trick": "The water at the far end only learns that the tap is shut when the pressure wave reaches it. Here the wave runs at 1334 m/s, and it takes 15 ms for the 10 m there and back. If the tap is shut before that, the pressure rises by the full 20 bar, however long the pipe is. If it shuts more slowly, the wave is back in time and brings relief.",
+        "blink": "A blink of the eye takes 100 ms or longer. If the tap shuts in 100 ms, 3 bar are left here. By hand one hardly gets near the 15 ms; that is one reason why the pump maker KSB calls pressure surges in house pipes insignificant. But the solenoid valves of washing machines and dishwashers shut in milliseconds, and then there is a bang.",
+        "caption": "This page’s pipe, in copper and in soft plastic. As long as the tap shuts faster than the wave runs there and back, the rise stays the same. After that it falls. In plastic the fast blow is much smaller. When the tap shuts slowly, the soft wall no longer helps.",
+        "slow": "The rise when the tap shuts more slowly than the wave runs there and back (Michaud’s formula). It takes the water to slow down evenly. Many valves cut most of the flow only on the last stretch; then the blow is bigger."
+      },
+      "model": {
+        "intro": "When the tap shuts, the water right beside it stops first. The water pushing on from behind squeezes it and widens the pipe a little. Then the next layer stands too. So a boundary runs through the pipe: behind it the water stands under high pressure, ahead of it the water still flows as if nothing had happened.",
+        "surge": "The rise in pressure when water stops at one stroke (Joukowsky’s formula). The length of the pipe does not appear.",
+        "numbers": "The water here moves at 1.5 m/s, no faster than someone walking. Still it makes 20 bar, because in every second the wave would bring 1334 m of water to a halt. On the end of the 13 mm pipe this pressure pushes with 265 N, as much as 27 kg weigh.",
+        "wave": "The speed of the pressure wave (Korteweg’s formula). On top stands how stiff the water is, below how far the wall gives way.",
+        "walls": "In open water it would be 1485 m/s. The copper wall hardly gives way. In a soft polyethylene pipe of the same size the wave runs at only 237 m/s, and the 20 bar become 3.6. But plastic pipes have thicker walls, and the formula is made for thin ones. Even a little air in the water slows the wave a great deal; that is missing here.",
+        "round": "The time after which the wave is back at the tap. In the main the pressure stays the same; there the wave turns round and brings the low pressure with it. For the copper pipe this is 15 ms, for the soft one 84 ms.",
+        "gap": "When the wave comes back, the water flows backwards and tugs at the shut tap. The pressure there ought to fall as far as it rose before. But below about −1 bar against the air, water turns to vapour. It tears off, a gap opens, and when the water returns it strikes again. The second blow can outdo the first: in the model, at the page’s start, it is 31 bar instead of 23. These spikes hang on small things, and in reality friction makes them smaller.",
+        "noise": "The bang itself is not in the model. One hears it when the wave meets valves, bends and supports and the pipe jerks. If the pipe is held firmly, there is hardly a bang left, but the pressure is the same.",
+        "to_ram": "The same blow as a pump:",
+        "to_cableecho": "A voltage, too, runs as a wave and turns round at the end:"
+      },
+      "computed": {
+        "system": "Pressure and flow go together at every point of the pipe, and both change only when a wave passes. The pipe is cut into 32 pieces. One time step lasts just as long as the wave takes for one piece.",
+        "step": "The new pressure at a place, from the values of its two neighbours one step earlier (method of characteristics). The new flow follows in the same way.",
+        "solved": "At the main the pressure is fixed, at the tap the flow is given. If the pressure falls below −0.99 bar anywhere, it is held there. Then a gap opens, and the water on its two sides runs at different speeds until it is shut again. The reckoning goes on until the wave has run there and back twelve more times after the closing.",
+        "left_out": "Not in the model: friction, so here the knocking goes on for ever, while in reality it dies away. Air in the water, bends and branches, the jerking of the pipe and the way a real valve shuts are missing too.",
+        "values": "The stiffnesses used are these: water K = 2.2 GPa, copper E = 120 GPa, steel 200 GPa, PVC 3 GPa. The 0.75 GPa for soft polyethylene are from no table: they are reckoned back from the 231 m/s that Bergant and others give for the plastic pipe of their test rig."
+      },
+      "symbols": {
+        "dp": "rise in pressure at the tap",
+        "rho": "density of water",
+        "c": "speed of the pressure wave in the pipe",
+        "v": "speed of the water before the closing",
+        "K": "bulk modulus of water: how strongly it resists being squeezed",
+        "D": "inner diameter of the pipe",
+        "E": "Young’s modulus of the wall: how stiff its material is",
+        "e": "wall thickness",
+        "L": "length of the pipe",
+        "tc": "closing time of the tap",
+        "T": "time of the wave there and back",
+        "p": "new pressure at the place",
+        "pAB": "pressure at the neighbours, A towards the main, B towards the tap",
+        "uAB": "flow at the neighbours, counted towards the tap"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "waterhammer_dp": "rise in pressure at the tap",
+        "waterhammer_rho": "density of water",
+        "waterhammer_c": "speed of the pressure wave in the pipe",
+        "waterhammer_v": "speed of the water before the closing",
+        "waterhammer_K": "bulk modulus of water: how strongly it resists being squeezed",
+        "waterhammer_D": "inner diameter of the pipe",
+        "waterhammer_E": "Young’s modulus of the wall: how stiff its material is",
+        "waterhammer_e": "wall thickness",
+        "waterhammer_L": "length of the pipe",
+        "waterhammer_tc": "closing time of the tap",
+        "waterhammer_H": "pressure head: the height of a column of water with this pressure",
+        "waterhammer_g": "acceleration of free fall",
+        "waterhammer_p": "highest pressure at the tap"
+      },
+      "cases": {
+        "waterhammer": {
+          "speed": {
+            "title": "Steel pipe: 1315 m/s",
+            "setting": "A steel pipe, 100 mm wide inside, wall 4 mm, water at 2 m/s, shut in 5 ms. The example is 500 m long, here it is 50; for a fast closing the length does not count.",
+            "reads": "The speed of the pressure wave.",
+            "why": "Checks whether the wall that gives way slows the wave as much as in the worked example of a software maker."
+          },
+          "surge": {
+            "title": "Steel pipe: 26.2 bar",
+            "setting": "A steel pipe, 100 mm wide inside, wall 4 mm, water at 2 m/s, shut in 5 ms. The example is 500 m long, here it is 50; for a fast closing the length does not count.",
+            "reads": "The rise in pressure at the tap.",
+            "why": "Checks Joukowsky’s formula, which this page is about. The source rounds to 26.2 bar."
+          },
+          "plastic": {
+            "title": "PVC pipe: 7.5 bar",
+            "setting": "The same line in PVC, wall 5 mm, again 2 m/s and 5 ms.",
+            "reads": "The rise in pressure at the tap.",
+            "why": "Checks whether a soft wall softens the fast blow as much as in the source."
+          },
+          "slow": {
+            "title": "Shut in 100 ms: 2.99 bar",
+            "setting": "This page’s copper pipe, 10 m long, water at 1.5 m/s.",
+            "reads": "The highest pressure at the tap, less that of the main.",
+            "why": "Checks whether the wave reckoned step by step leads to Michaud’s formula when the tap shuts slowly."
+          },
+          "bench": {
+            "title": "Test rig in Adelaide: 5.77 bar",
+            "setting": "A copper pipe of 37.2 m, 22 mm inside, wall 1.6 mm; water at 0.2 m/s, 32 m of head, shut in 9 ms.",
+            "reads": "The highest pressure at the tap, above that of the air.",
+            "why": "Compares with a research group’s computation for its test pipe: 58.9 m of head. It takes 1319 m/s for the wave, the formula gives 1327; 0.4 % is allowed."
+          },
+          "torn": {
+            "title": "Torn column of water: 10.1 bar",
+            "setting": "The same copper pipe at 0.3 m/s and only 22 m of head: the water tears off the valve.",
+            "reads": "The highest pressure at the tap, above that of the air.",
+            "why": "Checks the gap at the tap: the spike after the tearing should outdo the first blow as far as in the research group’s computation, 102.7 m. Here it is 110 m, because friction is missing; 8 % is allowed."
+          }
+        }
+      }
+    }
+  }
+}

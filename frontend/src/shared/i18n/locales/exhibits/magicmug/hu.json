@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "magicmug": {
+      "at": {
+        "mug": "Sötét bögre, amelynek a bevonata érzékeny a hőre. Ha forró teát öntünk bele, a sötét eltűnik, és előbukkan egy kép. Mellette nagyító mutatja az apró kapszulákat, amelyekből a bevonat áll.",
+        "play": "Öntsön bele teát, és várja meg, míg kihűl. Aztán válassza bevonatnak egy radírozható toll tintáját. Ott is visszatér a szín?"
+      },
+      "view_mug": "Bögre itallal; sötét bevonatán a melegtől függően átlátszik egy kép, mellette nagyító alatt negyven színes vagy színtelen kapszula",
+      "view_loop": "A színes rész a hőmérséklet függvényében: egy vonal melegedéskor, egy másik, balrább, hűléskor, és a bögre útja",
+      "view_memory": "Három bevonat, mindegyik egy sávval a melegedéshez és eggyel a hűléshez, amelyek mutatják, milyen hőmérsékleten színesek; egy vonal jelöli a szoba hőmérsékletét",
+      "drawn": {
+        "seconds": "{{value}} s után",
+        "minutes": "{{value}} min után",
+        "hours": "{{hours}} h {{minutes}} min után",
+        "coloured": "{{value}} % színes",
+        "wall": "bögre: {{value}} °C",
+        "drink": "ital: {{value}} °C"
+      },
+      "chart": {
+        "share": "színes rész, %",
+        "temperature": "a bevonat hőmérséklete, °C",
+        "warming": "melegedéskor",
+        "cooling": "hűléskor",
+        "room": "szoba {{value}} °C",
+        "loop_caption": "A pont a bögre ebben a pillanatban, a széles sáv az eddigi útja. A pontozott vonal a szoba hőmérsékletét jelöli.",
+        "memory_caption": "Minél magasabb a sáv, annál nagyobb rész színes. A szobában a radírozható tinta színes része {{cold}} %, ha a hidegből jön, és {{hot}} %, ha forró volt."
+      },
+      "play": {
+        "title": "Öntsön teát a bögrébe",
+        "hint": "Az óra eleinte úgy jár, mint a valóságban, aztán egyre gyorsabban, míg négy óra eltelik. Ha bármin változtat, elölről kezdődik.",
+        "caption": "Negyven kapszula áll az összes helyett: a teli körök színesek, az üresek színtelenek. A bögre és a kép csak vázlat. Az ital fölött a modell nem számol; ott a bevonat olyan marad, amilyen az elején volt.",
+        "coating": "A bevonat",
+        "mixture": "Megmért keverék",
+        "capsules": "Keverék a hideghez",
+        "pen": "Radírozható tinta",
+        "before": "A bögre előtte",
+        "cold": "a mélyhűtőben volt",
+        "hot": "nagyon forró volt",
+        "drink": "Az ital hőmérséklete",
+        "drink_hint": "250 g, a beöntéskor. A szoba hőmérséklete alatt hideg ital.",
+        "room": "A szoba hőmérséklete",
+        "room_hint": "A bögre is ilyen meleg, mielőtt bármi belekerül.",
+        "warmest_tile": "A bögre legmelegebb állapota",
+        "coldest_tile": "A bögre leghidegebb állapota",
+        "clear_tile": "Az utolsó szín eltűnik ennyi idő után",
+        "back_tile": "A szín kezd visszatérni ennyi idő után",
+        "never": "itt nem fordul elő",
+        "final_tile": "Színes rész, ha minden újra szobahőmérsékletű",
+        "width_tile": "Az eltűnés és a visszatérés távolsága",
+        "status": {
+          "start": "Épp most öntöttük bele: a kapszulák színes része {{share}} %.",
+          "same": "Az ital és a szoba egyforma meleg. A kapszulák színes része marad {{share}} %.",
+          "iced": "Az ital hidegebb a szobánál. A kapszulák színes része most {{share}} %.",
+          "dark": "Minden kapszula színes. A képből semmi sem látszik.",
+          "fading": "Egyik kapszula a másik után elhalványul: a színes rész még {{share}} %.",
+          "clear": "Egyetlen kapszula sem színes. A kép teljesen látszik.",
+          "kept": "A bögre hőmérséklete már csak {{wall}} °C, a kép mégis teljesen látszik. Ha a hidegből jönne, most egészen sötét volna.",
+          "returning": "Egyik kapszula a másik után visszanyeri a színét: a színes rész {{share}} %.",
+          "holds": "A kapszulák színes része {{share}} %, és ez most nem változik."
+        }
+      },
+      "model": {
+        "three": "Hogyan tűnhet el egy szín? A bevonatban három anyag van együtt: egy festék, egy gyenge sav és egy viaszszerű oldószer. A festéknek csak addig van színe, amíg a savhoz kötődik.",
+        "melting": "Amíg az oldószer szilárd, együtt hagyja a kettőt. Ha megolvad, magához vonzza a savat. A festék molekulájában bezárul egy gyűrű, és a festék színtelen lesz. Közben semmi sem fogy el: ha az oldószer újra megszilárdul, a szín is visszatér.",
+        "to_glasses": "Itt a fény színez, és a meleg vesz el színt:",
+        "warming": "A modellben minden kapszula a maga hőmérsékletén olvad meg. Melegedéskor ekkora rész színes még. A megmért keverékben a halványulás 22 °C-on kezdődik, és 38 °C-on az utolsó szín is eltűnt. A valóságban tehát már szilárdan is halványul; csak a vége esik egybe az olvadással. A modellben a különböző kapszulák ezt a fokozatos átmenetet helyettesítik.",
+        "cooling": "Hűléskor másik vonal érvényes. A megmért keverékben a szín 36 °C-tól tér vissza, és 20 °C-on teljes. Ez a megszilárdulással függ össze: ez a keverék 37,7 °C-on olvad, de csak 34,5 °C-on kezd újra megszilárdulni, a legerősebben 33,4 °C-on. Az első szín már röviddel előtte megjelent.",
+        "to_heatpack": "Még valami, ami jóval az olvadáspontja alatt is folyékony marad:",
+        "receipt": "Egyes pénztári blokkokon fordítva van: ott az olvadás hozza a színt. A nyomtató felhevít egy pontot, a festék és a sav az olvadékban egymásra talál, és ha elég gyorsan megszilárdul, a pont sötét marad."
+      },
+      "computed": {
+        "heat": "A modellben az italnak és a bögre falának is egyetlen hőmérséklete van. Az ital melegíti a falat, a fal hőt ad le a szobának. 90 °C-os teával és 20 °C-os szobában a fal 96 s után a legmelegebb, 70,6 °C-os.",
+        "to_coffee": "Hogyan hűl ki egy bögre kávé:",
+        "held": "A két vonal között minden kapszula olyan marad, amilyen volt. Ezért a régi rész marad érvényben, míg az egyik vonalba nem ütközik.",
+        "straight": "A négy hőmérsékletet megmérték, közöttük a modell egyeneseket húz. A valódi görbék hajlottak: a megmért keverékben a szín körülbelül 30 és 35 °C között változik a leggyorsabban, néhány fokkal az olvadáspont alatt. Ott a még szilárd oldószer valószínűleg a belső szerkezetét változtatja meg. A szín és az olvadás máskor sem jár mindig szorosan együtt: egy másik keverék még folyékonyan újra színes lett.",
+        "assumed": "Feltételezünk 250 g italt, 300 g porcelánból álló falat és 0,5 W/K hőleadást a szobának. Belül az ital 0,025 m² felületet ér 500 W/(m²·K) értékkel, ez a Wikipédia vízre megadott tartományának alsó vége. Hogy egy boltban vett bögrén mi van, nem tudjuk; a megmért keverék áll a helyén. A radírozható tintánál azt feltételezzük, hogy 50 °C-on kezd halványulni.",
+        "left_out": "Kimaradt az idő, amíg a hő átjut a falon. A modellben 8 s után az egész kép látszik; egy videón a Wikipédián nagyjából 20 s telik el, míg a bögre nagy része világos lesz. Kimaradt a párolgás is, amely eleinte gyorsabban hűti a forró teát, és az, hogy az ultraibolya fény idővel árt a festéknek."
+      },
+      "sweet": {
+        "memory": "A trükk: a szín nem ugyanazon a hőmérsékleten megy el és jön vissza. A kettő között az számít, hol volt előtte a bögre. Ha a szoba hőmérséklete ez alatt a rés alatt van, a szín magától visszatér. Ha a közepén, minden marad, ahogy van.",
+        "pen": "Ebből él a radírozható tinta. A gyártója szerint 60 °C fölött láthatatlanná válik, és a dörzsöléstől ennyire felforrósodik. Csak −10 °C alatt tér vissza, teljesen nagyjából −20 °C-on. A szobában ezért az írás látható marad, a kiradírozott rész pedig láthatatlan.",
+        "capsules": "A kapszulák is szélesítik a rést. Kutatók megmértek egy keveréket kapszulák nélkül és nagyjából 9 ezredmilliméteres kapszulákban. A kapszulákban a nagyobb rész csak mintegy 20 °C-kal lejjebb szilárdult meg. A mi bögrénk olyan keverékkel számol, amelyet kapszulák nélkül mértek. Egy valódi, kapszulás bögre tehát tovább is megőrizheti a képét, mint az az 56 perc, amely után itt a szín kezd visszatérni."
+      },
+      "symbols": {
+        "f_up": "színes rész melegedéskor",
+        "f_down": "színes rész hűléskor",
+        "T": "a fal és a bevonat hőmérséklete",
+        "T1": "itt kezdődik a halványulás",
+        "T2": "itt az utolsó szín is eltűnt",
+        "T3": "itt kezd visszatérni a szín",
+        "T4": "itt minden újra színes",
+        "Td": "az ital hőmérséklete",
+        "Tr": "a szoba hőmérséklete",
+        "dT": "a két hőmérséklet változása másodpercenként",
+        "C": "hő, amelyet az ital és a fal fokonként felvesz",
+        "G": "hő, amely másodpercenként és fok különbségenként az italból a falba jut",
+        "K": "hő, amely másodpercenként és fok különbségenként a szobába jut",
+        "f": "színes rész most",
+        "f_old": "színes rész előtte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magicmug": {
+          "melting": {
+            "title": "Megolvadva színtelen",
+            "setting": "Megmért keverék, 90 °C-os tea, 9 s után.",
+            "reads": "Panák és társai (2017): a keverék 37,7 °C-on olvad.",
+            "why": "Azt ellenőrzi, hogy az utolsó szín ott tűnik-e el, ahol a keverék megolvad. A forrás a színeket csak egész fokokra adja meg."
+          },
+          "width": {
+            "title": "A rés kapszulákban",
+            "setting": "Keverék a hideghez.",
+            "reads": "Bašnec és társai (2018): mikrokapszulákban a rés 18 °C széles lesz.",
+            "why": "Azt ellenőrzi, milyen messze van egymástól az eltűnés és a visszatérés. A modell egyeneseket húz négy megmért hőmérséklet közé, a valódi görbék hajlottak; ezért nagy az eltérés."
+          },
+          "pen": {
+            "title": "Ami ki van radírozva, úgy is marad",
+            "setting": "Radírozható tinta, 90 °C-os tea, négy óra után.",
+            "reads": "Pilot: a tinta 60 °C fölött láthatatlanná válik, és −10 °C alatt újra megjelenik.",
+            "why": "Azt ellenőrzi, hogy a tinta a szobában nem tér vissza magától."
+          },
+          "warm_day": {
+            "title": "Egy nagyon meleg nap",
+            "setting": "Megmért keverék, 30 °C-os szoba, a teát épp beöntötték.",
+            "reads": "Panák és társai (2017): halványulás 22 és 38 °C között.",
+            "why": "A színes részt ellenőrzi félúton.",
+            "step": "A 30 °C pontosan 22 és 38 °C között van középen. A modellben a kapszulák egyenletesen elosztva olvadnak, tehát a felük még színes. A mért görbe hajlott, és 30 °C-on valamivel magasabban van."
+          },
+          "evening": {
+            "title": "A tea és a bögre kiegyenlítődik",
+            "setting": "90 °C-os tea, 20 °C-os szoba, 96 s után.",
+            "reads": "Wikipédia: keverési szabály, víz 4184 J/(kg·K). Engineering ToolBox: porcelán 1,07 kJ/(kg·K).",
+            "why": "Azt ellenőrzi, legfeljebb mennyire melegszik fel a bögre.",
+            "step": "250 g víz és 300 g porcelán úgy osztozik a hőn, mintha semmi sem veszne el. Valójában a bögre ezalatt már ad le hőt a szobának, ezért a modellben kissé hűvösebb marad."
+          },
+          "returning": {
+            "title": "Mikor tér vissza a szín",
+            "setting": "Megmért keverék, 90 °C-os tea, 56 perc után.",
+            "reads": "Wikipédia: Newton lehűlési törvénye. Panák és társai (2017): szín 36 °C-tól lefelé.",
+            "why": "A lehűlést ellenőrzi egyetlen logaritmussal.",
+            "step": "Az ital és a fal kezdettől egy testnek számít, 73,6 °C közös hőmérséklettel. Ez hűl le 36 °C-ra. A modellben a fal kissé lemarad az ital mögött, ez adja a kis különbséget."
+          }
+        }
+      },
+      "symbols": {
+        "magicmug_Tclear": "a bögre hőmérséklete, amikor az utolsó szín eltűnik",
+        "magicmug_Tmelt": "a keverék olvadáspontja",
+        "magicmug_width": "a két vonal távolsága fél színnél",
+        "magicmug_T1": "itt kezdődik a halványulás",
+        "magicmug_T2": "itt az utolsó szín is eltűnt",
+        "magicmug_T3": "itt kezd visszatérni a szín",
+        "magicmug_T4": "itt minden újra színes",
+        "magicmug_f": "színes rész",
+        "magicmug_Tmax": "a bögre legmagasabb hőmérséklete",
+        "magicmug_T": "a bögre hőmérséklete",
+        "magicmug_Tm": "az ital és a bögre közös hőmérséklete",
+        "magicmug_Td": "az ital hőmérséklete beöntéskor",
+        "magicmug_Tr": "a szoba hőmérséklete",
+        "magicmug_Cd": "hő, amelyet az ital fokonként felvesz: 1046 J/K",
+        "magicmug_Cw": "hő, amelyet a fal fokonként felvesz: 321 J/K",
+        "magicmug_K": "hő, amely másodpercenként és fokonként a szobába jut: 0,5 W/K",
+        "magicmug_t": "idő, amíg a szín kezd visszatérni"
+      }
+    }
+  }
+}

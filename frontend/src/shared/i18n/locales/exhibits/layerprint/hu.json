@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "layerprint": {
+      "view_section": "A felvágott golyó a nyomtatás jelenlegi állásáig, a tárgyasztalon, a támaszaival",
+      "view_threads": "Az utolsó rétegek pereme nagyítva: szál szál hátán",
+      "at": {
+        "printer": "A 3D-nyomtató megolvaszt egy műanyag szálat, és vékony fúvókán át lerakja. Ha egy réteget megrajzolt, kicsit feljebb folytatja. Így nő ki egy test csupa szeletből.",
+        "here": "Itt üreges golyót nyomtathat, egyben vagy két félben. A nagyító megmutatja, rajta fekszik-e még a szélső szál az alatta lévő rétegen."
+      },
+      "play": {
+        "title": "Nyomtassa ki a golyót",
+        "hint": "Hagyja nőni a golyót, és figyelje, mi történik az üreg teteje alatt. Utána nyomtasson két felet.",
+        "way": "Mit nyomtat",
+        "ways": {
+          "whole": "Egész golyó",
+          "domes": "Felek, nyílással lefelé",
+          "bowls": "Felek, nyílással felfelé"
+        },
+        "support": "Támaszok",
+        "supports": {
+          "on": "Nyomtassa is",
+          "off": "Hagyja el"
+        },
+        "done": "Kész",
+        "done_hint": "A már lerakott rétegek aránya. A két fél egyszerre nő.",
+        "layer": "Rétegmagasság",
+        "layer_hint": "A vékony rétegek finom lépcsőt adnak, de több időt kérnek.",
+        "width": "Szálszélesség",
+        "width_hint": "Ilyen széles a szál, miután rányomódott az alatta lévő rétegre.",
+        "diameter": "A golyó átmérője",
+        "wall": "Falvastagság",
+        "caption_section": "Metszet a középponton át. Szaggatott vonal jelzi a kívánt alakot, a gyűrű pedig azt, hová néz a nagyító.",
+        "caption_threads": "A nagyító: az utolsó réteg és az alatta lévők pereme. Felül áll, mennyivel nyúlik túl az utolsó az előzőn. A piros szálaknak támasz kell.",
+        "tiles": {
+          "held": "A szélső szál felfekszik",
+          "ridge": "Lépcső a külső oldalon",
+          "limit": "Legnagyobb dőlés támasz nélkül, a függőlegestől",
+          "hanging": "Túl messzire nyúló rétegek, darabonként",
+          "wall": "A golyó műanyaga",
+          "support": "A támaszok műanyaga",
+          "filament": "Szál a tekercsről",
+          "minutes": "Tiszta nyomtatási idő"
+        },
+        "status": {
+          "start": "A tárgyasztal üres. {{all}} réteg következik.",
+          "first": "{{n}}. réteg, összesen {{all}}: a tárgyasztalon fekszik.",
+          "resting": "{{n}}. réteg, összesen {{all}}: a pereme teljesen az alatta lévő rétegen fekszik.",
+          "holds": "{{n}}. réteg, összesen {{all}}: a pereme {{step}} mm-rel nyúlik túl. A szálnak legalább a fele felfekszik, ez megtart.",
+          "carried": "{{n}}. réteg, összesen {{all}}: a pereme {{step}} mm-rel nyúlik túl, a szál több mint fele a levegőben van. Támasz tartja.",
+          "sags": "{{n}}. réteg, összesen {{all}}: a pereme {{step}} mm-rel nyúlik túl, a szál több mint fele a levegőben van. Támasz nélkül ebben a modellben megereszkedik.",
+          "done_whole": "Kész. A külső támaszok letörhetők. A belsők bent rekedtek: {{inside}} g műanyag.",
+          "done_domes": "Kész. A támaszok a felekben állnak, és alulról kitörhetők. Azután jön a ragasztás.",
+          "done_bowls": "Kész. A támaszok kívül, a felek alatt állnak, az üreg üres. Azután jön a ragasztás.",
+          "done_off": "Lefutott, de nem sikerült. Rétegek, amelyek szélső szálának több mint fele a levegőben volt, darabonként: {{hung}}."
+        }
+      },
+      "legend": {
+        "wall": "Szál, amely megtart",
+        "support": "Támasz",
+        "air": "Több mint fele a levegőben"
+      },
+      "model": {
+        "slices": "Először egy program lapos rétegekre vágja a golyót. Mindegyik egy gyűrű: kívül olyan széles, mint a golyó azon a magasságon, belül, mint az üreg.",
+        "radius": "Egy réteg sugara z magasságban, a golyó közepétől számítva. Kívül érvényes, az üreg sugarával pedig belül is.",
+        "rim": "Alul minden réteg szélesebb az előzőnél, és a pereme túlnyúlik. Az üreg tetejében fordítva van: ott a perem befelé halad, szintén a semmi fölött.",
+        "reach": "Ennyivel nyúlik túl egy réteg. Függőleges falnál semennyivel, 45°-nál éppen egy rétegmagassággal, és minél laposabb a felület, annál többel.",
+        "half": "Mikor tart meg a szélső szál? Egy szakirodalmi szabályt veszünk: ha a szélességének legalább a fele az alatta lévő szálon fekszik.",
+        "limit": "Ez a legnagyobb dőlés, amely ebben a modellben támasz nélkül megtart. 0,45 mm szélességnél és 0,2 mm magasságnál 48° a függőlegestől.",
+        "zones": "Egy golyón minden dőlés előfordul, a függőleges oldaltól a vízszintes tetőpontig. Ezért mindig van két lapos zóna: kívül legalul és belül legfelül. Alattuk állnak a támaszok.",
+        "inside": "Ekkora helyet foglal el a támasz egy egész golyó belsejében. Minél laposabb dőlés tart még meg, annál keskenyebb az oszlop.",
+        "steps": "Ott is, ahol minden megtart, a felület lépcső marad.",
+        "ridge": "Ilyen magas egy lépcső, a felületre merőlegesen mérve. A meredek oldalon alig látszik, a tetőpont közelében egy egész réteg magas."
+      },
+      "computed": {
+        "layers": "Az oldal rétegről rétegre számol: sugár, túlnyúlás, támasz. Induláskor 200 réteg van. Egy 100 mm-es golyónak 0,1 mm-es rétegekkel 1000 rétege van, és nyomtatása így számolva mintegy 9 óra.",
+        "thread": "A szálat félkörben végződő téglalapnak vesszük. Egymás mellett a szálak épp annyira fedik át egymást, hogy kitöltsék a réteget. Két értéket mi választottunk: másodpercenként 60 mm szál, és olyan támaszok, amelyek terének 20 %-a műanyag.",
+        "area": "A szál keresztmetszete. 0,45 mm szélességnél és 0,2 mm magasságnál 0,081 mm².",
+        "time": "A műanyag osztva azzal, ami másodpercenként kijön a fúvókából. Az induló golyónál 42 perc, a támaszokkal együtt.",
+        "filament": "Ugyanez a térfogat szálként a tekercsen, 1,75 mm vastagon. Az induló golyóhoz a támaszokkal együtt 5,1 m kell.",
+        "left_out": "Kimaradt az üres mozgás, a lassítás a kanyarokban, a hűlés közbeni vetemedés és az áthidalás, vagyis a rövid szakaszok, amelyeket a szál szabadon ível át. Ezért a valódi nyomtatás tovább tart, és egy kis lyuk a tetőn támasz nélkül is bezárul."
+      },
+      "table": {
+        "layer": "Rétegmagasság, mm",
+        "slope": "Megtart eddig, °",
+        "support": "Támaszok, g",
+        "time": "Idő, min",
+        "caption": "Ugyanaz az egész, 40 mm-es golyó háromféle rétegmagassággal. A dőlés a függőlegestől számít."
+      },
+      "sweet": {
+        "answer": "Gyűrűnként nyomtatják, alulról felfelé, és minden gyűrűnek az előzőn kell feküdnie. Az oldalakon ez magától megy. Az üreg tetőpontja alatt azonban a tető olyan lapos lesz, hogy a következő gyűrű szinte teljesen a levegőben lenne. Oda támasz kell, és az a zárt golyóból többé nem jön ki. A mi számításunkban ez 3,5 g egy olyan golyóban, amelynek a fala 11,3 g.",
+        "ways": "Ezért nyomtatnak két felet. Ha a nyílás lefelé néz, a támaszokhoz hozzá lehet férni. Ha felfelé, az üregnek egyáltalán nem kell támasz, kívül pedig elég 0,67 g. Az ára egy ragasztott varrat. Vagy bent hagyják a támaszt: sok program úgyis laza ráccsal tölti ki a testek belsejét.",
+        "thin": "A vékonyabb rétegek is segítenek. Mindegyik kevésbé nyúlik ki, a szál pedig ugyanolyan széles marad. Így a modellben laposabb tető is megtart, és a támasz keskenyebb lesz. Cserébe tovább tart a nyomtatás.",
+        "rule": "A nyomtatók körében a 45°-os ökölszabály járja. A modellben akkor jön ki, ha a szál kétszer olyan széles, mint amilyen magas a réteg. Egy gyártó, a Prusa 45–60°-ot ad meg, a fúvókától és a beállításoktól függően, a különösen erősen hűtő nyomtatóira pedig 75°-ig. A kezdeti értékekkel a modellünk 48°-ig tart meg; egy jól hűtő nyomtató többre képes. Nagyon vékony rétegeknél viszont többet ígér, mint a gyártó: 0,05 mm-nél 77°-ot. Csak a geometriát ismeri, a hűtést és a szál belógását nem.",
+        "steppermotor_link": "Honnan tudja a nyomtatófej, hol áll:",
+        "overhang_link": "Itt is minden darab kicsit túlnyúlik az alatta lévőn:"
+      },
+      "symbols": {
+        "r": "a réteg sugara",
+        "R": "a golyó sugara",
+        "z": "a réteg magassága a golyó közepe fölött",
+        "delta": "túlnyúlás az alatta lévő rétegen",
+        "h": "rétegmagasság",
+        "alpha": "a felület dőlése a függőlegestől",
+        "limit": "a legnagyobb dőlés, amely támasz nélkül megtart",
+        "w": "szálszélesség",
+        "Vs": "a belső támasz tere",
+        "Ri": "az üreg sugara",
+        "s": "a lépcső magassága, a felületre merőlegesen",
+        "A": "a szál keresztmetszete",
+        "t": "nyomtatási idő",
+        "V": "a műanyag térfogata, támaszokkal",
+        "v": "a fúvóka sebessége",
+        "L": "a szál hossza a tekercsről",
+        "d": "a tekercsen lévő szál átmérője"
+      }
+    },
+    "checks": {
+      "cases": {
+        "layerprint": {
+          "slope": {
+            "title": "A 45°-os szabály",
+            "setting": "Rétegmagasság 0,25 mm, szálszélesség 0,5 mm.",
+            "reads": "A fél szálszélesség osztva a rétegmagassággal.",
+            "why": "A támasz nélküli legnagyobb dőlést ellenőrzi: 45°, ha a szál kétszer olyan széles, mint amilyen magas a réteg.",
+            "step": "A forrás azt kéri, hogy a szál fele felfeküdjön. Egy réteg tehát w/2-vel nyúlhat ki, miközben h-val emelkedik. A kettő aránya a dőlés tangense."
+          },
+          "thread": {
+            "title": "A szál keresztmetszete",
+            "setting": "Rétegmagasság 0,2 mm, szálszélesség 0,45 mm.",
+            "reads": "Egy téglalap és két félkör.",
+            "why": "A keresztmetszetet ellenőrzi, amelyből a nyomtatási idő adódik: 0,0814 mm²."
+          },
+          "wall": {
+            "title": "A golyó súlya",
+            "setting": "Egész golyó, 40 mm, fal 2 mm, rétegmagasság 0,2 mm.",
+            "reads": "Nagy golyó mínusz kis golyó, szorozva a sűrűséggel.",
+            "why": "Azt ellenőrzi, hogy 200 lapos gyűrű együtt annyit nyom-e, mint a gömbhéj: 11,26 g."
+          },
+          "spool": {
+            "title": "Egy kilogramm szál",
+            "setting": "Az induló egész golyó, támaszokkal.",
+            "reads": "A tömeg osztva a sűrűséggel és a szál keresztmetszetével.",
+            "why": "Azt ellenőrzi, hogyan számítja át az oldal a grammot méterre: kilogrammonként 335 m."
+          },
+          "ridge": {
+            "title": "Egy lépcső magassága",
+            "setting": "Az induló golyó, 200-ból a 171. réteg: 14,1 mm-rel a közép fölött.",
+            "reads": "A rétegmagasság szorozva a függőleges és a felületi normális szögének koszinuszával, golyónál z osztva R-rel.",
+            "why": "A külső lépcsőt ellenőrzi a szakirodalom képletével: 0,141 mm."
+          },
+          "inside": {
+            "title": "A bent rekedt támasz",
+            "setting": "Egész golyó, 40 mm, fal 2 mm, rétegmagasság 0,2 mm, szálszélesség 0,45 mm.",
+            "reads": "Egy oszlop az üregen át, 20 %-ban műanyag.",
+            "why": "A ki nem vehető támaszt ellenőrzi: 3,5 g. 2 % eltérés megengedett, mert az oldal egész rétegekkel számol.",
+            "step": "A támasz addig ér a tengelytől, ameddig a tető túl lapos: az Rᵢ · cos α sugárig. Az üregnek ezen az oszlopon belüli része az egész üreg a körülötte lévő gyűrű nélkül, amelynek térfogata sin³ α szerint megy."
+          }
+        }
+      },
+      "symbols": {
+        "layerprint_limit": "legnagyobb dőlés támasz nélkül, a függőlegestől",
+        "layerprint_w": "szálszélesség",
+        "layerprint_h": "rétegmagasság",
+        "layerprint_A": "a szál keresztmetszete",
+        "layerprint_m": "a műanyag tömege",
+        "layerprint_rho": "a műanyag sűrűsége",
+        "layerprint_R": "a golyó sugara",
+        "layerprint_Ri": "az üreg sugara",
+        "layerprint_L": "a szál hossza",
+        "layerprint_d": "a szál átmérője",
+        "layerprint_s": "a lépcső magassága",
+        "layerprint_z": "a réteg magassága a közép fölött",
+        "layerprint_f": "a műanyag aránya a támasz terében"
+      }
+    }
+  }
+}

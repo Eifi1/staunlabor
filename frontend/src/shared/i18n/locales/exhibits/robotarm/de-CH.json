@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "robotarm": {
+      "at": {
+        "arm": "Ein Roboterarm liegt über einem Tisch, wir schauen von oben darauf. Er hat zwei Gelenke, Schulter und Ellbogen, und dazwischen zwei starre Glieder. Am Ende sitzt eine Gabel, die eine Tasse fassen kann.",
+        "you": "Drehen Sie zuerst selbst: Bringen Sie die Gabel mit den beiden Winkeln zur Tasse. Lassen Sie dann den Arm rechnen und ziehen Sie die Tasse über den Tisch. Er folgt ihr, solange sie im grauen Ring steht."
+      },
+      "view_table": "Ein Tisch von oben mit einem Arm aus zwei Gliedern, dem Ring, den er erreicht, und einer Tasse",
+      "view_trick": "Der Winkel am Ellbogen über dem Abstand der Tasse: zwei Kurven, gespiegelt, die sich am äusseren Rand bei 0° treffen und dort sehr steil sind",
+      "chart": {
+        "angle": "Winkel am Ellbogen",
+        "distance": "Abstand der Tasse von der Schulter, cm",
+        "right": "Ellbogen rechts",
+        "left": "Ellbogen links"
+      },
+      "play": {
+        "title": "Bringen Sie die Hand zur Tasse",
+        "hint": "Drehen Sie Schulter und Ellbogen selbst, oder lassen Sie den Arm rechnen. Die Tasse lässt sich ziehen.",
+        "who": "Wer stellt die Winkel ein?",
+        "whos": {
+          "you": "Sie drehen",
+          "arm": "der Arm rechnet"
+        },
+        "side": "Wo liegt der Ellbogen?",
+        "sides": {
+          "left": "links",
+          "right": "rechts"
+        },
+        "shoulder": "Schulter",
+        "elbow": "Ellbogen",
+        "shoulder_hint": "Richtung des Oberarms. 0° zeigt nach rechts, gedreht wird gegen den Uhrzeigersinn.",
+        "elbow_hint": "Wie weit der Unterarm von der Richtung des Oberarms abknickt. Bei 0° ist der Arm gestreckt.",
+        "x": "Tasse nach rechts",
+        "x_hint": "Von der Schulter aus gemessen. Negativ heisst links von ihr.",
+        "y": "Tasse nach oben",
+        "y_hint": "Im Bild nach oben, von der Schulter aus. Negativ heisst unterhalb von ihr.",
+        "upper": "Länge des Oberarms",
+        "fore": "Länge des Unterarms",
+        "before": "1 cm vor dem Rand",
+        "rim": "Am Rand",
+        "beyond": "Zu weit weg",
+        "caption_you": "Blick von oben. Grau: der Ring, den die Gabel erreicht. Die Tasse lässt sich ziehen.",
+        "caption_arm": "Blick von oben. Ausgezogen: der Arm. Gestrichelt: die zweite Antwort, falls es eine gibt. Gepunktet: der Weg von der Schulter zur Tasse.",
+        "miss_tile": "Gabel bis Tasse",
+        "hand_tile": "Gabel, nach rechts",
+        "hand_note": "und nach oben: {{y}} cm",
+        "distance_tile": "Schulter bis Tasse",
+        "distance_note": "erreichbar: {{inner}} bis {{outer}} cm",
+        "turn_tile": "Ellbogen je cm weiter weg",
+        "turn_note": "so stark dreht er am Ort der Tasse",
+        "turn_rim": "am Rand: ohne festen Wert",
+        "turn_outside": "nur im Ring",
+        "status": {
+          "you": {
+            "miss": "Noch {{miss}} cm daneben. Welche beiden Winkel führen zur Tasse?",
+            "hit": "Getroffen: Die Gabel ist {{miss}} cm von der Mitte der Tasse entfernt, sie kann sie fassen.",
+            "far": "Hier hilft kein Drehen: Die Tasse steht {{gap}} cm zu weit weg.",
+            "near": "Hier hilft kein Drehen: Die Tasse steht {{gap}} cm zu nah an der Schulter."
+          },
+          "arm": {
+            "inside": "Zwei Antworten: Schulter {{shoulder}}° und Ellbogen {{elbow}}°, oder {{other_shoulder}}° und {{other_elbow}}°. Beide führen genau zur Tasse.",
+            "stretched": "Genau am äusseren Rand: nur noch eine Antwort, der gestreckte Arm, Schulter {{shoulder}}°. Weiter hinaus geht es nicht.",
+            "folded": "Genau am inneren Rand: nur noch eine Antwort, der ganz gefaltete Arm, Schulter {{shoulder}}°. Näher heran geht es nicht.",
+            "far": "Keine Antwort: Der Arm streckt sich ganz, und doch fehlen {{gap}} cm.",
+            "near": "Keine Antwort: Der Arm faltet sich ganz, und doch bleibt die Gabel {{gap}} cm von der Tasse weg.",
+            "centre": "Die Tasse steht genau auf der Schulter: Der Arm faltet sich ganz, und die Schulter darf in jede Richtung zeigen. Es gibt unendlich viele Antworten."
+          }
+        }
+      },
+      "sweet": {
+        "answer": "Der Arm probiert nicht, er löst ein Dreieck. Die Ecken sind Schulter, Ellbogen und Tasse. Zwei Seiten sind die Glieder des Arms, die dritte ist der Abstand zur Tasse, also kennt er alle drei. Damit stehen auch die Winkel fest. Nur auf welcher Seite der Ellbogen liegt, bleibt offen: Darum gibt es zwei Antworten, eine das Spiegelbild der anderen.",
+        "caption": "Für den Arm vom Anfang der Seite, 40 und 30 cm lang. Dick gezeichnet: wie viel der Ellbogen dreht, wenn die Tasse von 50 auf 51 cm und von 69 auf 70 cm rückt.",
+        "numbers": "Am äusseren Rand treffen sich die beiden Antworten: Dort ist der Arm gestreckt. Kurz davor hat der Ellbogen viel zu tun. In der Mitte des Rings dreht er für 1 cm um 2.4°, für den letzten Zentimeter um 19.6°, gut achtmal so viel. Allein der letzte Millimeter kostet 6.2°.",
+        "rim": "Soll die Hand mit gleichbleibendem Tempo nach aussen fahren, müsste der Ellbogen im Modell am Rand unendlich schnell drehen. Solche Stellungen heissen Singularitäten. Ein echter Motor kann das nicht, darum plant man die Wege besser nicht bis an den Rand."
+      },
+      "model": {
+        "arm": "Zwei starre Glieder drehen sich in einer Ebene um zwei Gelenke. So arbeitet der SCARA-Roboter, der Teile auf einer Arbeitsfläche umsetzt: Seine beiden Drehachsen stehen parallel. Vorwärts ist die Rechnung einfach.",
+        "forward": "Vorwärts: Der Oberarm führt zum Ellbogen, der Unterarm von dort zur Hand. Man zählt beide Wege zusammen. Zu zwei Winkeln gehört genau ein Ort.",
+        "triangle": "Der Roboter kennt aber den Ort der Tasse und sucht die Winkel. Das heisst inverse Kinematik. Hier hilft das Dreieck aus Schulter, Ellbogen und Tasse.",
+        "elbow": "Zuerst der Abstand zur Tasse nach Pythagoras, dann der Ellbogen nach dem Kosinussatz. Plus heisst: Der Ellbogen liegt rechts vom Weg zur Tasse. Minus heisst links.",
+        "shoulder": "Die Schulter zeigt nicht zur Tasse, sondern um die Ecke α des Dreiecks daneben. Bei der Tasse vom Anfang ergibt das mit dem Ellbogen links zwei rechte Winkel: Schulter 90°, Ellbogen −90°. Der andere Weg hat 16.3° und 90°.",
+        "alpha": "Ecke des Dreiecks bei der Schulter",
+        "atan2": "Richtung zu einem Punkt, zuerst seine Höhe, dann seine Breite",
+        "ring": "Ein Dreieck gibt es nur, wenn keine Seite länger ist als die beiden anderen zusammen. Daher der Ring: innen gibt es zwei Antworten, auf dem Rand eine, ausserhalb keine. Sind beide Glieder gleich lang, verschwindet das Loch in der Mitte.",
+        "rate": "So stark muss der Ellbogen für jedes Stück Weg nach aussen drehen. Bei gestrecktem oder gefaltetem Arm ist der Sinus null: Im ersten Augenblick bewegt eine Drehung des Ellbogens die Hand dann nur zur Seite, weder hinaus noch hinein. Das Ergebnis der Formel ist im Bogenmass; mal 57.3 gibt es Grad je Zentimeter.",
+        "w": "Drehung des Ellbogens je Weg nach aussen, ohne Vorzeichen",
+        "more": "Viele Roboter haben sechs Gelenke, damit sie die Hand auch kippen und drehen können. Im allgemeinen Fall führen dann laut Wikipedia bis zu 16 Stellungen zum selben Ziel. Das Dreieck allein reicht dafür nicht mehr.",
+        "to_linkage": "Stangen und Gelenke ohne Rechner, die von selbst eine Gerade ziehen:",
+        "to_forearm": "Was der Ellbogen eines Menschen dabei trägt:"
+      },
+      "computed": {
+        "closed": "Beide Richtungen haben hier eine fertige Formel. Nichts wird gesucht oder schrittweise angenähert: Bei jeder Bewegung der Tasse rechnet die Seite die zwei Winkel neu.",
+        "many": "Für Arme mit mehr Gelenken gibt es nicht immer eine Formel. Dann hilft ein Verfahren in Schritten: Man schaut, wohin eine kleine Drehung jedes Gelenks die Hand bewegt, dreht ein Stück in die richtige Richtung und beginnt von vorn, bis der Rest klein genug ist.",
+        "ours": "Unsere Wahl: die Längen am Anfang, dass die Gabel die Tasse ab 2 cm Abstand fassen kann und dass der Arm auf eine unerreichbare Tasse zeigt. Wechselt er die Stellung, drehen beide Gelenke gleichzeitig, und die Hand fährt dabei einen Bogen.",
+        "left_out": "Nicht im Modell: Gelenke mit Anschlag, Dicke und Gewicht der Glieder, Motoren, die nachgeben, Hindernisse auf dem Tisch. Auch woher der Roboter weiss, wo die Tasse steht, etwa von einer Kamera, ist hier vorausgesetzt."
+      },
+      "symbols": {
+        "a": "Länge des Oberarms",
+        "b": "Länge des Unterarms",
+        "r": "Abstand der Tasse von der Schulter",
+        "xy": "Ort der Hand oder der Tasse, von der Schulter nach rechts und nach oben",
+        "theta1": "Winkel der Schulter",
+        "theta2": "Winkel des Ellbogens, 0 ist gestreckt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "robotarm": {
+          "forward": {
+            "title": "Vorwärts: 52.6 cm nach rechts",
+            "setting": "Sie drehen: Schulter 20°, Ellbogen 40°, Glieder 40 und 30 cm.",
+            "reads": "Die beiden Glieder, jedes mit dem Kosinus seiner Richtung.",
+            "why": "Prüft, wo die Hand bei gegebenen Winkeln ist. Der Unterarm zeigt in die Summe beider Winkel, hier 60°."
+          },
+          "elbow": {
+            "title": "Ein rechter Winkel am Ellbogen: −90°",
+            "setting": "Der Arm rechnet, Ellbogen links, Tasse 30 cm rechts und 40 cm oberhalb der Schulter.",
+            "reads": "Der Kosinussatz im Dreieck aus Schulter, Ellbogen und Tasse.",
+            "why": "Prüft den Ellbogen an einem Dreieck, das man im Kopf kennt: 30, 40 und 50 cm haben einen rechten Winkel."
+          },
+          "shoulder": {
+            "title": "Das Beispiel aus der Vorlesung: Schulter 45°",
+            "setting": "Beide Glieder 40 cm, Ellbogen rechts, Tasse 28.3 cm rechts und 68.3 cm oberhalb.",
+            "reads": "Richtung zur Tasse, weniger die Ecke des Dreiecks bei der Schulter.",
+            "why": "Prüft die Schulter an einem durchgerechneten Beispiel der Columbia University. Dort sind die Glieder 1 lang; hier ist alles 40 cm mal so gross, die Winkel bleiben gleich."
+          },
+          "ring": {
+            "title": "Zu nah: Es fehlen 10 cm",
+            "setting": "Glieder 45 und 20 cm, Tasse 15 cm neben der Schulter.",
+            "reads": "Der innere Rand des Rings, weniger der Abstand der Tasse.",
+            "why": "Prüft, was der Arm nicht erreicht. Ganz gefaltet kommt die Gabel der Schulter nur auf 25 cm nahe."
+          },
+          "last": {
+            "title": "Der letzte Zentimeter: 19.6°",
+            "setting": "Glieder 40 und 30 cm, Ellbogen rechts, Tasse 69 cm von der Schulter.",
+            "reads": "Der halbe Winkel aus den Abständen zu beiden Rändern des Rings.",
+            "why": "Prüft, wie stark der Ellbogen kurz vor dem gestreckten Arm noch gebeugt ist.",
+            "step": "Der Kosinussatz der Quelle gibt den Kosinus von θ₂. Das Quadrat des Tangens des halben Winkels ist (1 − cos θ₂) / (1 + cos θ₂); eingesetzt bleiben die beiden Differenzen unter der Wurzel. Die Seite rechnet dagegen mit dem Arkuskosinus."
+          },
+          "rate": {
+            "title": "Bei 60 cm dreht der Ellbogen 3.2° je Zentimeter",
+            "setting": "Glieder 40 und 30 cm, Tasse 36 cm rechts und 48 cm oberhalb.",
+            "reads": "Der Abstand, geteilt durch die doppelte Fläche des Dreiecks, von Radiant in Grad umgerechnet.",
+            "why": "Prüft, wie viel der Ellbogen für jeden Zentimeter nach aussen dreht: die Grösse, die am Rand über alle Grenzen wächst.",
+            "step": "Leitet man den Kosinussatz nach dem Winkel ab, dreht der Ellbogen je Weg um r / (a·b·sin θ₂). Im Nenner steht die Determinante der ersten Quelle. Hier kommt a·b·sin θ₂ aus den drei Seiten: Mit q = a·b·cos θ₂ ist es die Wurzel aus a²b² − q²."
+          }
+        }
+      },
+      "symbols": {
+        "robotarm_a": "Länge des Oberarms",
+        "robotarm_b": "Länge des Unterarms",
+        "robotarm_r": "Abstand der Tasse von der Schulter",
+        "robotarm_xy": "Ort der Hand oder der Tasse, von der Schulter nach rechts und nach oben",
+        "robotarm_theta1": "Winkel der Schulter",
+        "robotarm_theta2": "Winkel des Ellbogens, 0 ist gestreckt",
+        "robotarm_xh": "Ort der Hand, von der Schulter nach rechts",
+        "robotarm_beta": "Ecke des Dreiecks beim Ellbogen",
+        "robotarm_alpha": "Ecke des Dreiecks bei der Schulter",
+        "robotarm_d": "was bis zur Tasse fehlt",
+        "robotarm_w": "Drehung des Ellbogens je Weg nach aussen, ohne Vorzeichen",
+        "robotarm_q": "Hilfszahl aus den drei Seiten"
+      }
+    }
+  }
+}

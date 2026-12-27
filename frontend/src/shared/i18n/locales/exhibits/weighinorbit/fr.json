@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "weighinorbit": {
+      "names": {
+        "scale": "Balance",
+        "chair": "Siège oscillant"
+      },
+      "view_scene": "La même personne deux fois : sur une balance et dans un siège qui oscille entre deux ressorts",
+      "view_chart": "La durée d’une oscillation selon la masse de la personne dans le siège",
+      "chart": {
+        "swing": "une oscillation en s",
+        "mass": "masse de la personne en kg",
+        "caption": "La ligne est la formule selon laquelle le siège donne sa mesure. Les anneaux sont des poids qui ont oscillé en 1966 sur un prototype destiné à la NASA. Après la mesure, la personne s’y ajoute sous forme de point ; la ligne en tirets mène à la valeur affichée."
+      },
+      "at": {
+        "float": "En orbite, la personne et la balance tombent ensemble autour de la Terre. Aucune n’appuie sur l’autre, et la balance affiche zéro. On voudrait pourtant savoir si quelqu’un maigrit pendant un long vol.",
+        "chair": "À côté se trouve un siège entre deux ressorts. On l’écarte, on le lâche, et il va et vient. Que peut-on en tirer sur les kilogrammes ?"
+      },
+      "play": {
+        "title": "Une personne, deux instruments",
+        "hint": "Lisez d’abord la balance, puis lancez le siège. Recommencez ensuite sur la Lune et sur la Terre : qu’est-ce qui change, qu’est-ce qui reste ?",
+        "where": "Lieu",
+        "where_orbit": "Orbite",
+        "where_moon": "Lune",
+        "where_earth": "Terre",
+        "person": "Masse de la personne",
+        "person_hint": "Plus il y a de masse, plus le siège va et vient lentement.",
+        "swings": "Oscillations chronométrées",
+        "swings_hint": "Le chronomètre court pendant ce nombre d’oscillations, puis on divise. Le prototype pouvait en compter de 1 à 7 ; 3 convenaient le mieux.",
+        "loose": "Partie mobile du corps",
+        "loose_hint": "Cette part de la personne n’est pas bien maintenue, par exemple des organes ou du tissu graisseux. Nous ne savons pas combien il y en a vraiment : la valeur est libre.",
+        "own": "Rythme propre de la partie mobile",
+        "own_hint": "Combien de fois par seconde la partie mobile oscillerait si le reste du corps ne bougeait pas. Des sangles serrées accélèrent ce rythme. Si rien n’est mobile, ce curseur n’a pas d’effet.",
+        "caption": "À gauche, la personne se tient ou flotte près de la balance ; à droite, elle est assise dans le siège. Le chronomètre court d’un passage au milieu à l’autre. La partie mobile est dessinée comme une tache dans le ventre, son avance sur le siège agrandie trois fois.",
+        "scale_tile": "La balance affiche",
+        "chair_tile": "Le siège affiche",
+        "swing_tile": "Une oscillation dure",
+        "late_tile": "Surplus si l’on arrête à la main 0,1 s trop tard",
+        "sag_tile": "Allongement des ressorts si le siège y était suspendu",
+        "status": {
+          "held": "La balance affiche {{scale}} kg. Le siège est encore retenu.",
+          "let_go": "Lâché. Le chronomètre part au premier passage au milieu.",
+          "timed": "Le chronomètre court : oscillation {{number}} sur {{total}}.",
+          "done": "Le siège affiche {{chair}} kg, la balance {{scale}} kg.",
+          "hardly": "La partie mobile du corps fausse le siège de moins de 0,1 kg.",
+          "too_much": "Pour le siège, c’est {{extra}} kg de trop, parce qu’une partie mobile du corps oscille avec lui."
+        }
+      },
+      "sweet": {
+        "answer": "On ne demande pas avec quelle force la personne appuie, mais combien il est difficile de la mettre en mouvement. Elle ne peut appuyer que là où quelque chose la presse contre un support. L’inertie, elle, est partout : plus il y a de masse, plus le siège fait demi-tour lentement. On mesure donc le temps et on le convertit en kilogrammes.",
+        "swing": "Une balançoire à cordes ne convient pas. Sur Terre, elle garde presque le même rythme pour un enfant et pour ses parents, car c’est la pesanteur qui tire, et elle tire deux fois plus fort sur une masse double. En orbite, la balançoire ne revient même pas. Il faut une force qui ne dépende pas de la masse : les ressorts.",
+        "why": "Pourquoi tant d’efforts ? Le premier équipage de la station spatiale Skylab a perdu en 1973 de 3 à 6 livres en un mois, soit environ 1,4 à 2,7 kg. On l’a mesuré avec un siège de ce genre. L’appareil de la NASA à bord de la Station spatiale internationale tire plutôt avec une force constante et mesure à quelle vitesse la personne prend de l’élan. Cela aussi, c’est l’inertie."
+      },
+      "model": {
+        "intro": "Deux ressorts ramènent le siège vers le milieu, et ils tirent d’autant plus fort qu’il en est loin. La pesanteur n’apparaît pas dans ce calcul, car le siège roule à l’horizontale.",
+        "swing": "Voilà combien dure une oscillation. Avec 75 kg sur le siège, c’est 1,82 s. Si quatre fois plus de masse est en mouvement, cela dure deux fois plus longtemps. L’ampleur du mouvement n’y change rien.",
+        "weigh": "La même formule, résolue pour la masse : c’est ainsi que le siège donne sa mesure.",
+        "loose": "Mais un être humain n’est pas un poids en métal. Les organes et le tissu graisseux glissent un peu. Dans ce modèle, une partie du corps est accrochée à un ressort à elle et oscille un peu plus loin que le siège.",
+        "too_much": "La partie mobile tire donc plus fort sur le siège que ne le voudrait sa masse, et la valeur affichée est trop grande. Avec 10 kg à un rythme propre de 2 Hz, le siège affiche 75,8 au lieu de 75 kg. À 4 Hz, ce n’est que 0,2 kg de trop. Voilà pourquoi on est sanglé bien serré.",
+        "water": "Un essai de 1966 avec un récipient en partie rempli d’eau a montré jusqu’où cela peut aller. Il pesait 8,6 kg, et le siège a indiqué 10,9 kg. Dans le modèle, cela concorde si l’eau du récipient ballotte d’elle-même à environ 1,8 Hz.",
+        "hang": "Et si, sur Terre, on suspendait simplement le siège à ses ressorts ? Il oscillerait au même rythme. Mais même au repos, il allongerait les ressorts.",
+        "sag": "Cette longueur dépend de la pesanteur : avec 75 kg, c’est 82 cm sur la Terre, 14 cm sur la Lune et zéro en orbite. C’est ainsi que fonctionne une balance à ressort, et c’est pourquoi elle échoue là-haut. Le temps reste le même aux trois endroits.",
+        "float_link": "Pourquoi rien n’appuie en orbite, bien que la pesanteur y soit presque aussi forte qu’au sol :"
+      },
+      "computed": {
+        "prototype": "Les chiffres du siège viennent d’un prototype que Lockheed a construit pour la NASA en 1966 et essayé au sol. Il a porté des poids allant jusqu’à 250 livres, et trois oscillations étaient chronométrées au millième de seconde.",
+        "set": "Deux mesures règlent le siège : à vide et avec 113,4 kg. Il en résulte 1020 N/m pour les deux ressorts ensemble et 10,2 kg pour le siège vide. Testés à part, les ressorts ont donné 998 N/m, soit 2 % de moins.",
+        "curve": "Entre ces deux points, la formule indique jusqu’à 0,6 kg de trop. Le prototype ne la suit donc pas tout à fait. Ses constructeurs lisaient le poids dans une table ajustée à leurs mesures.",
+        "two": "Avec une partie mobile, deux choses oscillent l’une contre l’autre. Cette équation a deux solutions, une oscillation commune lente et une rapide. La page n’utilise que la lente et néglige le frottement.",
+        "late": "Voilà ce que coûte une erreur de chronométrage. Avec 75 kg et 3 oscillations, 0,1 s donne environ 3,2 kg, avec une seule oscillation presque 10 kg. Les 0,1 s à la main sont une hypothèse.",
+        "skylab": "Sur Skylab, selon un texte d’un site de la NASA, la mesure était exacte à 0,1 % près quand elle était faite avec soin. Pour 75 kg, cela fait 75 g. Avec ce siège, il faudrait pour cela chronométrer trois oscillations à 2,4 millièmes de seconde près.",
+        "left_out": "Sont laissés de côté le frottement, qui arrête peu à peu le siège, la respiration, la masse des ressorts et le recul de la station spatiale. La personne reste immobile. Sur Skylab, les astronautes retenaient leur souffle pendant la mesure."
+      },
+      "symbols": {
+        "T": "durée d’une oscillation, aller et retour",
+        "M0": "masse du siège vide",
+        "m": "masse de la personne",
+        "K": "raideur des deux ressorts ensemble",
+        "mA": "masse affichée par le siège",
+        "mL": "masse de la partie mobile",
+        "f": "oscillations du siège par seconde",
+        "fL": "oscillations par seconde de la partie mobile quand le reste ne bouge pas",
+        "s": "allongement des ressorts au repos",
+        "g": "pesanteur à cet endroit",
+        "m1": "masse du poids servant au réglage",
+        "T1": "durée d’une oscillation avec ce poids",
+        "T0": "durée d’une oscillation à vide",
+        "M1": "masse de tout ce qui est solidaire, siège compris",
+        "omega": "pulsation de l’oscillation commune, 2π fois les oscillations par seconde",
+        "b": "abréviation pour la deuxième ligne",
+        "omegaL": "pulsation de la partie mobile seule",
+        "dm": "erreur sur la masse",
+        "dt": "erreur sur le temps mesuré",
+        "n": "nombre d’oscillations chronométrées"
+      }
+    },
+    "checks": {
+      "cases": {
+        "weighinorbit": {
+          "springs": {
+            "title": "Deux ressorts testés à part : 998 N/m",
+            "setting": "Le prototype de 1966, réglé avec le siège vide et avec 250 livres.",
+            "reads": "Deux ressorts de 2,85 livres-force par pouce donnent ensemble 998 N/m. Des oscillations résultent 1020 N/m.",
+            "why": "Vérifie la raideur utilisée par la page : elle vient de durées mesurées, la valeur de comparaison vient de poids. On admet 2,5 %, car la valeur des ressorts n’a que trois chiffres.",
+            "step": "Le rapport donne la raideur d’un ressort. Que les deux s’additionnent et qu’une livre-force par pouce vaille 175 N/m, c’est notre étape."
+          },
+          "hundred": {
+            "title": "100 livres, trois oscillations : 4,422 s",
+            "setting": "Un poids de 45,4 kg sur le siège du prototype.",
+            "reads": "Le rapport a mesuré 4,422 s. La formule donne 4,402 s.",
+            "why": "Cette mesure n’a pas servi au réglage. L’écart de 0,5 % dépasse la dispersion du chronomètre : le prototype ne suit pas tout à fait la formule."
+          },
+          "people": {
+            "title": "Deux personnes : 29,5 kg d’écart",
+            "setting": "Deux sujets de 130,4 et 195,4 livres. On règle ici le plus lourd, 88,6 kg.",
+            "reads": "Trois oscillations ont duré 5,037 s et 5,980 s. Le siège en tire un écart de 29,8 kg.",
+            "why": "Vérifie la mesure sur des personnes au lieu de poids. On admet 1,2 %.",
+            "step": "Les deux portaient le même harnais, qui oscillait avec eux. Dans la différence des deux valeurs, sa masse disparaît."
+          },
+          "blade": {
+            "title": "70 kg sur une lame de scie : 18,7 s",
+            "setting": "Une question de cours de la NASA : avec 50 g, une lame de scie va et vient en 0,5 s. Combien de temps lui faut-il avec 70 kg ?",
+            "reads": "1400 fois la masse, donc 37,4 fois la durée.",
+            "why": "Vérifie que la durée croît comme la racine de la masse. Le bouton place les 70 kg dans le siège de cette page, dont les ressorts sont bien plus raides."
+          },
+          "loose": {
+            "title": "10 kg mobiles : le siège affiche 75,8 kg",
+            "setting": "75 kg, dont 10 kg mobiles avec un rythme propre de 2 Hz.",
+            "reads": "La partie mobile tire sur le siège comme 10,8 kg.",
+            "why": "Vérifie par un second chemin la solution pour deux oscillations couplées.",
+            "step": "Le rapport dit seulement que ce qui est mobile allonge l’oscillation. De combien, cela résulte de l’équation du mouvement de la partie mobile, appliquée ici encore et encore jusqu’à ce que rien ne change."
+          },
+          "moon": {
+            "title": "Sur la Lune : un sixième",
+            "setting": "75 kg sur la balance, sur la Lune.",
+            "reads": "Une balance à ressort y affiche un sixième, soit 12,5 kg.",
+            "why": "Vérifie la balance. La page utilise 1,625 m/s² et obtient 12,4 kg, car la pesanteur lunaire n’atteint pas tout à fait un sixième de celle de la Terre."
+          }
+        }
+      },
+      "symbols": {
+        "weighinorbit_K": "raideur des deux ressorts ensemble",
+        "weighinorbit_k": "raideur d’un ressort",
+        "weighinorbit_m1": "masse du poids servant au réglage",
+        "weighinorbit_T1": "durée d’une oscillation avec ce poids",
+        "weighinorbit_T0": "durée d’une oscillation à vide",
+        "weighinorbit_T": "durée d’une oscillation",
+        "weighinorbit_M0": "masse du siège vide",
+        "weighinorbit_m": "masse de la personne ou du poids",
+        "weighinorbit_mab": "masses des deux personnes",
+        "weighinorbit_Tab": "durée d’une oscillation avec l’une et l’autre personne",
+        "weighinorbit_blade_T2": "durée d’une oscillation avec la personne",
+        "weighinorbit_blade_T1": "durée d’une oscillation avec la petite masse",
+        "weighinorbit_blade_m2": "masse de la personne",
+        "weighinorbit_blade_m1": "petite masse",
+        "weighinorbit_mA": "masse affichée par le siège",
+        "weighinorbit_mL": "masse de la partie mobile",
+        "weighinorbit_f": "oscillations du siège par seconde",
+        "weighinorbit_fL": "oscillations par seconde de la partie mobile quand le reste ne bouge pas",
+        "weighinorbit_mW": "valeur affichée par la balance",
+        "weighinorbit_g": "pesanteur à cet endroit",
+        "weighinorbit_gE": "pesanteur sur la Terre"
+      }
+    }
+  }
+}

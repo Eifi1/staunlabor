@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "moonmirror": {
+      "at": {
+        "mirror": "There have been mirrors on the Moon since 1969: panels full of small glass prisms that send light back to where it came from.",
+        "pulse": "A telescope sends up a green laser flash twenty times a second. After a good two and a half seconds its light is back. That time gives the distance.",
+        "look": "Watch how little comes back, and how exact it gets all the same. Then take the mirror away."
+      },
+      "view_scene": "Above, Earth and Moon with a laser flash on its way; below, the spot of light on the Moon and the one on Earth.",
+      "view_bars": "How many photons of a flash are left after each step.",
+      "view_trick": "How the error of the averaged distance shrinks with the measuring time.",
+      "scene": {
+        "clock": "{{t}} s",
+        "counted": "{{n}} photons counted",
+        "earth": "Earth",
+        "moon": "Moon",
+        "distance": "{{d}} km",
+        "on_moon": "On the Moon: {{d}} km",
+        "on_earth": "On Earth: {{d}} km",
+        "everywhere": "On Earth: everywhere"
+      },
+      "bars": {
+        "fired": "sent",
+        "hit": "on the prisms",
+        "on_ground": "on the Moon’s ground",
+        "caught": "back in the telescope",
+        "counted": "counted",
+        "caption": "What is left of one flash, on average and in this model. The bars measure in powers of ten: every equal length means ten times more. The mark stands at a single photon."
+      },
+      "trick": {
+        "axis": "measuring time from the first echo",
+        "caption": "For your setting; for the Moon’s ground, Apollo 15’s panel. Both axes in powers of ten. The line begins at the first whole photon, at 0.01 s at the earliest; the dots stand at 1 cm and 1 mm."
+      },
+      "play": {
+        "title": "To the Moon and back",
+        "hint": "The clock runs in real time. Change the target, the beam or the telescope, and the count starts anew.",
+        "minute": "+1 min",
+        "target": "Target",
+        "targets": {
+          "apollo15": "Apollo 15",
+          "apollo11": "Apollo 11",
+          "ground": "Moon’s ground"
+        },
+        "prisms": "Prisms",
+        "states": {
+          "dusty": "as today",
+          "clean": "as new"
+        },
+        "caption": "Above, to scale: Earth, Moon and the way between them; of the twenty flashes a second, one at a time is drawn. Below, the spots of light, each to a scale of its own; the black or white dots, mirror and telescope, are far too large.",
+        "beam": "Width of the beam",
+        "beam_hint": "In arcseconds. An arcsecond is the 3600th part of a degree. The restless air hardly allows a narrower one.",
+        "telescope": "Telescope, diameter",
+        "telescope_hint": "How large the mirror is that catches the light. APOLLO in New Mexico has 3.5 m.",
+        "distance": "Distance",
+        "distance_hint": "On its orbit the Moon is sometimes nearer, sometimes farther. Here it is taken from the telescope to the mirror.",
+        "trip_tile": "There and back",
+        "rate_tile": "Photons counted",
+        "one_in": "one in {{n}}",
+        "single_tile": "Error of one photon",
+        "photons_tile": "Photons for 1 cm",
+        "cm_tile": "Counting to 1 cm",
+        "mm_tile": "Counting to 1 mm",
+        "status": {
+          "ready": "The laser is waiting.",
+          "out": "The light has been under way for {{t}} s, still on its way there.",
+          "back": "The light has been under way for {{t}} s, already on its way back.",
+          "few": "Flashes back: {{pulses}}. Photons counted on average: {{n}}, not yet a whole one.",
+          "ground": "Flashes back: {{pulses}}. From the bare ground {{n}} photons have been counted on average, and they come from high places and low ones.",
+          "known": "Flashes back: {{pulses}}, photons counted on average: {{n}}. Chance still leaves the distance ±{{e}} mm."
+        }
+      },
+      "model": {
+        "time": "The light goes there and back. Half the time multiplied by the speed of light is the distance.",
+        "time_numbers": "At 385,000 km that is 2.57 s, and 2.38 to 2.71 s depending on where the Moon is on its orbit. These are the distances from centre to centre; from the telescope to the mirror it is up to 8100 km less, so up to 0.05 s. One centimetre more makes 67 ps (picoseconds, trillionths of a second).",
+        "there": "The restless air makes the beam wide. On the Moon its spot is θd across, and the n prisms of diameter D catch only this share of it.",
+        "there_numbers": "At one arcsecond the spot on the Moon is 1.9 km wide. Of 8 million photons one meets the 300 prisms of Apollo 15.",
+        "back": "At each prism the light is diffracted and spreads again. The telescope catches this share of it. The number 0.15 holds for such prisms, in the middle of the spot.",
+        "back_numbers": "On Earth the spot is about 14 km wide. From new prisms the 3.5 m telescope would get one photon in 16 million. The old ones send back about ten times less, most likely because of dust: one in 158 million is left.",
+        "fourth": "Both spots grow with the distance. So the light falls with its fourth power: from the nearest Moon 1.7 times as much arrives as from the farthest.",
+        "ground": "Without a mirror the Moon’s ground scatters the light to all sides. How much it throws back is told by p, the geometric albedo. The width of the beam then does not matter: the ground catches it all.",
+        "ground_numbers": "In this model that is 225 times fewer photons than from the old prisms, about one in 9 seconds. Besides, the ground is uneven: one metre of height shifts the echo by 6.7 ns, and nobody knows which place a photon came from.",
+        "error": "Each photon is a measurement of its own with a random error. Averaged over N photons it gets smaller. One part comes from the station, the other from the panel: it mostly stands a little askew, and some prisms are nearer than others.",
+        "error_numbers": "The station adds 14 mm, Apollo 15’s panel typically 30 mm: together 33 mm for a single photon. Eleven photons are enough for a centimetre; a millimetre takes 1096.",
+        "more": "That is chance alone. Whoever wants the real distance must also know how much the air delays the light, how the tides lift the ground under the telescope and how the Moon gently rocks. And what is measured runs from telescope to mirror, not from centre to centre.",
+        "link_catseye": "Why such a prism sends the light exactly back:",
+        "link_moonbrake": "The Moon moves away by 3.8 cm every year, and the echo then comes 0.25 ns later. Why it does so:"
+      },
+      "computed": {
+        "system": "The numbers are those of the station APOLLO in New Mexico: flashes of 115 mJ at 532 nm, twenty a second. All results are averages; a real flash brings nothing one time and several photons another.",
+        "equation": "Top: the photons in one flash, 3.1·10¹⁷. Middle: what air, optics and detector let through. Bottom: what adds up from all the flashes that are back.",
+        "compared": "η = 0.5% and the tenth for the old prisms are orders of magnitude from Murphy’s review (2013). With them the model counts 1.2 photons a flash. APOLLO itself reported 0.25 over longer times, and 3.15 at its record.",
+        "left_out": "Left out: that the Earth moves on during the trip and the middle of the spot misses the telescope; stray light; that bad air also blurs the image in the telescope; that the prisms are much worse again at full moon."
+      },
+      "sweet": {
+        "trick": "Two things help. A prism sends the light back to where it came from, even if the panel stands a little askew; the ground scatters it everywhere. And every photon counted is a measurement of its own: four times as many photons halve the random error.",
+        "numbers": "In the model the 3.5 m telescope counts 24 photons a second. From the first echo on, that is enough for a centimetre after 0.45 s and for a millimetre after 45 s. With a beam twice as wide only a quarter arrives, and both take four times as long."
+      },
+      "symbols": {
+        "d": "distance from the telescope to the mirror",
+        "c": "speed of light",
+        "t": "time there and back",
+        "N0": "photons in one flash",
+        "N1": "of these, on the prisms",
+        "N2": "of these, back in the telescope",
+        "N3": "photons counted per flash",
+        "N": "photons counted in all",
+        "n": "number of prisms",
+        "D": "diameter of one prism",
+        "theta": "width of the beam as an angle",
+        "a": "diameter of the telescope",
+        "lambda": "wavelength of the light",
+        "s": "share the prisms still send back: 1 when new, about 0.1 today",
+        "p": "geometric albedo of the Moon’s ground, 0.169",
+        "sigma": "random error of the averaged distance",
+        "sigmaS": "one photon’s error from the station",
+        "sigmaA": "one photon’s error from the tilted panel",
+        "E": "energy of one flash",
+        "h": "Planck constant",
+        "eta": "share that air, optics and detector let through",
+        "k": "number of flashes already back"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moonmirror": {
+          "trip": {
+            "title": "There and back: 2.56 s",
+            "setting": "The mean distance between the centres, 385,000.6 km.",
+            "reads": "Murphy: the average distance between Earth and Moon corresponds to 2.56 s of light travel time there and back.",
+            "why": "Tests the travel time: the page has 2.568 s. Allowed is one unit of the last digit the source gives."
+          },
+          "pulse": {
+            "title": "Photons in a flash: 3·10¹⁷",
+            "setting": "The page’s setting; the flash is always the same.",
+            "reads": "Murphy and others: flashes of 115 mJ at 532 nm, 3·10¹⁷ photons.",
+            "why": "Tests the number of photons: the page has 3.08·10¹⁷. The source gives one digit."
+          },
+          "there": {
+            "title": "One in 25 million hits",
+            "setting": "Apollo 11’s panel, a beam of one arcsecond.",
+            "reads": "Murphy: a photon’s chance of finding Apollo 11’s panel is one in 25 million.",
+            "why": "Tests the share on the way there: the page has one in 24.1 million. The source rounds."
+          },
+          "back": {
+            "title": "Back into a 1 m telescope: 5·10⁻⁹",
+            "setting": "Apollo 11, prisms as new, a telescope of 1 m.",
+            "reads": "Murphy: in the middle the light is 0.15 times as strong as in an even spot of the angle λ/D; an opening of 1 m gets about 5·10⁻⁹.",
+            "why": "Tests the share on the way back: the page has 5.16·10⁻⁹. The source gives one digit."
+          },
+          "ground": {
+            "title": "Without a mirror: 1.1 photons in the telescope",
+            "setting": "The Moon’s ground, a telescope of 3.5 m.",
+            "reads": "Wikipedia: the geometric albedo compares with a white, matt disc; the Moon’s is 0.169.",
+            "why": "Tests the light from the bare ground, before the losses in air and instrument.",
+            "step": "A white, matt disc throws the share 1/π per unit of solid angle straight back. The telescope covers πa²/4 divided by d² of it, and the Moon gives p times that."
+          },
+          "millimetre": {
+            "title": "To the millimetre: 45 s",
+            "setting": "The page’s setting: Apollo 15, prisms as today, 3.5 m.",
+            "reads": "Murphy: an error of 14 mm per photon from the station, typically 30 mm from the panel; 900 measurements of 30 mm give about 1 mm.",
+            "why": "Tests the whole chain, from the flash to the error of the average.",
+            "step": "The error σ/√N is 1 mm when N is the sum of the squares in mm²: 14² + 30² = 1096 photons. Divided by the 24.2 photons a second that gives the time."
+          }
+        }
+      },
+      "symbols": {
+        "moonmirror_d": "distance from the telescope to the mirror",
+        "moonmirror_theta": "width of the beam as an angle",
+        "moonmirror_D": "diameter of one prism",
+        "moonmirror_n": "number of prisms",
+        "moonmirror_a": "diameter of the telescope",
+        "moonmirror_lambda": "wavelength of the light",
+        "moonmirror_c": "speed of light",
+        "moonmirror_N0": "photons in one flash",
+        "moonmirror_N1": "of these, on the prisms",
+        "moonmirror_N2": "of these, back in the telescope",
+        "moonmirror_t": "time there and back",
+        "moonmirror_E": "energy of one flash",
+        "moonmirror_h": "Planck constant",
+        "moonmirror_p": "geometric albedo of the Moon’s ground, 0.169",
+        "moonmirror_sigmaS": "one photon’s error from the station",
+        "moonmirror_sigmaA": "one photon’s error from the tilted panel",
+        "moonmirror_T": "counting time to an error of 1 mm",
+        "moonmirror_rate": "photons counted per second"
+      }
+    }
+  }
+}

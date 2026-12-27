@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "cicadas": {
+      "at": {
+        "swarm": "In the eastern United States live cicadas that leave the ground only every 13 or 17 years, but then nearly all at once and in huge numbers. The years between they spend as nymphs at the roots of trees. Why so long, and why two prime numbers?",
+        "try": "Set a rival with a cycle of its own against the swarm and see when both come in the same year. Everything is calculated, not observed. That such a rival is behind the 17 years is a conjecture."
+      },
+      "view_sheet": "Calendar of fourteen rows, one for each swarm: the swarm’s years stand in the first column, the rival’s years are marked too",
+      "view_luck": "Chart: share of swarms met for cycles of 10 to 20 years, from the luckiest to the unluckiest start",
+      "key": {
+        "swarm": "swarm only",
+        "rival": "rival only",
+        "both": "both in the same year"
+      },
+      "drawing": {
+        "year": "Year",
+        "pair": "Swarm {{cycle}}, rival {{rival}} years"
+      },
+      "chart": {
+        "cycle": "Swarm’s cycle, years",
+        "caption": "Share of swarms met, averaged over rivals of 2 to 9 years. Bars: from the luckiest to the unluckiest start. Dashed: the average over all starts, 22.9 %, the same for every cycle. At 11, 13, 17 and 19 years the start changes nothing, so there is only a dot. Shaded grey: the cycle chosen."
+      },
+      "play": {
+        "title": "Two cycles, one calendar",
+        "hint": "Change the swarm’s cycle by one year, then the rival’s start. Or let the years run from the beginning.",
+        "caption": "Every box is a year, every row begins with a swarm. The rival wanders through the columns or stays caught in some of them.",
+        "years": "years",
+        "cycle": "Swarm’s cycle",
+        "cycle_hint": "The swarm comes in year 0 and then always after so many years. In nature it is 13 or 17.",
+        "rival": "Rival’s cycle",
+        "rival_hint": "An imagined predator that is common every few years, or another cicada.",
+        "start": "Rival’s first year",
+        "start_hint": "It comes for the first time in this year. At 0 both begin together.",
+        "shorter": "Cycle one year shorter",
+        "broods": "17 against 13",
+        "multiple_tile": "Least common multiple",
+        "share_tile": "Swarms met",
+        "worst_tile": "With the unluckiest start",
+        "average_tile": "Average over all starts",
+        "status": {
+          "running": "The years are running …",
+          "pair": "{{cycle}} against {{rival}} years:",
+          "any_start": "The rival meets one swarm in {{every}}, every {{gap}} years. That holds for every start.",
+          "this_start": "The rival meets one swarm in {{every}}, every {{gap}} years. But there are starts from which it never meets one.",
+          "always": "The rival is there at every swarm. From any other start it would be there at none.",
+          "never_all": "They never meet. That is due to the start: had the rival begun in year 0, it would be there at every swarm.",
+          "never_some": "They never meet. That is due to the start: had the rival begun in year 0, it would meet one swarm in {{every}}."
+        }
+      },
+      "model": {
+        "intro": "The calculation takes two cycles of whole years: the swarm’s and a rival’s. The rival may be a predator that is common every few years, or another cicada the swarm would interbreed with.",
+        "meet": "If the two meet, so many years pass until the next time: the least common multiple. For 17 and 4 years it is 68, for 16 and 4 only 16.",
+        "broods": "Two particular broods of 13 and 17 years meet only every 221 years. In 2024 Brood XIII (17 years) and Brood XIX (13 years) came in the same year. This pair last did so in 1803 and will again in 2245. Other pairs have other years, Broods IV and XXIII for example 2015.",
+        "share": "This share of the swarms is met. The start decides: if s cannot be divided by g without remainder, the two never meet.",
+        "start": "Take 16 years against 4: if both begin in the same year, the rival is there at every swarm. If it begins a year later, it never is. At 17 years it meets one swarm in 4 from every start.",
+        "average": "Averaged over all starts, it meets 16 years and 17 years equally often: one swarm in 4. So the prime does not help on average. It guards against the worst case and gives up the best one in return.",
+        "many": "That all come at once is better understood: birds get full. In a study of 1982 they did not eat more where there were more cicadas, so each single one was safer there. In places there are more than 370 cicadas per square metre.",
+        "satiated": "If the predators together eat a fixed number E, the single cicada’s risk falls with the size of the swarm: twice the animals, half the risk. This holds as long as N is larger than E.",
+        "guesses": "There are two conjectures about the prime. One: the cycle dodges predators with a shorter cycle. The other: it keeps swarms with different cycles from interbreeding, since the offspring would come at the wrong time and in too small a number. In computer models prime cycles did win, but only under certain assumptions, for instance if something brings the swarms into step now and then.",
+        "doubts": "Neither is proven. No predator with such a cycle is known, and nobody has found cicadas with cycles between 13 and 17 years, as interbreeding should produce. In India and Fiji other cicadas come every 4 and every 8 years. And of the numbers 1 to 20 eight are prime: it could also be chance.",
+        "primes": "What primes are and how to find them:"
+      },
+      "computed": {
+        "closed": "Everything is counted in whole years. For each swarm it is checked whether the rival comes in the same year; after m swarms the pattern repeats.",
+        "mean": "The average over all m starts: one start in g fits, and then the share g/m is met. So g drops out, and the swarm’s cycle with it.",
+        "lineup": "The chart averages over rivals of 2 to 9 years, because each of them is shorter than every cycle shown. That is this page’s choice; other rivals would give other percentages. The worst can happen with 12 years: 65 % with the unluckiest start, 4 % with the luckiest.",
+        "left_out": "Everything alive is left out: how many animals emerge, are eaten and multiply, and that some come one or four years early or late. The page shows what a cycle would do, not how the 17 years came about."
+      },
+      "sweet": {
+        "why": "A prime has no common divisor with any smaller number except 1. So no shorter cycle can lock on to 17: at each swarm it stands at another year of its own cycle and has to go through them all before it fits again.",
+        "product": "Without a common divisor the least common multiple is the full product of the two cycles.",
+        "which": "The same holds for 11, 13 and 19. With 17 years the meetings lie further apart than with 13, with 19 further still; the share of swarms met is the same for all of them. So this calculation does not say why it is 17.",
+        "answer": "So why every 17 years? Coming all at once protects each single one. The long cycle may have arisen in the cold of the ice ages. The prime may help to dodge other cycles. Nobody knows for sure."
+      },
+      "symbols": {
+        "T": "years from one meeting to the next",
+        "lcm": "least common multiple",
+        "n": "the swarm’s cycle",
+        "m": "the rival’s cycle",
+        "g": "greatest common divisor of the two cycles",
+        "p": "share of the swarms the rival meets",
+        "s": "the rival’s first year, counted from the first swarm",
+        "mod": "remainder of the division",
+        "mean": "share of swarms met, averaged over all starts",
+        "f": "a single cicada’s risk of being eaten",
+        "E": "number of cicadas the predators eat altogether",
+        "N": "number of cicadas in the swarm"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cicadas_T": "years from one meeting to the next",
+        "cicadas_lcm": "least common multiple",
+        "cicadas_n": "the swarm’s cycle",
+        "cicadas_m": "the rival’s cycle",
+        "cicadas_g": "greatest common divisor of the two cycles",
+        "cicadas_p": "share of the swarms the rival meets",
+        "cicadas_s": "the rival’s first year, counted from the first swarm",
+        "cicadas_mod": "remainder of the division",
+        "cicadas_mean": "share of swarms met, averaged over all starts"
+      },
+      "cases": {
+        "cicadas": {
+          "together": {
+            "setting": "Swarm 17 years, rival 13 years, first year 0.",
+            "title": "13 and 17 years",
+            "reads": "Tanaka and colleagues (2009): a brood of 13 and one of 17 years come together only once every 221 years.",
+            "why": "Checks the years between two meetings on the two cycles that really exist."
+          },
+          "divides": {
+            "setting": "Swarm 16 years, rival 8 years, first year 0.",
+            "title": "One cycle divides the other",
+            "reads": "Markus, Schulz and Goles (2002): if the predator’s cycle divides the swarm’s, the swarm’s score is −1. So it is met every time, 100 %.",
+            "why": "Checks the worst case: 8 goes into 16, and both begin together."
+          },
+          "neighbour": {
+            "setting": "Swarm 17 years, rival 8 years, first year 0.",
+            "title": "One year more",
+            "reads": "From the formula of Markus, Schulz and Goles: 12.5 % of the swarms, one in eight.",
+            "why": "Checks how much a single year matters: 17 instead of 16, the same rival.",
+            "step": "The source counts a swarm met as −1 and one spared as +1, and gets F = 1 − 2g/m on average. So the share met is (1 − F)/2 = g/m. With g = 1 and m = 8 this is 1/8."
+          },
+          "shared": {
+            "setting": "Swarm 15 years, rival 6 years, first year 0.",
+            "title": "A common divisor",
+            "reads": "From the same formula: half of the swarms, 50 %.",
+            "why": "Checks the case in between: 6 does not go into 15, but both can be divided by 3.",
+            "step": "g = 3 and m = 6 give F = 1 − 2 · 3/6 = 0: as many swarms met as spared. (1 − 0)/2 = 1/2."
+          },
+          "never": {
+            "setting": "Swarm 14 years, rival 4 years, first year 1.",
+            "title": "Even and odd years",
+            "reads": "Toivonen and Fromhage (2020): two even cycles never meet if one comes in even years and the other in odd ones. So 0 %.",
+            "why": "Checks that the start matters: 14 is no prime and still always escapes here."
+          },
+          "average": {
+            "setting": "Swarm 12 years, rival 6 years, first year 0.",
+            "title": "No advantage on average",
+            "reads": "Toivonen and Fromhage (2020): in general prime cycles do not meet others less often. Counted by hand it is 16.7 % here, as much as for 17 years.",
+            "why": "Checks the tile with the average on a cycle that is no prime.",
+            "step": "6 goes into 12. Of the six possible starts the one in year 0 meets every swarm, the other five meet none: (100 % + 5 · 0 %)/6 = 16.7 %."
+          }
+        }
+      }
+    }
+  }
+}

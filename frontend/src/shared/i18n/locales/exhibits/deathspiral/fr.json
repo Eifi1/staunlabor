@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "deathspiral": {
+      "view_circle": "Le couple vu d’en haut : deux cercles autour d’un axe, avec les forces des bras et de la glace",
+      "view_lean": "Le couple vu de côté : le poids et la traction vers l’extérieur forment une charge oblique",
+      "view_chart": "La force des bras, celle dont l’homme a besoin et celle de la glace, selon la place de l’axe",
+      "at": {
+        "pair": "En patinage en couple, il existe une figure appelée spirale de la mort. L’homme plante la pointe d’un patin dans la glace et tient la main de la femme. Elle tourne autour de lui, tout près de la glace, pendant au moins un tour complet.",
+        "guess": "Les deux ne se tiennent que par la main, et personne ne les pousse. Qu’est-ce qui les garde sur le cercle : les bras, la glace ou les deux ?"
+      },
+      "circle": {
+        "arms": "Les bras tirent les deux avec {{force}} N",
+        "ice": "La glace retient le couple avec {{force}} N",
+        "she": "Elle",
+        "he": "Lui"
+      },
+      "lean": {
+        "axis": "axe",
+        "parts": "son poids et la traction vers l’extérieur",
+        "load": "ensemble {{load}} fois son poids, inclinés de {{lean}}°"
+      },
+      "chart": {
+        "across": "centre de masse commun, distance à l’axe en m",
+        "arms": "ce que tiennent les bras, en N",
+        "he": "ce qu’il faut à l’homme pour son cercle, en N",
+        "ice": "ce que fournit la glace, en N"
+      },
+      "play": {
+        "title": "Déplacez l’axe",
+        "hint": "Comparez ce que tiennent les bras et ce que tient la glace. « Glisser librement » place l’axe au centre de masse commun des deux.",
+        "offset": "Du centre de masse à l’axe",
+        "offset_hint": "Distance entre le centre de masse commun et l’axe, du côté de la femme et avant le rapprochement. Les 0,40 m viennent de la source.",
+        "turn": "Vitesse de rotation",
+        "turn_hint": "Avant le rapprochement. 3,8 rad/s, c’est un tour en 1,65 s.",
+        "closer": "Distance après rapprochement",
+        "closer_hint": "Ce qui reste de toutes les distances quand les deux se rapprochent en tirant. Le couple tourne alors plus vite de lui-même.",
+        "apart": "Distance entre les deux",
+        "apart_hint": "Du centre de masse de l’homme à celui de la femme, avant le rapprochement. Les 1,2 m sont supposés.",
+        "he_kg": "Masse de l’homme",
+        "she_kg": "Masse de la femme",
+        "anchored": "Pointe plantée",
+        "free": "Glisser librement",
+        "caption": "Vu d’en haut. A est l’axe, S le centre de masse commun. Les flèches montrent le rapport entre les forces, pas leur grandeur. Les corps sont des esquisses.",
+        "lean_caption": "Vu de côté, comme si l’on tournait avec eux. Les flèches montrent la direction et le rapport, pas la grandeur. Tout près de l’axe, la femme est dessinée plus petite.",
+        "arms_tile": "Force dans les bras",
+        "arms_kg_tile": "Ce qui pèse autant",
+        "ice_tile": "Force horizontale de la glace",
+        "ice_share_tile": "Force de la glace par rapport au poids de l’homme",
+        "turn_tile": "Durée d’un tour",
+        "speed_tile": "Vitesse de la femme",
+        "work_tile": "Travail du rapprochement",
+        "status": {
+          "free": "Les deux tournent autour de leur centre de masse commun. Les bras tiennent {{arms}} N, la glace n’a rien à retenir à l’horizontale.",
+          "both": "Les bras tiennent {{arms}} N, la glace retient le couple avec {{ice}} N.",
+          "on_axis": "Le centre de masse de l’homme est sur l’axe.",
+          "opposite": "Le centre de masse de l’homme est à {{distance}} m au-delà de l’axe, son propre élan aide à tenir.",
+          "her_side": "Le centre de masse de l’homme est à {{distance}} m du côté de la femme, la glace doit le retenir lui aussi."
+        }
+      },
+      "sweet": {
+        "answer": "Les bras tiennent les deux à la fois. Ils tirent la femme vers l’intérieur et l’homme vers elle, avec la même force. Si les deux tournent autour de leur centre de masse commun, chacun a besoin exactement de cette force pour son cercle. Dans ce modèle, la glace n’a alors rien du tout à retenir.",
+        "caption": "Les forces pour le couple des valeurs de départ. Là où l’homme a besoin d’autant que tirent les bras, la glace n’a rien à faire. Au-dessous de zéro, il lui faudrait une force qui l’éloigne de la femme. En tirets, la valeur de départ.",
+        "anchor": "Mais dans la spirale de la mort, l’axe est à la pointe de son patin. Le centre de masse commun parcourt alors lui-même un cercle, et seule la glace peut l’y retenir. Avec les valeurs de départ, cela fait 751 N, soit 96 % du poids de l’homme. S’il reste à sa place et que la femme est plus loin, le centre commun s’écarte aussi, et la glace doit retenir davantage. C’est pourquoi la pointe doit être bien plantée dans la glace.",
+        "closer": "Personne n’a besoin de continuer à pousser le couple. Si les deux se rapprochent aux quatre cinquièmes, leur vitesse de rotation est même multipliée par 1,56. Mais les bras doivent alors tenir 1,95 fois la force d’avant : 1605 au lieu de 822 N, si la distance était de 1,2 m, ce qui est supposé."
+      },
+      "model": {
+        "intro": "Dans le modèle, les deux sont des points sur une ligne qui passe par un axe vertical, chacun à son propre centre de masse. Ils tournent régulièrement.",
+        "centre_text": "D’abord le centre de masse commun. Il est plus près du plus lourd.",
+        "centre": "Voilà à quelle distance de l’axe sont l’homme et la femme. Avec les valeurs de départ, c’est 0,06 m et 1,14 m. Avec l’axe au centre de masse, R est nul, et c’est 0,46 m et 0,74 m.",
+        "arms_text": "Qui parcourt un cercle a besoin d’une force vers l’intérieur. Pour la femme, dans le modèle, elle vient tout entière des bras.",
+        "arms": "Voilà ce que tiennent les bras. Avec les valeurs de départ, c’est 822 N, le poids de 84 kg. Avec l’axe au centre de masse, c’est 533 N.",
+        "ice_text": "Les mêmes bras tirent l’homme vers la femme. Pour son petit cercle, il n’a besoin que de 71 N. C’est à la glace de retenir le reste.",
+        "ice": "Il reste exactement ce dont le centre de masse commun a besoin pour son cercle autour de l’axe. Avec les valeurs de départ, c’est 751 N.",
+        "lean_text": "Sur la femme agissent son poids et, pour qui tourne avec elle, une traction vers l’extérieur. Ensemble, ils forment une seule charge oblique.",
+        "lean": "Voilà de combien la charge s’écarte de la verticale, comme à vélo dans un virage. Avec les valeurs de départ, c’est 59°, et la charge vaut 1,95 fois son poids. La femme peut s’incliner d’autant vers l’intérieur.",
+        "real": "En réalité, la femme est plus à plat, la tête tout près de la glace. La main de son partenaire porte une partie de son poids, et la carre de son patin aussi. Si la carre retient aussi la traction vers l’extérieur, les bras tiennent moins que calculé ici. Ce que la glace retient en tout reste le même.",
+        "tugofwar_link": "Où se rencontrent deux personnes qui se tirent l’une vers l’autre sur la glace avec une corde :",
+        "platform_link": "Pourquoi l’on tourne plus vite en se tirant vers l’axe :"
+      },
+      "computed": {
+        "steady": "La loi de Newton vaut pour chacun des deux : la force est la masse fois l’accélération, et sur un cercle l’accélération est ω² fois la distance. Cela donne des formules toutes faites, sans pas de temps.",
+        "closer_text": "Pendant le rapprochement, toutes les distances du modèle diminuent dans la même proportion. Les bras et la glace ne tirent que le long de la ligne qui passe par l’axe. Le moment cinétique reste donc le même.",
+        "closer": "Aux quatre cinquièmes de la distance, la vitesse de rotation est multipliée par 1,56, et chaque force par 1,95.",
+        "work": "Voilà le travail des muscles pendant le rapprochement. Jusqu’aux quatre cinquièmes, c’est 264 J avec les valeurs de départ.",
+        "sources": "Les masses, la vitesse de rotation et les 0,40 m viennent d’une page sur la physique du patinage artistique, qui les dit typiques. Elle ne calcule que la force de la glace. Nous n’avons trouvé aucune mesure faite sur une spirale de la mort.",
+        "left_out": "Sont laissés de côté : la taille des corps et leur rotation propre, le freinage par la glace et l’air, la carre de la femme et toute traction des bras vers le haut."
+      },
+      "symbols": {
+        "d": "distance entre les centres de masse des deux",
+        "m1": "masse de l’homme",
+        "m2": "masse de la femme",
+        "r1": "distance de l’homme à l’axe",
+        "r2": "distance de la femme à l’axe",
+        "R": "distance du centre de masse commun à l’axe",
+        "F": "force dans les bras",
+        "omega": "vitesse de rotation",
+        "FE": "force horizontale de la glace",
+        "alpha": "inclinaison de la charge par rapport à la verticale",
+        "g": "accélération de la pesanteur",
+        "s": "part qui reste de chaque distance",
+        "omegas": "vitesse de rotation avant et après le rapprochement",
+        "Fs": "force dans les bras avant et après le rapprochement",
+        "W": "travail du rapprochement",
+        "J": "moment d’inertie du couple avant le rapprochement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "deathspiral": {
+          "equal": {
+            "title": "Deux masses égales tirent avec 277,93 N",
+            "setting": "Deux fois 55 kg, chacun à 0,80 m du centre de masse commun, un tour en 2,5 s.",
+            "reads": "Les bras donnent à chacun la force qu’il lui faut sur son cercle.",
+            "why": "Vérifie la force dans les bras sans la glace. À la main : 55 · 0,80 · (2π/2,5)² = 277,93 N."
+          },
+          "twins": {
+            "title": "À 3,125 rad/s, les deux vont à 2,50 m/s",
+            "setting": "Deux fois 70 kg, chacun à 0,80 m du centre de masse commun.",
+            "reads": "La vitesse sur le cercle est la vitesse de rotation fois la distance à l’axe.",
+            "why": "Vérifie la vitesse sur le cercle. L’exercice donne 2,50 m/s. À la main : 2,50/0,800 = 3,125 rad/s, et de là on revient à 2,50 m/s.",
+            "step": "La source donne la vitesse, pas la vitesse de rotation. Celle-ci s’obtient en divisant la vitesse par la distance de 0,800 m, et c’est elle qui est réglée ici. La page en recalcule la vitesse."
+          },
+          "ice": {
+            "title": "La glace retient 750 N",
+            "setting": "Les valeurs de départ de la page : 80 kg et 50 kg, 3,8 rad/s, le centre de masse commun à 0,40 m de l’axe.",
+            "reads": "La glace retient le centre de masse commun sur son cercle.",
+            "why": "Vérifie la force de la glace avec un calcul, pas une mesure. À la main : 130 · 3,8² · 0,40 = 750,88 N. La source arrondit à 750, on admet donc 0,2 %."
+          },
+          "centre": {
+            "title": "Le centre de masse commun est à 0,46 m de l’homme",
+            "setting": "Les valeurs de départ, mais avec l’axe au centre de masse commun.",
+            "reads": "Le centre de masse partage la distance à l’inverse des masses.",
+            "why": "Vérifie où se trouve le centre de masse commun. À la main : 1,2 · 50/130 = 0,46 m."
+          },
+          "tilt": {
+            "title": "La charge s’incline de 59,18°",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "Plus le cercle est rapide et serré, plus la charge est oblique.",
+            "why": "Vérifie l’inclinaison de la charge sur la femme. À la main : distance 1,1385 m, vitesse 4,326 m/s, arctan(4,326²/(9,80665 · 1,1385)) = 59,18°.",
+            "step": "La source donne la formule pour un vélo dans un virage. Les deux forces sont les mêmes : le poids vers le bas et la traction vers l’extérieur."
+          },
+          "closer": {
+            "title": "Rapprochés, les bras tiennent 1605,41 N",
+            "setting": "Les valeurs de départ, mais à 80 % de la distance.",
+            "reads": "Plus près de l’axe, le couple tourne plus vite et la force grandit.",
+            "why": "Vérifie le rapprochement. À la main : ω′ = 3,8/0,64 = 5,9375 rad/s, puis 50 · 5,9375² · 0,8 · 1,1385 = 1605,41 N.",
+            "step": "Le moment cinétique se conserve, et il croît avec le carré de la distance et avec ω. À 80 % de la distance, on divise donc ω par 0,64. La force suit de la formule du cercle."
+          }
+        }
+      },
+      "symbols": {
+        "deathspiral_F": "force dans les bras",
+        "deathspiral_omega": "vitesse de rotation",
+        "deathspiral_m": "masse de chacun des deux",
+        "deathspiral_r": "distance de chacun à l’axe",
+        "deathspiral_T": "durée d’un tour",
+        "deathspiral_v": "vitesse sur le cercle",
+        "deathspiral_FE": "force de la glace",
+        "deathspiral_ms": "masses de l’homme et de la femme",
+        "deathspiral_R": "distance du centre de masse commun à l’axe",
+        "deathspiral_r1": "distance de l’homme au centre de masse commun",
+        "deathspiral_d": "distance entre les deux",
+        "deathspiral_alpha": "inclinaison de la charge par rapport à la verticale",
+        "deathspiral_g": "accélération de la pesanteur",
+        "deathspiral_r2": "distance de la femme à l’axe avant le rapprochement",
+        "deathspiral_F1": "force dans les bras après le rapprochement",
+        "deathspiral_m2": "masse de la femme",
+        "deathspiral_omegas": "vitesse de rotation avant et après le rapprochement",
+        "deathspiral_s": "part qui reste de la distance"
+      }
+    }
+  }
+}

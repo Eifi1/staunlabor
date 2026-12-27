@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "boltstretch": {
+      "at": {
+        "nut": "Zwei Platten, eine Schraube, eine Mutter. Sie ziehen die Mutter mit einem Schraubenschlüssel an. Sitzt sie fest, möchte man gern noch ein Rohr über den Schlüssel stecken und etwas weiterdrehen.",
+        "page": "Hier dürfen Sie das. Verlängern Sie den Schlüssel, ziehen Sie stärker oder schwächer, und hängen Sie eine Last an die Platten. Die Seite zeigt, was die Schraube davon hält."
+      },
+      "view_scene": "Eine Schraube mit Mutter hält zwei aufgeschnittene Platten zusammen, an der Mutter ein Schraubenschlüssel. Daneben die Kräfte, darunter ein Balken, der zeigt, bei welchem Drehmoment die Verbindung aufgeht, hält, die Schraube sich bleibend dehnt oder reisst",
+      "view_friction": "Sechs Balken: wie stark dasselbe Drehmoment die Platten zusammendrückt, wenn die Reibungszahl 0.08 bis 0.30 ist",
+      "scene": {
+        "hand": "{{newton}} N an {{cm}} cm",
+        "bolt": "Die Schraube zieht mit",
+        "joint": "Platten drücken noch mit",
+        "load": "Die Last zerrt mit",
+        "torque": "Drehmoment: {{nm}} N·m"
+      },
+      "zones": {
+        "opens": "Last öffnet die Platten",
+        "holds": "hält",
+        "gives": "dehnt sich bleibend",
+        "snaps": "reisst"
+      },
+      "rows": {
+        "title": "Klemmkraft bei {{nm}} N·m",
+        "needed": "nötig: {{kn}} kN",
+        "snapped": "reisst"
+      },
+      "play": {
+        "title": "Ziehen Sie an",
+        "hint": "Verlängern Sie den Schlüssel Zentimeter um Zentimeter.",
+        "size": "Schraube",
+        "grade": "Festigkeitsklasse",
+        "caption": "Der Schlüssel ist im Massstab gezeichnet; über 16 cm steckt ein Rohr darauf. Das Kreuz im Kreis ist die Hand, sie zieht ins Bild hinein. Wie weit die Platten klaffen, ist nicht berechnet. Steht der Zeiger ganz rechts, ist das Drehmoment so gross oder grösser.",
+        "spanner_cm": "Länge des Schlüssels",
+        "spanner_cm_hint": "Von der Mitte der Mutter bis zur Hand.",
+        "hand_n": "Zug der Hand",
+        "hand_n_hint": "150 N ist so viel, wie eine Last von 15 kg wiegt.",
+        "load_kn": "Last auf der Verbindung",
+        "load_kn_hint": "Zieht die Platten auseinander, nachdem die Mutter angezogen ist. 10 kN wiegt etwa eine Tonne.",
+        "friction": "Reibungszahl",
+        "friction_hint": "Im Gewinde und unter der Mutter. Geölt ist sie klein, trocken und rau gross.",
+        "clamp_tile": "Klemmkraft ohne Last",
+        "open_tile": "Last, bei der die Platten aufgehen",
+        "stretch_tile": "Schraube federnd länger um",
+        "used_tile": "Beanspruchung, 100 % ist die Streckgrenze",
+        "share_tile": "Anteil des Drehmoments, der die Schraube spannt",
+        "least_tile": "mindestens nötig",
+        "give_tile": "bleibende Dehnung ab",
+        "snap_tile": "reisst ab",
+        "snapped": "gerissen",
+        "status": {
+          "holds": "Hält. Die Schraube drückt die Platten mit {{clamp}} kN zusammen, das ist das Gewicht von {{tonnes}} Tonnen. Unter der Last von {{load}} kN bleiben davon {{joint}} kN.",
+          "opens": "Zu lose: Die Last von {{load}} kN öffnet die Verbindung. Nötig wären mindestens {{least}} N·m, Sie haben {{nm}} N·m.",
+          "gives": "Zu fest: Mit {{nm}} N·m dehnt sich die Schraube bleibend. Das beginnt hier bei {{give}} N·m, bei {{snap}} N·m reisst sie.",
+          "snaps": "Gerissen. Die Schraube hält hier höchstens {{snap}} N·m aus, Sie haben {{nm}} N·m.",
+          "none": "Hier passt kein Drehmoment. Damit die Last von {{load}} kN nichts öffnet, brauchte es {{least}} N·m, doch die Schraube dehnt sich schon ab {{give}} N·m bleibend.",
+          "weak": "Diese Schraube ist zu schwach: Die Last von {{load}} kN allein dehnt sie bleibend oder zerreisst sie, wie fest auch immer Sie anziehen."
+        }
+      },
+      "model": {
+        "intro": "Eine Schraube ist eine sehr steife Feder. Die Mutter klettert am Gewinde hinauf und zieht die Schraube länger, am Anfang dieser Seite um 0.09 mm. Die Schraube will zurück und presst die Platten zusammen. Diese Kraft heisst Klemmkraft oder Vorspannkraft.",
+        "clamp": "Die Klemmkraft: das Drehmoment, geteilt durch den Durchmesser und eine Zahl, in der vor allem die Reibung steckt.",
+        "spring": "Auch die Platten federn, nur viel steifer; die Seite rechnet mit fünfmal so steif. Zieht nun eine Last an der Verbindung, wird die Schraube ein wenig länger, und die Platten entspannen sich ein wenig. Beide teilen sich die Last.",
+        "shared": "Was die Schraube unter Last trägt, solange die Platten aufeinanderliegen. Ihr Anteil an der Last ist hier nur ein Sechstel: Von 10 kN spürt sie 1.7 kN.",
+        "opens": "Die Last, bei der die Platten auseinandergehen. Mit den Zahlen vom Anfang sind es 20.7 kN. Danach trägt die Schraube die ganze Last allein.",
+        "stress": "Was die Schraube aushalten muss. Das Anziehen zieht sie nicht nur, es verdreht sie auch, und beides zählt zusammen.",
+        "grade": "Auf dem Kopf steht, wie viel sie aushält, zum Beispiel 8.8. Die erste Zahl mal hundert ist die Zugfestigkeit, 800 MPa: Dort reisst sie. Die zweite sagt, bei welchem Anteil davon sie sich bleibend dehnt: bei 0.8 davon, also 640 MPa. Bis dahin federt sie zurück.",
+        "link_screwthread": "Warum sich die Mutter nicht von selbst zurückdreht:",
+        "link_straingauge": "Noch ein Metall, das sich unter Last unsichtbar dehnt:"
+      },
+      "computed": {
+        "how": "Die Seite rechnet mit Formeln, ohne Zeitschritte. Aus Hand und Schlüssel folgt das Drehmoment, daraus die Klemmkraft und die Beanspruchung. Die drei Grenzen im Balken sind dieselben Formeln, nach dem Drehmoment aufgelöst.",
+        "factor": "Die Zahl zwischen Drehmoment und Klemmkraft. Der erste Teil ist das Gewinde als Rampe mit Reibung, der zweite die Reibung unter der Mutter.",
+        "twist": "Wie stark das Anziehen die Schraube verdreht, verglichen mit dem Zug.",
+        "stretch": "Wie viel länger die Schraube wird, solange sie federt. Gerechnet ist mit 40 mm gespannter Länge und Gewinde auf der ganzen Länge.",
+        "sources": "Die Formel für das Drehmoment und das Fünffache für die Steifigkeit der Platten stehen in einem Handbuch der NASA von 1990. Zug und Verdrehung sind so verbunden wie in der Richtlinie VDI 2230. Tabellen nach dieser Richtlinie nutzen meist 90 % der Streckgrenze; die Seite trifft eine solche Tabelle für eine M8 und eine M12 auf höchstens gut ein Prozent.",
+        "left_out": "Nicht dabei: dass ein Gewinde ausreissen kann, dass sich Oberflächen setzen und die Klemmkraft nachlässt, dass Platten weich sein können und dass Schrauben unter wechselnder Last ermüden. Wie weit sich eine Schraube bleibend dehnt, rechnet die Seite nicht; über die Streckgrenze hinaus lässt sie die Kraft einfach weiter mit dem Drehmoment wachsen. Die Verdrehung vom Anziehen bleibt in der Rechnung ganz in der Schraube, in Wirklichkeit geht ein Teil zurück. Für echte Verbindungen gelten die Angaben des Herstellers, nicht diese Seite."
+      },
+      "sweet": {
+        "answer": "Fest genug ist eine Schraube, wenn die Last die Platten nicht trennt, und nicht zu fest, solange sie noch zurückfedert. Dazwischen liegt ein Fenster. Bei der Schraube vom Anfang reicht es unter 10 kN Last von 10.9 bis 25.2 N·m.",
+        "lever": "Mit einem Schlüssel von 15 cm und 150 N an der Hand sind Sie bei 22.5 N·m, gut im Fenster. Die Schraube drückt dann 115-mal so stark, wie Ihre Hand zieht. In dieser Rechnung, mit 10 kN Last und Reibungszahl 0.12, dehnt sie sich mit 17 cm bleibend und reisst mit 22 cm. Darum ist das Rohr so gefährlich: Die Hand zieht dabei kein bisschen stärker.",
+        "friction": "Der zweite Haken ist unsichtbar. Vom Drehmoment spannen hier nur 15 % die Schraube, 85 % frisst die Reibung. Ändert sie sich ein wenig, ändert sich die Klemmkraft stark. Hier sehen Sie Ihr Drehmoment an sechs gleichen Schrauben, von gut geölt bis trocken:",
+        "caption": "Links die Reibungszahl, rechts die Klemmkraft. Die gestrichelte Linie ist, was die Last mindestens verlangt. Die Farben sind die des Balkens oben: blau geht auf, grün hält, orange dehnt sich bleibend, rot reisst.",
+        "scatter": "Mit den Zahlen vom Anfang drückt die geölte Schraube mit 24.1 kN und dehnt sich bleibend, die trockenste mit 7.6 kN und geht auf. Das ist mehr als das Dreifache, bei gleichem Drehmoment. Ein Drehmomentschlüssel misst also nicht, wie fest die Schraube drückt. Ein Bericht der Sandia-Laboratorien gibt für ihn ±35 % bei trockenen und ±25 % bei geschmierten Schrauben an.",
+        "why": "Und warum überhaupt so fest? Solange die Platten aufeinanderliegen, bekommt die Schraube von jeder Last nur einen kleinen Teil ab. Schwankt die Last, spürt sie das kaum und hält länger. Ist die Verbindung lose, trägt die Schraube jede Schwankung ganz."
+      },
+      "symbols": {
+        "T": "Drehmoment an der Mutter: Zug der Hand mal Länge des Schlüssels",
+        "F": "Klemmkraft",
+        "K": "Zahl für Gewinde und Reibung, am Anfang 0.16",
+        "d": "Durchmesser der Schraube",
+        "d2": "mittlerer Durchmesser des Gewindes",
+        "d0": "Durchmesser des Spannungsquerschnitts",
+        "phi": "Winkel des Gewindes, als Rampe abgerollt",
+        "rho": "Reibungswinkel im Gewinde",
+        "A": "Spannungsquerschnitt, die tragende Fläche der Schraube",
+        "k": "Verdrehung im Verhältnis zum Zug",
+        "L": "Last auf der Verbindung",
+        "C": "Anteil der Last, den die Schraube trägt, hier ein Sechstel",
+        "FS": "Kraft in der Schraube unter Last",
+        "Lstar": "Last, bei der die Platten auseinandergehen",
+        "sigma": "Beanspruchung aus Zug und Verdrehung",
+        "mu": "Reibungszahl",
+        "dl": "Verlängerung der Schraube",
+        "l": "gespannte Länge, 40 mm",
+        "E": "Elastizitätsmodul von Stahl, 210 GPa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boltstretch": {
+          "table": {
+            "title": "21.6 N·m spannen eine M8 mit 19.1 kN",
+            "setting": "M8, Klasse 8.8, Reibungszahl 0.10, 135 N an 16 cm, keine Last.",
+            "reads": "«Klemmkraft ohne Last».",
+            "why": "Prüft den Weg vom Drehmoment zur Klemmkraft an der Tabelle eines Herstellers. Die Seite kommt auf 19.3 kN; sie rechnet mit einem etwas kleineren Ring unter der Mutter."
+          },
+          "twelve": {
+            "title": "93 N·m spannen eine M12 mit 41.9 kN",
+            "setting": "M12, Klasse 8.8, Reibungszahl 0.14, 310 N an 30 cm, keine Last.",
+            "reads": "«Klemmkraft ohne Last».",
+            "why": "Dieselbe Tabelle, eine dickere Schraube und mehr Reibung."
+          },
+          "ninety": {
+            "title": "Die Tabelle nutzt 90 % der Streckgrenze",
+            "setting": "M8, Klasse 8.8, Reibungszahl 0.10, 135 N an 16 cm, keine Last.",
+            "reads": "«Beanspruchung».",
+            "why": "Prüft, wie Zug und Verdrehung zusammengezählt werden. Die Tabelle ist für 90 % gerechnet, die Seite findet 91 %, weil auch ihre Klemmkraft etwas höher ist."
+          },
+          "stretch": {
+            "title": "Die Schraube wird 0.09 mm länger",
+            "setting": "Die Zahlen vom Anfang.",
+            "reads": "«Schraube federnd länger um».",
+            "why": "Prüft die Schraube als Feder.",
+            "step": "22.5 N·m geben mit der Formel des NASA-Handbuchs 17.28 kN. Auf 36.6 mm² Stahl und 40 mm Länge macht das nach dem Hookeschen Gesetz 0.0899 mm."
+          },
+          "opens": {
+            "title": "Bei 20.7 kN gehen die Platten auf",
+            "setting": "Die Zahlen vom Anfang.",
+            "reads": "«Last, bei der die Platten aufgehen».",
+            "why": "Prüft, wie Schraube und Platten sich die Last teilen.",
+            "step": "Sind die Platten fünfmal so steif, trägt die Schraube ein Sechstel der Last. Die Platten sind entlastet, wenn fünf Sechstel der Last so gross sind wie die Klemmkraft: 17.28 kN mal 1.2 sind 20.73 kN."
+          },
+          "snaps": {
+            "title": "Ohne Last reisst die M8 bei 33.6 N·m",
+            "setting": "M8, Klasse 8.8, Reibungszahl 0.12, keine Last.",
+            "reads": "«reisst ab».",
+            "why": "Prüft die obere Grenze des Fensters.",
+            "step": "In der Formel der Richtlinie steht statt der Streckgrenze die Zugfestigkeit, 800 MPa. Das gibt die Klemmkraft, bei der die Schraube reisst, und mit der Formel für das Drehmoment 33.64 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "boltstretch_T": "Drehmoment an der Mutter: Zug der Hand mal Länge des Schlüssels",
+        "boltstretch_F": "Klemmkraft",
+        "boltstretch_K": "Zahl für Gewinde und Reibung, am Anfang 0.16",
+        "boltstretch_d": "Durchmesser der Schraube",
+        "boltstretch_A": "Spannungsquerschnitt, die tragende Fläche der Schraube",
+        "boltstretch_k": "Verdrehung im Verhältnis zum Zug",
+        "boltstretch_dl": "Verlängerung der Schraube",
+        "boltstretch_l": "gespannte Länge, 40 mm",
+        "boltstretch_E": "Elastizitätsmodul von Stahl, 210 GPa",
+        "boltstretch_Lstar": "Last, bei der die Platten auseinandergehen",
+        "boltstretch_C": "Anteil der Last, den die Schraube trägt, hier ein Sechstel",
+        "boltstretch_eta": "Beanspruchung als Anteil der Streckgrenze",
+        "boltstretch_Re": "Streckgrenze der Schraube",
+        "boltstretch_Tm": "Drehmoment, bei dem die Schraube reisst",
+        "boltstretch_Rm": "Zugfestigkeit der Schraube"
+      }
+    }
+  }
+}

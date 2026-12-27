@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "cyclotron": {
+      "view_machine": "Eine Scheibe aus zwei hohlen Hälften, von oben gesehen, darin ein Teilchen auf immer weiteren Halbkreisen",
+      "view_chart": "Linie: wie stark jeder Stoss das Teilchen antreibt oder bremst",
+      "view_circles": "Drei Teilchen auf drei Kreisen, nebeneinander auf einer Linie, das äusserste am schnellsten",
+      "at": {
+        "machine": "Zwischen den Polen eines grossen Magneten liegt eine flache, luftleere Kammer. Darin stecken zwei hohle Hälften einer Scheibe, mit einem schmalen Spalt dazwischen. Beinahe in der Mitte startet ein geladenes Teilchen, zum Beispiel ein Proton, der Kern eines Wasserstoffatoms.",
+        "push": "Im Spalt liegt eine Spannung, die ständig ihre Richtung wechselt. Jedes Mal, wenn das Teilchen den Spalt quert, bekommt es einen Stoss. Dazwischen lenkt der Magnet es auf einem Halbkreis zum Spalt zurück.",
+        "guess": "Raten Sie zuerst: Das Teilchen wird immer schneller. Muss die Spannung dann auch immer schneller wechseln?"
+      },
+      "play": {
+        "title": "Im Takt stossen",
+        "hint": "Schauen Sie zuerst der kleinen Maschine zu. Wählen Sie dann die grosse: Was braucht es, damit das Teilchen auch dort bis zum Rand kommt?",
+        "size": "Maschine",
+        "sizes": {
+          "small": "Klein",
+          "large": "Gross"
+        },
+        "field": "Magnetfeld",
+        "fields": {
+          "uniform": "Überall gleich",
+          "growing": "Aussen stärker"
+        },
+        "particle": "Teilchen",
+        "particles": {
+          "proton": "Proton",
+          "deuteron": "Deuteron",
+          "alpha": "Alphateilchen"
+        },
+        "pace": "Ablauf",
+        "paces": {
+          "beat": "Im Takt",
+          "whole": "Ganz in 10 s"
+        },
+        "captions": {
+          "beat": "Blick von oben, der Magnet ist weggelassen. Die Zeichen + und − zeigen, wie die Hälften geladen sind. Hier dauert ein Wechsel hin und zurück eine Sekunde, in Wirklichkeit {{swing}} ns, also Milliardstelsekunden.",
+          "whole": "Blick von oben, der Magnet ist weggelassen. Der dicke Kreis zeigt, wie weit das Teilchen ist. Bei vielen Runden sind nicht alle gezeichnet. In Wirklichkeit dauert ein Wechsel der Spannung hin und zurück {{swing}} ns, also Milliardstelsekunden."
+        },
+        "gap": "Spannung im Spalt",
+        "gap_hint": "Der höchste Wert, den die Spannung erreicht. Bei 4 kV gibt ein Stoss einem Proton oder Deuteron höchstens 4 keV Energie, einem Alphateilchen mit seiner doppelten Ladung 8 keV.",
+        "tuned": "Takt verstimmt um",
+        "tuned_hint": "Um so viel schneller wechselt die Spannung, als ein langsames Teilchen umläuft. Minus heisst langsamer.",
+        "strength": "Feld in der Mitte",
+        "strength_hint": "Mehr Feld macht die Kreise enger und den Takt schneller.",
+        "radius": "Radius der Kammer",
+        "radius_hint": "Ist ein Kreis so gross wie die Kammer, ist das Teilchen am Rand angekommen.",
+        "top_tile": "Höchste Energie",
+        "radius_tile": "Kreis dabei, Radius",
+        "share_tile": "Anteil der Lichtgeschwindigkeit",
+        "pushes_tile": "Stösse bis dahin",
+        "time_tile": "Zeit bis dahin",
+        "beat_tile": "Takt eines langsamen Teilchens",
+        "turn_tile": "Takt des Teilchens dabei",
+        "ceiling_tile": "Grenze ohne Verstimmen",
+        "ceiling_none": "keine: Jede Runde dauert gleich lang",
+        "edge_tile": "Energie eines Kreises am Rand",
+        "edge_none": "Dazu müsste es so schnell sein wie das Licht",
+        "status": {
+          "running": "Das Teilchen ist unterwegs.",
+          "edge": "Am Rand angekommen. Stösse: {{pushes}}. Das Teilchen hat jetzt {{energy}} und {{share}} % der Lichtgeschwindigkeit.",
+          "slipped": "Aus dem Takt geraten. Mehr als {{energy}} auf einem Kreis von {{radius}} Radius hat das Teilchen nicht erreicht. Danach hat die Spannung es wieder abgebremst.",
+          "still": "Nach {{pushes}} Stössen hört die Rechnung auf. Das Teilchen kreist noch, mit {{energy}} auf einem Kreis von {{radius}} Radius."
+        }
+      },
+      "scene": {
+        "pushes": "Stösse:"
+      },
+      "chart": {
+        "push": "Stoss, als Anteil der vollen Spannung",
+        "drives": "treibt an",
+        "brakes": "bremst",
+        "count": "Stösse:",
+        "caption": "Jeder Stoss vom Start bis zum Ende. Bei 1 kommt das Teilchen genau im Takt. Unter der Nulllinie bremst die Spannung es."
+      },
+      "circles": {
+        "caption": "Drei Protonen in der kleinen Maschine. Das äusserste hat den dreifachen Weg des innersten und das dreifache Tempo. Für eine halbe Runde brauchen alle drei 62 ns."
+      },
+      "model": {
+        "intro": "Ein Magnetfeld macht ein Teilchen nicht schneller, es lenkt es nur zur Seite. So entsteht ein Kreis. Ein schnelleres Teilchen läuft auf einem grösseren Kreis.",
+        "beat": "So oft läuft ein langsames Teilchen pro Sekunde um. Tempo und Radius kommen nicht vor: Der Takt bleibt gleich, auch wenn das Teilchen schneller wird.",
+        "beat_numbers": "In der kleinen Maschine, bei 0.525 T, läuft ein Proton 8.0 Millionen Mal pro Sekunde um. Dieses Feld steht im Patent von Ernest Lawrence, dem Erfinder des Zyklotrons. Er brachte dort Protonen mit einer Radiowelle von 37.5 m Länge in Takt.",
+        "push": "Jeder Stoss gibt so viel Energie, wie die Spannung in diesem Augenblick hergibt. Quert das Teilchen den Spalt genau beim höchsten Wert, ist φ null und der Stoss voll.",
+        "edge": "So viel Energie hat ein langsames Teilchen auf einem Kreis mit dem Radius r. Die Spannung kommt nicht vor: Mit weniger Spannung braucht es nur mehr Stösse.",
+        "edge_numbers": "Radius und Spannung der kleinen Maschine sind gewählt: 11.5 cm und 4 kV. Das Proton kommt nach 44 Stössen am Rand an, in 2.7 Millionstelsekunden. Es hat dann 176 keV. Ein Kiloelektronvolt, kurz keV, ist die Energie, die ein Proton von 1000 Volt bekommt. Aus 4000 Volt sind so 176 000 geworden.",
+        "fast_intro": "Ganz gleich bleibt der Takt nur für langsame Teilchen. Je näher ein Teilchen der Lichtgeschwindigkeit kommt, desto träger wird es, und desto länger dauert eine Runde.",
+        "fast": "Mit der Energie wächst γ, und die Umläufe werden seltener. Bei einem Proton mit 29 MeV, also 29 Millionen Elektronvolt, sind es 3 % weniger.",
+        "large": "Das reicht schon. Die grosse Maschine hat 4.5 m Radius und 1.4 Millionen Volt im Spalt. Im gleichmässigen Feld kommt das Proton trotzdem nur auf 29 MeV und einen Kreis von 1.4 m. Bei jeder Runde kommt es etwas später zum Spalt, bis die Spannung schon gewechselt hat und bremst.",
+        "growing": "Abhilfe schafft ein Feld, das nach aussen stärker wird, genau so viel, wie das Teilchen träger wird. Dann dauert jede Runde wieder gleich lang. Im Modell erreicht das Proton so den Rand, mit 595 MeV und 79 % der Lichtgeschwindigkeit.",
+        "psi": "Vorbild ist das Ringzyklotron des Paul Scherrer Instituts in Villigen. Dort treten die Protonen mit 72 MeV bei 2.1 m Radius ein und verlassen die Maschine bei 4.5 m mit 590 MeV. Das echte Zyklotron ist ein Ring aus acht Magneten mit vier Beschleunigern dazwischen. Die Seite rechnet mit einer ganzen Scheibe, einem Spalt und einem Start aus der Ruhe."
+      },
+      "computed": {
+        "system": "Zwischen zwei Stössen ist die Bahn ein Halbkreis, und für den gibt es fertige Formeln. Die Seite rechnet darum Stoss für Stoss. Nach jedem Stoss folgt aus der Energie, wie viel zu spät das Teilchen zum nächsten kommt.",
+        "slip": "So weit rückt das Teilchen in jeder halben Runde aus dem Takt. δ sagt, wie stark der Takt verstimmt ist. Im Feld, das nach aussen wächst, fällt γ weg.",
+        "ceiling_intro": "Für viele kleine Stösse im gleichmässigen Feld ergibt sich daraus eine Grenze. Sie gilt, wenn die Spannung genau im Takt eines langsamen Teilchens wechselt. Diese Formel ist hier hergeleitet.",
+        "ceiling": "Viermal so viel Spannung bringt nur doppelt so viel Energie.",
+        "tuned": "Ein Kniff hilft weiter: die Spannung etwas zu langsam wechseln lassen. Dann kommt das Teilchen zuerst zu früh, holt den Fehler wieder auf und kommt erst danach zu spät. In der grossen Maschine bringen 3 % weniger Takt im Modell 70 statt 29 MeV.",
+        "left_out": "Weggelassen sind die Breite des Spalts, Reste von Gas und die Abstossung der Teilchen untereinander. Zudem braucht ein einfaches Zyklotron ein Feld, das nach aussen etwas schwächer wird, sonst verlässt der Strahl seine Ebene. Das bringt ihn früher aus dem Takt. Eine Vorlesung der CERN-Beschleunigerschule nennt für Protonen rund 10 MeV als Grenze. Die Zahlen im gleichmässigen Feld sind hier also zu günstig."
+      },
+      "sweet": {
+        "answer": "Man gibt ihnen viele kleine Stösse im richtigen Augenblick statt eines einzigen grossen. Ein Magnet führt sie dafür immer wieder an dieselbe Stelle zurück.",
+        "same": "Die Spannung kann dabei stur im selben Takt wechseln. Wer doppelt so schnell ist, läuft auf einem doppelt so grossen Kreis. Weg und Tempo wachsen gleich stark, also dauert die Runde gleich lang.",
+        "limit": "Das gilt, solange das Teilchen viel langsamer ist als das Licht. Danach dauert jede Runde etwas länger. Das Teilchen kommt immer später zum Spalt, und am Ende bremst die Spannung, statt anzutreiben.",
+        "beam_link": "Derselbe Takt an einem Strahl, den man sehen kann:"
+      },
+      "symbols": {
+        "f0": "Umläufe pro Sekunde eines langsamen Teilchens",
+        "q": "Ladung des Teilchens",
+        "B": "Magnetfeld, im wachsenden Feld das in der Mitte",
+        "m": "Masse des ruhenden Teilchens",
+        "En": "Energie nach dem n-ten Stoss",
+        "U": "höchste Spannung im Spalt",
+        "phi": "Wie weit das Teilchen beim n-ten Stoss neben dem Takt liegt",
+        "E": "Bewegungsenergie des Teilchens",
+        "r": "Radius des Kreises",
+        "f": "Umläufe pro Sekunde",
+        "gamma": "Faktor, um den das Teilchen träger wird",
+        "c": "Lichtgeschwindigkeit",
+        "delta": "Verstimmung des Takts, 0.01 heisst 1 % schneller",
+        "gamma_n": "γ nach dem n-ten Stoss",
+        "Emax": "höchste Energie ohne Verstimmen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cyclotron": {
+          "wave": {
+            "title": "Die Radiowelle im Patent: 37.5 m",
+            "setting": "Die kleine Maschine: ein Proton bei 0.525 T.",
+            "reads": "So lang ist die Radiowelle, die im Takt des Protons schwingt.",
+            "why": "Prüft den Takt gegen Lawrences Patent. Mit heutigen Konstanten sind es 37.46 m, das Patent nennt drei Ziffern."
+          },
+          "edge": {
+            "title": "Energie am Rand der kleinen Maschine",
+            "setting": "Ein Proton bei 0.525 T auf einem Kreis von 11.5 cm Radius.",
+            "reads": "So viel Energie gehört zu diesem Kreis, solange das Teilchen langsam ist.",
+            "why": "Prüft die Energie am Rand. Die Seite rechnet auch hier mit γ, darum liegt sie um knapp ein Zehntausendstel tiefer."
+          },
+          "slower": {
+            "title": "Schnelle Protonen laufen seltener um",
+            "setting": "Die grosse Maschine im gleichmässigen Feld, wo das Proton am schnellsten ist.",
+            "reads": "So hängen Umläufe, Feld und Radius zusammen, auch nahe der Lichtgeschwindigkeit.",
+            "why": "Prüft auf einem anderen Weg, ob γ richtig in den Takt eingeht. Es sind 8.13 statt 8.38 Millionen Umläufe pro Sekunde."
+          },
+          "injected": {
+            "title": "72 MeV sind 37 % der Lichtgeschwindigkeit",
+            "setting": "Ein Proton, wie es am Paul Scherrer Institut in den grossen Ring eintritt.",
+            "reads": "So folgt das Tempo aus der Energie.",
+            "why": "Prüft das Tempo gegen die Angabe des Instituts. Die Seite rechnet 37.1 %."
+          },
+          "ring": {
+            "title": "Bei 4.5 m Radius: 590 MeV",
+            "setting": "Die grosse Maschine mit dem Feld, das nach aussen wächst.",
+            "reads": "Dauert jede Runde gleich lang, wächst der Radius wie das Tempo.",
+            "why": "Prüft das wachsende Feld an einer echten Maschine. Die Seite kommt auf 595 MeV, knapp 1 % mehr. Der Radius 2.1 m ist nur auf zwei Ziffern bekannt, darum sind 5 % erlaubt.",
+            "step": "Das Institut nennt Energie und Radius am Eintritt und am Austritt. Aus dem Eintritt, 72 MeV bei 2.1 m, folgt das Feld in der Mitte: 0.55 T. Mit diesem Feld berechnet die Seite die Energie bei 4.5 m."
+          },
+          "ceiling": {
+            "title": "Die Grenze im gleichmässigen Feld",
+            "setting": "Die grosse Maschine mit nur 10 kV im Spalt, damit es viele Stösse werden.",
+            "reads": "So viel Energie ist höchstens möglich, wenn die Spannung im Takt eines langsamen Teilchens wechselt.",
+            "why": "Prüft den ganzen Lauf, 320 Stösse nacheinander, gegen eine einzige Formel. Beide geben 2.44 MeV.",
+            "step": "Die Quelle sagt, was ein Stoss gibt und wie weit eine Runde das Teilchen aus dem Takt bringt. Teilt man das eine durch das andere und zählt über alle Stösse zusammen, folgt sin φ = π·E²/(2·q·U·m·c²). Bei sin φ = 1 beginnt das Bremsen."
+          }
+        }
+      },
+      "symbols": {
+        "cyclotron_lambda": "Länge der Radiowelle",
+        "cyclotron_c": "Lichtgeschwindigkeit",
+        "cyclotron_f0": "Umläufe pro Sekunde eines langsamen Teilchens",
+        "cyclotron_m": "Masse des ruhenden Teilchens",
+        "cyclotron_q": "Ladung des Teilchens",
+        "cyclotron_B": "Magnetfeld",
+        "cyclotron_E": "Bewegungsenergie",
+        "cyclotron_r": "Radius des Kreises",
+        "cyclotron_f": "Umläufe pro Sekunde",
+        "cyclotron_v": "Tempo des Teilchens",
+        "cyclotron_gamma": "Faktor, um den das Teilchen träger wird",
+        "cyclotron_v12": "Tempo am Eintritt und am Austritt",
+        "cyclotron_r12": "Radius am Eintritt und am Austritt",
+        "cyclotron_Emax": "höchste Energie",
+        "cyclotron_U": "höchste Spannung im Spalt"
+      }
+    }
+  }
+}

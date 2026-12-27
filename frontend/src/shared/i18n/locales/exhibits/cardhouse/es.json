@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cardhouse": {
+      "at": {
+        "house": "Dos naipes se apoyan uno en otro. Sin cola ni dobleces: sobre un mantel se quedan de pie, sobre un vidrio sus pies se separan con facilidad. Encima van más naipes, y sobre ellos la siguiente pareja.",
+        "you": "Aquí usted construye el castillo piso a piso. Decide cuánto se inclinan los naipes y cuánto agarran la mesa y los naipes."
+      },
+      "view_scene": "Un castillo de naipes visto de lado. Las parejas cuyos pies necesitan más rozamiento del que hay están en color; debajo, dos barras con el rozamiento necesario y el disponible",
+      "view_chart": "El coeficiente de rozamiento que necesita el piso más bajo con uno a ocho pisos, con su límite y lo que da la mesa",
+      "view_trick": "Un mapa de inclinación y coeficiente de rozamiento con tres zonas: no se sostiene ninguna pareja, solo un castillo bajo, cualquier altura",
+      "scene": {
+        "table": "mesa: necesita {{need}}, hay {{there}}",
+        "card": "naipes: necesita {{need}}, hay {{there}}",
+        "cards": "{{n}} naipes",
+        "height": "{{cm}} cm de alto"
+      },
+      "chart": {
+        "need": "necesario en el piso más bajo, a {{deg}}°",
+        "ceiling": "límite: nunca llega del todo",
+        "table": "lo que da la mesa",
+        "storeys": "pisos",
+        "caption": "Cuánto rozamiento necesitan los pies sobre la mesa según el número de pisos. El punto grande es su castillo."
+      },
+      "trick": {
+        "friction": "coeficiente de rozamiento",
+        "any": "cualquier altura",
+        "low": "solo bajo",
+        "none": "ni una sola pareja",
+        "lean": "inclinación respecto a la vertical",
+        "caption": "Línea superior: tan θ. Línea inferior: la mitad. Entre ambas, una pareja sola se sostiene, pero un castillo alto resbala. Mesa y naipes agarran aquí por igual."
+      },
+      "play": {
+        "title": "Construya más alto",
+        "hint": "Empiece: el castillo crece piso a piso. Pruebe luego otra mesa o ponga los naipes más empinados.",
+        "caption": "El castillo en pie está a escala, y la escala cambia con la altura. Barra: rozamiento necesario; marco: el que hay. Las flechas muestran hacia dónde empujan los pies más cargados. Cuándo resbala el castillo está calculado; cómo cae solo está dibujado.",
+        "slippery": "Lisa, {{mu}}",
+        "middle": "Media, {{mu}}",
+        "grippy": "Con agarre, {{mu}}",
+        "enough": "Bastante empinado",
+        "storeys": "Pisos",
+        "storeys_hint": "Un castillo de n pisos tiene n parejas abajo.",
+        "lean": "Inclinación de los naipes",
+        "lean_hint": "Respecto a la vertical. Por encima de 30° ningún naipe llega de cumbrera a cumbrera.",
+        "table": "Coeficiente de rozamiento de la mesa",
+        "table_hint": "El mayor rozamiento dividido por el peso sobre el pie. Todos los valores son supuestos, no medidos.",
+        "card": "Coeficiente de rozamiento sobre los naipes",
+        "card_hint": "Para todos los pies que están sobre un naipe tumbado.",
+        "need": "Necesario en la mesa",
+        "need_note": "coeficiente de rozamiento, piso más bajo",
+        "upstairs": "Necesario en los naipes",
+        "upstairs_note": "coeficiente de rozamiento, segundo piso",
+        "push": "Empuje hacia fuera",
+        "push_note": "pesos de naipe, con {{press}} hacia abajo",
+        "ceiling": "Límite",
+        "ceiling_note": "coeficiente necesario cuando el castillo crece sin fin",
+        "any": "Cualquier altura hasta",
+        "any_note": "inclinación, para mesa y naipes a la vez",
+        "status": {
+          "none": "En esta mesa no se sostiene ni una sola pareja: necesita {{bare}}, hay {{table}}.",
+          "table": "Se ha caído: el piso más bajo necesita {{need}}, la mesa da solo {{table}}. Mayor número de pisos que se sostiene aquí: {{tallest}}.",
+          "card": "Se ha caído aunque la mesa aguanta: el segundo piso necesita {{upstairs}}, los naipes dan solo {{card}}. Mayor número de pisos que se sostiene aquí: {{tallest}}.",
+          "wide": "La pareja se sostiene: necesario {{need}}, disponible {{table}}. No se puede seguir hacia arriba, porque ningún naipe llega tan lejos.",
+          "any": "Se sostiene, y en este modelo lo haría a cualquier altura: siempre necesita menos de {{ceiling}}.",
+          "eight": "Se sostiene: necesario {{need}}, disponible {{table}}. También se sostienen ocho pisos; esta página no calcula más.",
+          "last": "Se sostiene por poco: necesario {{need}}, disponible {{table}}. Un piso más y resbala.",
+          "holds": "Se sostiene: necesario {{need}}, disponible {{table}}. Mayor número de pisos que se sostiene aquí: {{tallest}}."
+        }
+      },
+      "sweet": {
+        "trick": "El rozamiento mantiene en pie un castillo de naipes, y más peso no le ayuda. El peso aprieta los pies contra la mesa, pero también los separa, y esto crece más deprisa. En un castillo de tres pisos, los pies de la pareja central de abajo aprietan 3,25 veces lo que aprietan sin carga, y empujan hacia fuera 5,5 veces lo que empujan sin ella. Es que el peso propio de un naipe está a media altura, y la carga, arriba del todo, en la cumbrera.",
+        "steep": "Aun así, el empuje tiene un límite. Una pareja sola necesita la mitad de tan θ y, por mucha carga que lleve, nunca llega del todo a tan θ. Si los naipes están tan empinados que el rozamiento basta para tan θ, en el modelo se sostiene cualquier altura. Puede probarlo: ponga un naipe sobre una tabla e inclínela hasta que el naipe resbale. Repítalo con un naipe sobre otro pegado a la tabla, porque desde el segundo piso los pies se apoyan en naipes. Cuenta el menor de los dos ángulos: más o menos esa inclinación, contada desde la vertical, pueden tener los naipes, siempre que su canto agarre tan bien como su cara.",
+        "berg": "Según Wikipedia, el constructor de castillos de naipes Bryan Berg dice que una torre se hace más fuerte con cada naipe, porque el peso aumenta el rozamiento en la base; bien apilados, los naipes actúan además como muros de rigidez. Para parejas apoyadas una en otra, eso no se deduce de este modelo."
+      },
+      "model": {
+        "intro": "Dos naipes iguales se apoyan uno en otro, ambos inclinados θ respecto a la vertical. Como izquierda y derecha son iguales, cada uno empuja al otro solo en horizontal. Para cada naipe, el otro es como una pared lisa.",
+        "press": "Un pie soporta su propio naipe y la mitad de lo que hay sobre la cumbrera.",
+        "turning": "Alrededor del pie se compensan dos efectos de giro: los pesos hacen caer el naipe y el empuje del otro naipe lo sostiene. Con la misma fuerza tiende el pie hacia fuera, y el rozamiento debe retenerlo. El empuje R cuenta el naipe propio solo a medias, y la carga como peso en la cumbrera.",
+        "need": "El coeficiente de rozamiento necesario: empuje hacia fuera dividido por apriete hacia abajo. La longitud y el peso del naipe se cancelan; solo queda la relación entre carga y peso de un naipe.",
+        "between": "Sin carga la fracción es ½, y con carga creciente se acerca a 1. A 25° eso significa 0,233 para una pareja, 0,333 para dos pisos, 0,395 para tres, 0,441 para ocho, y nunca del todo 0,466.",
+        "upstairs": "En los pisos de arriba, los dos pies de una pareja están sobre el mismo naipe tumbado. Su empuje solo tira de ese naipe; hacia abajo pasa únicamente el peso. Por eso el segundo piso exige a los naipes justo lo que el piso más bajo de un castillo con un piso menos exige a la mesa. En una mesa con agarre, de 0,60, el castillo llega así a cuatro pisos a 25°. Con el quinto resbala el segundo piso: necesita 0,411 y los naipes dan 0,40.",
+        "reach": "El naipe tumbado debe llegar de cumbrera a cumbrera. A 30°, dos naipes y el hueco de debajo forman un triángulo equilátero. Por eso ningún castillo así necesita más de tan 30° = 0,577.",
+        "to_ladder": "Una escalera en una pared lisa está exactamente como uno de estos naipes:",
+        "to_overhang": "También sin cola, pero allí no decide el rozamiento:"
+      },
+      "computed": {
+        "down": "Se calcula de arriba abajo: desde la cumbrera libre de la pareja más alta hasta los pies sobre la mesa. No hay pasos de tiempo.",
+        "ridge": "En una cumbrera interior acaban dos naipes tumbados. Cada uno aporta el apriete de un pie y la mitad de su propio peso. En el borde solo hay uno, por eso el centro soporta más.",
+        "count": "Tantos naipes necesita un castillo de n pisos: 2, 7, 15, 26 y así sucesivamente, 100 con ocho.",
+        "assumed": "Los coeficientes de rozamiento 0,20, 0,35 y 0,60 de la mesa y 0,40 de los naipes son supuestos. No encontramos un valor medido para naipes en ninguna fuente que pudiéramos leer.",
+        "left_out": "No están en el modelo: naipes gruesos o que se doblan, una construcción torcida, corrientes de aire, un empujón lateral, dos cantos de la cumbrera que resbalan entre sí, ni pies de parejas vecinas que se tocan y se apoyan mutuamente. Por eso el modelo no dice que un castillo muy empinado vuelca con facilidad."
+      },
+      "symbols": {
+        "N": "apriete de un pie sobre su apoyo",
+        "G": "peso de un naipe",
+        "A": "carga sobre la cumbrera, desde arriba",
+        "R": "empuje del pie hacia fuera, igual al rozamiento necesario",
+        "L": "longitud del naipe",
+        "theta": "inclinación del naipe respecto a la vertical",
+        "need": "coeficiente de rozamiento necesario en el pie",
+        "tan": "distancia del pie al centro dividida por la altura de la cumbrera",
+        "Ai": "carga sobre la cumbrera número i",
+        "Ni": "apriete de un pie de cada una de las dos parejas situadas a izquierda y derecha sobre esta cumbrera",
+        "Z": "número de naipes",
+        "n": "número de pisos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cardhouse": {
+          "ladder": {
+            "title": "Escalera de manual: coeficiente 0,377",
+            "setting": "Una pareja sin carga, inclinada 37° respecto a la vertical. Son 53° con la mesa.",
+            "reads": "El coeficiente de rozamiento que necesita un pie.",
+            "why": "Comprueba el equilibrio de un naipe con una escalera resuelta en un manual. Su pared es lo que aquí es el otro naipe."
+          },
+          "ceiling": {
+            "title": "El límite a 25°: 0,466",
+            "setting": "Dos pisos, los naipes inclinados 25°.",
+            "reads": "El coeficiente de rozamiento al que se acerca un castillo cada vez más alto.",
+            "why": "Comprueba el límite con una escalera sin peso y alguien en lo más alto.",
+            "step": "La fuente pide tan α > 1/μ, con α desde el suelo. Con α = 65°, el límite es μ = 1/tan 65° = 0,466."
+          },
+          "count": {
+            "title": "Cuatro pisos: 26 naipes",
+            "setting": "Un castillo de cuatro pisos sobre una mesa con agarre.",
+            "reads": "El número de naipes.",
+            "why": "Comprueba el plan de construcción con la sucesión de números registrada para castillos de naipes."
+          },
+          "second": {
+            "title": "El segundo piso: 0,333",
+            "setting": "Dos pisos, los naipes inclinados 25°.",
+            "reads": "El coeficiente de rozamiento que necesita el piso más bajo.",
+            "why": "Comprueba lo que añade la primera pareja de arriba: un 43 % más que una pareja sola.",
+            "step": "Sobre cada una de las dos cumbreras hay medio naipe tumbado y el pie de uno de arriba, en total 1½ pesos de naipe. La fracción es entonces 2½ entre 3½, o sea 5/7 de tan 25°."
+          },
+          "reach": {
+            "title": "A 30° el naipe llega justo",
+            "setting": "Dos pisos con la mayor inclinación posible.",
+            "reads": "La distancia de cumbrera a cumbrera en longitudes de naipe.",
+            "why": "Comprueba cuánto pueden inclinarse los naipes de un castillo con naipes tumbados entre pisos.",
+            "step": "Dos naipes inclinados 30° cada uno forman con la mesa un triángulo equilátero. Por eso la distancia es justo la longitud de un naipe."
+          },
+          "tilt": {
+            "title": "Cualquier altura hasta 19,3°",
+            "setting": "Ocho pisos a 19°, mesa 0,35, naipes 0,40.",
+            "reads": "La mayor inclinación con la que se sostiene cualquier altura.",
+            "why": "La compara con el ángulo de rozamiento, con el que un objeto empieza a resbalar en un plano inclinado.",
+            "step": "El ángulo de rozamiento cumple tan θ = μ. Decide el coeficiente menor, 0,35 en la mesa: 19,3°."
+          }
+        }
+      },
+      "symbols": {
+        "cardhouse_theta": "inclinación respecto a la vertical",
+        "cardhouse_need": "coeficiente de rozamiento necesario en el pie",
+        "cardhouse_mu": "coeficiente de rozamiento disponible",
+        "cardhouse_count": "número de naipes",
+        "cardhouse_storeys": "número de pisos",
+        "cardhouse_load": "carga sobre la cumbrera",
+        "cardhouse_weight": "peso de un naipe",
+        "cardhouse_gap": "distancia de cumbrera a cumbrera",
+        "cardhouse_long": "longitud de un naipe"
+      }
+    }
+  }
+}

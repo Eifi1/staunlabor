@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "trampoline": {
+      "at": {
+        "mat": "Qualcuno salta su un tappeto elastico, venti salti di fila. Il telo cede e respinge come una molla. La freccia colorata mostra quanto spinge, la freccia corta a sinistra è il peso del corpo.",
+        "you": "Avvii i salti e guardi come crescono. Poi cambi il momento in cui le gambe si distendono. Che cosa resta del guadagno di altezza se si distendono già al contatto?",
+        "real": "Tutto è calcolato, la figura è uno schizzo. Le gambe vere hanno bisogno di tempo per distendersi, e le braccia aiutano."
+      },
+      "view_scene": "Qualcuno sopra un tappeto elastico: il telo è premuto in basso, una freccia lunga mostra la sua spinta, una corta il peso del corpo. A destra una scala per l’altezza",
+      "view_chart": "L’altezza di ogni salto come punto, dal primo al ventesimo",
+      "view_trick": "L’altezza guadagnata con le gambe secondo il momento della distensione: un arco, più alto al centro",
+      "scene": {
+        "standing": "in piedi"
+      },
+      "chart": {
+        "axis_height": "altezza, in m",
+        "axis_jumps": "salti",
+        "caption": "Fin dove si sale dopo ogni salto. Sulla linea tratteggiata guadagno e perdita sarebbero uguali; se è troppo lontana, non compare."
+      },
+      "trick": {
+        "axis_lift": "altezza guadagnata, in cm",
+        "axis_moment": "momento della distensione",
+        "ground": "su terreno solido: {{cm}} cm",
+        "touch": "contatto",
+        "deepest": "punto più basso",
+        "leave": "stacco",
+        "caption": "La stessa distensione di 7 cm, dopo una caduta da 2 m. Tratteggiato: quanto porta se ci si distende lentamente su un terreno solido."
+      },
+      "play": {
+        "title": "Saltare",
+        "hint": "Avvii i salti o li percorra a mano. All’inizio l’immagine è ferma all’ultimo salto, con il telo nel punto più basso.",
+        "caption": "Freccia colorata: spinta del telo, in pesi corporei. Freccia corta: il peso. Punto: il centro di massa. Tratteggio sulla scala: fin dove si sale dopo questo salto. L’immagine è in scala.",
+        "stretch": "Distensione delle gambe",
+        "stretch_hint": "Di quanto le gambe si distendono sul telo a ogni salto. In aria si raccolgono di nuovo.",
+        "moment": "Momento della distensione",
+        "moment_hint": "0 % è il contatto, 50 % il punto più basso, 100 % lo stacco.",
+        "loss": "Perdita per salto",
+        "loss_hint": "Questa parte dell’energia di movimento si perde a ogni salto. Il 15 % è un’ipotesi.",
+        "mass": "Massa",
+        "mass_hint": "Un corpo più pesante preme più a fondo lo stesso telo, che però lo respinge con meno pesi corporei.",
+        "first": "Altezza della prima caduta",
+        "first_hint": "A che altezza sopra la posizione in piedi comincia il primo salto.",
+        "at": "Salti finora",
+        "at_hint": "A mano attraverso tutti i salti, da un punto più alto all’altro.",
+        "tiles": "Salto {{number}}",
+        "peak_tile": "Spinta massima del telo",
+        "peak_note": "pesi corporei",
+        "deep_tile": "Telo nel punto più basso",
+        "deep_note": "{{time}} s dopo il contatto",
+        "work_tile": "Lavoro delle gambe",
+        "lift_tile": "Altezza guadagnata con le gambe",
+        "lost_tile": "Altezza persa",
+        "contact_tile": "Tempo sul telo",
+        "flight_tile": "Tempo in aria",
+        "level_tile": "Guadagno uguale alla perdita",
+        "level_note": "a questa altezza",
+        "level_none": "senza perdita non esiste una tale altezza",
+        "status": {
+          "start": "Prima del primo salto: {{from}} m sopra la posizione in piedi.",
+          "jump": "Salto {{number}}, da {{from}} m: il telo spinge fino a {{peak}} pesi corporei. Le gambe portano {{lift}} cm, se ne perdono {{lost}}. Poi si sale a {{next}} m.",
+          "end": "Numero di salti: {{number}}. Ora si sale a {{next}} m.",
+          "floor": "Al salto {{number}} il telo scenderebbe di {{deep}} m. Ma sotto ci sono solo 1,15 m: qui finisce il modello."
+        }
+      },
+      "sweet": {
+        "trick": "Le gambe compiono lavoro quando si distendono contro una forza. Più il telo spinge, più lavoro c’è nella stessa distensione. Nel punto più basso dell’ultimo salto spinge, in questo modello, con nove volte il peso del corpo. Per questo lì 7 cm di distensione danno 66 cm di altezza.",
+        "moment": "Conta il momento. Dopo una caduta da 2 m, la distensione porta 54 cm nel punto più basso, ma solo 2 cm al contatto o allo stacco. Su un terreno solido, distendersi lentamente di 7 cm solleva il corpo di 7 cm.",
+        "grows": "Così ogni salto cresce dal precedente: chi cade da più in alto preme il telo più a fondo, il telo respinge più forte e le gambe portano di più. In venti salti si passa così da 30 cm a 3,3 m. Senza distensione, alla fine non resterebbe quasi nulla."
+      },
+      "model": {
+        "intro": "Il modello considera il telo una molla senza massa. Spinge soltanto, non tira mai: quando è di nuovo piatto, il corpo vola liberamente.",
+        "mat": "Più il telo è basso, più spinge. N dice quanti pesi corporei sono.",
+        "measured": "I 5690 N/m vengono da una misura con pesi fino a 260 kg al centro di un telo da trampolino. Il telo ha ceduto solo di circa 46 cm, e già lì diventava più rigido. Questa pagina prolunga la molla lineare: nell’ultimo salto il telo scende di 1,01 m e spinge fino a 9,7 pesi corporei. Su un ginnasta d’alto livello sono stati misurati da 6 a 11 pesi corporei in salti al centro del telo.",
+        "work": "Le gambe si distendono di s, e il telo scende di altrettanto. Il lavoro è forza per spostamento; la forza cresce ancora un poco lungo il percorso, da cui s/2.",
+        "lift": "Dividendo il lavoro per il peso resta un’altezza: circa N volte la distensione.",
+        "lift_numbers": "Dopo una caduta da 2 m, al momento della distensione il telo è sceso di 77 cm e spinge con 7,4 pesi corporei. Le gambe compiono 319 J di lavoro, cioè 54 cm di altezza.",
+        "loss": "Una parte si perde a ogni salto. Quel che resta è l’altezza successiva.",
+        "level": "La perdita cresce con l’altezza, il guadagno più lentamente. Con i valori iniziali sono uguali a 4,1 m: è lì che tendono i salti, sempre più lentamente.",
+        "pumping": "Anche sull’altalena conta il momento in cui si compie lavoro:"
+      },
+      "computed": {
+        "system": "Sul telo il corpo oscilla come un peso su una molla, in aria cade liberamente. Entrambe le cose si calcolano senza passi di tempo.",
+        "swing": "Sul telo il peso tira verso il basso, e il telo spinge verso l’alto tanto più quanto più è sceso.",
+        "contact": "Tanto dura un contatto senza distensione. La distensione lo divide in due pezzi di questo tipo: il corpo conserva altezza e velocità, il telo scende di s.",
+        "row": "L’altezza dopo un salto è la caduta del successivo. Tutti e venti durano insieme 33 s. Se il telo dovesse scendere oltre i 1,15 m fino al pavimento, la serie finisce con quel salto.",
+        "assumed": "Si suppongono 60 kg, 7 cm di distensione e il 15 % di perdita. Un corpo di prova di 14,7 kg ha perso il 14 e il 18 % su un telo da trampolino; per una persona può essere diverso.",
+        "left_out": "Si trascura che un telo vero diventa più rigido man mano che scende, e che ha una massa propria e continua a oscillare. Mancano anche le braccia, l’aria e la domanda se le gambe abbiano forza e velocità per una distensione così improvvisa. Tutte le altezze sono quelle del centro di massa, misurate dalla posizione in piedi sul telo."
+      },
+      "symbols": {
+        "F": "forza del telo verso l’alto",
+        "k": "costante elastica del telo, 5690 N/m",
+        "z": "profondità del telo sotto la posizione di riposo",
+        "N": "forza del telo, in pesi corporei",
+        "m": "massa del corpo",
+        "g": "accelerazione di gravità, 9,80665 m/s²",
+        "W": "lavoro delle gambe",
+        "s": "distensione delle gambe",
+        "dh": "altezza guadagnata con le gambe",
+        "h2": "altezza del salto successivo",
+        "h": "altezza da cui si cade, sopra la posizione in piedi",
+        "lambda": "parte persa a ogni salto",
+        "zdd": "accelerazione verso il basso",
+        "T": "tempo sul telo",
+        "omega": "pulsazione dell’oscillazione sul telo",
+        "v": "velocità al contatto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trampoline": {
+          "contact": {
+            "title": "0,36 s sul telo",
+            "setting": "Gambe rigide, nessuna perdita. La caduta è giusto quella che fa spingere il telo con sette pesi corporei.",
+            "reads": "Un articolo di due specialisti dà la formula del tempo sul telo.",
+            "why": "Verifica il tempo sul telo. L’articolo lo calcola dalla spinta massima, la pagina dalla velocità al contatto."
+          },
+          "flight": {
+            "title": "1,22 s in aria",
+            "setting": "Gli stessi salti: gambe rigide, nessuna perdita, sette pesi corporei.",
+            "reads": "Lo stesso articolo dà la formula del tempo in aria.",
+            "why": "Verifica il tempo in aria, dallo stacco al contatto successivo."
+          },
+          "deepest": {
+            "title": "0,18 s fino al punto più basso",
+            "setting": "60,1 kg, gambe rigide, una caduta da 4,13 m: contatto a 9 m/s.",
+            "reads": "Una tesi di dottorato calcola con circa 180 ms dal contatto al punto più basso. I 9 m/s vengono da un altro esempio della tesi; è questa pagina ad abbinare i due valori.",
+            "why": "Verifica il modello su salti veri. È ammesso il 10 %, perché il valore è arrotondato e un telo vero ha massa."
+          },
+          "depth": {
+            "title": "75 cm di profondità",
+            "setting": "Gambe rigide, nessuna perdita, una caduta da 2 m.",
+            "reads": "L’energia di una molla è metà della costante elastica per il quadrato della deformazione.",
+            "why": "Verifica fin dove scende il telo.",
+            "step": "Nel punto più basso il corpo si ferma per un istante. Tutta l’energia della caduta, anche quella dell’ultimo tratto nel telo, è allora nella molla. Ne viene un’equazione di secondo grado per la profondità."
+          },
+          "stretch": {
+            "title": "Dopo 2,00 m si sale a 2,16 m",
+            "setting": "Una caduta da 2 m; le gambe si distendono di 7 cm nel punto più basso.",
+            "reads": "Si aggiunge energia sollevando il centro di massa mentre la forza è massima, per esempio distendendo le gambe.",
+            "why": "Verifica un salto intero con distensione e perdita.",
+            "step": "Il moto sul telo è calcolato a passi di 0,1 ms: fino al punto più basso, poi 7 cm più giù, poi fino allo stacco. Del quadrato della velocità resta l’85 %, e da lì segue l’altezza."
+          },
+          "level": {
+            "title": "A 4,1 m guadagno e perdita sono uguali",
+            "setting": "I valori iniziali.",
+            "reads": "Le gambe portano energia, il telo ne perde una parte.",
+            "why": "Verifica l’altezza a cui tendono i salti.",
+            "step": "Si pone la perdita uguale al guadagno e l’energia della caduta uguale a quella della molla. Insieme danno un’equazione di secondo grado, risolta a mano."
+          }
+        }
+      },
+      "symbols": {
+        "trampoline_k": "costante elastica del telo, 5690 N/m",
+        "trampoline_z": "profondità del telo sotto la posizione di riposo",
+        "trampoline_N": "forza del telo, in pesi corporei",
+        "trampoline_m": "massa del corpo",
+        "trampoline_g": "accelerazione di gravità, 9,80665 m/s²",
+        "trampoline_s": "distensione delle gambe",
+        "trampoline_dh": "altezza guadagnata con le gambe",
+        "trampoline_h2": "altezza del salto successivo",
+        "trampoline_h": "altezza da cui si cade, sopra la posizione in piedi",
+        "trampoline_lambda": "parte persa a ogni salto",
+        "trampoline_zdd": "accelerazione verso il basso",
+        "trampoline_T": "tempo sul telo",
+        "trampoline_omega": "pulsazione dell’oscillazione sul telo",
+        "trampoline_v": "velocità al contatto",
+        "trampoline_t": "tempo in aria",
+        "trampoline_td": "tempo dal contatto al punto più basso",
+        "trampoline_v2": "velocità con cui il telo lascia il corpo, prima della perdita"
+      }
+    }
+  }
+}

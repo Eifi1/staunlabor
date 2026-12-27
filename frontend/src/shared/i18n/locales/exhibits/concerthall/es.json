@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "concerthall": {
+      "at": {
+        "hall": "Alguien da una palmada en el escenario. Primero le llega el sonido que vuela en línea recta. Poco después llega la misma palmada otra vez desde las paredes y el techo, y luego tantas reflexiones que se funden en reverberación.",
+        "you": "Elija una sala o ajuste usted mismo su tamaño, su reverberación y su asiento. ¿Qué paredes responden antes de 80 ms? ¿Y cómo se logra que la pared del fondo lance un eco? Aquí no se oye nada, la página solo calcula."
+      },
+      "view_hall": "Una sala vista desde arriba con los caminos del sonido desde el escenario por cuatro paredes hasta el asiento; debajo, barras con la llegada de cinco reflexiones",
+      "view_width": "Retraso de las dos paredes laterales según la anchura de la sala",
+      "scene": {
+        "early": "pronto",
+        "late": "tarde",
+        "axis": "ms después del sonido directo"
+      },
+      "chart": {
+        "far": "pared lateral lejana",
+        "near": "pared lateral cercana",
+        "delay": "retraso, ms",
+        "width": "anchura de la sala, m"
+      },
+      "sweet": {
+        "answer": "Cuando llega tarde y destaca sola. En las primeras filas de la primera sala, a 5 m del escenario, la pared del fondo no responde hasta los 218 ms. Aun así, en el modelo no es un eco: la reverberación que aún queda por llegar es 17 dB más fuerte y la tapa. Solo cuando una pared curva concentra el sonido, sobresale. O cuando se amortigua mucho la sala: si solo resuena 0,6 s, queda muy poca reverberación para taparla. Si la pared del fondo sigue siendo dura, la misma pared plana se vuelve eco.",
+        "sides": "Una sala estrecha tiene una ventaja: sus paredes laterales responden pronto. En la primera sala la lejana llega a los 28 ms. Si la sala midiera 38 m de ancho, llegaría después de más de 80 ms.",
+        "caption": "Cuánto tardan en responder las paredes laterales si se ensancha la primera sala y uno se sienta a 20 m del escenario. Los puntos son la sala tal como es; en la franja de color la reflexión llega pronto.",
+        "same": "La claridad C₈₀ no nota nada de esto: la sala estrecha tiene −0,4 dB; la ancha, 0,1 dB. Solo cuenta cuándo llega el sonido, no de dónde. Sin embargo, el sonido temprano que viene de lado hace que la fuente parezca más ancha, y eso se considera decisivo en las buenas salas. Por eso los expertos lo miden con un número propio, que esta página no calcula."
+      },
+      "model": {
+        "walls": "El sonido vuela 343 m en un segundo. El camino por una pared es más largo que el recto, así que la reflexión llega más tarde y, como el sonido se reparte por el camino, también más débil.",
+        "delay": "Tanto más tarde llega una reflexión: el rodeo dividido por la velocidad del sonido. 80 ms son 27,4 m de rodeo.",
+        "early": "Todos los puntos por los que el rodeo mide exactamente 27,4 m están en una elipse alrededor del escenario y del asiento, a trazos en el dibujo. Una pared que entra en ella responde pronto.",
+        "late": "En la música, el oído apenas separa lo que llega pronto del sonido directo; hace que suene más lleno. No por eso el sonido tardío es malo: muchas reflexiones apretadas forman la reverberación que nos envuelve. Una buena sala necesita ambas cosas.",
+        "clarity": "La claridad compara ambas: el sonido de los primeros 80 ms, con el directo incluido, y todo el posterior. A 0 dB son igual de fuertes. Para las salas de conciertos, el experto en acústica Michael Barron recomienda de −2 a +2 dB.",
+        "eighty": "Los 80 ms no son un límite nítido del oído. Son un acuerdo, un promedio útil para la música orquestal. En el habla se oye un eco ya a partir de unos 50 ms; en la música, a partir de unos 100 ms.",
+        "albert": "El Royal Albert Hall de Londres tuvo un eco famoso: su gran cúpula curva concentraba el sonido y lo devolvía unos 170 ms más tarde, tras 58 m de rodeo. Material absorbente y 134 platos colgados lo han eliminado en gran parte.",
+        "to_precedence": "Dos sonidos iguales muy seguidos, y lo que el oído hace con ellos:",
+        "to_reverb": "Cuánto tiempo resuena un espacio, y por qué:",
+        "to_echo": "Un eco que llega tarde de verdad:"
+      },
+      "computed": {
+        "mirror": "Una pared plana devuelve el sonido como si viniera de una imagen especular del escenario detrás de ella. Por eso el camino de una reflexión es una línea recta desde esa imagen hasta el asiento. Se calculan las primeras reflexiones de cuatro paredes y del techo, en una sala con forma de caja.",
+        "barron": "Lo temprano y lo tardío según las fórmulas de Barron, respecto al sonido directo a 10 m. Solo necesitan el volumen, el tiempo de reverberación y la distancia. En 212 mediciones en 19 salas, la claridad de estas fórmulas se desvió 1,4 dB en media cuadrática.",
+        "stands_out": "Arriba, el nivel de una reflexión; abajo, la reverberación que aún queda por llegar tras el tiempo t, ambos respecto al sonido directo. En el tiempo de reverberación cae 60 dB. El número redondeado de Barron, 1,11, da 60,3 dB, y con eso calcula la página.",
+        "own_rule": "Esta página llama eco a una reflexión que llega al menos 100 ms después del sonido directo y es más fuerte que toda la reverberación que aún queda por llegar. Los 100 ms son la referencia habitual para la música. La segunda condición la fija esta página, no es un valor medido.",
+        "good": "Ninguno de estos números dice por sí solo qué suena bien. Barron encontró oyentes a quienes les gusta mucha reverberación, otros que buscan cercanía y otros para quienes lo más importante es la claridad.",
+        "left_out": "No están en el modelo: el suelo y los asientos, los balcones, las reflexiones por varias paredes como barras propias, lo que absorben las cinco superficies, los tonos graves y agudos y hacia dónde irradian los instrumentos. Si la pared del fondo concentra el sonido, eso no cuenta ni en la claridad ni en la sonoridad."
+      },
+      "symbols": {
+        "ti": "retraso de la reflexión",
+        "ri": "camino de la reflexión",
+        "r": "camino recto del escenario al asiento",
+        "c": "velocidad del sonido, 343 m/s",
+        "C80": "claridad",
+        "d": "sonido directo, respecto al de 10 m",
+        "er": "reflexiones hasta 80 ms, medidas igual",
+        "l": "sonido después de 80 ms, medido igual",
+        "lg": "logaritmo en base 10",
+        "e": "todas las reflexiones juntas",
+        "T": "tiempo de reverberación, hasta que el sonido ha caído 60 dB",
+        "V": "volumen de la sala",
+        "Li": "nivel de la reflexión respecto al sonido directo",
+        "g": "concentración, solo en la pared del fondo",
+        "N": "reverberación que aún queda por llegar, respecto al sonido directo",
+        "t": "tiempo después del sonido directo"
+      },
+      "play": {
+        "title": "La sala",
+        "hint": "Una palmada en el escenario, 25 veces más lenta.",
+        "narrow": "Sala estrecha",
+        "chamber": "Sala de cámara",
+        "wide": "Sala ancha",
+        "curved": "Fondo curvo",
+        "damped": "Sala amortiguada",
+        "caption": "Arriba, la sala vista desde arriba: el punto de la izquierda es el escenario; el anillo, su asiento. Dentro de la elipse a trazos el sonido vuelve en menos de 80 ms. Abajo, qué llega y cuándo, con los números de la tabla; el techo, el número 5, falta en el plano. La barra gruesa en 0 es el sonido directo; la superficie gris, la reverberación que aún queda por llegar.",
+        "seat_m": "Asiento desde el escenario",
+        "seat_m_hint": "Distancia al escenario a lo largo de la sala. El asiento está a un sexto de la anchura del centro.",
+        "width_m": "Anchura",
+        "width_m_hint": "De pared lateral a pared lateral. La primera sala es tan grande como la sala grande del Musikverein de Viena.",
+        "length_m": "Longitud",
+        "length_m_hint": "De la pared detrás del escenario a la del fondo. El último asiento está a 2 m de la pared del fondo.",
+        "height_m": "Altura",
+        "height_m_hint": "Del suelo al techo. El escenario y el oído están a 1,2 m del suelo.",
+        "reverb_s": "Tiempo de reverberación",
+        "reverb_s_hint": "Lo que tarda el sonido en caer 60 dB. Para salas de conciertos, Barron recomienda de 1,8 a 2,2 s.",
+        "focus_db": "Concentración del fondo",
+        "focus_db_hint": "0 dB es una pared plana. Una curva concentra el sonido y su reflexión es tanto más fuerte.",
+        "clarity": "Claridad C₈₀",
+        "clarity_note": "Recomendado: de −2 a +2 dB.",
+        "early": "Sonido temprano",
+        "early_note": "Parte de los primeros 80 ms en todo el sonido.",
+        "strength": "Sonoridad G",
+        "strength_note": "Respecto al sonido directo a 10 m; recomendado más de 0 dB.",
+        "loner": "Reflexión tardía",
+        "loner_note": "La que más destaca después de 100 ms, respecto a la reverberación que aún queda por llegar. Más de 0 dB: eco.",
+        "table": {
+          "wall": "Pared",
+          "counts": "cuenta como"
+        },
+        "walls": {
+          "front": "pared delantera",
+          "near": "lado cercano",
+          "far": "lado lejano",
+          "back": "pared del fondo",
+          "ceiling": "techo"
+        },
+        "kinds": {
+          "early": "temprana",
+          "late": "tardía",
+          "echo": "eco"
+        },
+        "status": {
+          "echo": "Eco: {{wall}}, {{ms}} ms después del sonido directo y más fuerte que toda la reverberación que aún queda por llegar.",
+          "blurred": "Domina la reverberación: la claridad está por debajo de los −2 dB recomendados.",
+          "balanced": "Equilibrado: la claridad está entre −2 y +2 dB, como se recomienda para salas de conciertos.",
+          "clear": "Muy claro: la claridad está por encima de +2 dB. Domina el sonido temprano; la reverberación envuelve menos."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "concerthall": {
+          "albert": {
+            "title": "Royal Albert Hall: bajo 0 dB a partir de 17 m",
+            "setting": "Una sala de 86 650 m³ y 2,4 s de reverberación, asiento a 17 m del escenario.",
+            "reads": "A esta distancia todo el sonido junto es tan fuerte como el directo a 10 m.",
+            "why": "Comprueba la sonoridad en un lugar que Barron nombra para su teoría. Da metros enteros, por eso se admite un 3 %."
+          },
+          "forty": {
+            "title": "0 dB a 40 m de distancia",
+            "setting": "Una sala de 30 000 m³ y 2 s de reverberación, asiento a 40 m del escenario.",
+            "reads": "El límite de Barron para la sonoridad necesaria llega a 0 dB a 40 m.",
+            "why": "Comprueba la caída con la distancia muy atrás. Con una reverberación igual de fuerte en todas partes saldrían 3,3 dB."
+          },
+          "decay": {
+            "title": "10 dB en los primeros 330 ms",
+            "setting": "La primera sala con 2 s de reverberación.",
+            "reads": "Con 2 s de reverberación, cae 10 dB en 330 ms.",
+            "why": "Comprueba lo rápido que baja la reverberación en el dibujo. La fuente redondea, por eso se admite un 2 %."
+          },
+          "clarity": {
+            "title": "Claridad a 20 m de distancia",
+            "setting": "Una sala de 16 000 m³ y 2 s de reverberación, asiento a 20 m del escenario.",
+            "reads": "Sonido temprano entre tardío, como nivel; aquí calculado a mano con las fórmulas de Barron.",
+            "why": "Comprueba que el sonido directo cuenta como temprano. Sin él serían −1,3 dB."
+          },
+          "ceiling": {
+            "title": "El techo responde a los 26 ms",
+            "setting": "Techo 10,5 m por encima de los oídos, asiento a 20 m del escenario.",
+            "reads": "El camino por el techo es tan largo como el recto hasta la imagen especular sobre él; se le resta el camino directo.",
+            "why": "Comprueba la imagen especular. Quien toma la altura una sola vez obtiene 7,5 ms.",
+            "step": "Las fuentes dan la imagen especular y la ley de la reflexión, no este camino. La imagen está 21 m por encima de los oídos. 20 m y 21 m son los lados cortos de un triángulo rectángulo cuyo lado largo mide 29 m. El rodeo es, pues, de 9 m, dividido por 343 m/s."
+          },
+          "ellipse": {
+            "title": "Así de ancha es la elipse",
+            "setting": "Asiento a 20 m del escenario.",
+            "reads": "La mitad de la anchura de la elipse en la que toda reflexión es temprana.",
+            "why": "Comprueba la línea a trazos del dibujo. Quien toma 80 ms como camino entero y no como rodeo obtiene solo 9,4 m.",
+            "step": "El escenario y el asiento son los focos. En la elipse, el camino por el borde es igual de largo en todas partes: 20 m más 343 m/s por 0,08 s. En el punto más ancho las dos mitades son iguales, y Pitágoras da la mitad de la anchura."
+          }
+        }
+      },
+      "symbols": {
+        "concerthall_r": "camino recto del escenario al asiento",
+        "concerthall_T": "tiempo de reverberación",
+        "concerthall_V": "volumen de la sala",
+        "concerthall_G": "sonoridad respecto al sonido directo a 10 m",
+        "concerthall_lg": "logaritmo en base 10",
+        "concerthall_c": "velocidad del sonido, 343 m/s",
+        "concerthall_N": "reverberación que aún queda por llegar",
+        "concerthall_C80": "claridad",
+        "concerthall_d": "sonido directo",
+        "concerthall_er": "reflexiones hasta 80 ms",
+        "concerthall_l": "sonido después de 80 ms",
+        "concerthall_t": "retraso de la reflexión",
+        "concerthall_h": "altura del techo sobre los oídos",
+        "concerthall_b": "mitad de la anchura de la elipse",
+        "concerthall_a": "mitad de la longitud de la elipse"
+      }
+    }
+  }
+}

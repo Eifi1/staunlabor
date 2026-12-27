@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "seawater": {
+      "view_scene": "A litre of salt water under a piston, below it a membrane and a vessel with the fresh water",
+      "view_chart": "The counter-pressure of what remains over the share that is through",
+      "view_price": "Energy for a cubic metre of drinking water from different sources",
+      "scene": {
+        "push": "your pressure",
+        "counter": "counter-pressure",
+        "membrane": "membrane",
+        "sea": "salt water",
+        "fresh": "fresh water"
+      },
+      "chart": {
+        "up": "pressure (bar)",
+        "along": "share that is through",
+        "push": "your pressure",
+        "caption": "The curve shows how hard the remaining water pushes back. The area under it is the least work needed. The area between the curve and the dashed line is the extra cost of pushing at full pressure from the start."
+      },
+      "price": {
+        "surface": "treating river or lake water",
+        "ground": "treating groundwater",
+        "least": "sea: least possible work",
+        "single": "sea: one single pressure, no losses",
+        "exchanger": "sea: with pump and pressure exchanger",
+        "without": "sea: without a pressure exchanger",
+        "whole": "a whole sea water plant, about",
+        "caption": "Energy for a cubic metre of drinking water, in kWh. The top two bars and the lowest are figures from sources; the model works out the four between for 35 g/L of salt and 60 bar. The pale part at the very bottom shows how far the plants differ."
+      },
+      "at": {
+        "sea": "Sea water holds about 35 grams of salt a litre. Many plants press it at 40 to 82 bar against a membrane, a thin skin that lets water through and holds salt back. This is called reverse osmosis.",
+        "page": "Here a litre of salt water stands under a piston. How hard must you push before fresh water comes? And why does the piston stop before all of it is through?"
+      },
+      "play": {
+        "title": "How much pressure does fresh water take?",
+        "hint": "Set the pressure and the salt. The piston sinks until the remaining water pushes back as hard as it does.",
+        "caption": "The dots are the salt. All of it stays above, so what remains gets saltier and saltier. How fast the piston sinks is assumed.",
+        "pressure": "Pressure",
+        "pressure_hint": "Sea water plants work at 40 to 82 bar.",
+        "salt": "Salt in the water",
+        "salt_hint": "The sea has about 35 g/L on average.",
+        "exchanger": "Use the remaining water’s pressure again",
+        "exchanger_hint": "A pressure exchanger hands it on to new salt water. This changes only the plant’s energy, not the piston.",
+        "won_tile": "Fresh water out of the salt water",
+        "brine_tile": "Salt in what remains",
+        "osmotic_tile": "Needed for the first drop",
+        "plant_tile": "Energy of the plant",
+        "least_tile": "Least possible energy",
+        "none": "no fresh water",
+        "status": {
+          "nothing": "This pressure is not enough. The salt water pushes back with {{osmotic}} bar, and no fresh water comes.",
+          "hardly": "The pressure is only just above the {{osmotic}} bar with which the salt water pushes back. Hardly anything comes through.",
+          "reused": "Of 100 litres of salt water, {{litres}} come through as fresh water. In this model each cubic metre of it costs {{energy}} kWh. The least at this yield is {{least}} kWh.",
+          "wasted": "Of 100 litres of salt water, {{litres}} come through as fresh water. The pressure of the rest is wasted. So in this model each cubic metre costs {{energy}} kWh instead of at least {{least}}."
+        }
+      },
+      "sweet": {
+        "answer": "The salt pushes back. Left alone, fresh water moves towards the salt water. To turn that round, one must push harder than this pull: with sea water, 28 bar in the model. And with every litre that goes through, the rest gets saltier and pushes back harder. So when a little over half the water comes through, even a perfect machine needs 1.1 kWh for a cubic metre. That would lift it 410 metres.",
+        "steps": "The rest is engineering. One single pressure from start to end, 60 bar, costs 1.7 kWh, since at the start it is stronger than needed. Pump and pressure exchanger lose some: 2.2. Without a pressure exchanger the pressure of the remaining water is lost: 3.9. Whole plants need about 3 to 5.5 kWh, partly because they treat the water before and after the membrane.",
+        "choice": "Less pressure saves energy but brings less water. With a pressure exchanger, 34.5 bar is the thriftiest in this model, 1.5 kWh. Then only 18 of 100 litres come through: for a cubic metre of fresh water a plant would have to draw in and clean 5.5 cubic metres of sea water instead of 1.9 at 60 bar. Without a pressure exchanger, twice the osmotic pressure is the thriftiest, 56 bar.",
+        "brine": "What remains is brine. At 60 bar it holds 74 g/L, a little over twice the salt of the sea. In the model the pressure alone decides how salty it ends up, no matter how salty the water was before. In the USA most plants must dilute it before it flows into the sea."
+      },
+      "model": {
+        "intro": "When a membrane separates fresh water from salt water, the water moves towards the salt. This is osmosis. The pressure that just stops it is called the osmotic pressure. Push harder, and it runs backwards.",
+        "osmotic": "The osmotic pressure grows with the number of dissolved particles and with the temperature.",
+        "numbers": "The model takes all the salt as table salt, counts 1.9 particles per unit and works at 25 °C. For 35 g/L that gives 28 bar. For sea water, which holds other salts too, about 27 is quoted.",
+        "share": "The salt stays behind in the rest. Once a share Y is through, the rest pushes back harder, and the piston stops when that equals its own pressure.",
+        "share_numbers": "At 60 bar, 53 of 100 litres of sea water come through. Half takes twice the osmotic pressure, 56 bar. No pressure can press all of it through.",
+        "least": "The least work is done by pushing at each moment only as hard as the rest pushes back. That is the area under the curve, divided by the share.",
+        "least_numbers": "36 bar correspond to 1 kWh for each cubic metre. When half comes through, the model gives 1.09 kWh. The US Department of Energy states 1.06, and for any process, also one without a membrane.",
+        "plant": "In a plant a pump puts the water under pressure, and the pressure exchanger hands the remaining water’s pressure on to new sea water. The formula divides what the pump itself must supply by the fresh water won.",
+        "plant_numbers": "The pump turns 80 % of its energy into pressure, the pressure exchanger hands on 95 %; both values come from a study. At 60 bar this gives 2.2 kWh. Without a pressure exchanger its efficiency is nought, and it is 3.9.",
+        "links": "How water moves by itself to where more is dissolved:"
+      },
+      "computed": {
+        "piston": "Pressure, share and energy are ready formulas. There is one for the piston too: it gives the time for each share. The page looks for the share at a given time the other way round, by halving the range again and again.",
+        "course": "The more your pressure exceeds the counter-pressure, the faster the water flows. So the piston gets slower and slower towards the end.",
+        "assumed": "The membrane’s permeability k is assumed. It decides only how fast the piston sinks, neither the share nor the energy. The page skips the last 0.2 % of the way, or the piston would never arrive.",
+        "left_out": "Real membranes let a little salt through, salt piles up at them, and the water rubs in narrow channels. So plants push harder than would be needed here. Very salty brine follows the simple formula only roughly. And only energy is counted: plant, membranes and upkeep cost money too."
+      },
+      "symbols": {
+        "pi0": "osmotic pressure of the salt water at the start",
+        "P": "pressure of the piston or the pump",
+        "Y": "share of the water that is through the membrane",
+        "i": "particles per unit of salt, here 1.9",
+        "c": "salt in the water as an amount of substance",
+        "R": "gas constant",
+        "T": "temperature, here 298 K",
+        "W": "energy of the plant for each cubic metre of fresh water",
+        "exchanger": "share of the pressure the exchanger hands on",
+        "pump": "efficiency of the pump",
+        "Wmin": "least work for each cubic metre of fresh water",
+        "t": "time",
+        "k": "permeability of the membrane for a litre of water"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seawater_pi0": "osmotic pressure of the salt water at the start",
+        "seawater_P": "pressure of the piston or the pump",
+        "seawater_Y": "share of the water that is through the membrane",
+        "seawater_i": "particles per unit of salt, here 1.9",
+        "seawater_c": "salt in the water as an amount of substance",
+        "seawater_R": "gas constant",
+        "seawater_T": "temperature, here 298 K",
+        "seawater_exchanger": "share of the pressure the exchanger hands on",
+        "seawater_pump": "efficiency of the pump",
+        "seawater_W": "energy for each cubic metre of fresh water",
+        "seawater_S": "salt in the remaining water",
+        "seawater_S0": "salt in the water at the start"
+      },
+      "cases": {
+        "seawater": {
+          "osmotic": {
+            "title": "Osmotic pressure of sea water: about 27 bar",
+            "setting": "Water with 35 g/L of salt, the pressure only just too weak.",
+            "reads": "The osmotic pressure to be overcome is given as about 27 bar.",
+            "why": "Tests where the whole reckoning starts. The page gets 28.2 bar, since it takes all the salt as table salt. 5 % is allowed."
+          },
+          "brine": {
+            "title": "Salt in what remains: 70 g/L",
+            "setting": "Water with 35 g/L of salt, at the pressure that brings half through: 56.4 bar.",
+            "reads": "When half comes through as fresh water, the salt in the rest rises from 35 000 to 70 000 parts per million.",
+            "why": "Tests that no salt is lost. The page reads 35 000 parts per million as 35 g/L."
+          },
+          "least": {
+            "title": "Least possible work: 1.06 kWh/m³",
+            "setting": "Water with 35 g/L of salt, at the pressure that brings half through: 56.4 bar.",
+            "reads": "For this yield at 25 °C the US Department of Energy states 1.06 kWh a cubic metre as the lower limit.",
+            "why": "Tests the area under the curve against a calculation with the properties of real sea water. The page gets 1.09. 3 % is allowed."
+          },
+          "single": {
+            "title": "One single pressure: 1.6 kWh/m³",
+            "setting": "Water with 35 g/L of salt, at the pressure that brings half through: 56.4 bar.",
+            "reads": "A study names about 1.6 kWh a cubic metre as the practical limit of reverse osmosis at this yield.",
+            "why": "Tests the step from the least work to a steady pressure. The page gets 1.57. 3 % is allowed, since the source rounds."
+          },
+          "without": {
+            "title": "Plant without a pressure exchanger: 3.81 kWh/m³",
+            "setting": "Water with 34.4 g/L of salt at 56.6 bar, the pressure of the rest unused.",
+            "reads": "A study finds the minimum at a yield of 51 %: 4.0 kWh. Without the cleaning of the sea water, 3.81 remain.",
+            "why": "Tests what it costs to lose the pressure of the rest. The page gets 3.85, partly because its membrane lets no salt through at all. 2 % is allowed.",
+            "step": "For each cubic metre of sea water the study adds 0.095 kWh for cleaning. At a yield of 51 % that is 0.095 / 0.51 = 0.19 kWh for each cubic metre of fresh water. This is taken off 4.0."
+          },
+          "exchanger": {
+            "title": "Plant with a pressure exchanger: 2.09 kWh/m³",
+            "setting": "Water with 34.4 g/L of salt at 55.5 bar, the pressure of the rest used again.",
+            "reads": "The same study names 2.28 kWh at a yield of 50 %. Without the cleaning of the sea water, 2.09 remain.",
+            "why": "Tests the gain from the pressure exchanger, with the study’s efficiencies. The page gets 2.02. The study’s own formula, too, gives less than the study states; it does not say why. 5 % is allowed.",
+            "step": "For each cubic metre of sea water the study adds 0.095 kWh for cleaning. At a yield of 50 % that is 0.19 kWh for each cubic metre of fresh water. This is taken off 2.28."
+          }
+        }
+      }
+    }
+  }
+}

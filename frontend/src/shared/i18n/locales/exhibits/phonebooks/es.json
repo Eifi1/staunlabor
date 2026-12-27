@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "phonebooks": {
+      "at": {
+        "books": "Dos guías telefónicas están intercaladas hoja por hoja, sin cola y sin grapas. Ahora se tira de los dos lomos. No ceden. En un programa de la televisión francesa, dos libros así sostuvieron un coche.",
+        "page": "Aquí ve dos libros de lado. Elija cuántas hojas tienen y sepárelos. Después quite una de cada dos hojas de ambos."
+      },
+      "view_scene": "Dos libros intercalados vistos de lado, con tracción en ambos lomos; encima, una escala de la fuerza con la que se deslizan",
+      "view_sheets": "La fuerza que separa los libros según el número de hojas: sube muy deprisa con todas las hojas y casi nada si falta una de cada dos",
+      "scene": {
+        "person": "una persona, 75 kg",
+        "car": "un coche pequeño, 1000 kg",
+        "tanks": "dos vehículos blindados, 2008",
+        "pull": "Se desliza a {{force}}",
+        "tears": "El papel se rompe antes de que nada se deslice"
+      },
+      "chart": {
+        "whole": "todas las hojas",
+        "thinned": "sin una de cada dos hojas",
+        "tears": "desde aquí se rompe el papel en este modelo",
+        "up": "Fuerza con la que los libros se deslizan",
+        "sheets": "hojas en cada libro"
+      },
+      "play": {
+        "title": "Tirar de los dos lomos",
+        "hint": "Con el botón de inicio separa los libros. La fuerza necesaria es cada vez menor.",
+        "books": "Hojas",
+        "books_whole": "todas",
+        "books_thinned": "falta una de cada dos",
+        "pads": "Dos blocs de notas",
+        "phone": "Dos guías telefónicas",
+        "caption": "Diez hojas dibujadas representan a todas. Una hoja pálida apenas soporta nada, una roja y gruesa se acerca a su límite de rotura y una discontinua lo ha alcanzado. La altura está exagerada para que se vea la inclinación. En la escala, cada cifra es cien veces la anterior; si el papel se rompe primero, queda vacía.",
+        "sheets": "Hojas por libro",
+        "sheets_hint": "Una hoja tiene dos páginas. Una guía de 800 páginas tiene 400 hojas.",
+        "gap_mm": "Distancia del lomo al solapamiento",
+        "gap_mm_hint": "En este tramo las hojas se abren en abanico. Cuanto más corto es, más inclinadas van.",
+        "thickness_mm": "Grosor de una hoja",
+        "thickness_mm_hint": "El papel de copia corriente mide unos 0,1 mm.",
+        "friction": "Coeficiente de rozamiento",
+        "friction_hint": "Papel sobre papel. En los ensayos, 0,73 se ajustó a libros de 100 hojas.",
+        "weight_tile": "peso que cuelga antes de deslizarse",
+        "harder_tile": "tan firme como sin una de cada dos hojas",
+        "inner_tile": "tracción en la hoja más interior",
+        "strength_tile": "una hoja se rompe a",
+        "alpha_tile": "número de amplificación α",
+        "tilt_tile": "inclinación de la hoja exterior",
+        "sheets_tile": "hojas a partir de las que se rompe antes el papel",
+        "torn": "Antes se rompe el papel.",
+        "inner_full": "No soporta más.",
+        "alpha_beyond": "Se midió hasta cerca de 9.",
+        "sheets_none": "nunca: ninguna hoja va inclinada.",
+        "status": {
+          "holds": "Los libros aguantan hasta {{force}}, lo que pesan {{weight}}. Después se deslizan.",
+          "beyond": "Los ensayos no llegaron tan lejos; esto solo está calculado.",
+          "thinned": "Sin una de cada dos hojas bastan {{force}}, lo que pesan {{weight}}.",
+          "tears": "En este modelo el papel se rompe antes de que los libros se deslicen: las hojas interiores tendrían que soportar más de los {{strength}} que aguantan."
+        }
+      },
+      "sweet": {
+        "answer": "La fuerza que aprieta las hojas viene del propio tirón. Entre las hojas de un libro están las del otro; por eso, en el solapamiento necesitan el doble de sitio que en el lomo. Se separan inclinadas, y quien tira del lomo tira de las exteriores contra las interiores. Más tracción significa más presión, y más presión, más rozamiento.",
+        "thinned": "La prueba: quite una de cada dos hojas de ambos libros. Ahora cada hoja del otro libro tiene su sitio, nada tiene que abrirse y ninguna hoja va inclinada. De los 485 N de los libros del principio de la página queda en este modelo medio newton. No se debe a que haya la mitad de hojas: 50 hojas que tienen que abrirse aguantan 1,9 N.",
+        "caption": "La fuerza con la que se deslizan libros con su papel y su distancia. El anillo es su libro; falta si su papel se rompe o si tiene más de 200 hojas. Cada cifra de la escala es cien veces la de abajo.",
+        "sheets": "Lo que más importa es el número de hojas, porque cuenta al cuadrado. En este modelo 100 hojas aguantan lo que pesan 49 kg; 120 hojas, unos 1230 kg, un coche pequeño. Eso va más allá de los ensayos, y a partir de 121 hojas aquí se rompe el papel. Con 200 mm de distancia, 200 hojas aguantan 4600 veces más que 20.",
+        "middle": "De fuera hacia dentro, la tracción crece de hoja en hoja. Fuera es una centésima de newton; en el centro de los libros del principio de la página, 14,8 N.",
+        "apart": "En cuanto los libros se deslizan, resulta cada vez más fácil. La distancia crece y las hojas van menos inclinadas: a 50 mm hacen falta 485 N, a 100 mm solo 18 N y a 200 mm 3,8 N.",
+        "tanks": "Las guías telefónicas no son inseparables. En el programa estadounidense «MythBusters», en 2008, dos libros de 800 páginas resistieron a dos coches. Después, un tanque ligero y un transporte blindado los separaron con unos 36 kN, aunque no hoja por hoja; así lo cuenta Wikipedia. El artículo que sigue esta página escribe, en cambio, que fracasaron incluso dos tanques. Repartidos por igual entre 400 hojas, 36 kN serían 89 N por hoja. Cómo ceden al final esos libros, el modelo no lo dice."
+      },
+      "model": {
+        "intro": "El rozamiento es mayor cuanto más se aprietan dos superficies; cuánto mayor lo dice el coeficiente de rozamiento μ. Se podría pensar que aquí aprieta el peso del papel. Pero los libros aguantan igual de pie que tumbados. Tiene que apretar otra cosa.",
+        "step": "Si se cuentan las hojas desde el centro hacia fuera, la n-ésima está desplazada n grosores de hoja. Por eso su tracción aprieta hacia dentro con la parte n·ε/d. Dos caras y dos libros dan cuatro veces rozamiento: tanto más que de la hoja siguiente hacia fuera se puede tirar de esta.",
+        "smooth": "Cada hoja amplifica, pues, lo que viene de la hoja más exterior. Con muchas hojas se pueden suavizar los escalones. La regla se convierte entonces en una ecuación diferencial de primer orden, y la tracción de todas las hojas juntas cabe en una fórmula.",
+        "whole": "La fuerza con la que se deslizan ambos libros. Todo depende del número de amplificación α: si es casi cero, todas las hojas soportan igual de poco; con él, la fuerza crece casi exponencialmente.",
+        "measured": "Alarcón y sus coautores lo midieron en 2016 con libros de 24 a 200 hojas. Con un coeficiente de rozamiento ajustado en cada ensayo, las curvas cayeron en lo esencial sobre una sola; con fuerzas muy pequeñas se apartaron de ella. De 24 a 200 hojas, la fuerza se multiplicó por unas diez mil. Los autores llaman a α el número de Hércules.",
+        "link_capstan": "También una cuerda amplifica el rozamiento, vuelta a vuelta:",
+        "link_knots": "Y un nudo se aprieta a sí mismo:"
+      },
+      "computed": {
+        "how": "La página calcula con fórmulas, sin pasos de tiempo. Al separar los libros solo crece la distancia, de modo uniforme, 30 mm por segundo; el ritmo está elegido y no cambia la fuerza. El ancho de 12 cm, el grosor de 0,10 mm, el coeficiente de rozamiento 0,73 y la centésima de newton en la hoja exterior son valores del artículo.",
+        "tears": "A partir de tantas hojas, la más interior se rompe antes de que los libros se deslicen. Deducido: se iguala la tracción del centro a la fuerza que aguanta una hoja.",
+        "paper": "Una hoja de 0,10 mm de grosor y 12 cm de ancho aguanta aquí 417 N, lo que pesan algo más de 42 kg. Es lo mínimo que la imprenta del Gobierno de Estados Unidos exige al papel en bobina de 74 g/m² en el sentido de la fibra. Para hojas más finas o más gruesas, la página lo ajusta en proporción. Las guías telefónicas tienen 400 hojas de 0,05 mm; ese grosor es un supuesto.",
+        "smooth": "Suavizar tiene su precio donde las hojas van muy inclinadas. Sumados hoja por hoja, los libros del principio de la página dan 925 N en lugar de 485. Con 200 mm de distancia la diferencia es menor de medio por ciento. El coeficiente 0,73 se ajustó a la fórmula suavizada y por eso va con ella.",
+        "left_out": "No se tiene en cuenta que el papel roza más con poca carga, los tirones al deslizarse, que en libros gruesos las hojas exteriores se solapan menos que las interiores, ni lo que ocurre cuando se ha roto la primera hoja. Los autores explicaron primero la centésima de newton exterior por la rigidez del papel; un trabajo posterior del mismo grupo lo descarta y supone que las dos hojas más exteriores se adhieren entre sí."
+      },
+      "symbols": {
+        "Tn": "tracción en la hoja n-ésima",
+        "mu": "coeficiente de rozamiento de papel sobre papel",
+        "n": "número de la hoja, del centro hacia fuera",
+        "eps": "grosor de una hoja",
+        "d": "distancia del lomo al solapamiento",
+        "F": "fuerza con la que los libros se deslizan",
+        "M": "mitad del número de hojas de un libro",
+        "Tstar": "tracción en la hoja más exterior, 0,01",
+        "alpha": "número de amplificación",
+        "erf": "función error, aquí entre 0 y 1",
+        "NR": "hojas por libro a partir de las que se rompe el papel",
+        "S": "fuerza con la que se rompe una hoja",
+        "T1": "tracción en la hoja más interior"
+      }
+    },
+    "checks": {
+      "cases": {
+        "phonebooks": {
+          "number": {
+            "title": "El número de amplificación es 7,3",
+            "setting": "100 hojas de 0,10 mm, distancia 50 mm, coeficiente de rozamiento 0,73.",
+            "reads": "«número de amplificación α».",
+            "why": "Comprueba que la mitad del número de hojas entra al cuadrado."
+          },
+          "whole": {
+            "title": "La fuerza total es de 485 N",
+            "setting": "Los mismos libros.",
+            "reads": "«Se desliza a», en el dibujo.",
+            "why": "Comprueba la fórmula cerrada con la suma sobre 20 000 franjas estrechas."
+          },
+          "summed": {
+            "title": "Contando hoja por hoja sale lo mismo",
+            "setting": "Los mismos libros, distancia 200 mm.",
+            "reads": "«Se desliza a», en el dibujo, 3,8 N.",
+            "why": "Comprueba el suavizado con la regla de hoja en hoja. Se admite medio por ciento, porque 50 escalones no son una curva lisa."
+          },
+          "thinned": {
+            "title": "Sin una de cada dos hojas queda medio newton",
+            "setting": "Los mismos libros, sin una de cada dos hojas.",
+            "reads": "«Se desliza a», en el dibujo.",
+            "why": "Comprueba que sin inclinación nada se amplifica: 50 hojas de 0,01 N cada una."
+          },
+          "middle": {
+            "title": "La hoja más interior soporta 14,8 N",
+            "setting": "100 hojas de 0,10 mm, distancia 50 mm, coeficiente de rozamiento 0,73.",
+            "reads": "«tracción en la hoja más interior».",
+            "why": "Comprueba cómo se reparte la tracción entre las hojas.",
+            "step": "En el centro z = 0, y T* · exp(α(1 − z²)) pasa a ser T* · exp(α), es decir, 0,01 N · exp(7,3) = 14,8 N."
+          },
+          "tears": {
+            "title": "A partir de 121 hojas se rompe antes el papel",
+            "setting": "Hojas de 0,10 mm, distancia 50 mm, coeficiente de rozamiento 0,73.",
+            "reads": "«hojas a partir de las que se rompe antes el papel».",
+            "why": "Comprueba el límite en que la hoja más interior alcanza su fuerza de rotura.",
+            "step": "9,0 kg por pulgada son 417 N en 12 cm de ancho. T* · exp(α) los alcanza con α = ln(41 700) = 10,64. De α = 2 · 0,73 · 0,1 · M²/50 resulta M = 60,4, es decir, 120,7 hojas."
+          }
+        }
+      },
+      "symbols": {
+        "phonebooks_alpha": "número de amplificación",
+        "phonebooks_mu": "coeficiente de rozamiento de papel sobre papel",
+        "phonebooks_eps": "grosor de una hoja",
+        "phonebooks_M": "mitad del número de hojas de un libro",
+        "phonebooks_d": "distancia del lomo al solapamiento",
+        "phonebooks_Tstar": "tracción en la hoja más exterior, 0,01",
+        "phonebooks_F": "fuerza con la que los libros se deslizan",
+        "phonebooks_z": "lugar de la hoja, 0 en el centro, 1 fuera",
+        "phonebooks_Tn": "tracción en la hoja n-ésima",
+        "phonebooks_n": "número de la hoja, del centro hacia fuera",
+        "phonebooks_T1": "tracción en la hoja más interior",
+        "phonebooks_NR": "hojas por libro a partir de las que se rompe el papel",
+        "phonebooks_S": "fuerza con la que se rompe una hoja"
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "soliton": {
+      "at": {
+        "russell": "Nell’agosto del 1834, sull’Union Canal presso Edimburgo, John Scott Russell osservava una barca tirata da due cavalli. La barca si fermò di colpo, l’acqua no: una gobba liscia si staccò dalla prua e proseguì da sola, lunga circa 9 m e alta da 30 a 46 cm. Russell la seguì a cavallo per uno o due miglia.",
+        "ride": "Qui l’onda corre sullo schermo e Lei le cavalca accanto. La lasci correre da sola, o ne mandi una alta dietro a una bassa."
+      },
+      "view_two": "Due gobbe d’acqua nel canale, una alta e una bassa",
+      "view_alone": "Una sola gobba d’acqua nel canale",
+      "view_spread": "Una gobba d’acqua che si disperde soltanto",
+      "view_steep": "Una gobba d’acqua che si fa soltanto più ripida",
+      "view_rows": "La stessa corsa in 13 immagini, una sotto l’altra",
+      "view_heights": "Tre onde di altezza diversa dopo 20 secondi",
+      "play": {
+        "title": "A cavallo accanto all’onda",
+        "hint": "Scelga che cosa corre e cambi il canale e le altezze. Ogni modifica fa ricominciare la corsa.",
+        "kind": "Che cosa corre",
+        "kinds": {
+          "two": "Due onde",
+          "alone": "Un’onda",
+          "spread": "Solo dispersione",
+          "steep": "Solo irripidimento"
+        },
+        "to_meeting": "All’incontro",
+        "height": "Altezza dell’onda alta",
+        "height_one": "Altezza dell’onda",
+        "height_hint": "L’onda di Russell era alta da un piede a un piede e mezzo, cioè da 30 a 46 cm.",
+        "share": "Altezza della bassa, a confronto",
+        "share_hint": "Nell’istante dell’incontro c’è una sola cresta sotto un terzo, due sopra. Da circa il 40 % in poi sono due per tutto il tempo.",
+        "depth": "Profondità del canale",
+        "depth_hint": "Russell qui non dice quanto fosse profondo il suo canale. Con 1,2 m un’onda di 40 cm corre veloce come la sua.",
+        "caption": "Lei cavalca accanto: l’onda avanza anche quando sembra ferma. Le altezze sono molto esagerate; il fondo del canale sta ben sotto il bordo dell’immagine. Il tempo scorre più in fretta o più lentamente che nella realtà.",
+        "dashed": "Tratteggiata: l’onda in cui i due effetti agiscono insieme.",
+        "clock": "dopo {{t}}, a {{d}}",
+        "wave_tile": "Onda solitaria di {{h}} cm",
+        "length_note": "lunga {{m}} m a mezza altezza",
+        "time_tile": "Durata della corsa",
+        "ride_tile": "Lunghezza della corsa",
+        "status": {
+          "one_crest": "L’onda alta guadagna {{gain}} m ogni secondo. All’incontro l’acqua è alta {{meet}} cm, non {{sum}} cm. Poi entrambe sono alte come prima, l’alta {{jump}} m più avanti e la bassa {{back}} m più indietro di dove sarebbero senza l’incontro.",
+          "two_crests": "L’onda alta guadagna {{gain}} m ogni secondo. Nell’istante dell’incontro ci sono due creste, e proprio in mezzo l’acqua è alta {{meet}} cm. Poi entrambe sono alte come prima, l’alta {{jump}} m più avanti e la bassa {{back}} m più indietro di dove sarebbero senza l’incontro.",
+          "alone": "In questo modello senza attrito, dopo {{d}} l’onda è alta e lunga esattamente come all’inizio: {{h}} cm di altezza, a {{v}} km/h.",
+          "spread": "Senza l’irripidimento la gobba si disperde: dopo {{t}} è alta ancora {{h}} cm invece di {{h0}} cm, e piccole onde la seguono.",
+          "steep": "Senza la dispersione il fronte si fa sempre più ripido: dopo {{t}} e {{d}} è verticale. Il modello non va oltre."
+        }
+      },
+      "chart": {
+        "caption": "La stessa corsa in 13 istanti, dall’alto in basso. A colori, l’istante più vicino all’immagine qui sopra.",
+        "paths": "Tratteggiato: il percorso che ogni cresta farebbe senza l’incontro. Dopo, le creste si trovano a lato."
+      },
+      "model": {
+        "answer": "Sì, in questo modello: una gobba sola, della forma giusta, corre fin dove arriva il canale, senza diventare né più bassa né più lunga. Nell’acqua vera l’attrito la consuma. L’onda di Russell perse a poco a poco altezza, e dopo uno o due miglia egli la perse nelle curve del canale.",
+        "two_effects": "Due effetti tirano ogni gobba d’acqua. L’acqua alta corre più veloce di quella bassa: la cresta raggiunge il piede davanti a sé, e il fronte si fa più ripido. E ogni gobba è composta di onde lunghe e corte. Le corte sono più lente e restano indietro: la gobba si disperde. Proprio questi due effetti stanno nell’equazione di Korteweg e de Vries del 1895:",
+        "kdv": "Il terzo termine rende la gobba più ripida, il quarto la disperde. I primi due da soli lascerebbero correre qualsiasi forma alla velocità c₀.",
+        "shape": "Con questa forma i due effetti si compensano ovunque. L’altezza fissa la larghezza Δ: più l’onda è alta, più è stretta.",
+        "speed": "Più l’onda è alta, più corre veloce. Con 1,2 m di profondità e 40 cm di altezza sono 4,0 m/s o 14,4 km/h. Russell stimò otto o nove miglia all’ora, da 13 a 14 km/h. Qui la profondità è scelta in modo che torni.",
+        "meeting": "Perciò un’onda alta ne raggiunge una bassa. Le comuni onde basse si attraversano e le loro altezze si sommano. Qui no: quando 40 cm incontrano 12 cm, l’acqua è alta solo 28 cm, la differenza invece della somma. Poi si separano, ognuna con l’altezza e la forma di prima. Resta soltanto uno spostamento:",
+        "shift": "Dopo, l’onda alta è più avanti di δ₁ e la bassa più indietro di δ₂, rispetto a una corsa senza incontro. Qui sono 3,0 m e 5,4 m.",
+        "real": "Nell’acqua vera questo vale solo quasi: due onde simili escono dall’incontro con altezze leggermente cambiate, e resta indietro qualche increspatura.",
+        "fpu": "Il nome solitone è del 1965. Norman Zabusky e Martin Kruskal trovarono queste onde con il calcolo, sulle tracce di un enigma su una catena di masse e molle. Quell’enigma lo mostra",
+        "tsunami": "Un’onda così lunga che la dispersione quasi non conta la mostra"
+      },
+      "computed": {
+        "exact": "Qui non si calcola passo per passo. Per due onde l’equazione ha una soluzione esatta, scritta a partire dal luogo e dall’istante dell’incontro:",
+        "pair": "Molto prima e molto dopo l’incontro ne restano due onde separate della forma vista sopra.",
+        "spread_intro": "«Solo dispersione» tralascia il terzo termine dell’equazione. Allora ogni lunghezza d’onda corre per conto suo, e la gobba è in ogni istante la loro somma:",
+        "spread": "La somma comprende 400 onde. Dopo 67 secondi, dei 40 cm ne restano 17 cm.",
+        "steep": "«Solo irripidimento» tralascia il quarto termine. Allora ogni altezza corre alla propria velocità, c₀·(1 + 3η/2h). Già dopo 1,8 secondi il fronte dell’onda alta 40 cm è verticale.",
+        "left_out": "Sono tralasciati l’attrito, le rive e le curve del canale. L’equazione vale per onde basse rispetto alla profondità, e lunghe. Le onde molto alte si frangono, cosa che essa non conosce. La regola dello stesso Russell per la velocità differisce dell’uno per cento con 40 cm su 1,2 m."
+      },
+      "sweet": {
+        "trick": "L’onda resta unita perché due effetti si compensano. Da solo, l’irripidimento la farebbe rovesciare; da sola, la dispersione la farebbe sparire. Quale sia più forte dipende dalla larghezza: se una gobba è troppo larga per la sua altezza, prevale l’irripidimento. Se è troppo stretta, la dispersione. In mezzo sta l’unica larghezza in cui nessuno dei due vince.",
+        "heights": "Così a ogni altezza corrispondono esattamente una larghezza e una velocità. Un’onda di 40 cm è lunga 4,2 m a mezza altezza e corre a 14,4 km/h; una di 10 cm è lunga il doppio e corre a 12,9 km/h.",
+        "caption": "Tre onde nel canale profondo 1,2 m, 20 secondi dopo la partenza comune: altezza, velocità, lunghezza a mezza altezza. La linea tratteggiata corre a c₀, la velocità delle onde lunghe e molto basse, 12,4 km/h."
+      },
+      "symbols": {
+        "eta": "altezza dell’acqua sopra il livello a riposo",
+        "x": "posizione lungo il canale",
+        "t": "tempo",
+        "c0": "velocità delle onde lunghe e molto basse, √(g·h)",
+        "h": "profondità del canale",
+        "H": "altezza dell’onda",
+        "D": "larghezza: dalla cresta fin dove resta il 42 % dell’altezza",
+        "c": "velocità dell’onda",
+        "D1": "larghezza dell’onda alta",
+        "D2": "larghezza dell’onda bassa",
+        "d1": "vantaggio dell’onda alta dopo l’incontro",
+        "d2": "ritardo dell’onda bassa dopo l’incontro",
+        "s": "somma delle larghezze diviso la loro differenza",
+        "theta": "distanza da dove sarebbero l’onda alta (1) e la bassa (2) se si incontrassero senza spostarsi, nelle loro larghezze",
+        "q": "conta le onde: q grande sono onde corte",
+        "Y": "distanza da un punto che corre a c₀, in larghezze dell’onda",
+        "T": "tempo, contato in Δ³ diviso c₀h²/6"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "soliton_x": "posizione lungo il canale",
+        "soliton_c0": "velocità delle onde lunghe e molto basse, √(g·h)",
+        "soliton_h": "profondità del canale",
+        "soliton_H": "altezza dell’onda",
+        "soliton_D": "larghezza: dalla cresta fin dove resta il 42 % dell’altezza",
+        "soliton_c": "velocità dell’onda",
+        "soliton_D1": "larghezza dell’onda alta",
+        "soliton_D2": "larghezza dell’onda bassa",
+        "soliton_d1": "vantaggio dell’onda alta dopo l’incontro",
+        "soliton_g": "accelerazione di gravità, 9,81",
+        "soliton_L": "lunghezza a mezza altezza",
+        "soliton_bend": "curvatura della superficie sulla cresta",
+        "soliton_eta": "altezza dell’acqua nel punto dell’incontro",
+        "soliton_F": "determinante della soluzione per due onde, con le sue derivate rispetto a x",
+        "soliton_tb": "tempo finché il fronte è verticale",
+        "soliton_f": "quanto più veloce di c₀ corre all’inizio l’acqua in x"
+      },
+      "cases": {
+        "soliton": {
+          "russell": {
+            "title": "La regola dello stesso Russell",
+            "setting": "Un’onda alta 40 cm nel canale profondo 1,2 m.",
+            "reads": "Secondo la regola di Russell l’onda corre a √(g·(h + H)), cioè 3,96 m/s.",
+            "why": "Verifica la velocità con una regola nata da esperimenti, non dall’equazione. Le due coincidono esattamente solo per onde basse. Qui le separa l’uno per cento; è ammesso l’1,2 per cento."
+          },
+          "length": {
+            "title": "Lunga quanto vuole l’equazione",
+            "setting": "Un’onda alta 40 cm nel canale profondo 1,2 m.",
+            "reads": "La larghezza Δ è di 2,4 m, l’onda è lunga 4,23 m a mezza altezza.",
+            "why": "Verifica che altezza e profondità insieme fissino la lunghezza."
+          },
+          "balance": {
+            "title": "L’equilibrio sulla cresta",
+            "setting": "Un’onda alta 40 cm nel canale profondo 1,2 m.",
+            "reads": "Dall’equazione, letta sulla cresta, segue una velocità di 4,003 m/s.",
+            "why": "Verifica la velocità con l’equazione stessa: l’irripidimento accelera la cresta, la dispersione la frena.",
+            "step": "Per una forma che corre a c, l’equazione si può sommare una volta lungo x: (c₀ − c)·η + (3c₀/4h)·η² + (c₀h²/6)·η″ = 0. Sulla cresta η = H e η″ = −2H/Δ². Risolvendo per c si ottiene la formula."
+          },
+          "meeting": {
+            "title": "Differenza invece di somma",
+            "setting": "Due onde, alte 40 cm e 12 cm, nel canale profondo 1,2 m.",
+            "reads": "La soluzione per due onde dà 0,28 m nel punto dell’incontro, non 0,52 m.",
+            "why": "Verifica la soluzione disegnata, nel suo istante più delicato, con un altro modo di scrivere la stessa soluzione.",
+            "step": "Wikipedia scrive la soluzione come determinante. Per due onde che si incontrano in x = 0 è F = 1 + s·e^(−2x/Δ₁) + s·e^(−2x/Δ₂) + e^(−2x/Δ₁ − 2x/Δ₂) con s = (Δ₂ + Δ₁)/(Δ₂ − Δ₁). Derivata due volte rispetto a x e convertita in metri, resta la differenza delle altezze."
+          },
+          "jump": {
+            "title": "Il salto in avanti",
+            "setting": "Due onde, alte 40 cm e 12 cm, nel canale profondo 1,2 m.",
+            "reads": "Dopo l’incontro l’onda alta è 2,95 m più avanti che senza.",
+            "why": "Verifica l’unica cosa che resta dell’incontro.",
+            "step": "La fonte calcola senza unità, con η₁ e η₂. In metri sono 1/Δ₁ e 1/Δ₂, qui con 2,4 m e 4,38 m. Sostituendo si ottiene la formula."
+          },
+          "breaking": {
+            "title": "Quando il fronte è verticale",
+            "setting": "Solo irripidimento, 40 cm di altezza, nel canale profondo 1,2 m.",
+            "reads": "Il fronte è verticale dopo 1,82 secondi.",
+            "why": "Verifica quanto in fretta l’irripidimento da solo distruggerebbe l’onda.",
+            "step": "Senza il quarto termine, (3c₀/2h)·η è una grandezza u che segue l’equazione di Burgers senza viscosità, vista da un punto che corre a c₀. Il suo tempo fino al fronte verticale è −1 diviso la pendenza discendente più forte. Questa si cerca in 20 000 punti dell’onda."
+          }
+        }
+      }
+    }
+  }
+}

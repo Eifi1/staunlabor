@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "dtmf": {
+      "at": {
+        "keys": "Chi preme i tasti di un telefono sente per ognuno un suono diverso. Sono sempre due toni insieme: la riga del tasto decide quello grave, la colonna quello acuto. La centrale, all’altro capo della linea, riceve solo questo suono. Da lì deve riconoscere il tasto.",
+        "try": "Prema un tasto. All’inizio il rumore sulla linea è forte quanto i toni, e nella curva i toni si vedono appena. Aumenti ancora il rumore e lasci ascoltare la centrale per meno o più tempo."
+      },
+      "view_scene": "In alto a sinistra la tastiera con il tasto premuto e le sue due frequenze, in alto a destra il segnale sulla linea, in basso sette barre per i sette filtri e il tasto che indicano.",
+      "view_trick": "Tre curve su 30 millisecondi mentre suona un tono di 697 Hz: la somma del filtro giusto sale dritta, quella del vicino sale e torna a zero, quella del filtro lontano resta piccola.",
+      "view": {
+        "phone": "Il telefono",
+        "line": "Sulla linea: {{ms}} ms",
+        "filters": "Che cosa indicano i sette filtri",
+        "rows": "righe, Hz",
+        "columns": "colonne, Hz",
+        "heard": "centrale"
+      },
+      "trick": {
+        "axis": "somma del filtro",
+        "same": "filtro da 697 Hz: è quello del tono",
+        "near": "filtro da 770 Hz: il vicino più prossimo",
+        "far": "filtro da 1209 Hz: lontano",
+        "caption": "Un tono di 697 Hz senza rumore: come crescono nel tempo le somme di tre filtri. La verticale tratteggiata sta dove il vicino torna a zero per la prima volta."
+      },
+      "play": {
+        "title": "Prema un tasto",
+        "hint": "La centrale conosce solo ciò che arriva dalla linea. Ascolta per millesimi di secondo; il disegno li allunga a due secondi.",
+        "keys": "Tasti del telefono",
+        "key": "Tasto {{key}}",
+        "again": "Premi ancora",
+        "dice": "Altro rumore",
+        "noise": "Rumore rispetto ai toni",
+        "noise_hint": "0 dB: forte quanto i due toni insieme. 10 dB: dieci volte la potenza.",
+        "listen": "Tempo di ascolto",
+        "listen_hint": "Il segno sta a 25,6 ms, 205 campioni, come in un esempio di MathWorks.",
+        "off": "Telefono stonato di",
+        "off_hint": "Entrambi i toni insieme. La norma europea ammette l’1,5 % in più o in meno (segni).",
+        "twist": "Tono acuto più forte di",
+        "twist_hint": "I livelli nominali della norma europea distano 2 dB (segno).",
+        "sound_hint": "Abbassi prima il volume. Ogni pressione suona allora per un momento, con il rumore della linea. Nessun tasto viene salvato o inviato.",
+        "caption": "In alto a destra i campioni che arrivano. In basso ciò che indica ogni filtro, a colori il più forte di ogni gruppo. Nessun altro del gruppo può superare la linea tratteggiata. Le barre molto alte sono tagliate in alto.",
+        "right_tile": "Capiti",
+        "unsure_tile": "Non decisi",
+        "wrong_tile": "Scambiati",
+        "of": "su {{n}} pressioni",
+        "neighbour_tile": "Un filtro a 73 Hz sente",
+        "kept_tile": "Resta del tono acuto",
+        "noise_tile": "Rumore in un filtro",
+        "status": {
+          "listening": "La centrale sta ascoltando.",
+          "right": "La centrale ha riconosciuto il tasto {{key}}.",
+          "wrong": "Scambiato: il tasto era {{key}}, la centrale lo prende per {{named}}.",
+          "faint": "Nessuna decisione: per almeno uno dei due toni tutti i filtri del gruppo indicano troppo poco.",
+          "rival": "Nessuna decisione: il secondo filtro di un gruppo indica il {{share}} % del più forte; è ammessa la metà."
+        }
+      },
+      "sweet": {
+        "answer": "Dai due toni. La centrale fa sette domande semplici: quanto c’è di 697 Hz, quanto di 770 Hz e così via? La risposta più forte delle righe e la più forte delle colonne indicano il tasto. Il trucco sta nei filtri: ognuno somma i campioni della linea a tempo con la propria frequenza.",
+        "sum": "Se il tono è quello giusto, tutti i contributi vanno nella stessa direzione e la somma continua a crescere. Se dista 73 Hz, la somma gira in tondo e dopo 13,7 ms è di nuovo a zero. Il rumore non tiene il tempo: spinge ora in un verso, ora nell’altro, e avanza solo lentamente.",
+        "long": "Per questo ascoltare a lungo aiuta contro il rumore. Se è dieci volte più forte dei toni, nel modello la centrale riconosce il 5 in 20 pressioni su 100 dopo 25,6 ms, e in 88 dopo 100 ms. Ma troppo a lungo non va bene: se il telefono suona l’1,5 % troppo acuto, il tono acuto del 5 va fuori tempo, e dopo 50 ms il suo filtro non indica quasi più nulla. Il tempo deve essere abbastanza lungo da separare i vicini e abbastanza breve da perdonare i piccoli errori."
+      },
+      "model": {
+        "intro": "La tastiera è una tabella di quattro righe e tre colonne. Così bastano {{pitches}} frequenze per {{keys}} tasti. Se ne preme uno, e alla centrale arrivano i suoi due toni e il rumore della linea.",
+        "line": "Arrivano 8000 numeri al secondo: due toni sinusoidali, il cui inizio è deciso dal caso, e rumore.",
+        "line_note": "Insieme i due toni hanno potenza 1. Quello acuto è all’inizio 2 dB più forte, come nella norma europea. Già L. Schenker, che descrisse il codice nel 1960, lo voleva più forte, perché le linee attenuano di più i toni acuti.",
+        "goertzel": "Il filtro di Goertzel, del 1958: ogni nuovo campione si combina con gli ultimi due valori intermedi, con una sola moltiplicazione.",
+        "strength": "Dopo N campioni gli ultimi due valori intermedi dicono quanto era presente la frequenza f. S vale circa l’ampiezza del tono.",
+        "decision": "La centrale della pagina prende il filtro più forte di ogni gruppo. Decide solo se questo indica almeno 0,25 e nessun altro del gruppo più della metà. La metà del più forte è anche la soglia in un esempio del produttore di chip STMicroelectronics, lì su tutti i filtri insieme. Lo 0,25 l’ha scelto la pagina. I ricevitori veri controllano di più, già quello di Schenker: per esempio se suonano anche altri toni.",
+        "leak": "Ecco quanto indica un filtro per un tono che dista Δ, rispetto a uno che coincide. È zero per la prima volta dopo il tempo 1/Δ.",
+        "leak_numbers": "I vicini più stretti, 697 e 770 Hz, distano 73 Hz; 1/Δ è quindi 13,7 ms. Dopo 6 ms il filtro sbagliato indica ancora il 71 % di quello giusto, dopo 25,6 ms il 7 %.",
+        "noise": "Ecco quanto indica un filtro per il solo rumore, in media quadratica. Ascoltare quattro volte più a lungo lo dimezza.",
+        "noise_numbers": "Se il rumore è forte quanto i toni (σ = 1), dopo 25,6 ms è 0,14. I toni hanno ampiezze di 0,88 e 1,11. Con dieci volte la potenza di rumore è 0,44, e dopo 100 ms ancora 0,22.",
+        "pairs": "Anche le frequenze sono scelte con cura. In ogni gruppo salgono dall’una all’altra nel rapporto di 21 a 19, del 10,5 %. Così i due toni di nessun tasto formano un rapporto molto semplice come 1 : 2 o 3 : 4. Il caso più stretto è il tasto *, a 2,8 % da 4 : 5. Il motivo è la voce: le parziali di una vocale stanno in questi rapporti, e la centrale non deve scambiarle per un tasto. Non esclude ogni confusione, scrisse Schenker.",
+        "history": "Prima dei toni, il disco combinatore interrompeva la corrente nella linea, e questo funzionava solo su fili continui. I toni passano anche attraverso gli amplificatori e via radio. L’articolo di Schenker uscì nel 1960; nel 1963 il primo telefono a tasti arrivò al pubblico negli USA. La sua colonna più grave, 1094 Hz, non è più nella norma di oggi. C’è invece una quarta da 1633 Hz per i segni da A a D, che ai telefoni comuni manca.",
+        "to_sampling": "Perché 8000 numeri al secondo bastano per toni così:",
+        "to_cochlea": "Anche l’orecchio ordina i suoni per altezza:"
+      },
+      "computed": {
+        "steps": "Non c’è un’equazione differenziale da risolvere. La pagina sorteggia il rumore, somma i due toni e fa passare ognuno degli N campioni per sette filtri. Il calcolo di Goertzel dà lo stesso della somma diretta:",
+        "sum": "Ogni campione per il coseno e il seno della frequenza cercata, tutto sommato. Per una frequenza adatta è un termine della trasformata di Fourier. A Goertzel basta un solo coseno.",
+        "hundred": "Per il conteggio la pagina preme lo stesso tasto cento volte, ogni volta con altro rumore e un altro inizio dei toni. La pressione disegnata è la prima. Con altro rumore il numero può cambiare un po’.",
+        "left_out": "Sono tralasciati le distorsioni della linea, il segnale di linea libera, la voce e quanto altro controllano i ricevitori veri. Il rumore della pagina contiene in ugual misura tutte le frequenze fino a 4000 Hz."
+      },
+      "symbols": {
+        "x": "campione numero n sulla linea",
+        "n": "numero del campione, da 0",
+        "a": "ampiezza del tono grave e dell’acuto",
+        "f12": "frequenza della riga e della colonna",
+        "fs": "campioni al secondo, 8000",
+        "phi": "inizio dei due toni, casuale",
+        "sigma": "forza del rumore, media quadratica",
+        "z": "numero casuale, normale con deviazione 1",
+        "s": "valore intermedio del filtro dopo il campione n",
+        "omega": "angolo di cui ruota l’oscillazione f a ogni campione",
+        "f": "frequenza cercata dal filtro",
+        "P": "potenza della frequenza f negli N campioni",
+        "N": "numero di campioni che la centrale attende",
+        "S": "ciò che indica il filtro, l’ampiezza del tono",
+        "D": "quota che un filtro indica di un tono accanto",
+        "Delta": "distanza del tono dalla frequenza del filtro",
+        "Ssigma": "ciò che indica un filtro per il solo rumore",
+        "i": "unità immaginaria, i² = −1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dtmf_S": "ciò che indica il filtro, l’ampiezza del tono",
+        "dtmf_x": "campione numero n sulla linea",
+        "dtmf_N": "numero di campioni che la centrale attende",
+        "dtmf_fs": "campioni al secondo, 8000",
+        "dtmf_f": "frequenza cercata dal filtro",
+        "dtmf_omega": "angolo di cui ruota l’oscillazione f a ogni campione",
+        "dtmf_a": "ampiezza del tono grave e dell’acuto",
+        "dtmf_Delta": "distanza del tono dalla frequenza del filtro",
+        "dtmf_D": "quota che un filtro indica di un tono accanto",
+        "dtmf_Ssigma": "ciò che indica un filtro per il solo rumore",
+        "dtmf_sigma": "forza del rumore, media quadratica",
+        "dtmf_f1": "frequenza della prima riga",
+        "dtmf_f2": "frequenza della seconda riga",
+        "dtmf_L": "livello nominale del tono grave e dell’acuto",
+        "dtmf_t": "tempo finché il filtro vicino non indica più nulla"
+      },
+      "cases": {
+        "dtmf": {
+          "step": {
+            "title": "La seconda riga: 770 Hz",
+            "setting": "Tasto 4.",
+            "reads": "Schenker, 1960: in ogni gruppo ogni frequenza sta alla successiva nel rapporto fisso di 21 : 19, da 697 Hz.",
+            "why": "Controlla che i toni della pagina seguano il piano. Questo dà 770,37 Hz; sono stati fissati 770 Hz."
+          },
+          "sum": {
+            "title": "Il filtro da 770 Hz: 0,8842",
+            "setting": "Tasto 5 come all’inizio della pagina, 205 campioni.",
+            "reads": "STMicroelectronics, AN5647: il calcolo di Goertzel equivale alla somma dei campioni per il coseno e per il seno.",
+            "why": "Controlla il filtro della pagina: lui calcola passo per passo, la prova somma tutto direttamente."
+          },
+          "twist": {
+            "title": "Il tono acuto: 1,259 volte l’ampiezza",
+            "setting": "Tasto 5 come all’inizio della pagina, il tono acuto 2 dB più forte.",
+            "reads": "ETSI ES 201 235-2: livelli nominali di −9 dBV per i toni acuti, −11 dBV per quelli gravi.",
+            "why": "Controlla come la pagina ripartisce la forza fra i due toni."
+          },
+          "apart": {
+            "title": "Separare i vicini: 13,70 ms",
+            "setting": "Tasto 5 come all’inizio della pagina. Il tempo dipende solo dalle frequenze.",
+            "reads": "STMicroelectronics, AN5647: la risoluzione è f_s/N, e N deve essere abbastanza grande.",
+            "why": "Controlla quanto deve ascoltare la centrale per separare 697 e 770 Hz."
+          },
+          "off": {
+            "title": "Stonato dell’1,5 %: resta 0,548",
+            "setting": "Tasto 3, entrambi i toni dell’1,5 % troppo alti, quasi senza rumore, 205 campioni.",
+            "reads": "ETSI ES 201 235-2: le frequenze possono scostarsi dell’1,5 % dal valore nominale.",
+            "why": "Controlla quanto indica ancora il filtro da 1477 Hz con il massimo scostamento ammesso.",
+            "step": "L’1,5 % di 1477 Hz è 22,2 Hz. Ognuno dei 205 contributi è ruotato di 1,00° rispetto al precedente. Messi in fila come frecce, arrivano 0,548 volte più lontano che in linea retta."
+          },
+          "noise": {
+            "title": "Rumore nel filtro: 0,1397",
+            "setting": "Tasto 5 come all’inizio della pagina: rumore con σ = 1, 205 campioni.",
+            "reads": "Il filtro è la somma dei campioni per il coseno e per il seno (STMicroelectronics, AN5647).",
+            "why": "Controlla perché la centrale sente qualcosa nel rumore: nella somma questo cresce più lentamente del tono.",
+            "step": "I numeri casuali indipendenti si sommano nei quadrati, e coseno² + seno² è 1. Così 205 campioni danno in media √205 = 14,3 invece di 205. Per 2/205 fa 0,1397."
+          }
+        }
+      }
+    }
+  }
+}

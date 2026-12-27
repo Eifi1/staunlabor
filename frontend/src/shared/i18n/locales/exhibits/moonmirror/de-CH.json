@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "moonmirror": {
+      "at": {
+        "mirror": "Seit 1969 stehen Spiegel auf dem Mond: Tafeln voller kleiner Glasprismen, die Licht dorthin zurückschicken, woher es kommt.",
+        "pulse": "Ein Teleskop schickt zwanzigmal in der Sekunde einen grünen Laserblitz hinauf. Nach gut zweieinhalb Sekunden ist sein Licht wieder da. Aus dieser Zeit folgt die Entfernung.",
+        "look": "Schauen Sie, wie wenig zurückkommt, und wie genau es trotzdem wird. Nehmen Sie dann den Spiegel weg."
+      },
+      "view_scene": "Oben Erde und Mond mit einem Laserblitz unterwegs, unten der Lichtfleck auf dem Mond und der auf der Erde.",
+      "view_bars": "Wie viele Photonen eines Blitzes nach jedem Schritt übrig sind.",
+      "view_trick": "Wie der Fehler der gemittelten Entfernung mit der Messzeit kleiner wird.",
+      "scene": {
+        "clock": "{{t}} s",
+        "counted": "{{n}} Photonen gezählt",
+        "earth": "Erde",
+        "moon": "Mond",
+        "distance": "{{d}} km",
+        "on_moon": "Auf dem Mond: {{d}} km",
+        "on_earth": "Auf der Erde: {{d}} km",
+        "everywhere": "Auf der Erde: überall"
+      },
+      "bars": {
+        "fired": "abgeschickt",
+        "hit": "auf den Prismen",
+        "on_ground": "auf dem Mondboden",
+        "caught": "zurück im Teleskop",
+        "counted": "gezählt",
+        "caption": "Was von einem Blitz übrig bleibt, im Mittel und in diesem Modell. Die Balken messen in Zehnerpotenzen: Jedes gleich lange Stück bedeutet zehnmal mehr. Der Strich steht bei einem einzigen Photon."
+      },
+      "trick": {
+        "axis": "Messzeit ab dem ersten Echo",
+        "caption": "Für Ihre Einstellung, beim Mondboden für die Tafel von Apollo 15. Beide Achsen in Zehnerpotenzen. Die Linie beginnt beim ersten ganzen Photon, frühestens bei 0.01 s; die Punkte stehen bei 1 cm und 1 mm."
+      },
+      "play": {
+        "title": "Zum Mond und zurück",
+        "hint": "Die Uhr läuft in wirklicher Zeit. Ändern Sie Ziel, Strahl oder Teleskop: Dann beginnt die Zählung neu.",
+        "minute": "+1 min",
+        "target": "Ziel",
+        "targets": {
+          "apollo15": "Apollo 15",
+          "apollo11": "Apollo 11",
+          "ground": "Mondboden"
+        },
+        "prisms": "Prismen",
+        "states": {
+          "dusty": "wie heute",
+          "clean": "wie neu"
+        },
+        "caption": "Oben im richtigen Massstab: Erde, Mond und der Weg dazwischen; von den zwanzig Blitzen pro Sekunde ist jeweils einer gezeichnet. Unten die Lichtflecken, jeder in seinem eigenen Massstab; die schwarzen oder weissen Punkte, Spiegel und Teleskop, sind viel zu gross.",
+        "beam": "Breite des Strahls",
+        "beam_hint": "In Bogensekunden. Eine Bogensekunde ist der 3600. Teil eines Grads. Schmaler geht es wegen der unruhigen Luft kaum.",
+        "telescope": "Teleskop, Durchmesser",
+        "telescope_hint": "Wie gross der Spiegel ist, der das Licht auffängt. APOLLO in New Mexico hat 3.5 m.",
+        "distance": "Entfernung",
+        "distance_hint": "Der Mond ist auf seiner Bahn einmal näher, einmal ferner. Hier gilt sie vom Teleskop bis zum Spiegel.",
+        "trip_tile": "Hin und zurück",
+        "rate_tile": "Gezählte Photonen",
+        "one_in": "eines von {{n}}",
+        "single_tile": "Fehler eines Photons",
+        "photons_tile": "Photonen für 1 cm",
+        "cm_tile": "Zählen bis 1 cm",
+        "mm_tile": "Zählen bis 1 mm",
+        "status": {
+          "ready": "Der Laser wartet.",
+          "out": "Das Licht ist seit {{t}} s unterwegs, noch auf dem Hinweg.",
+          "back": "Das Licht ist seit {{t}} s unterwegs, schon auf dem Rückweg.",
+          "few": "Zurück sind {{pulses}} Blitze. Gezählt sind im Mittel {{n}} Photonen, noch kein ganzes.",
+          "ground": "Zurück sind {{pulses}} Blitze. Vom blossen Boden sind im Mittel {{n}} Photonen gezählt, und sie kommen von hohen und tiefen Stellen.",
+          "known": "Zurück sind {{pulses}} Blitze, gezählt im Mittel {{n}} Photonen. Der Zufall lässt der Entfernung noch ±{{e}} mm."
+        }
+      },
+      "model": {
+        "time": "Das Licht läuft hin und zurück. Die halbe Zeit mal die Lichtgeschwindigkeit ist die Entfernung.",
+        "time_numbers": "Bei 385 000 km sind es 2.57 s, je nachdem, wo der Mond auf seiner Bahn steht, 2.38 bis 2.71 s. Das sind die Abstände von Mitte zu Mitte; vom Teleskop zum Spiegel sind es bis zu 8100 km weniger, also bis zu 0.05 s. Ein Zentimeter mehr macht 67 ps aus (Pikosekunden, Billionstel einer Sekunde).",
+        "there": "Die unruhige Luft macht den Strahl breit. Auf dem Mond ist sein Fleck θd gross, und die n Prismen mit dem Durchmesser D fangen davon nur diesen Anteil.",
+        "there_numbers": "Bei einer Bogensekunde ist der Fleck auf dem Mond 1.9 km breit. Von 8 Millionen Photonen trifft eines die 300 Prismen von Apollo 15.",
+        "back": "An jedem Prisma wird das Licht gebeugt und läuft wieder auseinander. Das Teleskop fängt davon diesen Anteil. Die Zahl 0.15 gilt für solche Prismen in der Mitte des Flecks.",
+        "back_numbers": "Auf der Erde ist der Fleck etwa 14 km breit. Von neuen Prismen bekäme das Teleskop mit 3.5 m eines von 16 Millionen Photonen. Die alten schicken rund zehnmal weniger zurück, am ehesten wegen Staub: Es bleibt eines von 158 Millionen.",
+        "fourth": "Beide Flecken wachsen mit der Entfernung. Darum fällt das Licht mit ihrer vierten Potenz: Vom nächsten Mond kommt 1.7-mal so viel an wie vom fernsten.",
+        "ground": "Ohne Spiegel streut der Mondboden das Licht nach allen Seiten. Wie viel er zurückwirft, sagt p, die geometrische Albedo. Wie breit der Strahl ist, spielt dann keine Rolle: Der Boden fängt alles auf.",
+        "ground_numbers": "In diesem Modell sind das 225-mal weniger Photonen als von den alten Prismen, etwa eines in 9 Sekunden. Zudem ist der Boden uneben: Ein Meter Höhe verschiebt das Echo um 6.7 ns, und man weiss nicht, von welcher Stelle ein Photon kam.",
+        "error": "Jedes Photon ist eine eigene Messung mit einem zufälligen Fehler. Im Mittel über N Photonen wird er kleiner. Ein Teil kommt von der Station, der andere von der Tafel: Sie steht meist etwas schief, und einige Prismen sind näher als andere.",
+        "error_numbers": "Die Station trägt 14 mm bei, die Tafel von Apollo 15 typisch 30 mm: zusammen 33 mm für ein einzelnes Photon. Für einen Zentimeter genügen elf Photonen, für einen Millimeter braucht es 1096.",
+        "more": "Das ist nur der Zufall. Wer die Entfernung wirklich wissen will, muss auch wissen, wie stark die Luft das Licht verzögert, wie die Gezeiten den Boden unter dem Teleskop heben und wie der Mond leicht schaukelt. Gemessen wird ausserdem vom Teleskop zum Spiegel, nicht von Mitte zu Mitte.",
+        "link_catseye": "Warum ein solches Prisma das Licht genau zurückschickt:",
+        "link_moonbrake": "Der Mond entfernt sich jedes Jahr um 3.8 cm, das Echo kommt dann 0.25 ns später. Warum er das tut:"
+      },
+      "computed": {
+        "system": "Gerechnet wird mit der Station APOLLO in New Mexico: Blitze von 115 mJ und 532 nm, zwanzigmal in der Sekunde. Alle Zahlen sind Mittelwerte; ein wirklicher Blitz bringt einmal nichts und einmal mehrere Photonen.",
+        "equation": "Oben: die Photonen in einem Blitz, 3.1·10¹⁷. In der Mitte: was Luft, Optik und Detektor durchlassen. Unten: was aus allen Blitzen zusammenkommt, die schon zurück sind.",
+        "compared": "η = 0.5 % und das Zehntel für die alten Prismen sind Grössenordnungen aus der Übersicht von Murphy (2013). Damit zählt das Modell 1.2 Photonen pro Blitz. APOLLO selbst meldete über längere Zeit 0.25, im Rekord 3.15.",
+        "left_out": "Weggelassen: dass die Erde sich während der Reise weiterbewegt und die Mitte des Flecks am Teleskop vorbeigeht; Streulicht; dass schlechte Luft auch das Bild im Teleskop verschmiert; dass die Prismen bei Vollmond noch einmal viel schlechter sind."
+      },
+      "sweet": {
+        "trick": "Geholfen hat zweierlei. Ein Prisma schickt das Licht dorthin zurück, woher es kam, auch wenn die Tafel etwas schief steht; der Boden streut es überallhin. Und jedes gezählte Photon ist eine eigene Messung: Viermal so viele Photonen halbieren den zufälligen Fehler.",
+        "numbers": "Im Modell zählt das Teleskop mit 3.5 m 24 Photonen in der Sekunde. Ab dem ersten Echo reicht das nach 0.45 s für einen Zentimeter und nach 45 s für einen Millimeter. Mit einem doppelt so breiten Strahl kommt nur ein Viertel an, und beides dauert viermal so lang."
+      },
+      "symbols": {
+        "d": "Entfernung vom Teleskop zum Spiegel",
+        "c": "Lichtgeschwindigkeit",
+        "t": "Zeit hin und zurück",
+        "N0": "Photonen in einem Blitz",
+        "N1": "davon auf den Prismen",
+        "N2": "davon zurück im Teleskop",
+        "N3": "gezählte Photonen pro Blitz",
+        "N": "gezählte Photonen insgesamt",
+        "n": "Zahl der Prismen",
+        "D": "Durchmesser eines Prismas",
+        "theta": "Breite des Strahls als Winkel",
+        "a": "Durchmesser des Teleskops",
+        "lambda": "Wellenlänge des Lichts",
+        "s": "Anteil, den die Prismen noch zurückschicken: neu 1, heute etwa 0.1",
+        "p": "geometrische Albedo des Mondbodens, 0.169",
+        "sigma": "zufälliger Fehler der gemittelten Entfernung",
+        "sigmaS": "Fehler eines Photons durch die Station",
+        "sigmaA": "Fehler eines Photons durch die schiefe Tafel",
+        "E": "Energie eines Blitzes",
+        "h": "Planck-Konstante",
+        "eta": "Anteil, den Luft, Optik und Detektor durchlassen",
+        "k": "Zahl der Blitze, die schon zurück sind"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moonmirror": {
+          "trip": {
+            "title": "Hin und zurück: 2.56 s",
+            "setting": "Der mittlere Abstand der Mittelpunkte, 385 000.6 km.",
+            "reads": "Murphy: Der mittlere Abstand von Erde und Mond entspricht 2.56 s Lichtlaufzeit hin und zurück.",
+            "why": "Prüft die Laufzeit: Die Seite hat 2.568 s. Erlaubt ist eine Einheit der letzten Stelle, die die Quelle nennt."
+          },
+          "pulse": {
+            "title": "Photonen in einem Blitz: 3·10¹⁷",
+            "setting": "Die Einstellung der Seite; der Blitz ist immer derselbe.",
+            "reads": "Murphy und andere: Blitze von 115 mJ bei 532 nm, 3·10¹⁷ Photonen.",
+            "why": "Prüft die Zahl der Photonen: Die Seite hat 3.08·10¹⁷. Die Quelle nennt eine Stelle."
+          },
+          "there": {
+            "title": "Einer von 25 Millionen trifft",
+            "setting": "Tafel von Apollo 11, Strahl von einer Bogensekunde.",
+            "reads": "Murphy: Ein Photon trifft die Tafel von Apollo 11 mit einer Aussicht von 1 zu 25 Millionen.",
+            "why": "Prüft den Anteil auf dem Hinweg: Die Seite hat 1 zu 24.1 Millionen. Die Quelle rundet."
+          },
+          "back": {
+            "title": "Zurück in ein Teleskop von 1 m: 5·10⁻⁹",
+            "setting": "Apollo 11, Prismen wie neu, Teleskop von 1 m.",
+            "reads": "Murphy: In der Mitte ist das Licht 0.15-mal so stark wie in einem gleichmässigen Fleck vom Winkel λ/D; 1 m Öffnung bekommt etwa 5·10⁻⁹.",
+            "why": "Prüft den Anteil auf dem Rückweg: Die Seite hat 5.16·10⁻⁹. Die Quelle nennt eine Stelle."
+          },
+          "ground": {
+            "title": "Ohne Spiegel: 1.1 Photonen im Teleskop",
+            "setting": "Mondboden, Teleskop von 3.5 m.",
+            "reads": "Wikipedia: Die geometrische Albedo vergleicht mit einer weissen, matten Scheibe; für den Mond ist sie 0.169.",
+            "why": "Prüft das Licht vom blossen Boden, vor den Verlusten in Luft und Gerät.",
+            "step": "Eine weisse, matte Scheibe wirft gerade zurück den Teil 1/π je Einheit des Raumwinkels. Das Teleskop deckt πa²/4 geteilt durch d² davon ab, und der Mond gibt das p-fache."
+          },
+          "millimetre": {
+            "title": "Bis zum Millimeter: 45 s",
+            "setting": "Die Einstellung der Seite: Apollo 15, Prismen wie heute, 3.5 m.",
+            "reads": "Murphy: 14 mm Fehler pro Photon durch die Station, typisch 30 mm durch die Tafel; 900 Messungen von 30 mm geben etwa 1 mm.",
+            "why": "Prüft die ganze Kette, vom Blitz bis zum Fehler des Mittels.",
+            "step": "Der Fehler σ/√N ist 1 mm, wenn N die Summe der Quadrate in mm² ist: 14² + 30² = 1096 Photonen. Geteilt durch die 24.2 Photonen pro Sekunde gibt das die Zeit."
+          }
+        }
+      },
+      "symbols": {
+        "moonmirror_d": "Entfernung vom Teleskop zum Spiegel",
+        "moonmirror_theta": "Breite des Strahls als Winkel",
+        "moonmirror_D": "Durchmesser eines Prismas",
+        "moonmirror_n": "Zahl der Prismen",
+        "moonmirror_a": "Durchmesser des Teleskops",
+        "moonmirror_lambda": "Wellenlänge des Lichts",
+        "moonmirror_c": "Lichtgeschwindigkeit",
+        "moonmirror_N0": "Photonen in einem Blitz",
+        "moonmirror_N1": "davon auf den Prismen",
+        "moonmirror_N2": "davon zurück im Teleskop",
+        "moonmirror_t": "Zeit hin und zurück",
+        "moonmirror_E": "Energie eines Blitzes",
+        "moonmirror_h": "Planck-Konstante",
+        "moonmirror_p": "geometrische Albedo des Mondbodens, 0.169",
+        "moonmirror_sigmaS": "Fehler eines Photons durch die Station",
+        "moonmirror_sigmaA": "Fehler eines Photons durch die schiefe Tafel",
+        "moonmirror_T": "Zählzeit bis zum Fehler von 1 mm",
+        "moonmirror_rate": "gezählte Photonen pro Sekunde"
+      }
+    }
+  }
+}

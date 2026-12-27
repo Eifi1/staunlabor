@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "fpu": {
+      "view_chain": "Tömegek sora két fal között, egy lengés tizenhat pillanata egymásra rajzolva",
+      "view_shares": "Görbék: mennyi energia van az első öt alakban és mennyi az összes többiben, lengésről lengésre",
+      "view_return": "A sor a 0., a 73. és a 146. lengésnél: egy ív, két ív, megint egy ív",
+      "scene": {
+        "swing": "{{value}}. lengés",
+        "first": "Első alak: {{value}} %"
+      },
+      "shares": {
+        "others": "az összes többi",
+        "swings": "Lengések",
+        "caption": "Ennyi energia van az egyes alakokban. A szám az ívek száma."
+      },
+      "at": {
+        "chain": "31 tömeg áll egy sorban 32 rugó között, a két vég rögzített. Egy ilyen sor meghatározott alakokban rezeghet: egy ívvel, kettővel, hárommal és így tovább, egészen 31-ig. Az elején minden energia az első alakban van.",
+        "expected": "Minden rugó egyforma. Ha kétszer akkora nyújtásnál mindegyik pontosan kétszer akkora erővel, vagyis arányosan húzna, az energia ott maradna. Ezek a rugók kissé eltérnek ettől: megnyújtva kissé erősebben húznak, összenyomva kissé gyengébben tolnak. Ezért az energia átmehet egyik alakból a másikba. 1955-ben a kutatók azt várták, hogy lassanként minden alak között szétoszlik. Nézze meg, mi történik."
+      },
+      "play": {
+        "title": "Hová megy az energia?",
+        "hint": "Hagyja a sort körülbelül 160-szor lengeni. Aztán növelje a rugók eltérését.",
+        "pace": "Nézet",
+        "pace_fast": "Sok lengés",
+        "pace_slow": "Egy, lassan",
+        "caption_fast": "Minden kép egy lengés 16 pillanatát mutatja egymáson. Másodpercenként nyolc lengés telik el. A számításban a tömegek a sor mentén mozognak; a rajz ezt föl-le mutatja.",
+        "caption_slow": "Itt egy lengés négy másodpercig tart. A számításban a tömegek a sor mentén mozognak; a rajz ezt föl-le mutatja.",
+        "strength": "Eltérés az arányosságtól",
+        "strength_hint": "0-nál minden rugó kétszer akkora nyújtásnál pontosan kétszer akkora erővel húz. 0,25 az 1955-ös érték.",
+        "swing": "Hányadik lengés",
+        "swing_hint": "Egy lengés az első alak egy oda-vissza mozgása.",
+        "springs": "Rugók száma",
+        "method": "Számítás",
+        "method_fine": "finom lépésekkel",
+        "method_maniac": "mint 1955-ben",
+        "first_tile": "Első alak most",
+        "lowest_tile": "Első alak, eddigi legkisebb",
+        "second_tile": "Második alak, eddigi legnagyobb",
+        "at_swing": "a(z) {{swing}}. lengésnél",
+        "holders_tile": "Ennyi alakban van kilenc tized",
+        "even_note": "Egyenlő osztásnál mindegyiké {{share}} % volna.",
+        "back_tile": "Első visszatérés lengése",
+        "back_note": "az energia {{share}} %-ával",
+        "not_yet": "eddig nem volt",
+        "toda_tile": "Visszatérés Toda képletével",
+        "energy_tile": "Az egész sor energiája, egység nélkül",
+        "status": {
+          "even": "{{swing}}. lengés: a rugók pontosan arányosan húznak. Minden energia az első alakban marad.",
+          "start": "Minden energia az első alakban van.",
+          "leads": "{{swing}}. lengés: az első alakban még az energia {{first}} %-a van, több, mint bármelyik másikban.",
+          "out": "{{swing}}. lengés: az első alakban az energia {{first}} %-a van. A legtöbb most a(z) {{other}}. alakban van, {{most}} %.",
+          "back": "{{swing}}. lengés: az első alakban az energia {{first}} %-a van. A(z) {{back}}. lengésnél {{share}} % volt újra benne."
+        }
+      },
+      "model": {
+        "intro": "Minden tömeg csak a két szomszédos rugót érzi. Ennyi elég mindahhoz, ami itt történik.",
+        "motion": "Egy tömeg gyorsulása. Az első sor azoké a rugóké, amelyek ereje pontosan arányos a megnyúlással. A két α-s sor új: megnyújtva a rugó kissé erősebben húz, összenyomva kissé gyengébben tol. α = 0,25 esetén ez kezdetben legfeljebb 2,5 %.",
+        "arcs": "Ennyi van a sorban a k ívű alakból, és ilyen gyorsan rezeg ez az alak pontosan arányos rugóknál. A fizikusok ezeket normálmódusoknak nevezik.",
+        "energy": "Egy alak energiája: a mozgásáé és a kitéréséé. A görbék azt mutatják, mekkora része ez az összes alak összegének. Ez a felosztás elhagyja α kis járulékát, ahogy 1955-ben is.",
+        "toda": "Nagyjából ennyi lengés után tér vissza az energia, becsülte Morikazu Toda. Az 1955-ös sorra ez 138, az oldal számítása szerint 146. Minél jobban eltérnek a rugók, annál hamarabb.",
+        "strong": "Nyolcszor ekkora eltérésnél, α = 2 mellett, ebben a modellben másként alakul. Az 52. lengésnél még 83 % visszatér. Utána az energia egyre több alak között oszlik szét. A 200. és a 400. lengés között az első alakban átlagosan 9 % van, és az energia kilenc tizedéhez átlagosan 16 alak kell. Teljesen egyenlő az elosztás még ekkor sem.",
+        "open": "Kis eltérésnél is szétoszlik végül az energia a mai felfogás szerint, de csak sokkal, sokkal hosszabb idő után. Ez az oldal addig nem számol.",
+        "coupled_link": "Csak két résztvevőnél a rezgés újra meg újra ide-oda vándorol:",
+        "string_link": "Az egy-, két- és háromíves alakot egy zsinór is megmutatja:"
+      },
+      "computed": {
+        "steps": "Az oldal kis időlépésekben mozgatja a tömegeket, lengésenként 256-tal. Minden teljes lengés után 31 alakjára bontja a sort. Kétszer ennyi lépéssel az energia ugyanannál a lengésnél tér vissza.",
+        "old": "1955-ben valószínűleg így számoltak: a következő hely a mostaniból, az előzőből és a gyorsulásból adódik. A jelentés szerint δ² = 1/8. Ez lengésenként 181 lépés. A pontos képletet nem közli; ebből az adatból következtetünk rá.",
+        "eleven": "Ez számít. Az irodalom szerint az energia 157 lengés után tér vissza. Az akkori durva lépésekkel ez az oldal is 157-et kap, finoman számolva 146-ot. Maga a visszatérés nem ezen múlik.",
+        "units": "A tömeg, a rugók merevsége és az első ív magassága 1. Ezért nincs a számoknak mértékegysége. Egy lengés az az idő, amely alatt az első alak pontosan arányos rugóknál egyszer oda-vissza mozog.",
+        "left_out": "Kimarad a súrlódás, a hő és minden, a sorra merőleges mozgás. A csúszka ott ér véget, mielőtt egy erősen összenyomott rugó rossz irányba tolhatna."
+      },
+      "sweet": {
+        "answer": "Nem, legalábbis nem olyan gyorsan, mint gondolnánk. Az első alak nem mindegyiknek adja át az energiáját, hanem a másodiknak, a harmadiknak és a következőknek. Ezek vissza is adják, a csatolt ingákhoz hasonlóan. A 73. lengésnél a második alakban van 87 %. A hatodiktól kezdve az összes alakban együtt sincs soha 8 %-nál több. Ilyen kevés résztvevő 146 lengés után szinte pontosan visszatalál a kezdethez: az első alakban újra 98 % van.",
+        "caption": "Háromszor egy teljes lengés, 16 pillanatban: az elején egy ív, a 73.-nál kettő, a 146.-nál megint egy.",
+        "pulses": "1965-ben Norman Zabusky és Martin Kruskal másképpen is látta. Egy közeli rokon egyenletben az ív különálló pulzusokra esik szét. Ezek áthaladnak egymáson, és megőrzik az alakjukat. Időnként majdnem úgy állnak, mint az elején. Az ilyen pulzusokat azóta szolitonoknak hívják.",
+        "tsingou": "A számítást Mary Tsingou programozta, a Los Alamos-i MANIAC számítógépen. Az 1955-ös jelentés az első oldalán megnevezi azok között, akik a munkát végezték, de a szerzők között nem. A probléma évtizedekig csak Fermi, Pasta és Ulam nevét viselte. 2008-ban Thierry Dauxois javasolta, hogy az övé is kerüljön mellé.",
+        "soliton_link": "Két ilyen hullám a vízen, amint az egyik áthalad a másikon:"
+      },
+      "symbols": {
+        "N": "a rugók száma",
+        "alpha": "mennyire térnek el a rugók az arányosságtól, egység nélkül",
+        "n": "lengések a visszatérésig",
+        "delta": "időlépés, egység nélkül",
+        "x": "az i-edik tömeg kitérése a nyugalmi helyéről, az első ív magasságában mérve",
+        "xdd": "a gyorsulása",
+        "xt": "a kitérése a t időpontban",
+        "a": "a k ívű alak része a kitérésben",
+        "k": "az ívek száma, 1-től N − 1-ig",
+        "omega": "a k-adik alak körfrekvenciája pontosan arányos rugóknál",
+        "E": "a k-adik alak energiája",
+        "adot": "milyen gyorsan változik a része"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fpu_N": "a rugók száma",
+        "fpu_alpha": "mennyire térnek el a rugók az arányosságtól, egység nélkül",
+        "fpu_n": "lengések a visszatérésig",
+        "fpu_delta": "időlépés, egység nélkül",
+        "fpu_e1": "az első alak része az energiából",
+        "fpu_e2": "a második alak legnagyobb része az energiából",
+        "fpu_E": "az egész sor energiája, egység nélkül",
+        "fpu_A": "az első ív magassága, itt 1",
+        "fpu_E2": "a második alak legnagyobb energiája, az ábra egységeiben",
+        "fpu_E1": "az első alak energiája az elején",
+        "fpu_TR": "a visszatérésig eltelt idő a forrásban: 1660, egység nélkül",
+        "fpu_omega1": "az első alak körfrekvenciája"
+      },
+      "cases": {
+        "fpu": {
+          "even": {
+            "title": "Pontosan arányos rugók: minden marad",
+            "setting": "32 rugó, α = 0, 100 lengés után.",
+            "reads": "Ha minden rugó pontosan a megnyúlásával arányosan húz, az első alak megtartja az összes energiát.",
+            "why": "Azt ellenőrzi, hogy maga a számítás nem visz át energiát."
+          },
+          "start": {
+            "title": "A kezdeti energia: 0,15372",
+            "setting": "16 rugó, α = 0,25, az első lengés előtt.",
+            "reads": "Egyetlen, A magasságú ív energiája.",
+            "why": "A rugókat, a tömegeket és a kezdeti alakot ellenőrzi. A forrás öt jegyet ad."
+          },
+          "second": {
+            "title": "A második alakban egyszer 88 % van",
+            "setting": "32 rugó, α = 0,25, úgy számolva, mint 1955-ben, 100 lengés.",
+            "reads": "A jelentés első ábrájáról leolvasva: a második görbe 265-ig emelkedik, az első 300-ról indul.",
+            "why": "Az energia útját ellenőrzi, nemcsak a visszatérését. Papírról körülbelül 1 % pontossággal lehet leolvasni."
+          },
+          "maniac": {
+            "title": "Visszatérés 157 lengés után",
+            "setting": "32 rugó, α = 0,25, úgy számolva, mint 1955-ben.",
+            "reads": "Az az érték, amelyet az irodalom az első számításra megad.",
+            "why": "Az egész számítást a mintájával veti össze. Finom lépésekkel 146 volna."
+          },
+          "toda": {
+            "title": "Toda képlete: 138 lengés",
+            "setting": "32 rugó, α = 0,25, finom lépésekkel.",
+            "reads": "A visszatérésig eltelt idő, egy rokon láncból becsülve.",
+            "why": "A visszatérést az 1955-ös számítás nélkül ellenőrzi. Ez becslés: az oldal 146-ot kap, 5,9 %-kal többet; 7 % a megengedett."
+          },
+          "short": {
+            "title": "Feleannyi rugó: 52 lengés",
+            "setting": "16 rugó, α = 0,25, finom lépésekkel.",
+            "reads": "A visszatérésig eltelt idő osztva egy lengés idejével.",
+            "why": "Egy másik láncot egy újabb számítással vet össze. A forrás sok visszatérést átlagol, az oldal az elsőt számolja, az 51.-nél; 2 % a megengedett.",
+            "step": "A forrás az időt adja meg: 1660. Egy lengés ideje 2π/ω₁ = 32,05. Osztva 51,8 lengés adódik."
+          }
+        }
+      }
+    }
+  }
+}

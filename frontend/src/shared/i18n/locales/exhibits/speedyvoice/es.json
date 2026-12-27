@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "speedyvoice": {
+      "at": {
+        "player": "Hoy un mensaje de voz se puede oír al doble de velocidad, y sigue hablando la misma voz. Con la cinta era distinto: si corría más deprisa, todos chillaban como en los dibujos animados.",
+        "try": "Aquí una voz calculada dice cinco vocales: a, i, o, u, e. Reprodúzcala más deprisa de tres maneras, y oiga y vea qué queda de ella."
+      },
+      "view_phrase": "Arriba la grabación, abajo lo reproducido, en medio de dónde viene cada trozo",
+      "view_seam": "Una vigésima de segundo de cerca: los trozos y su suma",
+      "view_luck": "Cuánto dejan del tono más grave las uniones a ciegas, según la longitud de los trozos",
+      "phrase": {
+        "recording": "Grabación: {{time}} s, {{pitch}} Hz",
+        "played": "Reproducido: {{time}} s, medidos {{pitch}} Hz"
+      },
+      "seam": {
+        "recording": "La grabación",
+        "pieces": "Los trozos, con entrada y salida graduales",
+        "played": "Lo que se reproduce",
+        "period": "un periodo de la voz: {{ms}} ms",
+        "caption": "Una vigésima de segundo de la primera vocal. Donde dos trozos se solapan, se suman. Si cresta cae sobre cresta, la onda sigue sin saltos; si cae sobre valle, se borra."
+      },
+      "play": {
+        "title": "Acelere la voz",
+        "hint": "Elija cómo se acorta la grabación y a qué velocidad. Active el sonido y compare con la grabación.",
+        "method": "Cómo se reproduce",
+        "methods": {
+          "tape": "Correr más deprisa",
+          "blind": "Cortar a ciegas",
+          "matched": "Cortar donde encaja"
+        },
+        "speed": "Velocidad",
+        "speed_hint": "1 es la velocidad de la grabación. Por debajo se alarga: entonces hay trozos que se repiten.",
+        "pitch": "Tono de la voz",
+        "pitch_hint": "Tantas veces por segundo se repite la onda de la grabación.",
+        "piece": "Longitud de un trozo",
+        "piece_hint": "Cada trozo se solapa a medias con el siguiente.",
+        "tolerance": "Mover como máximo",
+        "tolerance_hint": "Cada trozo se puede tomar este tiempo antes o después. Con 0 se corta a ciegas.",
+        "status": {
+          "same": "Velocidad normal: las tres maneras devuelven la grabación tal como es, a {{pitch}} Hz.",
+          "raised": "{{speed}} veces más rápido, y cada tono, {{speed}} veces más agudo: de {{pitch}} Hz se pasa a {{heard}} Hz. Toda la voz suena más aguda.",
+          "lowered": "{{speed}} veces la velocidad, es decir, más lento, y cada tono baja también: de {{pitch}} Hz se pasa a {{heard}} Hz. Toda la voz suena más grave.",
+          "torn": "Las uniones rompen la voz: lo que suena se repite {{heard}} veces por segundo en vez de {{pitch}}.",
+          "rough": "El tono medido sigue en {{heard}} Hz, pero cada unión salta o repite {{periods}} periodos. En su mitad solo queda el {{seam}} % del tono más grave.",
+          "luck": "Suerte: {{periods}} periodos por unión son casi o justo un número entero, y la voz se queda en {{heard}} Hz. Otra voz necesitaría otros trozos.",
+          "kept": "{{time}} s en vez de {{before}} s, y la voz se queda en {{heard}} Hz: cada trozo se toma donde las ondas encajan.",
+          "short": "No todos los trozos encuentran su sitio: habría que poder moverlos hasta {{enough}} ms. En la mitad de una unión queda de media el {{seam}} % del tono más grave."
+        },
+        "heard_tile": "Tono medido",
+        "time_tile": "Duración",
+        "syllables_tile": "Sílabas",
+        "cuts_tile": "Uniones",
+        "skipped_tile": "Saltado en cada unión",
+        "periods_tile": "En periodos",
+        "seam_tile": "Tono grave en la unión",
+        "sound_hint": "La voz calculada, una y otra vez, con una pausa en medio.",
+        "heard": "Se oye",
+        "heard_recording": "la grabación",
+        "heard_played": "lo reproducido",
+        "caption": "Las dos filas tienen la misma escala de tiempo. Las líneas van de la grabación al lugar donde se reproduce: sin trozos, el comienzo de cada sílaba; si no, el centro de los trozos, y si son muchísimos, solo algunos."
+      },
+      "luck": {
+        "periods": "Periodos enteros que salta cada unión",
+        "axis": "Longitud de un trozo, ms",
+        "caption": "Corte a ciegas, doble velocidad, voz de 120 Hz: esto queda del tono más grave en la mitad de una unión. El punto: trozos de 25 ms."
+      },
+      "sweet": {
+        "trick": "El truco: una voz se repite. Una vocal sostenida es casi la misma onda unas cien veces por segundo o más. Si se quitan repeticiones enteras, solo falta tiempo, y lo que queda vibra tan rápido como antes. Por eso el ordenador busca para cada trozo el lugar que mejor continúa el anterior. Con medias repeticiones, la cresta cae sobre el valle.",
+        "luck": "Cortar a ciegas solo sale bien por azar. Al doble de velocidad cada unión salta medio trozo. Para una voz de 120 Hz son periodos enteros con trozos de 16,7, 33,3, 50,0 y 66,7 ms, y no se pierde nada. Los mismos 50 ms dejan a una voz de 110 Hz solo el 71 % de su tono más grave en la mitad de la unión.",
+        "heard": "Al doble de velocidad son aquí 8 sílabas por segundo. Cuánto se entiende no lo calcula esta página. En una prueba de escucha con 14 adultos jóvenes se acortaron frases de 2,5 sílabas por segundo con un método parecido: a 6,6 sílabas repitieron bien el 99,8 % de las palabras clave; a 15,6, aún el 41,9 % (Gransier y otros, 2023).",
+        "helium": "También aquí una voz suena chillona, pero su tono no cambia:",
+        "pitchfinder": "Cómo un aparato halla el tono desplazando la onda:"
+      },
+      "model": {
+        "intro": "Una grabación es una larga fila de números, aquí 16 000 por segundo. Al pasarlos más deprisa se aprietan todas las vibraciones, y los tonos suben.",
+        "tape": "Lo que suena en el instante t estaba en la grabación en r · t. Cada frecuencia se multiplica por la velocidad: al doble, 120 Hz pasan a 240 Hz.",
+        "pieces_intro": "Los trozos, en cambio, no se reproducen más deprisa. Cada uno suena como en la grabación; solo se toman más separados de lo que se colocan.",
+        "pieces": "Cada H se coloca un trozo de longitud 2H. Se toma en m_k: a distancias r · H, más el desplazamiento δ_k, que es 0 al cortar a ciegas. El peso w lo hace entrar y salir poco a poco; dos vecinos suman siempre 1.",
+        "seam_intro": "Lo decisivo es la unión. En su mitad los dos trozos cuentan a medias.",
+        "seam": "Cortando a ciegas, cada unión salta n periodos. Si n es entero, el tono más grave se conserva entero; con medio periodo más se borra en la mitad. Con trozos de 25 ms, doble velocidad y 120 Hz, n = 1,5.",
+        "hum": "Las uniones a ciegas llegan con regularidad, 1/H por segundo, e imponen su compás a una vocal sostenida: en vez del parcial h suenan tonos a múltiplos de 1/H del tono elevado, los más fuertes cerca del original.",
+        "hum_numbers": "Con trozos de 25 ms hay 80 uniones por segundo, y 240 Hz son justo tres veces 80. Todo lo que queda está en múltiplos de 80 Hz: se miden 80 Hz en vez de 120.",
+        "enough": "Si cada trozo se puede tomar Δ antes o después, basta medio periodo: el lugar más cercano que encaja nunca está más lejos.",
+        "enough_numbers": "A 120 Hz son 4,2 ms; a 90 Hz, el extremo grave de las voces masculinas habituales, 5,56 ms. A menudo basta con menos, pero no es seguro."
+      },
+      "computed": {
+        "voice": "La voz está calculada, no grabada: cinco vocales, cuatro por segundo, un ritmo habitual del inglés hablado. Sus parciales vienen de los tractos vocales medidos de los tubos que hablan; cada vocal crece y se apaga, y el tono no cambia.",
+        "search": "Para cada trozo el ordenador prueba todos los desplazamientos hasta Δ, en pasos de 1/16 ms. Toma aquel cuya primera mitad difiere menos de lo que en la grabación sigue al anterior.",
+        "pitch": "El tono se mide en lo reproducido: se desplaza sobre sí mismo hasta que mejor coincide; la distancia más corta casi tan buena como la mejor cuenta como periodo. En voces rotas eso da el compás de las roturas, no por fuerza lo que un oído oye como tono.",
+        "private": "Todo ocurre en su navegador. No se graba, guarda ni envía nada.",
+        "left_out": "Se omiten: las consonantes, cuyos golpes breves pueden duplicarse al encajar los trozos, de modo que tartamudea; un tono que se mueve al hablar; varias voces y música; los métodos que trabajan en el espectro, como el vocoder de fase. Una grabación real es más difícil que esta voz. Qué método usa un aparato concreto, la página no lo dice."
+      },
+      "symbols": {
+        "x": "la grabación",
+        "y": "lo que se reproduce",
+        "t": "tiempo al reproducir",
+        "r": "velocidad, 1 como se grabó",
+        "f": "frecuencia de un tono",
+        "fp": "la misma en lo reproducido",
+        "k": "número del trozo",
+        "H": "media longitud de un trozo, y distancia entre uniones",
+        "m": "centro del trozo k en la grabación",
+        "delta": "desplazamiento del trozo k",
+        "w": "peso de la entrada y salida (ventana de Hann)",
+        "s": "tiempo desde el centro del trozo",
+        "n": "periodos saltados por unión",
+        "f0": "tono de la voz",
+        "A": "resto del tono más grave en la mitad de la unión, 0 a 1",
+        "h": "número del parcial",
+        "j": "un número entero",
+        "Delta": "mayor desplazamiento permitido",
+        "before": "centro del trozo anterior en la grabación",
+        "sample": "tiempo, muestra a muestra"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "speedyvoice_fp": "la misma en lo reproducido",
+        "speedyvoice_r": "velocidad, 1 como se grabó",
+        "speedyvoice_f0": "tono de la voz",
+        "speedyvoice_A": "resto del tono más grave en la mitad de la unión, 0 a 1",
+        "speedyvoice_n": "periodos saltados por unión",
+        "speedyvoice_H": "media longitud de un trozo, y distancia entre uniones",
+        "speedyvoice_f": "frecuencia de un tono",
+        "speedyvoice_h": "número del parcial",
+        "speedyvoice_j": "un número entero",
+        "speedyvoice_Delta": "mayor desplazamiento permitido",
+        "speedyvoice_T": "duración de la grabación",
+        "speedyvoice_Tp": "duración al reproducir"
+      },
+      "cases": {
+        "speedyvoice": {
+          "tape": {
+            "title": "El doble de rápido: 240 Hz",
+            "setting": "Correr más deprisa, velocidad 2, voz de 120 Hz.",
+            "reads": "Al reproducir más deprisa, todas las frecuencias cambian en la misma proporción que la velocidad.",
+            "why": "Comprueba que la página mide bien el tono de lo reproducido. Lo lee de las muestras y acierta 240 Hz con un error de una diezmilésima."
+          },
+          "quarter": {
+            "title": "Un cuarto menos de tiempo: 0,94 s",
+            "setting": "Cortar donde encaja, velocidad 20/15, es decir, 1,33.",
+            "reads": "Lo que dura 20 s, presentado en 15 s, está comprimido un 25 % en el tiempo.",
+            "why": "Comprueba la diferencia entre velocidad y tiempo ahorrado: un cuarto menos de tiempo es un tercio más de velocidad. De 1,25 s se pasa a 0,9375 s."
+          },
+          "kept": {
+            "title": "Cortado donde encaja: siguen 120 Hz",
+            "setting": "Cortar donde encaja, velocidad 2, 120 Hz, trozos de 25 ms, movidos como máximo 5 ms.",
+            "reads": "Si se salta una parte de las vibraciones, el habla se acelera sin que cambie el tono.",
+            "why": "Comprueba el núcleo de la página en el sonido terminado. La misma medición que da 240 Hz al correr más deprisa debe dar aquí 120 Hz."
+          },
+          "seam": {
+            "title": "Una unión a ciegas deja el 81 %",
+            "setting": "Cortar a ciegas, velocidad 2, 120 Hz, trozos de 30 ms.",
+            "reads": "Los trozos sumados sin cambios no suelen coincidir en fase; las vibraciones regulares no se conservan.",
+            "why": "Comprueba cuánto cuesta una mala unión, calculado aquí con dos flechas en vez del coseno.",
+            "step": "La unión salta 15 ms, es decir, n = 1,8 periodos. En su mitad ambos trozos pesan ½: dos flechas de longitud ½, giradas 1,8 vueltas una respecto a otra. Juntas miden |cos(1,8π)| = 0,809."
+          },
+          "hum": {
+            "title": "Las uniones a ciegas zumban a 80 Hz",
+            "setting": "Cortar a ciegas, velocidad 2, 120 Hz, trozos de 25 ms.",
+            "reads": "Al solapar a ciegas no se conservan las vibraciones regulares de la grabación.",
+            "why": "Comprueba en las muestras qué ocupa el lugar de la voz. La página mide 80,01 Hz; se admite una milésima, porque las vocales crecen y se apagan.",
+            "step": "Cada H = 12,5 ms se repite el procedimiento, 80 veces por segundo. De unión a unión el parcial h avanza r · h · f₀ · H vibraciones, aquí 3h, un número entero. Así, todo se repite a los 12,5 ms, y no antes: 80 Hz."
+          },
+          "enough": {
+            "title": "Cuánto debe poder moverse un trozo: 5,56 ms",
+            "setting": "Cortar donde encaja, velocidad 2, voz de 90 Hz, movidos como máximo 6 ms.",
+            "reads": "Las voces masculinas suelen estar entre 90 y 155 Hz. Cada trozo se puede desplazar en la grabación como máximo Δ, para que encaje lo mejor posible.",
+            "why": "Comprueba qué margen basta con seguridad incluso para la voz masculina habitual más grave.",
+            "step": "Los lugares que encajan distan un periodo, 1/90 s = 11,11 ms. El más cercano está, pues, como mucho a medio periodo: 5,56 ms."
+          }
+        }
+      }
+    }
+  }
+}

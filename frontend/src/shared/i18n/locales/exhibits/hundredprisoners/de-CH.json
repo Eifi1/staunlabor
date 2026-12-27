@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "hundredprisoners": {
+      "at": {
+        "game": "In einem Schrank mit hundert nummerierten Schubladen liegt je ein Zettel mit einer Nummer von 1 bis 100, zufällig verteilt. Hundert Mitspieler haben je eine dieser Nummern. Einer nach dem anderen tritt an den Schrank, öffnet bis zu fünfzig Schubladen und schliesst sie wieder. Den Wartenden darf niemand etwas verraten. Das Team gewinnt nur, wenn alle hundert ihre Nummer finden.",
+        "try": "Vor dem Spiel darf sich das Team auf einen Plan einigen. Suchen alle blind, ist die Runde praktisch immer verloren. Versuchen Sie es dann mit dem Plan «Von Zettel zu Zettel»: Jeder beginnt bei der Schublade mit der eigenen Nummer und öffnet dann immer jene, deren Nummer auf dem Zettel steht."
+      },
+      "view_cabinet": "Schrank mit nummerierten Schubladen: Die geöffneten zeigen den Zettel mit einer Nummer",
+      "view_loops": "Die Mitspieler als Punkte, nach Schleifen geordnet: voll, wer die eigene Nummer findet, sonst leer",
+      "view_chart": "Diagramm: wie wahrscheinlich es ist, dass so viele Mitspieler ihre Nummer finden, mit beiden Plänen",
+      "chart": {
+        "axis": "So viele finden ihre Nummer",
+        "numbers": "von Zettel zu Zettel",
+        "blind": "blind",
+        "round": "diese Runde",
+        "caption": "Alle denkbaren Verteilungen der Zettel zusammengenommen, ohne Tausch: wie wahrscheinlich jede Zahl von Findern ist. Der Balken ganz rechts ist der Sieg."
+      },
+      "play": {
+        "title": "Eine Runde am Schrank",
+        "hint": "Wechseln Sie den Plan und vergleichen Sie. Mischen Sie dann neu, oder spielen Sie hundert Runden auf einmal. Ein Tipp auf eine Schublade schickt den Mitspieler mit dieser Nummer los.",
+        "caption": "Die Schubladen, die Nr. {{player}} öffnet. Grün: der Zettel mit der eigenen Nummer.",
+        "loops_caption": "Jeder Punkt ist ein Mitspieler, jede Gruppe eine Schleife; links steht ihre Länge. Voll: findet die eigene Nummer. Umrandet: Nr. {{player}}.",
+        "player": "Mitspieler Nr.",
+        "player_hint": "Wessen Weg gezeigt wird. Am Ausgang der Runde ändert das nichts.",
+        "tries": "Schubladen für jeden",
+        "people": "Mitspieler und Schubladen",
+        "people_hint": "Mit der Zahl der Mitspieler wird auch neu gesetzt, wie viele Schubladen jeder öffnen darf: die Hälfte.",
+        "plan": "Plan des Teams",
+        "plans": {
+          "numbers": "Von Zettel zu Zettel",
+          "blind": "Blind"
+        },
+        "shuffle": "Neu mischen",
+        "series": "{{rounds}} Runden",
+        "swap": "Zwei Zettel tauschen",
+        "tally": "Seit dem letzten Wechsel gewonnen: {{won}} von {{rounds}} Runden.",
+        "numbers_tile": "Siegchance von Zettel zu Zettel",
+        "blind_tile": "Siegchance blind",
+        "average_tile": "Finder im Durchschnitt vieler Runden",
+        "longest_tile": "Längste Schleife dieser Runde",
+        "status": {
+          "running": "Nr. {{player}} öffnet Schubladen …",
+          "numbers_won": "Gewonnen: Alle {{people}} finden ihre Nummer. Längste Schleife: {{longest}}, erlaubt: {{tries}}.",
+          "numbers_lost": "Verloren: {{found}} von {{people}} finden ihre Nummer. Längste Schleife: {{longest}}, erlaubt: {{tries}}.",
+          "blind_won": "Gewonnen: Alle {{people}} finden ihre Nummer, jeder für sich mit Glück.",
+          "blind_lost": "Verloren: {{found}} von {{people}} finden ihre Nummer.",
+          "all_open": "Gewonnen, aber ohne Kunst: Jeder darf alle Schubladen öffnen.",
+          "player_finds": "Nr. {{player}} findet die eigene Nummer nach {{steps}} Schubladen.",
+          "player_fails": "Nr. {{player}} öffnet {{steps}} Schubladen und findet sie nicht.",
+          "player_finds_first": "Nr. {{player}} findet die eigene Nummer gleich in der ersten Schublade.",
+          "player_fails_first": "Nr. {{player}} darf nur eine Schublade öffnen und findet sie nicht.",
+          "swapped": "Getauscht sind die Zettel in {{a}} und {{b}}."
+        }
+      },
+      "model": {
+        "intro": "Gerechnet wird mit einer rein zufälligen Verteilung der Zettel: Jede Reihenfolge ist gleich wahrscheinlich. Der Einfachheit halber hat das Team so viele Mitspieler, wie es Schubladen gibt.",
+        "blind": "Blind muss jeder für sich Glück haben. Bei halb so vielen Versuchen wie Schubladen ist das wie ein Münzwurf, und alle hundert Münzen müssten Kopf zeigen: einmal in rund 1.3 · 10³⁰ Runden, einer Zahl mit 31 Stellen.",
+        "loops": "Von Zettel zu Zettel ist es anders. Jede Schublade weist auf eine andere, und jede wird von genau einer gewiesen. Darum führt der Weg immer im Kreis: Die Zettel bilden geschlossene Schleifen. Wer bei der eigenen Nummer beginnt, läuft in der richtigen Schleife, und die letzte Schublade darin weist auf die erste zurück. Dort liegt der eigene Zettel. Alle gewinnen also genau dann, wenn keine Schleife länger ist als die Zahl der erlaubten Schubladen.",
+        "long": "So wahrscheinlich ist eine Schleife mit genau k Schubladen, wenn sie mehr als die Hälfte umfasst. Von so langen Schleifen hat höchstens eine Platz.",
+        "sum": "Die Siegchance ist, was übrig bleibt, wenn man die Chancen aller zu langen Schleifen abzieht. Bei hundert Schubladen und fünfzig Versuchen sind es 31.2 %. Die Formel gilt, solange jeder mindestens die Hälfte öffnen darf.",
+        "limit": "Darf jeder die Hälfte öffnen, bleibt die Chance immer über 30.7 %, auch bei einer Million Mitspielern. Bei zehn sind es 35.4 %.",
+        "fewer": "Auf die Zahl der Versuche kommt es stark an: Mit 40 statt 50 Schubladen gewinnen hundert Leute noch in 13.5 % der Runden, mit 60 in 49.2 %.",
+        "swap": "Darf vorher jemand in alle Schubladen schauen und zwei Zettel tauschen, ist der Sieg bei der Hälfte der Schubladen sicher. Ein Tausch zerschneidet die längste Schleife in zwei Hälften, und keine davon ist länger als erlaubt.",
+        "mean": "Umgekehrt kann jemand, der den Plan kennt, das Team hereinlegen: Er verteilt die Zettel nicht zufällig, sondern als eine einzige lange Schleife. Dagegen hilft, die Schubladen insgeheim und zufällig umzunummerieren.",
+        "history": "Bekannt ist das Rätsel als Problem der 100 Gefangenen. Peter Bro Miltersen und Anna Gál stellten eine verwandte Aufgabe 2003 in einer Facharbeit. Miltersen erwartete zuerst, dass die Chance mit mehr Mitspielern rasch gegen null geht; sein Kollege Sven Skyum zeigte ihm den Weg von Zettel zu Zettel. 2006 bewiesen Eugene Curtin und Max Warshauer, dass kein Plan besser ist.",
+        "more": "Noch ein Fall, in dem man die Chance einer Gruppe falsch einschätzt:"
+      },
+      "computed": {
+        "order": "Für jede Runde mischt der Browser die Zettel mit einem Zufallsgenerator und verfolgt jeden Mitspieler Schublade für Schublade. Beim blinden Suchen bekommt jeder eine eigene zufällige Reihenfolge und öffnet keine Schublade zweimal.",
+        "chart": "Die Chancen in den Kacheln und im Diagramm stammen nicht aus gespielten Runden, sondern aus einer Rechnung über alle Verteilungen. Diese gilt auch, wenn jeder weniger als die Hälfte öffnen darf und mehrere Schleifen zu lang sein können.",
+        "share": "Der Anteil der Verteilungen ohne zu lange Schleife, von kleinen Schränken zu grossen: Die Schleife einer Schublade ist mit gleicher Chance 1, 2, … oder s lang. Ist sie kurz genug, bleibt für die übrigen Schubladen dieselbe Frage. Begonnen wird mit q₀ = 1.",
+        "left_out": "Weggelassen ist alles Menschliche: Niemand verzählt sich, vergisst den Plan oder gibt heimlich ein Zeichen."
+      },
+      "sweet": {
+        "same": "Dem Einzelnen bringt der Plan nichts. Auch von Zettel zu Zettel findet jeder die eigene Nummer nur in der Hälfte der Runden, wenn er die Hälfte der Schubladen öffnen darf.",
+        "average": "So viele finden im Durchschnitt ihre Nummer, mit beiden Plänen gleich viele: bei fünfzig Versuchen fünfzig von hundert.",
+        "lumped": "Der Plan verteilt das Glück aber anders. Blind liegen in 99.8 % der Runden zwischen 35 und 65 Leute richtig, praktisch nie alle. Von Zettel zu Zettel haben alle in einer Schleife gemeinsam Glück oder gemeinsam Pech: Es finden entweder alle hundert ihre Nummer oder höchstens 49. Im Diagramm klafft dazwischen eine Lücke.",
+        "answer": "Können also hundert Leute gemeinsam Glück haben? Ja, wenn ihr Glück an derselben Sache hängt: an der längsten Schleife. Dann gewinnen sie rund drei von zehn Runden, und die verlorenen verlieren sie dafür gründlich."
+      },
+      "symbols": {
+        "pb": "Siegchance, wenn alle blind suchen",
+        "m": "Schubladen, die jeder öffnen darf",
+        "n": "Zahl der Mitspieler und der Schubladen",
+        "pk": "Chance einer Schleife der Länge k",
+        "k": "Länge einer Schleife, in Schubladen",
+        "p": "Siegchance von Zettel zu Zettel",
+        "ln": "natürlicher Logarithmus",
+        "qs": "Anteil der Verteilungen von s Zetteln ohne zu lange Schleife",
+        "s": "Zahl der Schubladen im kleineren Schrank",
+        "F": "so viele finden im Durchschnitt ihre Nummer"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hundredprisoners_m": "Schubladen, die jeder öffnen darf",
+        "hundredprisoners_n": "Zahl der Mitspieler und der Schubladen",
+        "hundredprisoners_pk": "Chance einer Schleife der Länge k",
+        "hundredprisoners_k": "Länge einer Schleife, in Schubladen",
+        "hundredprisoners_p": "Chance, dass alle ihre Nummer finden",
+        "hundredprisoners_F": "so viele finden im Durchschnitt ihre Nummer",
+        "hundredprisoners_whole": "Länge der einen Schleife vor dem Tausch",
+        "hundredprisoners_half": "Länge jeder Hälfte nach dem Tausch"
+      },
+      "cases": {
+        "hundredprisoners": {
+          "hundred": {
+            "title": "Hundert Schubladen",
+            "setting": "100 Mitspieler, 50 Schubladen für jeden, Plan «Von Zettel zu Zettel».",
+            "reads": "Curtin und Warshauer (2006): 1 − (1/51 + 1/52 + … + 1/100), das sind 31.18 %.",
+            "why": "Prüft die Siegchance, um die es auf dieser Seite geht."
+          },
+          "ten": {
+            "title": "Nur zehn",
+            "setting": "10 Mitspieler, 5 Schubladen für jeden, Plan «Von Zettel zu Zettel».",
+            "reads": "Curtin und Warshauer (2006): 893/2520, das sind 35.44 %.",
+            "why": "Prüft dieselbe Chance an einem kleinen Schrank, dessen Bruch sich von Hand ausrechnen lässt."
+          },
+          "blind": {
+            "title": "Zehnmal Kopf",
+            "setting": "10 Mitspieler, 5 Schubladen für jeden, Plan «Blind».",
+            "reads": "Curtin und Warshauer (2006): Jeder findet die eigene Nummer mit der Chance 1/2, unabhängig von den anderen. Zu zehnt also 1/1024, das sind 0.098 %.",
+            "why": "Prüft das blinde Suchen an einer Zahl, die man sich noch vorstellen kann."
+          },
+          "six": {
+            "title": "Eine Schleife aus sechs",
+            "setting": "10 Mitspieler, 5 Schubladen für jeden, Plan «Von Zettel zu Zettel».",
+            "reads": "Curtin und Warshauer (2006): Eine von sechs Verteilungen hat eine Schleife aus sechs Schubladen, das sind 16.7 %. Dann finden genau vier von zehn ihre Nummer.",
+            "why": "Prüft einen einzelnen Balken des Diagramms: den bei vier Findern."
+          },
+          "swap": {
+            "title": "Ein Tausch rettet alle",
+            "setting": "100 Mitspieler, 50 Schubladen für jeden, Plan «Von Zettel zu Zettel»; alle Zettel in einer einzigen Schleife, zwei davon getauscht.",
+            "reads": "Mendlovic (2024): Ein Tausch, der die längste Schleife teilt, lässt keine übrig, die länger als 50 ist. Es finden also alle 100 ihre Nummer.",
+            "why": "Prüft den Tausch an der schlimmsten Verteilung: Ohne ihn fände hier niemand die eigene Nummer."
+          },
+          "average": {
+            "title": "Im Durchschnitt nicht besser",
+            "setting": "100 Mitspieler, 30 Schubladen für jeden, Plan «Von Zettel zu Zettel».",
+            "reads": "Aus «Random permutation statistics» (Wikipedia): Die Schleife eines Mitspielers hat jede Länge von 1 bis 100 mit der Chance 1/100. Im Durchschnitt finden also 30 von 100 ihre Nummer.",
+            "why": "Prüft, dass der Plan dem Einzelnen nichts bringt, auch wenn mehrere Schleifen zu lang sein können.",
+            "step": "Ein Mitspieler hat Erfolg, wenn die eigene Schleife höchstens 30 lang ist: Das sind 30 von 100 gleich wahrscheinlichen Längen, also 30/100. Hundert Mitspieler mit dieser Chance ergeben im Durchschnitt 100 · 30/100 = 30, auch wenn ihr Erfolg voneinander abhängt."
+          }
+        }
+      }
+    }
+  }
+}

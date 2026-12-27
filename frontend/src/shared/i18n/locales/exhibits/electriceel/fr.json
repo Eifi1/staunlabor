@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "electriceel": {
+      "at": {
+        "fish": "Une anguille électrique en eau douce. Les traits de couleur dans son corps sont des cellules qui font du courant. Chacune ne donne que 0,15 volt, mais elles se suivent par milliers.",
+        "you": "Empilez les cellules autrement : plus dans une file, ou plus de files côte à côte. Mettez ensuite le poisson dans la mer et regardez ce qu’il y reste de ses volts.",
+        "real": "Notre anguille est calculée, avec des valeurs mesurées sur de vraies anguilles et quelques valeurs supposées. Cette page ne dit pas à quel point une décharge est dangereuse pour une personne."
+      },
+      "view_scene": {
+        "water": "Une anguille électrique dans l’eau, le corps plein de cellules. Des points courent, comme le courant, de la tête à la queue à travers l’eau",
+        "leap": "Une anguille électrique qui bondit hors de l’eau, tête la première, contre une plaque. Le courant revient à l’eau par sa peau mouillée",
+        "arm": "Une anguille électrique qui bondit hors de l’eau contre un bras. Une partie du courant revient par sa peau, l’autre par le bras"
+      },
+      "view_chart": "La puissance hors du poisson selon le nombre de ses cellules dans une file : une colline qui, dans l’eau de mer, se trouve loin à gauche",
+      "view_cell": "Une cellule au repos et la même qui s’active, avec les signes des deux côtés de ses deux faces",
+      "scene": {
+        "open": "sans courant : {{v}}",
+        "left": "avec courant : {{v}}",
+        "current": "courant : {{a}}",
+        "arm": "par le bras : {{a}}"
+      },
+      "chart": {
+        "axis_cells": "cellules dans une file",
+        "axis_power": "puissance dehors, 100 % = jamais plus avec ces cellules",
+        "now": "trajet actuel",
+        "sea": "dans l’eau de mer",
+        "caption": "Toujours le même nombre de cellules, seulement empilées autrement. Le point est votre poisson. L’eau douce demande de longues files, l’eau de mer des files courtes et nombreuses."
+      },
+      "cell": {
+        "rest": "au repos",
+        "fires": "activée",
+        "tail": "← queue",
+        "head": "tête →",
+        "caption": "Au repos, les deux faces de la cellule s’annulent. Quand elle s’active, celle en couleur, tournée vers la queue, inverse sa tension."
+      },
+      "play": {
+        "title": "Empilez les cellules",
+        "hint": "Commencez par l’eau de mer : les volts s’effondrent. Empilez ensuite les cellules autrement.",
+        "caption": "Un trait représente 200 cellules d’une file, une bande 35 files. Au moins un trait et au plus douze bandes sont dessinés. Plus les points sont gros, plus il y a de courant, mais ils ne grossissent plus quand il est très fort. Ils courent très ralentis : une vraie décharge dure environ deux millièmes de seconde. Les trajets sont une esquisse.",
+        "fish": "Poisson",
+        "fishes": {
+          "large": "grand",
+          "small": "petit, 40 cm"
+        },
+        "contact": "Où va le courant ?",
+        "contacts": {
+          "water": "dans l’eau",
+          "leap": "bond contre une plaque",
+          "arm": "bond contre un bras"
+        },
+        "kind": "Eau",
+        "kinds": {
+          "fresh": "eau douce",
+          "sea": "eau de mer"
+        },
+        "restack": "Meilleur empilement",
+        "cells": "Cellules dans une file",
+        "cells_hint": "Chaque cellule de plus ajoute 0,15 V, mais aussi sa propre résistance.",
+        "columns": "Files côte à côte",
+        "columns_hint": "Plus de files ne donnent pas plus de volts, mais elles se partagent le courant.",
+        "water": "Conductivité de l’eau",
+        "water_hint": "L’eau des mesures avait 100 µS/cm, l’eau de mer environ 50 000.",
+        "cell_ohm": "Résistance d’une cellule",
+        "cell_ohm_hint": "Combien une cellule freine le courant qui la traverse. La valeur est déduite de mesures sur le poisson entier.",
+        "tiles": {
+          "open": "Tension sans courant",
+          "left": "Tension avec courant",
+          "current": "Courant dans le poisson",
+          "inner": "Résistance dans le poisson",
+          "outer": "Résistance dehors",
+          "outside": "Puissance dehors",
+          "inside": "Puissance dans le poisson",
+          "pulse": "Énergie d’une décharge"
+        },
+        "status": {
+          "row": "Cellules dans une file : {{cells}}, ensemble {{open}}.",
+          "water": "Dans l’eau passent {{current}}, et il reste {{left}} entre tête et queue.",
+          "leap": "Dans le bond passent {{current}}, avec {{contact}} entre la tête et l’eau.",
+          "arm": "Sur {{current}}, {{target}} passent par le bras.",
+          "share": "Dehors arrivent {{power}}, soit {{share}} % du maximum que les mêmes cellules donneraient pour ce trajet."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, le poisson est une pile : n cellules à la suite, m files de ce genre côte à côte.",
+        "stack": "À la suite, les tensions s’ajoutent, les résistances aussi. Côte à côte, les files se partagent le courant et la résistance baisse.",
+        "stack_numbers": "Avec 4000 cellules de 0,15 V, cela fait 600 V. Avec 70 files, tout l’empilement a 540 Ω.",
+        "counted": "Wikipédia donne même quelque 6000 cellules dans une file. Cela ferait 900 V. La plus forte décharge relevée avait 860 V, chez l’espèce Electrophorus voltai, décrite en 2019. On cite le plus souvent 600 V.",
+        "circuit": "Le courant doit traverser le poisson et tout ce qui est dehors. Ce que ses propres cellules consomment manque dehors.",
+        "circuit_numbers": "Dans notre eau douce, 400 Ω, il passe 0,64 A. Sur les 600 V, il en reste 255 V entre tête et queue ; le reste se perd dans le poisson lui-même.",
+        "power": "C’est cette puissance qui compte dehors, et pas les volts seuls.",
+        "power_numbers": "En eau douce, elle vaut 163 W. Dans l’eau de mer, la résistance dehors est 500 fois plus petite : il passe plus de courant, 1,1 A, mais dehors il n’arrive plus que 1 W. Les mêmes cellules, empilées par 154 dans une file et en 1818 files, ne donneraient dans le modèle que 23 V, mais 14 A, et de nouveau 167 W.",
+        "ray": "Le sens est celui de la nature. Les raies électriques vivent en mer et leurs empilements sont plus courts : de 500 à plus de 1000 plaques, de 8 à 220 V selon l’espèce. Mais 154 est un nombre de notre modèle, pas celui d’une raie, qui est d’ailleurs bâtie tout autrement.",
+        "voltaic": "On peut aussi mettre à la file des cellules faites de fruits :"
+      },
+      "computed": {
+        "water_intro": "En 2017, Kenneth Catania a mesuré une anguille électrique de 40 cm comme on mesure une pile : 198 V sans courant, 960 Ω dans le poisson. Pour l’eau, il reprend environ 400 Ω d’un travail antérieur.",
+        "water": "Mieux l’eau conduit, plus sa résistance est petite. Nous supposons qu’elle baisse exactement dans ce rapport et qu’elle est la même pour chaque poisson.",
+        "leap": "Quand le poisson bondit hors de l’eau, le courant doit revenir par sa peau mouillée. S’il touche un bras, la peau et le bras sont côte à côte. Dans le bond contre la plaque, le bras disparaît et il ne reste que l’eau et la peau, l’une après l’autre.",
+        "leap_numbers": "Pour la petite anguille, cela donne 42,6 mA par le bras. Catania a mesuré 43 mA dans le bras d’un homme. Mais il a tiré la résistance du bras de cette mesure même : l’accord vérifie le calcul, pas le modèle.",
+        "best": "Avec N cellules en tout, il arrive le plus dehors quand le poisson a autant de résistance dedans que son trajet dehors. Ce maximum ne dépend que des cellules, pas de l’eau.",
+        "best_numbers": "Pour notre grande anguille, ce seraient 3443 cellules dans une file. Avec 4000, elle atteint 98 % du possible. C’est en partie un hasard des valeurs supposées : la petite anguille, celle qui a été mesurée, atteindrait 83 % dans la même eau.",
+        "assumed": "Personne n’a compté les cellules de ces poissons : nous divisons la tension mesurée par 0,15 V. Les 70 files suivent Wikipédia, 35 de chaque côté. Une autre source en donne environ le double. La grande anguille est composée : 4000 cellules d’après un article de 2024, et la résistance de chacune d’après l’estimation de Catania pour un animal plus grand, à 500 V et 450 Ω.",
+        "left_out": "Il manque le déroulement de la décharge : on montre son maximum, et toutes les cellules s’activent exactement en même temps. Manquent aussi la forme du champ dans l’eau, les courants qui passent à côté des cellules dans le poisson, et ses deux organes plus petits."
+      },
+      "sweet": {
+        "cell": "Une cellule au repos porte sur chacune de ses deux faces un peu moins de 0,1 V, mais en sens contraire : de l’extérieur, on ne mesure rien. Quand l’ordre du nerf arrive, du sodium entre par une face, et sa tension s’inverse. Les deux tirent alors dans le même sens, et cela fait environ 0,15 V.",
+        "row": "C’est peu. Mais les cellules se suivent comme les piles d’une lampe de poche, et elles s’activent presque au même instant. Une haute tension ne demande donc pas de cellule spéciale, seulement beaucoup de cellules. L’eau douce conduit mal, et il faut des centaines de volts pour y faire passer assez de courant.",
+        "itself": "Pourquoi ne s’assomme-t-elle pas elle-même ? Ce n’est pas élucidé. Le chercheur Angel Caputi écrit qu’il ne connaît aucune étude là-dessus et suppose ceci : le courant se répartit dans le grand corps et ne dure qu’environ deux millièmes de seconde. Une petite proie en reçoit bien plus pour sa taille.",
+        "nerve": "Comment la peau d’une cellule inverse sa tension, voyez"
+      },
+      "symbols": {
+        "U0": "tension sans courant",
+        "n": "cellules dans une file",
+        "e": "tension d’une cellule, 0,15 V",
+        "Ri": "résistance de tout l’empilement",
+        "r": "résistance d’une cellule",
+        "m": "files côte à côte",
+        "I": "courant",
+        "Ra": "résistance hors du poisson",
+        "U": "tension entre tête et queue quand le courant passe",
+        "P": "puissance hors du poisson",
+        "Rw": "résistance de l’eau",
+        "kappa": "conductivité de l’eau",
+        "Ro": "résistance du retour par la peau",
+        "Rz": "résistance du bras",
+        "nbest": "meilleur nombre de cellules dans une file",
+        "N": "toutes les cellules ensemble, n fois m",
+        "Pmax": "plus grande puissance dehors"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electriceel": {
+          "stack": {
+            "title": "4000 cellules donnent 600 V",
+            "setting": "La grande anguille du début.",
+            "reads": "Un article de 2024 donne environ 150 mV par cellule et 600 V pour plus de 4000 dans une file.",
+            "why": "Vérifie que les tensions d’une file s’ajoutent."
+          },
+          "series": {
+            "title": "Deux cellules à la suite",
+            "setting": "Deux cellules artificielles de laboratoire dans une file, de 906 Ω chacune.",
+            "reads": "On a mesuré 1790 Ω pour les deux ensemble.",
+            "why": "Vérifie que les résistances d’une file s’ajoutent. La mesure s’écarte d’un bon pour cent du double exact."
+          },
+          "parallel": {
+            "title": "Deux cellules côte à côte",
+            "setting": "Les mêmes cellules artificielles, cette fois deux files d’une cellule.",
+            "reads": "On a mesuré 467 Ω pour les deux ensemble.",
+            "why": "Vérifie que des files côte à côte divisent la résistance. La mesure est de trois pour cent au-dessus de la moitié exacte."
+          },
+          "arm": {
+            "title": "43 mA par un bras",
+            "setting": "La petite anguille, 198 V et 960 Ω, dans son bond contre un bras.",
+            "reads": "Catania a mesuré en 2017 une pointe de 43 mA.",
+            "why": "Vérifie le circuit ramifié. Catania a tiré la résistance du bras de la même mesure ; le cas ne dit donc rien du bras."
+          },
+          "large": {
+            "title": "Une anguille plus grande : 0,25 A",
+            "setting": "500 V et 450 Ω, le retour 5000 Ω, la cible 1000 Ω.",
+            "reads": "Catania calcule 0,25 A pour un animal plus grand.",
+            "why": "Vérifie le même circuit avec d’autres valeurs. C’est là aussi un calcul, pas une mesure."
+          },
+          "matched": {
+            "title": "Elles ne donnent pas plus de 56 W",
+            "setting": "2000 cellules dans une file, 50 files, 10 Ω par cellule : 400 Ω dedans et 400 Ω dehors.",
+            "reads": "Le théorème de la puissance maximale : la résistance dehors égale celle de la source.",
+            "why": "Vérifie le meilleur empilement.",
+            "step": "Si les deux résistances sont égales, la moitié de la tension est dehors, 150 V. Au carré et divisée par 400 Ω, cela fait 56,25 W."
+          }
+        }
+      },
+      "symbols": {
+        "electriceel_U0": "tension sans courant",
+        "electriceel_n": "cellules dans une file",
+        "electriceel_e": "tension d’une cellule",
+        "electriceel_Ri": "résistance dans le poisson",
+        "electriceel_r": "résistance d’une cellule",
+        "electriceel_Rw": "résistance de l’eau",
+        "electriceel_Ro": "résistance du retour par la peau",
+        "electriceel_Rz": "résistance du bras ou de la cible",
+        "electriceel_Iz": "courant par le bras ou la cible",
+        "electriceel_Rp": "retour et cible côte à côte",
+        "electriceel_P": "plus grande puissance dehors"
+      }
+    }
+  }
+}

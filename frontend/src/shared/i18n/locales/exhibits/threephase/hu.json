@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "threephase": {
+      "at": {
+        "pylon": "Az áramnak odaút és visszaút kell, tehát két vezeték. A nagy oszlopokon mégis hármasával függenek: három, hat vagy tizenkettő. Legfelül gyakran fut még egy vékonyabb is, amely a villámtól véd, és nem visz áramot a házakhoz. Hol a visszaút?",
+        "you": "Itt egy transzformátor három házat lát el. Három tekercse egyenként 230 V-ot ad, mindegyik egy harmad periódussal az előző után. Kezdje hat vezetékkel, vonja össze a három visszautat egybe, majd hagyja el. Ezután adjon a házaknak különböző mennyiségű munkát."
+      },
+      "view_wires": "Balra a transzformátor három tekercse, jobbra három ház, köztük a vezetékek, minden áramhoz egy nyíllal",
+      "view_curves": "Fent a három áram és összegük egy periódus alatt, lent a három ház együttes teljesítménye",
+      "view_chain": "A három áram nyílként, mindegyik az előző hegyéhez illesztve",
+      "scene": {
+        "transformer": "Transzformátor",
+        "houses": "Házak",
+        "shared": "közös visszaút",
+        "no_back": "nincs visszaút"
+      },
+      "chart": {
+        "currents": "Áram, A; vastag vonal: mindhárom együtt",
+        "power": "A három ház együttes teljesítménye, kW",
+        "nothing": "Nem folyik áram.",
+        "chain_caption": "Az Ön három házának áramai, nyíl nyíl után. Szaggatott: az áram, amely bezárja a rést. Ezt a visszaút viszi.",
+        "curves_caption": "Egy periódus, 20 ms. A szaggatott vonal a fent látható pillanatot jelöli."
+      },
+      "play": {
+        "title": "Takarítsa meg a visszautat",
+        "hint": "Válassza ki a vezetékek számát, és állítsa be, mennyit fogyasszon egy-egy ház 230 V-on. A kép 250-szer lassabb, mint a konnektorban.",
+        "alike": "Mind, mint az első",
+        "wires": "Vezetékek",
+        "wires_six": "6 vezeték",
+        "wires_four": "4 vezeték",
+        "wires_three": "3 vezeték",
+        "caption": "A nyilak azt mutatják, merre és milyen erősen folyik most az áram, a legerősebb vezetékhez mérve. A számok effektív értékek.",
+        "a_kw": "Első ház",
+        "b_kw": "Második ház",
+        "c_kw": "Harmadik ház",
+        "back": "A három áram együtt",
+        "back_six": "Ennyit vinne egy közös visszaút.",
+        "back_four": "Ennyit visz a közös visszaút.",
+        "back_three": "Visszaút nélkül az áramok összege nem lehet más.",
+        "power": "Átlagos teljesítmény",
+        "swing": "A teljesítmény ingadozása",
+        "swing_note": "felfelé és lefelé",
+        "heat": "Hő a vezetékekben",
+        "heat_note": "ugyanezekhez a házakhoz képest hat egyforma vezetékkel",
+        "between": "Két odaút között",
+        "between_note": "400 V-nak hívják",
+        "status": {
+          "off": "Egyik ház sem fogyaszt áramot.",
+          "six_alike": "Minden áramnak saját visszaútja van. Összevonva a három visszaút semmit sem vinne.",
+          "four_alike": "A közös visszaút semmit sem visz. El lehet hagyni.",
+          "three_alike": "Három vezeték elég: minden ház megkapja a maga 230 V-ját.",
+          "six_unlike": "Minden áramnak saját visszaútja van. Összevonva a három visszaút {{amps}} A-t vinne.",
+          "four_unlike": "A közös visszaút {{amps}} A-t visz, nem többet, mint a legerősebb odaút.",
+          "three_unlike": "Visszaút nélkül a feszültségek szétválnak: a házak {{low}} és {{high}} V közötti feszültséget kapnak.",
+          "three_one": "Egyetlen ház visszaút nélkül sötét marad.",
+          "three_two": "Visszaút nélkül a két ház sorba van kötve: {{low}} és {{high}} V jut nekik."
+        }
+      },
+      "model": {
+        "sum_intro": "A három áram mindegyike hullámként leng ide-oda. A második egy harmad periódussal az első után jön, a harmadik még egy harmaddal később. Ha három egyforma, így eltolt hullámot összeadunk, mindig nulla jön ki.",
+        "sum": "A három rezgés minden pillanatban kioltja egymást.",
+        "sum_numbers": "4 kW-nál minden vezetékben 17,4 A folyik, a csúcson 24,6 A. Amíg az első vezetéken odafolyik, ugyanabban a pillanatban a másik kettőn 12,3–12,3 A jön vissza. A három odaút tehát egymás visszaútja.",
+        "back_intro": "Ha a házak különbözőképpen fogyasztanak, marad valami. A közös visszaút ekkor ennyit visz:",
+        "back": "A közös visszaút árama a három áramból kiszámítva. Ha egyenlők, nulla.",
+        "back_numbers": "6, 3 és 1 kW esetén ez 19 A, miközben az első vezeték 26 A-t visz. Itt a visszaút soha nem visz többet, mint a legerősebb odaút. A vezetékek ekkor a hat vezetéknél keletkező hő 71 %-át adják le.",
+        "power_intro": "Egyetlen ház teljesítménye lüktet: periódusonként kétszer nullára esik. Három egyforma háznál az egyik kitölti a másik hézagait, és az összeg minden pillanatban ugyanaz, itt 12 kW.",
+        "power": "Három egyforma ház teljesítménye nem függ az időtől.",
+        "between_intro": "A 400 V is az eltolásból származik. Az egyik odaúttól a másikig mérve a két feszültség nem egyszerűen kivonódik egymásból, mert nem egyszerre érik el a csúcsukat. 398 V marad, és 400-nak hívják.",
+        "between": "Két odaút között a feszültség gyök háromszor akkora, mint a visszaúthoz képest.",
+        "history": "Nikola Tesla 1888-as szabadalmában még hat vezeték megy a generátortól a motorhoz. 1891-ben az AEG és a Maschinenfabrik Oerlikon Frankfurtban három vezetékes átvitelt mutatott be, a lauffeni erőműből.",
+        "others": "Mire képes még a háromfázisú áram, és miért olyan nagy a vezetékek feszültsége:"
+      },
+      "computed": {
+        "arrows": "Itt nem fut differenciálegyenlet. Az oldal minden áramot nyílként számol: a hossza az effektív érték, az iránya az eltolás. A nyilak összeadhatók, és ha periódusonként egyszer körbeforgatjuk őket, megkapjuk az áramot minden pillanatban. Egy ház olyan ellenállás, amely 230 V-on a beállított teljesítményt veszi fel.",
+        "shift": "Visszaút nélkül a házak egy közös ponton lógnak, amelyet semmi sem tart. Ez az a feszültség, amelyet a transzformátorhoz képest felvesz. Minden ház a saját tekercsének feszültségét kapja, ennyivel csökkentve, nyilakkal számolva.",
+        "heat": "A vezeték hője az áram négyzetével nő. Az összehasonlítás alapja ugyanezek a házak hat vezetéken, amelyek mind egyforma vastagok és hosszúak.",
+        "left_out": "Kimaradt: a vezetékekben elvesző feszültség; a motorok és tekercsek, amelyek árama késik a feszültséghez képest; és a tápegységek. Ezek áramai nem tiszta hullámok, és egy részük a visszaúton összeadódik, ahelyett hogy kioltaná egymást. Ekkor a visszaút akár többet is vihet, mint egy odaút. A valóságban egy készülék ellenállása is változik a feszültséggel, és a túl nagy feszültség tönkreteszi. Hiányzik a védővezeték és a biztosíték: az elvet mutatjuk, nem egy szerelést."
+      },
+      "symbols": {
+        "phi": "hol tart a rezgés, egy periódus 2π",
+        "IN": "áram a közös visszaúton, effektív érték",
+        "I": "a három odaút árama, effektív értékek",
+        "P": "a három ház együttes teljesítménye egy pillanatban",
+        "U": "feszültség egy odaút és a visszaút között, effektív érték",
+        "R": "egy ház ellenállása, mindegyiknél ugyanaz",
+        "U12": "feszültség két odaút között, effektív érték",
+        "US": "a házak közös pontjának feszültsége a transzformátorhoz képest, nyílként",
+        "Uk": "a három tekercs feszültsége, nyilakként",
+        "Rk": "a három ház ellenállása"
+      },
+      "sweet": {
+        "trick": "Ha a három áramot nyílként egymás végéhez illesztjük, mindegyiket egy harmad fordulattal továbbforgatva, akkor három egyforma hosszú nyíl háromszögben visszavezet a kezdethez. Az összeg nulla, a visszaút fölösleges. Ha a hosszuk különböző, rés marad, és éppen ezt az áramot kell a visszaútnak vinnie.",
+        "pylon": "Miért függenek tehát hármasával a vezetékek? Mert mindegyik egyben a másik kettő visszaútja. Egyforma terhelésnél ez a vezeték felét és a hő felét megtakarítja. A nagy vezetékeken jól működik, mert mindegyik vezetéken nagyon sok fogyasztó lóg, a lehető legegyenletesebben elosztva. Néhány országban a vasút egyfázisú árammal jár; annak vezetékeihez kell a visszaút.",
+        "house": "A házhoz mégis odamegy a negyedik vezeték, mert ott mindenki akkor fogyaszt, amikor akar. Hagyja el 6, 3 és 1 kW-nál, és az első ház már csak 144 V-ot kap, a második 261-et, a harmadik 316-ot. A 230 V-ra készült készülékeknek ez túl sok. A megszakadt visszaút ezért rettegett hiba."
+      }
+    },
+    "checks": {
+      "cases": {
+        "threephase": {
+          "alike": {
+            "title": "Három egyforma ház, üres visszaút",
+            "setting": "Négy vezeték, háromszor 4 kW; a szám „A három áram együtt” alatt áll.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: ha mindhárom fázison egyforma a terhelés, a nullavezetőben nem folyik áram.",
+            "why": "Azt ellenőrzi, hogy három 17,4 A-es áram valóban kioltja egymást. Legfeljebb kerekítési maradék marad."
+          },
+          "unlike": {
+            "title": "Három különböző ház",
+            "setting": "Négy vezeték, 6, 3 és 1 kW; a szám „A három áram együtt” alatt áll.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: a nullavezető árama a három áram négyzeteinek és szorzatainak különbségéből vont gyök.",
+            "why": "A nyilak összegét ellenőrzi a nyilak nélküli képlettel. 26,1, 13,0 és 4,3 A-ből 18,95 A lesz. Pontosan egyenlő."
+          },
+          "between": {
+            "title": "230-ból 400 volt",
+            "setting": "Hat vezeték, háromszor 4 kW; a szám a „Két odaút között” alatt áll.",
+            "reads": "Wikipedia, Three-phase electric power: két fázis között a feszültség √3-szor akkora, mint a nullavezetőhöz képest.",
+            "why": "Az egy harmad periódusnyi eltolást ellenőrzi. Más szögnél nem 398,4 V jönne ki. Pontosan egyenlő."
+          },
+          "steady": {
+            "title": "Teljesítmény lüktetés nélkül",
+            "setting": "Három vezeték, háromszor 4 kW; a periódus legnagyobb teljesítményét hasonlítjuk össze, az átlagot és az ingadozást együtt.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: az összteljesítmény nem változik az idővel, értéke 3U²/R.",
+            "why": "Azt ellenőrzi, hogy a teljesítménynek valóban nincs csúcsa. Egy 4 kW-os ház ellenállása 13,2 Ω, a három együtt 12 kW-ot vesz fel, a legmagasabb pillanatban is. Pontosan egyenlő."
+          },
+          "half": {
+            "title": "Feleannyi hő",
+            "setting": "Három vezeték, háromszor 4 kW; a szám a „Hő a vezetékekben” alatt áll.",
+            "reads": "Wikipedia (német), Dreiphasenwechselstrom: ugyanaz a teljesítmény ugyanazon a feszültségen fele annyi vezetőanyaggal is megérkezik.",
+            "why": "A hat vezetékkel való összehasonlítást ellenőrzi. A 0,5 jelentése 50 %. Pontosan egyenlő.",
+            "step": "A forrás a fém felét takarítja meg, azonos keresztmetszetre jutó áram mellett. Három egyforma vezeték egyforma árammal ezért feleannyi hőt ad le, mint hat."
+          },
+          "missing": {
+            "title": "Visszaút nélkül: a harmadik ház",
+            "setting": "Három vezeték, 6, 3 és 1 kW; a szám a kép harmadik házánál áll.",
+            "reads": "Wikipedia, Millman's theorem: a közös pont feszültsége a feszültségek vezetőképességgel súlyozott átlaga.",
+            "why": "A visszaút nélküli feszültségeket ellenőrzi. A legkevésbé terhelt ház kapja a legtöbbet, 316,2 V-ot. Pontosan egyenlő.",
+            "step": "Egy ház vezetőképessége, 1/R, a teljesítményével nő, így a súlyok 6, 3 és 1. A közös pont 92,0 V-tal az első tekercs irányába és 39,8 V-tal keresztben mozdul el. A harmadik háznak az innen a saját nyila hegyéig mért távolság marad."
+          }
+        }
+      },
+      "symbols": {
+        "threephase_I": "a három odaút árama",
+        "threephase_IN": "áram a közös visszaúton",
+        "threephase_U": "egy tekercs feszültsége",
+        "threephase_U12": "feszültség két odaút között",
+        "threephase_P": "a három ház együttes teljesítménye",
+        "threephase_R": "egy ház ellenállása",
+        "threephase_w": "három vezeték hője hathoz képest",
+        "threephase_I_each": "áram minden vezetékben",
+        "threephase_US": "a házak közös pontjának feszültsége, nyílként",
+        "threephase_Uk": "a három tekercs feszültsége, nyilakként",
+        "threephase_Pk": "a három ház beállított teljesítménye",
+        "threephase_UH": "feszültség a harmadik háznál"
+      }
+    }
+  }
+}

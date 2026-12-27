@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "turnedice": {
+      "view_scene": "Un blocco di ghiaccio nell’acqua, visto dall’estremità. Una linea spessa segna il lato che all’inizio era in alto",
+      "view_hill": "Una curva: a che altezza sta il centro del blocco sopra il centro della sua parte immersa, per ogni inclinazione. Una pallina mostra l’inclinazione attuale",
+      "view_trick": "Una mappa: quali blocchi galleggiano in piedi, sdraiati o inclinati, secondo la forma e la parte immersa",
+      "at": {
+        "block": "Un lungo blocco di ghiaccio, alto 10 cm e largo la metà, viene messo in piedi nell’acqua. Si ribalta da solo e continua a galleggiare sdraiato. Lei lo vede dall’estremità.",
+        "you": "Lo allarghi finché resta in piedi. Poi lo giri a mano e lo lasci andare: torna indietro o prosegue?"
+      },
+      "scene": {
+        "tilt": "Inclinazione: {{deg}}°"
+      },
+      "chart": {
+        "axis": "Altezza di G sopra B in mm",
+        "foot": "Inclinazione del blocco",
+        "caption": "Il blocco si comporta come una pallina su questa curva: cerca la conca più vicina. Gli anelli mostrano dove può fermarsi. 0° è in piedi, 90° sdraiato."
+      },
+      "trick": {
+        "axis": "Larghezza ÷ altezza",
+        "foot": "Parte immersa",
+        "ice": "ghiaccio",
+        "stands": "in piedi",
+        "leans": "galleggia inclinato",
+        "lies": "si sdraia",
+        "both": "le due",
+        "caption": "Sopra la linea superiore un blocco riposa solo in piedi, sotto quella inferiore solo sdraiato. Ciò che sta in mezzo è colorato: a sinistra e a destra valgono entrambe le posizioni, al centro nessuna faccia piana. Vicinissimo alle linee un blocco può anche galleggiare un po’ inclinato."
+      },
+      "play": {
+        "title": "Mettere il blocco nell’acqua",
+        "hint": "Lasci ribaltare il blocco stretto. Cerchi poi la larghezza con cui resta appena in piedi, e infine lo metta in mare.",
+        "caption": "La linea spessa all’inizio era in alto. G è il centro del blocco, B il centro della parte immersa. Nel ghiaccio distano solo pochi millimetri. Il blocco si può girare con il dito, con il mouse o con i tasti freccia.",
+        "upright": "Lasciare in piedi",
+        "kind": {
+          "fresh": "Ghiaccio in acqua dolce",
+          "sea": "Ghiaccio in mare",
+          "half": "Denso la metà dell’acqua"
+        },
+        "turn": "Girare il blocco",
+        "width": "Larghezza del blocco",
+        "width_hint": "L’altezza resta di 10 cm. Solo il rapporto tra le due decide che cosa fa il blocco.",
+        "under": "Parte immersa",
+        "under_hint": "È uguale alla densità del blocco divisa per quella dell’acqua: 91,7 % per il ghiaccio in acqua dolce, 89,5 % in mare.",
+        "tilt": "Inclinazione ora",
+        "lift": "Altezza di G sopra B ora",
+        "arm": "Braccio di leva ora (sopra zero: torna)",
+        "needed": "Larghezza necessaria per stare in piedi",
+        "gm": "Altezza metacentrica",
+        "tip": "Si ribalta dopo una spinta oltre",
+        "turn_time": "Tempo da 1° a 45°",
+        "sunk": "A riposo: centro del blocco sotto la superficie",
+        "status": {
+          "stands": "Il blocco resta in piedi. Si ribalta solo se lo si inclina di più di {{tip}}°.",
+          "wide": "Il blocco resta in piedi. Torna su questa faccia finché è inclinato di meno di 90°.",
+          "leans": "Il blocco non sta in piedi: gira di {{rest}}° e galleggia inclinato. Resterebbe in piedi solo a partire da {{width}} cm di larghezza.",
+          "lies": "Il blocco si ribalta da solo e resta sdraiato sulla faccia più larga. Resterebbe in piedi solo a partire da {{width}} cm di larghezza."
+        }
+      },
+      "sweet": {
+        "hill": "In acqua dolce un blocco di ghiaccio continua a galleggiare come lo si mette se è largo almeno circa due terzi della sua altezza. Se è più stretto, si sdraia. Conta a che altezza sta il suo centro sopra il centro della parte immersa. Nel blocco dell’inizio sono 4,15 mm in piedi e la metà da sdraiato. Per questi 2 mm gira di 90 gradi.",
+        "wide": "In ogni blocco di ghiaccio più alto che largo la conca della posizione sdraiata è la più profonda. Eppure uno largo 9 cm resta in piedi, perché in mezzo c’è una collina: solo oltre i 38 gradi si scende. Un cubetto di ghiaccio regge su ogni faccia finché non lo si gira di 45 gradi.",
+        "light": "La forma da sola non basta, conta anche la densità. Una trave con l’estremità quadrata, densa la metà dell’acqua, non galleggia su nessuna delle facce piane: uno spigolo punta verso l’alto. Nel modello nessuna faccia piana regge per i quadrati immersi dal 22 al 78 %. Lo spigolo punta dritto verso l’alto tra il 29 e il 71 %; altrimenti galleggiano inclinati.",
+        "melting": "In mare il limite per il ghiaccio è a tre quarti dell’altezza, perché l’acqua salata solleva il blocco un po’ di più. Un blocco di ghiaccio largo 7 cm sta in piedi in acqua dolce e si ribalta in mare. In mare sono soprattutto le onde a restringere gli iceberg, finché si capovolgono."
+      },
+      "model": {
+        "intro": "Nel modello il blocco è un lungo parallelepipedo di un solo materiale. Gira solo attorno al suo asse lungo e in ogni momento galleggia tanto a fondo quanto richiede il suo peso.",
+        "energy": "L’energia del blocco e dell’acqua insieme dipende da una sola lunghezza: l’altezza del centro G del blocco sopra il centro B della sua parte immersa. Dove questa altezza è la più piccola nei dintorni, il blocco si ferma. Quanto ne sta sott’acqua lo dice il rapporto delle densità, uguale in ogni posizione.",
+        "flat": "L’altezza in piedi e da sdraiato. Se il blocco è largo la metà della sua altezza, da sdraiato è la metà. Ribaltandosi il blocco dell’inizio addirittura sale: il suo centro sta 4,2 cm sotto la superficie in piedi e 2,1 cm da sdraiato. L’energia viene dall’acqua che scende al suo posto.",
+        "gm": "Con questa forza si raddrizza un blocco poco inclinato: il braccio di leva è questa lunghezza per l’angolo. Nella costruzione navale si chiama altezza metacentrica. La larghezza aiuta al quadrato. Se la lunghezza è sotto zero, il blocco continua a girare invece di tornare.",
+        "critical": "Dalla condizione che l’altezza metacentrica sia sopra zero segue la larghezza necessaria. Per 10 cm di altezza al ghiaccio servono 6,76 cm in acqua dolce e 7,51 cm in mare. Un iceberg con molta neve è più leggero: con 850 kg/m³ gli serve 0,92 della sua altezza.",
+        "leans": "Appena sotto il limite il blocco non si sdraia ancora. Con 6,7 cm di larghezza il ghiaccio in acqua dolce si inclina di 10,5 gradi e resta così. Così vicino al limite avviene molto lentamente: dopo mezzo minuto sono solo 7 gradi. Justin Burton e altri lo videro nel 2012 con blocchi di plastica in una vasca d’acqua, con inclinazioni fino a circa 15 gradi.",
+        "real": "Negli stessi esperimenti tutti i blocchi chiaramente più stretti del limite si ribaltarono da soli. I più larghi si dovettero tirare oltre la collina con un filo. Questo concorda con il modello.",
+        "to_ship": "Come una nave si raddrizza con un peso in basso:",
+        "to_iceberg": "Quanto di un iceberg sporge, e che cosa c’entra con le montagne:"
+      },
+      "computed": {
+        "pieces": "La superficie dell’acqua taglia dall’estremità del blocco un triangolo o un quadrilatero. Il centro del pezzo più piccolo dà il centro B, senza alcuna approssimazione. L’altezza z viene calcolata per 360 inclinazioni; dove la sua pendenza cambia segno c’è una conca o una cima.",
+        "turn": "Così gira il blocco. La prima parte è il braccio di leva, cioè la pendenza della curva, la seconda il freno dell’acqua. Si calcola a passi di 5 millisecondi, e il blocco viene lasciato a 1 grado dalla verticale.",
+        "drag": "Il numero c = 0,8 è adattato: un blocco di plastica largo la metà della sua altezza deve avere, ribaltandosi, al massimo il 15 % dell’energia liberata come movimento. Tanto misurarono Burton e altri; il resto passa subito all’acqua. Perciò i tempi qui sono solo approssimativi.",
+        "left_out": "Sono trascurati l’acqua che gira con il blocco, il su e giù, la deriva e le onde. Mancano anche la fusione, i bordi arrotondati, la neve sull’iceberg e il ribaltamento attorno all’asse corto."
+      },
+      "symbols": {
+        "E": "energia del blocco e dell’acqua",
+        "m": "massa del blocco",
+        "g": "accelerazione di gravità, 9,81",
+        "z": "altezza di G sopra B",
+        "theta": "inclinazione del blocco",
+        "alpha": "parte immersa",
+        "rho": "densità del blocco",
+        "rhow": "densità dell’acqua",
+        "z0": "altezza di G sopra B, in piedi",
+        "z90": "altezza di G sopra B, da sdraiato",
+        "H": "altezza del blocco",
+        "W": "larghezza del blocco",
+        "GM": "altezza metacentrica",
+        "arm": "braccio di leva: pendenza dell’altezza z secondo l’inclinazione",
+        "c": "freno dell’acqua, 0,8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turnedice": {
+          "critical": {
+            "title": "L’iceberg con la neve",
+            "setting": "Largo 9 cm, 83 % immerso, in piedi.",
+            "reads": "Quanto deve essere largo un blocco, rispetto all’altezza, per stare in piedi.",
+            "why": "Verifica il limite con il numero di un articolo sugli iceberg. Prende 850 kg/m³ per il ghiaccio e 1025 kg/m³ per il mare e arriva a 0,92."
+          },
+          "arm": {
+            "title": "Il braccio di leva a 10 gradi",
+            "setting": "Largo 4 cm, 83 % immerso, inclinato di 10°.",
+            "reads": "Quanto il centro della parte immersa sta a lato del centro del blocco.",
+            "why": "Verifica la geometria con una formula ricavata in altro modo. Il valore è negativo: il blocco continua a girare."
+          },
+          "beam": {
+            "title": "La trave quadrata",
+            "setting": "Larga e alta 10 cm, 21,1 % immersa.",
+            "reads": "La larghezza necessaria, divisa per l’altezza, al limite.",
+            "why": "Verifica il limite con un esercizio di idraulica. Secondo questo una trave quadrata resta sulla faccia piana fino a 0,211, quindi lì il rapporto deve essere 1."
+          },
+          "corner": {
+            "title": "Lo spigolo in alto",
+            "setting": "Largo e alto 10 cm, 48,56 % immerso, inclinato di 45°.",
+            "reads": "A quale inclinazione il blocco si ferma.",
+            "why": "Verifica ciò che trova la ricerca delle conche. Alcuni ricercatori hanno fatto corpi simili con una stampante 3D e li hanno fatti galleggiare: lo spigolo puntava verso l’alto."
+          },
+          "fall": {
+            "title": "Due millimetri più in basso",
+            "setting": "Largo 5 cm, 91,7 % immerso, sdraiato.",
+            "reads": "Di quanto diminuisce l’altezza di G sopra B quando il blocco si ribalta.",
+            "why": "Verifica l’altezza in piedi e da sdraiato con l’energia che libera un iceberg che si ribalta.",
+            "step": "La fonte dà l’energia. Divisa per il peso del blocco, cioè per densità, gravità, lunghezza, larghezza e altezza, resta la lunghezza cercata."
+          },
+          "leans": {
+            "title": "Il blocco che si inclina soltanto",
+            "setting": "Largo 6,5 cm, 92,3 % immerso, inclinato di 8,6°.",
+            "reads": "A quale inclinazione si ferma un blocco di plastica un po’ troppo stretto.",
+            "why": "Verifica la posizione di riposo inclinata appena sotto il limite. Negli esperimenti si è vista con inclinazioni fino a 15°.",
+            "step": "Il braccio di leva della prima fonte viene posto uguale a zero e diviso per il seno. Resta un’equazione per il coseno, e da essa segue la tangente."
+          }
+        }
+      },
+      "symbols": {
+        "turnedice_epsilon": "larghezza divisa per altezza",
+        "turnedice_epsilonc": "larghezza divisa per altezza da cui il blocco sta in piedi",
+        "turnedice_alpha": "parte immersa",
+        "turnedice_theta": "inclinazione del blocco",
+        "turnedice_H": "altezza del blocco, 100 mm",
+        "turnedice_dx": "braccio di leva: quanto B sta di lato rispetto a G",
+        "turnedice_z": "altezza di G sopra B, in piedi e da sdraiato"
+      }
+    }
+  }
+}

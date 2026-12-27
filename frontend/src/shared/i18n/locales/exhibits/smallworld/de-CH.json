@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "smallworld": {
+      "view": "{{people}} Leute im Ring mit ihren Verbindungen, {{moved}} davon umgesteckt, und ein kürzester Weg von Ihnen zum Ziel",
+      "view_letters": "Wie viele der 64 Briefe über wie viele Leute dazwischen ankamen, im Mittel {{mean}}",
+      "you": "Sie",
+      "goal": "Ziel",
+      "letters_axis": "Leute dazwischen",
+      "at": {
+        "ring": "Hundert Leute stehen im Ring. Jeder kennt nur die zwei nächsten auf jeder Seite. Wer jemanden gegenüber erreichen will, muss sich herumreichen lassen: 25 Händedrücke.",
+        "move": "Nun ersetzt jemand einen Nachbarn durch eine Bekanntschaft irgendwo im Ring. Schieben Sie den Regler nach rechts und schauen Sie, was mit dem Weg geschieht."
+      },
+      "play": {
+        "title": "Verbindungen umstecken",
+        "hint": "Stecken Sie Verbindungen um, einzeln oder laufend. Tippen Sie auf einen Punkt, um das Ziel zu wechseln.",
+        "dice": "Anders verteilen",
+        "caption": "Je kräftiger ein Punkt, desto weniger Händedrücke bis zu Ihnen. Die dicke Linie ist ein kürzester Weg zum Ziel, die dünnen farbigen sind umgesteckte Verbindungen.",
+        "moved": "Umgesteckte Verbindungen",
+        "moved_hint": "Jede umgesteckte Verbindung behält ein Ende. Das andere geht zu jemandem, der zufällig gezogen wird.",
+        "one_more": "Eine mehr",
+        "other": "Platz des Ziels",
+        "other_hint": "Im Uhrzeigersinn gezählt, von Ihnen aus.",
+        "people": "Leute im Ring",
+        "friends": "Bekannte pro Person",
+        "mean": "Händedrücke im Mittel",
+        "farthest": "Händedrücke höchstens",
+        "clique": "Bekannte, die sich kennen",
+        "share": "Umgesteckt"
+      },
+      "status": {
+        "way": "Bis zum Ziel sind es {{steps}} Händedrücke.",
+        "known": "Das Ziel kennen Sie selbst: ein Händedruck.",
+        "none": "Zum Ziel führt kein Weg.",
+        "mean": "Im Mittel über alle Paare: {{mean}}.",
+        "apart": "Paare ohne Weg, im Mittel nicht mitgezählt: {{pairs}}."
+      },
+      "curve": {
+        "title": "Die Wege fallen, die Kreise bleiben",
+        "hint": "Dieselbe Stadt von einer umgesteckten Verbindung bis zu allen.",
+        "mean": "Händedrücke im Mittel",
+        "clique": "Bekannte, die sich kennen",
+        "left": "in % des Rings",
+        "share": "umgesteckte Verbindungen in %",
+        "caption": "Beide Linien zeigen, wie viel vom Wert des unberührten Rings übrig ist. Gestrichelt senkrecht: Ihre Einstellung."
+      },
+      "sweet": {
+        "answer": "Für die ganze Welt hat das niemand gemessen. Was es gibt, deutet auf etwa fünf oder sechs Händedrücke im Mittel, für einzelne Paare auch mehr. Das Modell erklärt, warum es so wenige sein können: Schon ein paar Bekanntschaften, die weit weg führen, genügen.",
+        "one": "Eine einzige umgesteckte Verbindung kann viel ausmachen. In der ersten Stadt sinkt der Weg zur Person gegenüber mit der ersten von 25 auf 17 Händedrücke, mit der zweiten auf 11. Die Abkürzung nützt nicht nur den beiden Enden, sondern auch ihren Nachbarn und deren Nachbarn.",
+        "few": "Zehn von 200 Verbindungen genügen in dieser Stadt, um den mittleren Weg von 12.9 auf 6.1 zu halbieren. Die Kreise merken davon kaum etwas: Statt 50 % der Bekannten einer Person kennen sich noch 45 %. Steckt man alle Verbindungen um, wird der Weg mit 3.5 nur wenig kürzer, aber von den Kreisen bleiben 3 %.",
+        "letters": "1969 veröffentlichten Jeffrey Travers und Stanley Milgram einen Versuch mit Briefen. 296 Leute in Nebraska und Boston sollten ein Schreiben über persönliche Bekannte zu einem Börsenmakler bringen. 217 schickten es weiter, 64 Briefe kamen an. Zwischen Anfang und Ziel lagen im Mittel 5.2 Leute, also 6.2 Händedrücke.",
+        "caption": "Die 64 angekommenen Briefe, aus der Abbildung von 1969 abgelesen. Gestrichelt: ihr Mittel. Von den verlorenen Briefen weiss man die Länge nicht. Lange Ketten reissen eher ab, darum kann das wahre Mittel höher liegen.",
+        "facebook": "2011 wurde Facebook ausgewertet, damals 721 Millionen Leute. Von einem zum anderen waren es im Mittel 4.74 Schritte. Nicht jede Freundschaft dort ist ein Händedruck, und die Welt ist grösser als Facebook.",
+        "world": "Eine Überschlagsrechnung zeigt, wie viel an den weiten Verbindungen hängt. Angenommen sind 8 Milliarden Menschen, von denen jeder 100 andere kennt. Kennt jeder nur Nachbarn, ist der Weg unermesslich lang. Sind die Bekannten zufällig verteilt, reichen etwa fünf Schritte, denn fünfmal hundertfach ergibt 10 Milliarden.",
+        "world_title": "Die Welt, überschlagen",
+        "world_ring": "alle nur mit Nachbarn",
+        "world_random": "alle zufällig verbunden"
+      },
+      "model": {
+        "intro": "Das Modell stammt von Duncan Watts und Steven Strogatz aus dem Jahr 1998. Leute sind Punkte, Bekanntschaften sind Linien. Gezählt werden die Linien auf dem kürzesten Weg, hier Händedrücke genannt.",
+        "ring": "Im unberührten Ring wächst der mittlere Weg mit der Zahl der Leute. Die Formel gilt für grosse Ringe.",
+        "random": "Sind alle Verbindungen zufällig, vervielfacht jeder Schritt die Zahl der Erreichten etwa um die Zahl der Bekannten. Darum wächst der Weg nur mit dem Logarithmus. Die Formel sagt, wie er wächst, nicht den genauen Wert.",
+        "size": "Der Unterschied zeigt sich beim Vergrössern. Mit 500 statt 100 Leuten und je vier Bekannten steigt der mittlere Weg im Ring von 12.9 auf 62.9. Sind alle Verbindungen umgesteckt, steigt er in der ersten Stadt nur von 3.5 auf 4.8.",
+        "circle": "Im Ring kennen sich viele Bekannte einer Person auch untereinander. Welcher Anteil das ist, hängt nur davon ab, wie viele jeder kennt.",
+        "cubed": "Drei kennen sich auch nach dem Umstecken noch, wenn keine ihrer drei Verbindungen umgesteckt wurde. Daher die dritte Potenz. Bei wenigen umgesteckten Verbindungen bleibt fast alles, wie es war.",
+        "why": "Warum hilft nicht einfach ein grosser Freundeskreis? Weil die Bekannten meiner Bekannten oft wieder dieselben Leute sind. Erst wer jemanden weit weg kennt, bringt neue Leute in Reichweite.",
+        "real": "Watts und Strogatz fanden dasselbe Muster in wirklichen Netzen. Bei 225 226 Filmschauspielern, verbunden durch gemeinsame Filme, waren es im Mittel 3.65 Schritte, und der Anteil der Bekannten, die sich kennen, betrug 79 %. Bei ebenso vielen zufälligen Verbindungen wären es 2.99 Schritte und 0.027 %.",
+        "epidemic_link": "Über kurze Wege wandert auch eine Krankheit rasch. Diese Seite nimmt an, dass jeder jeden trifft:",
+        "pagerank_link": "Ein anderes Netz, in dem die Verbindungen alles entscheiden:"
+      },
+      "computed": {
+        "moves": "Der Browser mischt alle Verbindungen des Rings und steckt sie der Reihe nach um. Ein Ende bleibt, das andere geht zu einer zufälligen Person, die noch nicht dazugehört. Im Fachartikel wird jede Verbindung mit einer festen Wahrscheinlichkeit umgesteckt. Hier ist es eine feste Zahl, damit jede weitere Verbindung in derselben Stadt dazukommt.",
+        "ways": "Von jeder Person aus breitet sich die Suche Schritt um Schritt aus: erst die Bekannten, dann deren Bekannte. So ergeben sich alle kürzesten Wege, und daraus das Mittel über alle Paare.",
+        "left_out": "Weggelassen ist vieles. Manche Leute kennen sehr viele andere, die meisten wenige. Bekannte finden sich über Beruf, Familie und Wohnort, nicht in einem Ring. Und niemand überblickt das ganze Netz: Ein Brief findet darum nicht unbedingt den kürzesten Weg."
+      },
+      "symbols": {
+        "L": "Händedrücke auf dem kürzesten Weg, im Mittel über alle Paare",
+        "n": "Zahl der Leute",
+        "k": "Bekannte pro Person",
+        "ln": "natürlicher Logarithmus",
+        "C0": "Anteil der Bekannten, die sich kennen, im unberührten Ring",
+        "C": "Anteil der Bekannten, die sich kennen",
+        "p": "Anteil der umgesteckten Verbindungen, von 0 bis 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallworld": {
+          "sketch": {
+            "title": "Zwanzig Leute, von Hand gezählt",
+            "setting": "20 Leute, je 4 Bekannte, nichts umgesteckt.",
+            "reads": "Die Händedrücke von einer Person zu allen 19 anderen, gemittelt.",
+            "why": "Prüft das Zählen der Wege. Von Hand: 55/19 = 2.895.",
+            "step": "Auf jeder Seite stehen neun Leute. Je zwei sind 1, 2, 3 und 4 Händedrücke entfernt, der neunte 5. Das gibt 25 pro Seite. Dazu kommt die Person gegenüber mit 5, zusammen 55."
+          },
+          "ring": {
+            "title": "Ein grosser Ring: 25 Händedrücke",
+            "setting": "500 Leute, je 10 Bekannte, nichts umgesteckt.",
+            "reads": "Der mittlere Weg im Ring ohne Abkürzung.",
+            "why": "Prüft den einen Grenzfall. Von Hand: 500/(2 · 10) = 25, auf der Seite 25.45, weil nur ganze Händedrücke zählen. Erlaubt sind 2 %."
+          },
+          "clique": {
+            "title": "Zwei Drittel kennen sich",
+            "setting": "500 Leute, je 10 Bekannte, nichts umgesteckt.",
+            "reads": "Der Anteil der Bekannten einer Person, die sich auch untereinander kennen.",
+            "why": "Prüft das Zählen der Kreise. Von Hand: 3 · 8/(4 · 9) = 0.667."
+          },
+          "cubed": {
+            "title": "Ein Zehntel umgesteckt, die Kreise halten",
+            "setting": "500 Leute, je 10 Bekannte, 250 von 2500 Verbindungen umgesteckt.",
+            "reads": "Derselbe Anteil, nachdem jede zehnte Verbindung umgesteckt ist.",
+            "why": "Prüft das Umstecken. Von Hand: 0.667 · 0.9³ = 0.486, auf der Seite 0.491. Erlaubt sind 5 %, weil es eine einzelne gezogene Stadt ist."
+          },
+          "random": {
+            "title": "Alles umgesteckt: knapp drei",
+            "setting": "500 Leute, je 10 Bekannte, alle 2500 Verbindungen umgesteckt.",
+            "reads": "Der mittlere Weg, wenn alle Verbindungen zufällig liegen.",
+            "why": "Prüft den anderen Grenzfall. Von Hand: ln 500/ln 10 = 2.70, auf der Seite 2.94. Die Formel ist eine Näherung, darum sind 10 % erlaubt."
+          },
+          "letters": {
+            "title": "Die Briefe von 1969: 5.2 dazwischen",
+            "setting": "Die 64 angekommenen Briefe, aus der Abbildung abgelesen.",
+            "reads": "Das Mittel der Leute zwischen Anfang und Ziel.",
+            "why": "Prüft das Ablesen der Abbildung. 330 Leute auf 64 Briefe sind 5.16, der Fachartikel nennt gerundet 5.2. Erlaubt ist 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "smallworld_L": "Händedrücke auf dem kürzesten Weg, im Mittel",
+        "smallworld_S": "Summe der Händedrücke zu den neun Leuten auf einer Seite",
+        "smallworld_n": "Zahl der Leute",
+        "smallworld_k": "Bekannte pro Person",
+        "smallworld_C0": "Anteil der Bekannten, die sich kennen, im unberührten Ring",
+        "smallworld_C": "Anteil der Bekannten, die sich kennen",
+        "smallworld_p": "Anteil der umgesteckten Verbindungen",
+        "smallworld_Z": "Leute dazwischen, im Mittel",
+        "smallworld_z": "Leute zwischen Anfang und Ziel eines Briefs",
+        "smallworld_N": "Zahl der Briefe mit so vielen Leuten dazwischen"
+      }
+    }
+  }
+}

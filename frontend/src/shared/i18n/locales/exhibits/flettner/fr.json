@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "flettner": {
+      "at": {
+        "ship": "Sur le pont se dressent deux grands cylindres, hauts de 15 m et larges de 2,8 m. Il n’y a pas de voiles. Un moteur fait tourner les cylindres. C’est ainsi que naviguait en 1924 le « Buckau » de l’ingénieur Anton Flettner ; le navire d’ici est calculé d’après lui.",
+        "force": "Quand le vent souffle de côté, les cylindres qui tournent poussent le navire vers l’avant, en travers du vent.",
+        "you": "Vous choisissez à quelle vitesse et dans quel sens tournent les cylindres, et comment souffle le vent. La page calcule la vitesse du navire et ce que demande le moteur."
+      },
+      "view_ship": "Le navire vu d’en haut avec ses deux cylindres qui tournent, le vent et les forces vers l’avant et vers le côté",
+      "view_power": "Ce que demande le moteur des cylindres et ce qu’il faudrait à une hélice pour la même vitesse, selon les tours par minute",
+      "view_trick": "Croquis : le cylindre qui tourne dévie le vent d’un côté et est lui-même poussé de l’autre",
+      "play": {
+        "title": "Mettez les cylindres en marche",
+        "hint": "Faites tourner les cylindres plus vite, plus lentement ou dans l’autre sens, et faites venir le vent d’ailleurs.",
+        "side_wind": "Vent de travers",
+        "reverse": "Tourner à l’envers",
+        "close": "Vent presque de face",
+        "turns": "Rotation",
+        "turns_hint": "Tours par minute ; sous zéro, dans l’autre sens. Les cylindres du « Buckau » étaient faits pour 120.",
+        "angle": "Le vent vient de",
+        "angle_hint": "0° : droit devant, 90° : de côté, 180° : de derrière.",
+        "wind": "Vitesse du vent",
+        "knots": "nd",
+        "speed_tile": "Le navire avance à",
+        "speed_note": "nœuds, soit {{kmh}} km/h",
+        "motor_tile": "Moteur des cylindres",
+        "motor_note": "d’après des mesures d’aujourd’hui ; lors du trajet de 1925, c’était {{trial}} kW",
+        "propeller_tile": "Hélice, même vitesse",
+        "propeller_note": "par temps calme, calculé d’après un trajet de 1924",
+        "propeller_none": "Le navire n’avance pas.",
+        "thrust_tile": "Force vers l’avant",
+        "thrust_note": "et {{side}} kN vers le côté, que la coque retient",
+        "thrust_back": "sous zéro : vers l’arrière. Vers le côté, {{side}} kN",
+        "ratio_tile": "Paroi du cylindre et vent",
+        "ratio_note": "La paroi va à {{skin}} m/s, le vent à bord souffle à {{felt}} m/s.",
+        "ratio_beyond": "Paroi {{skin}} m/s, vent à bord {{felt}} m/s. Les mesures s’arrêtent à 5 ; au-delà, la page suppose les forces de 5.",
+        "least_tile": "Angle nécessaire",
+        "least_note": "Le vent doit venir d’au moins cet angle par rapport à l’avant ; ici {{now}}°.",
+        "least_none": "seulement en tournant dans le bon sens",
+        "caption": "Vu d’en haut, l’avant est à droite. Un croquis : les cylindres sont trop gros et tournent cinq fois trop lentement. Traits : le vent tel qu’on le sent à bord.",
+        "status": {
+          "cheaper": "Le navire avance à {{kn}} nœuds. Le moteur des cylindres demande {{motor}} kW ; il faudrait {{propeller}} kW à une hélice pour cette vitesse.",
+          "dearer": "Le navire n’avance qu’à {{kn}} nœuds. Ici, une hélice demanderait moins : {{propeller}} kW au lieu de {{motor}} kW.",
+          "drag": "Le navire avance à {{kn}} nœuds, mais seulement parce que le vent pousse les cylindres par l’arrière. La force en travers du vent n’aide pas ici.",
+          "ahead": "Le navire n’avance pas. À cette rotation, le vent doit s’écarter d’au moins {{deg}}° de l’avant.",
+          "backwards": "Les cylindres tournent dans le mauvais sens : le vent pousse le navire vers l’arrière.",
+          "still": "Les cylindres sont à l’arrêt. Le vent ne les pousse que là où il souffle, et ici ce n’est pas vers l’avant."
+        }
+      },
+      "scene": {
+        "wind": "vent sur l’eau",
+        "felt": "vent ressenti à bord",
+        "thrust": "force vers l’avant",
+        "side": "force vers le côté",
+        "push": "force",
+        "fast": "l’air est entraîné",
+        "slow": "air freiné"
+      },
+      "chart": {
+        "propeller": "il faudrait à une hélice",
+        "motor": "le moteur des cylindres demande",
+        "trial": "moteur des cylindres, trajet de 1925",
+        "turns": "tours par minute",
+        "caption": "Pour le vent réglé ; les points montrent votre rotation. Là où le navire n’avance pas, l’hélice est à zéro."
+      },
+      "sweet": {
+        "answer": "Oui, avec des cylindres qui tournent. Un cylindre à l’arrêt est seulement poussé par le vent devant lui. Un cylindre qui tourne entraîne l’air : d’un côté sa paroi va avec le vent, de l’autre contre lui. Derrière le cylindre, l’air part donc en biais, d’un côté, et le cylindre est poussé de l’autre, en travers du vent. C’est l’effet Magnus. Par un vent de travers de 6 m/s et à 120 tours par minute, cela fait 14,2 kN vers l’avant dans ce modèle : le navire avance à 8,5 nœuds et le moteur demande 3,1 kW. Il faudrait 123,1 kW à une hélice. La différence vient du vent.",
+        "caption": "Un cylindre vu d’en haut, le vent vient du haut de l’image. L’air est un croquis, pas un calcul.",
+        "trial": "On en fit l’essai en mer. En novembre 1924, le « Buckau » atteignit au plus 7,85 nœuds avec l’hélice, pour 134 ch. En janvier 1925, il atteignit 8,2 nœuds avec les seuls cylindres ; pour tourner, ils prenaient 33,4 ch, le quart. La source ne dit ni la force du vent ni d’où il venait. Avec 33,4 ch à l’hélice, ce serait 4,9 nœuds d’après le calcul de cette page. Ces 33,4 ch font 24,6 kW, huit fois ce que le modèle donne pour le moteur ; il s’appuie sur des cylindres d’aujourd’hui.",
+        "dispute": "On en débattit pourtant. Le chercheur F. Ahlborn écrivit en 1929 que le cylindre n’était pas une machine à vent, mais qu’il était mû par le moteur, comme une hélice. W. Hoff lui opposa les deux trajets. Ahlborn ne l’admit pas : le vent du second trajet n’était pas indiqué, et il pousse aussi le navire lui-même. Aujourd’hui encore, une page de la NASA dit que le même moteur aurait donné plus de poussée sur une hélice. Cela ne s’accorde pas avec ces deux trajets.",
+        "why_not": "Le hic : il faut du vent, et il ne doit pas venir de face. S’il ne s’écarte que de 20° de l’avant, à 6 m/s, le navire avance à 2,2 nœuds dans ce modèle, et une hélice demanderait moins de puissance que le moteur des cylindres. Les cargos d’aujourd’hui à cylindres ont donc aussi des hélices : l’« E-Ship 1 » porte quatre cylindres et deux hélices."
+      },
+      "model": {
+        "intro": "Le moteur fait tourner les cylindres, la force vient du vent. On cherche la vitesse à laquelle la force vers l’avant et la résistance de l’eau sont égales.",
+        "felt": "Dès que le navire avance, le vent de sa marche s’ajoute. À bord, le vent souffle donc plus fort et plus de face : au départ de cette page à 7,4 au lieu de 6 m/s, et de 54° au lieu de 90°.",
+        "ratio": "C’est ce rapport qui compte : la vitesse de la paroi du cylindre comparée au vent à bord. Au départ de cette page, elle va 2,4 fois plus vite.",
+        "forces": "L agit en travers du vent à bord, D dans son sens. Vers l’avant ne compte que ce qui pointe dans le sens de la marche : si le vent à bord vient de biais par l’avant, D freine. Si les cylindres tournent dans l’autre sens, L est négative.",
+        "least": "Le navire au repos n’est poussé vers l’avant que si le vent s’écarte de l’avant de plus que cet angle : à 120 tours par minute et 6 m/s, c’est 15,3°. En mer, il en faut plus, car un navire dérive aussi de côté. Pour le « Buckau », on cite 20° à 30°.",
+        "hull": "La résistance de la coque croît avec le carré de la vitesse. R₀ se tire du trajet avec l’hélice : 134 ch à 7,85 nœuds, dont la moitié agit. Cela donne 12,2 kN. Cette moitié est une hypothèse de W. Hoff, qui la disait lui-même très faible. Si 55 % agissent, le navire avance à 8,1 au lieu de 8,5 nœuds au départ de cette page.",
+        "power": "P_M est ce que demande le moteur des cylindres, P_S ce qu’il faudrait à une hélice par temps calme. Cette dernière croît avec le cube de la vitesse.",
+        "kin": "Comment un bateau à voiles remonte le vent, et comment le même effet fait plonger une balle de tennis :"
+      },
+      "computed": {
+        "fits": "F. Tillig et J. Ringsberg ont ajusté ces formules en 2020 à des calculs d’écoulement et à des mesures sur un ferry. Elles valent pour des cylindres six fois plus hauts que larges, avec un disque deux fois plus large. Ceux d’ici sont 5,4 fois plus hauts que larges.",
+        "beyond": "Les mesures vont jusqu’à r = 5. Au-delà, la page garde c_L et c_D et fait croître la puissance avec le cube de la rotation ; c’est une hypothèse. À petit r, c_D est trop faible : à r = 0,5 la formule donne 0,2, on a mesuré 0,5 à 0,8.",
+        "solved": "La page cherche la vitesse en coupant 50 fois en deux entre 0 et 20 m/s : là où les cylindres poussent encore plus que l’eau ne freine, le navire va plus vite. Si le navire au repos n’est pas poussé vers l’avant, il reste sur place ; la marche arrière n’est pas calculée.",
+        "ship": "L’épaisseur, la hauteur et la rotation des cylindres sont données par A. Betz en 1925. F. Rizzo indique la même année 18,5 m de haut au lieu de 15 m.",
+        "compared": "Le navire est sans doute trop rapide ici. Par un vent de travers de 5 m/s, le modèle donne 7,6 nœuds. Rizzo calculait 5,9 nœuds en 1925, et il cite des rapports de cinq à six nœuds par vent ordinaire.",
+        "left_out": "Laissés de côté : la dérive, la gîte, les vagues, le vent sur la coque et les superstructures, le vent plus fort en hauteur, et le fait que les deux cylindres modifient l’air l’un de l’autre."
+      },
+      "symbols": {
+        "u": "vitesse du vent à bord",
+        "W": "vitesse du vent sur l’eau",
+        "V": "vitesse du navire",
+        "gamma": "angle du vent par rapport à l’avant",
+        "r": "vitesse de la paroi du cylindre sur le vent à bord",
+        "d": "largeur d’un cylindre, 2,8",
+        "n": "tours par seconde",
+        "L": "force en travers du vent à bord",
+        "D": "force dans le sens du vent à bord",
+        "T": "force vers l’avant",
+        "rho": "masse volumique de l’air, 1,225",
+        "cL": "coefficient de la force en travers",
+        "cD": "coefficient de la force dans le vent",
+        "A": "largeur fois hauteur des deux cylindres, 84",
+        "beta": "angle du vent à bord par rapport à l’avant",
+        "beta0": "angle à partir duquel le navire au repos est poussé vers l’avant",
+        "R0": "résistance lors du trajet avec l’hélice, 12 200",
+        "V0": "vitesse du trajet avec l’hélice, 4,04",
+        "PM": "puissance du moteur des cylindres",
+        "cP": "coefficient de cette puissance",
+        "PS": "puissance qu’il faudrait à une hélice",
+        "P0": "puissance du trajet avec l’hélice, 98 600"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "flettner_u": "vitesse du vent à bord",
+        "flettner_r": "vitesse de la paroi du cylindre sur le vent à bord",
+        "flettner_d": "largeur d’un cylindre, 2,8",
+        "flettner_n": "tours par seconde",
+        "flettner_L": "force en travers du vent à bord",
+        "flettner_T": "force vers l’avant",
+        "flettner_rho": "masse volumique de l’air, 1,225",
+        "flettner_cL": "coefficient de la force en travers",
+        "flettner_cD": "coefficient de la force dans le vent",
+        "flettner_A": "largeur fois hauteur des deux cylindres, 84",
+        "flettner_V": "vitesse du navire",
+        "flettner_beta0": "angle à partir duquel le navire au repos est poussé vers l’avant",
+        "flettner_P0": "puissance du trajet avec l’hélice, 98 600",
+        "flettner_V0": "vitesse du trajet avec l’hélice, 7,85 nd",
+        "flettner_q": "combien de fois plus rend chaque cheval",
+        "flettner_V1": "vitesse du trajet avec les cylindres, 8,2",
+        "flettner_P1": "puissance pour tourner les cylindres, 24 600",
+        "flettner_Va": "vitesse supposée, 12",
+        "flettner_Ra": "résistance à cette vitesse, 55 400 selon Rizzo",
+        "flettner_eta": "part efficace de la puissance de l’hélice, 0,5"
+      },
+      "cases": {
+        "flettner": {
+          "trial": {
+            "title": "Cylindres contre hélice : 4,58 fois",
+            "setting": "Vent de travers de 5,7 m/s, 120 tours : le navire avance ici à 8,2 nœuds, comme le « Buckau » en 1925. La source ne donne pas son vent.",
+            "reads": "W. Hoff compara 134 ch à l’hélice et 33,4 ch aux cylindres. La puissance croissant avec le cube de la vitesse, il trouve 4,58.",
+            "why": "Vérifie comment la page calcule la puissance d’une hélice. Elle trouve 4,57."
+          },
+          "lift": {
+            "title": "Coefficient à vitesse triple : 9,5",
+            "setting": "Vent de travers de 4,56 m/s, 120 tours : la paroi va trois fois plus vite que le vent à bord.",
+            "reads": "Tillig et Ringsberg donnent environ 9,5 pour leur modèle. Un essai en soufflerie donnait 6,5, un calcul d’écoulement 8,5.",
+            "why": "Vérifie que la formule est bien reprise ; la page trouve 9,52. L’écart montre combien ces coefficients sont incertains."
+          },
+          "ratio": {
+            "title": "Paroi contre vent : 3,45",
+            "setting": "Vent de 5 m/s droit devant, 120 tours. Le navire est à l’arrêt, il n’y a donc pas de vent de marche.",
+            "reads": "F. Rizzo compte en 1925 avec 3,45 pour le « Buckau » par un vent de 5 m/s.",
+            "why": "Vérifie la largeur et la rotation des cylindres. La page trouve 3,52 ; Rizzo a sans doute arrondi en route."
+          },
+          "speed": {
+            "title": "Vitesse par 5 m/s de vent : 5,90 nœuds",
+            "setting": "Vent de travers de 5 m/s, 120 tours.",
+            "reads": "Rizzo trouva en 1925 5,90 nœuds avec des coefficients de soufflerie.",
+            "why": "Compare deux calculs, pas une mesure. La page trouve 7,60 nœuds, 29 % de plus. Rizzo négligeait le vent de marche et supposait des cylindres plus hauts et une coque plus résistante à l’avance."
+          },
+          "balance": {
+            "title": "Force et résistance à l’équilibre : 14,2 kN",
+            "setting": "Le départ de cette page : vent de travers de 6 m/s, 120 tours.",
+            "reads": "La résistance à 8,45 nœuds se déduit du trajet avec l’hélice.",
+            "why": "Vérifie que la recherche de la vitesse tombe sur l’équilibre. Cela ne dit rien de la nature.",
+            "step": "La puissance est la force fois la vitesse : la moitié de 134 ch divisée par 7,85 nœuds fait 12,2 kN. Fois (8,45/7,85)², cela donne 14,2 kN."
+          },
+          "close": {
+            "title": "Aussi près du vent : 13,5°",
+            "setting": "Vent de 8 m/s venant de 20°, 120 tours. Sous 13,5°, le navire resterait à l’arrêt.",
+            "reads": "La force vers l’avant est nulle là où L·sin β = D·cos β.",
+            "why": "Vérifie à la fois les deux coefficients et la décomposition des forces.",
+            "step": "La paroi va 2,2 fois plus vite que le vent. Les formules donnent alors c_L = 6,91 et c_D = 1,66, et tan β₀ est leur rapport."
+          }
+        }
+      }
+    }
+  }
+}

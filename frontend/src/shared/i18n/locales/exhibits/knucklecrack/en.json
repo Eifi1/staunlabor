@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "knucklecrack": {
+      "at": {
+        "finger": "Somebody pulls a finger, and the joint at its root cracks. Pulled again at once, it stays silent. Only after a while does it crack again; about 20 minutes are reported.",
+        "you": "Here you pull a computed joint and look inside. Then you wait as long as you like and pull again. Whether cracking fingers does good or harm is not the subject here."
+      },
+      "view_scene": "The finger joint cut open: the hand’s bone at the left, the finger’s at the right, the fluid between them and, after the crack, the gas",
+      "view_chart": "The gap’s width over the pull: with a jump the first time, without one afterwards",
+      "view_cameras": "How long a single picture lasts in four recordings, compared with how long the crack lasts",
+      "scene": {
+        "crack": "Crack!",
+        "pull": "Pull {{n}} N",
+        "hand": "Hand",
+        "finger": "Finger",
+        "gap": "Gap {{mm}} mm"
+      },
+      "chart": {
+        "gap": "gap at the middle, mm",
+        "first": "first pull",
+        "again": "with gas in the gap",
+        "pull": "pull, N",
+        "caption": "The first time the joint holds and then springs open. With gas still in it, it opens without a jump. The dashed line is drawn, not computed."
+      },
+      "cameras": {
+        "mri": "MRI, one picture",
+        "crack": "the whole crack, about",
+        "xray": "X-ray film, one picture",
+        "ultrasound": "ultrasound of 2016, one picture",
+        "needed": "needed would be at most",
+        "axis": "milliseconds, ten times more at each mark",
+        "fastest": "ultrasound of 2014, one picture"
+      },
+      "play": {
+        "title": "Pull the finger",
+        "hint": "Pull until it cracks. Then try again at once, and find out how long you have to wait.",
+        "caption": "The stronger the fluid’s colour, the lower the pressure. The gas is drawn pressed flat and reaches at most to the gap’s edge.",
+        "at_once": "Again at once",
+        "after": "After {{min}} minutes",
+        "pull_n": "Pull on the finger",
+        "pull_n_hint": "Of this the fluid bears 15 % in the model. 10 N is about the weight of one kilogram.",
+        "minutes": "Time since the last crack",
+        "minutes_hint": "Nobody pulls while you wait.",
+        "gap_mm": "Gap at rest",
+        "gap_mm_hint": "Measured shortly before the crack: 0.93 mm on average.",
+        "bubble_mm": "Gas of the crack, as a ball",
+        "bubble_mm_hint": "The radius. 2.5 mm fills the space by which the joint opens.",
+        "dissolved": "Gas already in the fluid",
+        "dissolved_hint": "The share of what it can take up. The fuller it is, the more slowly the bubble dissolves.",
+        "centre": "Pressure at the middle",
+        "centre_gas": "not computed with gas",
+        "needed": "Tears at",
+        "needed_note": "below naught from {{n}} N",
+        "gap": "Gap now",
+        "gas": "Gas now, radius",
+        "life": "Gas dissolved after",
+        "status": {
+          "rest": "Nobody pulls, and there is no gas in the gap. The joint is ready.",
+          "sticks": "{{pull}} N of pull: the gap holds, and the pressure at the middle falls to {{kpa}} kPa.",
+          "tension": "{{pull}} N of pull: the fluid is being stretched, {{kpa}} kPa at the middle. It still holds.",
+          "cracks": "It cracks. The fluid has torn, gas fills the gap, and it stands {{mm}} mm open.",
+          "gas": "Gas from the last crack is still there: a ball of {{gas}} mm radius. It is dissolved in {{wait}} min at the latest.",
+          "opens": "Silence. There is still gas in the gap, which opens smoothly to {{mm}} mm. Wait up to {{wait}} min more."
+        }
+      },
+      "model": {
+        "intro": "In the joint the round head of one bone lies in the cup of the other, with a thin film of joint fluid between them. If the bones are pulled apart, fluid would have to flow into the gap. It hardly manages to, and so the pressure falls, lowest at the middle.",
+        "pressure": "The pressure at the middle: the air’s, less something that grows with the load on the fluid. The narrower the gap, the more the same load does.",
+        "tears": "From 14.5 N of pull the pressure in this model is below naught: the fluid is stretched like a rope. At −460 kPa we let it tear. Nobody has measured that value; it is chosen so that the joint cracks at about 80 N, as was recorded for one joint in 1947. Then the gap springs open by 0.96 mm, the mean of ten joints filmed by magnetic resonance, and gas that was dissolved in the fluid fills the cavity.",
+        "width": "A wider gap needs more pull: 95 N at 1.4 mm, 107 N at 2 mm. Real joints more than about 1.4 mm apart could not be made to crack at all. The model has no such sharp limit.",
+        "dissolves": "Why it then stays silent: as long as there is gas in the gap, the gas expands as one pulls, and the fluid no longer has to tear. The equation says how fast the bubble shrinks as its gas moves back into the fluid.",
+        "wait": "For a ball of carbon dioxide as large as the space that sprang open (2.5 mm radius) this gives 12.8 minutes; if the fluid already holds three tenths of what it can take, 21 minutes. That is the order of magnitude of the reported 20 minutes, no more: in the joint the gas is flat, little fluid surrounds it, and an ultrasound study found that the wait can be much longer.",
+        "to_pistolshrimp": "A bubble that does bang as it falls in:",
+        "to_soda": "How gas comes out of a liquid when the pressure falls:"
+      },
+      "computed": {
+        "numbers": "The head has a radius of 6.44 mm, the cup 11.46 mm; they face each other over 45° to each side. The sizes and the pressure formula are from Chandran Suja and Barakat’s paper (2018), which took the formula from Unsworth, Dowson and Wright (1971). Of the pull the fluid bears 15 %, the same paper’s rough estimate.",
+        "whole": "The number A makes the drop in pressure over the whole surface add up to exactly the load.",
+        "life": "The bubble’s equation can be solved in closed form; this is the time after which it is gone. Twice the radius, four times as long.",
+        "sound": "This page does not compute the bang. Chandran Suja and Barakat simulated it. With the numbers they print, their formula puts the pressure under a load of 13 N at −388 kPa, and their bubble’s gas pressure would start below naught too. So we could not retrace their computation.",
+        "left_out": "Not in the model: ligaments and capsule, how viscous the fluid is and how fast somebody pulls, the gas’s flat shape and its other parts. Diffusion and solubility are those of carbon dioxide in water at 25 °C, not in warm joint fluid. That the gas stays in the gap of the relaxed joint too, until it has dissolved, is the model’s assumption."
+      },
+      "sweet": {
+        "birth": "Does it bang when the cavity is born? That is how Kawchuk and colleagues read it in 2015 from ten joints they filmed in an MRI scanner: the cavity appeared as the joint cracked and stayed visible while the pull went on. When it ended, the cavity usually left the picture; whether it dissolved or moved to the edge, the film did not show. But they also wrote that their work does not explain why it is so loud.",
+        "collapse": "Or does it bang when the bubble falls in again at once? Chandran Suja and Barakat’s simulation of 2018 speaks for that: even a partial collapse gave a bang like the ones they recorded, and left a small bubble behind.",
+        "caption": "How long one picture lasts, compared with the whole crack.",
+        "open": "A film could decide it, if it were fast enough. To resolve what happens takes at least 1200 pictures a second, according to an earlier paper. The X-ray film was too slow for that, and one picture of the MRI film lasts more than thirty times as long as the whole crack. An ultrasound film of the joint at the base of the thumb, from 2014, was fast enough at 15,000 pictures a second, but its authors did not report when the bubble formed. A slower one from 2016 showed a flash in the gap only after the audible crack, between 4.3 and 8.6 ms later. So the question stays open here."
+      },
+      "symbols": {
+        "p": "pressure at the middle of the gap",
+        "p0": "pressure of the air",
+        "w": "load on the fluid, 15 % of the pull",
+        "h": "width of the gap at the middle",
+        "rm": "radius of the bone’s head",
+        "rp": "radius of the cup",
+        "eps": "how close the surfaces are: 1 when they touch",
+        "theta1": "angle from the middle to the edge, 45°",
+        "a": "number that makes the whole add up to the load",
+        "b": "how much stronger the middle pulls than the edge",
+        "r": "radius of the bubble",
+        "time": "time since the crack",
+        "d": "diffusion coefficient of the gas",
+        "lambda": "solubility of the gas, times the share still free",
+        "t": "time until the bubble has dissolved",
+        "r0": "radius of the bubble just after the crack",
+        "nf": "short for the middle and the edge",
+        "ab": "abbreviations"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knucklecrack_p": "pressure at the middle of the gap",
+        "knucklecrack_p0": "pressure of the air",
+        "knucklecrack_w": "load on the fluid, 15 % of the pull",
+        "knucklecrack_h": "width of the gap at the middle",
+        "knucklecrack_rm": "radius of the bone’s head",
+        "knucklecrack_eps": "how close the surfaces are: 1 when they touch",
+        "knucklecrack_theta1": "angle from the middle to the edge, 45°",
+        "knucklecrack_a": "number that makes the whole add up to the load",
+        "knucklecrack_b": "how much stronger the middle pulls than the edge",
+        "knucklecrack_r": "radius of the bubble",
+        "knucklecrack_time": "time since the crack",
+        "knucklecrack_d": "diffusion coefficient of the gas",
+        "knucklecrack_lambda": "solubility of the gas, times the share still free",
+        "knucklecrack_t": "time until the bubble has dissolved",
+        "knucklecrack_r0": "radius of the bubble just after the crack",
+        "knucklecrack_dp": "drop in pressure below the air’s",
+        "knucklecrack_theta": "angle away from the middle",
+        "knucklecrack_ds": "ring-shaped piece of the surface",
+        "knucklecrack_dh": "by so much the gap opens"
+      },
+      "cases": {
+        "knucklecrack": {
+          "centre": {
+            "title": "Load of 13 N: −388 kPa",
+            "setting": "A gap of 1.6 mm and a pull of 87 N, of which the fluid bears 13 N: the case of the 2018 paper.",
+            "reads": "The pressure at the middle of the gap.",
+            "why": "Checks the pressure formula with the printed sizes. The paper itself gives no pressure, only that it lies well below the vapour pressure."
+          },
+          "load": {
+            "title": "All together: 12 N",
+            "setting": "The page’s joint, a pull of 80 N.",
+            "reads": "The drop in pressure, added up over the whole surface along the pull.",
+            "why": "Finds a mistake in the long number A that would not show at the middle alone.",
+            "step": "The fluid bears 15 % of the pull. This load must come out when the drop in pressure is summed over the surface ring by ring."
+          },
+          "jump": {
+            "title": "Springs open to 1.89 mm",
+            "setting": "The page’s joint, a pull of 100 N.",
+            "reads": "The gap’s width after the crack.",
+            "why": "The jump is measured, not computed: the mean of ten joints of one person, with a spread of 0.59 mm."
+          },
+          "room": {
+            "title": "Room for a radius of 2.5 mm",
+            "setting": "The page’s joint, an hour after the last crack.",
+            "reads": "The radius of the ball of gas the page starts with.",
+            "why": "The bubble is not fitted to the 20 minutes; it follows from the measured jump. 2 % are allowed because the page rounds 2.46 mm to 2.5 mm.",
+            "step": "The area over which the bones face each other, times the jump of 0.96 mm, gives 62.5 mm³. A ball of that volume has a radius of 2.46 mm."
+          },
+          "wait": {
+            "title": "Dissolved after 12.8 min",
+            "setting": "A ball of carbon dioxide of 2.5 mm radius, 5 minutes after the crack.",
+            "reads": "The whole time until the bubble is gone.",
+            "why": "The page uses a closed formula; here the same equation runs in small steps of time.",
+            "step": "In Epstein and Plesset’s equation the surface tension is left out, and the fluid holds no gas at the start. Then only solubility and diffusion from the tables remain."
+          },
+          "half": {
+            "title": "Half the size: 3.2 min",
+            "setting": "A ball of 1.25 mm radius, 2 minutes after the crack.",
+            "reads": "The whole time until the bubble is gone.",
+            "why": "Checks that the wait grows with the square of the radius.",
+            "step": "With lengths measured in the starting radius and times in R₀²/D, the equation looks the same for every bubble. So half the radius means a quarter of the time."
+          }
+        }
+      }
+    }
+  }
+}

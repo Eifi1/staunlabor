@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flashcharge": {
+      "at": {
+        "camera": "Una macchina fotografica con flash incorporato contiene solo una piccola pila. Dopo ogni lampo bisogna aspettare qualche secondo che il prossimo sia pronto. Il lampo stesso è finito prima che lo si sia visto bene.",
+        "page": "Qui si vede che cosa succede durante l’attesa. Si calcola con i dati di una macchina usa e getta di un laboratorio universitario: un condensatore da 160 µF caricato a 320 V, circa 1 Ω nel tubo acceso, circa 7 s di carica. Un flash vero resta chiuso: il suo condensatore, avverte l’Università del Colorado, può dare una scossa dolorosa anche senza la pila."
+      },
+      "view_scene": "A sinistra la pila, al centro il condensatore con il suo livello, a destra il tubo davanti al riflettore. In mezzo è scritta la potenza con cui si riempie e si svuota",
+      "view_chart": "A sinistra l’energia nel condensatore, che cresce in modo uniforme per secondi. A destra la potenza nel tubo, che si spegne in frazioni di millisecondo",
+      "view_trick": "Quattro rettangoli di uguale area: 1 W per 8 s, 2 W per 4 s, 4 W per 2 s, 8 W per 1 s",
+      "play": {
+        "title": "Caricare e scattare",
+        "hint": "Faccia prima un lampo con il condensatore pieno. Poi ne faccia subito un altro, prima che sia di nuovo pieno.",
+        "flash": "Lampo",
+        "fill": "Riempi",
+        "waited": "In carica da",
+        "waited_hint": "Da quanto tempo il condensatore si carica, contando da vuoto. È segnata la metà del tempo di carica.",
+        "volts": "Tensione da pieno",
+        "volts_hint": "A questa tensione la carica si ferma. Il doppio della tensione è quattro volte l’energia. Segnati: 160 e 320 V.",
+        "capacitance": "Capacità del condensatore",
+        "capacitance_hint": "Quanta carica contiene per ogni volt. Segnati: la macchina usa e getta con 160 µF e un grande flash con 930 µF.",
+        "power": "Potenza di carica",
+        "power_hint": "Quella che arriva nel condensatore. La pila ne dà di più, perché anche il circuito di carica si scalda. È segnata la macchina usa e getta.",
+        "tube": "Resistenza del tubo",
+        "tube_hint": "Quella del gas acceso. Sono segnati tre tipi: 0,5 Ω per serie rapide, 1 Ω quello comune, 1,5 Ω per lampi più lunghi.",
+        "status": {
+          "full": "Il condensatore è pieno: {{e}} J.",
+          "part": "Non ancora pieno: da vuoto a {{e}} J servono {{s}} s.",
+          "empty": "Il condensatore è vuoto, quindi niente lampo. Per riempirlo servono {{s}} s.",
+          "last": "L’ultimo lampo: {{e}} J in circa {{ms}} ms, cioè {{kw}} kW.",
+          "early": "È arrivato troppo presto e aveva solo il {{pct}} % dell’energia piena."
+        },
+        "stored": "Energia nel condensatore",
+        "stops": "{{n}} stop sotto il pieno",
+        "volts_now": "Tensione",
+        "left": "Attesa restante",
+        "tau": "Durata del lampo, R·C",
+        "tenth": "Sopra un decimo del picco",
+        "mean": "Potenza del lampo, E/RC",
+        "peak": "Potenza nel primo istante",
+        "amps": "con {{a}} A",
+        "squeeze": "Potenza rispetto alla carica",
+        "cells": "Pile AA per la stessa potenza",
+        "lamp": "Tempo in cui una lampada da 800 lumen dà altrettanta luce",
+        "caption": "Il livello mostra l’energia e la carica scorre in tempo reale. Il lampo è disegnato molto più lungo e dolce di com’è. Il numero a destra vale per un lampo fatto adesso."
+      },
+      "chart": {
+        "fill": "Carica",
+        "flash": "Lampo",
+        "caption": "A sinistra secondi, a destra millisecondi. L’area sotto la curva di destra è l’energia risparmiata a sinistra. Se il lampo parte troppo presto, la curva resta più bassa."
+      },
+      "trick": {
+        "caption": "Tutti i rettangoli hanno la stessa area, e l’area è l’energia: 8 J. Lungo la metà significa alto il doppio."
+      },
+      "model": {
+        "intro": "Un condensatore conserva carica elettrica su due superfici metalliche molto vicine. Un circuito alza la piccola tensione della pila ad alcune centinaia di volt e così lo riempie a poco a poco. Quando il tubo si innesca, il gas al suo interno comincia a condurre e tutta la carica vi si precipita in un colpo.",
+        "energy": "L’energia immagazzinata cresce con la capacità e con il quadrato della tensione.",
+        "wait": "L’attesa: energia divisa per potenza di carica. Che questa potenza resti sempre uguale è un’ipotesi di questa pagina.",
+        "flash": "La potenza del lampo, calcolata come se tutta l’energia arrivasse in modo uniforme nel tempo R·C. In realtà ne scorre di più all’inizio e di meno alla fine.",
+        "numbers": "La macchina usa e getta in questo modello: con 1,2 W si raccolgono 8,2 J in 6,8 s. Il lampo li restituisce in circa 0,16 ms, con 51 kW, e nel primissimo istante con 102 kW. L’energia è la stessa tutte e due le volte. Solo il tempo è circa 43 000 volte più breve, e perciò la potenza è altrettante volte più grande.",
+        "early": "Se il lampo parte dopo metà del tempo di carica, c’è solo metà dell’energia. In fotografia si dice: uno stop in meno. La tensione è già al 71 %, perché sale in fretta all’inizio e poi sempre più lentamente."
+      },
+      "computed": {
+        "circuit": "Si calcolano due circuiti semplici: prima una sorgente di potenza costante sul condensatore, poi il condensatore su una resistenza fissa. Entrambi hanno formule chiuse; niente è calcolato a passi di tempo.",
+        "filling": "Durante la carica l’energia cresce in modo uniforme con il tempo, e quindi la tensione con la sua radice, finché il circuito si ferma alla tensione piena.",
+        "emptying": "Nel lampo la tensione scende a 1/e, cioè al 37 %, in ogni tempo R·C. La potenza va con il quadrato della tensione e quindi cala due volte più in fretta; dopo R·C è stato ceduto l’86 % dell’energia.",
+        "battery": "Il massimo che una pila può dare: quando ciò che alimenta ha la stessa resistenza che ha lei all’interno.",
+        "values": "Capacità, tensione, tubo e tempo di carica vengono da un laboratorio del Rensselaer Polytechnic Institute. Gli 1,2 W sono calcolati da questi, non misurati. Per la pila AA si prendono 1,5 V e 0,2 Ω; Energizer indica da 0,15 a 0,3 Ω per pile nuove, secondo la grandezza.",
+        "real": "Secondo Wikipedia i flash incorporati durano a piena potenza circa 1 ms, più o meno sei volte quanto qui. Con gli stessi 8,2 J la potenza sarebbe allora solo di circa 8 kW. Anche la forma è diversa, perché il tubo non è una resistenza fissa e i fili non lasciano salire la corrente in un istante. Un esempio di calcolo di Wikipedia resta 0,8 ms sopra la metà del picco e 2,2 ms sopra un decimo, 2,7 volte tanto. In questo modello il rapporto è sempre 3,3.",
+        "left_out": "Sono tralasciati l’innesco, la resistenza propria del condensatore, la tensione che resta quando il tubo si spegne, la pila che si scarica e l’elettronica che tronca un lampo prima della fine."
+      },
+      "sweet": {
+        "trick": "Il condensatore non crea energia, la risparmia. Se si dimezza il tempo in cui viene ceduta, la potenza raddoppia. Dal tempo di carica della macchina usa e getta al suo lampo ci sono poco più di 15 dimezzamenti.",
+        "battery": "Perché non fare il lampo direttamente con la pila? Una pila AA può dare al massimo circa 2,8 W, frenata dalla propria resistenza. Per i 51 kW che il lampo ha in questo modello servirebbero circa 18 000 pile, tutte al limite. Ecco perché il flash deve prima caricarsi.",
+        "light": "Il lampo abbaglia, ma non è molta luce. Secondo una regola pratica prudente per i tubi flash, 35 lumen per watt, una lampada da 800 lumen dà altrettanta luce in 0,36 s. Solo che in quel tempo tutto ciò che si muove viene mosso.",
+        "charged": "Il defibrillatore, che qui ha una pagina sua, usa lo stesso trucco: anche lui prima risparmia e poi cede tutto in pochi millisecondi."
+      },
+      "symbols": {
+        "E": "energia nel condensatore",
+        "C": "capacità del condensatore",
+        "U": "tensione sul condensatore",
+        "t": "tempo dall’inizio della carica",
+        "Pin": "potenza che lo riempie",
+        "Pmean": "potenza del lampo",
+        "R": "resistenza del tubo acceso",
+        "P": "potenza nel tubo",
+        "U0": "tensione al momento del lampo",
+        "tflash": "tempo dall’inizio del lampo",
+        "Pmax": "potenza massima della pila",
+        "UB": "tensione della pila",
+        "r": "resistenza interna della pila"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashcharge": {
+          "camera": {
+            "title": "Una macchina comune: quasi 15 J",
+            "setting": "330 µF caricati a 300 V.",
+            "reads": "330 µF a 300 V, comuni nelle macchine fotografiche, conservano quasi 15 J.",
+            "why": "Confronta l’energia con una cifra pubblicata. Il calcolo esatto dà 14,85 J, l’1,0 % in meno del 15 tondo."
+          },
+          "gun": {
+            "title": "Un grande flash: 60 J",
+            "setting": "930 µF a 360 V, con un tubo da 1,5 Ω e 6 W di carica, che per l’energia non contano.",
+            "reads": "Il fabbricante del tubo calcola 60 wattsecondi per lampo; un wattsecondo è un joule.",
+            "why": "Verifica l’energia con un condensatore molto più grande. La fonte arrotonda: esattamente sono 60,26 J, lo 0,4 % in più."
+          },
+          "beacon": {
+            "title": "Un segnalatore: un lampo al secondo",
+            "setting": "100 µF, 500 V e 12,5 W di carica.",
+            "reads": "12,5 wattsecondi per lampo e un lampo al secondo sono in media 12,5 W.",
+            "why": "Verifica il tempo di carica: ciò che si consuma in un secondo va rimesso in un secondo."
+          },
+          "tenth": {
+            "title": "Sopra un decimo del picco: 0,1842 ms",
+            "setting": "La macchina usa e getta: 160 µF e 1 Ω.",
+            "reads": "La tensione cala come e elevato a −t/RC, e t₀.₁ è il tempo in cui la luce supera un decimo del suo picco.",
+            "why": "Verifica quanto in fretta si spegne il lampo.",
+            "step": "La potenza va con il quadrato della tensione, quindi come e elevato a −2t/RC. Un decimo è raggiunto quando 2t/RC = ln 10, cioè a t = 1,1513 · RC. Con RC = 0,16 ms sono 0,1842 ms. Si suppone che la luce segua la potenza."
+          },
+          "early": {
+            "title": "Uno stop troppo presto: 226,3 V",
+            "setting": "La macchina usa e getta dopo 3,41 s, metà del tempo di carica.",
+            "reads": "Uno stop in meno è metà dell’energia, e l’energia va con il quadrato della tensione.",
+            "why": "Verifica l’andamento della carica: metà tempo, metà energia, ma non metà tensione.",
+            "step": "A potenza di carica costante, dopo metà del tempo c’è metà dell’energia. La tensione è allora 320 V diviso √2, cioè 226,3 V."
+          },
+          "sum": {
+            "title": "Niente va perso: 8,192 J",
+            "setting": "La macchina usa e getta, del tutto carica.",
+            "reads": "È immagazzinata ½ · C · U²; nella scarica la tensione cala come e elevato a −t/RC.",
+            "why": "Verifica che il lampo ceda esattamente ciò che è stato risparmiato.",
+            "step": "La potenza U²/R · e elevato a −2t/RC, sommata su tutto il tempo, è U²/R · RC/2 = ½ · C · U². La pagina la somma in 2000 passi; il confronto è con ½ · 160 µF · (320 V)² = 8,192 J."
+          }
+        }
+      },
+      "symbols": {
+        "flashcharge_E": "energia nel condensatore",
+        "flashcharge_C": "capacità del condensatore",
+        "flashcharge_U": "tensione piena sul condensatore",
+        "flashcharge_R": "resistenza del tubo acceso",
+        "flashcharge_t": "tempo di carica da vuoto a pieno",
+        "flashcharge_Pin": "potenza che lo riempie",
+        "flashcharge_t01": "tempo in cui la potenza supera un decimo del picco",
+        "flashcharge_Uhalf": "tensione dopo metà del tempo di carica",
+        "flashcharge_tflash": "tempo dall’inizio del lampo"
+      }
+    }
+  }
+}

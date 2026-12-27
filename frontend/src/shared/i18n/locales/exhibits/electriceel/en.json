@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "electriceel": {
+      "at": {
+        "fish": "An electric eel in fresh water. The coloured lines in its body are cells that make electricity. Each gives only 0.15 volts, but they lie in rows of thousands.",
+        "you": "Stack the cells another way: more in a row, or more rows side by side. Then put the fish in the sea and see what is left of its volts there.",
+        "real": "Our electric eel is computed, with values measured on real ones and a few assumed. How dangerous a shock is for a person, this page does not say."
+      },
+      "view_scene": {
+        "water": "An electric eel in the water, its body full of cells. Dots run as current from its head through the water back to its tail",
+        "leap": "An electric eel leaping head first out of the water at a plate. The current runs back to the water over its wet skin",
+        "arm": "An electric eel leaping out of the water at an arm. Part of the current runs back over its skin, the other part through the arm"
+      },
+      "view_chart": "The power outside the fish for every number of its cells in a row: a hill, which in sea water lies far to the left",
+      "view_cell": "A cell at rest and the same one firing, with the signs on both sides of its two faces",
+      "scene": {
+        "open": "no current: {{v}}",
+        "left": "with current: {{v}}",
+        "current": "current: {{a}}",
+        "arm": "through the arm: {{a}}"
+      },
+      "chart": {
+        "axis_cells": "cells in a row",
+        "axis_power": "power outside, 100 % = the cells never give more",
+        "now": "current’s way now",
+        "sea": "in sea water",
+        "caption": "Always the same number of cells, only stacked differently. The dot is your fish. Fresh water calls for long rows, sea water for short ones and many of them."
+      },
+      "cell": {
+        "rest": "at rest",
+        "fires": "firing",
+        "tail": "← tail",
+        "head": "head →",
+        "caption": "At rest the cell’s two faces cancel. As it fires, the coloured one, towards the tail, turns its voltage round."
+      },
+      "play": {
+        "title": "Stack the cells",
+        "hint": "Begin with sea water: the volts collapse. Then stack the cells another way.",
+        "caption": "One line stands for 200 cells of a row, one band for 35 rows. At least one line and at most twelve bands are drawn. The larger the dots, the more current, though they stop growing when it is very strong. They run much slowed down: a real discharge lasts about two thousandths of a second. The paths are a sketch.",
+        "fish": "Fish",
+        "fishes": {
+          "large": "large",
+          "small": "small, 40 cm"
+        },
+        "contact": "Where does the current go?",
+        "contacts": {
+          "water": "into the water",
+          "leap": "leap at a plate",
+          "arm": "leap at an arm"
+        },
+        "kind": "Water",
+        "kinds": {
+          "fresh": "fresh water",
+          "sea": "sea water"
+        },
+        "restack": "Best stacking",
+        "cells": "Cells in a row",
+        "cells_hint": "Every further cell adds 0.15 V, but its own resistance too.",
+        "columns": "Rows side by side",
+        "columns_hint": "More rows give no more volts, but they share the current.",
+        "water": "Conductivity of the water",
+        "water_hint": "The water of the measurements had 100 µS/cm, sea water has about 50 000.",
+        "cell_ohm": "Resistance of one cell",
+        "cell_ohm_hint": "How much a cell holds back the current that flows through it. The value is worked back from measurements on the whole fish.",
+        "tiles": {
+          "open": "Voltage without current",
+          "left": "Voltage with current",
+          "current": "Current through the fish",
+          "inner": "Resistance in the fish",
+          "outer": "Resistance outside",
+          "outside": "Power outside",
+          "inside": "Power in the fish",
+          "pulse": "Energy of one shock"
+        },
+        "status": {
+          "row": "Cells in a row: {{cells}}, together {{open}}.",
+          "water": "In the water {{current}} flow, and {{left}} remain between head and tail.",
+          "leap": "In the leap {{current}} flow, with {{contact}} between the head and the water.",
+          "arm": "Of {{current}}, {{target}} go through the arm.",
+          "share": "Outside arrive {{power}}, {{share}} % of the most the same cells could give for this path."
+        }
+      },
+      "model": {
+        "intro": "In the model the fish is a battery: n cells one behind the other, m such rows side by side.",
+        "stack": "One behind the other, the voltages add up, and so do the resistances. Side by side, the rows share the current, and the resistance falls.",
+        "stack_numbers": "4000 cells of 0.15 V make 600 V. With 70 rows the whole stack has 540 Ω.",
+        "counted": "Wikipedia even gives some 6000 cells in a row. That would make 900 V. The highest shock recorded had 860 V, from the species Electrophorus voltai, described in 2019. Usually 600 V is quoted.",
+        "circuit": "The current must go through the fish and through everything outside it. What its own cells use up on the way is missing outside.",
+        "circuit_numbers": "In our fresh water, 400 Ω, 0.64 A flow. Of the 600 V, 255 V remain between head and tail; the rest is lost in the fish itself.",
+        "power": "This power is what counts outside, not the volts alone.",
+        "power_numbers": "In fresh water it is 163 W. In sea water the resistance outside is 500 times smaller: more current flows, 1.1 A, but only 1 W arrives outside. The same cells, stacked 154 in a row and in 1818 rows, would give only 23 V in the model, but 14 A, and 167 W again.",
+        "ray": "The direction agrees with nature. Electric rays live in the sea, and their stacks are shorter: 500 to more than 1000 plates, 8 to 220 V depending on the species. The 154, though, is a number of our model and not that of a ray, which is also built quite differently.",
+        "voltaic": "Cells in a row can be made of fruit too:"
+      },
+      "computed": {
+        "water_intro": "In 2017 Kenneth Catania measured a 40 cm electric eel as one measures a battery: 198 V without current, 960 Ω in the fish. For the water he takes about 400 Ω from earlier work.",
+        "water": "The better the water conducts, the smaller its resistance. We assume that it falls in exactly that proportion and is the same for every fish.",
+        "leap": "When the fish leaps out of the water, the current has to return over its wet skin. If it touches an arm, skin and arm lie side by side. In the leap at the plate the arm drops out, and only water and skin are left, one after the other.",
+        "leap_numbers": "For the small eel this gives 42.6 mA through the arm. Catania measured 43 mA through a man’s arm. But he worked out the arm’s resistance from that very measurement: the agreement tests the arithmetic, not the model.",
+        "best": "With N cells in all, most arrives outside when the fish has as much resistance inside as its path has outside. How much that is depends on the cells alone, not on the water.",
+        "best_numbers": "For our large eel that would be 3443 cells in a row. With 4000 it reaches 98 % of what is possible. That is partly luck with the assumed values: the small, measured eel would reach 83 % in the same water.",
+        "assumed": "Nobody counted the cells of these fish: we divide the measured voltage by 0.15 V. The 70 rows follow Wikipedia, 35 on each side. Another source gives about twice as many. The large eel is put together: 4000 cells after a paper of 2024, the resistance of each from Catania’s estimate for a larger animal with 500 V and 450 Ω.",
+        "left_out": "Left out is the course of the shock: what is shown is its peak, and all cells fire at exactly the same moment. Missing too are the shape of the field in the water, currents that slip past the cells inside the fish, and its two smaller organs."
+      },
+      "sweet": {
+        "cell": "A cell at rest has a little less than 0.1 V across each of its two faces, but the opposite way round: from outside nothing can be measured. When the nerve gives the command, sodium streams in through one face, and its voltage reverses. Now both pull the same way, and there are about 0.15 V.",
+        "row": "That is little. But the cells lie like batteries in a torch, and they fire at almost the same moment. So a high voltage needs no special cell, only many. Fresh water conducts badly, and it takes hundreds of volts to drive enough current through it.",
+        "itself": "Why does it not stun itself? That is not settled. The researcher Angel Caputi writes that he knows of no study of it, and supposes: the current spreads out in the large body and lasts only about two thousandths of a second. A small prey animal gets far more for its size.",
+        "nerve": "How a cell’s skin reverses its voltage is shown by"
+      },
+      "symbols": {
+        "U0": "voltage without current",
+        "n": "cells in a row",
+        "e": "voltage of one cell, 0.15 V",
+        "Ri": "resistance of the whole stack",
+        "r": "resistance of one cell",
+        "m": "rows side by side",
+        "I": "current",
+        "Ra": "resistance outside the fish",
+        "U": "voltage between head and tail while current flows",
+        "P": "power outside the fish",
+        "Rw": "resistance of the water",
+        "kappa": "conductivity of the water",
+        "Ro": "resistance of the way back over the skin",
+        "Rz": "resistance of the arm",
+        "nbest": "best number of cells in a row",
+        "N": "all cells together, n times m",
+        "Pmax": "greatest power outside"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electriceel": {
+          "stack": {
+            "title": "4000 cells make 600 V",
+            "setting": "The large eel of the start.",
+            "reads": "A paper of 2024 gives about 150 mV a cell and 600 V for more than 4000 in a row.",
+            "why": "Tests that the voltages of a row add up."
+          },
+          "series": {
+            "title": "Two cells one behind the other",
+            "setting": "Two artificial cells from the laboratory in a row, each with 906 Ω.",
+            "reads": "1790 Ω were measured for the two together.",
+            "why": "Tests that the resistances of a row add up. The measurement is a good one per cent off exactly twice."
+          },
+          "parallel": {
+            "title": "Two cells side by side",
+            "setting": "The same artificial cells, now two rows of one cell.",
+            "reads": "467 Ω were measured for the two together.",
+            "why": "Tests that rows side by side divide the resistance. The measurement is three per cent above exactly half."
+          },
+          "arm": {
+            "title": "43 mA through an arm",
+            "setting": "The small eel, 198 V and 960 Ω, leaping at an arm.",
+            "reads": "Catania measured a peak of 43 mA in 2017.",
+            "why": "Tests the branched circuit. Catania worked out the arm’s resistance from the same measurement, so the case says nothing about the arm."
+          },
+          "large": {
+            "title": "A larger eel: 0.25 A",
+            "setting": "500 V and 450 Ω, the way back 5000 Ω, the target 1000 Ω.",
+            "reads": "Catania reckons with 0.25 A for a larger animal.",
+            "why": "Tests the same circuit with other values. This too is a calculation, not a measurement."
+          },
+          "matched": {
+            "title": "They give no more than 56 W",
+            "setting": "2000 cells in a row, 50 rows, 10 Ω a cell: 400 Ω each inside and outside.",
+            "reads": "The maximum power theorem: the resistance outside equals that of the source.",
+            "why": "Tests the best stacking.",
+            "step": "If both resistances are equal, half the voltage lies outside, 150 V. Squared and divided by 400 Ω, that is 56.25 W."
+          }
+        }
+      },
+      "symbols": {
+        "electriceel_U0": "voltage without current",
+        "electriceel_n": "cells in a row",
+        "electriceel_e": "voltage of one cell",
+        "electriceel_Ri": "resistance in the fish",
+        "electriceel_r": "resistance of one cell",
+        "electriceel_Rw": "resistance of the water",
+        "electriceel_Ro": "resistance of the way back over the skin",
+        "electriceel_Rz": "resistance of the arm or target",
+        "electriceel_Iz": "current through the arm or target",
+        "electriceel_Rp": "way back and target side by side",
+        "electriceel_P": "greatest power outside"
+      }
+    }
+  }
+}

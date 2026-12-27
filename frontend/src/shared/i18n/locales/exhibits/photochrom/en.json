@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "photochrom": {
+      "view_glasses": "A pair of glasses in front of a winter landscape. Below, the molecules in the lens, open ones filled, closed ones hollow, and how many open and close in a second.",
+      "view_time": "How much light the lens lets through as time passes",
+      "view_warmth": "How much light the lens lets through in the end, by its temperature",
+      "view": {
+        "open": "open",
+        "closed": "closed",
+        "opening": "opening",
+        "closing": "closing"
+      },
+      "chart": {
+        "end": "final value",
+        "light": "Light through the lens (%)",
+        "minutes": "Minutes since the last change",
+        "full": "full test sun",
+        "quarter": "a quarter of the ultraviolet",
+        "measured": "eleven lenses, mean and range",
+        "temperature": "Temperature of the lens (°C)"
+      },
+      "at": {
+        "glasses": "A pair of glasses with clear lenses is taken into the sun. After a minute they are sunglasses. Back in the room they turn clear again, only more slowly. No switch, no battery.",
+        "page": "On this page you take the glasses into the sun, the car or a room, and set how warm the lens is."
+      },
+      "play": {
+        "title": "The glasses in sun and shade",
+        "hint": "Let the time run, a quarter of an hour in a minute. Then change the place or the temperature.",
+        "caption": "Above, the glasses, as dark as calculated. Below, 40 molecules stand for all in the lens. The numbers say how many of 1000 open and close in a second; from 24 on the bar is full.",
+        "chart_caption": "The curve starts anew after every change, at the light that is getting through just then. The dot is the present moment.",
+        "places": "Where to take the glasses?",
+        "sun": "Into the test sun",
+        "side_window": "Behind the side window",
+        "windscreen": "Behind the windscreen",
+        "indoors": "Into a room",
+        "to_the_end": "After 15 min",
+        "temperature": "Temperature of the lens",
+        "temperature_hint": "The fading was measured at 6 and 21 °C, the darkening at 10 and 35 °C. For all other temperatures the page uses the same formulas.",
+        "uv": "Ultraviolet light",
+        "uv_hint": "100 % is the test sun of the measurements: 6.7 W/m² of UV-A, in lux about half as bright as full midday sun. The windscreens of 34 cars let 0.75 % through on average, the driver’s windows 11.22 %. In a room the page reckons with 0.",
+        "light_now": "Light through the lens, now",
+        "light_end": "Light through the lens, in the end",
+        "open": "Open molecules",
+        "most_of_the_way": "Nine tenths of the way after",
+        "half_life": "Half faded without UV after",
+        "quarter": "As dark with a quarter of the UV at",
+        "status": {
+          "clear": "The lens is clear: {{light}} % of the light gets through. Without ultraviolet it stays that way.",
+          "still": "Final value reached: {{light}} % of the light gets through.",
+          "darker": "On the way to dark: {{light}} % of the light gets through now, {{end}} % in the end.",
+          "lighter": "On the way to clear: {{light}} % of the light gets through now, {{end}} % in the end."
+        }
+      },
+      "model": {
+        "intro": "The plastic lens holds a dye whose molecules have two forms. Closed, they are clear. When ultraviolet light hits them a ring opens, and in this open form they swallow visible light. Folding back takes no light, only warmth.",
+        "rates": "Both go on all the time. The ultraviolet opens a fixed share of the closed molecules, the warmth closes a fixed share of the open ones. The difference says how fast the open share grows.",
+        "balance": "The more are open, the more close. At some point as many open as close. Then the lens changes no more, though no molecule comes to rest.",
+        "warmth": "Warmth speeds up only the closing, after the Arrhenius equation. In twelve lenses the colour had half faded after 56 s on average at 21 °C, and only after 301 s at 6 °C. In the model that makes a factor of 3.1 between 6 and 16 °C.",
+        "light": "Every open molecule holds back part of the light. So the open share counts in the exponent: with all of them open, about a twelfth of what a clear lens lets through would remain.",
+        "dye": "That warmth alone closes the molecules is a simplification. A patent of the makers calls the opening primarily driven by light, the closing primarily by heat.",
+        "silver": "The first lenses of this kind on sale, by Corning in 1964, were real glass with tiny crystals of silver halide. There the ultraviolet colours the glass by setting silver free. This page reckons with plastic lenses."
+      },
+      "computed": {
+        "numbers": "The model needs four measured numbers. Two are the half-lives at 21 and 6 °C. The other two come from a patent application: in an artificial sun, eleven lenses on the market gained 0.94 in optical density on average when they were at 10 °C, and only 0.34 at 35 °C. From this follows how fast the test sun opens: 24 of 1000 closed molecules a second.",
+        "way": "There are no time steps: the open share runs along an exponential curve to its final value. At 21 °C in the test sun nine tenths of the way are done after 64 s. After a minute 21 % of the light still gets through, in the end 17 %.",
+        "quarter": "The final value depends only on the ratio of the two rates. So a quarter of the ultraviolet gives the same darkness if the molecules also close four times as slowly. Instead of 21 °C that is 8.5 °C.",
+        "collections": "The half-lives and the densities come from different lenses, twelve from Korean shops and eleven from a maker’s tests. What is calculated is an average lens, then, which nobody sells. Single lenses half faded in 38 to 72 s at 21 °C.",
+        "left_out": "Not calculated: that the front of the lens catches most of the ultraviolet, that some molecules get stuck in a slow open form, that the hue may shift as the colour fades, and that the dye ages. Some newer lenses also use a little more than ultraviolet light alone. And a lens takes time to become as warm as the air; here you set the temperature of the lens itself."
+      },
+      "sweet": {
+        "answer": "The ultraviolet colours, the warmth erases, and both work at once. In the cold the warmth erases more slowly, so more molecules stay open. That is why the glasses get darker in the cold than in the heat: in the test sun, the model lets 9 % of the light through at 6 °C, 17 % at 21 °C and 40 % at 35 °C. In stronger sun the lens gets darker in the model, and the temperature matters less.",
+        "caption": "This much light gets through in the end. Dots and bars are measurements of eleven lenses in the full test sun; the curve is fitted to their means. The ring is your lens.",
+        "quarter": "Cold can even make up for missing light. With only a quarter of the ultraviolet the lens lets 15 % through at 6 °C, darker than at 21 °C with all of it. The price is paid in the shade: five minutes after the sun it lets 85 % through again at 21 °C, but only 28 % at 6 °C.",
+        "car": "In a car the glasses stay almost clear. The windscreen holds back the ultraviolet, 99.25 % on average over 34 cars. Behind it, in the model, 85 % gets through the lens at 21 °C, nearly as much as the 88 % of a clear one. Behind the side window it is 57 %.",
+        "warmth": "That warmth speeds up a reaction is also shown by two light sticks:",
+        "uv": "What else ultraviolet light does to dyes:"
+      },
+      "symbols": {
+        "xdot": "change of the open share per second",
+        "x": "share of open molecules, 0 to 1",
+        "xe": "open share in the end",
+        "x0": "open share at the last change",
+        "kU": "share of the closed molecules the ultraviolet opens per second",
+        "kT": "share of the open molecules the warmth closes per second",
+        "th": "half-life of the colour at 21 °C, 56 s",
+        "theta": "activation energy over gas constant, 9206 K",
+        "T0": "21 °C, absolute: 294.15 K",
+        "T": "temperature of the lens, absolute",
+        "Tq": "temperature at which a quarter of the ultraviolet does as much, absolute",
+        "t": "time since the last change",
+        "L": "share of the light that gets through",
+        "L0": "the same for a clear lens, 0.88",
+        "D": "optical density if all molecules were open, 1.08"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photochrom": {
+          "cool_sun": {
+            "title": "Test sun at 10 °C: 10.6 %",
+            "setting": "Lens at 10 °C, full test sun, after 15 min.",
+            "reads": "How much light gets through in the end.",
+            "why": "The mean of eleven lenses on the market, which lie between 6 and 15.5 %. The model gives 10.2 %. The test is not independent: the densities of the same lenses are in the model. The measurement was taken after 30 minutes; the model is at its final value after 15."
+          },
+          "hot_sun": {
+            "title": "Test sun at 35 °C: 40.5 %",
+            "setting": "Lens at 35 °C, full test sun, after 15 min.",
+            "reads": "How much light gets through in the end.",
+            "why": "The same eleven lenses in the heat, between 28 and 51 %. The model gives 40.1 %. This test, too, only shows that the fit is right."
+          },
+          "ten": {
+            "title": "Ten degrees colder: the colour lasts three times as long",
+            "setting": "Lens at 16 °C, compared with 6 °C.",
+            "reads": "The ratio of the two half-lives.",
+            "why": "An independent test, on a related dye in a solvent. “Three times” is a round number; the model gives 3.13."
+          },
+          "minute": {
+            "title": "After a minute in the sun: 20.7 %",
+            "setting": "Clear lens at 21 °C, full test sun, after 60 s.",
+            "reads": "How much light gets through after a minute.",
+            "why": "Checks the exponential curve by another route.",
+            "step": "The measured half-lives and densities give both rates. Then the minute is worked through in 6000 steps: in each, some molecules open and some close."
+          },
+          "windscreen": {
+            "title": "Behind the windscreen: 85.0 %",
+            "setting": "Clear lens at 21 °C, 0.75 % of the ultraviolet, after 15 min.",
+            "reads": "How much light gets through in the end.",
+            "why": "Shows why the glasses stay almost clear in a car.",
+            "step": "The pane holds back 99.25 % of the UV-A on average, so only 0.75 % as many molecules open. The open share at which as many open as close is found by halving."
+          },
+          "quarter": {
+            "title": "A quarter of the ultraviolet is enough at 8.5 °C",
+            "setting": "Lens at 21 °C, full test sun.",
+            "reads": "The temperature at which a quarter of the ultraviolet makes the lens as dark.",
+            "why": "Checks the formula with the logarithm by another route.",
+            "step": "Wanted is the temperature at which the molecules close a quarter as fast as at 21 °C. It is narrowed down between −20 and 21 °C by halving."
+          }
+        }
+      },
+      "symbols": {
+        "photochrom_L": "share of the light that gets through",
+        "photochrom_L0": "the same for a clear lens, 0.88",
+        "photochrom_D": "optical density if all molecules were open, 1.08",
+        "photochrom_x": "share of open molecules, 0 to 1",
+        "photochrom_xe": "open share in the end",
+        "photochrom_kU": "share of the closed molecules the ultraviolet opens per second",
+        "photochrom_kT": "share of the open molecules the warmth closes per second",
+        "photochrom_theta": "activation energy over gas constant, 9206 K",
+        "photochrom_T": "temperature of the lens, absolute",
+        "photochrom_Tq": "temperature at which a quarter of the ultraviolet does as much, absolute",
+        "photochrom_t12": "half-lives at the two temperatures",
+        "photochrom_T12": "the two temperatures, absolute, 279.15 and 289.15 K",
+        "photochrom_s": "share of the ultraviolet the pane lets through, 0.0075"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "invisibleink": {
+      "view_sheet": "Une feuille de papier vue de dessus. À la chaleur y apparaissent une maison, un chemin et une croix.",
+      "view_pace": "Comment l’encre et le papier brunissent avec le temps",
+      "view_window": "En combien de temps l’encre et le papier se colorent, selon la température",
+      "unit": {
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "d": "d"
+      },
+      "chart": {
+        "ink": "Encre",
+        "paper": "Papier",
+        "delta": "Écart au blanc (ΔE)",
+        "time": "Temps à la chaleur",
+        "ink_turns": "L’encre se colore",
+        "paper_turns": "Le papier se colore",
+        "temperature": "Température de la feuille (°C)"
+      },
+      "at": {
+        "sheet": "Quelqu’un a dessiné au jus de citron sur du papier blanc et l’a laissé sécher. On ne voit rien. Quand la feuille chauffe, sous un fer à repasser par exemple, le dessin ressort en brun.",
+        "page": "Sur cette page, vous choisissez à quelle température la feuille est maintenue et vous laissez passer le temps. L’encre et le papier brunissent tous deux, mais pas à la même vitesse."
+      },
+      "play": {
+        "title": "La feuille à la chaleur",
+        "hint": "Laissez passer le temps. Il va de plus en plus vite : les secondes deviennent des heures, puis des jours.",
+        "caption": "À gauche la température, à droite le temps à la chaleur. Les couleurs sont celles mesurées sur du papier filtre chauffé, pour l’encre aussi.",
+        "chart_caption": "L’axe du temps avance par puissances de dix. Plus de chaleur décale les deux courbes d’autant vers la gauche. À partir de la ligne pointillée, la couleur se voit nettement.",
+        "temperature": "Température de la feuille",
+        "temperature_hint": "On repasse en général entre 180 et 220 °C. Le papier n’a été mesuré que jusqu’à 180 °C ; au-delà, la page continue avec la même formule.",
+        "head_start": "Avance de l’encre",
+        "head_start_hint": "Combien de fois plus vite que le papier nu l’encre brunit. À 1, c’est de l’eau. Le 100 est un ordre de grandeur tiré d’un essai avec du coton et de l’acide citrique, non une mesure du jus de citron.",
+        "time": "Temps à la chaleur",
+        "time_hint": "Depuis combien de temps la feuille est à cette température. La montée en température et le séchage ne comptent pas.",
+        "ink_turns": "L’encre se colore après",
+        "paper_turns": "Le papier se colore après",
+        "ink_delta": "Encre, écart au blanc (ΔE)",
+        "paper_delta": "Papier, écart au blanc (ΔE)",
+        "ink_then": "Encre quand le papier se colore (ΔE)",
+        "matching": "L’encre brunit aussi vite que le papier à",
+        "water": "Avec de l’eau",
+        "juice": "Au jus de citron",
+        "status": {
+          "blank": "On ne distingue encore aucune écriture.",
+          "clear": "L’écriture est là, et le papier est encore clair.",
+          "browned": "Maintenant le papier brunit aussi. L’écriture se distingue encore.",
+          "lost": "Le papier s’est coloré, et l’écriture ne s’en détache pas."
+        }
+      },
+      "model": {
+        "intro": "Le papier chaud brunit, même sans encre et sans flamme. Matsuo, Umemura et Kawai ont mis du papier filtre blanc au four à 90, 120, 150 et 180 °C, jusqu’à 1,8 an, et ont mesuré sa couleur. Un seul nombre dit à quel point il est brun : l’écart entre sa couleur et celle du papier blanc.",
+        "distance": "La couleur a trois coordonnées, la clarté et deux axes de couleur. L’écart est la distance ordinaire dans l’espace. À partir de 5 environ, on voit deux couleurs différentes.",
+        "curve": "Sur l’axe logarithmique du temps, le brun monte en un S étiré. Cette courbe est ajustée à dix mesures à 180 °C et les suit à 1 près environ. Elle ne dit rien de la chimie.",
+        "grown": "Où en sont l’encre ou le papier sur cette courbe : le temps fois l’allure. Pour le papier, l’avance vaut 1, pour l’encre de cette page 100.",
+        "pace": "L’allure augmente avec la température selon l’équation d’Arrhenius. Les mesures donnent 120 kJ/mol. Vers 180 °C, dix degrés de plus doublent l’allure.",
+        "hundred": "Nous n’avons trouvé aucune mesure du jus de citron sur papier. Le 100 vient d’une toile de coton : imbibée d’acide citrique à 7 % et d’un phosphate, elle avait jauni après 90 s à 180 °C, jusqu’à une blancheur CIE de 41. Il faut pour cela, dans le modèle, un peu moins de trois heures au papier filtre nu, un peu plus de cent fois plus. C’est un ordre de grandeur, pas une valeur exacte.",
+        "acid": "Pourquoi l’acide compte autant a été étudié pour le tissu : l’acide citrique chauffé forme des acides insaturés comme l’acide aconitique, et ceux-ci le font jaunir. Le jus contient aussi des sucres, qui caramélisent à la chaleur."
+      },
+      "computed": {
+        "intro": "Il n’y a pas de pas de temps : une formule dit à quel point une chose est brune après un certain temps. Retournée, elle donne le moment où l’on voit la couleur.",
+        "turns": "À 180 °C, l’encre se colore après 46 s, le papier après 76 min. Le rapport des deux temps est toujours l’avance.",
+        "matching": "À une température plus basse, l’encre brunit aussi vite que le papier à celle de la feuille. Pour 180 °C, c’est 123 °C, 57 degrés de moins.",
+        "measured": "Nous avons comparé la courbe de 180 °C, simplement ralentie, aux mesures à 90, 120 et 150 °C. Elle y est en avance de 8 au plus, surtout à 120 °C. Au-dessus de 180 °C, rien n’a été mesuré.",
+        "left_out": "Ne sont pas calculés la montée en température et le séchage de la feuille, la carbonisation ni le feu. Un autre papier que ce papier filtre, par exemple un papier avec bois, brunit à sa propre allure. Au-delà de la dernière mesure, à un écart de 59, la couleur dessinée ne change plus, tandis que la courbe monte encore un peu."
+      },
+      "sweet": {
+        "answer": "L’encre ne fait rien que le papier ne fasse aussi : tous deux brunissent à la chaleur. L’encre est seulement bien plus précoce. À 180 °C, dans le modèle, l’écriture est là après 46 s, et le papier ne suit qu’après 76 min. Entre les deux, on peut lire le message.",
+        "caption": "Entre les deux lignes, l’écriture se lit sur un papier clair. L’axe du temps avance par puissances de dix ; les points montrent votre feuille.",
+        "heat": "Plus de chaleur ne rend pas l’écriture plus nette dans le modèle, seulement plus rapide : à 220 °C, 3,5 s contre 5,8 min, à 120 °C, 1,6 h contre 6,8 jours. Quand le papier se colore, l’encre est chaque fois aussi foncée. Mais sous le fer, il reste moins de temps pour s’arrêter.",
+        "others": "Le jus de pomme, d’orange ou d’oignon convient aussi. D’autres encres invisibles se passent de chaleur.",
+        "indicator": "Certaines encres changent de couleur au contact d’un acide ou d’une base, comme le jus de chou rouge :",
+        "uv": "D’autres luisent sous une lampe à ultraviolets. D’où vient cette lueur :",
+        "pace": "Que la chaleur change l’allure et non le chemin, deux bâtons lumineux le montrent aussi :",
+        "apple": "Du brun sans chaleur, et ici le citron le retient même :"
+      },
+      "symbols": {
+        "E": "écart entre la couleur et le papier blanc",
+        "Em": "écart vers lequel tend la courbe ajustée, 69,5",
+        "x": "avancement sur la courbe, 1 à la moitié de la valeur finale",
+        "n": "raideur de la courbe, 0,75",
+        "A": "avance de l’encre, 100 ; 1 pour le papier",
+        "p": "allure par rapport à celle à 180 °C",
+        "t": "temps à la chaleur",
+        "th": "temps jusqu’à la moitié de la valeur finale à 180 °C, 38,5 h",
+        "Ea": "énergie d’activation, 120 000",
+        "R": "constante des gaz, 8,314",
+        "T0": "température des mesures ajustées, 453 K",
+        "T": "température absolue de la feuille",
+        "ts": "temps jusqu’à ce que la couleur se voie nettement",
+        "Es": "écart à partir duquel on voit deux couleurs, 5",
+        "Tp": "température absolue à laquelle l’encre brunit aussi vite",
+        "dL": "différence de clarté",
+        "da": "différence sur l’axe du vert au rouge",
+        "db": "différence sur l’axe du bleu au jaune"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "invisibleink_E": "écart entre la couleur et le papier blanc",
+        "invisibleink_Em": "écart vers lequel tend la courbe ajustée, 69,5",
+        "invisibleink_x": "avancement sur la courbe, 1 à la moitié de la valeur finale",
+        "invisibleink_n": "raideur de la courbe, 0,75",
+        "invisibleink_A": "avance de l’encre, 100 ; 1 pour le papier",
+        "invisibleink_p": "allure par rapport à celle à 180 °C",
+        "invisibleink_t": "temps à la chaleur",
+        "invisibleink_th": "temps jusqu’à la moitié de la valeur finale à 180 °C, 38,5 h",
+        "invisibleink_Ea": "énergie d’activation, 120 000",
+        "invisibleink_R": "constante des gaz, 8,314",
+        "invisibleink_T0": "température des mesures ajustées, 453 K",
+        "invisibleink_T": "température absolue de la feuille",
+        "invisibleink_ts": "temps jusqu’à ce que la couleur se voie nettement",
+        "invisibleink_Es": "écart à partir duquel on voit deux couleurs, 5",
+        "invisibleink_Tp": "température absolue à laquelle l’encre brunit aussi vite",
+        "invisibleink_W": "blancheur CIE",
+        "invisibleink_Y": "facteur de luminance, 100 pour le blanc idéal",
+        "invisibleink_xy": "chromaticité de l’échantillon",
+        "invisibleink_xyn": "chromaticité de la lumière du jour D65"
+      },
+      "cases": {
+        "invisibleink": {
+          "day": {
+            "title": "Un jour à 180 °C : écart 29,5",
+            "setting": "Feuille à 180 °C, après 24 h. Lu sur la figure de la source.",
+            "reads": "À quel point le papier nu est brun.",
+            "why": "Montre à quel point la courbe ajustée rejoint l’une des dix mesures dont elle est tirée. Ce n’est pas une vérification indépendante."
+          },
+          "cooler": {
+            "title": "16 jours à 150 °C : écart 32,5",
+            "setting": "Feuille à 150 °C, après 384 h. Lu sur la figure de la source.",
+            "reads": "À quel point le papier nu est brun.",
+            "why": "Vérifie qu’une autre température ne change que l’allure. Cette mesure n’a pas servi à la courbe. Le modèle donne 35,3, il est donc un peu en avance."
+          },
+          "ten": {
+            "title": "Dix degrés de plus : deux fois plus vite",
+            "setting": "Feuille à 190 °C, comparée à 180 °C.",
+            "reads": "Combien de fois plus vite le papier se colore.",
+            "why": "Compare la formule à la règle approchée d’après laquelle les chercheurs ont prévu leurs durées au four. Ici, le modèle donne 1,99, mais 2,9 entre 90 et 100 °C."
+          },
+          "cloth": {
+            "title": "Tissu à l’acide citrique : blancheur 41 après 90 s",
+            "setting": "Encre avec une avance de 100, feuille à 180 °C, après 90 s.",
+            "reads": "La blancheur CIE de l’encre, calculée d’après sa couleur.",
+            "why": "L’avance vient de cet essai, arrondie : avec 112, le modèle donnerait les 41, avec 100 il donne 44,3. Seul l’ordre de grandeur est donc vérifié, et sur du tissu."
+          },
+          "turns": {
+            "title": "L’encre se colore après 45,8 s",
+            "setting": "Encre avec une avance de 100, feuille à 180 °C.",
+            "reads": "Le temps jusqu’à ce que l’encre soit à un écart de 5.",
+            "why": "Vérifie la formule retournée par un autre chemin.",
+            "step": "La courbe monte toujours. On encadre donc le temps entre 0 et une heure : si l’écart au milieu est inférieur à 5, on garde la moitié supérieure, sinon l’inférieure, et ainsi de suite."
+          },
+          "matching": {
+            "title": "Aussi vite que le papier à 180 °C : l’encre à 122,8 °C",
+            "setting": "Encre avec une avance de 100, feuille à 180 °C.",
+            "reads": "La température à laquelle l’encre brunit aussi vite que le papier à 180 °C.",
+            "why": "Vérifie la formule avec le logarithme par un autre chemin.",
+            "step": "On cherche la température où l’allure vaut un centième de celle à 180 °C, car l’encre compense cela par son avance. On l’encadre entre 0 et 180 °C en coupant en deux."
+          }
+        }
+      }
+    }
+  }
+}

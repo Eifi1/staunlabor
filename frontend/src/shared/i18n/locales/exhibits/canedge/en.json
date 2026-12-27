@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "canedge": {
+      "at": {
+        "trick": "A party trick: someone drinks part of a can, tips it onto its lower edge, lets go, and it stays there, leaning. No glue, no thread. It does not work with a full can, nor with an empty one.",
+        "here": "Here you hold the can aslant on its edge. Set how much water is in it and let go."
+      },
+      "view_edge": "A can cut open, aslant on the table, with its water and centre of mass",
+      "view_chart": "Where the centre of mass is, over the amount of water",
+      "view_trick": "The same can held aslant: empty, a third full and full",
+      "strip": "Centre of mass over the table, the edge in colour",
+      "play": {
+        "title": "Set it on its edge",
+        "hint": "Choose a can, fill in water and let go. If it stands, you can go on changing the water until it tips.",
+        "can": "Can",
+        "caption": "The dot is the common centre of mass of can and water, the dashed line drops from it to the table. The scale below is enlarged and holds for the can on its edge; 0 is the inner foot. The can counts as closed. How it falls is only drawn, not computed.",
+        "water": "Water in the can",
+        "water_hint": "From empty to the amount printed on the can.",
+        "shell": "Weight of the empty can",
+        "shell_hint": "A small aluminium drinks can weighs about 14 g.",
+        "let_go": "Let go",
+        "hold": "Hold",
+        "lowest": "Stands from",
+        "highest": "Stands up to",
+        "share": "Share of the contents that works",
+        "tilt": "Tilt on the edge",
+        "contact": "Distance between the two feet",
+        "brim": "Filled to the brim",
+        "status": {
+          "held_over": "You are holding the can. Its centre of mass is over the edge, {{mm}} mm short of the outer foot.",
+          "held_beside": "You are holding the can. Its centre of mass is beside the edge, {{mm}} mm beyond the outer foot.",
+          "stands": "The can stands by itself. Its centre of mass has {{mm}} mm left to the outer foot.",
+          "never": "The can tips onto its side. As heavy as it is when empty, it stands with no amount of water.",
+          "too_little": "Too little water: the centre of mass is {{mm}} mm beside the edge, and the can tips onto its side.",
+          "too_much": "Too much water: the centre of mass is {{mm}} mm beside the edge, and the can tips onto its side."
+        }
+      },
+      "chart": {
+        "axis": "Water in ml",
+        "caption": "How many millimetres the centre of mass is from the inner foot. The coloured band is the edge: only while the line runs inside it does the can stand."
+      },
+      "model": {
+        "answer": "The can stays up because its edge is not a line but a narrow step, and because a little water brings the centre of mass right over that step. Empty, it is too high; full, it is too. In between it is low enough.",
+        "step": "At the bottom the can has a narrow ring, on which it usually stands, and further out a round shoulder. Tipped, it touches the table with both: two feet, 8.5 mm apart in the model, at a tilt of 38.9°. It stands as long as the common centre of mass is over the stretch between the feet:",
+        "rule": "x is where the centre of mass is, measured along the table from the inner foot. It is the weighted average of the can’s place and the water’s. Once x is greater than b, the can tips onto its side.",
+        "water": "In a leaning can, high also means far out. The empty can’s centre of mass is half-way up and so beside the edge. The first water gathers at the bottom, close to the feet, and draws it back. As more comes in, the surface rises, the new water lies higher and higher and pushes the centre of mass out again.",
+        "numbers": "In the 330 ml can it is 8.4 mm beside the edge when empty and 7.5 mm when full. With 26 to 219 ml of water the can stands in the model. The centre is nearest to the inner foot at about 100 ml, just under a third.",
+        "tall": "Tall cans are more delicate. The 500 ml one stands only with 55 to 204 ml, if it too weighs 14 g empty. From 34 g on, no amount would do.",
+        "chance": "Do you have to aim precisely? No. For the 330 ml can it is 59 % of the contents. Anyone who put it down at a random amount, each equally likely, would in the model have one that stands in 59 cases out of 100.",
+        "real": "The engineer Said Shakerin wrote in 2013 that for the 12-ounce can, 355 ml, any amount between about 40 and 210 ml works. The model gives 31 to 218 ml. The difference may come from the hand, since at the ends the can stands by a hair’s breadth only, in the model too, or from a slightly different bottom of his can. Demonstrations at two universities take about 150 and 165 ml and advise trying a little with other cans.",
+        "forks": "A centre of mass that hangs below its support instead of standing over it:",
+        "crane": "The same rule, much larger:"
+      },
+      "computed": {
+        "tilt_intro": "In cross-section, ring and shoulder are two arcs of circles. The tilt follows from the table touching both from below:",
+        "tilt": "The first part is the direction from one circle’s middle to the other’s, the second allows for the shoulder being much rounder than the ring.",
+        "slices_intro": "The water’s surface stays level, in a leaning can too. So the can is cut across its axis into 400 slices. In each, the water is on one side of a straight line:",
+        "slices": "This is the wet area of one slice. All together they give the water’s amount and centre of mass. The height of the surface is searched for by halving until the amount is right.",
+        "assumed": "The sizes of the bottom come from a can maker’s patent for a 12-ounce can, heights and neck from data of makers and sellers. It is assumed that all three cans have the same bottom, that the empty can’s centre of mass is half-way up, and that a millilitre weighs a gram.",
+        "left_out": "Not computed: the sloshing, the nudge on letting go, the fall, dents and a soft table. Opening and tab are missing too. They shift the centre of mass a little to one side, so a real can sometimes rolls on its edge to a preferred position. In the model it stands alike in every direction."
+      },
+      "sweet": {
+        "trick": "The water here is not ballast that simply adds weight. What matters is where it lies. In a can a third full, almost all of it is low and close to the feet.",
+        "caption": "The same 330 ml can, held at the same tilt. The plumb line shows whether the centre of mass is over the edge.",
+        "try": "And to try it you need no measuring jug: the range is so wide that a few good gulps will do.",
+        "stands": "stands",
+        "falls": "falls over"
+      },
+      "symbols": {
+        "x": "place of the common centre of mass, from the inner foot",
+        "b": "distance between the two feet",
+        "m": "mass of the empty can",
+        "M": "mass of the water",
+        "xD": "place of the empty can’s centre of mass, from the inner foot",
+        "xW": "place of the water’s centre of mass, from the inner foot",
+        "beta": "tilt of the can on its edge",
+        "a": "how far the middle of the shoulder’s circle is outside the ring’s",
+        "u": "how far it is above it",
+        "R": "radius of the shoulder",
+        "rho": "radius of the rounding at the ring",
+        "A": "wet area of a slice",
+        "r": "radius of the slice",
+        "q": "distance of the water line from the axis"
+      }
+    },
+    "checks": {
+      "cases": {
+        "canedge": {
+          "contact": {
+            "title": "Two feet",
+            "setting": "355 ml can, on its edge.",
+            "reads": "The source says about 1 cm.",
+            "why": "Checks how wide the edge is. The model gives 8.5 mm."
+          },
+          "lowest": {
+            "title": "Just enough water",
+            "setting": "355 ml can, 40 ml of water.",
+            "reads": "The source gives about 40 ml as the least amount.",
+            "why": "Checks the lower end. The model gives 31 ml, where the centre of mass is right at the limit. That the source gives more may be due to the hand or to a slightly different bottom of the can."
+          },
+          "highest": {
+            "title": "Just not too much",
+            "setting": "355 ml can, 210 ml of water.",
+            "reads": "The source gives about 210 ml as the greatest amount.",
+            "why": "Checks the upper end. The model gives 218 ml, here too right at the limit."
+          },
+          "tilt": {
+            "title": "How far it leans",
+            "setting": "The bottom as in the patent.",
+            "reads": "Worked out by hand: 38.9°.",
+            "why": "Checks the formula for the tilt.",
+            "step": "The patent gives place and radius of both roundings. The tilt at which their lowest points are equally high is found by halving."
+          },
+          "empty": {
+            "title": "The empty can",
+            "setting": "330 ml can, no water.",
+            "reads": "Worked out by hand: 16.9 mm from the inner foot, the outer one is at 8.5 mm.",
+            "why": "Checks why the empty can falls.",
+            "step": "The centre of mass is half-way up the 115.2 mm. With the tilt from the patent it is dropped onto the table."
+          },
+          "brim": {
+            "title": "What goes in",
+            "setting": "355 ml can, filled to the brim.",
+            "reads": "Worked out by hand: 384.6 ml.",
+            "why": "Checks the can’s shape. The model gives 386.7 ml; the real neck is curved.",
+            "step": "To the 355 ml comes the empty space above, 0.46 inches high by the data sheet, reckoned as a cone’s stump in the neck."
+          }
+        }
+      },
+      "symbols": {
+        "canedge_b": "distance between the two feet",
+        "canedge_m": "mass of the empty can",
+        "canedge_M": "mass of the water",
+        "canedge_xD": "place of the empty can’s centre of mass, from the inner foot",
+        "canedge_xW": "place of the water’s centre of mass, from the inner foot",
+        "canedge_beta": "tilt of the can on its edge",
+        "canedge_a": "how far the middle of the shoulder’s circle is outside the ring’s",
+        "canedge_u": "how far it is above it",
+        "canedge_R": "radius of the shoulder",
+        "canedge_rho": "radius of the rounding at the ring",
+        "canedge_H": "height of the can",
+        "canedge_rS": "radius of the ring it stands on upright",
+        "canedge_V": "contents up to the brim",
+        "canedge_h": "height of the empty space",
+        "canedge_r12": "radius of the neck at the top and bottom of the empty space"
+      }
+    }
+  }
+}

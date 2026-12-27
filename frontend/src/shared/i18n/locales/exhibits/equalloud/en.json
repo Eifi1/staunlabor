@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "equalloud": {
+      "at": {
+        "tones": "Two tones sound equally loud: one of 1000 Hz and a low one of 50 Hz. Even here the low one needs about 150 times the power for that. Now turn both down by the same number of decibels, as a volume knob does.",
+        "try": "Watch the square: it slips below the line of equal loudness. In this model that is what happens to the bass of quiet music. The lines hold for single, pure tones; music is more than that, but the reason is the same."
+      },
+      "view": "Lines of equal loudness over pitch, with a tone of 1000 Hz and a second one on them, before and after turning down",
+      "view_knob": "Curves: how loud tones of 50, 100 and 1000 Hz still are when turned down by the same number of decibels",
+      "chart": {
+        "pitch": "pitch in Hz",
+        "unheard": "no longer heard",
+        "down": "turned down by, dB",
+        "caption": "All three tones start at 80 phon. The lines end at 20 phon, where the standard stops."
+      },
+      "play": {
+        "title": "Turn both tones down",
+        "hint": "Turn down with the buttons or the first slider, then choose another pitch.",
+        "quieter": "10 decibels quieter",
+        "louder": "10 decibels louder",
+        "again": "Back to the start",
+        "caption": "Dot: the tone of 1000 Hz. Square: the other tone. Hollow is where they were, filled where they are now. On the thick line every tone would sound as loud as the dot. The broad bar is how far the square is from it; dashed is the threshold of hearing.",
+        "down": "Both turned down by",
+        "down_hint": "Both tones get weaker by this many decibels. 10 dB less is a tenth of the power.",
+        "pitch": "Pitch of the other tone",
+        "pitch_hint": "In vibrations per second. The choice is the standard’s 29 pitches.",
+        "loud": "Both at the start",
+        "loud_hint": "How loud both tones sound before they are turned down. 60 phon means: as loud as a tone of 1000 Hz at 60 dB.",
+        "sound_hint": "Both tones from your device, by turns and here equally strong, whatever the sliders say. Which sounds louder? Small loudspeakers hardly give any bass. Set your device low, and do not turn it up if you cannot hear the low tone: the other would then be too loud.",
+        "ear": "Listen to",
+        "weighting": "Show the A-weighting",
+        "weighting_hint": "The curve by which a sound level meter plays down the bass. It is the same at every loudness.",
+        "weighting_caption": "Long dashes: the A-weighting, turned upside down and laid through the dot.",
+        "phon_tile": "How loud the other tone still sounds",
+        "phon_note": "1000 Hz: {{quiet}} phon",
+        "faint_note": "below 20 phon; the standard does not reach that far",
+        "silent_note": "below the threshold of hearing",
+        "now_tile": "How strong it is",
+        "now_note": "{{mixed}} dB at the start",
+        "needed_tile": "How strong it would have to be",
+        "needed_note": "to sound as loud as 1000 Hz: {{power}} times its power",
+        "weight_tile": "A-weighting at this pitch",
+        "weight_note": "for the ear it would now be {{ear}} dB",
+        "status": {
+          "compared": "This is the very tone the others are compared with. At 1000 Hz, {{quiet}} phon are {{quiet}} dB by definition.",
+          "equal": "Both sound equally loud, {{quiet}} phon. The tone of {{hz}} Hz needs {{power}} times the power for that.",
+          "less": "Both are {{down}} dB weaker. 1000 Hz still has {{quiet}} phon, {{hz}} Hz only {{phon}}. It lacks {{missing}} dB.",
+          "more": "Both are {{down}} dB weaker. 1000 Hz still has {{quiet}} phon, but {{hz}} Hz has {{phon}}. It is now the louder one, {{missing}} dB too strong.",
+          "close": "Both are {{down}} dB weaker and still sound almost equally loud: {{quiet}} phon at 1000 Hz, {{phon}} at {{hz}} Hz.",
+          "faint": "Both are {{down}} dB weaker. 1000 Hz still has {{quiet}} phon. {{hz}} Hz is below 20 phon.",
+          "silent": "Both are {{down}} dB weaker. 1000 Hz still has {{quiet}} phon. {{hz}} Hz lies below the threshold of hearing: an average ear no longer hears it.",
+          "close_faint": "Both are {{down}} dB weaker and still sound almost equally loud: 1000 Hz still has {{quiet}} phon, {{hz}} Hz is just below 20 phon."
+        }
+      },
+      "model": {
+        "intro": "How strong a tone is can be measured with a microphone: its sound pressure level in decibels (dB). 10 dB more is ten times the power. How loud it sounds is decided by the ear, and the ear is not equally sensitive to all pitches.",
+        "phon": "That is why there is a second unit, the phon. A tone has 40 phon if it sounds as loud as a tone of 1000 Hz at 40 dB. Many people in laboratories judged which tones sound equally loud. From that came the lines of the standard ISO 226.",
+        "contour": "This is how strong a tone must be to sound as loud as wanted. Three numbers belong to each pitch: the threshold of hearing, what the ear passes on inwards, and the exponent with which loudness grows. A and B are steps in between.",
+        "numbers": "For 40 phon a tone of 50 Hz needs 77.8 dB, one of 20 Hz as much as 99.9 dB. At 3150 Hz 35.6 dB are enough: among the standard’s 29 pitches that is where the ear is most sensitive.",
+        "power": "The decibels turn into the ratio of the powers that reach the same area. For 40 phon a tone of 50 Hz needs about 6000 times as much as one of 1000 Hz, a tone of 20 Hz almost a million times as much.",
+        "why": "In the bass, quiet and loud lie closer together. From the threshold of hearing to 80 phon it is 78 dB at 1000 Hz, but only 58 dB at 50 Hz. The whole span from barely audible to loud is packed into fewer decibels there. So every decibel less costs more loudness.",
+        "knob": "This is what the other tone lacks after turning down: what it would need to keep up with 1000 Hz, less what it still has.",
+        "knob_numbers": "Turned down by 30 dB from 80 phon, a tone of 50 Hz lacks 12.2 dB and one of 100 Hz 9.1 dB. From 58 dB less on, the tone of 50 Hz lies below the threshold of hearing, while 1000 Hz still has 22 phon.",
+        "weight": "A sound level meter is to show a single number. With the A-weighting it takes a fixed amount off each pitch for that, the same for quiet and for loud tones. The result is called dB(A).",
+        "weight_numbers": "At 50 Hz it takes off 30.3 dB. For the ear that fits around 60 phon, where it would be 30.0 dB. At 40 phon it would be 37.8 dB, at 80 phon only 21.7 dB. One fixed curve cannot be right at every loudness.",
+        "history": "Harvey Fletcher and Wilden Munson published the first well-known lines in 1933. The A-weighting rests on their line for 40 phon. Robinson and Dadson measured anew; their lines of 1956 became the standard but were off by up to almost 15 dB in the bass. Since 2003 the standard has rested on twelve newer studies.",
+        "decibel_link": "How decibels add up, and when something sounds twice as loud:",
+        "masking_link": "The threshold of hearing does not stay put when another tone sounds beside it:",
+        "contrastchart_link": "The eye, too, is not equally sensitive to everything:"
+      },
+      "symbols": {
+        "Lf": "strength of the tone (sound pressure level)",
+        "LN": "loudness (loudness level), as many decibels as at 1000 Hz",
+        "Tf": "threshold of hearing at this pitch",
+        "LU": "what the ear passes on inwards, compared with 1000 Hz",
+        "alpha": "exponent with which loudness grows",
+        "AB": "steps in between; B is the threshold’s share",
+        "P": "power per area of the other tone and of the tone of 1000 Hz",
+        "Delta": "what the other tone lacks",
+        "LfLN": "strength the other tone needs for this loudness",
+        "d": "how far the knob is turned down",
+        "W": "A-weighting: what is added to the measured level, negative in the bass",
+        "f": "pitch (frequency)",
+        "R": "what the filter lets through",
+        "N": "step in between"
+      },
+      "computed": {
+        "system": "Nothing moves by itself here, so there is no equation over time. The strength at the start is read from the standard, then the chosen number of decibels is taken off, and how loud the tone still is comes from working backwards.",
+        "back": "The standard’s equation, solved for the loudness. B is the same step in between as above.",
+        "table": "Equation and numbers are those of the standard of 2003. The standard itself is sold and was not read for this page. The equation comes from a paper by authors of the standard, the numbers from two open programs that agree in all of them. The edition of 2023 differs by 0.6 dB at most. Between the 29 pitches the line is only drawn.",
+        "bounds": "Below 20 phon the researchers lacked measurements. There the page only says “below 20 phon”, and under the threshold of hearing “no longer heard”.",
+        "left_out": "Left out: noise, speech and music, whose many pitches together have a loudness of their own. Nor does everyone hear alike: the lines are averages of young people with healthy hearing for tones from the front, and the measured values scatter by 5 to 6 dB. The page does not know how strong a tone reaches you. It is not a hearing test."
+      },
+      "sweet": {
+        "trick": "The trick: the volume knob treats all tones alike, the ear does not. It takes the same number of decibels from each. At 1000 Hz, 80 phon so become 50. Meanwhile the tone of 100 Hz falls to 37.5 phon, that of 50 Hz to 30.7. That is why quiet music sounds thin: of the bass, the least is left for the ear.",
+        "button": "Some amplifiers have a button for this, often called “Loudness”. With quiet music it raises the bass, and the treble too. After 30 dB less it would take a good 12 dB at 50 Hz. It gets it right only if the set knows how loud it really is in the room."
+      }
+    },
+    "checks": {
+      "cases": {
+        "equalloud": {
+          "contour": {
+            "title": "50 Hz at 40 phon: 77.8 dB",
+            "setting": "50 Hz, both at 40 phon, nothing turned down.",
+            "reads": "The standard’s equation with the three numbers for 50 Hz: 0.432, −15.9 dB and 44.0 dB.",
+            "why": "Checks the lines on which everything else stands."
+          },
+          "threshold": {
+            "title": "At the threshold of hearing: 2.4 phon",
+            "setting": "20 Hz, 60 phon at the start, turned down by 31 dB: the tone then stands at 78.5 dB, right at its threshold.",
+            "reads": "At 1000 Hz the threshold of hearing is 2.4 dB, that is 2.4 phon. By the equation a tone only just audible is equally loud at every pitch.",
+            "why": "Checks the working backwards at the lower end. Whether it is really so is disputed; that is why the page gives no number there."
+          },
+          "weight": {
+            "title": "A-weighting at 50 Hz: −30.3 dB",
+            "setting": "Starting values: 50 Hz.",
+            "reads": "The filter’s formula with the rounded addition of 2.00 dB, as Wikipedia gives it.",
+            "why": "Checks what a sound level meter takes off the bass."
+          },
+          "sixty": {
+            "title": "The A-weighting fits 60 phon",
+            "setting": "50 Hz, both at 60 phon, nothing turned down.",
+            "reads": "The A-weighting lies closer to today’s line for 60 phon than to the old one for 40 phon.",
+            "why": "Compares two independent reckonings: what more the ear needs at 60 phon and what the meter takes off. 2 % are allowed, for they are not the same."
+          },
+          "million": {
+            "title": "20 Hz at 40 phon: 967 000 times the power",
+            "setting": "20 Hz, both at 40 phon, nothing turned down.",
+            "reads": "The standard’s equation with the three numbers for 20 Hz: 0.532, −31.6 dB and 78.5 dB.",
+            "why": "Checks the largest ratio the text names.",
+            "step": "The equation gives 99.85 dB, which is 59.85 dB more than the 40 dB at 1000 Hz. Every 10 dB is a factor of ten, together 10 to the power of 5.985."
+          },
+          "turned": {
+            "title": "30 dB down: 80 phon become 30.7",
+            "setting": "Starting values: 50 Hz, 80 phon at the start, turned down by 30 dB.",
+            "reads": "The standard’s equation for 50 Hz, once for 80 phon and once for the loudness sought.",
+            "why": "Checks the answer to the page’s question.",
+            "step": "80 phon are 101.7 dB at 50 Hz; after turning down 71.7 dB are left. Halving the range again and again finds the loudness for which the equation gives just these 71.7 dB: 30.7 phon."
+          }
+        }
+      },
+      "symbols": {
+        "equalloud_Lf": "strength of the tone (sound pressure level)",
+        "equalloud_LN": "loudness (loudness level), as many decibels as at 1000 Hz",
+        "equalloud_Tf": "threshold of hearing at this pitch",
+        "equalloud_W": "A-weighting: what is added to the measured level, negative in the bass",
+        "equalloud_f": "pitch (frequency)",
+        "equalloud_R": "what the filter lets through",
+        "equalloud_N": "step in between",
+        "equalloud_P": "power per area of the other tone and of the tone of 1000 Hz",
+        "equalloud_A": "step in between of the equation"
+      }
+    }
+  }
+}

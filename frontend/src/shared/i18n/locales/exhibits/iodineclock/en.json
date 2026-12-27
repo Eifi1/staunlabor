@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "iodineclock": {
+      "view_scene": "Two beakers of clear or blue liquid, under each a bar for the helper, and the clock",
+      "view_inside": "Amounts of helper, of iodine made and of iodine left over in the left beaker against time",
+      "view_warmth": "Wait until the blue against temperature, with four measured times",
+      "scene": {
+        "reference": "To compare",
+        "you": "Your beaker",
+        "helper": "Helper"
+      },
+      "at": {
+        "pour": "Before you stand two beakers. Into each, two clear liquids are poured together. For a while there is nothing to see. Then the contents turn dark blue within seconds.",
+        "history": "The blue is iodine with starch; the starch is in one of the two liquids. Hans Heinrich Landolt was the first to observe such an iodine clock, in 1886, with other substances than here.",
+        "you": "On the left there is always the same mixture, to compare. On the right you mix your own and set the temperature."
+      },
+      "play": {
+        "title": "Pour together and wait",
+        "hint": "Guess first: which beaker turns blue earlier? At the start the right one has half as much iodide as the left.",
+        "caption": "The bar shows how much of the helper is left. How dark the blue looks at how much iodine is drawn, not computed.",
+        "iodide": "Iodide",
+        "iodide_hint": "The iodine is made from it. On the left it is 42.1 mmol/l. The unit mmol/l counts the particles per litre; 1 mmol/l is 1000 µmol/l.",
+        "persulfate": "Persulfate",
+        "persulfate_hint": "It turns iodide into iodine. On the left it is 42.1 mmol/l.",
+        "thiosulfate": "Helper (thiosulfate)",
+        "thiosulfate_hint": "It turns iodine back into iodide and is used up in doing so. On the left it is 1.26 mmol/l. At nought there is no helper.",
+        "celsius": "Temperature",
+        "wait": "Your beaker: blue after",
+        "reference": "To compare: blue after",
+        "rate": "Iodine being made",
+        "rate_note": "at the start, in your beaker",
+        "undone": "Iodine the helper clears away",
+        "undone_note": "in all, in your beaker",
+        "seen": "Iodine enough to see",
+        "turn": "From the last helper to the blue",
+        "status": {
+          "ready": "Both beakers have just been poured together. The clock is not running yet.",
+          "none": "Both beakers are clear. Iodine is being made already, but too little of it is left over.",
+          "reference": "The beaker to compare is blue, after {{reference}}. Yours is still clear.",
+          "you": "Your beaker is blue, after {{you}}. The one to compare is still clear.",
+          "both": "Both are blue. Your beaker waited {{ratio}} times as long as the one to compare."
+        }
+      },
+      "inside": {
+        "time": "time in s",
+        "amount": "amount in mmol/l",
+        "blue": "blue",
+        "helper": "helper",
+        "made": "all iodine made",
+        "free": "iodine left",
+        "caption": "The left beaker in the model. Dashed: all the iodine ever made. It is made from the start, at a nearly steady rate."
+      },
+      "warmth": {
+        "celsius": "temperature in °C",
+        "wait": "time until blue in s",
+        "caption": "Line: the model. Dots: times from a laboratory report, each the mean of two runs, with 42.1 mmol/l iodide and 21.1 mmol/l persulfate. At 21 °C the model takes 22 % longer than measured."
+      },
+      "model": {
+        "answer": "The liquid does not really wait. Two reactions run from the first moment: a slow one makes iodine, a fast one clears it away. There is something to see only when the fast one runs out of its substance.",
+        "slow": "The slow reaction: persulfate takes electrons from the iodide. Sulfate and iodine are made.",
+        "fast": "The fast reaction: thiosulfate, the helper, gives the electrons back to the iodine. The iodine becomes iodide again, and the helper is used up.",
+        "rate_intro": "How long it takes is set by the slow reaction.",
+        "rate": "The more persulfate and the more iodide there is, the more iodine is made each second.",
+        "wait": "Two particles of helper clear away one iodine. Once half as much iodine was made as there was helper, the helper is gone. The formula holds while little persulfate is used up; in the left beaker it is 1.5 % by then.",
+        "order": "So the clock tells what the reaction depends on. Half the iodide means twice the wait, and so does half the persulfate: the reaction is first order in both. With half the helper the left beaker takes, in the model, only 50 s instead of 97.",
+        "warmth": "Warmth speeds up the slow reaction. 10 °C warmer than in the left beaker, and in the model it runs twice as fast: the blue comes after 48 s instead of 97.",
+        "pulse": "This clock strikes once, then the helper is gone. There are also mixtures that change their colour again and again:",
+        "pulse_link": "The pulsing reaction"
+      },
+      "computed": {
+        "before": "While there is helper, every iodide used comes back at once. So the iodide stays the same and only the persulfate decreases.",
+        "gone": "The persulfate falls exponentially. Solved for the time, this gives when the helper is gone: after 94 s in the left beaker.",
+        "after": "After that the iodine is left over, and each iodine costs two iodide. This equation too is solved in closed form, without steps in time.",
+        "seen": "The beaker counts as blue from 20 µmol/l of iodine left over. With starch one can see as little as that, Wikipedia says.",
+        "sources": "How fast the reaction is comes from a laboratory report of Montgomery College (2010): the straight line through four temperatures from 10 to 40 °C. Below and above, it is extended. The model follows this line and not the single times. So at 21 °C it takes 22 to 28 % longer than the report’s three experiments; at the other temperatures it is at most 4 % off.",
+        "left_out": "Left out: the mixing, that iodine binds to iodide, that salts speed the reaction up, and that the blue of the starch grows paler in the warmth. The fast reaction is taken as instant."
+      },
+      "sweet": {
+        "trick": "In the left beaker iodine is made from the first second. The helper clears it away as fast as it comes: 630 µmol/l, more than thirty times as much as one could see. Only the helper grows less, and that has no colour.",
+        "sudden": "After 94 s, in the model, it is used up. No more iodine disappears, and 3 s later the blue can be seen, after 97 s. In the laboratory the same mixture turned blue after only 75.6 s. Without any helper, in the model, that would be so 3 s after pouring together.",
+        "clock": "So the helper is the clock: its amount measures out how much iodine must be made before one sees it."
+      },
+      "symbols": {
+        "persulfate": "persulfate",
+        "iodide": "iodide",
+        "sulfate": "sulfate",
+        "iodine": "iodine",
+        "thiosulfate": "thiosulfate, the helper",
+        "tetrathionate": "tetrathionate",
+        "r": "iodine made per litre and second",
+        "k": "rate constant of the slow reaction",
+        "P": "persulfate",
+        "I": "iodide",
+        "t": "time since pouring together",
+        "S": "helper at the start",
+        "A": "prefactor",
+        "E": "activation energy",
+        "R": "gas constant",
+        "T": "absolute temperature",
+        "P0": "persulfate at the start",
+        "y": "iodine left over",
+        "P1": "persulfate when the helper is gone"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iodineclock": {
+          "forty_degrees": {
+            "title": "40 °C: blue after 52 s",
+            "setting": "42.1 mmol/l iodide, 21.1 mmol/l persulfate, 1.26 mmol/l helper, 39.85 °C (313 K).",
+            "reads": "The laboratory report gives a time of 52 s for this mixture.",
+            "why": "Checks the wait in the warmth. The model follows the line through four temperatures and gets 53.9 s."
+          },
+          "thirty_degrees": {
+            "title": "30 °C: blue after 108 s",
+            "setting": "The same mixture at 29.85 °C (303 K).",
+            "reads": "The laboratory report gives a time of 107.8 s for it.",
+            "why": "Checks the wait at a second temperature. The model gets 103.9 s."
+          },
+          "half_iodide": {
+            "title": "Half the iodide: twice as long",
+            "setting": "21.1 instead of 42.1 mmol/l iodide, otherwise as the beaker to compare, at 20.85 °C (294 K).",
+            "reads": "The report gives 153.9 and 75.6 s.",
+            "why": "Checks how the wait depends on the iodide: 2.04 times as long measured, 2.00 times in the model."
+          },
+          "energy": {
+            "title": "Activation energy: 51.4 kJ/mol",
+            "setting": "The mixture of the start.",
+            "reads": "A laboratory in Karachi measured 51.39 kJ/mol in 1979, without added salt.",
+            "why": "Checks how strongly warmth acts, against a second source. The page uses 51.7 kJ/mol."
+          },
+          "ten_degrees": {
+            "title": "10 °C warmer: twice as fast",
+            "setting": "The mixture of the start; 294 and 304 K are compared.",
+            "reads": "The report gives the straight line for the logarithm of the rate constant. As a rule of thumb Wikipedia names a factor of two to three.",
+            "why": "Checks the effect of temperature.",
+            "step": "Two points of the line, one taken from the other, give the logarithm of the ratio, here 2.01."
+          },
+          "summed": {
+            "title": "Step by step: 193 s",
+            "setting": "The mixture of the start.",
+            "reads": "The report calls the reaction first order in both substances, Oxford describes the end of the helper, Wikipedia the amount of iodine one can see.",
+            "why": "Checks the page's closed formula against a sum in small steps.",
+            "step": "Each small amount of iodine takes as long as it comes to when divided by the rate. The sum runs to the end of the helper and on, until 20 µmol/l are left over."
+          }
+        }
+      },
+      "symbols": {
+        "iodineclock_t": "time until the blue",
+        "iodineclock_S": "helper at the start",
+        "iodineclock_k": "rate constant",
+        "iodineclock_P": "persulfate",
+        "iodineclock_I": "iodide",
+        "iodineclock_thalf": "time with half the iodide",
+        "iodineclock_twhole": "time with all the iodide",
+        "iodineclock_A": "prefactor",
+        "iodineclock_E": "activation energy",
+        "iodineclock_R": "gas constant",
+        "iodineclock_T": "absolute temperature",
+        "iodineclock_k1": "rate constant, colder",
+        "iodineclock_k2": "rate constant, warmer",
+        "iodineclock_T1": "lower temperature",
+        "iodineclock_T2": "higher temperature",
+        "iodineclock_dx": "small amount of iodine"
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "sunoven": {
+      "at": {
+        "dish": "Una parabola lucente guarda il sole. Sopra il suo centro sta una pentola nera con un litro d’acqua, proprio dove lo specchio manda tutta la luce.",
+        "page": "Qui il tempo scorre più in fretta. Lei sceglie lo specchio, il sole e l’acqua, e può ombreggiare lo specchio in ogni momento. La pagina calcola; non è una guida alla costruzione."
+      },
+      "view_scene": "Una parabola in sezione che manda i raggi del sole su una pentola, con accanto un termometro",
+      "view_warming": "La temperatura dell’acqua nel corso dei minuti",
+      "view_balance": "Ciò che entra nella pentola e ciò che perde, in funzione della sua temperatura",
+      "scene": {
+        "in": "Nella pentola: {{power}}",
+        "out": "Perso di nuovo: {{power}}"
+      },
+      "chart": {
+        "water": "Acqua, °C",
+        "minutes": "Minuti",
+        "in": "Entra: {{power}}",
+        "out": "Si perde: {{loss}} W per grado sopra l’aria",
+        "pot": "Temperatura della pentola, °C"
+      },
+      "play": {
+        "title": "Metta l’acqua a scaldare",
+        "hint": "Faccia scorrere il tempo. Poi rimpicciolisca lo specchio finché l’acqua non bolle più. Ogni modifica riparte con acqua fredda.",
+        "cover": "Ombreggiare",
+        "uncover": "Al sole",
+        "caption": "Specchio e pentola nella stessa scala. Più il sole è forte, più i raggi sono marcati.",
+        "chart_caption": "Tenue: sempre al sole. Marcata: la Sua prova. Tratteggiata: 100 °C. Il sole resta ugualmente forte, anche per ore.",
+        "dish_m": "Specchio, diametro",
+        "dish_m_hint": "L’apertura della parabola. Larga il doppio raccoglie quattro volte la luce.",
+        "sun_w_m2": "Sole",
+        "sun_w_m2_hint": "Il sole diretto su una superficie rivolta proprio verso di lui. Lo specchio non può concentrare la luce del cielo.",
+        "water_kg": "Acqua",
+        "water_kg_hint": "Un chilogrammo è un litro. La pentola resta la stessa.",
+        "share": "Quota di luce nella pentola",
+        "share_hint": "Quanta della luce sullo specchio diventa calore nella pentola. Uno specchio opaco o mal orientato rende meno. 0,42 fu misurato nel 1991 su un altro fornello; un secondo arrivò solo a circa 0,23. Così il litro richiede 66 min con lo specchio di 1 m.",
+        "loss_w_k": "Perdita per grado",
+        "loss_w_k_hint": "Quanto perde la pentola per ogni grado in più dell’aria. 0,92 W/K è misurato su una pentola con coperchio; il vento lo aumenta.",
+        "air_c": "Aria",
+        "air_c_hint": "Anche l’acqua ha questa temperatura all’inizio.",
+        "sunlight": "Luce sullo specchio",
+        "net": "Resta alla pentola",
+        "kj": "Calore nell’acqua",
+        "boil": "Bolle, da fredda, dopo",
+        "boil_never": "non bolle mai",
+        "hottest": "Temperatura massima se nulla bollisse",
+        "hottest_more": "più di 160 °C",
+        "least": "Specchio più piccolo che ci riesce",
+        "status": {
+          "shade_cold": "All’ombra: l’acqua resta fredda come l’aria.",
+          "shade": "All’ombra: {{water}}, e la pentola si raffredda.",
+          "boils": "L’acqua bolle: {{steam}} g di vapore al minuto.",
+          "will": "Partendo fredda, l’acqua bolle dopo {{minutes}} min.",
+          "never": "Quest’acqua non bolle mai: a {{hottest}} la pentola perde quanto riceve."
+        }
+      },
+      "model": {
+        "intro": "Lo specchio raccoglie la luce di una grande superficie su una piccola pentola. Quanta arriva come calore dipende dall’apertura della parabola, dal sole e dalla qualità di specchio e pentola.",
+        "power": "Sole per apertura è la luce sullo specchio; la quota utile è il calore nella pentola.",
+        "share": "Sullo specchio di un metro cadono 668 W. Con la quota di 0,42 ne arrivano 280 W nella pentola, sempre gli stessi, che sia fredda o calda. Lo 0,42 viene da un altro fornello. Con 0,23, il valore di un secondo, il litro bolle solo dopo 66 invece di 31 min.",
+        "balance": "Ciò che entra, meno ciò che si perde, scalda l’acqua e la pentola. Più la pentola è calda rispetto all’aria, più perde: è la legge del raffreddamento di Newton.",
+        "hottest": "Qui la perdita ha raggiunto l’apporto: esce quanto entra e la pentola non si scalda oltre.",
+        "boil": "Se questo valore supera 100 °C, l’acqua bolle. Resta allora a 100 °C e ciò che avanza fa vapore. Se è sotto, nemmeno una lunga attesa aiuta."
+      },
+      "computed": {
+        "intro": "L’equazione è lineare e ha quindi una soluzione esatta. Non si calcola a piccoli passi di tempo.",
+        "way": "Ciò che manca alla temperatura massima si riduce della stessa quota in tempi uguali. Così la curva sale prima in fretta e poi sempre più lentamente.",
+        "time": "È il tempo che l’acqua fredda impiega per arrivare a 100 °C. La formula vale solo se la temperatura massima è superiore.",
+        "measured": "La perdita viene da una tesi di laurea magistrale indiana del 2019. Lì un litro d’acqua in una pentola nera si raffreddò all’ombra da 96 a 55 °C in 100 min. Adattato alle 37 misure, il valore è 0,92 W/K. La tesi stessa arriva a cinque volte tanto; a quanto pare ha preso l’intervallo tra due misure, cinque minuti, per un minuto.",
+        "compared": "La quota di 0,42 è un valore misurato nel 1991 e citato dalla tesi. Il suo specchio arrivò solo a circa 0,23, se si assume un sole di 435 W/m²; così qui il litro avrebbe bisogno di 66 invece di 31 min. In un altro studio un litro con uno specchio dello stesso modello, largo 1,4 m, raggiunse 90 °C in 10-15 min. Con 0,42 il modello è a 94 °C dopo 12,5 min, con 0,23 solo a 63 °C. Le due misure quindi non concordano, e la corrispondenza mostra solo che una quota di circa 0,42 è raggiungibile.",
+        "hot": "Molto sopra i 100 °C la retta non va più bene, perché una pentola rovente irradia molto più calore. Nella pentola vuota di quella tesi l’aria arrivò a circa 160 °C. Oltre, questa pagina non dà numeri.",
+        "left_out": "Sono tralasciati: vento e nuvole, il cammino del sole, la luce che cade direttamente sulla pentola e l’ombra che la pentola getta sullo specchio."
+      },
+      "sweet": {
+        "answer": "Sì, se lo specchio è abbastanza grande. Manda sempre lo stesso calore nella pentola. Ma più la pentola si scalda, più ne perde. Decide se a 100 °C avanza ancora qualcosa.",
+        "caption": "Il Suo fornello qui sopra. L’anello mostra quanto perde la pentola a 100 °C. Se la linea orizzontale sta sopra, l’acqua bolle. Il punto mostra dove le linee si incontrano, se accade sotto i 160 °C.",
+        "size": "La pentola di questa pagina perde 74 W a 100 °C. Con questo sole e la quota di 0,42 basta uno specchio di poco più di 51 cm. Con 40 cm l’acqua si ferma a 69 °C.",
+        "water": "Più acqua non cambia nulla, ci vuole solo di più: mezzo litro 19 min, quattro litri 100 min.",
+        "hotspot": "Dove uno specchio concavo raccoglie la luce:",
+        "cooker": "E come l’acqua supera i 100 °C:"
+      },
+      "symbols": {
+        "P": "il calore che riceve la pentola",
+        "C": "il calore che acqua e pentola assorbono per grado",
+        "T": "la temperatura dell’acqua",
+        "t": "il tempo",
+        "k": "la perdita per grado sopra l’aria",
+        "Ta": "la temperatura dell’aria",
+        "T0": "la temperatura dell’acqua all’inizio",
+        "s": "la quota di luce che diventa calore nella pentola",
+        "G": "il sole diretto su una superficie rivolta verso di lui",
+        "D": "il diametro dello specchio",
+        "Tmax": "la temperatura massima se nulla bollisse",
+        "tb": "il tempo fino all’ebollizione"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunoven_P": "il calore che riceve la pentola",
+        "sunoven_C": "il calore che acqua e pentola assorbono per grado",
+        "sunoven_T": "la temperatura dell’acqua",
+        "sunoven_t": "il tempo",
+        "sunoven_k": "la perdita per grado sopra l’aria",
+        "sunoven_Ta": "la temperatura dell’aria",
+        "sunoven_T0": "la temperatura dell’acqua all’inizio",
+        "sunoven_Pnet": "ciò che resta alla pentola",
+        "sunoven_Q": "il calore nell’acqua",
+        "sunoven_m": "la massa dell’acqua",
+        "sunoven_c": "la capacità termica dell’acqua"
+      },
+      "cases": {
+        "sunoven": {
+          "cooling": {
+            "title": "100 minuti all’ombra: 55,4 °C",
+            "setting": "Un litro d’acqua a 96,3 °C, aria a 30,8 °C, lo specchio all’ombra, 100 min dopo.",
+            "reads": "La temperatura dell’acqua.",
+            "why": "Verifica il raffreddamento con una misura. La perdita è stata adattata alla stessa serie, quindi il confronto non è indipendente."
+          },
+          "ninety": {
+            "title": "Un litro con 1,4 m di specchio: 90 °C in 10-15 min",
+            "setting": "Specchio di 1,4 m, sole di 850 W/m², un litro da 25 °C, dopo 12,5 min. Per questa prova lo studio non indica né la quota di 0,42 né i 25 °C iniziali.",
+            "reads": "La temperatura dell’acqua.",
+            "why": "Confronta il modello con una prova che non è entrata nei suoi numeri. È a 81 °C dopo 10 min e bolle prima del 15º minuto. Lo specchio è dello stesso modello di quello della tesi. Con la quota di questa, 0,23, sarebbe solo a 63 °C dopo 12,5 min: il confronto mostra solo che una quota di circa 0,42 è raggiungibile."
+          },
+          "line": {
+            "title": "La retta della norma di prova: 58 W",
+            "setting": "Un fornello che da freddo riceve 86,2 W e perde 0,57 W per grado, 50 gradi sopra l’aria. Qui è uno specchio di 0,61 m con 700 W/m².",
+            "reads": "Ciò che resta alla pentola.",
+            "why": "Verifica che la perdita sia una retta, come quella che la norma adatta ai fornelli misurati. L’esempio è un fornello a pannelli, non una parabola."
+          },
+          "energy": {
+            "title": "Un litro da 25 a 90 °C: 272 kJ",
+            "setting": "Specchio di 1,4 m, sole di 850 W/m², un litro da 25 °C, dopo 11,7 min.",
+            "reads": "Il calore nell’acqua.",
+            "why": "Verifica la capacità termica dell’acqua e il tempo in cui il modello arriva a 90 °C."
+          },
+          "rest": {
+            "title": "Lo specchio piccolo: si ferma a 68,8 °C",
+            "setting": "Specchio di 40 cm, il resto come all’inizio, dopo 50 ore.",
+            "reads": "La temperatura dell’acqua.",
+            "why": "Verifica che una lunga attesa porti alla temperatura in cui la pentola perde quanto riceve.",
+            "step": "850 W/m² su 0,126 m² sono 107 W, e 0,42 di questi 44,9 W. Per grado si perdono 0,92 W, quindi basta per 48,8 gradi sopra l’aria a 20 °C."
+          },
+          "boil": {
+            "title": "Il litro della pagina: 31,0 min fino al bollore",
+            "setting": "Specchio di 1 m, sole di 850 W/m², quota di 0,42, un litro da 20 °C.",
+            "reads": "Il tempo fino all’ebollizione.",
+            "why": "Verifica la formula con il logaritmo per un’altra via.",
+            "step": "Il bilancio si somma secondo per secondo: entrano 280 W, escono 0,92 W per grado, 5621 J scaldano acqua e pentola di un grado. Si conta fino a 100 °C."
+          }
+        }
+      }
+    }
+  }
+}

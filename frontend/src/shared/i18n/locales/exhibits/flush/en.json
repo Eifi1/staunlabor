@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "flush": {
+      "view_scene": "A toilet cut open: the tank above with its valve, float and tap, the bowl below, and behind it a tube that climbs over an edge and falls to the drain.",
+      "view_levels": "The water level in the bowl during the first six seconds, for a quick and a slow flush",
+      "view": {
+        "full": "Tube full to the top",
+        "edge": "Edge inside the tube",
+        "mouth": "Air gets in here",
+        "drain": "Drain"
+      },
+      "chart": {
+        "quick": "Valve 75 mm: quick",
+        "slow": "Valve 40 mm: slow",
+        "level": "Water level above the edge (mm)",
+        "seconds": "Seconds since opening"
+      },
+      "at": {
+        "toilet": "A toilet, cut open: the tank above, the bowl below, and behind it a tube that first climbs and then falls. All you open is a valve. The water rushes into the bowl, the bowl empties with a gurgle, and the tank fills up again. Then it all stops by itself.",
+        "page": "On this page you set how far the valve opens, how wide the tube is and how high the water stands in the tank.",
+        "here": "Toilets work this way mostly in North America. In Europe the wash-down toilet is more common: there the water pushes the contents over the edge, and the tube never starts to pull."
+      },
+      "play": {
+        "title": "One flush",
+        "hint": "Flush once quickly and once slowly. The tank holds the same amount of water both times.",
+        "caption": "Tank, bowl and tube are drawn to the same scale; the pipe between them, the float and the tap are not. The first three seconds and the emptying run at half their real speed, everything else runs faster.",
+        "quick": "Quick",
+        "slow": "Slow",
+        "valve": "Valve opening",
+        "valve_hint": "Opened wider, the same water rushes out faster.",
+        "bore": "Width of the tube",
+        "bore_hint": "A narrow tube fills more easily. In seven toilets that were measured it was 49 to 57 mm.",
+        "level": "Water level in the tank",
+        "level_hint": "At this level the float shuts the tap. 10 mm are 0.4 litres.",
+        "poured": "Out of the tank at first",
+        "rule": "One maker asks for",
+        "narrowest": "Narrowest valve that will do",
+        "top": "Highest level above the edge",
+        "ran": "The tube pulls for",
+        "least": "Least water in the bowl",
+        "tap": "Water from the tap",
+        "shut": "Tap shut after",
+        "status": {
+          "ready": "The tank is full, the valve shut. The flush can begin.",
+          "rising": "The water stands {{above}} mm above the edge. The tube is full at {{bore}} mm.",
+          "siphon": "The tube is full and pulls the bowl empty, at {{drain}} l/s.",
+          "broken": "Air has got into the tube, and it no longer pulls. The tap refills.",
+          "over": "The tube did not fill: the water rose at most {{top}} mm above the edge and only runs off over it. The tap refills.",
+          "done_full": "Done. The float has shut the tap, and the bowl is full again.",
+          "done_short": "Done. The float has shut the tap. The water in the bowl is {{short}} mm short of the edge.",
+          "done_over": "Done, but nothing was pulled out: the water in the bowl never sank below the edge."
+        }
+      },
+      "model": {
+        "intro": "Behind the bowl a tube climbs over an edge and then falls to the drain. The water in the bowl stands up to that edge. If more rushes in than runs off over the edge, it rises higher.",
+        "pour": "The higher the water stands in the tank and the wider the valve opens, the more rushes out (Torricelli’s law). With the values this page starts with, it is 6.3 l/s at first.",
+        "balance": "The water in the bowl grows as long as more comes in than runs off. It comes in from the tank and, in part, straight from the tap.",
+        "spill": "As long as there is air at the top of the tube, the water runs over the edge as over a weir. The model takes this weir to be as wide as the tube. With the water almost at the top of the tube, that is 0.95 l/s.",
+        "draw": "When the water reaches the top, the model counts the tube as full. It is now a siphon: the whole height down to the outlet drives the water, and up to 3.4 l/s flow, more than three times as much.",
+        "stop": "The siphon pulls until the level in the bowl sinks to the upper rim of the tube’s mouth. Then air gets in and it breaks. Of the 2.5 l in the bowl, 0.4 l are left by then."
+      },
+      "computed": {
+        "steps": "The computer works through tank and bowl in steps of 0.005 s. In each step water runs in and out, and the new levels follow from that.",
+        "bowl": "In the model the bowl is narrow at the bottom and wide at the top. Up to the edge it holds 2.5 l. For seventeen toilets in a patent it is 2.1 to 3.0 l.",
+        "float": "The float is a controller. If much water is missing from the tank, the tap is fully open. Over the last 20 mm it gives less, the less is missing.",
+        "closing": "Over these last 20 mm, what is missing shrinks to a good third every 10.3 s. When only 0.5 mm are missing, the tap counts as shut. That is so after 80 s, and 6.2 l have run.",
+        "measured": "Some of the numbers come from makers’ patents. Seven toilets discharged at most 3.1 to 4.0 l/s; the loss in the tube is fitted to them. For a tube of 55 mm one maker takes a valve of 70 to 75 mm, and the model needs 74.7 mm. That is partly luck, because the shape of the bowl is assumed.",
+        "left_out": "According to Wikipedia a real flush takes 4 to 7 s; in the model the bowl has been pulled empty after 2.7 s. Left out are the air the water has to sweep out of the tube, the jet many bowls have, the holes in the rim, the water’s inertia, the water that falls back out of the tube, and everything besides water that is meant to go down."
+      },
+      "sweet": {
+        "answer": "The toilet needs no pump: the water in the tank stands higher than the bowl. But it has to come quickly. Through the wide valve it stands 50 mm above the edge after 0.8 s, the tube is full and pulls the bowl empty. Through the narrow valve the same water gets only 42 mm high and runs away over the edge. In this model the limit is at 59 mm.",
+        "caption": "The same water in the tank twice, once quick and once slow. Only the quick curve reaches the top line, and then it plunges.",
+        "twice": "The flush stops itself twice. The siphon pulls until it has emptied the bowl so far that air gets in. And the rising water in the tank lifts the float, which shuts the tap. Both times the water ends what it began.",
+        "maker": "One maker asks for more than this model: 0.24 l/s for every cm² of the tube, here 4.7 l/s. The model starts to pull at 3.9 l/s already, because it does not reckon with the air that the water must first drive out of the tube.",
+        "siphon": "Why water in a full tube climbs over an edge:",
+        "governor": "Another controller that needs no electricity:"
+      },
+      "symbols": {
+        "q": "water out of the tank per second",
+        "D": "opening of the valve",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "h": "water level in the tank",
+        "V": "water in the bowl",
+        "t": "time since opening",
+        "a": "water running off per second",
+        "s": "part of the tap’s water that runs into the bowl, 0.35",
+        "w": "water from the tap per second",
+        "w0": "water from the fully open tap per second, 0.00012 m³/s",
+        "d": "width of the tube",
+        "y": "water level in the bowl above the edge",
+        "H": "height of the edge above the outlet, 0.25 m",
+        "zeta": "loss in bends and mouth, 2; without loss it would be 1",
+        "beta": "shape of the bowl, 0.25 m",
+        "y0": "depth of the bowl below the edge, 0.1 m",
+        "m": "what the tank lacks to its full level",
+        "b": "stretch over which the tap closes, 0.02 m",
+        "t_last": "time since 20 mm were still missing",
+        "tau": "time constant, 10.3 s",
+        "A": "floor area of the tank, 0.04 m²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flush": {
+          "valve": {
+            "title": "Which valve will do: 72.5 mm",
+            "setting": "Tube 55 mm, tank filled 110 mm high.",
+            "reads": "The narrowest valve with which the tube fills.",
+            "why": "For this tube and this tank a maker takes 70 to 75 mm; the comparison is with the middle. The model needs 74.7 mm. As the shape of the bowl is assumed, luck has a part in it."
+          },
+          "rule": {
+            "title": "The maker’s rule: 181 litres a minute",
+            "setting": "Tube 40 mm.",
+            "reads": "What the rule asks for with this tube, in litres a minute.",
+            "why": "Checks that the page reads the rule correctly. The patent says 0.24 litres a minute for every cm² but means a second: only that gives its own 181 litres."
+          },
+          "peak": {
+            "title": "Seven measured toilets: 3.54 l/s",
+            "setting": "Full tank, widest valve, seven tubes of 49 to 57 mm; the page is set to 50.8 mm.",
+            "reads": "The most the full tube carries, averaged over the seven.",
+            "why": "The model gives 3.65 l/s. The check is not independent, because the loss in the tube is fitted to these measurements. Single toilets are up to 13 % off."
+          },
+          "spill": {
+            "title": "A thin stream stands 28 mm high",
+            "setting": "Tube 50 mm, a steady 0.4 l/s runs in.",
+            "reads": "The height above the edge at which as much runs off.",
+            "why": "Shows why a slow flush will not do: the water finds a height far below 50 mm at which it runs away over the edge.",
+            "step": "The source gives the flow from the height. Here the formula is solved for the height, with the width of the tube as the width of the weir. The page finds the same height by halving."
+          },
+          "closing": {
+            "title": "The tap closes in 37.8 s",
+            "setting": "The values this page starts with.",
+            "reads": "The time in which what is missing shrinks from 20 to 0.5 mm.",
+            "why": "Checks the time steps on a stretch that can be worked out exactly.",
+            "step": "The source calls the float a proportional controller: the inflow is proportional to what is missing. So what is missing shrinks along an exponential curve, and the logarithm is its inverse."
+          }
+        }
+      },
+      "symbols": {
+        "flush_y": "water level in the bowl above the edge",
+        "flush_t": "time since opening",
+        "flush_D": "opening of the valve",
+        "flush_d": "width of the tube",
+        "flush_a": "water running off per second",
+        "flush_g": "acceleration of free fall, 9.81 m/s²",
+        "flush_H": "height of the edge above the outlet, 0.25 m",
+        "flush_zeta": "loss in bends and mouth, 2; without loss it would be 1",
+        "flush_t_last": "time since 20 mm were still missing",
+        "flush_b": "stretch over which the tap closes, 0.02 m",
+        "flush_A": "floor area of the tank, 0.04 m²",
+        "flush_s": "part of the tap’s water that runs into the bowl, 0.35",
+        "flush_w0": "water from the fully open tap per second, 0.00012 m³/s",
+        "flush_m": "what the tank lacks to its full level",
+        "flush_qr": "what the rule asks for with the whole tube",
+        "flush_r": "what the rule asks for with every square centimetre, 0.24"
+      }
+    }
+  }
+}

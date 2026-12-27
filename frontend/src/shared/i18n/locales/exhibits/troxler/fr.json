@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "troxler": {
+      "at": {
+        "stare": "Une petite croix sur un fond gris et, autour, un anneau pâle au bord flou. Ne regardez que la croix et bougez les yeux le moins possible. Chez beaucoup de gens, l’anneau s’efface après quelques secondes et le gris comble le vide. Un regard de côté, et il revient.",
+        "edge": "Rendez ensuite le bord net et recommencez. L’anneau résiste maintenant bien davantage.",
+        "private": "Le chronomètre mesure le temps qu’il vous faut. Vos temps restent sur cette page jusqu’à ce que vous la fermiez ; rien n’est enregistré ni envoyé."
+      },
+      "view_field": "Un fond gris avec une croix au centre et un anneau pâle autour",
+      "view_preview": "Une croix sur fond gris, entourée d’un anneau au bord flou, dessiné plus fort que sur la page",
+      "view_run": "La force qui reste à l’anneau pendant une minute tirée au sort, avec les sauts de l’œil",
+      "view_edge": "Ce que le même saut de l’œil change à un bord net et au bord de l’anneau",
+      "view_wait": "Le temps moyen avant que l’anneau disparaisse, selon la largeur de son bord",
+      "run": {
+        "axis": "Force de l’anneau (1× : à peine visible)",
+        "jumps": "Sauts de l’œil",
+        "never": "Pendant cette minute tirée au sort, l’anneau ne disparaît jamais.",
+        "gone": "Pendant cette minute tirée au sort, l’anneau disparaît une première fois après {{first}} s et manque {{hidden}} s en tout.",
+        "caption": "Un exemple tiré du modèle, pas de vos yeux. Chaque trait est un saut de l’œil ; le fond coloré indique quand l’anneau n’est pas visible.",
+        "again": "Tirer une autre minute"
+      },
+      "edge": {
+        "sharp": "bord net",
+        "yours": "Votre anneau : bord {{edge}}°",
+        "part": "{{percent}} %",
+        "comes_back": "Ce que le saut ramène de l’anneau",
+        "caption": "La lumière à travers le bord, telle qu’elle arrive sur l’œil : en tirets avant le saut, en trait plein après. La barre épaisse montre de combien la lumière change en un endroit de l’œil. Le saut est le même les deux fois."
+      },
+      "wait": {
+        "axis": "Temps moyen avant que l’anneau disparaisse",
+        "edge": "Largeur du bord",
+        "caption": "Pour l’anneau que vous avez réglé plus haut ; le point est votre bord. À droite de la ligne en tirets, aucun saut ne ramène l’anneau. L’axe du temps est comprimé, et ce qui dure plus de 1000 s se trouve tout en haut."
+      },
+      "play": {
+        "title": "Ne regardez que la croix",
+        "hint": "Posez le doigt sur le bouton, regardez la croix et appuyez. Appuyez de nouveau sur le même bouton dès que l’anneau a disparu ; sur un ordinateur, la barre d’espace convient aussi. Ainsi, l’œil n’a pas à chercher le bouton.",
+        "start": "Lancer le chronomètre",
+        "gone": "Il a disparu",
+        "edges": "Bord de l’anneau",
+        "edge_names": {
+          "sharp": "net",
+          "soft": "flou",
+          "softest": "très flou"
+        },
+        "edge": "Largeur du bord",
+        "edge_hint": "L’anneau s’éclaircit à partir du gris sur ce nombre de degrés. Un degré est un dix-septième du fond gris.",
+        "distance": "Distance de la croix",
+        "distance_hint": "De la croix au milieu de la bande de l’anneau. On a mesuré entre 2° et 6°, c’est pourquoi le réglage ne va pas plus loin.",
+        "strength": "Force de l’anneau",
+        "strength_hint": "Combien de fois l’anneau est plus fort qu’un anneau à peine visible. Il est dessiné avec 4 % de lumière en plus par unité ; l’effet pour vous dépend de votre écran et de vos yeux.",
+        "jumps": "Sauts de l’œil",
+        "jumps_hint": "Même le regard immobile, les yeux font de petits sauts involontaires, environ un ou deux par seconde. Ce réglage n’agit que sur le modèle.",
+        "caption": "L’image est immobile. Les degrés sont justes si votre œil se trouve à environ 3,3 fois la largeur du fond gris.",
+        "expects": {
+          "at_once": "Dans le modèle, aucun saut de l’œil ne ramène sensiblement cet anneau : il a disparu après {{still}} s.",
+          "pause": "Dans le modèle, l’anneau ne disparaît que si l’œil ne saute pas pendant {{pause}} s. La pause est aussi longue après {{percent}} % des sauts. Il faut attendre en moyenne {{wait}}."
+        },
+        "wait": {
+          "seconds": "{{value}} s",
+          "minutes": "{{value}} min",
+          "hours": "plus de deux heures"
+        },
+        "status": {
+          "ready": "Le doigt sur le bouton, le regard sur la croix, puis appuyez.",
+          "running": "Le temps court. Ne regardez que la croix et appuyez dès que l’anneau a disparu.",
+          "done": "Pour vous, l’anneau a disparu après {{seconds}} s.",
+          "mean": "Moyenne de {{tries}} essais avec cet anneau : {{mean}} s."
+        },
+        "share_tile": "Un saut ramène",
+        "pause_tile": "Pause nécessaire sans saut",
+        "still_tile": "Œil parfaitement immobile : disparu après",
+        "limit_tile": "Aucun saut n’aide dès un bord de"
+      },
+      "model": {
+        "intro": "L’œil signale surtout ce qui change. Là où la lumière reste la même, il s’y habitue et signale de moins en moins. Le modèle ne suit que la force avec laquelle l’anneau est encore signalé, comparée à celle d’un anneau à peine visible.",
+        "fade": "Voici comment l’anneau s’efface quand l’œil est parfaitement immobile. Il commence k fois plus fort que le plus faible visible et disparaît quand v est tombé à 1. Burbeck et Kelly ont trouvé en 1984 que les images maintenues fixes sur la rétine s’effacent par la même adaptation que celle qui crée les images rémanentes. Pour celles-ci, Kelly et Martinez-Uriegas ont mesuré de 4 à 8 s ; la page prend le milieu, 6 s.",
+        "jump": "Mais l’œil n’est jamais parfaitement immobile. Un petit saut pousse le bord de l’anneau vers des endroits qui ne s’y sont pas encore habitués. Si le bord est plus étroit que le saut, la lumière y change de tout l’anneau, sinon d’une partie seulement. Le saut est supposé de 0,375°, le milieu de l’intervalle où McCamy et d’autres en ont compté le plus en 2012.",
+        "pause": "C’est le temps pendant lequel l’anneau reste visible après un saut, donc le temps que l’œil doit passer sans saut pour qu’il disparaisse. Plus loin, un saut agit moins : Levinson, Pack et Baillet ont mesuré en 2025 des pauses de 2,2 s à 2° de distance et de 1,9 s à 6°, soit 0,079 s de moins par degré.",
+        "pause_ends": "La pause n’est jamais plus longue que t₀, car un saut ramène au plus l’anneau entier. Si le résultat est nul ou négatif, aucun saut ne le ramène.",
+        "wait": "Voilà le temps qu’il faut en moyenne. Dans le modèle, les sauts viennent au hasard et indépendamment les uns des autres, f par seconde. L’attente ne croît donc pas au même rythme que la pause nécessaire, mais de façon exponentielle.",
+        "numbers": "Avec les hypothèses de la page (k = 3, f = 0,9 par seconde, 4° de distance) : au bord flou de 0,8°, un saut ramène 47 %, une pause de 2,0 s suffit et l’anneau disparaît en moyenne après 10,4 s. Au bord net, chaque saut ramène tout. Il faut alors une pause de 6,6 s, qui ne suit que 3 sauts sur 1000, et en moyenne 7 minutes.",
+        "study": "Est-ce juste ? Dans l’étude de Levinson et d’autres, une faible différence de couleur au bord flou a disparu devant 21 personnes après 7,5 s en moyenne ; le modèle donne 7,3 s si l’on choisit k de façon à retrouver la pause mesurée. Avec un bord net, c’était 9,1 s, dans le modèle environ 25 s. On ne peut pas comparer directement, car l’étude arrêtait chaque essai après 20 s. Si l’on ne compte dans le modèle que ce qui disparaît d’ici là, c’est environ 10 s. Mais cela n’y fait qu’un peu plus de la moitié des essais ; combien c’était dans l’étude, son texte principal ne le dit pas.",
+        "dispute": "Tout n’est pas éclairci. McCamy et d’autres ont trouvé que les grands sauts ramènent davantage, comme dans le modèle ; Levinson et d’autres n’ont trouvé aucun effet de leur taille. Engbert et Mergenthaler ont trouvé en 2006 que les sauts ne viennent pas purement au hasard, mais plutôt quand l’image se déplace peu sur la rétine. Et Hsieh et Tse ont montré en 2006 qu’une partie de la disparition se produit dans le cerveau, non dans l’œil.",
+        "afterimage": "Ce que la même adaptation laisse quand l’image s’en va :",
+        "blindspot": "Un autre vide qui se comble tout seul :"
+      },
+      "computed": {
+        "system": "Tout tient à une grandeur : la force avec laquelle l’anneau est encore signalé. Entre deux sauts elle baisse, d’autant plus vite qu’elle est grande.",
+        "rate": "Une équation différentielle linéaire du premier ordre. Chaque saut fixe v à nouveau, au plus à k.",
+        "solved": "Rien n’est calculé pas à pas : entre les sauts, c’est la courbe exponentielle, et l’attente moyenne est une formule fermée. Seule la minute dessinée tire au sort les instants des sauts.",
+        "left_out": "Sont laissés de côté la dérive lente et le tremblement de l’œil, le clignement, la vue moins nette loin du centre, la part du cerveau, la façon dont le vide se comble, l’image rémanente, le retard de votre doigt et votre attention. Votre propre temps peut donc être loin de celui du modèle."
+      },
+      "sweet": {
+        "change": "Parce que l’œil signale ce qui change. Fixer du regard ôte le changement à une image immobile, et l’œil s’y habitue. En regardant normalement, on n’en remarque rien, car les yeux bougent sans cesse et rafraîchissent l’image. Même quand on fixe, ils sautent encore un peu. À un bord net, un si petit saut change beaucoup ; à un bord flou, peu.",
+        "pause": "L’anneau disparaît pendant la première pause assez longue. Un bord plus flou demande une pause plus courte, et les pauses courtes sont bien plus fréquentes que les longues. Voilà pourquoi le bord compte autant dans le modèle : avec une force de 3 et à 4° de distance, plus aucun saut n’aide dès une largeur d’un peu plus de 1,1°.",
+        "model": "Le médecin suisse Ignaz Paul Vital Troxler a décrit cette disparition en 1804. Erasmus Darwin avait déjà noté dans les années 1790 comment un morceau de soie rouge sur du papier blanc pâlissait de plus en plus sous son regard fixe, jusqu’à sembler disparaître."
+      },
+      "symbols": {
+        "v": "force de l’anneau dans l’œil ; à 1, il est à peine visible",
+        "k": "force de l’anneau au début",
+        "t": "temps depuis le début ou depuis le dernier saut",
+        "tau": "constante de temps de l’adaptation",
+        "t0": "temps avant que l’anneau disparaisse, l’œil parfaitement immobile",
+        "q": "part de l’anneau qu’un saut ramène",
+        "a": "taille du saut de l’œil",
+        "w": "largeur du bord",
+        "g": "pause nécessaire sans saut",
+        "s": "raccourcissement de la pause par degré de distance",
+        "d": "distance de la croix",
+        "T": "temps moyen avant que l’anneau disparaisse",
+        "f": "sauts par seconde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "troxler": {
+          "study": {
+            "title": "Le temps qu’il a fallu à 21 personnes",
+            "setting": "Le bord de l’étude : 12 % de 4°, donc 0,48° de large, et 0,89 saut par seconde. La force 1,8 est choisie pour que la pause soit celle qui a été mesurée.",
+            "reads": "Le temps moyen, tiré du temps à l’œil immobile et de l’attente d’une pause assez longue.",
+            "why": "Vérifie le temps moyen avec une mesure. Deux erreurs types de la mesure sont admises, 13 %. L’étude arrêtait chaque essai après 20 s, le modèle non. Ici, cela change peu ; au bord net de la même étude, beaucoup."
+          },
+          "near": {
+            "title": "La pause à 2° de distance",
+            "setting": "Le même anneau, mais à 2° de la croix.",
+            "reads": "La pause nécessaire sans saut de l’œil, un peu plus longue près de la croix.",
+            "why": "Vérifie que la distance entre correctement. La droite de la page passe par les trois pauses mesurées, celle-ci comprise ; ce n’est donc pas une prédiction. Une erreur type est admise, 11 %."
+          },
+          "still": {
+            "title": "Œil parfaitement immobile : 6,6 s",
+            "setting": "L’anneau du début de la page, force 3.",
+            "reads": "Le temps qu’une courbe exponentielle met à tomber de 3 à 1.",
+            "why": "Vérifie l’adaptation seule, sans sauts de l’œil.",
+            "step": "Les sources donnent le processus et sa constante de temps, de 4 à 8 s. Avec le milieu, 6 s, et la valeur de départ 3, on a 6 s · ln 3 = 6,59 s."
+          },
+          "jump": {
+            "title": "Un saut ramène un quart",
+            "setting": "Un bord très flou, large de 1,5°.",
+            "reads": "Taille du saut divisée par la largeur du bord.",
+            "why": "Vérifie quelle part de l’anneau un saut de l’œil ramène.",
+            "step": "La source constate que les sauts plus grands ont plus d’effet et que cet effet croît linéairement. Qu’il vaille exactement a/w est l’hypothèse de cette page. Elle découle d’un bord qui monte régulièrement sur 1,5° : le décaler de 0,375° change la lumière en un endroit d’au plus 0,375/1,5 = 25 %."
+          },
+          "limit": {
+            "title": "À partir d’ici, aucun saut n’aide",
+            "setting": "Force 3, le bord presque à la limite.",
+            "reads": "La largeur du bord à laquelle un saut rend l’anneau tout juste visible.",
+            "why": "Vérifie la ligne en tirets du graphique de l’astuce.",
+            "step": "Après un saut, l’anneau est k·a/w fois plus fort que le plus faible visible. Égalé à 1, cela donne w* = 3 · 0,375° = 1,125°, à 4° de distance."
+          },
+          "wait": {
+            "title": "Attendre une longue pause",
+            "setting": "L’anneau du début de la page.",
+            "reads": "Le temps additionné de toutes les pauses trop courtes.",
+            "why": "Vérifie la formule du temps moyen par un autre chemin.",
+            "step": "La source décrit des événements aléatoires et indépendants. La part p des pauses est assez longue ; en moyenne, 1/p − 1 échouent donc d’abord, chacune d’une durée moyenne m. S’y ajoute le temps à l’œil immobile."
+          }
+        }
+      },
+      "symbols": {
+        "troxler_T": "temps moyen avant que l’anneau disparaisse",
+        "troxler_t0": "temps avant que l’anneau disparaisse, l’œil parfaitement immobile",
+        "troxler_f": "sauts par seconde",
+        "troxler_g": "pause nécessaire sans saut",
+        "troxler_tau": "constante de temps de l’adaptation",
+        "troxler_k": "force de l’anneau au début",
+        "troxler_q": "part de l’anneau qu’un saut ramène",
+        "troxler_s": "raccourcissement de la pause par degré de distance",
+        "troxler_d": "distance de la croix",
+        "troxler_a": "taille du saut de l’œil",
+        "troxler_w": "largeur du bord",
+        "troxler_wstar": "largeur du bord à partir de laquelle aucun saut n’aide",
+        "troxler_p": "part des pauses assez longues",
+        "troxler_N": "nombre moyen de pauses trop courtes avant elle",
+        "troxler_m": "durée moyenne d’une pause trop courte"
+      }
+    }
+  }
+}

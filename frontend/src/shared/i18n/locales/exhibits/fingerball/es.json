@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fingerball": {
+      "at": {
+        "ball": "Un balón de baloncesto gira en la punta de un dedo. Mientras gira deprisa, está ahí arriba como si estuviera sujeto. Va frenando, empieza a tambalearse y cae. Sin giro no aguanta ni un segundo.",
+        "finger": "¿A qué velocidad debe girar y qué lo sostiene? Aquí el dedo está quieto. Quien hace el truco corrige con el dedo y vuelve a impulsar el balón por el lado; eso la página no lo calcula."
+      },
+      "view_scene": "El balón en la punta del dedo visto de lado, con sus costuras; a trazos, la línea que va de la punta del dedo por su centro.",
+      "view_chart": "El giro y la inclinación del balón a lo largo del tiempo; a trazos, el giro necesario.",
+      "view_trick": "El giro necesario según el ancho del balón, para uno hueco y uno macizo.",
+      "play": {
+        "title": "Hacerlo girar y soltarlo",
+        "hint": "El balón está un poco torcido y se suelta con el giro elegido. Cada cambio lo suelta de nuevo. En tiempo real las costuras se desvanecen, porque solo parpadearían.",
+        "caption": "Arriba a la izquierda el giro, a la derecha la inclinación. Se dibuja el balón girando en torno a la línea a trazos; que además rueda un poco sobre la punta del dedo está calculado, pero no dibujado. Cuando resbala, la imagen se detiene.",
+        "spin": "Giro al principio",
+        "turns_unit": "vueltas/s",
+        "spin_hint": "Vueltas por segundo. La marca: lo que necesita este balón en este dedo según el modelo.",
+        "diameter": "Ancho del balón",
+        "diameter_hint": "Su diámetro. Las marcas: una pelota de tenis y un balón de baloncesto.",
+        "patch": "Zona de roce (radio)",
+        "patch_hint": "Hasta dónde, alrededor del centro, toca el balón la piel. Los 3 mm del principio son supuestos; una yema apretada de plano contra vidrio acrílico con 1,7 N toca 133 mm², un radio de 6,5 mm (la segunda marca). Con 0 nada roza.",
+        "tip": "Redondez de la punta del dedo (radio)",
+        "tip_hint": "Un estudio sobre las puntas de los dedos supone 8 mm. 0 es la punta de una aguja.",
+        "lean": "Inclinación al soltarlo",
+        "lean_hint": "Nadie suelta el balón exactamente vertical.",
+        "build": "El balón es",
+        "shell": "hueco",
+        "solid": "macizo",
+        "least_tile": "Giro necesario",
+        "solid_tile": "Macizo necesitaría",
+        "shell_tile": "Hueco necesitaría",
+        "loss_tile": "Pierde cada segundo",
+        "above_tile": "Por encima del giro necesario hasta",
+        "fell_tile": "Resbala a los",
+        "never": "no frena",
+        "not_in_a_minute": "no en un minuto",
+        "status": {
+          "now": "A los {{t}} s: {{spin}} vueltas/s, hacen falta {{least}}. El balón se inclina {{lean}}°.",
+          "stays": "A los {{t}} s sigue en el dedo: {{spin}} vueltas/s, hacen falta {{least}}, inclinado {{lean}}°.",
+          "fell": "A los {{t}} s resbala, con {{spin}} vueltas/s y {{lean}}° de inclinación. Necesarias con inclinaciones pequeñas: {{least}} vueltas/s."
+        },
+        "slips_before": "resbala antes"
+      },
+      "chart": {
+        "caption": "Arriba, el giro: el roce quita lo mismo cada segundo. Abajo, la inclinación: si era pequeña al soltarlo, sigue pequeña mientras el giro basta; después crece.",
+        "axis_spin": "Giro en vueltas/s",
+        "least_line": "a trazos: necesario {{least}}",
+        "axis_lean": "Inclinación en °",
+        "axis_t": "Tiempo en s"
+      },
+      "trick": {
+        "caption": "El giro necesario en la punta del dedo de la página (radio de 8 mm). Cuanto más ancho el balón, más despacio puede girar.",
+        "tennis": "Pelota de tenis",
+        "basket": "Baloncesto",
+        "solid": "macizo",
+        "shell": "hueco",
+        "axis_spin": "giro necesario en vueltas/s",
+        "axis_width": "ancho del balón en cm"
+      },
+      "sweet": {
+        "trick": "El truco: el giro convierte la caída en un esquivar. Cuando el balón se inclina, su peso tira de él más hacia fuera. Pero en cuanto se mueve, su giro lo desvía hacia un lado, con más fuerza cuanto más deprisa gira. Si gira lo bastante deprisa, su camino se curva de vuelta antes de que llegue lejos: da vueltas muy cerca de la vertical en lugar de caer.",
+        "size": "Los balones grandes y huecos lo ponen fácil. El balón hueco de 24 cm necesita 5,8 vueltas/s en el modelo; uno macizo del mismo tamaño, 8,8. Con el doble de ancho bastan 4,0 vueltas/s, y la misma zona de roce le quita solo la cuarta parte de giro. Una pelota del tamaño de una de tenis necesita 11,7 vueltas/s y frena trece veces más deprisa."
+      },
+      "model": {
+        "intro": "La página calcula una esfera que rueda sin deslizarse sobre la punta redonda de un dedo quieto. La flecha n va del centro de la punta del dedo al centro del balón: si está vertical, el balón está justo encima.",
+        "rolling": "El balón rueda: hacia dónde va su centro se sigue de su giro. El punto sobre la n significa variación en el tiempo.",
+        "turning": "Newton y Euler para el balón, eliminado el empuje del dedo. El primer término es el esquivar debido al giro σ; el segundo, el peso que quiere volcarlo; el tercero, el roce. La masa desaparece: con la misma zona de roce, un balón pesado no necesita más giro.",
+        "small_intro": "Para inclinaciones pequeñas esto se resuelve a mano. Visto desde arriba, el centro del balón está en el lugar u, junto a la punta del dedo.",
+        "small": "El peso empuja u hacia fuera, el giro desvía todo movimiento hacia un lado; la i representa ese cuarto de vuelta.",
+        "least": "Por encima de este giro una inclinación pequeña sigue siendo pequeña; por debajo crece. Para una esfera maciza c = 35, como en Routh, 1892; para una cáscara fina resulta 15 (deducido).",
+        "least_numbers": "El balón de la página, hueco y de 24 cm de ancho, necesita 5,8 vueltas/s en una punta de dedo de 8 mm de radio; en la punta de una aguja serían 5,6, en una cúpula de 20 mm de radio 6,0. Esto vale solo para inclinaciones pequeñas: soltado 10° torcido y sin perder giro, el balón resbala aunque gire un 2 % más deprisa de lo necesario; con un 10 % más se queda arriba.",
+        "rub_intro": "El balón no toca el dedo en un punto, sino en una pequeña zona. Allí roza con la piel al girar.",
+        "rub": "Con una presión uniforme en un círculo de radio a, este par frena el balón, igual de fuerte a cualquier giro. Por eso el giro baja en línea recta.",
+        "rub_numbers": "Con μ = 0,9, la media para puntas de dedos sobre mangueras de goma (Seo y Armstrong 2009), y 3 mm supuestos, el balón pierde 0,29 vueltas/s cada segundo. Soltado a 8 vueltas/s, llega al giro necesario a los 7,7 s. Mucho depende de los 3 mm: con 6,5 mm serían 3,5 s. No encontramos ninguna medición bajo un balón. Un balón pesado aplasta más la piel; aquí eso no ocurre solo: la zona la elige usted.",
+        "slip": "El cálculo termina donde el dedo tendría que empujar el balón hacia un lado con más fuerza de la que permite el roce: ahí resbala.",
+        "end_numbers": "El balón de la página resbala a los 9,0 s, aún con 5,4 vueltas/s e inclinado 27°. Hasta llegar al giro necesario, su inclinación no pasa de 6°. Sin giro, desde 2° de inclinación, resbala a los 0,57 s.",
+        "to_gyroscope": "También una rueda pesada colgada de un hilo esquiva en lugar de caer:",
+        "to_tippe": "Una peonza a la que el roce no tumba, sino que pone cabeza abajo:"
+      },
+      "computed": {
+        "system": "El estado son seis números: la dirección n y la velocidad angular ω. Ambas obedecen las ecuaciones de arriba también con inclinaciones grandes; el cálculo no necesita la fórmula sencilla del giro necesario: sale de él.",
+        "step": "Un paso del método clásico de Runge-Kutta. Dura 2 ms; una carrera dura un minuto como mucho. El navegador calcula las mismas líneas que el servidor.",
+        "left_out": "Queda fuera: la mano que corrige y vuelve a impulsar el balón; el aire; que la piel cede y que una zona que ya roza girando sujeta menos hacia los lados; el grosor de la pared del balón y la válvula. Por debajo de 0,5 rad/s el modelo deja que el roce se apague poco a poco, para que un balón quieto no tiemble."
+      },
+      "symbols": {
+        "r": "radio del balón",
+        "b": "radio de la punta del dedo",
+        "n": "dirección del centro de la punta del dedo al centro del balón, longitud 1",
+        "omega": "velocidad angular del balón",
+        "sigma": "giro en torno a la dirección n (2π por las vueltas por segundo)",
+        "g": "aceleración de la gravedad, 9,80665 m/s²",
+        "z": "dirección vertical hacia arriba, longitud 1",
+        "k": "momento de inercia dividido por m·r²: 2/3 hueco, 2/5 macizo",
+        "alpha": "giro que el roce quita por segundo",
+        "u": "lugar del centro del balón junto a la vertical, visto desde arriba, como número complejo (parte de r + b)",
+        "i": "unidad imaginaria: un cuarto de vuelta",
+        "beta": "r/(r + b)",
+        "least": "giro necesario",
+        "c": "número según la construcción: 15 hueco, 35 macizo",
+        "M": "par de rozamiento",
+        "mu": "coeficiente de rozamiento de la piel con la goma, 0,9",
+        "m": "masa del balón",
+        "a": "radio de la zona de roce",
+        "across": "fuerza del dedo a través de n",
+        "along": "fuerza del dedo a lo largo de n",
+        "y": "estado: n y ω",
+        "h": "paso de tiempo",
+        "stages": "las cuatro pendientes de un paso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fingerball": {
+          "solid": {
+            "title": "Macizo: 8,79 vueltas/s",
+            "setting": "Un balón macizo de 24 cm en una punta de dedo de 8 mm de radio.",
+            "reads": "Routh, 1892: una esfera que gira en el punto más alto de una esfera fija es estable si n² > 35·g·(a + b)/a²; b es el radio de la esfera fija y a el de la que gira.",
+            "why": "Comprueba el giro que necesita un balón macizo: 55,24 rad/s, divididos por 2π."
+          },
+          "point": {
+            "title": "En la punta de una aguja: 5,57 vueltas/s",
+            "setting": "El balón hueco de la página en una punta sin redondez.",
+            "reads": "Fowler, según Landau: una peonza vertical es estable si Ω₃² > 4·I₁′·M·g·ℓ/I₃².",
+            "why": "Comprueba que en la punta de una aguja el balón es una peonza corriente.",
+            "step": "Se ponen los momentos de inercia de la esfera hueca, 2/3·m·r² en torno a su eje y m·r² más en torno a la punta, y ℓ = r. Queda 15·g/r."
+          },
+          "page": {
+            "title": "El balón de la página: 5,76 vueltas/s",
+            "setting": "El balón hueco de 24 cm en una punta de dedo de 8 mm de radio.",
+            "reads": "Routh, 1892: estable para n² > 35·g·(a + b)/a², para una esfera maciza. Esfera hueca: I = 2/3·m·r².",
+            "why": "Comprueba el giro necesario que muestra la página.",
+            "step": "El 35 de Routh es 4·(1 + k)/k² con k = 2/5. Con k = 2/3 de la esfera hueca resulta 15."
+          },
+          "back": {
+            "title": "Demasiado lento, y aun así vuelve: 22,96°",
+            "setting": "El balón hueco en la punta de una aguja, sin perder giro, un 2 % más lento de lo necesario (5,46 vueltas/s), soltado 0,1° torcido.",
+            "reads": "Fowler: una peonza soltada vertical pero demasiado lenta se inclina y vuelve. Su mayor inclinación θ se sigue de cos(θ/2) = Ω₃/Ω₃crít.",
+            "why": "Comprueba el cálculo paso a paso, mucho más allá de las inclinaciones pequeñas. La fuente suelta exactamente vertical, la página a 0,1°; se permite un uno por mil."
+          },
+          "time": {
+            "title": "Por encima del giro necesario hasta 7,67 s",
+            "setting": "El balón de la página: 8 vueltas/s, 24 cm, hueco, zona de roce de 3 mm de radio.",
+            "reads": "Mechanics Map: en una superficie circular con presión uniforme el par de rozamiento es M = 2/3·μ·F·R. Seo y Armstrong: μ = 0,9 para puntas de dedos sobre mangueras de goma.",
+            "why": "Comprueba cuándo el giro del cálculo baja del necesario. Los 3 mm son supuestos.",
+            "step": "El par de rozamiento dividido por el momento de inercia 2/3·m·r² da la pérdida de 0,29 vueltas/s cada segundo; el giro por encima del necesario, dividido por ella, da el tiempo."
+          }
+        }
+      },
+      "symbols": {
+        "fingerball_least": "giro necesario",
+        "fingerball_g": "aceleración de la gravedad, 9,80665 m/s²",
+        "fingerball_r": "radio del balón",
+        "fingerball_b": "radio de la punta del dedo",
+        "fingerball_I3": "momento de inercia en torno al eje",
+        "fingerball_I1": "momento de inercia a través de él, en torno a la punta",
+        "fingerball_m": "masa del balón",
+        "fingerball_c": "número según la construcción",
+        "fingerball_k": "momento de inercia dividido por m·r²",
+        "fingerball_theta": "mayor inclinación",
+        "fingerball_spin": "giro al soltarlo",
+        "fingerball_t": "tiempo hasta el giro necesario",
+        "fingerball_start": "giro al principio, 8 vueltas/s",
+        "fingerball_alpha": "giro perdido por segundo",
+        "fingerball_mu": "coeficiente de rozamiento, 0,9",
+        "fingerball_a": "radio de la zona de roce, 3 mm"
+      }
+    }
+  }
+}

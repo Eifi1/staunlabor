@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bikecomputer": {
+      "at": {
+        "bicycle": "Az egyik küllőn kis mágnes ül, a villán egy kapcsoló. A mágnes a kerék minden fordulatánál egyszer elhalad a kapcsoló mellett, és a kormányon lévő kis számítógép kap egy kattanást. Többet nem tud meg.",
+        "here": "Itt egy bicikli egyenletesen halad, fékez és megáll. Ön nézi, hogyan számol a komputer, más gumit tesz fel, rossz kerületet ír be, és méreti vele a kattanások közti időt, vagy számoltatja a kattanásokat."
+      },
+      "view_wheel": "Az első kerék a mágnessel és a kapcsolóval, mellette a komputer kijelzője",
+      "view_ride": "Az egész út: valódi sebesség, kijelző és kattanások az időben",
+      "view_methods": "Mit mutathat a kijelző az egyes sebességeknél, ha mér, és ha számol",
+      "play": {
+        "title": "Haladni, fékezni, állni",
+        "hint": "Válasszon gumit, beírt kerületet és sebességet. A kijelzőnek csak a kattanások és ez a kerület áll rendelkezésére.",
+        "caption": "Az első kerék fele sebességgel. Jobbra fent a villán lévő kapcsoló felnagyítva: addig zár, amíg a mágnes mellette van.",
+        "open": "kapcsoló nyitva",
+        "closed": "zárva: kattanás",
+        "display": "kijelző",
+        "truly": "valójában",
+        "method": "A komputer",
+        "method_time": "időt mér",
+        "method_count": "kattanást számol",
+        "gate": "Ennyi ideig számol",
+        "tyre": "Gumi a keréken (szélesség-felni, mm)",
+        "correct": "Kijavítás",
+        "entered": "Beírt kerület",
+        "entered_hint": "A komputer szerint ennyit gurul a kerék egy fordulat alatt. A jel a választott gumi kerületét mutatja.",
+        "speed": "Sebesség fékezés előtt",
+        "speed_hint": "A bicikli négy másodpercig megy ennyivel, aztán fékez.",
+        "clock": "Az út pillanata",
+        "clock_hint": "Húzza végig az úton. A mozgás közben megáll.",
+        "period": "Két kattanás közti idő",
+        "error": "A kerület okozta hiba",
+        "hundred": "Valódi 100 km helyett számol",
+        "step": "Eggyel több kattanás",
+        "patience": "Ennyit vár a kattanásra",
+        "stop": "A bicikli áll ennyi után",
+        "zero": "A kijelző 0 marad ennyi után",
+        "status": {
+          "slow": "Egyenletes haladás {{truly}} km/h-val: a komputernek 4,0 km/h-nál kevesebb jön ki, és 0-t mutat.",
+          "right": "Egyenletes haladás: {{period}} s-onként egy kattanás, mindig {{metres}} m. Ez {{display}} km/h, és a bicikli valóban ennyivel megy.",
+          "close": "A beírt kerület {{error}} %-kal téves. A kerekített kijelzőn ez nem látszik: {{display}} km/h.",
+          "high": "A beírt kerület túl nagy: a kijelző szerint {{display}} km/h, valójában {{truly}}; ez {{error}} %-kal több.",
+          "low": "A beírt kerület túl kicsi: a kijelző szerint {{display}} km/h, valójában {{truly}}; ez {{error}} %-kal kevesebb.",
+          "jump": "Kattanások száma {{gate}} s alatt: {{fewest}} vagy {{most}}. A kijelző csak {{low}} vagy {{high}} km/h-t mondhat, a bicikli sebessége {{truly}}.",
+          "even": "Kattanások száma {{gate}} s alatt: mindig {{most}}. A kijelző {{high}} km/h-t mond, a bicikli sebessége {{truly}}.",
+          "lag": "Fékezés után a bicikli áll, és a kijelző csak {{lag}} s múlva marad 0-n."
+        }
+      },
+      "chart": {
+        "axis": "másodperc a kezdettől",
+        "caption": "Két kattanás (vonalkák lent) között a kijelző nem változik, akkor sem, ha a bicikli már jóval lassabb. A szaggatott vonal a fent látható pillanat."
+      },
+      "model": {
+        "answer": "A bicikli semmit sem tud a sebességről. Csak azt veszi észre, amikor a kerék megint körbeért. A kerék minden fordulattal a saját kerületét gördíti le az útra, vagyis ismert távolságot. Távolság osztva idővel: ez a sebesség.",
+        "switch": "A kapcsoló gyakran reed-kapcsoló: két vékony fémnyelv egy üvegcsövecskében, amelyek a mágnes terében vonzzák és megérintik egymást. Más érzékelők mozgó alkatrész nélkül érzik a mágneses teret:",
+        "rule": "A kijelzett sebesség a beírt kerület, osztva a két kattanás közti idővel.",
+        "example": "Egy 25 mm-es gumival szerelt kerék egy fordulat alatt 2,105 m-t gurul. Ha 0,379 s-onként kattan, a bicikli 20 km/h-val megy.",
+        "share": "Ha a kerék valójában más hosszúságot gurul, a kijelző pontosan ennyi arányban téved, minden sebességnél és minden távolságon.",
+        "tyre": "Aki 25-ről 28 mm-es gumira vált, és nem ír be semmit, kattanásonként 2,136 m-t gurul, a komputer pedig továbbra is 2,105-tel számol. 20 km/h helyett 19,7-et mutat, és 100 km-re csak 98,5-et számol.",
+        "tables": "A kerületet többnyire táblázatból olvassák ki. Két közölt táblázat ugyanannak a 25 mm-es guminak 2105 és 2146 mm-t ad, ez majdnem 2 % különbség. Hogy a kerék valójában mennyit gurul, a nyomástól és az ember súlyától is függ. Pontosan az tudja, aki felül, egy fordulatnyit egyenesen gurul, és megméri a távolságot.",
+        "silence": "Két kattanás között a komputer semmit sem tud. Ha pedig a bicikli áll, egyáltalán nem jön több kattanás, olyan sem, amely azt jelezné: állj. Csak várni tud. Minél tovább tart a csend, annál lassabb lehetett a kerék az utolsó kattanás óta.",
+        "wait": "Ennyi várakozás után a kerék átlagosan lassabb volt, mint a komputer által mutatott legkisebb sebesség. Ekkor 0-t mutat.",
+        "lag": "A CatEye a Velo 9 nevű komputeréhez 4,0 km/h-t ad meg legkisebb nulla feletti sebességként. Az oldal ezzel számol, és ennél a keréknél 1,9 s-ot vár. Ha a bicikli itt 20 km/h-ról fékez, már áll, a kijelző pedig még 0,66 s-ig 11,3 km/h-t mond: az utolsó teljes fordulat sebességét.",
+        "count": "A másik út: rögzített ideig számolni a kattanásokat. A kattanások száma szorozva a kerülettel és osztva a számlálási idővel megint sebesség, de csak egész kattanásokban.",
+        "real": "A gyártók ritkán mondják meg, mit tesz egy adott komputer két kattanás között. Átlagolhatna több fordulatot is: akkor a kijelző kevésbé ugrálna, és jobban késne. Az oldal a két legegyszerűbb utat mutatja.",
+        "gps": "A GPS-es készüléknek nem kell a kerület. Műholdak jeleiből határozza meg a helyét:"
+      },
+      "computed": {
+        "ride": "Az út kitalált: négy másodperc egyenletes haladás, aztán a bicikli 2 m/s²-tel fékez megállásig, összesen 16 s. Már előtte is ugyanilyen gyorsan ment. A kezdet előtti utolsó kattanás fél fordulattal korábban volt.",
+        "reads": "Minden kattanáshoz tartozik egy megtett út. Ebből adódik a pillanata: egyenletes haladásnál osztással, fékezésnél a fékút képletéből.",
+        "display": "A kijelzés a kattanások pillanataiból áll össze: méréskor minden kattanásnál új szám, a várakozás után pedig 0; számláláskor minden számlálási idő végén új szám. A böngésző ezt időlépések nélkül számolja.",
+        "left_out": "Nem számoljuk: a pattogó vagy kattanást kihagyó kapcsolót, a blokkolt, csúszó kereket, a kanyargó nyomot, az óra finomságát, és azt, hogyan változik a kerület a nyomással és a terheléssel. A fékezés, a számlálási idők és az első kattanás pillanata feltevés."
+      },
+      "sweet": {
+        "trick": "Kézenfekvő volna számolni a kattanásokat: ennyi egy másodperc alatt, szorozva a kerülettel. De csak egész kattanás van. 20 km/h-nál egy másodperc alatt 2 vagy 3, és a kijelző 15,2 és 22,7 km/h között ugrálna. Ezért megfordítják a kérdést: nem azt, hány kattanás esik egy másodpercre, hanem azt, mennyi idő egy kattanás. Egy óra sokkal finomabban oszt, mint egy maroknyi kattanás.",
+        "axis": "valódi sebesség (km/h)",
+        "timed": "időt mérve",
+        "counted": "1 s-ig számolva",
+        "caption": "Ha a komputer egy másodpercig számol, csak a vízszintes lépcsőket mutathatja. A pontok: a két lehetőség 20 km/h-nál.",
+        "longer": "A hosszabb számlálás finomabb lépcsőket és lomhább kijelzőt ad. 5 s-mal a lépcsők 1,5 km/h-sak, de miután a bicikli 20 km/h-ról lefékezett, a modellben még 8,2 s telik el, mire a kijelző 0-n marad."
+      },
+      "symbols": {
+        "V": "kijelzett sebesség",
+        "Cset": "beírt kerület",
+        "T": "két kattanás közti idő",
+        "v": "valódi sebesség",
+        "C": "valódi kerület: út fordulatonként",
+        "tw": "várakozás a 0-ig",
+        "Vmin": "legkisebb kijelzett sebesség",
+        "n": "kattanások száma a számlálási idő alatt",
+        "G": "számlálási idő",
+        "sn": "megtett út a kattanásnál",
+        "tn": "a kattanás pillanata",
+        "nth": "a kattanás sorszáma",
+        "tb": "a fékezés kezdete, 4",
+        "a": "fékezési lassulás, 2"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bikecomputer": {
+          "ticks": {
+            "title": "Egy vezeték nélküli érzékelő két időbélyege",
+            "setting": "210,5 cm-es kerület; két kattanás között 388 darab 1/1024 s-os ütem telik el.",
+            "reads": "A chipgyártó képlete 20,0 km/h-t ad.",
+            "why": "Az alapszabályt ellenőrzi az oldal kattanásain."
+          },
+          "tables": {
+            "title": "Két táblázat, egy gumi",
+            "setting": "A kerék 2105 mm-t gurul (CatEye), beírva 2146 mm van (német Wikipédia).",
+            "reads": "2146 osztva 2105-tel: 1,95 %-kal több.",
+            "why": "A kerület okozta hibát ellenőrzi. Belefér a táblázatokra említett egy-két százalékba."
+          },
+          "course": {
+            "title": "Kimért úton javítva",
+            "setting": "28 mm-es gumi, 2136 mm, a komputerben még 2105 mm; 100 km megtéve.",
+            "reads": "Valódi távolság osztva a kijelzettel, szorozva a régi kerülettel: 2136 mm.",
+            "why": "A számolt távolságot ellenőrzi: a javításnak a valódi kerületet kell visszaadnia."
+          },
+          "slowest": {
+            "title": "A legkisebb sebesség",
+            "setting": "Egy 2,155 m-es kerék és a CatEye Velo 9 legkisebb sebessége, 4,0 km/h.",
+            "reads": "Egy fordulat ekkor 1,94 s.",
+            "why": "Azt ellenőrzi, meddig vár a komputer egy kattanásra.",
+            "step": "Kerület osztva sebességgel; 4,0 km/h az 4000 m 3600 s alatt. Hogy a komputer pontosan ennyit vár, az a gyártói adat általunk adott olvasata."
+          },
+          "whole": {
+            "title": "Eggyel több kattanás",
+            "setting": "2,105 m-es kerék, egy másodperces számlálás.",
+            "reads": "Eggyel több kattanás 7,578 km/h-val többet jelent.",
+            "why": "A számlálás lépcsőit ellenőrzi.",
+            "step": "Számláláskor a szám legfeljebb egy kattanásnyit bizonytalan. Egy kattanás 2,105 m, egy másodperc alatt tehát 2,105 m/s."
+          },
+          "standstill": {
+            "title": "A kijelző késik",
+            "setting": "Fékezés 20 km/h-ról, a 2,105 m-es kerület helyesen beírva.",
+            "reads": "A kijelző 0,66 s-mal a megállás után vált 0-ra.",
+            "why": "Együtt ellenőrzi a kattanásokat, a féket és a várakozást.",
+            "step": "A megállástól visszafelé számolva: az utolsó kattanás utáni út 1,23 s-ig tart, a várakozás 1,89 s; a különbség marad."
+          }
+        }
+      },
+      "symbols": {
+        "bikecomputer_V": "kijelzett sebesség",
+        "bikecomputer_Cset": "beírt kerület",
+        "bikecomputer_tw": "várakozás a 0-ig",
+        "bikecomputer_C": "valódi kerület: út fordulatonként",
+        "bikecomputer_Vmin": "legkisebb kijelzett sebesség",
+        "bikecomputer_G": "számlálási idő",
+        "bikecomputer_a": "fékezési lassulás, 2",
+        "bikecomputer_e": "a kijelző hibája, arányként",
+        "bikecomputer_C1": "javított kerület",
+        "bikecomputer_d": "valódi távolság",
+        "bikecomputer_dshown": "kijelzett távolság",
+        "bikecomputer_dV": "a kijelző lépcsője",
+        "bikecomputer_dt": "idő a megállástól a 0-ig",
+        "bikecomputer_x": "út az utolsó kattanástól a megállásig"
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "papertowel": {
+      "at": {
+        "dish": "In una vaschetta d’acqua stanno un tubo di vetro molto stretto e una striscia di carta. Nessuno pompa, eppure l’acqua sale in entrambi.",
+        "play": "Lei lascia scorrere il tempo e vede dove l’acqua è più veloce e dove arriva più in alto. Poi cambia la larghezza del tubo, quanto si asciuga la carta e quanto bene bagna l’acqua."
+      },
+      "view_scene": "Tubo di vetro e striscia di carta in una vaschetta, l’acqua ad altezze diverse, accanto un righello",
+      "view_height": "Altezza dell’acqua nella carta nel tempo, accanto alla legge della radice",
+      "view_width": "Altezza dell’acqua in tubi di vetro dopo un secondo, un minuto e un’ora, secondo la larghezza",
+      "play": {
+        "title": "Lasci salire l’acqua",
+        "hint": "Ricominci da capo e confronti vetro e carta. Poi renda il tubo più stretto.",
+        "caption": "I segni tratteggiati mostrano dove finisce la salita. Le altezze corrispondono al righello, le larghezze no: il tubo è disegnato troppo largo.",
+        "chart_caption": "Il punto è il tempo scelto. Solo la curva tratteggiata continua a salire.",
+        "time": "Tempo nell’acqua",
+        "time_hint": "Durante la corsa passano 4 minuti ogni secondo.",
+        "width": "Larghezza interna del tubo",
+        "width_hint": "Il tubo è disegnato sempre della stessa larghezza.",
+        "drying": "Evaporazione per lato",
+        "drying_hint": "È l’acqua che perde ogni lato della carta bagnata. 0 varrebbe in un recipiente chiuso e umido. Il valore iniziale è scelto, non misurato.",
+        "angle": "Angolo di contatto",
+        "angle_hint": "È l’angolo con cui l’acqua incontra il vetro e le fibre. A 0° si distende del tutto, come sul vetro pulito. A 90° non sale più nulla.",
+        "tube_end": "Altezza finale nel vetro",
+        "tube_most": "Nove decimi dopo",
+        "paper_end": "Altezza finale nella carta",
+        "paper_lift": "Carta senza evaporazione",
+        "speed": "La carta sale ora a",
+        "best": "Il più alto adesso: tubo da",
+        "best_note": "alto {{height}} cm",
+        "status": {
+          "touch": "Vetro e carta toccano l’acqua. Lasci scorrere il tempo.",
+          "never": "L’acqua non sale: a 90° la sua superficie non la tira verso l’alto.",
+          "stands": "Dopo {{time}} min l’acqua è a {{tube}} cm nel vetro e a {{paper}} cm nella carta.",
+          "climbs": "Nella carta sale ancora di {{speed}} mm al minuto.",
+          "stops": "Nella carta non sale quasi più."
+        }
+      },
+      "scene": {
+        "time": "Dopo {{minutes}} min",
+        "tube": "Nel vetro: {{height}} cm",
+        "paper": "Nella carta: {{height}} cm",
+        "glass": "Vetro",
+        "strip": "Carta"
+      },
+      "chart": {
+        "paper": "Acqua nella carta (cm)",
+        "root": "Legge della radice, senza peso né evaporazione",
+        "time": "Minuti nell’acqua",
+        "end": "Altezza finale (cm)",
+        "hour": "dopo 1 ora",
+        "minute": "dopo 1 minuto",
+        "second": "dopo 1 secondo",
+        "width": "Larghezza interna del tubo (mm)"
+      },
+      "model": {
+        "wets": "L’acqua aderisce al vetro pulito e alle fibre della carta. Al bordo vi si arrampica, e la sua superficie si tende, incavata, da una parte all’altra della fessura. Come una pelle tesa tira l’acqua sottostante, tanto più forte quanto più stretta è la fessura. Nel tubo l’acqua sale finché il suo peso uguaglia questa trazione.",
+        "jurin": "È la legge di Jurin: larghezza dimezzata, altezza doppia. In un tubo largo 0,4 mm l’acqua sale di 7,4 cm, in uno di 0,1 mm di 29,7 cm.",
+        "rubs": "Quanto in fretta sale è un’altra questione. L’acqua sfrega contro la parete, e più è arrivata lontano, più è lungo il tratto su cui sfrega. Se si trascurano peso ed evaporazione, ne segue l’equazione di Washburn:",
+        "root": "L’altezza cresce con la radice del tempo: per una strada doppia l’acqua impiega il quadruplo del tempo. E qui aiuta un tubo largo, non uno stretto.",
+        "both": "Nel modello la carta è un fascio di tubicini di questo tipo. Con trazione, peso ed evaporazione insieme:",
+        "balance": "Dalla trazione a si tolgono il peso b·h e l’evaporazione c·h². Più l’acqua è in alto, meno ne resta. Nella carta dell’inizio della pagina il primo centimetro richiede 11 s; per arrivare a 8 cm ci vogliono 18 min.",
+        "drying": "L’evaporazione conta al quadrato: un tratto bagnato più lungo perde più acqua, e quest’acqua deve anche risalire attraverso più carta. La sola trazione porterebbe qui l’acqua a 23 cm. Se ogni lato perde 50 g per metro quadrato e ora, come scelto all’inizio, si ferma a 12 cm."
+      },
+      "computed": {
+        "tube_intro": "Per il tubo di vetro i due numeri seguono dal suo raggio e dall’acqua. Lì il modello non lascia evaporare nulla.",
+        "tube": "La trazione a cresce con il raggio, la quota b del peso con il suo quadrato. a diviso b è l’altezza di Jurin.",
+        "paper_intro": "Per la carta trazione e andatura non corrispondono a uno stesso tubicino. Perciò il modello prende due dati: per la trazione un raggio di 64 µm, per l’andatura 13 cm in 30 min.",
+        "paper": "Senza peso né evaporazione l’acqua impiega nella carta 248 volte il tempo che impiega in un tubo liscio di 64 µm di raggio. Le vie al suo interno sono tortuose e a tratti strette.",
+        "solved": "Così si può calcolare esattamente il tempo fino a ogni altezza; h₁ è l’altezza finale. Senza evaporazione resta −(h₁·ln(1 − h/h₁) + h)/b. La pagina trova l’altezza a un dato momento dimezzando più volte l’intervallo possibile.",
+        "sources": "La carta qui è da laboratorio (Whatman, grado 1), non da cucina; per una da cucina non abbiamo trovato dati simili. R. S. Chandra Murthy e N. Kumar hanno ricavato il raggio dalla salita di etanolo in carta da filtro di questo grado. L’andatura è quella dell’acqua in carta per cromatografia dello stesso grado e dello stesso spessore, 0,18 mm. Il modello tratta le due come la stessa carta.",
+        "unsure": "Non abbiamo trovato una misura proprio di questa salita. Supporre che la carta si asciughi ovunque allo stesso modo è grossolano: in un esperimento precedente di cui riferiscono gli stessi autori, un modello simile dava un’altezza troppo grande di circa il 35 %. Nel loro l’etanolo si è fermato a 15 mm; la sola trazione l’avrebbe portato a 88 mm.",
+        "left_out": "Sono tralasciati: l’inerzia dell’acqua (secondo la nostra stima, nei tubi più larghi di 0,95 mm supera l’altezza finale, perciò il cursore finisce a 0,9 mm), le fessure che più in alto restano vuote, il rigonfiarsi delle fibre e le correnti d’aria. L’acqua è a 20 °C."
+      },
+      "sweet": {
+        "answer": "Perché è piena di fessure strette e l’acqua aderisce alle sue fibre. In ogni fessura l’acqua si tende, incavata, da fibra a fibra, e questa superficie la tira avanti. La carta non pompa. Le servono soltanto fibre che l’acqua bagni.",
+        "trade": "Le fessure strette tirano di più, ma frenano ancora di più. In un tubo largo l’acqua è subito alla meta, solo che la meta è bassa. In uno stretto è alta, e l’acqua resta a lungo in cammino. Per questo in ogni momento l’acqua è più alta in un tubo diverso.",
+        "caption": "Altezza dell’acqua in tubi di vetro di diversa larghezza in tre momenti. Ogni curva ha la sua cima a una larghezza diversa.",
+        "best": "Dopo un secondo, nel modello, è in testa il tubo largo 0,34 mm, con quasi 6 cm. Dopo un minuto è uno di 0,086 mm con 22 cm, dopo un’ora uno di 0,022 mm con 87 cm. In un tempo 60 volte più lungo l’acqua non arriva quindi nemmeno quattro volte più in alto, anche nel tubo di volta in volta migliore.",
+        "paper": "La carta è più lenta di tutti questi tubi. La nostra carta da laboratorio tira come un tubo largo 0,13 mm, ma l’acqua vi avanza piano come in uno liscio di 0,0005 mm. In cambio ha moltissime vie affiancate: un metro quadrato contiene 86 g d’acqua.",
+        "home": "Può verificarlo a casa: appenda una striscia di carta da cucina con l’estremità inferiore nell’acqua e segni ogni minuto il bordo bagnato. I segni si avvicinano sempre di più. A che altezza si trovano dipende dalla carta.",
+        "tree": "Anche nell’albero l’acqua è appesa a superfici incavate, lì a oltre cento metri di altezza:",
+        "pen": "Ciò che l’acqua trascina nella carta si separa lungo la strada:"
+      },
+      "symbols": {
+        "H": "l’altezza finale, limitata dal solo peso",
+        "gamma": "la tensione superficiale dell’acqua",
+        "theta": "l’angolo di contatto tra acqua e parete",
+        "rho": "la densità dell’acqua",
+        "g": "l’accelerazione di gravità",
+        "r": "il raggio interno del tubo",
+        "h": "l’altezza a cui si trova l’acqua",
+        "eta": "la viscosità dell’acqua",
+        "t": "il tempo nell’acqua",
+        "a": "la trazione della superficie, divisa per l’attrito",
+        "b": "la quota del peso",
+        "c": "la quota dell’evaporazione",
+        "L": "fin dove arriva l’acqua nel tempo indicato, 0,13 m",
+        "T": "questo tempo, 1800 s",
+        "R": "il raggio secondo cui tira la carta",
+        "e": "l’acqua che perde un lato della carta",
+        "phi": "la quota di vuoti nella carta, 0,48",
+        "d": "lo spessore della carta",
+        "h1": "l’altezza finale con peso ed evaporazione",
+        "h2": "una seconda lunghezza dalla stessa equazione, senza significato proprio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papertowel": {
+          "jurin": {
+            "title": "Tubo largo 0,4 mm: 7,4 cm",
+            "setting": "Tubo di vetro di 0,4 mm di larghezza interna, angolo di contatto 0°.",
+            "reads": "L’altezza finale nel vetro.",
+            "why": "Verifica la legge di Jurin su un tubo che la fonte stessa cita. I 7,4 cm seguono dalla sua formula: 1,48·10⁻⁵ m² diviso 0,2 mm. Nel testo la fonte arrotonda ancora, a 70 mm. Anche 1,48 è arrotondato, perciò è ammesso mezzo per cento di scarto."
+          },
+          "quarter": {
+            "title": "Un quarto del tempo, metà strada: 6,5 cm",
+            "setting": "Carta dopo 7,5 min, senza peso né evaporazione.",
+            "reads": "La curva tratteggiata nel diagramma.",
+            "why": "Verifica la legge della radice nella carta.",
+            "step": "In 30 min l’acqua percorre 13 cm. La strada cresce con la radice del tempo, quindi un quarto del tempo ne dà la metà."
+          },
+          "most": {
+            "title": "Nove decimi nel vetro: 2,27 min",
+            "setting": "Tubo di vetro di 0,1 mm di larghezza interna, angolo di contatto 0°.",
+            "reads": "Quando l’acqua nel vetro raggiunge nove decimi dell’altezza finale.",
+            "why": "Verifica l’andatura nel tubo quando conta il peso.",
+            "step": "Con il peso, il tempo fino alla frazione y dell’altezza finale diventa 8ηH/(ρgr²) per (−y − ln(1 − y)). Per y = 0,9 la parentesi vale ln 10 − 0,9."
+          },
+          "lift": {
+            "title": "Carta senza evaporazione: 23,2 cm",
+            "setting": "Carta, evaporazione 0, angolo di contatto 0°.",
+            "reads": "L’altezza finale nella carta.",
+            "why": "Verifica fin dove arriva da sola la trazione della carta.",
+            "step": "Nella legge di Jurin si mette il raggio di 64 µm che la fonte indica per la carta di questo grado."
+          },
+          "drying": {
+            "title": "L’evaporazione ferma la salita: 11,9 cm",
+            "setting": "Carta che perde da ogni lato 50 g all’ora per metro quadrato.",
+            "reads": "L’altezza finale nella carta.",
+            "why": "Verifica che l’evaporazione fermi la salita prima del peso.",
+            "step": "Alla fine non sale più nulla, quindi a = b·h + c·h². È un’equazione di secondo grado con una soluzione positiva."
+          },
+          "climb": {
+            "title": "Carta dopo dieci minuti: 6,42 cm",
+            "setting": "Vetro e carta dell’inizio della pagina, dopo 10 min.",
+            "reads": "L’altezza dell’acqua nella carta.",
+            "why": "Verifica tutto il modello della carta con un secondo calcolo. Non è una misura.",
+            "step": "La strada si divide in brevi tratti e si somma il tempo di ciascuno. Si cerca l’altezza a cui si sono raccolti 600 s."
+          }
+        }
+      },
+      "symbols": {
+        "papertowel_H": "l’altezza finale, limitata dal solo peso",
+        "papertowel_r": "il raggio interno del tubo",
+        "papertowel_t": "il tempo nell’acqua",
+        "papertowel_h": "l’altezza a cui si trova l’acqua",
+        "papertowel_gamma": "la tensione superficiale dell’acqua",
+        "papertowel_rho": "la densità dell’acqua",
+        "papertowel_g": "l’accelerazione di gravità",
+        "papertowel_a": "la trazione della superficie, divisa per l’attrito",
+        "papertowel_b": "la quota del peso",
+        "papertowel_c": "la quota dell’evaporazione",
+        "papertowel_L": "la strada dell’acqua nel tempo indicato",
+        "papertowel_T": "il tempo indicato",
+        "papertowel_eta": "la viscosità dell’acqua",
+        "papertowel_R": "il raggio secondo cui tira la carta",
+        "papertowel_h1": "l’altezza finale con peso ed evaporazione",
+        "papertowel_x": "ogni altezza lungo la salita"
+      }
+    }
+  }
+}

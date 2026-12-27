@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "missingpiece": {
+      "notes": "C Cis D Es E F Fis G Gis A B H",
+      "at": {
+        "cough": "Schneidet man aus einem gesprochenen Satz einen Laut heraus und setzt ein Husten an seine Stelle, hören die meisten das Wort trotzdem ganz. Richard Warren probierte das 1970 aus: Von 20 Personen merkten 19 nicht, dass etwas fehlte. Hier geht es mit einer Melodie, denn Töne lassen sich zählen.",
+        "try": "Schalten Sie den Ton ein und hören Sie die Melodie mit Stille und mit Rauschen in der Lücke. Dann lassen Sie weniger Nachbartöne hören: Rechts im Bild sehen Sie, wie viel das Modell noch weiss. Und nehmen Sie die ausgelosten Töne. Nicht alle hören dasselbe."
+      },
+      "view_tune": "Eine Melodie als Blöcke, die Zeit nach rechts, die Tonhöhe nach oben, mit einer Lücke; rechts daneben, wie wahrscheinlich jeder Ton in der Lücke ist.",
+      "view_trick": "Unter wie vielen Tönen man im Schnitt noch wählen müsste, für eine Melodie und für ausgeloste Töne, ohne Nachbarn, mit denen davor und mit denen auf beiden Seiten.",
+      "view": {
+        "chance": "Chance",
+        "percent": "{{value}} %",
+        "hole": "Lücke"
+      },
+      "trick": {
+        "none": "kein Nachbar gehört",
+        "before": "nur die Töne davor",
+        "both": "davor und danach",
+        "axis": "Töne zur Wahl",
+        "caption": "Unter so vielen gleich wahrscheinlichen Tönen müsste man im Modell wählen, im geometrischen Mittel über alle Töne, jeder einmal weggelassen. Jeder Schritt auf der Achse ist das Zehnfache."
+      },
+      "play": {
+        "title": "Füllen Sie die Lücke",
+        "hint": "Jeder Ton dauert gleich lang, denn das Modell kennt keinen Rhythmus. Die Runde wiederholt sich, bis Sie anhalten.",
+        "tune": "Melodie",
+        "tunes": {
+          "ode": "Ode an die Freude",
+          "twinkle": "Ah! vous dirai-je",
+          "scale": "Tonleiter",
+          "pair": "Drei Töne",
+          "dice": "Ausgeloste Töne"
+        },
+        "filling": "In der Lücke klingt",
+        "fillings": {
+          "silence": "nichts",
+          "noise": "Rauschen",
+          "guess": "die Vermutung"
+        },
+        "next": "Nächste Lücke",
+        "cut": "Welcher Ton fehlt",
+        "cut_hint": "Von links gezählt.",
+        "before": "Gehörte Töne davor",
+        "before_hint": "So viele Töne unmittelbar vor der Lücke erklingen. Die blassen bleiben stumm.",
+        "after": "Gehörte Töne danach",
+        "after_hint": "So viele Töne unmittelbar nach der Lücke erklingen. Bei 0 muss das Modell raten, was als Nächstes kommt.",
+        "sound_hint": "Stellen Sie zuerst leise: Das Rauschen ist viel lauter als die Melodie. Ihr Browser rechnet beides, nichts wird gespeichert.",
+        "caption": "Der gestrichelte Rahmen ist der Ton, der fehlt. Rechts, auf gleicher Höhe, steht seine Chance im Modell; der kräftige Balken ist die beste Vermutung.",
+        "place_tile": "Platz des fehlenden Tons",
+        "bits_tile": "Überraschung",
+        "spare_tile": "So viel lauter wäre der Ton noch verdeckt",
+        "status": {
+          "silence": "Die Stille verrät die Lücke: Der Ton wäre zu hören gewesen.",
+          "noise": "Das Rauschen beweist nichts: Im Modell hätte es den Ton verdeckt.",
+          "guess": "In der Lücke klingt jetzt die Vermutung des Modells: {{guess}}.",
+          "alone": "Kein Nachbarton ist zu hören.",
+          "right": "Am besten passt {{guess}}, mit {{best}} %. Genau dieser Ton fehlt.",
+          "wrong": "Am besten passt {{guess}}, mit {{best}} %. Es fehlt aber {{note}}: {{share}} %, Platz {{place}}.",
+          "close": "Fast gleich gut passen {{guess}} und {{note}}, mit je {{best}} %. Es fehlt {{note}}."
+        },
+        "over_tile": "So weit läge der Ton über der Hörschwelle"
+      },
+      "sweet": {
+        "answer": "Es braucht zwei Dinge. Das Geräusch verdeckt die Lücke: Nichts beweist mehr, dass dort etwas fehlt. Und die Umgebung sagt, was hingehört. Aus beidem macht das Gehirn das Naheliegende: Der Laut war da, nur verdeckt.",
+        "numbers": "Wie viel die Umgebung weiss, zeigt das Bild. Ohne Nachbarn wäre es in der «Ode an die Freude» eine Wahl unter 20 Tönen. Die Töne davor lassen 5 übrig, die auf beiden Seiten 3. Was nach der Lücke kommt, hilft also mit, obwohl es später klingt.",
+        "wrong": "Bei ausgelosten Tönen führt dasselbe Wissen in die Irre: 19 ohne Nachbarn, 457 mit allen, schlechter als blind unter den 25 Tönen der Seite zu greifen. Was man ergänzt, ist eben nicht gehört, sondern erwartet."
+      },
+      "model": {
+        "intro": "Ein Computer kann so raten, wenn er weiss, wie Melodien gebaut sind. David Temperley zählte dafür 6149 europäische Volkslieder aus und fand drei Regeln: Ein Lied bleibt in einem engen Bereich, es geht in kleinen Schritten, und es hält sich an eine Tonart. Töne zählt er in Halbtönen, das mittlere C ist 60.",
+        "note": "So wahrscheinlich ist ein Ton x nach dem Ton y: nahe an der Mitte des Liedes, nahe am vorigen Ton, und häufig in der Tonart. Für den ersten Ton entfällt der mittlere Teil.",
+        "note_numbers": "In Dur ist der Grundton mit 18.4 % der Töne vertreten, die Quinte mit 21.4 %, der Ton gleich über dem Grundton mit 0.1 %.",
+        "tune": "Eine ganze Tonfolge ist so wahrscheinlich wie alle ihre Töne nacheinander. Tonart und Mitte kennt man nicht, darum wird über alle 24 Tonarten und alle Mitten summiert. Dur zählt mit 88 %, Moll mit 12 %.",
+        "hole": "In die Lücke setzt das Modell der Reihe nach jeden der 25 Töne der Seite und fragt, wie wahrscheinlich die ganze Folge damit wird. Geteilt durch die Summe ergibt das die Chance jedes Tons: die Regel von Bayes. Dieser Schritt ist hergeleitet, Temperley fragt nur nach dem nächsten Ton.",
+        "hole_numbers": "Am Anfang der Seite fehlt das E in der «Ode an die Freude». Mit allen Nachbarn gibt ihm das Modell 39.2 %, ohne einen einzigen 5.5 %. Von den 15 Tönen dieser Melodie trifft es 11, und immer ist der richtige unter den drei besten. Andere Melodien liegen ihm weniger: Bei «Ah! vous dirai-je» trifft es 3 von 14.",
+        "hidden": "So viel hätte der fehlende Ton lauter sein dürfen, und das Rauschen hätte ihn immer noch verdeckt. Es zählt nur, was vom Rauschen in den Filter des Ohrs fällt, der auf den Ton hört. Die Seite rechnet genauer, mit der Form des Filters und der Hörschwelle.",
+        "hidden_numbers": "Die Melodie hat 55 dB, das Rauschen 75 dB zwischen 220 und 622 Hz. Das E liegt damit 7.8 dB unter dem, was das Rauschen verdeckt. In der Stille läge es 46.2 dB über dem, was man gerade noch hört.",
+        "speech": "Dass das Rauschen beim Verstehen hilft, wurde bei Sprache gemessen. In einer Studie von 2020 mit 20 Erwachsenen verstummten Sätze immer wieder. Je Liste gab es zehn Sätze mit je vier Stichwörtern, für jedes richtig wiederholte einen Punkt. Mit stillen Lücken waren es im Mittel 22.5 Punkte, mit Rauschen darin je nach Lautstärke 25.8 bis 32.5, am meisten beim lautesten, 10 dB über der Stimme. Das Rauschen brachte kein einziges Wort zurück und half trotzdem.",
+        "music": "Mit Tönen ist es verwickelter. DeWitt und Samuel fanden 1990: In Tonleitern und Akkorden stärkt die Tonart das Ergänzen. In vertrauten und gut vorhersehbaren Melodien liess man sich dagegen weniger täuschen. Das Modell sagt also, welcher Ton hingehört, nicht, wie sicher man ihn hört.",
+        "to_tone": "Wann ein Rauschen einen Ton verdeckt, für einen einzigen Ton gerechnet:",
+        "to_streams": "Wie das Ohr Töne zu einer Melodie verbindet:"
+      },
+      "computed": {
+        "sums": "Keine Schritte in der Zeit und kein Zufall, nur Summen: 25 Töne in der Lücke, 24 Tonarten, 49 mögliche Mitten. Für jede Verbindung wird die Folge Ton für Ton durchgerechnet.",
+        "choices": "Aus der Chance des fehlenden Tons folgt seine Überraschung in Bit. Das Mittel über alle Töne einer Melodie, wieder als Anzahl geschrieben, ist die Zahl der Töne zur Wahl im Bild oben. Sie kann über 25 steigen, wenn das Modell oft falsch liegt.",
+        "sound": "Im Lautsprecher sind die Töne rein, ohne Obertöne: Diese lägen über dem Rauschen, und ihr Fehlen verriete die Lücke. Das Rauschen füllt den ganzen Schlag, 400 ms.",
+        "left_out": "Weggelassen: Rhythmus, Harmonie, die Richtung einer Bewegung und jedes Lied, das man kennt. Darum passt dem Modell beim vierten Ton der Tonleiter G besser als F, mit 34.7 gegen 19.9 %, obwohl die Reihe doch einfach weitersteigt. Und was das Gehirn wirklich tut, sagt es nicht.",
+        "to_entropy": "Was Überraschung in Bit mit Nachrichten zu tun hat:"
+      },
+      "symbols": {
+        "R": "Chance eines Tons nach dem vorigen, in einer Tonart um eine Mitte",
+        "x": "Ton, in Halbtönen gezählt",
+        "Z": "Summe über alle Töne, damit sich die Chancen zu 1 ergänzen",
+        "c": "Mitte des Liedes, um 68, Varianz 13.2",
+        "vr": "Varianz des Bereichs, 29 Halbtöne im Quadrat",
+        "y": "voriger Ton",
+        "vp": "Varianz des Schritts, 7.2 Halbtöne im Quadrat",
+        "K": "Häufigkeit des Tons in der Tonart",
+        "P": "Wahrscheinlichkeit einer Tonfolge",
+        "notes": "die Töne der Reihe nach",
+        "k": "Tonart, zwölfmal Dur und zwölfmal Moll",
+        "p": "Chance des Tons in der Lücke",
+        "z": "jeder der 25 Töne, der Reihe nach eingesetzt",
+        "D": "Abstand des fehlenden Tons unter dem lautesten verdeckten",
+        "N": "Pegel des ganzen Rauschens",
+        "b": "Breite des Filters im Ohr beim Ton",
+        "edges": "tiefste und höchste Frequenz im Rauschen",
+        "L": "Pegel des Tons",
+        "S": "Überraschung",
+        "W": "Töne zur Wahl",
+        "mean": "Mittel der Überraschungen über alle Töne der Melodie"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingpiece_p": "Chance des Tons in der Lücke",
+        "missingpiece_P": "Wahrscheinlichkeit einer Tonfolge",
+        "missingpiece_x": "Ton, in Halbtönen gezählt",
+        "missingpiece_z": "jeder der 25 Töne, der Reihe nach eingesetzt",
+        "missingpiece_D": "Abstand des fehlenden Tons unter dem lautesten verdeckten",
+        "missingpiece_N": "Pegel des ganzen Rauschens",
+        "missingpiece_b": "Breite des Filters im Ohr beim Ton",
+        "missingpiece_edges": "tiefste und höchste Frequenz im Rauschen",
+        "missingpiece_L": "Pegel des Tons",
+        "missingpiece_S": "Überraschung",
+        "missingpiece_f": "Frequenz des Tons"
+      },
+      "cases": {
+        "missingpiece": {
+          "temperley": {
+            "title": "Das Beispiel des Autors: 14.16 %",
+            "setting": "Drei Töne, B, C und D; der dritte fehlt, die beiden davor sind zu hören.",
+            "reads": "Temperley, 2006: Nach B und C hat D den natürlichen Logarithmus −1.955. Das B steht dort eine Oktave höher; nur mit dem B gleich unter dem C, wie sein Aufsatz von 2008 den Schritt beschreibt, ergibt sich sein Wert.",
+            "why": "Prüft das ganze Modell an einer Zahl, die der Autor selbst ausgerechnet hat."
+          },
+          "page": {
+            "title": "Die Seite am Anfang: 39.23 %",
+            "setting": "«Ode an die Freude», der siebte Ton fehlt, alle anderen sind zu hören.",
+            "reads": "Temperley, 2008: Die Chance eines Tons ist das auf 1 gebrachte Produkt aus Bereich, Nähe und Tonart; Mitte 68, Varianzen 13.2, 29 und 7.2.",
+            "why": "Prüft die Chance des fehlenden Tons mit Nachbarn auf beiden Seiten.",
+            "step": "Jede der 25 Folgen wird ganz ausgerechnet, für jede Tonart und jede Mitte, und durch die Summe aller 25 geteilt."
+          },
+          "alone": {
+            "title": "Ohne Nachbarn: 5.52 %",
+            "setting": "Derselbe Ton fehlt, und kein anderer ist zu hören.",
+            "reads": "Temperley, 2008: Die Chance eines Tons ist das auf 1 gebrachte Produkt aus Bereich, Nähe und Tonart; Mitte 68, Varianzen 13.2, 29 und 7.2.",
+            "why": "Prüft, was das Modell weiss, bevor es etwas hört.",
+            "step": "Nur Bereich und Tonart zählen, summiert über 24 Tonarten und 49 Mitten, dann durch die Summe der 25 Töne geteilt."
+          },
+          "dice": {
+            "title": "Ausgelost: 9.36 bit",
+            "setting": "Ausgeloste Töne, der dritte fehlt, alle anderen sind zu hören.",
+            "reads": "Temperley, 2008: Die Chance eines Tons ist das auf 1 gebrachte Produkt aus Bereich, Nähe und Tonart; Mitte 68, Varianzen 13.2, 29 und 7.2.",
+            "why": "Prüft, dass ein Ton, der nicht zur Umgebung passt, sehr überrascht.",
+            "step": "Die Chance wird wie am Anfang ausgerechnet: 0.15 %. Ihr Kehrwert ist 2 hoch 9.36."
+          },
+          "silence": {
+            "title": "In der Stille: −46.19 dB",
+            "setting": "Dieselbe Melodie, in der Lücke klingt nichts.",
+            "reads": "Painter und Spanias geben die Formel für die Hörschwelle in Stille; das E hat 329.6 Hz.",
+            "why": "Prüft, dass Stille einen Ton von 55 dB nicht verdeckt: Unter null heisst, er wäre zu hören gewesen."
+          },
+          "noise": {
+            "title": "Im Rauschen: 7.78 dB",
+            "setting": "Die Seite am Anfang, Rauschen in der Lücke.",
+            "reads": "Die Grenze ist ein festes Verhältnis zum Rauschen im Filter, 0.4 nach Scharf; der Filter ist 24.7 · (4.37 · f + 1) Hz breit, f in kHz.",
+            "why": "Prüft, dass das Rauschen den fehlenden Ton verdeckt hätte.",
+            "step": "75 dB auf 402 Hz verteilt sind 48.95 dB je Hertz. Der Filter von 60.3 Hz bringt 17.80 dB dazu, das Verhältnis 0.4 nimmt 3.98 dB weg. Davon gehen die 55 dB des Tons ab."
+          }
+        }
+      }
+    }
+  }
+}

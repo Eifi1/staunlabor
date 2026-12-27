@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "docking": {
+      "at": {
+        "ship": "Un’astronave vola 5 km dietro a una stazione spaziale, sulla stessa orbita e altrettanto veloce. Su una strada sarebbe chiaro che cosa fare: accelerare. Qui avete a disposizione quattro piccole spinte: in avanti, all’indietro, lontano dalla Terra e verso di essa.",
+        "page": "Nel frattempo l’astronave e la stazione girano attorno alla Terra senza propulsione. Spingete prima in avanti e aspettate un giro. Tutto in questa pagina è calcolato, e l’orbita della stazione è considerata un cerchio esatto."
+      },
+      "view_scene": "Il percorso dell’astronave visto dalla stazione: avanti è a destra, la Terra è in basso",
+      "view_chart": "Diagramma: di quanto l’astronave si avvicina nella prima mezz’ora, spinta in avanti e frenata",
+      "drawing": {
+        "flight": "direzione di volo →",
+        "lap": "giro {{laps}}",
+        "earth": "verso la Terra ↓",
+        "start": "partenza",
+        "station": "stazione",
+        "ship": "astronave"
+      },
+      "chart": {
+        "nearer": "più vicino che all’inizio (m)",
+        "minutes": "minuti dopo la spinta",
+        "braked": "frenata",
+        "forwards": "spinta in avanti",
+        "caption": "La prima mezz’ora dopo una spinta di 0,3 m/s a 400 km di quota. L’anello segna il momento in cui le due astronavi sono di nuovo lontane come all’inizio."
+      },
+      "play": {
+        "title": "Raggiungere la stazione",
+        "hint": "Spingete l’astronave quante volte volete. Un giro attorno alla Terra dura qui 20 secondi. Potete fermare il volo o regolare il tempo a mano.",
+        "caption": "L’immagine vola insieme alla stazione, perciò questa sta ferma. Avanti è a destra, la Terra è in basso. Le frecce mostrano dove e in che direzione si è spinto. La scala è uguale nelle due direzioni e cambia con il percorso; l’astronave e la stazione sono disegnate troppo grandi.",
+        "push_ahead": "Avanti",
+        "push_back": "Frenare",
+        "push_up": "In alto",
+        "push_down": "In basso",
+        "stop": "Fermarsi accanto alla stazione",
+        "laps": "Arrivare dopo questi giri",
+        "fit": "Frenare quanto basta",
+        "push": "Forza di una spinta",
+        "push_hint": "Di quanto una spinta cambia la velocità dell’astronave. Vale per la prossima spinta.",
+        "time": "Tempo dalla prima spinta",
+        "time_hint": "Se tornate indietro e spingete di nuovo, le spinte successive vengono annullate.",
+        "gap": "Distanza all’inizio",
+        "gap_hint": "Di quanto l’astronave vola dietro alla stazione. Una modifica fa ricominciare il volo.",
+        "height": "Quota della stazione",
+        "height_hint": "Sopra il suolo. Più è alta, più dura un giro. Una modifica fa ricominciare il volo.",
+        "ahead_tile": "Davanti alla stazione (meno: dietro)",
+        "up_tile": "Sopra la stazione (meno: sotto)",
+        "speed_tile": "Velocità rispetto alla stazione",
+        "spent_tile": "Spinto finora",
+        "brake_tile": "Frenata giusta",
+        "both_tile": "… con la spinta per fermarsi",
+        "hurry_tile": "In 10 minuti, le due spinte",
+        "lap_tile": "Un giro",
+        "status": {
+          "waiting": "L’astronave vola {{gap}} km dietro alla stazione. Senza spinta la distanza resta com’è.",
+          "there": "Arrivata, dopo {{min}} minuti: l’astronave è a meno di 50 m dalla stazione e si muove a {{v}} m/s rispetto a essa. Manca solo fermarsi.",
+          "moored": "Riuscito: l’astronave vola accanto alla stazione.",
+          "over": "Dopo {{laps}} giri l’astronave è a {{km}} km dalla stazione. Qui il volo finisce.",
+          "past": "L’astronave è ora davanti alla stazione.",
+          "same": "L’astronave è lontana come all’inizio.",
+          "nearer_above": "L’astronave è più vicina che all’inizio e più in alto della stazione.",
+          "nearer_below": "L’astronave è più vicina che all’inizio e più in basso della stazione.",
+          "farther_above": "L’astronave è più lontana che all’inizio e più in alto della stazione.",
+          "farther_below": "L’astronave è più lontana che all’inizio e più in basso della stazione.",
+          "nearer_level": "L’astronave è più vicina che all’inizio e alla stessa altezza della stazione.",
+          "farther_level": "L’astronave è più lontana che all’inizio e alla stessa altezza della stazione."
+        }
+      },
+      "model": {
+        "intro": "In orbita velocità e quota vanno insieme. Una spinta in avanti alza l’orbita, e sull’orbita più alta un giro dura di più: l’astronave resta indietro. Frenare abbassa l’orbita, il giro si accorcia e l’astronave recupera. Dopo ogni giro ripassa dal punto della spinta, solo prima o dopo la stazione.",
+        "shift": "Di tanto una spinta sposta l’astronave a ogni giro. Il segno meno è tutta la sorpresa: spinta in avanti, resta indietro.",
+        "numbers": "A 400 km di quota un giro dura 92,6 minuti. Una spinta di 0,3 m/s in avanti, più lenta di una passeggiata, costa in quel tempo 5,0 km. Da 5 km di distanza si passa a 10.",
+        "brake": "Di tanto bisogna frenare per recuperare la distanza in uno, due o tre giri. Per 5 km in un giro sono 0,30 m/s, in tre giri 0,10 m/s. La pazienza fa risparmiare carburante.",
+        "height": "Di tanto l’astronave si trova sopra o sotto la stazione dopo mezzo giro. Con 0,3 m/s sono 1061 m.",
+        "front": "Lungo il percorso l’astronave frenata passa sotto la stazione, la supera di 127 m e poi torna verso di essa dal davanti. Lì le serve una seconda spinta, altrettanto forte e in avanti. Insieme fanno 0,60 m/s.",
+        "motion": "Così si muove l’astronave vista dalla stazione. Se sale, viene deviata all’indietro; se resta indietro, scende; e se è più in alto, viene portata ancora più in alto. Sono le equazioni di Clohessy e Wiltshire, del 1960.",
+        "updown": "Nemmeno una spinta lontano dalla Terra aiuta: con 0,3 m/s, dopo mezzo giro l’astronave è oltre un chilometro più indietro, dopo un giro intero di nuovo dov’era. Una spinta verso la Terra la avvicina per mezzo giro e poi la riporta indietro.",
+        "hurry": "Con molta forza si può anche fare più in fretta. Per coprire i 5 km in 10 minuti, le due spinte insieme richiedono 17,6 m/s, 29 volte quanto serve per il percorso in un giro, e bisogna mirare in diagonale verso il basso.",
+        "real": "Le vere astronavi non arrivano con due spinte. Vengono lanciate su un’orbita più bassa, lì recuperano e alla fine si avvicinano in molti piccoli passi sorvegliati. Neanche questo gioco conosce l’attracco: qui si considera arrivato chi è entro 50 m.",
+        "orbit": "Perché qualcosa di abbastanza veloce cade tutt’intorno alla Terra:",
+        "weightless": "Perché nella stazione tutto fluttua:",
+        "slingshot": "Dove una sonda accelera senza carburante:"
+      },
+      "symbols": {
+        "ds": "spostamento lungo l’orbita in un giro, positivo in avanti",
+        "T": "durata di un giro",
+        "dv": "spinta lungo l’orbita, positiva in avanti",
+        "brake": "forza della frenata",
+        "L": "distanza dietro alla stazione all’inizio",
+        "k": "numero di giri",
+        "h_half": "altezza sopra la stazione dopo mezzo giro, negativa sotto",
+        "n": "velocità angolare della stazione, 2π diviso per la durata di un giro",
+        "s": "posizione lungo l’orbita, contata in avanti dalla stazione",
+        "h": "altezza sopra la stazione",
+        "t": "tempo dalla spinta"
+      },
+      "computed": {
+        "closed": "Le due equazioni del moto hanno una soluzione già pronta. Tra due spinte non si segue quindi nulla passo per passo: posizione e velocità in ogni momento si ricavano direttamente da posizione e velocità dopo l’ultima spinta.",
+        "push": "Questa è la soluzione per una sola spinta lungo l’orbita. La parte con il seno va e viene a ogni giro, la parte con 3nt cresce sempre. E vince.",
+        "steps": "Ogni altra spinta cambia solo la velocità, e la soluzione riparte da lì. Se l’astronave arriva, la pagina lo controlla secondo per secondo, per 5 giri al massimo.",
+        "left_out": "Le equazioni valgono per distanze piccole rispetto all’orbita. Per prova l’astronave e la stazione sono state calcolate separatamente attorno alla Terra: a 5 km di distanza i due calcoli differiscono in un giro di meno di 1 m, a 20 km di meno di 15 m. Sono tralasciati i resti dell’aria, il rigonfiamento della Terra e le astronavi con un’orbita inclinata rispetto a quella della stazione."
+      },
+      "sweet": {
+        "why": "Il trucco è non pensare alla strada, ma all’orologio. L’astronave non deve essere più veloce della stazione, deve completare il giro prima. Per questo cede velocità: frena, scende e ottiene un giro più breve.",
+        "shorter": "Si tratta di pochissimo. Dopo una frenata di 0,30 m/s l’orbita è in media 531 m più bassa e il giro dura 0,65 secondi in meno. Ma la stazione percorre 7,67 km ogni secondo, e in quei 0,65 secondi sono proprio i 5 km mancanti.",
+        "minutes": "La via sbagliata all’inizio sembra giusta. Chi spinge in avanti di 0,3 m/s si avvicina davvero alla stazione, per 10,6 minuti e di 127 m. Dopo 19 minuti tutto è di nuovo perso, e da lì si resta indietro. Frenando accade il contrario: prima si perde terreno.",
+        "gemini": "Ci sono cascati anche gli astronauti. Nel giugno 1965 James McDivitt voleva tornare con la Gemini 4 allo stadio esaurito del suo razzo e spinse più volte verso di esso, senza successo. L’equipaggio e tutti al centro spaziale semplicemente non avevano capito la meccanica orbitale, disse più tardi l’ingegnere della NASA André Meyer. Mezzo anno dopo riuscì il primo incontro fra due veicoli spaziali."
+      }
+    },
+    "checks": {
+      "cases": {
+        "docking": {
+          "rate": {
+            "title": "L’esempio di Wikipedia",
+            "setting": "Quota 415 km, cioè 6 793 137 m dal centro della Terra.",
+            "reads": "La stazione gira di 0,00113 radianti al secondo, un giro dura circa 93 minuti.",
+            "why": "Verifica il ritmo della stazione, da cui deriva tutto il resto. La fonte dà tre cifre; la pagina ottiene 0,001128."
+          },
+          "above": {
+            "title": "Mezzo giro dopo la spinta",
+            "setting": "Quota 400 km, spinta di 0,3 m/s in avanti, mezzo giro.",
+            "reads": "L’astronave è 1061 m sopra la stazione.",
+            "why": "Verifica che una spinta in avanti fa salire, e di quanto.",
+            "step": "Nella tabella della fonte c’è (2 − 2 cos τ) per la spinta, con il tempo in radianti. Dopo mezzo giro cos τ = −1, il che dà 4 · 0,3 m/s. Diviso per n = 0,0011314 al secondo sono 1061 m."
+          },
+          "behind": {
+            "title": "Un giro intero dopo la spinta",
+            "setting": "Quota 400 km, distanza 5 km, spinta di 0,3 m/s in avanti, un giro.",
+            "reads": "L’astronave è 9998 m dietro alla stazione.",
+            "why": "Verifica la sorpresa della pagina: spinta in avanti eppure rimasta indietro.",
+            "step": "Per questo la tabella della fonte ha (4 sin nt − 3nt)/n. Dopo un giro nt = 2π, e resta −6π · 0,3/n = −4998 m, da aggiungere ai 5000 m iniziali."
+          },
+          "phasing": {
+            "title": "La frenata, dalle orbite stesse",
+            "setting": "Quota 400 km, distanza 5 km, in un giro.",
+            "reads": "L’astronave deve frenare di 0,30014 m/s; la pagina ottiene 0,30010.",
+            "why": "Un’altra via allo stesso risultato: due orbite attorno alla Terra invece del moto semplificato accanto alla stazione. La piccola differenza viene da questa semplificazione.",
+            "step": "La stazione impiega 0,65 s per 5 km. Di tanto il giro dell’astronave deve essere più breve. Dalla durata si ricava la metà della lunghezza della sua orbita, e da questa la velocità dove le due orbite si toccano. La differenza dalla velocità della stazione è la frenata."
+          },
+          "upwards": {
+            "title": "Spinta lontano dalla Terra",
+            "setting": "Quota 400 km, distanza 5 km, spinta di 0,3 m/s verso l’alto, mezzo giro.",
+            "reads": "L’astronave è 6061 m dietro alla stazione, oltre un chilometro più che all’inizio.",
+            "why": "Verifica le spinte di traverso all’orbita.",
+            "step": "Per questo la tabella della fonte ha 2(cos nt − 1)/n. Dopo mezzo giro è −4/n, per 0,3 m/s quindi −1061 m, da aggiungere ai 5000 m."
+          },
+          "hurry": {
+            "title": "In dieci minuti",
+            "setting": "Quota 400 km, distanza 5 km.",
+            "reads": "Le due spinte insieme richiedono 17,6 m/s.",
+            "why": "Verifica la via frettolosa, in cui le due spinte sono oblique rispetto all’orbita.",
+            "step": "In 10 minuti la stazione gira di 38,9°. Con questo angolo si inverte la tabella della fonte e la si moltiplica per la distanza di 5000 m, il che dà 8,79 m/s per la prima spinta. La seconda è altrettanto grande, perché l’andata è l’immagine speculare del ritorno."
+          }
+        }
+      },
+      "symbols": {
+        "docking_n": "velocità angolare della stazione",
+        "docking_dv": "forza della spinta lungo l’orbita",
+        "docking_mu": "attrazione della Terra: costante di gravitazione per massa",
+        "docking_a": "raggio dell’orbita della stazione, dal centro della Terra",
+        "docking_L": "distanza dietro alla stazione all’inizio",
+        "docking_s": "posizione lungo l’orbita, contata in avanti dalla stazione",
+        "docking_h": "altezza sopra la stazione",
+        "docking_t": "tempo dalla spinta",
+        "docking_T1": "durata di un giro della stazione",
+        "docking_T2": "durata di un giro dell’astronave frenata",
+        "docking_v1": "velocità della stazione",
+        "docking_a2": "metà della lunghezza dell’orbita dell’astronave",
+        "docking_u": "forza della spinta lontano dalla Terra",
+        "docking_v0": "prima spinta",
+        "docking_phi": "tabelle che trasformano posizione e velocità iniziali nella posizione dopo 10 minuti",
+        "docking_r0": "posizione dell’astronave all’inizio",
+        "docking_both": "le due spinte insieme"
+      }
+    }
+  }
+}

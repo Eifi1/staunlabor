@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "overshootdot": {
+      "at": {
+        "look": "Egy világos pont átfut egy sötét képen, és útközben, figyelmeztetés nélkül kialszik.",
+        "point": "Mutasson arra a helyre, ahol kialudt. Tizenkétszer, három sebességgel, jobbra és balra. Csak a végén tudja meg, mennyit tévedett.",
+        "own": "A válaszai ezen az oldalon maradnak: semmit sem tárolunk és semmit sem küldünk el. Ez játék az észleléssel, nem látásvizsgálat."
+      },
+      "view": {
+        "scene": "Sötét kép, amelyen a pont átfut, és amelyen Ön egy helyre mutat",
+        "tries": "Az Ön tizenkét válasza három sorban, sebességenként egyben: a középtől jobbra túl előre, balra túl hátra",
+        "places": "Közeli kép: hol aludt ki a pont, hová teszi a szabály, és hová mutattak a laborban",
+        "chart": "Mennyivel mutattak túl messzire a sebesség függvényében: a labor, a szabály és az Ön átlagai",
+        "lead": "Kilenc oszlop: a továbbfutási idő a laborban, a leglassabb pontnál 50 ms, a leggyorsabbnál 15 ms"
+      },
+      "run": {
+        "title": "Hol aludt ki a pont?",
+        "hint": "Kövesse a pontot a szemével. A kialvás után fél másodpercig sötét marad a kép, utána mutasson a helyre.",
+        "start": "Indítás",
+        "stop": "Leállítás",
+        "again": "Mutassa még egyszer ezt a menetet",
+        "model": "Válaszoljon a modell",
+        "caption": "Kattintson vagy koppintson a helyre, vagy állítsa be a keresztet a csúszkával. Csak az számít, mennyire van jobbra vagy balra.",
+        "cross": "Kereszt",
+        "cross_hint": "A hely a képen, a bal szélnél 0%, a jobb szélnél 100%. A csúszka a mutatást helyettesíti, például ha billentyűzettel dolgozik.",
+        "take": "Itt aludt ki",
+        "tiles": "Átlagosan túl előre",
+        "private": "A mérték a kép szélességének százaléka. A nulla alatti érték azt jelenti: túl hátra.",
+        "speeds": {
+          "25": "lassú, 25%/s",
+          "50": "közepes, 50%/s",
+          "100": "gyors, 100%/s"
+        },
+        "status": {
+          "idle": "Indítsa el a sorozatot, és kövesse a pontot a szemével.",
+          "look": "{{n}}. menet a {{all}} közül: kövesse a pontot.",
+          "ask": "{{n}}. menet a {{all}} közül: hol aludt ki a pont? Mutasson a helyre.",
+          "stopped": "Leállítva. Az eddigi válaszai megmaradtak.",
+          "you": "Az Ön tizenkét válasza:",
+          "model": "A modell tizenkét válasza:",
+          "ahead": "átlagosan a képszélesség {{pct}}%-ával túl előre, ± {{band}}%. A nulla kívül esik ezen a tartományon: a hibának iránya van.",
+          "back": "átlagosan a képszélesség {{pct}}%-ával túl hátra, ± {{band}}%. A nulla kívül esik ezen a tartományon: a hibának iránya van, de nem a szokásos.",
+          "open": "átlagosan a képszélesség {{pct}}%-a, ± {{band}}%. A nulla ebbe a tartományba esik: ez még lehet véletlen. Egy második sorozat segít."
+        }
+      },
+      "tries": {
+        "caption": "A képszélesség százalékában, a tizenkettedik menet után. Pontok: egyes válaszok. Rombusz: az átlaguk, a halvány sáv annak 95%-os tartománya. Ami 8%-nál messzebb van, a szélen áll.",
+        "back": "túl hátra",
+        "ahead": "túl előre"
+      },
+      "play": {
+        "title": "Mindig ugyanannyi ideig fut tovább?",
+        "hint": "A legegyszerűbb szabály: oda mutatunk, ahol a pont egy rögzített idővel később lett volna. Vesse össze azzal, amit 27 egyetemista tett egy trieri laborban.",
+        "caption": "A képszélesség 14%-ának kivágata. Gyűrű: itt aludt ki a pont. Világos pont: ide teszi a szabály. Kék rombusz: a labor átlaga ennél a sebességnél, ha ott mértek.",
+        "speed": "Sebesség",
+        "speed_hint": "A képszélesség százalékában, másodpercenként. A jelek az Ön sorozatának három sebességét mutatják.",
+        "run_on": "Továbbfutási idő",
+        "run_on_hint": "A szabály szerint ennyi ideig fut tovább a pont. 50 ms-nál a labor leglassabb pontját találja el, 15 ms-nál a leggyorsabbat.",
+        "seat": "Távolság képszélességben",
+        "seat_hint": "Hányszor fér el a kép szélessége a szeme és a képernyő között. Elég megbecsülni. Ebből adódik a szög, amelyben a labor mér.",
+        "scatter": "A modell szórása",
+        "scatter_hint": "Milyen messze esik a modell egyik válasza a következőtől, a képszélesség százalékában. Feltételezett szám; csak akkor számít, ha a modell válaszol.",
+        "ahead_tile": "Szabály: túl messze ennyivel",
+        "angle_tile": "Szabály, szögben",
+        "lab_tile": "Labor, szögben",
+        "time_tile": "Labor, továbbfutási időben",
+        "width_tile": "Képszélesség, szögben",
+        "speed_tile": "Sebesség a szemnél",
+        "status": {
+          "same": "{{speed}} °/s sebességnél a szabály {{rule}} ívperccel teszi túl messzire a pontot. Ez nagyjából megfelel a labornak: {{lab}}.",
+          "more": "{{speed}} °/s sebességnél a szabály {{rule}} ívperccel teszi túl messzire a pontot. Ez több, mint a laborban: {{lab}}.",
+          "less": "{{speed}} °/s sebességnél a szabály {{rule}} ívperccel teszi túl messzire a pontot. Ez kevesebb, mint a laborban: {{lab}}.",
+          "none": "Továbbfutási idő nélkül a szabály oda teszi a pontot, ahol kialudt. A laborban {{speed}} °/s sebességnél átlagosan {{lab}} ívperccel mutattak túl messzire.",
+          "silent": "{{speed}} °/s sebességnél a szabály {{rule}} ívperccel teszi túl messzire a pontot. Ilyen lassú vagy ilyen gyors pontnál a laborban nem mértek."
+        }
+      },
+      "chart": {
+        "laboratory": "labor, 27 személy",
+        "rule": "a szabály",
+        "own": "az Ön sorozata vagy a modellé",
+        "shift": "túl messze, ívpercben",
+        "speed": "sebesség a szemnél, °/s",
+        "caption": "Egy ívperc a fok hatvanadrésze. Halvány terület: a személyek közti szórás, felfelé és lefelé. Szaggatott vonal: a beállított sebesség, 80 °/s-ig. A magasság az Ön sorozatához igazodik; ami 480 ívpercnél több, a szélen áll."
+      },
+      "lead": {
+        "time": "továbbfutási idő, ms",
+        "speed": "sebesség a szemnél, °/s",
+        "caption": "Ugyanaz a mérés, minden eltolódás elosztva a sebességével: 27 személy átlaga."
+      },
+      "sweet": {
+        "answer": "Két ok jól alátámasztott, és egyik sem elég önmagában. A szem követi a pontot, és továbbgördül, amikor az már eltűnt. Az elme pedig arra számít, hogy a mozgás folytatódik.",
+        "eyes": "A szem mellett szól: aki egy rögzített helyen tartja a tekintetét, folyamatosan mozgó pontnál kevésbé vagy egyáltalán nem mutat túl messzire. De a hiba egyes állóképeknél és hangoknál is megjelenik, ott pedig ez a magyarázat nem segít.",
+        "expect": "A várakozás mellett szól: a kísérletekben csak akkor mutattak túl messzire, ha a pont várhatóan ugyanabban az irányban haladt volna tovább, akkor nem, ha visszafordulásra számítottak. A kérdés nincs véglegesen eldöntve.",
+        "time": "A meglepetés az idő. A gyorsabb valóban messzebbet jelent: a laborban 6 ívperc a leglassabb pontnál, 62 a leggyorsabbnál. Csakhogy ez 35-ször olyan gyors volt, és csak tízszer annyival tolódott el. Időben számolva tehát a pont egyre rövidebb ideig fut tovább: 2 °/s-nál 50 ms, 69 °/s-nál már csak 15 ms.",
+        "flashlag": "Közeli rokona, talán ugyanaz a jelenség:"
+      },
+      "model": {
+        "history": "Jennifer Freyd és Ronald Finke 1984-ben három téglalapot mutatott egymás után, mindegyiket kicsit jobban elforgatva. Egy negyediket gyakrabban tartottak a harmadikkal azonosnak, ha kicsit tovább volt forgatva, mint ha kicsit vissza volt forgatva. Ezt a mozgó tárgyak lendülete nyomán „representational momentum” néven írták le. Timothy Hubbard és Jamshed Bharucha 1988-ban számítógépes egérrel mutattatta meg, hol tűnt el egy mozgó célpont: kicsit túl messzire mutattak, annál messzebbre, minél gyorsabb volt.",
+        "study": "Az oldal egy mérést vesz alapul, amelyet Simon Merz 2022-ben tett közzé. 27 egyetemista látta, amint egy világos négyzet kilenc különböző sebességgel átfut egy sötét képernyőn, majd az egérrel a végére mutatott.",
+        "rule": "A szabály: a pontot annyival látjuk túl messze, amennyit a továbbfutási idő alatt még megtett volna. 1° 60 ívperc.",
+        "fails": "Egy szabály még nem magyarázat, és ez nem is állja meg a helyét. 30 ms-mal a sorozat lassú pontját nem elég messzire, a gyorsat túl messzire teszi a laborhoz képest (2,5 képszélességnyi távolságból). Egyetlen továbbfutási idő sem illik minden sebességhez.",
+        "angle": "A labor a szemnél mért szögekben számol. Hogy egy kép milyen szélesnek látszik, a távolságból adódik, képszélességben számolva.",
+        "home": "Ugyanezt a kísérletet 31 személy a saját számítógépén is elvégezte. Átlagosan ők is túl messzire mutattak, de hasonló sebességeknél alig harmadannyira, mint a laborban. Ezért inkább kis számokra számítson. Az emberek ráadásul nagyon különböznek: a hat leglassabb sebességnél a szórás nagyobb az átlagnál."
+      },
+      "symbols": {
+        "d": "mennyivel látjuk túl messze a pontot, a szemnél mért szögben",
+        "v": "a pont sebessége a szemnél",
+        "T": "továbbfutási idő",
+        "phi": "az a szög, amely alatt a kép teljes szélessége látszik",
+        "n": "távolság a képtől, képszélességben",
+        "x": "mennyivel mutattak előre, a képszélesség százalékában",
+        "r": "a pont iránya: jobbra 1, balra −1",
+        "p": "a hely, ahová mutattak, a bal széltől",
+        "e": "a hely, ahol a pont kialudt, a bal széltől",
+        "Delta": "a 95%-os tartomány szélességének fele",
+        "t": "érték a t-eloszlás táblázatából: négy válaszhoz 3,182, tizenkettőhöz 2,201",
+        "s": "a válaszok szórása",
+        "N": "a válaszok száma"
+      },
+      "computed": {
+        "run": "Mindhárom sebesség négyszer fordul elő, kétszer jobbra és kétszer balra. Hogy a pont hol alszik ki, azt sorsolás dönti el.",
+        "shift": "A haladás irányában számolunk. Aki mindig kicsit túl jobbra mutat, egyszer elöl van, egyszer hátul; az átlagban ez kiesik.",
+        "band": "Ilyen pontosan ismert az átlag. Ha a nulla a tartományba esik, a hiba iránya még nyitott. Mind a tizenkettő átlagánál a szórásban a sebességek közti különbség is benne van.",
+        "model": "A modell a szabály szerint mutat, és közben véletlenszerűen szór. Nem egy megépített szem, csak azt mutatja, milyen lehet egy sorozat. A laborban mért sebességek között az oldal egyenes szakaszokkal köti össze az átlagokat.",
+        "screen": "A képernyő ugrásokban mutatja a pontot. Ezért az számít a végének, ahová utoljára kirajzolták. Hogy a képszélesség egyenlő részei egyenlő szögek, az közelítés; a tanulmány ugyanígy számol.",
+        "left_out": "Nem szerepelnek benne a szemmozgások és a mutatás előtti várakozás. Az oldal azt is elhagyja, hogy a laborban nagyjából 5 ívperccel túl alacsonyra mutattak: csak vízszintesen számol."
+      }
+    },
+    "checks": {
+      "cases": {
+        "overshootdot": {
+          "screen": {
+            "title": "A labor képernyője: 55,45°",
+            "setting": "45 cm-re egy 47,3 cm széles képtől, ez 0,95 képszélesség.",
+            "reads": "A szög, amely alatt a teljes szélesség látszik.",
+            "why": "A távolság szöggé való átszámítását ellenőrzi, amelyen minden összevetés alapul a laborral."
+          },
+          "speed": {
+            "title": "Tíz képpont képkockánként: 19,80 °/s",
+            "setting": "Ugyanaz a hely; a pont képkockánként 10 képpontot ugrik az 1680-ból, másodpercenként 60 képkockával. Ez a szélesség 35,7%-a másodpercenként.",
+            "reads": "A szélesség egy másodperc alatt megtett része, szorozva a szélesség szögével.",
+            "why": "Azt ellenőrzi, hogy az oldal ugyanúgy számítja át a sebességeket, mint a tanulmány."
+          },
+          "seen": {
+            "title": "450 képponton át látható: 750 ms",
+            "setting": "A pont képkockánként 10 képpontot ugrik egy 450 képpontos úton, ez a szélesség 26,8%-a.",
+            "reads": "Az út osztva a sebességgel.",
+            "why": "Azt az órát ellenőrzi, amely szerint a pont az Ön sorozatában is kialszik."
+          },
+          "slow": {
+            "title": "A leglassabb pont: 50 ms",
+            "setting": "Képkockánként egy képpont, 1,98 °/s; a személyek 5,94 ívperccel mutattak túl messzire.",
+            "reads": "A laborban mért eltolódás osztva a sebességgel.",
+            "why": "A sor egyik végét ellenőrzi, és az ívperc átszámítását fokra.",
+            "step": "A tanulmány az eltolódást és a sebességet adja meg, az időt nem. 5,94 ívperc 0,099°. Ehhez a pontnak 1,98 °/s mellett 0,05 s kell."
+          },
+          "fast": {
+            "title": "A leggyorsabb pont: 15 ms",
+            "setting": "Képkockánként 35 képpont, 69,31 °/s; a személyek 62,22 ívperccel mutattak túl messzire.",
+            "reads": "A laborban mért eltolódás osztva a sebességgel.",
+            "why": "A másik végét ellenőrzi: az eltolódás tízszerese a leglassabb pontnál mértnek, az idő viszont sokkal rövidebb.",
+            "step": "62,22 ívperc 1,037°. 69,31 °/s mellett ez 0,015 s. Ez az idő sincs benne a tanulmányban, a két számából következik."
+          }
+        }
+      },
+      "symbols": {
+        "overshootdot_phi": "az a szög, amely alatt a kép teljes szélessége látszik",
+        "overshootdot_n": "távolság a képtől, képszélességben",
+        "overshootdot_u": "sebesség a képszélesség százalékában, másodpercenként",
+        "overshootdot_v": "sebesség a szemnél",
+        "overshootdot_d": "eltolódás előre, a szemnél mért szögben",
+        "overshootdot_T": "továbbfutási idő",
+        "overshootdot_t": "az idő, amíg a pont látható",
+        "overshootdot_w": "a pont útja, a képszélesség százalékában"
+      }
+    }
+  }
+}

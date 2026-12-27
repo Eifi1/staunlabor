@@ -1,0 +1,134 @@
+{
+  "experiments": {
+    "archimedes": {
+      "view_solids": "Gömb, kettős kúp és henger egymás mellett, a vágásig kitöltve",
+      "view_discs": "A három szelet felülről, a hengerszelethez mért részükkel",
+      "view_lever": "Emelő: balra a gömb és a kúp szelete, jobbra a hengeré",
+      "view_side": "Gömb, kúp és henger egymásban az emelő mentén, oldalról, a vágással",
+      "view_profile": "A gömb szeletének része a hengerszeletből alulról felfelé: ív, a végeken nulla, középen 100 %",
+      "names": {
+        "ball": "Gömb",
+        "double_cone": "Kettős kúp",
+        "cone": "Kúp",
+        "cylinder": "Henger"
+      },
+      "at": {
+        "solids": "Egy henger, egy gömb és egy kúp egyforma magas és egyforma széles. A kúp háromszor tölti meg a hengert. A gömbbel együtt pontosan egyszer.",
+        "here": "Itt ugyanazon a helyen vágja át a testeket, és összehasonlítja a szeleteket. Ehhez a kúp két kisebbre van osztva, csúcs a csúcshoz; együtt akkorák, mint az egyetlen. Utána a szeleteket emelőre akasztja, ahogy Arkhimédész tette gondolatban."
+      },
+      "play": {
+        "title": "Vágjon és mérjen",
+        "hint": "Tolja el a vágást, vagy hagyja futni. Fent választhat: a szeletek egymás mellett legyenek, vagy az emelőn lógjanak.",
+        "start": "Fusson a vágás",
+        "way": "A szeletek",
+        "ways": {
+          "slices": "Egymás mellett",
+          "lever": "Az emelőn"
+        },
+        "cut": "A vágás helye",
+        "cut_hint_slices": "Az aljától (0 %) a tetejéig (100 %).",
+        "cut_hint_lever": "A forgásponttól (0 %) a testek végéig (100 %).",
+        "stretch": "A gömb hossza",
+        "stretch_hint": "A szélességéhez képest. 100 %-nál kerek. A kúp és a henger vele együtt nyúlik.",
+        "volumes": "Térfogat a vágásig",
+        "caption_solids": "Mindhárom a vágásig van kitöltve.",
+        "caption_discs": "A három szelet felülről. A szaggatott vonal a hengerszelet mérete.",
+        "caption_lever": "Balra a gömb és a kúp szelete a kar végén, jobbra a hengeré a maga helyén. A karok mindig egyforma hosszúra vannak rajzolva.",
+        "caption_side": "Oldalról: a gömb és a kúp a hengerben fekszik. Balra a két szeletük áll, egy testhossznyira a forgásponttól.",
+        "status": {
+          "slices": "Gömb {{ball}} % + kettős kúp {{cone}} % = 100 %: a két szelet együtt akkora, mint a hengeré.",
+          "lever": "Balra {{ball}} % + {{cone}} % = {{both}} % a hengerszeletből, {{arm}} cm-re a forgásponttól. Jobbra az egész szelet, {{along}} cm-re a forgásponttól. A két oldal egyforma erősen húz.",
+          "flat": "A gömb itt össze van lapítva. Az arányokon ez nem változtat.",
+          "tall": "A gömb itt meg van nyújtva. Az arányokon ez nem változtat."
+        }
+      },
+      "model": {
+        "side_by_side": "A gömb sugara r. A középpontjától y távolságra lévő vágás körben metszi. Hogy mekkora ez a kör, azt Pitagorasz tétele mondja meg.",
+        "pythagoras": "A gömb szeletének sugara: y-nal és r-rel derékszögű háromszöget alkot.",
+        "slices": "Balra a gömb szelete és a kettős kúpé áll, amelynek sugara ott éppen y. Együtt a henger szeletét adják; y kiesik.",
+        "same_volume": "Ha a szeletek minden magasságban egyenlők, akkor a testek is azok. Ez Cavalieri elve. A kúp az azonos alapú és magasságú henger harmadát tölti ki, a kettős kúp tehát szintén.",
+        "volume": "A henger, amelybe a gömb éppen belefér, a kettős kúp nélkül: ekkora a gömb.",
+        "lever": "Az emelőhöz Arkhimédész egyetlen, szélesebb kúpot vett. A csúcsa a forgáspontban van, ahol a gömb is kezdődik. A másik végén a sugara 2r, ahogy a hengeré is. Az emelőn a súly és a távolság szorzata számít, egy szelet pedig annyit nyom, amekkora.",
+        "balance": "Balra a gömb és a kúp szelete 2r távolságban, jobbra a hengeré x távolságban. A két oldal minden x-re egyenlő.",
+        "whole": "Ami minden szeletre igaz, az mindre együtt is igaz. Az egész henger úgy húz, mintha a közepén lógna, r távolságban. A kúp ismét ennek a hengernek a harmada.",
+        "whole_balance": "A gömb és a kúp a kar végén, szemben a hengerrel a közepén. V-re megoldva ez ismét a π szorozva r köbével négyharmada.",
+        "peel": "A térfogatból Arkhimédész a felszínre következtetett. A gömböt akkorának gondolta, mint egy kúpot, amelynek alapja az egész felszín, magassága pedig az r sugár. Ehhez sok-sok vékony kúpot képzelhetünk el, mindegyik csúcsa a gömb közepén van.",
+        "surface": "A térfogat a felszín és r szorzatának harmada. A héj tehát akkora, mint négy kör a gömb sugarával."
+      },
+      "computed": {
+        "shape": "Minden a testek alakjából következik. A gömb sugara 10 cm. Egészben 4189 cm³, a mellé állított kettős kúp 2094 cm³, a henger 6283 cm³. Az emelőn a kúp és a henger négyszer ekkora. A vágásig minden szelet össze van adva, egyetlen képlettel, nem egyenként.",
+        "stretch": "A gömb a szélessége 40–200 %-ára nyújtható, a többi test vele együtt. Minden szelet megtartja a méretét, csak a köztük lévő távolság változik. Ezért minden arány ugyanaz marad; ez is megvan már Arkhimédésznél. Csak a héj négy köre érvényes egyedül a kerek gömbre.",
+        "left_out": "Feltételezzük, hogy egyenlő szeletekből egyenlő testek lesznek. Ez kézenfekvő, de itt nincs bebizonyítva. Az emelőn minden test ugyanabból az anyagból van, maga az emelő pedig súlytalan."
+      },
+      "sweet": {
+        "answer": "Gondolatban mérte meg. Arkhimédész ugyanazon a helyen vágta át a gömböt, a kúpot és a hengert, és a szeleteket emelőre akasztotta. Bárhol vágunk, az emelő vízszintes marad. Így az egész testek is egyensúlyban vannak. A kúpot és a hengert, amelyek az emelőn kétszer olyan szélesek, mint a gömb, már ismerte. A gömbre ennek a széles hengernek a hatoda maradt. Ez a kétharmada annak a keskenynek, amelybe a gömb éppen belefér.",
+        "three": "Emelő nélkül ugyanezt mutatják az egymás mellé tett szeletek: minden magasságban a kettős kúpban van az, ami a gömbből a hengerhez hiányzik. A kép ezt minden magasságra egyszerre mutatja.",
+        "caption": "Jobbra a magasság az aljától a tetejéig, felfelé a hengerszelethez mért rész. A gömb területe kétharmad, a kettős kúpé egyharmad.",
+        "letter": "Ez egy levélben áll, amelyet Eratoszthenésznek, az alexandriai könyvtár vezetőjének írt. Arkhimédész maga írja benne, hogy az ilyen mérés még nem bizonyítás; azt „A gömbről és a hengerről” című művében adta meg, más úton. A levelet elveszettnek hitték. 1906-ban Konstantinápolyban került elő újra, egy imakönyv szövege alatt.",
+        "later": "Kínában Cu Csung-cse és fia, Cu Keng-cse az 5. században hasonló utat talált. Európában erről semmit sem tudtak, amikor Bonaventura Cavalieri 1635-ben kiadta könyvét az ilyen szeletekről. Az elv ma az ő nevét viseli.",
+        "tomb": "Arkhimédész különösen büszke volt erre az eredményre. Gömböt és hengert kívánt a sírjára, és Cicero leírja, hogyan talált rá jóval később ezekkel az alakzatokkal, bozóttal benőve.",
+        "mobile_link": "Hogyan egyenlíti ki egymást súly és távolság egy rúdon:",
+        "crown_link": "Egy másik történet, amelyet Arkhimédészről mesélnek:"
+      },
+      "symbols": {
+        "r": "A gömb sugara",
+        "y": "A vágás távolsága a gömb közepétől",
+        "V": "A gömb térfogata",
+        "x": "A vágás távolsága a forgásponttól",
+        "rho": "A gömb szeletének sugara",
+        "S": "A gömb felszíne"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "archimedes_r": "A gömb sugara",
+        "archimedes_y": "A vágás távolsága a gömb közepétől",
+        "archimedes_V": "A gömb vagy a vágásig tartó részének térfogata",
+        "archimedes_K": "A kettős kúp térfogata",
+        "archimedes_Z": "A henger térfogata",
+        "archimedes_x": "A vágás távolsága a gömb kezdetétől",
+        "archimedes_h": "A testek hossza"
+      },
+      "cases": {
+        "archimedes": {
+          "ball": {
+            "title": "Henger és gömb",
+            "setting": "Egymás mellett, a gömb kerek, a vágás legfelül, 100 %-nál.",
+            "reads": "A henger térfogata osztva a gömbével.",
+            "why": "A gömböt Arkhimédész tételével ellenőrzi: a henger 1,5-szer akkora."
+          },
+          "cone": {
+            "title": "Henger és kúp",
+            "setting": "Egymás mellett, a gömb kerek, a vágás legfelül, 100 %-nál.",
+            "reads": "A henger térfogata osztva a kettős kúpéval.",
+            "why": "Azt ellenőrzi, hogy a kúp 3-szor tölti meg a hengert."
+          },
+          "slice": {
+            "title": "A gömb egy szelete",
+            "setting": "Egymás mellett, vágás 30 %-nál. Ez 4 cm-rel van a gömb közepe alatt, amelynek sugara 10 cm.",
+            "reads": "A gömb szelete a hengeréhez mérve.",
+            "why": "A gömb szeletét Pitagorasz tételével ellenőrzi: 84 %."
+          },
+          "lever": {
+            "title": "Az emelő egyensúlya",
+            "setting": "Az emelőn, vágás 20 %-nál. A hengerszelet 4 cm-re lóg a forgásponttól, a másik kettő 20 cm-re.",
+            "reads": "A gömb és a kúp szelete együtt, a hengeréhez mérve.",
+            "why": "Azt az egyensúlyt ellenőrzi, amelyen a válasz nyugszik: ötször olyan messze elég 20 %."
+          },
+          "cap": {
+            "title": "A gömb alsó része",
+            "setting": "Egymás mellett, vágás 25 %-nál, vagyis 5 cm-rel az alja fölött.",
+            "reads": "A gömb térfogata a vágásig.",
+            "why": "Az összeadott szeleteket a gömbszelet térfogatképletével ellenőrzi: 654,5 cm³."
+          },
+          "long": {
+            "title": "A megnyújtott gömb",
+            "setting": "Egymás mellett, a vágás legfelül. A gömb 30 cm hosszú és 20 cm széles.",
+            "reads": "A megnyújtott gömb térfogata.",
+            "why": "Azt ellenőrzi, hogy ez is a hengere kétharmadát tölti ki: 6283 cm³."
+          }
+        }
+      }
+    }
+  }
+}

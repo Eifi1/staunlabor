@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "fpu": {
+      "view_chain": "Una fila de masas entre dos paredes, dieciséis instantes de una oscilación superpuestos",
+      "view_shares": "Curvas: cuánta energía tienen las cinco primeras formas y cuánta todas las demás, oscilación a oscilación",
+      "view_return": "La fila en las oscilaciones 0, 73 y 146: un arco, dos arcos, otra vez un arco",
+      "scene": {
+        "swing": "Oscilación {{value}}",
+        "first": "Primera forma: {{value}} %"
+      },
+      "shares": {
+        "others": "todas las demás",
+        "swings": "Oscilaciones",
+        "caption": "Esta parte de la energía está en cada forma. El número es el número de arcos."
+      },
+      "at": {
+        "chain": "31 masas están en fila entre 32 muelles, con los extremos fijos. Una fila así puede vibrar en ciertas formas: con un arco, con dos, con tres y así hasta 31. Al principio toda la energía está en la primera forma.",
+        "expected": "Todos los muelles son iguales. Si cada uno tirara exactamente el doble al estirarlo el doble, es decir, en proporción, la energía se quedaría ahí. Estos muelles se desvían un poco de eso: estirados, tiran algo más; comprimidos, empujan algo menos. Por eso la energía puede pasar de una forma a otra. En 1955 los investigadores esperaban que se repartiera poco a poco entre todas las formas. Observe qué ocurre."
+      },
+      "play": {
+        "title": "¿Adónde va la energía?",
+        "hint": "Deje que la fila oscile unas 160 veces. Después aumente la desviación de los muelles.",
+        "pace": "Vista",
+        "pace_fast": "Muchas oscilaciones",
+        "pace_slow": "Una, despacio",
+        "caption_fast": "Cada imagen muestra 16 instantes de una oscilación superpuestos. Pasan ocho oscilaciones por segundo. En el cálculo las masas se mueven a lo largo de la fila; aquí se dibuja hacia arriba y hacia abajo.",
+        "caption_slow": "Aquí una oscilación dura cuatro segundos. En el cálculo las masas se mueven a lo largo de la fila; aquí se dibuja hacia arriba y hacia abajo.",
+        "strength": "Desviación de la proporcionalidad",
+        "strength_hint": "Con 0, cada muelle tira exactamente el doble al estirarlo el doble. 0,25 es el valor de 1955.",
+        "swing": "Oscilación número",
+        "swing_hint": "Una oscilación es un vaivén de la primera forma.",
+        "springs": "Número de muelles",
+        "method": "Cálculo",
+        "method_fine": "en pasos finos",
+        "method_maniac": "como en 1955",
+        "first_tile": "Primera forma ahora",
+        "lowest_tile": "Primera forma, mínimo hasta ahora",
+        "second_tile": "Segunda forma, máximo hasta ahora",
+        "at_swing": "en la oscilación {{swing}}",
+        "holders_tile": "Formas que reúnen nueve décimas partes",
+        "even_note": "Con un reparto igual, cada una tendría {{share}} %.",
+        "back_tile": "Primer regreso en la oscilación",
+        "back_note": "con {{share}} % de la energía",
+        "not_yet": "ninguno hasta ahora",
+        "toda_tile": "Regreso según la fórmula de Toda",
+        "energy_tile": "Energía de toda la fila, sin unidad",
+        "status": {
+          "even": "Oscilación {{swing}}: los muelles tiran en proporción exacta. Toda la energía se queda en la primera forma.",
+          "start": "Toda la energía está en la primera forma.",
+          "leads": "Oscilación {{swing}}: la primera forma aún tiene {{first}} % de la energía, más que cualquier otra.",
+          "out": "Oscilación {{swing}}: la primera forma tiene {{first}} % de la energía. La que más tiene ahora es la forma {{other}}, con {{most}} %.",
+          "back": "Oscilación {{swing}}: la primera forma tiene {{first}} % de la energía. En la oscilación {{back}} había recuperado {{share}} %."
+        }
+      },
+      "model": {
+        "intro": "Cada masa solo nota los dos muelles vecinos. Eso basta para todo lo que ocurre aquí.",
+        "motion": "La aceleración de una masa. La primera línea corresponde a muelles cuya fuerza es exactamente proporcional al estiramiento. Las dos líneas con α son nuevas: estirado, un muelle tira algo más; comprimido, empuja algo menos. Con α = 0,25 eso supone al principio 2,5 % como mucho.",
+        "arcs": "Esta cantidad de la forma con k arcos hay en la fila, y así de rápido vibra esa forma con muelles exactamente proporcionales. Los físicos llaman a estas formas modos normales.",
+        "energy": "La energía de una forma: la de su movimiento y la de su desplazamiento. Las curvas muestran su parte en la suma de todas las formas. Este reparto omite la pequeña contribución de α, como ya en 1955.",
+        "toda": "Tras aproximadamente estas oscilaciones vuelve la energía, según la estimación de Morikazu Toda. Para la fila de 1955 da 138; el cálculo de esta página, 146. Cuanto más se desvían los muelles, antes.",
+        "strong": "Con una desviación ocho veces mayor, α = 2, el resultado es distinto en este modelo. En la oscilación 52 aún vuelve 83 %. Después la energía se reparte entre cada vez más formas. Entre las oscilaciones 200 y 400 la primera forma tiene de media 9 %, y para nueve décimas de la energía hacen falta de media 16 formas. Ni siquiera entonces el reparto es del todo igual.",
+        "open": "También con una desviación pequeña la energía acabaría repartiéndose, pero solo tras un tiempo muchísimo más largo. Esta página no calcula hasta ahí.",
+        "coupled_link": "Con solo dos compañeros, la vibración va y viene una y otra vez:",
+        "string_link": "Una cuerda también muestra las formas con uno, dos y tres arcos:"
+      },
+      "computed": {
+        "steps": "La página mueve todas las masas en pequeños pasos de tiempo, 256 por oscilación. Tras cada oscilación completa descompone la fila en sus 31 formas. Con el doble de pasos la energía vuelve en la misma oscilación.",
+        "old": "Así se calculó probablemente en 1955: el lugar siguiente resulta del actual, del anterior y de la aceleración. El informe indica δ² = 1/8. Son 181 pasos por oscilación. No da la fórmula exacta; la deducimos de ese dato.",
+        "eleven": "Eso cambia algo. La literatura dice que la energía vuelve tras 157 oscilaciones. Con los pasos gruesos de entonces esta página también obtiene 157; con cálculo fino, 146. El regreso en sí no depende de ello.",
+        "units": "La masa, la rigidez de los muelles y la altura del primer arco son 1. Por eso los números no tienen unidad. Una oscilación es el tiempo que tarda la primera forma en un vaivén con muelles exactamente proporcionales.",
+        "left_out": "Se omiten el rozamiento, el calor y todo movimiento transversal a la fila. El regulador termina antes de que un muelle muy comprimido pudiera empujar en sentido contrario."
+      },
+      "sweet": {
+        "answer": "No, al menos no tan rápido como se piensa. La primera forma no da su energía a todas, sino a la segunda, la tercera y las siguientes. Estas la devuelven, de modo parecido a los péndulos acoplados. En la oscilación 73 la segunda forma tiene 87 %. Todas las formas a partir de la sexta nunca suman más de 8 %. Tan pocos compañeros vuelven casi exactamente al principio tras 146 oscilaciones: la primera forma tiene otra vez 98 %.",
+        "caption": "Tres veces una oscilación entera, en 16 instantes: un arco al principio, dos en la 73, otra vez uno en la 146.",
+        "pulses": "En 1965 Norman Zabusky y Martin Kruskal lo vieron además de otro modo. En una ecuación muy cercana, el arco se descompone en pulsos separados. Se atraviesan unos a otros y conservan su forma. De vez en cuando vuelven a estar casi como al principio. Desde entonces esos pulsos se llaman solitones.",
+        "tsingou": "Quien programó el cálculo fue Mary Tsingou, en el ordenador MANIAC de Los Álamos. El informe de 1955 la nombra en su primera página entre quienes hicieron el trabajo, pero no entre los autores. Durante décadas el problema solo llevó los nombres de Fermi, Pasta y Ulam. En 2008 Thierry Dauxois propuso añadir el suyo.",
+        "soliton_link": "Dos de estas ondas en el agua, una atravesando a la otra, se ven en:"
+      },
+      "symbols": {
+        "N": "número de muelles",
+        "alpha": "cuánto se desvían los muelles de la proporcionalidad, sin unidad",
+        "n": "oscilaciones hasta el regreso",
+        "delta": "paso de tiempo, sin unidad",
+        "x": "desplazamiento de la masa i desde su reposo, medido con la altura del primer arco",
+        "xdd": "su aceleración",
+        "xt": "su desplazamiento en el instante t",
+        "a": "parte de la forma con k arcos en el desplazamiento",
+        "k": "número de arcos, de 1 a N − 1",
+        "omega": "frecuencia angular de la forma k con muelles exactamente proporcionales",
+        "E": "energía de la forma k",
+        "adot": "con qué rapidez cambia su parte"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fpu_N": "número de muelles",
+        "fpu_alpha": "cuánto se desvían los muelles de la proporcionalidad, sin unidad",
+        "fpu_n": "oscilaciones hasta el regreso",
+        "fpu_delta": "paso de tiempo, sin unidad",
+        "fpu_e1": "parte de la energía en la primera forma",
+        "fpu_e2": "parte máxima de la energía en la segunda forma",
+        "fpu_E": "energía de toda la fila, sin unidad",
+        "fpu_A": "altura del primer arco, aquí 1",
+        "fpu_E2": "energía máxima de la segunda forma, en las unidades de la figura",
+        "fpu_E1": "energía de la primera forma al principio",
+        "fpu_TR": "tiempo hasta el regreso en la fuente: 1660, sin unidad",
+        "fpu_omega1": "frecuencia angular de la primera forma"
+      },
+      "cases": {
+        "fpu": {
+          "even": {
+            "title": "Muelles exactamente proporcionales: todo se queda",
+            "setting": "32 muelles, α = 0, tras 100 oscilaciones.",
+            "reads": "Si cada muelle tira en proporción exacta a su estiramiento, la primera forma conserva toda la energía.",
+            "why": "Comprueba que el cálculo mismo no desplaza energía."
+          },
+          "start": {
+            "title": "La energía al principio: 0,15372",
+            "setting": "16 muelles, α = 0,25, antes de la primera oscilación.",
+            "reads": "La energía de un solo arco de altura A.",
+            "why": "Comprueba muelles, masas y forma inicial. La fuente da cinco cifras."
+          },
+          "second": {
+            "title": "La segunda forma llega a tener 88 %",
+            "setting": "32 muelles, α = 0,25, calculado como en 1955, 100 oscilaciones.",
+            "reads": "Leído en la primera figura del informe: la segunda curva sube hasta 265, la primera empieza en 300.",
+            "why": "Comprueba el camino de la energía, no solo su regreso. En el papel se lee con una precisión de alrededor de 1 %."
+          },
+          "maniac": {
+            "title": "Regreso tras 157 oscilaciones",
+            "setting": "32 muelles, α = 0,25, calculado como en 1955.",
+            "reads": "El valor que la literatura da para el primer cálculo.",
+            "why": "Comprueba todo el cálculo con su modelo. Con pasos finos serían 146."
+          },
+          "toda": {
+            "title": "Fórmula de Toda: 138 oscilaciones",
+            "setting": "32 muelles, α = 0,25, en pasos finos.",
+            "reads": "El tiempo hasta el regreso, estimado a partir de una cadena afín.",
+            "why": "Comprueba el regreso sin el cálculo de 1955. Es una estimación: la página obtiene 146, 5,9 % más; se admite 7 %."
+          },
+          "short": {
+            "title": "La mitad de muelles: 52 oscilaciones",
+            "setting": "16 muelles, α = 0,25, en pasos finos.",
+            "reads": "El tiempo hasta el regreso, dividido por lo que dura una oscilación.",
+            "why": "Comprueba otra cadena con un cálculo más reciente. La fuente promedia muchos regresos, la página cuenta el primero, en la 51; se admite 2 %.",
+            "step": "La fuente da el tiempo, 1660. Una oscilación dura 2π/ω₁ = 32,05. Al dividir salen 51,8 oscilaciones."
+          }
+        }
+      }
+    }
+  }
+}

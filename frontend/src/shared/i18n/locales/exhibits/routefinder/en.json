@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "routefinder": {
+      "at": {
+        "town": "You see a town from above: 357 crossings, three wide through roads, a river with three bridges. Countless ways lead from A to B. Which is the quickest?",
+        "try": "Let the computer search, once evenly in all directions and once with an aim. Drag A and B to other places, or tap a street to close it."
+      },
+      "view_plan": "Town plan from above with the crossings looked at and the route found",
+      "view_chart": "Share of crossings looked at without and with an aim, for four speeds of the through roads",
+      "scene": {
+        "start": "Start A. Move it with the arrow keys.",
+        "goal": "Goal B. Move it with the arrow keys."
+      },
+      "chart": {
+        "even": "evenly",
+        "aimed": "with an aim",
+        "axis": "through roads, km/h",
+        "caption": "This share of all crossings is looked at, on average over 60 trips through this town with its river."
+      },
+      "play": {
+        "title": "Search for the quickest way",
+        "hint": "Drag A or B, tap a street, or let the search run step by step.",
+        "method": "Search",
+        "methods": {
+          "even": "Evenly",
+          "aimed": "With an aim",
+          "hasty": "Hastily"
+        },
+        "rule": {
+          "even": "Next comes always the crossing that is reached soonest from the start.",
+          "aimed": "To the time from the start comes a guess for the rest: as if it were through road all the way to the goal. It is never too long.",
+          "hasty": "The guess reckons the rest at 30 km/h, the side streets’ speed. It can be too long, unless the limit is 30 km/h everywhere."
+        },
+        "caption": "Blue: crossings looked at, the first ones strongest. Thick line: the route found. Cross: closed. A block is 500 m long.",
+        "fast": "Speed of the through roads, km/h",
+        "river": "River",
+        "river_hint": "Only three bridges cross it.",
+        "block": "Close a street on the route",
+        "clear": "Open all streets",
+        "table": {
+          "search": "Search",
+          "looked": "Crossings",
+          "min": "min",
+          "km": "km",
+          "note": "The same trip by all three searches. The town has {{all}} crossings."
+        },
+        "status": {
+          "running": "The search is running.",
+          "waiting": "The search is halted.",
+          "none": "No way leads to the goal. Crossings looked at: {{looked}}.",
+          "found": "Found: {{min}} min, {{km}} km. Crossings looked at: {{looked}}.",
+          "slower": "The quickest way takes only {{min}} min.",
+          "lucky": "This time it is a quickest way.",
+          "longer": "The shortest way is only {{km}} km, but no quicker."
+        }
+      },
+      "model": {
+        "intro": "To the computer the town is a net of crossings and streets. Every street costs time: its length divided by the speed. Wanted is the way with the smallest sum. Edsger Dijkstra described the search in 1959.",
+        "settle": "Every crossing remembers the shortest time from the start found so far. The computer always takes the one with the smallest time and looks at all its neighbours from there.",
+        "why": "The time of the crossing taken is then final. Any other way there would have to lead over a crossing that is itself reached no sooner. When it is the goal’s turn, the quickest way is found. Along through roads the ink runs ahead.",
+        "aim": "With an aim, it is not only the time from the start that counts. The time for the blocks that are at least missing to the goal is added, at a guessed speed. If that is the highest in town, the guess is never too long, and the way found is certain to be a quickest one.",
+        "area": "If all streets are equally fast and the edge of town is far away, the even search fills an area, the aimed one draws a line. For 5 blocks straight on it is 42 crossings against 6.",
+        "hasty": "Whoever guesses the rest too slow usually searches even less, but the way may take longer. At worst it takes as many times longer as the guess is too slow.",
+        "hasty_numbers": "On the trip at the start the hasty search looks at only 17 crossings. Its way goes straight through town and takes 16 minutes instead of 11.5. At worst it would be 2.7 times as long here.",
+        "others": "Related:"
+      },
+      "computed": {
+        "system": "No differential equation runs here. The computer goes from crossing to crossing and keeps a list of the open ones. The same calculation runs for all three searches; only the guess differs.",
+        "exact": "Every street here takes a whole number of half seconds, so equally quick ways are truly equal. In a tie the goal goes first, then the crossing nearest to it. The number of crossings looked at depends on this rule too.",
+        "average": "The bars in the trick are averages over 60 fixed trips in this one town. Another town would give other numbers.",
+        "sources": "The page rests on Dijkstra’s paper of 1959, on Wikipedia for the search with an aim (A*, say “A star”) and on the survey by Hannah Bast and others, “Route Planning in Transportation Networks” (2015).",
+        "left_out": "Left out: one-way streets, traffic lights, turns, jams, and streets that do not lie in a chessboard. What a particular satnav reckons inside, this page does not know."
+      },
+      "survey": {
+        "caption": "Measured on Western Europe’s road network with 18 million crossings, averages over random trips (Bast and others, 2015).",
+        "search": "Search",
+        "looked": "Crossings",
+        "ms": "Milliseconds",
+        "even": "evenly",
+        "shortcuts": "with shortcuts"
+      },
+      "sweet": {
+        "trick": "The aim helps only as much as the guess is worth. If all streets are equally fast, it is often exact: the aimed search looks at 4% of the crossings on average instead of 46%. With fast roads it has to act as if they were everywhere. At 120 km/h it is 23% instead of 47%.",
+        "price": "In real road networks this simple guess for the travel time gains little or nothing, says the survey. Fast route planners therefore prepare the network: they calculate for a long time once and remember shortcuts across unimportant crossings.",
+        "answer": "So how does a satnav find the quickest way? It does not try every way. It goes through the crossings in turn, the soonest reached first, until it is the goal’s turn. To make that quick for a continent too, groundwork helps: 280 crossings in 0.11 milliseconds instead of 2.2 seconds."
+      },
+      "symbols": {
+        "tj": "shortest time from the start to crossing j, in s",
+        "ti": "shortest time from the start to the neighbouring crossing i, in s",
+        "l": "length of a block, 500 m",
+        "vij": "speed on the street from i to j, in m/s",
+        "f": "guessed time for the whole trip over this crossing, in s",
+        "t": "time from the start to this crossing, in s",
+        "n": "blocks at least missing to the goal",
+        "g": "guessed speed for the rest, in m/s",
+        "N0": "crossings looked at without an aim",
+        "N1": "crossings looked at with an aim",
+        "D": "blocks from start to goal, straight on",
+        "Th": "time of the way found hastily, in s",
+        "T": "time of the quickest way, in s",
+        "v1": "speed of the through roads, in m/s",
+        "v0": "speed of the side streets, in m/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "routefinder": {
+          "ink": {
+            "title": "42 crossings for 5 blocks",
+            "setting": "All streets 30 km/h, no river, 5 blocks straight on, even search.",
+            "reads": "Bast and others: the search looks at all crossings that are nearer than the goal. Wikipedia: on a chessboard of streets the distance is the length of the shortest way along them.",
+            "why": "Checks that the search goes exactly as far as it must. Exactly the same.",
+            "step": "At distances 1, 2, 3 and 4 there are 4, 8, 12 and 16 crossings; start and goal are added."
+          },
+          "line": {
+            "title": "With an aim only 6 crossings",
+            "setting": "The same trip, search with an aim.",
+            "reads": "Bast and others: if the guess is exact, only crossings on shortest ways are looked at.",
+            "why": "Checks the aimed search at its best. Exactly the same.",
+            "step": "Straight on there is only one shortest way, and 5 blocks have 6 crossings."
+          },
+          "closed": {
+            "title": "A closed street costs two blocks",
+            "setting": "The same trip, the middle street closed, even search.",
+            "reads": "Wikipedia: on a chessboard of streets the distance is the length of the shortest way along them.",
+            "why": "Checks the detour round a closed street: 7 blocks of 500 m at 30 km/h take 420 s. Exactly the same.",
+            "step": "To get round the closed street one has to go one block aside and one back."
+          },
+          "rounds": {
+            "title": "690 s, found in quite another way",
+            "setting": "The trip at the start: through roads 80 km/h, with the river.",
+            "reads": "Bast and others describe Bellman and Ford’s method: it sorts nothing and improves all times round by round.",
+            "why": "Checks Dijkstra’s order against a method without an order. Exactly the same."
+          },
+          "reduced": {
+            "title": "The aim, reckoned into the streets",
+            "setting": "The same trip, through roads 120 km/h, search with an aim.",
+            "reads": "Wikipedia: the search with an aim is the same as Dijkstra’s search on changed street times.",
+            "why": "Checks the aimed search: the changed times are improved round by round without an order and give 540 s, as the page does. Exactly the same."
+          },
+          "europe": {
+            "title": "About half of all crossings",
+            "setting": "Even search, through roads 80 km/h, with the river; average over 60 trips.",
+            "reads": "Bast and others, 2015: in Western Europe’s road network with 18.0 million crossings Dijkstra’s search looks at 9,326,696 on average, that is 51.8%.",
+            "why": "Checks whether the small town will do: it gives 48.0%, which is 7% less. 10% is allowed, for 60 trips scatter, and a town is not a continent."
+          }
+        }
+      },
+      "symbols": {
+        "routefinder_N0": "crossings looked at without an aim",
+        "routefinder_N1": "crossings looked at with an aim",
+        "routefinder_D": "blocks from start to goal, straight on",
+        "routefinder_T": "time of the quickest way, in s",
+        "routefinder_l": "length of a block, 500 m",
+        "routefinder_v0": "speed of the side streets, in m/s",
+        "routefinder_tj": "shortest time from the start to crossing j, in s",
+        "routefinder_ti": "shortest time from the start to the neighbouring crossing i, in s",
+        "routefinder_vij": "speed on the street from i to j, in m/s",
+        "routefinder_dr": "changed time for the street from i to j, in s",
+        "routefinder_d": "time for the street from i to j, in s",
+        "routefinder_s": "guessed time for the rest from i and from j, in s",
+        "routefinder_p": "share of crossings looked at, in %",
+        "routefinder_N": "all crossings of the network"
+      }
+    }
+  }
+}

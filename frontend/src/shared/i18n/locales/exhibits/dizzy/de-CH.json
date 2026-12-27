@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dizzy": {
+      "at": {
+        "chair": "Sie sitzen mit geschlossenen Augen auf einem Drehstuhl. Er fährt an und dreht sich dann gleichmässig weiter. Sie spüren die Drehung zuerst deutlich, dann immer schwächer, und irgendwann scheint der Stuhl zu stehen.",
+        "stop": "Jetzt bremst er wirklich, und Sie sind überzeugt, dass Sie sich rückwärts drehen. Hier sehen Sie beides nebeneinander: was der Stuhl tut und was man davon spürt."
+      },
+      "view": "Der Drehstuhl, das Gefühl dazu und ein Bogengang im Ohr",
+      "view_chart": "Wirkliches und gefühltes Tempo der Drehung gegen die Zeit",
+      "view_after": "Falsche Drehung nach dem Halt gegen die Dauer des Drehens",
+      "drawing": {
+        "true": "in Wirklichkeit",
+        "felt": "so fühlt es sich an",
+        "rest": "steht still",
+        "on": "{{speed}} °/s vorwärts",
+        "back": "{{speed}} °/s rückwärts",
+        "cupula": "Cupula",
+        "canal": "Flüssigkeit im Bogengang",
+        "shift": "um {{angle}}° verschoben"
+      },
+      "chart": {
+        "time": "Zeit (s)",
+        "true": "wirklich",
+        "felt": "gefühlt",
+        "turned": "so lange gedreht (s)",
+        "after": "im Stand gefühlt, rückwärts (°/s)",
+        "caption": "Unter der Mittellinie geht es rückwärts. Im grauen Band gilt die Drehung hier als nicht mehr spürbar."
+      },
+      "play": {
+        "title": "Der Drehstuhl im Dunkeln",
+        "hint": "Lassen Sie den Stuhl laufen und bremsen Sie, wann Sie wollen. Ein neuer Regler startet die Fahrt von vorn.",
+        "stop": "Jetzt bremsen",
+        "untrained": "Ungeübt ({{tau}} s)",
+        "dancers": "Ballett ({{tau}} s)",
+        "speed": "Tempo des Stuhls",
+        "speed_hint": "90 °/s sind eine Umdrehung in 4 s.",
+        "turn": "Drehen bis zur Bremse",
+        "turn_hint": "Vom Start an gezählt. Das Anfahren dauert immer eine halbe Sekunde.",
+        "brake": "Bremsen",
+        "brake_hint": "So lange dauert es, bis der Stuhl steht.",
+        "tau": "Abklingen des Gefühls",
+        "tau_hint": "Nach dieser Zeit ist von einem Gefühl der Drehung noch gut ein Drittel übrig.",
+        "caption": "Von oben gesehen: links der Stuhl, rechts derselbe Stuhl, wie er sich anfühlt. Unten ein Bogengang, wie ihn der mitdrehende Kopf sähe. Verschoben ist er stark übertrieben gezeichnet, die Zahl daneben ist die gerechnete.",
+        "lasts_tile": "Nach dem Halt noch gespürt",
+        "after_tile": "Gefühlt im Stand, rückwärts",
+        "unfelt_tile": "Beim Drehen nicht mehr gespürt nach",
+        "turns_tile": "Umdrehungen",
+        "turns_note": "gespürt: {{felt}} vorwärts, ebenso viele zurück",
+        "shift_tile": "Flüssigkeit höchstens verschoben",
+        "status": {
+          "turns": "Der Stuhl dreht sich.",
+          "brakes": "Der Stuhl bremst.",
+          "stands": "Der Stuhl steht.",
+          "nothing": "Zu spüren ist keine Drehung.",
+          "on": "Zu spüren ist eine Drehung vorwärts.",
+          "back": "Zu spüren ist eine Drehung rückwärts."
+        }
+      },
+      "model": {
+        "intro": "Weil der Drehsinn im Ohr vor allem meldet, wie sich eine Drehung ändert, und auch das nur für eine Weile. Nach einer Minute gleichmässigen Drehens ist seine Meldung fast verklungen. Der Halt ist dann eine ebenso grosse Änderung wie der Start, nur andersherum. Darum spürt man ihn als Drehung rückwärts.",
+        "canal": "In jedem Ohr liegen drei Bogengänge, kleine Ringe voll Flüssigkeit. Einen davon zeigt das Bild. An einer Stelle verschliesst ihn eine weiche Klappe, die Cupula, in der feine Sinneshärchen stecken. Beginnt sich der Kopf zu drehen, bleibt die Flüssigkeit ein wenig zurück und drückt die Cupula zur Seite.",
+        "pendulum": "W. Steinhausen beschrieb das 1933 als stark gebremstes Pendel, hier in unserer Schreibweise. Jede Änderung der Drehung stösst die Flüssigkeit an, die Reibung in der engen Röhre bremst sie, und die Cupula federt zurück.",
+        "shift": "Oft heisst es, die Flüssigkeit drehe sich nach dem Halt im Ohr weiter. In diesem Modell tut sie das nur einige Tausendstelsekunden lang. Bei 90 °/s verschiebt sie sich dabei um nicht einmal ein halbes Grad des Rings. Lange dauert nur der Rückweg, denn die weiche Cupula drückt die Flüssigkeit langsam durch die enge Röhre. Gerechnet ist mit T₁ = 5 ms und T₂ = 4.2 s. Für T₂ reichen die Schätzungen bis 20 s.",
+        "feeling": "Das Gefühl klingt langsamer ab als die Cupula, denn das Gehirn verlängert ihr Signal. Gemessen wurde es auf einem Drehstuhl im Dunkeln: Die Leute drehten ein Rad so schnell, wie sie sich selbst zu drehen glaubten.",
+        "follows": "Das gefühlte Tempo macht jede Änderung der Drehung mit und klingt daneben ständig ab. Nach der Zeit τ sind noch 37 % übrig. Im Mittel waren das bei Ungeübten 8.89 s.",
+        "lasts": "So lange nach dem Halt bleibt die falsche Drehung spürbar. Als Grenze nehmen wir 2.8 °/s, die mittlere Schwelle, die man im Dunkeln für eine sehr langsame Drehung nach links oder rechts gemessen hat. Gleich nach dem Halt sind es 87 °/s, das ergibt 31 s.",
+        "angle": "So weit fühlt man sich gedreht, hier aus dem Modell hergeleitet. Steht der Stuhl und ist das Gefühl verklungen, sind ω und f null und damit auch φ. Im Modell fühlt man sich also genau so weit zurückgedreht wie vorher vorwärts: Von den 15 Umdrehungen in einer Minute spürt man 2.2 vorwärts und 2.2 zurück.",
+        "people": "Die Menschen unterscheiden sich stark. Bei den Ungeübten dieser Studie lag τ zwischen 5 und 14.5 s, eine andere Studie fand bei Gesunden im Mittel 25.6 s. Balletttänzerinnen und Balletttänzer kamen auf 7.24 s. Damit dauert das Nachgefühl im Modell 25 statt 31 s.",
+        "eyes": "All das gilt mit geschlossenen Augen. Sind sie offen, scheint sich das Zimmer zu drehen. Denn auch die Augen folgen dem Signal aus dem Ohr: Sie wandern langsam zur Seite und springen zurück, immer wieder.",
+        "sinking": "Dasselbe beim Sinken statt beim Drehen:"
+      },
+      "symbols": {
+        "z": "Verschiebung der Flüssigkeit im Ring, als Winkel",
+        "omega": "Tempo der Drehung; mit Punkt: wie rasch es sich ändert",
+        "T1": "kurze Zeitkonstante: so rasch kommt die Flüssigkeit zur Ruhe",
+        "T2": "lange Zeitkonstante: so langsam kehrt die Cupula zurück",
+        "f": "gefühltes Tempo der Drehung, rückwärts negativ",
+        "tau": "Zeitkonstante des Gefühls",
+        "tend": "Dauer der falschen Drehung nach dem Halt",
+        "f0": "gefühltes Tempo im Moment, in dem der Stuhl steht",
+        "fmin": "Schwelle, unter der wir die Drehung als nicht spürbar zählen",
+        "phi": "Winkel, um den man sich gedreht fühlt",
+        "fa": "gefühltes Tempo zu Beginn des Abschnitts",
+        "t": "Zeit seit Beginn des Abschnitts",
+        "omegadot": "Änderung des Tempos pro Sekunde, im Abschnitt gleich"
+      },
+      "computed": {
+        "phases": "Die Fahrt hat vier Abschnitte: anfahren, gleichmässig drehen, bremsen, stehen. In jedem ändert sich das Tempo gleichmässig oder gar nicht. Darum gibt es für jeden eine fertige Formel.",
+        "phase": "Was vom Gefühl des vorigen Abschnitts übrig ist, klingt ab, und die Änderung des Tempos baut ein neues auf.",
+        "liquid": "Für die Flüssigkeit gilt dieselbe Formel mit T₂ statt τ, mal −T₁. Die ersten Tausendstelsekunden, in denen sie anläuft, fehlen dabei. Das macht rund ein Promille aus.",
+        "left_out": "Weggelassen sind die Augen, ein geneigter Kopf und die Übelkeit. In einer anderen Studie blieb das Gefühl nach dem Halt zuerst eine Weile gleich stark, hier klingt es sofort ab. Wie schnell sich die Drehung am Anfang anfühlt, hat die Studie nicht gemessen. Das Modell setzt dafür das wirkliche Tempo ein."
+      },
+      "sweet": {
+        "trick": "Wie stark die falsche Drehung wird, entscheidet die Dauer. Nach einer einzigen Umdrehung in 4 s ist vom Start noch viel zu spüren, und der Halt hebt es zum grossen Teil auf. Übrig bleiben im Modell 32 °/s rückwärts. Nach 10 s Drehen sind es 59 °/s, nach 30 s schon 85 von höchstens 90 °/s.",
+        "caption": "90 °/s, in einer halben Sekunde gebremst, Abklingen in 8.89 s: So schnell fühlt man sich rückwärts drehen, wenn der Stuhl steht.",
+        "slowly": "Langsam bremsen hilft, aber es braucht Geduld. Dauert das Bremsen nach einer Minute Drehen 30 s statt einer halben, spürt man im Stand noch 26 °/s rückwärts, und das 20 s lang.",
+        "spotting": "Wer Pirouetten dreht, hält den Kopf möglichst lange nach vorn gerichtet und wirft ihn dann rasch herum. In einer Studie wurde den Tanzenden so weniger schwindlig. Unser Bogengang erklärt das nicht: Ruht der Kopf die halbe Zeit jeder Umdrehung, was wir annehmen, bleiben nach zehn Umdrehungen zu 4 s und einem Halt auf der Stelle im Modell sogar 99 statt 89 °/s. Der Grund liegt also wohl anderswo, vielleicht bei den Augen, die so einen festen Punkt sehen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dizzy": {
+          "untrained": {
+            "title": "Ungeübte Menschen",
+            "setting": "Eine Minute mit 90 °/s, in einer halben Sekunde gebremst.",
+            "reads": "Nigmatullina und andere, 2015: Bei Ungeübten klang das Gefühl im Mittel mit 8.89 s ab.",
+            "why": "Liest die Zeitkonstante am gerechneten Gefühl ab, 1 und 6 s nach dem Halt. Der Mittelwert steckt im Modell, geprüft ist, dass es wirklich so abklingt."
+          },
+          "dancers": {
+            "title": "Balletttänzer",
+            "setting": "Dieselbe Fahrt, das Gefühl klingt mit 7.24 s ab.",
+            "reads": "Dieselbe Studie: Bei Balletttänzern waren es im Mittel 7.24 s.",
+            "why": "Dieselbe Ablesung mit dem zweiten Mittelwert. Die Werte der einzelnen Menschen streuen weit, von 3.1 bis 11 s."
+          },
+          "cupula": {
+            "title": "Die Cupula kehrt zurück",
+            "setting": "Eine Minute mit 90 °/s, in einer halben Sekunde gebremst.",
+            "reads": "Dai und andere, 1999: 4.2 ± 0.6 s im Mittel von zehn Menschen, aus ihren Augenbewegungen geschätzt.",
+            "why": "Liest die Zeitkonstante an der gerechneten Verschiebung der Flüssigkeit ab. Sie ist kürzer als die des Gefühls."
+          },
+          "mirror": {
+            "title": "Der Halt ist so stark wie der Start",
+            "setting": "Eine Minute mit 90 °/s, in einer halben Sekunde gebremst.",
+            "reads": "Nigmatullina und andere: Die Antworten auf Halt und Start sind gleich gross und entgegengesetzt.",
+            "why": "Vergleicht das gefühlte Tempo am Ende des Bremsens mit dem am Ende des Anfahrens. Nach einer Minute ist noch ein Promille des Starts übrig, darum sind zwei Promille erlaubt."
+          },
+          "pendulum": {
+            "title": "Das ganze Pendel",
+            "setting": "10 s mit 90 °/s, in einer halben Sekunde gebremst, 2 s nach dem Halt betrachtet.",
+            "reads": "Steinhausens Gleichung, Schritt für Schritt gerechnet: Die Flüssigkeit ist um 0.24° verschoben.",
+            "why": "Prüft die einfache Formel der Seite am ganzen Pendel. Sie lässt das Anlaufen der Flüssigkeit weg und weicht darum um gut ein Promille ab, zwei sind erlaubt.",
+            "step": "Steinhausens m, k und a² treten nur in zwei Verhältnissen auf, k/m = 1/T₁ + 1/T₂ und a²/m = 1/(T₁T₂). Eingesetzt sind 5 ms und 4.2 s, gerechnet wird nach Runge und Kutta in Schritten von einer Millisekunde."
+          },
+          "felt_turns": {
+            "title": "Gefühlte Umdrehungen",
+            "setting": "10 s mit 90 °/s, dann 10 s lang gebremst.",
+            "reads": "Das gefühlte Tempo Schritt für Schritt aufsummiert, solange es vorwärts geht: 1.59 Umdrehungen.",
+            "why": "Prüft die fertige Formel φ = τ(ω − f). Beim langsamen Bremsen schlägt das Gefühl schon um, während der Stuhl sich noch dreht.",
+            "step": "Aus f′ = ω′ − f/τ folgt f = τ(ω′ − f′). Aufsummiert ergibt das φ = τ(ω − f). Am grössten ist φ in dem Moment, in dem f durch null geht."
+          }
+        }
+      },
+      "symbols": {
+        "dizzy_z": "Verschiebung der Flüssigkeit im Ring, als Winkel",
+        "dizzy_omega": "Tempo der Drehung; mit Punkt: wie rasch es sich ändert",
+        "dizzy_T1": "kurze Zeitkonstante: so rasch kommt die Flüssigkeit zur Ruhe",
+        "dizzy_T2": "lange Zeitkonstante: so langsam kehrt die Cupula zurück",
+        "dizzy_f": "gefühltes Tempo der Drehung, rückwärts negativ",
+        "dizzy_tau": "Zeitkonstante des Gefühls",
+        "dizzy_f0": "gefühltes Tempo zu Beginn",
+        "dizzy_t": "Zeit seit dem Halt",
+        "dizzy_t12": "zwei Zeiten nach dem Halt, 1 und 6 s",
+        "dizzy_z0": "Verschiebung zu Beginn",
+        "dizzy_fstop": "gefühltes Tempo am Ende des Bremsens",
+        "dizzy_fstart": "gefühltes Tempo am Ende des Anfahrens",
+        "dizzy_N": "gefühlte Umdrehungen vorwärts"
+      }
+    }
+  }
+}

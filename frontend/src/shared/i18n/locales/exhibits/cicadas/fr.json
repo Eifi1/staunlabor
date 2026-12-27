@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "cicadas": {
+      "at": {
+        "swarm": "Dans l’est des États-Unis vivent des cigales qui ne sortent de terre que tous les 13 ou 17 ans, mais alors presque toutes ensemble et en nombre immense. Entre-temps, elles vivent à l’état de larves près des racines des arbres. Pourquoi si longtemps, et pourquoi justement deux nombres premiers ?",
+        "try": "Opposez à l’essaim un rival doté de son propre cycle et regardez quand les deux viennent la même année. Tout est calculé, rien n’est observé. Qu’un tel rival explique les 17 ans est une conjecture."
+      },
+      "view_sheet": "Calendrier de quatorze lignes, une par essaim : la première colonne porte les années de l’essaim, celles du rival sont aussi marquées",
+      "view_luck": "Diagramme : part des essaims rencontrés pour des cycles de 10 à 20 ans, du départ le plus favorable au plus défavorable",
+      "key": {
+        "swarm": "l’essaim seul",
+        "rival": "le rival seul",
+        "both": "les deux la même année"
+      },
+      "drawing": {
+        "year": "Année",
+        "pair": "Essaim {{cycle}}, rival {{rival}} ans"
+      },
+      "chart": {
+        "cycle": "Cycle de l’essaim, années",
+        "caption": "Part des essaims rencontrés, en moyenne sur des rivaux de 2 à 9 ans. Barres : du départ le plus favorable au plus défavorable. En pointillé : la moyenne sur tous les départs, 22,9 %, la même pour chaque cycle. À 11, 13, 17 et 19 ans, le départ ne change rien, d’où un simple point. Fond gris : le cycle choisi."
+      },
+      "play": {
+        "title": "Deux cycles, un calendrier",
+        "hint": "Changez le cycle de l’essaim d’un an, puis le départ du rival. Ou laissez défiler les années depuis le début.",
+        "caption": "Chaque case est une année, chaque ligne commence par un essaim. Le rival parcourt les colonnes ou reste prisonnier de certaines d’entre elles.",
+        "years": "ans",
+        "cycle": "Cycle de l’essaim",
+        "cycle_hint": "L’essaim vient l’année 0, puis toujours après ce nombre d’années. Dans la nature, c’est 13 ou 17.",
+        "rival": "Cycle du rival",
+        "rival_hint": "Un prédateur imaginaire, abondant toutes les quelques années, ou une autre cigale.",
+        "start": "Première année du rival",
+        "start_hint": "Il vient cette année-là pour la première fois. À 0, les deux commencent ensemble.",
+        "shorter": "Cycle plus court d’un an",
+        "broods": "17 contre 13",
+        "multiple_tile": "Plus petit commun multiple",
+        "share_tile": "Essaims rencontrés",
+        "worst_tile": "Avec le pire départ",
+        "average_tile": "Moyenne de tous les départs",
+        "status": {
+          "running": "Les années défilent …",
+          "pair": "{{cycle}} contre {{rival}} ans :",
+          "any_start": "Le rival rencontre un essaim sur {{every}}, tous les {{gap}} ans. Il en va ainsi pour tout départ.",
+          "this_start": "Le rival rencontre un essaim sur {{every}}, tous les {{gap}} ans. Mais avec certains départs, il n’en rencontre jamais.",
+          "always": "Le rival est là à chaque essaim. Avec tout autre départ, il ne serait là pour aucun.",
+          "never_all": "Ils ne se rencontrent jamais. Cela tient au départ : si le rival commençait l’année 0, il serait là à chaque essaim.",
+          "never_some": "Ils ne se rencontrent jamais. Cela tient au départ : si le rival commençait l’année 0, il rencontrerait un essaim sur {{every}}."
+        }
+      },
+      "model": {
+        "intro": "Le calcul prend deux cycles d’années entières : celui de l’essaim et celui d’un rival. Ce peut être un prédateur abondant toutes les quelques années, ou une autre cigale avec laquelle l’essaim se croiserait.",
+        "meet": "Si les deux se rencontrent, il s’écoule autant d’années jusqu’à la fois suivante : le plus petit commun multiple. Pour 17 et 4 ans, c’est 68 ; pour 16 et 4, seulement 16.",
+        "broods": "Deux essaims donnés, de 13 et 17 ans, ne coïncident que tous les 221 ans. En 2024, l’essaim XIII (17 ans) et l’essaim XIX (13 ans) sont sortis la même année. Cette paire l’avait fait pour la dernière fois en 1803 et le refera en 2245. D’autres paires ont d’autres années, les essaims IV et XXIII par exemple 2015.",
+        "share": "Cette part des essaims est rencontrée. Le départ décide : si s n’est pas divisible par g sans reste, les deux ne se rencontrent jamais.",
+        "start": "Par exemple 16 ans contre 4 : si les deux commencent la même année, le rival est là à chaque essaim. S’il commence un an plus tard, il n’est jamais là. Avec 17 ans, il rencontre un essaim sur 4 quel que soit le départ.",
+        "average": "En moyenne sur tous les départs, il rencontre aussi souvent 16 ans que 17 ans : un essaim sur 4. Le nombre premier n’aide donc pas en moyenne. Il protège du pire cas et renonce en échange au meilleur.",
+        "many": "Que toutes viennent ensemble se comprend mieux : les oiseaux sont vite rassasiés. Dans une étude de 1982, ils n’en mangeaient pas davantage là où il y en avait plus ; chacune y était donc plus en sécurité. Par endroits, on compte plus de 370 cigales par mètre carré.",
+        "satiated": "Si les prédateurs mangent ensemble un nombre fixe E, le risque de chaque cigale baisse avec la taille de l’essaim : deux fois plus d’animaux, deux fois moins de risque. Cela vaut tant que N dépasse E.",
+        "guesses": "Pour le nombre premier, il existe deux conjectures. L’une : le cycle esquive les prédateurs au cycle plus court. L’autre : il empêche des essaims de cycles différents de se croiser, car leurs descendants viendraient au mauvais moment et en trop petit nombre. Dans des modèles informatiques, les cycles premiers l’ont bien emporté, mais seulement sous certaines hypothèses, par exemple si quelque chose remet parfois les essaims au même pas.",
+        "doubts": "Aucune n’est prouvée. On ne connaît aucun prédateur ayant un tel cycle, et personne n’a trouvé de cigales aux cycles compris entre 13 et 17 ans, comme en donneraient des croisements. En Inde et aux Fidji, d’autres cigales viennent tous les 4 et tous les 8 ans. Et parmi les nombres de 1 à 20, huit sont premiers : ce pourrait aussi être le hasard.",
+        "primes": "Ce que sont les nombres premiers et comment les trouver :"
+      },
+      "computed": {
+        "closed": "Tout se compte en années entières. Pour chaque essaim, on regarde si le rival vient la même année ; après m essaims, le motif se répète.",
+        "mean": "La moyenne sur les m départs : un départ sur g convient, et la part g/m est alors rencontrée. Ainsi g disparaît, et avec lui le cycle de l’essaim.",
+        "lineup": "Le diagramme fait la moyenne sur des rivaux de 2 à 9 ans, car chacun est plus court que tous les cycles montrés. C’est un choix de cette page ; d’autres rivaux donneraient d’autres pourcentages. Le pire peut arriver avec 12 ans : 65 % avec le départ le plus défavorable, 4 % avec le plus favorable.",
+        "left_out": "Tout ce qui vit est laissé de côté : combien d’animaux sortent, sont mangés et se multiplient, et le fait que certains viennent un ou quatre ans trop tôt ou trop tard. La page montre ce que ferait un cycle, non comment sont nés les 17 ans."
+      },
+      "sweet": {
+        "why": "Un nombre premier n’a avec aucun nombre plus petit d’autre diviseur commun que 1. Aucun cycle plus court ne peut donc s’accrocher à 17 : à chaque essaim, il en est à une autre année de son propre cycle et doit les parcourir toutes avant que cela tombe de nouveau juste.",
+        "product": "Sans diviseur commun, le plus petit commun multiple est le produit entier des deux cycles.",
+        "which": "Il en va de même pour 11, 13 et 19. Avec 17 ans, les rencontres sont plus espacées qu’avec 13, et avec 19 encore plus ; la part des essaims rencontrés est la même pour tous. Pourquoi justement 17, ce calcul ne le dit donc pas.",
+        "answer": "Alors pourquoi tous les 17 ans ? Venir toutes ensemble protège chacune. Le long cycle est peut-être né dans le froid des glaciations. Le nombre premier aide peut-être à esquiver d’autres cycles. Personne ne le sait avec certitude."
+      },
+      "symbols": {
+        "T": "années d’une rencontre à la suivante",
+        "lcm": "plus petit commun multiple",
+        "n": "cycle de l’essaim",
+        "m": "cycle du rival",
+        "g": "plus grand commun diviseur des deux cycles",
+        "p": "part des essaims que le rival rencontre",
+        "s": "première année du rival, comptée depuis le premier essaim",
+        "mod": "reste de la division",
+        "mean": "part des essaims rencontrés, moyenne sur tous les départs",
+        "f": "risque d’une cigale d’être mangée",
+        "E": "nombre de cigales mangées en tout par les prédateurs",
+        "N": "nombre de cigales de l’essaim"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cicadas_T": "années d’une rencontre à la suivante",
+        "cicadas_lcm": "plus petit commun multiple",
+        "cicadas_n": "cycle de l’essaim",
+        "cicadas_m": "cycle du rival",
+        "cicadas_g": "plus grand commun diviseur des deux cycles",
+        "cicadas_p": "part des essaims que le rival rencontre",
+        "cicadas_s": "première année du rival, comptée depuis le premier essaim",
+        "cicadas_mod": "reste de la division",
+        "cicadas_mean": "part des essaims rencontrés, moyenne sur tous les départs"
+      },
+      "cases": {
+        "cicadas": {
+          "together": {
+            "setting": "Essaim 17 ans, rival 13 ans, première année 0.",
+            "title": "13 et 17 ans",
+            "reads": "Tanaka et ses collègues (2009) : un essaim de 13 et un de 17 ans ne sortent ensemble que tous les 221 ans.",
+            "why": "Vérifie les années entre deux rencontres sur les deux cycles qui existent vraiment."
+          },
+          "divides": {
+            "setting": "Essaim 16 ans, rival 8 ans, première année 0.",
+            "title": "Un cycle divise l’autre",
+            "reads": "Markus, Schulz et Goles (2002) : si le cycle du prédateur divise celui de l’essaim, la note de l’essaim est −1. Il est donc rencontré à chaque fois, à 100 %.",
+            "why": "Vérifie le pire cas : 8 divise 16, et les deux commencent ensemble."
+          },
+          "neighbour": {
+            "setting": "Essaim 17 ans, rival 8 ans, première année 0.",
+            "title": "Un an de plus",
+            "reads": "D’après la formule de Markus, Schulz et Goles : 12,5 % des essaims, un sur huit.",
+            "why": "Vérifie ce que change une seule année : 17 au lieu de 16, même rival.",
+            "step": "La source compte −1 pour un essaim rencontré, +1 pour un essaim épargné, et obtient en moyenne F = 1 − 2g/m. La part rencontrée est donc (1 − F)/2 = g/m. Avec g = 1 et m = 8, c’est 1/8."
+          },
+          "shared": {
+            "setting": "Essaim 15 ans, rival 6 ans, première année 0.",
+            "title": "Un diviseur commun",
+            "reads": "D’après la même formule : la moitié des essaims, 50 %.",
+            "why": "Vérifie le cas intermédiaire : 6 ne divise pas 15, mais les deux sont divisibles par 3.",
+            "step": "g = 3 et m = 6 donnent F = 1 − 2 · 3/6 = 0 : autant d’essaims rencontrés que d’épargnés. (1 − 0)/2 = 1/2."
+          },
+          "never": {
+            "setting": "Essaim 14 ans, rival 4 ans, première année 1.",
+            "title": "Années paires et impaires",
+            "reads": "Toivonen et Fromhage (2020) : deux cycles pairs ne se rencontrent jamais si l’un vient les années paires et l’autre les impaires. Donc 0 %.",
+            "why": "Vérifie que le départ compte : 14 n’est pas premier et s’échappe pourtant toujours ici."
+          },
+          "average": {
+            "setting": "Essaim 12 ans, rival 6 ans, première année 0.",
+            "title": "Aucun avantage en moyenne",
+            "reads": "Toivonen et Fromhage (2020) : en général, les cycles premiers n’en rencontrent pas d’autres moins souvent. Compté à la main, c’est ici 16,7 %, autant que pour 17 ans.",
+            "why": "Vérifie la case de la moyenne sur un cycle qui n’est pas premier.",
+            "step": "6 divise 12. Des six départs possibles, celui de l’année 0 rencontre chaque essaim, les cinq autres aucun : (100 % + 5 · 0 %)/6 = 16,7 %."
+          }
+        }
+      }
+    }
+  }
+}

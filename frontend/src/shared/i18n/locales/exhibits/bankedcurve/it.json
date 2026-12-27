@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bankedcurve": {
+      "at": {
+        "road": "All’uscita di un’autostrada, su un circuito o su un binario la curva è spesso inclinata: all’esterno è più alta che all’interno. A una certa velocità, nel modello, si passerebbe perfino senza aderenza.",
+        "here": "Qui la strada è inclinata di 15°, molto più del solito, ed è quasi scivolosa come il ghiaccio. Cerchi la velocità giusta. Poi vada più veloce e più piano finché l’auto scivola."
+      },
+      "view_road": "Strada e auto viste da dietro, il centro della curva a sinistra",
+      "view_bend": "La curva dall’alto, con l’auto sulla strada",
+      "view_chart": "L’aderenza necessaria secondo la velocità",
+      "view_trick": "Due auto aperte con un filo a piombo, su strada piana e su strada inclinata",
+      "legend": {
+        "middle": "← verso il centro della curva",
+        "load": "carico: a {{deg}}° dalla verticale",
+        "limit": "l’aderenza tiene fino a {{deg}}° di lato",
+        "square": "perpendicolare alla strada: {{deg}}°"
+      },
+      "play": {
+        "title": "Affrontare la curva",
+        "hint": "Regoli velocità, inclinazione, raggio e aderenza. Il carico è il peso insieme al tiro verso l’esterno, così come li si sente in auto.",
+        "fit": "Velocità giusta",
+        "flat": "Strada piana",
+        "caption": "La freccia mostra solo la direzione del carico. Finché resta nel ventaglio colorato, gli pneumatici tengono. Se l’auto scivola, si ferma al bordo della strada. Dopo ogni modifica riparte dal centro.",
+        "bend_caption": "Dall’alto, in scala e alla velocità impostata: l’auto sta ferma, la strada scorre.",
+        "speed": "Velocità",
+        "speed_hint": "Resta la stessa per tutta la curva.",
+        "bank": "Inclinazione della strada",
+        "bank_hint": "Di quanto la strada scende verso il centro della curva. Le strade normali superano appena i 5°, i velodromi corti arrivano a circa 45°.",
+        "radius": "Raggio della curva",
+        "radius_hint": "Piccolo vuol dire stretta. La curva ferroviaria dell’esempio più sotto ha 1746 m.",
+        "grip": "Aderenza degli pneumatici",
+        "grip_hint": "Quanto attrito uno pneumatico ricava dalla pressione sulla strada. Un manuale dà 1,0 per la gomma sul calcestruzzo asciutto, 0,7 sul bagnato e 0,1 per le scarpe sul ghiaccio.",
+        "neutral": "Velocità ideale",
+        "needed": "Aderenza necessaria",
+        "slowest": "Tiene da",
+        "fastest": "Tiene fino a",
+        "lean": "Carico rispetto alla verticale",
+        "felt": "Carico sugli occupanti",
+        "felt_note": "1 g è il proprio peso",
+        "status": {
+          "slips_out": "Troppo veloce: l’auto scivola verso l’esterno e raggiunge il bordo dopo {{edge}} s. Terrebbe la traiettoria fino a {{fastest}} km/h.",
+          "slips_in": "Troppo lenta per questa pendenza: l’auto scivola verso l’interno e raggiunge il bordo dopo {{edge}} s. Terrebbe la traiettoria da {{slowest}} km/h.",
+          "fits": "È quella giusta: il carico preme dritto nella strada. Di lato gli pneumatici non hanno praticamente bisogno di aderenza.",
+          "flat": "L’auto tiene, ma solo grazie agli pneumatici: la strada piana non aiuta. Le serve un’aderenza di {{needed}}, ne ha {{grip}}.",
+          "faster": "L’auto tiene. È più veloce dei {{neutral}} km/h giusti, perciò il carico tira verso l’esterno. Le serve un’aderenza di {{needed}}, ne ha {{grip}}.",
+          "slower": "L’auto tiene. È più lenta dei {{neutral}} km/h giusti, perciò il carico tira verso l’interno. Le serve un’aderenza di {{needed}}, ne ha {{grip}}."
+        }
+      },
+      "chart": {
+        "axis": "velocità in km/h",
+        "needed": "aderenza necessaria",
+        "there": "aderenza disponibile: {{grip}}",
+        "caption": "Nelle zone grigie l’auto scivola. Dove la linea tocca lo zero, la velocità è quella giusta. Il punto è la Sua corsa; se le serve più aderenza di 1, sta sul bordo superiore."
+      },
+      "model": {
+        "answer": "In curva qualcosa tira verso l’esterno, tanto più quanto più si va veloci. Una strada inclinata assorbe questo tiro: spinge lei stessa l’auto un po’ verso il centro della curva. Così gli pneumatici devono trattenere meno.",
+        "load_intro": "In auto si sentono due cose insieme, il peso verso il basso e il tiro verso l’esterno. Insieme formano un carico obliquo, verso il basso e verso l’esterno.",
+        "load": "Quanto è obliquo il carico dipende solo da velocità e raggio. Il doppio della velocità tira verso l’esterno quattro volte tanto.",
+        "neutral": "Se la strada è esattamente perpendicolare al carico, α è uguale a θ. Allora tutto preme dritto nel manto e niente tira di lato. Ne segue la velocità giusta.",
+        "grip": "A ogni altra velocità il carico, visto dalla strada, punta un po’ di lato. Devono trattenerlo gli pneumatici, e più della loro aderenza non possono.",
+        "limits": "L’aderenza concede al carico un angolo φ di scarto, la cui tangente è μ. Ne seguono la velocità più alta e la più bassa. Se φ è maggiore dell’inclinazione, anche un’auto ferma resta dov’è.",
+        "numbers": "Con 100 m di raggio e 15° di inclinazione sono giusti 58 km/h. Con un’aderenza di 0,1 l’auto tiene la traiettoria da 45,6 a 69,3 km/h. Su strada piana la stessa aderenza basterebbe solo fino a 35,6 km/h. A 80 km/h scivola fino al bordo esterno in 2,1 s, da ferma fino a quello interno in 1,8 s.",
+        "road": "Le strade comuni sono molto più piane. In Germania, secondo Wikipedia, in curva la pendenza può salire fino all’8 %, cioè a 4,6°. In una curva di 200 m nel modello va bene solo per 45 km/h. A 80 km/h gli pneumatici hanno bisogno di un’aderenza di 0,17 invece di 0,25 su strada piana: l’inclinazione toglie loro un terzo. In compenso all’8 % un’auto ferma resta ferma anche con un’aderenza di 0,1, a 15° no.",
+        "rail": "In ferrovia la rotaia esterna è più alta. Un esempio da Wikipedia: con 1746 m di raggio e 152 mm di dislivello sono giusti 150 km/h. Per 201 km/h mancherebbero 119 mm. I treni più veloci premono di più sulla rotaia esterna, i più lenti su quella interna: il dislivello è quindi un compromesso.",
+        "track": "I velodromi di 250 m hanno curve con un raggio da 19 a 25 m, inclinate di circa 45°. Nel modello vanno bene per 49-56 km/h. Una regola pratica dà da 40 a 50 km/h come velocità alla quale i corridori stanno perpendicolari alla pista.",
+        "real": "Il manuale non dà l’aderenza di uno pneumatico sul ghiaccio, e non abbiamo trovato alcuna misura di un’auto in una curva inclinata. Questo è un modello, non un consiglio di guida.",
+        "lean": "Chi va su due ruote si inclina da sé:",
+        "wall": "Dove la strada è del tutto verticale:"
+      },
+      "computed": {
+        "closed": "Qui sono tutte formule chiuse, senza passi di tempo. Solo quando l’aderenza non basta si aggiunge un movimento: ciò che resta del carico accelera l’auto di lato.",
+        "slip": "La prima parte nella parentesi tira di lato, la seconda è l’attrito che si oppone. Dall’accelerazione e da 2,5 m di percorso segue il tempo fino al bordo.",
+        "assumed": "Si suppongono una strada larga 7 m con l’auto al centro e pneumatici che aderiscono scivolando come tenendo. Mentre l’auto scivola, velocità, direzione e raggio restano quelli di prima.",
+        "left_out": "Non calcolati: che un veicolo alto può ribaltarsi, il carico diverso delle ruote, le sospensioni, l’aderenza consumata da motore e freni, l’aria e il passaggio dal rettilineo alla curva."
+      },
+      "sweet": {
+        "trick": "Immagini un filo a piombo appeso nell’auto. Mostra dove tira il carico. Su strada piana in curva pende storto, e devono rimediare gli pneumatici. Sulla strada inclinata, alla velocità giusta, pende dritto rispetto al pavimento dell’auto, come se fosse ferma.",
+        "flat": "piana",
+        "tilted": "inclinata",
+        "needs": "aderenza richiesta: {{grip}}",
+        "caption": "La stessa curva di 100 m, due volte a 58 km/h. A sinistra la strada è piana, a destra è inclinata di 15°.",
+        "mass": "La massa non conta. Un’auto pesante è tirata di più verso l’esterno, ma è anche premuta sulla strada altrettanto di più. Perciò nel modello un’inclinazione va bene allo stesso modo per un camion e per un’utilitaria, purché vadano alla stessa velocità."
+      },
+      "symbols": {
+        "alpha": "angolo tra il carico e la verticale",
+        "theta": "inclinazione della strada",
+        "v": "velocità",
+        "r": "raggio della curva",
+        "g": "accelerazione di gravità, 9,81",
+        "v0": "velocità giusta",
+        "mu0": "aderenza necessaria",
+        "mu": "aderenza degli pneumatici, il coefficiente di attrito",
+        "vmax": "velocità più alta che tiene",
+        "vmin": "velocità più bassa che tiene",
+        "phi": "angolo concesso dall’aderenza",
+        "a": "accelerazione laterale",
+        "n": "carico diviso per il peso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bankedcurve": {
+          "highway": {
+            "title": "La curva dell’autostrada",
+            "setting": "105 km/h con 1200 m di raggio.",
+            "reads": "Il manuale dà 4,14°.",
+            "why": "Verifica quale inclinazione va bene per velocità e raggio. Il libro calcola con g = 9,80."
+          },
+          "timid": {
+            "title": "Molto piano sulla pendenza",
+            "setting": "20 km/h con 100 m di raggio e 15° di inclinazione.",
+            "reads": "Il manuale dà un’aderenza di almeno 0,234.",
+            "why": "Verifica l’aderenza necessaria a un’auto troppo lenta."
+          },
+          "train": {
+            "title": "La curva del binario",
+            "setting": "1746,4 m di raggio, 152,4 mm di dislivello su 1511,3 mm di larghezza.",
+            "reads": "La fonte dà 149,99 km/h.",
+            "why": "Verifica la velocità giusta."
+          },
+          "deficiency": {
+            "title": "Il treno più veloce",
+            "setting": "201,17 km/h nella stessa curva.",
+            "reads": "La fonte dà 118,7 mm.",
+            "why": "Verifica quanto è obliquo il carico: di tanto dovrebbe essere più alta la rotaia esterna perché vada bene."
+          },
+          "fastest": {
+            "title": "La velocità più alta",
+            "setting": "100 m di raggio, 15° di inclinazione, aderenza 0,1.",
+            "reads": "Calcolato a mano: 69,32 km/h.",
+            "why": "Verifica il limite superiore.",
+            "step": "La spinta della strada segue dal fatto che in verticale tutto si annulla, con l’attrito al massimo. Poi si restringe la velocità per dimezzamenti finché spinta e attrito insieme danno esattamente il cerchio."
+          },
+          "slip": {
+            "title": "Lo scivolamento",
+            "setting": "80 km/h nella stessa curva.",
+            "reads": "Calcolato a mano: 2,08 s per 2,5 m.",
+            "why": "Verifica quanto impiega l’auto ad arrivare al bordo.",
+            "step": "Il tiro verso l’esterno, il peso e l’attrito lungo la strada danno l’accelerazione. Da questa si sommano velocità e percorso a passi di un decimillesimo di secondo, fino a 2,5 m."
+          }
+        }
+      },
+      "symbols": {
+        "bankedcurve_theta": "inclinazione della strada o del binario",
+        "bankedcurve_alpha": "angolo tra il carico e la verticale",
+        "bankedcurve_v": "velocità",
+        "bankedcurve_r": "raggio della curva",
+        "bankedcurve_g": "accelerazione di gravità, 9,81",
+        "bankedcurve_mu": "aderenza degli pneumatici, il coefficiente di attrito",
+        "bankedcurve_h": "dislivello tra le due rotaie",
+        "bankedcurve_w": "larghezza su cui è misurato",
+        "bankedcurve_dh": "dislivello mancante",
+        "bankedcurve_n": "spinta della strada per chilogrammo",
+        "bankedcurve_q": "tiro verso l’esterno per chilogrammo",
+        "bankedcurve_a": "accelerazione laterale",
+        "bankedcurve_s": "percorso laterale",
+        "bankedcurve_t": "tempo"
+      }
+    }
+  }
+}

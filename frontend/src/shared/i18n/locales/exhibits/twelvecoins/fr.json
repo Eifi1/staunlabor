@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "twelvecoins": {
+      "at": {
+        "coins": "Douze pièces se ressemblent. Onze ont le même poids, une est fausse : un peu trop légère ou un peu trop lourde. À côté, une balance à deux plateaux. Elle n’indique pas de grammes, seulement quel plateau descend.",
+        "try": "Trouvez la fausse pièce en aussi peu de pesées que possible, et trouvez aussi si elle est trop légère ou trop lourde. Chaque pièce peut être fausse de deux façons, soit 24 cas au départ."
+      },
+      "view_scene": "Balance à deux plateaux ; dessous, les pièces et pour chacune les cas « trop lourde » et « trop légère » encore possibles",
+      "view_first": "Diagramme : ce que révèle la première pesée selon le nombre de pièces sur les plateaux",
+      "view_tree": "Escalier de quatre rangées : 24 cas, trois fois 8, puis des tas de 3 et de 2, enfin un cas chacun et trois places vides",
+      "answers": {
+        "left": "le plateau gauche descend",
+        "right": "le plateau droit descend",
+        "level": "en équilibre"
+      },
+      "drawing": {
+        "heavy": "fausse et trop lourde",
+        "light": "fausse et trop légère",
+        "leaves": "{{answer}} : {{left}}"
+      },
+      "chart": {
+        "enough": "Autant de pesées suffisent alors à coup sûr",
+        "placed": "Pièces sur les deux plateaux",
+        "caption": "La première pesée. Barres : ce qu’elle révèle en moyenne, en bits ; en tirets, le maximum que trois réponses peuvent révéler. Soutenues : ce qui donne la certitude au plus vite. La bonne pièce n’est pas comptée."
+      },
+      "tree": {
+        "caption": "Trois pesées optimales pour douze pièces, de haut en bas. Chaque tas se divise en « gauche descend », « égal », « droite descend ». En bas, la pièce trouvée : + trop lourde, − trop légère. En tirets : des résultats qui n’arrivent jamais."
+      },
+      "play": {
+        "title": "Quelle pièce est fausse ?",
+        "hint": "Touchez une pièce : une fois pour le plateau gauche, deux fois pour le droit, trois fois pour la reprendre. Chaque plateau en contient sept.",
+        "caption": "Sous chaque pièce figurent ses deux cas, tant qu’ils restent possibles. La couleur dit après quel résultat un cas subsiste.",
+        "weigh": "Peser",
+        "best": "Meilleure pesée",
+        "again": "Du début, la même pièce",
+        "draw": "Nouvelle fausse pièce",
+        "coins_group": "Pièces",
+        "coin_left": "Pièce {{coin}} : plateau gauche",
+        "coin_right": "Pièce {{coin}} : plateau droit",
+        "coin_off": "Pièce {{coin}} : hors de la balance",
+        "done": "Pesées faites",
+        "done_line": "{{left}} contre {{right}} : {{answer}}. Cas possibles ensuite : {{cases}}",
+        "cases_tile": "Cas possibles",
+        "more_tile": "Pesées qui suffisent encore à coup sûr",
+        "bits_tile": "Cette pesée révèle en moyenne",
+        "done_tile": "Pesées faites",
+        "coins": "Pièces, dont une fausse",
+        "coins_hint": "De trois à treize. Un autre nombre recommence la partie. Avec deux pièces seulement, on ne pourrait dire laquelle est fausse.",
+        "spare": "Une bonne pièce en plus",
+        "spare_hint": "Elle porte le numéro 0 et est authentique à coup sûr.",
+        "dodges": "La balance se dérobe",
+        "dodges_hint": "Aucune pièce n’est fausse d’avance. La balance répond de façon à laisser le plus de travail possible. Pas de coup de chance alors.",
+        "status": {
+          "swinging": "La balance oscille…",
+          "empty": "{{cases}} cas sont possibles : chacune des {{coins}} pièces peut être trop légère ou trop lourde. Posez-en autant à gauche qu’à droite.",
+          "uneven": "À gauche {{left}}, à droite {{right}} : le plateau le plus rempli descend de toute façon. Seuls des nombres égaux révèlent quelque chose.",
+          "idle": "Cette pesée ne révèle rien : son résultat est déjà connu.",
+          "ready": "Ensuite, il reste au pire {{most}} cas sur {{cases}}. Avec cette pesée, {{total}} suffisent désormais à coup sûr, elle comprise.",
+          "ready_last": "Après cette pesée, la réponse est certaine.",
+          "after": "{{cases}} cas sont encore possibles, {{more}} pesées suffisent à coup sûr. Reposez des pièces.",
+          "after_last": "{{cases}} cas sont encore possibles, une pesée suffit à coup sûr. Reposez des pièces.",
+          "which_way": "La pièce {{coin}} est la fausse. Trop légère ou trop lourde ? Une pesée de plus contre une bonne le dira.",
+          "found_heavy": "Trouvé : la pièce {{coin}} est trop lourde. Pesées utilisées : {{weighings}}.",
+          "found_light": "Trouvé : la pièce {{coin}} est trop légère. Pesées utilisées : {{weighings}}."
+        }
+      },
+      "model": {
+        "intro": "On cherche un cas parmi plusieurs : quelle pièce, et trop légère ou trop lourde. La balance a trois réponses. Chaque pesée répartit donc les cas en trois tas, et un seul subsiste.",
+        "count": "Il ne peut y avoir plus de cas que de suites de réponses différentes : trois après la première pesée, neuf après la deuxième, 27 après la troisième.",
+        "count_numbers": "Douze pièces donnent 24 cas. Deux pesées ne suffisent donc jamais à coup sûr, car 9 est inférieur à 24. Trois pourraient suffire, car 27 est supérieur. Compter seul ne dit pas si c’est vraiment le cas.",
+        "bits": "Voilà ce qu’un résultat révèle en moyenne, en bits. Un bit est une réponse par oui ou non, les deux également probables. Trois tas égaux révèlent le plus.",
+        "bits_numbers": "Tous les cas sont pris ici comme également probables. Quatre contre quatre répartit les 24 cas en 8, 8 et 8 et révèle 1,58 bit. Cinq contre cinq donne 10, 10 et 4, soit 1,48 bit. Six contre six ne peut jamais s’équilibrer : 12 et 12, 1 bit seulement.",
+        "thirteen": "Avec treize pièces, il y a 26 cas, encore moins que 27. Il faut pourtant quatre pesées. Les deux plateaux doivent porter autant de pièces ; si l’un descend, il reste donc toujours un nombre pair de cas. Deux pesées de plus en règlent neuf au maximum, il n’en faut donc que huit : quatre contre quatre. Mais alors cinq pièces restent à côté, soit dix cas.",
+        "spare": "Une pièce sûrement bonne résout le problème. Cinq contre quatre et la bonne répartit les 26 cas en 9, 9 et 8, et trois pesées suffisent de nouveau.",
+        "most": "Le plus grand nombre de pièces pour lequel les pesées suffisent à coup sûr, sans bonne pièce à côté.",
+        "most_numbers": "Deux pesées suffisent pour trois pièces, trois pour douze, quatre pour 39 et cinq pour 120. Chaque pesée de plus en règle le triple et trois de plus.",
+        "history": "L’énigme était imprimée dès 1945. Les mathématiciens Richard Guy et Richard Nowakowski racontent, cités par Wikipédia, qu’elle fut si populaire pendant la Seconde Guerre mondiale que quelqu’un proposa de la larguer sur l’Allemagne pour y gêner l’effort de guerre.",
+        "halving": "La même chose avec des questions qui n’admettent que oui ou non :",
+        "entropy": "D’où vient la mesure en bits :"
+      },
+      "computed": {
+        "marks": "La page tient le compte de chaque pièce : les deux encore possibles, seulement trop légère, seulement trop lourde, ou bonne. Si la gauche descend, une pièce à gauche ne peut être que trop lourde, une à droite que trop légère, et toutes celles à côté sont bonnes.",
+        "recursion": "Combien de pesées suffisent à coup sûr : une, puis autant qu’en demande le plus défavorable des trois tas. On choisit la pesée pour laquelle c’est le minimum. S’il reste un seul cas, W vaut zéro.",
+        "all": "Ce n’est pas une estimation : toutes les pesées qui diffèrent par le nombre de pièces de chaque sorte sont essayées. On trouve ainsi qu’avec douze pièces, seul quatre contre quatre aboutit à coup sûr en trois pesées ; tout autre début peut en coûter quatre.",
+        "dodge": "La balance qui se dérobe prend la réponse après laquelle il peut falloir le plus de pesées et, à égalité, celle qui laisse le plus de cas. Elle ne ment jamais : à la fin, une pièce correspond toujours à ses réponses.",
+        "left_out": "Est laissé de côté ce qui gêne une vraie balance : le frottement, la poussière, une différence trop petite pour bouger quoi que ce soit. Il y a exactement une fausse pièce, jamais aucune ni deux. Qui cherche seulement la pièce, sans savoir si elle est trop légère ou trop lourde, s’en sort en trois pesées même avec treize."
+      },
+      "sweet": {
+        "thirds": "Au mieux, une pesée peut garantir qu’il ne reste qu’un tiers des cas possibles. La balance ne révèle pas plus à coup sûr, car elle n’a que trois réponses. L’art est de poser les pièces de sorte que toutes trois laissent autant : de 24 on passe à 8, de 8 à 3 au plus, de 3 à un.",
+        "off": "C’est pourquoi des pièces doivent aussi rester à côté de la balance. Si elle reste en équilibre, toutes celles posées sont bonnes d’un coup. Qui pèse six contre six gaspille cette réponse et garde douze cas.",
+        "swap": "La deuxième fois, des pièces passent d’un plateau à l’autre. Si 1 2 3 4 est descendu contre 5 6 7 8, on pose 1 2 5 contre 3 4 9. Si le même côté descend encore, c’est une pièce restée en place. Si la balance penche de l’autre côté, c’est une pièce qui a changé. Si elle est en équilibre, c’est une pièce retirée."
+      },
+      "symbols": {
+        "c": "nombre de pièces",
+        "w": "nombre de pesées",
+        "N": "nombre de cas avant la pesée",
+        "H": "ce que le résultat révèle en moyenne",
+        "ni": "nombre de cas que laisse la réponse i",
+        "cmax": "plus grand nombre de pièces",
+        "W": "pesées qui suffisent à coup sûr",
+        "S": "état : ce qu’on sait de chaque pièce",
+        "g": "une pesée parmi toutes les possibles",
+        "i": "réponse : gauche descend, droite descend, égal",
+        "Sgi": "état après la pesée g et la réponse i"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twelvecoins_c": "nombre de pièces",
+        "twelvecoins_w": "nombre de pesées",
+        "twelvecoins_H": "ce que le résultat révèle en moyenne",
+        "twelvecoins_N": "cas restants au plus",
+        "twelvecoins_ceil": "arrondir à l’entier supérieur"
+      },
+      "cases": {
+        "twelvecoins": {
+          "twelve": {
+            "title": "Douze pièces, trois pesées",
+            "setting": "12 pièces, la balance vide.",
+            "reads": "Tanya Khovanova indique trois pesées pour la pièce et son défaut. La formule dit la même chose : le logarithme de 27 en base 3 vaut 3.",
+            "why": "Vérifie la recherche parmi toutes les pesées sur l’énigme connue."
+          },
+          "thirteen": {
+            "title": "Treize, c’est une de trop",
+            "setting": "13 pièces, quatre contre quatre.",
+            "reads": "La formule du tableau de Wikipédia : le logarithme de 29 en base 3 dépasse à peine 3, arrondi au-dessus 4. Elle admet aussi qu’aucune pièce ne soit fausse. Pour exactement une fausse, le même article dit : avec treize, trois pesées ne révèlent pas toujours si elle est trop légère ou trop lourde.",
+            "why": "Vérifie que la page fait plus que compter : 26 cas tiendraient dans 27 suites de réponses."
+          },
+          "reference": {
+            "title": "Une bonne pièce aide",
+            "setting": "13 pièces et une bonne en plus.",
+            "reads": "Wikipédia : avec une pièce authentique de référence, les suspectes peuvent être treize, en trois pesées.",
+            "why": "Vérifie les pesées où une bonne pièce complète le côté le moins fourni."
+          },
+          "eights": {
+            "title": "Quatre contre quatre",
+            "setting": "12 pièces, la première pesée avec quatre sur chaque plateau.",
+            "reads": "David MacKay : la première pesée doit diviser les 24 cas en trois groupes de huit.",
+            "why": "Vérifie ce que laisse une réponse pour les pièces à gauche, à droite et à côté."
+          },
+          "half": {
+            "title": "Six contre six",
+            "setting": "12 pièces, toutes sur la balance.",
+            "reads": "MacKay : cette pesée n’exclut que la moitié des cas.",
+            "why": "Vérifie le début évident, qui révèle trop peu."
+          },
+          "second": {
+            "title": "La deuxième pesée",
+            "setting": "12 pièces ; après quatre contre quatre, la gauche est descendue et la meilleure deuxième pesée est posée.",
+            "reads": "MacKay divise les huit cas en 3, 3 et 2. Il en résulte 1,56 bit.",
+            "why": "Vérifie que le bouton trouve la meilleure pesée quand les pièces ne peuvent plus être que trop légères ou que trop lourdes.",
+            "step": "Deux réponses ont chacune 3 cas sur 8, une en a 2 sur 8. Chacune compte pour sa part fois le logarithme de son inverse : deux fois 0,5306 et une fois 0,5 font 1,5613."
+          }
+        }
+      }
+    }
+  }
+}

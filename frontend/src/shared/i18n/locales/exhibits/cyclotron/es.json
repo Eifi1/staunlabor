@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "cyclotron": {
+      "view_machine": "Un disco de dos mitades huecas visto desde arriba, con una partícula en semicírculos cada vez más anchos",
+      "view_chart": "Línea: cuánto impulsa o frena cada empujón a la partícula",
+      "view_circles": "Tres partículas en tres círculos, alineadas, la de fuera es la más rápida",
+      "at": {
+        "machine": "Entre los polos de un gran imán hay una cámara plana y sin aire. Dentro hay dos mitades huecas de un disco, con una rendija estrecha entre ellas. Casi en el centro sale una partícula cargada, por ejemplo un protón, el núcleo de un átomo de hidrógeno.",
+        "push": "En la rendija hay una tensión que cambia de sentido sin parar. Cada vez que la partícula cruza la rendija recibe un empujón. Entre uno y otro, el imán la devuelve a la rendija por un semicírculo.",
+        "guess": "Adivine primero: la partícula va cada vez más rápido. ¿Tiene que cambiar la tensión también cada vez más rápido?"
+      },
+      "play": {
+        "title": "Empujar a compás",
+        "hint": "Mire primero la máquina pequeña. Elija luego la grande: ¿qué hace falta para que la partícula también llegue allí al borde?",
+        "size": "Máquina",
+        "sizes": {
+          "small": "Pequeña",
+          "large": "Grande"
+        },
+        "field": "Campo magnético",
+        "fields": {
+          "uniform": "Uniforme",
+          "growing": "Más fuerte fuera"
+        },
+        "particle": "Partícula",
+        "particles": {
+          "proton": "Protón",
+          "deuteron": "Deuterón",
+          "alpha": "Partícula alfa"
+        },
+        "pace": "Ritmo",
+        "paces": {
+          "beat": "A compás",
+          "whole": "Todo en 10 s"
+        },
+        "captions": {
+          "beat": "Vista desde arriba, sin el imán. Los signos + y − muestran la carga de cada mitad. Aquí un cambio de ida y vuelta dura un segundo, en realidad {{swing}} ns, milmillonésimas de segundo.",
+          "whole": "Vista desde arriba, sin el imán. El círculo grueso muestra hasta dónde ha llegado la partícula. Si hay muchas vueltas, no se dibujan todas. En realidad un cambio de la tensión de ida y vuelta dura {{swing}} ns, milmillonésimas de segundo."
+        },
+        "gap": "Tensión en la rendija",
+        "gap_hint": "El valor más alto que alcanza la tensión. Con 4 kV, un empujón da a un protón o deuterón como mucho 4 keV de energía; a una partícula alfa, con su carga doble, 8 keV.",
+        "tuned": "Compás desajustado en",
+        "tuned_hint": "Dice cuánto más rápido cambia la tensión que las vueltas de una partícula lenta. Menos significa más despacio.",
+        "strength": "Campo en el centro",
+        "strength_hint": "Con más campo, los círculos son más cerrados y el compás más rápido.",
+        "radius": "Radio de la cámara",
+        "radius_hint": "Cuando un círculo es tan grande como la cámara, la partícula ha llegado al borde.",
+        "top_tile": "Energía más alta",
+        "radius_tile": "Círculo en ese momento, radio",
+        "share_tile": "Parte de la velocidad de la luz",
+        "pushes_tile": "Empujones hasta entonces",
+        "time_tile": "Tiempo hasta entonces",
+        "beat_tile": "Compás de una partícula lenta",
+        "turn_tile": "Compás de la partícula entonces",
+        "ceiling_tile": "Límite sin desajustar",
+        "ceiling_none": "ninguno: cada vuelta dura lo mismo",
+        "edge_tile": "Energía de un círculo en el borde",
+        "edge_none": "Tendría que ir tan rápido como la luz",
+        "status": {
+          "running": "La partícula está en camino.",
+          "edge": "Ha llegado al borde. Empujones: {{pushes}}. La partícula tiene ahora {{energy}} y el {{share}} % de la velocidad de la luz.",
+          "slipped": "Ha perdido el compás. La partícula no ha pasado de {{energy}} en un círculo de {{radius}} de radio. Después la tensión la ha frenado.",
+          "still": "Tras {{pushes}} empujones el cálculo se detiene. La partícula sigue girando, con {{energy}} en un círculo de {{radius}} de radio."
+        }
+      },
+      "scene": {
+        "pushes": "Empujones:"
+      },
+      "chart": {
+        "push": "Empujón, como parte de la tensión total",
+        "drives": "impulsa",
+        "brakes": "frena",
+        "count": "Empujones:",
+        "caption": "Cada empujón desde el principio hasta el final. En 1, la partícula llega justo a compás. Por debajo de la línea del cero, la tensión la frena."
+      },
+      "circles": {
+        "caption": "Tres protones en la máquina pequeña. El de fuera recorre el triple de camino que el de dentro y va al triple de velocidad. Los tres tardan 62 ns en media vuelta."
+      },
+      "model": {
+        "intro": "Un campo magnético no acelera una partícula, solo la desvía hacia un lado. Así sale un círculo. Una partícula más rápida corre por un círculo más grande.",
+        "beat": "Estas son las vueltas por segundo de una partícula lenta. La velocidad y el radio no aparecen: el compás sigue igual aunque la partícula vaya más rápido.",
+        "beat_numbers": "En la máquina pequeña, con 0,525 T, un protón da 8,0 millones de vueltas por segundo. Este campo figura en la patente de Ernest Lawrence, el inventor del ciclotrón. Allí puso protones a compás con una onda de radio de 37,5 m de longitud.",
+        "push": "Cada empujón da tanta energía como ofrece la tensión en ese instante. Si la partícula cruza la rendija justo en el valor más alto, φ es cero y el empujón es completo.",
+        "edge": "Esta es la energía de una partícula lenta en un círculo de radio r. La tensión no aparece: con menos tensión solo hacen falta más empujones.",
+        "edge_numbers": "El radio y la tensión de la máquina pequeña están elegidos: 11,5 cm y 4 kV. El protón llega al borde tras 44 empujones, en 2,7 millonésimas de segundo. Tiene entonces 176 keV. Un kiloelectronvoltio, keV, es la energía que un protón recibe de 1000 voltios. Así, 4000 voltios se han convertido en 176 000.",
+        "fast_intro": "El compás solo es del todo igual para partículas lentas. Cuanto más se acerca una partícula a la velocidad de la luz, más perezosa se vuelve y más dura una vuelta.",
+        "fast": "Con la energía crece γ, y las vueltas son menos frecuentes. Para un protón con 29 MeV, es decir, 29 millones de electronvoltios, son un 3 % menos.",
+        "large": "Con eso basta. La máquina grande tiene 4,5 m de radio y 1,4 millones de voltios en la rendija. Aun así, en el campo uniforme el protón solo llega a 29 MeV y a un círculo de 1,4 m. En cada vuelta llega algo más tarde a la rendija, hasta que la tensión ya ha cambiado y frena.",
+        "growing": "El remedio es un campo que se hace más fuerte hacia fuera, justo tanto como la partícula se vuelve más perezosa. Entonces cada vuelta dura otra vez lo mismo. En el modelo, el protón llega así al borde, con 595 MeV y el 79 % de la velocidad de la luz.",
+        "psi": "El ejemplo es el ciclotrón de anillo del Instituto Paul Scherrer en Villigen, Suiza. Allí los protones entran con 72 MeV a 2,1 m de radio y salen de la máquina a 4,5 m con 590 MeV. El ciclotrón real es un anillo de ocho imanes con cuatro aceleradores entre ellos. La página calcula con un disco entero, una sola rendija y una salida desde el reposo."
+      },
+      "computed": {
+        "system": "Entre dos empujones el camino es un semicírculo, y para él hay fórmulas hechas. Por eso la página calcula empujón a empujón. Tras cada uno, la energía dice con cuánto retraso llega la partícula al siguiente.",
+        "slip": "Esto se sale del compás la partícula en cada media vuelta. δ dice cuánto está desajustado el compás. En el campo que crece hacia fuera, γ desaparece.",
+        "ceiling_intro": "Para muchos empujones pequeños en el campo uniforme, de aquí sale un límite. Vale cuando la tensión cambia justo al compás de una partícula lenta. Esta fórmula está deducida aquí.",
+        "ceiling": "Con cuatro veces más tensión solo se obtiene el doble de energía.",
+        "tuned": "Un truco ayuda a seguir: dejar que la tensión cambie un poco demasiado despacio. Entonces la partícula llega primero demasiado pronto, recupera el error y solo después llega tarde. En la máquina grande, un compás un 3 % más lento da en el modelo 70 en vez de 29 MeV.",
+        "left_out": "No se tienen en cuenta el ancho de la rendija, los restos de gas ni la repulsión entre las partículas. Además, un ciclotrón sencillo necesita un campo que se debilite un poco hacia fuera, o el haz se sale de su plano. Eso le hace perder antes el compás. Una lección de la escuela de aceleradores del CERN da unos 10 MeV como límite para los protones. Las cifras del campo uniforme son aquí, pues, demasiado favorables."
+      },
+      "sweet": {
+        "answer": "Se les dan muchos empujones pequeños en el momento justo en vez de uno solo grande. Para ello un imán las devuelve una y otra vez al mismo sitio.",
+        "same": "La tensión puede mantener siempre el mismo compás. Una partícula el doble de rápida corre por un círculo el doble de grande. Camino y velocidad crecen igual, así que la vuelta dura lo mismo.",
+        "limit": "Esto vale mientras la partícula sea mucho más lenta que la luz. Después, cada vuelta dura un poco más. La partícula llega cada vez más tarde a la rendija, y al final la tensión frena en vez de impulsar.",
+        "beam_link": "El mismo compás en un haz que se puede ver:"
+      },
+      "symbols": {
+        "f0": "vueltas por segundo de una partícula lenta",
+        "q": "carga de la partícula",
+        "B": "campo magnético, en el campo creciente el del centro",
+        "m": "masa de la partícula en reposo",
+        "En": "energía tras el empujón n",
+        "U": "tensión más alta en la rendija",
+        "phi": "cuánto se sale del compás la partícula en el empujón n",
+        "E": "energía cinética de la partícula",
+        "r": "radio del círculo",
+        "f": "vueltas por segundo",
+        "gamma": "factor con el que la partícula se vuelve más perezosa",
+        "c": "velocidad de la luz",
+        "delta": "desajuste del compás, 0,01 significa un 1 % más rápido",
+        "gamma_n": "γ tras el empujón n",
+        "Emax": "energía más alta sin desajustar"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cyclotron": {
+          "wave": {
+            "title": "La onda de radio de la patente: 37,5 m",
+            "setting": "La máquina pequeña: un protón con 0,525 T.",
+            "reads": "Esta es la longitud de la onda de radio que oscila al compás del protón.",
+            "why": "Comprueba el compás con la patente de Lawrence. Con las constantes de hoy son 37,46 m, la patente da tres cifras."
+          },
+          "edge": {
+            "title": "Energía en el borde de la máquina pequeña",
+            "setting": "Un protón con 0,525 T en un círculo de 11,5 cm de radio.",
+            "reads": "Esta energía corresponde al círculo mientras la partícula sea lenta.",
+            "why": "Comprueba la energía en el borde. La página usa γ también aquí, por eso sale algo menos de una diezmilésima más baja."
+          },
+          "slower": {
+            "title": "Los protones rápidos dan menos vueltas",
+            "setting": "La máquina grande en el campo uniforme, donde el protón es más rápido.",
+            "reads": "Así se relacionan vueltas, campo y radio, también cerca de la velocidad de la luz.",
+            "why": "Comprueba por otro camino que γ entra bien en el compás. Son 8,13 en vez de 8,38 millones de vueltas por segundo."
+          },
+          "injected": {
+            "title": "72 MeV son el 37 % de la velocidad de la luz",
+            "setting": "Un protón tal como entra en el gran anillo del Instituto Paul Scherrer.",
+            "reads": "Así sale la velocidad de la energía.",
+            "why": "Comprueba la velocidad con el dato del instituto. La página calcula un 37,1 %."
+          },
+          "ring": {
+            "title": "A 4,5 m de radio: 590 MeV",
+            "setting": "La máquina grande con el campo que crece hacia fuera.",
+            "reads": "Si cada vuelta dura lo mismo, el radio crece como la velocidad.",
+            "why": "Comprueba el campo creciente con una máquina real. La página obtiene 595 MeV, casi un 1 % más. El radio de 2,1 m solo se conoce con dos cifras, por eso se admite un 5 %.",
+            "step": "El instituto da la energía y el radio a la entrada y a la salida. De la entrada, 72 MeV a 2,1 m, sale el campo en el centro: 0,55 T. Con ese campo la página calcula la energía a 4,5 m."
+          },
+          "ceiling": {
+            "title": "El límite en el campo uniforme",
+            "setting": "La máquina grande con solo 10 kV en la rendija, para que haya muchos empujones.",
+            "reads": "Esta es la mayor energía posible cuando la tensión cambia al compás de una partícula lenta.",
+            "why": "Comprueba todo el recorrido, 320 empujones seguidos, con una sola fórmula. Ambos dan 2,44 MeV.",
+            "step": "La fuente dice cuánto da un empujón y cuánto saca del compás una vuelta a la partícula. Al dividir lo uno por lo otro y sumar todos los empujones sale sin φ = π·E²/(2·q·U·m·c²). Con sin φ = 1 empieza el frenado."
+          }
+        }
+      },
+      "symbols": {
+        "cyclotron_lambda": "longitud de la onda de radio",
+        "cyclotron_c": "velocidad de la luz",
+        "cyclotron_f0": "vueltas por segundo de una partícula lenta",
+        "cyclotron_m": "masa de la partícula en reposo",
+        "cyclotron_q": "carga de la partícula",
+        "cyclotron_B": "campo magnético",
+        "cyclotron_E": "energía cinética",
+        "cyclotron_r": "radio del círculo",
+        "cyclotron_f": "vueltas por segundo",
+        "cyclotron_v": "velocidad de la partícula",
+        "cyclotron_gamma": "factor con el que la partícula se vuelve más perezosa",
+        "cyclotron_v12": "velocidad a la entrada y a la salida",
+        "cyclotron_r12": "radio a la entrada y a la salida",
+        "cyclotron_Emax": "energía más alta",
+        "cyclotron_U": "tensión más alta en la rendija"
+      }
+    }
+  }
+}

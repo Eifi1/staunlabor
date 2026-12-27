@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "pointwalker": {
+      "view_walker": "Punti luminosi alle articolazioni di una persona che cammina, vista di lato",
+      "view_left": "Grafico: quante coppie di punti hanno mantenuto la distanza dall’inizio",
+      "view_loops": "La stessa figura in piedi e a testa in giù, con il percorso delle caviglie e il loro verso di rotazione",
+      "at": {
+        "dark": "Qualcuno porta al buio piccole lampade alle articolazioni. Della persona non si vede nulla, solo undici punti.",
+        "guess": "Guardi prima l’immagine ferma. Poi metta in moto i punti: quanto ci vuole prima che Lei veda camminare qualcuno?"
+      },
+      "play": {
+        "title": "Punti al buio",
+        "hint": "Lasci prima fermi i punti, poi li faccia camminare. Dopo li metta a testa in giù o li sparpagli.",
+        "caption": "Vista di lato, come su un tapis roulant, rivolta a destra. Un punto è alla testa, uno tra le spalle e uno tra le anche; gli altri sono a gomiti, polsi, ginocchia e caviglie.",
+        "which": "Quali punti sono accesi",
+        "choices": {
+          "all": "Tutti e undici",
+          "inner": "Senza mani e piedi",
+          "ends": "Solo mani e piedi",
+          "ankles": "Solo caviglie"
+        },
+        "upside_down": "Mettere a testa in giù",
+        "scattered": "Sparpagliare",
+        "scattered_hint": "Ogni punto si muove come prima, ma in un altro posto.",
+        "again": "Sparpagliare di nuovo",
+        "lines": "Mostrare le linee",
+        "lines_hint": "Unisce i punti che sul corpo stanno insieme.",
+        "cycle": "Durata di un ciclo del passo",
+        "cycle_hint": "Un ciclo sono due passi, da un appoggio del tallone al successivo dello stesso piede.",
+        "dots_tile": "Punti accesi",
+        "pairs_tile": "Coppie nell’immagine ferma",
+        "look_tile": "Stessa distanza dopo 0,2 s",
+        "cycle_tile": "Stessa distanza dopo un ciclo",
+        "status": {
+          "still": "I punti sono fermi. Ogni coppia potrebbe stare insieme: {{all}} su {{pairs}}.",
+          "moving": "Coppie che mantengono la distanza per un ciclo intero: {{kept}} su {{pairs}}.",
+          "clockwise": "Le caviglie girano in senso orario.",
+          "counter": "Le caviglie girano in senso antiorario.",
+          "covered": "Alcuni punti si coprono: braccia e gambe si stanno incrociando."
+        }
+      },
+      "left": {
+        "title": "Coppie con la stessa distanza",
+        "time": "Tempo dall’inizio, s",
+        "caption": "Si conta dall’inizio, per un ciclo del passo. Il punto sulla curva mostra fin dove ha camminato la figura. Dopo il primo ciclo resta alla fine."
+      },
+      "loops": {
+        "upright": "In piedi",
+        "inverted": "A testa in giù",
+        "caption": "Entrambe le figure guardano a destra. In piedi le caviglie girano in senso orario, a testa in giù in senso antiorario."
+      },
+      "model": {
+        "johansson": "Lo psicologo Gunnar Johansson fece conoscere queste immagini nel 1973. Fissò delle lampade ad alcuni attori e li filmò al buio. Quando i punti si muovevano, gli spettatori riconoscevano che cosa qualcuno faceva. Quando erano fermi, no. Qui Lei sa già che cosa arriva, quindi forse vede una persona anche nell’immagine ferma.",
+        "intro": "Questa figura non è filmata, ma calcolata. Ogni articolazione oscilla in onde semplici.",
+        "hip": "Quando il tallone tocca terra, la coscia punta 30° in avanti. Mezzo ciclo dopo punta 10° all’indietro.",
+        "knee": "Il ginocchio si piega due volte per ciclo: di 10° mentre il piede è a terra e di 60° mentre la gamba oscilla in avanti.",
+        "moving": "Che cosa rivela il movimento? Due articolazioni dello stesso osso restano sempre alla stessa distanza. Quasi tutte le altre coppie cambiano la loro.",
+        "pair": "Una coppia conta finché la sua distanza dall’inizio è cambiata al massimo di 2 millesimi della statura. Per una statura di 1,75 m sono 3,5 mm.",
+        "count": "Nell’immagine ferma sono possibili tutte le 55 coppie. Se la figura compie un ciclo al secondo, dopo 0,2 s ne restano 13 e dopo un ciclo intero 11. Sono le otto ossa di braccia e gambe e tre coppie del tronco: testa, spalle e anche.",
+        "no_eye": "Questo conteggio mostra che cosa contiene il movimento. Non è un modello di come lavora l’occhio o il cervello.",
+        "triangle_link": "Anche qui si vede più di quanto sia disegnato:"
+      },
+      "computed": {
+        "system": "Qui non c’è alcuna equazione differenziale. Per ogni istante si calcolano direttamente gli angoli e, da questi, i punti.",
+        "limb": "Dal punto tra le anche si segue la coscia fino al ginocchio, e da lì la gamba fino alla caviglia. Le braccia si calcolano allo stesso modo.",
+        "arm": "Ogni braccio oscilla con la gamba dell’altro lato. Spalla e gomito raggiungono i valori estremi medi di 36 adulti sani: 16,7° in avanti e 7,7° all’indietro, il gomito piegato di 27,4° e disteso 0,6° oltre.",
+        "hips": "Il corpo sale e scende due volte per ciclo. È più in alto quando le gambe si incrociano. Per una statura di 1,75 m sono 5 cm. Questo valore è scelto, non misurato.",
+        "lengths": "Le lunghezze delle parti del corpo vengono da una tabella per manichini articolati. È scelto anche il momento del ciclo in cui il ginocchio è più piegato: il 72 %.",
+        "scattered": "Quando si sparpagliano i punti, ogni percorso riceve a caso un nuovo posto. Allora di solito restano solo le tre coppie del tronco, perché questi punti salgono e scendono esattamente allo stesso modo.",
+        "left_out": "Sono tralasciati l’oscillare della testa, la rotazione di spalle e bacino, i movimenti laterali e il fatto che il corpo copra qualche lampada. Una persona vera cammina in modo meno regolare."
+      },
+      "sweet": {
+        "answer": "Basta pochissimo: una dozzina di punti alle articolazioni, e devono muoversi. Negli esperimenti bastavano circa 0,2 s.",
+        "bones": "I punti da soli non dicono quasi nulla. Solo il movimento rivela quali sono uniti in modo rigido.",
+        "mirror": "A testa in giù la figura è specchiata. Ogni distanza resta uguale. Contando solo le distanze, sarebbe altrettanto facile da riconoscere.",
+        "harder": "Negli esperimenti però le persone la riconoscono peggio. Lo sguardo usa quindi più delle distanze.",
+        "feet": "Un indizio sta nei piedi. Con i punti sparpagliati, i partecipanti sapevano ancora dire abbastanza bene da che parte guardava la figura. Se i piedi giravano in senso orario, vedevano un movimento verso destra. Con tutto a testa in giù non ci riuscivano più. Così risultò con registrazioni di persone vere. Con questa figura calcolata può essere diverso."
+      },
+      "symbols": {
+        "theta": "angolo della coscia, positivo in avanti",
+        "p": "parte del ciclo da quando il tallone ha toccato terra",
+        "kappa": "flessione del ginocchio",
+        "phi": "posizione nel ciclo, contata dalla flessione massima",
+        "d": "distanza dei due punti, in stature",
+        "first": "posizione del primo punto, in stature",
+        "second": "posizione del secondo punto, in stature",
+        "d_ends": "distanza massima e minima dall’inizio",
+        "hips": "posizione del punto tra le anche, in stature",
+        "knee": "posizione del ginocchio",
+        "ankle": "posizione della caviglia",
+        "lengths": "lunghezza della coscia e della gamba, 0,245 e 0,246 stature",
+        "sigma": "angolo del braccio superiore, positivo in avanti",
+        "epsilon": "flessione del gomito",
+        "p_opposite": "parte del ciclo da quando ha toccato terra il tallone dell’altro lato",
+        "hips_up": "altezza del punto tra le anche, in stature",
+        "y_both": "altezza di un punto prima e dopo, in stature",
+        "d_both": "distanza di due punti prima e dopo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pointwalker": {
+          "hip": {
+            "title": "L’anca all’appoggio del tallone: 30°",
+            "setting": "L’istante in cui il tallone tocca terra.",
+            "reads": "Quando il tallone tocca terra, l’anca è più flessa che mai.",
+            "why": "Verifica l’angolo della coscia, letto sui punti disegnati di anca e ginocchio."
+          },
+          "knee": {
+            "title": "Il ginocchio nell’oscillazione: 60°",
+            "setting": "Un ciclo intero di una gamba.",
+            "reads": "Due onde insieme danno la flessione del ginocchio. Il valore massimo è 21° + 25° + 14°.",
+            "why": "Verifica la flessione massima, letta su anca, ginocchio e caviglia."
+          },
+          "arm": {
+            "title": "Il braccio in avanti: 16,7°",
+            "setting": "Un ciclo intero di un braccio.",
+            "reads": "Il braccio superiore oscilla attorno a un centro posto un po’ davanti alla verticale.",
+            "why": "Verifica la massima oscillazione in avanti con la media di 36 adulti sani."
+          },
+          "turn": {
+            "title": "Verso destra è in senso orario",
+            "setting": "Solo le caviglie della figura in piedi, che guarda a destra.",
+            "reads": "Il segno dell’area percorsa dà il verso di rotazione. +1 è il senso orario, −1 quello antiorario.",
+            "why": "Verifica che le caviglie girino come quando i partecipanti vedevano un movimento verso destra."
+          },
+          "bones": {
+            "title": "Restano undici coppie",
+            "setting": "Tutti e undici i punti, per un ciclo intero.",
+            "reads": "Quattro arti con due ossa ciascuno, più le tre coppie di testa, spalle e anche.",
+            "why": "Verifica che il conteggio trovi esattamente i legami rigidi e nessun altro.",
+            "step": "La fonte dice solo dove si trovano gli undici punti. Ne segue quali coppie stanno sullo stesso osso o sul tronco rigido: otto e tre."
+          },
+          "mirror": {
+            "title": "A testa in giù le caviglie girano al contrario",
+            "setting": "Tutti e undici i punti, messi a testa in giù.",
+            "reads": "Lo specchio rovescia l’altezza. Perciò l’area percorsa cambia segno.",
+            "why": "Verifica il verso di rotazione delle caviglie nella figura capovolta.",
+            "step": "La fonte descrive il capovolgimento come un ribaltamento attorno a un asse orizzontale. Uno specchio inverte ogni verso di rotazione: +1 diventa −1."
+          }
+        }
+      },
+      "symbols": {
+        "pointwalker_p": "parte del ciclo da quando il tallone ha toccato terra",
+        "pointwalker_theta": "angolo della coscia, positivo in avanti",
+        "pointwalker_kappa": "flessione del ginocchio",
+        "pointwalker_phi": "posizione nel ciclo, contata dalla flessione massima",
+        "pointwalker_sigma": "angolo del braccio superiore e il suo valore massimo",
+        "pointwalker_p_opposite": "parte del ciclo da quando ha toccato terra il tallone dell’altro lato",
+        "pointwalker_A": "area percorsa dalla caviglia, positiva in senso antiorario",
+        "pointwalker_xy": "posizione della caviglia, in stature",
+        "pointwalker_u": "verso di rotazione, +1 in senso orario",
+        "pointwalker_n": "numero di coppie che mantengono la distanza",
+        "pointwalker_y": "altezza di un punto prima e dopo, in stature"
+      }
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "wheelie": {
+      "at": {
+        "bike": "Ein Motorrad mit Fahrer, von der Seite gesehen. Unter den Rädern zeigen zwei Balken, wie viel jedes trägt. Der Punkt in der Mitte ist der Schwerpunkt: Dort kann man sich die ganze Masse vereint denken.",
+        "you": "Geben Sie mehr und mehr Gas und schauen Sie, was vorne noch bleibt. Bremsen Sie dann: Jetzt wird das Hinterrad leicht. Verschieben Sie den Schwerpunkt, und die Grenze verschiebt sich mit.",
+        "real": "Unser Motorrad ist gerechnet: ein steifer Körper auf zwei Rädern, ohne Federung und ohne Fahrtwind. Über ein bestimmtes echtes Motorrad sagen die Zahlen nichts."
+      },
+      "view_scene": "Ein Motorrad mit Fahrer von der Seite. Vom Schwerpunkt zeigt ein schräger Pfeil auf die Strasse, unter jedem Rad steht ein Balken für seine Last",
+      "view_load": "Die Last auf dem Hinterrad und auf dem Vorderrad für jedes Gasgeben und Bremsen: Die eine steigt, während die andere fällt",
+      "view_hold": "Der Schub, der das gehobene Rad in der Schwebe hält, über seinem Winkel: Er fällt bis zum Kipppunkt auf null",
+      "view_trick": "Ein Dreieck aus Schwerpunkt und den beiden Stellen, an denen die Reifen die Strasse berühren",
+      "scene": {
+        "rear": "hinten {{n}} N",
+        "front": "vorne {{n}} N",
+        "time": "Zeit: {{s}} s",
+        "angle": "gekippt: {{deg}}°"
+      },
+      "chart": {
+        "rear": "Hinterrad",
+        "front": "Vorderrad",
+        "needed": "hält das Rad",
+        "held": "Ihr Gas oder Ihre Bremse",
+        "axis_push": "Bremsen (−) und Gasgeben (+), m/s²",
+        "axis_load": "Last, 100 % = ganzes Gewicht",
+        "axis_angle": "Winkel des gehobenen Rads, Grad",
+        "axis_hold": "Gas, m/s²",
+        "axis_brake": "Bremse, m/s²",
+        "load_caption": "Wer trägt wie viel? Die Linien enden dort, wo der Reifen nicht mehr Schub weitergibt. Gezeigt ist die Last in dem Augenblick, in dem der Schub einsetzt.",
+        "hold_caption": "Liegt die gestrichelte Linie über der Kurve, steigt das Rad weiter. Der Abstand wächst mit jedem Grad."
+      },
+      "trick": {
+        "centre": "Schwerpunkt",
+        "throttle": "Gas: {{g}} g",
+        "brake": "Bremse: {{g}} g",
+        "front_lifts": "Vorderrad hebt ab",
+        "rear_lifts": "Hinterrad hebt ab",
+        "caption": "Das Motorrad vom Anfang. Gestrichelt der Zug nach unten im Stand, farbig der schräge Zug an den beiden Grenzen."
+      },
+      "play": {
+        "title": "Geben Sie Gas",
+        "hint": "Gehen Sie mit dem Regler langsam nach rechts, bis das Vorderrad abhebt. Danach nach links: Was hebt beim Bremsen ab?",
+        "caption": "Räder, Radstand und Schwerpunkt im gleichen Massstab, Maschine und Fahrer sind eine Skizze. Der Pfeil ist der Zug von Gewicht und Trägheit zusammen. Am Kipppunkt hält das Bild an. Das Modell dreht sich um eine feste Stelle, darum taucht der Reifen dabei etwas in die Strasse.",
+        "machine": "Fahrzeug",
+        "machines": {
+          "sport": "Motorrad",
+          "bicycle": "Velo",
+          "long": "lang und tief"
+        },
+        "just_up": "Gas bis zum Abheben",
+        "just_over": "Bremse bis zum Abheben",
+        "push": "Gas (+) und Bremse (−)",
+        "push_hint": "Wie stark das Fahrzeug schneller oder langsamer werden soll. 9.8 m/s² sind 1 g, so stark wie der freie Fall.",
+        "height": "Höhe des Schwerpunkts",
+        "height_hint": "Über der Strasse, mit Fahrer.",
+        "centre": "Schwerpunkt vor dem Hinterrad",
+        "centre_hint": "Waagrecht gemessen, von der Stelle, an der der Hinterreifen die Strasse berührt.",
+        "wheelbase": "Radstand",
+        "wheelbase_hint": "Von Rad zu Rad. Er ändert die Last, aber nicht die Grenze beim Gasgeben.",
+        "mass": "Masse mit Fahrer",
+        "mass_hint": "Sie ändert die Last, aber keine der beiden Grenzen.",
+        "grip": "Griff der Reifen",
+        "grip_hint": "Ein Reifen schiebt höchstens so stark wie dieser Wert mal seine Last. 1.2 ist angenommen, für einen griffigen Reifen auf trockener Strasse.",
+        "in_g": "= {{g}} g",
+        "liftoff_tile": "Vorderrad hebt ab bei",
+        "tip_tile": "Hinterrad hebt beim Bremsen ab bei",
+        "drive_tile": "Mehr Gas gibt der Hinterreifen nicht weiter",
+        "brake_tile": "Mehr bremst der Vorderreifen allein nicht",
+        "foot_tile": "Pfeil trifft die Strasse so weit vor dem Hinterrad",
+        "balance_tile": "Kipppunkt des Vorderrads",
+        "hold_tile": "Gas, das das Rad auf halbem Weg hält",
+        "power_tile": "Leistung zum Abheben bei 50 km/h",
+        "status": {
+          "rest": "Ohne Gas und Bremse trägt das Vorderrad {{front}} % des Gewichts, das Hinterrad {{rear}} %.",
+          "drive": "Das Vorderrad trägt noch {{share}} % des Gewichts. Bei {{a}} m/s² ist es null.",
+          "drive_never": "Das Vorderrad trägt noch {{share}} % des Gewichts. Abheben kann es hier nicht: Über {{a}} m/s² dreht vorher das Hinterrad durch.",
+          "drive_slip": "Das Hinterrad dreht durch: Mehr als {{a}} m/s² gibt der Reifen nicht weiter. Das Vorderrad bleibt am Boden.",
+          "drive_up": "Das Vorderrad hebt ab. Bleibt das Gas so, ist nach {{s}} s der Kipppunkt erreicht.",
+          "drive_slow": "Das Vorderrad hebt ab, aber langsam: Nach {{s}} s ist der Kipppunkt noch nicht erreicht.",
+          "brake": "Das Hinterrad trägt noch {{share}} % des Gewichts. Bei {{a}} m/s² Verzögerung ist es null.",
+          "brake_never": "Das Hinterrad trägt noch {{share}} % des Gewichts. Abheben kann es hier nicht: Über {{a}} m/s² rutscht vorher das Vorderrad.",
+          "brake_slip": "Das Vorderrad rutscht: Mehr als {{a}} m/s² bremst es allein nicht. Das Hinterrad bleibt am Boden.",
+          "brake_up": "Das Hinterrad hebt ab. Bleibt die Bremse so, ist nach {{s}} s der Kipppunkt erreicht.",
+          "brake_slow": "Das Hinterrad hebt ab, aber langsam: Nach {{s}} s ist der Kipppunkt noch nicht erreicht.",
+          "slip_too": "Der Reifen rutscht dabei und gibt nur {{a}} m/s² weiter."
+        }
+      },
+      "sweet": {
+        "trick": "Die Strasse schiebt ganz unten am Hinterreifen. Die Masse, die schneller werden soll, sitzt weiter oben. Der Schub unten und die träge Masse oben drehen das Motorrad nach hinten, und dagegen hält nur sein Gewicht.",
+        "pull": "Man kann es an einem einzigen Pfeil ablesen. Nehmen Sie das Gewicht, das nach unten zieht, und die Trägheit, die beim Gasgeben nach hinten zieht, zusammen: Das ergibt einen schrägen Zug. Solange er zwischen den Rädern auf die Strasse trifft, bleiben beide am Boden. Trifft er genau unter das Hinterrad, trägt das Vorderrad nichts mehr.",
+        "foot": "So weit vor dem Hinterrad trifft der schräge Zug auf die Strasse. Ohne Gas ist es der Abstand b, mit jedem bisschen Gas weniger, und bei null hebt das Vorderrad ab.",
+        "after": "Danach wird es heikel. Ist das Rad einmal oben, liegt der Schwerpunkt höher und weiter hinten, und schon weniger Gas würde es dort halten. Wer das Gas so lässt, kippt darum immer schneller. Am Kipppunkt steht der Schwerpunkt genau über dem Hinterrad, und es bräuchte gar kein Gas mehr."
+      },
+      "model": {
+        "intro": "Zwei Räder tragen das Gewicht, und die Strasse schiebt am Hinterrad. Rechnet man die Drehung um die Stelle, an der ein Reifen aufsteht, bleibt nur die Last des anderen Rads übrig.",
+        "loads": "Die Last vorne und hinten. Beide zusammen sind das ganze Gewicht. Was vorne verschwindet, kommt hinten dazu: je Schub a die Menge m·a·h/L. Beim Bremsen ist a negativ, und alles läuft umgekehrt.",
+        "load_numbers": "Mit den Werten vom Anfang trägt im Stand jedes Rad 1177 N. Bei 5 m/s² sind es vorne noch 577 N und hinten 1777 N.",
+        "limits": "Bei der ersten Beschleunigung trägt das Vorderrad nichts mehr, bei der zweiten Verzögerung das Hinterrad. Die Masse kommt in keiner der beiden vor.",
+        "limit_numbers": "Unser Schwerpunkt liegt 70 cm vor dem Hinterrad und 70 cm hoch, das ergibt 1.00 g. Rückt er 10 cm nach hinten, genügen 0.86 g. Bei einem aufrechten Velo liegt er nach Wikipedia etwa 60 cm hinter dem Vorderrad und 120 cm hoch: Beim Bremsen hebt das Hinterrad dann schon bei 0.5 g ab.",
+        "measured": "Gemessen hat es ein Prüfbüro an drei Sportmotorrädern, vorne gebremst bis zum Überschlag: im Mittel 0.80 bis 0.86 g. Unser Motorrad käme auf 1.00 g. Wo der Schwerpunkt der drei lag, steht in der Zusammenfassung nicht, und unserer ist angenommen.",
+        "grip_intro": "Damit das Rad steigt, muss die Strasse den Schub auch aufnehmen. Ein Reifen schiebt höchstens mit μ mal seiner Last.",
+        "grip": "So stark kann der Hinterreifen beschleunigen, solange beide Räder am Boden sind. Je mehr Last nach hinten wandert, desto mehr hält er. Ist μ mindestens so gross wie b/h, hebt das Vorderrad ab, bevor das Hinterrad durchdreht.",
+        "grip_numbers": "Unser Motorrad braucht dafür einen Griff von mindestens 1.0. Wikipedia nennt für Gummi auf trockenem Asphalt oft 0.5 bis 0.8. Mit 0.8 wären nur 6.5 m/s² möglich, und das Vorderrad bliebe unten. Lange und tiefe Maschinen rutschen darum eher, als dass ein Rad abhebt.",
+        "power": "Die Leistung, die das Abheben mindestens braucht. Sie wächst mit dem Tempo: Darum gelingt es langsam leichter als schnell. Der Fahrtwind ist nicht mitgerechnet.",
+        "power_numbers": "Unser Motorrad braucht bei 50 km/h 32.7 kW, bei 100 km/h das Doppelte.",
+        "countersteer": "Wie ein Motorrad in die Kurve kommt, zeigt"
+      },
+      "computed": {
+        "system": "Nach dem Abheben dreht sich das Motorrad als steifer Körper um die Stelle, an der das andere Rad aufsteht.",
+        "turn": "Der Schub dreht das Motorrad auf, das Gewicht dreht es zurück. Mit jedem Grad wird der Hebel des Schubs länger und jener des Gewichts kürzer.",
+        "turn_numbers": "Bei 11 m/s² ist unser Motorrad nach 0.99 s am Kipppunkt, 45° hoch, und dreht sich dort mit 161 Grad pro Sekunde.",
+        "hold": "Dieses Gas hielte das Rad beim Winkel θ in der Schwebe. Am Boden ist es die Grenze zum Abheben, am Kipppunkt null.",
+        "cartpole": "Ein Wagen, der einen Stab aufrecht hält, löst dieselbe Aufgabe:",
+        "solved": "Die Lasten und Grenzen sind Formeln. Die Drehung rechnet die Seite in Schritten von 1 ms mit dem Runge-Kutta-Verfahren, bis zum Kipppunkt, höchstens 3 s lang. Gebremst wird aus 90 km/h, und nur mit der Vorderbremse.",
+        "assumed": "Aus einem veröffentlichten Rechenmodell für Rennmotorräder stammen die Masse von 240 kg und die Trägheit gegen das Kippen. Der Radstand von 1.4 m ist der eines Sportmotorrads. Angenommen sind die Lage des Schwerpunkts und der Griff, beim Velo auch Masse und Radstand, und alles an der langen, tiefen Maschine.",
+        "left_out": "Weggelassen sind die Federung, der Zug der Kette, der Fahrtwind und die Bewegungen des Fahrers. Auch dass die Räder selbst schneller drehen müssen, fehlt: Es hebt das Vorderrad ein wenig früher. Und die Last, die das Hochdrehen am Reifen ändert, zählt beim Griff nicht mit."
+      },
+      "symbols": {
+        "Nf": "Last auf dem Vorderrad",
+        "Nr": "Last auf dem Hinterrad",
+        "m": "Masse mit Fahrer",
+        "a": "Beschleunigung, beim Bremsen negativ",
+        "g": "Fallbeschleunigung, 9.80665 m/s²",
+        "L": "Radstand",
+        "b": "Abstand des Schwerpunkts vor dem Hinterrad",
+        "h": "Höhe des Schwerpunkts",
+        "amax": "Beschleunigung, bei der das Vorderrad abhebt",
+        "dmax": "Verzögerung, bei der das Hinterrad abhebt",
+        "amu": "grösste Beschleunigung, die der Hinterreifen weitergibt",
+        "mu": "Griff des Reifens, ohne Einheit",
+        "P": "nötige Leistung",
+        "v": "Tempo",
+        "theta": "Winkel, um den das Motorrad gekippt ist",
+        "phi": "Winkel des Schwerpunkts über der Strasse, vom Hinterrad aus, am Boden",
+        "r": "Abstand des Schwerpunkts von der Stelle, an der der Reifen aufsteht",
+        "k": "Trägheitsradius, 0.5 m: wie weit die Masse um den Schwerpunkt verteilt ist",
+        "ahold": "Gas, das das Rad in der Schwebe hält",
+        "x": "Stelle, wo der schräge Zug die Strasse trifft, vor dem Hinterrad gemessen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelie": {
+          "liftoff": {
+            "title": "Abheben bei 14.7 m/s²",
+            "setting": "Radstand 1.5 m, Schwerpunkt 75 cm vor dem Hinterrad und 50 cm hoch: die Abmessungen eines veröffentlichten Rechenmodells.",
+            "reads": "Die Formel aus Wikipedia, «Wheelie».",
+            "why": "Prüft die Grenze, bei der das Vorderrad nichts mehr trägt."
+          },
+          "transfer": {
+            "title": "Bei 5 m/s² wandern 600 N nach hinten",
+            "setting": "Das Motorrad vom Anfang, Gas 5 m/s².",
+            "reads": "Die Gleichung der Lastverlagerung aus Wikipedia.",
+            "why": "Prüft, wie viel Last das Vorderrad beim Gasgeben verliert."
+          },
+          "bicycle": {
+            "title": "Das aufrechte Velo kippt bei einem halben g",
+            "setting": "Schwerpunkt 60 cm hinter dem Vorderrad und 120 cm hoch.",
+            "reads": "Wikipedia nennt für diese Abmessungen höchstens 0.5 g.",
+            "why": "Prüft die Grenze beim Bremsen, an der das Hinterrad abhebt."
+          },
+          "sliding": {
+            "title": "Beide Räder rutschen: hinten noch 235 N",
+            "setting": "Das Motorrad vom Anfang, gebremst mit 0.8 g; der Regler zeigt −7.8.",
+            "reads": "Die Formel aus Wikipedia für zwei blockierte Räder bei einem Griff von 0.8.",
+            "why": "Prüft die Last auf dem Hinterrad kurz vor der Grenze."
+          },
+          "power": {
+            "title": "32.7 kW für das Abheben bei 50 km/h",
+            "setting": "Das Motorrad vom Anfang.",
+            "reads": "Die kleinste Leistung aus Wikipedia, «Wheelie».",
+            "why": "Prüft die Leistung, die das Abheben mindestens braucht."
+          },
+          "turning": {
+            "title": "Am Kipppunkt mit 2.81 rad/s",
+            "setting": "Das Motorrad vom Anfang, Gas 11 m/s².",
+            "reads": "Die Energie: was Schub und Gewicht bis dorthin geleistet haben.",
+            "why": "Prüft die Drehung, die die Seite Schritt für Schritt rechnet.",
+            "step": "Je Kilogramm leistet der Schub a·b, denn der Schwerpunkt rückt um b nach hinten. Das Gewicht nimmt g·(r − h) weg, denn er steigt um r − h. Was bleibt, ist die Energie der Drehung."
+          }
+        }
+      },
+      "symbols": {
+        "wheelie_a": "Beschleunigung",
+        "wheelie_g": "Fallbeschleunigung",
+        "wheelie_b": "Abstand des Schwerpunkts vor dem Hinterrad",
+        "wheelie_h": "Höhe des Schwerpunkts",
+        "wheelie_L": "Radstand",
+        "wheelie_m": "Masse mit Fahrer",
+        "wheelie_amin": "kleinste Beschleunigung zum Abheben",
+        "wheelie_dN": "Last, die vom Vorderrad aufs Hinterrad wandert",
+        "wheelie_dmax": "grösste Verzögerung vor dem Überschlag",
+        "wheelie_c": "Abstand des Schwerpunkts hinter dem Vorderrad",
+        "wheelie_Nr": "Last auf dem Hinterrad",
+        "wheelie_mu": "Griff der Reifen",
+        "wheelie_P": "kleinste nötige Leistung",
+        "wheelie_v": "Tempo",
+        "wheelie_omega": "Drehgeschwindigkeit am Kipppunkt",
+        "wheelie_k": "Trägheitsradius",
+        "wheelie_r": "Abstand des Schwerpunkts von der Aufstandsstelle des Hinterrads"
+      }
+    }
+  }
+}

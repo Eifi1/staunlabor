@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bankedcurve": {
+      "at": {
+        "road": "En la salida de una autopista, en un circuito o en una vía de tren, la curva suele estar inclinada: por fuera es más alta que por dentro. A una velocidad determinada, en el modelo, se pasaría incluso sin agarre.",
+        "here": "Aquí la carretera está inclinada 15°, mucho más de lo habitual, y resbala casi como el hielo. Busque la velocidad que encaja. Después vaya más rápido y más despacio hasta que el coche resbale."
+      },
+      "view_road": "Carretera y coche vistos por detrás, con el centro de la curva a la izquierda",
+      "view_bend": "La curva desde arriba, con el coche en la carretera",
+      "view_chart": "El agarre necesario según la velocidad",
+      "view_trick": "Dos coches abiertos con una plomada, en carretera plana y en carretera inclinada",
+      "legend": {
+        "middle": "← hacia el centro de la curva",
+        "load": "carga: a {{deg}}° de la vertical",
+        "limit": "el agarre aguanta hasta {{deg}}° de desvío",
+        "square": "perpendicular a la carretera: {{deg}}°"
+      },
+      "play": {
+        "title": "Tomar la curva",
+        "hint": "Ajuste velocidad, inclinación, radio y agarre. La carga es el peso y el tirón hacia fuera juntos, tal como se sienten en el coche.",
+        "fit": "Velocidad que encaja",
+        "flat": "Carretera plana",
+        "caption": "La flecha solo muestra la dirección de la carga. Mientras siga dentro del abanico de color, los neumáticos aguantan. Si el coche resbala, se queda en el borde de la carretera. Tras cada cambio vuelve a empezar en el centro.",
+        "bend_caption": "Desde arriba, a escala y a la velocidad elegida: el coche está quieto y la carretera pasa.",
+        "speed": "Velocidad",
+        "speed_hint": "Es la misma en toda la curva.",
+        "bank": "Inclinación de la carretera",
+        "bank_hint": "Cuánto baja la carretera hacia el centro de la curva. Las carreteras normales apenas pasan de 5°; los velódromos cortos llegan a unos 45°.",
+        "radius": "Radio de la curva",
+        "radius_hint": "Pequeño significa cerrada. La curva de tren del ejemplo de más abajo tiene 1746 m.",
+        "grip": "Agarre de los neumáticos",
+        "grip_hint": "Cuánto rozamiento saca un neumático de su presión sobre la carretera. Un manual da 1,0 para goma sobre hormigón seco, 0,7 sobre mojado y 0,1 para zapatos sobre hielo.",
+        "neutral": "Velocidad ideal",
+        "needed": "Agarre necesario",
+        "slowest": "Aguanta desde",
+        "fastest": "Aguanta hasta",
+        "lean": "Carga respecto a la vertical",
+        "felt": "Carga sobre los ocupantes",
+        "felt_note": "1 g es el propio peso",
+        "status": {
+          "slips_out": "Demasiado rápido: el coche resbala hacia fuera y llega al borde en {{edge}} s. Mantendría su trazado hasta {{fastest}} km/h.",
+          "slips_in": "Demasiado lento para esta pendiente: el coche resbala hacia dentro y llega al borde en {{edge}} s. Mantendría su trazado desde {{slowest}} km/h.",
+          "fits": "Encaja: la carga aprieta de lleno contra la carretera. Hacia los lados los neumáticos no necesitan prácticamente agarre.",
+          "flat": "El coche se mantiene, pero solo gracias a los neumáticos: la carretera plana no ayuda. Necesita un agarre de {{needed}} y tiene {{grip}}.",
+          "faster": "El coche se mantiene. Va más rápido que los {{neutral}} km/h que encajan, por eso la carga tira hacia fuera. Necesita un agarre de {{needed}} y tiene {{grip}}.",
+          "slower": "El coche se mantiene. Va más lento que los {{neutral}} km/h que encajan, por eso la carga tira hacia dentro. Necesita un agarre de {{needed}} y tiene {{grip}}."
+        }
+      },
+      "chart": {
+        "axis": "velocidad en km/h",
+        "needed": "agarre necesario",
+        "there": "agarre disponible: {{grip}}",
+        "caption": "En las zonas grises el coche resbala. Donde la línea toca el cero, la velocidad encaja. El punto es su viaje; si necesita más agarre que 1, queda en el borde superior."
+      },
+      "model": {
+        "answer": "En una curva algo tira hacia fuera, y más cuanto más rápido se va. Una carretera inclinada absorbe ese tirón: ella misma empuja el coche un poco hacia el centro de la curva. Así los neumáticos tienen menos que sujetar.",
+        "load_intro": "En el coche se sienten dos cosas a la vez, el peso hacia abajo y el tirón hacia fuera. Juntos forman una carga que apunta en oblicuo, hacia abajo y hacia fuera.",
+        "load": "Cuánto se inclina la carga depende solo de la velocidad y del radio. El doble de velocidad tira hacia fuera cuatro veces más.",
+        "neutral": "Si la carretera está justo perpendicular a la carga, α es igual a θ. Entonces todo aprieta de lleno contra el firme y nada tira hacia un lado. De ahí sale la velocidad que encaja.",
+        "grip": "A cualquier otra velocidad, la carga vista desde la carretera apunta algo hacia un lado. Eso lo tienen que sujetar los neumáticos, y no pueden más que su agarre.",
+        "limits": "El agarre permite que la carga se desvíe un ángulo φ cuya tangente es μ. De ahí salen la velocidad más alta y la más baja. Si φ es mayor que la inclinación, un coche parado tampoco se mueve.",
+        "numbers": "Con 100 m de radio y 15° de inclinación encajan 58 km/h. Con un agarre de 0,1 el coche mantiene su trazado de 45,6 a 69,3 km/h. En carretera plana, el mismo agarre solo bastaría hasta 35,6 km/h. A 80 km/h resbala hasta el borde exterior en 2,1 s; parado, hasta el interior en 1,8 s.",
+        "road": "Las carreteras corrientes son mucho más planas. En Alemania, según Wikipedia, la inclinación puede subir en las curvas hasta un 8 %, es decir, 4,6°. En una curva de 200 m eso encaja en el modelo solo con 45 km/h. A 80 km/h los neumáticos necesitan un agarre de 0,17 en vez de 0,25 en carretera plana: la inclinación les quita un tercio. A cambio, con un 8 % un coche parado se queda quieto incluso con un agarre de 0,1; con 15°, no.",
+        "rail": "En el tren, el carril exterior está más alto. Un ejemplo de Wikipedia: con 1746 m de radio y 152 mm de diferencia de altura encajan 150 km/h. Para 201 km/h faltarían 119 mm. Los trenes más rápidos aprietan más contra el carril exterior y los más lentos contra el interior, así que la altura es un compromiso.",
+        "track": "Los velódromos de 250 m tienen curvas de 19 a 25 m de radio, inclinadas unos 45°. En el modelo encajan con 49 a 56 km/h. Una regla práctica da de 40 a 50 km/h como la velocidad a la que los ciclistas van perpendiculares a la pista.",
+        "real": "El manual no da el agarre de un neumático sobre hielo, y no encontramos ninguna medición de un coche en una curva inclinada. Esto es un modelo, no un consejo de conducción.",
+        "lean": "Quien va sobre dos ruedas se inclina él mismo:",
+        "wall": "Donde la carretera está del todo vertical:"
+      },
+      "computed": {
+        "closed": "Aquí todo son fórmulas cerradas, sin pasos de tiempo. Solo cuando el agarre no basta aparece un movimiento: el resto de la carga acelera el coche hacia un lado.",
+        "slip": "La primera parte del paréntesis tira hacia un lado, la segunda es el rozamiento que se opone. La aceleración y 2,5 m de camino dan el tiempo hasta el borde.",
+        "assumed": "Se supone una carretera de 7 m de ancho con el coche en el centro y neumáticos que agarran igual resbalando que sujetando. Mientras el coche resbala, velocidad, dirección y radio siguen como estaban.",
+        "left_out": "Sin calcular: que un vehículo alto puede volcar, la carga distinta de las ruedas, la suspensión, el agarre que gastan motor y frenos, el aire y el paso de la recta a la curva."
+      },
+      "sweet": {
+        "trick": "Imagine una plomada colgada en el coche. Muestra hacia dónde tira la carga. En carretera plana cuelga torcida en la curva, y los neumáticos tienen que sujetar eso. En la carretera inclinada, a la velocidad que encaja, cuelga recta respecto al suelo del coche, como si estuviera parado.",
+        "flat": "plana",
+        "tilted": "inclinada",
+        "needs": "agarre necesario: {{grip}}",
+        "caption": "La misma curva de 100 m, dos veces a 58 km/h. A la izquierda la carretera es plana; a la derecha está inclinada 15°.",
+        "mass": "La masa no importa. Un coche pesado sufre un tirón mayor hacia fuera, pero también aprieta contra la carretera en la misma proporción. Por eso, en el modelo, una inclinación sirve igual para un camión que para un coche pequeño, siempre que vayan a la misma velocidad."
+      },
+      "symbols": {
+        "alpha": "ángulo entre la carga y la vertical",
+        "theta": "inclinación de la carretera",
+        "v": "velocidad",
+        "r": "radio de la curva",
+        "g": "aceleración de la gravedad, 9,81",
+        "v0": "velocidad que encaja",
+        "mu0": "agarre necesario",
+        "mu": "agarre de los neumáticos, el coeficiente de rozamiento",
+        "vmax": "velocidad más alta que aguanta",
+        "vmin": "velocidad más baja que aguanta",
+        "phi": "ángulo que permite el agarre",
+        "a": "aceleración hacia un lado",
+        "n": "carga dividida por el peso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bankedcurve": {
+          "highway": {
+            "title": "La curva de autopista",
+            "setting": "105 km/h con 1200 m de radio.",
+            "reads": "El manual da 4,14°.",
+            "why": "Comprueba qué inclinación encaja con velocidad y radio. El libro calcula con g = 9,80."
+          },
+          "timid": {
+            "title": "Muy despacio en la pendiente",
+            "setting": "20 km/h con 100 m de radio y 15° de inclinación.",
+            "reads": "El manual da un agarre de al menos 0,234.",
+            "why": "Comprueba el agarre que necesita un coche demasiado lento."
+          },
+          "train": {
+            "title": "La curva del tren",
+            "setting": "1746,4 m de radio, 152,4 mm de altura en 1511,3 mm de ancho.",
+            "reads": "La fuente da 149,99 km/h.",
+            "why": "Comprueba la velocidad que encaja."
+          },
+          "deficiency": {
+            "title": "El tren más rápido",
+            "setting": "201,17 km/h en la misma curva.",
+            "reads": "La fuente da 118,7 mm.",
+            "why": "Comprueba cuánto se inclina la carga: eso más alto tendría que estar el carril exterior para que encajara."
+          },
+          "fastest": {
+            "title": "La velocidad más alta",
+            "setting": "100 m de radio, 15° de inclinación, agarre de 0,1.",
+            "reads": "Calculado a mano: 69,32 km/h.",
+            "why": "Comprueba el límite superior.",
+            "step": "El empuje de la carretera sale de que hacia arriba y hacia abajo todo se compensa, con el rozamiento al máximo. Después se acota la velocidad por mitades hasta que empuje y rozamiento juntos dan justo el giro."
+          },
+          "slip": {
+            "title": "El resbalón",
+            "setting": "80 km/h en la misma curva.",
+            "reads": "Calculado a mano: 2,08 s para 2,5 m.",
+            "why": "Comprueba cuánto tarda el coche en llegar al borde.",
+            "step": "El tirón hacia fuera, el peso y el rozamiento a lo largo de la carretera dan la aceleración. Con ella se suman velocidad y camino en pasos de una diezmilésima de segundo hasta llegar a 2,5 m."
+          }
+        }
+      },
+      "symbols": {
+        "bankedcurve_theta": "inclinación de la carretera o de la vía",
+        "bankedcurve_alpha": "ángulo entre la carga y la vertical",
+        "bankedcurve_v": "velocidad",
+        "bankedcurve_r": "radio de la curva",
+        "bankedcurve_g": "aceleración de la gravedad, 9,81",
+        "bankedcurve_mu": "agarre de los neumáticos, el coeficiente de rozamiento",
+        "bankedcurve_h": "diferencia de altura entre los dos carriles",
+        "bankedcurve_w": "ancho en el que se mide",
+        "bankedcurve_dh": "diferencia de altura que falta",
+        "bankedcurve_n": "empuje de la carretera por kilogramo",
+        "bankedcurve_q": "tirón hacia fuera por kilogramo",
+        "bankedcurve_a": "aceleración hacia un lado",
+        "bankedcurve_s": "camino hacia un lado",
+        "bankedcurve_t": "tiempo"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "coolroof": {
+      "at": {
+        "roof": "Un techo plano está a pleno sol de mediodía, pintado con una pintura especialmente blanca. En experimentos, superficies así se mantuvieron más frías que el aire de alrededor, sin electricidad y sin agua.",
+        "page": "Aquí usted pinta el techo y elige el tiempo. Las flechas muestran qué luz y qué calor llegan y se van. La página calcula con cielo despejado."
+      },
+      "view_scene": "Un techo plano; encima, flechas para el sol, el reflejo, el cielo, el techo y el aire; debajo, las temperaturas",
+      "view_day": "La temperatura del techo durante las 24 horas del día",
+      "view_spectrum": "Lo que el techo irradia en cada longitud de onda y lo que el cielo devuelve",
+      "scene": {
+        "sun": "sol",
+        "back": "reflejado",
+        "sky": "cielo",
+        "roof": "techo",
+        "air": "aire",
+        "surface": "Techo: {{celsius}}",
+        "outside": "Aire: {{celsius}}",
+        "clock": "{{clock}} h"
+      },
+      "chart": {
+        "celsius": "Temperatura, °C",
+        "hour": "Hora del día",
+        "sends": "El techo irradia (W/m² por µm)",
+        "back": "El cielo devuelve",
+        "gap": "Sale por la ventana: {{power}}",
+        "wavelength": "Longitud de onda, µm"
+      },
+      "play": {
+        "title": "Pinte el techo",
+        "hint": "Cambie la pintura y deje pasar el día. Después busque cuánta luz solar debe devolver el techo para seguir más frío que el aire a mediodía.",
+        "caption": "Todo en W/m². Cuanto más ancha la flecha, más potencia. El techo está dibujado tan claro como refleja.",
+        "chart_caption": "Intenso: su techo. Tenue: un techo con pintura blanca corriente. A rayas: el aire, aquí igual de cálido todo el día. Por encima de 100 °C las líneas se cortan.",
+        "paint": "Pintura",
+        "special": "Ultrablanca",
+        "ordinary": "Blanca",
+        "black": "Negra",
+        "reflects": "Luz solar reflejada",
+        "reflects_hint": "La parte del sol que el techo devuelve, incluida la invisible. La pintura ultrablanca logra un 98,1 %, una blanca corriente aquí un 71 %.",
+        "emits": "Radiación térmica del techo",
+        "emits_hint": "En comparación con un cuerpo negro, que es el que más irradia. Las pinturas irradian casi igual de bien, blancas o negras; el metal desnudo apenas irradia.",
+        "noon_w_m2": "Sol a mediodía",
+        "noon_w_m2_hint": "Lo que cae a mediodía sobre cada metro cuadrado. En un día claro pueden ser 1000 W/m². A las 6 y a las 18 h aquí es cero.",
+        "air_c": "Aire",
+        "air_c_hint": "La temperatura del aire, en el modelo la misma todo el día.",
+        "humidity_pct": "Humedad del aire",
+        "humidity_pct_hint": "El vapor de agua devuelve calor al techo por radiación. Cuanto más hay en el aire, más se cierra la ventana.",
+        "wind_m_s": "Viento",
+        "wind_m_s_hint": "El viento acerca el techo a la temperatura del aire, tanto desde arriba como desde abajo.",
+        "hour": "Hora",
+        "hour_hint": "12 es mediodía, 0 y 24 son medianoche.",
+        "film": "Lámina fina encima",
+        "film_hint": "Una lámina de polietileno deja pasar la radiación térmica y frena el viento. Así se mide en muchos experimentos.",
+        "apart": "Techo respecto al aire",
+        "apart_beyond": "techo a más de 100 °C",
+        "absorbed": "Sol absorbido",
+        "through": "Por la ventana, a la temperatura del aire",
+        "least": "Mínimo de sol que debe reflejar",
+        "least_any": "cualquier techo queda más frío",
+        "sky": "Cielo comparado con el negro",
+        "dew": "Punto de rocío",
+        "status": {
+          "beyond": "El techo está a más de 100 °C. Tan por encima de la temperatura del aire, los números de esta página no están comprobados.",
+          "same": "El techo está a la misma temperatura que el aire.",
+          "day": "Al sol y, aun así, más frío que el aire: {{apart}} grados.",
+          "night": "Sin sol, el techo está más frío que el aire: {{apart}} grados.",
+          "warmer": "Gana el sol: el techo está más caliente que el aire, {{apart}} grados.",
+          "dew": "Por debajo del punto de rocío de {{dew}} se cubriría de rocío; ese calor falta en el modelo."
+        }
+      },
+      "model": {
+        "intro": "El techo se calcula como una piel fina, aislada por debajo. Toma la temperatura a la que sale tanto como entra.",
+        "balance": "A la izquierda, lo que entra: la luz solar no reflejada, la radiación térmica del cielo y, si el techo está más frío, calor del aire. A la derecha, lo que el techo irradia.",
+        "numbers": "En el techo ultrablanco de esta página, a mediodía son 19,0 + 371,5 + 41,7 = 432,2 W/m². Eso irradia a 26,1 °C, y el aire está a 30 °C.",
+        "sky": "Esto irradia el cielo despejado, comparado con un cuerpo negro a la temperatura del aire. La fórmula está ajustada a mediciones diurnas.",
+        "damp": "A 30 °C y 40 % de humedad, el punto de rocío está en 14,9 °C y el cielo irradia un 82 % de lo que irradia un cuerpo negro. El 18 % que falta es toda la ganancia del techo.",
+        "least": "Si se pone el techo a la temperatura del aire, el aire desaparece del cálculo. Queda cuánta luz solar debe reflejar como mínimo.",
+        "wind": "Con este tiempo es un 91,7 %. El viento no está en la fórmula: puede reducir la diferencia, pero nunca convertir un techo más frío en uno más caliente."
+      },
+      "computed": {
+        "solve": "La temperatura aparece en el balance una vez tal cual y otra a la cuarta potencia. La página la busca dividiendo por la mitad: comprueba 60 veces si todavía entra más de lo que sale. No hacen falta pasos de tiempo, porque en el modelo el techo fino sigue al sol al instante.",
+        "air": "El calor del aire por cada grado: (1) en la superficie abierta, (2) bajo la lámina. Los valores valen para una placa de 0,58 m de lado y hasta 8 m/s de viento; un techo grande puede diferir.",
+        "day": "El día está dibujado, no medido: el sol sube desde las 6 h como medio arco de seno y se pone a las 18 h. El aire y la humedad no cambian, y la fórmula del cielo diurno se usa aquí también de noche.",
+        "measured": "En Boulder (EE. UU.) se midió cuánto cede un revestimiento refrigerante a 20 °C. La curva a través de las mediciones da 60 W/m² de día y 98 W/m² de noche. El modelo llega a 63 y 105 W/m²; la humedad para ello se estimó a partir del vapor de agua medido.",
+        "compared": "En un experimento de 2018, una capa de sulfato de bario se mantuvo 4,5 °C por debajo de la temperatura del aire con 907 W/m² de sol; la pintura blanca corriente estaba 6,8 °C por encima. Se midió en una caja aislada bajo una lámina, con otro tiempo que aquí. En Hong Kong, con tiempo húmedo y nublado, un refrigerador no enfrió nada durante el día.",
+        "left_out": "Se han omitido las nubes (bajo una capa densa y baja no queda casi nada de la ganancia), el rocío, la suciedad sobre la pintura, las casas y los árboles delante del cielo y el calor de la casa. El modelo supone además que la pintura irradia igual de bien en todas las longitudes de onda de la radiación térmica."
+      },
+      "sweet": {
+        "answer": "Sí, si hace dos cosas a la vez: devolver casi toda la luz solar e irradiar calor con fuerza. El aire deja salir al frío espacio parte de la radiación térmica de entre 8 y 13 µm de longitud de onda. Por esa ventana el techo pierde más de lo que le trae el sol.",
+        "caption": "Su techo, imaginado a la temperatura del aire. Fuera de la ventana, el cielo devuelve lo mismo. Está simplificado: en realidad la ventana no tiene bordes tan nítidos.",
+        "both": "En el techo ultrablanco de esta página, a la temperatura del aire salen 83 W/m² por la ventana y del sol se quedan 19. La pintura blanca corriente irradia casi igual de bien, pero retiene 290 W/m² de sol y en el modelo se pone 12,4 grados más caliente que el aire. Una superficie que refleja igual de bien, pero irradia solo un 5 % de lo que irradia un cuerpo negro, también se calienta más que el aire, 1,3 grados.",
+        "wind": "El aire húmedo cierra la ventana: con un 80 % de humedad en vez de un 40 %, la ventaja se reduce en el modelo de 3,9 a 2,0 grados. Un viento fuerte de 8 m/s convierte 3,9 grados en 1,9; la lámina fina, en 6,2.",
+        "greenhouse": "Por qué el aire retiene normalmente tanto calor:",
+        "clay": "Y cómo enfría el agua sin electricidad:"
+      },
+      "symbols": {
+        "T": "la temperatura del techo",
+        "Ta": "la temperatura del aire",
+        "R": "la parte reflejada de la luz solar",
+        "eps": "cuánto irradia el techo, comparado con un cuerpo negro",
+        "sky": "cuánto irradia el cielo, comparado con un cuerpo negro",
+        "G": "el sol sobre el techo",
+        "sigma": "la constante de Stefan-Boltzmann, 5,67·10⁻⁸",
+        "h": "el calor del aire por cada grado de diferencia",
+        "Rmin": "la parte que el techo debe reflejar como mínimo",
+        "Td": "el punto de rocío del aire",
+        "v": "la velocidad del viento"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolroof_T": "la temperatura del techo",
+        "coolroof_Ta": "la temperatura del aire",
+        "coolroof_R": "la parte reflejada de la luz solar",
+        "coolroof_eps": "cuánto irradia el techo, comparado con un cuerpo negro",
+        "coolroof_sky": "cuánto irradia el cielo, comparado con un cuerpo negro",
+        "coolroof_G": "el sol sobre el techo",
+        "coolroof_sigma": "la constante de Stefan-Boltzmann, 5,67·10⁻⁸",
+        "coolroof_h": "el calor del aire por cada grado de diferencia",
+        "coolroof_Rmin": "la parte que el techo debe reflejar como mínimo",
+        "coolroof_P": "lo que queda para enfriar a la temperatura del aire",
+        "coolroof_f": "la parte de la ventana en la radiación de un cuerpo negro",
+        "coolroof_B": "la ley de Planck: la radiación en cada longitud de onda",
+        "coolroof_lambda": "la longitud de onda"
+      },
+      "cases": {
+        "coolroof": {
+          "black": {
+            "title": "La superficie negra de referencia: 355,61 K",
+            "setting": "Refleja un 5 %, irradia un 90 %. Sol 1000 W/m², aire 310 K, cielo como un cuerpo negro de 300 K, 12 W/(m²·K) del aire: las condiciones de la norma. La página las reproduce con un 50,9 % de humedad y 1,48 m/s de viento.",
+            "reads": "La temperatura del techo, en kelvin.",
+            "why": "Comprueba todo el balance muy por encima de la temperatura del aire. La norma para techos usa la misma ecuación, y sus autores dan el resultado."
+          },
+          "white": {
+            "title": "La superficie blanca de referencia: 317,76 K",
+            "setting": "Refleja un 80 %, irradia un 90 %. Sol 1000 W/m², aire 310 K, cielo como un cuerpo negro de 300 K, 12 W/(m²·K) del aire: las condiciones de la norma. La página las reproduce con un 50,9 % de humedad y 1,48 m/s de viento.",
+            "reads": "La temperatura del techo, en kelvin.",
+            "why": "Comprueba que ya los techos claros son mucho más fríos que los negros, y que reflejar un 80 % aún no basta: la superficie está 7,8 grados más caliente que el aire."
+          },
+          "day": {
+            "title": "Medido a mediodía en Boulder: 60 W/m²",
+            "setting": "Un revestimiento que refleja un 96 % e irradia un 93 %, a 20 °C y con 700 W/m² de sol. La humedad del 42 % se estimó a partir del vapor de agua medido.",
+            "reads": "Lo que queda para enfriar a la temperatura del aire.",
+            "why": "Compara el modelo con una curva a través de valores medidos. La fórmula del cielo procede de otras mediciones."
+          },
+          "night": {
+            "title": "Medido de noche: 98 W/m²",
+            "setting": "El mismo revestimiento a medianoche, a 20 °C. Las noches eran más secas; la humedad del 27 % también es una estimación.",
+            "reads": "Lo que queda para enfriar a la temperatura del aire.",
+            "why": "Comprueba solo la ventana, sin sol. El modelo queda un 7 % por encima, en parte porque de noche usa la fórmula del cielo diurno."
+          },
+          "least": {
+            "title": "Lo que debe reflejar el techo: 91,7 %",
+            "setting": "El techo ultrablanco a mediodía, aire a 30 °C, humedad del 40 %, sol 1000 W/m².",
+            "reads": "La menor parte con la que no se calienta más que el aire.",
+            "why": "Comprueba la respuesta de la página. También los investigadores del primer experimento de este tipo al sol escriben: incluso una superficie ideal que solo irradia en la ventana debe reflejar más del 90 % de la luz solar.",
+            "step": "Punto de rocío 14,93 °C, así que el cielo irradia 0,727 + 0,0060·14,93 = 0,817. Un cuerpo negro emite 479 W/m² a 30 °C. 0,95 · 0,183 · 479 son unos 83 W/m², un 8,3 % de 1000: tanto sol puede quedarse."
+          },
+          "window": {
+            "title": "La ventana: un 32,5 % de la radiación",
+            "setting": "El techo ultrablanco a mediodía, aire a 30 °C, humedad del 40 %, sol 1000 W/m².",
+            "reads": "La parte entre 8 y 13 µm de la radiación de un cuerpo negro a 30 °C.",
+            "why": "Comprueba el área del diagrama: incluso una ventana abierta del todo dejaría salir algo menos de un tercio.",
+            "step": "La ley de Planck se suma de 8 a 13 µm en 5000 franjas estrechas y se divide por toda la radiación σT⁴. La página usa para ello una serie."
+          }
+        }
+      }
+    }
+  }
+}

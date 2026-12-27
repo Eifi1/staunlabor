@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "overtonesing": {
+      "at": {
+        "voice": "Qualcuno canta una nota grave e la tiene: è il bordone. Sopra fluttua una seconda nota, acuta, chiara come un flauto, che suona una melodia. Tutte e due escono dalla stessa bocca. A Tuva, nel sud della Russia, quest’arte ha una lunga tradizione.",
+        "you": "Qui è Lei a dare forma alla bocca. Alzi e abbassi la punta della lingua, sposti le risonanze oppure faccia partire in alto la piccola melodia. Ogni linea del disegno è un parziale della voce. Se accende il suono, sente ciò che canta il modello."
+      },
+      "view_song": "In alto la bocca e la gola come un tubo con due strettoie, sotto i parziali della voce come linee secondo la frequenza",
+      "view_notes": "I parziali da 2 a 16 come punti sopra i tasti di un’ottava, pochi in basso, molti in alto",
+      "scene": {
+        "uvula": "ugola",
+        "tip": "punta della lingua",
+        "folds": "corde vocali",
+        "lips": "labbra",
+        "drone": "bordone",
+        "melody": "parziale {{partial}}"
+      },
+      "chart": {
+        "notes": "do re mi fa sol la si do"
+      },
+      "play": {
+        "title": "Dia forma alla bocca",
+        "hint": "Che cosa ne pensa: dove devono andare le risonanze perché esca una seconda nota?",
+        "vowel": "Canto normale",
+        "two": "Due note",
+        "miss": "In mezzo",
+        "caption": "In alto la bocca e la gola, distese in linea retta: uno schizzo, le strettoie non sono calcolate. In basso ogni parziale come linea; la curva mostra ciò che la bocca lascerebbe passare in ogni punto. Ciò che è più debole di −46 dB manca nel disegno.",
+        "tight": "Punta della lingua alzata",
+        "tight_hint": "Allo 0 % la seconda e la terza risonanza stanno come nel canto normale, al 100 % una sull’altra.",
+        "target": "Incontro delle risonanze",
+        "target_hint": "I segni stanno ai parziali 8, 9, 10, 12 e 13. Con la punta della lingua abbassata questo cursore non cambia nulla.",
+        "pitch": "Bordone",
+        "pitch_hint": "La nota grave tenuta. I tre cantanti misurati tenevano circa 140 a 164 Hz.",
+        "melody_tile": "Parziale acuto più forte",
+        "melody_note": "numero {{partial}}, cercato da 700 Hz in su",
+        "lead_tile": "Sopra il vicino più forte",
+        "lead_note": "da 15 dB conta qui come seconda nota",
+        "drone_tile": "Sopra il parziale più grave",
+        "drone_note": "il bordone stesso",
+        "off_tile": "Distanza dal tasto",
+        "off_note": "{{key}} semitoni sopra il bordone; 100 ct sono un semitono",
+        "status": {
+          "two": "Due note: il parziale {{partial}} supera di {{lead}} dB il suo vicino più forte e fluttua sopra il bordone.",
+          "miss": "Nessuna seconda nota: il parziale {{partial}} supera il suo vicino più forte di soli {{lead}} dB. Qui conta da 15 dB in su.",
+          "vowel": "Una vocale, una nota: le due risonanze sono distanti almeno quanto due parziali."
+        },
+        "sound_hint": "Prima abbassi il volume. Si sente la voce calcolata, fatta di puri suoni sinusoidali, senza respiro né vibrato. Nulla viene salvato o inviato."
+      },
+      "sweet": {
+        "one": "Ne canta una sola. In ogni nota cantata ci sono molti parziali: il più grave, uno di frequenza doppia, uno di frequenza tripla e così via. Di solito l’udito li fonde in una sola nota. Nel canto difonico la bocca ne mette uno così in risalto che lo si sente da solo.",
+        "lift": "Ci pensano due risonanze della bocca e della gola. Nel canto normale sono distanti e colorano la vocale. Se si incontrano tutte e due su un parziale, agiscono insieme. Nel modello il parziale 8 supera allora di 17,4 dB il suo vicino più forte, cioè 55 volte la potenza. Le corde vocali continuano a vibrare come prima.",
+        "caption": "I parziali come note, un’ottava per riga, sopra i tasti di un pianoforte con il bordone come do. A colori quelli con cui a Tuva si fanno melodie, secondo la voce citata sotto.",
+        "tunes": "Così non si può cantare qualsiasi melodia. Sopra un bordone fisso ci sono solo i suoi multipli. Tra i parziali 2 e 4 ce n’è uno solo, tra 8 e 16 ce ne sono sette. Solo lassù sono abbastanza fitti per una melodia. Secondo la voce «Overtone singing» di Wikipedia in inglese, a Tuva si usano i parziali 6, 8, 9, 10, 12, 13 e a volte 16, e si tralasciano 7 e 11; un’altra voce conta anche il 7 tra le note della melodia. Il parziale 11 cade quasi esattamente tra due tasti del pianoforte. Anche il parziale 13 non va del tutto bene: sta 41 centesimi di semitono sopra un tasto e 59 sotto il successivo."
+      },
+      "model": {
+        "source": "Le corde vocali producono un suono fatto di molti parziali. La bocca e la gola cambiano solo la forza con cui ciascuno esce.",
+        "partials": "Il parziale n vibra n volte più in fretta del bordone.",
+        "measured": "Nel 2020 Christopher Bergevin e altri hanno studiato come tre cantanti di Tuva cantano nello stile sygyt. Sopra i 500 Hz il suono si raccoglieva in una banda stretta da 1,5 a 2 kHz. I parziali subito accanto a quello della melodia erano più deboli di 15 a 35 dB. Il bordone cambiava appena. Per spiegarlo non è servita una seconda sorgente sonora.",
+        "places": "Hanno filmato uno dei cantanti in un apparecchio per la risonanza magnetica. Due punti erano stretti: dietro i denti superiori, dove sta la punta della lingua, e presso l’ugola. Nel loro modello di calcolo la strettoia anteriore avvicina la seconda e la terza risonanza. Quella posteriore stabilisce a quale frequenza: più è stretta, più è bassa.",
+        "together": "Se le due risonanze cadono esattamente su un parziale, ciascuna indebolisce i vicini. I decibel delle due si sommano.",
+        "numbers": "Con un bordone di 150 Hz sono 13 dB e 9 dB, insieme 22 dB. Nessuna delle due arriverebbe qui da sola a 15 dB. Con un bordone grave di 100 Hz, in questo modello non basta più nemmeno la coppia per i parziali da 8 a 16, perché sono troppo fitti: il parziale 8 sporge di soli 9,3 dB.",
+        "hearing": "Perché l’udito prenda il parziale forte per una voce a sé, invece di attribuirlo come al solito al resto del suono, è una domanda aperta. I ricercatori suppongono che aiutino più cose: la banda è molto stretta, comincia all’improvviso e si muove mentre il bordone resta fermo.",
+        "to_vowels": "Come la forma della bocca fissa le risonanze e ne nascono le vocali lo mostra",
+        "to_singersformant": "Anche all’opera le risonanze si avvicinano, lì tre e più in alto:",
+        "to_missingtone": "Che molti parziali si sentano di solito come una sola nota lo mostra",
+        "to_twostreams": "Quando l’udito divide una serie di note in due voci lo mostra"
+      },
+      "computed": {
+        "given": "Il modello ha cinque risonanze. Nel canto normale stanno a 529, 1544, 2438, 3094 e 4236 Hz, come nel modello di calcolo di Bergevin e altri. Le loro larghezze di 50, 70, 110, 250 e 200 Hz sono i valori predefiniti di Dennis Klatt per la voce artificiale.",
+        "level": "Senza le risonanze, la forza del parziale n sarebbe quella del primo divisa per n. Le risonanze lo rafforzano o lo indeboliscono.",
+        "filter": "Gli effetti delle cinque risonanze si moltiplicano. Ciascuna rafforza di più vicino alla propria frequenza.",
+        "way": "Quando la punta della lingua si alza, la seconda e la terza risonanza vanno dritte dalla vocale al punto d’incontro. Questo percorso diritto è una nostra semplificazione.",
+        "rule": "La pagina segnala due note quando il parziale più forte da 700 Hz in su supera di almeno 15 dB entrambi i vicini e le due risonanze sono più vicine tra loro di due parziali. Nei cantanti misurati erano almeno 15 dB. Non è un limite misurato dell’udito.",
+        "against": "Con un bordone di 164 Hz il vicino più forte è più debole di 21 dB nel modello, e questo concorda con la misura. Il secondo parziale verso il basso lo è solo di 29 dB, mentre nei cantanti erano almeno 35 dB: loro filtrano in modo ancora più netto. Nel modello la melodia sta 16 dB sopra il parziale più grave; in una registrazione dell’Università del Nuovo Galles del Sud erano 8 dB.",
+        "left_out": "Non sono nel modello: la forma della bocca, perché i cursori regolano direttamente le risonanze; ciò che le strettoie cambiano nelle altre risonanze; la voce premuta del canto di gola; gli stili con una seconda vibrazione nella laringe, come il kargyraa; la seconda banda stretta da 3 a 3,5 kHz che aveva uno dei cantanti; il vibrato e il respiro."
+      },
+      "symbols": {
+        "n": "numero del parziale",
+        "f0": "frequenza del bordone",
+        "fn": "frequenza del parziale n",
+        "dL": "di quanto il parziale supera i vicini",
+        "B2": "larghezza della seconda risonanza, 70 Hz",
+        "B3": "larghezza della terza risonanza, 110 Hz",
+        "lg": "logaritmo in base 10",
+        "Ln": "forza del parziale n, rispetto al bordone alle corde vocali",
+        "T": "amplificazione della bocca e della gola",
+        "f": "frequenza",
+        "Fk": "frequenza della risonanza k",
+        "bk": "metà larghezza della risonanza k",
+        "rk": "distanza della frequenza dalla risonanza, con metà della sua larghezza",
+        "F23": "frequenza della seconda o della terza risonanza",
+        "a": "quanto è alzata la punta della lingua, da 0 a 1",
+        "F": "punto d’incontro delle risonanze",
+        "Fv": "la loro frequenza nel canto normale",
+        "log2": "logaritmo in base 2",
+        "c": "distanza dal tasto del pianoforte",
+        "j": "unità immaginaria"
+      }
+    },
+    "checks": {
+      "cases": {
+        "overtonesing": {
+          "example": {
+            "title": "Il parziale 12 sta a 1800 Hz",
+            "setting": "Bordone 150 Hz, risonanze a 1800 Hz.",
+            "reads": "Il parziale 12 ha dodici volte la frequenza del bordone.",
+            "why": "Verifica che il modello trovi il parziale su cui stanno le risonanze. Contando male sarebbe quello accanto, 150 Hz più in basso o più in alto."
+          },
+          "octaves": {
+            "title": "Il parziale 8 sta tre ottave più su",
+            "setting": "Bordone 150 Hz, risonanze a 1200 Hz.",
+            "reads": "Da C3 a C6 ci sono 36 semitoni.",
+            "why": "Verifica la conversione dei parziali in note. Ogni raddoppio della frequenza è un’ottava, e 8 è raddoppiato tre volte."
+          },
+          "sixth": {
+            "title": "Il parziale 13 non cade su nessun tasto",
+            "setting": "Bordone 150 Hz, risonanze a 1950 Hz.",
+            "reads": "Il parziale 13 sta 41 centesimi di semitono sopra la sesta minore.",
+            "why": "Verifica la distanza dal tasto più vicino. La tabella arrotonda ai centesimi interi, la pagina calcola 40,5."
+          },
+          "singers": {
+            "title": "Netto come i cantanti misurati",
+            "setting": "Bordone 164 Hz, risonanze a 1640 Hz.",
+            "reads": "Il vicino più forte è più debole di 15 a 35 dB rispetto al parziale della melodia; si confronta con il valore di mezzo.",
+            "why": "Verifica il modello con una misura che non ne fa parte. Con una sola delle due risonanze non si arriverebbe a 15 dB."
+          },
+          "peak": {
+            "title": "Insieme 15 dB sopra la prima risonanza",
+            "setting": "Bordone 150 Hz, risonanze a 1800 Hz.",
+            "reads": "Le risonanze unite rafforzano almeno 15 dB più di ogni altra.",
+            "why": "Verifica le larghezze di Klatt con il modello di calcolo dei ricercatori. La pagina ottiene 14,8 dB, perciò è ammesso il 5 %."
+          },
+          "hand": {
+            "title": "Il parziale 12 contro l’11, ricalcolato",
+            "setting": "Bordone 150 Hz, risonanze a 1800 Hz.",
+            "reads": "Ogni risonanza è una coppia di numeri complessi; se ne moltiplicano i moduli.",
+            "why": "Verifica il vantaggio di 19,9 dB per una seconda via. Un fattore dimenticato in una risonanza si noterebbe.",
+            "step": "Le fonti danno il bordone e il punto d’incontro. Per i parziali 11 e 12, cioè 1650 e 1800 Hz, si forma il prodotto di cinque frazioni complesse e lo si divide per il numero. La differenza in decibel è il vantaggio."
+          }
+        }
+      },
+      "symbols": {
+        "overtonesing_n": "numero del parziale",
+        "overtonesing_f0": "frequenza del bordone",
+        "overtonesing_fn": "frequenza del parziale n",
+        "overtonesing_Ln": "forza del parziale n, rispetto al bordone alle corde vocali",
+        "overtonesing_T": "amplificazione della bocca e della gola",
+        "overtonesing_bk": "metà larghezza della risonanza k",
+        "overtonesing_Fk": "frequenza della risonanza k",
+        "overtonesing_log2": "logaritmo in base 2",
+        "overtonesing_c": "distanza dal tasto del pianoforte",
+        "overtonesing_lg": "logaritmo in base 10",
+        "overtonesing_j": "unità immaginaria"
+      }
+    }
+  }
+}

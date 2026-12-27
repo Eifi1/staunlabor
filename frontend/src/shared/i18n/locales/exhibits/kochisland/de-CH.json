@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "kochisland": {
+      "view_island": "Links eine Briefmarke mit der gezackten Insel in einem gestrichelten Kreis, rechts ihre oberste Spitze unter der Lupe",
+      "view_growth": "Zwei Kurven über zehn Schritte: Das Ufer wächst immer schneller, die Fläche bleibt fast stehen",
+      "view_plant": "Eine verzweigte Pflanze aus lauter gleich langen Strichen",
+      "scene": {
+        "lens": "Lupe: {{width}}",
+        "step": "Schritt {{n}}",
+        "shore": "Ufer"
+      },
+      "growth": {
+        "shore": "Ufer",
+        "area": "Fläche",
+        "times": "So viel Mal so gross wie am Anfang",
+        "steps": "Schritte",
+        "caption": "Nach zehn Schritten ist das Ufer 17.8-mal so lang wie am Anfang, die Fläche 1.6-mal so gross."
+      },
+      "plant": {
+        "caption": "Die Pflanze nach fünf Runden: 1488 gleich lange Striche, gezeichnet nach zwei Regeln."
+      },
+      "at": {
+        "rule": "Zeichnen Sie ein Dreieck mit gleich langen Seiten. Das ist die Insel, die Linie ist ihr Ufer. Nehmen Sie aus jeder Seite das mittlere Drittel heraus und setzen Sie dort eine Zacke auf, deren zwei Seiten so lang sind wie das Drittel. Dann machen Sie dasselbe mit jedem neuen Stück.",
+        "here": "Hier zeichnet der Computer. Das Dreieck hat Seiten von 20 mm, die Briefmarke misst 28 auf 33 mm. Sie bestimmen, wie viele Schritte es sind und wie steil die Zacken stehen."
+      },
+      "play": {
+        "title": "Lassen Sie das Ufer wachsen",
+        "hint": "Machen Sie einzelne Schritte und lassen Sie es dann laufen. Schauen Sie auf die Länge des Ufers und auf den Kreis.",
+        "one": "Ein Schritt",
+        "steps": "Schritte",
+        "steps_hint": "So oft sind Zacken aufgesetzt worden. Bei der Marke ist ein Stück Ufer nicht mehr länger, als ein Atom breit ist.",
+        "bend": "Steilheit der Zacken",
+        "bend_hint": "Bei 60° ist es Kochs Regel. Bei 0° liegt alles flach. Steilere Zacken verlängern das Ufer stärker, und jedes neue Stück ist dann mehr als ein Drittel so lang wie das alte.",
+        "zoom": "Lupe tiefer",
+        "zoom_hint": "Jede Stufe vergrössert die oberste Spitze so stark, dass das nächstkleinere Stück die Lupe füllt.",
+        "caption": "Der gestrichelte Kreis fasst die Insel nach jedem Schritt. Die Lupe zeigt den Ausschnitt im Rahmen, ihre Zahl ist seine Breite. Mehr als fünf Schritte tief wird nicht gezeichnet. Zeigt die Lupe trotz steiler Zacken eine glatte Ecke, reichen die Schritte nicht so tief.",
+        "edge_tile": "Länge des Ufers",
+        "area_tile": "Fläche der Insel",
+        "area_end_tile": "Fläche nach endlos vielen Schritten",
+        "piece_tile": "Ein gerades Stück",
+        "dimension_tile": "Dimension des Ufers",
+        "status": {
+          "start": "Noch ist die Insel ein Dreieck. Ihr Ufer ist {{edge}} lang.",
+          "flat": "Die Zacken liegen flach. Das Ufer bleibt bei {{edge}}, so viele Schritte Sie auch machen.",
+          "drawn": "Schritt {{n}}: Das Ufer ist {{edge}} lang. Jeder Schritt verlängert es um {{growth}} %.",
+          "fine": "Schritt {{n}}: {{edge}} Ufer aus Stücken von {{piece}}. Für die Zeichnung ist das zu fein, für die Lupe nicht.",
+          "atom": "Schritt {{n}}: {{edge}} Ufer. Ein Stück misst noch {{piece}} und ist nicht länger, als ein Atom breit ist. So fein geht es nur in Gedanken."
+        }
+      },
+      "model": {
+        "rule": "Jeder Schritt macht mit jedem geraden Stück dasselbe: Der Anfang und das Ende bleiben, dazwischen kommen zwei gleich lange Stücke als Zacke. Aus einem Stück werden vier.",
+        "shrink": "So viel Mal kleiner sind die neuen Stücke, je nachdem, wie steil die Zacke steht. Bei 60° sind es genau drei Mal.",
+        "more": "Vier Stücke, jedes ein Drittel so lang: Zusammen sind sie ein Drittel länger als vorher. Das geschieht bei jedem Schritt wieder.",
+        "shore": "Das Ufer nach n Schritten. Weil 4 durch k grösser als 1 ist, sobald die Zacken nicht flach liegen, wächst es über jede Grenze.",
+        "numbers": "Aus 60 mm werden nach fünf Schritten 253 mm, zusammengesetzt aus 3072 Stücken. Nach zehn Schritten ist es mehr als ein Meter.",
+        "less": "Die Fläche verhält sich anders. Mit jedem Schritt kommen viermal so viele Zacken dazu, aber jede hat nur ein Neuntel der Fläche. Zusammen bringen sie vier Neuntel von dem, was der Schritt davor gebracht hat. Solche Beiträge ergeben auch dann eine endliche Summe, wenn sie nie aufhören.",
+        "area": "Bei Zacken von 60° wird die Insel am Ende acht Fünftel so gross wie das Dreieck: 277.1 statt 173.2 mm².",
+        "between": "Ein endloses Ufer ist mehr als eine gewöhnliche Linie und doch keine Fläche. Wie viel mehr, sagt die Dimension. Eine glatte Linie hat 1, eine Fläche 2.",
+        "dimension": "Jede der drei Seiten des Ufers besteht am Ende aus vier Kopien ihrer selbst, jede k-mal kleiner. Bei 60° ergibt das 1.262.",
+        "history": "Der schwedische Mathematiker Helge von Koch beschrieb die Regel 1904. Er suchte eine Linie, die nirgends eine Tangente hat, und begann mit einer Strecke statt mit einem Dreieck. Die geschlossene Schneeflocke steht in keiner seiner Arbeiten. Bekannt machten sie Edward Kasner und James Newman 1940 in einem Buch, und schon sie schrieben, dass sie auf eine Briefmarke passt. Im Jahr 2000 druckte die schwedische Post sie wirklich auf Briefmarken."
+      },
+      "computed": {
+        "solved": "Länge und Fläche rechnet die Seite mit den Formeln aus, auch für 80 Schritte. Gezeichnet werden höchstens fünf: Die Stücke sind dann 0.08 mm lang.",
+        "area": "Die Fläche nach endlos vielen Schritten bei beliebiger Steilheit. Der Bruch ist die Summe aller Zacken.",
+        "lens": "Die Lupe zeigt keine vergrösserte Zeichnung. An der Spitze wiederholt sich das Ufer: k-mal vergrössert, sieht es aus wie zuvor, nur mit einem Schritt weniger. Darum genügt es, die Spitze mit den restlichen Schritten neu zu zeichnen.",
+        "left_out": "Weggelassen sind Zacken nach innen, zufällige Zacken und andere Anfangsfiguren. Steiler als 60° ragen die Zacken über den Kreis durch die Ecken des Dreiecks hinaus. Die Seite zeichnet den Kreis dann grösser."
+      },
+      "sweet": {
+        "answer": "Ja, in Gedanken passt sie. Lang werden und Platz brauchen sind zweierlei. Jeder Schritt verlängert das Ufer im gleichen Verhältnis, darum wächst es ohne Ende. Die neuen Zacken werden aber so schnell kleiner, dass sie immer weniger Platz brauchen. Keine ragt je aus dem Kreis.",
+        "real": "In Wirklichkeit ist früher Schluss. Nach 18 Schritten ist ein Stück nicht mehr länger, als ein Atom breit ist, und das Ufer misst 10.6 m. Endlos ist es nur in der Mathematik. Dort wäre es nach 71 Schritten 44 500 km lang, länger als der Äquator.",
+        "word": "Die ganze Form steckt in einer kurzen Regel. Man kann sie als Text schreiben, in dem jedes Zeichen ein Befehl für den Zeichenstift ist.",
+        "koch_rule": "Jeder Strich wird durch vier Striche mit Drehungen dazwischen ersetzt. Für Kochs Insel dreht jedes Zeichen um 60°.",
+        "plant": "Der Biologe Aristid Lindenmayer beschrieb 1968 mit solchen Regeln, wie einfache Lebewesen wachsen. Mit zwei Regeln und einem Winkel von 25° entsteht eine Pflanze. Ihre Form braucht nicht mehr Platz als diese Zeile.",
+        "plant_rule": "X zeichnet nichts, es ist die Knospe: Aus ihr wird ein Trieb mit vier neuen Knospen. Aus jedem Strich werden bei jeder Runde zwei gleich lange hintereinander.",
+        "coastline_link": "Was geschieht, wenn man eine echte Küste misst:",
+        "chaosgame_link": "Auch hier macht eine kurze Regel ein grosses Muster:"
+      },
+      "symbols": {
+        "k": "so viel Mal kleiner sind die neuen Stücke",
+        "alpha": "Steilheit der Zacken",
+        "U": "Länge des Ufers nach n Schritten",
+        "s": "Seite des Dreiecks, hier 20 mm",
+        "n": "Zahl der Schritte",
+        "A0": "Fläche des Dreiecks",
+        "Aend": "Fläche nach endlos vielen Schritten",
+        "D": "Dimension des Ufers",
+        "F": "einen Strich zeichnen",
+        "X": "Knospe, zeichnet nichts",
+        "turn": "nach links drehen, nach rechts drehen",
+        "keep": "Ort merken, zum gemerkten Ort zurück"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kochisland": {
+          "edge": {
+            "title": "Ufer nach fünf Schritten",
+            "setting": "Zacken von 60°, fünf Schritte.",
+            "reads": "Jeder Schritt verlängert das Ufer um ein Drittel.",
+            "why": "Prüft die gezeichnete Linie, Stück für Stück zusammengezählt, gegen die Literatur: 252.8 mm."
+          },
+          "area": {
+            "title": "Fläche nach fünf Schritten",
+            "setting": "Zacken von 60°, fünf Schritte.",
+            "reads": "Die Fläche nach n Schritten, aus der des Dreiecks.",
+            "why": "Prüft die gezeichnete Fläche gegen die Literatur: 275.3 mm²."
+          },
+          "limit": {
+            "title": "Fläche nach endlos vielen Schritten",
+            "setting": "Zacken von 60°, 80 Schritte.",
+            "reads": "Acht Fünftel der Fläche des Dreiecks.",
+            "why": "Prüft, dass die Fläche zur Ruhe kommt: 277.1 mm². Nach 80 Schritten ist kein Unterschied mehr zu sehen."
+          },
+          "dimension": {
+            "title": "Dimension des Ufers",
+            "setting": "Zacken von 60°.",
+            "reads": "Vier Kopien, jede dreimal kleiner.",
+            "why": "Prüft die Dimension gegen die Literatur: 1.262."
+          },
+          "bend": {
+            "title": "Flachere Zacken",
+            "setting": "Zacken von 45°, an der Spitze also 90°.",
+            "reads": "Dieselbe Rechnung mit dem Winkel an der Spitze.",
+            "why": "Prüft die Dimension bei einem anderen Winkel gegen eine Formel aus der Literatur: 1.129."
+          },
+          "atom": {
+            "title": "Ufer aus Stücken wie Atome",
+            "setting": "Zacken von 60°, 18 Schritte.",
+            "reads": "Zuerst die Zahl der Schritte, aufgerundet, dann das Ufer.",
+            "why": "Prüft, wie lang das Ufer ist, wenn ein Stück nicht mehr länger ist als ein Atom breit: 10 643 mm.",
+            "step": "Die Quellen nennen ein Drittel je Schritt und 0.1 nm für ein Atom. 20 mm sind 200 Millionen Atome. So oft muss man dritteln, bis höchstens eines übrig ist: 17.4-mal, also 18 Schritte. Das setzt man in die Formel für das Ufer ein."
+          }
+        }
+      },
+      "symbols": {
+        "kochisland_U": "Länge des Ufers nach n Schritten",
+        "kochisland_s": "Seite des Dreiecks",
+        "kochisland_n": "Zahl der Schritte",
+        "kochisland_A": "Fläche nach n Schritten",
+        "kochisland_Ainf": "Fläche nach endlos vielen Schritten",
+        "kochisland_D": "Dimension des Ufers",
+        "kochisland_a": "Winkel an der Spitze der Zacke",
+        "kochisland_d": "Breite eines Atoms"
+      }
+    }
+  }
+}

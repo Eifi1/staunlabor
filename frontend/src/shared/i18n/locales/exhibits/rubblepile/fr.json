@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "rubblepile": {
+      "view_scene": "Un astéroïde de gravats vu au-dessus du pôle, avec huit pierres libres à l’équateur",
+      "view_pull": "Deux barres : la gravité à l’équateur et ce qu’il faut à une pierre pour tourner avec le sol",
+      "view_chart": "Durée d’un tour et diamètre de sept astéroïdes, avec la limite pour des gravats sans cohésion",
+      "scene": {
+        "turn": "{{hours}} h par tour",
+        "since": "{{hours}} h écoulées"
+      },
+      "pull": {
+        "gravity": "Gravité à l’équateur",
+        "needed": "Nécessaire pour tourner avec le sol",
+        "caption": "Si la seconde barre est plus longue que la première, la gravité ne peut plus garder une pierre libre sur le cercle du sol."
+      },
+      "chart": {
+        "up": "Durée d’un tour (rapide en haut)",
+        "along": "Diamètre",
+        "loose": "sans cohésion",
+        "glued": "avec 100 Pa",
+        "caption": "Points : de vrais astéroïdes. Anneau : le vôtre. Au-dessus de la ligne pleine, des gravats libres de la densité choisie s’envolent. Avec 100 Pa de cohésion, comme un sol lunaire peu cohésif, la limite est la ligne en tirets. Les deux axes sont logarithmiques."
+      },
+      "at": {
+        "heap": "Beaucoup d’astéroïdes ne sont pas un seul rocher, mais des tas de gravats : les débris d’une collision, rassemblés par leur propre gravité. En voici un, vu au-dessus du pôle. Huit pierres libres sont posées à son équateur.",
+        "turn": "Faites tourner le tas plus vite. À partir de quelle rotation les pierres ne restent-elles plus au sol ? Et est-ce différent si l’astéroïde est plus gros ?"
+      },
+      "play": {
+        "title": "Faire tourner le tas",
+        "hint": "Raccourcissez la durée d’un tour. Après chaque changement, les pierres sont reposées au sol et relâchées.",
+        "known": "De vrais astéroïdes :",
+        "caption": "Une seconde ici représente 20 minutes là-bas. La ligne en tirets est la trajectoire de la pierre colorée. Les pierres sont dessinées bien trop grandes, et le tas garde ici sa forme.",
+        "period": "Durée d’un tour",
+        "period_hint": "Vers la gauche, l’astéroïde tourne plus vite.",
+        "density": "Densité",
+        "density_hint": "Vides entre les pierres compris. Bennu a 1190 kg/m³, l’eau 1000.",
+        "diameter": "Diamètre",
+        "diameter_hint": "Observez quelles valeurs changent avec la taille et lesquelles non.",
+        "barrier_tile": "Tour le plus rapide sans cohésion",
+        "escape_tile": "En dessous, aucune pierre ne revient",
+        "glued_tile": "Tour le plus rapide avec 100 Pa de cohésion",
+        "ground_tile": "Vitesse du sol à l’équateur",
+        "glue_tile": "Cohésion minimale nécessaire",
+        "status": {
+          "stay": "Les pierres libres restent au sol. La gravité vaut {{times}} fois ce qu’il faut.",
+          "rise": "Trop rapide pour des gravats libres : les pierres décollent. Elles s’éloignent jusqu’à {{highest}} rayons du centre et reviennent après {{back}} h.",
+          "gone": "Bien trop rapide pour des gravats libres : les pierres décollent et ne reviennent plus."
+        }
+      },
+      "sweet": {
+        "answer": "Beaucoup de gros astéroïdes sont des tas de gravats que seule leur faible gravité retient. S’ils tournent en moins de deux heures environ, elle ne suffit plus à l’équateur. Les pierres libres décollent et le tas se défait.",
+        "small": "La taille n’y change rien. Un tas deux fois plus gros attire deux fois plus, mais son bord parcourt aussi un cercle deux fois plus grand. Seule compte la densité. Dès que les grains adhèrent entre eux, les petits ont l’avantage : un peu de cohésion leur suffit pour tourner très vite.",
+        "exceptions": "C’est une règle avec des exceptions. 2025 MN45 mesure environ 710 m et fait un tour toutes les 1,88 minute. Ce ne peut pas être un tas sans cohésion. Selon ses découvreurs, il doit être à peu près aussi solide que la roche massive."
+      },
+      "model": {
+        "intro": "Une pierre à l’équateur tourne avec le sol autour du centre. Pour rester sur le cercle, il faut qu’elle soit tirée vers l’intérieur. Si elle est simplement posée, seule la gravité peut le faire.",
+        "barrier": "À gauche, l’attraction d’une boule à sa surface ; à droite, ce que demande le cercle. Le rayon figure des deux côtés et disparaît. Reste la durée minimale d’un tour, qui ne dépend que de la densité.",
+        "barrier_numbers": "À 1000 kg/m³, c’est 3,30 heures ; à 2250, 2,20 ; à 4000, 1,65. Ce qu’on mesure : parmi les astéroïdes de plus de 150 m environ, presque aucun ne tourne en moins de 2,2 heures. Cela convient à des tas que seule leur gravité retient.",
+        "lift": "Tout cela est très doux. Sur le tas de 1 km du début, la gravité est environ 31 000 fois plus faible que sur Terre, et à la limite son sol n’avance qu’à 0,40 m/s. Un satellite juste au-dessus irait aussi vite. Si le tas tourne plus vite, une pierre libre poursuit sa route sur sa propre orbite.",
+        "highest": "Voilà jusqu’où la pierre s’éloigne du centre quand l’astéroïde tourne u fois plus vite qu’à la limite. À partir de 1,41 fois, la racine de deux, plus rien ne la retient. À 2250 kg/m³, c’est un tour en 1,56 heure.",
+        "glue": "Et si les grains adhèrent entre eux ? Imaginez l’astéroïde coupé en deux le long de son axe. La rotation écarte les moitiés, la gravité les rapproche. Ce qui manque, la cohésion doit le fournir sur la coupe.",
+        "cut": "Voilà la traction moyenne que supporte la coupe. Le rayon est au carré : dix fois plus grand demande cent fois plus de cohésion.",
+        "glue_numbers": "L’astéroïde 1950 DA, large de 1,3 km, tourne en 2,12 heures. Avec sa densité estimée à 1700 kg/m³, la limite serait de 2,53. Dans ce modèle, il lui faut au moins 36 Pa. Un calcul plus précis, avec sa vraie forme, trouve 75 à 85 Pa pour le cœur. Avec ces mêmes 36 Pa, un tas de 10 m pourrait faire un tour toutes les 1,8 minute. À 2025 MN45, compté à 2250 kg/m³, il faudrait au moins 0,22 MPa, environ 6000 fois plus. Les valeurs publiées pour lui sont plus élevées, jusqu’à 9 MPa environ : la moyenne sur la coupe n’est que le minimum.",
+        "yorp": "Qu’est-ce qui accélère un astéroïde ? Pour les petits, ce peut être la lumière du Soleil. La surface irrégulière rend sa chaleur de façon inégale, ce qui donne à la longue une minuscule poussée. C’est l’effet YORP. Il raccourcit le tour de Bennu d’environ une seconde en cent ans. Si la poussée restait la même, Bennu serait à sa limite de 3,03 heures dans quelque 650 000 ans. En 2013, on a vu l’astéroïde P/2013 R3 se briser, probablement pour cette raison.",
+        "roche_link": "Dans l’espace, un tas peut aussi être déchiré par la gravité d’une planète :"
+      },
+      "computed": {
+        "stones": "Jusqu’à la limite, une pierre reste posée et tourne avec le sol. Au-delà, elle poursuit à la vitesse qu’avait le sol et ne subit plus que la gravité de la boule.",
+        "flight": "C’est le mouvement d’un corps céleste autour d’un autre. Sa solution est une ellipse, une parabole ou une hyperbole. La page trouve la position à tout instant par quelques approximations, sans pas de temps.",
+        "chart": "Les diamètres et les rotations du diagramme sont des mesures publiées. Certaines tailles ne sont estimées que d’après la luminosité. La page calcule les deux lignes avec la densité choisie.",
+        "left_out": "Sont laissés de côté : la vraie forme (les astéroïdes ne sont pas des boules, et les plus allongés résistent moins), le frottement entre les pierres, et le fait que les gravats peuvent glisser vers l’équateur avant la limite. Les pierres ne se heurtent pas non plus ici, et le tas ne ralentit pas en les perdant. La cohésion est une moyenne sur la coupe, donc un minimum."
+      },
+      "symbols": {
+        "G": "constante de gravitation",
+        "rho": "densité de l’astéroïde",
+        "R": "rayon de l’astéroïde",
+        "omega_c": "vitesse angulaire à la limite",
+        "P_c": "durée minimale d’un tour sans cohésion",
+        "u": "combien de fois plus vite qu’à la limite",
+        "P": "durée d’un tour",
+        "r_max": "plus grande distance de la pierre au centre",
+        "sigma": "traction moyenne sur la coupe",
+        "omega": "vitesse angulaire",
+        "r": "position de la pierre depuis le centre",
+        "t": "temps"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rubblepile_G": "constante de gravitation",
+        "rubblepile_rho": "densité de l’astéroïde",
+        "rubblepile_R": "rayon de l’astéroïde",
+        "rubblepile_P_c": "durée minimale d’un tour sans cohésion",
+        "rubblepile_P": "durée d’un tour",
+        "rubblepile_sigma": "traction moyenne sur la coupe",
+        "rubblepile_omega": "vitesse angulaire",
+        "rubblepile_t": "temps",
+        "rubblepile_v": "vitesse sur l’orbite circulaire au ras du sol",
+        "rubblepile_M": "masse de l’astéroïde",
+        "rubblepile_c": "cohésion nécessaire sous le bloc",
+        "rubblepile_r": "rayon du bloc",
+        "rubblepile_rho_s": "densité du bloc",
+        "rubblepile_vv": "vitesse de la pierre, avec sa direction",
+        "rubblepile_vr": "position de la pierre depuis le centre",
+        "rubblepile_h": "plus grande distance en rayons de l’astéroïde",
+        "rubblepile_m_k": "masse d’une tranche",
+        "rubblepile_a_k": "accélération qui manque à la tranche",
+        "rubblepile_x_k": "distance de la tranche à la coupe"
+      },
+      "cases": {
+        "rubblepile": {
+          "barrier": {
+            "title": "La limite pour des gravats libres : 2,09 h",
+            "setting": "Le début de la page, mais avec 2500 kg/m³.",
+            "reads": "La règle des spécialistes pour une boule : 3,3 heures divisées par la racine de la densité en g/cm³.",
+            "why": "Vérifie le tour le plus court. À la main : 3,3/√2,5 = 2,09 h. Le 3,3 de la source est arrondi, d’où jusqu’à 0,1 % d’écart."
+          },
+          "satellite": {
+            "title": "Aussi vite qu’un satellite : 0,397 m/s",
+            "setting": "Le début de la page, mais à la limite : un tour en 2,2006 h.",
+            "reads": "Sur une orbite circulaire, la gravité fournit exactement la force vers le centre.",
+            "why": "Vérifie la vitesse du sol. À la main : la boule pèse 1,178 · 10¹² kg, et √(G·M/R) donne 0,397 m/s."
+          },
+          "escape": {
+            "title": "À partir d’ici, aucune pierre ne revient : 1,556 h",
+            "setting": "Le début de la page, mais avec un tour en 1,5 h.",
+            "reads": "La vitesse de libération vaut √2 fois la vitesse sur l’orbite circulaire à la même hauteur.",
+            "why": "Vérifie la case des pierres qui ne reviennent pas. À la main : 2π · 500 m divisés par 0,561 m/s font 5602 s.",
+            "step": "La source donne une vitesse. Le sol à l’équateur l’atteint s’il parcourt la circonférence dans ce temps-là : circonférence divisée par vitesse donne la durée d’un tour."
+          },
+          "boulder": {
+            "title": "Un bloc sur 1950 DA : 0,015 Pa par mètre",
+            "setting": "1950 DA tel que la source le prend pour ce calcul : 2400 kg/m³, 1298 m, 2,1216 h.",
+            "reads": "Ce que demande la rotation, moins ce que donne la gravité, la cohésion sous le bloc doit le fournir.",
+            "why": "Vérifie la différence entre les deux barres. À la main : 1,757 − 1,742 = 0,015. La source prend 6000 kg/m³ pour le bloc."
+          },
+          "orbit": {
+            "title": "Jusqu’où volent les pierres de 1950 DA : 2,472 rayons",
+            "setting": "1950 DA avec des pierres libres : 1700 kg/m³, 1,3 km, 2,1216 h.",
+            "reads": "La loi de la gravitation : une boule attire comme si toute sa masse était en son centre.",
+            "why": "Vérifie où la page dessine la pierre à mi-vol, par un tout autre calcul.",
+            "step": "La source ne donne que la force. Ici, on suit la pierre depuis l’équateur par pas de 5 s jusqu’à ce qu’elle ne monte plus. Cette distance divisée par le rayon est la valeur attendue."
+          },
+          "halves": {
+            "title": "Ce qui doit retenir 1950 DA : 36,18 Pa",
+            "setting": "1950 DA : 1700 kg/m³, 1,3 km, 2,1216 h.",
+            "reads": "À l’intérieur d’une boule homogène, la gravité croît régulièrement avec la distance au centre, comme ce que demande le cercle.",
+            "why": "Vérifie la cohésion nécessaire. La source sur 1950 DA calcule avec sa vraie forme et trouve 75 à 85 Pa pour le cœur. La moyenne d’ici est un minimum.",
+            "step": "Une moitié est découpée en mille tranches fines à côté de la coupe. Chacune tire vers l’extérieur avec sa masse fois ce qui manque à la gravité. La somme divisée par l’aire de la coupe est la traction moyenne."
+          }
+        }
+      }
+    }
+  }
+}

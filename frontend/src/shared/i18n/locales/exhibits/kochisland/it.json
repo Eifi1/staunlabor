@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "kochisland": {
+      "view_island": "A sinistra un francobollo con l’isola a punte dentro un cerchio tratteggiato, a destra la sua punta più alta sotto la lente",
+      "view_growth": "Due curve lungo dieci passi: la riva cresce sempre più in fretta, l’area quasi si ferma",
+      "view_plant": "Una pianta ramificata fatta di tratti tutti ugualmente lunghi",
+      "scene": {
+        "lens": "Lente: {{width}}",
+        "step": "Passo {{n}}",
+        "shore": "Riva"
+      },
+      "growth": {
+        "shore": "Riva",
+        "area": "Area",
+        "times": "Quante volte il valore iniziale",
+        "steps": "Passi",
+        "caption": "Dopo dieci passi la riva è 17,8 volte più lunga che all’inizio, l’area 1,6 volte più grande."
+      },
+      "plant": {
+        "caption": "La pianta dopo cinque giri: 1488 tratti di uguale lunghezza, disegnati con due regole."
+      },
+      "at": {
+        "rule": "Disegni un triangolo con i lati uguali. È l’isola, e la linea è la sua riva. Tolga da ogni lato il terzo centrale e metta lì una punta con due lati lunghi quanto quel terzo. Poi faccia lo stesso con ogni pezzo nuovo.",
+        "here": "Qui disegna il computer. Il triangolo ha lati di 20 mm, il francobollo misura 28 per 33 mm. Lei sceglie quanti passi fare e quanto sono ripide le punte."
+      },
+      "play": {
+        "title": "Faccia crescere la riva",
+        "hint": "Cominci con passi singoli, poi lasci andare. Guardi la lunghezza della riva, e il cerchio.",
+        "one": "Un passo",
+        "steps": "Passi",
+        "steps_hint": "Tante volte sono state messe punte. Al segno, un pezzo di riva non è più lungo di quanto è largo un atomo.",
+        "bend": "Pendenza delle punte",
+        "bend_hint": "A 60° è la regola di Koch. A 0° tutto è piatto. Punte più ripide allungano di più la riva, e ogni pezzo nuovo è allora più di un terzo del vecchio.",
+        "zoom": "Lente più a fondo",
+        "zoom_hint": "Ogni livello ingrandisce la punta più alta finché il pezzo più piccolo successivo riempie la lente.",
+        "caption": "Il cerchio tratteggiato contiene l’isola dopo ogni passo. La lente mostra ciò che sta nel riquadro; il suo numero è la larghezza del riquadro. Non si disegna oltre cinque passi. Se la lente mostra un angolo liscio benché le punte siano ripide, i passi non arrivano così a fondo.",
+        "edge_tile": "Lunghezza della riva",
+        "area_tile": "Area dell’isola",
+        "area_end_tile": "Area dopo infiniti passi",
+        "piece_tile": "Un pezzo diritto",
+        "dimension_tile": "Dimensione della riva",
+        "status": {
+          "start": "L’isola è ancora un triangolo. La sua riva è lunga {{edge}}.",
+          "flat": "Le punte sono piatte. La riva resta di {{edge}}, per quanti passi Lei faccia.",
+          "drawn": "Passo {{n}}: la riva è lunga {{edge}}. Ogni passo la allunga del {{growth}} %.",
+          "fine": "Passo {{n}}: {{edge}} di riva in pezzi di {{piece}}. È troppo fine per il disegno, ma non per la lente.",
+          "atom": "Passo {{n}}: {{edge}} di riva. Un pezzo misura ormai {{piece}} e non è più lungo di quanto è largo un atomo. Così fine esiste solo nel pensiero."
+        }
+      },
+      "model": {
+        "rule": "Ogni passo fa la stessa cosa a ogni pezzo diritto: l’inizio e la fine restano, e in mezzo vengono due pezzi della stessa lunghezza, a punta. Da un pezzo ne nascono quattro.",
+        "shrink": "Tante volte più piccoli sono i pezzi nuovi, secondo quanto è ripida la punta. A 60° sono esattamente tre volte.",
+        "more": "Quattro pezzi, ciascuno lungo un terzo: insieme sono un terzo più lunghi di prima. E succede di nuovo a ogni passo.",
+        "shore": "La riva dopo n passi. Poiché 4 diviso k è maggiore di 1 appena le punte non sono piatte, cresce oltre ogni limite.",
+        "numbers": "Dopo cinque passi i 60 mm sono diventati 253 mm, fatti di 3072 pezzi. Dopo dieci passi è più di un metro.",
+        "less": "L’area si comporta diversamente. Ogni passo aggiunge quattro volte tante punte, ma ognuna ha solo un nono dell’area. Insieme portano quattro noni di ciò che ha portato il passo prima. Contributi così hanno una somma finita anche se non finiscono mai.",
+        "area": "Con punte di 60° l’isola alla fine è otto quinti del triangolo: 277,1 invece di 173,2 mm².",
+        "between": "Una riva senza fine è più di una linea comune, eppure non è una superficie. La dimensione dice quanto di più. Una linea liscia ha 1, una superficie 2.",
+        "dimension": "Ognuno dei tre lati della riva è fatto alla fine di quattro copie di sé stesso, ciascuna k volte più piccola. A 60° ne risulta 1,262.",
+        "history": "Il matematico svedese Helge von Koch descrisse la regola nel 1904. Cercava una linea che non avesse tangente in nessun punto, e partiva da un segmento, non da un triangolo. Il fiocco chiuso non compare in nessuno dei suoi lavori. Lo fecero conoscere Edward Kasner e James Newman in un libro del 1940, e già loro scrivevano che sta su un francobollo. Nel 2000 le poste svedesi lo stamparono davvero su dei francobolli."
+      },
+      "computed": {
+        "solved": "La pagina calcola lunghezza e area con le formule, anche per 80 passi. Se ne disegnano al massimo cinque: i pezzi sono allora lunghi 0,08 mm.",
+        "area": "L’area dopo infiniti passi con una pendenza qualsiasi. La frazione è la somma di tutte le punte.",
+        "lens": "La lente non mostra un disegno ingrandito. Sulla punta la riva si ripete: ingrandita k volte, appare come prima, solo con un passo in meno. Basta quindi ridisegnare la punta con i passi che restano.",
+        "left_out": "Sono tralasciate le punte verso l’interno, le punte a caso e altre figure iniziali. Oltre 60° le punte sporgono dal cerchio che passa per i vertici del triangolo. La pagina disegna allora un cerchio più grande."
+      },
+      "sweet": {
+        "answer": "Sì, nel pensiero ci sta. Allungarsi e occupare posto sono due cose diverse. Ogni passo allunga la riva nella stessa proporzione, perciò cresce senza fine. Ma le punte nuove rimpiccioliscono così in fretta che serve sempre meno posto. Nessuna esce mai dal cerchio.",
+        "real": "Nella realtà si finisce prima. Dopo 18 passi un pezzo non è più lungo di quanto è largo un atomo, e la riva misura 10,6 m. È senza fine solo in matematica. Là dopo 71 passi sarebbe lunga 44 500 km, più dell’equatore.",
+        "word": "Tutta la forma sta in una regola breve. La si può scrivere come un testo in cui ogni segno è un comando per la matita.",
+        "koch_rule": "Ogni tratto è sostituito da quattro tratti con svolte in mezzo. Per l’isola di Koch ogni segno gira di 60°.",
+        "plant": "Nel 1968 il biologo Aristid Lindenmayer descrisse con regole simili come crescono organismi semplici. Con due regole e un angolo di 25° nasce una pianta. La sua forma non occupa più posto di questa riga.",
+        "plant_rule": "X non disegna nulla, è la gemma: diventa un germoglio con quattro gemme nuove. A ogni giro ogni tratto diventa due tratti di uguale lunghezza, uno dietro l’altro.",
+        "coastline_link": "Che cosa succede quando si misura una costa vera:",
+        "chaosgame_link": "Anche qui una regola breve fa un grande disegno:"
+      },
+      "symbols": {
+        "k": "tante volte più piccoli sono i pezzi nuovi",
+        "alpha": "pendenza delle punte",
+        "U": "lunghezza della riva dopo n passi",
+        "s": "lato del triangolo, qui 20 mm",
+        "n": "numero di passi",
+        "A0": "area del triangolo",
+        "Aend": "area dopo infiniti passi",
+        "D": "dimensione della riva",
+        "F": "disegnare un tratto",
+        "X": "gemma, non disegna nulla",
+        "turn": "girare a sinistra, girare a destra",
+        "keep": "ricordare il posto, tornarci"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kochisland": {
+          "edge": {
+            "title": "Riva dopo cinque passi",
+            "setting": "Punte di 60°, cinque passi.",
+            "reads": "Ogni passo allunga la riva di un terzo.",
+            "why": "Confronta la linea disegnata, sommata pezzo per pezzo, con la letteratura: 252,8 mm."
+          },
+          "area": {
+            "title": "Area dopo cinque passi",
+            "setting": "Punte di 60°, cinque passi.",
+            "reads": "L’area dopo n passi, da quella del triangolo.",
+            "why": "Confronta l’area disegnata con la letteratura: 275,3 mm²."
+          },
+          "limit": {
+            "title": "Area dopo infiniti passi",
+            "setting": "Punte di 60°, 80 passi.",
+            "reads": "Otto quinti dell’area del triangolo.",
+            "why": "Verifica che l’area si fermi: 277,1 mm². Dopo 80 passi non si vede più alcuna differenza."
+          },
+          "dimension": {
+            "title": "Dimensione della riva",
+            "setting": "Punte di 60°.",
+            "reads": "Quattro copie, ciascuna tre volte più piccola.",
+            "why": "Confronta la dimensione con la letteratura: 1,262."
+          },
+          "bend": {
+            "title": "Punte più piatte",
+            "setting": "Punte di 45°, quindi 90° in cima.",
+            "reads": "Lo stesso calcolo con l’angolo in cima.",
+            "why": "Confronta la dimensione con un altro angolo e una formula della letteratura: 1,129."
+          },
+          "atom": {
+            "title": "Riva di pezzi come atomi",
+            "setting": "Punte di 60°, 18 passi.",
+            "reads": "Prima il numero di passi, arrotondato per eccesso, poi la riva.",
+            "why": "Verifica quanto è lunga la riva quando un pezzo non è più lungo di quanto è largo un atomo: 10 643 mm.",
+            "step": "Le fonti danno un terzo per passo e 0,1 nm per un atomo. 20 mm sono 200 milioni di atomi. Bisogna dividere per tre finché ne resta al massimo uno: 17,4 volte, quindi 18 passi. Questo numero va nella formula della riva."
+          }
+        }
+      },
+      "symbols": {
+        "kochisland_U": "lunghezza della riva dopo n passi",
+        "kochisland_s": "lato del triangolo",
+        "kochisland_n": "numero di passi",
+        "kochisland_A": "area dopo n passi",
+        "kochisland_Ainf": "area dopo infiniti passi",
+        "kochisland_D": "dimensione della riva",
+        "kochisland_a": "angolo in cima alla punta",
+        "kochisland_d": "larghezza di un atomo"
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "carballoon": {
+      "at": {
+        "seat": "Az autó elindul, és Ön az ülésbe nyomódik. A mennyezetről zsinóron lógó golyó hátralendül.",
+        "balloon": "A padlóhoz kötött héliumos lufi az ellenkezőjét teszi: előre dől, a menetirányba. Fékezéskor hátrabillen.",
+        "you": "Válasszon egy utat, és hasonlítsa össze a két zsinórt. Aztán indítsa el az autót: mindkettő ugyanakkora dőlésű vonal körül leng."
+      },
+      "play": {
+        "title": "Lufi és golyó az autóban",
+        "hint": "Minden változtatás után a kép azt mutatja, hol állna meg a kettő, ha a lökés elég sokáig tartana. Indítsa el az utat, hogy lengeni lássa őket.",
+        "caption": "Szaggatottan az a vonal, amely körül a zsinór leng. A vékony vonalak az azonos légnyomású helyeket kötik össze, egyiktől a másikig 2 Pa a különbség.",
+        "chart_caption": "A két zsinór dőlése az idő során. Nulla fölött a lufi elöl, a golyó hátul van.",
+        "drive": "Út",
+        "drives": {
+          "gentle": "Lágy indulás",
+          "brisk": "Lendületes indulás",
+          "brake": "Erős fékezés",
+          "steady": "Egyenletes tempó"
+        },
+        "accel": "Gyorsulás",
+        "accel_hint": "Nulla alatt az autó fékez.",
+        "push": "A lökés hossza",
+        "string": "A zsinórok hossza",
+        "string_hint": "A csomótól a lufi és a golyó közepéig.",
+        "diameter": "A lufi átmérője",
+        "diameter_hint": "A felhajtóerőt és a lengést változtatja, a ferde vonalat nem.",
+        "status": {
+          "steady": "Egyenletes tempó, akármilyen gyors: mindkét zsinór függőleges.",
+          "faster": "Az autó gyorsul: a lufi előredől, a golyó hátrafelé lóg. Mindkét zsinór egy {{lean}}°-kal ferde vonal körül leng.",
+          "slower": "Az autó fékez: a lufi hátradől, a golyó előrefelé lóg. Mindkét zsinór egy {{lean}}°-kal ferde vonal körül leng.",
+          "over": "A lökésnek vége, az autó egyenletesen halad tovább: mindkét zsinór a függőleges körül leng."
+        },
+        "lean_tile": "Ferde vonal",
+        "balloon_tile": "A lufi kilendül eddig",
+        "ball_tile": "A golyó kilendül eddig",
+        "pressure_tile": "Nyomástöbblet hátul",
+        "slope_tile": "Ugyanez a kép parkolva, lejtőn",
+        "bend_tile": "Ugyanez a dőlés kanyarban, 50 km/h, sugár",
+        "period_tile": "A lufi egyszer oda-vissza",
+        "lift_tile": "A lufi ennyit bírna el"
+      },
+      "scene": {
+        "rear": "hátul",
+        "front": "elöl",
+        "settled": "nyugalomban"
+      },
+      "chart": {
+        "axis_time": "idő (s)",
+        "balloon": "lufi",
+        "ball": "golyó",
+        "line": "a nyugalom vonala"
+      },
+      "view_car": "Egy autó oldalról, benne a padlóhoz kötött lufi és a mennyezetről lógó golyó",
+      "view_chart": "A lufi és a golyó dőlése az idő során",
+      "view_slope": "Ugyanaz az autó lejtőn parkolva, mindkét zsinór függőleges",
+      "model": {
+        "air": "A zárt autóban a levegőt is gyorsítani kell. Valaminek tolnia kell, és ezt a hátsó fal teszi: hátul nő a nyomás, elöl csökken.",
+        "pressure": "A hátsó és az elülső rész nyomáskülönbsége a levegő sűrűsége szorozva a gyorsulással és az utastér hosszával.",
+        "pressure_numbers": "3 m/s² gyorsulásnál és 2,5 m hosszú utastérnél ez 9,0 Pa. Kevés, de ugyanakkora nagyságrendű, mint az a különbség, amely a lufikat felemeli: egy méterrel feljebb a légnyomás 11,8 Pa-lal kisebb.",
+        "slant": "A felfelé és az előrefelé csökkenő nyomás együtt ferdén, előre és felfelé csökken. A szög tangense a gyorsulás osztva a nehézségi gyorsulással.",
+        "slant_numbers": "3 m/s²-nél, vagyis nagyjából 0-ról 100 km/h-ra 9 s alatt, a vonal 17,0°-kal ferde, 6 m/s²-nél 31,5°-kal. Sem a lufi mérete, sem a golyó súlya nem szerepel a képletben.",
+        "sign": "Ami könnyebb az általa kiszorított levegőnél, azt a nyomás e vonal mentén felfelé és előre tolja: ilyen a héliumos lufi. Ami nehezebb, az lemarad, és lefelé, hátrafelé húz: a golyó, egy levegővel töltött lufi és Ön.",
+        "bend": "A kanyar is gyorsulás, a kanyar közepe felé: a sebesség négyzete osztva a sugárral.",
+        "bend_numbers": "50 km/h-val egy 64 m sugarú kanyarban megint 3 m/s² és 17,0° adódik. Önt kifelé nyomja, a lufi befelé dől."
+      },
+      "computed": {
+        "system": "A vonal azt mondja meg, hol áll meg a kettő. Mivel ebben a modellben a lökés hirtelen kezdődik, és mindkettő függőlegesből indul, először túllendülnek rajta. A lufi és a golyó közben ugyanannak az egyenletnek engedelmeskedik.",
+        "swing": "A zsinór visszahúzódik a ferde vonalhoz, annál gyorsabban, minél nagyobb a k és minél rövidebb a zsinór. Az utolsó tag a légellenállás, amely a sebesség négyzetével nő.",
+        "moved": "A k azt veti össze, ami húz, azzal, amit mozgatni kell: magához a testhez hozzáadódik a kiszorított levegő tömegének a fele, amelyet egy gömb lengés közben magával visz.",
+        "numbers": "Egy 28 cm-es lufi a héjával és a héliummal 4,9 g, 13,8 g levegőt szorít ki, és ebből 6,9 g-ot visz magával: k értéke 0,75, a golyónál majdnem 1. Az oldal kezdőértékeivel a lufi 29,6°-ig lendül; valamivel több mint négy másodperc múlva már csak feleakkora kilengéssel mozog a ferde vonal körül. A golyó 34,0°-ig lendül, és szinte fékezés nélkül leng tovább.",
+        "left_out": "Feltevéseink: 3 g-os héj, 80 g-os, 6 cm-es fagolyó és állandó, 0,47-os alaktényező. Kimaradt a zsinór súlya, a huzat és a szellőzés, az autó bólintása, valamint az ütközés a falakkal vagy egymással. Autóban mért szögeket egyetlen forrásban sem találtunk."
+      },
+      "sweet": {
+        "slope": "A trükk: állítsa le az autót egy lejtőn. Így már semmi sem rejtélyes: a lufi egyenesen felfelé áll, a golyó egyenesen lefelé lóg, és csak az autó ferde.",
+        "caption": "Álló motorral, 31 %-os lejtőn: az autóban minden ugyanúgy fest, mint 3 m/s²-es induláskor.",
+        "same": "Zárt autóban a szög alapján nem lehet megkülönböztetni a gyorsulást a dőléstől. Csak az együttes húzás valamivel erősebb induláskor, itt a súly 1,05-szorosa.",
+        "fall": "És ha a nehézségi erő egyáltalán nem érezhető, mint egy szabadon eső liftben? Akkor a légnyomás mindenütt azonos, és a lufi nem ismer sem fentet, sem lentet: nem emelkedik.",
+        "ear": "A belső fül sem tudja megkülönböztetni a két esetet, és repülőgépen ez veszélyessé válik:"
+      },
+      "symbols": {
+        "dp": "nyomáskülönbség hátul és elöl",
+        "rho": "a levegő sűrűsége",
+        "a": "az autó gyorsulása előre",
+        "cabin": "az utastér hossza",
+        "phi": "a vonal dőlése a függőlegestől",
+        "g": "nehézségi gyorsulás",
+        "a_side": "gyorsulás a kanyar közepe felé",
+        "v": "sebesség",
+        "r": "a kanyar sugara",
+        "l": "a zsinór hossza a test közepéig",
+        "k": "a húzás a mozgatott tömeghez képest",
+        "m": "a test tömege, a lufinál a héliummal együtt",
+        "volume": "a test térfogata",
+        "phi_now": "a zsinór dőlése; a pontok idő szerinti deriváltat jelölnek",
+        "c": "a légellenállás erőssége",
+        "drag": "a gömb alaktényezője",
+        "area": "a test keresztmetszete"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "carballoon_a": "az autó gyorsulása előre",
+        "carballoon_g": "nehézségi gyorsulás",
+        "carballoon_rho": "a levegő sűrűsége",
+        "carballoon_m": "a test tömege, a lufinál a héliummal együtt",
+        "carballoon_v_volume": "a test térfogata",
+        "carballoon_phi": "a vonal dőlése a függőlegestől",
+        "carballoon_dp": "nyomáskülönbség hátul és elöl",
+        "carballoon_l_cabin": "az utastér hossza",
+        "carballoon_r": "a kanyar sugara",
+        "carballoon_v": "sebesség",
+        "carballoon_a_side": "gyorsulás a kanyar közepe felé",
+        "carballoon_l": "a zsinór hossza a test közepéig",
+        "carballoon_k": "a húzás a mozgatott tömeghez képest",
+        "carballoon_d": "a lufi átmérője",
+        "carballoon_t": "egy oda-vissza lengés ideje"
+      },
+      "cases": {
+        "carballoon": {
+          "slant": {
+            "title": "A vonal 17,0°-kal ferde",
+            "setting": "3 m/s², 28 cm-es lufi, 0,6 m-es zsinórok.",
+            "reads": "A gyorsuló edény nyomástere, ahogyan Pickett megadja.",
+            "why": "Azt a szöget ellenőrzi, amelyről az egész oldal szól.",
+            "step": "A nyomás felfelé g-vel, előre a-val arányosan csökken. Abban az irányban csökken a leggyorsabban, amelynek tangense a/g."
+          },
+          "pressure": {
+            "title": "Fékezéskor elöl 18,1 Pa-lal több",
+            "setting": "6 m/s²-es fékezés, 2,5 m-es utastér.",
+            "reads": "Ugyanaz a nyomástér, az utastér hossza mentén. A mínusz azt jelenti: hátul kevesebb, mint elöl.",
+            "why": "Azt ellenőrzi, mi tolja a lufit, és hogy fékezéskor megfordul.",
+            "step": "1,2041 kg/m³ sűrűség szorozva −6 m/s²-tel és 2,5 m-rel."
+          },
+          "lift": {
+            "title": "A lufi 8,9 g-ot bír el",
+            "setting": "3 m/s², 28 cm-es lufi, 0,6 m-es zsinórok.",
+            "reads": "Amennyit egy köbméter hélium 0 °C-on felemel, a Wikipédia szerint.",
+            "why": "Azt ellenőrzi, mi feszíti a lufi zsinórját. A forrás kerekít, ezért 0,1 % az eltérés kerete.",
+            "step": "20 °C-on mindkét gáz 273,15/293,15-szörös sűrűségű. Ez szorozva 11,5 literrel, mínusz 3 g héj."
+          },
+          "bend": {
+            "title": "Ugyanez a dőlés 161 m-es kanyarban",
+            "setting": "Lágy indulás 1,2 m/s²-tel; kanyar 50 km/h-val.",
+            "reads": "A körpályán fellépő gyorsulás képlete, a sugárra rendezve.",
+            "why": "Azt ellenőrzi, hogy a kanyar úgy számít, mint az indulás, csak oldalra."
+          },
+          "period": {
+            "title": "A lufi 1,75 s alatt leng oda-vissza",
+            "setting": "3 m/s², 28 cm-es lufi, 0,6 m-es zsinórok.",
+            "reads": "Az egyszerű inga képlete és a gömb által magával vitt levegő.",
+            "why": "A lengés egyenletét ellenőrzi, kis kitérésre és légellenállás nélkül.",
+            "step": "A súly helyett a felhajtóerő húz, amelyet a gyorsulás megerősít. A lufi és a kiszorított levegő fele mozog."
+          }
+        }
+      }
+    }
+  }
+}

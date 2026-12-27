@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gong": {
+      "view_sheet": "Eine angeschlagene Stahlplatte schräg von oben, mit Schlegel",
+      "view_shares": "Verteilung der Energie auf die sechzehn Moden",
+      "view_brightness": "Mittlere Frequenz seit dem Schlag",
+      "view_strokes": "Mittlere Frequenz nach drei verschieden kräftigen Schlägen",
+      "shares": {
+        "up": "Anteil an der Energie",
+        "along": "Moden, nach Tonhöhe geordnet",
+        "caption": "Gefüllt: der letzte Messwert. Umrandet: der erste nach dem Schlag. Hohe Moden sind die ab dem Zehnfachen des tiefsten Tons."
+      },
+      "brightness": {
+        "up": "Mittlere Frequenz, Hz",
+        "along": "Zeit seit dem Schlag",
+        "caption": "Jeder Messwert ist über eine Zwanzigstelsekunde gemittelt."
+      },
+      "at": {
+        "stand": "Eine grosse, flache Metallscheibe hängt in einem Rahmen: ein Tam-Tam, der grosse Orchestergong. Man schlägt es mit einem schweren, weichen Schlegel in der Mitte an.",
+        "hear": "Nach einem kräftigen Schlag kommt zuerst ein dumpfer, tiefer Stoss. In etwa einer Sekunde blüht daraus ein heller, schimmernder Klang auf, obwohl niemand mehr schlägt. Nach einem sanften Schlag bleibt es fast bei den tiefen Tönen.",
+        "twin": "Hier schlagen Sie statt des Gongs eine flache Stahlplatte an. Sie ist nur gerechnet und bleibt stumm. Dafür sehen Sie, wohin die Energie des Schlags geht."
+      },
+      "play": {
+        "title": "Die Platte anschlagen",
+        "hint": "Schlagen Sie einmal sanft und einmal kräftig. Achten Sie darauf, wie fein die Wellen auf der Platte werden.",
+        "caption": "Zehnmal verlangsamt. Der Rand ist gehalten, die Auslenkung fünfzehnfach vergrössert.",
+        "force": "Kraft des Schlags",
+        "force_hint": "Die grösste Kraft, mit der der Schlegel drückt.",
+        "contact": "Dauer der Berührung",
+        "contact_hint": "Ein weicher, schwerer Schlegel bleibt länger auf der Platte.",
+        "thickness": "Dicke der Platte",
+        "thickness_hint": "Eine dünnere Platte schlägt bei gleicher Kraft weiter aus.",
+        "first": "Mittlere Frequenz am Anfang",
+        "now": "Mittlere Frequenz jetzt",
+        "high": "Energie in hohen Moden",
+        "energy": "Energie in der Platte",
+        "swing": "Grösster Ausschlag, in Plattendicken",
+        "lowest": "Tiefster Ton der Platte",
+        "soft": "Sanft",
+        "hard": "Kräftig",
+        "status": {
+          "wait": "Die Platte ist in Ruhe. Schlagen Sie sie an.",
+          "running": "Die Platte schwingt.",
+          "early": "Noch kein Messwert: Der Schlag ist zu kurz her.",
+          "bloom": "Aufgeblüht: Die mittlere Frequenz stieg von {{first}} auf {{now}} Hz.",
+          "little": "Etwas heller: Die mittlere Frequenz stieg von {{first}} auf {{now}} Hz.",
+          "plain": "Kein Aufblühen: Die mittlere Frequenz war am Anfang {{first}} Hz und ist jetzt {{now}} Hz."
+        }
+      },
+      "sweet": {
+        "answer": "Der Klang wird heller, weil Energie von den tiefen zu den hohen Schwingungen wandert. Der Schlegel bringt vor allem die tiefen in Gang. Die hohen bekommen ihren Teil erst nach und nach, von der Platte selbst.",
+        "caption": "Drei Schläge auf dieselbe Platte, je 24 ms lang. Bei 10 N bleibt die mittlere Frequenz unten, bei 80 N steigt sie in der ersten Sekunde auf rund das Vierfache.",
+        "why": "Bei einem sanften Schlag biegt sich die Platte nur wenig, und jede Schwingung bleibt für sich. Bei einem kräftigen muss sich das Blech auch dehnen. Die Dehnung hängt von allen Schwingungen zugleich ab, und so stösst die eine die andere an.",
+        "limit": "Auf dieser Platte liegt der Übergang zwischen 35 und 60 N. Dass das Aufblühen hier rund eine Sekunde dauert, liegt an der gewählten Platte und am gewählten Schlag. Ein grosser Ausschlag allein genügt in diesem Modell nicht: 120 N über 40 ms biegen die Platte um sechs Dicken, und sie wird kaum heller."
+      },
+      "model": {
+        "intro": "Eine Platte kann auf viele Arten schwingen. Jede solche Art heisst Mode und hat ihren eigenen Ton. Wer genau in die Mitte schlägt, bewegt nur die Moden, die nach allen vier Seiten gleich aussehen. Diese Seite rechnet mit sechzehn davon.",
+        "notes": "Je mehr halbe Wellen auf die Platte passen, desto höher ist der Ton. Bei 1 mm Dicke reichen die sechzehn Töne von 22 bis 1061 Hz.",
+        "stretch": "Solange sich die Platte wenig biegt, schwingt jede Mode für sich. Biegt sie sich um mehrere Dicken, wird das Blech dabei länger. Es zieht zurück wie ein gespanntes Tuch.",
+        "coupled": "Links steht jede Mode für sich, rechts der Schlegel und der Zug des gedehnten Blechs. Er enthält Produkte von drei Auslenkungen. So treiben tiefe Moden auch hohe an.",
+        "ratio": "Für die tiefste Mode allein: Bei 2.9 Dicken Ausschlag zieht die Dehnung so stark zurück wie die Biegung. Beim halben Ausschlag ist es noch ein Viertel davon.",
+        "swings": "Der sanfte Schlag mit 10 N lenkt die Mitte um höchstens 1.4 Dicken aus, der kräftige mit 80 N um 5.3.",
+        "mean": "Als Mass für die Helligkeit dient die mittlere Frequenz. Jeder Ton zählt so viel, wie seine Mode an Energie hat. Gezählt wird mit den Tönen bei kleinem Ausschlag und ohne die Energie der Dehnung. Nach einem kräftigen Schlag schwingt die Platte anfangs rascher, als diese Töne sagen.",
+        "numbers": "Nach dem kräftigen Schlag beginnt die mittlere Frequenz bei 42 Hz und liegt eine Sekunde später über 160 Hz. In dieser Zeit wird die Energie der Platte ständig kleiner: von 254 mJ nach einer Zehntelsekunde auf 60 mJ nach einer Sekunde. Heller heisst also nicht mehr Energie, sondern anders verteilte.",
+        "loss": "Alle Moden verlieren ihre Schwingung im Modell gleich schnell, in 9.2 s auf ein Tausendstel. Der Klang wird hier also nicht heller, weil die tiefen Töne zuerst verklängen.",
+        "real": "Am echten Tam-Tam massen Legge und Fletcher 1989, dass die hohen Töne nach dem Schlag wirklich erst anwachsen. Sie nennen zwei Ursachen. Die eine ist die Wanderung der Energie, die diese Seite zeigt. Die andere: Starke Schwingungen gehen in Bruchteile ihrer Frequenz über, bis hin zum Chaos. Ein Gong hat zudem eine Kuppel, einen Rand, gehämmerte Buckel und viel mehr Moden.",
+        "chladni_link": "Wie einzelne Moden einer Platte aussehen, zeigt der Sand hier:"
+      },
+      "computed": {
+        "system": "Gerechnet wird eine Stahlplatte von 60 mal 40 cm aus einer Studie zum Gongklang, mit den Gleichungen von Kármáns für dünne Platten.",
+        "karman": "Die erste Zeile ist die Bewegung der Platte: Trägheit, Biegung und Verlust, dahinter Dehnung und Schlegel. Die zweite sagt, welche Spannung im Blech eine Auslenkung erzeugt.",
+        "step": "Ein Zeitschritt: ein halber Stoss durch Dehnung und Schlegel, dann schwingt jede Mode für sich weiter, dann der zweite halbe Stoss. Der mittlere Teil ist exakt.",
+        "reading": "Der Browser rechnet 12 000 solche Schritte pro Sekunde Plattenzeit. Nach einem kräftigen Schlag ändert ein wenig andere Kraft die genauen Werte am Ende, nicht aber das Aufblühen.",
+        "left_out": "Weggelassen sind die Form des Gongs, unsymmetrische Moden, die Luft und der abgestrahlte Klang. Energie, die bei den höchsten der sechzehn Moden ankommt, kann hier nicht weiter. Bei mehreren Dicken Ausschlag sind die Gleichungen am Rand ihres Bereichs."
+      },
+      "symbols": {
+        "fmn": "Ton der Mode mit m und n halben Wellen",
+        "mn": "halbe Wellen entlang der beiden Seiten",
+        "ab": "Seiten der Platte",
+        "h": "Dicke der Platte",
+        "D": "Biegesteifigkeit",
+        "rho": "Dichte des Stahls",
+        "qk": "Auslenkung der Mode k",
+        "omega": "Kreisfrequenz der Mode k",
+        "gamma": "Rate, mit der die Schwingung abklingt",
+        "pk": "Beschleunigung durch den Schlegel",
+        "Gamma": "wie stark die Moden i, j und l die Mode k antreiben",
+        "Fs": "Rückzug durch Dehnung",
+        "Fb": "Rückzug durch Biegung",
+        "w": "Ausschlag in der Mitte",
+        "fbar": "mittlere Frequenz",
+        "fk": "Ton der Mode k",
+        "Ek": "Energie der Mode k",
+        "wxy": "Auslenkung an jeder Stelle",
+        "F": "Spannungsfunktion des gedehnten Blechs",
+        "L": "Produkt der Krümmungen zweier Flächen",
+        "P": "Druck des Schlegels",
+        "E": "Elastizitätsmodul des Stahls",
+        "vk": "Geschwindigkeit der Mode k",
+        "dt": "Zeitschritt",
+        "ck": "Beschleunigung durch die Dehnung, die Summe von oben",
+        "Rk": "gedämpfte Schwingung der Mode k über einen Zeitschritt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gong": {
+          "note": {
+            "title": "Der tiefste Ton: 21.65 Hz",
+            "setting": "Die Platte von 1 mm Dicke, sanft angeschlagen mit 1 N.",
+            "reads": "Steifigkeit, Dichte und Masse der Platte bestimmen ihren tiefsten Ton.",
+            "why": "Prüft die Töne der Platte. Von Hand: eine halbe Welle entlang jeder Seite, mit den Werten der Studie."
+          },
+          "coupling": {
+            "title": "Die Kopplung der tiefsten Mode: 20.034",
+            "setting": "Die Platte und der Schlag vom Start der Seite.",
+            "reads": "Die Zahl sagt, wie stark die Dehnung auf die tiefste Mode zurückwirkt. Mal die Fläche hoch drei hat sie keine Einheit.",
+            "why": "Prüft das Herz des Modells gegen eine veröffentlichte Tabelle. Die Seite nimmt 25 Glieder für die Spannung, die Studie 625; das macht 0.2 % aus."
+          },
+          "soft_swing": {
+            "title": "Ein ganz sanfter Schlag: 0.154 Dicken",
+            "setting": "1 N während 24 ms auf die Platte von 1 mm.",
+            "reads": "Jede Mode für sich: Die Stösse des Schlegels werden aufsummiert, jeder schwingt gedämpft weiter.",
+            "why": "Prüft den Ausschlag in der Mitte, ganz ohne Dehnung gerechnet.",
+            "step": "Die Quelle gibt den Verlauf der Kraft, die Töne und den Verlust. Für eine einzelne gedämpfte Mode folgt daraus das Integral. Die sechzehn Moden werden in der Mitte zusammengezählt. Der kleine Rest ist die Dehnung."
+          },
+          "plain": {
+            "title": "Der sanfte Schlag bleibt dumpf: 21.8 Hz",
+            "setting": "1 N während 24 ms, eine halbe Sekunde nach dem Schlag.",
+            "reads": "Der Mittelwert der Töne, jeder nach der Energie seiner Mode gewichtet.",
+            "why": "Prüft, dass ohne merkliche Dehnung nichts heller wird.",
+            "step": "Schwingt jede Mode für sich und klingen alle gleich schnell ab, so bleibt die Verteilung der Energie, wie der Schlegel sie hinterliess. Sie folgt aus dem Integral des vorigen Beispiels."
+          },
+          "balance": {
+            "title": "Die Energie geht auf: 198 mJ",
+            "setting": "80 N während 24 ms, eine Viertelsekunde nach dem Schlag.",
+            "reads": "Die Arbeit des Schlegels, abzüglich dessen, was die Dämpfung aller Moden wegnimmt.",
+            "why": "Prüft, dass die Dehnung Energie nur verschiebt und keine schafft.",
+            "step": "Kraft mal Geschwindigkeit der Mitte ist die Leistung des Schlegels. Die Dämpfung nimmt jeder Mode 2γM mal ihre Geschwindigkeit im Quadrat. Beides wird bei jedem Schritt aufsummiert und mit der Energie aus Bewegung, Biegung und Dehnung verglichen."
+          }
+        }
+      },
+      "symbols": {
+        "gong_f": "tiefster Ton",
+        "gong_D": "Biegesteifigkeit",
+        "gong_rho": "Dichte",
+        "gong_h": "Dicke der Platte",
+        "gong_ab": "Seiten der Platte",
+        "gong_E": "Elastizitätsmodul",
+        "gong_nu": "Querdehnungszahl",
+        "gong_Gammabar": "Kopplung ohne Einheit",
+        "gong_Gamma": "Kopplung der tiefsten Mode mit sich selbst, wie die Studie sie definiert",
+        "gong_qk": "Auslenkung der Mode k",
+        "gong_P": "Kraft des Schlegels und ihr grösster Wert",
+        "gong_T": "Dauer der Berührung",
+        "gong_M": "mitschwingende Masse einer Mode",
+        "gong_dk": "Kreisfrequenz der gedämpften Mode k",
+        "gong_gk": "gedämpfte Schwingung nach einem kurzen Stoss",
+        "gong_gamma": "Rate, mit der die Schwingung abklingt",
+        "gong_t": "Zeiten",
+        "gong_fbar": "mittlere Frequenz",
+        "gong_fk": "Ton der Mode k",
+        "gong_Ek": "Energie der Mode k",
+        "gong_omega": "Kreisfrequenz der Mode k",
+        "gong_W": "Energie der Platte",
+        "gong_v": "Geschwindigkeit der Mitte"
+      }
+    }
+  }
+}

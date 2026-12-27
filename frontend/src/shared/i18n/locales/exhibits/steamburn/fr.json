@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "steamburn": {
+      "at": {
+        "steam": "La vapeur et l’eau bouillante sont aussi chaudes l’une que l’autre : 100 °C. Pourtant, un gramme de vapeur a bien plus de chaleur à céder.",
+        "page": "Laissez refroidir un gramme de chaque et comparez. Chauffez ensuite deux pots de lait, l’un à la vapeur comme sur une machine à café, l’autre à l’eau bouillante. Devinez d’abord combien d’eau finit dans le lait."
+      },
+      "view_gram": "Deux colonnes : la chaleur cédée jusqu’ici par un gramme de vapeur et par un gramme d’eau bouillante",
+      "view_milk": "Deux pots de lait avec thermomètres : la vapeur entre à gauche, l’eau bouillante à droite",
+      "view_heat": "Graphique : chaleur d’un gramme de vapeur et d’un gramme d’eau bouillante selon la température finale ; l’écart reste le même",
+      "play": {
+        "title": "Vapeur contre eau bouillante",
+        "hint": "Devinez d’abord, puis lancez. Passez ensuite au lait.",
+        "scene": "Ce que vous comparez",
+        "scenes": {
+          "gram": "Un gramme de chaque",
+          "milk": "Deux pots de lait"
+        },
+        "end_c": "Refroidit jusqu’à",
+        "end_hint": "0 °C, c’est glacé. Pour la peau, cette page suppose 35 °C.",
+        "milk_g": "Lait dans le pot",
+        "start_c": "Lait au départ",
+        "goal_c": "Lait à la fin",
+        "dry": "Vapeur sans gouttelettes",
+        "dry_hint": "Si la vapeur entraîne des gouttelettes, cette part est déjà de l’eau : elle n’apporte que la chaleur de l’eau bouillante.",
+        "caption_gram": "Les colonnes en tirets montrent le total à la fin. Ici, les deux cèdent leur chaleur aussi vite ; c’est un choix du dessin, en réalité les vitesses diffèrent.",
+        "caption_milk": "L’eau ajoutée est dessinée comme une couche bleue ; en réalité elle se mélange au lait. Le trait sur le thermomètre est le but.",
+        "status": {
+          "gram_ready": "Un gramme de chaque, tous deux à 100 °C. Combien de chaleur en plus la vapeur cède-t-elle ?",
+          "gram_both": "L’eau refroidit. La vapeur redevient d’abord de l’eau et reste à 100 °C.",
+          "gram_condensing": "L’eau bouillante a tout cédé. La vapeur redevient encore de l’eau.",
+          "gram_cooling": "La vapeur est maintenant de l’eau. Elle refroidit seulement maintenant, comme l’eau bouillante avant elle.",
+          "gram_done": "Jusqu’à {{end}} °C, le gramme de vapeur a cédé {{steam}} J, le gramme d’eau bouillante {{water}} J. La vapeur a apporté {{times}} fois cette chaleur.",
+          "milk_ready": "Deux fois {{milk}} g de lait à {{start}} °C. Combien de vapeur et combien d’eau bouillante faut-il pour atteindre {{goal}} °C ?",
+          "milk_both": "Les deux pots reçoivent la même masse : vapeur à gauche, eau bouillante à droite.",
+          "milk_pouring": "À gauche, les {{goal}} °C sont atteints. Avec autant d’eau bouillante, le lait de droite n’est arrivé qu’à {{cold}} °C ; maintenant elle coule plus vite.",
+          "milk_done": "Les deux pots sont à {{goal}} °C : à gauche avec {{steam}} g de vapeur, à droite avec {{water}} g d’eau bouillante."
+        },
+        "tiles": {
+          "steam_j": "1 g de vapeur",
+          "water_j": "1 g d’eau bouillante",
+          "times": "Vapeur contre eau",
+          "latent_share": "Part de la condensation",
+          "steam_g": "Vapeur nécessaire",
+          "water_g": "Eau bouillante nécessaire",
+          "steam_share": "Vapeur par rapport au lait",
+          "water_share": "Eau par rapport au lait",
+          "heat_kj": "Chaleur pour le lait"
+        }
+      },
+      "scene": {
+        "axis": "Chaleur en J",
+        "condensing": "Condensation",
+        "cooling": "Refroidir",
+        "steam": "Vapeur",
+        "water": "Eau bouillante",
+        "added": "+ {{grams}} g"
+      },
+      "heat": {
+        "axis_x": "Refroidit jusqu’à, en °C",
+        "axis_y": "Chaleur d’un gramme en J",
+        "latent": "Condensation : toujours 2257 J",
+        "caption": "À droite, la température finale se rapproche de 100 °C. L’eau n’y a presque plus rien à céder, la vapeur encore beaucoup. Les chiffres disent combien de fois cette chaleur la vapeur apporte."
+      },
+      "model": {
+        "intro": "La vapeur aussi est de l’eau, mais à l’état de gaz. Au contact de quelque chose de plus froid, elle cède sa chaleur en deux temps.",
+        "condense": "D’abord, elle redevient de l’eau : elle se condense. Elle cède alors sa chaleur latente, c’est-à-dire cachée, sans refroidir.",
+        "condense_numbers": "Pour 1 g, cela fait 2257 J. C’est exactement ce qu’il avait fallu pour vaporiser ce gramme.",
+        "cool": "Cette eau est encore à 100 °C. C’est seulement maintenant qu’elle refroidit et cède en plus autant qu’un gramme d’eau bouillante.",
+        "cool_numbers": "Jusqu’à 0 °C, cela fait 418 J. La condensation seule apporte donc 5,4 fois ce qu’apporte le refroidissement, et les deux ensemble 6,4 fois : 2675 J.",
+        "skin": "Et sur la peau ? Supposons-la à 35 °C. Jusque-là, un gramme de vapeur cède 2529 J, un gramme d’eau bouillante 272 J. La vapeur apporte 9,3 fois cette chaleur, alors que les deux arrivent aussi chaudes.",
+        "burn": "Cette page ne calcule pas la gravité d’une brûlure. Elle dépend aussi de la quantité de vapeur qui touche la peau, de la durée et de la profondeur atteinte. D’après des essais sur de la peau de porc, la vapeur peut pénétrer plus profondément et bien plus vite qu’une chaleur sèche comparable ; l’étude ne l’a pas comparée à l’eau bouillante.",
+        "white": "La vapeur est invisible. Le nuage blanc au-dessus de la casserole est fait de fines gouttelettes : c’est déjà de l’eau, qui a cédé sa chaleur cachée. Mais de la vapeur invisible peut encore s’y trouver.",
+        "link": "À l’inverse, l’eau emporte cette chaleur quand elle s’évapore. Ce qu’on peut refroidir ainsi, voyez"
+      },
+      "computed": {
+        "closed": "Chaque nombre vient d’une formule ; rien n’est calculé pas à pas dans le temps. Le déroulement est seulement dessiné.",
+        "milk": "Le lait absorbe autant de chaleur que la vapeur en cède. On en tire la vapeur nécessaire. Pour l’eau bouillante, x·L disparaît.",
+        "milk_numbers": "Porter 200 g de lait de 5 à 60 °C demande 41,5 kJ. C’est ce qu’apportent 17,1 g de vapeur, soit 8,6 % du lait, ou 248 g d’eau bouillante, plus que le lait lui-même. Avec seulement 17,1 g d’eau bouillante, il arriverait à 13,2 °C.",
+        "measured": "Une école de café l’a pesé : avec un appareil à vapeur, 250 g de lait sont devenus 267 g, soit 17 g de plus. Le modèle donne 20,2 g si le lait passe de 8 à 60 °C, 19 % de plus. Mais la pesée est donnée sans températures ; celles-ci viennent d’une autre mesure du même test.",
+        "wet": "Pour les machines habituelles, la même école indique 10 à 12 % d’eau ; le modèle arrive à 8,1 %. Des gouttelettes dans la vapeur peuvent être une raison : si 10 % de la vapeur était déjà de l’eau, il faudrait aux 200 g de lait 18,9 g au lieu de 17,1 g.",
+        "left_out": "Ne sont pas calculés : la chaleur perdue dans le pot et l’air, la vapeur qui s’échappe, l’air de la mousse et la vitesse à laquelle la peau absorbe la chaleur. La chaleur latente vaut à la pression normale de l’air, les capacités thermiques sont supposées constantes. Cette page ne donne pas de conseils sur les brûlures.",
+        "link": "Pour voir comment un café chaud et du lait froid arrivent à une même température :"
+      },
+      "sweet": {
+        "trick": "Presque toute la chaleur de la vapeur tient à la condensation. Tout objet à moins de 100 °C reçoit cette part en entier. L’eau bouillante, elle, a d’autant moins à céder que la cible est déjà chaude.",
+        "ratio": "Voilà combien de fois la chaleur d’un gramme d’eau bouillante apporte un gramme de vapeur.",
+        "numbers": "Jusqu’à 0 °C, c’est 6,4 fois autant, dont 84 % viennent de la condensation. Jusqu’à 35 °C, c’est 9,3 fois autant, jusqu’à 60 °C 14,5 fois.",
+        "milk": "C’est pourquoi la vapeur convient si bien au lait chaud : elle le chauffe sans trop le diluer. Avec de l’eau bouillante, pour du lait à porter de 5 à 60 °C, plus de la moitié du pot serait à la fin de l’eau de la bouilloire."
+      },
+      "symbols": {
+        "QK": "Chaleur de condensation",
+        "m": "Masse",
+        "L": "Chaleur latente de l’eau, 2257",
+        "QA": "Chaleur du refroidissement",
+        "c": "Capacité thermique de l’eau, 4,184",
+        "TS": "Température d’ébullition, 100",
+        "T": "Température finale",
+        "QD": "Chaleur de la vapeur",
+        "QW": "Chaleur de l’eau bouillante",
+        "mD": "Vapeur nécessaire",
+        "mM": "Lait",
+        "cM": "Capacité thermique du lait entier, 3,77",
+        "TZ": "Lait à la fin",
+        "T0": "Lait au départ",
+        "x": "Part de la vapeur sans gouttelettes"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steamburn_QK": "Chaleur de condensation",
+        "steamburn_m": "Masse",
+        "steamburn_L": "Chaleur latente de l’eau, 2257",
+        "steamburn_c": "Capacité thermique de l’eau, 4,184",
+        "steamburn_TS": "Température d’ébullition, 100",
+        "steamburn_T": "Température finale",
+        "steamburn_QD": "Chaleur de la vapeur",
+        "steamburn_QW": "Chaleur de l’eau bouillante",
+        "steamburn_mD": "Vapeur nécessaire",
+        "steamburn_mW": "Eau bouillante nécessaire",
+        "steamburn_mM": "Lait",
+        "steamburn_cM": "Capacité thermique du lait entier, 3,77",
+        "steamburn_TZ": "Lait à la fin",
+        "steamburn_T0": "Lait au départ",
+        "steamburn_x": "Part de la vapeur sans gouttelettes",
+        "steamburn_QA": "Chaleur du refroidissement"
+      },
+      "cases": {
+        "steamburn": {
+          "five": {
+            "title": "Condensation contre refroidissement : 5,4 fois",
+            "setting": "Un gramme de chaque, refroidi jusqu’à 0 °C.",
+            "reads": "Combien de fois la chaleur du refroidissement de 100 à 0 °C apporte la condensation.",
+            "why": "Vérifie l’affirmation principale de cette page. La source calcule par mole et avec la capacité thermique à 25 °C ; l’écart est donc de moins d’un pour mille."
+          },
+          "table": {
+            "title": "Table de vapeur : 2528 J jusqu’à 35 °C",
+            "setting": "Un gramme de chaque, refroidi jusqu’à 35 °C.",
+            "reads": "La chaleur d’un gramme de vapeur.",
+            "why": "Vérifie les deux étapes ensemble sur des valeurs tabulées : la table donne l’énergie contenue dans la vapeur à 100 °C et dans l’eau à 35 °C ; la différence est libérée. Elle vaut pour 1 bar, un peu moins que la pression normale."
+          },
+          "machine": {
+            "title": "Pesé : 17 g d’eau dans 250 g de lait",
+            "setting": "250 g de lait de 8 à 60 °C, vapeur sans gouttelettes.",
+            "reads": "La vapeur qui redevient de l’eau dans le lait.",
+            "why": "Vérifie le modèle sur une pesée. Il est 19 % au-dessus ; 25 % sont admis : un seul pot a été pesé, et les températures ne sont pas données avec lui, mais avec une autre mesure du même test."
+          },
+          "skin": {
+            "title": "Jusqu’à 35 °C : 9,3 fois la chaleur",
+            "setting": "Un gramme de chaque, refroidi jusqu’à 35 °C.",
+            "reads": "Combien de fois la chaleur de l’eau bouillante apporte la vapeur.",
+            "why": "Vérifie que l’avance de la vapeur grandit quand la cible est plus chaude. Les 35 °C de la peau sont supposés.",
+            "step": "Refroidissement : 4,184 J/(g·K) · 65 K = 272 J. Condensation : 2257 J. (2257 + 272) / 272 = 9,30."
+          },
+          "jug": {
+            "title": "Un pot de lait : 17,1 g de vapeur",
+            "setting": "200 g de lait de 5 à 60 °C, vapeur sans gouttelettes.",
+            "reads": "La vapeur nécessaire.",
+            "why": "Vérifie que le lait absorbe exactement la chaleur que cède la vapeur.",
+            "step": "Lait : 200 g · 3,77 J/(g·K) · 55 K = 41 470 J. Jusqu’à 60 °C, un gramme de vapeur cède 2257 J + 4,184 J/(g·K) · 40 K = 2424,4 J. 41 470 / 2424,4 = 17,1 g."
+          },
+          "pour": {
+            "title": "Le même pot : 248 g d’eau bouillante",
+            "setting": "200 g de lait de 5 à 60 °C, vapeur sans gouttelettes.",
+            "reads": "L’eau bouillante nécessaire.",
+            "why": "Vérifie le même calcul sans la condensation.",
+            "step": "Lait : 41 470 J, comme avec la vapeur. Jusqu’à 60 °C, un gramme d’eau bouillante cède 4,184 J/(g·K) · 40 K = 167,4 J. 41 470 / 167,36 = 247,8 g."
+          }
+        }
+      }
+    }
+  }
+}

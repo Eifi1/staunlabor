@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "teslacoil": {
+      "at": {
+        "coil": "In basso ci sono poche spire di filo grosso; dentro si alza una bobina con moltissime spire sottili e in cima c’è una sfera nuda o un anello di metallo. Nessun filo va dalla sorgente alla bobina alta. Eppure dalla sfera scoccano fulmini nell’aria. Nikola Tesla la inventò nel 1891.",
+        "page": "Qui vede una sola scarica, rallentata circa 170 000 volte: l’energia sparisce in basso e ricompare in alto. E può mettere fuori tempo i due circuiti."
+      },
+      "view_scene": "A sinistra il circuito in basso con condensatore, spinterometro e poche spire; al centro la bobina alta con la sfera; a destra tre barre: dove si trova ora l’energia",
+      "view_chart": "Due curve nel tempo: la tensione in basso si smorza mentre quella in alto cresce, e viceversa",
+      "view_tuning": "La quota della tensione ideale secondo lo scarto di accordo per tre accoppiamenti: una cima al centro, tanto più stretta quanto più lasco è l’accoppiamento",
+      "scene": {
+        "gap": "spinterometro",
+        "energy": "energia",
+        "below": "sotto",
+        "above": "sopra",
+        "heat": "calore"
+      },
+      "chart": {
+        "first": "tensione in basso, kV",
+        "second": "tensione in alto, kV",
+        "time": "tempo dalla scintilla, µs",
+        "caption": "Le due tensioni nel tempo, ciascuna nella sua scala. Tratteggiato: da qui l’aria presso la sfera cede alla scarica. Se le linee mancano, questo limite sta sopra l’immagine."
+      },
+      "trick": {
+        "axis": "circuito in basso più veloce, %",
+        "caption": "Quanta tensione ideale si raggiunge al massimo se il circuito in basso oscilla troppo lentamente (a sinistra) o troppo in fretta (a destra). Calcolato senza perdite, per tre accoppiamenti k."
+      },
+      "play": {
+        "title": "Accenda la bobina",
+        "hint": "Prima guardi l’energia salire e ridiscendere. Poi sposti l’accordo del circuito in basso del 10 % e confronti la tensione massima.",
+        "caption": "Circa 170 000 volte più lento che nella realtà; dopo 120 µs ricomincia. I fulmini sulla sfera indicano solo che la tensione basta per loro. Non fanno parte del calcolo.",
+        "time": "Istante",
+        "time_hint": "Il tempo trascorso dalla scintilla nello spinterometro. Se lo trascina, il disegno si ferma.",
+        "tuning": "Scarto di accordo del circuito in basso",
+        "tuning_hint": "Di quanto il circuito in basso, da solo, oscilla più in fretta (+) o più lentamente (−) di quello in alto. A 0 vanno a tempo. In una bobina vera si sposta per questo una presa sulla bobina in basso.",
+        "coupling": "Accoppiamento k",
+        "coupling_hint": "Quanto campo magnetico condividono le due bobine: 0 niente, 1 tutto. Sono segnati 0,05 e 0,2, fra cui stanno le bobine di Tesla consuete, e 0,6.",
+        "capacitor": "Condensatore in basso C₁",
+        "capacitor_hint": "Più capacità immagazzina più energia a parità di tensione. La bobina in basso viene cambiata insieme, così il ritmo resta uguale.",
+        "volts": "Tensione di carica V₁",
+        "volts_hint": "A questa tensione la scintilla scocca nello spinterometro e chiude il circuito in basso.",
+        "loss": "Perdita in basso per oscillazione",
+        "loss_hint": "Di tanto calerebbe ogni volta l’oscillazione del solo circuito in basso, soprattutto per il calore della scintilla. In alto qui è sempre l’1 %.",
+        "peak_tile": "Tensione massima in alto",
+        "ideal_tile": "Ideale, senza perdite",
+        "gain_tile": "Guadagno ideale √(C₁/C₂)",
+        "joules_tile": "Energia nel condensatore",
+        "handover_tile": "Durata di un passaggio, senza perdite",
+        "handover_note": "{{n}} oscillazioni del circuito in alto",
+        "low_tile": "Frequenza più bassa",
+        "high_tile": "Frequenza più alta",
+        "first_tile": "Bobina in basso L₁",
+        "second_tile": "Bobina in alto L₂",
+        "status": {
+          "peak": "In alto si raggiungono al massimo {{u}} kV, {{us}} µs dopo la scintilla; allora lì c’è il {{pct}} % dell’energia.",
+          "tuned": "I due circuiti vanno a tempo.",
+          "detuned": "I circuiti sono fuori tempo: anche senza perdite sarebbe possibile al massimo il {{pct}} % della tensione ideale.",
+          "sparks": "Basta per i fulmini: presso questa sfera l’aria cede alla scarica da {{breaks}} kV.",
+          "dark": "Non basta per i fulmini: questa sfera richiede {{breaks}} kV."
+        }
+      },
+      "model": {
+        "intro": "Un condensatore e una bobina formano insieme un circuito oscillante: la carica va avanti e indietro nella bobina come un pendolo. Nella bobina di Tesla ce ne sono due. Quello in basso ha un condensatore grande e poche spire, quello in alto moltissime spire e quasi nessuna capacità, solo quella delle spire stesse e della sfera. Un trasformatore carica il condensatore in basso finché scocca una scintilla nello spinterometro. La scintilla chiude il circuito e comincia l’oscillazione.",
+        "frequency": "La rapidità con cui un circuito oscilla da solo dipende insieme da bobina e condensatore. I due circuiti si costruiscono in modo che f₁ = f₂.",
+        "handover": "La bobina in basso condivide un po’ del suo campo magnetico con quella in alto. Ogni oscillazione in basso dà a quella in alto una piccola spinta. Allo stesso ritmo le spinte si sommano: in alto l’oscillazione cresce, in basso si smorza, finché quasi tutta l’energia è in alto. Poi tutto si svolge al contrario, e così va avanti e indietro, come in due pendoli accoppiati.",
+        "energy": "Senza perdite, alla fine nel circuito in alto c’è tanta energia quanta ce n’era all’inizio nel condensatore in basso. L’energia di un condensatore è metà della sua capacità per il quadrato della tensione.",
+        "volts": "Risolvendo per V₂: la stessa energia in una capacità molto più piccola significa una tensione molto più alta. Questa è la risposta alla domanda della pagina. Non conta il rapporto fra le spire, come in un trasformatore comune.",
+        "numbers": "In numeri: in basso 47 nF a 20 kV, cioè 9,4 J. In alto 25 pF, 1880 volte meno. La radice quadrata è 43,4, quindi sarebbero possibili 867 kV. Con le perdite qui supposte, in questo modello arriva in alto l’86 % dell’energia e si ottengono 805 kV, dopo 21,6 milionesimi di secondo. Fino ad allora il circuito in alto ha oscillato 4,7 volte.",
+        "air": "Una bobina vera che lancia fulmini non arriva così in alto. L’aria regge circa 30 kV al centimetro. Su una sfera isolata di 15 cm di raggio il limite si raggiunge a 450 kV, su uno spigolo o una punta molto prima. Allora la carica sfugge nell’aria e la tensione quasi non sale più. Il modello non tiene conto di questa fuga."
+      },
+      "computed": {
+        "circuits": "I due circuiti si calcolano insieme, a partire dalla scintilla. All’inizio tutta l’energia è nel condensatore in basso e non scorre corrente da nessuna parte.",
+        "equations": "In ogni circuito le tensioni devono annullarsi: sulla propria bobina, per il campo dell’altra, sulla resistenza e sul condensatore. Un apice indica la variazione al secondo, due apici la variazione di questa variazione.",
+        "split": "Uniti, due circuiti accordati non hanno più una frequenza ma due: qui 209 e 230,5 kHz invece di 218,7. Tutte e due insieme danno un battimento. Dopo il tempo T, mezzo battimento, l’energia è dall’altra parte: qui dopo 22,7 µs. Con le perdite il punto più alto si raggiunge un po’ prima.",
+        "detuned": "Se i circuiti oscillano a velocità diverse, passa dall’altra parte solo una parte dell’energia. Allora non si ottiene più di questa quota della tensione ideale. Ricavato per circuiti senza perdite.",
+        "steps": "Con le perdite la scarica è seguita in 1200 passi di 0,1 µs. Poiché le equazioni sono lineari, ogni passo è esatto a meno degli arrotondamenti; la tensione massima è cercata anche fra i passi. Il campo magnetico condiviso dalle due bobine conta nell’energia metà in basso e metà in alto.",
+        "values": "Da dove vengono i numeri: 47 nF, 20 kV e 25 pF stanno in un esempio di calcolo di Richie Burnett, i 218,7 kHz appartengono a un’altra bobina delle sue pagine. Le due bobine, 11,3 µH e 21,2 mH, ne conseguono. Le perdite sono supposte: 2 % per oscillazione in basso e 1 % in alto. Così arriva in alto l’86 % dell’energia; secondo Wikipedia nelle bobine moderne è oltre l’85 %.",
+        "left_out": "Tralasciati: i fulmini in alto, che prendono energia e limitano la tensione; il fatto che la scintilla in basso non perde la stessa quota a ogni oscillazione e a un certo punto si spegne; il fatto che la bobina alta è lunga e non porta ovunque la stessa corrente; e la ricarica prima della scintilla successiva."
+      },
+      "sweet": {
+        "trick": "Quello che conta è il tempo giusto. Chi spinge un’altalena al ritmo giusto ha bisogno di poca forza. Se il circuito in basso oscilla del 10 % troppo lentamente, dopo cinque oscillazioni di quello in alto è indietro di mezza: allora ogni spinta frena invece di spingere e l’energia torna indietro prima di essere tutta in alto. Invece di 805 si ottengono 566 kV, e 337 kV se è del 20 % troppo lento. Eppure nel condensatore c’è tanta energia quanta prima.",
+        "coupling": "Più stretto è l’accoppiamento, più rapido è il passaggio: 46 µs con k = 0,05, 23 µs con 0,1 e 11 µs con 0,2. Un passaggio rapido perdona uno scarto maggiore e perde meno per strada. La tensione ideale non cambia. Nel 1904 Paul Drude calcolò che, se le perdite non sono troppo grandi, il valore migliore è k = 0,6: allora la frequenza più alta è esattamente il doppio della più bassa.",
+        "quench": "In realtà la scintilla in basso dovrebbe spegnersi appena tutta l’energia è in alto: allora il circuito in basso sarebbe aperto e l’energia non potrebbe più tornare. Secondo Burnett la prima volta non riesce quasi mai, perché l’aria nello spinterometro è ancora troppo calda. Qui la scintilla continua ad ardere, perciò vede l’energia ridiscendere."
+      },
+      "symbols": {
+        "f": "frequenza del circuito in basso e di quello in alto, ciascuno da solo",
+        "L": "induttanza della bobina in basso e di quella in alto",
+        "C": "capacità del circuito in basso e di quello in alto",
+        "V1": "tensione sul condensatore in basso all’innesco",
+        "V2": "tensione ideale in alto: a tempo, senza perdite",
+        "V": "tensione massima in alto",
+        "q": "carica nel condensatore in basso e in quello in alto",
+        "R": "resistenza che rappresenta le perdite in basso e in alto",
+        "M": "mutua induttanza delle due bobine",
+        "k": "accoppiamento, da 0 a 1",
+        "fpm": "frequenza più alta e più bassa dei circuiti uniti",
+        "falone": "frequenza comune dei due circuiti da soli",
+        "T": "durata di un passaggio",
+        "delta": "misura dello scarto di accordo, 0 a tempo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "teslacoil_V1": "tensione sul condensatore in basso all’innesco",
+        "teslacoil_V2": "tensione ideale in alto: a tempo, senza perdite",
+        "teslacoil_V": "tensione massima in alto",
+        "teslacoil_k": "accoppiamento, da 0 a 1",
+        "teslacoil_f": "frequenza comune dei due circuiti da soli",
+        "teslacoil_delta": "misura dello scarto di accordo, 0 a tempo",
+        "teslacoil_f12": "frequenza del circuito in basso e di quello in alto, ciascuno da solo",
+        "teslacoil_C1": "capacità del condensatore in basso",
+        "teslacoil_C2": "capacità in alto",
+        "teslacoil_low": "frequenza più bassa dei circuiti uniti",
+        "teslacoil_high": "frequenza più alta dei circuiti uniti",
+        "teslacoil_W": "energia nel condensatore carico"
+      },
+      "cases": {
+        "teslacoil": {
+          "joules": {
+            "title": "Energia nel condensatore: 9,4 J",
+            "setting": "47 nF, caricato a 20 kV: l’inizio di questa pagina.",
+            "reads": "L’autore ottiene 9,4 J per lo stesso condensatore.",
+            "why": "Verifica l’energia da cui parte tutto il resto."
+          },
+          "volts": {
+            "title": "Tutto in alto: 867 kV",
+            "setting": "47 nF a 20 kV in basso, 25 pF in alto. Si confronta la casella «Ideale, senza perdite».",
+            "reads": "Secondo l’autore, gli stessi 9,4 J in 25 pF danno 867 kV.",
+            "why": "Verifica il cuore della pagina: la tensione segue dal rapporto delle capacità. Questa pagina dà 867,2 kV, la fonte arrotonda a tre cifre."
+          },
+          "split": {
+            "title": "Una frequenza diventa due: 209 kHz",
+            "setting": "I due circuiti da soli a 218,7 kHz, accoppiamento 0,1. Si confronta la più bassa delle due frequenze.",
+            "reads": "Lo spettro ha due picchi, a 209 e a 230 kHz.",
+            "why": "Verifica quanto l’accoppiamento separa le frequenze; ne segue quanto dura un passaggio. Questa pagina dà 208,5 kHz."
+          },
+          "twice": {
+            "title": "Accoppiamento 0,6: esattamente il doppio",
+            "setting": "I due circuiti a tempo, accoppiamento 0,6. Si confronta la frequenza più alta divisa per la più bassa.",
+            "reads": "Perché sia 2ω₁ = ω₂ l’accoppiamento deve essere 0,6. Così è progettato un generatore di impulsi da 500 kV dell’Istituto Paul Scherrer a Villigen, in Svizzera.",
+            "why": "Verifica le due frequenze lontano dall’accoppiamento lasco, dove un’approssimazione per k piccoli fallirebbe."
+          },
+          "drude": {
+            "title": "Il calcolo di Drude del 1904: 87 %",
+            "setting": "Accoppiamento 0,6 e 25,2 % di perdita in basso: con l’1 % in alto corrisponde in media allo smorzamento 0,15 di Drude. Si confronta la tensione massima divisa per quella ideale.",
+            "reads": "Drude trova 1,74 invece del 2 che si avrebbe senza smorzamento: il 13 % in meno.",
+            "why": "Confronta il calcolo a passi con perdite con uno indipendente fatto a mano. Questa pagina dà 0,868; Drude trascurò che le perdite spostano un poco le frequenze."
+          },
+          "detuned": {
+            "title": "Fuori accordo del 10 %: 69 % della tensione",
+            "setting": "Il circuito in basso più lento del 10 % di quello in alto, accoppiamento 0,1. Si confronta la quota nella riga di stato, senza perdite.",
+            "reads": "Se i circuiti non sono accordati esattamente, l’energia passa solo in parte.",
+            "why": "Verifica la formula per i circuiti fuori accordo. Nessuna fonte dà il valore.",
+            "step": "Dalle due equazioni senza resistenza seguono due frequenze; la tensione in alto è la differenza di due oscillazioni ugualmente ampie a queste frequenze. Con δ = 0,9 − 1/0,9 = −0,2111 e 2k = 0,2 si ha δ/2k = −1,0556 e la quota è 1/√(1 + 1,0556²) = 0,6877."
+          }
+        }
+      }
+    }
+  }
+}

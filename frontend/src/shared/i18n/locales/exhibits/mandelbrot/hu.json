@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "mandelbrot": {
+      "view_map": "A helyek térképe: feketében egy szívből és korongokból álló alakzat, körülötte színek aszerint, hogy a hely melyik körben száll el",
+      "view_plane": "z útja világos vonalként pontról pontra, alatta feketében azok a kezdetek, amelyek maradnak, és egy szaggatott kör",
+      "view_near": "Három görbe körről körre ugyanazon a cikcakkvonalon halad, majd egymás után elhagyja",
+      "at": {
+        "rule": "Vegyen egy számot, emelje négyzetre, és adjon hozzá egy rögzített c számot. Az eredménnyel tegye ugyanezt, és így tovább. A kezdet nulla. Ha c = 1, a sor 0, 1, 2, 5, 26: ez elszáll. Ha c = −1, a sor 0, −1, 0, −1: ez marad.",
+        "map": "Itt c egy egész síkon lehet, nem csak a számegyenesen. A térkép minden c helyen ugyanazt kérdezi. Fekete az, ami marad: a Mandelbrot-halmaz. A színek megmondják, melyik körben száll el egy hely.",
+        "history": "1978-ban Robert Brooks és Peter Matelski határozta meg és rajzolta le elsőként a halmazt. 1980-ban Benoît Mandelbrot az IBM-nél sokkal finomabb képeket készített róla. Az ő nevét viseli."
+      },
+      "play": {
+        "title": "Marad, vagy elszáll?",
+        "hint": "Koppintson a térképre, vagy húzza rajta az ujját. A második kép azonnal megmutatja, merre jár z ezen a helyen. A fekete perem közelében változik a legtöbb.",
+        "one": "Egy kör",
+        "looks": "Érdemes megnézni",
+        "look": {
+          "whole": "Az egész halmaz",
+          "valley": "Rés",
+          "spiral": "Spirál",
+          "copy": "Kis másolat",
+          "end": "A számok vége"
+        },
+        "re": "c oldalra",
+        "re_hint": "Addig ér, ameddig a térkép. 12 nullás nagyítás fölött a csúszka túl durva; ilyenkor csak a térképre koppintva lehet helyet választani.",
+        "im": "c felfelé",
+        "im_hint": "Nulla alatt a tükörkép van: a halmaz fent és lent egyforma.",
+        "zeros": "A nagyítás nullái",
+        "zeros_hint": "3 ezerszereset jelent, 6 milliószorosat. A nagyítás a választott hely körül történik.",
+        "limit": "Körök a térképhez",
+        "limit_hint": "Ami akkor még ott van, fekete lesz. Túl kevés körrel a halmaz túl vastagnak látszik.",
+        "shown": "Kirajzolt körök",
+        "shown_hint": "A második kép ennyi lépést mutat z útjából, legfeljebb addig, amíg z el nem száll.",
+        "distance_tile": "z távolsága a nullától",
+        "flown_tile": "z elszállásának köre",
+        "grain_tile": "Szám képpontonként",
+        "blocks": "Itt több képpont ugyanarra a számra esik. A kockák nem a halmazhoz tartoznak, a számítógéptől származnak.",
+        "caption_map": "A c helyek térképe. A gyűrű az Ön helye. Azonos szín azonos kört jelent. 42 kör után a színek elölről kezdődnek.",
+        "caption_whole": "z útja a nullától a narancssárga pontig. A szaggatott kör 2-re van a nullától. Fekete: kezdetek, amelyek 150 kör után még megvannak.",
+        "caption_dust": "z útja, amíg el nem hagyja a nullától 2-re lévő szaggatott kört. Feketék azok a kezdetek volnának, amelyek 150 kör után még megvannak. Ami örökre marad, itt csupán por.",
+        "status": {
+          "flies": "Ez a hely elszáll. A kör, amelyben z először kerül 2-nél messzebb a nullától: {{rounds}}.",
+          "sure": "Ez a hely marad, ez bizonyított: a nagy szívben vagy a tőle balra lévő korongban van.",
+          "sure_one": "Ez a hely marad, ez bizonyított: z egyetlen ponton megállapodik.",
+          "sure_many": "Ez a hely marad, ez bizonyított: z a végén körben ugrál. Pontok száma: {{places}}.",
+          "still_one": "{{rounds}} kör után z még megvan, és egyetlen ponton áll.",
+          "still_many": "{{rounds}} kör után z még megvan, és körben ugrál. Pontok száma: {{places}}.",
+          "open": "{{rounds}} kör után z még megvan, és ismétlődés nem látszik. Hogy valaha elszáll-e, azt a számítás nem mondja meg."
+        }
+      },
+      "model": {
+        "plane": "z és c egy sík helyei. A négyzetre emelés itt azt jelenti: a nullától mért távolságot önmagával szorozzuk, a szöget megduplázzuk. Aztán c eltolja az eredményt, és kezdődik a következő kör.",
+        "rule": "Ez az egész szabály. z első helye a nulla.",
+        "numbers": "A számítógépnek minden hely két közönséges szám: mennyire oldalra és mennyire felfelé.",
+        "parts": "Így lesznek a régi x-ből és y-ból az újak. a és b a c két száma.",
+        "far": "Ha z egyszer 2-nél messzebb kerül a nullától, nem tér vissza.",
+        "escape": "Ez akkor igaz, ha z legalább olyan messze van, mint c. 2 fölött a zárójel nagyobb 1-nél, és minden kör messzebb viszi z-t.",
+        "stay": "Az elszállást tehát véges sok körrel be lehet bizonyítani. A maradást nem: hátha éppen a következő körben történik. Csak egyes területekre vannak képletek.",
+        "sure": "Az első két sor a nagy szívet írja le, a harmadik a tőle balra lévő korongot. Máshol a fekete a térképen csak ennyit jelent: a beállított körök után még megvan.",
+        "julia": "A második képen c rögzített, és minden képpont egy másik kezdet z számára. A soha el nem szálló kezdetek alkotják c kitöltött Julia-halmazát. Ez pontosan akkor összefüggő, ha c a Mandelbrot-halmazhoz tartozik. Különben porrá esik szét."
+      },
+      "computed": {
+        "solved": "Az oldal a térkép 128 000 képpontjának (400 × 320) mindegyikén körről körre számol, amíg z 2-nél messzebb nem kerül, vagy le nem járnak a beállított körök. Az Ön helyét akár 100 000 körön át követi. Aztán megnézi, hogy legfeljebb 64 további kör után z visszatér-e ugyanoda. A nagy szívben és a mellette lévő korongban nem számlál: ott magából a bizonyításból következik az egy vagy két pont.",
+        "honest": "A számítógépben egy számnak 53 bináris jegye van. 0,5 és 1 között két szomszéd 2⁻⁵³ távolságra van, ez nagyjából egy billiárdod tizede. Ezért a spirálnál valamivel 14 nulla alatt kezdve több képpont esik ugyanarra a számra. Minden kör eredménye is kerekített: a perem közelében egy hely ezért másképp végezheti, mint pontos számokkal.",
+        "grain": "Ennyi számítógépes szám jut egy képpontra, ha a térkép legnagyobb száma 0,5 és 1 között van. 1 alatt már nem jut mindegyiknek.",
+        "left_out": "Kimaradtak a több számjegyű számok, amelyekkel más programok még mélyebbre jutnak, és a két kör közti lágy színátmenetek."
+      },
+      "sweet": {
+        "answer": "A szabály rövid, de újra meg újra a saját eredményére alkalmazzuk. Ha tíz kört egyetlen képletként írunk ki, c legnagyobb kitevője már 512, húsz kör után 524 288. A kép nem azt az egy sort mutatja, hanem azt, ami több száz kör után lett belőle.",
+        "degree": "c legnagyobb kitevője n kör után. Minden kör megduplázza.",
+        "near": "Ehhez jön a perem. A 0 oldalra, 1 felfelé hely pontosan rajta van, és z ott örökké két pont között ugrál. Egy ezreddel jobbra tőle z a 11. körben száll el, egy milliomoddal a 19.-ben, egy milliárdoddal a 26.-ban. Ezerszer közelebb itt csak hét-nyolc körrel tart tovább, aztán ez a parányi különbség is dönt.",
+        "copies": "Ezért nem ér véget soha a perem: annyira kanyargós, hogy a dimenziója 2, mint egy felületé, ahogy Mitsuhiro Shishikura bebizonyította. Az egész alakzat tetszőlegesen kicsi másolatai rejlenek benne, mindegyik egy kicsit más. A „Kis másolat” gomb az egyikhez vezet. De végtelenül finom csak a matematika halmaza; a számítógép mindig csak a kezdetét mutatja.",
+        "pi": "Még a pi szám is benne van. A szív és a korong közti résben, −0,75 oldalra és 0,0001 felfelé, 31 417 kör kell. Ez 0,0001-del szorozva 3,1417. Minél közelebb van a hely ahhoz a ponthoz, ahol a szív és a korong összeér, annál pontosabban adódik a pi.",
+        "chaos_link": "Itt is szinte a semmiből lesz nagy különbség:",
+        "kochisland_link": "Egy másik perem, amely sosem ér véget, ugyanilyen rövid szabályból:",
+        "chaosgame_link": "És egy szabály, amely sorsolással rajzolja a mintáját:"
+      },
+      "near": {
+        "far": "z távolsága a nullától",
+        "round": "Kör",
+        "caption": "Szaggatottan a peremen lévő hely. Színesen három hely tőle jobbra: egy ezredre (10⁻³), egy milliomodra (10⁻⁶) és egy milliárdodra (10⁻⁹). Röviddel az elszállás előttig a görbéik egymáson fekszenek."
+      },
+      "symbols": {
+        "z": "z helye n kör után",
+        "next": "z helye egy körrel később",
+        "c": "a térképen választott hely",
+        "x": "z oldalra és felfelé",
+        "new": "ugyanezek egy körrel később",
+        "a": "c oldalra és felfelé",
+        "q": "a c hely távolsága a szív bevágásától, négyzetre emelve",
+        "G": "c legnagyobb kitevője",
+        "n": "a körök száma",
+        "g": "szám képpontonként",
+        "w": "a térkép szélessége, 400 képpont"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mandelbrot": {
+          "flight": {
+            "title": "Három kör, ha c = 1",
+            "setting": "c = 1, három kör.",
+            "reads": "Négyzetre emelés és 1 hozzáadása, háromszor.",
+            "why": "Magát a szabályt ellenőrzi: három kör után z értéke 5."
+          },
+          "two": {
+            "title": "Ide-oda, ha c = −1",
+            "setting": "c = −1.",
+            "reads": "A sorozat két kör után ismétlődik.",
+            "why": "A számítást ellenőrzi körről körre: z csak 2 ponton jár."
+          },
+          "rabbit": {
+            "title": "Douady nyula",
+            "setting": "c = −0,123 oldalra, 0,745 felfelé.",
+            "reads": "Azon pontok száma, amelyek között z végül ugrál.",
+            "why": "Egy szíven és nagy korongon kívüli helyet ellenőriz: az irodalom szerint a területén 3 pont van."
+          },
+          "cusp": {
+            "title": "Közvetlenül a bevágás mellett",
+            "setting": "c = 0,2501, egy tízezreddel a szív bevágása mellett.",
+            "reads": "A kör, amelyben z túljut a 2-n.",
+            "why": "A körök számolását ellenőrzi: az irodalomban 312 áll."
+          },
+          "valley": {
+            "title": "Pi a résben",
+            "setting": "c = −0,75 oldalra, 0,0001 felfelé.",
+            "reads": "A körök száma szorozva a rés közepétől mért távolsággal.",
+            "why": "31 417 egymás utáni kört ellenőriz: a szorzat 3,1417, és az irodalom szerint a távolság csökkenésével a pihez közelít."
+          },
+          "grain": {
+            "title": "Szám képpontonként",
+            "setting": "A spirálnál, 13 nullás nagyítás.",
+            "reads": "Egy képpont szélessége osztva két szám távolságával.",
+            "why": "Azt ellenőrzi, milyen közel van a számok vége: képpontonként 6,76 marad.",
+            "step": "Nagyítás nélkül a térkép 3 széles, itt tehát 3 · 10⁻¹³, 400 képpontra osztva. A forrás szerint 2ⁿ és 2ⁿ⁺¹ között két szám távolsága 2ⁿ⁻⁵². A térkép legnagyobb száma 0,7757, ez 2⁻¹ és 1 között van. A távolság tehát 2⁻⁵³."
+          }
+        }
+      },
+      "symbols": {
+        "mandelbrot_z3": "z távolsága a nullától három kör után",
+        "mandelbrot_p": "a pontok száma, amelyeken z végül ugrál",
+        "mandelbrot_N": "a kör, amelyben z elszáll",
+        "mandelbrot_e": "távolság a rés közepétől",
+        "mandelbrot_g": "szám képpontonként"
+      }
+    }
+  }
+}

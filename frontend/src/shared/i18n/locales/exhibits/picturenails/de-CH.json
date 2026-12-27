@@ -1,0 +1,139 @@
+{
+  "experiments": {
+    "picturenails": {
+      "at": {
+        "wall": "Ein Bild hängt an einer Schnur. Ihre beiden Enden sind am Rahmen fest, dazwischen läuft sie um zwei Nägel. Zieht man einen Nagel heraus, hält üblicherweise noch der andere.",
+        "play": "Wickeln Sie die Schnur so, dass das Bild an beiden Nägeln hängt und fällt, gleich welchen der beiden Sie ziehen."
+      },
+      "view_scene": "Ein Bild an einer Schnur, die um nummerierte Nägel gewickelt ist, jede Windung in der Farbe ihres Nagels",
+      "play": {
+        "title": "Wickeln und ziehen",
+        "hint": "Wickeln Sie die Schnur um die Nägel, von links nach rechts gelesen. Dann ziehen Sie einen Nagel.",
+        "nails": "Zahl der Nägel",
+        "nail": "Nagel {{nail}}",
+        "wind": "Im Uhrzeigersinn um Nagel {{nail}}",
+        "wind_back": "Gegen den Uhrzeigersinn um Nagel {{nail}}",
+        "pull": "Nagel {{nail}} ziehen",
+        "unwind": "Schnur abwickeln",
+        "back": "Nägel wieder einschlagen",
+        "caption": "Spätere Windungen um denselben Nagel liegen aussen. Gerechnet ist ohne Reibung: Eine echte Schnur kann klemmen.",
+        "turns_tile": "Windungen",
+        "left_tile": "Davon übrig",
+        "net_tile": "Nagel {{nail}}: hin minus zurück",
+        "enough": "Es fällt ohne Nagel: {{sets}}",
+        "presets": {
+          "usual": "Wie üblich",
+          "any_one": "Jeder einzelne wirft es ab",
+          "any_two": "Erst zwei werfen es ab",
+          "any_three": "Erst drei werfen es ab"
+        },
+        "status": {
+          "none": "Die Schnur läuft um keinen Nagel: Das Bild liegt am Boden.",
+          "moving": "Nagel {{nail}} ist gezogen. Was sich aufhebt, zieht sich zurück.",
+          "hangs": "Das Bild hängt. Windungen: {{turns}}. Ziehen Sie einen Nagel.",
+          "falls": "Das Bild fällt: Ohne Nagel {{nails}} bleibt keine Windung übrig.",
+          "still": "Das Bild hängt noch. Ohne Nagel {{nails}} übrige Windungen: {{turns}}."
+        }
+      },
+      "word": {
+        "label": "Der Weg der Schnur, Windung für Windung",
+        "clockwise": "Nagel {{nail}}, im Uhrzeigersinn",
+        "counter": "Nagel {{nail}}, gegen den Uhrzeigersinn",
+        "gone": "{{turn}}, aufgelöst"
+      },
+      "symbols": {
+        "x1": "eine Windung im Uhrzeigersinn um Nagel 1",
+        "x2": "eine Windung im Uhrzeigersinn um Nagel 2",
+        "back1": "dieselbe Windung gegen den Uhrzeigersinn",
+        "back2": "dieselbe Windung gegen den Uhrzeigersinn",
+        "one": "die Schnur läuft um keinen Nagel",
+        "PQ": "zwei Wicklungen, die keinen Nagel gemeinsam haben",
+        "backPQ": "dieselben Wicklungen rückwärts",
+        "L1": "Windungen, wenn Nagel um Nagel dazukommt",
+        "L2": "Windungen, wenn man Hälften zusammensetzt",
+        "n": "Zahl der Nägel"
+      },
+      "model": {
+        "word": "Schreiben Sie den Weg der Schnur auf, vom linken Ende am Rahmen bis zum rechten. Jede Windung um einen Nagel ist ein Zeichen: x₁ heisst einmal im Uhrzeigersinn um Nagel 1, x₁⁻¹ einmal gegen den Uhrzeigersinn. So wird aus der Wicklung ein Wort.",
+        "cancel": "Zwei Regeln genügen. Stehen eine Windung und ihre Gegenrichtung um denselben Nagel nebeneinander, heben sie sich auf: Die Schnur rutscht vom Nagel. Und wer einen Nagel zieht, streicht alle seine Zeichen. Bleibt kein Zeichen übrig, fällt das Bild. Sonst hängt es.",
+        "trick": "Der Trick: um Nagel 1, um Nagel 2, um Nagel 1 zurück, um Nagel 2 zurück. Nirgends steht eine Windung neben ihrer Gegenrichtung, also hält die Schnur. In der Mathematik heisst ein solches Wort Kommutator.",
+        "without": "Ohne Nagel 1 stehen die beiden Windungen um Nagel 2 nebeneinander und heben sich auf. Ohne Nagel 2 geschieht dasselbe mit denen um Nagel 1.",
+        "order": "Wer nur zählt, bekommt schon vorher null: um jeden Nagel einmal hin und einmal zurück. Was das Bild hält, ist allein die Reihenfolge. Beim Zusammenzählen darf man sie vertauschen, bei der Schnur nicht: Erst Nagel 1 und dann Nagel 2 ist ein anderer Weg als umgekehrt.",
+        "rings": "Denkt man sich beide Nägel zu grossen Ringen gebogen und die Schnur geschlossen, wird aus dem Trick das Muster der Borromäischen Ringe: Drei Ringe halten zusammen, obwohl keine zwei von ihnen ineinanderhängen. Das Rätsel mit den zwei Nägeln stellte laut Erik Demaine und seinen Mitautoren A. Spivak im Jahr 1997.",
+        "real": "Das Modell kennt keine Reibung. Eine echte Schnur kann sich festklemmen, dann muss man nachhelfen: Bei Demaines Vorführungen wird das Seil entwirrt und an den Enden gezogen. Auch Nagelköpfe, an denen die Schnur hängen bliebe, fehlen hier.",
+        "knots": "Beim Knoten ist es umgekehrt, ihn hält gerade die Reibung:"
+      },
+      "computed": {
+        "search": "Die Seite liest das Wort von links nach rechts und streicht Nachbarn, die sich aufheben, bis nichts mehr geht. Ein Test dieser Seite probiert alle kurzen Wörter durch. Für zwei Nägel geht es nicht mit weniger als vier Windungen; mit vier gibt es 108 Wörter ohne solche Nachbarn, und 8 davon leisten es. Für drei Nägel sind zehn Windungen die wenigsten.",
+        "more": "Für mehr Nägel setzt man in den Trick selbst wieder Wicklungen ein. Löst sich P auf oder löst sich Q auf, so hebt sich das Ganze auf.",
+        "long": "Kommt Nagel um Nagel dazu, braucht es L₁ Windungen, mit jedem Nagel mehr als doppelt so viele. Setzt man immer zwei gleich grosse Hälften zusammen, sind es nur L₂. Diese zweite Formel gilt für 2, 4, 8, 16 und so weiter Nägel.",
+        "picture": "Gerechnet wird nur mit dem Wort. Wie weit die Schlingen sind und wie lange jeder Schritt dauert, ist gewählt. Welches Stück Schnur vorn liegt, spielt keine Rolle, denn beide Enden sind am Bild.",
+        "left_out": "Weggelassen sind Reibung, Dicke und Steifigkeit der Schnur und das Gewicht des Bildes. Mehr als 24 Windungen nimmt die Seite nicht an."
+      },
+      "table": {
+        "nails": "Nägel",
+        "one_by_one": "Nagel um Nagel",
+        "by_halves": "in Hälften",
+        "caption": "So viele Windungen brauchen die beiden Bauweisen, damit das Bild fällt, sobald irgendein Nagel fehlt."
+      },
+      "sweet": {
+        "answer": "Ja. Wickeln Sie die Schnur im Uhrzeigersinn um Nagel 1, dann ebenso um Nagel 2, dann gegen den Uhrzeigersinn um Nagel 1 und zuletzt gegen den Uhrzeigersinn um Nagel 2.",
+        "how": "Jeder Nagel trennt beim anderen das Hin vom Zurück. Fehlt einer, treffen sich beim anderen Hin und Zurück und lösen sich auf.",
+        "try": "Es geht auch von Hand, mit den Fingern einer zweiten Person als Nägeln. Den Autoren reichte dafür bei drei Nägeln ein knapper Meter Schnur.",
+        "two": "Auch das Gegenteil geht: Bei drei Nägeln kann das Bild jeden einzelnen fehlenden Nagel verzeihen und fällt erst ohne zwei. Demaine und seine Mitautoren haben bewiesen, dass sich jede solche Regel wickeln lässt, solange ein gefallenes Bild nicht durch weiteres Ziehen wieder hängen soll."
+      }
+    },
+    "checks": {
+      "cases": {
+        "picturenails": {
+          "trick": {
+            "title": "Der Trick: beide Nägel werfen das Bild ab",
+            "setting": "Zwei Nägel, vier Windungen: 1 hin, 2 hin, 1 zurück, 2 zurück.",
+            "reads": "Demaine und andere: Entfernt man einen der beiden Nägel, hebt sich alles auf, und das Bild fällt.",
+            "why": "Zählt die einzelnen Nägel, ohne die das Bild fällt. Es müssen 2 sein, und mit beiden muss es hängen."
+          },
+          "three": {
+            "title": "Drei Nägel: zehn Windungen",
+            "setting": "Drei Nägel, zehn Windungen.",
+            "reads": "Demaine und andere: Nagel um Nagel gebaut hat die Wicklung 2ⁿ + 2ⁿ⁻¹ − 2 Zeichen, und sie fällt, gleich welchen Nagel man entfernt.",
+            "why": "Prüft die Bauweise und zugleich, dass das Bild ohne jeden einzelnen Nagel fällt. Sonst stünde hier null."
+          },
+          "four_long": {
+            "title": "Vier Nägel, Nagel um Nagel: 22 Windungen",
+            "setting": "Vier Nägel, 22 Windungen.",
+            "reads": "Demaine und andere: 2ⁿ + 2ⁿ⁻¹ − 2 Zeichen; für vier Nägel nennen sie 22.",
+            "why": "Prüft die lange Bauweise, bei der eine falsch umgekehrte Reihenfolge auffallen würde."
+          },
+          "four_short": {
+            "title": "Vier Nägel in Hälften: 16 Windungen",
+            "setting": "Vier Nägel, 16 Windungen.",
+            "reads": "Demaine und andere: Diese Folge hat 16 Zeichen statt der 22.",
+            "why": "Prüft die kurze Bauweise: 6 Windungen weniger, und das Bild fällt trotzdem ohne jeden einzelnen Nagel."
+          },
+          "two_of_three": {
+            "title": "Erst zwei von drei werfen es ab",
+            "setting": "Drei Nägel, sechs Windungen: 1, 2, 3 hin, dann 1, 2, 3 zurück.",
+            "reads": "Demaine und andere, Rätsel 2: Ohne zwei beliebige Nägel fällt das Bild, ohne einen einzigen hängt es.",
+            "why": "Prüft auch, wann das Bild hängen bleiben muss. Fiele es zu leicht, wären es mehr als 4.",
+            "step": "Aus drei Nägeln kann man sieben verschiedene Gruppen ziehen: drei einzelne, drei Paare und alle drei. Fallen soll es bei den drei Paaren und bei allen dreien, also bei 4."
+          },
+          "mixed": {
+            "title": "Nagel 1, oder 2 und 3 zusammen",
+            "setting": "Drei Nägel, sechs Windungen: 1, 2, 3 hin, dann 1, 3, 2 zurück.",
+            "reads": "Demaine und andere, Rätsel 3: Ohne den ersten Nagel fällt das Bild, ebenso ohne den zweiten und dritten zusammen, nicht aber ohne einen von diesen allein.",
+            "why": "Unterscheidet sich vom vorigen Fall nur in der Reihenfolge der letzten zwei Windungen. Wer die Reihenfolge nicht beachtet, bekommt zweimal dasselbe.",
+            "step": "Vier der sieben Gruppen enthalten Nagel 1. Dazu kommt das Paar aus 2 und 3: zusammen 5."
+          }
+        }
+      },
+      "symbols": {
+        "picturenails_x1": "eine Windung im Uhrzeigersinn um Nagel 1",
+        "picturenails_x2": "eine Windung im Uhrzeigersinn um Nagel 2",
+        "picturenails_x3": "eine Windung im Uhrzeigersinn um Nagel 3",
+        "picturenails_back": "dieselbe Windung gegen den Uhrzeigersinn, für jeden Nagel",
+        "picturenails_turns": "Zahl der Windungen",
+        "picturenails_n": "Zahl der Nägel"
+      }
+    }
+  }
+}

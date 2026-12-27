@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "stutterbrake": {
+      "at": {
+        "cars": "Due auto uguali vanno verso lo stesso ostacolo. Nello stesso istante i due conducenti premono a fondo il freno e sterzano altrettanto a sinistra. Alla prima si bloccano le ruote. La seconda ha un ABS, che allenta il freno per un attimo, ancora e ancora.",
+        "you": "Lei sceglie la velocità, la strada, quanto si sterza e quanto è lontano l’ostacolo. Dall’alto si vede quale auto riesce a passare.",
+        "no_advice": "È un modello, non una lezione di guida: calcola con una sola ruota invece di quattro, e un vero ABS regola in modo più fine di questo."
+      },
+      "view_scene": "Due strade viste dall’alto: un’auto con le ruote bloccate e una con l’ABS, un ostacolo davanti a ciascuna",
+      "view_wheels": "Velocità dell’auto e delle ruote nel tempo, e sotto la coppia frenante",
+      "view_shares": "Aderenza per frenare e per sterzare, secondo lo slittamento della ruota",
+      "cars": {
+        "locked": "ruote bloccate",
+        "antilock": "con ABS"
+      },
+      "scene": {
+        "hit": "urto a {{v}} km/h",
+        "speed": "{{v}} km/h",
+        "ahead": "{{m}} m fino all’ostacolo"
+      },
+      "play": {
+        "title": "Frenare e scansare",
+        "hint": "I due pedali si premono nello stesso istante. Ogni cambiamento riporta le auto all’inizio. Al rallentatore si vede come sono girate le ruote anteriori.",
+        "speed": "Velocità",
+        "speed_hint": "La velocità delle due auto quando i conducenti premono il freno.",
+        "steer": "Angolo di sterzo",
+        "steer_hint": "Di quanto i conducenti girano le ruote anteriori rispetto alla direzione di marcia. A 0° entrambi frenano diritto.",
+        "ahead": "Distanza dell’ostacolo",
+        "ahead_hint": "Dal muso dell’auto, nell’istante in cui si preme il freno. Il tempo di reazione è già passato.",
+        "road": "Strada",
+        "roads": {
+          "dry": "asciutta",
+          "wet": "bagnata",
+          "gravel": "ghiaia"
+        },
+        "caption": "Di traverso alla strada la scala è diversa che per il lungo, e la sterzata delle ruote anteriori è disegnata quattro volte più grande. Traccia continua: le ruote scivolano. Passa l’auto che all’altezza dell’ostacolo si è spostata di almeno 2 m.",
+        "status": {
+          "drive": "Le due auto stanno frenando.",
+          "locked": {
+            "stops": "Con le ruote bloccate l’auto si ferma dopo {{way}} m, prima dell’ostacolo.",
+            "passes": "Con le ruote bloccate l’auto scivola accanto all’ostacolo, a {{side}} m di lato.",
+            "hits": "Con le ruote bloccate l’auto urta a {{kmh}} km/h; si è spostata di {{side}} m."
+          },
+          "antilock": {
+            "stops": "Con l’ABS si ferma dopo {{way}} m, prima dell’ostacolo.",
+            "passes": "Con l’ABS passa accanto all’ostacolo a {{kmh}} km/h, a {{side}} m di lato.",
+            "hits": "Con l’ABS urta a {{kmh}} km/h; si è spostata di {{side}} m."
+          }
+        },
+        "locked_side_tile": "Di lato, bloccate",
+        "antilock_side_tile": "Di lato, con ABS",
+        "locked_way_tile": "Frenata, bloccate",
+        "antilock_way_tile": "Frenata, con ABS",
+        "lock_tile": "Ruota ferma dopo",
+        "rate_tile": "L’ABS allenta il freno",
+        "longer_tile": "Con l’ABS più lunga del",
+        "note": "«Di lato» vale all’altezza dell’ostacolo, o dove l’auto si ferma prima; gli spazi di frenata valgono senza ostacolo. Fino all’arresto questo ABS allenta il freno {{times}} volte. La strada non regge più di {{hold}} N·m di coppia frenante."
+      },
+      "chart": {
+        "car": "auto (ABS)",
+        "rim_abs": "ruota con ABS",
+        "rim_locked": "ruota bloccata",
+        "torque": "coppia frenante (N·m)",
+        "time": "tempo (s)",
+        "works": "ABS",
+        "braking": "frena",
+        "steering": "sterza",
+        "grip": "aderenza",
+        "slip": "slittamento (%)",
+        "wheels_caption": "In alto la velocità: una ruota si blocca subito, l’altra viene ripresa ogni volta. In basso, quanto si frena. Sopra la linea tratteggiata la strada non regge più; ciò che supera l’immagine è tagliato al bordo. Sotto i 6 km/h l’ABS si spegne."
+      },
+      "sweet": {
+        "share": "Una ruota può dividere la sua aderenza finché rotola: una parte frena, una parte spinge l’auto di lato. Con 5° di sterzo e il 14 % di slittamento, sul bagnato sono 0,69 e 0,36 del peso. Se la ruota è ferma, lo pneumatico scivola semplicemente dove va l’auto. Allora frena ancora con 0,64, ma non sterza per niente, per quanto si giri il volante.",
+        "caption": "Strada bagnata, 5° di sterzo. All’estrema sinistra la ruota rotola libera, all’estrema destra è ferma. Nella fascia grigia lavora l’ABS di questa pagina.",
+        "pedal": "Ecco perché il pedale vibra: l’ABS allenta il freno appena una ruota comincia a bloccarsi e lo stringe di nuovo appena rotola, una decina di volte al secondo. Il liquido che lascia uscire lo ripompa verso il pedale, ed è questo che sente il piede.",
+        "way": "In questo modello si guadagna soprattutto lo sterzo, quasi niente spazio, perché sul bagnato questo ABS lavora sopra lo slittamento migliore, il 9 %. Diritto a 70 km/h, le auto si fermano sul bagnato dopo 30,7 m con le ruote bloccate e 29,6 m con l’ABS, sull’asciutto dopo 22,0 e 22,2 m. Sulla ghiaia l’ABS ha bisogno del 27 % in più: lì una ruota ferma spinge davanti a sé un cuneo che aiuta a frenare. Un vero ABS può accorciare lo spazio di frenata sul bagnato; sull’asciutto o su fondo smosso lo spazio può allungarsi."
+      },
+      "model": {
+        "wheel_intro": "Su ogni ruota frenata tirano in due: la strada la fa girare, il freno la trattiene. Si calcola con un quarto d’auto, 400 kg su una ruota.",
+        "wheel": "La ruota rallenta appena il freno tira più della strada.",
+        "slip": "Lo slittamento dice quanto la ruota va più piano dell’auto: 0 vuol dire che rotola libera, 1 che è ferma.",
+        "runaway": "All’inizio l’aderenza cresce con lo slittamento, e la ruota trova un equilibrio. Sul bagnato è massima al 9 %, sull’asciutto al 18 %. Poi cala: la ruota rallenta, perde aderenza e rallenta ancora più in fretta. Con il pedale a fondo, qui è ferma dopo 0,16 s. Solo allentando il freno torna a rotolare.",
+        "shares_intro": "Quando si sterza e si frena insieme conta dove lo pneumatico scivola sulla strada: per il lungo, di traverso o in obliquo. Questo modello è di Kiencke e Nielsen.",
+        "slips": "Lo slittamento per il lungo e di traverso rispetto alla marcia, e i due insieme. Se la ruota è ferma, u è zero, e con essa lo slittamento di traverso.",
+        "shares": "L’aderenza dipende dallo slittamento totale e punta esattamente in verso opposto. Così si divide in una parte che frena e una che sterza. La curva è la «Magic Formula» di Pacejka.",
+        "shares_numbers": "Con una ruota ferma la parte che sterza è zero, a qualunque angolo. L’auto continua a scivolare nella direzione che aveva al momento del blocco. Poiché fino ad allora aveva già girato un poco, qui si sposta comunque di 0,7 m, con l’ABS di 2,5 m.",
+        "gravel": "La curva della ghiaia non è una misura. Sale fino alla ruota ferma, perché davanti si ammucchia un cuneo, ed è scelta in modo che a 70 km/h lo spazio con l’ABS sia più lungo del 27 %. È la media trovata da uno studio della NHTSA, l’agenzia americana per la sicurezza stradale; lo conosciamo solo dalla Wikipedia inglese.",
+        "to_brakes": "Che cosa fa la velocità con lo spazio di frenata:"
+      },
+      "computed": {
+        "intro": "Per ogni auto sei grandezze scorrono nel tempo: velocità, direzione, due coordinate, la rotazione della ruota e la coppia frenante.",
+        "way": "La parte dell’aderenza che frena toglie velocità all’auto, quella che sterza ne gira la direzione, tanto più in fretta quanto più l’auto va piano.",
+        "valve": "L’ABS conosce solo due soglie. Se lo slittamento scende sotto 0,10 stringe il freno; se supera 0,18 lo allenta. In mezzo continua a fare quello che sta facendo. Abbiamo scelto soglie e ritmi in modo che lavori una decina di volte al secondo. Sotto i 6 km/h si spegne.",
+        "driver": "Anche il conducente è una regola: sterza finché l’auto si è spostata di 1,5 m o ha girato di 12°, poi torna indietro. A 70 km/h e con un angolo di sterzo di almeno 3°, con l’ABS finisce così da 2 a 3 m di lato, di nuovo diritto; a bassa velocità l’auto si ferma prima. Con le ruote bloccate non gli serve a niente.",
+        "steps": "Si risolve passo per passo secondo Runge e Kutta, ogni 0,25 millisecondi. Passi più piccoli cambiano lo spazio di frenata di meno di 5 cm.",
+        "left_out": "Si trascurano: il carico che frenando passa in avanti, quattro ruote diverse, la rotazione dell’auto su sé stessa, le sospensioni, l’acqua e il calore sotto lo pneumatico e il fatto che l’aderenza dipende dalla velocità. Un vero ABS a tratti tiene anche costante la pressione e sorveglia quanto in fretta rallenta una ruota. L’urto non viene calcolato."
+      },
+      "symbols": {
+        "sL": "slittamento per il lungo",
+        "sS": "slittamento di traverso",
+        "s": "slittamento totale",
+        "u": "velocità del bordo della ruota, divisa per quella dell’auto",
+        "alpha": "angolo tra la ruota e la direzione di marcia",
+        "muL": "parte dell’aderenza che frena",
+        "muS": "parte dell’aderenza che sterza",
+        "mu": "aderenza: forza sullo pneumatico, divisa per il carico",
+        "phi": "grandezza intermedia",
+        "BCDE": "quattro costanti della strada",
+        "J": "momento d’inerzia della ruota, 1 kg·m²",
+        "omegadot": "quanto in fretta cambia la rotazione",
+        "r": "raggio della ruota, 0,3 m",
+        "F": "forza della strada nel piano della ruota",
+        "M": "coppia frenante",
+        "kappa": "slittamento della ruota",
+        "omega": "rotazione della ruota",
+        "v": "velocità dell’auto",
+        "theta": "direzione di marcia rispetto alla strada",
+        "x": "cammino lungo la strada",
+        "y": "cammino di lato",
+        "g": "accelerazione di gravità",
+        "Mdot": "quanto in fretta cambia la coppia frenante"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stutterbrake": {
+          "cycle": {
+            "title": "Una decina di volte al secondo",
+            "setting": "Strada bagnata, 70 km/h, diritto.",
+            "reads": "Il ciclo di lavoro di un ABS si ripete una decina di volte al secondo.",
+            "why": "Verifica quante volte l’ABS allenta il freno. Non è una conferma, perché soglie e ritmi sono scelti per questo; strada e velocità cambiano il ritmo, perciò si ammette il 25 %."
+          },
+          "skid": {
+            "title": "Lo spazio con le ruote ferme",
+            "setting": "Strada bagnata, 70 km/h, diritto.",
+            "reads": "Lo spazio di frenata è il quadrato della velocità, diviso per due volte l’aderenza per l’accelerazione di gravità.",
+            "why": "Verifica con la formula lo spazio calcolato passo per passo. Si ammette il 3 %, perché la formula ferma le ruote subito, mentre nel modello ci vogliono 0,17 s."
+          },
+          "gravel": {
+            "title": "Più lungo sulla ghiaia",
+            "setting": "Ghiaia, 70 km/h, diritto.",
+            "reads": "Uno studio della NHTSA del giugno 1999 trovò sulla ghiaia sciolta, con l’ABS, spazi più lunghi in media del 27,2 %.",
+            "why": "Verifica se la curva scelta per la ghiaia dà questa media. È scelta per questo; a un’altra velocità il risultato è diverso."
+          },
+          "hold": {
+            "title": "Quanto regge la strada",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "La ruota gira in modo uniforme quando la strada tira sul suo raggio quanto il freno.",
+            "why": "Verifica la massima coppia frenante a cui resiste la strada bagnata.",
+            "step": "La strada bagnata non dà più di 0,82 del carico di 400 kg. Al raggio di 0,3 m sono 965 N·m."
+          },
+          "side": {
+            "title": "La parte che sterza",
+            "setting": "Tutto come all’inizio della pagina; lo slittamento a metà tra le soglie dell’ABS, 14 %.",
+            "reads": "Lo slittamento totale è la radice della somma dei quadrati, e la forza sta sulla sua stessa linea.",
+            "why": "Verifica come l’aderenza si divide tra frenare e sterzare.",
+            "step": "Il triangolo tra la velocità dell’auto, 1, e quella del bordo della ruota, 0,86, con 5° in mezzo: il teorema del coseno dà lo slittamento totale, il seno la sua parte di traverso. Moltiplicato per l’aderenza fa 0,358."
+          },
+          "locked": {
+            "title": "Una ruota ferma non sterza",
+            "setting": "Strada bagnata, 70 km/h, 8° di sterzo.",
+            "reads": "Se gli pneumatici si bloccano, non possono trasmettere forze laterali; sterzare non cambia la direzione.",
+            "why": "Verifica la frase di cui parla questa pagina: la parte dell’aderenza che sterza è esattamente zero."
+          }
+        }
+      },
+      "symbols": {
+        "stutterbrake_f": "quante volte al secondo si allenta il freno",
+        "stutterbrake_n": "quante volte si allenta in tutto",
+        "stutterbrake_t1": "istante della prima volta",
+        "stutterbrake_tn": "istante dell’ultima volta",
+        "stutterbrake_s": "spazio di frenata",
+        "stutterbrake_v": "velocità all’inizio",
+        "stutterbrake_mu": "aderenza",
+        "stutterbrake_g": "accelerazione di gravità",
+        "stutterbrake_p": "di quanto è più lungo lo spazio con l’ABS",
+        "stutterbrake_sA": "spazio con l’ABS",
+        "stutterbrake_sB": "spazio con le ruote bloccate",
+        "stutterbrake_M": "massima coppia frenante che la strada regge",
+        "stutterbrake_D": "massima aderenza della strada",
+        "stutterbrake_r": "raggio della ruota",
+        "stutterbrake_m": "massa su una ruota",
+        "stutterbrake_muS": "parte dell’aderenza che sterza",
+        "stutterbrake_u": "velocità del bordo della ruota, divisa per quella dell’auto",
+        "stutterbrake_alpha": "angolo tra la ruota e la direzione di marcia",
+        "stutterbrake_slip": "slittamento totale",
+        "stutterbrake_sS": "slittamento di traverso"
+      }
+    }
+  }
+}

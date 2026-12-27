@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "rulerbuzz": {
+      "at": {
+        "pluck": "Appoggi un righello sul tavolo in modo che una parte sporga. Lo prema sul bordo, pieghi in giù l’estremità libera e la lasci andare. Se sporge molto, lo vede oscillare; se lo spinge indietro, l’oscillazione diventa un suono, e il suono sale.",
+        "you": "Qui pizzica due righelli insieme: uno che regola Lei e, sotto, lo stesso che sporge la metà. Conti quante volte oscilla quello corto mentre quello lungo oscilla una volta."
+      },
+      "view_scene": "Due righelli visti di lato, ciascuno tenuto fermo su un tavolo da un dito; quello in basso sporge la metà di quello in alto, ed entrambi oscillano",
+      "view_trace": "La posizione delle due punte durante due oscillazioni del righello lungo",
+      "view_tones": "La frequenza secondo la lunghezza che sporge per acciaio, faggio e polistirene: prima cala ripida, poi sempre più dolcemente",
+      "scene": {
+        "table": "Tavolo",
+        "finger": "Dito",
+        "tone": "{{long}} cm: {{hz}} Hz"
+      },
+      "chart": {
+        "axis_time": "millisecondi dal rilascio",
+        "axis_length": "cm oltre il bordo",
+        "whole": "come regolato",
+        "half": "lungo la metà",
+        "trace_caption": "Dove sono le due punte: 0 è il piano del tavolo, −1 il punto del rilascio. Con il dito sul bordo le oscillazioni sono regolari. Con il dito più indietro l’arco superiore dura più di quello inferiore e, da circa 1 cm dal bordo in poi, arriva anche più in alto.",
+        "tones_caption": "La frequenza secondo la lunghezza per tre righelli spessi 1 mm, tenuti sul bordo. Tratteggiati i 20 Hz: al di sotto l’orecchio non sente più una nota."
+      },
+      "play": {
+        "title": "Pizzicare e contare",
+        "hint": "Cambi prima la lunghezza e confronti le due frequenze. Poi allontani il dito dal bordo.",
+        "caption": "Rallentato {{times}} volte, l’oscillazione ingrandita. Dopo 40 oscillazioni del righello lungo si pizzica di nuovo.",
+        "length": "Lunghezza che sporge",
+        "length_hint": "Dal bordo del tavolo alla punta del righello in alto. Quello in basso sporge la metà.",
+        "gap": "Dito dietro il bordo",
+        "gap_hint": "Con 0 il dito preme proprio sul bordo. Altrimenti il righello si stacca dal bordo salendo e lo colpisce tornando.",
+        "thickness": "Spessore",
+        "thickness_hint": "Spesso il doppio vuol dire veloce il doppio. La larghezza non conta.",
+        "material": "Materiale",
+        "steel": "Acciaio",
+        "beech": "Faggio",
+        "polystyrene": "Polistirene",
+        "whole": "Righello regolato",
+        "half": "Righello lungo la metà",
+        "up": "Punta in alto",
+        "up_note": "frequenza del righello in aria",
+        "down": "Punta in basso",
+        "down_note": "frequenza del righello sul bordo",
+        "lost": "In armonici, lungo",
+        "lost_half": "In armonici, corto",
+        "lost_note": "dell’energia a ogni cambio",
+        "sound_hint": "Prima il righello lungo, poi quello corto, alla loro vera altezza e ugualmente forti, finché scorre il filmato. Gli altoparlanti piccoli rendono appena i suoni gravi.",
+        "status": {
+          "edge": "Il dito preme sul bordo: il righello lungo la metà oscilla esattamente quattro volte più veloce.",
+          "behind": "Il dito preme dietro il bordo: il righello lungo la metà oscilla solo {{ratio}} volte più veloce."
+        },
+        "heard": {
+          "both": "Entrambi oscillano abbastanza in fretta per una nota udibile.",
+          "short": "Quello lungo oscilla meno di 20 volte al secondo e la sua nota fondamentale è troppo grave per sentirla; quella del corto si sente.",
+          "none": "Entrambi oscillano meno di 20 volte al secondo e la loro nota fondamentale è troppo grave per sentirla."
+        }
+      },
+      "model": {
+        "tone_intro": "La parte oltre il bordo è una trave tenuta a un’estremità e libera all’altra. Piegata, è richiamata dalla sua rigidezza; la sua massa la porta oltre il centro.",
+        "tone": "La frequenza dell’oscillazione più lenta. La lunghezza sta al quadrato sotto la linea di frazione: lungo la metà, quattro volte più veloce. Lo spessore conta una volta, la larghezza per nulla, perché un righello più largo è più rigido e più pesante nella stessa misura.",
+        "tone_numbers": "Un righello d’acciaio spesso 1 mm che sporge di 15 cm oscilla a 36,1 Hz, a 7,5 cm a 144,5 Hz.",
+        "round_intro": "Se il dito preme un po’ dietro il bordo, due righelli si danno il cambio. Con la punta in alto il righello si stacca dal bordo e oscilla a partire dal dito, quindi è più lungo. Scendendo colpisce il bordo, e solo la parte che sporge oscilla ancora ampiamente.",
+        "round": "Un’oscillazione intera è fatta di mezza oscillazione di ciascun tipo. Dura la media dei due periodi.",
+        "round_numbers": "Con il dito 1 cm dietro il bordo, il righello iniziale ha 31,7 Hz in alto e 35,0 Hz in basso, insieme 33,3 Hz. Quello lungo la metà arriva a 123,0 Hz, 3,7 volte tanto invece di quattro.",
+        "slap": "A ogni cambio il movimento non corrisponde del tutto alla nuova forma. Ciò che non corrisponde va in vibrazioni più veloci, gli armonici superiori. Nel modello, con il dito 1 cm dietro il bordo, è lo 0,1 % dell’energia per il righello lungo e lo 0,5 % per quello corto; a 3 cm sono già l’1,0 % e il 3,6 %."
+      },
+      "computed": {
+        "edge_intro": "Quando il righello poggia sul bordo, è incastrato al dito, sostenuto al bordo e libero alla punta. Inclinazione e flessione devono essere uguali ai due lati del bordo. Ne risulta un’equazione per la frequenza che si risolve solo restringendo l’intervallo.",
+        "edge": "Si cerca la x più piccola. Il suo quadrato prende il posto di 3,516 nella formula della frequenza. Quando il dito arriva al bordo, x diventa 1,8751, il cui quadrato è 3,516.",
+        "chosen": "Abbiamo scelto noi quanto in fretta si smorza l’oscillazione: un fattore di qualità di 50, l’estremo inferiore di ciò che Selfridge e i suoi coautori lasciano regolare nel loro modello sonoro. Rigidezza e densità sono valori di tabelle; il Suo righello può essere diverso.",
+        "left_out": "Tralasciati: che cosa fanno gli armonici dopo un colpo e come cambiano il successivo, il righello che si muove anche dietro il dito, il dito che cede, e il suono del tavolo. Per questo un righello vero suona più ruvido.",
+        "sound": "Si sente l’accelerazione della punta, senza gli armonici del colpo. Il suono resta spento finché Lei non lo attiva; nulla viene salvato o inviato."
+      },
+      "sweet": {
+        "answer": "Un righello più corto è molto più rigido, e anche più leggero. Lungo la metà, serve otto volte più forza per piegare la punta altrettanto, e oscilla solo metà della massa. Insieme fa sedici, e la frequenza cresce con la radice quadrata: quattro volte più alta, cioè due ottave.",
+        "string": "Una corda dimezzata suona solo due volte più alta, un’ottava. La richiama la sua tensione, il righello la sua stessa rigidezza.",
+        "material": "L’acciaio è 17 volte più rigido del faggio, ma anche 11 volte più pesante. A pari spessore e lunghezza suona perciò solo 1,24 volte più alto. Il polistirene è leggero ma molto cedevole e resta molto indietro. Un righello d’acciaio spesso 1 mm, tenuto sul bordo, oscilla meno di 20 volte al secondo da circa 20 cm in poi: la sua nota fondamentale è allora troppo grave per sentirla.",
+        "table": "E il ronzio? Viene dal tavolo. Se il dito non preme proprio sul bordo, il righello lo colpisce a ogni oscillazione. È questo gioco a dare al righello il suo suono caratteristico, scrivono Selfridge e i suoi coautori, che nel 2022 lo hanno ricreato come effetto sonoro.",
+        "fork": "Due travi così che oscillano l’una contro l’altra sono un diapason:",
+        "bars": "E così suonano le barre libere a entrambe le estremità:"
+      },
+      "symbols": {
+        "f": "frequenza, oscillazioni al secondo",
+        "d": "spessore del righello",
+        "L": "lunghezza oltre il bordo",
+        "E": "modulo di Young, la rigidezza del materiale",
+        "rho": "densità del materiale",
+        "fo": "frequenza del righello con la punta in alto",
+        "fu": "frequenza del righello con la punta in basso",
+        "x": "numero per l’oscillazione della parte che sporge",
+        "p": "lo stesso numero per la parte tra il dito e il bordo",
+        "a": "distanza del dito dal bordo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulerbuzz_f": "frequenza, oscillazioni al secondo",
+        "rulerbuzz_d": "spessore del righello",
+        "rulerbuzz_L": "lunghezza oltre il bordo",
+        "rulerbuzz_E": "modulo di Young, la rigidezza del materiale",
+        "rulerbuzz_rho": "densità del materiale",
+        "rulerbuzz_fo": "frequenza del righello con la punta in alto",
+        "rulerbuzz_fu": "frequenza del righello con la punta in basso",
+        "rulerbuzz_a": "distanza del dito dal bordo",
+        "rulerbuzz_Lo": "lunghezza dal dito alla punta",
+        "rulerbuzz_Lu": "lunghezza di un righello tenuto sul bordo che oscilla altrettanto veloce"
+      },
+      "cases": {
+        "rulerbuzz": {
+          "tone": {
+            "title": "La nota di 15 cm d’acciaio: 36,1 Hz",
+            "setting": "Acciaio, spesso 1 mm, 15 cm oltre il bordo, il dito sul bordo.",
+            "reads": "Wikipedia dà il numero 3,5160 per la trave incastrata a un’estremità, e il momento d’inerzia b·h³/12 per una sezione rettangolare.",
+            "why": "Verifica la nota più bassa del righello, da cui parte tutto il resto."
+          },
+          "half": {
+            "title": "Lungo la metà, quattro volte più alto",
+            "setting": "Acciaio, spesso 1 mm, 15 cm e 7,5 cm oltre il bordo, il dito sul bordo.",
+            "reads": "Secondo Wikipedia la lunghezza sta al quadrato sotto la linea di frazione.",
+            "why": "Verifica la risposta alla domanda di questa pagina."
+          },
+          "thick": {
+            "title": "Spesso il doppio, alto il doppio",
+            "setting": "Acciaio, spesso 2 mm invece di 1 mm, 15 cm oltre il bordo, il dito sul bordo.",
+            "reads": "Selfridge e i suoi coautori usano il raggio d’inerzia h/√12 di un rettangolo; la frequenza gli è proporzionale.",
+            "why": "Verifica come conta lo spessore."
+          },
+          "beech": {
+            "title": "Un righello di legno: 87,4 Hz",
+            "setting": "Faggio, spesso 3 mm, 15 cm oltre il bordo, il dito sul bordo.",
+            "reads": "Selfridge e i suoi coautori danno il numero 1,8751 per la barra incastrata, il Wood Database 11,86 GPa e 720 kg/m³ per il faggio americano.",
+            "why": "Verifica un secondo materiale con una seconda fonte."
+          },
+          "edge": {
+            "title": "Sul bordo: più lungo di un quarto della distanza",
+            "setting": "Acciaio, spesso 1 mm, 15 cm oltre il bordo, il dito 0,5 cm più indietro; la punta in basso.",
+            "reads": "Selfridge e i suoi coautori descrivono come il righello colpisce il tavolo e il bordo forma una seconda trave, più corta.",
+            "why": "Verifica il righello che poggia sul bordo: 35,5 Hz.",
+            "step": "Dietro il bordo, fino al dito, il righello cede un po’. Per una piccola distanza a questo abbassa la frequenza della quota a/(2L), come se il righello fosse più lungo di a/4. È solo il primo passo di un’approssimazione, da cui la tolleranza dello 0,1 %."
+          },
+          "round": {
+            "title": "Due mezze oscillazioni: 33,3 Hz",
+            "setting": "Acciaio, spesso 1 mm, 15 cm oltre il bordo, il dito 1 cm più indietro.",
+            "reads": "Selfridge e i suoi coautori: in alto il righello oscilla per tutta la lunghezza, al passaggio colpisce il tavolo, e in basso oscilla la parte che sporge.",
+            "why": "Verifica la nota quando aria e tavolo si danno il cambio.",
+            "step": "In alto il righello è lungo 16 cm, in basso agisce come 15,25 cm. Di ciascun periodo conta la metà. Poiché il quarto è un’approssimazione, è ammesso uno scarto dello 0,1 %."
+          }
+        }
+      }
+    }
+  }
+}

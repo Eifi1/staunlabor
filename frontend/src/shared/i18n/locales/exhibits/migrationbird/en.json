@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "migrationbird": {
+      "at": {
+        "bird": "The northern wheatear is a small songbird. It breeds in Greenland and Alaska too, and every autumn it flies to Africa. Migrating birds steer by the stars, by the sun and by the Earth’s magnetic field.",
+        "page": "On a globe the shortest way is an arc: the course turns as one goes. Whoever sticks to one direction flies further. Choose a compass and a course for the first evening, and see where the bird lands."
+      },
+      "view_globe": "The globe from above: land and sea, the shortest way to Africa dashed, the bird’s way in colour",
+      "view_map": "The same two ways on Mercator’s map, the straight line of a fixed course and the arc of the shortest way",
+      "view_clock": "Two compass dials with sun and course: on the left what the bird knows from home, on the right the evening further east, when sun and course have turned by the same angle",
+      "view": {
+        "bird": "the bird",
+        "shortest": "shortest way",
+        "home": {
+          "greenland": "Greenland",
+          "alaska": "Alaska"
+        },
+        "goal": {
+          "greenland": "West Africa",
+          "alaska": "East Africa"
+        },
+        "north": "N",
+        "at_home": "at home",
+        "further_east": "{{east}}° further east",
+        "course": "course {{course}}°"
+      },
+      "play": {
+        "title": "Fly to Africa",
+        "hint": "Leave the course as it is and change only the compass. Which one brings the bird to its goal?",
+        "compass": "The bird steers by",
+        "compasses": {
+          "stars": "the stars",
+          "sunset": "the sunset",
+          "home_clock": "sun and home clock"
+        },
+        "journey": "From and to",
+        "journeys": {
+          "greenland": "Greenland – West Africa",
+          "alaska": "Alaska – East Africa"
+        },
+        "aim": "Course to the goal",
+        "course": "Course on the first evening",
+        "course_hint": "0° is north, 90° east, 180° south, 270° west. “Course to the goal” finds the course that arrives when there is no wind.",
+        "wind": "Wind from the west",
+        "wind_unit": "km a night",
+        "wind_hint": "How far a steady west wind carries the bird east each night. A minus means wind from the east.",
+        "flown": "Flown",
+        "shortest": "Shortest way",
+        "beside": "Beside the goal (eastwards)",
+        "first": "Shortest way starts on",
+        "turned": "Course turned by",
+        "nights": "Nights",
+        "globe_caption": "Seen from above the middle of the shortest way; the cross is the North Pole. The flight ends once the bird is as far south as the goal. Pale: the way on the far side.",
+        "map_caption": "The same ways on Mercator’s map. A fixed course is a straight line here. What runs over the edge is on the globe.",
+        "status": {
+          "flying": "Night {{night}}: course {{course}}°.",
+          "there": "After {{nights}} nights and {{flown}} km it is there, {{beside}} km from the goal. The shortest way is {{shortest}} km.",
+          "east": "After {{nights}} nights and {{flown}} km it is as far south as the goal, but {{beside}} km too far east.",
+          "west": "After {{nights}} nights and {{flown}} km it is as far south as the goal, but {{beside}} km too far west.",
+          "pole": "After {{nights}} nights it is at the North Pole. From there every direction leads south, and the model stops.",
+          "lost": "After {{nights}} nights it is still not as far south as the goal."
+        }
+      },
+      "sweet": {
+        "answer": "In the model a seeming mistake helps it: it does not reset its inner clock on the way. If it leaves Greenland on the course of the shortest way, 135.4°, and holds it by the stars, it lands 4727 km too far east. With the clock of home it lands only 161 km off, to the west.",
+        "clock": "To steer by the sun one must know the time, for the sun moves. 30° further east the clock of home is two hours slow. Here the sun is setting already; by the bird’s clock it should still stand 28° further left. The bird does not notice the difference and turns its course by the same 28° to the right.",
+        "caption": "On the left the sun as the bird knows it from home at this hour. On the right the real sun the same evening: the angle between sun and course stays, so the course turns with it. Dashed: the course of home.",
+        "great": "The shortest way turns just like that. At 70° north it is about 14° for every 15° eastwards, and less and less further south. So the way follows the arc without the bird knowing it.",
+        "real": "Whether birds do this is open. Five wheatears from Alaska that researchers followed flew an estimated 12 840 to 14 440 km in autumn. The clock of home would have led them over the Arctic Ocean in 11 425 km. In that study the fixed angle to the sunset fitted best; other work arrived at the magnetic compass. For waders of the Arctic, ways close to the arc have been described."
+      },
+      "model": {
+        "intro": "The bird sets its course at sunset and holds it for a night, 200 km. The next evening it looks again. Muheim, Schmaljohann and Alerstam (2018) reckon like this too.",
+        "course": "The course is that of the first evening, turned by the difference between the sun the bird sees and the one it expects.",
+        "turn": "With the clock of home the course turns by roughly the degrees of longitude covered times the sine of the latitude. For the shortest way the same holds from step to step. At the equator the sine is naught: nothing turns there any more.",
+        "shortest": "The length of the shortest way over the ball. From Greenland to West Africa it is 6672 km, from Alaska to East Africa 11 386 km.",
+        "compasses": "By the stars the course never turns. With a fixed angle to the sunset it turns over the weeks, because in autumn the sun sets further south every evening. Each with its own right first course, all three arrive from Greenland; the detour is 1 % by the stars, 9 % by the sunset and less than 1 % with the clock of home. From Alaska it is 32 %, 14 % and less than 1 %.",
+        "wind": "If a west wind carries the bird 20 km east every night, it misses its goal in West Africa by 990 km when it flies by the stars. With the clock of home it is only 484 km: the further east it drifts, the more its course turns back."
+      },
+      "computed": {
+        "nights": "The page reckons night by night from 1 August on, on a ball of 6371 km radius, for a hundred nights at most.",
+        "step": "A night on a fixed course: so far north, so far east, and the wind added. The nearer to the pole, the more degrees of longitude the same kilometre brings.",
+        "sunset": "How far the sun has turned since noon when it sets. Its middle is then 0.833° below the horizon. Where it does not set, its lowest place counts.",
+        "azimuth": "The direction of the sun at this angle. For the clock of home it is worked out a second time, with the latitude, the day and the hour of home. atan2 is the angle whose tangent is sin H over x, in the right quarter.",
+        "aim": "The page finds the course to the goal by trying: every whole degree once, then halving between two neighbours down to a tenth of a degree.",
+        "left_out": "Left out are the magnetic compass, landmarks, smells, rests, clouds, errors and all that a bird learns. The sun’s place is right within about a degree. Birds have several compasses and set one by another; which one leads is not settled."
+      },
+      "symbols": {
+        "alpha": "course, from north through east",
+        "alpha0": "course on the first evening",
+        "A": "where the sun stands, from north through east",
+        "A_home": "where the bird expects it",
+        "d_alpha": "how much the course turns",
+        "d_lambda": "degrees of longitude eastwards",
+        "phi": "latitude",
+        "d": "length of the shortest way",
+        "R": "radius of the Earth",
+        "phi12": "latitudes of start and goal",
+        "lambda12": "difference of their longitudes",
+        "d_phi": "gain in latitude",
+        "s": "a night’s flight",
+        "w": "wind in a night, eastwards",
+        "phi_m": "mean latitude of the night",
+        "H": "how far the sun has turned since noon",
+        "h": "height of the sun at sunset",
+        "delta": "how far north of the equator the sun stands",
+        "x": "a helping quantity"
+      },
+      "links": {
+        "worldmap": "Why a straight line on the map is a detour:",
+        "waggle": "Bees too read directions off the sun:",
+        "sextant": "How sailors found their place with sun and clock:",
+        "jetlag": "When the inner clock is behind:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "migrationbird": {
+          "shortest": {
+            "title": "The shortest way: 6672 km",
+            "setting": "From 70° north, 54° west to 15° north, 15° west.",
+            "reads": "The law of cosines on the ball. The study has the same length.",
+            "why": "Checks the measure all detours are held against."
+          },
+          "stars": {
+            "title": "By the stars: 1.01 times as far",
+            "setting": "Greenland, course 155.2° all the way, no wind.",
+            "reads": "The way flown over the shortest way, as in the study’s table.",
+            "why": "Checks the flight on a fixed course, night by night."
+          },
+          "clock": {
+            "title": "With the clock of home: 1.00 times as far",
+            "setting": "Greenland, first course 133.7°, start on 1 August, no wind.",
+            "reads": "The way flown over the shortest way, rounded to two places.",
+            "why": "Checks the heart of the page: that the clock never reset leads almost along the shortest way."
+          },
+          "sunset": {
+            "title": "Fixed angle to the sunset: 1.09 times as far",
+            "setting": "Greenland, first course 195.7°, start on 1 August, no wind.",
+            "reads": "The way flown over the shortest way, as in the study’s table.",
+            "why": "Checks where the sun sets every evening."
+          },
+          "turn": {
+            "title": "An hour slow: a turn of 14.1°",
+            "setting": "The first evening, 15° east of home, at 70° north.",
+            "reads": "Degrees of longitude times the sine of the latitude. The source gives it as an approximation, so one per cent is allowed.",
+            "why": "Checks how fast the course turns."
+          },
+          "wind": {
+            "title": "West wind, flying by the stars: 990 km astray",
+            "setting": "Greenland, course 155.2°, 20 km of wind a night from the west.",
+            "reads": "On Mercator’s map the way stays straight, only steeper or flatter.",
+            "why": "Checks how the wind is added to the flight.",
+            "step": "Course and wind are the same every night, and so is the angle β at which the bird really moves over the map. With this angle the formula of the line of constant course gives the longitude at which it reaches the goal’s latitude. The distance to the goal follows from the law of cosines."
+          }
+        }
+      },
+      "symbols": {
+        "migrationbird_d": "length of the shortest way",
+        "migrationbird_R": "radius of the Earth, 6371 km",
+        "migrationbird_phi1": "latitude of the start",
+        "migrationbird_phi2": "latitude of the goal",
+        "migrationbird_lambda12": "difference of the longitudes",
+        "migrationbird_L": "the way flown",
+        "migrationbird_alpha": "course in every night",
+        "migrationbird_alpha0": "course on the first evening",
+        "migrationbird_dalpha": "how much the course turns",
+        "migrationbird_dlambda": "degrees of longitude eastwards",
+        "migrationbird_beta": "angle of the way over the ground",
+        "migrationbird_s": "a night’s flight, 200 km",
+        "migrationbird_w": "wind in a night, 20 km",
+        "migrationbird_psi": "height on Mercator’s map, start 1, goal 2",
+        "migrationbird_phi": "latitude",
+        "migrationbird_lambda": "longitudes of start and landing"
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "longrail": {
+      "at": {
+        "track": "Vous voyez 40 mètres de voie d’en haut. Deux rails d’acier sont fixés à des traverses, posées dans des pierres concassées, le ballast. Les rails sont soudés en une seule longue pièce, sans jeu pour l’été.",
+        "play": "Vous chauffez ou refroidissez le rail et choisissez la température à laquelle il a été posé. Puis vous poussez la voie de côté. Soit elle revient, soit elle flambe."
+      },
+      "view_track": "Voie vue d’en haut avec rails, traverses et ballast ; les flèches montrent la force dans les rails",
+      "view_scale": "Échelle de température du rail avec trois plages",
+      "view_chart": "Échauffement auquel un arc reste au repos, selon son écart",
+      "scene": {
+        "heat": "Rail à {{rail}}, posé à {{laid}}",
+        "pushes": "Chaque rail pousse avec {{force}}",
+        "pulls": "Chaque rail tire avec {{force}}",
+        "calm": "Aucune force dans les rails",
+        "zone_cold": "plus froid qu’à la pose : le rail tire",
+        "zone_safe": "plus chaud : il pousse, la voie reste droite",
+        "zone_hot": "encore plus chaud : une poussée peut suffire"
+      },
+      "chart": {
+        "shapes": "formes courbes où la voie peut rester",
+        "yours": "votre échauffement depuis la pose",
+        "out": "écart de chaque côté en cm ; hauteur : K"
+      },
+      "play": {
+        "title": "Poussez de côté une voie brûlante",
+        "hint": "Poussez la voie de côté. Choisissez ensuite le ballast fraîchement bourré et poussez encore.",
+        "push": "Pousser",
+        "straighten": "Redresser",
+        "caption": "En travers, tout est dessiné huit fois plus grand qu’en long. Les forces sont données comme un poids : 1 t correspond à 9,8 kN. L’endroit où va la voie est calculé, le mouvement jusque-là seulement dessiné.",
+        "scale_caption": "La température du rail en °C. La troisième plage manque quand elle ne commence qu’au-dessus de 70 °C.",
+        "rail_c": "Température du rail",
+        "rail_c_hint": "Au soleil, un rail devient plus chaud que l’air.",
+        "neutral_c": "Posé à",
+        "neutral_c_hint": "C’est à cette température que le rail a été fixé. Il est alors sans force.",
+        "push_cm": "Poussée de côté",
+        "push_cm_hint": "La voie est poussée de côté d’autant, puis lâchée.",
+        "across_kn_m": "Le ballast retient de côté",
+        "across_kn_m_hint": "La force avec laquelle chaque mètre de voie résiste à un déplacement de côté.",
+        "along_kn_m": "Le ballast retient en long",
+        "along_kn_m_hint": "La force avec laquelle chaque mètre de voie résiste au glissement en long.",
+        "settled": "Ballast stabilisé",
+        "tamped": "Fraîchement bourré",
+        "rail": "Profil du rail",
+        "rails": {
+          "s49": "S 49",
+          "uic54": "UIC 54",
+          "uic60": "UIC 60",
+          "re132": "132 RE"
+        },
+        "force": "Force par rail, voie droite",
+        "stress": "Contrainte dans l’acier",
+        "limit": "Sûr dans le modèle jusqu’à",
+        "need": "Poussée suffisante",
+        "never": "aucune ne suffit",
+        "free": "Kilomètre libre : allongé de",
+        "end": "Dans le ballast : chaque bout avance de",
+        "status": {
+          "cold": "Le rail est plus froid qu’à la pose, et chacun tire avec {{force}}. La voie ne peut pas flamber ainsi.",
+          "calm": "Le rail est à la température de la pose. Il ne pousse ni ne tire.",
+          "safe": "Chaque rail pousse avec {{force}}. Dans ce modèle, la voie revient après toute poussée jusqu’à {{limit}}.",
+          "short": "Chaque rail pousse avec {{force}}. Une poussée de {{push}} est trop faible : la voie ne flambe qu’à partir de {{need}}.",
+          "ready": "Chaque rail pousse avec {{force}}. Une poussée de {{push}} suffit : à partir de {{need}}, la voie flambe.",
+          "bent": "La voie a flambé, {{out}} de chaque côté. Dans l’arc, chaque rail ne pousse plus qu’avec {{left}}."
+        }
+      },
+      "model": {
+        "intro": "L’acier chaud prend plus de place. Un rail libre s’allonge d’autant plus qu’il est déjà long et qu’il s’échauffe.",
+        "growth": "L’allongement est la longueur fois l’échauffement fois un petit facteur : chaque mètre d’acier grandit d’un peu plus d’un centième de millimètre par degré.",
+        "held": "Dans la voie, le rail ne peut pas s’allonger, car traverses et ballast le retiennent. Imaginez qu’il se soit allongé librement, puis qu’on l’ait comprimé à son ancienne longueur. Cette force est maintenant en lui.",
+        "force": "Rigidité fois section fois l’allongement empêché par mètre. Ici, A vaut pour les deux rails ensemble. Si le rail est plus froid qu’à la pose, la poussée devient traction.",
+        "length": "La longueur n’apparaît pas dans cette formule. Si la voie est assez longue, un kilomètre pousse aussi fort que cent. Ce n’est que près d’un bout libre que quelque chose bouge, car le ballast doit y établir la force mètre par mètre.",
+        "ends": "Sur la distance b à partir du bout libre, la force croît jusqu’à sa pleine valeur. Le bout lui-même n’avance que de u.",
+        "example": "Avec les valeurs du début, 35 degrés au-dessus de la température de pose : un kilomètre libre s’allongerait de 40 cm, et même de 52 cm à 70 °C. Les deux rails ensemble poussent avec 130 t. Si le kilomètre a des bouts libres, seuls les 127 m extrêmes bougent dans le ballast, et chaque bout avance de 2,6 cm."
+      },
+      "computed": {
+        "intro": "En 1976, l’ingénieur Arnold Kerr a traité les deux rails comme une seule poutre flexible. Dans le modèle, le ballast s’oppose à tout déplacement avec la même force par mètre. La voie flambée est un S fait de deux moitiés égales. Le rapport de Kerr de 1978, sur lequel s’appuie cette page, ne montre que les courbes ; les formules ont été établies pour cette page.",
+        "shape": "Un arc long demande moins de poussée qu’un court et s’écarte bien plus : deux fois plus long, c’est un quart de la poussée et seize fois l’écart.",
+        "length": "Un arc est plus long que la droite qui le sous-tend. C’est l’acier qui fournit cette longueur : dans l’arc et à côté, la poussée diminue, et le rail glisse des deux côtés contre la retenue du ballast.",
+        "balance": "En haut, à gauche la longueur que cède l’acier soulagé, à droite celle dont une moitié de l’arc a besoin. On en tire D. Avec P, il donne la poussée avant le flambage, donc l’échauffement.",
+        "search": "À chaque longueur d’arc correspond donc un seul échauffement. La page cherche le plus petit, et les deux arcs qui conviennent à votre échauffement, par dichotomie. Pour savoir si une poussée suffit, elle regarde seulement si elle va plus loin que le petit arc. C’est une simplification de cette page.",
+        "compared": "Pour la voie de Kerr lui-même, la page trouve 48,6, 33,4 et 37,1 degrés d’échauffement sûr, selon le ballast. Son rapport donne 48,5, 33,5 et 37.",
+        "left_out": "Ne sont pas calculés : les courbes, les endroits déjà tordus, les trains, la résistance des attaches à la rotation, le ballast qui retient moins après un premier glissement et l’acier qui reste plié."
+      },
+      "sweet": {
+        "answer": "Deux choses gardent le rail droit. Il a été fixé à une température moyenne, si bien que le jour le plus chaud n’en est qu’à quelques dizaines de degrés. Et le ballast retient aussi les traverses de côté.",
+        "why": "Une voie qui s’arque s’allonge, et la poussée diminue. En dessous d’un certain échauffement, il en reste trop peu pour maintenir l’arc contre le ballast. Dans ce modèle, il n’y a alors aucune forme courbe où la voie puisse rester. Elle revient.",
+        "caption": "Sous le point le plus bas de la courbe, il n’y a que la voie droite. Si votre ligne passe au-dessus, elle rencontre deux arcs : la poussée doit atteindre le petit, et la voie s’arrête dans le grand.",
+        "tamped": "Le bourrage desserre le ballast sous les traverses et le tasse à nouveau. Il retient ensuite moins bien ; d’après l’exemple de Kerr, la page prend la moitié. Avec les valeurs du début, l’échauffement sûr tombe ainsi de 50 à 35 degrés. Le même jour, à 60 °C, une poussée de 13 cm suffit alors. Certains chemins de fer ne faisaient pas ces travaux en été, écrivait Kerr.",
+        "cold": "En hiver, tout s’inverse. À −20 °C, chaque rail tire avec 84 t. Il ne peut alors pas flamber, mais il peut casser. C’est pourquoi on ne le pose pas pour le jour le plus chaud, mais pour la moyenne.",
+        "bound": "La limite vaut pour une voie droite et elle est prudente : selon Kerr, douze voies d’essai chauffées, sur traverses en bois, à Karlsruhe, n’ont flambé qu’à plus de 65 degrés d’échauffement. Les courbes et les endroits tordus font en revanche céder une voie plus tôt, et les trains manquent tout à fait dans ce modèle. Des voies soudées peuvent pourtant flamber, Kerr le dit aussi : en Angleterre, cela a causé trois déraillements par de chaudes journées d’été en 1969.",
+        "ruler": "Une règle flambe sans rien qui la retienne de côté. Ce qui compte alors, vous le voyez dans"
+      },
+      "symbols": {
+        "dL": "l’allongement du rail libre",
+        "alpha": "allongement de l’acier par mètre et par degré, 1,15 · 10⁻⁵",
+        "L": "longueur du rail à la pose",
+        "dT": "échauffement au-dessus de la température de pose",
+        "N": "poussée dans les deux rails ensemble tant que la voie est droite",
+        "E": "rigidité de l’acier (module de Young)",
+        "A": "section des deux rails ensemble",
+        "b": "distance au bout libre sur laquelle la voie bouge",
+        "u": "de combien le bout libre avance",
+        "r": "retenue du ballast en long, par mètre de voie",
+        "p": "retenue du ballast de côté, par mètre de voie",
+        "P": "poussée qui reste dans l’arc",
+        "D": "de combien la poussée a diminué dans l’arc",
+        "v": "plus grand écart de l’arc",
+        "I": "rigidité de la forme en flexion latérale, les deux rails (moment quadratique)",
+        "half": "longueur d’une moitié de l’arc"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "longrail_dL": "l’allongement du rail libre",
+        "longrail_alpha": "allongement de l’acier par mètre et par degré, 1,15 · 10⁻⁵",
+        "longrail_L": "longueur du rail à la pose",
+        "longrail_dT": "échauffement au-dessus de la température de pose",
+        "longrail_N": "poussée dans les deux rails ensemble tant que la voie est droite",
+        "longrail_E": "rigidité de l’acier (module de Young)",
+        "longrail_A": "section des deux rails ensemble",
+        "longrail_b": "distance au bout libre sur laquelle la voie bouge",
+        "longrail_r": "retenue du ballast en long, par mètre de voie",
+        "longrail_p": "retenue du ballast de côté, par mètre de voie",
+        "longrail_P": "poussée qui reste dans l’arc",
+        "longrail_D": "de combien la poussée a diminué dans l’arc",
+        "longrail_v": "plus grand écart de l’arc",
+        "longrail_I": "rigidité de la forme en flexion latérale, les deux rails (moment quadratique)",
+        "longrail_half": "longueur d’une moitié de l’arc",
+        "longrail_least": "plus petit échauffement auquel un arc peut rester au repos"
+      },
+      "cases": {
+        "longrail": {
+          "growth": {
+            "title": "Un kilomètre, 35 degrés de plus : 40,25 cm",
+            "setting": "Posé à 25 °C, maintenant à 60 °C.",
+            "reads": "De combien un kilomètre de rail libre serait plus long.",
+            "why": "Vérifie la dilatation dont tout part.",
+            "step": "Kerr donne 1,15 · 10⁻⁵ par degré. Fois 100 000 cm, fois 35 degrés, cela fait 40,25 cm."
+          },
+          "force": {
+            "title": "La poussée dans la voie de Kerr : 202 t",
+            "setting": "Voie de Kerr (132 RE), 50 degrés au-dessus de la température de pose.",
+            "reads": "La poussée des deux rails ensemble, comme un poids.",
+            "why": "Vérifie la force sur l’exemple de Kerr lui-même. Il arrondit à la tonne, la page trouve 201,8."
+          },
+          "ends": {
+            "title": "Le bout qui bouge : 252 m",
+            "setting": "Voie de Kerr (132 RE), 50 degrés au-dessus de la température de pose, ballast à 7,8 kN/m en long.",
+            "reads": "Jusqu’à quelle distance du bout libre la voie bouge.",
+            "why": "Vérifie que le milieu d’une longue voie ne bouge pas. Kerr a 252 m, la page 252,2."
+          },
+          "settled": {
+            "title": "Ballast intact : sûr jusqu’à 48,5 degrés",
+            "setting": "Voie de Kerr (132 RE), 50 degrés au-dessus de la température de pose, ballast à 11,8 kN/m de côté et 9,8 kN/m en long.",
+            "reads": "L’échauffement en dessous duquel il n’y a pas d’arc où la voie puisse rester.",
+            "why": "Vérifie la limite dont parle cette page. Kerr la lit sur une courbe, la page trouve 48,6. Un pour cent est admis."
+          },
+          "tamped": {
+            "title": "Fraîchement bourré : plus que 33,5 degrés",
+            "setting": "Voie de Kerr (132 RE), 50 degrés au-dessus de la température de pose, ballast à 5,9 kN/m de côté et 4,9 kN/m en long.",
+            "reads": "L’échauffement en dessous duquel il n’y a pas d’arc où la voie puisse rester.",
+            "why": "La même vérification avec un ballast deux fois moins ferme. La page trouve 33,4 ; un pour cent est admis là aussi."
+          },
+          "bow": {
+            "title": "Flambée : 32 cm de chaque côté",
+            "setting": "Voie de Kerr (132 RE), 50 degrés au-dessus de la température de pose, ballast à 8,8 kN/m de côté et 9,8 kN/m en long.",
+            "reads": "De combien la voie s’écarte après le flambage.",
+            "why": "Vérifie le plus grand des deux arcs. La page trouve 31,8 cm ; deux pour cent sont admis, car Kerr donne des centimètres entiers."
+          }
+        }
+      }
+    }
+  }
+}

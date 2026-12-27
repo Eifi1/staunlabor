@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "troxler": {
+      "at": {
+        "stare": "A small cross on a grey field, and around it a pale ring with a soft edge. Look only at the cross and keep your eyes as still as you can. For many people the ring fades after some seconds, and the grey fills the gap. One glance aside, and it is back.",
+        "edge": "Then make the edge sharp and try again. Now the ring is far more stubborn.",
+        "private": "The stopwatch measures how long it takes you. Your times stay on this page until you close it; nothing is stored or sent."
+      },
+      "view_field": "A grey field with a cross in the middle and a pale ring around it",
+      "view_preview": "A cross on grey, around it a ring with a soft edge, drawn stronger than on the page",
+      "view_run": "How strong the ring still is during one randomly drawn minute, with the jumps of the eye",
+      "view_edge": "What the same jump of the eye changes at a sharp edge and at the ring’s own edge",
+      "view_wait": "How long it takes on average until the ring is gone, for each width of its edge",
+      "run": {
+        "axis": "Strength of the ring (1× can only just be seen)",
+        "jumps": "Jumps of the eye",
+        "never": "In this randomly drawn minute the ring never vanishes.",
+        "gone": "In this randomly drawn minute the ring is first gone after {{first}} s, and it is missing for {{hidden}} s in all.",
+        "caption": "An example from the model, not your eyes. Each tick is a jump of the eye; the coloured ground marks when the ring cannot be seen.",
+        "again": "Draw another minute"
+      },
+      "edge": {
+        "sharp": "sharp edge",
+        "yours": "Your ring: edge {{edge}}°",
+        "part": "{{percent}} %",
+        "comes_back": "How much of the ring the jump brings back",
+        "caption": "The light across the edge as it falls on the eye: dashed before the jump, solid after it. The thick bar shows how much the light changes at one place of the eye. The jump is equally large both times."
+      },
+      "wait": {
+        "axis": "Time until the ring is gone, on average",
+        "edge": "Width of the edge",
+        "caption": "For the ring you have set above; the dot is your edge. To the right of the dashed line no jump brings the ring back. The time axis is compressed, and whatever takes longer than 1000 s is drawn at the top."
+      },
+      "play": {
+        "title": "Look only at the cross",
+        "hint": "Put your finger on the button, look at the cross and press. Press the same button again as soon as the ring is gone; on a computer the space bar will do too. That way your eye need not search for the button.",
+        "start": "Start the stopwatch",
+        "gone": "It is gone",
+        "edges": "Edge of the ring",
+        "edge_names": {
+          "sharp": "sharp",
+          "soft": "soft",
+          "softest": "very soft"
+        },
+        "edge": "Width of the edge",
+        "edge_hint": "The ring brightens from the grey over this many degrees. One degree is a seventeenth of the grey field.",
+        "distance": "Distance from the cross",
+        "distance_hint": "From the cross to the middle of the ring. Measurements were made between 2° and 6°, so the slider goes no further.",
+        "strength": "Strength of the ring",
+        "strength_hint": "How many times stronger the ring is than one you can only just see. It is drawn with 4 % more light for each unit; how strong that looks to you depends on your screen and your eyes.",
+        "jumps": "Jumps of the eye",
+        "jumps_hint": "Even when you hold your gaze still, your eyes make small involuntary jumps, about one or two a second. The slider only affects the model.",
+        "caption": "The picture stands still. The degrees are right when your eye is about 3.3 times as far away as the grey field is wide.",
+        "expects": {
+          "at_once": "In the model no jump of the eye brings this ring back noticeably: it is gone after {{still}} s.",
+          "pause": "In the model the ring is gone only once the eye makes no jump for {{pause}} s. The pause is that long after {{percent}} % of the jumps. Until then it takes {{wait}} on average."
+        },
+        "wait": {
+          "seconds": "{{value}} s",
+          "minutes": "{{value}} min",
+          "hours": "more than two hours"
+        },
+        "status": {
+          "ready": "Finger on the button, eyes on the cross, then press.",
+          "running": "The time is running. Look only at the cross, and press as soon as the ring is gone.",
+          "done": "For you the ring was gone after {{seconds}} s.",
+          "mean": "Average of {{tries}} tries with this ring: {{mean}} s."
+        },
+        "share_tile": "One jump brings back",
+        "pause_tile": "Pause needed without a jump",
+        "still_tile": "Gone with a perfectly still eye after",
+        "limit_tile": "No jump helps from an edge of"
+      },
+      "model": {
+        "intro": "The eye mostly reports what changes. Where the light stays the same, the eye gets used to it and reports less and less. The model follows only how strongly the ring is still reported, compared with a ring that can only just be seen.",
+        "fade": "This is how the ring fades when the eye stands perfectly still. It starts k times as strong as the faintest visible one and is gone when v has fallen to 1. Burbeck and Kelly found in 1984 that images held still on the retina fade through the same adaptation that makes afterimages. For afterimages Kelly and Martinez-Uriegas measured 4 to 8 s; the page takes the middle, 6 s.",
+        "jump": "But the eye never stands perfectly still. A small jump moves the ring’s edge on to places that are not yet used to it. If the edge is narrower than the jump, the light there changes by the whole ring, otherwise only by a part. The jump is assumed to be 0.375°, the middle of the range in which McCamy and others counted the most in 2012.",
+        "pause": "This is how long the ring stays in sight after a jump, and so how long the eye must go without a jump until it is gone. Farther out a jump does less: Levinson, Pack and Baillet measured pauses of 2.2 s at a distance of 2° and 1.9 s at 6° in 2025, which is 0.079 s less per degree.",
+        "pause_ends": "The pause is never longer than t₀, since a jump brings back the whole ring at most. If the result is naught or less, no jump brings it back.",
+        "wait": "This is how long it takes on average. In the model the jumps come at random and independently of each other, f a second. That is why the wait does not grow in step with the pause needed, but exponentially.",
+        "numbers": "With the page’s assumptions (k = 3, f = 0.9 a second, a distance of 4°): at the soft edge of 0.8° a jump brings back 47 %, a pause of 2.0 s is enough, and the ring is gone after 10.4 s on average. At the sharp edge every jump brings everything back. It then takes a pause of 6.6 s, which follows only 3 in 1000 jumps, and 7 minutes on average.",
+        "study": "How good is that? In the study by Levinson and others a faint difference in colour with a soft edge vanished for 21 people after 7.5 s on average; the model gives 7.3 s if k is chosen so that the measured pause comes out. With a sharp edge it was 9.1 s, in the model some 25 s. The two cannot be compared directly, since the study ended every trial after 20 s. Counting in the model only what vanishes by then, it is about 10 s. But there that is only a good half of the trials; how many it was in the study, its main text does not say.",
+        "dispute": "Not everything is settled. McCamy and others found that larger jumps bring more back, as in the model; Levinson and others found no effect of their size. Engbert and Mergenthaler found in 2006 that the jumps do not come purely at random, but rather when the image on the retina shifts little. And Hsieh and Tse showed in 2006 that part of the vanishing happens in the brain, not in the eye.",
+        "afterimage": "What the same adaptation leaves behind when the picture goes:",
+        "blindspot": "Another gap that fills itself:"
+      },
+      "computed": {
+        "system": "Everything hangs on one quantity: how strongly the ring is still reported. Between two jumps it falls, the faster the larger it is.",
+        "rate": "A linear first-order differential equation. Every jump sets v anew, to k at most.",
+        "solved": "Nothing is worked out step by step: between the jumps the exponential curve holds, and the average wait is a closed formula. Only the minute that is drawn picks the moments of the jumps at random.",
+        "left_out": "Left out are the slow drift and the tremor of the eye, blinking, the poorer sharpness away from the middle, what the brain adds, how the gap fills, the afterimage, the delay of your finger and your attention. Your own time can therefore lie far from the model’s."
+      },
+      "sweet": {
+        "change": "Because the eye reports what changes. Staring takes the change out of a still picture, and the eye gets used to it. In normal looking you notice nothing of this, because the eyes keep moving and refresh the picture. Even while you stare they still jump a little. At a sharp edge such a small jump changes much, at a soft one little.",
+        "pause": "The ring vanishes in the first pause that is long enough. A softer edge needs a shorter pause, and short pauses are far more common than long ones. That is why the edge matters so much in the model: with strength 3 and a distance of 4°, from a width of a good 1.1° no jump helps any more.",
+        "model": "The Swiss physician Ignaz Paul Vital Troxler described the vanishing in 1804. Erasmus Darwin had already noted in the 1790s how a piece of red silk on white paper grew paler and paler as he stared, until it seemed to vanish."
+      },
+      "symbols": {
+        "v": "strength of the ring in the eye; at 1 it can only just be seen",
+        "k": "strength of the ring at the start",
+        "t": "time since the start or the last jump",
+        "tau": "time constant of the adaptation",
+        "t0": "time until the ring is gone with a perfectly still eye",
+        "q": "share of the ring that a jump brings back",
+        "a": "size of the eye’s jump",
+        "w": "width of the edge",
+        "g": "pause needed without a jump",
+        "s": "by how much the pause shortens per degree of distance",
+        "d": "distance from the cross",
+        "T": "time until the ring is gone, on average",
+        "f": "jumps per second"
+      }
+    },
+    "checks": {
+      "cases": {
+        "troxler": {
+          "study": {
+            "title": "How long 21 people took",
+            "setting": "The study’s edge: 12 % of 4°, so 0.48° wide, and 0.89 jumps a second. The strength 1.8 is chosen so that the pause matches the measured one.",
+            "reads": "The average time, from the time with a still eye and the wait for a pause that is long enough.",
+            "why": "Checks the average time against a measurement. Two standard errors of the measurement are allowed, 13 %. The study ended every trial after 20 s, the model does not. Here that changes little, at the sharp edge of the same study a lot."
+          },
+          "near": {
+            "title": "The pause at a distance of 2°",
+            "setting": "The same ring, but 2° from the cross.",
+            "reads": "The pause needed without a jump of the eye, a little longer nearer the cross.",
+            "why": "Checks that the distance enters correctly. The page’s straight line was laid through the three measured pauses, this one included, so it is not a prediction. One standard error is allowed, 11 %."
+          },
+          "still": {
+            "title": "A perfectly still eye: 6.6 s",
+            "setting": "The ring the page starts with, strength 3.",
+            "reads": "How long an exponential curve takes to fall from 3 to 1.",
+            "why": "Checks the adaptation alone, without jumps of the eye.",
+            "step": "The sources give the process and its time constant of 4 to 8 s. With the middle, 6 s, and the starting value 3 it follows that 6 s · ln 3 = 6.59 s."
+          },
+          "jump": {
+            "title": "One jump brings back a quarter",
+            "setting": "A very soft edge, 1.5° wide.",
+            "reads": "Size of the jump over width of the edge.",
+            "why": "Checks how much of the ring a jump of the eye brings back.",
+            "step": "The source finds that larger jumps do more and that the effect grows linearly. That it is exactly a/w is this page’s assumption. It follows from an edge that climbs evenly over 1.5°: shifting it by 0.375° changes the light at one place by at most 0.375/1.5 = 25 %."
+          },
+          "limit": {
+            "title": "From here no jump helps",
+            "setting": "Strength 3, the edge almost at the limit.",
+            "reads": "The width of the edge at which a jump makes the ring only just visible.",
+            "why": "Checks the dashed line in the chart of the trick.",
+            "step": "After a jump the ring is k·a/w times as strong as the faintest visible one. Set equal to 1, this gives w* = 3 · 0.375° = 1.125°, at a distance of 4°."
+          },
+          "wait": {
+            "title": "Waiting for a long pause",
+            "setting": "The ring the page starts with.",
+            "reads": "The time added up from all the pauses that were too short.",
+            "why": "Checks the formula for the average time by another route.",
+            "step": "The source describes random, independent events. The share p of the pauses is long enough, so on average 1/p − 1 fail first, each m long on average. The time with a still eye is added."
+          }
+        }
+      },
+      "symbols": {
+        "troxler_T": "average time until the ring is gone",
+        "troxler_t0": "time until the ring is gone with a perfectly still eye",
+        "troxler_f": "jumps per second",
+        "troxler_g": "pause needed without a jump",
+        "troxler_tau": "time constant of the adaptation",
+        "troxler_k": "strength of the ring at the start",
+        "troxler_q": "share of the ring that a jump brings back",
+        "troxler_s": "by how much the pause shortens per degree of distance",
+        "troxler_d": "distance from the cross",
+        "troxler_a": "size of the eye’s jump",
+        "troxler_w": "width of the edge",
+        "troxler_wstar": "width of the edge from which no jump helps",
+        "troxler_p": "share of the pauses that are long enough",
+        "troxler_N": "number of pauses too short before it, on average",
+        "troxler_m": "average length of a pause that is too short"
+      }
+    }
+  }
+}

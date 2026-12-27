@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "warmcity": {
+      "at": {
+        "night": "Una noche clara de verano. En el prado, fuera de la ciudad, hace fresco; entre las casas aún hace calor. En las ciudades suizas, según MeteoSwiss, las noches son hasta 5 a 7 °C más cálidas que en los alrededores.",
+        "page": "Aquí usted mismo construye la calle: qué altura tienen las casas, de qué son, cuánta agua se evapora. A la izquierda está la ciudad, a la derecha el prado, y ambos tienen el mismo día despejado. Todas las temperaturas son calculadas, no medidas."
+      },
+      "view_scene": "A la izquierda una calle entre dos casas, a la derecha un prado; encima las temperaturas del aire, debajo flechas para el calor en el suelo",
+      "view_day": "Las temperaturas del aire en la ciudad, sobre el prado y sobre los tejados a lo largo del día",
+      "view_causes": "Barras: cuánto calienta el aire a medianoche cada causa por sí sola, y todas juntas",
+      "scene": {
+        "town": "Ciudad",
+        "meadow": "Prado",
+        "surface": "Superficie {{celsius}}",
+        "takes": "absorbe: {{watts}}",
+        "gives": "suelta: {{watts}}"
+      },
+      "chart": {
+        "town": "Aire en la ciudad, °C",
+        "meadow": "Aire sobre el prado",
+        "above": "Aire sobre los tejados",
+        "hour": "Hora del día"
+      },
+      "causes": {
+        "stone": "Solo la piedra en vez del suelo del prado",
+        "dry": "Solo la evaporación que falta",
+        "walls": "Solo las casas a ambos lados",
+        "dark": "Solo el color más oscuro",
+        "together": "Todo junto: su ciudad"
+      },
+      "play": {
+        "title": "Construya la ciudad",
+        "hint": "Es medianoche. Deje correr el día y vea cuándo la piedra absorbe calor y cuándo lo suelta. Después intente que la noche en la ciudad sea tan fresca como en el prado.",
+        "caption": "Arriba, el aire; abajo, el calor en el suelo, en la ciudad con sus muros, por metro cuadrado de planta. La flecha muestra hacia dónde fluye. Las superficies van del azul (5 °C) al rojo (45 °C).",
+        "chart_caption": "Cada día es igual al anterior. El aire sobre los tejados es el mismo para la ciudad y el prado, y aquí viene dado.",
+        "walls": "Altura de las casas, en anchos de calle",
+        "walls_hint": "1 significa tan altas como ancha es la calle. Con 0, la ciudad es una plaza vacía de piedra.",
+        "stone": "Cuánto calor guarda la piedra",
+        "stone_hint": "La efusividad térmica en J/(m²·K·√s). El ladrillo tiene de 1000 a 1600, el hormigón denso 2000, el granito de 2000 a 3000. El suelo del prado tiene aquí 700.",
+        "green": "Evaporación en la ciudad",
+        "green_hint": "Qué parte de la energía solar absorbida evapora agua en vez de calentar la ciudad. En el prado es aquí el 60 %.",
+        "wind_m_s": "Viento",
+        "wind_m_s_hint": "El viento se lleva el calor más deprisa, en la ciudad y en el prado. Con 8 m/s, la ciudad inicial solo está 2,3 grados más cálida a medianoche.",
+        "sun_w_m2": "Sol a mediodía",
+        "sun_w_m2_hint": "Lo que cae a mediodía sobre cada metro cuadrado de suelo abierto. A las 6 y a las 18 horas es aquí cero.",
+        "hour": "Hora",
+        "hour_hint": "0 y 24 son medianoche, 12 es mediodía.",
+        "midnight": "Ciudad frente a prado a medianoche",
+        "widest": "Mayor diferencia",
+        "widest_at": "a las {{clock}}",
+        "stored": "Guardado en la ciudad cada día",
+        "town_share": "Ciudad: parte de la radiación que entra en la piedra",
+        "town_share_air": "una parte viene del aire",
+        "meadow_share": "Prado: parte que entra en el suelo",
+        "sky": "Cielo que ven suelo y muros",
+        "status": {
+          "warmer": "{{clock}}: en la ciudad el aire está {{gap}} grados más cálido que sobre el prado.",
+          "cooler": "{{clock}}: en la ciudad el aire está {{gap}} grados más fresco que sobre el prado.",
+          "same": "{{clock}}: en la ciudad el aire está tan cálido como sobre el prado.",
+          "takes": "Suelo y muros absorben calor: {{watts}} W por metro cuadrado de planta.",
+          "gives": "Suelo y muros sueltan calor: {{watts}} W por metro cuadrado de planta.",
+          "still": "En este momento suelo y muros ni absorben ni sueltan calor."
+        }
+      },
+      "model": {
+        "intro": "Ciudad y prado siguen el mismo balance. Cada metro cuadrado de superficie absorbe sol, irradia al cielo, calienta o enfría el aire, y lo que queda entra en el suelo o en el muro.",
+        "balance": "Lo que queda del sol tras la reflexión y la evaporación, menos lo que va al cielo, al aire y como radiación adicional, entra en el suelo. De noche B es negativo: el calor vuelve.",
+        "numbers": "A medianoche, el suelo y los muros de la ciudad inicial sueltan 194 W por metro cuadrado de planta. De ellos, 114 se irradian al cielo y 80 suben por el aire. El suelo del prado suelta 37 W.",
+        "sky": "Esto es lo que suelo y muros ven del cielo en promedio: la abertura de arriba dividida entre todas las superficies que la comparten. También el sol entra solo por ella.",
+        "street": "Si las casas son tan altas como ancha es la calle, queda en promedio un tercio del cielo. En cambio, por cada metro cuadrado de planta hay tres de piedra que absorben calor de día y calientan el aire de noche.",
+        "air": "El aire entre las casas queda entre la temperatura de las superficies y la del aire sobre los tejados. Cuanta más superficie lo calienta, más se acerca a la piedra.",
+        "mixing": "La facilidad con que el aire pasa su calor hacia arriba está elegida: m es 2 de noche y sube con el sol hasta 8 a mediodía. De ahí sale k = h·m/(A + m), y h crece con el viento: 10,8 W/(m²·K) con 1 m/s.",
+        "swing": "Esto es lo que oscila una superficie hacia arriba y hacia abajo cuando el calor que entra en ella oscila en q al ritmo del día. Quien más guarda, menos oscila.",
+        "late": "Con 100 W/m² son 5,9 grados para el hormigón denso y 16,8 grados para el suelo del prado. La superficie alcanza su máximo solo 3 horas después de que entre más calor."
+      },
+      "computed": {
+        "solve": "El día se divide en 96 cuartos de hora y se repite. Cuánto calor entra ahora en la piedra depende de sus temperaturas en todos los cuartos anteriores; K dice con qué fuerza. Salen 96 ecuaciones que se resuelven juntas, una vez para la ciudad y otra para el prado.",
+        "system": "Para cada cuarto de hora i: lo que entra en el suelo y lo que va al aire y al cielo suman lo que llega.",
+        "chosen": "Elegido, no medido: el 60 % de la energía solar que absorbe el prado evapora agua. Su suelo guarda tan poco que de día entra en él el 11 % de la radiación neta; la FAO calcula con el 10 % bajo hierba densa. La ciudad devuelve el 15 % de la luz, el prado el 23 %. El aire sobre los tejados oscila entre 16 y 24 °C.",
+        "measured": "MeteoSwiss indica para las ciudades suizas hasta 5 a 7 °C de diferencia nocturna; el modelo parte de 4,9 grados. No es una prueba: la facilidad con que el aire pasa calor hacia arriba de noche está elegida para que el orden de magnitud encaje.",
+        "compared": "Según una fórmula de T. R. Oke, la mayor diferencia crece con las casas: 4,70, 7,45 y 10,20 °C cuando su altura es la mitad, igual o el doble del ancho de la calle. Sin viento, el modelo da 5,1, 5,9 y 7,0. La dirección es correcta, el aumento demasiado débil.",
+        "left_out": "Se omiten las nubes, el calor residual de calefacciones, tráfico y climatizadores, los tejados, la sombra de un muro sobre el otro, el rocío y el aire que va de la ciudad al prado. Los muros cuentan como infinitamente gruesos."
+      },
+      "sweet": {
+        "answer": "Porque de día la ciudad mete mucho calor en el suelo y los muros y de noche lo devuelve. Tres cosas actúan juntas: la piedra guarda más que el suelo bajo la hierba, apenas se evapora agua, y las casas ponen en contacto con el aire mucha superficie cálida que ve poco cielo.",
+        "caption": "Esto es lo que se calienta el aire a medianoche si el prado recibe solo una propiedad de su ciudad, y al final con todas.",
+        "together": "En la ciudad inicial, cada causa por sí sola aporta menos de un grado; sumadas, 2,6 grados. Si actúan todas a la vez, son 4,9. Se refuerzan: lo que no se evapora puede guardarlo la piedra, y más muros lo pasan al aire de noche.",
+        "day": "A mediodía la diferencia es menor, 1,6 grados a las 12 horas al principio: entonces la piedra absorbe calor en vez de soltarlo, y el sol mezcla el aire con más fuerza. Cuánta más está elegido en el modelo.",
+        "green": "Si en la ciudad se evapora tanto como en el prado, la diferencia a medianoche baja en el modelo de 4,9 a 2,3 grados. No desaparece del todo, porque la piedra y los muros siguen ahí.",
+        "cellar": "Cómo entra en el suelo el calor de todo un año:",
+        "coolroof": "Y cuánto puede perder una superficie hacia el cielo abierto:"
+      },
+      "symbols": {
+        "psi": "la parte del cielo que ve una superficie en promedio",
+        "mu": "la efusividad térmica: cuánto calor guarda el material",
+        "omega": "el ritmo del día, 2π entre 86 400 s",
+        "H": "la altura de las casas",
+        "b": "el ancho de la calle",
+        "B": "el calor que entra en el suelo o en el muro",
+        "dT": "cuánto oscila la temperatura de la superficie arriba y abajo",
+        "q": "cuánto oscila el calor que entra en la superficie",
+        "a": "la parte de la luz que se refleja",
+        "e": "la parte del resto que evapora agua",
+        "S": "el sol sobre suelo abierto",
+        "L": "lo que una superficie tan cálida como el aire pierde hacia todo el cielo despejado; aquí 80",
+        "k": "el calor que sube por el aire por cada grado",
+        "r": "la radiación térmica adicional por cada grado, 5,4",
+        "T": "la temperatura de la superficie",
+        "T0": "la temperatura del aire sobre los tejados",
+        "A": "la superficie de suelo y muros por metro cuadrado de planta",
+        "TL": "la temperatura del aire entre las casas o sobre la hierba",
+        "m": "la facilidad con que el aire pasa calor hacia arriba, frente al intercambio en un metro cuadrado de superficie",
+        "K": "cuánto cambia un calentamiento en el cuarto j el flujo de calor en el cuarto i, con μ = 1",
+        "theta": "cuánto más cálida está la superficie que 20 °C",
+        "G": "lo que entraría si la superficie estuviera a 20 °C"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "warmcity_psi": "la parte del cielo que ve una superficie en promedio",
+        "warmcity_mu": "la efusividad térmica: cuánto calor guarda el material",
+        "warmcity_omega": "el ritmo del día, 2π entre 86 400 s",
+        "warmcity_H": "la altura de las casas",
+        "warmcity_b": "el ancho de la calle",
+        "warmcity_B": "el calor que entra en el suelo o en el muro",
+        "warmcity_dT": "cuánto oscila la temperatura de la superficie arriba y abajo",
+        "warmcity_q": "cuánto oscila el calor que entra en la superficie",
+        "warmcity_Q": "la radiación neta: sol absorbido menos radiación térmica perdida",
+        "warmcity_g": "la parte de ella que entra en el suelo",
+        "warmcity_dTmax": "la mayor diferencia entre ciudad y campo",
+        "warmcity_t": "cuánto más tarde la superficie está más caliente",
+        "warmcity_P": "la duración de un día, 24 h",
+        "warmcity_psib": "la parte del cielo que ve la calle",
+        "warmcity_psiH": "la parte del cielo que ve un muro"
+      },
+      "cases": {
+        "warmcity": {
+          "grass_day": {
+            "title": "Bajo la hierba, de día: 10 %",
+            "setting": "El prado en el día inicial: 850 W/m² de sol a mediodía, 1 m/s de viento.",
+            "reads": "Qué parte de la radiación neta entra en el suelo desde la salida hasta la puesta del sol.",
+            "why": "Comprueba que el suelo del prado está bien elegido: se ajustó a esta regla aproximada de la FAO."
+          },
+          "grass_night": {
+            "title": "Bajo la hierba, de noche: 50 %",
+            "setting": "El prado en el día inicial: 850 W/m² de sol a mediodía, 1 m/s de viento.",
+            "reads": "Qué parte del calor irradiado de noche sale del suelo.",
+            "why": "Comprueba la noche del prado, para la que no se ajustó nada. Con un 56 %, el modelo queda algo por encima de la regla."
+          },
+          "oke": {
+            "title": "La fórmula de Oke: 7,45 °C",
+            "setting": "La ciudad inicial sin viento, casas tan altas como ancha es la calle.",
+            "reads": "La mayor diferencia entre ciudad y prado a lo largo del día.",
+            "why": "Comprueba el orden de magnitud con una fórmula para ciudades reales. Con 5,9 °C, el modelo queda por debajo; le falta, por ejemplo, el calor residual."
+          },
+          "swing": {
+            "title": "Hormigón con 100 W/m²: 5,9 grados arriba y abajo",
+            "setting": "La ciudad inicial: casas tan altas como ancha es la calle, hormigón denso, 1 m/s de viento, 850 W/m² de sol.",
+            "reads": "La parte de la temperatura de la superficie que oscila una vez al día, por cada 100 W/m² que oscilan hacia dentro y fuera de la piedra.",
+            "why": "Comprueba que las 96 ecuaciones hacen que la piedra guarde bien el calor: la fórmula vale para un cuerpo infinitamente grueso."
+          },
+          "lag": {
+            "title": "Tres horas tarde",
+            "setting": "La ciudad inicial: casas tan altas como ancha es la calle, hormigón denso, 1 m/s de viento, 850 W/m² de sol.",
+            "reads": "Cuánto después de la mayor entrada de calor la superficie está más caliente, en la parte que oscila una vez al día.",
+            "why": "Comprueba el retraso que tiene toda piedra gruesa, guarde bien o mal: un octavo del día."
+          },
+          "sky": {
+            "title": "Un tercio del cielo: 33,3 %",
+            "setting": "La ciudad inicial: casas tan altas como ancha es la calle, hormigón denso, 1 m/s de viento, 850 W/m² de sol.",
+            "reads": "La parte del cielo que ven en promedio la calle y ambos muros.",
+            "why": "Comprueba la fórmula corta 1/(1 + 2H/b) por otro camino: punto por punto, según el ángulo abierto al cielo.",
+            "step": "La fuente da la vista desde el centro de la calle. Aquí se promedian 20 000 puntos: la calle ve el 41,4 %, cada muro el 29,3 %. La calle y los dos muros son iguales, así que (41,4 + 2 · 29,3) / 3 = 33,3 %."
+          }
+        }
+      }
+    }
+  }
+}

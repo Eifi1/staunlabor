@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "crust": {
+      "at": {
+        "dough": "Derselbe Teig, zweimal erhitzt: Im Ofen wird daraus ein Brot mit brauner Kruste, in kochendem Wasser ein blasser Knödel. Auch das Brot ist innen hell geblieben.",
+        "page": "Schneiden Sie das Brot in Gedanken auf und schauen Sie zu, wie es von der Oberfläche her heiss, trocken und braun wird. Schicken Sie danach denselben Teig ins Wasser."
+      },
+      "view_oven": "Schnitt durch ein halbes Brot im Ofen: oben die Temperatur von der Oberfläche bis zur Mitte, unten die Farbe des Teigs",
+      "view_pot": "Schnitt durch denselben Teig in kochendem Wasser: oben die Temperatur von der Oberfläche bis zur Mitte, unten die Farbe",
+      "view_pace": "Diagramm: Wievielmal so schnell wie bei 100 °C eine Kruste bräunt, je nach Temperatur; die Kurve steigt immer steiler",
+      "play": {
+        "title": "Backen oder kochen",
+        "hint": "Starten Sie im Ofen und achten Sie auf die Linie bei 100 °C. Wechseln Sie dann ins Wasser.",
+        "way": "Wohin mit dem Teig?",
+        "ways": {
+          "oven": "In den Ofen",
+          "pot": "In kochendes Wasser"
+        },
+        "oven_c": "Ofentemperatur",
+        "minutes": "Dauer",
+        "water": "Wasser auf 100 g Trockenmasse",
+        "water_hint": "58 g hatte der Toastbrotteig, dessen Werte hier gelten; die Feuchte, die schon im Mehl steckt, zählt mit. 10 g sind fast schon Zwieback.",
+        "caption": "Links die Oberfläche, rechts die Mitte des Brots. Blaue Tropfen: Dort ist der Teig noch nass. Wie braun er wird, ist gerechnet; die Farbtöne dazu sind frei gewählt.",
+        "status": {
+          "oven_ready": "Der Teig ist 24 °C warm und kommt für {{minutes}} min in den Ofen von {{oven}} °C. Wo wird er braun?",
+          "oven_wet": "Die Oberfläche ist noch nass und darum höchstens 100 °C heiss. Erst muss dort das Wasser verdampfen.",
+          "oven_crust": "Aussen ist der Teig trocken und wird heisser als 100 °C: Dort bräunt er. Innen hält ihn das Wasser bei höchstens 100 °C.",
+          "oven_through": "Der Teig ist durch und durch trocken. Jetzt wird er bis in die Mitte heisser als 100 °C.",
+          "oven_done": "Nach {{minutes}} min: Die Oberfläche ist {{surface}} °C heiss und zu {{brown}} % gebräunt, {{dry}} mm sind trocken. Die Mitte ist {{middle}} °C warm.",
+          "pot_ready": "Der Teig ist 24 °C warm und kommt für {{minutes}} min in kochendes Wasser. Wird er braun?",
+          "pot_running": "Das Wasser ist 100 °C heiss. Heisser kann der Teig darin nicht werden, und trocken wird er auch nicht.",
+          "pot_done": "Nach {{minutes}} min: Die Oberfläche ist {{surface}} °C heiss und nass. Nach der Formel wäre sie zu {{brown}} % gebräunt; für nassen Teig ist das nicht gemessen. Die Mitte ist {{middle}} °C warm."
+        },
+        "tiles": {
+          "surface": "Oberfläche",
+          "brown": "Oberfläche gebräunt",
+          "dry": "Trockene Schicht",
+          "times": "Bräunungstempo gegenüber 100 °C",
+          "middle": "Mitte"
+        }
+      },
+      "scene": {
+        "axis_y": "Temperatur in °C",
+        "axis_x": "Tiefe unter der Oberfläche in mm",
+        "oven": "Ofen: {{celsius}} °C",
+        "boils": "Wasser siedet: 100 °C",
+        "pot": "Kochendes Wasser: 100 °C",
+        "dry": "Trocken: {{depth}} mm",
+        "wet": "nass"
+      },
+      "pace": {
+        "axis_y": "So viele Male so schnell wie bei 100 °C",
+        "axis_x": "Temperatur in °C",
+        "wet": "nasser Teig",
+        "dry": "trockene Kruste",
+        "caption": "Wie schnell gemahlene Brotkruste bräunt. Gemessen wurde von 140 bis 250 °C; darunter ist die Kurve nur mit derselben Formel fortgesetzt."
+      },
+      "model": {
+        "intro": "Drei Dinge greifen ineinander: Wärme dringt ein, Wasser verdampft, und was trocken und heiss ist, bräunt.",
+        "heat": "Der Ofen heizt die Oberfläche mit heisser Luft und mit Wärmestrahlung. Je heisser sie schon ist, desto weniger kommt noch herein.",
+        "front": "Wo der Teig 100 °C erreicht, verdampft sein Wasser. Diese Grenze wandert nach innen: umso schneller, je mehr Wärme bei ihr ankommt und nicht weiter nach innen fliesst, und umso langsamer, je nasser der Teig ist.",
+        "water": "Wasser hält die Temperatur fest, denn Verdampfen kostet viel Wärme: 2330 J für jedes Gramm, siebenmal so viel wie die 318 J, die es von 24 auf 100 °C bringen. Solange ein Ort nass ist, steckt die Wärme dort im Dampf und macht ihn nicht heisser.",
+        "pot": "In kochendem Wasser kommt die Wärme viel schneller an, aber sie kommt von etwas, das selbst nur 100 °C heiss ist. Die Oberfläche bleibt nass, eine Kruste entsteht nicht.",
+        "maillard": "Das Braun stammt grösstenteils aus der Maillard-Reaktion: Zucker und Aminosäuren, die Bausteine der Eiweisse, verbinden sich zu braunen Farbstoffen und vielen Duftstoffen. In alkalischer Umgebung geht das schneller; darum wird Laugengebäck so dunkel.",
+        "meat": "Auch Fleisch bekommt so seine Kruste. In Versuchen mit Rindfleisch im heissen Luftstrahl war die braune Schicht nach 20 min bei 124 °C nur 0.2 mm dick, bei 210 °C mehr als 1 mm.",
+        "link_apple": "Ein Apfel wird schon kalt braun, auf einem ganz anderen Weg. Den zeigt",
+        "link_steam": "Wie viel Wärme im Dampf steckt, zeigt"
+      },
+      "computed": {
+        "layers": "Gerechnet wird ein flaches Brot, das von beiden Seiten gleich heiss wird, darum genügt die Hälfte: 3 cm von der Oberfläche bis zur Mitte, in 30 Schichten von 1 mm, Schritt für Schritt alle 0.5 s.",
+        "conduct": "Zwischen den Schichten fliesst Wärme vom Heissen zum Kühlen. Eine Schicht erwärmt sich, wenn mehr hinein- als hinausfliesst.",
+        "brown": "Von dem, was noch hell ist, bräunt in jeder Sekunde derselbe Anteil k. 0 % ist die Farbe des Teigs, 100 % die dunkelste, die diese Formel kennt.",
+        "numbers": "Bei 220 °C erreicht die Oberfläche im Modell in 40 min eine Temperatur von 172 °C und ist dann zu 75 % gebräunt; 8.9 mm sind trocken, die Mitte ist 79 °C warm. In kochendem Wasser sind es aussen 100 °C und 10 %, in der Mitte 70 °C.",
+        "measured": "Die Werte des Teigs stammen aus einer Studie über Toastbrot. Nach 40 min in Öfen von 190 bis 230 °C nennt sie Krusten von 128.5 bis 190.2 °C; das Modell gibt 144 bis 182 °C, beim kühlsten Ofen also 12 % mehr und beim heissesten 4 % weniger. Prozentangaben im selben Absatz der Studie passen nicht dazu: Sie ergäben 154 bis 203 °C. Ihr Brot war zudem dicker und lag auf einer heissen Aluminiumplatte. Die Dicke der trockenen Schicht ist mit keiner Messung verglichen.",
+        "fit": "Die Formel für das Bräunen wurde 1995 an gemahlener, also trockener Brotkruste zwischen 140 und 250 °C bestimmt. Geprüft wurde sie an Brotproben bei 200 und 250 °C Ofentemperatur; anwendbar war sie laut einer Übersichtsarbeit bei 250 °C. Bei kühleren Öfen sind die Prozentwerte darum nur ein Anhaltspunkt. Für nassen Teig bei 100 °C ist die Formel nur fortgesetzt; die 10 % im Wasser sind nicht gemessen.",
+        "left_out": "Nicht gerechnet: Dampf, der nach innen zieht und dort kondensiert (er wärmt ein echtes Brot innen schneller), das Aufgehen und Schrumpfen, das Wasser, das der Teig im Topf aufnimmt, die Backform, das Verbrennen, dass trockene Kruste die Wärme anders leitet als nasser Teig (gerechnet wird überall mit 0.18 W/(m·K)), und wie Wasser und Säure das Bräunen selbst verändern. Die Dicke des Brots und der Wärmeübergang im Wasser, 1000 W/(m²·K), sind angenommen."
+      },
+      "sweet": {
+        "trick": "Braun wird, was trocken ist, denn nur Trockenes wird heisser als 100 °C. Und auf die Temperatur kommt es stark an: Jedes Grad mehr beschleunigt das Bräunen.",
+        "arrhenius": "So hängt das Tempo von der Temperatur ab (Arrhenius-Gleichung). E sagt, wie stark: Je grösser E, desto mehr beschleunigt Wärme die Reaktion.",
+        "numbers": "Bei 160 °C bräunt Kruste nach dieser Formel 18-mal so schnell wie bei 100 °C, bei 200 °C 79-mal. Bis sie halb gebräunt ist, dauert es bei 100 °C 4.4 h, bei 160 °C 15 min, bei 200 °C 3.3 min. Eine verbreitete Faustregel sagt sogar zwei- bis dreimal so schnell für je 10 °C mehr; diese Messung an Brot ergibt weniger, von 150 auf 160 °C 1.5-mal.",
+        "dry": "Darum bräunt trockener Teig früher. Im Modell ist die Oberfläche bei 220 °C nach 20 min mit nur 10 g Wasser auf 100 g Trockenmasse 185 °C heiss und zu 71 % gebräunt, mit 58 g erst 153 °C und 26 %."
+      },
+      "symbols": {
+        "q": "Wärme, die in die Oberfläche fliesst",
+        "h": "Wärmeübergang der Luft, 10",
+        "TO": "Ofentemperatur",
+        "TS": "Temperatur der Oberfläche",
+        "eps": "Emissionsgrad, 0.9: wie gut die Oberfläche Strahlung aufnimmt",
+        "sigma": "Stefan-Boltzmann-Konstante, 5.67·10⁻⁸",
+        "s": "Dicke der trockenen Schicht",
+        "t": "Zeit",
+        "q1": "Wärme, die bei der Grenze ankommt",
+        "q2": "Wärme, die weiter nach innen fliesst",
+        "w": "Wasser in einem Kubikmeter Teig",
+        "L": "Verdampfungswärme von Wasser, 2.33·10⁶",
+        "rho": "Dichte des Teigs, anfangs 402",
+        "c": "Wärmekapazität des Teigs, anfangs 2489",
+        "T": "Temperatur",
+        "lambda": "Wärmeleitfähigkeit, 0.18",
+        "x": "Tiefe unter der Oberfläche",
+        "B": "Bräunung, 0 bis 1",
+        "k": "Tempo des Bräunens",
+        "k0": "Vorfaktor, 42 000",
+        "E": "Aktivierungsenergie, 64 151",
+        "R": "Gaskonstante, 8.314"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "crust_q": "Wärme, die in die Oberfläche fliesst",
+        "crust_h": "Wärmeübergang der Luft, 10",
+        "crust_TO": "Ofentemperatur",
+        "crust_TS": "Temperatur der Oberfläche",
+        "crust_eps": "Emissionsgrad, 0.9: wie gut die Oberfläche Strahlung aufnimmt",
+        "crust_sigma": "Stefan-Boltzmann-Konstante, 5.67·10⁻⁸",
+        "crust_t": "Zeit",
+        "crust_k": "Tempo des Bräunens",
+        "crust_k0": "Vorfaktor, 42 000",
+        "crust_E": "Aktivierungsenergie, 64 151",
+        "crust_R": "Gaskonstante, 8.314",
+        "crust_T": "Temperatur",
+        "crust_T1": "Die tiefere Temperatur, 100 °C",
+        "crust_T2": "Die höhere Temperatur, 200 °C",
+        "crust_thalf": "Zeit bis zur halben Bräunung",
+        "crust_B": "Bräunung, 0 bis 1",
+        "crust_TM": "Temperatur in der Mitte",
+        "crust_T0": "Temperatur am Anfang, 24",
+        "crust_A": "Faktor des ersten Glieds, 1.27",
+        "crust_alpha": "Temperaturleitfähigkeit, 1.80·10⁻⁷",
+        "crust_d": "Oberfläche bis Mitte, 0.03",
+        "crust_mu": "Zahl aus μ·tan μ = 167, 1.561"
+      },
+      "cases": {
+        "crust": {
+          "coolest": {
+            "title": "Laut Studie: 128.5 °C Kruste im Ofen von 190 °C",
+            "setting": "Ofen von 190 °C, 58 g Wasser auf 100 g Trockenmasse, 40 min.",
+            "reads": "Die Temperatur der Oberfläche am Schluss.",
+            "why": "Prüft das Modell am kühlsten von fünf gemessenen Öfen. Dort passt es am schlechtesten: Es liegt 12 % zu hoch, erlaubt sind 15 %."
+          },
+          "hottest": {
+            "title": "Laut Studie: 190.2 °C Kruste im Ofen von 230 °C",
+            "setting": "Ofen von 230 °C, 58 g Wasser auf 100 g Trockenmasse, 40 min.",
+            "reads": "Die Temperatur der Oberfläche am Schluss.",
+            "why": "Prüft das Modell am heissesten der fünf Öfen. Hier liegt es 4 % zu tief: Die gemessene Kruste reagiert stärker auf den Ofen als die gerechnete."
+          },
+          "pace": {
+            "title": "200 °C gegen 100 °C: 79-mal so schnell",
+            "setting": "Ofen von 220 °C, 58 g Wasser auf 100 g Trockenmasse, 40 min.",
+            "reads": "Wievielmal so schnell Kruste bei 200 °C bräunt wie bei 100 °C.",
+            "why": "Prüft die Kurve im Trick. Sie gilt für jede Einstellung des Ofens.",
+            "step": "64 151 / 8.314 · (1/373.15 − 1/473.15) = 4.370. e hoch 4.370 = 79.1."
+          },
+          "half": {
+            "title": "Halb gebräunt bei 160 °C: nach 15 min",
+            "setting": "Ofen von 220 °C, 58 g Wasser auf 100 g Trockenmasse, 40 min.",
+            "reads": "Wie lange Kruste von 160 °C braucht, bis sie halb gebräunt ist.",
+            "why": "Prüft die Halbzeit, die im Trick steht, von Hand nachgerechnet.",
+            "step": "k = 42 000 · e^(−64 151 / (8.314 · 433.15)) = 7.71·10⁻⁴ 1/s. 0.693 / k = 899 s = 15.0 min."
+          },
+          "pot": {
+            "title": "In kochendem Wasser: zu 10 % gebräunt",
+            "setting": "Kochendes Wasser, 58 g Wasser auf 100 g Trockenmasse, 40 min.",
+            "reads": "Wie weit die Oberfläche nach der Formel gebräunt ist, 0 bis 1.",
+            "why": "Prüft, wie wenig 100 °C ausrichten. Von Hand ist die Oberfläche von Anfang an 100 °C heiss; auf der Seite muss sie erst warm werden, darum gibt sie 4 % weniger.",
+            "step": "k = 42 000 · e^(−64 151 / (8.314 · 373.15)) = 4.394·10⁻⁵ 1/s. Mal 2400 s: 0.1055. 1 − e^(−0.1055) = 0.100."
+          },
+          "middle": {
+            "title": "Die Mitte im Wasser: 70 °C nach 40 min",
+            "setting": "Kochendes Wasser, 58 g Wasser auf 100 g Trockenmasse, 40 min.",
+            "reads": "Die Temperatur in der Mitte.",
+            "why": "Prüft die Wärmeleitung ohne Verdampfen an der bekannten Lösung für eine Platte. Die Seite rechnet in Schichten, die Lösung nicht; erlaubt sind 2 ‰.",
+            "step": "1000 · 0.03 / 0.18 = 167; 1000 W/(m²·K) ist der angenommene Wärmeübergang des kochenden Wassers. μ·tan μ = 167 gibt μ = 1.561, A = 1.273. α = 0.18 / (402 · 2489) = 1.80·10⁻⁷ m²/s, α·t/d² = 0.480. 1.273 · e^(−2.438 · 0.480) = 0.395. 100 − 76 · 0.395 = 70.0 °C."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "autopilot": {
+      "at": {
+        "car": "Un’auto viaggia con il cruise control impostato su 72 km/h. Dopo cinque secondi comincia una salita che non finisce più. Il cruise control non vede la salita. Conosce solo la velocità e può solo dare più o meno gas.",
+        "you": "Tre manopole decidono come lo fa: P, I e D. Le giri e lasci andare l’auto. Trovi una regolazione con cui rallenti appena in salita, torni presto a 72 km/h e non oscilli."
+      },
+      "view_road": "L’auto sulla strada con la salita; sopra, la sua velocità su una scala con il segno a 72 km/h",
+      "view_parts": "Barre: il gas per il piano, le parti di P, I e D e il gas che ne risulta",
+      "view_run": "Due curve su un minuto: sopra la velocità, sotto il gas",
+      "view_trick": "Tre curve sulla stessa salita: solo con P l’auto resta troppo lenta, con P e I ritorna e supera un po’, con P, I e D cala meno",
+      "chart": {
+        "slope": "Salita: {{slope}}°",
+        "level": "Per il piano",
+        "gas_sum": "Gas",
+        "speed": "Velocità, km/h",
+        "gas": "Gas, %",
+        "foot": "Salita",
+        "time": "Tempo, s",
+        "off": "Scarto da 72 km/h, km/h",
+        "one": "solo P",
+        "two": "P e I",
+        "three": "P, I e D"
+      },
+      "play": {
+        "title": "Tenga i 72 km/h",
+        "hint": "Regoli le tre manopole e lasci salire l’auto.",
+        "timid": "Troppo timido",
+        "two": "P e I",
+        "eager": "Troppo zelante",
+        "three": "Tutti e tre",
+        "steep": "Salita ripida",
+        "knob_p": "P: quanto manca adesso",
+        "knob_p_hint": "Quanto gas si aggiunge per ogni m/s, cioè 3,6 km/h, che manca in questo momento.",
+        "knob_i": "I: quanto è mancato finora",
+        "knob_i_hint": "Una memoria: raccoglie ogni metro di ritardo dell’auto e per ciascuno aggiunge questo gas.",
+        "knob_d": "D: quanto in fretta peggiora",
+        "knob_d_hint": "Gas già per il fatto che l’auto rallenta, anche se manca ancora pochissimo. Se accelera, D toglie gas.",
+        "slope": "Pendenza",
+        "slope_hint": "4° sono 7 m di dislivello su 100 m, 6° sono 11 m.",
+        "lag": "Ritardo del motore",
+        "lag_hint": "Quanto impiega il motore a seguire circa due terzi di una variazione del gas.",
+        "capped": "Quando il gas è a fondo corsa",
+        "capped_on": "I continua a sommare",
+        "capped_back": "I viene riportato",
+        "caption_road": "In alto la velocità sulla scala; il triangolo indica 72 km/h. I paletti distano 50 m.",
+        "caption_run": "L’intero minuto, calcolato in anticipo; i punti avanzano. La scala in alto si adatta.",
+        "caption_parts": "Ciò che ogni parte chiede in questo istante; insieme danno il gas, tra 0 e 100 %. Le barre oltre −50 e 150 % sono tagliate.",
+        "below_tile": "Massimo in meno",
+        "above_tile": "Massimo in più",
+        "back_tile": "Entro 1 km/h per il resto del minuto da",
+        "back_note": "dall’inizio della salita",
+        "back_never": "non in questo minuto",
+        "regain_tile": "Di nuovo a 72 km/h",
+        "regain_never": "in questo minuto no",
+        "need_tile": "Gas per questa salita",
+        "need_note": "a 72 km/h; in piano {{level}} %",
+        "full_tile": "Chiede tutto il gas o più",
+        "edge_tile": "Oscilla sempre più da I =",
+        "edge_beyond": "oltre il cursore",
+        "status": {
+          "out": "Troppo poco gas: {{out}} s dopo l’inizio della salita l’auto è sotto i 40 km/h e il cruise control si disinserisce.",
+          "swings": "La velocità non si calma: nel secondo mezzo minuto va ancora da {{low}} a {{high}} km/h.",
+          "short": "Senza I resta uno scarto: alla fine del minuto l’auto va {{end}} km/h troppo piano.",
+          "late_slow": "Troppo timido: alla fine del minuto l’auto va ancora {{end}} km/h troppo piano.",
+          "late_fast": "Oltre il segno: alla fine del minuto l’auto va ancora {{end}} km/h troppo forte.",
+          "held": "Ben tenuta: in questo minuto la velocità non si scosta mai più di 1 km/h dai 72 km/h.",
+          "over": "Prima fino a {{below}} km/h troppo piano, poi fino a {{above}} km/h troppo forte. {{back}} s dopo l’inizio della salita la velocità è giusta entro 1 km/h.",
+          "clean": "L’auto arriva a essere {{below}} km/h troppo lenta. {{back}} s dopo l’inizio della salita la velocità è giusta entro 1 km/h, senza mai superarla di più di 1 km/h."
+        }
+      },
+      "sweet": {
+        "answer": "Il cruise control confronta di continuo la velocità con quella impostata e dà gas per tre motivi. P guarda adesso: manca qualcosa, quindi più gas. I guarda indietro: manca da tempo, quindi ancora di più. D guarda avanti: sta peggiorando, quindi gas già ora. Per questo non ha bisogno di conoscere la salita.",
+        "caption": "La stessa salita di 4° con una, due e tre parti: P 50, più I 25, più D 50. Grigio: al massimo 1 km/h di scarto.",
+        "numbers": "Solo con P l’auto resta 3,7 km/h troppo lenta: senza errore P non darebbe gas in più, quindi un errore deve restare. I lo recupera, ma qui supera il segno di 1,8 km/h. Con D la velocità cala solo di 2,5 invece di 3,3 km/h, ed è di nuovo giusta entro 1 km/h dopo 5,6 invece di 9,8 s.",
+        "eager": "Troppa I è troppo zelo: il motore segue in ritardo, e quando l’auto è di nuovo a 72 km/h la memoria ha già accumulato troppo gas. Con P 20 e I 30 la velocità va avanti e indietro tra 62 e 81 km/h. Più P o un po’ di D la calma."
+      },
+      "model": {
+        "loop": "Il cruise control misura la velocità, la confronta con quella impostata e regola il gas. Questo cambia la velocità, e lui misura di nuovo: un anello di regolazione. In piano a 72 km/h basta il 17 % del gas, sulla salita di 4° serve il 69 %. Se il gas restasse com’era, lì l’auto scenderebbe sotto i 40 km/h dopo 14 s.",
+        "controller": "L’errore e è quanto manca alla velocità. Al gas per il piano si aggiungono tre parti: una secondo l’errore di adesso, una secondo la sua somma finora, una secondo la sua variazione. Qui tutto il gas è 1; sulle manopole c’è lo stesso in percentuale.",
+        "three": "P risponde subito, ma solo finché manca qualcosa. I è la parte che alla fine regge la salita: quando l’errore è sparito, la sua somma resta e sulla salita di 4° aggiunge proprio il 52 % di gas che serve. D non può mai tenere la velocità da sola. Frena soltanto ogni variazione.",
+        "rest": "Solo con P l’auto si assesta dove l’errore porta proprio il gas che manca in salita. Con P 20 sono circa 9,3 km/h in meno, con P 100 ancora 1,9 km/h. Il resto non sparisce mai del tutto.",
+        "car": "Ciò che accelera l’auto: la spinta del motore, meno il rotolamento, l’aria e la salita. Massa, motore e resistenza dell’aria sono quelli di un’auto d’esempio del manuale «Feedback Systems», in quarta marcia.",
+        "edge": "Finché questo vale, una piccola oscillazione si spegne, altrimenti cresce. A sinistra sta ciò che spinge: I, tanto più quanto più il motore è in ritardo. A destra stanno P e D, che la trattengono. Con P 50 e 1 s di ritardo il limite per I è 50, con D 50 solo a 84. In questo modello P da sola non fa mai crescere l’oscillazione.",
+        "windup": "Sulla salita ripida di 6° l’auto ha bisogno del 94 % del gas, quasi tutto. Il recupero richiede tempo, e I continua a sommare anche se altro gas non c’è. Per 43 s chiede tutto il gas o più, anche quando l’auto è già troppo veloce: supera il segno fino a 4,7 km/h. Se si riporta I appena il gas è a fondo corsa, nulla lo supera, e la velocità è giusta dopo 24 s invece di 52 s.",
+        "real": "Un’auto vera può fare di più: in salita scala marcia, e alcune frenano anche. Ma ha anche più ritardi di questo modello, e allora pure troppa P fa crescere l’oscillazione. In pratica D spesso manca, perché amplifica ogni tremolio della misura.",
+        "history": "Le tre parti vengono dalla navigazione. Nicolas Minorsky osservò i timonieri e nel 1922 descrisse in base a che cosa tengono una nave in rotta: lo scarto di adesso, quello passato e quanto in fretta cambia.",
+        "to_governor": "Un regolatore senza computer che conosce solo l’adesso, quindi solo P:",
+        "to_shower": "Che cosa succede quando la risposta non arriva pigra, ma solo dopo un’attesa:",
+        "to_cartpole": "Qui bisogna regolare, altrimenti cade tutto:"
+      },
+      "computed": {
+        "steps": "L’auto percorre il minuto una volta in anticipo: 3000 passi di 0,02 s con il metodo di Runge e Kutta. A ogni passo da velocità e somma segue il gas, da questo la spinta, da questa la nuova velocità. La salita raggiunge la sua pendenza in un secondo.",
+        "lag": "Sopra: la spinta f segue il gas in ritardo, tanto più lenta quanto più grande è τ. Sotto: la somma di I e il suo richiamo. Se il cruise control chiede più gas di quanto ce n’è, il secondo termine abbassa la somma. Quando I continua a sommare, quel termine manca.",
+        "roots": "Per piccoli scarti intorno a 72 km/h ne viene un’equazione di terzo grado. Le sue soluzioni λ dicono se un’oscillazione si spegne. Il criterio di Routh e Hurwitz lo legge nei coefficienti, senza risolvere l’equazione: da lì viene il limite qui sopra.",
+        "numbers": "Sono scelte nostre il ritardo di 1 s all’inizio, un motore piuttosto placido perché si veda, e il fatto che il cruise control si disinserisca sotto i 40 km/h. Molti veri non si possono nemmeno inserire sotto i 40–50 km/h. Con un motore che segue in 0,1 s il limite per I è dieci volte più alto.",
+        "left_out": "Fuori dal modello: cambi di marcia, freni, uno strumento che trema, vento, altre auto e la fine della salita."
+      },
+      "symbols": {
+        "e": "errore: quanto manca alla velocità fino a 20 m/s",
+        "v": "velocità dell’auto",
+        "u": "gas, tra 0 e 1",
+        "u0": "gas che basta in piano",
+        "uh": "gas che serve in salita",
+        "kP": "manopola P: gas per ogni m/s mancante",
+        "kI": "manopola I: gas per ogni metro di ritardo",
+        "kD": "manopola D: gas per ogni m/s² di rallentamento",
+        "tau": "ritardo del motore",
+        "a": "quanto in fretta uno scarto si spegnerebbe da solo",
+        "b": "accelerazione a tutto gas a 72 km/h",
+        "m": "massa dell’auto, 1600 kg",
+        "F": "spinta del motore a tutto gas",
+        "Cr": "resistenza al rotolamento, 0,01",
+        "k": "resistenza dell’aria per velocità al quadrato, 0,50",
+        "theta": "pendenza della salita",
+        "g": "accelerazione di gravità, 9,8 m/s²",
+        "f": "spinta del motore come quota del massimo",
+        "rest": "ciò che resta solo con P",
+        "x": "parte di I nel gas",
+        "uw": "gas che il cruise control chiede, anche oltre 1",
+        "lambda": "ritmo con cui uno scarto cresce o si spegne"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "autopilot_e": "errore: quanto manca alla velocità fino a 20 m/s",
+        "autopilot_v": "velocità dell’auto",
+        "autopilot_uh": "gas che serve in salita",
+        "autopilot_u0": "gas che basta in piano",
+        "autopilot_kP": "manopola P: gas per ogni m/s mancante",
+        "autopilot_kI": "manopola I: gas per ogni metro di ritardo",
+        "autopilot_kD": "manopola D: gas per ogni m/s² di rallentamento",
+        "autopilot_tau": "ritardo del motore",
+        "autopilot_a": "quanto in fretta uno scarto si spegnerebbe da solo",
+        "autopilot_b": "accelerazione a tutto gas a 72 km/h",
+        "autopilot_m": "massa dell’auto, 1600 kg",
+        "autopilot_F": "spinta del motore a tutto gas",
+        "autopilot_Cr": "resistenza al rotolamento, 0,01",
+        "autopilot_k": "resistenza dell’aria per velocità al quadrato, 0,50",
+        "autopilot_theta": "pendenza della salita",
+        "autopilot_mg": "peso dell’auto",
+        "autopilot_t": "tempo dall’inizio della salita al ritorno a 72 km/h"
+      },
+      "cases": {
+        "autopilot": {
+          "level": {
+            "title": "In piano basta il 16,9 % del gas",
+            "setting": "Solo P, 20 %/(m/s), salita di 4°.",
+            "reads": "Rotolamento e aria, divisi per la spinta a tutto gas.",
+            "why": "Verifica l’auto stessa, prima della salita. Il manuale dà il valore per la stessa auto con quattro cifre."
+          },
+          "gain": {
+            "title": "Tutto il gas dà 1,32 m/s²",
+            "setting": "Solo P, 20 %/(m/s), salita di 4°.",
+            "reads": "La spinta a tutto gas, divisa per la massa.",
+            "why": "Verifica quanto agisce il gas. Questo valore decide dove l’oscillazione comincia a crescere."
+          },
+          "hill": {
+            "title": "La salita di 4° richiede il 68,7 % del gas",
+            "setting": "P 50 %/(m/s), I 10 %/m, salita di 4°.",
+            "reads": "Rotolamento, salita e aria, divisi per la spinta a tutto gas.",
+            "why": "Verifica l’equilibrio delle forze in salita a 72 km/h. È il gas che il cruise control deve trovare senza conoscere la salita."
+          },
+          "windup": {
+            "title": "Sulla salita di 6° il recupero dura circa 20 s",
+            "setting": "P 50 %/(m/s), I 10 %/m, salita di 6°, ritardo 0,1 s.",
+            "reads": "Nel manuale la salita comincia a 5 s e l’errore è recuperato a 25 s.",
+            "why": "Verifica tutto il percorso con il gas a fondo corsa rispetto al calcolo del manuale. Il suo motore segue senza ritardo, perciò qui il ritardo è al minimo; i 25 s sono un valore tondo letto da una figura, ed è ammesso il 6 %."
+          },
+          "leftover": {
+            "title": "Solo con P restano 9,27 km/h",
+            "setting": "Solo P, 20 %/(m/s), salita di 4°.",
+            "reads": "L’errore per P dà proprio il gas che la salita richiede in più del piano.",
+            "why": "Verifica che P da sola non riesce a tenere del tutto la velocità, e quanto manca.",
+            "step": "Le fonti danno le forze e dicono che solo con P resta un errore. Il passo: quando la velocità non cambia più, il gas chiesto è uguale a quello necessario. Poiché questo dipende dalla velocità stessa, si reinserisce l’errore finché non cambia più. L’altra via, percorrere tutto il minuto, dà lo stesso."
+          },
+          "edge": {
+            "title": "L’oscillazione cresce da I = 50,4 %/m",
+            "setting": "P 50 %/(m/s), I 50 %/m, salita di 4°, ritardo 1 s.",
+            "reads": "Lì I da una parte e P dall’altra si equilibrano.",
+            "why": "Verifica il limite di cui si tratta nella regolazione. Il caso sta appena sotto: le piccole oscillazioni si spengono molto lentamente.",
+            "step": "La fonte dà la condizione per ogni equazione di terzo grado: a₂·a₁ maggiore di a₃·a₀. Il passo: inserire i coefficienti dell’equazione di questa pagina e risolvere per I. Qui a viene dalla pendenza delle forze a 72 km/h, misurata con una piccola variazione della velocità."
+          }
+        }
+      }
+    }
+  }
+}

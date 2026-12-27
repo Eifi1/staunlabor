@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "maxwelldemon": {
+      "at": {
+        "box": "Zwei Kästen mit gleich warmem Gas, dazwischen eine kleine Tür. Daran steht ein Türsteher, der jedes Molekül sieht. Schnelle lässt er nur nach rechts, langsame nur nach links. So wird es rechts heiss und links kalt, und niemand hat etwas angeschoben.",
+        "story": "James Clerk Maxwell dachte sich dieses Wesen 1867 aus. Lord Kelvin nannte es später einen Dämon. Es ist ein Gedankenexperiment. Hier läuft es als Rechnung mit 60 Molekülen in flachen Kästen.",
+        "you": "Lassen Sie den Dämon arbeiten, oder halten Sie die Tür selbst. Achten Sie dabei auf die Kästchen unter dem Bild: Das sind seine Notizen."
+      },
+      "view_scene": "Zwei Kästen mit schnellen und langsamen Molekülen, dazwischen eine Tür; darunter die letzten Notizen des Türstehers",
+      "view_account": "Zwei Balken: die Arbeit, die das sortierte Gas hergäbe, und die Wärme beim Löschen der Notizen",
+      "view_course": "Wert der Sortierung und Preis der Notizen, über der Zahl der Blicke",
+      "scene": {
+        "left": "links {{t}} K",
+        "right": "rechts {{t}} K"
+      },
+      "account": {
+        "worth": "Arbeit daraus, höchstens: {{e}} · 10⁻²¹ J",
+        "price": "Notizen einzeln löschen, mindestens: {{e}} · 10⁻²¹ J"
+      },
+      "chart": {
+        "energy": "Energie, 10⁻²¹ J",
+        "looks": "Blicke des Dämons",
+        "price": "Notizen löschen",
+        "worth": "Wert der Sortierung"
+      },
+      "play": {
+        "title": "Wer hält die Tür?",
+        "hint": "Übernehmen Sie die Tür und bringen Sie die vollen Punkte nach rechts, die Ringe nach links.",
+        "caption": "Volle Punkte sind schnelle Moleküle, Ringe langsame. Unten die letzten vierzig Notizen: voll heisst durchgelassen, leer heisst abgewiesen.",
+        "account_caption": "Beide Balken haben denselben Massstab, und er wächst mit. Der Preis gilt, wenn jede Notiz für sich gelöscht wird, als ganzes Bit.",
+        "keeper": "An der Tür",
+        "keepers": {
+          "demon": "Dämon",
+          "you": "Sie",
+          "open": "Niemand"
+        },
+        "slow": "Langsam",
+        "fast": "Schnell",
+        "new": "Neu auslosen",
+        "finish": "Fertig sortieren",
+        "open_door": "Tür öffnen",
+        "shut_door": "Tür schliessen",
+        "threshold": "Schnell ab",
+        "threshold_hint": "Bewegungsenergie im Vergleich zum Mittel am Anfang. Eine Änderung beginnt von vorn.",
+        "temperature": "Temperatur am Anfang",
+        "temperature_hint": "300 K sind rund 27 °C. Wert und Preis wachsen gleich mit, darum hilft Kälte dem Dämon nicht.",
+        "left": "Moleküle links",
+        "right": "Moleküle rechts",
+        "looks": "Blicke, je 1 Bit",
+        "bit": "1 Bit löschen",
+        "worth": "Arbeit, höchstens",
+        "price": "Einzeln löschen, mindestens",
+        "status": {
+          "demon": "Der Dämon sortiert. Noch auf der falschen Seite: {{n}}.",
+          "you": "Sie halten die Tür. Noch auf der falschen Seite: {{n}}. Jedes Molekül, das zur Tür kommt, gibt eine Notiz, auch wenn Sie die Tür nur zulassen.",
+          "open": "Die Tür steht offen, niemand schaut hin. Unterschiede gleichen sich aus, bis auf Schwankungen.",
+          "sorted": "Alle sind sortiert: die schnellen rechts, die langsamen links. Die Notizen sind noch da."
+        }
+      },
+      "sweet": {
+        "notes": "Der Dämon muss sehen, bevor er entscheidet, und was er sieht, steht danach in seinem Notizbuch: ein Bit je Blick, Tür auf oder zu. Beim Start dieser Seite braucht er 412 Blicke. Dann ist es rechts 599 K heiss und links 127 K kalt.",
+        "caption": "Ein ganzer Lauf des Dämons. Der Wert der Sortierung flacht ab, der Preis der Notizen steigt mit jedem Blick.",
+        "wipe": "Solange im Notizbuch Platz ist, scheint alles gratis. Will der Dämon von vorn beginnen, muss er es leeren. Löschen macht aus Null und Eins dasselbe leere Feld, und das geht nach Rolf Landauer (1961) nicht ohne Wärme. Bei 300 K sind es mindestens 2.87 · 10⁻²¹ J je Bit.",
+        "answer": "Gratis heizt er also nicht. Aus dem sortierten Gas liesse sich höchstens 81 · 10⁻²¹ J Arbeit gewinnen. Die 412 Notizen Bit für Bit zu löschen kostet mindestens 1183 · 10⁻²¹ J, rund 15-mal so viel. Weil nur 30 davon «durchgelassen» lauten, liessen sie sich zuerst kürzer schreiben. So geschätzt wären es noch rund 445 · 10⁻²¹ J, immer noch gut 5-mal so viel."
+      },
+      "model": {
+        "intro": "Temperatur ist, wie heftig sich die Moleküle im Mittel bewegen. In jedem Gas gibt es schnelle und langsame. Sortieren ändert an keinem einzigen etwas, nur daran, wo es ist. Trotzdem ist sortiertes Gas etwas wert: Zwischen heiss und kalt kann eine Maschine laufen. Nach dem zweiten Hauptsatz der Wärmelehre entsteht ein solcher Unterschied nicht von selbst.",
+        "price": "Die Wärme Q, die nach Landauers Satz mindestens frei wird, wenn man n Notizen einzeln löscht, jede als ganzes Bit. Erreicht wird die Grenze nur, wenn man beliebig langsam löscht. Lautet fast jede Notiz gleich, steckt in ihr weniger als ein Bit; wer sie zuerst kürzer schreibt, kommt billiger davon.",
+        "worth": "Die Arbeit W, die eine ideale Maschine aus dem sortierten Gas höchstens holt, wenn ringsum die Temperatur vom Anfang herrscht. ΔS sagt, wie viel Unordnung durch das Sortieren verschwunden ist. Die 30 ist die Zahl der Moleküle je Seite am Anfang.",
+        "ends": "Wo das Sortieren endet, wenn es sehr viele Moleküle wären. Zählt schon das Mittel als schnell (θ = 1), wird es aus 300 K rechts 600 und links 125 K. Die 60 Moleküle hier kommen auf 599 und 127 K. Im Raum statt in der Fläche wären es andere Zahlen.",
+        "measured": "Gemessen ist Landauers Grenze auch. 2012 berichtete ein Team aus Lyon, Augsburg und Kaiserslautern von der Wärme beim Löschen eines einzelnen Bits: Ein winziges Kügelchen sass in einer von zwei Mulden aus Laserlicht. Je langsamer gelöscht wurde, desto weniger Wärme entstand. Für beliebig langsames Löschen ergab eine spätere Auswertung 0.72 kT. Die Grenze liegt bei 0.693 kT, die Messpunkte sind auf 0.15 kT genau.",
+        "disputed": "Ganz unbestritten ist die Erklärung nicht. John Earman und John Norton wandten ein, sie setze den zweiten Hauptsatz schon voraus. Charles Bennett, der sie 1982 ausgearbeitet hatte, gab ihnen darin recht. Er hält sie trotzdem für lehrreich, weil sie zeigt, wo die Rechnung anfällt.",
+        "real": "In Labors gibt es inzwischen Geräte, die einzelne Teilchen sortieren. Sie brauchen dafür etwas von aussen, zum Beispiel Laserlicht, und bringen anderswo mindestens so viel Unordnung hervor, wie sie wegnehmen.",
+        "to_entropy": "Wie viel in einer Notiz steckt und wie kurz sie sich schreiben lässt:",
+        "to_heatpump": "Eine Maschine, die für dasselbe offen mit Strom bezahlt:"
+      },
+      "computed": {
+        "gas": "60 Punkte fliegen in zwei flachen Kästen, 30 auf jeder Seite. Sie stossen nur an die Wände, nie aneinander, darum behält jeder sein Tempo. Beide Seiten beginnen mit denselben 30 Energien, verteilt wie in einem flachen Gas im Gleichgewicht. Orte und Richtungen sind ausgelost.",
+        "steps": "Zwischen zwei Wänden fliegt jeder Punkt geradeaus, das lässt sich exakt rechnen. Nur die äusseren Wände werfen ihn in eine ausgeloste Richtung zurück, sonst liefen manche für immer an der Tür vorbei. Sind alle sortiert, lässt der Dämon die Tür zu und schaut nicht mehr hin.",
+        "starts": "Wie viele Blicke es braucht, hängt vom Zufall ab. In zwanzig ausgelosten Starts waren es zwischen 264 und 2057, je nachdem, wann die letzten Nachzügler zur Tür fanden. In jedem dieser Läufe lag der Preis der Notizen, Bit für Bit gelöscht, von Anfang bis Ende mehr als doppelt so hoch wie der Wert der Sortierung.",
+        "left_out": "Nicht im Modell: Echte Moleküle stossen ständig zusammen und teilen ihr Tempo neu auf. Wie der Dämon sieht und was ihn das kostet, bleibt offen. Dass sich Notizen kürzer schreiben liessen, ist nur für den Lauf oben geschätzt, aus dem Anteil der beiden Antworten: 0.38 Bit je Blick. Und für den Wert der Sortierung gilt jede Seite als Gas im Gleichgewicht, was sie nach dem Sortieren nicht ganz ist."
+      },
+      "symbols": {
+        "k": "Boltzmann-Konstante: 1.38 · 10⁻²³ J/K",
+        "T0": "Temperatur am Anfang und ringsum",
+        "Q": "Wärme beim Löschen",
+        "n": "Zahl der Notizen, je ein Bit",
+        "W": "Arbeit, die sich höchstens gewinnen lässt",
+        "dS": "Abnahme der Entropie des Gases",
+        "Ni": "Zahl der Moleküle auf der Seite i, links oder rechts",
+        "Ti": "Temperatur der Seite i",
+        "Tr": "Temperatur rechts, bei den schnellen",
+        "Tl": "Temperatur links, bei den langsamen",
+        "theta": "ab welcher Energie ein Molekül schnell heisst, im Vergleich zum Mittel am Anfang"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "maxwelldemon_heat": "Wärme beim Löschen eines Bits oder aller Notizen",
+        "maxwelldemon_boltzmann": "Boltzmann-Konstante: 1.38 · 10⁻²³ J/K",
+        "maxwelldemon_temperature": "absolute Temperatur: 300 K",
+        "maxwelldemon_energy": "Energie eines Moleküls, im Vergleich zum Mittel am Anfang",
+        "maxwelldemon_work": "Arbeit, die sich höchstens gewinnen lässt",
+        "maxwelldemon_share": "Anteil der langsamen und der schnellen Moleküle: 0.632 und 0.368",
+        "maxwelldemon_mean": "mittlere Energie der langsamen und der schnellen: 0.418 und 2",
+        "maxwelldemon_right": "Temperatur rechts",
+        "maxwelldemon_left": "Temperatur links"
+      },
+      "cases": {
+        "maxwelldemon": {
+          "bit": {
+            "title": "Ein Bit löschen: rund 3 · 10⁻²¹ J",
+            "setting": "300 K, schnell ab dem Mittel, noch nichts sortiert.",
+            "reads": "Die kleinste Wärme je gelöschtem Bit bei 300 K, wie die Arbeit sie nennt.",
+            "why": "Prüft den Preis einer Notiz. Die Quelle nennt nur eine Stelle, darum sind 5 % erlaubt."
+          },
+          "measured": {
+            "title": "Gemessen: 0.72 kT für ein Bit",
+            "setting": "300 K, schnell ab dem Mittel, noch nichts sortiert.",
+            "reads": "Die Wärme beim Löschen, aus Messungen auf beliebig langsames Löschen hochgerechnet, in Vielfachen von kT.",
+            "why": "Vergleicht Landauers Grenze mit dem Experiment. Erlaubt ist der Fehlerbalken der Messpunkte, 0.15 kT; den Fehler der Hochrechnung nennt die Arbeit nicht."
+          },
+          "hot": {
+            "title": "Rechts wird es 600 K heiss",
+            "setting": "300 K, schnell ab dem Mittel, der Dämon ist fertig.",
+            "reads": "Die Temperatur der Seite mit den schnellen Molekülen, wenn alle sortiert sind.",
+            "why": "Prüft das Sortieren selbst. Erlaubt sind 0.5 %, denn hier stehen 60 Moleküle für sehr viele.",
+            "step": "Aus der Geschwindigkeitsverteilung in der Fläche folgt: Der Anteil mit einer Energie über ε ist e^(−ε). Gemittelt wird die Energie aller über 1. Das Ergebnis ist 2, also das Doppelte von 300 K."
+          },
+          "cold": {
+            "title": "Links wird es 125 K kalt",
+            "setting": "300 K, schnell ab dem Mittel, der Dämon ist fertig.",
+            "reads": "Die Temperatur der Seite mit den langsamen Molekülen, wenn alle sortiert sind.",
+            "why": "Prüft die andere Seite. Mit nur 60 Molekülen sind es 127 K, darum sind 2 % erlaubt.",
+            "step": "Derselbe Weg wie rechts, nur für alle mit einer Energie unter 1. Ihr Mittel ist 0.418, mal 300 K."
+          },
+          "worth": {
+            "title": "Die Sortierung ist rund 82 · 10⁻²¹ J wert",
+            "setting": "300 K, schnell ab dem Mittel, der Dämon ist fertig.",
+            "reads": "Die Arbeit, die sich aus dem sortierten Gas höchstens gewinnen liesse.",
+            "why": "Prüft den oberen Balken. Mit 60 Molekülen sind es 81 statt 82 · 10⁻²¹ J, darum sind 2 % erlaubt.",
+            "step": "Die Entropie des idealen Gases steht in der Quelle; in der Fläche ist ĉ_V gleich 1. Beide Kästen bleiben gleich gross, darum zählen nur Temperatur und Zahl. Die Energie des Gases ändert sich nicht, also ist die Arbeit T mal die Abnahme der Entropie."
+          },
+          "bill": {
+            "title": "412 Notizen einzeln löschen: 1183 · 10⁻²¹ J",
+            "setting": "300 K, schnell ab dem Mittel, der Dämon ist fertig.",
+            "reads": "Die kleinste Wärme, wenn alle Notizen dieses Laufs einzeln gelöscht werden, jede als ganzes Bit.",
+            "why": "Prüft den unteren Balken am Ende des Laufs: Ist jeder Blick genau einmal gezählt?",
+            "step": "Die Kachel nennt 412 Blicke zu je einem Bit. Jedes Bit, einzeln gelöscht, kostet mindestens kT ln 2, so steht es in der Quelle. Die Zahl der Blicke gehört zu diesem ausgelosten Start."
+          }
+        }
+      }
+    }
+  }
+}

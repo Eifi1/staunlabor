@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "kettlewhistle": {
+      "at": {
+        "whistle": "La tapa que cierra el pico de un hervidor con silbato está hueca por dentro: dos chapas muy juntas, una detrás de otra, con un agujerito en el centro de cada una. No hace falta más. Cuando el agua hierve, el vapor canta.",
+        "page": "Aquí el silbato está cortado por la mitad. Usted elige con cuánta fuerza hierve el agua y cambia el silbato. Si quiere, también oye el tono."
+      },
+      "view_scene": "Un silbato de hervidor en corte: a la izquierda el pico con el vapor, en el centro dos chapas con un agujero cada una, a la derecha lo que sale del segundo agujero",
+      "view_chart": "La altura del tono según el calor: primero horizontal, a partir del cambio una recta que sube; de lado a lado, a trazos, los tonos propios del pico",
+      "view_trick": "Tres chorros de vapor a 200, 400 y 800 W, cada uno tan largo como lo que sale en una milésima de segundo; una marca tras cada ciclo, en todos a la misma distancia",
+      "play": {
+        "title": "Haga silbar el hervidor",
+        "hint": "Duplique el calor y luego ensanche los agujeros un milímetro. Después baje el calor casi del todo: ¿qué hace el tono?",
+        "sound_hint": "El tono como una senoide pura, a poco volumen, porque los tonos agudos molestan. Aquí no se calcula lo fuerte que silba un hervidor.",
+        "power": "Calor para el vapor",
+        "power_hint": "Lo que la cocina da al agua que hierve. Es menos de lo que marca el mando: una parte calienta el hervidor y la cocina.",
+        "hole": "Agujeros",
+        "hole_hint": "Diámetro, los dos iguales. Marcados: 3 y 4 mm.",
+        "gap": "Distancia entre las chapas",
+        "gap_hint": "El fondo de la cámara que queda entre ellas. En el modelo solo cuenta mientras el agua hierve poco.",
+        "width": "Anchura de la cámara",
+        "width_hint": "En el modelo, también cuenta solo mientras el agua hierve poco.",
+        "spout": "Longitud del pico",
+        "spout_hint": "El tubo que hay antes del silbato tiene tonos propios. Más largo significa más grave.",
+        "to_spout": "Calor para el tono del pico",
+        "scene_rings": "Los anillos marcan el ritmo",
+        "scene_chamber": "La cámara marca el ritmo",
+        "caption": "El silbato en corte, con el pico acortado. Aquí un ciclo dura segundo y medio, sea cual sea la altura del tono. Los anillos avanzan más despacio que el vapor; a qué velocidad exacta, no lo calculamos.",
+        "tone": "Tono",
+        "speed": "Velocidad en el agujero",
+        "steam": "Vapor",
+        "reynolds": "Número de Reynolds",
+        "switch": "Cambia a los",
+        "chamber": "Tono de la cámara",
+        "path": "Camino del vapor por ciclo",
+        "own": "Tono del pico más cercano",
+        "off": "Distancia al tono del pico",
+        "status": {
+          "rings": "Los anillos de vapor marcan el tono: {{hz}} Hz. Con más calor sube.",
+          "chamber": "El agua hierve todavía poco. La cámara marca el tono: {{hz}} Hz, de momento igual con cualquier calor.",
+          "spout": "El tono propio del pico más cercano está en {{own}} Hz.",
+          "on": "Justo ahí está uno de los tonos propios del pico."
+        }
+      },
+      "chart": {
+        "tone": "tono del silbato",
+        "spout": "tonos del pico",
+        "caption": "El punto es su hervidor. A la izquierda del cambio el tono no se mueve en este modelo; a la derecha sube con el calor."
+      },
+      "trick": {
+        "caption": "El vapor que sale en una milésima de segundo de un agujero de 3 mm. Las marcas muestran cuánto avanza en cada ciclo: siempre 15 mm. Con más calor solo caben más ciclos en el mismo tiempo."
+      },
+      "model": {
+        "loop": "Del primer agujero sale disparado un chorro de vapor. Un chorro nunca está del todo quieto: en él crecen pequeñas ondas. Cuando chocan con el borde del segundo agujero, el vapor se atasca un instante y sale convertido en un anillo que gira. Ese pequeño golpe de presión vuelve hasta el primer agujero y provoca allí la onda siguiente. Así el ritmo se mantiene solo, y cada anillo da un empujón al aire de fuera: eso es lo que oímos.",
+        "rings": "Un vapor más rápido trae más anillos por segundo; un agujero más ancho, menos. El número de Strouhal, la medida de este ritmo, vale más o menos 0,2 en los silbatos de hervidor.",
+        "numbers": "En este modelo, con 300 W para el vapor y agujeros de 3 mm, salen 2098 anillos por segundo. El vapor va allí a 31,5 m/s, 113 km/h. Con 600 W son 4196 Hz, una octava más.",
+        "early": "Mientras el agua hierve poco, el chorro es demasiado manso para este ritmo. Aun así los hervidores ya silban, y casi siempre a la misma altura. Lo descubrieron Ross Henrywood y Anurag Agarwal en Cambridge en 2013, con silbatos de prueba por los que soplaban aire. Aquí responde la cámara que hay entre las chapas:",
+        "chamber": "El vapor del agujero va y viene como un peso, y el de la cámara hace de muelle. Una cámara más honda o más ancha suena más grave. La velocidad del vapor no aparece.",
+        "bottle": "Del mismo modo suena una botella cuando se sopla sobre su boca:",
+        "wire": "También detrás de un alambre al viento son los remolinos los que marcan el tono, allí sin segundo agujero:"
+      },
+      "computed": {
+        "intro": "Todo son fórmulas cerradas, nada se calcula paso a paso en el tiempo. Todo el calor hace vapor a 100 °C, y todo el vapor llena el agujero y pasa por él.",
+        "speed": "El doble de calor da un vapor el doble de rápido y un tono de frecuencia doble. El agujero cuenta al cubo: con el doble de ancho y el mismo calor queda solo un octavo de la frecuencia.",
+        "switch": "El cambio llega con un número de Reynolds de unos 2000, según se vio en Cambridge. Con agujeros de 3 mm son 130 W. Antes vale el tono de la cámara y después el de los anillos; en realidad el paso no es tan brusco.",
+        "spout": "El pico es un tubo. Suponemos que está cerrado por el lado del silbato y abierto hacia el hervidor. Entonces tiene estos tonos propios; con 60 mm el más grave está en 1967 Hz.",
+        "pull": "Según el trabajo de Cambridge, los anillos se acoplan con los tonos del pico: cuanto más largo es, más grave silba el hervidor. No calculamos cuánto atrae el tono hacia el suyo; solo mostramos dónde está su tono más cercano. Otros tubos con tonos propios:",
+        "sizes": "Las medidas del silbato son supuestas, y elegidas para que los dos tonos casi coincidan en el cambio: 939 Hz antes, 916 Hz justo después. Con otras medidas el tono salta ahí en el modelo; con agujeros de 6 mm, de 1328 a 228 Hz. No hemos leído en ninguna parte si un silbato real salta así: del trabajo de Cambridge solo el resumen es de acceso libre.",
+        "recorded": "Un aficionado grabó su hervidor: el tono subió desde unos 1500 hacia los 3000 Hz, y el agujero medía unos 6,35 mm. Nuestra fórmula pediría para eso de 2 a 4 kW en el vapor. Es muchísimo. Allí el tono lo marca más bien el pico o la cámara. El aficionado hizo un cálculo aproximado de cada uno. La cámara encajaba más o menos con el comienzo. Para el pico supuso lo mismo que nosotros, pero los armónicos de su grabación no cuadraban con eso; no quiso decidirse por ninguno.",
+        "left_out": "Queda fuera: lo fuerte que silba y desde cuán poco vapor; el aire que al principio escapa con el vapor; las gotas y las tapas que no cierran; que el chorro se estrecha detrás del agujero; los armónicos y los saltos entre distintos ritmos."
+      },
+      "sweet": {
+        "two_holes": "Un agujero solo sopla. Hace falta el segundo para que salga un tono: lo que pasa en el segundo provoca lo siguiente en el primero. Y en cuanto el agua hierve con fuerza suficiente, el vapor avanza lo mismo en cada ciclo, por caliente que esté la cocina.",
+        "path": "En un ciclo el vapor avanza cinco anchos de agujero: con 3 mm son 15 mm. Ese camino no cambia con el calor. Un vapor más rápido lo recorre antes, y el tono sube.",
+        "hole": "Por eso lo que más decide es el agujero. Un milímetro más, 4 en lugar de 3 mm, y en este modelo el mismo hervidor silba con 300 W a 885 en lugar de 2098 Hz."
+      },
+      "symbols": {
+        "f": "tono del silbato",
+        "St": "número de Strouhal, aquí 0,2",
+        "U": "velocidad del vapor en el agujero",
+        "delta": "diámetro de los agujeros",
+        "fK": "tono de la cámara",
+        "c": "velocidad del sonido en el vapor, 472 m/s",
+        "A": "área del agujero",
+        "V": "volumen de la cámara",
+        "D": "anchura de la cámara",
+        "h": "distancia entre las chapas",
+        "P": "calor que va al vapor",
+        "rho": "densidad del vapor, 0,598 kg/m³",
+        "Lv": "energía que necesita un kilogramo de agua para hacerse vapor, 2,256 MJ/kg",
+        "Re": "número de Reynolds",
+        "mu": "viscosidad del vapor, 0,0000122 Pa·s",
+        "fn": "tono propio n.º n del pico",
+        "n": "su número, solo impar",
+        "L": "longitud del pico",
+        "lambda": "camino del vapor en un ciclo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kettlewhistle": {
+          "rings": {
+            "title": "Un hervidor a pleno hervor: 1770 Hz",
+            "setting": "600 W para el vapor, agujeros de 4 mm.",
+            "reads": "Por encima de un número de Reynolds de unos 2000 los remolinos marcan el tono, con un número de Strouhal de más o menos 0,2.",
+            "why": "Comprueba la ley de los anillos con el valor de un repaso de las corrientes en la cocina. Está redondeado a una cifra, así que el tono no es exacto al semitono."
+          },
+          "chamber": {
+            "title": "El tono de la cámara: 939 Hz",
+            "setting": "100 W para el vapor, agujeros de 3 mm, una cámara de 40 mm de ancho y 12 mm de fondo.",
+            "reads": "Con un agujero en una pared fina, el ancho del agujero cuenta como longitud del cuello.",
+            "why": "Comprueba el tono mientras el agua hierve poco. La regla de la pared fina viene de un trabajo sobre otros silbatos; el modelo de Cambridge puede diferir."
+          },
+          "spout": {
+            "title": "El tercer tono de un pico largo: 2999 Hz",
+            "setting": "400 W para el vapor, un pico de 120 mm.",
+            "reads": "Un tubo cerrado por un extremo suena a n por c entre 4L; en un gas ideal, c es la raíz de γRT/M.",
+            "why": "Comprueba el tubo y la velocidad del sonido. A mano se toma el vapor por un gas ideal; la página usa el valor de la tabla de vapor y da 2951 Hz, un 1,6 % menos."
+          },
+          "speed": {
+            "title": "Así de rápido va el vapor: 31,5 m/s",
+            "setting": "300 W para el vapor, agujeros de 3 mm.",
+            "reads": "La tabla de vapor del NIST da la densidad del vapor y la energía del agua y del vapor.",
+            "why": "Comprueba el paso del calor a la velocidad, de la que depende todo lo demás.",
+            "step": "Un kilogramo de vapor necesita 2675,5 − 419,06 = 2256,44 kJ. Así, 300 W hacen 0,133 g por segundo, que a 0,598 kg/m³ son 0,2225 L. Entre el área del agujero, 7,07 mm², da 31,5 m/s."
+          },
+          "switch": {
+            "title": "Dónde cambia el tono: 130 W",
+            "setting": "Agujeros de 3 mm, el calor justo en el cambio.",
+            "reads": "Por debajo de un número de Reynolds de unos 2000 el tono apenas cambia; por encima se mantiene el número de Strouhal.",
+            "why": "Comprueba con qué calor pasa la página de la cámara a los anillos.",
+            "step": "Al poner la velocidad en el número de Reynolds, la densidad desaparece: Re = 4P/(π · μ · δ · Lᵥ). Despejando el calor: 2000 · π · 0,000012231 · 0,003 · 2256440/4 = 130 W."
+          },
+          "meet": {
+            "title": "Justo en el tono del pico: 1967 Hz",
+            "setting": "Un pico de 60 mm, agujeros de 3 mm, 281 W para el vapor.",
+            "reads": "El tono más grave de un tubo cerrado por un extremo es c entre 4L.",
+            "why": "Comprueba las dos fórmulas juntas y el botón que pone el calor en el tono del pico.",
+            "step": "El pico: 472,18/(4 · 0,06) = 1967,4 Hz. Para eso los anillos necesitan 1967,4 · 0,003/0,2 = 29,5 m/s, y así de rápido va el vapor con 281 W."
+          }
+        }
+      },
+      "symbols": {
+        "kettlewhistle_f": "tono del silbato",
+        "kettlewhistle_P": "calor que va al vapor",
+        "kettlewhistle_delta": "diámetro de los agujeros",
+        "kettlewhistle_U": "velocidad del vapor en el agujero",
+        "kettlewhistle_rho": "densidad del vapor, 0,598 kg/m³",
+        "kettlewhistle_Lv": "energía que necesita un kilogramo de agua para hacerse vapor, 2,256 MJ/kg",
+        "kettlewhistle_c": "velocidad del sonido en el vapor, 472 m/s",
+        "kettlewhistle_L": "longitud del pico",
+        "kettlewhistle_fK": "tono de la cámara",
+        "kettlewhistle_A": "área del agujero",
+        "kettlewhistle_V": "volumen de la cámara",
+        "kettlewhistle_mu": "viscosidad del vapor, 0,0000122 Pa·s",
+        "kettlewhistle_f1": "tono propio más grave del pico",
+        "kettlewhistle_f3": "tono propio n.º 3 del pico",
+        "kettlewhistle_gamma": "cociente de las capacidades caloríficas del vapor, 1,337",
+        "kettlewhistle_R": "constante de los gases",
+        "kettlewhistle_T": "temperatura del vapor",
+        "kettlewhistle_M": "masa de un mol de agua"
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "ionwind": {
+      "at": {
+        "wires": "Unos hilos finos, detrás una rejilla conectada a tierra y, en medio, solo aire. Con los hilos a 20 000 voltios, la llama de la vela que está tras la rejilla se inclina. Nada gira.",
+        "page": "Aquí usted ajusta la tensión y la distancia y ve cuánto viento sale y cuánto cuesta. La página explica el experimento; no es una guía para construirlo."
+      },
+      "view_scene": "Los hilos, la rejilla, los iones entre ambos y la vela detrás",
+      "view_chart": "El viento con cada tensión",
+      "view_trick": "El camino de un ion en el aire y en el vacío",
+      "play": {
+        "title": "Conecte la tensión",
+        "hint": "Suba la tensión y acerque los hilos a la rejilla. Demasiado cerca, y hay chispas en vez de viento.",
+        "edge": "Justo antes de la chispa",
+        "voltage": "Tensión",
+        "voltage_hint": "Entre los hilos y la rejilla conectada a tierra. El viento crece con lo que supera la tensión de inicio.",
+        "gap": "Distancia",
+        "gap_hint": "De los hilos a la rejilla. Más cerca da más viento, pero menos empuje por vatio.",
+        "onset": "Tensión de inicio",
+        "onset_hint": "A partir de aquí el hilo crea iones. Depende del hilo, de la distancia y del aire; la página supone 7 kV.",
+        "area": "Superficie",
+        "area_hint": "De esta superficie sale el viento. Cambia el empuje y la potencia, no la velocidad.",
+        "wind_short": "Viento",
+        "caption": "A la izquierda, los hilos finos vistos de punta, como puntos; en el centro, la rejilla. Entre ambos derivan los iones (a más empuje, más puntos); los trazos son el aire arrastrado. Todo está dibujado mucho más lento de lo que es.",
+        "status": {
+          "wind": "Sopla a {{wind}} m/s. El empuje de {{force}} mN sostendría {{grams}} g y necesita {{power}} W.",
+          "off": "Hasta {{onset}} kV el hilo no crea iones aquí: ni corriente ni viento, la llama está derecha.",
+          "spark": "{{kv}} kV en {{gap}} mm: saltan chispas y la página ya no calcula viento. Esta distancia no aguanta aquí más de {{limit}} kV."
+        },
+        "tiles": {
+          "wind": "Viento",
+          "ions": "Iones, de media",
+          "force": "Empuje",
+          "current": "Corriente",
+          "power": "Potencia",
+          "economy": "Empuje por kilovatio",
+          "share": "Potencia en el viento"
+        }
+      },
+      "chart": {
+        "wind": "Viento, m/s",
+        "voltage": "Tensión, kV",
+        "spark": "gris: chispas",
+        "caption": "El viento con cada tensión, para la distancia y la tensión de inicio que ha elegido. El punto es su ajuste."
+      },
+      "trick": {
+        "air": "en el aire",
+        "vacuum": "en el vacío",
+        "caption": "Un ion camino del hilo a la rejilla. Arriba empuja una molécula tras otra; abajo cae libre, cada vez más rápido. A la derecha, cuánto impulso entrega, contando como uno el del vacío."
+      },
+      "model": {
+        "intro": "Muy cerca de un hilo fino, el campo eléctrico es tan fuerte que carga moléculas de aire. Esas partículas cargadas se llaman iones. El campo tira de ellas hacia la rejilla, pero por el camino chocan sin cesar con otras moléculas. Por eso no van cada vez más rápido: derivan solo tan deprisa como fuerte es el campo donde están. Lo que el campo tira de ellos, lo pasan al aire golpe a golpe.",
+        "current": "La corriente a través de la superficie A. En este modelo no pasa más: los iones del hueco frenan a los siguientes con su propia carga. El hilo solo crea iones por encima de la tensión de inicio V₀. La página supone que esta corriente máxima fluye por toda la superficie.",
+        "push": "El empuje sobre el aire. Cuanto más largo el camino, más tiempo tira el campo de cada ion; y cuanto menos móvil es el ion, más tarda en llegar y más entrega.",
+        "wind": "El mayor viento que el empuje puede mover tras la rejilla: su presión F/A se convierte toda en movimiento.",
+        "numbers": "La página empieza con 20 kV en 3 cm y una superficie de 100 cm². Entonces fluyen 94 µA. Empujan con 19 mN, el peso de 1,9 g, y el viento alcanza 1,8 m/s. Los iones derivan de media a 65 m/s. En este modelo siempre son 37 veces más rápidos que el viento.",
+        "cost": "Lo que cuesta el viento: corriente por tensión. Un vatio empuja tanto más cuanto mayor es la distancia y menor la tensión. η es la parte de la potencia que está en el viento. El 2 aparece porque en la rejilla abierta el aire va aún a la mitad de su velocidad final.",
+        "cost_numbers": "Con los valores del principio son 1,9 W: 10 N de empuje por kilovatio, y el 0,9 % de la potencia está en el viento. El resto se vuelve calor. Este modelo nunca pasa del 1,4 %. En 2018, un investigador habló en Physics World de «solo unos pocos por ciento» para el viento iónico.",
+        "measured": "También se ha medido. En 2013, un metro de hilo empujaba con unos 57,5 mN en el experimento de Moreau y colegas, a 20 kV y 3 cm (leído de un gráfico). Si se da al hilo una franja tan ancha como la distancia, el modelo llega a 56 mN. No siempre acierta tanto. A 10 kV, Moreau midió unos 8,5 mN y el modelo da solo 3 mN. Y a 24 kV en 2 cm, más allá del límite de chispa de esta página, daría 144 mN, y se midieron unos 119 mN."
+      },
+      "computed": {
+        "closed": "Aquí no se simula nada paso a paso: corriente, empuje, viento y coste salen directamente de las fórmulas. Al poner la corriente en el empuje, la movilidad de los iones desaparece.",
+        "pressure": "En este modelo, el empuje por metro cuadrado solo depende de la tensión por encima de V₀ y de la distancia. Al doble de distancia queda un cuarto del empuje y la mitad del viento, pero cada vatio empuja el doble.",
+        "assumed": "Hay tres valores supuestos. 7 kV hasta que aparecen iones: es lo que necesitó un experimento con un hilo de 0,1 mm para que se pudiera medir un empuje. Chispas por encima de 1 kV por milímetro, porque estos aparatos suelen tener 1 mm de distancia por kilovoltio. Y gas caliente que sube en la llama a 1,5 m/s; de él solo depende cuánto se inclina la llama dibujada.",
+        "left_out": "Se omiten la resistencia de los hilos y la rejilla al aire, cómo depende V₀ del hilo, la distancia y el tiempo, que el viento afloja tras la rejilla, y el chisporroteo, el brillo y el ozono de los hilos. También en la llama hay iones de los que tira un campo; por eso la vela está aquí detrás de la rejilla conectada a tierra. La página no calcula si el viento la apaga."
+      },
+      "sweet": {
+        "trick": "Sí, la electricidad puede hacer viento, justamente porque los iones no avanzan como querrían. En el vacío, un ion caería hacia la rejilla cada vez más rápido y solo allí entregaría su impulso. En el aire choca sin cesar con moléculas. Así tarda mucho más, el campo tira de él todo ese tiempo, y todo ello pasa al aire.",
+        "ion": "A la izquierda, el impulso que un ion entrega al aire por el camino; a la derecha, aquel con el que llegaría en el vacío si pesara como una molécula de nitrógeno. A 20 kV y 3 cm, el de la izquierda es 1860 veces mayor, con la misma energía.",
+        "price": "Aun así, el viento no llega a ser fuerte. A 1 kV por milímetro, un metro cuadrado sostendría en este modelo como mucho 1 kg, necesitaría 1,5 kW y soplaría a 4,1 m/s. Más tensión daría chispas.",
+        "plane": "Bastó para un avión: en 2018, en el MIT, uno de 5 m de envergadura y 40 000 voltios se sostuvo en el aire durante 60 m, sin partes móviles en su propulsión. Cinco años antes se habían medido allí 110 N por kilovatio, frente a los 2 N de un motor a reacción. En el modelo de esta página, eso exigiría 33 cm de distancia a 20 kV, y a cada metro cuadrado le quedaría una 121.ª parte del empuje de 3 cm. Ahorrador y fuerte a la vez no puede ser aquí.",
+        "links": "Iones que empujan en el espacio vacío:"
+      },
+      "symbols": {
+        "I": "corriente",
+        "mu": "movilidad de los iones en el aire: su velocidad por unidad de campo",
+        "eps": "constante eléctrica",
+        "V": "tensión entre los hilos y la rejilla",
+        "V0": "tensión de inicio, a partir de la cual se crean iones",
+        "d": "distancia de los hilos a la rejilla",
+        "A": "superficie de la que sale el viento",
+        "F": "empuje sobre el aire",
+        "v": "velocidad del viento",
+        "rho": "densidad del aire",
+        "P": "potencia eléctrica",
+        "eta": "parte de la potencia que está en el viento",
+        "e": "carga de un ion, una carga elemental",
+        "m": "masa del ion, aquí la de una molécula de nitrógeno",
+        "pair": "impulso que entrega un ion en el aire",
+        "pvac": "impulso con el que llegaría en el vacío"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ionwind_I": "corriente",
+        "ionwind_mu": "movilidad de los iones en el aire: su velocidad por unidad de campo",
+        "ionwind_eps": "constante eléctrica",
+        "ionwind_V": "tensión entre los hilos y la rejilla",
+        "ionwind_V0": "tensión de inicio, a partir de la cual se crean iones",
+        "ionwind_d": "distancia de los hilos a la rejilla",
+        "ionwind_A": "superficie de la que sale el viento",
+        "ionwind_F": "empuje sobre el aire",
+        "ionwind_v": "velocidad del viento",
+        "ionwind_rho": "densidad del aire",
+        "ionwind_P": "potencia eléctrica",
+        "ionwind_eta": "parte de la potencia que está en el viento",
+        "ionwind_e": "carga de un ion, una carga elemental",
+        "ionwind_m": "masa del ion, aquí la de una molécula de nitrógeno",
+        "ionwind_pair": "impulso que entrega un ion en el aire",
+        "ionwind_pvac": "impulso con el que llegaría en el vacío"
+      },
+      "cases": {
+        "ionwind": {
+          "current": {
+            "title": "La corriente por el hueco: 93,5 µA",
+            "setting": "La página tal como empieza: 20 kV en 30 mm, tensión de inicio 7 kV, 100 cm².",
+            "reads": "La corriente de iones por superficie es 9·µ·ε·(φ − φ₀)²/(8·x³): la ley de Mott y Gurney, el límite por la carga espacial, contado desde la tensión de inicio. El empuje era medible desde 7 kV.",
+            "why": "Comprueba la corriente de la que sale todo lo demás. A mano: 13 000 V en 0,03 m dan 9,35 mA por metro cuadrado, es decir, 93,5 µA en 0,01 m²."
+          },
+          "wind": {
+            "title": "El viento: 1,76 m/s",
+            "setting": "La página tal como empieza: 20 kV en 30 mm, tensión de inicio 7 kV, 100 cm².",
+            "reads": "La velocidad media del viento eléctrico es v = √(2·I·d/(µ·ρ·A)). El aire seco a 20 °C tiene una densidad de 1,2041 kg/m³.",
+            "why": "Comprueba la velocidad del dibujo y del gráfico. A mano: I·d/µ = 18,7 mN en 0,01 m² son 1,87 Pa, y √(2 · 1,87/1,204) = 1,76 m/s."
+          },
+          "wire": {
+            "title": "Un metro de hilo, medido: 57,5 mN",
+            "setting": "20 kV en 30 mm. La superficie es de 300 cm²: una franja de 1 m de largo y 3 cm de ancho, como la distancia.",
+            "reads": "Las medidas de Moreau a 30 mm aparecen en la figura 4 de la fuente junto a su modelo. Para ellas, los autores ajustaron la anchura a 17 mm e incluyeron la resistencia del aire. Esta página toma la franja que encajaba con sus propias medidas: tan ancha como la distancia, y sin resistencia del aire.",
+            "why": "Comprueba el empuje con una medida y no con una fórmula. La página da 56,1 mN. La tolerancia del 10 % es elección suya: el valor medido se ha leído de la figura y la anchura de la franja se ha trasladado de otras medidas."
+          },
+          "share": {
+            "title": "Lo que llega al viento: 0,88 %",
+            "setting": "La página tal como empieza: 20 kV en 30 mm, tensión de inicio 7 kV, 100 cm².",
+            "reads": "Un rotor abierto en reposo necesita al menos la potencia √(T³/(2·ρ·A)) para el empuje T. Un investigador da «solo unos pocos por ciento» de rendimiento para el viento iónico.",
+            "why": "Comprueba lo poco que hay en el viento. A mano: 18,7 mN requieren 16,5 mW en el viento, y se aportan 1,87 W.",
+            "step": "Para el aire, el hueco es como un rotor abierto de la misma superficie: ambos solo suben la presión. Su potencia, dividida por corriente por tensión, es la parte buscada."
+          },
+          "economy": {
+            "title": "Empuje por kilovatio al límite de la chispa: 6,67 N",
+            "setting": "20 kV en 20 mm: 1 mm de distancia por kilovoltio.",
+            "reads": "La fuerza es F = I·d/k, con la movilidad k = 1,5·10⁻⁴ m²/(V·s) para el aire; la distancia suele ser de 1 mm por kV. En el MIT se midieron 110 N por kilovatio; un motor a reacción da 2 N. En 2018 voló allí un avión así.",
+            "why": "Comprueba cuánto empuja un kilovatio cuando el viento es más fuerte. A mano: 10⁻⁶ m/V entre 1,5·10⁻⁴ son 6,67 mN por vatio. Los 110 N medidos exigen una distancia mucho mayor.",
+            "step": "La potencia es corriente por tensión. Al dividir el empuje I·d/µ por I·V, la corriente se va y queda d/(µ·V)."
+          },
+          "ion": {
+            "title": "Un ion en el aire y en el vacío: 1856 a 1",
+            "setting": "La página tal como empieza: 20 kV en 30 mm, tensión de inicio 7 kV, 100 cm².",
+            "reads": "Una partícula cargada en un gas solo se acelera hasta alcanzar la velocidad de deriva constante v = µ·E. Los choques con moléculas neutras les dan a estas el impulso.",
+            "why": "Comprueba el número junto al dibujo del truco. A mano: 3,20·10⁻¹⁷ N·s en el aire frente a 1,73·10⁻²⁰ N·s en el vacío.",
+            "step": "En el aire el campo tira con e·E y el ion avanza µ·E por segundo: en el camino d eso da e·d/µ. En el vacío la energía e·V se vuelve toda movimiento, m·v²/2 = e·V, así que m·v = √(2·e·m·V)."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "coolroof": {
+      "at": {
+        "roof": "Egy lapos tető fekszik a tűző déli napon, különösen fehér festékkel bevonva. Kísérletekben az ilyen felületek hűvösebbek maradtak a körülöttük lévő levegőnél, áram és víz nélkül.",
+        "page": "Itt Ön festi be a tetőt, és Ön választja az időjárást. A nyilak mutatják, mennyi fény és hő érkezik és távozik. Az oldal derült éggel számol."
+      },
+      "view_scene": "Lapos tető, fölötte nyilak a Napnak, a visszaverődésnek, az égnek, a tetőnek és a levegőnek, alatta a hőmérsékletek",
+      "view_day": "A tető hőmérséklete a nap 24 órájában",
+      "view_spectrum": "Mit sugároz a tető az egyes hullámhosszakon, és mit küld vissza az ég",
+      "scene": {
+        "sun": "Nap",
+        "back": "visszavert",
+        "sky": "ég",
+        "roof": "tető",
+        "air": "levegő",
+        "surface": "Tető: {{celsius}}",
+        "outside": "Levegő: {{celsius}}",
+        "clock": "{{clock}} óra"
+      },
+      "chart": {
+        "celsius": "Hőmérséklet, °C",
+        "hour": "A nap órája",
+        "sends": "A tető kisugároz (W/m² µm-enként)",
+        "back": "Az ég visszaküld",
+        "gap": "Az ablakon át távozik: {{power}}",
+        "wavelength": "Hullámhossz, µm"
+      },
+      "play": {
+        "title": "Fesse be a tetőt",
+        "hint": "Cseréljen festéket, és hagyja lefutni a napot. Azután keresse meg, mennyi napfényt kell visszavernie a tetőnek, hogy délben hűvösebb maradjon a levegőnél.",
+        "caption": "Minden W/m²-ben. Minél szélesebb a nyíl, annál nagyobb a teljesítmény. A tető annyira világos, amennyire visszaveri a fényt.",
+        "chart_caption": "Erős: az Ön teteje. Halvány: tető közönséges fehér festékkel. Szaggatott: a levegő, itt egész nap egyforma meleg. 100 °C fölött a vonalak le vannak vágva.",
+        "paint": "Festék",
+        "special": "Ultrafehér",
+        "ordinary": "Fehér",
+        "black": "Fekete",
+        "reflects": "Visszavert napfény",
+        "reflects_hint": "A napsugárzás visszavert része, a láthatatlant is beleértve. Az ultrafehér festék 98,1 %-ot ér el, egy közönséges fehér itt 71 %-ot.",
+        "emits": "A tető hősugárzása",
+        "emits_hint": "A legtöbbet sugárzó fekete testhez képest. A festékek szinte egyformán jól sugároznak, akár fehérek, akár feketék; a csupasz fém alig sugároz.",
+        "noon_w_m2": "Napsütés délben",
+        "noon_w_m2_hint": "Ennyi esik délben minden négyzetméterre. Derült napon 1000 W/m² is lehet. Reggel 6-kor és 18 órakor itt nulla.",
+        "air_c": "Levegő",
+        "air_c_hint": "A levegő hőmérséklete, a modellben egész nap ugyanaz.",
+        "humidity_pct": "Páratartalom",
+        "humidity_pct_hint": "A vízgőz hőt sugároz vissza a tetőre. Minél több van belőle a levegőben, annál jobban bezárul az ablak.",
+        "wind_m_s": "Szél",
+        "wind_m_s_hint": "A szél közelebb viszi a tetőt a levegő hőmérsékletéhez, felülről is, alulról is.",
+        "hour": "Napszak",
+        "hour_hint": "12 a dél, 0 és 24 az éjfél.",
+        "film": "Vékony fólia fölötte",
+        "film_hint": "A polietilénfólia átengedi a hősugárzást, és távol tartja a szelet. Sok kísérletben így mérnek.",
+        "apart": "A tető a levegőhöz képest",
+        "apart_beyond": "a tető 100 °C fölött",
+        "absorbed": "Elnyelt napfény",
+        "through": "Az ablakon át, léghőmérsékleten",
+        "least": "Legalább ennyi napfényt kell visszavernie",
+        "least_any": "bármilyen tető hűvösebb marad",
+        "sky": "Az ég a feketéhez képest",
+        "dew": "Harmatpont",
+        "status": {
+          "beyond": "A tető 100 °C-nál forróbb. Ennyivel a levegő hőmérséklete fölött az oldal számai nincsenek ellenőrizve.",
+          "same": "A tető ugyanolyan meleg, mint a levegő.",
+          "day": "Napon van, mégis hűvösebb a levegőnél: {{apart}} fokkal.",
+          "night": "Nap nélkül a tető hűvösebb a levegőnél: {{apart}} fokkal.",
+          "warmer": "A Nap győz: a tető melegebb a levegőnél, {{apart}} fokkal.",
+          "dew": "A {{dew}}-os harmatpont alatt harmat csapódna le rá; ennek hője hiányzik a modellből."
+        }
+      },
+      "model": {
+        "intro": "A tetőt vékony, alulról szigetelt hártyaként számoljuk. Azt a hőmérsékletet veszi fel, amelyen ugyanannyi távozik, mint amennyi érkezik.",
+        "balance": "Bal oldalt, ami érkezik: a vissza nem vert napfény, az ég hősugárzása és, ha a tető hűvösebb, a levegő hője. Jobb oldalt, amit a tető kisugároz.",
+        "numbers": "Az oldal ultrafehér tetején ez délben 19,0 + 371,5 + 41,7 = 432,2 W/m². Ennyit sugároz ki 26,1 °C-on, miközben a levegő 30 °C-os.",
+        "sky": "Ennyit sugároz a derült ég a levegővel azonos hőmérsékletű fekete testhez képest. A képletet nappali mérésekhez illesztették.",
+        "damp": "30 °C-on és 40 % páratartalomnál a harmatpont 14,9 °C, és az ég egy fekete test sugárzásának 82 %-át adja. A hiányzó 18 % a tető teljes nyeresége.",
+        "least": "Ha a tetőt a levegő hőmérsékletére tesszük, a levegő kiesik a számításból. Marad az, hogy legalább mennyi napfényt kell visszavernie.",
+        "wind": "Ilyen időben ez 91,7 %. A szél nincs a képletben: csökkentheti a különbséget, de a hűvösebb tetőt sosem teszi a levegőnél melegebbé."
+      },
+      "computed": {
+        "solve": "A hőmérséklet a mérlegben egyszer magában, egyszer a negyedik hatványon áll. Az oldal felezéssel keresi meg: 60-szor ellenőrzi, hogy még mindig több érkezik-e, mint amennyi távozik. Időlépések nem kellenek, mert a modellben a vékony tető azonnal követi a Napot.",
+        "air": "A levegő hője fokonként: (1) a szabad felületen, (2) a fólia alatt. Az értékek 0,58 m oldalú lapra és legfeljebb 8 m/s szélre érvényesek; egy nagy tető ettől eltérhet.",
+        "day": "A nap rajzolt, nem mért: a Nap 6 órától fél szinuszívként emelkedik, és 18 órakor nyugszik le. A levegő és a páratartalom nem változik, és a nappali égre vonatkozó képletet itt éjjel is használjuk.",
+        "measured": "Boulderben (USA) megmérték, mennyit ad le egy hűtőbevonat 20 °C-on. A mérésekre fektetett görbe nappal 60 W/m²-t, éjjel 98 W/m²-t ad. A modell 63 és 105 W/m²-t számol; a hozzá tartozó páratartalmat a mért vízgőzből becsültük.",
+        "compared": "Egy 2018-as kísérletben egy bárium-szulfát bevonat 907 W/m² napsütésben 4,5 °C-kal a levegő hőmérséklete alatt maradt; a közönséges fehér festék 6,8 °C-kal fölötte volt. Szigetelt dobozban, fólia alatt mértek, az ittenitől eltérő időben. Hongkong párás, felhős idejében egy hűtőfelület nappal egyáltalán nem hűtött.",
+        "left_out": "Kimaradtak a felhők (sűrű, alacsony felhőzet alatt szinte semmi sem marad a nyereségből), a harmat, a festékre rakódott szennyeződés, az eget takaró házak és fák, valamint a ház hője. A modell azt is feltételezi, hogy a festék a hősugárzás minden hullámhosszán egyformán jól sugároz."
+      },
+      "sweet": {
+        "answer": "Igen, ha két dolgot egyszerre tesz: szinte minden napfényt visszaver, és erősen sugározza a hőt. A levegő a 8 és 13 µm közötti hullámhosszú hősugárzás egy részét kiengedi a hideg világűrbe. Ezen az ablakon át a tető többet veszít, mint amennyit a Nap hoz neki.",
+        "caption": "Az Ön teteje, a levegővel egyforma melegnek képzelve. Az ablakon kívül az ég ugyanannyit küld vissza. Ez egyszerűsítés: valójában az ablaknak nincs ilyen éles széle.",
+        "both": "Az oldal ultrafehér tetejénél a levegő hőmérsékletén 83 W/m² távozik az ablakon át, a napfényből 19 marad. A közönséges fehér festék majdnem ugyanolyan jól sugároz, de 290 W/m² napfényt megtart, és a modellben 12,4 fokkal melegebb lesz a levegőnél. Egy felület, amely ugyanilyen jól visszaver, de csak egy fekete test 5 %-ával sugároz, szintén melegebb lesz a levegőnél, 1,3 fokkal.",
+        "wind": "A párás levegő bezárja az ablakot: 40 % helyett 80 % páratartalomnál az előny a modellben 3,9 fokról 2,0 fokra zsugorodik. A 8 m/s-os erős szél a 3,9 fokból 1,9-et csinál, a vékony fólia 6,2-t.",
+        "greenhouse": "Miért tart vissza a levegő egyébként oly sok hőt:",
+        "clay": "És hogyan hűt a víz áram nélkül:"
+      },
+      "symbols": {
+        "T": "a tető hőmérséklete",
+        "Ta": "a levegő hőmérséklete",
+        "R": "a napfény visszavert része",
+        "eps": "milyen erősen sugároz a tető egy fekete testhez képest",
+        "sky": "milyen erősen sugároz az ég egy fekete testhez képest",
+        "G": "a napsugárzás a tetőn",
+        "sigma": "a Stefan–Boltzmann-állandó, 5,67·10⁻⁸",
+        "h": "a levegő hője a különbség minden fokára",
+        "Rmin": "az a rész, amelyet a tetőnek legalább vissza kell vernie",
+        "Td": "a levegő harmatpontja",
+        "v": "a szél sebessége"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolroof_T": "a tető hőmérséklete",
+        "coolroof_Ta": "a levegő hőmérséklete",
+        "coolroof_R": "a napfény visszavert része",
+        "coolroof_eps": "milyen erősen sugároz a tető egy fekete testhez képest",
+        "coolroof_sky": "milyen erősen sugároz az ég egy fekete testhez képest",
+        "coolroof_G": "a napsugárzás a tetőn",
+        "coolroof_sigma": "a Stefan–Boltzmann-állandó, 5,67·10⁻⁸",
+        "coolroof_h": "a levegő hője a különbség minden fokára",
+        "coolroof_Rmin": "az a rész, amelyet a tetőnek legalább vissza kell vernie",
+        "coolroof_P": "ami léghőmérsékleten hűtésre marad",
+        "coolroof_f": "az ablak része egy fekete test sugárzásában",
+        "coolroof_B": "Planck törvénye: a sugárzás hullámhosszanként",
+        "coolroof_lambda": "a hullámhossz"
+      },
+      "cases": {
+        "coolroof": {
+          "black": {
+            "title": "A fekete referenciafelület: 355,61 K",
+            "setting": "5 %-ot ver vissza, 90 %-ot sugároz. Napsütés 1000 W/m², levegő 310 K, az ég mint egy 300 K-es fekete test, 12 W/(m²·K) a levegőből: a szabvány feltételei. Az oldal ezt 50,9 % páratartalommal és 1,48 m/s széllel éri el.",
+            "reads": "A tető hőmérséklete kelvinben.",
+            "why": "A teljes mérleget ellenőrzi, messze a levegő hőmérséklete fölött. A tetőkre vonatkozó szabvány ugyanezzel az egyenlettel számol, és szerzői közlik az eredményt."
+          },
+          "white": {
+            "title": "A fehér referenciafelület: 317,76 K",
+            "setting": "80 %-ot ver vissza, 90 %-ot sugároz. Napsütés 1000 W/m², levegő 310 K, az ég mint egy 300 K-es fekete test, 12 W/(m²·K) a levegőből: a szabvány feltételei. Az oldal ezt 50,9 % páratartalommal és 1,48 m/s széllel éri el.",
+            "reads": "A tető hőmérséklete kelvinben.",
+            "why": "Azt ellenőrzi, hogy már a világos tetők is sokkal hűvösebbek a feketéknél, és hogy a 80 %-os visszaverés még nem elég: a felület 7,8 fokkal melegebb a levegőnél."
+          },
+          "day": {
+            "title": "Délben mérve Boulderben: 60 W/m²",
+            "setting": "Egy bevonat, amely 96 %-ot ver vissza és 93 %-ot sugároz, 20 °C-on, 700 W/m² napsütésben. A 42 % páratartalmat a mért vízgőzből becsültük.",
+            "reads": "Ami léghőmérsékleten hűtésre marad.",
+            "why": "A modellt mért értékekre fektetett görbével veti össze. Az égre vonatkozó képlet más mérésekből származik."
+          },
+          "night": {
+            "title": "Éjjel mérve: 98 W/m²",
+            "setting": "Ugyanaz a bevonat éjfélkor, 20 °C-on. Az éjszakák szárazabbak voltak; a 27 % páratartalom itt is becslés.",
+            "reads": "Ami léghőmérsékleten hűtésre marad.",
+            "why": "Csak az ablakot ellenőrzi, Nap nélkül. A modell 7 %-kal magasabb, részben azért, mert éjjel is a nappali ég képletét használja."
+          },
+          "least": {
+            "title": "Ennyit kell a tetőnek visszavernie: 91,7 %",
+            "setting": "Az ultrafehér tető délben, levegő 30 °C, páratartalom 40 %, napsütés 1000 W/m².",
+            "reads": "A legkisebb rész, amellyel nem lesz melegebb a levegőnél.",
+            "why": "Az oldal válaszát ellenőrzi. Az első ilyen napos kísérlet kutatói is ezt írják: még egy ideális, csak az ablakban sugárzó felületnek is a napfény több mint 90 %-át kell visszavernie.",
+            "step": "A harmatpont 14,93 °C, tehát az ég sugárzása 0,727 + 0,0060·14,93 = 0,817. Egy fekete test 30 °C-on 479 W/m²-t ad le. 0,95 · 0,183 · 479 körülbelül 83 W/m², az 1000 8,3 %-a: ennyi napfény maradhat."
+          },
+          "window": {
+            "title": "Az ablak: a sugárzás 32,5 %-a",
+            "setting": "Az ultrafehér tető délben, levegő 30 °C, páratartalom 40 %, napsütés 1000 W/m².",
+            "reads": "A 8 és 13 µm közötti rész egy 30 °C-os fekete test sugárzásában.",
+            "why": "Az ábra területét ellenőrzi: még egy teljesen nyitott ablak is csak valamivel kevesebb mint egyharmadát engedné ki.",
+            "step": "Planck törvényét 8 és 13 µm között 5000 keskeny sávban összegezzük, és elosztjuk a teljes σT⁴ sugárzással. Az oldal ehhez sort használ."
+          }
+        }
+      }
+    }
+  }
+}

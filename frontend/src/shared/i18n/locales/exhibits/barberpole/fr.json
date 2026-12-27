@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "barberpole": {
+      "view_window": "Des rayures obliques qui défilent derrière une fenêtre",
+      "view_plane": "Tous les mouvements compatibles avec ces rayures forment une droite ; dessus, le vrai et la moyenne des extrémités",
+      "view_three": "Les mêmes rayures dans une fenêtre couchée, une ronde et une debout",
+      "at": {
+        "pole": "Devant certains salons de barbier tourne un poteau à rayures obliques. Il tourne sur place, de côté. Pourtant, les rayures semblent y monter sans jamais arriver en haut.",
+        "look": "Ici, le poteau est plat : une feuille rayée qui défile derrière une fenêtre. Regardez d’abord : où vont les rayures ? Basculez ensuite la fenêtre et regardez de nouveau."
+      },
+      "play": {
+        "title": "Une fenêtre devant les rayures",
+        "hint": "Faites bouger la feuille de trois façons. Les rayures ont chaque fois le même aspect. Des points trahissent la différence.",
+        "turn": "Basculer la fenêtre",
+        "window": "Fenêtre",
+        "windows": {
+          "slit": "Rectangulaire",
+          "round": "Ronde"
+        },
+        "way": "Mouvement de la feuille",
+        "ways": {
+          "side": "À droite",
+          "up": "Vers le haut",
+          "across": "En travers des rayures"
+        },
+        "pattern": "Sur la feuille",
+        "patterns": {
+          "stripes": "Rayures seules",
+          "dots": "Avec des points",
+          "crossed": "Rayures croisées"
+        },
+        "marked": "Marquer les extrémités des rayures",
+        "marked_hint": "Un point là où le milieu d’une rayure touche le bord de la fenêtre.",
+        "width": "Largeur de la fenêtre",
+        "height": "Hauteur de la fenêtre",
+        "diameter": "Diamètre de la fenêtre",
+        "slope": "Pente des rayures",
+        "slope_hint": "Angle entre les rayures et l’horizontale.",
+        "period": "Écart entre les rayures",
+        "speed": "Vitesse en travers des rayures",
+        "speed_hint": "C’est tout ce que montrent les rayures elles-mêmes. La feuille va toujours à la vitesse qui donne cette valeur.",
+        "caption": "L’écran a la couleur de la feuille et n’a pas de cadre. Un cadre qui semble placé devant affaiblit l’effet.",
+        "sheet_tile": "Vitesse de la feuille",
+        "ends_deg_tile": "Direction moyenne des extrémités",
+        "ends_speed_tile": "Vitesse moyenne des extrémités",
+        "climb_tile": "Montée le long des côtés",
+        "upright_tile": "Extrémités sur les côtés, en moyenne",
+        "level_tile": "Extrémités en haut et en bas, en moyenne",
+        "number_tile": "Extrémités au bord, en moyenne",
+        "status": {
+          "side": "La feuille va vers la droite à {{speed}} cm/s.",
+          "up": "La feuille monte à {{speed}} cm/s.",
+          "across": "La feuille va à {{speed}} cm/s en travers des rayures descendantes, en biais vers le haut.",
+          "stripes": "Les rayures elles-mêmes ne montrent pas cette direction.",
+          "dots": "Les points montrent cette direction.",
+          "crossed": "Les croisements des rayures vont dans cette direction.",
+          "ends": "Les extrémités des rayures descendantes vont en moyenne vers {{deg}}° (0° : droite, 90° : haut)."
+        }
+      },
+      "plane": {
+        "possible": "tout mouvement compatible avec ces rayures",
+        "sheet": "le vrai mouvement de la feuille",
+        "ends": "les extrémités, en moyenne",
+        "across": "ce que montrent les rayures elles-mêmes",
+        "up": "haut",
+        "right": "droite",
+        "caption": "Une flèche montre où et à quelle vitesse. Si elle finit sur la ligne pointillée, les rayures ont le même aspect."
+      },
+      "three": {
+        "lying": "couchée",
+        "round": "ronde",
+        "standing": "debout",
+        "caption": "Trois fois les mêmes rayures, avec le même mouvement. La flèche va de l’endroit où elles entrent dans la fenêtre à celui où elles en sortent. C’est le trajet moyen des extrémités."
+      },
+      "sweet": {
+        "answer": "Les rayures de l’enseigne semblent monter parce que le poteau est haut et étroit. Les rayures elles-mêmes ne montrent que leur vitesse en travers d’elles-mêmes. Le reste de la direction, l’œil le tire surtout de leurs extrémités.",
+        "ends": "Une extrémité ne peut que suivre le bord : vers le haut sur les côtés, vers la droite en haut et en bas. Dans une fenêtre haute, la plupart des extrémités sont sur les côtés. La montée l’emporte donc, même si la feuille va en réalité vers la droite.",
+        "nothing": "Rien n’arrive en haut pour autant. Chaque point du poteau reste à sa hauteur. En haut, les rayures disparaissent l’une après l’autre, et en bas il en vient de nouvelles."
+      },
+      "model": {
+        "intro": "La page ne calcule qu’avec la feuille, les rayures et la fenêtre. Ce que voit une personne est plus que cela ; les derniers paragraphes en parlent.",
+        "across": "Si l’on glisse la feuille exactement le long des rayures, rien ne change dans la fenêtre, sauf à leurs extrémités. On ne voit donc que la part du mouvement en travers des rayures.",
+        "part": "Seule cette part de la vitesse est visible. Avec les valeurs de départ, 2,0 sur 2,8 cm/s. Beaucoup de mouvements ont la même part : sur le dessin du bas, ils sont tous sur une droite.",
+        "ends": "Seules les extrémités en disent plus. Là où une rayure touche le bord, son extrémité ne peut que le suivre.",
+        "edges": "Voici la vitesse des extrémités : vers le haut sur les côtés, vers la droite en haut et en bas. Avec les valeurs de départ, donc à 45°, les deux sont égales, 2,8 cm/s.",
+        "count": "Le nombre d’extrémités sur un bord dépend de sa longueur et de l’angle sous lequel les rayures le coupent.",
+        "numbers": "Voici le nombre moyen d’extrémités. Avec les valeurs de départ, 8,5 sur les deux côtés et 2,8 en haut et en bas réunis.",
+        "diagonal": "Nombre fois vitesse, et dans ce modèle la pente des rayures disparaît. En moyenne, les extrémités suivent la diagonale de la fenêtre. Pour 6 sur 18 cm, c’est 72° au-dessus de l’horizontale.",
+        "round": "Une fenêtre ronde n’a pas de côté plus long. Les extrémités y vont en moyenne droit en travers des rayures.",
+        "cells": "Le cerveau suit-il cette moyenne ? En 2004, des chercheurs ont mesuré chez des singes éveillés 66 cellules nerveuses sensibles au mouvement. Derrière une fenêtre trois fois plus longue que large, leur direction préférée s’écartait en moyenne de 23,3° de la direction en travers des rayures. La moyenne des extrémités prévoit 26,6°. Dans d’autres fenêtres, c’était, pour 51 cellules, 15,0 au lieu de 11,3° (1,5 pour 1) et 37,5 au lieu de 33,7° (5 pour 1).",
+        "people": "Ce n’est pas une loi de la vision. Certaines personnes voient une direction intermédiaire, chez d’autres elle saute de l’une à l’autre. Chez l’humain, la pente des rayures compte aussi, contrairement à cette moyenne. Avec des encoches au bord d’au moins un quart de l’écart entre les rayures, l’effet a disparu dans une expérience. Dans une autre, avec un bord ondulé, il s’est beaucoup affaibli, mais pas pour des rayures très rapides et pâles.",
+        "shepard_link": "La même chose pour l’oreille, un son qui monte toujours sans jamais arriver :"
+      },
+      "computed": {
+        "system": "Il n’y a pas ici d’équation différentielle : la feuille avance régulièrement. Pour chaque image, la page calcule son déplacement, puis la place des rayures.",
+        "places": "Voici la distance de la k-ième rayure au milieu de la fenêtre. « mod » signifie qu’une fois la feuille avancée d’un écart entier, l’image est de nouveau la même.",
+        "crossed": "Avec des rayures croisées, chacune des deux séries montre une autre part du même mouvement. Cela fait deux équations pour deux inconnues.",
+        "shared": "Un seul mouvement convient aux deux séries, et c’est le vrai. Les croisements trahissent donc où va la feuille.",
+        "left_out": "Tout ce qui se passe dans l’œil et le cerveau est laissé de côté. L’arrondi du poteau manque aussi : sur un vrai poteau, les rayures se resserrent vers les côtés."
+      },
+      "symbols": {
+        "s": "vitesse des rayures en travers d’elles-mêmes",
+        "theta": "pente des rayures par rapport à l’horizontale",
+        "lambda": "écart d’une rayure à la suivante",
+        "w": "largeur de la fenêtre",
+        "h": "hauteur de la fenêtre",
+        "u": "vitesse des extrémités sur les côtés, vers le haut",
+        "q": "vitesse des extrémités en haut et en bas, vers la droite",
+        "Nu": "nombre moyen d’extrémités sur les deux côtés",
+        "Nq": "nombre moyen d’extrémités en haut et en bas",
+        "V": "vraie vitesse de la feuille",
+        "beta": "angle entre le vrai mouvement et la direction en travers des rayures",
+        "phi": "direction moyenne des extrémités, au-dessus de l’horizontale",
+        "dk": "distance de la k-ième rayure au milieu de la fenêtre",
+        "k": "numéro de la rayure",
+        "xy": "déplacement de la feuille vers la droite et vers le haut",
+        "Vxy": "vraie vitesse de la feuille vers la droite et vers le haut",
+        "r": "vitesse des secondes rayures en travers d’elles-mêmes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "barberpole": {
+          "high": {
+            "title": "Cinq fois plus haute que large : 33,7° d’écart",
+            "setting": "Une fenêtre de 4 sur 20 cm, des rayures inclinées à 45°.",
+            "reads": "La moyenne de toutes les extrémités. Elle s’écarte d’autant plus de la direction en travers des rayures que la fenêtre est longue pour sa largeur.",
+            "why": "Vérifie la direction moyenne des extrémités, moins 45°. À la main : arctan(4/6) = 33,7°, comme l’indique la source."
+          },
+          "cells": {
+            "title": "Ce que signalent les cellules nerveuses : 23,3°",
+            "setting": "Le départ de la page : une fenêtre trois fois plus haute que large, des rayures à 45°.",
+            "reads": "La moyenne des écarts des cellules mesurées.",
+            "why": "Vérifie le modèle avec une mesure, non avec une formule. À 26,6°, il est 14 % plus haut ; cela ne vaut que pour cette fenêtre. Les cellules isolées se dispersent bien plus, d’environ 17°."
+          },
+          "round": {
+            "title": "Fenêtre ronde : droit en travers, 30°",
+            "setting": "Une fenêtre ronde de 10 cm, des rayures inclinées à 60°.",
+            "reads": "En travers de rayures qui descendent vers la droite, on va en biais vers le haut.",
+            "why": "Vérifie la direction moyenne des extrémités quand aucun côté n’est plus long. À la main : 90° − 60° = 30°."
+          },
+          "crossed": {
+            "title": "Les rayures croisées trahissent la direction : 60°",
+            "setting": "Rayures croisées inclinées à 30°, la feuille va à 2 cm/s en travers des premières.",
+            "reads": "Des deux vitesses visibles découle la direction du seul mouvement qui convient aux deux séries.",
+            "why": "Vérifie la direction que permettent les deux séries ensemble. À la main : V₁ = 2, V₂ = 2 · cos 120° = −1 et β = 60°, donc tan α = 3/tan 60° = 1,73 et α = 60°."
+          },
+          "pole": {
+            "title": "Un poteau, un tour en 10 s : 1,81 cm/s",
+            "setting": "Un poteau de 10 cm de diamètre fait un tour en 10 s, ses rayures sont inclinées à 30°.",
+            "reads": "À chaque tour, une rayure monte d’un pas le long du côté, comme le filet d’une vis.",
+            "why": "Vérifie la vitesse de montée des extrémités sur les côtés. À la main : 31,4 cm de tour, fois tan 30°, font 18,1 cm en 10 s.",
+            "step": "La source dit seulement ce qu’est le pas. Déroulée, une rayure du poteau est une droite : sur le tour π · D, elle monte de π · D · tan θ. Divisé par la durée d’un tour, cela donne la vitesse. En travers des rayures, c’est 1,57 cm/s, le réglage de la page."
+          },
+          "counted": {
+            "title": "Extrémités comptées : le long de la diagonale, 26,6°",
+            "setting": "Une fenêtre couchée de 12 sur 6 cm, des rayures inclinées à 30°.",
+            "reads": "En moyenne, les extrémités suivent la diagonale de la fenêtre, quelle que soit la pente des rayures.",
+            "why": "Vérifie les extrémités telles que la page les dessine : comptées à 20 000 instants pendant qu’une rayure passe. À la main : arctan(6/12) = 26,6°.",
+            "step": "La source ne traite que 45°. Pour toute pente : sur la hauteur h, il y a en moyenne h · cos θ/λ extrémités à la vitesse s/cos θ ; sur la largeur w, w · sin θ/λ à s/sin θ. Nombre fois vitesse donne h · s/λ et w · s/λ, et leur rapport est h/w."
+          }
+        }
+      },
+      "symbols": {
+        "barberpole_eps": "écart des extrémités par rapport à la direction en travers des rayures",
+        "barberpole_A": "longueur de la fenêtre divisée par sa largeur",
+        "barberpole_epsm": "écart moyen des cellules",
+        "barberpole_N": "nombre de cellules mesurées",
+        "barberpole_epsi": "écart d’une cellule",
+        "barberpole_phi": "direction moyenne des extrémités, au-dessus de l’horizontale",
+        "barberpole_theta": "pente des rayures par rapport à l’horizontale",
+        "barberpole_u": "vitesse des extrémités sur les côtés, vers le haut",
+        "barberpole_h": "hauteur de la fenêtre",
+        "barberpole_w": "largeur de la fenêtre",
+        "barberpole_alpha": "direction du mouvement commun, au-dessus de l’horizontale",
+        "barberpole_beta": "angle entre l’horizontale et la direction en travers de chaque série",
+        "barberpole_V12": "vitesse de la première et de la seconde série en travers d’elles-mêmes",
+        "barberpole_D": "diamètre du poteau",
+        "barberpole_T": "durée d’un tour"
+      }
+    }
+  }
+}

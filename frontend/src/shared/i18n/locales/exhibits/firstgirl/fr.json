@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "firstgirl": {
+      "at": {
+        "village": "Dans un village inventé, chaque famille souhaite une fille. Si le premier enfant en est une, on en reste là. Sinon vient un autre enfant, puis encore un, jusqu’à ce qu’il y ait une fille. Alors la famille s’arrête.",
+        "question": "Chaque colonne est une famille, l’aîné se trouve en bas. Réfléchissez d’abord : y a-t-il dans ce village plus de filles, plus de garçons ou autant ? Choisissez ensuite d’autres règles."
+      },
+      "view": {
+        "village": "Les dernières familles, enfant par enfant, et dessous la part des filles, comptée de deux façons",
+        "last": "Les dernières familles, jusqu’à la famille {{family}}",
+        "share": "part des filles",
+        "families": "nombre de familles",
+        "births": "Filles et garçons parmi les premiers, deuxièmes, troisièmes enfants et les suivants",
+        "births_share": "Sur 100 familles, autant ont un tel enfant",
+        "order": "rang de l’enfant dans la famille"
+      },
+      "legend": {
+        "by_child": "parmi tous les enfants",
+        "by_family": "moyenne des familles"
+      },
+      "rules": {
+        "girl": "Une fille",
+        "ahead": "Plus de filles que de garçons",
+        "both": "Une fille et un garçon",
+        "two": "Deux enfants"
+      },
+      "play": {
+        "title": "Une règle pour toutes les familles",
+        "hint": "Choisissez quand une famille s’arrête. Ajoutez des familles une à une, puis laissez-en venir beaucoup, jusqu’à 100 000.",
+        "one": "Une famille",
+        "other": "D’autres familles",
+        "rule": "Une famille s’arrête dès qu’elle a :",
+        "caption": "Les disques pleins sont des filles, les carrés vides des garçons. La ligne pointillée est la chance d’avoir une fille que vous avez réglée.",
+        "families": "Nombre de familles",
+        "most": "Au plus tant d’enfants",
+        "girl": "Chance d’avoir une fille",
+        "status": {
+          "running": "Des familles arrivent.",
+          "counted": "Familles : {{families}}. Enfants : {{children}}, dont filles : {{girls}}. Cela fait {{child}} % de tous les enfants et, en moyenne des familles, {{family}} %."
+        }
+      },
+      "figures": {
+        "by_child": "Filles parmi tous les enfants",
+        "by_family": "Filles, moyenne des familles",
+        "size": "Enfants par famille",
+        "ahead": "Familles avec plus de filles que de garçons",
+        "girl_siblings": "Frères et sœurs d’une fille, en moyenne",
+        "boy_siblings": "Frères et sœurs d’un garçon, en moyenne",
+        "expected": "à la longue {{value}}"
+      },
+      "sweet": {
+        "answer": "Non. Dans ce modèle, la part des filles parmi tous les enfants reste à la longue la chance d’une seule naissance, quelle que soit la règle des familles. Dans un petit village elle varie beaucoup, mais c’est le hasard.",
+        "caption": "Votre village avec la règle choisie, familles : {{families}}. Plein : filles, vide : garçons. Vers la droite, il n’y a jamais plus d’enfants, souvent moins, et les deux barres restent à peu près égales si les familles sont nombreuses et les chances égales.",
+        "next": "Une règle décide seulement qui aura encore un enfant. Elle ne décide pas de ce qu’il sera. À chances égales, la moitié des premiers enfants sont des filles, la moitié des deuxièmes et la moitié des troisièmes. C’est donc aussi la moitié de tous les enfants.",
+        "families": "Pourquoi se trompe-t-on si facilement ? Parce qu’on pense aux familles. Avec la première règle et des chances égales, la moitié des familles ont un seul enfant, une fille : leur part est de 100 %. Les garçons se trouvent dans les quelques grandes familles, et chacune ne compte qu’une fois dans la moyenne. On arrive ainsi à 69,3 %, alors que 50 % de tous les enfants sont des filles.",
+        "table": "À la longue, avec au plus {{most}} enfants par famille et une chance de {{chance}} % d’avoir une fille. Parts en pour cent. La règle change le nombre d’enfants et la moyenne des familles, mais pas la dernière colonne."
+      },
+      "table": {
+        "name": "Quatre règles comparées",
+        "rule": "S’arrêter à",
+        "size": "Enfants par famille",
+        "by_family": "Filles, moyenne des familles",
+        "by_child": "Filles parmi tous les enfants"
+      },
+      "model": {
+        "intro": "Dans le modèle, chaque enfant est une fille avec la même chance p, quoi qu’il soit venu avant. Une famille ne voit que les enfants qu’elle a et décide alors si elle s’arrête. Au nombre maximal réglé, elle s’arrête de toute façon.",
+        "wald": "Voilà combien de filles une famille a en moyenne : la chance p fois son nombre moyen d’enfants. Cela vaut pour toute règle qui ne regarde pas dans l’avenir, tant que le nombre moyen d’enfants est fini. C’est l’équation de Wald. En divisant par le nombre d’enfants, il reste p.",
+        "geometric": "La chance que la première fille soit le n-ième enfant : d’abord n − 1 garçons, puis une fille. À chances égales, la moitié des familles ont un enfant, un quart en ont deux, un huitième trois.",
+        "size": "Voilà combien d’enfants il faut en moyenne à une famille jusqu’à la première fille. Pour p = 50 %, c’est deux : une fille et, en moyenne, un garçon. Seule une famille sur 4096 a douze garçons de suite.",
+        "own": "La moyenne des familles à chances égales. Une famille de n enfants a une fille, soit une part de 1/n. Multipliée par sa chance et le tout additionné, cela donne le logarithme naturel de 2, soit 69,3 %. Un maximum de 12 enfants n’y change presque rien.",
+        "siblings": "Les frères et sœurs trahissent aussi la règle. Avec la première règle et des chances égales, une fille a en moyenne un frère, un garçon a trois frères et sœurs. Car les garçons vivent dans les grandes familles.",
+        "ceiling": "Avec la règle « Plus de filles que de garçons » et au plus 12 enfants, 77,4 % des familles finissent avec plus de filles que de garçons. Pourtant, à la longue, il y en a autant : les autres familles ont 12 enfants, et certaines bien plus de garçons. Avec au plus 20 enfants, ce sont 82 % des familles, mais avec 6,2 enfants au lieu de 4,6. Sans aucun maximum et à chances égales, le nombre moyen d’enfants n’aurait pas de fin, et l’équation ci-dessus ne vaudrait plus.",
+        "natural": "En réalité, il naît environ 105 garçons pour 100 filles. La chance d’avoir une fille est alors de 48,8 %, et il faudrait à une famille 2,05 enfants en moyenne jusqu’à la première.",
+        "couples": "Le modèle donne à tous les couples la même chance. Si elle différait d’un couple à l’autre, s’arrêter pourrait tout de même déplacer un peu la part. Un exemple calculé : si la moitié des couples ont une chance de 40 % et l’autre moitié de 60 %, alors, avec la première règle, 48 % des enfants sont des filles au lieu de 50 %, parce que les premiers ont plus d’enfants.",
+        "real": "En 2010, les économistes Deepankar Basu et Robert de Jong ont étudié des familles qui attendent des fils. Chez elles aussi, s’arrêter ne change pas à lui seul le rapport à la naissance. Mais les filles ont plus de frères et sœurs que les garçons. Ils l’ont constaté dans de nombreux pays d’Asie du Sud, d’Asie du Sud-Est et d’Afrique du Nord.",
+        "game_link": "Un autre jeu qui dure jusqu’au premier coup gagnant :",
+        "runs_link": "Combien de fois de suite tombe le même côté d’une pièce :"
+      },
+      "computed": {
+        "drawn": "Il n’y a pas d’équation différentielle ici, seulement du hasard. Un générateur aléatoire à valeur de départ fixe donne un nombre à chaque enfant. S’il est inférieur à la chance d’avoir une fille, c’en est une. Quand vous changez de règle, les familles gardent leurs nombres : les enfants qui existent sous les deux règles sont les mêmes.",
+        "exact": "Les valeurs « à la longue » ne sont pas tirées au sort. Enfant par enfant, on poursuit le calcul de la chance de chaque famille possible, jusqu’à ce que la règle ou le maximum y mette fin. Toutes les moyennes en découlent.",
+        "left_out": "Sont laissés de côté : les jumeaux, les chances qui dépendent du couple ou de l’âge des parents, les décès et toute sélection du sexe."
+      },
+      "symbols": {
+        "p": "chance qu’un enfant soit une fille",
+        "N": "nombre moyen d’enfants d’une famille",
+        "M": "nombre moyen de filles d’une famille",
+        "P": "chance que la première fille soit le n-ième enfant",
+        "n": "rang de l’enfant dans la famille",
+        "a": "part des filles, moyenne des familles"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firstgirl": {
+          "children": {
+            "title": "Il faut en moyenne deux enfants jusqu’à la première fille",
+            "setting": "Règle : une fille. Au plus 20 enfants, chance de 50 %.",
+            "reads": "Un divisé par la chance.",
+            "why": "Vérifie le nombre moyen d’enfants. La source ne connaît pas de maximum, la page s’arrête à 20 enfants. Cela fait un millionième."
+          },
+          "own": {
+            "title": "En moyenne des familles, 69,3 % sont des filles",
+            "setting": "Règle : une fille. Au plus 20 enfants, chance de 50 %.",
+            "reads": "La part 1/n de chaque famille, fois sa chance.",
+            "why": "Vérifie la part comptée par familles et non par enfants. À la main : ln 2 = 0,693.",
+            "step": "La chance d’avoir n enfants est 1/2ⁿ, et la part des filles est alors 1/n. La somme des 1/(2ⁿ · n) est ln 2 d’après la deuxième source."
+          },
+          "ahead": {
+            "title": "77,4 % des familles finissent avec plus de filles",
+            "setting": "Règle : plus de filles que de garçons. Au plus 12 enfants, chance de 50 %.",
+            "reads": "Toutes les familles sauf celles où les filles ne mènent jamais.",
+            "why": "Vérifie les familles qui s’arrêtent avec plus de filles que de garçons. À la main : 1 − 924/4096 = 77,44 %.",
+            "step": "Douze enfants peuvent se suivre de 4096 façons. Dans 924 d’entre elles, il n’y a à aucun moment plus de filles que de garçons. Seules ces familles n’atteignent jamais leur but."
+          },
+          "natural": {
+            "title": "Avec 105 garçons pour 100 filles : 2,05 enfants",
+            "setting": "Règle : une fille. Au plus 20 enfants, chance de 48,8 %.",
+            "reads": "Toutes les naissances divisées par les filles.",
+            "why": "Vérifie le nombre moyen d’enfants avec le rapport qui vaut à peu près dans le monde entier. À la main : 205/100 = 2,05.",
+            "step": "La chance d’avoir une fille est 100/205. Un divisé par cette chance donne 2,05. Le maximum de 20 enfants change cela de moins de deux millionièmes."
+          },
+          "siblings": {
+            "title": "Un garçon a en moyenne trois frères et sœurs",
+            "setting": "Règle : une fille. Au plus 20 enfants, chance de 50 %.",
+            "reads": "Les grandes familles ont plus de garçons, elles comptent donc plus souvent.",
+            "why": "Vérifie les frères et sœurs comptés par les garçons. À la main : (2 + 1)/1 = 3. Le maximum de 20 enfants change cela de 19 millionièmes.",
+            "step": "Une famille de b garçons et une fille donne à chacun de ses garçons b frères et sœurs. En moyenne sur tous les garçons, c’est la moyenne de b² divisée par la moyenne de b. D’après la source, b a pour moyenne 1 et pour variance 2, donc b² a pour moyenne 3."
+          },
+          "drawn": {
+            "title": "Parmi 200 000 enfants, la moitié sont des filles",
+            "setting": "100 000 familles du début de la page. Règle : une fille, au plus 12 enfants, chance de 50 %.",
+            "reads": "Toutes les filles du village divisées par tous les enfants.",
+            "why": "Vérifie les familles tirées au sort. Avec quelque 200 000 enfants, la part varie de 0,11 point de pourcentage. Le triple est admis."
+          }
+        }
+      },
+      "symbols": {
+        "firstgirl_N": "nombre moyen d’enfants d’une famille",
+        "firstgirl_p": "chance qu’un enfant soit une fille",
+        "firstgirl_a": "part des filles, moyenne des familles",
+        "firstgirl_n": "nombre d’enfants d’une famille",
+        "firstgirl_P": "part des familles avec plus de filles que de garçons",
+        "firstgirl_g": "nombre moyen de frères et sœurs d’un garçon",
+        "firstgirl_m": "nombre moyen de garçons d’une famille",
+        "firstgirl_s": "variance du nombre de garçons d’une famille",
+        "firstgirl_share": "part des filles parmi tous les enfants",
+        "firstgirl_M": "nombre de filles",
+        "firstgirl_K": "nombre d’enfants"
+      }
+    }
+  }
+}

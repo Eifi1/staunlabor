@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "cicadas": {
+      "at": {
+        "swarm": "Im Osten der USA leben Zikaden, die nur alle 13 oder 17 Jahre aus dem Boden kommen, dann aber fast alle zugleich und in riesiger Zahl. Die Jahre dazwischen verbringen sie als Larven an den Wurzeln der Bäume. Warum so lange, und warum gerade zwei Primzahlen?",
+        "try": "Stellen Sie dem Schwarm einen Gegenspieler mit eigenem Zyklus gegenüber und schauen Sie, wann beide im selben Jahr kommen. Alles ist gerechnet, nicht beobachtet. Dass ein solcher Gegenspieler hinter den 17 Jahren steckt, ist eine Vermutung."
+      },
+      "view_sheet": "Kalender aus vierzehn Zeilen, eine für jeden Schwarm: In der ersten Spalte stehen die Jahre des Schwarms, dazu die Jahre des Gegenspielers",
+      "view_luck": "Diagramm: Anteil der getroffenen Schwärme für Zyklen von 10 bis 20 Jahren, vom günstigsten bis zum ungünstigsten Start",
+      "key": {
+        "swarm": "nur der Schwarm",
+        "rival": "nur der Gegenspieler",
+        "both": "beide im selben Jahr"
+      },
+      "drawing": {
+        "year": "Jahr",
+        "pair": "Schwarm {{cycle}}, Gegenspieler {{rival}} Jahre"
+      },
+      "chart": {
+        "cycle": "Zyklus des Schwarms, Jahre",
+        "caption": "Anteil der getroffenen Schwärme, gemittelt über Gegenspieler von 2 bis 9 Jahren. Balken: vom günstigsten bis zum ungünstigsten Start. Gestrichelt: der Durchschnitt über alle Starts, 22.9 %, bei jedem Zyklus gleich. Bei 11, 13, 17 und 19 Jahren ändert der Start nichts, darum steht dort nur ein Punkt. Grau hinterlegt: der gewählte Zyklus."
+      },
+      "play": {
+        "title": "Zwei Zyklen, ein Kalender",
+        "hint": "Ändern Sie den Zyklus des Schwarms um ein Jahr und dann den Start des Gegenspielers. Oder lassen Sie die Jahre von vorn laufen.",
+        "caption": "Jedes Kästchen ist ein Jahr, jede Zeile beginnt mit einem Schwarm. Der Gegenspieler wandert durch die Spalten oder bleibt in einigen von ihnen gefangen.",
+        "years": "Jahre",
+        "cycle": "Zyklus des Schwarms",
+        "cycle_hint": "Der Schwarm kommt im Jahr 0 und dann immer nach so vielen Jahren. In der Natur sind es 13 oder 17.",
+        "rival": "Zyklus des Gegenspielers",
+        "rival_hint": "Ein erdachter Räuber, der alle paar Jahre häufig ist, oder eine andere Zikade.",
+        "start": "Erstes Jahr des Gegenspielers",
+        "start_hint": "In diesem Jahr kommt er zum ersten Mal. Bei 0 beginnen beide gemeinsam.",
+        "shorter": "Zyklus ein Jahr kürzer",
+        "broods": "17 gegen 13",
+        "multiple_tile": "Kleinstes gemeinsames Vielfaches",
+        "share_tile": "Getroffene Schwärme",
+        "worst_tile": "Beim ungünstigsten Start",
+        "average_tile": "Im Durchschnitt aller Starts",
+        "status": {
+          "running": "Die Jahre laufen …",
+          "pair": "{{cycle}} gegen {{rival}} Jahre:",
+          "any_start": "Der Gegenspieler trifft einen von {{every}} Schwärmen, alle {{gap}} Jahre. Das bleibt bei jedem Start so.",
+          "this_start": "Der Gegenspieler trifft einen von {{every}} Schwärmen, alle {{gap}} Jahre. Es gibt aber Starts, bei denen er nie einen trifft.",
+          "always": "Der Gegenspieler ist bei jedem Schwarm da. Mit jedem anderen Start wäre er bei keinem.",
+          "never_all": "Sie treffen sich nie. Das liegt am Start: Begänne der Gegenspieler im Jahr 0, wäre er bei jedem Schwarm da.",
+          "never_some": "Sie treffen sich nie. Das liegt am Start: Begänne der Gegenspieler im Jahr 0, träfe er einen von {{every}} Schwärmen."
+        }
+      },
+      "model": {
+        "intro": "Gerechnet wird mit zwei Zyklen aus ganzen Jahren: dem des Schwarms und dem eines Gegenspielers. Das kann ein Räuber sein, der alle paar Jahre häufig ist, oder eine andere Zikade, mit der sich der Schwarm kreuzen würde.",
+        "meet": "Wenn sich beide treffen, liegen so viele Jahre bis zum nächsten Mal: das kleinste gemeinsame Vielfache. Bei 17 und 4 Jahren sind es 68, bei 16 und 4 nur 16.",
+        "broods": "Zwei bestimmte Schwärme mit 13 und 17 Jahren treffen sich nur alle 221 Jahre. 2024 kamen Schwarm XIII (17 Jahre) und Schwarm XIX (13 Jahre) im selben Jahr. Dieses Paar tat das zuletzt 1803 und tut es wieder 2245. Andere Paare haben andere Jahre, die Schwärme IV und XXIII zum Beispiel 2015.",
+        "share": "Dieser Anteil der Schwärme wird getroffen. Der Start entscheidet: Lässt sich s nicht ohne Rest durch g teilen, treffen sich beide nie.",
+        "start": "Zum Beispiel 16 Jahre gegen 4: Beginnen beide im selben Jahr, ist der Gegenspieler bei jedem Schwarm da. Beginnt er ein Jahr später, ist er es nie. Bei 17 Jahren trifft er von jedem Start aus einen von 4 Schwärmen.",
+        "average": "Über alle Starts gemittelt, trifft er 16 Jahre und 17 Jahre gleich oft: einen Schwarm von 4. Die Primzahl hilft also nicht im Durchschnitt. Sie schützt vor dem schlimmsten Fall und verzichtet dafür auf den besten.",
+        "many": "Dass alle zugleich kommen, ist besser verstanden: Vögel werden satt. Bei einer Untersuchung von 1982 frassen sie an Orten mit mehr Zikaden nicht mehr davon, die einzelne lebte dort also sicherer. Stellenweise sind es über 370 Zikaden je Quadratmeter.",
+        "satiated": "Fressen die Räuber zusammen eine feste Zahl E, sinkt das Risiko der einzelnen Zikade mit der Grösse des Schwarms: doppelt so viele Tiere, halbes Risiko. Das gilt, solange N grösser als E ist.",
+        "guesses": "Für die Primzahl gibt es zwei Vermutungen. Die eine: Der Zyklus weicht Räubern mit kürzerem Zyklus aus. Die andere: Er verhindert, dass sich Schwärme mit verschiedenen Zyklen kreuzen, denn die Nachkommen kämen zur falschen Zeit und in zu kleiner Zahl. In Computermodellen setzten sich Primzahl-Zyklen tatsächlich durch, aber nur unter bestimmten Annahmen, etwa wenn etwas die Schwärme ab und zu in Gleichtakt bringt.",
+        "doubts": "Bewiesen ist beides nicht. Man kennt keinen Räuber mit einem solchen Zyklus, und Zikaden mit Zyklen zwischen 13 und 17 Jahren, wie Kreuzungen sie ergeben müssten, hat niemand gefunden. In Indien und auf Fidschi kommen andere Zikaden alle 4 und alle 8 Jahre. Und von den Zahlen 1 bis 20 sind acht Primzahlen: Es könnte auch Zufall sein.",
+        "primes": "Was Primzahlen sind und wie man sie findet:"
+      },
+      "computed": {
+        "closed": "Alles wird mit ganzen Jahren gezählt. Für jeden Schwarm wird nachgesehen, ob der Gegenspieler im selben Jahr kommt; nach m Schwärmen wiederholt sich das Muster.",
+        "mean": "Der Durchschnitt über alle m Starts: Einer von g Starts passt, und dann wird der Anteil g/m getroffen. Dabei fällt g weg, und mit ihm der Zyklus des Schwarms.",
+        "lineup": "Das Diagramm mittelt über Gegenspieler von 2 bis 9 Jahren, weil jeder davon kürzer ist als jeder gezeigte Zyklus. Das ist eine Wahl dieser Seite; mit anderen Gegenspielern kämen andere Prozentzahlen heraus. Am schlechtesten kann es mit 12 Jahren gehen: 65 % beim ungünstigsten Start, 4 % beim günstigsten.",
+        "left_out": "Weggelassen ist alles, was lebt: wie viele Tiere schlüpfen, gefressen werden und sich vermehren, und dass manche ein oder vier Jahre zu früh oder zu spät kommen. Die Seite zeigt, was ein Zyklus bewirken würde, nicht, wie die 17 Jahre entstanden sind."
+      },
+      "sweet": {
+        "why": "Eine Primzahl hat mit keiner kleineren Zahl einen gemeinsamen Teiler ausser 1. Darum kann sich kein kürzerer Zyklus bei 17 einklinken: Er kommt jedes Mal in einem anderen Jahr seines Zyklus an und muss alle durchlaufen, bevor es wieder passt.",
+        "product": "Ohne gemeinsamen Teiler ist das kleinste gemeinsame Vielfache das ganze Produkt der beiden Zyklen.",
+        "which": "Das gilt ebenso für 11, 13 und 19. Mit 17 Jahren liegen die Treffen weiter auseinander als mit 13, mit 19 noch weiter; der Anteil der getroffenen Schwärme ist bei allen gleich. Warum es gerade 17 sind, sagt diese Rechnung also nicht.",
+        "answer": "Warum also alle 17 Jahre? Dass alle zugleich kommen, schützt jede einzelne. Der lange Zyklus könnte in der Kälte der Eiszeiten entstanden sein. Die Primzahl könnte helfen, anderen Zyklen auszuweichen. Sicher weiss es niemand."
+      },
+      "symbols": {
+        "T": "Jahre von einem Treffen zum nächsten",
+        "lcm": "kleinstes gemeinsames Vielfaches",
+        "n": "Zyklus des Schwarms",
+        "m": "Zyklus des Gegenspielers",
+        "g": "grösster gemeinsamer Teiler der beiden Zyklen",
+        "p": "Anteil der Schwärme, die der Gegenspieler trifft",
+        "s": "erstes Jahr des Gegenspielers, vom ersten Schwarm an gezählt",
+        "mod": "Rest beim Teilen",
+        "mean": "Anteil der getroffenen Schwärme im Durchschnitt über alle Starts",
+        "f": "Risiko einer einzelnen Zikade, gefressen zu werden",
+        "E": "Anzahl Zikaden, welche die Räuber zusammen fressen",
+        "N": "Anzahl Zikaden im Schwarm"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cicadas_T": "Jahre von einem Treffen zum nächsten",
+        "cicadas_lcm": "kleinstes gemeinsames Vielfaches",
+        "cicadas_n": "Zyklus des Schwarms",
+        "cicadas_m": "Zyklus des Gegenspielers",
+        "cicadas_g": "grösster gemeinsamer Teiler der beiden Zyklen",
+        "cicadas_p": "Anteil der Schwärme, die der Gegenspieler trifft",
+        "cicadas_s": "erstes Jahr des Gegenspielers, vom ersten Schwarm an gezählt",
+        "cicadas_mod": "Rest beim Teilen",
+        "cicadas_mean": "Anteil der getroffenen Schwärme im Durchschnitt über alle Starts"
+      },
+      "cases": {
+        "cicadas": {
+          "together": {
+            "setting": "Schwarm 17 Jahre, Gegenspieler 13 Jahre, erstes Jahr 0.",
+            "title": "13 und 17 Jahre",
+            "reads": "Tanaka und Kollegen (2009): Ein Schwarm mit 13 und einer mit 17 Jahren kommen nur alle 221 Jahre gemeinsam.",
+            "why": "Prüft die Jahre zwischen zwei Treffen an den beiden Zyklen, die es wirklich gibt."
+          },
+          "divides": {
+            "setting": "Schwarm 16 Jahre, Gegenspieler 8 Jahre, erstes Jahr 0.",
+            "title": "Ein Zyklus geht im anderen auf",
+            "reads": "Markus, Schulz und Goles (2002): Teilt der Räuber-Zyklus den des Schwarms, ist der Wert des Schwarms −1. Er wird also jedes Mal getroffen, zu 100 %.",
+            "why": "Prüft den schlimmsten Fall: 8 geht in 16 auf, und beide beginnen gemeinsam."
+          },
+          "neighbour": {
+            "setting": "Schwarm 17 Jahre, Gegenspieler 8 Jahre, erstes Jahr 0.",
+            "title": "Ein Jahr mehr",
+            "reads": "Aus der Formel von Markus, Schulz und Goles: 12.5 % der Schwärme, einer von acht.",
+            "why": "Prüft, wie viel ein einziges Jahr ausmacht: 17 statt 16, derselbe Gegenspieler.",
+            "step": "Die Quelle zählt einen getroffenen Schwarm als −1, einen verschonten als +1 und erhält im Mittel F = 1 − 2g/m. Der getroffene Anteil ist also (1 − F)/2 = g/m. Mit g = 1 und m = 8 ist das 1/8."
+          },
+          "shared": {
+            "setting": "Schwarm 15 Jahre, Gegenspieler 6 Jahre, erstes Jahr 0.",
+            "title": "Ein gemeinsamer Teiler",
+            "reads": "Aus derselben Formel: die Hälfte der Schwärme, 50 %.",
+            "why": "Prüft den Fall dazwischen: 6 geht nicht in 15 auf, aber beide sind durch 3 teilbar.",
+            "step": "g = 3 und m = 6 geben F = 1 − 2 · 3/6 = 0: gleich viele getroffene wie verschonte Schwärme. (1 − 0)/2 = 1/2."
+          },
+          "never": {
+            "setting": "Schwarm 14 Jahre, Gegenspieler 4 Jahre, erstes Jahr 1.",
+            "title": "Gerade und ungerade Jahre",
+            "reads": "Toivonen und Fromhage (2020): Zwei gerade Zyklen treffen sich nie, wenn der eine in geraden, der andere in ungeraden Jahren kommt. Also 0 %.",
+            "why": "Prüft, dass der Start zählt: 14 ist keine Primzahl und entkommt hier trotzdem immer."
+          },
+          "average": {
+            "setting": "Schwarm 12 Jahre, Gegenspieler 6 Jahre, erstes Jahr 0.",
+            "title": "Kein Vorteil im Durchschnitt",
+            "reads": "Toivonen und Fromhage (2020): Primzahl-Zyklen treffen im Allgemeinen nicht seltener auf andere. Von Hand gezählt sind es hier 16.7 %, so viel wie bei 17 Jahren.",
+            "why": "Prüft die Kachel mit dem Durchschnitt an einem Zyklus, der keine Primzahl ist.",
+            "step": "6 geht in 12 auf. Von den sechs möglichen Starts trifft der mit Jahr 0 jeden Schwarm, die anderen fünf treffen keinen: (100 % + 5 · 0 %)/6 = 16.7 %."
+          }
+        }
+      }
+    }
+  }
+}

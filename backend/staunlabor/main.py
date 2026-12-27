@@ -42,6 +42,7 @@ from staunlabor.accounts import account_deps, admin_deps, jobs_deps
 from staunlabor.answer_cache import AnswerCacheMiddleware
 from staunlabor.api.course_router import router as course_router
 from staunlabor.api.experiments_router import router as experiments_router
+from staunlabor.daily_exhibit import daily_exhibit_router
 from staunlabor.exhibit_checks import exhibit_checks_router, warm_fingerprints
 from staunlabor.feedback import feedback_deps
 from staunlabor.request_log import RequestLogMiddleware
@@ -182,6 +183,9 @@ def create_app() -> FastAPI:
     # for its notice (the calculations' budget), and an admin's verdict, kept with
     # the code's fingerprint (the account window, as every admin route).
     app.include_router(exhibit_checks_router(accounts), prefix=API_PREFIX)
+    # The experiment of the day: today's and the last days' for every visitor, the days
+    # to come and the choice of one for an admin (daily_exhibit).
+    app.include_router(daily_exhibit_router(accounts), prefix=API_PREFIX)
     # The kit's refusals — the budget's 429 with its Retry-After — answer at
     # their own status. Beside them (server-kit 0.33, which took both handlers
     # from here): a ValueError the engine raises for a build no exhibit can be

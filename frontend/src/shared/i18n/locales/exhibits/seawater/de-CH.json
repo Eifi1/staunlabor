@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "seawater": {
+      "view_scene": "Ein Liter Salzwasser unter einem Kolben, darunter eine Membran und ein Gefäss mit dem Süsswasser",
+      "view_chart": "Der Gegendruck des Rests über dem Anteil, der durch ist",
+      "view_price": "Energie für einen Kubikmeter Trinkwasser aus verschiedenen Quellen",
+      "scene": {
+        "push": "Ihr Druck",
+        "counter": "Gegendruck",
+        "membrane": "Membran",
+        "sea": "Salzwasser",
+        "fresh": "Süsswasser"
+      },
+      "chart": {
+        "up": "Druck (bar)",
+        "along": "Anteil, der durch ist",
+        "push": "Ihr Druck",
+        "caption": "Die Kurve zeigt, wie stark der Rest zurückdrückt. Die Fläche darunter ist die kleinste nötige Arbeit. Die Fläche zwischen Kurve und gestrichelter Linie kostet zusätzlich, wer von Anfang an voll drückt."
+      },
+      "price": {
+        "surface": "Fluss- oder Seewasser aufbereiten",
+        "ground": "Grundwasser aufbereiten",
+        "least": "Meer: kleinste mögliche Arbeit",
+        "single": "Meer: ein einziger Druck, ohne Verluste",
+        "exchanger": "Meer: mit Pumpe und Drucktauscher",
+        "without": "Meer: ohne Drucktauscher",
+        "whole": "Ganze Meerwasseranlage, etwa",
+        "caption": "Energie für einen Kubikmeter Trinkwasser in kWh. Die oberen zwei Balken und der unterste sind Angaben aus Quellen, die vier dazwischen rechnet das Modell für 35 g/L Salz und 60 bar. Der helle Teil ganz unten zeigt, wie weit die Anlagen auseinanderliegen."
+      },
+      "at": {
+        "sea": "Meerwasser enthält rund 35 Gramm Salz je Liter. Viele Anlagen pressen es mit 40 bis 82 bar gegen eine Membran, eine dünne Haut, die Wasser durchlässt und Salz zurückhält. Das heisst Umkehrosmose.",
+        "page": "Hier steht ein Liter Salzwasser unter einem Kolben. Wie stark müssen Sie drücken, bis Süsswasser kommt? Und warum bleibt der Kolben stehen, bevor alles durch ist?"
+      },
+      "play": {
+        "title": "Wie viel Druck braucht Süsswasser?",
+        "hint": "Stellen Sie Druck und Salz ein. Der Kolben sinkt, bis der Rest so stark zurückdrückt wie er.",
+        "caption": "Die Punkte sind das Salz. Es bleibt alles oben, darum wird der Rest immer salziger. Wie schnell der Kolben sinkt, ist angenommen.",
+        "pressure": "Druck",
+        "pressure_hint": "Meerwasseranlagen arbeiten mit 40 bis 82 bar.",
+        "salt": "Salz im Wasser",
+        "salt_hint": "Das Meer hat im Mittel etwa 35 g/L.",
+        "exchanger": "Druck des Restwassers wieder nutzen",
+        "exchanger_hint": "Ein Drucktauscher gibt ihn an neues Salzwasser weiter. Das ändert nur die Energie der Anlage, nicht den Kolben.",
+        "won_tile": "Süsswasser aus dem Salzwasser",
+        "brine_tile": "Salz im Rest",
+        "osmotic_tile": "Nötig für den ersten Tropfen",
+        "plant_tile": "Energie der Anlage",
+        "least_tile": "Kleinste mögliche Energie",
+        "none": "kein Süsswasser",
+        "status": {
+          "nothing": "Dieser Druck reicht nicht. Das Salzwasser drückt mit {{osmotic}} bar zurück, es kommt kein Süsswasser.",
+          "hardly": "Der Druck liegt nur knapp über den {{osmotic}} bar, mit denen das Salzwasser zurückdrückt. Es kommt fast nichts durch.",
+          "reused": "Von 100 Litern Salzwasser kommen {{litres}} als Süsswasser durch. In diesem Modell kostet jeder Kubikmeter davon {{energy}} kWh. Das Mindeste bei dieser Ausbeute sind {{least}} kWh.",
+          "wasted": "Von 100 Litern Salzwasser kommen {{litres}} als Süsswasser durch. Der Druck des Rests verpufft. Darum kostet jeder Kubikmeter in diesem Modell {{energy}} kWh statt mindestens {{least}}."
+        }
+      },
+      "sweet": {
+        "answer": "Das Salz drückt zurück. Süsswasser wandert von selbst zum Salzwasser hin. Wer das umkehren will, muss stärker drücken als dieser Zug: bei Meerwasser 28 bar im Modell. Und mit jedem Liter, der durchgeht, wird der Rest salziger und drückt stärker zurück. Kommt gut die Hälfte des Wassers durch, braucht darum selbst eine vollkommene Maschine 1.1 kWh für einen Kubikmeter. Damit könnte man ihn 410 Meter hoch heben.",
+        "steps": "Der Rest ist Technik. Ein einziger Druck von Anfang bis Ende, 60 bar, kostet 1.7 kWh, denn zu Beginn ist er stärker als nötig. Pumpe und Drucktauscher verlieren etwas: 2.2. Ohne Drucktauscher geht der Druck des Restwassers verloren: 3.9. Ganze Anlagen brauchen rund 3 bis 5.5 kWh, auch weil sie das Wasser vor und nach der Membran aufbereiten.",
+        "choice": "Weniger Druck spart Energie, bringt aber weniger Wasser. Mit Drucktauscher ist in diesem Modell ein Druck von 34.5 bar am sparsamsten, 1.5 kWh. Dann kommen nur 18 von 100 Litern durch: Für einen Kubikmeter Süsswasser müsste eine Anlage 5.5 Kubikmeter Meerwasser ansaugen und reinigen statt 1.9 bei 60 bar. Ohne Drucktauscher ist der doppelte osmotische Druck am sparsamsten, 56 bar.",
+        "brine": "Zurück bleibt eine Sole. Bei 60 bar enthält sie 74 g/L, gut doppelt so viel Salz wie das Meer. Im Modell legt allein der Druck fest, wie salzig sie am Ende ist, gleichgültig, wie salzig das Wasser vorher war. In den USA müssen die meisten Anlagen sie verdünnen, bevor sie ins Meer fliesst."
+      },
+      "model": {
+        "intro": "Trennt eine Membran Süsswasser von Salzwasser, so wandert das Wasser zum Salz hin. Das ist Osmose. Der Druck, der sie gerade aufhält, heisst osmotischer Druck. Drückt man stärker, läuft sie rückwärts.",
+        "osmotic": "Der osmotische Druck wächst mit der Zahl der gelösten Teilchen und mit der Temperatur.",
+        "numbers": "Das Modell nimmt alles Salz als Kochsalz, zählt 1.9 Teilchen je Baustein und rechnet bei 25 °C. Für 35 g/L ergibt das 28 bar. Für Meerwasser, das auch andere Salze enthält, werden rund 27 angegeben.",
+        "share": "Das Salz bleibt im Rest zurück. Ist ein Anteil Y durch, so drückt der Rest stärker zurück, und der Kolben steht, sobald das so viel ist wie sein eigener Druck.",
+        "share_numbers": "Bei 60 bar kommen 53 von 100 Litern Meerwasser durch. Für die Hälfte braucht es den doppelten osmotischen Druck, 56 bar. Alles durchzupressen gelingt mit keinem Druck.",
+        "least": "Am wenigsten Arbeit braucht, wer in jedem Augenblick nur so stark drückt, wie der Rest zurückdrückt. Das ist die Fläche unter der Kurve, geteilt durch den Anteil.",
+        "least_numbers": "36 bar entsprechen 1 kWh für jeden Kubikmeter. Kommt die Hälfte durch, sind es im Modell 1.09 kWh. Das US-Energieministerium gibt 1.06 an, und zwar für jedes Verfahren, auch für eines ohne Membran.",
+        "plant": "In einer Anlage setzt eine Pumpe das Wasser unter Druck, und der Drucktauscher gibt den Druck des Restwassers an neues Meerwasser weiter. Die Formel teilt, was die Pumpe selbst liefern muss, durch das gewonnene Süsswasser.",
+        "plant_numbers": "Die Pumpe macht 80 % ihrer Energie zu Druck, der Drucktauscher gibt 95 % weiter; beide Werte stammen aus einer Studie. Bei 60 bar ergibt das 2.2 kWh. Ohne Drucktauscher ist sein Wirkungsgrad null, und es sind 3.9.",
+        "links": "Wie Wasser von selbst dorthin wandert, wo mehr gelöst ist:"
+      },
+      "computed": {
+        "piston": "Druck, Anteil und Energie sind fertige Formeln. Auch für den Kolben gibt es eine: Sie nennt zu jedem Anteil die Zeit. Die Seite sucht umgekehrt den Anteil zur Zeit, indem sie den Bereich immer wieder halbiert.",
+        "course": "Das Wasser fliesst umso schneller, je mehr Ihr Druck den Gegendruck übertrifft. Darum wird der Kolben gegen Ende immer langsamer.",
+        "assumed": "Angenommen ist die Durchlässigkeit k der Membran. Sie bestimmt nur, wie schnell der Kolben sinkt, weder Anteil noch Energie. Die letzten 0.2 % des Wegs überspringt die Seite, sonst käme der Kolben nie an.",
+        "left_out": "Echte Membranen lassen ein wenig Salz durch, Salz staut sich an ihnen, und das Wasser reibt in engen Kanälen. Darum drücken Anlagen stärker als hier nötig. Sehr salzige Sole folgt der einfachen Formel nur ungefähr. Und gerechnet ist nur Energie: Anlage, Membranen und Unterhalt kosten ebenfalls Geld."
+      },
+      "symbols": {
+        "pi0": "osmotischer Druck des Salzwassers am Anfang",
+        "P": "Druck des Kolbens oder der Pumpe",
+        "Y": "Anteil des Wassers, der durch die Membran ist",
+        "i": "Teilchen je Baustein Salz, hier 1.9",
+        "c": "Salz im Wasser als Stoffmenge",
+        "R": "Gaskonstante",
+        "T": "Temperatur, hier 298 K",
+        "W": "Energie der Anlage für jeden Kubikmeter Süsswasser",
+        "exchanger": "Anteil des Drucks, den der Drucktauscher weitergibt",
+        "pump": "Wirkungsgrad der Pumpe",
+        "Wmin": "kleinste Arbeit für jeden Kubikmeter Süsswasser",
+        "t": "Zeit",
+        "k": "Durchlässigkeit der Membran für einen Liter Wasser"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seawater_pi0": "osmotischer Druck des Salzwassers am Anfang",
+        "seawater_P": "Druck des Kolbens oder der Pumpe",
+        "seawater_Y": "Anteil des Wassers, der durch die Membran ist",
+        "seawater_i": "Teilchen je Baustein Salz, hier 1.9",
+        "seawater_c": "Salz im Wasser als Stoffmenge",
+        "seawater_R": "Gaskonstante",
+        "seawater_T": "Temperatur, hier 298 K",
+        "seawater_exchanger": "Anteil des Drucks, den der Drucktauscher weitergibt",
+        "seawater_pump": "Wirkungsgrad der Pumpe",
+        "seawater_W": "Energie für jeden Kubikmeter Süsswasser",
+        "seawater_S": "Salz im Restwasser",
+        "seawater_S0": "Salz im Wasser am Anfang"
+      },
+      "cases": {
+        "seawater": {
+          "osmotic": {
+            "title": "Osmotischer Druck von Meerwasser: rund 27 bar",
+            "setting": "Wasser mit 35 g/L Salz, der Druck gerade noch zu schwach.",
+            "reads": "Als osmotischer Druck, der zu überwinden ist, werden rund 27 bar angegeben.",
+            "why": "Prüft den Anfang der ganzen Rechnung. Die Seite kommt auf 28.2 bar, weil sie alles Salz als Kochsalz nimmt. Erlaubt sind 5 %."
+          },
+          "brine": {
+            "title": "Salz im Rest: 70 g/L",
+            "setting": "Wasser mit 35 g/L Salz, beim Druck, der die Hälfte durchbringt: 56.4 bar.",
+            "reads": "Kommt die Hälfte als Süsswasser durch, steigt der Salzgehalt des Rests von 35 000 auf 70 000 Millionstel.",
+            "why": "Prüft, dass kein Salz verloren geht. Die Seite liest 35 000 Millionstel als 35 g/L."
+          },
+          "least": {
+            "title": "Kleinste mögliche Arbeit: 1.06 kWh/m³",
+            "setting": "Wasser mit 35 g/L Salz, beim Druck, der die Hälfte durchbringt: 56.4 bar.",
+            "reads": "Das US-Energieministerium gibt für diese Ausbeute bei 25 °C 1.06 kWh je Kubikmeter als Untergrenze an.",
+            "why": "Prüft die Fläche unter der Kurve an einer Rechnung mit den Eigenschaften von echtem Meerwasser. Die Seite kommt auf 1.09. Erlaubt sind 3 %."
+          },
+          "single": {
+            "title": "Ein einziger Druck: 1.6 kWh/m³",
+            "setting": "Wasser mit 35 g/L Salz, beim Druck, der die Hälfte durchbringt: 56.4 bar.",
+            "reads": "Als praktische Grenze der Umkehrosmose nennt eine Studie für diese Ausbeute etwa 1.6 kWh je Kubikmeter.",
+            "why": "Prüft den Schritt von der kleinsten Arbeit zum gleich bleibenden Druck. Die Seite kommt auf 1.57. Erlaubt sind 3 %, denn die Quelle rundet."
+          },
+          "without": {
+            "title": "Anlage ohne Drucktauscher: 3.81 kWh/m³",
+            "setting": "Wasser mit 34.4 g/L Salz bei 56.6 bar, der Druck des Rests ungenutzt.",
+            "reads": "Eine Studie findet das Minimum bei 51 % Ausbeute: 4.0 kWh. Ohne die Reinigung des Meerwassers bleiben 3.81.",
+            "why": "Prüft, was es kostet, den Druck des Rests zu verlieren. Die Seite kommt auf 3.85, auch weil ihre Membran gar kein Salz durchlässt. Erlaubt sind 2 %.",
+            "step": "Die Studie zählt für jeden Kubikmeter Meerwasser 0.095 kWh fürs Reinigen dazu. Bei 51 % Ausbeute sind das 0.095 / 0.51 = 0.19 kWh für jeden Kubikmeter Süsswasser. Sie werden von 4.0 abgezogen."
+          },
+          "exchanger": {
+            "title": "Anlage mit Drucktauscher: 2.09 kWh/m³",
+            "setting": "Wasser mit 34.4 g/L Salz bei 55.5 bar, der Druck des Rests wieder genutzt.",
+            "reads": "Dieselbe Studie nennt bei 50 % Ausbeute 2.28 kWh. Ohne die Reinigung des Meerwassers bleiben 2.09.",
+            "why": "Prüft den Gewinn durch den Drucktauscher, mit den Wirkungsgraden der Studie. Die Seite kommt auf 2.02. Auch die eigene Formel der Studie ergibt weniger, als sie angibt; warum, sagt sie nicht. Erlaubt sind 5 %.",
+            "step": "Die Studie zählt für jeden Kubikmeter Meerwasser 0.095 kWh fürs Reinigen dazu. Bei 50 % Ausbeute sind das 0.19 kWh für jeden Kubikmeter Süsswasser. Sie werden von 2.28 abgezogen."
+          }
+        }
+      }
+    }
+  }
+}

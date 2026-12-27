@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "elephantcall": {
+      "at": {
+        "savanna": "Atardecer en la sabana. Una elefanta llama, con un tono tan grave que una persona oye poco o nada. A kilómetros de allí, otra manada levanta las orejas.",
+        "set": "Usted extiende una capa de aire cálido sobre la llanura o la retira. Ve adónde va el sonido y hasta dónde se oye la llamada."
+      },
+      "view_savanna": "La sabana de perfil: a la izquierda llama un elefante, sus rayos de sonido van hacia la derecha, cuatro manadas están a entre 2 y 20 km",
+      "view_area": "La sabana desde arriba: el círculo en el que se oye la llamada y, a trazos, el del mediodía",
+      "view_chart": "Qué intensidad conserva la llamada entre 100 m y 30 km: al mediodía, en aire uniforme y de noche",
+      "scene": {
+        "heard": "Se oye hasta {{way}}",
+        "air": "A trazos: a 100 m, {{top}}. En el suelo: {{ground}}",
+        "area": "Se oye en {{area}}"
+      },
+      "play": {
+        "title": "Ponga una tapa de aire cálido",
+        "hint": "Compare el mediodía con una noche despejada. Luego haga la noche algo más ruidosa o la llamada más aguda.",
+        "noon": "Mediodía",
+        "night": "Noche despejada",
+        "caption": "Los rayos se ven marcados hasta donde se oye la llamada; su color indica si la capa los retiene o si escapan. Las alturas están dibujadas unas {{stretch}} veces más grandes que las distancias, por eso los rayos poco inclinados parecen empinados. Los elefantes son demasiado grandes.",
+        "area_caption": "Vista desde arriba, sin viento. El punto es el elefante que llama; el círculo a trazos muestra el mediodía.",
+        "warmer": "Aire a 100 m de altura más cálido en",
+        "warmer_hint": "En comparación con el aire del suelo. Un signo menos significa más fresco arriba, como en un día soleado. 1 K es una diferencia de un grado.",
+        "needs": "La llamada debe llegar con",
+        "needs_hint": "Para que la otra manada la distinga entre los ruidos del entorno. Los 47 dB del principio se eligieron para que el mediodía dé 2,5 km. Más significa un entorno más ruidoso o un oído peor.",
+        "pitch": "Frecuencia de la llamada",
+        "pitch_hint": "Se midieron llamadas de 14 a 35 Hz. 500 Hz están en la gama de la voz humana.",
+        "range": "Alcance",
+        "area": "Superficie en la que se oye",
+        "travel": "Tiempo que tarda en llegar allí",
+        "wave": "Longitud de onda",
+        "limit": "Retenido hasta este ángulo",
+        "fade": "Pérdida en la sombra sonora, a lo lejos",
+        "status": {
+          "shadow": "Arriba el aire es más fresco y el sonido se curva alejándose del suelo. En este modelo la llamada se oye hasta {{way}}.",
+          "even": "El aire tiene la misma temperatura en todas partes y nada curva el sonido. En este modelo la llamada se oye hasta {{way}}.",
+          "weak": "Arriba hay aire más cálido, pero a esta distancia aún no ayuda. En este modelo la llamada se oye hasta {{way}}.",
+          "lid": "El aire cálido de arriba retiene junto al suelo el sonido poco inclinado. En este modelo la llamada se oye hasta {{way}}, {{times}} veces la distancia del mediodía ({{noon}})."
+        }
+      },
+      "chart": {
+        "level": "Nivel sonoro (dB)",
+        "way": "Distancia (km)",
+        "noon": "Mediodía, 1 K más fresco arriba: {{way}}",
+        "even": "Igual de cálido en todas partes: {{way}}",
+        "night": "Noche, 3 K más cálido arriba: {{way}}"
+      },
+      "sweet": {
+        "answer": "¿Cómo se llaman entonces los elefantes a kilómetros de distancia? Fuerte, grave y, sobre todo, en una noche despejada. Una fuente da para la llamada más fuerte medida 117 dB a 1 m. El sonido grave no pierde casi nada en el aire. Y de noche una capa de aire más cálido cubre el aire frío del suelo.",
+        "lid": "Esa capa es el truco. Sin ella, el sonido se reparte hacia todos lados y hacia arriba, y cada vez que la distancia se duplica faltan 6 dB. Bajo ella, la parte poco inclinada se queda junto al suelo y solo se reparte hacia los lados. Entonces son 3 dB. Así, en este modelo los 2,5 km del mediodía pasan a 10 km de noche: cuatro veces más lejos y en unas 17 veces la superficie. Pero el nivel necesario se eligió para que el mediodía dé 2,5 km, y los 3 K son un supuesto. Con 50 dB en lugar de 47, la distancia sería solo 2,7 veces la del mediodía.",
+        "caption": "Su llamada en tres tipos de aire. A trazos, lo que necesita la otra manada; los puntos muestran hasta dónde alcanza. De noche, tras el primer kilómetro, la curva baja solo la mitad de rápido, siempre que la llamada sea grave.",
+        "noise": "A cambio, la noche es delicada. Si la llamada debe llegar solo 3 dB más fuerte, por ejemplo por los ruidos del entorno, los 10 km se reducen a 5,1 km. Al mediodía, 2,5 km pasan solo a 1,9 km.",
+        "bass": "¿Y por qué en los graves? Una llamada igual de fuerte de 500 Hz llegaría en este modelo a 2,5 km de noche y a 1,3 km al mediodía. El aire absorbe más los tonos agudos, y al mediodía las ondas graves se deslizan mejor junto al suelo hacia la sombra sonora. Aquí solo cuenta el camino: no se incluye lo bien que oye el oído cada tono.",
+        "real": "Que los elefantes respondan a una llamada está documentado hasta 2,5 km; a partir de ensayos se dedujeron al menos 4 km. También los especialistas han calculado los 10 km, no los han observado. Según un trabajo de 2018, ningún dato respaldaba que los elefantes ajusten sus llamadas al aire.",
+        "links": "Lo mismo sobre un lago y en el mar:"
+      },
+      "model": {
+        "intro": "El modelo toma una llanura de suelo duro, sin viento. El aire está a 15 °C en el suelo y su temperatura cambia de manera uniforme hasta los 100 m de altura. Hasta ahí llega la capa nocturna según un trabajo sobre elefantes.",
+        "even": "En aire uniforme el nivel baja con la distancia porque el sonido se reparte; a eso se suma lo que absorbe el aire. A 15 Hz son solo 0,005 dB por kilómetro, a 500 Hz 2,4 dB. De la llamada de 117 dB quedan así 47 dB a los 3,2 km.",
+        "bend": "El sonido va más rápido en el aire cálido y se curva hacia el lado más frío. De día el suelo está caliente y el aire de arriba es más fresco: el sonido se curva hacia arriba y en el suelo queda una sombra sonora. En noches despejadas el suelo enfría el aire más bajo y el sonido vuelve. En Namibia se halló que esa capa se forma antes de la puesta del sol y se deshace al amanecer.",
+        "limit": "Queda retenido lo que sale con menos inclinación que este ángulo. Con 3 K más a 100 m de altura son 5,8°, y eso es una décima parte del sonido. El más empinado de esos rayos vuelve al suelo a los 3,9 km.",
+        "gain": "Esa décima parte llena solo la capa y no todo el cielo. Por eso la llamada es tanto más fuerte que en aire uniforme; a 10 km son 10 dB. Deducido, no medido.",
+        "weak": "Cerca de quien llama, la capa aún no ayuda. Solo a partir de 1 km, más o menos, G es mayor que cero con 3 K; antes la página calcula como en aire uniforme.",
+        "sources": "En 1995 Michael Garstang y sus colegas calcularon con más detalle, con aire medido en Namibia. En su trabajo la llamada llega de noche a más del doble, y lo más lejos una o dos horas después de la puesta del sol, en noches despejadas, más bien frías y sin viento; entonces consideran probables más de 10 km. Según un segundo trabajo, la superficie crece y mengua en un día hasta diez veces. De ambos solo se ha leído aquí el resumen."
+      },
+      "computed": {
+        "intro": "Para la noche bastan las fórmulas de arriba. Al mediodía ningún rayo llega al suelo a lo lejos. Aun así no hay silencio: una onda se desliza junto al suelo hacia la sombra.",
+        "share": "Esta parte de la presión sonora sigue presente en la sombra, comparada con el aire uniforme. La suma recorre 80 términos; a lo lejos solo queda el primero y la llamada pierde lo mismo en cada kilómetro, unos 2,7 dB adicionales a 15 Hz y 1 K.",
+        "place": "Así de adentro en la sombra está la otra manada. La frecuencia va bajo la raíz cúbica: una llamada ocho veces más aguda se desvanece a lo lejos el doble de rápido.",
+        "range": "El alcance se busca: entre 1 m y 100 km el intervalo se parte por la mitad 60 veces, hasta que la llamada tiene justo el nivel que la otra manada necesita.",
+        "assumed": "Dos números son supuestos. Los 47 dB se eligieron para que el mediodía dé los 2,5 km documentados. Los 3 K de la noche son un valor redondo. Que de ahí salgan justo 10 km no confirma, pues, nada. A un elefante se le midió el oído: a 16 Hz necesitaba 65 dB. Con eso, el tono más grave solo se oiría a 400 m. ¿Oyen mejor los elefantes al aire libre, o perciben también tonos más agudos de la llamada? El modelo no lo dice.",
+        "waves": "Para un tono tan grave, los rayos son una imagen tosca: sus ondas miden 22,7 m y la capa tiene poco más de cuatro ondas de alto. Un cálculo con ondas en vez de rayos da, a 10 km y junto al suelo, 3 dB más que esta página.",
+        "left_out": "No están en el modelo: el suelo blando, los árboles y colinas, el viento, que lleva el sonido en un sentido y no en el otro, los remolinos, los armónicos de la llamada y que el aire cambia más cerca del suelo."
+      },
+      "symbols": {
+        "L": "nivel sonoro en el suelo a la distancia D",
+        "L1": "nivel de la llamada a 1 m, 117 dB",
+        "D": "distancia al elefante que llama",
+        "D1": "distancia a la que se mide la llamada, 1 m",
+        "theta": "mayor ángulo con el suelo que retiene la capa",
+        "H": "altura de la capa, 100 m",
+        "R": "radio con el que el aire curva un rayo poco inclinado",
+        "W": "parte de la presión sonora que queda en la sombra",
+        "a": "lo que absorbe el aire en cada metro",
+        "c0": "velocidad del sonido en el suelo",
+        "cH": "velocidad del sonido a 100 m de altura",
+        "G": "cuánto más fuerte que en aire uniforme",
+        "x": "cuán adentro en la sombra, sin unidad",
+        "zn": "números fijos, los ceros de la derivada de la función de Airy sin signo: 1,019, 3,248, etc.",
+        "i": "la unidad imaginaria, i² = −1",
+        "f": "frecuencia de la llamada"
+      }
+    },
+    "checks": {
+      "cases": {
+        "elephantcall": {
+          "ear": {
+            "title": "El oído medido: 398 m",
+            "setting": "Aire igual de cálido en todas partes, una llamada de 16 Hz, y la manada necesita 65 dB.",
+            "reads": "El alcance.",
+            "why": "Comprueba cómo se reparte el sonido en aire uniforme: 6 dB menos en cada duplicación. Los 65 dB son el umbral de audición del único elefante cuyo oído se midió."
+          },
+          "fade": {
+            "title": "Pérdida en la sombra: 11,9 dB por kilómetro",
+            "setting": "A 100 m de altura 1,69 K más fresco, un tono de 500 Hz. La velocidad del sonido baja entonces 0,01 m/s por cada metro de altura.",
+            "reads": "La pérdida en la sombra sonora, a lo lejos.",
+            "why": "Comprueba la onda que se desliza junto al suelo con un informe de 1955. Da 44 dB por milla sobre suelo blando y 2,3 veces menos sobre suelo duro. Su propio ejemplo para suelo duro, 12,5 dB, no concuerda; su tabla de medidas sí."
+          },
+          "top": {
+            "title": "El rayo retenido más empinado: 100 m de altura",
+            "setting": "A 100 m de altura 3 K más cálido. El rayo sale a 5,8°.",
+            "reads": "La altura máxima del rayo, a los 1,97 km.",
+            "why": "Comprueba los arcos dibujados con la ley de la refracción: el rayo límite debe volver justo en el borde superior de la capa.",
+            "step": "La velocidad del sonido crece de 340,28 a 342,04 m/s en 100 m. El radio es 340,28 · 100 / 1,767 = 19 260 m. El coseno del ángulo es 340,28 / 342,04, así que R dividido por el coseno es exactamente 100 m más largo que R."
+          },
+          "night": {
+            "title": "Noche, a 10 km: 47,1 dB",
+            "setting": "A 100 m de altura 3 K más cálido, una llamada de 15 Hz.",
+            "reads": "El nivel sonoro en el suelo a 10 km.",
+            "why": "Comprueba lo que aporta la capa. En la fuente todo el sonido se queda en la capa; aquí solo la parte que sale con poca inclinación.",
+            "step": "10 km son 80 dB menos que 1 m; quedan 37 dB. El seno de 5,83° es 0,1015. Por 10 000 m entre 100 m da 10,15, es decir, 10,1 dB más."
+          },
+          "noon": {
+            "title": "Mediodía, a 10 km: 20,6 dB",
+            "setting": "A 100 m de altura 1 K más fresco, una llamada de 15 Hz.",
+            "reads": "El nivel sonoro en el suelo a 10 km.",
+            "why": "Comprueba la suma de las ondas que se deslizan con tres ceros de tablas en lugar de los 80 de la página.",
+            "step": "El radio es 57 580 m, con lo que x = 3,47. La raíz de πx es 3,30, la suma 0,046, así que W = 0,152. Son 16,4 dB menos que los 37 dB en aire uniforme."
+          }
+        }
+      },
+      "symbols": {
+        "elephantcall_L": "nivel sonoro en el suelo a la distancia D",
+        "elephantcall_L1": "nivel de la llamada a 1 m, 117 dB",
+        "elephantcall_D": "distancia al elefante que llama",
+        "elephantcall_D1": "distancia a la que se mide la llamada, 1 m",
+        "elephantcall_theta": "mayor ángulo con el suelo que retiene la capa",
+        "elephantcall_H": "altura de la capa, 100 m",
+        "elephantcall_R": "radio con el que el aire curva un rayo poco inclinado",
+        "elephantcall_W": "parte de la presión sonora que queda en la sombra",
+        "elephantcall_b": "pérdida en la sombra sobre suelo duro",
+        "elephantcall_bs": "pérdida en la sombra sobre suelo blando"
+      }
+    }
+  }
+}

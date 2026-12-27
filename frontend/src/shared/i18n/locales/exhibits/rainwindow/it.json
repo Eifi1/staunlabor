@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "rainwindow": {
+      "at": {
+        "pane": "Una finestra sotto la pioggia. Dappertutto ci sono gocce piccole che non si muovono. Poi una più grande si stacca, scorre giù e porta con sé tutte quelle che trova sul suo cammino.",
+        "you": "Lei decide quanto è grande la goccia in alto, di che cosa è fatta la lastra e quanto è inclinata. La goccia resta o scorre? E quanto va veloce in fondo?"
+      },
+      "view_scene": "A sinistra la lastra di fronte con una goccia grande e molte piccole, a destra quella grande di lato",
+      "view_forces": "Peso e tenuta di una goccia secondo il suo diametro",
+      "view_run": "Velocità di una goccia che scorre lungo il suo cammino, con nessuna, quattro e otto gocce piccole su ogni centimetro quadrato",
+      "scene": {
+        "side": "di lato",
+        "stays": "resta"
+      },
+      "play": {
+        "title": "Alla finestra",
+        "hint": "Il pulsante di avvio lascia andare la goccia se è abbastanza grande. Le corse sotto i 3 s sono rallentate a 3 s.",
+        "surface": "Lastra",
+        "surfaces": {
+          "glass": "Vetro",
+          "acrylic": "Acrilico",
+          "teflon": "Teflon"
+        },
+        "enough": "Appena troppo grande",
+        "caption": "A sinistra 15 cm di cammino sulla lastra vista di fronte; la posizione delle gocce piccole è inventata, il loro numero è giusto in media. A destra la goccia di lato, poco più di cinque volte più grande, con gli angoli al bordo superiore e a quello inferiore. La freccia mostra solo dove tira il peso.",
+        "at": "Tempo dalla partenza",
+        "at_hint": "Sceglie una singola immagine della corsa.",
+        "drop": "Diametro della goccia",
+        "drop_hint": "Come palla nell’aria, prima di posarsi. Sulla lastra diventa più piatta e, su vetro e acrilico, anche più larga.",
+        "tilt": "Inclinazione della lastra",
+        "tilt_hint": "90° è una finestra verticale, 10° un lucernario quasi piatto.",
+        "crowd": "Gocce piccole",
+        "crowd_hint": "Quante gocce di 1 mm stanno su ogni centimetro quadrato. Da sole restano su tutte le lastre che si possono scegliere qui.",
+        "tiles": "In cifre",
+        "critical_tile": "La più grande che resta",
+        "critical_note": "diametro come palla",
+        "critical_width_tile": "Larghezza di quella",
+        "volume_tile": "Acqua nella goccia",
+        "width_tile": "Larghezza sulla lastra",
+        "height_tile": "Altezza sulla lastra",
+        "least_tilt_tile": "Scorre a partire da",
+        "least_tilt_note": "resta anche in verticale",
+        "steady_tile": "Velocità senza altre",
+        "steady_note": "una volta stabilizzata",
+        "stays_note": "la goccia resta",
+        "end_width_tile": "Larghezza alla fine",
+        "swallowed_tile": "Gocce raccolte",
+        "status": {
+          "stays": "La goccia resta: il suo peso la tira giù lungo la lastra con {{weight}} µN, il suo bordo può trattenere fino a {{hold}} µN.",
+          "runs": "La goccia scorre: il suo peso la tira giù lungo la lastra con {{weight}} µN, il suo bordo può trattenere solo {{hold}} µN.",
+          "foot": "Dopo {{s}} s è 15 cm più in basso e va a {{speed}} cm/s. Con le gocce raccolte contiene tanta acqua quanta una di {{mm}} mm.",
+          "foot_alone": "Dopo {{s}} s è 15 cm più in basso e va a {{speed}} cm/s.",
+          "slow": "Striscia: dopo 10 s non ha ancora percorso i 15 cm.",
+          "too_fast": "Oltre 0,7 m/s l’attrito non è stato misurato; questa velocità è solo un’estrapolazione."
+        }
+      },
+      "forces": {
+        "stays": "resta",
+        "weight": "peso",
+        "hold": "tenuta",
+        "force": "Forza (µN)",
+        "size": "Diametro della goccia (mm)",
+        "caption": "Il peso lungo la lastra e la massima tenuta del bordo. Dove le linee si incrociano c’è la goccia più grande che resta. Tratteggiata la sua goccia; se è più del doppio di quella, sta fuori dall’immagine."
+      },
+      "run": {
+        "speed": "Velocità (cm/s)",
+        "way": "Cammino (cm)",
+        "caption": "Una goccia di 2,5 mm su vetro verticale. Il numero a destra dice quante gocce piccole stanno su ogni centimetro quadrato del suo cammino."
+      },
+      "sweet": {
+        "cube": "Essere piccoli aiuta a reggersi. Una goccia grande il doppio pesa otto volte tanto, ma il suo bordo è largo solo il doppio. Sul vetro verticale di questo modello una goccia di 1 mm tira con meno di un quarto di ciò che il suo bordo può trattenere. A 2,08 mm le due forze sono uguali, e a 4 mm il peso è 3,7 volte la tenuta.",
+        "difference": "La tenuta non viene solo dal fatto che l’acqua si attacca, ma da una differenza: in basso la goccia si gonfia e sta ripida, in alto si allunga e si appiattisce. Il bordo si sposta solo quando in basso è raggiunto un angolo limite e in alto l’altro. Se i due angoli fossero uguali, in questo modello scorrerebbe anche la goccia più piccola.",
+        "snowball": "Una volta che scorre, cresce con ogni goccia che incontra, e così va più veloce. Da sola, una goccia di 2,5 mm arriverebbe a 2,1 cm/s. Con quattro gocce piccole su ogni centimetro quadrato è a 12,2 cm/s dopo 15 cm, con otto a 21,1 cm/s.",
+        "to_raindrop": "Come arriva la goccia alla finestra:"
+      },
+      "model": {
+        "edges": "Il bordo di una goccia d’acqua tocca la lastra con un angolo, misurato attraverso l’acqua. Su una superficie reale questo angolo non è fisso. Il bordo avanza solo quando è più ripido dell’angolo di avanzamento, e si ritira solo quando è più piatto dell’angolo di arretramento. In mezzo è ancorato. Somiglia all’attrito statico.",
+        "hold": "È il massimo che il bordo può trattenere: tensione superficiale per larghezza per la differenza dei due coseni. Il fattore k riassume che l’angolo cambia a poco a poco intorno alla goccia; 24/π³ è 0,77 e viene da ElSherbini e Jacobi.",
+        "surfaces": "Sono stati misurati 36,1° e 11,6° sul vetro, 70,7° e 25,2° sull’acrilico (Aouad e altri), 122° e 110° sul teflon (Li e altri, 2023). Sul teflon l’acqua forma perle e i due angoli sono vicini. Sull’acrilico sono molto distanti.",
+        "cap": "Il modello prende la goccia come un pezzo di palla che poggia con la media dei due angoli. Così la sua acqua dipende solo dalla larghezza. Sul vetro una goccia di 2 mm è larga 4,6 mm e alta 0,5 mm.",
+        "balance": "Sopra, il limite: la parte del peso che tira giù lungo la lastra è proprio uguale alla tenuta. Sotto, la larghezza che ne segue. Su una lastra più piatta la goccia può essere più grande.",
+        "sizes": "Sul vetro verticale questo dà un diametro di 2,08 mm, sull’acrilico 3,33 mm, sul teflon 1,40 mm. Non è esatto: già gli errori di misura dei due angoli sul vetro ammettono da 1,7 a 2,4 mm, e Li e altri trovarono il fattore k tra 0,43 e 1,46, secondo il liquido e la superficie.",
+        "friction": "Quando la goccia scorre, si aggiunge un attrito che cresce con la velocità. Così Li e altri descrissero le loro misure su gocce in moto fino a 0,7 m/s. Per la parte fissa il modello prende la tenuta di sopra.",
+        "borrowed": "Il numero β è stato misurato per il teflon: 63. Per vetro e acrilico non si è trovata alcuna misura. Qui il vetro prende in prestito il 216 ± 92 di un wafer di silicio con la sua pelle di ossido, l’acrilico il 104 ± 7 del polistirolo. Quando una goccia si stacca non dipende da questo; quanto diventa veloce, sì.",
+        "sweep": "Lungo il cammino la goccia inghiotte tutta l’acqua di una striscia larga quanto lei. Perciò il quadrato della sua larghezza cresce in modo uniforme con il cammino.",
+        "real": "Una finestra reale è più varia. Una goccia che scorre perde acqua nella sua scia, perciò non cresce all’infinito. Le gocce pesanti sono più lunghe e più piatte di un pezzo di palla. Anche lo sporco ancora il bordo, e una goccia segue spesso la scia di una precedente.",
+        "to_coffeering": "Che cos’altro può fare un bordo ancorato:"
+      },
+      "computed": {
+        "intro": "Due grandezze cambiano nel tempo: il cammino e la velocità. La larghezza e l’acqua della goccia seguono dal cammino.",
+        "motion": "Il peso spinge, la tenuta e l’attrito frenano. Anche l’ultima parte frena: le gocce raccolte erano ferme e devono prima essere messe in moto.",
+        "solved": "Si risolve con il metodo classico di Runge-Kutta in passi di 2 ms finché la goccia ha percorso 15 cm, ma al massimo per 10 s.",
+        "left_out": "Sono tralasciati: l’acqua nella scia, la forma allungata delle gocce pesanti e veloci, il fatto che gli angoli cambiano con la velocità, lo sporco e le vecchie scie, il vento, l’impatto e l’evaporazione. L’acqua ha qui 998 kg/m³, una tensione superficiale di 0,072 N/m e una viscosità di 0,92 mPa·s."
+      },
+      "symbols": {
+        "H": "massima tenuta del bordo",
+        "k": "fattore di forma, 24/π³",
+        "gamma": "tensione superficiale dell’acqua",
+        "w": "larghezza della goccia sulla lastra",
+        "front": "angolo di avanzamento, al bordo inferiore",
+        "back": "angolo di arretramento, al bordo superiore",
+        "V": "volume della goccia",
+        "f": "volume di una goccia di larghezza 1",
+        "theta": "media dei due angoli",
+        "rho": "densità dell’acqua",
+        "g": "accelerazione di gravità",
+        "alpha": "inclinazione della lastra",
+        "F": "forza che frena la goccia in moto",
+        "beta": "numero di attrito della coppia acqua e superficie",
+        "eta": "viscosità dell’acqua",
+        "U": "velocità della goccia",
+        "s": "acqua delle gocce piccole per superficie, come spessore di uno strato",
+        "y": "cammino giù per la lastra",
+        "w0": "larghezza all’inizio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rainwindow_H": "massima tenuta del bordo",
+        "rainwindow_gamma": "tensione superficiale dell’acqua",
+        "rainwindow_w": "larghezza della goccia sulla lastra",
+        "rainwindow_front": "angolo di avanzamento, al bordo inferiore",
+        "rainwindow_back": "angolo di arretramento, al bordo superiore",
+        "rainwindow_V": "volume della goccia",
+        "rainwindow_f": "volume di una goccia di larghezza 1",
+        "rainwindow_theta": "media dei due angoli",
+        "rainwindow_rho": "densità dell’acqua",
+        "rainwindow_g": "accelerazione di gravità",
+        "rainwindow_alpha": "inclinazione della lastra",
+        "rainwindow_beta": "numero di attrito della coppia acqua e superficie",
+        "rainwindow_eta": "viscosità dell’acqua",
+        "rainwindow_U": "velocità della goccia",
+        "rainwindow_s": "acqua delle gocce piccole per superficie, come spessore di uno strato",
+        "rainwindow_y": "cammino giù per la lastra",
+        "rainwindow_w0": "larghezza all’inizio",
+        "rainwindow_r": "raggio della palla di cui la goccia è un pezzo"
+      },
+      "cases": {
+        "rainwindow": {
+          "dussan": {
+            "title": "La goccia più grande sul teflon",
+            "setting": "Lastra di teflon, il resto come all’apertura della pagina.",
+            "reads": "Per piccole differenze dei due angoli c’è una formula di Dussan, qui con gli angoli dell’acqua sul teflon.",
+            "why": "Verifica la goccia che resta a malapena con una formula ricavata in altro modo. Dà 1,53 mm, la pagina 1,40 mm; è ammesso il 12 %. Vale fino a circa 10° di differenza, qui sono 12°."
+          },
+          "friction": {
+            "title": "La tenuta sul teflon, da gocce in corsa",
+            "setting": "Lastra di teflon, diametro 3,86 mm, inclinazione 10°, nessuna goccia piccola.",
+            "reads": "Gocce d’acqua di 30 mg sul teflon: angolo di avanzamento 122°, di arretramento 110°, tenuta per larghezza 8,0 ± 1 mN/m, estrapolata a velocità zero dall’attrito di gocce in corsa.",
+            "why": "Verifica la tenuta a riposo con una misura su gocce in corsa. La pagina arriva a 10,5 mN/m, il 31 % di troppo; è ammesso il 35 %. La ragione è il fattore di forma: qui dalla misura risulta 0,59, la pagina prende ovunque 0,77."
+          },
+          "width": {
+            "title": "Quanto si allargano 2 mm",
+            "setting": "Tutto come all’apertura della pagina.",
+            "reads": "Il volume di una calotta sferica segue dal raggio della palla e dall’angolo al bordo.",
+            "why": "Verifica la larghezza della goccia sul vetro.",
+            "step": "L’angolo è la media di 36,1° e 11,6°, cioè 23,85°. L’acqua di una palla di 2 mm, 4,19 µl, forma così una calotta larga 4,63 mm."
+          },
+          "tilt": {
+            "title": "L’inclinazione minima",
+            "setting": "Lastra di teflon, diametro 3,86 mm, inclinazione 10°, nessuna goccia piccola.",
+            "reads": "La tenuta è k·γ·w per la differenza dei due coseni, con k = 24/π³.",
+            "why": "Verifica da quale inclinazione scorre una goccia di 30 mg. Nella misura tali gocce scorrevano a 10°.",
+            "step": "Per ogni metro di larghezza la goccia pesa 79,1 mN ed è trattenuta da 10,5 mN. Il seno dell’inclinazione è il loro rapporto, cioè 7,6°."
+          },
+          "steady": {
+            "title": "La velocità a 10°",
+            "setting": "Lastra di teflon, diametro 3,86 mm, inclinazione 10°, nessuna goccia piccola.",
+            "reads": "L’attrito delle gocce in moto si descrive fino a 0,7 m/s come una parte fissa più β·w·η·U.",
+            "why": "Verifica la velocità a cui la goccia si stabilizza.",
+            "step": "Per ogni metro di larghezza il peso tira con 13,7 mN, di cui la tenuta prende 10,5 mN. Il resto, diviso per 63 · 0,92 mPa·s, fa 5,6 cm/s."
+          },
+          "sweep": {
+            "title": "Cresciuta dopo 15 cm",
+            "setting": "Diametro 2,5 mm, il resto come all’apertura della pagina.",
+            "reads": "Una goccia che scende raccoglie le più piccole sul suo cammino e cresce in fretta.",
+            "why": "Verifica la larghezza della goccia alla fine del suo cammino.",
+            "step": "Quattro gocce di 1 mm su ogni centimetro quadrato sono uno strato di 0,021 mm. La striscia è larga quanto la goccia; così 5,8 mm di larghezza diventano 9,1 mm."
+          }
+        }
+      }
+    }
+  }
+}

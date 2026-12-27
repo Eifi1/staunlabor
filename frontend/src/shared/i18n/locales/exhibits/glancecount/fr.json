@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "glancecount": {
+      "view_card": "Une carte avec des points et, à côté, vos réponses selon le nombre montré",
+      "view_answers": "Combien de fois le modèle donne chaque nombre quand autant de points sont montrés",
+      "view_shares": "Combien de fois chaque nombre est donné exactement : dans le modèle et mesuré",
+      "view_cost": "Ce que chaque nombre de 1 à 15 coûte en information et ce que fournit un coup d’œil",
+      "percent": "{{pct}} %",
+      "chart": {
+        "answers": "Réponses du modèle, en %",
+        "named": "nombre donné",
+        "exact": "Réponses exactes, en %",
+        "dots": "points sur la carte",
+        "model": "Modèle avec vos réglages",
+        "people": "Mesuré, 120 personnes",
+        "bits": "Information nécessaire, en bits",
+        "budget": "Un coup d’œil fournit {{bits}} bits"
+      },
+      "at": {
+        "card": "Des points apparaissent sur une carte pendant 0,2 seconde, puis un motif les recouvre. Dites combien il y en avait. On a à peine le temps de compter. Il y en a de 1 à 15, chaque nombre aussi souvent.",
+        "private": "Vos réponses restent sur cette page : rien n’est enregistré, rien n’est envoyé. C’est une expérience, pas un test de votre personne.",
+        "flash": "La carte n’apparaît que lorsque vous commencez, au plus une fois par seconde, et vous pouvez arrêter à tout moment. Le modèle au-dessous ne clignote pas."
+      },
+      "run": {
+        "title": "Combien y avait-il de points ?",
+        "hint": "Regardez la croix. Après chaque carte, touchez le nombre. Les points sont ensuite montrés une nouvelle fois.",
+        "start": "C’est parti",
+        "stop": "Arrêter",
+        "wipe": "Effacer les réponses",
+        "count": "Cartes par série",
+        "pad": "Réponses de 1 à 20",
+        "progress": "Carte {{n}} sur {{all}}",
+        "said": "Dit",
+        "shown": "Montré",
+        "caption": "Chaque cercle est une réponse. Sur la ligne pointillée, elle était exacte. Pour comparer, nous avons compté les données ouvertes d’une étude : 120 personnes, qui voyaient les points de 0,16 à 0,64 seconde, ont répondu exactement dans 93 % des cas avec 1 à 4 points et dans 30 % avec 5 à 15.",
+        "status": {
+          "idle": "Prêt. Chaque carte montre de 1 à 15 points.",
+          "lead": "Regardez la croix.",
+          "dropped": "L’écran a montré les points trop longtemps. Cette carte ne compte pas, une autre arrive.",
+          "look": "Combien ?",
+          "answer": "Combien y en avait-il ? N’hésitez pas, estimez.",
+          "right": "Exactement : {{shown}}.",
+          "wrong": "Il y en avait {{shown}}, vous avez dit {{said}}.",
+          "few": "C’est encore trop peu de cartes pour conclure. Faites une série entière.",
+          "found": "De 1 à 4 points : {{few_right}} sur {{few_all}} exactes. De 5 à 15 points : {{many_right}} sur {{many_all}} exactes, avec un écart moyen de {{off}} %. Les séries suivantes s’ajoutent."
+        }
+      },
+      "play": {
+        "title": "Un coup d’œil au budget limité",
+        "hint": "Le modèle ne reçoit que peu d’information par coup d’œil. Réglez ce qu’il voit.",
+        "shown": "Points sur la carte",
+        "time": "Durée",
+        "time_hint": "Jusqu’à la limite du coup d’œil, chaque milliseconde apporte quelque chose ; ensuite, plus rien.",
+        "most_bits": "Limite d’un coup d’œil",
+        "most_bits_hint": "Un bit est la réponse à une question par oui ou non. Estimé par des expériences : 4,2 en moyenne, de 2,8 à 5,7 selon les personnes.",
+        "exact_tile": "Réponse exacte",
+        "mean_tile": "Réponse moyenne",
+        "spread_tile": "Dispersion, part du nombre",
+        "glance_tile": "Exact 9 fois sur 10, jusqu’à",
+        "caption_answers": "Combien de fois le modèle donne chaque nombre. En couleur vive, le bon.",
+        "caption_shares": "Le gros point est votre réglage. Les cercles sont mesurés, à 0,16 seconde et plus.",
+        "status": {
+          "sure": "Le coup d’œil fournit {{bits}} bits, le nombre exact en demande {{need}}. Le modèle le donne toujours.",
+          "mostly": "Le coup d’œil fournit {{bits}} bits, le nombre exact en demanderait {{need}}. Le modèle le donne le plus souvent, dans {{exact}} % des cas.",
+          "estimate": "Le coup d’œil fournit {{bits}} bits, le nombre exact en demanderait {{need}}. Le modèle estime et tombe juste dans {{exact}} % des cas."
+        }
+      },
+      "model": {
+        "intro": "En 2020, Samuel Cheyette et Steven Piantadosi ont présenté un modèle où le quatre n’apparaît nulle part. Il découle de trois hypothèses.",
+        "prior": "Première hypothèse : on rencontre les petits nombres bien plus souvent que les grands, le sept environ 49 fois moins que le un.",
+        "budget": "Deuxième hypothèse : un coup d’œil ne fournit qu’une information limitée. Elle croît avec la durée jusqu’à une limite.",
+        "bound": "La réponse ne peut s’écarter que d’autant de ce qu’on dirait sans regarder. Cela se mesure en bits.",
+        "best": "Troisième hypothèse : parmi toutes les réponses permises, le modèle prend celles qui se trompent le moins en moyenne. Plus il y a de bits, plus β est grand et plus la dispersion est étroite.",
+        "numbers": "Avec 4,2 bits, le modèle donne toujours exactement un, deux et trois, quatre dans 92 % des cas, cinq dans 74 % et sept dans 40 %.",
+        "time": "Après 40 ms, il n’y a que 1,9 bit, et seul le un est sûr. Après 87 ms, la limite est atteinte. Les gens réagissent plus graduellement à la durée, écrivent les auteurs eux-mêmes.",
+        "open": "La question n’est pas tranchée. Susannah Revkin et ses collègues ont conclu en 2008 qu’il existe un système propre aux petits nombres : si seul le rapport comptait, 10, 20 et 30 seraient aussi faciles à nommer que 1, 2 et 3. Ils ne l’étaient pas. Le modèle présenté ici se contente d’un seul système, car ce qui est rare y coûte plus."
+      },
+      "computed": {
+        "solved": "La page calcule avec les nombres de 1 à 100. Elle trouve β en coupant un intervalle en deux 60 fois, jusqu’à ce que l’information soit exactement épuisée.",
+        "fitted": "Les auteurs ont ajusté les 4,2 bits et les 48,6 bits par seconde aux réponses de 100 personnes. Nous avons compté les cercles de l’image dans leurs données ouvertes : 120 personnes qui ont répondu à toutes les cartes. L’étude a écarté les dix personnes ayant la plus grande erreur ; ce décompte, non. Le modèle s’en écarte en moyenne de 4,4 points de pourcentage. Ce n’est pas une preuve indépendante, c’est la même expérience.",
+        "scatter": "Au-delà de quatre, les réponses du modèle se dispersent un peu plus vite que le nombre ne grandit : de 10 % du nombre à 5 points, de 18 % à 10 et de 23 % à 15.",
+        "left_out": "Il manque l’inattention, l’entraînement et les différences entre personnes. Les motifs familiers manquent aussi : on reconnaît le six d’un dé sans compter. Et la page vous dit le nombre après chaque carte, ce que l’étude ne faisait pas."
+      },
+      "sweet": {
+        "answer": "Environ quatre. Jusque-là, on donne presque toujours le bon nombre sans compter. Au-delà, on estime, et d’autant plus grossièrement qu’il y en a beaucoup.",
+        "why": "Dans ce modèle, chaque nombre coûte de l’information, et les nombres rares coûtent plus. Le un demande 0,7 bit, le trois 3,9, le quatre 4,7, le sept 6,3. Un coup d’œil en fournit 4,2. C’est assez pour trois, et presque pour quatre.",
+        "caption": "Barres pleines : ce que couvre le coup d’œil. Parties pâles : ce qui manque pour le nombre exact.",
+        "cost": "Voilà l’information que demande le nombre exact n. Chaque doublement coûte deux bits de plus.",
+        "people": "Le budget n’est pas le même pour tous. On a estimé de 2,8 à 5,7 bits : dans le modèle, c’est assez pour deux, ou pour cinq et presque pour six.",
+        "weber": "Avec les poids aussi, l’incertitude croît avec la grandeur :",
+        "guess": "Et quand il y en a des centaines :"
+      },
+      "symbols": {
+        "P": "fréquence à laquelle on rencontre le nombre k, en proportion",
+        "Z": "somme de tous les 1/k² pour k de 1 à 100, 1,635",
+        "k": "nombre donné",
+        "I": "information d’un coup d’œil",
+        "B": "limite d’un coup d’œil, 4,2 bits",
+        "R": "débit, 48,6 bits par seconde",
+        "t": "durée pendant laquelle on voit les points",
+        "Q": "fréquence à laquelle on dit le nombre k pour n points, en proportion",
+        "n": "points sur la carte",
+        "beta": "force avec laquelle les réponses sont attirées vers n",
+        "K": "information que demande le nombre exact n"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glancecount": {
+          "group": {
+            "title": "En moyenne, le coup d’œil va jusqu’à quatre",
+            "setting": "4 points, 4,2 bits.",
+            "reads": "Quatre est le plus grand nombre donné exactement au moins neuf fois sur dix.",
+            "why": "Vérifie si l’information estimée mène à la limite qu’indique l’étude. Le seuil de neuf sur dix est notre lecture."
+          },
+          "least": {
+            "title": "Avec le plus petit budget, il va jusqu’à deux",
+            "setting": "2 points, 2,8 bits.",
+            "reads": "Deux est ici le plus grand nombre donné exactement au moins neuf fois sur dix.",
+            "why": "Vérifie la même limite pour la personne dont l’information estimée est la plus faible."
+          },
+          "four": {
+            "title": "Quatre points : presque sans erreur",
+            "setting": "4 points, 4,2 bits.",
+            "reads": "La part de réponses exactes à quatre points.",
+            "why": "Compare avec un autre laboratoire, où il n’y avait pratiquement pas d’erreur jusqu’à quatre. Le modèle ne tombe juste que dans 92 % des cas : 8 % de moins, 10 sont permis."
+          },
+          "seven": {
+            "title": "Le sept est 49 fois plus rare",
+            "setting": "7 points.",
+            "reads": "Combien de fois plus souvent on rencontre le un que le sept.",
+            "why": "Vérifie l’hypothèse sur les fréquences, recalculée à partir des bits que coûtent un et sept."
+          },
+          "spread": {
+            "title": "Dispersion au-delà de quatre : 17 %",
+            "setting": "4,2 bits, moyenne de 5 à 15 points. Réglé ici : 10.",
+            "reads": "La dispersion des réponses en part du nombre, en moyenne.",
+            "why": "Vérifie à quel point le modèle estime grossièrement. Il donne 0,175, soit 3 % de plus que l’étude ; 5 % sont permis, car elle ne dit pas sur quels nombres porte sa moyenne."
+          },
+          "by_hand": {
+            "title": "Recalculé : cinq points",
+            "setting": "5 points, 4,2 bits.",
+            "reads": "La part de réponses exactes à cinq points.",
+            "why": "Vérifie si la page résout correctement les équations de l’étude.",
+            "step": "Les fréquences 1/k² de 1 à 100 deviennent des proportions, puis sont pondérées par e puissance −β(5 − k)². β est cherché par la méthode de la sécante et non par moitiés, jusqu’à ce que la somme donne 4,2 bits. Alors 0,737 des réponses tombent sur cinq."
+          }
+        }
+      },
+      "symbols": {
+        "glancecount_G": "plus grand nombre donné exactement au moins neuf fois sur dix",
+        "glancecount_I": "information d’un coup d’œil, en bits",
+        "glancecount_Q": "fréquence à laquelle on dit le nombre k pour n points, en proportion",
+        "glancecount_P": "fréquence à laquelle on rencontre le nombre k, en proportion",
+        "glancecount_n": "points sur la carte",
+        "glancecount_k": "nombre donné",
+        "glancecount_beta": "force avec laquelle les réponses sont attirées vers le nombre montré",
+        "glancecount_s": "dispersion des réponses à n points (écart-type)"
+      }
+    }
+  }
+}

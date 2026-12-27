@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "despin": {
+      "at": {
+        "spin": "Letzte Raketenstufen drehen sich im Flug oft wie ein Kreisel, damit sie die Richtung halten. Danach dreht sich auch der Satellit an ihrer Spitze, und oft schneller, als er es brauchen kann.",
+        "weights": "Eine einfache Bremse kommt ohne Düsen und ohne Treibstoff aus: Um den Satelliten sind zwei Schnüre gewickelt, und an jeder hängt ein Gewicht. Lässt man die Gewichte los, fliegen sie nach aussen, die Schnüre wickeln sich ab, und am Schluss haken sie aus. Unter Raumfahrtingenieuren heisst das Jo-Jo.",
+        "you": "Hier bestimmen Sie die Länge der Schnüre. Am Anfang sind es 3 m, und der Satellit dreht sich danach langsam weiter. Welche Länge hält ihn an? Und braucht es eine andere, wenn er sich doppelt so schnell dreht?"
+      },
+      "view_scene": "Der Satellit von vorn mit zwei Gewichten an Schnüren; daneben der Satellit vergrössert, seine Drehzahl und die Länge der freien Schnur",
+      "view_spin": "Die Drehzahl des Satelliten vom Loslassen bis kurz nach dem Aushaken",
+      "view_cords": "Die Drehzahl, die am Ende bleibt, je nach Länge der Schnüre, für drei Drehzahlen am Anfang",
+      "play": {
+        "title": "Halten Sie den Satelliten an",
+        "hint": "Die Gewichte sind am Anfang am Satelliten festgemacht und werden beim Start losgelassen. Jede Änderung wickelt die Schnüre wieder auf. Ein Minus vor der Drehzahl heisst: rückwärts.",
+        "rpm_unit": "U/min",
+        "scene_spin": "Drehzahl des Satelliten",
+        "scene_free": "Freie Länge jeder Schnur",
+        "scene_slower": "{{times}}-mal langsamer gezeigt",
+        "scene_real": "In Echtzeit gezeigt",
+        "to_end": "Bis zum Aushaken",
+        "set_stop": "Schnüre passend machen",
+        "caption": "Links stimmen Satellit und Schnüre im Verhältnis, nur die Gewichte sind grösser gezeichnet, als sie sind. Rechts der Satellit vergrössert, mit dem Rest der aufgewickelten Schnüre.",
+        "cord": "Länge jeder Schnur",
+        "cord_hint": "Zu kurz, und der Satellit dreht sich weiter. Zu lang, und er dreht sich am Ende rückwärts.",
+        "spin": "Drehzahl am Anfang",
+        "spin_hint": "Schneller heisst: Alles läuft schneller ab. Die passende Schnurlänge ändert sich nicht.",
+        "weight": "Jedes der zwei Gewichte",
+        "weight_hint": "Schwerere Gewichte brauchen kürzere Schnüre.",
+        "inertia": "Trägheitsmoment des Satelliten",
+        "inertia_hint": "Wie schwer sich der Satellit drehen und anhalten lässt. Es wächst mit seiner Masse und damit, wie weit aussen sie sitzt.",
+        "radius": "Halbmesser des Satelliten",
+        "radius_hint": "So weit von der Achse sind die Schnüre aufgewickelt.",
+        "stop_tile": "Schnur, die anhält",
+        "left_tile": "Drehzahl am Ende",
+        "unwound_tile": "Drehzahl, wenn die Schnüre ganz abgewickelt sind",
+        "release_tile": "Zeit bis zum Aushaken",
+        "speed_tile": "Tempo der Gewichte am Ende",
+        "momentum_tile": "Drehimpuls in den Gewichten",
+        "energy_tile": "Energie in den Gewichten",
+        "windings_tile": "Windungen jeder Schnur",
+        "status": {
+          "wound": "Die Schnüre sind aufgewickelt, der Satellit dreht sich mit {{now}} U/min.",
+          "unwinding": "Von jeder Schnur sind {{free}} m frei. Drehzahl des Satelliten: {{now}} U/min.",
+          "swinging": "Die Schnüre sind abgewickelt und schwenken nach aussen. Drehzahl des Satelliten: {{now}} U/min.",
+          "still": "Die Schnüre sind ausgehakt, und der Satellit steht still.",
+          "onward": "Die Schnüre sind ausgehakt, und der Satellit dreht sich mit {{left}} U/min weiter. Zum Anhalten waren sie zu kurz.",
+          "backwards": "Die Schnüre sind ausgehakt, und der Satellit dreht sich mit {{left}} U/min rückwärts. Zum Anhalten waren sie zu lang."
+        }
+      },
+      "chart": {
+        "spin": "Drehzahl des Satelliten, U/min",
+        "time": "Zeit bis",
+        "spin_caption": "Bis zur ersten gestrichelten Linie wickeln sich die Schnüre ab, bis zur zweiten schwenken sie nach aussen, dann haken sie aus. Der durchgezogene senkrechte Strich zeigt den Augenblick oben.",
+        "cord": "Schnurlänge bis",
+        "cords_caption": "Drei Drehzahlen am Anfang, drei Kurven für die Drehzahl am Ende. Alle gehen bei 4.00 m durch null."
+      },
+      "sweet": {
+        "same": "Am Schluss ist jedes Gewicht 4 m Schnur und 0.5 m Halbmesser von der Achse entfernt, zusammen 4.5 m. Ein Kilogramm in diesem Abstand hat ein Trägheitsmoment von 1 kg mal (4.5 m)², das sind 20.25 kg·m². Genau so viel hatte am Anfang alles zusammen: 20 der Satellit und 0.25 die anliegenden Gewichte. Kreisen die Gewichte dort draussen so schnell, wie sich vorher der Satellit drehte, tragen sie den ganzen Schwung und die ganze Energie. Für den Satelliten bleibt nichts.",
+        "film": "Eine bestimmte Drehzahl kam dabei nicht vor. Dreht sich der Satellit doppelt so schnell, läuft im Modell derselbe Film doppelt so schnell ab, und am Ende steht der Satellit wieder. Ob 30, 60 oder 120 U/min: 4 m Schnur halten ihn an.",
+        "miss": "10 cm Schnur zu viel, und er dreht sich nach 60 U/min mit 1.3 U/min rückwärts. In der Raumfahrt ist das Trägheitsmoment der heiklere Teil: Bleibt in der Raketenstufe Treibstoff übrig, kennt man es nicht genau, und ein Rest Drehung bleibt."
+      },
+      "model": {
+        "kept": "Von aussen dreht nichts am Satelliten, und im Modell reibt nichts. Darum bleiben zwei Grössen gleich, wenn man Satellit und Gewichte zusammenzählt: der Drehimpuls, also der Schwung der Drehung, und die Bewegungsenergie.",
+        "both": "Oben der Drehimpuls, unten das Doppelte der Bewegungsenergie: links in dem Augenblick, in dem die gestreckten Schnüre aushaken, rechts vor dem Loslassen.",
+        "still": "Gesucht ist ein Satellit, der am Ende steht, also ω = 0. Teilt man dann das Quadrat der oberen Zeile durch die untere, fallen ω₀ und v heraus.",
+        "cord": "Die Schnur, die anhält, hängt vom Trägheitsmoment, von den Gewichten und vom Halbmesser ab. Die Drehzahl am Anfang kommt nicht vor.",
+        "numbers": "Für den Satelliten vom Anfang der Seite: 20 kg·m² durch 1 kg, dazu (0.5 m)², sind 20.25 m². Also ist λ = 4.5 m und die Schnur 4 m lang. Aus 60 U/min fliegen die Gewichte dann mit 28.3 m/s davon.",
+        "unwinding": "So wird der Satellit langsamer, solange sich die Schnüre abwickeln. Die freie Schnur wird dabei gleichmässig länger.",
+        "last": "Mit 4 m Schnur ist nach 1.27 Sekunden alles abgewickelt, und der Satellit dreht sich noch mit 7.0 U/min. Den Rest geben ihm die Gewichte erst ab, wenn die Schnüre nach aussen schwenken: Nach 1.51 Sekunden steht er.",
+        "dawn": "Bei der Raumsonde Dawn waren es 2007 zwei Kabel von je 12.15 m mit je 1.44 kg am Ende. Aus 46 U/min machten sie 3 U/min in der Gegenrichtung. Nach 4 Sekunden waren sie abgewickelt, schreibt das Jet Propulsion Laboratory der NASA.",
+        "to_platform": "Wer sich auf der Drehscheibe hinauslehnt, dreht sich auch langsamer, behält den Schwung aber bei sich:",
+        "to_reactionwheel": "Ein Rad im Innern kann den Schwung aufnehmen, ohne dass etwas davonfliegt:",
+        "to_explorer": "Was mit einem Satelliten geschehen kann, der sich weiterdreht:"
+      },
+      "computed": {
+        "system": "Solange sich die Schnüre abwickeln, gibt es geschlossene Formeln, auch für den Winkel des Satelliten. Danach schwenkt jede Schnur um den Punkt, an dem sie befestigt ist. Der Winkel u sagt, wie weit: Bei 0 berührt sie den Satelliten als Tangente, bei 90° zeigt sie gerade nach aussen.",
+        "swing": "Drehimpuls und Energie zusammen geben zu jedem Winkel u beide Drehtempi. Nur die Zeit wird in 60 Schritten gerechnet, mit dem Verfahren von Runge und Kutta.",
+        "sources": "Das Modell ist das von J. V. Fedor, NASA, von 1961. Sein Beispiel, der Satellit S-30, sollte von 450 auf 100 U/min kommen. Die Seite kommt mit seinen Zahlen auf 100.8, denn er rechnete mit einer vereinfachten Formel und einem gerundeten Gewicht. Bleiben am Ende weniger als 0.05 U/min, nennt die Seite das Stillstand.",
+        "left_out": "Weggelassen sind die Masse der Schnüre (Fedor zählt ein Drittel davon zu den Gewichten), Luft, Reibung, ein taumelnder Satellit, schwappender Treibstoff und die Technik der Haken. Angenommen ist, dass beide Schnüre genau dann aushaken, wenn sie gerade nach aussen zeigen."
+      },
+      "symbols": {
+        "I": "Trägheitsmoment des Satelliten ohne die Gewichte",
+        "m": "Masse beider Gewichte zusammen",
+        "a": "Halbmesser des Satelliten",
+        "ell": "Länge jeder Schnur",
+        "omega0": "Drehtempo des Satelliten am Anfang",
+        "omega": "Drehtempo des Satelliten",
+        "v": "Tempo der Gewichte beim Aushaken",
+        "lambda": "Abstand von der Achse, in dem die Gewichte allen Schwung haben",
+        "l": "freie Länge der Schnur",
+        "t": "Zeit seit dem Loslassen",
+        "u": "Winkel zwischen der Schnur und der Tangente",
+        "s": "Drehtempo der Schnur gegenüber dem Satelliten",
+        "k": "Abkürzung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "despin": {
+          "stop_cord": {
+            "title": "4 m Schnur halten an",
+            "setting": "60 U/min, Schnüre 4 m, Gewichte je 0.5 kg, Trägheitsmoment 20 kg·m², Halbmesser 0.5 m.",
+            "reads": "Fedors Gleichung für die Schnurlänge, mit einer Drehzahl von null am Ende.",
+            "why": "Prüft die Länge, um die es auf der Seite geht. In der Formel steht keine Drehzahl vom Anfang."
+          },
+          "unwound": {
+            "title": "Alles abgewickelt: noch 7.03 U/min",
+            "setting": "60 U/min, Schnüre 4 m, Gewichte je 0.5 kg, Trägheitsmoment 20 kg·m², Halbmesser 0.5 m.",
+            "reads": "Fedors Formel für das Abwickeln, für die ganze Schnur.",
+            "why": "Prüft den ersten Abschnitt für sich: Bevor die Schnüre nach aussen schwenken, steht der Satellit noch nicht."
+          },
+          "s30": {
+            "title": "Der Satellit S-30: von 450 auf 100 U/min",
+            "setting": "450 U/min, Schnüre 206 Zoll (5.23 m), beide Gewichte zusammen 0.151 Pfund (68.5 g), Trägheitsmoment 2.5 slug·ft² (3.39 kg·m²), Halbmesser 1.25 Fuss (0.381 m).",
+            "reads": "Das gewollte Drehtempo am Ende, 10π/3 rad/s, in Umdrehungen pro Minute.",
+            "why": "Vergleicht mit dem Rechenbeispiel der NASA. Die Seite kommt auf 100.8. Erlaubt sind 2 %, denn Fedor las einen Wert aus einer Kurve ab, vereinfachte die Formel und rundete das Gewicht."
+          },
+          "too_fast": {
+            "title": "26 % zu schnell am Anfang, 26 % zu schnell am Ende",
+            "setting": "Wie S-30, aber mit 567 statt 450 U/min.",
+            "reads": "Die gewollte Drehzahl am Ende, mal die wirkliche durch die gewollte am Anfang.",
+            "why": "Prüft, dass sich ein Fehler am Anfang im selben Verhältnis am Ende zeigt. So viel zu schnell war Explorer XII: 189 statt 150 U/min. Null bleibt darum null. Erlaubt sind 2 %, wie bei S-30.",
+            "step": "Fedor nennt für Explorer XII nur die Drehzahlen am Anfang und sagt, dass sich der Fehler im selben Verhältnis am Ende zeigt. Hier ist dieser Fehler auf S-30 übertragen: 100 U/min · 189/150 = 126 U/min."
+          },
+          "dawn": {
+            "title": "Dawn: nach 4 Sekunden abgewickelt",
+            "setting": "46 U/min, Kabel 12.15 m, Gewichte je 1.44 kg, Halbmesser 0.61 m, Trägheitsmoment 411 kg·m².",
+            "reads": "Die Länge der Kabel, geteilt durch Halbmesser mal Drehtempo.",
+            "why": "Vergleicht mit einer wirklichen Raumsonde: Das Modell gibt 4.13 s, 3.4 % mehr. Der Halbmesser ist angenommen, er ist der des Raketenmotors Star 48. Das Trägheitsmoment stand in keiner Quelle; 411 ist der Wert, mit dem im Modell die 3 U/min rückwärts herauskommen, und für die Zeit zählt es nicht. Erlaubt sind 10 %, denn «4 Sekunden» ist gerundet."
+          },
+          "speed": {
+            "title": "Die Gewichte fliegen mit 28.3 m/s",
+            "setting": "60 U/min, Schnüre 4 m, Gewichte je 0.5 kg, Trägheitsmoment 20 kg·m², Halbmesser 0.5 m.",
+            "reads": "Das Drehtempo am Anfang, mal die Wurzel aus allem Trägheitsmoment durch die Masse der Gewichte.",
+            "why": "Prüft, dass beim Stillstand alle Energie in den Gewichten steckt. Es sind 4.5 m mal das Drehtempo von 60 U/min.",
+            "step": "Fedor schreibt die Erhaltung der Energie auf. Steht der Satellit am Ende, fällt sein Teil weg, und ½·m·v² ist gleich der ganzen Energie vom Anfang, ½·(I + m·a²)·ω₀²."
+          }
+        }
+      },
+      "symbols": {
+        "despin_I": "Trägheitsmoment des Satelliten ohne die Gewichte",
+        "despin_m": "Masse beider Gewichte zusammen",
+        "despin_a": "Halbmesser des Satelliten",
+        "despin_ell": "Länge jeder Schnur",
+        "despin_omega0": "Drehtempo des Satelliten am Anfang",
+        "despin_v": "Tempo der Gewichte beim Aushaken",
+        "despin_lambda": "Abstand von der Achse, in dem die Gewichte allen Schwung haben",
+        "despin_omega_end": "Drehtempo des Satelliten, wenn die Schnur ganz abgewickelt ist",
+        "despin_omega_f": "Drehtempo des Satelliten nach dem Aushaken",
+        "despin_n0": "gewollte Drehzahl am Anfang",
+        "despin_n": "wirkliche Drehzahl am Anfang",
+        "despin_nf": "gewollte Drehzahl am Ende",
+        "despin_nr": "wirkliche Drehzahl am Ende",
+        "despin_T": "Zeit, bis die Schnüre abgewickelt sind"
+      }
+    }
+  }
+}

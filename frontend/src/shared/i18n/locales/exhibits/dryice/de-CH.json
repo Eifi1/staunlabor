@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "dryice": {
+      "view_scene": "Ein Gefäss mit Kolben, darin Eis, Flüssigkeit und Gas, daneben ein Diagramm aus Druck und Temperatur",
+      "view_ladder": "Ab welchem Druck Wasser und Kohlendioxid flüssig sein können",
+      "scene": {
+        "solid": "Eis",
+        "liquid": "Flüssig",
+        "gas": "Gas"
+      },
+      "ladder": {
+        "water": "Wasser",
+        "co2": "Kohlendioxid",
+        "air": "Luftdruck am Meer",
+        "caption": "Balken: der Druck, bei dem es eine Flüssigkeit geben kann. Der Luftdruck liegt im Balken des Wassers, aber vor dem des Kohlendioxids."
+      },
+      "at": {
+        "vessel": "In einem Gefäss liegt Trockeneis: gefrorenes Kohlendioxid, das Gas, das auch im Mineralwasser perlt. Es wird langsam wärmer, und Sie schauen zu, was daraus wird.",
+        "press": "Ein Kolben hält den Druck. Unter dem Druck der Luft bleibt das Gefäss trocken: Aus dem Eis wird direkt Gas. Pressen Sie stärker, und auf einmal gibt es doch eine Pfütze.",
+        "model": "Alles hier ist gerechnet, aus gemessenen Kurven. Das Gefäss enthält nur Kohlendioxid, keine Luft."
+      },
+      "play": {
+        "title": "Trockeneis erwärmen",
+        "hint": "Lassen Sie das Eis unter Luftdruck warm werden, dann unter 10 bar. Der Punkt im Diagramm zeigt, wo es gerade steht.",
+        "caption": "Links das Gefäss, die Schichten nicht massstäblich: Das Gas brauchte unter Luftdruck hunderte Male mehr Platz. Rechts, was Kohlendioxid bei welchem Druck und welcher Temperatur ist. Der kleine Kreis ist der Tripelpunkt.",
+        "midway": "Mitten im Wechsel",
+        "in_air": "Luftdruck: {{bar}} bar",
+        "pressed": "Gepresst: {{bar}} bar",
+        "pressure": "Druck",
+        "pressure_hint": "Der ganze Druck, nicht der Überdruck eines Reifenmessers. Die Luft am Meer drückt mit 1.013 bar.",
+        "celsius": "Temperatur",
+        "celsius_hint": "Läuft die Erwärmung, steigt sie von selbst und steht bei jedem Wechsel still.",
+        "ice": "Trockeneis im Raum",
+        "ice_hint": "Wie viel Eis im Raum ganz zu Gas wird. Auf das Gefäss oben hat es keinen Einfluss.",
+        "room": "Grösse des Raums",
+        "room_hint": "10 m³ hat ein kleines Bad, 30 m³ ein Zimmer von 12 m² mit 2.5 m Höhe. Gerechnet wird ohne Lüftung.",
+        "melts_tile": "Schmilzt bei",
+        "boils_tile": "Siedet bei",
+        "sublimes_tile": "Wird zu Gas bei",
+        "own_tile": "Dampfdruck bei dieser Temperatur",
+        "gas_tile": "Gas aus dem Eis bei 20 °C",
+        "gas_note": "{{times}}-mal der Platz des Eises",
+        "share_tile": "Anteil in der Raumluft, ungelüftet",
+        "status": {
+          "solid_low": "Alles ist Eis. Bei diesem Druck wird es bei {{at}} °C direkt zu Gas.",
+          "solid_high": "Alles ist Eis. Bei diesem Druck schmilzt es bei {{at}} °C.",
+          "subliming": "Das Eis wird zu Gas, ohne Pfütze. Solange noch Eis da ist, bleibt es bei {{at}} °C.",
+          "melting": "Das Eis schmilzt. Solange noch Eis da ist, bleibt es bei {{at}} °C.",
+          "liquid": "Alles ist flüssig. Bei diesem Druck siedet es bei {{at}} °C.",
+          "boiling": "Die Flüssigkeit siedet. Solange noch welche da ist, bleibt es bei {{at}} °C.",
+          "gas_low": "Alles ist Gas. Bei diesem Druck gibt es bei keiner Temperatur eine Flüssigkeit.",
+          "gas_high": "Alles ist Gas. Auf dem Weg hierher war es bei diesem Druck von {{at}} °C an flüssig."
+        }
+      },
+      "model": {
+        "intro": "Aus der Oberfläche des Eises lösen sich ständig Moleküle, und andere fliegen zurück. In einem geschlossenen Gefäss mit nichts als Kohlendioxid halten sich beide bei einem bestimmten Druck die Waage: dem Dampfdruck. Je wärmer das Eis, desto höher ist er. Ist er so gross wie der Druck von aussen, hält nichts das Gas mehr zurück.",
+        "over_ice": "Der Dampfdruck über dem Eis, eine Formel von Span und Wagner, an Messungen angepasst. Sie gilt bis zum Tripelpunkt.",
+        "over_liquid": "Der Dampfdruck über der Flüssigkeit, vom Tripelpunkt bis zum kritischen Punkt. Wo er den Druck von aussen erreicht, siedet sie.",
+        "melting": "Der Druck, bei dem das Eis bei einer Temperatur schmilzt. Seine Kurve steht im Diagramm fast senkrecht: Druck verschiebt den Schmelzpunkt kaum.",
+        "numbers": "Alle drei Kurven treffen sich im Tripelpunkt, bei −56.6 °C und 5.18 bar. Nur dort können Eis, Flüssigkeit und Gas nebeneinander bestehen. Darunter gibt es keine Flüssigkeit. Unter 10 bar schmilzt das Eis bei −56.5 °C und siedet bei −40.1 °C.",
+        "room_intro": "Aus einem Kilogramm Eis, das nicht einmal zwei Drittel eines Liters füllt, werden im Zimmer rund 547 Liter Gas: etwa 850-mal so viel Platz.",
+        "volume": "Der Platz des Gases, als ideales Gas bei 20 °C und Luftdruck gerechnet.",
+        "share": "Der Anteil des Gases an der Raumluft, wenn es sich gleichmässig verteilt, nicht gelüftet wird und durch Ritzen so viel hinausgeht, wie dazukommt. 1 kg ergibt in 10 m³ 5.3 %, in 30 m³ 1.8 %.",
+        "health": "Das deutsche Bundesinstitut für Risikobewertung (BfR) schreibt dazu: Ab etwa 5 % wirkt Kohlendioxid betäubend, oberhalb von etwa 8 bis 10 % kann es innert weniger Minuten zum Tod führen. Es verlangt darum in geschlossenen Räumen und Fahrzeugen immer genug Lüftung und Behälter, die nicht luftdicht sind. Das Gas ist schwerer als Luft; am Boden ist sein Anteil höher als hier gerechnet.",
+        "to_carbondioxide": "Dasselbe Gas hält auch Wärme auf:"
+      },
+      "computed": {
+        "halving": "Zu jedem Druck sucht das Programm die Temperatur, bei der der Dampfdruck ihn erreicht. Es halbiert dazu 60-mal den Bereich, in dem sie liegen muss.",
+        "solve": "Den Schmelzpunkt gibt die dritte Formel direkt, nach der Temperatur aufgelöst.",
+        "halt": "Bei jedem Wechsel steht die Temperatur still, weil die Wärme die Moleküle voneinander löst. Wie lange dieser Halt hier dauert, ist für das Auge gewählt und nicht gerechnet.",
+        "left_out": "Weggelassen: wie lange ein Stück Trockeneis hält, und die Luft. An der Luft löst sich Trockeneis auch unterhalb von −78.5 °C langsam auf, weil dort kaum Kohlendioxid zurückfliegt; im Luftzug ist es darum etwas kälter. Der weisse Nebel ist kein Kohlendioxid, sondern Wasser."
+      },
+      "sweet": {
+        "own": "Trockeneis wird zu Gas, bevor es warm genug ist, um zu schmelzen. Aus dem Eis drängen Moleküle hinaus, mit einem eigenen Druck, dem Dampfdruck. Bei −110 °C ist er 22-mal kleiner als der Druck der Luft, bei −78.5 °C gleich gross. Dann hält die Luft das Gas nicht mehr zurück. Schmelzen könnte das Eis erst 22 Grad wärmer.",
+        "press": "Wer stärker presst, hält das Gas länger zurück. Von 5.18 bar an, gut dem Fünffachen des Luftdrucks, erreicht das Eis seinen Schmelzpunkt, bevor es verdampft. Dann gibt es eine Pfütze. In einer geschlossenen Flasche mit flüssigem Kohlendioxid herrschen bei 20 °C 57 bar.",
+        "water": "Wassereis ist kein Sonderfall, es hat nur eine andere Schwelle: 6.1 Tausendstel bar, 166-mal weniger als der Luftdruck. Unter weniger Druck wird auch Wassereis zu Gas, ohne nass zu werden. Dass Trockeneis trocken bleibt und Wassereis nicht, liegt also am Druck der Luft um uns.",
+        "to_pressurecooker": "Dass Druck auch das Sieden aufhält, nutzt man in der Küche:",
+        "to_melting": "Was die Teilchen beim Schmelzen tun, zeigt:"
+      },
+      "symbols": {
+        "ps": "Dampfdruck über dem Eis",
+        "T": "Temperatur über dem absoluten Nullpunkt",
+        "pt": "Druck am Tripelpunkt, 5.18 bar",
+        "Tt": "Temperatur am Tripelpunkt, 216.592 K",
+        "theta": "Abstand vom Tripelpunkt, als Anteil",
+        "ai": "angepasste Zahlen, drei Paare",
+        "pv": "Dampfdruck über der Flüssigkeit",
+        "pc": "Druck am kritischen Punkt, 73.8 bar; darüber gibt es kein Sieden mehr",
+        "Tc": "Temperatur am kritischen Punkt, 304.1282 K",
+        "vartheta": "Abstand vom kritischen Punkt, als Anteil",
+        "bi": "angepasste Zahlen, vier Paare",
+        "pm": "Druck, bei dem das Eis schmilzt",
+        "x": "Abstand über dem Tripelpunkt, als Anteil",
+        "ci": "angepasste Zahlen, 1955.539 und 2055.4593",
+        "V": "Platz des Gases",
+        "m": "Masse des Eises",
+        "R": "Gaskonstante",
+        "Tr": "Temperatur im Raum, 293.15 K",
+        "M": "Masse eines Mols Kohlendioxid, 0.0440098 kg",
+        "p0": "Luftdruck",
+        "c": "Anteil an der Raumluft",
+        "Vr": "Grösse des Raums",
+        "Tm": "Schmelzpunkt",
+        "p": "Druck auf das Eis"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dryice_ps": "Dampfdruck über dem Eis",
+        "dryice_T": "Temperatur über dem absoluten Nullpunkt",
+        "dryice_pt": "Druck am Tripelpunkt, 5.18 bar",
+        "dryice_pv": "Dampfdruck über der Flüssigkeit",
+        "dryice_V": "Platz des Gases",
+        "dryice_m": "Masse des Eises",
+        "dryice_c": "Anteil an der Raumluft",
+        "dryice_Vr": "Grösse des Raums",
+        "dryice_v": "Platz eines Kilogramms Gas",
+        "dryice_ABC": "angepasste Zahlen von NIST"
+      },
+      "cases": {
+        "dryice": {
+          "normal": {
+            "title": "Wo es an der Luft zu Gas wird",
+            "setting": "Das Eis unter dem Druck der Luft, 1.01325 bar.",
+            "reads": "Bedford und andere geben 194.6857 K an, auf 0.003 K genau: −78.46 °C.",
+            "why": "Prüft die Kurve über dem Eis dort, wo man Trockeneis kennt. Erlaubt ist die Unsicherheit der Messung."
+          },
+          "triple": {
+            "title": "Der kleinste Druck mit einer Pfütze",
+            "setting": "Das Eis unter 5.185 bar.",
+            "reads": "Das NIST nennt für den Tripelpunkt 5.185 bar, nach Angus und anderen.",
+            "why": "Prüft die Schwelle gegen eine ältere Bestimmung von 1976. Erlaubt sind 0.2 %."
+          },
+          "own": {
+            "title": "Der Dampfdruck des kalten Eises",
+            "setting": "Das Eis bei 180 K, also −93.15 °C.",
+            "reads": "Eine einfachere Formel, die das NIST an Messungen von Giauque und Egan von 1937 anpasste, gibt 0.274 bar.",
+            "why": "Prüft die Kurve weit unter dem Luftdruck, gegen andere Messungen. Erlaubt ist 1 %."
+          },
+          "bottle": {
+            "title": "Wo es unter 60 Atmosphären siedet",
+            "setting": "60.795 bar und 22 °C: gerade noch flüssig.",
+            "reads": "Eine Tabelle im CRC Handbook gibt für 60 Atmosphären 22.4 °C.",
+            "why": "Prüft die Kurve über der Flüssigkeit an ihrem oberen Ende. Erlaubt ist ein Tausendstel, 0.3 K."
+          },
+          "volume": {
+            "title": "Das Gas aus einem Kilogramm",
+            "setting": "1 kg Eis wird bei 20 °C und Luftdruck ganz zu Gas.",
+            "reads": "In den Tabellen des NIST braucht ein Kilogramm 0.54367 m³, also 543.67 L.",
+            "why": "Prüft die Rechnung mit dem idealen Gas. Das echte Gas ist 0.5 % dichter; erlaubt ist 1 %."
+          },
+          "room": {
+            "title": "Das kleine Bad",
+            "setting": "1 kg Eis wird in einem Raum von 10 m³ ohne Lüftung zu Gas.",
+            "reads": "Je kleiner und weniger belüftet der Raum, desto mehr steigt der Anteil, schreibt das BfR. Die Formel ergibt 5.3 %.",
+            "why": "Prüft, dass der Anteil nie über das Ganze steigt und bei wenig Gas dem einfachen Verhältnis der Volumen folgt.",
+            "step": "Kommt ein wenig Gas dV dazu, geht gleich viel gemischte Luft hinaus. Der Anteil wächst um dc = (1 − c)·dV/V_r. Von null an aufsummiert ergibt das c = 1 − e^(−V/V_r)."
+          }
+        }
+      }
+    }
+  }
+}

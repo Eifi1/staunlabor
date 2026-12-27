@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "frets": {
+      "view_neck": "Le manche d’une guitare vu de dessus avec 20 frettes, un doigt sur l’une d’elles, la corde qui sonne jusqu’au chevalet",
+      "view_misses": "Diagramme : de combien de cents la note de chaque frette est trop haute ou trop basse",
+      "view_rows": "Le même manche trois fois, à partir du sillet, de la 5e et de la 12e frette, le reste de la corde dessiné chaque fois à la même longueur",
+      "scene": {
+        "gap": "{{mm}} mm",
+        "left": "encore {{mm}} mm"
+      },
+      "chart": {
+        "axis_cents": "cents en trop",
+        "axis_fret": "frette",
+        "caption": "L’écart de chaque note avec la note voulue : vers le haut trop haute, vers le bas trop basse. Le gros point est votre frette. Regardez les nombres à gauche, ils changent avec la règle."
+      },
+      "rows": {
+        "whole": "Tout le manche",
+        "from": "À partir de la frette {{fret}}, dessiné {{times}} fois plus grand",
+        "caption": "En couleur, la cinquième et la douzième frette, comptées depuis le début de chaque ligne."
+      },
+      "at": {
+        "neck": "Devant vous se trouve le manche d’une guitare à 20 frettes. Du sillet, l’extrémité près des mécaniques, jusqu’au chevalet sur le corps de la guitare, la corde mesure 648 mm. Appuyez-la derrière une frette, et seul le morceau jusqu’au chevalet sonne.",
+        "guess": "La première frette est à 36,4 mm du sillet, la vingtième à 12,1 mm seulement de la dix-neuvième. Pourtant, d’une frette à l’autre, la note monte toujours d’un demi-ton. Pourquoi les pas ne sont-ils pas égaux ?"
+      },
+      "play": {
+        "title": "Appuyer sur une frette",
+        "hint": "Remontez le manche avec le doigt. Placez ensuite les frettes à distances égales et regardez ce que deviennent les notes.",
+        "caption": "À gauche le sillet, à droite le chevalet. En haut, la distance à la frette précédente ; en bas, la longueur jusqu’au chevalet avant qu’on le déplace. Avec les autres règles, de petits triangles montrent où seraient les frettes selon la racine douzième.",
+        "rule": "Comment les frettes sont placées",
+        "rules": {
+          "root": "Racine douzième",
+          "eighteen": "Règle de 18",
+          "even": "Pas égaux"
+        },
+        "fret": "Frette appuyée",
+        "setback": "Chevalet plus loin",
+        "setback_hint": "De combien le chevalet est plus loin du sillet que calculé. Négatif veut dire plus près.",
+        "cure": "Régler le chevalet",
+        "string": "Corde, la 1 est la plus aiguë",
+        "action": "Hauteur de la corde au-dessus de la 12e frette",
+        "action_hint": "Plus elle est haute, plus le doigt doit l’étirer.",
+        "scale": "Longueur de corde calculée",
+        "scale_hint": "648 mm font 25½ pouces, une mesure courante pour les guitares à cordes d’acier.",
+        "gap_tile": "Distance à la frette précédente",
+        "left_tile": "Reste jusqu’au chevalet",
+        "part_tile": "Une part sur tant",
+        "length_tile": "Erreur due à la longueur",
+        "stretch_tile": "Erreur due à l’étirement",
+        "stiffness_tile": "Erreur due à la raideur",
+        "status": {
+          "right": "La frette {{fret}} doit donner {{hz}} Hz. La note est juste à 1 cent près.",
+          "sharp": "La frette {{fret}} doit donner {{hz}} Hz. La note est trop haute de {{cents}} cents.",
+          "flat": "La frette {{fret}} doit donner {{hz}} Hz. La note est trop basse de {{cents}} cents.",
+          "even": "Avec des pas égaux, seule l’octave est à peu près juste, au mieux."
+        }
+      },
+      "model": {
+        "intro": "Une corde sonne d’autant plus haut qu’elle est courte : la moitié de la longueur donne le double de la fréquence, donc l’octave. L’octave compte douze demi-tons, et chacun doit être un pas de même grandeur pour l’oreille. Chaque demi-ton multiplie alors la fréquence par le même nombre, la racine douzième de 2, environ 1,0595.",
+        "length": "Chaque frette divise la longueur qui sonne par ce nombre. Après douze frettes, elle est réduite de moitié.",
+        "gap": "Voici ce qu’enlève une frette : toujours la même part de ce qui restait avant elle, 1 part sur 17,817, soit 5,6 %.",
+        "numbers": "Pour 648 mm, cela fait d’abord 36,4 mm, puis 19,3 mm à la douzième frette et 12,1 mm à la vingtième. Au-delà de l’octave, chaque pas est deux fois plus petit que douze frettes plus tôt.",
+        "eighteen": "Les luthiers prenaient autrefois simplement un dix-huitième du reste. Chaque demi-ton est alors trop petit de 1,05 cent, et la douzième frette est trop près du sillet de 2,4 mm. Un cent est le centième d’un demi-ton.",
+        "press": "Quand on appuie, il s’ajoute quelque chose que la simple division ignore. Le doigt pousse la corde vers le bas et l’étire. Et une vraie corde est raide. Les deux font monter la note.",
+        "stretch": "Voilà de combien monte la corde étirée. Un peu plus de longueur donne beaucoup plus de tension, car l’acier est difficile à étirer.",
+        "stiffness": "C’est seulement à cette distance de la frette que la corde raide se met vraiment à vibrer. La partie qui sonne est plus courte de ce morceau, et plus la corde est courte, plus cela compte.",
+        "sound": "Dans le modèle, la corde la plus grave sonne à la douzième frette 14,9 cents trop haut : 10,6 pour l’étirement et 4,6 pour la raideur, la légère pente de la corde en retire 0,3. À la première frette, c’est 0,9 cent, à la vingtième 32."
+      },
+      "computed": {
+        "solved": "La page calcule avec des formules toutes faites, sans pas de temps. La corde à vide est supposée bien accordée.",
+        "miss": "L’erreur entière d’une note : le rapport des longueurs qui sonnent, plus l’étirement, moins les demi-tons voulus.",
+        "saddle": "Voilà de combien le chevalet doit reculer, à peu près. La page cherche la valeur exacte pour laquelle la douzième frette donne l’octave : 5,4 mm pour la corde la plus grave ; la règle approchée donne 5,7.",
+        "source": "Le poids et l’épaisseur des six cordes viennent du calculateur du luthier R. M. Mottola. Son propre modèle demande pour les mêmes cordes 4 à 5 % de recul en plus. Pour les cordes filées, seule l’âme en acier compte pour l’étirement et la raideur.",
+        "left_out": "Ce qui manque : au sillet, la corde est le plus souvent un peu au-dessus des frettes, et le doigt l’enfonce encore plus bas derrière la frette. Les deux l’étirent davantage. Dans une expérience de la Loyola Marymount University avec une corde d’acier, toutes les notes appuyées sonnaient trop haut, surtout celle de la première frette ; ce modèle ne le montre pas. La flexion du manche manque aussi."
+      },
+      "sweet": {
+        "answer": "Parce que chaque demi-ton raccourcit la corde de la même proportion, et non de la même longueur. Une part de moins, c’est moins.",
+        "same": "C’est pourquoi le manche vu à partir de n’importe quelle frette ressemble au manche entier, en plus petit. Agrandissez le reste à la longueur entière, et les frettes retombent aux mêmes endroits.",
+        "saddle": "Une astuce corrige l’erreur du doigt presque partout à la fois. L’étirement et la raideur gênent d’autant plus que le reste est court, et un chevalet déplacé agit de la même façon. Pour la corde la plus grave, 5,4 mm suffisent dans le modèle : les 20 frettes sont alors justes à un demi-cent près. Chaque corde a besoin de sa propre valeur, c’est pourquoi le chevalet de nombreuses guitares est oblique.",
+        "forgive": "L’ancienne règle de 18 rend les notes trop basses, le doigt les rend trop hautes. Sur la corde la plus grave, dans le modèle, les deux se compensent à 2,2 cents près jusqu’à la douzième frette, sans déplacer le chevalet. Sur la corde la plus aiguë, à 2,4 mm au-dessus de la douzième frette, la note y reste trop basse de 7 cents.",
+        "temperament_link": "Pourquoi on divise l’octave en douze pas égaux :",
+        "pluck_link": "Ce que fait la corde une fois pincée :"
+      },
+      "symbols": {
+        "L": "longueur qui sonne, de la frette n au chevalet",
+        "L0": "longueur de la corde à vide",
+        "Lb": "longueur qui sonne à la frette précédente",
+        "n": "numéro de la frette",
+        "g": "distance à la frette précédente",
+        "S": "erreur due à l’étirement",
+        "E": "module d’élasticité : à quel point l’acier est difficile à étirer",
+        "A": "section de l’acier",
+        "T": "tension de la corde",
+        "delta": "allongement quand on appuie, en part de la longueur de la corde",
+        "b": "morceau près de la frette qui ne vibre presque pas",
+        "d": "épaisseur de l’acier",
+        "m": "erreur de la note, en cents",
+        "c": "déplacement du chevalet",
+        "H": "hauteur de la corde au-dessus de la 12e frette"
+      }
+    },
+    "checks": {
+      "cases": {
+        "frets": {
+          "part": {
+            "title": "Une part sur 17,817",
+            "setting": "Racine douzième, première frette.",
+            "reads": "Le premier pas tient 17,817 fois dans la corde entière.",
+            "why": "Vérifie la division avec le nombre que les luthiers utilisent aujourd’hui."
+          },
+          "eighteen": {
+            "title": "La douzième frette selon la règle de 18",
+            "setting": "Longueur de corde 565 mm, douze fois un dix-huitième du reste.",
+            "reads": "Douze fois, il reste 17 parts sur 18 ; la frette est là où finit ce qui manque.",
+            "why": "Vérifie l’ancienne règle avec le tableau que James Buckland a publié à la Guild of American Luthiers."
+          },
+          "third": {
+            "title": "À la 19e frette, il reste un tiers",
+            "setting": "Racine douzième, dix-neuvième frette.",
+            "reads": "Une octave et une quinte plus haut veut dire environ un tiers de la longueur.",
+            "why": "Vérifie une frette au-delà de l’octave : il reste 216,2 mm, un tiers exact ferait 216,0."
+          },
+          "thin": {
+            "title": "Le chevalet pour la corde la plus fine",
+            "setting": "Corde la plus aiguë, 2,4 mm au-dessus de la douzième frette, longueur de corde 647,7 mm.",
+            "reads": "On cherche le déplacement pour lequel l’octave est juste.",
+            "why": "Vérifie l’étirement et la raideur ensemble avec le modèle d’un luthier : ici 2,06 mm, là 2,14."
+          },
+          "thick": {
+            "title": "Le chevalet pour la corde la plus grosse",
+            "setting": "Corde la plus grave, 3,2 mm au-dessus de la douzième frette, longueur de corde 647,7 mm.",
+            "reads": "On cherche le déplacement pour lequel l’octave est juste.",
+            "why": "Vérifie la même chose à l’autre bout : ici 5,36 mm, là 5,65. L’autre modèle accorde la corde comme si le chevalet était resté à son ancienne place."
+          },
+          "flat": {
+            "title": "Ce que la règle de 18 perd en une octave",
+            "setting": "Règle de 18, douzième frette, la corde posée sur les frettes.",
+            "reads": "Douze pas de 18 à 17 en cents, moins les 1200 cents d’une octave.",
+            "why": "Vérifie les longueurs seules, sans doigt : 12,54 cents trop bas.",
+            "step": "La source donne le rapport 17 à 18 pour chaque frette et la conversion en cents. Appliqué douze fois et comparé à l’octave, il donne l’erreur."
+          }
+        }
+      },
+      "symbols": {
+        "frets_p": "nombre de parts du reste, dont l’une est le pas",
+        "frets_x12": "distance du sillet à la douzième frette",
+        "frets_L0": "longueur de la corde à vide",
+        "frets_L19": "longueur qui sonne à partir de la 19e frette",
+        "frets_c": "déplacement du chevalet",
+        "frets_m12": "erreur de la note à la douzième frette"
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "harddisk": {
+      "at": {
+        "disc": "Inside a hard disk a smooth disc spins, in this one 120 times a second. The data lie on it as tiny magnets, along circles called tracks.",
+        "head": "An arm carries a head over the disc. While reading, it does not touch: the air dragged along holds it a few nanometres up.",
+        "you": "Spread 100 MB over one piece or over many. The arm fetches them one after another, greatly slowed down here."
+      },
+      "view_scene": "The disc from above with the arm swinging to a track, the wanted piece on it, and the times for swinging, waiting and reading",
+      "view_head": "The head from the side above the disc’s magnets, its height and the length of the bits to the same scale",
+      "view_trick": "How long 100 MB take in one to 20,000 pieces, scattered over the whole disc and over its outer tenth",
+      "scene": {
+        "swing": "Swinging",
+        "wait": "Waiting",
+        "read": "Reading",
+        "together": "For this piece",
+        "head": "Head",
+        "disc": "Disc",
+        "bit": "1 bit: {{length}}",
+        "signal": "Signal: {{percent}}%"
+      },
+      "chart": {
+        "axis_time": "Time for 100 MB",
+        "axis_pieces": "Number of pieces",
+        "whole": "whole disc",
+        "tenth": "outer tenth",
+        "even": "half search, half reading",
+        "caption": "Up to about ten pieces little changes. Then the searching sets the time more and more, and from a thousand on, ten times as many pieces take almost ten times as long. Each mark on the axes is ten times the one before."
+      },
+      "play": {
+        "title": "Fetching a hundred megabytes",
+        "hint": "Move the number of pieces from 1 to 20,000. Then keep the pieces to 10% of the disc: how much does that help?",
+        "next": "Next piece",
+        "caption": "Piece {{number}}, {{size}} in size. A turn takes one second here and 8.3 ms in reality. At most one turn of the reading is shown; very short reading is stretched a little.",
+        "head_caption": "The height and the length of the bits are to the same scale; the real head is far larger. The signal is compared with a head that touches the disc.",
+        "pieces": "Number of pieces",
+        "pieces_hint": "The 100 MB are cut into this many pieces, scattered at random.",
+        "used": "Part of the disc in use",
+        "used_hint": "Counted from the outside in. If all the pieces lie close together, the ways are short.",
+        "height": "Flying height of the head",
+        "height_hint": "It does not change how long the search takes, but how strongly the head still feels the magnets.",
+        "total": "Time for all pieces",
+        "together": "In one piece",
+        "together_note": "all 100 MB in a row",
+        "swing": "Swinging",
+        "mean": "on average",
+        "wait": "Waiting",
+        "wait_note": "half a turn on average",
+        "even": "Half search, half reading",
+        "even_unit": "pieces",
+        "even_note": "at this many",
+        "signal": "Signal",
+        "signal_note": "compared with touching",
+        "status": "Finding a piece takes {{find}} ms on average, reading it {{read}} ms. The searching takes {{share}}% of all the time.",
+        "size_kb": "{{value}} kB",
+        "size_mb": "{{value}} MB"
+      },
+      "model": {
+        "answer": "The hard disk knows for every piece on which track it lies and where on the circle. The arm swings the head to the track. Then the head waits until the disc has turned the piece past beneath it.",
+        "find_intro": "So the search has two steps.",
+        "find": "To the time for the swing comes a wait. Sometimes the piece is just there, sometimes it has just gone. On average the head waits half a turn.",
+        "find_numbers": "In the model the swing takes 9.5 ms on average and the wait 4.2 ms, together about 14 ms. Reading a piece of 100 kB then takes only 0.8 ms.",
+        "total_intro": "Every further piece costs one more search. The reading stays the same, however the data are spread.",
+        "total": "The whole time is the number of pieces times the search time, plus the reading of all the data.",
+        "total_numbers": "In one piece 100 MB take 0.79 s, in a thousand pieces 14.4 s and in 20,000 pieces 274 s. With a thousand pieces, 95% of the time goes into searching.",
+        "height_intro": "And why must the head fly so low? Neighbouring magnets often point in opposite directions. Even a short way off, their fields almost cancel.",
+        "height": "This much of the signal is left at the height h. The shorter the bits, the faster it fades.",
+        "height_numbers": "A bit on this disc is about 24 nm long at the outside. By this rule 67% of the signal is left at a height of 3 nm, 27% at 10 nm and only 0.13% at 50 nm. Meanwhile the disc rushes past under the head at 48 km/h on the inside and 124 km/h on the outside.",
+        "domains": "What the small magnets in iron are made of:"
+      },
+      "computed": {
+        "drive": "All the numbers belong to one real hard disk of 1 TB, the Samsung HD103SJ. Henry Wong measured it from outside in 2019, by timing single read commands. The longest swing he measured was 17.3 ms.",
+        "swing": "On a short way the arm only speeds up and brakes, and the time grows with the square root of the way. On a long one it moves evenly in between. This form comes from Ruemmler and Wilkes (1994). The numbers are fitted to Wong’s measurement; the 0.8 ms and the limit at 0.12 are read off his plot.",
+        "swing_numbers": "A hundredth of the longest way already costs 2.8 ms, half the way 11.8 ms. The page works out the averages over all possible pairs of pieces.",
+        "tracks": "Outer tracks are longer and hold more: in the model 2937 blocks of 512 bytes at the very outside, 1637 at the very inside, 2287 on average. That gives exactly the size of the disk; at the very inside Wong measured 1546. After every full track the model allows 0.8 ms to reach the next.",
+        "compare": "Samsung states an average swing of 8.9 ms; the model gives 9.5 ms. With accesses kept to half the disk, Wong got about 20% more of them per second; the model gives 22%. For the outermost tenth he measured 55%, and the model promises 73%, which is too much.",
+        "left_out": "Not reckoned are the drive’s memory, the sorting of several requests, and the change from one surface to another. The air cushion is not worked out either; you set the height. Wikipedia gives clearances down to 3 nm for such heads. The rule for the signal comes from older disks with magnets lying flat; for today’s upright ones it is an approximation."
+      },
+      "sweet": {
+        "trick": "What belongs together is best kept side by side. With 57 pieces of about 1.8 MB each, searching takes as long as reading in the model. With a thousand pieces everything takes 18 times as long as in one.",
+        "near": "Short ways help less than one would think. If all the pieces lie in the outermost tenth, the search time only falls from about 14 to 7.9 ms. The half turn stays, and even a short swing has to speed up, brake and settle.",
+        "flash": "A memory with neither arm nor disc need not wait for either:"
+      },
+      "symbols": {
+        "find": "time until a piece is found, on average",
+        "swing": "time for the swing, settling included",
+        "turn": "time of one turn, 8.3 ms",
+        "total": "time for all the data",
+        "n": "number of pieces",
+        "read": "time to read all the data",
+        "A": "signal at the height h",
+        "A0": "signal when touching",
+        "h": "height of the head above the magnetic layer",
+        "lambda": "length of two bits",
+        "w": "the head’s way as a share of the longest way"
+      }
+    },
+    "checks": {
+      "cases": {
+        "harddisk": {
+          "average": {
+            "title": "The average swing: 8.9 ms",
+            "setting": "The whole disc, pieces scattered at random.",
+            "reads": "Samsung’s data sheet for the HD103SJ gives 8.9 ms as a typical average.",
+            "why": "Tests the swing against a number that did not go into the model. The sheet does not say how the average was taken; 7% is allowed."
+          },
+          "half": {
+            "title": "Only half the disc: 1.2 times as fast",
+            "setting": "All pieces in the outer half, compared with the whole disc.",
+            "reads": "On the same drive Henry Wong measured about 20% more accesses per second.",
+            "why": "Tests that shorter ways gain only a little. Wong writes “about”; 3% is allowed."
+          },
+          "middle": {
+            "title": "From the middle inwards: 2.47 turns",
+            "setting": "From the middle block of the disk to the innermost track, where the piece has just gone past. The arm goes this way in the reckoning, not in the picture.",
+            "reads": "Wong measured about 2.47 turns for it.",
+            "why": "Tests the swing together with how the data are spread over the tracks. The measurement also holds the electronics’ time; 2% is allowed. Outwards the fit is poorer: Wong measured 2.42 turns, the model gives 2.32."
+          },
+          "bit": {
+            "title": "One bit: 24 nm",
+            "setting": "The outermost track, 91 mm across, 2937 blocks of 512 bytes.",
+            "reads": "Wong’s table gives 24 nm per bit.",
+            "why": "Tests the length used for the signal. The table rounds to whole nanometres; 2% is allowed."
+          },
+          "spacing": {
+            "title": "At a height of 10 nm, 27% is left",
+            "setting": "Flying height 10 nm.",
+            "reads": "A patent on measuring the flying height writes Wallace’s rule in decibels: 54.6 for every wavelength of distance.",
+            "why": "Tests the formula by a second way. The 54.6 is rounded; 0.1% is allowed."
+          },
+          "pieces": {
+            "title": "A thousand pieces: 14.4 s",
+            "setting": "100 MB in a thousand pieces, scattered over the whole disc.",
+            "reads": "Wong’s measurements and the form of the swing after Ruemmler and Wilkes.",
+            "why": "Tests the average, which the page sums up over many small steps.",
+            "step": "How often two pieces lie a way w apart is a polynomial in w. Multiplied by the swing time, each term can be integrated by hand. To this come half a turn, a thousand times the sum, and the reading."
+          }
+        }
+      },
+      "symbols": {
+        "harddisk_swing_mean": "average swing time",
+        "harddisk_find": "time until a piece is found, on average",
+        "harddisk_swing": "time for a swing over the way w",
+        "harddisk_way": "the head’s way as a share of the longest way",
+        "harddisk_turn": "time of one turn, 8.3 ms",
+        "harddisk_bit": "length of a bit on the outermost track",
+        "harddisk_A": "signal at the height h",
+        "harddisk_A0": "signal when touching",
+        "harddisk_L": "loss in decibels",
+        "harddisk_h": "height of the head",
+        "harddisk_lambda": "length of two bits",
+        "harddisk_total": "time for all the data",
+        "harddisk_n": "number of pieces",
+        "harddisk_read": "time to read all the data",
+        "harddisk_p": "how often the way w occurs among all pairs of pieces"
+      }
+    }
+  }
+}

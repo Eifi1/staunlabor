@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "flytrap": {
+      "at": {
+        "plant": "La hoja de la venus atrapamoscas tiene dos lóbulos con dientes en el borde. Por dentro, cada lóbulo suele llevar tres pelos finos. Quien toca uno de ellos una sola vez, brevemente, no ve ocurrir nada.",
+        "you": "Toque un pelo y espere un poco. Luego tóquelo otra vez. ¿Cuánto puede esperar para que la trampa aún se cierre? Después deje que toque un reloj a ritmo fijo y busque el ritmo con el que la trampa queda abierta."
+      },
+      "view_trap": "La trampa en corte: dos lóbulos de la hoja con pelos, una mosca en el derecho, arriba a la derecha la carga y el tiempo",
+      "view_charge": "La carga en la hoja a lo largo del tiempo, con el umbral en el que se cierra la trampa",
+      "view_shapes": "La curvatura de tres hojas mientras la planta intenta darles la vuelta: una plana, una típica y una muy abombada",
+      "chart": {
+        "charge": "Carga (µC)",
+        "time": "Tiempo (s)",
+        "threshold": "Umbral: la trampa se cierra",
+        "alone": "Por encima basta un toque",
+        "bend": "Curvatura de la hoja (abierta = 1)",
+        "natural": "Curvatura que la hoja querría tener",
+        "flat": "plana, 7 1/m: se desliza",
+        "typical": "típica, 10 1/m: salta",
+        "bulged": "muy abombada, 15 1/m: se atasca"
+      },
+      "play": {
+        "title": "Toque los pelos",
+        "hint": "Cada toque lleva carga a la hoja, y la carga se va desvaneciendo. Si llega al umbral, la trampa se cierra.",
+        "touch": "Tocar un pelo",
+        "replay": "El cierre a cámara lenta",
+        "by": "¿Quién toca?",
+        "touchers": {
+          "hand": "Usted",
+          "clock": "un reloj"
+        },
+        "gap": "Tiempo entre toques",
+        "gap_hint": "Lo que espera el reloj entre un toque y el siguiente. Se detiene después de ocho.",
+        "bulge": "Abombamiento de la hoja abierta",
+        "bulge_hint": "10 1/m significa curvada como una bola de 10 cm de radio. La hoja mide aquí 1 cm y tiene 1 mm de grosor.",
+        "caption_trap": "Corte, con el abombamiento muy exagerado. El círculo marca el pelo tocado. Cuando los lóbulos están cerca, el dibujo solo sigue cambiando su curvatura.",
+        "caption_charge": "La carga del último minuto. Cada señal la sube 6 µC, luego se desvanece.",
+        "charge_tile": "Carga en la hoja",
+        "charge_note": "umbral: {{threshold}} µC",
+        "left_tile": "Un toque más aún basta durante",
+        "left_done": "ya disparada",
+        "needed_tile": "Toques hasta que se cierra",
+        "needed_note": "a este ritmo",
+        "needed_never": "nunca basta, en este modelo",
+        "quick_tile": "Parte central",
+        "quick_note": "para tres quintos del camino",
+        "quick_stuck": "no salta",
+        "alpha_tile": "Lo que cuesta estirar (α)",
+        "alpha_note": "salta desde {{critical}}, más o menos",
+        "status": {
+          "idle": "La trampa está abierta. Nada ha tocado aún un pelo.",
+          "ready": "La trampa está abierta. Ponga en marcha el reloj: toca un pelo cada {{gap}} s.",
+          "soon": "Demasiado pronto tras la última señal: este toque no dispara ninguna nueva.",
+          "holds": "La trampa se acuerda. Mientras la curva esté por encima de la línea inferior, basta un toque más.",
+          "faded": "Se ha desvanecido demasiada carga: un solo toque más ya no basta.",
+          "never": "Sigue abierta después de {{beats}} toques: cada {{gap}} s es demasiado poco a menudo. En este modelo no basta entonces ningún número de toques.",
+          "moving": "Se ha alcanzado el umbral, la hoja empieza a moverse.",
+          "snap": "Cerrada, tras {{signals}} señales. Primero la hoja se arrastra, luego salta: tres quintos del camino en {{quick}} s.",
+          "smooth": "Cerrada, tras {{signals}} señales. Esta hoja es tan plana que se desliza en vez de saltar: tres quintos del camino en {{quick}} s.",
+          "stuck": "Disparada, tras {{signals}} señales, pero atascada: esta hoja está tan abombada que no salta."
+        }
+      },
+      "model": {
+        "signal": "Un toque rápido dobla un pelo, y por la hoja corre una señal eléctrica. Siempre es igual de grande. En el modelo deja en la hoja una cantidad fija de carga, y esa carga es la memoria de la trampa: se desvanece despacio, y una segunda señal se le suma.",
+        "charge": "La carga en la hoja: cada señal aporta 6 µC, y lo aportado baja en 39,7 s a algo más de un tercio. Con 10 µC la trampa se cierra.",
+        "window": "Dos señales juntas bastan solo si las separan como mucho 16,1 s. Si los toques llegan a ritmo fijo con más de 36,4 s entre ellos, en este modelo no bastan ni siquiera infinitos.",
+        "reports": "La investigación da tiempos distintos: un trabajo, de 15 a 20 s; varios, unos 30 s. Las cargas del modelo no son medidas: se fijaron y ajustaron para que el modelo concuerde con ensayos de toques simples y dobles. Con los demás números iguales, para 30 s la carga tendría que desvanecerse casi el doble de despacio, con 74 s en vez de 39,7 s.",
+        "leaf": "El cierre es mecánica. Cada lóbulo está curvado en dos direcciones, como un cuenco poco hondo, y hacia fuera cuando está abierto. La planta cambia cuánto querría curvarse el lóbulo a través del nervio central. Pero un cuenco no se puede volver del revés sin estirarlo, y la hoja se resiste a eso.",
+        "energy": "Lo que le cuesta a la hoja una forma: apartarse de la curvatura que querría tener, a través y a lo largo, y estirarse. La hoja reposa donde el coste es mínimo. Todas las curvaturas se miden en unidades del abombamiento de la hoja abierta.",
+        "alpha": "Lo que cuesta estirar comparado con doblar. Las hojas grandes, muy abombadas y finas tienen un α grande. Para la hoja típica, con 1 cm, 1 mm y 10 1/m, vale 1.",
+        "two_shapes": "Por debajo de α ≈ 0,8 la hoja se desliza de forma continua de abierta a cerrada. Por encima hay, durante un rato, dos formas de reposo, una abierta y una cerrada. La hoja se queda en la abierta hasta que esta desaparece, y entonces salta a la otra. Con el tamaño de hoja de aquí, el límite está en un abombamiento de 8,9 1/m. Desde 14,1 1/m la planta del modelo no dobla lo suficiente: la hoja se atasca. También en trampas reales se vieron hojas que empezaban y no saltaban; un apretón con los dedos ayudó.",
+        "real_count": "La trampa real sabe más. Si se dobla un pelo despacio, un solo toque puede disparar dos señales y cerrar la trampa. El calor cambia la cuenta. Y ensayos de 1916 con pausas de hasta 20 minutos apuntan a una segunda memoria, mucho más lenta: el «nunca» vale solo en el modelo.",
+        "real_leaf": "Qué cambia la curvatura dentro de la hoja fue mucho tiempo una pregunta abierta. Un trabajo de 2026 halla que las paredes celulares de la piel exterior se ablandan en cosa de un segundo y liberan así tensión almacenada. El agua que fluye sería demasiado lenta para eso. El modelo de aquí no dice nada al respecto: da el cambio por supuesto.",
+        "to_nerve": "Cómo corre una señal así, todo o nada, lo muestra:",
+        "to_dose": "Otra cosa que se suma y se desvanece:",
+        "to_buckling": "Otra cosa que aguanta mucho y de pronto cede:"
+      },
+      "computed": {
+        "closed": "La carga tiene una fórmula cerrada, y la página la calcula de nuevo para cada instante. Entre dos señales pasan al menos 1,03 s, como en el modelo de la fuente. Cuánto pueden separarse tres o más toques lo busca la página partiendo por la mitad.",
+        "motion": "La hoja se mueve hacia donde le cuesta menos, tanto más deprisa cuanto más empinada es la bajada del coste. El agua del tejido la frena. La página calcula este movimiento en 4000 pasos pequeños a lo largo de 2 s (Runge y Kutta).",
+        "fit": "Los investigadores ajustaron los números 3 y 0,05 y el tiempo de 1/94 s a una hoja filmada. Que la hoja típica haga aquí tres quintos del camino en 0,10 s, como la filmada, no es por tanto una predicción independiente. El primer quinto dura aquí 0,22 s; se filmó cerca de un tercio de segundo. Calculamos el freno de forma más sencilla que la fuente, donde el agua que fluye tiene una memoria corta.",
+        "left_out": "No está en el modelo: doblar un pelo despacio, la influencia del calor, la segunda memoria más lenta, el tiempo que tarda la señal, las diferencias entre plantas y todo lo que viene después del cierre. Se supone que cada hoja se dobla con tanta fuerza como la filmada."
+      },
+      "sweet": {
+        "answer": "Con una memoria corta y una hoja que salta. Un toque solo no mueve nada. Solo si pronto le sigue un segundo, como con una mosca que anda por ahí, alcanza la carga, y la hoja salta a su segunda forma.",
+        "touches": "Toques",
+        "apart": "separados como mucho",
+        "any": "tantos como se quiera",
+        "why": "Hasta aquí pueden separarse en este modelo toques a ritmo fijo. Una sola señal, según los investigadores, no es razón suficiente para cerrar la trampa: podría venir de cualquier cosa, y cada trampa que se cierra en vano le cuesta algo a la planta.",
+        "flip": "¿Y la rapidez? La planta dobla solo despacio. Como la hoja se resiste, va acumulando tensión, y al saltar esta se libera de golpe.",
+        "caption": "De izquierda a derecha la planta intenta doblar la hoja cada vez más. Solo se dibujan formas en las que puede reposar. En la hoja típica la rama de arriba se acaba: allí salta a la de abajo. En la muy abombada llega hasta el borde.",
+        "on": "La trampa sigue contando. Si el animal se agita y toca los pelos unas cuantas veces más, se cierra con más fuerza, y tras unas cinco señales la planta fabrica las sustancias para digerir. Si ya nada se mueve, vuelve a abrirse al cabo de unas horas."
+      },
+      "symbols": {
+        "Q": "carga en la hoja",
+        "Qs": "carga que aporta una señal (6 µC)",
+        "Qc": "carga con la que se cierra la trampa (10 µC)",
+        "t": "tiempo",
+        "ti": "momento de la señal número i",
+        "tau": "tiempo en que la carga baja al 37 % (39,71 s)",
+        "T2": "mayor separación con la que bastan dos señales",
+        "Tinf": "separación desde la que no bastan ni infinitas",
+        "U": "coste de la forma (energía elástica, sin unidad)",
+        "Kx": "curvatura a través del nervio central (abierta = 1)",
+        "Ky": "curvatura a lo largo del nervio central (abierta = 1)",
+        "Kn": "curvatura a través que la hoja querría tener",
+        "alpha": "lo que cuesta estirar comparado con doblar",
+        "L": "tamaño de la hoja",
+        "kappa": "abombamiento de la hoja abierta",
+        "h": "grosor de la hoja",
+        "Kdot": "rapidez con que cambian las dos curvaturas",
+        "A": "número de freno del agua que fluye (2,01)",
+        "tP": "escala de tiempo del agua en el tejido (1/94 s)",
+        "t_shut": "tiempo desde que se alcanzó el umbral"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flytrap": {
+          "window": {
+            "title": "Dos toques: separados 16 s como mucho",
+            "setting": "Un reloj toca cada 16 s.",
+            "reads": "Dos señales bastan hasta esta separación.",
+            "why": "Comprueba la memoria de la trampa con lo observado: un trabajo da de 15 a 20 s. Se compara con el centro y se admite todo el intervalo. Otros trabajos dan unos 30 s, que este modelo no alcanza."
+          },
+          "three": {
+            "title": "Tres toques: 31,1 s como mucho",
+            "setting": "Un reloj toca cada 31 s.",
+            "reads": "Lo que queda de tres señales suma justo el umbral.",
+            "why": "Comprueba la suma de más de dos señales.",
+            "step": "De un toque al siguiente queda la fracción r. Tres señales dan una ecuación de segundo grado para r, y de r sale la separación. Los números 6, 10 y 39,71 están en la fuente; la página busca la separación partiendo por la mitad."
+          },
+          "never": {
+            "title": "Desde 36,4 s no basta ningún número",
+            "setting": "Un reloj toca cada 36,5 s.",
+            "reads": "Infinitas señales suman justo el umbral.",
+            "why": "Comprueba el límite desde el que la trampa del modelo queda abierta. En trampas reales no es estricto: tienen una segunda memoria, más lenta.",
+            "step": "Infinitas señales a ritmo fijo son una serie geométrica de suma 1/(1 − r). Solo llega al umbral si de un toque al siguiente queda al menos 0,4 de la carga."
+          },
+          "typical": {
+            "title": "La hoja típica: α = 1",
+            "setting": "Hoja de 1 cm, 1 mm de grosor, abombamiento 10 1/m.",
+            "reads": "Tamaño a la cuarta por abombamiento al cuadrado, entre grosor al cuadrado.",
+            "why": "Comprueba el número que decide entre deslizarse y saltar, con el ejemplo de la fuente."
+          },
+          "critical": {
+            "title": "Salta desde α = 0,8",
+            "setting": "Abombamiento 8,9 1/m, justo por debajo.",
+            "reads": "Desde aquí la hoja tiene durante un rato dos formas de reposo.",
+            "why": "Comprueba el límite entre deslizarse y saltar. La página busca desde qué α retrocede la curva de las formas de reposo, y halla el valor de la fuente."
+          },
+          "quick": {
+            "title": "Tres quintos del camino en 0,1 s",
+            "setting": "La hoja típica, toques cada 5 s.",
+            "reads": "La parte rápida, en medio del movimiento.",
+            "why": "Comprueba el movimiento con la hoja filmada. Los números del modelo se ajustaron a esa hoja; el acuerdo muestra, pues, que aquí basta el cálculo más sencillo."
+          }
+        }
+      },
+      "symbols": {
+        "flytrap_Qs": "carga que aporta una señal",
+        "flytrap_Qc": "carga con la que se cierra la trampa",
+        "flytrap_tau": "tiempo en que la carga baja al 37 %",
+        "flytrap_T2": "mayor separación con la que bastan dos señales",
+        "flytrap_T3": "mayor separación con la que bastan tres señales",
+        "flytrap_Tinf": "separación desde la que no basta ningún número",
+        "flytrap_r": "fracción de la carga que queda hasta el toque siguiente",
+        "flytrap_alpha": "lo que cuesta estirar comparado con doblar",
+        "flytrap_alphac": "valor de α desde el que la hoja salta",
+        "flytrap_L": "tamaño de la hoja",
+        "flytrap_kappa": "abombamiento de la hoja abierta",
+        "flytrap_h": "grosor de la hoja",
+        "flytrap_tq": "duración de los tres quintos centrales del camino"
+      }
+    }
+  }
+}

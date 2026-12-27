@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "candlesync": {
+      "at": {
+        "bundle": "A single candle burns calmly. Put three so close that their flames become one, and it flickers some ten times a second, by itself and without end.",
+        "pair": "Stand two such bundles side by side and they find a common beat. Close together they flicker at the same moment. A little further apart they take turns: while one flame is tall, the other is small.",
+        "slow": "Here the bundles burn in slow motion, because at ten times a second the eye sees no more than a tremble. Everything is computed, not filmed."
+      },
+      "view_scene": "Drawing: one or two bundles of candles with their flames",
+      "view_trace": "Chart: the flames’ temperature over the last tenths of a second",
+      "view_leap": "Chart: how often two bundles flicker, over their distance",
+      "view_count": "Chart: how often one bundle flickers, over the number of its candles",
+      "chart": {
+        "seconds": "seconds until now",
+        "heat": "temperature (× room temperature)",
+        "first": "left bundle",
+        "second": "right bundle",
+        "caption": "The last 0.8 seconds: how many times as hot as the room the flame is, reckoned in kelvin."
+      },
+      "leap": {
+        "together": "together",
+        "in_turn": "taking turns",
+        "alone": "one bundle alone",
+        "distance": "distance (cm)",
+        "rate": "pulses a second",
+        "caption": "Two bundles of six candles in the model, started a tenth of a pulse apart. Grey is the range in which one experiment found the leap."
+      },
+      "count": {
+        "candles": "candles in the bundle",
+        "rate": "pulses a second",
+        "still": "calm",
+        "caption": "One bundle alone in the model: from three candles on the flame flickers, with more than four ever more slowly."
+      },
+      "play": {
+        "title": "Light two bundles",
+        "hint": "Let the two bundles burn until they have found each other. Then move them apart, and back together.",
+        "caption": "Slow motion. The hotter the flame in the model, the taller it is drawn. The distance is from edge to edge; the coloured band belongs to the line in the chart.",
+        "bundles": "Bundles",
+        "one": "One",
+        "two": "Two",
+        "near": "Close",
+        "far": "Further apart",
+        "skip": "+{{seconds}} s",
+        "candles": "Candles in the bundle",
+        "candles_hint": "Tied tightly together, so that they share a single flame.",
+        "distance": "Distance",
+        "distance_hint": "Between two bundles of six candles each. Moving them gives the right flame a breath of air.",
+        "lag": "Head start",
+        "lag_hint": "How much of a pulse the left flame is ahead at first. 50 % means exactly taking turns.",
+        "coupled": "The flames feel each other",
+        "coupled_hint": "Switched off, each bundle burns as if it were alone.",
+        "hz_tile": "Pulses a second",
+        "lag_tile": "Apart in time",
+        "alone_tile": "One bundle alone",
+        "heat_tile": "Left flame, times room temperature",
+        "still_note": "burns calmly",
+        "status": {
+          "one_still": "A single candle burns calmly.",
+          "two_still": "Two candles still burn calmly in the model.",
+          "flickers": "{{candles}} candles flicker by themselves, {{hz}} times a second.",
+          "start": "The two flames have only just begun.",
+          "uncoupled": "Each flickers on its own. They stay as far apart as they were: {{lag}} % of a pulse.",
+          "together": "They flicker together, {{hz}} times a second.",
+          "in_turn": "They take turns, each flickering {{hz}} times a second.",
+          "between": "Not agreed yet: they are {{lag}} % of a pulse apart."
+        }
+      },
+      "model": {
+        "intro": "The model knows only two things about each flame: how hot it is and how much oxygen it has left. It comes from Gergely and others (2022), who improved an older one by Kitahata and others (2009).",
+        "heat": "The flame loses heat and gains new heat from the oxygen. The hotter it is, the faster it burns. The small factor on the left makes the temperature follow almost at once.",
+        "oxygen": "Air flows in and the flame uses up the oxygen. This is much slower, and that is why the flame flickers: it flares up, runs short of air, sinks, and flares up again as soon as there is enough air.",
+        "candles": "More candles use more oxygen. In the model one and two candles burn calmly, three flicker 9.8 times a second, twelve 8.5 times. Measured for three candles were 10.19 Hz, with a scatter of 0.29 Hz. For four candles others measured 11.6 Hz; the model gives only 10.0. From 13 candles on the model’s flame would be calm again; in the experiment a ring of 14 still flickered.",
+        "neighbour": "This is the neighbour’s influence: every change of its flame moves the air and brings the other one oxygen. Twice as far away it does so only a quarter as strongly. For the second flame the same holds the other way round.",
+        "cause": "Why flames feel each other at all is not finally settled. Kitahata and others suspected the radiated heat. As a test Gergely and others put a lamp beside a bundle that pulsed like a flame; the candles did not follow it. Other researchers explain the beat by whirls of air that rise beside the flames.",
+        "real": "Real flames can do more than this model. Between the two beats, bundles of four candles came to rest altogether in one experiment, and from only 2 cm on they took turns. More than about 5 cm apart they no longer kept a common beat. And together they flickered a little more slowly than alone, in the model a little faster: 10.1 instead of 9.6 times a second. The model’s temperature also swings too far, from 1.1 to 6.4 times that of the room; a real flame does not go nearly cold in between.",
+        "to_candle": "What burns in the flame, and what is left of it:"
+      },
+      "symbols": {
+        "u": "the flame’s temperature above the room’s, without a unit",
+        "udot": "how fast it changes",
+        "v": "oxygen in the flame, as a share of that in the air outside",
+        "e": "how fast the flame burns at this temperature",
+        "eps": "a small number, 0.001: the temperature follows much faster than the oxygen",
+        "au": "heat from the burning, 10",
+        "c": "a measure of the threshold of ignition, 5.1",
+        "vdot": "how fast the oxygen changes",
+        "av": "use of oxygen, a third for each candle",
+        "v1": "oxygen in the first flame",
+        "u1": "the first flame’s temperature above the room’s",
+        "u2dot": "how fast the second flame’s temperature changes",
+        "gamma": "strength of the influence, 0.00252",
+        "x": "distance of the bundles",
+        "f": "pulses a second",
+        "t": "moments of the first, eighth and ninth of the left flame’s last nine pulses",
+        "tp": "the right flame’s nearest pulse",
+        "phi": "how far apart in time, as a share of a pulse"
+      },
+      "computed": {
+        "steps": "Four equations, two for each flame, are solved step by step with the classical Runge-Kutta method, 0.38 milliseconds a step. Each flame starts as it burns alone.",
+        "pulses": "A pulse counts at the moment the flame passes a fixed temperature while flaring up. The last nine give the beat and the distance in time.",
+        "seconds": "The model’s authors chose its numbers to fit two bundles of six candles, so the leap is no prediction. We read a unit of the model’s time as 1.9 seconds, for only then do the ten to fourteen pulses a second of their figure come out.",
+        "left_out": "Left out: the flow itself, draughts and chance. That the use of oxygen grows by the same amount with every candle follows the authors; taking six candles as the starting point is ours. For two bundles of another size they give no numbers, so the two here always have six."
+      },
+      "sweet": {
+        "why": "Yes, and nobody sets it for them. A large flame uses up the oxygen faster than air flows in. It sinks, the air comes back, and it flares up again. A single candle needs so little that there is always enough air.",
+        "neighbour": "If a second bundle burns next to it, every flare there brings fresh air across. Very close, this push is strong and both flare up at once. Further away they take turns. The change is a leap: in the model it lies at 3.0 cm, and the beat jumps from 10.3 to 14.2 pulses a second. In one experiment the leap lay between 3 and 4 cm, in another it came nearer.",
+        "both": "In between, in the model, the past decides. At 2.5 cm, bundles that began almost at the same time stay together. If they come from further away taking turns, they go on taking turns there, 18.3 times a second, and only fall in with each other at 2.3 cm. We have found no measurement of this.",
+        "to_metronomes": "Pendulums find a common beat too, if they stand on the same board:",
+        "to_firefly": "And so do living things that only see one another:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "candlesync": {
+          "least": {
+            "title": "From three candles on",
+            "setting": "One bundle of two candles; then add a third.",
+            "reads": "Chen and others found by experiment: with fewer than three candles the flame stays calm, from three on it flickers.",
+            "why": "Checks where the flicker begins. This number did not go into the choice of the model’s numbers."
+          },
+          "three": {
+            "title": "How often three candles flicker",
+            "setting": "One bundle of three candles.",
+            "reads": "Gergely and others measured 10.19 Hz on average, in a tube.",
+            "why": "Checks the beat against a measurement. Twice its scatter of 0.29 Hz is allowed."
+          },
+          "still": {
+            "title": "The calm flame",
+            "setting": "One bundle of a single candle.",
+            "reads": "When everything stands still, the model’s flame is 6.66 times as hot as the room, in kelvin.",
+            "why": "Checks the step-by-step computation at a point that can be found without it.",
+            "step": "If the oxygen stays the same, v = 1/(1 + a_v·e(u)). Put into the equation of the temperature, that leaves an equation for u alone. With a_u = 10, a_v = 1/3 and c = 5.1, repeated halving gives u = 28.86, and T/T₀ = 1 + u/c."
+          },
+          "together": {
+            "title": "Close: together",
+            "setting": "Two bundles, 2.2 cm apart, started with a head start of 25 %, after 8 seconds.",
+            "reads": "Gergely and others found bundles of 3 and of 6 candles in step at small distances; only between 3 and 4 cm did that change.",
+            "why": "Checks that the bundles lose their head start. Half a per cent of a pulse is allowed. With Manoj and others’ bundles of four candles this held only up to 1 cm; from 2 cm on they already took turns."
+          },
+          "in_turn": {
+            "title": "Further apart: taking turns",
+            "setting": "Two bundles, 4 cm apart, started with a head start of 25 %, after 8 seconds.",
+            "reads": "Between 2 and 5 cm Manoj and others measured nearly 180 degrees, half a pulse.",
+            "why": "Checks the second beat from the same start."
+          },
+          "leap": {
+            "title": "Where the beat leaps",
+            "setting": "Two bundles, 3.1 cm apart, started with a head start of 10 %; at 2.9 cm they still find each other.",
+            "reads": "Gergely and others found the change between 3 and 4 cm.",
+            "why": "Checks the distance of the leap against the middle of the measured range, with half a centimetre to spare."
+          }
+        }
+      },
+      "symbols": {
+        "candlesync_Nmin": "least number of candles whose flame flickers",
+        "candlesync_f": "pulses a second",
+        "candlesync_N": "candles in the bundle",
+        "candlesync_u": "the flame’s temperature above the room’s, without a unit",
+        "candlesync_au": "heat from the burning, 10",
+        "candlesync_av": "use of oxygen, a third for each candle",
+        "candlesync_c": "a measure of the threshold of ignition, 5.1",
+        "candlesync_T": "temperature of the flame",
+        "candlesync_T0": "temperature of the room",
+        "candlesync_phi": "how far apart in time, as a share of a pulse",
+        "candlesync_x": "distance of the bundles",
+        "candlesync_xstar": "distance at which the beat leaps"
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "smallvillages": {
+      "view": "Hundert Schulen nach ihrer Grösse, jede mit dem Anteil der Kinder, die bestanden haben, dazu der Trichter des Zufalls",
+      "axes": {
+        "passed": "bestanden, in %",
+        "size": "Kinder, Schulen der Grösse nach"
+      },
+      "at": {
+        "league": "Hundert Schulen schreiben jedes Jahr denselben Test. Hier besteht jedes Kind mit derselben Chance, 60 von 100. Keine Schule ist also besser als eine andere. Eine Rangliste gibt es trotzdem.",
+        "do": "Lassen Sie Jahre vergehen und schauen Sie, woher die zehn besten und die zehn schlechtesten kommen. Was ändert sich, wenn alle Schulen gleich gross sind? Und wenn einige wirklich besser sind?"
+      },
+      "play": {
+        "title": "Hundert Schulen, ein Test",
+        "hint": "Beim Start vergeht Jahr um Jahr, erst einzeln, dann in grösseren Schritten. Tippen Sie auf eine Schule, um sie zu wählen.",
+        "caption": "Jede Marke ist eine Schule. Dreiecke nach oben: die zehn besten des Jahres; nach unten: die zehn schlechtesten. Der Ring zeigt die gewählte Schule. Zwischen den gestrichelten Linien, im Trichter, liegen fast alle Schulen, solange nur der Zufall sie unterscheidet.",
+        "next": "Ein Jahr weiter",
+        "smallest": "Kleinste Schule",
+        "smallest_hint": "Die grösste hat immer 1000 Kinder, die anderen liegen dazwischen. Ganz rechts sind alle gleich gross.",
+        "pupils": "Kinder",
+        "differ": "Echte Unterschiede",
+        "differ_hint": "So stark streuen die wahren Chancen der Schulen, in Prozentpunkten. Mit der Grösse haben sie nichts zu tun. Bei 0 sind alle gleich gut.",
+        "points": "Punkte",
+        "chance": "Chance zu bestehen",
+        "chosen": "Gewählte Schule",
+        "chosen_hint": "Nummer 1 ist die kleinste, Nummer 100 die grösste."
+      },
+      "status": {
+        "year": "Jahr {{year}}.",
+        "school": "Gewählte Schule: {{passed}} von {{size}} Kindern haben bestanden, {{share}} %, Rang {{place}} von 100.",
+        "ends": "Aus den zwanzig kleinsten Schulen kommen {{best}} der zehn besten und {{worst}} der zehn schlechtesten.",
+        "equal": "Alle Schulen sind etwa gleich gross. Die Grösse entscheidet nicht, wer an ein Ende kommt."
+      },
+      "figures": {
+        "school_title": "Zufall in der gewählten Schule",
+        "spread": "Streuung",
+        "points": "Punkte",
+        "above": "Chance auf 10 Punkte darüber oder mehr",
+        "below": "Chance auf 10 Punkte darunter oder mehr",
+        "years_title": "Alle Jahre bisher",
+        "years": "Jahre",
+        "outside": "Schulen ausserhalb des Trichters, pro Jahr"
+      },
+      "fifths": {
+        "view": "Balken für fünf Grössen von Schulen: links ihr Anteil an den Plätzen unter den zehn besten, rechts unter den zehn schlechtesten",
+        "axis": "Kinder pro Schule, je zwanzig Schulen",
+        "best": "unter den zehn besten",
+        "worst": "unter den zehn schlechtesten",
+        "caption": "Woher die besten und die schlechtesten kamen, in Prozent, über alle Jahre bisher. Gestrichelt: 20 %, so viel wäre es, wenn die Grösse keine Rolle spielte."
+      },
+      "chance": {
+        "view": "Balken für Schulen mit 10 bis 1000 Kindern: links die Chance auf ein Ergebnis mindestens 10 Punkte über der wahren Chance, rechts mindestens 10 Punkte darunter",
+        "axis": "Kinder pro Schule",
+        "best": "70 % oder mehr bestehen",
+        "worst": "50 % oder weniger bestehen",
+        "caption": "Wie wahrscheinlich ein so weit abweichendes Ergebnis allein durch Zufall ist, in Prozent, wenn jedes Kind mit der Chance 60 % besteht."
+      },
+      "model": {
+        "intro": "Jedes Kind ist wie ein Wurf mit einer gezinkten Münze: Es besteht mit der Chance p, unabhängig von den anderen. Die Schule zählt, wie viele von n bestanden haben, und meldet den Anteil. Das ist das ganze Modell.",
+        "binomial": "Die Chance, dass genau k von n Kindern bestehen. Der erste Faktor zählt, welche k es sein können, die beiden anderen geben die Chance für jede solche Auswahl.",
+        "spread": "So weit liegt der Anteil einer Schule üblicherweise neben der wahren Chance. Die Zahl der Kinder steht unter der Wurzel: Bei viermal so vielen Kindern halbiert sich die Streuung.",
+        "example": "Bei einer Chance von 60 % sind das für 20 Kinder 11.0 Punkte, für 1000 Kinder nur 1.5.",
+        "funnel": "Der Trichter reicht nach beiden Seiten drei Streuungen weit. Regiert nur der Zufall, liegen rund 99.7 % der Schulen darin. Er ist links weit und rechts eng, weil n links klein ist.",
+        "real": "Sind die Schulen wirklich verschieden, verrät es der Trichter. Bei echten Unterschieden von 5 Punkten liegen in der hier ausgelosten Liga im Mittel 12 von 100 Schulen ausserhalb statt 0.3, und zwar meist grosse. In einer kleinen Schule geht derselbe Unterschied im Zufall unter.",
+        "galton_link": "Wie aus vielen kleinen Zufällen eine Streuung wird, zeigen Kugeln auf einem Nagelbrett:"
+      },
+      "symbols": {
+        "P": "Chance, dass genau k Kinder bestehen",
+        "k": "Zahl der Kinder, die bestanden haben",
+        "n": "Zahl der Kinder in der Schule",
+        "p": "Chance jedes Kindes zu bestehen, von 0 bis 1",
+        "sigma": "Streuung des Anteils (Standardabweichung); 0.01 ist ein Prozentpunkt",
+        "share": "Anteil der Kinder, die bestanden haben"
+      },
+      "computed": {
+        "league": "Die Grössen steigen von der kleinsten Schule bis zu 1000 Kindern in gleichen Verhältnissen. Echte Unterschiede werden einmal ausgelost und bleiben über die Jahre. Beides ist unsere Wahl.",
+        "years": "Für jede Schule und jedes Jahr zieht der Browser eine Zufallszahl und liest an der ersten Formel ab, wie viele bestehen. Dann ordnet er die Anteile; bei Gleichstand entscheidet das Los. So geht es bis zu 1000 Jahre weit.",
+        "left_out": "Weggelassen ist, dass Kinder einer Schule einander ähnlich sind, denselben Unterricht haben und im nächsten Jahr zum Teil wieder dabei sind. Die ersten beiden machen die Streuung wirklicher Schulen grösser, das dritte macht aufeinanderfolgende Jahre einander ähnlicher. Auch Vor- und Nachteile, die an der Grösse selbst liegen, fehlen."
+      },
+      "sweet": {
+        "answer": "Weil in einer kleinen Schule wenige Kinder das Ergebnis stark verschieben. Bei 20 Kindern hebt jedes, das zusätzlich besteht, den Anteil um 5 Punkte, bei 1000 um 0.1. Kleine Schulen liegen deshalb oft weit über oder weit unter dem Mittel, grosse kaum je. Beide Enden der Rangliste gehören den Kleinen.",
+        "long_run": "In der Liga von oben, mit 20 bis 1000 Kindern und lauter gleich guten Schulen, stellen die zwanzig kleinsten über 1000 Jahre 50 % der zehn besten und 49 % der zehn schlechtesten. Die zwanzig grössten kommen auf 0.4 % an jedem Ende.",
+        "hospitals": "Amos Tversky und Daniel Kahneman fragten 1974: In einem Spital kommen täglich etwa 45 Kinder zur Welt, in einem anderen etwa 15. Welches zählt im Jahr mehr Tage mit über 60 % Knaben? Von 95 Studierenden sagten 53, beide etwa gleich viele. Rechnet man mit gleichen Chancen für Knaben und Mädchen, sind es im kleinen 55 Tage, im grossen 25.",
+        "counties": "Der Statistiker Howard Wainer zeigt es 2007 am Nierenkrebs in den Countys der USA. Die mit den tiefsten Raten sind meist sehr ländlich, und man denkt an gesunde Luft. Doch die mit den höchsten Raten sind es ebenso. Gemeinsam ist ihnen, dass wenige Menschen dort leben.",
+        "schools": "Um das Jahr 2000 flossen in den USA grosse Summen in kleinere Schulen, auch weil unter den besten viele kleine waren. Wainer und Harris Zwerling prüften 1662 Schulen in Pennsylvania. Unter den 50 besten der fünften Klasse waren viermal so viele der kleinsten, wie zu erwarten war, unter den 50 schlechtesten sogar noch mehr. Im Ganzen hing das Ergebnis dort kaum von der Grösse ab; in der elften Klasse schnitten die grossen Schulen besser ab.",
+        "judge": "Eine Rangliste sagt also wenig, solange die Grössen fehlen. Darum vergleicht man zum Beispiel Spitäler mit einem Trichterbild. Wer ausserhalb liegt, ist einen genaueren Blick wert. Wer innerhalb liegt, kann trotzdem besser oder schlechter sein; man sieht es nur nicht.",
+        "regression_link": "Warum auf ein Spitzenjahr meist ein mittleres folgt:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallvillages": {
+          "coin": {
+            "title": "Sechs Würfe, viermal Kopf: 5.95 %",
+            "setting": "Eine gezinkte Münze, die mit der Chance 0.3 Kopf zeigt, sechsmal geworfen.",
+            "reads": "Die Chance auf genau viermal Kopf.",
+            "why": "Prüft die Formel, nach der die Schulen gezogen werden. Von Hand: 15 · 0.0081 · 0.49 = 0.059535."
+          },
+          "spread": {
+            "title": "100 Kinder: 5 Punkte Streuung",
+            "setting": "Die kleinste Schule hat 100 Kinder, die Chance zu bestehen ist 50 %.",
+            "reads": "«Streuung» der gewählten Schule, wenn die kleinste gewählt ist.",
+            "why": "Prüft die Wurzel. Von Hand: √(0.25/100) = 0.05."
+          },
+          "small": {
+            "title": "Kleines Spital: 55 Tage",
+            "setting": "15 Geburten am Tag, Knaben und Mädchen gleich wahrscheinlich, ein Jahr lang. Als Schule: 15 Kinder, Chance 50 %.",
+            "reads": "Tage mit mehr als 60 % Knaben.",
+            "why": "Prüft den Rand der Verteilung bei wenigen Kindern.",
+            "step": "Tversky und Kahneman sagen nur, dass es im kleinen Spital mehr sind. Mehr als 60 % von 15 sind 10 Knaben oder mehr. Von den 32 768 möglichen Reihenfolgen haben 4944 so viele, also 15.1 %; mal 365 Tage."
+          },
+          "large": {
+            "title": "Grosses Spital: 25 Tage",
+            "setting": "45 Geburten am Tag, Knaben und Mädchen gleich wahrscheinlich, ein Jahr lang. Als Schule: 45 Kinder, Chance 50 %.",
+            "reads": "Tage mit mehr als 60 % Knaben.",
+            "why": "Prüft, dass dreimal so viele Geburten die Ausreisser seltener machen.",
+            "step": "Mehr als 60 % von 45 sind 28 Knaben oder mehr. Zählt man die Reihenfolgen mit 28 bis 45 Knaben zusammen und teilt durch 2⁴⁵, bleiben 6.8 %; mal 365 Tage."
+          },
+          "funnel": {
+            "title": "Im Trichter liegen 99.7 %",
+            "setting": "Alle Schulen haben 1000 Kinder, die Chance zu bestehen ist 60 %.",
+            "reads": "Die Chance, höchstens drei Streuungen neben der wahren Chance zu liegen.",
+            "why": "Prüft die Breite des Trichters. Die Quelle rechnet mit der Glockenkurve; Kinder zählt man in ganzen Zahlen, darum sind 0.1 % erlaubt."
+          },
+          "equal": {
+            "title": "Alle gleich gross: 20 von 100",
+            "setting": "Alle Schulen haben 1000 Kinder, die Chance ist 60 %, 1000 Jahre lang.",
+            "reads": "Anteil der ersten zwanzig Schulen an den Plätzen unter den zehn besten.",
+            "why": "Prüft, dass der Vorsprung der Kleinen verschwindet, wenn niemand klein ist. Es ist ausgelost, darum sind 5 % erlaubt.",
+            "step": "Wainer erwartet von den kleinsten 3 % der Schulen 3 % der Plätze, wenn die Grösse keine Rolle spielt. Ebenso stehen zwanzig von hundert Schulen 20 % der Plätze zu."
+          }
+        }
+      },
+      "symbols": {
+        "smallvillages_p": "Chance jedes Kindes zu bestehen",
+        "smallvillages_n": "Zahl der Kinder in der Schule",
+        "smallvillages_k": "Zahl der Knaben, oder der Kinder, die bestehen",
+        "smallvillages_T": "Tage im Jahr",
+        "smallvillages_sigma": "Streuung des Anteils (Standardabweichung)",
+        "smallvillages_P4": "Chance auf genau viermal Kopf",
+        "smallvillages_P": "Chance, dass das in der Klammer gilt",
+        "smallvillages_A": "Anteil an den Plätzen unter den zehn besten"
+      }
+    }
+  }
+}

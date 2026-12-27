@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bankedcurve": {
+      "at": {
+        "road": "Autópálya-lehajtón, versenypályán vagy vasúti pályán a kanyar gyakran ferde: kívül magasabb, mint belül. Egy bizonyos sebességnél a modellben akár tapadás nélkül is végig lehetne menni rajta.",
+        "here": "Itt az út 15°-ban döntött, sokkal meredekebb a szokásosnál, és majdnem olyan csúszós, mint a jég. Keresse meg a hozzá illő sebességet. Aztán menjen gyorsabban és lassabban, amíg az autó megcsúszik."
+      },
+      "view_road": "Az út és az autó hátulról, balra a kanyar közepe",
+      "view_bend": "A kanyar felülről, az autó az úton",
+      "view_chart": "A szükséges tapadás a sebesség függvényében",
+      "view_trick": "Két felvágott autó függőónnal, sík és döntött úton",
+      "legend": {
+        "middle": "← a kanyar közepe felé",
+        "load": "terhelés: {{deg}}° a függőlegestől",
+        "limit": "a tapadás eddig tart: {{deg}}° eltérés",
+        "square": "az útra merőleges: {{deg}}°"
+      },
+      "play": {
+        "title": "Át a kanyaron",
+        "hint": "Állítsa be a sebességet, a dőlést, a sugarat és a tapadást. A terhelés a súly és a kifelé húzás együtt, ahogy az autóban érezzük.",
+        "fit": "Illő sebesség",
+        "flat": "Sík út",
+        "caption": "A nyíl csak a terhelés irányát mutatja. Amíg a színes legyezőn belül marad, az abroncsok tartanak. Ha az autó megcsúszik, az út szélén megáll. Minden változtatás után újra középről indul.",
+        "bend_caption": "Felülről, méretarányosan, a beállított sebességgel: az autó áll, az út fut el mellette.",
+        "speed": "Sebesség",
+        "speed_hint": "Az egész kanyarban ugyanaz marad.",
+        "bank": "Az út dőlése",
+        "bank_hint": "Ennyit lejt az út a kanyar közepe felé. A közönséges utak alig lépik túl az 5°-ot, a rövid kerékpárpályák nagyjából 45°-ig mennek.",
+        "radius": "A kanyar sugara",
+        "radius_hint": "A kicsi szűk kanyart jelent. A lentebbi példában szereplő vasúti ív sugara 1746 m.",
+        "grip": "Az abroncsok tapadása",
+        "grip_hint": "Mennyi súrlódást csinál az abroncs az útra nehezedő nyomásból. Egy tankönyv szerint a gumi száraz betonon 1,0, nedvesen 0,7, a cipő jégen 0,1.",
+        "neutral": "A kanyarhoz illő sebesség",
+        "needed": "Szükséges tapadás",
+        "slowest": "Tart, ha legalább",
+        "fastest": "Tart, ha legfeljebb",
+        "lean": "Terhelés a függőlegestől",
+        "felt": "Terhelés a bent ülőkön",
+        "felt_note": "1 g a saját súly",
+        "status": {
+          "slips_out": "Túl gyors: az autó kifelé csúszik, és {{edge}} s múlva az út szélén van. Legfeljebb {{fastest}} km/h sebességnél maradna a nyomán.",
+          "slips_in": "Túl lassú ehhez a lejtőhöz: az autó befelé csúszik, és {{edge}} s múlva az út szélén van. Legalább {{slowest}} km/h sebességnél maradna a nyomán.",
+          "fits": "Összeillik: a terhelés egyenesen az útba nyom. Oldalirányban az abroncsoknak gyakorlatilag nem kell tapadás.",
+          "flat": "Az autó megmarad, de csak az abroncsoknak köszönhetően: a sík út nem segít. A szükséges tapadás {{needed}}, a meglévő {{grip}}.",
+          "faster": "Az autó megmarad. Gyorsabb, mint az illő {{neutral}} km/h, ezért a terhelés kifelé húz. A szükséges tapadás {{needed}}, a meglévő {{grip}}.",
+          "slower": "Az autó megmarad. Lassabb, mint az illő {{neutral}} km/h, ezért a terhelés befelé húz. A szükséges tapadás {{needed}}, a meglévő {{grip}}."
+        }
+      },
+      "chart": {
+        "axis": "sebesség, km/h",
+        "needed": "szükséges tapadás",
+        "there": "meglévő tapadás: {{grip}}",
+        "caption": "A szürke részeken az autó megcsúszik. Ahol a vonal a nullát érinti, ott illik össze a sebesség és a kanyar. A pont az Ön menete; ha 1-nél több tapadás kell, a felső szélen áll."
+      },
+      "model": {
+        "answer": "A kanyarban kifelé húz valami, annál jobban, minél gyorsabban megyünk. A döntött út felfogja ezt a húzást: maga az út tolja az autót egy kicsit a kanyar közepe felé. Így az abroncsoknak kevesebbet kell tartaniuk.",
+        "load_intro": "Az autóban egyszerre két dolgot érzünk, a lefelé mutató súlyt és a kifelé húzást. Együtt egy ferde terhelést adnak, amely lefelé és kifelé mutat.",
+        "load": "Hogy mennyire ferde a terhelés, csak a sebességen és a sugáron múlik. Kétszeres sebesség négyszer akkora húzást jelent kifelé.",
+        "neutral": "Ha az út pontosan merőleges a terhelésre, α egyenlő θ-val. Ekkor minden egyenesen a burkolatba nyom, és semmi sem húz oldalra. Ebből adódik az illő sebesség.",
+        "grip": "Minden más sebességnél a terhelés az úthoz képest kissé oldalra mutat. Ezt az abroncsoknak kell felfogniuk, és a tapadásuknál többre nem képesek.",
+        "limits": "A tapadás φ szögnyi eltérést enged a terhelésnek, amelynek tangense μ. Ebből adódik a legnagyobb és a legkisebb sebesség. Ha φ nagyobb a dőlésnél, az álló autó is a helyén marad.",
+        "numbers": "100 m sugárnál és 15° dőlésnél 58 km/h illik a kanyarhoz. 0,1-es tapadással az autó 45,6 és 69,3 km/h között marad a nyomán. Sík úton ugyanez a tapadás csak 35,6 km/h-ig volna elég. 80 km/h-nál 2,1 s alatt csúszik ki a külső szélre, állva 1,8 s alatt a belsőre.",
+        "road": "A közönséges utak jóval laposabbak. Németországban a Wikipédia szerint a kanyarokban az oldalesés 8 %-ig emelhető, ez 4,6°. Egy 200 m sugarú kanyarban ez a modellben csak 45 km/h-hoz illik. 80 km/h-nál az abroncsoknak 0,17-es tapadás kell a sík úti 0,25 helyett: a dőlés egyharmadát leveszi róluk. Cserébe 8 %-on az álló autó 0,1-es tapadással is a helyén marad, 15°-on nem.",
+        "rail": "A vasútnál a külső sín fekszik magasabban. Egy példa a Wikipédiából: 1746 m sugárnál és 152 mm magasságkülönbségnél 150 km/h az illő sebesség. 201 km/h-hoz 119 mm hiányozna. A gyorsabb vonatok a külső, a lassabbak a belső sínt nyomják jobban, ezért a magasság kompromisszum.",
+        "track": "A 250 m-es kerékpárpályák kanyarjainak sugara 19 és 25 m között van, és nagyjából 45°-ban döntöttek. A modellben ehhez 49–56 km/h illik. Egy ökölszabály szerint a versenyzők 40–50 km/h-nál állnak merőlegesen a pályára.",
+        "real": "A tankönyv nem adja meg az abroncs tapadását jégen, és döntött kanyarban haladó autóról nem találtunk mérést. Ez modell, nem vezetési tanács.",
+        "lean": "Aki két keréken megy, maga dől be:",
+        "wall": "Ahol az út teljesen függőleges:"
+      },
+      "computed": {
+        "closed": "Itt minden zárt képlet, időlépések nélkül. Mozgás csak akkor jön hozzá, ha a tapadás nem elég: a terhelés maradéka oldalra gyorsítja az autót.",
+        "slip": "A zárójel első tagja oldalra húz, a második a súrlódás, amely ellene tart. A gyorsulásból és a 2,5 m-es útból adódik, mennyi idő alatt ér az autó az út szélére.",
+        "assumed": "Feltevésünk egy 7 m széles út, közepén az autóval, és olyan abroncsok, amelyek csúszva is ugyanúgy tapadnak, mint tartva. Csúszás közben a sebesség, az irány és a sugár a régi marad.",
+        "left_out": "Nem számoljuk: hogy egy magas jármű felborulhat, a kerekek eltérő terhelését, a rugózást, a motor és a fék által felhasznált tapadást, a levegőt és az átmenetet az egyenesből a kanyarba."
+      },
+      "sweet": {
+        "trick": "Képzeljen egy függőónt az autóba. Megmutatja, merre húz a terhelés. Sík úton a kanyarban ferdén lóg, és ezt az abroncsoknak kell megtartaniuk. A döntött úton, az illő sebességnél, egyenesen lóg az autó padlójához képest, mintha az autó állna.",
+        "flat": "sík",
+        "tilted": "döntött",
+        "needs": "szükséges tapadás: {{grip}}",
+        "caption": "Ugyanaz a 100 m-es kanyar, kétszer 58 km/h-val. Balra az út sík, jobbra 15°-ban döntött.",
+        "mass": "A tömeg nem számít. A nehéz autót jobban húzza kifelé, de pontosan ugyanannyival jobban is nyomja az útra. Ezért a modellben egy dőlés a teherautónak és a kisautónak egyformán jó, ha egyforma gyorsan mennek."
+      },
+      "symbols": {
+        "alpha": "a terhelés és a függőleges közötti szög",
+        "theta": "az út dőlése",
+        "v": "sebesség",
+        "r": "a kanyar sugara",
+        "g": "nehézségi gyorsulás, 9,81",
+        "v0": "illő sebesség",
+        "mu0": "szükséges tapadás",
+        "mu": "az abroncsok tapadása, a súrlódási együttható",
+        "vmax": "a legnagyobb sebesség, amely tart",
+        "vmin": "a legkisebb sebesség, amely tart",
+        "phi": "a tapadás által megengedett szög",
+        "a": "oldalirányú gyorsulás",
+        "n": "a terhelés osztva a súllyal"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bankedcurve": {
+          "highway": {
+            "title": "Az autópálya kanyarja",
+            "setting": "105 km/h 1200 m sugárnál.",
+            "reads": "A tankönyv szerint 4,14°.",
+            "why": "Azt ellenőrzi, milyen dőlés illik a sebességhez és a sugárhoz. A könyv g = 9,80-nal számol."
+          },
+          "timid": {
+            "title": "Nagyon lassan a lejtőn",
+            "setting": "20 km/h 100 m sugárnál és 15° dőlésnél.",
+            "reads": "A tankönyv szerint legalább 0,234-es tapadás kell.",
+            "why": "Azt ellenőrzi, mekkora tapadás kell egy túl lassú autónak."
+          },
+          "train": {
+            "title": "A vasúti ív",
+            "setting": "1746,4 m sugár, 152,4 mm magasságkülönbség 1511,3 mm szélességen.",
+            "reads": "A forrás szerint 149,99 km/h.",
+            "why": "Az illő sebességet ellenőrzi."
+          },
+          "deficiency": {
+            "title": "A gyorsabb vonat",
+            "setting": "201,17 km/h ugyanabban az ívben.",
+            "reads": "A forrás szerint 118,7 mm.",
+            "why": "Azt ellenőrzi, mennyire ferde a terhelés: ennyivel kellene magasabban lennie a külső sínnek, hogy összeilljenek."
+          },
+          "fastest": {
+            "title": "A legnagyobb sebesség",
+            "setting": "100 m sugár, 15° dőlés, 0,1-es tapadás.",
+            "reads": "Kézzel számolva: 69,32 km/h.",
+            "why": "A felső határt ellenőrzi.",
+            "step": "Az út nyomása abból adódik, hogy függőlegesen minden kiegyenlíti egymást, a súrlódás pedig a határán van. Aztán felezésekkel szűkítjük a sebességet, amíg a nyomás és a súrlódás együtt pontosan a körmozgást adja."
+          },
+          "slip": {
+            "title": "A csúszás",
+            "setting": "80 km/h ugyanabban a kanyarban.",
+            "reads": "Kézzel számolva: 2,08 s 2,5 m-re.",
+            "why": "Azt ellenőrzi, mennyi idő alatt ér az autó az út szélére.",
+            "step": "A kifelé húzás, a súly és a súrlódás az út mentén adja a gyorsulást. Ebből a sebességet és az utat tízezred másodperces lépésekben adjuk össze, amíg el nem érjük a 2,5 m-t."
+          }
+        }
+      },
+      "symbols": {
+        "bankedcurve_theta": "az út vagy a vágány dőlése",
+        "bankedcurve_alpha": "a terhelés és a függőleges közötti szög",
+        "bankedcurve_v": "sebesség",
+        "bankedcurve_r": "a kanyar sugara",
+        "bankedcurve_g": "nehézségi gyorsulás, 9,81",
+        "bankedcurve_mu": "az abroncsok tapadása, a súrlódási együttható",
+        "bankedcurve_h": "a két sín magasságkülönbsége",
+        "bankedcurve_w": "a szélesség, amelyen mérik",
+        "bankedcurve_dh": "hiányzó magasságkülönbség",
+        "bankedcurve_n": "az út nyomása kilogrammonként",
+        "bankedcurve_q": "kifelé húzás kilogrammonként",
+        "bankedcurve_a": "oldalirányú gyorsulás",
+        "bankedcurve_s": "oldalirányú út",
+        "bankedcurve_t": "idő"
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "screwthread": {
+      "at": {
+        "screw": "A screw clamps two plates together. Two fingers turn it tight. Now the plates push back with all their force, and yet the screw does not turn out again.",
+        "page": "Here you see the screw cut open, and beside it one turn of its thread, unrolled. Make the ramp steeper or smoother until the screw no longer holds."
+      },
+      "view_scene": "On the left a screw in two plates, on the right one turn of its thread unrolled to a ramp, with a load on it and a dashed line for the steepest ramp that friction holds",
+      "view_budget": "Three bars: where the torque goes when tightening, what then holds the screw, and what turns it back",
+      "scene": {
+        "starts": "threads: {{n}}",
+        "ramp": "Ramp: {{deg}}°",
+        "friction": "Friction holds up to {{deg}}°",
+        "round": "once round: {{mm}} mm",
+        "lead": "height per turn: {{mm}} mm"
+      },
+      "budget": {
+        "ramp": "ramp",
+        "thread": "friction in the thread",
+        "head": "friction under the head",
+        "tighten": "Tightening: {{nm}} N·m",
+        "holds": "What holds: {{nm}} N·m",
+        "back": "What turns back: {{nm}} N·m"
+      },
+      "play": {
+        "title": "Does it hold?",
+        "hint": "Move the slider “Threads”, and let the head run on balls.",
+        "size": "Size",
+        "head": "Under the head",
+        "head_rubs": "friction",
+        "head_rolls": "ball bearing",
+        "joint": "The plates",
+        "joint_still": "at rest",
+        "joint_slides": "sliding",
+        "caption": "Orange is the ramp, dashed blue the steepest one that friction in the thread holds. The ramp is drawn equally long for every size; its angle is true. How far the screw turns back is not computed.",
+        "torque_nm": "Torque of the fingers",
+        "torque_nm_hint": "Force times lever arm while tightening. With a small driver between their fingers, 60 dentists reached 0.34 N·m on average.",
+        "starts": "Threads",
+        "starts_hint": "This many threads wind round the screw side by side. Each one more makes the ramp steeper. Ordinary screws have one.",
+        "friction": "Coefficient of friction",
+        "friction_hint": "In the thread and under the head. 0 would be no friction at all; 0.15 is a usual value in calculations for screws.",
+        "clamp_tile": "clamping force",
+        "kg_tile": "as heavy as",
+        "loosen_tile": "torque to loosen it",
+        "loosen_none": "It turns back by itself.",
+        "ramp_tile": "angle of the ramp",
+        "share_tile": "share that goes up the ramp",
+        "least_tile": "thread alone holds from friction",
+        "status": {
+          "holds": "The screw holds. It presses with {{newton}} N, like a weight of {{kg}} kg. Loosening it takes {{nm}} N·m.",
+          "head": "The thread alone would not hold: the ramp has {{ramp}}°, and friction there holds only up to {{rough}}°. Friction under the head holds the screw all the same. Loosening it takes {{nm}} N·m.",
+          "even": "On the brink: what holds and what turns back are almost equal.",
+          "turns": "The screw turns back by itself. The ramp has {{ramp}}°, and friction in the thread holds only up to {{rough}}°. It is {{nm}} N·m short.",
+          "slides": "The screw pressed with {{newton}} N. Now the plates slide to and fro, friction no longer holds it, and the ramp turns it back with {{nm}} N·m."
+        }
+      },
+      "model": {
+        "intro": "In your mind, cut open one turn of the thread and unroll it. You get a ramp: as long as once round the screw, as high as the screw moves in one turn. On the M6 screw from the start it climbs 1 mm over 16.8 mm, which is 3.4°.",
+        "slope": "How steep the ramp is: the way per turn divided by the circumference at the middle of the thread.",
+        "tighten": "The torque to tighten. The first part pushes the load up the ramp, against friction. The second turns the head, which rubs on the plate.",
+        "head": "0.625 times the diameter is the lever arm of the friction under the head: one reckons with a ring that is on average 1.25 times as wide as the screw.",
+        "loosen": "The torque to loosen. Now it goes down the ramp, and friction brakes the other way. If the result is below naught, the screw turns back by itself.",
+        "lower": "That is why loosening is easier than tightening: tightening works against ramp and friction, while in loosening the ramp helps. Here it takes 28 % less. A doctoral thesis calls 15 to 20 % typical; the greater the friction, the smaller the difference.",
+        "link_avalanche": "A slope that holds up to a certain angle:",
+        "link_capstan": "Another helper made of nothing but friction:"
+      },
+      "computed": {
+        "how": "The page uses formulas, no time steps. The torque gives the clamping force, and that gives the torque to loosen. The same coefficient of friction holds in the thread and under the head.",
+        "flank": "The steepest angle that friction in the thread holds. The flanks of the thread lean by 30° and so press on each other harder than the screw pulls. That makes friction a little more effective.",
+        "middle": "The middle diameter of the thread, as the ISO standard for metric threads sets it.",
+        "sources": "The formula for the torque stands in a NASA manual on fasteners from 1990. The pitches are those of the metric coarse thread. Several threads on these pitches are only a means here to make the ramp steeper. In reality friction varies widely: the manual gives coefficients from 0.04 to 1.10, depending on material and lubricant. So the torque tells the clamping force of a real screw only roughly.",
+        "left_out": "Left out: that friction at rest is mostly greater than in motion, how much screw and plates give, and whether the thread bears the force. For sliding plates the page sets friction to naught. One study gives at most 0.02; even then the ramp still turns a single-thread screw back, but only just."
+      },
+      "sweet": {
+        "answer": "A screw stays tight because its ramp is gentler than the steepest that friction can hold. The plates do press on the ramp, but the load does not slide down, just as a box stays put on a gently sloping board. Pressing harder changes nothing, for friction grows with the force.",
+        "condition": "The thread alone holds as long as the ramp is less steep than the angle of friction. This is called self-locking.",
+        "price": "Friction has its price. On the screw from the start only 13 % of your torque goes up the ramp; friction swallows 87 %. Without any, the same fingers would press with 2199 N instead of 294 N. But as soon as they let go, the screw would turn back.",
+        "caption": "Your screw. All bars have the same scale. If the middle one is longer than the lowest, the screw holds.",
+        "steep": "More threads make the ramp steeper. If the head runs on balls, two threads hold on an M6 with a coefficient of friction of 0.15, and three no longer do. If the head rubs, even six hold in this model.",
+        "shake": "So why do screws come loose all the same? The main danger is plates that slide to and fro across the screw. Gerhard Junker showed this in 1969. What already slides one way is easily pushed any other way too. Then friction no longer holds against turning, and the ramp has its way.",
+        "back": "This is how strongly the ramp alone turns the screw back. A finer thread moves less per turn, so it is turned back more weakly.",
+        "link_phonebooks": "Two books held together by friction alone:"
+      },
+      "symbols": {
+        "phi": "angle of the ramp",
+        "rho": "angle of friction, the steepest ramp that friction in the thread holds",
+        "l": "way of the screw per turn: pitch times number of threads",
+        "d2": "middle diameter of the thread",
+        "d": "diameter of the screw",
+        "F": "clamping force",
+        "mu": "coefficient of friction",
+        "T": "torque to tighten",
+        "Tback": "torque to loosen",
+        "P": "pitch, the distance from one thread to the next",
+        "TR": "torque with which the ramp turns back"
+      }
+    },
+    "checks": {
+      "cases": {
+        "screwthread": {
+          "slope": {
+            "title": "The thread of an M8 climbs at about 3°",
+            "setting": "M8, one thread.",
+            "reads": "“angle of the ramp”.",
+            "why": "Checks the unrolled thread against a doctoral thesis on screws. It gives whole degrees, the page computes 3.17°; hence the deviation."
+          },
+          "smooth": {
+            "title": "Without friction the screw presses with 2199 N",
+            "setting": "M6, one thread, friction 0, 0.35 N·m.",
+            "reads": "“clamping force”.",
+            "why": "Checks the ramp alone: without friction all the work of the fingers must go into the clamping force."
+          },
+          "rule": {
+            "title": "1 N·m on an M8 gives about 625 N",
+            "setting": "M8, one thread, friction 0.15, 1 N·m.",
+            "reads": "“clamping force”.",
+            "why": "Checks the whole formula against the rule of thumb with the factor 0.20. The rule rounds it for all sizes; here it is 0.197. The NASA manual warns against using it blindly."
+          },
+          "tenth": {
+            "title": "A tenth of the effort is left",
+            "setting": "M8, one thread, friction 0.20.",
+            "reads": "“share that goes up the ramp”.",
+            "why": "Checks how the torque is split. The source gives 10 % for bolts in general; here it is 9.7 %."
+          },
+          "three": {
+            "title": "Three threads need a friction of 0.155",
+            "setting": "M6, three threads, head on balls.",
+            "reads": "“thread alone holds from friction”.",
+            "why": "Checks the limit of self-locking.",
+            "step": "A thread holds if the angle of friction is greater than the angle of the ramp. The ramp climbs 3 in 16.81; the leaning flanks add cos 30°. That gives 0.1546."
+          },
+          "loosen": {
+            "title": "Loosening takes 0.254 N·m",
+            "setting": "M6, one thread, friction 0.15, 0.35 N·m.",
+            "reads": "“torque to loosen it”.",
+            "why": "Checks the way back, down the ramp.",
+            "step": "In the manual’s formula the ramp changes its sign when loosening, while friction still works against the motion. From 0.35 N·m follow 293.7 N, and from them 0.2537 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "screwthread_l": "way of the screw per turn: pitch times number of threads",
+        "screwthread_d2": "middle diameter of the thread",
+        "screwthread_T": "torque to tighten",
+        "screwthread_F": "clamping force",
+        "screwthread_d": "diameter of the screw",
+        "screwthread_phi": "angle of the ramp",
+        "screwthread_mu": "coefficient of friction",
+        "screwthread_Tback": "torque to loosen",
+        "screwthread_rho": "angle of friction, the steepest ramp that friction in the thread holds",
+        "screwthread_eta": "share of the torque that goes up the ramp",
+        "screwthread_mustar": "least coefficient of friction with which the thread alone holds"
+      }
+    }
+  }
+}

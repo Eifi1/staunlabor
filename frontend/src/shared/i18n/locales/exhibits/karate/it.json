@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "karate": {
+      "at": {
+        "board": "Una tavola di pino, larga 29 cm e spessa quasi 2 cm, poggia su due sostegni. La sua venatura corre lungo i sostegni, non dall’uno all’altro. Dall’alto, il taglio di una mano scende verso il centro.",
+        "you": "Lei decide a che velocità arriva la mano, quanto è pesante e con quanta forza il braccio continua a spingere. La tavola si piega, poi si spezza oppure respinge la mano.",
+        "no_guide": "Qui si parla della fisica del colpo. La pagina non è una guida, e i suoi numeri non dicono quanto sopporta una mano."
+      },
+      "view_scene": "Una tavola su due sostegni, vista di lato; sopra, il taglio di una mano",
+      "view_energy": "Tre barre: ciò che porta la mano, ciò che ne resta e ciò che serve alla tavola",
+      "view_border": "Confine tra reggere e spezzarsi, secondo la velocità della mano e la spinta del braccio",
+      "scene": {
+        "bent": "piegata di {{mm}} mm",
+        "broken": "spezzata"
+      },
+      "play": {
+        "title": "Colpire",
+        "hint": "L’immagine è ferma nel momento della massima flessione o della rottura. Il pulsante di avvio mostra il colpo dall’inizio, rallentato 400 volte.",
+        "enough": "Quanto basta",
+        "grain": "Tavola",
+        "grains": {
+          "wide": "anelli larghi",
+          "narrow": "anelli stretti",
+          "along": "girata"
+        },
+        "caption": "Ogni spostamento verso l’alto o il basso è disegnato tre volte più grande della larghezza. Le linee nella tavola sono la venatura; nella tavola girata vanno da sostegno a sostegno. La freccia è la spinta del braccio.",
+        "at": "Tempo dal contatto",
+        "at_hint": "Sceglie un’immagine del colpo, in millesimi di secondo. Prima dello zero la mano è ancora in arrivo.",
+        "speed": "Velocità della mano",
+        "speed_hint": "La velocità con cui la mano arriva alla tavola. Feld, McNair e Wilk calcolarono nel 1979 6,1 m/s per il loro legno; secondo loro ci arrivano anche i principianti.",
+        "push": "Spinta del braccio",
+        "push_hint": "La forza con cui il braccio continua a spingere dal primo contatto, sempre uguale. 100 N sono il peso di circa 10 kg.",
+        "hand": "Massa della mano",
+        "hand_hint": "Ciò che accompagna il colpo in un solo pezzo. 0,58 kg è un valore assunto, da un esercizio in un forum di fisica; con parte dell’avambraccio sarebbe di più.",
+        "thick": "Spessore della tavola",
+        "thick_hint": "Il doppio dello spessore vuol dire quattro volte la forza fino alla rottura, ma metà flessione.",
+        "span": "Distanza tra i sostegni",
+        "span_hint": "Più distanti, la tavola si spezza con meno forza, ma prima si piega di più.",
+        "status": {
+          "still": "La mano è posata sulla tavola, senza velocità né spinta: non succede nulla.",
+          "breaks": "La tavola si spezza dopo {{ms}} ms, piegata di {{mm}} mm.",
+          "holds": "La tavola regge: si piega di {{peak}} mm e si spezzerebbe solo a {{limit}} mm.",
+          "kept": "Dell’energia della mano restano {{there}} J dopo l’urto; alla tavola ne servono {{need}} J.",
+          "both": "Dopo l’urto e con la spinta ci sono {{there}} J fino alla rottura, di cui {{push}} J dal braccio; alla tavola ne servono {{need}} J.",
+          "pushed": "Il braccio da solo, applicato di colpo, dà {{there}} J fino alla rottura; alla tavola ne servono {{need}} J."
+        },
+        "tiles": "In cifre",
+        "least_tile": "Velocità necessaria",
+        "least_note": "con la spinta impostata",
+        "least_push_tile": "Spinta necessaria",
+        "least_push_note": "alla velocità impostata",
+        "force_tile": "Forza di rottura",
+        "force_note": "applicata lentamente",
+        "stiff_tile": "Rigidezza",
+        "board_tile": "Tavola trascinata",
+        "board_note": "poco meno della metà del tratto tra i sostegni",
+        "kept_tile": "Resta dopo l’urto",
+        "kept_note": "dell’energia della mano",
+        "after_tile": "Velocità dopo la rottura",
+        "after_note": "la tavola regge"
+      },
+      "energy": {
+        "carried": "La mano porta: {{joules}} J",
+        "kept": "Restano dopo l’urto: {{joules}} J",
+        "kept_pushed": "Dopo l’urto, con la spinta: {{joules}} J",
+        "stored": "Alla tavola servono: {{joules}} J",
+        "caption": "Tre energie nella stessa scala. In chiaro, ciò che costa l’urto; nel colore della freccia, ciò che il braccio può aggiungere fino alla rottura. Se la barra centrale arriva al segno tratteggiato, la tavola si spezza."
+      },
+      "border": {
+        "holds": "regge",
+        "breaks": "si spezza",
+        "push": "Spinta del braccio (N)",
+        "speed": "Velocità della mano (m/s)",
+        "caption": "La tavola dell’inizio della pagina e una mano di 0,58 kg. Sotto la linea la tavola regge, sopra si spezza. I punti: solo velocità, solo spinta."
+      },
+      "sweet": {
+        "fast": "L’energia è forza per distanza, e qui la distanza è minuscola: dopo 4,9 mm la tavola è rotta. Perciò la mano deve portare già con sé l’energia. Sta nella velocità, e al quadrato: due volte più veloce vuol dire quattro volte tanto. In questo modello bastano 3,65 m/s.",
+        "push": "Se il braccio continua a spingere con 100 N, su questi 4,9 mm si aggiungono solo 0,49 J; ciò fa risparmiare 0,39 m/s. Senza alcuna velocità ci vorrebbero di colpo 500 N sulla tavola, il peso di 51 kg. Applicati lentamente, ne servirebbero addirittura 1000 N.",
+        "hand": "E la mano? L’osso è molto resistente: secondo Feld, McNair e Wilk è cinquanta volte più difficile da rompere del calcestruzzo. In questo modello la tavola piegata dell’inizio respinge al massimo con 1000 N, poi è in due. Il duro primo istante del contatto può essere di più e non è calcolato. Se invece la tavola regge, respinge la mano.",
+        "to_tablecloth": "Anche lì decide quanto poco dura:"
+      },
+      "model": {
+        "board_intro": "Una tavola su due sostegni, caricata al centro, è compressa sopra e tesa sotto. Si strappa sotto appena la tensione vi raggiunge la resistenza del legno. Fino ad allora si piega come una molla: doppia forza, doppia flessione.",
+        "board": "A sinistra la forza con cui la tavola si spezza, a destra quanto è piegata in quel momento. Entrambe derivano da resistenza, rigidezza e misure della tavola.",
+        "wood": "I numeri vengono da una prova in Australia (Ackland e Paterson, 2006): tavole di pino radiata, premute lentamente fino alla rottura. Letto sul loro diagramma, una tavola ad anelli larghi si è spezzata a 1000 N e 4,9 mm, una ad anelli stretti a 2000 N e 7,5 mm. Il diagramma riporta la scritta «premuta sul bordo». Ma la curva degli anelli larghi si accorda solo con il valore per il centro nella tabella dello studio, e così la prendiamo. Anche la tavola ad anelli stretti è trattata dal modello come premuta al centro. Girata, con le fibre da sostegno a sostegno, una ha richiesto 10,4 kN. Queste tavole variano molto: in due gruppi di tre le forze differivano di un quarto e di un terzo.",
+        "stored": "Tanto lavoro sta nella tavola piegata appena prima che si spezzi: metà della forza per la distanza, perché la forza cresce solo con la flessione. Qui 2,45 J, con anelli stretti 7,5 J, girata 11,7 J.",
+        "knock_intro": "Quando colpisce, la mano deve prima trascinare con sé la tavola ferma. La quantità di moto si conserva, ma una parte dell’energia va persa, come quando due grumi si incollano.",
+        "knock": "In alto la quantità di moto prima e dopo l’urto. In basso la massa di tavola che segue al centro: vicino ai sostegni si muove appena, perciò del tratto fra loro contano solo 17/35.",
+        "knock_numbers": "Tra i sostegni ci sono 0,69 kg di tavola, di cui contano 0,33 kg. Una mano di 0,58 kg conserva così il 63 % della sua energia; più la tavola è pesante rispetto alla mano, meno ne resta.",
+        "balance": "La tavola si spezza se l’energia della mano dopo l’urto, insieme al lavoro del braccio fino alla rottura, arriva almeno all’energia della tavola piegata.",
+        "real": "Un colpo vero richiede di più, perché qui la mano è un blocco duro. Una vera cede e assorbe essa stessa energia. Feld, McNair e Wilk ottennero nel 1979 6,1 m/s per il loro legno e 10,6 m/s per il calcestruzzo. Eppure il calcestruzzo si rompe già dopo 1 mm di flessione, tra 2500 e 3000 N: piegato immagazzina solo da 1,25 a 1,5 J, il loro legno 2,5 J. Il solo lavoro di flessione non spiega quindi la velocità necessaria.",
+        "to_girder": "Perché lo spessore conta tanto:"
+      },
+      "computed": {
+        "intro": "Dall’urto in poi la mano e il centro della tavola oscillano insieme sulla tavola che fa da molla, e il braccio continua a spingere in modo costante.",
+        "swing": "Un’oscillazione sotto carico costante: la spinta del braccio la spinge, la tavola la frena tanto più quanto più è piegata. Parte da zero con la velocità dopo l’urto.",
+        "solved": "La soluzione è una sinusoide spostata; non servono passi di calcolo. Se il suo punto più basso arriva alla flessione di rottura, la tavola si spezza: a 5 m/s dopo 1,7 ms, e la mano prosegue a 2,2 m/s. A 3 m/s la flessione è massima dopo 3,3 ms, e la tavola regge.",
+        "left_out": "Sono tralasciati: la mano morbida, la durezza del primo istante, le estremità sporgenti della tavola, il suo peso e il fatto che il legno resiste a un colpo rapido diversamente che a una pressione lenta. La densità, 480 kg/m³, e la rigidezza lungo le fibre vengono dal Wood Handbook del Forest Products Laboratory. Dopo la rottura la mano qui prosegue semplicemente."
+      },
+      "symbols": {
+        "F": "forza con cui la tavola si spezza",
+        "D": "flessione al centro alla rottura",
+        "sigma": "resistenza: la tensione a cui il legno si strappa",
+        "b": "larghezza della tavola, 0,29 m",
+        "d": "spessore della tavola",
+        "L": "distanza tra i sostegni",
+        "U": "energia nella tavola piegata alla rottura",
+        "m": "massa della mano",
+        "v": "velocità della mano all’impatto",
+        "M": "massa della tavola che segue al centro",
+        "rho": "densità del legno, 480 kg/m³",
+        "P": "spinta del braccio",
+        "E": "rigidezza del legno (modulo di elasticità)",
+        "u": "velocità comune subito dopo l’urto",
+        "x": "flessione al centro; con due punti, la sua accelerazione",
+        "k": "rigidezza della tavola come molla"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "karate_F": "forza con cui la tavola si spezza",
+        "karate_D": "flessione al centro alla rottura",
+        "karate_sigma": "resistenza: la tensione a cui il legno si strappa",
+        "karate_b": "larghezza della tavola, 0,29 m",
+        "karate_d": "spessore della tavola",
+        "karate_L": "distanza tra i sostegni",
+        "karate_U": "energia nella tavola piegata alla rottura",
+        "karate_m": "massa della mano",
+        "karate_v": "velocità della mano all’impatto",
+        "karate_M": "massa della tavola che segue al centro",
+        "karate_rho": "densità del legno, 480 kg/m³",
+        "karate_P": "spinta del braccio",
+        "karate_Q": "energia che costa l’urto",
+        "karate_s": "punto sulla tavola, 0 a un sostegno, 1/2 al centro"
+      },
+      "cases": {
+        "karate": {
+          "centre": {
+            "title": "977 N al centro",
+            "setting": "Tutto come all’apertura della pagina.",
+            "reads": "Nella prova australiana una tavola ad anelli larghi, premuta al centro, si è spezzata a 977 N.",
+            "why": "Verifica la forza letta sul diagramma della stessa prova con la sua tabella. È ammesso il 3 %. Il diagramma indica il bordo, ma la sua curva si accorda solo con questo valore del centro: tre tavole premute sul bordo hanno richiesto in media 1319 N. È una sola tavola."
+          },
+          "work": {
+            "title": "2,5 J fino alla rottura",
+            "setting": "Tutto come all’apertura della pagina.",
+            "reads": "Il legno di Feld, McNair e Wilk si è rotto dopo circa 1 cm di flessione a 500 N.",
+            "why": "Verifica se due legni misurati indipendentemente richiedono circa lo stesso lavoro. È ammesso il 5 %; che siano così vicini è anche fortuna, perché la tavola ad anelli stretti ne richiede già il triplo."
+          },
+          "thick": {
+            "title": "25 mm invece di 19 mm",
+            "setting": "Tavola ad anelli stretti, spessa 25 mm, il resto come all’inizio.",
+            "reads": "La tensione di rottura di una tavola piegata su due sostegni è 3FL/(2bd²).",
+            "why": "Verifica come la forza di rottura cresce con lo spessore.",
+            "step": "Stesso legno, stessa tensione: la forza cresce con il quadrato dello spessore. Da 2000 N a 19 mm si passa a 2000 N per (25/19)², cioè 3463 N."
+          },
+          "knock": {
+            "title": "Quanto costa l’urto",
+            "setting": "Velocità della mano 6,1 m/s, il resto come all’inizio.",
+            "reads": "Se due corpi restano uniti in un urto, perdono ½·m·M/(m + M) per il quadrato della loro velocità relativa.",
+            "why": "Verifica la perdita nell’urto e la massa di tavola che vi conta.",
+            "step": "La tavola è divisa in strisce sottili. Ognuna conta con il quadrato della sua quota della flessione al centro, in tutto 0,334 kg. Così la mano perde 3,94 dei 10,79 J."
+          },
+          "least": {
+            "title": "La velocità minima",
+            "setting": "Tutto come all’apertura della pagina.",
+            "reads": "Un’esercitazione universitaria tratta la tavola come una molla e calcola la velocità minima del pugno dalla conservazione dell’energia.",
+            "why": "Verifica la velocità necessaria mostrata dalla pagina, con la perdita nell’urto.",
+            "step": "Ciò che resta dopo l’urto deve uguagliare l’energia della tavola piegata, 2,45 J. Risolvendo per la velocità, sono 3,65 m/s."
+          },
+          "press": {
+            "title": "Solo spinta",
+            "setting": "Velocità della mano zero, spinta del braccio 500 N, il resto come all’inizio.",
+            "reads": "Fino alla rottura la tavola si piega come una molla: la forza cresce in modo uniforme con la flessione.",
+            "why": "Verifica il caso senza velocità: quanta forza deve gravare di colpo sulla tavola?",
+            "step": "Una forza costante compie sulla distanza D il lavoro P·D; la tavola assorbe ½·F·D. Uguagliando, P è metà della forza di rottura, 500 N."
+          }
+        }
+      }
+    }
+  }
+}

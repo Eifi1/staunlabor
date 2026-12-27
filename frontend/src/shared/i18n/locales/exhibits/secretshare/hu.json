@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "secretshare": {
+      "at": {
+        "safe": "A széf csak a számával nyílik. Senki se tudja azt egyedül, mégse legyen baj, ha valaki beteg. Ezért öt ember mindegyike kap egy saját számot, a részét. Bármelyik három rész megadja a széf számát, kettő semmit sem mond róla.",
+        "play": "Válassza ki, ki van ott a részével, és próbáltassa végig az összes számot: melyik illik a részekhez? Hívjon oda aztán egy harmadik embert. Végül számolja ki ugyanezt maradékok nélkül.",
+        "small": "Az igazi titkok, például egy jelszókezelő kulcsa, sokkal nagyobbak. Itt a számok olyan kicsik, hogy mindet végig lehet próbálni: ez bemutató, nem igazi titkokhoz való."
+      },
+      "view_safe": "Görbe a széftől az emberek részeihez, alatta az öt ember és egy sáv a még lehetséges számokkal",
+      "view_locks": "Táblázat: minden embernek egy sor, minden lakatnak egy oszlop, kitöltve, ahol az illetőnek van kulcsa",
+      "view_fan": "Kilenc görbe megy át ugyanazon a két ponton, és a széfnél kilenc különböző magasságban kezdődik",
+      "scene": {
+        "share": "rész",
+        "safe": "széf",
+        "locks": "lakatok",
+        "person": "ember"
+      },
+      "play": {
+        "title": "Ki van ott, és mit tudnak?",
+        "hint": "Az Indítás sorban minden számot kipróbál: van-e görbe, amely ott kezdődik és átmegy a részeken? Az „Újraosztás” másik görbét sorsol ugyanahhoz a számhoz, és mindenki új részt kap.",
+        "deal": "Újraosztás",
+        "people": "Ott vannak a részükkel",
+        "person": "{{person}}. ember",
+        "caption_remainders": "Balra, a széf fölött kezdődik a görbe a próbált számnál; a pontok a részek. A teteje és az alja összeér, mint egy hengeren; az emberek között a vonal csak a szemet vezeti. Sáv: a még lehetséges számok.",
+        "caption_plain": "Balra, a széf fölött kezdődik a görbe a próbált számnál; a pontok a részek. Szaggatva: ilyen görbét biztosan nem sorsoltak. Sáv: a még lehetséges számok.",
+        "guess": "Próbált szám",
+        "guess_hint": "Egy szám, amely lehetne az. A rajzolt görbe ott kezdődik, és átmegy az első két részen; ha kevesebb van, ez a legegyenesebb.",
+        "secret": "A széf száma",
+        "secret_hint": "A titok. Ön osztja szét; az emberek csak a saját részüket ismerik.",
+        "reckoning": "Számolás",
+        "reckonings": {
+          "remainders": "maradékokkal",
+          "plain": "maradékok nélkül"
+        },
+        "size": "A széf számai",
+        "size_to": "0-tól {{last}}-ig",
+        "possible_tile": "Még lehetséges",
+        "gone_tile": "Kizárva",
+        "largest_tile": "Legnagyobb rész",
+        "status": {
+          "trying": "Sorban egyik számot a másik után próbáljuk.",
+          "open": "Csak egy görbe megy át mindezeken a pontokon, és a kezdete {{secret}}: a széf nyitva van.",
+          "miss": "A(z) {{guess}} számnál kezdődő görbe eltalálja az első két pontot, a többit elvéti. Mindhez egyetlen szám illik.",
+          "nobody": "Senki sincs ott. Mind a(z) {{all}} szám lehetséges.",
+          "one": "A(z) {{guess}} számtól is megy görbe ezen a ponton át. Még mind a(z) {{all}} szám lehetséges, egyik éppúgy, mint a másik.",
+          "two": "A(z) {{guess}} számtól is pontosan egy görbe megy át mindkét ponton. Még mind a(z) {{all}} szám lehetséges, egyik éppúgy, mint a másik.",
+          "only": "Maradékok nélkül itt már kiderült, aminek titokban kellene maradnia: egyetlen szám lehetséges már csak.",
+          "out": "A(z) {{guess}} kiesik: nincs hozzá illő görbe 0 és {{last}} közötti egész számokkal. A(z) {{all}} számból {{left}} marad.",
+          "all": "A(z) {{guess}} lehetséges, és még egy szám sem esett ki. De már nem egyformán valószínűek.",
+          "left": "A(z) {{guess}} lehetséges, de a(z) {{all}} számból csak {{left}} marad. Itt már túl kevés ember is tud valamit."
+        }
+      },
+      "locks": {
+        "title": "Ugyanez lakatokkal",
+        "hint": "Egy sok lakattal zárt szekrény is tudja ezt: csak akkor nyílik, ha elég ember van ott a kulcsaival. Számolja meg, mi kell hozzá.",
+        "caption": "Minden oszlop egy lakat, minden sor egy ember; a kitöltött mező azt jelenti, hogy megvan a kulcsa. Minden csoportnak, amelyből egy ember hiányzik, pontosan egy kulcsa hiányzik.",
+        "people": "Emberek",
+        "needed": "Ennyien nyitják ki",
+        "needed_hint": "Ennyi embernek kell ott lennie, mindegy, kiknek.",
+        "locks_tile": "Lakatok",
+        "keys_tile": "Kulcs fejenként",
+        "shares_tile": "Rész fejenként"
+      },
+      "model": {
+        "intro": "Adi Shamir 1979-ben írta le ezt az eljárást. Az emberek neve 1-től 5-ig egy szám, és egy sorban állnak; a széf a 0-nál áll. Egy görbe, amely a titkos számnál kezdődik, mindannyiuk fölött átfut, és mindenki azt a magasságot kapja, ahol a görbe az ő helyén jár.",
+        "share": "Az x. ember része: az S szám, hozzá két kisorsolt szám, az egyik x-szel, a másik x · x-szel szorozva, és mindebből a p prímszámmal való osztás maradéka. A 37-ből 71-gyel és 18-cal, p = 101 mellett, a 25, 49, 8, 3 és 34 rész lesz.",
+        "open": "Három pont meghatároz egy ilyen görbét. Ez a képlet három helyből és három részből rögtön a kezdetét számolja ki. A tört itt ezt jelenti: szorozva azzal a számmal, amely maradékos számolásnál az osztás helyébe lép.",
+        "two": "És kettővel? Minden két ponton átmenő görbéhez van több is ugyanazokon a pontokon át: minden c számhoz egy. A széfnél c · x₁ · x₂ a távolságuk. Ha c 0-tól p − 1-ig fut, maradékokkal a p szám mindegyike pontosan egyszer fordul elő. Ezért nem mond semmit két rész.",
+        "plain": "Maradékok nélkül c-nek egésznek kell lennie, és a lehetséges számok x₁ · x₂ távolságra vannak egymástól. Így a 2. és a 4. ember elárulja, hogy csak minden nyolcadik szám jöhet szóba: 101-ből 12. Már a 2. ember egyedül is elárulja, páros-e a szám.",
+        "locks": "Lakatokkal: minden k − 1 fős csoport útját el kell zárnia egy lakatnak, amelyhez az összes többinek van kulcsa. Ötből háromnál ez 10 lakat és fejenként 6 kulcs. Shamir cikke tizenegyből hattal kezdődik: 462 lakat és fejenként 252 kulcs.",
+        "to_padlock": "Számokból készült lakat, amelyet bárki bezárhat, de csak egy ember tud kinyitni:",
+        "to_keys": "Hogyan állapodik meg két ember egy titokban, miközben mindenki hallja őket:"
+      },
+      "symbols": {
+        "y": "az x. ember része",
+        "x": "az ember helye, 1-től 5-ig",
+        "S": "a széf száma",
+        "a": "két kisorsolt egész szám 0-tól p − 1-ig",
+        "p": "minden számnál nagyobb prímszám: 101 vagy 1613",
+        "mod": "a p-vel való osztás maradéka",
+        "xs": "a három ember helye",
+        "ys": "a részeik",
+        "S2": "egy másik szám, amely ugyanúgy illik",
+        "c": "egész szám 0-tól p − 1-ig",
+        "xs2": "a két ember helye",
+        "N": "a lakatok száma",
+        "K": "kulcsok fejenként",
+        "n": "emberek",
+        "k": "ennyinek kell ott lennie",
+        "binom": "hányféleképpen választható ki k az n közül",
+        "b": "a szám, amellyel osztunk; nem többszöröse p-nek"
+      },
+      "computed": {
+        "way": "Minden szám egész, és minden lépés után csak a p-vel való osztás maradéka számít. Mivel p prímszám, minden osztás elvégezhető, kivéve a 0-val valót.",
+        "divide": "Ahelyett, hogy b-vel osztanánk, azzal a számmal szorzunk, amely b-vel együtt 1 maradékot ad. Fermat egyik tétele megnevezi: b a p − 2. hatványon. Ha p = 101, egy harmad 34, mert 3 · 34 = 102.",
+        "example": "Kézzel a 2., a 4. és az 5. emberre: a képlet három törtje 10/3, −5 és 8/3, maradékokkal tehát 37, 96 és 70. 37 · 49 + 96 · 3 + 70 · 34 = 4481, és ennek 101-gyel osztva 37 a maradéka.",
+        "count": "A sávhoz minden számot külön megvizsgálunk: van-e görbe, amely ott kezdődik, minden részen átmegy, és kisorsolhatták? Maradékok nélkül ez az oldal felteszi, hogy ott is 0 és p − 1 közötti számokat sorsolnak, és ezt mindenki tudja.",
+        "left_out": "Nincs benne védelem a hamis részek ellen: ha itt az 5. ember 34 helyett 35-öt mond, 37 helyett 6 jön ki, és hárman csak annyit vesznek észre, hogy a széf zárva marad. A szám a szétosztáskor és az összerakáskor egyszer-egyszer egészben ott van egyetlen helyen. És a görbéket itt csak úgy sorsoljuk, ahogy egy bemutatóhoz elég."
+      },
+      "sweet": {
+        "fan": "Két ponton akárhány ilyen görbe átmegy, és a széfnél minden magasságban megérkeznek. Aki két pontot ismer, minden számhoz elképzelhet egy illő görbét. A harmadik pont csak egyiken van rajta.",
+        "caption": "A kitöltött pontokat ismerjük. Minden magasságból mennek át rajtuk görbék; kilencet mutatunk. Az 5. ember üres pontja kiválasztja azt, amelyik 37-nél kezdődik. A fentinél laposabb görbe, hogy minden ráférjen a képre.",
+        "roll": "Hogy valóban egyik szám se legyen előnyben, maradékokkal számolunk. A számok ekkor úgy vannak, mint egy hengeren: 100 után ismét 0 jön. A 101 szám mindegyikéhez ugyanannyi görbe tartozik, és két ember ugyanolyan keveset tud, mint az, akinek nincs része.",
+        "use": "Shamir olyan cégeknek ajánlotta, ahol három aláírás kell: bármelyik három rész elég, és akinek nagyobb a súlya, többet kap. Ma így osztják szét például egy jelszókezelő kulcsát."
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretshare": {
+          "share": {
+            "title": "A 329-es rész",
+            "setting": "1234-es szám, p = 1613, maradékokkal; a 2. ember van ott.",
+            "reads": "A 2. ember része az angol Wikipédia példájában.",
+            "why": "A maradékos szétosztást ellenőrzi."
+          },
+          "back": {
+            "title": "Három részből 1234 lesz",
+            "setting": "Ugyanaz a szám maradékok nélkül; a 2., a 4. és az 5. ember van ott.",
+            "reads": "A szám, amelyet három rész ad.",
+            "why": "Az összerakást ellenőrzi a Wikipédia három pontján: 1942, 3402 és 4414."
+          },
+          "every": {
+            "title": "Ketten semmit sem tudnak: 101-ből 101",
+            "setting": "37-es szám, p = 101, maradékokkal; a 2. és a 4. ember van ott.",
+            "reads": "Hány szám lehetséges még két rész után.",
+            "why": "Shamir állítását ellenőrzi: 0-tól p − 1-ig minden számhoz pontosan egy görbe megy át az ismert pontokon."
+          },
+          "even": {
+            "title": "Maradékok nélkül: csak páros számok",
+            "setting": "1234-es szám maradékok nélkül; csak a 2. ember van ott.",
+            "reads": "Az 1613 számból hány lehetséges még egy rész után.",
+            "why": "A Wikipédián leírt rést ellenőrzi: egyetlen rész elárulja, hogy a szám páros.",
+            "step": "S = 1942 − 2a₁ − 4a₂ mindig páros. Már a₂ = 0 és 165 és 971 közötti a₁ mellett előfordul minden páros szám 0-tól 1612-ig; ez 807."
+          },
+          "twelve": {
+            "title": "Maradékok nélkül: 101-ből 12",
+            "setting": "37-es szám, p = 101, maradékok nélkül; a 2. és a 4. ember van ott.",
+            "reads": "Hány szám lehetséges még két rész után.",
+            "why": "Az oldal számlálását ellenőrzi úgy, hogy minden a₁, a₂ párt végignéz 0-tól 100-ig.",
+            "step": "A részek 251 és 609. Azokat a számokat számoljuk, amelyek mindkét egyenletet ugyanazzal az a₁-gyel és a₂-vel teljesítik: 5, 13, 21 és így tovább 93-ig, mindig 2 · 4 = 8-cal odébb."
+          },
+          "locks": {
+            "title": "462 lakat",
+            "setting": "Tizenegy ember, közülük hat nyitja ki a szekrényt.",
+            "reads": "A lakatok száma Shamir cikkének elején.",
+            "why": "Azoknak a csoportoknak a megszámlálását ellenőrzi, amelyeknek egy kulcs kell, hogy hiányozzon."
+          }
+        }
+      },
+      "symbols": {
+        "secretshare_y": "az x. ember része",
+        "secretshare_x": "az ember helye",
+        "secretshare_S": "a széf száma",
+        "secretshare_ys": "a 2., a 4. és az 5. ember része",
+        "secretshare_N": "még lehetséges számok",
+        "secretshare_p": "prímszám, itt 101",
+        "secretshare_a": "a két kisorsolt szám, egész, 0-tól p − 1-ig",
+        "secretshare_locks": "lakatok: ennyi ötfős csoport van tizenegy ember között"
+      }
+    }
+  }
+}

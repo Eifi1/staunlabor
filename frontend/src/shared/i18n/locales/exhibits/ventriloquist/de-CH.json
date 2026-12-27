@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "ventriloquist": {
+      "at": {
+        "stage": "Ein Mensch sitzt auf einer Bühne, neben sich eine Puppe. Die Puppe klappt den Mund auf und zu, und man hört sie sprechen. Dabei kommt jedes Wort aus dem Mund daneben, der sich kaum bewegt.",
+        "you": "Hier sitzen Sie im Saal. Jedes Wort bekommt drei Punkte: wo das Ohr allein es hinsetzt, wo das Auge den Mund sieht und wo man es hört. Dann machen Sie das Bild unscharf. Die Punkte kommen aus einem Modell, nicht aus Ihren eigenen Ohren."
+      },
+      "view_stage": "Ein Bauchredner und seine Puppe, darunter drei Glockenkurven: wo das Ohr, wo das Auge und wo beide zusammen die Stimme hinsetzen",
+      "view_trick": "Wie viel das Auge zählt, über der Unschärfe des Bilds: eine Kurve, die von fast hundert Prozent gegen null fällt",
+      "scene": {
+        "performer": "Bauchredner",
+        "puppet": "Puppe",
+        "heard": "hier hört man sie",
+        "ear": "Ohr",
+        "eye": "Auge",
+        "both": "beide",
+        "axis": "seitlich vom Mund des Bauchredners, °"
+      },
+      "chart": {
+        "share": "so viel zählt das Auge",
+        "blur": "Streuung des Auges, °"
+      },
+      "play": {
+        "title": "Lassen Sie die Puppe sprechen",
+        "hint": "Was meinen Sie: Woher kommt die Stimme, wenn das Bild verschwimmt?",
+        "caption": "Jede Glocke zeigt, wo eine Angabe wie oft landet; je schmaler, desto genauer. Jedes Wort setzt in jede Zeile einen Punkt, das neuste einen grossen. Punkte ausserhalb der Skala fehlen. Wie unscharf die Bühne gezeichnet ist, deutet die Streuung des Auges nur an.",
+        "clear": "Klar",
+        "equal": "Wie das Ohr",
+        "fog": "Dichter Nebel",
+        "eye": "Streuung des Auges",
+        "eye_hint": "Um so viel liegt das Auge meist daneben, wenn es sagen soll, wo der Mund sich bewegt. Je unschärfer das Bild, desto mehr.",
+        "ear": "Streuung des Ohrs",
+        "ear_hint": "Um so viel liegt das Ohr allein meist daneben, wenn es sagen soll, woher die Stimme kommt.",
+        "apart": "Abstand der beiden Münder",
+        "apart_hint": "Von Ihrem Platz aus gesehen, zur Seite. 8° sind aus 3 m Entfernung 42 cm.",
+        "heard_tile": "Gehört wird sie bei",
+        "heard_note": "im Mittel, vom Mund des Bauchredners aus",
+        "share_tile": "So viel zählt das Auge",
+        "share_note": "den Rest zählt das Ohr",
+        "spread_tile": "Streuung beider zusammen",
+        "spread_note": "kleiner als bei jedem Sinn allein",
+        "status": {
+          "eye": "Das Auge ist genauer als das Ohr. In diesem Modell hört man die Stimme im Mittel {{heard}}° neben dem Bauchredner; der Mund der Puppe ist bei {{apart}}°.",
+          "ear": "Jetzt ist das Ohr genauer als das Auge. In diesem Modell hört man die Stimme im Mittel nur {{heard}}° neben dem Bauchredner; der Mund der Puppe ist bei {{apart}}°.",
+          "middle": "Auge und Ohr sind gleich genau. In diesem Modell hört man die Stimme im Mittel bei {{heard}}°, in der Mitte zwischen dem Bauchredner und dem Mund der Puppe bei {{apart}}°."
+        },
+        "silent": "Noch hat die Puppe nichts gesagt.",
+        "counted": "Gesprochene Wörter: {{said}}. Näher bei der Puppe als beim Bauchredner gehört: {{heard}}. Mit dem Ohr allein wären es {{ear}}."
+      },
+      "sweet": {
+        "trick": "Niemand wirft seine Stimme. Das Gehirn hat zwei Angaben, woher sie kommt, und mittelt sie. Die genauere zählt dabei mehr. Bei klarer Sicht ist das fast immer das Auge: In diesem Modell zählt es zu 95 %, und die Stimme rückt um 7.6 der 8° zur Puppe hinüber.",
+        "blur": "Das Auge gewinnt aber nicht, weil es das Auge ist. Ist das Bild so unscharf, dass beide gleich weit streuen, hört man die Stimme in der Mitte. Bei einer Streuung von 30° zählt das Auge noch 9 %, und die Stimme bleibt fast beim Bauchredner.",
+        "caption": "So viel zählt in diesem Modell das Auge, wenn das Ohr um 9.2° streut. Die drei Punkte sind die drei Bilder von oben: klar, wie das Ohr und dichter Nebel.",
+        "gain": "Der Irrtum ist der Preis für etwas Nützliches. Gehören Bild und Ton wirklich zusammen, ist das Mittel genauer als jeder Sinn allein. Hier landen im Modell bei klarer Sicht 96 von 100 Wörtern näher bei der Puppe, mit dem Ohr allein wären es 33. Beim Fernsehen hilft dasselbe: Die Stimmen scheinen von den Lippen zu kommen, nicht aus dem Lautsprecher."
+      },
+      "model": {
+        "intro": "Fragt man jemanden immer wieder, woher ein Ton kommt, fallen die Antworten nicht alle auf denselben Punkt. Sie streuen um ihn wie eine Glockenkurve. Beim Auge ist es ebenso, nur meist enger. Wie breit die Glocke ist, sagt ihre Streuung σ: Rund zwei Drittel der Antworten liegen höchstens so weit daneben. Am Anfang streut das Auge hier um 2.14° und das Ohr um 9.2°, 4.3-mal so weit.",
+        "weight": "So viel zählt das Auge. Jeder Sinn zählt mit eins durch das Quadrat seiner Streuung. Bei klarer Sicht zählt das Auge darum rund 18-mal so viel wie das Ohr, 95 % gegen 5 %.",
+        "place": "Dort hört man die Stimme im Mittel, gemessen vom Mund des Bauchredners aus: um den Anteil des Auges zur Puppe hinüber.",
+        "spread": "So weit streut das Mittel. Es ist immer weniger als bei jedem Sinn allein. Bei klarer Sicht bringt das Ohr nur wenig: 2.08° statt 2.14°. Streuen beide um 9.2°, bleiben 6.5°.",
+        "measured": "Gemessen haben das David Alais und David Burr (2004) mit Lichtflecken und Klicks. Gut sichtbare Flecken zogen den Ton zu sich. Bei sehr unscharfen war es umgekehrt, der Ton zog das Bild. Dazwischen lag die Antwort in der Mitte. Die Streuungen vom Anfang, 2.14° und 9.2°, stammen aus einer anderen Arbeit, von Konrad Körding und anderen (2007), mit kurzen Bildern und Geräuschen im Labor, nicht von einer Bühne.",
+        "untrained": "Ganz so sauber rechnet der Mensch nicht immer. David Meijer und andere wiederholten den Versuch 2019 mit 36 ungeübten Personen. Die Streuung sank im Mittel so, wie das Modell es sagt. Das Auge zählte aber mehr, als ihm nach dem Modell zusteht.",
+        "one_source": "Und das Modell setzt voraus, dass Mund und Stimme zusammengehören. In Wirklichkeit muss das Gehirn auch das erst entscheiden. Im Versuch von Körding und anderen verschob das Bild den Ton weniger, als wenn die Leute sich dessen sicher gewesen wären. Auf der Bühne bewegt der Bauchredner den Mund der Puppe darum im Takt der Wörter und den eigenen kaum.",
+        "to_locate": "Woran das Ohr überhaupt merkt, woher ein Ton kommt:",
+        "to_soundflash": "Auch das Ohr kann dem Auge etwas vormachen, und dort entscheidet das Gehirn, ob beides zusammengehört:"
+      },
+      "computed": {
+        "closed": "Hier gibt es keine Differentialgleichung. Ort und Streuung folgen aus den drei Formeln des Hintergrunds. Nur die einzelnen Wörter werden gewürfelt.",
+        "word": "Ein Wort: Das Ohr liest einen Ort ab, der um den Bauchredner streut, das Auge einen, der um die Puppe streut. Gehört wird das Wort beim gewichteten Mittel der beiden.",
+        "draws": "Die beiden Zufallszahlen eines Worts kommen aus einem Zufallsgenerator und folgen der Glockenkurve. Sie bleiben dieselben, wenn Sie einen Regler bewegen: Die Punkte wandern, das Glück bleibt gleich. Ein Neustart zieht neue.",
+        "left_out": "Nicht im Modell: ob das Gehirn Mund und Stimme überhaupt einander zuordnet, dass Ungeübte dem Auge mehr trauen, Höhe und Entfernung, und die Kunst, fast ohne Lippen zu sprechen. Darum lässt der Zug zur Puppe hier auch bei grossem Abstand nicht nach."
+      },
+      "symbols": {
+        "wV": "Gewicht des Auges, zwischen 0 und 1",
+        "sV": "Streuung des Auges",
+        "sA": "Streuung des Ohrs",
+        "sAV": "Streuung beider zusammen",
+        "d": "Abstand vom Mund des Bauchredners zu dem der Puppe",
+        "heard": "wo man die Stimme im Mittel hört",
+        "both_spreads": "Streuung des Ohrs und des Auges",
+        "xA": "wo das Ohr dieses Wort hinsetzt",
+        "xV": "wo das Auge es sieht",
+        "s": "wo man es hört",
+        "z": "zwei Zufallszahlen von der Glockenkurve um null mit der Streuung 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ventriloquist_wV": "Gewicht des Auges, zwischen 0 und 1",
+        "ventriloquist_sV": "Streuung des Auges",
+        "ventriloquist_sA": "Streuung des Ohrs",
+        "ventriloquist_sAV": "Streuung beider zusammen",
+        "ventriloquist_d": "Abstand vom Mund des Bauchredners zu dem der Puppe",
+        "ventriloquist_heard": "wo man die Stimme im Mittel hört",
+        "ventriloquist_x": "ein Ort, vom Mund des Bauchredners aus",
+        "ventriloquist_p": "die beiden Glockenkurven miteinander multipliziert",
+        "ventriloquist_w": "ein beliebiges Gewicht des Auges, zwischen 0 und 1"
+      },
+      "cases": {
+        "ventriloquist": {
+          "weight": {
+            "title": "Bei klarer Sicht zählt das Auge 95 %",
+            "setting": "Auge 2.14°, Ohr 9.2°, Abstand 8°.",
+            "reads": "Das Gewicht des Auges: das Quadrat der Streuung des Ohrs, geteilt durch die Summe beider Quadrate.",
+            "why": "Prüft, dass der genauere Sinn mehr zählt und nicht der ungenauere. Vertauschte man die beiden Quadrate, käme 5 % heraus."
+          },
+          "spread": {
+            "title": "Zusammen streuen beide um 2.08°",
+            "setting": "Auge 2.14°, Ohr 9.2°, Abstand 8°.",
+            "reads": "Das Produkt beider Streuungen, geteilt durch die Wurzel aus der Summe ihrer Quadrate.",
+            "why": "Prüft, dass zwei Sinne zusammen genauer sind als der bessere allein. Ein einfaches Mittel, das beide gleich zählt, streute hier um 4.7°, weiter als das Auge allein."
+          },
+          "middle": {
+            "title": "Streuen beide gleich, kommt die Stimme aus der Mitte",
+            "setting": "Auge 9.2°, Ohr 9.2°, Abstand 8°.",
+            "reads": "Der halbe Abstand der beiden Münder.",
+            "why": "Prüft den Fall, den Alais und Burr dazwischen fanden: Kein Sinn überwiegt, und die Antwort folgt der mittleren Lage. Hätte das Auge von sich aus Vorrang, läge sie bei der Puppe."
+          },
+          "product": {
+            "title": "Zwei Glocken miteinander multipliziert geben 7.59°",
+            "setting": "Auge 2.14°, Ohr 9.2°, Abstand 8°.",
+            "reads": "Die Mitte der Kurve, die entsteht, wenn man beide Glocken Ort für Ort multipliziert.",
+            "why": "Prüft das gewichtete Mittel auf einem anderen Weg: Ein Ort ist dann wahrscheinlich, wenn er zu beiden Angaben passt.",
+            "step": "Dass ein Produkt zweier Glockenkurven wieder eine ist, steht in der Arbeit von Körding und anderen. Hier wird es Punkt für Punkt aufsummiert, in Schritten von einem Hundertstel Grad von −80° bis 80°, ohne die Formel für das Gewicht."
+          },
+          "least": {
+            "title": "Kein anderes Gewicht streut weniger",
+            "setting": "Auge 2.14°, Ohr 9.2°, Abstand 8°.",
+            "reads": "Die kleinste Streuung, die sich mit irgendeinem Gewicht des Auges erreichen lässt.",
+            "why": "Prüft, dass das Modell wirklich das bestmögliche Mittel nimmt und nicht nur ein vernünftiges.",
+            "step": "Dass dieses Mittel am wenigsten streut, sagt die Arbeit von Meijer und anderen. Hier wird das Gewicht gesucht statt berechnet: Die Spanne von 0 bis 1 wird 80-mal um ein Drittel verkürzt, immer auf der schlechteren Seite."
+          },
+          "swapped": {
+            "title": "Auge und Ohr vertauscht: Die Stimme bleibt bei 0.41°",
+            "setting": "Auge 9.2°, Ohr 2.14°, Abstand 8°.",
+            "reads": "Der Abstand, mal das Gewicht, das bei klarer Sicht dem Ohr blieb.",
+            "why": "Prüft, dass das Modell keinen Sinn bevorzugt. Dieselben Zahlen, vertauscht, müssen das Spiegelbild geben, wie Alais und Burr es bei sehr unscharfen Bildern fanden: Der Ton zieht das Bild.",
+            "step": "Die Formel für die Gewichte steht in der Arbeit von Meijer und anderen. Tauschen Auge und Ohr ihre Streuungen, tauschen sie auch die Gewichte: 5.1 % von 8°."
+          }
+        }
+      }
+    }
+  }
+}

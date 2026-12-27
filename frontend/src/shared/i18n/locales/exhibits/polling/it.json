@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "polling": {
+      "view": "Gli ultimi sedici sondaggi uno sotto l’altro, ciascuno con il suo margine d’errore, e una linea verticale sulla quota vera del Paese",
+      "axes": {
+        "truth": "nel Paese: {{share}} %",
+        "yes": "sì, in % degli intervistati",
+        "million": "1 milione",
+        "billion": "1 miliardo"
+      },
+      "at": {
+        "country": "Un Paese inventato di 8 milioni di persone deve dire sì o no. Il 55 % è per il sì, ma nessuno lo sa. Un sondaggio sorteggia 1000 persone e le interroga. Qui si può ripetere il sondaggio quante volte si vuole e confrontarlo con la verità.",
+        "do": "Rendete il Paese più piccolo o più grande: che cosa cambia nei margini d’errore? Poi lasciate che il fronte del no risponda un po’ più volentieri di quello del sì, e interrogate più gente. Serve?"
+      },
+      "play": {
+        "title": "Sondaggio dopo sondaggio",
+        "hint": "All’avvio si aggiunge un sondaggio dopo l’altro, prima uno alla volta, poi a passi più grandi.",
+        "caption": "Ogni riga è un sondaggio, il più recente in alto: al centro il risultato, ai lati il margine d’errore. Punto: l’intervallo contiene la quota vera. Rombo: la manca.",
+        "next": "Un altro sondaggio",
+        "people": "Persone nel Paese",
+        "people_hint": "Da un villaggio di 1000 persone a un miliardo. Se non ci sono abbastanza persone da interrogare, si interrogano tutti.",
+        "asked": "Intervistati",
+        "asked_hint": "Ogni sondaggio ha tante risposte. Nessuno viene interrogato due volte.",
+        "eager": "Zelo del fronte del no",
+        "eager_hint": "Quanto più volentieri risponde chi dice no. Con 1 tutti rispondono allo stesso modo: gli intervistati sono sorteggiati.",
+        "share": "Sì in tutto il Paese",
+        "digest": "Il sondaggio del 1936",
+        "digest_note": "1936: sì sta per Roosevelt, no per Landon."
+      },
+      "status": {
+        "latest": "Ultimo sondaggio: {{result}} % di sì, ± {{margin}}. Nel Paese: {{truth}} %.",
+        "hit": "È entro il margine d’errore.",
+        "miss": "È fuori dal margine d’errore.",
+        "hits": "Centrati finora: {{hits}} su {{polls}}.",
+        "everyone": "Tutto il Paese è interrogato: {{result}} % di sì. Al caso non resta nulla."
+      },
+      "figures": {
+        "poll_title": "Quanto valgono questi sondaggi",
+        "margin": "Margine d’errore ±",
+        "points": "punti",
+        "lean": "Distorsione media",
+        "worth": "Sbaglia come tanti sorteggiati",
+        "so_far_title": "Tutti i sondaggi finora",
+        "polls": "Sondaggi",
+        "hits": "Centrati"
+      },
+      "size": {
+        "view": "Il margine d’errore secondo la grandezza del Paese: le linee per 1000 e 4000 intervistati prima salgono, poi restano piatte",
+        "axis": "persone nel Paese",
+        "up": "margine d’errore, ± punti",
+        "asked": "{{asked}} intervistati",
+        "caption": "Con il 50 % di sì. I due punti: una città di 20 000 persone e un Paese di 8 milioni."
+      },
+      "more": {
+        "view": "L’errore medio secondo il numero di intervistati: per sorteggio scende verso zero, con un fronte più zelante resta sopra i quattro punti",
+        "axis": "intervistati",
+        "up": "errore medio, punti",
+        "fair": "sorteggiati",
+        "lopsided": "il no 1,2 volte più zelante",
+        "caption": "Nel Paese inventato di 8 milioni di persone con il 55 % di sì."
+      },
+      "model": {
+        "intro": "Accanto al risultato ogni sondaggio dà un margine d’errore. È scelto tanto largo che, su moltissimi sondaggi per sorteggio, circa 95 su 100 contengono la quota vera. Cinque su 100 quindi la mancano, anche se nessuno sbaglia.",
+        "margin": "Il margine dipende dal risultato e dal numero di intervistati. La grandezza del Paese non compare. 1,96 deviazioni standard per lato comprendono il 95 % di una curva a campana.",
+        "root": "Per via della radice, dimezzare l’errore richiede quattro volte più intervistati: con il 50 % di sì sono ± 3,1 punti con 1000 e ± 1,5 con 4000. Per ± 1 ne servono circa 10 000.",
+        "finite": "Solo quando gli intervistati sono una buona parte del Paese il margine si restringe. Se sono tutti, è zero.",
+        "vanishes": "Già in una città di 20 000 persone, con 1000 intervistati, questo toglie appena il 2,5 % al margine.",
+        "lean": "Se un fronte risponde più volentieri, i sondaggi in media danno un valore sbagliato. La formula vale finché si interroga solo una piccola parte del Paese. Quanti siano non vi compare: interrogarne di più non raddrizza nulla.",
+        "worth": "Tante persone sorteggiate sbagliano in media quanto il sondaggio distorto. Contano la distorsione e il caso, entrambi al quadrato. La formula vale per un Paese grande."
+      },
+      "symbols": {
+        "M": "margine d’errore per lato, una quota",
+        "MN": "margine d’errore in un Paese di N persone, una quota",
+        "q": "quota di sì nel sondaggio",
+        "p": "quota di sì in tutto il Paese",
+        "n": "numero di intervistati",
+        "N": "numero di persone nel Paese",
+        "mean": "quota media di sì in molti sondaggi simili",
+        "r": "zelo del fronte del no: quante volte più volentieri risponde",
+        "m": "numero di sorteggiati con lo stesso errore medio",
+        "s": "dispersione dei sondaggi attorno alla media, una quota"
+      },
+      "computed": {
+        "lot": "Il numero di sì di un sondaggio è estratto dalla distribuzione ipergeometrica, il calcolo esatto per un’estrazione senza reinserimento. Così nessuno è interrogato due volte, nemmeno in un villaggio. Un generatore casuale nel browser sceglie il numero, il margine segue dalla formula.",
+        "eager": "Se il fronte del no è più zelante, ognuno decide per sé se rispondere, e il sondaggio conta ciò che torna. Ne esce una distribuzione affine, che porta il nome di Ronald Fisher. A rigore lo zelo è un rapporto di quote; finché rispondono in pochi, è il rapporto fra le probabilità di rispondere.",
+        "left_out": "È tralasciato molto di ciò che rende difficili i sondaggi veri: come sorteggiare e raggiungere le persone, chi non sa o non lo dice, più di due risposte e opinioni che cambiano prima del voto. Inoltre i sondaggi veri raddrizzano in parte un campione distorto con dei pesi; qui no."
+      },
+      "sweet": {
+        "answer": "1000 persone possono parlare per un Paese se è la sorte a sceglierle. Il caso oscilla con il numero degli interrogati, non con quello dei non interrogati. È come assaggiare la minestra: se è ben mescolata basta un cucchiaio, dalla pentola come dal calderone.",
+        "numbers": "Con 1000 intervistati e il 50 % di sì, il margine è di ± 3,10 punti nel Paese di 8 milioni e di ± 3,02 nella città di 20 000. Solo in un paese di 2000 persone, dove se ne interroga una su due, scende a ± 2,19. Interrogarne quattro volte tanti aiuta di più: ± 1,55.",
+        "lopsided": "La quantità non guarisce un campione distorto. Se nel modello il fronte del no risponde 1,2 volte più volentieri, i sondaggi danno in media 4,5 punti di sì in meno. Con 1000 intervistati ne centrano ancora 17 su 100. Con 10 000 praticamente nessuno: il margine si restringe, l’errore resta.",
+        "digest": "Nel 1936 la rivista americana Literary Digest spedì dieci milioni di schede; ne tornarono quasi 2,4 milioni. Contando solo i due candidati principali, davano a Franklin Roosevelt il 42,9 % e la vittoria ad Alfred Landon. Fu eletto Roosevelt, con il 62,5 %. Sei persone sorteggiate sbagliano in media altrettanto.",
+        "why": "Gli indirizzi venivano soprattutto da elenchi telefonici e registri automobilistici, e rispose solo il 24 %. Uno studio del 2012 dà la colpa soprattutto alle schede non tornate: per lo più dei sostenitori di Roosevelt. Il cursore rappresenta le due cose insieme; per il 1936 è regolato in modo che esca il 42,9 %. George Gallup indicò il vincitore giusto con 50 000 intervistati, ma anche lui sbagliò di 6,8 punti.",
+        "today": "Anche oggi il margine dichiarato dice solo ciò che fa il caso. In 4221 sondaggi delle ultime tre settimane prima di 608 elezioni in singoli Stati degli USA, dal 1998 al 2014, l’errore medio fu di circa 3,5 punti, circa il doppio di quanto lasciasse attendere la maggior parte dei margini dichiarati.",
+        "villages_link": "Che cosa succede quando gruppi grandi e piccoli finiscono in una stessa classifica:",
+        "vote_link": "Anche quando votano tutti, dipende ancora dallo spoglio:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polling": {
+          "thousand": {
+            "title": "1013 intervistati: ± 3,1 punti",
+            "setting": "8 milioni di persone, 50 % di sì, 1013 intervistati per sorteggio.",
+            "reads": "Il margine d’errore per lato.",
+            "why": "Verifica la formula del margine. A mano: 0,98/√1013 = 0,0308. La fonte calcola con un Paese infinitamente grande, perciò è ammesso lo 0,01 %."
+          },
+          "ten_thousand": {
+            "title": "Per ± 1 punto ne servono 10 000",
+            "setting": "8 milioni di persone, 50 % di sì, 10 000 intervistati per sorteggio.",
+            "reads": "Il margine d’errore per lato.",
+            "why": "Verifica la radice: un terzo dell’errore, circa dieci volte più intervistati. La fonte dice «circa 10 000» e arrotonda 1,96 a 2, perciò è ammesso il 3 %."
+          },
+          "quarter": {
+            "title": "Quasi una persona su quattro: ± 0,32 punti",
+            "setting": "300 000 persone, 50 % di sì, 72 000 intervistati per sorteggio.",
+            "reads": "Il margine d’errore per lato.",
+            "why": "Verifica la correzione per i Paesi piccoli. Senza, sarebbero ± 0,37 punti."
+          },
+          "town": {
+            "title": "La città ha il 97,5 % del margine del Paese",
+            "setting": "1000 intervistati con il 50 % di sì, una volta in una città di 20 000 persone, una volta nel Paese di 8 milioni.",
+            "reads": "Il rapporto fra i due margini d’errore.",
+            "why": "Verifica il cuore della pagina: il Paese è 400 volte più grande, il margine appena più largo.",
+            "step": "Nei due margini c’è la stessa radice di 0,25/1000, che si semplifica. Resta la correzione della città, √(19 000/19 999) = 0,9747. Quella del Paese si scosta da 1 solo dello 0,006 %, perciò è ammesso lo 0,01 %."
+          },
+          "cover": {
+            "title": "95 sondaggi su 100 centrano",
+            "setting": "8 milioni di persone, 55 % di sì, 1000 intervistati per sorteggio, 10 000 sondaggi.",
+            "reads": "Quota dei sondaggi il cui margine contiene la quota vera.",
+            "why": "Verifica insieme l’estrazione e il margine. È un sorteggio, e le persone si contano in numeri interi, perciò è ammesso l’1 %."
+          },
+          "digest": {
+            "title": "Due milioni di schede, quanto sei persone",
+            "setting": "1936, solo Roosevelt e Landon: 44,4 milioni di voti, il 62,46 % per Roosevelt; 2 266 566 schede, l’altro fronte 2,314 volte più zelante.",
+            "reads": "«Sbaglia come tanti sorteggiati».",
+            "why": "Verifica quanto vale un campione distorto. Lo zelo è scelto perché esca il 42,9 % per Roosevelt; è arrotondato, perciò è ammesso lo 0,1 %.",
+            "step": "I sorteggiati sbagliano in media di √(p(1 − p)/m). Uguagliandolo all’errore del 1936, 62,46 − 42,92 punti, e risolvendo per m resta 0,2345/0,1953² = 6,15. Con così tante schede il caso non aggiunge quasi nulla."
+          }
+        }
+      },
+      "symbols": {
+        "polling_M": "margine d’errore per lato",
+        "polling_MS": "margine d’errore nella città",
+        "polling_ML": "margine d’errore nel Paese",
+        "polling_n": "numero di intervistati",
+        "polling_P": "probabilità che valga quanto è tra parentesi",
+        "polling_q": "quota di sì nel sondaggio",
+        "polling_p": "quota di sì in tutto il Paese",
+        "polling_m": "numero di sorteggiati con lo stesso errore medio"
+      }
+    }
+  }
+}

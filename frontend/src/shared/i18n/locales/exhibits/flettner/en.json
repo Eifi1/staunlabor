@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "flettner": {
+      "at": {
+        "ship": "Two tall cylinders stand on the deck, 15 m high and 2.8 m thick. There are no sails. A motor turns the cylinders. So the engineer Anton Flettner’s “Buckau” went in 1924; the ship here is reckoned after her.",
+        "force": "When the wind blows from the side, the turning cylinders push the ship ahead, across the wind.",
+        "you": "You choose how fast and which way the cylinders turn, and how the wind blows. The page works out how fast the ship goes and what the motor takes for it."
+      },
+      "view_ship": "The ship from above with its two turning cylinders, the wind and the forces ahead and to the side",
+      "view_power": "What the cylinders’ motor takes and what a propeller would need for the same speed, by the turns a minute",
+      "view_trick": "Sketch: the turning cylinder bends the wind to one side and is itself pushed to the other",
+      "play": {
+        "title": "Set the cylinders going",
+        "hint": "Turn the cylinders faster, slower or the other way round, and let the wind come from elsewhere.",
+        "side_wind": "Side wind",
+        "reverse": "Turn the other way",
+        "close": "Wind almost ahead",
+        "turns": "Turns",
+        "turns_hint": "Turns a minute; below zero the other way round. The “Buckau”’s cylinders were built for 120.",
+        "angle": "Wind comes from",
+        "angle_hint": "0° is straight ahead, 90° from the side, 180° from behind.",
+        "wind": "Wind speed",
+        "knots": "kn",
+        "speed_tile": "The ship goes",
+        "speed_note": "knots; that is {{kmh}} km/h",
+        "motor_tile": "The cylinders’ motor",
+        "motor_note": "from today’s measurements; on the trip of 1925 it was {{trial}} kW",
+        "propeller_tile": "Propeller, same speed",
+        "propeller_note": "in still air, reckoned from a trip of 1924",
+        "propeller_none": "The ship makes no way.",
+        "thrust_tile": "Force ahead",
+        "thrust_note": "and {{side}} kN to the side, which the hull resists",
+        "thrust_back": "below zero: backwards. To the side {{side}} kN",
+        "ratio_tile": "Cylinder wall to wind",
+        "ratio_note": "The wall runs at {{skin}} m/s, the wind on board blows at {{felt}} m/s.",
+        "ratio_beyond": "Wall {{skin}} m/s, wind on board {{felt}} m/s. The measurements end at 5; beyond it the page assumes the forces of 5.",
+        "least_tile": "Angle needed",
+        "least_note": "The wind must come from at least this far off the bow; now it is {{now}}°.",
+        "least_none": "only when turning the right way",
+        "caption": "From above, the bow on the right. A sketch: the cylinders are drawn too thick and turn five times too slowly. Strokes: the wind as one feels it on board.",
+        "status": {
+          "cheaper": "The ship goes at {{kn}} knots. The cylinders’ motor takes {{motor}} kW; a propeller would need {{propeller}} kW for this speed.",
+          "dearer": "The ship goes at only {{kn}} knots. Here a propeller would take less: {{propeller}} kW instead of {{motor}} kW.",
+          "drag": "The ship goes at {{kn}} knots, but only because the wind presses on the cylinders from behind. The force across the wind is no help here.",
+          "ahead": "The ship makes no way. At these turns the wind must come from at least {{deg}}° off the bow.",
+          "backwards": "The cylinders turn the wrong way round: the wind pushes the ship backwards.",
+          "still": "The cylinders stand still. The wind presses them only the way it blows, and here that is not ahead."
+        }
+      },
+      "scene": {
+        "wind": "wind over the water",
+        "felt": "wind felt on board",
+        "thrust": "force ahead",
+        "side": "force to the side",
+        "push": "force",
+        "fast": "air runs along",
+        "slow": "air held back"
+      },
+      "chart": {
+        "propeller": "a propeller would need",
+        "motor": "the cylinders’ motor takes",
+        "trial": "the cylinders’ motor on the trip of 1925",
+        "turns": "turns a minute",
+        "caption": "For the wind set now; the dots show your turns. Where the ship makes no way, the propeller stands at zero."
+      },
+      "sweet": {
+        "answer": "Yes, with cylinders that turn. A cylinder at rest is only pushed along by the wind. A turning one drags the air round: on one side its wall runs with the wind, on the other against it. So behind the cylinder the air leaves at a slant, to one side, and the cylinder is pushed to the other, across the wind. This is the Magnus effect. In a side wind of 6 m/s and at 120 turns a minute it is 14.2 kN ahead in this model: the ship goes at 8.5 knots, and the motor takes 3.1 kW. A propeller would need 123.1 kW. The wind supplies the difference.",
+        "caption": "A cylinder from above, the wind coming from the top of the picture. The air is a sketch, not computed.",
+        "trial": "It was tried at sea. In November 1924 the “Buckau” reached at most 7.85 knots with her propeller, on 134 hp. In January 1925 she reached 8.2 knots with the cylinders alone; to turn, they took 33.4 hp, a quarter of that. How strong the wind was and where it came from, the source does not say. With 33.4 hp on the propeller it would have been 4.9 knots by this page’s reckoning. The 33.4 hp are 24.6 kW, eight times what the model gives for the motor; it rests on cylinders of today.",
+        "dispute": "Yet people argued over it. The researcher F. Ahlborn wrote in 1929 that the cylinder was no wind machine but was driven by the motor, like a propeller. W. Hoff answered him with the two trips. Ahlborn did not accept that: the wind of the second trip was not given, he wrote, and it pushes the ship itself as well. To this day a NASA page says that the same motor would have given more thrust on a propeller. That does not fit these two trips.",
+        "why_not": "The catch: it takes wind, and the wind must not come from ahead. If it comes from only 20° off the bow at 6 m/s, the ship goes at 2.2 knots in this model, and a propeller would do it with less power than the cylinders’ motor. So today’s freighters with such cylinders have propellers, too: the “E-Ship 1” carries four cylinders and two propellers."
+      },
+      "model": {
+        "intro": "The motor turns the cylinders, the force comes from the wind. Sought is the speed at which the force ahead and the water’s resistance are equal.",
+        "felt": "As soon as the ship moves, its own headwind joins in. So the wind on board blows harder and more from ahead: at this page’s start at 7.4 instead of 6 m/s, and from 54° instead of 90°.",
+        "ratio": "This ratio is what counts: how fast the cylinder’s wall runs, compared with the wind on board. At this page’s start it runs 2.4 times as fast.",
+        "forces": "L acts across the wind on board, D along it. Only what points the ship’s way counts ahead: when the wind on board comes slantwise from ahead, D holds the ship back. If the cylinders turn the other way round, L is negative.",
+        "least": "The ship at rest is pushed ahead only if the wind comes from farther off the bow than this angle: at 120 turns a minute and 6 m/s it is 15.3°. At sea it takes more, because a ship also drifts sideways. For the “Buckau” 20° to 30° are quoted.",
+        "hull": "The hull’s resistance grows with the square of the speed. R₀ follows from the trip with the propeller: 134 hp at 7.85 knots, of which half takes effect. That gives 12.2 kN. The half is W. Hoff’s assumption, and he himself called it very small. If 55% takes effect, the ship goes at 8.1 instead of 8.5 knots at this page’s start.",
+        "power": "P_M is what the cylinders’ motor takes, P_S what a propeller would need in still air. The latter grows with the cube of the speed.",
+        "kin": "How a boat with sails gets against the wind, and how the same effect brings a tennis ball down:"
+      },
+      "computed": {
+        "fits": "F. Tillig and J. Ringsberg fitted these formulas in 2020 to flow computations and to measurements on a ferry. They hold for cylinders six times as high as thick, with a disc twice as wide. The cylinders here are 5.4 times as high as thick.",
+        "beyond": "The measurements reach r = 5. Beyond it the page holds c_L and c_D and lets the power grow with the cube of the turns; that is an assumption. At small r the c_D is too small: at r = 0.5 the formula gives 0.2, measured were 0.5 to 0.8.",
+        "solved": "The page looks for the speed by halving 50 times between 0 and 20 m/s: where the cylinders still push harder than the water holds back, the ship is faster. If the ship at rest is not pushed ahead, it stays; going astern is not worked out.",
+        "ship": "The cylinders’ thickness, height and turns are A. Betz’s, of 1925. F. Rizzo has 18.5 m instead of 15 m for the height in the same year.",
+        "compared": "The ship is probably too fast here. In a side wind of 5 m/s the model gives 7.6 knots. In 1925 Rizzo reckoned 5.9 knots, and he quotes reports of five or six knots in ordinary winds.",
+        "left_out": "Left out: drifting sideways, heeling, waves, the wind on hull and superstructure, the stronger wind higher up, and that the two cylinders change each other’s air."
+      },
+      "symbols": {
+        "u": "wind speed on board",
+        "W": "wind speed over the water",
+        "V": "speed of the ship",
+        "gamma": "angle of the wind off the bow",
+        "r": "speed of the cylinder’s wall over the wind on board",
+        "d": "thickness of a cylinder, 2.8",
+        "n": "turns a second",
+        "L": "force across the wind on board",
+        "D": "force along the wind on board",
+        "T": "force ahead",
+        "rho": "density of the air, 1.225",
+        "cL": "coefficient of the force across the wind",
+        "cD": "coefficient of the force along the wind",
+        "A": "thickness times height of both cylinders, 84",
+        "beta": "angle of the wind on board off the bow",
+        "beta0": "angle from which the ship at rest is pushed ahead",
+        "R0": "resistance on the trip with the propeller, 12,200",
+        "V0": "speed of the trip with the propeller, 4.04",
+        "PM": "power of the cylinders’ motor",
+        "cP": "coefficient of this power",
+        "PS": "power a propeller would need",
+        "P0": "power of the trip with the propeller, 98,600"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "flettner_u": "wind speed on board",
+        "flettner_r": "speed of the cylinder’s wall over the wind on board",
+        "flettner_d": "thickness of a cylinder, 2.8",
+        "flettner_n": "turns a second",
+        "flettner_L": "force across the wind on board",
+        "flettner_T": "force ahead",
+        "flettner_rho": "density of the air, 1.225",
+        "flettner_cL": "coefficient of the force across the wind",
+        "flettner_cD": "coefficient of the force along the wind",
+        "flettner_A": "thickness times height of both cylinders, 84",
+        "flettner_V": "speed of the ship",
+        "flettner_beta0": "angle from which the ship at rest is pushed ahead",
+        "flettner_P0": "power of the trip with the propeller, 98,600",
+        "flettner_V0": "speed of the trip with the propeller, 7.85 kn",
+        "flettner_q": "how many times as much each horsepower yields",
+        "flettner_V1": "speed of the trip with the cylinders, 8.2",
+        "flettner_P1": "power to turn the cylinders, 24,600",
+        "flettner_Va": "assumed speed, 12",
+        "flettner_Ra": "resistance at this speed, 55,400 by Rizzo",
+        "flettner_eta": "share of the propeller’s power that takes effect, 0.5"
+      },
+      "cases": {
+        "flettner": {
+          "trial": {
+            "title": "Cylinders against propeller: 4.58 times",
+            "setting": "A side wind of 5.7 m/s, 120 turns: so the ship here goes at 8.2 knots, like the “Buckau” in 1925. The source does not give her wind.",
+            "reads": "W. Hoff compared 134 hp on the propeller with 33.4 hp on the cylinders. Since power grows with the cube of the speed, he gets 4.58.",
+            "why": "Checks how the page reckons a propeller’s power. It gets 4.57."
+          },
+          "lift": {
+            "title": "Coefficient at three times the speed: 9.5",
+            "setting": "A side wind of 4.56 m/s, 120 turns: the wall runs three times as fast as the wind on board.",
+            "reads": "Tillig and Ringsberg give about 9.5 for their model. A wind-tunnel test gave 6.5, a flow computation 8.5.",
+            "why": "Checks whether the formula was taken over correctly; the page gets 9.52. The spread shows how uncertain such coefficients are."
+          },
+          "ratio": {
+            "title": "Wall against wind: 3.45",
+            "setting": "A wind of 5 m/s straight from ahead, 120 turns. The ship lies still, so there is no headwind of its own.",
+            "reads": "In 1925 F. Rizzo reckons with 3.45 for the “Buckau” in a wind of 5 m/s.",
+            "why": "Checks the cylinders’ thickness and turns. The page gets 3.52; Rizzo probably rounded on the way."
+          },
+          "speed": {
+            "title": "Speed in a 5 m/s wind: 5.90 knots",
+            "setting": "A side wind of 5 m/s, 120 turns.",
+            "reads": "In 1925 Rizzo worked out 5.90 knots with coefficients from the wind tunnel.",
+            "why": "Compares two reckonings, not a measurement. The page gets 7.60 knots, 29% more. Rizzo left out the ship’s own headwind, and assumed taller cylinders and a greater resistance of the hull."
+          },
+          "balance": {
+            "title": "Force and resistance in balance: 14.2 kN",
+            "setting": "This page’s start: a side wind of 6 m/s, 120 turns.",
+            "reads": "The resistance at 8.45 knots follows from the trip with the propeller.",
+            "why": "Checks whether the search for the speed hits the balance. It says nothing about nature.",
+            "step": "Power is force times speed: half of 134 hp over 7.85 knots is 12.2 kN. Times (8.45/7.85)² that gives 14.2 kN."
+          },
+          "close": {
+            "title": "This close to the wind: 13.5°",
+            "setting": "A wind of 8 m/s from 20°, 120 turns. Below 13.5° the ship would lie still.",
+            "reads": "The force ahead is naught where L·sin β = D·cos β.",
+            "why": "Checks both coefficients at once and how the forces are split.",
+            "step": "The wall runs 2.2 times as fast as the wind. For that the formulas give c_L = 6.91 and c_D = 1.66, and tan β₀ is their ratio."
+          }
+        }
+      }
+    }
+  }
+}

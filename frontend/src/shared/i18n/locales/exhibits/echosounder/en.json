@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "echosounder": {
+      "at": {
+        "ship": "A ship lies on the sea. The floor is 3,700 m below it, about as deep as the sea is on average. No light gets that far down and back again; sound does.",
+        "call": "Call down and wait for the echo: it takes almost five seconds. From that time one can work out how far away the floor is.",
+        "look": "Then let the ship sail across the trough and compare: how deep is it, and how deep does it sound?"
+      },
+      "view_scene": "The sea from the side: the ship, its cone of sound, the floor and the depths heard.",
+      "view_trick": "How deep the middle of the trough sounds, over the opening of the cone of sound.",
+      "scene": {
+        "clock": "{{t}} s",
+        "heard": "echo from {{e}} m",
+        "depth": "depth of the floor {{d}} m"
+      },
+      "trick": {
+        "plain": "plain: {{d}} m",
+        "bottom": "middle of the trough: {{d}} m",
+        "axis": "opening of the cone of sound",
+        "caption": "Over the middle of the trough, for your depth of the floor. The curve shows how far away the first echo comes from; the dot is your cone. Deeper is further down."
+      },
+      "play": {
+        "title": "Call and wait",
+        "hint": "Call down from the ship, or let it sail across, calling 41 times on the way. Then change the cone of sound.",
+        "call": "Call",
+        "sail": "Sail across",
+        "ground": "Sea floor",
+        "grounds": {
+          "trough": "Trough",
+          "mount": "Mountain",
+          "slope": "Slope"
+        },
+        "caption": "From the side, height and width drawn to the same scale. Light: the cone of sound. The dots show how deep the floor sounds at each place. A single call runs in real time, the crossing far faster than it would.",
+        "place": "Place of the ship",
+        "place_hint": "How far the ship is from the middle, positive to the right.",
+        "beam": "Opening of the cone",
+        "beam_hint": "The whole angle the sound goes into and the ship listens to. Here the cone has a sharp edge.",
+        "depth": "Depth of the floor",
+        "depth_hint": "How deep the plain lies; for the slope, its middle. Trough and mountain grow in the same proportion.",
+        "tilt": "Tilt of the slope",
+        "tilt_hint": "It gets deeper to the right. 0° is a level floor.",
+        "surface": "Water at the surface",
+        "surface_hint": "Further down the water gets colder, to 2 °C at great depth. That is what the model assumes.",
+        "salt": "Salt",
+        "salt_hint": "In parts per thousand, the same at every depth.",
+        "time_tile": "Time until the echo",
+        "echo_tile": "Depth heard",
+        "echo_note": "below the ship: {{h}} m",
+        "round_tile": "Worked out with 1,500 m/s",
+        "mean_tile": "Sound on average",
+        "top_tile": "Sound at the surface",
+        "spot_tile": "Spot of the cone, width",
+        "deepest_tile": "Deepest place heard",
+        "deepest_note": "in truth: {{h}} m",
+        "steepest_tile": "Steepest place heard",
+        "steepest_note": "in truth: {{a}}°",
+        "status": {
+          "ready": "The ship lies still. Call down, or let it sail.",
+          "under_way": "The sound has been on its way for {{t}} s.",
+          "right": "The echo came after {{t}} s, from {{e}} m away. That is how deep it really is below the ship.",
+          "short": "The echo came after {{t}} s, from {{e}} m away. Below the ship it is {{h}} m: nearer ground answered first.",
+          "sailing": "Call {{i}} of {{of}}.",
+          "across": "{{of}} calls: the deepest place lies at {{h}} m, the deepest heard was {{e}} m."
+        }
+      },
+      "model": {
+        "intro": "An echo sounder does not measure a depth but a time. Two questions stand in between: how fast does sound run in the sea? And which ground answered?",
+        "half": "The sound runs there and back. Half the time multiplied by its mean speed gives the distance e to the ground that answered.",
+        "half_numbers": "From 3,700 m the echo is back after 4.95 s. The rule of thumb with 1,500 m/s makes 3,710 m of that, 10 m too much.",
+        "speed": "How fast sound runs depends on warmth, salt and pressure. This equation by Mackenzie (1981) is fitted to measurements; the depth stands in it instead of the pressure.",
+        "speed_numbers": "In this page's sea it is 1,507 m/s at the top and 1,496 m/s on average down to 3,700 m. Warmth and salt shift the result: whoever reckons with 1,500 m/s reads, instead of 3,700 m, 3,762 m in cold water with little salt (2 °C, 25 ‰) and 3,677 m in warm water with much salt (30 °C at the top, 40 ‰). That is why the speed is measured on the spot for accurate charts.",
+        "spot": "The sound does not go down as a thin ray but as a cone. On a level floor it strikes a round spot of width d, and that grows with the depth.",
+        "spot_numbers": "At a depth of 3,700 m the spot is almost 2 km wide at 30° (1,983 m), and still 129 m at 2°.",
+        "slope": "Over an even slope the first echo does not come from below but from where the sound meets the slope at a right angle. That is nearer. The cone has to reach that far, though: half its opening must be at least the tilt θ.",
+        "slope_numbers": "At a tilt of 20° and with a cone of at least 40°, 3,700 m sound like 3,477 m, and the slope looks 18.9° steep on the chart. With a narrower cone the error gets smaller: with the 30° of the start it is 3,490 m.",
+        "trough": "It is plainest in the trough. Its middle lies 1,110 m below the plain. A cone of 30° hears 4,027 m there instead of 4,810 m, since the walls are nearer than the bottom: 327 m are left of the trough.",
+        "more": "Where the echo sounder is more than the model: a real cone has no sharp edge, and the device looks for a clear onset in the echo, not simply for the first sound. Survey ships now often send out a fan of many narrow cones. Then it is known for every echo which direction it came from.",
+        "link_whalesong": "That sound is not equally fast everywhere in the sea also holds it in a channel:",
+        "link_soundbeam": "How several loudspeakers together form a beam is shown by:",
+        "link_bat": "This animal hears distances too:"
+      },
+      "computed": {
+        "system": "For every direction φ in the cone, the page finds where the ray meets the floor. The shortest of these distances is the one heard. The time follows from the mean speed down to the depth of that place.",
+        "equation": "Top: the nearest ground in the cone. Middle: where the ray in direction φ meets the floor. Bottom: the mean of the speed; slow water counts for more, since the sound spends longer in it.",
+        "solved": "The search takes 61 directions, then halves its way to where the ray stands at a right angle to the floor. Where there is no such place, the edge of the cone counts. The integral comes from Simpson's rule with 100 strips.",
+        "left_out": "Left out: that slanting rays are bent a little in warm water; that slanting ground throws less back; the rolling of the ship. The floor is the same everywhere across the track, and the shapes of trough and mountain are this page's choice."
+      },
+      "sweet": {
+        "trick": "The echo does not say how deep it is below the ship. It says how far away the nearest ground in the cone of sound is. Over a plain that is the same. Over a trough the walls answer first, and it sounds too shallow.",
+        "numbers": "A narrow cone helps. Over the middle of the trough, 4,810 m deep, a cone of 30° hears 4,027 m, one of 10° 4,575 m and one of 2° 4,798 m. From about 37° on it gets no worse: by then the nearest place on the wall is already in the cone."
+      },
+      "symbols": {
+        "e": "distance to the ground that answers first",
+        "cbar": "mean speed of the sound on its way",
+        "t": "time from the call to the echo",
+        "c": "speed of sound",
+        "T": "temperature of the water",
+        "S": "salt in the water",
+        "z": "depth",
+        "a": "nine fitted numbers, from 1,448.96 m/s for a₁ to −7.139·10⁻¹³ for a₉",
+        "d": "width of the spot on the floor",
+        "h": "depth below the ship",
+        "beta": "whole opening of the cone of sound",
+        "theta": "tilt of the slope",
+        "theta_shown": "tilt as the echoes show it",
+        "phi": "direction in the cone, from straight down",
+        "r": "distance to the floor in that direction",
+        "h_at": "depth of the floor at the place in brackets",
+        "x": "place of the ship",
+        "z_hit": "depth of the place that answers"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echosounder": {
+          "time": {
+            "title": "The average sea: 4.9 s",
+            "setting": "Level floor at a depth of 3,682 m.",
+            "reads": "Wikipedia: half the time multiplied by the speed of sound, approximately 1.5 km/s. NOAA: the ocean is about 3,682 m deep on average.",
+            "why": "Tests the time until the echo: the rule of thumb gives 4.91 s, the page 4.92 s. A hundredth is allowed, since 1.5 km/s is rounded."
+          },
+          "top": {
+            "title": "Warm, salty water: 1,537.5 m/s",
+            "setting": "25 °C at the surface, 38 ‰ of salt.",
+            "reads": "Wikipedia prints Mackenzie's equation (1981) with its nine numbers.",
+            "why": "Tests the speed at the surface with the two terms for the salt. At a depth of naught three terms fall away."
+          },
+          "spot": {
+            "title": "The spot at 1,000 m: 175 m",
+            "setting": "Level floor at a depth of 1,000 m, cone of 10°.",
+            "reads": "Simons and Snellen (TU Delft): a cone of 10° resolves 175 m at a depth of 1,000 m.",
+            "why": "Tests the width of the spot. The source rounds to whole metres."
+          },
+          "slope": {
+            "title": "Over the slope: 3,353 m instead of 3,700 m",
+            "setting": "Slope tilted by 25°, 3,700 m below the ship, cone of 60°.",
+            "reads": "Shalowitz (U.S. Coast and Geodetic Survey): the echo measures the perpendicular from the ship to the floor; the true depth is h = e/cos θ.",
+            "why": "Tests that over the slope the page finds the perpendicular and not the depth below the ship."
+          },
+          "shown": {
+            "title": "The slope on the chart: 22.9° instead of 25°",
+            "setting": "Slope tilted by 25°, cone of 60°.",
+            "reads": "Shalowitz: h = e/cos θ, with e the echo and θ the tilt.",
+            "why": "Tests the way across the slope: the 41 echoes give a gentler tilt than the real one.",
+            "step": "When the ship sails one metre on, it gets deeper below it by tan θ, and the echo gets longer by tan θ · cos θ = sin θ. So the chart shows a tilt θ′ with tan θ′ = sin θ."
+          },
+          "wall": {
+            "title": "Over the middle of the trough: 4,027 m instead of 4,810 m",
+            "setting": "Trough, cone of 30°, the ship over the middle.",
+            "reads": "Shalowitz: the echo measures the perpendicular to the floor. Simons and Snellen: a trough narrower than the spot is masked by the echoes of its edges.",
+            "why": "Tests the search for the nearest ground, here at the edge of the cone. A hundred-thousandth is allowed, since the second way looks only at places 9 mm apart.",
+            "step": "No source works out this trough. The second way measures the distance to 200,001 places on the floor, leaves out what lies outside the cone, and takes the shortest."
+          }
+        }
+      },
+      "symbols": {
+        "echosounder_e": "distance the first echo comes from",
+        "echosounder_h": "depth, at this place",
+        "echosounder_theta": "tilt of the slope",
+        "echosounder_beta": "whole opening of the cone of sound",
+        "echosounder_t": "time until the echo",
+        "echosounder_c": "speed of sound",
+        "echosounder_T": "temperature of the water",
+        "echosounder_S": "salt in the water",
+        "echosounder_a": "Mackenzie's fitted numbers",
+        "echosounder_d": "width of the spot on the floor",
+        "echosounder_shown": "tilt as the echoes show it",
+        "echosounder_x": "place on the floor, from the point below the ship"
+      }
+    }
+  }
+}

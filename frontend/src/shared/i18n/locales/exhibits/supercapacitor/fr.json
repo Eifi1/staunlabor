@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "supercapacitor": {
+      "view_scene": "Un supercondensateur et dix cellules de batterie sur la même ligne, avec leur niveau, leur tension et le temps",
+      "view_chart": "L’énergie que chacun des deux fournit selon la puissance",
+      "view_layer": "Deux électrodes de carbone, chacune précédée d’une mince couche d’ions",
+      "at": {
+        "two": "Devant vous se trouvent deux réserves d’électricité de presque le même poids : à gauche une grosse boîte, un supercondensateur ; à droite dix cellules lithium-ion, comme dans les visseuses sans fil. Les deux sont branchés au même chargeur.",
+        "bus": "À Shanghai, des bus de ligne à supercondensateurs ont roulé à partir de 2006. Ils se rechargeaient aux arrêts. Cela ne mène pas loin : quelques kilomètres, puis il faut la charge suivante.",
+        "you": "Remplissez les deux et regardez lequel est plein le premier. Puis videz-les et regardez lequel tient le plus longtemps."
+      },
+      "play": {
+        "title": "Remplir et vider",
+        "hint": "Devinez d’abord : combien de temps faut-il à la batterie si le condensateur est plein en quelques secondes ?",
+        "task": "Ce qui se passe",
+        "task_fill": "Remplir",
+        "task_drain": "Vider",
+        "power": "Puissance",
+        "power_hint": "Au remplissage, c’est ce que donne le chargeur. Quand on vide, c’est ce que demande l’appareil.",
+        "caption": "Le niveau montre ce qui est utilisable. Le condensateur compte comme vide quand ses bornes n’ont plus que la moitié de la tension.",
+        "pace_real": "Jusqu’à ce que le condensateur ait fini, le temps passe comme en vrai.",
+        "pace_quick": "Jusqu’à ce que le condensateur ait fini, le temps passe {{n}} fois plus vite qu’en vrai.",
+        "pace_then": "Ensuite, il passe {{n}} fois plus vite.",
+        "cap_s": "Condensateur : temps",
+        "battery_s": "Batterie : temps",
+        "cap_wh": "Condensateur : énergie",
+        "battery_wh": "Batterie : énergie",
+        "battery_w": "Batterie : puissance",
+        "battery_most": "Batterie : maximum permis",
+        "in_note": "fournie au départ",
+        "out_note": "rendue",
+        "refused": "ne donne rien",
+        "status": {
+          "fill_ready": "Les deux sont vides. Le chargeur est encore éteint.",
+          "drain_ready": "Les deux sont pleins. L’appareil est encore éteint.",
+          "fill_first": "Le chargeur marche, les deux se remplissent.",
+          "drain_first": "L’appareil marche, les deux se vident.",
+          "fill_waiting": "Le condensateur est plein après {{cap}}. La batterie n’était alors chargée qu’à {{percent}} %.",
+          "drain_waiting": "Le condensateur est vide après {{cap}}. La batterie n’avait alors donné que {{percent}} %.",
+          "fill_done": "Pleins dans le modèle : le condensateur après {{cap}}, la batterie après {{battery}}. En échange, la batterie a pris {{times}} fois l’énergie du condensateur.",
+          "drain_done": "Vides : le condensateur après {{cap}}, la batterie après {{battery}}. La batterie a donné {{times}} fois l’énergie du condensateur.",
+          "drain_refused": "{{power}} W, c’est trop pour cette batterie : elle peut donner au plus {{most}} W et reste éteinte. Le condensateur les donne, mais pendant {{cap}} seulement."
+        }
+      },
+      "scene": {
+        "cap": "Supercondensateur",
+        "battery": "Batterie lithium-ion",
+        "cap_mass": "1 cellule, 475 g",
+        "battery_mass": "10 cellules, 460 g",
+        "charger": "Chargeur",
+        "load": "Appareil"
+      },
+      "chart": {
+        "energy": "Énergie en Wh",
+        "power": "Puissance en W",
+        "cap": "Condensateur",
+        "battery": "Batterie",
+        "caption": "Ce que chacun donne en se vidant, selon la puissance demandée. Les deux axes avancent par facteurs de dix. Le long d’une ligne oblique, l’énergie dure aussi longtemps. À 1042 W, la batterie s’arrête : elle ne peut pas donner plus."
+      },
+      "layer": {
+        "carbon": "Carbone",
+        "liquid": "Liquide avec ions",
+        "gap": "0,3 à 0,8 nm",
+        "caption": "Pas à l’échelle : devant chaque surface chargée du carbone s’amassent des ions de charge contraire. La distance entre la charge et les ions dépasse à peine une molécule."
+      },
+      "model": {
+        "answer": "Parce qu’à poids égal il contient bien moins. Le condensateur contient ici 3,0 Wh, les dix cellules de batterie 103 Wh, soit 34 fois plus. Un bus qui s’arrête toutes les quelques minutes peut s’en contenter. Un téléphone qui doit tenir une journée, non.",
+        "energy_intro": "Dans un condensateur, on ne fait que séparer des charges ; aucune matière n’est transformée en une autre. Sa tension monte avec la charge et baisse avec elle. Son énergie dépend donc ainsi de la tension :",
+        "energy": "L’énergie stockée croît avec la capacité et avec le carré de la tension.",
+        "energy_numbers": "À la moitié de la tension, il reste donc encore un quart. Les appareils n’aiment pas descendre plus bas ; la page ne compte donc que les trois quarts du haut : 2,3 Wh. Une batterie garde bien mieux sa tension jusqu’à ce qu’elle soit presque vide. Par rapport à ces 2,3 Wh, la batterie contient 45 fois plus ; le 34 donné plus haut compare tout ce que chacun contient.",
+        "power_intro": "Combien de temps dure une réserve, une simple fraction le dit :",
+        "power": "Le temps est l’énergie divisée par la puissance.",
+        "power_numbers": "Un appareil de 100 W marche 81 secondes sur le condensateur et 61 minutes sur les cellules de batterie. Si l’on trace l’énergie en fonction de la puissance, on voit les deux d’un coup d’œil. Une telle figure s’appelle un diagramme de Ragone, d’après David Ragone.",
+        "why_slow": "Pour la charge, c’est l’inverse. Dans la batterie, des ions lithium doivent entrer dans des matières solides, et le fabricant permet pour cela au plus 8,4 A par cellule. Les dix cellules ne prennent donc que 323 W, même si le chargeur offre plus. Vers la fin, une vraie batterie prend encore moins : les 20 minutes sont un minimum. Ce qui s’y déplace, on le voit ici :"
+      },
+      "computed": {
+        "steady": "Le calcul prend une puissance constante. Chaque réserve a une résistance intérieure, où une partie se perd en chaleur :",
+        "balance": "Ce que reçoit l’appareil, c’est la tension fois le courant, moins la perte dans la résistance. À la charge, la perte s’ajoute au lieu de se retrancher.",
+        "sum_intro": "Quand la tension baisse, le courant doit monter pour que la puissance reste la même. De là vient le temps :",
+        "sum": "Le temps est la somme sur toutes les tensions, du condensateur plein au condensateur vide, chacune divisée par le courant. Il se calcule sans pas de temps.",
+        "full": "À la charge, la puissance reste la même jusqu’à ce que les bornes soient à 2,7 V. Ensuite, le chargeur maintient cette tension. Le condensateur compte comme plein à 99 % de son énergie.",
+        "sources": "Les nombres viennent de deux fiches techniques : 3000 F, 0,23 mΩ et 2,7 V pour le condensateur (Maxwell, 2021) ; 2,8 Ah, 10,3 Wh, 20 mΩ et au plus 35 A pour chaque cellule de batterie (Molicel). Dans le meilleur des cas, le condensateur plein donnerait 7,9 kW pendant un instant. La page ne va que jusqu’à 2 kW.",
+        "left_out": "La batterie est ici plus simple qu’en vrai : sa tension reste la même, alors que celle d’une vraie baisse de 4,2 à 2,5 V. Et la dernière partie se charge plus lentement. Pour 2,8 A, la fiche technique donne 1,5 heure ; ce calcul en trouve une. Ne sont pas comptés non plus la chaleur, le vieillissement, ni le fait qu’un supercondensateur se décharge tout seul en quelques semaines. Il s’agit en outre de charges isolées : en continu, le fabricant ne permet au condensateur que 170 à 280 A, alors qu’une décharge à 1000 W en demande 741 à la fin."
+      },
+      "sweet": {
+        "trick": "Un condensateur contient beaucoup si ses surfaces sont grandes et très proches. Le supercondensateur pousse les deux à l’extrême :",
+        "layer": "La capacité croît avec la surface et quand la distance diminue.",
+        "area": "Les électrodes sont en charbon actif, plein de pores très fins. En comptant 10 µF par centimètre carré, une valeur moyenne pour le carbone, il faut 60 000 m² à chacune des deux électrodes. Cela fait un peu plus de huit terrains de football dans une boîte d’un demi-kilogramme.",
+        "stop": "Et à l’arrêt de bus ? À la plus grande puissance permise, la batterie aussi a pris, en un peu moins de 27 secondes, autant que le condensateur peut donner en tout. Le condensateur n’est donc plus rapide que lors d’arrêts très courts. Son second avantage est l’endurance : le fabricant prévoit un million de charges entre la moitié de la tension et la pleine tension, à 25 °C. Il reste alors quatre cinquièmes de la capacité, et la résistance a doublé. D’après sa fiche technique, la cellule de batterie en est à peu près là après 500 seulement."
+      },
+      "symbols": {
+        "E": "énergie stockée",
+        "C": "capacité : charge par volt",
+        "U": "tension à l’intérieur",
+        "t": "temps jusqu’à ce que la réserve soit vide",
+        "Eout": "énergie donnée",
+        "P": "puissance",
+        "I": "courant",
+        "R": "résistance intérieure",
+        "U0": "tension au début",
+        "U1": "tension à la fin",
+        "eps": "à quel point le liquide affaiblit le champ (permittivité)",
+        "A": "surface que les ions atteignent",
+        "d": "distance entre le carbone et les ions"
+      }
+    },
+    "checks": {
+      "cases": {
+        "supercapacitor": {
+          "energy": {
+            "title": "À pleine charge : 3,04 Wh",
+            "setting": "Vider à 100 W.",
+            "reads": "La fiche technique calcule la plus grande énergie stockée comme la moitié de la capacité fois la tension au carré, divisée par 3600.",
+            "why": "Vérifie ce que contient le condensateur plein."
+          },
+          "usable": {
+            "title": "Jusqu’à la moitié de la tension : 2,28 Wh",
+            "setting": "Vider à 10 W.",
+            "reads": "Selon Wikipédia, seule compte la différence entre les carrés de la plus grande et de la plus petite tension.",
+            "why": "Vérifie que trois quarts de l’énergie ressortent. Même à 10 W, un peu se perd dans la résistance, d’où le petit écart."
+          },
+          "matched": {
+            "title": "Au plus 16,7 kW par kilogramme",
+            "setting": "Vider à 2000 W ; on vérifie la plus grande puissance possible du condensateur plein, divisée par 475 g.",
+            "reads": "La fiche technique donne au moins 16,7 kW/kg, avec la formule.",
+            "why": "Vérifie la résistance et la limite qu’aucun appareil ne dépasse. La fiche technique arrondit à une décimale."
+          },
+          "battery": {
+            "title": "Dix cellules de batterie : 103 Wh",
+            "setting": "Vider à 10 W.",
+            "reads": "La fiche technique donne 10,3 Wh par cellule.",
+            "why": "Vérifie qu’à faible puissance la batterie donne presque tout. Un peu se perd dans la résistance."
+          },
+          "summed": {
+            "title": "1000 W : 7,0 secondes",
+            "setting": "Vider à 1000 W.",
+            "reads": "La perte dans la résistance est la résistance fois le courant au carré. La capacité, la tension et la résistance figurent dans la fiche technique.",
+            "why": "Vérifie la formule exacte de la page par une somme en 2000 petits pas de tension.",
+            "step": "De puissance égale tension fois courant moins la perte, on tire le courant à chaque tension. La capacité fois le pas de tension, divisée par ce courant, est le temps du pas. Tous les pas ensemble donnent le temps."
+          },
+          "charging": {
+            "title": "La batterie à sa limite : 20 minutes",
+            "setting": "Remplir à 1000 W.",
+            "reads": "La fiche technique donne 2,8 Ah par cellule et au plus 8,4 A à la charge.",
+            "why": "Vérifie que la batterie ne prend pas plus que permis.",
+            "step": "2,8 Ah divisés par 8,4 A font un tiers d’heure."
+          }
+        }
+      },
+      "symbols": {
+        "supercapacitor_E": "énergie stockée",
+        "supercapacitor_C": "capacité",
+        "supercapacitor_U": "tension",
+        "supercapacitor_Umax": "tension du condensateur plein",
+        "supercapacitor_Umin": "tension à laquelle il compte comme vide",
+        "supercapacitor_p": "plus grande puissance par kilogramme",
+        "supercapacitor_R": "résistance intérieure",
+        "supercapacitor_m": "masse du condensateur",
+        "supercapacitor_n": "nombre de cellules de batterie",
+        "supercapacitor_E1": "énergie d’une cellule de batterie",
+        "supercapacitor_t": "temps",
+        "supercapacitor_I": "courant",
+        "supercapacitor_P": "puissance",
+        "supercapacitor_Q": "charge d’une cellule de batterie"
+      }
+    }
+  }
+}

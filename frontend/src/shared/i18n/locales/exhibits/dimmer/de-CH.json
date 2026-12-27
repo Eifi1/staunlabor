@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "dimmer": {
+      "at": {
+        "knob": "An der Wand sitzt ein Drehknopf, und die Lampe wird stufenlos dunkler. Man könnte meinen, der Knopf drossle den Strom wie ein Hahn das Wasser. In Wirklichkeit sitzt dahinter ein Schalter, der sehr schnell arbeitet.",
+        "page": "Der Strom aus der Steckdose wechselt ständig die Richtung, seine Spannung steigt und fällt in Wellen. Eine halbe Welle dauert 10 ms, also eine hundertstel Sekunde. Hier sehen Sie, welches Stück davon der Dimmer der Lampe lässt."
+      },
+      "view_scene": "Links zwei halbe Wellen der Netzspannung, das gesperrte Stück gestrichelt, das durchgelassene gefüllt, darunter das Licht der Lampe; rechts der Schalter und die Lampe",
+      "view_chart": "Leistung und Licht der Lampe über der gesperrten Zeit: Am Anfang und am Ende ändert sich wenig, in der Mitte viel",
+      "view_slices": "Die Leistung einer halben Welle in vier gleich langen Scheiben: die äusseren tragen wenig, die mittleren viel",
+      "scene": {
+        "voltage": "Spannung an der Lampe",
+        "light": "Licht der Lampe"
+      },
+      "play": {
+        "title": "Drehen Sie am Dimmer",
+        "hint": "Sperren Sie zuerst ein Viertel der Zeit, 2.5 ms, dann die Hälfte. Wählen Sie danach die Lampe ohne Nachleuchten.",
+        "edge": "Was der Dimmer sperrt",
+        "edge_leading": "Den Anfang",
+        "edge_trailing": "Das Ende",
+        "lamps": "Welche Lampe",
+        "lamps_filament": "Glühlampe",
+        "lamps_quick": "Ohne Nachleuchten",
+        "blocked": "Gesperrte Zeit je Halbwelle",
+        "blocked_hint": "Von 0 (volles Licht) bis 10 ms (dunkel). Markiert sind ein, zwei und drei Viertel.",
+        "lag": "Trägheit des Lichts",
+        "lag_hint": "Wie langsam das Licht der Leistung folgt. Markiert ist ein Glühfaden; bei 0 folgt es sofort.",
+        "status": {
+          "full": "Der Dimmer lässt alles durch.",
+          "none": "Der Dimmer sperrt die ganze Welle: Die Lampe bleibt dunkel.",
+          "leading": "Der Dimmer sperrt die ersten {{ms}} ms jeder Halbwelle. {{pct}} % der Leistung kommen durch.",
+          "trailing": "Der Dimmer sperrt die letzten {{ms}} ms jeder Halbwelle. {{pct}} % der Leistung kommen durch.",
+          "out": "Solange er sperrt, ist diese Lampe dunkel.",
+          "swings": "Das Licht schwankt um {{pct}} % um seine Mitte."
+        },
+        "share": "Durchgelassene Leistung",
+        "lamp": "Leistung der Lampe",
+        "rms": "Spannung an der Lampe",
+        "rms_note": "Effektivwert",
+        "jump": "Sprung der Spannung",
+        "light": "Licht einer Glühlampe",
+        "light_note": "nach einer Faustregel",
+        "ripple": "Schwankung des Lichts",
+        "ripple_note": "um seine Mitte, 100-mal je Sekunde",
+        "resistor": "Ein Widerstand statt des Dimmers verheizte",
+        "caption": "Oben die Netzspannung, in der Spitze {{peak}} V: gestrichelt, was gesperrt ist. Unten das Licht. Die Helligkeit der gezeichneten Lampe geht mit seiner Wurzel und schwankt darum meist schwächer. Alles läuft hier zweihundertmal langsamer als in Wirklichkeit."
+      },
+      "chart": {
+        "power": "Leistung",
+        "light": "Licht einer Glühlampe (Faustregel)",
+        "time": "durchgelassene Zeit",
+        "axis": "gesperrt, ms je Halbwelle",
+        "caption": "Was von Leistung und Licht bleibt. Die Punkte sind Ihre Einstellung."
+      },
+      "slices": {
+        "caption": "Eine Halbwelle in vier Scheiben zu 2.5 ms. Darüber steht, wie viel der Leistung jede trägt."
+      },
+      "model": {
+        "intro": "In jeder Halbwelle wartet der Dimmer eine Weile und schaltet dann ein. Geht die Spannung durch null, schaltet er wieder aus. Das geschieht hundertmal in der Sekunde. Das durchgelassene Stück der Welle bleibt, wie es ist; es ist nur kürzer.",
+        "moment": "Die Leistung in einem Widerstand wächst mit dem Quadrat der Spannung. Nahe am Nulldurchgang ist sie winzig, auf dem Scheitel doppelt so gross wie im Mittel. Solange der Dimmer sperrt, ist sie null. Hier sperrt er den Anfang; sperrt er das Ende, gilt dasselbe gespiegelt.",
+        "share": "Zusammengezählt über die durchgelassene Zeit bleibt dieser Anteil der vollen Leistung. Ist die halbe Zeit gesperrt (α = π/2), so ist es bei gleichbleibendem Widerstand genau die Hälfte: von 60 W noch 30.",
+        "lag": "Das Licht folgt der Leistung mit Verspätung. Ist die Leistung grösser als das Licht, wird es heller, sonst dunkler. Ein Glühfaden ist heiss und braucht Zeit zum Abkühlen: Hier ist τ = 10.5 ms, etwa eine Halbwelle.",
+        "ripple": "Darum geht die Glühlampe nicht aus. Ihr Licht schwankt in diesem Modell ungedimmt um 15 % um seine Mitte, bei halber Sperrzeit um 29 %. Eine Lampe ohne Trägheit dagegen ist bei halber Sperrzeit in jeder Halbwelle 5 ms lang ganz dunkel.",
+        "eye": "Als Flackern sieht man hundert Wechsel in der Sekunde meist nicht. Bewegt sich etwas in solchem Licht, kann es aber in Stufen statt fliessend erscheinen. Ab wann ein Licht ruhig aussieht:",
+        "led": "Leuchtdioden leuchten kaum nach. Was man sieht, hängt von der Elektronik in der Lampe ab: Manche glättet das Licht gut, andere nicht. Einige Leuchtdiodenlampen schwanken am Dimmer stärker als ohne ihn, und manche Paare von Lampe und Dimmer vertragen sich schlecht.",
+        "buzz": "Auch das Summen kommt vom Schalten. Bei halber Sperrzeit springt die Spannung auf einen Schlag von 0 auf 325 V. Der plötzliche Strom rüttelt an der Drossel, einer Spule im Dimmer, und manchmal am Glühfaden selbst."
+      },
+      "computed": {
+        "how": "Gerechnet wird mit 230 V und 50 Hz, einem idealen Schalter und einer Lampe, die ohne Dimmer 60 W aufnimmt und deren Widerstand gleich bleibt. Alles hat geschlossene Formeln; nur die hellste und die dunkelste Stelle werden gesucht.",
+        "effective": "Die Effektivspannung ist jene Gleichspannung, die gleich viel Wärme gäbe. Bei halber Leistung sind es 163 V, nicht 115.",
+        "light": "Eine Faustregel für Glühlampen: Das Licht geht mit der Potenz 3.4 der Spannung. Bei 163 V, in diesem Modell der halben Leistung, bleiben so nur 31 % des Lichts: Beim kühleren Faden geht ein grösserer Teil der Leistung in unsichtbare Wärme und ein kleinerer in Licht. Eine echte Glühlampe nimmt bei 163 V mehr als die halbe Leistung auf, denn kühler hat ihr Faden weniger Widerstand.",
+        "measured": "Weit weg von der Nennspannung ist die Regel grob. Bei der halben Spannung gibt sie 9 % des Lichts; an echten Lampen am Dimmer wurden in einer amerikanischen Untersuchung etwa 15 % gemessen.",
+        "resistor": "Früher dimmte man mit einem Widerstand vor der Lampe. Soll sie gleich viel Leistung bekommen, so verheizt er diese Leistung hier.",
+        "lag": "Die Trägheit τ = 10.5 ms ist so gewählt, dass das ungedimmte Licht um 15 % schwankt, wie es eine Übersichtsarbeit für Glühlampen bei 50 Hz angibt. Bei 60 Hz gäbe das Modell 13 %; dieselbe Arbeit nennt dort 6 bis 10 %. Die 29 % bei halber Sperrzeit sind also eine Schätzung.",
+        "left_out": "Weggelassen ist, dass sich mit der Temperatur des Glühfadens sein Widerstand ändert. Auch die Trägheit der Lampe ändert sich damit, und ihr Licht wächst steiler als ihre Wärme. Es fehlen die kleinen Verluste im Dimmer, seine Drossel und die Elektronik in Leuchtdiodenlampen."
+      },
+      "sweet": {
+        "trick": "Ein Viertel der Zeit ist nicht ein Viertel der Leistung. Das erste und das letzte Viertel der Halbwelle tragen je nur 9 %, denn dort ist die Spannung klein. Die beiden mittleren tragen je 41 %.",
+        "dial": "Darum tut sich an den Enden des Knopfs fast nichts, und in der Mitte geschieht alles. Sperrt der Dimmer ein Viertel der Zeit, bleiben 91 % der Leistung.",
+        "resistor": "Und der Dimmer bleibt fast kalt. Offen fliesst kein Strom, geschlossen fällt kaum Spannung ab: Beides kostet fast nichts. Ein Widerstand, der einer Lampe mit 60 W die halbe Leistung lässt, würde 12 W verheizen, im schlimmsten Fall 15 W, so viel wie die Lampe dann selbst bekommt.",
+        "mains": "Woher die fünfzig ganzen Wellen in der Sekunde kommen:"
+      },
+      "symbols": {
+        "p": "Leistung im Augenblick, als Vielfaches des Mittels ohne Dimmer",
+        "phi": "Stelle in der Halbwelle, von 0 bis π",
+        "alpha": "gesperrtes Stück der Halbwelle, π ist die ganze",
+        "s": "Anteil der Leistung, der durchkommt",
+        "L": "Licht im Augenblick, als Vielfaches des Mittels ohne Dimmer",
+        "tau": "Trägheit des Lichts",
+        "t": "Zeit",
+        "U": "Effektivspannung des Netzes, 230 V",
+        "Ueff": "Effektivspannung an der Lampe",
+        "Phi": "Lichtstrom der gedimmten Glühlampe",
+        "Phi0": "Lichtstrom ohne Dimmer",
+        "PR": "im Vorwiderstand verheizte Leistung",
+        "P": "Leistung der Lampe ohne Dimmer"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dimmer": {
+          "nearly_all": {
+            "title": "Kaum gesperrt: 97 %",
+            "setting": "Der Anfang ist gesperrt, 1.67 ms (30° von 180°). Verglichen wird die durchgelassene Leistung.",
+            "reads": "Sind 150° der Halbwelle durchgelassen, kommen 97 % der Leistung durch.",
+            "why": "Prüft das helle Ende des Knopfs. Die Seite gibt 97.12 %, die Quelle nennt zwei Stellen."
+          },
+          "nearly_none": {
+            "title": "Fast alles gesperrt: 3 %",
+            "setting": "Der Anfang ist gesperrt, 8.33 ms (150° von 180°). Verglichen wird die durchgelassene Leistung.",
+            "reads": "Sind nur 30° der Halbwelle durchgelassen, kommen 3 % der Leistung durch.",
+            "why": "Prüft das dunkle Ende des Knopfs. Die Seite gibt 2.88 %; die Quelle rundet auf eine Stelle."
+          },
+          "jump": {
+            "title": "Der Sprung in der Mitte: 325 V",
+            "setting": "5 ms sind gesperrt, die halbe Halbwelle.",
+            "reads": "Bei halber Leistung schaltet der Dimmer seine höchste Spannung, in Europa über 325 V.",
+            "why": "Prüft den Scheitel der Netzspannung, bei dem der Dimmer am härtesten schaltet. Die Seite gibt 325.3 V."
+          },
+          "ripple": {
+            "title": "Die Schwankung einer Glühlampe: 15 %",
+            "setting": "Nichts ist gesperrt, die Trägheit ist die des Glühfadens, 10.5 ms.",
+            "reads": "Bei 50 Hz schwankt das Licht von Glühlampen hundertmal in der Sekunde, um etwa 15 %.",
+            "why": "Zeigt, wonach die Trägheit gewählt ist; eine Vorhersage ist es nicht. Die Seite gibt 14.99 %."
+          },
+          "half": {
+            "title": "Effektivspannung bei halber Zeit: 162.6 V",
+            "setting": "5 ms sind gesperrt, die halbe Halbwelle.",
+            "reads": "Der Effektivwert ist die Gleichspannung, die am selben Widerstand gleich viel Arbeit leistet.",
+            "why": "Prüft die Effektivspannung an einer Stelle, an der man sie im Kopf versteht.",
+            "step": "Die beiden Hälften der Halbwelle sind spiegelgleich und tragen gleich viel Leistung. Fehlt eine, bleibt die Hälfte. Die Leistung geht mit dem Quadrat der Spannung, also ist die Effektivspannung 230 V/√2 = 162.6 V."
+          },
+          "resistor": {
+            "title": "Der Widerstand von früher: 12.43 W",
+            "setting": "5 ms sind gesperrt: Die Lampe bekommt 30 W.",
+            "reads": "Ein veränderlicher Widerstand teilt die Spannung und macht seinen Teil zu Wärme.",
+            "why": "Prüft, was der Dimmer gegenüber dem Widerstand spart.",
+            "step": "Bei vollem Netz fliessen 60 W/230 V = 0.261 A, bei halber Leistung noch 0.261/√2 = 0.184 A. Am Widerstand liegen die übrigen 230 − 162.6 = 67.4 V. Strom mal Spannung, ungerundet gerechnet, gibt 12.43 W."
+          }
+        }
+      },
+      "symbols": {
+        "dimmer_s": "Anteil der Leistung, der durchkommt",
+        "dimmer_alpha": "gesperrtes Stück der Halbwelle, π ist die ganze",
+        "dimmer_U": "Effektivspannung des Netzes, 230 V",
+        "dimmer_Ueff": "Effektivspannung an der Lampe",
+        "dimmer_m": "Schwankung des Lichts um seine Mitte, als Anteil",
+        "dimmer_f": "Netzfrequenz",
+        "dimmer_tau": "Trägheit des Lichts",
+        "dimmer_PR": "im Vorwiderstand verheizte Leistung",
+        "dimmer_I": "Effektivstrom in Lampe und Widerstand",
+        "dimmer_P": "Leistung der Lampe ohne Dimmer",
+        "dimmer_dU": "Sprung der Spannung beim Schalten"
+      }
+    }
+  }
+}

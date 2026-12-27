@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "hundredprisoners": {
+      "at": {
+        "game": "Une armoire a cent tiroirs numérotés ; dans chacun, un billet portant un numéro de 1 à 100, répartis au hasard. Cent joueurs ont chacun l’un de ces numéros. L’un après l’autre, ils s’approchent, ouvrent jusqu’à cinquante tiroirs et les referment. Personne ne peut rien dire à ceux qui attendent. L’équipe ne gagne que si les cent trouvent leur numéro.",
+        "try": "Avant le jeu, l’équipe peut convenir d’un plan. Si tous cherchent à l’aveugle, la partie est pratiquement toujours perdue. Essayez alors le plan « De billet en billet » : chacun commence par le tiroir qui porte son propre numéro, puis ouvre toujours celui qu’indique le billet."
+      },
+      "view_cabinet": "Armoire à tiroirs numérotés : les tiroirs ouverts montrent le billet avec un numéro",
+      "view_loops": "Les joueurs en points, rangés par boucles : pleins s’ils trouvent leur numéro, vides sinon",
+      "view_chart": "Diagramme : probabilité que tant de joueurs trouvent leur numéro, avec les deux plans",
+      "chart": {
+        "axis": "Tant de joueurs trouvent leur numéro",
+        "numbers": "de billet en billet",
+        "blind": "à l’aveugle",
+        "round": "cette partie",
+        "caption": "Toutes les répartitions possibles des billets réunies, sans échange : la probabilité de chaque nombre de trouveurs. La barre tout à droite est la victoire."
+      },
+      "play": {
+        "title": "Une partie devant l’armoire",
+        "hint": "Changez de plan et comparez. Mélangez ensuite de nouveau, ou jouez cent parties d’un coup. Touchez un tiroir pour envoyer le joueur qui porte ce numéro.",
+        "caption": "Les tiroirs qu’ouvre le n° {{player}}. En vert : le billet portant son propre numéro.",
+        "loops_caption": "Chaque point est un joueur, chaque groupe une boucle ; à gauche, sa longueur. Plein : trouve son numéro. Entouré : le n° {{player}}.",
+        "player": "Joueur n°",
+        "player_hint": "De qui on montre le chemin. Cela ne change rien à l’issue de la partie.",
+        "tries": "Tiroirs par personne",
+        "people": "Joueurs et tiroirs",
+        "people_hint": "Changer le nombre de joueurs remet aussi à la moitié le nombre de tiroirs par personne.",
+        "plan": "Plan de l’équipe",
+        "plans": {
+          "numbers": "De billet en billet",
+          "blind": "À l’aveugle"
+        },
+        "shuffle": "Mélanger de nouveau",
+        "series": "{{rounds}} parties",
+        "swap": "Échanger deux billets",
+        "tally": "Gagnées depuis le dernier changement : {{won}} parties sur {{rounds}}.",
+        "numbers_tile": "Chance de gagner de billet en billet",
+        "blind_tile": "Chance de gagner à l’aveugle",
+        "average_tile": "Trouveurs, moyenne de nombreuses parties",
+        "longest_tile": "Plus longue boucle de cette partie",
+        "status": {
+          "running": "Le n° {{player}} ouvre des tiroirs …",
+          "numbers_won": "Gagné : les {{people}} trouvent leur numéro. Plus longue boucle : {{longest}}, permis : {{tries}}.",
+          "numbers_lost": "Perdu : {{found}} sur {{people}} trouvent leur numéro. Plus longue boucle : {{longest}}, permis : {{tries}}.",
+          "blind_won": "Gagné : les {{people}} trouvent leur numéro, chacun par sa propre chance.",
+          "blind_lost": "Perdu : {{found}} sur {{people}} trouvent leur numéro.",
+          "all_open": "Gagné, mais sans mérite : chacun peut ouvrir tous les tiroirs.",
+          "player_finds": "Le n° {{player}} trouve son numéro après {{steps}} tiroirs.",
+          "player_fails": "Le n° {{player}} ouvre {{steps}} tiroirs et ne le trouve pas.",
+          "player_finds_first": "Le n° {{player}} trouve son numéro dès le premier tiroir.",
+          "player_fails_first": "Le n° {{player}} ne peut ouvrir qu’un tiroir et ne le trouve pas.",
+          "swapped": "Les billets de {{a}} et {{b}} ont été échangés."
+        }
+      },
+      "model": {
+        "intro": "Le calcul suppose que les billets sont répartis purement au hasard : tous les ordres sont également probables. L’équipe compte autant de joueurs qu’il y a de tiroirs.",
+        "blind": "À l’aveugle, chacun doit avoir de la chance pour lui-même. Avec deux fois moins d’essais que de tiroirs, c’est un pile ou face, et les cent pièces devraient tomber sur face : une fois en 1,3 · 10³⁰ parties environ, un nombre de 31 chiffres.",
+        "loops": "De billet en billet, c’est autre chose. Chaque tiroir désigne un tiroir, et chacun est désigné par un seul. Le chemin se referme donc toujours : les billets forment des boucles. Qui commence par son numéro est dans la bonne boucle, et son dernier tiroir renvoie au premier. C’est là que se trouve son billet. Tous gagnent donc exactement quand aucune boucle n’est plus longue que le nombre de tiroirs permis.",
+        "long": "C’est la probabilité d’une boucle d’exactement k tiroirs si elle en réunit plus de la moitié. Il n’y a de place que pour une seule boucle aussi longue.",
+        "sum": "La chance de gagner est ce qui reste quand on retranche les probabilités de toutes les boucles trop longues. Avec cent tiroirs et cinquante essais, elle est de 31,2 %. La formule vaut tant que chacun peut en ouvrir au moins la moitié.",
+        "limit": "Si chacun peut en ouvrir la moitié, la chance reste toujours au-dessus de 30,7 %, même avec un million de joueurs. Avec dix, elle est de 35,4 %.",
+        "fewer": "Le nombre d’essais compte beaucoup : avec 40 tiroirs au lieu de 50, cent personnes gagnent encore 13,5 % des parties, avec 60 elles en gagnent 49,2 %.",
+        "swap": "Si quelqu’un peut d’abord regarder dans tous les tiroirs et échanger deux billets, la moitié des tiroirs suffit pour gagner à coup sûr. Un échange coupe la plus longue boucle en deux moitiés, et aucune ne dépasse ce qui est permis.",
+        "mean": "À l’inverse, qui connaît le plan peut piéger l’équipe en disposant les billets non pas au hasard, mais en une seule longue boucle. Le remède : renuméroter les tiroirs en secret et au hasard.",
+        "history": "L’énigme est connue comme le problème des 100 prisonniers. Peter Bro Miltersen et Anna Gál ont posé un problème voisin dans un article de 2003. Miltersen s’attendait d’abord à voir la chance tomber vite à zéro avec plus de joueurs ; son collègue Sven Skyum lui a montré le chemin de billet en billet. En 2006, Eugene Curtin et Max Warshauer ont prouvé qu’aucun plan n’est meilleur.",
+        "more": "Un autre cas où l’on juge mal la chance d’un groupe :"
+      },
+      "computed": {
+        "order": "À chaque partie, le navigateur mélange les billets avec un générateur aléatoire et suit chaque joueur tiroir par tiroir. À l’aveugle, chacun a son propre ordre aléatoire et n’ouvre aucun tiroir deux fois.",
+        "chart": "Les chances des cases et du diagramme ne viennent pas de parties jouées, mais d’un calcul sur toutes les répartitions. Il vaut aussi quand chacun peut ouvrir moins de la moitié et que plusieurs boucles peuvent être trop longues.",
+        "share": "La part des répartitions sans boucle trop longue, des petites armoires aux grandes : la boucle d’un tiroir a la longueur 1, 2, … ou s avec la même chance. Si elle est assez courte, la même question se pose pour les autres tiroirs. On commence par q₀ = 1.",
+        "left_out": "Tout ce qui est humain est laissé de côté : personne ne se trompe en comptant, n’oublie le plan ni ne fait signe en cachette."
+      },
+      "sweet": {
+        "same": "Le plan ne rend personne plus chanceux à lui seul. De billet en billet aussi, chacun ne trouve son numéro que dans la moitié des parties s’il peut ouvrir la moitié des tiroirs.",
+        "average": "C’est le nombre moyen de joueurs qui trouvent leur numéro, le même avec les deux plans : avec cinquante essais, cinquante sur cent.",
+        "lumped": "Mais le plan répartit la chance autrement. À l’aveugle, entre 35 et 65 personnes réussissent dans 99,8 % des parties, et pratiquement jamais toutes. De billet en billet, tous ceux d’une boucle ont de la chance ensemble ou de la malchance ensemble : soit les cent trouvent leur numéro, soit 49 au plus. Dans le diagramme, un vide les sépare.",
+        "answer": "Cent personnes peuvent-elles donc avoir de la chance ensemble ? Oui, si leur chance tient à la même chose : la plus longue boucle. Elles gagnent alors environ trois parties sur dix, et celles qu’elles perdent, elles les perdent largement."
+      },
+      "symbols": {
+        "pb": "chance de gagner si tous cherchent à l’aveugle",
+        "m": "tiroirs que chacun peut ouvrir",
+        "n": "nombre de joueurs et de tiroirs",
+        "pk": "probabilité d’une boucle de longueur k",
+        "k": "longueur d’une boucle, en tiroirs",
+        "p": "chance de gagner de billet en billet",
+        "ln": "logarithme naturel",
+        "qs": "part des répartitions de s billets sans boucle trop longue",
+        "s": "nombre de tiroirs de l’armoire plus petite",
+        "F": "nombre moyen de joueurs qui trouvent leur numéro"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hundredprisoners_m": "tiroirs que chacun peut ouvrir",
+        "hundredprisoners_n": "nombre de joueurs et de tiroirs",
+        "hundredprisoners_pk": "probabilité d’une boucle de longueur k",
+        "hundredprisoners_k": "longueur d’une boucle, en tiroirs",
+        "hundredprisoners_p": "probabilité que tous trouvent leur numéro",
+        "hundredprisoners_F": "nombre moyen de joueurs qui trouvent leur numéro",
+        "hundredprisoners_whole": "longueur de l’unique boucle avant l’échange",
+        "hundredprisoners_half": "longueur de chaque moitié après l’échange"
+      },
+      "cases": {
+        "hundredprisoners": {
+          "hundred": {
+            "title": "Cent tiroirs",
+            "setting": "100 joueurs, 50 tiroirs chacun, plan « De billet en billet ».",
+            "reads": "Curtin et Warshauer (2006) : 1 − (1/51 + 1/52 + … + 1/100), soit 31,18 %.",
+            "why": "Vérifie la chance de gagner dont parle cette page."
+          },
+          "ten": {
+            "title": "Seulement dix",
+            "setting": "10 joueurs, 5 tiroirs chacun, plan « De billet en billet ».",
+            "reads": "Curtin et Warshauer (2006) : 893/2520, soit 35,44 %.",
+            "why": "Vérifie la même chance sur une petite armoire, dont la fraction se calcule à la main."
+          },
+          "blind": {
+            "title": "Dix fois face",
+            "setting": "10 joueurs, 5 tiroirs chacun, plan « À l’aveugle ».",
+            "reads": "Curtin et Warshauer (2006) : chacun trouve son numéro avec la probabilité 1/2, indépendamment des autres. À dix, cela fait 1/1024, soit 0,098 %.",
+            "why": "Vérifie la recherche à l’aveugle avec un nombre qu’on peut encore se représenter."
+          },
+          "six": {
+            "title": "Une boucle de six",
+            "setting": "10 joueurs, 5 tiroirs chacun, plan « De billet en billet ».",
+            "reads": "Curtin et Warshauer (2006) : une répartition sur six a une boucle de six tiroirs, soit 16,7 %. Alors, exactement quatre sur dix trouvent leur numéro.",
+            "why": "Vérifie une seule barre du diagramme : celle de quatre trouveurs."
+          },
+          "swap": {
+            "title": "Un échange sauve tout le monde",
+            "setting": "100 joueurs, 50 tiroirs chacun, plan « De billet en billet » ; tous les billets en une seule boucle, dont deux échangés.",
+            "reads": "Mendlovic (2024) : un échange qui coupe la plus longue boucle n’en laisse aucune de plus de 50. Les 100 trouvent donc leur numéro.",
+            "why": "Vérifie l’échange sur la pire répartition : sans lui, personne ici ne trouverait son numéro."
+          },
+          "average": {
+            "title": "Pas mieux en moyenne",
+            "setting": "100 joueurs, 30 tiroirs chacun, plan « De billet en billet ».",
+            "reads": "D’après « Random permutation statistics » (Wikipédia) : la boucle d’un joueur a chaque longueur de 1 à 100 avec la probabilité 1/100. En moyenne, 30 sur 100 trouvent donc leur numéro.",
+            "why": "Vérifie que le plan ne rend personne plus chanceux à lui seul, même si plusieurs boucles peuvent être trop longues.",
+            "step": "Un joueur réussit si sa boucle a au plus 30 tiroirs : ce sont 30 longueurs sur 100 également probables, donc 30/100. Cent joueurs avec cette chance donnent en moyenne 100 · 30/100 = 30, même si leurs succès dépendent les uns des autres."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "tesseract": {
+      "view_shadow": "A négydimenziós kocka árnyéka: 16 csúcs és 32 él a térben, nyolc kockája közül kettő színes, A és B",
+      "view_sheet": "Egy közönséges kocka ugyanabban a fényben és lapos árnyéka egy lapon",
+      "view_trick": "Az A és a B árnyékának nagysága fél fordulat alatt: A nagyról indul, 70,5°-nál nullán megy át, és kicsin végzi; B fordítva",
+      "at": {
+        "shadow": "Egy lámpa alatt a drótkocka lapos árnyékot vet az asztalra: négyzetet a négyzetben. Egy olyan kocka, amelynek eggyel több iránya van a mi háromunknál, a térbe vetné az árnyékát: kockát a kockában.",
+        "here": "Ilyen teste senkinek sincs, de számolni úgy lehet vele, mint egy közönségessel. Itt Ön forgatja a lámpa alatt, és körbejárja az árnyékát. Nyolc kockája közül kettő színes, a nevük A és B."
+      },
+      "play": {
+        "title": "A test forgatása a lámpa alatt",
+        "hint": "Forgassa a testet, és figyelje A-t: a külső kockából a belső lesz. Az „A lapos” abban a pillanatban áll meg, amikor az árnyékának nincs térfogata.",
+        "start": "Forgatás",
+        "flatten": "A lapos",
+        "pose": "A lámpa alatt van",
+        "poses": {
+          "cell": "egy kocka",
+          "face": "egy lap",
+          "edge": "egy él",
+          "corner": "egy csúcs"
+        },
+        "light": "Fény",
+        "lights": {
+          "lamp": "Lámpa",
+          "sun": "Nap"
+        },
+        "turn": "Forgatás szöge",
+        "turn_hint": "Az x és a w, a negyedik irány síkjában forgatja a testet. Az y és a z marad, ahogy van.",
+        "second": "Második forgatás",
+        "second_hint": "Ezután az y és a w síkjában forgat.",
+        "third": "Harmadik forgatás",
+        "third_hint": "Végül a z és a w síkjában forgat. A közönséges kockának nincs ilyen forgatása.",
+        "lamp": "A lámpa távolsága élekben",
+        "lamp_hint": "A test közepétől mérve. Minél közelebb van a lámpa, annál kisebb kezdetben a belső kocka a külsőhöz képest.",
+        "yaw": "Az árnyék körbejárása",
+        "yaw_hint": "Csak az Ön nézőpontját forgatja. Az árnyékon semmi sem változik.",
+        "caption_shadow": "Az árnyék térbeli test, itt oldalról látszik. A vastag élek A-hoz és B-hez tartoznak, a vékonyak a kettőt kötik össze.",
+        "caption_sheet": "Ugyanez eggyel kevesebb iránnyal: egy közönséges kocka ugyanabban a fényben és lapos árnyéka. Itt A és B a kocka két lapja.",
+        "a_tile": "A árnyéka (maga a kocka: 1)",
+        "b_tile": "B árnyéka (maga a kocka: 1)",
+        "whole_tile": "A teljes árnyék",
+        "facing_tile": "A fény felé forduló kockák a 8-ból",
+        "status": {
+          "a_outside": "A van kívül, B benne ül. Árnyékuk térfogata {{a}} és {{b}}, pedig a két kocka egyforma: B csak messzebb van a lámpától.",
+          "b_outside": "Most B van kívül, és A ül benne. A térfogata már csak {{a}}, B térfogata {{b}}. A kifordult önmagából: a bal és a jobb helyet cserélt.",
+          "flat_a": "A árnyéka lapos: a lámpa A saját terében van. Kicsit tovább forgatva az árnyék a saját tükörképe lesz.",
+          "flat_b": "B árnyéka lapos: a lámpa B saját terében van. Kicsit tovább forgatva az árnyék a saját tükörképe lesz.",
+          "a_front": "A a lámpa felé fordul, B elfordul tőle. Árnyékuk térfogata {{a}} és {{b}}.",
+          "b_front": "B a lámpa felé fordul, A elfordul tőle. A és B árnyékának térfogata {{a}} és {{b}}.",
+          "aside": "A és B is elfordul a lámpától. Árnyékuk térfogata {{a}} és {{b}}; most más kockák fordulnak a lámpa felé.",
+          "sun_same": "Napfényben A és B árnyéka pontosan fedi egymást, mindkettő térfogata {{a}}. Hogy melyik kocka van közelebb a naphoz, nem látszik.",
+          "sun_apart": "Napfényben A és B árnyéka egyforma nagy, a térfogatuk {{a}}, de el vannak tolva.",
+          "sun_flat": "A napfény pontosan A és B mentén halad. Mindkét árnyék lapos."
+        }
+      },
+      "model": {
+        "body": "Az oldalra eltolt szakasz négyzetet ad. Az oldalra eltolt négyzet kockát ad. Ha a kockát még egyszer eltoljuk, mindhárom irányra merőlegesen, a négydimenziós kockát kapjuk, a tesszeraktot. Negyedik iránya, a w itt térbeli irány, nem az idő.",
+        "count": "Ennyi m dimenziós része van egy n dimenziós kockának. Ha n = 4, akkor 16 csúcs, 32 él, 24 négyzet és 8 kocka.",
+        "turning": "A mi terünkben egy test tengely körül forog, és minden a tengelyre merőleges síkokban mozog. Négy dimenzióban egy egyszerű forgatás nem egy tengelyt hagy nyugton, hanem egy egész síkot.",
+        "turn": "Az első forgatás az x-et és a w-t keveri. Az y és a z marad, ahogy van. Ugyanígy a második az y-t keveri a w-vel, a harmadik a z-t a w-vel.",
+        "light": "A lámpa a w irányban a test közepe fölött áll. Az árnyék abba a térbe esik, amely a középen megy át, ahol a w nulla. Ha ez a tér lejjebb volna, az árnyék csak nagyobb lenne. Minden hosszat a kocka élében mérünk.",
+        "shadow": "Hasonló háromszögek: a lámpához közelebbi csúcs az árnyékban kijjebb kerül.",
+        "nested": "Kezdetben A fél éllel a közép fölött van, B fél éllel alatta. Ha a lámpa 1,5 él magasan áll, a belső kocka éle fele olyan hosszú, mint a külsőé.",
+        "inside_out": "A többi hat kocka kezdetben hat csonka gúla a nagy és a kicsi között. Valójában ezek is mind egyforma kockák. Forgatás közben A árnyéka először lapos lesz, azután ilyen csonka gúla, végül a belső kocka.",
+        "flat": "Ennél a forgatásnál a lámpa pontosan A terében van, mint a szem, amely egy papírlapot az éle felől lát. Ha D = 1,5, ez 70,5°. A képlet akkor érvényes, ha a második és a harmadik forgatás nulla."
+      },
+      "computed": {
+        "solved": "Az oldal kész képletekkel számol, időlépések nélkül. Elforgat 16 csúcsot, megkeresi az árnyékukat, és meghúzza közöttük a 32 élt. Mind a nyolc kocka árnyékát hat tetraéderre vágja, ebből adódik a térfogata. A fény felé forduló kockák pontosan egyszer töltik ki a teljes árnyékot.",
+        "sun": "Napfényben a teljes árnyék térfogata ilyen egyszerű. Minden tag egy-egy szemközti kockapár árnyéka.",
+        "bodies": "Ha egy kocka néz a nap felé, az árnyék maga is kocka, 1 térfogattal. Egy lapnál téglatest 1,41-gyel, egy élnél hatszögű hasáb 1,73-mal. Egy csúcsnál rombdodekaéder 2-vel, és napfényben ez a legnagyobb.",
+        "left_out": "Kimaradt, ami egy igazi lámpának van: a mérete, a fényereje és az elmosódott szélek. Hogy a fény négy dimenzióban is egyenesen haladna, feltevés. Az oldal geometriát mutat, nem olyan testet, amelyet bárki megépíthetne."
+      },
+      "sweet": {
+        "answer": "Magát a testet senki sem láthatja, az árnyékát viszont igen. Kezdetben ez egy kis kocka egy nagyban, csúcs a csúccsal összekötve. Nyolc egyforma kocka van benne. Hogy különbözőnek és ferdének látszanak, az csak az árnyékvetéstől van.",
+        "sheet": "A közönséges kocka megmutatja, hogyan. Az ő árnyékában is egy kis négyzet van egy nagyban. A kicsi azonban egy ugyanakkora laphoz tartozik, amely messzebb van a lámpától. Ebben az árnyékban a „belül” azt jelenti: „messzebb”. Fél fordulat után a kettő helyet cserélt.",
+        "flat": "A cserénél semmi sem szakad el. A árnyéka egyre vékonyabb, egy pillanatra egészen lapos, majd a másik oldalon a saját tükörképeként nyílik ki újra. Egy jobbkezes kesztyűből balkezes lenne. Maga a test közben merev marad.",
+        "screen": "A képernyőn egyébként még egyszer ellapítva látja az árnyékot. Ezért segít, ha körbejárja.",
+        "necker_link": "Tizenkét lapos vonal is nyitva hagyja, mi van elöl és mi hátul:",
+        "rupert_link": "Mi mindent árulnak el még egy közönséges kocka árnyékai:"
+      },
+      "trick": {
+        "size": "Árnyék (maga a kocka: 1)",
+        "turn": "Forgatás szöge",
+        "away": "elfordul a lámpától",
+        "flat": "{{name}} lapos: {{deg}}°",
+        "caption": "A lámpa 1,5 él magasan áll. Ahol egy görbe nullán megy át, az árnyék kifordul önmagából. Nulla alatt a térfogat negatívnak számít."
+      },
+      "symbols": {
+        "E": "a részek száma",
+        "n": "a kocka dimenziója",
+        "m": "a megszámolt részek dimenziója: 0 a csúcsoké, 1 az éleké, 2 a lapoké, 3 a kockáké",
+        "x": "hely az első irányban, élekben",
+        "w": "hely a negyedik irányban, a lámpa felé, élekben",
+        "turned": "ugyanezek a helyek a forgatás után",
+        "alpha": "az első forgatás szöge",
+        "XYZ": "az árnyék helye, élekben",
+        "xyz": "hely a mi három irányunkban, élekben",
+        "D": "a lámpa távolsága a középtől, élekben",
+        "k": "a belső kocka éle osztva a külsőével",
+        "V": "a teljes árnyék térfogata; magáé a kockáé 1",
+        "u": "mennyire mutat a nap iránya a négy élirány mindegyike mentén; a hossza 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tesseract": {
+          "edges": {
+            "title": "32 él",
+            "setting": "Az elforgatatlan test.",
+            "reads": "2 a harmadikon, szorozva 4-gyel.",
+            "why": "Azt ellenőrzi, hogy az oldal a test minden élét egyszer rajzolja meg."
+          },
+          "nested": {
+            "title": "Kocka a kockában",
+            "setting": "Forgatás nélkül, a lámpa 1,5 él magasan.",
+            "reads": "A két él aránya a harmadik hatványon.",
+            "why": "B árnyékát ellenőrzi A árnyékához képest: egy nyolcad, 0,125.",
+            "step": "Hasonló háromszögek: az árnyék úgy nő, ahogyan a lámpától mért távolság csökken. A 1 élnyire van tőle, B 2 élnyire. A belső él tehát fele olyan hosszú, a térfogat pedig egy nyolcad."
+          },
+          "frustum": {
+            "title": "Csonka gúla negyed fordulat után",
+            "setting": "Első forgatás 90°, a lámpa 1,5 él magasan.",
+            "reads": "Egy négyzetes csonka gúla térfogata.",
+            "why": "A nagy és a kicsi közötti hat kocka egyikét ellenőrzi: 0,492.",
+            "step": "Negyed fordulat után A ott van, ahol kezdetben a hat oldalsó kocka egyike volt. A nagy kocka éle 1,5, a kicsié 0,75. A köztük lévő csonka gúla magassága a különbségük fele, 0,375."
+          },
+          "flat": {
+            "title": "Lapos árnyék",
+            "setting": "Első forgatás 70,53°, a lámpa 1,5 él magasan.",
+            "reads": "Ha a lámpa A terében van, az árnyékának nincs térfogata.",
+            "why": "Azt a pillanatot ellenőrzi, amikor A kifordul: a térfogat 0.",
+            "step": "A tere fél élnyire van a középtől. A lámpa akkor van benne, ha távolsága, a tér merőlegese mentén mérve, szintén fél él. 1,5-nél tehát a koszinusznak egyharmadnak kell lennie."
+          },
+          "cellfirst": {
+            "title": "Egy kocka a nap felé",
+            "setting": "Forgatás nélkül, napfény.",
+            "reads": "Az árnyék 1 élű kocka.",
+            "why": "A forrásban megnevezett burkot ellenőrzi: egy 1 térfogatú kocka."
+          },
+          "cornerfirst": {
+            "title": "Egy csúcs a nap felé",
+            "setting": "Forgatások: 45°, 35,26° és 30°, napfény.",
+            "reads": "Egy rombdodekaéder térfogata, amelynek élei a kocka megrövidült élei.",
+            "why": "A legnagyobb árnyékot ellenőrzi napfényben: 2.",
+            "step": "A források megadják az alakot és a térfogatát. Ha egy csúcs néz a nap felé, minden él egyformán dől a fényhez képest, mindegyik ½ koszinusszal. Mindegyik árnyéka tehát √(1 − ¼) = 0,866 hosszú."
+          }
+        }
+      },
+      "symbols": {
+        "tesseract_E": "az élek száma",
+        "tesseract_n": "a test dimenziója, itt 4",
+        "tesseract_m": "egy él dimenziója, 1",
+        "tesseract_D": "a lámpa távolsága a középtől, élekben",
+        "tesseract_q": "B árnyékának térfogata osztva A árnyékáéval",
+        "tesseract_V": "a teljes árnyék térfogata",
+        "tesseract_VA": "A árnyékának térfogata",
+        "tesseract_a": "a csonka gúla nagy lapjának éle",
+        "tesseract_b": "a csonka gúla kis lapjának éle",
+        "tesseract_h": "a csonka gúla magassága",
+        "tesseract_s": "a rombdodekaéder éle",
+        "tesseract_alpha": "az első forgatás szöge"
+      }
+    }
+  }
+}

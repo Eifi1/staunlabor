@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "candlesync": {
+      "at": {
+        "bundle": "Egyetlen gyertya nyugodtan ég. Ha hármat olyan közel állítunk egymáshoz, hogy a lángjuk eggyé válik, ez a láng másodpercenként nagyjából tízszer lobban fel, magától és megállás nélkül.",
+        "pair": "Két ilyen köteg egymás mellett közös ütemet talál. Egészen közel egyszerre lobognak. Kicsit távolabb váltják egymást: amikor az egyik láng magas, a másik alacsony.",
+        "slow": "Itt a kötegek lassítva égnek, mert másodpercenként tíz lobbanásból a szem csak remegést lát. Minden számítás, nem film."
+      },
+      "view_scene": "Rajz: egy vagy két gyertyaköteg a lángjával",
+      "view_trace": "Diagram: a lángok hőmérséklete az utolsó tizedmásodpercekben",
+      "view_leap": "Diagram: milyen gyakran lobog két köteg, a távolságuk szerint",
+      "view_count": "Diagram: milyen gyakran lobog egy köteg, a gyertyák száma szerint",
+      "chart": {
+        "seconds": "másodperc mostanáig",
+        "heat": "hőmérséklet (× szobahőmérséklet)",
+        "first": "bal köteg",
+        "second": "jobb köteg",
+        "caption": "Az utolsó 0,8 másodperc: hányszor olyan forró a láng, mint a szoba, kelvinben számolva."
+      },
+      "leap": {
+        "together": "együtt",
+        "in_turn": "felváltva",
+        "alone": "egy köteg egyedül",
+        "distance": "távolság (cm)",
+        "rate": "lobbanás másodpercenként",
+        "caption": "Két hatgyertyás köteg a modellben, egytized lobbanásnyi különbséggel indítva. Szürke az a sáv, ahol egy kísérlet az ugrást találta."
+      },
+      "count": {
+        "candles": "gyertya a kötegben",
+        "rate": "lobbanás másodpercenként",
+        "still": "nyugodt",
+        "caption": "Egy köteg egyedül a modellben: három gyertyától a láng lobog, négynél több gyertyával egyre lassabban."
+      },
+      "play": {
+        "title": "Két köteg meggyújtása",
+        "hint": "Hagyja égni a két köteget, amíg egymásra találnak. Azután húzza szét, majd tolja ismét össze őket.",
+        "caption": "Lassítva. Minél forróbb a láng a modellben, annál magasabbra van rajzolva. A távolság széltől szélig értendő; a színes szalag a diagram vonalához tartozik.",
+        "bundles": "Kötegek",
+        "one": "Egy",
+        "two": "Kettő",
+        "near": "Közel",
+        "far": "Távolabb",
+        "skip": "+{{seconds}} s",
+        "candles": "Gyertyák a kötegben",
+        "candles_hint": "Olyan szorosan összekötve, hogy egyetlen lángjuk van.",
+        "distance": "Távolság",
+        "distance_hint": "Két, egyenként hatgyertyás köteg között. Mozgatáskor a jobb láng egy leheletnyi levegőt kap.",
+        "lag": "Kezdeti előny",
+        "lag_hint": "Egy lobbanás mekkora részével jár elöl kezdetben a bal láng. Az 50 % azt jelenti: pontosan felváltva.",
+        "coupled": "A lángok érzik egymást",
+        "coupled_hint": "Kikapcsolva minden köteg úgy ég, mintha egyedül volna.",
+        "hz_tile": "Lobbanás másodpercenként",
+        "lag_tile": "Időbeli eltérés",
+        "alone_tile": "Egy köteg egyedül",
+        "heat_tile": "Bal láng, a szobahőmérséklet hányszorosa",
+        "still_note": "nyugodtan ég",
+        "status": {
+          "one_still": "Egyetlen gyertya nyugodtan ég.",
+          "two_still": "A modellben két gyertya is nyugodtan ég még.",
+          "flickers": "{{candles}} gyertya magától lobog, másodpercenként {{hz}} lobbanással.",
+          "start": "A két láng még csak most kezdte.",
+          "uncoupled": "Mindegyik magában lobog. Az eltérés marad, ami volt: egy lobbanás {{lag}} %-a.",
+          "together": "Együtt lobognak, másodpercenként {{hz}} lobbanással.",
+          "in_turn": "Felváltva lobognak, mindegyik másodpercenként {{hz}} lobbanással.",
+          "between": "Még nem egyeztek meg: egy lobbanás {{lag}} %-a választja el őket."
+        }
+      },
+      "model": {
+        "intro": "A modell minden lángról csak két dolgot tud: milyen forró, és mennyi oxigénje maradt. Gergely és társai (2022) alkották, akik Kitahata és társai (2009) régebbi modelljét javították.",
+        "heat": "A láng hőt ad le, és az oxigénből új hőt nyer. Minél forróbb, annál gyorsabban ég. A bal oldali kis szorzó miatt a hőmérséklet szinte azonnal követi a változást.",
+        "oxygen": "A levegő utánaáramlik, a láng pedig fogyasztja az oxigént. Ez sokkal lassabb, és ezért lobog a láng: fellobban, kevés lesz a levegője, összeesik, és újra fellobban, amint van elég levegő.",
+        "candles": "Több gyertya több oxigént fogyaszt. A modellben egy és két gyertya nyugodtan ég, három másodpercenként 9,8-szor, tizenkettő 8,5-ször lobban fel. Három gyertyára 10,19 Hz-et mértek, 0,29 Hz szórással. Négy gyertyára mások 11,6 Hz-et mértek; a modell csak 10,0-t ad. 13 gyertyától a modell lángja ismét nyugodt volna; a kísérletben egy 14 gyertyából álló gyűrű még lobogott.",
+        "neighbour": "Ez a szomszéd hatása: lángjának minden változása megmozgatja a levegőt, és oxigént visz a másiknak. Kétszer olyan messziről már csak negyedannyira hat. A második lángra ugyanez érvényes fordítva.",
+        "cause": "Hogy a lángok miért érzik meg egymást, az nincs véglegesen tisztázva. Kitahata és társai a hősugárzásra gyanakodtak. Gergely és társai próbaképpen egy lángként lüktető lámpát állítottak egy köteg mellé; a gyertyák nem követték. Más kutatók a lángok mellett felszálló légörvényekkel magyarázzák az ütemet.",
+        "real": "A valódi lángok többet tudnak ennél a modellnél. A két ütem között a négygyertyás kötegek egy kísérletben teljesen megnyugodtak, és már 2 cm-től felváltva lobogtak. Körülbelül 5 cm-nél távolabb már nem tartottak közös ütemet. Együtt pedig kicsit lassabban lobogtak, mint egyedül, a modellben kicsit gyorsabban: másodpercenként 9,6 helyett 10,1-szer. A modell hőmérséklete is túl nagyot ingadozik, a szobahőmérséklet 1,1-szeresétől a 6,4-szereséig; egy valódi láng közben nem hűl ki majdnem teljesen.",
+        "to_candle": "Mi ég el a lángban, és mi marad belőle:"
+      },
+      "symbols": {
+        "u": "a láng hőmérséklete a szobáé fölött, mértékegység nélkül",
+        "udot": "milyen gyorsan változik",
+        "v": "oxigén a lángban, a kinti levegőéhez viszonyítva",
+        "e": "milyen gyorsan ég a láng ezen a hőmérsékleten",
+        "eps": "kis szám, 0,001: a hőmérséklet sokkal gyorsabban követ, mint az oxigén",
+        "au": "az égés hője, 10",
+        "c": "a gyulladási küszöb mértéke, 5,1",
+        "vdot": "milyen gyorsan változik az oxigén",
+        "av": "oxigénfogyasztás, gyertyánként egyharmad",
+        "v1": "oxigén az első lángban",
+        "u1": "az első láng hőmérséklete a szobáé fölött",
+        "u2dot": "milyen gyorsan változik a második láng hőmérséklete",
+        "gamma": "a hatás erőssége, 0,00252",
+        "x": "a kötegek távolsága",
+        "f": "lobbanás másodpercenként",
+        "t": "a bal láng utolsó kilenc lobbanása közül az első, a nyolcadik és a kilencedik időpontja",
+        "tp": "a jobb láng legközelebbi lobbanása",
+        "phi": "időbeli eltérés, egy lobbanás részeként"
+      },
+      "computed": {
+        "steps": "Négy egyenletet, lángonként kettőt, lépésről lépésre oldunk meg a klasszikus Runge–Kutta-módszerrel, lépésenként 0,38 ezredmásodperccel. Mindkét láng úgy indul, ahogyan egyedül ég.",
+        "pulses": "Egy lobbanás abban a pillanatban számít, amikor a láng fellobbanás közben átlép egy rögzített hőmérsékletet. Az utolsó kilencből adódik az ütem és az eltérés.",
+        "seconds": "A modell számait a szerzői úgy választották, hogy két hatgyertyás köteghez illjenek; az ugrás tehát nem jóslat. A modell egy időegységét 1,9 másodpercnek olvassuk, mert csak így jön ki az ábrájukon látható másodpercenkénti tíz-tizennégy lobbanás.",
+        "left_out": "Kimaradt: maga az áramlás, a huzat és a véletlen. Az, hogy a fogyasztás minden gyertyával ugyanannyival nő, a szerzőket követi; a hat gyertyát kiindulópontnak mi választottuk. Más méretű két kötegre nem adnak számokat, ezért itt a kettőben mindig hat gyertya van."
+      },
+      "sweet": {
+        "why": "Igen, és senki sem adja meg nekik. Egy nagy láng gyorsabban fogyasztja az oxigént, mint ahogyan a levegő utánaáramlik. Összeesik, a levegő visszatér, és ismét fellobban. Egyetlen gyertyának olyan kevés kell, hogy mindig elég a levegő.",
+        "neighbour": "Ha mellette egy második köteg ég, annak minden fellobbanása friss levegőt hoz át. Egészen közel ez a lökés erős, és a kettő egyszerre lobban fel. Távolabb váltják egymást. Az átmenet ugrás: a modellben 3,0 cm-nél van, és az ütem másodpercenként 10,3-ról 14,2 lobbanásra ugrik. Egy kísérletben az ugrás 3 és 4 cm között volt, egy másikban közelebb.",
+        "both": "A kettő között a modellben az előzmény dönt. 2,5 cm-nél együtt maradnak a kötegek, amelyek majdnem egyszerre kezdték. Ha távolabbról, felváltva lobogva érkeznek, ott is tovább váltják egymást, másodpercenként 18,3-szor, és csak 2,3 cm-nél találnak egymásra. Erre vonatkozó mérést nem találtunk.",
+        "to_metronomes": "Az ingák is közös ütemet találnak, ha ugyanazon a deszkán állnak:",
+        "to_firefly": "És olyan élőlények is, amelyek csak látják egymást:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "candlesync": {
+          "least": {
+            "title": "Három gyertyától",
+            "setting": "Egy köteg két gyertyával; azután tegyen hozzá egy harmadikat.",
+            "reads": "Chen és társai kísérlettel találták: háromnál kevesebb gyertyával a láng nyugodt marad, háromtól lobog.",
+            "why": "Azt ellenőrzi, hol kezdődik a lobogás. Ez a szám nem játszott szerepet a modell számainak megválasztásában."
+          },
+          "three": {
+            "title": "Milyen gyakran lobog három gyertya",
+            "setting": "Egy köteg három gyertyával.",
+            "reads": "Gergely és társai egy csőben átlagosan 10,19 Hz-et mértek.",
+            "why": "Az ütemet ellenőrzi egy mérésen. A 0,29 Hz-es szórás kétszerese a megengedett."
+          },
+          "still": {
+            "title": "A nyugodt láng",
+            "setting": "Egy köteg egyetlen gyertyával.",
+            "reads": "Amikor minden áll, a modell lángja 6,66-szor olyan forró, mint a szoba, kelvinben.",
+            "why": "A lépésenkénti számítást ellenőrzi egy olyan ponton, amely nélküle is megtalálható.",
+            "step": "Ha az oxigén nem változik, v = 1/(1 + a_v·e(u)). Ezt a hőmérséklet egyenletébe írva egyetlen egyenlet marad u-ra. Ha a_u = 10, a_v = 1/3 és c = 5,1, az ismételt felezés u = 28,86-ot ad, és T/T₀ = 1 + u/c."
+          },
+          "together": {
+            "title": "Közel: együtt",
+            "setting": "Két köteg 2,2 cm-re, 25 % előnnyel indítva, 8 másodperc után.",
+            "reads": "Gergely és társai szerint a 3 és a 6 gyertyás kötegek kis távolságnál együtt lobognak; ez csak 3 és 4 cm között változik meg.",
+            "why": "Azt ellenőrzi, hogy a kötegek elvesztik-e az előnyt. Fél százaléknyi lobbanás a megengedett. Manoj és társai négygyertyás kötegeinél ez csak 1 cm-ig állt; 2 cm-től már felváltva lobogtak."
+          },
+          "in_turn": {
+            "title": "Távolabb: felváltva",
+            "setting": "Két köteg 4 cm-re, 25 % előnnyel indítva, 8 másodperc után.",
+            "reads": "Manoj és társai 2 és 5 cm között majdnem 180 fokot mértek, egy fél lobbanást.",
+            "why": "A második ütemet ellenőrzi ugyanabból a kezdetből."
+          },
+          "leap": {
+            "title": "Ahol az ütem ugrik",
+            "setting": "Két köteg 3,1 cm-re, 10 % előnnyel indítva; 2,9 cm-nél még egymásra találnak.",
+            "reads": "Gergely és társai az átmenetet 3 és 4 cm között találták.",
+            "why": "Az ugrás távolságát a mért sáv közepéhez hasonlítja, fél centiméter tűréssel."
+          }
+        }
+      },
+      "symbols": {
+        "candlesync_Nmin": "a legkevesebb gyertya, amelynek a lángja lobog",
+        "candlesync_f": "lobbanás másodpercenként",
+        "candlesync_N": "gyertyák a kötegben",
+        "candlesync_u": "a láng hőmérséklete a szobáé fölött, mértékegység nélkül",
+        "candlesync_au": "az égés hője, 10",
+        "candlesync_av": "oxigénfogyasztás, gyertyánként egyharmad",
+        "candlesync_c": "a gyulladási küszöb mértéke, 5,1",
+        "candlesync_T": "a láng hőmérséklete",
+        "candlesync_T0": "a szoba hőmérséklete",
+        "candlesync_phi": "időbeli eltérés, egy lobbanás részeként",
+        "candlesync_x": "a kötegek távolsága",
+        "candlesync_xstar": "a távolság, amelynél az ütem ugrik"
+      }
+    }
+  }
+}

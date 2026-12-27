@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "fingerprint": {
+      "view_finger": "Links der Finger auf dem Sensor mit seinen markierten Punkten, rechts die gespeicherten Punkte als Ringe über die gelesenen gelegt",
+      "view_errors": "Wie viele Punkte bei jedem Versuch übereinstimmten, oben mit dem eigenen Finger, unten mit fremden",
+      "view_strangers": "Wie viele Punkte bei fremden Fingern übereinstimmen: in einer einzigen Lage gerechnet und in der besten Lage gezählt",
+      "at": {
+        "lines": "Die Fingerkuppe ist von feinen Hautlinien überzogen. Da und dort endet eine, oder sie teilt sich in zwei. Solche Stellen heissen Minuzien, hier einfach Punkte. Automatische Vergleiche stützen sich meist auf sie.",
+        "sensor": "Hier liegt ein Finger auf einem Sensor. Vom eigenen Finger ist nur eine Liste gespeichert: 36 Punkte, von jedem der Ort und die Richtung der Linie. Legen Sie den eigenen oder einen fremden Finger auf und bestimmen Sie, wie viele Punkte übereinstimmen müssen.",
+        "drawn": "Alle Finger sind ausgelost, keiner ist ein echter Abdruck. Von Ihrem eigenen Finger liest und speichert diese Seite nichts."
+      },
+      "finger": {
+        "sensor": "auf dem Sensor",
+        "compared": "verglichen",
+        "caption": "Links: Kreise sind Enden, Quadrate Gabelungen; verwischte Stellen wurden nicht gelesen. Rechts: Die Ringe sind die gespeicherten Punkte, so gross wie die Toleranz. Gefüllt heisst: Ort und Richtung stimmen überein."
+      },
+      "errors": {
+        "owner": "Eigener Finger: {{out}} von {{tries}} abgewiesen",
+        "strangers": "Fremde Finger: {{let_in}} von {{tries}} eingelassen",
+        "axis": "übereinstimmende Punkte",
+        "caption": "Jeder Versuch zählt bei der Anzahl Punkte, die er erreicht hat. Rechts der gestrichelten Linie öffnet sich das Schloss. Die Fehler sind anders gefärbt."
+      },
+      "strangers": {
+        "once": "in einer einzigen Lage (gerechnet)",
+        "best": "in der besten Lage (100 fremde Finger)"
+      },
+      "play": {
+        "title": "Finger auflegen",
+        "hint": "Legen Sie den eigenen und dann einen fremden Finger auf. Lassen Sie danach weitere Versuche zählen und verschieben Sie die Schwelle.",
+        "again": "Neue Finger",
+        "who": "Wessen Finger?",
+        "owner": "Eigener",
+        "stranger": "Fremder",
+        "needed": "Nötige Punkte",
+        "needed_hint": "So viele Punkte müssen übereinstimmen, damit sich das Schloss öffnet.",
+        "read": "Gelesene Punkte",
+        "read_hint": "So viele der 36 Punkte erkennt der Sensor im Mittel. Bei einem schlechten Abdruck sind es weniger. Die Zählung beginnt danach von vorn.",
+        "tries": "Versuche je Sorte",
+        "tries_hint": "So oft wurde der eigene Finger aufgelegt, und so viele fremde. Gezeichnet ist der letzte Versuch.",
+        "agree_tile": "Übereinstimmende Punkte",
+        "needed_tile": "Davon nötig",
+        "strangers_tile": "Fremde eingelassen",
+        "owner_tile": "Eigener Finger abgewiesen",
+        "status": {
+          "count": "Übereinstimmende Punkte: {{agree}}, nötig: {{needed}}.",
+          "owner_open": "Der eigene Finger wird erkannt.",
+          "owner_shut": "Der eigene Finger wird abgewiesen: ein Fehler.",
+          "stranger_shut": "Der fremde Finger bleibt draussen.",
+          "stranger_open": "Der fremde Finger wird eingelassen: ein Fehler."
+        }
+      },
+      "sweet": {
+        "answer": "In diesem Modell erkennt das Telefon den Finger nicht am ganzen Bild. Es legt die gespeicherten Punkte so auf die gelesenen, dass möglichst viele aufeinanderfallen, und zählt sie. Sind es genug, öffnet es sich.",
+        "twelve": "Sind zwölf genug? Legt man die Punkte eines fremden Fingers ein einziges Mal auf, stimmen nach der Rechnung einer Studie im Mittel nur 1.3 überein. Zwölf oder mehr wären es etwa einmal in 2 Milliarden Fällen. Der Vergleich sucht aber unter vielen Lagen die beste, und viele Finger haben ähnlich verlaufende Linien. So kommen die 100 fremden Finger der ersten Ziehung im Mittel auf 7.9 Punkte, und 4 von ihnen erreichen zwölf.",
+        "caption": "Fremde Finger, wenn 80 % der Punkte gelesen werden: Anteil der Fälle mit so vielen übereinstimmenden Punkten.",
+        "choice": "Verlangt man mehr Punkte, bleiben Fremde eher draussen, aber auch der eigene Finger wird eher abgewiesen. Werden 80 % der Punkte gelesen, trennt in der ersten Ziehung jede Schwelle von 14 bis 21 Punkten alle Versuche richtig. Bei 50 % gelingt das mit keiner. Dann bleibt nur die Wahl, welcher Fehler weniger schlimm ist."
+      },
+      "model": {
+        "intro": "Die Haut hat Linien und dazwischen Furchen. Wo eine Linie dazukommt, beginnt sie entweder frei, dann sieht man ein Ende. Oder es beginnt eine Furche mitten in einer Linie, dann teilt sich die Linie. Beides ist dieselbe Art von Stelle, und so lässt sich ein ganzer Abdruck mit einer Formel zeichnen.",
+        "lines": "Wo der Cosinus von ψ positiv ist, liegt eine Linie, sonst eine Furche. Der erste Teil legt gleichmässige Linien um eine Mitte. Jeder Summand fügt an seinem Punkt eine Linie hinzu. Ob dort ein Ende oder eine Gabelung entsteht, ergibt sich aus den übrigen Punkten.",
+        "tolerance": "Zwei Abdrücke desselben Fingers gleichen sich nie genau: Die Haut wird gedrückt und gedehnt, und der Sensor liest nicht alles. Darum braucht der Vergleich eine Toleranz.",
+        "agree": "Zwei Punkte stimmen überein, wenn sie höchstens 0.76 mm auseinanderliegen und ihre Richtungen um höchstens 22.5° abweichen. In einer Studie galt beides für je 97.5 % der Punkte desselben Fingers.",
+        "chance": "Wie oft stimmen Punkte verschiedener Finger zufällig überein? Die Studie teilt den Abdruck in M Plätze und verteilt die Punkte beider Finger darauf wie gezogene Karten.",
+        "once": "So wahrscheinlich ist es, dass in einer einzigen, festen Lage genau q Punkte übereinstimmen: Erst müssen sie auf denselben Platz fallen, dann müssen auch die Richtungen passen.",
+        "study": "Für zwei Finger mit je 36 Punkten nennt die Studie bei genau zwölf gemeinsamen 6.1 · 10⁻⁸. Mit echten Abdrücken und einem Programm, das die beste Lage sucht, kam sie auf viel mehr: Bei Abdrücken mit im Mittel 26 Punkten hatten 3 von 100 Paaren verschiedener Finger zehn oder mehr gemeinsame.",
+        "phone": "Ein Telefon darf mehr auswerten als Punkte. Apple schreibt, Touch ID achte auch auf feinste Abweichungen durch Poren und speichere kein Bild des Fingers. Dass ein fremder Finger mit einem gespeicherten verwechselt werde, habe eine Chance von 1 zu 50 000. Einen vierstelligen Code errät man mit 1 zu 10 000.",
+        "police": "Für den Vergleich von Hand verlangte man in England und Wales bis 2001 mindestens 16 gemeinsame Punkte, seither gilt dort keine feste Zahl mehr. Für Frankreich nennt Wikipedia 12. Bei diesem Vergleich suchen Menschen auch nach Widersprüchen. Dieses Modell zählt nur, was passt.",
+        "touch_link": "Wie das Glas einen Finger überhaupt bemerkt:",
+        "birthday_link": "Warum unter vielen eher zwei zusammenpassen:"
+      },
+      "computed": {
+        "fingers": "Jeder Finger ist ein Oval von 12.2 mm auf 15.3 mm mit 36 Punkten an ausgelosten Stellen, keine zwei näher als 1 mm. Das sind 0.246 pro Quadratmillimeter, so viele wie bei einer Zählung an 100 echten Abdrücken. Die Linien laufen um eine Mitte oder kehren in einer Schleife um. Dass zwei von drei Fingern Schleifen sind, ist angenommen.",
+        "place": "Bei jedem Versuch landet der Finger ausgelost gedreht, bis 20°, und verschoben, bis 1 mm; auch das ist angenommen. Jeder gelesene Punkt verrutscht ein wenig, und zwar so, dass 97.5 % innerhalb der Toleranz bleiben. Ist er einmal gelandet, beginnt der Vergleich.",
+        "best": "Jeder gespeicherte Punkt wird auf jeden gelesenen gelegt, sofern das höchstens 30° Drehung braucht. In jeder Lage wird gezählt, wie viele Punkte einen Partner finden. Die grösste Anzahl gilt.",
+        "fit": "Zuletzt wird die beste Lage an allen ihren Paaren ausgerichtet, solange das weitere Paare bringt. Ob ein Punkt ein Ende oder eine Gabelung ist, wird nicht verglichen: Auf einem unsauberen Abdruck lässt sich das nicht sicher unterscheiden.",
+        "picked": "Die erste Ziehung ist ausgesucht, weil ihr eigener Finger einen sauberen Wirbel hat. Jede neue Ziehung danach ist es nicht.",
+        "left_out": "Weggelassen sind falsche Punkte, die ein Sensor sieht, wo keine sind, das Dehnen der Haut und die Bögen und Dreiecke echter Abdrücke. In der Mitte einer Schleife zeichnet die Formel manchmal eine zu breite Linie."
+      },
+      "symbols": {
+        "psi": "Phase des Linienmusters",
+        "d": "Abstand von der Mitte des Musters",
+        "w": "Abstand von Linie zu Linie, 0.463 mm",
+        "pn": "Drehsinn am n-ten Punkt, 1 oder −1",
+        "alpha": "Winkel, unter dem man den Ort vom n-ten Punkt aus sieht",
+        "xy": "Ort auf dem Finger",
+        "xyn": "Ort des n-ten Punktes",
+        "dxy": "Abstände der beiden Punkte, quer und längs",
+        "dtheta": "Unterschied der beiden Richtungen",
+        "r0": "Toleranz im Ort, 0.762 mm",
+        "theta0": "Toleranz in der Richtung, 22.5°",
+        "P": "Chance auf genau q übereinstimmende Punkte",
+        "q": "Punkte, die in Ort und Richtung übereinstimmen",
+        "rho": "Punkte, die im Ort übereinstimmen",
+        "A": "Chance, dass ρ Punkte auf denselben Platz fallen",
+        "B": "Chance, dass bei q davon auch die Richtung passt",
+        "M": "Plätze auf dem Abdruck",
+        "mn": "gespeicherte und gelesene Punkte",
+        "l": "Chance, dass am selben Platz auch die Richtung passt, 0.267",
+        "N": "übereinstimmende Punkte in der besten Lage",
+        "phi": "Drehung der gespeicherten Punkte",
+        "v": "Verschiebung der gespeicherten Punkte",
+        "a": "1, wenn der i-te gespeicherte Punkt einen Partner findet, sonst 0"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fingerprint_P": "Chance auf genau q übereinstimmende Punkte",
+        "fingerprint_q": "Punkte, die in Ort und Richtung übereinstimmen",
+        "fingerprint_rho": "Punkte, die im Ort übereinstimmen",
+        "fingerprint_M": "Plätze auf dem Abdruck",
+        "fingerprint_mn": "gespeicherte und gelesene Punkte",
+        "fingerprint_l": "Chance, dass am selben Platz auch die Richtung passt, 0.267",
+        "fingerprint_area": "Fläche des Abdrucks",
+        "fingerprint_w": "Abstand von Linie zu Linie, 0.463 mm",
+        "fingerprint_r0": "Toleranz im Ort, 0.762 mm",
+        "fingerprint_D": "Punkte pro Fläche",
+        "fingerprint_ab": "halbe Breite und halbe Höhe des Ovals",
+        "fingerprint_mean": "mittlere Anzahl übereinstimmender Punkte",
+        "fingerprint_psi": "Phase des Linienmusters",
+        "fingerprint_pn": "Drehsinn am n-ten Punkt, 1 oder −1"
+      },
+      "cases": {
+        "fingerprint": {
+          "shared": {
+            "title": "Zwölf gemeinsame Punkte von je 36",
+            "setting": "Der sechste fremde Finger der ersten Ziehung: In seiner besten Lage stimmen zwölf Punkte überein.",
+            "reads": "Die Chance auf genau zwölf übereinstimmende Punkte in einer einzigen Lage.",
+            "why": "Prüft die Rechnung der Studie an ihrem bekanntesten Beispiel, 6.10 · 10⁻⁸. Die kleine Abweichung kommt daher, dass die Studie 0.267 gerundet angibt."
+          },
+          "guideline": {
+            "title": "Alle zwölf Punkte einer Spur",
+            "setting": "Der sechste fremde Finger der ersten Ziehung: In seiner besten Lage stimmen zwölf Punkte überein.",
+            "reads": "Die Chance, dass alle zwölf Punkte eines kleinen Abdrucks zu zwölf fremden passen.",
+            "why": "Prüft dieselbe Rechnung dort, wo alles passen muss. Die Studie nennt 1.22 · 10⁻²⁰."
+          },
+          "cells": {
+            "title": "104 Plätze auf einem kleinen Sensor",
+            "setting": "Der Start der Seite: der eigene Finger, 80 % der Punkte gelesen.",
+            "reads": "Die ganze Länge der Linien, geteilt durch die doppelte Toleranz.",
+            "why": "Prüft, in wie viele Plätze ein Abdruck zerfällt. Der Sensor der Studie sah im Mittel 28 383 Bildpunkte, das sind 73.2 mm²."
+          },
+          "density": {
+            "title": "36 Punkte auf dem Oval",
+            "setting": "Der eigene Finger, alle Punkte gelesen.",
+            "reads": "Die Anzahl Punkte, geteilt durch die Fläche des Ovals.",
+            "why": "Prüft, ob die Punkte hier so dicht liegen wie auf echten Fingern. Gezählt wurden 0.246 pro Quadratmillimeter."
+          },
+          "by_chance": {
+            "title": "Im Mittel 1.34 Punkte aus Zufall",
+            "setting": "Der zehnte fremde Finger der ersten Ziehung.",
+            "reads": "Gespeicherte mal gelesene Punkte mal die Chance für Platz und Richtung.",
+            "why": "Prüft die ganze Verteilung für eine einzige Lage auf einmal. Von Hand: 36 · 29 · 0.267/208 = 1.34.",
+            "step": "Jeder gelesene Punkt fällt mit der Chance m/M auf den Platz eines gespeicherten, und mit der Chance l passt dann auch die Richtung. Das gilt für jeden der n Punkte, und Mittelwerte darf man addieren."
+          },
+          "one_line": {
+            "title": "Einmal um einen Punkt: eine Linie mehr",
+            "setting": "Der eigene Finger, alle Punkte gelesen.",
+            "reads": "Die Phase, einmal um den ersten Punkt herum aufsummiert, in ganzen Umläufen.",
+            "why": "Prüft, dass jeder Punkt genau eine Linie hinzufügt. Ohne einen Punkt im Kreis käme 0 heraus.",
+            "step": "Auf dem Weg rundherum wächst der Winkel zum eigenen Punkt um einen ganzen Umlauf. Alle anderen Teile der Phase kehren zu ihrem Anfangswert zurück. Ein Umlauf der Phase ist eine Linie samt Furche."
+          }
+        }
+      }
+    }
+  }
+}

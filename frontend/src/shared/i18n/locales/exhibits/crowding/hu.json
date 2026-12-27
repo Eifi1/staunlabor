@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "crowding": {
+      "at": {
+        "look": "Középen egy kereszt áll. Tőle balra egy betű egyedül, jobbra, ugyanolyan messze, ugyanaz a betű két szomszéd között. Ha csak a keresztre nézünk, a bal oldalit felismerjük. A jobb oldali összekeveredik a szomszédaival, ha azok túl közel állnak.",
+        "test": "Fent Ön mozgatja a betűket, és a modell megmondja, mennyi hely kell a középsőnek. Lent a saját határát keresheti meg: betűk villannak fel a kereszt mellett, és Ön megmondja, melyik volt az.",
+        "private": "Az eredményei ezen az oldalon maradnak: semmit sem tárolunk, semmit sem küldünk el. A próba nem látásvizsgálat."
+      },
+      "view_line": "Egy kereszt, tőle balra egy betű egyedül, jobbra ugyanaz két szomszéd között egy sorban, körülötte az ovális, amekkora hely kell neki",
+      "view_across": "Egy kereszt, tőle balra egy betű egyedül, jobbra ugyanaz, fölötte és alatta egy-egy szomszéddal, körülötte az ovális, amekkora hely kell neki",
+      "view_test": "Egy kereszt, tőle balra és jobbra hely a betűknek",
+      "view_rows": "Betűsorok, a tekintet a középsőn; az egy pillantással szabad betűk alá vannak húzva",
+      "play": {
+        "title": "Ugyanaz a betű, egyedül és szomszédokkal",
+        "hint": "Csak a keresztre nézzen. Minden betű egyformán éles rajzú; a zsúfoltság csak a látásban keletkezik.",
+        "alone": "egyedül",
+        "flanked": "szomszédokkal",
+        "neighbours": "A szomszédok helye",
+        "where": {
+          "line": "egy sorban",
+          "across": "fölötte és alatta"
+        },
+        "caption": "Az ovális: ennyi hely kell a betűnek a modellben. Ha egy szomszéd közepe beleesik, a betű elvész.",
+        "status": {
+          "lost": "Túl szoros: a modellben a jobb oldali középső betű elvész a tolongásban. Az ugyanakkora bal oldali olvasható.",
+          "free": "Elég a hely: a modellben a jobb oldali középső betű is olvasható, akárcsak a bal oldali."
+        },
+        "angle_deg": "Távolság a kereszttől",
+        "angle_deg_hint": "A szem számára, szögben. Közelebb csak addig megy, amíg a belső szomszéd el nem éri a keresztet.",
+        "spacing_deg": "Középtől középig",
+        "spacing_deg_hint": "A betűtől a szomszédjáig. Nagyobb is lehet, ha a betűk messzebb állnak a kereszttől.",
+        "letter_deg": "A betűk magassága",
+        "letter_deg_hint": "Növelje meg őket: az ovális marad, amilyen. Csak addig nőnek, amíg nem érnek össze.",
+        "factor": "Helyigény, b",
+        "factor_hint": "A kereszttől mért távolság hányada. Bouma ökölszabálya: 0,5. Azonos módon átszámítva: Boumánál 0,35, 50 embernél 0,24.",
+        "needed_tile": "Szükséges hely",
+        "ratio_tile": "Hely osztva a kereszttől mért távolsággal",
+        "free_to_tile": "Szomszédokkal szabad eddig (legfeljebb 10°)",
+        "size_to_tile": "Egyedül elég nagy eddig (legfeljebb 30°)",
+        "least_tile": "Szükséges magasság, egyedül",
+        "span_tile": "Betűk egy pillantásra"
+      },
+      "test": {
+        "title": "Az Ön határa",
+        "hint": "Nézzen a keresztre, és maradjon ott. Balra vagy jobbra felvillan egy betű, egyedül vagy két szomszéd között. Mindig a középső a kérdés.",
+        "mode": "A betű áll",
+        "modes": {
+          "alone": "egyedül",
+          "flanked": "két szomszéd között"
+        },
+        "start": "Az első betű",
+        "again": "Következő betű",
+        "reset": "Újrakezdés",
+        "answers": "Melyik betű volt?",
+        "status": {
+          "idle": "Nézzen a keresztre, és kérjen egy betűt.",
+          "look": "Nézze a keresztet …",
+          "ask_alone": "Melyik betű volt? Tippelni szabad.",
+          "ask_flanked": "Melyik betű állt középen? Tippelni szabad.",
+          "right": "Helyes, {{letter}} volt.",
+          "wrong": "Nem, {{letter}} volt.",
+          "result": "{{letter}} volt. Az Ön határa a kereszttől mért távolsághoz képest körülbelül {{mine}}; Bouma szabálya 0,5-öt mond. További betűkkel pontosabb lesz az érték.",
+          "narrow": "{{letter}} volt. Elérte a legszorosabb közt, amelyet a próba mutatni tud: a határa {{mine}} vagy annál kisebb. Valóban a keresztet nézte?",
+          "wide": "{{letter}} volt. A legtágabb köz sem volt mindig elég: a határa {{mine}} vagy annál nagyobb. Lehet, hogy a betűk túl kicsik; próbálja ki egyetlen betűvel."
+        },
+        "right_tile": "Egyedül: helyes",
+        "shown_tile": "Egyedül: mutatott",
+        "now_tile": "Szomszédokkal: hely most",
+        "mine_tile": "Az Ön helyigénye, b",
+        "rule_tile": "Bouma ökölszabálya"
+      },
+      "symbols": {
+        "sc": "a kereszttel egy vonalban álló szomszédokig szükséges hely, középtől középig",
+        "sq": "a fölötte és alatta álló szomszédokig szükséges hely",
+        "b": "helyigény a kereszttől mért távolság hányadaként",
+        "E": "a tekintet és a betű közti szög",
+        "S": "magasság, amelytől egy betű ott egyedül olvasható",
+        "Ec": "a tekintettől mért szög, ameddig a betű szabad marad",
+        "s": "hely a szomszédokig, középtől középig",
+        "n": "az egy pillantással szabad betűk száma",
+        "bk": "hely a próbában a kereszttől mért távolság hányadaként",
+        "k": "a próba fokozata, 2 (tág) és −5 (szoros) között"
+      },
+      "model": {
+        "answer": "Nem azért, mert ott túl kicsik a betűk, hanem mert túl közel állnak a szomszédaik. A tekintettől 8°-ra egy magányos betűnek elég a 0,42°-os magasság. Két szomszéd között, egy sorban, az ökölszabály szerint mindkét oldalon 4° hely kell neki, középtől középig, akármekkora is.",
+        "rule": "Minél messzebb van a tekintettől, annál több hely kell: a kereszttel egy vonalban b-szer a szög, keresztben ennek csak 0,55-szorosa.",
+        "people": "Herman Bouma 1970-ben b-re nagyjából a felet kapta, és a betűk közti szabad helyet értette rajta. Mi a felet úgy vesszük, ahogy ma többnyire olvassák, középtől középig; Boumánál még egy betűszélesség hozzáadódna. 50 embernél 2023-ban a tekintettől jobbra 0,24 jött ki. Ez a szám Bouma kísérletére van átszámítva: a választható betűire, a találati arányára és a szomszédok elrendezésére. Bouma saját mérése így 0,35-ot ad, öt újabb vizsgálat átlaga, ezt is beleértve, 0,30-at. Emberenként a helyigény körülbelül kétszeres eltérést mutatott. A fél tehát ökölszabály, amely inkább túl sok helyet kér.",
+        "gaze": "Visszafelé olvasva: a betű felszabadul, amint a tekintet elég közel ér. Kezdetben a szomszédok 2,5°-ra állnak, tehát az ökölszabály szerint 5°-tól.",
+        "size": "Ilyen magasnak kell lennie egy magányos betűnek, ívpercben (60 tesz ki 1°-ot). Ha 1° magas, ez a tekintettől 22°-ig elég, több mint négyszer olyan messzire, mint kezdetben a szomszédok között.",
+        "fovea": "Hogy maga a látásélesség hogyan csökken a szél felé, itt látható:",
+        "why": "Hogy miért van így, az részleteiben még nem tisztázott. Az elterjedt magyarázat szerint a látás előbb egyszerű jegyeket, például vonásokat talál, majd összerakja őket. A tekintet mellett ezt túl nagy területen teszi, és a szomszédok vonásait is hozzáveszi. Látjuk, hogy van ott valami, de azt nem, hogy mi."
+      },
+      "computed": {
+        "ratio": "Itt egyik rajz sem valódi méretű, és ez nem baj. A szabály két távolságot vet össze, a szomszédig és a keresztig valót. Ha Ön hátralép a képernyőtől, a szem számára mindkettő gyakorlatilag egyforma arányban zsugorodik.",
+        "test": "A próba tágan kezdődik, a kereszttől mért távolság 0,79-szeresénél. Minden jó válasz után egy fokozattal közelebb kerülnek a szomszédok, minden rossz után eggyel távolabb; 0,16-nál szorosabb nem lesz. Ha mindjárt az első válasz rossz, az nem számít.",
+        "result": "Négy fordulópont után megjelenik az átlaguk: nagyjából az a köz, amelynél minden második betűt felismeri. Ez rövid, durva próba. Ha valaki mégis odanéz, túl kicsi érték jön ki. A betűk magassága a távolság 0,14-szerese; egyedül ez a modellben elég, amint 1°-ra vagy messzebb vannak a kereszttől.",
+        "left_out": "Kimaradt egy kis állandó ráadás, amely nélkül a szabály pontosan a tekintetnél már semmi helyet nem kér; 2°-nál ez legfeljebb 12 %. 10°-on túl az igény gyorsabban nő, mint itt. A bal és a jobb, a fent és a lent nem egyforma, és a külső szomszéd jobban zavar, mint a belső. A határ valójában fokozatos. Csak a két irány származik mérésből; a köztük lévő ovális rajz.",
+        "grouping": "Az is számít, hogyan néznek ki a szomszédok, és ezt a modell nem tudja: ha nem hasonlítanak a betűre, vagy a környezetükkel külön csoporttá állnak össze, a zsúfoltság gyengülhet vagy egészen eltűnhet."
+      },
+      "sweet": {
+        "trick": "A nagyobb betű nem segít, ha a közök is vele nőnek. Ha a tekintet egy betűn nyugszik, a mellette álló harmadik háromszor olyan messze van, mint az első, és háromszor annyi hely kell neki. A köz viszont az egész sorban ugyanakkora. Így egy pillantás mindig ugyanannyi betűt fog be, amíg elég nagyok: az ökölszabály szerint ötöt, az 50 ember értékével kilencet.",
+        "caption": "A tekintet a középső betűn van, a szabadok alá vannak húzva. Az Ön értéke is megjelenik, amint fent megtalálta.",
+        "rows": {
+          "rule_small": "Ökölszabály {{factor}}: {{letters}} betű",
+          "rule_large": "Kétszer akkora, {{factor}}: megint {{letters}}",
+          "survey": "Az 50 ember értéke, {{factor}}: {{letters}}",
+          "mine": "Az Ön értéke, {{factor}}: {{letters}}"
+        },
+        "span": "Mindkét oldalon annyi egész betű, amennyi 1/b-be belefér, meg a középső. A betűméret nem szerepel benne.",
+        "reading": "Ezért vándorol a szem olvasás közben: minden ugrással a következő betűket hozza szabadba. Kutatók szerint sokan egy pillantással elolvassák az „uncrowded” szót, amely kilenc betűs. Ez összhangban van a 0,24-dal; 0,30-cal hét lenne. Egy szó azonban könnyebb, mint egy végtelen sor, mert a végein hiányzik egy szomszéd."
+      }
+    },
+    "checks": {
+      "cases": {
+        "crowding": {
+          "half": {
+            "title": "A távolság fele",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "A szükséges hely osztva a tekintettől mért szöggel.",
+            "why": "Az ökölszabályt ellenőrzi, amelyre az oldal épül. Bouma saját cikke nem volt szabadon elérhető; az idézet Pelli és Tillman áttekintéséből való."
+          },
+          "across": {
+            "title": "Fölötte és alatta: csak 0,55",
+            "setting": "A kezdőértékek, a szomszédok fölötte és alatta.",
+            "reads": "A keresztben szükséges hely osztva a kereszttel egy vonalban szükségessel.",
+            "why": "Az oválist ellenőrzi: ugyanazok a szomszédok fölötte és alatta kevésbé zavarnak, mint egy sorban."
+          },
+          "size": {
+            "title": "Feleakkora betű, ugyanannyi hely",
+            "setting": "A kezdőértékek 1° helyett 0,5°-os betűkkel.",
+            "reads": "A fél magasságnál szükséges hely osztva a teljes magasságnál szükségessel.",
+            "why": "Azt ellenőrzi, hogy a zsúfoltságban a betűk mérete nem számít."
+          },
+          "alone": {
+            "title": "Egyedül 4°-nál 15 ívperc elég",
+            "setting": "A kezdőértékek, a betűk 4°-ra a kereszttől.",
+            "reads": "A magasság, amelytől egy betű ott egyedül olvasható.",
+            "why": "A rajz bal oldalát ellenőrzi: egyedül az oldal minden betűje elég nagy.",
+            "step": "Egyenesen előre 5 ívperc kell. 4°-nál a látásélesség egyharmad, ezért a betűnek háromszor olyan magasnak kell lennie."
+          },
+          "gaze": {
+            "title": "Szabad 5°-tól",
+            "setting": "Az oldal kezdőértékei.",
+            "reads": "Ennyire közel kell jönnie a tekintetnek, hogy a középső betű felszabaduljon.",
+            "why": "Azt a szöget ellenőrzi, amelynél az oldal üzenete átvált.",
+            "step": "A forrás szerint a szükséges hely a szög fele. Ha a szomszédok 2,5°-ra állnak, ez 2,5 osztva 0,5 szögig elég."
+          },
+          "word": {
+            "title": "Kilenc betű egy pillantásra",
+            "setting": "A kezdőértékek az 50 ember helyigényével, 0,24-dal.",
+            "reads": "A szabad betűk száma egy sorban, a tekintet a középsőn.",
+            "why": "Két független dolgot vet össze: az 50 emberen végzett mérést és a kilencbetűs szót, amelyet sokan egy pillantással elolvasnak. Az egyezés durva, mert az emberek különböznek, és a szavak vége szabadabb."
+          }
+        }
+      },
+      "symbols": {
+        "crowding_sc": "a kereszttel egy vonalban álló szomszédokig szükséges hely, középtől középig",
+        "crowding_sq": "a fölötte és alatta álló szomszédokig szükséges hely",
+        "crowding_b": "helyigény a kereszttől mért távolság hányadaként",
+        "crowding_E": "a tekintet és a betű közti szög",
+        "crowding_S": "magasság, amelytől egy betű ott egyedül olvasható",
+        "crowding_Ec": "a tekintettől mért szög, ameddig a betű szabad marad",
+        "crowding_s": "hely a szomszédokig, középtől középig",
+        "crowding_n": "az egy pillantással szabad betűk száma",
+        "crowding_q": "a két szükséges hely aránya",
+        "crowding_h": "a betűk magassága"
+      }
+    }
+  }
+}

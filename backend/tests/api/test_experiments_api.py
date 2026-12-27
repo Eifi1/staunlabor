@@ -22,652 +22,1052 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert response.status_code == 200
     body = response.json()
     assert set(body) == {
-        "sphere",
-        "coil",
-        "platform",
-        "race",
-        "elephant",
-        "smoke",
-        "cannon",
-        "wave",
-        "harmonograph",
-        "hermann",
-        "depth",
-        "ink",
-        "cone",
-        "parabola",
-        "coupled",
-        "peg",
-        "maxwell",
-        "chaos",
-        "kapitza",
-        "waterwheel",
-        "foucault",
-        "coriolis",
-        "cradle",
-        "well",
-        "resonance",
-        "gyroscope",
-        "arch",
-        "levitation",
-        "circuit",
-        "plates",
-        "vessel",
-        "leidenfrost",
-        "bounce",
-        "overhang",
-        "galton",
-        "needle",
-        "film",
-        "diver",
-        "ship",
-        "rainbow",
-        "sky",
-        "slits",
-        "polarizer",
-        "jet",
-        "beats",
-        "spring",
-        "string",
-        "metronomes",
-        "chladni",
-        "doppler",
-        "contact",
-        "coffee",
-        "buckling",
-        "cage",
-        "strobe",
-        "pulfrich",
-        "moire",
-        "stirling",
-        "unstir",
-        "convection",
-        "wheels",
-        "rollers",
-        "mirage",
-        "brownian",
-        "kelvin",
-        "rubens",
-        "glass",
-        "shepard",
-        "rijke",
-        "slinky",
-        "decay",
-        "dice",
-        "snake",
-        "caustic",
-        "kaleidoscope",
-        "orbit",
-        "reaction",
-        "ring",
-        "beam",
-        "inductor",
-        "slot",
-        "whisper",
-        "lasso",
-        "rocket",
-        "oloid",
-        "bell",
-        "window",
-        "mozart",
-        "disk",
-        "siren",
-        "theremin",
-        "swivel",
-        "pi",
-        "dance",
-        "mill",
-        "leonardo",
-        "trapezoid",
-        "pluck",
-        "room",
-        "pipes",
-        "forks",
-        "moon",
-        "thermal",
-        "bicycle",
-        "doors",
-        "album",
-        "egg",
-        "forest",
-        "wander",
-        "blindspot",
-        "guess",
-        "ice",
-        "hose",
-        "ferrofluid",
-        "mask",
-        "billiards",
-        "front",
-        "ramp",
-        "tiles",
-        "launcher",
-        "compass",
-        "chill",
-        "shadows",
-        "drum",
-        "cartpole",
-        "teacup",
-        "birthday",
-        "rattleback",
-        "cloud",
-        "couette",
-        "vowels",
-        "penrose",
-        "tuningfork",
-        "xylophone",
-        "graphite",
-        "caesar",
-        "vortex",
-        "magdeburg",
-        "hover",
-        "pedal",
-        "tablecloth",
-        "pupil",
-        "hotspot",
-        "solar",
-        "conics",
-        "triangles",
-        "chain",
-        "drain",
-        "wire",
-        "whirl",
-        "terrella",
-        "sundial",
-        "echo",
-        "superconductor",
-        "coins",
-        "bird",
-        "sinking",
-        "tornado",
-        "feel",
-        "stack",
-        "shares",
-        "arcs",
-        "piston",
-        "ballistic",
-        "dilemma",
-        "disc",
-        "bucket",
-        "bottles",
-        "rupert",
-        "bubbles",
-        "jump",
-        "cylinder",
-        "rings",
-        "faraday",
-        "goggles",
-        "spark",
-        "pumping",
-        "loop",
-        "racket",
-        "tippe",
-        "blocks",
-        "capstan",
-        "girder",
-        "runs",
-        "parrondo",
-        "bimetal",
-        "heatpack",
-        "vacuum",
+        "aberration",
         "acoustic",
-        "catseye",
-        "stairs",
-        "benford",
-        "secretary",
-        "table",
-        "spar",
-        "curie",
-        "escapement",
-        "stone",
-        "ram",
-        "bone",
-        "tensegrity",
-        "photometer",
-        "hologram",
-        "homopolar",
-        "bungee",
-        "scale",
-        "clutch",
-        "cat",
-        "tension",
-        "cloak",
-        "rubber",
-        "predator",
-        "epidemic",
-        "compost",
-        "heart",
-        "nerve",
-        "ants",
-        "scaling",
-        "zebra",
-        "greenhouse",
-        "tides",
-        "phases",
-        "seasons",
-        "quake",
-        "sorting",
-        "mountain",
-        "hanoi",
-        "conway",
-        "lights",
-        "hamming",
-        "entropy",
-        "keys",
-        "eratosthenes",
-        "yeast",
-        "sunflower",
-        "drift",
-        "surfer",
-        "salesman",
-        "perceptron",
-        "parallax",
-        "tsunami",
-        "glacier",
-        "iceberg",
-        "carbon",
-        "oxygen",
-        "dose",
+        "activecarbon",
+        "adaptivemirror",
         "adder",
-        "turing",
-        "enzyme",
-        "copies",
-        "peas",
-        "moth",
-        "raindrop",
-        "geyser",
-        "cellar",
-        "avalanche",
-        "lows",
-        "thunder",
-        "fourcolours",
-        "primes",
-        "queue",
-        "jam",
-        "queens",
-        "halving",
-        "bridges",
-        "barcode",
-        "pixels",
-        "babble",
-        "flock",
-        "core",
-        "waggle",
-        "bat",
-        "tree",
-        "sleep",
-        "transit",
-        "eye",
-        "hawaii",
-        "retrograde",
-        "hubble",
-        "matching",
-        "seats",
-        "tunnel",
-        "electrons",
-        "bragg",
-        "entangled",
-        "voltaic",
-        "rust",
-        "electrolysis",
-        "balmer",
-        "photoeffect",
-        "goldfoil",
-        "ammonia",
-        "titration",
-        "glowstick",
-        "candle",
-        "chromatography",
-        "quantumdot",
-        "spin",
-        "saltice",
-        "packing",
-        "laser",
-        "photonkey",
-        "osmosis",
-        "radon",
-        "still",
-        "shielding",
-        "soap",
-        "reactor",
-        "binding",
-        "iontrap",
-        "breath",
-        "ozone",
-        "polymer",
-        "molecules",
-        "orbitals",
-        "soda",
-        "limescale",
-        "oilfilm",
-        "glow",
-        "sugarlight",
-        "isomers",
-        "periodic",
-        "mri",
-        "touch",
-        "gears",
-        "damper",
-        "planetary",
-        "differential",
-        "buffer",
-        "browning",
-        "lasercooling",
-        "led",
-        "cabbage",
-        "silence",
-        "pulleys",
-        "press",
-        "windturbine",
-        "wing",
-        "washboard",
-        "reservoir",
-        "resistance",
-        "reverb",
-        "sodium",
-        "atomclock",
-        "lung",
-        "microwave",
-        "lock",
-        "gomboc",
-        "governor",
-        "flywheel",
-        "uncertainty",
-        "mains",
-        "rotor",
-        "gyrocompass",
-        "worldmap",
-        "sewing",
-        "airbag",
-        "strider",
-        "shower",
-        "powerline",
-        "gps",
-        "eclipse",
-        "sandpile",
-        "temperament",
-        "moonbrake",
-        "locate",
-        "waterfall",
-        "lensing",
-        "transistor",
-        "phi",
-        "pulsar",
-        "cruising",
-        "sail",
-        "precession",
-        "iceage",
-        "sweetspot",
-        "lithium",
-        "massspec",
-        "positron",
-        "snowflake",
-        "roche",
-        "descent",
-        "quartz",
-        "meter_range_a",
-        "honeycomb",
-        "hulahoop",
-        "heatpump",
-        "telescope",
-        "boom",
-        "golfball",
-        "boomerang",
-        "bow",
-        "muscle",
-        "dominoes",
-        "slingshot",
-        "areas",
-        "stroop",
-        "choice",
-        "zip",
-        "impossible",
+        "aeolian",
         "afterimage",
-        "staging",
-        "brakes",
-        "linkage",
-        "engine",
-        "masking",
-        "weber",
-        "maze",
-        "meander",
-        "reactionwheel",
-        "shipgyro",
-        "shockabsorber",
-        "pagerank",
-        "rcd",
-        "defib",
-        "vformation",
+        "airbag",
+        "airless",
+        "album",
+        "aluminium",
+        "ammonia",
+        "analemma",
+        "antenna",
+        "antibody",
+        "antikythera",
+        "ants",
+        "arch",
+        "archimedes",
+        "arcs",
+        "areas",
+        "ashcloud",
+        "asteroid",
+        "atomclock",
+        "atommilk",
+        "attentionblink",
+        "aurora",
+        "autopilot",
+        "avalanche",
+        "babble",
+        "bakingpowder",
+        "ballbearing",
+        "ballistic",
+        "balloon",
+        "balmer",
+        "banana",
+        "bandgap",
+        "bandit",
+        "bankedcurve",
+        "barberpole",
+        "barcode",
+        "baseisolation",
+        "bat",
+        "batterycar",
+        "bayestest",
+        "beam",
+        "beats",
+        "beerfoam",
+        "bell",
+        "benford",
+        "betadecay",
+        "bicycle",
+        "bicyclegears",
+        "bicyclepump",
+        "bikecomputer",
+        "bikedynamo",
+        "billiards",
+        "bimetal",
+        "binarycards",
+        "binding",
+        "bird",
+        "birdwire",
+        "birthday",
+        "blackhole",
+        "blindspot",
+        "blinkers",
+        "blockchain",
+        "blocks",
+        "bloodflow",
         "boatlift",
         "boatwalk",
-        "geostation",
-        "stoneskip",
-        "moonlanding",
-        "cueball",
-        "crane",
-        "treewind",
-        "singingsand",
-        "dunes",
-        "souprace",
-        "editdistance",
-        "ruin",
-        "knots",
-        "foehn",
-        "magiceye",
-        "machbands",
-        "balloon",
-        "colourblind",
-        "neckercube",
-        "cocktail",
-        "sevendigits",
-        "curling",
-        "chimneydraft",
-        "countercurrent",
-        "bayestest",
-        "condensate",
-        "vulcanise",
-        "forceplate",
-        "firehose",
-        "ketchup",
-        "pelton",
-        "silo",
-        "domains",
-        "gravitypendulum",
-        "climbingrope",
-        "quantumdice",
-        "seismometer",
-        "coffeespill",
-        "claycooler",
-        "fmradio",
-        "fogmirror",
-        "flutter",
-        "xraytube",
-        "betadecay",
-        "steel",
-        "oklo",
-        "lakefreeze",
-        "oceanacid",
-        "nightsound",
-        "ladder",
-        "standup",
-        "mobius",
-        "mercury",
-        "nightdark",
-        "crater",
-        "starlife",
-        "blackhole",
-        "darkmatter",
-        "mars",
-        "meteor",
-        "libration",
-        "muon",
-        "romer",
-        "ropewalk",
+        "bolas",
+        "boltstretch",
+        "bombtest",
+        "bonfire",
+        "bone",
+        "boom",
+        "boomerang",
+        "bottles",
+        "bounce",
+        "bow",
+        "bowedstring",
+        "bowlinghook",
+        "bragg",
+        "brakes",
+        "breath",
+        "bridges",
+        "brownian",
+        "browning",
+        "bubbleraft",
+        "bubbles",
+        "bucket",
+        "buckling",
+        "buffer",
+        "bungee",
+        "buswait",
+        "butterflyeffect",
+        "cabbage",
+        "cableecho",
+        "cablereel",
+        "cablestay",
+        "caesar",
+        "cage",
+        "camera",
+        "candle",
+        "candlesync",
+        "canedge",
+        "cannon",
+        "capstan",
+        "carballoon",
+        "carbon",
+        "carbondioxide",
+        "cardhouse",
+        "cartpole",
+        "cat",
         "catalyst",
-        "twinkle",
-        "twist",
-        "mobile",
-        "comet",
-        "lagrange",
-        "wobble",
-        "chirp",
-        "weightless",
-        "tugofwar",
-        "millikan",
-        "aberration",
-        "dam",
-        "whalesong",
-        "polarwater",
-        "rolling",
-        "radio",
-        "hammer",
-        "hybrid",
-        "dyecolour",
-        "vessels",
+        "catseye",
+        "caustic",
+        "cdrainbow",
+        "cellar",
+        "cellsize",
+        "centrifuge",
+        "cepheid",
+        "chain",
+        "chalksqueak",
+        "chandler",
         "changeblind",
+        "chaos",
+        "chaosgame",
+        "cherenkov",
+        "chill",
+        "chilli",
+        "chimneydraft",
+        "chimneyfall",
+        "chimneyspiral",
+        "chirp",
+        "chladni",
+        "chocolate",
+        "choice",
+        "chromatography",
+        "churchbell",
+        "cicadas",
+        "circuit",
+        "clarinet",
+        "claycooler",
+        "climbingrope",
+        "clingballoon",
+        "cloak",
+        "clothesline",
+        "cloud",
+        "clutch",
+        "coastline",
+        "cochlea",
+        "cocktail",
+        "codon",
+        "coffee",
+        "coffeering",
+        "coffeespill",
+        "coil",
+        "coins",
+        "colourblind",
+        "comet",
+        "compass",
+        "compost",
+        "compton",
+        "concerthall",
+        "concrete",
+        "condensate",
+        "condensing",
+        "cone",
+        "conics",
+        "consonance",
+        "contact",
+        "contrastchart",
+        "convection",
+        "conveyor",
+        "conway",
+        "coolingtower",
+        "coolroof",
+        "copier",
+        "copies",
+        "core",
+        "coriolis",
+        "cosmicglow",
+        "couette",
+        "countatoms",
+        "countercurrent",
+        "countersteer",
+        "coupled",
+        "cradle",
+        "crane",
+        "crater",
+        "creakingdoor",
+        "cricket",
+        "crowding",
+        "crown",
+        "cruising",
+        "crust",
+        "crystalgrow",
+        "cueball",
+        "cupphone",
+        "curie",
+        "curling",
+        "curvedtrack",
+        "doorhandle",
+        "drawers",
+        "gaslimits",
+        "cycloidpendulum",
+        "cyclotron",
+        "cylinder",
+        "dam",
+        "damper",
+        "dance",
+        "darkadapt",
+        "darkmatter",
+        "darkroom",
+        "databump",
+        "daylength",
+        "deathspiral",
+        "decaf",
+        "decay",
+        "decaychain",
+        "decibel",
+        "defib",
+        "depth",
+        "descent",
+        "despin",
+        "diamond",
+        "diaper",
+        "dice",
+        "differential",
+        "dilemma",
+        "dimmer",
+        "disc",
+        "discusthrow",
+        "distantthunder",
+        "disk",
+        "diver",
+        "dizzy",
+        "dnathread",
+        "docking",
+        "domains",
+        "dome",
+        "dominoes",
+        "doorbell",
+        "doorcloser",
+        "doors",
+        "doorviewer",
+        "doppler",
+        "dose",
+        "dough",
+        "downjacket",
+        "drain",
+        "drake",
+        "dram",
+        "drift",
+        "driftillusion",
+        "drum",
+        "dryice",
+        "dtmf",
+        "dunes",
+        "dustcyclone",
+        "dyecolour",
+        "earbones",
+        "earpop",
+        "earthbulge",
+        "easter",
+        "ebbinghaus",
+        "fleajump",
+        "longjump",
+        "randomplayer",
+        "retainingwall",
+        "rulercompass",
+        "screwthread",
+        "vocalfolds",
+        "goldenratio",
+        "ecg",
+        "echo",
+        "echosounder",
+        "eclipse",
+        "edgedetect",
+        "editdistance",
+        "egg",
+        "eggcatch",
+        "eggspin",
+        "eggwhite",
+        "einsteindehaas",
+        "electriceel",
+        "electricfence",
+        "electrolysis",
+        "electronmicroscope",
+        "electrons",
+        "electroplating",
+        "elephant",
+        "elephantcall",
+        "elnino",
+        "engine",
+        "entangled",
+        "entropy",
+        "enzyme",
+        "epicycles",
+        "epidemic",
+        "equalloud",
+        "eratosthenes",
+        "escapement",
+        "escalator",
+        "eulersolid",
+        "expandingspace",
+        "explorer",
+        "eye",
+        "eyesteps",
+        "falseclimb",
+        "fanboat",
+        "faraday",
+        "fastestslide",
+        "feel",
+        "ferrofluid",
+        "film",
+        "findred",
+        "fingerball",
+        "fingerprint",
+        "fireflame",
+        "firefly",
+        "firehose",
+        "fireworks",
+        "firstgirl",
+        "firstnumber",
+        "flag",
+        "flamecolour",
+        "flamefridge",
+        "flashcharge",
+        "flashlag",
+        "flashmemory",
+        "flettner",
+        "flicker",
+        "flock",
+        "fluorescence",
+        "flush",
+        "fluteholes",
+        "flutter",
+        "flytrap",
+        "flywheel",
+        "fmradio",
+        "foehn",
+        "fogmirror",
+        "folding",
+        "followinggaze",
+        "foodenergy",
+        "footbridge",
+        "forceplate",
+        "forearm",
+        "forecast",
+        "forest",
+        "forgetting",
+        "forks",
+        "foucault",
+        "fourcolours",
+        "fourdegrees",
         "fovea",
-        "twopoint",
-        "twoways",
-        "grover",
-        "ticking",
-        "igloo",
-        "neutrino",
-        "straingauge",
-        "inrush",
-        "hall",
+        "fpu",
+        "franckhertz",
+        "freekick",
+        "frets",
+        "fridgeopen",
+        "friendsfriends",
+        "frisbee",
+        "front",
         "fuelcell",
         "fundy",
-        "wetbulb",
-        "jetengine",
-        "heatpipe",
-        "concrete",
-        "yoyo",
-        "cricket",
-        "mirrormolecule",
-        "shrew",
-        "antibody",
-        "epicycles",
-        "sampling",
-        "eggcatch",
-        "asteroid",
-        "spinner",
-        "geiger",
-        "whitering",
-        "wellwater",
-        "spiralpass",
-        "lightningrod",
-        "loudspeaker",
-        "clarinet",
-        "folding",
-        "noisewall",
-        "bowedstring",
-        "spindryer",
-        "maglev",
+        "fuse",
+        "fusion",
+        "galton",
+        "gammaspec",
+        "gasgenerator",
+        "gasspeeds",
+        "gasthermometer",
+        "gaussgun",
+        "headon",
+        "gears",
         "gecko",
-        "firefly",
-        "copier",
-        "churchbell",
-        "islands",
-        "padlock",
-        "parachute",
-        "sunspots",
-        "rfid",
-        "stm",
-        "electronmicroscope",
-        "daylength",
-        "countersteer",
-        "metamer",
-        "misjudge",
-        "tapping",
-        "inductionhob",
-        "swell",
-        "towershape",
-        "suspension",
-        "forearm",
-        "foodenergy",
-        "frisbee",
-        "flashlag",
-        "chimneyfall",
-        "whipcrack",
-        "aurora",
-        "whitedwarf",
-        "spacejunk",
-        "radiodish",
-        "solder",
-        "thermalbridge",
-        "rightangle",
-        "compton",
-        "chocolate",
-        "popcorn",
-        "pressurecooker",
-        "diaper",
-        "heatshield",
-        "pianostretch",
-        "crown",
-        "penguins",
-        "cochlea",
-        "flicker",
-        "dome",
-        "pisa",
-        "spaceelevator",
-        "redmoon",
-        "superglue",
-        "smokealarm",
+        "geiger",
+        "geostation",
+        "geyser",
+        "girder",
+        "glacier",
+        "glancecount",
+        "glass",
+        "glassbreak",
+        "glory",
+        "glow",
+        "glowstick",
+        "glugging",
+        "goggles",
+        "goldfoil",
+        "goldilocks",
+        "goldorigin",
+        "golfball",
+        "golfswing",
+        "gomboc",
+        "gong",
+        "governor",
+        "gps",
+        "graphite",
+        "gravitypendulum",
+        "gravitytunnel",
+        "greenflash",
+        "greenhouse",
+        "groupwave",
+        "grover",
+        "guess",
+        "guitarpickup",
+        "gyrocar",
+        "gyrocompass",
+        "gyroscope",
+        "hailstone",
+        "heavywall",
+        "vanishingdots",
         "haircurl",
-        "softener",
-        "iondrive",
-        "analemma",
-        "fluteholes",
-        "pistolshrimp",
-        "darkadapt",
-        "darkroom",
-        "missingtone",
-        "vinyl",
-        "soundbeam",
-        "mapleseed",
-        "freekick",
+        "hall",
+        "halfmoon",
+        "halo",
+        "halving",
+        "hammer",
+        "hammernail",
+        "hammerthrow",
+        "hamming",
+        "handwarmer",
+        "hanoi",
+        "harddisk",
+        "harmonograph",
+        "hattile",
+        "hawaii",
+        "hearingage",
+        "heart",
+        "heatpack",
+        "heatpipe",
+        "heatpump",
+        "heatshield",
+        "heavywater",
         "helicopter",
-        "quicksand",
-        "footbridge",
-        "surface",
-        "explorer",
-        "fluorescence",
-        "ultrasound",
-        "soundlift",
-        "cepheid",
-        "zircon",
-        "eyesteps",
-        "flamecolour",
-        "consonance",
-        "crystalgrow",
-        "lechatelier",
-        "cherenkov",
-        "fireflame",
         "helium",
         "heliumvoice",
-        "vote",
-        "leaf",
-        "qrcode",
-        "bandit",
-        "baseisolation",
-        "kirkwood",
-        "nim",
-        "siphon",
-        "regression",
-        "thermos",
-        "codon",
-        "transformer",
-        "samegrey",
-        "timbre",
-        "lightsail",
-        "oximeter",
-        "fusion",
-        "decibel",
+        "herdimmunity",
+        "hermann",
+        "hibernate",
+        "hiddenplanet",
+        "highjump",
+        "hologram",
+        "homopolar",
+        "honeycoil",
+        "honeycomb",
+        "horsecart",
+        "hose",
+        "hotspot",
         "hourglass",
+        "hover",
+        "hubble",
+        "hulahoop",
+        "hummingbird",
+        "hundredflood",
+        "hundredprisoners",
+        "hurricane",
+        "hybrid",
+        "hydrogenline",
+        "hydrogenstore",
+        "ice",
+        "iceage",
+        "iceberg",
+        "igloo",
+        "ignition",
+        "illusorytriangle",
+        "implant",
+        "impossible",
+        "indigo",
+        "inductionhob",
+        "inductor",
+        "ink",
+        "inrush",
+        "invisibleink",
+        "io",
+        "iodineclock",
+        "iondrive",
+        "iontrap",
+        "ionwind",
+        "islands",
+        "isomers",
+        "jam",
+        "jelly",
+        "jet",
+        "jetengine",
+        "jetlag",
+        "juggling",
+        "jump",
+        "kaleidoscope",
+        "kapitza",
+        "karate",
+        "kelvin",
+        "ketchup",
+        "kettlesong",
+        "kettlewhistle",
+        "keys",
+        "kidney",
+        "kirkwood",
+        "kitefly",
+        "knothold",
+        "knots",
+        "knucklecrack",
+        "kochisland",
+        "krakatoa",
+        "ladder",
+        "lagrange",
+        "lakefreeze",
+        "lakeice",
+        "landslide",
+        "laser",
+        "lasercooling",
+        "lasso",
+        "launcher",
+        "layerprint",
+        "leaf",
+        "leanoff",
+        "leapyear",
+        "lechatelier",
+        "led",
+        "leidenfrost",
+        "lensing",
+        "leonardo",
+        "levitation",
+        "libration",
+        "liftweight",
+        "lightningrod",
+        "lights",
+        "lightsail",
+        "limescale",
+        "linkage",
+        "lithium",
+        "locate",
+        "lock",
+        "longrail",
+        "lookback",
+        "loop",
+        "lottery",
+        "lotus",
+        "loudspeaker",
+        "lows",
+        "lumens",
+        "lung",
+        "machbands",
+        "magdeburg",
+        "magiceye",
+        "magicmug",
+        "maglev",
+        "mandelbrot",
+        "mains",
+        "mapleseed",
+        "mars",
+        "marsday",
+        "mask",
+        "masking",
+        "massspec",
+        "matching",
+        "matchstick",
+        "maxwell",
+        "maxwelldemon",
+        "mayonnaise",
+        "maze",
+        "meander",
+        "megaphone",
+        "melting",
+        "mentalrotation",
+        "mercury",
+        "metaldetector",
+        "metamer",
+        "meteor",
+        "meter_range_a",
+        "metronomes",
+        "microphone",
+        "microwave",
+        "migrationbird",
+        "mill",
+        "millikan",
+        "mirage",
+        "mirrormolecule",
+        "mirrorswap",
+        "misjudge",
+        "missingpiece",
+        "missingtone",
+        "mobile",
+        "mobius",
+        "moire",
+        "molecules",
+        "moon",
+        "moonbrake",
+        "moonillusion",
+        "moonlanding",
+        "moonmirror",
+        "moonresonance",
+        "moseley",
+        "moth",
+        "motionsilence",
+        "mountain",
+        "mousefall",
+        "mozart",
+        "mpemba",
+        "mri",
+        "muon",
+        "muscle",
+        "neckercube",
+        "needle",
+        "neptune",
+        "nerve",
+        "neutrino",
+        "neutronstar",
+        "nightdark",
+        "nightsound",
+        "nim",
+        "noglare",
+        "noisewall",
+        "numberlock",
+        "oberth",
+        "oceanacid",
+        "oceancurrent",
+        "oilfilm",
+        "oilwave",
+        "oklo",
+        "oloid",
+        "orbit",
+        "orbitals",
+        "origami",
+        "osmosis",
+        "overhang",
+        "overshootdot",
+        "overtonesing",
+        "oximeter",
+        "oxygen",
+        "ozone",
+        "packing",
+        "padlock",
+        "pagerank",
+        "papertowel",
+        "parabola",
+        "parachute",
+        "parallax",
+        "parking",
+        "parrondo",
+        "peas",
+        "pedal",
+        "peg",
+        "peltier",
+        "pelton",
+        "penguins",
+        "penrose",
+        "perceptron",
+        "perihelion",
+        "periodic",
+        "permafrost",
+        "phases",
+        "phi",
+        "phonebooks",
+        "photochrom",
+        "photoeffect",
+        "photometer",
+        "photonkey",
+        "pi",
+        "pianostretch",
+        "picketfence",
+        "picturenails",
+        "piezolighter",
+        "pinhole",
+        "pipes",
+        "pisa",
+        "pistolshrimp",
+        "piston",
+        "pitchfinder",
+        "pixels",
+        "planeholes",
+        "planetary",
+        "plasticsort",
+        "plates",
+        "platform",
+        "pluck",
+        "pluckpoint",
+        "plumbline",
+        "pointwalker",
+        "polarizer",
+        "polarwater",
+        "polling",
+        "polymer",
+        "popcorn",
+        "positron",
+        "powerline",
+        "precedence",
+        "precession",
+        "predator",
+        "press",
+        "pressurecooker",
+        "primes",
+        "pulfrich",
+        "pulleys",
+        "pulsar",
+        "pumping",
+        "pupil",
+        "qrcode",
+        "quake",
+        "quantumdice",
+        "quantumdot",
+        "quantumzeno",
+        "quartz",
+        "queens",
+        "queue",
+        "quicksand",
+        "race",
+        "racket",
+        "radio",
+        "radiodish",
+        "radon",
+        "railwheel",
+        "rainbow",
+        "raindrop",
+        "rainwindow",
+        "ram",
+        "ramp",
+        "rattleback",
+        "rcd",
+        "reaction",
+        "reactionwheel",
+        "reactor",
+        "recommender",
+        "rectifier",
+        "recuperation",
+        "redmoon",
+        "regression",
+        "reservoir",
+        "resistance",
+        "resonance",
+        "retrograde",
+        "reverb",
+        "rfid",
+        "rightangle",
+        "rijke",
+        "ring",
+        "rings",
+        "riverstones",
+        "robotarm",
+        "roche",
+        "rocket",
+        "rollers",
+        "rolling",
+        "rollingshutter",
+        "romer",
+        "room",
+        "ropewalk",
+        "ropewave",
+        "rotor",
+        "routefinder",
+        "rubber",
+        "rubblepile",
+        "rubens",
+        "ruin",
+        "rulerbuzz",
+        "packets",
+        "sunsetlate",
+        "faintsmell",
+        "wallrider",
+        "warmcity",
+        "warmrock",
+        "watchbalance",
+        "rulerdrop",
+        "runs",
+        "rupert",
+        "rust",
+        "sail",
+        "salesman",
+        "saltice",
+        "samegrey",
+        "sampling",
+        "sandpile",
+        "saturnrings",
+        "sauerkraut",
+        "scale",
+        "scaling",
+        "seasons",
+        "seats",
+        "seawater",
+        "secretary",
+        "secretshare",
+        "seiche",
+        "seismometer",
         "settle_s",
-        "truss",
+        "sevendigits",
+        "sewing",
+        "sextant",
+        "shadows",
+        "shares",
+        "shepard",
+        "shielding",
+        "ship",
+        "shipgyro",
+        "shipwake",
+        "shockabsorber",
+        "shower",
+        "shrew",
+        "silence",
+        "silo",
+        "silver",
+        "simpson",
+        "singersformant",
+        "singingsand",
+        "sinking",
+        "siphon",
+        "siren",
+        "sizeweight",
+        "sky",
+        "sleep",
+        "slingshot",
+        "slinky",
+        "slits",
+        "slot",
+        "smallvillages",
+        "smallworld",
+        "smog",
+        "smoke",
+        "smokealarm",
+        "smokefilter",
+        "snake",
+        "snowball",
+        "snowflake",
+        "soap",
+        "soapboat",
+        "soda",
+        "sodium",
+        "sofa",
+        "softener",
+        "solar",
+        "solarstorm",
+        "solder",
+        "soliton",
+        "somersault",
+        "sorting",
+        "soundbeam",
+        "soundflash",
+        "soundlift",
+        "souprace",
+        "spaceelevator",
+        "spacefill",
+        "spacejunk",
+        "spacethrow",
+        "spar",
+        "spark",
+        "speedyvoice",
+        "sphere",
+        "spin",
+        "spindryer",
+        "spinhabitat",
+        "spinlaunch",
+        "spinner",
+        "spiralpass",
+        "splittune",
+        "spraycan",
+        "spring",
+        "sprinkler",
+        "squid",
+        "stack",
+        "stadiumwave",
+        "staging",
+        "staircaseswitch",
+        "stairclimb",
+        "stairs",
+        "standup",
+        "starcolour",
+        "starcover",
+        "starlife",
+        "starspectrum",
+        "startrails",
+        "steamburn",
+        "steel",
+        "steppermotor",
+        "stepvoltage",
+        "stereo",
+        "stethoscope",
+        "still",
+        "stirling",
+        "stm",
+        "stone",
+        "stoneskip",
+        "straingauge",
+        "streetpainting",
+        "strider",
+        "string",
+        "strobe",
+        "stroop",
+        "stutterbrake",
+        "submarine",
+        "sugarcurve",
+        "sugarlight",
+        "sundial",
+        "sunflower",
+        "sunoven",
+        "sunspots",
+        "sunsync",
+        "superball",
+        "supercapacitor",
+        "superconductor",
+        "supercooling",
+        "superglue",
+        "surface",
+        "surfer",
+        "suspension",
+        "sweetspot",
+        "swell",
+        "swivel",
+        "table",
+        "tablecloth",
+        "tapbeads",
+        "tapping",
+        "stpetersburg",
+        "taxinumbers",
+        "teacup",
+        "teleportation",
+        "telescope",
+        "temperament",
+        "tensegrity",
+        "tension",
+        "tentpeg",
+        "terrella",
+        "teslacoil",
+        "tesseract",
+        "tetherball",
+        "thedress",
+        "theremin",
+        "thermal",
+        "thermalbridge",
+        "thermocouple",
+        "thermos",
+        "thirdtone",
+        "threeflips",
+        "threephase",
+        "thunder",
+        "ticking",
+        "tictactoe",
+        "tidalpower",
+        "tides",
+        "tiles",
+        "timbre",
+        "timpani",
+        "tippe",
+        "titration",
+        "toast",
+        "tonethroughnoise",
+        "topspin",
+        "tornado",
+        "touch",
+        "towershape",
+        "trackballs",
+        "trampoline",
+        "transformer",
+        "transistor",
+        "transit",
+        "trapezoid",
         "trebuchet",
-        "camera",
+        "tree",
+        "treewind",
+        "triangles",
+        "troxler",
+        "trumpet",
+        "truss",
+        "tsunami",
+        "tubelight",
+        "tugofwar",
+        "tuningfork",
+        "tunnel",
+        "turing",
+        "turnedice",
+        "twelvecoins",
+        "twinkle",
+        "twist",
+        "twopoint",
+        "twostreams",
+        "twotasks",
+        "twoways",
+        "tyrepressure",
+        "ultrasound",
+        "uncertainty",
+        "unstir",
+        "upwardstem",
+        "upwelling",
+        "uraniumpellet",
+        "vacuum",
+        "ventriloquist",
+        "vessel",
+        "vessels",
+        "vformation",
+        "vinyl",
+        "voltaic",
+        "vortex",
+        "vote",
+        "vowels",
+        "vulcanise",
+        "waggle",
+        "wander",
+        "washboard",
+        "waterfall",
+        "waterhammer",
+        "waterstrider",
+        "waterwheel",
+        "wave",
+        "wavepower",
+        "weber",
+        "weighearth",
+        "weighinorbit",
+        "weighsun",
+        "weightless",
+        "well",
+        "wellwater",
+        "wetbulb",
+        "welding",
+        "whalesong",
+        "wheelie",
+        "wheels",
+        "whichthread",
+        "whipcrack",
+        "whirl",
+        "whisper",
+        "whitedwarf",
+        "whitering",
+        "wifihole",
+        "window",
+        "windowglass",
+        "windturbine",
+        "wineglass",
+        "wing",
+        "wire",
+        "wobble",
+        "wirelesscharge",
+        "wordlist",
+        "wordvectors",
+        "worldmap",
+        "xraytube",
+        "xylophone",
+        "yeast",
+        "yoyo",
+        "zebra",
+        "zeeman",
+        "zeroknowledge",
+        "zip",
+        "zircon",
     }
     assert body["rocket"]["fill"] == 0.5 and body["rocket"]["gauge_pa"] == 400000.0
     assert [ball["diameter_m"] for ball in body["cannon"]["balls"]] == [0.10, 0.07, 0.05]
@@ -1972,6 +2372,614 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["ruin"] == {"mine": 10, "other": 30, "coin": "fair", "stake": "one"}
     pulled = {"tight": 0.0, "friction": 0.22, "pull_n": 100.0, "held_n": 0.0}
     assert body["knots"] == {**pulled, "knot": "reef", "diagram": "trefoil"}
+    assert body["elnino"] == {"shore_km": 10600.0, "echo": 0.7, "weather": 5.0, "seed": 8}
+    assert body["forecast"] == {"error": 10.0, "drive": 8.0, "seed": 124}
+    assert body["rubblepile"] == {"density": 2250.0, "diameter_m": 1000.0, "period_h": 4.0}
+    bike = {"wheelbase_m": 1.4, "centre_m": 0.7, "height_m": 0.7, "mass_kg": 240.0}
+    assert body["wheelie"] == {**bike, "grip": 1.2, "push_ms2": 5.0}
+    spun = {"spin_hz": 8.0, "diameter_m": 0.24, "build": "shell"}
+    assert body["fingerball"] == {**spun, "tip_m": 0.008, "patch_m": 0.003, "lean_deg": 2.0}
+    noise = {"fill": "noise", "noise_db": 70.0, "noise_hz": 1000.0, "wide_oct": 1.0}
+    assert body["tonethroughnoise"] == {**noise, "tone_db": 45.0, "gap_ms": 200.0}
+    upper = {"centre_hz": 3500.0, "span_hz": 2000.0}
+    assert body["singersformant"] == {**upper, "voice_db": 87.0, "orchestra_db": 90.0, "pitch_hz": 147.0}
+    assert body["implant"] == {"sound": "tune", "channels": 4, "note_hz": 523.3, "voice_hz": 120.0}
+    assert body["docking"] == {"height_km": 400.0, "gap_km": 5.0, "push_m_s": 0.3, "laps": 1}
+    pumped = {"mode": "blow", "flow_ml_s": 100.0, "arm_m": 0.1}
+    assert body["sprinkler"] == {**pumped, "friction_unm": 1.0, "offset_mm": 0.031}
+    assert body["somersault"] == {"posture": "tuck", "momentum": 75.0, "height_m": 10.0, "open_s": 0.865}
+    assert body["bikedynamo"] == {"speed_km_h": 15.0, "load_ohm": 12.0, "coil_mh": 107.6}
+    assert body["thermocouple"] == {"pair": "k", "hot_c": 1000.0, "cold_c": 20.0}
+    drum = {"tension_n_m": 5360.0, "strike_cm": 22.0, "depth_cm": 38.0, "time_s": 0.0}
+    assert body["timpani"] == {**drum, "surround": "kettle"}
+    assert body["gong"] == {"force_n": 80.0, "contact_s": 0.024, "thickness_m": 0.001}
+    fridge = {"setup": "open", "power_w": 100.0, "cop": 2.0}
+    assert body["fridgeopen"] == {**fridge, "area_m2": 12.0, "loss_w_k": 20.0}
+    crossing = {"height_m": 1000.0, "grade_pct": 8.0, "speed_km_h": 60.0}
+    assert body["recuperation"] == {**crossing, "mass_kg": 1800.0, "limit_kw": 60.0}
+    flight = {"accel_ms2": 2.0, "pitch_deg": 0.0, "push_s": 10.0}
+    assert body["falseclimb"] == {**flight, "tau_s": 2.0, "view": "none"}
+    assert body["carballoon"] == {"accel_ms2": 3.0, "push_s": 5.0, "string_m": 0.6, "diameter_m": 0.28}
+    assert body["bowlinghook"] == {
+        "speed_m_s": 8.0,
+        "revs_rpm": 350.0,
+        "rotation_deg": 45.0,
+        "oil_m": 12.2,
+        "aim_deg": 2.75,
+    }
+    assert body["earthbulge"] == {"radius_km": 6371.0, "density": 5513.0, "core": 0.0, "day_h": 23.9345}
+    arm = {"speed_m_s": 2100.0, "arm_m": 45.0, "material": "carbon", "safety": 2.0}
+    assert body["spinlaunch"] == {**arm, "mass_kg": 11_200.0, "width_m": 1.0, "angle_deg": 35.0}
+    strings = {"length_m": 1.0, "cheeks": 0.0}
+    assert body["cycloidpendulum"] == {**strings, "wide_deg": 50.0, "narrow_deg": 10.0}
+    puck = {"mass_kg": 0.27, "cord_m": 2.5, "pole_m": 0.05}
+    assert body["tetherball"] == {**puck, "speed_m_s": 5.0, "left": 0.5}
+    wine = {"strength_pct": 13.0, "slope_deg": 45.0, "film_um": 30.0, "air_mm": 10.0, "covered": False}
+    assert body["wineglass"] == wine
+    counting = {"flashes": 1, "beeps": 2, "delay_ms": 0.0}
+    assert body["soundflash"] == {**counting, "eye": 0.63, "ear": 0.33, "common": 0.62}
+    craft = {"spin_rpm": 60.0, "cord_m": 3.0, "weight_kg": 0.5}
+    assert body["despin"] == {**craft, "inertia_kg_m2": 20.0, "radius_m": 0.5}
+    slab = {"length_cm": 10.2, "thick_cm": 1.3, "grip": 0.32, "slide": 0.24}
+    assert body["toast"] == {**slab, "overhang_cm": 0.5, "push_m_s": 0.0, "height_cm": 76.0}
+    discs = {"side_cm": 8.0, "share": 0.6, "notch_deg": 60.0}
+    assert body["illusorytriangle"] == {**discs, "turn_deg": 0.0, "distance_cm": 60.0}
+    rod = {"diameter_mm": 2.0, "magnet_ka_m": 1700.0, "bearer": "iron", "extra_pct": 20.0}
+    assert body["einsteindehaas"] == {**rod, "swing_s": 4.0, "fade_s": 10.0, "scale_m": 2.0, "beat": 1.0}
+    stacked = {"cells": 4000, "columns": 70, "cell_ohm": 9.45, "water_us_cm": 100.0}
+    assert body["electriceel"] == {**stacked, "contact": "water", "return_ohm": 5000.0, "target_ohm": 1000.0}
+    boxes = {"small_cm3": 550.0, "large_cm3": 950.0, "small_g": 375.0, "large_g": 375.0}
+    assert body["sizeweight"] == boxes
+    assert body["chilli"] == {"temperature_c": 37.0, "capsaicin_nm": 10.0, "voltage_mv": -60.0}
+    cone = {"shape": "cone", "opening_cm": 24.0, "length_cm": 40.0}
+    assert body["megaphone"] == {**cone, "pitch_hz": 1000.0, "angle_deg": 0.0}
+    assert body["thedress"] == {"kelvin": 6500.0, "level": 1.0}
+    assert body["rulerdrop"] == {"fell_mm": 200.0, "note_mm": 137.0, "place": "earth"}
+    camera = {"capacitance_uf": 160.0, "volts": 320.0, "power_w": 1.2, "tube_ohm": 1.0}
+    assert body["flashcharge"] == {**camera, "waited_s": 7.0}
+    cable = {"kind": "open", "place_m": 1025.0, "length_m": 3000.0, "ohm": 33.0, "factor": 0.57}
+    assert body["cableecho"] == {**cable, "set_factor": 0.57, "width_us": 0.5, "loss_db_km": 3.0}
+    water = {"material": "copper", "length_m": 10.0, "bore_mm": 13.0, "wall_mm": 1.0, "speed_m_s": 1.5}
+    assert body["waterhammer"] == {**water, "close_ms": 5.0, "main_bar": 3.0}
+    blown = {"caught": 1.0, "turn_deg": 90.0, "kept": 0.78}
+    assert body["fanboat"] == {**blown, "jet_m_s": 3.0, "friction_n": 0.02}
+    heard = {"peak_cm_s": 72.0, "angle_deg": 60.0}
+    assert body["bloodflow"] == {**heard, "mhz": 5.0, "pulses_khz": 6.0}
+    assert body["lakeice"] == {"distance_m": 200.0, "thickness_cm": 10.0}
+    finger = {"pull_n": 0.0, "gap_mm": 0.93, "bubble_mm": 2.5}
+    mirror = {"diameter_m": 8.2, "fried_m": 0.12, "wind_m_s": 10.0}
+    assert body["adaptivemirror"] == {**mirror, "across": 39, "rate_hz": 1000.0}
+    assert body["knucklecrack"] == {**finger, "dissolved": 0.0, "minutes": 60.0}
+    igniter = {"force_n": 1000.0, "length_mm": 16.0, "diameter_mm": 6.5, "gap_mm": 3.0}
+    assert body["piezolighter"] == igniter
+    assert body["stereo"] == {"base_m": 2.5, "seat_cm": 0.0, "level_db": 0.0, "lead_ms": 0.0}
+    press = {"key": "5", "noise_db": 0.0, "listen_ms": 25.6}
+    assert body["dtmf"] == {**press, "off_percent": 0.0, "twist_db": 2.0, "seed": 3}
+    world = {"star_k": 5780.0, "light_suns": 1.0, "distance_au": 1.0}
+    assert body["goldilocks"] == {**world, "greenhouse": 1.64, "albedo": 0.3}
+    picked = {"pickup_m": 0.161925, "pluck_m": 0.1, "fret": 0, "material": "steel"}
+    assert body["guitarpickup"] == {**picked, "coils": "one", "width_m": 0.0254, "hum_m_s": 0.2}
+    pair = {"shape": 0, "mirrored": False, "in_depth": True}
+    assert body["mentalrotation"] == {**pair, "angle_deg": 120.0, "rate_deg_s": 60.0, "start_s": 1.0}
+    assert body["contrastchart"] == {"distance_cm": 60.0, "width_cm": 16.0, "across": 0.5, "up": 0.5}
+    assert body["equalloud"] == {"hz": 50.0, "loud_phon": 80.0, "down_db": 30.0}
+    assert body["startrails"] == {"latitude_deg": 47.0, "open_h": 3.0, "declination_deg": 38.78}
+    assert body["io"] == {"distance_km": 421_800.0, "eccentricity": 0.0041, "loss": 0.0109}
+    assert body["neptune"] == {"direction_deg": 250.0, "distance_au": 30.07, "mass_earths": 20.0}
+    assert body["jetlag"] == {"period_h": 24.5, "pull_h": 1.22, "zones": 6}
+    assert body["weighearth"] == {"lead_kg": 158.0, "gap_cm": 22.5, "swing_min": 13.9, "push_nn": 0.0}
+    bottle = {"height_cm": 16.0, "width_cm": 6.25, "opening_mm": 21.6}
+    assert body["glugging"] == {**bottle, "neck_cm": 2.5, "core_percent": 50.0}
+    bundle = {"bundles": 2, "candles": 3, "distance_cm": 2.2}
+    assert body["candlesync"] == {**bundle, "lag": 0.25, "coupled": True}
+    assert body["sunsync"] == {"height_km": 786.0, "tilt_deg": 90.0, "hour": 10.5}
+    calendar = {"rule": "none", "from_year": 2000, "years": 0}
+    assert body["leapyear"] == {**calendar, "year_days": 365.2422, "leap": 8, "cycle": 33}
+    storm = {"latitude_deg": 15.0, "low_hpa": 60.0, "drag": 2.0}
+    assert body["hurricane"] == {**storm, "start_km": 500.0, "sea_c": 28.0}
+    assert body["hattile"] == {"steps": 2, "columns": 0, "rows": 0}
+    assert body["motionsilence"] == {"dots": 24, "period_s": 4.0, "speed_deg_s": 180.0}
+    letter = {"angle_deg": 8.0, "spacing_deg": 2.5, "letter_deg": 1.0}
+    assert body["crowding"] == {**letter, "neighbours": "line", "factor": 0.5}
+    assert body["attentionblink"] == {"pace_ms": 100.0, "gap": 3, "busy_ms": 600.0, "fade_ms": 420.0}
+    pressed = {"scale_mm": 648.0, "string": 6, "action_mm": 3.2, "setback_mm": 0.0, "fret": 12}
+    assert body["frets"] == {"rule": "root", **pressed}
+    assert body["glancecount"] == {"shown": 7, "time_ms": 200.0, "most_bits": 4.2}
+    stone = {"shape": "ellipse", "length_km": 100.0, "ratio": 0.7, "tilt_deg": 30.0, "speed_km_s": 20.0}
+    assert body["starcover"] == {**stone, "count": 20, "clock_s": 0.0, "press_s": 0.0, "seed": 41}
+    assert body["oberth"] == {"planet": "earth", "wait_min": 120.0, "push_km_s": 2.7}
+    assert body["cosmicglow"] == {"stretch": 1.0, "guess_k": 3.0}
+    assert body["easter"] == {"year": 2027}
+    pile = {"coins": 12, "spare": False, "odd": 7}
+    assert body["twelvecoins"] == {**pile, "heavy": True, "dodges": False}
+    assert body["cicadas"] == {"cycle": 17, "rival": 4, "start": 0}
+    drawers = {"people": 100, "tries": 50, "plan": "blind", "seed": 8, "swap": False}
+    assert body["hundredprisoners"] == drawers
+    assert body["coastline"] == {"shape": "britain", "ruler_km": 100.0, "start": 0.0}
+    trip = {"start": 279, "goal": 97, "fast_kmh": 80.0, "river": True}
+    assert body["routefinder"] == {**trip, "method": "even", "closed": []}
+    assert body["diamond"] == {"cut": "between", "sheets_pm": 335.0}
+    assert body["quantumzeno"] == {"looks": 4, "turn_deg": 180.0, "kind": "instant"}
+    batter = {"powder_g": 4.6, "kind": "sapp40", "air_ml": 50.0}
+    assert body["bakingpowder"] == {**batter, "escaped": 0.0, "set_c": 85.0}
+    assert body["condensing"] == {"kelvin": 120.0, "width_nm": 7.5, "seed": 1}
+    assert body["juggling"] == {"pattern": "3", "rate": 2.5, "dwell": 0.5}
+    leap = {"bend_deg": 80.0, "knee_deg": 70.0, "unbend_s": 0.1}
+    assert body["highjump"] == {**leap, "speed_m_s": 4.37, "peak_cm": 0.0, "bar_cm": 230.0}
+    assert body["supercooling"] == {"water": "glass", "below_k": 8.0, "elapsed_s": 0.0, "seed": 1}
+    stones = {"easy_a": 93.103, "hard_a": 73.004, "share_a": 75.143}
+    assert body["simpson"] == {**stones, "easy_b": 86.667, "hard_b": 68.75, "share_b": 22.857}
+    proof = {"map": "middle", "prover": "knows", "shuffle": True, "seed": 1, "rounds": 0}
+    assert body["zeroknowledge"] == proof
+    vat = {"dips": 8, "dip_s": 10.0, "air_s": 60.0, "bath_g_l": 2.0, "ring_um": 100.0, "wear_um": 0.0}
+    assert body["indigo"] == vat
+    assert body["decaf"] == {"pressure_bar": 250.0, "flow_kg": 15.0}
+    assert body["sofa"] == {"shape": "handset", "width_m": 1.0, "middle": 0.8, "hole": 0.4}
+    line = {"span_m": 5.0, "load_kg": 1.0, "tight_n": 100.0}
+    assert body["clothesline"] == {**line, "stiff_n": 20_000.0, "own_kg_m": 0.015}
+    assert body["lottery"] == {"numbers": [3, 12, 17, 26, 34, 41], "lucky": 5, "seed": 2349}
+    assert body["heavywater"] == {"cube_pct": 100.0, "glass_pct": 0.0}
+    assert body["handwarmer"] == {"iron_g": 21.0, "air_l_h": 2.7, "cloth_mm": 9.0, "around_c": 30.0}
+    assert body["coffeering"] == {"radius_mm": 3.0, "angle_deg": 15.0, "humidity": 50.0, "air": "open"}
+    assert body["beerfoam"] == {"beer": "erdinger", "law": "halves", "half_s": 191.0, "time_s": 0.0}
+    mixture = {"iodide": 21.1, "persulfate": 42.1, "thiosulfate": 1.26, "celsius": 20.85}
+    assert body["iodineclock"] == mixture
+    assert body["soliton"] == {"depth_m": 1.2, "height_m": 0.4, "share": 0.3, "kind": "two"}
+    assert body["shipwake"] == {"craft": "duck", "speed_kmh": 2.2, "upto_deg": 90.0}
+    assert body["cellsize"] == {"shape": "ball", "diameter_um": 14.0, "use": 1.0, "outside_mmhg": 100.0}
+    assert body["plasticsort"] == {"additive": "salt", "share_pct": 0.0, "talc_pct": 0.0}
+    assert body["dnathread"] == {"letters_bn": 6.32, "nucleus_um": 6.0, "pulled": 0.0}
+    assert body["downjacket"] == {"air_c": 20.0, "thickness_cm": 3.0, "filling": "dry"}
+    behind = {"friction_deg": 30.0, "density": 1.8}
+    assert body["retainingwall"] == {"height_m": 2.0, "foot_m": 1.0, **behind, "grip": 0.55}
+    assert body["liftweight"] == {"load_kg": 0.0, "weight_kg": 1360.0, "way": "up"}
+    assert body["hummingbird"] == {"mass_g": 5.03, "span_cm": 11.6, "width_cm": 1.62}
+    circuit = {"diodes": 4, "smoothed": True, "capacitor_uf": 2200.0, "load_ohm": 20.0}
+    assert body["rectifier"] == {**circuit, "hertz": 50.0, "drop_v": 0.7}
+    assert body["hibernate"] == {
+        "burrow_c": 5.0,
+        "torpor_d": 11.0,
+        "awake_h": 27.8,
+        "fat_g": 1551.0,
+        "hibernates": True,
+    }
+    soil = {"soil_m": 1.0, "friction_deg": 38.0, "cohesion_kpa": 0.0, "density": 1.8}
+    assert body["landslide"] == {"slope_deg": 30.0, **soil, "rain_mm": 50.0}
+    spotted = {"line": "fe6302", "field_t": 0.29, "angle_deg": 60.0, "kelvin": 4000.0}
+    assert body["zeeman"] == {**spotted, "motion_km_s": 2.0, "across": 0.0, "filter": "none"}
+    assert body["gravitytunnel"] == {"distance_km": 9000.0, "earth": "uniform"}
+    assert body["electroplating"] == {"metal": "silver", "current_a": 1.0, "area_cm2": 100.0}
+    assert body["moonresonance"] == {"ahead_deg": 0.0, "longer_percent": 0.0, "pull": True}
+    planets = {"venus": True, "jupiter": True, "earth": True, "others": True}
+    assert body["perihelion"] == {**planets, "vulcan": 0.0, "einstein": False}
+    stroke = {"current_ka": 30.0, "resistivity_ohm_m": 100.0, "distance_m": 20.0}
+    assert body["stepvoltage"] == {**stroke, "span_m": 0.6, "angle_deg": 0.0}
+    guessed = {"rate": 1.0, "planets": 0.2, "habitable": 1.0, "life": 1.0, "mind": 1.0}
+    assert body["drake"] == {**guessed, "signal": 0.1, "years": 1000.0, "spread": 50.0}
+    assert body["neutronstar"] == {"mass_suns": 1.0, "radius_km": 695_700.0}
+    none_empty = {"empty_43": 0, "empty_61": 0, "empty_72": 0, "empty_75": 0}
+    assert body["moseley"] == {"spot": "43", "order": "weight", **none_empty}
+    assert body["fpu"] == {"springs": 32, "strength": 0.25, "method": "fine"}
+    bouncing = {"speed_m_s": 8.0, "angle_deg": 45.0, "spin_s": 0.0}
+    assert body["superball"] == {**bouncing, "grip": 0.76, "lift": 0.96}
+    lunar = {"target": "apollo15", "prisms": "dusty", "distance_km": 385_000.0}
+    assert body["moonmirror"] == {**lunar, "beam_arcsec": 1.0, "telescope_m": 3.5}
+    pane = {"surface": "glass", "drop_mm": 2.0, "tilt_deg": 90.0, "per_cm2": 4.0}
+    assert body["rainwindow"] == pane
+    assert body["conveyor"] == {"mass_kg": 20.0, "speed_m_s": 2.0, "friction": 0.3, "belts": 1}
+    assert body["tentpeg"] == {"wind_n": 40.0, "line_deg": 45.0, "lean_deg": 0.0, "peg": "loam_long"}
+    assert body["squid"] == {"field_nt": 0.3, "area_mm2": 1.0, "bias_ua": 15.0}
+    track = {"across_kn_m": 12.0, "along_kn_m": 10.0, "rail": "uic60"}
+    assert body["longrail"] == {"rail_c": 60.0, "neutral_c": 25.0, "push_cm": 15.0} | track
+    under_a_tube = {"disc": "cd", "lamp_deg": 30.0, "eye_deg": 0.0}
+    assert body["cdrainbow"] == {**under_a_tube, "tube_cm": 60.0, "place_mm": 40.0}
+    assert body["halo"] == {"kind": "tumbling", "incidence_deg": 60.0, "sun_deg": 30.0, "nm": 580.0}
+    cloud = {"side": "glory", "radius_um": 10.0, "spread_pct": 5.0}
+    assert body["glory"] == {**cloud, "cloud_m": 800.0, "seat_pct": 40.0}
+    fold = {"pull_pct": 50.0, "slant_deg": 84.0, "columns": 7, "strips": 5, "sheet_mm": 0.1}
+    assert body["origami"] == fold
+    assert body["hailstone"] == {"stone_cm": 6.0, "other_cm": 3.0, "drag": 0.5}
+    flight = {"particle": "electron", "charge": 1, "from_below": True, "momentum_mev": 63.0}
+    assert body["curvedtrack"] == {**flight, "field_t": 1.5, "plate_mm": 6.0}
+    assert body["gaslimits"] == {"gas": "methane", "share_pct": 20.0, "room_m3": 40.0}
+    watched = {"pattern": "fast", "step": 7, "dots": 3}
+    assert body["vanishingdots"] == {**watched, "wide_cm": 15.0, "dot_deg": 0.6}
+    assert body["snowball"] == {"sun_pct": 100.0, "gas_w_m2": 0.0}
+    assert body["permafrost"] == {"soil": "silt", "mean_c": -6.0, "swing_c": 16.0, "through": 0.5}
+    assert body["weighsun"] == {"system": "sun", "distance": 149.598, "lap": 365.256, "trial": 100_000.0}
+    assert body["electricfence"] == {"voltage_kv": 8.0, "energy_j": 3.0, "body_ohm": 500.0}
+    assert body["ignition"] == {"closed_ms": 4.0, "break_us": 10.0, "turns": 80.0, "gap_mm": 6.0}
+    assert body["elephantcall"] == {"warmer_k": -1.0, "needs_db": 47.0, "pitch_hz": 15.0}
+    pulled = {"tension_n": 10.0, "rope_g_m": 100.0, "second_g_m": 400.0}
+    assert body["ropewave"] == {**pulled, "end": "wall", "flick_s": 0.15}
+    assert body["upwelling"] == {"wind_m_s": 6.5, "latitude_deg": -15.0, "layer_m": 50.0}
+    assert body["canedge"] == {"can": "330", "water_ml": 330.0, "shell_g": 14.0}
+    assert body["ebbinghaus"] == {"ring": "small", "gap": 0.25}
+    assert body["starcolour"] == {"temperature_k": 3779.0, "radius_sun": 640.0}
+    assert body["starspectrum"] == {"temperature_k": 5772.0, "electron_pa": 20.0}
+    sunset = {"latitude_deg": 47.0, "season": "equinox", "warm_k": 1.0}
+    assert body["greenflash"] == {**sunset, "eye_m": 4.0, "haze": 0.02}
+    vienna = {"length_m": 48.8, "width_m": 19.1, "height_m": 17.75}
+    assert body["concerthall"] == {**vienna, "reverb_s": 2.0, "seat_m": 20.0, "focus_db": 0.0}
+    assert body["taxinumbers"] == {"seed": 1994, "seen": 5, "guess": 900, "taxis": 500, "met": 5}
+    assert body["stpetersburg"] == {"seed": 1713, "games": 1, "stake": 20, "bank": 1_000_000, "wealth": 1_000}
+    hoped = {"seed": 29, "families": 14, "rule": "girl"}
+    assert body["firstgirl"] == {**hoped, "most": 12, "girl_pct": 50.0}
+    built = {"mass_kg_m2": 230.0, "leaves": 1, "gap_mm": 100.0}
+    assert body["heavywall"] == {**built, "slit_mm": 0.0, "tone_hz": 500.0}
+    massif = {"depth_m": 2450.0, "relief_m": 1600.0, "width_km": 20.0}
+    assert body["warmrock"] == {**massif, "flow_mw_m2": 60.0, "conducts_w_mk": 3.0, "place": 0.5}
+    row = {"atoms": 8, "spacing_nm": 0.3, "electrons": 1}
+    assert body["bandgap"] == {**row, "gap_ev": 9.0, "warmth_c": 27.0, "light_nm": 550.0}
+    fastened = {"size": 6, "starts": 1, "friction": 0.15, "torque_nm": 0.35}
+    assert body["screwthread"] == {**fastened, "head": "rubs", "joint": "still"}
+    pulled = {"friction": 0.12, "hand_n": 150, "spanner_cm": 15, "load_kn": 10}
+    assert body["boltstretch"] == {"size": 8, "grade": "8.8", **pulled}
+    assert body["ashcloud"] == {"rate_kg_s": 2e8, "speed_m_s": 350.0, "gas_pct": 4.0, "heat_c": 850.0}
+    leafed = {"sheets": 100, "gap_mm": 50.0, "thickness_mm": 0.1}
+    assert body["phonebooks"] == {**leafed, "friction": 0.73, "books": "whole"}
+    pulled = {"open": 2, "reach_m": 0.3, "clothes_kg": 6.0, "depth_m": 0.4, "body_kg": 20.0}
+    assert body["drawers"] == {**pulled, "child_kg": 0.0, "child": "still"}
+    climber = {"person_kg": 70.0, "pace_min": 60.0, "step_cm": 16.6, "efficiency": 0.25}
+    assert body["stairclimb"] == {"goal": "eiffel", **climber}
+    milk = {"milk_g": 200.0, "start_c": 5.0, "goal_c": 60.0, "dry": 1.0}
+    assert body["steamburn"] == {"scene": "gram", "end_c": 0.0, **milk}
+    assert body["crust"] == {"way": "oven", "oven_c": 220.0, "water": 0.58, "minutes": 40.0}
+    carried = {"group": 30, "threshold_pct": 23.0, "side_pct": 90.0}
+    assert body["stadiumwave"] == {**carried, "reaction_s": 0.2, "rest_s": 2.0}
+    liked = {"stars": [5, 2, 4, 4, 1], "table": "eight", "seed": 1994}
+    assert body["recommender"] == {**liked, "rated": 5, "taste": 0.7, "chance": 0.6}
+    assert body["stutterbrake"] == {"speed_kmh": 70.0, "steer_deg": 5.0, "ahead_m": 22.0, "road": "wet"}
+    soaped = {"fuel": "soap", "drop_mn_m": 36.0, "length_cm": 6.0, "width_cm": 3.0}
+    assert body["soapboat"] == {**soaped, "draft_mm": 0.5, "dish_cm": 40.0}
+    assert body["thirdtone"] == {"first_hz": 880.0, "second_hz": 1100.0, "level_db": 80.0, "bend": "one_side"}
+    spun = {"rpm": 3000.0, "radius_cm": 14.0}
+    assert body["centrifuge"] == {**spun, "haematocrit_pct": 45.0, "cells": 15.0}
+    assert body["pluckpoint"] == {"pluck_at": 0.5, "touch_at": 0.5}
+    chop = {"grain": "wide", "span_cm": 26.0, "thick_mm": 19.0, "hand_kg": 0.58}
+    assert body["karate"] == {**chop, "speed_m_s": 3.0, "push_n": 0.0}
+    inflator = {"fuel": "azide", "grams": 80.0, "bag_l": 60.0, "temp_c": 150.0, "tablet_mm": 4.5}
+    assert body["gasgenerator"] == inflator
+    smoke = {"on": False, "kilovolts": 30.0, "grain_um": 3.0}
+    assert body["smokefilter"] == {**smoke, "plates_m": 8.0, "speed_m_s": 1.0}
+    turned = {"turn_deg": 0.0, "second_deg": 0.0, "third_deg": 0.0}
+    assert body["tesseract"] == {**turned, "lamp": 1.5, "light": "lamp"}
+    assert body["blinkers"] == {"first_s": 0.72, "second_s": 0.8, "late_s": 0.0}
+    filmed = {"light": "screen", "light_hz": 180.5, "duty": 0.5, "fps": 30}
+    assert body["rollingshutter"] == {**filmed, "readout_ms": 20.0, "exposure_ms": 4.0}
+    assert body["missingpiece"] == {"tune": "ode", "cut": 7, "before": 14, "after": 14, "fill": "noise"}
+    assert body["spacefill"] == {"kit": "tetrahedron", "count": 5, "pull": 0.0, "build": "ring"}
+    assert body["chaosgame"] == {"sides": 3, "share": 0.5, "draw": "free", "points": 0, "seed": 1}
+    ball = {"diameter_mm": 40.0, "wall_mm": 2.0, "layer_mm": 0.2, "width_mm": 0.45}
+    assert body["layerprint"] == {**ball, "way": "whole", "support": "on", "done_pct": 0.0}
+    assert body["randomplayer"] == {"moves": "", "you": "first", "way": "tree", "games": 1000, "seed": 1}
+    tied = {"way": "hitch", "friction": 0.25, "rope_mm": 10.0, "post_mm": 100.0}
+    assert body["knothold"] == {**tied, "load_n": 1000.0, "hand_n": 0.0}
+    four = {"wheels": 4, "positions": 10, "way": "whole"}
+    assert body["numberlock"] == {**four, "try_s": 2.0, "seed": 249}
+    assert body["oilwave"] == {"wave_cm": 10.0, "film_mn_m": 30.0}
+    walker = {"animal": "paludum", "times": 1.0, "riders": 0}
+    assert body["waterstrider"] == {**walker, "tension_mn_m": 72.8, "contact_deg": 168.0}
+    assert body["fourdegrees"] == {"vessel": "lab", "temp_c": 12.0, "frozen": 0.0}
+    honey = {"viscosity_cm2_s": 350.0, "flow_ml_s": 0.08, "opening_mm": 8.0, "height_cm": 12.0}
+    assert body["honeycoil"] == honey
+    assert body["mirrorswap"] == {"mirror": "wall", "joint_deg": 0.0, "turn": "round", "angle_deg": 0.0}
+    adrift = {"throw_m_s": 5.0, "drift_m_s": 0.1, "gap_m": 10.0, "way": "away"}
+    assert body["spacethrow"] == {**adrift, "astronaut_kg": 225.0, "tool_kg": 4.0, "tools": 3}
+    seated = {"person_kg": 75.0, "loose_kg": 0.0, "loose_hz": 2.0}
+    assert body["weighinorbit"] == {**seated, "swings": 3, "where": "orbit"}
+    fuel = {"diameter_mm": 8.2, "length_mm": 10.5, "burnup_gwd_t": 45.0}
+    assert body["uraniumpellet"] == {**fuel, "coal_mj_kg": 29.3}
+    flea = {"speed_m_s": 1.3, "push_mm": 0.91, "angle_deg": 39.0, "mass_mg": 0.7, "air": True}
+    assert body["fleajump"] == {**flea, "load_ms": 100.0, "muscle_w_kg": 500.0, "share": 0.15}
+    assert body["expandingspace"] == {"matter": 1.0, "dark": 0.0, "point": 24}
+    assert body["vocalfolds"] == {"pressure_cm": 8.0, "tension": 1.0, "gap_mm": 0.36, "edges": "free"}
+    thrown = {"speed_m_s": 15.0, "spin_s": 1.0}
+    assert body["bolas"] == {**thrown, "cord_m": 1.2, "post_m": 0.05, "angle_deg": 75.0}
+    bend = {"speed_kmh": 90.0, "radius_m": 70.0, "shift_cm": 15.0}
+    assert body["leanoff"] == {**bend, "tyre_cm": 16.0, "height_m": 0.6}
+    breeze = {"wind_m_s": 3.4, "spiral_pct": 0.0, "decrement": 0.02, "height_m": 18.0}
+    assert body["chimneyspiral"] == breeze
+    assert body["wallrider"] == {"speed_kmh": 40.0, "diameter_m": 10.0, "grip": 0.7, "height_m": 0.6}
+    assert body["packets"] == {"loss_percent": 2.0, "most": 64, "seed": 4}
+    ruler = {"target": "phi", "tolerance_pct": 2.0, "first": 0, "second": 1}
+    assert body["goldenratio"] == {**ruler, "thing": "pentagram", "sticks": 14, "seed": 2}
+    assert body["bombtest"] == {"way": "sensor", "splitters": 2, "loss_pct": 0.0}
+    shot = {"speed_m_s": 30.0, "spin_rev_s": 40.0, "angle_deg": 10.0}
+    assert body["topspin"] == {**shot, "height_m": 1.0, "court": "clay"}
+    assert body["databump"] == {"data": 1.0, "strength": 1.0, "mass_gev": 126.5, "seed": 8}
+    assert body["fingerprint"] == {"needed": 12, "read": 0.8, "seed": 2}
+    ring = {"kind": "pieces", "radius_km": 110_000.0, "look_deg": 27.0}
+    assert body["saturnrings"] == {**ring, "thick_m": 10.0, "model_km": 1.0}
+    stairs = {"rise_m": 24.0, "belt_m_s": 0.75, "walk_m_s": 0.5, "stand_steps": 2.0}
+    assert body["escalator"] == {"people": 300, "share": 0.4, "queue": "mixed", **stairs}
+    assert body["eulersolid"] == {"solid": "cube", "cuts": 1, "roofs": 0}
+    assert body["rulercompass"] == {
+        "way": "halve",
+        "angle_deg": 60,
+        "steps": 2,
+        "mark_cm": 13.0,
+        "corner_cm": 12.0,
+    }
+    assert body["doorhandle"] == {"steps": 15, "step_uc": 0.08, "leak_gohm": 200.0, "body_pf": 100.0}
+    team = {"horse_kg": 700.0, "cart_kg": 1000.0, "rolling": 0.04}
+    assert body["horsecart"] == {"push_n": 1000.0, "ground": "firm", **team}
+    assert body["creakingdoor"] == {"speed_m_s": 0.05, "spring_n_m": 60.0, "mass_kg": 1.0, "stick_mu": 0.5}
+    balance = {"made_g": 25.0, "water_l": 42.0}
+    assert body["kidney"] == {"gfr_ml_min": 125.0, "sessions": 0, "hours": 4.0, **balance}
+    voice = {"method": "tape", "speed": 2.0, "pitch_hz": 120.0}
+    assert body["speedyvoice"] == {**voice, "piece_ms": 25.0, "tolerance_ms": 5.0}
+    assert body["archimedes"] == {"way": "slices", "cut_pct": 30.0, "stretch_pct": 100.0}
+    assert body["wirelesscharge"] == {"gap_mm": 4.0, "offset_mm": 0.0, "quality": 100.0, "tuned": True}
+    burst = {"shell": "5", "speed_m_s": 97.0, "scatter": 0.0}
+    assert body["fireworks"] == {**burst, "drift_m_s": 0.0, "air": True}
+    assert body["groupwave"] == {"wave_cm": 50.0, "waves": 5}
+    assert body["distantthunder"] == {"distance_m": 5000.0, "celsius": 20.0, "humidity": 70.0}
+    assert body["halfmoon"] == {"day": pytest.approx(-29.530588861 / 4)}
+    assert body["binarycards"] == {"cards": 6, "number": 37, "slip": 0}
+    drives = {"battery_wh_kg": 156.0, "electric": 0.825, "engine": 0.25}
+    trip = {"vehicle": "car", "range_km": 500.0, "speed_km_h": 90.0, "glide": 16.0}
+    assert body["batterycar"] == {**trip, **drives}
+    pair = {"he_kg": 80.0, "she_kg": 50.0, "apart_m": 1.2, "offset_m": 0.4}
+    assert body["deathspiral"] == {**pair, "turn_rad_s": 3.8, "closer": 1.0}
+    spot = {"re": -0.123, "im": 0.745, "at_re": -0.5, "at_im": 0.0}
+    assert body["mandelbrot"] == {**spot, "zeros": 0.0, "limit": 200, "shown": 40}
+    assert body["cablereel"] == {"watts": 2000.0, "layers": 6, "room_c": 30.0}
+    laid = {"tilt_deg": 90.0, "length_cm": 5.0, "straighten_h": 0.3}
+    assert body["upwardstem"] == {**laid, "pot": "still", "disc_h": 2.0}
+    mountain = {"shape": "cone", "height_m": 587.0, "slope_deg": 31.2, "share": 0.317}
+    assert body["plumbline"] == {**mountain, "rock_kg_m3": 2500.0, "earth_kg_m3": 2500.0}
+    assert body["atommilk"] == {"every": 24.0, "hours": 30.0}
+    tap = {"diameter_m": 0.002, "speed_m_s": 0.5, "height_m": 0.3, "mode": "still"}
+    assert body["tapbeads"] == {**tap, "wave_radii": 9.0, "ripple_m": 1e-6}
+    assert body["pinhole"] == {"shape": "triangle", "hole_mm": 10.0, "distance_m": 0.5, "covered": 0.0}
+    before_fire = {"width_m": 1.0, "distance_m": 5.0, "height_m": 1.5}
+    assert body["bonfire"] == {**before_fire, "air_c": 5.0, "wind_m_s": 0.0, "board": False}
+    assert body["lumens"] == {"kind": "wire", "temperature_k": 2700.0, "light_share": 0.4, "wavelength_nm": 555.0}
+    whirl = {"grain_um": 3.0, "cyclones": 1, "wide_cm": 10.0}
+    assert body["dustcyclone"] == {**whirl, "air_l_s": 17.0, "dust_kg_m3": 1500.0}
+    assert body["noglare"] == {"layer_n": 1.38, "thickness_nm": 0.0, "glass_n": 1.52, "wave_nm": 550.0}
+    assert body["mousefall"] == {"height_m": 30.0, "mass_kg": 4.0, "spread": 1.0}
+    assert body["hammernail"] == {"push_n": 25.0, "path_m": 0.5, "hammer_kg": 0.5}
+    gains = {"p": 0.2, "i": 0.0, "d": 0.0}
+    assert body["autopilot"] == {**gains, "slope_deg": 4.0, "lag_s": 1.0, "capped": False}
+    reach = {"upper_cm": 40.0, "fore_cm": 30.0, "x_cm": 30.0, "y_cm": 40.0}
+    assert body["robotarm"] == {**reach, "who": "you", "side": "left", "shoulder_deg": 0.0, "elbow_deg": 30.0}
+    counted = {"sample": "bolete", "crystal": "nai", "blur_pct": 7.5, "counts": 20_000}
+    assert body["gammaspec"] == {**counted, "mark_kev": 661.7}
+    assert body["gaussgun"] == {"front": 0, "behind": 3, "push_m_s": 0.1, "middle": "magnet"}
+    cars = {"own_kg": 1400.0, "other_kg": 1400.0, "own_kmh": 50.0, "other_kmh": 50.0}
+    assert body["headon"] == {**cars, "wall_kmh": 100.0}
+    assert body["flush"] == {"valve_mm": 75.0, "bore_mm": 50.0, "level_mm": 105.0}
+    land = {"share": 0.55, "people": 8_000_000}
+    assert body["polling"] == {**land, "asked": 1000, "eager": 1.0, "seed": 4}
+    assert body["hundredflood"] == {"period": 100, "years": 30, "drift": 0.0, "measured": 21, "seed": 3}
+    assert body["smallvillages"] == {"chance": 0.6, "differ": 0.0, "smallest": 20, "seed": 3}
+    assert body["friendsfriends"] == {"net": "eight", "uneven": 0.8, "links": 80, "seed": 1}
+    assert body["herdimmunity"] == {"r0": 15.0, "vaccinated": 0.8, "clustered": 0.0, "meet": "neighbours"}
+    assert body["warmcity"] == {"walls": 1.0, "stone": 2000.0, "green": 0.0, "wind_m_s": 1.0, "sun_w_m2": 850.0}
+    assert body["blockchain"] == {"bits": 8, "altered": 0, "share": 0.1, "behind": 6}
+    sobel = [-1, 0, 1, -2, 0, 2, -1, 0, 1]
+    assert body["edgedetect"] == {"picture": "house", "noise": 0.0, "weights": sobel, "divisor": 4, "x": 10, "y": 22}
+    assert body["wordlist"] == {"words": 15, "pace_s": 2.0, "pause_s": 0.0, "place": 8}
+    assert body["wordvectors"] == {"a": "king", "b": "man", "c": "woman", "chess": 0, "rule": "usual"}
+    assert body["ballbearing"] == {"driven": "inner", "ball_mm": 7.94, "balls": 9, "mass_kg": 100.0, "turns_min": 300.0}
+    assert body["papertowel"] == {"width_mm": 0.1, "angle_deg": 0.0, "drying_g": 50.0, "time_min": 10.0}
+    assert body["picketfence"] == {"spacing_m": 0.15, "pickets": 100, "distance_m": 3.0, "beside_m": 0.0}
+    assert body["flettner"] == {"wind_m_s": 6.0, "wind_deg": 90.0, "turns_min": 120.0}
+    assert body["discusthrow"] == {"wind_m_s": 5.0, "speed_m_s": 25.0, "release_deg": 35.0, "tilt_deg": 25.0}
+    assert body["longjump"] == {"athlete": "first", "angle_deg": 45.0, "pace": 100.0}
+    assert body["hydrogenline"] == {"longitude": 50.0, "speed": -32.0, "rotation": 236.0}
+    assert body["kitefly"] == {"wind_m_s": 5.0, "tilt_deg": 15.0, "mass_kg": 0.15, "reel_m_s": 2.0}
+    assert body["bankedcurve"] == {"speed_kmh": 60.0, "radius_m": 100.0, "bank_deg": 15.0, "grip": 0.1}
+    assert body["hiddenplanet"] == {
+        "planet": "jupiter",
+        "distance_ly": 33.0,
+        "telescope_m": 6.0,
+        "wave_um": 0.5,
+        "disc": "off",
+        "rough_nm": 5.0,
+    }
+    duster = {"gas": "isobutane", "tap": "vapour", "fill_g": 100.0, "flow_g_s": 1.0, "room_c": 20.0}
+    assert body["spraycan"] == duster
+    assert body["magicmug"] == {"coating": "mixture", "before": "cold", "drink_c": 90.0, "room_c": 20.0}
+    ride = {"valley_m": 1350.0, "rise_m": 1120.0, "minutes": 10.0}
+    assert body["earpop"] == {**ride, "opening_hpa": 26.0, "swallow": "never"}
+    ear = {"drum_mm2": 59.4, "plate_mm2": 3.2, "lever": 1.3}
+    assert body["earbones"] == {**ear, "behind": "inner", "bones": "with"}
+    assert body["splittune"] == {"song": "twinkle", "shift_st": 0.0, "gap_ms": 125.0}
+    assert body["doorcloser"] == {"kind": "frame", "mass_kg": 60.0, "spring_nm": 12.0, "oil_nms": 6.0}
+    assert body["eggwhite"] == {"whisk_s": 1065.0, "yolk_drops": 0.0}
+    assert body["sugarcurve"] == {"sugar_g": 75.0, "half_min": 56.0, "fasting_mmol_l": 5.0, "answer": 1.0}
+    assert body["dough"] == {"stiffening": 1.6, "thinner_pct": 1.0, "yeast_g": 15.0}
+    assert body["sauerkraut"] == {"temp_c": 18.0, "salt_pct": 2.0, "start_log": 5.0, "lactic": True}
+    visitor = {"aside_m": 1.2, "away_m": 0.6}
+    assert body["doorviewer"] == {"build": "wide", "side": "inside", "eye_mm": 15.0, **visitor}
+    assert body["flytrap"] == {"gap_s": 10.0, "bulge_per_m": 10.0}
+    leaf = {"surface": "air", "wax_deg": 105.0, "share_pct": 2.0, "roughness": 2.0}
+    assert body["lotus"] == {**leaf, "volume_ul": 10.0, "tilt_deg": 15.0, "dirty": True}
+    assert body["butterflyeffect"] == {"air": "wild", "digit": 3, "weather": 5, "t": 0.0}
+    assert body["threeflips"] == {"seed": 1969, "games": 1, "first": "HHT", "second": "THH"}
+    assert body["turnedice"] == {"width_m": 0.05, "under": 0.917}
+    stages = {"see_ms": 200.0, "decide_ms": 300.0, "switch_ms": 80.0, "press_ms": 200.0}
+    assert body["twotasks"] == {"delay_ms": 0.0, **stages}
+    assert body["riverstones"] == {"stone_mm": 200.0, "wear_per_km": 0.01, "depth_m": 2.0}
+    pump = {"bore_mm": 25.0, "stroke_cm": 30.0, "manner": "quick"}
+    assert body["bicyclepump"] == {**pump, "bar": 6.0, "tyre_l": 1.3}
+    assert body["lookback"] == {"target": 8, "way_pct": 100.0}
+    sand = {"depth_m": 0.15, "side_m": 0.0, "coil_m": 0.25, "reject_us": 0.0}
+    assert body["metaldetector"] == {"find": "silver", **sand}
+    assert body["kochisland"] == {"steps": 0, "bend_deg": 60.0, "zoom": 1}
+    assert body["tyrepressure"] == {"kind": "car", "mass_kg": 1400.0, "bar": 2.3}
+    station = {"heat_mw": 3000.0, "hot_c": 280.0, "cold_c": 22.0, "share": 0.72}
+    assert body["coolingtower"] == {**station, "cooling": "tower", "river_m3_s": 565.0}
+    ship = {"latitude_deg": 40.0, "longitude_deg": -30.0, "declination_deg": 10.0}
+    assert body["sextant"] == {**ship, "eye_m": 3.0, "reading_deg": 40.0, "clock_s": 0.0}
+    cooker = {"dish_m": 1.0, "sun_w_m2": 850.0, "share": 0.42, "water_kg": 1.0, "loss_w_k": 0.92, "air_c": 20.0}
+    assert body["sunoven"] == cooker
+    roof = {"reflects": 0.981, "emits": 0.95, "noon_w_m2": 1000.0, "air_c": 30.0, "humidity_pct": 40.0, "wind_m_s": 1.0}
+    assert body["coolroof"] == {**roof, "film": False}
+    assert body["invisibleink"] == {"temperature_c": 180.0, "head_start": 100.0, "seconds": 1.0}
+    assert body["photochrom"] == {"temperature_c": 21.0, "uv": 1.0, "seconds": 0.0, "start": 0.0}
+    assert body["smog"] == {"hour": 12.0, "nox_ppb": 80.0, "ox_ppb": 60.0, "sun": 1.0}
+    climb = {"slope_pct": 5.0, "oxygen_l": 2.5, "mass_kg": 80.0}
+    assert body["bicyclegears"] == {**climb, "ring": 50, "sprocket": 22}
+    assert body["antenna"] == {"frequency_mhz": 100.0, "length_m": 0.15, "coil": False}
+    assert body["antikythera"] == {"years": 0, "day": 10.0, "teeth": 127, "offset_mm": 1.1}
+    assert body["marsday"] == {"sol": 26, "shift_h": 16.0, "length_h": 8.0, "zone_h": -7.0}
+    assert body["chandler"] == {"yielding_pct": 30.0, "chandler_m": 5.2, "yearly_m": 2.3}
+    shares = {"electrolyser": 0.725, "cell": 0.507, "electronics": 0.96}
+    task = {"hours": 10.0, "fills": 365.0, "price_ct": 3.0}
+    assert body["hydrogenstore"] == {**shares, "squeeze_kwh_kg": 5.0, **task}
+    assert body["tidalpower"] == {"range_m": 8.0, "wait_h": 3.0, "area_km2": 13.6, "turbines": 24}
+    beakers = {"hot_c": 90.0, "cold_c": 35.0, "air_c": -18.0, "wall_w_m2k": 0.0}
+    assert body["mpemba"] == {**beakers, "lid": False, "below_k": 12.0, "seed": 1}
+    assert body["submarine"] == {"squeeze_kg_m": 38.7, "layer_kg_m3": 0.0, "offset_m": 1.0, "ballast_kg": 0.0}
+    assert body["smallworld"] == {"people": 100, "friends": 4, "moved": 0, "other": 50, "seed": 5}
+    assert body["sunsetlate"] == {"latitude_deg": 47.0, "season": "equinox", "air_c": 10.0}
+    seat = {"widths_away": 2.5, "scatter_pct": 1.0}
+    assert body["overshootdot"] == {**seat, "speed_pct_s": 50.0, "run_on_ms": 30.0}
+    assert body["cablestay"] == {"arm_m": 100.0, "height_m": 45.0, "cables": 8, "built": 8, "spread": 0.0}
+    readings = {"diameter_off_nm": 10_000.0, "spacing_off_fm": 0.001}
+    assert body["countatoms"] == {**readings, "diameter_mm": 93.71081121, "zoom": 0.0}
+    assert body["faintsmell"] == {"substance": "mercaptan", "tenths": 4.0, "room_m3": 50.0}
+    assert body["fastestslide"] == {"run_m": 3.0, "depths_m": [0.05, 0.2, 0.4, 0.6, 0.8]}
+    assert body["flamefridge"] == {"hot_c": 175.0, "room_c": 25.0, "cold_c": -10.0, "heat_w": 120.0, "share": 0.08}
+    computer = {"speed_kmh": 20.0, "wheel_mm": 2105.0, "set_mm": 2105.0}
+    assert body["bikecomputer"] == {**computer, "method": "time", "gate_s": 1}
+    assert body["migrationbird"] == {"journey": "greenland", "compass": "stars", "course_deg": 135.4, "wind_km": 0.0}
+    assert body["oceancurrent"] == {"fresh_sv": 0.25, "contrast_k": 20.0, "mixing_sv": 3.0}
+    ringing = {"battery_v": 6.0, "spring_n_m": 60.0}
+    assert body["doorbell"] == {**ringing, "inductance_mh": 40.0, "gong_mm": 3.0}
+    twanged = {"length_cm": 15.0, "thickness_mm": 1.0}
+    assert body["rulerbuzz"] == {**twanged, "gap_cm": 0.0, "material": "steel"}
+    ticking = {"amplitude_deg": 270.0, "imbalance_ug_cm": 5.4, "turn_deg": 0.0, "posture": "upright"}
+    assert body["watchbalance"] == {**ticking, "beats_h": 28_800, "temperature_c": 20.0, "spring": "alloy"}
+    assert body["firstnumber"] == {"seed": 1974, "people": 100, "low": 10, "high": 65, "pull_pct": 36.0}
+    assert body["flag"] == {"wind_ms": 5.0, "length_cm": 16.0, "mass_g": 80.0, "sheet": "paper"}
+    assert body["wavepower"] == {"height_m": 1.5, "period_s": 8.0, "draft_m": 5.0, "brake": 100.0}
+    assert body["welding"] == {"plate_mm": 5.0, "current_a": 200.0, "speed_mm_s": 5.5}
+    spot = {"band": "2.4", "walls": "all", "material": "concrete", "antennas": 1, "apart_cm": 12.0}
+    assert body["wifihole"] == {**spot, "loss_db": 45.0, "x_cm": 29.0, "y_cm": 20.0}
+    assert body["supercapacitor"] == {"task": "fill", "power_w": 1000.0}
+    talking = {"level_db": 60.0, "tone_hz": 1000.0, "tension_n_m": 513.0}
+    assert body["microphone"] == {**talking, "gap_um": 20.0, "volts": 200.0, "resistor_gohm": 10.0}
+    circling = {"particle": "proton", "field_t": 0.525, "radius_m": 0.115, "gap_kv": 4.0}
+    assert body["cyclotron"] == {**circling, "tuned_percent": 0.0, "field": "uniform"}
+    soft = {"edge_deg": 0.8, "distance_deg": 4.0}
+    assert body["troxler"] == {**soft, "strength": 3.0, "jumps_per_s": 0.9}
+    upright = {"dots": "all", "upside_down": False, "scattered": False}
+    assert body["pointwalker"] == {**upright, "seed": 7, "cycle_s": 1.0}
+    assert body["forgetting"] == {"gap_d": 1.0, "delay_d": 70.0, "after_h": 1.0}
+    assert body["fuse"] == {"wire_mm": 0.5, "cable_mm2": 1.5, "current_a": 60.0}
+    assert body["peltier"] == {"current_a": 2.0, "load_w": 10.0, "sink_k_w": 0.3}
+    assert body["kettlesong"] == {"power_w": 2000.0, "bubble_mm": 1.0, "water_c": 20.0}
+    listening = {"hz": 50.0, "tension_n_m": 10.0}
+    assert body["stethoscope"] == {**listening, "length_cm": 60.0, "bell_mm": 30.0}
+    assert body["flashmemory"] == {"wall_nm": 8.0, "size_nm": 30.0, "volts": 16.0, "bits": 2}
+    assert body["ventriloquist"] == {"eye_deg": 2.14, "ear_deg": 9.2, "apart_deg": 8.0}
+    assert body["precedence"] == {"delay_ms": 10.0, "level_db": 0.0, "speed": 5.3}
+    assert body["overtonesing"] == {"pitch_hz": 150.0, "target_hz": 1200.0, "tight": 100.0}
+    assert body["hearingage"] == {"hz": 1000.0, "level_db": 60.0, "ears": "men"}
+    assert body["harddisk"] == {"pieces": 1000, "used_percent": 100.0, "height_nm": 3.0}
+    assert body["twostreams"] == {"gap_ms": 250.0, "interval_st": 7.0, "listen": "whole"}
+    still = {"first_percent": 20.0, "second_percent": 60.0, "curve": "saturating"}
+    assert body["driftillusion"] == {**still, "steepness": 3.0, "turn_deg_s": 1.0}
+    ride = {"speed_deg_s": 90.0, "turn_s": 60.0}
+    assert body["dizzy"] == {**ride, "brake_s": 0.5, "tau_s": 8.89}
+    ring = {"radius_m": 10.0, "rpm": 9.5, "height_m": 1.5}
+    assert body["spinhabitat"] == {**ring, "throw": "drop", "speed_m_s": 3.0}
+    assert body["banana"] == {"mass_g": 118.0, "count": 1, "person_kg": 70.0, "half_h": 5.0}
+    noon = {"escape_km_s": 2.38, "radius_km": 1737.4, "kelvin": 390.0}
+    assert body["airless"] == {**noon, "mass_u": 28.014}
+    assert body["carbondioxide"] == {"molecule": "co2", "wavelength_um": 14.99, "celsius": 15.0}
+    assert body["seawater"] == {"salt_g_l": 35.0, "pressure_bar": 60.0, "exchanger": True}
+    assert body["mayonnaise"] == {"oil_ml": 150.0, "yolk_g": 17.0, "water_ml": 20.0, "whisk_um": 5.0}
+    assert body["activecarbon"] == {"pore_nm": 1.0, "carbon_g": 6.0, "dye_mg_l": 10.0}
+    assert body["buswait"] == {"every_min": 10.0, "spread": 1.0, "seed": 2}
+    assert body["picturenails"] == {"nails": 2, "word": "ab"}
+    thrown = {"hammer": "men", "thrower_kg": 110.0, "radius_m": 1.7}
+    assert body["hammerthrow"] == {**thrown, "release_ms": 28.0, "turns": 4, "angle_deg": 42.0}
+    jumper = {"mass_kg": 60.0, "stretch_m": 0.07, "moment": 0.5}
+    assert body["trampoline"] == {**jumper, "loss": 0.15, "first_m": 0.3}
+    pull = {"thread": "sewing", "pull_s": 1.0, "mass_kg": 0.5, "length_m": 0.5}
+    assert body["whichthread"] == pull
+    assert body["staircaseswitch"] == {"wiring": "stairs", "count": 2, "down": 1}
+    assert body["threephase"] == {"wires": "six", "a_kw": 4.0, "b_kw": 4.0, "c_kw": 4.0}
+    played = {"key": 25, "cents": 0.0, "sound": "octave", "hiss_pct": 10.0, "seed": 1}
+    assert body["pitchfinder"] == {**played, "enough_pct": 90.0, "shift_ms": 3.0}
+    assert body["trumpet"] == {"build": "whole", "extra_m": 0.0, "lips_hz": 320.0}
+    assert body["cupphone"] == {"level_db": 45.0, "length_m": 30.0, "pull_n": 1.0, "thread": "free"}
+    flasks = {"gas": "nitrogen", "hydrogen_bar": 1.5, "nitrogen_bar": 1.0, "dioxide_bar": 0.6}
+    assert body["gasthermometer"] == {**flasks, "hot_c": 100.0, "error_mbar": 5.0, "seed": 1}
+    balls = {"gas": "nitrogen", "temperature_c": 20.0, "limit": 2.0, "start": "equal", "seed": 1}
+    assert body["gasspeeds"] == balls
+    assert body["krakatoa"] == {"volcano": "krakatau", "station": "kew", "speed_m_s": 313.0, "wind_m_s": 0.0}
+    assert body["ecg"] == {"axis_deg": 60.0, "cables": "right"}
+    sounder = {"ground": "trough", "depth_m": 3700.0, "beam_deg": 30.0, "surface_c": 15.0}
+    assert body["echosounder"] == {**sounder, "salt": 35.0, "place": -1.0, "tilt_deg": 20.0}
+    assert body["tubelight"] == {"coat": "neutral", "layers": 4.0, "power_w": 40.0}
+    motor = {"drive": "full", "rate": 500.0, "ramp": False}
+    assert body["steppermotor"] == {**motor, "mass_kg": 0.3, "pull_n": 0.0}
+    pair = {"taper": 0.05, "radius_m": 0.46, "play_m": 0.008, "track": "bend"}
+    assert body["railwheel"] == {**pair, "bend_m": 2000.0, "start_m": 0.0, "speed_kmh": 100.0}
+    assert body["followinggaze"] == {"angle_deg": 30.0, "gaze_deg": 0.0, "distance_m": 2.0}
+    assert body["moonillusion"] == {"altitude_deg": 0.25, "distance_km": 384_400.0}
+    assert body["tictactoe"] == {"board": ".........", "you": "x", "mistakes": 0.0}
+    egg = {"before_s": 3.0, "hold_s": 0.2}
+    assert body["eggspin"] == {**egg, "viscosity_pa_s": 0.032, "radius_m": 0.025}
+    whistle = {"power_w": 300.0, "hole_mm": 3.0, "width_mm": 40.0}
+    assert body["kettlewhistle"] == {**whistle, "gap_mm": 12.0, "spout_mm": 60.0}
+    singing = {"level_db": 105.0, "off_hz": 0.0, "quality": 3000.0}
+    assert body["glassbreak"] == {**singing, "wall_mm": 1.0, "scratch_um": 15.0}
+    swing = {"cock_deg": 90.0, "shoulder_nm": 110.0}
+    assert body["golfswing"] == {**swing, "push_nm": 0.0, "push_from_deg": 120.0}
+    car = {"frame": "driven", "spin_rpm": 2500.0, "push_nm_deg": 250.0, "centre_nm_deg": 100.0}
+    assert body["gyrocar"] == {**car, "brake_nms": 500.0, "load_kg": 0.0}
+    assert body["cardhouse"] == {"lean_deg": 25.0, "table": 0.35, "card": 0.4, "storeys": 1}
+    car = {"circle_m": 11.1, "wheelbase_m": 2.62, "front_m": 0.85, "rear_m": 0.812, "width_m": 1.789}
+    assert body["parking"] == {**car, "parked_m": 1.789, "gap_m": 6.5, "angle_deg": 38.0, "ahead_m": 0.0}
+    curve = {"secret": 37, "a1": 71, "a2": 18, "prime": 101}
+    assert body["secretshare"] == {**curve, "reckoning": "remainders", "present": [2, 4], "guess": 60}
+    lake = {"length_km": 72.3, "depth_m": 152.7, "wind_m_s": 20.0}
+    assert body["seiche"] == {**lake, "fade_h": 24.0, "swing": "wind"}
+    raft = {"row": "gap", "stiffness": 4.0, "push_percent": 6.0, "foreign_percent": 50.0, "per_m2": 1e12}
+    assert body["bubbleraft"] == raft
+    assert body["jelly"] == {"gelatine_g": 2.0, "set_c": 5.0, "now_c": 5.0}
+    chances = {"engines": 0.39, "fuselage": 0.05, "fuel": 0.15, "rest": 0.02}
+    assert body["planeholes"] == {"planes": 400, "hits": 1.0, **chances, "armour": "none"}
+    assert body["silver"] == {"way": "foil", "layer_nm": 200.0, "area_cm2": 100.0, "minutes": 5.0}
+    assert body["franckhertz"] == {"gas": "mercury", "volts": 0.0, "hold_v": 1.5, "way_mm": 0.05}
+    assert body["windowglass"] == {"temperature_c": 20.0, "span": "cathedral", "height_m": 1.0, "cut": "even"}
+    vessel = {"pressure_bar": 1.01325, "celsius": -110.0, "turned": 0.0}
+    assert body["dryice"] == {**vessel, "ice_kg": 1.0, "room_m3": 10.0}
+    assert body["melting"] == {"heat_kj_mol_ns": 2.0, "hole": False, "seed": 1}
+    assert body["maxwelldemon"] == {"threshold": 1.0, "temperature_k": 300.0, "seed": 2}
+    stroke = {"pair": "strip", "force_n": 1.0, "speed_m_s": 1.0}
+    assert body["matchstick"] == {**stroke, "spots": 10, "strip_c": 100.0}
+    assert body["findred"] == {"things": 30, "red_share": 1.0, "look_ms": 60.0, "start_ms": 400.0}
+    assert body["trackballs"] == {"balls": 10, "targets": 4, "speed": 4.0, "look_ms": 70}
+    pit = {"kind": "pit", "size_m": 1.0, "near_m": 2.0, "eye_m": 1.6}
+    assert body["streetpainting"] == {**pit, "aside_m": 0.0, "back_m": 0.0, "viewer_m": 1.6}
+    stripes = {"slope_deg": 45.0, "period_cm": 3.0, "across_cm_s": 2.0, "pattern": "stripes"}
+    assert body["barberpole"] == {**stripes, "width_cm": 6.0, "height_cm": 18.0, "window": "slit", "way": "side"}
+    perch = {"wire": "middle", "current_a": 200.0, "feet_cm": 5.0, "touch": "wire"}
+    assert body["birdwire"] == {**perch, "line_kv": 20.0, "bird_kohm": 44.4}
+    storm = {"swing_nt": 100.0, "period_min": 5.0, "ground_ohm_m": 10_000.0}
+    assert body["solarstorm"] == {**storm, "length_km": 300.0, "line_kv": 765}
+    circuits = {"volts_kv": 20.0, "first_nf": 47.0, "coupling": 0.1}
+    assert body["teslacoil"] == {**circuits, "tuning_pct": 0.0, "loss_pct": 2.0}
+    assert body["dimmer"] == {"blocked_deg": 90.0, "edge": "leading", "lag_ms": 10.5}
+    assert body["ionwind"] == {"voltage_kv": 20.0, "gap_mm": 30.0, "onset_kv": 7.0, "area_cm2": 100.0}
+    assert body["goldorigin"] == {"power": 7.0, "caught": 141}
+    sent = {"tilt_deg": 60.0, "turn_deg": 40.0, "purity": 1.0}
+    assert body["teleportation"] == {**sent, "distance_km": 143.0, "phone": "call"}
+    assert body["decaychain"] == {"first": 0, "seconds": 31_557_600.0}
+    assert body["aeolian"] == {"diameter_mm": 2.0, "wind_ms": 5.0, "length_m": 10.0, "wave_ms": 200.0}
+    stroke = {"way": "pushed", "angle_deg": 45.0, "press_n": 3.0, "speed_m_s": 0.15}
+    assert body["chalksqueak"] == {**stroke, "free_mm": 45.0}
+    assert body["dram"] == {"power": True, "interval_s": 0.064, "temperature_c": 45.0}
+    assert body["aluminium"] == {"current_ka": 300.0, "gap_cm": 4.5, "yield_pct": 95.0}
     assert body["editdistance"] == {
         "a": "KITTEN",
         "b": "SITTING",
@@ -2006,6 +3014,15 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["claycooler"] == {"air_c": 38.0, "humidity_pct": 15.0, "wind_m_s": 0.5, "water_l": 2.0}
     dice = {"source": "computer", "seed_bits": 16, "seed": 1905, "photon_seed": 1900, "bits": 0, "through": 0.7}
     assert body["quantumdice"] == dice
+    assert body["clingballoon"] == {
+        "density_uc": 20.0,
+        "spot_cm": 7.0,
+        "mass_g": 2.0,
+        "friction": 0.6,
+        "half_life_min": 30.0,
+        "time_min": 0.0,
+        "wall": "concrete",
+    }
     assert body["climbingrope"] == {
         "left_rope_m": 5.0,
         "left_fall_m": 4.0,

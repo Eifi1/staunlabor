@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "dryice": {
+      "view_scene": "Un recipiente con émbolo que contiene hielo, líquido y gas, y al lado un diagrama de presión y temperatura",
+      "view_ladder": "A partir de qué presión pueden ser líquidos el agua y el dióxido de carbono",
+      "scene": {
+        "solid": "Hielo",
+        "liquid": "Líquido",
+        "gas": "Gas"
+      },
+      "ladder": {
+        "water": "Agua",
+        "co2": "Dióxido de carbono",
+        "air": "Presión del aire al nivel del mar",
+        "caption": "Barras: las presiones a las que puede haber líquido. La presión del aire cae dentro de la barra del agua, pero antes de la del dióxido de carbono."
+      },
+      "at": {
+        "vessel": "En un recipiente hay hielo seco: dióxido de carbono congelado, el gas que también burbujea en el agua con gas. Se calienta despacio, y usted observa en qué se convierte.",
+        "press": "Un émbolo mantiene la presión. A la presión del aire el recipiente queda seco: el hielo pasa directamente a gas. Apriete más, y de pronto sí hay un charco.",
+        "model": "Todo aquí está calculado, a partir de curvas medidas. El recipiente contiene solo dióxido de carbono, nada de aire."
+      },
+      "play": {
+        "title": "Calentar el hielo seco",
+        "hint": "Deje que el hielo se caliente a la presión del aire y luego a 10 bar. El punto del diagrama muestra dónde está.",
+        "caption": "A la izquierda, el recipiente, con capas que no están a escala: a la presión del aire el gas necesitaría cientos de veces más sitio. A la derecha, qué es el dióxido de carbono a cada presión y temperatura. El círculo pequeño es el punto triple.",
+        "midway": "A medio cambio",
+        "in_air": "Aire: {{bar}} bar",
+        "pressed": "A presión: {{bar}} bar",
+        "pressure": "Presión",
+        "pressure_hint": "La presión total, no la que un manómetro de neumáticos marca por encima de la del aire. Al nivel del mar el aire aprieta con 1,013 bar.",
+        "celsius": "Temperatura",
+        "celsius_hint": "Mientras se calienta, sube sola y se detiene en cada cambio.",
+        "ice": "Hielo seco en la habitación",
+        "ice_hint": "Cuánto hielo se convierte del todo en gas en la habitación. No influye en el recipiente de arriba.",
+        "room": "Tamaño de la habitación",
+        "room_hint": "Un baño pequeño tiene 10 m³; una habitación de 12 m² y 2,5 m de alto, 30 m³. Se calcula sin ventilación.",
+        "melts_tile": "Se derrite a",
+        "boils_tile": "Hierve a",
+        "sublimes_tile": "Pasa a gas a",
+        "own_tile": "Presión de vapor a esta temperatura",
+        "gas_tile": "Gas del hielo a 20 °C",
+        "gas_note": "{{times}} veces el espacio del hielo",
+        "share_tile": "Parte del aire de la habitación, sin ventilar",
+        "status": {
+          "solid_low": "Todo es hielo. A esta presión pasa directamente a gas a {{at}} °C.",
+          "solid_high": "Todo es hielo. A esta presión se derrite a {{at}} °C.",
+          "subliming": "El hielo se convierte en gas, sin charco. Mientras quede hielo, sigue a {{at}} °C.",
+          "melting": "El hielo se derrite. Mientras quede hielo, sigue a {{at}} °C.",
+          "liquid": "Todo es líquido. A esta presión hierve a {{at}} °C.",
+          "boiling": "El líquido hierve. Mientras quede, sigue a {{at}} °C.",
+          "gas_low": "Todo es gas. A esta presión no hay líquido a ninguna temperatura.",
+          "gas_high": "Todo es gas. En el camino, a esta presión, fue líquido a partir de {{at}} °C."
+        }
+      },
+      "model": {
+        "intro": "De la superficie del hielo se sueltan moléculas sin cesar, y otras vuelven. En un recipiente cerrado con solo dióxido de carbono ambas se equilibran a cierta presión: la presión de vapor. Cuanto más caliente está el hielo, más alta es. Cuando iguala la presión exterior, ya nada retiene el gas.",
+        "over_ice": "La presión de vapor sobre el hielo, una fórmula de Span y Wagner ajustada a mediciones. Vale hasta el punto triple.",
+        "over_liquid": "La presión de vapor sobre el líquido, del punto triple al punto crítico. Donde alcanza la presión exterior, el líquido hierve.",
+        "melting": "La presión a la que el hielo se derrite a una temperatura dada. Su curva es casi vertical en el diagrama: la presión apenas mueve el punto de fusión.",
+        "numbers": "Las tres curvas se encuentran en el punto triple, a −56,6 °C y 5,18 bar. Solo allí pueden convivir hielo, líquido y gas. Por debajo de esa presión no hay líquido. A 10 bar el hielo se derrite a −56,5 °C y hierve a −40,1 °C.",
+        "room_intro": "Un kilogramo de hielo, que no llena ni dos tercios de litro, se convierte en la habitación en unos 547 litros de gas: unas 850 veces más espacio.",
+        "volume": "El espacio del gas, calculado como gas ideal a 20 °C y a la presión del aire.",
+        "share": "La parte del gas en el aire de la habitación si se reparte por igual, no se ventila y por las rendijas sale tanto como entra. 1 kg da un 5,3 % en 10 m³ y un 1,8 % en 30 m³.",
+        "health": "El Instituto Federal Alemán de Evaluación de Riesgos (BfR) escribe: a partir de un 5 % el dióxido de carbono tiene efecto narcótico, y por encima de un 8 a 10 % puede causar la muerte en pocos minutos. Por eso exige siempre ventilación suficiente en recintos cerrados y vehículos, y envases que no sean herméticos. El gas pesa más que el aire; cerca del suelo su parte es mayor que la calculada aquí.",
+        "to_carbondioxide": "El mismo gas también retiene el calor:"
+      },
+      "computed": {
+        "halving": "Para cada presión el programa busca la temperatura a la que la presión de vapor la alcanza. Para ello divide 60 veces por la mitad el intervalo donde debe estar.",
+        "solve": "El punto de fusión sale directamente de la tercera fórmula, despejada la temperatura.",
+        "halt": "En cada cambio la temperatura se detiene, porque el calor se gasta en separar las moléculas. Cuánto dura aquí esa pausa se eligió para la vista, no se calculó.",
+        "left_out": "Se deja fuera cuánto dura un trozo de hielo seco, y el aire. Al aire, el hielo seco desaparece poco a poco también por debajo de −78,5 °C, porque allí casi no vuelve dióxido de carbono; por eso en una corriente de aire está algo más frío. La niebla blanca no es dióxido de carbono, sino agua."
+      },
+      "sweet": {
+        "own": "El hielo seco se vuelve gas antes de estar lo bastante caliente para derretirse. Del hielo salen moléculas con una presión propia, la presión de vapor. A −110 °C es 22 veces menor que la presión del aire; a −78,5 °C, igual. Entonces el aire ya no retiene el gas. El hielo solo podría derretirse 22 grados más arriba.",
+        "press": "Quien aprieta más retiene el gas más tiempo. A partir de 5,18 bar, algo más de cinco veces la presión del aire, el hielo alcanza su punto de fusión antes de evaporarse. Entonces sí hay charco. En una botella cerrada con dióxido de carbono líquido hay 57 bar a 20 °C.",
+        "water": "El hielo de agua no es un caso aparte, solo tiene otro umbral: 6,1 milésimas de bar, 166 veces menos que la presión del aire. Con menos presión, también el hielo de agua se vuelve gas sin mojarse. Que el hielo seco quede seco y el de agua no se debe, pues, a la presión del aire que nos rodea.",
+        "to_pressurecooker": "Que la presión también frena la ebullición se aprovecha en la cocina:",
+        "to_melting": "Lo que hacen las partículas al fundirse algo lo muestra:"
+      },
+      "symbols": {
+        "ps": "presión de vapor sobre el hielo",
+        "T": "temperatura sobre el cero absoluto",
+        "pt": "presión en el punto triple, 5,18 bar",
+        "Tt": "temperatura en el punto triple, 216,592 K",
+        "theta": "distancia al punto triple, como fracción",
+        "ai": "números ajustados, tres pares",
+        "pv": "presión de vapor sobre el líquido",
+        "pc": "presión en el punto crítico, 73,8 bar; por encima ya no hay ebullición",
+        "Tc": "temperatura en el punto crítico, 304,1282 K",
+        "vartheta": "distancia al punto crítico, como fracción",
+        "bi": "números ajustados, cuatro pares",
+        "pm": "presión a la que se derrite el hielo",
+        "x": "distancia por encima del punto triple, como fracción",
+        "ci": "números ajustados, 1955,539 y 2055,4593",
+        "V": "espacio del gas",
+        "m": "masa del hielo",
+        "R": "constante de los gases",
+        "Tr": "temperatura de la habitación, 293,15 K",
+        "M": "masa de un mol de dióxido de carbono, 0,0440098 kg",
+        "p0": "presión del aire",
+        "c": "parte del aire de la habitación",
+        "Vr": "tamaño de la habitación",
+        "Tm": "punto de fusión",
+        "p": "presión sobre el hielo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dryice_ps": "presión de vapor sobre el hielo",
+        "dryice_T": "temperatura sobre el cero absoluto",
+        "dryice_pt": "presión en el punto triple, 5,18 bar",
+        "dryice_pv": "presión de vapor sobre el líquido",
+        "dryice_V": "espacio del gas",
+        "dryice_m": "masa del hielo",
+        "dryice_c": "parte del aire de la habitación",
+        "dryice_Vr": "tamaño de la habitación",
+        "dryice_v": "espacio de un kilogramo de gas",
+        "dryice_ABC": "números ajustados del NIST"
+      },
+      "cases": {
+        "dryice": {
+          "normal": {
+            "title": "Dónde pasa a gas al aire",
+            "setting": "El hielo a la presión del aire, 1,01325 bar.",
+            "reads": "Bedford y otros dan 194,6857 K, con 0,003 K de precisión: −78,46 °C.",
+            "why": "Comprueba la curva sobre el hielo donde se conoce el hielo seco. Se admite la incertidumbre de la medición."
+          },
+          "triple": {
+            "title": "La menor presión con charco",
+            "setting": "El hielo a 5,185 bar.",
+            "reads": "El NIST da 5,185 bar para el punto triple, según Angus y otros.",
+            "why": "Comprueba el umbral con una determinación anterior, de 1976. Se admite un 0,2 %."
+          },
+          "own": {
+            "title": "La presión de vapor del hielo frío",
+            "setting": "El hielo a 180 K, es decir, −93,15 °C.",
+            "reads": "Una fórmula más sencilla, ajustada por el NIST a mediciones de Giauque y Egan de 1937, da 0,274 bar.",
+            "why": "Comprueba la curva muy por debajo de la presión del aire, con otras mediciones. Se admite un 1 %."
+          },
+          "bottle": {
+            "title": "Dónde hierve a 60 atmósferas",
+            "setting": "60,795 bar y 22 °C: todavía líquido, por poco.",
+            "reads": "Una tabla del CRC Handbook da 22,4 °C para 60 atmósferas.",
+            "why": "Comprueba la curva sobre el líquido en su extremo superior. Se admite una milésima, 0,3 K."
+          },
+          "volume": {
+            "title": "El gas de un kilogramo",
+            "setting": "1 kg de hielo se convierte del todo en gas a 20 °C y a la presión del aire.",
+            "reads": "En las tablas del NIST un kilogramo ocupa 0,54367 m³, es decir, 543,67 L.",
+            "why": "Comprueba el cálculo con el gas ideal. El gas real es un 0,5 % más denso; se admite un 1 %."
+          },
+          "room": {
+            "title": "El baño pequeño",
+            "setting": "1 kg de hielo se convierte en gas en una habitación de 10 m³ sin ventilar.",
+            "reads": "Cuanto más pequeña y menos ventilada la habitación, más sube la parte, escribe el BfR. La fórmula da un 5,3 %.",
+            "why": "Comprueba que la parte nunca supera el todo y que, con poco gas, sigue la simple razón de los volúmenes.",
+            "step": "Cuando se añade un poco de gas dV, sale otro tanto de aire mezclado. La parte crece dc = (1 − c)·dV/V_r. Sumado desde cero da c = 1 − e^(−V/V_r)."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "threephase": {
+      "at": {
+        "pylon": "Electricity needs a way there and a way back, so two wires. On the big pylons, though, the wires hang in threes: three, six or twelve. At the very top there is often a thinner one that guards against lightning and brings no electricity to the houses. Where is the way back?",
+        "you": "Here a transformer feeds three houses. Its three windings give 230 V each, every one a third of a cycle later than the last. Begin with six wires, join the three ways back into one, and then leave it out. After that, give the houses different amounts to do."
+      },
+      "view_wires": "At the left the transformer’s three windings, at the right three houses, between them the wires with an arrow for each current",
+      "view_curves": "Above, the three currents and their sum over one cycle; below, the power of the three houses together",
+      "view_chain": "The three currents as arrows, each set on the tip of the last",
+      "scene": {
+        "transformer": "Transformer",
+        "houses": "Houses",
+        "shared": "shared way back",
+        "no_back": "no way back"
+      },
+      "chart": {
+        "currents": "Current in A; thick: all three together",
+        "power": "Power of the three houses together, in kW",
+        "nothing": "No current flows.",
+        "chain_caption": "The currents of your three houses, arrow after arrow. Dashed: the current that closes the gap. The way back carries it.",
+        "curves_caption": "One cycle, 20 ms. The dashed line marks the moment shown above."
+      },
+      "play": {
+        "title": "Save the way back",
+        "hint": "Choose the number of wires and set how much each house draws at 230 V. The picture runs 250 times slower than in the socket.",
+        "alike": "All like the first",
+        "wires": "Wires",
+        "wires_six": "6 wires",
+        "wires_four": "4 wires",
+        "wires_three": "3 wires",
+        "caption": "The arrows show which way and how strongly the current flows now, measured against the strongest wire. The numbers are effective values.",
+        "a_kw": "First house",
+        "b_kw": "Second house",
+        "c_kw": "Third house",
+        "back": "All three currents together",
+        "back_six": "A shared way back would carry this much.",
+        "back_four": "The shared way back carries this much.",
+        "back_three": "Without a way back the currents have no other sum.",
+        "power": "Mean power",
+        "swing": "Power swings by",
+        "swing_note": "up and down",
+        "heat": "Heat in the wires",
+        "heat_note": "against the same houses on six wires alike",
+        "between": "Between two ways there",
+        "between_note": "called 400 V",
+        "status": {
+          "off": "No house draws any current.",
+          "six_alike": "Every current has a way back of its own. Joined, the three ways back would carry nothing.",
+          "four_alike": "The shared way back carries nothing. It can be left out.",
+          "three_alike": "Three wires are enough: every house gets its 230 V.",
+          "six_unlike": "Every current has a way back of its own. Joined, the three ways back would carry {{amps}} A.",
+          "four_unlike": "The shared way back carries {{amps}} A, no more than the strongest way there.",
+          "three_unlike": "Without a way back the voltages drift apart: the houses get {{low}} to {{high}} V.",
+          "three_one": "One house alone stays dark without a way back.",
+          "three_two": "Without a way back the two houses lie in a row: they get {{low}} and {{high}} V."
+        }
+      },
+      "model": {
+        "sum_intro": "Each of the three currents swings to and fro like a wave. The second comes a third of a cycle after the first, the third another third later. Add up three waves of equal size shifted like this, and the result is always nought.",
+        "sum": "At every moment the three swings cancel.",
+        "sum_numbers": "At 4 kW, 17.4 A flow in each wire, 24.6 A at the peak. While they flow out through the first wire, 12.3 A come back through each of the two others at the same moment. So the three ways there are each other’s way back.",
+        "back_intro": "If the houses draw different amounts, something is left over. The shared way back then carries:",
+        "back": "The current in the shared way back, worked out from the three currents. If they are equal, it is nought.",
+        "back_numbers": "With 6, 3 and 1 kW it is 19 A, where the first wire carries 26 A. Here the way back never carries more than the strongest way there. The wires then give off 71 % of the heat that six wires would.",
+        "power_intro": "The power of a single house pulses: twice a cycle it drops to nought. With three houses alike, some fill the gaps of the others, and the sum stays the same at every moment, here 12 kW.",
+        "power": "The power of three houses alike does not depend on time.",
+        "between_intro": "The 400 V come from the shift as well. Measured from one way there to another, the two voltages do not simply subtract, because they do not peak at the same time. What remains is 398 V, and it is called 400.",
+        "between": "The voltage between two ways there is the square root of three times the voltage against the way back.",
+        "history": "In Nikola Tesla’s patent of 1888 six wires still run from the generator to the motor. In 1891 AEG and Maschinenfabrik Oerlikon showed a transmission on three wires in Frankfurt, from the power station at Lauffen.",
+        "others": "What else three-phase current can do, and why the wires carry such high voltage:"
+      },
+      "computed": {
+        "arrows": "No differential equation runs here. The page works out each current as an arrow: its length is the effective value, its direction the shift. Arrows can be added up, and turning them once a cycle gives the current at any moment. A house is a resistance that draws the power set at 230 V.",
+        "shift": "Without the way back the houses hang on one common point that nothing holds. This is the voltage it takes against the transformer. Each house gets the voltage of its winding less this one, worked out as arrows.",
+        "heat": "The heat of a wire grows with the square of the current. The comparison is with the same houses on six wires, all equally thick and equally long.",
+        "left_out": "Left out: the voltage lost in the wires; motors and coils, whose current lags behind the voltage; and electronic power supplies. Their currents are not pure waves, and part of them adds up in the way back instead of cancelling. It can then even carry more than a way there. In reality a device’s resistance also changes with the voltage, and too high a voltage breaks it. The earth wire and fuses are missing: this shows the principle, not an installation."
+      },
+      "symbols": {
+        "phi": "where the swing stands, one cycle is 2π",
+        "IN": "current in the shared way back, effective value",
+        "I": "currents of the three ways there, effective values",
+        "P": "power of all three houses together at one moment",
+        "U": "voltage between a way there and the way back, effective value",
+        "R": "resistance of one house, the same for all",
+        "U12": "voltage between two ways there, effective value",
+        "US": "voltage of the houses’ common point against the transformer, as an arrow",
+        "Uk": "voltages of the three windings, as arrows",
+        "Rk": "resistances of the three houses"
+      },
+      "sweet": {
+        "trick": "Set the three currents end to end as arrows, each turned on by a third of a turn, and three of equal length lead round a triangle back to the start. The sum is nought and the way back is not needed. If their lengths differ, a gap opens, and exactly that current must go through the way back.",
+        "pylon": "So why do the wires hang in threes? Because each of them is also the way back of the two others. With equal loads that saves half the wire and half the heat. On the big lines it works well because very many users hang on each wire, shared out as evenly as possible. In some countries the railways run on single-phase current; their lines need the way back.",
+        "house": "The fourth wire still runs to the house, because there everyone draws when they please. Leave it out at 6, 3 and 1 kW, and the first house gets only 144 V, the second 261 and the third 316. For devices built for 230 V that is too much. A broken way back is therefore a dreaded fault."
+      }
+    },
+    "checks": {
+      "cases": {
+        "threephase": {
+          "alike": {
+            "title": "Three houses alike, an empty way back",
+            "setting": "Four wires, three times 4 kW; the number stands at “All three currents together”.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: with equal loads on all three phases no current flows in the neutral.",
+            "why": "Checks that three currents of 17.4 A each really cancel. At most a rounding remainder is left."
+          },
+          "unlike": {
+            "title": "Three houses that differ",
+            "setting": "Four wires, 6, 3 and 1 kW; the number stands at “All three currents together”.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: the neutral’s current as the root of the three currents’ squares less their products.",
+            "why": "Checks the sum of the arrows against the formula without arrows. 26.1, 13.0 and 4.3 A become 18.95 A. Exactly equal."
+          },
+          "between": {
+            "title": "From 230 to 400 volts",
+            "setting": "Six wires, three times 4 kW; the number stands at “Between two ways there”.",
+            "reads": "Wikipedia, Three-phase electric power: the line-to-line voltage is √3 times the voltage to the neutral.",
+            "why": "Checks the shift by a third of a cycle. Another angle would give another number than 398.4 V. Exactly equal."
+          },
+          "steady": {
+            "title": "Power without a pulse",
+            "setting": "Three wires, three times 4 kW; what is compared is the highest power in the cycle, mean and swing together.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: the total power does not vary with time and is 3U²/R.",
+            "why": "Checks that the power really has no peak. A house of 4 kW has 13.2 Ω, and three together draw 12 kW, at the highest moment too. Exactly equal."
+          },
+          "half": {
+            "title": "Half the heat",
+            "setting": "Three wires, three times 4 kW; the number stands at “Heat in the wires”.",
+            "reads": "Wikipedia (German), Dreiphasenwechselstrom: the same power arrives at the same voltage with half the conductor material.",
+            "why": "Checks the comparison with six wires. 0.5 means 50 %. Exactly equal.",
+            "step": "The source saves half the metal at the same current per cross-section. Three equal wires with equal currents therefore give off half the heat of six."
+          },
+          "missing": {
+            "title": "Without a way back: the third house",
+            "setting": "Three wires, 6, 3 and 1 kW; the number stands at the third house in the picture.",
+            "reads": "Wikipedia, Millman's theorem: the voltage at the common point as the mean of the voltages, weighted by conductance.",
+            "why": "Checks the voltages without a way back. The house with the smallest load gets the most, 316.2 V. Exactly equal.",
+            "step": "A house’s conductance 1/R grows with its power, so the weights are 6, 3 and 1. The common point moves by 92.0 V towards the first winding and by 39.8 V across. What is left for the third house is the distance from there to the tip of its arrow."
+          }
+        }
+      },
+      "symbols": {
+        "threephase_I": "currents of the three ways there",
+        "threephase_IN": "current in the shared way back",
+        "threephase_U": "voltage of one winding",
+        "threephase_U12": "voltage between two ways there",
+        "threephase_P": "power of all three houses together",
+        "threephase_R": "resistance of one house",
+        "threephase_w": "heat of three wires against six",
+        "threephase_I_each": "current in each wire",
+        "threephase_US": "voltage of the houses’ common point, as an arrow",
+        "threephase_Uk": "voltages of the three windings, as arrows",
+        "threephase_Pk": "powers set for the three houses",
+        "threephase_UH": "voltage at the third house"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "crust": {
+      "at": {
+        "dough": "La même pâte, chauffée de deux façons : au four, elle devient un pain à la croûte brune ; dans l’eau bouillante, une boulette pâle. Le pain aussi est resté clair à l’intérieur.",
+        "page": "Coupez le pain en pensée et regardez-le chauffer, sécher et brunir à partir de sa surface. Plongez ensuite la même pâte dans l’eau."
+      },
+      "view_oven": "Coupe d’un demi-pain au four : en haut, la température de la surface au milieu ; en bas, la couleur de la pâte",
+      "view_pot": "Coupe de la même pâte dans l’eau bouillante : en haut, la température de la surface au milieu ; en bas, la couleur",
+      "view_pace": "Graphique : combien de fois plus vite qu’à 100 °C une croûte brunit selon la température ; la courbe monte de plus en plus",
+      "play": {
+        "title": "Cuire au four ou à l’eau",
+        "hint": "Commencez au four et surveillez la ligne des 100 °C. Passez ensuite à l’eau.",
+        "way": "Où va la pâte ?",
+        "ways": {
+          "oven": "Au four",
+          "pot": "Dans l’eau bouillante"
+        },
+        "oven_c": "Température du four",
+        "minutes": "Durée",
+        "water": "Eau pour 100 g de matière sèche",
+        "water_hint": "La pâte à pain de mie dont les valeurs servent ici en avait 58 g ; l’humidité déjà contenue dans la farine est comptée. À 10 g, c’est presque une biscotte.",
+        "caption": "À gauche la surface, à droite le milieu du pain. Gouttes bleues : là, la pâte est encore humide. Le degré de brunissement est calculé ; les teintes sont choisies librement.",
+        "status": {
+          "oven_ready": "La pâte est à 24 °C et va passer {{minutes}} min au four à {{oven}} °C. Où brunira-t-elle ?",
+          "oven_wet": "La surface est encore humide, donc à 100 °C au plus. Il faut d’abord que l’eau s’y évapore.",
+          "oven_crust": "Dehors, la pâte est sèche et dépasse 100 °C : là, elle brunit. Dedans, l’eau la retient à 100 °C au plus.",
+          "oven_through": "La pâte est sèche de part en part. Même son milieu dépasse maintenant 100 °C.",
+          "oven_done": "Après {{minutes}} min : la surface est à {{surface}} °C et brunie à {{brown}} %, {{dry}} mm sont secs. Le milieu est à {{middle}} °C.",
+          "pot_ready": "La pâte est à 24 °C et va passer {{minutes}} min dans l’eau bouillante. Brunira-t-elle ?",
+          "pot_running": "L’eau est à 100 °C. La pâte ne peut pas y devenir plus chaude, et elle ne sèche pas non plus.",
+          "pot_done": "Après {{minutes}} min : la surface est à {{surface}} °C et humide. Selon la formule, elle serait brunie à {{brown}} % ; pour une pâte humide, ce n’est pas mesuré. Le milieu est à {{middle}} °C."
+        },
+        "tiles": {
+          "surface": "Surface",
+          "brown": "Surface brunie",
+          "dry": "Couche sèche",
+          "times": "Brunissement comparé à 100 °C",
+          "middle": "Milieu"
+        }
+      },
+      "scene": {
+        "axis_y": "Température en °C",
+        "axis_x": "Profondeur sous la surface en mm",
+        "oven": "Four : {{celsius}} °C",
+        "boils": "L’eau bout : 100 °C",
+        "pot": "Eau bouillante : 100 °C",
+        "dry": "Sec : {{depth}} mm",
+        "wet": "humide"
+      },
+      "pace": {
+        "axis_y": "Nombre de fois la vitesse à 100 °C",
+        "axis_x": "Température en °C",
+        "wet": "pâte humide",
+        "dry": "croûte sèche",
+        "caption": "À quelle vitesse brunit la croûte de pain moulue. On a mesuré de 140 à 250 °C ; en dessous, la courbe est seulement prolongée par la même formule."
+      },
+      "model": {
+        "intro": "Trois choses s’enchaînent : la chaleur entre, l’eau s’évapore, et ce qui est sec et chaud brunit.",
+        "heat": "Le four chauffe la surface par l’air chaud et par rayonnement. Plus elle est déjà chaude, moins il en entre.",
+        "front": "Là où la pâte atteint 100 °C, son eau s’évapore. Cette limite avance vers l’intérieur : d’autant plus vite qu’il y arrive plus de chaleur qui ne continue pas vers l’intérieur, d’autant plus lentement que la pâte est humide.",
+        "water": "L’eau retient la température, car l’évaporer coûte beaucoup de chaleur : 2330 J par gramme, sept fois les 318 J qui la portent de 24 à 100 °C. Tant qu’un endroit est humide, la chaleur y passe dans la vapeur et ne le rend pas plus chaud.",
+        "pot": "Dans l’eau bouillante, la chaleur arrive bien plus vite, mais elle vient d’une chose qui n’est elle-même qu’à 100 °C. La surface reste humide, aucune croûte ne se forme.",
+        "maillard": "Le brun vient surtout de la réaction de Maillard : des sucres et des acides aminés, les briques des protéines, s’unissent en pigments bruns et en de nombreux arômes. En milieu alcalin, elle va plus vite ; c’est pourquoi les bretzels passés à la soude deviennent si foncés.",
+        "meat": "La viande aussi prend ainsi sa croûte. Lors d’essais avec du bœuf dans un jet d’air chaud, la couche brune ne mesurait après 20 min que 0,2 mm à 124 °C, et plus de 1 mm à 210 °C.",
+        "link_apple": "Une pomme brunit même à froid, par un tout autre chemin. Voyez",
+        "link_steam": "Combien de chaleur se cache dans la vapeur, c’est ce que montre"
+      },
+      "computed": {
+        "layers": "On calcule un pain plat, chauffé de la même façon des deux côtés ; la moitié suffit donc : 3 cm de la surface au milieu, en 30 couches de 1 mm, pas à pas toutes les 0,5 s.",
+        "conduct": "Entre les couches, la chaleur va du chaud vers le froid. Une couche se réchauffe s’il y entre plus de chaleur qu’il n’en sort.",
+        "brown": "De ce qui est encore clair, la même part k brunit à chaque seconde. 0 % est la couleur de la pâte, 100 % la plus foncée que connaisse cette formule.",
+        "numbers": "Dans le modèle, après 40 min à 220 °C, la surface est à 172 °C et brunie à 75 %, 8,9 mm sont secs et le milieu est à 79 °C. Dans l’eau bouillante, c’est 100 °C et 10 % dehors, et 70 °C au milieu.",
+        "measured": "Les valeurs de la pâte viennent d’une étude sur le pain de mie. Après 40 min dans des fours de 190 à 230 °C, elle indique des croûtes de 128,5 à 190,2 °C ; le modèle donne de 144 à 182 °C, soit 12 % de plus pour le four le moins chaud et 4 % de moins pour le plus chaud. Des pourcentages du même paragraphe de l’étude ne concordent pas : ils donneraient de 154 à 203 °C. De plus, son pain était plus épais et posé sur une plaque d’aluminium chaude. L’épaisseur de la couche sèche n’a été comparée à aucune mesure.",
+        "fit": "La formule du brunissement a été établie en 1995 sur de la croûte de pain moulue, donc sèche, entre 140 et 250 °C. Elle a été testée sur des échantillons de pain dans des fours à 200 et 250 °C ; selon une synthèse, elle était applicable à 250 °C. Pour des fours moins chauds, les pourcentages ne sont donc qu’indicatifs. Pour une pâte humide à 100 °C, la formule est seulement prolongée ; les 10 % dans l’eau ne sont pas mesurés.",
+        "left_out": "Ne sont pas calculés : la vapeur qui va vers l’intérieur et s’y condense (elle réchauffe plus vite l’intérieur d’un vrai pain), la levée et le retrait, l’eau que la pâte absorbe dans la casserole, le moule, le brûlé, le fait que la croûte sèche conduit la chaleur autrement que la pâte humide (on compte partout avec 0,18 W/(m·K)), ni l’effet de l’eau et de l’acidité sur le brunissement même. L’épaisseur du pain et le transfert de chaleur dans l’eau, 1000 W/(m²·K), sont supposés."
+      },
+      "sweet": {
+        "trick": "Ce qui est sec brunit, car seul ce qui est sec dépasse 100 °C. Et la température compte beaucoup : chaque degré de plus accélère le brunissement.",
+        "arrhenius": "Voici comment la vitesse dépend de la température (loi d’Arrhenius). E dit à quel point : plus E est grande, plus la chaleur accélère la réaction.",
+        "numbers": "Selon cette formule, la croûte brunit à 160 °C à 18 fois la vitesse de 100 °C, et à 200 °C à 79 fois. Pour être à moitié brunie, il lui faut 4,4 h à 100 °C, 15 min à 160 °C et 3,3 min à 200 °C. Une règle courante parle même de deux à trois fois la vitesse pour 10 °C de plus ; cette mesure sur le pain donne moins : 1,5 fois de 150 à 160 °C.",
+        "dry": "C’est pourquoi une pâte plus sèche brunit plus tôt. Dans le modèle, avec seulement 10 g d’eau pour 100 g de matière sèche, la surface est après 20 min au four à 220 °C à 185 °C et brunie à 71 % ; avec 58 g, seulement à 153 °C et à 26 %."
+      },
+      "symbols": {
+        "q": "Chaleur qui entre par la surface",
+        "h": "Transfert de chaleur de l’air, 10",
+        "TO": "Température du four",
+        "TS": "Température de la surface",
+        "eps": "Émissivité, 0,9 : à quel point la surface absorbe le rayonnement",
+        "sigma": "Constante de Stefan-Boltzmann, 5,67·10⁻⁸",
+        "s": "Épaisseur de la couche sèche",
+        "t": "Temps",
+        "q1": "Chaleur qui arrive à la limite",
+        "q2": "Chaleur qui continue vers l’intérieur",
+        "w": "Eau dans un mètre cube de pâte",
+        "L": "Chaleur de vaporisation de l’eau, 2,33·10⁶",
+        "rho": "Masse volumique de la pâte, 402 au début",
+        "c": "Capacité thermique de la pâte, 2489 au début",
+        "T": "Température",
+        "lambda": "Conductivité thermique, 0,18",
+        "x": "Profondeur sous la surface",
+        "B": "Brunissement, de 0 à 1",
+        "k": "Vitesse de brunissement",
+        "k0": "Facteur de tête, 42 000",
+        "E": "Énergie d’activation, 64 151",
+        "R": "Constante des gaz, 8,314"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "crust_q": "Chaleur qui entre par la surface",
+        "crust_h": "Transfert de chaleur de l’air, 10",
+        "crust_TO": "Température du four",
+        "crust_TS": "Température de la surface",
+        "crust_eps": "Émissivité, 0,9 : à quel point la surface absorbe le rayonnement",
+        "crust_sigma": "Constante de Stefan-Boltzmann, 5,67·10⁻⁸",
+        "crust_t": "Temps",
+        "crust_k": "Vitesse de brunissement",
+        "crust_k0": "Facteur de tête, 42 000",
+        "crust_E": "Énergie d’activation, 64 151",
+        "crust_R": "Constante des gaz, 8,314",
+        "crust_T": "Température",
+        "crust_T1": "La température la plus basse, 100 °C",
+        "crust_T2": "La température la plus haute, 200 °C",
+        "crust_thalf": "Temps jusqu’au demi-brunissement",
+        "crust_B": "Brunissement, de 0 à 1",
+        "crust_TM": "Température au milieu",
+        "crust_T0": "Température au début, 24",
+        "crust_A": "Facteur du premier terme, 1,27",
+        "crust_alpha": "Diffusivité thermique, 1,80·10⁻⁷",
+        "crust_d": "De la surface au milieu, 0,03",
+        "crust_mu": "Nombre tiré de μ·tan μ = 167, 1,561"
+      },
+      "cases": {
+        "crust": {
+          "coolest": {
+            "title": "Selon l’étude : croûte à 128,5 °C dans un four à 190 °C",
+            "setting": "Four à 190 °C, 58 g d’eau pour 100 g de matière sèche, 40 min.",
+            "reads": "La température de la surface à la fin.",
+            "why": "Met le modèle à l’épreuve du moins chaud de cinq fours mesurés. C’est là qu’il s’accorde le moins : 12 % trop haut, 15 % sont admis."
+          },
+          "hottest": {
+            "title": "Selon l’étude : croûte à 190,2 °C dans un four à 230 °C",
+            "setting": "Four à 230 °C, 58 g d’eau pour 100 g de matière sèche, 40 min.",
+            "reads": "La température de la surface à la fin.",
+            "why": "Met le modèle à l’épreuve du plus chaud des cinq fours. Ici, il est 4 % trop bas : la croûte mesurée réagit davantage au four que la croûte calculée."
+          },
+          "pace": {
+            "title": "200 °C contre 100 °C : 79 fois la vitesse",
+            "setting": "Four à 220 °C, 58 g d’eau pour 100 g de matière sèche, 40 min.",
+            "reads": "À combien de fois la vitesse de 100 °C la croûte brunit à 200 °C.",
+            "why": "Vérifie la courbe de l’astuce. Elle vaut pour tout réglage du four.",
+            "step": "64 151 / 8,314 · (1/373,15 − 1/473,15) = 4,370. e puissance 4,370 = 79,1."
+          },
+          "half": {
+            "title": "À moitié brunie à 160 °C : après 15 min",
+            "setting": "Four à 220 °C, 58 g d’eau pour 100 g de matière sèche, 40 min.",
+            "reads": "Combien de temps met une croûte à 160 °C pour être à moitié brunie.",
+            "why": "Vérifie, par un calcul à la main, le temps jusqu’à mi-brunissement donné dans l’astuce.",
+            "step": "k = 42 000 · e^(−64 151 / (8,314 · 433,15)) = 7,71·10⁻⁴ 1/s. 0,693 / k = 899 s = 15,0 min."
+          },
+          "pot": {
+            "title": "Dans l’eau bouillante : brunie à 10 %",
+            "setting": "Eau bouillante, 58 g d’eau pour 100 g de matière sèche, 40 min.",
+            "reads": "Où en est le brunissement de la surface selon la formule, de 0 à 1.",
+            "why": "Vérifie combien 100 °C font peu d’effet. À la main, la surface est à 100 °C dès le début ; sur la page, elle doit d’abord chauffer, d’où 4 % de moins.",
+            "step": "k = 42 000 · e^(−64 151 / (8,314 · 373,15)) = 4,394·10⁻⁵ 1/s. Fois 2400 s : 0,1055. 1 − e^(−0,1055) = 0,100."
+          },
+          "middle": {
+            "title": "Le milieu dans l’eau : 70 °C après 40 min",
+            "setting": "Eau bouillante, 58 g d’eau pour 100 g de matière sèche, 40 min.",
+            "reads": "La température au milieu.",
+            "why": "Vérifie la conduction de la chaleur sans évaporation d’après la solution connue pour une plaque. La page calcule par couches, la solution non ; 2 ‰ sont admis.",
+            "step": "1000 · 0,03 / 0,18 = 167 ; 1000 W/(m²·K) est le transfert de chaleur supposé de l’eau bouillante. μ·tan μ = 167 donne μ = 1,561, A = 1,273. α = 0,18 / (402 · 2489) = 1,80·10⁻⁷ m²/s, α·t/d² = 0,480. 1,273 · e^(−2,438 · 0,480) = 0,395. 100 − 76 · 0,395 = 70,0 °C."
+          }
+        }
+      }
+    }
+  }
+}

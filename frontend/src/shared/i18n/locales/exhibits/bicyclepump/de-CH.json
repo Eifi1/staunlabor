@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "bicyclepump": {
+      "at": {
+        "pump": "Eine Velopumpe steht neben einem Reifen. Wer kräftig pumpt, spürt nach einer Weile, dass die Pumpe warm wird.",
+        "play": "Hier ist die Pumpe aufgeschnitten. Derselbe Hub läuft immer wieder ab, in einen Reifen mit dem Druck, den Sie wählen: rasch oder ganz langsam."
+      },
+      "view_pump": "Eine Velopumpe im Schnitt, durch einen Schlauch mit einem Reifen verbunden",
+      "view_force": "Die Kraft der Hand über dem Weg des Kolbens, rasch und ganz langsam",
+      "view_heat": "Die Temperatur der Luft am Ende eines Hubs über dem Druck im Reifen",
+      "play": {
+        "title": "Drücken Sie den Kolben hinunter",
+        "hint": "Erhöhen Sie den Druck im Reifen und lesen Sie die Temperatur der Luft ab. Wählen Sie danach «ganz langsam».",
+        "manner": "Wie gepumpt wird",
+        "quick": "rasch",
+        "slow": "ganz langsam",
+        "caption": "Nicht im Massstab. Je kräftiger das Orange, desto heisser die Luft. Die Punkte stehen für die Luft eines Hubs. Der Druck im Reifen bleibt hier von Hub zu Hub gleich.",
+        "bar": "Überdruck im Reifen",
+        "bar_hint": "Was das Manometer zeigt: wie viel höher der Druck im Reifen ist als in der Luft draussen.",
+        "tyre": "Luftraum des Reifens",
+        "tyre_hint": "Ein 28 mm breiter Reifen auf einer Felge von 622 mm fasst etwa 1.3 L, ein 57 mm breiter etwa 5.4 L.",
+        "bore": "Durchmesser der Pumpe",
+        "bore_hint": "Innen gemessen.",
+        "stroke": "Länge des Hubs",
+        "hot_tile": "Luft am Ende des Hubs",
+        "force_tile": "Kraft der Hand am Ende",
+        "air_tile": "Luft für einen Hub",
+        "strokes_tile": "Hübe, vom platten Reifen an",
+        "total_tile": "Arbeit für alle diese Hübe",
+        "metal_tile": "Erwärmung von 100 g Metall dadurch, höchstens",
+        "status": {
+          "quick": "Rasch gepumpt kommt die Luft mit {{celsius}} °C in den Reifen. Dieser Hub kostet die Hand {{work}}, ganz langsam wären es {{other}}.",
+          "slow": "Ganz langsam gepumpt bleibt die Luft bei {{celsius}} °C. Dieser Hub kostet die Hand {{work}}, rasch wären es {{other}}."
+        }
+      },
+      "drawn": {
+        "air": "Luft in der Pumpe: {{celsius}} °C",
+        "pressure": "Überdruck in der Pumpe: {{bar}} bar",
+        "push": "Die Hand drückt mit {{force}} N",
+        "shut": "Ventil zu, die Luft wird dichter",
+        "open": "Ventil offen, Luft geht hinüber",
+        "draws": "Kolben hoch, frische Luft kommt",
+        "tyre": "Reifen"
+      },
+      "chart": {
+        "way": "Weg des Kolbens (cm)",
+        "force": "Kraft der Hand (N)",
+        "quick": "rasch: {{work}}",
+        "slow": "ganz langsam: {{work}}",
+        "force_caption": "Die Fläche unter der Linie ist die Arbeit der Hand. Wo die Linie abknickt, geht das Ventil auf; von da an bleibt die Kraft gleich.",
+        "bar": "Überdruck im Reifen (bar)",
+        "celsius": "Luft am Ende des Hubs (°C)",
+        "quick_line": "rasch, ohne Wärmeverlust",
+        "slow_line": "ganz langsam",
+        "heat_caption": "So heiss wird die Luft im Modell, je nach Druck im Reifen. Der Punkt ist Ihre Einstellung von oben."
+      },
+      "model": {
+        "intro": "Der Kolben drückt die Luft in der Pumpe zusammen. Die Hand leistet dabei Arbeit, und diese Energie steckt danach in der Luft: Sie wird heiss. Das Modell kennt zwei Grenzfälle. Im ersten geht der Hub so rasch, dass die Luft keine Wärme abgeben kann.",
+        "heat": "Die Temperatur der Luft hängt nur davon ab, wievielmal so hoch der Druck wird. Gerechnet wird mit absoluten Temperaturen und Drücken. Bei 6 bar Überdruck ist der Druck 6.9-mal so hoch wie draussen, und aus 20 °C werden 236 °C.",
+        "valve": "Ist der Druck in der Pumpe so hoch wie im Reifen, geht das Ventil auf. Beim raschen Hub vom Start hat der Kolben dann schon 75 % seines Wegs hinter sich. Auf dem Rest schiebt er die heisse Luft in den Reifen.",
+        "quick": "Die Arbeit der Hand bei einem raschen Hub: zusammendrücken und hinüberschieben. Die Luft draussen hilft mit, weil sie von oben auf den Kolben drückt; ihr Anteil ist abgezogen.",
+        "slow": "Im zweiten Grenzfall geht der Hub so langsam, dass die Luft immer so kühl bleibt wie die Pumpe. Dann kostet er weniger Arbeit: beim Start 28.9 J statt 38.5 J. Diese Arbeit geht ganz als Wärme in die Pumpe.",
+        "between": "Ein wirklicher Hub liegt dazwischen. Ein Teil der Wärme geht mit der Luft in den Reifen, ein Teil bleibt im Metall. Wie gross die Teile sind, sagt dieses Modell nicht."
+      },
+      "computed": {
+        "intro": "Der Reifen hat hier von Anfang an sein ganzes Volumen, nur noch keinen Überdruck. Vor jedem Hub, so nimmt das Modell an, ist seine Luft wieder auf 20 °C abgekühlt.",
+        "strokes": "Die Zahl der Hübe. Jeder bringt gleich viel Luft: eine Pumpe voll, mit dem Druck von draussen. Bei der Einstellung vom Start braucht es 53.",
+        "total": "Die Arbeit aller Hübe zusammen. Die ersten gehen leicht, die letzten schwer; das Integral zählt alle zusammen. Rasch gepumpt kostet der Reifen vom Start 1225 J.",
+        "metal": "Um so viel würden 100 g Aluminium wärmer, wenn diese ganze Arbeit als Wärme darin bliebe. Mehr kann das Zusammendrücken die Pumpe im Ganzen nicht erwärmen. Die 100 g sind angenommen.",
+        "left_out": "Weggelassen sind: die Reibung des Kolbens, die eine Pumpe ebenfalls wärmt, die Luft, die unten im Rohr und im Schlauch zurückbleibt, Ventile, die selbst Druck zum Öffnen brauchen, und ein Reifen, der sich dehnt."
+      },
+      "sweet": {
+        "answer": "Weil die Hand die Luft zusammendrückt. Ihre Arbeit macht die Luft heiss, und ein Teil dieser Wärme geht ins Metall der Pumpe. Dazu kommt die Reibung des Kolbens, die hier nicht gerechnet ist.",
+        "metal": "Warum wird die Pumpe nur warm, wenn die Luft im Modell 236 °C erreicht? In einem Hub vom Start stecken bloss 0.18 g Luft. 100 g Aluminium nehmen für jedes Grad rund 500-mal so viel Wärme auf. Bliebe die Arbeit der ganzen Füllung im Metall, würde es um 14 °C wärmer. Unten, wo die Luft am heissesten ist, kann es mehr sein.",
+        "alone": "Der Kniff: Wie heiss die Luft bei einem raschen Hub wird, hängt nur vom Druck ab. Die Grösse der Pumpe und die des Reifens ändern daran nichts. Eine schmale Pumpe drückt sich leichter, braucht aber mehr Hübe, und die Arbeit ist im Modell am Ende dieselbe.",
+        "later": "Rasch gepumpt kommt warme Luft in den Reifen. Kühlt sie ab, sinkt der Druck. Wäre die Luft in einem Reifen von 6 bar noch 10 °C wärmer als draussen, zeigte das Manometer 0.24 bar mehr als nach dem Abkühlen.",
+        "kept": "Die Grenze davon: Behielte der Reifen von Anfang an alle Wärme der raschen Hübe, stünde er gleich nach dem Pumpen unter diesem absoluten Druck.",
+        "limit": "Ein Reifen, der abgekühlt {{bar}} bar zeigt, zeigte dann zuerst {{kept}} bar. So weit kommt kein wirklicher Reifen: Er gibt schon während des Pumpens Wärme ab.",
+        "piston": "Wie weit man Luft zusammendrücken muss, bis Baumwolle Feuer fängt, zeigt:",
+        "tyre": "Was der Druck im Reifen mit seiner Fläche auf der Strasse zu tun hat, zeigt:"
+      },
+      "symbols": {
+        "T": "die absolute Temperatur der Luft am Ende des Hubs",
+        "T0": "die absolute Temperatur draussen",
+        "p": "der absolute Druck im Reifen",
+        "p0": "der absolute Druck draussen",
+        "V0": "das Volumen eines Hubs",
+        "V": "der Luftraum des Reifens",
+        "N": "die Zahl der Hübe",
+        "pmax": "der absolute Druck des Reifens, der alle Wärme behielte",
+        "W1": "die Arbeit der Hand bei einem raschen Hub",
+        "W2": "die Arbeit der Hand bei einem ganz langsamen Hub",
+        "WN": "die Arbeit der Hand für alle Hübe",
+        "Wp": "die Arbeit eines Hubs, wenn der Reifen gerade diesen Druck hat",
+        "pp": "der absolute Druck im Reifen während des Füllens",
+        "dT": "die Erwärmung des Metalls",
+        "m": "die Masse des Metalls",
+        "c": "die spezifische Wärmekapazität von Aluminium"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bicyclepump_T": "die absolute Temperatur der Luft am Ende des Hubs",
+        "bicyclepump_T0": "die absolute Temperatur draussen",
+        "bicyclepump_p": "der absolute Druck im Reifen",
+        "bicyclepump_p0": "der absolute Druck draussen",
+        "bicyclepump_V0": "das Volumen eines Hubs",
+        "bicyclepump_V": "der Luftraum des Reifens",
+        "bicyclepump_N": "die Zahl der Hübe",
+        "bicyclepump_pmax": "der absolute Druck des Reifens, der alle Wärme behielte",
+        "bicyclepump_W": "die Arbeit der Hand bei einem raschen Hub",
+        "bicyclepump_F": "die Kraft der Hand am Ende des Hubs",
+        "bicyclepump_d": "der Durchmesser der Pumpe"
+      },
+      "cases": {
+        "bicyclepump": {
+          "sixth": {
+            "title": "Auf ein Sechstel zusammengedrückt: 600 K",
+            "setting": "Rascher Hub bei 11.4 bar Überdruck. So hoch steigt der Druck, wenn Luft ohne Wärmeverlust auf ein Sechstel ihres Volumens gedrückt wird.",
+            "reads": "Die absolute Temperatur der Luft am Ende des Hubs.",
+            "why": "Prüft die Erwärmung an einem Rechenbeispiel aus einem Lehrbuch, dem Zylinder eines Automotors. Das Buch beginnt bei 293 K, die Seite bei 293.15 K."
+          },
+          "strokes": {
+            "title": "Ein Reifen so gross wie 100 Pumpen: 200 Hübe",
+            "setting": "Pumpe 15 mm weit, Hub 10 cm; der Reifen fasst 1.77 L, hundertmal so viel. Überdruck 2.03 bar, das sind 2 atm.",
+            "reads": "Die Zahl der Hübe, vom platten Reifen an.",
+            "why": "Prüft das Zählen der Hübe. Zwei Atmosphären Überdruck heisst: noch zweimal ein Reifen voll Luft, also 200 Pumpen voll."
+          },
+          "kept": {
+            "title": "Ein Reifen, der alle Wärme behält: 4.65 atm",
+            "setting": "Rasche Hübe bis 2.03 bar Überdruck, absolut also 3 atm nach dem Abkühlen.",
+            "reads": "Der absolute Druck gleich nach dem Pumpen, wenn der Reifen alle Wärme behielte.",
+            "why": "Prüft die Grenze für den warmen Reifen am Beispiel aus der Quelle. Ungerundet sind es 4.656 atm."
+          },
+          "work": {
+            "title": "Ein Hub bei 3 atm: 19.3 J",
+            "setting": "Pumpe 25 mm weit, Hub 30 cm, Überdruck 2.03 bar, rasch gepumpt.",
+            "reads": "Die Arbeit der Hand für diesen Hub.",
+            "why": "Prüft die Arbeit samt dem Anteil, den die Luft draussen übernimmt.",
+            "step": "Die Quelle gibt die ganze Arbeit an der Luft: das 2.29-Fache von p₀V₀. Einmal p₀V₀ davon leistet die Luft draussen, die auf den Kolben drückt. Der Hand bleibt das 1.29-Fache. p₀V₀ ist hier 14.9 J, das gibt 19.3 J."
+          },
+          "push": {
+            "title": "Die Kraft bei 2.4 bar: 118 N",
+            "setting": "Pumpe 25 mm weit, Überdruck 2.4 bar.",
+            "reads": "Die Kraft der Hand am Ende des Hubs.",
+            "why": "Prüft Fläche und Einheiten an der Pumpe aus einem Lehrbuch.",
+            "step": "Der Kolben ist 4.91 cm² gross. Auf jeden Quadratzentimeter drückt die Luft bei 2.4 bar mit 24 N mehr als die Luft draussen. Das gibt 118 N."
+          }
+        }
+      }
+    }
+  }
+}

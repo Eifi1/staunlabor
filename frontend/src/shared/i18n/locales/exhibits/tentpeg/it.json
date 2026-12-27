@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "tentpeg": {
+      "at": {
+        "line": "Un tirante scende obliquo dal bordo di una tenda fino a un picchetto piantato nel terreno. Il vento spinge via la tenda e il tirante la trattiene.",
+        "play": "Lei pianta il picchetto più vicino alla tenda o più lontano, lo inclina e lascia crescere il vento finché il picchetto cede."
+      },
+      "view_scene": "Il bordo della tenda con il palo, il tirante e il picchetto nel terreno, il vento come freccia",
+      "view_chart": "Trazione del tirante e tenuta del picchetto secondo la pendenza del tirante",
+      "view_forces": "La trazione sul picchetto, scomposta in una parte lungo il picchetto e una di traverso",
+      "view_lean": "Tenuta del picchetto secondo la sua inclinazione, nel modello e in un manuale",
+      "play": {
+        "title": "Tenga ferma la tenda",
+        "hint": "Faccia crescere il vento finché il picchetto cede. Poi abbassi il tirante e guardi se tiene di nuovo.",
+        "until": "Vento finché cede",
+        "square": "Metti ad angolo retto",
+        "caption": "La freccia è il vento. Gli angoli sono giusti, il picchetto è disegnato troppo grande. Quando cede, sporge in parte dal terreno; tratteggiato, dov’era prima.",
+        "slope": "Pendenza del tirante",
+        "slope_hint": "Misurata rispetto al suolo. Con il picchetto più lontano dalla tenda il tirante è più basso.",
+        "lean": "Inclinazione del picchetto",
+        "lean_hint": "Zero è dritto. Con valori positivi la testa si allontana dalla tenda, con valori negativi si avvicina.",
+        "wind": "Vento su questo tirante",
+        "wind_hint": "La forza orizzontale che questo solo tirante deve reggere. 10 N sono all’incirca il peso di un chilogrammo.",
+        "ground": "Terreno",
+        "loam": "Franco",
+        "sand": "Sabbioso",
+        "size": "Lunghezza del picchetto",
+        "long": "23 cm",
+        "short": "15 cm",
+        "pull": "Trazione del tirante",
+        "hold": "Tenuta del picchetto",
+        "most": "Regge vento fino a",
+        "lift": "Trazione verso l’alto",
+        "reach": "Distanza per metro di palo",
+        "best": "Inclinazione migliore nel modello",
+        "status": {
+          "calm": "Niente vento: il tirante non tira.",
+          "holds": "Il tirante tira con {{pull}}. Il picchetto regge fino a {{hold}}: resta al suo posto.",
+          "limit": "Il tirante tira con {{pull}}. Di più il picchetto non regge.",
+          "gives": "Il tirante tira con {{pull}}. Il picchetto regge solo {{hold}}: cede."
+        }
+      },
+      "scene": {
+        "forces": "Il tirante tira {{pull}}, il picchetto regge {{hold}}",
+        "line": "Tirante {{angle}}",
+        "peg": "Picchetto {{angle}}",
+        "whole": "Trazione del tirante: {{force}}",
+        "across": "Di traverso al picchetto: {{force}}",
+        "out": "Lungo il picchetto, fuori dal terreno: {{force}}",
+        "in": "Lungo il picchetto, dentro il terreno: {{force}}"
+      },
+      "chart": {
+        "hold": "Tenuta del picchetto (N)",
+        "pull": "Trazione del tirante (N)",
+        "slope": "Pendenza del tirante (°)",
+        "caption": "Per il suo vento e il suo picchetto. Dove la linea tratteggiata sta sopra quella continua, il picchetto cede. I punti mostrano il suo tirante.",
+        "model": "Modello, il suo picchetto",
+        "measured": "Manuale, picchetti d’acciaio di 0,9 m",
+        "lean": "Inclinazione del picchetto (°)"
+      },
+      "model": {
+        "intro": "Un tirante tira solo lungo sé stesso. Contro il vento serve soltanto la parte orizzontale. Più il tirante è ripido, più piccola è questa parte e più forte deve tirare in tutto.",
+        "pull": "La trazione è la forza del vento divisa per il coseno della pendenza. Con 40 N di vento sono 46 N con un tirante a 30 gradi e 80 N con uno a 60 gradi.",
+        "parts_intro": "Sul picchetto la trazione agisce in due modi insieme: lo sfila per il lungo e lo spinge di lato attraverso il terreno.",
+        "caption": "Il suo tirante e il suo picchetto. Le frecce mostrano come si divide la trazione. La loro lunghezza è la parte del totale, non il valore in newton.",
+        "parts": "Conta di quanto il picchetto si scosta dall’angolo retto con il tirante. Se è ad angolo retto, nulla lo sfila più per il lungo.",
+        "measured": "Il terreno resiste ai due in modo molto diverso. Ryan Jordan lo ha misurato con picchetti dritti: nel terreno franco 54 N hanno sfilato quello lungo, di lato ne sono serviti 243 N. In tutti e quattro i casi, due lunghezze in due terreni, di lato è servita una forza da 2,4 a 4,5 volte maggiore.",
+        "twice": "Così, con il picchetto dritto, il tirante basso vince due volte: tira meno e tira di più di lato. Nel modello il picchetto lungo nel terreno franco regge 31 N di vento con un tirante a 60 gradi e 88 N con uno a 30 gradi."
+      },
+      "computed": {
+        "intro": "La trazione agisce insieme per il lungo e di lato. L’effetto comune si stima con un’approssimazione proposta da Meyerhof per pali caricati di sbieco. Il picchetto cede appena:",
+        "both": "Ogni parte della trazione è confrontata con ciò che il picchetto regge solo in quella direzione. I quadrati dei due rapporti danno insieme uno.",
+        "compared": "Negli stessi quattro casi Jordan ha tirato anche a 45 gradi. Queste misure non sono nel modello, che le riproduce con uno scarto dal 2 al 14 per cento. Per le sue medie di sei prove ciascuna indica lui stesso un errore dal 15 al 25 per cento. Per l’inclinazione che regge di più risulta:",
+        "best": "Se il picchetto non avesse alcuna tenuta per il lungo, starebbe meglio esattamente ad angolo retto con il tirante. Poiché un po’ ne ha, e inclinato arriva meno in fondo, nel modello sta un poco più dritto.",
+        "assumed": "Si suppone che il terreno diventi uniformemente più compatto con la profondità. Un picchetto inclinato arriva meno in fondo e perciò regge meno, secondo il coseno della sua inclinazione. Se si inclina oltre l’angolo retto con il tirante, la trazione lo spinge nel terreno; nel modello questo non dà alcun guadagno. L’approssimazione viene da pali premuti nella sabbia. Applicarla a un picchetto che viene tirato è un passo di questa pagina.",
+        "left_out": "Sono tralasciati: raffiche e scossoni, che allentano a poco a poco il picchetto, il terreno bagnato, un tirante fissato sopra il suolo, picchetti che si piegano o di altra forma, e gli altri tiranti della tenda. La pagina non serve a fissare una tenda vera."
+      },
+      "sweet": {
+        "answer": "Nel modello sta meglio quasi ad angolo retto con il tirante, la testa lontano dalla tenda: con un tirante a 45 gradi quello lungo nel terreno franco si inclina di 42 gradi, quello corto nella sabbia di 35. Così quasi nulla lo sfila per il lungo.",
+        "caption": "Tenuta con un tirante a 45 gradi, rispetto al picchetto dritto, che vale 1. Le due curve si contraddicono.",
+        "disagree": "Un manuale dei noleggiatori di tende la vede diversamente. Per picchetti d’acciaio piantati a 0,9 m di profondità indica la stessa tenuta fino a 15 gradi e il 23 per cento in meno a 30 gradi. Lì il modello prevede di più. Forse un picchetto inclinato perde più terreno che lo sostiene di quanto il modello supponga. Un solo numero giusto quindi non c’è, e Jordan scrive lo stesso.",
+        "line": "Sull’angolo del tirante modello e misure vanno nella stessa direzione: più basso è meglio. Il manuale assegna a un tirante a 53 gradi il 15 per cento di tenuta in meno che a 45. In uno studio dei noleggiatori americani i picchetti dritti hanno retto meno a 60 gradi che a 45 in tutti e sette i luoghi mostrati, di solito dal 10 al 50 per cento, nel caso più alto dell’81. Per il picchetto lungo nel terreno franco il modello prevede il 17 per cento, verso il limite basso dei valori tipici.",
+        "washing": "Con un filo del bucato è il contrario: deve portare un peso, e più è piatto, più forte tira."
+      },
+      "symbols": {
+        "T": "la trazione del tirante",
+        "H": "la forza orizzontale del vento su questo tirante",
+        "beta": "la pendenza del tirante rispetto al suolo",
+        "alpha": "l’inclinazione del picchetto rispetto alla verticale, testa lontano dalla tenda",
+        "Ta": "la parte della trazione lungo il picchetto, fuori dal terreno",
+        "Tb": "la parte della trazione di traverso al picchetto",
+        "A": "ciò che sfila per il lungo il picchetto dritto",
+        "B": "ciò che scalza di lato il picchetto dritto",
+        "best": "l’inclinazione a cui il picchetto regge di più nel modello",
+        "a": "l’inverso del quadrato di A",
+        "b": "l’inverso del quadrato di B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tentpeg": {
+          "pull": {
+            "title": "Tirante ripido: doppia trazione",
+            "setting": "30 N di vento, tirante a 60 gradi.",
+            "reads": "La trazione del tirante.",
+            "why": "Verifica che un tirante ripido tiri di più e non di meno.",
+            "step": "La parte orizzontale di una forza è la forza per il coseno del suo angolo. Deve essere pari al vento. Il coseno di 60 gradi è un mezzo, quindi la trazione è doppia: 60 N."
+          },
+          "loam_long": {
+            "title": "Picchetto lungo, terreno franco: 72,5 N",
+            "setting": "Picchetto dritto di 23 cm nel terreno franco, tirante a 45 gradi.",
+            "reads": "La trazione a cui il picchetto cede.",
+            "why": "Verifica il modello su una misura che non contiene. Ottiene 74,9 N. È ammesso il 25 per cento, l’errore più grande che la fonte indica per le sue medie."
+          },
+          "loam_short": {
+            "title": "Picchetto corto, terreno franco: 37,8 N",
+            "setting": "Picchetto dritto di 15 cm nel terreno franco, tirante a 45 gradi.",
+            "reads": "La trazione a cui il picchetto cede.",
+            "why": "La stessa verifica su un altro picchetto. Il modello ottiene 33,2 N; è ammesso di nuovo il 25 per cento."
+          },
+          "sand_long": {
+            "title": "Picchetto lungo nella sabbia: 57,8 N",
+            "setting": "Picchetto dritto di 23 cm nel terreno sabbioso, tirante a 45 gradi.",
+            "reads": "La trazione a cui il picchetto cede.",
+            "why": "La stessa verifica su un altro picchetto. Il modello ottiene 49,9 N; è ammesso di nuovo il 25 per cento."
+          },
+          "steeper": {
+            "title": "Tirante più ripido: 0,85 volte la tenuta",
+            "setting": "Picchetto dritto di 23 cm nel terreno franco. Il tirante sale di 3 m su 2 m.",
+            "reads": "La tenuta divisa per quella a 45 gradi.",
+            "why": "Verifica l’effetto del tirante su un manuale per picchetti molto più grandi. Scrive 53 gradi, ma 3 m su 2 m sono 56 gradi; lì il modello dà 0,86, a 53 gradi 0,89. Perciò è ammesso il 5 per cento."
+          },
+          "square": {
+            "title": "Ad angolo retto con il tirante: 172 N",
+            "setting": "Picchetto di 23 cm nel terreno franco, inclinato di 45 gradi, tirante a 45 gradi.",
+            "reads": "La trazione a cui il picchetto cede.",
+            "why": "Verifica che qui la trazione agisca solo di lato. È una conseguenza delle ipotesi, non una misura.",
+            "step": "Di lato il picchetto dritto regge 54,7 libbre, cioè 243 N. Inclinato di 45 gradi arriva solo a 0,71 volte la profondità. La pagina suppone che la tenuta cali nella stessa misura: a 172 N."
+          }
+        }
+      },
+      "symbols": {
+        "tentpeg_T": "la trazione del tirante",
+        "tentpeg_H": "la forza orizzontale del vento su questo tirante",
+        "tentpeg_beta": "la pendenza del tirante rispetto al suolo",
+        "tentpeg_alpha": "l’inclinazione del picchetto rispetto alla verticale, testa lontano dalla tenda",
+        "tentpeg_A": "ciò che sfila per il lungo il picchetto dritto",
+        "tentpeg_B": "ciò che scalza di lato il picchetto dritto",
+        "tentpeg_P": "la trazione a cui il picchetto cede",
+        "tentpeg_Cl": "la tenuta rispetto a quella a 45 gradi"
+      }
+    }
+  }
+}

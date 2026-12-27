@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "friendsfriends": {
+      "view": "{{people}} ember és {{links}} barátság, mindenkinél a barátai száma",
+      "view_marketville": "Oszlopok 1–7 barátnőre: balra a marketville-i lányok aránya, jobbra a listáikon szereplő nevek aránya",
+      "marketville_axis": "Barátnők száma",
+      "at": {
+        "class": "Nyolc iskolás lány, köztük vonalak: a barátságaik. Minden jelben az áll, hány barátnője van az illetőnek. A nyolcból ötnek kevesebb van, mint a barátnőinek átlagosan, csak kettőnek van több.",
+        "do": "Kössön és bontson barátságokat, vagy váltson át egy egész városra. Eléri-e, hogy a legtöbb embernek több barátja legyen, mint a barátainak?"
+      },
+      "nets": {
+        "eight": "Nyolc lány",
+        "star": "Csillag",
+        "six": "Hat ember",
+        "town": "Város"
+      },
+      "play": {
+        "title": "Kinek van több barátja?",
+        "hint": "Koppintson egymás után két emberre, és változtassa meg a barátságukat. Indítás után újra meg újra kisorsolunk valakit, és mellé valakit a baráti köréből.",
+        "caption": "Kerek jel: kevesebb barát, mint a saját barátoknál átlagosan. Szögletes: több. Szaggatott szegély: ugyanannyi vagy egy sem. A gyűrű a kiválasztott embert mutatja, a szaggatott gyűrű a másikat.",
+        "net": "Ki kivel",
+        "uneven": "Egyenlőtlenség",
+        "uneven_hint": "0 %-nál mindenki egyformán keresett. Minél nagyobb az érték, annál több barátság jut keveseknek.",
+        "links": "Barátságok",
+        "person": "Kiválasztott ember",
+        "other": "Másik ember",
+        "make": "Barátság kötése",
+        "end": "Barátság bontása",
+        "undo": "Változtatások vissza",
+        "dice": "Másik város"
+      },
+      "status": {
+        "chosen": "A kiválasztott ember barátainak száma: {{own}}, a barátainál átlagosan {{theirs}}.",
+        "nobody": "A kiválasztott embernek nincs barátja.",
+        "crowd": "Összesen {{people}} ember, kevesebb baráttal, mint a barátai: {{fewer}}, többel: {{more}}, ugyanannyival: {{same}}.",
+        "equal": "Akinek van barátja, annak ugyanannyi van. Ezért senki sincs a barátai alatt.",
+        "exception": "Kivétel: itt többen vannak a barátaik fölött, mint alatt.",
+        "alone": "Barát nélkül, nem számítva: {{alone}}."
+      },
+      "figures": {
+        "title": "Barátok átlagosan",
+        "mean": "fejenként",
+        "listed": "nevenként, minden listán",
+        "each": "egy ember barátainál",
+        "drawn_title": "Sorsolás",
+        "drawn": "Húzások",
+        "drawn_people": "A kisorsoltak barátai",
+        "drawn_friends": "A barátaik barátai"
+      },
+      "model": {
+        "intro": "Az emberek jelek, a barátságok vonalak, és minden barátság kölcsönös. Csak az számít, akinek van legalább egy barátja. A gondolatmenet Scott Feld szociológustól való, 1991-ből, és barátságparadoxonnak hívják.",
+        "mean": "Először a szokásos átlag: mindenki egyszer számít.",
+        "listed": "Most mindenki felírja a barátait. Akinek öt barátja van, öt listán szerepel, és ötször számít a maga ötösével, innen a négyzet. Az összes név átlaga ezért magasabb, annál inkább, minél egyenlőtlenebbül oszlanak el a barátságok. A két átlag csak akkor egyenlő, ha mindenkinek ugyanannyi barátja van.",
+        "eight": "A nyolc lánynál 20 név áll a listákon. A megnevezetteknek összesen 60 barátnőjük van, vagyis nevenként 3,0. Lányonként csak 2,5.",
+        "each": "Azt is lehet, hogy előbb minden embernél átlagoljuk a barátait, aztán az összes embert. Minden barátság két törtet ad hozzá, amelyek együtt sosem érnek kevesebbet 2-nél. Így ez az átlag sincs soha a szokásos alatt. A nyolc lánynál 2,99.",
+        "most": "Mindkettő átlagokról szól. Hogy a legtöbb embernek is kevesebb barátja van, mint a barátainak, abból nem következik szükségszerűen, de ez a szokásos eset. A 40 fős városban, ahogy először megjelenik, 34 emberre igaz. Ott fejenként 4,0 barát jut, egy ember barátainál pedig átlagosan 8,2.",
+        "exception": "Maga Feld is adott ellenpéldát: hat embert, akik közül négynek több barátja van, mint a barátainak átlagosan. Az ilyen eseteket gondosan megszerkesztettnek tartotta, nem olyannak, amire az életben számítani kell.",
+        "buswait_link": "Ugyanez a csapda a megállóban, ahol az ember gyakrabban fog ki hosszú követési időt, mint rövidet:",
+        "smallworld_link": "Mire képesek még a barátságok:"
+      },
+      "symbols": {
+        "mu": "barátok fejenként, átlagosan",
+        "x": "az i. ember barátainak száma",
+        "n": "a legalább egy baráttal rendelkező emberek száma",
+        "F": "barátok nevenként minden listán, átlagosan",
+        "sigma": "a barátok számának szórása",
+        "G": "az összes ember átlaga abból, amennyi barátja a barátainak átlagosan van",
+        "ab": "a barátság által összekötött két ember barátainak száma; az összeg minden barátságra vonatkozik"
+      },
+      "computed": {
+        "count": "A böngésző összeírja mindenki barátait, és számol. Hogy valaki a barátai átlaga alatt van-e, azt egész számokkal dönti el, hogy az egyenlőség ne vesszen el a kerekítésben. Közelítés nincs benne.",
+        "town": "A várost sorsoljuk. Mind a 40 ember kap egy súlyt, amely az első helytől az utolsóig csökken, és kezdésnek egy barátot. Aztán a súlyok szerint párokat húzunk, amíg minden barátság el nem kel. Indítás után a böngésző kihúz egy tetszőleges embert, majd egyet a barátai közül, legfeljebb 1000-szer.",
+        "left_out": "Kimarad, hogy miért barátkoznak össze az emberek. Egy ember barátai gyakran egymást is ismerik, és a népszerűek szívesen barátkoznak népszerűekkel. Ez változtat azon, hányan vannak a barátaik alatt. Egyoldalú barátság sincs."
+      },
+      "sweet": {
+        "answer": "Mert akinek sok barátja van, sok baráti körben felbukkan. Akinek 40 barátja van, 40 listán szerepel, akinek egy, az egyen. Az Ön baráti körében ezért túl sok a népszerű ember, és így a kör átlaga többnyire az Ön saját száma fölött van.",
+        "you": "Önről ez semmit sem mond. Az Ön helyében a legtöbben ugyanezt tapasztalnák. De nem mindenkire igaz: akinek nagyon sok barátja van, a barátai fölött áll.",
+        "bars_people": "a lányokból",
+        "bars_names": "a listákon szereplő nevekből",
+        "caption": "Marketville, százalékban. A legalább egy kölcsönös barátsággal rendelkező 146 lány, Feld 1991 alapján.",
+        "marketville": "Feld egy amerikai iskolákról szóló tanulmány adatait vette elő, amelyet James Coleman 1961-ben adott ki. A marketville-i lányok 26 %-ának volt négy vagy több barátnője, de a listákon szereplő nevek 45 %-a az övék volt. Lányonként 2,7 barátnő jutott, nevenként 3,4. Kevesebb barátnője, mint a barátnőinek átlagosan, 80 lánynak volt, több 41-nek, ugyanannyi 25-nek.",
+        "facebook": "2011 májusában megszámolták a Facebookot, akkor 721 millió aktív embert. 92,7 %-uknak kevesebb barátja volt, mint a barátainak átlagosan. Ez nem csak néhány óriáson múlik: 83,6 %-uknak a középső barátjánál is kevesebb volt, ha a barátokat a barátaik száma szerint sorba állítjuk.",
+        "use": "A csapda hasznosítható. Aki jó kapcsolatokkal rendelkező embereket keres, de nem ismeri a hálózatot, kihúz egy tetszőleges embert, és megkéri, nevezzen meg valakit a baráti köréből. Reuven Cohen, Shlomo Havlin és Daniel ben-Avraham 2003-ban azt javasolta, hogy így válasszák ki, kit oltanak be. Számításaik szerint ekkor sokkal kevesebb oltás kellett, mint véletlen választásnál.",
+        "flu": "Nicholas Christakis és James Fowler 2009 végén 744 harvardi hallgatón figyelte az influenzát. Azoknál, akiket barátként neveztek meg, az orvosi diagnózisok becslés szerint 14,7 nappal korábban jöttek, mint a véletlenül kiválasztottaknál. A hallgatók által jelentett tüneteknél csak 3,2 nap volt az előny.",
+        "epidemic_link": "Hogyan terjed az influenza, ha bárki bárkivel találkozhat:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "friendsfriends": {
+          "listed": {
+            "title": "Nyolc lány: nevenként 3,0",
+            "setting": "A nyolc marketville-i lány, változtatás nélkül.",
+            "reads": "A listákon álló összes név átlaga.",
+            "why": "A listák számolását ellenőrzi. Kézzel: 20 név, összesen 60 barátnővel, 60/20 = 3,0."
+          },
+          "each": {
+            "title": "Nyolc lány: baráti körönként 2,99",
+            "setting": "A nyolc marketville-i lány, változtatás nélkül.",
+            "reads": "Minden lánynál a barátnői átlaga, majd ezek átlaga.",
+            "why": "A második átlagot ellenőrzi. Feld útközben kerekít, és 2,99-et ad meg, pontosan 2,9896. A megengedett eltérés 0,1 %."
+          },
+          "fewer": {
+            "title": "Nyolcból öten vannak alatta",
+            "setting": "A nyolc marketville-i lány, változtatás nélkül.",
+            "reads": "Hány lánynak van kevesebb barátnője, mint a barátnőinek átlagosan.",
+            "why": "Az emberenkénti összehasonlítást ellenőrzi. Feldnél Betty, Jane, Pam, Dale és Tina, vagyis 5."
+          },
+          "star": {
+            "title": "Egyvalaki mindenkit ismer: 8,2",
+            "setting": "A csillag: egy ember kilenc baráttal, akik csak őt ismerik.",
+            "reads": "Minden embernél a barátai átlaga, majd ezek átlaga.",
+            "why": "A legszélső esetet ellenőrzi. Kézzel: kilenc embernek olyan barátja van, akinek 9, egynek olyanok, akiknek 1, tehát (81 + 1)/10 = 8,2."
+          },
+          "exception": {
+            "title": "A kivétel: hatból négyen vannak fölötte",
+            "setting": "A hat ember, változtatás nélkül.",
+            "reads": "Hány embernek van több barátja, mint a barátainak átlagosan.",
+            "why": "Azt ellenőrzi, hogy a többségre vonatkozó szabály enged kivételt. Négynek 3 barátja van, a barátaiknak átlagosan 2,67."
+          },
+          "marketville": {
+            "title": "146 lány: nevenként 3,4",
+            "setting": "A marketville-i lányok barátnőik száma szerint, Feld ábrájáról.",
+            "reads": "A listákon álló összes név átlaga.",
+            "why": "A képletet valódi adatokon ellenőrzi. Kézzel: 1302/388 = 3,36, amit Feld 3,4-re kerekít. A megengedett eltérés 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "friendsfriends_x": "az i. ember barátainak száma",
+        "friendsfriends_y": "az i. ember barátainak barátai, átlagosan",
+        "friendsfriends_n": "az emberek száma",
+        "friendsfriends_F": "barátok nevenként minden listán, átlagosan",
+        "friendsfriends_G": "az összes ember átlaga abból, amennyi barátja a barátainak átlagosan van",
+        "friendsfriends_N": "akiknek kevesebb barátjuk van, mint a barátaiknak átlagosan",
+        "friendsfriends_M": "akiknek több barátjuk van, mint a barátaiknak átlagosan",
+        "friendsfriends_k": "a barátnők száma",
+        "friendsfriends_Nk": "a k barátnővel rendelkező lányok száma"
+      }
+    }
+  }
+}

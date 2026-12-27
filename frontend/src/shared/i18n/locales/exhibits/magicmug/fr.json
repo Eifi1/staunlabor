@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "magicmug": {
+      "at": {
+        "mug": "Une tasse sombre dont le revêtement réagit à la chaleur. Versez du thé chaud : le noir disparaît et une image apparaît. À côté, une loupe montre les minuscules capsules dont le revêtement est fait.",
+        "play": "Versez du thé et attendez qu’il soit froid. Prenez ensuite comme revêtement l’encre d’un stylo effaçable. La couleur revient-elle là aussi ?"
+      },
+      "view_mug": "Une tasse avec une boisson ; selon la chaleur, une image se voit à travers son revêtement sombre, et à côté, sous une loupe, quarante capsules colorées ou incolores",
+      "view_loop": "La part colorée selon la température : une ligne pour le réchauffement, une autre plus à gauche pour le refroidissement, et le chemin de la tasse",
+      "view_memory": "Trois revêtements, chacun avec une bande pour le réchauffement et une pour le refroidissement, qui montrent à quelle température ils sont colorés ; une ligne marque la température de la pièce",
+      "drawn": {
+        "seconds": "après {{value}} s",
+        "minutes": "après {{value}} min",
+        "hours": "après {{hours}} h {{minutes}} min",
+        "coloured": "{{value}} % coloré",
+        "wall": "tasse : {{value}} °C",
+        "drink": "boisson : {{value}} °C"
+      },
+      "chart": {
+        "share": "part colorée, %",
+        "temperature": "température du revêtement, °C",
+        "warming": "en se réchauffant",
+        "cooling": "en refroidissant",
+        "room": "pièce {{value}} °C",
+        "loop_caption": "Le point est la tasse en ce moment, la large bande son chemin jusqu’ici. La ligne pointillée marque la température de la pièce.",
+        "memory_caption": "Plus la bande est haute, plus la part colorée est grande. Dans la pièce, l’encre effaçable est colorée à {{cold}} % si elle vient du froid, et à {{hot}} % si elle a été chaude."
+      },
+      "play": {
+        "title": "Versez du thé",
+        "hint": "Au début, l’horloge va comme en réalité, puis de plus en plus vite, jusqu’à ce que quatre heures soient passées. Dès que vous changez quelque chose, tout recommence.",
+        "caption": "Quarante capsules représentent toutes les autres : les cercles pleins sont colorés, les vides incolores. La tasse et l’image sont une esquisse. Au-dessus de la boisson, le modèle ne calcule pas ; le revêtement y reste comme au début.",
+        "coating": "Le revêtement est",
+        "mixture": "Mélange mesuré",
+        "capsules": "Mélange pour le froid",
+        "pen": "Encre effaçable",
+        "before": "Avant, la tasse était",
+        "cold": "au congélateur",
+        "hot": "très chaude",
+        "drink": "Température de la boisson",
+        "drink_hint": "250 g, au moment de verser. Au-dessous de la température de la pièce, c’est une boisson froide.",
+        "room": "Température de la pièce",
+        "room_hint": "La tasse a aussi cette température avant qu’on y verse quelque chose.",
+        "warmest_tile": "Tasse, au plus chaud",
+        "coldest_tile": "Tasse, au plus froid",
+        "clear_tile": "Dernière couleur partie après",
+        "back_tile": "La couleur commence à revenir après",
+        "never": "n’arrive pas ici",
+        "final_tile": "Coloré quand tout est revenu à la température de la pièce",
+        "width_tile": "Écart entre la disparition et le retour",
+        "status": {
+          "start": "On vient de verser : {{share}} % des capsules sont colorées.",
+          "same": "La boisson et la pièce sont à la même température. On en reste à {{share}} % de capsules colorées.",
+          "iced": "La boisson est plus froide que la pièce. En ce moment, {{share}} % des capsules sont colorées.",
+          "dark": "Toutes les capsules sont colorées. On ne voit rien de l’image.",
+          "fading": "Les capsules pâlissent l’une après l’autre : {{share}} % sont encore colorées.",
+          "clear": "Aucune capsule n’est colorée. On voit toute l’image.",
+          "kept": "La tasse n’est plus qu’à {{wall}} °C, et pourtant on voit toute l’image. Si elle venait du froid, elle serait maintenant toute sombre.",
+          "returning": "Les capsules reprennent leur couleur l’une après l’autre : {{share}} % sont colorées.",
+          "holds": "{{share}} % des capsules sont colorées, et pour le moment cela ne change pas."
+        }
+      },
+      "model": {
+        "three": "Comment une couleur peut-elle disparaître ? Le revêtement réunit trois substances : un colorant, un acide faible et un solvant qui ressemble à de la cire. Le colorant n’a de couleur que tant qu’il est lié à l’acide.",
+        "melting": "Tant que le solvant est solide, il laisse les deux ensemble. Quand il fond, il attire l’acide à lui. Dans la molécule du colorant, un cycle se ferme, et le colorant devient incolore. Rien n’est consommé : quand le solvant se fige de nouveau, la couleur revient aussi.",
+        "to_glasses": "Ici, la lumière colore et la chaleur décolore :",
+        "warming": "Dans le modèle, chaque capsule fond à sa propre température. En se réchauffant, cette part est encore colorée. Dans le mélange mesuré, la couleur commence à partir à 22 °C, et à 38 °C il n’en reste rien. En réalité, il pâlit donc déjà alors qu’il est encore solide ; seule la fin coïncide avec la fusion. Dans le modèle, les différentes capsules tiennent lieu de ce passage progressif.",
+        "cooling": "En refroidissant, c’est une autre ligne qui vaut. Dans le mélange mesuré, la couleur revient à partir de 36 °C et elle est complète à 20 °C. Cela tient à la solidification : ce mélange fond à 37,7 °C, mais ne commence à se figer de nouveau qu’à 34,5 °C, le plus fortement à 33,4 °C. La première couleur est apparue peu avant.",
+        "to_heatpack": "Autre chose qui reste liquide bien au-dessous de son point de fusion :",
+        "receipt": "Sur certains tickets de caisse, c’est l’inverse : là, c’est la fusion qui apporte la couleur. L’imprimante chauffe un point, le colorant et l’acide se rejoignent dans la matière fondue, et si elle se fige assez vite, le point reste sombre."
+      },
+      "computed": {
+        "heat": "Dans le modèle, la boisson et la paroi de la tasse ont chacune une seule température. La boisson chauffe la paroi, la paroi cède de la chaleur à la pièce. Avec du thé à 90 °C et une pièce à 20 °C, la paroi est au plus chaud après 96 s, à 70,6 °C.",
+        "to_coffee": "Comment refroidit une tasse de café :",
+        "held": "Entre les deux lignes, chaque capsule reste comme elle était. L’ancienne part continue donc de valoir jusqu’à ce qu’elle touche l’une des lignes.",
+        "straight": "Les quatre températures sont mesurées ; entre elles, le modèle trace des droites. Les vraies courbes sont arrondies : dans le mélange mesuré, la couleur change le plus vite entre 30 et 35 °C environ, quelques degrés sous le point de fusion. Là, le solvant encore solide change sans doute de structure interne. Ailleurs non plus, la couleur et la fusion ne vont pas toujours de pair : un autre mélange a repris sa couleur alors qu’il était encore liquide.",
+        "assumed": "On suppose 250 g de boisson, une paroi de 300 g de porcelaine et 0,5 W/K vers la pièce. À l’intérieur, la boisson touche 0,025 m² avec 500 W/(m²·K), le bas de ce que Wikipédia indique pour l’eau. Nous ne savons pas ce que porte une tasse du commerce ; le mélange mesuré en tient lieu. Pour l’encre effaçable, on suppose qu’elle commence à pâlir à 50 °C.",
+        "left_out": "On laisse de côté le temps que la chaleur met à traverser la paroi. Dans le modèle, toute l’image est là après 8 s ; dans une vidéo sur Wikipédia, il faut environ 20 s pour que la plus grande partie de la tasse soit claire. On laisse aussi de côté l’évaporation, qui refroidit plus vite le thé chaud au début, et le fait que la lumière ultraviolette abîme le colorant avec le temps."
+      },
+      "sweet": {
+        "memory": "L’astuce : la couleur ne part pas et ne revient pas à la même température. Entre les deux, ce qui compte est où la tasse était avant. Si la température de la pièce est au-dessous de cet écart, la couleur revient d’elle-même. Si elle est au milieu, tout reste comme c’est.",
+        "pen": "L’encre effaçable en vit. Selon son fabricant, elle devient invisible au-dessus de 60 °C, et le frottement la chauffe à ce point. Elle ne revient qu’au-dessous de −10 °C, et entièrement vers −20 °C. Dans la pièce, l’écriture reste donc visible, et ce qui est effacé reste invisible.",
+        "capsules": "Les capsules aussi élargissent l’écart. Des chercheurs ont mesuré un mélange à l’air libre et dans des capsules d’environ 9 millièmes de millimètre. Dans les capsules, la plus grande partie ne s’est figée que quelque 20 °C plus bas. Notre tasse calcule avec un mélange mesuré sans capsules. Une vraie tasse à capsules peut donc garder son image plus longtemps que les 56 minutes après lesquelles la couleur commence ici à revenir."
+      },
+      "symbols": {
+        "f_up": "part colorée en se réchauffant",
+        "f_down": "part colorée en refroidissant",
+        "T": "température de la paroi et du revêtement",
+        "T1": "ici la couleur commence à partir",
+        "T2": "ici la dernière couleur est partie",
+        "T3": "ici la couleur commence à revenir",
+        "T4": "ici tout est de nouveau coloré",
+        "Td": "température de la boisson",
+        "Tr": "température de la pièce",
+        "dT": "variation des deux températures par seconde",
+        "C": "chaleur que prennent la boisson et la paroi par degré",
+        "G": "chaleur qui passe de la boisson à la paroi par seconde et par degré d’écart",
+        "K": "chaleur qui va à la pièce par seconde et par degré d’écart",
+        "f": "part colorée maintenant",
+        "f_old": "part colorée avant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magicmug": {
+          "melting": {
+            "title": "Incolore une fois fondu",
+            "setting": "Mélange mesuré, thé à 90 °C, après 9 s.",
+            "reads": "Panák et autres (2017) : le mélange fond à 37,7 °C.",
+            "why": "Vérifie que la dernière couleur disparaît là où le mélange fond. La source ne donne les couleurs qu’au degré près."
+          },
+          "width": {
+            "title": "L’écart dans les capsules",
+            "setting": "Mélange pour le froid.",
+            "reads": "Bašnec et autres (2018) : en microcapsules, l’écart atteint 18 °C.",
+            "why": "Vérifie de combien la disparition et le retour sont éloignés. Le modèle trace des droites entre quatre températures mesurées, les vraies courbes sont arrondies ; c’est pourquoi l’écart au calcul est grand."
+          },
+          "pen": {
+            "title": "Ce qui est effacé le reste",
+            "setting": "Encre effaçable, thé à 90 °C, après quatre heures.",
+            "reads": "Pilot : l’encre devient invisible au-dessus de 60 °C et réapparaît au-dessous de −10 °C.",
+            "why": "Vérifie que l’encre ne revient pas d’elle-même dans la pièce."
+          },
+          "warm_day": {
+            "title": "Une journée très chaude",
+            "setting": "Mélange mesuré, pièce à 30 °C, thé à peine versé.",
+            "reads": "Panák et autres (2017) : la couleur part de 22 à 38 °C.",
+            "why": "Vérifie la part colorée à mi-chemin.",
+            "step": "30 °C est juste au milieu entre 22 et 38 °C. Dans le modèle, les capsules fondent en répartition égale ; la moitié est donc encore colorée. La courbe mesurée est arrondie et se trouve un peu plus haut à 30 °C."
+          },
+          "evening": {
+            "title": "Le thé et la tasse s’égalisent",
+            "setting": "Thé à 90 °C, pièce à 20 °C, après 96 s.",
+            "reads": "Wikipédia : règle des mélanges, eau 4184 J/(kg·K). Engineering ToolBox : porcelaine 1,07 kJ/(kg·K).",
+            "why": "Vérifie jusqu’où la tasse se réchauffe.",
+            "step": "250 g d’eau et 300 g de porcelaine se partagent la chaleur comme si rien n’était perdu. En réalité, la tasse cède déjà de la chaleur à la pièce pendant ce temps ; dans le modèle, elle reste donc un peu plus froide."
+          },
+          "returning": {
+            "title": "Quand la couleur revient",
+            "setting": "Mélange mesuré, thé à 90 °C, après 56 minutes.",
+            "reads": "Wikipédia : loi de refroidissement de Newton. Panák et autres (2017) : couleur à partir de 36 °C.",
+            "why": "Vérifie le refroidissement avec un seul logarithme.",
+            "step": "La boisson et la paroi comptent dès le début comme un seul corps, à leur température commune de 73,6 °C. Il refroidit jusqu’à 36 °C. Dans le modèle, la paroi suit la boisson avec un léger retard, d’où la petite différence."
+          }
+        }
+      },
+      "symbols": {
+        "magicmug_Tclear": "température de la tasse quand la dernière couleur est partie",
+        "magicmug_Tmelt": "point de fusion du mélange",
+        "magicmug_width": "distance des deux lignes à mi-couleur",
+        "magicmug_T1": "ici la couleur commence à partir",
+        "magicmug_T2": "ici la dernière couleur est partie",
+        "magicmug_T3": "ici la couleur commence à revenir",
+        "magicmug_T4": "ici tout est de nouveau coloré",
+        "magicmug_f": "part colorée",
+        "magicmug_Tmax": "température la plus haute de la tasse",
+        "magicmug_T": "température de la tasse",
+        "magicmug_Tm": "température commune de la boisson et de la tasse",
+        "magicmug_Td": "température de la boisson au moment de verser",
+        "magicmug_Tr": "température de la pièce",
+        "magicmug_Cd": "chaleur que prend la boisson par degré : 1046 J/K",
+        "magicmug_Cw": "chaleur que prend la paroi par degré : 321 J/K",
+        "magicmug_K": "chaleur qui va à la pièce par seconde et par degré : 0,5 W/K",
+        "magicmug_t": "temps jusqu’à ce que la couleur commence à revenir"
+      }
+    }
+  }
+}

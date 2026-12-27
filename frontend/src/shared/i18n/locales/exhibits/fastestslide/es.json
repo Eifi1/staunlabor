@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "fastestslide": {
+      "at": {
+        "slide": "Un pequeño bloque se desliza sin rozamiento desde la salida hasta la meta. La meta está 1 m más abajo y 3 m más a la derecha. El camino entre ambas es libre.",
+        "you": "Aquí construye usted el tobogán: mueve cinco esquinas hacia arriba o hacia abajo. Después su bloque compite con otro que baja por el tobogán más rápido de todos. Este aparece con la primera salida."
+      },
+      "view_slide": "Su tobogán con cinco esquinas entre la salida y la meta, el bloque sobre él y, a trazos, el más rápido cuando está visible",
+      "view_price": "Barras: cuánto tiempo cuesta un centímetro más hacia el lado en cada uno de los seis tramos; a trazos, el valor del tobogán más rápido",
+      "view_strobe": "El tobogán recto y el más rápido, con los bloques captados cada décima de segundo",
+      "scene": {
+        "start": "Salida",
+        "finish": "Meta",
+        "own": "su tobogán",
+        "best": "el más rápido",
+        "straight": "el recto"
+      },
+      "play": {
+        "title": "Construya su tobogán",
+        "hint": "Mueva las esquinas numeradas en la imagen o con los controles y empiece la carrera. ¿Cuánto se acerca al más rápido?",
+        "lay_line": "Recto",
+        "lay_arc": "Arco de círculo",
+        "lay_best": "Ponerlo sobre el más rápido",
+        "reveal": "Mostrar el tobogán más rápido",
+        "caption": "Cuatro veces más lento que en la realidad. Los bloques están ampliados.",
+        "corner": "Esquina {{number}}",
+        "corner_hint": "A qué profundidad está la esquina bajo la salida. La meta está 1 m por debajo.",
+        "run": "Meta hacia la derecha",
+        "run_hint": "A partir de 1,6 m, el tobogán más rápido baja más que la meta y vuelve a subir al final.",
+        "clock": "Tiempo desde la salida",
+        "time": "Su tiempo",
+        "best_time": "Tiempo más rápido",
+        "line_time": "Tiempo en el recto",
+        "way": "Su camino",
+        "best_way": "Camino del más rápido",
+        "speed": "Velocidad en la meta",
+        "speed_note": "igual en todos los toboganes",
+        "status": {
+          "straight": "Su bloque tarda {{time}} s, lo mismo que en el tobogán recto. Es un {{more}} % más que en el más rápido ({{best}} s).",
+          "worse": "Su bloque tarda {{time}} s. Hasta el tobogán recto es más rápido, con {{line}} s; el más rápido lo hace en {{best}} s.",
+          "slower": "Su bloque tarda {{time}} s, un {{more}} % más que en el más rápido ({{best}} s).",
+          "near": "Su bloque tarda {{time}} s, solo un {{more}} % más que en el más rápido ({{best}} s). Con cinco esquinas no se llega mucho más cerca."
+        }
+      },
+      "chart": {
+        "best": "en el más rápido",
+        "axis": "Tramo del tobogán, de la salida a la meta",
+        "caption": "Cuántos milisegundos cuesta en cada tramo un centímetro más hacia el lado. Si una barra es mucho más alta que la siguiente, baje la esquina que hay entre las dos. Eso ayuda mientras el tobogán no suba después de esa esquina."
+      },
+      "sweet": {
+        "answer": "El tobogán más rápido cae al principio casi en vertical y luego se curva hacia la horizontal. Así el camino es más largo, con esta meta 3,57 m en vez de 3,16 m. Aun así, el bloque llega en 1,02 s, y por el recto en 1,43 s.",
+        "caption": "Los bloques cada décima de segundo. El punto grande es el lugar tras medio segundo.",
+        "early": "La razón es la velocidad temprana. Tras 0,3 s, ambos bloques apenas han avanzado hacia el lado: 16 cm en el más rápido, 13 cm en el recto. Pero el primero ya está 39 cm más abajo y va tres veces más rápido. De esa ventaja vive el resto del camino. Por eso, en su tobogán, la primera esquina es la que más ayuda: bajarla en el recto de 5 a 20 cm ya ahorra 0,16 s.",
+        "dip": "Con esta meta, el tobogán más rápido baja incluso 24 cm por debajo de ella. El rodeo hacia abajo hace que el bloque vaya más rápido por el camino, y eso ahorra más tiempo del que cuesta el recorrido más largo. En la subida final vuelve a perder esa velocidad: en la meta, todos los bloques van igual de rápido, a 4,43 m/s, porque allí solo cuenta la diferencia de altura."
+      },
+      "model": {
+        "intro": "Ni el rozamiento ni el aire frenan el bloque. Entonces su velocidad solo depende de lo abajo que esté respecto a la salida, no de cómo llegó allí.",
+        "speed": "Velocidad a la profundidad h. La altura que pierde el bloque se convierte en movimiento.",
+        "piece": "Tiempo para un tramo recto del tobogán. En él la velocidad crece de manera uniforme, así que cuenta la media entre la del principio y la del final.",
+        "trade": "¿Dónde debe avanzar el tobogán hacia el lado? El bloque tiene que recorrer 3 m hacia el lado en cualquier caso. La única cuestión es a qué profundidad lo hace, porque abajo va más rápido.",
+        "price": "El precio: cuánto más dura un tramo si llega un poco más hacia el lado y sus extremos conservan su profundidad. En el tobogán recto, un centímetro cuesta 19,2 ms arriba del todo y 2,3 ms en el último tramo. Conviene, pues, ahorrar arriba y gastar abajo. Solo cuando el precio es igual en todas partes ya no ayuda ningún cambio. En el más rápido son 2,0 ms en todas partes.",
+        "light": "Lo mismo para una pista curva. Igual precio en todas partes significa: cuanto más rápido va el bloque, más tendida es la pista. En la salida aún va lento, por eso empieza en vertical. Justo así se curva un rayo de luz que entra en capas cada vez más tenues y se vuelve más rápido en ellas: también él toma el camino más rápido.",
+        "light_link": "Cómo el aire curva los rayos del sol lo muestra",
+        "cycloid": "La pista con el mismo precio en todas partes es una cicloide. Es la curva que dibuja un punto del borde de una rueda que gira rodando, aquí puesta boca abajo.",
+        "history": "Galileo Galilei escribió en 1638 que el camino más rápido era un arco de círculo. Se acercó mucho: en su cuarto de círculo el bloque solo tarda un 1,6 % más de lo necesario. En junio de 1696, Johann Bernoulli planteó el problema a los matemáticos de su época. Él mismo lo resolvió con la ley de la luz. También enviaron soluciones Newton, Leibniz, su hermano Jakob, Tschirnhaus y de l’Hôpital. En su solución llama a la curva braquistócrona, del griego «tiempo más corto».",
+        "race_link": "Cómo compiten unas bolas en seis pistas fijas y por qué en un valle con forma de cicloide todas llegan abajo a la vez lo muestra",
+        "pendulum_link": "Un reloj con la misma curva está en"
+      },
+      "computed": {
+        "own": "Su tobogán consta de seis tramos rectos. El tiempo de cada uno se conoce con exactitud, y la página suma los seis. No hace falta calcular nada paso a paso.",
+        "best": "Para el tobogán más rápido, la página busca cuánto gira la rueda hasta la meta. La línea de arriba no se puede despejar, así que divide el intervalo por la mitad hasta que el número encaja. De ahí sale el tiempo. La rueda gira siempre al mismo ritmo.",
+        "corners": "Las esquinas están más juntas al principio, porque allí el bloque va más lento. Puestas sobre el tobogán más rápido, los tramos rectos hacen el bloque como mucho un 1 % más lento.",
+        "left_out": "No se tienen en cuenta el rozamiento, el aire ni el tamaño del bloque. Va enganchado a la pista como una cuenta y nunca se despega. Las esquinas se imaginan muy ligeramente redondeadas; en una afilada, un bloque de verdad perdería velocidad. Una bola que rueda tarda más en todas partes, por el mismo factor. Con rozamiento, la más rápida sería otra curva. El peso del bloque no importa."
+      },
+      "symbols": {
+        "v": "velocidad del bloque",
+        "g": "aceleración de la caída libre, 9,81",
+        "h": "profundidad bajo la salida",
+        "t": "tiempo para el tramo",
+        "L": "longitud del tramo",
+        "vbar": "velocidad media en el tramo",
+        "v12": "velocidad al principio y al final del tramo",
+        "p": "precio: tiempo por camino hacia el lado; 1 s/m son 10 ms/cm",
+        "dx": "cuánto avanza el tramo hacia el lado",
+        "theta": "ángulo de la pista con la vertical",
+        "vmax": "velocidad donde la pista es horizontal",
+        "x": "camino hacia el lado",
+        "r": "radio de la rueda",
+        "phi": "cuánto ha girado la rueda",
+        "phiz": "cuánto gira la rueda hasta la meta",
+        "D": "camino hacia el lado hasta la meta",
+        "H": "profundidad de la meta, 1",
+        "T": "tiempo hasta la meta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fastestslide": {
+          "level": {
+            "title": "En horizontal a la meta: 0,709 s",
+            "setting": "Meta 1,571 m a la derecha, las esquinas sobre el tobogán más rápido.",
+            "reads": "Huygens: el tiempo es π/2 veces el de una caída libre por el diámetro de la rueda, aquí 1 m.",
+            "why": "Comprueba el tiempo del tobogán más rápido con una meta para la que es sencillo. Allí la rueda da justo media vuelta."
+          },
+          "midway": {
+            "title": "A mitad del tiempo: 28,5 cm hacia el lado",
+            "setting": "Meta 1,571 m a la derecha, tras 0,355 s.",
+            "reads": "La rueda ha dado un cuarto de vuelta; su radio es de 0,5 m.",
+            "why": "Comprueba dónde está el bloque en camino. En la mitad del tiempo no recorre ni una quinta parte del camino hacia el lado."
+          },
+          "way": {
+            "title": "El camino del más rápido: 2 m",
+            "setting": "Meta 1,571 m a la derecha.",
+            "reads": "Un arco entero de la cicloide mide ocho veces el radio de la rueda. Aquí es medio arco.",
+            "why": "Comprueba la longitud que figura bajo la imagen. El tobogán recto mediría 1,86 m."
+          },
+          "galileo": {
+            "title": "El cuarto de círculo de Galileo: 0,592 s",
+            "setting": "Meta 1 m a la derecha, las esquinas sobre el arco de círculo.",
+            "reads": "En el cuarto de círculo, el bloque se mueve como un péndulo de 1 m soltado en horizontal. K vale aquí 1,854.",
+            "why": "Comprueba los seis tramos rectos en un camino redondo. Tardan 0,593 s: un poco más que el arco, como dijo Galileo de los polígonos."
+          },
+          "straight": {
+            "title": "El tobogán recto: 1,428 s",
+            "setting": "Meta 3 m a la derecha, todas las esquinas en la recta.",
+            "reads": "La longitud dividida por la mitad de la velocidad en la meta.",
+            "why": "Comprueba que seis tramos seguidos dan lo mismo que uno.",
+            "step": "En la recta, la velocidad crece de manera uniforme de cero a √(2gH). Su media es la mitad. El camino es √(D² + H²)."
+          },
+          "price": {
+            "title": "El mismo precio en todas partes: 2,03 ms por centímetro",
+            "setting": "Meta 3 m a la derecha, las esquinas sobre el tobogán más rápido.",
+            "reads": "Uno dividido por la mayor velocidad, la que tiene el bloque 1,239 m bajo la salida.",
+            "why": "Comprueba el núcleo de la página en el cuarto tramo. Resultan 2,04 ms, porque un tramo recto corta la curva.",
+            "step": "En un tramo corto, Δx/L es el seno del ángulo con la vertical, así que el precio es sen θ/v. Según Bernoulli, eso es 1/v_max en todas partes. Multiplicado por 10, s/m pasa a ms/cm."
+          }
+        }
+      },
+      "symbols": {
+        "fastestslide_T": "tiempo hasta la meta",
+        "fastestslide_r": "radio de la rueda, 0,5",
+        "fastestslide_H": "profundidad de la meta, 1",
+        "fastestslide_x": "camino hacia el lado",
+        "fastestslide_phi": "cuánto ha girado la rueda",
+        "fastestslide_t": "tiempo desde la salida",
+        "fastestslide_S": "longitud de la pista",
+        "fastestslide_K": "integral elíptica completa de primera especie",
+        "fastestslide_D": "camino hacia el lado hasta la meta",
+        "fastestslide_p": "precio: tiempo por camino hacia el lado",
+        "fastestslide_hmax": "punto más bajo del tobogán más rápido"
+      }
+    }
+  }
+}

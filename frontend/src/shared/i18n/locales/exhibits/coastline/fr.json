@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "coastline": {
+      "view_walk": "À gauche, la côte et les pas du compas tout autour ; à droite, la longueur mesurée pour chaque pas, les deux axes logarithmiques",
+      "view_trick": "Un côté du flocon trois fois, mesuré avec un pas, avec 4 et avec 16 pas",
+      "scene": {
+        "length": "Longueur mesurée en km",
+        "stride": "Pas en km"
+      },
+      "trick": {
+        "sum": "{{n}} × {{km}} = {{total}} km",
+        "caption": "Trois fois le même côté. Chaque pas est trois fois plus court que celui de gauche, mais il en faut quatre fois plus."
+      },
+      "at": {
+        "map": "Une carte de la Grande-Bretagne et un compas à deux pointes. On le règle sur un écart fixe, on le pose sur la côte et on lui en fait faire le tour, pointe après pointe. On compte les pas, fois l’écart : voilà la longueur de la côte.",
+        "try": "Puis on resserre le compas et on recommence. Trouve-t-on la même chose ?"
+      },
+      "play": {
+        "title": "Le tour de l’île au compas",
+        "hint": "Resserrez toujours plus le compas et regardez la longueur. Faites ensuite de même avec le cercle.",
+        "caption": "Les pas du compas sont en couleur. À droite, chaque point représente un tour complet, l’anneau le vôtre. La ligne en tirets est la droite qui passe au mieux par tous les points.",
+        "walk": "Lancer le tour",
+        "halve": "Demi-pas",
+        "shape": "Ce que l’on mesure",
+        "shapes": {
+          "britain": "Grande-Bretagne",
+          "west": "Côte ouest seule",
+          "snowflake": "Flocon",
+          "circle": "Cercle"
+        },
+        "ruler": "Pas du compas",
+        "ruler_hint": "L’écart entre les deux pointes du compas.",
+        "start": "Point de départ",
+        "start_hint": "Où commence le tour, en pour cent des points de la côte. À 0 %, c’est Land’s End, tout au sud-ouest. La côte ouest commence toujours là.",
+        "length_tile": "Longueur mesurée",
+        "steps_tile": "Pas entiers",
+        "rest_tile": "Reste à la fin",
+        "dimension_tile": "Dimension D",
+        "halving_tile": "Longueur gagnée à demi-pas",
+        "status": {
+          "coasts": {
+            "britain": "Grande-Bretagne",
+            "west": "Côte ouest",
+            "snowflake": "Flocon",
+            "circle": "Cercle"
+          },
+          "walking": "{{coast}} : le compas est en route.",
+          "done": "{{coast}} : {{steps}} pas de {{ruler}} km et {{rest}} km de reste font {{length}} km.",
+          "whole": "{{coast}} : {{steps}} pas de {{ruler}} km font {{length}} km."
+        }
+      },
+      "model": {
+        "walk": "Une pointe du compas est posée sur la côte. L’autre se pose au premier endroit plus loin situé exactement à un pas. Ce qui se trouve entre les deux, chaque baie et chaque cap, est sauté.",
+        "sum": "Le nombre de pas fois le pas, plus le reste, trop court à la fin pour un pas entier.",
+        "numbers": "Depuis Land’s End, avec 100 km, il faut 30 pas et il reste 95 km, en tout 3095 km. Avec 50 km, on trouve 3459 km, avec 10 km déjà 5310 km.",
+        "richardson": "Lewis Fry Richardson a mesuré ainsi diverses côtes et frontières et a retrouvé chaque fois la même formule simple. Elle n’a été publiée qu’en 1961, huit ans après sa mort.",
+        "law": "La longueur dépend du pas. Plus D est grand, plus elle augmente quand le pas raccourcit. Pour D = 1, elle ne change pas.",
+        "meaning": "Pour notre carte, D = 1,26 : chaque fois que l’on divise le pas par deux, la côte gagne environ 20 %. En 1967, Benoît Mandelbrot a vu en D une dimension. Une ligne lisse a la dimension 1, une surface 2, une côte découpée se situe entre les deux.",
+        "snowflake": "Pour le flocon de Helge von Koch, D se calcule. On part d’un triangle et on pose une nouvelle pointe sur le tiers central de chaque côté, encore et encore.",
+        "koch": "Si le tour commence à une pointe du triangle (point de départ 0 %), la longueur augmente d’un tiers chaque fois que le pas est divisé par trois. Pour le triangle de 540 km, on a 2160, 2880 et 3840 km avec 180, 60 et 20 km.",
+        "dimension": "Des pas trois fois plus courts, quatre fois plus nombreux : D en découle, quelle que soit la taille du flocon.",
+        "circle": "Pour le cercle de 500 km de diamètre, la croissance s’arrête : 1500 km avec un pas de 250 km, 1571 km avec 10 km, et c’est aussi sa vraie circonférence."
+      },
+      "computed": {
+        "solved": "La carte vient de Natural Earth et se compose de 1076 points reliés par des segments. Pour chaque pas, la page cherche le premier endroit où un cercle autour de la pointe posée coupe la côte. Elle le fait pour onze pas de 10 à 320 km et trace une droite à travers les logarithmes.",
+        "fit": "La pente de la droite des moindres carrés est 1 − D.",
+        "scatter": "Un tour isolé varie. Selon le point de départ, le compas trouve entre 2746 et 3095 km avec 100 km, mais seulement entre 5298 et 5337 avec 10 km. D se situe entre 1,26 et 1,33. Parfois, un pas plus court donne même moins : pour le flocon, 2415 km avec un pas de 40 km, 2880 avec 60. Tout dépend de l’endroit où tombent les pointes.",
+        "left_out": "La carte est précise à environ 1 km. C’est pourquoi la page ne mesure pas plus finement que 10 km. Seule compte l’île principale, sans les nombreuses petites îles. Le flocon de la page n’a que cinq séries de pointes. Les marées, qui déplacent sans cesse la côte, sont également laissées de côté."
+      },
+      "sweet": {
+        "answer": "Il n’existe pas une seule bonne longueur. Il faut toujours préciser avec quelle finesse on a mesuré. Avec un pas de 100 km, notre compas trouve 3095 km, avec 10 km, 5310 km. L’agence cartographique britannique, l’Ordnance Survey, donne 17 819 km pour l’île principale. Si notre droite se prolongeait ainsi, cela correspondrait à des pas de 100 à 350 mètres.",
+        "why": "Un pas plus court suit des baies que le long avait sautées. Dans chaque baie se cachent des baies plus petites. Pour le cercle, c’est différent : vu de près, il est presque droit, et il n’y a plus rien à trouver.",
+        "real": "Ce n’est pas que de la théorie. Pour la frontière entre l’Espagne et le Portugal, Richardson a trouvé dans des publications tantôt 987, tantôt 1214 km. Mais seul le flocon imaginaire s’allonge sans fin. Sur une vraie côte, on ne sait plus, à un moment donné, ce qui est encore la côte : le rocher, le galet, la vague ?",
+        "map_link": "La carte elle-même déforme aussi ce que l’on y mesure :",
+        "ink_link": "Une autre forme dont la dimension est entre la ligne et la surface :"
+      },
+      "symbols": {
+        "L": "longueur mesurée",
+        "G": "pas du compas",
+        "n": "nombre de pas entiers",
+        "r": "reste à la fin, plus court qu’un pas",
+        "F": "valeur fixe pour chaque côte : la longueur que donne la formule pour un pas de 1 km",
+        "D": "dimension de la côte",
+        "s": "côté du triangle de départ du flocon, ici 540 km",
+        "k": "nombre de fois que le pas a été divisé par trois",
+        "Lk": "longueur pour ce pas",
+        "Gk": "pas, divisé k fois par trois",
+        "x": "logarithme du pas numéro i",
+        "y": "logarithme de la longueur trouvée avec lui",
+        "mean": "leurs moyennes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coastline": {
+          "hexagon": {
+            "title": "Six pas autour du cercle",
+            "setting": "Le cercle de 500 km de diamètre, pas de 250 km.",
+            "reads": "Si le pas est aussi long que le rayon, il fait le tour en exactement six fois.",
+            "why": "Vérifie la marche du compas sur une ligne lisse : un hexagone régulier, 1500 km."
+          },
+          "koch": {
+            "title": "Le flocon avec 60 km",
+            "setting": "Le flocon sur un triangle de 540 km, pas de 60 km.",
+            "reads": "Chaque fois que le pas est divisé par trois, la longueur passe aux quatre tiers, ici deux fois.",
+            "why": "Vérifie la marche sur une ligne découpée dont on connaît la longueur : 48 pas, 2880 km."
+          },
+          "dimension": {
+            "title": "La dimension du flocon",
+            "setting": "Le flocon, les onze pas.",
+            "reads": "Des pas trois fois plus courts, quatre fois plus nombreux : cela donne la dimension.",
+            "why": "Vérifie la droite à travers onze mesures : elle donne 1,265, la valeur exacte est 1,262."
+          },
+          "fifty": {
+            "title": "La Grande-Bretagne avec 50 km",
+            "setting": "La Grande-Bretagne depuis Land’s End, pas de 50 km.",
+            "reads": "Le nombre de pas fois le pas.",
+            "why": "Vérifie avec une mesure publiée sur une autre carte : là 70 pas, 3500 km, ici 69 pas et un reste, 3459 km."
+          },
+          "hundred": {
+            "title": "La Grande-Bretagne avec 100 km",
+            "setting": "La Grande-Bretagne depuis Land’s End, pas de 100 km.",
+            "reads": "Le nombre de pas fois le pas.",
+            "why": "Vérifie avec la même source : là 2800 km, ici 3095. Voilà ce que change le point de départ quand les pas sont longs. Depuis la plupart des autres endroits, notre compas trouve lui aussi 2750 à 2870 km."
+          },
+          "west": {
+            "title": "La dimension de la côte ouest",
+            "setting": "La côte ouest de Land’s End à la pointe nord-est, les onze pas.",
+            "reads": "La force avec laquelle la longueur augmente quand le pas raccourcit donne la dimension.",
+            "why": "Vérifie avec la mesure de Richardson : il a trouvé 1,25, notre carte donne 1,30. La source ne dit pas quelle carte ni quels pas il a utilisés."
+          }
+        }
+      },
+      "symbols": {
+        "coastline_L": "longueur de la côte",
+        "coastline_G": "pas du compas",
+        "coastline_n": "nombre de pas",
+        "coastline_D": "dimension de la côte",
+        "coastline_F": "valeur fixe pour chaque côte",
+        "coastline_s": "côté du triangle de départ, 540 km",
+        "coastline_k": "nombre de fois que le pas a été divisé par trois, ici 2",
+        "coastline_R": "rayon du cercle, 250 km"
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "bombtest": {
+      "view_chain": "Zwei waagrechte Bahnen, dazwischen Strahlteiler, rechts zwei Detektoren und ein Photon unterwegs",
+      "view_tally": "Balken: wie die Photonen bisher geendet haben, mit einem Strich beim erwarteten Anteil",
+      "view_efficiency": "Kurven: Anteil der Sensoren, die man findet, ohne dass sie auslösen, bei 2 bis 50 Strahlteilern",
+      "at": {
+        "ways": "Ein einzelnes Photon, die kleinste Portion Licht, trifft auf einen Strahlteiler. Das ist ein Spiegel, der einen Teil des Lichts durchlässt. Dahinter gibt es zwei Bahnen. Ein zweiter Strahlteiler führt sie zusammen, und an den beiden Ausgängen steht je ein Detektor, der bei einem Photon klickt.",
+        "sensor": "Sind beide Bahnen frei, klickt nur der helle Detektor, der dunkle bleibt still. So ist der Aufbau eingestellt. In der unteren Bahn kann aber ein Sensor stehen. Er schluckt jedes Photon, das er findet, und löst dabei aus. Avshalom Elitzur und Lev Vaidman dachten sich 1993 an seiner Stelle eine Bombe.",
+        "guess": "Raten Sie zuerst: Lässt sich herausfinden, ob der Sensor dasteht, ohne dass er auslöst?"
+      },
+      "play": {
+        "title": "Photonen schicken",
+        "hint": "Schauen Sie einigen Photonen zu und schicken Sie dann hundert auf einmal. Nehmen Sie danach den Sensor weg.",
+        "many": "Hundert weitere Photonen",
+        "way": "In der unteren Bahn",
+        "ways": {
+          "sensor": "ein Sensor",
+          "empty": "nichts"
+        },
+        "splitters": "Anzahl Strahlteiler",
+        "splitters_hint": "Je mehr es sind, desto weniger Licht lässt jeder in die andere Bahn. Bei freien Bahnen und ohne Verlust kommt trotzdem jedes Mal alles unten an.",
+        "loss": "Verlust pro Abschnitt",
+        "loss_hint": "So viele Photonen gehen von einem Strahlteiler zum nächsten verloren, etwa an Spiegeln.",
+        "caption": "Die Fläche der Punkte zeigt die Chance, das Photon in dieser Bahn zu finden. Bei mehr als zwei Strahlteilern ist der Weg abgerollt: Das Photon kommt immer wieder am selben Sensor vorbei. Hat er ausgelöst, wird er für das nächste Photon ersetzt.",
+        "tally_caption": "So endeten die Photonen bisher. Der Strich zeigt, welchen Anteil das Modell erwartet.",
+        "dark_tile": "Klick am dunklen Detektor",
+        "swallowed_tile": "Sensor löst aus",
+        "efficiency_tile": "Gefunden, bevor er auslöst",
+        "crossing_tile": "Licht, das ein Strahlteiler in die andere Bahn lässt",
+        "status": {
+          "none": "Noch ist kein Photon am Ziel.",
+          "empty": "Photonen bisher: {{sent}}. Kein Klick am dunklen Detektor, denn beide Bahnen sind frei.",
+          "quiet": "Photonen bisher: {{sent}}. Noch kein Klick am dunklen Detektor.",
+          "found": "Photonen bisher: {{sent}}. Klicks am dunklen Detektor: {{dark}}. Jeder verrät den Sensor, ohne dass er ausgelöst hat."
+        }
+      },
+      "scene": {
+        "sensor": "Sensor",
+        "dark": "dunkler Detektor",
+        "bright": "heller Detektor"
+      },
+      "ends": {
+        "dark": "Klick am dunklen Detektor",
+        "bright": "Klick am hellen Detektor",
+        "swallowed": "Vom Sensor geschluckt",
+        "lost": "Unterwegs verloren"
+      },
+      "trick_chart": {
+        "share": "Gefunden, bevor er auslöst, in %",
+        "splitters": "Anzahl Strahlteiler",
+        "half": "zwei ungleiche: höchstens",
+        "lossless": "ohne Verlust",
+        "loss": "{{loss}} % Verlust",
+        "caption": "Man schickt Photonen, bis der dunkle Detektor klickt oder der Sensor auslöst. Die Kurven zeigen, wie oft der Detektor zuerst kommt. Gestrichelt: die Grenze für nur zwei Strahlteiler, wenn man ihre Durchlässigkeit frei wählt."
+      },
+      "model": {
+        "intro": "Das Modell beschreibt das Photon mit zwei Zahlen, einer für jede Bahn. Ihr Quadrat ist die Chance, es dort zu finden.",
+        "crossing": "So viel Licht lässt ein Strahlteiler in die andere Bahn. Bei zwei Strahlteilern ist es die Hälfte, bei 50 nur 0.1 %.",
+        "empty": "Bei freien Bahnen summieren sich die Strahlteiler: N-mal α gibt 90°. Geht nichts verloren, endet jedes Photon am hellen Detektor.",
+        "dark": "Mit dem Sensor muss das Photon N-mal in der oberen Bahn bleiben und darf auf N−1 Abschnitten nicht verloren gehen. Bei zwei Strahlteilern ohne Verlust ergibt das ein Viertel, bei 20 sind es 88 %.",
+        "swallowed": "Auf jedem Abschnitt kann der Sensor das Photon finden, wenn es bis dahin noch unterwegs ist. Die Chancen aller Abschnitte zählt man zusammen.",
+        "efficiency": "Schickt man Photonen, bis der dunkle Detektor klickt oder der Sensor auslöst, kommt mit dieser Chance der Klick zuerst.",
+        "touch": "Hat das Licht den Sensor wirklich nicht berührt? Geschluckt hat er nichts, sonst hätte kein Detektor geklickt. Ob man das berührungslos nennen darf, ist aber umstritten. Elitzur und Vaidman schrieben selbst, das hänge davon ab, wie man die Quantenphysik deutet. Klar ist: Der Sensor wirkt nur, weil er das Photon aus der unteren Bahn nehmen könnte. Liesse er es unverändert durch, bliebe der dunkle Detektor still.",
+        "history": "1994 prüften Paul Kwiat, Harald Weinfurter, Anton Zeilinger und Thomas Herzog die Idee mit einzelnen Photonen. Statt eines Sensors stand ein kleiner Spiegel im Weg, der zu einem weiteren Detektor führte. Dort landete etwa die Hälfte der Photonen, am dunklen Detektor etwa ein Viertel."
+      },
+      "computed": {
+        "system": "Die Seite rechnet von Strahlteiler zu Strahlteiler und führt die beiden Zahlen mit. Am Anfang ist die obere eins und die untere null.",
+        "step": "Ein Strahlteiler dreht die beiden Zahlen um den Winkel α. Das Minuszeichen sorgt dafür, dass sich Teile auslöschen können.",
+        "sensor": "Danach kommt der Sensor. Die Chance der unteren Bahn wird ihm zugerechnet. Findet er nichts, ist das Photon ganz oben, und die beiden Zahlen stehen wieder auf eins und null. Der Verlust trifft beide Bahnen gleich.",
+        "photons": "Wie ein einzelnes Photon endet, entscheidet eine Zufallszahl. Darum weicht die gezählte Zahl vom erwarteten Anteil ab.",
+        "left_out": "Weggelassen ist, was echte Geräte stört: ungleich lange Bahnen, ungenaue Strahlteiler und Detektoren, die ein Photon verpassen oder ohne Photon klicken. Ein echter dunkler Detektor bleibt nie ganz still. Auch ein Sensor, der etwas Licht durchlässt, fehlt."
+      },
+      "sweet": {
+        "answer": "In diesem Sinn ja: Klickt der dunkle Detektor, steht der Sensor da, denn bei freien Bahnen klickt er nie. Und der Sensor hat das Photon nicht gefunden. Sonst hätte er es geschluckt, und kein Detektor hätte geklickt.",
+        "waves": "Bei freien Bahnen kommt auf beiden etwas zum zweiten Strahlteiler. Am dunklen Ausgang löschen sich die Teile aus, wie Wellenberg und Wellental. Der Sensor nimmt den unteren Teil weg. Dem oberen fehlt dann das Gegenstück, und der dunkle Detektor kann klicken.",
+        "price": "Mit zwei gleichen Strahlteilern hat das einen Preis: Bei der Hälfte der Photonen löst der Sensor aus, nur ein Viertel klickt dunkel. Wer Photonen schickt, bis eines von beiden geschieht, findet ein Drittel der Sensoren, bevor sie auslösen. Mit zwei ungleichen kommt man fast auf die Hälfte.",
+        "chain": "Mehr Strahlteiler helfen weiter. Jeder lässt nur wenig Licht in die untere Bahn, und jedes Mal, wenn der Sensor nichts findet, beginnt das Photon wieder ganz oben. Bei 20 findet man 89 % der Sensoren, bevor sie auslösen, bei 50 sind es 95 %.",
+        "real": "Das gilt, solange nichts verloren geht. Mit 5 % Verlust pro Abschnitt sind in diesem Modell 32 Strahlteiler am besten, mit 83.5 %. Danach wird es schlechter, denn für einen Klick muss das Photon den ganzen Weg schaffen. Kwiat und seine Kollegen massen 1999 bis zu 74.4 ± 1.2 %. Rechneten sie auch die Photonen ein, die ihre Detektoren verpassten, blieben im besten Fall 62.9 ± 1.3 %.",
+        "zeno_link": "Dass Hinschauen einen Ablauf aufhält, zeigt auch:",
+        "electrons_link": "Teilchen, die einzeln kommen und sich doch auslöschen:"
+      },
+      "symbols": {
+        "N": "Anzahl Strahlteiler",
+        "alpha": "Drehung pro Strahlteiler",
+        "q": "Anteil, den ein Strahlteiler in die andere Bahn lässt",
+        "PH": "Chance auf einen Klick am hellen Detektor, bei freien Bahnen",
+        "PD": "Chance auf einen Klick am dunklen Detektor",
+        "PS": "Chance, dass der Sensor auslöst",
+        "T": "Anteil, der einen Abschnitt übersteht",
+        "k": "Nummer des Abschnitts",
+        "eta": "Anteil der Sensoren, die man findet, bevor sie auslösen",
+        "before": "Zahlen für die obere und die untere Bahn vor dem Strahlteiler",
+        "after": "dieselben Zahlen danach"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bombtest": {
+          "quarter": {
+            "title": "Klick am dunklen Detektor: ein Viertel",
+            "setting": "Sensor im Weg, zwei Strahlteiler, kein Verlust.",
+            "reads": "Das Photon muss zweimal in der oberen Bahn bleiben, jedes Mal mit der Chance ½.",
+            "why": "Prüft die Zahl, die Elitzur und Vaidman 1993 nannten."
+          },
+          "half": {
+            "title": "Sensor löst aus: die Hälfte",
+            "setting": "Sensor im Weg, zwei Strahlteiler, kein Verlust.",
+            "reads": "Der erste Strahlteiler schickt die Hälfte in die untere Bahn.",
+            "why": "Prüft den Preis der einfachen Anordnung."
+          },
+          "third": {
+            "title": "Gefunden, bevor er auslöst: ein Drittel",
+            "setting": "Sensor im Weg, zwei Strahlteiler, kein Verlust.",
+            "reads": "Bei jedem Photon ist es ein Viertel, und ein Viertel bleibt für das nächste offen.",
+            "why": "Prüft, was herauskommt, wenn man Photonen schickt, bis die Sache entschieden ist."
+          },
+          "six": {
+            "title": "Sechs Strahlteiler: 66.0 %",
+            "setting": "Sensor im Weg, sechs Strahlteiler, kein Verlust.",
+            "reads": "Sechsmal muss das Photon oben bleiben, jedes Mal mit der Chance cos² 15°.",
+            "why": "Prüft die Rechnung von Strahlteiler zu Strahlteiler gegen die geschlossene Formel von Paul Kwiat."
+          },
+          "empty": {
+            "title": "Nichts im Weg: alles am hellen Detektor",
+            "setting": "Freie Bahnen, sechs Strahlteiler, kein Verlust.",
+            "reads": "Alle Photonen kommen am hellen Detektor an, keines am dunklen.",
+            "why": "Prüft, worauf der ganze Nachweis beruht: Ohne Sensor klickt der dunkle Detektor nie."
+          },
+          "loss": {
+            "title": "Mit 5 % Verlust: 83.5 %",
+            "setting": "Sensor im Weg, 32 Strahlteiler, 5 % Verlust pro Abschnitt.",
+            "reads": "So viele Sensoren findet man bei der besten Anzahl Strahlteiler, bevor sie auslösen.",
+            "why": "Prüft den Verlust, der verhindert, dass mehr Strahlteiler immer besser sind.",
+            "step": "Die Quelle zählt Runden: In jeder trifft das Photon auf Sensor und Verlust. Hier liegen zwischen N Strahlteilern nur N−1 Abschnitte. Darum steht N−1 beim Verlust und beim Sensor, und beim Klick kommt der letzte Strahlteiler noch einmal dazu."
+          }
+        }
+      },
+      "symbols": {
+        "bombtest_PD": "Chance auf einen Klick am dunklen Detektor",
+        "bombtest_PS": "Chance, dass der Sensor auslöst",
+        "bombtest_PH": "Chance auf einen Klick am hellen Detektor",
+        "bombtest_eta": "Anteil der Sensoren, die man findet, bevor sie auslösen",
+        "bombtest_N": "Anzahl Strahlteiler",
+        "bombtest_c": "Chance, in der oberen Bahn zu bleiben, bei einem Strahlteiler",
+        "bombtest_T": "Anteil, der einen Abschnitt übersteht"
+      }
+    }
+  }
+}

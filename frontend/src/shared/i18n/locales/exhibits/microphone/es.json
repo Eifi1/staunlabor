@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "microphone": {
+      "view_scene": "Un micrófono abierto: aire, membrana tensada, placa cargada y el curso de la presión y la tensión",
+      "view_chart": "Gráfico: tensión por pascal para tonos de 10 a 100 000 Hz",
+      "view_atoms": "La membrana como capas de átomos de níquel y el recorrido que hace, a la misma escala",
+      "scene": {
+        "skin": "Membrana",
+        "plate": "Placa",
+        "pressure": "Presión",
+        "voltage": "Tensión"
+      },
+      "chart": {
+        "axis_mv": "mV por Pa",
+        "start": "a trazos: al principio",
+        "resonance": "Resonancia",
+        "axis_hz": "tono, Hz",
+        "caption": "La tensión que da el micrófono en cada tono por 1 Pa de presión sonora. El punto es su tono. Lo que queda por debajo de 0,1 mV corre por el borde inferior."
+      },
+      "atoms": {
+        "caption": "A la izquierda, la membrana al final de su recorrido; a trazos, su capa exterior en reposo. Debajo, el ancho de un átomo de níquel y el recorrido con el sonido de una conversación en voz alta (60 dB). Ambos están a la misma escala."
+      },
+      "at": {
+        "skin": "Tiene delante un micrófono de medida, abierto. Detrás de una membrana metálica tensada, de 9 mm de ancho y unas milésimas de milímetro de grosor, hay una placa cargada. Entre ambas queda una cincuentava parte de milímetro de aire.",
+        "guess": "Adivine: ¿cuánto se mueve la membrana cuando alguien habla a un metro?"
+      },
+      "play": {
+        "title": "Ver oír al micrófono",
+        "hint": "Cambie el tono y el nivel. Después deje escapar la carga o tense más la membrana.",
+        "caption": "El recorrido de la membrana está ampliado muchos miles de veces y crece con los decibelios. También la curva de la tensión crece por factores de diez. El tiempo va muy ralentizado.",
+        "level": "Nivel sonoro",
+        "level_hint": "Una conversación a un metro tiene de 40 a 60 dB. Con 94 dB, la presión sonora es de 1 Pa.",
+        "tone": "Tono",
+        "tone_hint": "El oído oye como mucho hasta unos 20 000 Hz. El control llega una octava más arriba para que pueda superar también la resonancia de la membrana tensa.",
+        "tension": "Tirantez de la membrana",
+        "tension_hint": "Más tirante significa que la membrana cede menos y oscila más deprisa. 513 N/m corresponden al micrófono de la página; 3160 N/m, a otro micrófono de medida, el tipo 4134.",
+        "gap": "Distancia a la placa",
+        "gap_hint": "Cuanto menor es la distancia, más tensión da el mismo recorrido.",
+        "volts": "Tensión en la placa",
+        "volts_hint": "Lleva la carga a la membrana y a la placa. Con 0 V no hay ninguna.",
+        "resistor": "Resistencia",
+        "resistor_hint": "Por ella llega la carga a la placa, y por ella podría volver a irse. Lo habitual es de 1 a 10 GΩ.",
+        "to_resonance": "A la resonancia",
+        "to_leak": "Fuga de carga",
+        "sensitivity": "Tensión por pascal, presión lenta",
+        "resonance": "Resonancia de la membrana",
+        "quality": "Factor de calidad",
+        "cutoff": "Por debajo se va la carga",
+        "charge": "Carga",
+        "hiss": "Ruido de la membrana, hasta 20 kHz",
+        "status": {
+          "moves": "La membrana va y viene {{travel}}, es decir, {{atoms}} anchos de átomo a cada lado. El micrófono da {{volts}}.",
+          "mute": "La membrana se mueve {{travel}}, es decir, {{atoms}} anchos de átomo. Aun así, sin carga no sale ninguna tensión.",
+          "leaks": "Por debajo de unos {{cutoff}} Hz, la carga pasa por la resistencia al ritmo del tono. Aquí queda el {{kept}} % de la tensión.",
+          "hiss": "Este tono es más débil que el ruido de la membrana, {{hiss}} dB en total.",
+          "overshoots": "La resonancia de {{resonance}} kHz ayuda: la membrana oscila {{gain}} veces lo que cede a una presión lenta.",
+          "heavy": "El tono está por encima de la resonancia de {{resonance}} kHz. La masa frena la membrana, que solo llega al {{share}} % de lo que cede a una presión lenta."
+        }
+      },
+      "model": {
+        "intro": "La membrana y la placa forman un condensador. Lleva una carga que no puede escapar. El sonido empuja la membrana de un lado a otro y cambia así la distancia.",
+        "voltage": "La carga q se mantiene. Si la distancia crece, el condensador admite menos carga con la misma tensión, así que la tensión tiene que subir. Sigue exactamente el recorrido de la membrana, también cuando es grande. Si el sonido empuja la membrana hacia la placa, la tensión baja.",
+        "travel": "Esto es lo que cede la membrana a una presión lenta, en promedio sobre su superficie. Está tensada como el parche de un tambor. El aire encerrado detrás también hace de muelle y aporta una décima parte de la rigidez.",
+        "numbers": "Un tono de 60 dB, tan fuerte como una conversación en voz alta a un metro, mueve la membrana 0,13 nm en el modelo. Un átomo de níquel mide 0,25 nm de ancho, así que es medio ancho de átomo. Es el promedio; el centro de la membrana llega el doble de lejos. Salen 0,9 mV. Con 0 dB el recorrido es unas 2000 veces menor que un átomo; con 140 dB es de 1,3 µm y el micrófono da 8,9 V.",
+        "resonance": "La membrana y el aire que se mueve con ella tienen masa, y la tirantez de la membrana es el muelle. Hasta cerca de esta frecuencia la membrana sigue al sonido. Por encima ya no puede: a 20 000 Hz solo hace el 28 % del recorrido.",
+        "tension": "Una membrana más tirante oye tonos más agudos y da menos tensión. Con seis veces más tirantez, la resonancia sube en el modelo de 10 a 24 kHz y la tensión por pascal baja a menos de una quinta parte.",
+        "cutoff": "Los tonos por debajo de esta frecuencia dan tiempo a la carga de irse por la resistencia. Con 10 GΩ está en 0,9 Hz, muy por debajo de todo lo audible. Con una milésima parte está en 940 Hz, y un tono de 100 Hz solo conserva el 11 % de su tensión.",
+        "electret": "Muchos micrófonos no necesitan que se les aplique tensión: un electreto, un plástico con carga incorporada de forma permanente, mantiene el campo. Gerhard Sessler y James West inventaron el micrófono de electreto de lámina a principios de los años 1960 en los Laboratorios Bell.",
+        "coil_link": "Un micrófono dinámico funciona de otra manera. De su membrana cuelga una bobina en un campo magnético, como un altavoz al revés:"
+      },
+      "computed": {
+        "system": "La página calcula con fórmulas cerradas, sin pasos de tiempo. La membrana cuenta como un solo cuerpo en un muelle, frenado por el aire del hueco.",
+        "response": "Hasta aquí llega la membrana con un tono, en comparación con una presión lenta. La curva del gráfico es esta fórmula por la parte de la tensión que deja la resistencia.",
+        "hiss": "El aire del hueco frena la membrana, y ese mismo aire la golpea sin parar por su calor. Sumado sobre 20 kHz, equivale en el modelo a un sonido de 17 dB. Aquí falta que también el amplificador y la resistencia hacen ruido. En la gama audible, la resistencia es más silenciosa que la membrana con 10 GΩ y ya más ruidosa con 1 GΩ.",
+        "source": "La masa, la elasticidad y el rozamiento proceden del manual de Brüel & Kjær, para un micrófono de medida de media pulgada. El fabricante indica 50 mV por pascal; el modelo da 44. Con la membrana tirante se aleja más: 7,9 mV en vez de los 12,5 mV que la Universidad de Aalborg indica para el tipo 4134.",
+        "left_out": "No se tiene en cuenta que la carga atrae a la membrana: en reposo se comba algo más de un micrómetro, 1,4 µm según el cálculo. Tampoco que la placa es menor que la membrana y nota sobre todo su centro, que un hueco más estrecho frena más, las vibraciones superiores de la membrana ni la carcasa en el campo sonoro."
+      },
+      "sweet": {
+        "answer": "Un micrófono oye con una membrana que sigue al sonido. Su recorrido es diminuto. Con el sonido de una conversación en voz alta es, en el modelo, la mitad de un átomo de la membrana, en promedio sobre toda la membrana.",
+        "charge": "El truco es la carga que no puede escapar, en el modelo 3,4 nC o unos 21 000 millones de electrones. Como se queda, cada micrómetro de recorrido se convierte en una tensión de 10 V sin que la membrana tenga que tocar nada.",
+        "field": "Entre la membrana y la placa hay 200 V en 20 µm, es decir, 10 kV por milímetro. Normalmente, en el aire salta una chispa ya con entre un tercio y un cuarto de eso. En un hueco tan estrecho, según el manual, no llega a arrancar."
+      },
+      "symbols": {
+        "q": "carga de la placa",
+        "Cm": "capacidad de membrana y placa",
+        "E": "tensión entre membrana y placa",
+        "epsilon": "permitividad del aire",
+        "A": "superficie de la placa",
+        "D": "distancia en reposo",
+        "x": "recorrido de la membrana, en promedio sobre su superficie; en la primera fórmula, alejándose de la placa",
+        "e": "cambio de la tensión, la señal",
+        "E0": "tensión en reposo",
+        "p": "presión sonora",
+        "C": "elasticidad: volumen desplazado por presión",
+        "a": "radio de la membrana",
+        "T": "tirantez de la membrana, fuerza por longitud",
+        "Cc": "elasticidad del aire encerrado",
+        "f0": "frecuencia de resonancia de la membrana",
+        "L": "masa movida, dividida por la superficie al cuadrado",
+        "Q": "factor de calidad: lo poco que se frena la membrana",
+        "Ra": "rozamiento del aire en el hueco",
+        "fc": "frecuencia límite por debajo de la cual se va la carga",
+        "R": "resistencia",
+        "xf": "recorrido de la membrana con el tono f",
+        "x0": "recorrido de la membrana con una presión lenta",
+        "r": "tono en relación con la resonancia",
+        "f": "frecuencia del tono",
+        "pn": "ruido como presión sonora",
+        "k": "constante de Boltzmann",
+        "Tr": "temperatura ambiente",
+        "df": "ancho del intervalo de frecuencias"
+      }
+    },
+    "checks": {
+      "cases": {
+        "microphone": {
+          "resonance": {
+            "title": "La resonancia del manual: 10 kHz",
+            "setting": "El micrófono de la página, un tono de 10 000 Hz.",
+            "reads": "La masa y la elasticidad dan la frecuencia a la que la membrana oscila por sí sola.",
+            "why": "Comprueba que la tirantez y el radio de la membrana, junto con el aire encerrado, dan la resonancia que indica el fabricante."
+          },
+          "quality": {
+            "title": "Frenada en su punto: factor de calidad 1",
+            "setting": "El micrófono de la página, como al principio.",
+            "reads": "La masa y la elasticidad frente al rozamiento del aire en el hueco.",
+            "why": "Comprueba el rozamiento: con un factor de calidad de 1, la curva sigue casi plana hasta cerca de la resonancia, como mucho alrededor de un 15 % por encima."
+          },
+          "sensitivity": {
+            "title": "50 mV por pascal, casi",
+            "setting": "El micrófono de la página, como al principio.",
+            "reads": "El recorrido con 1 Pa, por la tensión por recorrido.",
+            "why": "Comprueba la membrana y la tensión a la vez. El modelo da 44, un 11 % menos: toma el recorrido medio de toda la membrana, mientras que la placa real nota sobre todo el centro."
+          },
+          "gap": {
+            "title": "10 mV por cada nanómetro",
+            "setting": "140 dB y 100 Hz: la membrana se mueve más de un micrómetro.",
+            "reads": "200 V en 20 µm: cada nanómetro de recorrido da 10 mV.",
+            "why": "Comprueba que la tensión sigue al recorrido en línea recta también con un sonido muy fuerte."
+          },
+          "travel": {
+            "title": "El recorrido con el sonido de una conversación en voz alta",
+            "setting": "60 dB, 100 Hz.",
+            "reads": "60 dB son 0,02 Pa. La presión por la elasticidad, dividida por la superficie, da el recorrido medio; la raíz de 2 convierte el valor eficaz en el punto más lejano.",
+            "why": "Comprueba a mano la respuesta a la pregunta de la página: 0,126 nm.",
+            "step": "El manual da la elasticidad como volumen por presión; la documentación de COMSOL, el radio de 4,5 mm. El volumen entre la superficie es el recorrido."
+          },
+          "hiss": {
+            "title": "El ruido de la membrana: 16,6 dB",
+            "setting": "Un tono de 17 dB, justo por encima del ruido.",
+            "reads": "El rozamiento, el calor y el intervalo de frecuencias dan una presión de ruido, expresada en decibelios.",
+            "why": "Comprueba a partir de cuándo un tono es más fuerte que la propia membrana.",
+            "step": "La fórmula está en el manual. El rozamiento sale de su tabla; se añaden 20 °C y un intervalo de 20 kHz que elige la página."
+          }
+        }
+      },
+      "symbols": {
+        "microphone_f0": "frecuencia de resonancia de la membrana",
+        "microphone_L": "masa movida, dividida por la superficie al cuadrado",
+        "microphone_C": "elasticidad: volumen desplazado por presión",
+        "microphone_Q": "factor de calidad",
+        "microphone_Ra": "rozamiento del aire en el hueco",
+        "microphone_S": "tensión por presión sonora",
+        "microphone_E0": "tensión en reposo",
+        "microphone_D": "distancia entre membrana y placa",
+        "microphone_a": "radio de la membrana",
+        "microphone_e": "tensión de la señal",
+        "microphone_x": "recorrido de la membrana, en promedio sobre su superficie",
+        "microphone_p": "presión sonora, valor eficaz",
+        "microphone_pn": "ruido como presión sonora",
+        "microphone_k": "constante de Boltzmann",
+        "microphone_T": "temperatura ambiente",
+        "microphone_df": "ancho del intervalo de frecuencias",
+        "microphone_Ln": "nivel del ruido"
+      }
+    }
+  }
+}

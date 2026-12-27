@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "hydrogenstore": {
+      "view_way": "Un flusso di tre kilowattora scende attraverso l’accumulo a idrogeno e perde un ramo a ogni passo",
+      "view_cost": "Il costo di un kilowattora fornito da tre accumuli, in funzione delle ore di autonomia",
+      "view_back": "Quanto restituiscono batteria, bacino e idrogeno di tre kilowattora",
+      "view_build": "Il costo di costruzione dei tre accumuli in funzione delle ore di autonomia",
+      "stores": {
+        "battery": "Batteria",
+        "lake": "Bacino di pompaggio",
+        "hydrogen": "Idrogeno"
+      },
+      "view": {
+        "wind": "Vento: {{energy}}",
+        "store": "come idrogeno: {{energy}}",
+        "back": "di ritorno: {{energy}}",
+        "rectifier": "elettronica",
+        "splitting": "scindere l’acqua",
+        "squeezing": "comprimere",
+        "cell": "cella a combustibile",
+        "inverter": "elettronica"
+      },
+      "chart": {
+        "cost": "Costo per kWh fornito (ct)",
+        "build": "Costo di costruzione per kW (dollari)",
+        "hours": "Ore di autonomia"
+      },
+      "at": {
+        "detour": "Nei giorni di vento c’è a volte più corrente di quanta ne serva. Un modo per conservarla: usarla per scindere l’acqua, comprimere l’idrogeno in una cavità scavata in profondità nel sale e, quando il vento cala, rifarne corrente con una cella a combustibile.",
+        "page": "Qui si mandano tre kilowattora su questa deviazione e la si confronta con una batteria e un bacino di pompaggio, in cui con la corrente si pompa l’acqua verso l’alto."
+      },
+      "play": {
+        "title": "Tre kilowattora sulla deviazione",
+        "hint": "Avvii il percorso dal vento alla presa. Con i cursori cambia ogni passo e il compito dell’accumulo.",
+        "caption": "La larghezza mostra l’energia. I rami sono perdite in kWh e diventano calore. L’altezza non ha significato.",
+        "cost_caption": "Entrambi gli assi crescono per fattori di dieci. La linea verticale segna le ore scelte; in alto ci sono i costi in quel punto. Prezzi del 2021 in centesimi di dollaro, calcolo semplificato.",
+        "night": "Ogni notte",
+        "lull": "Bonaccia",
+        "electrolyser": "Rendimento dell’elettrolisi",
+        "electrolyser_hint": "È la parte dell’energia che resta nell’idrogeno dopo la scissione dell’acqua. Un rapporto per il Dipartimento dell’energia degli Stati Uniti calcola con il 72,5 %.",
+        "squeeze_kwh_kg": "Corrente per comprimere",
+        "squeeze_kwh_kg_hint": "Il rapporto calcola con 5 kWh al chilogrammo fino a 200 bar. Nelle stazioni di servizio si sono misurati da 1,7 a 6,4 kWh; liquefarlo richiede di solito da 10 a 13 kWh.",
+        "cell": "Rendimento della cella",
+        "cell_hint": "È la parte dell’energia dell’idrogeno che torna corrente; il resto diventa calore. Il rapporto calcola con il 50,7 %.",
+        "electronics": "Elettronica, per verso",
+        "electronics_hint": "La rete e l’impianto usano tensioni e tipi di corrente diversi. Questa parte resta in entrata, e di nuovo in uscita.",
+        "hours": "L’accumulo dura",
+        "hours_hint": "Per tante ore l’accumulo pieno fornisce un kilowatt. Una notte dura circa 10 h, due settimane 336 h.",
+        "fills": "Riempimenti all’anno",
+        "fills_hint": "Tante volte l’accumulo viene riempito e svuotato. Più spesso succede, meglio si ripartisce il costo di costruzione.",
+        "price_ct": "Prezzo della corrente",
+        "price_ct_hint": "È il costo della corrente che riempie l’accumulo. Con 0 le perdite non pesano quasi più: costano solo tempo.",
+        "back": "Ritorno su 3 kWh",
+        "share": "Parte che ritorna",
+        "mass": "Idrogeno da 3 kWh",
+        "battery": "Costruire 1 kW: batteria",
+        "lake": "Costruire 1 kW: bacino",
+        "hydrogen": "Costruire 1 kW: idrogeno",
+        "status": {
+          "start": "Tre kilowattora di corrente del vento sono pronti.",
+          "in": "La corrente scinde l’acqua, un compressore comprime l’idrogeno.",
+          "stored": "{{hydrogen}} kWh sono ora nell’accumulo, in {{grams}} g di idrogeno.",
+          "out": "La cella a combustibile rifà corrente dall’idrogeno.",
+          "done": "Di 3 kWh di corrente del vento ne tornano {{back}} kWh, cioè il {{share}} %."
+        }
+      },
+      "verdict": {
+        "battery": "Qui la più economica è la batteria: {{ct}} ct per kilowattora fornito.",
+        "lake": "Qui il più economico è il bacino di pompaggio: {{ct}} ct per kilowattora fornito.",
+        "hydrogen": "Qui il più economico è l’idrogeno: {{ct}} ct per kilowattora fornito.",
+        "from": "Con tanti riempimenti, nel modello l’idrogeno resta l’accumulo più economico a partire da {{hours}} h.",
+        "never": "Con questi valori l’idrogeno non è l’accumulo più economico neppure per 1000 h.",
+        "pressed": "Riempire e svuotare richiede tempo. Perciò si calcola con questi riempimenti all’anno: batteria {{battery}}, bacino {{lake}}, idrogeno {{hydrogen}}."
+      },
+      "model": {
+        "intro": "Un accumulo ha due prezzi: l’energia persa per strada e il denaro che costa costruirlo. Per l’idrogeno il primo è alto; il secondo dipende da quanto a lungo l’accumulo deve durare.",
+        "trip": "Sopra c’è la corrente che restituisce un chilogrammo di idrogeno, sotto quella che è costato: per scindere l’acqua e per comprimere il gas. L’elettronica prende la sua parte due volte. Con i valori iniziali della pagina resta il 31 %.",
+        "build": "Un accumulo per un kilowatt costa una parte fissa per le macchine e una parte in più per ogni ora di durata. Entrambe vengono, per ogni accumulo, da due prezzi totali dello stesso rapporto.",
+        "cost": "Ogni anno si paga una quota fissa del costo di costruzione. Si ripartisce su tutti i kilowattora che l’accumulo fornisce in un anno. Si aggiunge la corrente comprata: chi recupera solo il 31 % deve comprarne poco più di tre per ognuno."
+      },
+      "computed": {
+        "numbers": "Tutti i prezzi e le perdite vengono da un rapporto del 2022 per il Dipartimento dell’energia degli Stati Uniti, per impianti da 100 MW a prezzi del 2021. Lì la batteria restituisce l’83 %, il bacino l’80 %.",
+        "rate": "È la quota pagata ogni anno perché la costruzione sia ripagata, interessi compresi, in 20 anni. Con un interesse del 6,52 % è il 9,1 % l’anno.",
+        "fills": "In un anno non ci stanno più riempimenti, se l’accumulo si carica con la stessa potenza con cui fornisce. L’idrogeno si carica allora per poco più del triplo del tempo in cui fornisce. Di 365 notti da 10 h ne copre 208.",
+        "search": "Il computer lo calcola per molte durate tra 1 e 1000 h e cerca quella da cui l’idrogeno resta più economico degli altri due. Dove una curva del grafico si spezza, l’anno è pieno per quell’accumulo.",
+        "report": "Il modello è benevolo con l’idrogeno. Per dieci ore il rapporto stesso arriva a 35 ct per kilowattora, il modello a 23. Il rapporto conta anche la sostituzione delle celle consumate, la manutenzione, le tasse e i tempi di costruzione.",
+        "left_out": "Non sono calcolati neppure: le perdite di gas, la lenta autoscarica della batteria, l’uso del calore di scarto e se sul posto ci sia davvero una valle per un lago o del sale per una cavità."
+      },
+      "sweet": {
+        "answer": "Se ne perdono poco più di due terzi. Di tre kilowattora di corrente del vento ne tornano 0,93 attraverso l’idrogeno, 2,48 da una batteria, 2,40 da un bacino di pompaggio.",
+        "back_caption": "Quanto torna di 3 kWh, con i valori iniziali della pagina.",
+        "steps": "Nessun singolo passo è il colpevole. Scindere l’acqua costa 0,73 kWh, comprimere 0,24, la cella a combustibile 0,94, l’elettronica 0,16. Ogni passo prende la sua parte. Anche senza comprimere affatto tornerebbe solo il 34 %.",
+        "why": "Perché pensarci lo stesso? Un accumulo è fatto di macchine che trasformano la corrente e di uno spazio in cui sta l’energia. Per l’idrogeno le macchine costano molto, circa 2897 dollari per kilowatt, ma lo spazio quasi nulla: 6 dollari per kilowattora. Per il bacino sono 2000 e 63 dollari, per la batteria 193 e 337.",
+        "build_caption": "Quanto costa costruire un accumulo per un kilowatt. La linea della batteria esce dall’immagine in alto.",
+        "lull": "Dieci ore ogni notte: nel modello vince il bacino con 10 ct per kilowattora, davanti alla batteria con 12 e all’idrogeno con 23. Due settimane senza vento, due volte l’anno: il kilowattora costa 75 ct dall’idrogeno, 3,17 dollari dal bacino e 15,36 dollari dalla batteria.",
+        "when": "Nel modello non servono settimane di bonaccia. Se l’accumulo serve solo due volte l’anno, l’idrogeno è il più economico già da 16 h. Se lavora senza sosta, la corrente persa pesa di più e bisogna arrivare a 114 h, quasi cinque giorni. Il rapporto da cui vengono i prezzi conta anche la manutenzione e le celle consumate. Lì, senza sosta, il bacino è ancora nettamente più economico a 100 h, circa 30 contro 38 ct. Con questo calcolo l’idrogeno conviene solo per una durata ancora maggiore. Per la Gran Bretagna, che dovrebbe conservare decine di terawattora, la Royal Society giudica proibitivo il costo delle batterie e troppo scarso lo spazio per i bacini.",
+        "electrolysis": "Come la corrente scinde l’acqua:",
+        "fuelcell": "Come una cella a combustibile ne rifà corrente:",
+        "reservoir": "Come lavora un bacino di pompaggio:",
+        "lithium": "Che cosa succede nella batteria:"
+      },
+      "symbols": {
+        "eta": "parte della corrente che ritorna",
+        "etau": "parte che lascia l’elettronica in ogni verso, 0,96",
+        "H": "energia di un chilogrammo di idrogeno (potere calorifico superiore), 39,4 kWh",
+        "etaz": "rendimento della cella a combustibile",
+        "etae": "rendimento dell’elettrolisi",
+        "w": "corrente per comprimere un chilogrammo",
+        "B": "costo di costruzione per un kilowatt di potenza",
+        "a": "costo delle macchine",
+        "b": "costo dello spazio per ogni kilowattora",
+        "h": "ore di durata dell’accumulo pieno",
+        "n": "riempimenti all’anno",
+        "r": "quota del costo di costruzione da pagare ogni anno",
+        "c": "costo di un kilowattora fornito",
+        "p": "prezzo della corrente comprata",
+        "i": "interesse annuo, 0,0652",
+        "N": "anni per ripagare la costruzione, 20"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hydrogenstore_eta": "parte della corrente che ritorna",
+        "hydrogenstore_etau": "parte che lascia l’elettronica in ogni verso, 0,96",
+        "hydrogenstore_H": "energia di un chilogrammo di idrogeno (potere calorifico superiore), 39,4 kWh",
+        "hydrogenstore_etaz": "rendimento della cella a combustibile",
+        "hydrogenstore_etae": "rendimento dell’elettrolisi",
+        "hydrogenstore_w": "corrente per comprimere un chilogrammo",
+        "hydrogenstore_B": "costo di costruzione per un kilowatt di potenza",
+        "hydrogenstore_a": "costo delle macchine",
+        "hydrogenstore_b": "costo dello spazio per ogni kilowattora",
+        "hydrogenstore_h": "ore di durata dell’accumulo pieno",
+        "hydrogenstore_n": "riempimenti all’anno",
+        "hydrogenstore_r": "quota del costo di costruzione da pagare ogni anno",
+        "hydrogenstore_p": "prezzo della corrente comprata",
+        "hydrogenstore_i": "interesse annuo, 0,0652",
+        "hydrogenstore_N": "anni per ripagare la costruzione, 20",
+        "hydrogenstore_m": "idrogeno per un kilowattora fornito",
+        "hydrogenstore_aHS": "costo delle macchine: idrogeno, bacino",
+        "hydrogenstore_bHS": "costo dello spazio per ogni kilowattora: idrogeno, bacino",
+        "hydrogenstore_etaHS": "parte della corrente che ritorna: idrogeno, bacino"
+      },
+      "cases": {
+        "hydrogenstore": {
+          "trip": {
+            "title": "Andata e ritorno: 31 %",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "La parte della corrente che ritorna.",
+            "why": "Verifica l’intera catena con il rapporto da cui vengono i suoi anelli. Il rapporto arrotonda a due cifre."
+          },
+          "fuel": {
+            "title": "52 g di idrogeno per kilowattora",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "L’idrogeno per un kilowattora fornito.",
+            "why": "Verifica solo il ritorno: cella ed elettronica."
+          },
+          "royal": {
+            "title": "La Royal Society: 40,7 %",
+            "setting": "Elettrolisi 74 %, cella 55 %, come li dà la fonte; nulla per la compressione e l’elettronica.",
+            "reads": "La parte della corrente che ritorna.",
+            "why": "Una seconda fonte, con ipotesi per il 2050. Riferisce i suoi due rendimenti al potere calorifico inferiore dell’idrogeno, la pagina i propri a quello superiore. Perciò non si possono confrontare uno per uno. Solo il loro prodotto, 40,7 %, non ne dipende. Anche così si perde più della metà."
+          },
+          "lake": {
+            "title": "Un lago per un giorno: 143 dollari",
+            "setting": "L’accumulo dura 24 h.",
+            "reads": "Il costo di costruzione del bacino, diviso per 24 h.",
+            "why": "Il modello traccia una retta per i prezzi a 10 e 100 h. Questo prezzo intermedio verifica se è lecito: lo centra entro il 2 %."
+          },
+          "annuity": {
+            "title": "Venti rate del 9,1 %",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "La quota del costo di costruzione da pagare ogni anno.",
+            "why": "Verifica la formula della rata annua per un’altra via.",
+            "step": "Un pagamento fra k anni vale oggi meno, per l’interesse di k anni. Venti rate uguali devono valere oggi insieme il costo di costruzione. Ciascuna è quindi uno diviso per la somma dei venti fattori di sconto."
+          },
+          "pays": {
+            "title": "Da 16 h la deviazione conviene",
+            "setting": "Due settimane senza vento, due riempimenti all’anno, corrente a 3 ct.",
+            "reads": "Le ore a partire dalle quali l’idrogeno è l’accumulo più economico.",
+            "why": "Il computer cerca questo punto per tentativi. A mano lo si trova con un’equazione.",
+            "step": "Si uguagliano i costi del kilowattora dal bacino e dall’idrogeno e si ricavano le ore. Lì la batteria è già più cara. Il confronto vale finché l’anno basta per tutti i riempimenti."
+          }
+        }
+      }
+    }
+  }
+}

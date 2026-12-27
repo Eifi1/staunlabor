@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "contrastchart": {
+      "at": {
+        "picture": "Ein graues Bild mit senkrechten Streifen. Nach rechts werden sie immer feiner, nach oben immer blasser, bis nur noch Grau übrig ist. Der Rand, an dem sie verschwinden, sieht aus wie ein Hügel.",
+        "try": "Suchen Sie die Stelle, an der Sie die Streifen am weitesten hinauf verfolgen können, und tippen Sie darauf. Gehen Sie dann drei Meter zurück und suchen Sie noch einmal. Hier misst Ihr eigenes Auge; die Seite speichert und sendet nichts.",
+        "history": "Das Bild geht auf Fergus Campbell und John Robson zurück (1964). Sie vermuteten, dass sein Rand zeigt, wie empfindlich ein Auge für grobe und feine Streifen ist. 2021 haben Tardif und andere das geprüft. Es stimmt nur ungefähr."
+      },
+      "view": "Senkrechte Streifen, nach rechts feiner und nach oben blasser; darunter, wie viele Streifenpaare ein Grad des Blickfelds füllen",
+      "chart": {
+        "drawn": "auf dem Bild gezogen",
+        "measured": "einzeln gemessen",
+        "sensitivity": "Empfindlichkeit",
+        "rate": "Streifenpaare pro Grad",
+        "caption": "Beide Hügel sind Mittelwerte derselben 96 Erwachsenen. Links stehen breite, rechts feine Streifen."
+      },
+      "play": {
+        "title": "Wo hören die Streifen auf?",
+        "hint": "Sehen Sie zuerst ohne Linie hin und setzen Sie Ihre Marke. Blenden Sie erst danach einen der beiden Hügel ein.",
+        "far": "Weit weg (3 m)",
+        "near": "Nah (60 cm)",
+        "line": "Hügel von 96 Erwachsenen",
+        "line_none": "keiner",
+        "line_drawn": "gezogen",
+        "line_measured": "gemessen",
+        "caption": "Unten voller Kontrast, oben ein Tausendstel davon. Die Zahlen unter dem Bild sagen, wie viele Streifenpaare aus der eingestellten Entfernung ein Grad füllen.",
+        "distance": "Abstand der Augen",
+        "distance_hint": "Vom Auge zum Bildschirm. Stellen Sie ein, wo Sie wirklich sind: Die Streifen ändern sich dadurch nicht, nur die Zahlen und die Linie.",
+        "width": "Breite des Bildes",
+        "width_hint": "Messen Sie das Bild auf Ihrem Bildschirm mit einem Lineal. Erst dann stimmen die Zahlen für Sie.",
+        "across": "Marke, von links",
+        "across_hint": "In Prozent der Bildbreite. Sie können auch direkt auf das Bild tippen.",
+        "up": "Marke, von unten",
+        "up_hint": "In Prozent der Bildhöhe. Je höher die Streifen für Sie reichen, desto empfindlicher ist Ihr Auge für sie.",
+        "rate_tile": "Streifenpaare pro Grad an Ihrer Marke",
+        "contrast": "Kontrast dort {{c}} %",
+        "sensitivity_tile": "Empfindlichkeit an Ihrer Marke",
+        "average": "gemessenes Mittel der 96 für solche Streifen: {{s}}",
+        "unseen": "für die 96 im Mittel zu fein, auch bei vollem Kontrast",
+        "peak_tile": "Am besten sichtbares Streifenpaar",
+        "finest": "gemessenes Mittel, von hier aus; das feinste noch sichtbare misst {{mm}} mm",
+        "status": {
+          "look": "Fahren Sie mit den Augen dem Rand entlang. Wo reichen die Streifen für Sie am höchsten hinauf?",
+          "drawn": "So zogen die 96 den Rand im Mittel auf ihrem Bild. Von hier aus liegt sein Gipfel bei Streifenpaaren von {{mm}} mm.",
+          "measured": "So lautet das Mittel der 96, einzeln gemessen. Von hier aus liegt der Gipfel bei Streifenpaaren von {{mm}} mm.",
+          "left": "Von hier aus liegt der Gipfel links ausserhalb: Am besten sichtbar wären Streifenpaare von {{mm}} mm, breiter als alle im Bild.",
+          "right": "Von hier aus liegt der Gipfel rechts ausserhalb: Am besten sichtbar wären Streifenpaare von {{mm}} mm, feiner als alle im Bild."
+        }
+      },
+      "model": {
+        "intro": "Zwei Dinge ändern sich im Bild, jedes für sich: nach oben der Kontrast, nach rechts die Feinheit. Beides wird in gleichen Schritten vervielfacht. Ein Streifenpaar ist ein heller und ein dunkler Streifen zusammen.",
+        "contrast": "Der Kontrast vergleicht das hellste mit dem dunkelsten Licht: 1 ist Weiss gegen Schwarz, 0 ist gleichmässiges Grau. Die Empfindlichkeit ist eins geteilt durch den kleinsten Kontrast, den man noch sieht. Wer 1 % noch erkennt, hat 100.",
+        "angle": "Für das Auge zählt nicht die Breite in Millimetern, sondern der Winkel. Aus 60 cm Entfernung ist ein Grad rund ein Zentimeter auf dem Bildschirm. Doppelt so weit weg füllen doppelt so viele Streifenpaare ein Grad.",
+        "people": "Am besten sieht das Auge im Mittel Streifen, von denen drei bis vier Paare auf ein Grad kommen, aus 60 cm rund 3 mm breite Paare. Breitere und feinere brauchen mehr Kontrast. Tardif und andere haben das an 96 Erwachsenen auf zwei Arten bestimmt: einzeln, mit kleinen Streifenmustern, deren Richtung man angeben musste, und auf dem ganzen Bild, wo jede Person die Linie selbst an den Rand legte.",
+        "hill": "Die Kurve dieses Modells ist eine Parabel, wenn man beide Achsen logarithmisch zeichnet. Links vom Gipfel fällt sie nur bis zu einer festen Stufe und bleibt dann flach. Um β/2 Verdoppelungen neben dem Gipfel ist sie auf ein Zehntel gefallen, links nur, wenn die Stufe tiefer liegt.",
+        "numbers": "Einzeln gemessen liegt der Gipfel im Mittel bei 3.62 Paaren pro Grad und einer Empfindlichkeit von 294, das sind 0.34 % Kontrast. β ist 5.13, und die Stufe links liegt bei einem Achtel des Gipfels. Von Mensch zu Mensch ist das verschieden: Die Standardabweichung beträgt 0.82 Paare pro Grad und 135 in der Empfindlichkeit. Auf dem Bild gezogen, beim dritten Versuch, sind es 2.96, 723 und 3.19, die Stufe liegt bei einem Zehntel. Die Höhe streut hier noch stärker, um 505.",
+        "place": "So weit vom linken Rand steht der Gipfel. Das Bild umfasst sechs Verdoppelungen. Jede Verdoppelung des Abstands schiebt den Hügel darum um ein Sechstel der Bildbreite nach links.",
+        "why": "Warum überhaupt ein Hügel? Feine Streifen verwischt schon die Optik des Auges. Bei breiten dämpfen sich benachbarte Stellen der Netzhaut gegenseitig, darum fallen langsame Übergänge weniger auf. Aus beidem zusammen hat Otto Schade die Kurve schon 1956 gedeutet.",
+        "light": "Der Hügel gehört nicht nur zum Auge, sondern auch zum Licht: Bei zehntausendmal weniger Licht fanden Campbell und Robson ihn tiefer und bei breiteren Streifen. Auch die Grösse des Musters zählt. Sind weniger als vier Streifenpaare zu sehen, braucht es mehr Kontrast.",
+        "machbands_link": "Wie benachbarte Stellen der Netzhaut einander dämpfen:",
+        "weber_link": "Eine Schwelle für die Hand statt für das Auge:",
+        "hybrid_link": "Zwei Bilder in einem, getrennt durch diese Kurve. Dort rechnet die Seite mit einer älteren, deren Gipfel bei feineren Streifen liegt:"
+      },
+      "symbols": {
+        "C": "Kontrast, 0 bis 1",
+        "L": "hellstes und dunkelstes Licht der Streifen",
+        "S": "Empfindlichkeit des Auges",
+        "f": "Streifenpaare, die ein Grad füllen",
+        "per_degree": "pro Grad",
+        "n": "Streifenpaare dieser Breite, die ins ganze Bild passen, 2 bis 128",
+        "D": "Abstand des Auges",
+        "W": "Breite des Bildes",
+        "Sm": "Empfindlichkeit am Gipfel",
+        "fm": "Streifenpaare pro Grad am Gipfel",
+        "beta": "Breite der Kurve auf einem Zehntel der Höhe",
+        "doublings": "Verdoppelungen",
+        "xm": "Ort des Gipfels, Anteil der Bildbreite von links",
+        "f0": "Streifenpaare pro Grad am linken Rand",
+        "light": "Licht, Anteil von Weiss",
+        "phi": "Phase der Welle",
+        "x": "Ort, Anteil der Bildbreite von links"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts, es gibt also keine Gleichung über die Zeit. Das Bild bleibt immer gleich; berechnet werden die Linie, die Zahlen darunter und Ihre Marke.",
+        "picture": "Das Licht schwankt als Sinuswelle um ein mittleres Grau, überall gleich hell im Mittel. Die Welle läuft nach rechts immer schneller. Ihre Phase ist so gewählt, dass an jeder Stelle genau die Feinheit steht, die dort stehen soll.",
+        "dots": "Ein gewöhnlicher Bildschirm kennt 256 Grauwerte. In der Mitte dieser Skala ist ein einziger Schritt schon ein Kontrast von 0.6 %, blassere Streifen liessen sich so nicht zeichnen. Darum würfelt die Seite für jeden Bildpunkt zwischen den zwei nächsten Grauwerten, und das Auge mittelt. Das macht das Bild etwas körnig, und Ihr Rand kann dadurch tiefer liegen als in einem Versuch.",
+        "width": "Die Arbeit nennt β die Breite auf halber Höhe. Nach ihrer eigenen Formel, wie sie gedruckt ist, ist es die Breite auf einem Zehntel. Die Seite rechnet nach der Formel: Dann endet der gemessene Hügel bei 59 Streifenpaaren pro Grad, nahe an den rund 60, die als Grenze des Auges gelten. Mit der halben Höhe wären es etwa 590.",
+        "left_out": "Weggelassen: Helligkeit des Bildschirms und des Raums, Alter, Brille, und dass man an den Rändern des Bildes etwas schräg schaut. Die Linie benutzt gemittelte Zahlen, das ist nicht genau das Mittel aller Kurven. Ein Sehtest ist die Seite nicht."
+      },
+      "sweet": {
+        "trick": "Der Trick: Auf jeder Höhe ist der Kontrast von links bis rechts genau gleich. Ein Messgerät fände als Rand eine waagrechte Linie. Den Hügel macht das Auge. Gehen Sie zurück, wandert er nach links, obwohl niemand das Bild berührt hat. Er hängt also nicht an einer Stelle im Bild, sondern am Winkel, den die Streifen im Auge füllen.",
+        "twist": "Und doch ist der Rand, den man sieht, nicht einfach die Empfindlichkeit des Auges. Auf dem Bild zogen die 96 den Gipfel beim ersten Versuch im Mittel 1.9-mal so hoch, wie er einzeln gemessen wurde, beim dritten 2.5-mal. Bei mehr als 6.5 Paaren pro Grad lag ihre Linie dagegen zu tief. Die Forschenden nennen mögliche Gründe: Man urteilt selbst, statt geprüft zu werden, die Augen wandern, und jede Feinheit steht nur in einem schmalen Streifen des Bildes. Zum Messen taugt das Bild nicht, zum Staunen schon."
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrastchart": {
+          "angle": {
+            "title": "10 cm aus 285 cm: 2 Grad",
+            "setting": "Abstand 285 cm, Bild 10 cm breit, Marke ganz links, wo zwei Streifenpaare das Bild füllen würden.",
+            "reads": "Campbell und Robson geben für ihren Bildschirm an, dass 10 cm aus 285 cm 2 Grad füllen. Zwei Paare auf 2 Grad sind eines pro Grad.",
+            "why": "Prüft den Winkel, an dem alle anderen Zahlen hängen. Die beiden runden 2.01 Grad auf 2."
+          },
+          "peak": {
+            "title": "Gipfel: rund 4 Paare pro Grad",
+            "setting": "Startwerte, Marke auf dem Gipfel des gemessenen Hügels.",
+            "reads": "Campbell fand 1968 an sich selbst die grösste Empfindlichkeit bei 4 Streifenpaaren pro Grad.",
+            "why": "Prüft das Mittel der 96 gegen eine unabhängige Messung. Erlaubt ist, was die 96 untereinander streuen: 0.82 von 3.62."
+          },
+          "finest": {
+            "title": "Die feinsten Streifen: 0.175 mm",
+            "setting": "Startwerte: 60 cm Abstand.",
+            "reads": "Als Grenze des Auges gelten etwa 60 Streifenpaare pro Grad.",
+            "why": "Prüft, wo der gemessene Hügel bei vollem Kontrast endet. Keine Zahl der Kurve wurde dafür eingestellt. Dass β die Breite auf einem Zehntel ist, liest die Seite aus der gedruckten Formel, und dieser Vergleich spricht dafür. Ganz unabhängig ist er darum nicht."
+          },
+          "foot": {
+            "title": "Breite Streifen: Empfindlichkeit 37",
+            "setting": "Startwerte, Marke ganz links.",
+            "reads": "Links vom Gipfel ist die Kurve flach, um 0.90 Zehnerpotenzen unter 294.33.",
+            "why": "Prüft die Stufe links am Hügel."
+          },
+          "tenth": {
+            "title": "Neben dem Gipfel: ein Zehntel",
+            "setting": "Abstand 240 cm, Marke bei 21.4 Paaren pro Grad.",
+            "reads": "Gleichung 1 und die Tabelle der Arbeit.",
+            "why": "Prüft, was β bedeutet: die Breite auf einem Zehntel der Höhe.",
+            "step": "Um β/2 = 2.565 Verdoppelungen über dem Gipfel ist die Klammer der Gleichung genau 1. Die Empfindlichkeit ist also um eine Zehnerpotenz kleiner, 29.4 statt 294."
+          },
+          "step_back": {
+            "title": "Viermal so weit weg: ein Drittel nach links",
+            "setting": "Abstand 240 cm statt 60 cm.",
+            "reads": "Die Feinheit wächst im Bild logarithmisch von links nach rechts.",
+            "why": "Prüft, wie weit der Hügel wandert, wenn man zurückgeht.",
+            "step": "Viermal so weit weg sind zwei Verdoppelungen der Streifenpaare pro Grad. Das Bild umfasst sechs, von 2 bis 128. Der Hügel rückt also um 2/6 der Breite."
+          }
+        }
+      },
+      "symbols": {
+        "contrastchart_f": "Streifenpaare pro Grad",
+        "contrastchart_fm": "Streifenpaare pro Grad am Gipfel",
+        "contrastchart_S": "Empfindlichkeit, eins geteilt durch den kleinsten sichtbaren Kontrast",
+        "contrastchart_Sm": "Empfindlichkeit am Gipfel, 294.33",
+        "contrastchart_D": "Abstand des Auges",
+        "contrastchart_n": "Streifenpaare auf 10 cm",
+        "contrastchart_theta": "Winkel, den 10 cm füllen, in Grad",
+        "contrastchart_b": "Breite des feinsten sichtbaren Streifenpaars",
+        "contrastchart_delta": "Tiefe der Stufe unter dem Gipfel, Zehnerpotenzen",
+        "contrastchart_beta": "Breite des Hügels auf einem Zehntel, Verdoppelungen",
+        "contrastchart_dx": "Weg des Hügels, Anteil der Bildbreite",
+        "contrastchart_D12": "Abstand vorher und nachher"
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "rulercompass": {
+      "view_halve": "Egy szög a felezéssel kapott vonalakkal, szaggatva a harmadnál húzott vonal",
+      "view_approach": "Az egyes felezések után kapott szög: felváltva a harmad fölött és alatt, egyre közelebb hozzá",
+      "view_ruler": "Két jellel ellátott vonalzó egy körön és a meghosszabbított egyenesen",
+      "view_paper": "Négyzet alakú lap, bal alsó sarka egy hajtásra hajtva",
+      "view_dial": "Negyedkör az összes egész fokkal; hosszú vonalak a 9° többszöröseinél",
+      "names": {
+        "angle": "Szög",
+        "found": "Kapott",
+        "halvings": "Felezések"
+      },
+      "at": {
+        "tools": "Az asztalon egy körző és egy beosztás nélküli vonalzó van. Ezekkel minden szög felezhető. Három egyenlő részre viszont nem mindegyik osztható.",
+        "here": "Itt újra meg újra megfelez egy szöget, és látja, mennyire közelíti meg a harmadát. Aztán olyan segítséget vesz igénybe, amelyet a régi szabály nem enged: két jelet a vonalzón vagy egy összehajtott papírlapot. Ezekkel sikerül."
+      },
+      "play": {
+        "title": "Keresse meg a harmadot",
+        "hint": "Válassza ki, mivel keresi. Tolja saját kezűleg, vagy hagyja futni.",
+        "way": "Eszköz",
+        "ways": {
+          "halve": "Körző és vonalzó",
+          "ruler": "Vonalzó jelekkel",
+          "paper": "Papír"
+        },
+        "start_halve": "Tovább felezni",
+        "start_ruler": "Vonalzót illeszteni",
+        "start_paper": "Papírt illeszteni",
+        "angle": "Szög",
+        "angle_hint": "A szög, amelyet három egyenlő részre kell osztani.",
+        "steps": "Felezések",
+        "steps_hint": "Mindegyik az utolsó két vonal közötti szöget felezi.",
+        "mark": "Az első jel helye",
+        "mark_hint": "Távolság a szög csúcsától a meghosszabbított egyenesen. A vonalzó mindig átmegy azon a ponton, ahol a felső szár a kört metszi.",
+        "corner": "A sarok helye",
+        "corner_hint": "Hol ér a sarok az első hajtásra, a bal széltől mérve.",
+        "caption_halve": "Vastagon a szög és az utolsó vonal; két kis körzőív metszi egymást rajta. Szaggatva a valódi harmad.",
+        "caption_approach": "A kapott szög 1–8 felezés után, szaggatva a harmad.",
+        "caption_ruler": "Az első jel az egyenesen van. A másodiknak pontosan a kis gyűrűre kell esnie, ahol a vonalzó belép a körbe.",
+        "caption_paper": "A sarok az első hajtáson van. A bal szél azon pontjának, amely a második hajtáson volt, a szög szárára kell esnie.",
+        "status": {
+          "halve": "Felezések: {{steps}}. A kapott szög {{found}}°, a harmad {{third}}° volna. Egy 5 cm sugarú körön a vonal {{off}} mm-rel tér el.",
+          "ruler_misses": "Az egyenestől a körig a vonalzón {{between}} cm mérhető, a jelei 5 cm-re vannak egymástól. Még nem illeszkedik.",
+          "ruler_fits": "Mindkét jel illeszkedik. A vonalzó szöge {{found}}°, ez {{angle}}° harmada.",
+          "paper_misses": "A sarok az első hajtáson van, de a második pont még {{off}} cm-re van a szártól.",
+          "paper_fits": "Mindkét pont a vonalán van. A régi saroktól az újhoz {{found}}° az irány, ez {{angle}}° harmada.",
+          "can": "{{angle}}° esetén csak körzővel és vonalzóval is van pontos út.",
+          "cannot": "Csak körzővel és vonalzóval {{angle}}° esetén nincs pontos út."
+        }
+      },
+      "model": {
+        "halving": "Felezni mindig lehet: két egyenlő körzőív, középpontjuk a két vonalon, a csúcstól egyenlő távolságra, pontosan középen metszi egymást. Itt mindig az utolsó két vonal közötti szöget felezzük.",
+        "series": "A szög n felezés után. A harmadtól való eltérés minden alkalommal feleződik, de sohasem lesz nulla.",
+        "steps": "A körzővel és vonalzóval végzett minden lépés egyeneseket és köröket metsz egymással. A metszéspont kiszámításához elég a négy alapművelet és a négyzetgyök.",
+        "root": "Így néz ki egy új hossz: p és q a már meglévő hosszakból keletkezik a négy alapművelettel.",
+        "third": "Egy szöget megrajzolni annyi, mint a koszinuszát hosszként megrajzolni. Egy szög és a harmada koszinusza között szoros kapcsolat van.",
+        "triple": "c a harmad koszinusza. A harmadik hatványon szerepel.",
+        "sixty": "60° koszinusza egy ketted. A keresett szám ekkor 20° koszinusza, mintegy 0,9397.",
+        "cubic": "60° harmadának egyenlete. Egyetlen tört sem elégíti ki.",
+        "degree": "A négyzetgyökök láncolata olyan számokhoz vezet, amelyek legegyszerűbb egyenlete 1., 2., 4., 8. és így tovább fokú. A 20°-hoz tartozó egyenlet harmadfokú, és nem egyszerűsíthető, mert egyetlen tört sem elégíti ki. A 3 nincs ebben a sorban. Ezért semmilyen szerkesztés nem vezet 60° harmadához.",
+        "ruler": "A jelölt vonalzónál a körön lévő gyűrű ugyanolyan messze van az első jeltől, mint a csúcstól. Így két egyenlő szárú háromszög keletkezik. Az elsőnek a jelnél és a csúcsnál β a szöge, a másodiknak a körön lévő két pontjánál 2β.",
+        "neusis": "A szög a jel, a csúcs és a felső körpont alkotta nagy háromszög külső szöge. Akkora, mint a háromszögnek a jelnél és a körpontnál lévő szöge együtt.",
+        "paper": "A papírnál akkor jó a hajtás, ha mindkét pont a vonalán van. Ekkor három egyforma derékszögű háromszög tölti ki a szöget, mindegyik csúcsa a régi sarokban van. A csúccsal szemben mindegyiknek akkora oldala van, amekkora a hajtások távolsága.",
+        "fold": "Az x hely, ahová a saroknak az első hajtáson kerülnie kell, és a hajtások h távolsága megadja a harmadot."
+      },
+      "computed": {
+        "closed": "Minden kész képletekkel történik. A vonalzónál az oldal azt számolja ki, mekkora rajta a távolság az egyenestől a körig, a papírnál azt, hová viszi a hajtás a második pontot. Ha 0,005 cm-nél kevesebb hiányzik, illeszkedőnek számít. A kör sugara 5 cm, a hajtások 3 cm-re vannak egymástól.",
+        "degrees": "Hogy egy szög körzővel és vonalzóval pontosan harmadolható-e, azt egy ismert tétel mondja meg: 360°/N akkor és csak akkor, ha N nem osztható 3-mal. Egész fokokra ebből az következik, hogy a 9° többszörösei harmadolhatók, más nem. 1° és 90° között ez 90-ből 10.",
+        "left_out": "A vonalaknak itt nincs vastagságuk, és semmi sem csúszik el. A nyolcadik felezés után 60°-nál a körön már csak 0,07 mm hiányzik. Rajzon ezt senki sem látja; a pontos utat a matematika kérdezi. A bizonyításnak itt csak az ötletét mondjuk el."
+      },
+      "sweet": {
+        "answer": "Mert a körző és a vonalzó csak négyzetgyököket ad. A felezéshez elég egy négyzetgyök. A harmadhoz általában egy harmadfokú egyenlet megoldása kell, és azt a négyzetgyökök semmilyen hosszú láncolata sem adja meg. Nem az ügyesség hiányzik tehát: minden szögre érvényes út nincs.",
+        "some": "Egyes szögeknél mégis sikerül. A derékszög harmadolható, mert a 30° közvetlenül megszerkeszthető. A 60° nem. Aki pedig elég sokszor felez, tetszőlegesen megközelíti a harmadot, de pontosan sosem találja el.",
+        "caption": "Az egész fokok 1° és 90° között. Hosszú vonalak: körzővel és vonalzóval pontosan harmadolhatók. 10 ilyen van, a 9° többszörösei.",
+        "more": "Két jel a vonalzón vagy egy papírlap viszont elég az oldal minden szögéhez. Mindkettő harmadfokú egyenletet old meg, mert két dolognak kell egyszerre illeszkednie: a két jelnek vagy a két pontnak. Ezt a helyzetet tologatással lehet megtalálni. Éppen ezt nem engedi a régi szabály: csak két ponton átmenő egyenest és egy pont körüli kört enged meg.",
+        "history": "Az utat az ókor óta keresték. 1837-ben a francia Pierre Wantzel bebizonyította, hogy nincs ilyen. A jelölt vonalzó a „Lemmák könyvében” szerepel, amelyet Arkhimédésznek tulajdonítanak; kétséges, hogy ő írta-e. A hajtás H. Abe ötlete, 1980-ban jelent meg.",
+        "bridges_link": "Még egy út, amelyről bebizonyítható, hogy nincs:",
+        "linkage_link": "Egyenes vonal vonalzó nélkül:"
+      },
+      "symbols": {
+        "theta": "A harmadolandó szög",
+        "beta": "A vonalzó és az egyenes szöge",
+        "a": "Szög n felezés után",
+        "n": "A felezések száma",
+        "p": "A meglévő hosszakból képzett szám",
+        "q": "Második ilyen szám, nem negatív",
+        "s": "Új hossz",
+        "c": "A harmad koszinusza",
+        "h": "A hajtások távolsága",
+        "x": "A sarok helye az első hajtáson, a bal széltől"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulercompass_theta": "A harmadolandó szög",
+        "rulercompass_c": "20° koszinusza",
+        "rulercompass_r": "A kör sugara, egyben a két jel távolsága",
+        "rulercompass_d": "Az első jel távolsága a csúcstól",
+        "rulercompass_g": "Hossz a vonalzón az egyenestől a körig",
+        "rulercompass_N": "Hányszor fér a szög a teljes körbe",
+        "rulercompass_x": "A második pont a hajtás után, a bal széltől",
+        "rulercompass_y": "A második pont a hajtás után, az alsó széltől"
+      },
+      "cases": {
+        "rulercompass": {
+          "ruler": {
+            "title": "Mindkét jel illeszkedik",
+            "setting": "Vonalzó jelekkel, szög 60°, az első jel 9,397 cm-re a csúcstól.",
+            "reads": "Hossz a vonalzón az egyenestől a körig.",
+            "why": "Azt ellenőrzi, hogy 60° harmadánál a vonalzó valóban illeszkedik: ott 5 cm mérhető, annyi, mint a sugár."
+          },
+          "paper": {
+            "title": "A hajtás második pontja",
+            "setting": "Papír, szög 75°. A sarok a bal széltől 6,434 cm-re ér le.",
+            "reads": "A szög, amelyben a második pont a régi sarokból látszik.",
+            "why": "Azt ellenőrzi, hogy a második pont a 75°-os szárra esik, ha a sarok ennek harmadánál, 25°-nál van."
+          },
+          "series": {
+            "title": "Négy felezés",
+            "setting": "Körző és vonalzó, szög 60°, 4 felezés.",
+            "reads": "A negyedik felezés után kapott szög.",
+            "why": "A felezéseket az egyharmadhoz tartó sorral ellenőrzi: 18,75°."
+          },
+          "cubic": {
+            "title": "A jel és az egyenlet",
+            "setting": "Vonalzó jelekkel, szög 60°, az első jel az illeszkedő helyen.",
+            "reads": "Az első jel távolsága a csúcstól, ha mindkét jel illeszkedik.",
+            "why": "Azt ellenőrzi, hogy a vonalzó megoldja a harmadfokú egyenletet: 9,397 cm.",
+            "step": "A jel, a körpont és a csúcs olyan háromszöget alkot, amelynek két oldala r, két szöge 20°. Harmadik oldala 2r-szer 20° koszinusza. Ez a koszinusz az egyenlet 0,9 és 1 közötti megoldása."
+          },
+          "which": {
+            "title": "Mely egész fokok jók",
+            "setting": "Körző és vonalzó, szög 72°, 1 felezés. Minden egész fokot számolunk 1° és 90° között.",
+            "reads": "A körzővel és vonalzóval pontosan harmadolható szögek száma.",
+            "why": "Az oldal szabályát, a 9° többszöröseit, a 360°/N-ről szóló tétellel ellenőrzi: 10 ilyen van.",
+            "step": "72° a kör ötöde, és 5 nem osztható 3-mal. Más egész fokoknál egyszerűsítjük a fok per 360 törtet; a nevezője dönt. A kör p/q részét kitevő szögből ugyanis ismételt felméréssel 1/q kapható, és fordítva."
+          }
+        }
+      }
+    }
+  }
+}

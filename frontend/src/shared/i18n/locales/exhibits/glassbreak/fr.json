@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "glassbreak": {
+      "view_glass": "Un haut-parleur devant un verre à vin, à côté le bord du verre vu d’en haut, qui se déforme en ovale",
+      "view_stress": "Courbe de la contrainte dans le bord au fil du temps, au-dessus la ligne où il casse",
+      "view_need": "Deux courbes : le volume qu’il faut selon l’écart entre le son et la note du verre",
+      "at": {
+        "glass": "Quand on tapote un verre à vin, il sonne avec une note à lui. Ici, on lui envoie exactement ce son, pendant 10 s au plus.",
+        "guess": "Devinez d’abord : une voix très forte, de 105 dB, suffit-elle à casser le verre ?"
+      },
+      "scene": {
+        "side": "Verre de côté",
+        "top": "Bord vu d’en haut"
+      },
+      "stress": {
+        "limit": "Ce que supporte le bord : {{mpa}} MPa",
+        "seconds": "Secondes"
+      },
+      "need": {
+        "ordinary": "Verre ordinaire, paroi 1 mm, rayure 15 µm",
+        "thin": "Verre fin, paroi 0,5 mm, rayure 100 µm",
+        "voice": "Voix, 105 dB",
+        "axis": "Écart à la note, Hz",
+        "caption": "Vers le haut, le volume en décibels auquel le verre casse en 10 s dans ce modèle. Il n’en faut peu que tout près de sa note."
+      },
+      "play": {
+        "title": "Tenir le son",
+        "hint": "Devinez, puis lancez le son. Comparez ensuite les quatre cas. On n’entend rien : de tels volumes abîmeraient l’oreille.",
+        "kind": "Cas",
+        "caption": "L’oscillation est dessinée cinq fois plus large qu’elle n’est, mais au plus à 30 % du rayon, et très ralentie. Le nombre la donne d’un bout à l’autre. Le cercle en pointillé est le bord au repos. La place des morceaux est dessinée, pas calculée.",
+        "stress_caption": "La contrainte dans le bord tant que le son dure. Quand elle atteint la ligne en pointillé, le verre casse.",
+        "level": "Volume au verre",
+        "level_hint": "On a mesuré 105 dB chez un chanteur de rock qui a brisé un verre. On ignore où la mesure a été faite ; la page suppose que c’était au verre. Vers 125 dB, les verres fins éclatent devant un haut-parleur.",
+        "off": "Écart à la note",
+        "off_hint": "0 veut dire : exactement la note que le verre a à cet instant. Ici, 6,5 Hz font 1 % d’écart.",
+        "quality": "Qualité du verre",
+        "quality_hint": "Plus elle est élevée, plus le verre résonne longtemps. On a mesuré environ 1800 à 4200.",
+        "wall": "Épaisseur de la paroi",
+        "scratch": "Rayure la plus profonde du bord",
+        "scratch_hint": "La plupart sont invisibles à l’œil nu.",
+        "own_tile": "Note du verre",
+        "width_tile": "Largeur de la résonance",
+        "ring_tile": "Résonance jusqu’à 37 %",
+        "bears_tile": "Ce que supporte le bord",
+        "stress_tile": "Plus forte contrainte dans le bord",
+        "needed_tile": "Volume nécessaire avec ce son",
+        "kinds": {
+          "voice": "Voix",
+          "speaker": "Haut-parleur",
+          "beside": "1 % à côté",
+          "thin": "Verre fin, voix"
+        },
+        "status": {
+          "guess": "Tout est silencieux. Le verre va-t-il casser ?",
+          "sounds": "Le son dure, le bord oscille.",
+          "holds": "Le verre tient 10 s. Dans ce modèle, avec ce son, il ne casse qu’à partir de {{needed}} dB.",
+          "breaks": "Au bout de {{time}} s, le verre casse. Le bord oscillait de {{swing}} mm d’un bout à l’autre."
+        }
+      },
+      "model": {
+        "intro": "Le bord d’un verre à vin peut osciller comme un ressort : du cercle à l’ovale, puis à l’ovale en travers. Si un son tombe exactement sur sa note, chaque poussée de l’onde sonore arrive au bon moment.",
+        "note": "Cette note dépend de la rigidité, de la densité et de la forme. Pour le verre de la page, c’est 647 Hz. Une paroi deux fois plus épaisse sonne deux fois plus haut, soit une octave au-dessus.",
+        "grow": "Voici comment l’oscillation grandit. Le son apporte sans cesse de l’énergie, le verre en perd sans cesse. Si le son est à côté, un battement s’y ajoute.",
+        "grow_numbers": "Pour le verre de la page, le temps τ vaut 1,5 s. Pile sur la note, 63 % de la plus grande oscillation sont alors atteints. C’est pourquoi il faut tenir le son plusieurs secondes.",
+        "beside": "À côté de la note, il ne reste presque rien, car les poussées arrivent bientôt au mauvais moment.",
+        "beside_numbers": "La résonance n’a que 0,22 Hz de large. À 1 % d’écart, 6,5 Hz, il reste un soixantième. Le verre ne casse alors qu’avec 30 dB de plus, soit 155 dB.",
+        "bend": "L’ovale plie la paroi. Sa surface s’étire, d’autant plus que la paroi est épaisse et le bord étroit.",
+        "scratch": "Le verre casse à sa pire rayure. La contrainte se concentre à sa pointe. Une rayure quatre fois plus profonde réduit de moitié ce que supporte le bord.",
+        "scratch_numbers": "On suppose une rayure de 15 µm. Avec elle, le bord supporte 97 MPa. La voix de 105 dB le porte à 10 MPa, avec 0,2 mm d’oscillation. Le haut-parleur de 125 dB le casse au bout de 5,4 s, à 1,9 mm.",
+        "real": "Des verres différents supportent des efforts très différents : certains ont pu osciller de presque 1 cm, d’autres ont cassé dès un peu plus de 2 mm. On ne peut donc pas prédire quel verre cassera, ni quand.",
+        "glass_link": "Pourquoi un verre chante, et pourquoi l’eau rend le son plus grave :"
+      },
+      "computed": {
+        "loud": "Tout, sauf le volume, découle de formules. La force avec laquelle un son saisit le verre vient en revanche d’une mesure : des chercheurs de Glasgow ont vu des verres fins éclater typiquement à 125 dB, les plus faibles à un peu plus de 2 mm d’oscillation.",
+        "scale": "La page réunit les deux, pour une paroi de 1 mm et une qualité de 3000. 20 dB de plus, c’est dix fois la pression sonore, donc dix fois l’oscillation. Une paroi deux fois plus mince oscille huit fois plus loin et subit quatre fois plus de contrainte.",
+        "doubt": "Une seconde mesure du même groupe montre combien c’est incertain : environ 0,5 mm vers 120 dB, alors que l’oscillation grandissait encore. Ce modèle arrive à la fin à 1,1 mm. Cela correspond à 7 dB.",
+        "follow": "Un vrai verre devient plus grave quand il oscille fort, de 1 à 2 Hz selon les mesures. C’est plus que la largeur de la résonance. Sur cette page, le son suit la note ; rester figé sur la note de départ serait plus difficile.",
+        "left_out": "On suppose un bord de 3 cm de rayon, un calice haut de 6,7 cm, un souffle de 10 s et, pour le verre ordinaire, une rayure de 15 µm. On laisse de côté la seconde note, un peu différente, d’un verre pas tout à fait rond, les rayures qui grandissent en oscillant, et la façon dont la taille et la hauteur du son changent la prise du son sur le verre."
+      },
+      "sweet": {
+        "answer": "Oui, mais presque aucun verre ne convient. Dans ce modèle, une voix de 105 dB ne porte un verre ordinaire qu’au dixième de ce qu’il supporte. On suppose pour cela une rayure de 15 µm. Si la paroi est deux fois plus mince et la rayure du bord profonde de 0,1 mm, il casse au bout de 8,4 s. L’un des deux seul ne suffit pas.",
+        "swing": "C’est comme une balançoire : de petites poussées suffisent si chacune vient à temps. Ici, il y en a environ 650 par seconde. Presque aussi important : le verre résonne longtemps et en perd donc peu.",
+        "record": "En 2005, le chanteur de rock Jamie Vendera a brisé un verre à vin par sa seule voix dans l’émission MythBusters, avec 105 dB mesurés. On ignore où la mesure a été faite ; la page suppose que c’était au verre. Selon Scientific American, c’était la première preuve en vidéo. Il a essayé douze verres avant de trouver le bon.",
+        "care": "Ne l’imitez pas : des éclats volent, et un tel bruit abîme l’ouïe. L’institut américain NIDCD donne 110 à 129 dBA pour les sirènes et met en garde contre une perte auditive dès 85 dBA si l’on y est exposé longtemps ou souvent."
+      },
+      "symbols": {
+        "f": "note du verre",
+        "E": "module de Young du verre",
+        "rho": "masse volumique du verre",
+        "a": "épaisseur de la paroi",
+        "R": "rayon du bord",
+        "H": "hauteur du calice d’épaisseur égale",
+        "k": "nombre de forme du calice",
+        "A": "écart du bord au repos",
+        "Ainf": "écart auquel il se stabilise",
+        "t": "temps depuis le début du son",
+        "tau": "temps où la résonance tombe à 37 %",
+        "Q": "qualité du verre",
+        "df": "écart du son à la note",
+        "i": "unité imaginaire",
+        "A0": "écart auquel il se stabilise pile sur la note",
+        "sigma": "contrainte à la surface de la paroi",
+        "sigmaB": "contrainte à laquelle le verre casse",
+        "K": "ténacité du verre, 0,75 MPa·√m",
+        "c": "profondeur de la rayure",
+        "L": "niveau sonore au verre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glassbreak": {
+          "note": {
+            "title": "La note du verre : 650 Hz",
+            "setting": "Le verre de la page : paroi de 1 mm, rayon de 3 cm.",
+            "reads": "La formule de l’oscillation la plus grave d’un calice, d’après A. P. French.",
+            "why": "Vérifie la note par rapport à celle que le groupe de Glasgow donne pour un tel verre. Il n’indique pas la hauteur du calice, d’où 0,4 % d’écart."
+          },
+          "width": {
+            "title": "Une résonance très étroite",
+            "setting": "Le verre de la page, le son est désaccordé lentement.",
+            "reads": "La largeur de la résonance est la note divisée par la qualité.",
+            "why": "Vérifie à quel écart il reste encore la moitié de la puissance. Le groupe donne 0,25 Hz comme typique de ses verres."
+          },
+          "ring": {
+            "title": "Combien de temps il résonne : 1,5 s",
+            "setting": "Le verre de la page, qualité 3000.",
+            "reads": "Le temps où l’oscillation tombe à 37 %.",
+            "why": "Vérifie la résonance par rapport à la mesure. La note y était d’environ 630 Hz, d’où la petite différence."
+          },
+          "voice": {
+            "title": "La voix : un dixième de l’oscillation",
+            "setting": "105 dB au lieu de 125 dB, même verre, pile sur la note.",
+            "reads": "20 dB de moins, c’est un dixième de la pression sonore.",
+            "why": "Vérifie comment l’oscillation varie avec le volume.",
+            "step": "10 dB de moins, c’est un dixième de la puissance sonore, 20 dB un centième. L’oscillation va avec la racine, donc un dixième : 0,2 mm au lieu de 2 mm."
+          },
+          "bend": {
+            "title": "Le bord plié : 100 MPa",
+            "setting": "Paroi de 1 mm, 2 mm d’oscillation d’un bout à l’autre.",
+            "reads": "Allongement fois module de Young. L’écart au repos est la moitié, 1 mm.",
+            "why": "Vérifie la formule de flexion sur la courbe elle-même.",
+            "step": "On calcule la courbure de l’ovale là où il oscille le plus, vers l’extérieur et vers l’intérieur, et on la compare à celle du cercle. Fois la demi-épaisseur et le module de Young, cela donne 100,4 MPa. La page néglige les petits termes supérieurs."
+          },
+          "scratch": {
+            "title": "La rayure décide : 97 MPa",
+            "setting": "Une rayure de 15 µm, 125 dB.",
+            "reads": "La contrainte à laquelle une fissure au bord d’une plaque se met à courir.",
+            "why": "Vérifie à quelle contrainte le verre de la page casse.",
+            "step": "La ténacité de 0,75 MPa·√m vient du bureau américain des normes, le facteur 1,122 de la formule d’une courte fissure au bord. Les deux ensemble donnent 97,4 MPa."
+          }
+        }
+      },
+      "symbols": {
+        "glassbreak_f": "note du verre",
+        "glassbreak_Q": "qualité du verre",
+        "glassbreak_E": "module de Young, 60 GPa",
+        "glassbreak_rho": "masse volumique, 2700 kg/m³",
+        "glassbreak_a": "épaisseur de la paroi",
+        "glassbreak_R": "rayon du bord",
+        "glassbreak_H": "hauteur du calice d’épaisseur égale",
+        "glassbreak_k": "nombre de forme du calice",
+        "glassbreak_A": "écart au repos",
+        "glassbreak_width": "largeur de la résonance",
+        "glassbreak_tau": "temps où la résonance tombe à 37 %",
+        "glassbreak_s": "oscillation d’un bout à l’autre, aux deux niveaux",
+        "glassbreak_L": "les deux niveaux sonores",
+        "glassbreak_sigma": "contrainte à la surface de la paroi",
+        "glassbreak_sigmaB": "contrainte à laquelle le verre casse",
+        "glassbreak_K": "ténacité du verre",
+        "glassbreak_c": "profondeur de la rayure"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spraycan": {
+      "at": {
+        "can": "Une bombe de gaz dépoussiérant, vue en coupe, comme celles qui servent à souffler la poussière. Elle ne contient pas d’air, mais un gaz liquéfié : liquide en bas, sa vapeur au-dessus. À côté, un thermomètre indique la température de la bombe.",
+        "play": "Appuyez sur le bouton et tenez-le une minute. Essayez ensuite avec une bombe presque vide. Et, pour comparer, laissez sortir du liquide au lieu du gaz. Quand cela suffit-il pour du givre ?"
+      },
+      "view_can": "Une bombe aérosol en coupe, avec du liquide dedans et un jet qui sort de la buse, à côté d’elle un thermomètre",
+      "view_cooling": "La température de la bombe pendant 60 secondes de pulvérisation, et dessous, en tirets, le point d’ébullition du gaz",
+      "view_filling": "Deux courbes selon le contenu : si du gaz sort, une bombe presque vide est bien plus froide après dix secondes qu’une pleine ; si du liquide sort, toutes restent presque aussi chaudes que la pièce",
+      "drawn": {
+        "clock": "après {{value}} s",
+        "temperature": "{{value}} °C",
+        "pressure": "pression : {{value}} bar",
+        "out": "sorti : {{value}} g",
+        "flow": "débit : {{value}} g/s"
+      },
+      "chart": {
+        "time": "temps, s",
+        "temperature": "température, °C",
+        "can": "bombe",
+        "boiling": "point d’ébullition du gaz",
+        "cooling_caption": "Le point marque le moment que vous voyez en haut. La ligne pointillée est à 0 °C.",
+        "filling": "contenu au départ, g",
+        "after_ten": "température après dix secondes, °C",
+        "vapour": "du gaz sort",
+        "liquid": "du liquide sort",
+        "filling_caption": "Calculé pour l’isobutane dans une pièce à 20 °C, avec une valve qui laisse passer 1 g/s à cette température."
+      },
+      "play": {
+        "title": "Refroidissez la bombe en pulvérisant",
+        "hint": "Une seconde ici, c’est quatre secondes de pulvérisation. Dès que vous changez quelque chose, tout recommence.",
+        "caption": "Le thermomètre indique la température de toute la bombe, le trait le point d’ébullition du gaz. Le jet et le givre sont seulement suggérés ; le givre apparaît dès que la bombe est à 0 °C.",
+        "tap": "Ce qui sort",
+        "vapour": "Gaz",
+        "liquid": "Liquide",
+        "gas": "Dans la bombe",
+        "butane": "Butane",
+        "isobutane": "Isobutane",
+        "r134a": "R-134a",
+        "fill": "Contenu au départ",
+        "fill_hint": "Liquide et vapeur ensemble. Dans le modèle, la bombe contient un demi-litre.",
+        "flow": "Débit de la valve à 20 °C",
+        "flow_hint": "La fiche technique d’un aérosol dépoussiérant indique 0,5 g/s. Selon un fabricant, les plus forts sont jusqu’à trois fois plus puissants. Quand la bombe refroidit, le débit faiblit.",
+        "room": "Température de la pièce",
+        "room_hint": "C’est aussi celle de la bombe au départ.",
+        "evaporated_tile": "Évaporé dans la bombe",
+        "heat_tile": "Chaleur qu’il a fallu",
+        "latent_tile": "Chaleur par gramme, à la température de la pièce",
+        "frost_tile": "0 °C atteint après",
+        "never": "pas dans cette minute",
+        "boiling_tile": "Point d’ébullition du gaz",
+        "half_tile": "Valve fermée : à moitié réchauffée en",
+        "warm": "pas encore refroidie",
+        "status": {
+          "shut": "La bombe est à la température de la pièce.",
+          "colder": "Dans le modèle, la bombe est à {{value}} °C, {{drop}} °C de moins que la pièce.",
+          "frost": "Dans le modèle, la bombe est à {{value}} °C. Si l’air est assez humide, du givre se forme.",
+          "floor": "Elle ne refroidira plus guère : la bombe est au point d’ébullition, {{boiling}} °C, et presque plus rien ne sort.",
+          "liquid": "Du liquide sort. Presque rien ne s’évapore dans la bombe : elle n’est que {{drop}} °C plus froide que la pièce.",
+          "dry": "Après {{at}} s, il n’y a plus de liquide, à {{value}} °C. Le modèle s’arrête ici."
+        }
+      },
+      "model": {
+        "intro": "Pourquoi la bombe devient-elle froide ? Le gaz qui sort doit d’abord se former dans la bombe à partir du liquide. S’évaporer demande de la chaleur, et le liquide la prend à ce qui est le plus proche : à lui-même et à la tôle.",
+        "balance": "La chaleur que demande l’évaporation manque ensuite à la bombe. Pour l’isobutane à 20 °C, c’est 334 J par gramme. Cette chaleur réchaufferait 80 g d’eau de 1 °C.",
+        "capacity": "La baisse de température dépend de ce qu’il reste dans la bombe. C’est le liquide qui compte le plus, la tôle compte peu : avec 100 g d’isobutane, elle fait 15 %.",
+        "to_clay": "Le même froid, avec de l’eau et de l’argile :",
+        "pressure": "Avec la température, la pression baisse aussi. Dans la bombe d’isobutane, elle est de 3,0 bar à 20 °C et encore de 1,6 bar à 0 °C. C’est pourquoi le jet faiblit à mesure qu’on pulvérise. Au point d’ébullition, la pression est celle de l’air extérieur, et plus rien ne pousse le gaz dehors.",
+        "to_pump": "Une machine qui vit d’un gaz qui bout dans le froid à basse pression :",
+        "liquid": "De beaucoup de bombes, par exemple de laque, il sort du liquide par un tube plongeur. Il suffit alors que s’évapore dans la bombe de quoi remplir de vapeur la place libérée. Pour l’isobutane, c’est 0,014 g par gramme sorti.",
+        "outside": "Le froid n’a pas disparu : le liquide ne s’évapore que dehors et refroidit ce qu’il touche. Selon la fiche technique d’un aérosol dépoussiérant, le contact avec le liquide peut provoquer des gelures.",
+        "frost": "Le givre est de l’eau de l’air qui a gelé. À 20 °C et 50 % d’humidité, la bombe se couvre de buée dès qu’elle est au-dessous de 9 °C environ. Au-dessous de 0 °C, cela peut devenir du givre.",
+        "to_dew": "Quand l’air rend son eau :"
+      },
+      "computed": {
+        "energy": "Le modèle tient le compte de l’énergie de la bombe, vingt fois par seconde. Le gaz qui sort emporte de l’énergie, l’air de la pièce en rend un peu. De l’énergie et de la masse qui restent découle la température.",
+        "tables": "La pression, la densité et la chaleur du liquide et de la vapeur viennent des tables de l’institut américain NIST, de −30 à 30 °C. Entre deux lignes, on interpole.",
+        "nozzle": "Le débit suit la pression comme dans une tuyère. Tant que la pression dans la bombe dépasse environ 1,7 fois celle du dehors, le gaz passe dans la buse à la vitesse du son.",
+        "half": "Une fois la valve refermée, la bombe se réchauffe lentement. Dans ce temps, la moitié de l’écart avec la pièce disparaît. Après une minute de pulvérisation à 1 g/s avec la bombe pleine d’isobutane, c’est 15 minutes. Seule la descente est rapide : au départ, l’évaporation demande alors 334 W, et l’air n’en apporte que 13 W, même à −11,7 °C.",
+        "assumed": "On suppose une bombe d’un demi-litre avec 85 g de tôle d’acier, 0,04 m² de surface et un échange de 10 W/(m²·K) avec l’air, le bas de ce que Wikipédia donne pour l’air.",
+        "measured": "Une mesure de Jerry Adams invite à la prudence. Il a fait fonctionner trois minutes une cartouche de butane à moitié pleine sous un réchaud de camping. 7 g se sont évaporés, et elle a refroidi de 4 °C. Calculé d’après les seuls grammes, ce serait presque 9 °C. Il soupçonne que de la chaleur est venue de l’air et de la flamme. La cartouche pleine n’a refroidi que d’un peu moins de 2 °C : la mesure le dit aussi, plus elle est vide, plus elle est froide.",
+        "left_out": "On laisse de côté la chaleur de la main et celle de l’eau qui se dépose sur la bombe, les mélanges de plusieurs gaz et tout ce qui est dissous dans le propulseur. De plus, toute la bombe a ici une seule température ; une vraie est la plus froide là où se trouve le liquide."
+      },
+      "sweet": {
+        "emptier": "L’astuce tient à ce qu’il reste dedans. Quand 1 g d’isobutane s’évapore, une bombe qui en contient 100 g refroidit de 1,2 °C dans le modèle, une qui en contient 30 g de 2,9 °C. Il y a moins de matière pour céder la chaleur. À 1 g/s, la bombe pleine (250 g) est donc encore à 15 °C après dix secondes et met 47,5 s pour atteindre 0 °C. La bombe presque vide (30 g) y est presque après dix secondes ; à 0,5 g/s, valeur d’une fiche technique, seulement après 21 s.",
+        "liquid": "Si du liquide sort à 1 g/s, la bombe pleine reste à 19,9 °C pendant les mêmes dix secondes. Ce qui compte n’est pas la quantité qui sort, mais ce qui s’en évapore déjà dans la bombe.",
+        "floor": "Et il y a une limite, le point d’ébullition à la pression de l’air : −11,7 °C pour l’isobutane, −26,1 °C pour le R-134a. Le butane pur bout déjà à −0,5 °C. Avec lui, dans le modèle, la bombe ne devient guère plus froide que la glace qui fond."
+      },
+      "symbols": {
+        "L": "chaleur que demande un gramme pour s’évaporer",
+        "dm": "masse qui s’évapore",
+        "C": "chaleur que cèdent la bombe et son contenu par degré",
+        "dT": "refroidissement de la bombe",
+        "m": "masse du liquide dans la bombe",
+        "c": "chaleur que cède un gramme du liquide par degré",
+        "ms": "masse de la tôle d’acier",
+        "cs": "chaleur que cède un gramme d’acier par degré",
+        "dmv": "masse qui s’évapore dans la bombe",
+        "dm_liquid": "masse du liquide qui sort",
+        "rho_v": "densité de la vapeur dans la bombe",
+        "rho_l": "densité du liquide",
+        "E": "énergie de la bombe et de son contenu",
+        "t": "temps",
+        "K": "chaleur que donne l’air par seconde et par degré d’écart",
+        "Ta": "température de la pièce",
+        "T": "température de la bombe",
+        "flow": "masse qui sort par seconde",
+        "h": "énergie qu’un gramme de cette masse emporte",
+        "half": "temps jusqu’à ce que la moitié de l’écart avec la pièce ait disparu"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spraycan": {
+          "boiling": {
+            "title": "Le point d’ébullition du R-134a",
+            "setting": "R-134a, 30 g, après une minute.",
+            "reads": "MG Chemicals, fiche technique d’un aérosol de R-134a pur : point d’ébullition −26,2 °C.",
+            "why": "Vérifie la limite au-dessous de laquelle le gaz qui sort ne peut pas refroidir la bombe. On compare la case « Point d’ébullition du gaz », −26,1 °C ; après la minute, la bombe elle-même n’est encore qu’à −23,4 °C."
+          },
+          "pressure": {
+            "title": "La pression dans la bombe",
+            "setting": "Isobutane, 21,1 °C, valve encore fermée.",
+            "reads": "NIOSH, guide de poche des produits chimiques : pression de vapeur de l’isobutane 3,1 atm à 70 °F.",
+            "why": "Vérifie la pression qui pousse le gaz dehors."
+          },
+          "latent": {
+            "title": "La chaleur pour un gramme de butane",
+            "setting": "Butane, pièce à 5 °C.",
+            "reads": "Jerry Adams (2017) : 386 J évaporent 1 g de butane.",
+            "why": "Vérifie la chaleur d’évaporation. La valeur de la source convient à 0 °C ; à 5 °C, il en faut un peu moins."
+          },
+          "cooling": {
+            "title": "Dix secondes calculées à la main",
+            "setting": "Isobutane, 250 g, après 10 s.",
+            "reads": "NIST : isobutane à 20 °C, 334,33 J/g pour s’évaporer, 2,3982 J/(g·K). Adams : 85 g d’acier, 0,49 J/(g·K).",
+            "why": "Vérifie le refroidissement de la bombe pleine par une seule division.",
+            "step": "Les 9,27 g sortis après 10 s se lisent sur la page. On suppose qu’il s’en est évaporé exactement autant, et on divise la chaleur nécessaire par ce que le liquide et la tôle cèdent par degré. On néglige que la vapeur dans la bombe change en refroidissant ; d’où le petit écart."
+          },
+          "liquid": {
+            "title": "De la vapeur pour la place vide",
+            "setting": "Isobutane, 250 g, du liquide sort, après 10 s.",
+            "reads": "NIST : isobutane à 20 °C, liquide 556,86 kg/m³, vapeur 7,9134 kg/m³.",
+            "why": "Vérifie combien peu s’évapore dans la bombe quand du liquide sort.",
+            "step": "Le liquide et la vapeur remplissent toujours toute la bombe. Le liquide qui part doit être remplacé par de la vapeur, d’où la fraction. Les 9,99 g se lisent sur la page."
+          },
+          "warming": {
+            "title": "À moitié réchauffée",
+            "setting": "Isobutane, 250 g, après 60 s.",
+            "reads": "Wikipédia : 10 à 100 W/(m²·K) entre une surface et l’air. NIST : 2,3982 J/(g·K) à 20 °C.",
+            "why": "Vérifie avec quelle lenteur la bombe se remet dans la pièce.",
+            "step": "Il reste 209,6 g d’isobutane et 85 g de tôle. Avec 0,04 m² et 10 W/(m²·K), l’air donne 0,4 W par degré. L’écart diminue alors de façon exponentielle. Le liquide froid cède par degré un peu moins qu’à 20 °C, d’où le petit écart."
+          }
+        }
+      },
+      "symbols": {
+        "spraycan_L": "chaleur que demande un gramme pour s’évaporer",
+        "spraycan_c": "chaleur que cède un gramme du liquide par degré",
+        "spraycan_steel": "chaleur que cède la tôle d’acier par degré : 85 g fois 0,49 J/(g·K)",
+        "spraycan_pT": "pression de la vapeur au-dessus du liquide à la température T",
+        "spraycan_Tb": "point d’ébullition à la pression de l’air",
+        "spraycan_p0": "pression de l’air",
+        "spraycan_hv": "énergie d’un gramme de vapeur",
+        "spraycan_hl": "énergie d’un gramme de liquide",
+        "spraycan_dT": "refroidissement de la bombe",
+        "spraycan_dm": "masse qui est sortie",
+        "spraycan_M": "contenu au départ",
+        "spraycan_dmv": "masse qui s’est évaporée dans la bombe",
+        "spraycan_rhov": "densité de la vapeur",
+        "spraycan_rhol": "densité du liquide",
+        "spraycan_half": "temps jusqu’à ce que la moitié de l’écart avec la pièce ait disparu",
+        "spraycan_m": "masse encore dans la bombe",
+        "spraycan_K": "chaleur que donne l’air par seconde et par degré d’écart"
+      }
+    }
+  }
+}

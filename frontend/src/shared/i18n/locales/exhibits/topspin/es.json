@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "topspin": {
+      "at": {
+        "hit": "Usted está en la línea de fondo de una pista de tenis y golpea a 108 km/h. La pelota debe pasar la red y botar antes de la línea del otro lado, a 23,77 m como mucho.",
+        "spin": "Topspin es efecto hacia delante: la parte superior de la pelota gira en el sentido del vuelo. Así la pelota baja antes que con el mismo golpe sin efecto.",
+        "you": "Usted elige el efecto, el ángulo, la velocidad y la altura del golpe. La línea discontinua es el mismo golpe sin efecto."
+      },
+      "view_court": "La pista de tenis de lado: el camino de la pelota sobre la red y después del bote, y en línea discontinua el mismo golpe sin efecto",
+      "view_window": "Qué ángulos caen dentro según el efecto, y el golpe elegido ahora",
+      "view_trick": "Esquema: detrás de una pelota con topspin el aire se desvía hacia arriba y la pelota es empujada hacia abajo",
+      "play": {
+        "title": "Golpee",
+        "hint": "Cada control empieza un golpe nuevo. ¿Cuán plano y cuán alto puede golpear, con efecto y sin él?",
+        "topspin": "Topspin",
+        "no_spin": "Sin efecto",
+        "hard": "Más fuerte, más topspin",
+        "spin": "Efecto",
+        "spin_hint": "Vueltas por segundo. Por encima de cero es topspin; por debajo, efecto hacia atrás, el cortado del tenis.",
+        "angle": "Ángulo",
+        "angle_hint": "Con qué inclinación sale la pelota de la raqueta, medida desde la horizontal.",
+        "speed": "Velocidad del golpe",
+        "height": "Altura del golpe",
+        "court": "Suelo",
+        "clay": "Tierra batida",
+        "grass": "Hierba",
+        "land_tile": "Bota a los",
+        "land_note": "La línea está a 23,77 m.",
+        "land_net": "si no hubiera red",
+        "net_tile": "Sobre el borde de la red",
+        "net_note": "bajo cero: por debajo",
+        "net_none": "no llega hasta la red",
+        "window_tile": "Margen para el ángulo",
+        "window_note": "de {{low}}° a {{high}}°; sin efecto {{plain}}°",
+        "window_none": "Ningún ángulo cae dentro. Sin efecto: {{plain}}°",
+        "force_tile": "Fuerza del efecto",
+        "force_down": "hacia abajo, al golpear; la pelota pesa 0,56 N",
+        "force_up": "hacia arriba, al golpear; la pelota pesa 0,56 N",
+        "force_none": "Sin efecto no existe.",
+        "after_tile": "Velocidad tras el bote",
+        "after_note": "antes {{before}}; con igual caída sin efecto {{plain}} km/h",
+        "kick_tile": "Después sube hasta",
+        "kick_note": "calculado con aire y efecto",
+        "out_note": "solo para pelotas que caen dentro",
+        "caption": "A la mitad de la velocidad real. Las alturas están estiradas y la pelota, ampliada. La flecha es la fuerza del efecto. Lo que vuela más lejos sale de la imagen.",
+        "status": {
+          "in": "Dentro: la pelota bota {{m}} m antes de la línea de fondo.",
+          "net": "Red: la pelota no pasa.",
+          "long": "Fuera: la pelota bota {{m}} m detrás de la línea de fondo.",
+          "plain_in": "El mismo golpe sin efecto: dentro, {{m}} m antes de la línea.",
+          "plain_net": "El mismo golpe sin efecto: a la red.",
+          "plain_long": "El mismo golpe sin efecto: fuera, {{m}} m detrás de la línea.",
+          "still": "No gira, así que ningún efecto la empuja."
+        }
+      },
+      "scene": {
+        "spun": "este golpe",
+        "plain": "sin efecto",
+        "net": "red",
+        "line": "línea de fondo",
+        "time": "{{t}} s",
+        "force": "fuerza",
+        "air": "aire"
+      },
+      "chart": {
+        "caption": "Gris: ángulos que caen dentro a esta velocidad y altura. El punto es su golpe.",
+        "spin": "Vueltas por segundo",
+        "flat": "muy plano: red",
+        "steep": "muy alto: fuera"
+      },
+      "sweet": {
+        "answer": "Porque la pelota lanza el aire hacia arriba. Su parte superior gira contra el aire que pasa y la inferior va con él. Por eso, abajo el aire se queda más tiempo pegado a la pelota y detrás de ella se desvía hacia arriba. Quien lanza aire hacia arriba es empujado hacia abajo. Es el efecto Magnus. En el golpe de esta página son 0,33 N al principio, el 59 % del peso de la pelota, y el peso se suma.",
+        "caption": "La pelota de lado; vuela hacia la derecha. El aire es un esquema, no está calculado.",
+        "window": "Esto ayuda porque un golpe puede fallar de dos maneras: muy plano, da en la red; muy alto, se va fuera. Desde 1 m de altura y a 108 km/h, en este modelo solo caen dentro sin efecto los ángulos de 4,0° a 8,2°. Con 40 vueltas por segundo son de 6,6° a 15,0°, más o menos el doble de margen. A 144 km/h quedan 1,4° sin efecto y 4,7° con 50 vueltas.",
+        "kick": "También sin efecto se puede acertar en el mismo sitio, con un golpe más plano, a 5,1°. Pero pasa solo 23 cm por encima de la red en vez de 71 cm. Y llega más plano, a 13° en vez de 20°. En tierra batida bota después a 0,6 m; la pelota con topspin, a 1,0 m."
+      },
+      "model": {
+        "intro": "Sobre la pelota en vuelo actúan su peso y el aire. El aire la frena y, si gira, también la empuja de través al vuelo.",
+        "forces": "Las dos fuerzas del aire crecen con el cuadrado de la velocidad. L es la fuerza de Magnus: hacia abajo con topspin, hacia arriba con efecto hacia atrás.",
+        "lift": "Lo que cuenta es lo rápido que el giro mueve la piel de la pelota comparado con el vuelo. El coeficiente queda siempre por debajo de 0,5. En el golpe de esta página la piel va a 8,3 m/s y el coeficiente es 0,18.",
+        "drag": "El efecto también frena: en el golpe de esta página el coeficiente de resistencia sube de 0,55 a 0,69. Ambas fórmulas las da el físico Rod Cross, la segunda según mediciones de A. Stepanek.",
+        "measured": "¿Hasta qué punto es cierto? Cross y C. Lindsey filmaron pelotas de tenis en vuelo. Cuando la piel iba de 0,14 a 0,53 veces tan rápido como la pelota, hallaron coeficientes de Magnus de 0,1 a 0,3, muy distintos de un golpe a otro. La fórmula da ahí de 0,11 a 0,26.",
+        "bounce": "En el bote cuenta el punto que toca el suelo. Sin efecto resbala a toda la velocidad de la pelota; con topspin, más despacio. Si la pelota agarra, pierde la parte de la segunda línea. Pero el rozamiento no puede quitar más que la tercera línea: entonces la pelota resbala hasta el final.",
+        "courts": "En el golpe de esta página la velocidad baja en tierra batida de 63 a 47 km/h. Si la pelota llegara igual pero sin efecto, quedarían 33 km/h. En hierba bota menos alto, 0,7 m en vez de 1,0 m. Cómo una pelota puede incluso volver atrás al botar lo muestra"
+      },
+      "computed": {
+        "motion": "El peso tira hacia abajo, la resistencia contra el vuelo y la fuerza de Magnus de través.",
+        "solved": "Se calcula con el método de Runge-Kutta en pasos de 10 ms, una vez con efecto y otra sin él. La pelota pesa 57 g y tiene 3,3 cm de radio. La red mide 0,914 m de alto en el centro y está a 11,887 m de la línea de fondo. La página busca los ángulos límite partiendo el intervalo por la mitad.",
+        "ground": "Para la tierra batida vale aquí: vuelve 0,85 de la velocidad hacia abajo, y el coeficiente de rozamiento es 0,9; para la hierba, 0,675 y 0,55. Para la tierra son los números de Cross, y 0,9 es el máximo que da; para la hierba, el centro de sus márgenes. El 0,2 con que rebota el punto de contacto es el centro de lo que da para la mayoría de las pelotas. La pelota cuenta como esfera hueca delgada.",
+        "disagree": "Las mediciones se contradicen: en vuelo, Cross y Lindsey hallaron un coeficiente de resistencia de alrededor de 0,51 que no crecía con el efecto. Calculado así, con 40 vueltas por segundo quedan 6,8° de margen en vez de 8,4°, y sin efecto 4,0° en vez de 4,2°. La ventaja se reduce, pero se mantiene.",
+        "left_out": "No se tiene en cuenta: el viento, el efecto lateral, los golpes cruzados, el tamaño de la pelota en la red y en la línea, ni que el giro se debilita en vuelo. Con pelotas lentas y muchísimo topspin la página va más allá de lo medido. El mismo efecto de lado en vez de hacia abajo lo muestra"
+      },
+      "symbols": {
+        "L": "fuerza de Magnus, de través al vuelo",
+        "D": "resistencia del aire, contra el vuelo",
+        "rho": "densidad del aire, 1,21",
+        "CL": "coeficiente de la fuerza de Magnus",
+        "CD": "coeficiente de resistencia",
+        "A": "sección de la pelota",
+        "v": "velocidad de la pelota",
+        "u": "velocidad de la piel por el efecto",
+        "r": "radio de la pelota, 0,033",
+        "omega": "velocidad de giro, el efecto",
+        "s": "velocidad del punto que toca el suelo",
+        "vx": "velocidad a lo largo del suelo al botar",
+        "dv": "velocidad que la pelota pierde a lo largo del suelo",
+        "ex": "parte con que el punto de contacto rebota, 0,2",
+        "mu": "coeficiente de rozamiento del suelo",
+        "ey": "parte de la velocidad hacia abajo que vuelve hacia arriba",
+        "w": "velocidad hacia abajo al botar",
+        "m": "masa de la pelota, 0,057",
+        "vec_v": "velocidad como flecha; con punto, su cambio",
+        "g": "aceleración de la gravedad, hacia abajo",
+        "vhat": "dirección del vuelo, una flecha de longitud 1",
+        "nhat": "flecha de longitud 1 de través al vuelo, hacia abajo con topspin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "topspin": {
+          "level": {
+            "title": "Golpe horizontal: 10,85 m",
+            "setting": "108 km/h, 20 vueltas por segundo, desde 1 m de altura, horizontal. Imagínese que no hay red.",
+            "reads": "Rod Cross calcula para este golpe 10,85 m hasta el bote.",
+            "why": "Comprueba juntos el vuelo y la fuerza de Magnus. La página obtiene 10,79 m. Cross usa las mismas fórmulas: esto comprueba el cálculo, no la naturaleza."
+          },
+          "spun": {
+            "title": "El margen con topspin: 6,4°",
+            "setting": "108 km/h, 20 vueltas por segundo, desde 1 m de altura.",
+            "reads": "Cross: hay que golpear la pelota a 5,5° como mínimo y a 11,9° como máximo.",
+            "why": "Comprueba lo esencial de la página. Obtiene 6,7°, de 5,5° a 12,2°."
+          },
+          "plain": {
+            "title": "El margen sin efecto: 4,1°",
+            "setting": "El mismo golpe sin efecto.",
+            "reads": "Cross: de 4,0° a 8,1°.",
+            "why": "Es el valor de comparación. La página obtiene 4,2°, de 4,0° a 8,2°."
+          },
+          "lift": {
+            "title": "El coeficiente de la fuerza de Magnus: 0,20",
+            "setting": "30 m/s y 300 rad/s, es decir, 48 vueltas por segundo.",
+            "reads": "Cross calcula este ejemplo: la piel va a 9,9 m/s y el coeficiente es 0,20.",
+            "why": "Comprueba si la fórmula se ha copiado bien."
+          },
+          "drag": {
+            "title": "El frenado a 30 m/s: 1,026 N",
+            "setting": "108 km/h sin efecto.",
+            "reads": "Cross: 0,00114 por el cuadrado de la velocidad, 1,026 N a 30 m/s.",
+            "why": "Casi el doble del peso de la pelota. La página obtiene 1,025 N; Cross redondea por el camino."
+          },
+          "bounce": {
+            "title": "Después del bote: 13,0 m/s",
+            "setting": "El golpe de esta página, en tierra batida.",
+            "reads": "A partir de la regla de Cross para pelotas que agarran y de la esfera hueca, resuelto a mano.",
+            "why": "Comprueba el cálculo del bote, no la naturaleza: un signo equivocado del efecto se notaría aquí.",
+            "step": "El punto de contacto rebota con 0,2 de su velocidad. El momento angular respecto a él se conserva. Son dos ecuaciones para la velocidad y el giro después."
+          }
+        }
+      },
+      "symbols": {
+        "topspin_L": "fuerza de Magnus, de través al vuelo",
+        "topspin_D": "resistencia del aire, contra el vuelo",
+        "topspin_rho": "densidad del aire, 1,21",
+        "topspin_CL": "coeficiente de la fuerza de Magnus",
+        "topspin_CD": "coeficiente de resistencia",
+        "topspin_A": "sección de la pelota",
+        "topspin_v": "velocidad de la pelota",
+        "topspin_u": "velocidad de la piel por el efecto",
+        "topspin_r": "radio de la pelota, 0,033",
+        "topspin_omega": "velocidad de giro, el efecto",
+        "topspin_m": "masa de la pelota, 0,057",
+        "topspin_vecv": "velocidad como flecha; con punto, su cambio",
+        "topspin_g": "aceleración de la gravedad, hacia abajo",
+        "topspin_vhat": "dirección del vuelo, una flecha de longitud 1",
+        "topspin_nhat": "flecha de longitud 1 de través al vuelo, hacia abajo con topspin",
+        "topspin_ex": "parte con que el punto de contacto rebota, 0,2",
+        "topspin_vx": "velocidad a lo largo del suelo al botar",
+        "topspin_alpha": "margen para el ángulo",
+        "topspin_a2": "mayor ángulo que aún cae dentro",
+        "topspin_a1": "menor ángulo que pasa la red",
+        "topspin_v1": "velocidad a lo largo del suelo después",
+        "topspin_u1": "velocidad de la piel por el efecto después"
+      }
+    }
+  }
+}

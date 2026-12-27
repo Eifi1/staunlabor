@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "earthbulge": {
+      "at": {
+        "hoop": "Un cerceau souple en acier à ressort est monté sur un axe, fixé en bas et libre de glisser en haut. Quand l’axe tourne, le cerceau s’élargit et s’aplatit, d’autant plus qu’il tourne vite.",
+        "earth": "Le cerceau tient par son élasticité, la Terre par sa propre gravité. Ici, vous faites donc tourner une boule de fluide que seule sa gravité retient. Elle est calculée, non mesurée."
+      },
+      "view_ball": "La boule qui tourne vue de côté, avec axe et équateur, sur la boule ronde de même volume",
+      "view_turns": "Graphique : l’aplatissement selon le nombre de tours en 24 heures",
+      "view_core": "Graphique : le ventre de la Terre selon la part de sa masse située au centre",
+      "drawing": {
+        "pole": "Pôle",
+        "equator": "Équateur",
+        "true": "à l’échelle",
+        "magnified": "aplatissement × {{n}}",
+        "last": "la dernière forme qui tient"
+      },
+      "chart": {
+        "flattening": "aplatissement",
+        "turns": "tours en 24 heures",
+        "even": "partout aussi dense :",
+        "measured": "mesuré :",
+        "middle": "toute la masse au centre :",
+        "bulge": "ventre de la Terre (km)",
+        "share": "part de la masse au centre",
+        "turns_caption": "Deux fois plus vite, c’est d’abord quatre fois plus plat. L’anneau marque la forme la plus plate de cette boule ; dans le modèle, elle ne peut tourner plus vite. Une ligne tiretée montre une vitesse à laquelle aucune forme ne tient.",
+        "core_caption": "Le ventre de la Terre dans le modèle, selon la part de sa masse située au centre. À 19 %, la courbe rejoint la valeur mesurée."
+      },
+      "play": {
+        "title": "Faire tourner la boule",
+        "hint": "Raccourcissez le jour, et la boule s’aplatit. Ou laissez la Terre tourner comme elle tourne et amenez de la masse au centre jusqu’à ce que l’aplatissement rejoigne celui mesuré.",
+        "caption": "Une heure passe en une seconde. En tirets, la boule ronde de même volume. Les nombres sont les distances du pôle et de l’équateur au centre. Le point représente la masse au centre ; sa taille n’est pas à l’échelle.",
+        "day": "Durée d’un jour",
+        "day_hint": "Un tour par rapport aux étoiles. Pour la Terre, c’est 23,93 heures, 4 minutes de moins que de midi à midi.",
+        "core": "Masse au centre",
+        "core_hint": "Quelle part de toute la masse se trouve au centre, en un point. Le reste remplit la boule uniformément. La masse totale ne change pas.",
+        "density": "Densité moyenne",
+        "density_hint": "La masse divisée par le volume, tout compris. Plus dense, c’est plus de gravité, et la boule reste plus ronde. L’eau a 1000 kg/m³.",
+        "planet": "Planète",
+        "planets": {
+          "earth": "Terre",
+          "jupiter": "Jupiter",
+          "saturn": "Saturne"
+        },
+        "scale": "Aplatissement dessiné",
+        "fit": "Ajuster le centre",
+        "bulge_tile": "L’équateur dépasse de",
+        "flattening_tile": "Aplatissement",
+        "lighter_tile": "Plus léger qu’au pôle",
+        "speed_tile": "Vitesse à l’équateur",
+        "limit_tile": "Jour le plus court",
+        "status": {
+          "gone": "À cette vitesse, aucune forme ne tient dans le modèle. Le jour le plus court de cette boule dure {{day}} h ; on voit sa dernière forme.",
+          "flatter": "Trop plate : aplatie de 1/{{model}} dans le modèle, 1/{{measured}} mesuré. Amenez de la masse au centre.",
+          "rounder": "Trop ronde : aplatie de 1/{{model}} dans le modèle, 1/{{measured}} mesuré. Il y a trop de masse au centre.",
+          "same": "Cela concorde : aplatie de 1/{{model}} dans le modèle, 1/{{measured}} mesuré.",
+          "bulge": "L’équateur est {{km}} km plus loin du centre que les pôles, soit {{percent}} % de sa distance.",
+          "stretches": "Un fluide visqueux ne resterait pas rond autour de l’axe : il s’allongerait lentement. La page ne le calcule pas."
+        }
+      },
+      "model": {
+        "intro": "Un fluide coule jusqu’à ce que sa surface soit partout au même niveau. Sur une boule au repos, c’est partout à la même distance du centre. Si elle tourne, la rotation porte une partie du poids à l’équateur. Le fluide doit y monter plus haut, jusqu’à presser sur le centre autant qu’aux pôles. Newton raisonnait ainsi, avec deux colonnes allant au centre, l’une depuis le pôle, l’autre depuis l’équateur.",
+        "level": "Le pôle et l’équateur sont au même niveau : à l’équateur, la rotation compense ce que coûte la hauteur en plus.",
+        "short": "Pour un petit ventre, cette approximation suffit. Plus il y a de masse au centre, plus la boule reste ronde : le ventre lui-même n’attire alors presque pas.",
+        "numbers": "Pour la Terre, m vaut environ 1/290. Partout aussi dense, elle serait aplatie de 1/232, soit 27,5 km. Avec toute sa masse au centre, ce serait 1/580 ou 11,0 km. Un jour deux fois plus court donne un ventre environ quatre fois plus haut : partout aussi dense, 110 km à 12 heures.",
+        "shape": "C’est avec cela que la page calcule. La première partie est la formule de Maclaurin pour la boule partout aussi dense, la seconde vaut pour la masse au centre. Entre les deux, la forme du modèle n’est exacte qu’au pôle et à l’équateur.",
+        "limit": "On ne peut pas accélérer sans fin. Avec la densité de la Terre, partout la même, aucune forme du modèle ne supporte un jour de moins de 2,42 heures. Avec toute la masse au centre, cela finit à 1,72 heure, car plus rien ne pèse alors à l’équateur. Un fluide visqueux partout aussi dense s’allongerait dès 2,65 heures, vers une forme à trois axes différents.",
+        "real": "La vraie Terre est plus que le modèle. Son noyau n’est pas un point mais une grosse boule, et le manteau aussi devient plus dense vers l’intérieur. Les 19 % ne sont donc pas la masse du noyau. Ils disent seulement combien la masse se presse vers le centre. Une autre mesure en est l’éloignement de la masse par rapport à l’axe : 0,4 pour une boule partout aussi dense, 0,32 pour la Terre du modèle, 0,33 mesuré.",
+        "parabola": "L’eau d’un récipient qui tourne se met aussi à un même niveau :",
+        "moonbrake": "Pourquoi le jour terrestre s’allonge :"
+      },
+      "symbols": {
+        "Phi": "potentiel gravitationnel à la surface, sans la rotation : énergie par kilogramme contre l’attraction, à l’équateur (e) et au pôle (p)",
+        "omega": "vitesse angulaire de la rotation",
+        "a": "distance de l’équateur au centre",
+        "c": "distance des pôles au centre",
+        "f": "aplatissement",
+        "kappa": "part de la masse située au centre",
+        "G": "constante de gravitation",
+        "rho": "densité moyenne",
+        "h": "expression de Maclaurin pour la boule partout aussi dense",
+        "e": "excentricité de la coupe passant par les pôles",
+        "m": "rotation contre gravité : la part du poids que la rotation porte à peu près à l’équateur",
+        "R": "rayon de la boule ronde de même volume"
+      },
+      "computed": {
+        "halving": "Pour chaque aplatissement, la formule donne la vitesse qui lui correspond. On cherche l’inverse. La page coupe donc en deux, soixante fois, l’intervalle où l’aplatissement doit se trouver. Avant cela, elle cherche de la même façon la forme la plus plate qui tient. Nul besoin d’équation différentielle : on calcule la forme achevée, non sa naissance.",
+        "radii": "Le volume reste le même. De lui et de l’aplatissement découlent les deux distances.",
+        "left_out": "Laissés de côté : les couches de densités différentes, la résistance de la roche, les vents des planètes gazeuses et le fait qu’une boule devient plus dense sous son poids. La surface est supposée ellipsoïdale."
+      },
+      "sweet": {
+        "why": "Parce que la Terre tourne. À l’équateur, la rotation porte une petite partie du poids ; tout y monte donc plus haut, jusqu’à retrouver l’équilibre : 21,4 km mesurés. La Terre est solide pour l’essentiel, mais à la longue elle cède comme un fluide visqueux. Sur un globe d’un mètre de diamètre, la différence ne serait que de 3 mm.",
+        "core": "La hauteur du ventre trahit ce qu’il y a dedans. Newton, avec une Terre partout aussi dense, trouva 1/230. Si tout n’attire que vers le centre, c’est 1/577. On mesure 1/298, entre les deux. La Terre doit donc être plus dense dedans que dehors, sans que toute sa masse soit au centre. Le modèle atteint cette valeur avec 19 % de la masse au centre.",
+        "planets": "Jupiter et Saturne tournent en une dizaine d’heures et sont visiblement aplatis : 1/15,4 et 1/10,2. Partout aussi denses, ils le seraient dans ce modèle de 1/9,3 et 1/5,4. Chez eux, encore plus de masse se presse donc vers le centre : dans le modèle, 41 % pour Jupiter et 53 % pour Saturne."
+      }
+    },
+    "checks": {
+      "cases": {
+        "earthbulge": {
+          "even": {
+            "title": "La Terre, partout aussi dense",
+            "setting": "Terre, jour de 23,93 h, rien au centre.",
+            "reads": "Clairaut, 1743, d’après Todhunter : les axes sont comme 230 à 231.",
+            "why": "Confronte une extrémité du modèle à un calcul ancien et indépendant. La source donne des nombres entiers, d’où un demi pour cent admis."
+          },
+          "centre": {
+            "title": "Tout attire vers le centre",
+            "setting": "Terre, jour de 23,93 h, toute la masse au centre.",
+            "reads": "Clairaut, 1743, d’après Todhunter : les axes sont comme 576 à 577.",
+            "why": "Vérifie l’autre extrémité du modèle. Les chiffres de la Terre de 1743 diffèrent un peu de ceux d’aujourd’hui, d’où un pour cent admis."
+          },
+          "fastest": {
+            "title": "Le jour le plus court",
+            "setting": "Densité de la Terre, jour de 2,5 h, rien au centre.",
+            "reads": "Wikipédia, « Maclaurin spheroid » : au-dessus de Ω²/(πGρ) = 0,449331, il n’y a plus de forme d’équilibre. Cela fait 2,42 h.",
+            "why": "La page trouve la limite par dichotomie. On voit ici si c’est la bonne."
+          },
+          "stretch": {
+            "title": "Là où la boule s’allongerait",
+            "setting": "Densité de la Terre, jour de 2,65 h, rien au centre.",
+            "reads": "La formule de Maclaurin donne ce jour pour l’excentricité 0,812670. L’aplatissement est alors 0,417.",
+            "why": "Vérifie la forme loin de la sphère, là où l’approximation des petits ventres échoue."
+          },
+          "weight": {
+            "title": "Plus léger à l’équateur",
+            "setting": "Terre, jour de 23,93 h, 19,1 % de la masse au centre.",
+            "reads": "On mesure 9,7805 m/s² à l’équateur et 9,8322 m/s² au pôle. À l’équateur, tout pèse 0,53 % de moins.",
+            "why": "Vérifie le calcul par une seconde mesure. Elle n’apprend rien de nouveau sur l’intérieur : pour un petit ventre, selon Clairaut, la différence de poids découle déjà de l’aplatissement et de la rotation. Un pour cent est admis, surtout parce que la source arrondit."
+          },
+          "saturn": {
+            "title": "Ce qui se presse au centre de Saturne",
+            "setting": "Saturne, jour de 10,66 h, 687 kg/m³, aplati de 0,09796.",
+            "reads": "La vitesse mesurée se situe entre les deux extrémités du modèle, à 0,53 du chemin de la première à la seconde.",
+            "why": "Vérifie le mélange des deux extrémités, qu’aucune source ne donne ainsi, sur une planète très aplatie.",
+            "step": "Pour Saturne, Ω²/(πGρ) vaut 0,1862. La formule de Maclaurin donne 0,1020 à cet aplatissement. Si toute la masse attire depuis le centre, on pose GM/c − GM/a = Ω²a²/2 avec M = (4/3)πρa²c et on obtient 8f/3 = 0,2612. (0,1862 − 0,1020)/(0,2612 − 0,1020) = 0,53."
+          }
+        }
+      },
+      "symbols": {
+        "earthbulge_a": "distance de l’équateur au centre",
+        "earthbulge_c": "distance des pôles au centre",
+        "earthbulge_f": "aplatissement",
+        "earthbulge_kappa": "part de la masse située au centre",
+        "earthbulge_G": "constante de gravitation",
+        "earthbulge_rho": "densité moyenne",
+        "earthbulge_h": "expression de Maclaurin pour la boule partout aussi dense",
+        "earthbulge_e": "excentricité de la coupe passant par les pôles",
+        "earthbulge_Omega": "vitesse angulaire de la rotation",
+        "earthbulge_T": "durée d’un jour",
+        "earthbulge_ge": "accélération de chute à l’équateur, rotation comprise",
+        "earthbulge_gp": "accélération de chute au pôle"
+      }
+    }
+  }
+}

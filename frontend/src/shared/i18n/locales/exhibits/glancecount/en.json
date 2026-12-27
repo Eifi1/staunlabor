@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "glancecount": {
+      "view_card": "A card with dots, and beside it your answers over the number shown",
+      "view_answers": "How often the model gives each number when this many dots are shown",
+      "view_shares": "How often each number is named exactly: in the model and measured",
+      "view_cost": "What each number from 1 to 15 costs in information, and what a glance yields",
+      "percent": "{{pct}}%",
+      "chart": {
+        "answers": "The model’s answers, in %",
+        "named": "number named",
+        "exact": "Named exactly, in %",
+        "dots": "dots on the card",
+        "model": "Model at your settings",
+        "people": "Measured, 120 people",
+        "bits": "Information needed, in bits",
+        "budget": "A glance yields {{bits}} bits"
+      },
+      "at": {
+        "card": "Dots appear on a card for 0.2 seconds, then a pattern covers them. Say how many there were. There is hardly time to count. There are 1 to 15, each number equally often.",
+        "private": "Your answers stay on this page: nothing is stored, nothing is sent. It is an experiment, not a test of you.",
+        "flash": "The card flashes only once you start, at most once a second, and you can stop at any time. The model below does not flash."
+      },
+      "run": {
+        "title": "How many dots were there?",
+        "hint": "Look at the cross. After each card, tap the number. Then the dots are shown once more.",
+        "start": "Go",
+        "stop": "Stop",
+        "wipe": "Clear answers",
+        "count": "Cards per run",
+        "pad": "Answers from 1 to 20",
+        "progress": "Card {{n}} of {{all}}",
+        "said": "Said",
+        "shown": "Shown",
+        "caption": "Each circle is an answer. On the dashed line it was exactly right. For comparison we counted the open data of a study: 120 people who saw the dots for 0.16 to 0.64 seconds were exactly right in 93% of cases with 1 to 4 dots and in 30% with 5 to 15.",
+        "status": {
+          "idle": "Ready. Each card shows 1 to 15 dots.",
+          "lead": "Look at the cross.",
+          "dropped": "The screen showed the dots for too long. This card does not count; a new one is coming.",
+          "look": "How many?",
+          "answer": "How many were there? Don’t hesitate, estimate.",
+          "right": "Exactly: {{shown}}.",
+          "wrong": "There were {{shown}}, you said {{said}}.",
+          "few": "These are still too few cards to say anything. Do a whole run.",
+          "found": "1 to 4 dots: {{few_right}} of {{few_all}} exact. 5 to 15 dots: {{many_right}} of {{many_all}} exact, off by {{off}}% on average. Further runs are added."
+        }
+      },
+      "play": {
+        "title": "A glance with a limited budget",
+        "hint": "The model gets only a little information per glance. Set what it sees.",
+        "shown": "Dots on the card",
+        "time": "Time",
+        "time_hint": "Up to the limit of a glance every millisecond adds something, after that nothing.",
+        "most_bits": "Limit of a glance",
+        "most_bits_hint": "One bit is the answer to one yes-or-no question. Estimated from experiments: 4.2 on average, 2.8 to 5.7 for individual people.",
+        "exact_tile": "Named exactly",
+        "mean_tile": "Mean answer",
+        "spread_tile": "Scatter, share of the number",
+        "glance_tile": "Exact 9 times in 10, up to",
+        "caption_answers": "How often the model gives each number. Solid: the right one.",
+        "caption_shares": "The large dot is your setting. The circles are measured, at 0.16 seconds and longer.",
+        "status": {
+          "sure": "The glance yields {{bits}} bits, the exact number needs {{need}}. The model always names it.",
+          "mostly": "The glance yields {{bits}} bits, the exact number would need {{need}}. The model mostly names it, in {{exact}}% of cases.",
+          "estimate": "The glance yields {{bits}} bits, the exact number would need {{need}}. The model estimates and hits it in {{exact}}% of cases."
+        }
+      },
+      "model": {
+        "intro": "In 2020 Samuel Cheyette and Steven Piantadosi presented a model in which the four does not occur at all. It follows from three assumptions.",
+        "prior": "First: small numbers are met far more often than large ones, seven about 49 times less often than one.",
+        "budget": "Second: a glance yields only so much information. It grows with time until a limit is reached.",
+        "bound": "Only this far may the answer move away from what one would guess without looking. It is measured in bits.",
+        "best": "Third: of all the answers allowed, the model takes those that are off the least on average. The more bits, the larger β and the narrower the scatter.",
+        "numbers": "With 4.2 bits the model always names one, two and three exactly, four in 92%, five in 74% and seven in 40% of cases.",
+        "time": "After 40 ms there are only 1.9 bits, and only one is certain. After 87 ms the limit is reached. People respond to time more gently, as the authors themselves write.",
+        "open": "The question is not settled. In 2008 Susannah Revkin and colleagues concluded that small numbers have a system of their own: if only the ratio counted, 10, 20 and 30 would be as easy to name as 1, 2 and 3. They were not. The model here manages with a single system, because in it what is rare costs more."
+      },
+      "computed": {
+        "solved": "The page reckons with the numbers from 1 to 100. It finds β by halving a range 60 times, until the information is exactly used up.",
+        "fitted": "The authors fitted the 4.2 bits and 48.6 bits per second to the answers of 100 people. We counted the circles in the picture from their open data: 120 people who answered every card. The study left out the ten people with the greatest error; this count does not. On average the model is off by 4.4 percentage points. That is no independent proof, as it is the same experiment.",
+        "scatter": "Above four, the model’s answers scatter a little faster than the number grows: by 10% of the number at 5 dots, 18% at 10 and 23% at 15.",
+        "left_out": "Inattention, practice and differences between people are left out. So are familiar patterns: you recognise the six on a die without counting. And the page tells you the number after each card; the study did not."
+      },
+      "sweet": {
+        "answer": "About four. Up to there one names the number right almost every time, without counting. Beyond it one estimates, and the more there are, the more roughly.",
+        "why": "In this model every number costs information, and rare ones cost more. One needs 0.7 bits, three 3.9, four 4.7, seven 6.3. A glance yields 4.2. That is enough for three, and almost for four.",
+        "caption": "Full bars: covered by the glance. Pale parts: what is missing for the exact number.",
+        "cost": "This much information the exact number n needs. Every doubling costs two bits more.",
+        "people": "The budget is not the same for everyone. Estimates range from 2.8 to 5.7 bits: in the model that is enough for two, or for five and almost for six.",
+        "weber": "With weights, too, the uncertainty grows with the size:",
+        "guess": "And when there are hundreds:"
+      },
+      "symbols": {
+        "P": "how often the number k is met, as a share",
+        "Z": "sum of all 1/k² for k from 1 to 100, 1.635",
+        "k": "number named",
+        "I": "information from one glance",
+        "B": "limit of a glance, 4.2 bits",
+        "R": "rate, 48.6 bits per second",
+        "t": "time for which the dots can be seen",
+        "Q": "how often the number k is named for n dots, as a share",
+        "n": "dots on the card",
+        "beta": "how strongly the answers are drawn towards n",
+        "K": "information the exact number n needs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glancecount": {
+          "group": {
+            "title": "On average a glance reaches four",
+            "setting": "4 dots, 4.2 bits.",
+            "reads": "Four is the largest number named exactly at least nine times in ten.",
+            "why": "Checks whether the estimated information leads to the limit the study gives. The threshold of nine in ten is our reading."
+          },
+          "least": {
+            "title": "With the smallest budget it reaches two",
+            "setting": "2 dots, 2.8 bits.",
+            "reads": "Two is the largest number here that is named exactly at least nine times in ten.",
+            "why": "Checks the same limit for the person with the smallest estimated information."
+          },
+          "four": {
+            "title": "Four dots: almost no errors",
+            "setting": "4 dots, 4.2 bits.",
+            "reads": "The share of exact answers to four dots.",
+            "why": "Compares with another laboratory, where there were practically no errors up to four. The model is right in only 92% of cases: 8% too few, 10 are allowed."
+          },
+          "seven": {
+            "title": "Seven is 49 times rarer",
+            "setting": "7 dots.",
+            "reads": "How much more often one is met than seven.",
+            "why": "Checks the assumption about how often numbers occur, worked back from the bits that one and seven cost."
+          },
+          "spread": {
+            "title": "Scatter above four: 17%",
+            "setting": "4.2 bits, mean over 5 to 15 dots. Set here: 10.",
+            "reads": "The scatter of the answers as a share of the number, averaged.",
+            "why": "Checks how roughly the model estimates. It gets 0.175, 3% more than the study; 5% are allowed, as the study does not say over which numbers it averages."
+          },
+          "by_hand": {
+            "title": "Worked out: five dots",
+            "setting": "5 dots, 4.2 bits.",
+            "reads": "The share of exact answers to five dots.",
+            "why": "Checks whether the page solves the study’s equations correctly.",
+            "step": "The frequencies 1/k² from 1 to 100 are turned into shares, then weighted with e to the −β(5 − k)². β is found by the secant method instead of by halving, until the sum comes to 4.2 bits. Then 0.737 of the answers fall on five."
+          }
+        }
+      },
+      "symbols": {
+        "glancecount_G": "largest number named exactly at least nine times in ten",
+        "glancecount_I": "information from one glance, in bits",
+        "glancecount_Q": "how often the number k is named for n dots, as a share",
+        "glancecount_P": "how often the number k is met, as a share",
+        "glancecount_n": "dots on the card",
+        "glancecount_k": "number named",
+        "glancecount_beta": "how strongly the answers are drawn towards the number shown",
+        "glancecount_s": "scatter of the answers to n dots (standard deviation)"
+      }
+    }
+  }
+}

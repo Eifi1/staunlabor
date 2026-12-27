@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "quantumzeno": {
+      "view_atoms": "A hundred arrows in ten rows, one for each atom: up for bright, down for dark, tilted in between",
+      "view_chart": "Curve: the chance to find an atom dark while the radio wave is on",
+      "view_looks": "Bars: how many atoms are dark at the end, for 1 to 64 looks, worked out and measured",
+      "at": {
+        "atoms": "A hundred atoms float in a trap. Each knows two states, called bright and dark here. All of them start bright. A radio wave slowly takes them to dark, in 256 ms, about a quarter of a second.",
+        "look": "A look is a short flash of light from a laser here. A bright atom lights up in it, a dark one does not. The model is an experiment of 1990 with about 5000 beryllium ions, which are electrically charged atoms.",
+        "guess": "Guess first: without looks on the way all are dark at the end. How many are, if one looks four times, the last time at the very end?"
+      },
+      "play": {
+        "title": "Looking",
+        "hint": "Let the atoms run once. Then look more often, 16 or 64 times for example.",
+        "again": "Draw again",
+        "looks": "Number of looks",
+        "looks_hint": "At equal distances, the last one at the end. With 1 nobody looks on the way.",
+        "turn": "Turn without looks",
+        "turn_hint": "How far the radio wave turns the arrow if nobody looks on the way. 180° leads from bright all the way to dark, 360° there and back again.",
+        "kind": "A look takes",
+        "kinds": {
+          "instant": "no time",
+          "pulse": "{{length}} ms, as in 1990"
+        },
+        "caption": "Arrow up: bright, down: dark. Tilted, the atom is both at once, and the tilt says how easily a look finds it in the other state. The colour shows the last look. The {{field}} ms take {{seconds}} s here.",
+        "turned_tile": "Dark at the end, on average",
+        "tilt_tile": "Tilt until the next look",
+        "chance_tile": "Chance of a change per look",
+        "never_tile": "Never found dark, on average",
+        "status": {
+          "running": "The atoms are on their way.",
+          "done": "Dark at the end: {{dark}} of {{atoms}} atoms. On average the model expects {{share}}."
+        }
+      },
+      "scene": {
+        "looks": "Looks:",
+        "dark": "Dark:"
+      },
+      "chart": {
+        "share": "Chance of dark, in %",
+        "time": "Time, in ms",
+        "caption": "The chance to find an atom dark. After every look it changes only slowly at first. Dashed: without looks. The small marks below are the looks."
+      },
+      "trick_chart": {
+        "share": "Dark at the end, in %",
+        "looks": "Number of looks",
+        "instant": "Model, looks take no time",
+        "pulse": "Model, looks of 2.4 ms",
+        "observed": "Measured in 1990, to ±2",
+        "caption": "Turn of 180°, from bright to dark. The line at the dots shows the measurement error of 2 percentage points."
+      },
+      "model": {
+        "intro": "Without a look the radio wave turns every atom’s arrow evenly. The arrow is a picture of the state; there is no pointer inside the atom.",
+        "tilt": "This is how far the arrow is tilted once the time t has passed since the last look. With four looks it is 45° each time.",
+        "chance": "This is the chance that a look finds the other state. After it the arrow is upright again, up or down. At 45° it is 15 %, at half the tilt only 3.8 %.",
+        "sum": "For a turn of 180° and many looks, all the chances together make about this. Twice as many looks, half as many changes.",
+        "share": "This is, worked out exactly, the share of dark atoms at the end if a look takes no time. With four looks it is 37.5 %, with eight 23 %, with 64 only 3.7 %.",
+        "what": "What is a look? It needs no eye and no mind. In the experiment of 1990 nobody recorded what the looks on the way gave. It is enough that the atoms scatter light and so give their state away. How to interpret this is disputed. What comes out is not.",
+        "decay": "A radioactive decay can probably never be slowed much this way, wrote Wayne Itano, one of the researchers of 1990. It should begin quite slowly too, but that beginning is far too short to look in time. In 2001 it worked with atoms escaping from a trap made of light.",
+        "name": "Baidyanath Misra and George Sudarshan gave it its name in 1977, after the Greek Zeno of Elea. One of his puzzles seemed to prove that there is no motion."
+      },
+      "computed": {
+        "system": "The page works from look to look. First it turns the arrows, then it adds up what share is found dark.",
+        "step": "Found dark are those that were dark and stayed so, and those that were bright and changed.",
+        "atoms": "The hundred arrows are drawn by lot. At every look a random number decides for each atom. That is why the number counted differs from the average.",
+        "pulse": "A look of 1990 took 2.4 ms. While it lasts, nothing turns in the model. Its light also takes some dark atoms back to bright, 0.24 % per look. That is a decay with a time constant of about 1 s. In this way the page comes within 0.9 percentage points of the researchers’ calculation. They put in the measured strength of the radio wave, the page the ideal one.",
+        "left_out": "Left out are a radio wave off its pitch, weak looks that give little away, and the way from dark to bright. That was measured in 1990 too, and there as well more looks mostly let fewer atoms arrive."
+      },
+      "sweet": {
+        "answer": "Yes, with a change as slow as this it works. A look leaves only bright or dark, nothing in between. If the arrow was tilted only a little, it almost always finds the atom still bright. The arrow stands upright again, and the turning starts anew.",
+        "square": "What matters is the slow beginning. At a small tilt, half the time brings only a quarter of the chance of a change. Looking twice as often gives twice as many chances, but each is four times smaller. Together that leaves half.",
+        "measured": "In the experiment of 1990 practically all ions changed without looks on the way. With 16 looks it was still 10 %, with 64 the number lay below the measurement error. Part of this comes from the length of the looks: 64 looks of 2.4 ms take away 60 % of the time in which the radio wave could turn.",
+        "limit": "But more looks do not always hold back more. Set the turn to 360°. Without looks on the way no atom is dark at the end; with four looks that take no time it is half of them on average.",
+        "clock_link": "Elsewhere a turn like this tells the time:"
+      },
+      "symbols": {
+        "theta": "tilt of the arrow",
+        "Theta": "turn without looks",
+        "t": "time since the last look",
+        "T": "time the radio wave is on, 256 ms",
+        "p": "chance of a change at a look",
+        "n": "number of looks",
+        "P": "share of dark atoms at the end",
+        "sk": "share of dark atoms at the k-th look",
+        "pk": "chance of a change at the k-th look"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumzeno": {
+          "eight": {
+            "title": "Eight looks: 23.46 %",
+            "setting": "Turn of 180°, eight looks that take no time.",
+            "reads": "This is the share of dark atoms at the end.",
+            "why": "Checks the reckoning from look to look against the researchers’ table, to four decimals."
+          },
+          "sixty_four": {
+            "title": "64 looks: 3.71 %",
+            "setting": "Turn of 180°, 64 looks that take no time.",
+            "reads": "The same share at the experiment’s largest number of looks.",
+            "why": "Checks whether everything still holds after 64 steps. A mistake per look would show 64 times here."
+          },
+          "pulses": {
+            "title": "16 looks of 2.4 ms: 9.5 %",
+            "setting": "Turn of 180°, 16 looks as long as in 1990.",
+            "reads": "This is what the researchers worked out for their experiment.",
+            "why": "Checks the looks that take time. The page gets 9.9 %. A deviation of 6 % is allowed, since the researchers put in the measured strength of the radio wave, up to 3 % off the ideal one."
+          },
+          "observed": {
+            "title": "Measured with eight looks: 19.4 %",
+            "setting": "Turn of 180°, eight looks as long as in 1990.",
+            "reads": "This many ions had changed in the experiment.",
+            "why": "Checks the model against nature. The page gets 20.8 %. The measurement is good to about 2 percentage points, here about 10 % of the value."
+          },
+          "never": {
+            "title": "Found bright 64 times: 96.2 %",
+            "setting": "Turn of 180°, 64 looks that take no time.",
+            "reads": "This many atoms are not found dark by a single look.",
+            "why": "Checks that bright at the end is not the same as always bright. At the end 96.3 % are bright, since a few atoms change and come back.",
+            "step": "The source gives the chance to find an atom still bright after the turn θ: cos²(θ/2). With 64 looks θ is 180°/64 each time. Every look starts anew, so multiply: 64 times the same factor."
+          },
+          "full_turn": {
+            "title": "Full turn, four looks: 50 %",
+            "setting": "Turn of 360°, four looks that take no time.",
+            "reads": "At every look the arrow lies crosswise: it is like tossing a coin.",
+            "why": "Checks the case in which the looks bring the change about. Without looks on the way no atom would be dark at the end.",
+            "step": "The source reckons with half a turn, π. For a full one 2π stands in the same place: with four looks that is a quarter turn each time, and its cosine is naught."
+          }
+        }
+      },
+      "symbols": {
+        "quantumzeno_P2": "share of dark atoms at the end",
+        "quantumzeno_P0": "share of the atoms never found dark",
+        "quantumzeno_n": "number of looks"
+      }
+    }
+  }
+}

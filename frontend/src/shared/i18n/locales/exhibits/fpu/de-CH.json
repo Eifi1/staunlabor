@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "fpu": {
+      "view_chain": "Eine Reihe von Massen zwischen zwei Wänden, sechzehn Augenblicke einer Schwingung übereinander",
+      "view_shares": "Kurven: wie viel der Energie die ersten fünf Formen halten und wie viel alle übrigen, Schwingung für Schwingung",
+      "view_return": "Die Reihe bei Schwingung 0, 73 und 146: ein Bogen, zwei Bögen, wieder ein Bogen",
+      "scene": {
+        "swing": "Schwingung {{value}}",
+        "first": "Erste Form: {{value}} %"
+      },
+      "shares": {
+        "others": "alle übrigen",
+        "swings": "Schwingungen",
+        "caption": "So viel der Energie steckt in jeder Form. Die Nummer ist die Zahl der Bögen."
+      },
+      "at": {
+        "chain": "31 Massen hängen in einer Reihe zwischen 32 Federn, die Enden sind fest. So eine Reihe kann in bestimmten Formen schwingen: mit einem Bogen, mit zwei, mit drei und so weiter, bis 31. Am Anfang steckt alle Energie in der ersten Form.",
+        "expected": "Alle Federn sind gleich. Zöge jede genau doppelt so stark, wenn sie doppelt so weit gedehnt ist, also proportional, bliebe die Energie dort. Diese Federn weichen ein wenig davon ab: Gedehnt ziehen sie etwas stärker, gestaucht drücken sie etwas schwächer. Dadurch kann Energie von einer Form in die andere übergehen. 1955 erwarteten Forscher, dass sie sich nach und nach auf alle Formen verteilt. Schauen Sie, was geschieht."
+      },
+      "play": {
+        "title": "Wohin geht die Energie?",
+        "hint": "Lassen Sie die Reihe etwa 160-mal schwingen. Vergrössern Sie dann die Abweichung der Federn.",
+        "pace": "Darstellung",
+        "pace_fast": "Viele Schwingungen",
+        "pace_slow": "Eine langsam",
+        "caption_fast": "Jedes Bild zeigt 16 Augenblicke einer Schwingung übereinander. Acht Schwingungen vergehen pro Sekunde. In der Rechnung rücken die Massen längs der Reihe; gezeichnet ist das nach oben und unten.",
+        "caption_slow": "Eine Schwingung dauert hier vier Sekunden. In der Rechnung rücken die Massen längs der Reihe; gezeichnet ist das nach oben und unten.",
+        "strength": "Abweichung von der Proportionalität",
+        "strength_hint": "Bei 0 zieht jede Feder genau doppelt so stark, wenn sie doppelt so weit gedehnt ist. 0.25 ist der Wert von 1955.",
+        "swing": "Schwingung Nummer",
+        "swing_hint": "Eine Schwingung ist ein Hin und Her der ersten Form.",
+        "springs": "Zahl der Federn",
+        "method": "Gerechnet",
+        "method_fine": "in feinen Schritten",
+        "method_maniac": "wie 1955",
+        "first_tile": "Erste Form jetzt",
+        "lowest_tile": "Erste Form, tiefster Wert bisher",
+        "second_tile": "Zweite Form, höchster Wert bisher",
+        "at_swing": "bei Schwingung {{swing}}",
+        "holders_tile": "So viele Formen halten neun Zehntel",
+        "even_note": "Gleich verteilt hätte jede {{share}} %.",
+        "back_tile": "Erste Rückkehr bei Schwingung",
+        "back_note": "mit {{share}} % der Energie",
+        "not_yet": "bisher keine",
+        "toda_tile": "Rückkehr nach Todas Formel",
+        "energy_tile": "Energie der ganzen Reihe, ohne Einheit",
+        "status": {
+          "even": "Schwingung {{swing}}: Die Federn ziehen genau proportional. Alle Energie bleibt in der ersten Form.",
+          "start": "Alle Energie steckt in der ersten Form.",
+          "leads": "Schwingung {{swing}}: Die erste Form hat noch {{first}} % der Energie, mehr als jede andere.",
+          "out": "Schwingung {{swing}}: Die erste Form hat {{first}} % der Energie. Am meisten hat jetzt Form {{other}}, nämlich {{most}} %.",
+          "back": "Schwingung {{swing}}: Die erste Form hat {{first}} % der Energie. Bei Schwingung {{back}} hatte sie {{share}} % zurück."
+        }
+      },
+      "model": {
+        "intro": "Jede Masse spürt nur ihre beiden Nachbarfedern. Das genügt für alles, was hier geschieht.",
+        "motion": "Die Beschleunigung einer Masse. Die erste Zeile gehört zu Federn, deren Kraft genau proportional zur Dehnung ist. Die beiden Zeilen mit α sind neu: Gedehnt zieht eine Feder etwas stärker, gestaucht drückt sie etwas schwächer. Bei α = 0.25 macht das am Anfang höchstens 2.5 % aus.",
+        "arcs": "So viel der Form mit k Bögen steckt in der Reihe, und so schnell schwingt diese Form bei genau proportionalen Federn. Physiker nennen solche Formen Eigenschwingungen.",
+        "energy": "Die Energie einer Form: die ihrer Bewegung und die ihrer Auslenkung. Die Kurven zeigen den Anteil an der Summe über alle Formen. Den kleinen Beitrag von α lässt diese Aufteilung weg, wie schon 1955.",
+        "toda": "Nach etwa so vielen Schwingungen kommt die Energie zurück, schätzte Morikazu Toda. Für die Reihe von 1955 gibt das 138, die Rechnung auf dieser Seite 146. Je stärker die Federn abweichen, desto früher.",
+        "strong": "Weichen die Federn achtmal so stark ab, α = 2, geht es in diesem Modell anders aus. Bei Schwingung 52 kommen noch 83 % zurück. Danach verteilt sich die Energie auf immer mehr Formen. Zwischen Schwingung 200 und 400 hat die erste Form im Mittel 9 %, und für neun Zehntel der Energie braucht es im Mittel 16 Formen. Ganz gleich verteilt ist sie auch dann nicht.",
+        "open": "Auch bei schwacher Abweichung dürfte sich die Energie am Ende verteilen, aber erst nach viel, viel längerer Zeit. So weit rechnet diese Seite nicht.",
+        "coupled_link": "Bei nur zwei Partnern geht die Schwingung immer wieder hin und her:",
+        "string_link": "Die Formen mit einem, zwei und drei Bögen zeigt auch eine Schnur:"
+      },
+      "computed": {
+        "steps": "Die Seite bewegt alle Massen in kleinen Zeitschritten, 256 pro Schwingung. Nach jeder ganzen Schwingung zerlegt sie die Reihe in ihre 31 Formen. Mit doppelt so vielen Schritten kommt die Energie bei derselben Schwingung zurück.",
+        "old": "So lässt sich 1955 gerechnet haben: Der nächste Ort folgt aus dem jetzigen, dem vorigen und der Beschleunigung. Der Bericht nennt δ² = 1/8. Das sind 181 Schritte pro Schwingung. Die genaue Formel steht nicht darin; wir schliessen sie aus dieser Angabe.",
+        "eleven": "Das macht einen Unterschied. In der Literatur steht, die Energie komme nach 157 Schwingungen zurück. Mit den groben Schritten von damals kommt auch diese Seite auf 157, fein gerechnet auf 146. Die Rückkehr selbst hängt nicht daran.",
+        "units": "Masse, Steifheit der Federn und Höhe des ersten Bogens sind 1. Darum haben die Zahlen keine Einheit. Eine Schwingung ist die Zeit, die die erste Form bei genau proportionalen Federn für ein Hin und Her braucht.",
+        "left_out": "Weggelassen sind Reibung, Wärme und jede Bewegung quer zur Reihe. Der Regler endet dort, wo eine stark gestauchte Feder in die falsche Richtung drücken könnte."
+      },
+      "sweet": {
+        "answer": "Nein, jedenfalls nicht so schnell, wie man denkt. Die erste Form gibt ihre Energie nicht an alle ab, sondern an die zweite, dritte und die nächsten. Diese geben sie wieder zurück, ähnlich wie gekoppelte Pendel. Bei Schwingung 73 hat die zweite Form 87 %. Alle Formen ab der sechsten haben zusammen nie mehr als 8 %. So wenige Partner finden nach 146 Schwingungen fast genau in den Anfang zurück: Die erste Form hat wieder 98 %.",
+        "caption": "Dreimal eine ganze Schwingung, in 16 Augenblicken: am Anfang ein Bogen, bei 73 zwei, bei 146 wieder einer.",
+        "pulses": "Norman Zabusky und Martin Kruskal sahen 1965 noch einen anderen Grund. In einer eng verwandten Gleichung zerfällt der Bogen in einzelne Pulse. Sie laufen durcheinander hindurch und behalten dabei ihre Form. Ab und zu stehen sie wieder fast so wie am Anfang. Solche Pulse heissen seither Solitonen.",
+        "tsingou": "Programmiert hat die Rechnung Mary Tsingou, auf dem Computer MANIAC in Los Alamos. Der Bericht von 1955 nennt sie auf der ersten Seite bei denen, die die Arbeit gemacht haben, aber nicht bei den Verfassern. Jahrzehntelang trug das Problem nur die Namen Fermi, Pasta und Ulam. 2008 schlug Thierry Dauxois vor, auch ihren dazuzunehmen.",
+        "soliton_link": "Zwei solche Wellen im Wasser, die eine durch die andere hindurch, zeigt:"
+      },
+      "symbols": {
+        "N": "Zahl der Federn",
+        "alpha": "wie stark die Federn von der Proportionalität abweichen, ohne Einheit",
+        "n": "Schwingungen bis zur Rückkehr",
+        "delta": "Zeitschritt, ohne Einheit",
+        "x": "Auslenkung der Masse i aus ihrer Ruhelage, gemessen an der Höhe des ersten Bogens",
+        "xdd": "ihre Beschleunigung",
+        "xt": "ihre Auslenkung zur Zeit t",
+        "a": "Anteil der Form mit k Bögen an der Auslenkung",
+        "k": "Zahl der Bögen, 1 bis N − 1",
+        "omega": "Kreisfrequenz der Form k bei genau proportionalen Federn",
+        "E": "Energie der Form k",
+        "adot": "wie schnell sich ihr Anteil ändert"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fpu_N": "Zahl der Federn",
+        "fpu_alpha": "wie stark die Federn von der Proportionalität abweichen, ohne Einheit",
+        "fpu_n": "Schwingungen bis zur Rückkehr",
+        "fpu_delta": "Zeitschritt, ohne Einheit",
+        "fpu_e1": "Anteil der ersten Form an der Energie",
+        "fpu_e2": "höchster Anteil der zweiten Form an der Energie",
+        "fpu_E": "Energie der ganzen Reihe, ohne Einheit",
+        "fpu_A": "Höhe des ersten Bogens, hier 1",
+        "fpu_E2": "höchste Energie der zweiten Form, in den Einheiten der Abbildung",
+        "fpu_E1": "Energie der ersten Form am Anfang",
+        "fpu_TR": "Zeit bis zur Rückkehr in der Quelle: 1660, ohne Einheit",
+        "fpu_omega1": "Kreisfrequenz der ersten Form"
+      },
+      "cases": {
+        "fpu": {
+          "even": {
+            "title": "Genau proportionale Federn: Alles bleibt",
+            "setting": "32 Federn, α = 0, nach 100 Schwingungen.",
+            "reads": "Zieht jede Feder genau proportional zur Dehnung, behält die erste Form die ganze Energie.",
+            "why": "Prüft, dass die Rechnung selbst keine Energie verschiebt."
+          },
+          "start": {
+            "title": "Die Energie am Anfang: 0.15372",
+            "setting": "16 Federn, α = 0.25, vor der ersten Schwingung.",
+            "reads": "Die Energie eines einzelnen Bogens der Höhe A.",
+            "why": "Prüft Federn, Massen und Anfangsform. Die Quelle nennt fünf Stellen."
+          },
+          "second": {
+            "title": "Die zweite Form hat einmal 88 %",
+            "setting": "32 Federn, α = 0.25, gerechnet wie 1955, 100 Schwingungen.",
+            "reads": "Abgelesen in der ersten Abbildung des Berichts: Die zweite Kurve steigt bis 265, die erste beginnt bei 300.",
+            "why": "Prüft den Weg der Energie, nicht nur ihre Rückkehr. Vom Papier liest man auf etwa 1 % genau ab."
+          },
+          "maniac": {
+            "title": "Rückkehr nach 157 Schwingungen",
+            "setting": "32 Federn, α = 0.25, gerechnet wie 1955.",
+            "reads": "Der Wert, den die Literatur für die erste Rechnung nennt.",
+            "why": "Prüft die ganze Rechnung an ihrem Vorbild. Mit feinen Schritten wären es 146."
+          },
+          "toda": {
+            "title": "Todas Formel: 138 Schwingungen",
+            "setting": "32 Federn, α = 0.25, in feinen Schritten.",
+            "reads": "Die Zeit bis zur Rückkehr, geschätzt aus einer verwandten Kette.",
+            "why": "Prüft die Rückkehr ohne die Rechnung von 1955. Es ist eine Schätzung: Die Seite kommt auf 146, das sind 5.9 % mehr; 7 % sind erlaubt."
+          },
+          "short": {
+            "title": "Halb so viele Federn: 52 Schwingungen",
+            "setting": "16 Federn, α = 0.25, in feinen Schritten.",
+            "reads": "Die Zeit bis zur Rückkehr, geteilt durch die Dauer einer Schwingung.",
+            "why": "Prüft eine andere Kette an einer neueren Rechnung. Die Quelle mittelt über viele Rückkehren, die Seite zählt die erste, bei 51; 2 % sind erlaubt.",
+            "step": "Die Quelle gibt die Zeit, 1660. Eine Schwingung dauert 2π/ω₁ = 32.05. Geteilt ergibt das 51.8 Schwingungen."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "polling": {
+      "view": "Las dieciséis últimas encuestas una debajo de otra, cada una con su margen de error, y una línea vertical en la proporción real del país",
+      "axes": {
+        "truth": "en el país: {{share}} %",
+        "yes": "sí, en % de los encuestados",
+        "million": "1 millón",
+        "billion": "mil millones"
+      },
+      "at": {
+        "country": "Un país inventado de 8 millones de personas debe decir sí o no. El 55 % está por el sí, pero nadie lo sabe. Una encuesta sortea a 1000 personas y les pregunta. Aquí se puede repetir la encuesta cuantas veces se quiera y compararla con la verdad.",
+        "do": "Haga el país más pequeño o más grande: ¿qué cambia en los márgenes de error? Luego deje que el lado del no responda con algo más de ganas que el del sí, y pregunte a más gente. ¿Sirve de algo?"
+      },
+      "play": {
+        "title": "Encuesta tras encuesta",
+        "hint": "Al arrancar se añade encuesta tras encuesta, primero de una en una, luego a pasos mayores.",
+        "caption": "Cada fila es una encuesta, la más reciente arriba: en el centro su resultado, a ambos lados su margen de error. Punto: el intervalo contiene la proporción real. Rombo: no la contiene.",
+        "next": "Una encuesta más",
+        "people": "Personas en el país",
+        "people_hint": "Desde un pueblo de 1000 personas hasta mil millones. Si no hay bastante gente a quien preguntar, se pregunta a todos.",
+        "asked": "Encuestados",
+        "asked_hint": "Cada encuesta tiene tantas respuestas. A nadie se le pregunta dos veces.",
+        "eager": "Ganas del lado del no",
+        "eager_hint": "Cuánto más dispuestos a responder están los que dicen no. Con 1 todos responden igual: los encuestados salen por sorteo.",
+        "share": "Sí en todo el país",
+        "digest": "La encuesta de 1936",
+        "digest_note": "1936: «sí» es Roosevelt, «no» es Landon."
+      },
+      "status": {
+        "latest": "Última encuesta: {{result}} % de síes, ± {{margin}}. En el país es el {{truth}} %.",
+        "hit": "Está dentro del margen de error.",
+        "miss": "Está fuera del margen de error.",
+        "hits": "Aciertos hasta ahora: {{hits}} de {{polls}}.",
+        "everyone": "Se ha preguntado a todo el país: {{result}} % de síes. Al azar no le queda nada."
+      },
+      "figures": {
+        "poll_title": "Lo que valen estas encuestas",
+        "margin": "Margen de error ±",
+        "points": "puntos",
+        "lean": "Sesgo medio",
+        "worth": "Yerra como tantos sorteados",
+        "so_far_title": "Todas las encuestas hasta ahora",
+        "polls": "Encuestas",
+        "hits": "Aciertos"
+      },
+      "size": {
+        "view": "El margen de error según el tamaño del país: las líneas para 1000 y 4000 encuestados suben al principio y luego quedan planas",
+        "axis": "personas en el país",
+        "up": "margen de error, ± puntos",
+        "asked": "{{asked}} encuestados",
+        "caption": "Con un 50 % de síes. Los dos puntos: una ciudad de 20 000 personas y un país de 8 millones."
+      },
+      "more": {
+        "view": "El error medio según el número de encuestados: por sorteo cae hacia cero, con un lado más dispuesto se queda en algo más de cuatro puntos",
+        "axis": "encuestados",
+        "up": "error medio, puntos",
+        "fair": "por sorteo",
+        "lopsided": "el no, 1,2 veces más dispuesto",
+        "caption": "En el país inventado de 8 millones de personas con un 55 % de síes."
+      },
+      "model": {
+        "intro": "Junto a su resultado, cada encuesta da un margen de error. Se elige tan ancho que, en muchísimas encuestas por sorteo, unas 95 de cada 100 contienen la proporción real. Cinco de cada 100 fallan, pues, aunque nadie cometa un error.",
+        "margin": "El margen depende del resultado y del número de encuestados. El tamaño del país no aparece. 1,96 desviaciones a cada lado abarcan el 95 % de una campana de Gauss.",
+        "root": "Por la raíz, la mitad del error exige cuatro veces más encuestados: con un 50 % de síes son ± 3,1 puntos con 1000 y ± 1,5 con 4000. Para ± 1 hacen falta unos 10 000.",
+        "finite": "Solo cuando los encuestados son buena parte del país se estrecha el margen. Si se pregunta a todos, es cero.",
+        "vanishes": "Ya en una ciudad de 20 000 personas, con 1000 encuestados, esto solo quita un 2,5 % al margen.",
+        "lean": "Si un lado responde con más ganas, las encuestas se promedian en un valor falso. La fórmula vale mientras se pregunte solo a una pequeña parte del país. Cuántos son no aparece en ella: preguntar a más gente no endereza nada.",
+        "worth": "Tantas personas sorteadas yerran de media lo mismo que la encuesta sesgada. Cuentan el sesgo y el azar, ambos al cuadrado. La fórmula vale para un país grande."
+      },
+      "symbols": {
+        "M": "margen de error a cada lado, una proporción",
+        "MN": "margen de error en un país de N personas, una proporción",
+        "q": "proporción de síes en la encuesta",
+        "p": "proporción de síes en todo el país",
+        "n": "número de encuestados",
+        "N": "número de personas en el país",
+        "mean": "proporción media de síes en muchas encuestas así",
+        "r": "ganas del lado del no: cuántas veces más dispuesto a responder",
+        "m": "número de sorteados con el mismo error medio",
+        "s": "dispersión de las encuestas en torno a su media, una proporción"
+      },
+      "computed": {
+        "lot": "El número de síes de una encuesta se extrae de la distribución hipergeométrica, el cálculo exacto para un sorteo sin devolución. Así no se pregunta a nadie dos veces, ni siquiera en un pueblo. Un generador aleatorio en el navegador elige el número; el margen sale de la fórmula.",
+        "eager": "Si el lado del no está más dispuesto, cada persona decide por su cuenta si responde, y la encuesta cuenta lo que vuelve. Resulta una distribución emparentada, que lleva el nombre de Ronald Fisher. En rigor, las ganas son una razón de momios; mientras respondan pocos, son la razón entre las probabilidades de responder.",
+        "left_out": "Se omite mucho de lo que hace difíciles las encuestas reales: cómo sortear y localizar a la gente, quienes no saben o no contestan, más de dos respuestas y opiniones que cambian hasta el día de la votación. Además, las encuestas reales enderezan en parte una muestra sesgada con ponderaciones; aquí no se hace."
+      },
+      "sweet": {
+        "answer": "1000 personas pueden hablar por un país si las elige el sorteo. El azar oscila con el número de los preguntados, no con el de los no preguntados. Es como probar la sopa: si está bien removida, basta una cucharada, del cazo o de la olla grande.",
+        "numbers": "Con 1000 encuestados y un 50 % de síes, el margen es de ± 3,10 puntos en el país de 8 millones y de ± 3,02 en la ciudad de 20 000. Solo en un lugar de 2000 personas, donde se pregunta a una de cada dos, baja a ± 2,19. Preguntar a cuatro veces más gente ayuda más: ± 1,55.",
+        "lopsided": "La cantidad no cura una muestra sesgada. Si en el modelo el lado del no responde 1,2 veces más, las encuestas dan de media 4,5 puntos de menos al sí. Con 1000 encuestados aún aciertan 17 de cada 100. Con 10 000 prácticamente ninguna: el margen se estrecha, el error queda.",
+        "digest": "En 1936 la revista estadounidense Literary Digest envió diez millones de papeletas; volvieron casi 2,4 millones. Contando solo a los dos candidatos principales, daban a Franklin Roosevelt un 42,9 % y la victoria a Alfred Landon. Ganó Roosevelt, con un 62,5 %. Tanto yerran, de media, seis personas sorteadas.",
+        "why": "Las direcciones venían sobre todo de guías telefónicas y registros de automóviles, y solo respondió el 24 %. Un estudio de 2012 culpa sobre todo a las papeletas que no volvieron: en su mayoría, de partidarios de Roosevelt. El control deslizante representa ambas cosas juntas; para 1936 está puesto de modo que salga el 42,9 %. George Gallup acertó el ganador con 50 000 encuestados, pero también él se desvió 6,8 puntos.",
+        "today": "También hoy el margen indicado solo dice lo que hace el azar. En 4221 encuestas de las tres últimas semanas antes de 608 elecciones en estados de EE. UU., de 1998 a 2014, el error medio fue de unos 3,5 puntos, cerca del doble de lo que daban a entender la mayoría de los márgenes indicados.",
+        "villages_link": "Qué pasa cuando se ponen grupos grandes y pequeños en una misma clasificación:",
+        "vote_link": "Aunque voten todos, aún depende del recuento:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polling": {
+          "thousand": {
+            "title": "1013 encuestados: ± 3,1 puntos",
+            "setting": "8 millones de personas, 50 % de síes, 1013 encuestados por sorteo.",
+            "reads": "El margen de error a cada lado.",
+            "why": "Comprueba la fórmula del margen. A mano: 0,98/√1013 = 0,0308. La fuente calcula con un país infinitamente grande, por eso se admite un 0,01 %."
+          },
+          "ten_thousand": {
+            "title": "Para ± 1 punto hacen falta 10 000",
+            "setting": "8 millones de personas, 50 % de síes, 10 000 encuestados por sorteo.",
+            "reads": "El margen de error a cada lado.",
+            "why": "Comprueba la raíz: un tercio del error, unas diez veces más encuestados. La fuente dice «unos 10 000» y redondea 1,96 a 2, por eso se admite un 3 %."
+          },
+          "quarter": {
+            "title": "Casi una de cada cuatro personas: ± 0,32 puntos",
+            "setting": "300 000 personas, 50 % de síes, 72 000 encuestados por sorteo.",
+            "reads": "El margen de error a cada lado.",
+            "why": "Comprueba la corrección para países pequeños. Sin ella serían ± 0,37 puntos."
+          },
+          "town": {
+            "title": "La ciudad tiene el 97,5 % del margen del país",
+            "setting": "1000 encuestados con un 50 % de síes, una vez en una ciudad de 20 000 personas y otra en el país de 8 millones.",
+            "reads": "La razón entre los dos márgenes de error.",
+            "why": "Comprueba el núcleo de la página: el país es 400 veces mayor y el margen apenas más ancho.",
+            "step": "En ambos márgenes está la misma raíz de 0,25/1000, que se cancela. Queda la corrección de la ciudad, √(19 000/19 999) = 0,9747. La del país difiere de 1 en solo un 0,006 %, por eso se admite un 0,01 %."
+          },
+          "cover": {
+            "title": "Aciertan 95 encuestas de cada 100",
+            "setting": "8 millones de personas, 55 % de síes, 1000 encuestados por sorteo, 10 000 encuestas.",
+            "reads": "Proporción de encuestas cuyo margen contiene la proporción real.",
+            "why": "Comprueba juntos el sorteo y el margen. Interviene el azar y las personas se cuentan en números enteros, por eso se admite un 1 %."
+          },
+          "digest": {
+            "title": "Dos millones de papeletas, como seis personas",
+            "setting": "1936, solo Roosevelt y Landon: 44,4 millones de votos, el 62,46 % para Roosevelt; 2 266 566 papeletas, el otro lado 2,314 veces más dispuesto.",
+            "reads": "«Yerra como tantos sorteados».",
+            "why": "Comprueba lo que vale una muestra sesgada. Las ganas se han elegido para que salga un 42,9 % para Roosevelt; están redondeadas, por eso se admite un 0,1 %.",
+            "step": "Los sorteados yerran de media √(p(1 − p)/m). Igualándolo al error de 1936, 62,46 − 42,92 puntos, y despejando m queda 0,2345/0,1953² = 6,15. Con tantas papeletas, el azar apenas añade nada."
+          }
+        }
+      },
+      "symbols": {
+        "polling_M": "margen de error a cada lado",
+        "polling_MS": "margen de error en la ciudad",
+        "polling_ML": "margen de error en el país",
+        "polling_n": "número de encuestados",
+        "polling_P": "probabilidad de que se cumpla lo del paréntesis",
+        "polling_q": "proporción de síes en la encuesta",
+        "polling_p": "proporción de síes en todo el país",
+        "polling_m": "número de sorteados con el mismo error medio"
+      }
+    }
+  }
+}

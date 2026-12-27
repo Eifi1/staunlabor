@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "findred": {
+      "at": {
+        "field": "Sobre un campo oscuro hay letras en todas las posiciones: muchas eles y quizá una T roja. Las eles son todas azules, mitad azules y mitad rojas, o todas rojas.",
+        "do": "Diga en cada campo, lo más rápido que pueda, si está la T roja. Empiece con las eles azules y haga después la misma ronda con las rojas. Al final verá cuánto tiempo le ha costado cada cosa más.",
+        "private": "Sus tiempos se quedan en esta página: no se guarda ni se envía nada. Una ronda es un experimento, no un examen de su persona."
+      },
+      "view_field": "Un campo de letras rojas y azules, quizá con una T roja entre ellas",
+      "view_times": "El tiempo de búsqueda del modelo según el número de cosas, con T y sin T",
+      "view_measured": "Tiempos de búsqueda medidos con 30 letras: 0,6, 1,3 y 2,4 segundos",
+      "chart": {
+        "time": "Tiempo, s",
+        "things": "Cosas en el campo",
+        "letters": "Letras en la tarjeta",
+        "there": "con T, en promedio",
+        "gone": "sin T"
+      },
+      "trick": {
+        "joined_gone": "Se busca una T verde y no está",
+        "joined_there": "T verde entre X verdes y T marrones",
+        "colour_there": "Letra azul entre las mismas",
+        "caption": "Treisman y Gelade, 1980: sus rectas por los tiempos medidos con 1, 5, 15 y 30 letras; a la derecha, el tiempo con 30. En la más baja había que encontrar una letra azul o una S; se muestran las azules."
+      },
+      "run": {
+        "title": "¿Está la T roja?",
+        "hint": "Elija los colores de las eles y empiece. Primero aparece una cruz, luego el campo. Responda con las teclas 1 y 2 o con los botones.",
+        "start": "Buscar",
+        "stop": "Parar",
+        "answers": "Su respuesta",
+        "there": "está",
+        "gone": "no está",
+        "others": "Las eles son",
+        "mix": {
+          "blue": "azules",
+          "half": "mitad rojas",
+          "red": "rojas"
+        },
+        "count": "Campos",
+        "tile": {
+          "blue": "Por cosa, eles azules",
+          "half": "Por cosa, mitad rojas",
+          "red": "Por cosa, eles rojas"
+        },
+        "not_yet": "aún sin ronda",
+        "sure": "± {{error}} ms, errores: {{wrong}} de {{all}}",
+        "wrong": "pocos aciertos, errores: {{wrong}} de {{all}}",
+        "practice": "Práctica: campo {{n}} de {{all}}",
+        "progress": "Campo {{n}} de {{all}}",
+        "caption": "Un ejemplo: el anillo marca la T roja. En la ronda no hay anillo, y en la mitad de los campos tampoco hay T.",
+        "status": {
+          "idle": "Listo. Los 2 primeros campos son de práctica.",
+          "running": "¿Está la T roja? Lo más rápido posible, pero sin fallar.",
+          "few": "Muy pocas respuestas correctas para una recta. Inténtelo otra vez.",
+          "slower": "Cuando estaba la T, cada cosa más le costó unos {{ms}} ms. La incertidumbre va más o menos de {{low}} a {{high}} ms.",
+          "faster": "Cuantas más cosas, más rápido fue usted: {{ms}} ms por cosa, más o menos de {{low}} a {{high}} ms. Puede ser azar o práctica.",
+          "unsure": "Ningún aumento seguro: {{ms}} ms por cada cosa más, más o menos de {{low}} a {{high}} ms. Con más campos sería más preciso."
+        }
+      },
+      "play": {
+        "title": "Un modelo que solo mira lo rojo",
+        "hint": "El modelo ve el color en todas partes a la vez. La forma la comprueba letra por letra, y solo en las rojas. El anillo muestra la mirada, diez veces más lenta.",
+        "again": "Campo nuevo",
+        "field": "En el campo",
+        "with_t": "una T",
+        "without_t": "ninguna T",
+        "found": "T encontrada. Miradas: {{looks}}, tiempo en el modelo: {{ms}} ms.",
+        "none": "No hay T. Miradas: {{looks}}, tiempo en el modelo: {{ms}} ms.",
+        "one": "Solo la T es roja. En el modelo basta una mirada: {{ms}} ms.",
+        "mean": "Con T, {{red}} de {{things}} cosas son rojas. El modelo necesita {{looks}} miradas en promedio, es decir {{ms}} ms.",
+        "things": "Cosas en el campo",
+        "things_hint": "Todas las letras juntas, incluida la T.",
+        "red": "Rojas entre las eles",
+        "red_hint": "0 %: solo la T es roja. 100 %: todo es rojo.",
+        "look": "Duración de una mirada",
+        "look_hint": "Treisman y Gelade llegaron a unos 60 ms.",
+        "there_tile": "Con T, en promedio",
+        "gone_tile": "Sin T",
+        "each": "{{ms}} ms por cada cosa más",
+        "candidates_tile": "Rojas con la T",
+        "spread_tile": "Dispersión con T",
+        "spread_note": "de {{soonest}} a {{latest}} ms",
+        "caption_field": "Anillo grueso: donde mira ahora el modelo. Anillos finos: ya mirados.",
+        "caption_times": "Líneas: el modelo; la zona clara va del hallazgo más temprano al más tardío. Cuadrados: sus propios tiempos medios con estos colores, llenos con T, vacíos sin ella. Lo que se saldría del gráfico está en el borde superior."
+      },
+      "model": {
+        "intro": "¿Por qué encontramos algunas cosas al instante? Una explicación muy extendida: la vista capta rasgos simples, como el color, en toda la imagen a la vez. Si una sola cosa tiene otro color, llama la atención por sí misma, por muchas otras que haya al lado. En cambio, si una letra roja es una T o una L solo se ve al dirigir la atención hacia ella. Nuestro modelo se lo toma al pie de la letra: mira solo las letras rojas, una tras otra.",
+        "candidates": "Entran en consideración la T y las eles rojas. De las n cosas, todas menos la T son eles, y de ellas la parte p es roja. El modelo redondea a letras enteras.",
+        "there": "La T puede salir la primera o la última, todo con igual probabilidad. En promedio se encuentra tras algo más de la mitad de las letras rojas. A esto se suma el tiempo de todo lo demás: ver, decidir, pulsar.",
+        "numbers": "Con 30 cosas y 60 ms por mirada: si todas son rojas, el modelo necesita en promedio 15,5 miradas y 1330 ms. Si la mitad de las eles es roja, son 8,5 miradas y 910 ms. Si todas las eles son azules, basta una mirada y se queda en 460 ms, también con 48 cosas. Cada cosa roja más cuesta, cuando hay T, media mirada en promedio, 30 ms. Para una T entre puras eles, Wolfe y Horowitz dan unos 20 a 50 ms por cosa.",
+        "gone": "Si falta la T, el modelo tiene que mirar todas las letras rojas antes de decir que no. Por eso esta recta sube el doble de empinada. Si no hay nada rojo, cuenta con una mirada.",
+        "spread": "Con T depende del azar lo pronto que le toque, y los tiempos se dispersan más cuantas más letras rojas hay. Con 30 cosas rojas se dispersan 519 ms, desde el hallazgo más temprano a los 460 ms hasta el más tardío a los 2200. Sin T, el modelo tarda siempre lo mismo.",
+        "more": "Las personas solo lo cumplen aproximadamente. En un gran análisis de Jeremy Wolfe, cada cosa más costaba en promedio más del doble sin el objetivo que con él. Muchas búsquedas de dos rasgos unidos fueron más rápidas que si se mirara cada cosa por separado. Y entre lo hallado al instante y lo buscado con esfuerzo no había un hueco, sino un paso gradual.",
+        "assumed": "Que la atención vaya de verdad de cosa en cosa no se deduce de las rectas: también algunos modelos que comprueban muchas cosas a la vez dan rectas así. Los 60 ms los obtuvieron Treisman y Gelade contando todas las letras de la tarjeta, también las del color equivocado. Los 400 ms para todo lo demás también son una suposición."
+      },
+      "symbols": {
+        "n": "número de cosas en el campo",
+        "p": "parte de las rojas entre las eles",
+        "c": "cosas rojas con la T: tantas entran en consideración",
+        "s": "duración de una mirada",
+        "t0": "tiempo para todo menos las miradas",
+        "t": "tiempo medio cuando está la T",
+        "tgone": "tiempo cuando solo hay eles",
+        "sigma": "dispersión de los tiempos con T (desviación típica)",
+        "b": "tiempo por cada cosa más, la pendiente de la recta",
+        "ni": "cosas en el campo en la i-ésima respuesta correcta",
+        "ti": "su tiempo en ella",
+        "means": "medias de las cosas y de los tiempos",
+        "that": "tiempo que da la recta para ese campo",
+        "m": "número de respuestas correctas con T",
+        "sb": "error típico de la pendiente"
+      },
+      "computed": {
+        "line": "Por sus tiempos en los campos con T, la página traza la recta de mínimos cuadrados. Su pendiente es el tiempo por cada cosa más. Cuánto se apartan los tiempos de la recta dice lo incierta que es la pendiente.",
+        "sure": "Como incertidumbre se da el doble del error típico. Es una regla aproximada: los tiempos se dispersan más con muchas cosas que con pocas, y no son muchos. Las respuestas erróneas no cuentan para el tiempo, solo como errores.",
+        "drawn": "Los campos se sortean: 6, 18 o 30 cosas en 48 lugares, cada tamaño tantas veces con T como sin ella, en orden y giro al azar. También se sortea el camino del modelo; ninguna letra se mira dos veces.",
+        "left_out": "No está en el modelo: que el color a veces guíe mal la mirada, que se capten varias letras como grupo, que los ojos se muevan, y que uno se equivoque o abandone demasiado pronto. En sus tiempos está también lo que tardan la pantalla y la tecla; eso eleva todos los tiempos más o menos por igual y apenas cambia la pendiente."
+      },
+      "sweet": {
+        "trick": "No importa cuántas cosas haya de por medio, sino cuántas se parecen a la buscada en el rasgo decisivo. Entre eles azules, la T roja es la única de su color: salta a la vista. Entre eles rojas el color no ayuda y hay que comprobar la forma. Si las eles están mezcladas, se dejan de lado las azules; en el modelo, eso reduce el aumento a la mitad.",
+        "numbers": "En 1980, Anne Treisman y Garry Gelade mostraron tarjetas con letras de colores. Una T verde entre X verdes y T marrones costaba 28,7 ms por cada letra más cuando estaba, y 67,1 ms cuando faltaba. La proporción, 0,43, estaba cerca de la mitad. Una letra azul entre las mismas costaba solo 3,8 ms por cada letra más: casi nada, pero no cero.",
+        "changeblind": "También allí la atención tiene que recorrer la imagen trozo a trozo:",
+        "stroop": "Y allí el color y las letras se estorban:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "findred_b": "tiempo por cada cosa más con T",
+        "findred_bL": "lo mismo sin T",
+        "findred_bhalf": "lo mismo con T, cuando la mitad de las eles es roja",
+        "findred_s": "duración de una mirada",
+        "findred_t": "tiempo medio con T",
+        "findred_t0": "tiempo para todo menos las miradas",
+        "findred_c": "cosas rojas con la T",
+        "findred_sigma": "dispersión de los tiempos con T"
+      },
+      "cases": {
+        "findred": {
+          "half": {
+            "title": "Con T, la mitad de empinada que sin ella",
+            "setting": "30 cosas, todas rojas, 60 ms por mirada.",
+            "reads": "Con T la búsqueda acaba con el hallazgo, en promedio a mitad de camino; sin ella hay que mirarlo todo.",
+            "why": "Comprueba las dos rectas del modelo, con sus tiempos para 11 y 41 cosas, frente a la señal que Treisman y Gelade dan para tal búsqueda."
+          },
+          "ratio": {
+            "title": "Medido: 0,43",
+            "setting": "Los valores iniciales de la página; se calcula con las medidas de 1980.",
+            "reads": "28,7 ms por letra con la T verde, 67,1 ms sin ella.",
+            "why": "Comprueba que el dibujo y el texto usan las cifras de la fuente. La fuente da dos cifras, de ahí la pequeña desviación."
+          },
+          "guided": {
+            "title": "La mitad rojas, medio aumento",
+            "setting": "30 cosas, la mitad de las eles rojas.",
+            "reads": "Si se pueden dejar de lado las azules, solo queda la mitad por comprobar.",
+            "why": "Comprueba cómo guía el color la búsqueda del modelo, según la regla de Wolfe y Horowitz."
+          },
+          "all_red": {
+            "title": "30 cosas rojas: 1330 ms",
+            "setting": "30 cosas, todas rojas, 60 ms por mirada, 400 ms para lo demás.",
+            "reads": "En promedio 15,5 miradas, más el tiempo fijo.",
+            "why": "Comprueba la media, que el cálculo suma uno a uno sobre los 30 lugares de la fila.",
+            "step": "La fuente describe una búsqueda que acaba con el hallazgo. La T es con igual frecuencia la 1.ª, 2.ª, … 30.ª cosa; la media de esos números es (1 + 30)/2. Los 400 ms son una suposición."
+          },
+          "pops": {
+            "title": "48 cosas, una roja: 460 ms",
+            "setting": "48 cosas, todas las eles azules.",
+            "reads": "Una sola mirada y el tiempo fijo.",
+            "why": "Comprueba que en el modelo el número de letras azules no influye.",
+            "step": "Si la guía es perfecta, según la fuente solo quedan las cosas del color buscado. Aquí es una, así que una mirada: 400 + 60."
+          },
+          "spread": {
+            "title": "30 cosas rojas: dispersión de 519 ms",
+            "setting": "30 cosas, todas rojas, 60 ms por mirada.",
+            "reads": "La dispersión de un dado de 30 caras, por la duración de una mirada.",
+            "why": "Comprueba la dispersión, que el cálculo forma uno a uno con los 30 lugares.",
+            "step": "El lugar de la T en la fila se distribuye uniformemente de 1 a 30. Su varianza es (30² − 1)/12; su raíz por 60 ms da 519 ms."
+          }
+        }
+      }
+    }
+  }
+}

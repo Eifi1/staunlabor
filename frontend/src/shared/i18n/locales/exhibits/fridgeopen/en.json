@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "fridgeopen": {
+      "at": {
+        "kitchen": "It is hot, and in the kitchen stands a machine full of cold. So why not open its door and cool the kitchen with it?",
+        "page": "Here a fridge stands in a closed kitchen. Coloured bands show how much heat it draws in front and gives off behind. Below, a whole day passes."
+      },
+      "view_scene": "A kitchen with a fridge; bands show the heat drawn, the heat given off and the electricity, below them the kitchen’s temperature over a day for three set-ups",
+      "view_trick": "Heat entering the kitchen over the coefficient of performance: level indoors, falling with the back outdoors",
+      "play": {
+        "title": "Leave it open for a day",
+        "hint": "First open the door, then put the back outdoors. Move the coefficient of performance both times: once it changes the day, once it does not.",
+        "setup": "How the fridge stands",
+        "setup_open": "Door open",
+        "setup_closed": "Door closed",
+        "setup_outside": "Open, back outdoors",
+        "name": {
+          "open": "open",
+          "closed": "closed",
+          "outside": "back outdoors"
+        },
+        "band": {
+          "drawn": "drawn",
+          "released": "given off",
+          "electric": "electricity"
+        },
+        "after": "after {{hours}} h",
+        "outdoors": "outdoors",
+        "cop": "Coefficient of performance",
+        "cop_hint": "How much heat the machine draws in front for each unit of electricity. About 2 for fridges.",
+        "power": "Electricity while it runs",
+        "power_hint": "What the compressor takes. With the door open it always runs here, with it closed only to carry out the 40 W of heat that seep in through the walls.",
+        "area": "Floor of the kitchen",
+        "area_hint": "The larger the kitchen, the more walls and furniture have to warm up with it.",
+        "loss": "Heat through walls and gaps",
+        "loss_hint": "What the kitchen passes on to its surroundings at 20 °C for each kelvin of difference. 0 would be a perfectly sealed kitchen.",
+        "status": {
+          "open": "No: {{watts}} W stay in the kitchen, exactly the electricity. After a day it is at {{day}} °C.",
+          "closed": "Even closed it heats, with {{watts}} W on average. After a day the kitchen is at {{day}} °C.",
+          "outside": "This way it cools: {{watts}} W go from the kitchen outdoors. After a day it is at {{day}} °C.",
+          "rests": "After {{hours}} h the kitchen is at {{day}} °C, as cold as the inside of the fridge. From then on it only runs to keep it there.",
+          "weak": "More seeps in through the walls here than this machine can manage: even closed it always runs and heats with {{watts}} W, and inside it stays warmer than 5 °C. After a day the kitchen is at {{day}} °C."
+        },
+        "gain": "Heat into the kitchen",
+        "hour": "Change after 1 hour",
+        "day": "Kitchen after a day",
+        "settles": "Final temperature",
+        "settles_never": "no end: nothing gets out",
+        "capacity": "Heat capacity of the kitchen",
+        "capacity_note": "time constant {{hours}} h",
+        "kwh": "Electricity that day",
+        "caption": "Each band is as wide as its share of the heat given off; with the door closed they are averages over running and resting. Curves: a day for all three set-ups, starting at 20 °C like the surroundings. Their scale adapts, and the day takes 12 s here."
+      },
+      "trick": {
+        "axis": "coefficient of performance",
+        "caption": "Heat that a machine using 100 W of electricity adds to the kitchen. Below the dashed line it takes heat away."
+      },
+      "model": {
+        "intro": "A fridge does not make cold, it moves heat: from its inside to the warm pipes at its back. That does not happen by itself, it takes electricity. In the end this electricity turns into heat too and comes out at the back as well.",
+        "moved": "What comes out at the back is what was drawn in front, plus the electricity. With 100 W of electricity and a coefficient of performance of 2, that is 200 W in front and 300 W at the back.",
+        "kept": "(a) Door open, everything in the same room: the heat drawn comes from the kitchen and returns to the kitchen. What remains is the electricity. (b) Back outdoors: the heat drawn is gone from the kitchen.",
+        "answer": "The answer: no, an open fridge does not cool the kitchen, it heats it. In this model it is 0.2 K warmer after an hour and at 22.9 °C instead of 20 after a day. In front of the open door it is cool all the same; behind the machine it is all the warmer.",
+        "closed": "A closed fridge heats the kitchen too. What it draws has seeped in through its walls before, 40 W here, and again the electricity remains. But then it seldom runs: it is 20 W on average, and after a day the kitchen is at 20.6 °C. Here a better machine helps, for with a coefficient of performance of 4, 10 W are enough. The open door does harm because the machine never comes to rest."
+      },
+      "computed": {
+        "balance": "The kitchen as one single body with one temperature: what comes in warms it, and the warmer it is, the more it passes on to its surroundings.",
+        "course": "The solution: the kitchen approaches its final temperature, fast at first, then ever more slowly. Here the time constant is 27.5 h, and the end would be 25 °C with the door open, 21 °C with it closed and 10 °C with the back outdoors.",
+        "capacity": "Walls and furniture warm up along with the air. A fixed value is taken for each square metre of floor; 12 m² make 1.98 MJ/K.",
+        "values": "The values: 165 000 J/(K·m²) is what the standard ISO 13790 takes for buildings of medium weight, here after the program library of the Lawrence Berkeley National Laboratory. A coefficient of performance around 2 is given by the RP-Energie-Lexikon. Assumed are 100 W of electricity, the kitchen’s 20 W/K and that 40 W of heat seep in through the walls of the closed fridge; with a coefficient of 2 that makes, on average, the 20 W of an economical machine, and the compressor runs a fifth of the time. How warm it gets depends on these assumptions, but not that it gets warmer.",
+        "stored": "An exception at the start: there are cold things in the fridge, and they take up heat as they warm. 10 kg, counted as water, need 0.17 kWh from 5 to 20 °C, as much as the electricity supplies in 1.7 h. For that long the kitchen may even get slightly cooler. But it paid for this store earlier, when the food was cooled down. The model leaves it out.",
+        "left_out": "Left out: that more heat seeps into the fridge as the kitchen gets warmer, that the air warms faster than the walls, warm and cold corners, the lamp, moisture that freezes on the cooling surface, sun, people and stove, and that the coefficient of performance changes with the temperatures. With the back outdoors, the air there is at 20 °C too. The fridge does not make the kitchen colder than 5 °C here: then its thermostat switches off."
+      },
+      "sweet": {
+        "trick": "Is it because the fridge is too weak? No. A better machine draws more heat in front but gives off exactly that much more behind. In the same room this cancels: whether the coefficient of performance is 0.5 or 5, with the door open the 100 W of electricity stay in the kitchen.",
+        "outdoors": "What matters is where the back stands. Outdoors it gives off the heat there, and now the coefficient of performance counts: from 50 W at 0.5 to 500 W at 5 leave the kitchen. This page’s fridge would bring it to 14.2 °C in a day that way. An air conditioner with an outdoor unit stands like this: the cold side in the room, the warm side outdoors.",
+        "links": "The same machine, turned round for heating:"
+      },
+      "symbols": {
+        "in": "heat drawn in front per second",
+        "out": "heat given off at the back per second",
+        "P": "electric power while the machine runs",
+        "eps": "coefficient of performance for cooling",
+        "q": "heat entering the kitchen per second",
+        "C": "heat capacity of the kitchen",
+        "T": "temperature of the kitchen",
+        "T0": "temperature of the surroundings and at the start",
+        "K": "heat loss of the kitchen per kelvin",
+        "t": "time",
+        "tau": "time constant",
+        "A": "floor area of the kitchen",
+        "cA": "heat capacity per square metre of floor"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fridgeopen_out": "heat given off at the back per second",
+        "fridgeopen_P": "electric power while the machine runs",
+        "fridgeopen_eps": "coefficient of performance for cooling",
+        "fridgeopen_T": "temperature of the kitchen",
+        "fridgeopen_T0": "temperature of the surroundings and at the start",
+        "fridgeopen_K": "heat loss of the kitchen per kelvin",
+        "fridgeopen_t": "time",
+        "fridgeopen_tau": "time constant",
+        "fridgeopen_A": "floor area of the kitchen",
+        "fridgeopen_cA": "heat capacity per square metre of floor",
+        "fridgeopen_E": "electricity in a day",
+        "fridgeopen_d": "share of the time the machine runs"
+      },
+      "cases": {
+        "fridgeopen": {
+          "moved": {
+            "title": "300 W come out at the back",
+            "setting": "100 W of electricity, coefficient of performance 2, door open.",
+            "reads": "The coefficient for heating is greater by one than that for cooling; for a fridge the latter is around 2.",
+            "why": "Tests the core of the answer: more comes out at the back than goes in at the front. (2 + 1) · 100 W = 300 W."
+          },
+          "economical": {
+            "title": "A day closed: 0.5 kWh",
+            "setting": "Door closed, 100 W for a fifth of the time.",
+            "reads": "The most economical unit made in the US uses about half a kilowatt-hour a day, equivalent to 20 W continuously.",
+            "why": "Shows where the fifth comes from: from the 40 W that seep in through the walls here; they are chosen after this source. The page computes 0.48 kWh, 4 % less than the rounded figure."
+          },
+          "sealed": {
+            "title": "Sealed kitchen: 4.364 K warmer after a day",
+            "setting": "Door open, 100 W, 12 m²; nothing gets through walls and gaps.",
+            "reads": "Energy does not vanish. In an isolated system its sum stays the same.",
+            "why": "Tests the answer with the conservation of energy alone, knowing nothing of the fridge’s inside: only the cable lets anything in.",
+            "step": "100 W · 86 400 s = 8.64 MJ. Divided by 165 000 J/(K·m²) · 12 m² = 1.98 MJ/K that makes 4.364 K."
+          },
+          "day": {
+            "title": "22.911 °C after a day",
+            "setting": "The page’s kitchen, door open.",
+            "reads": "A body’s temperature approaches its end exponentially, with the time constant C/K.",
+            "why": "Tests the course over time when the kitchen loses heat as well.",
+            "step": "τ = 1.98 MJ/K : 20 W/K = 27.5 h, and e^(−24/27.5) = 0.4178. In the end it would be 100 W : 20 W/K = 5 K more. So 20 + 5 · (1 − 0.4178) = 22.911 °C."
+          },
+          "outdoors": {
+            "title": "Back outdoors: 14.178 °C",
+            "setting": "The page’s kitchen after a day, the fridge’s back outdoors.",
+            "reads": "In an air conditioner with an outdoor unit, the heat is given off to the environment outside.",
+            "why": "Tests the counterpart: the same machine cools as soon as its warm side is no longer in the kitchen.",
+            "step": "The kitchen loses 2 · 100 W = 200 W. In the end that would be 200 W : 20 W/K = 10 K less. With 0.4178 after a day: 20 − 10 · (1 − 0.4178) = 14.178 °C."
+          },
+          "rests": {
+            "title": "As cold as the fridge after 5.5 h",
+            "setting": "Back outdoors, 200 W, coefficient of performance 5, a sealed kitchen of 8 m².",
+            "reads": "The sum of the energy stays the same: what the kitchen lacks has been carried out.",
+            "why": "Tests the moment the thermostat lets the machine rest. It cools the kitchen no further than 5 °C.",
+            "step": "165 000 J/(K·m²) · 8 m² = 1.32 MJ/K, times 15 K is 19.8 MJ. Divided by 5 · 200 W = 1000 W that makes 19 800 s = 5.5 h."
+          }
+        }
+      }
+    }
+  }
+}

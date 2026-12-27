@@ -2,13 +2,12 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { Trans, useTranslation } from "react-i18next";
 import { ArrowRight, LayoutGrid } from "lucide-react";
-import { ActionCard, Button, SectionLabel, StatTile, StatTileGrid, usePageSeo } from "@eifi1/ui-kit";
+import { ActionCard, Button, SectionLabel, StatTile, StatTileGrid, TextLink, usePageSeo } from "@eifi1/ui-kit";
 import { LESSONS, BASICS_PATH } from "@/features/course/lessons";
 import { LANGUAGES } from "@/shared/i18n/languages";
 import { useLocale } from "@/shared/i18n/index";
 import { CONTAINER } from "@/shared/ui/page-shell";
 import { useChecks } from "./checks";
-import { dayIn, weekOf, weeklyExhibit } from "./weekly";
 import { ExhibitGrid } from "./exhibit-cards";
 import { EQUATION_COUNT } from "./facts";
 import { FittedPreview } from "./fitted-preview";
@@ -24,29 +23,30 @@ import {
 } from "./exhibits";
 import { RandomButton } from "./random-button";
 import { TOPICS_PATH } from "./topics";
+import type { DailyPick } from "./daily";
+import { useDaily } from "./use-daily";
 import { smallViewportHeight } from "@/shared/lib/viewport";
 
-/** A week, by its Monday (`YYYY-MM-DD`), as the reader's language writes the
- *  days from Monday to Sunday ("23.–29. Nov.", "Nov 23 – 29"). Formatted in
- *  UTC because the strings are calendar days, not instants: in any other zone
- *  midnight UTC can fall on the day before. */
-function weekSpan(monday: string, locale: string): string {
-  const start = new Date(`${monday}T00:00:00Z`);
-  const end = new Date(start.getTime() + 6 * 86_400_000);
-  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).formatRange(start, end);
+/** A day (`YYYY-MM-DD`) as the reader's language writes it ("Dienstag, 29.
+ *  Dezember", short "Di., 29. Dez."). Formatted in UTC because the string is a
+ *  calendar day, not an instant: in any other zone midnight UTC can fall on the
+ *  day before. */
+function dayName(day: string, locale: string, length: "long" | "short"): string {
+  return new Intl.DateTimeFormat(locale, { weekday: length, day: "numeric", month: length, timeZone: "UTC" }).format(
+    new Date(`${day}T00:00:00Z`),
+  );
 }
 
 /**
  * The site's front page (Marcel chose the "stage" of three drafts on
- * 2026-11-20, with the week's exhibit whole on the first screen):
+ * 2026-11-20, with the day's exhibit whole on the first screen):
  *
  * - **what the site is**, the page's headline across its width: "First play,
  *   then compute", and one line under it;
- * - **the experiment of the week** on a stage under it, playing by itself,
- *   with the question to guess at and the two ways on (`weekly.ts` picks it:
- *   random, with a memory). The weeks before it are not listed: the way on is
- *   the list of every exhibit (Marcel, 2026-11-20: "gehe stattdessen gleich
- *   auf die Seite mit den Experimenten anstelle des Dialogs");
+ * - **the experiment of the day** on a stage under it, playing by itself,
+ *   with the question to guess at and the two ways on (`use-daily.ts`: the
+ *   server's, or reckoned here), and under the stage the last days', a line of
+ *   links, so that nobody misses one (Marcel, 2026-12-25; the weeks had none);
  * - **the site in figures**, a band across the window: exhibits, topics,
  *   equations, checked, languages, and what the site does not do;
  * - **the exhibits** as a part of their own: a few drawn at random, each moving
@@ -63,11 +63,7 @@ function weekSpan(monday: string, locale: string): string {
  */
 export function ExperimentsOverviewPage() {
   const { t } = useTranslation();
-  // The week of the day the page was opened: a page left open past Sunday
-  // midnight keeps last week's exhibit until it is loaded again, which is what
-  // a reader looking at it would expect.
-  const [week] = useState(() => weekOf(dayIn()));
-  const current = exhibitEntry(weeklyExhibit(week));
+  const daily = useDaily();
   usePageSeo({
     canonicalPath: "/",
     title: `${t("app.name")} — ${t("app.tagline")}`,
@@ -84,11 +80,18 @@ export function ExperimentsOverviewPage() {
     <>
       <div className={`${CONTAINER} flex flex-col items-center pt-6 md:pt-9`}>
         <Welcome />
-        <WeekStage entry={current} week={week} />
+        {daily ? (
+          <>
+            <DayStage entry={exhibitEntry(daily.today.exhibit)} day={daily.today.day} />
+            <LastDays picks={daily.past} />
+          </>
+        ) : (
+          <StageToCome />
+        )}
       </div>
       <Figures />
       <div className={`${CONTAINER} flex flex-col gap-4 pt-10 pb-6 md:pt-14`}>
-        <Selection current={current.exhibit} />
+        <Selection current={daily?.today.exhibit} />
         <Basics />
         <p className="text-sm text-secondary">{t("experiments.overview.how")}</p>
         <p className="text-caption text-muted">{t("experiments.overview.credit")}</p>
@@ -122,7 +125,7 @@ const STAGE_GAP = 16;
 
 /**
  * How high the stage's picture may be for the whole stage to fit the first
- * screen (Marcel, 2026-11-20: "so, dass das Experiment der Woche ganz zu sehen
+ * screen (Marcel, 2026-11-20, of the week's: "so, dass das Experiment der Woche ganz zu sehen
  * ist"): the window's height less what stands above the stage and its
  * caption below the picture, and no higher than the stage's width allows
  * (2 : 1 when wide, 16 : 10 on a phone). Measured again when the window, the
@@ -158,23 +161,23 @@ function useStageHeight(figure: HTMLElement | null, caption: HTMLElement | null)
 }
 
 /**
- * The experiment of the week on a stage, as an exhibit stands in a museum
+ * The experiment of the day on a stage, as an exhibit stands in a museum
  * with its label under it: the drawing, playing, in a box no wider than 52
  * rem whatever the window (Marcel, 2026-11-20: the picture should stop
- * growing with the screen); under it the week, the exhibit's name, the
+ * growing with the screen); under it the day, the exhibit's name, the
  * question to guess at, and the two ways on, beside the words when wide and
  * under them on a phone, where the drawing stands above the question (Marcel,
  * 2026-11-20: "Bild über Frage beim Handy"). The drawing's own frame is taken
  * off: the stage is its frame.
  */
-function WeekStage({ entry, week }: { entry: ExhibitEntry; week: string }) {
+function DayStage({ entry, day }: { entry: ExhibitEntry; day: string }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const [figure, setFigure] = useState<HTMLElement | null>(null);
   const [caption, setCaption] = useState<HTMLElement | null>(null);
   const height = useStageHeight(figure, caption);
   return (
-    <section aria-labelledby="week" className="mt-5 w-full max-w-[52rem] md:mt-7">
+    <section aria-labelledby="day" className="mt-5 w-full max-w-[52rem] md:mt-7">
       <figure ref={setFigure} className="m-0 overflow-hidden rounded-2xl border border-subtle bg-surface">
         <FittedPreview exhibit={entry.exhibit} height={height} plain box="w-full" frame="px-3 pt-3 md:px-6 md:pt-4" />
         <figcaption
@@ -183,9 +186,9 @@ function WeekStage({ entry, week }: { entry: ExhibitEntry; week: string }) {
         >
           <div className="min-w-0 space-y-1.5">
             <SectionLabel as="p">
-              {t("experiments.overview.week.eyebrow")} · {weekSpan(week, locale)}
+              {t("experiments.overview.day.eyebrow")} · {dayName(day, locale, "long")}
             </SectionLabel>
-            <h2 id="week" className="text-base font-semibold text-brand">
+            <h2 id="day" className="text-base font-semibold text-brand">
               {t(`experiments.exhibits.${entry.exhibit}.title`)}
             </h2>
             <p className="font-serif text-xl leading-snug font-semibold text-primary md:text-2xl">
@@ -194,7 +197,7 @@ function WeekStage({ entry, week }: { entry: ExhibitEntry; week: string }) {
           </div>
           <div className="flex gap-2 md:shrink-0 md:flex-col">
             <Button variant="accent" href={entry.path} className="flex-1 md:flex-none">
-              {t("experiments.overview.week.open")}
+              {t("experiments.overview.day.open")}
               <ArrowRight className="size-4" aria-hidden />
             </Button>
             {/* A page of its own: the way back is the browser's (Marcel,
@@ -207,6 +210,47 @@ function WeekStage({ entry, week }: { entry: ExhibitEntry; week: string }) {
         </figcaption>
       </figure>
     </section>
+  );
+}
+
+/** The stage before the day's exhibit is known, for a tenth of a second as a
+ *  rule: its frame at the size it will have, so that the page under it does not
+ *  jump, and empty, since another exhibit first would be a wrong one. */
+function StageToCome() {
+  const [figure, setFigure] = useState<HTMLElement | null>(null);
+  const [caption, setCaption] = useState<HTMLElement | null>(null);
+  const height = useStageHeight(figure, caption);
+  return (
+    <div aria-hidden aria-busy="true" className="mt-5 w-full max-w-[52rem] md:mt-7">
+      <figure ref={setFigure} className="m-0 overflow-hidden rounded-2xl border border-subtle bg-surface">
+        <div style={{ height }} />
+        <figcaption ref={setCaption} className="h-52 border-t border-subtle md:h-36" />
+      </figure>
+      <div className="mt-3 h-16 md:h-10" />
+    </div>
+  );
+}
+
+/** The days before, a line of links under the stage, the latest first. None on
+ *  the first day. */
+function LastDays({ picks }: { picks: readonly DailyPick[] }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  if (picks.length === 0) return null;
+  return (
+    <nav aria-label={t("experiments.overview.day.past")} className="mt-3 w-full max-w-[52rem]">
+      <SectionLabel as="p">{t("experiments.overview.day.past")}</SectionLabel>
+      <ul className="mt-1 flex gap-x-5 overflow-x-auto pb-2">
+        {picks.map(({ day, exhibit }) => (
+          <li key={day} className="shrink-0">
+            <TextLink href={exhibitEntry(exhibit).path} className="flex min-h-11 flex-col justify-center text-sm">
+              <span className="text-caption text-muted">{dayName(day, locale, "short")}</span>
+              <span>{t(`experiments.exhibits.${exhibit}.title`)}</span>
+            </TextLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
 
@@ -296,7 +340,7 @@ const SELECTION = 6;
  * the way to all of them on a page of their own. Drawn once per visit and kept
  * while the page is open, so the cards do not change under the reader.
  */
-function Selection({ current }: { current: Exhibit }) {
+function Selection({ current }: { current?: Exhibit }) {
   const { t } = useTranslation();
   const [entries] = useState(() => sampled(EXHIBITS, SELECTION));
   return (

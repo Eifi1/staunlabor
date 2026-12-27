@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "teslacoil": {
+      "at": {
+        "coil": "Abajo hay unas pocas espiras de alambre grueso; dentro se alza una bobina alta de muchísimas espiras finas y encima hay una bola desnuda o un anillo de metal. Ningún cable va de la fuente a la bobina alta. Aun así, de la bola saltan rayos al aire. Nikola Tesla lo inventó en 1891.",
+        "page": "Aquí ve una sola descarga, ralentizada unas 170 000 veces: cómo la energía desaparece abajo y aparece arriba. Y puede desafinar los dos circuitos."
+      },
+      "view_scene": "A la izquierda el circuito inferior con condensador, explosor y pocas espiras; en el centro la bobina alta con la bola; a la derecha tres barras: dónde está ahora la energía",
+      "view_chart": "Dos curvas en el tiempo: la tensión de abajo se apaga mientras crece la de arriba, y al revés",
+      "view_tuning": "La parte de la tensión ideal según el desajuste para tres acoplamientos: una cima en el centro, más estrecha cuanto más flojo es el acoplamiento",
+      "scene": {
+        "gap": "explosor",
+        "energy": "energía",
+        "below": "abajo",
+        "above": "arriba",
+        "heat": "calor"
+      },
+      "chart": {
+        "first": "tensión abajo, kV",
+        "second": "tensión arriba, kV",
+        "time": "tiempo desde la chispa, µs",
+        "caption": "Las dos tensiones en el tiempo, cada una a su escala. A trazos: desde aquí se rompe el aire junto a la bola. Si faltan las líneas, ese límite queda por encima de la imagen."
+      },
+      "trick": {
+        "axis": "circuito inferior más rápido, %",
+        "caption": "Cuánta tensión ideal se alcanza como máximo si el circuito inferior oscila demasiado lento (izquierda) o demasiado rápido (derecha). Calculado sin pérdidas, para tres acoplamientos k."
+      },
+      "play": {
+        "title": "Encienda la bobina",
+        "hint": "Primero mire cómo la energía sube y vuelve a bajar. Luego desajuste el circuito inferior un 10 % y compare la tensión máxima.",
+        "caption": "Unas 170 000 veces más lento que en la realidad; tras 120 µs vuelve a empezar. Los rayos de la bola solo indican que la tensión basta para ellos. No forman parte del cálculo.",
+        "time": "Momento",
+        "time_hint": "El tiempo desde la chispa en el explosor. Si lo arrastra, el dibujo se detiene.",
+        "tuning": "Desajuste del circuito inferior",
+        "tuning_hint": "Cuánto más rápido (+) o más lento (−) oscila por sí solo el circuito inferior que el superior. En 0 van al compás. En una bobina real se desplaza para ello una toma en la bobina inferior.",
+        "coupling": "Acoplamiento k",
+        "coupling_hint": "Cuánto campo magnético comparten las dos bobinas: 0 nada, 1 todo. Están marcados 0,05 y 0,2, entre los que se hallan las bobinas de Tesla habituales, y 0,6.",
+        "capacitor": "Condensador inferior C₁",
+        "capacitor_hint": "Más capacidad almacena más energía a la misma tensión. La bobina inferior se cambia a la vez para que el compás siga igual.",
+        "volts": "Tensión de carga V₁",
+        "volts_hint": "A esta tensión salta la chispa en el explosor y cierra el circuito inferior.",
+        "loss": "Pérdida abajo por oscilación",
+        "loss_hint": "En esta medida disminuiría cada vez la oscilación del circuito inferior solo, sobre todo por el calor de la chispa. Arriba es aquí siempre un 1 %.",
+        "peak_tile": "Tensión máxima arriba",
+        "ideal_tile": "Ideal, sin pérdidas",
+        "gain_tile": "Ganancia ideal √(C₁/C₂)",
+        "joules_tile": "Energía en el condensador",
+        "handover_tile": "Duración de una entrega, sin pérdidas",
+        "handover_note": "{{n}} oscilaciones del circuito superior",
+        "low_tile": "Frecuencia más baja",
+        "high_tile": "Frecuencia más alta",
+        "first_tile": "Bobina inferior L₁",
+        "second_tile": "Bobina superior L₂",
+        "status": {
+          "peak": "Arriba se alcanzan como máximo {{u}} kV, {{us}} µs después de la chispa; entonces está allí el {{pct}} % de la energía.",
+          "tuned": "Los dos circuitos van al compás.",
+          "detuned": "Los circuitos están desajustados: incluso sin pérdidas sería posible como máximo el {{pct}} % de la tensión ideal.",
+          "sparks": "Basta para los rayos: junto a esta bola el aire se rompe a partir de {{breaks}} kV.",
+          "dark": "No basta para los rayos: esta bola necesita {{breaks}} kV."
+        }
+      },
+      "model": {
+        "intro": "Un condensador y una bobina forman juntos un circuito oscilante: la carga va y viene por la bobina como un péndulo. En la bobina de Tesla hay dos. El inferior tiene un condensador grande y pocas espiras; el superior, muchísimas espiras y casi ninguna capacidad, solo la de las propias espiras y la de la bola. Un transformador carga el condensador inferior hasta que salta una chispa en el explosor. La chispa cierra el circuito y empieza la oscilación.",
+        "frequency": "La rapidez con que oscila un circuito por sí solo la fijan juntos la bobina y el condensador. Los dos circuitos se construyen de modo que f₁ = f₂.",
+        "handover": "La bobina inferior comparte un poco de su campo magnético con la superior. Cada oscilación de abajo da un pequeño empujón a la de arriba. Al mismo compás, los empujones se suman: arriba la oscilación crece y abajo se apaga, hasta que casi toda la energía está arriba. Después todo ocurre al revés, y así va y viene, como en dos péndulos acoplados.",
+        "energy": "Sin pérdidas, al final hay en el circuito superior tanta energía como al principio en el condensador inferior. La energía de un condensador es la mitad de su capacidad por el cuadrado de la tensión.",
+        "volts": "Despejando V₂: la misma energía en una capacidad mucho menor significa una tensión mucho mayor. Esa es la respuesta a la pregunta de esta página. No cuenta la relación de espiras, como en un transformador corriente.",
+        "numbers": "En números: abajo 47 nF a 20 kV, es decir, 9,4 J. Arriba 25 pF, 1880 veces menos. La raíz cuadrada de eso es 43,4, así que serían posibles 867 kV. Con las pérdidas aquí supuestas, en este modelo llega arriba el 86 % de la energía y resultan 805 kV, al cabo de 21,6 millonésimas de segundo. Hasta entonces el circuito superior ha oscilado 4,7 veces.",
+        "air": "Una bobina real que lanza rayos no llega tan alto. El aire aguanta unos 30 kV por centímetro. En una bola aislada de 15 cm de radio eso se alcanza a 450 kV; en un borde o una punta, mucho antes. Entonces la carga se escapa al aire y la tensión apenas sube más. El modelo no cuenta con esa fuga."
+      },
+      "computed": {
+        "circuits": "Los dos circuitos se calculan juntos, desde la chispa. Al principio toda la energía está en el condensador inferior y no circula corriente por ninguna parte.",
+        "equations": "En cada circuito las tensiones deben anularse: en la bobina propia, por el campo de la otra, en la resistencia y en el condensador. Una prima significa la variación por segundo; dos primas, la variación de esa variación.",
+        "split": "Unidos, dos circuitos afinados igual ya no tienen una frecuencia, sino dos: aquí 209 y 230,5 kHz en lugar de 218,7. Las dos a la vez producen un batido. Tras el tiempo T, medio batido, la energía está al otro lado: aquí al cabo de 22,7 µs. Con pérdidas, el punto más alto se alcanza algo antes.",
+        "detuned": "Si los circuitos oscilan a distinta velocidad, solo pasa una parte de la energía. Entonces no se obtiene más que esta parte de la tensión ideal. Deducido para circuitos sin pérdidas.",
+        "steps": "Con pérdidas, la descarga se sigue en 1200 pasos de 0,1 µs. Como las ecuaciones son lineales, cada paso es exacto salvo redondeo; la tensión máxima se busca también entre los pasos. El campo magnético que comparten las bobinas cuenta en la energía mitad abajo y mitad arriba.",
+        "values": "De dónde salen los números: 47 nF, 20 kV y 25 pF figuran en un ejemplo de cálculo de Richie Burnett; los 218,7 kHz son de otra bobina de sus páginas. Las dos bobinas, 11,3 µH y 21,2 mH, se deducen de ahí. Las pérdidas son supuestas: 2 % por oscilación abajo y 1 % arriba. Con ellas llega arriba el 86 % de la energía; según Wikipedia, en las bobinas modernas es más del 85 %.",
+        "left_out": "Se deja fuera: los rayos de arriba, que toman energía y limitan la tensión; que la chispa de abajo no pierde la misma parte en cada oscilación y se apaga en algún momento; que la bobina alta es larga y no lleva la misma corriente en todas partes; y la recarga hasta la chispa siguiente."
+      },
+      "sweet": {
+        "trick": "Lo que cuenta es el compás. Quien empuja un columpio al ritmo justo necesita poca fuerza. Si el circuito inferior oscila un 10 % demasiado lento, tras cinco oscilaciones del superior va media por detrás: entonces cada empujón frena en vez de impulsar y la energía vuelve antes de que toda esté arriba. En lugar de 805 resultan 566 kV, y con un 20 % de retraso, 337 kV. Y eso que en el condensador hay tanta energía como antes.",
+        "coupling": "Cuanto más estrecho el acoplamiento, más rápida la entrega: 46 µs con k = 0,05, 23 µs con 0,1 y 11 µs con 0,2. Una entrega rápida perdona más desajuste y pierde menos por el camino. La tensión ideal no cambia con ello. En 1904 Paul Drude calculó que, si las pérdidas no son demasiado grandes, lo más favorable es k = 0,6: entonces la frecuencia más alta es exactamente el doble de la más baja.",
+        "quench": "En realidad, la chispa de abajo debería apagarse en cuanto toda la energía está arriba: el circuito inferior quedaría abierto y ya no podría volver. Según Burnett, a la primera casi nunca se logra, porque el aire del explosor sigue demasiado caliente. Aquí la chispa sigue ardiendo; por eso ve usted bajar de nuevo la energía."
+      },
+      "symbols": {
+        "f": "frecuencia del circuito inferior y del superior, cada uno por sí solo",
+        "L": "inductancia de la bobina inferior y de la superior",
+        "C": "capacidad del circuito inferior y del superior",
+        "V1": "tensión en el condensador inferior al saltar la chispa",
+        "V2": "tensión ideal arriba: al compás, sin pérdidas",
+        "V": "tensión máxima arriba",
+        "q": "carga en el condensador inferior y en el superior",
+        "R": "resistencia que representa las pérdidas abajo y arriba",
+        "M": "inductancia mutua de las dos bobinas",
+        "k": "acoplamiento, de 0 a 1",
+        "fpm": "frecuencia más alta y más baja de los circuitos unidos",
+        "falone": "frecuencia común de los dos circuitos por sí solos",
+        "T": "duración de una entrega",
+        "delta": "medida del desajuste, 0 al compás"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "teslacoil_V1": "tensión en el condensador inferior al saltar la chispa",
+        "teslacoil_V2": "tensión ideal arriba: al compás, sin pérdidas",
+        "teslacoil_V": "tensión máxima arriba",
+        "teslacoil_k": "acoplamiento, de 0 a 1",
+        "teslacoil_f": "frecuencia común de los dos circuitos por sí solos",
+        "teslacoil_delta": "medida del desajuste, 0 al compás",
+        "teslacoil_f12": "frecuencia del circuito inferior y del superior, cada uno por sí solo",
+        "teslacoil_C1": "capacidad del condensador inferior",
+        "teslacoil_C2": "capacidad arriba",
+        "teslacoil_low": "frecuencia más baja de los circuitos unidos",
+        "teslacoil_high": "frecuencia más alta de los circuitos unidos",
+        "teslacoil_W": "energía en el condensador cargado"
+      },
+      "cases": {
+        "teslacoil": {
+          "joules": {
+            "title": "Energía en el condensador: 9,4 J",
+            "setting": "47 nF, cargado a 20 kV: el inicio de esta página.",
+            "reads": "El autor obtiene 9,4 J para el mismo condensador.",
+            "why": "Comprueba la energía de la que parte todo lo demás."
+          },
+          "volts": {
+            "title": "Todo arriba: 867 kV",
+            "setting": "47 nF a 20 kV abajo, 25 pF arriba. Se compara la casilla «Ideal, sin pérdidas».",
+            "reads": "Según el autor, los mismos 9,4 J en 25 pF dan 867 kV.",
+            "why": "Comprueba el núcleo de la página: la tensión se deduce de la relación de capacidades. Esta página da 867,2 kV; la fuente redondea a tres cifras."
+          },
+          "split": {
+            "title": "Una frecuencia se vuelve dos: 209 kHz",
+            "setting": "Los dos circuitos por sí solos a 218,7 kHz, acoplamiento 0,1. Se compara la más baja de las dos frecuencias.",
+            "reads": "El espectro tiene dos picos, a 209 y a 230 kHz.",
+            "why": "Comprueba cuánto separa el acoplamiento las frecuencias; de ahí se deduce cuánto dura una entrega. Esta página da 208,5 kHz."
+          },
+          "twice": {
+            "title": "Acoplamiento 0,6: exactamente el doble",
+            "setting": "Los dos circuitos al compás, acoplamiento 0,6. Se compara la frecuencia más alta dividida por la más baja.",
+            "reads": "Para que 2ω₁ = ω₂, el acoplamiento debe ser 0,6. Así está diseñado un generador de pulsos de 500 kV del Instituto Paul Scherrer en Villigen (Suiza).",
+            "why": "Comprueba las dos frecuencias lejos del acoplamiento flojo, donde fallaría una aproximación para k pequeñas."
+          },
+          "drude": {
+            "title": "El cálculo de Drude de 1904: 87 %",
+            "setting": "Acoplamiento 0,6 y 25,2 % de pérdida abajo: con el 1 % de arriba equivale en promedio al amortiguamiento 0,15 de Drude. Se compara la tensión máxima dividida por la ideal.",
+            "reads": "Drude obtiene 1,74 en lugar del 2 que saldría sin amortiguamiento: un 13 % menos.",
+            "why": "Comprueba el cálculo por pasos con pérdidas frente a otro independiente hecho a mano. Esta página da 0,868; Drude dejó fuera que las pérdidas desplazan un poco las frecuencias."
+          },
+          "detuned": {
+            "title": "Desajuste del 10 %: 69 % de la tensión",
+            "setting": "El circuito inferior un 10 % más lento que el superior, acoplamiento 0,1. Se compara la parte indicada en la línea de estado, sin pérdidas.",
+            "reads": "Si los circuitos no están afinados exactamente igual, la energía pasa solo en parte.",
+            "why": "Comprueba la fórmula para circuitos desajustados. Ninguna fuente da el valor.",
+            "step": "De las dos ecuaciones sin resistencia salen dos frecuencias; la tensión de arriba es la diferencia de dos oscilaciones igual de grandes con ellas. Con δ = 0,9 − 1/0,9 = −0,2111 y 2k = 0,2, δ/2k = −1,0556 y la parte es 1/√(1 + 1,0556²) = 0,6877."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "carballoon": {
+      "at": {
+        "seat": "The car sets off and you are pressed into your seat. A ball hanging on a string from the ceiling swings to the rear.",
+        "balloon": "A helium balloon tied to the floor does the opposite: it leans to the front, the way the car is going. As the car brakes, it tips to the rear.",
+        "you": "Choose a drive and compare the two strings. Then let the car go: both swing about the same slanted line."
+      },
+      "play": {
+        "title": "Balloon and ball in the car",
+        "hint": "After every change the picture shows where both would come to rest if the push lasted long enough. Start the drive to see them swing.",
+        "caption": "Dashed: the line each string swings about. The thin lines join places of equal air pressure, 2 Pa from one to the next.",
+        "chart_caption": "The lean of both strings over time. Above zero the balloon is to the front and the ball to the rear.",
+        "drive": "Drive",
+        "drives": {
+          "gentle": "Gentle start",
+          "brisk": "Brisk start",
+          "brake": "Hard braking",
+          "steady": "Steady speed"
+        },
+        "accel": "Acceleration",
+        "accel_hint": "Below zero the car brakes.",
+        "push": "How long the push lasts",
+        "string": "Length of the strings",
+        "string_hint": "From the knot to the middle of the balloon and of the ball.",
+        "diameter": "Balloon diameter",
+        "diameter_hint": "Changes the lift and the swinging, not the slanted line.",
+        "status": {
+          "steady": "Steady speed, however fast: both strings stand upright.",
+          "faster": "The car speeds up: the balloon leans to the front, the ball hangs to the rear. Both strings swing about a line slanted by {{lean}}°.",
+          "slower": "The car brakes: the balloon leans to the rear, the ball hangs to the front. Both strings swing about a line slanted by {{lean}}°.",
+          "over": "The push is over, the car drives on at a steady speed: both strings swing about the vertical."
+        },
+        "lean_tile": "Slanted line",
+        "balloon_tile": "Balloon swings to",
+        "ball_tile": "Ball swings to",
+        "pressure_tile": "Extra pressure, rear over front",
+        "slope_tile": "Same picture parked on a slope of",
+        "bend_tile": "Same lean in a bend at 50 km/h, radius",
+        "period_tile": "Balloon, once to and fro",
+        "lift_tile": "The balloon could carry"
+      },
+      "scene": {
+        "rear": "rear",
+        "front": "front",
+        "settled": "come to rest"
+      },
+      "chart": {
+        "axis_time": "time (s)",
+        "balloon": "balloon",
+        "ball": "ball",
+        "line": "line of rest"
+      },
+      "view_car": "A car from the side, in it a balloon tied to the floor and a ball hung from the ceiling",
+      "view_chart": "The lean of balloon and ball over time",
+      "view_slope": "The same car parked on a slope, both strings upright",
+      "model": {
+        "air": "The air in a closed car has to be sped up too. Something must push it, and the rear wall does: the pressure rises at the rear and falls at the front.",
+        "pressure": "The difference in pressure between rear and front is the density of the air times the acceleration times the length of the cabin.",
+        "pressure_numbers": "At 3 m/s² and with a cabin 2.5 m long it is 9.0 Pa. That is little, but of the same size as the difference that makes balloons rise: one metre higher up the air pressure is 11.8 Pa less.",
+        "slant": "Together the fall in pressure upwards and the fall towards the front make one slanted fall, up and to the front. The tangent of its angle is the acceleration over the gravitational acceleration.",
+        "slant_numbers": "At 3 m/s², about 0 to 100 km/h in 9 s, the line is slanted by 17.0°; at 6 m/s² by 31.5°. Neither the size of the balloon nor the weight of the ball stands in the formula.",
+        "sign": "Whatever is lighter than the air it displaces is pushed along this line, up and to the front: the helium balloon. Whatever is heavier lags behind and pulls down and to the rear: the ball, a balloon filled with air, and you.",
+        "bend": "A bend is an acceleration too, towards the middle of the bend: the square of the speed over the radius.",
+        "bend_numbers": "At 50 km/h through a bend of 64 m radius it is 3 m/s² and 17.0° again. You are pressed outwards, the balloon leans inwards."
+      },
+      "computed": {
+        "system": "The line says where both come to rest. Because the push sets in at once in this model and both start upright, they first swing past it. Balloon and ball obey the same equation as they do.",
+        "swing": "The string is drawn back to the slanted line, the faster the greater k and the shorter it is. The last part is the drag of the air, which grows with the square of the speed.",
+        "moved": "k compares what pulls with what has to be moved: to the body itself comes half the mass of the air it displaces, which a sphere takes along as it swings.",
+        "numbers": "A balloon 28 cm across weighs 4.9 g with skin and helium, displaces 13.8 g of air and takes 6.9 g of it along: k is 0.75, for the ball almost 1. With the page’s starting values the balloon swings to 29.6°; after a good four seconds its swing about the slanted line is only half as wide. The ball swings to 34.0° and goes on almost unbraked.",
+        "left_out": "Assumed are 3 g of skin, a wooden ball of 80 g and 6 cm, and a fixed drag coefficient of 0.47. Left out are the string’s weight, draughts and ventilation, the car’s pitching, and knocks against the walls or one another. We found no source with angles measured in a car."
+      },
+      "sweet": {
+        "slope": "The trick: park the car on a slope. Now nothing is puzzling any more: the balloon points straight up, the ball hangs straight down, and only the car is tilted.",
+        "caption": "Engine off, on a slope of 31%: inside the car everything looks as it does when setting off at 3 m/s².",
+        "same": "Inside a closed car, speeding up and tilting cannot be told apart by the angle. Only the combined pull is a little stronger when setting off, here 1.05 times the weight.",
+        "fall": "And if gravity cannot be felt at all, as in a lift in free fall? Then the air pressure is the same everywhere, and the balloon knows neither up nor down: it does not rise.",
+        "ear": "The inner ear cannot tell the two cases apart either, and in an aircraft that becomes dangerous:"
+      },
+      "symbols": {
+        "dp": "difference in pressure between rear and front",
+        "rho": "density of the air",
+        "a": "acceleration of the car, forwards",
+        "cabin": "length of the cabin",
+        "phi": "lean of the line from upright",
+        "g": "gravitational acceleration",
+        "a_side": "acceleration towards the middle of the bend",
+        "v": "speed",
+        "r": "radius of the bend",
+        "l": "length of the string to the middle of the body",
+        "k": "pull in proportion to the mass moved",
+        "m": "mass of the body, for the balloon with its helium",
+        "volume": "volume of the body",
+        "phi_now": "lean of the string; dots stand for derivatives over time",
+        "c": "strength of the air’s drag",
+        "drag": "drag coefficient of a sphere",
+        "area": "cross-section of the body"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "carballoon_a": "acceleration of the car, forwards",
+        "carballoon_g": "gravitational acceleration",
+        "carballoon_rho": "density of the air",
+        "carballoon_m": "mass of the body, for the balloon with its helium",
+        "carballoon_v_volume": "volume of the body",
+        "carballoon_phi": "lean of the line from upright",
+        "carballoon_dp": "difference in pressure between rear and front",
+        "carballoon_l_cabin": "length of the cabin",
+        "carballoon_r": "radius of the bend",
+        "carballoon_v": "speed",
+        "carballoon_a_side": "acceleration towards the middle of the bend",
+        "carballoon_l": "length of the string to the middle of the body",
+        "carballoon_k": "pull in proportion to the mass moved",
+        "carballoon_d": "diameter of the balloon",
+        "carballoon_t": "time of one swing to and fro"
+      },
+      "cases": {
+        "carballoon": {
+          "slant": {
+            "title": "The line is slanted by 17.0°",
+            "setting": "3 m/s², balloon 28 cm, strings 0.6 m.",
+            "reads": "The pressure field in an accelerated vessel as Pickett gives it.",
+            "why": "Checks the angle the whole page is about.",
+            "step": "The pressure falls upwards with g and to the front with a. It falls fastest in the direction whose tangent is a/g."
+          },
+          "pressure": {
+            "title": "Braking: 18.1 Pa more at the front",
+            "setting": "Braking at 6 m/s², cabin 2.5 m.",
+            "reads": "The same pressure field, along the cabin. The minus means less at the rear than at the front.",
+            "why": "Checks what pushes the balloon, and that braking turns it round.",
+            "step": "Density 1.2041 kg/m³ times −6 m/s² times 2.5 m."
+          },
+          "lift": {
+            "title": "The balloon carries 8.9 g",
+            "setting": "3 m/s², balloon 28 cm, strings 0.6 m.",
+            "reads": "What a cubic metre of helium lifts at 0 °C, after Wikipedia.",
+            "why": "Checks what keeps the balloon’s string taut. The source rounds, hence 0.1% leeway.",
+            "step": "At 20 °C both gases are thinner by 273.15/293.15. That times 11.5 litres, less 3 g of skin."
+          },
+          "bend": {
+            "title": "The same lean in a bend of 161 m",
+            "setting": "A gentle start at 1.2 m/s²; the bend at 50 km/h.",
+            "reads": "The formula for the acceleration on a circle, solved for the radius.",
+            "why": "Checks that a bend counts as setting off does, only sideways."
+          },
+          "period": {
+            "title": "The balloon swings to and fro in 1.75 s",
+            "setting": "3 m/s², balloon 28 cm, strings 0.6 m.",
+            "reads": "The formula for the simple pendulum and the air a sphere takes along.",
+            "why": "Checks the equation of the swing, for small swings and without drag.",
+            "step": "Lift pulls in place of weight, strengthened by the acceleration. What moves is the balloon and half the air it displaces."
+          }
+        }
+      }
+    }
+  }
+}

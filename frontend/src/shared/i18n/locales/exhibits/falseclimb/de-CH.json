@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "falseclimb": {
+      "at": {
+        "dark": "Nacht, Wolken, kein Horizont: Ein Flugzeug fliegt waagrecht und beschleunigt. Wer darin sitzt und nichts sieht, dem scheint die Nase zu steigen.",
+        "ear": "Im Innenohr liegen winzige Steinchen auf feinen Härchen, die Otolithen. Legen Sie den Kopf in den Nacken, rutschen sie nach hinten. Werden Sie beschleunigt, bleiben sie ebenfalls zurück.",
+        "you": "Das linke Flugzeug zeigt, was ist, das rechte, was man spürt. Vergleichen Sie die vier Flüge und öffnen Sie den Blick auf den Horizont."
+      },
+      "play": {
+        "title": "Ein Schub im Dunkeln",
+        "hint": "Starten Sie den Flug, oder wählen Sie einen anderen: Nach jeder Änderung steht das Bild am Ende des Schubs.",
+        "caption": "Links wirklich, rechts gefühlt. Gewicht und Trägheit ergeben zusammen einen Zug, und dessen Richtung hält das Gehirn nach und nach für unten.",
+        "chart_caption": "Die Nase über die Zeit: Das Gefühl folgt dem Zug mit Verspätung und klingt nach dem Schub wieder ab.",
+        "flight": "Flug",
+        "flights": {
+          "level": "Waagrecht, schneller",
+          "climb": "Steigt gleichmässig",
+          "dive": "Sinkt, schneller",
+          "brake": "Waagrecht, langsamer"
+        },
+        "view": "Sicht",
+        "views": {
+          "none": "Nichts zu sehen",
+          "horizon": "Horizont in Sicht"
+        },
+        "accel": "Beschleunigung",
+        "accel_hint": "Entlang der Nase. Unter null wird das Flugzeug langsamer.",
+        "pitch": "Nase über dem Horizont",
+        "pitch_hint": "Die wirkliche Lage. Sie bleibt während des Flugs gleich.",
+        "push": "Dauer des Schubs",
+        "tau": "Verspätung des Gefühls",
+        "tau_hint": "Nach dieser Zeit sind 63 % der Neigung zu spüren. Gemessen wurden etwa 2 s, in älteren Versuchen mehr.",
+        "status": {
+          "faster": "Nach {{s}} s Schub fühlt sich die Nase wie {{felt}}° an, wirklich steht sie bei {{real}}°.",
+          "slower": "Nach {{s}} s Bremsen fühlt sich die Nase wie {{felt}}° an, wirklich steht sie bei {{real}}°.",
+          "steady": "Das Tempo bleibt gleich: Die Nase steht bei {{real}}° und fühlt sich auch so an.",
+          "seen": "Der Horizont ist zu sehen: Die Augen entscheiden, und die Nase steht für das Gefühl dort, wo sie ist, bei {{real}}°.",
+          "none": "In einem Flugversuch trat die Täuschung erst über 0.2 m/s² auf.",
+          "some": "Bei einer so schwachen Änderung meldeten in einem Flugversuch nicht alle eine Neigung.",
+          "all": "Bei einer so starken Änderung meldeten in einem Flugversuch alle eine Neigung."
+        },
+        "vector_tile": "Neigung nach dem Zug",
+        "felt_tile": "Gefühlt am Ende des Schubs",
+        "fades_tile": "Zeit, bis das Gefühl auf 1° stimmt",
+        "strength_tile": "Stärke des Zugs",
+        "surplus_tile": "Schubüberschuss je Kilogramm",
+        "climb_tile": "Gleichmässiger Steigflug damit",
+        "gained_tile": "Tempo gewonnen"
+      },
+      "view_scene": "Zwei Flugzeuge von der Seite: links, wie es wirklich steht, rechts, wie es sich anfühlt; dazu Gewicht, Trägheit und beide zusammen als Pfeile",
+      "view_chart": "Diagramm: die Lage der Nase über die Zeit, wirklich, nach dem Zug und gefühlt",
+      "view_push": "Diagramm: gleicher Schubüberschuss bei jeder Lage der Nase, wirklich und gefühlt",
+      "scene": {
+        "real": "Wirklich",
+        "felt": "Gefühlt",
+        "nose": "Nase {{deg}}°",
+        "weight": "Gewicht",
+        "inertia": "Trägheit",
+        "sum": "Zusammen: der Zug im Ohr"
+      },
+      "chart": {
+        "real": "wirklich",
+        "pull": "nach dem Zug",
+        "felt": "gefühlt",
+        "settled": "gefühlt nach einer Weile",
+        "axis_time": "Zeit, s",
+        "axis_nose": "Nase über dem Horizont, °",
+        "dive": "Sinkflug",
+        "level": "waagrecht",
+        "climb": "Steigflug"
+      },
+      "sweet": {
+        "ear": "Das Innenohr misst Gewicht und Trägheit nur zusammen, und aus einer einzigen Richtung lässt sich nicht herauslesen, ob man geneigt ist oder beschleunigt wird. Darum ist das Gefühl für oben und unten ohne Sicht nicht verlässlich.",
+        "surplus": "Was der Schub dem Luftwiderstand voraushat, macht das Flugzeug entweder schneller oder hebt es. Das Ohr spürt in Richtung der Nase genau diesen Überschuss, nicht, wofür er verwendet wird.",
+        "same": "Mit 2 m/s² Überschuss fühlt sich der waagrechte Flug, der schneller wird, wie 11.5° an. Im gleichmässigen Steigflug steht die Nase wirklich 11.8° hoch. Und wer 10° nach unten fliegt und dabei mit 3.7 m/s² schneller wird, fühlt 11.7° nach oben.",
+        "caption": "Derselbe Überschuss von 2 m/s² bei jeder Lage der Nase: Das Gefühl ändert sich kaum. Wo sich die Linien kreuzen, bleibt das Tempo gleich, und das Gefühl stimmt.",
+        "trap": "Darin liegt die Falle: Wer die Nase senkt, weil sie zu hoch scheint, wird schneller, und in diesem Modell scheint sie danach noch ebenso hoch. Der künstliche Horizont im Cockpit zeigt die wirkliche Lage. Ein echter Mensch spürt zusätzlich, wie sich das Flugzeug dreht; das fehlt hier."
+      },
+      "model": {
+        "intro": "Im Flugzeug wirken zwei Dinge auf die Steinchen: das Gewicht nach unten und, solange es schneller wird, die Trägheit nach hinten. Zusammen ziehen sie schräg nach hinten unten. Das Gehirn nimmt diese Richtung für «unten», also scheint der Boden nach hinten gekippt und die Nase oben.",
+        "pull": "So hoch steht die Nase, wenn der Zug nach «unten» zeigt: oben im Bruch, was der Länge nach zieht, unten, was zum Boden zieht.",
+        "pull_numbers": "Waagrecht mit 2 m/s² sind es 11.5°, beim Bremsen mit 2.8 m/s² 15.9° nach unten. Bei 40 m/s², wie sie Versuche für den Katapultstart nachgestellt haben, neigt sich der Zug um 76°.",
+        "strength": "Im waagrechten Flug ist der Zug auch stärker als das Gewicht allein. Beschleunigt man mit gesenkter Nase, kann er schwächer sein: bei 2 m/s² und 10° nach unten 0.985 g.",
+        "strength_numbers": "Nur die Stärke verriete den Unterschied zu einer echten Neigung: bei 2 m/s² 1.02 g statt 1 g.",
+        "people": "Das Modell lässt den Menschen die ganze Neigung spüren. In einem Zentrifugenversuch kam das im Mittel hin: Der Zug war um 22.5° geneigt, gespürt wurde etwa gleich viel, mit einer Streuung von rund 8°. In einem anderen waren es bei 30° nur 12.4° und 14.5° (Eriksson u. a., 2008).",
+        "accident": "Am 23. Februar 2019 stürzte ein Frachtflugzeug der Atlas Air in die Trinity Bay in Texas; drei Menschen starben. Die Unfallbehörde NTSB kam zum Schluss, dass der Copilot wahrscheinlich dieser Täuschung unterlag, als das Flugzeug unerwartet beschleunigte. Eine spätere Rechnung mit den Flugdaten fand die Täuschung auch, konnte den ersten Druck nach unten damit aber nicht erklären (Groen u. a., 2022)."
+      },
+      "computed": {
+        "system": "Die Lage der Nase bleibt fest, gerechnet wird nur die falsche Neigung, die man zusätzlich spürt. Ihr Ziel ist der Unterschied zwischen dem Zug und der wirklichen Lage; nach dem Schub ist es null.",
+        "lag": "Die gespürte Neigung läuft ihrem Ziel nach, umso schneller, je weiter sie davon weg ist.",
+        "solved": "Die Lösung lässt sich ohne Schritte hinschreiben, solange der Schub anhält; danach klingt die Neigung ebenso ab.",
+        "numbers": "Am Anfang dieser Seite, mit 2 m/s² und 2 s Verspätung, sind nach 2 s 7.3° zu spüren, nach 10 s 11.4°. 4.9 s nach dem Schub ist es weniger als 1°. Die 2 s stammen aus einer Zentrifuge und einer Neigung zur Seite; ältere Versuche fanden längere Zeiten.",
+        "left_out": "Weggelassen sind die Bogengänge, die Drehungen spüren, der Druck des Sitzes, was die Pilotin weiss, und gebogene Bahnen. Wer die Nase rasch senkt, wird dabei leichter, und der Zug kippt noch weiter nach hinten. Dass der Horizont die Täuschung ganz aufhebt, ist vereinfacht.",
+        "sinking": "Dasselbe Ohr täuscht sich auch auf und ab:"
+      },
+      "symbols": {
+        "psi": "Lage der Nase, wenn der Zug nach unten zeigte",
+        "a": "Beschleunigung entlang der Nase",
+        "g": "Fallbeschleunigung",
+        "theta": "wirkliche Lage der Nase über dem Horizont",
+        "f": "Stärke des Zugs je Kilogramm",
+        "s": "Schubüberschuss je Kilogramm",
+        "tau": "Verspätung des Gefühls",
+        "lambda": "falsche Neigung, die man spürt",
+        "whole": "ihr Ziel, solange der Schub anhält",
+        "t": "Zeit seit Beginn des Schubs"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "falseclimb_psi": "Lage der Nase, wenn der Zug nach unten zeigte",
+        "falseclimb_a": "Beschleunigung entlang der Nase",
+        "falseclimb_g": "Fallbeschleunigung",
+        "falseclimb_theta": "wirkliche Lage der Nase über dem Horizont",
+        "falseclimb_f": "Stärke des Zugs je Kilogramm",
+        "falseclimb_s": "Schubüberschuss je Kilogramm",
+        "falseclimb_tau": "Verspätung des Gefühls",
+        "falseclimb_lambda": "falsche Neigung, die man spürt"
+      },
+      "cases": {
+        "falseclimb": {
+          "centrifuge": {
+            "title": "22.5° in der Zentrifuge",
+            "setting": "Waagrecht, 4.1 m/s².",
+            "reads": "Die Neigung des Zugs, die Groen und andere zu dieser Beschleunigung angeben.",
+            "why": "Prüft die Neigung des Zugs an einem Versuch. Die Quelle rundet beide Zahlen."
+          },
+          "half_g": {
+            "title": "27° bei einem halben g",
+            "setting": "Waagrecht, 4.9 m/s².",
+            "reads": "Die Neigung aus einem Versuch mit vier Raumfahrern, auf ein Grad gerundet.",
+            "why": "Prüft dieselbe Neigung an einer zweiten Quelle. Gespürt haben die vier dort weniger, 20°."
+          },
+          "climb": {
+            "title": "Steigen und schneller werden: 21.0°",
+            "setting": "Nase 10° hoch, 2 m/s².",
+            "reads": "Die Formel aus einem Lehrmodul der Hong Kong Polytechnic University.",
+            "why": "Prüft den Zug, wenn das Flugzeug zugleich steigt und schneller wird."
+          },
+          "strength": {
+            "title": "Der Zug mit 1.055 g",
+            "setting": "Nase 10° hoch, 2 m/s².",
+            "reads": "Die Formel für die Stärke aus demselben Lehrmodul.",
+            "why": "Prüft, wie stark Gewicht und Trägheit zusammen ziehen."
+          },
+          "delay": {
+            "title": "Nach 2 s sind 7.29° zu spüren",
+            "setting": "Waagrecht, 2 m/s², der Schub dauert 2 s.",
+            "reads": "Die Gleichung der Verspätung aus dem Lehrmodul, mit der Zeit, die Correia Grácio und andere gemessen haben.",
+            "why": "Prüft, wie das Gefühl dem Zug nachläuft.",
+            "step": "Bei festem Ziel fehlt nach der Zeit t noch der Anteil e hoch minus t durch τ. Nach einmal τ ist also 1 − 1/e der Neigung da, 63.2 %."
+          },
+          "dive": {
+            "title": "Im Sinkflug 11.7° nach oben",
+            "setting": "Nase 10° unter dem Horizont, 3.7 m/s².",
+            "reads": "Gewicht und Trägheit, in der Kabine zusammengezählt.",
+            "why": "Prüft, dass gleicher Überschuss sich im Sinkflug fast gleich anfühlt wie waagrecht.",
+            "step": "Von den 3.7 m/s² steuert das Gewicht 1.7 bei, die man nicht spürt. Der Länge nach bleibt der Überschuss von 2 m/s², zum Boden hin g · cos 10°."
+          }
+        }
+      }
+    }
+  }
+}

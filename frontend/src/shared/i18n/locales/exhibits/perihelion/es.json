@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "perihelion": {
+      "view_orbit": "Mercurio en su órbita alrededor del Sol; la elipse gira y dibuja una roseta",
+      "view_balance": "Barra: cuánto hace girar cada causa la órbita de Mercurio en un siglo, comparado con la medición",
+      "view_pull": "Dos curvas: la atracción adicional hacia el Sol desde el punto más cercano hasta el más lejano, por los planetas y según Einstein",
+      "causes": {
+        "venus": "Venus",
+        "jupiter": "Júpiter",
+        "earth": "Tierra",
+        "others": "Otros planetas",
+        "vulcan": "Vulcano",
+        "einstein": "Einstein"
+      },
+      "scene": {
+        "lap": "Vuelta {{value}}",
+        "years": "{{value}} años",
+        "real": "real {{value}} ″",
+        "drawn": "dibujado {{value}}°"
+      },
+      "balance": {
+        "measured": "medido {{value}} ″",
+        "caption": "Cuánto hace girar cada causa la órbita en un siglo. La línea vertical es la medición. Lo discontinuo es lo que aún falta."
+      },
+      "pull": {
+        "planets": "Todos los planetas juntos",
+        "einstein": "Einstein",
+        "axis": "Distancia al Sol, millones de km"
+      },
+      "at": {
+        "orbit": "Mercurio recorre una elipse alrededor del Sol. Esa elipse no se queda quieta: su punto más cercano al Sol, el perihelio, se desplaza despacio alrededor del Sol. Lo causa todo lo que actúa además de la simple atracción del Sol.",
+        "task": "La barra suma cuánto hace girar cada causa la órbita en un siglo. De las mediciones con la sonda Messenger resultan 575,3 segundos de arco (″). Un segundo de arco es la 3600.ª parte de un grado. Intente acertar este valor medido."
+      },
+      "play": {
+        "title": "Acierte la medición",
+        "hint": "Active y desactive las causas. ¿Bastan los planetas? Lo que falta puede llenarlo con el planeta Vulcano o con Einstein.",
+        "zoom": "Giro ampliado",
+        "true_zoom": "real",
+        "times": "{{factor}} veces",
+        "caption": "Discontinua: dónde estaba al principio el punto más cercano al Sol. Continua: dónde está ahora. Las últimas doce vueltas quedan dibujadas. La órbita está a escala; el Sol y Mercurio, dibujados demasiado grandes. Sin ampliar, el giro no se ve.",
+        "others_hint": "Marte, Saturno, Urano y Neptuno",
+        "einstein_hint": "Lo que la relatividad general añade a la gravedad de Newton",
+        "vulcan": "Vulcano, en masas de Mercurio",
+        "vulcan_hint": "Un planeta que se sospechaba dentro de la órbita de Mercurio. Aquí gira a 21 millones de kilómetros del Sol.",
+        "total_tile": "Suma en un siglo",
+        "left_tile": "Resto hasta la medición",
+        "lap_tile": "Giro por vuelta",
+        "round_tile": "Una vuelta completa en",
+        "thousand_years": "mil años",
+        "status": {
+          "still": "Solo atrae el Sol, tal como calcula Newton. La elipse no se mueve.",
+          "short": "Suma: {{total}} ″ en un siglo. Faltan {{left}} ″.",
+          "over": "Suma: {{total}} ″ en un siglo. Sobran {{left}} ″.",
+          "einstein": "Suma: {{total}} ″; medido: {{measured}} ″. Encaja, sin ningún planeta nuevo.",
+          "vulcan": "Suma: {{total}} ″; medido: {{measured}} ″. Sobre el papel encaja, con un Vulcano de {{mass}} masas de Mercurio. Pero nadie lo encontró jamás."
+        }
+      },
+      "model": {
+        "intro": "Si solo atrajera el Sol, y exactamente según la ley de Newton, Mercurio recorrería siempre la misma elipse. Cualquier otra fuerza la gira un poco, aunque sea minúscula. Todos los planetas juntos tiran de Mercurio hacia fuera, de media, como mucho con una millonésima parte, más o menos, de la atracción del Sol.",
+        "ellipse": "A esta distancia del Sol está Mercurio. El ángulo ϖ dice en qué dirección queda el punto más cercano al Sol. Si la elipse gira, ϖ crece.",
+        "turning": "Esto gira la elipse una fuerza pequeña en una vuelta. El signo ∮ significa: sumado a lo largo de toda la vuelta. Un tirón hacia fuera cuenta hacia atrás cerca del Sol y hacia delante lejos de él.",
+        "planets": "Venus gira la órbita 277 ″ en un siglo, Júpiter 154 ″, la Tierra 91 ″ y los otros cuatro planetas 10 ″. Son 532 ″. Se han medido 575 ″. Faltan 43 ″.",
+        "search": "Urbain Le Verrier encontró el resto en 1859; entonces eran 38 ″. Sospechó de un planeta cercano al Sol, Vulcano. Todavía en 1908 se buscó durante un eclipse de Sol, en vano.",
+        "neptune_link": "Con Urano la misma idea había acertado:",
+        "relativity": "En 1915 llegó la teoría de la gravedad de Einstein. De ella sale esta ecuación para la órbita. La última parte falta en la de Newton. Es minúscula y crece cerca del Sol.",
+        "einstein": "Esa parte gira la elipse 0,104 ″ en una vuelta. En un siglo Mercurio da 415 vueltas al Sol, lo que hace 43,0 ″.",
+        "small": "Qué poco es: en un círculo de un metro de radio, el punto más cercano al Sol avanza 2,8 mm en un siglo. La parte de Einstein es de 0,2 mm. Si el ritmo siguiera como hoy, dar la vuelta completa llevaría unos 225 000 años."
+      },
+      "computed": {
+        "rings": "En un siglo un planeta pasa muchas veces por cada punto de su órbita. Por eso la página reparte su masa por toda la órbita, más densa donde va despacio. Luego calcula la atracción de ese anillo sobre Mercurio en 48 puntos de su órbita y suma los giros. Las órbitas y las masas son las del JPL de la NASA.",
+        "sum": "Todos los giros de una vuelta juntos, divididos por lo que dura una vuelta, dan la velocidad del giro. La página la convierte a un siglo.",
+        "vulcan": "En el modelo Vulcano gira en el plano de Mercurio, a la distancia que Le Verrier calculó a partir de una supuesta observación. Tendría que pesar 3,3 veces lo que Mercurio para explicar el resto.",
+        "left_out": "Con Einstein queda un resto de 0,1 ″. Se omite que los planetas también se perturban entre sí, y el achatamiento del Sol, que supone 0,03 ″. Desde la Tierra se leen unos 5000 ″ más, porque el propio eje de la Tierra gira. Eso ya está descontado en la medición de aquí.",
+        "drawing": "El dibujo no da pasos en el tiempo: Mercurio recorre su elipse y la elipse gira de modo uniforme. En realidad va un poco a tirones, porque los planetas están unas veces más cerca y otras más lejos.",
+        "areas_link": "Por qué Mercurio va más rápido cerca del Sol:",
+        "measured": "Park y otros determinaron en 2017 los 575,3 ″ a partir de las mediciones con la sonda Messenger. Esa evaluación contiene las mismas partes que aquí se suman; por eso no es una prueba independiente. Un valor observado más antiguo es 574,10 ± 0,65 ″. La suma de la página queda 1,1 ″ por encima. También frente a ese valor faltan 42 ″ sin Einstein."
+      },
+      "sweet": {
+        "answer": "A Mercurio no le pasaba nada. Faltaba una pieza en la ley de Newton: según Einstein, el Sol actúa un poquito más fuerte de cerca. Eso gira la órbita los 43 ″ por siglo que faltaban.",
+        "change": "No importa lo fuerte que sea una atracción adicional, sino cómo cambia a lo largo de la órbita. Si fuera en todas partes la misma fracción de la atracción del Sol, el Sol solo sería algo más pesado y nada giraría. Pero si la atracción hacia el Sol disminuye hacia fuera más deprisa que con Newton, la elipse gira hacia delante.",
+        "caption": "Atracción adicional hacia el Sol, en milmillonésimas de la atracción del Sol. A la izquierda el punto más cercano, a la derecha el más lejano. Menos significa: alejándose del Sol. Cada curva tiene su propia escala.",
+        "both": "Los planetas tiran de Mercurio hacia fuera, sobre todo en el punto más lejano. El añadido de Einstein tira hacia dentro, sobre todo en el más cercano. Las dos curvas bajan hacia fuera. Por eso ambas giran la órbita en el mismo sentido."
+      },
+      "symbols": {
+        "r": "distancia de Mercurio al Sol",
+        "a": "mitad del eje largo de la elipse",
+        "e": "excentricidad: lo alargada que es la elipse, 0,206",
+        "p": "distancia al Sol en perpendicular al eje largo",
+        "phi": "dirección de Mercurio, vista desde el Sol",
+        "varpi": "dirección del punto más cercano al Sol",
+        "delta": "giro de la elipse en una vuelta",
+        "P": "tirón del planeta alejando del Sol, como fracción de la atracción del Sol",
+        "Q": "tirón del planeta a lo largo de la órbita, como fracción de la atracción del Sol",
+        "nu": "ángulo desde el punto más cercano al Sol",
+        "u": "uno dividido por la distancia, 1/r",
+        "GM": "constante de gravitación por la masa del Sol",
+        "c": "velocidad de la luz",
+        "deltaE": "giro en una vuelta según Einstein",
+        "rate": "velocidad con que gira la elipse",
+        "deltas": "giro en una vuelta por el primer planeta, el segundo, etc.",
+        "T": "duración de una vuelta, 88 días"
+      }
+    },
+    "checks": {
+      "cases": {
+        "perihelion": {
+          "venus": {
+            "title": "Venus solo: 277,9 ″",
+            "setting": "Solo Venus está activado.",
+            "reads": "El giro en una vuelta por la atracción de Venus, convertido a un siglo.",
+            "why": "Comprueba la parte de Venus con el cálculo de Clemence de 1947. Se admite su propia incertidumbre."
+          },
+          "jupiter": {
+            "title": "Júpiter solo: 153,6 ″",
+            "setting": "Solo Júpiter está activado.",
+            "reads": "El mismo cálculo con Júpiter.",
+            "why": "Comprueba un planeta lejano y pesado. Se admite medio por ciento, porque la página mantiene las órbitas del año 2000."
+          },
+          "planets": {
+            "title": "Todos los planetas: 532,3 ″",
+            "setting": "Los siete planetas están activados; Einstein y Vulcano, no.",
+            "reads": "Se suman las partes de los siete planetas.",
+            "why": "Comprueba la suma con el valor que da Wikipedia tras el análisis de la sonda Messenger."
+          },
+          "einstein": {
+            "title": "Einstein solo: 42,98 ″",
+            "setting": "Solo Einstein está activado.",
+            "reads": "El giro en una vuelta según la relatividad general.",
+            "why": "Comprueba la parte que ningún planeta explica."
+          },
+          "total": {
+            "title": "Todo junto: 575,31 ″",
+            "setting": "Todos los planetas y Einstein están activados; Vulcano, no.",
+            "reads": "Los planetas y Einstein juntos.",
+            "why": "Compara la suma con el giro total que Park y otros determinaron a partir de las mediciones con la sonda Messenger. Contiene las mismas partes, así que esta prueba no es independiente. El valor observado más antiguo, 574,10 ± 0,65 ″, queda 1,1 ″ por debajo de la suma."
+          },
+          "lap": {
+            "title": "Una vuelta, paso a paso",
+            "setting": "Solo Einstein está activado.",
+            "reads": "La ecuación de la órbita según Einstein.",
+            "why": "Comprueba el giro de Einstein por otro camino: 0,1035 ″ por vuelta.",
+            "step": "La ecuación se resuelve una vez alrededor en 8000 pasos pequeños desde el punto más cercano al Sol. Después falta todavía un ángulo minúsculo hasta que Mercurio vuelve a estar en el punto más cercano. Ese ángulo es el giro."
+          }
+        }
+      },
+      "symbols": {
+        "perihelion_delta": "giro de la elipse en una vuelta",
+        "perihelion_P": "tirón del planeta alejando del Sol, como fracción de la atracción del Sol",
+        "perihelion_Q": "tirón del planeta a lo largo de la órbita, como fracción de la atracción del Sol",
+        "perihelion_nu": "ángulo desde el punto más cercano al Sol",
+        "perihelion_r": "distancia de Mercurio al Sol",
+        "perihelion_p": "distancia al Sol en perpendicular al eje largo",
+        "perihelion_e": "excentricidad: lo alargada que es la elipse, 0,206",
+        "perihelion_deltaE": "giro en una vuelta según Einstein",
+        "perihelion_GM": "constante de gravitación por la masa del Sol",
+        "perihelion_c": "velocidad de la luz",
+        "perihelion_a": "mitad del eje largo de la elipse",
+        "perihelion_u": "uno dividido por la distancia, 1/r",
+        "perihelion_phi": "dirección de Mercurio, vista desde el Sol",
+        "perihelion_all": "giro por todos los planetas en un siglo",
+        "perihelion_one": "giro por el primer planeta, el segundo, etc., en un siglo",
+        "perihelion_rate": "giro en un siglo, todo junto",
+        "perihelion_rateE": "giro según Einstein en un siglo"
+      }
+    }
+  }
+}

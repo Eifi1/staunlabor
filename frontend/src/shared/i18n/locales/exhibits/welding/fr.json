@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "welding": {
+      "at": {
+        "arc": "Deux tôles d’acier sont posées côte à côte. Entre un fil et l’acier brûle un arc électrique : le courant traverse l’air et chauffe si fort que l’acier fond dessous.",
+        "joint": "L’arc avance le long du joint. Sous lui, les deux bords deviennent un seul bain fondu, et derrière lui le bain se solidifie en une seule pièce.",
+        "you": "Choisissez l’allure, le courant et l’épaisseur des tôles, puis soudez. Le bain atteint-il la face inférieure sans tomber ?"
+      },
+      "view_scene": "En haut, les deux tôles vues de dessus, avec l’arc sur le joint et le cordon derrière lui ; en bas, la coupe à travers le cordon",
+      "view_current": "Entre quelles deux allures le cordon réussit selon le courant, et où se trouve votre réglage",
+      "view_plate": "Entre quelles deux allures le cordon réussit selon l’épaisseur des tôles : la bande se resserre à mesure que l’épaisseur augmente",
+      "scene": {
+        "above": "Vu de dessus",
+        "across": "Coupe du cordon",
+        "bears": "La peau tient jusqu’à {{mm}} mm"
+      },
+      "chart": {
+        "axis_pace": "Allure en mm/s",
+        "axis_current_a": "Courant en ampères",
+        "axis_plate_mm": "Épaisseur des tôles en mm",
+        "shallow": "ne traverse pas",
+        "falls": "tombe",
+        "current_caption": "Dans la bande colorée, le cordon réussit : au-dessus du trait plein, le bain n’atteint pas le bas ; au-dessous du trait tireté, il tombe. Le point est votre réglage. Chaque repère d’allure est un multiple du précédent.",
+        "plate_caption": "La même bande à 200 A pour des tôles d’épaisseurs différentes. À 2 mm elle est large, à 8 mm ce n’est presque plus qu’un trait."
+      },
+      "play": {
+        "title": "Votre allure est-elle la bonne ?",
+        "hint": "Soudez d’abord avec les réglages donnés. Essayez ensuite 10 et 3 mm/s. Pour finir, prenez des tôles de 8 mm et cherchez l’allure.",
+        "weld": "Souder",
+        "caption": "Ce qui brille est liquide. Le cordon est gris moyen ; à côté, un peu plus foncé que la tôle, l’acier qui a dépassé 727 °C. Là où il manque un morceau, il est tombé. L’arc va ici trois fois plus vite qu’en réalité.",
+        "speed": "Allure",
+        "speed_hint": "C’est le chemin que fait l’arc en une seconde.",
+        "current": "Courant",
+        "current_hint": "La tension reste à 24 V. Plus de courant, c’est plus de chaleur.",
+        "plate": "Épaisseur des tôles",
+        "plate_hint": "Les deux tôles ont la même épaisseur et se touchent sans jeu.",
+        "depth": "Fondu jusqu’à",
+        "energy": "Chaleur par millimètre de cordon",
+        "energy_note": "ce qui arrive dans l’acier",
+        "top": "Largeur en haut",
+        "root": "Largeur en bas",
+        "least": "Allure la plus lente",
+        "least_note": "en dessous, le bain tombe",
+        "most": "Allure la plus rapide",
+        "most_note": "au-dessus, il ne traverse pas",
+        "status": {
+          "off": "L’arc ne brûle pas encore. Il y a un joint entre les tôles.",
+          "runs": "L’arc avance le long du joint.",
+          "shallow": "Trop vite pour ce courant : seuls {{depth}} mm sur {{plate}} ont fondu. Plus bas, le joint est encore ouvert.",
+          "good": "Soudé de part en part : en bas, le bain est large de {{root}} mm et sa peau tient jusqu’à {{bears}} mm.",
+          "falls": "Trop lentement pour ce courant : en bas, le bain est large de {{root}} mm et la peau ne tient que {{bears}} mm. L’acier liquide tombe."
+        }
+      },
+      "model": {
+        "answer": "Le courant lui-même n’assemble rien. Il ne fait que de la chaleur, mais tant et dans un espace si petit que les bords des deux tôles fondent. Le métal fondu se rejoint et se solidifie. Il n’y a alors plus de joint, mais une seule pièce d’acier.",
+        "heat_intro": "La quantité fondue dépend du courant et du temps que l’arc passe au-dessus d’un même endroit.",
+        "heat": "Voici la chaleur que reçoit chaque millimètre de cordon : la puissance de l’arc divisée par son allure. Pour le soudage sous gaz protecteur avec un fil qui fond, on compte 80 % de la puissance ; le reste part dans l’environnement.",
+        "heat_numbers": "À 200 A et 24 V, 3840 W arrivent dans l’acier ; à 5,5 mm/s, chaque millimètre reçoit donc 0,70 kJ. Mais autant de chaleur ne veut pas dire autant de profondeur. À 100 A, le cordon ne traverse 5 mm d’acier qu’à 2,4 mm/s ou moins et demande 0,80 kJ par millimètre. À 200 A, il y arrive dès 6,1 mm/s avec seulement 0,63 kJ : la chaleur a moins de temps pour s’échapper sur les côtés.",
+        "skin_intro": "Quand le bain atteint la face inférieure, il n’y a plus d’acier solide dessous. Le métal fondu ne tient plus qu’à sa surface, qui se comporte comme une peau tendue.",
+        "skin": "Voici la plus grande largeur que la bande liquide peut avoir en bas. La peau tire vers le haut sur ses deux bords, le poids de l’acier tire vers le bas. Des tôles deux fois plus épaisses n’admettent que la moitié de la largeur.",
+        "skin_numbers": "Avec 5 mm d’acier, cela fait 5,1 mm ; avec 2 mm, 12,8 mm. On compte ici avec la calamine, la couche d’oxyde de la tôle. Elle affaiblit la peau : du fer propre tiendrait plus du double.",
+        "altered": "L’acier à côté du cordon chauffe lui aussi, sans fondre. Au-dessus de 727 °C, sa structure interne change. Avec le réglage du début, cette bande mesure en haut 3,0 mm de chaque côté.",
+        "link_steel": "Ce qu’un refroidissement rapide fait à l’acier rougi :",
+        "link_solder": "Assembler sans que les pièces elles-mêmes fondent :"
+      },
+      "symbols": {
+        "Q": "chaleur par millimètre de cordon",
+        "q": "puissance qui arrive dans l’acier",
+        "v": "allure de l’arc",
+        "eta": "part qui arrive dans l’acier, ici 0,8",
+        "U": "tension, ici 24 V",
+        "I": "courant",
+        "w": "plus grande largeur qui tient encore en bas",
+        "gamma": "traction de la peau, ici 0,88",
+        "rho": "masse volumique de l’acier liquide, 7030",
+        "g": "accélération de la pesanteur, 9,81",
+        "d": "épaisseur des tôles",
+        "T": "température en un point",
+        "T0": "température de la tôle froide, 23",
+        "k": "conductivité thermique de l’acier, 44",
+        "R": "distance à l’arc",
+        "xi": "distance en avant de l’arc ; négative derrière lui",
+        "a": "diffusivité thermique de l’acier, 0,0000062"
+      },
+      "computed": {
+        "source": "L’arc est ici un point qui avance depuis longtemps à la même allure. Pour ce cas, Daniel Rosenthal a trouvé une formule.",
+        "rosenthal": "Voici la température autour de l’arc dans une tôle très épaisse. Devant lui elle chute brusquement, derrière lui elle laisse une longue traîne.",
+        "mirror": "Une tôle mince a une face inférieure par laquelle, ici, aucune chaleur ne s’échappe. On le calcule avec des arcs réfléchis au-dessus et au-dessous de la tôle, dont on additionne la chaleur. A fondu tout ce qui atteint 1503 °C à un moment donné.",
+        "steel": "Les deux nombres pour l’acier viennent d’essais : Phillip Fuerschbach et Richard Eisler ont ajusté la formule de Rosenthal à des cordons mesurés dans l’acier HY-80.",
+        "measured": "En 1962, Harold Gurev a mesuré des cordons sur une tôle d’acier de 25,4 mm. À 300 A et 6,35 mm/s, l’acier avait fondu sur 5,3 mm ; dans le modèle, c’est 4,2 mm. Entre 4,2 et 14 mm/s, ses cordons étaient de 13 à 47 % plus profonds que dans le modèle, et entre un peu plus d’une fois et demie et presque deux fois plus larges. Plus lentement, c’est l’inverse : à 1,27 mm/s, on en restait à 5,3 mm, selon Gurev parce que le métal liquide sous l’arc protège l’acier en dessous. Le modèle l’ignore et fond là 12 mm de part en part.",
+        "left_out": "On laisse de côté le fil qui fond dans le cordon, un jeu entre les tôles, les courants dans le bain et la pression de l’arc. Cette pression aide le bain à tomber. La largeur que tient la peau est donc une limite supérieure, et la bande des bonnes allures une estimation, pas une consigne de soudage."
+      },
+      "sweet": {
+        "trick": "Il n’y a pas une seule bonne allure, mais une bande, et c’est l’épaisseur qui décide de sa largeur. À 200 A, 2 mm réussissent dans le modèle de 6,8 à 42 mm/s, soit plus de six fois. À 5 mm, il reste 4,8 à 6,1 mm/s. À 8 mm, les deux limites ne sont plus qu’à 4 % l’une de l’autre.",
+        "why": "Deux choses s’ajoutent. Le bain dans une tôle épaisse est plus lourd et doit donc être moins large en bas. Et il s’y élargit très vite : dès qu’il touche la face inférieure, la chaleur ne peut pas aller plus loin et s’accumule. Dans 8 mm d’acier, il suffit alors d’aller un peu moins vite.",
+        "passes": "Il en allait de même avec un laser seul : Jared Blecher et ses collègues ont soudé de part en part des tôles de 4,8 mm sans perte, alors qu’à 9,5 mm de l’acier est sorti par le bas. La tôle épaisse demandait toutefois aussi plus de puissance et une allure plus lente, et le bain était plus lourd. C’est pourquoi les pièces épaisses ne sont souvent pas soudées en une fois. On taille les bords en biseau pour former une rainure en V, qu’on remplit couche par couche."
+      }
+    },
+    "checks": {
+      "cases": {
+        "welding": {
+          "heat": {
+            "title": "Chaleur par millimètre : 0,70 kJ",
+            "setting": "200 A, 24 V, 5,5 mm/s, soit 330 mm par minute.",
+            "reads": "La formule de l’apport de chaleur telle que la donne Wikipédia d’après l’institut de soudage TWI, avec un rendement de 0,8.",
+            "why": "Vérifie la puissance, le rendement et la conversion de l’allure."
+          },
+          "thick": {
+            "title": "Tôle épaisse : 3,4 mm de profondeur",
+            "setting": "12 mm d’acier, 300 A, 10 mm/s.",
+            "reads": "La formule de Rosenthal pour une tôle très épaisse, résolue à la main pour le bord du bain. On cherche la plus grande distance au chemin de l’arc.",
+            "why": "Vérifie comment le modèle trouve le bord du bain. La face inférieure, à 12 mm, ne compte guère à cette allure."
+          },
+          "measured": {
+            "title": "Mesuré en 1962 : 5,3 mm de profondeur",
+            "setting": "12 mm d’acier, 300 A, 24 V, 6,35 mm/s, soit 15 pouces par minute.",
+            "reads": "Le cordon A-8 de Gurev, sur une tôle de 25,4 mm, avait fondu sur 0,207 pouce.",
+            "why": "Vérifie le modèle sur un vrai cordon. Le modèle donne 4,2 mm ; en réalité, le bain coule et l’arc appuie dessus. On admet donc 25 %."
+          },
+          "thin": {
+            "title": "Tôle mince : 8,7 mm de large",
+            "setting": "2 mm d’acier, 200 A, 10 mm/s.",
+            "reads": "La seconde formule de Rosenthal, pour une tôle mince aussi chaude en haut qu’en bas. Au lieu d’un point, c’est une ligne à travers toute la tôle qui chauffe.",
+            "why": "Vérifie les arcs réfléchis : ensemble, ils doivent agir presque comme une ligne. En haut, le bain est un peu plus large ; on admet 1 %."
+          },
+          "skin": {
+            "title": "Ce que tient la peau : 5,1 mm",
+            "setting": "5 mm d’acier, 200 A, 4,5 mm/s.",
+            "reads": "Selon Nunes et Coan, la tension superficielle retient le bain à la face inférieure. Blecher et ses collègues prennent 0,88 N/m pour une tôle avec calamine.",
+            "why": "Vérifie la limite entre tenir et tomber.",
+            "step": "Sur un mètre de cordon, la peau tire vers le haut sur les deux bords avec 2 · 0,88 N au plus en tout. Une bande large de 1 mm y pèse 7030 · 9,81 · 0,005 · 0,001 N, soit 0,345 N. Les 1,76 N tiennent donc 5,1 mm."
+          },
+          "pace": {
+            "title": "Allure la plus rapide : 6,1 mm/s",
+            "setting": "5 mm d’acier, 200 A. On cherche l’allure à laquelle la face inférieure fond tout juste ; 6 mm/s sont réglés.",
+            "reads": "Nunes et Coan remplacent la tôle par une rangée d’arcs espacés de deux fois son épaisseur.",
+            "why": "Vérifie la même chaleur par un second chemin.",
+            "step": "Une rangée de points à distance fixe peut aussi s’écrire comme une moyenne et des ondes à travers l’épaisseur. La moyenne est la formule de Rosenthal pour la tôle mince ; chaque onde s’éteint avec son propre K₀. Douze ondes suffisent. On cherche ensuite l’allure à laquelle la face inférieure atteint au plus 1503 °C."
+          }
+        }
+      },
+      "symbols": {
+        "welding_Q": "chaleur par millimètre de cordon",
+        "welding_U": "tension",
+        "welding_I": "courant",
+        "welding_S": "allure en millimètres par minute",
+        "welding_eta": "rendement, 0,8",
+        "welding_r": "profondeur de la bande fondue",
+        "welding_TS": "température de fusion, 1503",
+        "welding_T0": "température de la tôle froide, 23",
+        "welding_q": "puissance qui arrive dans l’acier",
+        "welding_k": "conductivité thermique, 44",
+        "welding_a": "diffusivité thermique, 0,0000062",
+        "welding_v": "allure de l’arc",
+        "welding_R": "distance à l’arc",
+        "welding_xi": "distance en avant de l’arc",
+        "welding_t": "profondeur mesurée",
+        "welding_b": "largeur de la bande fondue",
+        "welding_K0": "fonction de Bessel, qui décroît avec la distance",
+        "welding_d": "épaisseur des tôles",
+        "welding_w": "plus grande largeur qui tient en bas",
+        "welding_gamma": "traction de la peau, 0,88",
+        "welding_rho": "masse volumique de l’acier liquide, 7030",
+        "welding_g": "accélération de la pesanteur, 9,81",
+        "welding_v_most": "allure cherchée",
+        "welding_c": "rapidité avec laquelle la moyenne et les ondes s’éteignent",
+        "welding_n": "numéro de l’onde"
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "rubblepile": {
+      "view_scene": "Un asteroide di detriti visto da sopra il polo, con otto sassi sciolti all’equatore",
+      "view_pull": "Due barre: la gravità all’equatore e quanto serve a un sasso per girare con il suolo",
+      "view_chart": "Durata di un giro e diametro di sette asteroidi, con il limite per detriti sciolti",
+      "scene": {
+        "turn": "{{hours}} h per giro",
+        "since": "{{hours}} h trascorse"
+      },
+      "pull": {
+        "gravity": "Gravità all’equatore",
+        "needed": "Necessaria per girare con il suolo",
+        "caption": "Se la seconda barra è più lunga della prima, la gravità non riesce più a tenere un sasso sciolto sul cerchio del suolo."
+      },
+      "chart": {
+        "up": "Durata di un giro (in alto veloce)",
+        "along": "Diametro",
+        "loose": "senza coesione",
+        "glued": "con 100 Pa",
+        "caption": "Punti: asteroidi reali. Anello: il Suo. Sopra la linea continua, i detriti sciolti della densità scelta volano via. Con 100 Pa di coesione, quanta ne ha un suolo lunare debole, il limite è la linea tratteggiata. Entrambi gli assi sono logaritmici."
+      },
+      "at": {
+        "heap": "Molti asteroidi non sono un’unica roccia, ma mucchi di detriti: i resti di uno scontro, riuniti dalla loro stessa gravità. Qui ne vede uno da sopra il polo. Al suo equatore ci sono otto sassi sciolti.",
+        "turn": "Faccia girare il mucchio più in fretta. Da quale rotazione i sassi non restano più a terra? E cambia qualcosa se l’asteroide è più grande?"
+      },
+      "play": {
+        "title": "Far girare il mucchio",
+        "hint": "Accorci la durata di un giro. Dopo ogni modifica i sassi tornano a terra e vengono lasciati di nuovo.",
+        "known": "Asteroidi reali:",
+        "caption": "Un secondo qui sono 20 minuti lassù. La linea tratteggiata è la traiettoria del sasso colorato. I sassi sono disegnati troppo grandi, e qui il mucchio mantiene la sua forma.",
+        "period": "Durata di un giro",
+        "period_hint": "Verso sinistra l’asteroide gira più in fretta.",
+        "density": "Densità",
+        "density_hint": "Compresi i vuoti tra i sassi. Bennu ha 1190 kg/m³, l’acqua 1000.",
+        "diameter": "Diametro",
+        "diameter_hint": "Osservi quali valori cambiano con la grandezza e quali no.",
+        "barrier_tile": "Giro più rapido senza coesione",
+        "escape_tile": "Sotto, nessun sasso ritorna",
+        "glued_tile": "Giro più rapido con 100 Pa di coesione",
+        "ground_tile": "Velocità del suolo all’equatore",
+        "glue_tile": "Coesione minima necessaria",
+        "status": {
+          "stay": "I sassi sciolti restano a terra. La gravità è {{times}} volte quella necessaria.",
+          "rise": "Troppo veloce per detriti sciolti: i sassi si staccano. Arrivano fino a {{highest}} raggi dal centro e tornano dopo {{back}} h.",
+          "gone": "Troppo, troppo veloce per detriti sciolti: i sassi si staccano e non tornano più."
+        }
+      },
+      "sweet": {
+        "answer": "Molti grandi asteroidi sono mucchi di detriti tenuti insieme solo dalla loro debole gravità. Se girano in meno di circa due ore, all’equatore essa non basta più. I sassi sciolti si staccano e il mucchio si disfa.",
+        "small": "La grandezza qui non conta. Un mucchio grande il doppio attira il doppio, ma anche il suo bordo percorre un cerchio grande il doppio. Conta solo la densità. Quando i granelli aderiscono tra loro, i piccoli sono avvantaggiati: basta poca coesione perché possano girare molto in fretta.",
+        "exceptions": "È una regola con eccezioni. 2025 MN45 misura circa 710 m e compie un giro ogni 1,88 minuti. Non può essere un mucchio sciolto. Secondo i suoi scopritori deve essere resistente più o meno come la roccia compatta."
+      },
+      "model": {
+        "intro": "Un sasso all’equatore gira con il suolo attorno al centro. Per restare sul cerchio deve essere tirato verso l’interno. Se è solo appoggiato, può farlo soltanto la gravità.",
+        "barrier": "A sinistra c’è l’attrazione di una sfera sulla sua superficie, a destra ciò che il cerchio richiede. Il raggio compare da entrambe le parti e si semplifica. Resta la durata minima di un giro, che dipende solo dalla densità.",
+        "barrier_numbers": "Con 1000 kg/m³ sono 3,30 ore, con 2250 sono 2,20, con 4000 sono 1,65. Le misure dicono: tra gli asteroidi oltre circa 150 m quasi nessuno gira in meno di 2,2 ore. Ciò si accorda con mucchi tenuti insieme solo dalla gravità.",
+        "lift": "Tutto questo è molto lento. Sul mucchio di 1 km con cui inizia la pagina la gravità è circa 31 000 volte più debole che sulla Terra, e al limite il suo suolo va a soli 0,40 m/s. Un satellite appena sopra andrebbe altrettanto veloce. Se il mucchio gira più in fretta, un sasso sciolto prosegue su un’orbita propria.",
+        "highest": "Fin qui il sasso si allontana dal centro quando l’asteroide gira u volte più veloce che al limite. Da 1,41 volte in poi, la radice di due, nulla lo trattiene più. Con 2250 kg/m³ è un giro in 1,56 ore.",
+        "glue": "E se i granelli aderiscono tra loro? Immagini l’asteroide tagliato a metà lungo l’asse. La rotazione allontana le metà, la gravità le avvicina. Quello che manca deve darlo la coesione sul taglio.",
+        "cut": "Questa è la trazione media che il taglio deve reggere. Il raggio è al quadrato: dieci volte più grande richiede cento volte più coesione.",
+        "glue_numbers": "L’asteroide 1950 DA, largo 1,3 km, gira in 2,12 ore. Con la sua densità stimata di 1700 kg/m³ il limite sarebbe 2,53. In questo modello gli servono almeno 36 Pa. Un calcolo più preciso, con la sua vera forma, trova da 75 a 85 Pa per il nucleo. Con gli stessi 36 Pa un mucchio di 10 m potrebbe fare un giro ogni 1,8 minuti. A 2025 MN45, calcolato con 2250 kg/m³, servirebbero almeno 0,22 MPa, circa 6000 volte tanto. I valori pubblicati per lui sono più alti, fino a circa 9 MPa: la media sul taglio è solo il minimo.",
+        "yorp": "Che cosa fa girare più in fretta un asteroide? Per quelli piccoli può essere la luce del Sole. La superficie irregolare cede il calore in modo disuguale, e a lungo andare ne nasce una spinta minuscola. Si chiama effetto YORP. Accorcia il giro di Bennu di circa un secondo in cento anni. Se la spinta restasse uguale, Bennu sarebbe al suo limite di 3,03 ore tra circa 650 000 anni. Nel 2013 si è visto l’asteroide P/2013 R3 spezzarsi, probabilmente per questo motivo.",
+        "roche_link": "Nello spazio un mucchio può essere strappato anche dalla gravità di un pianeta:"
+      },
+      "computed": {
+        "stones": "Fino al limite un sasso sta fermo e gira con il suolo. Oltre, prosegue con la velocità che aveva il suolo e sente solo la gravità della sfera.",
+        "flight": "È il moto di un corpo celeste attorno a un altro. La soluzione è un’ellisse, una parabola o un’iperbole. La pagina trova la posizione in ogni istante con poche approssimazioni, senza passi nel tempo.",
+        "chart": "Diametri e rotazioni nel diagramma sono misure pubblicate. Alcune grandezze sono solo stimate dalla luminosità. La pagina calcola le due linee con la densità impostata.",
+        "left_out": "Sono tralasciati: la vera forma (gli asteroidi non sono sfere, e quelli allungati reggono meno), l’attrito tra i sassi e il fatto che i detriti possono scivolare verso l’equatore già prima del limite. Qui i sassi non si urtano, e il mucchio non rallenta quando li perde. La coesione è una media sul taglio, quindi il minimo."
+      },
+      "symbols": {
+        "G": "costante di gravitazione",
+        "rho": "densità dell’asteroide",
+        "R": "raggio dell’asteroide",
+        "omega_c": "velocità angolare al limite",
+        "P_c": "durata minima di un giro senza coesione",
+        "u": "quante volte più veloce che al limite",
+        "P": "durata di un giro",
+        "r_max": "massima distanza del sasso dal centro",
+        "sigma": "trazione media sul taglio",
+        "omega": "velocità angolare",
+        "r": "posizione del sasso dal centro",
+        "t": "tempo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rubblepile_G": "costante di gravitazione",
+        "rubblepile_rho": "densità dell’asteroide",
+        "rubblepile_R": "raggio dell’asteroide",
+        "rubblepile_P_c": "durata minima di un giro senza coesione",
+        "rubblepile_P": "durata di un giro",
+        "rubblepile_sigma": "trazione media sul taglio",
+        "rubblepile_omega": "velocità angolare",
+        "rubblepile_t": "tempo",
+        "rubblepile_v": "velocità sull’orbita circolare al suolo",
+        "rubblepile_M": "massa dell’asteroide",
+        "rubblepile_c": "coesione necessaria sotto il masso",
+        "rubblepile_r": "raggio del masso",
+        "rubblepile_rho_s": "densità del masso",
+        "rubblepile_vv": "velocità del sasso, con direzione",
+        "rubblepile_vr": "posizione del sasso dal centro",
+        "rubblepile_h": "massima distanza in raggi dell’asteroide",
+        "rubblepile_m_k": "massa di una fetta",
+        "rubblepile_a_k": "accelerazione che manca alla fetta",
+        "rubblepile_x_k": "distanza della fetta dal taglio"
+      },
+      "cases": {
+        "rubblepile": {
+          "barrier": {
+            "title": "Il limite per detriti sciolti: 2,09 h",
+            "setting": "L’inizio della pagina, ma con 2500 kg/m³.",
+            "reads": "La regola pratica degli specialisti per una sfera: 3,3 ore diviso la radice della densità in g/cm³.",
+            "why": "Verifica il giro più breve. A mano: 3,3/√2,5 = 2,09 h. Il 3,3 della fonte è arrotondato, quindi fino allo 0,1 % di scarto."
+          },
+          "satellite": {
+            "title": "Veloce come un satellite: 0,397 m/s",
+            "setting": "L’inizio della pagina, ma al limite: un giro in 2,2006 h.",
+            "reads": "Su un’orbita circolare la gravità fornisce esattamente la forza verso il centro.",
+            "why": "Verifica la velocità del suolo. A mano: la sfera pesa 1,178 · 10¹² kg, e √(G·M/R) dà 0,397 m/s."
+          },
+          "escape": {
+            "title": "Da qui nessun sasso ritorna: 1,556 h",
+            "setting": "L’inizio della pagina, ma con un giro in 1,5 h.",
+            "reads": "La velocità di fuga è √2 volte quella sull’orbita circolare alla stessa altezza.",
+            "why": "Verifica il riquadro dei sassi che non tornano. A mano: 2π · 500 m diviso 0,561 m/s fa 5602 s.",
+            "step": "La fonte dà una velocità. Il suolo all’equatore ce l’ha quando percorre la circonferenza proprio in questo tempo: circonferenza diviso velocità dà la durata di un giro."
+          },
+          "boulder": {
+            "title": "Un masso su 1950 DA: 0,015 Pa al metro",
+            "setting": "1950 DA come lo prende la fonte per questo calcolo: 2400 kg/m³, 1298 m, 2,1216 h.",
+            "reads": "Ciò che la rotazione richiede, meno ciò che dà la gravità, deve fornirlo la coesione sotto il masso.",
+            "why": "Verifica la differenza tra le due barre. A mano: 1,757 − 1,742 = 0,015. La fonte prende 6000 kg/m³ per il masso."
+          },
+          "orbit": {
+            "title": "Fin dove volano i sassi di 1950 DA: 2,472 raggi",
+            "setting": "1950 DA con sassi sciolti: 1700 kg/m³, 1,3 km, 2,1216 h.",
+            "reads": "La legge di gravitazione: una sfera attira come se tutta la sua massa fosse nel centro.",
+            "why": "Verifica dove la pagina disegna il sasso a metà del volo, con un calcolo del tutto diverso.",
+            "step": "La fonte dà solo la forza. Qui si segue il sasso dall’equatore a passi di 5 s finché non sale più. Questa distanza divisa per il raggio è il valore atteso."
+          },
+          "halves": {
+            "title": "Ciò che deve tenere insieme 1950 DA: 36,18 Pa",
+            "setting": "1950 DA: 1700 kg/m³, 1,3 km, 2,1216 h.",
+            "reads": "All’interno di una sfera omogenea la gravità cresce in modo regolare con la distanza dal centro, proprio come ciò che richiede il cerchio.",
+            "why": "Verifica la coesione necessaria. La fonte su 1950 DA calcola con la vera forma e trova da 75 a 85 Pa per il nucleo. La media qui è il minimo.",
+            "step": "Una metà viene divisa in mille fette sottili accanto al taglio. Ognuna tira verso l’esterno con la sua massa per quanto manca alla gravità. La somma divisa per l’area del taglio è la trazione media."
+          }
+        }
+      }
+    }
+  }
+}

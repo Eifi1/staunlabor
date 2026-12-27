@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "polling": {
+      "view": "The sixteen latest polls one below the other, each with its margin of error, and an upright line at the country’s true share",
+      "axes": {
+        "truth": "in the country: {{share}}%",
+        "yes": "yes, in % of those asked",
+        "million": "1 million",
+        "billion": "1 billion"
+      },
+      "at": {
+        "country": "An invented country of 8 million people is to say yes or no. 55% are for yes, but nobody knows. A poll draws 1000 people by lot and asks them. Here the poll may be repeated as often as you like and held against the truth.",
+        "do": "Make the country smaller or larger: what happens to the margins of error? Then let the no side answer a little more readily than the yes side, and ask more people. Does that help?"
+      },
+      "play": {
+        "title": "Poll after poll",
+        "hint": "Once started, poll after poll is added, first one by one, then in larger steps.",
+        "caption": "Each row is a poll, the latest on top: its result in the middle, its margin of error to either side. Dot: the range holds the true share. Diamond: it misses it.",
+        "next": "One more poll",
+        "people": "People in the country",
+        "people_hint": "From a village of 1000 to a billion. If there are not enough people to ask, everyone is asked.",
+        "asked": "People asked",
+        "asked_hint": "Every poll has so many answers. Nobody is asked twice.",
+        "eager": "Eagerness of the no side",
+        "eager_hint": "How much more readily those answer who say no. At 1 all answer equally readily: the people asked are drawn by lot.",
+        "share": "Yes in the whole country",
+        "digest": "The poll of 1936",
+        "digest_note": "1936: yes stands for Roosevelt, no for Landon."
+      },
+      "status": {
+        "latest": "Latest poll: {{result}}% yes, ± {{margin}}. In the country it is {{truth}}%.",
+        "hit": "That lies within the margin of error.",
+        "miss": "That lies outside the margin of error.",
+        "hits": "Hits so far: {{hits}} of {{polls}}.",
+        "everyone": "Everyone in the country is asked: {{result}}% yes. Chance has nothing left to do."
+      },
+      "figures": {
+        "poll_title": "What such polls are worth",
+        "margin": "Margin of error ±",
+        "points": "points",
+        "lean": "Lean on average",
+        "worth": "Errs like so many drawn by lot",
+        "so_far_title": "All polls so far",
+        "polls": "Polls",
+        "hits": "Hits"
+      },
+      "size": {
+        "view": "The margin of error against the size of the country: the lines for 1000 and for 4000 asked rise at first, then run flat",
+        "axis": "people in the country",
+        "up": "margin of error, ± points",
+        "asked": "{{asked}} asked",
+        "caption": "At 50% yes. The two dots: a town of 20,000 people and a country of 8 million."
+      },
+      "more": {
+        "view": "The average error against the number asked: drawn by lot it falls towards nought, with one side more eager it stays above four points",
+        "axis": "people asked",
+        "up": "average error, points",
+        "fair": "drawn by lot",
+        "lopsided": "no side 1.2 times as eager",
+        "caption": "In the invented country of 8 million people with 55% yes."
+      },
+      "model": {
+        "intro": "Beside its result every poll gives a margin of error. It is chosen wide enough that, over very many polls drawn by lot, about 95 in 100 hold the true share. So five in 100 miss, though nobody makes a mistake.",
+        "margin": "The margin depends on the result and on the number asked. The size of the country does not appear. 1.96 standard deviations to either side take in 95% of a bell curve.",
+        "root": "Because of the root, half the error takes four times as many people: at 50% yes it is ± 3.1 points with 1000 and ± 1.5 with 4000. For ± 1 it takes about 10,000.",
+        "finite": "Only when the people asked make up a good part of the country does the margin narrow. Once everyone is asked, it is nought.",
+        "vanishes": "Even in a town of 20,000 people this takes a mere 2.5% off the margin when 1000 are asked.",
+        "lean": "If one side answers more readily, the polls average out at a wrong value. The formula holds as long as only a small part of the country is asked. How many that is does not appear in it: asking more puts nothing straight.",
+        "worth": "So many people drawn by lot err as far on average as the lopsided poll. Lean and chance both count, squared. The formula holds for a large country."
+      },
+      "symbols": {
+        "M": "margin of error to either side, a share",
+        "MN": "margin of error in a country of N people, a share",
+        "q": "share of yes in the poll",
+        "p": "share of yes in the whole country",
+        "n": "number of people asked",
+        "N": "number of people in the country",
+        "mean": "share of yes, averaged over many such polls",
+        "r": "eagerness of the no side: how many times more readily it answers",
+        "m": "number of people drawn by lot with the same average error",
+        "s": "spread of the polls around their mean, a share"
+      },
+      "computed": {
+        "lot": "The number of yeses in a poll is drawn from the hypergeometric distribution, the exact reckoning for drawing without putting back. So nobody is asked twice, not even in a village. A random generator in the browser picks the number, the margin follows from the formula.",
+        "eager": "If the no side is more eager, each person decides alone whether to answer, and the poll counts what comes back. That gives a related distribution, named after Ronald Fisher. Strictly the eagerness is a ratio of odds; as long as only few answer, it is the ratio of the chances that someone answers.",
+        "left_out": "Much that makes real polls hard is left out: how to draw and reach people at all, those who do not know or do not tell, more than two answers, and minds that change before election day. Real polls also put a lopsided sample partly straight with weights; that is not done here."
+      },
+      "sweet": {
+        "answer": "A thousand people can speak for a country if the lot picks them. Chance swings with the number of people asked, not with the number not asked. It is like tasting soup: if it is well stirred, one spoonful will do, from the pan or from the cauldron.",
+        "numbers": "With 1000 asked and 50% yes, the margin is ± 3.10 points in the country of 8 million and ± 3.02 in the town of 20,000. Only in a place of 2000, where every second person is asked, does it drop to ± 2.19. Asking four times as many helps more: ± 1.55.",
+        "lopsided": "Numbers do not cure a lopsided sample. If in the model the no side answers 1.2 times as readily, the polls show 4.5 points too little yes on average. With 1000 asked, 17 in 100 still hit. With 10,000 practically none does: the margin narrows, the mistake stays.",
+        "digest": "In 1936 the American magazine Literary Digest sent out ten million ballots; almost 2.4 million came back. Counting only the two main candidates, they gave Franklin Roosevelt 42.9% and Alfred Landon the victory. Roosevelt was elected, with 62.5%. Six people drawn by lot stray that far on average.",
+        "why": "The addresses came mainly from telephone directories and car registrations, and only 24% answered. A study of 2012 lays the blame chiefly on the ballots that did not come back: mostly those of Roosevelt’s people. The slider stands for both together; for 1936 it is set so that 42.9% comes out. George Gallup named the winner correctly with 50,000 people asked, yet he too was 6.8 points off.",
+        "today": "Today too, the stated margin tells only what chance does. In 4221 polls from the final three weeks before 608 state-level elections in the United States from 1998 to 2014, the error was about 3.5 points on average, about twice as large as most stated margins implied.",
+        "villages_link": "What happens when large and small groups are put into one ranking:",
+        "vote_link": "Even when everyone votes, it still depends on the counting:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polling": {
+          "thousand": {
+            "title": "1013 asked: ± 3.1 points",
+            "setting": "8 million people, 50% yes, 1013 people drawn by lot.",
+            "reads": "The margin of error to either side.",
+            "why": "Checks the formula of the margin. By hand: 0.98/√1013 = 0.0308. The source reckons with an endlessly large country, so 0.01% is allowed."
+          },
+          "ten_thousand": {
+            "title": "± 1 point takes 10,000",
+            "setting": "8 million people, 50% yes, 10,000 people drawn by lot.",
+            "reads": "The margin of error to either side.",
+            "why": "Checks the root: a third of the error, about ten times as many people. The source says “around 10,000” and rounds 1.96 to 2, so 3% is allowed."
+          },
+          "quarter": {
+            "title": "Nearly one in four asked: ± 0.32 points",
+            "setting": "300,000 people, 50% yes, 72,000 people drawn by lot.",
+            "reads": "The margin of error to either side.",
+            "why": "Checks the correction for small countries. Without it, it would be ± 0.37 points."
+          },
+          "town": {
+            "title": "The town has 97.5% of the country’s margin",
+            "setting": "1000 asked at 50% yes, once in a town of 20,000 people, once in the country of 8 million.",
+            "reads": "The ratio of the two margins of error.",
+            "why": "Checks the heart of the page: the country is 400 times as large, the margin hardly wider.",
+            "step": "Both margins hold the same root of 0.25/1000; it cancels. What remains is the town’s correction, √(19,000/19,999) = 0.9747. The country’s own differs from 1 by a mere 0.006%, so 0.01% is allowed."
+          },
+          "cover": {
+            "title": "95 polls in 100 hit",
+            "setting": "8 million people, 55% yes, 1000 people drawn by lot, 10,000 polls.",
+            "reads": "Share of the polls whose margin holds the true share.",
+            "why": "Checks the drawing and the margin together. It is drawn by lot, and people come in whole numbers, so 1% is allowed."
+          },
+          "digest": {
+            "title": "Two million ballots, as good as six people",
+            "setting": "1936, Roosevelt and Landon alone: 44.4 million votes, 62.46% of them for Roosevelt; 2,266,566 ballots, the other side 2.314 times as eager.",
+            "reads": "“Errs like so many drawn by lot”.",
+            "why": "Checks what a lopsided sample is worth. The eagerness is chosen so that 42.9% for Roosevelt comes out; it is rounded, so 0.1% is allowed.",
+            "step": "People drawn by lot err by √(p(1 − p)/m) on average. Setting that equal to the error of 1936, 62.46 − 42.92 points, and solving for m leaves 0.2345/0.1953² = 6.15. With so many ballots, chance adds hardly anything."
+          }
+        }
+      },
+      "symbols": {
+        "polling_M": "margin of error to either side",
+        "polling_MS": "margin of error in the town",
+        "polling_ML": "margin of error in the country",
+        "polling_n": "number of people asked",
+        "polling_P": "chance that what stands in the brackets holds",
+        "polling_q": "share of yes in the poll",
+        "polling_p": "share of yes in the whole country",
+        "polling_m": "number of people drawn by lot with the same average error"
+      }
+    }
+  }
+}

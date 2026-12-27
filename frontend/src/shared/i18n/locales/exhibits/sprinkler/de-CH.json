@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "sprinkler": {
+      "at": {
+        "lawn": "Ein Rasensprenger mit zwei abgewinkelten Armen dreht sich von selbst: Das Wasser schiesst auf der einen Seite hinaus, der Arm weicht nach der anderen aus.",
+        "tank": "Nun liegt er ganz unter Wasser, und die Pumpe läuft rückwärts: Er saugt das Wasser durch die Arme ein. Dreht er sich dann andersherum, gleich herum oder gar nicht?",
+        "you": "Raten Sie zuerst. Lassen Sie den Sprenger dann blasen und saugen, und tauschen Sie das Lager."
+      },
+      "play": {
+        "title": "Sprenger im Wasserbecken",
+        "hint": "Nach jeder Änderung zeigt das Bild, wie sich der Sprenger auf Dauer dreht. Starten Sie die Pumpe, um auch das Anlaufen und Abstellen zu sehen.",
+        "caption": "Von oben gesehen. Die Punkte sind Wasser; in den Armen laufen sie zehnmal langsamer als das Wasser selbst. Der Pfeil zeigt, wohin sich der Sprenger dreht.",
+        "chart_caption": "Drehzahl über die Zeit: Über null weicht der Sprenger seinen Strahlen aus, unter null dreht er dem einströmenden Wasser entgegen. Gestrichelt der Wert auf Dauer.",
+        "pump": "Pumpe",
+        "modes": {
+          "blow": "Blasen",
+          "suck": "Saugen"
+        },
+        "bearing": "Lager",
+        "bearings": {
+          "fine": "Fast ohne Reibung",
+          "common": "Gewöhnlich"
+        },
+        "flow": "Wasser durch beide Arme",
+        "flow_hint": "Doppelt so viel Wasser stösst viermal so stark: Es ist mehr, und es ist schneller.",
+        "arm": "Länge eines Arms",
+        "offset": "Innere Strahlen neben der Mitte",
+        "offset_hint": "Wie weit die beiden Strahlen in der Nabe beim Saugen an der Mitte vorbeizielen. Bei null treffen sie sich genau. 0.031 mm ist so gewählt, dass der Sprenger wie der gemessene rund 50-mal langsamer dreht.",
+        "status": {
+          "blow": "Das Wasser spritzt hinaus, und der Sprenger weicht seinen Strahlen aus: auf Dauer {{blow}} Umdrehungen pro Minute.",
+          "blow_off": "Die Pumpe ist aus. Das Wasser in den Armen bleibt stehen und bremst den Sprenger mit einem Ruck; dazu bremsen das Becken und das Lager.",
+          "jerk": "Ein Ruck beim Anlaufen: Das Wasser setzt sich in Bewegung, und der Sprenger dreht ihm mit bis zu {{jerk}} Umdrehungen pro Minute entgegen.",
+          "suck": "Der Sprenger saugt und dreht dem Wasser entgegen, andersherum als beim Blasen: auf Dauer {{suck}} Umdrehungen pro Minute, {{slower}}-mal langsamer.",
+          "stands_after": "Der Sprenger saugt. Nach dem Ruck beim Anlaufen kommt er zur Ruhe, obwohl das Wasser weiter durch ihn strömt.",
+          "stands": "Der Sprenger saugt und rührt sich nicht: Das Lager hält ihn fest.",
+          "suck_off": "Die Pumpe ist aus. Das Wasser in den Armen bleibt stehen und gibt dem Sprenger einen Ruck in die andere Richtung.",
+          "off": "Die Pumpe ist aus, der Sprenger steht still."
+        },
+        "stands": "steht still",
+        "never": "bei keiner Menge",
+        "blow_tile": "Blasend, auf Dauer",
+        "suck_tile": "Saugend, auf Dauer rückwärts",
+        "slower_tile": "Rückwärts langsamer",
+        "jerk_tile": "Ruck beim Ansaugen, höchstens",
+        "jets_tile": "Drehmoment der Strahlen, Arme in Ruhe",
+        "inner_tile": "Drehmoment beim Saugen",
+        "water_tile": "Wasser im Rohr",
+        "least_tile": "Dreht saugend weiter ab"
+      },
+      "scene": {
+        "blow": "Pumpe bläst",
+        "suck": "Pumpe saugt",
+        "off": "Pumpe aus",
+        "settled": "auf Dauer",
+        "per_minute": "Umdrehungen pro Minute"
+      },
+      "chart": {
+        "axis_time": "Zeit (s)",
+        "axis_speed": "Umdrehungen pro Minute",
+        "off": "grau: Pumpe aus"
+      },
+      "bend": {
+        "blow": "Blasen",
+        "suck": "Saugen",
+        "jet": "Rückstoss",
+        "pull": "Sog zur Mündung",
+        "impact": "Aufprall",
+        "rest_blow": "Der Arm wird geschoben.",
+        "rest_suck": "Beides hebt sich auf."
+      },
+      "view_tank": "Der Rasensprenger von oben im Wasserbecken, mit dem Wasser in und vor seinen Armen",
+      "view_chart": "Drehzahl des Sprengers über die Zeit",
+      "view_bend": "Die Kräfte auf ein abgewinkeltes Armende, links beim Blasen, rechts beim Saugen",
+      "model": {
+        "blow": "Beim Blasen trägt das Wasser Drehimpuls davon: Es fliegt in die eine Richtung, also dreht der Sprenger in die andere. Das Drehmoment ist, was die Strahlen jede Sekunde mitnehmen.",
+        "jets": "Das Drehmoment ist die Wassermasse pro Sekunde mal ihre Geschwindigkeit mal den Hebel. Dreht der Sprenger schon, nimmt er den Strahlen einen Teil ihrer Geschwindigkeit, und das Drehmoment sinkt.",
+        "jets_numbers": "100 mL Wasser pro Sekunde laufen mit 0.99 m/s durch die beiden Rohre von 8 mm. Auf ruhende Arme von 10 cm wirkt das mit 9947 µN·m. In diesem Modell bremst das Wasser im Becken, und der Sprenger bleibt bei 40.9 Umdrehungen pro Minute.",
+        "start": "Beim Saugen kommt das Wasser aus der Ruhe und gibt seinen Drehimpuls im Knick dem Arm zurück. Strömt es gleichmässig, bleibt für den Sprenger nichts übrig. Nur wenn sich die Strömung ändert, bekommt er einen Ruck.",
+        "stream": "Das Wasser in den beiden abgewinkelten Enden trägt diesen Drehimpuls. Setzt es sich in Bewegung, bekommen die Arme gleich viel in der Gegenrichtung; hält es an, geben sie ihn zurück.",
+        "start_numbers": "Ohne jede Bremse gäbe das hier 17.9 Umdrehungen pro Minute. Läuft die Pumpe in einer halben Sekunde an, werden es im Wasser 11.9, und bald ist der Schwung fast verbraucht.",
+        "measured": "Und doch dreht er weiter. 2024 hat ein Team der New York University einen Sprenger mit fast reibungsfreiem Lager gemessen: Saugend dreht er andauernd rückwärts, rund 50-mal langsamer als blasend. Im Knick drängt die Fliehkraft das Wasser zur Seite. Darum treffen sich die beiden Strahlen in der Nabe nicht ganz genau.",
+        "inner": "Was das Wasser in der Nabe an Drehimpuls noch behält, fehlt dem Arm: die Wassermasse pro Sekunde mal ihre Geschwindigkeit mal den Abstand der inneren Strahlen von der Mitte. Das Minus heisst: dem Wasser entgegen.",
+        "fitted": "Der Abstand von 0.031 mm ist nicht gemessen. Er ist so gewählt, dass auch unser Sprenger rund 50-mal langsamer dreht, mit 0.81 Umdrehungen pro Minute. Das Drehmoment ist dann 3.1 µN·m, gut 3000-mal kleiner als das der Strahlen beim Blasen. Ein gewöhnliches Lager, hier mit 300 µN·m, hält das mühelos fest.",
+        "history": "Darum stritt man so lange. Ernst Mach sah 1883 beim Saugen keine deutliche Drehung. Richard Feynman versuchte es Anfang der 1940er-Jahre in Princeton, bis ihm die Flasche platzte. John Wheeler berichtete später von einem kleinen Zittern zu Beginn und danach von keiner Bewegung mehr."
+      },
+      "computed": {
+        "system": "Eine einzige Gleichung beschreibt den Sprenger in beiden Richtungen: Was die Arme an Drehimpuls gewinnen, ist die Summe aller Drehmomente. Beim Saugen zählt die Wassermenge negativ.",
+        "balance": "Zuerst der Ruck, solange sich die Wassermenge ändert, dann das Drehmoment M des strömenden Wassers von oben. Dagegen wirken das Wasser im Becken mit dem Quadrat der Drehzahl und die Reibung im Lager, immer gegen die Bewegung.",
+        "drag": "So stark bremst das ruhende Wasser die beiden Arme, Stück für Stück wie ein quer angeströmter Stab gerechnet.",
+        "solved": "Gerechnet wird in Schritten von 0.01 s mit dem Runge-Kutta-Verfahren. Reicht das Drehmoment nicht über die Reibung, bleiben die Arme stehen. Die Drehzahl auf Dauer folgt direkt aus der Gleichung, wenn sich nichts mehr ändert.",
+        "left_out": "Angenommen sind Rohre aus Acrylglas, innen 8 und aussen 10 mm, abgewinkelte Enden von 3 cm und ein Widerstandsbeiwert von 1.15. Weggelassen sind die Nabe, die Wände des Beckens und die Wirbel, die die Strahlen darin zurücklassen. Der wirkliche Sprenger dreht saugend unruhig und bei wenig Wasser gar nicht, weil die Wirbel in seiner Nabe dann gleichmässig liegen. Unser Modell kennt diese Wirbel nicht; bei wenig Wasser hält ihn hier nur die Reibung fest."
+      },
+      "sweet": {
+        "backwards": "Man möchte den Film einfach rückwärts laufen lassen: Wasser hinein statt hinaus, also Drehung andersherum und gleich schnell. Aber Saugen ist kein umgekehrtes Blasen. Beim Saugen wirken zwei Kräfte auf das abgewinkelte Ende.",
+        "caption": "Die Kräfte entlang des abgewinkelten Endes, für einen Arm bei 100 mL/s. Beim Saugen ist der kleine Rest nicht gezeichnet.",
+        "cancel": "Im Rohr ist der Druck kleiner als draussen, das zieht das Ende zur Mündung hin, dem Wasser entgegen. Das einströmende Wasser prallt aber im Knick auf die Wand und schiebt gleich stark zurück: hier je 50 mN. Der Strahl beim Blasen hat kein solches Gegengewicht, denn er prallt auf nichts, was zum Sprenger gehört.",
+        "rest": "Beim Saugen bleibt nur ein winziger Rest, weil das Wasser seinen Drehimpuls nicht ganz zurückgibt. Er dreht den Sprenger rückwärts, dem Wasser entgegen, wenn das Lager es zulässt.",
+        "hose": "Wie stark ein Strahl zurückstösst, spürt die Feuerwehr:"
+      },
+      "symbols": {
+        "torque": "Drehmoment des strömenden Wassers auf die Arme",
+        "rho": "Dichte des Wassers",
+        "flow": "Wassermenge pro Sekunde durch beide Arme zusammen",
+        "flow_signed": "Wassermenge pro Sekunde durch beide Arme, beim Saugen negativ",
+        "speed": "Geschwindigkeit des Wassers im Rohr",
+        "arm": "Länge eines Arms von der Mitte bis zum Knick",
+        "tip": "Länge des abgewinkelten Endes",
+        "omega": "Drehgeschwindigkeit, positiv weg von den Strahlen",
+        "stream": "Drehimpuls des Wassers in den abgewinkelten Enden",
+        "offset": "Abstand der inneren Strahlen von der Mitte",
+        "inertia": "Trägheitsmoment der Arme mit dem Wasser in ihnen und dem mitgenommenen Wasser",
+        "time": "Zeit",
+        "drag": "Bremswirkung des ruhenden Wassers auf die Arme",
+        "friction": "Reibung im Lager",
+        "drag_coefficient": "Widerstandsbeiwert eines quer angeströmten Rohrs",
+        "outer": "Durchmesser des Rohrs, aussen"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sprinkler_m": "Drehmoment des strömenden Wassers auf die Arme",
+        "sprinkler_rho": "Dichte des Wassers",
+        "sprinkler_q": "Wassermenge pro Sekunde durch beide Arme zusammen",
+        "sprinkler_w": "Geschwindigkeit des Wassers im Rohr",
+        "sprinkler_r": "Länge eines Arms von der Mitte bis zum Knick",
+        "sprinkler_l": "Länge des abgewinkelten Endes",
+        "sprinkler_omega": "Drehgeschwindigkeit, positiv weg von den Strahlen",
+        "sprinkler_e": "Abstand der inneren Strahlen von der Mitte",
+        "sprinkler_j": "Trägheitsmoment der Arme mit dem Wasser in ihnen und dem mitgenommenen Wasser",
+        "sprinkler_k": "Bremswirkung des ruhenden Wassers auf die Arme",
+        "sprinkler_friction": "Reibung im Lager",
+        "sprinkler_cd": "Widerstandsbeiwert eines quer angeströmten Rohrs",
+        "sprinkler_d": "Durchmesser des Rohrs, aussen",
+        "sprinkler_a": "Querschnitt eines Rohrs innen",
+        "sprinkler_dp": "Druck draussen weniger Druck im Rohr",
+        "sprinkler_out": "Drehgeschwindigkeit beim Blasen",
+        "sprinkler_in": "Drehgeschwindigkeit beim Saugen"
+      },
+      "cases": {
+        "sprinkler": {
+          "suction": {
+            "title": "Im saugenden Rohr sind es 989 Pa weniger",
+            "setting": "Saugen, 100 mL/s, Arme 0.10 m, fast ohne Reibung.",
+            "reads": "Der Druckunterschied, den Jenkins für ein saugendes Rohr herleitet.",
+            "why": "Prüft den Sog, der sich mit dem Aufprall aufhebt."
+          },
+          "jets": {
+            "title": "Die Strahlen drehen mit 9947 µN·m",
+            "setting": "Blasen, 100 mL/s, Arme 0.10 m, fast ohne Reibung.",
+            "reads": "Eulers Gleichung für Turbinen, für Arme in Ruhe: Das Wasser kommt in der Mitte ohne Drehimpuls an.",
+            "why": "Prüft, was den Sprenger beim Blasen antreibt."
+          },
+          "blowing": {
+            "title": "Blasend 40.9 Umdrehungen pro Minute",
+            "setting": "Blasen, 100 mL/s, Arme 0.10 m, fast ohne Reibung.",
+            "reads": "Eulers Gleichung für drehende Arme und der Widerstandsbeiwert für Drähte und Kabel aus Wikipedia.",
+            "why": "Prüft, wo sich Antrieb und Bremse die Waage halten.",
+            "step": "Das Drehmoment der Strahlen, weniger was die Drehung davon nimmt, ist gleich dem Widerstand der beiden Arme und der Reibung im Lager. Das gibt eine quadratische Gleichung für die Drehgeschwindigkeit."
+          },
+          "start": {
+            "title": "Der Ruck gäbe ungebremst 17.9 Umdrehungen pro Minute",
+            "setting": "Saugen, 100 mL/s, Arme 0.10 m, fast ohne Reibung.",
+            "reads": "Jenkins: Setzt sich das Wasser in Bewegung, bekommt der Sprenger den Drehimpuls in der Gegenrichtung.",
+            "why": "Prüft den Ruck beim Anlaufen, bevor Wasser und Lager ihn bremsen.",
+            "step": "Das Wasser in den beiden Enden läuft quer zum Arm, mit dem Arm als Hebel. Sein Drehimpuls, geteilt durch das Trägheitsmoment von Rohren, Füllung und verdrängtem Wasser, ist die Drehgeschwindigkeit."
+          },
+          "slower": {
+            "title": "Rückwärts rund 50-mal langsamer",
+            "setting": "Saugen, 100 mL/s, Arme 0.10 m, fast ohne Reibung.",
+            "reads": "Was das Team der New York University 2024 gemessen hat.",
+            "why": "Keine Vorhersage: Der Abstand der inneren Strahlen ist so gewählt, dass dieses Verhältnis herauskommt. Der Fall hält fest, dass er dazu passt."
+          },
+          "least": {
+            "title": "Unter 57 mL/s hält ihn das Lager fest",
+            "setting": "Saugen, 100 mL/s, Arme 0.10 m, fast ohne Reibung.",
+            "reads": "Der Antrieb durch den Drehimpuls der inneren Strahlen, den die Messung von 2024 fand.",
+            "why": "Prüft, ab welcher Wassermenge der saugende Sprenger in diesem Modell weiterdreht.",
+            "step": "Das Drehmoment wächst mit dem Quadrat der Wassermenge. Gesucht ist die Menge, bei der es gerade so gross ist wie die Reibung im Lager."
+          }
+        }
+      }
+    }
+  }
+}

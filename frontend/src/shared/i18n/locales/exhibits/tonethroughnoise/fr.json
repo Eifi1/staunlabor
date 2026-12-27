@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "tonethroughnoise": {
+      "at": {
+        "gap": "Un son s’interrompt sans cesse pour un instant. Si le trou reste silencieux, on l’entend aussitôt. Si un bruit fort le remplit, le son semble continuer derrière, bien qu’il manque.",
+        "try": "Activez le son et remplissez les trous de silence ou de bruit. Puis montez le bruit d’une octave : il est tout aussi fort, mais le trou est revenu. Tout le monde ne l’entend pas de la même façon."
+      },
+      "view_rounds": "Trois trous dans un son, le temps vers la droite, la hauteur vers le haut : en haut ce qui sonne, en bas ce qu’on entend selon le modèle.",
+      "view_limit": "L’intensité qu’un son peut avoir à chaque hauteur pour que le bruit le cache, et le son de la page comme point.",
+      "view_trick": "Deux fois le niveau dans l’oreille à 1000 Hz au cours du temps, avec le son absent et avec le son qui continue : à gauche avec un bruit à 1000 Hz, à droite à 2000 Hz.",
+      "view": {
+        "sounds": "Ce qui sonne",
+        "heard": "Ce qu’on entend, selon le modèle",
+        "gap": "trou {{ms}} ms"
+      },
+      "limit": {
+        "hides": "le remplissage peut cacher des sons aussi forts",
+        "below": "{{db}} dB de moins : le son semble continuer",
+        "tone": "le son de la page",
+        "caption": "La bande claire montre les hauteurs que contient le bruit. Si le point est sous la ligne en tirets, on entend le son continuer dans le modèle ; au-dessus de la ligne supérieure, on entend le trou."
+      },
+      "trick": {
+        "panel": "bruit à {{hz}} Hz",
+        "cut": "le son manque dans le trou",
+        "through": "le son continue",
+        "caption": "Le niveau dans le filtre de l’oreille qui écoute le son, avant, pendant et après le trou (modèle, son 45 dB, bruit 70 dB)."
+      },
+      "play": {
+        "title": "Remplissez le trou",
+        "hint": "Le son est à 1000 Hz et a trois trous à chaque tour. Les tours se répètent sans fin jusqu’à ce que vous les arrêtiez.",
+        "fill": "Dans le trou, il y a",
+        "fills": {
+          "silence": "du silence",
+          "noise": "du bruit"
+        },
+        "in_gap": "Le son dans le trou",
+        "in_gaps": {
+          "cut": "manque",
+          "through": "continue"
+        },
+        "high": "Bruit plus aigu",
+        "back": "Bruit sur le son",
+        "tone_db": "Intensité du son",
+        "tone_db_hint": "En décibels. 10 dB de plus, c’est dix fois la puissance.",
+        "noise_db": "Intensité du bruit",
+        "noise_db_hint": "Tout le bruit ensemble, sur toutes ses hauteurs.",
+        "noise_hz": "Hauteur du bruit",
+        "noise_hz_hint": "Le milieu de sa bande. Le repère est au son, 1000 Hz.",
+        "wide_oct": "Largeur du bruit",
+        "wide_oct_hint": "Le nombre d’octaves qu’il couvre. Plus large veut dire : la même puissance répartie sur plus de hauteurs.",
+        "octaves": "octaves",
+        "gap_ms": "Durée du trou",
+        "gap_ms_hint": "Entre deux trous, le son dure 250 ms. Jusqu’au repère, 250 ms aussi, l’impression était nette dans les expériences.",
+        "sound_hint": "Baissez d’abord le volume. Votre navigateur calcule le son et le bruit. La page ne sait pas avec quelle force ils arrivent, seul leur rapport est juste. Rien n’est enregistré.",
+        "caption": "La ligne fine est le son, les blocs sont le bruit. En pointillé : incertain. Le trait vertical avance avec le son.",
+        "limit_tile": "Cache des sons jusqu’à",
+        "spare_tile": "Le son est en dessous de",
+        "louder_tile": "Avec le son, plus fort de",
+        "status": {
+          "silence": "Dans le modèle, on entend le trou : le silence ne cache aucun son de cette force.",
+          "gap": "Dans le modèle, on entend le trou : le son est trop fort de {{db}} dB pour que ce bruit le cache.",
+          "edge": "Le bruit pourrait cacher le son, mais avec seulement {{db}} dB de marge. L’entend-on continuer ? C’est incertain.",
+          "on": "Dans le modèle, on entend le son continuer bien qu’il manque : il est {{db}} dB sous ce que le bruit pourrait cacher.",
+          "real_heard": "Le son continue vraiment, et dans le modèle on l’entend : dans sa zone, l’oreille reçoit {{db}} dB de plus que sans lui.",
+          "real_hidden": "Le son continue vraiment, mais le bruit le cache : dans sa zone, l’oreille ne reçoit que {{db}} dB de plus que sans lui.",
+          "long": "Avec des trous de plus de 250 ms, l’impression s’affaiblit."
+        }
+      },
+      "sweet": {
+        "answer": "Oui, parfois. L’astuce : le bruit ne dit pas à l’oreille si le son continue derrière lui ou s’il manque. Les deux arrivent presque pareils. Avant et après le trou, le son est là ; le cerveau suppose donc le plus naturel : il était là tout le temps, seulement caché.",
+        "numbers": "Dans le modèle, on a à gauche 62,7 dB sans le son et 62,8 dB avec lui : une différence de 0,07 dB. À droite, le bruit, tout aussi fort, est une octave plus haut. Presque rien n’en arrive dans le filtre du son : 12,6 dB sans lui et 45,0 dB avec lui. Impossible, maintenant, de ne pas remarquer qu’il manque.",
+        "picture": "Ce qui compte n’est donc pas que le bruit soit fort, mais qu’il le soit là où se trouve le son. Et un silence entre les deux dérange : dans une expérience de 1972, un bruit passait d’une intensité à l’autre, trois en tout, et le plus faible semblait continuer sans cesse. Avec 50 ms de silence entre les sons, l’impression n’apparaissait pas."
+      },
+      "model": {
+        "intro": "La page pose une question qui se calcule : si le son avait continué, le bruit l’aurait-il caché ? L’oreille décompose les sons comme avec de nombreux filtres. On calcule avec celui qui est centré sur le son.",
+        "filter": "Voici la part d’un son de fréquence f que le filtre laisse passer : tout au son lui-même, vite moins à côté.",
+        "filter_numbers": "À 1000 Hz, le filtre est large d’environ 133 Hz (formule de Glasberg et Moore, 1990), et p vaut environ 30.",
+        "passed": "Du bruit entre f₁ et f₂, il passe autant que si le filtre laissait passer B hertz en entier et rien du reste.",
+        "limit": "Un son peut être au plus aussi fort pour que le bruit le cache : sa puissance vaut alors K fois celle du bruit dans le filtre. S’y ajoute ce qu’on n’entend pas non plus dans le silence. Que les deux s’additionnent est une hypothèse de cette page.",
+        "limit_numbers": "K = 0,4, c’est 4 dB sous le bruit dans le filtre. Le bruit du début, 70 dB sur une octave autour de 1000 Hz, cache ainsi des sons jusqu’à 58,8 dB. Le son de 45 dB est 13,8 dB en dessous. Réparti sur trois octaves, le même bruit cache 5,4 dB de moins.",
+        "louder": "Voici de combien le niveau augmente dans le filtre si le son continue pendant le bruit. S’il est tout juste caché, c’est 1,5 dB ; en dessous, moins.",
+        "warren": "Qu’on entende ce qui pourrait être caché, Warren, Obusek et Ackroff l’ont mesuré en 1972. Mais le son ne pouvait pas être tout à fait aussi fort : à 1000 Hz et avec un bruit étroit, la limite était environ 10 dB sous ce que le bruit cachait (lu sur leur figure, moyenne de six personnes). La page ne reprend que cet écart ; dans d’autres expériences, il était plus grand ou plus petit. Les niveaux de la figure, eux, se comptent à partir d’un seuil d’audition mesuré en alternance avec le bruit plus fort et ne se comparent pas aux dB de la page.",
+        "notch": "Quand leur bruit avait un trou juste au niveau du son, de 700 à 1400 Hz, l’impression s’y effondrait. Ce qui compte, c’est donc que le bruit excite les mêmes endroits de l’oreille que le son.",
+        "time": "La formule ne connaît pas le temps. En 1978, Verschuure a trouvé l’impression nette quand le son et le bruit durent chacun de 50 à 250 ms ; au-delà, elle devient moins claire. Sur cette page, le son entre deux trous dure 250 ms. Warren travaillait avec 300 ms. Quand il fallait compléter un bruit étroit derrière un bruit large, 8 personnes sur 15 l’entendaient continuer même pendant 20 secondes.",
+        "to_masking": "Ce qu’un son cache à côté de lui, et comment les fichiers de musique s’en servent :",
+        "to_cochlea": "D’où viennent les filtres de l’oreille :"
+      },
+      "computed": {
+        "closed": "Une formule fermée, sans pas de temps : l’intégrale sur le filtre se résout à la main.",
+        "rest": "R est ce que le filtre laisse encore passer au-delà de la fréquence f, de chaque côté du son séparément. Cela vaut quand le son est à l’intérieur du bruit ; quand il est à côté, il reste la différence des deux bords (déduit).",
+        "rule": "Ensuite, la page décide : si le son est plus fort que la limite, on entend le trou. S’il est au moins 10 dB en dessous, on l’entend continuer. Entre les deux, elle dit : incertain.",
+        "sound": "Le bruit du haut-parleur se compose de 160 sons à des hauteurs tirées au hasard dans sa bande. En dehors, il reste donc silencieux. Le son et le bruit se relaient en 5 ms.",
+        "left_out": "Laissés de côté : dans l’oreille réelle, des sons graves et forts en cachent aussi de bien plus aigus ; le filtre s’élargit avec l’intensité ; les gens entendent différemment ; et ce que fait le cerveau. Le modèle dit seulement quand il pourrait se laisser tromper."
+      },
+      "symbols": {
+        "W": "part qui passe",
+        "f": "fréquence",
+        "f0": "fréquence du son, 1000 Hz",
+        "g": "distance au son en part de sa fréquence",
+        "p": "raideur du filtre",
+        "b": "largeur du filtre au son",
+        "B": "largeur du bruit qui passe",
+        "edges": "fréquence la plus basse et la plus haute du bruit",
+        "Lmax": "son le plus fort que le remplissage cache",
+        "T": "seuil d’audition dans le silence",
+        "K": "puissance du son divisée par celle du bruit dans le filtre quand il est tout juste caché : 0,4",
+        "N": "niveau de tout le bruit",
+        "Delta": "hausse du niveau dans le filtre due au son",
+        "L": "niveau du son",
+        "R": "ce que le filtre laisse passer au-delà de f"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tonethroughnoise": {
+          "silence": {
+            "title": "Dans le silence : 3,37 dB",
+            "setting": "Le trou est silencieux.",
+            "reads": "Painter et Spanias donnent la formule du seuil d’audition dans le silence ; à 1 kHz.",
+            "why": "Vérifie que sans bruit, seuls restent cachés les sons qu’on n’entend de toute façon pas."
+          },
+          "hirsh": {
+            "title": "Face à trois personnes : 61,16 dB",
+            "setting": "Bruit de 80 dB sur trois octaves autour de 1000 Hz.",
+            "reads": "Hirsh, 1948 : dans un bruit blanc de 59,1 dB par hertz, un son de 1000 Hz s’entendait à partir de 74,2 dB, soit 15,1 dB au-dessus.",
+            "why": "Vérifie la limite sur une mesure. Trois personnes face à une règle pour tous : la page est environ 2 dB plus haut."
+          },
+          "wide": {
+            "title": "Bruit large : 63,31 dB",
+            "setting": "Bruit de 80 dB sur trois octaves autour de 1000 Hz.",
+            "reads": "La limite est un rapport fixe au bruit dans le filtre, 0,4 d’après Scharf ; le filtre est large de 24,7 · (4,37 · f + 1) Hz, f en kHz.",
+            "why": "Vérifie la limite quand le bruit remplit tout le filtre.",
+            "step": "80 dB répartis sur 2475 Hz font 46,06 dB par hertz. Le filtre de 132,6 Hz ajoute 21,23 dB, le rapport 0,4 retire 3,98 dB."
+          },
+          "page": {
+            "title": "La page au début : 58,75 dB",
+            "setting": "Bruit de 70 dB sur une octave autour de 1000 Hz.",
+            "reads": "La courbe du filtre (1 + p·g)·e^(−p·g) avec p = 4f/ERB ; le seuil est l’intégrale du bruit multiplié par le filtre.",
+            "why": "Vérifie la formule fermée de la page.",
+            "step": "La courbe du filtre est additionnée de 707 à 1414 Hz en 20 000 bandes au lieu d’être intégrée. Fois le bruit par hertz, fois 0,4, plus le seuil dans le silence."
+          },
+          "above": {
+            "title": "Une octave trop haut : 8,62 dB",
+            "setting": "Le même bruit autour de 2000 Hz.",
+            "reads": "La même courbe du filtre, le même rapport 0,4 et le seuil dans le silence.",
+            "why": "Vérifie qu’un bruit à côté du son ne cache presque rien.",
+            "step": "Le son est sous le bruit : seul un côté du filtre compte, de 1414 à 2828 Hz. Il passe 0,0018 Hz. Cela donne 7,1 dB, et avec le seuil dans le silence 8,62 dB."
+          },
+          "louder": {
+            "title": "Tout juste caché : 1,46 dB",
+            "setting": "Le son exactement aussi fort que le bruit de la page peut encore le cacher.",
+            "reads": "Scharf, 1970, d’après un cours de la New York University : rapport d’environ 0,4.",
+            "why": "Vérifie le peu que l’oreille pourrait remarquer du son caché.",
+            "step": "Au bruit dans le filtre, puissance 1, s’ajoute le son avec la puissance 0,4. Le rapport 1,4 fait 1,46 dB."
+          }
+        }
+      },
+      "symbols": {
+        "tonethroughnoise_Lmax": "son le plus fort que le remplissage cache",
+        "tonethroughnoise_T": "seuil d’audition dans le silence",
+        "tonethroughnoise_N": "niveau de tout le bruit",
+        "tonethroughnoise_edges": "fréquence la plus basse et la plus haute du bruit",
+        "tonethroughnoise_B": "largeur du bruit qui passe",
+        "tonethroughnoise_b": "largeur du filtre au son",
+        "tonethroughnoise_R": "ce que le filtre laisse passer au-delà de f",
+        "tonethroughnoise_p": "raideur du filtre",
+        "tonethroughnoise_g": "distance au son en part de sa fréquence",
+        "tonethroughnoise_Delta": "hausse du niveau dans le filtre due au son"
+      }
+    }
+  }
+}

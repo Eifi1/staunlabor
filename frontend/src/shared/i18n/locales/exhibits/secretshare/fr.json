@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "secretshare": {
+      "at": {
+        "safe": "Un coffre ne s’ouvre qu’avec son numéro. Personne ne doit le connaître seul, et pourtant l’absence d’un malade ne doit pas gêner. Chacune des cinq personnes reçoit donc un nombre à elle, sa part. Trois parts quelconques donnent le numéro du coffre ; deux n’en disent rien.",
+        "play": "Choisissez qui est là avec sa part et faites essayer tous les numéros : lequel s’accorde avec les parts ? Faites ensuite venir une troisième personne. Puis calculez la même chose sans les restes.",
+        "small": "Les vrais secrets, comme la clé d’un gestionnaire de mots de passe, sont bien plus grands. Ici, les nombres sont assez petits pour qu’on puisse tous les essayer : une démonstration, pas pour de vrais secrets."
+      },
+      "view_safe": "Une courbe qui va du coffre aux parts des personnes ; dessous, les cinq personnes et une bande avec les numéros encore possibles",
+      "view_locks": "Un tableau : une ligne par personne, une colonne par cadenas, remplie là où la personne a une clé",
+      "view_fan": "Neuf courbes passent par les deux mêmes points et partent du coffre à neuf hauteurs différentes",
+      "scene": {
+        "share": "part",
+        "safe": "coffre",
+        "locks": "cadenas",
+        "person": "personne"
+      },
+      "play": {
+        "title": "Qui est là, et que savent-ils ?",
+        "hint": "Démarrer essaie un numéro après l’autre : y a-t-il une courbe qui commence là et passe par les parts ? « Redistribuer » tire au sort une autre courbe pour le même numéro, et chacun reçoit une nouvelle part.",
+        "deal": "Redistribuer",
+        "people": "Présents avec leur part",
+        "person": "Personne {{person}}",
+        "caption_remainders": "À gauche, au-dessus du coffre, la courbe commence au numéro essayé ; les points sont les parts. Le haut et le bas se rejoignent comme sur un rouleau ; entre les personnes, la ligne ne fait que guider l’œil. Bande : les numéros encore possibles.",
+        "caption_plain": "À gauche, au-dessus du coffre, la courbe commence au numéro essayé ; les points sont les parts. En tirets : une telle courbe n’a certainement pas été tirée. Bande : les numéros encore possibles.",
+        "guess": "Numéro essayé",
+        "guess_hint": "Un numéro qui pourrait être le bon. La courbe dessinée commence là et passe par les deux premières parts ; s’il y en a moins, c’est la plus droite.",
+        "secret": "Numéro du coffre",
+        "secret_hint": "Le secret. Vous le distribuez ; les personnes ne connaissent que leurs parts.",
+        "reckoning": "Calcul",
+        "reckonings": {
+          "remainders": "avec les restes",
+          "plain": "sans les restes"
+        },
+        "size": "Numéros du coffre",
+        "size_to": "0 à {{last}}",
+        "possible_tile": "Encore possibles",
+        "gone_tile": "Éliminés",
+        "largest_tile": "Plus grande part",
+        "status": {
+          "trying": "Les numéros sont essayés l’un après l’autre.",
+          "open": "Une seule courbe passe par tous ces points, et elle commence à {{secret}} : le coffre est ouvert.",
+          "miss": "La courbe partie de {{guess}} touche les deux premiers points et manque le reste. Un seul numéro s’accorde avec tous.",
+          "nobody": "Il n’y a personne. Les {{all}} numéros sont possibles.",
+          "one": "De {{guess}} aussi, une courbe passe par ce point. Les {{all}} numéros restent possibles, tous autant les uns que les autres.",
+          "two": "De {{guess}} aussi, exactement une courbe passe par les deux points. Les {{all}} numéros restent possibles, tous autant les uns que les autres.",
+          "only": "Sans les restes, ce qui devait rester secret est déjà révélé ici : un seul numéro est encore possible.",
+          "out": "{{guess}} est éliminé : aucune courbe à nombres entiers de 0 à {{last}} ne s’accorde avec lui. Sur {{all}} numéros, il en reste {{left}}.",
+          "all": "{{guess}} est possible, et aucun numéro n’est encore éliminé. Mais ils ne sont plus tous aussi probables.",
+          "left": "{{guess}} est possible, mais sur {{all}} numéros il n’en reste que {{left}}. Il y a trop peu de personnes pour ouvrir le coffre, et pourtant elles savent déjà quelque chose."
+        }
+      },
+      "locks": {
+        "title": "La même chose avec des cadenas",
+        "hint": "Une armoire à nombreux cadenas en est capable aussi : elle ne s’ouvre que si assez de personnes sont là avec leurs clés. Comptez ce qu’il faut.",
+        "caption": "Chaque colonne est un cadenas, chaque ligne une personne ; rempli veut dire qu’elle a la clé. À chaque groupe auquel il manque une personne, il manque exactement une clé.",
+        "people": "Personnes",
+        "needed": "Combien l’ouvrent",
+        "needed_hint": "Combien de personnes doivent être là, peu importe lesquelles.",
+        "locks_tile": "Cadenas",
+        "keys_tile": "Clés par personne",
+        "shares_tile": "Parts par personne"
+      },
+      "model": {
+        "intro": "Adi Shamir a décrit ce procédé en 1979. Les personnes s’appellent 1 à 5 et se tiennent en ligne ; le coffre est à 0. Une courbe qui commence au numéro secret passe au-dessus de toutes, et chacune reçoit la hauteur de la courbe à sa place.",
+        "share": "La part de la personne x : le numéro S, plus deux nombres tirés au sort, l’un multiplié par x, l’autre par x · x, et de tout cela le reste de la division par le nombre premier p. Avec 71 et 18 et p = 101, 37 donne les parts 25, 49, 8, 3 et 34.",
+        "open": "Trois points fixent une telle courbe. Cette formule en calcule directement le départ à partir de trois places et de trois parts. Une fraction veut dire ici : multiplié par le nombre qui remplace la division quand on calcule avec les restes.",
+        "two": "Et avec deux ? Pour chaque courbe par deux points, il y en a d’autres par les mêmes points : une pour chaque nombre c. Au coffre, elles s’écartent de c · x₁ · x₂. Quand c va de 0 à p − 1, chacun des p numéros sort, avec les restes, exactement une fois. C’est pourquoi deux parts ne disent rien.",
+        "plain": "Sans les restes, c doit être un nombre entier, et les numéros possibles s’écartent de x₁ · x₂. Les personnes 2 et 4 révèlent ainsi que seul un numéro sur huit convient : 12 sur 101. La personne 2 révèle à elle seule si le numéro est pair.",
+        "locks": "Avec des cadenas : chaque groupe de k − 1 personnes doit être arrêté par un cadenas dont toutes les autres ont la clé. Pour trois sur cinq, cela fait 10 cadenas et 6 clés par personne. L’article de Shamir commence par six sur onze : 462 cadenas et 252 clés par personne.",
+        "to_padlock": "Un cadenas fait de nombres que chacun peut fermer et qu’une seule personne peut ouvrir :",
+        "to_keys": "Comment deux personnes conviennent d’un secret quand tout le monde écoute :"
+      },
+      "symbols": {
+        "y": "part de la personne x",
+        "x": "place de la personne, de 1 à 5",
+        "S": "numéro du coffre",
+        "a": "deux nombres entiers de 0 à p − 1, tirés au sort",
+        "p": "un nombre premier plus grand que tout numéro : 101 ou 1613",
+        "mod": "le reste de la division par p",
+        "xs": "places des trois personnes",
+        "ys": "leurs parts",
+        "S2": "un autre numéro qui s’accorde tout aussi bien",
+        "c": "un nombre entier de 0 à p − 1",
+        "xs2": "places des deux personnes",
+        "N": "nombre de cadenas",
+        "K": "clés par personne",
+        "n": "personnes",
+        "k": "combien doivent être là",
+        "binom": "de combien de façons on peut choisir k parmi n",
+        "b": "le nombre par lequel on divise, qui n’est pas un multiple de p"
+      },
+      "computed": {
+        "way": "Tous les nombres sont entiers, et après chaque étape seul compte le reste de la division par p. Comme p est premier, toute division tombe juste, sauf par 0.",
+        "divide": "Au lieu de diviser par b, on multiplie par le nombre qui, avec b, laisse le reste 1. Un théorème de Fermat le donne : b à la puissance p − 2. Avec p = 101, un tiers vaut 34, car 3 · 34 = 102.",
+        "example": "À la main pour les personnes 2, 4 et 5 : les trois fractions de la formule sont 10/3, −5 et 8/3, soit avec les restes 37, 96 et 70. 37 · 49 + 96 · 3 + 70 · 34 = 4481, et la division par 101 laisse le reste 37.",
+        "count": "Pour la bande, chaque numéro est examiné à part : y a-t-il une courbe qui commence là, passe par toutes les parts et a pu être tirée ? Sans les restes, cette page suppose qu’on tire là aussi des nombres de 0 à p − 1 et que tout le monde le sait.",
+        "left_out": "Ce qui manque : une protection contre les fausses parts. Si la personne 5 dit ici 35 au lieu de 34, on obtient le numéro 6 au lieu de 37, et à trois on remarque seulement que le coffre reste fermé. De plus, le numéro se trouve entier en un seul lieu une fois quand on le distribue et une fois quand on le recompose. Et les courbes sont tirées ici comme il suffit pour une démonstration."
+      },
+      "sweet": {
+        "fan": "Par deux points passent autant de ces courbes qu’on veut, et au coffre elles arrivent à toutes les hauteurs. Qui connaît deux points peut donc imaginer une courbe pour chaque numéro. Le troisième point n’est que sur une seule.",
+        "caption": "Les points pleins sont connus. Des courbes parties de toutes les hauteurs y passent ; on en montre neuf. Le point ouvert de la personne 5 désigne celle qui part de 37. Une courbe plus plate qu’en haut, pour que tout tienne dans l’image.",
+        "roll": "Pour qu’aucun numéro ne soit vraiment favorisé, on calcule avec les restes. Les nombres sont alors comme sur un rouleau : après 100 revient 0. À chacun des 101 numéros correspondent autant de courbes, et deux personnes en savent aussi peu que quelqu’un sans aucune part.",
+        "use": "Shamir l’a proposé pour des entreprises où il faut trois signatures : trois parts quelconques suffisent, et qui doit peser plus en reçoit plusieurs. Aujourd’hui, on partage ainsi par exemple la clé d’un gestionnaire de mots de passe."
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretshare": {
+          "share": {
+            "title": "La part 329",
+            "setting": "Numéro 1234, p = 1613, avec les restes ; la personne 2 est là.",
+            "reads": "La part de la personne 2 dans l’exemple de la Wikipédia anglaise.",
+            "why": "Vérifie la distribution avec les restes."
+          },
+          "back": {
+            "title": "Trois parts donnent 1234",
+            "setting": "Le même numéro sans les restes ; les personnes 2, 4 et 5 sont là.",
+            "reads": "Le numéro que donnent trois parts.",
+            "why": "Vérifie la recomposition sur les trois points 1942, 3402 et 4414 de Wikipédia."
+          },
+          "every": {
+            "title": "Deux ne savent rien : 101 sur 101",
+            "setting": "Numéro 37, p = 101, avec les restes ; les personnes 2 et 4 sont là.",
+            "reads": "Combien de numéros restent possibles après deux parts.",
+            "why": "Vérifie l’énoncé de Shamir : pour chaque numéro de 0 à p − 1, il y a exactement une courbe par les points connus."
+          },
+          "even": {
+            "title": "Sans les restes : que des numéros pairs",
+            "setting": "Numéro 1234 sans les restes ; seule la personne 2 est là.",
+            "reads": "Combien des 1613 numéros restent possibles après une part.",
+            "why": "Vérifie la fuite que décrit Wikipédia : une seule part révèle que le numéro est pair.",
+            "step": "S = 1942 − 2a₁ − 4a₂ est toujours pair. Déjà avec a₂ = 0 et a₁ de 165 à 971, chaque nombre pair de 0 à 1612 apparaît ; cela fait 807."
+          },
+          "twelve": {
+            "title": "Sans les restes : 12 sur 101",
+            "setting": "Numéro 37, p = 101, sans les restes ; les personnes 2 et 4 sont là.",
+            "reads": "Combien de numéros restent possibles après deux parts.",
+            "why": "Vérifie le décompte de la page en parcourant chaque paire a₁, a₂ de 0 à 100.",
+            "step": "Les parts sont 251 et 609. On compte les numéros qui satisfont aux deux équations avec les mêmes a₁ et a₂ : 5, 13, 21 et ainsi de suite jusqu’à 93, toujours 2 · 4 = 8 plus loin."
+          },
+          "locks": {
+            "title": "462 cadenas",
+            "setting": "Onze personnes, dont six ouvrent l’armoire.",
+            "reads": "Le nombre de cadenas au début de l’article de Shamir.",
+            "why": "Vérifie le décompte des groupes auxquels une clé doit manquer."
+          }
+        }
+      },
+      "symbols": {
+        "secretshare_y": "part de la personne x",
+        "secretshare_x": "place de la personne",
+        "secretshare_S": "numéro du coffre",
+        "secretshare_ys": "parts des personnes 2, 4 et 5",
+        "secretshare_N": "numéros encore possibles",
+        "secretshare_p": "nombre premier, ici 101",
+        "secretshare_a": "les deux nombres tirés, entiers et de 0 à p − 1",
+        "secretshare_locks": "cadenas : autant de groupes de cinq parmi onze"
+      }
+    }
+  }
+}

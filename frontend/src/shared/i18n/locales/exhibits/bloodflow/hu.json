@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "bloodflow": {
+      "at": {
+        "probe": "Egy szonda ultrahangot küld egy érbe, olyan hangot, amelyet senki sem hall. A vér egy kis részét visszaveri. Mivel mozog, ez a visszhang kicsit magasabb a szonda hangjánál, vagy mélyebb, ha a vér távolodik.",
+        "you": "Itt Ön tartja a szondát. Beállítja a szögét, a vér sebességét és a szonda hangját. Ha bekapcsolja a hangot, a szív ütemében hallja a különbséget."
+      },
+      "view_scene": "Fent az ér a folyó vérrel és a szonda a maga szögében, lent a visszhang és a szonda közti különbség egy szívverés alatt",
+      "view_trick": "A sebesség hibája a szög függvényében, ha a szöget 5°-kal túl nagynak veszik: 60°-ig mérsékelt, aztán meredeken nő",
+      "scene": {
+        "angle": "Szög {{deg}}°",
+        "probe": "Szonda",
+        "flow": "A vér jobbra folyik, most {{v}} cm/s-mal",
+        "difference": "Visszhang mínusz a szonda hangja, a leolvasás szerint, kHz",
+        "time": "idő a szívverésben, s"
+      },
+      "chart": {
+        "off": "a sebesség ennyivel több, %",
+        "angle": "valódi szög"
+      },
+      "play": {
+        "title": "Tartsa a szondát az érhez",
+        "hint": "Állítsa a szöget 90°-ra, majd 45°-ra. Egyszer eltűnik a különbség, egyszer a görbe csúcsa átugrik a másik oldalra.",
+        "caption": "Színes: amit a készülék leolvas. Vékony: a valódi különbség, ameddig a képbe fér. Szaggatott: plusz és mínusz a fél impulzusszám; a készülék csak a kettő között tud olvasni. A vérsejtek túl nagyok és túl lassúak a rajzon.",
+        "angle_deg": "Szög a véráramhoz",
+        "angle_deg_hint": "0°-nál a vér egyenesen a szonda felé folyik, 90°-nál keresztben, 180°-nál egyenesen távolodik.",
+        "peak_cm_s": "A vér sebessége, csúcs",
+        "peak_cm_s_hint": "72 cm/s volt az átlag 50 egészséges férfi bal nyaki verőerében. A vér itt a leglassabb pillanatban mindig a csúcs 29 %-ával folyik.",
+        "mhz": "A szonda hangja",
+        "mhz_hint": "Másodpercenként millió rezgésben. Magasabb hangnál nagyobb a különbség, és kisebb a még leolvasható sebesség.",
+        "pulses_khz": "Impulzusszám",
+        "pulses_khz_hint": "Ezer impulzus másodpercenként. Több impulzussal a készülék gyorsabb vért is leolvas, de egyértelműen csak kisebb mélységből.",
+        "volume": "Hangerő",
+        "sound_hint": "A különbség hangként, olyan magasan, ahogy a készülék leolvassa. Egy érben nem minden vér folyik egyforma gyorsan. Ott sípolás helyett sistereg.",
+        "shift": "Különbség a csúcson",
+        "read": "A készülék leolvassa",
+        "speed": "Ebből a sebesség",
+        "limit": "Legnagyobb olvasható sebesség",
+        "depth": "Egyértelmű eddig a mélységig",
+        "off": "Hiba, ha a szög 5°-kal nagyobb",
+        "off_none": "90°-hoz ilyen közel nem mondható meg",
+        "across": "keresztben nincs mit leolvasni",
+        "status": {
+          "silent": "A visszhang gyakorlatilag ugyanolyan magas, mint a szonda hangja. Nincs hallható hang, pedig a vér folyik.",
+          "toward": "A csúcson a visszhang {{hz}} Hz-cel magasabb a szonda hangjánál. A szöggel ebből {{speed}} cm/s sebesség adódik.",
+          "away": "A csúcson a visszhang {{hz}} Hz-cel mélyebb a szonda hangjánál: a vér távolodik tőle, {{speed}} cm/s-mal.",
+          "backwards": "A csúcson a különbség {{hz}} Hz, több, mint a fél impulzusszám, {{limit}} Hz. A készülék {{read}} cm/s-ot olvas le {{speed}} helyett: a vér mintha visszafelé folyna.",
+          "slower": "A csúcson a különbség {{hz}} Hz, több, mint a fél impulzusszám, {{limit}} Hz. A készülék {{read}} cm/s-ot olvas le {{speed}} helyett, túl keveset."
+        }
+      },
+      "sweet": {
+        "trick": "A visszhang alig magasabb a szonda hangjánál: az oldal kezdeti értékeivel 5 000 000 Hz-ből a szívverés csúcsán 5 002 338 Hz lesz. Ilyen pontosan nehéz egy hangot megmérni. Ezért a visszhangot összekeverik a kibocsátott hanggal. A kettő együtt másodpercenként 2338-szor erősödik és halkul, és ez már hallható hang.",
+        "speed": "A vér sebessége a mért különbségből. A szonda hangját a készülék ismeri, a szöget meg kell adni neki.",
+        "angle": "Sok múlik a szögön. 90°-nál a különbség eltűnik, bármilyen gyorsan folyik is a vér. És minél közelebb kerülünk ehhez a szöghöz, annál drágább a tévedés. Aki 5°-kal túl nagynak veszi a szöget, 30°-nál 6 %-kal olvas le többet, 60°-nál 18 %-kal, 80°-nál pedig majdnem a kétszeresét. Egy szakmai áttekintés ezért 60° alatti szöget kér.",
+        "caption": "Mennyivel jön ki nagyobb sebesség, ha a szöget 5°-kal túl nagynak vesszük."
+      },
+      "model": {
+        "intro": "A hang kétszer tolódik el. Ha a vér a szonda felé folyik, másodpercenként több hullámmal találkozik, mint amennyit a szonda kibocsát. És miközben visszaveri őket, tovább folyik, és még egyszer összetorlasztja őket. Mindkétszer majdnem ugyanannyival, ezért áll a képletben kettes.",
+        "shift": "Ennyivel magasabb a visszhang a szonda hangjánál; a mínusz mélyebbet jelent. A sebességnek csak a szonda felé mutató része számít.",
+        "angle": "Hogy ez hallható, az a nagyságokon múlik. A vér 0,72 m/s-mal folyik, a hang 1540 m/s-mal terjed, a szonda pedig másodpercenként ötmilliót rezeg. 60°-nál ez a szívverés csúcsán 2338 Hz, a leglassabb pillanatban 682 Hz, mindkettő jócskán a hallható tartományban.",
+        "pulses": "Hogy a készülék tudja, milyen mélyről jön a visszhang, impulzusokat küld, és vár. A különbségről így impulzusonként csak egyszer tud meg valamit. A következő impulzusig a különbség rezgése legfeljebb fél fordulatot tehet meg. Különben nem lehet megmondani, előre vagy hátra haladt-e.",
+        "read": "Amit a készülék leolvas: a valódi különbség, annyi egész impulzusszámmal eltolva, hogy a két határ közé essen.",
+        "wheel": "Az oldal elején a határ 3000 Hz. Ha a szondát 60°-ról 45°-ra döntjük, a különbség a csúcson 3306 Hz-re nő. A leolvasott érték −2694 Hz, és az előre folyó 72 cm/s-ból visszafelé folyó 59 cm/s lesz. Csak a csúcs ugrik át; ahol a vér lassabban folyik, a görbe helyes.",
+        "depth": "Több impulzus segít, de nem korlátlanul: a visszhangnak vissza kell érnie, mielőtt a következő impulzus elindul. Másodpercenként 6000 impulzusnál ez 12,8 cm mélységig teljesül, 8000-nél már csak 9,6 cm-ig.",
+        "fastest": "A leggyorsabb vér, amelyet a készülék még helyesen olvas le. A szonda mélyebb hangja is segít: pontosan szemből, 0°-nál a 72 cm/s 5 MHz-cel még 8000 impulzusnál is hibás, 4 MHz-cel helyes.",
+        "cells": "A visszhang a vörösvérsejtekről jön. Shigeo Satomura, aki Japánban Ziro Kanekóval az első ilyen készüléket építette, a zajt még a vér örvényeinek tulajdonította. Csak Kanemasa Kato tisztázta Oszakában, hogy a különböző sebességgel mozgó vérsejtektől ered.",
+        "to_doppler": "Ugyanez a hatás egy dudával, és ami a hangnál gyorsabban történik:",
+        "to_ultrasound": "Hogyan lesz ilyen visszhangokból kép:",
+        "to_strobe": "Egy kerék is mintha visszafelé forogna, ha túl ritkán látjuk:"
+      },
+      "computed": {
+        "beat": "A szív itt másodpercenként egyet ver. A sebesség görbéjét ehhez az oldalhoz választottuk, nem mérés. Csak a két vége mért érték, 72 és 21 cm/s: 50 egészséges bangladesi férfi bal közös nyaki verőerének átlagai.",
+        "curve": "A vér sebessége egy verés alatt: 0,12 s alatt a leglassabb értéktől a csúcsig, aztán fokozatosan vissza.",
+        "closed": "Minden más képlet, időlépések nélkül. A különbség képlete közelítés. Itt legfeljebb 0,13 %-kal tér el a pontostól. A hangra mindenütt 1540 m/s érvényes.",
+        "left_out": "Nincs a modellben: a vér a szélén lassabban folyik, mint középen. Egy készülék ezért egyszerre sok hangot hall. Hiányzik az érfal mozgása, a csillapítás, a zaj és a nyaláb szélessége is. Hogy a vér jön-e vagy megy, itt csak a görbe mutatja; a hang mindkét esetben ugyanaz. Az oldal egy mérési módszert magyaráz el, és nem ítél meg egyetlen eret sem."
+      },
+      "symbols": {
+        "shift": "a visszhang és a szonda hangja közti különbség",
+        "read": "a különbség, ahogy a készülék leolvassa",
+        "rate": "impulzusszám: impulzusok másodpercenként",
+        "c": "a hang sebessége a szövetben",
+        "f0": "a szonda hangja",
+        "theta": "a véráram és a szonda felé vezető út közti szög",
+        "v": "a vér sebessége",
+        "d": "a mélység, ahonnan a visszhang jön",
+        "N": "egész szám, amennyivel a különbség eltolódik",
+        "vmax": "a leggyorsabb helyesen leolvasott vér",
+        "vt": "a vér sebessége a t pillanatban",
+        "vs": "a verés legkisebb sebessége",
+        "vp": "sebesség a csúcson",
+        "t": "a verés kezdete óta eltelt idő",
+        "tau": "idő a csúcsig"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bloodflow_shift": "a visszhang és a szonda hangja közti különbség",
+        "bloodflow_read": "a különbség, ahogy a készülék leolvassa",
+        "bloodflow_rate": "impulzusszám: impulzusok másodpercenként",
+        "bloodflow_c": "a hang sebessége a szövetben",
+        "bloodflow_f0": "a szonda hangja",
+        "bloodflow_theta": "a véráram és a szonda felé vezető út közti szög",
+        "bloodflow_v": "a vér sebessége",
+        "bloodflow_d": "a mélység, ahonnan a visszhang jön",
+        "bloodflow_q": "hányad, amennyivel nagyobbnak olvassák a sebességet"
+      },
+      "cases": {
+        "bloodflow": {
+          "echo": {
+            "title": "Egy tankönyv példája: 649 Hz",
+            "setting": "20 cm/s sebességű vér egyenesen a szonda felé, 2,5 MHz-es szonda.",
+            "reads": "Ekkora a különbség, ha a vér egyenesen a szonda felé folyik. Az OpenStax a szövetben 1540 m/s-mal számol, és a visszhang meg a szonda hangja között 649 Hz-es lebegést kap.",
+            "why": "A tankönyv a két eltolódást külön számolja ki. Azt ellenőrzi, helyes-e a képlet kettes szorzója; 0,1 % a megengedett eltérés, mert a forrás kerekít."
+          },
+          "across": {
+            "title": "Keresztben: semmi",
+            "setting": "A szonda pontosan keresztben a véráramra, 90°-nál.",
+            "reads": "A különbség a szög koszinuszával nő, és az 90°-nál nulla. A forrás szerint ilyenkor úgy látszik, mintha az érben semmi sem folyna.",
+            "why": "Azt ellenőrzi, hogy a folyó vér ennél a szögnél eltűnik-e, ahogy a forrás mondja."
+          },
+          "twice": {
+            "title": "Rezgésenként legalább két impulzus",
+            "setting": "Másodpercenként 2000 impulzus, 5 MHz, 60°. A sebességet úgy választottuk, hogy a csúcs épp a határon legyen.",
+            "reads": "A különbség minden rezgését legalább kétszer kell mintavételezni. A forrás 1000 Hz-hez másodpercenként legalább 2000 impulzust ír.",
+            "why": "A készülék határát ellenőrzi a forrás példáján: 1000 Hz-hez másodpercenként legalább 2000 impulzus kell."
+          },
+          "backwards": {
+            "title": "Túl gyors: −2400 Hz 3600 helyett",
+            "setting": "110,88 cm/s sebességű vér 60°-nál és 5 MHz-en, másodpercenként 6000 impulzus.",
+            "reads": "Ami a határon túl van, azt a készülék egy egész impulzusszámmal eltolva olvassa le. A források szerint így mindig a határokon belül jelenik meg.",
+            "why": "Azt ellenőrzi, hogy a túl gyors vér a várt nagysággal és fordított előjellel jelenik-e meg.",
+            "step": "A sebesség képlete 3600 Hz-et ad. A források szerint a különbség egész impulzusszámokkal eltolva, a ±3000 Hz határokon belül jelenik meg. Egy impulzusszámmal kevesebb: 3600 − 6000 = −2400 Hz."
+          },
+          "depth": {
+            "title": "8000 impulzus 9,6 cm mélyre ér",
+            "setting": "Másodpercenként 8000 impulzus, vagyis 125 µs-onként egy.",
+            "reads": "A hang oda-vissza megy, és ehhez 2d/c időre van szüksége. A legnagyobb d mélységből a visszhang éppen a következő impulzus előtt ér vissza.",
+            "why": "Azt ellenőrzi, mibe kerül a több impulzus.",
+            "step": "A forrás a visszhangig eltelt időt adja meg: t = 2d/c. Ez legfeljebb akkora lehet, mint a két impulzus közti szünet. A mélységre rendezve: 1540 m/s · 125 µs / 2 = 9,625 cm."
+          },
+          "angle": {
+            "title": "5° tévedés 60°-nál: 18 %-kal több",
+            "setting": "A szonda 60°-on; a készüléknek 65°-ot adtak meg.",
+            "reads": "A készülék a különbséget a neki megadott szög koszinuszával osztja. Ha a szög 5°-kal túl nagy, a sebességet q hányaddal nagyobbnak olvassa.",
+            "why": "Azt a számot ellenőrzi, amellyel ez az oldal a nagy szögekre figyelmeztet.",
+            "step": "A mért különbség ugyanaz marad, a készülék csak rossz koszinusszal oszt. A forrás képletéből adódik a két sebesség aránya: cos 60° / cos 65° = 1,183."
+          }
+        }
+      }
+    }
+  }
+}

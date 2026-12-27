@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "knucklecrack": {
+      "at": {
+        "finger": "Alguien tira de un dedo y la articulación de su base cruje. Si tira otra vez enseguida, no se oye nada. Solo al cabo de un rato vuelve a crujir; se habla de unos 20 minutos.",
+        "you": "Aquí tira usted de una articulación calculada y mira en su interior. Después espera cuanto quiera y tira otra vez. Si crujir los dedos es bueno o malo no es el tema aquí."
+      },
+      "view_scene": "La articulación del dedo en corte: a la izquierda el hueso de la mano, a la derecha el del dedo, entre ambos el líquido y, tras el crujido, el gas",
+      "view_chart": "El ancho del hueco según la tracción: con un salto la primera vez, después sin él",
+      "view_cameras": "Cuánto dura una sola imagen en cuatro grabaciones, comparado con lo que dura el crujido",
+      "scene": {
+        "crack": "¡Crac!",
+        "pull": "Tracción {{n}} N",
+        "hand": "Mano",
+        "finger": "Dedo",
+        "gap": "Hueco {{mm}} mm"
+      },
+      "chart": {
+        "gap": "hueco en el centro, mm",
+        "first": "primer tirón",
+        "again": "con gas en el hueco",
+        "pull": "tracción, N",
+        "caption": "La primera vez la articulación resiste y luego se abre de golpe. Si aún tiene gas, se abre sin salto. La recta discontinua está dibujada, no calculada."
+      },
+      "cameras": {
+        "mri": "resonancia magnética, una imagen",
+        "crack": "todo el crujido, unos",
+        "xray": "película de rayos X, una imagen",
+        "ultrasound": "ecografía de 2016, una imagen",
+        "needed": "haría falta como máximo",
+        "axis": "milisegundos, diez veces más en cada marca",
+        "fastest": "ecografía de 2014, una imagen"
+      },
+      "play": {
+        "title": "Tire del dedo",
+        "hint": "Tire hasta que cruja. Luego inténtelo otra vez enseguida y averigüe cuánto tiene que esperar.",
+        "caption": "Cuanto más intenso el color del líquido, menor la presión. El gas está dibujado aplastado y llega como mucho al borde del hueco.",
+        "at_once": "Otra vez enseguida",
+        "after": "Tras {{min}} minutos",
+        "pull_n": "Tracción del dedo",
+        "pull_n_hint": "De ella, el líquido soporta en el modelo un 15 %. 10 N son más o menos el peso de un kilogramo.",
+        "minutes": "Tiempo desde el último crujido",
+        "minutes_hint": "Mientras se espera, nadie tira.",
+        "gap_mm": "Hueco en reposo",
+        "gap_mm_hint": "Medido poco antes del crujido: 0,93 mm de media.",
+        "bubble_mm": "Gas del crujido, como bola",
+        "bubble_mm_hint": "El radio. 2,5 mm llenan el espacio que se abre en la articulación.",
+        "dissolved": "Gas ya en el líquido",
+        "dissolved_hint": "Parte de lo que puede absorber. Cuanto más lleno está, más despacio se disuelve la burbuja.",
+        "centre": "Presión en el centro",
+        "centre_gas": "no calculada con gas",
+        "needed": "Se rompe a",
+        "needed_note": "bajo cero desde {{n}} N",
+        "gap": "Hueco ahora",
+        "gas": "Gas ahora, radio",
+        "life": "Gas disuelto tras",
+        "status": {
+          "rest": "Nadie tira y no hay gas en el hueco. La articulación está lista.",
+          "sticks": "{{pull}} N de tracción: el hueco resiste y la presión en el centro baja a {{kpa}} kPa.",
+          "tension": "{{pull}} N de tracción: el líquido está estirado, {{kpa}} kPa en el centro. Todavía aguanta.",
+          "cracks": "Cruje. El líquido se ha roto, el gas llena el hueco, que queda abierto {{mm}} mm.",
+          "gas": "Aún queda gas del último crujido: una bola de {{gas}} mm de radio. Se habrá disuelto en {{wait}} min como máximo.",
+          "opens": "Silencio. Aún hay gas en el hueco, que se abre sin tirones hasta {{mm}} mm. Espere hasta {{wait}} min más."
+        }
+      },
+      "model": {
+        "intro": "En la articulación, la cabeza redonda de un hueso está en la cavidad del otro, con una fina película de líquido articular entre ambos. Al separar los huesos, tendría que entrar líquido en el hueco. Apenas lo consigue, y la presión baja, sobre todo en el centro.",
+        "pressure": "La presión en el centro: la del aire, menos algo que crece con la carga sobre el líquido. Cuanto más estrecho el hueco, más efecto tiene la misma carga.",
+        "tears": "Desde 14,5 N de tracción, la presión en este modelo es menor que cero: el líquido se estira como una cuerda. A −460 kPa hacemos que se rompa. Nadie ha medido ese valor; está elegido para que la articulación cruja a unos 80 N, como se registró en una articulación en 1947. Entonces el hueco se abre de golpe 0,96 mm, la media de diez articulaciones filmadas por resonancia magnética, y el gas que estaba disuelto en el líquido llena la cavidad.",
+        "width": "Un hueco más ancho necesita más tracción: 95 N con 1,4 mm, 107 N con 2 mm. En dedos reales, las articulaciones con más de unos 1,4 mm de separación no se pudieron hacer crujir. El modelo no tiene un límite tan nítido.",
+        "dissolves": "Por qué después hay silencio: mientras hay gas en el hueco, el gas se expande al tirar y el líquido ya no tiene que romperse. La ecuación dice con qué rapidez encoge la burbuja al volver su gas al líquido.",
+        "wait": "Para una bola de dióxido de carbono tan grande como el espacio abierto (2,5 mm de radio) salen 12,8 minutos; si el líquido ya contiene tres décimas partes de lo que admite, 21 minutos. Es el orden de magnitud de los 20 minutos descritos, nada más: en la articulación el gas es plano, lo rodea poco líquido, y un estudio con ecografía halló que la espera puede ser mucho más larga.",
+        "to_pistolshrimp": "Una burbuja que sí estalla al hundirse:",
+        "to_soda": "Cómo sale el gas de un líquido cuando baja la presión:"
+      },
+      "computed": {
+        "numbers": "La cabeza tiene 6,44 mm de radio y la cavidad 11,46 mm; están enfrentadas 45° a cada lado. Las medidas y la fórmula de la presión son del trabajo de Chandran Suja y Barakat (2018), que tomó la fórmula de Unsworth, Dowson y Wright (1971). El líquido soporta un 15 % de la tracción, la estimación aproximada del mismo trabajo.",
+        "whole": "El número A hace que la caída de presión sobre toda la superficie sume exactamente la carga.",
+        "life": "La ecuación de la burbuja tiene solución cerrada; este es el tiempo tras el cual ha desaparecido. Doble radio, cuádruple tiempo.",
+        "sound": "Esta página no calcula el chasquido. Chandran Suja y Barakat lo simularon. Con los números que publican, su fórmula da −388 kPa con una carga de 13 N, y también la presión del gas de su burbuja empezaría bajo cero. Por eso no pudimos reproducir su cálculo.",
+        "left_out": "No están en el modelo: ligamentos y cápsula, la viscosidad del líquido y la rapidez del tirón, la forma plana del gas y sus otros componentes. La difusión y la solubilidad son las del dióxido de carbono en agua a 25 °C, no en líquido articular caliente. Que el gas siga en el hueco también con la articulación relajada, hasta disolverse, es una suposición del modelo."
+      },
+      "sweet": {
+        "birth": "¿Suena cuando nace la cavidad? Así lo interpretaron Kawchuk y sus colegas en 2015 a partir de diez articulaciones filmadas en un aparato de resonancia magnética: la cavidad apareció al crujir y siguió visible mientras se tiraba. Al soltar, solía desaparecer de la imagen; la película no mostró si se disolvió o se desplazó al borde. Pero también escribieron que su trabajo no explica por qué suena tan fuerte.",
+        "collapse": "¿O suena cuando la burbuja vuelve a hundirse enseguida? A favor habla la simulación de Chandran Suja y Barakat de 2018: ya un hundimiento parcial dio un chasquido parecido a sus grabaciones y dejó una pequeña burbuja.",
+        "caption": "Cuánto dura una imagen, comparado con todo el crujido.",
+        "open": "Una película podría decidirlo si fuera bastante rápida. Para distinguir el proceso hacen falta, según un trabajo anterior, al menos 1200 imágenes por segundo. La película de rayos X era demasiado lenta para eso, y una imagen de la de resonancia dura más de treinta veces lo que todo el crujido. Una película ecográfica de la base del pulgar, de 2014, era bastante rápida, con 15 000 imágenes por segundo, pero sus autores no informaron de cuándo se formó la burbuja. Otra más lenta, de 2016, mostró un destello en el hueco solo después del crujido audible, entre 4,3 y 8,6 ms más tarde. Así que la pregunta queda aquí abierta."
+      },
+      "symbols": {
+        "p": "presión en el centro del hueco",
+        "p0": "presión del aire",
+        "w": "carga sobre el líquido, 15 % de la tracción",
+        "h": "ancho del hueco en el centro",
+        "rm": "radio de la cabeza del hueso",
+        "rp": "radio de la cavidad",
+        "eps": "lo cerca que están las superficies: 1 si se tocan",
+        "theta1": "ángulo del centro al borde, 45°",
+        "a": "número con el que el total da la carga",
+        "b": "cuánto más tira el centro que el borde",
+        "r": "radio de la burbuja",
+        "time": "tiempo desde el crujido",
+        "d": "coeficiente de difusión del gas",
+        "lambda": "solubilidad del gas, por la parte aún libre",
+        "t": "tiempo hasta que la burbuja se disuelve",
+        "r0": "radio de la burbuja justo tras el crujido",
+        "nf": "abreviaturas para el centro y el borde",
+        "ab": "abreviaturas"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knucklecrack_p": "presión en el centro del hueco",
+        "knucklecrack_p0": "presión del aire",
+        "knucklecrack_w": "carga sobre el líquido, 15 % de la tracción",
+        "knucklecrack_h": "ancho del hueco en el centro",
+        "knucklecrack_rm": "radio de la cabeza del hueso",
+        "knucklecrack_eps": "lo cerca que están las superficies: 1 si se tocan",
+        "knucklecrack_theta1": "ángulo del centro al borde, 45°",
+        "knucklecrack_a": "número con el que el total da la carga",
+        "knucklecrack_b": "cuánto más tira el centro que el borde",
+        "knucklecrack_r": "radio de la burbuja",
+        "knucklecrack_time": "tiempo desde el crujido",
+        "knucklecrack_d": "coeficiente de difusión del gas",
+        "knucklecrack_lambda": "solubilidad del gas, por la parte aún libre",
+        "knucklecrack_t": "tiempo hasta que la burbuja se disuelve",
+        "knucklecrack_r0": "radio de la burbuja justo tras el crujido",
+        "knucklecrack_dp": "caída de presión respecto al aire",
+        "knucklecrack_theta": "ángulo desde el centro",
+        "knucklecrack_ds": "trozo de superficie en forma de anillo",
+        "knucklecrack_dh": "lo que se abre el hueco"
+      },
+      "cases": {
+        "knucklecrack": {
+          "centre": {
+            "title": "Carga de 13 N: −388 kPa",
+            "setting": "Un hueco de 1,6 mm y 87 N de tracción, de los que el líquido soporta 13 N: el caso del trabajo de 2018.",
+            "reads": "La presión en el centro del hueco.",
+            "why": "Comprueba la fórmula de la presión con las medidas publicadas. El trabajo no da ningún valor, solo que queda muy por debajo de la presión de vapor."
+          },
+          "load": {
+            "title": "Todo junto: 12 N",
+            "setting": "La articulación de la página, 80 N de tracción.",
+            "reads": "La caída de presión, sumada sobre toda la superficie en la dirección de la tracción.",
+            "why": "Descubre un error en el largo número A que en el centro solo no se notaría.",
+            "step": "El líquido soporta el 15 % de la tracción. Esa carga debe salir al sumar la caída de presión sobre la superficie, anillo a anillo."
+          },
+          "jump": {
+            "title": "Se abre a 1,89 mm",
+            "setting": "La articulación de la página, 100 N de tracción.",
+            "reads": "El ancho del hueco tras el crujido.",
+            "why": "El salto está medido, no calculado: la media de diez articulaciones de una persona, con una dispersión de 0,59 mm."
+          },
+          "room": {
+            "title": "Espacio para un radio de 2,5 mm",
+            "setting": "La articulación de la página, una hora después del último crujido.",
+            "reads": "El radio de la bola de gas con el que empieza la página.",
+            "why": "La burbuja no está ajustada a los 20 minutos: sale del salto medido. Se admite un 2 % porque la página redondea 2,46 mm a 2,5 mm.",
+            "step": "El área en que los huesos están enfrentados, por el salto de 0,96 mm, da 62,5 mm³. Una bola de ese volumen tiene 2,46 mm de radio."
+          },
+          "wait": {
+            "title": "Disuelta tras 12,8 min",
+            "setting": "Una bola de dióxido de carbono de 2,5 mm de radio, 5 minutos después del crujido.",
+            "reads": "Todo el tiempo hasta que la burbuja desaparece.",
+            "why": "La página usa una fórmula cerrada; aquí la misma ecuación avanza en pequeños pasos de tiempo.",
+            "step": "En la ecuación de Epstein y Plesset se omite la tensión superficial, y el líquido no contiene gas al principio. Quedan solo la solubilidad y la difusión de las tablas."
+          },
+          "half": {
+            "title": "La mitad de grande: 3,2 min",
+            "setting": "Una bola de 1,25 mm de radio, 2 minutos después del crujido.",
+            "reads": "Todo el tiempo hasta que la burbuja desaparece.",
+            "why": "Comprueba que la espera crece con el cuadrado del radio.",
+            "step": "Si las longitudes se miden en el radio inicial y los tiempos en R₀²/D, la ecuación es igual para toda burbuja. Medio radio significa, pues, un cuarto del tiempo."
+          }
+        }
+      }
+    }
+  }
+}

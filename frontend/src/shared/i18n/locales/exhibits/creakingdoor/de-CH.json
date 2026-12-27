@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "creakingdoor": {
+      "at": {
+        "door": "Öffnen Sie eine alte Tür langsam, so knarrt sie. Stossen Sie sie rasch auf, bleibt sie oft still.",
+        "page": "Hier sehen Sie dasselbe Spiel gross und langsam: Ein Band nimmt eine Kiste mit, eine Feder hält sie zurück. Sie bestimmen, wie schnell das Band läuft."
+      },
+      "view_scene": "Eine Kiste auf einem laufenden Band, mit einer Feder an der Wand links befestigt",
+      "view_pull": "Der Zug der Feder in den letzten acht Sekunden, dazu gestrichelt der Zug, bis zu dem die Kiste haftet",
+      "view_map": "Karte über Tempo und Federhärte: links ruckt die Kiste, rechts gleitet sie, dazwischen ist beides möglich",
+      "view_fault": "Vierhundert Beben einer Reihe von sechzig Kisten: jedes ein senkrechter Strich über die Kisten, die rutschten; die meisten sind winzig, wenige reichen über die halbe Reihe",
+      "play": {
+        "title": "Lassen Sie das Band laufen",
+        "hint": "Die Kiste ruckt. Machen Sie das Band schneller, bis sie gleitet, und dann Schritt für Schritt wieder langsamer: Sie gleitet noch bei Tempi, bei denen sie vorher geruckt hat.",
+        "hold": "Kurz festhalten",
+        "pulls": "So gezogen",
+        "pull_slow": "langsam",
+        "pull_fast": "schnell",
+        "pull_stiff": "harte Feder",
+        "pull_oiled": "geölt",
+        "speed": "Tempo des Bandes",
+        "speed_hint": "Bei der Tür: wie schnell Sie sie öffnen.",
+        "spring": "Härte der Feder",
+        "spring_hint": "Die Kraft in Newton, die sie um einen Meter dehnen würde. Bei der Tür: wie steif Türblatt und Angel sind.",
+        "grip": "Haftreibung",
+        "grip_hint": "Die Reibungszahl im Stillstand. Beim Gleiten strebt sie hier gegen 0.3; stehen beide auf 0.3, haftet nichts besser, als es gleitet.",
+        "mass": "Masse der Kiste",
+        "mass_hint": "Eine schwerere Kiste drückt stärker aufs Band und haftet darum fester.",
+        "caption": "Die Kiste, von der Seite. Solange sie auf dem Band haftet, trägt sie eine andere Farbe.",
+        "pull_caption": "Der Zug der Feder: Er steigt, solange die Kiste haftet, und fällt, wenn sie losreisst.",
+        "map_caption": "Tempo des Bandes und Härte der Feder; der Punkt sind Sie. Im mittleren Feld kommt es darauf an, was die Kiste vorher tat.",
+        "rate": "Rucke je Sekunde",
+        "slide": "Rutscht je Ruck",
+        "most": "Stärkster Zug",
+        "least": "Schwächster Zug",
+        "glide": "Zug beim Gleiten",
+        "from": "Gleitet beständig ab",
+        "until": "Ruckt höchstens bis",
+        "status": {
+          "jerks": "Sie ruckt, etwa {{rate}}-mal in der Sekunde. Gleichmässig gleiten kann sie erst ab {{from}} cm/s.",
+          "waking": "Noch gleitet sie, doch bei diesem Tempo hält das nicht: Sie schaukelt sich auf, nahe an {{from}} cm/s nur langsam, bis sie ruckt.",
+          "both_jerks": "Sie ruckt, etwa {{rate}}-mal in der Sekunde. Bei diesem Tempo könnte sie auch gleiten; über {{until}} cm/s hört das Rucken sicher auf.",
+          "both_glides": "Sie gleitet. Halten Sie sie kurz fest, so ruckt sie bei diesem Tempo weiter; möglich ist das bis {{until}} cm/s.",
+          "glides": "Sie gleitet. Rucken kann sie so nur unter {{until}} cm/s.",
+          "calming": "Das Rucken klingt ab, gleich gleitet sie.",
+          "oiled": "Sie gleitet, und das bei jedem Tempo: Sie haftet nicht besser, als sie rutscht."
+        }
+      },
+      "scene": {
+        "sticks": "haftet",
+        "slides": "rutscht"
+      },
+      "chart": {
+        "hold": "so weit hält das Haften",
+        "now": "jetzt"
+      },
+      "map": {
+        "jerks": "ruckt",
+        "either": "je nachdem",
+        "glides": "gleitet"
+      },
+      "fault": {
+        "blocks": "Kiste",
+        "way": "Weg der Platte",
+        "caption": "400 Beben nacheinander. Jeder Strich reicht über die Kisten, die dabei rutschten; hervorgehoben sind die 16 über mindestens die halbe Reihe."
+      },
+      "model": {
+        "intro": "Ruhende Dinge haften besser, als gleitende gleiten. Das Band trägt die Kiste mit, die Feder spannt sich, bis sie stärker zieht, als das Haften hält. Dann reisst die Kiste los, die Reibung wird auf einmal kleiner, und die Feder reisst sie zurück. Ist die Kiste danach wieder so schnell wie das Band, haftet sie von Neuem.",
+        "motion": "Masse mal Beschleunigung ist die Reibung des Bandes minus der Zug der Feder. Solange die Kiste haftet, sind beide gleich gross.",
+        "friction": "Die Reibung beim Rutschen. Vom Vorsprung des Haftens bleibt beim Losreissen nur ein Teil, und er schwindet, je schneller die Kiste über das Band rutscht. Dafür wächst ein kleiner Widerstand mit dem Tempo. Irgendwo dazwischen ist die Reibung am kleinsten.",
+        "from": "Bei diesem Tempo ist die Reibung am kleinsten, am Anfang bei 7.8 cm/s. Läuft das Band langsamer, bremst mehr Tempo die Kiste weniger: Jede kleine Störung wächst, bis die Kiste ruckt. Läuft es schneller, klingt sie ab. Ist der Wert unter der Wurzel kleiner als 1, gibt es kein solches Tempo.",
+        "until": "Ein Ruck, der schon läuft, hält länger durch: Die Kiste schwingt an der Feder zurück und muss dabei wieder so schnell werden wie das Band. Die Dämpfung nimmt ihr bei jeder Schwingung etwas weg. Am Anfang holt sie das Band bis 22 cm/s ein, bei einer harten Feder von 400 N/m bis 18 cm/s.",
+        "links": "Dasselbe Haften und Losreissen lässt die Kreide quietschen und die Saite klingen:"
+      },
+      "computed": {
+        "box": "Die Kiste folgt ihren Kräften in Schritten von einer Tausendstelsekunde. Wann sie losreisst und wann sie wieder haftet, ergibt sich daraus. Die Grenze des Ruckens findet die Seite, indem sie bei vielen Tempi einen Ruck verfolgt.",
+        "fault": "Die Reihe: Jede Kiste hängt an der Platte und an ihren beiden Nachbarn, und ihre Reibung sinkt mit dem Tempo. Die Platte rückt vor, bis eine Kiste losreisst, und steht dann still, bis alle wieder ruhen. Längen zählen in der Dehnung, bei der eine Kiste allein losreisst.",
+        "assumed": "Die Zahlen der Kiste sind angenommen: Gleitreibung 0.3, ein Restvorsprung von 30 %, der über rund 3 cm/s schwindet, und ein Widerstand von 1.5 kg/s. An einer Türangel gemessen haben wir nichts und dazu auch keine Messung gefunden. Die cm/s dieser Seite gelten also für die Kiste, nicht für Ihre Tür.",
+        "left_out": "Weggelassen: Haftreibung, die mit dem Warten wächst, und das Kriechen vor dem Ruck. In Versuchen mit Papier auf Papier bestimmte dieses Kriechen die Bewegung bei sehr kleinem Tempo; hier fehlt es. Es fehlen auch der Klang der Tür, und bei der Reihe die Tiefe, das Gestein und die Nachbeben."
+      },
+      "sweet": {
+        "why": "In der Angel dreht sich ein Stift in einer Hülse. Öffnen Sie langsam, haftet der Stift einen Moment, während die Tür weitergeht: Sie verspannt sich ein wenig, wie die Feder. Dann reisst er los, springt nach und haftet wieder. Viele kleine Rucke hintereinander hören Sie als Knarren. Öffnen Sie rasch, holt der Stift die Bewegung nicht mehr ein und kann nicht wieder haften: Er gleitet. Öl hilft anders: Es nimmt dem Haften seinen Vorsprung.",
+        "past": "Die Kiste zeigt noch etwas: Zwischen 8 und 22 cm/s entscheidet am Anfang nicht nur das Tempo, sondern auch, was vorher war. Ruckt sie, so kann sie weiterrucken; gleitet sie, so gleitet sie weiter. Ein Stoss oder ein plötzlicher Tempowechsel kann sie vom einen ins andere werfen.",
+        "fault": "Verbinden Sie sechzig Kisten mit Federn zu einer Reihe und hängen Sie alle an eine Platte, die langsam vorrückt, so haben Sie das Modell, mit dem R. Burridge und L. Knopoff 1967 Erdbeben nachstellten. Jede Kiste gehorcht derselben einfachen Regel, und doch gleicht kaum ein Ruck dem anderen: Von 400 Beben bewegten 250 nur eine einzige Kiste, 16 mindestens die halbe Reihe. Die zehn grössten machten 41 % der ganzen Bewegung aus.",
+        "quakes": "Auch in der Erde haften die Seiten einer Verwerfung, bis sie losreissen, und auch dort sind kleine Beben viel häufiger als grosse. In der Reihe folgten zwei grosse Beben einmal nach 0.23 Einheiten Weg aufeinander, einmal erst nach 1.38. Ein wirkliches Beben sagt das Modell nicht voraus. Wie man den Ort eines Bebens findet:"
+      },
+      "symbols": {
+        "m": "Masse der Kiste",
+        "a": "Beschleunigung der Kiste",
+        "R": "Reibung des Bandes an der Kiste",
+        "k": "Härte der Feder",
+        "x": "Dehnung der Feder",
+        "w": "Tempo, mit dem die Kiste über das Band rutscht",
+        "N": "Gewichtskraft der Kiste, Masse mal 9.81 m/s²",
+        "mus": "Reibungszahl beim Haften",
+        "muk": "Reibungszahl bei raschem Gleiten, hier 0.3",
+        "s": "Anteil, der vom Vorsprung des Haftens beim Losreissen bleibt, hier 0.3",
+        "w0": "Tempo, über das dieser Rest auf die Hälfte sinkt, hier 0.03 m/s",
+        "c": "Widerstand, der mit dem Tempo wächst, hier 1.5 kg/s",
+        "wstar": "Tempo der kleinsten Reibung",
+        "u": "Weg der Kiste Nummer i",
+        "udd": "ihre Beschleunigung",
+        "D": "Weg der Platte",
+        "phi": "Reibung, die mit dem Tempo sinkt; beim Haften höchstens 1",
+        "l2": "Härte der Federn zwischen Nachbarn, gemessen an der zur Platte, hier 4"
+      }
+    },
+    "checks": {
+      "cases": {
+        "creakingdoor": {
+          "limit": {
+            "title": "Über 23 cm/s endet das Rucken",
+            "setting": "Wie am Anfang: 60 N/m, 1 kg, Haftreibung 0.5.",
+            "reads": "F.-J. Elmer (Universität Basel): Über einer kritischen Geschwindigkeit verschwindet das Haften und Rutschen. Das Quietschen einer Tür lasse sich vermeiden, indem man sie schneller bewege.",
+            "why": "Vergleicht die obere Grenze der Karte mit Elmers Formel. Sie ist eine Näherung für schwache Dämpfung; genau gerechnet käme seine Reibung hier nur auf 17.7 cm/s. Die Reibung der Seite fällt beim Losreissen weniger stark, und das hebt die Grenze auf 22.3. Die Nähe zu 23.0 ist darum zum Teil Zufall."
+          },
+          "hold": {
+            "title": "Losgerissen wird bei 4.9 N",
+            "setting": "Dieselbe Kiste auf einem Band mit nur 2 cm/s.",
+            "reads": "Elmer: Bei verschwindendem Tempo ist die grösste Dehnung der Feder die Haftkraft geteilt durch die Federhärte.",
+            "why": "Prüft, dass die Kiste genau dann losreisst, wenn die Feder stärker zieht, als das Haften hält. Sie wird danach noch ein kleines Stück mitgenommen, darum 4.91 N."
+          },
+          "oiled": {
+            "title": "Ohne Vorsprung des Haftens kein Ruck",
+            "setting": "Haftreibung 0.3, gleich wie beim Gleiten; das Band läuft mit 5 cm/s.",
+            "reads": "Elmer: Haften und Rutschen im Wechsel verlangt, dass die Gleitreibung kleiner ist als die Haftreibung.",
+            "why": "Prüft, dass das Rucken aus dem Unterschied kommt und nicht aus der Rechnung: In 1000 Ablesungen nach dem Losreissen haftet die Kiste nie."
+          },
+          "least": {
+            "title": "Beständig gleitet sie ab 7.8 cm/s",
+            "setting": "Wie am Anfang: 1 kg, Haftreibung 0.5.",
+            "reads": "Elmer: Gleichmässiges Gleiten ist nur stabil, wenn die Reibung mit dem Tempo zunimmt.",
+            "why": "Prüft die Grenze zwischen dem linken und dem mittleren Feld der Karte.",
+            "step": "Die Reibung nimmt zu, sobald der Widerstand c schneller wächst, als der Rest des Vorsprungs schwindet. Der schwindet mit der Steigung s·N·(μs − μk)/(w₀·(1 + w/w₀)²). Beide sind gleich bei 0.0785 m/s, hier durch Halbieren gefunden."
+          },
+          "pace": {
+            "title": "Die Reihe hält mit der Platte Schritt",
+            "setting": "Die Reihe von 60 Kisten über 400 Beben.",
+            "reads": "Mori und Kawamura: Jeder Klotz hängt mit einer Feder an der Platte, die sich bewegt.",
+            "why": "Prüft die Buchführung über alle Beben: Ginge ein Ruck verloren oder zählte einer doppelt, liefen Platte und Kisten auseinander. Hier sind es 1.03; auf 5 % kommt es nicht an, weil die Kisten einmal mehr und einmal weniger nachhinken.",
+            "step": "Keine Feder zur Platte dehnt sich auf die Dauer immer weiter, denn vorher reisst die Kiste los. Also legt eine Kiste im Mittel denselben Weg zurück wie die Platte: Verhältnis 1."
+          }
+        }
+      },
+      "symbols": {
+        "creakingdoor_mus": "Reibungszahl beim Haften",
+        "creakingdoor_muk": "Reibungszahl bei raschem Gleiten, hier 0.3",
+        "creakingdoor_N": "Gewichtskraft der Kiste, Masse mal 9.81 m/s²",
+        "creakingdoor_c": "Widerstand, der mit dem Tempo wächst, hier 1.5 kg/s",
+        "creakingdoor_k": "Härte der Feder",
+        "creakingdoor_m": "Masse der Kiste",
+        "creakingdoor_wstar": "Tempo der kleinsten Reibung",
+        "creakingdoor_s": "Anteil, der vom Vorsprung des Haftens beim Losreissen bleibt, hier 0.3",
+        "creakingdoor_w0": "Tempo, über das dieser Rest auf die Hälfte sinkt, hier 0.03 m/s",
+        "creakingdoor_D": "Weg der Platte",
+        "creakingdoor_vc": "Tempo, über dem das Rucken endet",
+        "creakingdoor_F": "Zug, bei dem die Kiste losreisst",
+        "creakingdoor_n": "Ablesungen, bei denen die Kiste haftet, von 1000",
+        "creakingdoor_ubar": "mittlerer Weg einer Kiste"
+      }
+    }
+  }
+}

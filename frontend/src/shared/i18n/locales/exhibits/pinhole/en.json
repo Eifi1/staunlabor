@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pinhole": {
+      "at": {
+        "tree": "The Sun shines through the leaves of a tree. The gaps between them are angular and crooked, yet the ground is covered with round spots.",
+        "card": "Here there is a single gap: a hole in a card, and behind it a screen that faces the Sun. You choose the shape of the hole and move the screen away. Try sliding the Moon in front of the Sun as well."
+      },
+      "view_spot": "On the left the Sun in the sky and the hole, on the right the spot of light on the screen",
+      "view_widths": "Chart: the widths of the hole, the Sun's picture and the light's spreading at every distance",
+      "view_discs": "A triangular hole with round Suns coming from all along its edge, at three distances",
+      "scene": {
+        "sun": "Sun",
+        "hole": "Hole {{size}}",
+        "away": "Distance"
+      },
+      "discs": {
+        "near": "near",
+        "even": "equally wide",
+        "far": "far away"
+      },
+      "chart": {
+        "sun": "Picture of the Sun",
+        "hole": "Hole",
+        "spread": "Spreading of the light"
+      },
+      "play": {
+        "title": "From the hole to the Sun",
+        "hint": "Move the screen away and watch the triangle turn into a circle. Then slide the Moon in front of the Sun.",
+        "further": "Further",
+        "nearer": "Closer",
+        "moon_on": "Add Moon",
+        "moon_off": "No Moon",
+        "best": "Best hole",
+        "shape": "Shape of the hole",
+        "triangle": "Triangle",
+        "square": "Square",
+        "round": "Round",
+        "caption": "Dashed, to the same scale: the hole, and the picture that a single point of the hole throws of the whole Sun. The view grows with the spot, and the brightest place is always drawn equally bright.",
+        "chart_caption": "Both scales in powers of ten, the present distance dashed. Up to {{even}} the hole is wider than the picture of the Sun, beyond that it is the other way round.",
+        "distance": "Distance to the screen",
+        "distance_hint": "From the hole to the screen. Under a tree it is the light's way from the gap in the leaves to the ground.",
+        "hole": "Width of the hole",
+        "hole_hint": "The side of the triangle or square; for the round hole its diameter.",
+        "covered": "Covered by the Moon",
+        "covered_hint": "Share of the Sun's width. Here the Moon comes from above; in the sky it can come from any side.",
+        "sun": "Picture of the Sun, width",
+        "blur": "Blur",
+        "details": "Picture of the Sun, in blurs",
+        "spot": "Spot from edge to edge",
+        "even": "Hole and Sun equally wide at",
+        "best_tile": "Sharpest hole here",
+        "fainter": "Fainter than full sunlight, factor",
+        "shining": "Sun still uncovered",
+        "status": {
+          "moving": "The screen is on its way.",
+          "hole": "At {{hole}} the hole is wider than the picture of the Sun ({{sun}}): the spot has the shape of the hole, only with a soft edge.",
+          "mixed": "The hole ({{hole}}) and the picture of the Sun ({{sun}}) mix in the spot. Neither shape clearly wins.",
+          "soft": "Behind the fine hole the light spreads {{spread}} wide. The picture of the Sun ({{sun}}) is strongly blurred.",
+          "washed": "The hole is so fine that the light behind it spreads {{spread}} wide, more than the width of the Sun's picture ({{sun}}). A washed-out spot is all that is left.",
+          "sun": "The spot is a picture of the Sun: {{sun}} wide, blurred by {{blur}}.",
+          "eclipsed": "The spot is a picture of the Sun with the Moon in front of it: {{sun}} wide, blurred by {{blur}}. In the sky the top is missing, in the spot the bottom, because the picture is upside down.",
+          "faint": "The spot is a picture of the Sun, {{sun}} wide. Its narrowest part measures {{finest}}, no more than the blur of {{blur}}: the Moon can only just be made out."
+        }
+      },
+      "model": {
+        "sun_intro": "The Sun is not a point. It is 0.533° wide in the sky, and its light fans out by just as much behind every point of the hole.",
+        "sun": "The picture of the Sun is as wide as the distance times the angle at which the Sun is seen. 0.533° is 0.0093 rad, so every metre of distance adds a good 9 mm: at 0.5 m it is 4.7 mm, at 10 m 93 mm.",
+        "hole_intro": "Every point of the hole throws such a picture, each shifted a little. Together they make the shape of the hole, smeared with the shape of the Sun.",
+        "edge": "From edge to edge the spot is as wide as the picture of the Sun and the hole together.",
+        "even": "Both are equally wide at a distance of about 107 hole widths, so at 1.07 m for a hole of 10 mm. Closer to the hole its shape wins, much further away the Sun's.",
+        "wave_intro": "A smaller hole makes the picture sharper, but not without end. Light is a wave, and behind a narrow hole it spreads out.",
+        "spread": "The disc into which the hole turns a point is wider the narrower the hole is. The page reckons with green light of 550 nm.",
+        "best": "The picture is sharpest about where hole and spreading are equally wide. At 10 m that is a hole of 3.7 mm. This is Young's reckoning, with the factor √2.44 = 1.56; Petzval arrived at 1.41, Rayleigh at 2.",
+        "limit": "In this model there is a limit that no distance helps with: below 0.14 mm the light always spreads further than the picture of the Sun is wide.",
+        "slant": "Here the screen faces the Sun. On level ground the circle becomes an ellipse: with the Sun 30° high it is twice as long as wide. And it wanders, by its own width in a good two minutes."
+      },
+      "computed": {
+        "intro": "The page reckons the other way round, from the screen. From every place on the screen you look back through the hole and see part of the Sun, or none of it.",
+        "light": "A place is as bright as the share of the Sun's disc that can be seen from it. At 0.5 m the middle sees the whole Sun through the triangular hole of 10 mm. At 10 m it is only one part in 157.",
+        "strips": "That part is cut into 24 level strips, for each of 80 by 80 places. From the Sun's strip goes what the Moon hides. Then a bell curve blurs the picture by as much as the light spreads.",
+        "blur": "Hole and spreading together make the blur. Adding them like the sides of a right-angled triangle is a rule of thumb. The spot counts as a picture of the Sun here once that picture is three times as wide as its blur.",
+        "left_out": "Left out are: the Sun's darker rim, the colours, the thickness of the card and other light on the screen. The spreading is reckoned for round holes and used here for all three shapes. Behind wide holes the edge really has fine fringes, about 2.3 mm wide at 10 m."
+      },
+      "sweet": {
+        "answer": "Because every spot is a picture of the Sun. Each point of a gap throws a round Sun on the ground. All these Suns lie almost on top of each other, shifted only by the width of the gap.",
+        "caption": "From points on the edge of a triangle comes one round Sun each. Near the hole, small Suns trace the triangle. Far away the Suns are large and the triangle is lost in them.",
+        "far": "With distance the picture of the Sun grows, but the gap stays as it is. After 5 m of the light's way a gap of 1 cm gives a Sun of 4.7 cm. That the gap is angular shows only in the soft edge.",
+        "eclipse": "The Moon puts it to the test. In a partial solar eclipse the ground under the trees is full of crescents, although nothing about the gaps has changed.",
+        "history": "The question is old. The “Problems”, handed down under Aristotle's name, already ask why the Sun gives round spots through the square gaps in wickerwork. Ibn al-Haytham studied the picture of the eclipsed Sun in the early 11th century. In Europe Francesco Maurolico and Johannes Kepler settled it. Kepler also saw why the Moon came out too small in such pictures: the screen stood too close to the hole.",
+        "eyes": "For your eyes: look at the screen, never through the hole. According to NASA, it is not safe to look directly at the Sun without specialized eye protection for solar viewing."
+      },
+      "links": {
+        "camera": "What a lens in the hole changes:",
+        "eclipse": "When the Moon stands in front of the Sun:",
+        "eye": "The hole in the eye:"
+      },
+      "symbols": {
+        "s": "the width of the Sun's picture",
+        "theta": "the angle at which the Sun is seen",
+        "L": "the distance from the hole to the screen",
+        "B": "the width of the spot from edge to edge",
+        "d": "the width of the hole",
+        "Leven": "the distance at which hole and Sun's picture are equally wide",
+        "a": "how wide the light spreads behind the hole",
+        "db": "the width of the sharpest hole",
+        "E": "the brightness at a place on the screen",
+        "E0": "the brightness in full sunlight",
+        "Aseen": "the part of the Sun's disc seen from there through the hole",
+        "Asun": "the whole disc of the Sun, to the same scale",
+        "b": "the blur",
+        "lambda": "the wavelength of the light"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pinhole": {
+          "image": {
+            "title": "A Sun of 56 cm",
+            "setting": "Round hole of 15 mm, screen 60 m behind it.",
+            "reads": "The width of the Sun's picture, without that of the hole.",
+            "why": "Checks the width of the Sun's picture against the paper's own calculation, which assumes the same angle of 0.533°. It gives 0.558 m for this set-up, rounded to a millimetre."
+          },
+          "edge": {
+            "title": "The same Sun from edge to edge",
+            "setting": "Round hole of 15 mm, screen 60 m behind it.",
+            "reads": "The width of the spot from edge to edge.",
+            "why": "Checks that the width of the hole adds to the picture of the Sun. The paper gives 0.573 m, still without the spreading of the light."
+          },
+          "ruler": {
+            "title": "Measured on the screen: 3.2 cm",
+            "setting": "Round hole of 5 mm, screen 2.96 m behind it.",
+            "reads": "The width of the spot from edge to edge.",
+            "why": "Checks the model against a real measurement on a soft edge. The page reckons 3.25 cm; without the hole it would be only 2.75 cm."
+          },
+          "best": {
+            "title": "Young's best hole at 10 m",
+            "setting": "Screen 10 m behind the hole.",
+            "reads": "The hole with the smallest blur.",
+            "why": "Checks the formula for the best hole with Young's factor and green light of 550 nm."
+          },
+          "even": {
+            "title": "Hole and Sun equally wide",
+            "setting": "Triangular hole of 10 mm.",
+            "reads": "The distance at which the picture of the Sun is as wide as the hole.",
+            "why": "Checks the border where the hole's shape gives way to the Sun's.",
+            "step": "The picture is θ times L wide. Set equal to d this gives L = d/θ, so with 0.533° = 0.009303 rad it is 0.010 m divided by 0.009303."
+          },
+          "middle": {
+            "title": "The middle of the spot at 10 m",
+            "setting": "Round hole of 10 mm, screen 10 m behind it.",
+            "reads": "The brightness of the brightest place, in per cent of full sunlight.",
+            "why": "Checks the drawn picture itself, added up strip by strip.",
+            "step": "From the middle you see the Sun through the whole hole. Hole and Sun's picture are circles, so the share is the square of their widths: 10 mm to 93.03 mm."
+          }
+        }
+      },
+      "symbols": {
+        "pinhole_s": "the width of the Sun's picture",
+        "pinhole_d": "the width of the hole",
+        "pinhole_L": "the distance from the hole to the screen",
+        "pinhole_theta": "the angle at which the Sun is seen",
+        "pinhole_B": "the width of the spot from edge to edge",
+        "pinhole_db": "the width of the sharpest hole",
+        "pinhole_lambda": "the wavelength of the light",
+        "pinhole_Leven": "the distance at which hole and Sun's picture are equally wide",
+        "pinhole_E": "the brightness at a place on the screen",
+        "pinhole_E0": "the brightness in full sunlight"
+      }
+    }
+  }
+}

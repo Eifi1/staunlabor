@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "tapbeads": {
+      "at": {
+        "tap": "Drehen Sie einen Wasserhahn fast zu. Oben fliesst ein glatter, klarer Faden heraus. Eine Handlänge tiefer glitzert und prasselt er: Dort sind es schon einzelne Tropfen. Das Auge ist zu langsam, um sie zu sehen.",
+        "page": "Hier ist die Zeit fünfzigmal verlangsamt, und eine Lupe zeigt die Stelle, an der der Strahl zerfällt. Sie stellen Dicke, Tempo und Fallhöhe ein und können den Strahl am Hahn anstossen."
+      },
+      "view_stream": "Links der Strahl vom Hahn bis ins Becken mit einem Massstab, rechts eine Lupe auf die Stelle, an der er in Tropfen zerfällt",
+      "view_growth": "Kurve: wie schnell eine Welle wächst, über ihrer Länge in Strahlradien, mit dem Weg der Welle, die den Strahl zerreisst",
+      "view_neck": "Zwei gewellte Strahlen: Bei der kurzen Welle fliesst das Wasser zurück in die Engstelle, bei der langen aus ihr heraus",
+      "chart": {
+        "short": "zu kurz",
+        "axis": "Länge der Welle in Strahlradien",
+        "caption": "Je höher die Kurve, desto schneller wächst eine Welle dieser Länge. Der Ring zeigt die Welle, die den Strahl zerreisst, am Hahn, der Punkt dieselbe Welle an der Abrissstelle. Dazwischen hat der Fall sie gestreckt."
+      },
+      "trick": {
+        "short": "4 Radien: zurück in die Engstelle",
+        "long": "9 Radien: hinaus in die Bäuche"
+      },
+      "play": {
+        "title": "Lassen Sie den Strahl zerfallen",
+        "hint": "Drehen Sie den Hahn auf: Hält der Strahl länger? Stossen Sie ihn danach an und suchen Sie die Welle, die ihn am frühesten zerreisst.",
+        "to_break": "Lupe zur Abrissstelle",
+        "mode": "Der Strahl",
+        "mode_still": "in Ruhe gelassen",
+        "mode_push": "angestossen",
+        "diameter": "Dicke am Hahn",
+        "speed": "Tempo am Hahn",
+        "speed_hint": "Danach fällt das Wasser frei und wird schneller.",
+        "height": "Höhe über dem Becken",
+        "wave": "Länge der Welle in Strahlradien",
+        "wave_hint": "Gemessen am Hahn. Der Fall streckt die Welle danach.",
+        "ripple": "Höhe der Welle am Hahn",
+        "ripple_hint": "Ein Mikrometer ist ein Tausendstel Millimeter. Die eigenen Wellen des Wassers sind über zwanzigtausendmal niedriger.",
+        "look": "Lupe, Abstand vom Hahn",
+        "caption": "Links der ganze Fall, der Strahl zu dick gezeichnet. Rechts 3 cm davon im richtigen Verhältnis. In Wirklichkeit fallen die Tropfen ungleich gross aus, und oft liegen kleine dazwischen.",
+        "break": "Zerfällt nach",
+        "after": "Das dauert",
+        "width": "Strahldicke dort",
+        "drop": "Tropfendicke",
+        "rate": "Tropfen pro Sekunde",
+        "wave_tile": "Welle am Hahn",
+        "wave_note": "in Strahlradien",
+        "saved": "Gesparte Oberfläche",
+        "flow": "Wassermenge",
+        "status": {
+          "drips": "So wenig Wasser gibt wohl keinen Strahl, der Hahn tropft. Blass gezeichnet ist, was die Rechnung für einen Strahl ergäbe.",
+          "whole": "Der Strahl fällt {{height}} cm und kommt ganz im Becken an. Zerfallen würde er nach {{cm}} cm.",
+          "own": "Nach {{cm}} cm zerfällt der Strahl von selbst, in {{drops}} Tropfen pro Sekunde, jeder {{mm}} mm dick.",
+          "pushed": "Ihr Anstoss gibt den Takt: Nach {{cm}} cm zerfällt der Strahl, in {{drops}} Tropfen pro Sekunde, jeder {{mm}} mm dick.",
+          "overtaken": "Ihr Anstoss kommt zu spät, die eigenen Wellen des Wassers sind schneller: Nach {{cm}} cm zerfällt der Strahl, in {{drops}} Tropfen pro Sekunde, jeder {{mm}} mm dick."
+        }
+      },
+      "model": {
+        "skin": "Wasser hält seine Oberfläche so klein wie möglich. Ein Strahl ist dafür eine schlechte Form, Tropfen sind besser. Der Weg dorthin beginnt mit einer flachen Welle auf dem Strahl: Bäuche und Engstellen wechseln sich ab.",
+        "area": "Eine flache Welle verkleinert die Oberfläche nur, wenn x kleiner als 1 ist, die Welle also länger als der Umfang des Strahls. Das sind 6.28 Radien. Eine kürzere Welle kostet Oberfläche und wächst nicht.",
+        "race": "Von den langen Wellen gewinnt die schnellste. Knapp über dem Umfang ist wenig zu gewinnen, bei sehr langen Wellen muss das Wasser weit laufen. Am besten sind 9.01 Radien.",
+        "rate": "Das ist Rayleighs Formel für die Wachstumsrate. Bei einem Strahl von 2 mm Dicke wird die beste Welle alle 10.8 Millisekunden 2.7-mal so hoch.",
+        "falling": "Beim Fallen wird das Wasser schneller und der Strahl dünner. Jede Welle wird dabei in die Länge gezogen.",
+        "stretch": "Darum gewinnt am Hahn dieser Seite eine Welle von nur 2.7 Radien. Dort ist sie noch zu kurz zum Wachsen. Der Fall streckt sie, bis sie an der Abrissstelle 20 Radien misst.",
+        "start": "Woher kommt die erste Welle? Stösse und Geräusche können sie auslösen. Aber auch ganz ruhiges Wasser zittert, weil es warm ist. Kooij und andere haben in 158 Versuchen gemessen, wie weit ein Strahl ganz bleibt: Die Längen passen zu diesem Zittern, gleich aus welcher Düse er kam.",
+        "heat": "Bei 20 °C ergibt das 0.45 Ångström, knapp ein halbes Zehnmillionstel eines Millimeters.",
+        "arcs": "Glatte Strahlen, die lange ganz bleiben, zeigt:"
+      },
+      "computed": {
+        "sum": "Die Seite verfolgt eine Welle in kleinen Zeitschritten. In jedem Schritt gilt die Wachstumsrate für den Radius und die Wellenlänge, die der Strahl gerade hat. So probiert sie viele Wellen durch und nimmt die, deren Engstelle sich zuerst schliesst.",
+        "breaks": "s ist die Höhe der Welle, geteilt durch den Radius. Erreicht s den Wert 1, ist die Engstelle zu und der Strahl zerfallen.",
+        "drop": "Ein Tropfen enthält das Wasser einer Wellenlänge. Daraus folgt seine Dicke.",
+        "inertia": "Vereinfacht ist die Trägheit der Welle: Die Seite lässt sie sofort so schnell wachsen, wie es zum Augenblick passt. Rechnet man die Trägheit mit, zerfällt der Strahl nach 19 statt 17 cm.",
+        "bottle": "Echte Strahlen zerfallen oft früher. Paisie und Sergiu liessen 2023 Wasser aus einem Loch in einem Flaschendeckel laufen: Ein Strahl von 2.3 mm Dicke blieb 14 cm weit ganz. Das Modell gibt ihm 52 cm, wenn nur die Wärme stört. Mit einem Anstoss von einem bis zehn Mikrometern sind es 19 bis 12 cm.",
+        "left_out": "Weggelassen sind die Zähigkeit des Wassers, die Luft, die kleinen Tropfen zwischen den grossen und der Zufall in den ersten Wellen. Ab wann ein Hahn tropft statt fliesst, übernimmt die Seite von Fotos eines einzigen Rohrs."
+      },
+      "sweet": {
+        "answer": "Weil Tropfen weniger Oberfläche haben als ein Strahl. Die Oberflächenspannung drückt das Wasser aus jeder Engstelle hinaus, sobald die Wellen auf dem Strahl lang genug sind. Dann wird die Engstelle noch enger, der Druck darin noch grösser, und am Ende reisst sie.",
+        "caption": "Die Pfeile zeigen, wohin das Wasser fliesst. Die Wellen sind viel zu hoch gezeichnet.",
+        "necks": "An einer Engstelle wirken zwei Krümmungen gegeneinander. Rundherum ist der Strahl dort enger, das erhöht den Druck. Der Länge nach ist er eingebuchtet, das senkt ihn. Bei kurzen Wellen ist die Einbuchtung scharf und gewinnt: Die Engstelle füllt sich wieder. Bei langen Wellen gewinnt die enge Rundung.",
+        "hill": "Schon ab 4.5 Radien pro Tropfen hätten die fertigen Tropfen weniger Oberfläche als der Strahl. Trotzdem wächst eine Welle erst ab 6.28 Radien: Eine kürzere müsste die Oberfläche zuerst vergrössern. Bei 9.01 Radien sparen die Tropfen 21 %.",
+        "late": "Oben sieht der Strahl glatt aus, obwohl die Welle schon unterwegs ist. Im Modell wächst sie bis zum Abriss auf das 22-Millionenfache. Nach 14 der 17 cm ist sie erst ein Zwanzigstel des Radius hoch. Alles Sichtbare geschieht auf den letzten Zentimetern.",
+        "printer": "Manche Tintendrucker nutzen das: Ein Schwinger stösst den Tintenstrahl im richtigen Takt an, mit Wellen von etwa neun Radien. So entstehen gleich grosse Tropfen. Im fallenden Wasser dieser Seite wirkt eine kürzere Welle am besten, rund sechs Radien am Hahn, weil der Fall sie noch streckt."
+      },
+      "symbols": {
+        "dA": "Änderung der Oberfläche, als Anteil",
+        "s": "Höhe der Welle, geteilt durch den Radius",
+        "x": "Umfang des Strahls, geteilt durch die Wellenlänge",
+        "a": "Radius des Strahls",
+        "lambda": "Wellenlänge",
+        "omega": "Wachstumsrate der Welle",
+        "sigma": "Oberflächenspannung",
+        "rho": "Dichte des Wassers",
+        "bessel": "modifizierte Besselfunktionen, aus der Strömung im runden Strahl",
+        "v": "Geschwindigkeit des Wassers",
+        "g": "Fallbeschleunigung",
+        "t": "Zeit seit dem Hahn",
+        "zero": "Geschwindigkeit, Radius und Wellenlänge am Hahn",
+        "delta": "Höhe der Wellen, die von der Wärme kommen",
+        "k": "Boltzmann-Konstante",
+        "T": "Temperatur",
+        "moment": "Radius und Wellenlänge zur Zeit t′",
+        "d": "Tropfendicke",
+        "tap": "Radius und Wellenlänge am Hahn"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tapbeads": {
+          "fastest": {
+            "title": "Neun Radien wachsen am schnellsten",
+            "setting": "Angestossen, die Welle 9 Radien lang.",
+            "reads": "Wikipedia nennt 9.02 Radien, Eggers und Villermaux nennen 9.01.",
+            "why": "Prüft die Wachstumsrate: Nur mit den richtigen Besselfunktionen liegt ihr Gipfel hier."
+          },
+          "shortest": {
+            "title": "Kürzer als der Umfang wächst nichts",
+            "setting": "Angestossen, die Welle 6.3 Radien lang.",
+            "reads": "Plateau fand 1873 mit Wasser eine Grenze zwischen dem 3.13- und dem 3.18-Fachen des Durchmessers. Die Mitte sind 6.31 Radien.",
+            "why": "Prüft die Grenze der Seite, 6.28 Radien, an einem Versuch."
+          },
+          "efold": {
+            "title": "In 10.8 ms auf das e-Fache",
+            "setting": "In Ruhe gelassen, 2 mm dick.",
+            "reads": "Bushs Vorlesung gibt die Zeit, in der die schnellste Welle auf das e-Fache wächst, das 2.7-Fache.",
+            "why": "Prüft, wie schnell das Wachstum ist, nicht nur, welche Welle gewinnt."
+          },
+          "whole": {
+            "title": "Ein dünner, schneller Strahl",
+            "setting": "In Ruhe gelassen, 1 mm dick, 2 m/s schnell.",
+            "reads": "Das Gesetz von Kooij und anderen, geteilt durch die Geschwindigkeit: 60 Millisekunden bis zum Zerfall.",
+            "why": "Prüft Start und Wachstum zusammen. Erlaubt sind 8 %, weil der Strahl der Seite fällt und dabei dünner wird, der des Gesetzes nicht."
+          },
+          "drop": {
+            "title": "Tropfen, doppelt so dick wie der Strahl",
+            "setting": "Angestossen, 2 mm dick, die Welle 9 Radien lang.",
+            "reads": "Martin, Hoath und Hutchings: Bei neun Radien Wellenlänge haben die Tropfen ungefähr den doppelten Radius des Strahls.",
+            "why": "Prüft die Wassermenge eines Tropfens. Genauer ist es das 1.89-Fache; erlaubt sind 6 %."
+          },
+          "stretched": {
+            "title": "Mit der Trägheit der Welle",
+            "setting": "Der Strahl der Seite, in Ruhe gelassen.",
+            "reads": "Die Bewegungsgleichung der gestreckten Welle, in kleinen Schritten gelöst: Der Strahl zerfällt nach 19 cm.",
+            "why": "Prüft die Vereinfachung der Seite, die 17 cm ergibt. Erlaubt sind 10 %.",
+            "step": "Eggers und Villermaux geben für einen gestreckten Strahl zwei Gleichungen an, für den Radius und für die Geschwindigkeit. Zusammengefasst, mit g/v als Dehnung pro Sekunde und einer Welle, die mitgestreckt wird, folgt diese Gleichung für s."
+          }
+        }
+      },
+      "symbols": {
+        "tapbeads_lambda": "Wellenlänge",
+        "tapbeads_a": "Radius des Strahls",
+        "tapbeads_rho": "Dichte des Wassers",
+        "tapbeads_sigma": "Oberflächenspannung",
+        "tapbeads_t": "Zeit, in der die Welle auf das e-Fache wächst",
+        "tapbeads_whole": "Zeit, bis der Strahl zerfällt",
+        "tapbeads_D": "Durchmesser des Strahls",
+        "tapbeads_delta": "Höhe der Wellen am Anfang",
+        "tapbeads_Z": "Ohnesorge-Zahl, ein Mass für die Zähigkeit, hier 0.004",
+        "tapbeads_d": "Tropfendicke",
+        "tapbeads_s": "Höhe der Welle, geteilt durch den Radius",
+        "tapbeads_g": "Fallbeschleunigung",
+        "tapbeads_v": "Geschwindigkeit des Wassers",
+        "tapbeads_omega": "Wachstumsrate der Welle, wie auf der Seite"
+      }
+    }
+  }
+}

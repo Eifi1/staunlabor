@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sofa": {
+      "view_corner": "Felülnézet: egy derékszögű folyosó és a sarkon átforduló kanapé",
+      "view_ride": "A kanapéról nézve: az áll, és a folyosó fordul körülötte",
+      "view_trick": "A kanapé területe a kivágás sugara szerint: nő, 0,64-nél a legnagyobb, majd csökken; kevéssel fölötte van Gerver kanapéja",
+      "scene": {
+        "width": "folyosó {{m}} m",
+        "area": "{{area}} m²",
+        "passes": "átfér",
+        "stuck": "elakad"
+      },
+      "trick": {
+        "area": "terület folyosónégyzetben",
+        "hole": "a kivágás sugara folyosószélességben",
+        "half": "félkorong {{area}}",
+        "best": "legjobb kivágás {{area}}",
+        "gerver": "Gerver {{area}}",
+        "caption": "A görbe minden pontja egy kanapé, amelynek középső darabja éppen olyan hosszú, amekkorát a kivágás enged."
+      },
+      "at": {
+        "corridor": "Egy folyosó derékszögben elfordul, előtte és utána ugyanolyan széles. Ott áll egy kanapé. Tolni és forgatni szabad, megdönteni és megemelni nem.",
+        "shape": "Felülről nézve a kanapé csak egy lapos alakzat. Mekkora ülőfelülete lehet úgy, hogy mégis átférjen a sarkon?"
+      },
+      "play": {
+        "title": "Told a kanapét",
+        "hint": "Tolja át a kanapét a sarkon. Aztán nyújtsa meg a kagyló középső darabját, és nézze meg, mekkora kivágás kell hozzá.",
+        "caption": "A pont a belső sarok, a szaggatott vonal az útja a kanapén. Piros az, ami a falban lenne.",
+        "push": "Kanapé tolása",
+        "best": "Legjobb kivágás",
+        "shape": "Az alak",
+        "shapes": {
+          "square": "Négyzet",
+          "halfdisc": "Félkorong",
+          "handset": "Kagyló",
+          "gerver": "Gerver"
+        },
+        "ride": "Együtt a kanapéval",
+        "ride_hint": "Ekkor a kanapé áll, és a folyosó fordul.",
+        "way": "Út a sarkon át",
+        "way_hint": "Kézi tolás, előre és hátra.",
+        "middle": "Középső darab folyosószélességben",
+        "middle_hint": "Ennyire van széthúzva a két kerek vég.",
+        "hole": "Kivágás sugara folyosószélességben",
+        "hole_hint": "Félkör alakú kivágás az elülső oldal közepén.",
+        "width": "A folyosó szélessége",
+        "width_hint": "Minden alak a folyosóval együtt nő.",
+        "area_tile": "A kanapé területe",
+        "squares_tile": "Terület folyosónégyzetben",
+        "length_tile": "A kanapé hossza",
+        "neck_tile": "Vastagság középen",
+        "cut_tile": "Ennyire vágna be a sarok",
+        "status": {
+          "square": "A négyzet forgás nélkül is átfér: {{area}} m².",
+          "halfdisc": "A félkorong a belső sarok körül fordul, és átfér: {{area}} m².",
+          "gerver": "Gerver kanapéja átfér: {{area}} m². Nagyobb alakot senki sem ismer.",
+          "cut": "Így nem fér át. A belső saroknak {{cut}} cm mélyen kellene a kanapéba vágnia. A kivágás sugara legalább a középső darab fele legyen.",
+          "spare": "Átfér: {{area}} m². A kivágás nagyobb a szükségesnél.",
+          "fits": "Átfér: {{area}} m². A kivágás nem lehetne kisebb.",
+          "best": "Átfér: {{area}} m². Kerek kivágással ennél több nem érhető el."
+        }
+      },
+      "model": {
+        "square": "Egy folyosó szélességű négyzet elcsúszik a hátsó falig, majd oldalra el. Sosem fordul. A félkorong nagyobb, mert fordul: középpontja közben a belső saroknál van, pereme pedig a külső falakat súrolja.",
+        "half": "A félkorong területe. Sugara a folyosó szélessége. 1 m esetén ez 1,57 m².",
+        "handset": "Most fűrészeljük ketté a félkorongot, húzzuk szét a feleket, és töltsük ki a rést egy középső darabbal. Forgás közben a kerek végek mindkét külső falat érintik, és ez megszabja, hol van a belső sarok: a kanapé belsejében. Oda tehát kivágás kell. John Hammersley 1968-ban javasolt ilyen alakot. Olyan, mint egy régi telefonkagyló.",
+        "path": "A belső sarok útja a kanapéról nézve, az elülső oldal közepétől mérve: félkör a középső darab fölött. Mire a kanapé φ szöggel elfordul, a sarok rajta már kétszer annyit haladt.",
+        "fits": "A kivágásnak az egész félkört tartalmaznia kell, különben a kanapé forgás közben elakad.",
+        "area": "Két negyedkorong, plusz a középső darab, mínusz a félkör alakú kivágás.",
+        "best": "Itt a nyereség és a veszteség egyensúlyban van. Ha a sugár kicsit nő, a középső darab kétszer annyival nőhet, a kivágás pedig ennek πr-szeresét veszi el. A kettő r = 2/π esetén egyenlő, vagyis 0,64 folyosószélességnél."
+      },
+      "computed": {
+        "solved": "Az oldal kész képletekkel számol, időlépések nélkül. A körvonalat pontonként rajzolja meg, és a pontokból adódik a terület.",
+        "largest": "Ekkora a kagyló a legjobb kivágással: 2,2074 folyosó szélességű négyzet.",
+        "gerver": "Gerver kanapéjához az oldal Dan Romik számait használja (2016). Ott a belső sarok útja egy félkör helyett öt darabból áll. Ahol a falak út közben érintik a kanapét, ott van a széle.",
+        "left_out": "Kimarad, ami az igazi bútorban megvan: magasság, lábak és puha párnák. Az igazi kanapét meg lehet dönteni, emelni vagy állítani. Itt pedig minden hajszálra illik; a valóságban kell egy kis hézag."
+      },
+      "sweet": {
+        "answer": "Egy 1 m széles folyosón egy 2,22 m²-es lapos kanapé fér át a sarkon. Ez több mint kétszerese a négyzetnek, és nagyobb alakot nem ismerünk.",
+        "hole": "A trükk az, hogy elveszünk belőle. Forgás közben a belső sarok ívet rajzol a kanapéba. Ha azt kivágjuk, a kanapé hosszabb lehet, és ez eleinte többet hoz, mint amennyibe a kivágás kerül.",
+        "gerver": "A kerek kivágás nem egészen a legjobb. Joseph Gerver 1992-ben talált egy jó fél százalékkal nagyobb alakot. Széle 3 egyenes és 15 görbe darabból áll.",
+        "proof": "Sokáig nyitott volt, van-e nagyobb. Egy 2018-as számítás csak annyit mutat, hogy legkésőbb 2,37 folyosónégyzetnél vége. 2024 novemberében Jineon Baek 119 oldalas bizonyítást tett közzé arról, hogy Gerver kanapéja a legnagyobb. 2026 decemberében Jerry Anunrojwong tetszőleges szögű folyosókról írt munkájában ugyanerre jutott. Mindkét munka preprintként jelent meg.",
+        "rupert_link": "Még valami, ami átfér egy nyíláson, bár nem úgy tűnik:"
+      },
+      "symbols": {
+        "A": "a kanapé területe",
+        "w": "a folyosó szélessége",
+        "m": "a középső darab hossza folyosószélességben",
+        "r": "a kivágás sugara folyosószélességben",
+        "x": "a belső sarok helye az elülső oldal mentén, folyosószélességben",
+        "y": "a belső sarok helye elölről hátrafelé, folyosószélességben",
+        "phi": "a kanapé elfordulási szöge"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sofa_A": "a kanapé területe",
+        "sofa_w": "a folyosó szélessége",
+        "sofa_m": "a középső darab hossza folyosószélességben",
+        "sofa_r": "a kivágás sugara folyosószélességben",
+        "sofa_d": "a sarok bevágásának mélysége a kanapéba",
+        "sofa_G": "Gerver kanapéjának területe folyosónégyzetben, 2,21953166"
+      },
+      "cases": {
+        "sofa": {
+          "half": {
+            "title": "A félkorong",
+            "setting": "Félkorong, 1 m széles folyosó.",
+            "reads": "Fél körlap, sugara a folyosó szélessége.",
+            "why": "Ellenőrzi a megrajzolt körvonalból kapott területet: 1,571 m²."
+          },
+          "family": {
+            "title": "Kagyló kisebb kivágással",
+            "setting": "Középső darab 1, kivágás 0,5, 1 m széles folyosó.",
+            "reads": "Két negyedkorong és a középső darab, mínusz a kivágás.",
+            "why": "Hammersley képletét ellenőrzi egy nem legjobb alakon: 2,178 m²."
+          },
+          "largest": {
+            "title": "A legjobb kerek kivágás",
+            "setting": "Középső darab 4/π, kivágás 2/π, 1 m széles folyosó.",
+            "reads": "A félkorong és a legjobb kivágás hozama.",
+            "why": "Hammersley 1968-as kanapéját ellenőrzi: 2,207 m²."
+          },
+          "gerver": {
+            "title": "Gerver kanapéja",
+            "setting": "Gerver alakja, 1 m széles folyosó.",
+            "reads": "A forrás száma szorozva a folyosó szélességének négyzetével.",
+            "why": "A 18 darabból álló körvonalat ellenőrzi: területe 2,2195 m², mint a forrásban."
+          },
+          "stuck": {
+            "title": "A kivágás túl kicsi",
+            "setting": "Középső darab 1, kivágás 0,3, 1 m széles folyosó.",
+            "reads": "A középső darab fele mínusz a kivágás sugara, szorozva a folyosó szélességével.",
+            "why": "Azt ellenőrzi, milyen mélyen vágna be a sarok: 0,2 m. Ez a kanapé 2,43 m² lenne, de nem fér át.",
+            "step": "A forrás szerint a külső falak két 1 sugarú negyedkört érintenek. 45° után ezek a falak 0,5 + √2 magasan találkoznak az elülső oldal közepe fölött. A belső sarok √2-vel lejjebb van, tehát 0,5-nél. A kivágás csak 0,3-ig ér."
+          },
+          "narrow": {
+            "title": "Keskenyebb folyosó",
+            "setting": "Gerver alakja, 0,8 m széles folyosó.",
+            "reads": "A forrás száma szorozva a folyosó szélességének négyzetével.",
+            "why": "Azt ellenőrzi, milyen gyorsan fogy a hely: ötödével kisebb szélességnél csak 1,42 m² marad, jó harmadával kevesebb.",
+            "step": "Az egyik forrás az 1 szélességű folyosóra adja meg a területet. A másik szerint a hasonló alakzatok területe a hosszak négyzetével arányos. 0,8 négyzete 0,64."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "wordvectors": {
+      "words": {
+        "king": "rey",
+        "queen": "reina",
+        "prince": "príncipe",
+        "princess": "princesa",
+        "man": "hombre",
+        "woman": "mujer",
+        "boy": "niño",
+        "girl": "niña",
+        "pawn": "peón"
+      },
+      "near": {
+        "crown": "corona",
+        "throne": "trono",
+        "castle": "castillo",
+        "father": "padre",
+        "brother": "hermano",
+        "mother": "madre",
+        "sister": "hermana",
+        "house": "casa",
+        "work": "trabajo",
+        "bread": "pan",
+        "school": "escuela",
+        "game": "juego",
+        "chess": "ajedrez",
+        "board": "tablero"
+      },
+      "result": "resultado",
+      "view": "Mapa de las nueve palabras para {{question}}, respuesta: {{answer}}",
+      "view_likeness": "Parecido de cada palabra con {{question}}",
+      "at": {
+        "words": "Nueve palabras aparecen ante usted como puntos: rey, reina, hombre, mujer y cinco más. Usted elige tres y calcula con ellas, por ejemplo rey − hombre + mujer.",
+        "counts": "El cálculo no sabe qué es un rey. Solo tiene un texto corto y cuenta qué palabras aparecen juntas en él. ¿Dónde cae el resultado?"
+      },
+      "play": {
+        "title": "Calcular con palabras",
+        "hint": "Elija tres palabras. La primera menos la segunda más la tercera da un punto nuevo, y se busca la palabra que más se le parece.",
+        "other": "Otro cálculo",
+        "again": "Volver al principio",
+        "map": "Las dos flechas miden lo mismo y apuntan en la misma dirección: de la segunda palabra a la primera, y otra vez desde la tercera. El círculo marca la respuesta. Cuanto más pálido es un punto, más lejos está en realidad por encima o por debajo de esta hoja.",
+        "map_alone": "Sin calcular: se busca la palabra que más se parece a la primera. El círculo marca la respuesta. Cuanto más pálido es un punto, más lejos está en realidad por encima o por debajo de esta hoja.",
+        "bars": "Parecido de cada palabra con {{question}}. 1 significa la misma proporción de vecinas, 0 ni parecida ni opuesta. Por debajo de 0 pesan más las vecinas que se han restado. En pálido, las palabras de la pregunta, que no cuentan como respuesta.",
+        "bars_open": "Parecido de cada palabra con {{question}}. 1 significa la misma proporción de vecinas, 0 ni parecida ni opuesta. Por debajo de 0 pesan más las vecinas que se han restado. También cuentan las palabras de la pregunta.",
+        "a": "Primera palabra",
+        "b": "menos",
+        "c": "más",
+        "rule": "Qué cuenta como respuesta",
+        "rules": {
+          "usual": "Todas menos las tres palabras",
+          "open": "Las nueve palabras",
+          "alone": "Sin calcular: solo la primera"
+        },
+        "chess": "Líneas sobre ajedrez",
+        "chess_hint": "Tantas veces aparece rey en el texto también como pieza de ajedrez, además de sus otras 4 líneas.",
+        "bars_alone": "Parecido de cada palabra con {{question}}. 1 significa la misma proporción de vecinas, 0 nada en común. En pálido, las palabras de la pregunta, que no cuentan como respuesta."
+      },
+      "status": {
+        "answer": "{{question}}: lo más parecido es {{answer}} ({{value}}).",
+        "alone": "Sin calcular, solo {{question}}: lo más parecido es {{answer}} ({{value}}).",
+        "barred": "Aún más parecido sería {{first}}, una palabra de la pregunta, que no cuenta.",
+        "own": "La palabra {{first}} está en la propia pregunta."
+      },
+      "text": {
+        "title": "El texto y sus números",
+        "hint": "Cada número dice cuántas veces aparece la vecina de la izquierda en las líneas de la palabra. Se calcula fila por fila.",
+        "table": "Las vecinas de las palabras y el resultado",
+        "neighbour": "Vecina",
+        "lines": "El texto completo: lo hemos inventado. Cada línea consta de una de las nueve palabras y tres vecinas, como si de una frase se hubieran tachado las palabras pequeñas.",
+        "chess": "{{times}} × {{line}}"
+      },
+      "score": {
+        "usual": "Sin las tres palabras de la pregunta",
+        "open": "Con las nueve palabras permitidas",
+        "alone": "Sin calcular, solo con la primera palabra",
+        "of": "{{right}} de {{all}}"
+      },
+      "sweet": {
+        "count": "Las palabras se convierten en números al contar sus vecinas. En nuestro texto, rey aparece 3 veces con corona, 3 veces con trono y nunca con madre. Las palabras en compañía parecida reciben números parecidos.",
+        "direction": "Si a rey se le quita hombre, queda sobre todo lo que solo tiene el rey: corona, trono, castillo. Esa diferencia es una dirección. Si se recorre el mismo camino desde mujer, en nuestro texto se llega cerca de reina.",
+        "ours": "Que salga tan bien se debe también a nuestro texto. Es inventado y más ordenado que cualquiera real.",
+        "caption": "Tantos de 72 cálculos así salen bien. Líneas sobre ajedrez en el texto: {{lines}}.",
+        "score": "Las barras delatan una pequeña trampa. Sin ajedrez en el texto aciertan 67 de 72 cálculos, pero solo porque las tres palabras de la pregunta no valen como respuesta. Si se admiten, son 50. Y sin calcular nada, solo con la palabra más parecida a la primera, ya aciertan 32.",
+        "real": "Con textos reales eso pesa aún más: en un estudio de 2016, sin esa prohibición, en el 98 % de los casos la más cercana era una de las palabras de la pregunta.",
+        "two": "Y aquí cada palabra tiene un solo punto, aunque signifique dos cosas. Si rey aparece como pieza de ajedrez en 3 líneas, la respuesta ya no es reina, sino princesa. A partir de 4 líneas es peón."
+      },
+      "model": {
+        "company": "Detrás hay una idea de la lingüística: las palabras que aparecen en entornos parecidos tienen significados parecidos. John Rupert Firth escribió en 1957 que a una palabra se la conoce por sus compañías. En esta página hay 14 vecinas posibles, así que cada palabra tiene 14 números.",
+        "reckon": "Se calcula por separado para cada vecina. Con corona, por ejemplo: rey 3, hombre 0, mujer 0, da 3. Con madre: 0 − 0 + 3 = 3.",
+        "likeness": "La respuesta es la palabra con mayor parecido. Este es el coseno del ángulo entre las dos filas de números, vistas como flechas desde el origen. Así, al comparar no importa cuántas veces aparece una palabra, solo la proporción de sus vecinas. Por eso la respuesta no siempre es el punto más cercano en el mapa.",
+        "history": "El cálculo se hizo conocido en 2013 por un trabajo de Tomáš Mikolov, Wen-tau Yih y Geoffrey Zweig. Allí una red neuronal había aprendido los números a partir de 320 millones de palabras de noticias, hasta 1600 por palabra. De 8000 preguntas de gramática de este tipo, el método resolvió casi el 40 %.",
+        "bias": "Con los textos se aprenden también sus prejuicios. En 2016 circuló un ejemplo en inglés: hombre es a programador como mujer es a ama de casa. Un trabajo de 2020 lo comprobó. Si las palabras de la pregunta pueden responder, vuelve a salir programador. Aun así, en esos números hay prejuicios, solo que este cálculo los mide mal.",
+        "real": "En los textos reales, las palabras frecuentes aparecen junto a casi todo. Por eso allí se da más peso a las vecinas llamativas, o se deja que un programa busque números con los que se puedan predecir bien las vecinas de una palabra.",
+        "babble_link": "También aquí solo se cuenta lo que aparece junto, letras en vez de palabras:",
+        "recommender_link": "Aquí se calcula con el parecido entre personas:"
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial, solo contar, sumar y comparar. Cada cambio se vuelve a calcular al instante en el navegador, desde las líneas del texto hasta el mapa.",
+        "sheet": "Nadie puede dibujar puntos con 14 números. Por eso el mapa es la hoja plana en la que están las tres palabras de la pregunta. En ella está también el resultado, y las dos flechas son exactas. Las demás palabras se ven en vertical, desde arriba.",
+        "questions": "Los 72 cálculos salen de ocho palabras, sin peón. En cada uno, dos parejas se diferencian igual: masculino y femenino, de la corte o no, adulto y niño. Es correcta la palabra que encaja según estos rasgos.",
+        "left_out": "Se han omitido los pesos para vecinas llamativas, las palabras pequeñas como «el» e «y», el orden en la frase y el aprendizaje de los números a partir de grandes cantidades de texto."
+      },
+      "symbols": {
+        "z": "fila de números del resultado, uno por vecina",
+        "a": "fila de números de la primera palabra",
+        "b": "fila de números de la segunda palabra, que se resta",
+        "c": "fila de números de la tercera palabra, que se suma",
+        "w": "parecido, de −1 a 1",
+        "u": "fila de números de la palabra que se compara o se dibuja",
+        "xy": "lugar en el mapa hacia la derecha y hacia arriba, en número de vecinas",
+        "e1": "dirección de longitud 1 de la segunda palabra a la tercera",
+        "e2": "dirección de longitud 1 en la hoja, perpendicular a ella, hacia la primera palabra"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wordvectors": {
+          "royal": {
+            "title": "Rey y reina: 0,75",
+            "setting": "Primera palabra rey, sin calcular, 0 líneas sobre ajedrez.",
+            "reads": "Las vecinas comunes multiplicadas y sumadas, divididas por ambas longitudes.",
+            "why": "Comprueba el recuento y el coseno. A mano: corona 3 · 3, trono 3 · 2, castillo 2 · 3, en total 21. Los cuadrados de cada fila suman 28, así que 21/28 = 0,75."
+          },
+          "nothing": {
+            "title": "Rey y peón: nada en común",
+            "setting": "Primera palabra rey, sin calcular, 0 líneas sobre ajedrez.",
+            "reads": "Sin ninguna vecina común, las dos flechas son perpendiculares.",
+            "why": "Comprueba el caso límite. Peón aparece con ajedrez, tablero, juego y casa; rey, sin líneas de ajedrez, con ninguna de ellas."
+          },
+          "chess": {
+            "title": "Cuatro líneas de ajedrez: rey se parece a peón",
+            "setting": "Primera palabra rey, sin calcular, 4 líneas sobre ajedrez.",
+            "reads": "Cada línea añade a rey un ajedrez, un tablero y un juego.",
+            "why": "Comprueba que las líneas nuevas cuentan. A mano: 4 · 4 + 4 · 4 + 4 · 3 = 44, los cuadrados 28 + 48 = 76 y 42, así que 44/√(76 · 42) = 0,779."
+          },
+          "queen": {
+            "title": "Rey − hombre + mujer y reina: 0,88",
+            "setting": "Rey − hombre + mujer, 0 líneas sobre ajedrez.",
+            "reads": "Primero se calcula para cada vecina y luego se compara con reina.",
+            "why": "Comprueba el cálculo entero. A mano: los cuadrados del resultado suman 36, los de reina 28. En común hay 9 + 6 + 6 + 6 + 1 = 28, así que 28/√(36 · 28) = 0,882."
+          },
+          "flip": {
+            "title": "Tres líneas de ajedrez: solo queda 2/3",
+            "setting": "Rey − hombre + mujer, 3 líneas sobre ajedrez.",
+            "reads": "El parecido con reina baja con cada línea sobre ajedrez.",
+            "why": "Comprueba el punto en que cambia la respuesta. A mano: 28/√(63 · 28) = 2/3. Princesa va entonces delante con 0,70.",
+            "step": "Con n líneas, el resultado tiene n veces ajedrez, tablero y juego, que antes eran 0. Los cuadrados crecen de 36 a 36 + 3n². Reina no tiene ninguna de estas vecinas, así que arriba sigue el 28."
+          },
+          "sheet": {
+            "title": "De hombre a rey: 6,78 en el mapa",
+            "setting": "Rey − hombre + mujer, 0 líneas sobre ajedrez.",
+            "reads": "La distancia en el mapa es la distancia entre las dos filas de números.",
+            "why": "Comprueba que el mapa no deforma este tramo. A mano: √(9 + 9 + 4 + 1 + 9 + 9 + 4 + 1) = √46 = 6,78.",
+            "step": "Las dos palabras están en la hoja del mapa. El camino de una a otra no sale de ella, así que conserva su longitud."
+          }
+        }
+      },
+      "symbols": {
+        "wordvectors_w": "parecido, de −1 a 1",
+        "wordvectors_u": "fila de números de la palabra comparada",
+        "wordvectors_z": "fila de números del punto buscado",
+        "wordvectors_n": "número de líneas sobre ajedrez",
+        "wordvectors_d": "distancia entre las dos palabras, en número de vecinas",
+        "wordvectors_a": "número de la vecina i en la primera palabra",
+        "wordvectors_b": "número de la vecina i en la segunda palabra"
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "gaussgun": {
+      "at": {
+        "rail": "Fixed to a rail is a strong magnet, as large as the steel balls beside it. On one side three of them cling to it in a row. From the other you let a fourth steel ball roll up slowly.",
+        "you": "There is a click, and the outermost ball shoots off. Send another one right away, without setting anything back. What happens then?"
+      },
+      "view_row": "The row on the rail, and under it the balls’ energy in the magnetic field",
+      "view_stages": "The last ball’s speed after one to ten cannons in a row",
+      "view_blow": "What reaches the last ball and what breaking away costs, for two balls one after the other",
+      "scene": {
+        "energy": "The ball’s energy in the magnetic field"
+      },
+      "stages": {
+        "speed": "Speed in m/s after 1 to 10 cannons",
+        "caption": "Ten equal cannons one after another, each fed with the ball of the one before. In this reckoning nothing is lost on the way between them."
+      },
+      "blow": {
+        "first": "First ball",
+        "second": "Second ball, nothing set back",
+        "passed": "reaches the last ball",
+        "leave": "it needs to break away",
+        "caption": "With the first ball far more arrives than breaking away costs. With the second it is not enough."
+      },
+      "play": {
+        "title": "Let a ball go",
+        "hint": "Send one ball first and then the next one right after it. After that, reset the row by hand and try again.",
+        "send": "Let the ball go",
+        "next": "Next ball",
+        "reset": "Reset by hand",
+        "caption": "Slowed ten times. The coloured ones are the incoming ball, the magnet and the last ball. Below, the first falls into a hollow at the left, the last has to climb out of its own at the right. A slow one is still in the picture when the film ends.",
+        "middle": "In the middle",
+        "magnet": "Magnet",
+        "steel": "Steel ball",
+        "behind": "Balls behind the middle",
+        "behind_hint": "The farther the last ball lies from the magnet, the more easily it breaks away. But every ball swallows some of the blow. In front and behind together there are at most 9.",
+        "front": "Balls in front of the middle",
+        "front_hint": "This is where the new ball arrives. With a magnet in the middle it then sticks, and there is one more.",
+        "push": "Speed when let go",
+        "push_hint": "How fast the ball rolls while it is far from the magnet.",
+        "tiles": "This shot",
+        "impact_tile": "Speed at the impact",
+        "exit_tile": "Speed of the last ball",
+        "pull_tile": "The magnet’s pull at the impact",
+        "pulled_tile": "Energy from the magnetic field",
+        "share_tile": "Gets through the row",
+        "lost_tile": "Lost in the row",
+        "leave_tile": "Cost of breaking away",
+        "reset_tile": "The hand’s work to set it back",
+        "reset_note": "below naught: here the magnet pulls more than it costs",
+        "settles_tile": "After very many cannons",
+        "status": {
+          "ready": "The ball is ready. Steel balls in front of the middle: {{front}}, behind it: {{behind}}.",
+          "rolls": "The ball rolls up, and the magnet pulls it ever harder.",
+          "rolls_steel": "The ball rolls up evenly. Nothing pulls at it.",
+          "times": "The last ball shoots off at {{exit}} m/s, {{times}} times as fast as you let the first one go ({{push}} m/s).",
+          "faster": "The last ball rolls off at {{exit}} m/s, only a little faster than you let the first one go ({{push}} m/s).",
+          "same": "The last ball rolls off at {{exit}} m/s, practically as fast as you let the first one go.",
+          "slower": "The last ball rolls off at {{exit}} m/s, more slowly than you let the first one go ({{push}} m/s).",
+          "held": "No ball flies. The last one gets {{passed}} mJ, but breaking away would cost {{leave}} mJ. The new ball now sticks too.",
+          "full": "There is no room for another ball. Set the row back by hand."
+        }
+      },
+      "model": {
+        "in_intro": "Far from the magnet the ball feels almost nothing of it. The closer it comes, the harder the magnet pulls. On this way the magnetic field gives it energy, and it speeds up.",
+        "in": "To the energy at the start comes the energy from the magnetic field. The sum gives the speed at the impact.",
+        "wells": "A group in Lyon measured the pull on steel balls of 28 g and worked out the energy from it: 72 mJ if the ball strikes the magnet itself, 7.2 mJ with one ball between, 1.4 mJ with two. For every further one this page assumes that the value falls once more by the same factor as with the second. So the first ball strikes at 2.27 m/s.",
+        "through_intro": "The blow runs from ball to ball as a pressure wave. On the way part of the energy is lost, clearly more with a magnet in the row than without.",
+        "through": "This share of the energy reaches the last ball. Every ball of the row costs 2.4 percentage points. Without a magnet it says 0.95 instead of 0.61. With a magnet and three balls behind it, 51% gets through.",
+        "to_cradle": "The same blow with no magnet at all:",
+        "out": "What arrives, minus what the last ball needs to get away from the magnet. If that is not more than naught, it stays.",
+        "numbers": "With three balls behind the magnet and 0.10 m/s at the start: the magnetic field gives 72.0 mJ, 35.1 mJ is lost in the row, breaking away costs 1.4 mJ. That leaves 35.7 mJ, or 1.60 m/s, 16 times as fast as let go.",
+        "hand": "This is the hand’s work when it pulls off the ball stuck in front and puts it back behind. Here it is 70.6 mJ. The same work lifts the ball by 26 cm.",
+        "momentum": "The momentum does not come out of nothing either. While the magnet pulls the ball towards it, the ball pulls just as hard at the magnet. It does not slide only because it is fixed to the rail. So the rail takes up the opposite momentum."
+      },
+      "computed": {
+        "intro": "For the result, the energies before and after the blow are enough. Only for the film does one need to know when the ball is where.",
+        "way": "The energy in the magnetic field falls with the sixth power of the distance. It gives the speed at each place, and the speed gives the time.",
+        "sum": "The time is summed up in steps of 2 mm. If the ball strikes the magnet itself, this course fits the measured force. If there are balls between already, the page assumes the same shape. The blow takes so little time to pass through the row that it is drawn as an instant.",
+        "stages": "If several equal cannons stand one after another, each starts with the energy of the one before. The same share is always lost, the same energy always added. So the ball approaches a limit. Here that is 2.29 m/s, and after five cannons it has 98% of it.",
+        "source": "The model and the measured values are by Arsène Chemin and four other researchers (American Journal of Physics, 2017). They do not state how fast the last ball is after a single cannon of this size. Here it is worked out from their numbers. The loss with a magnet comes from one single row of seven balls. They measured ten cannons one after another with smaller balls: there too the speed no longer rose at the end.",
+        "left_out": "Left out are: friction, air and the rolling of the balls, further balls that come loose with the last one, and a magnet that slides a little after all."
+      },
+      "sweet": {
+        "near_far": "The trick is the distance. The first ball falls right up to the magnet, where it pulls hardest. The last one starts two balls farther away, where it pulls only weakly. So the magnetic field gives much and takes little back.",
+        "second": "Afterwards the first ball sticks to the magnet. The next one strikes it and gets only 7.2 mJ. That is exactly what the last one would now have to pay, since there is one ball between on either side. As something is lost in the blow, a gentle roll is not enough.",
+        "hand": "So the energy comes from the magnetic field, and the hand has put it there. Whoever pulls the ball off the magnet and puts it back behind loads the cannon again. No shot is free."
+      },
+      "symbols": {
+        "K0": "the ball’s energy when let go",
+        "K1": "energy at the impact",
+        "Un": "energy from the magnetic field, with n balls between",
+        "Um": "energy to break away, with m − 1 balls between",
+        "n": "steel balls in front of the middle",
+        "m": "steel balls behind the middle",
+        "v1": "speed at the impact",
+        "M": "mass of a ball",
+        "eta": "share of the energy that gets through the row",
+        "K": "energy left to the last ball",
+        "W": "the hand’s work",
+        "x": "distance of the ball’s centre from the magnet",
+        "x0": "that distance when it touches the row",
+        "Ux": "energy from the magnetic field up to that place",
+        "vx": "speed at that place",
+        "t": "time",
+        "Ki": "energy after cannon number i",
+        "Kinf": "energy after very many cannons"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gaussgun_K0": "the ball’s energy when let go",
+        "gaussgun_v1": "speed at the impact",
+        "gaussgun_M": "mass of a ball",
+        "gaussgun_eta": "share of the energy that gets through the row",
+        "gaussgun_n": "steel balls in front of the middle",
+        "gaussgun_m": "steel balls behind the middle",
+        "gaussgun_K": "energy left to the last ball",
+        "gaussgun_W": "the hand’s work",
+        "gaussgun_Kinf": "energy after very many cannons",
+        "gaussgun_U0": "energy from the magnetic field when the ball touches the magnet",
+        "gaussgun_U2": "energy to break away with two balls between",
+        "gaussgun_F": "the magnet’s pull at contact",
+        "gaussgun_R": "radius of a ball",
+        "gaussgun_vinf": "speed after very many cannons"
+      },
+      "cases": {
+        "gaussgun": {
+          "impact": {
+            "setting": "Magnet, three balls behind it, let go at 0.10 m/s.",
+            "title": "The impact: 2.27 m/s",
+            "reads": "The first ball’s speed when it touches the magnet.",
+            "why": "Checks that all the energy from the magnetic field turns into motion. With a high-speed camera the group found this confirmed."
+          },
+          "pull": {
+            "setting": "Magnet, three balls behind it, let go at 0.10 m/s.",
+            "title": "The pull at contact: about 25 N",
+            "reads": "How hard the magnet pulls at the ball that touches it.",
+            "why": "Checks how the energy goes with the distance. The page has 22.7 N, the source says “typically 25 N”."
+          },
+          "out": {
+            "setting": "Magnet, three balls behind it, let go at 0.10 m/s.",
+            "title": "What is left to the last ball: 35.7 mJ",
+            "reads": "The last ball’s energy of motion far from the magnet.",
+            "why": "Checks the whole reckoning of one shot. The source gives no measured value for it.",
+            "step": "Four balls with the magnet let 0.61 − 0.024 · 4 = 0.514 of the energy through. Of 72.14 mJ that is 37.1 mJ, and breaking away costs 1.4 mJ."
+          },
+          "many": {
+            "setting": "Magnet, three balls behind it, let go at 0.10 m/s.",
+            "title": "After very many cannons: 2.29 m/s",
+            "reads": "The speed the ball approaches.",
+            "why": "Checks where the line of cannons stops making the ball faster.",
+            "step": "At the limit every cannon takes away as much as it gives. From K = 0.514 · (K + 72) − 1.4 follows K = 73.3 mJ, and from that the speed."
+          },
+          "hand": {
+            "setting": "Magnet, three balls behind it, let go at 0.10 m/s.",
+            "title": "Setting it back by hand: 70.6 mJ",
+            "reads": "The work to lay the row as it was before the shot.",
+            "why": "Checks where the shot’s energy comes from in the end.",
+            "step": "Pulling the ball off the magnet costs 72 mJ. When it is put back behind, with two balls between, the magnetic field gives back 1.4 mJ."
+          },
+          "seven": {
+            "setting": "Magnet, two balls in front, four behind.",
+            "title": "Seven balls with a magnet: 44% gets through",
+            "reads": "The share of the energy that reaches the last ball.",
+            "why": "Checks the formula for the loss on the one row that was measured with a magnet. The page has 44.2%."
+          }
+        }
+      }
+    }
+  }
+}

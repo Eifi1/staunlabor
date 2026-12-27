@@ -68,7 +68,7 @@ function checkSetting(s: Setting): void {
   if (!within(s.semitones, SEMITONES)) throw new Error("the second tone lies 0 to 36 semitones higher");
 }
 
-const frequencyAt = (mm: number) => GREENWOOD_HZ * (10 ** (SLOPE * (1 - mm / LENGTH_MM)) - BEND);
+export const frequencyAt = (mm: number) => GREENWOOD_HZ * (10 ** (SLOPE * (1 - mm / LENGTH_MM)) - BEND);
 
 /** Where the tone `hz` belongs, mm from the window. */
 export function placeMm(hz: number): number {

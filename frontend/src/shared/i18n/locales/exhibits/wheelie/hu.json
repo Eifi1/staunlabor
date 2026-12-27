@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "wheelie": {
+      "at": {
+        "bike": "Egy motorkerékpár a vezetőjével, oldalról nézve. A kerekek alatt két sáv mutatja, melyik mennyit tart. A középső pont a tömegközéppont: úgy képzelhetjük, mintha ott lenne együtt az egész tömeg.",
+        "you": "Adjon egyre több gázt, és figyelje, mi marad elöl. Aztán fékezzen: most a hátsó kerék válik könnyűvé. Tolja el a tömegközéppontot, és a határ vele együtt mozdul.",
+        "real": "A mi motorunk számított: merev test két keréken, rugózás és menetszél nélkül. A számok semmit sem mondanak egy konkrét, valódi motorról."
+      },
+      "view_scene": "Egy motorkerékpár a vezetőjével oldalról. A tömegközéppontból ferde nyíl mutat az útra, mindkét kerék alatt egy sáv jelzi a terhelését",
+      "view_load": "A hátsó és az első kerék terhelése minden gázadásnál és fékezésnél: az egyik nő, miközben a másik csökken",
+      "view_hold": "Az a tolóerő, amely lebegve tartja a felemelt kereket, a szöge szerint: a billenőpontig nullára csökken",
+      "view_trick": "Háromszög a tömegközéppontból és abból a két helyből, ahol a gumik az utat érik",
+      "scene": {
+        "rear": "hátul {{n}} N",
+        "front": "elöl {{n}} N",
+        "time": "idő: {{s}} s",
+        "angle": "megdőlt: {{deg}}°"
+      },
+      "chart": {
+        "rear": "hátsó kerék",
+        "front": "első kerék",
+        "needed": "megtartja a kereket",
+        "held": "az Ön gáza vagy féke",
+        "axis_push": "fék (−) és gáz (+), m/s²",
+        "axis_load": "terhelés, 100 % = a teljes súly",
+        "axis_angle": "a felemelt kerék szöge, fok",
+        "axis_hold": "gáz, m/s²",
+        "axis_brake": "fék, m/s²",
+        "load_caption": "Ki mennyit tart? A vonalak ott érnek véget, ahol a gumi már nem ad át több tolóerőt. A terhelés abban a pillanatban látható, amikor a tolóerő megindul.",
+        "hold_caption": "Amíg a szaggatott vonal a görbe fölött van, a kerék tovább emelkedik. A távolság minden fokkal nő."
+      },
+      "trick": {
+        "centre": "tömegközéppont",
+        "throttle": "gáz: {{g}} g",
+        "brake": "fék: {{g}} g",
+        "front_lifts": "az első kerék felemelkedik",
+        "rear_lifts": "a hátsó kerék felemelkedik",
+        "caption": "A kezdeti motor. Szaggatottan a lefelé irányuló húzás álló helyzetben, színesen a ferde húzás a két határon."
+      },
+      "play": {
+        "title": "Adjon gázt",
+        "hint": "Tolja a csúszkát lassan jobbra, amíg az első kerék felemelkedik. Aztán balra: mi emelkedik fel fékezéskor?",
+        "caption": "A kerekek, a tengelytáv és a tömegközéppont azonos léptékű, a gép és a vezető vázlat. A nyíl a súly és a tehetetlenség együttes húzása. A billenőpontnál a kép megáll. A modell egy rögzített hely körül fordul, ezért a gumi közben kissé az útba merül.",
+        "machine": "Jármű",
+        "machines": {
+          "sport": "motor",
+          "bicycle": "kerékpár",
+          "long": "hosszú és alacsony"
+        },
+        "just_up": "Gáz az emelkedésig",
+        "just_over": "Fék az emelkedésig",
+        "push": "Gáz (+) és fék (−)",
+        "push_hint": "Milyen gyorsan nőjön vagy csökkenjen a jármű sebessége. 9,8 m/s² az 1 g, annyi, mint a szabadesésé.",
+        "height": "A tömegközéppont magassága",
+        "height_hint": "Az út fölött, a vezetővel együtt.",
+        "centre": "A tömegközéppont a hátsó kerék előtt",
+        "centre_hint": "Vízszintesen mérve, onnan, ahol a hátsó gumi az utat éri.",
+        "wheelbase": "Tengelytáv",
+        "wheelbase_hint": "Keréktől kerékig. A terhelést megváltoztatja, a gázadás határát nem.",
+        "mass": "Tömeg a vezetővel",
+        "mass_hint": "A terhelést megváltoztatja, de a két határ egyikét sem.",
+        "grip": "A gumik tapadása",
+        "grip_hint": "Egy gumi legfeljebb a terhelése ennyiszeresével tol. Az 1,2 feltételezett érték, jól tapadó gumira száraz úton.",
+        "in_g": "= {{g}} g",
+        "liftoff_tile": "Az első kerék felemelkedik ennél",
+        "tip_tile": "A hátsó kerék fékezéskor felemelkedik ennél",
+        "drive_tile": "A hátsó gumi ennél többet nem ad át",
+        "brake_tile": "Az első gumi egyedül ennél jobban nem fékez",
+        "foot_tile": "A nyíl ennyivel a hátsó kerék előtt éri az utat",
+        "balance_tile": "Az első kerék billenőpontja",
+        "hold_tile": "Gáz, amely félúton megtartja a kereket",
+        "power_tile": "Teljesítmény az emeléshez 50 km/h-nál",
+        "status": {
+          "rest": "Gáz és fék nélkül az első kerék a súly {{front}} %-át tartja, a hátsó {{rear}} %-át.",
+          "drive": "Az első kerék még a súly {{share}} %-át tartja. {{a}} m/s²-nél már semmit.",
+          "drive_never": "Az első kerék még a súly {{share}} %-át tartja. Felemelkedni itt nem tud: {{a}} m/s² fölött előbb kipörög a hátsó kerék.",
+          "drive_slip": "A hátsó kerék kipörög: a gumi legfeljebb {{a}} m/s²-et ad át. Az első kerék a földön marad.",
+          "drive_up": "Az első kerék felemelkedik. Ha a gáz így marad, {{s}} s után eléri a billenőpontot.",
+          "drive_slow": "Az első kerék felemelkedik, de lassan: {{s}} s után még nem érte el a billenőpontot.",
+          "brake": "A hátsó kerék még a súly {{share}} %-át tartja. {{a}} m/s² lassulásnál már semmit.",
+          "brake_never": "A hátsó kerék még a súly {{share}} %-át tartja. Felemelkedni itt nem tud: {{a}} m/s² fölött előbb megcsúszik az első kerék.",
+          "brake_slip": "Az első kerék csúszik: egyedül legfeljebb {{a}} m/s²-tel fékez. A hátsó kerék a földön marad.",
+          "brake_up": "A hátsó kerék felemelkedik. Ha a fék így marad, {{s}} s után eléri a billenőpontot.",
+          "brake_slow": "A hátsó kerék felemelkedik, de lassan: {{s}} s után még nem érte el a billenőpontot.",
+          "slip_too": "A gumi közben csúszik, és csak {{a}} m/s²-et ad át."
+        }
+      },
+      "sweet": {
+        "trick": "Az út egészen lent, a hátsó guminál tol. A tömeg, amelynek gyorsulnia kell, följebb van. A lenti tolás és a fenti lusta tömeg hátrafelé fordítja a motort, és ezt csak a súlya fékezi.",
+        "pull": "Egyetlen nyílról leolvasható. Vegye együtt a súlyt, amely lefelé húz, és a tehetetlenséget, amely gázadáskor hátrafelé húz: ferde húzás lesz belőlük. Amíg ez a kerekek között éri az utat, mindkettő a földön marad. Ha pontosan a hátsó kerék alá mutat, az első kerék már semmit sem tart.",
+        "foot": "A ferde húzás ennyivel a hátsó kerék előtt éri az utat. Gáz nélkül ez a b távolság, minden kis gázzal kevesebb, és nullánál az első kerék felemelkedik.",
+        "after": "Ezután kényes a helyzet. Ha a kerék már fent van, a tömegközéppont magasabban és hátrébb van, és kevesebb gáz is ott tartaná. Aki így hagyja a gázt, az ezért egyre gyorsabban borul. A billenőponton a tömegközéppont pontosan a hátsó kerék fölött van, és már egyáltalán nem kellene gáz."
+      },
+      "model": {
+        "intro": "Két kerék tartja a súlyt, és az út a hátsó keréknél tol. Ha a forgást arra a helyre számítjuk, ahol az egyik gumi áll, csak a másik kerék terhelése marad.",
+        "loads": "Az elülső és a hátsó terhelés. A kettő együtt a teljes súly. Ami elöl eltűnik, az hátul hozzáadódik: a nagyságú tolásnál az m·a·h/L mennyiség. Fékezéskor a negatív, és minden fordítva történik.",
+        "load_numbers": "A kezdeti értékekkel álló helyzetben mindkét kerék 1177 N-t tart. 5 m/s²-nél elöl még 577 N marad, hátul 1777 N lesz.",
+        "limits": "Az első gyorsulásnál az első kerék már semmit sem tart, a második lassulásnál a hátsó. A tömeg egyikben sem szerepel.",
+        "limit_numbers": "A mi tömegközéppontunk 70 cm-rel van a hátsó kerék előtt és 70 cm magasan, ez 1,00 g. Ha 10 cm-rel hátrébb kerül, 0,86 g is elég. Egy egyenes üléshelyzetű kerékpárnál a Wikipédia szerint körülbelül 60 cm-rel van az első kerék mögött és 120 cm magasan: fékezéskor a hátsó kerék ekkor már 0,5 g-nél felemelkedik.",
+        "measured": "Egy mérnökiroda három sportmotoron mérte meg, elöl fékezve az átbukásig: átlagosan 0,80–0,86 g. A mi motorunk 1,00 g-ig jutna. Hogy a háromnak hol volt a tömegközéppontja, azt az összefoglaló nem mondja meg, a miénk pedig feltételezett.",
+        "grip_intro": "Ahhoz, hogy a kerék emelkedjen, az útnak is fel kell vennie a tolást. Egy gumi legfeljebb a terhelése μ-szörösével tol.",
+        "grip": "Ennyire tud gyorsítani a hátsó gumi, amíg mindkét kerék a földön van. Minél több terhelés vándorol hátra, annál jobban tapad. Ha μ legalább akkora, mint b/h, az első kerék előbb felemelkedik, mint ahogy a hátsó kipörögne.",
+        "grip_numbers": "A mi motorunknak ehhez legalább 1,0 tapadás kell. Száraz aszfalton a gumira a Wikipédia gyakran 0,5–0,8-at ad meg. 0,8-del csak 6,5 m/s² volna lehetséges, és az első kerék lent maradna. A hosszú, alacsony gépek ezért inkább megcsúsznak, mint hogy egy kerekük felemelkedjen.",
+        "power": "Az emelkedéshez legalább szükséges teljesítmény. A sebességgel nő: ezért lassan könnyebben megy, mint gyorsan. A menetszél nincs beleszámítva.",
+        "power_numbers": "A mi motorunknak 50 km/h-nál 32,7 kW kell, 100 km/h-nál a kétszerese.",
+        "countersteer": "Hogy egy motor hogyan jut be a kanyarba, azt ez mutatja:"
+      },
+      "computed": {
+        "system": "Az emelkedés után a motor merev testként fordul el azon hely körül, ahol a másik kerék áll.",
+        "turn": "A tolás felfelé fordítja a motort, a súly vissza. Minden fokkal hosszabb lesz a tolás erőkarja, és rövidebb a súlyé.",
+        "turn_numbers": "11 m/s²-nél a mi motorunk 0,99 s után ér a billenőpontra, 45°-ra, és ott másodpercenként 161 fokkal fordul.",
+        "hold": "Ez a gáz tartaná a kereket lebegve a θ szögnél. A földön ez az emelkedés határa, a billenőponton nulla.",
+        "cartpole": "Egy kocsi, amely egy rudat egyenesen tart, ugyanezt a feladatot oldja meg:",
+        "solved": "A terhelések és a határok képletek. A fordulást az oldal 1 ms-os lépésekben számolja a Runge–Kutta-módszerrel, a billenőpontig, legfeljebb 3 s-ig. A fékezés 90 km/h-ról indul, és csak az első fékkel.",
+        "assumed": "A 240 kg-os tömeg és a billenéssel szembeni tehetetlenség egy közzétett versenymotor-modellből való. Az 1,4 m-es tengelytáv egy sportmotoré. Feltételezett a tömegközéppont helye és a tapadás, a kerékpárnál a tömeg és a tengelytáv is, a hosszú, alacsony gépnél pedig minden.",
+        "left_out": "Kimaradt a rugózás, a lánc húzása, a menetszél és a vezető mozgása. Az is hiányzik, hogy maguknak a kerekeknek is gyorsabban kell forogniuk: ez az első kereket egy kicsit korábban emeli fel. És a terhelés, amelyet a felfelé fordulás változtat a gumin, a tapadásnál nem számít bele."
+      },
+      "symbols": {
+        "Nf": "az első kerék terhelése",
+        "Nr": "a hátsó kerék terhelése",
+        "m": "tömeg a vezetővel",
+        "a": "gyorsulás, fékezéskor negatív",
+        "g": "nehézségi gyorsulás, 9,80665 m/s²",
+        "L": "tengelytáv",
+        "b": "a tömegközéppont távolsága a hátsó kerék előtt",
+        "h": "a tömegközéppont magassága",
+        "amax": "gyorsulás, amelynél az első kerék felemelkedik",
+        "dmax": "lassulás, amelynél a hátsó kerék felemelkedik",
+        "amu": "a hátsó gumi által átadott legnagyobb gyorsulás",
+        "mu": "a gumi tapadása, egység nélkül",
+        "P": "a szükséges teljesítmény",
+        "v": "sebesség",
+        "theta": "a szög, amennyivel a motor megdőlt",
+        "phi": "a tömegközéppont szöge az út fölött, a hátsó keréktől nézve, a földön",
+        "r": "a tömegközéppont távolsága attól a helytől, ahol a gumi áll",
+        "k": "tehetetlenségi sugár, 0,5 m: mennyire oszlik el a tömeg a középpontja körül",
+        "ahold": "gáz, amely lebegve tartja a kereket",
+        "x": "a hely, ahol a ferde húzás az utat éri, a hátsó keréktől előre mérve"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelie": {
+          "liftoff": {
+            "title": "Emelkedés 14,7 m/s²-nél",
+            "setting": "Tengelytáv 1,5 m, a tömegközéppont 75 cm-rel a hátsó kerék előtt és 50 cm magasan: egy közzétett modell méretei.",
+            "reads": "A Wikipédia képlete, „Wheelie”.",
+            "why": "Azt a határt ellenőrzi, ahol az első kerék már semmit sem tart."
+          },
+          "transfer": {
+            "title": "5 m/s²-nél 600 N vándorol hátra",
+            "setting": "A kezdeti motor, gáz 5 m/s².",
+            "reads": "A terhelésátvitel egyenlete a Wikipédiából.",
+            "why": "Azt ellenőrzi, mennyi terhelést veszít az első kerék gázadáskor."
+          },
+          "bicycle": {
+            "title": "Az egyenes kerékpár fél g-nél átbillen",
+            "setting": "A tömegközéppont 60 cm-rel az első kerék mögött és 120 cm magasan.",
+            "reads": "Ezekre a méretekre a Wikipédia legfeljebb 0,5 g-t ad meg.",
+            "why": "A fékezés határát ellenőrzi, ahol a hátsó kerék felemelkedik."
+          },
+          "sliding": {
+            "title": "Mindkét kerék csúszik: hátul még 235 N",
+            "setting": "A kezdeti motor, 0,8 g-vel fékezve; a csúszka −7,8-at mutat.",
+            "reads": "A Wikipédia képlete két blokkolt kerékre, 0,8-es tapadással.",
+            "why": "A hátsó kerék terhelését ellenőrzi röviddel a határ előtt."
+          },
+          "power": {
+            "title": "32,7 kW az emelkedéshez 50 km/h-nál",
+            "setting": "A kezdeti motor.",
+            "reads": "A legkisebb teljesítmény a Wikipédiából, „Wheelie”.",
+            "why": "Az emelkedéshez legalább szükséges teljesítményt ellenőrzi."
+          },
+          "turning": {
+            "title": "A billenőponton 2,81 rad/s",
+            "setting": "A kezdeti motor, gáz 11 m/s².",
+            "reads": "Az energia: a tolás és a súly addig végzett munkája.",
+            "why": "Azt a fordulást ellenőrzi, amelyet az oldal lépésről lépésre számol.",
+            "step": "Kilogrammonként a tolás munkája a·b, mert a tömegközéppont b-vel hátrébb kerül. A súly ebből g·(r − h)-t elvesz, mert r − h-val följebb kerül. Ami marad, az a forgás energiája."
+          }
+        }
+      },
+      "symbols": {
+        "wheelie_a": "gyorsulás",
+        "wheelie_g": "nehézségi gyorsulás",
+        "wheelie_b": "a tömegközéppont távolsága a hátsó kerék előtt",
+        "wheelie_h": "a tömegközéppont magassága",
+        "wheelie_L": "tengelytáv",
+        "wheelie_m": "tömeg a vezetővel",
+        "wheelie_amin": "az emelkedéshez szükséges legkisebb gyorsulás",
+        "wheelie_dN": "terhelés, amely az első kerékről a hátsóra vándorol",
+        "wheelie_dmax": "a legnagyobb lassulás az átbukás előtt",
+        "wheelie_c": "a tömegközéppont távolsága az első kerék mögött",
+        "wheelie_Nr": "a hátsó kerék terhelése",
+        "wheelie_mu": "a gumik tapadása",
+        "wheelie_P": "a szükséges legkisebb teljesítmény",
+        "wheelie_v": "sebesség",
+        "wheelie_omega": "a fordulás sebessége a billenőponton",
+        "wheelie_k": "tehetetlenségi sugár",
+        "wheelie_r": "a tömegközéppont távolsága a hátsó kerék támaszpontjától"
+      }
+    }
+  }
+}

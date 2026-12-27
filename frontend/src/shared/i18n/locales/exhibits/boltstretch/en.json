@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "boltstretch": {
+      "at": {
+        "nut": "Two plates, one bolt, one nut. You tighten the nut with a spanner. Once it sits firmly, it is tempting to slip a pipe over the spanner and turn a little further.",
+        "page": "Here you may. Make the spanner longer, pull harder or more gently, and hang a load on the plates. The page shows what the bolt makes of it."
+      },
+      "view_scene": "A bolt with its nut holds two cut-open plates together, with a spanner on the nut. Beside it the forces, below it a bar that shows at which torque the joint opens, holds, the bolt stretches for good or snaps",
+      "view_friction": "Six bars: how hard the same torque presses the plates together when the coefficient of friction is 0.08 to 0.30",
+      "scene": {
+        "hand": "{{newton}} N at {{cm}} cm",
+        "bolt": "The bolt pulls with",
+        "joint": "Plates still press with",
+        "load": "The load tugs with",
+        "torque": "Torque: {{nm}} N·m"
+      },
+      "zones": {
+        "opens": "load opens the plates",
+        "holds": "holds",
+        "gives": "stretches for good",
+        "snaps": "snaps"
+      },
+      "rows": {
+        "title": "Clamping force at {{nm}} N·m",
+        "needed": "needed: {{kn}} kN",
+        "snapped": "snaps"
+      },
+      "play": {
+        "title": "Tighten it",
+        "hint": "Make the spanner longer, centimetre by centimetre.",
+        "size": "Bolt",
+        "grade": "Property class",
+        "caption": "The spanner is drawn to scale; beyond 16 cm there is a pipe on it. The cross in the circle is the hand, pulling into the picture. How far the plates gape is not computed. If the pointer stands at the far right, the torque is that great or greater.",
+        "spanner_cm": "Length of the spanner",
+        "spanner_cm_hint": "From the middle of the nut to the hand.",
+        "hand_n": "Pull of the hand",
+        "hand_n_hint": "150 N is what a load of 15 kg weighs.",
+        "load_kn": "Load on the joint",
+        "load_kn_hint": "Pulls the plates apart once the nut is tight. 10 kN is about the weight of a tonne.",
+        "friction": "Coefficient of friction",
+        "friction_hint": "In the thread and under the nut. Small when oiled, large when dry and rough.",
+        "clamp_tile": "clamping force without load",
+        "open_tile": "load at which the plates part",
+        "stretch_tile": "bolt longer, as a spring, by",
+        "used_tile": "stress in the bolt, 100 % is the yield point",
+        "share_tile": "share of the torque that tensions the bolt",
+        "least_tile": "needed at least",
+        "give_tile": "stretches for good from",
+        "snap_tile": "snaps from",
+        "snapped": "snapped",
+        "status": {
+          "holds": "It holds. The bolt presses the plates together with {{clamp}} kN, the weight of {{tonnes}} tonnes. Under the load of {{load}} kN, {{joint}} kN of that remain.",
+          "opens": "Too loose: the load of {{load}} kN opens the joint. It would take at least {{least}} N·m, and you have {{nm}} N·m.",
+          "gives": "Too tight: with {{nm}} N·m the bolt stretches for good. Here that begins at {{give}} N·m, and at {{snap}} N·m it snaps.",
+          "snaps": "Snapped. The bolt stands at most {{snap}} N·m here, and you have {{nm}} N·m.",
+          "none": "No torque is right here. To keep the load of {{load}} kN from opening anything would take {{least}} N·m, but the bolt stretches for good from {{give}} N·m on.",
+          "weak": "This bolt is too weak: the load of {{load}} kN alone stretches it for good or tears it, however tight you make it."
+        }
+      },
+      "model": {
+        "intro": "A bolt is a very stiff spring. The nut climbs up the thread and pulls the bolt longer, by 0.09 mm at the start of this page. The bolt wants to go back and presses the plates together. That force is called the clamping force or preload.",
+        "clamp": "The clamping force: the torque divided by the diameter and by a number that holds mostly friction.",
+        "spring": "The plates are springs too, only much stiffer; the page takes them five times as stiff. When a load pulls at the joint, the bolt gets a little longer and the plates relax a little. The two share the load.",
+        "shared": "What the bolt carries under load as long as the plates touch. Its part of the load is only a sixth here: of 10 kN it feels 1.7 kN.",
+        "opens": "The load at which the plates part. With the numbers from the start it is 20.7 kN. After that the bolt carries the whole load alone.",
+        "stress": "What the bolt has to bear. Tightening does not only pull it, it also twists it, and the two add up.",
+        "grade": "How much it bears is stamped on its head, 8.8 for example. The first number times a hundred is the tensile strength, 800 MPa: there it snaps. The second tells at what part of that it stretches for good: at 0.8 of it, which is 640 MPa. Up to there it springs back.",
+        "link_screwthread": "Why the nut does not turn back by itself:",
+        "link_straingauge": "Another metal that stretches unseen under a load:"
+      },
+      "computed": {
+        "how": "The page uses formulas, no time steps. Hand and spanner give the torque, and that gives the clamping force and the stress in the bolt. The three limits in the bar are the same formulas, solved for the torque.",
+        "factor": "The number between torque and clamping force. The first part is the thread as a ramp with friction, the second the friction under the nut.",
+        "twist": "How strongly tightening twists the bolt, compared with the pull.",
+        "stretch": "How much longer the bolt gets as long as it springs back. The page reckons with 40 mm of stretched length, threaded all along.",
+        "sources": "The formula for the torque and the factor of five for the stiffness of the plates stand in a NASA manual from 1990. Pull and twist are joined as in the guideline VDI 2230. Tables made by that guideline mostly use 90 % of the yield point; the page meets one such table for an M8 and an M12 to within little more than one per cent.",
+        "left_out": "Left out: that a thread can strip, that surfaces settle and the clamping force drops, that plates can be soft, and that bolts tire under a changing load. How far a bolt stretches for good is not computed; beyond the yield point the page simply lets the force go on growing with the torque. The twist from tightening stays in the bolt whole in this reckoning, while in reality part of it goes back. For real joints the maker’s figures count, not this page."
+      },
+      "sweet": {
+        "answer": "A bolt is tight enough when the load does not part the plates, and not too tight as long as it still springs back. Between the two lies a window. For the bolt from the start, under a load of 10 kN, it runs from 10.9 to 25.2 N·m.",
+        "lever": "With a spanner of 15 cm and 150 N at the hand you are at 22.5 N·m, well inside the window. The bolt then presses 115 times as hard as your hand pulls. In this model, with a load of 10 kN and a friction of 0.12, it stretches for good with 17 cm and snaps with 22 cm. That is why the pipe is so dangerous: the hand pulls no harder than before.",
+        "friction": "The second catch cannot be seen. Only 15 % of the torque here tensions the bolt; friction eats 85 %. If friction changes a little, the clamping force changes a lot. Here is your torque on six equal bolts, from well oiled to dry:",
+        "caption": "On the left the coefficient of friction, on the right the clamping force. The dashed line is what the load demands at least. The colours are those of the bar above: blue opens, green holds, orange stretches for good, red snaps.",
+        "scatter": "With the numbers from the start the oiled bolt presses with 24.1 kN and stretches for good, the driest with 7.6 kN and opens. That is more than three times as much, at the same torque. So a torque wrench does not measure how hard the bolt presses. A report from Sandia National Laboratories gives ±35 % for it on dry bolts and ±25 % on lubricated ones.",
+        "why": "And why so tight at all? As long as the plates touch, the bolt gets only a small part of any load. If the load goes up and down, the bolt hardly feels it and lasts longer. In a loose joint the bolt carries every change in full."
+      },
+      "symbols": {
+        "T": "torque on the nut: pull of the hand times length of the spanner",
+        "F": "clamping force",
+        "K": "number for thread and friction, 0.16 at the start",
+        "d": "diameter of the bolt",
+        "d2": "middle diameter of the thread",
+        "d0": "diameter of the stress area",
+        "phi": "angle of the thread, unrolled to a ramp",
+        "rho": "angle of friction in the thread",
+        "A": "stress area, the cross-section of the bolt that bears",
+        "k": "twist in proportion to pull",
+        "L": "load on the joint",
+        "C": "part of the load that the bolt carries, here a sixth",
+        "FS": "force in the bolt under load",
+        "Lstar": "load at which the plates part",
+        "sigma": "stress in the bolt from pull and twist",
+        "mu": "coefficient of friction",
+        "dl": "how much longer the bolt gets",
+        "l": "stretched length, 40 mm",
+        "E": "modulus of elasticity of steel, 210 GPa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boltstretch": {
+          "table": {
+            "title": "21.6 N·m tension an M8 to 19.1 kN",
+            "setting": "M8, class 8.8, friction 0.10, 135 N at 16 cm, no load.",
+            "reads": "“clamping force without load”.",
+            "why": "Checks the way from torque to clamping force against a maker’s table. The page gets 19.3 kN; it reckons with a slightly smaller ring under the nut."
+          },
+          "twelve": {
+            "title": "93 N·m tension an M12 to 41.9 kN",
+            "setting": "M12, class 8.8, friction 0.14, 310 N at 30 cm, no load.",
+            "reads": "“clamping force without load”.",
+            "why": "The same table, a thicker bolt and more friction."
+          },
+          "ninety": {
+            "title": "The table uses 90 % of the yield point",
+            "setting": "M8, class 8.8, friction 0.10, 135 N at 16 cm, no load.",
+            "reads": "“stress in the bolt”.",
+            "why": "Checks how pull and twist are added up. The table is made for 90 %, the page finds 91 %, because its clamping force is a little higher too."
+          },
+          "stretch": {
+            "title": "The bolt gets 0.09 mm longer",
+            "setting": "The numbers from the start.",
+            "reads": "“bolt longer, as a spring, by”.",
+            "why": "Checks the bolt as a spring.",
+            "step": "By the NASA manual’s formula 22.5 N·m give 17.28 kN. On 36.6 mm² of steel and a length of 40 mm, Hooke’s law makes that 0.0899 mm."
+          },
+          "opens": {
+            "title": "At 20.7 kN the plates part",
+            "setting": "The numbers from the start.",
+            "reads": "“load at which the plates part”.",
+            "why": "Checks how bolt and plates share the load.",
+            "step": "If the plates are five times as stiff, the bolt carries a sixth of the load. The plates are free when five sixths of the load equal the clamping force: 17.28 kN times 1.2 is 20.73 kN."
+          },
+          "snaps": {
+            "title": "Without load the M8 snaps at 33.6 N·m",
+            "setting": "M8, class 8.8, friction 0.12, no load.",
+            "reads": "“snaps from”.",
+            "why": "Checks the upper end of the window.",
+            "step": "In the guideline’s formula the tensile strength, 800 MPa, takes the place of the yield point. That gives the clamping force at which the bolt snaps, and the formula for the torque makes it 33.64 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "boltstretch_T": "torque on the nut: pull of the hand times length of the spanner",
+        "boltstretch_F": "clamping force",
+        "boltstretch_K": "number for thread and friction, 0.16 at the start",
+        "boltstretch_d": "diameter of the bolt",
+        "boltstretch_A": "stress area, the cross-section of the bolt that bears",
+        "boltstretch_k": "twist in proportion to pull",
+        "boltstretch_dl": "how much longer the bolt gets",
+        "boltstretch_l": "stretched length, 40 mm",
+        "boltstretch_E": "modulus of elasticity of steel, 210 GPa",
+        "boltstretch_Lstar": "load at which the plates part",
+        "boltstretch_C": "part of the load that the bolt carries, here a sixth",
+        "boltstretch_eta": "stress in the bolt as a share of the yield point",
+        "boltstretch_Re": "yield point of the bolt",
+        "boltstretch_Tm": "torque at which the bolt snaps",
+        "boltstretch_Rm": "tensile strength of the bolt"
+      }
+    }
+  }
+}

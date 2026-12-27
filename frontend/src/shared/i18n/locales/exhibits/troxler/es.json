@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "troxler": {
+      "at": {
+        "stare": "Una pequeña cruz sobre un campo gris y, a su alrededor, un anillo pálido de borde difuso. Mire solo la cruz y mueva los ojos lo menos posible. A muchas personas el anillo se les desvanece al cabo de unos segundos y el gris llena el hueco. Una mirada a un lado, y vuelve.",
+        "edge": "Después ponga el borde nítido e inténtelo otra vez. Ahora el anillo resiste mucho más.",
+        "private": "Con el cronómetro mide cuánto tarda usted. Sus tiempos se quedan en esta página hasta que la cierre; no se guarda ni se envía nada."
+      },
+      "view_field": "Un campo gris con una cruz en el centro y un anillo pálido alrededor",
+      "view_preview": "Una cruz sobre gris y, alrededor, un anillo de borde difuso, dibujado más fuerte que en la página",
+      "view_run": "Lo fuerte que sigue siendo el anillo durante un minuto sacado al azar, con los saltos del ojo",
+      "view_edge": "Lo que cambia el mismo salto del ojo en un borde nítido y en el borde del anillo",
+      "view_wait": "Cuánto tarda de media en desaparecer el anillo, según la anchura de su borde",
+      "run": {
+        "axis": "Intensidad del anillo (1× apenas se ve)",
+        "jumps": "Saltos del ojo",
+        "never": "En este minuto sacado al azar el anillo no desaparece nunca.",
+        "gone": "En este minuto sacado al azar el anillo desaparece por primera vez a los {{first}} s y falta {{hidden}} s en total.",
+        "caption": "Un ejemplo del modelo, no de sus ojos. Cada raya es un salto del ojo; el fondo de color marca cuándo no se ve el anillo.",
+        "again": "Sacar otro minuto"
+      },
+      "edge": {
+        "sharp": "borde nítido",
+        "yours": "Su anillo: borde {{edge}}°",
+        "part": "{{percent}} %",
+        "comes_back": "Cuánto del anillo devuelve el salto",
+        "caption": "La luz a través del borde, tal como llega al ojo: en trazos antes del salto, en línea continua después. La barra gruesa muestra cuánto cambia la luz en un punto del ojo. El salto es igual de grande las dos veces."
+      },
+      "wait": {
+        "axis": "Tiempo medio hasta que desaparece el anillo",
+        "edge": "Anchura del borde",
+        "caption": "Para el anillo que ha elegido arriba; el punto es su borde. A la derecha de la línea de trazos ningún salto devuelve el anillo. El eje del tiempo está comprimido, y lo que tarda más de 1000 s aparece en el borde superior."
+      },
+      "play": {
+        "title": "Mire solo la cruz",
+        "hint": "Ponga el dedo en el botón, mire la cruz y pulse. Vuelva a pulsar el mismo botón en cuanto el anillo haya desaparecido; en el ordenador sirve también la barra espaciadora. Así el ojo no tiene que buscar el botón.",
+        "start": "Poner el cronómetro",
+        "gone": "Ya no está",
+        "edges": "Borde del anillo",
+        "edge_names": {
+          "sharp": "nítido",
+          "soft": "difuso",
+          "softest": "muy difuso"
+        },
+        "edge": "Anchura del borde",
+        "edge_hint": "El anillo se aclara desde el gris a lo largo de estos grados. Un grado es una diecisieteava parte del campo gris.",
+        "distance": "Distancia a la cruz",
+        "distance_hint": "De la cruz al centro de la banda del anillo. Se midió entre 2° y 6°, por eso el control no va más allá.",
+        "strength": "Intensidad del anillo",
+        "strength_hint": "Cuántas veces más fuerte es el anillo que uno que apenas se ve. Se dibuja con un 4 % más de luz por unidad; lo fuerte que le parezca depende de su pantalla y de sus ojos.",
+        "jumps": "Saltos del ojo",
+        "jumps_hint": "Incluso quien mantiene la mirada quieta hace pequeños saltos involuntarios con los ojos, uno o dos por segundo. El control solo afecta al modelo.",
+        "caption": "La imagen está quieta. Los grados son correctos si su ojo está a unas 3,3 veces la anchura del campo gris.",
+        "expects": {
+          "at_once": "En el modelo ningún salto del ojo devuelve este anillo de forma apreciable: desaparece a los {{still}} s.",
+          "pause": "En el modelo el anillo solo desaparece cuando el ojo no da ningún salto durante {{pause}} s. La pausa es así de larga tras el {{percent}} % de los saltos. Hasta entonces pasan de media {{wait}}."
+        },
+        "wait": {
+          "seconds": "{{value}} s",
+          "minutes": "{{value}} min",
+          "hours": "más de dos horas"
+        },
+        "status": {
+          "ready": "El dedo en el botón, la mirada en la cruz, y pulse.",
+          "running": "El tiempo corre. Mire solo la cruz y pulse en cuanto el anillo haya desaparecido.",
+          "done": "A usted el anillo se le fue a los {{seconds}} s.",
+          "mean": "Media de {{tries}} intentos con este anillo: {{mean}} s."
+        },
+        "share_tile": "Un salto devuelve",
+        "pause_tile": "Pausa necesaria sin saltos",
+        "still_tile": "Con el ojo del todo quieto, desaparece a los",
+        "limit_tile": "Ningún salto ayuda desde un borde de"
+      },
+      "model": {
+        "intro": "El ojo comunica sobre todo lo que cambia. Donde la luz sigue igual, se acostumbra a ella y comunica cada vez menos. El modelo solo sigue con cuánta fuerza se comunica todavía el anillo, comparado con uno que apenas se ve.",
+        "fade": "Así se desvanece el anillo cuando el ojo está del todo quieto. Empieza k veces más fuerte que el más débil visible y desaparece cuando v ha bajado a 1. Burbeck y Kelly hallaron en 1984 que las imágenes que se mantienen fijas en la retina se desvanecen por la misma adaptación que crea las postimágenes. Para las postimágenes, Kelly y Martinez-Uriegas midieron de 4 a 8 s; la página toma el centro, 6 s.",
+        "jump": "Pero el ojo nunca está del todo quieto. Un pequeño salto lleva el borde del anillo a lugares que aún no se han acostumbrado a él. Si el borde es más estrecho que el salto, la luz cambia allí en todo el anillo; si no, solo en una parte. Se supone un salto de 0,375°, el centro del intervalo en el que McCamy y otros contaron más saltos en 2012.",
+        "pause": "Este es el tiempo que el anillo sigue a la vista tras un salto, y por tanto el que el ojo debe pasar sin saltar hasta que desaparece. Más afuera, un salto hace menos: Levinson, Pack y Baillet midieron en 2025 pausas de 2,2 s a 2° de distancia y de 1,9 s a 6°, es decir, 0,079 s menos por grado.",
+        "pause_ends": "La pausa nunca es más larga que t₀, porque un salto devuelve como mucho el anillo entero. Si sale cero o menos, ningún salto lo devuelve.",
+        "wait": "Esto es lo que se tarda de media. En el modelo los saltos llegan al azar e independientes unos de otros, f por segundo. Por eso la espera no crece al mismo paso que la pausa necesaria, sino exponencialmente.",
+        "numbers": "Con los supuestos de la página (k = 3, f = 0,9 por segundo, 4° de distancia): en el borde difuso de 0,8° un salto devuelve el 47 %, basta una pausa de 2,0 s y el anillo desaparece de media a los 10,4 s. En el borde nítido cada salto lo devuelve todo. Entonces hace falta una pausa de 6,6 s, que solo llega tras 3 de cada 1000 saltos, y de media se tarda 7 minutos.",
+        "study": "¿Hasta qué punto es cierto? En el estudio de Levinson y otros, una diferencia de color débil con borde difuso desapareció ante 21 personas a los 7,5 s de media; el modelo da 7,3 s si k se elige de modo que salga la pausa medida. Con un borde nítido fueron 9,1 s, en el modelo unos 25 s. No se pueden comparar directamente, pues el estudio cortaba cada ensayo a los 20 s. Si en el modelo se cuenta solo lo que desaparece hasta entonces, son unos 10 s. Pero eso es allí poco más de la mitad de los ensayos; cuántos fueron en el estudio no lo dice su texto principal.",
+        "dispute": "No todo está aclarado. McCamy y otros hallaron que los saltos más grandes devuelven más, como en el modelo; Levinson y otros no hallaron ningún efecto del tamaño. Engbert y Mergenthaler hallaron en 2006 que los saltos no llegan puramente al azar, sino más bien cuando la imagen se desplaza poco en la retina. Y Hsieh y Tse mostraron en 2006 que una parte de la desaparición ocurre en el cerebro, no en el ojo.",
+        "afterimage": "Lo que deja la misma adaptación cuando la imagen se va:",
+        "blindspot": "Otro hueco que se llena solo:"
+      },
+      "computed": {
+        "system": "Todo depende de una magnitud: con cuánta fuerza se comunica todavía el anillo. Entre dos saltos baja, tanto más deprisa cuanto mayor es.",
+        "rate": "Una ecuación diferencial lineal de primer orden. Cada salto vuelve a fijar v, como mucho en k.",
+        "solved": "Nada se calcula paso a paso: entre los saltos vale la curva exponencial, y la espera media es una fórmula cerrada. Solo el minuto dibujado saca al azar los momentos de los saltos.",
+        "left_out": "Se dejan fuera la deriva lenta y el temblor del ojo, el parpadeo, la menor agudeza lejos del centro, lo que aporta el cerebro, cómo se llena el hueco, la postimagen, el retraso de su dedo y su atención. Por eso su propio tiempo puede quedar lejos del que da el modelo."
+      },
+      "sweet": {
+        "change": "Porque el ojo comunica lo que cambia. Quien mira fijamente le quita el cambio a la imagen quieta, y el ojo se acostumbra a ella. Al mirar con normalidad no se nota nada, pues los ojos se mueven sin parar y refrescan la imagen. Incluso al mirar fijamente siguen saltando un poco. En un borde nítido un salto tan pequeño cambia mucho; en uno difuso, poco.",
+        "pause": "El anillo desaparece en la primera pausa lo bastante larga. Un borde más difuso necesita una pausa más corta, y las pausas cortas son mucho más frecuentes que las largas. Por eso el borde importa tanto en el modelo: con intensidad 3 y a 4° de distancia, a partir de una anchura de algo más de 1,1° ya no ayuda ningún salto.",
+        "model": "El médico suizo Ignaz Paul Vital Troxler describió la desaparición en 1804. Erasmus Darwin ya había anotado en la década de 1790 cómo un trozo de seda roja sobre papel blanco palidecía cada vez más al mirarlo fijamente, hasta que parecía desaparecer."
+      },
+      "symbols": {
+        "v": "intensidad del anillo en el ojo; con 1 apenas se ve",
+        "k": "intensidad del anillo al principio",
+        "t": "tiempo desde el principio o desde el último salto",
+        "tau": "constante de tiempo de la adaptación",
+        "t0": "tiempo hasta que desaparece el anillo con el ojo del todo quieto",
+        "q": "parte del anillo que devuelve un salto",
+        "a": "tamaño del salto del ojo",
+        "w": "anchura del borde",
+        "g": "pausa necesaria sin saltos",
+        "s": "cuánto se acorta la pausa por grado de distancia",
+        "d": "distancia a la cruz",
+        "T": "tiempo medio hasta que desaparece el anillo",
+        "f": "saltos por segundo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "troxler": {
+          "study": {
+            "title": "Lo que tardaron 21 personas",
+            "setting": "El borde del estudio: el 12 % de 4°, es decir, 0,48° de ancho, y 0,89 saltos por segundo. La intensidad 1,8 se ha elegido para que la pausa sea como la medida.",
+            "reads": "El tiempo medio, a partir del tiempo con el ojo quieto y de la espera de una pausa lo bastante larga.",
+            "why": "Comprueba el tiempo medio con una medición. Se admiten dos errores estándar de la medición, un 13 %. El estudio cortaba cada ensayo a los 20 s, el modelo no. Aquí eso cambia poco; con el borde nítido del mismo estudio, mucho."
+          },
+          "near": {
+            "title": "La pausa a 2° de distancia",
+            "setting": "El mismo anillo, pero a 2° de la cruz.",
+            "reads": "La pausa necesaria sin saltos del ojo, algo más larga cerca de la cruz.",
+            "why": "Comprueba que la distancia entra bien. La recta de la página se trazó por las tres pausas medidas, también por esta; no es, pues, una predicción. Se admite un error estándar, un 11 %."
+          },
+          "still": {
+            "title": "El ojo del todo quieto: 6,6 s",
+            "setting": "El anillo con el que empieza la página, intensidad 3.",
+            "reads": "Lo que tarda una curva exponencial en bajar de 3 a 1.",
+            "why": "Comprueba la adaptación sola, sin saltos del ojo.",
+            "step": "Las fuentes dan el proceso y su constante de tiempo de 4 a 8 s. Con el centro, 6 s, y el valor inicial 3 resulta 6 s · ln 3 = 6,59 s."
+          },
+          "jump": {
+            "title": "Un salto devuelve una cuarta parte",
+            "setting": "Un borde muy difuso, de 1,5° de ancho.",
+            "reads": "Tamaño del salto entre anchura del borde.",
+            "why": "Comprueba cuánto del anillo devuelve un salto del ojo.",
+            "step": "La fuente halla que los saltos mayores tienen más efecto y que este crece linealmente. Que sea exactamente a/w es la hipótesis de esta página. Se sigue de un borde que sube por igual a lo largo de 1,5°: al desplazarlo 0,375°, la luz en un punto cambia como mucho en 0,375/1,5 = 25 %."
+          },
+          "limit": {
+            "title": "Desde aquí ningún salto ayuda",
+            "setting": "Intensidad 3, el borde casi en el límite.",
+            "reads": "La anchura del borde con la que un salto hace que el anillo apenas se vea.",
+            "why": "Comprueba la línea de trazos del gráfico del truco.",
+            "step": "Tras un salto el anillo es k·a/w veces más fuerte que el más débil visible. Igualado a 1, da w* = 3 · 0,375° = 1,125°, a 4° de distancia."
+          },
+          "wait": {
+            "title": "Esperar una pausa larga",
+            "setting": "El anillo con el que empieza la página.",
+            "reads": "El tiempo sumado de todas las pausas demasiado cortas.",
+            "why": "Comprueba la fórmula del tiempo medio por otro camino.",
+            "step": "La fuente describe sucesos aleatorios e independientes. La parte p de las pausas es lo bastante larga, así que de media fallan antes 1/p − 1, cada una de duración media m. Se añade el tiempo con el ojo quieto."
+          }
+        }
+      },
+      "symbols": {
+        "troxler_T": "tiempo medio hasta que desaparece el anillo",
+        "troxler_t0": "tiempo hasta que desaparece el anillo con el ojo del todo quieto",
+        "troxler_f": "saltos por segundo",
+        "troxler_g": "pausa necesaria sin saltos",
+        "troxler_tau": "constante de tiempo de la adaptación",
+        "troxler_k": "intensidad del anillo al principio",
+        "troxler_q": "parte del anillo que devuelve un salto",
+        "troxler_s": "cuánto se acorta la pausa por grado de distancia",
+        "troxler_d": "distancia a la cruz",
+        "troxler_a": "tamaño del salto del ojo",
+        "troxler_w": "anchura del borde",
+        "troxler_wstar": "anchura del borde a partir de la cual ningún salto ayuda",
+        "troxler_p": "parte de las pausas que son lo bastante largas",
+        "troxler_N": "número medio de pausas demasiado cortas antes",
+        "troxler_m": "duración media de una pausa demasiado corta"
+      }
+    }
+  }
+}

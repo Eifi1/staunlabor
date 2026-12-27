@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fanboat": {
+      "at": {
+        "cart": "Sobre un carro ligero hay un ventilador y, delante, una vela. El ventilador sopla hacia delante, de lleno en la vela. Al hacerlo se empuja a sí mismo hacia atrás, y el viento empuja la vela hacia delante. Ambos van fijados al mismo carro.",
+        "page": "Aquí elige usted la vela y ve el carro desde arriba: el aire, los dos empujes y lo que queda de ellos."
+      },
+      "view_scene": "Un carro sobre una vía, visto desde arriba, con un ventilador y una vela; los puntos muestran el aire y las flechas de abajo, los empujes sobre el ventilador y la vela y su suma",
+      "view_chart": "Lo que queda del empuje del ventilador, según el ángulo en que la vela desvía el aire",
+      "view_trick": "Cuatro barras: el empuje del mismo ventilador, girado y sin vela, y ante tres velas",
+      "push": {
+        "fan": "sobre el ventilador",
+        "sail": "sobre la vela",
+        "net": "en total"
+      },
+      "chart": {
+        "most": "a trazos: el máximo posible",
+        "axis": "desvío del aire",
+        "caption": "Lo que queda del empuje del ventilador: por encima de cero hacia delante, por debajo hacia atrás. No se ha restado el rozamiento de las ruedas. El punto es su vela. A trazos: la vela recoge todo el aire y este no pierde velocidad."
+      },
+      "ways": {
+        "round": "ventilador girado, sin vela",
+        "ideal": "la vela desvía 120°, sin pérdidas",
+        "cup": "la vela desvía 120°, con pérdidas",
+        "flat": "vela plana",
+        "caption": "El empuje hacia delante con el mismo ventilador, como parte de lo que da por sí solo. Pérdidas: el aire conserva el 78 % de su velocidad."
+      },
+      "play": {
+        "title": "Sople en su propia vela",
+        "hint": "¿Qué hace el carro con la vela plana? Elija después las otras tres y fíjese en hacia dónde sale el aire del carro.",
+        "sail": "La vela",
+        "sail_down": "Abatida",
+        "sail_small": "Pequeña",
+        "sail_flat": "Plana",
+        "sail_cup": "Curvada",
+        "caught": "Aire recogido",
+        "caught_hint": "El resto sigue hacia delante, por los lados de la vela.",
+        "turn": "Desvío del aire",
+        "turn_hint": "90°: el aire sale hacia los lados. Por encima, la vela lo devuelve; con 180° volvería justo hacia atrás.",
+        "kept": "Velocidad tras la vela",
+        "kept_hint": "Lo que conserva el aire al desviarse. Con una vela plana da igual.",
+        "jet": "Viento del ventilador",
+        "jet_hint": "El doble de rápido da cuatro veces el empuje.",
+        "friction": "Rozamiento de las ruedas",
+        "friction_hint": "Si el empuje es menor, el carro no se mueve.",
+        "fan": "Sobre el ventilador, hacia atrás",
+        "fan_note": "{{air}} g de aire por segundo",
+        "sail_push": "Sobre la vela, hacia delante",
+        "net": "Queda",
+        "net_note": "{{pct}} % del ventilador, antes del rozamiento",
+        "enough": "La vela debe recoger",
+        "enough_note": "con más, empuja hacia delante",
+        "metre": "El primer metro tarda",
+        "stands": "el carro está parado",
+        "end": "Velocidad final",
+        "end_note": "en una vía sin fin",
+        "caption": "Visto desde arriba; hacia delante es a la derecha. El carro está dibujado más grande que su vía, y el aire, más lento de lo que es. La vía acaba tras un metro. Las flechas están a escala del empuje del ventilador; el rozamiento no se dibuja.",
+        "status": {
+          "forward": "El carro rueda hacia delante. Queda el {{pct}} % del empuje del ventilador, porque la vela lanza aire hacia atrás.",
+          "back": "El carro rueda hacia atrás, con el {{pct}} % del empuje del ventilador: pasa demasiado aire junto a la vela.",
+          "alone": "El carro rueda hacia atrás, con todo el empuje del ventilador: ninguna vela recoge el aire.",
+          "balance": "El carro no se mueve: lo que el ventilador empuja hacia atrás, la vela lo empuja hacia delante.",
+          "held": "El carro no se mueve: queda el {{pct}} % del empuje del ventilador, pero el rozamiento de las ruedas lo frena."
+        },
+        "enough_all_note": "aun así, el carro solo se queda quieto"
+      },
+      "model": {
+        "intro": "Quien lanza aire recibe un empuje en sentido contrario. Eso vale para el ventilador y para la vela. Por eso, para el carro en su conjunto solo cuenta lo que sale de él: antes de encender el ventilador el aire está en reposo; después se lleva cantidad de movimiento, es decir, masa por velocidad, y el carro recibe el empuje contrario.",
+        "fan": "El empuje sobre el ventilador, hacia atrás: la masa de aire por segundo por su velocidad. Con 3 m/s en un chorro de 20 cm de diámetro son 113 g por segundo y 0,340 N.",
+        "sail": "El empuje sobre la vela, hacia delante. Si la vela solo detiene el aire (90°), el coseno es cero y el empuje es tan grande como el del ventilador. Si lo devuelve, el coseno es negativo y el empuje crece.",
+        "sum": "Los dos juntos. En el corchete está justo lo que sale del carro hacia delante: el aire que pasa de largo y el desviado. Si el corchete es negativo, sale más hacia atrás y el carro es empujado hacia delante.",
+        "answer": "La respuesta en este modelo: sí, se puede soplar la propia vela, pero solo si esta devuelve el aire. Una vela plana anula exactamente el empuje del ventilador y el carro no se mueve. Una curvada que desvía todo el aire 120° deja el 39 %, y el carro rueda hacia delante. Para ello debe recoger más del 72 % del aire. Con una vela plana que solo recoge la mitad del aire, el carro rueda hacia atrás con la mitad del empuje; sin vela, con todo."
+      },
+      "computed": {
+        "motion": "Lo que acelera el carro: el empuje que queda, menos el rozamiento y menos lo que cuesta arrastrar consigo el aire en reposo al moverse. Este último freno crece con la velocidad. Si el rozamiento supera al empuje que queda, no se mueve.",
+        "run": "El camino tras el tiempo t, en el sentido del empuje que queda. La velocidad se acerca a su valor final, aquí con una constante de tiempo de 7,1 s. Con la vela curvada el primer metro tarda 4,1 s; sin vela, 2,4 s.",
+        "values": "De dónde salen los números: la masa, 580 g el carro y 225 g la vela, es la de un aparato escolar (PASCO ME-9485). Que el aire conserve el 78 % de su velocidad se deduce de una medición de la NACA de 1954: una semiesfera tras una tobera desvió el chorro 120°; sin pérdidas daría un 50 % de empuje inverso, y se midió un 39 %. Aquel chorro era mucho más rápido; aplicarlo a un ventilador es una suposición. También son supuestos el viento, el diámetro del chorro y el rozamiento.",
+        "real": "¿Y en la realidad? Con la vela plana las demostraciones no coinciden. En la Universidad de Maryland el carro no se mueve. El fabricante, PASCO, anuncia una pequeña aceleración hacia delante, porque el aire rebota un poco en la vela, y aconseja un plato de cartón curvado para aumentarla. En la Universidad de California en Santa Bárbara rueda despacio hacia delante, pero solo en la velocidad alta. Eso encaja con el modelo: con el rozamiento fijado aquí, la vela debe desviar el aire más de unos 94° antes de que algo se mueva. No hemos encontrado ninguna fuerza medida en un carro así.",
+        "left_out": "Se ha omitido: que el chorro se ensancha y arrastra aire, que la presión en la vela repercute en el ventilador, que el aire sale de la vela en muchas direcciones, que un ventilador en marcha mueve más o menos aire, y el viento que encuentra el carro al rodar."
+      },
+      "sweet": {
+        "trick": "El truco es no mirar el ventilador y la vela, sino el aire que sale del carro. Si sale hacia los lados, no pasa nada. Si sale hacia atrás, el carro va hacia delante. Para eso, en realidad, no hace falta vela: quien gira el ventilador obtiene todo el empuje. La mejor vela solo lo igualaría si devolviera todo el aire justo hacia atrás y sin pérdidas.",
+        "plane": "En algunos aviones a reacción esto es justo lo útil. Tras tocar tierra, unas conchas se cierran detrás del motor y lanzan el chorro hacia delante: es el empuje inverso, y el motor frena. En ensayos de la NACA de 1955, una semiesfera mayor alcanzó hasta el 82 % del empuje, en sentido contrario.",
+        "boat": "También un barco ha navegado así. En 2011 el programa de televisión «MythBusters» puso una vela ante la hélice de un hidrodeslizador de pantano. Alcanzó unos 5 km/h hacia delante; con la hélice al revés y sin vela eran 32 km/h. Si la resistencia del agua crece con el cuadrado de la velocidad, lo que solo vale a grandes rasgos, con la vela quedaba cerca del 2 % del empuje.",
+        "links": "Más sobre el empuje del agua y del aire lanzados, y sobre la vela al viento:"
+      },
+      "symbols": {
+        "F": "empuje sobre el ventilador, hacia atrás",
+        "S": "empuje sobre la vela, hacia delante",
+        "mdot": "masa de aire por segundo",
+        "v": "velocidad del aire del ventilador",
+        "rho": "densidad del aire",
+        "d": "diámetro del chorro",
+        "c": "parte del aire que recoge la vela",
+        "e": "parte de su velocidad que conserva el aire",
+        "theta": "ángulo en que la vela desvía el aire",
+        "M": "masa del carro y la vela",
+        "u": "velocidad del carro",
+        "R": "rozamiento de las ruedas",
+        "uend": "velocidad final",
+        "tau": "constante de tiempo",
+        "x": "camino recorrido por el carro",
+        "t": "tiempo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fanboat_F": "empuje sobre el ventilador, hacia atrás",
+        "fanboat_S": "empuje sobre la vela, hacia delante",
+        "fanboat_mdot": "masa de aire por segundo",
+        "fanboat_v": "velocidad del aire del ventilador",
+        "fanboat_rho": "densidad del aire",
+        "fanboat_d": "diámetro del chorro",
+        "fanboat_c": "parte del aire que recoge la vela",
+        "fanboat_e": "parte de su velocidad que conserva el aire",
+        "fanboat_theta": "ángulo en que la vela desvía el aire",
+        "fanboat_M": "masa del carro y la vela",
+        "fanboat_R": "rozamiento de las ruedas",
+        "fanboat_uend": "velocidad final",
+        "fanboat_tau": "constante de tiempo",
+        "fanboat_x": "camino recorrido por el carro",
+        "fanboat_t": "tiempo"
+      },
+      "cases": {
+        "fanboat": {
+          "flat": {
+            "title": "Vela plana: los dos empujes iguales",
+            "setting": "La vela recoge todo el aire y lo desvía 90°, es decir, hacia los lados.",
+            "reads": "La fuerza sobre la vela es tan grande como la del ventilador: cociente 1.",
+            "why": "Comprueba el caso en que todo se anula. En la demostración de la Universidad de Maryland el carro no se mueve."
+          },
+          "half": {
+            "title": "Desviado 120°, sin pérdidas: 50 %",
+            "setting": "La vela recoge todo el aire, lo desvía 120° y este conserva toda su velocidad.",
+            "reads": "Sin pérdida de presión, un desvío de 120° daría un 50 % de empuje inverso.",
+            "why": "Comprueba el coseno: lo que aquí empuja hacia delante, allí frena un avión a reacción."
+          },
+          "cup": {
+            "title": "Desviado 120°, medido: 39 %",
+            "setting": "La vela curvada de la página. El aire conserva el 78 % de su velocidad.",
+            "reads": "Una semiesfera tras una tobera dio un 39 % de empuje inverso al desviar el chorro 120°.",
+            "why": "No es una comprobación independiente: el 78 % se eligió según esta medición, 39 de 50. El caso muestra que está bien aplicado."
+          },
+          "fan": {
+            "title": "El ventilador solo: 0,3405 N",
+            "setting": "La vela está abatida, el viento es de 3 m/s y el chorro tiene 20 cm de diámetro.",
+            "reads": "El empuje es el flujo de masa por la diferencia de velocidad.",
+            "why": "Comprueba el tamaño de la fuerza, no solo cocientes.",
+            "step": "Área: π · (0,1 m)² = 0,031416 m². Aire por segundo: 1,2041 kg/m³ · 0,031416 m² · 3 m/s = 0,11348 kg/s. Por 3 m/s: 0,3405 N."
+          },
+          "enough": {
+            "title": "Lo que debe recoger la vela curvada: 71,94 %",
+            "setting": "Desvío de 120°, se conserva el 78 % de la velocidad. Se busca la parte del aire con la que el carro justo no se mueve.",
+            "reads": "Una vela demasiado pequeña no anula todo el empuje del ventilador, y el carro rueda hacia atrás.",
+            "why": "Comprueba que el aire que pasa de largo y el desviado se compensan bien.",
+            "step": "El aire recogido da a la vela 1 + 0,39 = 1,39 veces el empuje que dio al ventilador. Para el equilibrio, 1,39 · c = 1, luego c = 1/1,39 = 71,94 %."
+          },
+          "metre": {
+            "title": "El primer metro: 4,146 s",
+            "setting": "La vela curvada, 3 m/s de viento, 0,02 N de rozamiento, 805 g.",
+            "reads": "El carro pesa aproximadamente 580 g y la vela aproximadamente 225 g; el empuje inverso es del 39 %.",
+            "why": "Comprueba el recorrido con un cálculo en pasos de un milisegundo.",
+            "step": "Empuje que queda: 0,39 · 0,34045 N = 0,13278 N. Velocidad final: (0,13278 − 0,02) N / 0,11348 kg/s = 0,9938 m/s. Constante de tiempo: 0,805 kg / 0,11348 kg/s = 7,0935 s. Para x = 1 m el paréntesis debe dar 1,006 s; lo da con t = 4,146 s."
+          }
+        }
+      }
+    }
+  }
+}

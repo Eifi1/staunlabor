@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "gyrocar": {
+      "at": {
+        "car": "Un coche tiene solo dos ruedas, una delante y otra detrás. Está parado y debería caerse como una bicicleta sin caballete. En su centro gira, tumbado, un pesado volante de acero en un marco que puede bascular hacia delante y hacia atrás.",
+        "frame": "Si sujeta el marco, el volante no sirve de nada y el coche cae. Si deja el marco libre, el volante cede despacio y sostiene el coche hasta que llega a su tope. Solo con un motor en el marco el coche sigue de pie, incluso cuando alguien sube al estribo.",
+        "real": "Un coche así existió: Piotr Shilovski lo hizo construir en Inglaterra y lo mostró en Londres en 1914. El peso y el volante de esta página son los suyos. Su mecanismo era otro, con péndulos y sectores dentados."
+      },
+      "view_scene": "A la izquierda, el coche visto desde atrás sobre una rueda, junto a una línea vertical, con pequeñas ruedas de apoyo a los lados. A la derecha, su pesado volante visto de lado en un marco, con un tope a cada lado",
+      "view_trace": "Dos curvas de los últimos 40 segundos: arriba, la inclinación del coche con el límite en que una rueda de apoyo toca el suelo; abajo, el vuelco del volante con sus topes",
+      "view_trick": "Dos curvas de la inclinación durante 20 segundos. Si el motor devuelve el volante, el coche oscila y luego cae. Si lo sigue empujando, el coche se endereza",
+      "scene": {
+        "behind": "el coche desde atrás",
+        "side": "volante, frente a la derecha",
+        "lean": "inclinado: {{deg}}°",
+        "tip": "volcado: {{deg}}°",
+        "load": "{{kg}} kg",
+        "down": "apoyado en la rueda lateral",
+        "frame_locked": "marco sujeto",
+        "frame_free": "marco libre",
+        "frame_driven": "motor en el marco"
+      },
+      "trace": {
+        "lean": "Inclinación del coche",
+        "tip": "Vuelco del volante",
+        "axis_time": "Segundos",
+        "caption": "A trazos: arriba, una rueda de apoyo toca el suelo; abajo, el volante llega a su tope."
+      },
+      "trick": {
+        "back": "devuelto al centro",
+        "on": "empujado más allá",
+        "axis_time": "Segundos",
+        "caption": "Dos veces el mismo coche y el mismo motor. Solo cambia el sentido en que el motor empuja el volante volcado."
+      },
+      "play": {
+        "title": "Mantenga el coche derecho",
+        "hint": "El coche empieza siempre inclinado 1° a la derecha. Suba a alguien al estribo y luego sujete el marco o déjelo libre. Después: devuelva el volante al centro con el motor.",
+        "caption": "Los ángulos son los reales y el tiempo corre de verdad. El volante gira aquí mucho más despacio que en la realidad. La flecha muestra hacia dónde empuja el motor; con un empuje fuerte ya no crece más.",
+        "frame": "Marco del volante",
+        "locked": "sujeto",
+        "free": "libre",
+        "driven": "motor",
+        "load": "Carga en el estribo",
+        "load_hint": "Está a la derecha, a 0,8 m del centro.",
+        "push": "Motor: empuje por grado de inclinación",
+        "push_hint": "Si el coche se inclina a la derecha, el motor empuja el marco hacia delante. Hacia allí cede ya el volante por sí solo.",
+        "centre": "Motor: empuje por grado de vuelco",
+        "centre_hint": "Por encima de cero, el motor aleja aún más del centro el volante volcado; por debajo de cero, lo devuelve al centro.",
+        "spin": "Velocidad de giro del volante",
+        "spin_hint": "El original giraba a entre 2000 y 3000 vueltas por minuto.",
+        "rpm": "rpm",
+        "brake": "Freno del marco",
+        "brake_hint": "Frena el vuelco del marco, no el giro del volante.",
+        "momentum_tile": "Momento angular del volante",
+        "topples_tile": "Par que vuelca el coche con 1° de inclinación",
+        "yields_tile": "Rapidez con que cede el volante para sostener 1° de inclinación",
+        "least_push_tile": "Empuje necesario por grado de inclinación: más de",
+        "least_rpm_tile": "Velocidad de giro necesaria: más de",
+        "turn_tile": "Curva más rápida en el sentido de giro del volante",
+        "none": "no se aplica aquí",
+        "status": {
+          "falls_locked": "Con el marco sujeto, el coche cae desde la posición inicial sobre una rueda de apoyo a los {{s}} s.",
+          "falls_free": "Con el marco libre, el volante solo retrasa la caída. A los {{s}} s el coche está sobre una rueda de apoyo.",
+          "falls_driven": "Con este ajuste ni el motor ayuda: a los {{s}} s el coche está sobre una rueda de apoyo.",
+          "sways": "A los dos minutos el coche sigue de pie, pero oscila hasta {{deg}}°.",
+          "leans": "El coche está de pie. Se inclina {{deg}}° hacia el lado contrario a la carga, y el volante queda volcado {{tip}}°.",
+          "tipped": "El coche está derecho, pero el volante queda volcado {{tip}}°.",
+          "stands": "El coche se endereza y queda de pie.",
+          "falls_still": "El volante está parado y no ayuda: a los {{s}} s el coche está sobre una rueda de apoyo."
+        }
+      },
+      "sweet": {
+        "trick": "Una rueda que gira responde de través. Si el coche se inclina a la derecha, el volante vuelca hacia delante. Al ceder así sostiene el coche, pero necesita cada vez más recorrido, y en el tope se acaba.",
+        "wrong": "¿Qué debería hacer un motor? Lo que parece natural es devolver al centro el volante volcado. Eso es justo lo que tira el coche: en este modelo cae sobre la rueda de apoyo a los 13 s, mucho antes que con el marco libre, donde tarda 28 s. El motor tiene que seguir empujando el volante hacia donde ya cede.",
+        "why": "También al motor le responde el volante de través. Si lo empuja más hacia delante, el coche gira a la izquierda: se endereza y se pasa un poco. Ahora se inclina a la izquierda, y su propio peso hace que el volante regrese al centro. Vuelve, pues, porque primero se lo empujó más allá.",
+        "work": "Esto no es gratis. Al enderezarse el coche, su centro de gravedad sube. Un muelle o un freno en el marco no pueden lograrlo solos por mucho tiempo; hace falta un accionamiento."
+      },
+      "model": {
+        "intro": "El coche inclinado quiere seguir cayendo. El volante lo sostiene mientras su marco cede, y con tanta más fuerza cuanto más deprisa cede.",
+        "yield": "Así de rápido debe ceder el volante para que el coche conserve su inclinación. A la izquierda está el par del volante que cede; a la derecha, el del coche que vuelca. La fórmula vale para ángulos pequeños.",
+        "yield_numbers": "Con 1° de inclinación, el peso tira con 383 N·m y el volante cede 1,1° por segundo. Con el marco sujeto no puede ceder: el coche cae sobre la rueda de apoyo a los 1,1 s, igual que con el volante parado.",
+        "push": "Si un motor empuja el marco con el par M, lo que gira es el coche, no el volante en el sentido del motor. El signo menos dice que un empuje hacia delante gira el coche a la izquierda. El temblor rápido del principio se omite aquí.",
+        "push_on": "250 N·m giran el coche 0,7° por segundo. Eso es lo que empuja el motor al principio por cada grado de inclinación.",
+        "stands": "Dos condiciones sin las que el coche no sigue de pie. c es el empuje por ángulo del volante: debe apuntar en contra del centro. k es el empuje por ángulo del coche: debe ser mayor que lo que cuesta el freno b. Las dos no siempre bastan: si el motor empuja fuerte y casi nada frena, el coche tiembla cada vez más y cae, por ejemplo con 600 N·m por grado y un freno de 50 N·m·s, a los 12 s.",
+        "brake": "Frenar solo perjudica. Con el marco libre el coche cae a los 28 s; con un freno cuatro veces más fuerte, a los 16 s; sin freno alguno, a los 42 s. Pero sin ningún freno tampoco basta el motor: el coche tiembla cada vez más y cae a los 17 s.",
+        "speed": "El volante debe girar bastante rápido. En este modelo bastan 800 vueltas por minuto con el motor del principio; con 600 el coche cae a los 5,7 s.",
+        "load": "Si alguien de 75 kg sube al estribo de la derecha, el coche se inclina por sí solo 1,5° a la izquierda, al lado contrario de la carga. El volante queda volcado 3,8°. Con 300 kg son 6,1° y 15,3°.",
+        "turn": "Queda un inconveniente: el volante nota también las curvas. Si el coche toma una curva en el sentido de giro del volante, en este modelo puede girar como mucho 15,9° por segundo. A 30 km/h es un círculo de 30 m de radio. Concuerda con lo que escribió el propio Shilovski: en el sentido de giro de su volante, a la izquierda, su coche solo podía tomar curvas suaves. Dos volantes que giran en sentidos opuestos anulan este defecto.",
+        "shipgyro": "Un barco se endereza solo. Allí basta con dejar que el volante bascule y frenarlo:",
+        "gyroscope": "Cómo una rueda que gira cede de lado en vez de caer se ve en",
+        "bicycle": "Una bicicleta se mantiene derecha de otro modo, y solo en marcha:"
+      },
+      "computed": {
+        "pair": "Arriba, la inclinación φ del coche: inercia y volante contra el peso que lo vuelca y la carga. Abajo, el vuelco α del volante: inercia y respuesta al coche; a la derecha, el motor con k y c y el freno b.",
+        "source": "Las ecuaciones y las condiciones son de S. C. Spry y A. R. Girard (2008), aquí para un coche parado o que va recto. Se omiten algunos términos muy pequeños. El límite en las curvas sale de las mismas ecuaciones.",
+        "steps": "La página calcula en pasos de 5 ms con el método de Runge-Kutta. La frase sobre los controles procede de un recorrido propio de dos minutos desde la posición inicial, aunque usted cambie algo a mitad de camino.",
+        "assumed": "Del coche de Shilovski son el peso (2,75 tons, 2,8 t), el volante (102 cm de ancho, 610 kg) y sus 2000 a 3000 vueltas por minuto. Se suponen el centro de gravedad a 0,8 m de altura, la inercia del coche y del marco, los topes a 50°, las ruedas de apoyo que tocan el suelo a 12°, y el motor y el freno. Todos los tiempos y ángulos valen para este modelo; no se midieron en el coche real.",
+        "left_out": "Se omiten la inercia de la carga, los límites del motor, los muelles y neumáticos, la dirección, el arranque y el viento, y el accionamiento que mantiene el volante en giro."
+      },
+      "symbols": {
+        "H": "momento angular del volante",
+        "alpha_rate": "rapidez con que vuelca el volante",
+        "W": "peso del coche por la altura de su centro de gravedad",
+        "phi": "inclinación del coche",
+        "phi_rate": "rapidez con que cambia la inclinación",
+        "M": "par del motor sobre el marco",
+        "c": "empuje del motor por ángulo de vuelco del volante",
+        "k": "empuje del motor por ángulo de inclinación del coche",
+        "b": "freno del marco",
+        "alpha": "ángulo de vuelco del volante",
+        "A": "momento de inercia del coche respecto a la línea en que se apoya",
+        "J": "momento de inercia de volante y marco respecto al eje de vuelco",
+        "ML": "par de la carga en el estribo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gyrocar": {
+          "momentum": {
+            "title": "El volante tiene unos 20,6 kN·m·s",
+            "setting": "2500 vueltas por minuto.",
+            "reads": "Douglas Self da en su página web una masa de 12 cwt, un diámetro de 40 pulgadas y de 2000 a 3000 vueltas por minuto.",
+            "why": "Comprueba el momento angular, del que depende todo lo demás.",
+            "step": "El volante se toma como un disco de grosor uniforme: 609,6 kg y 0,508 m de radio dan 78,7 kg·m². Por 261,8 por segundo da 20 594 N·m·s."
+          },
+          "first_second": {
+            "title": "Al cabo de un segundo, aún 0,405°",
+            "setting": "El ajuste del principio; el coche empieza en 1°.",
+            "reads": "Las ecuaciones lineales del artículo, resueltas a mano como serie.",
+            "why": "Comprueba los primeros pasos del cálculo, temblor incluido. La página calcula con seno y coseno; la fórmula, sin ellos."
+          },
+          "tip_under_load": {
+            "title": "Con carga, el volante vuelca 2,5 veces lo que el coche",
+            "setting": "75 kg en el estribo, el motor como al principio.",
+            "reads": "El artículo da la posición de reposo: la razón de los dos ángulos es la de los dos empujes.",
+            "why": "Comprueba dónde se detiene el coche a los dos minutos."
+          },
+          "least_push": {
+            "title": "El empuje debe superar 9,3 N·m por grado",
+            "setting": "Freno de 500 N·m·s, 2500 vueltas por minuto.",
+            "reads": "La cuarta condición del artículo, para un coche que no toma una curva.",
+            "why": "Comprueba cuánto necesita el motor solo para vencer el freno. Al principio son 250, o sea mucho más."
+          },
+          "least_speed": {
+            "title": "Por debajo de 479 vueltas por minuto nunca funciona",
+            "setting": "El empuje del principio, 100 N·m por grado de vuelco.",
+            "reads": "La segunda condición del artículo, despejada para la velocidad de giro.",
+            "why": "Comprueba la velocidad mínima. Es necesaria, pero no suficiente: con 600 el coche todavía cae.",
+            "step": "Con J·W = 1,3 y A·c = 14,2 millones, H debe superar 3945 N·m·s. Son 479 vueltas por minuto."
+          },
+          "turn": {
+            "title": "Como mucho 15,9° por segundo en curva",
+            "setting": "El ajuste del principio, curva en el sentido de giro del volante.",
+            "reads": "La tercera condición del artículo: la velocidad de la curva por el momento angular debe quedar por debajo del empuje c.",
+            "why": "Comprueba por qué un coche con un solo volante soporta curvas cerradas solo hacia un lado."
+          }
+        }
+      },
+      "symbols": {
+        "gyrocar_H": "momento angular del volante",
+        "gyrocar_W": "peso por altura del centro de gravedad",
+        "gyrocar_A": "momento de inercia del coche",
+        "gyrocar_J": "momento de inercia de volante y marco",
+        "gyrocar_k": "empuje por ángulo del coche",
+        "gyrocar_c": "empuje por ángulo del volante",
+        "gyrocar_b": "freno del marco",
+        "gyrocar_m": "masa del volante",
+        "gyrocar_r": "radio del volante",
+        "gyrocar_n": "velocidad de giro",
+        "gyrocar_phi": "inclinación del coche",
+        "gyrocar_alpha": "ángulo de vuelco del volante",
+        "gyrocar_Omega": "rapidez con que gira el coche en la curva"
+      }
+    }
+  }
+}

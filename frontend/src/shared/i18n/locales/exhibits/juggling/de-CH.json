@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "juggling": {
+      "view_scene": "Zwei Hände jonglieren, von vorn gesehen, mit einem Massstab ab Handhöhe",
+      "view_ladder": "Die Würfe als Bögen über den Takten",
+      "view_chart": "Wurfhöhe für drei bis neun Bälle",
+      "at": {
+        "juggler": "Jemand jongliert: Zwei Hände werfen abwechselnd, und es sind mehr Bälle im Spiel als Hände. Was gerade keine Hand hält, muss in der Luft sein.",
+        "you": "Sie wählen eine Zahlenreihe. Jede Zahl ist ein Wurf und sagt, nach wie vielen Takten dieser Ball wieder geworfen wird. 3 ist das gewöhnliche Muster mit drei Bällen, 5 das mit fünf.",
+        "real": "Im Modell sind Takt und Würfe vollkommen gleichmässig. Ein Mensch streut und gleicht beim nächsten Wurf aus. Nach Beek und Lewbel lernt man drei Bälle oft in Stunden oder Tagen, fünf in Monaten oder Jahren."
+      },
+      "play": {
+        "title": "Zwei Hände, viele Bälle",
+        "hint": "Wählen Sie zuerst 3, dann 5. Oder tippen Sie eine eigene Reihe und sehen Sie, ob sie aufgeht.",
+        "caption": "Von vorn, massstäblich; nur die Bälle sind etwas zu gross. Gestrichelt: so hoch steigt der höchste Wurf über die Hände.",
+        "rows": "Reihe",
+        "own": "Eigene Reihe",
+        "own_hint": "1 bis 7 Ziffern. 0: leere Hand, 1: hinüberreichen, 2: festhalten, ab 3: werfen. Ungerade Würfe gehen zur anderen Hand, gerade zur selben.",
+        "at": "Takt",
+        "at_hint": "So viele Takte sind seit dem ersten Wurf vergangen.",
+        "rate": "Würfe je Hand",
+        "rate_hint": "2.5 je Sekunde nennen Tiemann und Magnusson typisch. Schnellere Hände kommen mit niedrigeren Würfen aus.",
+        "dwell": "Ball in der Hand",
+        "dwell_hint": "Anteil der Zeit, in der eine Hand einen Ball hält; Beek mass etwa 50 bis 80 %. Bei gleichem Takt fliegt ein Ball, der länger gehalten wird, kürzer und niedriger.",
+        "status": {
+          "works": "Die Reihe geht auf. Bälle: {{balls}}. Höchster Wurf: die {{top}}, {{height}} cm über die Hände.",
+          "low": "Die Reihe geht auf. Bälle: {{balls}}. Keiner muss fliegen: Sie werden nur gehalten oder hinübergereicht.",
+          "none": "Lauter leere Hände: Diese Reihe braucht keinen Ball.",
+          "crash": "Die Reihe stürzt ab: Im Takt {{beat}} landen {{landing}} Bälle zugleich in derselben Hand.",
+          "gap": "Die Reihe stürzt ab: Im Takt {{beat}} müsste die Hand leer sein, doch dort landet ein Ball."
+        },
+        "tile": {
+          "balls": "Bälle",
+          "mean": "Mittel der Zahlen: {{mean}}",
+          "height": "Höchster Wurf",
+          "times": "Gegen den Dreier",
+          "times_note": "so hoch wie der Wurf 3",
+          "flight": "Flugzeit",
+          "hold": "Haltezeit",
+          "empty": "Hand leer",
+          "launch": "Abwurftempo",
+          "aim": "1° daneben",
+          "aim_note": "so weit neben der Hand"
+        }
+      },
+      "table": {
+        "throw": "Wurf",
+        "place": "Platz",
+        "lands": "landet auf",
+        "caption": "Wurf plus Platz, gezählt ab 0; über das Ende hinaus zählt man vorn weiter. Kommt kein Landeplatz doppelt vor, geht die Reihe auf."
+      },
+      "ladder": {
+        "caption": "Jeder Bogen ist ein Ball, von einem Wurf zum nächsten. Obere Zahlen: Würfe, untere: Takte. Voller Punkt: rechte Hand, leerer: linke."
+      },
+      "model": {
+        "intro": "Eine Hand ist abwechselnd voll und leer, ein Ball abwechselnd in der Hand und in der Luft. Claude Shannon hat beide Sichten verglichen. Sind alle Würfe gleich, folgt daraus eine einfache Rechnung.",
+        "shannon": "Flugzeit plus Haltezeit, mal die Zahl der Hände, ist gleich Leerzeit plus Haltezeit, mal die Zahl der Bälle.",
+        "flight": "Ein Wurf mit der Zahl n wird nach n Takten wieder geworfen. Davon liegt der Ball am Ende die Haltezeit in der Hand, den Rest fliegt er. Das gilt ab n = 3.",
+        "numbers": "Bei 2.5 Würfen je Hand und Sekunde dauert ein Takt 0.2 s. Ist die Hand die halbe Zeit voll, sind auch Halte- und Leerzeit je 0.2 s. Drei Bälle fliegen dann 0.4 s, fünf 0.8 s.",
+        "height": "Die halbe Flugzeit steigt der Ball, die andere Hälfte fällt er. Doppelte Flugzeit heisst darum vierfache Höhe.",
+        "height_numbers": "Aus 0.4 s werden 20 cm, aus 0.8 s werden 78 cm. Ist die Hand zwei Drittel der Zeit voll, sind es 14 und 66 cm: 4.8-mal so hoch.",
+        "rows_intro": "Würfe lassen sich mischen, doch nicht jede Reihe geht auf. Nie dürfen zwei Bälle zugleich in derselben Hand landen.",
+        "rule": "Zur Zahl jedes Wurfs kommt sein Platz in der Reihe. Der Rest beim Teilen durch die Länge der Reihe ist der Landeplatz, und zwei Würfe dürfen nie denselben haben.",
+        "mean": "Geht die Reihe auf, braucht sie so viele Bälle wie das Mittel ihrer Zahlen.",
+        "rows_numbers": "441 landet auf den Plätzen 1, 2 und 0 und braucht drei Bälle. 543 hat das Mittel 4, doch alle drei Würfe landen auf Platz 2: Das Mittel allein genügt nicht. Dieselben Würfe als 534 gehen auf.",
+        "tapping": "Wie genau Menschen einen Takt halten, zeigt ein anderes Exponat:"
+      },
+      "computed": {
+        "system": "Der Rechner spielt die Reihe Takt für Takt ab. Liegt ein Ball bereit, wird er geworfen, sonst nimmt die Hand einen neuen. So zählt er die Bälle, statt sich auf das Mittel zu verlassen. Für alle Reihen bis drei Ziffern haben wir nachgeprüft, dass beides übereinstimmt.",
+        "ratio": "Fünf Bälle gegen drei bei gleichem Takt; k ist der Anteil der Zeit, den die Hand voll ist. Für k = 1/2 ergibt sich 4, für k = 2/3 ergibt sich 4.84. Nur wenn die Hände die Bälle gar nicht hielten, wären es 2.8.",
+        "aim": "So weit neben der Hand landet ein Wurf, der senkrecht gemeint war und um den kleinen Winkel δ schief geht.",
+        "aim_numbers": "Ein Grad macht im gewählten Takt bei drei Bällen 1.4 cm aus, bei fünf 5.5 cm.",
+        "assumed": "Takt und Haltezeit am Anfang sind die Werte, die Tiemann und Magnusson typisch nennen. Der Abstand der Hände und die Dauer des Hinüberreichens sind von uns gewählt; auf die Höhen haben sie keinen Einfluss.",
+        "left_out": "Nicht gerechnet sind die Luft, Zusammenstösse unterwegs, die Streuung und das Ausgleichen eines Menschen und Würfe mit mehreren Bällen zugleich."
+      },
+      "sweet": {
+        "trick": "Fünf Bälle jongliert man, indem man höher wirft. Höhe ist Zeit: Ist die Hand die halbe Zeit voll, muss jeder Ball im selben Takt doppelt so lange fliegen wie bei dreien, und doppelt so lange heisst viermal so hoch, im Modell 78 statt 20 cm. Hält die Hand die Bälle länger, wird das Verhältnis noch grösser.",
+        "price": "Das hat seinen Preis: Ein Grad daneben landet 5.5 statt 1.4 cm neben der Hand. Wer nicht höher werfen will, muss bei gleichem Halteanteil doppelt so schnell werfen, 5-mal statt 2.5-mal je Hand und Sekunde.",
+        "learn": "Als Vorübung für fünf Bälle nennen Beek und Lewbel die Reihe 5551. Sie braucht nur vier Bälle, doch drei von vier Würfen sind schon so hoch wie bei fünf."
+      },
+      "chart": {
+        "caption": "So hoch über die Hände muss der Wurf: 2.5 Würfe je Hand und Sekunde, die Hand die halbe Zeit voll.",
+        "balls": "Zahl der Bälle",
+        "height": "Höhe in cm"
+      },
+      "symbols": {
+        "F": "Flugzeit eines Balls",
+        "D": "Haltezeit: so lange liegt ein Ball in der Hand",
+        "V": "Zeit, in der eine Hand leer ist",
+        "H": "Zahl der Hände",
+        "N": "Zahl der Bälle",
+        "tau": "ein Takt, von Wurf zu Wurf",
+        "h": "Höhe des Wurfs über der Hand",
+        "g": "Fallbeschleunigung",
+        "a": "Zahl des Wurfs auf dem Platz i",
+        "i": "Platz in der Reihe, gezählt ab 0",
+        "k": "Anteil der Zeit, den eine Hand voll ist",
+        "h5": "Höhe bei fünf Bällen",
+        "h3": "Höhe bei drei Bällen",
+        "n": "Zahl des Wurfs: nach so vielen Takten wird der Ball wieder geworfen",
+        "j": "ein anderer Platz in der Reihe",
+        "p": "Länge der Reihe",
+        "mod": "Rest beim Teilen durch p",
+        "dx": "Abstand neben der Hand",
+        "delta": "Winkel, um den der Wurf schief geht"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "juggling_F": "Flugzeit eines Balls",
+        "juggling_D": "Haltezeit: so lange liegt ein Ball in der Hand",
+        "juggling_V": "Zeit, in der eine Hand leer ist",
+        "juggling_H": "Zahl der Hände",
+        "juggling_N": "Zahl der Bälle",
+        "juggling_tau": "ein Takt, von Wurf zu Wurf",
+        "juggling_h": "Höhe des Wurfs über der Hand",
+        "juggling_g": "Fallbeschleunigung",
+        "juggling_a": "Zahl des Wurfs auf dem Platz i",
+        "juggling_i": "Platz in der Reihe, gezählt ab 0",
+        "juggling_k": "Anteil der Zeit, den eine Hand voll ist",
+        "juggling_h5": "Höhe bei fünf Bällen",
+        "juggling_h3": "Höhe bei drei Bällen"
+      },
+      "cases": {
+        "juggling": {
+          "two_inches": {
+            "title": "Die geworfene 2",
+            "setting": "Reihe 2: 2.5 Würfe je Hand und Sekunde, Hand die halbe Zeit voll.",
+            "reads": "Tiemann und Magnusson (1991): Eine geworfene 2 stiege nur zwei Zoll, 5.1 cm.",
+            "why": "Prüft Flugzeit und Höhe an einer Zahl aus der Quelle. Das Modell gibt 4.9 cm; die Quelle rundet. Auf der Seite wird die 2 gehalten, wie es üblich ist."
+          },
+          "twice": {
+            "title": "Doppelt so lange in der Luft",
+            "setting": "Reihe 3: 2.5 Würfe je Hand und Sekunde, Hand die halbe Zeit voll.",
+            "reads": "Beek und Lewbel (1995): Bei drei Bällen kann ein Ball bis zu doppelt so lange in der Luft sein wie in der Hand.",
+            "why": "Prüft Flug- gegen Haltezeit am kürzesten Halten, das Beek mass, etwa der halben Zeit."
+          },
+          "shannon": {
+            "title": "Shannons Satz",
+            "setting": "Reihe 3: 2.5 Würfe je Hand und Sekunde, Hand drei Viertel der Zeit voll.",
+            "reads": "Wikipedia rechnet vor: (3 + 3) · 2 = (1 + 3) · 3. Flug- und Haltezeit sind gleich, je drei Viertel einer Handrunde von 0.4 s, also 0.3 s.",
+            "why": "Prüft die Flugzeit an einem fertig gerechneten Beispiel des Satzes."
+          },
+          "higher": {
+            "title": "Fünf gegen drei",
+            "setting": "Reihe 5: 2.5 Würfe je Hand und Sekunde, Hand zwei Drittel der Zeit voll.",
+            "reads": "Aus Shannons Satz und dem freien Fall: 4.84-mal so hoch wie bei drei Bällen.",
+            "why": "Prüft die Antwort der Seite bei einem Halteanteil, den Beek oft beobachtete.",
+            "step": "In Handrunden gerechnet ist die Flugzeit N/2 − 2/3: bei fünf Bällen 11/6, bei dreien 5/6. Die Höhe wächst mit dem Quadrat: (11/5)² = 4.84."
+          },
+          "three_balls": {
+            "title": "45141 braucht drei Bälle",
+            "setting": "Reihe 45141: 2.5 Würfe je Hand und Sekunde, Hand die halbe Zeit voll.",
+            "reads": "Beek und Lewbel (1995): (4 + 5 + 1 + 4 + 1)/5, also drei Bälle.",
+            "why": "Prüft das Mittel gegen die Bälle, die der Rechner beim Abspielen der Reihe zählt."
+          },
+          "together": {
+            "title": "543 stürzt ab",
+            "setting": "Reihe 543: 2.5 Würfe je Hand und Sekunde, Hand die halbe Zeit voll.",
+            "reads": "Wikipedia: 543 hat das ganzzahlige Mittel 4, doch alle drei Würfe landen zur selben Zeit.",
+            "why": "Prüft, dass das Modell einen Absturz erkennt und zählt, wie viele Bälle zusammentreffen."
+          }
+        }
+      }
+    }
+  }
+}

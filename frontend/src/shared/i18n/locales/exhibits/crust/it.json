@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "crust": {
+      "at": {
+        "dough": "Lo stesso impasto, scaldato in due modi: nel forno diventa un pane dalla crosta bruna, nell’acqua bollente uno gnocco pallido. Anche il pane dentro è rimasto chiaro.",
+        "page": "Tagli il pane con l’immaginazione e guardi come si scalda, si asciuga e imbrunisce a partire dalla superficie. Poi metta lo stesso impasto nell’acqua."
+      },
+      "view_oven": "Sezione di mezzo pane nel forno: sopra la temperatura dalla superficie al centro, sotto il colore dell’impasto",
+      "view_pot": "Sezione dello stesso impasto nell’acqua bollente: sopra la temperatura dalla superficie al centro, sotto il colore",
+      "view_pace": "Grafico: quante volte più in fretta che a 100 °C imbrunisce una crosta secondo la temperatura; la curva sale sempre più ripida",
+      "play": {
+        "title": "Al forno o in acqua",
+        "hint": "Cominci dal forno e tenga d’occhio la linea dei 100 °C. Poi passi all’acqua.",
+        "way": "Dove va l’impasto?",
+        "ways": {
+          "oven": "Nel forno",
+          "pot": "Nell’acqua bollente"
+        },
+        "oven_c": "Temperatura del forno",
+        "minutes": "Durata",
+        "water": "Acqua per 100 g di sostanza secca",
+        "water_hint": "58 g aveva l’impasto di pane in cassetta i cui valori valgono qui; è contata anche l’umidità già presente nella farina. Con 10 g è quasi una fetta biscottata.",
+        "caption": "A sinistra la superficie, a destra il centro del pane. Gocce blu: lì l’impasto è ancora umido. Quanto imbrunisce è calcolato; le tinte sono scelte liberamente.",
+        "status": {
+          "oven_ready": "L’impasto è a 24 °C e va per {{minutes}} min nel forno a {{oven}} °C. Dove diventerà bruno?",
+          "oven_wet": "La superficie è ancora umida e quindi al massimo a 100 °C. Prima lì deve evaporare l’acqua.",
+          "oven_crust": "Fuori l’impasto è asciutto e supera i 100 °C: lì imbrunisce. Dentro l’acqua lo tiene al massimo a 100 °C.",
+          "oven_through": "L’impasto è asciutto da parte a parte. Ora anche il centro supera i 100 °C.",
+          "oven_done": "Dopo {{minutes}} min: la superficie è a {{surface}} °C e imbrunita al {{brown}} %, {{dry}} mm sono asciutti. Il centro è a {{middle}} °C.",
+          "pot_ready": "L’impasto è a 24 °C e va per {{minutes}} min nell’acqua bollente. Diventerà bruno?",
+          "pot_running": "L’acqua è a 100 °C. Lì l’impasto non può scaldarsi di più, e nemmeno si asciuga.",
+          "pot_done": "Dopo {{minutes}} min: la superficie è a {{surface}} °C e umida. Secondo la formula sarebbe imbrunita al {{brown}} %; per l’impasto umido non è misurato. Il centro è a {{middle}} °C."
+        },
+        "tiles": {
+          "surface": "Superficie",
+          "brown": "Superficie imbrunita",
+          "dry": "Strato asciutto",
+          "times": "Imbrunimento rispetto a 100 °C",
+          "middle": "Centro"
+        }
+      },
+      "scene": {
+        "axis_y": "Temperatura in °C",
+        "axis_x": "Profondità sotto la superficie in mm",
+        "oven": "Forno: {{celsius}} °C",
+        "boils": "L’acqua bolle: 100 °C",
+        "pot": "Acqua bollente: 100 °C",
+        "dry": "Asciutto: {{depth}} mm",
+        "wet": "umido"
+      },
+      "pace": {
+        "axis_y": "Volte la velocità a 100 °C",
+        "axis_x": "Temperatura in °C",
+        "wet": "impasto umido",
+        "dry": "crosta asciutta",
+        "caption": "Con che rapidità imbrunisce la crosta di pane macinata. Fu misurata da 140 a 250 °C; al di sotto la curva è solo prolungata con la stessa formula."
+      },
+      "model": {
+        "intro": "Tre cose si intrecciano: il calore entra, l’acqua evapora, e ciò che è asciutto e caldo imbrunisce.",
+        "heat": "Il forno scalda la superficie con aria calda e con radiazione. Più è già calda, meno calore entra.",
+        "front": "Dove l’impasto raggiunge i 100 °C, la sua acqua evapora. Questo confine avanza verso l’interno: tanto più in fretta quanto più calore vi arriva senza proseguire verso l’interno, tanto più piano quanto più l’impasto è umido.",
+        "water": "L’acqua blocca la temperatura, perché farla evaporare costa molto calore: 2330 J per grammo, sette volte i 318 J che la portano da 24 a 100 °C. Finché un punto è umido, lì il calore va nel vapore e non lo scalda oltre.",
+        "pot": "Nell’acqua bollente il calore arriva molto più in fretta, ma viene da qualcosa che è solo a 100 °C. La superficie resta umida e non si forma crosta.",
+        "maillard": "Il bruno viene soprattutto dalla reazione di Maillard: zuccheri e amminoacidi, i mattoni delle proteine, si uniscono in pigmenti bruni e molti aromi. In ambiente alcalino va più in fretta; per questo i bretzel passati nella soda diventano così scuri.",
+        "meat": "Anche la carne forma così la sua crosta. In prove con manzo in un getto d’aria calda, dopo 20 min lo strato bruno era spesso solo 0,2 mm a 124 °C e più di 1 mm a 210 °C.",
+        "link_apple": "Una mela imbrunisce anche da fredda, per tutt’altra via. La mostra",
+        "link_steam": "Quanto calore è nascosto nel vapore lo mostra"
+      },
+      "computed": {
+        "layers": "Si calcola un pane piatto, scaldato allo stesso modo dai due lati, perciò basta metà: 3 cm dalla superficie al centro, in 30 strati da 1 mm, passo per passo ogni 0,5 s.",
+        "conduct": "Tra gli strati il calore va dal caldo al freddo. Uno strato si scalda se ne entra più di quanto ne esce.",
+        "brown": "Di ciò che è ancora chiaro, ogni secondo imbrunisce la stessa quota k. 0 % è il colore dell’impasto, 100 % il più scuro che questa formula conosce.",
+        "numbers": "Nel modello, dopo 40 min a 220 °C la superficie è a 172 °C e imbrunita al 75 %, 8,9 mm sono asciutti e il centro è a 79 °C. Nell’acqua bollente sono 100 °C e 10 % fuori, e 70 °C al centro.",
+        "measured": "I valori dell’impasto vengono da uno studio sul pane in cassetta. Dopo 40 min in forni da 190 a 230 °C indica croste da 128,5 a 190,2 °C; il modello dà da 144 a 182 °C, cioè il 12 % in più per il forno meno caldo e il 4 % in meno per il più caldo. Alcune percentuali nello stesso paragrafo dello studio non concordano: darebbero da 154 a 203 °C. Inoltre il suo pane era più spesso e poggiava su una piastra di alluminio calda. Lo spessore dello strato asciutto non è stato confrontato con alcuna misura.",
+        "fit": "La formula dell’imbrunimento fu ricavata nel 1995 da crosta di pane macinata, quindi asciutta, tra 140 e 250 °C. Fu provata su campioni di pane in forni a 200 e 250 °C; secondo una rassegna risultò applicabile a 250 °C. Con forni meno caldi le percentuali sono quindi solo indicative. Per l’impasto umido a 100 °C la formula è solo prolungata; il 10 % nell’acqua non è misurato.",
+        "left_out": "Non si calcolano: il vapore che va verso l’interno e lì condensa (scalda prima l’interno di un pane vero), la lievitazione e il ritiro, l’acqua che l’impasto assorbe in pentola, lo stampo, il bruciarsi, il fatto che la crosta asciutta conduce il calore diversamente dall’impasto umido (si usa ovunque 0,18 W/(m·K)), né come acqua e acidità cambiano l’imbrunimento stesso. Lo spessore del pane e lo scambio di calore nell’acqua, 1000 W/(m²·K), sono ipotesi."
+      },
+      "sweet": {
+        "trick": "Imbrunisce ciò che è asciutto, perché solo l’asciutto supera i 100 °C. E la temperatura conta molto: ogni grado in più accelera l’imbrunimento.",
+        "arrhenius": "Così la velocità dipende dalla temperatura (equazione di Arrhenius). E dice quanto: più E è grande, più il calore accelera la reazione.",
+        "numbers": "Secondo questa formula la crosta imbrunisce a 160 °C a 18 volte la velocità di 100 °C, e a 200 °C a 79 volte. Per essere imbrunita a metà impiega 4,4 h a 100 °C, 15 min a 160 °C e 3,3 min a 200 °C. Una regola diffusa parla addirittura di due o tre volte la velocità ogni 10 °C in più; questa misura sul pane dà meno: 1,5 volte da 150 a 160 °C.",
+        "dry": "Per questo un impasto più asciutto imbrunisce prima. Nel modello, con solo 10 g d’acqua per 100 g di sostanza secca, dopo 20 min nel forno a 220 °C la superficie è a 185 °C e imbrunita al 71 %; con 58 g è solo a 153 °C e al 26 %."
+      },
+      "symbols": {
+        "q": "Calore che entra dalla superficie",
+        "h": "Scambio di calore dell’aria, 10",
+        "TO": "Temperatura del forno",
+        "TS": "Temperatura della superficie",
+        "eps": "Emissività, 0,9: quanto bene la superficie assorbe la radiazione",
+        "sigma": "Costante di Stefan-Boltzmann, 5,67·10⁻⁸",
+        "s": "Spessore dello strato asciutto",
+        "t": "Tempo",
+        "q1": "Calore che arriva al confine",
+        "q2": "Calore che prosegue verso l’interno",
+        "w": "Acqua in un metro cubo d’impasto",
+        "L": "Calore di evaporazione dell’acqua, 2,33·10⁶",
+        "rho": "Densità dell’impasto, all’inizio 402",
+        "c": "Capacità termica dell’impasto, all’inizio 2489",
+        "T": "Temperatura",
+        "lambda": "Conducibilità termica, 0,18",
+        "x": "Profondità sotto la superficie",
+        "B": "Imbrunimento, da 0 a 1",
+        "k": "Velocità di imbrunimento",
+        "k0": "Fattore iniziale, 42 000",
+        "E": "Energia di attivazione, 64 151",
+        "R": "Costante dei gas, 8,314"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "crust_q": "Calore che entra dalla superficie",
+        "crust_h": "Scambio di calore dell’aria, 10",
+        "crust_TO": "Temperatura del forno",
+        "crust_TS": "Temperatura della superficie",
+        "crust_eps": "Emissività, 0,9: quanto bene la superficie assorbe la radiazione",
+        "crust_sigma": "Costante di Stefan-Boltzmann, 5,67·10⁻⁸",
+        "crust_t": "Tempo",
+        "crust_k": "Velocità di imbrunimento",
+        "crust_k0": "Fattore iniziale, 42 000",
+        "crust_E": "Energia di attivazione, 64 151",
+        "crust_R": "Costante dei gas, 8,314",
+        "crust_T": "Temperatura",
+        "crust_T1": "La temperatura più bassa, 100 °C",
+        "crust_T2": "La temperatura più alta, 200 °C",
+        "crust_thalf": "Tempo fino a metà imbrunimento",
+        "crust_B": "Imbrunimento, da 0 a 1",
+        "crust_TM": "Temperatura al centro",
+        "crust_T0": "Temperatura iniziale, 24",
+        "crust_A": "Fattore del primo termine, 1,27",
+        "crust_alpha": "Diffusività termica, 1,80·10⁻⁷",
+        "crust_d": "Dalla superficie al centro, 0,03",
+        "crust_mu": "Numero da μ·tan μ = 167, 1,561"
+      },
+      "cases": {
+        "crust": {
+          "coolest": {
+            "title": "Secondo lo studio: crosta a 128,5 °C in un forno a 190 °C",
+            "setting": "Forno a 190 °C, 58 g d’acqua per 100 g di sostanza secca, 40 min.",
+            "reads": "La temperatura finale della superficie.",
+            "why": "Mette alla prova il modello sul meno caldo di cinque forni misurati. È dove si adatta peggio: dà il 12 % in più; è ammesso il 15 %."
+          },
+          "hottest": {
+            "title": "Secondo lo studio: crosta a 190,2 °C in un forno a 230 °C",
+            "setting": "Forno a 230 °C, 58 g d’acqua per 100 g di sostanza secca, 40 min.",
+            "reads": "La temperatura finale della superficie.",
+            "why": "Mette alla prova il modello sul più caldo dei cinque forni. Qui dà il 4 % in meno: la crosta misurata risponde al forno più di quella calcolata."
+          },
+          "pace": {
+            "title": "200 °C contro 100 °C: 79 volte la velocità",
+            "setting": "Forno a 220 °C, 58 g d’acqua per 100 g di sostanza secca, 40 min.",
+            "reads": "A quante volte la velocità di 100 °C imbrunisce la crosta a 200 °C.",
+            "why": "Verifica la curva del trucco. Vale per ogni regolazione del forno.",
+            "step": "64 151 / 8,314 · (1/373,15 − 1/473,15) = 4,370. e elevato a 4,370 = 79,1."
+          },
+          "half": {
+            "title": "A metà imbrunimento a 160 °C: dopo 15 min",
+            "setting": "Forno a 220 °C, 58 g d’acqua per 100 g di sostanza secca, 40 min.",
+            "reads": "Quanto impiega una crosta a 160 °C per essere imbrunita a metà.",
+            "why": "Verifica con un calcolo a mano il tempo fino a metà imbrunimento indicato nel trucco.",
+            "step": "k = 42 000 · e^(−64 151 / (8,314 · 433,15)) = 7,71·10⁻⁴ 1/s. 0,693 / k = 899 s = 15,0 min."
+          },
+          "pot": {
+            "title": "Nell’acqua bollente: imbrunita al 10 %",
+            "setting": "Acqua bollente, 58 g d’acqua per 100 g di sostanza secca, 40 min.",
+            "reads": "A che punto è l’imbrunimento della superficie secondo la formula, da 0 a 1.",
+            "why": "Verifica quanto poco fanno 100 °C. A mano la superficie è a 100 °C fin dall’inizio; sulla pagina deve prima scaldarsi, perciò dà il 4 % in meno.",
+            "step": "k = 42 000 · e^(−64 151 / (8,314 · 373,15)) = 4,394·10⁻⁵ 1/s. Per 2400 s: 0,1055. 1 − e^(−0,1055) = 0,100."
+          },
+          "middle": {
+            "title": "Il centro nell’acqua: 70 °C dopo 40 min",
+            "setting": "Acqua bollente, 58 g d’acqua per 100 g di sostanza secca, 40 min.",
+            "reads": "La temperatura al centro.",
+            "why": "Verifica la conduzione del calore senza evaporazione con la soluzione nota per una lastra. La pagina calcola a strati, la soluzione no; è ammesso il 2 ‰.",
+            "step": "1000 · 0,03 / 0,18 = 167; 1000 W/(m²·K) è lo scambio di calore ipotizzato dell’acqua bollente. μ·tan μ = 167 dà μ = 1,561, A = 1,273. α = 0,18 / (402 · 2489) = 1,80·10⁻⁷ m²/s, α·t/d² = 0,480. 1,273 · e^(−2,438 · 0,480) = 0,395. 100 − 76 · 0,395 = 70,0 °C."
+          }
+        }
+      }
+    }
+  }
+}

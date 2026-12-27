@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cardhouse": {
+      "at": {
+        "house": "Zwei Spielkarten lehnen aneinander. Kein Leim, kein Falz: Auf einem Tischtuch bleiben sie stehen, auf einer Glasplatte gleiten ihre Füsse leicht auseinander. Darauf liegen weitere Karten, darauf steht das nächste Paar.",
+        "you": "Hier bauen Sie das Haus Stock um Stock. Sie bestimmen, wie schräg die Karten stehen und wie gut der Tisch und die Karten greifen."
+      },
+      "view_scene": "Ein Kartenhaus von der Seite. Paare, deren Füsse mehr Reibung brauchen, als da ist, sind farbig; darunter zwei Balken, die nötige und die vorhandene Reibung",
+      "view_chart": "Die nötige Reibungszahl des untersten Stocks bei einem bis acht Stockwerken, dazu die Grenze und das, was der Tisch gibt",
+      "view_trick": "Eine Karte aus Neigung und Reibungszahl mit drei Gebieten: kein Paar steht, nur ein niedriges Haus steht, jede Höhe steht",
+      "scene": {
+        "table": "Tisch: nötig {{need}}, vorhanden {{there}}",
+        "card": "Karten: nötig {{need}}, vorhanden {{there}}",
+        "cards": "{{n}} Karten",
+        "height": "{{cm}} cm hoch"
+      },
+      "chart": {
+        "need": "nötig im untersten Stock, bei {{deg}}°",
+        "ceiling": "Grenze: so viel wird es nie ganz",
+        "table": "so viel gibt der Tisch",
+        "storeys": "Stockwerke",
+        "caption": "Wie viel Reibung die Füsse auf dem Tisch brauchen, je nach Zahl der Stockwerke. Der grosse Punkt ist Ihr Haus."
+      },
+      "trick": {
+        "friction": "Reibungszahl",
+        "any": "jede Höhe steht",
+        "low": "nur niedrig",
+        "none": "nicht einmal ein Paar",
+        "lean": "Neigung gegen die Senkrechte",
+        "caption": "Obere Linie: tan θ. Untere Linie: die Hälfte davon. Dazwischen steht ein Paar allein, doch ein hohes Haus rutscht. Gleiche Reibung auf Tisch und Karten."
+      },
+      "play": {
+        "title": "Bauen Sie höher",
+        "hint": "Starten Sie: Das Haus wächst Stock um Stock. Nehmen Sie dann einen anderen Tisch oder stellen Sie die Karten steiler.",
+        "caption": "Das stehende Haus ist massstäblich, der Massstab ändert sich mit der Höhe. Balken: nötige Reibung, Rahmen: vorhandene. Die Pfeile zeigen, wohin die am stärksten belasteten Füsse drängen. Wann das Haus rutscht, ist berechnet; wie es fällt, ist nur gezeichnet.",
+        "slippery": "Glatt, {{mu}}",
+        "middle": "Mittel, {{mu}}",
+        "grippy": "Griffig, {{mu}}",
+        "enough": "Steil genug",
+        "storeys": "Stockwerke",
+        "storeys_hint": "Ein Haus mit n Stockwerken hat unten n Paare.",
+        "lean": "Neigung der Karten",
+        "lean_hint": "Gegen die Senkrechte. Über 30° reicht keine Karte mehr von First zu First.",
+        "table": "Reibungszahl des Tischs",
+        "table_hint": "Die grösste Reibung geteilt durch das Gewicht auf dem Fuss. Alle Werte sind angenommen, nicht gemessen.",
+        "card": "Reibungszahl auf den Karten",
+        "card_hint": "Für alle Füsse, die auf einer flach liegenden Karte stehen.",
+        "need": "Nötig auf dem Tisch",
+        "need_note": "Reibungszahl, unterster Stock",
+        "upstairs": "Nötig auf den Karten",
+        "upstairs_note": "Reibungszahl, zweiter Stock",
+        "push": "Schub nach aussen",
+        "push_note": "Kartengewichte, bei {{press}} nach unten",
+        "ceiling": "Grenze",
+        "ceiling_note": "nötige Reibungszahl, wenn das Haus immer höher wird",
+        "any": "Jede Höhe steht bis",
+        "any_note": "Neigung, für Tisch und Karten zugleich",
+        "status": {
+          "none": "Auf diesem Tisch steht nicht einmal ein einzelnes Paar: Es braucht {{bare}}, vorhanden sind {{table}}.",
+          "table": "Eingestürzt: Der unterste Stock braucht {{need}}, der Tisch gibt nur {{table}}. Grösste Höhe, die hier steht: {{tallest}}.",
+          "card": "Eingestürzt, obwohl der Tisch hält: Der zweite Stock braucht {{upstairs}}, die Karten geben nur {{card}}. Grösste Höhe, die hier steht: {{tallest}}.",
+          "wide": "Das Paar steht: nötig {{need}}, vorhanden {{table}}. Darüber geht es nicht weiter, denn so breit reicht keine Karte.",
+          "any": "Es steht, und in diesem Modell stünde es in jeder Höhe: Nötig ist immer weniger als {{ceiling}}.",
+          "eight": "Es steht: nötig {{need}}, vorhanden {{table}}. Auch acht Stockwerke stehen; höher rechnet diese Seite nicht.",
+          "last": "Es steht gerade noch: nötig {{need}}, vorhanden {{table}}. Ein Stock mehr, und es rutscht.",
+          "holds": "Es steht: nötig {{need}}, vorhanden {{table}}. Grösste Höhe, die hier steht: {{tallest}}."
+        }
+      },
+      "sweet": {
+        "trick": "Reibung hält ein Kartenhaus aufrecht, und mehr Gewicht hilft ihr nicht. Zwar drückt es die Füsse fester auf den Tisch, aber es drängt sie auch auseinander, und das wächst schneller. In einem Haus mit drei Stockwerken drücken die Füsse des mittleren Paars unten 3.25-mal so stark wie ohne Last, nach aussen drängen sie 5.5-mal so stark. Denn das eigene Gewicht einer Karte sitzt auf halber Höhe, die Last ganz oben am First.",
+        "steep": "Trotzdem hat der Schub eine Grenze. Ein Paar allein braucht die Hälfte von tan θ, unter noch so viel Last nie ganz tan θ. Stehen die Karten so steil, dass die Reibung für tan θ reicht, dann steht im Modell jede Höhe. Sie können das ausprobieren: Legen Sie eine Karte auf eine Platte und kippen Sie diese, bis die Karte rutscht. Wiederholen Sie es mit einer Karte auf einer festgeklebten Karte, denn vom zweiten Stock an stehen die Füsse auf Karten. Der kleinere der beiden Winkel zählt: Etwa so schräg, von der Senkrechten aus, dürfen die Karten stehen, sofern ihre Kante gleich gut greift wie ihre Fläche.",
+        "berg": "Der Kartenbauer Bryan Berg sagt laut Wikipedia, ein Turm werde mit jeder Karte stärker, weil das Gewicht die Reibung unten erhöhe; richtig gestapelt wirkten Karten zudem wie aussteifende Wände. Für schräg aneinandergelehnte Paare folgt das aus diesem Modell nicht."
+      },
+      "model": {
+        "intro": "Zwei gleiche Karten lehnen aneinander, beide um θ gegen die Senkrechte geneigt. Weil links und rechts gleich sind, stösst jede die andere nur waagrecht. Für jede Karte ist die andere wie eine glatte Wand.",
+        "press": "Auf einem Fuss lasten die eigene Karte und die Hälfte dessen, was auf dem First liegt.",
+        "turning": "Um den Fuss heben sich zwei Drehwirkungen auf: Die Gewichte drehen die Karte nach unten, der Stoss der anderen Karte hält sie oben. Ebenso stark drängt der Fuss nach aussen, und die Reibung muss ihn halten. Der Schub R zählt die eigene Karte nur halb, die Last wie das Gewicht am First.",
+        "need": "Die nötige Reibungszahl: Schub geteilt durch Druck. Kartenlänge und Gewicht kürzen sich weg, nur das Verhältnis von Last zu Kartengewicht bleibt.",
+        "between": "Ohne Last ist der Bruch ½, mit wachsender Last nähert er sich 1. Bei 25° heisst das: 0.233 für ein Paar, 0.333 für zwei Stockwerke, 0.395 für drei, 0.441 für acht, und nie ganz 0.466.",
+        "upstairs": "Im oberen Stock stehen beide Füsse eines Paars auf derselben flachen Karte. Ihr Schub zieht nur an dieser Karte, nach unten geht allein das Gewicht. Darum braucht der zweite Stock von den Karten genau das, was der unterste Stock eines um einen Stock niedrigeren Hauses vom Tisch braucht. Auf einem griffigen Tisch mit 0.60 steht das Haus so bei 25° vier Stockwerke hoch. Beim fünften rutscht der zweite Stock: Er braucht 0.411, die Karten geben 0.40.",
+        "reach": "Die flache Karte muss von First zu First reichen. Bei 30° bilden zwei Karten und die Lücke darunter ein gleichseitiges Dreieck. Mehr als tan 30° = 0.577 braucht darum kein solches Haus.",
+        "to_ladder": "Eine Leiter an einer glatten Wand steht genau wie eine dieser Karten:",
+        "to_overhang": "Auch ohne Leim, aber ohne dass Reibung den Ausschlag gibt:"
+      },
+      "computed": {
+        "down": "Gerechnet wird von oben nach unten: vom freien First des obersten Paars bis zu den Füssen auf dem Tisch. Schritte in der Zeit gibt es keine.",
+        "ridge": "Auf einem First im Innern enden zwei flache Karten. Jede bringt den Druck eines Fusses und ihr halbes eigenes Gewicht mit. Am Rand ist es nur eine, darum trägt die Mitte am meisten.",
+        "count": "So viele Karten braucht ein Haus mit n Stockwerken: 2, 7, 15, 26 und so weiter, 100 bei acht.",
+        "assumed": "Die Reibungszahlen 0.20, 0.35 und 0.60 für den Tisch und 0.40 für die Karten sind angenommen. Einen gemessenen Wert für Spielkarten fanden wir in keiner Quelle, die wir lesen konnten.",
+        "left_out": "Nicht im Modell: dicke und biegsame Karten, schiefes Bauen, Luftzug, ein Stoss von der Seite, zwei Firstkanten, die aneinander abgleiten, und Füsse benachbarter Paare, die sich berühren und gegenseitig stützen. Dass ein sehr steiles Haus leicht umkippt, sagt das Modell deshalb nicht."
+      },
+      "symbols": {
+        "N": "Druck eines Fusses auf die Unterlage",
+        "G": "Gewicht einer Karte",
+        "A": "Last auf dem First, von oben",
+        "R": "Schub des Fusses nach aussen, gleich gross wie die nötige Reibung",
+        "L": "Länge der Karte",
+        "theta": "Neigung der Karte gegen die Senkrechte",
+        "need": "nötige Reibungszahl am Fuss",
+        "tan": "Abstand des Fusses von der Mitte, geteilt durch die Höhe des Firsts",
+        "Ai": "Last auf dem First Nummer i",
+        "Ni": "Druck je eines Fusses der beiden Paare, die links und rechts über diesem First stehen",
+        "Z": "Zahl der Karten",
+        "n": "Zahl der Stockwerke"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cardhouse": {
+          "ladder": {
+            "title": "Lehrbuchleiter: Reibungszahl 0.377",
+            "setting": "Ein Paar ohne Last, 37° gegen die Senkrechte geneigt. Das sind 53° zum Tisch.",
+            "reads": "Die Reibungszahl, die ein Fuss braucht.",
+            "why": "Prüft das Gleichgewicht einer Karte an einer durchgerechneten Lehrbuchleiter. Für sie ist die Wand, was hier die andere Karte ist."
+          },
+          "ceiling": {
+            "title": "Die Grenze bei 25°: 0.466",
+            "setting": "Zwei Stockwerke, die Karten um 25° geneigt.",
+            "reads": "Die nötige Reibungszahl, der sich ein immer höheres Haus nähert.",
+            "why": "Prüft die Grenze an einer Leiter ohne Gewicht, auf der jemand zuoberst steht.",
+            "step": "Die Quelle verlangt tan α > 1/μ, mit α vom Boden aus. Bei α = 65° ist die Grenze μ = 1/tan 65° = 0.466."
+          },
+          "count": {
+            "title": "Vier Stockwerke: 26 Karten",
+            "setting": "Ein Haus mit vier Stockwerken auf griffigem Tisch.",
+            "reads": "Die Zahl der Karten.",
+            "why": "Prüft den Bauplan an der Zahlenfolge, die für Kartenhäuser verzeichnet ist."
+          },
+          "second": {
+            "title": "Der zweite Stock: 0.333",
+            "setting": "Zwei Stockwerke, die Karten um 25° geneigt.",
+            "reads": "Die Reibungszahl, die der unterste Stock braucht.",
+            "why": "Prüft, was das erste Paar obendrauf ausmacht: 43 % mehr als ein Paar allein.",
+            "step": "Auf jedem der zwei Firste liegen eine halbe flache Karte und der Fuss einer oberen, zusammen 1½ Kartengewichte. Der Bruch ist dann 2½ durch 3½, also 5/7 von tan 25°."
+          },
+          "reach": {
+            "title": "Bei 30° reicht die Karte gerade",
+            "setting": "Zwei Stockwerke mit der grössten Neigung, die noch geht.",
+            "reads": "Der Abstand von First zu First in Kartenlängen.",
+            "why": "Prüft, wie schräg ein Haus mit flachen Zwischenkarten überhaupt werden kann.",
+            "step": "Zwei Karten, um je 30° geneigt, bilden mit dem Tisch ein gleichseitiges Dreieck. Der Abstand ist darum genau eine Kartenlänge."
+          },
+          "tilt": {
+            "title": "Jede Höhe steht bis 19.3°",
+            "setting": "Acht Stockwerke bei 19°, Tisch 0.35, Karten 0.40.",
+            "reads": "Die grösste Neigung, bei der jede Höhe steht.",
+            "why": "Vergleicht sie mit dem Reibungswinkel, bei dem ein Gegenstand auf einer schiefen Ebene zu rutschen beginnt.",
+            "step": "Der Reibungswinkel erfüllt tan θ = μ. Entscheidend ist die kleinere Reibungszahl, 0.35 am Tisch: 19.3°."
+          }
+        }
+      },
+      "symbols": {
+        "cardhouse_theta": "Neigung gegen die Senkrechte",
+        "cardhouse_need": "nötige Reibungszahl am Fuss",
+        "cardhouse_mu": "vorhandene Reibungszahl",
+        "cardhouse_count": "Zahl der Karten",
+        "cardhouse_storeys": "Zahl der Stockwerke",
+        "cardhouse_load": "Last auf dem First",
+        "cardhouse_weight": "Gewicht einer Karte",
+        "cardhouse_gap": "Abstand von First zu First",
+        "cardhouse_long": "Länge einer Karte"
+      }
+    }
+  }
+}

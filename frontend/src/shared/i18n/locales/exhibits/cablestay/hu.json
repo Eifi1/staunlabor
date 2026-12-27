@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cablestay": {
+      "at": {
+        "bridge": "Egy út egyenes kábeleken függ, és mindegyik kábel ferdén fut fel egy magas toronyhoz, a pilonhoz. Egyik sem hordja az egész utat: mindegyik csak azt a darabot tartja, amelyhez rögzítették.",
+        "set": "Építse a hidat a pilontól kifelé, mindig egy kábelt balra és egyet jobbra. Három nyíl mutatja, mi történik a legkülső kábelnél. Az út alatti lépcsők azt mutatják, hogy az egyes helyeken mekkora erő nyomja össze."
+      },
+      "view_scene": "Ferdekábeles híd a legkülső kábelnél ható erőkkel, alatta az útban ébredő nyomóerő",
+      "view_chart": "A kábelek acélja a pilon magassága szerint, legyezőre és hárfára, az Ön hídjával",
+      "scene": {
+        "pull": "A legkülső kábel húz: {{force}}, {{angle}}",
+        "weight": "Hord: {{force}}",
+        "push": "Nyom: {{force}}",
+        "deck": "Nyomóerő az útban, a pilonnál {{force}}"
+      },
+      "chart": {
+        "up": "A kábelek acélja, t",
+        "along": "Pilon, a fesztáv %-a",
+        "fan": "Legyező",
+        "harp": "Hárfa",
+        "real": "megépült"
+      },
+      "play": {
+        "title": "Párról párra",
+        "hint": "Hagyja a hidat párról párra nőni. Aztán tegye alacsonyabbá a pilont, vagy rendezze a kábeleket hárfába, és figyelje a lépcsőket az út alatt.",
+        "caption": "Jobbra a legkülső kábelnél: a húzása, az útdarabjának súlya és az útra ható nyomás; a nyilak egymáshoz képest arányosak. Alatta az útban ébredő nyomóerő, lépcsőről lépcsőre. Szaggatottan: ekkora lenne a pilonnál egy kész hárfánál, ugyanilyen pilonnal.",
+        "arrangement": "Elrendezés",
+        "fan": "Legyező",
+        "semi": "Féllegyező",
+        "harp": "Hárfa",
+        "spread": "Elosztás a pilonon",
+        "spread_hint": "0 %-nál minden kábel a csúcsról indul: ez a legyező. 100 %-nál az egész pilonon oszlanak el, és párhuzamosak: ez a hárfa. Sok valódi híd a kettő között van, mert a csúcson nincs elég hely minden kábelnek.",
+        "height": "Pilon az út felett",
+        "height_hint": "Minél alacsonyabb a pilon, annál laposabbak a kábelek, és annál erősebben húznak. A modellben fele magasság kétszeres nyomóerőt jelent az útban.",
+        "arm": "Út oldalanként",
+        "arm_hint": "A pilontól a külső végéig. Két ilyen híd egymás végében kétszer ilyen hosszú főnyílást ad.",
+        "cables": "Kábelek oldalanként",
+        "cables_hint": "Több kábel rövidebb darabokra osztja ugyanazt az utat. Mindegyik kevesebbet hord, a pilonnál ébredő nyomóerő ugyanakkora marad, a féllegyezőnél majdnem ugyanakkora.",
+        "built": "Már felszerelt párok",
+        "built_hint": "A pilontól kifelé számolva. Balra és jobbra mindig ugyanannyi függ, ezért nem dől fel a pilon.",
+        "piece": "Súly kábelenként",
+        "angle": "Szög, legkülső kábel",
+        "pull": "Húzás, legkülső kábel",
+        "push": "Nyomás, legkülső kábel",
+        "deck": "Nyomóerő a pilonnál",
+        "steel": "Az összes kábel acélja",
+        "status": {
+          "building": "Felszerelt kábelpárok: {{built}} / {{all}}. Az út mindkét oldalról {{deck}} erővel nyomja a pilont.",
+          "done": "A híd áll: a pilon {{pylon}} terhet hord, és az út mindkét oldalról {{deck}} erővel nyomja."
+        }
+      },
+      "model": {
+        "intro": "Minden kábelen egyforma hosszú útdarab függ. A kábel csak a saját irányában húzhat, vagyis ferdén, felfelé és a pilon felé. Felfelé pontosan a darab súlyát kell kifejtenie. Minél laposabban fekszik, annál erősebben kell ehhez húznia.",
+        "pull": "A kábel húzóereje. 30°-nál a súly kétszerese. Kezdetben minden kábel 1250 kN-t hord: a legbelső 82°-kal majdnem függőleges, és 1262 kN-nal húz, a legkülső 26°-on fekszik, és 2889 kN-nal húz.",
+        "push": "Ekkora erővel húzza a kábel az utat a pilon felé. Az útnak ezt állnia kell: összenyomódik. A legkülső kábelnél ez kezdetben 2604 kN, valamivel több, mint a súly kétszerese.",
+        "sum": "Minden kábel hozzáteszi a maga nyomását. A külső végén az út szinte mentes tőle, a pilonnál a legnagyobb: kezdetben 11,1 MN.",
+        "balance": "A pilonnál a két fél egyforma erővel nyomja egymást, és a kábelek mindkét oldalra egyformán húzzák. Csak a súly marad, 20 MN, ezt a pilon vezeti a talajba."
+      },
+      "computed": {
+        "intro": "A számítás egyetlen pilonú, nyugalomban lévő hídra vonatkozik. A modellben az út méterenként 100 kN súlyú, valamivel több mint tíz tonna; ez a szám feltevés. Minden erő ezzel arányosan nő.",
+        "fan": "A legyezőnél a kábelek összeadhatók. Kétszeres hossz ugyanazzal a pilonnal négyszeres nyomóerőt jelent. Ugyanolyan magas hárfánál kétszer akkora, mint a legyezőnél, mert a belső kábelei lejjebb kapaszkodnak a pilonba, és laposabbak.",
+        "steel": "Egy kábelhez annál több acél kell, minél erősebben húz és minél hosszabb. Feltevés szerint az acél 500 MPa feszültséget bírhat, és köbméterenként 80 kN súlyú, mint egy nagyon hosszú hidakról szóló tanulmányban. Kezdetben ez 38,7 t mintegy 2000 t úthoz.",
+        "left_out": "Kimaradt a kábelek önsúlya és belógása, az út merevsége, amely a valódi hidaknál maga is hordja a teher egy részét, a csak az egyik oldalon álló teherautók, a szél és az összenyomott út kihajlása. A modellben a pilon mindent hord, a közvetlenül mellette lévő darabot is. Egyetlen kábelsorral számolunk; sok hídnak kettő van."
+      },
+      "sweet": {
+        "answer": "A ferdekábeles híd azért áll meg, mert minden kábel hordja a maga útdarabját, és maga az út állja a közben keletkező nyomást. Egy szokásos függőhídnál a főkábelek súlyos, talajba épített horgonyokat húznak. Itt az út két fele egymásnak feszül, és ilyen horgonyokra nincs szükség.",
+        "caption": "Vonalak: az Ön hídjának kábeleiben lévő acél, ha a pilon magasabb lesz. Sáv: ilyen magasra szokták építeni a pilonokat. Gyűrű: az Ön hídja, ha a magassága ráfér a tengelyre. A fesztáv az oldalankénti út kétszerese.",
+        "height": "Milyen magas legyen a pilon? Ha alacsony, a kábelek erősen húznak; ha magas, hosszúak lesznek. A modellben a legyezőhöz a fesztáv 29 %-ánál kell a legkevesebb acél a kábelekbe, a hárfához csak a felénél. 29 % alatt a legyezőhöz kell kevesebb, fölötte a hárfához. Ha az utat és a pilont is beleszámítjuk, és az út a fesztáv közepén húzást is felvehet, a hárfa 43 %-nál a legtakarékosabb; az ellenőrzés így számol. A szokásos 20–29 %: magas pilont nehéz építeni.",
+        "size": "Egy ugyanolyan alakú, kétszer akkora hídnál kétszeres a nyomóerő az útban, és négyszer annyi acél van a kábelekben. A vlagyivosztoki Russzkij híd 1104 m-t ível át, a pilonok út feletti magasságának 4,4-szeresét. A kezdeti híd alakja majdnem ugyanilyen.",
+        "links": "Az út felfüggesztésének másik módja, miért húz olyan erősen egy lapos kötél, és egy háromszögekből álló híd:"
+      },
+      "symbols": {
+        "T": "a kábel húzóereje",
+        "P": "az egy kábelre jutó útdarab súlya",
+        "alpha": "a kábel és az út közötti szög",
+        "N": "a nyomás, amelyet egy kábel az útba visz",
+        "D": "az útban ébredő nyomóerő a pilonnál",
+        "w": "az út súlya méterenként",
+        "a": "az út hossza oldalanként",
+        "H": "a pilon magassága az út felett",
+        "G": "az összes kábel súlya",
+        "gamma": "egy köbméter acél súlya",
+        "sigma": "a feszültség, amelyet az acél bírhat",
+        "l": "egy kábel hossza",
+        "k": "a kábel sorszáma a pilontól számolva"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cablestay_T": "a kábel húzóereje",
+        "cablestay_P": "az egy kábelre jutó útdarab súlya",
+        "cablestay_alpha": "a kábel és az út közötti szög",
+        "cablestay_D": "az útban ébredő nyomóerő a pilonnál",
+        "cablestay_w": "az út súlya méterenként",
+        "cablestay_a": "az út hossza oldalanként",
+        "cablestay_H": "a pilon magassága az út felett",
+        "cablestay_k": "a kábel sorszáma a pilontól számolva",
+        "cablestay_v": "a híd anyaga, mértékegység nélküli számként",
+        "cablestay_K": "erő szorozva hosszal, az összes kábelre",
+        "cablestay_F": "erő szorozva hosszal, az összenyomott útra",
+        "cablestay_M": "erő szorozva hosszal, a pilon út feletti részére",
+        "cablestay_L": "a fesztáv, az oldalankénti út kétszerese"
+      },
+      "cases": {
+        "cablestay": {
+          "deck": {
+            "title": "Az út nyomóereje: a súly 55–65 %-a",
+            "setting": "A kezdeti híd: legyező, oldalanként 100 m, 45 m-es pilon.",
+            "reads": "A pilonnál ébredő nyomóerő osztva a pilon által hordott súllyal.",
+            "why": "Egy szaklap a főnyílás súlyának körülbelül 55–65 %-át adja meg, a fesztávtól, a kábelek számától és a magasságtól függően. Az oldal 55,6 %-ot számol, e tartomány alsó részében."
+          },
+          "angle": {
+            "title": "A 30°-os kábel kétszeres súllyal húz",
+            "setting": "Hárfa, oldalanként 100 m, 57,7 m-es pilon: minden kábel 30°-on fekszik.",
+            "reads": "A legkülső kábel húzóereje.",
+            "why": "Az erőháromszöget olyan szögnél ellenőrzi, amelyet fejben is ki lehet számolni.",
+            "step": "Nyolc kábel osztozik 100 m úton, méterenként 100 kN súllyal, tehát mindegyik 1250 kN-t hord. A húzóerő a súly osztva a szög szinuszával. 30° szinusza 1/2, tehát minden kábel 2500 kN-nal húz."
+          },
+          "lever": {
+            "title": "Fél híd mint emelő: 22 500 kN",
+            "setting": "Legyező, oldalanként 150 m, 50 m-es pilon.",
+            "reads": "Az út nyomóereje a pilonnál.",
+            "why": "Az egyes kábelek nélkül jut ugyanahhoz a nyomóerőhöz: a híd egyik oldala egészében nem fordulhat el a pilon körül.",
+            "step": "Az egyik oldal súlya 150 · 100 = 15 000 kN, súlypontja 75 m-re van a pilontól. A pilon csúcsánál, 50 m-rel az út felett, a kábelek vízszintesen tartják vissza. Az egyensúlyhoz 15 000 · 75 / 50 = 22 500 kN kell, és ugyanekkora erő nyomja össze az utat."
+          },
+          "harp": {
+            "title": "Egy hárfa anyaga: 1,052273",
+            "setting": "Hárfa, 200 m fesztáv, a pilon magasságának 4,4-szerese.",
+            "reads": "A kábelek, az út és a pilon anyaga osztva a méterenkénti súly és a fesztáv négyzetének szorzatával.",
+            "why": "A három anyagmennyiséget olyan táblázattal veti össze, amelyben a kábeleknek nincs súlyuk.",
+            "step": "A táblázat csak az összeget adja meg. Itt akkor jön ki, ha az utat a nyílás közepén húzni is szabad, nem csak nyomni: ekkor fele annyi anyag kell hozzá, mint tiszta nyomásnál. Kábelek + fél út + pilon, osztva 100 · 200²-nel, 1,052273-at ad."
+          },
+          "best": {
+            "title": "A legkevesebb anyagú hárfa: 0,866025",
+            "setting": "Hárfa, 200 m fesztáv, 86,6 m-es pilon.",
+            "reads": "Ugyanaz a szám, mint az előző esetben.",
+            "why": "Azt a magasságot ellenőrzi, amelynél ez az összeg a legkisebb: a fesztáv és a magasság hányadosa 4/√3, vagyis 2,31.",
+            "step": "Ha r a fesztáv és a magasság hányadosa, az összeg 3r/16 + 1/r. Ez r = 4/√3-nál a legkisebb, értéke ott √3/2 = 0,866025."
+          }
+        }
+      }
+    }
+  }
+}

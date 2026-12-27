@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "flashmemory": {
+      "at": {
+        "cell": "Ein USB-Stick besteht aus vielen Milliarden winziger Zellen. Hier ist eine davon aufgeschnitten, in der klassischen Bauart. In der Mitte liegt eine Insel aus Silizium, ringsum von Glas umschlossen. Kein Draht führt zu ihr hin.",
+        "you": "Bringen Sie Elektronen auf die Insel, nehmen Sie den Strom weg und warten Sie tausend Jahre. Ein Foto von 3 Megabyte braucht 12 Millionen solcher Zellen."
+      },
+      "view_scene": "Eine Speicherzelle im Schnitt: oben die Platte, darunter im Glas die Insel mit ihren Elektronen, dann die Glaswand und das Silizium; unten die Stufe, die gelesen wird",
+      "view_wait": "Wie lange ein Elektron im Mittel durch die Wand braucht, über der Spannung an der Wand, für 8 und 4.5 nm Glas",
+      "time": {
+        "days": "Tage",
+        "years": "Jahre"
+      },
+      "scene": {
+        "plate": "Platte",
+        "island": "Insel",
+        "wall": "Wand, {{nm}} nm",
+        "silicon": "Silizium",
+        "read": "Gelesene Stufe",
+        "switches": "so weit ist die Schaltschwelle verschoben"
+      },
+      "chart": {
+        "axis_wait": "Wartezeit für ein Elektron",
+        "axis_volts": "Spannung an der Wand in Volt",
+        "year": "1 Jahr",
+        "rest": "ohne Strom",
+        "write": "Schreiben",
+        "wall": "Wand {{nm}} nm",
+        "caption": "Die Wartezeit im Modell. Jeder Schritt auf der senkrechten Achse ist milliardenfach. Die Punkte gehören zur Zelle am Anfang: das erste Elektron beim Schreiben und das erste, das eine volle Insel ohne Strom verlässt."
+      },
+      "play": {
+        "title": "Schreiben und warten",
+        "hint": "Schreiben Sie die Zelle voll und lassen Sie sie liegen. Versuchen Sie es dann mit einer Wand von 5 und von 4.5 nm.",
+        "write": "Schreiben",
+        "rest": "Warten",
+        "erase": "Löschen",
+        "bits": "Bits pro Zelle",
+        "caption": "Jeder Punkt ist ein Elektron. Die Uhr läuft immer schneller: Jede Sekunde hier ist ein Vielfaches der vorigen. Insel und Wand sind nicht im selben Massstab gezeichnet.",
+        "wall": "Dicke der Wand",
+        "wall_hint": "Üblich sind 7 bis 8 nm. Je dünner die Wand ist, desto leichter kommen die Elektronen hindurch, hinein wie hinaus.",
+        "volts": "Spannung zum Schreiben",
+        "volts_hint": "Sie liegt an der Platte. Zum Löschen liegt sie umgekehrt an. Ein kleiner Unterschied macht viel aus.",
+        "size": "Breite der Insel",
+        "size_hint": "Eine kleinere Insel fasst weniger Elektronen. Dann zählt jedes einzelne mehr.",
+        "electrons": "Elektronen, volle Insel",
+        "step": "Elektronen von Stufe zu Stufe",
+        "written_in": "Vollschreiben",
+        "erased_in": "Löschen",
+        "first_out": "Erstes wieder draussen nach",
+        "misread": "Falsch gelesen nach",
+        "kept": "Noch da nach 10 Jahren",
+        "shift": "Ein Elektron verschiebt",
+        "status": {
+          "empty": "Die Insel ist leer. Gelesen wird Stufe 0.",
+          "writing": "Die Spannung ist an. {{held}} von {{most}} Elektronen sind auf der Insel.",
+          "written": "Voll, Schreibzeit {{time}}: {{most}} Elektronen. Gelesen wird Stufe {{level}}. Die Spannung ist jetzt aus.",
+          "resting": "{{time}} ohne Strom. {{held}} von {{most}} Elektronen sind noch da.",
+          "resting_wrong": "{{time}} ohne Strom. {{held}} von {{most}} Elektronen sind noch da. Gelesen wird Stufe {{level}} statt {{top}}.",
+          "kept": "{{time}} ohne Strom, und in diesem Modell ist kein einziges der {{most}} Elektronen verschwunden.",
+          "rested": "{{time}} ohne Strom: {{held}} von {{most}} Elektronen sind noch da. Die Stufe {{top}} wird noch richtig gelesen.",
+          "forgotten": "{{time}} ohne Strom: {{held}} von {{most}} Elektronen sind noch da. Gelesen wird Stufe {{level}} statt {{top}}: Die Zelle hat vergessen.",
+          "erasing": "Die Spannung liegt umgekehrt an. Noch {{held}} Elektronen sind auf der Insel.",
+          "erased": "Die Insel ist leer, Löschzeit {{time}}. Gelesen wird Stufe 0."
+        }
+      },
+      "model": {
+        "answer": "Der Stick merkt sich etwas, weil Elektronen auf einer Insel in Glas gefangen sind. Um dort zu bleiben, brauchen sie keinen Strom. Strom braucht es nur, um sie durch die Wand zu bringen, hinein oder hinaus, und um nachzusehen, ob sie da sind.",
+        "tunnel": "Über die Wand kommt kein Elektron: Dafür fehlt ihm die Energie. Es kann aber mit sehr kleiner Wahrscheinlichkeit auf der anderen Seite auftauchen. Das heisst Tunneln und hat eine eigene Seite:",
+        "wall_intro": "Wie wahrscheinlich das ist, hängt an der Spannung, die an der Wand liegt. Dazu tragen zwei Dinge bei: die Platte und die Elektronen, die schon auf der Insel sitzen.",
+        "wall": "Beim Schreiben gilt das Minus: Je voller die Insel, desto stärker stösst sie weitere Elektronen ab. Beim Löschen gilt das Plus. Ohne Strom fällt der erste Teil weg, und es bleibt nur, was die Elektronen selbst machen.",
+        "wall_numbers": "Bei der Zelle am Anfang liegen von den 16 V der Platte 9.6 V an der Wand. Ohne Strom sind es bei voller Insel noch 1.8 V.",
+        "current_intro": "Die Spannung macht die Wand schräg und damit für das Elektron dünner. Ralph Fowler und Lothar Nordheim haben 1928 den Strom durch eine solche Schräge berechnet.",
+        "current": "Die Feldstärke steht im Nenner des Exponenten. Darum ändert schon wenig Spannung den Strom gewaltig. Unter 2.9 V reicht die Schräge nicht mehr ganz durch, und der Strom sinkt noch auf eine etwas andere Weise.",
+        "current_numbers": "Statt 16 V nur 12 V an der Platte: Dann dauert das Schreiben 13 s statt 0.26 ms, rund 51 000-mal so lang.",
+        "read_intro": "Gelesen wird, ohne die Insel anzurühren. Unter ihr liegt ein Transistor, ein Hahn für den Strom. Die Elektronen auf der Insel schirmen die Platte ab, und der Hahn öffnet erst bei einer höheren Spannung.",
+        "read": "So weit verschieben n Elektronen die Spannung, bei der der Transistor schaltet. In der Zelle am Anfang macht ein einziges Elektron 27 mV aus.",
+        "levels": "Teilt man die volle Verschiebung in mehr Stufen, passen mehr Bits in eine Zelle. Für vier Bits braucht es 16 Stufen. Zwischen zwei Stufen liegen dann bei 30 nm nur noch 7.3 Elektronen, und schon wenn vier fehlen, wird falsch gelesen.",
+        "dram": "Der Arbeitsspeicher eines Computers hält seine Ladung nur kurz und muss ständig aufgefrischt werden:"
+      },
+      "symbols": {
+        "U": "Spannung an der Wand",
+        "UP": "Spannung an der Platte, ohne Strom null",
+        "d": "Dicke der Wand",
+        "do": "Dicke der Schicht über der Insel, hier 5.3 nm",
+        "n": "Elektronen auf der Insel",
+        "e": "Ladung eines Elektrons",
+        "CoCW": "Kapazitäten der Insel nach oben und durch die Wand",
+        "j": "Strom pro Fläche",
+        "E": "Feldstärke in der Wand",
+        "A": "Vorfaktor, fest für das Glas",
+        "B": "Steilheit, fest für das Glas",
+        "dUS": "Verschiebung der Schaltspannung",
+        "Co": "Kapazität der Insel nach oben",
+        "t": "Zeit, bis alle durch sind",
+        "Un": "Spannung an der Wand bei n Elektronen",
+        "S": "Fläche der Insel"
+      },
+      "computed": {
+        "sum_intro": "Aus dem Strom folgt, wie lange es im Mittel dauert, bis das nächste Elektron durch die Wand ist. Nach jedem wird neu gerechnet, denn die Spannung an der Wand hat sich geändert.",
+        "sum": "Die Wartezeiten aller Elektronen werden zusammengezählt. So entstehen die Zeiten für Schreiben, Löschen und Liegenlassen.",
+        "low": "Unter 2.9 V nimmt die Rechnung zwei Korrekturen von Schuegraf und Hu dazu, wie Andreas Gehring sie in seiner Dissertation angibt. Bei den letzten paar Elektronen auf der Insel stimmen sie nicht mehr: Diese gehen im Modell etwas zu früh.",
+        "sources": "Das Glas ist Siliziumdioxid. Für die Höhe der Barriere nehmen wir 2.9 eV und für die Masse des Elektrons darin die Hälfte der üblichen. Mit diesen Werten haben Islamov und Kollegen 2016 gemessene Ströme durch solches Glas nachgerechnet.",
+        "chosen": "Zwei Zahlen sind von uns gewählt: die Schicht über der Insel, 5.3 nm, und die Verschiebung bei voller Insel, 3 V. Daraus folgen 110 Elektronen bei 30 nm und 988 bei 90 nm. Ein Patent nennt ungefähr 100 und 1000. Eine andere Arbeit nennt für 20 nm rund 200, unser Modell nur 49: So verschieden sind die Zellen und die Angaben.",
+        "left_out": "In Wirklichkeit geht jedes Elektron zu einem zufälligen Zeitpunkt, hier immer nach der mittleren Zeit. Echte Chips schreiben in vielen kleinen Schritten und messen dazwischen nach. Sie verteilen die Daten so, dass einzelne Fehler repariert werden können. Benachbarte Zellen, Wärme und Schäden im Glas fehlen im Modell. Viele neuere Chips halten die Elektronen statt auf einer Insel in einer Schicht aus Siliziumnitrid fest."
+      },
+      "sweet": {
+        "trick": "Dieselbe Wand soll beim Schreiben offen und danach dicht sein. Das gelingt, weil die Wartezeit so stark von der Spannung abhängt. Mit 9.6 V an der Wand ist das erste Elektron nach 95 ns durch. Mit 1.8 V dauert es im Modell 5.5 Billionen Jahre. Aus einem Fünftel der Spannung wird eine Zahl mit 27 Nullen.",
+        "thin": "Ist die Wand zu dünn, geht das schief. Bei 4.5 nm ist im Modell das erste Elektron nach 2.9 Tagen weg, und nach 109 Tagen wird die Zelle mit zwei Bits falsch gelesen. Bei 5 nm hält sie 56 Jahre, mit vier Bits aber nur 5.8.",
+        "real": "Ein echter Stick hält nicht Billionen Jahre. Bei jedem Schreiben zerrt ein Feld von rund 10 Millionen Volt pro Zentimeter am Glas und beschädigt es mit der Zeit. Über die Schadstellen entkommen Elektronen viel früher. Wikipedia nennt für solche Zellen meist mehr als 10 Jahre. Eine Untersuchung von 2015 nennt für damalige Speicher typisch 1 Jahr bei Raumtemperatur."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashmemory": {
+          "shift": {
+            "title": "Ein Elektron verschiebt 27 mV",
+            "setting": "Wand 8 nm, Insel 30 nm breit.",
+            "reads": "Spinelli und Kollegen: Die Schaltspannung verschiebt sich um die Ladung geteilt durch die Kapazität zur Platte.",
+            "why": "Prüft, wie viel ein einzelnes Elektron ausmacht. Die Kapazität folgt aus 5.3 nm Siliziumdioxid über der Fläche der Insel."
+          },
+          "levels": {
+            "title": "Vier Bits: 7.3 Elektronen von Stufe zu Stufe",
+            "setting": "Insel 30 nm breit, vier Bits pro Zelle.",
+            "reads": "Laut Wikipedia unterscheidet eine Zelle mit vier Bits 16 Ladungsstufen.",
+            "why": "Prüft die Stufen. Zwischen 16 Stufen liegen 15 Schritte, und 110 Elektronen verteilen sich darauf."
+          },
+          "patent": {
+            "title": "Rund 1000 Elektronen bei 90 nm",
+            "setting": "Insel 90 nm breit.",
+            "reads": "Ein US-Patent nennt ungefähr 1000 Elektronen für Zellen der 90-nm-Technik und ungefähr 100 für 30 nm.",
+            "why": "Prüft, ob unsere zwei gewählten Zahlen zu wirklichen Zellen passen. Das Patent rundet; erlaubt sind 10 %."
+          },
+          "thinnest": {
+            "title": "Wie dünn darf die Wand sein? Rund 4 nm",
+            "setting": "Ein Bit pro Zelle, Insel 30 nm. Gesucht ist die dünnste Wand, mit der nach zehn Jahren noch richtig gelesen wird; eingestellt sind 4.5 nm.",
+            "reads": "Spinelli und Kollegen: Für zehn Jahre genügten 3.5 bis 4.5 nm. Verglichen wird mit der Mitte.",
+            "why": "Prüft das Vergessen an veröffentlichten Werten. Das Modell kommt auf 4.57 nm, knapp über dem oberen Ende; erlaubt sind 15 %."
+          },
+          "into": {
+            "title": "Das erste Elektron hinein: 95 ns",
+            "setting": "Wand 8 nm, Insel 30 nm, 16 V an der Platte.",
+            "reads": "Die Formel von Fowler und Nordheim mit den Werten, die Islamov und Kollegen für Siliziumdioxid gefunden haben.",
+            "why": "Prüft den Strom beim Schreiben.",
+            "step": "Von 16 V liegt der Anteil 8/(8 + 5.3) an der Wand, das sind 9.62 V. Die Formel gibt den Strom pro Fläche. Die Ladung eines Elektrons, geteilt durch Strom mal Fläche, ist die Wartezeit. Den Exponenten rechnen wir von Hand als Summe über die Wand."
+          },
+          "out": {
+            "title": "Das erste Elektron hinaus: 1.7 · 10²⁰ s",
+            "setting": "Wand 8 nm, Insel 30 nm, 110 Elektronen, kein Strom.",
+            "reads": "Die Korrekturen von Schuegraf und Hu nach Gehrings Dissertation, für Spannungen unter der Höhe der Barriere.",
+            "why": "Prüft die Ruhe: dieselbe Wand bei kleiner Spannung.",
+            "step": "110 Elektronen, geteilt durch die Summe beider Kapazitäten, geben 1.81 V. Das ist weniger als 2.9 V, also steht die Barriere bis zur anderen Seite. In 2000 Schritten zählen wir zusammen, wie stark die Welle auf dem Weg abnimmt."
+          }
+        }
+      },
+      "symbols": {
+        "flashmemory_dU": "Verschiebung der Schaltspannung durch ein Elektron",
+        "flashmemory_e": "Ladung eines Elektrons",
+        "flashmemory_Co": "Kapazität der Insel zur Platte",
+        "flashmemory_s": "Elektronen von einer Stufe zur nächsten",
+        "flashmemory_N": "Elektronen auf der vollen Insel",
+        "flashmemory_d": "Dicke der dünnsten Wand",
+        "flashmemory_t": "mittlere Wartezeit für ein Elektron",
+        "flashmemory_S": "Fläche der Insel",
+        "flashmemory_E": "Feldstärke in der Wand, U geteilt durch ihre Dicke",
+        "flashmemory_U": "Spannung an der Wand",
+        "flashmemory_Phi": "Höhe der Barriere, 2.9 eV",
+        "flashmemory_A": "Vorfaktor für diese Barriere",
+        "flashmemory_B": "Steilheit für diese Barriere und Masse",
+        "flashmemory_b12": "Korrekturen für eine Barriere, die bis zur anderen Seite reicht"
+      }
+    }
+  }
+}

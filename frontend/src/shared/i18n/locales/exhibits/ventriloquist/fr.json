@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "ventriloquist": {
+      "at": {
+        "stage": "Une personne est assise sur scène, une marionnette à côté d’elle. La marionnette ouvre et ferme la bouche, et on l’entend parler. Pourtant, chaque mot sort de la bouche voisine, qui bouge à peine.",
+        "you": "Ici, vous êtes assis dans la salle. Chaque mot reçoit trois points : là où l’oreille seule le place, là où l’œil voit la bouche et là où on l’entend. Ensuite, vous brouillez l’image. Les points viennent d’un modèle, pas de vos propres oreilles."
+      },
+      "view_stage": "Un ventriloque et sa marionnette, dessous trois courbes en cloche : là où l’oreille, l’œil et les deux réunis placent la voix",
+      "view_trick": "Le poids de l’œil selon le flou de l’image : une courbe qui descend de presque cent pour cent vers zéro",
+      "scene": {
+        "performer": "ventriloque",
+        "puppet": "marionnette",
+        "heard": "on l’entend ici",
+        "ear": "oreille",
+        "eye": "œil",
+        "both": "réunis",
+        "axis": "à côté de la bouche du ventriloque, °"
+      },
+      "chart": {
+        "share": "poids de l’œil",
+        "blur": "dispersion de l’œil, °"
+      },
+      "play": {
+        "title": "Faites parler la marionnette",
+        "hint": "À votre avis, d’où vient la voix quand l’image se brouille ?",
+        "caption": "Chaque cloche montre à quelle fréquence une indication tombe à chaque endroit ; plus elle est étroite, plus c’est précis. Chaque mot met un point dans chaque ligne, le dernier un gros. Les points hors de l’échelle manquent. Le flou de la scène ne fait que suggérer la dispersion de l’œil.",
+        "clear": "Net",
+        "equal": "Comme l’oreille",
+        "fog": "Brouillard épais",
+        "eye": "Dispersion de l’œil",
+        "eye_hint": "C’est l’écart habituel de l’œil quand il doit dire où la bouche bouge. Plus l’image est floue, plus il est grand.",
+        "ear": "Dispersion de l’oreille",
+        "ear_hint": "C’est l’écart habituel de l’oreille seule quand elle doit dire d’où vient la voix.",
+        "apart": "Distance entre les deux bouches",
+        "apart_hint": "Vu de votre place, sur le côté. À 3 m de distance, 8° font 42 cm.",
+        "heard_tile": "Entendue à",
+        "heard_note": "en moyenne, depuis la bouche du ventriloque",
+        "share_tile": "Poids de l’œil",
+        "share_note": "le reste revient à l’oreille",
+        "spread_tile": "Dispersion des deux réunis",
+        "spread_note": "plus petite que pour chaque sens seul",
+        "status": {
+          "eye": "L’œil est plus précis que l’oreille. Dans ce modèle, on entend la voix en moyenne à {{heard}}° du ventriloque ; la bouche de la marionnette est à {{apart}}°.",
+          "ear": "Maintenant, l’oreille est plus précise que l’œil. Dans ce modèle, on entend la voix en moyenne à {{heard}}° seulement du ventriloque ; la bouche de la marionnette est à {{apart}}°.",
+          "middle": "L’œil et l’oreille sont aussi précis l’un que l’autre. Dans ce modèle, on entend la voix en moyenne à {{heard}}°, à mi-chemin entre le ventriloque et la bouche de la marionnette à {{apart}}°."
+        },
+        "silent": "La marionnette n’a encore rien dit.",
+        "counted": "Mots prononcés : {{said}}. Entendus plus près de la marionnette que du ventriloque : {{heard}}. Avec l’oreille seule, ce serait {{ear}}."
+      },
+      "sweet": {
+        "trick": "Personne ne projette sa voix ailleurs. Le cerveau a deux indications sur sa provenance et en fait la moyenne, où la plus précise compte davantage. Quand on voit bien, c’est presque toujours l’œil : dans ce modèle, il compte pour 95 %, et la voix se déplace de 7,6 des 8° vers la marionnette.",
+        "blur": "Mais l’œil ne gagne pas parce qu’il est l’œil. Quand l’image est si floue que les deux se dispersent autant, on entend la voix au milieu. Avec une dispersion de 30°, l’œil ne compte plus que pour 9 %, et la voix reste presque au ventriloque.",
+        "caption": "Le poids de l’œil dans ce modèle quand l’oreille se disperse de 9,2°. Les trois points sont les trois images du haut : nette, comme l’oreille et brouillard épais.",
+        "gain": "L’erreur est le prix de quelque chose d’utile. Quand l’image et le son vont vraiment ensemble, la moyenne est plus précise que chaque sens seul. Ici, quand on voit bien, 96 mots sur 100 tombent dans le modèle plus près de la marionnette ; avec l’oreille seule, ce serait 33. La télévision en profite aussi : les voix semblent venir des lèvres, pas du haut-parleur."
+      },
+      "model": {
+        "intro": "Si l’on demande sans cesse à quelqu’un d’où vient un son, les réponses ne tombent pas toutes au même point. Elles se dispersent autour de lui selon une courbe en cloche. Il en va de même pour l’œil, mais le plus souvent de façon plus serrée. La largeur de la cloche est donnée par sa dispersion σ : environ deux tiers des réponses s’écartent au plus d’autant. Au départ, l’œil se disperse ici de 2,14° et l’oreille de 9,2°, soit 4,3 fois plus.",
+        "weight": "Le poids de l’œil. Chaque sens compte pour un divisé par le carré de sa dispersion. Quand on voit bien, l’œil compte donc environ 18 fois plus que l’oreille, 95 % contre 5 %.",
+        "place": "C’est là qu’on entend la voix en moyenne, mesuré depuis la bouche du ventriloque : déplacée vers la marionnette selon la part de l’œil.",
+        "spread": "La dispersion de la moyenne. Elle est toujours plus petite que pour chaque sens seul. Quand on voit bien, l’oreille n’apporte que peu : 2,08° au lieu de 2,14°. Si les deux se dispersent de 9,2°, il reste 6,5°.",
+        "measured": "David Alais et David Burr (2004) l’ont mesuré avec des taches de lumière et des clics. Les taches bien visibles attiraient le son. Avec des taches très floues, c’était l’inverse, le son attirait l’image. Entre les deux, la réponse était au milieu. Les dispersions du départ, 2,14° et 9,2°, viennent d’un autre travail, de Konrad Körding et d’autres (2007), avec de brèves images et de brefs bruits en laboratoire, pas sur une scène.",
+        "untrained": "L’être humain ne calcule pas toujours aussi proprement. David Meijer et d’autres ont refait l’expérience en 2019 avec 36 personnes non entraînées. En moyenne, la dispersion a diminué comme le dit le modèle. Mais l’œil a compté davantage que le modèle ne le lui accorde.",
+        "one_source": "De plus, le modèle suppose que la bouche et la voix vont ensemble. En réalité, le cerveau doit d’abord trancher cela aussi. Dans l’expérience de Körding et d’autres, l’image a déplacé le son moins que si les gens en avaient été sûrs. C’est pourquoi, sur scène, le ventriloque fait bouger la bouche de la marionnette au rythme des mots, et la sienne à peine.",
+        "to_locate": "À quoi l’oreille reconnaît d’où vient un son :",
+        "to_soundflash": "L’oreille aussi peut tromper l’œil, et là, le cerveau décide si les deux vont ensemble :"
+      },
+      "computed": {
+        "closed": "Il n’y a pas d’équation différentielle ici. Le lieu et la dispersion découlent des trois formules de l’arrière-plan. Seuls les mots sont tirés au sort.",
+        "word": "Un mot : l’oreille relève un lieu qui se disperse autour du ventriloque, l’œil un lieu qui se disperse autour de la marionnette. Le mot est entendu à la moyenne pondérée des deux.",
+        "draws": "Les deux nombres aléatoires d’un mot viennent d’un générateur et suivent la courbe en cloche. Ils restent les mêmes quand vous déplacez un curseur : les points se déplacent, la chance ne change pas. Un redémarrage en tire de nouveaux.",
+        "left_out": "Hors du modèle : si le cerveau associe seulement la bouche et la voix, le fait que les personnes non entraînées se fient davantage à l’œil, la hauteur et la distance, et l’art de parler presque sans les lèvres. C’est pourquoi l’attraction vers la marionnette ne faiblit pas ici, même à grand écart."
+      },
+      "symbols": {
+        "wV": "poids de l’œil, entre 0 et 1",
+        "sV": "dispersion de l’œil",
+        "sA": "dispersion de l’oreille",
+        "sAV": "dispersion des deux réunis",
+        "d": "distance de la bouche du ventriloque à celle de la marionnette",
+        "heard": "là où on entend la voix en moyenne",
+        "both_spreads": "dispersion de l’oreille et de l’œil",
+        "xA": "là où l’oreille place ce mot",
+        "xV": "là où l’œil le voit",
+        "s": "là où on l’entend",
+        "z": "deux nombres aléatoires tirés de la courbe en cloche autour de zéro, de dispersion 1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ventriloquist_wV": "poids de l’œil, entre 0 et 1",
+        "ventriloquist_sV": "dispersion de l’œil",
+        "ventriloquist_sA": "dispersion de l’oreille",
+        "ventriloquist_sAV": "dispersion des deux réunis",
+        "ventriloquist_d": "distance de la bouche du ventriloque à celle de la marionnette",
+        "ventriloquist_heard": "là où on entend la voix en moyenne",
+        "ventriloquist_x": "un lieu, depuis la bouche du ventriloque",
+        "ventriloquist_p": "les deux courbes en cloche multipliées entre elles",
+        "ventriloquist_w": "un poids quelconque de l’œil, entre 0 et 1"
+      },
+      "cases": {
+        "ventriloquist": {
+          "weight": {
+            "title": "Quand on voit bien, l’œil compte pour 95 %",
+            "setting": "Œil 2,14°, oreille 9,2°, distance 8°.",
+            "reads": "Le poids de l’œil : le carré de la dispersion de l’oreille, divisé par la somme des deux carrés.",
+            "why": "Vérifie que c’est le sens le plus précis qui compte davantage, et non l’autre. Si l’on échangeait les deux carrés, on obtiendrait 5 %."
+          },
+          "spread": {
+            "title": "Réunis, les deux se dispersent de 2,08°",
+            "setting": "Œil 2,14°, oreille 9,2°, distance 8°.",
+            "reads": "Le produit des deux dispersions, divisé par la racine de la somme de leurs carrés.",
+            "why": "Vérifie que deux sens réunis sont plus précis que le meilleur seul. Une simple moyenne qui compterait les deux à parts égales se disperserait ici de 4,7°, plus que l’œil seul."
+          },
+          "middle": {
+            "title": "Si les deux se dispersent autant, la voix vient du milieu",
+            "setting": "Œil 9,2°, oreille 9,2°, distance 8°.",
+            "reads": "La moitié de la distance entre les deux bouches.",
+            "why": "Vérifie le cas qu’Alais et Burr ont trouvé entre les deux : aucun sens ne domine, et la réponse suit la position moyenne. Si l’œil avait la priorité d’office, elle serait à la marionnette."
+          },
+          "product": {
+            "title": "Deux cloches multipliées donnent 7,59°",
+            "setting": "Œil 2,14°, oreille 9,2°, distance 8°.",
+            "reads": "Le milieu de la courbe obtenue en multipliant les deux cloches lieu par lieu.",
+            "why": "Vérifie la moyenne pondérée par un autre chemin : un lieu est probable s’il convient aux deux indications.",
+            "step": "Que le produit de deux courbes en cloche en est encore une figure dans l’article de Körding et d’autres. Ici, on l’additionne point par point, par pas d’un centième de degré de −80° à 80°, sans la formule du poids."
+          },
+          "least": {
+            "title": "Aucun autre poids ne disperse moins",
+            "setting": "Œil 2,14°, oreille 9,2°, distance 8°.",
+            "reads": "La plus petite dispersion que l’on puisse atteindre avec un poids quelconque de l’œil.",
+            "why": "Vérifie que le modèle prend vraiment la meilleure moyenne possible, et pas seulement une moyenne raisonnable.",
+            "step": "Que cette moyenne se disperse le moins est dit dans l’article de Meijer et d’autres. Ici, on cherche le poids au lieu de le calculer : l’intervalle de 0 à 1 est raccourci d’un tiers 80 fois, toujours du plus mauvais côté."
+          },
+          "swapped": {
+            "title": "Œil et oreille échangés : la voix reste à 0,41°",
+            "setting": "Œil 9,2°, oreille 2,14°, distance 8°.",
+            "reads": "La distance multipliée par le poids qui restait à l’oreille quand on voyait bien.",
+            "why": "Vérifie que le modèle ne favorise aucun sens. Les mêmes nombres, échangés, doivent donner l’image en miroir, comme Alais et Burr l’ont trouvé avec des images très floues : le son attire l’image.",
+            "step": "La formule des poids figure dans l’article de Meijer et d’autres. Si l’œil et l’oreille échangent leurs dispersions, ils échangent aussi leurs poids : 5,1 % de 8°."
+          }
+        }
+      }
+    }
+  }
+}

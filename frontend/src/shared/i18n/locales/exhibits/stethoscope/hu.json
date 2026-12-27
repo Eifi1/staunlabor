@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "stethoscope": {
+      "at": {
+        "setup": "Balra egy mellkas, benne dobog a szív. Egy darab bőr nagyon gyengén remeg a szívhangokkal együtt. Fent a sztetoszkóp harangja, egy lapos csésze fekszik rajta, és cső vezet a fülhöz. Lent ugyanez a bőr fedetlen, és egy fül cső nélkül hallgatja, ugyanolyan messziről.",
+        "you": "Állítsa be a hangmagasságot, a cső hosszát és azt, hogy milyen erősen nyomják rá a harangot. Az oldal bőrből és levegőből álló modellt számol. Önről semmit sem mér, és az egészségéről semmit sem mond."
+      },
+      "view": "Ugyanaz a bőr kétszer: fent haranggal és csővel a fülig, lent szabadon, terjedő és halványuló levegőhéjakkal",
+      "view_pitch": "Görbe: ami a fülhöz ér, a hangmagasság szerint, több csúccsal; szaggatottan ugyanez lazán ráhelyezett haranggal",
+      "view_trick": "Két görbe a fül távolsága szerint: a csőben a szint nulla körül marad, a szabad levegőben jóval alatta van és csökken",
+      "scene": {
+        "chest": "mellkas",
+        "tube": "a csövön át",
+        "open": "a levegőn át",
+        "ear": "a fülnél {{level}} dB",
+        "way": "{{cm}} cm"
+      },
+      "chart": {
+        "level": "szint a fülnél, dB",
+        "pitch": "hangmagasság, Hz",
+        "way": "távolság a fülig, cm"
+      },
+      "play": {
+        "title": "Csővel és cső nélkül",
+        "hint": "Mit gondol: mennyi vész el egy kétszer olyan hosszú csőben?",
+        "caption": "A pontok a csőben lévő levegő: összetorlódik, amikor a bőr megemelkedik. A szabad levegőben a lökés szétterjed. Minden lassítva látszik, a mozgás hatalmasan eltúlozva, a cső és a harang vastagabb a hossz léptékénél. A 0 dB a bőr alatti nyomás.",
+        "caption_pitch": "Ami a csövön át a fülhöz ér. A pont az Ön beállítása, szaggatottan a lazán ráhelyezett harang. A csúcsok a cső saját hangjai; egy valódi csőben laposabbak.",
+        "loose": "Lazán ráhelyezve",
+        "pressed": "Erősen rányomva",
+        "pitch": "Hangmagasság",
+        "pitch_hint": "Rezgések másodpercenként. A normális szívhangok nagyjából 20 és 200 Hz között vannak.",
+        "tension": "A bőr feszessége",
+        "tension_hint": "Milyen feszes a bőr a harang alatt. Minél erősebben nyomják, annál feszesebb.",
+        "length": "A cső hossza",
+        "length_hint": "A cső nélküli fül is ilyen messze van.",
+        "bell": "A harang szélessége",
+        "bell_hint": "A fedetlen bőrdarab is ilyen széles.",
+        "tube_tile": "A csövön át",
+        "tube_note": "a bőr alatti nyomáshoz képest",
+        "open_tile": "A szabad levegőn át",
+        "open_note": "ugyanolyan messze",
+        "wave_tile": "A hanghullám hossza",
+        "air_tile": "Bezárt levegő",
+        "lows_tile": "Mély hangok a lazához képest",
+        "lows_note": "20 és 100 Hz közötti átlag",
+        "highs_tile": "Magas hangok a lazához képest",
+        "highs_note": "500 és 1000 Hz közötti átlag",
+        "status": {
+          "alike": "A modellben a csövön át érkező szint {{tube}} dB, a szabad levegőn át {{open}} dB. A cső előnye {{lead}} dB. A nyomás a két végén majdnem azonos.",
+          "waves": "A modellben a csövön át érkező szint {{tube}} dB, a szabad levegőn át {{open}} dB. A cső előnye {{lead}} dB. Hossza egy hullám {{share}} %-a, ezért benne a nyomás nem mindenütt azonos."
+        }
+      },
+      "sweet": {
+        "room": "A fedetlen bőr előtt a levegő ki tud térni. Amit a bőr meglök, az minden irányba szétoszlik, és a távolság minden kétszereződésével feleződik a nyomás. A csőben a levegő nem mehet sehová: az egyik végén a bőr nyomja, a másikat a fül zárja le. Így összenyomódik.",
+        "long_wave": "50 Hz-en, olyan mély hangnál, amilyet a szív ad, egy hanghullám 6,9 m hosszú. Egy 60 cm-es cső ehhez képest rövid, ezért benne a nyomás szinte mindenütt egyszerre emelkedik és csökken. A modellben a fülhöz 85 dB-lel több ér, mint a szabad levegőn át: ez nagyjából 17 000-szeres nyomás.",
+        "caption": "A modellben 50 Hz-en, lazán ráhelyezett, 30 mm-es haranggal. A cső a hosszával semmit sem veszít. Kissé még nyer is, mert közeledik a negyed hullámhosszhoz.",
+        "pressing": "Ha a harangot erősen rányomják, a bőr megfeszül, és a mély hangoknak kevésbé enged. A modellben ekkor 20 és 100 Hz között átlagosan 7,4 dB hiányzik, 500 és 1000 Hz között csak 1,6. Hogy pontosan mennyi, az az általunk választott feszességeken múlik. A mellkasi rész másik oldalán lévő korongot a modell feszesebb bőrnek veszi: nem ad hozzá magas hangokat, hanem mélyeket vesz el.",
+        "measured": "Gyakran mondják: a harang a mély, a korong a magas hangokhoz való. 2018-ban L. J. Nowak és K. M. Nowak valódi szívhangokkal hasonlította össze egy sztetoszkóp két oldalát. A legmélyebb hangoknál legfeljebb 8 dB volt a különbség, 200 Hz fölött szinte semmi."
+      },
+      "model": {
+        "intro": "Minden szintet a bőr alatti nyomáshoz hasonlítunk. A 0 dB azt jelenti, hogy a fülnél ugyanakkora. A 20 dB-lel kevesebb a nyomás tizede.",
+        "closed": "A nyomás a csőben: a bőr ΔV térfogatot vesz el a bezárt levegőtől. Minél kisebb a V tér, annál jobban nő a nyomás. Kezdetben a harang és a cső együtt 16 ml-es. Ilyen egyszerű csak addig, amíg a cső sokkal rövidebb a hullámnál.",
+        "open": "A nyomás a szabad levegőben r távolságban. Az U levegővel nő, amelyet a bőr másodpercenként ide-oda tol, és a hangmagassággal. Akkor igaz, ha a bőrdarab kicsi a hullámhoz és a távolsághoz képest, és a mellkas falként áll mögötte.",
+        "skin": "A modellben a harang alatti bőr kerek, kifeszített hártya. Felül az áll, mekkora térfogattal domborodik ki pascalonként: feszesen keveset enged. Alul az, milyen gyorsan leng magában: lazán 57 Hz, erősen rányomva 255 Hz.",
+        "own_tones": "A csőnek saját hangjai is vannak. 60 cm-nél az első a modellben 125 Hz-en van, és a fülnél ekkor 17 dB-lel több van, mint a bőr alatt. Negyed hullám 143 Hz-en fér a csőbe; a hang kissé mélyebb, mert a harang levegője is részt vesz. A puha csőfalak és a rések hiányoznak a modellből; ezek laposabbá teszik az ilyen csúcsokat.",
+        "laennec": "1816-ban René Laennec orvos hengerré tekert egy köteg papírt, mert nem illett fülét egy fiatal nőbeteg mellkasára tenni. Azt írta, hogy így tisztábban hallotta a szívet, mint valaha puszta füllel. Első műszere üreges fahenger volt, 25 cm hosszú és 2,5 cm vastag.",
+        "to_megaphone": "Az ellenpárja, a hang, amelynek ki kell jutnia egy csőből:",
+        "to_heart": "Mit csinál közben a szív:",
+        "to_bloodflow": "Maga a vér is hallhatóvá tehető, de ultrahanggal:"
+      },
+      "computed": {
+        "no_time": "Itt nem telik az idő. Az oldal minden hangmagassághoz kiszámítja, milyen erősen leng együtt a bőr és a levegő. Ehhez komplex számokat használ: egyetlen ilyen szám hordozza egy rezgés erősségét és késését.",
+        "skin": "Ennyi nyomás kell a bőrnek minden levegőáramhoz, amelyet meglök: csillapított rugó tömeggel, mint a kurzusban. A saját hangja alatt a feszesség számít, jóval fölötte már csak a tömeg. Ezért kerül a rányomás főleg mély hangokba.",
+        "tube": "A bőr alatti nyomás a fülnél lévőhöz képest. B azt mondja meg, mennyivel nagyobb a nyomás a harangban, mint a fülnél. F az a levegőáram, amelyet a cső és a harang a fülnél mért pascalonként a bőrtől kíván. Γ a hullám hosszát és a szűk fal súrlódását tartalmazza.",
+        "chosen": "Választott, nem mért érték a négyzetméterenként 2 kg együtt lengő szövet, a ζ = 0,5 csillapítás, az 5 mm-es furat, a harang 6 mm-es mélysége és a feszesség: lazán 10 N/m, erősen rányomva 200 N/m. A karon C. Flynn és mások 2011-ben helytől függően 5,6–11,4 N/m-t találtak. Más értékekkel a számok eltolódnak. Ezen az oldalon azonban a cső előnye minden beállításnál több mint 50 dB.",
+        "left_out": "Nincs a modellben: az elágazás a két fülhöz, az engedő dobhártya, a puha csőfal, a rések, a szoba zaja, a korong mint önálló lemez és a hang útja a szívtől a bőrig."
+      },
+      "symbols": {
+        "p": "nyomás a csőben",
+        "p_open": "nyomás a szabad levegőben",
+        "rho": "a levegő sűrűsége, 1,2",
+        "c": "hangsebesség, 343,2",
+        "dV": "térfogat, amellyel a bőr bedomborodik",
+        "V": "a harangban és a csőben lévő levegő térfogata",
+        "f": "hangmagasság",
+        "U": "levegőáram, amelyet a bőr meglök",
+        "r": "távolság a fülig",
+        "Cs": "a bőr engedékenysége: térfogat pascalonként",
+        "a": "a harang sugara",
+        "T": "a bőr feszessége",
+        "f0": "a hang, amelyen a bőr magában leng",
+        "sigma": "együtt lengő tömeg négyzetméterenként, 2",
+        "p0": "nyomás a bőr alatt",
+        "L": "a cső hossza",
+        "p_ear": "nyomás a fülnél",
+        "omega": "a hangmagasság 2π-szerese",
+        "Zs": "a bőr ellenállása: nyomás áramonként",
+        "x": "hangmagasság a bőr sajátjához képest",
+        "zeta": "csillapítás, 0,5",
+        "B": "nyomás a harangban a fülnél lévőhöz képest",
+        "F": "áram, amelyet a bőr a fülnél mért pascalonként ad",
+        "Gamma": "a hullám csillapodása és elfordulása méterenként",
+        "S": "a cső keresztmetszete",
+        "VB": "a harang térfogata"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "stethoscope_rho": "a levegő sűrűsége, 1,2",
+        "stethoscope_c": "hangsebesség, 343,2",
+        "stethoscope_V": "a harangban és a csőben lévő levegő térfogata",
+        "stethoscope_f": "hangmagasság",
+        "stethoscope_U": "levegőáram, amelyet a bőr meglök",
+        "stethoscope_r": "távolság a fülig",
+        "stethoscope_Cs": "a bőr engedékenysége: térfogat pascalonként",
+        "stethoscope_a": "a harang sugara",
+        "stethoscope_T": "a bőr feszessége",
+        "stethoscope_f0": "a hang, amelyen a bőr magában leng",
+        "stethoscope_sigma": "együtt lengő tömeg négyzetméterenként, 2",
+        "stethoscope_p0": "nyomás a bőr alatt",
+        "stethoscope_L": "a cső hossza",
+        "stethoscope_C": "a levegő engedékenysége: térfogat nyomásonként",
+        "stethoscope_gamma": "a levegő hőkapacitásainak aránya",
+        "stethoscope_P": "légnyomás a tengerszinten",
+        "stethoscope_D": "veszteség a csőfalnál",
+        "stethoscope_level": "szint a fülnél a bőr alatti nyomáshoz képest",
+        "stethoscope_along": "szint a fülnél a harangbelihez képest",
+        "stethoscope_alpha": "a hullám csillapodása méterenként",
+        "stethoscope_beta": "a hullám elfordulása méterenként",
+        "stethoscope_d": "a cső furata, 0,005",
+        "stethoscope_nu": "a levegő viszkozitása"
+      },
+      "cases": {
+        "stethoscope": {
+          "spring": {
+            "title": "A csőben lévő levegő rugó",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "16,0 ml levegő kilopascalonként 0,113 ml-t enged.",
+            "why": "A harang és a cső térfogatát és a levegő merevségét ellenőrzi. Az oldal γP tengerszinti értéke helyett ρc²-tel számol 20 °C-on, ez 0,4 % eltérés."
+          },
+          "skin": {
+            "title": "A laza bőr 57 Hz-en leng",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Egy 30 mm-es kerek hártya magában másodpercenként 57,1-szer leng.",
+            "why": "A dob képletét ellenőrzi. Az átmérővel a sugár helyett a fele jönne ki."
+          },
+          "wall": {
+            "title": "A fal csak 0,4 dB-t nyel el",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "60 cm-en egy 50 Hz-es hullám 0,43 dB-t veszít súrlódás és hő miatt.",
+            "why": "Kirchhoff szűk csőre vonatkozó képletét ellenőrzi. Megmondja, miért kerül a hossz olyan kevésbe."
+          },
+          "open": {
+            "title": "Cső nélkül −83 dB marad",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "A fedetlen bőr levegőárama a mellkas előtti félgömbön szétosztva, 60 cm-re: −83,24 dB.",
+            "why": "Az összehasonlítás másik felét ellenőrzi. A mellkas mint fal nélkül 6 dB-lel kevesebb volna.",
+            "step": "A forrás egy pontforrás nyomását adja meg a teljes térben. Fal előtt minden előre megy, tehát kétszer annyi. Az áram a ζ = 0,5-tel csillapított bőrből következik."
+          },
+          "quarter": {
+            "title": "Negyed hullám a csőben",
+            "setting": "143 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "A fülnél a nyomás 18,5 dB-lel nagyobb, mint a harangban.",
+            "why": "A csőben futó hullámot ott ellenőrzi, ahol a cső már nem rövid. A fal vesztesége nélkül szinte nem volna határ.",
+            "step": "Az oda-vissza futó hullámok, a fülnél lezárva, együtt cosh(α + iβ)L-t adnak. Abszolút értékének négyzete sinh² αL + cos² βL."
+          },
+          "springs": {
+            "title": "Két rugó egymás ellen",
+            "setting": "20 Hz, 500 N/m, 10 cm, 30 mm.",
+            "reads": "A feszes bőr kevesebbet enged, mint az előtte lévő levegő: −6,5 dB marad.",
+            "why": "Azt ellenőrzi, hogy a feszes bőr mély hangokba kerül. Az oldal −6,7 dB-t ad, 3 % eltéréssel, mert a szűk fal melegíti és hűti a levegőt, és így kissé lágyabbá teszi.",
+            "step": "Az egyik rugó a bőr, a másik az előtte lévő levegő. A nyomás aszerint oszlik meg, mennyit engednek. A tömeget, a súrlódást és a hullámot elhagytuk; 20 Hz-en és 10 cm-nél alig számítanak."
+          }
+        }
+      }
+    }
+  }
+}

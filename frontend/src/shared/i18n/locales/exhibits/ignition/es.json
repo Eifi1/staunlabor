@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "ignition": {
+      "at": {
+        "coil": "En un motor de gasolina, una chispa enciende la mezcla. La bujía suele necesitar para ello de 12 000 a 25 000 voltios, pero la batería del coche solo tiene 12. Entre ambas está la bobina de encendido: dos devanados de hilo sobre un mismo núcleo de hierro.",
+        "page": "Aquí usted cierra el circuito, deja crecer la corriente en la bobina y la interrumpe. En un hueco al aire libre ve si la tensión basta para una chispa.",
+        "model": "Se calcula con los datos de una bobina de encendido de Bosch, pero sin pérdidas. Por eso una bobina real se queda por debajo de estas tensiones."
+      },
+      "view_scene": "Un circuito con batería, interruptor y bobina de encendido; a la derecha, un hueco entre dos bolas",
+      "view_filling": "La corriente en la bobina mientras el interruptor está cerrado",
+      "view_voltage": "La tensión en el hueco en los microsegundos tras abrir el interruptor",
+      "view_break": "La tensión máxima según lo que tarda el corte",
+      "scene": {
+        "battery": "Batería",
+        "capacitor": "Condensador",
+        "closed": "Interruptor cerrado",
+        "open": "Interruptor abierto",
+        "turns": "1 : {{v}} espiras",
+        "spark": "chispa a {{v}}",
+        "most": "como máximo {{v}}",
+        "caption": "A la izquierda, la corriente de la batería pasa por el interruptor; el color en el hierro insinúa el campo magnético. A la derecha está la tensión en el hueco. El llenado va muy ralentizado; la apertura, mucho más todavía."
+      },
+      "chart": {
+        "amps": "Corriente en la bobina, en amperios",
+        "ms": "Milisegundos desde el cierre",
+        "filling_caption": "Así crece la corriente. En el punto se abre el interruptor; en trazos, cómo seguiría.",
+        "kv": "Tensión en el hueco, en kilovoltios",
+        "us": "Microsegundos desde la apertura",
+        "needs": "{{mm}} mm necesitan {{v}}",
+        "voltage_caption": "Si la tensión llega a la línea de trazos, salta la chispa y la tensión se hunde. En punteado, cómo seguiría sin chispa.",
+        "peak_kv": "Tensión máxima, en kilovoltios",
+        "break": "Lo que tarda el corte"
+      },
+      "play": {
+        "title": "Interrumpir la corriente",
+        "hint": "Corte más despacio: ¿desde cuándo falta la chispa? Después cambie las espiras.",
+        "break": "Duración del corte",
+        "break_hint": "Lo que tarda en llegar a cero la corriente del interruptor. Si entre los contactos arde un arco, tarda más; el condensador de al lado ayuda a evitarlo.",
+        "closed": "Interruptor cerrado durante",
+        "closed_hint": "Este tiempo se llena la bobina. Un motor de cuatro tiempos con cuatro cilindros y una sola bobina necesita una chispa cada 5 ms a 6000 vueltas por minuto.",
+        "turns": "Espiras a la derecha por cada una a la izquierda",
+        "turns_hint": "La bobina de Bosch tiene 80. Con 1 no hay elevación: solo actúa el corte.",
+        "gap": "Hueco",
+        "gap_hint": "Calculado con 3 kV por milímetro, como entre bolas redondas en aire a presión normal. Entre puntas la chispa salta con menos.",
+        "amps": "Corriente al abrir",
+        "energy": "Energía en la bobina",
+        "primary": "Tensión máxima, izquierda",
+        "peak": "Tensión máxima, derecha",
+        "reach": "Hueco más ancho",
+        "closing": "Tensión a la derecha al conectar",
+        "status": {
+          "spark": "A los {{us}} µs la tensión llega a {{needed}}, lo que necesita el hueco: salta la chispa. Sin chispa subiría hasta {{peak}}.",
+          "none": "La tensión sube como máximo a {{peak}} y el hueco necesita {{needed}}: no hay chispa."
+        }
+      },
+      "model": {
+        "intro": "El devanado izquierdo, el primario, tiene pocas espiras gruesas. Por él pasa la corriente de la batería. El derecho, el secundario, tiene muchas espiras finas y lleva al hueco. Los dos rodean el mismo hierro y, por tanto, el mismo campo magnético.",
+        "filling": "Con el interruptor cerrado la corriente crece, primero deprisa y luego cada vez más despacio, hasta 3,9 A como máximo. El campo magnético va guardando energía: a los 4 ms hay 2,8 A y 38 mJ.",
+        "law": "Una bobina se resiste a todo cambio de su corriente. Cuanto más rápido cambia, mayor es su tensión. Por eso, al cortar, la tensión aparece sin ayuda de la batería.",
+        "most": "No sube sin límite. Con el interruptor abierto, la corriente de la bobina va al condensador y lo carga. La tensión es máxima cuando toda la energía ha llegado allí: aquí 333 V, 28 veces la tensión de la batería.",
+        "turns": "Cada espira recibe la misma tensión. Así, 80 veces más espiras tienen 80 veces más: 26,7 kV. También el lado derecho tiene una pequeña capacidad, 72 pF con la bujía y el cable. Vista desde la izquierda, cuenta con el cuadrado del número de espiras.",
+        "gap": "Al aire libre, una chispa entre bolas redondas necesita unos 3 kV por milímetro. El hueco de 6 mm pide, pues, 18 kV. Entre puntas basta con menos, porque allí el campo eléctrico se concentra. En el cilindro la mezcla está comprimida y el mismo hueco necesita más.",
+        "real": "El modelo no anda tan lejos: para bobinas de encendido a 12 V, Wikipedia da de 15 000 a 30 000 V. Una bobina de carreras de Bosch, la P65, da según su hoja de datos 24,3 kV con 5 A y 33,2 kV con 7 A.",
+        "left_out": "Se han dejado fuera las pérdidas en el hierro y en el hilo durante el corte, el campo que no atraviesa los dos devanados, la saturación del hierro y lo que hace la chispa cuando arde. El arco en el interruptor solo está representado por la duración del corte."
+      },
+      "computed": {
+        "closed": "Para todo hay fórmulas hechas, y cada posición de los reguladores se calcula de nuevo. Se supone que la corriente del interruptor baja a cero de manera uniforme. Lo que ya no deja pasar carga la capacidad.",
+        "swing": "Hasta el final del corte vale la primera línea; después, la segunda. La bobina y la capacidad forman un circuito oscilante; solo se muestra su primera oscilación. La tensión en el hueco es n veces mayor.",
+        "numbers": "La bobina es la «K12V» de Bosch: 9,7 mH, 3,1 Ω, 80 espiras por cada una y 22 pF. Se añaden un condensador de 0,22 µF y 50 pF para la bujía y el cable. Hemos elegido nosotros el comienzo, con 4 ms, 10 µs y 6 mm, y que otros números de espiras no cambien la capacidad del devanado."
+      },
+      "sweet": {
+        "answer": "En dos pasos. Primero la bobina reúne energía de la batería durante unos milisegundos. Luego se interrumpe la corriente. Como en la bobina no puede parar de golpe, sigue empujando, y en el modelo los 12 V se convierten en 333 V. El segundo devanado, con 80 veces más espiras, los convierte en 26,7 kV.",
+        "speed": "Lo importante es que sea rápido. Si el corte dura un milisegundo en lugar de 10 µs, quedan 4,3 kV, que entre las bolas solo bastan para 1,4 mm. El hueco de 6 mm se queda sin chispa a partir de 240 µs.",
+        "caption": "La bobina del comienzo, cortada con distinta rapidez. A la izquierda la curva es plana: ir aún más rápido ya no ayuda.",
+        "energy": "Con esto no hay más energía. Los 38 mJ vienen de la batería; solo se entregan en mucho menos tiempo. Por eso también más espiras ayudan cada vez menos: 200 en vez de 80 dan 31,2 en vez de 26,7 kV.",
+        "closing": "En el modelo, al conectar no salta ninguna chispa. Entonces el devanado izquierdo solo recibe los 12 V de la batería, y a la derecha hay como máximo 960 V. Las bobinas reales tienen a veces un diodo o un segundo hueco, para que tampoco esta pequeña tensión encienda la mezcla antes de tiempo.",
+        "transformer": "Cómo dos bobinas transforman una tensión:",
+        "spark": "Cuándo salta una chispa:",
+        "piezo": "Una chispa sin ninguna batería:"
+      },
+      "symbols": {
+        "I": "corriente en el devanado primario",
+        "Ib": "corriente al abrirse el interruptor",
+        "t": "tiempo desde el cierre",
+        "tb": "tiempo desde la apertura",
+        "U": "tensión de la batería, 12 V",
+        "R": "resistencia del devanado primario",
+        "L": "inductancia del devanado primario: cuánto se resiste a los cambios de la corriente",
+        "E": "energía en el campo magnético",
+        "v": "tensión en el devanado primario",
+        "dI": "cambio de la corriente",
+        "dt": "tiempo en que cambia",
+        "C": "capacidad total, vista desde el devanado primario",
+        "vmax": "tensión máxima en el devanado primario con un corte rápido",
+        "U2": "tensión en el devanado secundario",
+        "n": "espiras del devanado secundario por cada una del primario",
+        "C1": "capacidad del condensador junto al interruptor",
+        "C2": "capacidad del devanado secundario con bujía y cable",
+        "UF": "tensión a la que salta la chispa",
+        "d": "anchura del hueco",
+        "T": "duración del corte",
+        "omega": "ritmo de la oscilación de bobina y capacidad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ignition": {
+          "turns": {
+            "title": "De 9,7 mH salen 62 H",
+            "setting": "La bobina del comienzo.",
+            "reads": "La inductancia va con el cuadrado del número de espiras.",
+            "why": "Comprueba los datos de la bobina: la tabla da 62 H para el segundo devanado, el modelo llega a 62,1 H."
+          },
+          "range": {
+            "title": "26,7 kV a partir de 12 V",
+            "setting": "El comienzo de la página: 4 ms de llenado, corte en 10 µs.",
+            "reads": "La corriente, por la raíz de inductancia entre capacidad, por las espiras.",
+            "why": "Comprueba el resultado con el intervalo de Wikipedia, de 15 000 a 30 000 V. Se compara con el centro y se admite todo el intervalo."
+          },
+          "dwell": {
+            "title": "Una bobina de carreras se llena",
+            "setting": "La bobina P65 de Bosch, con 0,57 Ω a 12 V. La página queda como al comienzo.",
+            "reads": "La corriente crece como en la página, solo que con otros valores.",
+            "why": "Comprueba el crecimiento de la corriente. La hoja de datos no da la inductancia; de 5 A a los 2,36 ms salen 5,0 mH. Con eso el modelo da 6,3 A a los 3,1 ms, y la hoja 6. Allí cuenta también el transistor que conmuta."
+          },
+          "ampere": {
+            "title": "Más corriente, más tensión",
+            "setting": "La bobina P65 de Bosch con 5 y con 7 A. La página queda como al comienzo.",
+            "reads": "La tensión crece con la corriente.",
+            "why": "Comprueba que 1,4 veces la corriente da 1,4 veces la tensión. De 24,3 kV con 5 A el modelo saca 34,0 kV con 7 A; la hoja de datos da 33,2."
+          },
+          "energy": {
+            "title": "Toda la energía en el condensador",
+            "setting": "El corte más rápido posible, en 1 µs.",
+            "reads": "La energía de la bobina pasa a ser la de la capacidad.",
+            "why": "Comprueba el límite que ni el corte más rápido supera.",
+            "step": "De ½CU² = ½LI² sale U = I√(L/C). Con 2,793 A, 9,7 mH y 0,22 µF + 80² · 72 pF = 0,6808 µF son 333,4 V; por 80, 26,67 kV. Como 1 µs no es cero, faltan unas millonésimas."
+          },
+          "slope": {
+            "title": "Un corte lento: 433 V",
+            "setting": "El corte más lento posible, en 10 ms.",
+            "reads": "Dos veces espiras por inductancia por corriente, dividido por la duración.",
+            "why": "Comprueba la ley de la bobina: tensión igual a inductancia por cambio de la corriente por unidad de tiempo.",
+            "step": "9,7 mH · 2,793 A/10 ms son 2,71 V; por 80, 217 V. La tensión oscila en torno a este valor partiendo de cero, así que su cima está en el doble: 433 V."
+          }
+        }
+      },
+      "symbols": {
+        "ignition_L2": "inductancia del devanado secundario",
+        "ignition_U2": "tensión en el devanado secundario",
+        "ignition_n": "espiras del devanado secundario por cada una del primario",
+        "ignition_L": "inductancia del devanado primario: cuánto se resiste a los cambios de la corriente",
+        "ignition_I": "corriente al abrirse el interruptor",
+        "ignition_C": "capacidad total, vista desde el devanado primario",
+        "ignition_U": "tensión de la batería, 12 V",
+        "ignition_R": "resistencia del devanado primario",
+        "ignition_t": "tiempo desde el cierre",
+        "ignition_T": "duración del corte"
+      }
+    }
+  }
+}

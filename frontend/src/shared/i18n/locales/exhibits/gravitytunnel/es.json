@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "gravitytunnel": {
+      "at": {
+        "hole": "Un pozo recto atraviesa la Tierra hasta el otro lado, sin aire dentro. Se deja caer una cápsula. Nadie ha excavado algo así: la perforación más profunda baja 12,3 km, y hasta el centro de la Tierra hay 6371 km. Aquí la cápsula cae en la pantalla.",
+        "race": "Al mismo tiempo cae otra cápsula por un túnel cuyo final elige usted, por ejemplo en un lugar del mismo continente. ¿Cuál llega primero?"
+      },
+      "view_uniform": "Dos túneles por una Tierra igual de densa en todas partes",
+      "view_layered": "Dos túneles por la Tierra en capas",
+      "view_time": "Tiempo de caída según la distancia entre los extremos del túnel",
+      "view_pull": "Atracción de la Tierra según la distancia al centro",
+      "legend": {
+        "yours": "su túnel",
+        "middle": "por el centro",
+        "satellite": "satélite a ras del suelo"
+      },
+      "chart": {
+        "distance": "distancia por el suelo (km)",
+        "time": "tiempo de caída (min)",
+        "from_middle": "distancia al centro (km)",
+        "pull": "atracción (en el suelo = 1)",
+        "uniform": "densidad igual",
+        "layered": "en capas",
+        "caption": "Su túnel es el punto. A trazos: la Tierra igual de densa en todas partes. Línea continua: la Tierra en capas. El eje del tiempo empieza en 37 minutos."
+      },
+      "play": {
+        "title": "Dos cápsulas en caída",
+        "hint": "Mueva el final de su túnel o cambie de Tierra, y ambas cápsulas caen de nuevo.",
+        "earth": "La Tierra es",
+        "earths": {
+          "uniform": "igual de densa en todas partes",
+          "layered": "en capas, como la real"
+        },
+        "pace": "En un segundo pasan",
+        "pace_of": "{{m}} min",
+        "through_middle": "Excavar por el centro",
+        "distance": "Hasta el otro extremo",
+        "distance_hint": "Medida por el suelo, no por el túnel. A 20 015 km el extremo está al otro lado de la Tierra.",
+        "caption": "Ambos túneles empiezan arriba. La línea a trazos lleva la altura del satélite al túnel central. Los túneles muy cortos son aquí solo una mancha en el borde superior.",
+        "time_tile": "Su túnel dura",
+        "middle_tile": "Por el centro dura",
+        "speed_tile": "Velocidad máxima, a mitad del túnel",
+        "length_tile": "Longitud del túnel",
+        "deepest_tile": "Punto más profundo",
+        "dip_note": "inclinación al inicio {{deg}}°",
+        "status": {
+          "same": "En la Tierra igual de densa en todas partes, todo túnel recto dura lo mismo: {{t}} minutos.",
+          "longer": "En la Tierra en capas su cápsula tarda {{t}} minutos, {{d}} minutos más que la que pasa por el centro.",
+          "least": "En la Tierra en capas son {{t}} minutos. Ningún túnel recto es notablemente más rápido."
+        }
+      },
+      "model": {
+        "answer": "Sin aire se caería al otro lado en algo más de 38 minutos, si se tienen en cuenta las capas de la Tierra. Si fuera igual de densa en todas partes, serían 42,2 minutos. En el otro extremo uno se queda quieto un instante. Quien no se agarra allí vuelve a caer.",
+        "hollow": "Por el camino solo atrae la parte de la Tierra que está más cerca del centro que usted. La cáscara de encima tira hacia todos los lados, y eso se anula exactamente. En el centro ya no atrae nada.",
+        "pull": "Con esta fuerza atrae la Tierra a la distancia r del centro. Solo cuenta la masa más interior, m(r).",
+        "swing": "En la Tierra igual de densa en todas partes: la aceleración a lo largo de un túnel recto crece con la distancia al punto medio del túnel y siempre apunta hacia él. Es la ecuación de un muelle, y la cápsula oscila. A qué distancia del centro de la Tierra pasa el túnel no figura en ella.",
+        "time": "Media oscilación lleva de un extremo al otro. Con 6371 km y 9,82 m/s² son 42,2 minutos, para cualquier túnel recto.",
+        "satellite": "Lo mismo tarda en llegar al otro lado un satélite que girase a ras del suelo, si no hubiera aire. En la Tierra de densidad igual, la cápsula del túnel central va siempre a su misma altura, y en el centro es tan rápida como él: 7,9 km/s.",
+        "layers": "La Tierra real es mucho más densa por dentro que por fuera. Por eso la atracción no disminuye hacia el núcleo: en su borde, a 2891 km de profundidad, es 1,09 veces la del suelo. Por el centro la cápsula alcanza 9,9 km/s y llega a los 38,2 minutos. Los túneles cortos quedan cerca de la superficie, donde ambas Tierras apenas se distinguen: con 3000 km son 42,0 minutos.",
+        "air": "Con aire en el túnel no funcionaría. Dos físicos lo calcularon para nitrógeno y una cápsula del tamaño y la forma de un Airbus A380: solo hasta el centro tardaría casi dos años. Y a tanta profundidad el gas se volvería sólido por su propia presión.",
+        "orbit": "A qué velocidad hay que ir para caer alrededor de la Tierra sin túnel lo muestra",
+        "core": "Cómo se conocen las capas aunque nadie haya estado allí lo muestra"
+      },
+      "computed": {
+        "shells": "La Tierra en capas es el modelo de referencia de Dziewonski y Anderson (1981), obtenido de las ondas de los terremotos y de las vibraciones de la Tierra. Da la densidad a cada profundidad. Se calcula con diez cáscaras; la exterior es un océano de 3 km. Ambas Tierras tienen el mismo radio y la misma masa.",
+        "speed": "La rapidez de la cápsula en un punto resulta de la atracción a lo largo de toda la bajada. Solo cuenta la distancia del punto al centro de la Tierra, no el camino hasta él.",
+        "phase": "El tiempo es la suma de todos los tramos, cada uno dividido por su velocidad. En los extremos del túnel la velocidad es cero. Si en vez del camino se cuenta un ángulo φ, eso no da problemas: se calcula con 720 pasos iguales hasta la mitad del túnel, y el resto es la imagen especular.",
+        "same": "En la Tierra de densidad igual, el ángulo φ crece de manera uniforme con el tiempo. Es el ángulo que ha avanzado el satélite.",
+        "left_out": "Se omite la rotación de la Tierra: apretaría la cápsula contra la pared, salvo en un túnel de polo a polo. Tampoco figuran el rozamiento, el aire ni el achatamiento de la Tierra. El calor y la presión de las profundidades no dejarían abierto ningún túnel así."
+      },
+      "sweet": {
+        "trick": "¿Por qué un túnel corto dura lo mismo que uno largo? Es más plano, así que la cápsula arranca con menos fuerza. En la Tierra de densidad igual todo encaja: la mitad de largo significa la mitad de aceleración y, en cada punto correspondiente, la mitad de velocidad. Medio camino, media velocidad, el mismo tiempo.",
+        "real": "En la Tierra en capas la cuenta ya no sale. Allí la atracción es mayor a cualquier profundidad de lo que sería con densidad igual. Cuanto más hondo baja un túnel, más se beneficia la cápsula.",
+        "caption": "Con qué fuerza atrae la Tierra: a la izquierda en su centro, a la derecha en el suelo. El quiebro de la línea continua es el borde del núcleo."
+      },
+      "symbols": {
+        "gr": "atracción de la Tierra a la distancia r del centro",
+        "G": "constante de gravitación",
+        "m": "masa situada más cerca del centro que r",
+        "r": "distancia al centro de la Tierra",
+        "s": "posición en el túnel, medida desde su punto medio",
+        "g": "aceleración de caída en el suelo, 9,82",
+        "R": "radio de la Tierra, 6371 km",
+        "T": "tiempo de caída de un extremo al otro",
+        "v": "velocidad de la cápsula",
+        "sdd": "aceleración de la cápsula a lo largo del túnel",
+        "H": "mitad de la longitud del túnel",
+        "phi": "ángulo que indica la posición en el túnel: 0 al inicio, π/2 en su punto medio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gravitytunnel_gr": "atracción de la Tierra a la distancia r del centro",
+        "gravitytunnel_m": "masa situada más cerca del centro que r",
+        "gravitytunnel_r": "distancia al centro de la Tierra",
+        "gravitytunnel_s": "posición en el túnel, medida desde su punto medio",
+        "gravitytunnel_g": "aceleración de caída en el suelo, 9,82",
+        "gravitytunnel_R": "radio de la Tierra, 6371 km",
+        "gravitytunnel_T": "tiempo de caída de un extremo al otro",
+        "gravitytunnel_v": "velocidad de la cápsula",
+        "gravitytunnel_t": "punto más profundo del túnel",
+        "gravitytunnel_D": "distancia entre los extremos por el suelo",
+        "gravitytunnel_M": "masa de toda la Tierra"
+      },
+      "cases": {
+        "gravitytunnel": {
+          "even": {
+            "title": "A través de la Tierra de densidad igual",
+            "setting": "Tierra igual de densa en todas partes, el extremo a 9000 km.",
+            "reads": "Wikipedia, «Gravity train»: el viaje dura 2530,30 segundos, casi 42,2 minutos.",
+            "why": "Comprueba la media oscilación en un túnel inclinado que no pasa por el centro. La fuente no da sus valores de g y R, por eso se admite un cuarto de segundo."
+          },
+          "layered": {
+            "title": "A través de la Tierra en capas",
+            "setting": "Tierra en capas, el túnel por el centro.",
+            "reads": "A. R. Klotz, 2015: 38 minutos y 11 segundos, es decir, 2291 segundos.",
+            "why": "Comprueba a la vez las diez cáscaras y el tiempo de caída. Klotz calculó paso a paso con valores de tabla, esta página con las fórmulas de la densidad."
+          },
+          "paris": {
+            "title": "De Londres a París",
+            "setting": "El extremo a 350 km.",
+            "reads": "Wikipedia, «Gravity train»: el túnel recto baja como máximo 2,4 km.",
+            "why": "Comprueba la geometría del túnel inclinado. La fuente da dos cifras, por eso se admite medio por ciento."
+          },
+          "pull": {
+            "title": "En el borde del núcleo",
+            "setting": "Tierra en capas, a 3480 km del centro.",
+            "reads": "A. R. Klotz, 2015: bajo la superficie la atracción crece hasta unos 1,09 g.",
+            "why": "Comprueba la atracción donde es mayor. La fuente redondea a la centésima."
+          },
+          "orbit": {
+            "title": "Tan rápido como el satélite",
+            "setting": "Tierra igual de densa en todas partes, el túnel por el centro.",
+            "reads": "La velocidad en el centro es la de un satélite a ras del suelo, 7,91 km/s.",
+            "why": "Comprueba la velocidad máxima. Klotz solo dice «cerca de 8 km/s», pero añade que es igual a la de la órbita circular.",
+            "step": "En la órbita circular la atracción sujeta al satélite: v²/R = g, así que v = √(g·R) con 9,82 m/s² y 6371 km. De camino al centro la cápsula gana v² = 2·(g·R/2), lo mismo."
+          },
+          "stepped": {
+            "title": "Un cuarto de hora paso a paso",
+            "setting": "Tierra en capas, el extremo a 9000 km, tras 900 segundos.",
+            "reads": "Calculada paso a paso a partir de la atracción, a la cápsula le faltan entonces 1713 km para la mitad del túnel.",
+            "why": "Comprueba dónde está la cápsula en camino, no solo su llegada. Son dos formas distintas de calcular la misma caída.",
+            "step": "De la atracción g(r) solo actúa a lo largo del túnel la parte s/r. Con ella se avanzan posición y velocidad segundo a segundo desde el reposo en el extremo del túnel, según Runge y Kutta."
+          }
+        }
+      }
+    }
+  }
+}

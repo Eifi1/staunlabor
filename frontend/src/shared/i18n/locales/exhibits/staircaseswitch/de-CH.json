@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "staircaseswitch": {
+      "at": {
+        "stairs": "Unten an der Treppe sitzt ein Schalter, oben ein zweiter, und beide gehören zur selben Lampe. Unten macht man Licht, oben macht man es wieder aus. Das nächste Mal steht vielleicht alles anders herum, und es geht trotzdem.",
+        "play": "Hier liegt die Schaltung offen da, mit einer Batterie statt der Steckdose: zwei Schalter und ein Drahtpaar dazwischen. Sie können bis zu sechs Schalter einbauen und gewöhnliche Schalter zum Vergleich nehmen. Gezeigt wird das Prinzip, nicht, wie man ein Haus verdrahtet."
+      },
+      "view_circuit": "Schaltplan: links die Batterie, dazwischen die Schalter, rechts die Lampe",
+      "view_map": "Die Lampe in jeder Stellung der Schalter: gelb, wo sie brennt, mit einem Ring bei der jetzigen Stellung",
+      "map_caption": "Jedes Feld ist eine Stellung aller Schalter, gelb heisst Licht. Ring: Ihre Stellung. Punkte: wohin ein einziger Griff führt.",
+      "scene": {
+        "up": "Schalter {{k}}: oben",
+        "down": "Schalter {{k}}: unten",
+        "one": "Schalter {{k}}",
+        "range": "Schalter {{from}} bis {{to}}"
+      },
+      "play": {
+        "title": "Knipsen Sie",
+        "hint": "Tippen Sie auf einen Schalter. Mit der Tastatur: Tabulator und Eingabetaste. Gelb ist jeder Draht, der mit dem Pluspol der Batterie verbunden ist, und bei Licht der ganze Kreis.",
+        "someone": "Irgendwer schaltet",
+        "wiring": "Schaltung",
+        "wirings": {
+          "stairs": "Treppenlicht",
+          "series": "Hintereinander",
+          "parallel": "Nebeneinander"
+        },
+        "count": "Schalter",
+        "flips": "Griffe",
+        "changed": "davon mit Wirkung",
+        "working": "Schalter, die jetzt wirken",
+        "of": "von {{n}}",
+        "this_wiring": "Diese Schaltung, über alle Stellungen",
+        "share": "Griffe mit Wirkung",
+        "light": "Stellungen mit Licht",
+        "contacts": "Kontakte",
+        "caption": {
+          "stairs": "Der erste Schalter wählt einen von zwei Drähten, der letzte auch. Die Schalter dazwischen lassen das Paar gerade durch oder vertauschen es.",
+          "series": "Gewöhnliche Schalter hintereinander, unten heisst geschlossen: Die Lampe braucht alle.",
+          "parallel": "Gewöhnliche Schalter nebeneinander, unten heisst geschlossen: Der Lampe genügt einer."
+        },
+        "status": {
+          "stairs_on": "Licht. Schalter unten: {{n}}, eine gerade Zahl.",
+          "stairs_off": "Dunkel. Schalter unten: {{n}}, eine ungerade Zahl.",
+          "series_on": "Licht. Alle Schalter sind unten.",
+          "series_off": "Dunkel. Mindestens ein Schalter ist oben und unterbricht den Kreis.",
+          "parallel_on": "Licht. Mindestens ein Schalter ist unten und schliesst den Kreis.",
+          "parallel_off": "Dunkel. Alle Schalter sind oben.",
+          "idle": "Der letzte Griff blieb ohne Wirkung."
+        }
+      },
+      "model": {
+        "intro": "Ein gewöhnlicher Schalter unterbricht einen Draht. Die beiden Schalter an der Treppe tun etwas anderes: Sie wählen. Zwischen ihnen laufen zwei Drähte. Der erste Schalter legt die Batterie auf einen der beiden, der letzte holt den Strom für die Lampe von einem der beiden. Haben beide denselben Draht gewählt, ist der Kreis geschlossen.",
+        "between": "Diese Schalter heissen Wechselschalter. Für jeden weiteren Ort kommt ein Kreuzschalter dazwischen. Er lässt das Drahtpaar gerade durch oder vertauscht es. Ein Griff an ihm bringt den Strom also immer auf den anderen Draht.",
+        "rule": "Verfolgt man den Draht durch alle Schalter, bleibt eine einfache Regel: Die Lampe brennt, wenn eine gerade Zahl von Schaltern unten steht. Null ist auch gerade. Das Zeichen ⊕ zählt zusammen und behält nur, ob das Ergebnis gerade oder ungerade ist. Man nennt es «entweder oder». Die 1 vorne kommt von der Verdrahtung: Vertauscht man die beiden Drähte am letzten Schalter, fällt sie weg, und Licht gibt es bei den ungeraden Zahlen.",
+        "flip": "Ein Griff an irgendeinem Schalter ändert die Zahl der unteren um eins. Aus gerade wird ungerade und umgekehrt. Darum wechselt die Lampe immer, ohne Rücksicht auf die anderen Schalter.",
+        "many": "Nach mehreren Griffen zählt nur, ob es gerade oder ungerade viele waren. Wer geschaltet hat und in welcher Reihenfolge, ist gleichgültig.",
+        "alone": "Der Preis dafür: Einem einzelnen Schalter sieht man nicht an, ob das Licht brennt. Steht er oben, so brennt die Lampe in genau der Hälfte aller Stellungen der übrigen.",
+        "rules": "Gibt es noch andere Regeln, bei denen jeder Griff wirkt? Bei zwei Schaltern kann man auf 16 Arten festlegen, in welchen Stellungen Licht brennt, bei drei auf 256. Jedes Mal taugen nur zwei: Licht bei gerade oder Licht bei ungerade. Denn sobald die Lampe für eine Stellung festliegt, liegt sie Griff für Griff für alle anderen fest.",
+        "history": "Claude Shannon zeigte 1937 in seiner Abschlussarbeit am MIT, dass sich mit Schaltern rechnen lässt. Eines seiner Beispiele ist «die bekannte Schaltung, um ein Licht von n Orten aus zu bedienen». Auf derselben Idee beruht, dass Computer mit Schaltern addieren können.",
+        "others": "Auch dort entscheidet gerade oder ungerade:"
+      },
+      "computed": {
+        "system": "Hier läuft keine Differentialgleichung. Die Seite verfolgt den Draht von der Batterie durch jeden Schalter und schaut nach, ob er bei der Lampe ankommt. Die Zahlen über alle Stellungen zählt sie einzeln aus, bei sechs Schaltern 64 Stellungen mit je sechs Griffen.",
+        "contacts": "So viele Kontakte braucht das Treppenlicht: zwei in jedem der beiden Wechselschalter am Rand, vier in jedem Kreuzschalter dazwischen. Bei zwei Schaltern sind es 4, bei sechs 20.",
+        "share": "Bei gewöhnlichen Schaltern wirkt ein Griff hintereinander nur, wenn alle anderen geschlossen sind, und nebeneinander nur, wenn alle anderen offen sind. Das ist je eine Stellung der übrigen. Bei zwei Schaltern wirkt die Hälfte aller Griffe, bei sechs nur noch rund einer von dreissig, wenn jede Stellung gleich oft vorkommt.",
+        "map": "Das Feld unter der Schaltung ordnet die Stellungen so, dass sich Nachbarn in genau einem Schalter unterscheiden. Diese Reihenfolge heisst Gray-Code. Auch der linke und der rechte Rand sind Nachbarn, ebenso der obere und der untere.",
+        "left_out": "Weggelassen: Spannung und Strom, der Augenblick, in dem ein Kontakt zwischen zwei Drähten steht, und alle Vorschriften für Hausinstallationen. In vielen Treppenhäusern sitzen statt solcher Schalter Taster, die alle dasselbe Relais anstossen. Dort merkt sich das Relais, ob Licht brennt. Hier steckt das Gedächtnis in den Schaltern."
+      },
+      "symbols": {
+        "L": "1, wenn die Lampe brennt, sonst 0",
+        "s": "1, wenn der Schalter mit dieser Nummer unten steht, sonst 0",
+        "n": "Zahl der Schalter",
+        "xor": "«entweder oder»: zusammenzählen, 1 bei ungerade, 0 bei gerade",
+        "after": "die Lampe nach einem Griff, 1 oder 0",
+        "Lm": "die Lampe nach m Griffen, 1 oder 0",
+        "L0": "die Lampe am Anfang, 1 oder 0",
+        "m": "Zahl der Griffe",
+        "mod": "Rest beim Teilen: 1, wenn m ungerade ist, sonst 0",
+        "K": "Zahl der Kontakte",
+        "w": "Anteil der Griffe, die die Lampe ändern, bei gewöhnlichen Schaltern"
+      },
+      "trick": {
+        "stairs": "Treppenlicht: Jeder Nachbar ist anders.",
+        "series": "Hintereinander: Licht in einer Stellung von 16.",
+        "parallel": "Nebeneinander: Dunkel in einer Stellung von 16.",
+        "view_stairs": "Sechzehn Felder im Schachbrettmuster, acht davon gelb",
+        "view_series": "Sechzehn Felder, eines davon gelb",
+        "view_parallel": "Sechzehn Felder, alle bis auf eines gelb"
+      },
+      "sweet": {
+        "trick": "Keiner der beiden Schalter schaltet ein oder aus. Jeder wählt nur einen von zwei Drähten, und die Lampe brennt, wenn beide denselben gewählt haben. Wer umschaltet, macht aus «gleich» immer «verschieden» und aus «verschieden» immer «gleich».",
+        "map": "Zeichnet man alle Stellungen von vier Schaltern als Felder, sodass ein Griff immer auf ein Nachbarfeld führt, sieht man den Unterschied. Beim Treppenlicht entsteht ein Schachbrett: Jeder Schritt wechselt die Farbe. Bei gewöhnlichen Schaltern führen die meisten Schritte von dunkel zu dunkel oder von hell zu hell.",
+        "answer": "Wie bedienen also zwei Schalter dieselbe Lampe? Zwei Drähte statt einem laufen zwischen ihnen, und an jedem Ende wird einer davon gewählt. So kommt es nicht darauf an, wie der andere Schalter steht."
+      }
+    },
+    "checks": {
+      "cases": {
+        "staircaseswitch": {
+          "two": {
+            "title": "Zwei Schalter: Licht in zwei Stellungen",
+            "setting": "Treppenlicht mit zwei Schaltern, beide unten; die Zahl steht bei «Stellungen mit Licht».",
+            "reads": "Wikipedia, Multiway switching: Von vier Stellungen haben zwei Licht und zwei keines.",
+            "why": "Prüft den verfolgten Draht bei zwei Schaltern. Licht gibt es, wenn beide oben oder beide unten stehen. Genau gleich."
+          },
+          "three": {
+            "title": "Drei Schalter: Licht in vier Stellungen",
+            "setting": "Treppenlicht mit drei Schaltern, zwei unten; die Zahl steht bei «Stellungen mit Licht».",
+            "reads": "Wikipedia, Multiway switching: Von acht Stellungen haben vier Licht und vier keines.",
+            "why": "Prüft den Kreuzschalter in der Mitte. Licht gibt es ohne unteren Schalter, eine Stellung, und mit zweien davon, drei Stellungen. Genau gleich."
+          },
+          "parity": {
+            "title": "Der Draht folgt gerade und ungerade",
+            "setting": "Treppenlicht mit fünf Schaltern, drei unten: dunkel.",
+            "reads": "Wikipedia, Exclusive or: Bei mehreren Eingängen ist das Ergebnis genau dann wahr, wenn eine ungerade Zahl wahr ist.",
+            "why": "Prüft die Regel, ohne sie zu benutzen: In allen 32 Stellungen wird der Draht verfolgt und daneben gezählt, wie viele Schalter unten sind. Alle 32 stimmen überein. Genau gleich."
+          },
+          "any": {
+            "title": "Jeder Griff wirkt",
+            "setting": "Treppenlicht mit sechs Schaltern, zwei unten; die Zahl steht bei «Griffe mit Wirkung».",
+            "reads": "Shannon, 1937: Ändert man an irgendeinem der Orte den Schalter, geht das Licht aus, wenn es brannte, und an, wenn es aus war.",
+            "why": "Prüft Shannons Satz an allen 384 Griffen, die bei sechs Schaltern möglich sind. Alle ändern die Lampe, also 100 %. Genau gleich."
+          },
+          "contacts": {
+            "title": "Sechs Orte, 20 Kontakte",
+            "setting": "Treppenlicht mit sechs Schaltern; die Zahl steht bei «Kontakte».",
+            "reads": "Shannon, 1937: Die Schaltung für n Orte braucht 4(n − 1) Elemente.",
+            "why": "Prüft die Bauteile der gezeichneten Schaltung: zweimal zwei Kontakte am Rand, viermal vier dazwischen. Genau gleich."
+          },
+          "series": {
+            "title": "Hintereinander wirkt einer von acht Griffen",
+            "setting": "Vier gewöhnliche Schalter hintereinander, drei davon unten; die Zahl steht bei «Griffe mit Wirkung».",
+            "reads": "Wikipedia, Series and parallel circuits: Schalter in Reihe lassen nur Strom durch, wenn alle geschlossen sind.",
+            "why": "Prüft den Vergleich mit gewöhnlichen Schaltern, ausgezählt über alle Stellungen. Genau gleich.",
+            "step": "Ein Griff wirkt nur, wenn die drei anderen Schalter geschlossen sind. Das ist eine von ihren acht Stellungen, also 12.5 %."
+          }
+        }
+      },
+      "symbols": {
+        "staircaseswitch_H": "Zahl der Stellungen mit Licht",
+        "staircaseswitch_n": "Zahl der Schalter",
+        "staircaseswitch_L": "1, wenn die Lampe brennt, sonst 0",
+        "staircaseswitch_s": "1, wenn der Schalter unten steht, sonst 0",
+        "staircaseswitch_xor": "zusammenzählen, 1 bei ungerade, 0 bei gerade",
+        "staircaseswitch_after": "die Lampe nach einem Griff",
+        "staircaseswitch_K": "Zahl der Kontakte",
+        "staircaseswitch_w": "Anteil der Griffe mit Wirkung"
+      }
+    }
+  }
+}

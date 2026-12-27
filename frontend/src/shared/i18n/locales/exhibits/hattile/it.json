@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "hattile": {
+      "at": {
+        "tile": "Immagini un pavimento le cui piastrelle hanno tutte la stessa forma: tredici angoli, un po’ come un cappello. Alcune sono specchiate; non c’è altra differenza. La pagina calcola questo pavimento e lo posa.",
+        "foil": "Sul pavimento c’è una pellicola trasparente con lo stesso disegno. Con le piastrelle di un bagno basta spostarla di una piastrella e tutto combacia di nuovo.",
+        "try": "Faccia crescere il pavimento, sposti la pellicola e cerchi un punto in cui combaci di nuovo tutta."
+      },
+      "view_floor": "Il pavimento di cappelli visto dall’alto, con la pellicola sopra",
+      "play": {
+        "title": "Posare e spostare",
+        "hint": "Trascini la maniglia rotonda e la pellicola salterà da un posto all’altro. Riempiti di colore sono i cappelli della pellicola che cadono esattamente su un cappello.",
+        "grow": "Posare ancora",
+        "shrink": "Togliere",
+        "steps": "Passi",
+        "steps_hint": "Ogni passo posa nuovi cappelli intorno ai precedenti, che restano dove sono. Il pavimento più grande ha 7921 cappelli.",
+        "columns": "Pellicola a destra",
+        "columns_hint": "La pellicola salta solo nei posti in cui un cappello può cadere su un altro. Un passo a destra è di 3 lati corti del cappello, uno verso l’alto di 3,46. A ogni passo di lato la pellicola si sposta inoltre di mezza fila, alternando verso l’alto e di ritorno.",
+        "rows": "Pellicola verso l’alto",
+        "good": "Prossimo punto buono",
+        "back": "Pellicola a posto",
+        "grip": "Maniglia della pellicola",
+        "colours": "I colori mostrano",
+        "zoom": "Ingrandimento",
+        "zoom_hint": "Ingrandisce il centro del pavimento. La maniglia può uscire dall’immagine; i cursori spostano comunque la pellicola.",
+        "caption_hands": "I cappelli specchiati sono sparsi, ciascuno circondato da cappelli normali.",
+        "caption_turns": "Ogni colore è una delle sei direzioni dei cappelli normali. Quelli uguali formano lunghe catene.",
+        "caption_foil": "Si contano solo i cappelli della pellicola che stanno tutti interi sul pavimento.",
+        "plain": "Cappelli normali",
+        "mirrored": "Cappelli specchiati",
+        "foil": "Pellicola",
+        "fits": "Combacia esattamente",
+        "hats": "Cappelli",
+        "ratio": "Normali per ogni specchiato",
+        "length": "Spostamento (lati corti)",
+        "inside": "Interi sul pavimento",
+        "matched": "Di questi, esattamente su un cappello",
+        "share": "Quota che combacia",
+        "colours_of": {
+          "hands": "Specchiati",
+          "turns": "Direzioni"
+        },
+        "status": {
+          "grown": "{{hats}} cappelli (specchiati: {{mirrored}}): {{ratio}} normali per ogni specchiato.",
+          "moved": "Spostata di {{length}} lati corti del cappello: dei {{inside}} cappelli della pellicola che stanno interi sul pavimento ne combaciano {{matched}} ({{share}} %).",
+          "away": "Nessun cappello della pellicola sta più intero sul pavimento.",
+          "rim": "Cappelli della pellicola interi sul pavimento: {{inside}}, e combacia. Così poco, sul bordo, non dice nulla del pavimento intero."
+        }
+      },
+      "trick": {
+        "axis_share": "Cappelli che combaciano (%)",
+        "axis_length": "Spostamento (lati corti del cappello)",
+        "whole": "tutti",
+        "caption": "I punti buoni sul pavimento di 7921 cappelli: ciascuno combacia meglio di ogni spostamento più corto, nessuno combacia del tutto."
+      },
+      "model": {
+        "tile": "Il cappello è fatto di otto aquiloni uguali. Se ne ottengono sei tagliando un esagono regolare dal centro ai punti medi dei lati. I lati del cappello misurano 1, 2 e √3; quello di lunghezza 2 conta come due di lunghezza 1.",
+        "area": "L’area di una piastrella di questo tipo con i lati a e b. Per il cappello sono otto aquiloni, ciascuno di area √3.",
+        "grow": "Quattro piccoli gruppi di cappelli si uniscono in quattro più grandi dello stesso tipo, e questi in altri ancora più grandi. La pagina comincia con un gruppo di quattro cappelli, uno dei quali specchiato; i quattro passi li portano a 25, 169, 1156 e 7921.",
+        "rules": "C’è un modo più semplice di contare: si unisce ogni cappello specchiato con un certo vicino in una coppia. A ogni passo una coppia diventa una coppia e cinque cappelli singoli, e un cappello singolo una coppia e sei singoli.",
+        "pairs": "Le coppie e i cappelli singoli dopo il passo successivo.",
+        "limit": "Alla lunga tutto cresce a ogni passo dello stesso fattore x, la soluzione maggiore dell’equazione. Altrettanti sono i cappelli normali per ogni specchiato.",
+        "fraction": "φ⁴ non è una frazione di numeri interi. Un pavimento che si ripete è fatto di celle uguali, e il rapporto dei suoi cappelli sarebbe quello di una cella, una frazione. Perciò un pavimento che cresce senza fine con queste regole non può ripetersi.",
+        "proof": "Si potrebbero posare i cappelli con altre regole? No: ogni pavimento di cappelli senza vuoti obbedisce a queste, come hanno dimostrato gli scopritori con l’aiuto del computer. La pagina riprende quella dimostrazione, non la svolge."
+      },
+      "computed": {
+        "grid": "Tutti gli angoli dei cappelli stanno su una rete di triangoli equilateri di lato 1. Ogni angolo è quindi dato da due numeri interi, e ruotando, specchiando o spostando non si arrotonda nulla.",
+        "turn": "Un angolo come numero complesso; una rotazione di 60° e una riflessione trasformano numeri interi in numeri interi.",
+        "parts": "Dove stanno le parti di un gruppo è scritto in una tabella per ciascuno dei quattro passi, perché i gruppi più grandi non sono ingrandimenti esatti dei più piccoli. La tabella è stata calcolata dalla costruzione degli scopritori in frazioni esatte. Un test verifica che nessun aquilone sia coperto due volte e che non resti alcun buco.",
+        "foil": "Un cappello della pellicola combacia se nello stesso posto c’è un cappello con la stessa rotazione, specchiato o no come lui. Quelli che sporgono dal bordo non si contano.",
+        "share": "La quota dei cappelli che combaciano.",
+        "left_out": "Tralasciati: la dimostrazione; la posa a mano, con i suoi vicoli ciechi; una pellicola che venga anche ruotata; e tutto ciò che starebbe fuori dal pezzo posato. Quello che la pagina conta vale per questo pezzo."
+      },
+      "sweet": {
+        "answer": "Sì. Il cappello copre il pavimento senza vuoti fin dove si vuole, e nessuno spostamento fa combaciare l’intero disegno con sé stesso. David Smith trovò la forma nel 2022; nel 2023 lo dimostrò con Joseph Samuel Myers, Craig Kaplan e Chaim Goodman-Strauss. La pellicola può solo mostrarlo, non dimostrarlo.",
+        "nearly": "Ci va però vicino, ancora e ancora. Sul pavimento più grande combacia l’8 % dei cappelli dopo 3,5 lati corti, il 38 % dopo 12,5, già il 77 % dopo 55,7 e perfino il 92 % dopo 145,6. Dal quarto punto buono in poi, su questo pavimento ogni successivo è circa 1,6 volte più lontano del precedente, all’incirca la sezione aurea. È un valore letto qui, non dimostrato.",
+        "pieces": "Pezzi del disegno invece tornano spesso: i primi 25 cappelli si trovano 32 volte nella stessa direzione sul pavimento più grande, i primi 169 sette volte. Solo l’insieme non torna mai.",
+        "spectre": "Il cappello ha un difetto: circa uno su otto è specchiato, e una piastrella smaltata non si può girare. Ancora nel 2023 gli stessi quattro trovarono una forma imparentata che fa a meno della sua immagine, lo «spectre» (spettro): viene solo ruotato e spostato, e anche il suo disegno non si ripete mai.",
+        "penrose": "Con due forme invece di una ci si era riusciti molto prima:"
+      },
+      "symbols": {
+        "A": "area della piastrella (lato corto al quadrato)",
+        "a": "lato minore del cappello, qui 1",
+        "b": "lato maggiore del cappello, qui √3",
+        "p": "coppie di un cappello specchiato e del suo vicino dopo n passi",
+        "s": "cappelli singoli dopo n passi",
+        "n": "numero di passi",
+        "x": "crescita per passo alla lunga",
+        "phi": "sezione aurea, 1,618…",
+        "z": "un angolo come numero complesso",
+        "xy": "numeri interi",
+        "zeta": "un passo di lunghezza 1, ruotato di 60°",
+        "zbar": "l’angolo riflesso rispetto all’orizzontale",
+        "q": "quota che combacia",
+        "T": "cappelli della pellicola esattamente su un cappello",
+        "N": "cappelli della pellicola interi sul pavimento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hattile": {
+          "area": {
+            "title": "L’area: 8√3",
+            "setting": "Il pavimento come comincia.",
+            "reads": "Smith e gli altri: una piastrella con i lati a e b ha l’area √3(2a² + √3ab + b²), e il cappello è quella con a = 1 e b = √3.",
+            "why": "Verifica i tredici angoli della pagina: ne risulta l’area 13,856, esattamente otto aquiloni. Un angolo sbagliato la cambierebbe."
+          },
+          "laid": {
+            "title": "Niente è doppio",
+            "setting": "Quattro passi, 7921 cappelli.",
+            "reads": "Smith e gli altri: i cappelli portati dai loro gruppi si uniscono senza vuoti e senza sovrapposizioni.",
+            "why": "Verifica la tabella della pagina: 7921 cappelli coprono 63 368 aquiloni diversi, otto per cappello. Se uno solo fosse coperto due volte, sarebbero meno."
+          },
+          "growth": {
+            "title": "Un passo: φ⁴ volte tanti",
+            "setting": "Quattro passi, 7921 cappelli.",
+            "reads": "Smith e gli altri: alla lunga ogni passo aumenta l’area del fattore φ⁴.",
+            "why": "Verifica la crescita: dal terzo al quarto passo 7921/1156 = 6,8521, atteso 6,8541. Il fattore della fonte è un limite; è ammesso un millesimo."
+          },
+          "mirrored": {
+            "title": "Normali per ogni specchiato: φ⁴",
+            "setting": "Quattro passi, 7921 cappelli.",
+            "reads": "Smith e gli altri: una coppia di due cappelli è sostituita da una coppia e cinque cappelli, un cappello singolo da una coppia e sei cappelli.",
+            "why": "Verifica quanti cappelli sono specchiati: 6912 normali su 1009 specchiati, 6,8503, atteso 6,8541. Le regole valgono per il pavimento senza fine e questo ha un bordo; è ammesso un millesimo.",
+            "step": "La fonte non indica il rapporto. Il passo: in ogni coppia c’è esattamente un cappello specchiato. Si applicano le due regole finché il rapporto non cambia più; p coppie e s cappelli singoli contengono p specchiati e p + s normali."
+          },
+          "shell": {
+            "title": "Tre vicini intorno a ogni specchiato",
+            "setting": "Quattro passi, 7921 cappelli.",
+            "reads": "Smith e gli altri: ogni cappello specchiato sta in un guscio di tre normali; questi gusci sono tutti uguali e non si sovrappongono.",
+            "why": "Verifica la posizione dei cappelli: intorno a tutti i 1009 specchiati i tre vicini stanno come devono, 3027 cappelli diversi. Se ne mancasse uno, la quota sarebbe minore di 1."
+          },
+          "ways": {
+            "title": "Sei direzioni",
+            "setting": "Due passi, 169 cappelli.",
+            "reads": "Smith e gli altri: i cappelli seguono la rete degli aquiloni, perciò quelli normali hanno sei direzioni.",
+            "why": "Verifica le rotazioni: già tra 169 cappelli compaiono tutte e sei, e nessun’altra."
+          }
+        }
+      },
+      "symbols": {
+        "hattile_A": "area della piastrella (lato corto al quadrato)",
+        "hattile_a": "lato minore, qui 1",
+        "hattile_b": "lato maggiore, qui √3",
+        "hattile_K": "aquiloni diversi coperti",
+        "hattile_N": "cappelli",
+        "hattile_Nn": "cappelli dopo n passi",
+        "hattile_phi": "sezione aurea, 1,618…",
+        "hattile_ps": "coppie e cappelli singoli",
+        "hattile_next": "coppie e cappelli singoli dopo il passo successivo",
+        "hattile_H": "cappelli normali diversi nei gusci",
+        "hattile_M": "cappelli specchiati",
+        "hattile_W": "direzioni dei cappelli normali"
+      }
+    }
+  }
+}

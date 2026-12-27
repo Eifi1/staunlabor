@@ -1,0 +1,139 @@
+{
+  "experiments": {
+    "picturenails": {
+      "at": {
+        "wall": "Un cuadro cuelga de un cordón. Sus dos extremos están sujetos al marco y entre ellos el cordón pasa por dos clavos. Si se saca un clavo, normalmente el otro aún aguanta.",
+        "play": "Enrolle el cordón de modo que el cuadro cuelgue de los dos clavos y caiga, saque el que saque."
+      },
+      "view_scene": "Un cuadro en un cordón enrollado en clavos numerados, cada vuelta del color de su clavo",
+      "play": {
+        "title": "Enrollar y sacar",
+        "hint": "Enrolle el cordón en los clavos, leído de izquierda a derecha. Después saque un clavo.",
+        "nails": "Número de clavos",
+        "nail": "Clavo {{nail}}",
+        "wind": "En sentido horario alrededor del clavo {{nail}}",
+        "wind_back": "En sentido antihorario alrededor del clavo {{nail}}",
+        "pull": "Sacar el clavo {{nail}}",
+        "unwind": "Desenrollar el cordón",
+        "back": "Volver a poner los clavos",
+        "caption": "Las vueltas posteriores en un mismo clavo quedan más afuera. Se calcula sin rozamiento: un cordón real puede atascarse.",
+        "turns_tile": "Vueltas",
+        "left_tile": "De ellas quedan",
+        "net_tile": "Clavo {{nail}}: ida menos vuelta atrás",
+        "enough": "Cae sin el clavo: {{sets}}",
+        "presets": {
+          "usual": "Como siempre",
+          "any_one": "Uno cualquiera lo hace caer",
+          "any_two": "Hacen falta dos para que caiga",
+          "any_three": "Hacen falta tres para que caiga"
+        },
+        "status": {
+          "none": "El cordón no rodea ningún clavo: el cuadro está en el suelo.",
+          "moving": "El clavo {{nail}} está fuera. Lo que se anula se retira.",
+          "hangs": "El cuadro cuelga. Vueltas: {{turns}}. Saque un clavo.",
+          "falls": "El cuadro cae: sin el clavo {{nails}} no queda ninguna vuelta.",
+          "still": "El cuadro sigue colgado. Vueltas que quedan sin el clavo {{nails}}: {{turns}}."
+        }
+      },
+      "word": {
+        "label": "El camino del cordón, vuelta a vuelta",
+        "clockwise": "Clavo {{nail}}, sentido horario",
+        "counter": "Clavo {{nail}}, sentido antihorario",
+        "gone": "{{turn}}, deshecha"
+      },
+      "symbols": {
+        "x1": "una vuelta en sentido horario alrededor del clavo 1",
+        "x2": "una vuelta en sentido horario alrededor del clavo 2",
+        "back1": "la misma vuelta en sentido antihorario",
+        "back2": "la misma vuelta en sentido antihorario",
+        "one": "el cordón no rodea ningún clavo",
+        "PQ": "dos enrollados que no comparten ningún clavo",
+        "backPQ": "los mismos enrollados al revés",
+        "L1": "vueltas si se añade clavo tras clavo",
+        "L2": "vueltas si se unen mitades",
+        "n": "número de clavos"
+      },
+      "model": {
+        "word": "Anote el camino del cordón, desde su extremo izquierdo en el marco hasta el derecho. Cada vuelta a un clavo es un signo: x₁ significa una vez en sentido horario alrededor del clavo 1, x₁⁻¹ una vez en sentido antihorario. Así el enrollado se convierte en una palabra.",
+        "cancel": "Bastan dos reglas. Si una vuelta y su contraria en el mismo clavo quedan una junto a la otra, se anulan: el cordón se suelta del clavo. Y quien saca un clavo tacha todos sus signos. Si no queda ninguno, el cuadro cae. Si no, cuelga.",
+        "trick": "El truco: por el clavo 1, por el clavo 2, de vuelta por el clavo 1, de vuelta por el clavo 2. En ningún sitio hay una vuelta junto a su contraria, así que el cordón aguanta. En matemáticas una palabra así se llama conmutador.",
+        "without": "Sin el clavo 1, las dos vueltas del clavo 2 quedan juntas y se anulan. Sin el clavo 2 ocurre lo mismo con las del clavo 1.",
+        "order": "Quien solo cuenta obtiene cero desde el principio: en cada clavo una vez de ida y una de vuelta. Lo que sostiene el cuadro es únicamente el orden. En una suma se puede cambiar, con el cordón no: primero el clavo 1 y luego el 2 es otro camino que al revés.",
+        "rings": "Si se imaginan los dos clavos doblados en grandes anillos y el cordón cerrado, el truco se convierte en el dibujo de los anillos de Borromeo: tres anillos se mantienen unidos aunque no haya dos enlazados entre sí. Según Erik Demaine y sus coautores, el acertijo de los dos clavos lo planteó A. Spivak en 1997.",
+        "real": "El modelo no conoce el rozamiento. Un cordón real puede atascarse y entonces hay que ayudarlo: cuando Demaine muestra el truco, se desenreda la cuerda y se tira de los extremos. Tampoco hay aquí cabezas de clavo en las que el cordón se enganche.",
+        "knots": "Con un nudo es al revés, lo sostiene precisamente el rozamiento:"
+      },
+      "computed": {
+        "search": "La página lee la palabra de izquierda a derecha y tacha los vecinos que se anulan hasta que no quede nada que tachar. Una prueba de esta página ensaya todas las palabras cortas. Con dos clavos no se logra con menos de cuatro vueltas; con cuatro hay 108 palabras sin tales vecinos, y 8 de ellas lo consiguen. Con tres clavos, diez vueltas son el mínimo.",
+        "more": "Para más clavos se colocan en el truco, a su vez, enrollados. Si se deshace P o se deshace Q, se anula todo.",
+        "long": "Si se añade clavo tras clavo, hacen falta L₁ vueltas, más del doble con cada clavo. Si se unen siempre dos mitades iguales, bastan L₂. Esta segunda fórmula vale para 2, 4, 8, 16 clavos, y así sucesivamente.",
+        "picture": "Solo se calcula con la palabra. La anchura de los lazos y la duración de cada paso se han elegido. Qué trozo de cordón queda delante no importa, porque los dos extremos están en el cuadro.",
+        "left_out": "Quedan fuera el rozamiento, el grosor y la rigidez del cordón y el peso del cuadro. La página no admite más de 24 vueltas."
+      },
+      "table": {
+        "nails": "clavos",
+        "one_by_one": "clavo a clavo",
+        "by_halves": "en mitades",
+        "caption": "Cuántas vueltas necesitan las dos construcciones para que el cuadro caiga en cuanto falte un clavo cualquiera."
+      },
+      "sweet": {
+        "answer": "Sí. Enrolle el cordón en sentido horario en el clavo 1, luego igual en el clavo 2, luego en sentido antihorario en el clavo 1 y por último en sentido antihorario en el clavo 2.",
+        "how": "Cada clavo separa en el otro la ida de la vuelta. Si falta uno, en el otro se encuentran ida y vuelta y se deshacen.",
+        "try": "También funciona a mano, con los dedos de otra persona como clavos. Para tres clavos, a los autores les bastó algo menos de un metro de cordón.",
+        "two": "También se puede lo contrario: con tres clavos, el cuadro puede perdonar que falte uno cualquiera y caer solo cuando faltan dos. Demaine y sus coautores demostraron que cualquier regla así se puede enrollar, siempre que un cuadro caído no deba volver a colgar al sacar más clavos."
+      }
+    },
+    "checks": {
+      "cases": {
+        "picturenails": {
+          "trick": {
+            "title": "El truco: cualquiera de los dos clavos hace caer el cuadro",
+            "setting": "Dos clavos, cuatro vueltas: 1 de ida, 2 de ida, 1 de vuelta, 2 de vuelta.",
+            "reads": "Demaine y otros: si se quita uno de los dos clavos, todo se anula y el cuadro cae.",
+            "why": "Cuenta los clavos sueltos sin los cuales cae el cuadro. Deben ser 2, y con los dos debe colgar."
+          },
+          "three": {
+            "title": "Tres clavos: diez vueltas",
+            "setting": "Tres clavos, diez vueltas.",
+            "reads": "Demaine y otros: construido clavo a clavo, el enrollado tiene 2ⁿ + 2ⁿ⁻¹ − 2 signos y cae se quite el clavo que se quite.",
+            "why": "Comprueba la construcción y a la vez que el cuadro caiga sin cualquiera de los clavos. Si no, aquí habría un cero."
+          },
+          "four_long": {
+            "title": "Cuatro clavos, clavo a clavo: 22 vueltas",
+            "setting": "Cuatro clavos, 22 vueltas.",
+            "reads": "Demaine y otros: 2ⁿ + 2ⁿ⁻¹ − 2 signos; para cuatro clavos dan 22.",
+            "why": "Comprueba la construcción larga, en la que se notaría un orden mal invertido."
+          },
+          "four_short": {
+            "title": "Cuatro clavos en mitades: 16 vueltas",
+            "setting": "Cuatro clavos, 16 vueltas.",
+            "reads": "Demaine y otros: esta secuencia tiene 16 signos en lugar de los 22.",
+            "why": "Comprueba la construcción corta: 6 vueltas menos, y el cuadro sigue cayendo sin cualquiera de los clavos."
+          },
+          "two_of_three": {
+            "title": "Hacen falta dos de tres para que caiga",
+            "setting": "Tres clavos, seis vueltas: 1, 2, 3 de ida, luego 1, 2, 3 de vuelta.",
+            "reads": "Demaine y otros, acertijo 2: sin dos clavos cualesquiera el cuadro cae, sin uno solo cuelga.",
+            "why": "Comprueba también cuándo el cuadro debe seguir colgado. Si cayera con demasiada facilidad, serían más de 4.",
+            "step": "De tres clavos se pueden sacar siete grupos distintos: tres sueltos, tres parejas y los tres. Debe caer con las tres parejas y con los tres, es decir, con 4."
+          },
+          "mixed": {
+            "title": "El clavo 1, o el 2 y el 3 juntos",
+            "setting": "Tres clavos, seis vueltas: 1, 2, 3 de ida, luego 1, 3, 2 de vuelta.",
+            "reads": "Demaine y otros, acertijo 3: sin el primer clavo el cuadro cae, también sin el segundo y el tercero juntos, pero no sin uno solo de estos.",
+            "why": "Solo se distingue del caso anterior en el orden de las dos últimas vueltas. Quien no atienda al orden obtiene dos veces lo mismo.",
+            "step": "Cuatro de los siete grupos contienen el clavo 1. Se añade la pareja del 2 y el 3: en total 5."
+          }
+        }
+      },
+      "symbols": {
+        "picturenails_x1": "una vuelta en sentido horario alrededor del clavo 1",
+        "picturenails_x2": "una vuelta en sentido horario alrededor del clavo 2",
+        "picturenails_x3": "una vuelta en sentido horario alrededor del clavo 3",
+        "picturenails_back": "la misma vuelta en sentido antihorario, para cada clavo",
+        "picturenails_turns": "número de vueltas",
+        "picturenails_n": "número de clavos"
+      }
+    }
+  }
+}

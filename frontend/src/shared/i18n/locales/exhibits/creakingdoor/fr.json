@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "creakingdoor": {
+      "at": {
+        "door": "Ouvrez lentement une vieille porte : elle grince. Poussez-la vite et, souvent, elle se tait.",
+        "page": "Vous voyez ici le même jeu en grand et au ralenti : un tapis emporte une caisse, un ressort la retient. À vous de choisir la vitesse du tapis."
+      },
+      "view_scene": "Une caisse sur un tapis en marche, attachée par un ressort au mur de gauche",
+      "view_pull": "La traction du ressort pendant les huit dernières secondes et, en tirets, la traction jusqu’à laquelle la caisse adhère",
+      "view_map": "Carte selon la vitesse et la raideur du ressort : à gauche la caisse saccade, à droite elle glisse, entre les deux l’un ou l’autre est possible",
+      "view_fault": "Quatre cents séismes d’une rangée de soixante caisses, chacun un trait vertical sur les caisses qui ont glissé ; la plupart sont minuscules, quelques-uns couvrent plus de la moitié de la rangée",
+      "play": {
+        "title": "Faites tourner le tapis",
+        "hint": "La caisse saccade. Accélérez le tapis jusqu’à ce qu’elle glisse, puis ralentissez pas à pas : elle glisse encore à des vitesses où elle saccadait auparavant.",
+        "hold": "Retenir un instant",
+        "pulls": "Tirée ainsi",
+        "pull_slow": "lentement",
+        "pull_fast": "vite",
+        "pull_stiff": "ressort raide",
+        "pull_oiled": "huilée",
+        "speed": "Vitesse du tapis",
+        "speed_hint": "Pour la porte : la vitesse à laquelle vous l’ouvrez.",
+        "spring": "Raideur du ressort",
+        "spring_hint": "La force en newtons qui l’allongerait d’un mètre. Pour la porte : la raideur du battant et de la charnière.",
+        "grip": "Frottement au repos",
+        "grip_hint": "Le coefficient de frottement quand rien ne bouge. En glissant, il tend ici vers 0,3 ; si les deux valent 0,3, rien n’adhère mieux qu’il ne glisse.",
+        "mass": "Masse de la caisse",
+        "mass_hint": "Une caisse plus lourde appuie davantage sur le tapis et adhère donc mieux.",
+        "caption": "La caisse vue de côté. Tant qu’elle adhère au tapis, elle a une autre couleur.",
+        "pull_caption": "La traction du ressort : elle monte tant que la caisse adhère et tombe quand elle se détache.",
+        "map_caption": "Vitesse du tapis et raideur du ressort ; le point, c’est vous. Dans le champ du milieu, tout dépend de ce que la caisse faisait avant.",
+        "rate": "Saccades par seconde",
+        "slide": "Glisse par saccade",
+        "most": "Traction la plus forte",
+        "least": "Traction la plus faible",
+        "glide": "Traction en glissant",
+        "from": "Glisse durablement dès",
+        "until": "Saccade au plus jusqu’à",
+        "status": {
+          "jerks": "Elle saccade, environ {{rate}} fois par seconde. Elle ne peut glisser régulièrement qu’à partir de {{from}} cm/s.",
+          "waking": "Elle glisse encore, mais à cette vitesse cela ne dure pas : l’oscillation grandit, lentement seulement près de {{from}} cm/s, jusqu’à ce qu’elle saccade.",
+          "both_jerks": "Elle saccade, environ {{rate}} fois par seconde. À cette vitesse, elle pourrait aussi glisser ; au-dessus de {{until}} cm/s, les saccades cessent à coup sûr.",
+          "both_glides": "Elle glisse. Retenez-la un instant et elle continuera par saccades à cette vitesse ; c’est possible jusqu’à {{until}} cm/s.",
+          "glides": "Elle glisse. Ainsi, elle ne peut saccader qu’en dessous de {{until}} cm/s.",
+          "calming": "Les saccades s’éteignent ; dans un instant elle glissera.",
+          "oiled": "Elle glisse, et à toute vitesse : elle n’adhère pas mieux qu’elle ne glisse."
+        }
+      },
+      "scene": {
+        "sticks": "adhère",
+        "slides": "glisse"
+      },
+      "chart": {
+        "hold": "l’adhérence tient jusqu’ici",
+        "now": "maintenant"
+      },
+      "map": {
+        "jerks": "saccade",
+        "either": "cela dépend",
+        "glides": "glisse"
+      },
+      "fault": {
+        "blocks": "caisse",
+        "way": "avance de la plaque",
+        "caption": "400 séismes à la suite. Chaque trait couvre les caisses qui ont glissé ; les 16 qui touchent au moins la moitié de la rangée ressortent."
+      },
+      "model": {
+        "intro": "Ce qui est au repos adhère mieux que ce qui glisse déjà. Le tapis emporte la caisse, le ressort s’allonge jusqu’à tirer plus fort que l’adhérence ne tient. La caisse se détache alors, le frottement baisse d’un coup et le ressort la ramène en arrière. Dès qu’elle est de nouveau aussi rapide que le tapis, elle adhère encore.",
+        "motion": "La masse fois l’accélération est le frottement du tapis moins la traction du ressort. Tant que la caisse adhère, les deux sont égaux.",
+        "friction": "Le frottement de glissement. De l’avantage de l’adhérence, il ne reste qu’une partie au moment où la caisse se détache, et elle se perd à mesure que la caisse glisse plus vite sur le tapis. En échange, une petite résistance croît avec la vitesse. Quelque part entre les deux, le frottement est minimal.",
+        "from": "À cette vitesse, le frottement est minimal ; au départ, à 7,8 cm/s. Si le tapis va moins vite, plus de vitesse freine moins la caisse : la moindre perturbation grandit jusqu’à ce que la caisse saccade. S’il va plus vite, elle s’éteint. Si la valeur sous la racine est inférieure à 1, cette vitesse n’existe pas.",
+        "until": "Une saccade déjà lancée tient plus longtemps : la caisse revient avec le ressort et doit retrouver la vitesse du tapis. L’amortissement lui en retire un peu à chaque oscillation. Au départ, elle rattrape le tapis jusqu’à 22 cm/s ; avec un ressort raide de 400 N/m, jusqu’à 18 cm/s.",
+        "links": "La même adhérence qui lâche fait crisser la craie et sonner la corde :"
+      },
+      "computed": {
+        "box": "La caisse suit ses forces par pas d’un millième de seconde. Le moment où elle se détache et celui où elle adhère de nouveau en résultent. La page trouve la limite des saccades en suivant une saccade à de nombreuses vitesses.",
+        "fault": "La rangée : chaque caisse tient à la plaque et à ses deux voisines, et son frottement baisse avec la vitesse. La plaque avance jusqu’à ce qu’une caisse se détache, puis reste immobile jusqu’à ce que toutes soient au repos. Les longueurs se comptent en allongements auxquels une caisse seule se détache.",
+        "assumed": "Les nombres de la caisse sont supposés : frottement de glissement 0,3, un reste de l’avantage de 30 % qui se perd sur environ 3 cm/s, et une résistance de 1,5 kg/s. Nous n’avons rien mesuré sur une charnière ni trouvé de mesure. Les cm/s de cette page valent donc pour la caisse, pas pour votre porte.",
+        "left_out": "Laissés de côté : le frottement au repos qui croît avec l’attente et le fluage avant la saccade. Dans des expériences de papier sur papier, ce fluage gouvernait le mouvement à très faible vitesse ; il manque ici. Manquent aussi le son de la porte et, pour la rangée, la profondeur, la roche et les répliques."
+      },
+      "sweet": {
+        "why": "Dans la charnière, un axe tourne dans une douille. Ouvrez lentement : l’axe adhère un instant pendant que la porte avance, et elle se tend un peu, comme le ressort. Puis il se détache, saute à sa suite et adhère de nouveau. Beaucoup de petites saccades à la file, voilà le grincement que vous entendez. Ouvrez vite : l’axe ne rattrape plus le mouvement et ne peut plus adhérer, il glisse. L’huile aide autrement : elle retire à l’adhérence son avantage.",
+        "past": "La caisse montre encore ceci : entre 8 et 22 cm/s, au départ, ce n’est pas la vitesse seule qui décide, mais aussi ce qui s’est passé avant. Si elle saccade, elle peut continuer ; si elle glisse, elle continue de glisser. Un choc ou un changement brusque de vitesse peut la faire passer de l’un à l’autre.",
+        "fault": "Reliez soixante caisses en rang par des ressorts, accrochez-les toutes à une plaque qui avance lentement, et vous avez le modèle avec lequel R. Burridge et L. Knopoff ont imité les séismes en 1967. Chaque caisse obéit à la même règle simple, et pourtant presque aucune saccade ne ressemble à une autre : sur 400 séismes, 250 n’ont déplacé qu’une seule caisse, 16 au moins la moitié de la rangée. Les dix plus grands représentent 41 % de tout le mouvement.",
+        "quakes": "Dans la Terre aussi, les bords d’une faille adhèrent jusqu’à ce qu’ils se détachent, et là aussi les petits séismes sont bien plus fréquents que les grands. Dans la rangée, deux grands se sont suivis une fois après 0,23 unité d’avance, une autre seulement après 1,38. Le modèle ne prédit aucun séisme réel. Comment on trouve le lieu d’un séisme :"
+      },
+      "symbols": {
+        "m": "masse de la caisse",
+        "a": "accélération de la caisse",
+        "R": "frottement du tapis sur la caisse",
+        "k": "raideur du ressort",
+        "x": "allongement du ressort",
+        "w": "vitesse à laquelle la caisse glisse sur le tapis",
+        "N": "poids de la caisse, masse fois 9,81 m/s²",
+        "mus": "coefficient de frottement au repos",
+        "muk": "coefficient de frottement en glissement rapide, ici 0,3",
+        "s": "part de l’avantage de l’adhérence qui reste au détachement, ici 0,3",
+        "w0": "vitesse sur laquelle ce reste tombe à la moitié, ici 0,03 m/s",
+        "c": "résistance qui croît avec la vitesse, ici 1,5 kg/s",
+        "wstar": "vitesse du frottement minimal",
+        "u": "avance de la caisse numéro i",
+        "udd": "son accélération",
+        "D": "avance de la plaque",
+        "phi": "frottement qui baisse avec la vitesse ; au repos, 1 au plus",
+        "l2": "raideur des ressorts entre voisines, rapportée à celle du ressort vers la plaque, ici 4"
+      }
+    },
+    "checks": {
+      "cases": {
+        "creakingdoor": {
+          "limit": {
+            "title": "Au-dessus de 23 cm/s, les saccades cessent",
+            "setting": "Comme au départ : 60 N/m, 1 kg, frottement au repos 0,5.",
+            "reads": "F.-J. Elmer (université de Bâle) : au-dessus d’une vitesse critique, l’alternance d’adhérence et de glissement disparaît. On évite le grincement d’une porte en la bougeant plus vite.",
+            "why": "Compare la limite supérieure de la carte à la formule d’Elmer. C’est une approximation pour un faible amortissement ; calculé exactement, son frottement n’irait ici que jusqu’à 17,7 cm/s. Le frottement de la page tombe moins quand la caisse se détache, ce qui relève la limite à 22,3. La proximité avec 23,0 est donc en partie un hasard."
+          },
+          "hold": {
+            "title": "Elle se détache à 4,9 N",
+            "setting": "La même caisse sur un tapis à 2 cm/s seulement.",
+            "reads": "Elmer : quand la vitesse tend vers zéro, le plus grand allongement du ressort est la force d’adhérence divisée par la raideur.",
+            "why": "Vérifie que la caisse se détache juste quand le ressort tire plus fort que l’adhérence ne tient. Le tapis l’emporte encore un peu ensuite, d’où 4,91 N."
+          },
+          "oiled": {
+            "title": "Sans l’avantage de l’adhérence, pas de saccade",
+            "setting": "Frottement au repos 0,3, le même qu’en glissant ; le tapis avance à 5 cm/s.",
+            "reads": "Elmer : l’alternance d’adhérence et de glissement exige un frottement plus faible en glissant qu’au repos.",
+            "why": "Vérifie que les saccades viennent de la différence et non du calcul : sur 1000 relevés après le détachement, la caisse n’adhère jamais."
+          },
+          "least": {
+            "title": "Elle glisse durablement dès 7,8 cm/s",
+            "setting": "Comme au départ : 1 kg, frottement au repos 0,5.",
+            "reads": "Elmer : le glissement régulier n’est stable que si le frottement augmente avec la vitesse.",
+            "why": "Vérifie la limite entre le champ de gauche et celui du milieu de la carte.",
+            "step": "Le frottement augmente dès que la résistance c croît plus vite que ne se perd le reste de l’avantage. Celui-ci se perd avec la pente s·N·(μs − μk)/(w₀·(1 + w/w₀)²). Les deux sont égaux à 0,0785 m/s, trouvé ici par dichotomie."
+          },
+          "pace": {
+            "title": "La rangée suit la plaque",
+            "setting": "La rangée de 60 caisses pendant 400 séismes.",
+            "reads": "Mori et Kawamura : chaque bloc tient par un ressort à la plaque, qui se déplace.",
+            "why": "Vérifie les comptes de tous les séismes : si une saccade se perdait ou comptait double, la plaque et les caisses s’écarteraient. On trouve ici 1,03 ; 5 % n’importent pas, car les caisses sont tantôt plus, tantôt moins en retard.",
+            "step": "Aucun ressort vers la plaque ne s’allonge sans fin, car la caisse se détache avant. En moyenne, une caisse avance donc autant que la plaque : un rapport de 1."
+          }
+        }
+      },
+      "symbols": {
+        "creakingdoor_mus": "coefficient de frottement au repos",
+        "creakingdoor_muk": "coefficient de frottement en glissement rapide, ici 0,3",
+        "creakingdoor_N": "poids de la caisse, masse fois 9,81 m/s²",
+        "creakingdoor_c": "résistance qui croît avec la vitesse, ici 1,5 kg/s",
+        "creakingdoor_k": "raideur du ressort",
+        "creakingdoor_m": "masse de la caisse",
+        "creakingdoor_wstar": "vitesse du frottement minimal",
+        "creakingdoor_s": "part de l’avantage de l’adhérence qui reste au détachement, ici 0,3",
+        "creakingdoor_w0": "vitesse sur laquelle ce reste tombe à la moitié, ici 0,03 m/s",
+        "creakingdoor_D": "avance de la plaque",
+        "creakingdoor_vc": "vitesse au-dessus de laquelle les saccades cessent",
+        "creakingdoor_F": "traction à laquelle la caisse se détache",
+        "creakingdoor_n": "relevés où la caisse adhère, sur 1000",
+        "creakingdoor_ubar": "avance moyenne d’une caisse"
+      }
+    }
+  }
+}

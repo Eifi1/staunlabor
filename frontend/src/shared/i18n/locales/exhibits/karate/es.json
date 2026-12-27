@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "karate": {
+      "at": {
+        "board": "Una tabla de pino, de 29 cm de ancho y casi 2 cm de grueso, descansa sobre dos apoyos. Su veta corre a lo largo de los apoyos, no de uno a otro. Desde arriba, el canto de una mano baja hacia su centro.",
+        "you": "Usted decide a qué velocidad llega la mano, cuánto pesa y con qué fuerza sigue empujando el brazo. La tabla se dobla, y entonces se rompe o devuelve la mano.",
+        "no_guide": "Aquí se trata de la física del golpe. La página no es una guía, y sus cifras no dicen cuánto aguanta una mano."
+      },
+      "view_scene": "Una tabla sobre dos apoyos, vista de lado; encima, el canto de una mano",
+      "view_energy": "Tres barras: lo que trae la mano, lo que queda y lo que necesita la tabla",
+      "view_border": "Frontera entre aguantar y romperse, según la velocidad de la mano y el empuje del brazo",
+      "scene": {
+        "bent": "doblada {{mm}} mm",
+        "broken": "rota"
+      },
+      "play": {
+        "title": "Golpear",
+        "hint": "La imagen está en el momento de mayor flexión o de la rotura. El botón de inicio muestra el golpe desde el principio, 400 veces más lento.",
+        "enough": "Lo justo",
+        "grain": "Tabla",
+        "grains": {
+          "wide": "anillos anchos",
+          "narrow": "anillos estrechos",
+          "along": "girada"
+        },
+        "caption": "Todo recorrido hacia arriba o abajo está dibujado tres veces mayor que el ancho. Las líneas de la tabla son la veta; en la tabla girada van de apoyo a apoyo. La flecha es el empuje del brazo.",
+        "at": "Tiempo desde el contacto",
+        "at_hint": "Elige una imagen del golpe, en milésimas de segundo. Antes de cero la mano aún está en camino.",
+        "speed": "Velocidad de la mano",
+        "speed_hint": "A esta velocidad llega la mano a la tabla. Feld, McNair y Wilk calcularon en 1979 6,1 m/s para su madera; según ellos, también la alcanzan los principiantes.",
+        "push": "Empuje del brazo",
+        "push_hint": "Fuerza con la que el brazo sigue empujando desde el primer contacto, siempre igual. 100 N son el peso de unos 10 kg.",
+        "hand": "Masa de la mano",
+        "hand_hint": "Lo que acompaña el golpe como una sola pieza. 0,58 kg es un valor supuesto, tomado de un ejercicio en un foro de física; con parte del antebrazo sería más.",
+        "thick": "Grosor de la tabla",
+        "thick_hint": "El doble de grosor supone cuatro veces más fuerza hasta la rotura, pero la mitad de flexión.",
+        "span": "Distancia entre los apoyos",
+        "span_hint": "Más separados, la tabla se rompe con menos fuerza, pero antes se dobla más.",
+        "status": {
+          "still": "La mano reposa sobre la tabla, sin velocidad ni empuje: no pasa nada.",
+          "breaks": "La tabla se rompe tras {{ms}} ms, doblada {{mm}} mm.",
+          "holds": "La tabla aguanta: se dobla {{peak}} mm y solo se rompería a {{limit}} mm.",
+          "kept": "De la energía de la mano quedan {{there}} J tras el choque; la tabla necesita {{need}} J.",
+          "both": "Tras el choque y con el empuje hay {{there}} J hasta la rotura, {{push}} J de ellos del brazo; la tabla necesita {{need}} J.",
+          "pushed": "El brazo solo, aplicado de golpe, da {{there}} J hasta la rotura; la tabla necesita {{need}} J."
+        },
+        "tiles": "En cifras",
+        "least_tile": "Velocidad necesaria",
+        "least_note": "con el empuje elegido",
+        "least_push_tile": "Empuje necesario",
+        "least_push_note": "con la velocidad elegida",
+        "force_tile": "Fuerza de rotura",
+        "force_note": "aplicada despacio",
+        "stiff_tile": "Rigidez",
+        "board_tile": "Tabla que se mueve",
+        "board_note": "casi la mitad del tramo entre los apoyos",
+        "kept_tile": "Queda tras el choque",
+        "kept_note": "de la energía de la mano",
+        "after_tile": "Velocidad tras la rotura",
+        "after_note": "la tabla aguanta"
+      },
+      "energy": {
+        "carried": "La mano trae: {{joules}} J",
+        "kept": "Quedan tras el choque: {{joules}} J",
+        "kept_pushed": "Tras el choque, con el empuje: {{joules}} J",
+        "stored": "La tabla necesita: {{joules}} J",
+        "caption": "Tres energías a la misma escala. En pálido, lo que cuesta el choque; en el color de la flecha, lo que el brazo puede añadir hasta la rotura. Si la barra central llega a la marca discontinua, la tabla se rompe."
+      },
+      "border": {
+        "holds": "aguanta",
+        "breaks": "se rompe",
+        "push": "Empuje del brazo (N)",
+        "speed": "Velocidad de la mano (m/s)",
+        "caption": "La tabla del comienzo de la página y una mano de 0,58 kg. Bajo la línea la tabla aguanta, por encima se rompe. Los puntos: solo velocidad, solo empuje."
+      },
+      "sweet": {
+        "fast": "La energía es fuerza por distancia, y aquí la distancia es mínima: a los 4,9 mm la tabla está rota. Por eso la mano tiene que traer ya la energía. Está en la velocidad, y al cuadrado: el doble de rápido es cuatro veces más. En este modelo bastan 3,65 m/s.",
+        "push": "Si el brazo sigue empujando con 100 N, en esos 4,9 mm solo se añaden 0,49 J; eso ahorra 0,39 m/s. Sin nada de velocidad tendrían que caer de golpe 500 N sobre la tabla, el peso de 51 kg. Aplicados despacio, harían falta incluso 1000 N.",
+        "hand": "¿Y la mano? El hueso es muy resistente: según Feld, McNair y Wilk, es cincuenta veces más difícil de romper que el hormigón. En este modelo, la tabla doblada del comienzo empuja como mucho con 1000 N y entonces se parte. El duro primer instante del contacto puede ser más y no está calculado. Pero si la tabla aguanta, devuelve la mano.",
+        "to_tablecloth": "También allí decide lo poco que dura:"
+      },
+      "model": {
+        "board_intro": "Una tabla sobre dos apoyos, cargada en el centro, se comprime por arriba y se estira por abajo. Se desgarra por abajo en cuanto la tensión alcanza allí la resistencia de la madera. Hasta entonces se dobla como un muelle: doble fuerza, doble flexión.",
+        "board": "A la izquierda, la fuerza con que se rompe la tabla; a la derecha, cuánto está doblada entonces. Ambas resultan de la resistencia, la rigidez y las medidas de la tabla.",
+        "wood": "Los números vienen de un ensayo en Australia (Ackland y Paterson, 2006): tablas de pino radiata, apretadas despacio hasta romperse. Leído en su diagrama, una tabla de anillos anchos se rompió a 1000 N y 4,9 mm, otra de anillos estrechos a 2000 N y 7,5 mm. El diagrama está rotulado como carga en el borde. Pero la curva de los anillos anchos solo encaja con el valor del centro en la tabla del estudio, y así la tomamos. También la tabla de anillos estrechos la trata el modelo como apretada en el centro. Girada, con las fibras de apoyo a apoyo, una necesitó 10,4 kN. Esas tablas varían mucho: en dos grupos de tres, las fuerzas diferían en un cuarto y un tercio.",
+        "stored": "Este es el trabajo guardado en la tabla doblada justo antes de romperse: la mitad de la fuerza por la distancia, pues la fuerza crece con la flexión. Aquí 2,45 J, con anillos estrechos 7,5 J, girada 11,7 J.",
+        "knock_intro": "Al golpear, la mano tiene que arrastrar primero la tabla en reposo. El impulso se conserva, pero parte de la energía se pierde, como cuando dos bolas de masilla se pegan.",
+        "knock": "Arriba, el impulso antes y después del choque. Abajo, la masa de la tabla que acompaña en el centro: los extremos junto a los apoyos apenas se mueven, así que del tramo intermedio solo cuentan 17/35.",
+        "knock_numbers": "Entre los apoyos hay 0,69 kg de tabla, de los que cuentan 0,33 kg. Una mano de 0,58 kg conserva así el 63 % de su energía; cuanto más pesada la tabla frente a la mano, menos queda.",
+        "balance": "La tabla se rompe si la energía de la mano tras el choque, junto con el trabajo del brazo hasta la rotura, llega al menos a la energía de la tabla doblada.",
+        "real": "Un golpe real necesita más, pues aquí la mano es un bloque duro. Una de verdad cede y absorbe energía ella misma. Feld, McNair y Wilk obtuvieron en 1979 6,1 m/s para su madera y 10,6 m/s para el hormigón. Y eso que el hormigón se rompe con solo 1 mm de flexión, entre 2500 y 3000 N: doblado guarda apenas de 1,25 a 1,5 J, su madera 2,5 J. El trabajo de flexión por sí solo no explica, pues, la velocidad necesaria.",
+        "to_girder": "Por qué importa tanto el grosor:"
+      },
+      "computed": {
+        "intro": "Desde el choque, la mano y el centro de la tabla oscilan juntos sobre la tabla, que hace de muelle, y el brazo sigue empujando por igual.",
+        "swing": "Una oscilación con carga fija: el empuje del brazo impulsa y la tabla frena, tanto más cuanto más doblada está. Empieza en cero con la velocidad tras el choque.",
+        "solved": "La solución es una curva sinusoidal desplazada; no hacen falta pasos. Si su punto más bajo llega a la flexión de rotura, la tabla se rompe: a 5 m/s tras 1,7 ms, y la mano sigue a 2,2 m/s. A 3 m/s la flexión máxima llega tras 3,3 ms, y aguanta.",
+        "left_out": "Se han dejado fuera: la mano blanda, la dureza del primer instante, los extremos salientes de la tabla, su peso y que la madera resiste un golpe rápido de otro modo que una presión lenta. La densidad, 480 kg/m³, y la rigidez a lo largo de las fibras son del Wood Handbook del Forest Products Laboratory. Tras la rotura, la mano aquí simplemente sigue."
+      },
+      "symbols": {
+        "F": "fuerza con la que se rompe la tabla",
+        "D": "flexión en el centro al romperse",
+        "sigma": "resistencia: la tensión a la que se desgarra la madera",
+        "b": "ancho de la tabla, 0,29 m",
+        "d": "grosor de la tabla",
+        "L": "distancia entre los apoyos",
+        "U": "energía en la tabla doblada al romperse",
+        "m": "masa de la mano",
+        "v": "velocidad de la mano al golpear",
+        "M": "masa de la tabla que acompaña en el centro",
+        "rho": "densidad de la madera, 480 kg/m³",
+        "P": "empuje del brazo",
+        "E": "rigidez de la madera (módulo de elasticidad)",
+        "u": "velocidad común justo tras el choque",
+        "x": "flexión en el centro; con dos puntos, su aceleración",
+        "k": "rigidez de la tabla como muelle"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "karate_F": "fuerza con la que se rompe la tabla",
+        "karate_D": "flexión en el centro al romperse",
+        "karate_sigma": "resistencia: la tensión a la que se desgarra la madera",
+        "karate_b": "ancho de la tabla, 0,29 m",
+        "karate_d": "grosor de la tabla",
+        "karate_L": "distancia entre los apoyos",
+        "karate_U": "energía en la tabla doblada al romperse",
+        "karate_m": "masa de la mano",
+        "karate_v": "velocidad de la mano al golpear",
+        "karate_M": "masa de la tabla que acompaña en el centro",
+        "karate_rho": "densidad de la madera, 480 kg/m³",
+        "karate_P": "empuje del brazo",
+        "karate_Q": "energía que cuesta el choque",
+        "karate_s": "lugar en la tabla, 0 en un apoyo, 1/2 en el centro"
+      },
+      "cases": {
+        "karate": {
+          "centre": {
+            "title": "977 N en el centro",
+            "setting": "Todo como al abrir la página.",
+            "reads": "En el ensayo australiano, una tabla de anillos anchos, apretada en el centro, se rompió a 977 N.",
+            "why": "Comprueba la fuerza leída en el diagrama del mismo ensayo con su tabla. Se admite un 3 %. El diagrama indica el borde como lugar, pero su curva solo encaja con este valor del centro: tres tablas apretadas en el borde necesitaron 1319 N de media. Es una sola tabla."
+          },
+          "work": {
+            "title": "2,5 J hasta la rotura",
+            "setting": "Todo como al abrir la página.",
+            "reads": "La madera de Feld, McNair y Wilk se rompió tras una flexión de cerca de 1 cm a 500 N.",
+            "why": "Comprueba si dos maderas medidas por separado necesitan un trabajo parecido. Se admite un 5 %; que coincidan tanto es también suerte, pues la tabla de anillos estrechos ya necesita el triple."
+          },
+          "thick": {
+            "title": "25 mm en vez de 19 mm",
+            "setting": "Tabla de anillos estrechos, de 25 mm de grosor; lo demás, como al principio.",
+            "reads": "La tensión de rotura de una tabla doblada sobre dos apoyos es 3FL/(2bd²).",
+            "why": "Comprueba cómo crece la fuerza de rotura con el grosor.",
+            "step": "La misma madera, la misma tensión: la fuerza crece con el cuadrado del grosor. De 2000 N con 19 mm se pasa a 2000 N por (25/19)², es decir, 3463 N."
+          },
+          "knock": {
+            "title": "Lo que cuesta el choque",
+            "setting": "Velocidad de la mano 6,1 m/s; lo demás, como al principio.",
+            "reads": "Si dos cuerpos quedan unidos en un choque, pierden ½·m·M/(m + M) por el cuadrado de su velocidad relativa.",
+            "why": "Comprueba la pérdida en el choque y la masa de la tabla que cuenta en él.",
+            "step": "La tabla se divide en tiras estrechas. Cada una cuenta con el cuadrado de su parte de la flexión central, en total 0,334 kg. Así la mano pierde 3,94 de 10,79 J."
+          },
+          "least": {
+            "title": "La velocidad mínima",
+            "setting": "Todo como al abrir la página.",
+            "reads": "Una práctica universitaria trata la tabla como un muelle y calcula la velocidad mínima del puño con la conservación de la energía.",
+            "why": "Comprueba la velocidad necesaria que muestra la página, con la pérdida en el choque.",
+            "step": "Lo que queda tras el choque debe igualar la energía de la tabla doblada, 2,45 J. Despejando la velocidad, son 3,65 m/s."
+          },
+          "press": {
+            "title": "Solo empujando",
+            "setting": "Velocidad de la mano cero, empuje del brazo 500 N; lo demás, como al principio.",
+            "reads": "Hasta la rotura la tabla se dobla como un muelle: la fuerza crece de manera uniforme con la flexión.",
+            "why": "Comprueba el caso sin velocidad: ¿cuánta fuerza tiene que cargar de golpe la tabla?",
+            "step": "Una fuerza constante realiza en la distancia D el trabajo P·D; la tabla absorbe ½·F·D. Igualando, P es la mitad de la fuerza de rotura, 500 N."
+          }
+        }
+      }
+    }
+  }
+}

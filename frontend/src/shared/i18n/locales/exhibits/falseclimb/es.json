@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "falseclimb": {
+      "at": {
+        "dark": "Noche, nubes, ningún horizonte: un avión vuela nivelado y acelera. A quien va dentro sin ver nada, le parece que el morro sube.",
+        "ear": "En el oído interno hay unas piedrecitas sobre finos pelos: los otolitos. Si echa la cabeza hacia atrás, se deslizan hacia atrás. Si le aceleran, también se quedan atrás.",
+        "you": "El avión de la izquierda muestra lo que es; el de la derecha, lo que se siente. Compare los cuatro vuelos y deje ver el horizonte."
+      },
+      "play": {
+        "title": "Un empuje a oscuras",
+        "hint": "Inicie el vuelo o elija otro: tras cada cambio, la imagen queda al final del empuje.",
+        "caption": "A la izquierda, lo real; a la derecha, lo sentido. El peso y la inercia forman juntos un solo tirón, y el cerebro toma poco a poco su dirección por «abajo».",
+        "chart_caption": "El morro a lo largo del tiempo: la sensación sigue al tirón con retraso y se desvanece tras el empuje.",
+        "flight": "Vuelo",
+        "flights": {
+          "level": "Nivelado, más rápido",
+          "climb": "Sube uniforme",
+          "dive": "Baja, más rápido",
+          "brake": "Nivelado, más lento"
+        },
+        "view": "Visión",
+        "views": {
+          "none": "Nada a la vista",
+          "horizon": "Horizonte a la vista"
+        },
+        "accel": "Aceleración",
+        "accel_hint": "En la dirección del morro. Por debajo de cero, el avión frena.",
+        "pitch": "Morro sobre el horizonte",
+        "pitch_hint": "La posición real. No cambia durante el vuelo.",
+        "push": "Duración del empuje",
+        "tau": "Retraso de la sensación",
+        "tau_hint": "Tras este tiempo se siente el 63 % de la inclinación. Se midieron unos 2 s; en experimentos más antiguos, más.",
+        "status": {
+          "faster": "Tras {{s}} s de empuje, el morro se siente a {{felt}}°; en realidad está a {{real}}°.",
+          "slower": "Tras {{s}} s de frenado, el morro se siente a {{felt}}°; en realidad está a {{real}}°.",
+          "steady": "La velocidad no cambia: el morro está a {{real}}° y así se siente.",
+          "seen": "El horizonte está a la vista: deciden los ojos, y el morro se siente donde está, a {{real}}°.",
+          "none": "En un estudio en vuelo, la ilusión solo aparecía por encima de 0,2 m/s².",
+          "some": "Con un cambio tan débil, en un estudio en vuelo no todos notaron una inclinación.",
+          "all": "Con un cambio tan fuerte, en un estudio en vuelo todos notaron una inclinación."
+        },
+        "vector_tile": "Inclinación según el tirón",
+        "felt_tile": "Sentida al final del empuje",
+        "fades_tile": "Tiempo hasta que la sensación acierta en 1°",
+        "strength_tile": "Fuerza del tirón",
+        "surplus_tile": "Exceso de empuje por kilogramo",
+        "climb_tile": "Subida uniforme con él",
+        "gained_tile": "Velocidad ganada"
+      },
+      "view_scene": "Dos aviones de lado: a la izquierda, su posición real; a la derecha, la que se siente; con el peso, la inercia y ambos juntos como flechas",
+      "view_chart": "Gráfico: la inclinación del morro en el tiempo, real, según el tirón y sentida",
+      "view_push": "Gráfico: el mismo exceso de empuje con cada inclinación del morro, real y sentida",
+      "scene": {
+        "real": "Real",
+        "felt": "Sentido",
+        "nose": "Morro {{deg}}°",
+        "weight": "Peso",
+        "inertia": "Inercia",
+        "sum": "Juntos: el tirón en el oído"
+      },
+      "chart": {
+        "real": "real",
+        "pull": "según el tirón",
+        "felt": "sentido",
+        "settled": "sentido al cabo de un rato",
+        "axis_time": "Tiempo, s",
+        "axis_nose": "Morro sobre el horizonte, °",
+        "dive": "descenso",
+        "level": "nivelado",
+        "climb": "subida"
+      },
+      "sweet": {
+        "ear": "El oído interno mide el peso y la inercia solo juntos, y de una única dirección no se puede deducir si uno está inclinado o acelerado. Por eso, sin nada a la vista, la sensación de arriba y abajo no es fiable.",
+        "surplus": "Lo que el empuje supera a la resistencia del aire hace el avión más rápido o lo eleva. En la dirección del morro, el oído siente justo ese exceso, no en qué se emplea.",
+        "same": "Con un exceso de 2 m/s², el vuelo nivelado que acelera se siente como 11,5°. En la subida uniforme, el morro está de verdad a 11,8°. Y quien vuela 10° hacia abajo acelerando a 3,7 m/s² siente 11,7° hacia arriba.",
+        "caption": "El mismo exceso de 2 m/s² con cada inclinación del morro: la sensación apenas cambia. Donde las líneas se cruzan, la velocidad no cambia y la sensación acierta.",
+        "trap": "Ahí está la trampa: quien baja el morro porque parece demasiado alto gana velocidad, y en este modelo después sigue pareciendo igual de alto. El horizonte artificial de la cabina muestra la posición real. Una persona real siente además cómo gira el avión; eso falta aquí."
+      },
+      "model": {
+        "intro": "En el avión actúan dos cosas sobre las piedrecitas: el peso hacia abajo y, mientras acelera, la inercia hacia atrás. Juntas tiran en diagonal, hacia abajo y atrás. El cerebro toma esa dirección por «abajo», así que el suelo parece inclinado hacia atrás y el morro levantado.",
+        "pull": "Así de alto está el morro si el tirón apunta hacia «abajo»: arriba en la fracción, lo que tira a lo largo; debajo, lo que tira hacia el suelo.",
+        "pull_numbers": "En vuelo nivelado con 2 m/s² son 11,5°; al frenar con 2,8 m/s², 15,9° hacia abajo. Con 40 m/s², como en ensayos que imitan el lanzamiento con catapulta, el tirón se inclina 76°.",
+        "strength": "En vuelo horizontal, el tirón es además más fuerte que el peso solo. Al acelerar con el morro bajado puede ser más débil: con 2 m/s² y 10° hacia abajo, 0,985 g.",
+        "strength_numbers": "Solo la fuerza delataría la diferencia con una inclinación real: con 2 m/s², 1,02 g en vez de 1 g.",
+        "people": "El modelo hace sentir toda la inclinación. En un experimento con centrífuga eso se cumplió en promedio: el tirón estaba inclinado 22,5° y se sintió más o menos lo mismo, con una dispersión de unos 8°. En otro, con 30°, fueron solo 12,4° y 14,5° (Eriksson et al., 2008).",
+        "accident": "El 23 de febrero de 2019, un avión de carga de Atlas Air se estrelló en la bahía de Trinity, en Texas; murieron tres personas. La autoridad de investigación NTSB concluyó que el copiloto probablemente sufrió esta ilusión cuando el avión aceleró de forma inesperada. Un cálculo posterior con los datos del vuelo también halló la ilusión, pero no pudo explicar con ella el primer empuje hacia abajo (Groen et al., 2022)."
+      },
+      "computed": {
+        "system": "La posición del morro queda fija; solo se calcula la inclinación falsa que se siente además. Su meta es la diferencia entre el tirón y la posición real; tras el empuje es cero.",
+        "lag": "La inclinación sentida persigue su meta, tanto más rápido cuanto más lejos está.",
+        "solved": "Mientras dura el empuje, la solución se escribe sin pasos; después, la inclinación se desvanece del mismo modo.",
+        "numbers": "Al inicio de esta página, con 2 m/s² y 2 s de retraso, se sienten 7,3° a los 2 s y 11,4° a los 10 s. 4,9 s después del empuje es menos de 1°. Los 2 s vienen de una centrífuga y de una inclinación lateral; experimentos más antiguos hallaron tiempos más largos.",
+        "left_out": "Se omiten los canales semicirculares, que sienten los giros, la presión del asiento, lo que sabe el piloto y las trayectorias curvas. Quien baja el morro deprisa se vuelve más ligero mientras tanto, y el tirón se inclina aún más hacia atrás. Que el horizonte anule del todo la ilusión es una simplificación.",
+        "sinking": "El mismo oído también se engaña hacia arriba y hacia abajo:"
+      },
+      "symbols": {
+        "psi": "inclinación del morro si el tirón apuntara hacia abajo",
+        "a": "aceleración en la dirección del morro",
+        "g": "aceleración de la gravedad",
+        "theta": "inclinación real del morro sobre el horizonte",
+        "f": "fuerza del tirón por kilogramo",
+        "s": "exceso de empuje por kilogramo",
+        "tau": "retraso de la sensación",
+        "lambda": "inclinación falsa que se siente",
+        "whole": "su meta mientras dura el empuje",
+        "t": "tiempo desde el inicio del empuje"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "falseclimb_psi": "inclinación del morro si el tirón apuntara hacia abajo",
+        "falseclimb_a": "aceleración en la dirección del morro",
+        "falseclimb_g": "aceleración de la gravedad",
+        "falseclimb_theta": "inclinación real del morro sobre el horizonte",
+        "falseclimb_f": "fuerza del tirón por kilogramo",
+        "falseclimb_s": "exceso de empuje por kilogramo",
+        "falseclimb_tau": "retraso de la sensación",
+        "falseclimb_lambda": "inclinación falsa que se siente"
+      },
+      "cases": {
+        "falseclimb": {
+          "centrifuge": {
+            "title": "22,5° en la centrífuga",
+            "setting": "Nivelado, 4,1 m/s².",
+            "reads": "La inclinación del tirón que Groen y otros dan para esta aceleración.",
+            "why": "Comprueba la inclinación del tirón con un experimento. La fuente redondea ambos números."
+          },
+          "half_g": {
+            "title": "27° con medio g",
+            "setting": "Nivelado, 4,9 m/s².",
+            "reads": "La inclinación de un experimento con cuatro astronautas, redondeada a un grado.",
+            "why": "Comprueba la misma inclinación con una segunda fuente. Lo que sintieron los cuatro fue menos, 20°."
+          },
+          "climb": {
+            "title": "Subir y acelerar: 21,0°",
+            "setting": "Morro 10° arriba, 2 m/s².",
+            "reads": "La fórmula de un módulo didáctico de la Hong Kong Polytechnic University.",
+            "why": "Comprueba el tirón cuando el avión sube y acelera a la vez."
+          },
+          "strength": {
+            "title": "El tirón con 1,055 g",
+            "setting": "Morro 10° arriba, 2 m/s².",
+            "reads": "La fórmula de la fuerza del mismo módulo didáctico.",
+            "why": "Comprueba con qué fuerza tiran juntos el peso y la inercia."
+          },
+          "delay": {
+            "title": "A los 2 s se sienten 7,29°",
+            "setting": "Nivelado, 2 m/s², el empuje dura 2 s.",
+            "reads": "La ecuación del retraso del módulo didáctico, con el tiempo que midieron Correia Grácio y otros.",
+            "why": "Comprueba cómo la sensación sigue al tirón.",
+            "step": "Con una meta fija, tras el tiempo t falta aún la parte e elevado a menos t entre τ. Tras un τ está 1 − 1/e de la inclinación: el 63,2 %."
+          },
+          "dive": {
+            "title": "En descenso, 11,7° hacia arriba",
+            "setting": "Morro 10° bajo el horizonte, 3,7 m/s².",
+            "reads": "El peso y la inercia, sumados en la cabina.",
+            "why": "Comprueba que el mismo exceso se siente casi igual en descenso que en vuelo nivelado.",
+            "step": "De los 3,7 m/s², el peso aporta 1,7, que no se sienten. A lo largo queda el exceso de 2 m/s²; hacia el suelo, g · cos 10°."
+          }
+        }
+      }
+    }
+  }
+}

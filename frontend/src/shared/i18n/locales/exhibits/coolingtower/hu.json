@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "coolingtower": {
+      "at": {
+        "station": "Egy atomerőmű reaktora 280 °C-os gőzt fejleszt, a gőz pedig generátoros turbinát forgat. Utána le kell hűteni, hogy újra víz legyen belőle, és kezdhesse elölről.",
+        "set": "A széles sáv a hő. Állítsa be, milyen forró a gőz és milyen hideg a hűtővíz, és nézze meg, mennyi lesz belőle áram, és mennyi megy a levegőbe vagy a folyóba. Az oldal nagyjából a svájci Gösgen atomerőmű számaival indul."
+      },
+      "view_flow": {
+        "tower": "A hő sávja kettéválik: fent az áram, lent a hulladékhő a hűtőtorony felé",
+        "river": "A hő sávja kettéválik: fent az áram, lent a hulladékhő a folyóba"
+      },
+      "view_chart": "A Carnot-határ a gőz hőmérséklete szerint, három valódi erőművel és az Ön beállításával",
+      "scene": {
+        "electricity": "Áram: {{power}} ({{percent}})",
+        "heat": "{{power}} hő, {{hot}}",
+        "limit": "legfeljebb {{percent}}",
+        "waste": "Hulladékhő: {{power}} ({{percent}})",
+        "evaporates": "Elpárolgó víz: {{litres}} liter másodpercenként",
+        "warms": "A folyó felmelegszik: {{warmer}}"
+      },
+      "chart": {
+        "up": "Áram, a hő %-ában",
+        "along": "Gőz, °C",
+        "nuclear": "Gösgen",
+        "coal": "West Thurrock",
+        "geothermal": "Larderello"
+      },
+      "play": {
+        "title": "Hová megy a hő?",
+        "hint": "Válasszon erőművet, vagy állítsa be maga a gőzt és a hűtővizet. Aztán próbáljon ki egy tökéletes gépet.",
+        "perfect": "Tökéletes gép",
+        "warmer": "Hűtővíz +10 °C",
+        "caption": "A hő balról érkezik; fent távozik az áram, lent mindaz, amit el kell hűteni. Szaggatottan: legfeljebb ennyit alakíthatna árammá egy tökéletes gép. A torony és a folyó nem méretarányos.",
+        "plant": "Erőmű",
+        "plant_nuclear": "Atom",
+        "plant_coal": "Szén",
+        "plant_geothermal": "Földhő",
+        "cooling": "A hűtés módja",
+        "cooling_tower": "Hűtőtorony",
+        "cooling_river": "Folyó",
+        "hot": "Gőz",
+        "hot_hint": "Ilyen forrón ér a gőz a turbinához: az atomerőműben 280 °C, a szénerőműben 565 °C. A modell úgy számol, mintha az összes hő ezen a hőmérsékleten érkezne.",
+        "cold": "Hűtővíz",
+        "cold_hint": "Ilyen meleg a gőzt hűtő víz. Minél melegebb, annál kevesebb az áram.",
+        "share": "A gép jósága",
+        "share_hint": "A Carnot-határ mekkora részét éri el a gép. A 100 % azt jelentené: súrlódás és minden más veszteség nélkül. Az itteni három erőmű 49–72 %-ot ér el.",
+        "heat": "Hő",
+        "river": "A folyó vízhozama",
+        "river_hint": "Az Aare Beznaunál átlagosan 565 m³/s vizet visz, és évi 347 napon legalább 265-öt. A számítás a teljes elkeveredés utánra szól. Svájcban a hűtővíz egy folyót főszabályként legfeljebb 3 °C-kal melegíthet, pisztrángos vizeket 1,5 °C-kal.",
+        "efficiency": "Hatásfok",
+        "limit": "Carnot-határ",
+        "electric": "Áram",
+        "waste": "Hulladékhő",
+        "litres": "Elpárolgó víz",
+        "per_kwh": "Víz kilowattóránként",
+        "warming": "A folyó melegedése",
+        "status": {
+          "tower": "{{heat}} hőből {{power}} áram lesz, {{waste}} a hűtőtornyon át a levegőbe megy.",
+          "river": "{{heat}} hőből {{power}} áram lesz, {{waste}} a folyóba megy; a felmelegedés {{warmer}}.",
+          "real": "Még egy tökéletes gépnek is le kellene adnia ennyit: {{least}}.",
+          "perfect": "Ezeken a hőmérsékleteken kevesebb hulladékhő nem lehetséges."
+        }
+      },
+      "model": {
+        "intro": "A turbina abból él, hogy a hő a melegtől a hideg felé áramlik, ahogy a malomkerék abból, hogy a víz lefelé folyik. Sadi Carnot 1824-ben rájött, hogy már a két hőmérséklet is határt szab, bárhogyan építik is a gépet.",
+        "limit": "A hőnek legfeljebb ekkora része lesz árammá. A hőmérsékletek az abszolút nulla foktól, −273,15 °C-tól számítanak. 280 és 22 °C-nál ez 47 %, különbség nélkül pedig semmi.",
+        "why": "Az ok az entrópia. A hővel együtt áramlik a gépbe, és nem lehet megsemmisíteni: hővel kell távoznia. Minél hidegebb van odakint, annál kevesebb hő elég ehhez, de egészen nélküle soha nem megy. 280-ról 22 °C-ra ez még mindig 53 %.",
+        "power": "Egy valódi gép a határnak csak egy részét éri el. A modellben ezt egyetlen szám fejezi ki, a jóság: Gösgennél 72 %.",
+        "waste": "Energia nem vész el: ami nem lesz árammá, azt hőként kell elhűteni.",
+        "combined": "Nem mindenütt több a felénél. A legjobb, gáz- és gőzturbinás gázerőművek mintegy 64 %-ot alakítanak árammá: a gázuk sokkal forróbb, és az első turbina hulladékhője hajtja a másodikat. A víz, a szél és a napelem árama nem ilyen hőerőgépből jön."
+      },
+      "computed": {
+        "intro": "A számítás egyenletesen működő erőműre szól; idővel semmi nem változik. A hulladékhőből következik, mit tesz a vízzel.",
+        "tower": "A toronyban a meleg víz a levegőn át csorog le, és kis része elpárolog. Az oldal azt feltételezi, hogy a hulladékhő 77 %-a így távozik, egy 10 °C-os levegőre szóló ökölszabály szerint; a többi a levegőt melegíti. Ez induláskor 628 liter másodpercenként. Gösgenről 400–700 litert írnak.",
+        "river": "Torony nélkül az összes hulladékhő a folyó vizét melegíti: induláskor az átlagos Aarét 0,84 °C-kal, 265 m³/s-os kisvíznél 1,8 °C-kal.",
+        "plants": "Gösgenből származik a 280 °C-os gőz, a 22 °C-os hűtővíz és a 3002 MW hőből nyert 1010 MW áram. A szénerőmű az angliai West Thurrock, amely 36 %-ot ért el, a földhős az olaszországi Larderello 16 %-kal. A jóságot ezekből a mért értékekből számoltuk; a modell nem jósolja meg.",
+        "left_out": "Kimaradt: hogy a gőz a hő egy részét már alacsonyabb hőmérsékleten veszi fel, és a hűtővíznél kissé melegebben csapódik le; a szénerőmű füstjének hője; az időjárás; a cseppek és a víz, amelyet egy torony ezen felül veszít; és hogy a folyó a hőjét visszaadja a levegőnek."
+      },
+      "sweet": {
+        "answer": "Egy hőerőműnek azért kell hűtés, mert a gépe csak hideg oldallal működik. A hő nagy részének oda kell elfolynia: 280 °C-os gőzzel és 22 °C-os hűtővízzel még egy tökéletes gép is 53 %-ot leadna. Csak 317 °C-os gőzzel érné el a felét. A hűtőtorony ezt a hőt a levegőbe viszi.",
+        "caption": "Vonal: a Carnot-határ az Ön hűtővizével. A fölötte lévő területet minden gépnek le kell adnia. Pontok: három valódi erőmű, az olasznál a hideg oldal 80 °C-os. Gyűrű: az Ön beállítása.",
+        "tower": "Folyóval is menne. Beznaunak nincs hűtőtornya: másodpercenként mintegy 40 000 liter Aare-víz hűti a két blokkot, és 9–10 °C-kal melegebben folyik vissza. 1971-ben a svájci kormány az új atomerőműveknél megtiltotta ezt a hűtést, ezért kapott Gösgen és Leibstadt tornyot. A toronynak sokkal kevesebb folyóvíz kell, egy része viszont elpárolog.",
+        "houses": "És ha a hulladékhővel házakat fűtenénk? Gösgenben a hűtővíz 36 °C-on lép ki; a beznaui távhőhálózatnak nyáron 80, télen 125 °C kell. Aki ilyen forrón ágaztatja le a hőt, áramról mond le: a modellben, az induló számokkal, 100 egység hőért {{summer}}–{{winter}} egységről. Beznauról 13-nál kevesebbet írnak.",
+        "price": "Ennyi áramba kerül minden forróbban elvezetett egység hő: a gép még egészen a hideg hűtővízig hasznosíthatta volna.",
+        "links": "Egy hőerőgép, amelyet nézni lehet, és egy, amely visszafelé jár:"
+      },
+      "symbols": {
+        "limit": "a Carnot-határ: a hő legnagyobb része, amely árammá válhat",
+        "Tc": "a hűtővíz abszolút hőmérséklete",
+        "Th": "a gőz abszolút hőmérséklete",
+        "P": "az erőmű által adott áram",
+        "Q": "a reaktor vagy a tűz által adott hő",
+        "x": "a hulladékhő vizet párologtató része, 0,77",
+        "L": "a hő, amelyet egy kilogramm víz párolgáskor magával visz",
+        "dT": "ennyivel melegszik a víz",
+        "rhoc": "a hő, amely egy köbméter vizet egy fokkal melegít",
+        "V": "a másodpercenként átfolyó víz",
+        "g": "a gép jósága: a határ mekkora részét éri el",
+        "Qc": "az elhűtendő hulladékhő",
+        "m": "a másodpercenként elpárolgó víz",
+        "v": "az egységnyi hőért feladott áram",
+        "Ts": "az abszolút hőmérséklet, amelyen a hőt elvezetik"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingtower_limit": "a Carnot-határ: a hő legnagyobb része, amely árammá válhat",
+        "coolingtower_Tc": "a hűtővíz abszolút hőmérséklete",
+        "coolingtower_Th": "a gőz abszolút hőmérséklete",
+        "coolingtower_P": "az erőmű által adott áram",
+        "coolingtower_Q": "a reaktor vagy a tűz által adott hő",
+        "coolingtower_x": "a hulladékhő vizet párologtató része, 0,77",
+        "coolingtower_L": "a hő, amelyet egy kilogramm víz párolgáskor magával visz",
+        "coolingtower_dT": "ennyivel melegszik a víz",
+        "coolingtower_rhoc": "a hő, amely egy köbméter vizet egy fokkal melegít",
+        "coolingtower_V": "a másodpercenként átfolyó víz",
+        "coolingtower_w": "az egységnyi áramra jutó elpárolgó víz"
+      },
+      "cases": {
+        "coolingtower": {
+          "coal": {
+            "title": "Egy szénerőmű Carnot-határa: 64 %",
+            "setting": "West Thurrock, Anglia: gőz 565 °C, hűtővíz 25 °C.",
+            "reads": "A Carnot-határ.",
+            "why": "A határt egy tankönyvre visszamenő táblázaton ellenőrzi. Az két jegyet ad; az oldal 64,4 %-ot számol."
+          },
+          "beznau": {
+            "title": "Beznau hűtővize: 9–10 °C-kal melegebb",
+            "setting": "Két blokk, együtt 2260 MW hő és 730 MW áram, másodpercenként 40 m³ Aare-vízzel hűtve.",
+            "reads": "Mennyivel melegszik a víz.",
+            "why": "A hulladékhőt egy valódi folyón ellenőrzi. A jelentés 9–10 °C-ot ad, az oldal 9,15-öt számol; a vízmennyiség kerekített. Csak az erőművön átfolyó vízről van szó, nem az egész folyóról."
+          },
+          "loop": {
+            "title": "A gösgeni hűtőtorony vize: 1849 MW",
+            "setting": "3002 MW hő és 1010 MW áram, hűtőtorony.",
+            "reads": "A hulladékhő.",
+            "why": "Két utat hasonlít össze ugyanahhoz a hőhöz. A hűtővíz az áram után megmaradó hő 93 %-át viszi.",
+            "step": "A körben másodpercenként 31,6 m³ folyik. 22 °C-on érkezik és 36 °C-on távozik, vagyis 14 °C-kal melegebben. Egy köbméter fokonként 4,18 MJ-t vesz fel: 31,6 · 14 · 4,18 = 1849 MW. Az oldal 3002 − 1010 = 1992 MW-ot számol."
+          },
+          "water": {
+            "title": "Egy kilowattóra vize: 2,54 kg",
+            "setting": "Gösgen 3002 MW hővel és 1010 MW árammal, hűtőtorony.",
+            "reads": "A kilowattóránként elpárolgó víz.",
+            "why": "Hűtőtornyos amerikai atomerőművek vízfogyasztásával hasonlít össze: középen 672 gallon megawattóránként, a becslések 2,2 és 3,2 kg között vannak kilowattóránként. Az oldal 2,24-et ad."
+          },
+          "half": {
+            "title": "A fele csak 317 °C-on",
+            "setting": "Gőz 317,15 °C, hűtővíz 22 °C, tökéletes gép.",
+            "reads": "A hatásfok.",
+            "why": "A határt egy fejben is kiszámolható eseten ellenőrzi.",
+            "step": "22 °C az abszolút nulla fok fölött 295,15 K. Ennek kétszerese 590,30 K, vagyis 317,15 °C. Ha a gőz az abszolút nullától számítva kétszer olyan meleg, mint a hűtővíz, akkor 1 − 1/2 = 1/2 marad."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "rollingshutter": {
+      "view_film": "Un’immagine del filmato: un paesaggio percorso da strisce scure orizzontali",
+      "view_time": "La luce nel tempo come fasce chiare e, di sbieco sopra di esse, quando è aperta ogni riga della fotocamera; a destra, quanto diventano chiare le righe",
+      "view_trick": "Quanta luce manca alla striscia più scura secondo il tempo di posa: a 10, 20 e 30 ms nulla, in mezzo sempre meno",
+      "at": {
+        "phone": "Se filma uno schermo con il telefono, a volte strisce scure attraversano l’immagine. A occhio nudo non se ne vede nulla.",
+        "here": "Qui regola Lei stesso la luce e la fotocamera. In alto scorre il filmato; sotto si vede quando la luce è accesa e quando viene esposta ogni riga dell’immagine."
+      },
+      "play": {
+        "title": "Filmare una luce che lampeggia",
+        "hint": "Sposti prima un poco la luce: a un multiplo della frequenza delle immagini le strisce stanno ferme, accanto salgono o scendono. Cambi poi la posa.",
+        "clean": "Senza strisce",
+        "light": "Si filma",
+        "lights": {
+          "screen": "Schermo",
+          "lamp": "Lampada"
+        },
+        "fps": "Immagini al secondo",
+        "light_hz": "Luce al secondo",
+        "light_hz_hint": "Quante volte arriva la luce in un secondo. Una lampada sulla rete a 50 Hz arriva 100 volte, a 60 Hz 120 volte.",
+        "duty": "Tempo acceso",
+        "duty_hint": "La parte del tempo in cui l’illuminazione dello schermo è accesa. Più è piccola, più lo schermo appare scuro. La lampada non ce l’ha: la sua luce cresce e cala. Qui si spegne del tutto due volte in ogni ciclo della rete; una lampadina a filamento cala solo un poco, e le sue strisce sono molto più pallide.",
+        "exposure": "Posa",
+        "exposure_hint": "Per quanto tempo ogni riga raccoglie luce, al massimo quanto dura un’immagine.",
+        "readout": "Lettura",
+        "readout_hint": "Quanto dopo la prima riga tocca all’ultima. I 20 ms dell’inizio sono supposti; le fotocamere differiscono in questo.",
+        "caption_film": "Un’immagine del filmato. Ogni riga è annerita secondo la luce che le manca rispetto alla più chiara.",
+        "caption_time": "Verso destra il tempo, verso il basso le righe. In colore: la luce è accesa. Di sbieco: per quanto è aperta ogni riga, per questa immagine e la prossima.",
+        "real_time": "Il filmato scorre in tempo reale.",
+        "slowed": "Il filmato scorre {{times}} volte più lento, perché qui nulla lampeggi in fretta.",
+        "stripes_tile": "Strisce nell’immagine",
+        "lacking_tile": "Luce che manca alla più scura",
+        "passes_tile": "Strisce che passano in un punto",
+        "speed_tile": "Velocità in altezze d’immagine",
+        "status": {
+          "none": "Nessuna striscia visibile: tutte le righe raccolgono praticamente la stessa luce, ognuna per {{periods}} periodi.",
+          "part_still": "Nell’immagine sta meno di una striscia, ed è ferma.",
+          "part": "Nell’immagine sta meno di una striscia: l’intera immagine si schiarisce e si scurisce {{passes}} volte al secondo.",
+          "still": "Le strisce stanno ferme: da un’immagine all’altra passano esattamente {{whole}} periodi della luce. Alla striscia più scura manca il {{dark}} % della luce.",
+          "half": "Da un’immagine all’altra le strisce saltano di metà della loro distanza. Non si può dire se salgono o scendono.",
+          "up": "Le strisce salgono. In ogni punto ne passa una {{passes}} volte al secondo. Alla più scura manca il {{dark}} % della luce.",
+          "down": "Le strisce scendono. In ogni punto ne passa una {{passes}} volte al secondo. Alla più scura manca il {{dark}} % della luce."
+        }
+      },
+      "model": {
+        "light": "Molti schermi si rendono più scuri spegnendo e riaccendendo in fretta la loro illuminazione. Più a lungo resta spenta ogni volta, più l’immagine appare scura. Alcuni lo fanno solo 180 volte al secondo. L’occhio per lo più lo fonde in una luce uniforme.",
+        "camera": "La fotocamera di un telefono di solito non riprende la sua immagine tutta insieme. Espone una riga dopo l’altra, dall’alto in basso. Nell’immagine finita stanno quindi, una sotto l’altra, righe di istanti diversi.",
+        "open": "In questo istante si apre una riga: si sommano il tempo fino all’inizio della sua immagine e quello del cammino nell’immagine.",
+        "stripes": "Tante sono le strisce nell’immagine. Mentre la fotocamera la legge, la luce arriva altrettante volte. La posa non vi cambia nulla.",
+        "rolling": "Anche fra due immagini passa del tempo. Se sono esattamente periodi interi della luce, ogni riga ritrova la stessa cosa e le strisce stanno ferme. Se avanza un resto, si spostano di quel resto.",
+        "passes": "Tante volte passa una striscia in un punto dell’immagine. Se il valore è positivo le strisce salgono, se è negativo scendono. Con 180,5 Hz e 30 immagini al secondo è 0,5.",
+        "speed": "Di tante altezze d’immagine salgono le strisce in un secondo. Con i valori dell’inizio una striscia impiega 7,2 s per attraversare tutta l’immagine.",
+        "moving": "Per la stessa ragione una fotocamera così storce ciò che si muove in fretta: uno steccato accanto all’auto in corsa pende, e un’elica sembra curva. Anche lì ogni riga appartiene a un altro istante."
+      },
+      "computed": {
+        "solved": "La pagina calcola con formule chiuse, senza passi di tempo. Per 120 righe determina quanta luce cade nel tempo in cui la riga è aperta.",
+        "screen": "La luce della riga più chiara e della più scura davanti a uno schermo, misurata su quella di uno sempre acceso. I periodi interi contano lo stesso per ogni riga. Solo il resto può cadere nel chiaro o nello scuro.",
+        "lamp": "Lo stesso per la lampada, la cui luce cresce e cala come il quadrato di un seno. Il più vale per la riga più chiara, il meno per la più scura. Che la lampada si spenga del tutto due volte in ogni ciclo della rete è un’ipotesi. Le lampade sono molto diverse tra loro: la luce di una lampadina a filamento cala solo un poco, e le sue strisce sono molto più pallide.",
+        "film": "Se una striscia passasse più di 2,5 volte al secondo, il filmato lampeggerebbe. Allora la pagina lo mostra tante volte più lento quanto basta per restare lì. Le cifre valgono sempre per il tempo reale.",
+        "left_out": "Sono tralasciati gli schermi che si accendono essi stessi riga per riga, come quelli a tubo e molti a diodi organici: lì il numero delle strisce è un altro. Mancano anche la persistenza, il rumore e le correzioni di una fotocamera vera."
+      },
+      "sweet": {
+        "answer": "Lo schermo lampeggia davvero, solo troppo in fretta per l’occhio. La fotocamera espone le sue righe una dopo l’altra. Alcune colgono più luce, altre meno, e così un lampeggiare nel tempo diventa una striscia nell’immagine. Se le immagini non vanno del tutto al passo con il lampeggiare, le strisce si spostano.",
+        "exposure": "Spariscono se ogni riga è aperta esattamente per un numero intero di periodi. Allora ognuna vede altrettanto chiaro e scuro, in qualunque momento cominci. Con una lampada sulla rete a 50 Hz sono 1/100 s, 1/50 s e così via.",
+        "clean": "Con questi tempi di posa non ci sono strisce. La frequenza delle immagini non vi ha parte.",
+        "still": "Una frequenza delle immagini adatta ferma soltanto le strisce. A 25 immagini al secondo e con luce a 100 Hz stanno ferme, ma ci sono ancora.",
+        "strobe_link": "Lo stesso con una ruota invece delle strisce:",
+        "sampling_link": "E che cosa succede se un suono viene misurato troppo di rado:"
+      },
+      "trick": {
+        "lacking": "Luce che manca alla striscia più scura, in %",
+        "exposure": "Posa in ms",
+        "screen": "Schermo, acceso a metà",
+        "lamp": "Lampada sulla rete",
+        "caption": "Una luce che arriva 100 volte al secondo. A 10, 20 e 30 ms non manca nulla. A 15 ms manca la metà davanti allo schermo e il 35 % davanti alla lampada. Questa lampada nel mezzo si spegne del tutto."
+      },
+      "time": {
+        "lines": "Righe, dall’alto in basso",
+        "light": "Luce e righe aperte",
+        "picture": "Immagine",
+        "axis": "Tempo in ms"
+      },
+      "symbols": {
+        "t": "istante in cui si apre la riga",
+        "k": "numero dell’immagine, da 0",
+        "F": "immagini al secondo",
+        "y": "posizione della riga: 0 in alto, 1 in basso",
+        "T": "tempo dalla prima riga all’ultima",
+        "n": "numero di strisce nell’immagine",
+        "f": "quante volte arriva la luce al secondo",
+        "s": "strisce al secondo in un punto",
+        "N": "numero intero per cui s è più vicino a zero",
+        "v": "velocità verso l’alto, in altezze d’immagine al secondo",
+        "E": "tempo di posa di una riga",
+        "m": "numero intero di periodi",
+        "H": "luce della riga più chiara",
+        "h": "luce della riga più scura",
+        "x": "tempo di posa in periodi della luce",
+        "r": "resto della posa, minore di un periodo",
+        "D": "parte del tempo in cui lo schermo è acceso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingshutter": {
+          "vga": {
+            "title": "4,4 strisce nell’immagine",
+            "setting": "Lampada a 120 Hz, 25 immagini al secondo, 36,7 ms dalla prima riga all’ultima.",
+            "reads": "La luce al secondo per il tempo di lettura.",
+            "why": "Controlla il numero delle strisce sulla fotocamera calcolata in un brevetto: 480 di 523 righe formano l’immagine."
+          },
+          "cycle": {
+            "title": "Aperta per un periodo intero",
+            "setting": "Lampada a 100 Hz, posa di 10 ms.",
+            "reads": "Se la posa dura un periodo, alla striscia più scura non manca nulla.",
+            "why": "Controlla che con questa posa le strisce spariscano del tutto."
+          },
+          "still": {
+            "title": "Strisce ferme",
+            "setting": "Lampada a 100 Hz, 25 immagini al secondo.",
+            "reads": "Se la luce è un multiplo intero della frequenza delle immagini, la velocità è zero.",
+            "why": "Controlla che ogni immagine mostri le strisce nello stesso punto. La fonte dice: se si sottraggono due immagini così, non resta alcuna striscia."
+          },
+          "passes": {
+            "title": "Dieci volte al secondo",
+            "setting": "Lampada a 100 Hz, 30 immagini al secondo.",
+            "reads": "La più piccola distanza della luce da un multiplo della frequenza delle immagini.",
+            "why": "Controlla quante volte una striscia passa in un punto: 10 volte al secondo.",
+            "step": "La fonte nomina tutte le frequenze che il campionamento non distingue: si aggiungono o si tolgono multipli della frequenza delle immagini. Di 100 Hz restano così 10 Hz come valore più piccolo, perché 90 è tre volte 30."
+          },
+          "lamp": {
+            "title": "Strisce scure sotto la lampada",
+            "setting": "Lampada che nel mezzo si spegne del tutto, a 100 Hz, posa di 4 ms.",
+            "reads": "Uno meno il rapporto fra la luce più scura e la più chiara.",
+            "why": "Controlla quanto manca alla striscia più scura: 0,862, cioè l’86 %.",
+            "step": "La formula della fonte ha un coseno che cambia da riga a riga fra 1 e −1. I suoi due estremi danno la riga più chiara e la più scura. La sua f è la frequenza della rete, 50 Hz; la luce arriva due volte tanto."
+          },
+          "climb": {
+            "title": "Quanto in fretta salgono",
+            "setting": "Schermo a 180,5 Hz, 30 immagini al secondo, 20 ms di lettura.",
+            "reads": "Il resto al secondo, diviso per il numero di strisce nell’immagine.",
+            "why": "Controlla la velocità: 0,139 altezze d’immagine al secondo.",
+            "step": "Secondo la fonte la velocità dipende da quanto la luce avanza nel suo periodo fra due immagini. Qui sono 6 periodi e un sessantesimo. L’altezza dell’immagine è lunga 3,61 periodi, e ciò accade 30 volte al secondo."
+          }
+        }
+      },
+      "symbols": {
+        "rollingshutter_f": "quante volte arriva la luce al secondo",
+        "rollingshutter_F": "immagini al secondo",
+        "rollingshutter_T": "tempo dalla prima riga all’ultima",
+        "rollingshutter_n": "numero di strisce nell’immagine",
+        "rollingshutter_E": "tempo di posa di una riga",
+        "rollingshutter_q": "parte della luce che manca alla striscia più scura",
+        "rollingshutter_s": "strisce al secondo in un punto",
+        "rollingshutter_N": "numero intero",
+        "rollingshutter_v": "velocità verso l’alto, in altezze d’immagine al secondo",
+        "rollingshutter_a": "metà dell’angolo che la luce percorre durante la posa"
+      }
+    }
+  }
+}

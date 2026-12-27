@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "secretshare": {
+      "at": {
+        "safe": "Ein Tresor geht nur mit seiner Nummer auf. Niemand soll sie allein kennen, und doch soll es nichts machen, wenn jemand krank ist. Darum bekommt jede von fünf Personen eine eigene Zahl, ihren Anteil. Drei beliebige Anteile ergeben die Nummer, zwei sagen über sie nichts.",
+        "play": "Wählen Sie, wer mit seinem Anteil da ist, und lassen Sie alle Nummern durchprobieren: Welche passt zu den Anteilen? Holen Sie dann eine dritte Person dazu. Rechnen Sie danach dasselbe ohne Reste.",
+        "small": "Echte Geheimnisse, etwa der Schlüssel eines Passwortspeichers, sind viel grösser. Hier sind die Zahlen so klein, dass man alle durchprobieren kann: ein Schaustück, nichts für echte Geheimnisse."
+      },
+      "view_safe": "Eine Kurve vom Tresor zu den Anteilen der Personen, darunter die fünf Personen und ein Streifen mit den Nummern, die noch möglich sind",
+      "view_locks": "Eine Tabelle: für jede Person eine Zeile, für jedes Vorhängeschloss eine Spalte, gefüllt, wo sie einen Schlüssel hat",
+      "view_fan": "Neun Kurven gehen durch dieselben zwei Punkte und beginnen beim Tresor auf neun verschiedenen Höhen",
+      "scene": {
+        "share": "Anteil",
+        "safe": "Tresor",
+        "locks": "Vorhängeschlösser",
+        "person": "Person"
+      },
+      "play": {
+        "title": "Wer ist da, und was wissen sie?",
+        "hint": "Start probiert der Reihe nach jede Nummer: Gibt es eine Kurve, die dort beginnt und durch die Anteile geht? «Neu teilen» lost eine andere Kurve zur selben Nummer aus, und alle bekommen neue Anteile.",
+        "deal": "Neu teilen",
+        "people": "Mit ihrem Anteil da",
+        "person": "Person {{person}}",
+        "caption_remainders": "Links über dem Tresor beginnt die Kurve mit der probierten Nummer, die Punkte sind die Anteile. Oben und unten hängen zusammen wie auf einer Rolle; zwischen den Personen dient die Linie nur dem Auge. Streifen: die noch möglichen Nummern.",
+        "caption_plain": "Links über dem Tresor beginnt die Kurve mit der probierten Nummer, die Punkte sind die Anteile. Gestrichelt: So eine Kurve wurde sicher nicht ausgelost. Streifen: die noch möglichen Nummern.",
+        "guess": "Probierte Nummer",
+        "guess_hint": "Eine Nummer, die es sein könnte. Gezeichnet ist die Kurve, die dort beginnt und durch die ersten zwei Anteile geht; sind es weniger, die geradeste.",
+        "secret": "Nummer des Tresors",
+        "secret_hint": "Das Geheimnis. Sie teilen es aus; die Personen kennen nur ihre Anteile.",
+        "reckoning": "Rechnen",
+        "reckonings": {
+          "remainders": "mit Resten",
+          "plain": "ohne Reste"
+        },
+        "size": "Nummern des Tresors",
+        "size_to": "0 bis {{last}}",
+        "possible_tile": "Noch möglich",
+        "gone_tile": "Ausgeschieden",
+        "largest_tile": "Grösster Anteil",
+        "status": {
+          "trying": "Eine Nummer nach der anderen wird probiert.",
+          "open": "Nur eine Kurve geht durch alle diese Punkte, und sie beginnt bei {{secret}}: Der Tresor ist offen.",
+          "miss": "Die Kurve ab {{guess}} trifft die ersten zwei Punkte und verfehlt den Rest. Zu allen passt nur eine einzige Nummer.",
+          "nobody": "Niemand ist da. Alle {{all}} Nummern sind möglich.",
+          "one": "Auch ab {{guess}} geht eine Kurve durch diesen Punkt. Alle {{all}} Nummern sind noch möglich, jede gleich gut.",
+          "two": "Auch ab {{guess}} geht genau eine Kurve durch beide Punkte. Alle {{all}} Nummern sind noch möglich, jede gleich gut.",
+          "only": "Ohne Reste ist hier schon verraten, was geheim sein sollte: Nur noch eine einzige Nummer ist möglich.",
+          "out": "{{guess}} scheidet aus: Keine Kurve mit ganzen Zahlen von 0 bis {{last}} passt dazu. Von {{all}} Nummern bleiben {{left}}.",
+          "all": "{{guess}} ist möglich, und ausgeschieden ist noch keine Nummer. Gleich wahrscheinlich sind sie aber nicht mehr.",
+          "left": "{{guess}} ist möglich, aber von {{all}} Nummern bleiben nur {{left}}. Zum Öffnen sind es zu wenige Personen, und doch wissen sie schon etwas."
+        }
+      },
+      "locks": {
+        "title": "Dasselbe mit Vorhängeschlössern",
+        "hint": "Ein Schrank mit vielen Vorhängeschlössern kann es auch: Er geht erst auf, wenn genug Personen mit ihren Schlüsseln da sind. Zählen Sie, was das braucht.",
+        "caption": "Jede Spalte ist ein Schloss, jede Zeile eine Person; gefüllt heisst: Sie hat den Schlüssel. Jeder Gruppe, der eine Person fehlt, fehlt genau ein Schlüssel.",
+        "people": "Personen",
+        "needed": "So viele öffnen",
+        "needed_hint": "So viele Personen müssen da sein, gleich welche.",
+        "locks_tile": "Schlösser",
+        "keys_tile": "Schlüssel je Person",
+        "shares_tile": "Anteile je Person"
+      },
+      "model": {
+        "intro": "Adi Shamir hat dieses Verfahren 1979 beschrieben. Die Personen heissen 1 bis 5 und stehen auf einer Linie; der Tresor steht bei 0. Eine Kurve, die bei der geheimen Nummer beginnt, läuft über alle hinweg, und jede Person bekommt die Höhe der Kurve an ihrem Platz.",
+        "share": "Der Anteil der Person x: die Nummer S, dazu zwei ausgeloste Zahlen, einmal mit x, einmal mit x · x malgenommen, und davon der Rest beim Teilen durch die Primzahl p. Aus 37 mit 71 und 18 werden bei p = 101 die Anteile 25, 49, 8, 3 und 34.",
+        "open": "Drei Punkte legen so eine Kurve fest. Diese Formel rechnet aus drei Plätzen und drei Anteilen gleich ihren Anfang aus. Ein Bruch bedeutet hier: mal die Zahl, die das Teilen mit Resten ersetzt.",
+        "two": "Und mit zweien? Zu jeder Kurve durch zwei Punkte gibt es weitere durch dieselben Punkte: eine für jede Zahl c. Beim Tresor liegen sie um c · x₁ · x₂ auseinander. Läuft c von 0 bis p − 1, kommt mit Resten jede der p Nummern genau einmal vor. Darum sagen zwei Anteile nichts.",
+        "plain": "Ohne Reste muss c eine ganze Zahl sein, und die möglichen Nummern liegen um x₁ · x₂ auseinander. Von den Personen 2 und 4 erfährt man so, dass nur jede achte Nummer in Frage kommt: 12 von 101. Schon Person 2 allein verrät, ob die Nummer gerade ist.",
+        "locks": "Mit Vorhängeschlössern: Jeder Gruppe von k − 1 Personen muss ein Schloss den Weg versperren, zu dem alle anderen den Schlüssel haben. Für drei von fünf sind das 10 Schlösser und 6 Schlüssel je Person. Shamirs Aufsatz beginnt mit sechs von elf: 462 Schlösser und 252 Schlüssel je Person.",
+        "to_padlock": "Ein Schloss aus Zahlen, das alle zudrücken können und nur eine Person öffnen kann:",
+        "to_keys": "Wie zwei ein Geheimnis vereinbaren, wenn alle mithören:"
+      },
+      "symbols": {
+        "y": "Anteil der Person x",
+        "x": "Platz der Person, 1 bis 5",
+        "S": "Nummer des Tresors",
+        "a": "zwei ausgeloste ganze Zahlen von 0 bis p − 1",
+        "p": "Primzahl, grösser als jede Nummer: 101 oder 1613",
+        "mod": "der Rest beim Teilen durch p",
+        "xs": "Plätze der drei Personen",
+        "ys": "ihre Anteile",
+        "S2": "eine andere Nummer, die ebenso passt",
+        "c": "eine ganze Zahl von 0 bis p − 1",
+        "xs2": "Plätze der zwei Personen",
+        "N": "Zahl der Schlösser",
+        "K": "Schlüssel je Person",
+        "n": "Personen",
+        "k": "so viele müssen da sein",
+        "binom": "auf wie viele Arten sich k aus n auswählen lassen",
+        "b": "die Zahl, durch die geteilt wird, kein Vielfaches von p"
+      },
+      "computed": {
+        "way": "Alles sind ganze Zahlen, und nach jedem Schritt zählt nur der Rest beim Teilen durch p. Weil p eine Primzahl ist, geht jedes Teilen auf, ausser durch 0.",
+        "divide": "Statt durch b zu teilen, nimmt man mit der Zahl mal, die mit b zusammen den Rest 1 lässt. Ein Satz von Fermat nennt sie: b hoch p − 2. Bei p = 101 ist ein Drittel 34, denn 3 · 34 = 102.",
+        "example": "Von Hand für die Personen 2, 4 und 5: Die drei Brüche der Formel sind 10/3, −5 und 8/3, mit Resten also 37, 96 und 70. 37 · 49 + 96 · 3 + 70 · 34 = 4481, und das lässt beim Teilen durch 101 den Rest 37.",
+        "count": "Für den Streifen wird jede Nummer einzeln geprüft: Gibt es eine Kurve, die dort beginnt, durch alle Anteile geht und ausgelost worden sein kann? Ohne Reste nimmt diese Seite an, dass auch dort Zahlen von 0 bis p − 1 ausgelost werden und das alle wissen.",
+        "left_out": "Nicht dabei ist ein Schutz vor falschen Anteilen: Sagt Person 5 hier 35 statt 34, kommt statt 37 die Nummer 6 heraus, und zu dritt merkt man nur, dass der Tresor zubleibt. Auch steht die Nummer beim Austeilen und beim Zusammensetzen einmal ganz an einem Ort. Und die Kurven sind hier so ausgelost, wie es für ein Schaustück reicht."
+      },
+      "sweet": {
+        "fan": "Durch zwei Punkte gehen beliebig viele solcher Kurven, und beim Tresor kommen sie auf jeder Höhe an. Wer zwei Punkte kennt, kann sich also zu jeder Nummer die passende Kurve denken. Der dritte Punkt liegt nur auf einer davon.",
+        "caption": "Die ausgefüllten Punkte kennt man. Durch sie gehen Kurven ab jeder Höhe; gezeigt sind neun. Der offene Punkt der Person 5 wählt die eine ab 37 aus. Eine flachere Kurve als oben, damit alles aufs Bild passt.",
+        "roll": "Damit wirklich keine Nummer bevorzugt ist, rechnet man mit Resten. Die Zahlen liegen dann wie auf einer Rolle: Nach 100 kommt wieder 0. Zu jeder der 101 Nummern gehören gleich viele Kurven, und zwei Personen wissen genauso wenig wie jemand ganz ohne Anteil.",
+        "use": "Shamir schlug das für Firmen vor, in denen drei Unterschriften nötig sind: Drei beliebige Anteile genügen, und wer mehr Gewicht haben soll, bekommt mehrere. Heute wird so zum Beispiel der Schlüssel zu einem Passwortspeicher aufgeteilt."
+      }
+    },
+    "checks": {
+      "cases": {
+        "secretshare": {
+          "share": {
+            "title": "Der Anteil 329",
+            "setting": "Nummer 1234, p = 1613, mit Resten; Person 2 ist da.",
+            "reads": "Der Anteil der Person 2 im Beispiel der englischen Wikipedia.",
+            "why": "Prüft das Austeilen mit Resten."
+          },
+          "back": {
+            "title": "Aus drei Anteilen wird 1234",
+            "setting": "Dieselbe Nummer ohne Reste; die Personen 2, 4 und 5 sind da.",
+            "reads": "Die Nummer, die drei Anteile ergeben.",
+            "why": "Prüft das Zusammensetzen an den drei Punkten 1942, 3402 und 4414 der Wikipedia."
+          },
+          "every": {
+            "title": "Zwei wissen nichts: 101 von 101",
+            "setting": "Nummer 37, p = 101, mit Resten; die Personen 2 und 4 sind da.",
+            "reads": "Wie viele Nummern nach zwei Anteilen noch möglich sind.",
+            "why": "Prüft Shamirs Satz: Zu jeder Nummer von 0 bis p − 1 gibt es genau eine Kurve durch die bekannten Punkte."
+          },
+          "even": {
+            "title": "Ohne Reste: nur gerade Nummern",
+            "setting": "Nummer 1234 ohne Reste; nur Person 2 ist da.",
+            "reads": "Wie viele der 1613 Nummern nach einem Anteil noch möglich sind.",
+            "why": "Prüft das Leck, das die Wikipedia beschreibt: Ein einziger Anteil verrät, dass die Nummer gerade ist.",
+            "step": "S = 1942 − 2a₁ − 4a₂ ist immer gerade. Schon mit a₂ = 0 und a₁ von 165 bis 971 kommt jede gerade Zahl von 0 bis 1612 vor; das sind 807."
+          },
+          "twelve": {
+            "title": "Ohne Reste: 12 von 101",
+            "setting": "Nummer 37, p = 101, ohne Reste; die Personen 2 und 4 sind da.",
+            "reads": "Wie viele Nummern nach zwei Anteilen noch möglich sind.",
+            "why": "Prüft das Abzählen der Seite, indem jedes Paar a₁, a₂ von 0 bis 100 durchgegangen wird.",
+            "step": "Die Anteile sind 251 und 609. Gezählt werden die Nummern, die beide Gleichungen mit denselben a₁ und a₂ erfüllen: 5, 13, 21 und so weiter bis 93, immer 2 · 4 = 8 weiter."
+          },
+          "locks": {
+            "title": "462 Vorhängeschlösser",
+            "setting": "Elf Personen, von denen sechs den Schrank öffnen.",
+            "reads": "Die Zahl der Schlösser am Anfang von Shamirs Aufsatz.",
+            "why": "Prüft das Abzählen der Gruppen, denen ein Schlüssel fehlen muss."
+          }
+        }
+      },
+      "symbols": {
+        "secretshare_y": "Anteil der Person x",
+        "secretshare_x": "Platz der Person",
+        "secretshare_S": "Nummer des Tresors",
+        "secretshare_ys": "Anteile der Personen 2, 4 und 5",
+        "secretshare_N": "noch mögliche Nummern",
+        "secretshare_p": "Primzahl, hier 101",
+        "secretshare_a": "die zwei ausgelosten Zahlen, ganz und von 0 bis p − 1",
+        "secretshare_locks": "Schlösser: so viele Gruppen von fünf gibt es unter elf"
+      }
+    }
+  }
+}

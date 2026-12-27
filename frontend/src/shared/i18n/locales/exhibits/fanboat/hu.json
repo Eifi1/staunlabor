@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fanboat": {
+      "at": {
+        "cart": "Egy könnyű kocsin ventilátor áll, előtte vitorla. A ventilátor előre fúj, egyenesen a vitorlába. Közben önmagát hátrafelé löki, a szél pedig a vitorlát előre. Mindkettő ugyanahhoz a kocsihoz van rögzítve.",
+        "page": "Itt Ön választja ki a vitorlát, és felülről látja a kocsit: a levegőt, a két tolóerőt és azt, ami belőlük marad."
+      },
+      "view_scene": "Kocsi a sínen felülnézetben, rajta ventilátor és vitorla; a pontok a levegőt mutatják, alul a nyilak a ventilátorra és a vitorlára ható tolóerőt és az összegüket",
+      "view_chart": "Mennyi marad a ventilátor tolóerejéből, aszerint, mekkora szöggel téríti el a vitorla a levegőt",
+      "view_trick": "Négy sáv: ugyanannak a ventilátornak a tolóereje megfordítva, vitorla nélkül, majd három vitorla előtt",
+      "push": {
+        "fan": "a ventilátorra",
+        "sail": "a vitorlára",
+        "net": "összesen"
+      },
+      "chart": {
+        "most": "szaggatott: ennél több nincs",
+        "axis": "a levegő eltérítése",
+        "caption": "Ami a ventilátor tolóerejéből marad: nulla fölött előre, alatta hátra. A kerekek súrlódása nincs levonva. A pont az Ön vitorlája. Szaggatott: a vitorla minden levegőt felfog, és az nem veszít a sebességéből."
+      },
+      "ways": {
+        "round": "megfordított ventilátor, vitorla nélkül",
+        "ideal": "120°-kal eltérítő vitorla, veszteség nélkül",
+        "cup": "120°-kal eltérítő vitorla, veszteséggel",
+        "flat": "lapos vitorla",
+        "caption": "Az előre ható tolóerő ugyanazzal a ventilátorral, annak arányában, amit egyedül ad. Veszteség: a levegő a sebességének 78 %-át tartja meg."
+      },
+      "play": {
+        "title": "Fújja a saját vitorláját",
+        "hint": "Mit tesz a kocsi a lapos vitorlával? Válassza utána a másik hármat, és figyelje, merre hagyja el a levegő a kocsit.",
+        "sail": "A vitorla",
+        "sail_down": "Lefektetve",
+        "sail_small": "Túl kicsi",
+        "sail_flat": "Lapos",
+        "sail_cup": "Homorú",
+        "caught": "Felfogott levegő",
+        "caught_hint": "A többi a vitorla mellett tovább fúj előre.",
+        "turn": "A levegő eltérítése",
+        "turn_hint": "90°: a levegő oldalt távozik. Efölött a vitorla visszadobja; 180°-nál pontosan visszafelé menne.",
+        "kept": "Sebesség a vitorla után",
+        "kept_hint": "Ennyit tart meg a levegő az eltérítéskor. Lapos vitorlánál mindegy.",
+        "jet": "A ventilátor szele",
+        "jet_hint": "Kétszeres sebesség négyszeres tolóerőt ad.",
+        "friction": "A kerekek súrlódása",
+        "friction_hint": "Ha a tolóerő ennél kisebb, a kocsi állva marad.",
+        "fan": "A ventilátorra, hátrafelé",
+        "fan_note": "{{air}} g levegő másodpercenként",
+        "sail_push": "A vitorlára, előre",
+        "net": "Marad",
+        "net_note": "{{pct}} % a ventilátoréból, súrlódás előtt",
+        "enough": "A vitorlának fel kell fognia",
+        "enough_note": "ennél többel már előre tol",
+        "metre": "Az első méter ideje",
+        "stands": "a kocsi áll",
+        "end": "Végsebesség",
+        "end_note": "végtelen sínen",
+        "caption": "Felülnézet; az előre jobbra van. A kocsi nagyobbra van rajzolva, mint a sínje, a levegő pedig lassabbra a valóságosnál. A sín egy méter után véget ér. A nyilak a ventilátor tolóerejéhez vannak méretezve; a súrlódás nincs berajzolva.",
+        "status": {
+          "forward": "A kocsi előre gurul. A ventilátor tolóerejének {{pct}} %-a marad meg, mert a vitorla levegőt dob hátra.",
+          "back": "A kocsi hátrafelé gurul, a ventilátor tolóerejének {{pct}} %-ával: túl sok levegő fúj el a vitorla mellett.",
+          "alone": "A kocsi hátrafelé gurul, a ventilátor teljes tolóerejével: nincs vitorla, amely felfogná a levegőt.",
+          "balance": "A kocsi áll: amennyire a ventilátor hátrafelé tol, annyira tol a vitorla előre.",
+          "held": "A kocsi áll: a ventilátor tolóerejének {{pct}} %-a ugyan megmarad, de a kerekek súrlódása ellentart."
+        },
+        "enough_all_note": "a kocsi akkor is csak áll"
+      },
+      "model": {
+        "intro": "Aki levegőt dob el, azt az ellenkező irányba löki valami. Ez a ventilátorra és a vitorlára is igaz. A kocsi egészére ezért csak az számít, ami elhagyja: bekapcsolás előtt a levegő nyugalomban van, utána lendületet visz el, vagyis tömegszer sebességet, és az ellenlökést a kocsi kapja.",
+        "fan": "A ventilátorra ható tolóerő, hátrafelé: a másodpercenkénti légtömeg szorozva a sebességével. 3 m/s-nál, 20 cm átmérőjű sugárban ez másodpercenként 113 g és 0,340 N.",
+        "sail": "A vitorlára ható tolóerő, előre. Ha a vitorla csak megállítja a levegőt (90°), a koszinusz nulla, és a tolóerő akkora, mint a ventilátoré. Ha visszadobja, a koszinusz negatív, és a tolóerő nagyobb lesz.",
+        "sum": "A kettő együtt. A zárójelben pontosan az áll, ami előrefelé hagyja el a kocsit: az elfújó és az eltérített levegő. Ha a zárójel negatív, több távozik hátrafelé, és a kocsit előre tolja.",
+        "answer": "A válasz ebben a modellben: igen, fújhatjuk a saját vitorlánkat, de csak akkor ér valamit, ha az visszadobja a levegőt. A lapos vitorla pontosan kioltja a ventilátor tolóerejét, és a kocsi áll. A homorú, amely minden levegőt 120°-kal térít el, 39 %-ot hagy meg belőle, és a kocsi előre gurul. Ehhez a levegő több mint 72 %-át kell felfognia. Olyan lapos vitorlával, amely a levegőnek csak a felét fogja fel, a kocsi fele tolóerővel gurul hátra, vitorla nélkül a teljessel."
+      },
+      "computed": {
+        "motion": "Ami a kocsit gyorsítja: a megmaradó tolóerő, levonva a súrlódást és azt, ami ahhoz kell, hogy a kocsi menet közben magával vigye a nyugvó levegőt. Ez az utóbbi fék a sebességgel nő. Ha a súrlódás nagyobb a megmaradó tolóerőnél, a kocsi állva marad.",
+        "run": "A t idő alatt megtett út, a megmaradó tolóerő irányában. A sebesség a végértékéhez közelít, itt 7,1 s időállandóval. A homorú vitorlával az első méter 4,1 s, vitorla nélkül 2,4 s.",
+        "values": "Honnan jönnek a számok: a tömeg, a kocsi 580 g-ja és a vitorla 225 g-ja, egy iskolai eszközé (PASCO ME-9485). Az, hogy a levegő a sebességének 78 %-át tartja meg, a NACA 1954-es méréséből következik: egy fúvóka mögötti félgömb 120°-kal térítette el a sugarat; veszteség nélkül ez 50 % fordított tolóerőt adna, 39 %-ot mértek. Az a sugár jóval gyorsabb volt; hogy ez ventilátorra is átvihető, feltevés. Feltevés a szél, a sugár átmérője és a súrlódás is.",
+        "real": "És a valóságban? Lapos vitorlával a bemutatók nem egyeznek. A Marylandi Egyetemen a kocsi állva marad. A gyártó, a PASCO, kis előre irányuló gyorsulást ígér, mert a levegő kissé visszapattan a vitorláról, és ívelt papírtányért ajánl, hogy több legyen. A Kaliforniai Egyetemen, Santa Barbarában lassan előre gurul, de csak a magas fokozaton. Ez összefér a modellel: az itt beállított súrlódásnál a vitorlának körülbelül 94°-nál jobban kell eltérítenie a levegőt, mielőtt bármi megmozdul. Ilyen kocsin mért erőt nem találtunk.",
+        "left_out": "Kimaradt: hogy a sugár kiszélesedik és levegőt ragad magával, hogy a vitorlán lévő nyomás visszahat a ventilátorra, hogy a levegő sok irányban hagyja el a vitorlát, hogy a mozgó ventilátor több vagy kevesebb levegőt szállít, és a kocsit érő menetszél."
+      },
+      "sweet": {
+        "trick": "A trükk: ne a ventilátort és a vitorlát nézzük, hanem a levegőt, amely elhagyja a kocsit. Ha oldalt távozik, nem történik semmi. Ha hátrafelé, a kocsi előre megy. Ehhez valójában nem is kell vitorla: aki megfordítja a ventilátort, a teljes tolóerőt megkapja. A legjobb vitorla is csak akkor érne fel vele, ha minden levegőt veszteség nélkül, pontosan visszadobna.",
+        "plane": "Egyes sugárhajtású repülőgépeken éppen ez hasznos. Földet érés után héjak csukódnak a hajtómű mögé, és előre dobják a sugarat: ez a sugárfordítás, és a hajtómű fékez. A NACA 1955-ös kísérleteiben egy nagyobb félgömb a tolóerő 82 %-áig is eljutott, visszafelé.",
+        "boat": "Csónak is haladt már így. A „MythBusters” című tévéműsor 2011-ben vitorlát állított egy mocsárjáró légcsavaros csónak propellere elé. Körülbelül 5 km/h-val ment előre; megfordított propellerrel, vitorla nélkül 32 km/h volt. Ha a víz ellenállása a sebesség négyzetével nő, ami csak nagyjából igaz, a vitorlával a tolóerő körülbelül 2 %-a maradt meg.",
+        "links": "Bővebben az eldobott víz és levegő lökéséről, és a szélben álló vitorláról:"
+      },
+      "symbols": {
+        "F": "a ventilátorra ható tolóerő, hátrafelé",
+        "S": "a vitorlára ható tolóerő, előre",
+        "mdot": "másodpercenkénti légtömeg",
+        "v": "a ventilátorból jövő levegő sebessége",
+        "rho": "a levegő sűrűsége",
+        "d": "a sugár átmérője",
+        "c": "a levegő azon hányada, amelyet a vitorla felfog",
+        "e": "a sebesség hányada, amelyet a levegő megtart",
+        "theta": "szög, amellyel a vitorla eltéríti a levegőt",
+        "M": "a kocsi és a vitorla tömege",
+        "u": "a kocsi sebessége",
+        "R": "a kerekek súrlódása",
+        "uend": "végsebesség",
+        "tau": "időállandó",
+        "x": "a kocsi útja",
+        "t": "idő"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fanboat_F": "a ventilátorra ható tolóerő, hátrafelé",
+        "fanboat_S": "a vitorlára ható tolóerő, előre",
+        "fanboat_mdot": "másodpercenkénti légtömeg",
+        "fanboat_v": "a ventilátorból jövő levegő sebessége",
+        "fanboat_rho": "a levegő sűrűsége",
+        "fanboat_d": "a sugár átmérője",
+        "fanboat_c": "a levegő azon hányada, amelyet a vitorla felfog",
+        "fanboat_e": "a sebesség hányada, amelyet a levegő megtart",
+        "fanboat_theta": "szög, amellyel a vitorla eltéríti a levegőt",
+        "fanboat_M": "a kocsi és a vitorla tömege",
+        "fanboat_R": "a kerekek súrlódása",
+        "fanboat_uend": "végsebesség",
+        "fanboat_tau": "időállandó",
+        "fanboat_x": "a kocsi útja",
+        "fanboat_t": "idő"
+      },
+      "cases": {
+        "fanboat": {
+          "flat": {
+            "title": "Lapos vitorla: a két tolóerő egyenlő",
+            "setting": "A vitorla minden levegőt felfog, és 90°-kal, vagyis oldalra téríti el.",
+            "reads": "A vitorlára ható erő akkora, mint a ventilátorra ható: az arány 1.",
+            "why": "Azt az esetet ellenőrzi, amelyben minden kioltja egymást. A Marylandi Egyetem bemutatóján a kocsi állva marad."
+          },
+          "half": {
+            "title": "120°-os eltérítés veszteség nélkül: 50 %",
+            "setting": "A vitorla minden levegőt felfog, 120°-kal eltéríti, és a levegő megtartja a teljes sebességét.",
+            "reads": "Nyomásveszteség nélkül a 120°-os eltérítés 50 % fordított tolóerőt adna.",
+            "why": "A koszinuszt ellenőrzi: ami itt előre tol, ott sugárhajtású repülőgépet fékez."
+          },
+          "cup": {
+            "title": "120°-os eltérítés, mérve: 39 %",
+            "setting": "Az oldal homorú vitorlája. A levegő a sebességének 78 %-át tartja meg.",
+            "reads": "Egy fúvóka mögötti félgömb 39 % fordított tolóerőt adott, 120°-kal eltérítve a sugarat.",
+            "why": "Nem független ellenőrzés: a 78 % e mérés alapján van választva, 39 az 50-ből. Az eset azt mutatja, hogy helyesen van beépítve."
+          },
+          "fan": {
+            "title": "A ventilátor egyedül: 0,3405 N",
+            "setting": "A vitorla le van fektetve, a szél 3 m/s, a sugár átmérője 20 cm.",
+            "reads": "A tolóerő a tömegáram szorozva a sebességkülönbséggel.",
+            "why": "Az erő nagyságát ellenőrzi, nem csak arányokat.",
+            "step": "Terület: π · (0,1 m)² = 0,031416 m². Levegő másodpercenként: 1,2041 kg/m³ · 0,031416 m² · 3 m/s = 0,11348 kg/s. Szorozva 3 m/s-mal: 0,3405 N."
+          },
+          "enough": {
+            "title": "Ennyit kell felfognia a homorú vitorlának: 71,94 %",
+            "setting": "120°-os eltérítés, a sebesség 78 %-a marad meg. Azt a levegőhányadot keressük, amelynél a kocsi éppen áll.",
+            "reads": "A túl kicsi vitorla nem oltja ki a ventilátor teljes tolóerejét, és a kocsi hátragurul.",
+            "why": "Azt ellenőrzi, hogy az elfújó és az eltérített levegő helyesen van-e összevetve.",
+            "step": "A felfogott levegő a vitorlának 1 + 0,39 = 1,39-szer akkora lökést ad, mint a ventilátornak. Az egyensúlyhoz 1,39 · c = 1, tehát c = 1/1,39 = 71,94 %."
+          },
+          "metre": {
+            "title": "Az első méter: 4,146 s",
+            "setting": "A homorú vitorla, 3 m/s szél, 0,02 N súrlódás, 805 g.",
+            "reads": "A kocsi körülbelül 580 g, a vitorla körülbelül 225 g; a fordított tolóerő 39 %.",
+            "why": "A mozgást egy ezredmásodperces lépésekkel végzett számítással veti össze.",
+            "step": "Megmaradó tolóerő: 0,39 · 0,34045 N = 0,13278 N. Végsebesség: (0,13278 − 0,02) N / 0,11348 kg/s = 0,9938 m/s. Időállandó: 0,805 kg / 0,11348 kg/s = 7,0935 s. Az x = 1 m-hez a zárójelnek 1,006 s-ot kell adnia; ez t = 4,146 s-nál teljesül."
+          }
+        }
+      }
+    }
+  }
+}

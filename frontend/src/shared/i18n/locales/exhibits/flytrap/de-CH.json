@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "flytrap": {
+      "at": {
+        "plant": "Das Blatt der Venusfliegenfalle hat zwei Lappen mit Zähnen am Rand. Innen stehen auf jedem Lappen meist drei feine Haare. Wer eines davon einmal kurz berührt, sieht nichts geschehen.",
+        "you": "Berühren Sie ein Haar und warten Sie ein wenig. Berühren Sie es dann noch einmal. Wie lange dürfen Sie warten, damit die Falle noch zugeht? Danach lassen Sie eine Uhr im Takt berühren und suchen den Takt, bei dem sie offen bleibt."
+      },
+      "view_trap": "Die Falle im Querschnitt: zwei Blattlappen mit Haaren, auf dem rechten eine Fliege, oben rechts Ladung und Zeit",
+      "view_charge": "Die Ladung im Blatt über die Zeit, mit der Schwelle, bei der die Falle zugeht",
+      "view_shapes": "Krümmung dreier Blätter, während die Pflanze sie umbiegen will: ein flaches, ein typisches und ein stark gewölbtes",
+      "chart": {
+        "charge": "Ladung (µC)",
+        "time": "Zeit (s)",
+        "threshold": "Schwelle: Die Falle geht zu",
+        "alone": "Darüber genügt eine Berührung",
+        "bend": "Krümmung des Blatts (offen = 1)",
+        "natural": "Krümmung, die das Blatt haben möchte",
+        "flat": "flach, 7 1/m: gleitet",
+        "typical": "typisch, 10 1/m: klappt um",
+        "bulged": "stark gewölbt, 15 1/m: bleibt hängen"
+      },
+      "play": {
+        "title": "Berühren Sie die Haare",
+        "hint": "Jede Berührung bringt Ladung ins Blatt, und die Ladung schwindet wieder. Reicht sie bis zur Schwelle, geht die Falle zu.",
+        "touch": "Haar berühren",
+        "replay": "Zuklappen in Zeitlupe",
+        "by": "Wer berührt?",
+        "touchers": {
+          "hand": "Sie",
+          "clock": "eine Uhr"
+        },
+        "gap": "Abstand der Berührungen",
+        "gap_hint": "So viel Zeit lässt die Uhr zwischen zwei Berührungen. Nach acht hört sie auf.",
+        "bulge": "Wölbung des offenen Blatts",
+        "bulge_hint": "10 1/m heisst: gebogen wie eine Kugel von 10 cm Radius. Das Blatt ist hier 1 cm gross und 1 mm dick.",
+        "caption_trap": "Querschnitt, die Wölbung stark übertrieben. Der Kreis zeigt das berührte Haar. Sind sich die Lappen nahe, zeichnet das Bild nur noch ihre Krümmung weiter.",
+        "caption_charge": "Die Ladung der letzten Minute. Jedes Signal hebt sie um 6 µC, danach schwindet sie.",
+        "charge_tile": "Ladung im Blatt",
+        "charge_note": "Schwelle: {{threshold}} µC",
+        "left_tile": "Eine weitere Berührung genügt noch",
+        "left_done": "schon ausgelöst",
+        "needed_tile": "Berührungen bis zum Zuklappen",
+        "needed_note": "in diesem Takt",
+        "needed_never": "reicht nie, in diesem Modell",
+        "quick_tile": "Mittlerer Teil",
+        "quick_note": "für drei Fünftel des Wegs",
+        "quick_stuck": "klappt nicht um",
+        "alpha_tile": "Wie teuer Dehnen ist (α)",
+        "alpha_note": "klappt um ab etwa {{critical}}",
+        "status": {
+          "idle": "Die Falle steht offen. Noch hat nichts ein Haar berührt.",
+          "ready": "Die Falle steht offen. Starten Sie die Uhr, sie berührt alle {{gap}} s ein Haar.",
+          "soon": "Das war zu rasch nach dem letzten Signal: Diese Berührung löst kein neues aus.",
+          "holds": "Die Falle merkt sich das. Solange die Kurve über der unteren Linie liegt, genügt eine weitere Berührung.",
+          "faded": "Zu viel Ladung ist geschwunden: Eine einzige weitere Berührung genügt nicht mehr.",
+          "never": "Nach {{beats}} Berührungen immer noch offen: Alle {{gap}} s ist zu selten. In diesem Modell reicht dann keine Zahl von Berührungen.",
+          "moving": "Die Schwelle ist erreicht, das Blatt setzt sich in Bewegung.",
+          "snap": "Zu, nach {{signals}} Signalen. Erst kriecht das Blatt, dann klappt es um: drei Fünftel des Wegs in {{quick}} s.",
+          "smooth": "Zu, nach {{signals}} Signalen. Dieses Blatt ist so flach, dass es zugleitet, statt umzuklappen: drei Fünftel des Wegs in {{quick}} s.",
+          "stuck": "Ausgelöst, nach {{signals}} Signalen, aber hängen geblieben: Dieses Blatt ist so stark gewölbt, dass es nicht umklappt."
+        }
+      },
+      "model": {
+        "signal": "Eine rasche Berührung biegt ein Haar, und im Blatt läuft ein elektrisches Signal los. Es ist immer gleich gross. Im Modell hinterlässt es im Blatt eine feste Menge Ladung, und diese Ladung ist das Gedächtnis der Falle: Sie schwindet langsam, und ein zweites Signal kommt obendrauf.",
+        "charge": "Die Ladung im Blatt: Jedes Signal trägt 6 µC bei, und was es beiträgt, sinkt in 39.7 s auf gut ein Drittel. Bei 10 µC geht die Falle zu.",
+        "window": "Zwei Signale reichen zusammen nur, wenn sie höchstens 16.1 s auseinanderliegen. Liegen Berührungen im gleichmässigen Takt weiter als 36.4 s auseinander, so reichen in diesem Modell auch beliebig viele nicht.",
+        "reports": "Die Forschung nennt verschiedene Zeiten: eine Arbeit 15 bis 20 s, mehrere rund 30 s. Die Ladungen im Modell sind keine Messwerte, sondern so gesetzt und angepasst, dass das Modell zu Versuchen mit einzelnen und doppelten Berührungen passt. Bei sonst gleichen Zahlen müsste die Ladung für 30 s fast doppelt so langsam schwinden, mit 74 s statt 39.7 s.",
+        "leaf": "Das Zuklappen ist Mechanik. Jeder Lappen ist wie eine flache Schale in zwei Richtungen gebogen, offen nach aussen. Die Pflanze ändert, wie stark er quer zur Mittelrippe gebogen sein möchte. Eine Schale lässt sich aber nicht umstülpen, ohne dass sie sich dehnt, und dagegen sperrt sich das Blatt.",
+        "energy": "Was eine Form das Blatt kostet: Abweichen von der Krümmung, die es haben möchte, quer und längs, und Dehnen. Das Blatt ruht dort, wo die Kosten am kleinsten sind. Alle Krümmungen sind in Einheiten der Wölbung des offenen Blatts gemessen.",
+        "alpha": "Wie teuer das Dehnen gegenüber dem Biegen ist. Grosse, stark gewölbte und dünne Blätter haben ein grosses α. Für das typische Blatt mit 1 cm, 1 mm und 10 1/m ist es 1.",
+        "two_shapes": "Unter α ≈ 0.8 gleitet das Blatt stetig von offen nach zu. Darüber gibt es eine Zeit lang zwei Ruheformen, eine offene und eine geschlossene. Das Blatt bleibt in der offenen, bis sie verschwindet, und springt dann in die andere. Bei der Blattgrösse hier liegt die Grenze bei einer Wölbung von 8.9 1/m. Ab 14.1 1/m biegt die Pflanze im Modell nicht weit genug: Das Blatt bleibt hängen. Auch an echten Fallen wurden Blätter beobachtet, die anfingen und nicht umklappten; ein Fingerdruck half nach.",
+        "real_count": "Die echte Falle kann mehr. Biegt man ein Haar langsam, kann schon eine einzige Berührung zwei Signale auslösen und die Falle schliessen. Bei Wärme ändert sich das Zählen. Und Versuche von 1916 mit Pausen bis zu 20 Minuten deuten auf ein zweites, viel langsameres Gedächtnis: Das «nie» gilt nur im Modell.",
+        "real_leaf": "Was die Krümmung im Blatt ändert, war lange offen. Eine Arbeit von 2026 findet, dass die Zellwände der Aussenhaut in etwa einer Sekunde weich werden und so gespeicherte Spannung freigeben. Fliessendes Wasser wäre dafür zu langsam. Das Modell hier sagt dazu nichts, es setzt die Änderung voraus.",
+        "to_nerve": "Wie ein solches Signal läuft, alles oder nichts, zeigt:",
+        "to_dose": "Noch etwas, das sich aufsummiert und schwindet:",
+        "to_buckling": "Noch etwas, das lange hält und dann plötzlich nachgibt:"
+      },
+      "computed": {
+        "closed": "Die Ladung hat eine geschlossene Formel, die Seite rechnet sie für jeden Augenblick neu aus. Signale folgen frühestens nach 1.03 s aufeinander, wie im Modell der Quelle. Wie weit drei oder mehr Berührungen auseinanderliegen dürfen, sucht die Seite durch Halbieren.",
+        "motion": "Das Blatt bewegt sich dorthin, wo es weniger kostet, umso rascher, je steiler die Kosten fallen. Das Wasser im Gewebe bremst. Die Seite rechnet diese Bewegung in 4000 kleinen Schritten über 2 s (Runge und Kutta).",
+        "fit": "Die Zahlen 3 und 0.05 und die Zeit von 1/94 s haben die Forschenden an ein gefilmtes Blatt angepasst. Dass das typische Blatt hier drei Fünftel des Wegs in 0.10 s macht wie das gefilmte, ist darum keine unabhängige Vorhersage. Das erste Fünftel dauert hier 0.22 s, gefilmt wurde etwa ein Drittel einer Sekunde. Wir rechnen die Bremse einfacher als die Quelle: Bei ihr hat das strömende Wasser ein kurzes Gedächtnis.",
+        "left_out": "Nicht im Modell: langsames Biegen eines Haars, der Einfluss der Wärme, das langsamere zweite Gedächtnis, die Laufzeit des Signals, Unterschiede zwischen Pflanzen und alles, was nach dem Zuklappen kommt. Angenommen ist, dass jedes Blatt gleich stark umgebogen wird wie das gefilmte."
+      },
+      "sweet": {
+        "answer": "Mit einem kurzen Gedächtnis und einem Blatt, das umklappt. Eine Berührung allein bewegt nichts. Erst wenn bald eine zweite folgt, wie bei einer Fliege, die herumkrabbelt, reicht die Ladung, und das Blatt springt in seine zweite Form.",
+        "touches": "Berührungen",
+        "apart": "höchstens auseinander",
+        "any": "beliebig viele",
+        "why": "So weit dürfen gleichmässige Berührungen in diesem Modell auseinanderliegen. Ein einzelnes Signal ist nach Ansicht der Forschung kein ausreichender Grund, die Falle zu schliessen: Es könnte von irgendetwas stammen, und jede Falle, die leer zugeht, kostet die Pflanze etwas.",
+        "flip": "Und das Rasche? Die Pflanze biegt nur langsam. Weil das Blatt sperrt, sammelt es dabei Spannung, und beim Umklappen wird sie auf einmal frei.",
+        "caption": "Von links nach rechts will die Pflanze das Blatt immer stärker umbiegen. Gezeichnet sind nur Formen, in denen es ruhen kann. Beim typischen Blatt endet der obere Ast: Dort springt es auf den unteren. Beim stark gewölbten Blatt reicht er bis zum Rand.",
+        "on": "Die Falle zählt weiter. Strampelt das Tier und berührt die Haare noch mehrmals, schliesst sie dichter, und nach etwa fünf Signalen stellt die Pflanze die Stoffe zum Verdauen her. Rührt sich nichts mehr, öffnet sie sich nach einigen Stunden wieder."
+      },
+      "symbols": {
+        "Q": "Ladung im Blatt",
+        "Qs": "Ladung, die ein Signal bringt (6 µC)",
+        "Qc": "Ladung, bei der die Falle zugeht (10 µC)",
+        "t": "Zeit",
+        "ti": "Zeitpunkt des Signals Nummer i",
+        "tau": "Zeit, in der die Ladung auf 37 % schwindet (39.71 s)",
+        "T2": "grösster Abstand, bei dem zwei Signale reichen",
+        "Tinf": "Abstand, ab dem auch beliebig viele nicht reichen",
+        "U": "Kosten der Form (elastische Energie, ohne Einheit)",
+        "Kx": "Krümmung quer zur Mittelrippe (offen = 1)",
+        "Ky": "Krümmung längs der Mittelrippe (offen = 1)",
+        "Kn": "Krümmung quer, die das Blatt haben möchte",
+        "alpha": "wie teuer Dehnen gegenüber Biegen ist",
+        "L": "Grösse des Blatts",
+        "kappa": "Wölbung des offenen Blatts",
+        "h": "Dicke des Blatts",
+        "Kdot": "wie rasch sich die beiden Krümmungen ändern",
+        "A": "Bremszahl des strömenden Wassers (2.01)",
+        "tP": "Zeitmass des Wassers im Gewebe (1/94 s)",
+        "t_shut": "Zeit, seit die Schwelle erreicht ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flytrap": {
+          "window": {
+            "title": "Zwei Berührungen: höchstens 16 s auseinander",
+            "setting": "Eine Uhr berührt alle 16 s.",
+            "reads": "Zwei Signale reichen bis zu diesem Abstand.",
+            "why": "Prüft das Gedächtnis der Falle an dem, was beobachtet wird: Eine Arbeit nennt 15 bis 20 s. Verglichen wird mit der Mitte, erlaubt ist der ganze Bereich. Andere Arbeiten nennen rund 30 s, das trifft dieses Modell nicht."
+          },
+          "three": {
+            "title": "Drei Berührungen: höchstens 31.1 s",
+            "setting": "Eine Uhr berührt alle 31 s.",
+            "reads": "Was von drei Signalen übrig ist, gibt zusammen gerade die Schwelle.",
+            "why": "Prüft das Aufsummieren über mehr als zwei Signale.",
+            "step": "Von einer Berührung zur nächsten bleibt der Bruchteil r übrig. Drei Signale geben eine quadratische Gleichung für r, und aus r folgt der Abstand. Die Zahlen 6, 10 und 39.71 stehen in der Quelle, die Seite sucht den Abstand durch Halbieren."
+          },
+          "never": {
+            "title": "Ab 36.4 s reicht keine Zahl",
+            "setting": "Eine Uhr berührt alle 36.5 s.",
+            "reads": "Unendlich viele Signale geben zusammen gerade die Schwelle.",
+            "why": "Prüft die Grenze, ab der die Falle im Modell offen bleibt. An echten Fallen gilt sie nicht streng, dort gibt es ein zweites, langsameres Gedächtnis.",
+            "step": "Unendlich viele Signale im gleichen Takt sind eine geometrische Reihe mit der Summe 1/(1 − r). Sie erreicht die Schwelle nur, wenn mindestens 0.4 der Ladung von einer Berührung zur nächsten bleibt."
+          },
+          "typical": {
+            "title": "Das typische Blatt: α = 1",
+            "setting": "Blatt 1 cm gross, 1 mm dick, Wölbung 10 1/m.",
+            "reads": "Grösse hoch vier mal Wölbung im Quadrat, durch Dicke im Quadrat.",
+            "why": "Prüft die Zahl, die über Gleiten oder Umklappen entscheidet, am Beispiel der Quelle."
+          },
+          "critical": {
+            "title": "Umklappen ab α = 0.8",
+            "setting": "Wölbung 8.9 1/m, gerade noch darunter.",
+            "reads": "Von hier an hat das Blatt zeitweise zwei Ruheformen.",
+            "why": "Prüft die Grenze zwischen Gleiten und Umklappen. Die Seite sucht, ab welchem α die Kurve der Ruheformen zurückläuft, und findet denselben Wert wie die Quelle."
+          },
+          "quick": {
+            "title": "Drei Fünftel des Wegs in 0.1 s",
+            "setting": "Das typische Blatt, Berührungen alle 5 s.",
+            "reads": "Der schnelle mittlere Teil der Bewegung.",
+            "why": "Prüft die Bewegung am gefilmten Blatt. An dieses Blatt wurden die Zahlen des Modells angepasst, die Übereinstimmung zeigt also, dass die einfachere Rechnung hier genügt."
+          }
+        }
+      },
+      "symbols": {
+        "flytrap_Qs": "Ladung, die ein Signal bringt",
+        "flytrap_Qc": "Ladung, bei der die Falle zugeht",
+        "flytrap_tau": "Zeit, in der die Ladung auf 37 % schwindet",
+        "flytrap_T2": "grösster Abstand, bei dem zwei Signale reichen",
+        "flytrap_T3": "grösster Abstand, bei dem drei Signale reichen",
+        "flytrap_Tinf": "Abstand, ab dem keine Zahl reicht",
+        "flytrap_r": "Bruchteil der Ladung, der bis zur nächsten Berührung bleibt",
+        "flytrap_alpha": "wie teuer Dehnen gegenüber Biegen ist",
+        "flytrap_alphac": "Wert von α, ab dem das Blatt umklappt",
+        "flytrap_L": "Grösse des Blatts",
+        "flytrap_kappa": "Wölbung des offenen Blatts",
+        "flytrap_h": "Dicke des Blatts",
+        "flytrap_tq": "Dauer der mittleren drei Fünftel des Wegs"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "speedyvoice": {
+      "at": {
+        "player": "Un message vocal s’écoute aujourd’hui en vitesse double, et c’est toujours la même voix qui parle. Avec la bande magnétique, c’était différent : passée plus vite, tout le monde couinait comme dans un dessin animé.",
+        "try": "Ici, une voix calculée dit cinq voyelles : a, i, o, u, e. Passez-la plus vite de trois façons, puis écoutez et regardez ce qu’elle devient."
+      },
+      "view_phrase": "En haut l’enregistrement, en bas ce qui est joué, entre les deux l’origine de chaque morceau",
+      "view_seam": "Un vingtième de seconde de près : les morceaux et leur somme",
+      "view_luck": "Ce que les raccords à l’aveugle laissent du son le plus grave, selon la longueur des morceaux",
+      "phrase": {
+        "recording": "Enregistrement : {{time}} s, {{pitch}} Hz",
+        "played": "Joué : {{time}} s, {{pitch}} Hz mesurés"
+      },
+      "seam": {
+        "recording": "L’enregistrement",
+        "pieces": "Les morceaux, en fondu",
+        "played": "Ce qui est joué",
+        "period": "une période de la voix : {{ms}} ms",
+        "caption": "Un vingtième de seconde de la première voyelle. Là où deux morceaux se chevauchent, ils s’additionnent. Crête sur crête, l’onde continue sans heurt ; crête sur creux, elle s’efface."
+      },
+      "play": {
+        "title": "Accélérez la voix",
+        "hint": "Choisissez comment raccourcir l’enregistrement, et la vitesse. Activez le son et comparez avec l’enregistrement.",
+        "method": "Façon de jouer",
+        "methods": {
+          "tape": "Faire défiler plus vite",
+          "blind": "Couper à l’aveugle",
+          "matched": "Couper où ça raccorde"
+        },
+        "speed": "Vitesse",
+        "speed_hint": "1 est la vitesse de l’enregistrement. En dessous, il s’étire : des morceaux servent alors deux fois.",
+        "pitch": "Hauteur de la voix",
+        "pitch_hint": "Nombre de fois par seconde où l’onde de l’enregistrement se répète.",
+        "piece": "Longueur d’un morceau",
+        "piece_hint": "Chaque morceau chevauche le suivant de moitié.",
+        "tolerance": "Décaler d’au plus",
+        "tolerance_hint": "Chaque morceau peut être pris d’autant plus tôt ou plus tard. À 0, on coupe à l’aveugle.",
+        "status": {
+          "same": "Vitesse normale : les trois façons rendent l’enregistrement tel quel, à {{pitch}} Hz.",
+          "raised": "{{speed}} fois plus vite, et chaque son {{speed}} fois plus haut : {{pitch}} Hz deviennent {{heard}} Hz. Toute la voix sonne plus haut.",
+          "lowered": "{{speed}} fois la vitesse, donc plus lentement, et chaque son baisse aussi : {{pitch}} Hz deviennent {{heard}} Hz. Toute la voix sonne plus grave.",
+          "torn": "Les raccords déchirent la voix : ce qui est joué se répète {{heard}} fois par seconde au lieu de {{pitch}}.",
+          "rough": "La hauteur mesurée reste à {{heard}} Hz, mais chaque raccord saute ou répète {{periods}} périodes. En son milieu, il ne reste que {{seam}} % du son le plus grave.",
+          "luck": "Coup de chance : {{periods}} périodes par raccord font presque ou exactement un nombre entier, et la voix reste à {{heard}} Hz. Une autre voix demanderait d’autres morceaux.",
+          "kept": "{{time}} s au lieu de {{before}} s, et la voix reste à {{heard}} Hz : chaque morceau est pris là où les ondes se raccordent.",
+          "short": "Tous les morceaux ne trouvent pas leur place : il faudrait pouvoir les décaler jusqu’à {{enough}} ms. Au milieu d’un raccord, il reste en moyenne {{seam}} % du son le plus grave."
+        },
+        "heard_tile": "Hauteur mesurée",
+        "time_tile": "Durée",
+        "syllables_tile": "Syllabes",
+        "cuts_tile": "Raccords",
+        "skipped_tile": "Sauté à chaque raccord",
+        "periods_tile": "Soit en périodes",
+        "seam_tile": "Son grave au raccord",
+        "sound_hint": "La voix calculée, encore et encore, avec une pause entre deux.",
+        "heard": "À écouter",
+        "heard_recording": "l’enregistrement",
+        "heard_played": "ce qui est joué",
+        "caption": "Les deux rangées ont la même échelle de temps. Les lignes mènent de l’enregistrement à l’endroit où il est joué : sans morceaux, le début de chaque syllabe ; sinon le milieu des morceaux, et s’ils sont très nombreux, quelques-uns seulement."
+      },
+      "luck": {
+        "periods": "Périodes entières sautées à chaque raccord",
+        "axis": "Longueur d’un morceau, ms",
+        "caption": "Coupe à l’aveugle, vitesse double, voix de 120 Hz : voilà ce qui reste du son le plus grave au milieu d’un raccord. Le point : des morceaux de 25 ms."
+      },
+      "sweet": {
+        "trick": "L’astuce : une voix se répète. Une voyelle tenue, c’est presque la même onde une centaine de fois par seconde ou plus. Si l’on enlève des répétitions entières, il ne manque que du temps, et ce qui reste vibre aussi vite qu’avant. Pour chaque morceau, l’ordinateur cherche donc l’endroit qui prolonge le mieux le précédent. Avec des demi-répétitions, la crête tombe sur le creux.",
+        "luck": "Couper à l’aveugle ne réussit que par hasard. En vitesse double, chaque raccord saute un demi-morceau. Pour une voix de 120 Hz, ce sont des périodes entières avec des morceaux de 16,7, 33,3, 50,0 et 66,7 ms, et rien ne se perd. Les mêmes 50 ms ne laissent à une voix de 110 Hz que 71 % de son son le plus grave au milieu du raccord.",
+        "heard": "En vitesse double, cela fait ici 8 syllabes par seconde. Ce qu’on en comprend, cette page ne le calcule pas. Dans un test d’écoute avec 14 jeunes adultes, des phrases de 2,5 syllabes par seconde ont été raccourcies par une méthode voisine : à 6,6 syllabes, ils répétaient correctement 99,8 % des mots clés, à 15,6 encore 41,9 % (Gransier et autres, 2023).",
+        "helium": "Ici aussi une voix paraît couiner, mais sa hauteur ne change pas :",
+        "pitchfinder": "Comment un appareil trouve la hauteur par décalage :"
+      },
+      "model": {
+        "intro": "Un enregistrement est une longue suite de nombres, ici 16 000 par seconde. Les lire plus vite resserre toutes les vibrations, et les sons montent.",
+        "tape": "Ce qui sonne à l’instant t se trouvait dans l’enregistrement à r · t. Chaque fréquence est multipliée par la vitesse : en vitesse double, 120 Hz deviennent 240 Hz.",
+        "pieces_intro": "Les morceaux, eux, ne sont pas joués plus vite. Chacun sonne comme dans l’enregistrement ; on les prélève seulement à de plus grands intervalles qu’on ne les pose.",
+        "pieces": "Tous les H, on pose un morceau long de 2H. On le prend en m_k : à intervalles r · H, plus le décalage δ_k, nul si l’on coupe à l’aveugle. Le poids w le fait entrer et sortir en fondu ; deux voisins font toujours 1.",
+        "seam_intro": "Tout se joue au raccord. En son milieu, les deux morceaux comptent pour moitié.",
+        "seam": "À l’aveugle, chaque raccord saute n périodes. Si n est entier, le son le plus grave est conservé en entier ; une demi-période de plus, et il s’efface au milieu. Avec des morceaux de 25 ms, en vitesse double et à 120 Hz, n = 1,5.",
+        "hum": "Les raccords à l’aveugle reviennent régulièrement, 1/H par seconde, et imposent leur cadence à une voyelle tenue : au lieu du partiel h sonnent des sons distants du son relevé de multiples de 1/H, les plus forts près de l’original.",
+        "hum_numbers": "Avec des morceaux de 25 ms, il y a 80 raccords par seconde, et 240 Hz font exactement trois fois 80. Tout ce qui reste tombe sur des multiples de 80 Hz : on mesure 80 Hz au lieu de 120.",
+        "enough": "Si chaque morceau peut être pris Δ plus tôt ou plus tard, une demi-période suffit : l’endroit le plus proche qui convient n’est jamais plus loin.",
+        "enough_numbers": "À 120 Hz, cela fait 4,2 ms ; à 90 Hz, limite grave des voix d’homme habituelles, 5,56 ms. Souvent moins suffit, mais sans garantie."
+      },
+      "computed": {
+        "voice": "La voix est calculée, pas enregistrée : cinq voyelles, quatre par seconde, un débit courant en anglais. Ses partiels viennent des conduits vocaux mesurés des tubes parlants ; chaque voyelle enfle et s’éteint, la hauteur reste la même.",
+        "search": "Pour chaque morceau, l’ordinateur essaie tous les décalages jusqu’à Δ, par pas de 1/16 ms. Il prend celui dont la première moitié s’écarte le moins de ce qui suit le morceau précédent dans l’enregistrement.",
+        "pitch": "La hauteur se mesure sur ce qui est joué : on le décale par rapport à lui-même jusqu’à la meilleure superposition ; le plus court décalage presque aussi bon que le meilleur compte comme période. Pour une voix déchirée, cela donne la cadence des déchirures, pas forcément ce qu’une oreille entend comme note.",
+        "private": "Tout se passe dans votre navigateur. Rien n’est enregistré, conservé ni envoyé.",
+        "left_out": "Laissés de côté : les consonnes, dont les brefs éclats peuvent être doublés par les morceaux raccordés, d’où un bégaiement ; une hauteur qui bouge en parlant ; plusieurs voix et la musique ; les méthodes qui travaillent sur le spectre, comme le vocodeur de phase. Un vrai enregistrement est plus difficile que cette voix. Quelle méthode emploie tel appareil, la page ne le dit pas."
+      },
+      "symbols": {
+        "x": "l’enregistrement",
+        "y": "ce qui est joué",
+        "t": "temps de lecture",
+        "r": "vitesse, 1 comme à l’enregistrement",
+        "f": "fréquence d’un son",
+        "fp": "la même dans ce qui est joué",
+        "k": "numéro du morceau",
+        "H": "demi-longueur d’un morceau, aussi l’écart des raccords",
+        "m": "milieu du morceau k dans l’enregistrement",
+        "delta": "décalage du morceau k",
+        "w": "poids du fondu (fenêtre de Hann)",
+        "s": "temps depuis le milieu du morceau",
+        "n": "périodes sautées par raccord",
+        "f0": "hauteur de la voix",
+        "A": "reste du son le plus grave au milieu du raccord, 0 à 1",
+        "h": "numéro du partiel",
+        "j": "un nombre entier",
+        "Delta": "plus grand décalage permis",
+        "before": "milieu du morceau précédent dans l’enregistrement",
+        "sample": "temps, échantillon par échantillon"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "speedyvoice_fp": "la même dans ce qui est joué",
+        "speedyvoice_r": "vitesse, 1 comme à l’enregistrement",
+        "speedyvoice_f0": "hauteur de la voix",
+        "speedyvoice_A": "reste du son le plus grave au milieu du raccord, 0 à 1",
+        "speedyvoice_n": "périodes sautées par raccord",
+        "speedyvoice_H": "demi-longueur d’un morceau, aussi l’écart des raccords",
+        "speedyvoice_f": "fréquence d’un son",
+        "speedyvoice_h": "numéro du partiel",
+        "speedyvoice_j": "un nombre entier",
+        "speedyvoice_Delta": "plus grand décalage permis",
+        "speedyvoice_T": "durée de l’enregistrement",
+        "speedyvoice_Tp": "durée à la lecture"
+      },
+      "cases": {
+        "speedyvoice": {
+          "tape": {
+            "title": "Deux fois plus vite : 240 Hz",
+            "setting": "Faire défiler plus vite, vitesse 2, voix de 120 Hz.",
+            "reads": "En lecture accélérée, toutes les fréquences changent dans le même rapport que la vitesse.",
+            "why": "Vérifie que la page mesure bien la hauteur de ce qui est joué. Elle la lit dans les échantillons et trouve 240 Hz à un dix-millième près."
+          },
+          "quarter": {
+            "title": "Un quart de temps en moins : 0,94 s",
+            "setting": "Couper où ça raccorde, vitesse 20/15, soit 1,33.",
+            "reads": "Ce qui dure 20 s, présenté en 15 s, est compressé de 25 % du temps.",
+            "why": "Vérifie la différence entre vitesse et temps gagné : un quart de temps en moins, c’est un tiers de vitesse en plus. 1,25 s deviennent 0,9375 s."
+          },
+          "kept": {
+            "title": "Coupé où ça raccorde : 120 Hz restent",
+            "setting": "Couper où ça raccorde, vitesse 2, 120 Hz, morceaux de 25 ms, décalés d’au plus 5 ms.",
+            "reads": "Si l’on saute une partie des vibrations, la parole s’accélère sans que la hauteur change.",
+            "why": "Vérifie le cœur de la page sur le son fini. La même mesure qui donne 240 Hz en défilement accéléré doit donner ici 120 Hz."
+          },
+          "seam": {
+            "title": "Un raccord à l’aveugle laisse 81 %",
+            "setting": "Couper à l’aveugle, vitesse 2, 120 Hz, morceaux de 30 ms.",
+            "reads": "Des morceaux additionnés tels quels ne concordent en général pas en phase ; les vibrations régulières ne sont pas préservées.",
+            "why": "Vérifie ce que coûte un mauvais raccord, calculé ici avec deux flèches au lieu du cosinus.",
+            "step": "Le raccord saute 15 ms, soit n = 1,8 période. En son milieu, les deux morceaux pèsent ½ : deux flèches de longueur ½, tournées de 1,8 tour l’une par rapport à l’autre. Ensemble, elles mesurent |cos(1,8π)| = 0,809."
+          },
+          "hum": {
+            "title": "Les raccords à l’aveugle bourdonnent à 80 Hz",
+            "setting": "Couper à l’aveugle, vitesse 2, 120 Hz, morceaux de 25 ms.",
+            "reads": "Avec un chevauchement à l’aveugle, les vibrations régulières de l’enregistrement ne sont pas préservées.",
+            "why": "Vérifie sur les échantillons ce qui prend la place de la voix. La page mesure 80,01 Hz ; un millième est admis, car les voyelles enflent et s’éteignent.",
+            "step": "Tous les H = 12,5 ms, le procédé se répète, 80 fois par seconde. D’un raccord à l’autre, le partiel h avance de r · h · f₀ · H vibrations, ici 3h, un nombre entier. Tout se répète donc après 12,5 ms, et pas avant : 80 Hz."
+          },
+          "enough": {
+            "title": "De combien un morceau doit pouvoir se décaler : 5,56 ms",
+            "setting": "Couper où ça raccorde, vitesse 2, voix de 90 Hz, décalage d’au plus 6 ms.",
+            "reads": "Les voix d’homme se situent d’habitude entre 90 et 155 Hz. Chaque morceau peut être décalé dans l’enregistrement d’au plus Δ, pour raccorder au mieux.",
+            "why": "Vérifie quelle marge suffit à coup sûr, même pour la voix d’homme habituelle la plus grave.",
+            "step": "Les endroits qui conviennent sont distants d’une période, 1/90 s = 11,11 ms. Le plus proche est donc à une demi-période au plus : 5,56 ms."
+          }
+        }
+      }
+    }
+  }
+}

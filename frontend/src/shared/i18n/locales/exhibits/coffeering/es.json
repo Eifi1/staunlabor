@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "coffeering": {
+      "at": {
+        "stain": "Una gota de café en la mesa es marrón por todas partes. Una vez seca, deja una mancha clara con el borde oscuro. Así que, mientras se secaba, el café se desplazó hacia fuera.",
+        "home": "Con agua salada y con acuarela pasa lo mismo. No es cosa de la gravedad: un grupo de investigación dejó secar gotas colgadas boca abajo y obtuvo el mismo borde.",
+        "play": "Deje secar la gota y fíjese en los granos. ¿Cuándo llegan más al borde? Póngale después una tapa con un agujero."
+      },
+      "view_drop": "La gota mientras se seca: arriba de lado, con flechas para el vapor y la corriente; abajo desde arriba, con los granos de café",
+      "view_rim": "La parte del café que está en el borde mientras la gota se seca, para tres maneras de secarse",
+      "view_balance": "Del centro al borde: con qué rapidez baja la superficie y cuánta agua se evapora",
+      "scene": {
+        "side": "De lado, alturas triplicadas",
+        "above": "Desde arriba"
+      },
+      "rim": {
+        "done": "tiempo de secado pasado",
+        "ring": "café en el borde",
+        "caption": "El punto es su gota. Al aire libre, la mitad del café está en el borde tras el 70 % del tiempo; con agua alrededor, más de la mitad llega solo en la última décima parte del tiempo."
+      },
+      "balance": {
+        "middle": "centro",
+        "edge": "borde",
+        "across": "del centro al borde",
+        "amount": "veces el promedio",
+        "sinks": "cuánto baja la superficie",
+        "leaves": "cuánto se evapora",
+        "caption": "Al aire libre, en el modelo. A la izquierda de la línea discontinua la superficie baja más deprisa de lo que allí se evapora el agua: lo que sobra fluye hacia fuera. A la derecha, la bajada no basta. La curva de la evaporación está cortada justo antes del borde, donde sube sin límite."
+      },
+      "play": {
+        "title": "Una gota se seca",
+        "hint": "Aquí cada gota se seca en 14 segundos; cuánto tardaría de verdad figura entre los números.",
+        "air": "Adónde puede ir el vapor",
+        "airs": {
+          "open": "Aire libre",
+          "bath": "Agua alrededor",
+          "hole": "Tapa con agujero"
+        },
+        "done": "Tiempo de secado pasado",
+        "done_hint": "Esa parte del agua también se ha ido: en el modelo se evapora lo mismo cada minuto.",
+        "radius_mm": "Radio de la gota",
+        "radius_mm_hint": "El doble de radio con el mismo ángulo: tarda cuatro veces más en secarse.",
+        "angle_deg": "Ángulo en el borde",
+        "angle_deg_hint": "Entre la mesa y la superficie, al principio. Cuanto mayor, más alta es la gota.",
+        "humidity": "Humedad del aire",
+        "humidity_hint": "A 20 °C. Con aire al 90 % tarda cinco veces más que al 50 %. En el modelo, eso no cambia nada en el borde de la mancha seca.",
+        "caption": "Flechas hacia arriba: cuánta agua se evapora en ese punto. Flechas dentro de la gota: con qué rapidez fluye el agua hacia fuera; nunca se dibujan más largas que una cuarta parte del radio, más o menos. La anchura del borde está dibujada, no calculada.",
+        "status": {
+          "wet": "La gota está aún del todo mojada, con el café igual de denso en todas partes.",
+          "moves": "Tras {{time}} se ha ido el {{gone}} % del agua, y el {{ring}} % del café ya está en el borde.",
+          "stays": "Tras {{time}} se ha ido el {{gone}} % del agua. El café se queda donde está: en el modelo, nada fluye bajo esta tapa.",
+          "dry_rim": "Seca tras {{time}}. En el modelo, todo el café está en el borde.",
+          "dry_even": "Seca tras {{time}}. Una mancha sin borde: el café está donde flotaba al principio, más grueso en el centro."
+        },
+        "ring_tile": "Café en el borde",
+        "dry_tile": "Tiempo hasta secarse",
+        "speed_tile": "Corriente junto al borde",
+        "speed_note": "a 0,1 mm del borde",
+        "origin_tile": "Ya en el borde",
+        "origin_note": "lo que empezó más lejos del centro que esta distancia",
+        "height_tile": "Altura en el centro",
+        "volume_tile": "Volumen al principio",
+        "loss_tile": "Evaporación"
+      },
+      "model": {
+        "intro": "Incluso en una mesa que parece lisa, el borde de la gota encuentra pequeñas irregularidades donde agarrarse. Por eso la gota no puede estrecharse, solo aplanarse. El modelo la toma como una cúpula baja.",
+        "cap": "La cúpula es más alta en el centro y nula en el borde. El ángulo θ del borde mengua de forma uniforme hasta que la gota está seca, pasado el tiempo T. Así que la superficie baja más deprisa en el centro, y nada en el borde.",
+        "vapour": "Esta es el agua que se evapora por superficie. Una molécula de agua sobre el centro choca a menudo de vuelta con la gota; en el borde tiene aire libre a su alrededor y escapa con más facilidad. La fórmula vale para una gota plana cuyo vapor se reparte sin viento.",
+        "life": "Todo junto da el tiempo de secado. La gota inicial tiene 3 mm de radio y un ángulo de 15°, es decir, 5,6 µl. En aire con un 50 % de humedad se seca, en el modelo, en 37 minutos.",
+        "gap": "Pero hay dos cosas que no cuadran. En el centro la superficie baja cuatro veces más deprisa de lo que allí se evapora el agua. En el borde se evapora mucha, y la superficie apenas baja. Eso solo es posible si el agua fluye de dentro afuera. Y se lleva el café.",
+        "flow": "Así de rápido fluye, en promedio sobre la profundidad. Hacia el borde V tiende a cero y el agua va cada vez más deprisa. Lo mismo ocurre hacia el final del tiempo T: casi la misma agua tiene que pasar entonces por una gota cada vez más plana. Tras el 90 % del tiempo fluye diez veces más rápido que al principio.",
+        "rim": "Esta parte del café está en el borde en el tiempo t. A la mitad del tiempo es el 30 %; tras el 70 % del tiempo, la mitad. Casi una cuarta parte llega en la última décima. Al final, en el modelo, está todo.",
+        "airs": "Robert Deegan y sus colegas pusieron a prueba la explicación con tres gotas iguales. Una se secó al aire libre. La segunda tenía agua alrededor y se evaporaba más o menos igual en todas partes. A las dos les salió borde. Sobre la tercera había una tapa con un pequeño agujero encima del centro: se evaporaba sobre todo allí, y la mancha quedó uniforme. En teflón liso, donde el borde no se agarra, la gota se encogió; tampoco ahí salió borde.",
+        "real": "Las gotas reales no siguen del todo el modelo. Con bolitas de 1 µm, al principio solo llegó al borde más o menos la mitad de lo calculado. Una parte se juntó en la superficie, que la devolvía hacia el centro, hasta que hacia el final llegó al borde de todos modos. Tampoco el tiempo cuadra siempre: una gota de Deegan de 2,08 mm de radio se secó en 326 s. El modelo tarda 531 s incluso en aire totalmente seco a 20 °C. La temperatura y la humedad de ese ensayo no se indican.",
+        "long": "También cuenta la forma de los granos. En 2011, Peter Yunker y sus colegas mostraron que las partículas alargadas se atraen con tanta fuerza en la superficie del agua que allí se quedan unidas y no llegan al borde. La mancha queda uniforme. Este modelo solo cuenta con granos que se dejan llevar.",
+        "history": "El grupo de Deegan publicó la explicación de la corriente en 1997. En 2011, Álvaro Marín y sus colegas llamaron «rush hour», hora punta, al agolpamiento del final: las bolitas que llegan pronto se ordenan en un cristal; las últimas se apilan encima en desorden.",
+        "more": "Qué más ocurre cuando algo se evapora, y cómo el agua transporta colorantes:"
+      },
+      "symbols": {
+        "h": "altura de la gota en ese punto",
+        "r": "distancia al centro",
+        "R": "radio de la gota",
+        "theta": "ángulo en el borde, en radianes",
+        "theta0": "ángulo en el borde al principio",
+        "t": "tiempo desde el principio",
+        "T": "tiempo hasta que la gota está seca",
+        "J": "agua que se evapora por superficie y segundo",
+        "D": "con qué rapidez se reparte el vapor en el aire",
+        "dc": "vapor que el aire aún puede admitir",
+        "rho": "densidad del agua",
+        "v": "velocidad del agua hacia fuera",
+        "V": "1 en el centro, 0 en el borde",
+        "m": "café que ya está en el borde",
+        "m0": "café en toda la gota",
+        "V0": "V en el punto donde empezó el grano",
+        "q": "exponente que resulta de λ",
+        "lambda": "cuánto favorece la evaporación al borde: ½, 0 o −1"
+      },
+      "computed": {
+        "steps": "Se calcula sin pasos de tiempo. Para cada uno de los 320 granos dibujados, una fórmula dice dónde está en cada momento.",
+        "grain": "En cuanto el lado izquierdo llega a 1, el grano está en el borde. Para las tres maneras de secarse solo cambia λ: ½ al aire libre, 0 con agua alrededor. Con −1, el agua se evapora justo donde baja la superficie; entonces q es cero y nada se mueve. Así lee el modelo la tapa con el agujero.",
+        "values": "A 20 °C, el aire saturado contiene 17,3 g de agua por m³; con un 50 % de humedad le falta la mitad. El modelo supone el mismo tiempo de secado para las tres maneras, para poder compararlas. En realidad debería tardarse más con agua alrededor o bajo una tapa.",
+        "left_out": "Se deja fuera: que la evaporación enfría la gota, lo que mueve corrientes propias en la superficie; que su peso aplana las gotas grandes; los granos que se hunden; y el momento en que un borde real se suelta. Para gotas altas el cálculo es menos exacto: a 30°, la cúpula verdadera contiene un 5 % más."
+      },
+      "sweet": {
+        "pinned": "El borde queda agarrado. Si pudiera retroceder, la gota simplemente se haría más pequeña. Pero así el agua tiene que acudir a donde más se evapora, y eso es fuera.",
+        "quarrel": "La imagen muestra la disputa entre bajar y evaporarse. Dentro del 78 % del radio la gota cede más agua de la que allí se evapora; fuera, menos.",
+        "rush": "El borde se ayuda además a sí mismo: el café que se deposita allí lo sujeta aún más. Quien quiera una mancha uniforme, por ejemplo al imprimir, tiene que soltar el borde, trasladar la evaporación o detener las partículas."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffeering": {
+          "loss": {
+            "title": "Cuánta agua se pierde",
+            "setting": "3 mm, 15°, aire seco, aire libre; al principio.",
+            "reads": "Deegan y colegas, 2000: 16,5 µg por segundo y centímetro de radio, calculados para aire seco a 20 °C.",
+            "why": "Comprueba la evaporación de toda la gota, dividida por su radio. Midieron 16,1 ± 0,4. No indican su valor para el vapor, por eso se admite un 1 %. En la imprenta se perdió la µ; figura en el eje del gráfico."
+          },
+          "life": {
+            "title": "Hasta que la gota está seca",
+            "setting": "3 mm, 15°, 30,6 % de humedad, aire libre; al final.",
+            "reads": "Popov, 2005, ecuación 32, con los valores de Marín y colegas: al aire le faltan 12 g de vapor por m³.",
+            "why": "Comprueba el tiempo de secado. La fórmula está calculada aquí a mano con los números del segundo artículo."
+          },
+          "half": {
+            "title": "La mitad está en el borde",
+            "setting": "3 mm, 15°, 50 %, aire libre; tras el 70 % del tiempo.",
+            "reads": "Popov, 2005, ecuación 44: la parte del café en el borde en el tiempo t.",
+            "why": "Comprueba la parte que muestra la página. Tras siete décimas del tiempo es casi exactamente la mitad."
+          },
+          "origin": {
+            "title": "De dónde viene el borde",
+            "setting": "3 mm, 15°, 50 %, aire libre; a la mitad del tiempo.",
+            "reads": "Popov, 2005, ecuación 43: la distancia al centro cuyos granos están llegando en ese momento.",
+            "why": "Comprueba el número «Ya en el borde»: lo que empezó más lejos de 2,02 mm ha llegado a la mitad del tiempo."
+          },
+          "bath": {
+            "title": "Con agua alrededor, el café llega más tarde",
+            "setting": "3 mm, 15°, 50 %, agua alrededor; tras el 90 % del tiempo.",
+            "reads": "Deegan y colegas, 2000, ecuación 11; para una gota que se evapora igual en todas partes, λ = 0.",
+            "step": "En la ecuación 11 se pone λ = 0. El exponente (1 + λ)/2 pasa a ser ½, y 2/(1 + λ) pasa a ser 2.",
+            "why": "Comprueba la segunda manera de secarse. Tras nueve décimas del tiempo no ha llegado ni la mitad; al aire libre sería el 77 %."
+          },
+          "rush": {
+            "title": "El agolpamiento del final",
+            "setting": "5 mm, 15°, 30,6 % de humedad, aire libre; tras el 90 % del tiempo.",
+            "reads": "Marín y colegas, 2011, ecuación 1: la velocidad media del agua cerca del borde.",
+            "why": "Comprueba la corriente a 0,1 mm del borde. La ecuación vale solo muy cerca del borde; a esta distancia el cálculo completo da un 1,7 % más. Se admite un 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "coffeering_t": "tiempo desde el principio",
+        "coffeering_T": "tiempo hasta que la gota está seca",
+        "coffeering_m": "café que ya está en el borde",
+        "coffeering_m0": "café en toda la gota",
+        "coffeering_D": "con qué rapidez se reparte el vapor en el aire",
+        "coffeering_dc": "vapor que el aire aún puede admitir",
+        "coffeering_rho": "densidad del agua",
+        "coffeering_Mdot": "agua que se evapora por segundo",
+        "coffeering_R": "radio de la gota",
+        "coffeering_theta0": "ángulo en el borde al principio, en radianes",
+        "coffeering_theta": "ángulo en el borde en ese momento, en radianes",
+        "coffeering_r0": "distancia al centro cuyos granos están llegando",
+        "coffeering_u": "velocidad del agua, en promedio sobre la profundidad",
+        "coffeering_r": "distancia al centro"
+      }
+    }
+  }
+}

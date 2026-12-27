@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "glugging": {
+      "at": {
+        "bottles": "Dos botellas iguales están boca abajo, llenas de agua. Una simplemente se abre: hace gluglú. La otra se ha movido antes en círculos, y el agua gira dentro. ¿Cuál se vacía primero?",
+        "you": "Aquí usted quita los dos tapones a la vez. Usted elige la botella, su abertura y la fuerza con que gira el agua."
+      },
+      "view_scene": "Dos botellas boca abajo: a la izquierda el agua sale a borbotones, a la derecha en remolino alrededor de un núcleo de aire",
+      "view_chart": "Cuánta agua queda en las dos botellas, a lo largo del tiempo",
+      "view_trick": "Cuánto tarda la botella con remolino según la anchura del núcleo de aire, comparada con la que hace gluglú",
+      "scene": {
+        "glugging": "con gluglú",
+        "swirled": "con remolino",
+        "left": "queda el {{percent}} %",
+        "empty": "vacía tras {{s}} s"
+      },
+      "chart": {
+        "time": "tiempo, s",
+        "water": "agua, %",
+        "core": "anchura del núcleo de aire, % de la abertura",
+        "empty": "vacía tras, s",
+        "glugging_line": "con gluglú: {{s}} s",
+        "caption": "Con gluglú el agua baja de manera uniforme; con remolino, cada vez más despacio: cuanta menos agua hay encima, menos empuja."
+      },
+      "play": {
+        "title": "Dos botellas, una carrera",
+        "hint": "Abra las dos botellas. Busque después un remolino más lento que el gluglú.",
+        "caption": "Una burbuja por cada glu, con el ritmo y el tamaño del modelo. Dónde está cada burbuja es solo un esquema. Las botellas pequeñas se dibujan ampliadas; las grandes, reducidas.",
+        "half_litre": "Medio litro",
+        "narrow": "Boca estrecha",
+        "strong": "Remolino fuerte",
+        "time": "Tiempo",
+        "time_hint": "Detiene las dos botellas y mueve el tiempo a mano.",
+        "core_percent": "Anchura del núcleo de aire",
+        "core_percent_hint": "Qué parte de la anchura de la abertura ocupa el aire en el remolino. Un remolino más fuerte tiene un núcleo más ancho.",
+        "opening_mm": "Abertura",
+        "opening_mm_hint": "La anchura de la abertura y del cuello, medida por dentro.",
+        "height_cm": "Altura de la botella",
+        "height_cm_hint": "El cuerpo de la botella sin el cuello.",
+        "width_cm": "Anchura de la botella",
+        "width_cm_hint": "El cuerpo de la botella, medido por dentro.",
+        "neck_cm": "Longitud del cuello",
+        "neck_cm_hint": "En este modelo solo cambia el ritmo del gluglú, no los tiempos.",
+        "litres": "Contenido",
+        "glug": "Con gluglú, vacía tras",
+        "swirl": "Con remolino, vacía tras",
+        "holds": "Un aire así de más tenue sostiene el agua",
+        "holds_note": "botella llena: {{pa}} Pa menos que fuera",
+        "rhythm": "Ritmo del gluglú",
+        "rhythm_note": "medio vacía; {{ml}} mL por glu",
+        "per_second": "por s",
+        "turns": "Vueltas del remolino",
+        "turns_note": "junto a la pared del cuerpo, al principio",
+        "status": {
+          "ready": "Las dos botellas están llenas y cerradas. Ábralas.",
+          "both": "A la izquierda, agua y aire se turnan. A la derecha, los dos pasan a la vez por la abertura.",
+          "swirled_empty": "La botella con remolino está vacía tras {{swirl}} s. La otra sigue con su gluglú.",
+          "glugged_empty": "La botella con gluglú está vacía tras {{glug}} s. Este remolino tarda más.",
+          "end_faster": "Con remolino {{swirl}} s, con gluglú {{glug}} s: {{times}} veces más tiempo.",
+          "end_slower": "Con gluglú {{glug}} s, con remolino {{swirl}} s: {{times}} veces más tiempo. Este remolino no compensa.",
+          "end_even": "Casi iguales: con gluglú {{glug}} s, con remolino {{swirl}} s."
+        }
+      },
+      "sweet": {
+        "turns": "Una botella hace gluglú porque el agua y el aire tienen que pasar por la misma abertura. Al salir agua, el aire de la botella tiene más sitio y se enrarece. Con 16 cm de agua basta con que su presión sea un 1,5 % menor que la de fuera: entonces el aire bajo la abertura sostiene el agua. Solo cuando entra una burbuja sigue saliendo. Cada burbuja es un glu.",
+        "side": "Cuando el agua gira, se va hacia fuera y en el centro queda libre un núcleo de aire. Por él sube el aire mientras el agua baja alrededor. Ya nadie tiene que esperar. Con un núcleo la mitad de ancho que la abertura, en este modelo la botella queda vacía tras 2,6 s en lugar de 8,5 s.",
+        "caption": "Para la botella de medio litro. Línea discontinua: con remolino. El punto es el núcleo con el que empieza la página.",
+        "too_much": "Pero más impulso no siempre ayuda. Con un núcleo del 15 al 65 % de la anchura, la botella se vacía aquí al menos el doble de rápido. A partir del 80 % el agua sale solo como un anillo fino, y el gluglú sería más rápido. Un núcleo muy estrecho frena el aire. El modelo no dice cuán estrecho puede ser antes de romperse y de que la botella haga gluglú de todos modos."
+      },
+      "model": {
+        "intro": "El modelo toma la botella como un tubo rígido de fondo plano con una sola abertura, exactamente vertical. Calcula dos maneras: agua y aire por turnos, y los dos a la vez.",
+        "time_intro": "Con gluglú, el agua baja de manera uniforme, de llena a vacía. En 2004 Clanet y Searby mostraron con tubos de laboratorio que es sobre todo la abertura la que fija cuánto tarda.",
+        "time": "El tiempo crece con el contenido y cae mucho con la abertura: una 1,5 veces más ancha vacía la botella 2,8 veces más rápido.",
+        "time_measured": "El número 3,7 procede de 454 botellas que Hans Mayer y sus estudiantes vaciaron (publicado en 2019). Una botella concreta puede apartarse bastante: una de sirope de 375 mL quedó vacía tras 6,6 s, y la regla dice 9,8 s. Para la de medio litro dice 8,5 s; se filmaron unos 8 s. Con una abertura de 30 mm serían 3,7 s.",
+        "rhythm": "El tiempo de un glu al siguiente. El aire sobre el agua es el muelle y el agua, la masa que oscila en él. Más aire es un muelle más blando y oscila más despacio.",
+        "rhythm_measured": "Medio vacía, la botella de medio litro llega así a 10 glu por segundo, cada uno de 5,7 mL: una burbuja de 22 mm, tan ancha como la abertura. En un tubo de 4,25 litros se midieron en Lyon unos 6 por segundo; el modelo dice 5,4. Las botellas blandas hacen gluglú con menos frecuencia y a tragos mayores; eso el modelo no lo calcula.",
+        "swirl_intro": "Como comparación sirve una botella sin fondo: el aire entra por arriba y el agua sale libremente.",
+        "open": "El tiempo de Torricelli. Para la botella de medio litro son 1,5 s. En este modelo no se puede ir más rápido. Filmada con el extremo cortado, esta botella quedó vacía ya tras 1 s aproximadamente; el modelo tarda, pues, cerca de una vez y media ese tiempo.",
+        "swirl": "El remolino tarda más porque al agua solo le queda un anillo. La primera parte bajo la raíz es ese anillo; la segunda, la presión que pierde el aire en un núcleo estrecho.",
+        "swirl_measured": "Esta fórmula se ha deducido aquí y no se ha comprobado con ninguna medición. Que la cosa es más complicada lo hallaron Caquas, Pastur y Genty en 2024: una botella que gira se vacía de tres maneras distintas, y la que domina decide lo rápido que va.",
+        "to_vessel": "Por qué un recipiente abierto se vacía cada vez más despacio:",
+        "to_drain": "De dónde viene el embudo del centro:",
+        "to_bottles": "También aquí el aire de la botella es un muelle, y se oye como un tono:"
+      },
+      "computed": {
+        "spring": "Si el agua se desplaza ξ, el aire de encima se comprime o se dilata y la empuja de vuelta. El aire se dilata tan deprisa que no puede calentarse de nuevo; por eso aparece γ en la fórmula.",
+        "motion": "Masa por aceleración es la fuerza con que el aire devuelve el agua, ambas por superficie. Es la ecuación de un muelle, y su oscilación dura el T de arriba. Vale para oscilaciones pequeñas.",
+        "levels": "Todo lo demás son fórmulas sin pasos de tiempo: el nivel del agua con gluglú es una recta; con remolino, un cuadrado que acaba en vacío; y el número de glus, la suma de todos los ciclos.",
+        "core": "En el remolino, el agua gira tanto más rápido cuanto más cerca está del centro, como 1/r. De todos los núcleos que entonces permite la ley de Bernoulli, el modelo toma el que deja salir más agua. Así, a cada núcleo le corresponde un impulso: con el de la mitad de anchura, el agua recorre al principio la pared una vez por segundo.",
+        "left_out": "No están en el modelo: el hombro de la botella, una pared blanda, la espuma, la viscosidad, el agua del cuello como altura añadida y un remolino que se debilite o se rompa por el camino. Aquí el núcleo conserva la misma anchura de principio a fin; es una suposición."
+      },
+      "symbols": {
+        "te": "tiempo hasta que la botella con gluglú queda vacía",
+        "t0": "tiempo hasta que la botella sin fondo queda vacía",
+        "ts": "tiempo hasta que la botella con remolino queda vacía",
+        "volume": "contenido de la botella",
+        "hole": "anchura de la abertura",
+        "g": "aceleración de la gravedad",
+        "period": "tiempo de un glu al siguiente",
+        "rho": "densidad del agua",
+        "rhoa": "densidad del aire",
+        "air": "altura del aire sobre el agua",
+        "water": "altura del agua",
+        "mass": "altura de agua que cuentan además el cuello y la abertura: (D/d)²·(l + πd/4), con l la longitud del cuello",
+        "gamma": "cociente de los calores específicos del aire, 1,4",
+        "p0": "presión del aire exterior",
+        "width": "anchura de la botella",
+        "height": "altura de la botella",
+        "core": "parte de la superficie de la abertura que ocupa el núcleo de aire",
+        "xi": "desplazamiento del agua"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "glugging_te": "tiempo hasta que la botella con gluglú queda vacía",
+        "glugging_t0": "tiempo hasta que la botella sin fondo queda vacía",
+        "glugging_ts": "tiempo hasta que la botella con remolino queda vacía",
+        "glugging_volume": "contenido de la botella",
+        "glugging_hole": "anchura de la abertura",
+        "glugging_g": "aceleración de la gravedad",
+        "glugging_period": "tiempo de un glu al siguiente",
+        "glugging_rho": "densidad del agua",
+        "glugging_rhoa": "densidad del aire",
+        "glugging_air": "altura del aire sobre el agua",
+        "glugging_water": "altura del agua",
+        "glugging_mass": "altura de agua que cuentan además el cuello y la abertura: (D/d)²·(l + πd/4), con l la longitud del cuello",
+        "glugging_gamma": "cociente de los calores específicos del aire, 1,4",
+        "glugging_p0": "presión del aire exterior",
+        "glugging_width": "anchura de la botella",
+        "glugging_height": "altura de la botella",
+        "glugging_core": "parte de la superficie de la abertura que ocupa el núcleo de aire",
+        "glugging_neck": "longitud del cuello",
+        "glugging_f": "glus por segundo"
+      },
+      "cases": {
+        "glugging": {
+          "scaling": {
+            "title": "Un tubo de 4,25 litros: 33,2 s",
+            "setting": "Un tubo de laboratorio de 44,7 cm de alto y 11 cm de ancho, con un agujero de 30 mm y sin cuello.",
+            "reads": "El tiempo hasta que el tubo se vacía con gluglú, según Clanet y Searby.",
+            "why": "Compara dos reglas obtenidas con botellas distintas. Esta página llega a 32,2 s; ambos números están redondeados, se admite un 5 %."
+          },
+          "filmed": {
+            "title": "Filmado: unos 8 s",
+            "setting": "La botella de medio litro, de 16 cm de alto y 6,25 cm de ancho, abertura de 21,6 mm.",
+            "reads": "El tiempo hasta que la botella se vacía con gluglú.",
+            "why": "Compara la regla con una sola botella que se filmó en California. Medía 17,4 cm de alto y se estrechaba; aquí es un tubo recto del mismo contenido. Se admite un 8 %."
+          },
+          "rhythm": {
+            "title": "Medido: 6 glus por segundo",
+            "setting": "Un tubo de laboratorio de 44,7 cm de alto y 11 cm de ancho, con un agujero de 30 mm y sin cuello.",
+            "reads": "Con qué frecuencia hace gluglú el tubo cuando contiene 21 cm de agua.",
+            "why": "Compara el muelle de aire con mediciones de presión hechas en Lyon. Allí, una décima parte de la mezcla eran bolitas. El modelo llega a 5,4 por segundo; se admite un 15 %."
+          },
+          "spring": {
+            "title": "Medio vacía: 0,098 s por glu",
+            "setting": "La botella de medio litro, de 16 cm de alto y 6,25 cm de ancho, abertura de 21,6 mm.",
+            "reads": "El tiempo de un glu al siguiente con 8 cm de aire sobre 8 cm de agua y un cuello de 2,5 cm.",
+            "why": "Comprueba el ritmo con que llegan las burbujas en esta página.",
+            "step": "Clanet y Searby señalan el aire como muelle; Kenton, la ley P·V^γ. Un desplazamiento ξ cambia la presión en γ·p₀·ξ/z. Esta mueve la columna h y además el agua del cuello, que cuenta (D/d)² veces. Resulta la oscilación de una masa en un muelle."
+          },
+          "torricelli": {
+            "title": "Sin fondo: 1,51 s",
+            "setting": "La botella de medio litro, de 16 cm de alto y 6,25 cm de ancho, abertura de 21,6 mm.",
+            "reads": "El tiempo hasta que el agua ha salido libremente.",
+            "why": "Comprueba la referencia con la que esta página mide el remolino, con la fórmula y no con una medición: filmada con el extremo cortado, la botella quedó vacía tras 1 s aproximadamente."
+          },
+          "swirl": {
+            "title": "Con un núcleo de media anchura: 2,62 s",
+            "setting": "La botella de medio litro, de 16 cm de alto y 6,25 cm de ancho, abertura de 21,6 mm.",
+            "reads": "El tiempo hasta que la botella con remolino queda vacía.",
+            "why": "Comprueba a mano el cálculo del remolino. No se encontró ninguna medición.",
+            "step": "La mitad de la anchura significa x = 1/4 de la superficie. Bernoulli con un giro como 1/r deja pasar por un anillo con núcleo y una parte (1−y)·√(1−S/y) del caudal de Torricelli; el máximo es √((1−x)³/(1+x)). Se añade la presión que pierde el aire en el núcleo, con los coeficientes 1 y 1,2 de la fuente."
+          }
+        }
+      }
+    }
+  }
+}

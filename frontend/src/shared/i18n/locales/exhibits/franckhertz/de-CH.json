@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "franckhertz": {
+      "at": {
+        "tube": "Ein Glasrohr, luftleer bis auf etwas Quecksilberdampf. Links gibt ein glühender Draht Elektronen ab. Eine Spannung zieht sie nach rechts zu einem Gitter. Wer hindurchfliegt, muss noch gegen eine kleine Gegenspannung an, um die Platte zu erreichen. Was dort ankommt, ist als Strom messbar.",
+        "history": "James Franck und Gustav Hertz drehten 1914 in Berlin die Spannung auf und lasen den Strom ab. Er stieg, brach ein, stieg wieder und brach wieder ein, in Abständen von 4.8 bis 5.0 Volt. Hier zählen Sie die Elektronen selbst."
+      },
+      "view_tube": "Die Röhre von der Seite: Elektronen fliegen vom Draht durch das Gas zum Gitter, darunter die Energie eines von ihnen",
+      "view_curve": "Wie viele Elektronen bei welcher Spannung ankommen",
+      "view_trick": "Ein Sägezahn: die Energie, die einem Elektron am Gitter bleibt, über der Spannung",
+      "scene": {
+        "wire": "Glühdraht",
+        "mesh": "Gitter",
+        "plate": "Platte",
+        "energy": "Energie eines Elektrons, eV",
+        "way": "Weg vom Draht zum Gitter: 7 mm",
+        "counted": "{{n}} von 200 angekommen"
+      },
+      "play": {
+        "title": "Drehen Sie die Spannung hoch",
+        "hint": "Die Spannung steigt von selbst bis 40 Volt, und bei jedem Schritt werden 200 Elektronen gezählt. Oder stellen Sie sie am Regler ein. Neu starten beginnt wieder bei null, mit anderen Elektronen.",
+        "gas": "Was in der Röhre ist",
+        "mercury": "Quecksilber",
+        "neon": "Neon",
+        "empty": "nichts",
+        "volts": "Spannung",
+        "volts_hint": "Zwischen Draht und Gitter. Jedes Volt gibt einem Elektron auf dem ganzen Weg ein Elektronvolt (eV) Energie. Die Marken: ganze Portionen des Gases.",
+        "hold": "Gegenspannung",
+        "hold_hint": "Zwischen Gitter und Platte. Sie hält auf, wer zu wenig Energie übrig hat. Ohne sie sähe man die Einbrüche nicht.",
+        "way": "Weg bis zum Treffer",
+        "way_hint": "So weit fliegt ein Elektron im Mittel noch, wenn seine Energie für eine Portion reicht. Heisserer Dampf ist dichter, der Weg darin kürzer.",
+        "caption": "Leuchtstreifen: Dort geben Elektronen ihre Portion ab. Das Licht von Quecksilber ist ultraviolett und unsichtbar, hier ist es eingefärbt. Alle Elektronen sind gleich schnell gezeichnet; ihr Schweif ist umso länger, je mehr Energie sie haben.",
+        "status": {
+          "zero": "Noch zieht keine Spannung an den Elektronen.",
+          "weak": "{{volts}} sind zu wenig: Kein Elektron kommt gegen die Gegenspannung von {{hold}} an.",
+          "empty": "Nichts steht im Weg: Mit {{volts}} kommen alle Elektronen an. Mehr Spannung ändert daran nichts, und kein Einbruch folgt.",
+          "bounce": "{{volts}} reichen nicht für eine ganze Portion von {{step}}. Die Elektronen prallen ab und behalten ihre Energie. {{share}} % kommen an.",
+          "stuck": "Ganze Portionen zu {{step}}, für die {{volts}} reichen: {{n}}. Wer sie alle abgegeben hat, behält {{left}}, zu wenig für die Platte. {{share}} % kommen an.",
+          "again": "Ganze Portionen zu {{step}}, für die {{volts}} reichen: {{n}}. Wer sie alle abgegeben hat, behält {{left}}; das genügt, wenn er gut nach vorn fliegt. {{share}} % kommen an."
+        },
+        "share": "Kommen an, gerechnet",
+        "counted": "Von 200 gezählt",
+        "left": "Bleibt am Gitter",
+        "first": "Erste Portion nach",
+        "spacing": "Von Gipfel zu Gipfel",
+        "wave": "Licht der Atome",
+        "speed": "Tempo bei einer Portion"
+      },
+      "chart": {
+        "caption": "Punkte: je 200 Elektronen, gezählt. Linie: gerechnet. Gestrichelt: die Spannungen, bei denen der Anteil einbricht.",
+        "axis_share": "Angekommen, %",
+        "axis_volts": "Spannung, V"
+      },
+      "trick": {
+        "caption": "Die Energie am Gitter nach allen fälligen Portionen, für Quecksilber. Mehr Spannung heisst nicht immer mehr Energie am Ziel.",
+        "too_little": "zu wenig für die Platte",
+        "axis_left": "Energie am Gitter, eV"
+      },
+      "sweet": {
+        "answer": "Man sieht es daran, dass der Strom bei bestimmten Spannungen einbricht. Nähme ein Quecksilberatom beliebig kleine Mengen Energie an, würden die Elektronen nach und nach gebremst, bei jeder Spannung ein wenig. Es nimmt aber nichts, bis ein Elektron 4.9 Elektronvolt mitbringt, und dann gleich alles davon.",
+        "numbers": "In diesem Modell kommen bei 4.9 Volt noch 69 % der Elektronen an, bei 5.0 Volt 4 %. Knapp vor dem Gitter haben sie ihre ganze Energie abgegeben und schaffen die Gegenspannung nicht mehr. Mit noch mehr Spannung geschieht das weiter vorn, und auf dem Rest des Weges sammeln sie neue Energie. Bei 9.8 Volt reicht sie für die zweite Portion.",
+        "light": "Und die Portion kommt wieder heraus: Das Atom gibt sie als Licht ab. Franck und Hertz sahen, dass 4.9 Volt zu einer ultravioletten Linie passen, die man vom Quecksilber schon kannte, 253.6 nm. Schickt man Strom durch eine leere Röhre, fehlen die Einbrüche; probieren Sie es oben aus."
+      },
+      "model": {
+        "gain": "Die Spannung zieht überall gleich stark. Ein Elektron, das unterwegs nichts abgibt, gewinnt auf jedem Millimeter gleich viel Energie. Am Gitter hat es so viele Elektronvolt, wie Volt angelegt sind.",
+        "bounce": "Unter 4.9 eV prallt es von den Atomen ab wie ein Tischtennisball von einem Auto. Ein Quecksilberatom ist rund 366 000-mal so schwer, darum kostet ein Abprall im Mittel nur etwa ein 180 000stel der Energie. Das Modell rechnet mit null.",
+        "hit": "Von 4.9 eV an kann ein Stoss das Atom auf seine Stufe heben. Das geschieht nicht sofort, sondern beim nächsten passenden Treffer: Mit jedem Wegstück sinkt der Anteil der Elektronen, die ihre Portion noch haben. Bei einem Treffer verliert das Elektron im Modell genau 4.9 eV.",
+        "through": "Nach so vielen Stössen fliegen die Elektronen am Gitter kreuz und quer. Gegen die Gegenspannung zählt nur die Bewegung nach vorn. Darum kommt auch von schnellen Elektronen nur ein Teil an, im Modell bei 4.9 eV gegen 1.5 Volt 69 %.",
+        "wave": "Das Atom steigt wieder hinab und schickt die Portion als Licht fort. Zu 4.9 eV gehört eine Welle von 253 nm, gemessen sind 253.6; der Unterschied kommt daher, dass 4.9 gerundet ist.",
+        "neon": "Mit Neon wird das Licht sichtbar. Seine Portion ist mit 18.7 eV grösser. Das Atom steigt zuerst nur bis 16.6 eV hinab und leuchtet dabei orange. Bei 37.4 Volt schweben zwei Leuchtschichten in der Röhre, eine in der Mitte und eine am Gitter.",
+        "meaning": "Franck und Hertz hielten die 4.9 Volt zuerst für die Spannung, die dem Atom ein Elektron entreisst. Niels Bohr deutete sie 1915 als Sprung auf eine höhere Stufe im Atom, und so versteht man sie heute.",
+        "to_balmer": "Die Stufen eines Atoms, am Licht abgelesen:",
+        "to_photoeffect": "Auch Licht gibt seine Energie nur in Portionen ab:",
+        "to_millikan": "Und Ladung gibt es ebenfalls nur in Portionen:"
+      },
+      "computed": {
+        "queue": "Jedes Elektron wird einzeln gerechnet. Alle 4.9 Volt auf dem Weg wird eine Portion fällig. Bezahlt wird sie erst beim nächsten Treffer, ein zufälliges Stück weiter, und nie vor der vorhergehenden. Das ist eine Warteschlange, wie an einer Kasse. Der Zufall kommt aus einem Zufallsgenerator.",
+        "sum": "Die Linie im Diagramm braucht keinen Zufall. Für jede Zahl noch geschuldeter Portionen wird ihre Wahrscheinlichkeit von Fälligkeit zu Fälligkeit weitergerechnet. Dann wird zusammengezählt, welcher Teil jeder Gruppe die Platte erreicht.",
+        "real": "Eine echte Röhre ist mehr als das Modell. Quecksilber hat drei Stufen dicht beieinander, bei 4.67, 4.89 und 5.46 eV. In einer Messung von 2006 wuchs der Abstand von Einbruch zu Einbruch von 4.78 auf 5.03 Volt. Die Forscher erklären das mit Elektronen, die erst spät treffen und dann mehr abgeben als die unterste Stufe. Im Modell verlieren alle gleich viel, und bei kurzem Weg bis zum Treffer bleibt der Abstand gleich.",
+        "left_out": "Der mittlere Weg bis zum Treffer ist am Anfang auf 0.05 mm gestellt; jene Messung fand 0.097 mm bei 145 °C und 0.022 mm bei 190 °C. Für Neon fand sie 0.17 bis 0.18 mm, in einer Röhre von 6 mm. Die Seite beginnt auch dort mit 0.05 mm und rechnet mit denselben 7 mm. Weggelassen sind die Energie der Elektronen beim Verlassen des Drahts, die Spannung zwischen verschiedenen Metallen, die die ganze Kurve verschiebt, und das Zerreissen von Atomen. Gezeigt ist der Anteil, nicht der Strom: Dessen Gipfel werden in der echten Röhre immer höher."
+      },
+      "symbols": {
+        "E": "Energie des Elektrons",
+        "e": "Ladung des Elektrons, dem Betrag nach",
+        "U": "Spannung zwischen Draht und Gitter",
+        "x": "Ort, vom Draht aus",
+        "L": "Abstand vom Draht zum Gitter",
+        "dE": "Energie, die ein Abprall im Mittel kostet",
+        "m": "Masse des Elektrons",
+        "M": "Masse des Atoms",
+        "q": "Anteil der Elektronen, die ihre Portion nach dem Weg s noch haben",
+        "s": "Weg, seit die Energie für die Portion reicht",
+        "ell": "mittlerer Weg bis zum Treffer",
+        "P": "Anteil, der die Platte erreicht",
+        "V": "Gegenspannung",
+        "lambda": "Wellenlänge des Lichts",
+        "h": "Planck-Konstante",
+        "c": "Lichtgeschwindigkeit",
+        "E1": "eine Portion: 4.9 eV bei Quecksilber, 18.7 eV bei Neon",
+        "xk": "Ort, an dem die k-te Portion abgegeben wird",
+        "sk": "zufälliger Weg bis zum Treffer, im Mittel ℓ",
+        "k": "Nummer der Portion",
+        "n": "Zahl der Portionen, die noch geschuldet sind",
+        "pn": "Wahrscheinlichkeit, dass am Gitter noch n Portionen geschuldet sind",
+        "r": "was am Gitter bleibt, wenn alle Portionen abgegeben sind"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "franckhertz_e": "Ladung des Elektrons, dem Betrag nach",
+        "franckhertz_E1": "eine Portion: 4.9 eV bei Quecksilber, 18.7 eV bei Neon",
+        "franckhertz_lambda": "Wellenlänge des Lichts",
+        "franckhertz_h": "Planck-Konstante",
+        "franckhertz_c": "Lichtgeschwindigkeit",
+        "franckhertz_m": "Masse des Elektrons",
+        "franckhertz_L": "Abstand vom Draht zum Gitter",
+        "franckhertz_U": "Spannung zwischen Draht und Gitter",
+        "franckhertz_P": "Anteil, der die Platte erreicht",
+        "franckhertz_V": "Gegenspannung",
+        "franckhertz_ell": "mittlerer Weg bis zum Treffer",
+        "franckhertz_r": "was am Gitter bleibt, wenn alle Portionen abgegeben sind",
+        "franckhertz_U1": "Spannung, bei der der Anteil zum ersten Mal einbricht",
+        "franckhertz_dU": "mittlerer Abstand von Einbruch zu Einbruch",
+        "franckhertz_U412": "Spannungen beim 4. und beim 12. Einbruch",
+        "franckhertz_v": "Tempo des Elektrons",
+        "franckhertz_x1": "Ort der ersten Leuchtschicht, vom Draht aus",
+        "franckhertz_q0": "Anteil, der seine Portion am Gitter noch hat"
+      },
+      "cases": {
+        "franckhertz": {
+          "first": {
+            "title": "Der erste Einbruch: 4.9 V",
+            "setting": "In der Röhre Quecksilber, Spannung 4.9 V, Gegenspannung 1.5 V, Weg bis zum Treffer 0.05 mm.",
+            "reads": "Der Anteil bricht ein, sobald die Spannung für eine ganze Portion reicht.",
+            "why": "Prüft, wo die gerechnete Kurve zum ersten Mal einbricht. Sie wird dazu in Schritten von einem Zehntelvolt durchsucht."
+          },
+          "spacing": {
+            "title": "Von Einbruch zu Einbruch: 4.89 V gemessen",
+            "setting": "In der Röhre Quecksilber, Spannung 40 V, Gegenspannung 1.5 V, Weg bis zum Treffer 0.05 mm.",
+            "reads": "Die Spannung vom 4. bis zum 12. Einbruch einer echten Röhre, geteilt durch acht.",
+            "why": "Prüft den Abstand an einer Messung von 2006. Die Seite hat überall 4.9; 0.5 % sind erlaubt, weil die echten Abstände von 4.78 auf 5.03 V wachsen und nur ihr Mittel verglichen wird."
+          },
+          "light": {
+            "title": "Das Licht des Quecksilbers: 253.6 nm",
+            "setting": "In der Röhre Quecksilber, Spannung 4.9 V, Gegenspannung 1.5 V, Weg bis zum Treffer 0.05 mm.",
+            "reads": "Je grösser die Portion, desto kürzer die Welle des Lichts, das sie fortträgt.",
+            "why": "Prüft, ob 4.9 eV zur Linie passen, die Franck und Hertz nennen. Die Seite gibt 253.0 nm; 0.3 % sind erlaubt, weil 4.9 gerundet ist."
+          },
+          "speed": {
+            "title": "So schnell ist ein Elektron mit 4.9 eV: 1.3 Millionen m/s",
+            "setting": "In der Röhre Quecksilber, Spannung 4.9 V, Gegenspannung 1.5 V, Weg bis zum Treffer 0.05 mm.",
+            "reads": "Aus der Bewegungsenergie folgt das Tempo.",
+            "why": "Prüft die Umrechnung von Energie in Tempo. Die Seite gibt 1.313 Millionen m/s; 1.5 % sind erlaubt, weil die Quelle auf zwei Stellen rundet."
+          },
+          "neon": {
+            "title": "Neon bei 37.4 V: die erste Schicht bei 3.5 mm",
+            "setting": "In der Röhre Neon, Spannung 37.4 V, Gegenspannung 1.5 V, Weg bis zum Treffer 0.05 mm.",
+            "reads": "Wo die gewonnene Energie zum ersten Mal für eine Portion reicht, leuchtet das Gas.",
+            "why": "Prüft den Ort der Leuchtschicht. Die Quelle sieht sie bei 37.4 Volt in der Mitte zwischen Draht und Gitter; bei den 7 mm, mit denen diese Seite rechnet, sind das 3.5 mm."
+          },
+          "share": {
+            "title": "Dünner Dampf bei 6.9 V: 25.9 % kommen an",
+            "setting": "In der Röhre Quecksilber, Spannung 6.9 V, Gegenspannung 1.5 V, Weg bis zum Treffer 0.5 mm.",
+            "reads": "Zwei Gruppen: Wer seine Portion noch hat, fliegt mit der ganzen Energie weiter, die anderen mit dem Rest.",
+            "why": "Prüft den Anteil dort, wo höchstens eine Portion fällig ist und man ihn von Hand rechnen kann. Der Weg bis zum Treffer ist dafür zehnmal so lang wie am Anfang.",
+            "step": "Keine Quelle nennt diese Zahl. Bei 6.9 V ist auf den letzten 2.0 V des Weges, das sind 2.03 mm, eine Portion fällig. Nach 2.03 mm haben noch 1.7 % sie nicht abgegeben. Beide Gruppen verlieren an der Gegenspannung den Teil, dessen Bewegung nach vorn nicht reicht."
+          }
+        }
+      }
+    }
+  }
+}

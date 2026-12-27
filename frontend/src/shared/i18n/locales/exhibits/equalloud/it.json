@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "equalloud": {
+      "at": {
+        "tones": "Due suoni sembrano forti uguale: uno di 1000 Hz e uno grave di 50 Hz. Già qui al grave serve circa 150 volte la potenza. Ora li abbassi tutti e due degli stessi decibel, come fa la manopola del volume.",
+        "try": "Osservi il quadrato: scivola sotto la linea di uguale intensità percepita. In questo modello è ciò che succede ai bassi della musica a basso volume. Le linee valgono per suoni puri e singoli; la musica è di più, ma il motivo è lo stesso."
+      },
+      "view": "Linee di uguale intensità percepita secondo l’altezza del suono, con un suono di 1000 Hz e un secondo, prima e dopo averli abbassati",
+      "view_knob": "Curve: quanto restano forti suoni di 50, 100 e 1000 Hz se li si abbassa degli stessi decibel",
+      "chart": {
+        "pitch": "altezza del suono in Hz",
+        "unheard": "non si sente più",
+        "down": "volume abbassato di, dB",
+        "caption": "Tutti e tre i suoni partono da 80 phon. Le linee finiscono a 20 phon, dove si ferma la norma."
+      },
+      "play": {
+        "title": "Abbassare i due suoni",
+        "hint": "Abbassi con i pulsanti o con il primo cursore, poi scelga un’altra altezza.",
+        "quieter": "10 decibel in meno",
+        "louder": "10 decibel in più",
+        "again": "Torna all’inizio",
+        "caption": "Punto: il suono di 1000 Hz. Quadrato: l’altro suono. Vuoti dov’erano, pieni dove sono ora. Sulla linea spessa ogni suono sembrerebbe forte come il punto. La barra larga è la distanza del quadrato da essa; tratteggiata la soglia uditiva.",
+        "down": "Tutti e due abbassati di",
+        "down_hint": "Tutti e due i suoni si indeboliscono di questi decibel. 10 dB in meno sono un decimo della potenza.",
+        "pitch": "Altezza dell’altro suono",
+        "pitch_hint": "In oscillazioni al secondo. Si può scegliere tra le 29 altezze della norma.",
+        "loud": "Tutti e due all’inizio",
+        "loud_hint": "Quanto sembrano forti i due suoni prima di abbassarli. 60 phon vuol dire: forte come un suono di 1000 Hz a 60 dB.",
+        "sound_hint": "I due suoni dal Suo apparecchio, a turno e qui con la stessa potenza, qualunque cosa dicano i cursori. Quale sembra più forte? I piccoli altoparlanti rendono appena i bassi. Tenga basso l’apparecchio e non alzi il volume se non sente il suono grave: l’altro sarebbe troppo forte.",
+        "ear": "Da ascoltare",
+        "weighting": "Mostrare la ponderazione A",
+        "weighting_hint": "La curva con cui un fonometro attenua i bassi. È la stessa a ogni volume.",
+        "weighting_caption": "Tratti lunghi: la ponderazione A, capovolta e fatta passare per il punto.",
+        "phon_tile": "Quanto sembra ancora forte l’altro suono",
+        "phon_note": "1000 Hz: {{quiet}} phon",
+        "faint_note": "meno di 20 phon; la norma non arriva fin lì",
+        "silent_note": "sotto la soglia uditiva",
+        "now_tile": "Quanto è potente",
+        "now_note": "{{mixed}} dB all’inizio",
+        "needed_tile": "Quanto dovrebbe essere potente",
+        "needed_note": "per sembrare forte come 1000 Hz: {{power}} volte la sua potenza",
+        "weight_tile": "Ponderazione A a questa altezza",
+        "weight_note": "per l’orecchio ora sarebbero {{ear}} dB",
+        "status": {
+          "compared": "È proprio il suono di confronto. A 1000 Hz, {{quiet}} phon sono {{quiet}} dB per definizione.",
+          "equal": "Tutti e due sembrano forti uguale, {{quiet}} phon. Al suono di {{hz}} Hz serve per questo {{power}} volte la potenza.",
+          "less": "Tutti e due sono più deboli di {{down}} dB. A 1000 Hz restano {{quiet}} phon, a {{hz}} Hz solo {{phon}}. Gli mancano {{missing}} dB.",
+          "more": "Tutti e due sono più deboli di {{down}} dB. A 1000 Hz restano {{quiet}} phon, a {{hz}} Hz invece {{phon}}. Ora è lui il più forte, di {{missing}} dB di troppo.",
+          "close": "Tutti e due sono più deboli di {{down}} dB e sembrano ancora forti quasi uguale: {{quiet}} phon a 1000 Hz, {{phon}} a {{hz}} Hz.",
+          "faint": "Tutti e due sono più deboli di {{down}} dB. A 1000 Hz restano {{quiet}} phon. Il suono di {{hz}} Hz è sotto i 20 phon.",
+          "silent": "Tutti e due sono più deboli di {{down}} dB. A 1000 Hz restano {{quiet}} phon. Il suono di {{hz}} Hz è sotto la soglia uditiva: un orecchio medio non lo sente più.",
+          "close_faint": "Tutti e due sono più deboli di {{down}} dB e sembrano ancora forti quasi uguale: a 1000 Hz restano {{quiet}} phon, il suono di {{hz}} Hz è appena sotto i 20 phon."
+        }
+      },
+      "model": {
+        "intro": "Quanto un suono è potente lo misura un microfono: è il livello di pressione sonora in decibel (dB). 10 dB in più sono dieci volte la potenza. Quanto sembra forte lo decide l’orecchio, che non è ugualmente sensibile a tutte le altezze.",
+        "phon": "Per questo c’è una seconda unità, il phon. Un suono ha 40 phon se sembra forte come un suono di 1000 Hz a 40 dB. Molte persone hanno giudicato in laboratorio quali suoni sembrano forti uguale. Ne sono nate le linee della norma ISO 226.",
+        "contour": "Ecco quanto dev’essere potente un suono per sembrare forte quanto si vuole. A ogni altezza spettano tre numeri: la soglia uditiva, ciò che l’orecchio trasmette all’interno e l’esponente con cui cresce l’intensità percepita. A e B sono passaggi intermedi.",
+        "numbers": "Per 40 phon a un suono di 50 Hz servono 77,8 dB, a uno di 20 Hz addirittura 99,9 dB. A 3150 Hz bastano 35,6 dB: tra le 29 altezze della norma è lì che l’orecchio è più sensibile.",
+        "power": "Dai decibel si ricava il rapporto tra le potenze che arrivano sulla stessa superficie. Per 40 phon a un suono di 50 Hz serve circa 6000 volte quanto serve a uno di 1000 Hz, a uno di 20 Hz quasi un milione di volte.",
+        "why": "Nei bassi, piano e forte sono più vicini. Dalla soglia uditiva a 80 phon ci sono 78 dB a 1000 Hz, ma solo 58 dB a 50 Hz. Tutto il percorso dall’appena udibile al forte sta lì in meno decibel. Perciò ogni decibel in meno costa più intensità percepita.",
+        "knob": "Ecco quanto manca all’altro suono dopo averlo abbassato: ciò che gli servirebbe per stare al passo con 1000 Hz, meno ciò che ha ancora.",
+        "knob_numbers": "Abbassati di 30 dB da 80 phon, a un suono di 50 Hz mancano 12,2 dB e a uno di 100 Hz 9,1 dB. Da 58 dB in meno il suono di 50 Hz è sotto la soglia uditiva, mentre quello di 1000 Hz ha ancora 22 phon.",
+        "weight": "Un fonometro deve mostrare un solo numero. Con la ponderazione A toglie per questo a ogni altezza una quantità fissa, uguale per suoni deboli e forti. Il risultato si chiama dB(A).",
+        "weight_numbers": "A 50 Hz toglie 30,3 dB. Per l’orecchio va bene intorno a 60 phon, dove sarebbero 30,0 dB. A 40 phon sarebbero 37,8 dB, a 80 phon solo 21,7 dB. Una curva fissa non può essere giusta a ogni intensità.",
+        "history": "Harvey Fletcher e Wilden Munson pubblicarono nel 1933 le prime linee ampiamente note. Sulla loro linea dei 40 phon si basa la ponderazione A. Robinson e Dadson misurarono di nuovo; le loro linee del 1956 divennero la norma, ma nei bassi sbagliavano fino a quasi 15 dB. Dal 2003 la norma si fonda su dodici studi più recenti.",
+        "decibel_link": "Come si sommano i decibel e quando qualcosa sembra forte il doppio:",
+        "masking_link": "La soglia uditiva non resta ferma quando accanto suona un altro suono:",
+        "contrastchart_link": "Neanche l’occhio è ugualmente sensibile a tutto:"
+      },
+      "symbols": {
+        "Lf": "livello del suono (livello di pressione sonora)",
+        "LN": "intensità percepita (livello di sensazione sonora), tanti decibel quanti a 1000 Hz",
+        "Tf": "soglia uditiva a questa altezza",
+        "LU": "ciò che l’orecchio trasmette all’interno, rispetto a 1000 Hz",
+        "alpha": "esponente con cui cresce l’intensità percepita",
+        "AB": "passaggi intermedi; B è la parte della soglia",
+        "P": "potenza per superficie dell’altro suono e di quello di 1000 Hz",
+        "Delta": "ciò che manca all’altro suono",
+        "LfLN": "livello che serve all’altro suono per questa intensità percepita",
+        "d": "di quanto si abbassa il volume",
+        "W": "ponderazione A: ciò che si aggiunge al livello misurato, negativo nei bassi",
+        "f": "altezza del suono (frequenza)",
+        "R": "ciò che lascia passare il filtro",
+        "N": "passaggio intermedio"
+      },
+      "computed": {
+        "system": "Qui nulla si muove da sé, non c’è un’equazione nel tempo. Dalla norma si legge il livello iniziale, poi si tolgono i decibel scelti e, calcolando all’indietro, si ottiene quanto il suono sembra ancora forte.",
+        "back": "L’equazione della norma, risolta per l’intensità percepita. B è lo stesso passaggio intermedio di prima.",
+        "table": "L’equazione e i numeri sono quelli della norma del 2003. La norma stessa è in vendita e non è stata letta per questa pagina. L’equazione viene da un articolo di autori della norma, i numeri da due programmi aperti che concordano in tutti. L’edizione del 2023 si scosta al massimo di 0,6 dB. Tra le 29 altezze la linea è solo disegnata.",
+        "bounds": "Sotto i 20 phon ai ricercatori mancavano misure. Lì la pagina dice solo «meno di 20 phon» e, sotto la soglia uditiva, «non si sente più».",
+        "left_out": "Tralasciati: rumori, voce e musica, le cui molte altezze insieme hanno un’altra intensità percepita. E non tutti sentono uguale: le linee sono medie di giovani con udito sano per suoni che vengono di fronte, e le misure si disperdono di 5–6 dB. La pagina non sa quanto forte Le arriva un suono. Non è un test dell’udito."
+      },
+      "sweet": {
+        "trick": "Il trucco: la manopola del volume tratta tutti i suoni allo stesso modo, l’orecchio no. Toglie a ciascuno gli stessi decibel. A 1000 Hz, 80 phon diventano 50. Intanto il suono di 100 Hz scende a 37,5 phon, quello di 50 Hz a 30,7. Perciò la musica a basso volume suona esile: dei bassi all’orecchio resta meno che di tutto il resto.",
+        "button": "Alcuni amplificatori hanno per questo un tasto, spesso chiamato «Loudness». A basso volume alza i bassi, e anche gli acuti. Dopo 30 dB in meno servirebbero a 50 Hz poco più di 12 dB. Ci prende solo se l’apparecchio sa quanto è forte davvero il suono nella stanza."
+      }
+    },
+    "checks": {
+      "cases": {
+        "equalloud": {
+          "contour": {
+            "title": "50 Hz a 40 phon: 77,8 dB",
+            "setting": "50 Hz, tutti e due a 40 phon, nulla abbassato.",
+            "reads": "L’equazione della norma con i tre numeri di 50 Hz: 0,432, −15,9 dB e 44,0 dB.",
+            "why": "Verifica le linee su cui poggia tutto il resto."
+          },
+          "threshold": {
+            "title": "Alla soglia uditiva: 2,4 phon",
+            "setting": "20 Hz, 60 phon all’inizio, abbassati di 31 dB: il suono sta allora a 78,5 dB, proprio alla sua soglia.",
+            "reads": "A 1000 Hz la soglia uditiva è a 2,4 dB, cioè 2,4 phon. Secondo l’equazione un suono appena udibile sembra forte uguale a ogni altezza.",
+            "why": "Verifica il calcolo all’indietro all’estremo inferiore. Se sia davvero così è controverso; perciò lì la pagina non dà numeri."
+          },
+          "weight": {
+            "title": "Ponderazione A a 50 Hz: −30,3 dB",
+            "setting": "Valori iniziali: 50 Hz.",
+            "reads": "La formula del filtro con l’aggiunta arrotondata di 2,00 dB, come la dà Wikipedia.",
+            "why": "Verifica quanto un fonometro toglie ai bassi."
+          },
+          "sixty": {
+            "title": "La ponderazione A va bene per 60 phon",
+            "setting": "50 Hz, tutti e due a 60 phon, nulla abbassato.",
+            "reads": "La ponderazione A è più vicina alla linea odierna dei 60 phon che a quella vecchia dei 40.",
+            "why": "Confronta due calcoli indipendenti: quanto serve in più all’orecchio a 60 phon e quanto toglie lo strumento. È ammesso il 2 %, perché non sono uguali."
+          },
+          "million": {
+            "title": "20 Hz a 40 phon: 967 000 volte la potenza",
+            "setting": "20 Hz, tutti e due a 40 phon, nulla abbassato.",
+            "reads": "L’equazione della norma con i tre numeri di 20 Hz: 0,532, −31,6 dB e 78,5 dB.",
+            "why": "Verifica il rapporto più grande citato nel testo.",
+            "step": "L’equazione dà 99,85 dB, cioè 59,85 dB in più dei 40 dB a 1000 Hz. Ogni 10 dB sono un fattore dieci; in tutto 10 alla 5,985."
+          },
+          "turned": {
+            "title": "30 dB in meno: 80 phon diventano 30,7",
+            "setting": "Valori iniziali: 50 Hz, 80 phon all’inizio, abbassati di 30 dB.",
+            "reads": "L’equazione della norma per 50 Hz, una volta per 80 phon e una per l’intensità cercata.",
+            "why": "Verifica la risposta alla domanda della pagina.",
+            "step": "80 phon sono 101,7 dB a 50 Hz; dopo restano 71,7 dB. Dimezzando più volte l’intervallo si trova l’intensità per cui l’equazione dà proprio 71,7 dB: 30,7 phon."
+          }
+        }
+      },
+      "symbols": {
+        "equalloud_Lf": "livello del suono (livello di pressione sonora)",
+        "equalloud_LN": "intensità percepita (livello di sensazione sonora), tanti decibel quanti a 1000 Hz",
+        "equalloud_Tf": "soglia uditiva a questa altezza",
+        "equalloud_W": "ponderazione A: ciò che si aggiunge al livello misurato, negativo nei bassi",
+        "equalloud_f": "altezza del suono (frequenza)",
+        "equalloud_R": "ciò che lascia passare il filtro",
+        "equalloud_N": "passaggio intermedio",
+        "equalloud_P": "potenza per superficie dell’altro suono e di quello di 1000 Hz",
+        "equalloud_A": "passaggio intermedio dell’equazione"
+      }
+    }
+  }
+}

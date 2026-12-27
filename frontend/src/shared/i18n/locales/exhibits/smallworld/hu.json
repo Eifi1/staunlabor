@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "smallworld": {
+      "view": "Gyűrűben álló emberek és kapcsolataik, létszám: {{people}}, áthelyezett kapcsolat: {{moved}}, és egy legrövidebb út Öntől a célig",
+      "view_letters": "Hány levél érkezett meg a 64 közül hány közbenső emberen át, átlagosan {{mean}}",
+      "you": "Ön",
+      "goal": "cél",
+      "letters_axis": "közbenső emberek",
+      "at": {
+        "ring": "Száz ember áll gyűrűben. Mindenki csak a két-két legközelebbit ismeri mindkét oldalon. Aki a szemben állót akarja elérni, azt körbe kell adni: 25 kézfogás.",
+        "move": "Most valaki egy szomszédját egy ismerősre cseréli valahol a gyűrűben. Húzza jobbra a csúszkát, és nézze, mi történik az úttal."
+      },
+      "play": {
+        "title": "Kapcsolatok áthelyezése",
+        "hint": "Helyezze át a kapcsolatokat egyenként vagy folyamatosan. Másik célhoz koppintson egy pontra.",
+        "dice": "Új elosztás",
+        "caption": "Minél erősebb egy pont színe, annál kevesebb kézfogásra van Öntől. A vastag vonal egy legrövidebb út a célhoz, a vékony színesek az áthelyezett kapcsolatok.",
+        "moved": "Áthelyezett kapcsolatok",
+        "moved_hint": "Az áthelyezett kapcsolat egyik vége marad. A másik egy véletlenül kisorsolt emberhez kerül.",
+        "one_more": "Még egy",
+        "other": "A cél helye",
+        "other_hint": "Öntől számítva, az óramutató járása szerint.",
+        "people": "Emberek a gyűrűben",
+        "friends": "Ismerősök fejenként",
+        "mean": "Kézfogás átlagosan",
+        "farthest": "Kézfogás legfeljebb",
+        "clique": "Egymást ismerő ismerősök",
+        "share": "Áthelyezve"
+      },
+      "status": {
+        "way": "Kézfogások a célig: {{steps}}.",
+        "known": "A célt Ön személyesen ismeri: egy kézfogás.",
+        "none": "A célhoz nem vezet út.",
+        "mean": "Az összes pár átlaga: {{mean}}.",
+        "apart": "Út nélküli párok, az átlagba nem számítanak bele: {{pairs}}."
+      },
+      "curve": {
+        "title": "Az utak összeomlanak, a körök maradnak",
+        "hint": "Ugyanaz a város egyetlen áthelyezett kapcsolattól az összesig.",
+        "mean": "kézfogás átlagosan",
+        "clique": "egymást ismerő ismerősök",
+        "left": "a gyűrű %-ában",
+        "share": "áthelyezett kapcsolatok, %",
+        "caption": "Mindkét vonal azt mutatja, mennyi maradt az érintetlen gyűrű értékéből. Függőleges szaggatott vonal: az Ön beállítása."
+      },
+      "sweet": {
+        "answer": "Az egész világra ezt senki sem mérte meg. Ami van, az átlagosan nagyjából öt-hat kézfogásra utal, egyes pároknál többre. A modell megmagyarázza, miért lehet ilyen kevés: elég néhány ismerős, aki messze van.",
+        "one": "Egyetlen áthelyezett kapcsolat is sokat tehet. Az első városban a szemben állóhoz vezető út az elsővel 25-ről 17 kézfogásra rövidül, a másodikkal 11-re. A rövidítés nemcsak a két végének jó, hanem a szomszédaiknak és azok szomszédainak is.",
+        "few": "Ebben a városban a 200 kapcsolatból tíz elég ahhoz, hogy az átlagos út 12,9-ről 6,1-re, a felére csökkenjen. A körök ezt alig érzik meg: egy ember ismerőseinek 50 %-a helyett még 45 % ismeri egymást. Ha minden kapcsolatot áthelyezünk, az út már csak kicsit rövidül, 3,5-re, a körökből viszont 3 % marad.",
+        "letters": "Jeffrey Travers és Stanley Milgram 1969-ben tett közzé egy kísérletet levelekkel. 296 nebraskai és bostoni embernek kellett egy iratot személyes ismerősökön át egy tőzsdeügynökhöz eljuttatnia. 217-en továbbküldték, 64 levél ért célba. A kezdet és a cél között átlagosan 5,2 ember állt, ez 6,2 kézfogás.",
+        "caption": "A 64 célba ért levél, az 1969-es ábráról leolvasva. Szaggatott vonal: az átlaguk. Hogy az elveszettek milyen hosszúak lettek volna, nem tudni. A hosszú láncok könnyebben megszakadnak, ezért a valódi átlag nagyobb is lehet.",
+        "facebook": "2011-ben a Facebookot elemezték, akkor 721 millió emberrel. Egyiktől a másikig átlagosan 4,74 lépés vezetett. Ott nem minden barátság kézfogás, és a világ nagyobb a Facebooknál.",
+        "world": "Egy durva becslés megmutatja, mennyi múlik a távoli kapcsolatokon. Tegyük fel, hogy 8 milliárd ember él, és mindenki 100 másikat ismer. Ha mindenki csak a szomszédait ismeri, az út beláthatatlanul hosszú. Ha az ismerősök véletlenül oszlanak el, körülbelül öt lépés elég, mert ötször egymás után százszoros az 10 milliárd.",
+        "world_title": "A világ, nagyjából",
+        "world_ring": "mindenki csak szomszédokkal",
+        "world_random": "mindenki véletlenül összekötve"
+      },
+      "model": {
+        "intro": "A modell Duncan Wattsé és Steven Strogatzé, 1998-ból. Az emberek pontok, az ismeretségek vonalak. A legrövidebb út vonalait számoljuk, itt ezek a kézfogások.",
+        "ring": "Az érintetlen gyűrűben az átlagos út az emberek számával nő. A képlet nagy gyűrűkre érvényes.",
+        "random": "Ha minden kapcsolat véletlen, minden lépés nagyjából az ismerősök számával szorozza meg az elért embereket. Ezért az út csak a logaritmussal nő. A képlet azt mondja meg, hogyan nő, nem a pontos értéket.",
+        "size": "A különbség nagyításkor látszik. Ha 100 helyett 500 ember van, fejenként négy ismerőssel, a gyűrűben az átlagos út 12,9-ről 62,9-re nő. Ha minden kapcsolat át van helyezve, az első városban csak 3,5-ről 4,8-ra.",
+        "circle": "A gyűrűben egy ember ismerősei közül sokan egymást is ismerik. Hogy mekkora részük, az csak attól függ, hány embert ismer mindenki.",
+        "cubed": "Három ember akkor ismeri továbbra is egymást, ha a három kapcsolatuk közül egyet sem helyeztek át. Innen a harmadik hatvány. Kevés áthelyezett kapcsolatnál szinte minden marad a régiben.",
+        "why": "Miért nem elég egy nagy baráti kör? Mert az ismerőseim ismerősei gyakran megint ugyanazok az emberek. Csak az hoz új embereket elérhető közelségbe, aki valaki távolit ismer.",
+        "real": "Watts és Strogatz valódi hálózatokban is ugyanezt a mintát találta. 225 226 filmszínész között, akiket közös filmek kötöttek össze, átlagosan 3,65 lépés volt, és az ismerősök 79 %-a ismerte egymást. Ugyanennyi véletlen kapcsolattal 2,99 lépés és 0,027 % volna.",
+        "epidemic_link": "Rövid utakon egy betegség is gyorsan terjed. Ez az oldal azt feltételezi, hogy mindenki mindenkivel találkozik:",
+        "pagerank_link": "Egy másik hálózat, ahol mindent a kapcsolatok döntenek el:"
+      },
+      "computed": {
+        "moves": "A böngésző megkeveri a gyűrű összes kapcsolatát, és sorban áthelyezi őket. Az egyik vég marad, a másik egy véletlen, még nem ismert emberhez kerül. A cikkben minden kapcsolatot rögzített valószínűséggel helyeznek át. Itt a számuk rögzített, így minden további kapcsolat ugyanabban a városban jön hozzá.",
+        "ways": "A keresés minden embertől lépésről lépésre terjed: előbb az ismerősök, aztán az ő ismerőseik. Így adódik az összes legrövidebb út, és belőlük az összes pár átlaga.",
+        "left_out": "Sok minden kimaradt. Egyesek nagyon sok embert ismernek, a legtöbben keveset. Az ismerősök a munkából, a családból és a lakóhelyről jönnek, nem egy gyűrűből. És senki sem látja át az egész hálózatot, ezért egy levél nem feltétlenül a legrövidebb utat találja meg."
+      },
+      "symbols": {
+        "L": "kézfogások a legrövidebb úton, az összes pár átlaga",
+        "n": "az emberek száma",
+        "k": "ismerősök fejenként",
+        "ln": "természetes logaritmus",
+        "C0": "az egymást ismerő ismerősök aránya az érintetlen gyűrűben",
+        "C": "az egymást ismerő ismerősök aránya",
+        "p": "az áthelyezett kapcsolatok aránya, 0 és 1 között"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallworld": {
+          "sketch": {
+            "title": "Húsz ember, kézzel megszámolva",
+            "setting": "20 ember, fejenként 4 ismerős, semmi sincs áthelyezve.",
+            "reads": "A kézfogások egy embertől a többi 19-ig, átlagosan.",
+            "why": "Az utak megszámlálását ellenőrzi. Kézzel: 55/19 = 2,895.",
+            "step": "Mindkét oldalon kilenc ember áll. Kettesével 1, 2, 3 és 4 kézfogásra vannak, a kilencedik 5-re. Ez oldalanként 25. Hozzájön a szemben álló 5-tel, összesen 55."
+          },
+          "ring": {
+            "title": "Egy nagy gyűrű: 25 kézfogás",
+            "setting": "500 ember, fejenként 10 ismerős, semmi sincs áthelyezve.",
+            "reads": "Az átlagos út a gyűrűben, rövidítés nélkül.",
+            "why": "Az egyik határesetet ellenőrzi. Kézzel: 500/(2 · 10) = 25, az oldalon 25,45, mert csak egész kézfogás számít. A megengedett eltérés 2 %."
+          },
+          "clique": {
+            "title": "Kétharmaduk ismeri egymást",
+            "setting": "500 ember, fejenként 10 ismerős, semmi sincs áthelyezve.",
+            "reads": "Egy ember ismerősei közül azok aránya, akik egymást is ismerik.",
+            "why": "A körök megszámlálását ellenőrzi. Kézzel: 3 · 8/(4 · 9) = 0,667."
+          },
+          "cubed": {
+            "title": "Egytized áthelyezve, a körök kitartanak",
+            "setting": "500 ember, fejenként 10 ismerős, 2500 kapcsolatból 250 áthelyezve.",
+            "reads": "Ugyanez az arány, miután minden tizedik kapcsolatot áthelyeztek.",
+            "why": "Az áthelyezést ellenőrzi. Kézzel: 0,667 · 0,9³ = 0,486, az oldalon 0,491. A megengedett eltérés 5 %, mert ez egyetlen kisorsolt város."
+          },
+          "random": {
+            "title": "Minden áthelyezve: majdnem három",
+            "setting": "500 ember, fejenként 10 ismerős, mind a 2500 kapcsolat áthelyezve.",
+            "reads": "Az átlagos út, ha minden kapcsolat véletlen.",
+            "why": "A másik határesetet ellenőrzi. Kézzel: ln 500/ln 10 = 2,70, az oldalon 2,94. A képlet közelítés, ezért a megengedett eltérés 10 %."
+          },
+          "letters": {
+            "title": "Az 1969-es levelek: 5,2 közbenső",
+            "setting": "A 64 célba ért levél, az ábráról leolvasva.",
+            "reads": "A kezdet és a cél közötti emberek átlagos száma.",
+            "why": "Az ábra leolvasását ellenőrzi. 330 ember 64 levélre 5,16; a cikk kerekítve 5,2-t ad. A megengedett eltérés 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "smallworld_L": "kézfogások a legrövidebb úton, átlagosan",
+        "smallworld_S": "a kézfogások összege az egyik oldal kilenc emberéig",
+        "smallworld_n": "az emberek száma",
+        "smallworld_k": "ismerősök fejenként",
+        "smallworld_C0": "az egymást ismerő ismerősök aránya az érintetlen gyűrűben",
+        "smallworld_C": "az egymást ismerő ismerősök aránya",
+        "smallworld_p": "az áthelyezett kapcsolatok aránya",
+        "smallworld_Z": "közbenső emberek, átlagosan",
+        "smallworld_z": "emberek egy levél kezdete és célja között",
+        "smallworld_N": "az ennyi közbenső emberrel érkezett levelek száma"
+      }
+    }
+  }
+}

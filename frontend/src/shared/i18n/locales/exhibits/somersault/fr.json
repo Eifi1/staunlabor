@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "somersault": {
+      "at": {
+        "dive": "Une plongeuse s’élance de la plateforme de 10 m dans un salto avant. Juste après le départ, elle ramène les jambes et se fait petite. Avant l’eau, elle se redéploie. À côté d’elle, la même plongeuse saute encore une fois, avec exactement le même élan, mais reste tendue.",
+        "you": "Vous décidez quand elle se redéploie. Le but est qu’elle entre dans l’eau tête la première. Vous pouvez aussi changer sa position, son élan et la hauteur de la plateforme."
+      },
+      "view_dive": "Deux plongeuses en chute libre vues de côté, l’une dans la position choisie, l’autre tendue, avec la tour à côté",
+      "view_chart": "Tours pendant le vol, dans la position choisie et tendue",
+      "view_postures": "La plongeuse tendue, carpée et groupée, avec son moment d’inertie et sa vitesse de rotation",
+      "drawing": {
+        "tuck": "groupée",
+        "pike": "carpée",
+        "straight": "tendue",
+        "head_first": "tête la première",
+        "turns": "{{count}} tours",
+        "rate": "{{count}} tours/s"
+      },
+      "play": {
+        "title": "Le plongeon",
+        "hint": "Faites plonger la plongeuse. Changez ensuite sa position ou le moment où elle se redéploie.",
+        "caption": "La caméra tombe avec elles. À gauche la position choisie, à droite tendue, toutes deux avec le même élan. Tout à droite, la tour et la hauteur où elles se trouvent.",
+        "chart_caption": "Plus la ligne est raide, plus la rotation est rapide. En gris, les moments où la plongeuse se fait petite puis se redéploie.",
+        "posture": "Position",
+        "aim": "Entrer tête la première",
+        "open": "Se redéployer après",
+        "open_hint": "Le temps après le départ où elle commence à se redéployer. « Entrer tête la première » règle le moment qui donne le plus de saltos.",
+        "open_straight": "Si elle reste tendue, ce moment ne change rien.",
+        "momentum": "Moment cinétique au départ",
+        "momentum_hint": "L’élan de la rotation. Pour deux plongeons filmés du tremplin de 3 m, on a calculé 75 et 123.",
+        "height": "Hauteur de la plateforme",
+        "height_hint": "De 10 m, le vol dure ici 1,53 s, de 3 m seulement 0,89 s.",
+        "rate_folded": "Vitesse de rotation dans la position choisie",
+        "rate_straight": "Vitesse de rotation tendue",
+        "inertia": "Moment d’inertie dans la position choisie",
+        "straight_turns": "Tours si elle reste tendue",
+        "work": "Travail des muscles pour se faire petite",
+        "flight": "Durée du vol",
+        "status": {
+          "head": "Après {{turns}} tours, elle entre dans l’eau tendue et tête la première.",
+          "feet": "Après {{turns}} tours, elle arrive tendue, les pieds les premiers.",
+          "short": "Après {{turns}} tours, elle est à l’eau. Il manque {{degrees}}° pour entrer tête la première.",
+          "over": "Après {{turns}} tours, elle est à l’eau, {{degrees}}° au-delà de la position tête la première.",
+          "folded": "L’eau arrive avant qu’elle soit tendue, après {{turns}} tours."
+        }
+      },
+      "sweet": {
+        "answer": "Parce qu’un petit corps tourne plus vite avec le même élan. En l’air, rien d’extérieur n’entraîne ni ne freine la rotation. Le moment cinétique, l’élan pris au départ, reste donc le même jusqu’à l’eau. En position groupée, jambes et bras sont près de l’axe. Le moment d’inertie dit combien un corps est difficile à faire tourner. Dans le modèle, il passe de 18,5 à 4,2 kg·m², et la plongeuse tourne 4,4 fois plus vite : 2,9 tours par seconde au lieu de 0,65.",
+        "open": "Se redéployer n’arrête pas la rotation. Elle redevient seulement lente, et cela aide à l’entrée dans l’eau. Tout dépend du moment : si elle se redéploie un centième de seconde trop tard dans le plongeon de cette page, elle arrive 8° trop loin.",
+        "caption": "La même plongeuse dans trois positions, dessinée à la même échelle, avec un moment cinétique de 75 kg·m²/s. Le point est son centre de gravité, autour duquel elle tourne. Plus le corps en est proche, plus elle tourne vite."
+      },
+      "model": {
+        "intro": "La plongeuse emporte son moment cinétique du départ. La pesanteur tire au centre de gravité et ne la fait pas tourner, et le modèle laisse l’air de côté.",
+        "rate": "La vitesse de rotation est le moment cinétique divisé par le moment d’inertie. L reste le même, donc plus I est petit, plus le corps tourne vite.",
+        "inertia": "Chaque partie du corps compte avec sa masse et le carré de sa distance à l’axe : deux fois plus loin, c’est quatre fois plus. S’y ajoute une part propre, car elle tourne aussi sur elle-même.",
+        "pieces": "Le corps du modèle a cinq parties : tronc avec la tête, cuisses, jambes avec les pieds, bras, avant-bras avec les mains. Les valeurs sont des moyennes sur 30 sportifs. Assemblées, elles donnent 18,5 kg·m² tendue, 5,7 carpée et 4,2 groupée. Les valeurs publiées pour le même corps sont 18,9, 5,8 et 4,1.",
+        "energy": "À moment cinétique égal, une rotation rapide contient plus d’énergie. Dans le plongeon de cette page, c’est 152 J tendue et 673 J groupée.",
+        "muscles": "Les 521 J de différence sont le travail des muscles. Ils tirent jambes et bras vers l’intérieur alors que la rotation les pousse vers l’extérieur. Quand elle se redéploie, cette énergie revient au corps et la rotation redevient lente.",
+        "filmed": "Une comparaison avec un vrai plongeon : filmé, un plongeur en position carpée tournait à 673° par seconde, soit 1,87 tour. Avec le même moment cinétique, le modèle donne 2,1. Il est plié plus serré que lui, 5,7 au lieu de 6,8 kg·m².",
+        "platform": "La même loi debout, sur un disque tournant :",
+        "twist": "Comment un salto devient une vrille :",
+        "cat": "Comment un corps se retourne sans aucun moment cinétique :"
+      },
+      "computed": {
+        "flight": "La durée du vol : montée à 1 m/s, puis descente de la hauteur de la plateforme. De 10 m, cela fait 1,53 s.",
+        "turned": "L’angle dont le corps a tourné en arrivant à l’eau. Tendue ou groupée, I reste le même, et le calcul est rapide. Chaque fois qu’elle se fait petite ou se redéploie, la page additionne 20 petits pas avec la règle de Simpson.",
+        "fold": "La plongeuse commence à se faire petite 0,1 s après le départ. Il lui faut 0,25 s, et autant pour se redéployer. Un plongeur filmé mettait au moins un quart de seconde. La vitesse vers le haut et le début du mouvement sont supposés.",
+        "trunk": "Quand les jambes montent, le tronc va à leur rencontre, de 29° jusqu’à la position groupée. La page en tient compte. Quand elle se redéploie, il revient d’autant, et le nombre de tours à la fin n’en est pas changé.",
+        "left_out": "On laisse de côté le départ et l’élan des bras, l’air, la souplesse du corps et tout ce qui se passe sous l’eau. Qui se redéploie par un autre chemin que celui du pliage tourne en tout un peu plus ou un peu moins. Et les vraies plongeuses ne sont pas bâties comme la moyenne de 30 sportifs, tous des hommes."
+      },
+      "symbols": {
+        "omega": "vitesse de rotation",
+        "L": "moment cinétique pris au départ",
+        "I": "moment d’inertie du corps",
+        "k": "numéro de la partie du corps, de 1 à 5",
+        "mk": "masse de la partie du corps",
+        "ik": "son rayon de giration : à quelle distance sa masse se trouve de son propre milieu",
+        "rk": "distance de son centre de gravité à celui du corps entier",
+        "E": "énergie de la rotation",
+        "T": "durée du vol",
+        "v": "vitesse vers le haut au départ, 1 m/s",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "H": "hauteur de la plateforme",
+        "phi": "angle dont le corps a tourné",
+        "It": "moment d’inertie à l’instant t"
+      }
+    },
+    "checks": {
+      "cases": {
+        "somersault": {
+          "tucked": {
+            "title": "Groupée : 4,1 kg·m²",
+            "setting": "Le plongeon de la page, groupée.",
+            "reads": "Toutes les parties du corps additionnées, genoux ramenés.",
+            "why": "Compare la plongeuse groupée à la valeur publiée pour le même corps moyen. La page le recompose à partir de cinq parties et trouve 4,18. Un écart de 3 % est admis, car la source calcule autrement et arrondit."
+          },
+          "piked": {
+            "title": "Carpée : 5,8 kg·m²",
+            "setting": "Le plongeon de la page, carpée.",
+            "reads": "Toutes les parties du corps additionnées, jambes tendues contre le tronc.",
+            "why": "Vérifie la deuxième position. La page trouve 5,73."
+          },
+          "stretched": {
+            "title": "Tendue : 18,9 kg·m²",
+            "setting": "Le plongeon de la page, tendue, bras au-dessus de la tête.",
+            "reads": "Toutes les parties du corps additionnées, corps droit.",
+            "why": "Vérifie le corps tendu, où les distances comptent le plus. La page trouve 18,48."
+          },
+          "flight": {
+            "title": "Vol depuis 10 m : 1,5 à 1,6 s",
+            "setting": "Le plongeon de la page depuis la plateforme de 10 m.",
+            "reads": "Montée à 1 m/s, puis descente de 10 m.",
+            "why": "Vérifie la durée du vol. On compare au milieu, 1,55 s, et toute la plage de la source est admise."
+          },
+          "filmed": {
+            "title": "Un plongeon filmé : 1,87 tour par seconde",
+            "setting": "Carpée, avec le moment cinétique du plongeur filmé, 75 kg·m²/s.",
+            "reads": "Moment cinétique divisé par moment d’inertie, compté en tours. Mesuré : 673° par seconde.",
+            "why": "Compare le modèle à un vrai plongeur. Il trouve 2,08. Ce n’est pas une épreuve sévère : il était plié moins serré, d’où les 15 % admis."
+          },
+          "work": {
+            "title": "Se faire petite coûte 537 J",
+            "setting": "Le plongeon de la page, groupée.",
+            "reads": "L’énergie de la rotation après, moins celle d’avant.",
+            "why": "Vérifie le travail des muscles avec les moments d’inertie publiés. La page utilise les siens et trouve 521 J. Comme ils diffèrent de 2 %, un écart de 5 % est admis.",
+            "step": "L’énergie de rotation est I·ω²/2. Le moment cinétique L = I·ω reste le même, donc elle vaut L²/(2·I). La différence entre groupée (I₁) et tendue (I₀) est le travail qui doit venir de l’intérieur."
+          }
+        }
+      },
+      "symbols": {
+        "somersault_I": "moment d’inertie du corps",
+        "somersault_mk": "masse d’une partie du corps",
+        "somersault_ik": "son rayon de giration",
+        "somersault_rk": "distance de son centre de gravité à celui du corps entier",
+        "somersault_T": "durée du vol",
+        "somersault_v": "vitesse vers le haut au départ, 1 m/s",
+        "somersault_g": "accélération de la pesanteur, 9,81 m/s²",
+        "somersault_H": "hauteur de la plateforme, 10 m",
+        "somersault_n": "tours par seconde",
+        "somersault_L": "moment cinétique, 75",
+        "somersault_W": "travail des muscles",
+        "somersault_I1": "moment d’inertie groupée, 4,1",
+        "somersault_I0": "moment d’inertie tendue, 18,9"
+      }
+    }
+  }
+}

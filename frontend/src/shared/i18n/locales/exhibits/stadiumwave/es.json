@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "stadiumwave": {
+      "at": {
+        "stand": "En la grada, un grupo se levanta de un salto con los brazos en alto. Los de al lado los siguen y al cabo de un segundo vuelven a sentarse. Así, una ola da la vuelta a todo el estadio sin que nadie deje su asiento.",
+        "you": "Aquí hay 8000 personas sentadas en un anillo, y todas siguen la misma regla sencilla. Usted decide cuántas empiezan, con qué facilidad se dejan llevar, en quién se fijan y cuánto descansan después."
+      },
+      "view_scene": "El estadio desde arriba: un anillo de 20 filas, cada persona un punto, con colores para sentada, de pie y en descanso",
+      "view_chart": "Gráfico: quién está de pie y cuándo en la fila central, por asiento y tiempo",
+      "view_front": "Una fila de personas vista de lado: a la izquierda descansan, en el centro están de pie, a la derecha esperan sentadas; encima, barras con el tirón de las que están de pie",
+      "scene": {
+        "now": "{{s}} s · {{up}} de pie",
+        "ready": "sentada y lista",
+        "up": "de pie",
+        "resting": "descansando"
+      },
+      "chart": {
+        "time": "segundos",
+        "seat": "asiento en el anillo",
+        "caption": "La fila central, asiento por asiento; el tiempo avanza hacia arriba. Intenso: la persona está de pie. Pálido: descansa. Cada trazo se queda en su asiento; lo único inclinado es el dibujo que forman. El asiento 200 es el centro del grupo."
+      },
+      "front": {
+        "need": "falta: {{need}} %",
+        "resting": "descansan",
+        "up": "de pie",
+        "ready": "listas"
+      },
+      "play": {
+        "title": "Hacer la ola",
+        "hint": "¿Cuántas personas hacen falta para que la ola no se apague? ¿Y qué pasa si nadie descansa?",
+        "tries": "Pruebas preparadas",
+        "caption": "Visto desde arriba, con el grupo abajo en el centro. Cada intento se sigue como máximo durante un minuto.",
+        "group": "Grupo que empieza",
+        "group_hint": "Tantas personas se levantan en el mismo instante.",
+        "threshold_pct": "Umbral de contagio",
+        "threshold_pct_hint": "Esta parte de los vecinos tiene que estar de pie para que alguien se sume. Los cercanos cuentan más que los lejanos. Cuanto más bajo el umbral, más fácil es dejarse llevar.",
+        "side_pct": "Atención a un lado",
+        "side_pct_hint": "En quién se fija cada uno. Con 0 % cuentan igual los dos lados; con 100 %, casi solo los de la derecha; con −100 %, casi solo los de la izquierda.",
+        "reaction_s": "Tiempo de reacción",
+        "reaction_s_hint": "Desde la decisión hasta estar de pie. Cuanto más largo, más lenta la ola.",
+        "rest_s": "Descanso",
+        "rest_s_hint": "Durante este tiempo, después de sentarse, nadie se deja llevar.",
+        "speed": "Velocidad de la ola",
+        "seats_s": "{{seats}} asientos por segundo",
+        "lap": "Una vuelta",
+        "smallest": "Grupo mínimo que basta",
+        "not_even": "ni siquiera 80",
+        "width": "Ancho en asientos",
+        "round": "Lista de nuevo tras",
+        "no_front": "ninguna ola posible",
+        "try": {
+          "one": "Una ola",
+          "two": "Dos olas",
+          "few": "Muy pocos",
+          "restless": "Sin descanso"
+        },
+        "status": {
+          "start": "{{group}} personas se han levantado de un salto. Aún no las sigue nadie.",
+          "spreading": "Los primeros vecinos se suman.",
+          "one_cw": "Una ola recorre el estadio en el sentido de las agujas del reloj.",
+          "one_ccw": "Una ola recorre el estadio en sentido contrario a las agujas del reloj.",
+          "two": "Dos olas se alejan una de otra. Se encontrarán en el lado opuesto.",
+          "many": "Apenas se sientan, algo vuelve a levantarlas: una ola sigue a otra.",
+          "out": "A los {{s}} s todos están sentados. La ola solo encontró gente que descansaba.",
+          "fizzled": "Se apagó a los {{s}} s. {{group}} eran muy pocas; aquí hacen falta al menos {{need}}.",
+          "never": "Se apagó a los {{s}} s. Con estos ajustes no lo consiguen ni 80 personas."
+        }
+      },
+      "sweet": {
+        "answer": "Nadie corre; lo que corre es el gesto de levantarse. Cada persona salta en cuanto hay bastantes de pie a su lado, y así arrastra a las siguientes. Después se sienta y descansa un momento. La ola no necesita más que esta regla.",
+        "why": "¿Por qué no vuelve atrás? Quien está de pie tira hacia los dos lados. Delante de la ola hay gente sentada y lista, y esa gente salta. Si todos atienden por igual a los dos lados, como en el dibujo, el tirón es igual de fuerte detrás. Pero allí todos acaban de sentarse. Con una atención a un lado del 90 %, detrás de la ola no basta de todos modos.",
+        "caption": "La ola avanza hacia la derecha, aquí entre personas que atienden por igual a los dos lados. Las barras muestran qué parte de su vecindad está de pie, en tanto por ciento. Por encima de la línea discontinua basta. De las que están de pie se dibujan tres; la franja real es más ancha.",
+        "mass": "Un puñado de personas no basta. Con los ajustes de esta página, 14 se apagan enseguida y 15 levantan a todo el estadio. No hay término medio, porque la regla solo conoce sumarse o quedarse sentado.",
+        "direction": "Si todos atienden por igual a los dos lados, nacen dos olas. Tras unos 15 s se encuentran en el lado opuesto, cada una halla solo gente que descansa, y las dos se acaban. Si el vecino de la derecha cuenta claramente más, una de ellas muere al empezar. Queda una sola ola, en el sentido de las agujas del reloj."
+      },
+      "model": {
+        "intro": "Los especialistas llaman a esto un medio excitable. Cada persona está lista, de pie o descansando, siempre en ese orden. Solo puede saltar quien está lista.",
+        "rule": "La regla: alguien salta cuando las personas de pie que tiene cerca suman más peso que el umbral.",
+        "weights_intro": "Lo que cuenta un vecino depende de la distancia y del lado en que está sentado.",
+        "weights": "El peso baja con cada asiento de distancia; a los tres asientos queda algo más de un tercio. En el modelo nadie ve más allá de nueve asientos. El ángulo se mide desde el lado preferido.",
+        "weights_numbers": "Todos los pesos suman 1. Si los dos lados cuentan igual, hay un 45 % en cada lado y el resto en la propia columna. En esta página, el vecino de la izquierda cuenta solo la décima parte que el de la derecha.",
+        "front": "La velocidad de una ola recta: en un tiempo de reacción arrastra tantas columnas como sienten un tirón suficiente.",
+        "front_numbers": "Cuatro asientos por delante de la ola todavía se siente un 28 %, y la persona se suma; cinco asientos por delante es un 18 %, demasiado poco. Son cuatro asientos en 0,2 s, 20 asientos por segundo. Con 0,6 m por asiento, 12 m/s. En la otra dirección se reúne como mucho un 19 %, y allí no corre nada.",
+        "lap": "Para que la ola siga, las primeras personas deben estar listas de nuevo antes de que vuelva.",
+        "lap_numbers": "Recorrer 400 asientos lleva aquí 20 s, y cada persona vuelve a estar lista a los 3,2 s. Con 30 s de descanso, la ola encuentra tras una vuelta solo gente que descansa y se acaba. Sin ningún descanso, la gente del punto de partida vuelve a levantarse enseguida, y de allí sale una ola tras otra. A los 20 s están de pie a la vez unas cuatro quintas partes del estadio.",
+        "nature": "Illés Farkas, Dirk Helbing y Tamás Vicsek midieron 14 olas en vídeos, en estadios con más de 50 000 personas: unos 12 m/s o 20 asientos por segundo, de 6 a 12 m de ancho, iniciadas por unas pocas docenas de personas como mucho. En 2002 escribieron que la ola corre más a menudo en el sentido de las agujas del reloj. Cuatro años después, dos de ellos contaron en 15 grabaciones 7 en ese sentido y 8 en el otro.",
+        "to_nerve": "Los mismos tres estados llevan un impulso por una fibra nerviosa:",
+        "to_defib": "En el músculo del corazón, el descanso mantiene en orden la excitación. Lo que ocurre cuando unas ondas persiguen a otras se ve en:",
+        "to_reaction": "También en un líquido pueden correr ondas así:"
+      },
+      "symbols": {
+        "w": "peso del vecino j para la persona i; todos juntos, 1",
+        "C": "umbral de contagio, aquí 0,23",
+        "ij": "la persona y su vecino",
+        "r": "distancia en asientos",
+        "phi": "ángulo desde el lado preferido",
+        "s": "atención a un lado, aquí 0,9",
+        "delta": "la mitad de la atención a un lado",
+        "v": "velocidad en asientos por segundo",
+        "k": "columnas que se suman a la vez",
+        "tau": "tiempo de reacción",
+        "S": "parte de los pesos situada a k o más columnas en el lado de la ola",
+        "Tup": "tiempo de pie, 1 s",
+        "Trest": "tiempo de descanso",
+        "U": "asientos de toda la vuelta, 400",
+        "z": "contador de una persona: 0 significa lista; si no, pasos desde la decisión",
+        "z_next": "contador un paso después",
+        "Z": "último paso del descanso",
+        "pull": "peso de las personas de pie cercanas"
+      },
+      "computed": {
+        "system": "El tiempo avanza en pasos de 0,1 s. En cada paso, cada una de las 8000 personas mira quién está de pie cerca, y todas deciden a la vez.",
+        "counter": "Cada persona tiene un contador. Salta a 1 cuando el tirón basta, cuenta la reacción, el tiempo de pie y el descanso, y vuelve a 0.",
+        "solved": "Como solo cuentan asientos y pasos enteros, la velocidad cambia a saltos y no poco a poco. La página halla el grupo mínimo probando: divide el intervalo por la mitad hasta fijar el límite.",
+        "own": "La regla, los pesos y los tiempos proceden de los trabajos de Farkas, Helbing y Vicsek. Aquí hay tres diferencias. Falta el azar, para que cada intento acabe igual. El anillo tiene 20 filas en lugar de 80. Y la atención a un lado es mucho más fuerte que la suya; está elegida para que salga la velocidad medida. En Farkas y Vicsek importa además si uno ve venir la ola.",
+        "left_out": "No están en el modelo: las diferencias entre personas, las ganas con que se espera la ola, las escaleras, los huecos y los asientos vacíos. Y nadie se cansa del juego. Por eso la ola sigue aquí sin fin, y en un estadio no."
+      }
+    },
+    "checks": {
+      "cases": {
+        "stadiumwave": {
+          "pace": {
+            "title": "20 asientos por segundo",
+            "setting": "El inicio de la página, a los 10 s.",
+            "reads": "De los vídeos: unos 12 m/s o 20 asientos por segundo.",
+            "why": "Comprueba que la ola mantiene su velocidad durante 160 asientos. La atención a un lado está elegida para esta velocidad; no es una predicción."
+          },
+          "width": {
+            "title": "¿Qué ancho tiene la franja?",
+            "setting": "El inicio de la página, a los 10 s.",
+            "reads": "De los vídeos: de 6 a 12 m, unos 15 asientos.",
+            "why": "Comprueba el ancho, que nadie ha ajustado. El modelo da 20 asientos, el extremo superior de lo medido."
+          },
+          "even": {
+            "title": "Los dos lados igual: 15 asientos por segundo",
+            "setting": "Atención a un lado 0 %, a los 8 s.",
+            "reads": "Tres columnas por delante de la ola se siente un 23,7 %; cuatro por delante, solo un 16,2 %.",
+            "why": "Comprueba la velocidad con los pesos sumados a mano.",
+            "step": "Se suman los pesos de todos los asientos hasta 9 asientos de distancia, y luego los situados a 3 o más columnas de un lado. Su parte supera el umbral del 23 %; la de 4 columnas en adelante queda por debajo. Son 3 asientos en 0,2 s."
+          },
+          "again": {
+            "title": "A los 20 s vuelve",
+            "setting": "El inicio de la página, a los 25 s.",
+            "reads": "400 asientos, 20 por segundo.",
+            "why": "Comprueba el anillo: la misma persona salta otra vez exactamente una vuelta después.",
+            "step": "Wikipedia dice que la ola sigue si las primeras personas vuelven a estar listas. Lo están a los 3,2 s, y la vuelta dura 400 asientos entre 20 asientos por segundo."
+          },
+          "stopped": {
+            "title": "Un descanso demasiado largo la apaga",
+            "setting": "Descanso 30 s, a los 25 s.",
+            "reads": "La vuelta dura 20 s; el descanso, 30 s.",
+            "why": "Comprueba que tras una vuelta ya no queda nadie de pie."
+          },
+          "meeting": {
+            "title": "Dos olas se apagan entre sí",
+            "setting": "Atención a un lado 0 %; el botón muestra el intento a los 13 s, y se cuenta hasta los 25 s.",
+            "reads": "Las veces que se levanta la persona situada justo enfrente del grupo: una.",
+            "why": "Comprueba que las olas no se atraviesan como en el agua.",
+            "step": "Farkas y Vicsek describen dos olas iguales en sentidos opuestos. En el lado opuesto, cada una encuentra gente que acaba de levantarse con la otra. Quien descansa detiene una ola."
+          }
+        }
+      },
+      "symbols": {
+        "stadiumwave_v": "velocidad en asientos por segundo",
+        "stadiumwave_T": "duración de una vuelta",
+        "stadiumwave_b": "ancho de la franja de pie, en asientos",
+        "stadiumwave_k": "columnas que se suman a la vez",
+        "stadiumwave_tau": "tiempo de reacción",
+        "stadiumwave_S": "parte de los pesos situada a k o más columnas en un lado",
+        "stadiumwave_U": "asientos de toda la vuelta",
+        "stadiumwave_Trest": "tiempo de descanso",
+        "stadiumwave_n": "personas que siguen de pie",
+        "stadiumwave_m": "veces que se levanta la persona situada enfrente del grupo"
+      }
+    }
+  }
+}

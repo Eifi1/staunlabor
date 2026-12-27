@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "forecast": {
+      "at": {
+        "service": "Pour prévoir le temps, il faut savoir quel temps il fait maintenant. Personne ne le sait exactement : les mesures ont des erreurs et des lacunes. Le Centre européen pour les prévisions météorologiques à moyen terme ne calcule donc pas une prévision mais 51 : une avec les meilleures données disponibles et 50 avec des départs et des modèles légèrement modifiés (état 2020).",
+        "page": "Ici, cinquante calculs prévoient le temps d’une atmosphère jouet : 40 lieux autour de la Terre, avec un seul nombre à chacun. L’un de ces lieux est le vôtre. Si son nombre dépasse 4, nous appelons cela de la pluie. Cet air a peu en commun avec le vrai temps, sauf ce qui compte ici : les petites erreurs grandissent."
+      },
+      "view_skies": "Cinquante petits ciels, chacun avec un nuage de pluie ou un soleil, et à côté, en grand, le ciel qui est vraiment venu",
+      "view_plume": "Le nombre à votre lieu sur quinze jours : cinquante lignes fines, d’abord ensemble, puis dispersées",
+      "view_growth": "L’écart entre les calculs sur quinze jours, pour quatre erreurs de départ",
+      "view_told": "Probabilité de pluie annoncée et part des cas où il a plu : dix points près de la ligne oblique",
+      "view": {
+        "heading": "Jour {{day}} : {{n}} sur 50 disent pluie",
+        "came": "Ce qui est venu",
+        "wet": "pluie",
+        "dry": "sec",
+        "runs": "50 calculs",
+        "days": "{{n}} jours",
+        "errors": "Erreur au départ :",
+        "rained": "fréquence réelle de la pluie",
+        "said": "probabilité annoncée"
+      },
+      "play": {
+        "title": "Regardez quinze jours en avant",
+        "hint": "Laissez défiler les jours : à partir de quand les cinquante ne sont-ils plus d’accord ? Réduisez ensuite l’erreur au départ : combien de jours gagnez-vous ?",
+        "air": "L’air",
+        "air_chaotic": "chaotique",
+        "air_ordered": "ordonné",
+        "other": "Autre temps",
+        "caption": "Chaque case est un calcul et garde sa place : nuage pour la pluie, soleil pour le sec. À droite, ce qui est vraiment venu dans le modèle. Deux secondes font un jour.",
+        "plume_caption": "Le nombre à votre lieu. Au-dessus de 4, dans la partie teintée, il pleut. Le trait est le moment ci-dessus, le triangle le jour jusqu’où voit la prévision. S’il manque, elle voit au-delà des 15 jours.",
+        "day": "Jours d’avance",
+        "days_unit": "jours",
+        "day_hint": "Quel jour est montré, à six heures près.",
+        "error": "Erreur au départ",
+        "error_hint": "De combien la mesure se trompe, comparé aux variations habituelles du temps.",
+        "drive": "Force motrice de l’air",
+        "drive_hint": "Ce qui maintient l’air en mouvement. Jusqu’à 4 environ, il reste ordonné ; 8 est la valeur de la source.",
+        "status": {
+          "all_wet": "Les 50 calculs disent pluie.",
+          "all_dry": "Les 50 calculs disent sec.",
+          "some": "Pour la pluie : {{n}} calculs sur 50, soit {{percent}} %.",
+          "came_wet": "Il a plu.",
+          "came_dry": "Il est resté sec."
+        },
+        "chance": "Probabilité de pluie",
+        "spread": "Désaccord des calculs",
+        "sees": "Jusqu’où voit la prévision",
+        "sees_all": "plus de 15 jours",
+        "doubling": "Une erreur double en",
+        "no_doubling": "ne grandit pas durablement",
+        "usual": "Fréquence de la pluie en général"
+      },
+      "sweet": {
+        "answer": "Parce que personne ne connaît exactement le temps d’aujourd’hui et que la petite erreur double encore et encore, dans ce modèle tous les 2,05 jours en moyenne. Après deux semaines, elle est presque aussi grande que les variations du temps lui-même. Les cinquante calculs montrent où l’on en est : tant qu’ils sont d’accord, on sait quelque chose.",
+        "better": "Mieux mesurer aide, mais chaque fois seulement un peu. Si l’on divise par deux l’erreur au départ, de 20 à 10, à 5 puis à 2,5 %, la prévision voit, en moyenne sur beaucoup de départs, à 2,5, 4,5, 7 et 8,75 jours : chaque division ne gagne qu’environ deux jours.",
+        "growth_caption": "L’écart entre les calculs. 100 % : autant que le temps varie de toute façon. Points : la moitié est atteinte, la prévision ne voit pas plus loin ; dessous, le jour.",
+        "seventy": "Et que veut dire « 70 % de pluie » ? Que 35 des 50 calculs donnent de la pluie. Une seule prévision de ce genre ne peut être ni confirmée ni réfutée : dans le temps par lequel la page commence, 35 calculs disent pluie après 8,75 jours et de nouveau après 10,5 ; une fois elle vient, une fois non. On ne peut en vérifier que beaucoup ensemble. Sur 2400 prévisions pour le cinquième jour, 112 annonçaient entre 70 et 80 %, 74 en moyenne ; dans 67 % de ces cas, il a plu dans le modèle.",
+        "told_caption": "2400 prévisions pour le cinquième jour, en dix groupes. Sur la ligne oblique, il a plu exactement aussi souvent qu’annoncé.",
+        "real": "Et les vraies prévisions ? L’agence américaine NOAA indique environ 90 % de prévisions justes à cinq jours, environ 80 à sept, et seulement la moitié environ à dix et plus. MétéoSuisse écrit qu’après 10 jours la prévisibilité est pratiquement perdue."
+      },
+      "model": {
+        "intro": "40 lieux se trouvent sur un cercle de latitude autour de la Terre. À chacun, un nombre X décrit le temps qu’il y fait ; Edward Lorenz et Kerry Emanuel, auteurs du modèle, pensaient par exemple à la température ou au tourbillon. Trois choses le changent.",
+        "air": "Ce qui est apporté par les voisins (le produit), ce qui se perd (−X) et ce qui entraîne l’air (F). Après le dernier lieu revient le premier.",
+        "chaos": "Jusqu’à F = 4 environ, une onde régulière fait le tour de la Terre et les petites erreurs ne grandissent pas durablement. Au-dessus, l’air devient chaotique. À F = 8, une petite erreur double en moyenne en 2,05 jours ; Lorenz et Emanuel donnent 2,1. Certains jours, cela va nettement plus vite ou plus lentement.",
+        "horizon": "Une règle approchée : c’est le nombre de fois que l’erreur de départ doit doubler pour atteindre la moitié des variations habituelles. De 10 à 50 %, il faut 2,32 doublements, soit 4,75 jours.",
+        "tenfold": "Mesurer dix fois mieux ferait gagner 6,8 jours d’après cette règle. Pour le vrai temps des latitudes moyennes, Fuqing Zhang et d’autres l’ont calculé en 2019 avec deux grands modèles météo : jusqu’à 5 jours de plus que les quelque 10 d’aujourd’hui.",
+        "chance": "La probabilité de pluie n’est ici qu’une proportion : combien des cinquante calculs donnent de la pluie à votre lieu.",
+        "pendulum": "La même chose avec deux pendules au lieu du temps :"
+      },
+      "computed": {
+        "steps": "Un pas dure six heures, calculé par la méthode de Runge et Kutta, comme dans l’article de Lorenz et Emanuel (1998). Cinq jours pour une unité de temps, c’est leur hypothèse ; elle seule fait des nombres du modèle des jours.",
+        "starts": "La « nature » est elle-même un calcul du modèle, après 90 jours de mise en route. On la mesure avec une erreur aléatoire à chaque lieu. Les cinquante partent de cette mesure, chacun avec sa propre erreur de même taille. Vue depuis la mesure, la nature est donc un calcul parmi les autres.",
+        "chosen": "Choisi par nous : qu’il pleut au-dessus de 4, ce qui rend un tiers du temps pluvieux à F = 8 ; et que la prévision « voit » tant que les calculs, en moyenne sur les 40 lieux, s’écartent de moins de la moitié des variations habituelles du temps. Avec une autre limite, ce seraient d’autres jours.",
+        "left_out": "Presque tout ce qui fait le temps est laissé de côté : altitude, mer et terre, saisons, orages. Surtout, la nature obéit ici exactement aux équations de la prévision. En réalité, le modèle météo n’est lui aussi qu’approximatif. Les probabilités annoncées ne sont donc pas fiables d’elles-mêmes ; on peut les ajuster d’après d’anciennes prévisions."
+      },
+      "symbols": {
+        "X": "nombre décrivant le temps en un lieu",
+        "j": "numéro du lieu, de 1 à 40",
+        "t": "temps, en unités de cinq jours",
+        "F": "force motrice de l’air",
+        "T": "jusqu’où voit la prévision",
+        "tau": "temps moyen de doublement d’une erreur",
+        "e0": "erreur au départ, en pour cent des variations habituelles",
+        "p": "probabilité de pluie",
+        "n": "nombre de calculs avec pluie"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "forecast_tau": "temps moyen de doublement d’une erreur",
+        "forecast_f": "force motrice de l’air",
+        "forecast_p": "probabilité de pluie",
+        "forecast_n": "nombre de calculs avec pluie",
+        "forecast_lambda": "croissance moyenne d’une petite erreur (exposant de Liapounov)",
+        "forecast_sigma": "variation habituelle du temps (écart type de X)",
+        "forecast_mean": "moyenne de X sur une longue durée",
+        "forecast_came": "part des cas où il a plu",
+        "forecast_said": "probabilité de pluie annoncée"
+      },
+      "cases": {
+        "forecast": {
+          "doubling": {
+            "title": "Une erreur double en 2,1 jours",
+            "setting": "Le temps par lequel la page commence, F = 8.",
+            "reads": "La croissance correspond à un doublement en 0,42 unité de temps de cinq jours.",
+            "why": "Vérifie le nombre sur lequel tout repose. Ici 2,05 jours, en moyenne sur 1000 jours ; la source donne deux chiffres."
+          },
+          "harder": {
+            "title": "Entraîné plus fort : 1,5 jour",
+            "setting": "Le même air, entraîné plus fort : F = 10.",
+            "reads": "Avec F = 10, le doublement se raccourcit à 1,5 jour.",
+            "why": "Vérifie qu’un air plus agité se prévoit moins bien, et de combien. Ici 1,53 jour."
+          },
+          "usual": {
+            "title": "Variation habituelle : 3,6",
+            "setting": "Le temps par lequel la page commence, F = 8.",
+            "reads": "À la longue, X varie autour de sa moyenne de 2,3 avec un écart type de 3,6.",
+            "why": "Vérifie l’étalon : la page y mesure chaque erreur. Ici 3,64."
+          },
+          "balance": {
+            "title": "L’énergie reste en équilibre : 4,37",
+            "setting": "Le même air, entraîné plus fort : F = 10.",
+            "reads": "Moyenne et variation sont liées : à la longue, il se perd autant d’énergie que l’entraînement en fournit.",
+            "why": "Vérifie les pas du calcul sur 1000 jours. La relation n’est exacte que sur un temps infini, d’où une marge de 0,2 %.",
+            "step": "L’équation (2) de la source donne la moyenne de X² comme F·X̄ ; on soustrait X̄² et on prend la racine. X̄ est la moyenne trouvée par la page sur 1000 jours, 2,57 : √(2,57 · 7,43) = 4,37."
+          },
+          "share": {
+            "title": "30 calculs sur 50 : 60 %",
+            "setting": "Un autre temps, neuf jours d’avance.",
+            "reads": "Si 30 calculs sur 50 disent pluie, la probabilité est de 60 %.",
+            "why": "À compter vous-même : comptez les nuages."
+          },
+          "seventy": {
+            "title": "« 70 % » tient-il sa promesse ?",
+            "setting": "Le temps de la page après 8,75 jours : 35 sur 50 disent pluie. Vérifié sur 112 prévisions pour le cinquième jour.",
+            "reads": "Une prévision fiable se réalise aussi souvent qu’elle le dit.",
+            "why": "Vérifie les prévisions qui annonçaient de 70 à moins de 80 %, 74 en moyenne : il a plu dans 67 % des cas. Avec 112 cas seulement, dont des lieux voisins, la part fluctue, d’où une marge de 15 %.",
+            "step": "La source dit seulement ce que fiable veut dire : la part qui se réalise est égale à la part annoncée. Les deux parts sont comptées ici dans le modèle : 74 % annoncés en moyenne, 67 % réalisés."
+          }
+        }
+      }
+    }
+  }
+}

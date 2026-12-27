@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "coffeering": {
+      "at": {
+        "stain": "Une goutte de café sur la table est brune partout. Une fois sèche, elle laisse une tache claire au bord foncé. Pendant le séchage, le café s’est donc déplacé vers l’extérieur.",
+        "home": "L’eau salée et l’aquarelle font de même. La pesanteur n’y est pour rien : une équipe de recherche a laissé sécher des gouttes suspendues à l’envers et a obtenu le même bord.",
+        "play": "Laissez sécher la goutte et observez les grains. Quand arrivent-ils le plus nombreux au bord ? Posez ensuite dessus un couvercle percé d’un trou."
+      },
+      "view_drop": "La goutte qui sèche : en haut vue de côté, avec des flèches pour la vapeur et le courant, en bas vue de dessus, avec les grains de café",
+      "view_rim": "La part du café au bord pendant que la goutte sèche, pour trois façons de sécher",
+      "view_balance": "Du milieu au bord : à quelle vitesse la surface descend et combien d’eau s’évapore",
+      "scene": {
+        "side": "De côté, hauteurs triplées",
+        "above": "De dessus"
+      },
+      "rim": {
+        "done": "temps de séchage écoulé",
+        "ring": "café au bord",
+        "caption": "Le point est votre goutte. À l’air libre, la moitié du café est au bord après 70 % du temps ; avec de l’eau tout autour, plus de la moitié n’arrive que dans le dernier dixième du temps."
+      },
+      "balance": {
+        "middle": "milieu",
+        "edge": "bord",
+        "across": "du milieu au bord",
+        "amount": "multiple de la moyenne",
+        "sinks": "descente de la surface",
+        "leaves": "évaporation",
+        "caption": "À l’air libre, dans le modèle. À gauche du trait discontinu, la surface descend plus vite que l’eau ne s’y évapore : l’excédent coule vers l’extérieur. À droite, la descente ne suffit pas. La courbe de l’évaporation est coupée juste avant le bord, où elle monte sans limite."
+      },
+      "play": {
+        "title": "Une goutte sèche",
+        "hint": "Ici, chaque goutte sèche en 14 secondes ; le temps qu’il lui faudrait vraiment figure parmi les chiffres.",
+        "air": "Où la vapeur peut aller",
+        "airs": {
+          "open": "Air libre",
+          "bath": "Eau tout autour",
+          "hole": "Couvercle troué"
+        },
+        "done": "Temps de séchage écoulé",
+        "done_hint": "C’est aussi la part d’eau disparue : dans le modèle, il s’en évapore autant chaque minute.",
+        "radius_mm": "Rayon de la goutte",
+        "radius_mm_hint": "Rayon double, même angle : quatre fois plus de temps pour sécher.",
+        "angle_deg": "Angle au bord",
+        "angle_deg_hint": "Entre la table et la surface, au début. Plus il est grand, plus la goutte est haute.",
+        "humidity": "Humidité de l’air",
+        "humidity_hint": "À 20 °C. Dans un air à 90 %, il faut cinq fois plus de temps qu’à 50 %. Dans le modèle, cela ne change rien au bord de la tache sèche.",
+        "caption": "Flèches vers le haut : combien d’eau s’évapore à cet endroit. Flèches dans la goutte : à quelle vitesse l’eau coule vers l’extérieur ; elles ne dépassent jamais un quart du rayon environ. La largeur du bord est dessinée, non calculée.",
+        "status": {
+          "wet": "La goutte est encore toute mouillée, le café y est partout aussi dense.",
+          "moves": "Après {{time}}, {{gone}} % de l’eau a disparu, et {{ring}} % du café est déjà au bord.",
+          "stays": "Après {{time}}, {{gone}} % de l’eau a disparu. Le café reste où il est : dans le modèle, rien ne coule sous ce couvercle.",
+          "dry_rim": "Sèche après {{time}}. Dans le modèle, tout le café est au bord.",
+          "dry_even": "Sèche après {{time}}. Une tache sans bord : le café est là où il flottait au début, plus épais au milieu."
+        },
+        "ring_tile": "Café au bord",
+        "dry_tile": "Temps de séchage",
+        "speed_tile": "Courant près du bord",
+        "speed_note": "à 0,1 mm du bord",
+        "origin_tile": "Déjà au bord",
+        "origin_note": "ce qui est parti de plus loin du milieu que cette distance",
+        "height_tile": "Hauteur au milieu",
+        "volume_tile": "Volume au début",
+        "loss_tile": "Évaporation"
+      },
+      "model": {
+        "intro": "Même sur une table qui paraît lisse, le bord de la goutte trouve de petites aspérités où s’accrocher. La goutte ne peut donc pas rétrécir, seulement s’aplatir. Le modèle la prend pour un dôme peu élevé.",
+        "cap": "Le dôme est le plus haut au milieu et nul au bord. L’angle θ au bord diminue régulièrement jusqu’à ce que la goutte soit sèche, après le temps T. La surface descend donc le plus vite au milieu, et pas du tout au bord.",
+        "vapour": "Voilà combien d’eau s’évapore par surface. Une molécule d’eau au-dessus du milieu retombe souvent dans la goutte ; au bord, elle a de l’air libre autour d’elle et s’échappe plus facilement. La formule vaut pour une goutte plate dont la vapeur se répand sans vent.",
+        "life": "Ensemble, cela donne le temps de séchage. La goutte de départ a un rayon de 3 mm et un angle de 15°, soit 5,6 µl. Dans un air à 50 % d’humidité, elle sèche en 37 minutes dans le modèle.",
+        "gap": "Or deux choses ne s’accordent pas. Au milieu, la surface descend quatre fois plus vite que l’eau ne s’y évapore. Au bord, beaucoup d’eau s’évapore et la surface descend à peine. Ce n’est possible que si de l’eau coule de l’intérieur vers l’extérieur. Elle emporte le café.",
+        "flow": "Voilà à quelle vitesse elle coule, en moyenne sur la profondeur. Vers le bord, V tend vers zéro et l’eau va de plus en plus vite. Il en va de même vers la fin du temps T : presque autant d’eau doit alors passer par une goutte toujours plus plate. Après 90 % du temps, elle coule dix fois plus vite qu’au début.",
+        "rim": "Cette part du café est au bord au temps t. Après la moitié du temps, c’est 30 % ; après 70 % du temps, la moitié. Près d’un quart arrive dans le dernier dixième. À la fin, dans le modèle, tout y est.",
+        "airs": "Robert Deegan et ses collègues ont mis l’explication à l’épreuve avec trois gouttes égales. L’une a séché à l’air libre. La deuxième était entourée d’eau et s’évaporait à peu près partout autant. Toutes deux ont eu un bord. Sur la troisième était posé un couvercle avec un petit trou au-dessus du milieu : elle s’évaporait surtout là, et la tache est devenue uniforme. Sur du téflon lisse, où le bord n’accroche pas, la goutte s’est rétractée ; là non plus, pas de bord.",
+        "real": "Les vraies gouttes ne suivent pas tout à fait le modèle. Avec des billes de 1 µm, il n’est arrivé au bord, au début, qu’environ la moitié de ce qui était calculé. Une partie s’est rassemblée à la surface, qui la ramenait vers le milieu, avant de gagner malgré tout le bord vers la fin. La durée ne correspond pas toujours non plus : chez Deegan, une goutte de 2,08 mm de rayon était sèche après 326 s. Le modèle met 531 s, même dans de l’air tout à fait sec à 20 °C. La température et l’humidité de cet essai ne sont pas indiquées.",
+        "long": "La forme des grains compte aussi. En 2011, Peter Yunker et ses collègues ont montré que des particules allongées s’attirent si fort à la surface de l’eau qu’elles y restent accrochées entre elles et n’atteignent pas le bord. La tache devient uniforme. Ce modèle ne connaît que des grains qui suivent simplement l’eau.",
+        "history": "Le groupe de Deegan a publié l’explication par le courant en 1997. En 2011, Álvaro Marín et ses collègues ont appelé la cohue de la fin « rush hour » : les billes arrivées tôt se rangent en cristal ; les dernières sont poussées dessus en désordre.",
+        "more": "Ce qui se passe encore quand un liquide s’évapore, et comment l’eau transporte des colorants :"
+      },
+      "symbols": {
+        "h": "hauteur de la goutte à cet endroit",
+        "r": "distance au milieu",
+        "R": "rayon de la goutte",
+        "theta": "angle au bord, en radians",
+        "theta0": "angle au bord au début",
+        "t": "temps depuis le début",
+        "T": "temps jusqu’à ce que la goutte soit sèche",
+        "J": "eau évaporée par surface et par seconde",
+        "D": "à quelle vitesse la vapeur se répand dans l’air",
+        "dc": "vapeur que l’air peut encore prendre",
+        "rho": "masse volumique de l’eau",
+        "v": "vitesse de l’eau vers l’extérieur",
+        "V": "1 au milieu, 0 au bord",
+        "m": "café déjà au bord",
+        "m0": "café dans toute la goutte",
+        "V0": "V à l’endroit d’où le grain est parti",
+        "q": "exposant qui découle de λ",
+        "lambda": "à quel point l’évaporation favorise le bord : ½, 0 ou −1"
+      },
+      "computed": {
+        "steps": "Le calcul se passe de pas de temps. Pour chacun des 320 grains dessinés, une formule dit où il est à tout moment.",
+        "grain": "Dès que le côté gauche atteint 1, le grain est au bord. Pour les trois façons de sécher, seul λ change : ½ à l’air libre, 0 avec de l’eau tout autour. Avec −1, l’eau s’évapore exactement là où la surface descend ; q est alors nul et rien ne bouge. C’est ainsi que le modèle lit le couvercle troué.",
+        "values": "À 20 °C, l’air saturé contient 17,3 g d’eau par m³ ; à 50 % d’humidité, il lui en manque la moitié. Le modèle suppose le même temps de séchage pour les trois façons, afin de pouvoir les comparer. En réalité, ce devrait être plus long avec de l’eau tout autour ou sous un couvercle.",
+        "left_out": "Ce qui est laissé de côté : l’évaporation refroidit la goutte, ce qui entraîne à la surface des courants propres ; leur poids aplatit les grandes gouttes ; les grains qui coulent au fond ; et le moment où un vrai bord lâche prise. Pour des gouttes hautes, le calcul est moins exact : à 30°, le vrai dôme contient 5 % de plus."
+      },
+      "sweet": {
+        "pinned": "Le bord reste accroché. S’il pouvait reculer, la goutte deviendrait simplement plus petite. Mais ainsi, l’eau doit affluer là où il s’en évapore le plus, c’est-à-dire à l’extérieur.",
+        "quarrel": "L’image montre le désaccord entre descente et évaporation. En deçà de 78 % du rayon, la goutte cède plus d’eau qu’il ne s’en évapore là ; au-delà, moins.",
+        "rush": "Le bord s’aide même lui-même : le café qui s’y dépose le retient encore mieux. Pour obtenir une tache uniforme, en imprimerie par exemple, il faut donc libérer le bord, déplacer l’évaporation ou arrêter les particules."
+      }
+    },
+    "checks": {
+      "cases": {
+        "coffeering": {
+          "loss": {
+            "title": "Combien d’eau se perd",
+            "setting": "3 mm, 15°, air sec, air libre ; au début.",
+            "reads": "Deegan et ses collègues, 2000 : 16,5 µg par seconde et par centimètre de rayon, calculés pour de l’air sec à 20 °C.",
+            "why": "Vérifie l’évaporation de toute la goutte, divisée par son rayon. Ils ont mesuré 16,1 ± 0,4. Leur valeur pour la vapeur n’est pas indiquée, d’où 1 % de tolérance. Le µ manque à l’impression ; il figure sur l’axe du graphique."
+          },
+          "life": {
+            "title": "Jusqu’à ce que la goutte soit sèche",
+            "setting": "3 mm, 15°, 30,6 % d’humidité, air libre ; à la fin.",
+            "reads": "Popov, 2005, équation 32, avec les valeurs de Marín et ses collègues : il manque à l’air 12 g de vapeur par m³.",
+            "why": "Vérifie le temps de séchage. La formule est calculée ici à la main avec les nombres du second article."
+          },
+          "half": {
+            "title": "La moitié est au bord",
+            "setting": "3 mm, 15°, 50 %, air libre ; après 70 % du temps.",
+            "reads": "Popov, 2005, équation 44 : la part du café dans le bord au temps t.",
+            "why": "Vérifie la part qu’affiche la page. Après sept dixièmes du temps, c’est presque exactement la moitié."
+          },
+          "origin": {
+            "title": "D’où vient le bord",
+            "setting": "3 mm, 15°, 50 %, air libre ; après la moitié du temps.",
+            "reads": "Popov, 2005, équation 43 : la distance au milieu dont les grains arrivent à l’instant.",
+            "why": "Vérifie le chiffre « Déjà au bord » : ce qui est parti de plus loin que 2,02 mm est arrivé après la moitié du temps."
+          },
+          "bath": {
+            "title": "Avec de l’eau tout autour, le café arrive plus tard",
+            "setting": "3 mm, 15°, 50 %, eau tout autour ; après 90 % du temps.",
+            "reads": "Deegan et ses collègues, 2000, équation 11 ; pour une goutte qui s’évapore partout autant, λ = 0.",
+            "step": "On met λ = 0 dans l’équation 11. L’exposant (1 + λ)/2 devient ½, et 2/(1 + λ) devient 2.",
+            "why": "Vérifie la deuxième façon de sécher. Après neuf dixièmes du temps, même pas la moitié n’est arrivée ; à l’air libre, ce serait 77 %."
+          },
+          "rush": {
+            "title": "La cohue de la fin",
+            "setting": "5 mm, 15°, 30,6 % d’humidité, air libre ; après 90 % du temps.",
+            "reads": "Marín et ses collègues, 2011, équation 1 : la vitesse moyenne de l’eau près du bord.",
+            "why": "Vérifie le courant à 0,1 mm du bord. L’équation ne vaut que tout près du bord ; à cette distance, le calcul complet donne 1,7 % de plus. 2 % sont admis."
+          }
+        }
+      },
+      "symbols": {
+        "coffeering_t": "temps depuis le début",
+        "coffeering_T": "temps jusqu’à ce que la goutte soit sèche",
+        "coffeering_m": "café déjà au bord",
+        "coffeering_m0": "café dans toute la goutte",
+        "coffeering_D": "à quelle vitesse la vapeur se répand dans l’air",
+        "coffeering_dc": "vapeur que l’air peut encore prendre",
+        "coffeering_rho": "masse volumique de l’eau",
+        "coffeering_Mdot": "eau évaporée par seconde",
+        "coffeering_R": "rayon de la goutte",
+        "coffeering_theta0": "angle au bord au début, en radians",
+        "coffeering_theta": "angle au bord à cet instant, en radians",
+        "coffeering_r0": "distance au milieu dont les grains arrivent à l’instant",
+        "coffeering_u": "vitesse de l’eau, en moyenne sur la profondeur",
+        "coffeering_r": "distance au milieu"
+      }
+    }
+  }
+}

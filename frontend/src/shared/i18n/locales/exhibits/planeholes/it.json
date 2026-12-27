@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "planeholes": {
+      "at": {
+        "plane": "Una flotta decolla e viene colpita, con la stessa densità su tutto l’aereo. Si vede solo ciò che si può vedere a terra: i buchi degli aerei tornati, tutti riportati su un’unica immagine.",
+        "armour": "La corazza basta per una sola parte. Scelga quale la riceve: gli stessi colpi arrivano un’altra volta, e si vede quanti aerei tornano adesso. L’aereo e i suoi numeri sono un esempio di calcolo, non un tipo preciso."
+      },
+      "view_scene": "Un aereo visto dall’alto con i buchi di tutti gli aerei tornati",
+      "view_reckon": "Quattro barre: per ogni parte, il pericolo calcolato che un colpo lì faccia cadere l’aereo",
+      "view_trick": "Quattro barre: per ogni parte, i buchi per metro quadrato sugli aerei tornati, accanto a tutti i colpi",
+      "play": {
+        "title": "La flotta e i suoi buchi",
+        "hint": "All’avvio parte una nuova flotta. Corazzi una parte e confronti quanti aerei tornano.",
+        "caption": "Ogni punto è un buco in uno degli aerei tornati. I numeri a destra li contano per ogni parte, a sinistra c’è il suo nome. La parte corazzata ha un bordo spesso.",
+        "back_of": "{{back}} tornati su {{sent}}",
+        "seen_dot": "buco, tornato",
+        "lost_dot": "colpo, perduto",
+        "source": "Aerei di chi",
+        "source_fleet": "La sua flotta",
+        "source_wald": "Esempio di Wald",
+        "armour": "Corazza",
+        "no_armour": "nessuna",
+        "show": "Mostrare",
+        "show_back": "solo i tornati",
+        "show_all": "anche i perduti",
+        "planes": "Aerei",
+        "planes_hint": "Più piccola è la flotta, più il caso inganna: con 50 aerei il calcolo indica spesso la parte sbagliata.",
+        "hits": "Colpi per aereo, in media",
+        "hits_hint": "Alcuni aerei non ne ricevono nessuno, altri diversi.",
+        "down_engines": "Caduta dopo un colpo a un motore",
+        "down_fuselage": "Caduta dopo un colpo alla fusoliera",
+        "down_fuel": "Caduta dopo un colpo a un serbatoio",
+        "down_rest": "Caduta dopo un colpo al resto",
+        "down_hint": "Con il 100 % gli aerei tornati non hanno neanche un buco nei motori, a meno che i motori siano corazzati.",
+        "back_tile": "Tornati",
+        "lost_tile": "Perduti",
+        "holes_tile": "Buchi negli aerei tornati",
+        "mean_tile": "Tornati, in media su molte flotte così",
+        "down_tile": "Caduta dopo un colpo in un punto qualsiasi",
+        "saved_tile": "Tornati in più, in media, grazie alla corazza",
+        "wald_note": "Nel 1943 lo statistico Abraham Wald mostrò con questi numeri inventati come si fa: decollano 400 aerei, ne tornano 359, con 202 buchi. Dove siano stati colpiti gli altri 41 non lo sa nessuno. Wald dà solo il numero di buchi su ogni parte; il punto esatto in cui stanno qui è sorteggiato.",
+        "status": {
+          "start": "Nessun aereo è ancora decollato.",
+          "running": "Gli aerei stanno tornando …",
+          "back": "Tornati: {{back}} aerei su {{sent}}. Buchi per metro quadrato: {{engines}} nei motori, {{fuselage}} nella fusoliera.",
+          "armoured": "Senza corazza, con gli stessi colpi, sarebbero stati {{bare}}.",
+          "wald": "Calcolato a ritroso dai buchi: un colpo a un motore porta alla caduta con il {{engines}} %, uno alla fusoliera con il {{fuselage}} %."
+        }
+      },
+      "parts": {
+        "engines": "Motori",
+        "fuselage": "Fusoliera",
+        "fuel": "Serbatoi",
+        "rest": "Resto"
+      },
+      "reckon": {
+        "holes": "{{count}} buchi, {{density}} per m²",
+        "caption": "Barra: pericolo che un colpo lì porti alla caduta, calcolato solo dai buchi degli aerei tornati. Linea: il pericolo impostato, corazza compresa. Se il caso dà un valore sotto zero, si legge 0.",
+        "caption_wald": "Barra: pericolo che un colpo lì porti alla caduta, calcolato dai numeri di Wald. Lui stesso ottenne 39, 5, 15 e 2 %."
+      },
+      "chart": {
+        "holes": "{{count}} buchi",
+        "per_m2": "{{all}} per m²",
+        "caption": "Media di molte flotte di 400 aerei, buchi per metro quadrato. Cornice: tutti i colpi. Pieno: quelli che si vedono sugli aerei tornati."
+      },
+      "model": {
+        "intro": "Il modello ha due casualità. La prima distribuisce i colpi: ognuno arriva in un punto qualsiasi, più spesso su una parte grande che su una piccola. La seconda decide se fa cadere l’aereo, e questo dipende solo dalla parte colpita. Torna l’aereo che sopravvive a ogni suo colpo.",
+        "back": "Tanti aerei tornano in media. Più colpi ci sono e più sono pericolosi, meno ne tornano; e è il numero di Eulero, 2,718.",
+        "holes": "Tanti buchi ha in media una parte, su tutti gli aerei tornati insieme: solo i colpi a cui l’aereo è sopravvissuto, e solo su aerei che ci sono.",
+        "numbers": "Con 400 aerei e un colpo in media ne tornano 344 e 56 no. I motori degli aerei tornati hanno in tutto 57 buchi. Se fossero tornati tutti i 400, sarebbero 108. Sono medie; una singola flotta se ne scosta.",
+        "armour": "Qui la corazza dimezza il pericolo di un colpo sulla sua parte. Questa metà è una nostra ipotesi. Sui motori fa tornare in media 19 aerei in più, sui serbatoi 4, sulla fusoliera 3, sul resto uno. Il modello non conta il suo peso.",
+        "wald": "Durante la Seconda guerra mondiale Abraham Wald lavorò per lo Statistical Research Group alla Columbia University di New York. In otto memorandum mostrò come risalire agli aerei perduti solo da quelli tornati. Della corazza vi si parla solo di passaggio: risultati simili potrebbero mostrare dove metterla. Le superfici e i pericoli di questa pagina vengono dal suo esempio, che lui stesso chiama ipotetico.",
+        "assumed": "Una cosa bisogna saperla da altrove: con quale densità i colpi arrivano su ogni parte. Una parte senza alcun buco può essere la più pericolosa, o una che nessun colpo raggiunge mai. Dai soli aerei tornati, scrisse Wald, non si possono distinguere. Qui i colpi arrivano ovunque con la stessa densità.",
+        "regression": "Un’altra selezione che inganna:",
+        "bayestest": "Un’altra domanda in cui bisogna pensare a chi non si vede:"
+      },
+      "computed": {
+        "drawn": "Ogni flotta è sorteggiata: per ogni aereo il numero di colpi, per ogni colpo il punto e l’esito. Conta anche ciò che un aereo riceverebbe ancora dopo il colpo mortale. Per questo, con e senza corazza, arrivano esattamente gli stessi colpi.",
+        "root": "L’equazione di Wald per la probabilità q di sopravvivere a un colpo. A sinistra sta quanti aerei sono stati colpiti, ricavato da quelli tornati; a destra lo stesso numero, contato direttamente. Il computer restringe q finché i due lati sono uguali.",
+        "rounded": "Per il suo esempio Wald dà q = 0,850. Risolta esattamente, la sua equazione dà 0,847. Per questo la pagina mostra per la fusoliera 6 invece di 5 % e per i serbatoi 16 invece di 15 %.",
+        "scatter": "Una singola flotta lo dice solo all’incirca. Con 400 aerei il valore calcolato per i motori oscilla di circa 7 punti percentuali, con 50 di circa 20. Con 50 aerei il calcolo indica una parte sbagliata in circa quattro flotte su dieci, con 400 di rado.",
+        "left_out": "Tralasciati: i colpi mirati, le parti coperte, i diversi proiettili, gli aerei già indeboliti da colpi precedenti, le perdite per altri motivi e il peso della corazza."
+      },
+      "sweet": {
+        "missing": "Gli aerei tornati hanno meno buchi per metro quadrato dove un colpo è più pericoloso, purché i colpi arrivino ovunque con la stessa densità. Lì ogni metro quadrato di corazza aiuta di più; qui va messa sui motori. Ogni metro quadrato riceve 33 colpi. Sulla fusoliera degli aerei tornati se ne vedono 27, sui motori solo 17; gli altri buchi stanno in aerei che non ci sono più. Se si corazza una parte intera, conta anche la sua grandezza: una grande, quasi altrettanto pericolosa, può riportare a casa più aerei.",
+        "part": "Il rovesciamento di Wald: se una parte ha una quota di buchi più piccola della sua quota di superficie, ai colpi lì si sopravvive peggio che altrove.",
+        "area": "Il semplice numero di buchi inganna. I serbatoi ne hanno in media solo 45, i motori 57, ma i serbatoi sono anche molto più piccoli. Nell’esempio di Wald è lo stesso: 31 contro 39.",
+        "elsewhere": "L’errore si chiama bias del sopravvissuto: si guarda solo ciò che ha superato una selezione. Si nasconde anche in un confronto fra aziende in cui mancano quelle fallite."
+      },
+      "symbols": {
+        "R": "aerei tornati",
+        "N": "aerei partiti",
+        "lambda": "colpi per aereo, in media",
+        "q": "probabilità di sopravvivere a un colpo in un punto qualsiasi",
+        "gamma": "quota della parte i nella superficie dell’aereo",
+        "qi": "probabilità di sopravvivere a un colpo sulla parte i",
+        "H": "buchi sulla parte i, su tutti gli aerei tornati insieme",
+        "Aj": "aerei tornati con esattamente j buchi",
+        "A0": "aerei tornati senza buchi",
+        "j": "numero di buchi di un aereo",
+        "delta": "quota della parte i in tutti i buchi visti"
+      }
+    },
+    "checks": {
+      "cases": {
+        "planeholes": {
+          "wald_plane": {
+            "title": "L’aereo di Wald intero",
+            "setting": "Esempio di Wald: 400 partiti, 359 tornati, 240 dei quali senza buchi.",
+            "reads": "Wald: 0,850.",
+            "why": "Verifica il calcolo a ritroso alla sua origine. La soluzione esatta della sua equazione è 0,847."
+          },
+          "wald_engines": {
+            "title": "I motori di Wald",
+            "setting": "Esempio di Wald: 39 dei 202 buchi nei motori.",
+            "reads": "Wald: 0,39.",
+            "why": "Verifica il passaggio dai buchi a una parte. La pagina ottiene 0,393."
+          },
+          "wald_fuselage": {
+            "title": "La fusoliera di Wald",
+            "setting": "Esempio di Wald: 78 dei 202 buchi nella fusoliera.",
+            "reads": "Wald: 0,95.",
+            "why": "Verifica la parte con più buchi. La pagina ottiene 0,944, perché risolve la sua equazione esattamente."
+          },
+          "back": {
+            "title": "Tanti ne tornano",
+            "setting": "400 aerei, un colpo in media.",
+            "reads": "344,3 aerei, sommati a mano.",
+            "why": "Verifica la formula finale con la somma su tutti i numeri di colpi.",
+            "step": "La probabilità di n colpi secondo Poisson, per quella di sopravvivere a tutti gli n. Per un colpo è 0,85 secondo le superfici e i valori di Wald."
+          },
+          "engine_holes": {
+            "title": "Buchi nei motori",
+            "setting": "400 aerei, un colpo in media.",
+            "reads": "56,5 buchi, sommati a mano.",
+            "why": "Verifica ciò che si vede a terra.",
+            "step": "Di n colpi uno qualsiasi può essere quello al motore, e bisogna sopravvivere a tutti. Si somma su tutti gli n secondo Poisson."
+          },
+          "armour": {
+            "title": "Corazza sui motori",
+            "setting": "La stessa flotta, con i motori corazzati.",
+            "reads": "18,6 aerei in più, sommati a mano.",
+            "why": "Verifica ciò che porta la corazza. Che dimezzi il pericolo è una nostra ipotesi.",
+            "step": "La somma degli aerei tornati due volte: con 0,61 e con 0,805 come probabilità di sopravvivere a un colpo al motore. La differenza è il risultato."
+          }
+        }
+      },
+      "symbols": {
+        "planeholes_q": "probabilità di sopravvivere a un colpo in un punto qualsiasi",
+        "planeholes_N": "aerei partiti",
+        "planeholes_lambda": "colpi per aereo, in media",
+        "planeholes_qi": "probabilità di sopravvivere a un colpo su questa parte",
+        "planeholes_delta": "quota della parte in tutti i buchi visti",
+        "planeholes_gamma": "quota della parte nella superficie",
+        "planeholes_R": "aerei tornati",
+        "planeholes_n": "colpi su un aereo",
+        "planeholes_H": "buchi nei motori degli aerei tornati",
+        "planeholes_g": "probabilità che un colpo arrivi su un motore e vi si sopravviva",
+        "planeholes_dR": "aerei tornati in più grazie alla corazza",
+        "planeholes_qarm": "probabilità di sopravvivere a un colpo, con corazza"
+      }
+    }
+  }
+}

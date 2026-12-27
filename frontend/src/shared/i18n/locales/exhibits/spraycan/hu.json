@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spraycan": {
+      "at": {
+        "can": "Egy sűrített gázos flakon metszetben, amilyennel port szoktak lefújni. Nem levegő van benne, hanem cseppfolyósított gáz: alul folyadék, fölötte a gőze. Mellette hőmérő mutatja a flakon hőmérsékletét.",
+        "play": "Nyomja meg a gombot, és tartsa lenyomva egy percig. Aztán próbálja ki egy majdnem üres flakonnal. Összehasonlításul engedjen ki gáz helyett folyadékot. Mikor elég ez a derhez?"
+      },
+      "view_can": "Szóróflakon metszetben, benne folyadék, a fúvókájából sugár jön ki, mellette hőmérő",
+      "view_cooling": "A flakon hőmérséklete 60 másodpercnyi fújás alatt, alatta szaggatottan a gáz forráspontja",
+      "view_filling": "Két görbe a töltet szerint: ha gáz áramlik ki, a majdnem üres flakon tíz másodperc után sokkal hidegebb, mint a teli; ha folyadék, mindegyik majdnem olyan meleg marad, mint a szoba",
+      "drawn": {
+        "clock": "{{value}} s után",
+        "temperature": "{{value}} °C",
+        "pressure": "nyomás: {{value}} bar",
+        "out": "kifújva: {{value}} g",
+        "flow": "áram: {{value}} g/s"
+      },
+      "chart": {
+        "time": "idő, s",
+        "temperature": "hőmérséklet, °C",
+        "can": "flakon",
+        "boiling": "a gáz forráspontja",
+        "cooling_caption": "A pont a fent látható pillanatot mutatja. A pontozott vonal 0 °C-nál van.",
+        "filling": "töltet az elején, g",
+        "after_ten": "hőmérséklet tíz másodperc után, °C",
+        "vapour": "gáz áramlik ki",
+        "liquid": "folyadék áramlik ki",
+        "filling_caption": "Izobutánra számolva, 20 °C-os szobában, olyan szeleppel, amely ezen a hőmérsékleten 1 g/s-ot enged át."
+      },
+      "play": {
+        "title": "Fújja hidegre a flakont",
+        "hint": "Itt egy másodperc négy másodpercnyi fújás. Ha bármit megváltoztat, elölről kezdődik.",
+        "caption": "A hőmérő az egész flakon hőmérsékletét mutatja, rajta a jel a gáz forráspontját. A sugár és a dér csak jelzésszerű; a dér akkor jelenik meg, amikor a flakon 0 °C-os.",
+        "tap": "Ami kiáramlik",
+        "vapour": "Gáz",
+        "liquid": "Folyadék",
+        "gas": "A flakonban van",
+        "butane": "Bután",
+        "isobutane": "Izobután",
+        "r134a": "R-134a",
+        "fill": "Töltet az elején",
+        "fill_hint": "Folyadék és gőz együtt. A modellben a flakon fél literes.",
+        "flow": "Áram a szelepen 20 °C-on",
+        "flow_hint": "Egy portalanító spray adatlapja 0,5 g/s-ot ad meg. Egy gyártó szerint az erősek akár háromszor ilyen erősek. Ahogy a flakon hűl, az áram gyengül.",
+        "room": "A szoba hőmérséklete",
+        "room_hint": "Az elején a flakon is ilyen meleg.",
+        "evaporated_tile": "A flakonban elpárolgott",
+        "heat_tile": "Hő, amely ehhez kellett",
+        "latent_tile": "Hő grammonként, szobahőmérsékleten",
+        "frost_tile": "0 °C elérve ennyi idő után",
+        "never": "ebben a percben nem",
+        "boiling_tile": "A gáz forráspontja",
+        "half_tile": "Zárt szeleppel félig felmelegszik",
+        "warm": "még nem hűlt le",
+        "status": {
+          "shut": "A flakon olyan meleg, mint a szoba.",
+          "colder": "A modellben a flakon hőmérséklete {{value}} °C, {{drop}} °C-kal hidegebb a szobánál.",
+          "frost": "A modellben a flakon hőmérséklete {{value}} °C. Ha a levegő elég nedves, dér képződik.",
+          "floor": "Ennél aligha lesz hidegebb: a flakon elérte a forráspontot, {{boiling}} °C, és már szinte semmi sem áramlik ki.",
+          "liquid": "Folyadék áramlik ki. A flakonban szinte semmi sem párolog el: csak {{drop}} °C-kal hidegebb a szobánál.",
+          "dry": "{{at}} s után elfogyott a folyadék, a hőmérséklet {{value}} °C. A modell itt megáll."
+        }
+      },
+      "model": {
+        "intro": "Miért hűl le a flakon? A kiáramló gáznak előbb a flakonban, a folyadékból kell keletkeznie. A párolgáshoz hő kell, és a folyadék onnan veszi, ami a legközelebb van: önmagától és a lemeztől.",
+        "balance": "A hő, amely a párolgáshoz kell, utána hiányzik a flakonból. Izobutánnál 20 °C-on ez 334 J grammonként. Ennyi hő 80 g vizet melegítene fel 1 °C-kal.",
+        "capacity": "Hogy mennyit esik a hőmérséklet, attól függ, mennyi van még a flakonban. A folyadék számít a legtöbbet, a lemez keveset: 100 g izobutánnál 15%-ot tesz ki.",
+        "to_clay": "Ugyanez a hideg, vízzel és agyaggal:",
+        "pressure": "A hőmérséklettel a nyomás is csökken. Az izobutános flakonban 20 °C-on 3,0 bar van, 0 °C-on még 1,6 bar. Ezért gyengül a sugár, minél tovább fújunk. A forrásponton a nyomás akkora, mint odakint a légnyomás, és már semmi sem hajtja ki a gázt.",
+        "to_pump": "Egy gép, amely abból él, hogy egy gáz kis nyomáson a hidegben is forr:",
+        "liquid": "Sok flakonból, például a hajlakkosból, merülőcsövön át folyadék jön ki. Ilyenkor a flakonban csak annyinak kell elpárolognia, hogy a gőz kitöltse a felszabaduló helyet. Izobutánnál ez 0,014 g minden kiáramló grammra.",
+        "outside": "A hideg ezzel nem tűnt el: a folyadék csak odakint párolog el, és azt hűti, amit ér. Egy portalanító spray adatlapja szerint a folyadékkal való érintkezés fagyási sérülést okozhat.",
+        "frost": "A dér a levegőből kifagyott víz. 20 °C-on és 50% páratartalomnál a flakon bepárásodik, amint nagyjából 9 °C-nál hidegebb. 0 °C alatt ebből dér lehet.",
+        "to_dew": "Mikor adja le a levegő a vizét:"
+      },
+      "computed": {
+        "energy": "A modell másodpercenként hússzor elszámol a flakon energiájával. A kiáramló gáz energiát visz magával, a szoba levegője egy keveset visszaad. A megmaradt energiából és tömegből következik a hőmérséklet.",
+        "tables": "A folyadék és a gőz nyomása, sűrűsége és hője az amerikai NIST intézet táblázataiból való, −30-tól 30 °C-ig. A köztes értékek interpoláltak.",
+        "nozzle": "Az áram úgy követi a nyomást, mint egy fúvókában. Amíg a flakonban a nyomás nagyjából 1,7-szer nagyobb a külsőnél, a gáz hangsebességgel megy át a fúvókán.",
+        "half": "Ha a szelep újra zárva van, a flakon lassan melegszik. Ennyi idő alatt tűnik el a szobához mért különbség fele. A teli izobutános flakonnál egy perc 1 g/s-os fújás után ez 15 perc. Csak lefelé megy gyorsan: az elején a párolgáshoz ekkor 334 W kell, a levegő pedig még −11,7 °C-nál is csak 13 W-ot ad.",
+        "assumed": "Feltevés: fél literes flakon 85 g acéllemezzel, 0,04 m² felülettel és 10 W/(m²·K) hőátadással a levegő felé, ami a Wikipédia levegőre megadott tartományának alsó vége.",
+        "measured": "Jerry Adams mérése óvatosságra int. Egy félig teli butánpalackot három percig járatott egy kempingfőző alatt. 7 g párolgott el belőle, és 4 °C-kal hűlt le. Pusztán a grammokból számolva ez majdnem 9 °C volna. Ő arra gyanakszik, hogy a levegőből és a lángból hő érkezett. A teli palack csak valamivel kevesebb mint 2 °C-kal hűlt le: a mérés szerint is minél üresebb, annál hidegebb.",
+        "left_out": "Kimaradt a kéz hője és a flakonra lecsapódó vízé, a több gázból álló keverékek és minden, ami a hajtógázban oldva van. Itt ráadásul az egész flakonnak egyetlen hőmérséklete van; az igazi ott a leghidegebb, ahol belül folyadék áll."
+      },
+      "sweet": {
+        "emptier": "A trükk abban van, ami még benne maradt. Ha 1 g izobután elpárolog, a modellben a 100 g-os töltetű flakon 1,2 °C-kal hűl le, a 30 g-os 2,9 °C-kal. Kevesebb anyag van, amely a hőt leadhatná. Ezért 1 g/s mellett a teli flakon (250 g) tíz másodperc után még 15 °C-os, és 47,5 s alatt ér 0 °C-ra. A majdnem üres (30 g) tíz másodperc után már majdnem ott tart; 0,5 g/s mellett, ami egy adatlap értéke, csak 21 s után.",
+        "liquid": "Ha folyadék áramlik ki 1 g/s-mal, a teli flakon ugyanebben a tíz másodpercben 19,9 °C-os marad. Nem az számít, mennyi áramlik ki, hanem az, hogy ebből mennyi párolog el már a flakonban.",
+        "floor": "És van egy határ, a légnyomáson mért forráspont: izobutánnál −11,7 °C, R-134a esetén −26,1 °C. A tiszta bután már −0,5 °C-on forr. Azzal a modellben a flakon aligha lesz hidegebb, mint az olvadó jég."
+      },
+      "symbols": {
+        "L": "hő, amely egy gramm elpárolgásához kell",
+        "dm": "az elpárolgó tömeg",
+        "C": "hő, amelyet a flakon és tartalma fokonként lead",
+        "dT": "ennyivel lesz hidegebb a flakon",
+        "m": "a folyadék tömege a flakonban",
+        "c": "hő, amelyet egy gramm folyadék fokonként lead",
+        "ms": "az acéllemez tömege",
+        "cs": "hő, amelyet egy gramm acél fokonként lead",
+        "dmv": "a flakonban elpárolgó tömeg",
+        "dm_liquid": "a kiáramló folyadék tömege",
+        "rho_v": "a gőz sűrűsége a flakonban",
+        "rho_l": "a folyadék sűrűsége",
+        "E": "a flakon és tartalma energiája",
+        "t": "idő",
+        "K": "hő, amelyet a levegő másodpercenként és fokonként ad",
+        "Ta": "a szoba hőmérséklete",
+        "T": "a flakon hőmérséklete",
+        "flow": "a másodpercenként kiáramló tömeg",
+        "h": "energia, amelyet ebből egy gramm magával visz",
+        "half": "idő, amíg a szobához mért különbség fele eltűnik"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spraycan": {
+          "boiling": {
+            "title": "Az R-134a forráspontja",
+            "setting": "R-134a, 30 g, egy perc után.",
+            "reads": "MG Chemicals, egy tiszta R-134a-t tartalmazó spray adatlapja: forráspont −26,2 °C.",
+            "why": "Azt a határt ellenőrzi, amely alá a kiáramló gáz nem tudja lehűteni a flakont. Az összevetett érték az „A gáz forráspontja” mezőé, −26,1 °C; maga a flakon az egy perc után még csak −23,4 °C-os."
+          },
+          "pressure": {
+            "title": "A nyomás a flakonban",
+            "setting": "Izobután, 21,1 °C, a szelep még zárva.",
+            "reads": "NIOSH, vegyi anyagok zsebkönyve: az izobután gőznyomása 3,1 atm 70 °F-on.",
+            "why": "Azt a nyomást ellenőrzi, amely a gázt kihajtja."
+          },
+          "latent": {
+            "title": "Hő egy gramm butánhoz",
+            "setting": "Bután, 5 °C-os szoba.",
+            "reads": "Jerry Adams (2017): 386 J párologtat el 1 g butánt.",
+            "why": "A párolgáshőt ellenőrzi. A forrás értéke 0 °C-hoz illik; 5 °C-on valamivel kevesebb kell."
+          },
+          "cooling": {
+            "title": "Tíz másodperc kézzel számolva",
+            "setting": "Izobután, 250 g, 10 s után.",
+            "reads": "NIST: izobután 20 °C-on, 334,33 J/g a párolgáshoz, 2,3982 J/(g·K). Adams: 85 g acél, 0,49 J/(g·K).",
+            "why": "A teli flakon lehűlését ellenőrzi egyetlen osztással.",
+            "step": "A 10 s alatt kiáramlott 9,27 g az oldalról olvasható le. Feltesszük, hogy pontosan ennyi párolgott el, és az ehhez kellő hőt elosztjuk azzal, amit a folyadék és a lemez fokonként lead. Az kimarad, hogy a flakonban lévő gőz hűlés közben változik; ezért van kis eltérés."
+          },
+          "liquid": {
+            "title": "Gőz az üres helyre",
+            "setting": "Izobután, 250 g, folyadék áramlik ki, 10 s után.",
+            "reads": "NIST: izobután 20 °C-on, folyadék 556,86 kg/m³, gőz 7,9134 kg/m³.",
+            "why": "Azt ellenőrzi, milyen kevés párolog el a flakonban, ha folyadék áramlik ki.",
+            "step": "A folyadék és a gőz mindig kitölti az egész flakont. A távozó folyadékot gőznek kell pótolnia, ebből következik a tört. A 9,99 g az oldalról olvasható le."
+          },
+          "warming": {
+            "title": "Félig felmelegedve",
+            "setting": "Izobután, 250 g, 60 s után.",
+            "reads": "Wikipédia: 10–100 W/(m²·K) egy felület és a levegő között. NIST: 2,3982 J/(g·K) 20 °C-on.",
+            "why": "Azt ellenőrzi, milyen lassan melegszik vissza a flakon a szobában.",
+            "step": "209,6 g izobután és 85 g lemez marad. 0,04 m² és 10 W/(m²·K) mellett a levegő fokonként 0,4 W-ot ad. A különbség ezután exponenciálisan csökken. A hideg folyadék fokonként kicsit kevesebbet ad le, mint 20 °C-on, ezért van kis eltérés."
+          }
+        }
+      },
+      "symbols": {
+        "spraycan_L": "hő, amely egy gramm elpárolgásához kell",
+        "spraycan_c": "hő, amelyet egy gramm folyadék fokonként lead",
+        "spraycan_steel": "hő, amelyet az acéllemez fokonként lead: 85 g szorozva 0,49 J/(g·K)-nel",
+        "spraycan_pT": "a gőz nyomása a folyadék fölött T hőmérsékleten",
+        "spraycan_Tb": "forráspont légnyomáson",
+        "spraycan_p0": "légnyomás",
+        "spraycan_hv": "egy gramm gőz energiája",
+        "spraycan_hl": "egy gramm folyadék energiája",
+        "spraycan_dT": "a flakon lehűlése",
+        "spraycan_dm": "a kiáramlott tömeg",
+        "spraycan_M": "töltet az elején",
+        "spraycan_dmv": "a flakonban elpárolgott tömeg",
+        "spraycan_rhov": "a gőz sűrűsége",
+        "spraycan_rhol": "a folyadék sűrűsége",
+        "spraycan_half": "idő, amíg a szobához mért különbség fele eltűnik",
+        "spraycan_m": "a még a flakonban lévő tömeg",
+        "spraycan_K": "hő, amelyet a levegő másodpercenként és fokonként ad"
+      }
+    }
+  }
+}

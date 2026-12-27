@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "landslide": {
+      "at": {
+        "slope": "Tout l’été, le sol repose sur la pente sans bouger. Puis il pleut pendant des jours, et soudain il glisse. La pente n’est pas devenue plus raide. Qu’est-ce qui a changé ?",
+        "page": "Ici, une couche de sol repose sur une roche étanche. Il pleut pendant sept jours, puis sept jours restent sans pluie. L’eau s’infiltre, s’amasse sur la roche et s’écoule vers le bas à l’intérieur du sol. Laissez courir les jours, et réglez la pluie, la pente et les racines.",
+        "no_guide": "Cette page ne peut pas dire si une vraie pente tiendra : elle en calcule une très simplifiée."
+      },
+      "view_scene": "Coupe d’une pente : la roche, une couche de sol dessus, et l’eau au bas de cette couche ; en haut, deux barres pour la traction vers le bas et pour la retenue",
+      "view_factor": "Retenue divisée par traction pendant quatorze jours : la courbe descend tant qu’il pleut, puis remonte ; là où elle atteint un, la pente glisse",
+      "view_trick": "Retenue divisée par traction selon l’eau dans le sol : une droite qui descend et une autre, horizontale et tiretée, pour une eau qui ne presserait pas",
+      "scene": {
+        "pull": "Traction : {{kpa}} kPa",
+        "hold": "Retenue : {{kpa}} kPa",
+        "carried": "L’eau porte {{percent}} % du poids",
+        "day": "Jour {{day}}",
+        "day_rain": "Jour {{day}}, pluie",
+        "level": "Eau dans le sol : {{level}} m"
+      },
+      "chart": {
+        "up": "Retenue divisée par traction",
+        "factor": "la tenue de cette pente",
+        "even": "1 : retenue et traction égales",
+        "days": "Jours",
+        "caption": "Le point est le moment présent. Les jours de pluie sont sur fond bleu. Si la pente glisse, la courbe s’arrête.",
+        "presses": "avec la pression de l’eau",
+        "weighs": "si l’eau ne pressait pas",
+        "water": "Eau dans le sol, % de la profondeur"
+      },
+      "play": {
+        "title": "Quatorze jours sur la pente",
+        "hint": "Laissez courir les jours, un par seconde, ou déplacez le curseur « Jour ».",
+        "bare": "Sans racines",
+        "rooted": "Avec racines",
+        "gentle": "Seulement 18°",
+        "caption": "La pente et le sol sont dessinés à la même échelle. Le cadre tireté est la retenue avant la pluie ; en vert, la part des racines. La page ne calcule ni jusqu’où ni à quelle vitesse le sol glisse ; le dessin ne fait que l’évoquer.",
+        "day": "Jour",
+        "day_unit": "jours",
+        "day_hint": "La pluie tombe jusqu’au jour 7.",
+        "rain": "Pluie par jour",
+        "rain_hint": "Ce qui tombe pendant chacun des sept jours de pluie. 50 mm par jour, c’est beaucoup.",
+        "slope": "Pente",
+        "slope_hint": "L’angle par rapport à l’horizontale.",
+        "roots": "Retenue des racines",
+        "roots_hint": "Ce que les racines ajoutent sur chaque mètre carré. Dans un petit glissement près de Cincinnati, c’était 5,7 kPa en moyenne.",
+        "soil": "Profondeur du sol",
+        "soil_hint": "Mesurée à la verticale, jusqu’à la roche.",
+        "friction": "Angle de frottement",
+        "friction_hint": "La pente la plus raide où ce sol resterait tout juste en place, sec et sans racines.",
+        "density": "Densité du sol",
+        "density_hint": "Le sol humide avec tout ce qu’il contient. L’eau a 1 t/m³.",
+        "dry_tile": "retenue sur traction, à sec",
+        "full_tile": "retenue sur traction, plein d’eau",
+        "critical_tile": "glisse à partir de cette eau",
+        "critical_none": "tient même plein d’eau",
+        "peak_tile": "eau après 7 jours de pluie",
+        "peak_note": "si le sol est encore là",
+        "steepest_dry_tile": "pente la plus raide, à sec",
+        "steepest_full_tile": "pente la plus raide, plein d’eau",
+        "steepest_none": "dans ce modèle, tient sur toute pente",
+        "status": {
+          "holds": "Jour {{day}} : la pente tient. La retenue vaut {{factor}} fois la traction.",
+          "slid": "Après {{day}} jours, la pente a glissé : avec {{level}} m d’eau dans le sol, la retenue ne dépassait plus la traction.",
+          "too_steep": "Cette pente ne tient même pas à sec : la retenue ne vaut que {{factor}} fois la traction.",
+          "even_full": "Elle tiendrait même si le sol était plein d’eau jusqu’en haut.",
+          "no_rain": "Il n’a pas plu.",
+          "too_short": "Elle glisserait avec {{level}} m d’eau dans le sol ; il n’a pas plu assez longtemps pour cela.",
+          "too_little": "Elle glisserait avec {{level}} m d’eau dans le sol ; avec cette pluie, l’eau ne monte jamais si haut."
+        }
+      },
+      "sweet": {
+        "answer": "C’est la pression de l’eau, non son poids. L’eau des pores pousse le sol par-dessous et en porte une partie. De cette partie, le sol n’appuie plus sur la roche, et le frottement y manque. La traction vers le bas, elle, demeure.",
+        "caption": "Votre pente, selon l’eau dans le sol. Le point marque l’endroit où elle glisse ; s’il manque, la pente tient même pleine d’eau, ou ne tient pas même à sec.",
+        "weight": "L’eau ne rend-elle pas simplement le sol plus lourd ? Si, aussi. Mais un sol plus lourd ne tire pas seulement plus fort, il appuie aussi plus fort sur la roche. Sans racines, traction et frottement croissent dans la même mesure, et leur rapport reste. Dans ce modèle, l’eau ne lubrifie pas non plus : l’angle de frottement reste le même.",
+        "angle": "La pente du début de la page, à sec, a une retenue de 1,35 fois la traction. Quand le sol est plein, l’eau porte 56 % du poids, et la retenue ne vaut plus que 0,60 fois la traction. Sec et sans racines, ce sol resterait sur des pentes jusqu’à 38° ; plein d’eau, seulement jusqu’à 19,1°.",
+        "roots": "Les racines retiennent même quand l’eau porte le sol. Avec 5,7 kPa de leur part, la même pente a, même pleine d’eau, une retenue de 1,35 fois la traction. Avec 3 m de sol au lieu d’un, elles n’y suffisent plus : 0,85.",
+        "honest": "Dans la nature, c’est plus embrouillé. Une pente de l’Oregon était couverte d’instruments quand elle a glissé sous la pluie en novembre 1996. Le calcul avec la pente infinie prédisait mal la quantité d’eau qu’il a fallu. Là-bas, de l’eau montait par des fissures de la roche, et des racines retenaient sur les côtés.",
+        "link_sandpile": "À sec et sans racines, seul l’angle de frottement décide, comme pour un tas de sable :"
+      },
+      "model": {
+        "intro": "Dans ce modèle, la pente continue sans fin vers le haut et vers le bas, et le sol a partout la même profondeur. Il suffit alors de regarder un mètre carré sur la roche.",
+        "pull": "La traction : la part du poids qui agit vers le bas de la pente. Dans ce modèle, l’eau ne la change pas.",
+        "hold": "La retenue : ce que donnent les racines, et le frottement. Le frottement ne vient que du poids qui appuie encore sur la roche, sans la part que porte l’eau.",
+        "factor": "Retenue divisée par traction, le coefficient de sécurité. En dessous de 1, la pente glisse.",
+        "numbers": "Au début de la page, la traction est de 7,6 kPa. À sec, 10,3 kPa retiennent ; plein d’eau, 4,6 kPa.",
+        "critical": "Avec cette eau, une pente sans racines glisse. Au début de la page, c’est 0,47 m : le sol n’a même pas besoin d’être à moitié plein.",
+        "water": "Et à quelle hauteur se tient l’eau ? D’en haut arrive la pluie, et l’eau s’en va vers le bas dans le sol, d’autant plus qu’elle est haute.",
+        "fills": "L’eau monte tant qu’il en arrive plus qu’il n’en part. L’écoulement croît avec la hauteur ; elle monte donc ici de plus en plus lentement. C’est une simplification : toute la pente a un seul niveau d’eau, comme un réservoir.",
+        "water_numbers": "Avec 50 mm de pluie par jour, elle monterait à 0,67 m sur la pente du début de la page. Après 4,1 jours, elle atteint 0,47 m, et la pente glisse. Avec 100 mm par jour, cela arrive déjà après 1,4 jour. Ces durées sont approximatives : si l’on suit l’eau vers le bas de la pente, un peu comme dans l’étude des Alpes italiennes, elle y monte régulièrement et atteint les 0,47 m, avec 50 mm par jour, dès 2,3 jours.",
+        "link_avalanche": "Une plaque de neige tient aussi par frottement et par cohésion :",
+        "link_quicksand": "Comment l’eau des pores rend le sable liquide :"
+      },
+      "computed": {
+        "how": "La page calcule avec des formules, sans pas de temps. Pour l’eau, elle résout l’équation ci-dessus ; quand le sol est plein, le reste ruisselle en surface. Après la pluie, l’eau baisse au même rythme qu’elle est montée.",
+        "rises": "C’est ainsi que l’eau monte sous la pluie. Après le temps T, 3,3 jours sur la pente du début de la page, elle a fait 63 % du chemin.",
+        "sources": "L’angle de frottement, la densité et le volume des pores viennent d’une étude sur trois vallées des Alpes italiennes. La vitesse à laquelle l’eau s’infiltre dans le sol, 0,1 mm par seconde, se situe dans la plage qu’une autre étude des Alpes donne pour les éboulis de pente. Les 50 m de pente au-dessus, la profondeur de 1 m et la pluie du début ont été choisis pour cette page, et avec eux le jour où la pente glisse.",
+        "left_out": "Laissé de côté : un sol seulement humide tient mieux, parce que l’eau y exerce une succion. La pluie met du temps à s’infiltrer, et l’eau à descendre la pente ; ici, elle monte partout à la fois. Le sol est aussi retenu sur les côtés, et l’eau s’amasse dans les creux. Ici, le sol pèse dès le début autant qu’un sol mouillé. Avec des racines, la pente sèche tient donc un peu mieux que ne le dit la page."
+      },
+      "symbols": {
+        "tau": "traction vers le bas sur chaque mètre carré",
+        "s": "retenue sur chaque mètre carré",
+        "F": "retenue divisée par traction",
+        "c": "retenue des racines",
+        "gamma": "poids du sol mouillé, densité fois 9,8",
+        "gammaw": "poids de l’eau, 9,8 kN/m³",
+        "z": "profondeur du sol, à la verticale",
+        "h": "hauteur de l’eau au-dessus de la roche, à la verticale",
+        "hc": "hauteur de l’eau à laquelle la pente glisse",
+        "beta": "inclinaison de la pente",
+        "phi": "angle de frottement du sol",
+        "n": "part des pores que la pluie remplit, 0,25",
+        "t": "temps depuis la première pluie",
+        "R": "pluie en une seconde",
+        "K": "vitesse à laquelle l’eau s’infiltre dans le sol, 0,0001 m/s",
+        "X": "longueur de la pente au-dessus, à l’horizontale, 50 m",
+        "hinf": "hauteur à laquelle l’eau monterait sous une pluie sans fin",
+        "T": "temps pour 63 % de la montée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "landslide": {
+          "dry": {
+            "title": "À sec, la pente tient 1,35 fois",
+            "setting": "Pente de 30°, angle de frottement de 38°, sans racines.",
+            "reads": "Retenue sur traction, à sec.",
+            "why": "Vérifie traction et frottement sans eau : le poids s’élimine, et il ne reste que les deux angles."
+          },
+          "roots": {
+            "title": "Avec les chiffres d’un glissement près de Cincinnati : 1,17",
+            "setting": "Pente de 35°, 0,61 m de sol, angle de frottement de 12°, racines 5,7 kPa, densité 2,0 t/m³.",
+            "reads": "Retenue sur traction, plein d’eau.",
+            "why": "Vérifie ensemble les racines et la pression de l’eau. La source ne donne que les chiffres ; le facteur est calculé ici. La pente a glissé, bien que la formule lui donne plus de 1 même pleine d’eau. Sans les racines, ce serait 0,15."
+          },
+          "water": {
+            "title": "Avec 0,47 m d’eau, elle glisse",
+            "setting": "Pente de 30°, 1 m de sol, angle de frottement de 38°, densité 1,8 t/m³.",
+            "reads": "La pente glisse à partir de cette eau.",
+            "why": "Vérifie où retenue et traction sont égales : avant que le sol soit plein."
+          },
+          "steepest": {
+            "title": "Plein d’eau, le sol ne tient que jusqu’à 20,6°",
+            "setting": "Angle de frottement de 45°, densité 1,6 t/m³, sans racines.",
+            "reads": "La pente la plus raide, plein d’eau.",
+            "why": "Vérifie la limite sous laquelle, dans ce modèle, aucune pluie ne fait glisser la pente. Sec, le même sol tiendrait jusqu’à 45°.",
+            "step": "La source dit à quel point le sol doit être plein pour glisser. Si l’on y met « tout à fait plein », tan β = (1 − 1/1,6) · tan 45° = 0,375."
+          },
+          "steady": {
+            "title": "Sous une pluie sans fin, l’eau atteindrait 0,67 m",
+            "setting": "Pente de 30°, 50 mm de pluie par jour.",
+            "reads": "La hauteur vers laquelle tend l’eau. Dans le graphique des jours, la pente glisse avant.",
+            "why": "Vérifie l’équilibre : ce qui tombe sur 50 m de pente repart par l’intérieur du sol."
+          },
+          "day": {
+            "title": "Elle glisse après 4,06 jours",
+            "setting": "Pente de 30°, 1 m de sol, 50 mm de pluie par jour.",
+            "reads": "Le jour où la pente glisse.",
+            "why": "Vérifie la solution pour l’eau qui monte par un second calcul, qui avance à petits pas de temps. Que la pente se remplisse comme un réservoir n’est pas vérifié par là.",
+            "step": "L’eau est élevée par pas de 20 secondes : pluie moins écoulement, divisé par le volume des pores. On compte jusqu’à ce qu’elle soit à 0,47 m."
+          }
+        }
+      },
+      "symbols": {
+        "landslide_F": "retenue divisée par traction",
+        "landslide_phi": "angle de frottement du sol",
+        "landslide_beta": "inclinaison de la pente",
+        "landslide_c": "retenue des racines",
+        "landslide_gamma": "poids du sol mouillé, densité fois 9,8",
+        "landslide_gammaw": "poids de l’eau, 9,8 kN/m³",
+        "landslide_z": "profondeur du sol, à la verticale",
+        "landslide_hc": "hauteur de l’eau à laquelle la pente glisse",
+        "landslide_hinf": "hauteur à laquelle l’eau monterait sous une pluie sans fin",
+        "landslide_R": "pluie en une seconde",
+        "landslide_X": "longueur de la pente au-dessus, à l’horizontale, 50 m",
+        "landslide_K": "vitesse à laquelle l’eau s’infiltre dans le sol, 0,0001 m/s",
+        "landslide_T": "temps pour 63 % de la montée",
+        "landslide_n": "part des pores que la pluie remplit, 0,25",
+        "landslide_d": "épaisseur du sol, perpendiculaire à la pente",
+        "landslide_tc": "temps jusqu’au glissement"
+      }
+    }
+  }
+}

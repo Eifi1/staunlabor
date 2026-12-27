@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "metaldetector": {
+      "at": {
+        "device": "Egy nyélre erősített tekercs lebeg a homok fölött. Áram teszi mágnessé, majd ezt hirtelen kikapcsolják. Ha fém van alatta, abban áram indul, amely magától elhal. A tekercs ezt hallgatja.",
+        "you": "Vigye a tekercset a homok fölé, és cserélje a leletet. Figyelje meg, melyik mennyi ideig válaszol. Ezután némítsa el a dobozgyűrűket, és nézze meg, mi hallgat el velük együtt."
+      },
+      "view_sand": "Nyeles tekercs a homok fölött, alatta az elásott lelet, a feszültséggel és a válasz hosszával",
+      "view_answer": "A tekercs feszültsége a kikapcsolás utáni idő függvényében a választott leletre, halványan a másik négyre is",
+      "view_trick": "Öt sáv: az ezüstfrank sokkal tovább válaszol, mint a dobozgyűrű, az aranygyűrű, a mai frank és az alufólia, amelyek mind a határ alatt vannak",
+      "finds": {
+        "silver": "Ezüstfrank",
+        "franc": "Mai frank",
+        "pull": "Dobozgyűrű",
+        "gold": "Aranygyűrű",
+        "foil": "Alufólia"
+      },
+      "chart": {
+        "voltage": "Feszültség, µV",
+        "time": "Idő a kikapcsolás után, µs",
+        "least": "hallható 5 µV-tól",
+        "limit": "Határ: {{us}} µs",
+        "measured": "A válasz hossza, µs"
+      },
+      "play": {
+        "title": "Kutassa át a homokot",
+        "hint": "A tekercs kikapcsol és hallgatózik. Mennyi ideig válaszol a lelet?",
+        "find": "A homokban lévő lelet",
+        "mute": "Dobozgyűrűk némítása",
+        "all": "Mindent jelezzen",
+        "caption_sand": "A leletet kétszeres méretben rajzoltuk, a tekercset kissé felülről. Balra a feszültség 15 µs után, jobbra a válasz hossza. Az ívek azt jelentik, hogy a készülék sípol.",
+        "caption_answer": "Erős vonal: az Ön lelete. Halvány: a másik négy ugyanott. Függőlegesen: 15 és 40 µs, a készülék két mérési időpontja. Minden lépcső felfelé tízszeres.",
+        "side": "Tekercs a lelet mellett",
+        "side_hint": "Milyen messze van a tekercs közepe a lelettől. Ha kézzel mozdítja, a pásztázás megáll.",
+        "depth": "Mélység",
+        "depth_hint": "A lelettől a tekercsig.",
+        "reject": "Néma, ha rövidebb, mint",
+        "reject_hint": "A készülék nem jelzi azt a leletet, amelynek válasza hamarabb elhal. 0-nál mindent jelez.",
+        "coil": "A tekercs átmérője",
+        "coil_hint": "A széles tekercs mélyebbre ér, de közvetlenül a lelet fölött gyengébb.",
+        "sound_hint": "A készülék a lelet fölött sípol: minél hosszabb a válasz, annál magasabban, minél erősebb, annál hangosabban. A hangot mi választottuk.",
+        "measured_tile": "A válasz hossza",
+        "measured_note": "15 és 40 µs értékéből számolva",
+        "tau_tile": "Leglassabb áram",
+        "tau_note": "idő, amíg 37 % marad",
+        "early_tile": "Feszültség 15 µs után",
+        "early_note": "40 µs után: {{late}} µV",
+        "deepest_tile": "Hallható eddig",
+        "deepest_note": "pontosan a tekercs alatt",
+        "field_tile": "Tér a leletnél",
+        "tone_tile": "Hang",
+        "tone_note": "ilyen magas, ha sípol",
+        "status": {
+          "deep": "Túl mélyen van: ez alatt a tekercs alatt a lelet csak {{deepest}} cm mélységig volna hallható.",
+          "beside": "Itt, a lelet mellett a válasz 5 µV alatt marad, a készülék semmit sem hall.",
+          "muted": "A készülék hallja a leletet, de hallgat: a válasz {{us}} µs hosszú, rövidebb az Ön {{limit}} µs-os határánál.",
+          "sounds": "A készülék sípol: {{uv}} µV 15 µs után, a válasz hossza {{us}} µs."
+        }
+      },
+      "sweet": {
+        "answer": "A válasz hosszából. Az ezüstfrankban az áram sokáig megmarad, a készülék nagyjából 70 µs-ot mér. A dobozgyűrűben 20 µs alatt elhal. Ha a határ 25 µs, ebben a modellben a dobozgyűrű, amelynek a méretét mi választottuk, elhallgat, az ezüstfrank pedig tovább sípol.",
+        "caption": "Az a hossz, amelyet a készülék ebben a modellben az egyes leleteknél mér; a gyűrűk és a fólia méretét mi választottuk. A tengely minden jele az előző tízszerese. Erős szín: ami 25 µs-os határnál még sípol.",
+        "franc": "A fogásnak ára van. A mai frank ugyanakkora, de 17-szer rosszabbul vezeti az áramot. Csak 11,6 µs-ig válaszol, rövidebb ideig, mint a dobozgyűrű, és vele együtt elhallgat. Az aranygyűrű is így jár a maga 15,6 µs-ával. A készülék sem ezüstöt, sem értéket nem hall, csak azt, mennyi idő kell egy áramnak. Aki meg akarja találni az aranygyűrűt, dobozgyűrűket is kiás.",
+        "loud": "A hangerő sem segít. 15 cm mélyen a mai frank 15 µs után 88 µV feszültséget kelt, az ezüst csak mintegy 30 µV-ot: ami gyorsan elhal, az eleinte hangos. 40 µs után fordított a helyzet, 10 áll szemben 22 µV-tal."
+      },
+      "model": {
+        "intro": "Amikor a tekercs tere eltűnik, a fém ellenáll: áram indul benne, amely az első pillanatban fenntartja a teret. Az ellenállás felemészti. Amíg folyik, a lelet kis mágnes, és mivel ez gyengül, a tekercsben feszültség keletkezik.",
+        "disc": "Egy lapos érmében több áram hal el egymás mellett, mindegyik a maga idejével. A végén a leglassabb számít. Ideje nő a sugárral és a vastagsággal, és csökken a fajlagos ellenállással.",
+        "ring": "Zárt gyűrűben csak egy áram van. Induktivitás osztva ellenállással: ennyi idő alatt hal el. A gyűrűt ugyanolyan keresztmetszetű, kerek huzalként számoljuk.",
+        "metals": "Ez az ezüstfrankra 205 µs, a mai frankra 12,1 µs, a dobozgyűrűre 19,7 µs, az aranygyűrűre 15,6 µs, az alufóliára 2,6 µs. 1967-ig a frank 83,5 % ezüstből volt, azóta réz és nikkel.",
+        "field": "A tekercs tere a tengelyén, a kikapcsolás előtt. 15 cm mélyen itt 53 µT.",
+        "voltage": "A tekercs feszültsége a t időpontban. A tér négyzete áll itt: egyszer az odaút, egyszer a visszaút miatt. α megmondja, milyen erős mágnes lesz a lelet, (I) a lapos érmére és a fóliára, (II) a gyűrűre.",
+        "depth": "Oda és vissza együtt a jel mélyen a tekercs alatt a mélység hatodik hatványával csökken.",
+        "deep": "Ezért nem hall messzire egy fémkereső. Az ezüstfranknál 20-ról 40 cm-re a jel 31-szer gyengébb lesz, nagy mélységben minden kétszerezés 64-szeres gyengülés. Ebben a modellben 23 cm-ig hallható, 50 cm átmérőjű tekerccsel 34 cm-ig.",
+        "to_coins": "Ugyanezek az áramok, ha mozgó mágnes ébreszti őket, érméket dobnak a levegőbe:",
+        "to_inductionhob": "Kikapcsolás nélkül, váltakozó árammal pedig serpenyőt fűtenek:"
+      },
+      "computed": {
+        "closed": "Minden képlettel adott, semmit sem számolunk lépésenként. A lapos érméhez az oldal egy közzétett táblázat harminc áramát veszi. Együtt az egész mágnest adják; a leglassabb egymaga a 72 %-át.",
+        "measured": "Így jut a készülék a hosszhoz: kétszer méri a feszültséget, és kiszámolja, milyen gyorsan esik. Az ezüstfranknál ez 205 helyett 72 µs, mert eleinte a gyorsabb áramok is folynak még.",
+        "beside": "A tengely mellett a térhez két elliptikus integrál kell. Pontosan a lelet fölött, x = 0-nál, ezekből a fenti egyszerű képlet lesz. Távolabb a tér vízszintesen halad el a leletnél, ott a tekercs semmit sem hall.",
+        "assumed": "Mi választottuk: a 20 menetet, a 2 A-t, a 15 és 40 µs-os időpontot, az 5 µV-os küszöböt és a hangot. A leleteket is: 18 mm átmérőjű dobozgyűrű 2 mm² 5182-es alumíniumból, sok dobozfedél ötvözetéből, 19 mm-es aranygyűrű 3 mm² keresztmetszettel, négy rész aranyból és egy rész ezüstből, kerek fóliadarab, 4 cm széles és 15 µm vastag. Mindkét frank a mai méreteit kapta, 23,2 mm és 1,55 mm. A réz-nikkelre egy 30 % nikkelt tartalmazó ötvözet értéke áll; a frankban 25 % van.",
+        "left_out": "Nincs a modellben: a talaj saját válasza, a vas, amely mágneses is lesz, a ferdén fekvő lelet, a zavarok és az az idő, amely alatt a tekercs árama felépül és megszűnik. Az áram nem is ér azonnal az érme közepébe, az ezüstfranknál ez nagyjából 15 µs, addig az értékei csak közelítők. Ez a 15 µs utáni feszültségét és az abból számolt időtartamot érinti. Sok készülék nem impulzusokkal, hanem váltakozó árammal dolgozik. A Wikipédia szerint ezek is összetévesztenek egyes fémeket, például a fóliát és az aranyat."
+      },
+      "symbols": {
+        "taun": "idő, amíg az n-edik áram 37 %-ra esik",
+        "mu0": "mágneses állandó",
+        "a": "az érme vagy a gyűrű sugara",
+        "d": "az érme vastagsága",
+        "rho": "a fém fajlagos ellenállása",
+        "Lambda": "a lapos korongok táblázatának száma, a leglassabb áramra 0,877",
+        "tau": "idő, amíg az áram 37 %-ra esik",
+        "L": "a gyűrű induktivitása",
+        "R": "ellenállás a gyűrű mentén körbe",
+        "s": "a gyűrű keresztmetszete",
+        "B": "a tekercs tere a leletnél, a tengelye irányában",
+        "N": "a tekercs menetszáma",
+        "I": "áram a tekercsben a kikapcsolás előtt",
+        "b": "a tekercs sugara",
+        "z": "a lelet mélysége a tekercs alatt",
+        "V": "feszültség a tekercsben",
+        "alpha": "a leletben lévő mágnes erőssége teslánként",
+        "pn": "az n-edik áram része a mágnesben",
+        "t": "a kikapcsolás óta eltelt idő",
+        "T": "a válasz hossza, ahogyan a készülék számolja",
+        "t12": "a két mérési időpont, 15 és 40 µs",
+        "V12": "a két mért feszültség",
+        "x": "a lelet távolsága a tengelytől",
+        "q": "segédmennyiség: a tekercs legtávolabbi pontjától mért távolság négyzete",
+        "g": "segédszám a második integrál előtt",
+        "KE": "első- és másodfajú teljes elliptikus integrál az m paraméterrel",
+        "m": "a két integrál paramétere"
+      }
+    },
+    "checks": {
+      "cases": {
+        "metaldetector": {
+          "disc": {
+            "title": "Az ezüstfrank: 205 µs",
+            "setting": "Ezüstfrank 15 cm mélyen, mint az elején.",
+            "reads": "Mágneses állandó szorozva a sugárral és a vastagsággal, osztva 2π-vel, a táblázat számával és a fajlagos ellenállással.",
+            "why": "Azt ellenőrzi, meddig él az érme leglassabb árama. Ettől függ, mit tud a készülék megkülönböztetni.",
+            "step": "A forrás egy vékony korong válaszát rezgő térre összegként adja meg, tagonként egy pólussal. A képzetes tengelyen lévő pólus elhaló áramot jelent; az első helyéből, Λ₁-ből következik az ideje. Sugár 11,6 mm, vastagság 1,55 mm, 2,0 µΩ·cm a rezes ezüst 1,8 és 2,1 közötti értékeiből."
+          },
+          "ring": {
+            "title": "A dobozgyűrű: 19,7 µs",
+            "setting": "Dobozgyűrű 15 cm mélyen.",
+            "reads": "A gyűrű induktivitása osztva az ellenállásával.",
+            "why": "Azt az időt ellenőrzi, amely alatt a készüléknek hallgatnia kell.",
+            "step": "Az egyik forrás szerint L/R szabja meg a hosszt, a másik megadja L-t kerek huzalból való hurokra. A lapos gyűrűt azonos keresztmetszetű huzal helyettesíti: sugár 9 mm, 2 mm², 5,6 µΩ·cm."
+          },
+          "metal": {
+            "title": "Ugyanaz az érme, 17-szer rövidebben",
+            "setting": "Mai frank 15 cm mélyen, az ezüstfrankkal összevetve.",
+            "reads": "Azonos alaknál az idők fordítottan arányosak a fajlagos ellenállással.",
+            "why": "Azt ellenőrzi, hogy egyedül a fém okozza a különbséget.",
+            "step": "A korong képletében a sugár és a vastagság a két érmére azonos, és kiesik. Marad 34 és 2,0 µΩ·cm."
+          },
+          "field": {
+            "title": "A tér 15 cm mélyen: 0,053 mT",
+            "setting": "25 cm átmérőjű tekercs pontosan a lelet fölött.",
+            "reads": "Egy hurok tere a tengelyén, szorozva 20 menettel.",
+            "why": "A teret ellenőrzi, amely minden jelben kétszer szerepel. Az oldal a bármely helyre érvényes általános képlettel számolja."
+          },
+          "moment": {
+            "title": "Az érme mint mágnes: 175 µA·m²",
+            "setting": "Ezüstfrank 15 cm mélyen, közvetlenül a kikapcsolás után.",
+            "reads": "A sugár köbének nyolcharmada, osztva a mágneses állandóval, szorozva a térrel.",
+            "why": "Azt ellenőrzi, milyen erősen kezdődik a válasz. Az első pillanatban a fém nem számít, csak a sugár.",
+            "step": "A forrás olyan vékony korongot számol, amely egy teret teljesen kizár, Gauss-egységekben: 2a³H/(3π). Ennek az oldalnak az egységeiben ez 8a³B/(3μ₀). Az érme, amely megtartja a terét, ugyanez az eset fordított előjellel."
+          },
+          "depth": {
+            "title": "20-ról 40 cm-re: 31,5-szer gyengébb",
+            "setting": "Ezüstfrank 40 cm mélyen, a 20 cm-rel összevetve.",
+            "reads": "A térképlet zárójeleinek aránya, a harmadik hatványon.",
+            "why": "Azt ellenőrzi, milyen gyorsan tűnik el a jel a mélységgel.",
+            "step": "A tengelyen a tér a zárójel 3/2-ik hatványával csökken. A jelben kétszer szerepel, oda és vissza, tehát a harmadik hatványon."
+          }
+        }
+      },
+      "symbols": {
+        "metaldetector_taus": "az ezüstfrank (A) és a mai (B) ideje",
+        "metaldetector_rhos": "a fajlagos ellenállásuk",
+        "metaldetector_m": "a leletben lévő mágnes erőssége",
+        "metaldetector_V2040": "feszültség 20 és 40 cm mélységben",
+        "metaldetector_tau": "idő, amíg az áram 37 %-ra esik",
+        "metaldetector_mu0": "mágneses állandó",
+        "metaldetector_a": "az érme vagy a gyűrű sugara",
+        "metaldetector_d": "az érme vastagsága",
+        "metaldetector_rho": "a fém fajlagos ellenállása",
+        "metaldetector_Lambda": "a lapos korongok táblázatának száma, a leglassabb áramra 0,877",
+        "metaldetector_L": "a gyűrű induktivitása",
+        "metaldetector_R": "ellenállás a gyűrű mentén körbe",
+        "metaldetector_s": "a gyűrű keresztmetszete",
+        "metaldetector_B": "a tekercs tere a leletnél, a tengelye irányában",
+        "metaldetector_N": "a tekercs menetszáma",
+        "metaldetector_I": "áram a tekercsben a kikapcsolás előtt",
+        "metaldetector_b": "a tekercs sugara",
+        "metaldetector_z": "a lelet mélysége a tekercs alatt"
+      }
+    }
+  }
+}

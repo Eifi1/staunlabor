@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "threephase": {
+      "at": {
+        "pylon": "La corriente necesita un camino de ida y otro de vuelta, es decir, dos cables. Pero en las grandes torres los cables cuelgan de tres en tres: tres, seis o doce. Arriba del todo suele haber otro más fino que protege de los rayos y no lleva corriente a las casas. ¿Dónde está la vuelta?",
+        "you": "Aquí un transformador alimenta tres casas. Sus tres devanados dan 230 V cada uno, cada uno un tercio de período después del anterior. Empiece con seis cables, una las tres vueltas en una sola y luego quítela. Después dé a las casas tareas distintas."
+      },
+      "view_wires": "A la izquierda los tres devanados del transformador, a la derecha tres casas y entre ambos los cables, con una flecha para cada corriente",
+      "view_curves": "Arriba, las tres corrientes y su suma durante un período; abajo, la potencia de las tres casas juntas",
+      "view_chain": "Las tres corrientes como flechas, cada una puesta en la punta de la anterior",
+      "scene": {
+        "transformer": "Transformador",
+        "houses": "Casas",
+        "shared": "vuelta común",
+        "no_back": "sin vuelta"
+      },
+      "chart": {
+        "currents": "Corriente en A; gruesa: las tres juntas",
+        "power": "Potencia de las tres casas juntas, en kW",
+        "nothing": "No circula corriente.",
+        "chain_caption": "Las corrientes de sus tres casas, flecha tras flecha. Discontinua: la corriente que cierra el hueco. La lleva la vuelta.",
+        "curves_caption": "Un período, 20 ms. La línea discontinua marca el instante que se ve arriba."
+      },
+      "play": {
+        "title": "Ahórrese la vuelta",
+        "hint": "Elija el número de cables y ajuste cuánto consume cada casa a 230 V. La imagen va 250 veces más lenta que en el enchufe.",
+        "alike": "Todas como la primera",
+        "wires": "Cables",
+        "wires_six": "6 cables",
+        "wires_four": "4 cables",
+        "wires_three": "3 cables",
+        "caption": "Las flechas muestran hacia dónde y con qué fuerza circula la corriente ahora, en relación con el cable más cargado. Los números son valores eficaces.",
+        "a_kw": "Primera casa",
+        "b_kw": "Segunda casa",
+        "c_kw": "Tercera casa",
+        "back": "Las tres corrientes juntas",
+        "back_six": "Esto llevaría una vuelta común.",
+        "back_four": "Esto lleva la vuelta común.",
+        "back_three": "Sin vuelta, las corrientes no pueden sumar otra cosa.",
+        "power": "Potencia media",
+        "swing": "La potencia oscila en",
+        "swing_note": "hacia arriba y hacia abajo",
+        "heat": "Calor en los cables",
+        "heat_note": "frente a las mismas casas con seis cables iguales",
+        "between": "Entre dos cables de ida",
+        "between_note": "se llama 400 V",
+        "status": {
+          "off": "Ninguna casa consume corriente.",
+          "six_alike": "Cada corriente tiene su propia vuelta. Unidas, las tres vueltas no llevarían nada.",
+          "four_alike": "La vuelta común no lleva nada. Se puede quitar.",
+          "three_alike": "Bastan tres cables: cada casa recibe sus 230 V.",
+          "six_unlike": "Cada corriente tiene su propia vuelta. Unidas, las tres vueltas llevarían {{amps}} A.",
+          "four_unlike": "La vuelta común lleva {{amps}} A, no más que el cable de ida más cargado.",
+          "three_unlike": "Sin vuelta, las tensiones se separan: las casas reciben de {{low}} a {{high}} V.",
+          "three_one": "Una casa sola se queda a oscuras sin vuelta.",
+          "three_two": "Sin vuelta, las dos casas quedan en serie: reciben {{low}} y {{high}} V."
+        }
+      },
+      "model": {
+        "sum_intro": "Cada una de las tres corrientes oscila como una onda. La segunda llega un tercio de período después de la primera, y la tercera otro tercio más tarde. Si se suman tres ondas iguales así desplazadas, siempre sale cero.",
+        "sum": "En cada instante, las tres oscilaciones se anulan.",
+        "sum_numbers": "Con 4 kW circulan 17,4 A por cada cable, 24,6 A en la cresta. Mientras van por el primer cable, en el mismo instante vuelven 12,3 A por cada uno de los otros dos. Los tres cables de ida son, pues, la vuelta unos de otros.",
+        "back_intro": "Si las casas consumen distinto, sobra algo. La vuelta común lleva entonces:",
+        "back": "La corriente en la vuelta común, calculada a partir de las tres corrientes. Si son iguales, es cero.",
+        "back_numbers": "Con 6, 3 y 1 kW son 19 A, cuando el primer cable lleva 26 A. Aquí la vuelta nunca lleva más que el cable de ida más cargado. Los cables desprenden entonces el 71 % del calor que darían seis cables.",
+        "power_intro": "La potencia de una sola casa pulsa: dos veces por período cae a cero. Con tres casas iguales, unas llenan los huecos de las otras y la suma es la misma en todo instante, aquí 12 kW.",
+        "power": "La potencia de tres casas iguales no depende del tiempo.",
+        "between_intro": "También los 400 V vienen del desfase. Medidas de un cable de ida a otro, las dos tensiones no se restan sin más, porque no alcanzan la cresta a la vez. Quedan 398 V, y se llaman 400.",
+        "between": "La tensión entre dos cables de ida es raíz de tres veces la tensión respecto a la vuelta.",
+        "history": "En la patente de Nikola Tesla de 1888 aún van seis cables del generador al motor. En 1891, AEG y Maschinenfabrik Oerlikon mostraron en Fráncfort una transmisión con tres cables desde la central de Lauffen.",
+        "others": "Qué más puede hacer la corriente trifásica y por qué los cables llevan tanta tensión:"
+      },
+      "computed": {
+        "arrows": "Aquí no corre ninguna ecuación diferencial. La página calcula cada corriente como una flecha: la longitud es su valor eficaz, la dirección su desfase. Las flechas se pueden sumar y, si se giran una vez por período, dan la corriente en cada instante. Una casa es una resistencia que a 230 V consume la potencia elegida.",
+        "shift": "Sin la vuelta, las casas cuelgan de un punto común que nada sujeta. Esta es la tensión que toma respecto al transformador. Cada casa recibe la tensión de su devanado menos esta, calculadas como flechas.",
+        "heat": "El calor de un cable crece con el cuadrado de la corriente. Se compara con las mismas casas con seis cables, todos del mismo grosor y longitud.",
+        "left_out": "Se ha omitido: la tensión perdida en los cables; los motores y bobinas, cuya corriente va por detrás de la tensión; y las fuentes de alimentación. Sus corrientes no son ondas puras, y una parte se suma en la vuelta en vez de anularse. Entonces esta puede llevar incluso más que un cable de ida. En realidad, la resistencia de un aparato también cambia con la tensión, y una tensión excesiva lo estropea. Faltan la toma de tierra y los fusibles: se muestra el principio, no una instalación."
+      },
+      "symbols": {
+        "phi": "punto de la oscilación; un período es 2π",
+        "IN": "corriente en la vuelta común, valor eficaz",
+        "I": "corrientes de los tres cables de ida, valores eficaces",
+        "P": "potencia de las tres casas juntas en un instante",
+        "U": "tensión entre un cable de ida y la vuelta, valor eficaz",
+        "R": "resistencia de una casa, igual en todas",
+        "U12": "tensión entre dos cables de ida, valor eficaz",
+        "US": "tensión del punto común de las casas respecto al transformador, como flecha",
+        "Uk": "tensiones de los tres devanados, como flechas",
+        "Rk": "resistencias de las tres casas"
+      },
+      "sweet": {
+        "trick": "Si se ponen las tres corrientes como flechas una tras otra, cada una girada un tercio de vuelta más, tres de igual longitud forman un triángulo y vuelven al principio. La suma es cero y la vuelta sobra. Si tienen longitudes distintas, queda un hueco, y justo esa corriente debe llevar la vuelta.",
+        "pylon": "¿Por qué cuelgan entonces los cables de tres en tres? Porque cada uno es a la vez la vuelta de los otros dos. Con cargas iguales, eso ahorra la mitad del cable y la mitad del calor. En las grandes líneas funciona bien porque de cada cable dependen muchísimos consumidores, repartidos lo más por igual posible. En algunos países el ferrocarril usa corriente monofásica; sus líneas necesitan la vuelta.",
+        "house": "A la casa llega de todos modos el cuarto cable, porque allí cada uno consume cuando quiere. Quítelo con 6, 3 y 1 kW, y la primera casa recibe solo 144 V, la segunda 261 y la tercera 316. Para aparatos hechos para 230 V es demasiado. Por eso una vuelta cortada es una avería temida."
+      }
+    },
+    "checks": {
+      "cases": {
+        "threephase": {
+          "alike": {
+            "title": "Tres casas iguales, vuelta vacía",
+            "setting": "Cuatro cables, tres veces 4 kW; el número está en «Las tres corrientes juntas».",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: con cargas iguales en las tres fases no circula corriente por el neutro.",
+            "why": "Comprueba que tres corrientes de 17,4 A se anulan de verdad. Queda como mucho un resto de redondeo."
+          },
+          "unlike": {
+            "title": "Tres casas distintas",
+            "setting": "Cuatro cables, 6, 3 y 1 kW; el número está en «Las tres corrientes juntas».",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: la corriente del neutro como raíz de los cuadrados de las tres corrientes menos sus productos.",
+            "why": "Comprueba la suma de las flechas con la fórmula sin flechas. De 26,1, 13,0 y 4,3 A salen 18,95 A. Exactamente igual."
+          },
+          "between": {
+            "title": "De 230 a 400 voltios",
+            "setting": "Seis cables, tres veces 4 kW; el número está en «Entre dos cables de ida».",
+            "reads": "Wikipedia, Three-phase electric power: la tensión entre dos fases es √3 veces la tensión respecto al neutro.",
+            "why": "Comprueba el desfase de un tercio de período. Con otro ángulo saldría un número distinto de 398,4 V. Exactamente igual."
+          },
+          "steady": {
+            "title": "Potencia sin pulso",
+            "setting": "Tres cables, tres veces 4 kW; se compara la potencia más alta del período, media y oscilación juntas.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power: la potencia total no varía con el tiempo y es 3U²/R.",
+            "why": "Comprueba que la potencia no tiene ningún pico. Una casa de 4 kW tiene 13,2 Ω; las tres juntas consumen 12 kW, también en el instante más alto. Exactamente igual."
+          },
+          "half": {
+            "title": "La mitad del calor",
+            "setting": "Tres cables, tres veces 4 kW; el número está en «Calor en los cables».",
+            "reads": "Wikipedia (alemán), Dreiphasenwechselstrom: la misma potencia llega con la misma tensión y la mitad del material conductor.",
+            "why": "Comprueba la comparación con seis cables. 0,5 significa 50 %. Exactamente igual.",
+            "step": "La fuente ahorra la mitad del metal con la misma corriente por sección. Tres cables iguales con la misma corriente desprenden, pues, la mitad de calor que seis."
+          },
+          "missing": {
+            "title": "Sin vuelta: la tercera casa",
+            "setting": "Tres cables, 6, 3 y 1 kW; el número está junto a la tercera casa del dibujo.",
+            "reads": "Wikipedia, Millman's theorem: la tensión del punto común como media de las tensiones, ponderada por la conductancia.",
+            "why": "Comprueba las tensiones sin vuelta. La casa con menos carga recibe más, 316,2 V. Exactamente igual.",
+            "step": "La conductancia 1/R de una casa crece con su potencia, así que los pesos son 6, 3 y 1. El punto común se desplaza 92,0 V hacia el primer devanado y 39,8 V de través. A la tercera casa le queda la distancia desde allí hasta la punta de su flecha."
+          }
+        }
+      },
+      "symbols": {
+        "threephase_I": "corrientes de los tres cables de ida",
+        "threephase_IN": "corriente en la vuelta común",
+        "threephase_U": "tensión de un devanado",
+        "threephase_U12": "tensión entre dos cables de ida",
+        "threephase_P": "potencia de las tres casas juntas",
+        "threephase_R": "resistencia de una casa",
+        "threephase_w": "calor de tres cables frente a seis",
+        "threephase_I_each": "corriente en cada cable",
+        "threephase_US": "tensión del punto común de las casas, como flecha",
+        "threephase_Uk": "tensiones de los tres devanados, como flechas",
+        "threephase_Pk": "potencias elegidas de las tres casas",
+        "threephase_UH": "tensión en la tercera casa"
+      }
+    }
+  }
+}

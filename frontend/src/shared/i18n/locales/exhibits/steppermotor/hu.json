@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "steppermotor": {
+      "at": {
+        "printer": "Sok 3D-nyomtatóban fogasszíj húzza ide-oda a nyomtatófejet. A szíjat kis motor hajtja, amely nem egyenletesen forog, hanem lépésekben.",
+        "motor": "Fogazott kereke körül tekercsek állnak. Sorban átkapcsolják őket, és a mágneses mező minden alkalommal kicsit továbbhúzza a fogakat: 1,8 fokkal, a szíjon 0,2 mm-rel.",
+        "you": "Adjon lépéseket a motornak, és nézze meg, odaér-e a fej, ahová a vezérlés számolja."
+      },
+      "view_scene": "Fent a motor elölről négy tekerccsel és egy fogazott kerékkel, mellette a számolt lépések, a hely és az áramok; lent a fej a sínjén, szaggatottan pedig az, ahová a vezérlés számolja",
+      "view_force": "A tekercsek ereje a fejre aszerint, milyen messze van a nyugalmi helytől, és hogy most hol van",
+      "view_trace": "A számolt lépések és a fej helye az első 50 ezredmásodpercben: másodpercenként 1000 lépésnél követi, 1300-nál lemarad",
+      "scene": {
+        "counted": "Számolva: {{n}} lépés",
+        "head": "Fej: {{n}} lépés",
+        "place": "A fej helye: {{n}} mm",
+        "current_1": "1. áram: {{n}}%",
+        "current_2": "2. áram: {{n}}%",
+        "is_counted": "ide számolva",
+        "is_real": "itt van"
+      },
+      "chart": {
+        "axis_off": "lépések a nyugalmi helytől",
+        "pull": "szaggatott: húzás",
+        "force_caption": "Milyen erősen húzzák a tekercsek a fejet előre (fent) vagy vissza (lent). A pont a fej most. 0-nál nyugszik; −4-nél és 4-nél már a következő nyugalmi hely van. Két lépésnél messzebb már az vonzza, és a pont átugrik a másik oldalra.",
+        "axis_time": "ezredmásodperc az indulás óta",
+        "axis_steps": "Lépések",
+        "run": "{{n}} lépés/s",
+        "counted": "szaggatott: számolt",
+        "trace_caption": "Kétszer ugyanaz a motor álló helyzetből, a fej 300 g, és semmi sem húzza. Másodpercenként 1000 lépésnél a számolt vonal körül ingadozik, és vele marad. 1300-nál 10 ezredmásodperc után több mint négy lépéssel lemarad, és nem éri utol."
+      },
+      "play": {
+        "title": "Számolni és odaérni",
+        "hint": "Hagyja, hogy a motor tegyen egy fordulatot. Állítsa aztán az egész lépéseket másodpercenként 140-re vagy 1250-re, menjen vissza a kezdőhelyre, és próbálja újra.",
+        "order_one": "Egy lépés előre",
+        "order_turn": "Egy fordulat előre",
+        "order_back": "Egy fordulat vissza",
+        "drive": "A tekercsek kapcsolása",
+        "drive_full": "Egész lépések",
+        "drive_half": "Fél",
+        "drive_micro": "Tizenhatod",
+        "ramp": "Indulás és megállás",
+        "ramp_off": "Azonnal teljes",
+        "ramp_on": "Gyorsít és fékez",
+        "caption": "Fent: minél telítettebb egy tekercs színe, annál erősebben húz; a szemközti tekercsek összetartoznak. A fejnél a nyíl a hátrafelé ható húzás. A motor rajza egyszerűsített, az igazinak több pólusa van.",
+        "rate": "Egész lépés másodpercenként",
+        "rate_hint": "A fél és a tizenhatod lépések kétszer, illetve tizenhatszor olyan gyakran jönnek; a fej ugyanolyan gyors.",
+        "mass": "A fej tömege",
+        "mass_hint": "Minél nehezebb, annál tehetetlenebb: a fej lassabban leng, és álló helyzetből kisebb tempóval tart lépést.",
+        "pull": "Húzás hátrafelé",
+        "pull_hint": "Mintha zsinóron súly lógna a fejen, amely mindig ugyanolyan erősen húzza hátra.",
+        "speed_tile": "Kért sebesség",
+        "part": "Egy kapcsolási lépés",
+        "beat": "Saját ütem",
+        "beat_note": "kis lengések a nyugalmi hely körül",
+        "hold": "Állva megtart",
+        "slow": "Lassan még elhúz",
+        "slow_note": "lépésről lépésre, a modellben",
+        "lag": "A húzás elmozdítja",
+        "lag_none": "A húzás túl erős.",
+        "status": {
+          "start": "A fej a kezdőhelyen áll. Küldje egy lépéssel vagy egy fordulattal előre.",
+          "moving": "A vezérlés tovább számol. A szaggatott körvonal mutatja, követi-e a fej.",
+          "rings": "A számolás kész; a fej még mozog.",
+          "slides": "A húzás erősebb, mint amennyit a tekercsek megtartanak: a fej elcsúszik.",
+          "torn": "A húzás a hátsó ütközőnél tartja a fejet. A számláló szerint {{counted}} lépés.",
+          "right": "A számláló {{counted}} lépésnél jár, és a fej ott is áll: {{mm}} mm-nél.",
+          "sags": "{{counted}} számolt lépésnél egy sem hiányzik. A húzás csak {{sag}} mm-rel tartja a fejet a nyugalmi helye mögött.",
+          "lost": "A számláló {{counted}} lépésnél jár, a fej viszont {{head}}-nál áll: {{apart}} lépés, azaz {{apart_mm}} mm az eltérés. A vezérlés ebből semmit sem vesz észre."
+        }
+      },
+      "model": {
+        "pull_intro": "A tekercsek árama szabja meg, hol áll meg a kerék. Ha a fej e nyugalmi hely mellett van, a tekercsek visszahúzzák: eleinte egyre erősebben, aztán megint gyengébben.",
+        "pull": "Az erő szinuszgörbét követ. Egy lépésre a nyugalmi helytől a legnagyobb, két lépésre nulla, azon túl pedig rossz irányba húz.",
+        "pull_numbers": "Ez négy lépésenként ismétlődik: ekkor minden tekercs előtt a következő fog áll. 200 lépés egy fordulat, a keréknek 50 foga van.",
+        "windings": "A motor tartónyomatéka osztva a szíjtárcsa sugarával: ez az erő a fejnél. A teljes nyomaték csak akkor van meg, ha mindkét tekercselésben folyik áram; egy egyedül ennek mintegy 71%-át adja.",
+        "windings_numbers": "Mindkét tekercseléssel a motor itt 67,5 N-t tart, eggyel 47,8 N-t. Az egész lépések mindig mindkettőt bekapcsolják. Fél lépéseknél minden másodikon csak az egyik dolgozik. Tizenhatodoknál a kettő megosztozik az áramon, és az erő egyetlen tekercselésé marad.",
+        "lag": "Ha valami húzza az álló fejet, az addig enged, amíg a tekercsek ugyanolyan erősen ellen nem tartanak.",
+        "lag_numbers": "A tartóerő felénél, 33,8 N-nál ez egyharmad lépés, vagyis 0,07 mm. Az ilyen eltérést a motor magától helyrehozza, mihelyt a húzás megszűnik.",
+        "motion_intro": "Menet közben a nyugalmi hely lépésről lépésre ugrik tovább. A fej tehetetlen, és utána kell mennie.",
+        "motion": "Newton törvénye a fejre: amennyivel a tekercsek erősebben húznak, mint a fékezés és a húzás együtt, az gyorsítja. A kerék tehetetlensége a szíjon mozgó tömegként van beszámítva.",
+        "beat_intro": "Minden lépés után a fej túllendül az új nyugalmi helyen, majd vissza, mintha rugón lenne. Ehhez saját üteme van.",
+        "beat": "Minél erősebben tart a motor, és minél könnyebb a kerék és a fej, annál gyorsabb a lengés. A képlet kis lengésekre érvényes; a nagyok lassabbak.",
+        "beat_numbers": "300 g-mal ez másodpercenként 176 lengés, 100 g-mal 240, 1 kg-mal 109. Ha az egész lépések nagyjából ebben az ütemben jönnek, mindig a jó pillanatban löknek a fejen, mint a hintázó gyereken. Mivel a nagy lengések lassabbak, a modellben a 300 g-os fej főleg másodpercenként 130 és 160 lépés között botlik meg. A fél és a tizenhatod lépések finomabban löknek; velük itt átjut.",
+        "chance": "Hogy aztán hol áll meg, szinte megjósolhatatlan: másodpercenként 140 lépésnél elég a kezdőhelyet egy milliárdod lépéssel eltolni, és máshol köt ki.",
+        "rotor": "Egy motor, amelynek mezeje egyenletesen forog, kereke pedig mindig kicsit lemarad:"
+      },
+      "computed": {
+        "steps": "50 mikromásodpercenként újra kiszámoljuk, merre húznak éppen a tekercsek, és ebből apránként, milyen gyors a fej, és hol van. A képernyőn ez tízszeresen lassítva fut, ha mást nem választ.",
+        "ramp_intro": "A „Gyorsít és fékez” állásban minden lépés kicsit hamarabb jön az előzőnél, a végén pedig megint később, 10 000 lépés per szekundumnégyzettel, a szíjon 2 m/s²-tel.",
+        "ramp": "Legfeljebb ilyen gyors lesz a motor útközben, ha az út felén gyorsít, a másik felén lassít. Egy fordulat másodpercenként 1414 lépésre elég, akkor is, ha 1500-at kér.",
+        "chosen": "A tartónyomaték (43 N·cm) és a kerék tehetetlensége egy elterjedt motor, a 17HS4401S adatlapjáról való. A szíj és a szíjtárcsa a RepRap-wiki szerint a Prusa i3 típusú nyomtatókban a leggyakoribb: 20 fog, 2 mm-enként. Mi választottuk a fej tömegét, a gyorsítást és a fékezést: 0,002 N·m·s, huszada annak, ami minden lengést megakadályozna. Ettől függ, milyen tempónál botlik meg a fej.",
+        "left_out": "Kihagytuk: a tekercs áramának idő kell, 24 V-nál nagyjából 0,2 ms, a forgó kerék pedig ellenfeszültséget kelt. Mindkettő gyengíti az igazi motort nagy tempónál; az itteni leggyorsabbnál egy lépés 0,67 ms. Kimaradt az álló fejet megtartó súrlódás, a szíj nyúlása és az az erő is, amellyel az ilyen kerék áram nélkül is a helyére ugrik."
+      },
+      "sweet": {
+        "trick": "A nyomtató nem tudja: számol. Minden lépéssel a nyugalmi hely pontosan 1,8 fokkal kerül odébb, és ha a fej mindig követi, 200 lépés mindig egy fordulat, itt 40 mm. A kis hibák nem gyűlnek össze, mert a tekercsek mindig ugyanoda húzzák a fejet.",
+        "stumble": "Akkor lesz veszélyes, ha a nyugalmi hely elszalad. Álló helyzetből a fejnek előbb lendületet kell vennie. Ha a hely több mint két lépéssel előrébb jár, a tekercsek előre helyett hátrafelé húznak. A modellben egész lépésekkel a 300 g-os fej álló helyzetből még lépést tart, ha másodpercenként 1200 lépést kérnek; 1250-nél a 200 lépésből csak 16 marad. Ha a kapcsolás lassan indul, majd egyre gyorsul, akkor is megteszi a fordulatot, ha 1500-at kérnek.",
+        "four": "Ha a fej ezután megáll, egy másik nyugalmi helyen áll meg. Ezek négy lépésre vannak egymástól, ezért húzás nélkül és az ütközőktől távol mindig 4, 8, 12… lépés hiányzik. Másodpercenként 130 lépésnél és 300 g-mal a modellben pontosan négy.",
+        "home": "Az ilyen vezérlés nem veszi észre a veszteséget, és rossz helyen nyomtat tovább. Egy biztos pont azért kell neki: a RepRap család házilag épített nyomtatói a nyomtatás elején minden tengelyt egy végálláskapcsolóig visznek. Onnantól számolnak."
+      },
+      "symbols": {
+        "F": "a tekercsek ereje a fejre",
+        "F0": "a legnagyobb erő mindkét tekercseléssel",
+        "n": "a nyugalmi hely, ahová a tekercsek húznak, lépésben",
+        "q": "a fej helye, lépésben",
+        "MH": "a motor tartónyomatéka mindkét tekercseléssel, 0,43",
+        "r": "a szíjtárcsa sugara, 0,00637",
+        "F1": "a legnagyobb erő egy tekercseléssel",
+        "FZ": "húzás hátrafelé",
+        "f": "a kis lengések üteme",
+        "p": "az erő ismétlődései fordulatonként (póluspárok), 50",
+        "J": "a kerék és a fej együttes tehetetlenségi nyomatéka",
+        "delta": "az álló fej eltérése, lépésben",
+        "mstar": "a fej és a kerék tömege a szíjra átszámítva",
+        "s": "a fej helye; fölötte egy pont: sebesség, kettő: gyorsulás",
+        "b": "fékezés sebességenként",
+        "JR": "a kerék tehetetlenségi nyomatéka",
+        "m": "a fej tömege",
+        "vmax": "a legnagyobb tempó útközben, lépés másodpercenként",
+        "a": "a tempó növekedése, 10 000 lépés per szekundumnégyzet",
+        "N": "a parancs lépései, itt 200"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steppermotor_F0": "a legnagyobb erő mindkét tekercseléssel",
+        "steppermotor_n": "a nyugalmi hely, ahová a tekercsek húznak, lépésben",
+        "steppermotor_q": "a fej helye, lépésben",
+        "steppermotor_MH": "a motor tartónyomatéka mindkét tekercseléssel, 0,43",
+        "steppermotor_r": "a szíjtárcsa sugara, 0,00637",
+        "steppermotor_F1": "a legnagyobb erő egy tekercseléssel",
+        "steppermotor_FZ": "húzás hátrafelé",
+        "steppermotor_f": "a kis lengések üteme",
+        "steppermotor_p": "az erő ismétlődései fordulatonként (póluspárok), 50",
+        "steppermotor_J": "a kerék és a fej együttes tehetetlenségi nyomatéka",
+        "steppermotor_theta": "a kerék elfordulási szöge",
+        "steppermotor_N": "az egész lépések száma",
+        "steppermotor_d": "a fej útja egy tizenhatod lépés alatt",
+        "steppermotor_z": "a szíjtárcsa fogai",
+        "steppermotor_P": "a szíj fogainak távolsága",
+        "steppermotor_delta": "az álló fej eltérése"
+      },
+      "cases": {
+        "steppermotor": {
+          "turn": {
+            "title": "200 lépés: egy fordulat",
+            "setting": "Egész lépések, másodpercenként 500, azonnal teljes, 300 g-os fej, húzás nélkül; 200 lépés álló helyzetből.",
+            "reads": "A Wikipédia sok ilyen motorra egész lépésenként 1,8 fokot, vagyis fordulatonként 200 lépést ad meg.",
+            "why": "Az egész futó számítást ellenőrzi: 200 lépés és a lengések elhalása után a keréknek 360 fokkal elfordulva kell állnia."
+          },
+          "sixteenth": {
+            "title": "Egy tizenhatod: 12,5 µm",
+            "setting": "Tizenhatod lépések, 20 fogú szíjtárcsa, 2 mm fogtávolságú szíj.",
+            "reads": "A RepRap-wiki táblázatában pontosan ezekre az alkatrészekre 80 lépés áll milliméterenként és 12,5 µm.",
+            "why": "A lépések úttá való átszámítását ellenőrzi."
+          },
+          "beat": {
+            "title": "A saját ütem: 176 Hz",
+            "setting": "Egész lépések, 300 g-os fej, húzás nélkül.",
+            "reads": "A rezonancia képlete a Wikipédiáé, a tartónyomaték és a kerék tehetetlensége az adatlapé. A fej a tömege szorozva a sugár négyzetével számít.",
+            "why": "Azt ellenőrzi, milyen mereven tartanak a tekercsek, és mekkora a kerék és a fej együttes tehetetlensége."
+          },
+          "one_winding": {
+            "title": "Egyetlen tekercselés: 47,8 N",
+            "setting": "Tizenhatod lépések: a két tekercselés úgy osztozik az áramon, hogy egyként húz.",
+            "reads": "Douglas W. Jones szerint a két tekercseléssel elért tartónyomaték √2-szöröse az eggyel elértnek.",
+            "why": "Az erőt ellenőrzi fél és tizenhatod lépéseknél, valamint a nyomaték átszámítását a szíjon ható erővé."
+          },
+          "third": {
+            "title": "Fél tartóerő: egyharmad lépés",
+            "setting": "Egész lépések, 300 g-os fej, 33,8 N húzás, egyetlen lépés sincs kérve; megvárjuk, míg a fej megnyugszik.",
+            "reads": "Jones szerint a nyomaték négylépéses periódusú szinuszt követ.",
+            "why": "Az erő görbéjét és a terhelés alatti megnyugvást ellenőrzi. A fej akkor számít nyugvónak, ha százezred lépésen belül áll; ezért a kis megengedett eltérés.",
+            "step": "A szinusz 30 foknál egyketted. Egy egész lépés 90 fok, ez tehát a harmada: 0,2 mm osztva 3-mal."
+          },
+          "four": {
+            "title": "Egyszerre négy vész el",
+            "setting": "Egész lépések, másodpercenként 130, azonnal teljes, 300 g-os fej, húzás nélkül; 200 lépés álló helyzetből.",
+            "reads": "A Wikipédia szerint a motor a rezonancia közelében 4 lépést ugorhat a következő nyugalmi helyre, és rossz helyen áll meg.",
+            "why": "Azt ellenőrzi, hogy a modell egész négy lépést veszít, és nem áll meg valahol közben. Hogy ez éppen másodpercenként 130-nál történik, a választott fékezéstől függ."
+          }
+        }
+      }
+    }
+  }
+}

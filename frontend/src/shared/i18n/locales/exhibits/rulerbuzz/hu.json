@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "rulerbuzz": {
+      "at": {
+        "pluck": "Tegyen egy vonalzót az asztalra úgy, hogy egy része túllógjon. Szorítsa le a peremnél, hajlítsa le a szabad végét, és engedje el. Ha sok lóg túl, látja lengeni; ha visszatolja, a lengésből hang lesz, és a hang emelkedik.",
+        "you": "Itt egyszerre két vonalzót pendít meg: az egyiket Ön állítja be, alatta ugyanaz fele olyan hosszan lóg túl. Számolja meg, hányszor leng a rövid, amíg a hosszú egyet leng."
+      },
+      "view_scene": "Két vonalzó oldalról, mindkettőt egy ujj szorítja az asztalhoz; az alsó fele annyira lóg túl, mint a felső, és mindkettő leng",
+      "view_trace": "A két vonalzó hegyének helye a hosszú vonalzó két lengése alatt",
+      "view_tones": "A frekvencia a túllógó hossz szerint acélra, bükkre és polisztirolra: előbb meredeken, aztán egyre lassabban csökken",
+      "scene": {
+        "table": "Asztal",
+        "finger": "Ujj",
+        "tone": "{{long}} cm: {{hz}} Hz"
+      },
+      "chart": {
+        "axis_time": "ezredmásodperc az elengedés óta",
+        "axis_length": "cm a peremen túl",
+        "whole": "a beállított",
+        "half": "fele olyan hosszú",
+        "trace_caption": "Hol van a két hegy: a 0 az asztal síkja, a −1 az elengedés helye. Ha az ujj a peremnél nyom, a lengés sima. Ha mögötte, a felső ív tovább tart, mint az alsó, és körülbelül 1 cm távolságtól magasabbra is ér.",
+        "tones_caption": "A frekvencia a hossz szerint három 1 mm vastag, a peremnél leszorított vonalzóra. Szaggatva a 20 Hz: ez alatt a fül már nem hall hangot."
+      },
+      "play": {
+        "title": "Pendítés és számolás",
+        "hint": "Előbb a hosszt változtassa, és hasonlítsa össze a két frekvenciát. Aztán vigye az ujjat távolabb a peremtől.",
+        "caption": "{{times}}-szoros lassítás, a kitérés felnagyítva. A hosszú vonalzó 40 lengése után új pendítés jön.",
+        "length": "Túllógó hossz",
+        "length_hint": "Az asztal peremétől a felső vonalzó hegyéig. Az alsó fele ennyire lóg túl.",
+        "gap": "Ujj a perem mögött",
+        "gap_hint": "0-nál az ujj éppen a peremnél nyom. Különben a vonalzó felfelé elválik a peremtől, visszafelé pedig rácsap.",
+        "thickness": "Vastagság",
+        "thickness_hint": "Kétszer olyan vastag, kétszer olyan gyors. A szélesség nem számít.",
+        "material": "Anyag",
+        "steel": "Acél",
+        "beech": "Bükk",
+        "polystyrene": "Polisztirol",
+        "whole": "A beállított vonalzó",
+        "half": "A fele olyan hosszú",
+        "up": "Hegye fent",
+        "up_note": "a levegőben lengő vonalzó frekvenciája",
+        "down": "Hegye lent",
+        "down_note": "a peremen fekvő vonalzó frekvenciája",
+        "lost": "Felhangokba, hosszú",
+        "lost_half": "Felhangokba, rövid",
+        "lost_note": "az energiából minden váltásnál",
+        "sound_hint": "Előbb a hosszú, aztán a rövid vonalzó a valódi hangmagasságán, egyforma hangosan, amíg a film fut. A kis hangszórók a mély hangokat alig adják vissza.",
+        "status": {
+          "edge": "Az ujj a peremnél nyom: a fele olyan hosszú vonalzó pontosan négyszer olyan gyorsan leng.",
+          "behind": "Az ujj a perem mögött nyom: a fele olyan hosszú vonalzó csak {{ratio}}-szor olyan gyorsan leng."
+        },
+        "heard": {
+          "both": "Mindkettő elég gyorsan leng ahhoz, hogy hallható hang legyen belőle.",
+          "short": "A hosszú másodpercenként 20-nál kevesebbet leng, alaphangja túl mély ahhoz, hogy halljuk; a rövidé hallható.",
+          "none": "Mindkettő másodpercenként 20-nál kevesebbet leng, alaphangjuk túl mély ahhoz, hogy halljuk."
+        }
+      },
+      "model": {
+        "tone_intro": "A peremen túli rész egyik végén befogott, a másikon szabad rúd. Ha meghajlítják, a merevsége húzza vissza; a tömege átlendíti a középen.",
+        "tone": "A leglassúbb lengés frekvenciája. A hossz négyzete a nevezőben áll: fele olyan hosszú, négyszer olyan gyors. A vastagság egyszer számít, a szélesség egyáltalán nem, mert a szélesebb vonalzó ugyanolyan mértékben merevebb és nehezebb.",
+        "tone_numbers": "Egy 1 mm vastag acélvonalzó, amely 15 cm-re lóg túl, 36,1 Hz-cel leng, 7,5 cm-nél 144,5 Hz-cel.",
+        "round_intro": "Ha az ujj kissé a perem mögött nyom, két vonalzó váltja egymást. Ha a hegy fent van, a vonalzó elválik a peremtől, és az ujjtól kezdve leng, tehát hosszabb. Lefelé rácsap a peremre, és már csak a túllógó rész leng nagyot.",
+        "round": "Egy teljes lengés mindkét fajtából egy felet tartalmaz. Annyi ideig tart, mint a két lengésidő átlaga.",
+        "round_numbers": "Ha az ujj 1 cm-rel a perem mögött van, a kezdeti vonalzó fent 31,7 Hz, lent 35,0 Hz, együtt 33,3 Hz. A fele olyan hosszú 123,0 Hz-et ér el, ez négyszeres helyett 3,7-szeres.",
+        "slap": "Minden váltásnál a mozgás nem illik egészen az új alakhoz. Ami nem illik, gyorsabb rezgésekbe, a felhangokba megy. A modellben, ha az ujj 1 cm-rel a perem mögött van, ez a hosszú vonalzónál az energia 0,1 %-a, a rövidnél 0,5 %-a; 3 cm-nél már 1,0 % és 3,6 %."
+      },
+      "computed": {
+        "edge_intro": "Amíg a vonalzó a peremen fekszik, az ujjnál be van fogva, a peremnél alá van támasztva, a hegyénél szabad. A dőlésnek és a hajlításnak a perem két oldalán egyeznie kell. Ebből a frekvenciára olyan egyenlet adódik, amelyet csak közelítve, a választ közrefogva lehet megoldani.",
+        "edge": "A legkisebb x-et keressük. A négyzete lép a frekvencia képletében a 3,516 helyére. Ha az ujj a peremhez ér, x értéke 1,8751 lesz, ennek négyzete 3,516.",
+        "chosen": "Mi választottuk meg, milyen gyorsan hal el a lengés: a jósági tényező 50, annak a tartománynak az alja, amelyet Selfridge és szerzőtársai a hangmodelljükben beállítani engednek. A merevség és a sűrűség táblázati érték; az Ön vonalzója eltérhet ettől.",
+        "left_out": "Kihagytuk, mit tesznek a felhangok egy csapás után, és hogyan változtatják meg a következőt, hogy a vonalzó az ujj mögött is mozog, hogy az ujj enged, és az asztal hangját. Ezért egy igazi vonalzó érdesebben szól.",
+        "sound": "A hegy gyorsulása hallható, a csapás felhangjai nélkül. A hang néma marad, amíg be nem kapcsolja; semmit nem tárolunk és nem küldünk el."
+      },
+      "sweet": {
+        "answer": "A rövidebb vonalzó sokkal merevebb, és könnyebb is. Fele hosszon nyolcszor akkora erő kell, hogy a hegye ugyanannyira hajoljon, és csak a tömeg fele leng. Ez együtt tizenhat, a frekvencia pedig a négyzetgyökével nő: négyszer olyan magas, vagyis két oktáv.",
+        "string": "A felére rövidített húr csak kétszer olyan magasan szól, egy oktávval. Azt a feszítése húzza vissza, a vonalzót a saját merevsége.",
+        "material": "Az acél 17-szer olyan merev, mint a bükk, de 11-szer olyan nehéz is. Ezért azonos vastagságnál és hossznál csak 1,24-szer olyan magasan szól. A polisztirol könnyű, de nagyon lágy, és messze elmarad. Egy 1 mm vastag, a peremnél leszorított acélvonalzó nagyjából 20 cm-től másodpercenként 20-nál kevesebbet leng: az alaphangja ekkor már túl mély ahhoz, hogy halljuk.",
+        "table": "És a berregés? Az az asztaltól jön. Ha az ujj nem éppen a peremnél nyom, a vonalzó minden lengésnél rácsap. Ez a kölcsönhatás adja a vonalzó jellegzetes hangját, írja Selfridge és szerzőtársai, akik 2022-ben hangeffektusként alkották újra.",
+        "fork": "Két ilyen, egymással szemben lengő rúd a hangvilla:",
+        "bars": "És így szólnak a mindkét végükön szabad rudak:"
+      },
+      "symbols": {
+        "f": "frekvencia, lengés másodpercenként",
+        "d": "a vonalzó vastagsága",
+        "L": "a peremen túli hossz",
+        "E": "Young-modulus, az anyag merevsége",
+        "rho": "az anyag sűrűsége",
+        "fo": "a vonalzó frekvenciája, amíg a hegye fent van",
+        "fu": "a vonalzó frekvenciája, amíg a hegye lent van",
+        "x": "a túllógó rész lengését leíró szám",
+        "p": "ugyanez a szám az ujj és a perem közötti részre",
+        "a": "az ujj távolsága a peremtől"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulerbuzz_f": "frekvencia, lengés másodpercenként",
+        "rulerbuzz_d": "a vonalzó vastagsága",
+        "rulerbuzz_L": "a peremen túli hossz",
+        "rulerbuzz_E": "Young-modulus, az anyag merevsége",
+        "rulerbuzz_rho": "az anyag sűrűsége",
+        "rulerbuzz_fo": "a vonalzó frekvenciája, amíg a hegye fent van",
+        "rulerbuzz_fu": "a vonalzó frekvenciája, amíg a hegye lent van",
+        "rulerbuzz_a": "az ujj távolsága a peremtől",
+        "rulerbuzz_Lo": "hossz az ujjtól a hegyig",
+        "rulerbuzz_Lu": "egy ugyanolyan gyorsan lengő, a peremnél leszorított vonalzó hossza"
+      },
+      "cases": {
+        "rulerbuzz": {
+          "tone": {
+            "title": "15 cm acél hangja: 36,1 Hz",
+            "setting": "Acél, 1 mm vastag, 15 cm a peremen túl, az ujj a peremnél.",
+            "reads": "A Wikipedia az egyik végén befogott rúdra a 3,5160 számot adja meg, téglalap keresztmetszetre pedig a b·h³/12 másodrendű nyomatékot.",
+            "why": "A vonalzó legmélyebb hangját ellenőrzi, amelyből minden más következik."
+          },
+          "half": {
+            "title": "Fele olyan hosszú, négyszer olyan magas",
+            "setting": "Acél, 1 mm vastag, 15 cm és 7,5 cm a peremen túl, az ujj a peremnél.",
+            "reads": "A Wikipedia szerint a hossz négyzete a nevezőben áll.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi."
+          },
+          "thick": {
+            "title": "Kétszer olyan vastag, kétszer olyan magas",
+            "setting": "Acél, 1 mm helyett 2 mm vastag, 15 cm a peremen túl, az ujj a peremnél.",
+            "reads": "Selfridge és szerzőtársai a téglalap h/√12 inerciasugarával számolnak; a frekvencia ezzel arányos.",
+            "why": "Azt ellenőrzi, hogyan számít a vastagság."
+          },
+          "beech": {
+            "title": "Egy favonalzó: 87,4 Hz",
+            "setting": "Bükk, 3 mm vastag, 15 cm a peremen túl, az ujj a peremnél.",
+            "reads": "Selfridge és szerzőtársai a befogott rúdra az 1,8751 számot adják meg, a Wood Database az amerikai bükkre 11,86 GPa-t és 720 kg/m³-t.",
+            "why": "Egy második anyagot ellenőriz egy második forrással."
+          },
+          "edge": {
+            "title": "A peremen: a távolság negyedével hosszabb",
+            "setting": "Acél, 1 mm vastag, 15 cm a peremen túl, az ujj 0,5 cm-rel mögötte; a hegye lent.",
+            "reads": "Selfridge és szerzőtársai leírják, hogyan csap a vonalzó az asztalra, és hogyan alkot a perem egy második, rövidebb rudat.",
+            "why": "A peremen fekvő vonalzót ellenőrzi: 35,5 Hz.",
+            "step": "A perem mögött, az ujjig, a vonalzó kissé enged. Kis a távolságnál ez a frekvenciát a/(2L) résszel csökkenti, éppen úgy, mintha a vonalzó a/4-gyel hosszabb lenne. Ez csak a közelítés első lépése, ezért a 0,1 % megengedett eltérés."
+          },
+          "round": {
+            "title": "Két fél lengés: 33,3 Hz",
+            "setting": "Acél, 1 mm vastag, 15 cm a peremen túl, az ujj 1 cm-rel mögötte.",
+            "reads": "Selfridge és szerzőtársai: fent a vonalzó teljes hosszában leng, áthaladáskor az asztalra csap, lent pedig a túllógó rész leng.",
+            "why": "A hangot ellenőrzi, amikor a levegő és az asztal váltja egymást.",
+            "step": "Fent a vonalzó 16 cm hosszú, lent úgy viselkedik, mintha 15,25 cm lenne. Mindkét lengésidő fele számít. Mivel a negyed közelítés, 0,1 % eltérés megengedett."
+          }
+        }
+      }
+    }
+  }
+}

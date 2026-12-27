@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fingerball": {
+      "at": {
+        "ball": "Ein Basketball dreht sich auf einer Fingerspitze. Solange er schnell dreht, steht er oben, als wäre er befestigt. Er wird langsamer, beginnt zu taumeln und fällt. Ohne Drehung bleibt er keine Sekunde.",
+        "finger": "Wie schnell muss er drehen, und was hält ihn oben? Hier hält der Finger still. Wer das Kunststück vorführt, steuert mit dem Finger nach und schlägt den Ball seitlich wieder an; das rechnet die Seite nicht."
+      },
+      "view_scene": "Der Ball auf der Fingerspitze von der Seite, mit seinen Nähten; gestrichelt die Linie von der Fingerspitze durch seine Mitte.",
+      "view_chart": "Die Drehung und die Neigung des Balls über der Zeit; gestrichelt die nötige Drehung.",
+      "view_trick": "Die nötige Drehung über der Breite des Balls, für einen hohlen und einen massiven Ball.",
+      "play": {
+        "title": "Andrehen und loslassen",
+        "hint": "Der Ball steht ein wenig schief und wird mit der eingestellten Drehung losgelassen. Jede Änderung lässt ihn neu los. In Echtzeit verblassen die Nähte, weil sie sonst nur flimmern würden.",
+        "caption": "Links oben die Drehung, rechts oben die Neigung. Gezeichnet ist, wie der Ball um die gestrichelte Linie dreht; dass er dabei auf der Fingerspitze ein wenig abrollt, ist gerechnet, aber nicht gezeichnet. Beim Abrutschen bleibt das Bild stehen.",
+        "spin": "Drehung am Anfang",
+        "turns_unit": "U/s",
+        "spin_hint": "Umdrehungen in der Sekunde. Die Marke: So viel braucht dieser Ball auf diesem Finger im Modell.",
+        "diameter": "Breite des Balls",
+        "diameter_hint": "Der Durchmesser. Die Marken: ein Tennisball und ein Basketball.",
+        "patch": "Reibfläche (Radius)",
+        "patch_hint": "So weit um die Mitte berührt der Ball die Haut. Die 3 mm am Anfang sind angenommen; eine flach mit 1.7 N auf Acrylglas gedrückte Fingerbeere berührt 133 mm², das ist ein Radius von 6.5 mm (zweite Marke). Bei 0 reibt nichts.",
+        "tip": "Rundung der Fingerspitze (Radius)",
+        "tip_hint": "8 mm nimmt eine Studie über Fingerspitzen an. 0 ist eine Nadelspitze.",
+        "lean": "Neigung beim Loslassen",
+        "lean_hint": "Niemand lässt den Ball genau senkrecht los.",
+        "build": "Der Ball ist",
+        "shell": "hohl",
+        "solid": "massiv",
+        "least_tile": "Nötige Drehung",
+        "solid_tile": "Massiv wären nötig",
+        "shell_tile": "Hohl wären nötig",
+        "loss_tile": "Verlust in jeder Sekunde",
+        "above_tile": "Über der nötigen Drehung bis",
+        "fell_tile": "Rutscht ab nach",
+        "never": "wird nicht langsamer",
+        "not_in_a_minute": "nicht in einer Minute",
+        "status": {
+          "now": "Nach {{t}} s: {{spin}} U/s, nötig sind {{least}} U/s. Der Ball ist {{lean}}° geneigt.",
+          "stays": "Nach {{t}} s ist er noch auf dem Finger: {{spin}} U/s, nötig sind {{least}} U/s, {{lean}}° geneigt.",
+          "fell": "Nach {{t}} s rutscht er ab, bei {{spin}} U/s und {{lean}}° Neigung. Für kleine Neigungen nötig: {{least}} U/s."
+        },
+        "slips_before": "rutscht schon vorher ab"
+      },
+      "chart": {
+        "caption": "Oben die Drehung: Die Reibung nimmt in jeder Sekunde gleich viel weg. Unten die Neigung: War sie beim Loslassen klein, bleibt sie es, solange die Drehung reicht; danach wächst sie.",
+        "axis_spin": "Drehung in U/s",
+        "least_line": "gestrichelt: nötig {{least}}",
+        "axis_lean": "Neigung in °",
+        "axis_t": "Zeit in s"
+      },
+      "trick": {
+        "caption": "Die nötige Drehung auf der Fingerspitze der Seite (Radius 8 mm). Je breiter der Ball, desto langsamer darf er drehen.",
+        "tennis": "Tennisball",
+        "basket": "Basketball",
+        "solid": "massiv",
+        "shell": "hohl",
+        "axis_spin": "nötige Drehung in U/s",
+        "axis_width": "Breite des Balls in cm"
+      },
+      "sweet": {
+        "trick": "Der Trick: Die Drehung macht aus dem Umfallen ein Ausweichen. Neigt sich der Ball, zieht ihn sein Gewicht weiter hinaus. Bewegt er sich aber, so lenkt ihn seine Drehung zur Seite ab, und zwar umso stärker, je schneller er dreht. Dreht er schnell genug, biegt sich sein Weg wieder zurück, bevor er weit gekommen ist: Er kreist eng um die Senkrechte, statt zu fallen.",
+        "size": "Grosse, hohle Bälle machen es leicht. Der hohle Ball von 24 cm braucht im Modell 5.8 U/s, ein massiver, gleich grosser 8.8. Doppelt so breit genügen 4.0 U/s, und die gleiche Reibfläche nimmt ihm nur ein Viertel so viel Drehung weg. Ein Ball so gross wie ein Tennisball braucht 11.7 U/s und wird dreizehnmal so schnell langsamer."
+      },
+      "model": {
+        "intro": "Die Seite rechnet eine Kugel, die auf der runden Spitze eines stillstehenden Fingers rollt, ohne zu gleiten. Der Pfeil n zeigt von der Mitte der Fingerspitze zur Mitte des Balls: Steht er senkrecht, steht der Ball genau oben.",
+        "rolling": "Der Ball rollt: Wohin seine Mitte wandert, folgt aus seiner Drehung. Der Punkt über n heisst: Änderung in der Zeit.",
+        "turning": "Newton und Euler für den Ball, der Druck des Fingers herausgerechnet. Das erste Glied ist das Ausweichen durch die Drehung σ, das zweite das Gewicht, das ihn umkippen will, das dritte die Reibung. Die Masse fällt heraus: Bei gleicher Reibfläche braucht ein schwerer Ball nicht mehr Drehung.",
+        "small_intro": "Für kleine Neigungen lässt sich das von Hand lösen. Von oben gesehen steht die Mitte des Balls am Ort u neben der Fingerspitze.",
+        "small": "Das Gewicht treibt u nach aussen, die Drehung lenkt jede Bewegung quer ab; das i steht für diese Vierteldrehung.",
+        "least": "Über dieser Drehung bleibt eine kleine Neigung klein, darunter wächst sie. Für eine massive Kugel ist c = 35, wie bei Routh 1892; für eine dünne Schale wird daraus 15 (hergeleitet).",
+        "least_numbers": "Der Ball der Seite, 24 cm breit und hohl, braucht auf einer Fingerspitze von 8 mm Radius 5.8 U/s; auf einer Nadelspitze wären es 5.6, auf einer Kuppe von 20 mm Radius 6.0. Das gilt nur für kleine Neigungen: 10° schief losgelassen, rutscht der Ball ohne Reibverlust auch dann noch ab, wenn er 2 % schneller dreht als nötig; mit 10 % mehr bleibt er oben.",
+        "rub_intro": "Der Ball berührt den Finger nicht in einem Punkt, sondern auf einer kleinen Fläche. Dort reibt er beim Drehen auf der Haut.",
+        "rub": "Bei gleichmässigem Druck auf einem Kreis mit dem Radius a bremst dieses Drehmoment, bei jeder Drehung gleich stark. Darum fällt die Drehung auf einer Geraden.",
+        "rub_numbers": "Mit μ = 0.9, dem Mittel für Fingerspitzen auf Gummischläuchen (Seo und Armstrong 2009), und angenommenen 3 mm verliert der Ball in jeder Sekunde 0.29 U/s. Mit 8 U/s losgelassen, ist er nach 7.7 s bei der nötigen Drehung. An den 3 mm hängt viel: Mit 6.5 mm wären es 3.5 s. Eine Messung unter einem Ball fanden wir nicht. Ein schwerer Ball drückt die Haut breiter; das kommt hier nicht von selbst, die Fläche stellen Sie ein.",
+        "slip": "Der Lauf endet, wo der Finger den Ball stärker zur Seite drücken müsste, als die Reibung erlaubt: Dort rutscht er ab.",
+        "end_numbers": "Der Ball der Seite rutscht nach 9.0 s ab, noch mit 5.4 U/s und 27° geneigt. Bis zur nötigen Drehung bleibt seine Neigung unter 6°. Ohne Drehung rutscht er, aus 2° Neigung, nach 0.57 s.",
+        "to_gyroscope": "Auch ein schweres Rad am Faden weicht zur Seite aus, statt zu fallen:",
+        "to_tippe": "Ein Kreisel, den die Reibung nicht umwirft, sondern auf den Kopf stellt:"
+      },
+      "computed": {
+        "system": "Der Zustand sind sechs Zahlen: die Richtung n und die Winkelgeschwindigkeit ω. Beide gehorchen den Gleichungen oben auch bei grosser Neigung; die einfache Formel für die nötige Drehung braucht der Lauf nicht, sie kommt aus ihm heraus.",
+        "step": "Ein Schritt des klassischen Runge-Kutta-Verfahrens. Er ist 2 ms lang; ein Lauf dauert höchstens eine Minute. Der Browser rechnet dieselben Zeilen wie der Server.",
+        "left_out": "Weggelassen: die Hand, die nachsteuert und den Ball wieder anschlägt; die Luft; dass die Haut nachgibt und dass eine Fläche, die sich schon reibend dreht, seitlich weniger hält; die Dicke der Ballwand und das Ventil. Unter 0.5 rad/s lässt das Modell die Reibung allmählich nach, damit ein stehender Ball nicht zittert."
+      },
+      "symbols": {
+        "r": "Radius des Balls",
+        "b": "Radius der Fingerspitze",
+        "n": "Richtung von der Mitte der Fingerspitze zur Mitte des Balls, Länge 1",
+        "omega": "Winkelgeschwindigkeit des Balls",
+        "sigma": "Drehung um die Richtung n (2π mal die Umdrehungen in der Sekunde)",
+        "g": "Fallbeschleunigung, 9.80665 m/s²",
+        "z": "Richtung senkrecht nach oben, Länge 1",
+        "k": "Trägheitsmoment geteilt durch m·r²: 2/3 hohl, 2/5 massiv",
+        "alpha": "Drehung, die die Reibung je Sekunde nimmt",
+        "u": "Ort der Ballmitte neben der Senkrechten, von oben gesehen, als komplexe Zahl (Anteil von r + b)",
+        "i": "imaginäre Einheit: eine Vierteldrehung",
+        "beta": "r/(r + b)",
+        "least": "nötige Drehung",
+        "c": "Zahl für die Bauart: 15 hohl, 35 massiv",
+        "M": "Drehmoment der Reibung",
+        "mu": "Reibungszahl von Haut auf Gummi, 0.9",
+        "m": "Masse des Balls",
+        "a": "Radius der Reibfläche",
+        "across": "Kraft des Fingers quer zu n",
+        "along": "Kraft des Fingers längs n",
+        "y": "Zustand: n und ω",
+        "h": "Zeitschritt",
+        "stages": "die vier Steigungen eines Schritts"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fingerball": {
+          "solid": {
+            "title": "Massiv: 8.79 U/s",
+            "setting": "Ein massiver Ball von 24 cm auf einer Fingerspitze von 8 mm Radius.",
+            "reads": "Routh, 1892: Eine Kugel, die auf dem höchsten Punkt einer festen Kugel dreht, steht stabil, wenn n² > 35·g·(a + b)/a² ist; b ist der Radius der festen, a der der drehenden Kugel.",
+            "why": "Prüft die nötige Drehung eines massiven Balls: 55.24 rad/s, geteilt durch 2π."
+          },
+          "point": {
+            "title": "Auf einer Nadelspitze: 5.57 U/s",
+            "setting": "Der hohle Ball der Seite auf einer Spitze ohne Rundung.",
+            "reads": "Fowler nach Landau: Ein aufrechter Kreisel steht stabil, wenn Ω₃² > 4·I₁′·M·g·ℓ/I₃² ist.",
+            "why": "Prüft, dass der Ball auf einer Nadelspitze ein gewöhnlicher Kreisel ist.",
+            "step": "Eingesetzt sind die Trägheitsmomente der Hohlkugel, 2/3·m·r² um ihre Achse und m·r² mehr um die Spitze, und ℓ = r. Übrig bleibt 15·g/r."
+          },
+          "page": {
+            "title": "Der Ball der Seite: 5.76 U/s",
+            "setting": "Der hohle Ball von 24 cm auf einer Fingerspitze von 8 mm Radius.",
+            "reads": "Routh, 1892: stabil für n² > 35·g·(a + b)/a², für eine massive Kugel. Hohlkugel: I = 2/3·m·r².",
+            "why": "Prüft die nötige Drehung, die auf der Seite steht.",
+            "step": "Rouths 35 ist 4·(1 + k)/k² mit k = 2/5. Mit k = 2/3 der Hohlkugel wird daraus 15."
+          },
+          "back": {
+            "title": "Zu langsam, und doch zurück: 22.96°",
+            "setting": "Der hohle Ball auf einer Nadelspitze, ohne Reibverlust, 2 % langsamer als nötig (5.46 U/s), 0.1° schief losgelassen.",
+            "reads": "Fowler: Ein senkrecht losgelassener Kreisel, der zu langsam dreht, neigt sich, kommt aber zurück. Seine grösste Neigung θ folgt aus cos(θ/2) = Ω₃/Ω₃krit.",
+            "why": "Prüft den Lauf Schritt für Schritt weit über kleine Neigungen hinaus. Die Quelle lässt genau senkrecht los, die Seite 0.1° daneben; erlaubt ist 1 ‰."
+          },
+          "time": {
+            "title": "Über der nötigen Drehung bis 7.67 s",
+            "setting": "Der Ball der Seite: 8 U/s, 24 cm, hohl, Reibfläche mit 3 mm Radius.",
+            "reads": "Mechanics Map: Auf einer Kreisfläche mit gleichmässigem Druck ist das Reibmoment M = 2/3·μ·F·R. Seo und Armstrong: μ = 0.9 für Fingerspitzen auf Gummischläuchen.",
+            "why": "Prüft, wann die Drehung im Lauf die nötige unterschreitet. Die 3 mm sind angenommen.",
+            "step": "Das Reibmoment, geteilt durch das Trägheitsmoment 2/3·m·r², gibt den Verlust von 0.29 U/s je Sekunde; die Drehung über der nötigen, geteilt durch ihn, gibt die Zeit."
+          }
+        }
+      },
+      "symbols": {
+        "fingerball_least": "nötige Drehung",
+        "fingerball_g": "Fallbeschleunigung, 9.80665 m/s²",
+        "fingerball_r": "Radius des Balls",
+        "fingerball_b": "Radius der Fingerspitze",
+        "fingerball_I3": "Trägheitsmoment um die Achse",
+        "fingerball_I1": "Trägheitsmoment quer dazu, um die Spitze",
+        "fingerball_m": "Masse des Balls",
+        "fingerball_c": "Zahl für die Bauart",
+        "fingerball_k": "Trägheitsmoment geteilt durch m·r²",
+        "fingerball_theta": "grösste Neigung",
+        "fingerball_spin": "Drehung beim Loslassen",
+        "fingerball_t": "Zeit bis zur nötigen Drehung",
+        "fingerball_start": "Drehung am Anfang, 8 U/s",
+        "fingerball_alpha": "Verlust an Drehung je Sekunde",
+        "fingerball_mu": "Reibungszahl, 0.9",
+        "fingerball_a": "Radius der Reibfläche, 3 mm"
+      }
+    }
+  }
+}

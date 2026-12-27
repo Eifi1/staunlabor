@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "flamefridge": {
+      "at": {
+        "fridge": "Sok lakókocsiban gázzal működő hűtőszekrény van. Hátul kis láng ég, belül hideg lesz. Motor nincs benne, és gyakorlatilag semmit sem hallani. Néhány szállodai szobában ilyen készülék a minibár. Ott a láng helyett villanyáram fűt.",
+        "page": "Itt oldalról látja a készüléket, a hátfal mögötti csövekkel. Bennük ammónia kering: gőzként, folyadékként és vízben oldva. Ön állítja be a lángot, a hideget és a szobát.",
+        "model": "A hőmennyiségeket, a nyomásokat és azt a határt számoljuk ki, amelyet egyetlen ilyen gép sem lép át. Azt, hogy egy készülék ennek mekkora részét éri el, mi választottuk úgy, hogy a kis hűtőkhöz illjen."
+      },
+      "view_ring": "A hűtőszekrény oldalról, felvágva: belül a hideg elpárologtató, mögötte a csövek, jobbra lent a forraló a láng fölött",
+      "view_pressure": "Két egyforma hosszú sáv: a cseppfolyósítóban a teljes nyomás az ammóniáé, az elpárologtatóban a nagyobb rész a hidrogéné",
+      "view_limit": "A hidegből elvitt hő a láng hőjéhez képest, a forraló hőmérséklete szerint: a határ és az elért érték",
+      "view_trick": "Két minibár napi áramfogyasztása sávokban: motor nélkül és kompresszorral",
+      "scene": {
+        "liquid": "folyékony",
+        "vapour": "gőz",
+        "dissolved": "vízben oldva",
+        "boiler": "Forraló: a láng kiűzi az ammóniát a vízből.",
+        "condenser": "Cseppfolyósító: a gőz folyékony lesz, és fűti a szobát.",
+        "evaporator": "Elpárologtató: az ammónia elpárolog, és hőt visz magával.",
+        "absorber": "Elnyelő: a víz elnyeli a gőzt, és fűti a szobát.",
+        "caption": "A szaggatott vonal mentén víz folyik vissza a forralóból az elnyelőbe. A hidrogén saját köre a 3. és a 4. pont között nincs a rajzon. A tempót szabadon választottuk."
+      },
+      "pressure": {
+        "ammonia": "ammónia",
+        "hydrogen": "hidrogén",
+        "caption": "A nyomás a körben mindenütt nagyjából egyforma, mert semmi sem présel. A 3. pontnál a nagyobb részt a hidrogén adja. Ezért tud ott az ammónia hidegben elpárologni. Az ábra azt a legkisebb nyomást mutatja, amelyen az ammónia a 2. pontnál még cseppfolyóssá válik."
+      },
+      "chart": {
+        "ratio": "A hidegből elvitt hő a láng hőjéhez képest",
+        "boiler": "A forraló hőmérséklete, °C",
+        "limit": "határ ezek között a hőmérsékletek között",
+        "reached": "elért érték",
+        "caption": "Minél forróbb a forraló, annál magasabban van a határ. Azt feltételezzük, hogy a gép ennek mindig ugyanakkora részét éri el."
+      },
+      "play": {
+        "title": "Fűteni, hogy hűtsön",
+        "hint": "Tegye melegebbé a szobát vagy hidegebbé a belsőt: mennyi hőt visz ki akkor ugyanaz a láng? A határhoz állítsa az elért részt 100 %-ra.",
+        "hot": "Hőmérséklet a forralóban",
+        "hot_hint": "Egy Londonban megmért készülék 150 és 200 °C között működött.",
+        "heat": "A láng hője",
+        "heat_hint": "Amennyi belőle a forralóba jut. A német Wikipédia szerint a szokásos hűtőknél ez körülbelül 120 W.",
+        "cold": "Hőmérséklet az elpárologtatóban",
+        "room": "Hőmérséklet a szobában",
+        "share": "A határ elért része",
+        "share_hint": "A 8 % a mi választásunk. Ezzel jön ki az elején az a 0,2-es arány, amelyet a kis készülékekre megadnak. A 100 %-ot valódi gép nem éri el.",
+        "ratio": "A hidegből a láng egy joule-jára",
+        "limit": "Legfeljebb lehetséges",
+        "ammonia": "Elpárolgott ammónia",
+        "total": "Nyomás a körben, legalább",
+        "status": {
+          "real": "A láng {{heat}} W-ot ad. Ehhez {{drawn}} W jön a hidegből, és a szoba mindkettőt megkapja: {{out}} W. A hidegből legfeljebb {{most}} W lenne elvihető.",
+          "limit": "A határon: a láng {{heat}} W-ot ad, {{drawn}} W jön a hidegből, a szoba {{out}} W-ot kap. Ezeken a hőmérsékleteken a hidegből nem vihető el több, mint {{most}} W."
+        }
+      },
+      "model": {
+        "intro": "A gép három hőmérsékletet ismer: forró a forraló, langyos a szoba, hideg az elpárologtató. A hő két helyen lép be, a lángnál és a hidegben. Egy helyen lép ki, a szobába.",
+        "balance": "Semmi sem tűnik el. Az elején 120 W jön a lángtól és 24 W a hidegből, tehát 144 W megy a szobába.",
+        "engine": "A forróból a langyosba eső hő útközben munkát végezhetne. 175-ről 25 °C-ra ez legfeljebb egyharmad, 33 %. A 120 W-ból tehát legfeljebb 40 W lesz.",
+        "limit": "Ezzel a munkával egy ideális hűtőgépet lehetne hajtani. −10-ről 25 °C-ra a munka minden joule-jával 7,5 J hőt emel. A kettő együtt adja a határt: 2,5 J a hidegből a láng minden joule-jára. Minden hőmérséklet kelvinben számít, vagyis az abszolút nullától.",
+        "share": "A valódi készülékek messze ez alatt maradnak. A határ 8 %-ával 0,2 jön ki. Az, hogy ez a rész a hőmérsékletek változtatásakor ugyanaz marad, feltevés.",
+        "measured": "A német Wikipédia a kis készülékekre körülbelül 0,2-es arányt ad meg. Najjaran és társai 2017-ben Londonban megmértek egy készüléket, és a fűtőteljesítménytől függően 0,11 és 0,26 közötti értéket kaptak. A hőmérsékleteik közepén a mi modellünk 0,19-ot ad.",
+        "left_out": "Nem számoljuk az ammóniával együtt felforró vizet, a hidrogén útját és az égésgázokkal elvesző hőt. Azt sem mondja meg a modell, milyen forrónak kell lennie a forralónak ahhoz, hogy egyáltalán kijöjjön ammónia. A görbe bal szélén ezért túl kedvező."
+      },
+      "computed": {
+        "closed": "Mindenre van kész képlet, időlépések nélkül. Az ammónia gőznyomása és hőtartalma a NIST WebBookjából való, 5 °C-onként egy érték.",
+        "pressure": "A modellben az ammónia a szobánál 10 K-nel melegebben, 35 °C-on válik folyékonnyá. Ehhez az egész körben legalább 13,5 bar kell. A valódi nyomást a gyári töltés szabja meg: a Londonban megmért készülékben 23,8 bar volt. Az elpárologtatóban −10 °C-on az ammóniáé legfeljebb 2,9 bar. A többit, legalább 10,6 bart a hidrogén adja.",
+        "ammonia": "Minden gramm ammónia 1084 J-t visz el az elpárologtatóban. 24 W-hoz óránként 80 g párolog el, mindig ugyanaz a töltet, újra meg újra.",
+        "entropy": "Az entrópia azt méri, mennyire szétoszlott az energia. Összességében nem csökkenhet. A határon nem keletkezik, az elején 0,12 W/K. Ebből a feltételből következik a határ."
+      },
+      "sweet": {
+        "answer": "A láng maga nem hűt. Azért lesz hideg, mert belül ammónia párolog, és hőt visz magával. Ennek a gőznek el kell tűnnie, különben a párolgás leáll. Hátul a víz elnyeli. A láng újra kiforralja a vízből, és a kör elölről kezdődik.",
+        "pump": "A szokásos hűtőben kompresszor viszi el és préseli össze a gőzt. Itt a víz, a láng és a hidrogén végzi ezt el. Még a víz is szivattyú nélkül emelkedik: gőzbuborékok tolják fel a csőben.",
+        "more": "A határ a meglepő: a láng egy joule-ja több mint egy joule-t vihetne ki a hidegből, az elején akár 2,5-öt. A hőt ugyanis nem előállítja, csak felemeli. Ebben a modellben 0,2 jön ki.",
+        "silence": "Akkor mire jó? Gázzal nem kell hozzá áram, és csendes. A szállodában, ahol áram fűti, a csendért fizetnek: egy gyártó katalógusában a motor nélküli minibár 3,2-szer annyi áramot fogyaszt, mint a kompresszoros, és kevesebb fér bele. Az áram a teljes energiáját munkaként adhatná le. Aki csak fűt vele, ezt elpazarolja.",
+        "heatpump": "Ugyanez az emelés kompresszorral:",
+        "fridgeopen": "Mit tesz a hátul kijövő hő a konyhával:"
+      },
+      "trick": {
+        "absorption": "motor nélkül: naponta {{kwh}} kWh, {{db}} dB(A), {{litres}} liter",
+        "compressor": "kompresszorral: naponta {{kwh}} kWh, {{db}} dB(A), {{litres}} liter",
+        "caption": "Két Dometic minibár, HiPro Care sorozat, a gyártó katalógusa szerint. A sáv az áramfogyasztás."
+      },
+      "symbols": {
+        "Qg": "a láng hője másodpercenként",
+        "Qe": "a hidegből elvitt hő másodpercenként",
+        "Qo": "a szobának leadott hő másodpercenként",
+        "W": "az ebből legfeljebb nyerhető munka másodpercenként",
+        "Tg": "hőmérséklet a forralóban",
+        "To": "hőmérséklet a szobában",
+        "Te": "hőmérséklet az elpárologtatóban",
+        "zetamax": "a hidegből elvitt hő a láng hőjéhez képest, legfeljebb",
+        "zeta": "a hidegből elvitt hő a láng hőjéhez képest",
+        "g": "a határ elért része",
+        "p": "nyomás a körben, legalább",
+        "ps": "az ammónia gőznyomása ezen a hőmérsékleten",
+        "pH": "a hidrogén része az elpárologtató nyomásában, legalább",
+        "dT": "ennyivel melegebb a cseppfolyósító a szobánál, 10 K",
+        "m": "másodpercenként elpárolgó ammónia",
+        "q": "egy gramm ammónia által elvitt hő",
+        "S": "másodpercenként keletkező entrópia"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flamefridge": {
+          "limit": {
+            "title": "Legfeljebb 2,5 joule egyért",
+            "setting": "175 °C a forralóban, 25 °C a szobában, −10 °C az elpárologtatóban, az elért rész 100 %.",
+            "reads": "Az ideális hőerőgép hatásfoka szorozva az ideális hűtőgép teljesítménytényezőjével.",
+            "why": "A három hőmérséklet közötti határt a kézzel behelyettesített értékekkel ellenőrzi.",
+            "step": "Kelvinben ezek 448,15, 298,15 és 263,15. Az első tört 150/448,15, a második 263,15/35. A szorzatuk 2,5165."
+          },
+          "reversible": {
+            "title": "A határon nem keletkezik entrópia",
+            "setting": "Ugyanazok a hőmérsékletek, az elért rész 100 %.",
+            "reads": "Az entrópia, amelyet a szoba kap, mínusz az, ami a lángtól és a hidegből jön.",
+            "why": "Ellenőrzi, hogy a határ pontosan ott van, ahová a második főtétel teszi.",
+            "step": "Egy megfordítható gép összességében nem változtatja meg az entrópiát. A hő mérlegével ebből következik a határ képlete, és az összegnek nullának kell lennie."
+          },
+          "small": {
+            "title": "Kis hűtők: körülbelül 0,2",
+            "setting": "A kezdeti hűtőszekrény.",
+            "reads": "A választott rész szorozva a határral.",
+            "why": "Megmutatja, mennyire illik a választott 8 % a német Wikipédia adatához. Ehhez választottuk, tehát nem jóslat."
+          },
+          "unit": {
+            "title": "Egy megmért készülék: 0,11–0,26",
+            "setting": "A mért hőmérsékletek közepe: 175 °C a forralóban, −13 °C az elpárologtatóban, 24 °C a szobában, és 400 W.",
+            "reads": "Ugyanaz a rész szorozva az ezeken a hőmérsékleteken érvényes határral.",
+            "why": "A modellt egy londoni méréssorozattal veti össze. 0,19 jön ki; a középértékhez hasonlítjuk, és a teljes sáv megengedett."
+          },
+          "pressure": {
+            "title": "14,3 bar 37 °C-on",
+            "setting": "27 °C-os szoba, a többi, mint az elején.",
+            "reads": "Az ammónia gőznyomása 10 K-nel a szoba hőmérséklete fölött.",
+            "why": "A táblázat két értéke közötti nyomást azzal ellenőrzi, amelyet a NIST pontosan erre a hőmérsékletre ad meg."
+          },
+          "ammonia": {
+            "title": "Óránként 80 gramm ammónia",
+            "setting": "A kezdeti hűtőszekrény.",
+            "reads": "A hidegből elvitt hő osztva azzal, amit egy gramm elvisz.",
+            "why": "Ellenőrzi, mennyi ammóniának kell elpárolognia a hideghez.",
+            "step": "A −10 °C-os gőz 1595,9 J/g, a 35 °C-os folyadék 511,56 J/g hőt tartalmaz. A különbség 1084 J/g. 24,16 W osztva 1084 J/g-mal, szorozva 3600 s-mal, 80,2 g."
+          }
+        }
+      },
+      "symbols": {
+        "flamefridge_Tg": "hőmérséklet a forralóban",
+        "flamefridge_To": "hőmérséklet a szobában",
+        "flamefridge_Te": "hőmérséklet az elpárologtatóban",
+        "flamefridge_Qg": "a láng hője másodpercenként",
+        "flamefridge_Qe": "a hidegből elvitt hő másodpercenként",
+        "flamefridge_Qo": "a szobának leadott hő másodpercenként",
+        "flamefridge_zeta": "a hidegből elvitt hő a láng hőjéhez képest",
+        "flamefridge_g": "a határ elért része",
+        "flamefridge_zetamax": "a hidegből elvitt hő a láng hőjéhez képest, legfeljebb",
+        "flamefridge_S": "másodpercenként keletkező entrópia",
+        "flamefridge_p": "nyomás a körben, legalább",
+        "flamefridge_ps": "az ammónia gőznyomása ezen a hőmérsékleten",
+        "flamefridge_dT": "ennyivel melegebb a cseppfolyósító a szobánál, 10 K",
+        "flamefridge_m": "másodpercenként elpárolgó ammónia",
+        "flamefridge_q": "egy gramm ammónia által elvitt hő"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "cableecho": {
+      "at": {
+        "cable": "Bajo la calle hay un cable, y en algún punto está roto. No se ve nada, y nadie quiere levantar 3 km de calle. Por eso un aparato en un extremo envía un pulso corto de tensión y espera lo que vuelve.",
+        "you": "Aquí ve el cable en el suelo y, debajo, la tensión que mide el aparato. Usted elige el fallo y su lugar, y ajusta la velocidad con la que calcula el aparato."
+      },
+      "view_scene": "Arriba, el cable en el suelo con el fallo y el pulso; abajo, la tensión en el aparato a lo largo del tiempo",
+      "view_trick": "El lugar de la rotura medido desde un extremo y desde el otro, según la velocidad ajustada; las líneas se cruzan en la velocidad verdadera",
+      "scene": {
+        "device": "Aparato",
+        "open": "Rotura a {{m}} m",
+        "short": "Cortocircuito a {{m}} m",
+        "joint": "Mal empalme a {{m}} m",
+        "leak": "Fuga a {{m}} m",
+        "sound": "Extremo abierto a {{m}} m",
+        "shows": "El aparato indica {{m}} m",
+        "voltage": "Tensión en el aparato",
+        "time": "Tiempo desde el pulso, µs"
+      },
+      "chart": {
+        "near": "desde A",
+        "far": "desde B",
+        "both": "con ambos",
+        "place": "Lugar, m desde A",
+        "speed": "velocidad ajustada, fracción de la luz"
+      },
+      "play": {
+        "title": "Envíe un pulso por el cable",
+        "hint": "Elija un fallo y deje correr el pulso. Cambie luego la velocidad del aparato: le haría cavar en el lugar equivocado.",
+        "kind": "El fallo",
+        "kinds": {
+          "open": "Rotura",
+          "short": "Cortocircuito",
+          "joint": "Mal empalme",
+          "leak": "Fuga",
+          "sound": "Sin fallo"
+        },
+        "caption": "La curva entera dura en realidad {{us}} µs, y aquí {{s}} s. Su eje de tiempo está puesto de modo que el primer eco empieza justo debajo de su fallo. El triángulo indica dónde se cavaría según el aparato; si es más allá del cable, está en el borde derecho.",
+        "place_m": "Lugar del fallo",
+        "place_m_hint": "Distancia del fallo al aparato, a lo largo del cable.",
+        "ohm": "Resistencia del fallo",
+        "ohm_hint": "Solo para el empalme y la fuga. En el empalme molesta más una resistencia grande, en la fuga una pequeña.",
+        "set_factor": "Velocidad ajustada en el aparato",
+        "set_factor_hint": "Con ella el aparato convierte el tiempo en un lugar; es una fracción de la velocidad de la luz. Debe corresponder al cable.",
+        "factor": "Velocidad en el cable",
+        "factor_hint": "La velocidad real del pulso, como fracción de la de la luz. Un cable eléctrico tiene 0,57 y uno telefónico con polietileno 0,66.",
+        "length_m": "Longitud del cable",
+        "length_m_hint": "Del aparato al otro extremo, que está abierto.",
+        "width_us": "Duración del pulso",
+        "width_us_hint": "Un pulso largo tapa los fallos cercanos: aún está saliendo cuando ya llega su eco.",
+        "loss_db_km": "Pérdida",
+        "loss_db_km_hint": "Cuánto se debilita el pulso en cada kilómetro, a la ida y a la vuelta. En realidad un pulso corto pierde más que uno largo.",
+        "echo": "Eco tras",
+        "near": "Aparato en el extremo A",
+        "far": "Aparato en el extremo B",
+        "far_note": "{{sum}} m en total; el cable tiene {{length}} m",
+        "both": "Con ambas medidas",
+        "both_none": "sin fallo",
+        "blind": "Zona ciega",
+        "blind_note": "delante del aparato",
+        "unread": "eco demasiado débil",
+        "status": {
+          "open": "A los {{us}} µs vuelve el {{percent}} % del pulso, derecho: una rotura. El aparato indica {{m}} m.",
+          "short": "A los {{us}} µs vuelve el {{percent}} % del pulso, invertido: un cortocircuito. El aparato indica {{m}} m.",
+          "joint": "A los {{us}} µs vuelve el {{percent}} % del pulso, derecho como de una rotura. El resto sigue adelante. El aparato indica {{m}} m.",
+          "leak": "A los {{us}} µs vuelve el {{percent}} % del pulso, invertido como de un cortocircuito. El resto se va por la fuga o sigue adelante. El aparato indica {{m}} m.",
+          "sound": "Solo a los {{us}} µs vuelve el {{percent}} % del pulso, desde el extremo abierto. El aparato indica {{m}} m.",
+          "lost": "Del fallo vuelve menos de una milésima del pulso. Así el aparato no lo encuentra.",
+          "blind": "El eco empieza ya a los {{us}} µs, mientras el pulso aún está saliendo. Los dos se superponen, y el lugar es difícil de leer.",
+          "too_far": "Son {{off}} m de más: la velocidad ajustada en el aparato es demasiado alta.",
+          "too_near": "Faltan {{off}} m: la velocidad ajustada en el aparato es demasiado baja."
+        }
+      },
+      "sweet": {
+        "trick": "El aparato solo mide un tiempo. El pulso corre hasta la rotura, no puede seguir y da la vuelta. En este cable recorre 171 m en cada microsegundo; como tiene que ir y volver, cada microsegundo equivale a 85 m. Así, 12 µs quieren decir que la rotura está a 1025 m.",
+        "wrong": "Pero hay que conocer la velocidad, y cambia de un cable a otro. Si aquí el aparato calcula con 0,60 de la velocidad de la luz en vez de 0,57, indica 1079 m, y se cava a 54 m del lugar. Medido desde el otro extremo son 2079 m en vez de 1975. En total sería un cable de 3158 m, pero tiene 3000. El error se delata y, con la longitud conocida, se anula.",
+        "caption": "El cable de esta página, de 3000 m, con la rotura a 1025 m. Cada línea muestra dónde está según la medida desde un extremo, según la velocidad ajustada. Solo con la velocidad verdadera coinciden A y B (punto). A trazos: el lugar a partir de ambas medidas, el mismo con cualquier velocidad.",
+        "both": "El lugar verdadero: ambas medidas están mal por el mismo factor, que se cancela en la proporción. No hace falta conocer la velocidad, solo la longitud."
+      },
+      "model": {
+        "intro": "El modelo toma un cable uniforme en el que cada pulso conserva su forma. Es una onda de tensión y corriente y corre igual de rápido en todas partes. El aparato cronometra el tiempo hasta el eco.",
+        "place": "El lugar que indica el aparato: velocidad ajustada por tiempo, dividido entre dos porque el pulso va y vuelve.",
+        "speed": "La velocidad de un pulso depende sobre todo del aislamiento. 0,57 de la velocidad de la luz es el valor de una tabla para un cable de media tensión. En un cable telefónico con 0,66, los mismos 12 µs equivaldrían a 1187 m. El fabricante Megger cuenta con que la velocidad quizá solo se conozca al 1 %: son 10 m por kilómetro.",
+        "resistance": "¿Por qué vuelve algo? En una onda, la tensión y la corriente guardan una proporción fija, la impedancia característica Z₀, aquí 33 Ω. Donde la onda encuentra otra resistencia Z, la proporción ya no encaja. Una parte de la onda tiene que volver.",
+        "share": "La parte del pulso que vuelve. Si Z es igual a Z₀, no vuelve nada.",
+        "signs": "El signo delata el fallo. En una rotura Z es infinitamente grande, todo el pulso vuelve derecho, y por un instante la tensión se duplica allí. En un cortocircuito Z es cero: la tensión tiene que seguir siendo cero allí, y el pulso vuelve invertido.",
+        "faults": "La resistencia que encuentra la onda en un mal empalme y en una fuga. En el empalme R está delante del resto del cable; en la fuga, al lado. Con R = 33 Ω vuelve en ambos casos un tercio, derecho desde el empalme e invertido desde la fuga.",
+        "loss": "Por el camino el pulso se debilita. Con 3 dB por kilómetro, como calcula un informe para un pulso de 0,1 µs en un cable eléctrico, de la rotura a 1025 m llega aún el 49 %, y del extremo abierto de un cable sano el 13 %. En realidad el pulso también se ensancha y se redondea. Eso falta aquí.",
+        "blind": "Los fallos muy cercanos se esconden. Mientras el pulso aún sale, su eco se pierde en él. Con 0,5 µs esta zona ciega llega a 43 m, con 2 µs a 171 m. Un pulso corto ve, pues, más cerca, pero en realidad se debilita antes por el camino.",
+        "to_ultrasound": "Lo mismo con sonido, dentro del cuerpo:",
+        "to_powerline": "Lo que pierde una línea en servicio y por qué necesita alta tensión:"
+      },
+      "computed": {
+        "system": "La tensión y la corriente en el cable obedecen a la ecuación de ondas. Sus soluciones son pulsos que corren a derecha e izquierda sin estorbarse. Por eso se calcula sin pasos de tiempo: en cada lugar se suman los pulsos que están allí en ese momento.",
+        "waves": "Entre el aparato y el fallo, primero sin pérdidas: el pulso a la ida y su eco a la vuelta.",
+        "solved": "Cada pulso es media onda sinusoidal, debilitada según el camino recorrido. Lo que deja pasar un empalme o una fuga corre hasta el extremo abierto, da la vuelta y va y viene entre ambos. En cada regreso algo llega al aparato. Estos ecos se cuentan hasta que queda menos de una cienmilésima.",
+        "left_out": "No está en el modelo: que los pulsos rápidos se debilitan y se emborronan más, el ruido, las derivaciones y otros empalmes. Aquí el aparato está adaptado exactamente al cable; en realidad sus conexiones resuenan y hacen ilegibles los primeros metros. Y un cable no siempre está recto: se mide su longitud, no la de la calle."
+      },
+      "symbols": {
+        "rho": "parte del pulso que vuelve",
+        "Z": "resistencia que encuentra la onda",
+        "Z0": "impedancia característica del cable",
+        "ZM": "esa resistencia en el empalme",
+        "ZL": "esa resistencia en la fuga",
+        "R": "resistencia del propio fallo",
+        "s": "lugar que indica el aparato",
+        "kset": "velocidad ajustada en el aparato, como fracción de c",
+        "c": "velocidad de la luz en el vacío",
+        "t": "tiempo del pulso al eco",
+        "u": "tensión en el cable",
+        "f": "forma del pulso tal como lo envía el aparato",
+        "x": "distancia al aparato a lo largo del cable",
+        "tnow": "tiempo desde el pulso",
+        "d": "lugar verdadero del fallo, desde el extremo A",
+        "v": "velocidad del pulso en el cable",
+        "L": "longitud del cable",
+        "sA": "medida desde el extremo A",
+        "sB": "medida desde el extremo B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cableecho": {
+          "reading": {
+            "title": "Velocidad errónea: 624,8 en vez de 609,6 m",
+            "setting": "Un cable de 5000 pies con una rotura a 2000 pies. En el cable vale 0,6 y en el aparato 0,615; la proporción sale del ejemplo, el 0,6 es elegido.",
+            "reads": "El lugar que indica el aparato en el extremo A.",
+            "why": "Comprueba que una velocidad demasiado alta desplaza el lugar tanto como en el ejemplo de un fabricante."
+          },
+          "corrected": {
+            "title": "Desde ambos extremos: 609,6 m",
+            "setting": "El mismo cable con la misma velocidad errónea.",
+            "reads": "El lugar a partir de ambas medidas y la longitud del cable.",
+            "why": "Comprueba el truco de esta página: con ambas medidas desaparece la velocidad errónea."
+          },
+          "time": {
+            "title": "Ida y vuelta: 12,00 µs",
+            "setting": "El cable de esta página, la rotura a 1025 m, velocidad 0,57.",
+            "reads": "El tiempo hasta que empieza el eco.",
+            "why": "Comprueba la cifra con la que empieza esta página.",
+            "step": "La fuente calcula la velocidad a partir de la longitud y el tiempo y explica el factor dos por la ida y la vuelta. Despejando el tiempo: el doble del camino entre la velocidad. Su fórmula impresa dice «/ 2» donde, según esa explicación, debe decir «por 2»."
+          },
+          "joint": {
+            "title": "Empalme de 66 Ω: vuelve la mitad",
+            "setting": "Un mal empalme de 66 Ω en el cable de 33 Ω, sin pérdida.",
+            "reads": "La altura del primer eco, como parte del pulso.",
+            "why": "Comprueba la fórmula del eco en un fallo que devuelve solo una parte.",
+            "step": "La onda encuentra el empalme y detrás el resto del cable, que para ella actúa como 33 Ω. Ambos están en serie: 66 + 33 = 99 Ω. En la fórmula de la fuente: (99 − 33)/(99 + 33) = 0,5."
+          },
+          "half": {
+            "title": "Tras 6700 pies queda la mitad",
+            "setting": "Un pulso de 0,1 µs, 0,9 dB de pérdida en 1000 pies, la rotura a medio camino: 2042 m de ida y vuelta.",
+            "reads": "La altura del eco, como parte del pulso.",
+            "why": "Comprueba que la pérdida cuenta a la ida y a la vuelta. La fuente redondea a 6700 pies; se permite un 0,5 %."
+          },
+          "blind": {
+            "title": "Zona ciega de un cable coaxial: 135 m",
+            "setting": "Un pulso de 1 µs en un cable coaxial con velocidad 0,85.",
+            "reads": "La longitud de la zona ciega delante del aparato.",
+            "why": "Compara la zona ciega del modelo, 127 m, con el valor típico de un fabricante. No indica la velocidad de su cable; 0,85 es su ejemplo para un cable coaxial. Se permite un 6 %."
+          }
+        }
+      },
+      "symbols": {
+        "cableecho_sA": "medida desde el extremo A",
+        "cableecho_sB": "medida desde el extremo B",
+        "cableecho_d": "lugar verdadero del fallo, desde el extremo A",
+        "cableecho_L": "longitud del cable",
+        "cableecho_c": "velocidad de la luz en el vacío",
+        "cableecho_t": "tiempo del pulso al eco",
+        "cableecho_rho": "parte del pulso que vuelve",
+        "cableecho_Z": "resistencia que encuentra la onda",
+        "cableecho_Z0": "impedancia característica del cable",
+        "cableecho_R": "resistencia del propio fallo",
+        "cableecho_k": "velocidad en el cable, como fracción de c",
+        "cableecho_u": "parte del pulso que queda tras el camino 2d",
+        "cableecho_b": "longitud de la zona ciega",
+        "cableecho_w": "duración del pulso"
+      }
+    }
+  }
+}

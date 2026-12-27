@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "findred": {
+      "at": {
+        "field": "Letters lie every which way on a dark field: many Ls and perhaps one red T. The Ls are all blue, half blue and half red, or all red.",
+        "do": "For every field, say as fast as you can whether the red T is there. Begin with the blue Ls, then take the same run with the red ones. At the end you see how much time each further thing cost you.",
+        "private": "Your times stay on this page: nothing is stored, nothing is sent. A run is an experiment, not a test of you."
+      },
+      "view_field": "A field of red and blue letters, perhaps with a red T among them",
+      "view_times": "The model’s search time over the number of things, with a T and without",
+      "view_measured": "Measured search times at 30 letters: 0.6, 1.3 and 2.4 seconds",
+      "chart": {
+        "time": "Time, s",
+        "things": "Things in the field",
+        "letters": "Letters on the card",
+        "there": "with a T, on average",
+        "gone": "without a T"
+      },
+      "trick": {
+        "joined_gone": "Looking for a green T, it is not there",
+        "joined_there": "Green T among green Xs and brown Ts",
+        "colour_there": "Blue letter among the same ones",
+        "caption": "Treisman and Gelade 1980: their lines through the times measured with 1, 5, 15 and 30 letters, on the right the time at 30. For the lowest line the task was to find a blue letter or an S; the blue ones are shown."
+      },
+      "run": {
+        "title": "Is the red T there?",
+        "hint": "Choose the colours of the Ls and begin. First a cross appears, then the field. Answer with the keys 1 and 2 or with the buttons.",
+        "start": "Search",
+        "stop": "Stop",
+        "answers": "Your answer",
+        "there": "there",
+        "gone": "not there",
+        "others": "The Ls are",
+        "mix": {
+          "blue": "blue",
+          "half": "half red",
+          "red": "red"
+        },
+        "count": "Fields",
+        "tile": {
+          "blue": "Per thing, blue Ls",
+          "half": "Per thing, half red",
+          "red": "Per thing, red Ls"
+        },
+        "not_yet": "no run yet",
+        "sure": "± {{error}} ms, wrong: {{wrong}} of {{all}}",
+        "wrong": "too few right, wrong: {{wrong}} of {{all}}",
+        "practice": "Practice: field {{n}} of {{all}}",
+        "progress": "Field {{n}} of {{all}}",
+        "caption": "An example: the ring marks the red T. In a run there is no ring, and in half of the fields there is no T either.",
+        "status": {
+          "idle": "Ready. The first 2 fields are for practice.",
+          "running": "Is the red T there? As fast as you can, but right.",
+          "few": "Too few right answers for a line. Try once more.",
+          "slower": "When the T was there, each further thing cost you about {{ms}} ms. The uncertainty runs roughly from {{low}} to {{high}} ms.",
+          "faster": "The more things, the faster you were: {{ms}} ms per thing, roughly from {{low}} to {{high}} ms. That may be chance or practice.",
+          "unsure": "No certain rise: {{ms}} ms for each further thing, roughly from {{low}} to {{high}} ms. More fields make it more precise."
+        }
+      },
+      "play": {
+        "title": "A model that looks only at red",
+        "hint": "The model sees colour everywhere at once. Shape it checks letter by letter, and only for the red ones. The ring shows where it looks, slowed down ten times.",
+        "again": "New field",
+        "field": "In the field",
+        "with_t": "a T",
+        "without_t": "no T",
+        "found": "T found. Looks: {{looks}}, time in the model: {{ms}} ms.",
+        "none": "No T. Looks: {{looks}}, time in the model: {{ms}} ms.",
+        "one": "Only the T is red. In the model one look is enough: {{ms}} ms.",
+        "mean": "With a T, {{red}} of {{things}} things are red. The model needs {{looks}} looks on average, which is {{ms}} ms.",
+        "things": "Things in the field",
+        "things_hint": "All the letters together, the T included.",
+        "red": "Red among the Ls",
+        "red_hint": "0%: only the T is red. 100%: everything is red.",
+        "look": "Time for one look",
+        "look_hint": "Treisman and Gelade arrived at about 60 ms.",
+        "there_tile": "With a T, on average",
+        "gone_tile": "Without a T",
+        "each": "{{ms}} ms per further thing",
+        "candidates_tile": "Red ones with the T",
+        "spread_tile": "Spread with a T",
+        "spread_note": "from {{soonest}} to {{latest}} ms",
+        "caption_field": "Thick ring: where the model is looking now. Thin rings: already looked at.",
+        "caption_times": "Lines: the model; the pale area runs from the soonest to the latest find. Squares: your own mean times with these colours, filled with a T, open without. What would go beyond the picture stands at its upper edge."
+      },
+      "model": {
+        "intro": "Why does one find some things at once? A common explanation: sight takes in simple features such as colour over the whole picture at once. If a single thing has another colour, it calls attention to itself, however many others lie beside it. Whether a red letter is a T or an L, on the other hand, one sees only by turning one’s attention to it. Our model takes this at its word: it looks at the red letters only, one after another.",
+        "candidates": "The T and the red Ls come into question. Of the n things all but the T are Ls, and the share p of these is red. The model rounds to whole letters.",
+        "there": "The T may be looked at first or last, all equally likely. On average it is found after a little more than half of the red letters. To this comes the time for everything else: seeing, deciding, pressing.",
+        "numbers": "With 30 things and 60 ms a look: if all are red, the model needs 15.5 looks and 1330 ms on average. If half of the Ls are red, it is 8.5 looks and 910 ms. If all the Ls are blue, one look is enough, and it stays at 460 ms, even with 48 things. Each further red thing costs half a look on average when there is a T, 30 ms. For a T among nothing but Ls, Wolfe and Horowitz give about 20 to 50 ms per thing.",
+        "gone": "If the T is missing, the model has to look at every red letter before it says no. That is why this line rises twice as steeply. If nothing is red at all, it reckons with one look.",
+        "spread": "With a T it is a matter of chance how early its turn comes, and the times spread the more, the more red letters there are. With 30 red things they spread by 519 ms, from the soonest find at 460 ms to the latest at 2200. Without a T the model always takes equally long.",
+        "more": "People follow this only roughly. In a large analysis by Jeremy Wolfe a further thing cost, on average, more than twice as much without the target as with it. Many searches for two joined features went faster than if one looked at each thing singly. And between found at once and searched for with effort there was no gap but a gradual passage.",
+        "assumed": "That attention really wanders from thing to thing does not follow from the lines: some models that check many things at once give such lines too. Treisman and Gelade read off the 60 ms by counting every letter on the card, those in the wrong colour too. The 400 ms for everything else are assumed as well."
+      },
+      "symbols": {
+        "n": "number of things in the field",
+        "p": "share of the red ones among the Ls",
+        "c": "red things with the T: so many come into question",
+        "s": "time for one look",
+        "t0": "time for everything but the looks",
+        "t": "mean time when the T is there",
+        "tgone": "time when there are only Ls",
+        "sigma": "spread of the times with a T (standard deviation)",
+        "b": "time per further thing, the slope of the line",
+        "ni": "things in the field at the i-th right answer",
+        "ti": "your time for it",
+        "means": "means of the things and of the times",
+        "that": "time the line gives for this field",
+        "m": "number of right answers with a T",
+        "sb": "standard error of the slope"
+      },
+      "computed": {
+        "line": "Through your times in the fields with a T the page draws the least-squares line. Its slope is the time per further thing. How far the times stray from the line tells how uncertain the slope is.",
+        "sure": "The uncertainty shown is twice the standard error. That is a rule of thumb: the times spread more with many things than with few, and there are not many of them. Wrong answers do not count for the time, only as mistakes.",
+        "drawn": "The fields are drawn by lot: 6, 18 or 30 things on 48 places, every size as often with a T as without, in random order and turned at random. The model’s way is drawn by lot too; no letter is looked at twice.",
+        "left_out": "Not in the model: that colour sometimes guides the look wrongly, that one takes in several letters as a group, that the eyes wander, and that one errs or gives up too soon. Your times also hold the time screen and key need; that lifts all the times about equally and hardly changes the slope."
+      },
+      "sweet": {
+        "trick": "What matters is not how many things lie in the way but how many of them are like the one sought in the feature that decides. Among blue Ls the red T is the only one of its colour: it pops out. Among red Ls colour is no help, and one has to check the shape. If the Ls are mixed, one leaves the blue ones aside; in the model that halves the rise.",
+        "numbers": "In 1980 Anne Treisman and Garry Gelade showed cards with coloured letters. A green T among green Xs and brown Ts cost 28.7 ms for each further letter when it was there and 67.1 ms when it was missing. The ratio, 0.43, was close to a half. A blue letter among the same ones cost only 3.8 ms for each further one: almost nothing, but not zero.",
+        "changeblind": "There, too, attention has to go through the picture piece by piece:",
+        "stroop": "And there colour and letters get in each other’s way:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "findred_b": "time per further thing with a T",
+        "findred_bL": "the same without a T",
+        "findred_bhalf": "the same with a T when half of the Ls are red",
+        "findred_s": "time for one look",
+        "findred_t": "mean time with a T",
+        "findred_t0": "time for everything but the looks",
+        "findred_c": "red things with the T",
+        "findred_sigma": "spread of the times with a T"
+      },
+      "cases": {
+        "findred": {
+          "half": {
+            "title": "Half as steep with a T as without",
+            "setting": "30 things, all red, 60 ms a look.",
+            "reads": "With a T the search ends at the find, halfway on average; without one everything has to be looked at.",
+            "why": "Checks the model’s two lines, from its times at 11 and 41 things, against the mark Treisman and Gelade give for such a search."
+          },
+          "ratio": {
+            "title": "Measured: 0.43",
+            "setting": "The page’s start; the figures used are those measured in 1980.",
+            "reads": "28.7 ms a letter with the green T, 67.1 ms without.",
+            "why": "Checks that the drawing and the text work with the source’s figures. The source gives two digits, hence the small deviation."
+          },
+          "guided": {
+            "title": "Half of them red, half the rise",
+            "setting": "30 things, half of the Ls red.",
+            "reads": "If the blue ones can be left aside, only half remain to be checked.",
+            "why": "Checks how colour guides the model’s search against Wolfe and Horowitz’s rule."
+          },
+          "all_red": {
+            "title": "30 red things: 1330 ms",
+            "setting": "30 things, all red, 60 ms a look, 400 ms for everything else.",
+            "reads": "15.5 looks on average, plus the fixed time.",
+            "why": "Checks the mean, which the computation adds up over all 30 places in the row one by one.",
+            "step": "The source describes a search that ends with the find. The T is equally often the 1st, 2nd, … 30th thing; the mean of these numbers is (1 + 30)/2. The 400 ms are assumed."
+          },
+          "pops": {
+            "title": "48 things, one red: 460 ms",
+            "setting": "48 things, all Ls blue.",
+            "reads": "A single look and the fixed time.",
+            "why": "Checks that the number of blue letters makes no difference in the model.",
+            "step": "If guidance is perfect, only the things in the colour sought remain, by the source. Here that is one, so one look: 400 + 60."
+          },
+          "spread": {
+            "title": "30 red things: a spread of 519 ms",
+            "setting": "30 things, all red, 60 ms a look.",
+            "reads": "The spread of a die with 30 faces, times the time for one look.",
+            "why": "Checks the spread, which the computation forms from all 30 places one by one.",
+            "step": "The T’s place in the row is uniformly distributed from 1 to 30. Its variance is (30² − 1)/12; the root of that times 60 ms gives 519 ms."
+          }
+        }
+      }
+    }
+  }
+}

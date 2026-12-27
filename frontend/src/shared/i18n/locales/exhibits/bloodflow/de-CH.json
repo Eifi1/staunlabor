@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "bloodflow": {
+      "at": {
+        "probe": "Eine Sonde schickt Ultraschall in eine Ader, einen Ton, den niemand hört. Das Blut wirft einen kleinen Teil davon zurück. Weil es sich bewegt, ist dieses Echo ein wenig höher als der Ton der Sonde, oder tiefer, wenn das Blut wegfliesst.",
+        "you": "Hier halten Sie die Sonde. Sie stellen ihren Winkel ein, das Tempo des Blutes und den Ton der Sonde. Schalten Sie den Klang ein, hören Sie den Unterschied im Takt des Herzens."
+      },
+      "view_scene": "Oben die Ader mit dem fliessenden Blut und der Sonde in ihrem Winkel, unten der Unterschied zwischen Echo und Sonde während eines Herzschlags",
+      "view_trick": "Der Fehler im Tempo über dem Winkel, wenn der Winkel um 5° zu gross angenommen ist: bis 60° mässig, dann steil ansteigend",
+      "scene": {
+        "angle": "Winkel {{deg}}°",
+        "probe": "Sonde",
+        "flow": "Das Blut fliesst nach rechts, jetzt mit {{v}} cm/s",
+        "difference": "Echo minus Ton der Sonde, wie gelesen, kHz",
+        "time": "Zeit im Herzschlag, s"
+      },
+      "chart": {
+        "off": "Tempo zu hoch gelesen, um %",
+        "angle": "wahrer Winkel"
+      },
+      "play": {
+        "title": "Halten Sie die Sonde an die Ader",
+        "hint": "Stellen Sie den Winkel auf 90° und danach auf 45°. Einmal verschwindet der Unterschied, einmal springt die Spitze der Kurve auf die andere Seite.",
+        "caption": "Farbig: was das Gerät liest. Dünn: der wirkliche Unterschied, soweit er ins Bild passt. Gestrichelt: plus und minus die halbe Pulsrate; nur dazwischen kann das Gerät lesen. Die Blutkörperchen sind viel zu gross und viel zu langsam gezeichnet.",
+        "angle_deg": "Winkel zum Blutstrom",
+        "angle_deg_hint": "Bei 0° fliesst das Blut genau auf die Sonde zu, bei 90° quer an ihr vorbei, bei 180° genau von ihr weg.",
+        "peak_cm_s": "Tempo des Blutes, Spitze",
+        "peak_cm_s_hint": "72 cm/s war das Mittel in der linken Halsschlagader von 50 gesunden Männern. Am langsamsten ist das Blut hier immer mit 29 % der Spitze.",
+        "mhz": "Ton der Sonde",
+        "mhz_hint": "In Millionen Schwingungen je Sekunde. Ein höherer Ton macht den Unterschied grösser, und das lesbare Tempo wird kleiner.",
+        "pulses_khz": "Pulsrate",
+        "pulses_khz_hint": "Tausend Pulse je Sekunde. Mit mehr Pulsen liest das Gerät schnelleres Blut, aber nur aus geringerer Tiefe eindeutig.",
+        "volume": "Lautstärke",
+        "sound_hint": "Der Unterschied als Ton, so hoch, wie das Gerät ihn liest. In einer Ader fliesst nicht alles Blut gleich schnell. Dort zischt es, statt zu pfeifen.",
+        "shift": "Unterschied an der Spitze",
+        "read": "Davon liest das Gerät",
+        "speed": "Daraus folgt das Tempo",
+        "limit": "Schnellstes lesbares Tempo",
+        "depth": "Eindeutig bis zur Tiefe",
+        "off": "Fehler, Winkel 5° zu gross",
+        "off_none": "so nahe an 90° nicht zu sagen",
+        "across": "quer zum Blut nichts zu lesen",
+        "status": {
+          "silent": "Das Echo ist so gut wie gleich hoch wie der Ton der Sonde. Es gibt keinen hörbaren Ton, obwohl das Blut fliesst.",
+          "toward": "An der Spitze ist das Echo {{hz}} Hz höher als der Ton der Sonde. Mit dem Winkel folgt daraus ein Tempo von {{speed}} cm/s.",
+          "away": "An der Spitze ist das Echo {{hz}} Hz tiefer als der Ton der Sonde: Das Blut fliesst von ihr weg, mit {{speed}} cm/s.",
+          "backwards": "An der Spitze beträgt der Unterschied {{hz}} Hz, mehr als die halbe Pulsrate von {{limit}} Hz. Das Gerät liest {{read}} cm/s statt {{speed}}: Das Blut scheint rückwärts zu fliessen.",
+          "slower": "An der Spitze beträgt der Unterschied {{hz}} Hz, mehr als die halbe Pulsrate von {{limit}} Hz. Das Gerät liest {{read}} cm/s statt {{speed}}, viel zu wenig."
+        }
+      },
+      "sweet": {
+        "trick": "Das Echo ist kaum höher als der Ton der Sonde: Mit den Werten vom Anfang dieser Seite werden aus 5 000 000 Hz an der Spitze des Herzschlags 5 002 338 Hz. So genau ist ein Ton schwer zu messen. Also mischt man das Echo mit dem ausgesandten Ton. Zusammen schwellen die beiden 2338-mal in der Sekunde an und ab, und das ist ein Ton, den man hört.",
+        "speed": "Das Tempo des Blutes, aus dem gemessenen Unterschied. Den Ton der Sonde kennt das Gerät, den Winkel muss man ihm angeben.",
+        "angle": "Am Winkel hängt viel. Bei 90° verschwindet der Unterschied, wie schnell das Blut auch fliesst. Und je näher man diesem Winkel kommt, desto teurer wird ein Irrtum. Wer den Winkel um 5° zu gross annimmt, liest bei 30° um 6 % zu viel, bei 60° um 18 % und bei 80° fast das Doppelte. Eine Fachübersicht verlangt darum einen Winkel unter 60°.",
+        "caption": "Um wie viel das Tempo zu hoch herauskommt, wenn man den Winkel um 5° zu gross annimmt."
+      },
+      "model": {
+        "intro": "Der Ton verschiebt sich zweimal. Fliesst das Blut auf die Sonde zu, trifft es in jeder Sekunde mehr Wellen, als die Sonde aussendet. Und während es sie zurückwirft, fliesst es weiter und drängt sie noch einmal zusammen. Beide Male ist es fast gleich viel, darum steht in der Formel eine Zwei.",
+        "shift": "Um so viel ist das Echo höher als der Ton der Sonde; ein Minus heisst tiefer. Es zählt nur der Teil des Tempos, der zur Sonde hin zeigt.",
+        "angle": "Dass man das hören kann, liegt an den Grössen. Blut fliesst mit 0.72 m/s, der Schall läuft mit 1540 m/s, und die Sonde schwingt fünf Millionen Mal in der Sekunde. Bei 60° sind das an der Spitze des Herzschlags 2338 Hz und im langsamsten Augenblick 682 Hz, beides mitten im Bereich des Hörens.",
+        "pulses": "Damit das Gerät weiss, aus welcher Tiefe ein Echo kommt, schickt es Pulse und wartet. Vom Unterschied erfährt es so nur einmal je Puls etwas. Bis zum nächsten Puls darf die Schwingung des Unterschieds höchstens eine halbe Runde weiterkommen. Sonst ist nicht zu sagen, ob sie vorwärts oder rückwärts lief.",
+        "read": "Was das Gerät liest: der wirkliche Unterschied, um so viele ganze Pulsraten verschoben, dass er zwischen die beiden Grenzen fällt.",
+        "wheel": "Am Anfang dieser Seite liegt die Grenze bei 3000 Hz. Kippt man die Sonde von 60° auf 45°, wächst der Unterschied an der Spitze auf 3306 Hz. Gelesen werden −2694 Hz, und aus 72 cm/s vorwärts werden 59 cm/s rückwärts. Nur die Spitze springt um; wo das Blut langsamer fliesst, stimmt die Kurve.",
+        "depth": "Mehr Pulse helfen, aber nicht beliebig: Das Echo soll zurück sein, bevor der nächste Puls hinausgeht. Bei 6000 Pulsen je Sekunde reicht das 12.8 cm tief, bei 8000 noch 9.6 cm.",
+        "fastest": "Das schnellste Blut, das noch richtig gelesen wird. Auch ein tieferer Ton der Sonde hilft: Genau von vorn, bei 0°, werden 72 cm/s mit 5 MHz selbst bei 8000 Pulsen falsch gelesen, mit 4 MHz richtig.",
+        "cells": "Das Echo kommt von den roten Blutkörperchen. Shigeo Satomura, der in Japan mit Ziro Kaneko das erste Gerät dieser Art baute, hielt das Geräusch noch für Wirbel im Blut. Erst Kanemasa Kato in Osaka klärte, dass es von den Blutkörperchen stammt, die sich verschieden schnell bewegen.",
+        "to_doppler": "Derselbe Effekt an einer Hupe, und was schneller als der Schall geschieht:",
+        "to_ultrasound": "Wie aus solchen Echos ein Bild wird:",
+        "to_strobe": "Auch ein Rad scheint rückwärts zu laufen, wenn man es zu selten sieht:"
+      },
+      "computed": {
+        "beat": "Das Herz schlägt hier einmal in der Sekunde. Die Kurve des Tempos ist für diese Seite gewählt und keine Messung. Gemessen sind nur ihre beiden Enden, 72 und 21 cm/s: Mittelwerte aus der linken Halsschlagader von 50 gesunden Männern in Bangladesch.",
+        "curve": "Das Tempo des Blutes während eines Schlags: in 0.12 s vom langsamsten Wert zur Spitze, dann allmählich zurück.",
+        "closed": "Alles Weitere sind Formeln, ohne Zeitschritte. Die Formel für den Unterschied ist eine Näherung. Sie weicht hier um höchstens 0.13 % von der genauen ab. Für den Schall gelten überall 1540 m/s.",
+        "left_out": "Nicht im Modell: dass das Blut am Rand langsamer fliesst als in der Mitte. Ein Gerät hört darum viele Töne zugleich. Auch die Bewegung der Aderwand, die Dämpfung, das Rauschen und die Breite des Strahls fehlen. Ob das Blut kommt oder geht, zeigt hier nur die Kurve; der Ton klingt beide Male gleich. Die Seite erklärt ein Messverfahren und beurteilt keine Ader."
+      },
+      "symbols": {
+        "shift": "Unterschied zwischen Echo und Ton der Sonde",
+        "read": "Unterschied, wie ihn das Gerät liest",
+        "rate": "Pulsrate: Pulse je Sekunde",
+        "c": "Tempo des Schalls im Gewebe",
+        "f0": "Ton der Sonde",
+        "theta": "Winkel zwischen Blutstrom und Weg zur Sonde",
+        "v": "Tempo des Blutes",
+        "d": "Tiefe, aus der das Echo kommt",
+        "N": "ganze Zahl, um die der Unterschied verschoben wird",
+        "vmax": "schnellstes Blut, das richtig gelesen wird",
+        "vt": "Tempo des Blutes im Augenblick t",
+        "vs": "langsamstes Tempo im Schlag",
+        "vp": "Tempo an der Spitze",
+        "t": "Zeit seit dem Beginn des Schlags",
+        "tau": "Zeit bis zur Spitze"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bloodflow_shift": "Unterschied zwischen Echo und Ton der Sonde",
+        "bloodflow_read": "Unterschied, wie ihn das Gerät liest",
+        "bloodflow_rate": "Pulsrate: Pulse je Sekunde",
+        "bloodflow_c": "Tempo des Schalls im Gewebe",
+        "bloodflow_f0": "Ton der Sonde",
+        "bloodflow_theta": "Winkel zwischen Blutstrom und Weg zur Sonde",
+        "bloodflow_v": "Tempo des Blutes",
+        "bloodflow_d": "Tiefe, aus der das Echo kommt",
+        "bloodflow_q": "Anteil, um den das Tempo zu hoch gelesen wird"
+      },
+      "cases": {
+        "bloodflow": {
+          "echo": {
+            "title": "Das Beispiel eines Lehrbuchs: 649 Hz",
+            "setting": "Blut mit 20 cm/s genau auf die Sonde zu, eine Sonde mit 2.5 MHz.",
+            "reads": "So gross ist der Unterschied, wenn das Blut genau auf die Sonde zufliesst. OpenStax rechnet mit 1540 m/s im Gewebe und findet zwischen Echo und Sondenton eine Schwebung von 649 Hz.",
+            "why": "Das Lehrbuch rechnet die beiden Verschiebungen einzeln nach. Prüft, ob der Faktor zwei der Formel stimmt; erlaubt ist 0.1 %, weil die Quelle rundet."
+          },
+          "across": {
+            "title": "Quer zum Blut: nichts",
+            "setting": "Die Sonde genau quer zum Blutstrom, bei 90°.",
+            "reads": "Der Unterschied wächst mit dem Kosinus des Winkels, und bei 90° ist der null. Laut der Quelle sieht es dann aus, als flösse im Gefäss nichts.",
+            "why": "Prüft, ob fliessendes Blut bei diesem Winkel verschwindet, wie die Quelle sagt."
+          },
+          "twice": {
+            "title": "Mindestens zwei Pulse je Schwingung",
+            "setting": "2000 Pulse je Sekunde, 5 MHz, 60°. Das Tempo ist so gewählt, dass die Spitze genau an der Grenze liegt.",
+            "reads": "Jede Schwingung des Unterschieds muss mindestens zweimal abgetastet werden. Die Quelle nennt für 1000 Hz mindestens 2000 Pulse je Sekunde.",
+            "why": "Prüft die Grenze des Geräts am Beispiel der Quelle: 1000 Hz brauchen mindestens 2000 Pulse je Sekunde."
+          },
+          "backwards": {
+            "title": "Zu schnell: −2400 statt 3600 Hz",
+            "setting": "Blut mit 110.88 cm/s bei 60° und 5 MHz, 6000 Pulse je Sekunde.",
+            "reads": "Was über der Grenze liegt, liest das Gerät um eine ganze Pulsrate verschoben. Laut den Quellen erscheint es so immer innerhalb der Grenzen.",
+            "why": "Prüft, ob zu schnelles Blut mit dem richtigen Betrag und dem falschen Vorzeichen erscheint.",
+            "step": "Die Tempoformel gibt 3600 Hz. Nach den Quellen erscheint ein Unterschied um ganze Pulsraten verschoben innerhalb der Grenzen ±3000 Hz. Eine Pulsrate weniger: 3600 − 6000 = −2400 Hz."
+          },
+          "depth": {
+            "title": "8000 Pulse reichen 9.6 cm tief",
+            "setting": "8000 Pulse je Sekunde, also einer alle 125 µs.",
+            "reads": "Der Schall geht hin und zurück und braucht dafür die Zeit 2d/c. Aus der grössten Tiefe d kommt das Echo gerade noch vor dem nächsten Puls an.",
+            "why": "Prüft, was mehr Pulse kosten.",
+            "step": "Die Quelle gibt die Zeit bis zum Echo, t = 2d/c. Sie darf höchstens so lang sein wie die Pause zwischen zwei Pulsen. Nach der Tiefe aufgelöst: 1540 m/s · 125 µs / 2 = 9.625 cm."
+          },
+          "angle": {
+            "title": "5° daneben bei 60°: 18 % zu viel",
+            "setting": "Die Sonde bei 60°; dem Gerät sind 65° angegeben.",
+            "reads": "Das Gerät teilt den Unterschied durch den Kosinus des Winkels, den man ihm angibt. Ist der um 5° zu gross, liest es das Tempo um den Anteil q zu hoch.",
+            "why": "Prüft die Zahl, mit der diese Seite vor steilen Winkeln warnt.",
+            "step": "Der gemessene Unterschied bleibt derselbe, das Gerät teilt nur durch den falschen Kosinus. Aus der Formel der Quelle folgt das Verhältnis der beiden Tempi: cos 60° / cos 65° = 1.183."
+          }
+        }
+      }
+    }
+  }
+}

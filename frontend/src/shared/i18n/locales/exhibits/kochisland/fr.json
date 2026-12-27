@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "kochisland": {
+      "view_island": "À gauche, un timbre avec l’île à pointes dans un cercle en tirets ; à droite, sa pointe la plus haute sous la loupe",
+      "view_growth": "Deux courbes sur dix étapes : le rivage s’allonge de plus en plus vite, l’aire ne bouge presque plus",
+      "view_plant": "Une plante ramifiée faite de traits tous de même longueur",
+      "scene": {
+        "lens": "Loupe : {{width}}",
+        "step": "Étape {{n}}",
+        "shore": "Rivage"
+      },
+      "growth": {
+        "shore": "Rivage",
+        "area": "Aire",
+        "times": "Multiple de la valeur de départ",
+        "steps": "Étapes",
+        "caption": "Après dix étapes, le rivage est 17,8 fois plus long qu’au départ, l’aire 1,6 fois plus grande."
+      },
+      "plant": {
+        "caption": "La plante après cinq tours : 1488 traits de même longueur, dessinés d’après deux règles."
+      },
+      "at": {
+        "rule": "Dessinez un triangle aux côtés égaux. C’est l’île, et la ligne est son rivage. Retirez le tiers central de chaque côté et posez-y une pointe dont les deux côtés sont aussi longs que ce tiers. Puis faites de même avec chaque nouveau morceau.",
+        "here": "Ici, c’est l’ordinateur qui dessine. Le triangle a des côtés de 20 mm, le timbre mesure 28 mm sur 33 mm. Vous choisissez le nombre d’étapes et la pente des pointes."
+      },
+      "play": {
+        "title": "Faites grandir le rivage",
+        "hint": "Avancez d’abord étape par étape, puis laissez courir. Observez la longueur du rivage, et le cercle.",
+        "one": "Une étape",
+        "steps": "Étapes",
+        "steps_hint": "C’est le nombre de fois où des pointes ont été posées. Au repère, un morceau de rivage n’est plus long que de la largeur d’un atome.",
+        "bend": "Pente des pointes",
+        "bend_hint": "À 60°, c’est la règle de Koch. À 0°, tout est plat. Des pointes plus raides allongent davantage le rivage, et chaque nouveau morceau fait alors plus d’un tiers de l’ancien.",
+        "zoom": "Loupe plus loin",
+        "zoom_hint": "Chaque niveau agrandit la pointe du haut jusqu’à ce que le morceau de taille inférieure remplisse la loupe.",
+        "caption": "Le cercle en tirets contient l’île après chaque étape. La loupe montre ce qui est dans le cadre ; son chiffre est la largeur du cadre. On ne dessine pas au-delà de cinq étapes. Si la loupe montre un coin lisse malgré des pointes raides, les étapes ne vont pas si loin.",
+        "edge_tile": "Longueur du rivage",
+        "area_tile": "Aire de l’île",
+        "area_end_tile": "Aire après une infinité d’étapes",
+        "piece_tile": "Un morceau droit",
+        "dimension_tile": "Dimension du rivage",
+        "status": {
+          "start": "L’île est encore un triangle. Son rivage mesure {{edge}}.",
+          "flat": "Les pointes sont à plat. Le rivage reste à {{edge}}, quel que soit le nombre d’étapes.",
+          "drawn": "Étape {{n}} : le rivage mesure {{edge}}. Chaque étape l’allonge de {{growth}} %.",
+          "fine": "Étape {{n}} : {{edge}} de rivage en morceaux de {{piece}}. C’est trop fin pour le dessin, mais pas pour la loupe.",
+          "atom": "Étape {{n}} : {{edge}} de rivage. Un morceau ne mesure plus que {{piece}} et ne dépasse pas la largeur d’un atome. Si fin, cela n’existe qu’en pensée."
+        }
+      },
+      "model": {
+        "rule": "Chaque étape fait la même chose à chaque morceau droit : le début et la fin restent, et entre eux viennent deux morceaux de même longueur, en pointe. D’un morceau, on passe à quatre.",
+        "shrink": "Voilà combien de fois les nouveaux morceaux sont plus petits, selon la pente de la pointe. À 60°, c’est exactement trois fois.",
+        "more": "Quatre morceaux, chacun long d’un tiers : ensemble, ils font un tiers de plus qu’avant. Et cela recommence à chaque étape.",
+        "shore": "Le rivage après n étapes. Comme 4 divisé par k dépasse 1 dès que les pointes ne sont pas à plat, il finit par dépasser toute limite.",
+        "numbers": "Après cinq étapes, les 60 mm sont devenus 253 mm, faits de 3072 morceaux. Après dix étapes, c’est plus d’un mètre.",
+        "less": "L’aire se comporte autrement. Chaque étape ajoute quatre fois plus de pointes, mais chacune n’a qu’un neuvième de l’aire. Ensemble, elles apportent quatre neuvièmes de ce qu’a apporté l’étape d’avant. De tels apports ont une somme finie même s’ils ne s’arrêtent jamais.",
+        "area": "Avec des pointes de 60°, l’île finit par faire huit cinquièmes du triangle : 277,1 au lieu de 173,2 mm².",
+        "between": "Un rivage sans fin est plus qu’une ligne ordinaire, et pourtant pas une surface. La dimension dit de combien. Une ligne lisse a 1, une surface 2.",
+        "dimension": "Chacun des trois côtés du rivage est fait à la fin de quatre copies de lui-même, chacune k fois plus petite. À 60°, cela donne 1,262.",
+        "history": "Le mathématicien suédois Helge von Koch a décrit la règle en 1904. Il cherchait une ligne qui n’ait de tangente nulle part, et il partait d’un segment, pas d’un triangle. Le flocon fermé ne figure dans aucun de ses travaux. Edward Kasner et James Newman l’ont fait connaître dans un livre en 1940, et ils écrivaient déjà qu’il tient sur un timbre-poste. En 2000, la poste suédoise l’a vraiment imprimé sur des timbres."
+      },
+      "computed": {
+        "solved": "La page calcule la longueur et l’aire avec les formules, même pour 80 étapes. On en dessine cinq au plus : les morceaux mesurent alors 0,08 mm.",
+        "area": "L’aire après une infinité d’étapes, pour une pente quelconque. La fraction est la somme de toutes les pointes.",
+        "lens": "La loupe ne montre pas un dessin agrandi. À la pointe, le rivage se répète : agrandi k fois, il a le même aspect qu’avant, avec une étape de moins. Il suffit donc de redessiner la pointe avec les étapes qui restent.",
+        "left_out": "On a laissé de côté les pointes vers l’intérieur, les pointes au hasard et les autres figures de départ. Au-delà de 60°, les pointes sortent du cercle qui passe par les sommets du triangle. La page dessine alors un cercle plus grand."
+      },
+      "sweet": {
+        "answer": "Oui, en pensée. S’allonger et prendre de la place sont deux choses différentes. Chaque étape allonge le rivage dans la même proportion, il grandit donc sans fin. Mais les nouvelles pointes rapetissent si vite qu’il leur faut de moins en moins de place. Aucune ne sort jamais du cercle.",
+        "real": "En réalité, cela s’arrête plus tôt. Après 18 étapes, un morceau n’est pas plus long que la largeur d’un atome, et le rivage mesure 10,6 m. Il n’est sans fin qu’en mathématiques. Là, il ferait 44 500 km après 71 étapes, plus que l’équateur.",
+        "word": "Toute la forme tient dans une règle courte. On peut l’écrire comme un texte où chaque signe est un ordre donné au crayon.",
+        "koch_rule": "Chaque trait est remplacé par quatre traits, avec des virages entre eux. Pour l’île de Koch, chaque signe tourne de 60°.",
+        "plant": "En 1968, le biologiste Aristid Lindenmayer a décrit avec de telles règles la croissance d’organismes simples. Deux règles et un angle de 25° donnent une plante. Sa forme ne prend pas plus de place que cette ligne.",
+        "plant_rule": "X ne dessine rien, c’est le bourgeon : il devient une pousse avec quatre nouveaux bourgeons. À chaque tour, chaque trait devient deux traits de même longueur, l’un derrière l’autre.",
+        "coastline_link": "Ce qui arrive quand on mesure une vraie côte :",
+        "chaosgame_link": "Ici aussi, une règle courte fait un grand motif :"
+      },
+      "symbols": {
+        "k": "nombre de fois que les nouveaux morceaux sont plus petits",
+        "alpha": "pente des pointes",
+        "U": "longueur du rivage après n étapes",
+        "s": "côté du triangle, ici 20 mm",
+        "n": "nombre d’étapes",
+        "A0": "aire du triangle",
+        "Aend": "aire après une infinité d’étapes",
+        "D": "dimension du rivage",
+        "F": "dessiner un trait",
+        "X": "bourgeon, ne dessine rien",
+        "turn": "tourner à gauche, tourner à droite",
+        "keep": "retenir l’endroit, y revenir"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kochisland": {
+          "edge": {
+            "title": "Rivage après cinq étapes",
+            "setting": "Pointes de 60°, cinq étapes.",
+            "reads": "Chaque étape allonge le rivage d’un tiers.",
+            "why": "Vérifie la ligne dessinée, additionnée morceau par morceau, avec la littérature : 252,8 mm."
+          },
+          "area": {
+            "title": "Aire après cinq étapes",
+            "setting": "Pointes de 60°, cinq étapes.",
+            "reads": "L’aire après n étapes, à partir de celle du triangle.",
+            "why": "Vérifie l’aire dessinée avec la littérature : 275,3 mm²."
+          },
+          "limit": {
+            "title": "Aire après une infinité d’étapes",
+            "setting": "Pointes de 60°, 80 étapes.",
+            "reads": "Huit cinquièmes de l’aire du triangle.",
+            "why": "Vérifie que l’aire se stabilise : 277,1 mm². Après 80 étapes, on ne voit plus de différence."
+          },
+          "dimension": {
+            "title": "Dimension du rivage",
+            "setting": "Pointes de 60°.",
+            "reads": "Quatre copies, chacune trois fois plus petite.",
+            "why": "Vérifie la dimension avec la littérature : 1,262."
+          },
+          "bend": {
+            "title": "Pointes plus plates",
+            "setting": "Pointes de 45°, donc 90° au sommet.",
+            "reads": "Le même calcul avec l’angle au sommet.",
+            "why": "Vérifie la dimension pour un autre angle avec une formule de la littérature : 1,129."
+          },
+          "atom": {
+            "title": "Rivage en morceaux comme des atomes",
+            "setting": "Pointes de 60°, 18 étapes.",
+            "reads": "D’abord le nombre d’étapes, arrondi vers le haut, puis le rivage.",
+            "why": "Vérifie la longueur du rivage quand un morceau n’est pas plus long que la largeur d’un atome : 10 643 mm.",
+            "step": "Les sources donnent un tiers par étape et 0,1 nm pour un atome. 20 mm font 200 millions d’atomes. Il faut diviser par trois jusqu’à ce qu’il en reste un au plus : 17,4 fois, donc 18 étapes. On met ce nombre dans la formule du rivage."
+          }
+        }
+      },
+      "symbols": {
+        "kochisland_U": "longueur du rivage après n étapes",
+        "kochisland_s": "côté du triangle",
+        "kochisland_n": "nombre d’étapes",
+        "kochisland_A": "aire après n étapes",
+        "kochisland_Ainf": "aire après une infinité d’étapes",
+        "kochisland_D": "dimension du rivage",
+        "kochisland_a": "angle au sommet de la pointe",
+        "kochisland_d": "largeur d’un atome"
+      }
+    }
+  }
+}

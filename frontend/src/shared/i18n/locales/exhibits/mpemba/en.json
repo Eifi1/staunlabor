@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "mpemba": {
+      "at": {
+        "freezer": "Two identical glasses stand in a freezer with the same amount of water. One was filled hot, the other cold. Which freezes first? One experiment says: the hot one. The next says: the cold one.",
+        "clocks": "Three stopwatches run along. The first stops when the water reaches 0 °C, the second at the first ice, the third when everything is ice. “Frozen” can mean any of them.",
+        "model": "This is a calculated model, not a film of an experiment. The glasses are the size of those in a measurement of 2016. The temperature at which ice begins is drawn by lot for each glass."
+      },
+      "view_scene": "Two glasses on foam in the freezer, on the left the one that started hot, on the right the one that started cold, their temperatures below",
+      "view_chart": "Temperature of both glasses against time, from filling until all is ice",
+      "view_board": "Who had the first ice and who was frozen through first in the experiments so far",
+      "view_start": "How much longer freezing through takes than from 35 °C, against the starting temperature, for three glasses",
+      "scene": {
+        "hot": "started hot",
+        "cold": "started cold",
+        "ice": "ice",
+        "caption": "The ice is drawn as a layer from the top. Only its share is calculated, not its shape."
+      },
+      "clocks": {
+        "caption": "Stopwatches, in minutes",
+        "hot": "hot",
+        "cold": "cold",
+        "winner": "first",
+        "zero": "reached 0 °C",
+        "first": "first ice",
+        "solid": "all ice"
+      },
+      "chart": {
+        "hours": "hours",
+        "caption": "A dot marks the first ice, a square the end of freezing. With the first ice the temperature jumps to 0 °C. The dashed line is the air in the freezer."
+      },
+      "board": {
+        "caption": "Experiments played: {{played}}. First ice in the hot water: {{first}}. Hot water frozen through first: {{solid}}."
+      },
+      "start": {
+        "percent": "time, in % longer than from 35 °C",
+        "celsius": "starting temperature, in °C",
+        "lid": "lid, insulated",
+        "glass": "open, glass",
+        "foam": "open, insulated",
+        "caption": "Without supercooling, at −18 °C. Below zero means: frozen through sooner than water that starts at 35 °C."
+      },
+      "play": {
+        "title": "Three stopwatches for two glasses",
+        "hint": "Play several experiments in a row. Then put a lid on, or set the supercooling to 0 K.",
+        "next": "Next experiment",
+        "all": "All 20",
+        "lid": "Lid",
+        "lid_open": "open",
+        "lid_on": "with lid",
+        "wall": "Heat through the wall",
+        "wall_hint": "0 means well insulated all round. 4.5 fits the glass in the measurement of 2016.",
+        "hot": "Hot water",
+        "cold": "Cold water",
+        "air": "Freezer",
+        "below": "Supercooling at most",
+        "below_hint": "The water can stay liquid this far below 0 °C. Each glass draws its value in between, all equally likely. That is an assumption.",
+        "chance_first": "Chance: hot has the first ice",
+        "chance_solid": "Chance: hot is all ice first",
+        "lost_hot": "Hot: evaporated by 0 °C",
+        "lost_cold": "Cold: evaporated by 0 °C",
+        "status": {
+          "running": "Experiment {{run}} of {{runs}}: the stopwatches are running.",
+          "hot_hot": "Experiment {{run}} of {{runs}}: the hot water has the first ice, and it is frozen through first.",
+          "hot_cold": "Experiment {{run}} of {{runs}}: the hot water has the first ice. The cold water is frozen through first.",
+          "cold_hot": "Experiment {{run}} of {{runs}}: the cold water has the first ice. The hot water is frozen through first.",
+          "cold_cold": "Experiment {{run}} of {{runs}}: the cold water has the first ice, and it is frozen through first."
+        }
+      },
+      "model": {
+        "intro": "The hot water first has to become as cold as the cold water was at the start. By then the cold water has a lead. The hot one can catch up only if something has changed on the way, the amount of water for example.",
+        "cooling": "A glass loses heat to the colder air, through its surface and its wall, and with the water that evaporates. All the heat lost lowers the temperature.",
+        "evaporation": "The warmer the water, the more vapour stands above it and the faster it evaporates. In the end the hot glass lacks 12 % of its water and the cold one 5 %, if both are open and insulated and begin to freeze at 0 °C. With a lid nothing evaporates in the model.",
+        "chance": "At 0 °C water usually does not freeze yet. It goes on cooling until a first ice crystal forms somewhere. The temperature at which that happens differs from glass to glass. Here it is drawn by lot, by the same rule for both glasses.",
+        "first": "The first ice sets heat free, and the water jumps back to 0 °C. After 8 K of supercooling a tenth of it is ice at once.",
+        "solid": "The rest freezes as fast as heat flows off at 0 °C. Less water is done sooner. The freezing itself takes as much heat out as cooling from 80 to 0 °C does.",
+        "measured": "In 2016 Burridge and Linden measured three glasses of 400 g of water each at −18 °C: 6397 s from 21.8 to 0 °C, 9504 s from 57.3 °C, 10,812 s from 84.7 °C. Two numbers in the model are chosen so that it meets all three times to within 5 %.",
+        "left_out": "Not calculated: that ice insulates the water under it, that warm and cold layers form in the glass, that hot water warms the freezer or melts the frost under it. The model misses the measured times by up to 4 %. The lead the hot water has here without supercooling is only 1.6 %. So it is not proven."
+      },
+      "computed": {
+        "steps": "The calculation takes 240 equal steps of y, not of time. With a lid this is exactly Newton's law of cooling.",
+        "draws": "The chances count all pairs of freezing temperatures, 200 for each glass. The 20 experiments of a series are drawn by lot."
+      },
+      "sweet": {
+        "answer": "Sometimes, and it depends on what “frozen” means. To 0 °C the cold water is always faster in this model. The first ice is a matter of chance: with the values at the start the hot water wins about every third experiment.",
+        "water": "The hot water can be frozen through first because there is less of it left. If both begin to freeze at 0 °C, water from 90 °C is done after 1146 minutes and water from 35 °C after 1164. That is 18 minutes in 19 hours. With a lid the hot water comes 216 minutes later. And without a lid it wins only because the cold water starts lukewarm, at 35 °C: from 20 °C the cold water would be done 22 minutes before the hot in the model.",
+        "history": "In 1963 Erasto Mpemba, a school pupil in Tanzania, noticed that his ice cream mix froze first when it went in hot. In 1969 he and the physicist Denis Osborne published measurements: 30 minutes until freezing from 90 °C, 100 minutes from 20 °C. According to Burridge and Linden nobody has measured it that large since. They conclude that there is no evidence for meaningful observations of the effect. A thermometer 1 cm out of place is enough to feign it.",
+        "open": "The dispute is not settled. James Brownridge made hot water freeze first 28 times in 28 attempts. For that he had picked two vials of which one froze on average at a temperature about 5.5 K higher. In 2025 he and others reported that in a freezer full of ice nuclei hot water begins to freeze later and yet freezes faster and deeper.",
+        "supercooling": "Why water stays liquid below zero:",
+        "coffee": "Another race between two cups:"
+      },
+      "symbols": {
+        "Q": "heat the glass loses each second",
+        "G": "heat per second and degree of difference, through surface and wall",
+        "T": "temperature of the water",
+        "TL": "temperature of the air in the freezer",
+        "Lv": "heat a kilogram takes with it as it evaporates",
+        "mdot": "water that evaporates each second",
+        "m": "mass of the water in the glass",
+        "c": "heat that warms a kilogram of water by one degree",
+        "t": "time",
+        "beta": "how fast the vapour gets away from the surface",
+        "A": "surface of the water",
+        "rho": "vapour in a cubic metre of saturated air",
+        "x": "share that is ice at once",
+        "dT": "supercooling below 0 °C",
+        "L": "heat set free as a kilogram freezes",
+        "te": "time from the first ice until all is ice",
+        "Q0": "heat that flows off each second at 0 °C",
+        "m0": "water that evaporates each second at 0 °C",
+        "y": "logarithm of the distance to the air"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mpemba": {
+          "measured_cold": {
+            "title": "The measurement from 21.8 °C",
+            "setting": "Cold water 21.8 °C, freezer −18 °C, open, glass wall 4.5 W/(m²·K).",
+            "reads": "Measured time to 0 °C.",
+            "why": "Checks the cooling against a measurement to which two numbers of the model are fitted. It shows that the model can follow it, not that it predicts it."
+          },
+          "measured_hot": {
+            "title": "The measurement from 84.7 °C",
+            "setting": "Hot water 84.7 °C, otherwise as in the example before.",
+            "reads": "Measured time to 0 °C.",
+            "why": "Checks the same for the hottest of the three measured glasses. Newton's law without evaporation could not meet both times at once."
+          },
+          "evaporated": {
+            "title": "What evaporates outdoors",
+            "setting": "80 °C, air −6.5 °C, open and insulated all round.",
+            "reads": "Measured loss of water.",
+            "why": "Checks the evaporation against an experiment by G. S. Kell, 1969, in an open vacuum flask. Our source does not say until when he weighed. The page counts up to 0 °C and gets 8 %."
+          },
+          "newton": {
+            "title": "Newton's law under the lid",
+            "setting": "90 °C, air −18 °C, with lid, glass wall 4.5 W/(m²·K).",
+            "reads": "Time to 0 °C by Newton's law of cooling.",
+            "why": "Checks the steps of the calculation: without evaporation there is a closed formula.",
+            "step": "The source's T(t) solved for the time, with the glass's amount of water and G = 0.17 W/K."
+          },
+          "freezing": {
+            "title": "How long the freezing takes",
+            "setting": "90 °C, air −18 °C, with lid, glass wall 4.5 W/(m²·K), supercooling 0 K.",
+            "reads": "Time from the first ice until all is ice.",
+            "why": "Checks the third stopwatch. With a lid this time is the same for both glasses.",
+            "step": "The heat of fusion of all the water, divided by the heat that flows off at 0 °C."
+          },
+          "luck": {
+            "title": "The hot water's chance",
+            "setting": "90 against 35 °C, air −12.5 °C, with lid, insulated, supercooling up to 12 K.",
+            "reads": "Share of all pairs of freezing temperatures at which the hot one has the first ice.",
+            "why": "Checks the counted chance against an area that can be worked out by hand. The page counts 200 values, so not all digits agree.",
+            "step": "The hot water is first when the cold one freezes, counted from the air, below r times the hot one's freezing temperature. That is a triangle in a square."
+          }
+        }
+      },
+      "symbols": {
+        "mpemba_t0": "time to 0 °C",
+        "mpemba_m": "mass of the water",
+        "mpemba_G": "heat per second and degree of difference",
+        "mpemba_T1": "temperature at the start",
+        "mpemba_TL": "temperature of the air",
+        "mpemba_dm": "evaporated water",
+        "mpemba_c": "heat that warms a kilogram of water by one degree",
+        "mpemba_te": "time the freezing takes",
+        "mpemba_L": "heat set free as a kilogram freezes",
+        "mpemba_r": "ratio of the distances to the air at the start, cold over hot",
+        "mpemba_P": "chance that the hot water has the first ice"
+      }
+    }
+  }
+}

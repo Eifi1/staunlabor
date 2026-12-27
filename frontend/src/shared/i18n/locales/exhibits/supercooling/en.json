@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "supercooling": {
+      "at": {
+        "tubes": "Ten glass tubes of very pure water stand in a cold bath. The bath is below zero, and so is the water, and yet it is liquid: it is supercooled. Tap such a tube, and needles of ice often shoot through it at once.",
+        "page": "Here you set the bath colder or warmer, tap, drop in a grain of ice, or wait for an hour. How long the water waits was measured on one tube of 0.2 ml, frozen and thawed again more than 290 times. From −3.15 °C down a tap works every time here; that is how we set it."
+      },
+      "view_rack": "Ten glass tubes in a cold bath: blue while the water is liquid, full of needles once there is ice in them",
+      "view_chance": "The chance of ice within an hour over the bath’s temperature: two steep curves, the one with silver iodide at about −5 °C, the pure water’s at about −12 °C; a dot shows the bath",
+      "view_seed": "The least seed of ice that grows, over the temperature: about 54 nm at −1 °C, 6.7 nm at −8 °C, a good 3 nm at −16 °C",
+      "scene": {
+        "bath": "Bath: {{cold}} °C",
+        "clock": "{{minutes}} min waited",
+        "liquid": "Liquid: {{still}}, at {{cold}} °C",
+        "frozen": "Frozen: {{iced}}, at 0 °C, {{ice}} % of it ice",
+        "no_ice": "Frozen: none"
+      },
+      "chart": {
+        "axis_bath": "bath, °C",
+        "axis_chance": "chance of ice within an hour, per tube",
+        "axis_seed": "least seed that grows: radius in nm",
+        "iodide": "with silver iodide",
+        "glass": "pure water",
+        "grows": "larger seed: grows",
+        "melts": "melts",
+        "caption": "How readily a tube freezes by itself, in the model: within two or three degrees it tips from almost never to almost certain. Measured is about −4 to −7 °C with silver iodide and −12 to −15 °C without; the rest is the formula carried on.",
+        "seed_caption": "Below the curve a seed melts again, above it it grows. The colder the water, the smaller it may be."
+      },
+      "play": {
+        "title": "Tap on cold water",
+        "hint": "Tap at −8 °C first. Then let an hour run without tapping, and make the bath colder step by step.",
+        "caption": "The hour runs in 15 seconds. The more needles, the larger the share of ice; how fast ice really grows the picture does not show. Nor that the bath then slowly freezes those tubes right through.",
+        "tap": "Tap",
+        "ice": "Ice grain",
+        "water": "In the tube",
+        "glass": "pure water",
+        "iodide": "with silver iodide",
+        "below": "Degrees below zero",
+        "below_hint": "How cold bath and water are. 8 means −8 °C.",
+        "chance": "Chance of ice within an hour, per tube",
+        "seed": "Least seed that grows: radius",
+        "molecules": "Molecules in that seed, about",
+        "ice_tile": "Ice right after freezing",
+        "status": {
+          "start": "Ten tubes at −{{below}} °C, all liquid. Tap, or let the hour run.",
+          "liquid": "After {{minutes}} min at −{{below}} °C all ten are still liquid.",
+          "some": "After {{minutes}} min at −{{below}} °C frozen by themselves: {{frozen}} of ten.",
+          "all": "All ten froze by themselves. Each has warmed itself to 0 °C, and {{ice}} % of its water is ice.",
+          "tap": "One tap, and there is ice in all ten. They have warmed from −{{below}} to 0 °C, and {{ice}} % of the water is ice.",
+          "ice": "A grain of ice in each tube, and ice grows in all ten. They have warmed from −{{below}} to 0 °C, and {{ice}} % of the water is ice.",
+          "weak": "Tapped, and nothing happens: warmer than −{{limit}} °C this page lets no tap work. A grain of ice always works."
+        }
+      },
+      "model": {
+        "intro": "Ice needs a beginning: a seed of many thousands of molecules, taken here as a ball; how many it must have depends on the cold. Its inside saves energy, for below zero ice is the cheaper state. Its surface costs some. In a small seed the surface outweighs.",
+        "energy": "What a seed costs in energy: its surface times its price, minus its volume times the gain. The gain grows with the degrees below zero.",
+        "critical": "The top of this hill of energy: the radius from which a seed grows, and the energy up to there.",
+        "critical_numbers": "At −8 °C that is 6.7 nm, about 39,000 molecules, and the hill is some 1500 times as high as the thermal energy: in the midst of the water such a seed never forms. This takes 0.030 J/m²; measurements lie between 0.025 and 0.035, so the radius between 5.6 and 7.8 nm.",
+        "rate": "How often a tube freezes per second, and the chance that it has happened by the time t. On a surface only the share f of the hill is left.",
+        "measured": "So the ice begins on the glass or on a crystal. In 2002 Heneghan, Wilson and Haymet let the same tube of 0.2 ml of pure water freeze 294 times, and 354 times with a crystal of silver iodide in it. P and f are fitted numbers, not counted attempts. They follow from two waits read off the researchers’ curves: with silver iodide the water waits 4100 s on average at −4.8 °C and 770 s at −5.6 °C. Without the crystal the same holds 7.65 degrees lower.",
+        "rate_numbers": "So it tips quickly: in the model pure water freezes within an hour with a chance of 2 % at −11 °C, 26 % at −12 °C and 94 % at −13 °C. At −8 °C it would wait some 80,000 years. That is the formula carried far beyond what was measured, and no promise: a speck of dust is enough, and it goes faster.",
+        "ice": "How much turns to ice at once: freezing water gives off heat. The ice grows until that heat has brought the rest to 0 °C. From −8 °C a tenth is ice then; water would freeze through at one stroke only from −79 °C.",
+        "tap": "The tap is not computed but set: here it works every time from −3.15 °C on. In old experiments collected by Claudia Marcolli in 2017, shocks and shaking made water freeze at up to −3 °C. How they do it is disputed; perhaps the shock stretches the water for a moment, or small bubbles collapse in it."
+      },
+      "computed": {
+        "closed": "Everything follows directly from the formulas, without steps in time. The two unknowns P and f are set for each water so that the curve passes through the two waits read off.",
+        "draw": "When a tube freezes the page draws by lot: at every moment the chance is the same, however long it has waited. A restart draws anew.",
+        "cooled": "One mismatch remains. The researchers cooled the water steadily, by 1.08 degrees a minute, and computed the curves for fixed temperatures from that. Half the runs were frozen at −13.78 °C, with silver iodide at −6.13 °C. Reckoning back with the waits read off, we come to −14.9 and −7.7 °C. Why, we do not know.",
+        "left_out": "Left out: dust, other vessels and larger amounts of water, which mostly freeze sooner; that heat capacity and surface change a little with the cold; how fast the ice grows; and the slow freezing through afterwards."
+      },
+      "sweet": {
+        "trick": "Yes: water can stay liquid below zero as long as it lacks a beginning. Zero degrees is the temperature at which ice melts. For water to freeze a seed must be there first, and a seed too small is almost nothing but surface and melts again, even below zero. At −1 °C it has to be 54 nm in radius, at −8 °C still 6.7 nm.",
+        "help": "A grain of ice one can see is long large enough and saves the waiting. On some surfaces, silver iodide for one, a seed forms far more easily. That is why the same water freezes about eight degrees warmer with it. Tap water and rain almost always hold something on which ice begins; Wikipedia gives −5 °C or warmer for water with impurities.",
+        "tenth": "After the tap the tube is warmer than before. Water gives off heat as it freezes, and from −8 °C that is enough to bring everything to 0 °C once a tenth is ice. More freezes only as the bath draws that heat off.",
+        "to_crystalgrow": "A crystal of salt in its brine has the same hurdle:",
+        "to_heatpack": "A pad that is used for this heat:",
+        "to_lakefreeze": "How it goes on upon a lake in winter:"
+      },
+      "symbols": {
+        "dG": "energy a seed costs",
+        "r": "radius of the seed",
+        "gamma": "price of the surface between ice and water, 0.030 J/m²",
+        "dg": "gain per volume of ice",
+        "L": "heat set free on freezing, 333,550 J/kg",
+        "rho": "density of ice, 916.7 kg/m³",
+        "dT": "degrees below zero",
+        "Tm": "melting temperature, 273.15 K",
+        "rc": "radius from which a seed grows",
+        "dGc": "height of the hill of energy",
+        "kT": "thermal energy, 3.66·10⁻²¹ J at −8 °C",
+        "t": "time waited",
+        "x": "share that turns to ice",
+        "c": "heat capacity of water, 4217.6 J/(kg·K)",
+        "k": "rate at which a tube freezes",
+        "P": "a number per second, fitted to the measurement",
+        "f": "share of the hill left on the surface: about 1/44 on glass, about 1/665 on silver iodide",
+        "p": "chance that it is frozen by then"
+      }
+    },
+    "checks": {
+      "cases": {
+        "supercooling": {
+          "middle": {
+            "title": "Between the anchors: 13.9 % still liquid",
+            "setting": "With silver iodide, 5.1 degrees below zero.",
+            "reads": "Heneghan and others 2002, Figure 4, the curve for 5.1 K: after 4000 s 13.9 % are still liquid, read off the figure.",
+            "why": "Checks the curve’s shape between the two waits it is set by. The page comes to 13.5 %."
+          },
+          "held": {
+            "title": "An hour at −4.9 °C: 38 % still liquid",
+            "setting": "With silver iodide, 4.9 degrees below zero.",
+            "reads": "Heneghan and others 2002: 248 runs at 4.9 ± 0.1 K below zero; after 3600 s 38.3 % were still liquid, read off the figure.",
+            "why": "Checks the model against counted runs. The page comes to 32 %. A tenth of a degree matters much: at −4.8 °C it would be 42 %, at −5.0 °C 24 %; hence the tolerance."
+          },
+          "cooled": {
+            "title": "Cooled steadily: half frozen at −13.78 °C",
+            "setting": "Pure water, 13.8 degrees below zero.",
+            "reads": "Heneghan and others 2002: cooled by 1.08 degrees a minute, half were frozen at 13.78 ± 1.4 K below zero.",
+            "why": "Reckons back to the measurement from which the researchers computed their curves: the page’s rates are added up while cooling. The model comes to 14.9 K, 1.1 degrees too cold; with silver iodide 7.7 instead of 6.13 K, 1.6 degrees too cold."
+          },
+          "radius": {
+            "title": "Seed at −15 °C: 4 nm in radius",
+            "setting": "Pure water, 15.0 degrees below zero.",
+            "reads": "Sanz and others 2013: in a simulation of single water molecules the critical seed 15 K below melting has a radius of 4 nm.",
+            "why": "Checks the seed’s size against a computation that does without our formula. The page comes to 3.57 nm; the 4 is rounded to one figure, and the surface’s price in that simulation is good to 10 %."
+          },
+          "hill": {
+            "title": "The hill at −8 °C: 1541 times the thermal energy",
+            "setting": "Pure water, 8.0 degrees below zero.",
+            "reads": "Wikipedia gives the hill’s height without the detour by the radius, and the heat of fusion; the surface’s price stands in Heneghan and others.",
+            "why": "Checks the hill’s height by a second way of reckoning. Exact but for rounding.",
+            "step": "Δg = 333,550 · 916.7 · 8 / 273.15 = 8.96·10⁶ J/m³. Then 16π · 0.030³ / (3 · (8.96·10⁶)²) = 5.64·10⁻¹⁸ J, divided by 3.66·10⁻²¹ J that is 1541."
+          },
+          "ice": {
+            "title": "From −8 °C: 10.1 % ice",
+            "setting": "Pure water, 8.0 degrees below zero.",
+            "reads": "Wikipedia gives the heat of fusion, 333.55 kJ/kg, and water’s heat capacity at 0 °C, 4.2176 J/(g·K).",
+            "why": "Checks the balance of heat after freezing: what is set free against what warms the water.",
+            "step": "To warm by 8 degrees a kilogram needs 4.2176 · 8 = 33.7 kJ. Divided by 333.55 kJ per kilogram of ice, that is 10.1 %."
+          }
+        }
+      },
+      "symbols": {
+        "supercooling_t": "time waited",
+        "supercooling_dT": "degrees below zero",
+        "supercooling_L": "heat set free on freezing, 333,550 J/kg",
+        "supercooling_r": "radius from which a seed grows",
+        "supercooling_dG": "height of the hill of energy",
+        "supercooling_kT": "thermal energy, 3.66·10⁻²¹ J at −8 °C",
+        "supercooling_gamma": "price of the surface between ice and water, 0.030 J/m²",
+        "supercooling_dg": "gain per volume of ice",
+        "supercooling_rho": "density of ice, 916.7 kg/m³",
+        "supercooling_x": "share that turns to ice",
+        "supercooling_c": "heat capacity of water, 4217.6 J/(kg·K)",
+        "supercooling_u": "share still liquid"
+      }
+    }
+  }
+}

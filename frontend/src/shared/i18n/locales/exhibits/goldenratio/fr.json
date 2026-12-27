@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "goldenratio": {
+      "at": {
+        "claim": "Partagez une ligne de sorte que le tout soit à la grande partie ce que la grande est à la petite : c’est le nombre d’or, environ 1,618 pour 1. Il se cacherait dans des temples, des tableaux et des coquilles. Ici, vous mesurez vous-même : une étoile à cinq branches, le Parthénon d’Athènes et des bâtons dont la longueur est tirée au sort.",
+        "try": "Choisissez deux longueurs et voyez combien de fois la petite tient dans la grande. En bas, chaque paire de l’objet est un trait. Puis réduisez la tolérance, c’est-à-dire affinez la règle, et regardez quelles réussites restent."
+      },
+      "lengths": {
+        "whole": "ligne entière",
+        "long": "grande partie jusqu’à la coupe",
+        "short": "petite partie jusqu’à la coupe",
+        "middle": "partie du milieu, entre les coupes",
+        "low_step": "largeur de la marche du bas",
+        "top_step": "largeur de la marche du haut",
+        "column": "épaisseur d’une colonne",
+        "gap": "vide entre deux colonnes",
+        "height": "hauteur : {{from}} → {{to}}",
+        "ground": "sol",
+        "step": "marche du haut",
+        "capital": "haut des colonnes",
+        "beam": "haut des poutres",
+        "apex": "pointe du fronton",
+        "stick": "bâton {{number}}"
+      },
+      "view": {
+        "beyond": "{{number}} de plus au-delà de 4"
+      },
+      "view_pentagram": "Une étoile à cinq branches avec deux longueurs marquées en couleur ; dessous, les rapports de toutes les paires sur une échelle de 1 à 4.",
+      "view_parthenon": "Un croquis de la façade du Parthénon avec deux longueurs marquées en couleur ; dessous, les rapports de toutes les paires sur une échelle de 1 à 4.",
+      "view_sticks": "Des bâtons de longueur tirée au sort côte à côte, deux en couleur ; dessous, les rapports de toutes les paires sur une échelle de 1 à 4.",
+      "view_trick": "Combien de paires tombent sur le nombre d’or quand la tolérance passe de 10 % à 0,01 % : pour l’étoile il en reste 3, pour les bâtons tirés au sort le nombre tend vers zéro. La ligne du Parthénon passe près de celle des bâtons et s’arrête à 1 %.",
+      "trick": {
+        "pentagram": "étoile, 6 paires",
+        "parthenon": "Parthénon, 91 paires",
+        "lots": "bâtons au sort, 91 paires, en moyenne",
+        "axis": "tolérance",
+        "caption": "Réussites pour le nombre d’or. Vers la gauche, la règle devient plus fine, dix fois à chaque pas de l’axe. La ligne du Parthénon s’arrête à 1 %, car ses mesures ne sont pas connues ici plus finement."
+      },
+      "play": {
+        "title": "Posez le mètre",
+        "hint": "On compare toujours la plus grande longueur à la plus petite.",
+        "thing": "On mesure",
+        "things": {
+          "pentagram": "Étoile",
+          "parthenon": "Parthénon",
+          "sticks": "Bâtons"
+        },
+        "first": "Longueur A",
+        "second": "Longueur B",
+        "tolerance": "Tolérance",
+        "tolerance_hint": "Un rapport peut s’écarter d’autant de celui qu’on cherche et compter encore comme réussite.",
+        "target": "Rapport cherché",
+        "sticks": "Nombre de bâtons",
+        "sticks_hint": "Toute longueur jusqu’à un mètre est aussi probable qu’une autre.",
+        "next": "Réussite suivante",
+        "draw": "Autres bâtons",
+        "caption": "En bas : chaque trait est une paire, la bande de couleur la tolérance, le petit triangle la paire montrée. La façade du Parthénon n’est qu’un croquis. Ses mesures sont pour la plupart arrondies au pied entier : sous 1 % de tolérance environ, les réussites n’y disent rien.",
+        "ratio_tile": "Rapport de A et B",
+        "hits_tile": "Réussites",
+        "expected_tile": "Bâtons au sort, en moyenne",
+        "status": {
+          "hits": "Réussites pour {{target}} ± {{tolerance}} % : {{hits}} sur {{pairs}} paires.",
+          "exact": "La paire montrée : {{ratio}}, à moins de 0,01 % de {{target}}.",
+          "above": "La paire montrée : {{ratio}}, soit {{off}} % au-dessus de {{target}}.",
+          "below": "La paire montrée : {{ratio}}, soit {{off}} % au-dessous de {{target}}.",
+          "counts": "Elle compte.",
+          "misses": "Elle ne compte pas."
+        }
+      },
+      "sweet": {
+        "answer": "Non, pas partout. Dans l’étoile à cinq branches, il y est vraiment : là, il se démontre, et les trois réussites restent, si fine que soit la règle. Au Parthénon aussi il y a des réussites, mais pas plus qu’on n’en attend de bâtons tirés au sort.",
+        "numbers": "De 14 longueurs du Parthénon naissent 91 paires. Avec une tolérance de 2 %, 2 d’entre elles tombent sur le nombre d’or. Si c’étaient des bâtons tirés au sort, 2,25 y tomberaient en moyenne. On en trouve donc autant là où rien n’est caché. Une règle plus fine n’aide pas ici : les colonnes et la hauteur totale sont arrondies au pied entier, et sous 1 % environ c’est l’arrondi qui décide de ce qui tombe juste. Cela ne réfute aucune intention, c’est seulement la preuve qui manque.",
+        "others": "Cherchez √3 au lieu de φ au Parthénon : à 2 %, il y a 4 réussites, plus que pour le nombre d’or. Qui ne cherche qu’un seul nombre ne s’en aperçoit pas."
+      },
+      "model": {
+        "intro": "Le nombre d’or vient d’une règle de partage. Un seul nombre en découle.",
+        "definition": "Si l’on divise la grande partie par la petite, on obtient la même chose qu’en divisant les deux ensemble par la grande. Il en découle une équation pour φ, avec une seule solution positive.",
+        "star": "Dans l’étoile à cinq branches, ce n’est pas voulu : cela découle des angles. Le pentagone régulier qui l’entoure a des côtés aussi longs que la grande partie de chaque ligne. Et le triangle fait de deux lignes et d’un côté en contient un plus petit de même forme.",
+        "cuts": "Les triangles semblables donnent la ligne du haut, donc la même règle. Et cela continue : chaque longueur sur la ligne vaut φ fois la suivante, plus petite. Ce sont les trois réussites.",
+        "hit": "Aucune mesure n’est exacte, il faut donc une tolérance. Une paire réussit si son rapport s’écarte au plus de cette part de celui qu’on cherche. George Markowsky admettait environ 2 % dans sa critique de 1992 ; cette page commence ainsi.",
+        "tape": "Au Parthénon, le résultat dépend de l’endroit où commence le mètre. La marche du haut est large de 101 pieds. Mesurée jusqu’en haut des poutres, cette largeur vaut 2,25 fois la hauteur ; jusqu’à la pointe du fronton, 1,72 fois. Si la hauteur part du sol et non de la marche du haut, c’est 1,56 fois. Quelque part dans les marches, il y a donc un départ qui donne 1,618.",
+        "disputed": "Adolf Zeising affirmait au XIXᵉ siècle que le haut des colonnes partage toute la hauteur selon le nombre d’or. Avec les mesures arrondies de cette page, cela tombe bien : 65 sur 40 pieds font 1,625. Les deux réussites à 2 % sont ce même partage, lu deux fois. Que les bâtisseurs l’aient voulu est contesté.",
+        "beauty": "Et plaît-il davantage ? Vers 1876, Gustav Fechner trouva que les rectangles proches du nombre d’or étaient choisis le plus souvent. Des expériences ultérieures se sont contredites. Dans une synthèse de 1995, Christopher Green conclut que de tels effets semblent exister, mais qu’ils sont sensibles aux méthodes négligentes.",
+        "nature": "On cite souvent aussi la coquille du nautile. Elle croît en spirale logarithmique, mais les mesures n’y confirment pas le nombre d’or. Dans les spirales de nombreuses plantes, en revanche, il est bien là.",
+        "to_sunflower": "Comment un tournesol y arrive :",
+        "to_penrose": "Un motif qui ne peut s’en passer :"
+      },
+      "computed": {
+        "lengths": "De l’étoile, seuls cinq points sur un cercle sont donnés. Les coupes et les longueurs en sont calculées ; φ n’apparaît nulle part dans le calcul. Du Parthénon, cinq hauteurs et quatre largeurs viennent de deux livres, et chaque distance entre deux hauteurs compte. La longueur des bâtons est tirée au sort.",
+        "chance": "C’est la fréquence à laquelle réussit une paire de bâtons tirés au sort. Que le grand soit plus de r fois plus long que le petit a la chance 1/r. La différence entre les valeurs aux deux bords de la tolérance est la chance de tomber entre les deux. Cette étape est déduite ici.",
+        "expected": "Entre n bâtons, il y a n(n − 1)/2 paires. En moyenne, autant réussissent, même si deux paires partagent un bâton.",
+        "numbers": "Pour φ et 2 %, une paire réussit avec une chance de 2,47 %. Avec 10 bâtons seulement, il y a 45 paires, et dans environ deux tirages sur trois, au moins une réussit. Pour 3 : 2, la chance est encore 8 % plus grande que pour φ : les petits rapports sont plus fréquents.",
+        "left_out": "Les longueurs du Parthénon ne sont ni tirées au sort ni indépendantes les unes des autres. La comparaison avec les bâtons est donc un repère, pas un test. Les sources n’arrondissent pas de la même façon, et la hauteur totale de 65 pieds vient d’une brochure sur la réplique de Nashville. Ce que voulaient les bâtisseurs, aucune mesure ne le dit."
+      },
+      "symbols": {
+        "larger": "grande partie",
+        "smaller": "petite partie",
+        "phi": "nombre d’or, 1,618…",
+        "whole": "ligne entière de l’étoile",
+        "side": "côté du pentagone autour de l’étoile",
+        "long": "grande partie de la ligne",
+        "short": "petite partie de la ligne",
+        "middle": "partie du milieu, entre les deux coupes",
+        "r": "rapport de la grande longueur à la petite",
+        "z": "rapport cherché",
+        "t": "tolérance en fraction, 0,02 pour 2 %",
+        "p": "chance qu’une paire réussisse",
+        "E": "réussites en moyenne",
+        "n": "nombre de bâtons"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "goldenratio_a": "ligne entière de l’étoile",
+        "goldenratio_b": "grande partie de la ligne",
+        "goldenratio_c": "petite partie de la ligne",
+        "goldenratio_m": "partie du milieu, entre les deux coupes",
+        "goldenratio_phi": "nombre d’or, 1,618…",
+        "goldenratio_w": "largeur de la marche du haut",
+        "goldenratio_h": "hauteur au-dessus de la marche du haut",
+        "goldenratio_H": "hauteur totale",
+        "goldenratio_s": "hauteur des trois marches, 65 − 59",
+        "goldenratio_d": "hauteur des colonnes",
+        "goldenratio_E": "réussites en moyenne",
+        "goldenratio_n": "nombre de bâtons",
+        "goldenratio_t": "tolérance en fraction"
+      },
+      "cases": {
+        "goldenratio": {
+          "cosine": {
+            "title": "Étoile : 1,618034",
+            "setting": "L’étoile, la ligne entière et sa grande partie.",
+            "reads": "Wikipédia : le nombre d’or vaut deux fois le cosinus de 36°, et chaque coupe de l’étoile partage ainsi la ligne.",
+            "why": "Vérifie les longueurs mesurées par un angle et non par φ lui-même."
+          },
+          "cuts": {
+            "title": "Trois réussites à la règle la plus fine",
+            "setting": "L’étoile avec la plus petite tolérance, 0,01 %.",
+            "reads": "Wikipédia : ligne et grande partie, grande et petite, petite et partie du milieu sont toutes dans le rapport φ.",
+            "why": "Vérifie que ces trois paires restent et qu’aucune autre ne s’y ajoute."
+          },
+          "front": {
+            "title": "Parthénon jusqu’aux poutres : 2,25",
+            "setting": "La largeur de la marche du haut et la hauteur de là jusqu’en haut des poutres.",
+            "reads": "Livio : 101 pieds 3,75 pouces sur 45 pieds 1 pouce font environ 2,25.",
+            "why": "Vérifie les mesures de la façade par un rapport calculé dans un livre, arrondi à deux décimales."
+          },
+          "gable": {
+            "title": "Parthénon jusqu’au fronton : 1,72",
+            "setting": "La même largeur, la hauteur allant cette fois jusqu’à la pointe du fronton.",
+            "reads": "Livio d’après Markowsky : avec 59 pieds de haut, c’est environ 1,72.",
+            "why": "Vérifie qu’une autre fin du mètre donne un autre rapport. Le livre arrondit à deux décimales."
+          },
+          "column": {
+            "title": "Le partage de Zeising : 1,625",
+            "setting": "Toute la hauteur, du sol à la pointe du fronton, et la partie jusqu’en haut des colonnes.",
+            "reads": "Livio : Zeising voyait toute la hauteur partagée selon le nombre d’or par le haut des colonnes. Wilson : 65 pieds en tout, des colonnes de 34 pieds.",
+            "why": "Vérifie la meilleure réussite au Parthénon.",
+            "step": "Les marches ont 65 − 59 = 6 pieds de haut. Le haut des colonnes est donc à 6 + 34 = 40 pieds, et 65/40 = 1,625."
+          },
+          "lots": {
+            "title": "Au sort : 2,25 réussites en moyenne",
+            "setting": "14 bâtons tirés au sort, tolérance de 2 %.",
+            "reads": "Wikipédia : deux grandeurs sont dans le nombre d’or si leur rapport égale celui de leur somme à la plus grande, soit φ.",
+            "why": "Vérifie combien de réussites le hasard donne à lui seul.",
+            "step": "Le plus grand de deux bâtons est plus de r fois plus long avec la chance 1/r. Entre 0,98 φ et 1,02 φ se trouvent 2,47 % des paires, et 14 bâtons font 91 paires."
+          }
+        }
+      }
+    }
+  }
+}

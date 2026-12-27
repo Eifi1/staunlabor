@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "chaosgame": {
+      "view_game": "Un poligono con i vertici colorati e i punti in cui sono caduti i salti",
+      "view_fern": "Una felce fatta di punti, ognuno del colore della regola che l’ha messo",
+      "at": {
+        "rule": "Servono carta, righello e un dado. Disegni un triangolo e un punto dove vuole. Estragga a sorte un vertice, faccia metà strada verso di esso e segni un nuovo punto. Da lì si continua.",
+        "here": "Qui salta il computer, fino a 10 000 volte. Lei sceglie i vertici, la lunghezza del salto e se si tira davvero a sorte."
+      },
+      "play": {
+        "title": "Faccia saltare il punto",
+        "hint": "Cominci con salti singoli, poi lasci correre. Provi quindi altri poligoni e i vertici a turno.",
+        "other": "Nuovo sorteggio",
+        "one": "Un salto",
+        "touch": "Le copie si toccano",
+        "sides": "Poligono",
+        "shapes": {
+          "3": "Triangolo",
+          "4": "Quadrato",
+          "5": "Pentagono",
+          "6": "Esagono"
+        },
+        "draw": "Prossimo vertice",
+        "draws": {
+          "free": "A sorte",
+          "no_repeat": "Mai due volte lo stesso",
+          "in_turn": "A turno"
+        },
+        "points": "Salti",
+        "points_hint": "Tanti punti sono segnati. Si conta quante delle piccole copie, a {{deep}} salti di profondità, sono già state colpite.",
+        "share": "Lunghezza del salto",
+        "share_hint": "Parte della strada fino al vertice percorsa da un salto. Al segno, le copie di vertici vicini si toccano appena.",
+        "caption_few": "L’anello vuoto è la partenza. Tratteggiato è il resto della strada fino all’ultimo vertice scelto. Ogni punto ha il colore del vertice verso cui è saltato.",
+        "caption": "Ogni punto ha il colore del vertice verso cui è saltato. I punti isolati nei buchi vengono dai primi salti.",
+        "hit_tile": "Piccole copie colpite, su {{all}}",
+        "covered_tile": "Area di queste copie",
+        "dimension_tile": "Dimensione",
+        "status": {
+          "start": "Il punto è al centro. Non è ancora saltato.",
+          "few": "Salti: {{n}}. Non si vede ancora nessun disegno. Due punti di partenza diversi sarebbero ormai solo al {{left}} % della loro distanza.",
+          "overlap": "Salti: {{n}}. Le {{corners}} copie ridotte della figura si sovrappongono e il disegno sfuma.",
+          "touch": "Salti: {{n}}. Compaiono {{corners}} copie ridotte dell’intera figura, che si toccano appena.",
+          "apart": "Salti: {{n}}. Le {{corners}} copie ridotte della figura sono separate: compare una polvere fine.",
+          "full": "Salti: {{n}}. Le {{corners}} copie combaciano senza buchi. Il quadrato si riempie e non c’è disegno.",
+          "no_repeat": "Salti: {{n}}. Nessun vertice esce due volte di seguito. Perciò a ogni copia manca la punta presso il proprio vertice.",
+          "in_turn": "Salti: {{n}}. Senza sorteggio non c’è disegno: il punto gira in tondo per {{corners}} posti."
+        }
+      },
+      "model": {
+        "rule": "La regola ha due parti: la sorte indica un vertice, e il punto percorre una parte fissa della strada verso di esso.",
+        "jump": "Il nuovo posto è il vecchio, spostato verso il vertice della parte r. Nel triangolo r è la metà.",
+        "start": "Da dove si comincia presto non conta più. Immagini due punti di partenza che ricevono gli stessi vertici: ogni salto accorcia la loro distanza nello stesso rapporto.",
+        "forget": "Con mezzi salti, dopo dieci salti resta meno di un millesimo della distanza. Solo i primissimi punti cadono visibilmente fuori dalla figura. Per questo molti li tralasciano.",
+        "copies": "Un salto fa all’intera figura ciò che fa a un punto: la rimpicciolisce e la spinge verso un vertice. Perciò le ultime estrazioni dicono dove si trova il punto. L’ultima indica la copia grande, la penultima quella più piccola al suo interno, e così via.",
+        "area": "Tanta area coprono le copie, a k salti di profondità. Nel triangolo ne restano ogni volta tre quarti. A cinque salti sono 243 piccoli triangoli, insieme il 23,7 % dell’area. Alla fine non ne resta nulla.",
+        "between": "Una figura senza area, eppure più di una linea: la dimensione dice quanto di più. Una linea ha 1, una superficie piena 2.",
+        "dimension": "Il triangolo di triangoli ha 1,585, il quadrato con mezzi salti 2. La formula vale finché le copie non si sovrappongono."
+      },
+      "computed": {
+        "solved": "La pagina calcola ogni salto uno per uno, 10 000 in un attimo. Le estrazioni vengono da un generatore casuale con un numero iniziale, così ogni serie si può ripetere. Nella prima, dopo 100 salti sono colpiti 85 dei 243 piccoli triangoli, dopo 1000 sono 240.",
+        "touch": "Con questa lunghezza del salto le copie di vertici vicini si toccano appena. Triangolo e quadrato sono larghi quanto il loro lato, e questo dà la metà. Per il pentagono è 0,618, per l’esagono due terzi.",
+        "ban": "Se nessun vertice può uscire due volte di seguito, ogni copia contiene una copia più piccola in meno. Così perfino il quadrato ha un disegno.",
+        "ban_dimension": "Nella formula c’è allora un vertice in meno. Con mezzi salti il quadrato arriva a 1,585, quanto il triangolo con sorteggio libero.",
+        "left_out": "Sono tralasciati i vertici con probabilità diverse, i salti oltre il vertice e altri divieti. Danno altri disegni."
+      },
+      "sweet": {
+        "answer": "Il disegno non lo fa il caso, ma la regola. Ogni salto rimpicciolisce la figura e la spinge verso un vertice. Nessun salto riporta nel grande buco al centro del triangolo, e quel buco ricompare ovunque in piccolo. Il caso si limita a riempire: prima o poi esce ogni sequenza di vertici, e così ogni piccola copia viene colpita.",
+        "turn": "Lo si vede quando i vertici vengono a turno. Allora la sequenza è sempre la stessa, e nel triangolo il punto gira per tre posti. Eppure basterebbe un elenco senza alcun caso, purché contenga tutte le sequenze brevi.",
+        "fern": "Altre regole danno altre immagini. Nel libro «Fractals Everywhere» Michael Barnsley descrisse quattro regole che rimpiccioliscono, girano e schiacciano. Si estraggono con probabilità diverse. Ne esce una felce ispirata a una vera, Asplenium adiantum-nigrum.",
+        "genes": "Invece di tirare a sorte si può far saltare un testo. Nel 1990 H. J. Jeffrey prese le quattro lettere del DNA come i quattro vertici di un quadrato. La sorte lo riempie in modo uniforme, un gene invece traccia un disegno, e ognuno è diverso.",
+        "galton_link": "Anche qui una regola mette ordine nel caso:",
+        "coastline_link": "Un’altra linea che è più di una linea:"
+      },
+      "fern": {
+        "stem": "Stelo",
+        "rest": "Resto della felce",
+        "left": "Foglia più bassa, sinistra",
+        "right": "Foglia più bassa, destra",
+        "caption": "8000 punti secondo quattro regole. Le percentuali dicono quanto spesso esce ogni regola."
+      },
+      "symbols": {
+        "x": "posto dopo n salti",
+        "next": "posto dopo il salto successivo",
+        "c": "vertice estratto a sorte",
+        "r": "lunghezza del salto come parte della strada fino al vertice",
+        "n": "numero di salti",
+        "d0": "distanza tra due punti di partenza",
+        "dn": "la loro distanza dopo n salti",
+        "N": "numero di vertici",
+        "k": "a quanti salti di profondità si conta",
+        "F": "parte dell’area del poligono",
+        "D": "dimensione della figura",
+        "touch": "lunghezza del salto alla quale le copie si toccano",
+        "w": "larghezza massima del poligono lungo un lato, in lati"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaosgame": {
+          "dimension": {
+            "title": "Dimensione del triangolo",
+            "setting": "Triangolo, mezzi salti, sorteggio libero.",
+            "reads": "Tre copie, ciascuna grande la metà.",
+            "why": "Verifica la dimensione con la letteratura: 1,585."
+          },
+          "area": {
+            "title": "Area dopo cinque passi",
+            "setting": "Triangolo, mezzi salti, sorteggio libero.",
+            "reads": "A ogni passo restano tre quarti dell’area.",
+            "why": "Verifica l’area delle piccole copie con la letteratura: 0,2373."
+          },
+          "copies": {
+            "title": "Ogni copia viene colpita",
+            "setting": "Triangolo, mezzi salti, 10 000 salti.",
+            "reads": "Numero di piccoli triangoli, a cinque salti di profondità.",
+            "why": "Verifica che il caso non tralasci nessun piccolo triangolo: sono 243.",
+            "step": "Le fonti dicono che la figura è fatta di 3 copie e che i punti la riempiono densamente. A cinque passi sono 3 · 3 · 3 · 3 · 3. Che 10 000 estrazioni ne manchino uno è praticamente escluso."
+          },
+          "pentagon": {
+            "title": "Pentagono che si tocca",
+            "setting": "Pentagono, lunghezza del salto 0,618.",
+            "reads": "Lunghezza del salto alla quale le copie si toccano.",
+            "why": "Verifica la larghezza del pentagono con un’altra formula della letteratura: 0,618."
+          },
+          "hexagon": {
+            "title": "Esagono che si tocca",
+            "setting": "Esagono, lunghezza del salto due terzi.",
+            "reads": "Lunghezza del salto alla quale le copie si toccano.",
+            "why": "Verifica la larghezza dell’esagono con un’altra formula della letteratura: 0,667."
+          },
+          "turn": {
+            "title": "Vertici a turno",
+            "setting": "Triangolo, mezzi salti, i vertici a turno.",
+            "reads": "Distanza dell’ultimo punto dal suo vertice, in lati.",
+            "why": "Verifica dove finisce il giro senza sorteggio: a 0,378 lati dal vertice.",
+            "step": "La fonte dà la metà della strada. Quando il giro si ripete, l’ultimo vertice conta quattro settimi, il penultimo due, il terzo uno. All’ultimo vertice mancano quindi due settimi e un settimo di lato, con un angolo di 60°."
+          }
+        }
+      },
+      "symbols": {
+        "chaosgame_D": "dimensione della figura",
+        "chaosgame_F": "parte dell’area del triangolo",
+        "chaosgame_M": "numero di piccoli triangoli",
+        "chaosgame_r": "lunghezza del salto alla quale le copie si toccano",
+        "chaosgame_N": "numero di vertici",
+        "chaosgame_a": "distanza dall’ultimo vertice scelto, in lati"
+      }
+    }
+  }
+}

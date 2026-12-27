@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "deathspiral": {
+      "view_circle": "A pár felülről: két kör egy tengely körül, a karok és a jég erejével",
+      "view_lean": "A pár oldalról: a súly és a kifelé húzás együtt egyetlen ferde teher",
+      "view_chart": "A karok ereje, a férfinak szükséges erő és a jég ereje, a tengely helye szerint",
+      "at": {
+        "pair": "A páros műkorcsolyában van egy figura, a halálspirál. A férfi a jégbe támasztja az egyik korcsolyája hegyét, és fogja a nő kezét. A nő közvetlenül a jég fölött kering körülötte, legalább egy teljes fordulaton át.",
+        "guess": "Csak egymás kezét fogják, és senki sem löki őket. Mi tartja őket a körön: a karok, a jég vagy mindkettő?"
+      },
+      "circle": {
+        "arms": "A karok mindkettőt {{force}} N erővel húzzák",
+        "ice": "A jég {{force}} N erővel tartja a párt",
+        "she": "Nő",
+        "he": "Férfi"
+      },
+      "lean": {
+        "axis": "tengely",
+        "parts": "a nő súlya és a kifelé húzás",
+        "load": "együtt a súlya {{load}}-szorosa, dőlés {{lean}}°"
+      },
+      "chart": {
+        "across": "a közös tömegközéppont távolsága a tengelytől, m",
+        "arms": "amit a karok tartanak, N",
+        "he": "ami a férfinak kell a körén, N",
+        "ice": "amit a jég ad, N"
+      },
+      "play": {
+        "title": "Tolja el a tengelyt",
+        "hint": "Hasonlítsa össze, mennyit tartanak a karok, és mennyit a jég. A „Szabad siklás” a tengelyt a kettejük közös tömegközéppontjába teszi.",
+        "offset": "Tömegközéppont a tengelytől",
+        "offset_hint": "Ennyire van a közös tömegközéppont a tengelytől, a nő oldalán és a behúzás előtt. A 0,40 m a forrásból való.",
+        "turn": "Forgási sebesség",
+        "turn_hint": "A behúzás előtt. 3,8 rad/s annyi, mint egy fordulat 1,65 s alatt.",
+        "closer": "Távolság a behúzás után",
+        "closer_hint": "Ennyi marad minden távolságból, ha közelebb húzzák egymást. A pár ettől magától gyorsabban forog.",
+        "apart": "Kettejük távolsága",
+        "apart_hint": "A férfi tömegközéppontjától a nőéig, a behúzás előtt. Az 1,2 m feltevés.",
+        "he_kg": "A férfi tömege",
+        "she_kg": "A nő tömege",
+        "anchored": "Hegy a jégben",
+        "free": "Szabad siklás",
+        "caption": "Felülnézet. A a tengely, S a közös tömegközéppont. A nyilak az erők egymáshoz való arányát mutatják, nem a nagyságukat. A testek csak vázlatok.",
+        "lean_caption": "Oldalnézet, mintha velük forognánk. A nyilak irányt és arányt mutatnak, nem nagyságot. Egészen közel a tengelyhez a nő kisebbre van rajzolva.",
+        "arms_tile": "Erő a karokban",
+        "arms_kg_tile": "Ennek a súlya ugyanennyi",
+        "ice_tile": "A jég vízszintes ereje",
+        "ice_share_tile": "A jég ereje a férfi súlyához képest",
+        "turn_tile": "Egy fordulat ideje",
+        "speed_tile": "A nő sebessége",
+        "work_tile": "A behúzás munkája",
+        "status": {
+          "free": "Ketten a közös tömegközéppontjuk körül forognak. A karok {{arms}} N erőt tartanak, a jégnek vízszintesen semmit sem kell tartania.",
+          "both": "A karok {{arms}} N erőt tartanak, a jég {{ice}} N erővel tartja a párt.",
+          "on_axis": "A férfi tömegközéppontja a tengelyen van.",
+          "opposite": "A férfi tömegközéppontja {{distance}} m távolságra a tengely túloldalán van, a saját lendülete is segít tartani.",
+          "her_side": "A férfi tömegközéppontja {{distance}} m távolságra a nő oldalán van, a jégnek őt is tartania kell."
+        }
+      },
+      "sweet": {
+        "answer": "A karok egyszerre tartják mindkettőt. A nőt befelé húzzák, a férfit ugyanakkora erővel a nő felé. Ha a közös tömegközéppontjuk körül forognak, mindegyiknek pontosan ez az erő kell a saját körén. Ebben a modellben a jégnek ilyenkor egyáltalán nincs mit tartania.",
+        "caption": "A kiinduló értékek párjára ható erők. Ahol a férfinak annyi kell, amennyit a karok húznak, ott a jégnek nincs dolga. Nulla alatt a nőtől elfelé mutató erő kellene neki. A szaggatott vonal a kiinduló érték.",
+        "anchor": "A halálspirálban azonban a tengely a férfi korcsolyájának hegyénél van. Ilyenkor a közös tömegközéppont maga is körön jár, és csak a jég tarthatja ott. A kiinduló értékekkel ez 751 N, a férfi súlyának 96 %-a. Ha ő a helyén marad, és a nő messzebb van, a közös tömegközéppont is kijjebb kerül, és a jégnek többet kell tartania. Ezért kell a hegynek szilárdan a jégben állnia.",
+        "closer": "A párt senkinek sem kell tovább löknie. Ha négyötödnyire húzzák be egymást, a forgásuk még gyorsul is, az eddiginek 1,56-szorosára. A karoknak viszont 1,95-ször annyit kell tartaniuk: 822 helyett 1605 N erőt, ha a távolság előtte 1,2 m volt, ami feltevés."
+      },
+      "model": {
+        "intro": "A modellben ketten két pont egy függőleges tengelyen átmenő egyenesen, mindkettő a saját tömegközéppontjában. Egyenletesen forognak.",
+        "centre_text": "Először a közös tömegközéppont. A nehezebbhez van közelebb.",
+        "centre": "Ennyire van a férfi és a nő a tengelytől. A kiinduló értékekkel 0,06 m és 1,14 m. Ha a tengely a tömegközéppontban van, R nulla, és a két távolság 0,46 m és 0,74 m.",
+        "arms_text": "Aki körön mozog, annak befelé mutató erő kell. A nőnél ez a modellben teljes egészében a karokból jön.",
+        "arms": "Ennyit tartanak a karok. A kiinduló értékekkel 822 N, ez 84 kg súlya. Ha a tengely a tömegközéppontban van, 533 N.",
+        "ice_text": "Ugyanezek a karok a férfit a nő felé húzzák. Neki magának a kis köréhez csak 71 N kell. A többit a jégnek kell tartania.",
+        "ice": "Pontosan annyi marad, amennyi a közös tömegközéppontnak kell a tengely körüli köréhez. A kiinduló értékekkel ez 751 N.",
+        "lean_text": "A nőre hat a súlya, és annak szemével, aki vele forog, egy kifelé húzó erő. A kettő együtt egyetlen ferde teher.",
+        "lean": "Ennyire dől el a teher a függőlegestől, mint kerékpárnál a kanyarban. A kiinduló értékekkel 59°, a teher pedig a nő súlyának 1,95-szorosa. Ennyire dőlhet be a forgásba.",
+        "real": "A valóságban a nő laposabban fekszik, a feje közel van a jéghez. A társa fogása viszi a súlya egy részét, és a korcsolyája éle is. Ha az él a kifelé húzás ellen is tart, a karok kevesebbet tartanak az itt számítottnál. Amit a jég összesen tart, az ugyanannyi marad.",
+        "tugofwar_link": "Hol találkozik két ember, aki a jégen kötéllel húzza magához a másikat:",
+        "platform_link": "Miért forog gyorsabban, aki a tengelyhez húzza magát:"
+      },
+      "computed": {
+        "steady": "Mindkettőjükre Newton törvénye érvényes: az erő tömeg szorozva gyorsulással, a körön pedig a gyorsulás ω² szorozva a távolsággal. Ebből kész képletek adódnak, időlépések nélkül.",
+        "closer_text": "A behúzáskor a modellben minden távolság ugyanolyan arányban csökken. A karok és a jég csak a tengelyen átmenő egyenes mentén húznak. Ezért a perdület nem változik.",
+        "closer": "A távolság négyötödénél a pár 1,56-szor olyan gyorsan forog, és minden erő 1,95-ször akkora.",
+        "work": "Ennyi munkát végeznek az izmok a behúzáskor. Négyötödig a kiinduló értékekkel ez 264 J.",
+        "sources": "A tömegek, a forgási sebesség és a 0,40 m egy, a műkorcsolya fizikájáról szóló oldalról valók, amely jellemzőnek nevezi őket. Az oldal csak a jég erejét számítja ki. Halálspirálon végzett mérést nem találtunk.",
+        "left_out": "Kimarad: a testek mérete és saját forgása, a jég és a levegő fékezése, a nő korcsolyájának éle és a karok minden felfelé húzása."
+      },
+      "symbols": {
+        "d": "a két tömegközéppont távolsága",
+        "m1": "a férfi tömege",
+        "m2": "a nő tömege",
+        "r1": "a férfi távolsága a tengelytől",
+        "r2": "a nő távolsága a tengelytől",
+        "R": "a közös tömegközéppont távolsága a tengelytől",
+        "F": "erő a karokban",
+        "omega": "forgási sebesség",
+        "FE": "a jég vízszintes ereje",
+        "alpha": "a teher dőlése a függőlegestől",
+        "g": "nehézségi gyorsulás",
+        "s": "ami minden távolságból megmarad, arányként",
+        "omegas": "forgási sebesség a behúzás előtt és után",
+        "Fs": "erő a karokban a behúzás előtt és után",
+        "W": "a behúzás munkája",
+        "J": "a pár tehetetlenségi nyomatéka a behúzás előtt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "deathspiral": {
+          "equal": {
+            "title": "Két egyforma tömegű 277,93 N erővel húzza egymást",
+            "setting": "Kétszer 55 kg, mindkettő 0,80 m távolságra a közös tömegközépponttól, egy fordulat 2,5 s alatt.",
+            "reads": "A karok mindkettőnek megadják a körön szükséges erőt.",
+            "why": "A karok erejét ellenőrzi a jég nélkül. Kézzel: 55 · 0,80 · (2π/2,5)² = 277,93 N."
+          },
+          "twins": {
+            "title": "3,125 rad/s mellett mindkettő 2,50 m/s sebességű",
+            "setting": "Kétszer 70 kg, mindkettő 0,80 m távolságra a közös tömegközépponttól.",
+            "reads": "A körön a sebesség a forgási sebesség szorozva a tengelytől mért távolsággal.",
+            "why": "A körön mért sebességet ellenőrzi. A feladat 2,50 m/s sebességet ad meg. Kézzel: 2,50/0,800 = 3,125 rad/s, ebből visszaszámolva 2,50 m/s.",
+            "step": "A forrás a sebességet adja meg, nem a forgási sebességet. Az utóbbi a sebesség és a 0,800 m távolság hányadosa, itt ez van beállítva. Az oldal ebből számolja vissza a sebességet."
+          },
+          "ice": {
+            "title": "A jég 750 N erőt tart",
+            "setting": "Az oldal kiinduló értékei: 80 kg és 50 kg, 3,8 rad/s, a közös tömegközéppont 0,40 m távolságra a tengelytől.",
+            "reads": "A jég tartja a körén a közös tömegközéppontot.",
+            "why": "A jég erejét egy számítással veti össze, nem méréssel. Kézzel: 130 · 3,8² · 0,40 = 750,88 N. A forrás 750-re kerekít, ezért 0,2 % eltérés megengedett."
+          },
+          "centre": {
+            "title": "A közös tömegközéppont 0,46 m távolságra van a férfitól",
+            "setting": "A kiinduló értékek, de a tengely a közös tömegközéppontban van.",
+            "reads": "A tömegközéppont a tömegekkel fordított arányban osztja a távolságot.",
+            "why": "Azt ellenőrzi, hol van a közös tömegközéppont. Kézzel: 1,2 · 50/130 = 0,46 m."
+          },
+          "tilt": {
+            "title": "A teher 59,18° szögben dől",
+            "setting": "Az oldal kiinduló értékei.",
+            "reads": "Minél gyorsabb és szűkebb a kör, annál ferdébb a teher.",
+            "why": "A nőre ható teher dőlését ellenőrzi. Kézzel: a távolság 1,1385 m, a sebesség 4,326 m/s, arctan(4,326²/(9,80665 · 1,1385)) = 59,18°.",
+            "step": "A forrás a kanyarban haladó kerékpárra adja meg a képletet. A két erő ugyanaz: a súly lefelé és a húzás kifelé."
+          },
+          "closer": {
+            "title": "Behúzva a karok 1605,41 N erőt tartanak",
+            "setting": "A kiinduló értékek, de a távolság 80 %-ára behúzva.",
+            "reads": "A tengelyhez közelebb a pár gyorsabban forog, és nő az erő.",
+            "why": "A behúzást ellenőrzi. Kézzel: ω′ = 3,8/0,64 = 5,9375 rad/s, majd 50 · 5,9375² · 0,8 · 1,1385 = 1605,41 N.",
+            "step": "A perdület megmarad, és a távolság négyzetével meg ω-val nő. A távolság 80 %-ánál ω-t tehát 0,64-dal kell osztani. Az erő a kör képletéből következik."
+          }
+        }
+      },
+      "symbols": {
+        "deathspiral_F": "erő a karokban",
+        "deathspiral_omega": "forgási sebesség",
+        "deathspiral_m": "mindkettőjük tömege külön-külön",
+        "deathspiral_r": "mindkettőjük távolsága a tengelytől",
+        "deathspiral_T": "egy fordulat ideje",
+        "deathspiral_v": "sebesség a körön",
+        "deathspiral_FE": "a jég ereje",
+        "deathspiral_ms": "a férfi és a nő tömege",
+        "deathspiral_R": "a közös tömegközéppont távolsága a tengelytől",
+        "deathspiral_r1": "a férfi távolsága a közös tömegközépponttól",
+        "deathspiral_d": "kettejük távolsága",
+        "deathspiral_alpha": "a teher dőlése a függőlegestől",
+        "deathspiral_g": "nehézségi gyorsulás",
+        "deathspiral_r2": "a nő távolsága a tengelytől a behúzás előtt",
+        "deathspiral_F1": "erő a karokban a behúzás után",
+        "deathspiral_m2": "a nő tömege",
+        "deathspiral_omegas": "forgási sebesség a behúzás előtt és után",
+        "deathspiral_s": "ami a távolságból megmarad, arányként"
+      }
+    }
+  }
+}

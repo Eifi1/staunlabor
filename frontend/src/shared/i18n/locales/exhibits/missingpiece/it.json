@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "missingpiece": {
+      "notes": "Do Do♯ Re Mi♭ Mi Fa Fa♯ Sol Sol♯ La Si♭ Si",
+      "at": {
+        "cough": "Se da una frase parlata si taglia un suono e al suo posto si mette un colpo di tosse, i più sentono lo stesso la parola intera. Richard Warren lo provò nel 1970: su 20 persone, 19 non si accorsero che mancava qualcosa. Qui lo si fa con una melodia, perché le note si possono contare.",
+        "try": "Accenda il suono e ascolti la melodia con silenzio e con rumore nel vuoto. Poi lasci sentire meno note vicine: a destra nel disegno vede quanto sa ancora il modello. E provi le note sorteggiate. Non tutti sentono la stessa cosa."
+      },
+      "view_tune": "Una melodia a blocchi, il tempo verso destra, l’altezza verso l’alto, con un vuoto; accanto, quanto è probabile ogni nota nel vuoto.",
+      "view_trick": "Tra quante note bisognerebbe ancora scegliere in media, per una melodia e per note sorteggiate, senza vicine, con quelle prima e con quelle dai due lati.",
+      "view": {
+        "chance": "Probabilità",
+        "percent": "{{value}}%",
+        "hole": "vuoto"
+      },
+      "trick": {
+        "none": "nessuna vicina",
+        "before": "solo quelle prima",
+        "both": "prima e dopo",
+        "axis": "note tra cui scegliere",
+        "caption": "Tra altrettante note ugualmente probabili bisognerebbe scegliere nel modello, media geometrica su tutte le note, ciascuna tolta una volta. Ogni passo sull’asse vale dieci volte tanto."
+      },
+      "play": {
+        "title": "Riempia il vuoto",
+        "hint": "Tutte le note durano uguale, perché il modello non conosce il ritmo. Il giro si ripete finché non lo ferma.",
+        "tune": "Melodia",
+        "tunes": {
+          "ode": "Inno alla gioia",
+          "twinkle": "Ah! vous dirai-je",
+          "scale": "Scala",
+          "pair": "Tre note",
+          "dice": "Note sorteggiate"
+        },
+        "filling": "Nel vuoto suona",
+        "fillings": {
+          "silence": "nulla",
+          "noise": "rumore",
+          "guess": "la supposizione"
+        },
+        "next": "Vuoto seguente",
+        "cut": "Quale nota manca",
+        "cut_hint": "Contata da sinistra.",
+        "before": "Note sentite prima",
+        "before_hint": "Suonano tante note subito prima del vuoto. Quelle pallide tacciono.",
+        "after": "Note sentite dopo",
+        "after_hint": "Suonano tante note subito dopo il vuoto. Con 0 il modello deve indovinare che cosa segue.",
+        "sound_hint": "Abbassi prima il volume: il rumore è molto più forte della melodia. Il Suo browser calcola entrambi, non viene salvato nulla.",
+        "caption": "La cornice tratteggiata è la nota che manca. A destra, alla stessa altezza, c’è la sua probabilità nel modello; la barra intensa è la supposizione migliore.",
+        "place_tile": "Posto della nota mancante",
+        "bits_tile": "Sorpresa",
+        "spare_tile": "La nota potrebbe essere più forte di tanto e restare nascosta",
+        "status": {
+          "silence": "Il silenzio tradisce il vuoto: la nota si sarebbe sentita.",
+          "noise": "Il rumore non prova nulla: nel modello avrebbe nascosto la nota.",
+          "guess": "Nel vuoto suona ora la supposizione del modello: {{guess}}.",
+          "alone": "Non si sente nessuna nota vicina.",
+          "right": "La più adatta è {{guess}}, con {{best}}%. È proprio la nota che manca.",
+          "wrong": "La più adatta è {{guess}}, con {{best}}%. Ma manca {{note}}: {{share}}%, posto {{place}}.",
+          "close": "{{guess}} e {{note}} si adattano quasi ugualmente bene, con {{best}}% ciascuna. Manca {{note}}."
+        },
+        "over_tile": "La nota supererebbe di tanto la soglia di udibilità"
+      },
+      "sweet": {
+        "answer": "Servono due cose. Il rumore copre il vuoto: nulla prova più che lì manchi qualcosa. E il contesto dice che cosa ci va. Dalle due il cervello ricava la cosa più plausibile: il suono c’era, solo nascosto.",
+        "numbers": "Il disegno mostra quanto sa il contesto. Senza vicine, nell’«Inno alla gioia» sarebbe una scelta tra 20 note. Quelle prima ne lasciano 5, quelle dai due lati 3. Quindi aiuta anche ciò che viene dopo il vuoto, benché suoni più tardi.",
+        "wrong": "Con note sorteggiate lo stesso sapere porta fuori strada: 19 senza vicine, 457 con tutte, peggio che pescare alla cieca tra le 25 note della pagina. Ciò che si completa non è sentito, ma atteso."
+      },
+      "model": {
+        "intro": "Un computer può indovinare così, se sa come sono fatte le melodie. David Temperley ha analizzato 6149 canti popolari europei e trovato tre regole: un canto resta in un ambito ristretto, procede a piccoli passi e segue una tonalità. Conta le note in semitoni; il do centrale è 60.",
+        "note": "Così probabile è una nota x dopo la nota y: vicina al centro del canto, vicina alla nota precedente e frequente nella tonalità. Per la prima nota la parte centrale cade.",
+        "note_numbers": "In maggiore la tonica è il 18,4% delle note, la quinta il 21,4%, la nota appena sopra la tonica lo 0,1%.",
+        "tune": "Una serie intera è probabile quanto tutte le sue note una dopo l’altra. Tonalità e centro non si conoscono, perciò si somma su tutte le 24 tonalità e tutti i centri. Il maggiore conta per l’88%, il minore per il 12%.",
+        "hole": "Nel vuoto il modello mette a turno ognuna delle 25 note della pagina e chiede quanto diventi probabile l’intera serie. Diviso per la somma, dà la probabilità di ogni nota: la regola di Bayes. Questo passo è derivato; Temperley chiede solo la nota seguente.",
+        "hole_numbers": "All’inizio della pagina manca il mi nell’«Inno alla gioia». Con tutte le vicine il modello gli dà il 39,2%, senza nemmeno una il 5,5%. Delle 15 note di questa melodia ne indovina 11, e quella giusta è sempre tra le tre migliori. Altre melodie gli riescono meno: in «Ah! vous dirai-je» ne indovina 3 su 14.",
+        "hidden": "La nota mancante avrebbe potuto essere più forte di tanto, e il rumore l’avrebbe ancora nascosta. Conta solo la parte del rumore che cade nel filtro dell’orecchio che ascolta la nota. La pagina calcola con più precisione, con la forma del filtro e la soglia uditiva.",
+        "hidden_numbers": "La melodia ha 55 dB, il rumore 75 dB tra 220 e 622 Hz. Il mi sta così 7,8 dB sotto ciò che il rumore nasconde. Nel silenzio starebbe 46,2 dB sopra ciò che si sente appena.",
+        "speech": "Che il rumore aiuti a capire è stato misurato con il parlato. In uno studio del 2020 con 20 adulti le frasi ammutolivano di continuo. Ogni lista aveva dieci frasi, ognuna con quattro parole chiave, un punto per ognuna ripetuta bene. Con vuoti silenziosi la media fu di 22,5 punti; con rumore dentro, da 25,8 a 32,5 secondo il livello, il massimo con il più forte, 10 dB sopra la voce. Il rumore non restituì nemmeno una parola e aiutò lo stesso.",
+        "music": "Con le note è più intricato. DeWitt e Samuel trovarono nel 1990 che in scale e accordi la tonalità rafforza il completamento. In melodie familiari e prevedibili, invece, ci si lasciava ingannare meno. Il modello dice dunque quale nota ci va, non con quanta sicurezza la si sente.",
+        "to_tone": "Quando un rumore nasconde un suono, calcolato per uno solo:",
+        "to_streams": "Come l’orecchio unisce le note in una melodia:"
+      },
+      "computed": {
+        "sums": "Nessun passo nel tempo e nessun caso, solo somme: 25 note nel vuoto, 24 tonalità, 49 centri possibili. Per ogni combinazione la serie si calcola nota per nota.",
+        "choices": "Dalla probabilità della nota mancante segue la sua sorpresa in bit. La media su tutte le note di una melodia, riscritta come quantità, è il numero di note tra cui scegliere nel disegno sopra. Può superare 25 se il modello sbaglia spesso.",
+        "sound": "Nell’altoparlante le note sono pure, senza armonici: questi starebbero sopra il rumore e la loro assenza tradirebbe il vuoto. Il rumore riempie tutta la battuta, 400 ms.",
+        "left_out": "Tralasciati: il ritmo, l’armonia, la direzione di un movimento e ogni canto che si conosce. Perciò, per la quarta nota della scala, al modello si adatta meglio il sol del fa, con 34,7 contro 19,9%, benché la serie continui semplicemente a salire. E che cosa faccia davvero il cervello non lo dice.",
+        "to_entropy": "Che cosa c’entra la sorpresa in bit con i messaggi:"
+      },
+      "symbols": {
+        "R": "probabilità di una nota dopo la precedente, in una tonalità e attorno a un centro",
+        "x": "nota, contata in semitoni",
+        "Z": "somma su tutte le note, perché le probabilità diano 1",
+        "c": "centro del canto, attorno a 68, varianza 13,2",
+        "vr": "varianza dell’ambito, 29 semitoni al quadrato",
+        "y": "nota precedente",
+        "vp": "varianza del passo, 7,2 semitoni al quadrato",
+        "K": "frequenza della nota nella tonalità",
+        "P": "probabilità di una serie di note",
+        "notes": "le note in ordine",
+        "k": "tonalità, dodici maggiori e dodici minori",
+        "p": "probabilità della nota nel vuoto",
+        "z": "ognuna delle 25 note, messa a turno",
+        "D": "distanza della nota mancante sotto la più forte nascosta",
+        "N": "livello di tutto il rumore",
+        "b": "larghezza del filtro dell’orecchio alla nota",
+        "edges": "frequenza più bassa e più alta del rumore",
+        "L": "livello della nota",
+        "S": "sorpresa",
+        "W": "note tra cui scegliere",
+        "mean": "media delle sorprese su tutte le note della melodia"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingpiece_p": "probabilità della nota nel vuoto",
+        "missingpiece_P": "probabilità di una serie di note",
+        "missingpiece_x": "nota, contata in semitoni",
+        "missingpiece_z": "ognuna delle 25 note, messa a turno",
+        "missingpiece_D": "distanza della nota mancante sotto la più forte nascosta",
+        "missingpiece_N": "livello di tutto il rumore",
+        "missingpiece_b": "larghezza del filtro dell’orecchio alla nota",
+        "missingpiece_edges": "frequenza più bassa e più alta del rumore",
+        "missingpiece_L": "livello della nota",
+        "missingpiece_S": "sorpresa",
+        "missingpiece_f": "frequenza della nota"
+      },
+      "cases": {
+        "missingpiece": {
+          "temperley": {
+            "title": "L’esempio dell’autore: 14,16%",
+            "setting": "Tre note, si♭, do e re; manca la terza, si sentono le due prima.",
+            "reads": "Temperley, 2006: dopo si♭ e do, re ha il logaritmo naturale −1,955. Il si♭ vi è scritto un’ottava più in alto; solo con il si♭ appena sotto il do, come il suo articolo del 2008 descrive il passo, si ottiene il suo valore.",
+            "why": "Verifica tutto il modello con un numero calcolato dall’autore stesso."
+          },
+          "page": {
+            "title": "La pagina all’inizio: 39,23%",
+            "setting": "«Inno alla gioia»: manca la settima nota, si sentono tutte le altre.",
+            "reads": "Temperley, 2008: la probabilità di una nota è il prodotto di ambito, vicinanza e tonalità, portato a 1; centro 68, varianze 13,2, 29 e 7,2.",
+            "why": "Verifica la probabilità della nota mancante con vicine dai due lati.",
+            "step": "Ognuna delle 25 serie si calcola per intero, per ogni tonalità e ogni centro, e si divide per la somma di tutte e 25."
+          },
+          "alone": {
+            "title": "Senza vicine: 5,52%",
+            "setting": "Manca la stessa nota e non se ne sente nessun’altra.",
+            "reads": "Temperley, 2008: la probabilità di una nota è il prodotto di ambito, vicinanza e tonalità, portato a 1; centro 68, varianze 13,2, 29 e 7,2.",
+            "why": "Verifica che cosa sa il modello prima di sentire qualcosa.",
+            "step": "Contano solo ambito e tonalità, sommati su 24 tonalità e 49 centri, poi divisi per la somma delle 25 note."
+          },
+          "dice": {
+            "title": "Sorteggiata: 9,36 bit",
+            "setting": "Note sorteggiate: manca la terza, si sentono tutte le altre.",
+            "reads": "Temperley, 2008: la probabilità di una nota è il prodotto di ambito, vicinanza e tonalità, portato a 1; centro 68, varianze 13,2, 29 e 7,2.",
+            "why": "Verifica che una nota che non si adatta al contesto sorprende molto.",
+            "step": "La probabilità si calcola come all’inizio: 0,15%. Il suo inverso è 2 elevato a 9,36."
+          },
+          "silence": {
+            "title": "Nel silenzio: −46,19 dB",
+            "setting": "La stessa melodia, nel vuoto non suona nulla.",
+            "reads": "Painter e Spanias danno la formula della soglia uditiva nel silenzio; il mi ha 329,6 Hz.",
+            "why": "Verifica che il silenzio non nasconde una nota di 55 dB: sotto zero significa che si sarebbe sentita."
+          },
+          "noise": {
+            "title": "Nel rumore: 7,78 dB",
+            "setting": "La pagina all’inizio, rumore nel vuoto.",
+            "reads": "Il limite è un rapporto fisso con il rumore nel filtro, 0,4 secondo Scharf; il filtro è largo 24,7 · (4,37 · f + 1) Hz, f in kHz.",
+            "why": "Verifica che il rumore avrebbe nascosto la nota mancante.",
+            "step": "75 dB distribuiti su 402 Hz sono 48,95 dB per hertz. Il filtro di 60,3 Hz aggiunge 17,80 dB, il rapporto 0,4 toglie 3,98 dB. Da ciò si tolgono i 55 dB della nota."
+          }
+        }
+      }
+    }
+  }
+}

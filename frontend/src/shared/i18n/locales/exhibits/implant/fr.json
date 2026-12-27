@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "implant": {
+      "at": {
+        "wires": "Un implant cochléaire peut aider des personnes sourdes ou très malentendantes. Il ne rend pas le son plus fort, il contourne les parties abîmées de l’oreille : un processeur découpe le son en canaux, et de petites électrodes dans l’oreille interne s’en servent pour stimuler directement le nerf auditif. Il ne rétablit pas l’audition normale.",
+        "try": "Envoyez un air par 4 canaux, puis par 20, et ensuite cinq voyelles chantées. Activez le son et comparez avec l’original. Qu’est-ce qui passe, qu’est-ce qui se perd ?"
+      },
+      "view_channels": "Un tour, le temps vers la droite, la hauteur vers le haut : le son en lignes et les canaux où il tombe en surfaces.",
+      "view_levels": "Un instant : les sons partiels en traits et la force de chaque canal en barres, les graves à gauche, les aigus à droite.",
+      "view_trick": "Ce qui reste des voyelles et des pas de la mélodie, de 1 à 32 canaux.",
+      "view": {
+        "in": "ce qui entre : les sons partiels",
+        "out": "ce qui sort : la force de chaque canal",
+        "vowel": "Voyelle « {{vowel}} »",
+        "note": "Note {{note}} sur {{notes}}"
+      },
+      "levels_caption": "Du motif des traits, il ne reste qu’un nombre par canal : la hauteur de la barre. Où se trouvaient les traits dans la barre, le nerf ne l’apprend pas.",
+      "trick": {
+        "axis": "Nombre de canaux",
+        "vowels": "voyelles bien reconnues",
+        "tune": "pas de la mélodie qui restent",
+        "caption": "Dans le modèle, en moyenne sur 12 tonalités de l’air et 11 hauteurs de voix."
+      },
+      "play": {
+        "title": "Envoyez des sons par les canaux",
+        "hint": "Le tour se répète sans fin jusqu’à ce que vous l’arrêtiez.",
+        "sound": "Ce qui entre",
+        "sounds": {
+          "tune": "Air",
+          "vowels": "Voyelles"
+        },
+        "heard": "Ce que vous entendez",
+        "heards": {
+          "original": "Original",
+          "tones": "Canaux en sons purs",
+          "noise": "Canaux en bruit"
+        },
+        "take": "{{channels}} canaux",
+        "channels": "Nombre de canaux",
+        "channels_hint": "Tous de même longueur dans l’oreille interne, ensemble de 100 à 8000 Hz. Les repères sont à 4 et 20.",
+        "note_hz": "Première note de l’air",
+        "note_hz_hint": "Sifflée, donc en sons purs. Au début, c’est le do situé sur un piano trois demi-tons au-dessus du la de 440 Hz.",
+        "voice_hz": "Hauteur de la voix",
+        "voice_hz_hint": "La hauteur à laquelle les voyelles sont chantées. Au début, 120 Hz.",
+        "sound_hint": "Baissez d’abord le volume. Votre navigateur calcule les sons. C’est une simulation pour des oreilles saines, comme la recherche l’utilise ; ce que l’on entend avec un implant, cette page ne peut pas le montrer. Rien n’est enregistré.",
+        "caption": "Plus la couleur est soutenue, plus le canal est fort. Les notes d’un même canal sortent pareilles. Ce qui est à plus de 50 dB sous le son entier n’est pas dessiné.",
+        "vowels_tile": "Voyelles reconnues, sur {{of}}",
+        "changes_tile": "Pas de la mélodie qui restent, sur {{of}}",
+        "off_tile": "Écart maximal d’une note, en demi-tons",
+        "wide_tile": "Un canal dans l’oreille interne",
+        "status": {
+          "tune_none": "Toutes les notes de l’air tombent dans le même canal. La mélodie a disparu, le rythme reste.",
+          "tune_some": "Pas de la mélodie qui restent : {{kept}} sur {{changes}}. Pour les autres, les deux notes tombent dans le même canal et sortent pareilles.",
+          "tune_all": "Les {{changes}} pas restent tous : deux notes voisines tombent toujours dans des canaux différents.",
+          "vowels_one": "Un seul canal : toutes les voyelles sortent pareilles.",
+          "vowels_all": "Dans le modèle, les cinq voyelles se distinguent encore : chacune remplit les canaux autrement.",
+          "vowels_some": "Voyelles que le modèle reconnaît bien : {{right}} sur 5. Il confond les autres."
+        }
+      },
+      "sweet": {
+        "answer": "Il dit seulement au nerf auditif quelle est la force du son, à l’instant, dans chaque zone de hauteurs. Quels sons se trouvent dans la zone, il ne le dit pas. Pour une voyelle, cela suffit : c’est un motif grossier de zones fortes et faibles. Une mélodie tient justement à ce qui se perd.",
+        "numbers": "Dans le modèle, 4 canaux permettent de reconnaître 96 % des voyelles, mais il ne reste que 12 % des pas de la mélodie. Avec 20 canaux, ce sont toutes les voyelles et 62 % des pas ; avec 32 canaux, 86 %.",
+        "people": "Chez les humains, on trouve la même chose, avec d’autres chiffres : dans une expérience, la parole se comprenait bien avec trois canaux déjà (Shannon et autres, 1995). Pour reconnaître des mélodies connues sans leur rythme, il fallait jusqu’à 32 canaux à des personnes à l’audition normale (Kong et autres, 2004)."
+      },
+      "model": {
+        "intro": "Le processeur travaille comme un vocodeur : il découpe le son en canaux, mesure la force dans chacun et jette l’onde fine.",
+        "bands": "Voici où se trouvent les limites des canaux : des morceaux égaux de l’oreille interne, traduits en hauteurs avec la carte de Greenwood.",
+        "bands_numbers": "Avec 4 canaux, chaque morceau mesure 6,3 mm ; avec 20, 1,3 mm. Dans une oreille saine, une trentaine de ses propres filtres tiendraient côte à côte dans cette zone. Les vrais processeurs ont leurs propres tables ; les morceaux égaux sont un choix de cette page.",
+        "strength": "La force d’un canal est la moyenne quadratique de ce qu’il laisse passer. Pour un son régulier, c’est une somme sur les sons partiels du canal.",
+        "lost": "La formule ne connaît que la taille des sons partiels, pas leur place dans le canal. C’est pourquoi deux notes d’un même canal sonnent ensuite pareil. Les vrais implants transmettent encore un reste : si la force oscille au rythme de la voix, on peut en deviner la hauteur, le plus souvent jusqu’à 300 ou 500 Hz.",
+        "output": "Voici comment la page rend les canaux audibles : pour chacun, un son fixe en son milieu, aussi fort que mesuré. En bruit, de nombreux sons au hasard dans le canal le remplacent.",
+        "studies": "Si l’on donne à l’enveloppe d’un son l’onde fine d’un autre, l’enveloppe décide des mots que l’on comprend et l’onde fine de la hauteur que l’on entend (Smith, Delgutte et Oxenham, 2002). L’implant transmet surtout l’enveloppe. Et les personnes implantées reconnaissaient les mélodies principalement au rythme (Kong et autres, 2004).",
+        "nerve": "Plus de fils n’aident pas sans limite. Les implants décrits dans une synthèse de 2008 ont de 12 à 22 électrodes. Mais dans une expérience de 2001, leurs porteurs ne comprenaient de mieux en mieux la parole que jusqu’à sept ou huit électrodes environ ; les personnes à l’audition normale progressaient dans la simulation jusqu’à au moins 20 canaux (Friesen et autres). Dans le modèle, chaque canal est indépendant ; dans l’oreille, le courant d’une électrode atteint aussi les voisines.",
+        "to_cochlea": "Pourquoi chaque hauteur a sa place dans l’oreille interne :",
+        "to_vowels": "Comment un bourdonnement devient cinq voyelles :"
+      },
+      "computed": {
+        "closed": "Des formules fermées, sans pas de temps. Si une voyelle reste reconnaissable, c’est une comparaison avec les cinq motifs connus qui en décide :",
+        "compare": "Pour chaque voyelle connue v, la page mesure en décibels de combien chaque canal s’écarte du motif de cette voyelle. Si tous s’écartent autant, le son est seulement plus fort ou plus faible. La voyelle à la plus petite dispersion l’emporte.",
+        "listener": "Cet auditeur est une calculatrice : il connaît les motifs exactement, n’entend aucun bruit de fond et utilise même des canaux très faibles. Il montre ce que les canaux contiennent encore, pas ce qu’une personne comprend. Pour une voix de 120 Hz, deux canaux lui suffisent.",
+        "sound": "L’air et les voyelles sont calculés : l’air avec des sons purs, les voyelles avec les sons partiels d’une voix dans les formes de gorge que Story a mesurées par résonance magnétique. Toutes les notes et voyelles ont la même force.",
+        "left_out": "Laissés de côté : les consonnes et tout ce qui change vite dans le son ; la compression des intensités dans la plage étroite du nerf ; le fait que certains appareils n’envoient à chaque instant que les canaux les plus forts ; le fait qu’une électrode à 25 mm de profondeur dans l’oreille interne n’est qu’à la place d’environ 513 Hz, si bien que tout arrive plus aigu ; et le fait qu’il faut apprendre à entendre avec un implant."
+      },
+      "symbols": {
+        "f": "limite numéro i entre les canaux, de 0 à N",
+        "x": "sa place dans l’oreille interne, en part de sa longueur de 35 mm, depuis l’extrémité intérieure ; x₀ correspond à 100 Hz, x_N à 8000 Hz",
+        "N": "nombre de canaux",
+        "E": "force dans le canal i",
+        "s": "son dans le canal i",
+        "T": "durée sur laquelle on fait la moyenne",
+        "a": "amplitude du son partiel h, pour tous les sons partiels du canal i",
+        "y": "son qui sort",
+        "m": "hauteur au milieu du canal i",
+        "t": "temps",
+        "D": "dispersion des écarts à la voyelle v",
+        "d": "écart dans le canal i",
+        "mean": "moyenne de tous les écarts",
+        "V": "puissance que la voyelle connue v apporterait au canal i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "implant": {
+          "wide": {
+            "title": "Un canal sur quatre : 6,337 mm",
+            "setting": "4 canaux.",
+            "reads": "La carte de Greenwood pour l’être humain, 35 mm de long, des sons de 100 à 8000 Hz.",
+            "why": "Vérifie que les canaux sont des morceaux égaux de l’oreille interne.",
+            "step": "La carte à l’envers : 100 Hz se trouve à 0,0817 de la longueur, 8000 Hz à 0,8059. La distance fois 35 mm, divisée par 4."
+          },
+          "ear": {
+            "title": "Les filtres de l’oreille saine : 29,92",
+            "setting": "La zone du processeur, de 100 à 8000 Hz.",
+            "reads": "L’échelle compte les filtres de l’oreille sous une hauteur : 21,4 · log₁₀(1 + 4,37 · f), f en kHz.",
+            "why": "Vérifie combien de filtres l’oreille saine a dans la même zone. La source arrondit 21,33 à 21,4 ; la page s’en écarte donc de 0,3 %."
+          },
+          "sixth": {
+            "title": "La note la plus haute de l’air : 880 Hz",
+            "setting": "L’air commence au do au-dessus du la de 440 Hz.",
+            "reads": "Au piano, le sixième la a 880 Hz ; l’air monte du do au la.",
+            "why": "Vérifie les hauteurs de l’air."
+          },
+          "changes": {
+            "title": "20 canaux : 5 pas sur 7",
+            "setting": "L’air à partir de 523,3 Hz, 20 canaux.",
+            "reads": "Les notes de l’air, sans répétitions : do sol la sol fa mi ré do.",
+            "why": "Vérifie quels pas de la mélodie restent.",
+            "step": "Pour chaque note, on compte les limites de canaux situées dessous : 5, 7, 8, 7, 7, 6, 6, 5. Deux fois, le même nombre se suit, pour sol–fa et mi–ré. Il reste 5 changements."
+          },
+          "off": {
+            "title": "Écart : 6,63 demi-tons",
+            "setting": "L’air à partir de 523,3 Hz, 4 canaux.",
+            "reads": "La carte de Greenwood ; douze demi-tons font un doublement.",
+            "why": "Vérifie à quelle distance le son du canal est du son sifflé.",
+            "step": "Le deuxième de quatre canaux a son milieu à 767,4 Hz. C’est 1,466 fois la première note, donc 6,63 demi-tons de plus. Les autres notes sont plus proches."
+          },
+          "power": {
+            "title": "Voyelle « a », deuxième canal : 0,899",
+            "setting": "Voyelles à 120 Hz, 4 canaux.",
+            "reads": "Le processeur filtre le son et prend l’enveloppe ; selon Parseval, le carré moyen est la somme sur les sons partiels.",
+            "why": "Vérifie la force d’un canal sur le son lui-même.",
+            "step": "L’onde du « a » est calculée en 400 points d’une période, une fois entière, une fois avec les seuls sons partiels de 444 à 1269 Hz. Le rapport des carrés moyens est 0,899."
+          }
+        }
+      },
+      "symbols": {
+        "implant_x": "place dans l’oreille interne, en part de la longueur depuis l’extrémité intérieure",
+        "implant_f": "hauteur",
+        "implant_Delta": "longueur d’un canal",
+        "implant_n": "nombre de filtres côte à côte",
+        "implant_k": "numéro du canal, compté à partir de 0, pour les notes de l’air",
+        "implant_delta": "distance en demi-tons",
+        "implant_p": "part de la puissance dans le deuxième canal",
+        "implant_s2": "son dans le deuxième canal",
+        "implant_s": "son entier",
+        "implant_T": "durée d’une période"
+      }
+    }
+  }
+}

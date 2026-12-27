@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "tidalpower": {
+      "view_scene": "Ein Damm im Schnitt, links das Meer, rechts das Becken, im Damm oben ein Tor und unten eine Turbine",
+      "view_course": "Eine Tide von Hochwasser zu Hochwasser: die Wasserstände von Meer und Becken und die Leistung",
+      "view_waits": "Der Strom aus einer Ebbe, aufgetragen über der Wartezeit, für zwei verschieden hohe Tiden",
+      "view": {
+        "since": "{{hours}} h nach Hochwasser",
+        "sea": "Meer",
+        "basin": "Becken"
+      },
+      "chart": {
+        "sea": "Meer (m)",
+        "basin": "Becken (m)",
+        "power": "Leistung (MW)",
+        "hours": "Stunden nach Hochwasser",
+        "tide": "Tidenhub {{range}} m",
+        "given": "Strom aus einer Ebbe (MWh)",
+        "along": "Wartezeit nach Hochwasser (h)"
+      },
+      "at": {
+        "dam": "Ein Damm sperrt eine Meeresbucht ab. Die Flut füllt die Bucht durch offene Tore. Bei Hochwasser schliessen sich die Tore, und draussen sinkt das Meer. Drinnen bleibt das Wasser hoch, bis man es durch Turbinen hinauslässt. Das Vorbild steht seit 1966 an der Rance in der Bretagne: 24 Turbinen, zusammen 240 MW.",
+        "page": "Auf dieser Seite öffnen Sie die Turbinen selbst. Wann ist der beste Moment?"
+      },
+      "play": {
+        "title": "Den richtigen Moment abwarten",
+        "hint": "Starten Sie bei Hochwasser. Sobald alles zu ist, können Sie die Turbinen von Hand öffnen, sonst öffnen sie nach der eingestellten Wartezeit.",
+        "caption": "Die Höhen von Meer und Becken stimmen im Massstab, alles andere ist schematisch. Eine Tide dauert hier 24 Sekunden statt 12 Stunden und 25 Minuten.",
+        "course_caption": "Eine Tide mit der eingestellten Wartezeit. Die Höhen zählen ab der Mitte zwischen Hoch- und Niedrigwasser, der senkrechte Strich zeigt den Moment im Bild darüber.",
+        "open": "Jetzt öffnen",
+        "wait": "Wartezeit nach Hochwasser",
+        "wait_hint": "So lange bleiben die Turbinen zu.",
+        "range": "Tidenhub",
+        "range_hint": "So viel höher steht das Meer bei Hochwasser als bei Niedrigwasser. An der Rance sind es im Mittel 8 m, höchstens 13.5 m.",
+        "area": "Fläche des Beckens",
+        "area_hint": "Das Becken an der Rance misst voll 22 km² und wird nach unten enger. Ein Becken mit senkrechten Wänden fasst bei 13.6 km² gleich viel.",
+        "turbines": "Turbinen",
+        "turbines_hint": "Jede leistet höchstens 10 MW. Mehr Turbinen leeren das Becken schneller, dann lohnt sich längeres Warten.",
+        "tide": "Strom aus einer Ebbe",
+        "share": "Anteil am Möglichen",
+        "best": "Beste Wartezeit",
+        "best_tide": "Strom bei bester Wartezeit",
+        "opened": "Fallhöhe beim Öffnen",
+        "ran": "Turbinen laufen",
+        "mean": "Mittlere Leistung",
+        "year": "Im Jahr bei solchen Tiden",
+        "status": {
+          "top": "Es ist Hochwasser. Die Tore bleiben offen, bis das Meer unter das Becken sinkt.",
+          "hold": "Alles ist zu, das Meer sinkt. Es steht {{head}} m tiefer als das Becken.",
+          "run": "Das Wasser fällt {{head}} m tief durch die Turbinen: {{power}} MW.",
+          "fill": "Die Flut füllt das Becken. Die letzte Ebbe gab {{given}} MWh Strom."
+        }
+      },
+      "model": {
+        "intro": "Wasser, das hoch steht, kann im Fallen Arbeit leisten. Ein Gezeitenkraftwerk hält das Hochwasser fest, bis das Meer daneben tief genug steht.",
+        "energy": "So viel Energie gäbe ein volles Becken, das bei Niedrigwasser auf einen Schlag leerliefe. Der Tidenhub zählt doppelt: Er bestimmt, wie viel Wasser fällt und wie tief. Beim Leeren schrumpft die Fallhöhe, im Mittel auf die Hälfte, daher der Faktor ½. Mit den Werten vom Anfang der Seite sind es 1216 MWh.",
+        "power": "Die Leistung ist Wasser pro Sekunde mal Fallhöhe. Darum braucht es beides zugleich: viel Wasser und einen Höhenunterschied. Ein Zehntel geht im Modell verloren.",
+        "turbines": "Wie durch jede Öffnung strömt mit mehr Fallhöhe mehr Wasser. Ab 4.0 m gibt jede Turbine ihre 10 MW. Steht das Wasser noch höher, lässt man weniger durch, und die Leistung bleibt gleich.",
+        "basin": "Was durch die Turbinen fliesst, fehlt im Becken: Sein Wasserstand sinkt. Je grösser das Becken, desto langsamer."
+      },
+      "computed": {
+        "steps": "Der Computer teilt eine Tide in 720 Schritte zu 62 s. In jedem Schritt vergleicht er Meer und Becken, lässt das Wasser fliessen und zählt den Strom zusammen. Er rechnet so viele Tiden durch, bis jede der vorigen gleicht.",
+        "sea": "Das Meer hebt und senkt sich im Modell als Kosinus, im Takt des Mondes: alle 12 h 25 min ein Hochwasser.",
+        "filling": "Steht das Meer höher, ist H negativ, und das Wasser strömt durch die Tore und die offenen Turbinen herein. Dabei entsteht im Modell kein Strom.",
+        "rance": "Turbinen, Tore und Beckeninhalt sind die der Rance. Mit 3 h Wartezeit gibt das Modell 539 GWh im Jahr, die wirkliche Anlage rund 500 GWh. Mit der im Modell besten Wartezeit von 3.7 h wären es 608 GWh, deutlich zu viel. So nah liegt es also zum Teil aus Glück, denn das Modell lässt manches weg, was mehr, und manches, was weniger Strom gibt.",
+        "left_out": "Nicht gerechnet sind: das Turbinieren bei Flut und das Pumpen, die es an der Rance gibt; Spring- und Nipptiden; der Fluss; der Stillstand für Reparaturen; dass wirkliche Turbinen bei kleiner Fallhöhe schlechter arbeiten und vorher abstellen; und dass der Damm die Gezeiten draussen verändern kann."
+      },
+      "sweet": {
+        "answer": "Das Geheimnis ist die Geduld. Wer gleich bei Hochwasser öffnet, lässt das Wasser mit wenig Fallhöhe davonlaufen, im Modell nie mehr als 2.7 m: 454 MWh. Wer sechs Stunden wartet, hat fast 8 m Fallhöhe, aber die Flut kommt zurück, bevor das Becken leer ist: 616 MWh. Dazwischen liegt das Beste: in diesem Modell 3.7 h und 862 MWh.",
+        "caption": "Ein Becken, zwei Tiden. Der Punkt zeigt die beste Wartezeit.",
+        "square": "Beim halben Tidenhub steckt nur ein Viertel der Energie im Becken, 304 statt 1216 MWh. Darum eignen sich vor allem Küsten, an denen das Meer weit steigt und fällt. Bei 4 m wartet man besser länger, 5.0 h: Wenig Wasser ist schnell draussen, und jeder Meter Fallhöhe zählt.",
+        "clock": "Pünktlich ist dieser Strom, aber nicht nach unserer Uhr: Er kommt mit jeder Ebbe, zweimal in gut einem Tag, und jeden Tag rund 50 Minuten später. Dazwischen liefert ein einzelnes Becken nichts.",
+        "real": "Das Kraftwerk an der Rance kann mehr: Es läuft auch bei Flut, und es pumpt zeitweise Wasser ins Becken, das später tiefer fällt, als es gehoben wurde. Umsonst ist der Strom trotzdem nicht: Hinter dem Damm lagert sich Schlamm ab, und Sandaale und Schollen sind verschwunden, Wolfsbarsche und Tintenfische dagegen zurückgekehrt.",
+        "tides": "Warum das Meer zweimal am Tag steigt:",
+        "fundy": "Warum es mancherorts so hoch steigt:",
+        "reservoir": "Wie man Strom aufhebt, bis man ihn braucht:"
+      },
+      "symbols": {
+        "W": "Energie des vollen Beckens",
+        "rho": "Dichte von Meerwasser, 1025 kg/m³",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "A": "Fläche des Beckens",
+        "R": "Tidenhub",
+        "H": "Fallhöhe: Becken minus Meer",
+        "t": "Zeit nach Hochwasser",
+        "T": "Zeit von Hochwasser zu Hochwasser, 12.42 h",
+        "P": "Leistung",
+        "eta": "Anteil, der zu Strom wird, 0.9",
+        "Q": "Wasser, das pro Sekunde hinausfliesst",
+        "Q0": "grösster Durchfluss aller Turbinen, 275 m³/s je Turbine",
+        "H0": "Fallhöhe, ab der die Turbinen voll arbeiten, 4.0 m",
+        "z": "Wasserstand im Becken",
+        "zsea": "Meeresspiegel über der Mitte der Tide",
+        "k": "Durchfluss der Tore bei 1 m Unterschied, 4293 m³/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tidalpower": {
+          "basin": {
+            "title": "Becken von 9 km²: 4.5 Billionen Joule",
+            "setting": "Tidenhub 10 m, Becken 9 km².",
+            "reads": "Die Energie des vollen Beckens, bei Niedrigwasser geleert.",
+            "why": "Prüft die Formel an einem durchgerechneten Beispiel. Die Quelle rundet auf zwei Stellen."
+          },
+          "pool": {
+            "title": "Gezeitenteich: 1.8 Watt pro Quadratmeter",
+            "setting": "Tidenhub 4 m, verlustfrei, nur bei Ebbe.",
+            "reads": "Die Energie des vollen Beckens, verteilt auf Fläche und Dauer einer Tide.",
+            "why": "Eine zweite, unabhängige Herleitung. Ein Physiker kommt auf 3.6 W/m² bei Ebbe und Flut zusammen, auf die Hälfte bei Ebbe allein. Er rechnet mit Süsswasser und Tiden von 12 h."
+          },
+          "year": {
+            "title": "Ein Jahr an der Rance: 500 GWh",
+            "setting": "Die Werte vom Anfang der Seite.",
+            "reads": "Der Strom eines Jahres mit lauter gleichen Tiden.",
+            "why": "Vergleicht das ganze Modell mit einem wirklichen Kraftwerk. Es gibt 539 GWh, 8 % mehr. Mit der im Modell besten Wartezeit von 3.7 h wären es 608 GWh, 22 % zu viel. Zum Teil ist die Nähe also Glück: Das Modell pumpt nicht, läuft nur bei Ebbe, steht aber auch nie still."
+          },
+          "ebb": {
+            "title": "Eine Bucht in Australien: 61 % bei Ebbe",
+            "setting": "Tidenhub 6.71 m, 4 h Wartezeit, 24 Turbinen auf 6.5 km².",
+            "reads": "Der Strom als Anteil an der Energie des vollen Beckens.",
+            "why": "Vergleicht mit einer Studie, die ein ganzes Jahr wirklicher Tiden durchrechnet. Sie findet 30.37 % der Energie von Ebbe und Flut zusammen, auf die Ebbe allein gerechnet also 61 %. Das Modell gibt 71 %: Seine Turbinen sind andere, und seine Tiden bleiben immer gleich."
+          },
+          "head": {
+            "title": "Nach drei Stunden: 3.79 m Fallhöhe",
+            "setting": "Tidenhub 8 m, 3 h Wartezeit.",
+            "reads": "Der Höhenunterschied, wenn die Turbinen öffnen.",
+            "why": "Prüft Meer und Wartezeit für sich. Die Tore schliessen im Modell 6 Minuten nach Hochwasser, wenige Millimeter tiefer.",
+            "step": "Die Quelle gibt die Dauer der Tide. Fällt das Meer als Kosinus und bleibt das Becken auf Hochwasser, so ist die Fallhöhe der halbe Tidenhub mal eins minus Kosinus."
+          }
+        }
+      },
+      "symbols": {
+        "tidalpower_W": "Energie des vollen Beckens",
+        "tidalpower_rho": "Dichte von Meerwasser, 1025 kg/m³",
+        "tidalpower_g": "Fallbeschleunigung, 9.81 m/s²",
+        "tidalpower_A": "Fläche des Beckens",
+        "tidalpower_R": "Tidenhub",
+        "tidalpower_H": "Fallhöhe: Becken minus Meer",
+        "tidalpower_t": "Zeit nach Hochwasser",
+        "tidalpower_T": "Zeit von Hochwasser zu Hochwasser, 12.42 h",
+        "tidalpower_p": "mittlere Leistung pro Quadratmeter Becken",
+        "tidalpower_E": "Strom aus einer Ebbe",
+        "tidalpower_Ea": "Strom eines Jahres",
+        "tidalpower_Ta": "ein Jahr, 8766 h",
+        "tidalpower_s": "Anteil am Möglichen"
+      }
+    }
+  }
+}

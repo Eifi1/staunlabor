@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pitchfinder": {
+      "notes": "C Cisz D Disz E F Fisz G Gisz A Aisz H",
+      "view": "A hang, eltolt másolata és a hangológép kijelzője",
+      "view_match": "Mennyire illik a másolat az egyes eltolásoknál",
+      "view_trick": "Jó és rossz válaszok aszerint, mi számít elég jónak",
+      "at": {
+        "numbers": "Megszólal egy gitárhúr, és a hangológép kiírja a hangot. Zenei hallása nincs. Csak egy hosszú számsora van, itt másodpercenként 22 050 szám: mekkora volt a hang kitérése most, és mekkora egy pillanattal később.",
+        "shift": "Itt 25 ezredmásodpercet lát belőle, és rajta egy másolatot. Tolja el a másolatot, amíg illik a hangra. Akkor megtalálta egy rezgés idejét, vagy kettőét."
+      },
+      "play": {
+        "title": "Tolja, amíg illik",
+        "hint": "Tolja a másolatot az első csúszkával, és hasonlítsa össze azzal, amit a hangológép talál.",
+        "snap": "Illesztés",
+        "fresh": "Új zaj",
+        "string": "Húr",
+        "sound": "Hangzás",
+        "sound_pure": "Tiszta hang",
+        "sound_full": "Sok részhang",
+        "sound_octave": "Erős oktáv",
+        "sound_missing": "Alaphang nélkül",
+        "sound_hint": "A húr folyamatos hangként, a zaj nélkül.",
+        "shift": "Eltolás",
+        "cents": "A húr elhangolása",
+        "cents_hint": "100 cent egy félhang.",
+        "hiss": "Zaj",
+        "hiss_hint": "Átlagos erőssége a hanghoz képest.",
+        "enough": "Elég jó ettől",
+        "enough_hint": "A hangológép az első olyan csúcsot veszi, amely eléri a legmagasabbnak ezt a hányadát.",
+        "hand_match": "Az Ön másolata illik",
+        "hand_hz": "Az Ön eltolásához tartozó hang",
+        "found_hz": "A hangológép ezt hallja",
+        "whole": "Csak egész mintákkal",
+        "caption": "Szürke a hang, színes a másolata, az Ön eltolásával balra húzva. Fölötte a hangológép azt mutatja, amit maga talál: a hangot, a frekvenciát és a hangtól való távolságot centben. A szám az oktávot jelöli, az A4 440 Hz.",
+        "match_caption": "Mennyire illik a másolat: a 100 % tökéletes, 0-nál semmi közös nincs bennük, alatta inkább fejjel lefelé áll. Körök: a csúcsok. Szaggatott: az elég jó határa. Gyűrűben: a csúcs, amelyet a hangológép választ. Színes pont: az Ön eltolása.",
+        "status": {
+          "right": "A hangológép ezt mutatja: {{note}}, {{cents}} cent. Valóban ez a húr szól, {{truth}} centre hangolva. A másolat először {{ms}} ms után illik elég jól: {{match}} %.",
+          "edge": "A hangológép fél félhangnál kevesebbet téved, de most a szomszédos hang van közelebb: ezt mutatja: {{note}}, {{cents}} cent, e helyett: {{played}}, {{truth}} cent.",
+          "pushed": "A zaj arrébb tolta a csúcsot: a hangológép ezt mutatja: {{note}}, {{cents}} cent; a megszólaltatott hang: {{played}}, {{truth}} cent.",
+          "high": "Túl magas. A másolat már {{ms}} ms után {{match}} %-ban illik, és ez a hangológépnek elég jó. Ezt mutatja: {{note}}, e helyett: {{played}}.",
+          "low": "Túl mély. A hangológép csak a {{ms}} ms utáni csúcsot veszi: ez {{periods}} rezgés egy helyett. Ezt mutatja: {{note}}, e helyett: {{played}}."
+        }
+      },
+      "model": {
+        "intro": "A zenei hang ismétlődő rezgés. Aki tudja, mennyi idő után ismétlődik, ismeri a magasságát. Az oldal hangológépe minden időt végigpróbál: a hang egy darabját ráteszi arra, amelyik kicsit később kezdődik, és megméri, mennyire hasonlítanak.",
+        "match": "Az n egyezés: a két darabot pontonként összeszorozzuk és összeadjuk, majd elosztjuk azzal, ami teljes egyenlőségnél jönne ki. Értéke 1, ha minden illik, és −1, ha az egyik darab a másik fejjel lefelé.",
+        "again": "Két rezgés után a másolat ugyanolyan jól illik, mint egy után, és három után is. Hogy melyik csúcs a legmagasabb, azt olyan véletlenek döntik el, mint a zaj. A hangológép ezért nem a legmagasabbat veszi, hanem az elsőt, amely elég magas.",
+        "choice": "A legmagasabb csúcs legalább k hányadát elérő csúcsok közül a legkisebb eltolású számít.",
+        "half": "Túl szerény sem lehet. Az „Erős oktáv” hangzásban a második részhang négyszer olyan erős, mint az alaphang. A másolat már fél rezgés után 85 %-ban illik, és aki ezzel beéri, az eggyel magasabb oktávot hallja.",
+        "pitch": "A hangmagasság: az egy másodpercre jutó minták száma osztva az egy rezgésre jutókéval.",
+        "keys": "Hogy ez melyik hang, azt az egyenletes temperálás mondja meg: a zongorán billentyűről billentyűre ugyanannyiszorosára nő a frekvencia, és tizenkét billentyű megkétszerezi. A hangológép a legközelebbi billentyűt veszi.",
+        "cents": "Hogy a húr mennyivel tér el, centben adjuk meg: 100 egy félhang, 1200 egy oktáv.",
+        "real": "Ezt az utat Philip McLeod és Geoff Wyvill írta le 2005-ben zenére; Alain de Cheveigné és Hideki Kawahara 2002-ben egy rokon eljárást közölt beszédre és zenére. A Wikipédia szerint a szokásos hangológépek is azt mérik, átlagosan mennyi ideig tart egy rezgés; hogy egy adott készülék ezt milyen eljárással teszi, azt az oldal forrásai nem mondják meg. Másképp is lehet: a stroboszkópos hangológép lámpái a hang ütemében villannak egy egyenletesen forgó tárcsa előtt.",
+        "links": "Hogyan pótolja a fül a hiányzó alaphangot, milyen sűrűn kell lenniük a mintáknak, és egy hang szinte részhangok nélkül:"
+      },
+      "computed": {
+        "steps": "A hang számított, másodpercenként 22 050 mintával. Az oldal ebből 551-et, vagyis 25 ms-ot hasonlít össze azzal az 551-gyel, amely 0, 1, 2 és legfeljebb 551 mintával később kezdődik. A görbe minden nulla fölötti íve egy csúcsot ad; az első, szinte eltolás nélküli nem számít. Tovább nem keres, ezért 40 Hz alatt nem talál hangot.",
+        "parabola": "Az igazi csúcs többnyire két minta között van. A legmagasabb ponton és két szomszédján pontosan egy parabola megy át; a teteje δ-val tér el.",
+        "whole": "Csak egész mintákkal a(z) {{note}} húr zaj nélkül 5,7 centtel térne el; a parabolával kevesebb mint 0,1-del.",
+        "left_out": "Kimarad, amit egy igazi húr tesz: elhal, részhangjai különböző gyorsan, és a felsők kicsit túl magasak. A részhangok erősségét ez az oldal választotta, nem gitáron mérték. Az igazi hangológépek több rezgést vesznek figyelembe, és átlagolnak."
+      },
+      "sweet": {
+        "answer": "A hangológép úgy is megtalálja a hangot, hogy semmit sem tud a zenéről: azt az időt keresi, amely után a hang ismétlődik. A(z) {{note}} húrnál ez 9,1 ms, vagyis másodpercenként 110 rezgés. Aztán megnézi, melyik hang van a legközelebb.",
+        "first": "A trükk egyetlen szóban rejlik: nem a legjobb egyezést veszi, hanem az elsőt, amely elég jó. Mert két rezgés ugyanolyan jól illik, mint egy.",
+        "caption": "Száz részlet a(z) {{note}} húrból erős oktávval, mindegyik saját 20 %-os zajjal. Alul: a legmagasabb csúcs mekkora hányadától elég jó.",
+        "right": "helyes",
+        "high": "túl magas",
+        "low": "túl mély",
+        "between": "Ebben a számításban a hangológép 82 %-ig minden alkalommal túl hamar beéri, és az eggyel magasabb oktávot mondja. 88 és 98 % között minden válasz helyes. Ha a legjobbat követeli, 100 %-ot, akkor találgat: száz válaszból 48 túl mély."
+      },
+      "symbols": {
+        "n": "a hang és a másolat egyezése, az 1 tökéletes",
+        "tau": "eltolás, mintákban",
+        "x": "a hang kitérése a j. mintánál",
+        "j": "a minta sorszáma",
+        "taustar": "a választott eltolás, mintákban",
+        "taui": "eltolás az i. (vagy j.) csúcsnál",
+        "k": "a legmagasabb csúcs elég jónak számító hányada",
+        "f": "a talált hangmagasság",
+        "fs": "minták másodpercenként, itt 22 050",
+        "fm": "az m. billentyű hangmagassága",
+        "m": "a zongorabillentyű sorszáma balról, a 49. az A4",
+        "c": "távolság a hangtól",
+        "delta": "a parabola tetejének távolsága a legmagasabb mintától, mintákban",
+        "n0": "egyezés a legmagasabb mintánál",
+        "npm": "egyezés egy mintával előtte és utána"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pitchfinder_fm": "az m. billentyű hangmagassága",
+        "pitchfinder_m": "a zongorabillentyű sorszáma balról, a 49. az A4",
+        "pitchfinder_f": "a talált hangmagasság",
+        "pitchfinder_n": "a hang és a másolat egyezése, az 1 tökéletes",
+        "pitchfinder_c": "távolság a hangtól",
+        "pitchfinder_fs": "minták másodpercenként, itt 22 050",
+        "pitchfinder_gcd": "legnagyobb közös osztó",
+        "pitchfinder_G": "a páros részhangok erősségeinek négyzetösszege",
+        "pitchfinder_U": "a páratlan részhangok erősségeinek négyzetösszege",
+        "pitchfinder_r": "a zaj erőssége a hanghoz képest"
+      },
+      "cases": {
+        "pitchfinder": {
+          "lowe": {
+            "title": "A legmélyebb húr: 82,4 Hz",
+            "setting": "Legmélyebb húr, sok részhang, zaj nélkül, elég jó 90 %-tól.",
+            "reads": "A zongora 20. billentyűje 29 billentyűvel van az A4 alatt.",
+            "why": "A teljes utat ellenőrzi a hangtól a magasságig a leghosszabb rezgésen. A maradék a paraboláé."
+          },
+          "missing": {
+            "title": "Alaphang nélkül is 110 Hz",
+            "setting": "Második legmélyebb húr, alaphang nélkül, zaj nélkül, elég jó 90 %-tól.",
+            "reads": "A 220 és 660 Hz közötti öt részhang legnagyobb közös osztója.",
+            "why": "Azt ellenőrzi, hogy az ismétlődést keressük, nem a legmélyebb részhangot. A forrás a hallásról szól, és azt mondja, ezt a hangot nem mindig észleljük."
+          },
+          "half": {
+            "title": "Fél rezgés egyezése 0,845",
+            "setting": "Második legmélyebb húr, erős oktáv, zaj nélkül, elég jó 80 %-tól.",
+            "reads": "Fél rezgés után a páros részhangok pontosan illenek, a páratlanok fejjel lefelé állnak.",
+            "why": "Azt ellenőrzi, miért talál itt a hangológép egy oktávval magasabbat. A 25 ms nem egész számú rezgés, ezért marad egy kis eltérés.",
+            "step": "A forrás ezt csak ábrán mutatja. Minden részhang teljesítménye az erőssége négyzete; a párosak teljesen, a páratlanok negatívan számítanak, osztva az összessel."
+          },
+          "hiss": {
+            "title": "Harmadnyi zaj mellett 0,90 marad",
+            "setting": "Második legmélyebb húr, sok részhang, 33 % zaj, elég jó 90 %-tól.",
+            "reads": "Csak a hang ismétlődik, a zaj nem: a hang részesedése marad a teljes teljesítményből.",
+            "why": "Azt ellenőrzi, hogyan rontja a zaj az egyezést. 1 % megengedett, mert minden zaj kicsit más.",
+            "step": "A forrás a teljesítményt ismétlődő és nem ismétlődő részre osztja. Ha a hang 1, a zaj r², az első 1/(1 + r²)."
+          },
+          "second": {
+            "title": "Csak a legjobb: egy oktávval mélyebb",
+            "setting": "Harmadik legmélyebb húr, sok részhang, zaj nélkül, csak a 100 % elég jó.",
+            "reads": "A második csúcs két rezgés után áll, ez a fele hangmagasság.",
+            "why": "Azt a hibát ellenőrzi, amelyet az „elég jó” megelőz. Zaj nélkül az dönt, melyik csúcs van közelebb egy mintához; itt a második.",
+            "step": "A forrás szerint a rezgésidő minden többszörösénél van csúcs. A kétszeresénél a magasság a 146,8324 Hz fele."
+          },
+          "whole": {
+            "title": "Csak egész minták: 5,7 cent eltérés",
+            "setting": "Második legmagasabb húr, sok részhang, zaj nélkül, elég jó 90 %-tól.",
+            "reads": "Egy rezgés 89,29 mintányi; parabola nélkül 89 marad.",
+            "why": "A „Csak egész mintákkal” mezőt ellenőrzi, és ezzel azt, mire jó a parabola.",
+            "step": "A forrás szerint a hiba fél mintáig terjedhet. Itt 0,29: 22 050 osztva 89-cel 247,75 Hz, ez 5,7 centtel van 246,9417 fölött."
+          }
+        }
+      }
+    }
+  }
+}

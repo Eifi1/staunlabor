@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "fastestslide": {
+      "at": {
+        "slide": "Un petit bloc glisse sans frottement du départ à l’arrivée. L’arrivée se trouve 1 m plus bas et 3 m plus à droite. Le tracé entre les deux est libre.",
+        "you": "Ici, vous construisez vous-même le toboggan : vous tirez cinq angles vers le haut ou vers le bas. Puis votre bloc affronte un second bloc, qui descend le toboggan le plus rapide de tous. Celui-ci apparaît au premier départ."
+      },
+      "view_slide": "Votre toboggan avec cinq angles entre le départ et l’arrivée, le bloc dessus et, en tirets, le plus rapide quand il est affiché",
+      "view_price": "Barres : combien de temps coûte un centimètre de plus sur le côté, sur chacun des six tronçons ; en tirets, la valeur du toboggan le plus rapide",
+      "view_strobe": "Le toboggan droit et le plus rapide, les blocs saisis tous les dixièmes de seconde",
+      "scene": {
+        "start": "Départ",
+        "finish": "Arrivée",
+        "own": "votre toboggan",
+        "best": "le plus rapide",
+        "straight": "le droit"
+      },
+      "play": {
+        "title": "Construisez votre toboggan",
+        "hint": "Tirez les angles numérotés dans l’image ou avec les curseurs, puis lancez la course. Jusqu’où vous approchez-vous du plus rapide ?",
+        "lay_line": "Droit",
+        "lay_arc": "Arc de cercle",
+        "lay_best": "Poser sur le plus rapide",
+        "reveal": "Montrer le toboggan le plus rapide",
+        "caption": "Quatre fois plus lent qu’en réalité. Les blocs sont agrandis.",
+        "corner": "Angle {{number}}",
+        "corner_hint": "La profondeur de l’angle sous le départ. L’arrivée se trouve 1 m plus bas.",
+        "run": "Arrivée vers la droite",
+        "run_hint": "À partir de 1,6 m, le toboggan le plus rapide descend plus bas que l’arrivée et remonte à la fin.",
+        "clock": "Temps depuis le départ",
+        "time": "Votre temps",
+        "best_time": "Temps le plus rapide",
+        "line_time": "Temps sur le droit",
+        "way": "Votre chemin",
+        "best_way": "Chemin du plus rapide",
+        "speed": "Vitesse à l’arrivée",
+        "speed_note": "la même sur chaque toboggan",
+        "status": {
+          "straight": "Votre bloc met {{time}} s, autant que sur le toboggan droit. C’est {{more}} % de plus que sur le plus rapide ({{best}} s).",
+          "worse": "Votre bloc met {{time}} s. Même le toboggan droit est plus rapide, avec {{line}} s ; le plus rapide y arrive en {{best}} s.",
+          "slower": "Votre bloc met {{time}} s, {{more}} % de plus que sur le plus rapide ({{best}} s).",
+          "near": "Votre bloc met {{time}} s, seulement {{more}} % de plus que sur le plus rapide ({{best}} s). Avec cinq angles, on ne s’en approche guère davantage."
+        }
+      },
+      "chart": {
+        "best": "sur le plus rapide",
+        "axis": "Tronçon du toboggan, du départ à l’arrivée",
+        "caption": "Combien de millisecondes coûte, sur chaque tronçon, un centimètre de plus sur le côté. Si une barre est bien plus haute que la suivante, tirez vers le bas l’angle qui les sépare. Cela aide tant que le toboggan ne remonte pas après cet angle."
+      },
+      "sweet": {
+        "answer": "Le toboggan le plus rapide tombe d’abord presque à la verticale, puis s’incurve vers l’horizontale. Le chemin en est plus long, pour cette arrivée 3,57 m au lieu de 3,16 m. Pourtant le bloc arrive après 1,02 s, et sur le droit seulement après 1,43 s.",
+        "caption": "Les blocs tous les dixièmes de seconde. Le gros point est l’endroit atteint après une demi-seconde.",
+        "early": "La raison est la vitesse acquise tôt. Après 0,3 s, les deux blocs ont à peine avancé sur le côté : 16 cm sur le plus rapide, 13 cm sur le droit. Mais le premier est déjà 39 cm plus bas et va trois fois plus vite. Il vit de cette avance sur tout le reste du chemin. Sur votre toboggan, c’est donc le premier angle qui aide le plus : le descendre de 5 à 20 cm sur le droit fait déjà gagner 0,16 s.",
+        "dip": "Pour cette arrivée, le toboggan le plus rapide passe même 24 cm sous l’arrivée. Le détour vers le bas rend le bloc plus rapide en chemin, et cela fait gagner plus de temps que n’en coûte le trajet plus long. Dans la remontée finale, il reperd cette vitesse : à l’arrivée, tous les blocs vont aussi vite, 4,43 m/s, car seule compte la différence de hauteur."
+      },
+      "model": {
+        "intro": "Ni frottement ni air ne freinent le bloc. Sa vitesse dépend alors seulement de sa profondeur sous le départ, et non du chemin qui l’y a mené.",
+        "speed": "Vitesse à la profondeur h. La hauteur que perd le bloc devient du mouvement.",
+        "piece": "Temps pour un tronçon droit du toboggan. La vitesse y croît régulièrement ; c’est donc la moyenne entre la vitesse au début et à la fin qui compte.",
+        "trade": "Où le toboggan doit-il donc avancer sur le côté ? Le bloc doit de toute façon faire 3 m sur le côté. La seule question est de savoir à quelle profondeur, car plus bas il va plus vite.",
+        "price": "Le prix : de combien un tronçon dure plus longtemps s’il va un peu plus loin sur le côté, ses extrémités gardant leur profondeur. Sur le toboggan droit, un centimètre coûte 19,2 ms tout en haut et 2,3 ms sur le dernier tronçon. Il vaut donc la peine d’économiser en haut et de dépenser en bas. Aucun échange n’aide plus seulement quand le prix est le même partout. Sur le plus rapide, il est partout de 2,0 ms.",
+        "light": "La même chose pour une piste courbe. Le même prix partout veut dire : plus le bloc est rapide, plus la piste est couchée. Au départ il est encore lent, elle commence donc à la verticale. C’est exactement ainsi que se courbe un rayon de lumière qui entre dans des couches de plus en plus ténues et y devient plus rapide : lui aussi prend le chemin le plus rapide.",
+        "light_link": "Comment l’air courbe les rayons du soleil, c’est ce que montre",
+        "cycloid": "La piste où le prix est le même partout est une cycloïde. C’est la courbe que trace un point du bord d’une roue qui roule, ici renversée.",
+        "history": "Galilée écrivit en 1638 que le chemin le plus rapide était un arc de cercle. Il n’en était pas loin : sur son quart de cercle, le bloc ne met que 1,6 % de temps de trop. En juin 1696, Jean Bernoulli posa le problème aux mathématiciens de son temps. Il le résolut lui-même avec la loi de la lumière. Newton, Leibniz, son frère Jacques, Tschirnhaus et de l’Hôpital envoyèrent aussi des solutions. Dans sa solution, il appelle la courbe brachistochrone, d’après le grec « temps le plus court ».",
+        "race_link": "Comment des billes font la course sur six pistes fixes, et pourquoi dans une vallée en cycloïde elles arrivent toutes en bas en même temps, c’est ce que montre",
+        "pendulum_link": "Une horloge avec la même courbe se trouve sous"
+      },
+      "computed": {
+        "own": "Votre toboggan se compose de six tronçons droits. Le temps de chacun est connu exactement, et la page additionne les six. Rien n’est à calculer pas à pas.",
+        "best": "Pour le toboggan le plus rapide, la page cherche de combien la roue tourne jusqu’à l’arrivée. La ligne du haut ne se résout pas directement ; la page coupe donc l’intervalle en deux jusqu’à ce que le nombre convienne. Le temps en découle. La roue tourne toujours à la même allure.",
+        "corners": "Les angles sont plus serrés au début, car le bloc y est le plus lent. Posés sur le toboggan le plus rapide, les tronçons droits ralentissent le bloc de 1 % au plus.",
+        "left_out": "Sont laissés de côté le frottement, l’air et la taille du bloc. Il tient à la piste comme une perle et ne décolle jamais. On imagine les angles très légèrement arrondis ; à un angle vif, un vrai bloc perdrait de la vitesse. Une bille qui roule met partout plus de temps, dans la même proportion. Avec du frottement, une autre courbe serait la plus rapide. Le poids du bloc ne joue aucun rôle."
+      },
+      "symbols": {
+        "v": "vitesse du bloc",
+        "g": "accélération de la chute libre, 9,81",
+        "h": "profondeur sous le départ",
+        "t": "temps pour le tronçon",
+        "L": "longueur du tronçon",
+        "vbar": "vitesse moyenne sur le tronçon",
+        "v12": "vitesse au début et à la fin du tronçon",
+        "p": "prix : temps par chemin sur le côté ; 1 s/m fait 10 ms/cm",
+        "dx": "de combien le tronçon avance sur le côté",
+        "theta": "angle de la piste avec la verticale",
+        "vmax": "vitesse là où la piste est horizontale",
+        "x": "chemin sur le côté",
+        "r": "rayon de la roue",
+        "phi": "de combien la roue a tourné",
+        "phiz": "de combien la roue tourne jusqu’à l’arrivée",
+        "D": "chemin sur le côté jusqu’à l’arrivée",
+        "H": "profondeur de l’arrivée, 1",
+        "T": "temps jusqu’à l’arrivée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fastestslide": {
+          "level": {
+            "title": "À l’horizontale à l’arrivée : 0,709 s",
+            "setting": "Arrivée 1,571 m à droite, les angles sur le toboggan le plus rapide.",
+            "reads": "Huygens : le temps vaut π/2 fois celui d’une chute libre sur le diamètre de la roue, ici 1 m.",
+            "why": "Vérifie le temps du toboggan le plus rapide pour une arrivée où il est simple. La roue y fait exactement un demi-tour."
+          },
+          "midway": {
+            "title": "À la moitié du temps : 28,5 cm sur le côté",
+            "setting": "Arrivée 1,571 m à droite, après 0,355 s.",
+            "reads": "La roue a fait un quart de tour ; son rayon est de 0,5 m.",
+            "why": "Vérifie où se trouve le bloc en chemin. En la moitié du temps, il ne fait même pas un cinquième du chemin sur le côté."
+          },
+          "way": {
+            "title": "Le chemin du plus rapide : 2 m",
+            "setting": "Arrivée 1,571 m à droite.",
+            "reads": "Une arche entière de la cycloïde est huit fois plus longue que le rayon de la roue. Ici, c’est une demi-arche.",
+            "why": "Vérifie la longueur indiquée sous l’image. Le toboggan droit mesurerait 1,86 m."
+          },
+          "galileo": {
+            "title": "Le quart de cercle de Galilée : 0,592 s",
+            "setting": "Arrivée 1 m à droite, les angles sur l’arc de cercle.",
+            "reads": "Sur le quart de cercle, le bloc va comme un pendule de 1 m lâché à l’horizontale. K vaut ici 1,854.",
+            "why": "Vérifie les six tronçons droits sur un chemin rond. Ils demandent 0,593 s : un peu plus que l’arc, comme Galilée le disait des polygones."
+          },
+          "straight": {
+            "title": "Le toboggan droit : 1,428 s",
+            "setting": "Arrivée 3 m à droite, tous les angles sur la droite.",
+            "reads": "La longueur divisée par la moitié de la vitesse à l’arrivée.",
+            "why": "Vérifie que six tronçons à la suite donnent la même chose qu’un seul.",
+            "step": "Sur la droite, la vitesse croît régulièrement de zéro à √(2gH). Sa moyenne en est la moitié. Le chemin est √(D² + H²)."
+          },
+          "price": {
+            "title": "Partout le même prix : 2,03 ms par centimètre",
+            "setting": "Arrivée 3 m à droite, les angles sur le toboggan le plus rapide.",
+            "reads": "Un divisé par la plus grande vitesse, celle du bloc 1,239 m sous le départ.",
+            "why": "Vérifie le cœur de la page sur le quatrième tronçon. On y trouve 2,04 ms, car un tronçon droit coupe la courbure.",
+            "step": "Sur un court tronçon, Δx/L est le sinus de l’angle avec la verticale ; le prix est donc sin θ/v. Selon Bernoulli, cela vaut partout 1/v_max. Multiplié par 10, s/m devient ms/cm."
+          }
+        }
+      },
+      "symbols": {
+        "fastestslide_T": "temps jusqu’à l’arrivée",
+        "fastestslide_r": "rayon de la roue, 0,5",
+        "fastestslide_H": "profondeur de l’arrivée, 1",
+        "fastestslide_x": "chemin sur le côté",
+        "fastestslide_phi": "de combien la roue a tourné",
+        "fastestslide_t": "temps depuis le départ",
+        "fastestslide_S": "longueur de la piste",
+        "fastestslide_K": "intégrale elliptique complète de première espèce",
+        "fastestslide_D": "chemin sur le côté jusqu’à l’arrivée",
+        "fastestslide_p": "prix : temps par chemin sur le côté",
+        "fastestslide_hmax": "point le plus bas du toboggan le plus rapide"
+      }
+    }
+  }
+}

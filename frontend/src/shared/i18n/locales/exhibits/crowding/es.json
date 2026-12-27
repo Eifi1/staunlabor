@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "crowding": {
+      "at": {
+        "look": "En el centro hay una cruz. A su izquierda está una letra sola; a su derecha, igual de lejos, la misma letra entre dos vecinas. Si se mira solo la cruz, se reconoce la de la izquierda. La de la derecha se mezcla con sus vecinas cuando están demasiado cerca.",
+        "test": "Arriba usted mueve las letras y el modelo dice cuánto espacio necesita la del medio. Abajo encuentra su propio límite: aparecen letras un instante junto a la cruz y usted dice cuál era.",
+        "private": "Sus resultados se quedan en esta página: no se guarda nada ni se envía nada. El ensayo no es un examen de la vista."
+      },
+      "view_line": "Una cruz, a su izquierda una letra sola, a su derecha la misma entre dos vecinas en fila, y alrededor el óvalo que necesita para sí",
+      "view_across": "Una cruz, a su izquierda una letra sola, a su derecha la misma con una vecina encima y otra debajo, y alrededor el óvalo que necesita para sí",
+      "view_test": "Una cruz, con sitio para letras a izquierda y derecha",
+      "view_rows": "Filas de letras con la mirada en la del medio; subrayadas, las que quedan libres de un vistazo",
+      "play": {
+        "title": "La misma letra, sola y con vecinas",
+        "hint": "Mire solo la cruz. Todas las letras están dibujadas con la misma nitidez; el apiñamiento surge solo al ver.",
+        "alone": "sola",
+        "flanked": "con vecinas",
+        "neighbours": "Las vecinas están",
+        "where": {
+          "line": "en fila",
+          "across": "encima y debajo"
+        },
+        "caption": "El óvalo: el espacio que la letra necesita en el modelo. Si el centro de una vecina cae dentro, la letra se pierde.",
+        "status": {
+          "lost": "Demasiado juntas: en el modelo, la letra del medio a la derecha se pierde entre las otras. La de la izquierda, del mismo tamaño, se lee.",
+          "free": "Espacio suficiente: en el modelo, la letra del medio a la derecha se lee igual que la de la izquierda."
+        },
+        "angle_deg": "Distancia a la cruz",
+        "angle_deg_hint": "Como ángulo para el ojo. Solo se acerca hasta que la vecina interior no llegue a la cruz.",
+        "spacing_deg": "De centro a centro",
+        "spacing_deg_hint": "De la letra a su vecina. Puede crecer más si las letras están más lejos de la cruz.",
+        "letter_deg": "Altura de las letras",
+        "letter_deg_hint": "Hágalas más grandes: el óvalo queda como está. Solo crecen mientras no se toquen.",
+        "factor": "Espacio necesario, b",
+        "factor_hint": "Como parte de la distancia a la cruz. Regla práctica de Bouma: 0,5. Convertido del mismo modo: 0,35 para Bouma, 0,24 para 50 personas.",
+        "needed_tile": "Espacio necesario",
+        "ratio_tile": "Espacio entre distancia a la cruz",
+        "free_to_tile": "Libre entre vecinas hasta (máx. 10°)",
+        "size_to_tile": "Sola, bastante grande hasta (máx. 30°)",
+        "least_tile": "Altura necesaria, sola",
+        "span_tile": "Letras de un vistazo"
+      },
+      "test": {
+        "title": "Su propio límite",
+        "hint": "Mire la cruz y no aparte la vista. A izquierda o derecha aparece un instante una letra, sola o entre dos vecinas. Siempre se pregunta por la del medio.",
+        "mode": "La letra está",
+        "modes": {
+          "alone": "sola",
+          "flanked": "entre dos vecinas"
+        },
+        "start": "Mostrar la primera letra",
+        "again": "Letra siguiente",
+        "reset": "Empezar de nuevo",
+        "answers": "¿Qué letra era?",
+        "status": {
+          "idle": "Mire la cruz y pida que se muestre una letra.",
+          "look": "Mire la cruz …",
+          "ask_alone": "¿Qué letra era? Se puede adivinar.",
+          "ask_flanked": "¿Qué letra estaba en el medio? Se puede adivinar.",
+          "right": "Correcto, era {{letter}}.",
+          "wrong": "No, era {{letter}}.",
+          "result": "Era {{letter}}. Su límite está en unas {{mine}} veces la distancia a la cruz; la regla de Bouma dice 0,5. Con más letras el valor es más exacto.",
+          "narrow": "Era {{letter}}. Llegó a la separación más estrecha que muestra el ensayo: su límite está en {{mine}} o menos. ¿Miró de verdad la cruz?",
+          "wide": "Era {{letter}}. Ni la separación más amplia bastó siempre: su límite está en {{mine}} o más. Quizá las letras sean demasiado pequeñas; compruébelo con una sola."
+        },
+        "right_tile": "Sola: aciertos",
+        "shown_tile": "Sola: mostradas",
+        "now_tile": "Con vecinas: espacio ahora",
+        "mine_tile": "Espacio que usted necesita, b",
+        "rule_tile": "Regla de Bouma"
+      },
+      "symbols": {
+        "sc": "espacio necesario hasta las vecinas en línea con la cruz, de centro a centro",
+        "sq": "espacio necesario hasta las vecinas de encima y debajo",
+        "b": "espacio necesario como parte de la distancia a la cruz",
+        "E": "ángulo entre la mirada y la letra",
+        "S": "altura a partir de la cual una letra sola se lee allí",
+        "Ec": "ángulo respecto a la mirada hasta el que la letra queda libre",
+        "s": "espacio hasta las vecinas, de centro a centro",
+        "n": "número de letras libres de un vistazo",
+        "bk": "espacio en el ensayo como parte de la distancia a la cruz",
+        "k": "paso del ensayo, de 2 (amplio) a −5 (estrecho)"
+      },
+      "model": {
+        "answer": "No porque allí las letras sean demasiado pequeñas, sino porque sus vecinas están demasiado cerca. A 8° de la mirada, a una letra sola le basta una altura de 0,42°. Entre dos vecinas en fila necesita, según la regla práctica, 4° de espacio a cada lado, de centro a centro, sea cual sea su tamaño.",
+        "rule": "Cuanto más lejos de la mirada, más espacio: en línea con la cruz, b veces el ángulo; en perpendicular, solo 0,55 de eso.",
+        "people": "En 1970 Herman Bouma halló para b cerca de la mitad y se refería al espacio libre entre las letras. Tomamos la mitad como se suele leer hoy, de centro a centro; con Bouma se añadiría el ancho de una letra. En 50 personas resultó en 2023, a la derecha de la mirada, 0,24. Esa cifra está convertida al experimento de Bouma: a su número de letras posibles, su tasa de aciertos y su disposición de las vecinas. La medición del propio Bouma da así 0,35, y la media de cinco estudios recientes, este incluido, 0,30. De una persona a otra, el espacio necesario variaba más o menos al doble. La mitad es, pues, una regla práctica que pide más bien demasiado espacio.",
+        "gaze": "Leído al revés: la letra queda libre en cuanto la mirada se acerca lo suficiente. Al principio las vecinas están a 2,5°, así que con la regla práctica, a partir de 5°.",
+        "size": "Así de alta debe ser una letra sola, en minutos de arco (60 son 1°). Si mide 1°, basta hasta 22° de la mirada, más de cuatro veces más lejos que al principio entre las vecinas.",
+        "fovea": "Cómo disminuye la propia agudeza hacia el borde lo muestra:",
+        "why": "Por qué es así aún no está aclarado en detalle. Según la explicación más extendida, la vista halla primero rasgos simples, como trazos, y luego los une. Lejos de la mirada lo hace sobre un área demasiado grande e incluye los trazos de las vecinas. Se ve que hay algo, pero no qué."
+      },
+      "computed": {
+        "ratio": "Ningún dibujo está aquí a tamaño real, y no importa. La regla compara dos distancias, la que hay hasta la vecina y la que hay hasta la cruz. Si usted se aleja de la pantalla, ambas encogen para el ojo prácticamente en la misma proporción.",
+        "test": "El ensayo empieza con mucho espacio, 0,79 de la distancia a la cruz. Tras cada acierto las vecinas se acercan un paso; tras cada fallo se alejan uno; menos de 0,16 no es posible. Si ya la primera respuesta es errónea, no cuenta.",
+        "result": "Tras cuatro cambios de sentido aparece su media: más o menos la separación con la que usted reconoce una letra de cada dos. Es un ensayo corto y aproximado. Si se mira de reojo, el valor sale demasiado pequeño. Las letras miden 0,14 de la distancia; solas, en el modelo eso basta en cuanto están a 1° o más de la cruz.",
+        "left_out": "Se omite un pequeño suplemento fijo sin el cual la regla no pide ningún espacio justo en la mirada; a 2° supone hasta un 12 %. Más allá de 10° la necesidad crece más deprisa que aquí. Izquierda y derecha, arriba y abajo no son iguales, y la vecina exterior molesta más que la interior. El límite es en realidad gradual. Solo las dos direcciones proceden de las mediciones; el óvalo entre ellas está dibujado.",
+        "grouping": "También cuenta el aspecto de las vecinas, y eso el modelo no lo sabe: si no se parecen a la letra o forman con su entorno un grupo propio, el apiñamiento puede debilitarse o desaparecer del todo."
+      },
+      "sweet": {
+        "trick": "Una letra más grande no ayuda si los espacios crecen con ella. Con la mirada en una letra, la tercera a su lado está tres veces más lejos que la primera y necesita tres veces más espacio. Pero el espacio es igual en toda la fila. Así, un vistazo abarca siempre el mismo número de letras, mientras sean bastante grandes: cinco según la regla práctica, nueve con el valor de las 50 personas.",
+        "caption": "La mirada está en la letra del medio; las libres están subrayadas. Su propio valor se añade en cuanto lo haya hallado arriba.",
+        "rows": {
+          "rule_small": "Regla práctica {{factor}}: {{letters}} letras",
+          "rule_large": "El doble de grande, {{factor}}: otra vez {{letters}}",
+          "survey": "Valor de las 50 personas, {{factor}}: {{letters}}",
+          "mine": "Su propio valor, {{factor}}: {{letters}}"
+        },
+        "span": "A cada lado, tantas letras enteras como caben en 1/b, más la del medio. El tamaño de la letra no aparece.",
+        "reading": "Por eso el ojo se desplaza al leer: con cada salto deja libres las letras siguientes. Los investigadores cuentan que muchas personas leen de un vistazo la palabra «uncrowded», de nueve letras. Eso encaja con 0,24; con 0,30 serían siete. Pero una palabra es más fácil que una fila sin fin, pues en sus extremos falta una vecina."
+      }
+    },
+    "checks": {
+      "cases": {
+        "crowding": {
+          "half": {
+            "title": "La mitad de la distancia",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "El espacio necesario entre el ángulo a la mirada.",
+            "why": "Comprueba la regla práctica en que se apoya la página. El artículo del propio Bouma no era de acceso libre; se cita la revisión de Pelli y Tillman."
+          },
+          "across": {
+            "title": "Encima y debajo: solo 0,55",
+            "setting": "Los valores iniciales, con las vecinas encima y debajo.",
+            "reads": "El espacio necesario en perpendicular entre el necesario en línea con la cruz.",
+            "why": "Comprueba el óvalo: las mismas vecinas molestan menos encima y debajo que en fila."
+          },
+          "size": {
+            "title": "La mitad de grande, el mismo espacio",
+            "setting": "Los valores iniciales con letras de 0,5° en vez de 1°.",
+            "reads": "El espacio necesario con media altura entre el de la altura entera.",
+            "why": "Comprueba que el tamaño de las letras no cuenta en el apiñamiento."
+          },
+          "alone": {
+            "title": "Sola, a 4° bastan 15 minutos de arco",
+            "setting": "Los valores iniciales, las letras a 4° de la cruz.",
+            "reads": "La altura a partir de la cual una letra sola se lee allí.",
+            "why": "Comprueba el lado izquierdo del dibujo: sola, cualquier letra de la página es bastante grande.",
+            "step": "De frente hacen falta 5 minutos de arco. A 4° la agudeza es un tercio, así que la letra debe ser tres veces más alta."
+          },
+          "gaze": {
+            "title": "Libre a partir de 5°",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "Así de cerca debe llegar la mirada para que la letra del medio quede libre.",
+            "why": "Comprueba el ángulo en que cambia el mensaje de la página.",
+            "step": "La fuente dice que el espacio necesario es la mitad del ángulo. Con las vecinas a 2,5°, basta hasta un ángulo de 2,5 entre 0,5."
+          },
+          "word": {
+            "title": "Nueve letras de un vistazo",
+            "setting": "Los valores iniciales con el espacio que necesitaban las 50 personas, 0,24.",
+            "reads": "El número de letras libres en una fila, con la mirada en la del medio.",
+            "why": "Compara dos cosas independientes: la medición en 50 personas y la palabra de nueve letras que muchos leen de un vistazo. La coincidencia es aproximada, pues las personas difieren y los extremos de las palabras están más libres."
+          }
+        }
+      },
+      "symbols": {
+        "crowding_sc": "espacio necesario hasta las vecinas en línea con la cruz, de centro a centro",
+        "crowding_sq": "espacio necesario hasta las vecinas de encima y debajo",
+        "crowding_b": "espacio necesario como parte de la distancia a la cruz",
+        "crowding_E": "ángulo entre la mirada y la letra",
+        "crowding_S": "altura a partir de la cual una letra sola se lee allí",
+        "crowding_Ec": "ángulo respecto a la mirada hasta el que la letra queda libre",
+        "crowding_s": "espacio hasta las vecinas, de centro a centro",
+        "crowding_n": "número de letras libres de un vistazo",
+        "crowding_q": "razón entre los dos espacios necesarios",
+        "crowding_h": "altura de las letras"
+      }
+    }
+  }
+}

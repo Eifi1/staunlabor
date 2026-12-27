@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "hundredflood": {
+      "at": {
+        "houses": "Cien casas están junto a cien ríos, cada una junto al suyo. Todas están tan altas que solo las alcanza una crecida centenaria. Se llama así un caudal que en un año cualquiera se alcanza o se supera con una probabilidad del 1 %.",
+        "do": "Deje pasar treinta años y cuente cuántas casas han estado en el agua. ¿Espera la crecida hasta el año cien? ¿Y cómo se sabe lo grande que es una crecida centenaria?"
+      },
+      "street": {
+        "view": "Cien casitas en diez filas; las que ya han estado en el agua están rellenas",
+        "year": "Año {{year}} de {{years}}"
+      },
+      "play": {
+        "title": "Cien casas, cien ríos",
+        "hint": "Al empezar pasa un año tras otro. Si mueve un control, ve enseguida el resultado después de todos los años.",
+        "caption": "Rellena: esta casa ya ha estado en el agua. Un número al lado dice cuántas veces, si fue más de una. La franja de agua muestra a quién le toca este año.",
+        "next": "Otros ríos",
+        "years": "Tiempo junto al río",
+        "years_unit": "años",
+        "period": "Casas a salvo hasta la crecida de",
+        "period_hint": "100 años quiere decir: este caudal se alcanza en promedio una vez en cien años, o sea, cada año con una probabilidad de 1 entre 100.",
+        "drift": "El río sube",
+        "drift_unit": "m³/s por año",
+        "drift_hint": "Todas las crecidas se desplazan esta cantidad con cada año. Las casas se quedan donde están. Con 0 el río sigue como era."
+      },
+      "status": {
+        "before": "Aún no ha pasado ningún año. Tiempo junto al río, en años: {{years}}. Después cabe esperar en promedio que {{expected}} de 100 casas hayan estado en el agua.",
+        "after": "Año {{year}}: de 100 casas, {{wet}} ya han estado en el agua; más de una vez: {{again}}. En promedio cabe esperar {{expected}}."
+      },
+      "figures": {
+        "house_title": "Una casa en este tiempo",
+        "never": "Ninguna crecida",
+        "once": "Exactamente una",
+        "more": "Dos o más",
+        "level": "La casa está por encima de un caudal de",
+        "last": "En el último año este caudal llega cada",
+        "years": "años",
+        "record_title": "La crecida de {{period}} años",
+        "estimate": "Estimado a partir de las mediciones",
+        "truth": "Real, en el modelo",
+        "period": "El caudal estimado llega en realidad cada",
+        "rarer": "El caudal estimado llega con menos frecuencia que cada",
+        "mean": "Media de las mediciones",
+        "spread": "Dispersión de las mediciones"
+      },
+      "record": {
+        "view": "Barras con el caudal máximo de cada año medido, además del caudal estimado con ellas y del real",
+        "title": "De dónde sale el número",
+        "hint": "De cada año cuenta el caudal máximo. Con ellos se estima una crecida que casi nunca ha medido nadie todavía. Lo rara que debe ser se ajusta arriba, junto a las casas.",
+        "caption": "La franja clara: de 100 series de {{measured}} años, 95 dan una estimación entre {{low}} y {{high}} m³/s. El río es siempre el mismo y no sube.",
+        "next": "Otros años medidos",
+        "flow": "Caudal, m³/s",
+        "years": "{{measured}} años medidos",
+        "measured": "caudal máximo del año",
+        "estimate": "estimado",
+        "truth": "real",
+        "slider": "Se ha medido durante",
+        "slider_hint": "Durante tantos años ha medido alguien el río."
+      },
+      "century": {
+        "view": "Curva de la probabilidad de al menos una crecida centenaria a lo largo de cien años, junto a una recta hasta el 100 %",
+        "chance": "Probabilidad, en %",
+        "years": "Años junto al río",
+        "percent": "{{value}} %",
+        "truth": "al menos una crecida centenaria",
+        "calendar": "si llegara según el calendario",
+        "caption": "Tras 30 años es el 26 %, tras 69 años la mitad, tras 100 años el 63 %. Nunca llega a ser segura."
+      },
+      "model": {
+        "intro": "Cada año es como una papeleta sacada de entre cien, y una de ellas es la crecida. Después la papeleta vuelve al bombo. El río no recuerda cuándo fue la última.",
+        "chance": "La probabilidad de al menos una crecida en n años. En el paréntesis está la probabilidad de que un año quede seco; se multiplica por sí misma, una vez por cada año. Lo que falta hasta 1 es la probabilidad buscada.",
+        "example": "Con T = 100 y n = 30, la casa queda seca con la probabilidad 0,99³⁰ = 0,74. En 26 de cada 100 casos está, pues, al menos una vez en el agua.",
+        "river": "Lo grande que es la crecida lo dice la distribución de los caudales máximos de cada año. Tomamos los tres números que la Oficina Federal suiza del Medio Ambiente (BAFU) determinó para el Rin en Basilea con los años 1870 a 2015: 2583 m³/s, 587 m³/s y −0,0525. Para 100 años dan 4982 m³/s.",
+        "drift": "Si el río sube, cada año tiene su propia probabilidad. Los años secos se multiplican uno por uno.",
+        "reading": "Así se estima con pocos años: se busca la distribución que lleva el nombre de Emil Julius Gumbel y que tiene la misma media y la misma dispersión que las mediciones, y se lee en ella la crecida rara. Para 100 años es la media más 3,14 dispersiones.",
+        "bus_link": "Que el azar no tiene memoria se nota también en la parada:"
+      },
+      "symbols": {
+        "P": "probabilidad de al menos una crecida, de 0 a 1",
+        "T": "periodo de retorno: la crecida llega en promedio cada T años",
+        "n": "número de años",
+        "q": "caudal que alcanza la crecida de T años, en m³/s",
+        "L": "magnitud auxiliar, casi 1/T si T es grande",
+        "mu": "posición de la distribución, en m³/s",
+        "sigma": "anchura de la distribución, en m³/s",
+        "xi": "forma de la distribución, un número puro; por debajo de 0 hay un límite superior",
+        "p": "probabilidad de una crecida en el primer, segundo, … n-ésimo año",
+        "estimate": "caudal estimado de la crecida de T años, en m³/s",
+        "m": "media de los años medidos, en m³/s",
+        "s": "dispersión de los años medidos (desviación típica), en m³/s",
+        "gamma": "constante de Euler, 0,5772"
+      },
+      "computed": {
+        "houses": "Para cada casa y cada año el navegador saca un número al azar. Si queda por debajo de la probabilidad de ese año, la casa está en el agua. Si el río sube, toda la distribución se desplaza cada año la misma cantidad hacia arriba, y la probabilidad crece.",
+        "record": "La serie de mediciones sale de la misma distribución que las crecidas. Para la franja clara se sacan 1000 series así, se hace una estimación con cada una y se descartan 25 en cada extremo.",
+        "bias": "La distribución de Gumbel no tiene un número para la forma, el río del modelo sí. Por eso las estimaciones quedan en promedio cerca de un 2 % demasiado altas, incluso tras medir mucho tiempo.",
+        "left_out": "Falta mucho: a las casas de un mismo río les toca a la vez, los años húmedos y secos no siempre se suceden con independencia, y las presas, los lagos y las obras cambian un río. Que los cien ríos sean como el Rin en Basilea es elección nuestra."
+      },
+      "sweet": {
+        "answer": "En promedio, una vez en cien años, pero no según un horario. Cada año tiene la misma probabilidad del 1 %, también el año siguiente a una crecida. Quien suma las probabilidades obtiene un 30 % para treinta años. Pero es un 26 %: a algunas casas les toca dos veces, y a cambio otras se libran.",
+        "century": "En cien años justos no hay ninguna crecida centenaria con una probabilidad del 37 %, hay una con el 37 % y dos o más con el 26 %.",
+        "passau": "Lo irregular que es en la realidad lo muestran las marcas de crecidas de Passau, a orillas del Danubio. Entre crecidas del tamaño de una centenaria pasaron allí, desde 1501, una vez 37 y otra vez 192 años, hasta donde quedaron anotadas.",
+        "few_years": "También el tamaño es incierto. Para el Rin en Basilea, la BAFU estimó 4982 m³/s con 146 años, con un intervalo de confianza de 4474 a 5489. Solo con los 21 años de 1995 a 2015 salieron 5439, con 3725 a 7154. En nuestro modelo, en 95 de 100 series de 21 años, el caudal estimado llega de hecho entre cada 19 y cada 1700 años; hasta ahí llega la franja clara.",
+        "drift": "Y el cálculo da por hecho que el futuro es como el pasado. En una variante con tendencia, la BAFU encontró para 1870 a 2015 un aumento de 3,57 m³/s por año. Pero en ese tiempo cae también la primera corrección de las aguas del Jura (hasta 1891), que cambió el río. Si el aumento siguiera así cien años, la crecida hasta la que nuestra casa está a salvo llegaría al final cada 47 años. Es un ejemplo de cálculo y no un pronóstico: lo que el clima hace con un río cambia de un lugar a otro.",
+        "poll_link": "Cuánto se aprende de pocas muestras lo enseña también:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hundredflood": {
+          "thirty": {
+            "title": "Treinta años: 26 %",
+            "setting": "Casas a salvo hasta la crecida de 100 años, 30 años junto al río, sin subida.",
+            "reads": "100 % menos «Ninguna crecida».",
+            "why": "Comprueba la fórmula básica. A mano: 0,99³⁰ = 0,7397, o sea, 26,03 %."
+          },
+          "twice": {
+            "title": "Cien años: 26 % para dos o más",
+            "setting": "Casas a salvo hasta la crecida de 100 años, 100 años junto al río, sin subida.",
+            "reads": "«Dos o más».",
+            "why": "Comprueba cómo se reparten las crecidas entre ninguna, una y varias. A mano: 100 − 36,60 − 36,97 = 26,42 %."
+          },
+          "basel_100": {
+            "title": "El Rin en Basilea: 4982 m³/s",
+            "setting": "Casas a salvo hasta la crecida de 100 años.",
+            "reads": "El caudal por encima del cual está la casa.",
+            "why": "Comprueba el río con la tabla de la Oficina Federal suiza del Medio Ambiente. La tabla redondea a m³/s enteros, por eso se admite un 0,02 %."
+          },
+          "basel_300": {
+            "title": "Cada 300 años: 5475 m³/s",
+            "setting": "Casas a salvo hasta la crecida de 300 años.",
+            "reads": "El caudal por encima del cual está la casa.",
+            "why": "Comprueba la forma de la distribución muy lejos: tres veces más rara es solo una décima parte mayor. La tabla redondea, por eso se admite un 0,02 %."
+          },
+          "drift": {
+            "title": "El río sube: cada 47 años",
+            "setting": "Casas a salvo hasta la crecida de 100 años, 100 años junto al río, subida de 3,57 m³/s por año.",
+            "reads": "Cada cuántos años llega este caudal en el último año.",
+            "why": "Comprueba que una subida pequeña hace mucho más frecuente una crecida rara.",
+            "step": "La BAFU da una distribución sin tendencia y, en una segunda variante, la subida. La página aplica esa subida a la distribución sin tendencia; solo con los números de la segunda variante serían 50 años. En el centésimo año han pasado 99 años de subida, 353 m³/s. Vista desde el río, la casa está esa cantidad más abajo; su altura puesta en la distribución da la probabilidad del último año, y 1 dividido por ella, los años."
+          },
+          "reading": {
+            "title": "Leído en 21 años",
+            "setting": "21 años medidos, los años con que empieza la página, crecida de 100 años.",
+            "reads": "«Estimado a partir de las mediciones».",
+            "why": "Comprueba la estimación con la media y la dispersión que están al lado.",
+            "step": "La fuente da la anchura, 0,78 veces la dispersión, y el caudal para cada probabilidad. Todo junto: la media más 3,137 dispersiones, 2743,2 + 3,137 · 667,9 = 4838 m³/s."
+          }
+        }
+      },
+      "symbols": {
+        "hundredflood_P": "Probabilidad buscada",
+        "hundredflood_q": "Caudal de la crecida, en m³/s",
+        "hundredflood_L": "Magnitud auxiliar",
+        "hundredflood_T": "Años que pasan en promedio entre dos crecidas así, en el centésimo año",
+        "hundredflood_h": "Caudal por encima del cual está la casa, 4981,66 m³/s",
+        "hundredflood_h100": "El mismo caudal visto desde el río ya subido, en m³/s",
+        "hundredflood_z": "Magnitud auxiliar",
+        "hundredflood_m": "Media de las mediciones, en m³/s",
+        "hundredflood_s": "Dispersión de las mediciones, en m³/s",
+        "hundredflood_estimate": "Caudal estimado, en m³/s",
+        "hundredflood_k": "Tantas dispersiones por encima de la media"
+      }
+    }
+  }
+}

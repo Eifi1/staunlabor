@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flashcharge": {
+      "at": {
+        "camera": "Un appareil photo à flash intégré ne contient qu’une petite pile. Après chaque éclair, il faut attendre quelques secondes que le suivant soit prêt. L’éclair lui-même est fini avant qu’on l’ait vraiment vu.",
+        "page": "Vous voyez ici ce qui se passe pendant l’attente. Le calcul prend les données d’un appareil jetable de travaux pratiques universitaires : un condensateur de 160 µF chargé à 320 V, environ 1 Ω dans le tube allumé, environ 7 s de charge. Un vrai flash reste fermé : son condensateur, avertit l’université du Colorado, peut donner une décharge douloureuse même sans la pile."
+      },
+      "view_scene": "À gauche la pile, au milieu le condensateur et son niveau, à droite le tube devant son réflecteur. Entre eux figure la puissance avec laquelle il se remplit et se vide",
+      "view_chart": "À gauche, l’énergie du condensateur, qui croît régulièrement pendant des secondes. À droite, la puissance dans le tube, qui s’éteint en quelques fractions de milliseconde",
+      "view_trick": "Quatre rectangles de même aire : 1 W pendant 8 s, 2 W pendant 4 s, 4 W pendant 2 s, 8 W pendant 1 s",
+      "play": {
+        "title": "Charger, déclencher",
+        "hint": "Déclenchez d’abord avec le condensateur plein. Puis déclenchez de nouveau tout de suite, avant qu’il soit rempli.",
+        "flash": "Déclencher",
+        "fill": "Remplir",
+        "waited": "En charge depuis",
+        "waited_hint": "Depuis combien de temps le condensateur se charge, compté à partir du vide. La moitié du temps de charge est marquée.",
+        "volts": "Tension une fois plein",
+        "volts_hint": "La charge s’arrête à cette tension. Deux fois la tension, c’est quatre fois l’énergie. Marqués : 160 et 320 V.",
+        "capacitance": "Capacité du condensateur",
+        "capacitance_hint": "La charge qu’il prend par volt. Marqués : l’appareil jetable avec 160 µF et un grand flash avec 930 µF.",
+        "power": "Puissance de charge",
+        "power_hint": "Ce qui arrive dans le condensateur. La pile donne davantage, car le circuit de charge chauffe lui aussi. L’appareil jetable est marqué.",
+        "tube": "Résistance du tube",
+        "tube_hint": "Celle du gaz allumé. Trois types sont marqués : 0,5 Ω pour les séries rapides, 1 Ω l’habituel, 1,5 Ω pour des éclairs plus longs.",
+        "status": {
+          "full": "Le condensateur est plein : {{e}} J.",
+          "part": "Pas encore plein : du vide à {{e}} J, il faut {{s}} s.",
+          "empty": "Le condensateur est vide, il n’y a donc pas d’éclair. Le remplir prend {{s}} s.",
+          "last": "Le dernier éclair : {{e}} J en {{ms}} ms environ, soit {{kw}} kW.",
+          "early": "Il est venu trop tôt et n’avait que {{pct}} % de l’énergie complète."
+        },
+        "stored": "Énergie dans le condensateur",
+        "stops": "{{n}} diaphragmes sous le plein",
+        "volts_now": "Tension",
+        "left": "Attente restante",
+        "tau": "Durée de l’éclair, R·C",
+        "tenth": "Au-dessus d’un dixième du pic",
+        "mean": "Puissance de l’éclair, E/RC",
+        "peak": "Puissance au premier instant",
+        "amps": "à {{a}} A",
+        "squeeze": "Puissance par rapport à la charge",
+        "cells": "Piles AA pour la même puissance",
+        "lamp": "Temps qu’il faut à une lampe de 800 lumens pour autant de lumière",
+        "caption": "Le niveau montre l’énergie, et la charge se déroule en temps réel. L’éclair est dessiné bien plus long et plus doux qu’il ne l’est. Le nombre de droite vaut pour un éclair déclenché maintenant."
+      },
+      "chart": {
+        "fill": "Charge",
+        "flash": "Éclair",
+        "caption": "À gauche des secondes, à droite des millisecondes. L’aire sous la courbe de droite est l’énergie économisée à gauche. Déclenchée trop tôt, la courbe reste plus basse."
+      },
+      "trick": {
+        "caption": "Tous les rectangles ont la même aire, et l’aire est l’énergie : 8 J. Deux fois moins long signifie deux fois plus haut."
+      },
+      "model": {
+        "intro": "Un condensateur garde de la charge électrique sur deux surfaces métalliques très proches. Un circuit élève la petite tension de la pile à quelques centaines de volts et le remplit ainsi peu à peu. Quand on amorce le tube, son gaz se met à conduire, et toute la charge s’y précipite d’un coup.",
+        "energy": "L’énergie stockée croît avec la capacité et avec le carré de la tension.",
+        "wait": "L’attente : l’énergie divisée par la puissance de charge. Que cette puissance reste la même est une hypothèse de cette page.",
+        "flash": "La puissance de l’éclair, calculée comme si toute l’énergie arrivait régulièrement pendant la durée R·C. En réalité, il en passe plus au début et moins à la fin.",
+        "numbers": "L’appareil jetable dans ce modèle : avec 1,2 W, 8,2 J se réunissent en 6,8 s. L’éclair les rend en 0,16 ms environ, avec 51 kW, et même 102 kW au tout premier instant. L’énergie est la même les deux fois. Seule la durée est environ 43 000 fois plus courte, et la puissance est donc autant de fois plus grande.",
+        "early": "Déclenchez après la moitié du temps de charge, et il n’y a que la moitié de l’énergie. En photographie on dit : un diaphragme de moins. La tension est déjà à 71 %, car elle monte vite au début, puis de plus en plus lentement."
+      },
+      "computed": {
+        "circuit": "Deux circuits simples sont calculés : d’abord une source de puissance constante sur le condensateur, puis le condensateur sur une résistance fixe. Tous deux ont des formules closes ; rien n’est calculé pas à pas.",
+        "filling": "Pendant la charge, l’énergie croît régulièrement avec le temps, donc la tension avec sa racine, jusqu’à ce que le circuit s’arrête à la pleine tension.",
+        "emptying": "Pendant l’éclair, la tension tombe à 1/e, soit 37 %, en chaque durée R·C. La puissance va comme le carré de la tension et tombe donc deux fois plus vite ; après R·C, 86 % de l’énergie est rendue.",
+        "battery": "Le plus qu’une pile puisse donner : quand ce qu’elle alimente a la même résistance qu’elle à l’intérieur.",
+        "values": "La capacité, la tension, le tube et le temps de charge viennent de travaux pratiques du Rensselaer Polytechnic Institute. Les 1,2 W en sont calculés, non mesurés. La pile AA est prise à 1,5 V et 0,2 Ω ; Energizer donne 0,15 à 0,3 Ω pour des piles neuves, selon la taille.",
+        "real": "D’après Wikipédia, les flashs intégrés durent environ 1 ms à pleine puissance, à peu près six fois plus qu’ici. Avec les mêmes 8,2 J, la puissance ne serait alors que de 8 kW environ. La forme aussi est différente, car le tube n’est pas une résistance fixe et les fils ne laissent pas le courant monter en un instant. Un exemple de calcul de Wikipédia reste 0,8 ms au-dessus de la moitié du pic et 2,2 ms au-dessus d’un dixième, soit 2,7 fois plus. Dans ce modèle, le rapport est toujours 3,3.",
+        "left_out": "Sont laissés de côté l’amorçage, la résistance propre du condensateur, la tension qui reste quand le tube s’éteint, la pile qui s’épuise et l’électronique qui coupe un éclair avant sa fin."
+      },
+      "sweet": {
+        "trick": "Le condensateur ne crée pas d’énergie, il l’économise. Divisez par deux le temps où elle est rendue, et la puissance double. Du temps de charge de l’appareil jetable à son éclair, il y a un peu plus de 15 divisions par deux.",
+        "battery": "Pourquoi ne pas faire l’éclair directement avec la pile ? Une pile AA peut donner environ 2,8 W au plus, freinée par sa propre résistance. Pour les 51 kW de l’éclair dans ce modèle, il faudrait environ 18 000 piles, toutes à leur limite. Voilà pourquoi le flash doit d’abord se charger.",
+        "light": "L’éclair éblouit, mais ce n’est pas beaucoup de lumière. Selon une règle pratique prudente pour les tubes à éclairs, 35 lumens par watt, une lampe de 800 lumens donne autant de lumière en 0,36 s. Seulement, pendant ce temps, tout ce qui bouge devient flou.",
+        "charged": "Le défibrillateur, qui a sa propre page ici, utilise la même astuce : lui aussi économise d’abord, puis rend tout en quelques millisecondes."
+      },
+      "symbols": {
+        "E": "énergie dans le condensateur",
+        "C": "capacité du condensateur",
+        "U": "tension aux bornes du condensateur",
+        "t": "temps depuis le début de la charge",
+        "Pin": "puissance qui le remplit",
+        "Pmean": "puissance de l’éclair",
+        "R": "résistance du tube allumé",
+        "P": "puissance dans le tube",
+        "U0": "tension au déclenchement",
+        "tflash": "temps depuis le déclenchement",
+        "Pmax": "plus grande puissance de la pile",
+        "UB": "tension de la pile",
+        "r": "résistance interne de la pile"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashcharge": {
+          "camera": {
+            "title": "Un appareil courant : presque 15 J",
+            "setting": "330 µF chargés à 300 V.",
+            "reads": "330 µF à 300 V, courants dans les appareils photo, stockent presque 15 J.",
+            "why": "Compare l’énergie à un chiffre publié. Le calcul exact donne 14,85 J, 1,0 % de moins que le 15 arrondi."
+          },
+          "gun": {
+            "title": "Un grand flash : 60 J",
+            "setting": "930 µF à 360 V, avec un tube de 1,5 Ω et 6 W de charge, qui ne comptent pas pour l’énergie.",
+            "reads": "Le fabricant du tube compte 60 watts-secondes par éclair ; une watt-seconde est un joule.",
+            "why": "Vérifie l’énergie avec un condensateur bien plus grand. La source arrondit : exactement, c’est 60,26 J, 0,4 % de plus."
+          },
+          "beacon": {
+            "title": "Une balise : un éclair par seconde",
+            "setting": "100 µF, 500 V et 12,5 W de charge.",
+            "reads": "12,5 watts-secondes par éclair et un éclair par seconde font 12,5 W en moyenne.",
+            "why": "Vérifie le temps de charge : ce qui part en une seconde doit être remplacé en une seconde."
+          },
+          "tenth": {
+            "title": "Au-dessus d’un dixième du pic : 0,1842 ms",
+            "setting": "L’appareil jetable : 160 µF et 1 Ω.",
+            "reads": "La tension tombe comme e puissance −t/RC, et t₀.₁ est la durée où la lumière dépasse un dixième de son pic.",
+            "why": "Vérifie à quelle vitesse l’éclair s’éteint.",
+            "step": "La puissance va comme le carré de la tension, donc comme e puissance −2t/RC. Un dixième est atteint quand 2t/RC = ln 10, soit à t = 1,1513 · RC. Avec RC = 0,16 ms, cela fait 0,1842 ms. On suppose que la lumière suit la puissance."
+          },
+          "early": {
+            "title": "Un diaphragme trop tôt : 226,3 V",
+            "setting": "L’appareil jetable après 3,41 s, la moitié du temps de charge.",
+            "reads": "Un diaphragme de moins, c’est la moitié de l’énergie, et l’énergie va comme le carré de la tension.",
+            "why": "Vérifie le déroulement de la charge : moitié du temps, moitié de l’énergie, mais pas moitié de la tension.",
+            "step": "À puissance de charge constante, la moitié de l’énergie est là après la moitié du temps. La tension vaut alors 320 V divisés par √2, soit 226,3 V."
+          },
+          "sum": {
+            "title": "Rien ne se perd : 8,192 J",
+            "setting": "L’appareil jetable, entièrement chargé.",
+            "reads": "L’énergie stockée est ½ · C · U² ; à la décharge, la tension tombe comme e puissance −t/RC.",
+            "why": "Vérifie que l’éclair rend exactement ce qui a été économisé.",
+            "step": "La puissance U²/R · e puissance −2t/RC, additionnée sur toute la durée, vaut U²/R · RC/2 = ½ · C · U². La page l’additionne en 2000 pas ; on compare à ½ · 160 µF · (320 V)² = 8,192 J."
+          }
+        }
+      },
+      "symbols": {
+        "flashcharge_E": "énergie dans le condensateur",
+        "flashcharge_C": "capacité du condensateur",
+        "flashcharge_U": "pleine tension du condensateur",
+        "flashcharge_R": "résistance du tube allumé",
+        "flashcharge_t": "temps de charge du vide au plein",
+        "flashcharge_Pin": "puissance qui le remplit",
+        "flashcharge_t01": "durée où la puissance dépasse un dixième du pic",
+        "flashcharge_Uhalf": "tension après la moitié du temps de charge",
+        "flashcharge_tflash": "temps depuis le déclenchement"
+      }
+    }
+  }
+}

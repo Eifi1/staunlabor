@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "beerfoam": {
+      "view_foam": "Un verre de bière avec sa mousse et, à côté, la hauteur mesurée de la mousse pendant six minutes et la courbe de la règle choisie",
+      "view_halves": "La hauteur de mousse des trois bières pendant six minutes, sur un axe où chaque division par deux est un pas de même taille",
+      "at": {
+        "mug": "Une bière fraîchement servie dans un verre droit, avec 14 à 17 cm de mousse. Elle descend, et au bout d’un moment la moitié a disparu.",
+        "guess": "Devinez d’abord : après le même temps encore, tout a-t-il disparu, ou seulement la moitié du reste ? Les points viennent de trois bières mesurées par le physicien munichois Arnd Leike. Ils lui ont valu le prix Ig Nobel de physique 2002."
+      },
+      "play": {
+        "title": "Faites passer la courbe par les points",
+        "hint": "Choisissez une bière et une règle, et réglez quand la moitié de la mousse a disparu. Les points sont mesurés, la courbe est calculée.",
+        "best": "Meilleure courbe",
+        "beer": "Bière",
+        "beer_erdinger": "Erdinger",
+        "beer_augustiner": "Augustiner",
+        "beer_budvar": "Budvar",
+        "law": "En un même temps, il part",
+        "law_halves": "toujours la moitié",
+        "law_same": "toujours autant",
+        "half": "Moitié partie après",
+        "half_hint": "En secondes (s). « Meilleure courbe » cherche la valeur qui s’approche le plus des points mesurés.",
+        "time": "Temps depuis le début",
+        "time_hint": "En secondes (s), jusqu’à 360. C’est la durée de la mesure.",
+        "caption": "Le verre et le graphique ont la même échelle, seule la bière sous la mousse est raccourcie. Petits points : mesurés, avec leur barre d’erreur. Le grand point montre la mousse du verre. 1/2, 1/4, 1/8 : ce qui reste selon la règle. Les bulles ne sont que dessinées. Six minutes passent en douze secondes.",
+        "height_tile": "Hauteur de mousse",
+        "left_tile": "Encore là",
+        "misfit_tile": "Écart χ²",
+        "misfit_note": "8 à 18 serait bon",
+        "tau_tile": "Durée de vie τ",
+        "gone_tile": "Plus rien après",
+        "status": {
+          "now": "Après {{time}} s, la règle laisse {{height}} cm de mousse ; au début il y en avait {{start}} cm.",
+          "best": "Cette règle ne peut s’approcher davantage des points, et elle s’accorde avec la mesure : χ² = {{misfit}}.",
+          "best_poor": "Cette règle ne peut s’approcher davantage des points. Avec χ² = {{misfit}}, elle s’en écarte pourtant plus que ne le laissent attendre les erreurs de mesure.",
+          "good": "La courbe s’accorde avec la mesure, mais elle pourrait s’approcher encore un peu : χ² = {{misfit}}.",
+          "poor": "La courbe manque les points : χ² = {{misfit}}. Un autre temps convient mieux."
+        }
+      },
+      "chart": {
+        "height": "Hauteur de la mousse, cm",
+        "time": "Temps, min"
+      },
+      "sweet": {
+        "answer": "Selon la meilleure règle, il n’y a pas de fin fixe, seulement une demi-vie. Dans l’expérience, à 19 °C, elle était d’environ 191 secondes pour l’Erdinger Weissbier, 116 pour la Budweiser Budvar et 85 pour l’Augustinerbräu. Après six minutes, il restait 5,2 des 17 cm, et des 14 cm des deux autres, 0,9 et 0,7.",
+        "why": "Ce qui disparaît en une seconde n’est pas une quantité fixe, mais une part fixe de ce qui reste : beaucoup de mousse perd beaucoup, peu de mousse perd peu. S’il en partait toujours autant, tout aurait disparu après deux fois ce temps. Cette ligne droite manque nettement les trois bières.",
+        "caption": "Sur cet axe, chaque division par deux est un pas de même taille, et la règle des moitiés devient une droite. Points : mesurés, avec une barre d’erreur qui s’arrête au bord inférieur. Droites : la meilleure règle des moitiés pour chaque bière.",
+        "end": "Ce n’est pas réglé exactement comme une horloge. La mousse de la Budvar est passée de 14 à 7 cm en deux minutes, puis à 3,5 dans les deux suivantes. Deux minutes plus tard, il aurait dû en rester 1,75 cm ; on en a mesuré 0,9, avec une erreur de 0,4. Le dernier reste est donc parti plutôt plus vite.",
+        "dice": "La même règle vaut pour les noyaux atomiques, et pour des dés dont on retire les six après chaque lancer. Là, elle découle du fait qu’aucun noyau ni aucun dé ne vieillit. Les bulles de la mousse vieillissent, leurs parois s’amincissent. Que la règle convienne si bien à la bière est mesuré, non déduit :"
+      },
+      "model": {
+        "measured": "Leike a rempli un verre droit de 7,2 cm de diamètre avec une bouteille fraîchement ouverte et a lu la hauteur de la mousse 15 fois en six minutes. Les valeurs de l’Erdinger sont des moyennes de sept essais, celles des autres de quatre chacune. On compte à partir du moment où la mousse descend déjà.",
+        "share_reads": "Plus la mousse est haute, plus elle descend vite : chaque seconde, la même part est perdue.",
+        "halves_reads": "Il en découle la règle des moitiés : après chaque demi-vie, la moitié du reste a disparu. Après la durée de vie τ, il reste 37 %.",
+        "line": "Pour comparer, l’hypothèse plus simple selon laquelle la même quantité de mousse disparaît chaque seconde :",
+        "line_reads": "La hauteur descend sur une droite. Après deux fois la demi-vie, il ne reste rien, et cela ne change plus.",
+        "causes": "Pourquoi la mousse disparaît, aucune des deux règles ne le dit. Entre les bulles, du liquide s’écoule vers le bas, les parois s’amincissent et des bulles fusionnent. De plus, du gaz passe des petites bulles dans les grandes, car la pression est plus forte dans les petites. On peut freiner les deux, mais pas les arrêter.",
+        "soda": "La mousse de bière tient des minutes parce que des protéines du malt soutiennent les parois des bulles : là où une paroi s’amincit, du liquide revient. La limonade et le champagne pétillent aussi, mais leur mousse disparaît vite. Il n’y en a pas de mesure ici."
+      },
+      "computed": {
+        "search": "L’écart χ² dit si une courbe convient. Cette page le calcule et cherche, en divisant l’intervalle par deux, le temps pour lequel il est le plus petit.",
+        "misfit_reads": "La distance de chaque point à la courbe, rapportée à sa propre erreur, mise au carré et additionnée sur les 14 points après le début. Une distance égale à l’erreur compte pour 1. Avec un nombre ajusté, on attend environ 13 ; de 8 à 18, c’est bon.",
+        "results": "Avec la règle des moitiés, la page trouve χ² = 11,1, 12,5 et 24,4 pour l’Erdinger, l’Augustiner et la Budvar, avec la droite 129, 86 et 161. Ce sont les valeurs de Leike lui-même. La droite est exclue. Pour la Budvar, la règle des moitiés est elle aussi à la limite : un écart aussi grand ou plus grand n’arriverait par hasard que dans environ 3 % des cas. Avec trois bières, il est toutefois plus probable que l’une soit touchée ; Leike a donc jugé la règle compatible avec les trois.",
+        "pattern": "Les écarts ne sont pas non plus bien mélangés. Pour l’Erdinger, les neuf premiers points après le début sont sous la meilleure courbe et les cinq derniers au-dessus. Cela vient en partie de ce que tous les points proviennent des mêmes essais et peuvent être ensemble trop hauts ou trop bas.",
+        "other": "Un groupe de Brême, Sauerbrei, Hass et Plath, a aussi mesuré de la mousse de bière en 2006 et l’a contredit : elle ne suit pas une simple fonction exponentielle. Il voit dans la décroissance deux processus : le liquide s’écoule et les bulles se réarrangent. Nous n’avons pu lire que le résumé de son article, c’est pourquoi la page ne trace pas sa courbe.",
+        "left_out": "Il manque : les premières secondes, où la mousse monte encore, la forme et la propreté du verre, la façon de servir et l’âge de la bière. Une seule mesure à 11 °C a donné pour l’Erdinger une durée de vie de 255 au lieu de 276 s, avec une erreur de 14 s. La demi-vie ne dit rien de la qualité d’une bière."
+      },
+      "symbols": {
+        "h": "hauteur de la mousse",
+        "t": "temps depuis le début",
+        "h0": "hauteur au début, mesurée",
+        "half": "demi-vie : après elle, la moitié a disparu",
+        "tau": "durée de vie : après elle, il reste 37 %",
+        "chi": "écart de la courbe aux points",
+        "mi": "hauteur mesurée du point i",
+        "hi": "hauteur de la courbe au temps de ce point",
+        "sigma": "erreur de cette mesure"
+      }
+    },
+    "checks": {
+      "cases": {
+        "beerfoam": {
+          "erdinger": {
+            "title": "Erdinger : durée de vie 276 s",
+            "setting": "Erdinger, toujours la moitié, moitié partie après 191 s.",
+            "reads": "La meilleure courbe a la même durée de vie que chez Leike. La moitié a donc disparu après environ 191 s.",
+            "why": "Vérifie ensemble les mesures recopiées, la règle et la recherche de la meilleure courbe."
+          },
+          "budvar": {
+            "title": "Budvar : durée de vie 168 s",
+            "setting": "Budvar, toujours la moitié, moitié partie après 116 s.",
+            "reads": "La page trouve 167,6 s ; Leike donne des secondes entières.",
+            "why": "Vérifie la même chose sur une bière dont les points suivent moins bien la règle."
+          },
+          "misfit": {
+            "title": "Budvar : écart 24,4",
+            "setting": "Budvar, toujours la moitié, moitié partie après 116 s.",
+            "reads": "L’écart ne peut être plus petit. On attendrait environ 13.",
+            "why": "Vérifie la somme sur les 14 points avec leurs erreurs."
+          },
+          "straight": {
+            "title": "Erdinger : la droite manque les points",
+            "setting": "Erdinger, toujours autant, moitié partie après 207 s.",
+            "reads": "Même la meilleure droite a un écart de 129, environ dix fois ce qu’on attend.",
+            "why": "Vérifie la seconde règle, y compris l’endroit où il n’y a plus de mousse."
+          },
+          "six_minutes": {
+            "title": "Erdinger après six minutes : 4,6 cm",
+            "setting": "Erdinger, toujours la moitié, moitié partie après 191 s, temps 360 s.",
+            "reads": "Selon la règle, il reste 4,60 cm. On a mesuré 5,2 cm avec une erreur de 0,5.",
+            "why": "Vérifie que la règle des moitiés est la même que la formule de Leike avec la fonction exponentielle.",
+            "step": "Dans la formule de Leike, on met τ = 191 s / ln 2 = 275,6 s : 17 cm · e puissance −(360 / 275,6) = 4,60 cm."
+          },
+          "line_height": {
+            "title": "Budvar sur la droite : 3,5 cm après 200 s",
+            "setting": "Budvar, toujours autant, moitié partie après 133 s, temps 200 s.",
+            "reads": "Selon la droite, il reste 3,47 cm.",
+            "why": "Vérifie la droite en un point qui n’est pas la moitié.",
+            "step": "Après 2 · 133 = 266 s, tout a disparu ; il part donc 14 / 266 = 0,0526 cm par seconde. En 200 s, cela fait 10,53 cm, il reste 3,47 cm."
+          }
+        }
+      },
+      "symbols": {
+        "beerfoam_h": "hauteur de la mousse",
+        "beerfoam_t": "temps depuis le début",
+        "beerfoam_h0": "hauteur au début, mesurée",
+        "beerfoam_half": "demi-vie : après elle, la moitié a disparu",
+        "beerfoam_tau": "durée de vie : après elle, il reste 37 %",
+        "beerfoam_chi": "écart de la courbe aux points",
+        "beerfoam_mi": "hauteur mesurée du point i",
+        "beerfoam_hi": "hauteur de la courbe au temps de ce point",
+        "beerfoam_sigma": "erreur de cette mesure"
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "melting": {
+      "at": {
+        "sheet": "Ön előtt egy 224 argonatomból álló réteg fekszik, egyetlen atomnyi vastag. Hidegben rendet tartanak: mindegyiknek hat szomszédja van, mint a lép sejtjeinek.",
+        "heat": "Ön melegíti a réteget. Az atomok egyre jobban remegnek, a hőmérő emelkedik. Aztán a rács enged: a sorok felbomlanak, az atomok összevissza vándorolnak. A hőt vissza is veheti.",
+        "model": "Mindez számítás, nem film: egy kevés atomból álló modell, amelyben másodpercek mutatják, mi történik nagyjából a másodperc egymilliárdod része alatt."
+      },
+      "view_scene": "Rajz: az atomréteg, mellette egy hőmérő",
+      "view_chart": "Diagram: a hőmérséklet a bevitt hő függvényében",
+      "view_share": "Diagram: hová megy a hő, mozgásba vagy az atomok közé",
+      "chart": {
+        "heat": "bevitt hő (kJ/mol)",
+        "kelvin": "hőmérséklet (K)",
+        "yours": "az Ön kísérlete",
+        "recorded": "rögzített futás",
+        "caption": "Az Ön kísérlete és egy korábbi. Ahol a vonal nem emelkedik tovább, ott olvad a réteg."
+      },
+      "share": {
+        "energy": "energia (kJ/mol)",
+        "motion": "mozgásban",
+        "stored": "az atomok között",
+        "caption": "Hová ment a hő a rögzített futásban. A hőmérő csak a mozgást mutatja."
+      },
+      "play": {
+        "title": "A réteg melegítése",
+        "hint": "Hagyja menni a fűtést, és figyelje a hőmérőt, amikor a sorok felbomlanak. Utána vegye vissza a hőt.",
+        "caption": "A teli korongoknak hat szomszédjuk van, a gyűrűknek több vagy kevesebb. Ami balra kimegy, jobbról bejön.",
+        "sheet": "Réteg",
+        "whole": "Ép",
+        "hole": "Lyukas",
+        "heater": "Fűtés",
+        "warm": "Fűt",
+        "off": "Ki",
+        "cool": "Hűt",
+        "skip": "+{{time}} ns",
+        "heat": "Hő időegységenként",
+        "heat_hint": "Mennyi hőt kap egy mól atom egy nanoszekundum alatt. Nulla alatt elvonjuk.",
+        "kelvin_tile": "Hőmérséklet",
+        "order_tile": "Hat szomszédú atomok",
+        "heat_tile": "Bevitt hő",
+        "stored_tile": "Ebből az atomok között",
+        "tremble_tile": "A távolságok szórása",
+        "area_tile": "Egy atom területe, nyugvó = 100 %",
+        "status": {
+          "holds": "A rács tart: a legtöbb atomnak hat szomszédja van.",
+          "partly": "A rend hézagos: sok atomnak nincs meg a hat szomszédja.",
+          "gone": "A rend eltűnt: az atomoknak kevesebb mint a felének van hat szomszédja.",
+          "idle": "Hő se nem jön, se nem megy.",
+          "heating": "A fűtés be van kapcsolva.",
+          "cooling": "A hűtés be van kapcsolva.",
+          "hot": "A fűtés magától kikapcsolt: sokkal melegebben a folyadék elpárologna.",
+          "cold": "A hűtés magától kikapcsolt: itt ennél nem lesz hidegebb."
+        }
+      },
+      "model": {
+        "intro": "A modell csak atomokat ismer és a köztük ható erőt. Senki sem mondta neki, hogy létezik szilárd és folyékony anyag.",
+        "pair": "A Lennard-Jones-potenciál: két atom vonzza egymást, amíg szinte összeérnek, aztán hevesen taszítják egymást. Argonnál ε/k = 120 K és σ = 0,34 nm. Két magányos atom 0,382 nm távolságban nyugszik, a rétegben 0,378 nm-re.",
+        "newton": "Newton törvénye, minden atomra külön: az összes szomszéd ereje együtt gyorsítja.",
+        "temperature": "A hőmérséklet nem más, mint az átlagos mozgási energia. A lapos rétegben minden atom két irányban mozoghat, ezért áll bal oldalon N·k·T.",
+        "balance": "Hová megy a hő: egy része mozgássá válik, a többi az atomok között tárolódik, mert a szomszédok a vonzásuk ellenében távolodnak el egymástól.",
+        "numbers": "Miután a rend eltűnt, két rögzített futásunk átlagosan 48,6 K-en és 48,2 K-en van; az egyes értékek 47,7 és 49,2 K, a lyukas rétegnél 45,8 és 51,0 K között mozognak. Asenjo és társai 2011-ben többnyire 36 864, néhány futásban 90 000 ilyen atommal számoltak. Az átmenetet 0,408·ε/k értéknél találták; a mi 120 K-ünkkel ez 49,0 K. Egyetlen argonrétegre grafiton Patrykiejew 49,7 K-t ad meg mért értékként.",
+        "real": "Egy valódi argondarab nem lapos, és csak 83,8 K-en olvad meg. Ugyanez az erő három dimenzióban számolva 82,8 K-t ad. A jégben más erők hatnak, és más a rácsa; hogy a hő olvadás közben nem melegíti, az ott is igaz.",
+        "debated": "Vitatott, hogy egy lapos kristály egy lépésben olvad-e vagy kettőben. 224 atommal ezt nem lehet eldönteni.",
+        "to_packing": "A golyók vonzás nélkül is ugyanerre a rendre találnak:"
+      },
+      "symbols": {
+        "V": "két atom energiája r távolságban",
+        "r": "a két atom távolsága",
+        "eps": "a gödör mélysége: ennyi energia választ szét két atomot",
+        "sigma": "az a távolság, ahol az energia nulla",
+        "m": "egy atom tömege",
+        "ai": "az i. atom gyorsulása",
+        "rij": "az i. és a j. atom távolsága",
+        "nabla": "milyen meredeken nő az energia az i. atom helyén",
+        "T": "hőmérséklet",
+        "N": "az atomok száma, 224 vagy 205",
+        "k": "Boltzmann-állandó",
+        "vi": "az i. atom sebessége",
+        "Q": "bevitt hő",
+        "dT": "a hőmérséklet változása",
+        "dU": "az atomok között tárolt energia változása",
+        "L": "a doboz szélessége",
+        "eta": "milyen gyorsan nő a doboz",
+        "K": "az összes atom mozgási energiája",
+        "W": "az erők nyomása: erő szorozva távolsággal, az összes párra összegezve",
+        "M": "a doboz tehetetlensége"
+      },
+      "computed": {
+        "steps": "Minden atomhoz két hely és két sebesség tartozik: az összes egyenletet együtt, lépésről lépésre oldjuk meg, egy lépés 21,5 billiárdod másodperc. Minden lépés visszafelé is ugyanúgy megtehető; ezért az energia több tízezer lépésen át is megmarad.",
+        "box": "A doboz lélegzik: ha az atomok kifelé nyomnak, nő, ha összehúzódnak, zsugorodik. Így a rétegre nem nehezedik nyomás, és olvadáskor kitágulhat.",
+        "heater": "A fűtés minden lépés után azonos arányban gyorsítja fel az összes atomot, így pontosan a beállított hő adódik hozzá. Egyetlen tűzhely sem fűt ilyen gyorsan; a lassabb számítás sokkal tovább tartana.",
+        "reading": "A kijelzés 400 lépés átlaga. Szomszédok azok az atomok, amelyek 0,51 nm-nél közelebb vannak egymáshoz. A távolságok szórása a Lindemann-indexet követi, amely időben veszi azt.",
+        "left_out": "Kihagytuk a harmadik dimenziót és a kvantumfizikát, amely nélkül a hideg argon több hőt venne fel, mint valójában. A vonzás 0,85 nm-nél véget ér. Ilyen kevés atomnál a rács minden újraindításkor kissé más pillanatban enged."
+      },
+      "sweet": {
+        "cold": "A hideg rácsban minden atom a helye körül remeg. Az Ön által bevitt hőnek nagyjából a fele megy ebbe a remegésbe, és a hőmérő csak ezt a felét mutatja. A másik fele a szomszédok közötti megfeszült erőkben rejlik.",
+        "gives": "Aztán a rács enged. A rögzített futásban a réteg 53 K-ig melegszik; ekkor elveszti a rendjét, és 48 K-re esik, miközben a fűtés tovább megy. 0,3 kJ/mol a hideg rácsot 17 K-nel melegítette; ebben a futásban az utolsó 0,3 kJ/mol már nem melegíti a réteget. Ez a hő a szomszédokat húzza szét. Ha a rend eltűnt, a folyékony réteg további fűtéskor újra melegszik, újraindításonként hol előbb, hol később; a lyukas réteg futásában még 45,8 K-ről 51,0 K-re emelkedik. A lyuk nélküli futás végén az összes hő 76 %-a az atomok között van.",
+        "edge": "Hogy először túl meleg lesz, annak a hiányzó perem az oka. Próbálja ki a lyukkal: a széle hamarabb enged, és a rögzített futásban a réteg 49 K alatt marad, amíg a rend el nem tűnik. A valódi kristályoknak mindig van felületük; rajta már az olvadáspont alatt is lehet egy szinte folyékony hártya. Ha visszaveszi a hőt, az atomok visszatalálnak a sorokba, néha hibákkal.",
+        "to_saltice": "A jég akkor is megolvadhat, ha senki sem fűti:",
+        "to_contact": "És hogy a hő milyen gyorsan jut el a jégig, az az alátéttől függ:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "melting": {
+          "spacing": {
+            "title": "Milyen messze vannak a szomszédok",
+            "setting": "Az ép réteg a kezdettől, nanoszekundumonként 2 kJ/mol.",
+            "reads": "Két magányos atom energiája 2^(1/6)·σ távolságban a legkisebb.",
+            "why": "Az erőt és a nyugvó rácsot ellenőrzi. A rétegben a távolabbi atomok is húznak, és 0,8 %-kal közelebb hozzák a szomszédokat; 1 % megengedett."
+          },
+          "melts": {
+            "title": "Több tízezer atommal szemben",
+            "setting": "Az ép réteg a kezdettől, nanoszekundumonként 2 kJ/mol.",
+            "reads": "Asenjo és társai 0,40815·ε/k értéknél találták az ugrást a szilárdból a folyékonyba, argonnál ε/k = 120 K.",
+            "why": "Azt a hőmérsékletet ellenőrzi, amelyen a réteg olvad: a rögzített futás átlagát, miután az atomok kevesebb mint felének van hat szomszédja. 5 % megengedett, mert itt csak 224 atom van és egyetlen futás."
+          },
+          "layer": {
+            "title": "Egy megmért réteggel szemben",
+            "setting": "A lyukas réteg a kezdettől, nanoszekundumonként 2 kJ/mol.",
+            "reads": "Egy nem egészen teli argonrétegre grafiton Patrykiejew 49,7 K-t ad meg mért értékként.",
+            "why": "A modellt a valósággal veti össze. Ott a réteg grafiton fekszik és sokkal nagyobb, ennek a futásnak az értékei pedig 45,8 és 51,0 K között vannak; 8 % megengedett."
+          },
+          "half": {
+            "title": "A fele a rugókba megy",
+            "setting": "Az ép réteg a kezdetkor: a nyugvó rács 20 K-nek megfelelő mozgást kapott.",
+            "reads": "Rugóknál a mozgás és a feszülés átlagosan ugyanannyi energiát tartalmaz.",
+            "why": "Azt ellenőrzi, jól oszlik-e el a hő a rácsban. 8 % megengedett, mert 224 atom még ingadozik.",
+            "step": "Kis kitéréseknél a szomszédok közötti erők olyanok, mint a rugók. Kezdetben minden mozgás, 20 K; aztán a mozgás és a rugók megosztoznak az energián, és 10 K marad."
+          },
+          "tremble": {
+            "title": "Mennyire szóródnak a távolságok",
+            "setting": "Az ép réteg a kezdetkor, nagyjából 10 K-en.",
+            "reads": "Mint a Lindemann-index: a távolságok szórása osztva az átlagukkal.",
+            "why": "Az atomok remegését az erőik merevségével veti össze. 10 % megengedett, mert egyetlen pillanatot számolunk.",
+            "step": "A rugókban átlagosan N·k·T energia van. Ez 3N szomszédpár között oszlik meg, páronként c·δ²/2. Ebből δ² = 2kT/(3c); c a potenciál görbülete a távolságban."
+          },
+          "stored": {
+            "title": "Ami az atomok között marad",
+            "setting": "Az ép réteg a kezdettől, nanoszekundumonként 2 kJ/mol.",
+            "reads": "A folyadéknak több a belső energiája, mint a szilárd testnek; olvadáskor ezt be kell vinni.",
+            "why": "A mérleget ellenőrzi a rögzített futás végén: hő nem vész el. Fél százalék megengedett a lépések hibájára.",
+            "step": "Egy mól, két irányban mozgó atom mozgási energiája R·T. 1,36 kJ/mol hőt vittünk be, és a réteg 9,6-ról 48,9 K-re melegedett. Ami nincs a mozgásban, az az atomok között tárolódik."
+          }
+        }
+      },
+      "symbols": {
+        "melting_T": "hőmérséklet",
+        "melting_T0": "az első mozgásnak megfelelő hőmérséklet",
+        "melting_T1": "kezdeti hőmérséklet, 9,6 K",
+        "melting_k": "Boltzmann-állandó",
+        "melting_eps": "a potenciálgödör mélysége",
+        "melting_rmin": "a legkisebb energiájú távolság",
+        "melting_sigma": "az a távolság, ahol az energia nulla",
+        "melting_delta": "két szomszéd távolságának szórása",
+        "melting_a": "a szomszédok távolsága a nyugvó rácsban",
+        "melting_c": "két szomszéd közötti erő merevsége",
+        "melting_V": "két atom energiája, a Lennard-Jones-potenciál",
+        "melting_U": "az atomok között tárolt energia",
+        "melting_Q": "bevitt hő",
+        "melting_R": "gázállandó"
+      }
+    }
+  }
+}

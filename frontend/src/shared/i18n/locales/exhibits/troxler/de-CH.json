@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "troxler": {
+      "at": {
+        "stare": "Ein kleines Kreuz auf einer grauen Fläche, darum herum ein blasser Ring mit weichem Rand. Schauen Sie nur auf das Kreuz und bewegen Sie die Augen möglichst nicht. Bei vielen verblasst der Ring nach einigen Sekunden, und das Grau füllt die Lücke. Ein Blick zur Seite, und er ist wieder da.",
+        "edge": "Machen Sie danach den Rand scharf und versuchen Sie es noch einmal. Jetzt hält sich der Ring viel hartnäckiger.",
+        "private": "Mit der Stoppuhr messen Sie, wie lange es bei Ihnen dauert. Ihre Zeiten bleiben auf dieser Seite, bis Sie sie schliessen; gespeichert oder gesendet wird nichts."
+      },
+      "view_field": "Eine graue Fläche mit einem Kreuz in der Mitte und einem blassen Ring darum herum",
+      "view_preview": "Ein Kreuz auf Grau, darum herum ein Ring mit weichem Rand, kräftiger gezeichnet als auf der Seite",
+      "view_run": "Wie stark der Ring in einer ausgelosten Minute noch ist, dazu die Sprünge des Auges",
+      "view_edge": "Was derselbe Sprung des Auges an einem scharfen Rand ändert und was am Rand des Rings",
+      "view_wait": "Wie lange es im Mittel dauert, bis der Ring weg ist, je nach Breite seines Randes",
+      "run": {
+        "axis": "Stärke des Rings (1× ist gerade noch zu sehen)",
+        "jumps": "Sprünge des Auges",
+        "never": "In dieser ausgelosten Minute verschwindet der Ring nie.",
+        "gone": "In dieser ausgelosten Minute ist der Ring nach {{first}} s zum ersten Mal weg, zusammen fehlt er {{hidden}} s lang.",
+        "caption": "Ein Beispiel aus dem Modell, nicht Ihre Augen. Jeder Strich ist ein Sprung des Auges; farbig hinterlegt ist, wann der Ring nicht zu sehen ist.",
+        "again": "Andere Minute auslosen"
+      },
+      "edge": {
+        "sharp": "scharfer Rand",
+        "yours": "Ihr Ring: Rand {{edge}}°",
+        "part": "{{percent}} %",
+        "comes_back": "So viel vom Ring bringt der Sprung zurück",
+        "caption": "Das Licht quer über den Rand, wie es auf das Auge fällt: gestrichelt vor dem Sprung, ausgezogen danach. Der dicke Strich zeigt, wie stark sich das Licht an einer Stelle des Auges ändert. Der Sprung ist beide Male gleich gross."
+      },
+      "wait": {
+        "axis": "Zeit, bis der Ring weg ist, im Mittel",
+        "edge": "Breite des Randes",
+        "caption": "Für den Ring, den Sie oben eingestellt haben; der Punkt ist Ihr Rand. Rechts der gestrichelten Linie bringt kein Sprung den Ring zurück. Die Zeitachse ist gestaucht, und was länger als 1000 s dauert, steht am oberen Rand."
+      },
+      "play": {
+        "title": "Schauen Sie nur auf das Kreuz",
+        "hint": "Legen Sie den Finger auf den Knopf, schauen Sie auf das Kreuz und drücken Sie. Drücken Sie denselben Knopf wieder, sobald der Ring weg ist; am Computer geht dann auch die Leertaste. So muss das Auge den Knopf nicht suchen.",
+        "start": "Stoppuhr starten",
+        "gone": "Er ist weg",
+        "edges": "Rand des Rings",
+        "edge_names": {
+          "sharp": "scharf",
+          "soft": "weich",
+          "softest": "sehr weich"
+        },
+        "edge": "Breite des Randes",
+        "edge_hint": "Über so viele Grad wird der Ring vom Grau aus heller. Ein Grad ist ein Siebzehntel der grauen Fläche.",
+        "distance": "Abstand vom Kreuz",
+        "distance_hint": "Vom Kreuz bis zur Mitte des Rings. Gemessen wurde zwischen 2° und 6°, darum geht es hier nicht weiter.",
+        "strength": "Stärke des Rings",
+        "strength_hint": "Wie viel stärker der Ring ist als einer, den man gerade noch sieht. Gezeichnet wird er mit 4 % mehr Licht je Einheit; wie stark das bei Ihnen wirkt, hängt vom Bildschirm und von Ihren Augen ab.",
+        "jumps": "Sprünge des Auges",
+        "jumps_hint": "Auch wer ganz still schaut, macht unwillkürlich kleine Augensprünge, etwa einen bis zwei pro Sekunde. Der Regler gilt nur für das Modell.",
+        "caption": "Das Bild steht still. Die Grade stimmen, wenn Ihr Auge etwa 3.3-mal so weit weg ist, wie die graue Fläche breit ist.",
+        "expects": {
+          "at_once": "Im Modell bringt bei diesem Ring kein Augensprung ihn merklich zurück: Er ist nach {{still}} s weg.",
+          "pause": "Im Modell ist der Ring erst weg, wenn das Auge {{pause}} s lang keinen Sprung macht. So lang ist die Pause nach {{percent}} % der Sprünge. Bis dahin dauert es im Mittel {{wait}}."
+        },
+        "wait": {
+          "seconds": "{{value}} s",
+          "minutes": "{{value}} min",
+          "hours": "mehr als zwei Stunden"
+        },
+        "status": {
+          "ready": "Finger auf den Knopf, Blick auf das Kreuz, dann drücken.",
+          "running": "Die Zeit läuft. Schauen Sie nur auf das Kreuz und drücken Sie, sobald der Ring weg ist.",
+          "done": "Bei Ihnen war der Ring nach {{seconds}} s weg.",
+          "mean": "Im Mittel aus {{tries}} Versuchen mit diesem Ring: {{mean}} s."
+        },
+        "share_tile": "Ein Sprung bringt zurück",
+        "pause_tile": "Nötige Pause ohne Sprung",
+        "still_tile": "Weg bei ganz ruhigem Auge nach",
+        "limit_tile": "Kein Sprung hilft ab Rand"
+      },
+      "model": {
+        "intro": "Das Auge meldet vor allem, was sich ändert. Bleibt das Licht an einer Stelle gleich, gewöhnt sie sich daran und meldet immer weniger. Das Modell verfolgt nur, wie stark der Ring noch gemeldet wird, gemessen an einem Ring, den man gerade noch sieht.",
+        "fade": "So verblasst der Ring, wenn das Auge ganz still steht. Er beginnt k-mal so stark wie der schwächste sichtbare und ist weg, wenn v auf 1 gefallen ist. Burbeck und Kelly fanden 1984, dass Bilder, die man auf der Netzhaut festhält, durch dieselbe Gewöhnung verblassen, aus der Nachbilder entstehen. Für Nachbilder massen Kelly und Martinez-Uriegas 4 bis 8 s; die Seite nimmt die Mitte, 6 s.",
+        "jump": "Das Auge steht aber nie ganz still. Ein kleiner Sprung schiebt den Rand des Rings auf Stellen, die sich noch nicht an ihn gewöhnt haben. Ist der Rand schmaler als der Sprung, ändert sich das Licht dort um den ganzen Ring, sonst nur um einen Teil. Als Sprung sind 0.375° angenommen, die Mitte des Bereichs, in dem McCamy und andere 2012 die meisten zählten.",
+        "pause": "So lange bleibt der Ring nach einem Sprung in Sicht, und so lange muss das Auge also ohne Sprung bleiben, bis er weg ist. Weiter aussen wirkt ein Sprung schwächer: Levinson, Pack und Baillet massen 2025 Pausen von 2.2 s bei 2° Abstand und 1.9 s bei 6°, das sind 0.079 s weniger pro Grad.",
+        "pause_ends": "Länger als t₀ wird die Pause nie, denn ein Sprung bringt höchstens den ganzen Ring zurück. Kommt null oder weniger heraus, bringt kein Sprung ihn zurück.",
+        "wait": "So lange dauert es im Mittel. Die Sprünge kommen im Modell zufällig und unabhängig voneinander, f pro Sekunde. Darum wächst die Wartezeit nicht im gleichen Mass wie die nötige Pause, sondern exponentiell.",
+        "numbers": "Mit den Annahmen der Seite (k = 3, f = 0.9 pro Sekunde, 4° Abstand): Beim weichen Rand von 0.8° bringt ein Sprung 47 % zurück, 2.0 s Pause genügen, und der Ring ist im Mittel nach 10.4 s weg. Beim scharfen Rand bringt jeder Sprung alles zurück. Dann braucht es 6.6 s Pause, die nur nach 3 von 1000 Sprüngen kommt, und im Mittel dauert es 7 Minuten.",
+        "study": "Wie gut stimmt das? Bei Levinson und anderen verschwand ein blasser Farbunterschied mit weichem Rand vor 21 Personen im Mittel nach 7.5 s; das Modell gibt dafür 7.3 s, wenn man k so wählt, dass die gemessene Pause herauskommt. Beim scharfen Rand waren es 9.1 s, im Modell rund 25 s. Direkt vergleichen lässt sich das nicht, denn die Studie brach jeden Versuch nach 20 s ab. Zählt man im Modell nur, was bis dahin verschwindet, sind es rund 10 s. Das ist dort aber nur gut die Hälfte der Versuche; wie viele es in der Studie waren, steht nicht in ihrem Haupttext.",
+        "dispute": "Nicht alles ist geklärt. McCamy und andere fanden, dass grössere Sprünge mehr zurückbringen, wie im Modell; Levinson und andere fanden keinen Einfluss der Grösse. Engbert und Mergenthaler fanden 2006, dass die Sprünge nicht rein zufällig kommen, sondern eher dann, wenn sich das Bild auf der Netzhaut wenig verschiebt. Und Hsieh und Tse zeigten 2006, dass ein Teil des Verschwindens im Gehirn geschieht, nicht im Auge.",
+        "afterimage": "Was dieselbe Gewöhnung zurücklässt, wenn das Bild verschwindet:",
+        "blindspot": "Noch eine Lücke, die sich von selbst füllt:"
+      },
+      "computed": {
+        "system": "Alles hängt an einer Grösse: wie stark der Ring noch gemeldet wird. Zwischen zwei Sprüngen fällt sie, umso schneller, je grösser sie ist.",
+        "rate": "Eine lineare Differentialgleichung erster Ordnung. Jeder Sprung setzt v neu, höchstens auf k.",
+        "solved": "Schritt für Schritt gerechnet wird nichts: Zwischen den Sprüngen gilt die Exponentialkurve, und die mittlere Wartezeit ist eine geschlossene Formel. Nur die gezeichnete Minute lost die Zeitpunkte der Sprünge aus.",
+        "left_out": "Weggelassen sind das langsame Driften und das Zittern des Auges, das Blinzeln, die geringere Sehschärfe neben der Mitte, was das Gehirn beiträgt, wie sich die Lücke füllt, das Nachbild, die Verzögerung Ihres Fingers und Ihre Aufmerksamkeit. Ihre eigene Zeit kann darum weit neben der des Modells liegen."
+      },
+      "sweet": {
+        "change": "Weil das Auge meldet, was sich ändert. Wer starrt, nimmt dem ruhigen Bild die Änderung, und das Auge gewöhnt sich daran. Beim normalen Schauen merkt man davon nichts, denn die Augen bewegen sich ständig und frischen das Bild auf. Selbst beim Starren springen sie noch ein wenig. An einem scharfen Rand ändert so ein kleiner Sprung viel, an einem weichen wenig.",
+        "pause": "Der Ring verschwindet in der ersten Pause, die lang genug ist. Ein weicherer Rand braucht eine kürzere Pause, und kurze Pausen sind viel häufiger als lange. Darum macht der Rand im Modell so viel aus: Mit der Stärke 3 und 4° Abstand hilft ab einer Breite von gut 1.1° gar kein Sprung mehr.",
+        "model": "Der Schweizer Arzt Ignaz Paul Vital Troxler beschrieb das Verschwinden 1804. Erasmus Darwin hatte schon in den 1790er-Jahren notiert, wie ein Stück roter Seide auf weissem Papier beim Anstarren immer blasser wurde, bis es zu verschwinden schien."
+      },
+      "symbols": {
+        "v": "Stärke des Rings im Auge; bei 1 ist er gerade noch zu sehen",
+        "k": "Stärke des Rings am Anfang",
+        "t": "Zeit seit dem Beginn oder dem letzten Sprung",
+        "tau": "Zeitkonstante der Gewöhnung",
+        "t0": "Zeit, bis der Ring bei ganz ruhigem Auge weg ist",
+        "q": "Anteil des Rings, den ein Sprung zurückbringt",
+        "a": "Grösse des Augensprungs",
+        "w": "Breite des Randes",
+        "g": "nötige Pause ohne Sprung",
+        "s": "um so viel kürzer wird die Pause pro Grad Abstand",
+        "d": "Abstand vom Kreuz",
+        "T": "Zeit, bis der Ring weg ist, im Mittel",
+        "f": "Sprünge pro Sekunde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "troxler": {
+          "study": {
+            "title": "So lange brauchten 21 Personen",
+            "setting": "Der Rand der Studie: 12 % von 4°, also 0.48° breit, 0.89 Sprünge pro Sekunde. Die Stärke 1.8 ist so gewählt, dass die Pause der gemessenen gleicht.",
+            "reads": "Die mittlere Zeit aus der Zeit bei ruhigem Auge und dem Warten auf eine Pause, die lang genug ist.",
+            "why": "Prüft die mittlere Zeit gegen eine Messung. Erlaubt sind zwei Standardfehler der Messung, 13 %. Die Studie brach jeden Versuch nach 20 s ab, das Modell nicht. Hier ändert das wenig, beim scharfen Rand derselben Studie viel."
+          },
+          "near": {
+            "title": "Die Pause bei 2° Abstand",
+            "setting": "Derselbe Ring, aber 2° vom Kreuz.",
+            "reads": "Die nötige Pause ohne Augensprung, näher am Kreuz etwas länger.",
+            "why": "Prüft, ob der Abstand richtig eingeht. Die Gerade der Seite wurde durch die drei gemessenen Pausen gelegt, auch durch diese; es ist also keine Vorhersage. Erlaubt ist ein Standardfehler, 11 %."
+          },
+          "still": {
+            "title": "Ganz ruhiges Auge: 6.6 s",
+            "setting": "Der Ring vom Anfang der Seite, Stärke 3.",
+            "reads": "So lange fällt eine Exponentialkurve von 3 auf 1.",
+            "why": "Prüft die Gewöhnung allein, ohne Augensprünge.",
+            "step": "Die Quellen nennen den Vorgang und seine Zeitkonstante von 4 bis 8 s. Mit der Mitte, 6 s, und dem Anfangswert 3 folgt 6 s · ln 3 = 6.59 s."
+          },
+          "jump": {
+            "title": "Ein Sprung bringt ein Viertel zurück",
+            "setting": "Ein sehr weicher Rand, 1.5° breit.",
+            "reads": "Grösse des Sprungs durch Breite des Randes.",
+            "why": "Prüft, wie viel vom Ring ein Augensprung zurückbringt.",
+            "step": "Die Quelle findet, dass grössere Sprünge mehr bewirken und dass die Wirkung linear wächst. Dass sie genau a/w beträgt, ist die Annahme dieser Seite. Sie folgt aus einem Rand, der gleichmässig über 1.5° steigt: Wer ihn um 0.375° verschiebt, ändert das Licht an einer Stelle um höchstens 0.375/1.5 = 25 %."
+          },
+          "limit": {
+            "title": "Ab hier hilft kein Sprung mehr",
+            "setting": "Stärke 3, der Rand fast an der Grenze.",
+            "reads": "Die Randbreite, bei der ein Sprung den Ring gerade noch sichtbar macht.",
+            "why": "Prüft die gestrichelte Linie im Diagramm beim Trick.",
+            "step": "Nach einem Sprung ist der Ring k·a/w-mal so stark wie der schwächste sichtbare. Gleich 1 gesetzt gibt das w* = 3 · 0.375° = 1.125°, bei 4° Abstand."
+          },
+          "wait": {
+            "title": "Warten auf eine lange Pause",
+            "setting": "Der Ring vom Anfang der Seite.",
+            "reads": "Die Zeit aus lauter Pausen zusammengezählt, die zu kurz waren.",
+            "why": "Prüft die Formel für die mittlere Zeit auf einem anderen Weg.",
+            "step": "Die Quelle beschreibt zufällige, unabhängige Ereignisse. Der Anteil p der Pausen ist lang genug, also scheitern im Mittel 1/p − 1 zuerst, jede im Mittel m lang. Dazu kommt die Zeit bei ruhigem Auge."
+          }
+        }
+      },
+      "symbols": {
+        "troxler_T": "mittlere Zeit, bis der Ring weg ist",
+        "troxler_t0": "Zeit, bis der Ring bei ganz ruhigem Auge weg ist",
+        "troxler_f": "Sprünge pro Sekunde",
+        "troxler_g": "nötige Pause ohne Sprung",
+        "troxler_tau": "Zeitkonstante der Gewöhnung",
+        "troxler_k": "Stärke des Rings am Anfang",
+        "troxler_q": "Anteil des Rings, den ein Sprung zurückbringt",
+        "troxler_s": "um so viel kürzer wird die Pause pro Grad Abstand",
+        "troxler_d": "Abstand vom Kreuz",
+        "troxler_a": "Grösse des Augensprungs",
+        "troxler_w": "Breite des Randes",
+        "troxler_wstar": "Randbreite, ab der kein Sprung mehr hilft",
+        "troxler_p": "Anteil der Pausen, die lang genug sind",
+        "troxler_N": "Zahl der zu kurzen Pausen davor, im Mittel",
+        "troxler_m": "mittlere Länge einer zu kurzen Pause"
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "creakingdoor": {
+      "at": {
+        "door": "Abra despacio una puerta vieja y crujirá. Empújela deprisa y a menudo no hará ruido.",
+        "page": "Aquí ve el mismo juego en grande y a cámara lenta: una cinta se lleva una caja y un muelle la retiene. Usted decide a qué velocidad va la cinta."
+      },
+      "view_scene": "Una caja sobre una cinta en marcha, sujeta por un muelle a la pared de la izquierda",
+      "view_pull": "El tirón del muelle en los últimos ocho segundos y, a trazos, el tirón hasta el que la caja queda adherida",
+      "view_map": "Mapa según la velocidad y la rigidez del muelle: a la izquierda la caja va a tirones, a la derecha se desliza y en medio puede pasar lo uno o lo otro",
+      "view_fault": "Cuatrocientos terremotos de una fila de sesenta cajas, cada uno una línea vertical sobre las cajas que resbalaron; casi todos son diminutos, unos pocos abarcan más de media fila",
+      "play": {
+        "title": "Ponga la cinta en marcha",
+        "hint": "La caja va a tirones. Acelere la cinta hasta que se deslice y luego frénela paso a paso: sigue deslizándose a velocidades a las que antes iba a tirones.",
+        "hold": "Sujetar un momento",
+        "pulls": "Así se tira",
+        "pull_slow": "despacio",
+        "pull_fast": "deprisa",
+        "pull_stiff": "muelle rígido",
+        "pull_oiled": "con aceite",
+        "speed": "Velocidad de la cinta",
+        "speed_hint": "En la puerta: lo deprisa que la abre.",
+        "spring": "Rigidez del muelle",
+        "spring_hint": "La fuerza en newtons que lo estiraría un metro. En la puerta: lo rígidas que son la hoja y la bisagra.",
+        "grip": "Rozamiento en reposo",
+        "grip_hint": "El coeficiente de rozamiento cuando nada se mueve. Al deslizar tiende aquí a 0,3; si ambos valen 0,3, nada se adhiere mejor de lo que resbala.",
+        "mass": "Masa de la caja",
+        "mass_hint": "Una caja más pesada aprieta más contra la cinta y por eso se adhiere mejor.",
+        "caption": "La caja, vista de lado. Mientras está adherida a la cinta tiene otro color.",
+        "pull_caption": "El tirón del muelle: sube mientras la caja está adherida y cae cuando se suelta.",
+        "map_caption": "Velocidad de la cinta y rigidez del muelle; el punto es usted. En el campo central depende de lo que la caja hacía antes.",
+        "rate": "Tirones por segundo",
+        "slide": "Resbala por tirón",
+        "most": "Tirón más fuerte",
+        "least": "Tirón más débil",
+        "glide": "Tirón al deslizarse",
+        "from": "Se desliza de forma estable desde",
+        "until": "A tirones como mucho hasta",
+        "status": {
+          "jerks": "Va a tirones, unas {{rate}} veces por segundo. Solo puede deslizarse de manera uniforme a partir de {{from}} cm/s.",
+          "waking": "Todavía se desliza, pero a esta velocidad no durará: la oscilación crece, cerca de {{from}} cm/s solo despacio, hasta que vaya a tirones.",
+          "both_jerks": "Va a tirones, unas {{rate}} veces por segundo. A esta velocidad también podría deslizarse; por encima de {{until}} cm/s los tirones cesan seguro.",
+          "both_glides": "Se desliza. Sujétela un momento y a esta velocidad seguirá a tirones; eso es posible hasta {{until}} cm/s.",
+          "glides": "Se desliza. Así solo puede ir a tirones por debajo de {{until}} cm/s.",
+          "calming": "Los tirones se apagan; enseguida se deslizará.",
+          "oiled": "Se desliza, y a cualquier velocidad: no se adhiere mejor de lo que resbala."
+        }
+      },
+      "scene": {
+        "sticks": "adherida",
+        "slides": "resbala"
+      },
+      "chart": {
+        "hold": "hasta aquí aguanta adherida",
+        "now": "ahora"
+      },
+      "map": {
+        "jerks": "a tirones",
+        "either": "depende",
+        "glides": "se desliza"
+      },
+      "fault": {
+        "blocks": "caja",
+        "way": "avance de la placa",
+        "caption": "400 terremotos seguidos. Cada línea abarca las cajas que resbalaron; destacan los 16 de al menos media fila."
+      },
+      "model": {
+        "intro": "Lo que está quieto se adhiere mejor que lo que ya resbala. La cinta se lleva la caja y el muelle se estira hasta que tira más de lo que aguanta la adherencia. Entonces la caja se suelta, el rozamiento baja de golpe y el muelle la arrastra hacia atrás. Cuando vuelve a ir tan rápido como la cinta, se adhiere de nuevo.",
+        "motion": "Masa por aceleración es el rozamiento de la cinta menos el tirón del muelle. Mientras la caja está adherida, los dos son iguales.",
+        "friction": "El rozamiento al resbalar. De la ventaja de la adherencia solo queda una parte cuando la caja se suelta, y esta se pierde cuanto más deprisa resbala sobre la cinta. A cambio, una pequeña resistencia crece con la velocidad. En algún punto intermedio el rozamiento es mínimo.",
+        "from": "A esta velocidad el rozamiento es mínimo; al principio, a 7,8 cm/s. Si la cinta va más despacio, más velocidad frena menos la caja: cualquier pequeña perturbación crece hasta que la caja va a tirones. Si va más deprisa, la perturbación se apaga. Si el valor bajo la raíz es menor que 1, esa velocidad no existe.",
+        "until": "Un tirón ya en marcha resiste más: la caja vuelve con el muelle y debe alcanzar otra vez la velocidad de la cinta. El amortiguamiento le quita algo en cada oscilación. Al principio alcanza a la cinta hasta 22 cm/s; con un muelle rígido de 400 N/m, hasta 18 cm/s.",
+        "links": "La misma adherencia que se suelta hace chirriar la tiza y sonar la cuerda:"
+      },
+      "computed": {
+        "box": "La caja sigue sus fuerzas en pasos de una milésima de segundo. De ahí sale cuándo se suelta y cuándo se adhiere de nuevo. La página halla el límite de los tirones siguiendo uno a muchas velocidades.",
+        "fault": "La fila: cada caja cuelga de la placa y de sus dos vecinas, y su rozamiento baja con la velocidad. La placa avanza hasta que una caja se suelta y se queda quieta hasta que todas reposan. Las longitudes se cuentan en el estiramiento con el que una caja sola se suelta.",
+        "assumed": "Los números de la caja son supuestos: rozamiento al deslizar de 0,3, un resto de la ventaja del 30 % que se pierde en unos 3 cm/s y una resistencia de 1,5 kg/s. No hemos medido nada en una bisagra ni hemos encontrado una medición. Los cm/s de esta página valen, pues, para la caja, no para su puerta.",
+        "left_out": "No se incluye: el rozamiento en reposo que crece con la espera ni la fluencia lenta antes del tirón. En experimentos de papel sobre papel esa fluencia gobernaba el movimiento a velocidades muy bajas; aquí falta. Tampoco están el sonido de la puerta ni, en la fila, la profundidad, la roca y las réplicas."
+      },
+      "sweet": {
+        "why": "En la bisagra un pasador gira dentro de un casquillo. Si abre despacio, el pasador queda adherido un momento mientras la puerta sigue: se tensa un poco, como el muelle. Luego se suelta, salta detrás y vuelve a adherirse. Muchos tirones pequeños seguidos son lo que oye como crujido. Si abre deprisa, el pasador ya no alcanza el movimiento y no puede volver a adherirse: se desliza. El aceite ayuda de otra manera: le quita a la adherencia su ventaja.",
+        "past": "La caja muestra algo más: entre 8 y 22 cm/s no decide al principio solo la velocidad, sino también lo que pasó antes. Si va a tirones, puede seguir así; si se desliza, sigue deslizándose. Un golpe o un cambio brusco de velocidad puede llevarla de lo uno a lo otro.",
+        "fault": "Una sesenta cajas en fila con muelles, cuélguelas todas de una placa que avanza despacio y tendrá el modelo con el que R. Burridge y L. Knopoff imitaron terremotos en 1967. Todas las cajas obedecen la misma regla sencilla y, sin embargo, casi ningún tirón se parece a otro: de 400 terremotos, 250 movieron una sola caja y 16 al menos media fila. Los diez mayores sumaron el 41 % de todo el movimiento.",
+        "quakes": "También en la Tierra los lados de una falla quedan adheridos hasta que se sueltan, y también allí los terremotos pequeños son mucho más frecuentes que los grandes. En la fila, dos grandes se siguieron una vez tras 0,23 unidades de avance y otra solo tras 1,38. El modelo no predice ningún terremoto real. Cómo se halla el lugar de un terremoto:"
+      },
+      "symbols": {
+        "m": "masa de la caja",
+        "a": "aceleración de la caja",
+        "R": "rozamiento de la cinta sobre la caja",
+        "k": "rigidez del muelle",
+        "x": "estiramiento del muelle",
+        "w": "velocidad con la que la caja resbala sobre la cinta",
+        "N": "peso de la caja, masa por 9,81 m/s²",
+        "mus": "coeficiente de rozamiento en reposo",
+        "muk": "coeficiente de rozamiento al deslizar deprisa, aquí 0,3",
+        "s": "parte de la ventaja de la adherencia que queda al soltarse, aquí 0,3",
+        "w0": "velocidad en la que ese resto baja a la mitad, aquí 0,03 m/s",
+        "c": "resistencia que crece con la velocidad, aquí 1,5 kg/s",
+        "wstar": "velocidad del rozamiento mínimo",
+        "u": "avance de la caja número i",
+        "udd": "su aceleración",
+        "D": "avance de la placa",
+        "phi": "rozamiento que baja con la velocidad; en reposo, 1 como máximo",
+        "l2": "rigidez de los muelles entre vecinas respecto a la del muelle a la placa, aquí 4"
+      }
+    },
+    "checks": {
+      "cases": {
+        "creakingdoor": {
+          "limit": {
+            "title": "Por encima de 23 cm/s cesan los tirones",
+            "setting": "Como al principio: 60 N/m, 1 kg, rozamiento en reposo 0,5.",
+            "reads": "F.-J. Elmer (Universidad de Basilea): por encima de una velocidad crítica desaparece el movimiento de adherirse y resbalar. El chirrido de una puerta se evita moviéndola más deprisa.",
+            "why": "Compara el límite superior del mapa con la fórmula de Elmer. Es una aproximación para amortiguamiento débil; calculado con exactitud, su rozamiento llegaría aquí solo a 17,7 cm/s. El rozamiento de la página cae menos al soltarse la caja, y eso sube el límite a 22,3. La cercanía a 23,0 es, pues, en parte casualidad."
+          },
+          "hold": {
+            "title": "Se suelta con 4,9 N",
+            "setting": "La misma caja en una cinta a solo 2 cm/s.",
+            "reads": "Elmer: cuando la velocidad tiende a cero, el mayor estiramiento del muelle es la fuerza de adherencia dividida por la rigidez.",
+            "why": "Comprueba que la caja se suelta justo cuando el muelle tira más de lo que aguanta la adherencia. Después la cinta aún la lleva un poco, de ahí los 4,91 N."
+          },
+          "oiled": {
+            "title": "Sin ventaja de la adherencia no hay tirones",
+            "setting": "Rozamiento en reposo 0,3, igual que al deslizar; la cinta va a 5 cm/s.",
+            "reads": "Elmer: para que haya adherencia y deslizamiento alternos, el rozamiento al deslizar debe ser menor que en reposo.",
+            "why": "Comprueba que los tirones vienen de la diferencia y no del cálculo: en 1000 lecturas tras soltarse, la caja no se adhiere nunca."
+          },
+          "least": {
+            "title": "Se desliza de forma estable desde 7,8 cm/s",
+            "setting": "Como al principio: 1 kg, rozamiento en reposo 0,5.",
+            "reads": "Elmer: el deslizamiento uniforme solo es estable si el rozamiento aumenta con la velocidad.",
+            "why": "Comprueba el límite entre el campo izquierdo y el central del mapa.",
+            "step": "El rozamiento aumenta en cuanto la resistencia c crece más deprisa de lo que se pierde el resto de la ventaja. Este se pierde con la pendiente s·N·(μs − μk)/(w₀·(1 + w/w₀)²). Ambos son iguales a 0,0785 m/s, hallado aquí dividiendo por mitades."
+          },
+          "pace": {
+            "title": "La fila sigue el paso de la placa",
+            "setting": "La fila de 60 cajas durante 400 terremotos.",
+            "reads": "Mori y Kawamura: cada bloque cuelga con un muelle de la placa, que se mueve.",
+            "why": "Comprueba la contabilidad de todos los terremotos: si un tirón se perdiera o contara doble, la placa y las cajas se separarían. Aquí sale 1,03; un 5 % no importa, porque las cajas van unas veces más atrasadas y otras menos.",
+            "step": "Ningún muelle a la placa se estira sin fin, porque antes la caja se suelta. Así, una caja avanza de media lo mismo que la placa: una razón de 1."
+          }
+        }
+      },
+      "symbols": {
+        "creakingdoor_mus": "coeficiente de rozamiento en reposo",
+        "creakingdoor_muk": "coeficiente de rozamiento al deslizar deprisa, aquí 0,3",
+        "creakingdoor_N": "peso de la caja, masa por 9,81 m/s²",
+        "creakingdoor_c": "resistencia que crece con la velocidad, aquí 1,5 kg/s",
+        "creakingdoor_k": "rigidez del muelle",
+        "creakingdoor_m": "masa de la caja",
+        "creakingdoor_wstar": "velocidad del rozamiento mínimo",
+        "creakingdoor_s": "parte de la ventaja de la adherencia que queda al soltarse, aquí 0,3",
+        "creakingdoor_w0": "velocidad en la que ese resto baja a la mitad, aquí 0,03 m/s",
+        "creakingdoor_D": "avance de la placa",
+        "creakingdoor_vc": "velocidad por encima de la cual cesan los tirones",
+        "creakingdoor_F": "tirón con el que la caja se suelta",
+        "creakingdoor_n": "lecturas en las que la caja está adherida, de 1000",
+        "creakingdoor_ubar": "avance medio de una caja"
+      }
+    }
+  }
+}

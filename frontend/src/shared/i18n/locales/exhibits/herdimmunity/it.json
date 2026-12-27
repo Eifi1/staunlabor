@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "herdimmunity": {
+      "view": "Città di {{people}} persone, di cui {{open}} non protette; malate ora: {{ill}}, sono state malate: {{had}}",
+      "view_hundred": "Barre: quanti focolai su cento hanno raggiunto quale quota delle persone non protette",
+      "hundred_axis": "persone non protette ammalate, %",
+      "chart": {
+        "view": "La quota che deve essere immune sale con R₀, prima ripida, poi piatta verso il 100 %",
+        "axis_share": "immuni necessari, %",
+        "axis_r0": "contagi per persona, R₀",
+        "flu": "Influenza, in più",
+        "measles": "Morbillo"
+      },
+      "at": {
+        "town": "Una città di 1600 persone. I quadrati verdi sono vaccinati, i punti blu no. Una persona non protetta prende il morbillo e contagia altre persone, e queste altre ancora.",
+        "do": "Avvii il focolaio. Aumenti poi la quota dei vaccinati finché le catene si spezzano. Infine faccia abitare vicine le persone non protette."
+      },
+      "play": {
+        "title": "La catena si spezza?",
+        "hint": "Una volta avviato, il focolaio procede turno dopo turno. Il dado sorteggia un altro focolaio nella stessa città. «Alla fine» mostra subito come va a finire.",
+        "caption": "Quadrati verdi: vaccinati. Punti blu: non protetti. Rosso: malati ora, con linee dalla persona che li ha contagiati. Anelli: sono stati malati e ora sono immuni. Chi abita a un bordo ha vicini al bordo opposto.",
+        "dice": "Altro focolaio",
+        "to_end": "Alla fine",
+        "measles": "Morbillo",
+        "flu": "Influenza",
+        "r0": "Contagio R₀",
+        "r0_hint": "Quante persone contagia in media una persona malata finché nessuno è immune. I segni: 15 per il morbillo e 1,3 per l’influenza stagionale. L’1,3 è stato misurato quando molti erano già immuni.",
+        "vaccinated": "Vaccinati",
+        "vaccinated_hint": "Nel modello il vaccino protegge del tutto. Chi non è vaccinato conta come non protetto.",
+        "clustered": "Vicini tra loro",
+        "clustered_hint": "Questa parte delle persone non protette abita in quattro gruppi. A 0 % abitano tutte sparse a caso.",
+        "meet": "Chi incontra chi?",
+        "neighbours": "per lo più i vicini",
+        "anyone": "tutti allo stesso modo"
+      },
+      "status": {
+        "start": "Una di {{all}} persone non protette è malata. Dei contatti contagiosi di una persona malata, all’inizio {{met}} in media sono con persone non protette.",
+        "fades": "È meno di uno: la maggior parte delle catene si spezza presto.",
+        "even": "È giusto uno: per lo più resta poca cosa.",
+        "grows": "È più di uno: può diventare un grande focolaio.",
+        "gap": "Secondo la formula semplice i vaccinati basterebbero, ma le persone non protette abitano vicine.",
+        "round": "Turno {{round}}: nuovi malati {{fresh}}, finora {{sofar}} su {{all}} non protetti.",
+        "over": "Finito. Si sono ammalate {{ill}} persone non protette su {{all}}, risparmiate {{spared}}.",
+        "all": "Finito. Si sono ammalate tutte le {{all}} persone non protette."
+      },
+      "figures": {
+        "title": "La stessa città, cento focolai",
+        "threshold": "Immuni necessari, 1 − 1/R₀",
+        "mean": "Non protetti malati, in media",
+        "small": "Focolai sotto un decimo",
+        "caption": "Su cento focolai: a sinistra i piccoli, a destra quelli che hanno raggiunto quasi tutte le persone non protette. La barra del suo focolaio è bordata appena è finito."
+      },
+      "model": {
+        "intro": "Una persona malata ha un certo numero di contatti contagiosi. Se uno di questi è con una persona non protetta, quella si ammala. Se è con una persona vaccinata o con una che ha già avuto la malattia, la catena finisce lì. Questa protezione, che raggiunge anche chi non è vaccinato, si chiama immunità di gregge.",
+        "threshold": "Senza immuni una persona ne contagia in media altre R₀. Se è immune la quota p, ne restano R₀·(1 − p). Se è meno di 1, i malati diminuiscono di turno in turno. Si suppone che tutti si incontrino con la stessa frequenza.",
+        "threshold_numbers": "Per il morbillo si calcola di solito con un R₀ da 12 a 18, che dà dal 92 al 94 % di immuni. Per l’influenza stagionale R₀ non si può determinare, perché molti sono immuni grazie a influenze passate o a un vaccino. Nonostante questa immunità, una persona ne contagiava ancora in media altre 1,3 (intervallo di confidenza da 1,2 a 1,4). Tra chi è ancora non protetto dovrebbe quindi diventare immune un ulteriore 23 %, tra 17 e 29 %. Anche per il morbillo R₀ dipende da come vivono le persone, e metodi diversi lo stimano in modo diverso.",
+        "effect": "Se un vaccino non protegge tutti quelli che lo ricevono, servono più vaccinati che immuni. Se E è minore di p_c, non basta nemmeno vaccinare tutti.",
+        "effect_numbers": "Un esempio con un numero ipotetico: se 95 vaccinati su 100 diventassero immuni, con R₀ = 15 dovrebbe essere vaccinato poco più del 98 % invece del 93 %. Nella città qui sopra il vaccino protegge del tutto, quindi E = 1.",
+        "met": "Se le persone non protette abitano vicine, si incontrano più spesso tra loro. Allora non conta la loro quota nella città, ma la loro quota tra i contatti di una persona malata.",
+        "met_numbers": "Nella città con il 95 % di vaccinati e R₀ = 15, una persona malata ha 0,73 contatti con persone non protette se queste abitano sparse, e 4,53 se abitano in quattro gruppi. I vaccinati sono gli stessi in entrambi i casi. I quattro gruppi sono un caso estremo scelto da noi.",
+        "epidemic_link": "Come sale e scende un’ondata quando tutti si incontrano allo stesso modo:"
+      },
+      "symbols": {
+        "r0": "contagi da una persona malata, in media, quando nessuno è immune",
+        "p": "quota degli immuni",
+        "pc": "quota che deve essere immune",
+        "vc": "quota che deve essere vaccinata",
+        "e": "quota dei vaccinati che diventano immuni",
+        "r": "contatti contagiosi di una persona malata con persone non protette, in media all’inizio",
+        "q": "quota dei contatti che sono con persone non protette",
+        "pk": "probabilità di esattamente k contatti contagiosi",
+        "k": "numero di contatti contagiosi di una persona malata",
+        "euler": "numero di Eulero, 2,718"
+      },
+      "computed": {
+        "town": "La città è un quadrato di 40 per 40 posti. Chi incontra per lo più i vicini ha 8 contatti su 10 tra le 48 persone intorno e gli altri ovunque. Questi numeri e i quattro gruppi li abbiamo scelti noi, non sono misurati.",
+        "lot": "Quanti contatti contagiosi ha una persona malata viene sorteggiato, con R₀ come media. Poi per ogni contatto si sorteggia con chi avviene.",
+        "hundred": "Il browser calcola ogni città cento volte, ogni volta con un’altra prima persona e altri contatti. Il dado passa in rassegna questi cento focolai uno dopo l’altro.",
+        "mean": "Il numero di contatti con persone non protette è una media su tutte loro all’inizio. In mezzo a un gruppo è più alto. Inoltre si può incontrare due volte lo stesso vicino, perciò si ammalano un po’ meno persone di quante quel numero faccia attendere.",
+        "left_out": "Molto è tralasciato: vaccini la cui protezione è incompleta o cala, quanto dura la malattia, famiglie, scuole e viaggi. Il modello non sa nemmeno che i malati restano a casa e che alcune persone ne incontrano molte più di altre."
+      },
+      "sweet": {
+        "answer": "Le catene di contagio finiscono dai vaccinati. Se sono abbastanza, una persona malata incontra in media meno di una persona non protetta. Allora la catena per lo più si spezza prima di arrivare alle altre.",
+        "town": "Nella città qui sopra, con il morbillo e le persone non protette sparse, questo aiuta poco a lungo: con l’80 % di vaccinati si ammala ancora l’83 % delle persone non protette, in media su cento focolai. Con il 90 % è il 13 %, con il 95 % solo il 3 %.",
+        "caption": "Sopra la curva gli immuni bastano, se tutti si incontrano con la stessa frequenza. In grassetto: gli intervalli per influenza e morbillo. Per l’influenza la quota si aggiunge all’immunità già presente. Il punto verde è la sua città.",
+        "clusters": "Ma la quota da sola non basta. Se in questo modello, con il 95 % di vaccinati, tutte le persone non protette abitano nei quattro gruppi, se ne ammala in media l’85 % invece del 3 %. È un caso estremo, con gruppi e contatti scelti da noi: lì una persona malata incontra circa 6 volte più persone non protette. Se invece tutti si incontrano con la stessa frequenza, i gruppi non cambiano quasi nulla.",
+        "truelove": "Shaun Truelove e colleghi lo hanno calcolato nel 2019 per il morbillo, con R₀ = 15 e il 95 % di immuni: un forte raggruppamento portava i contagi per persona da 0,75 a 1,29, cioè solo a 1,7 volte tanto, e l’immunità necessaria dal 93 al 96 %. Ricordano il caso dell’Ohio, dove nel 2014 si ammalarono di morbillo 380 persone di una comunità amish, benché in tutto lo Stato fosse vaccinato oltre il 92 % dei bambini della scuola dell’infanzia.",
+        "who": "Per il morbillo l’Organizzazione mondiale della sanità indica almeno il 95 % con due dosi di vaccino. Avverte anche che un’alta media nazionale può nascondere lacune in singole comunità.",
+        "friends_link": "Perché qui contano di più le persone con molti contatti:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "herdimmunity": {
+          "measles": {
+            "title": "Morbillo: 93 % di immuni",
+            "setting": "R₀ = 15. Il pulsante imposta anche il 94 % di vaccinati, appena sopra.",
+            "reads": "La quota di immuni da cui una persona malata contagia in media meno di un’altra persona.",
+            "why": "Verifica la soglia. A mano: 14/15 = 0,9333, che la fonte arrotonda al 93 %. È ammesso lo 0,5 %."
+          },
+          "flu": {
+            "title": "Influenza: un ulteriore 23 %",
+            "setting": "1,3 contagi per persona benché una parte sia già immune. Il pulsante imposta anche il 24 % di vaccinati, appena sopra; la città rappresenta allora chi è ancora non protetto.",
+            "reads": "La quota di chi è ancora non protetto che deve diventare immune in più, perché una persona malata contagi in media meno di un’altra persona.",
+            "why": "Verifica la stessa formula con un contagio basso. L’1,3 è di Chowell e colleghi. A mano: 0,3/1,3 = 0,2308, che la tabella di Wikipedia arrotonda al 23 %. È ammesso lo 0,5 %."
+          },
+          "met": {
+            "title": "95 % di vaccinati: 0,75 contatti",
+            "setting": "R₀ = 15, 95 % di vaccinati, sparsi, e tutti si incontrano con la stessa frequenza.",
+            "reads": "Quanti contatti contagiosi di una persona malata sono con persone non protette, contati nella città.",
+            "why": "Verifica il conteggio nella città. Nessuno incontra sé stesso, perciò sono 79 su 1599 invece di 80 su 1600, cioè 0,741. È ammesso il 2 %."
+          },
+          "clusters": {
+            "title": "Vicini tra loro: 96 % invece di 93 %",
+            "setting": "R₀ = 15. Per il raggruppamento una persona malata incontra 1,72 volte il numero di persone non protette, secondo Truelove e colleghi.",
+            "reads": "La quota che deve essere immune con questo raggruppamento.",
+            "why": "Verifica la soglia per persone non protette che abitano vicine. A mano: 1 − 1/25,8 = 0,961. È ammesso lo 0,5 %."
+          },
+          "wave": {
+            "title": "Senza vaccino: si ammala l’80 %",
+            "setting": "R₀ = 2, nessuno vaccinato, tutti si incontrano con la stessa frequenza.",
+            "reads": "La quota che si ammala, in media su quelli dei cento focolai che hanno raggiunto più di un decimo.",
+            "why": "Verifica i focolai sorteggiati con la formula per la fine di un’ondata, che dà r = 0,797. La formula non conosce catene che si spezzano presto per caso, perciò queste non contano. È ammesso l’1 %."
+          },
+          "who": {
+            "title": "Il 95 % dell’OMS",
+            "setting": "R₀ = 18, l’estremo superiore per il morbillo, e il 95 % di vaccinati.",
+            "reads": "La quota che deve essere immune con il contagio più alto.",
+            "why": "Confronta la soglia con l’obiettivo dell’Organizzazione mondiale della sanità. A mano: 17/18 = 0,944, appena sotto il numero tondo 95 %. È ammesso l’1 %."
+          }
+        }
+      },
+      "symbols": {
+        "herdimmunity_R0": "contagi da una persona malata, in media, quando nessuno è immune",
+        "herdimmunity_pc": "quota che deve essere immune",
+        "herdimmunity_v": "quota dei vaccinati",
+        "herdimmunity_R": "contatti contagiosi di una persona malata con persone non protette, in media",
+        "herdimmunity_pcs": "quota che deve essere immune quando le persone non protette abitano vicine",
+        "herdimmunity_phi": "quante volte più spesso un contatto è con persone non protette rispetto a quando sono sparse",
+        "herdimmunity_r": "quota che alla fine è stata malata",
+        "herdimmunity_Rp": "contagi da una persona malata all’inizio, in media, quando una parte è già immune",
+        "herdimmunity_extra": "quota di chi è ancora non protetto che deve diventare immune in più"
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "riverstones": {
+      "at": {
+        "river": "Un río cae con fuerza en la garganta, poco en el valle y casi nada antes del mar. En la garganta hay bloques, en el valle grava, y al mar llegan arena y barro.",
+        "do": "Ponga una piedra angulosa en la fuente y suéltela con la crecida. ¿Dónde se redondea y dónde se queda? Pruebe también con un bloque, con arena y con barro."
+      },
+      "river": {
+        "view": "El río de lado, de la fuente al mar, con la piedra en el fondo y la misma piedra ampliada",
+        "gorge": "garganta",
+        "valley": "valle",
+        "sea": "mar",
+        "width": "{{size}} mm de ancho",
+        "largest": "Mayor piedra que aún rueda aquí, en mm",
+        "km": "kilómetros desde la fuente"
+      },
+      "play": {
+        "title": "Una piedra de viaje",
+        "hint": "Al empezar, la piedra viaja desde la fuente río abajo. Si cambia la piedra, el desgaste o la crecida, verá enseguida dónde acaba.",
+        "caption": "A trazos: la piedra en la fuente, un cubo. Altura, profundidad y piedras no están a la misma escala, y las vueltas de la piedra solo se insinúan.",
+        "kind": "Poner en la fuente",
+        "kinds": {
+          "boulder": "Bloque",
+          "cobble": "Piedra",
+          "pebble": "Guijarro",
+          "sand": "Arena",
+          "mud": "Barro"
+        },
+        "km": "Lugar en el río",
+        "km_hint": "Lleva la piedra a un lugar de su camino. No pasa de donde acaba.",
+        "stone": "Ancho en la fuente",
+        "wear": "Desgaste",
+        "wear_unit": "% por km",
+        "wear_hint": "Tanto se estrecha una piedra redonda en cada kilómetro que rueda. La roca blanda se desgasta mucho más deprisa que la dura.",
+        "depth": "Profundidad de la crecida",
+        "depth_hint": "En el modelo el agua tiene la misma profundidad de la fuente al mar."
+      },
+      "status": {
+        "start": "En la fuente: anguloso, {{size}} mm de ancho. Empieza el camino.",
+        "stuck": "Se queda en la fuente: incluso aquí, donde hay más pendiente, esta crecida solo hace rodar piedras de hasta {{largest}} mm.",
+        "floats": "Kilómetro {{km}}: flota en el agua, {{size}} mm de ancho como al principio.",
+        "sand": "Kilómetro {{km}}: rueda por el fondo, {{size}} mm de ancho como al principio. En el modelo, granos tan pequeños no se desgastan.",
+        "edges": "Kilómetro {{km}}: las esquinas se van gastando. Queda el {{left}} % del peso; el ancho sigue igual: {{size}} mm.",
+        "round": "Kilómetro {{km}}: redonda y de {{size}} mm de ancho. Queda el {{left}} % del peso.",
+        "rest": "Kilómetro {{km}}: aquí se queda la piedra, de {{size}} mm de ancho, con el {{left}} % de su peso. Esta crecida ya no hace rodar aquí otras mayores.",
+        "sea": "En el mar, {{size}} mm de ancho, con el {{left}} % del peso. Aquí acaba la pendiente, y lo que el río aún llevaba se hunde."
+      },
+      "figures": {
+        "title": "En el kilómetro {{km}}",
+        "weight": "Peso",
+        "left": "Peso que queda",
+        "largest": "Aquí rueda hasta",
+        "falls": "Se hunde en agua quieta",
+        "rolls": "Rueda desde el kilómetro",
+        "round": "Última esquina, gastada en"
+      },
+      "zones": {
+        "view": "Ancho de las piedras según el camino: arriba se quedan, en medio ruedan, abajo flotan; y los caminos de cinco piedras",
+        "size": "Ancho, en mm",
+        "lies": "se queda",
+        "rolls": "rueda",
+        "floats": "flota",
+        "caption": "A trazos, cinco piedras de 500, 200, 30, 1 y 0,02 mm de ancho en la fuente, con una crecida de 2 m y un desgaste del 1 % por km. El punto muestra dónde acaba cada una."
+      },
+      "model": {
+        "intro": "A una piedra en el río le pasan dos cosas. El agua tira de ella, con menos fuerza cuanto más llano es el río. Y cada golpe le arranca un poco.",
+        "largest": "La fuerza con que el agua tira del fondo la dan su profundidad por la pendiente. Una piedra rueda en cuanto ese tirón alcanza una parte fija de su peso bajo el agua. Albert Shields halló esta regla; el valor 0,047 lo determinaron Meyer-Peter y Müller. Bajo el agua, el cuarzo pesa 1,65 veces el agua que desplaza.",
+        "floats": "Así de rápido se hunde un grano en agua quieta, según Ferguson y Church. Si se hunde más despacio que la raíz de gravedad, profundidad y pendiente, los remolinos lo llevan y flota. En realidad el paso es gradual: cerca del límite, un grano está unas veces en el agua y otras en el fondo. La página traza una línea nítida.",
+        "wear": "Cada kilómetro rodado quita a la piedra la misma fracción de su volumen. Sternberg describió así el tamaño de las piedras; para el volumen, según ensayos de Gábor Domokos y otros, vale desde la primera esquina.",
+        "width": "Primero solo desaparecen las esquinas y el ancho se mantiene. Cuando queda la bola que cabe en el cubo, también el ancho disminuye. Esa bola conserva el 52 % del volumen.",
+        "example": "Con 2 m de profundidad y un 3 % de pendiente, en la fuente rueda un bloque de 774 mm. En el kilómetro 100 son ya solo 44 mm, antes del mar 2,6 mm.",
+        "meander_link": "En el valle llano, el río se tiende en curvas:"
+      },
+      "symbols": {
+        "Dmax": "ancho de la mayor piedra que rueda, en m",
+        "h": "profundidad del agua, en m",
+        "S": "pendiente: metros de altura por metro de camino, un número sin unidad",
+        "w": "velocidad de caída en agua quieta, en m/s",
+        "D": "ancho del grano, en m",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "nu": "viscosidad del agua, una millonésima de m²/s",
+        "V": "volumen de la piedra, en m³",
+        "V0": "volumen en la fuente, en m³",
+        "alpha": "desgaste del ancho, 0,01 por km al abrir la página",
+        "x": "camino rodado, en km",
+        "b": "ancho de la piedra, en m",
+        "b0": "ancho en la fuente, en m"
+      },
+      "computed": {
+        "river": "El río es inventado: 200 km de largo, un 3 % de pendiente en la fuente, y cada 35 km la pendiente baja al 37 %. Así nace a 1047 m sobre el mar. La crecida tiene la misma profundidad en todas partes.",
+        "way": "Para cada piedra, el navegador busca tres lugares: desde dónde ya no flota, dónde desaparece la última esquina y dónde es tan ancha como la mayor piedra que aún rueda allí. Ahí se queda. Hay fórmulas para ello; no hace falta calcular paso a paso.",
+        "shape": "Entre el cubo y la bola dibujamos un cuerpo intermedio, igual de ancho y con justo el volumen que queda. Que el cubo acabe en bola es una simplificación: las piedras de río reales rara vez son esféricas.",
+        "left_out": "Se omite mucho: el tiempo, pues una piedra pasa largo tiempo quieta entre dos crecidas; las piedras que se rompen; que en la garganta los golpes son más fuertes; las piedras pequeñas que se esconden tras las grandes; y todo lo que laderas y afluentes añaden por el camino. Que los granos de menos de 2 mm no se desgasten es suposición nuestra.",
+        "hjulstrom": "Una representación más antigua es la curva de Filip Hjulström de 1935, con la velocidad del agua en lugar de profundidad y pendiente. Muestra algo que aquí falta: una vez en el fondo, el barro fino se pega y hace falta de nuevo agua más rápida para soltarlo."
+      },
+      "sweet": {
+        "answer": "Lo que redondea una piedra es el camino: las esquinas sobresalen, así que reciben los primeros golpes. Cuando desaparece la última, un cubo ha perdido casi la mitad de su peso y sigue igual de ancho. Que aguas abajo haya piedras cada vez menores se debe sobre todo a la pendiente, con el río y el desgaste que elegimos. Cuanto más llano el río, menos tira el agua, y las grandes se quedan atrás.",
+        "both": "En nuestro río, la piedra de 200 mm muestra ambas cosas. Cuando se queda en el kilómetro 61, lo que la crecida puede hacer rodar ha bajado de 774 a 135 mm, a menos de un quinto. La piedra solo se ha estrechado un tercio, pero ha perdido el 84 % de su peso: 18 de 21 kg se han vuelto arena y barro. Estas cifras valen para nuestra elección de río y desgaste.",
+        "nature": "Cuánto se debe al desgaste y cuánto a la clasificación se discute desde hace mucho y depende de la roca y del río. En un arroyo de montaña tropical, las piedras eran redondas tras cerca de un kilómetro. De la forma y el tamaño de las piedras a lo largo de unos diez kilómetros, los investigadores dedujeron con un modelo de desgaste: los golpes les quitaron más de un tercio de la masa, pero el ancho disminuyó sobre todo por la clasificación. Y en un canal de 21 m, demasiado corto para el desgaste, abajo había piedras más finas que arriba.",
+        "mud": "¿Y el barro? En agua quieta, un grano de 0,02 mm tarda 47 minutos en bajar un metro. En el río, los remolinos lo levantan una y otra vez. Solo en el mar llega al reposo.",
+        "dunes_link": "También el viento lleva arena y la vuelve a dejar:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverstones": {
+          "largest": {
+            "title": "En la fuente rueda un bloque de 774 mm",
+            "setting": "Piedra de 200 mm, desgaste del 1 % por km, crecida de 2 m, en la fuente.",
+            "reads": "«Aquí rueda hasta».",
+            "why": "Comprueba lo que el río puede mover. A mano: 2 · 0,03 entre 1,65 · 0,047 da 0,774 m."
+          },
+          "fall": {
+            "title": "Un grano de arena baja 12,6 cm por segundo",
+            "setting": "Arena de 1 mm, en la fuente.",
+            "reads": "«Se hunde en agua quieta».",
+            "why": "Comprueba cuándo flota un grano. La fuente usa 9,8 en vez de 9,81 m/s²; por eso se admite un 0,1 %."
+          },
+          "first_km": {
+            "title": "El primer kilómetro quita cerca de un décimo",
+            "setting": "Piedra de 200 mm, desgaste del 3 % por km, crecida de 2 m, kilómetro 1.",
+            "reads": "100 % menos «Peso que queda».",
+            "why": "Comprueba el desgaste con la estimación de Domokos y otros. Su «cerca de 1 km» está redondeado; exacto sería 1,17 km, por eso se admite un 15 %."
+          },
+          "ball": {
+            "title": "Sin esquinas queda el 52 %",
+            "setting": "Piedra de 200 mm, desgaste del 1 % por km, crecida de 2 m, kilómetro 21,6.",
+            "reads": "«Peso que queda», con 200 mm de ancho.",
+            "why": "Comprueba el lugar donde el cubo se ha vuelto bola: tiene π/6 del volumen. El lugar está redondeado a 0,1 km; por eso se admite un 0,2 %."
+          },
+          "end": {
+            "title": "La piedra se queda en el kilómetro 61",
+            "setting": "Piedra de 200 mm, desgaste del 1 % por km, crecida de 2 m, al final de su camino.",
+            "reads": "El kilómetro en la frase bajo la imagen.",
+            "why": "Comprueba cómo actúan juntos pendiente y desgaste. Sin desgaste, la piedra se quedaría ya en el kilómetro 47.",
+            "step": "Ambos anchos bajan en línea recta en el logaritmo: el de la mayor piedra que rueda, 1/35 por km; el de la piedra redonda, 0,01 por km, pero solo desde el kilómetro 21,57, donde ya no hay esquinas. Igualadas, las rectas se cortan en 61,23 km."
+          },
+          "sand": {
+            "title": "La arena flota hasta el kilómetro 126",
+            "setting": "Arena de 1 mm, crecida de 2 m, kilómetro 100.",
+            "reads": "«Rueda desde el kilómetro».",
+            "why": "Comprueba el límite entre flotar y rodar. La tabla de la fuente considera un grano solo medio suspendido ya desde un número de Rouse de 1,2, aquí desde cerca del kilómetro 75.",
+            "step": "Según la fuente, un grano rueda cuando su número de Rouse pasa de 2,5, es decir, cuando w supera 2,5 · 0,4 = 1 vez √(g·h·S). Con w = 0,1263 m/s eso ocurre con una pendiente del 0,081 %, que el río alcanza a los 126,3 km."
+          }
+        }
+      },
+      "symbols": {
+        "riverstones_D": "Ancho del grano, 0,001 m",
+        "riverstones_Dmax": "Ancho de la mayor piedra que rueda, en m",
+        "riverstones_w": "Velocidad de caída en agua quieta, en m/s",
+        "riverstones_left": "Parte del volumen que queda, de 0 a 1",
+        "riverstones_x": "Lugar buscado, en km desde la fuente",
+        "riverstones_x1": "Lugar donde ya no queda ninguna esquina, en km"
+      }
+    }
+  }
+}

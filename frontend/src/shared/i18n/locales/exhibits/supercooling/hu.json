@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "supercooling": {
+      "at": {
+        "tubes": "Hideg fürdőben tíz üvegcső áll nagyon tiszta vízzel. A fürdő nulla fok alatt van, a víz is, mégis folyékony: túlhűtött. Ha megkoppintunk egy ilyen csövet, gyakran azonnal jégtűk futnak végig rajta.",
+        "page": "Itt hidegebbre vagy melegebbre állíthatja a fürdőt, koppinthat, jégszemet dobhat be, vagy kivárhat egy órát. Hogy a víz meddig vár, azt egyetlen 0,2 ml-es csövön mérték, amelyet több mint 290-szer fagyasztottak meg és olvasztottak fel. −3,15 °C-tól lefelé itt minden koppintás hat; ezt mi állítottuk be így."
+      },
+      "view_rack": "Tíz üvegcső hideg fürdőben: kék, amíg a víz folyékony, tele tűkkel, amint jég van benne",
+      "view_chance": "A jég esélye egy órán belül a fürdő hőmérséklete szerint: két meredek görbe, az ezüst-jodidos −5 °C, a tiszta vízé −12 °C körül; egy pont mutatja a fürdőt",
+      "view_seed": "A legkisebb növekvő jégcsíra a hőmérséklet szerint: −1 °C-on kb. 54 nm, −8 °C-on 6,7 nm, −16 °C-on valamivel több mint 3 nm",
+      "scene": {
+        "bath": "Fürdő: {{cold}} °C",
+        "clock": "{{minutes}} perc várakozás",
+        "liquid": "Folyékony: {{still}}, {{cold}} °C-on",
+        "frozen": "Megfagyott: {{iced}}, 0 °C-on, {{ice}} % jég",
+        "no_ice": "Megfagyott: egy sem"
+      },
+      "chart": {
+        "axis_bath": "fürdő, °C",
+        "axis_chance": "jég esélye egy órán belül, csövenként",
+        "axis_seed": "legkisebb növekvő csíra: sugár, nm",
+        "iodide": "ezüst-jodiddal",
+        "glass": "tiszta víz",
+        "grows": "nagyobb csíra: nő",
+        "melts": "elolvad",
+        "caption": "Milyen könnyen fagy meg egy cső magától, a modellben: két-három fokon belül a szinte sohából szinte biztos lesz. A mérés kb. −4-től −7 °C-ig tart ezüst-jodiddal, −12-től −15 °C-ig nélküle; a többi a továbbvitt képlet.",
+        "seed_caption": "A görbe alatt a csíra újra elolvad, fölötte nő. Minél hidegebb a víz, annál kisebb lehet."
+      },
+      "play": {
+        "title": "Koppintson a hideg vízre",
+        "hint": "Először −8 °C-on koppintson. Aztán hagyjon leperegni egy órát koppintás nélkül, és hűtse a fürdőt lépésről lépésre.",
+        "caption": "Az óra 15 másodperc alatt pereg le. Minél több a tű, annál nagyobb a jég aránya; hogy a jég valójában milyen gyorsan nő, azt a rajz nem mutatja. Azt sem, hogy a fürdő utána lassan teljesen átfagyasztja ezeket a csöveket.",
+        "tap": "Koppintás",
+        "ice": "Jégszem",
+        "water": "A csőben",
+        "glass": "tiszta víz",
+        "iodide": "ezüst-jodiddal",
+        "below": "Fok nulla alatt",
+        "below_hint": "Ennyire hideg a fürdő és a víz. A 8 azt jelenti: −8 °C.",
+        "chance": "Jég esélye egy órán belül, csövenként",
+        "seed": "Legkisebb növekvő csíra: sugár",
+        "molecules": "Molekulák ebben a csírában, kb.",
+        "ice_tile": "Jég közvetlenül a fagyás után",
+        "status": {
+          "start": "Tíz cső −{{below}} °C-on, mind folyékony. Koppintson, vagy hagyja leperegni az órát.",
+          "liquid": "{{minutes}} perc után −{{below}} °C-on mind a tíz még folyékony.",
+          "some": "{{minutes}} perc után −{{below}} °C-on magától megfagyott: tízből {{frozen}}.",
+          "all": "Mind a tíz magától fagyott meg. Mindegyik 0 °C-ra melegedett, és vizének {{ice}} %-a jég.",
+          "tap": "Egy koppintás, és mind a tízben jég van. −{{below}}-ról 0 °C-ra melegedtek, és a víz {{ice}} %-a jég.",
+          "ice": "Minden csőbe egy jégszem, és mind a tízben jég nő. −{{below}}-ról 0 °C-ra melegedtek, és a víz {{ice}} %-a jég.",
+          "weak": "Koppintott, és semmi sem történt: −{{limit}} °C fölött ezen az oldalon a koppintás nem hat. A jégszem mindig hat."
+        }
+      },
+      "model": {
+        "intro": "A jégnek kezdet kell: sok ezer molekulából álló csíra, amelyet itt gömbnek veszünk; hogy hány kell, az a hidegtől függ. A belseje energiát takarít meg, mert nulla fok alatt a jég a kedvezőbb állapot. A felülete energiába kerül. Kis csíránál a felület a döntő.",
+        "energy": "Mennyi energiába kerül egy csíra: a felülete szorozva az árával, mínusz a térfogata szorozva a nyereséggel. A nyereség a nulla alatti fokokkal nő.",
+        "critical": "Ennek az energiahegynek a csúcsa: a sugár, amelytől a csíra nő, és az odáig szükséges energia.",
+        "critical_numbers": "−8 °C-on ez 6,7 nm, kb. 39 000 molekula, és a hegy mintegy 1500-szor olyan magas, mint a hőenergia: a víz közepén ilyen csíra sosem keletkezik. A számítás 0,030 J/m²-rel történik; a mérések 0,025 és 0,035 közé esnek, a sugár tehát 5,6 és 7,8 nm közé.",
+        "rate": "Másodpercenként hányszor fagy meg egy cső, és mekkora az esélye, hogy ez a t időig megtörtént. Felületen a hegynek csak az f része marad.",
+        "measured": "A jég ezért az üvegen vagy egy kristályon kezdődik. Heneghan, Wilson és Haymet 2002-ben ugyanazt a csövet 0,2 ml tiszta vízzel 294-szer fagyasztotta meg, ezüst-jodid kristállyal pedig 354-szer. P és f illesztett szám, nem megszámolt próbálkozás. A kutatók görbéiről leolvasott két várakozási időből adódnak: ezüst-jodiddal a víz −4,8 °C-on átlagosan 4100 s-ot vár, −5,6 °C-on 770 s-ot. Kristály nélkül ugyanez 7,65 fokkal lejjebb érvényes.",
+        "rate_numbers": "Így gyorsan átbillen: a modellben a tiszta víz egy órán belül −11 °C-on 2 %, −12 °C-on 26 %, −13 °C-on 94 % eséllyel fagy meg. −8 °C-on a számítás szerint mintegy 80 000 évet várna. Ez a mérésen jóval túlvitt képlet, nem ígéret: elég egy porszem, és gyorsabban megy.",
+        "ice": "Mennyi válik azonnal jéggé: a fagyó víz hőt ad le. A jég addig nő, amíg ez a hő a többit 0 °C-ra nem melegítette. −8 °C-ról indulva ekkor a tizede jég; egy csapásra teljesen csak −79 °C-on fagyna meg a víz.",
+        "tap": "A koppintást nem számítjuk, hanem rögzítjük: itt −3,15 °C-tól lefelé mindig hat. A Claudia Marcolli által 2017-ben összegyűjtött régi kísérletekben lökések és rázás akár −3 °C-on is megfagyasztották a vizet. Hogy miként, az vitatott; talán a lökés egy pillanatra megnyújtja a vizet, vagy kis buborékok omlanak össze benne."
+      },
+      "computed": {
+        "closed": "Minden közvetlenül a képletekből következik, időlépések nélkül. A két ismeretlent, P-t és f-et minden vízhez úgy állítjuk be, hogy a görbe átmenjen a két leolvasott várakozási időn.",
+        "draw": "Hogy egy cső mikor fagy meg, azt az oldal kisorsolja: minden pillanatban ugyanakkora az esély, bármeddig várt is már. Újraindításkor új sorsolás jön.",
+        "cooled": "Egy eltérés marad. A kutatók egyenletesen hűtötték a vizet, percenként 1,08 fokkal, és ebből számították ki a rögzített hőmérsékletek görbéit. A fele −13,78 °C-on megfagyott, ezüst-jodiddal −6,13 °C-on. Ha a leolvasott várakozási időkkel visszaszámolunk, −14,9 és −7,7 °C jön ki. Hogy miért, nem tudjuk.",
+        "left_out": "Kimaradt: a por, más edények és nagyobb vízmennyiségek, amelyek többnyire hamarabb megfagynak; hogy a hőkapacitás és a felület kissé változik a hideggel; milyen gyorsan nő a jég; és az utána következő lassú átfagyás."
+      },
+      "sweet": {
+        "trick": "Igen: a víz nulla fok alatt is folyékony maradhat, amíg nincs mihez kezdenie a fagyást. Nulla fokon a jég olvad. Ahhoz, hogy a víz megfagyjon, előbb csíra kell, a túl kicsi csíra pedig szinte csak felület, és újra elolvad, nulla fok alatt is. −1 °C-on 54 nm sugarúnak kell lennie, −8 °C-on még mindig 6,7 nm-esnek.",
+        "help": "Egy látható jégszem bőven elég nagy, és megspórolja a várakozást. Egyes felületeken, például ezüst-jodidon, sokkal könnyebben keletkezik csíra. Ezért fagy meg vele ugyanaz a víz mintegy nyolc fokkal melegebben. A csapvízben és az esőben szinte mindig van valami, amin a jég elkezdődhet; a Wikipédia szennyezett vízre −5 °C-ot vagy melegebbet ad meg.",
+        "tenth": "A koppintás után a cső melegebb, mint előtte. A víz fagyáskor hőt ad le, és ez −8 °C-ról indulva elég ahhoz, hogy mindent 0 °C-ra melegítsen, amint a tizede jég. Több csak akkor fagy meg, amikor a fürdő elvezeti ezt a hőt.",
+        "to_crystalgrow": "Ugyanez az akadálya egy sókristálynak az oldatában:",
+        "to_heatpack": "Egy párna, amelyet éppen ezért a hőért használnak:",
+        "to_lakefreeze": "Hogyan folytatódik télen egy tavon:"
+      },
+      "symbols": {
+        "dG": "egy csíra energiaköltsége",
+        "r": "a csíra sugara",
+        "gamma": "a jég és a víz közti felület ára, 0,030 J/m²",
+        "dg": "nyereség a jég térfogatára",
+        "L": "a fagyáskor felszabaduló hő, 333 550 J/kg",
+        "rho": "a jég sűrűsége, 916,7 kg/m³",
+        "dT": "fokok nulla alatt",
+        "Tm": "olvadáspont, 273,15 K",
+        "rc": "a sugár, amelytől a csíra nő",
+        "dGc": "az energiahegy magassága",
+        "kT": "hőenergia, −8 °C-on 3,66·10⁻²¹ J",
+        "t": "várakozási idő",
+        "x": "a jéggé váló rész",
+        "c": "a víz hőkapacitása, 4217,6 J/(kg·K)",
+        "k": "egy cső fagyási rátája",
+        "P": "másodpercenkénti szám, a méréshez igazítva",
+        "f": "a hegy felületen megmaradó része: üvegen kb. 1/44, ezüst-jodidon kb. 1/665",
+        "p": "annak esélye, hogy addig megfagyott"
+      }
+    },
+    "checks": {
+      "cases": {
+        "supercooling": {
+          "middle": {
+            "title": "A támpontok között: 13,9 % még folyékony",
+            "setting": "Ezüst-jodiddal, 5,1 fokkal nulla alatt.",
+            "reads": "Heneghan és mások 2002, 4. ábra, az 5,1 K-es görbe: 4000 s után 13,9 % még folyékony, az ábráról leolvasva.",
+            "why": "A görbe alakját ellenőrzi a két várakozási idő között, amelyekhez igazítottuk. Az oldal 13,5 %-ot ad."
+          },
+          "held": {
+            "title": "Egy óra −4,9 °C-on: 38 % még folyékony",
+            "setting": "Ezüst-jodiddal, 4,9 fokkal nulla alatt.",
+            "reads": "Heneghan és mások 2002: 248 kísérlet 4,9 ± 0,1 K-nel nulla alatt; 3600 s után 38,3 % még folyékony volt, az ábráról leolvasva.",
+            "why": "Megszámolt kísérleteken ellenőrzi a modellt. Az oldal 32 %-ot ad. Egy tizedfok sokat számít: −4,8 °C-on 42 %, −5,0 °C-on 24 % volna; ezért a tűrés."
+          },
+          "cooled": {
+            "title": "Egyenletesen hűtve: a fele megfagyott −13,78 °C-on",
+            "setting": "Tiszta víz, 13,8 fokkal nulla alatt.",
+            "reads": "Heneghan és mások 2002: percenként 1,08 fokkal hűtve a fele 13,78 ± 1,4 K-nel nulla alatt megfagyott.",
+            "why": "Visszaszámol arra a mérésre, amelyből a kutatók a görbéiket kapták: hűtés közben összeadja az oldal rátáit. 14,9 K jön ki, 1,1 fokkal hidegebb; ezüst-jodiddal 7,7 a 6,13 K helyett, 1,6 fokkal hidegebb."
+          },
+          "radius": {
+            "title": "Csíra −15 °C-on: 4 nm sugár",
+            "setting": "Tiszta víz, 15,0 fokkal nulla alatt.",
+            "reads": "Sanz és mások 2013: az egyes vízmolekulák szimulációjában a kritikus csíra 15 K-nel az olvadáspont alatt 4 nm sugarú.",
+            "why": "A csíra méretét olyan számítással veti össze, amely nem a mi képletünket használja. Az oldal 3,57 nm-t ad; a 4 egy jegyre kerekített, a felület ára pedig abban a szimulációban 10 %-ra pontos."
+          },
+          "hill": {
+            "title": "A hegy −8 °C-on: a hőenergia 1541-szerese",
+            "setting": "Tiszta víz, 8,0 fokkal nulla alatt.",
+            "reads": "A Wikipédia a hegy magasságát a sugár kerülője nélkül adja meg, és az olvadáshőt is; a felület ára Heneghan és mások cikkében áll.",
+            "why": "A hegy magasságát egy második számítási úton ellenőrzi. Kerekítésig pontos.",
+            "step": "Δg = 333 550 · 916,7 · 8 / 273,15 = 8,96·10⁶ J/m³. Ekkor 16π · 0,030³ / (3 · (8,96·10⁶)²) = 5,64·10⁻¹⁸ J, 3,66·10⁻²¹ J-lal osztva 1541."
+          },
+          "ice": {
+            "title": "−8 °C-ról: 10,1 % jég",
+            "setting": "Tiszta víz, 8,0 fokkal nulla alatt.",
+            "reads": "A Wikipédia megadja az olvadáshőt, 333,55 kJ/kg, és a víz hőkapacitását 0 °C-on, 4,2176 J/(g·K).",
+            "why": "A fagyás utáni hőmérleget ellenőrzi: a felszabaduló hőt a vizet melegítővel szemben.",
+            "step": "8 fokos melegedéshez egy kilogrammnak 4,2176 · 8 = 33,7 kJ kell. Osztva a jég kilogrammonkénti 333,55 kJ-jával ez 10,1 %."
+          }
+        }
+      },
+      "symbols": {
+        "supercooling_t": "várakozási idő",
+        "supercooling_dT": "fokok nulla alatt",
+        "supercooling_L": "a fagyáskor felszabaduló hő, 333 550 J/kg",
+        "supercooling_r": "a sugár, amelytől a csíra nő",
+        "supercooling_dG": "az energiahegy magassága",
+        "supercooling_kT": "hőenergia, −8 °C-on 3,66·10⁻²¹ J",
+        "supercooling_gamma": "a jég és a víz közti felület ára, 0,030 J/m²",
+        "supercooling_dg": "nyereség a jég térfogatára",
+        "supercooling_rho": "a jég sűrűsége, 916,7 kg/m³",
+        "supercooling_x": "a jéggé váló rész",
+        "supercooling_c": "a víz hőkapacitása, 4217,6 J/(kg·K)",
+        "supercooling_u": "a még folyékony rész"
+      }
+    }
+  }
+}

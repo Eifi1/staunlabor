@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "starcolour": {
+      "at": {
+        "sky": "Algunas estrellas brillan rojizas, otras blancas o azuladas. En Orión están los dos colores uno junto al otro: Betelgeuse y Rigel. En el grifo, el rojo indica caliente y el azul, frío. Con las estrellas es al revés.",
+        "turn": "Usted calienta o enfría una estrella y la hace grande o pequeña. Mientras tanto ve su color, su luz y su lugar entre diez estrellas reales."
+      },
+      "view_star": "Una estrella en su color y, al lado, su luz según la longitud de onda con los dos filtros B y V",
+      "view_map": "Diez estrellas reales y la suya, ordenadas por temperatura y luminosidad",
+      "view_trick": "El índice de color medido de diez estrellas según la temperatura, con la línea de la fórmula",
+      "view": {
+        "light": "Luminosidad (Sol = 1)",
+        "index": "Índice de color B − V",
+        "hot": "caliente",
+        "cool": "fría"
+      },
+      "stars": {
+        "sirius_b": "Sirio B",
+        "bellatrix": "Bellatrix",
+        "rigel": "Rigel",
+        "sirius": "Sirio",
+        "procyon": "Proción",
+        "sun": "Sol",
+        "arcturus": "Arturo",
+        "aldebaran": "Aldebarán",
+        "betelgeuse": "Betelgeuse",
+        "proxima": "Próxima",
+        "own": "Su estrella"
+      },
+      "words": {
+        "deep": "blanco muy azulado",
+        "bluish": "blanco azulado",
+        "white": "blanco",
+        "yellowish": "blanco amarillento",
+        "orange": "naranja amarillento pálido",
+        "red": "rojo anaranjado"
+      },
+      "play": {
+        "title": "Calentar una estrella y hacerla crecer",
+        "hint": "Elija una estrella real o ajuste una propia. ¿Cómo puede una estrella fría brillar más que una caliente?",
+        "star": "Estrella",
+        "temperature": "Temperatura de la estrella",
+        "temperature_hint": "En la superficie, en kelvin: grados Celsius más 273.",
+        "radius": "Radio de la estrella",
+        "radius_hint": "En radios solares R☉: con 1 la estrella es tan grande como el Sol.",
+        "caption": "A la izquierda, el color de la estrella en el modelo, no su tamaño. A la derecha, su luz visible según la longitud de onda, con el punto más alto dibujado siempre a la misma altura. B y V: las longitudes de onda medias de los dos filtros.",
+        "map_caption": "Puntos: diez estrellas, temperatura y luminosidad según Wikipedia. Anillo: su estrella, calculada. A trazos: estrellas de igual tamaño, con 0,01, 1 y 100 radios solares. Cada paso de la escala es un factor de mil.",
+        "index_tile": "Índice de color B − V, calculado",
+        "blue_tile": "Azul respecto al verde amarillento, calculado, Sol = 1",
+        "surface_tile": "Luz de un metro cuadrado, Sol = 1",
+        "light_tile": "Luz de toda la estrella, Sol = 1",
+        "peak_tile": "Luz más intensa en",
+        "status": {
+          "star": "{{name}}: {{kelvin}} K, {{word}}.",
+          "sun": "Aquí es la medida: todo lo demás se compara con él.",
+          "hotter": "Más caliente que el Sol, por eso con más azul en su luz.",
+          "cooler": "Más fría que el Sol, por eso con menos azul en su luz.",
+          "same": "Tan caliente como el Sol, por eso del mismo color.",
+          "large": "Aun así, la estrella entera brilla {{times}} veces lo que el Sol: es lo bastante grande.",
+          "small": "Aun así, la estrella entera brilla solo {{times}} veces lo que el Sol: es demasiado pequeña.",
+          "plain": "La estrella entera brilla {{times}} veces lo que el Sol.",
+          "alike": "La estrella entera brilla más o menos como el Sol."
+        },
+        "index_measured": "medido: {{index}}"
+      },
+      "model": {
+        "intro": "Lo que está incandescente emite luz de muchos colores a la vez. Cuanto más caliente está, más emite, y el azul crece más deprisa que el rojo. Por eso una estrella fría se ve de un rojo anaranjado, una de 6000 a 7000 K blanca y una caliente azulada. Nunca llega a un azul puro: el rojo y el verde siempre están ahí.",
+        "index_intro": "El color se convierte en un número. Se mide una estrella a través de un filtro azul, B, y de un filtro verde amarillento, V. El brillo se da en magnitudes, y una magnitud menor significa más brillo. La diferencia entre las dos es el índice de color.",
+        "index": "Cuanto más azul hay por cada parte de verde amarillento, menor es el índice. La constante C se elige de modo que la estrella Vega tenga más o menos 0.",
+        "thermometer_intro": "En el modelo la estrella es un cuerpo negro: brilla solo porque está caliente, y nada le quita luz. Entonces basta el índice para conocer la temperatura.",
+        "thermometer": "La fórmula de Ballesteros: un índice pequeño significa caliente. Para el Sol, con 0,656, da 5757 K en vez de 5772 K.",
+        "light_intro": "Cuánta luz emite una estrella depende también de su tamaño. Con el doble de temperatura, cada metro cuadrado emite dieciséis veces más. Pero una estrella grande tiene muchos más metros cuadrados.",
+        "light": "La luz de la estrella entera comparada con el Sol. Un metro cuadrado de Betelgeuse emite solo 0,18 veces lo que uno del Sol. Aun así, con 640 radios solares, la estrella entera llega en el modelo a unos 75 000 soles."
+      },
+      "computed": {
+        "intro": "A partir de la temperatura, la página calcula la luz del cuerpo negro en 81 longitudes de onda, la pondera con la sensibilidad del ojo y mezcla con ello el color de la pantalla. El índice lo halla con la fórmula de arriba, despejada para c.",
+        "inverse": "La solución de una ecuación de segundo grado. 1,054 es el producto de 1,7 y 0,62; 2,32 es su suma y 1,16, la mitad de la suma.",
+        "data": "La temperatura, el radio, la luminosidad y el índice de color de las diez estrellas vienen de sus artículos en la Wikipedia inglesa, leídos el 26 de diciembre de 2026. Betelgeuse varía; aquí figuran los valores inferiores de su radio y su luminosidad.",
+        "left_out": "Las estrellas reales no son cuerpos negros: unas líneas oscuras les quitan luz, y el polvo del camino la enrojece. Además, el brillo que vemos desde aquí depende de la distancia, que esta página no considera. Y una pantalla muestra los colores solo de forma aproximada."
+      },
+      "sweet": {
+        "answer": "Porque sus superficies no están igual de calientes. El brillo rojizo es el más frío que se puede ver. Para que se sume mucho azul hace falta mucho más calor. Por eso las estrellas azuladas son las calientes.",
+        "tap": "En el grifo, el rojo y el azul son solo señales, pues el agua no está incandescente. En una estrella el color es la luz misma, y en él se puede leer la temperatura como en un termómetro.",
+        "caption": "Línea: cuerpos negros según la fórmula. Puntos: estrellas medidas. Más arriba significa más rojiza; más a la izquierda, más caliente.",
+        "fit": "De Sirio a Aldebarán, la fórmula acierta la temperatura de las cinco estrellas con un margen del 3 %. En los extremos falla. En las estrellas calientes el color apenas cambia ya: según su índice, Bellatrix tendría 13 800 K, pero se miden 22 000 K. Betelgeuse saldría unos 450 K demasiado fría.",
+        "size": "Pero el color no dice cuánta luz emite una estrella. Sirio B está más caliente que Bellatrix y, sin embargo, emite solo una cuadragésima parte de la luz del Sol, más o menos: su radio no llega a la centésima parte del radio solar. Próxima es rojiza como Betelgeuse, pero pequeña, y no se ve a simple vista."
+      },
+      "links": {
+        "glow": "Por qué lo incandescente nunca se ve verde:",
+        "starspectrum": "Qué revelan las líneas oscuras en la luz de una estrella:",
+        "starlife": "Por qué las estrellas calientes no viven mucho:",
+        "parallax": "Cómo se mide a qué distancia está una estrella:"
+      },
+      "symbols": {
+        "c": "el índice de color: pequeño en las estrellas azuladas, grande en las rojizas",
+        "BV": "las magnitudes a través del filtro azul y del verde amarillento",
+        "F": "la luz que pasa por el filtro azul y por el verde amarillento",
+        "C": "una constante que fija el cero de la escala",
+        "T": "la temperatura en la superficie de la estrella",
+        "L": "la luminosidad: toda la luz de la estrella y del Sol en un segundo",
+        "R": "el radio de la estrella y del Sol",
+        "Tsun": "la temperatura en la superficie del Sol, 5772 K",
+        "h": "una abreviatura",
+        "u": "la temperatura en unidades de 4600 K"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcolour": {
+          "thermometer": {
+            "title": "El Sol según su color: 5772 K",
+            "setting": "El Sol: 5772 K, 1 radio solar.",
+            "reads": "La temperatura que la fórmula obtiene del índice de color medido, 0,656.",
+            "why": "Comprueba el termómetro de la página con la estrella que mejor se conoce. El índice medido es exacto a 0,005, unos 18 K."
+          },
+          "index": {
+            "title": "Índice de color de Proción: 0,42",
+            "setting": "Proción: 6582 K, 2,043 radios solares.",
+            "reads": "El índice de color que la fórmula obtiene de la temperatura.",
+            "why": "Comprueba la fórmula despejada para el índice. La página halla 0,46: Proción no es un cuerpo negro, por eso se admite un 10 %."
+          },
+          "sirius": {
+            "title": "Sirio brilla como 24,74 soles",
+            "setting": "Sirio: 9845 K, 1,7144 radios solares.",
+            "reads": "La luminosidad de la estrella entera, Sol = 1.",
+            "why": "Comprueba los cálculos y las unidades de la página, no la naturaleza: la temperatura de una estrella se define con esta misma fórmula, así que los tres números de la fuente tienen que encajar. Se admite su incertidumbre."
+          },
+          "dwarf": {
+            "title": "Sirio B: caliente y aun así débil",
+            "setting": "Sirio B: 25 369 K, 0,008098 radios solares.",
+            "reads": "La luminosidad de la estrella entera, Sol = 1.",
+            "why": "El mismo cálculo con una estrella muy pequeña y muy caliente. También aquí los tres números encajan de antemano. Se admite la incertidumbre de la fuente."
+          },
+          "wien": {
+            "title": "La luz más intensa de Betelgeuse: 767 nm",
+            "setting": "Betelgeuse: 3779 K, 640 radios solares.",
+            "reads": "La longitud de onda en la que el cuerpo negro brilla más.",
+            "why": "Comprueba la curva con la ley de Wien. La luz más intensa está más allá del rojo visible."
+          },
+          "surface": {
+            "title": "Un metro cuadrado de Betelgeuse: 0,18 del Sol",
+            "setting": "Betelgeuse: 3779 K, 640 radios solares.",
+            "reads": "Lo que emite un metro cuadrado de la estrella, Sol = 1.",
+            "why": "Comprueba que una estrella fría da poca luz por superficie.",
+            "step": "En la ley para la estrella entera la superficie desaparece al comparar un metro cuadrado con otro. Queda la razón de las temperaturas elevada a la cuarta."
+          }
+        }
+      },
+      "symbols": {
+        "starcolour_c": "el índice de color: pequeño en las estrellas azuladas, grande en las rojizas",
+        "starcolour_T": "la temperatura en la superficie de la estrella",
+        "starcolour_L": "la luminosidad: toda la luz de la estrella y del Sol en un segundo",
+        "starcolour_R": "el radio de la estrella y del Sol",
+        "starcolour_Tsun": "la temperatura en la superficie del Sol, 5772 K",
+        "starcolour_lambda": "la longitud de onda de la luz más intensa",
+        "starcolour_b": "la constante de Wien, redondeada",
+        "starcolour_M": "lo que emite un metro cuadrado de la estrella y del Sol"
+      }
+    }
+  }
+}

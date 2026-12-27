@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "despin": {
+      "at": {
+        "spin": "En vol, les derniers étages des fusées tournent souvent comme une toupie pour garder leur direction. Ensuite, le satellite à leur pointe tourne aussi, et souvent trop vite pour son usage.",
+        "weights": "Un frein simple se passe de tuyères et de carburant : deux cordes sont enroulées autour du satellite, avec un poids au bout de chacune. Une fois lâchés, les poids partent vers l’extérieur, les cordes se déroulent et, à la fin, elles se décrochent. Les ingénieurs de l’espace appellent cela un yo-yo.",
+        "you": "Ici, vous choisissez la longueur des cordes. Au début, elles font 3 m, et le satellite continue ensuite de tourner lentement. Quelle longueur l’arrête ? Et en faut-il une autre s’il tourne deux fois plus vite ?"
+      },
+      "view_scene": "Le satellite vu de face avec deux poids au bout de cordes ; à côté, le satellite agrandi, sa rotation et la longueur de corde libre",
+      "view_spin": "La rotation du satellite, du lâcher jusque peu après le décrochage",
+      "view_cords": "La rotation qui reste à la fin selon la longueur des cordes, pour trois rotations de départ",
+      "play": {
+        "title": "Arrêtez le satellite",
+        "hint": "Les poids sont d’abord attachés au satellite et sont lâchés au départ. Chaque changement réenroule les cordes. Un signe moins devant la rotation veut dire : à l’envers.",
+        "rpm_unit": "tr/min",
+        "scene_spin": "Rotation du satellite",
+        "scene_free": "Longueur libre de chaque corde",
+        "scene_slower": "Montré {{times}} fois plus lentement",
+        "scene_real": "Montré en temps réel",
+        "to_end": "Jusqu’au décrochage",
+        "set_stop": "Ajuster les cordes",
+        "caption": "À gauche, le satellite et les cordes sont à l’échelle, seuls les poids sont dessinés plus grands qu’ils ne sont. À droite, le satellite agrandi, avec ce qui reste des cordes enroulées.",
+        "cord": "Longueur de chaque corde",
+        "cord_hint": "Trop courtes, et le satellite continue de tourner. Trop longues, et il finit par tourner à l’envers.",
+        "spin": "Rotation au début",
+        "spin_hint": "Plus vite veut dire que tout se déroule plus vite. La longueur de corde qui convient ne change pas.",
+        "weight": "Chacun des deux poids",
+        "weight_hint": "Des poids plus lourds demandent des cordes plus courtes.",
+        "inertia": "Moment d’inertie du satellite",
+        "inertia_hint": "La difficulté à faire tourner le satellite et à l’arrêter. Il augmente avec la masse et avec sa distance à l’axe.",
+        "radius": "Rayon du satellite",
+        "radius_hint": "La distance à l’axe à laquelle les cordes sont enroulées.",
+        "stop_tile": "Corde qui l’arrête",
+        "left_tile": "Rotation à la fin",
+        "unwound_tile": "Rotation quand les cordes sont entièrement déroulées",
+        "release_tile": "Temps jusqu’au décrochage",
+        "speed_tile": "Vitesse des poids à la fin",
+        "momentum_tile": "Moment cinétique dans les poids",
+        "energy_tile": "Énergie dans les poids",
+        "windings_tile": "Tours de chaque corde",
+        "status": {
+          "wound": "Les cordes sont enroulées, le satellite tourne à {{now}} tr/min.",
+          "unwinding": "{{free}} m de chaque corde sont libres. Rotation du satellite : {{now}} tr/min.",
+          "swinging": "Les cordes sont déroulées et basculent vers l’extérieur. Rotation du satellite : {{now}} tr/min.",
+          "still": "Les cordes se sont décrochées et le satellite est immobile.",
+          "onward": "Les cordes se sont décrochées et le satellite continue de tourner à {{left}} tr/min. Elles étaient trop courtes pour l’arrêter.",
+          "backwards": "Les cordes se sont décrochées et le satellite tourne à l’envers à {{left}} tr/min. Elles étaient trop longues pour l’arrêter."
+        }
+      },
+      "chart": {
+        "spin": "Rotation du satellite, tr/min",
+        "time": "Temps jusqu’à",
+        "spin_caption": "Jusqu’à la première ligne tiretée, les cordes se déroulent ; jusqu’à la seconde, elles basculent vers l’extérieur, puis elles se décrochent. Le trait vertical plein marque l’instant montré en haut.",
+        "cord": "Longueur de corde jusqu’à",
+        "cords_caption": "Trois rotations au début, trois courbes pour la rotation à la fin. Toutes passent par zéro à 4,00 m."
+      },
+      "sweet": {
+        "same": "À la fin, chaque poids est à 4 m de corde et 0,5 m de rayon de l’axe, soit 4,5 m. Un kilogramme à cette distance a un moment d’inertie de 1 kg fois (4,5 m)², soit 20,25 kg·m². C’est exactement ce que tout l’ensemble avait au début : 20 pour le satellite et 0,25 pour les poids posés contre lui. Si les poids tournent là-bas aussi vite que le satellite auparavant, ils portent tout l’élan et toute l’énergie. Il ne reste rien pour le satellite.",
+        "film": "Aucune rotation particulière n’est intervenue. Si le satellite tourne deux fois plus vite, dans le modèle le même film passe deux fois plus vite, et à la fin le satellite est de nouveau immobile. À 30, 60 ou 120 tr/min : 4 m de corde l’arrêtent.",
+        "miss": "Avec 10 cm de corde en trop, il finit par tourner à l’envers à 1,3 tr/min après 60 tr/min. Dans l’espace, le moment d’inertie est la partie la plus délicate : s’il reste du carburant dans l’étage de la fusée, on ne le connaît pas exactement, et un peu de rotation demeure."
+      },
+      "model": {
+        "kept": "Rien ne fait tourner le satellite de l’extérieur et, dans le modèle, rien ne frotte. Deux grandeurs restent donc les mêmes si l’on compte le satellite et les poids ensemble : le moment cinétique, c’est-à-dire l’élan de la rotation, et l’énergie cinétique.",
+        "both": "En haut le moment cinétique, en bas le double de l’énergie cinétique : à gauche à l’instant où les cordes tendues se décrochent, à droite avant le lâcher.",
+        "still": "On cherche un satellite immobile à la fin, donc ω = 0. Si l’on divise alors le carré de la ligne du haut par celle du bas, ω₀ et v disparaissent.",
+        "cord": "La corde qui l’arrête dépend du moment d’inertie, des poids et du rayon. La rotation de départ n’y figure pas.",
+        "numbers": "Pour le satellite du début de la page : 20 kg·m² divisés par 1 kg, plus (0,5 m)², font 20,25 m². Donc λ = 4,5 m et la corde mesure 4 m. À partir de 60 tr/min, les poids s’envolent alors à 28,3 m/s.",
+        "unwinding": "Voici comment le satellite ralentit pendant que les cordes se déroulent. La corde libre s’allonge régulièrement.",
+        "last": "Avec 4 m de corde, tout est déroulé après 1,27 seconde, et le satellite tourne encore à 7,0 tr/min. Les poids ne prennent le reste que lorsque les cordes basculent vers l’extérieur : après 1,51 seconde, il est immobile.",
+        "dawn": "Sur la sonde Dawn, en 2007, il y avait deux câbles de 12,15 m avec 1,44 kg au bout de chacun. De 46 tr/min, ils ont fait 3 tr/min dans l’autre sens. Après 4 secondes, ils étaient déroulés, écrit le Jet Propulsion Laboratory de la NASA.",
+        "to_platform": "Se pencher au-dehors sur la plateforme tournante ralentit aussi, mais on garde l’élan avec soi :",
+        "to_reactionwheel": "Une roue à l’intérieur peut prendre l’élan sans que rien ne s’envole :",
+        "to_explorer": "Ce qui peut arriver à un satellite qui continue de tourner :"
+      },
+      "computed": {
+        "system": "Tant que les cordes se déroulent, il y a des formules exactes, aussi pour l’angle du satellite. Ensuite, chaque corde bascule autour de son point d’attache. L’angle u dit de combien : à 0, elle touche le satellite comme une tangente ; à 90°, elle pointe droit vers l’extérieur.",
+        "swing": "Le moment cinétique et l’énergie donnent ensemble les deux vitesses de rotation pour chaque angle u. Seul le temps est calculé en 60 pas, par la méthode de Runge et Kutta.",
+        "sources": "Le modèle est celui de J. V. Fedor, de la NASA, de 1961. Son exemple, le satellite S-30, devait passer de 450 à 100 tr/min. Avec ses chiffres, cette page arrive à 100,8, car il a pris une formule simplifiée et un poids arrondi. S’il reste moins de 0,05 tr/min à la fin, la page dit que le satellite est immobile.",
+        "left_out": "Sont laissés de côté la masse des cordes (Fedor en compte un tiers avec les poids), l’air, le frottement, un satellite qui vacille, le carburant qui ballotte et la technique des crochets. On suppose que les deux cordes se décrochent exactement quand elles pointent droit vers l’extérieur."
+      },
+      "symbols": {
+        "I": "moment d’inertie du satellite sans les poids",
+        "m": "masse des deux poids ensemble",
+        "a": "rayon du satellite",
+        "ell": "longueur de chaque corde",
+        "omega0": "vitesse de rotation du satellite au début",
+        "omega": "vitesse de rotation du satellite",
+        "v": "vitesse des poids au décrochage",
+        "lambda": "distance à l’axe à laquelle les poids ont tout l’élan",
+        "l": "longueur libre de la corde",
+        "t": "temps depuis le lâcher",
+        "u": "angle entre la corde et la tangente",
+        "s": "vitesse de rotation de la corde par rapport au satellite",
+        "k": "abréviation"
+      }
+    },
+    "checks": {
+      "cases": {
+        "despin": {
+          "stop_cord": {
+            "title": "4 m de corde l’arrêtent",
+            "setting": "60 tr/min, cordes de 4 m, poids de 0,5 kg chacun, moment d’inertie 20 kg·m², rayon 0,5 m.",
+            "reads": "L’équation de Fedor pour la longueur de corde, avec une rotation nulle à la fin.",
+            "why": "Vérifie la longueur dont parle cette page. La formule ne contient aucune rotation de départ."
+          },
+          "unwound": {
+            "title": "Tout déroulé : encore 7,03 tr/min",
+            "setting": "60 tr/min, cordes de 4 m, poids de 0,5 kg chacun, moment d’inertie 20 kg·m², rayon 0,5 m.",
+            "reads": "La formule de Fedor pour le déroulement, pour toute la corde.",
+            "why": "Vérifie la première partie seule : avant que les cordes basculent vers l’extérieur, le satellite n’est pas encore immobile."
+          },
+          "s30": {
+            "title": "Le satellite S-30 : de 450 à 100 tr/min",
+            "setting": "450 tr/min, cordes de 206 pouces (5,23 m), les deux poids ensemble 0,151 livre (68,5 g), moment d’inertie 2,5 slug·ft² (3,39 kg·m²), rayon 1,25 pied (0,381 m).",
+            "reads": "La vitesse de rotation voulue à la fin, 10π/3 rad/s, en tours par minute.",
+            "why": "Compare avec l’exemple calculé de la NASA. La page arrive à 100,8. 2 % sont admis, car Fedor a lu une valeur sur une courbe, simplifié la formule et arrondi le poids."
+          },
+          "too_fast": {
+            "title": "26 % trop vite au début, 26 % trop vite à la fin",
+            "setting": "Comme S-30, mais à 567 au lieu de 450 tr/min.",
+            "reads": "La rotation voulue à la fin, multipliée par la rotation réelle sur la rotation voulue au début.",
+            "why": "Vérifie qu’une erreur au début se retrouve dans la même proportion à la fin. Explorer XII tournait trop vite d’autant : 189 au lieu de 150 tr/min. Zéro reste donc zéro. 2 % sont admis, comme pour S-30.",
+            "step": "Pour Explorer XII, Fedor ne donne que les rotations au début et dit que l’erreur se retrouve dans la même proportion à la fin. Ici, cette erreur est reportée sur S-30 : 100 tr/min · 189/150 = 126 tr/min."
+          },
+          "dawn": {
+            "title": "Dawn : déroulé après 4 secondes",
+            "setting": "46 tr/min, câbles de 12,15 m, poids de 1,44 kg chacun, rayon 0,61 m, moment d’inertie 411 kg·m².",
+            "reads": "La longueur des câbles, divisée par le rayon fois la vitesse de rotation.",
+            "why": "Compare avec une vraie sonde : le modèle donne 4,13 s, 3,4 % de plus. Le rayon est supposé, c’est celui du moteur-fusée Star 48. Le moment d’inertie ne figurait dans aucune source ; 411 est la valeur qui donne dans le modèle les 3 tr/min à l’envers, et il ne compte pas pour le temps. 10 % sont admis, car « 4 secondes » est arrondi."
+          },
+          "speed": {
+            "title": "Les poids partent à 28,3 m/s",
+            "setting": "60 tr/min, cordes de 4 m, poids de 0,5 kg chacun, moment d’inertie 20 kg·m², rayon 0,5 m.",
+            "reads": "La vitesse de rotation au début, fois la racine de tout le moment d’inertie sur la masse des poids.",
+            "why": "Vérifie que toute l’énergie est dans les poids quand le satellite est immobile. Ce sont 4,5 m fois la vitesse de rotation de 60 tr/min.",
+            "step": "Fedor écrit la conservation de l’énergie. Si le satellite est immobile à la fin, sa part disparaît, et ½·m·v² égale toute l’énergie du début, ½·(I + m·a²)·ω₀²."
+          }
+        }
+      },
+      "symbols": {
+        "despin_I": "moment d’inertie du satellite sans les poids",
+        "despin_m": "masse des deux poids ensemble",
+        "despin_a": "rayon du satellite",
+        "despin_ell": "longueur de chaque corde",
+        "despin_omega0": "vitesse de rotation du satellite au début",
+        "despin_v": "vitesse des poids au décrochage",
+        "despin_lambda": "distance à l’axe à laquelle les poids ont tout l’élan",
+        "despin_omega_end": "vitesse de rotation du satellite quand la corde est toute déroulée",
+        "despin_omega_f": "vitesse de rotation du satellite après le décrochage",
+        "despin_n0": "rotation voulue au début",
+        "despin_n": "rotation réelle au début",
+        "despin_nf": "rotation voulue à la fin",
+        "despin_nr": "rotation réelle à la fin",
+        "despin_T": "temps jusqu’à ce que les cordes soient déroulées"
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "pointwalker": {
+      "view_walker": "Points lumineux aux articulations d’une personne qui marche, vue de côté",
+      "view_left": "Graphique : combien de paires de points ont gardé leur distance depuis le départ",
+      "view_loops": "La même figure debout et la tête en bas, avec le trajet des chevilles et leur sens de rotation",
+      "at": {
+        "dark": "Quelqu’un porte dans le noir de petites lampes aux articulations. De la personne, on ne voit rien, seulement onze points.",
+        "guess": "Regardez d’abord l’image immobile. Mettez ensuite les points en mouvement : combien de temps faut-il pour voir marcher quelqu’un ?"
+      },
+      "play": {
+        "title": "Des points dans le noir",
+        "hint": "Laissez d’abord les points immobiles, puis faites-les marcher. Ensuite, mettez-les la tête en bas ou dispersez-les.",
+        "caption": "Vue de côté, comme sur un tapis roulant, tournée vers la droite. Un point est à la tête, un entre les épaules et un entre les hanches ; les autres sont aux coudes, aux poignets, aux genoux et aux chevilles.",
+        "which": "Quels points sont allumés",
+        "choices": {
+          "all": "Les onze",
+          "inner": "Sans mains ni pieds",
+          "ends": "Mains et pieds seuls",
+          "ankles": "Chevilles seules"
+        },
+        "upside_down": "Mettre la tête en bas",
+        "scattered": "Disperser",
+        "scattered_hint": "Chaque point bouge comme avant, mais à un autre endroit.",
+        "again": "Disperser à nouveau",
+        "lines": "Montrer les lignes",
+        "lines_hint": "Relie les points qui vont ensemble sur le corps.",
+        "cycle": "Durée d’un cycle de marche",
+        "cycle_hint": "Un cycle, ce sont deux pas, d’un contact du talon au suivant du même pied.",
+        "dots_tile": "Points allumés",
+        "pairs_tile": "Paires dans l’image immobile",
+        "look_tile": "Même distance après 0,2 s",
+        "cycle_tile": "Même distance après un cycle",
+        "status": {
+          "still": "Les points sont immobiles. Chaque paire pourrait aller ensemble : {{all}} sur {{pairs}}.",
+          "moving": "Paires qui gardent leur distance pendant tout un cycle : {{kept}} sur {{pairs}}.",
+          "clockwise": "Les chevilles tournent dans le sens des aiguilles d’une montre.",
+          "counter": "Les chevilles tournent dans le sens inverse des aiguilles d’une montre.",
+          "covered": "Certains points se recouvrent : bras et jambes se croisent à cet instant."
+        }
+      },
+      "left": {
+        "title": "Paires à la même distance",
+        "time": "Temps depuis le départ, s",
+        "caption": "On compte depuis le départ, pendant un cycle de marche. Le point sur la courbe montre jusqu’où la figure a marché. Après le premier cycle, il reste à la fin."
+      },
+      "loops": {
+        "upright": "Debout",
+        "inverted": "Tête en bas",
+        "caption": "Les deux figures regardent vers la droite. Debout, les chevilles tournent dans le sens des aiguilles d’une montre ; la tête en bas, dans l’autre sens."
+      },
+      "model": {
+        "johansson": "Le psychologue Gunnar Johansson a fait connaître ces images en 1973. Il a fixé des lampes sur des acteurs et les a filmés dans le noir. Quand les points bougeaient, les spectateurs reconnaissaient ce que quelqu’un faisait. Quand ils étaient immobiles, non. Ici, vous savez déjà ce qui vient, vous voyez donc peut-être aussi une personne dans l’image immobile.",
+        "intro": "Cette figure n’est pas filmée, mais calculée. Chaque articulation oscille en ondes simples.",
+        "hip": "Quand le talon touche le sol, la cuisse pointe à 30° vers l’avant. Un demi-cycle plus tard, elle pointe à 10° vers l’arrière.",
+        "knee": "Le genou se plie deux fois par cycle : de 10° pendant que le pied est au sol, et de 60° pendant que la jambe passe vers l’avant.",
+        "moving": "Que révèle le mouvement ? Deux articulations du même os restent toujours à la même distance. Presque toutes les autres paires changent la leur.",
+        "pair": "Une paire compte tant que sa distance n’a pas changé de plus de 2 millièmes de la taille depuis le départ. Pour une taille de 1,75 m, cela fait 3,5 mm.",
+        "count": "Dans l’image immobile, les 55 paires sont possibles. Si la figure fait un cycle par seconde, il en reste 13 après 0,2 s et 11 après un cycle entier. Ce sont les huit os des bras et des jambes et trois paires du tronc : tête, épaules et hanches.",
+        "no_eye": "Ce compte montre ce que contient le mouvement. Ce n’est pas un modèle du travail de l’œil ou du cerveau.",
+        "triangle_link": "Ici aussi, on voit plus que ce qui est dessiné :"
+      },
+      "computed": {
+        "system": "Il n’y a pas d’équation différentielle ici. À chaque instant, on calcule directement les angles, puis les points.",
+        "limb": "Du point entre les hanches, on suit la cuisse jusqu’au genou, puis la jambe jusqu’à la cheville. Les bras se calculent de la même façon.",
+        "arm": "Chaque bras se balance avec la jambe de l’autre côté. L’épaule et le coude atteignent les valeurs extrêmes moyennes de 36 adultes en bonne santé : 16,7° vers l’avant et 7,7° vers l’arrière, le coude plié de 27,4° et tendu 0,6° au-delà.",
+        "hips": "Le corps monte et descend deux fois par cycle. Il est au plus haut quand les jambes se croisent. Pour une taille de 1,75 m, cela fait 5 cm. Cette valeur est choisie, non mesurée.",
+        "lengths": "Les longueurs des parties du corps viennent d’un tableau pour mannequins articulés. Le moment du cycle où le genou est le plus plié est choisi lui aussi : 72 %.",
+        "scattered": "Quand on disperse les points, chaque trajet reçoit un nouvel endroit au hasard. Il ne reste alors en général que les trois paires du tronc, car ces points montent et descendent exactement de la même façon.",
+        "left_out": "On a laissé de côté le hochement de la tête, la rotation des épaules et du bassin, les mouvements latéraux et le fait que le corps cache des lampes. Une vraie personne marche moins régulièrement."
+      },
+      "sweet": {
+        "answer": "Il en faut très peu : une douzaine de points aux articulations, et ils doivent bouger. Dans les expériences, environ 0,2 s suffisait.",
+        "bones": "Les points eux-mêmes ne disent presque rien. Seul le mouvement révèle lesquels sont reliés de façon rigide.",
+        "mirror": "La tête en bas, la figure est en miroir. Toutes les distances restent les mêmes. Avec les distances seules, elle serait tout aussi facile à reconnaître.",
+        "harder": "Dans les expériences, on la reconnaît pourtant moins bien. Le regard utilise donc plus que les distances.",
+        "feet": "Un indice se trouve dans les pieds. Avec des points dispersés, les participants pouvaient encore assez bien dire vers où regardait la figure. Si les pieds tournaient dans le sens des aiguilles d’une montre, ils voyaient un mouvement vers la droite. Quand tout était la tête en bas, ils n’y arrivaient plus. C’est ce qu’ont montré des enregistrements de vraies personnes. Avec cette figure calculée, il peut en être autrement."
+      },
+      "symbols": {
+        "theta": "angle de la cuisse, positif vers l’avant",
+        "p": "part du cycle depuis que le talon a touché le sol",
+        "kappa": "flexion du genou",
+        "phi": "position dans le cycle, comptée depuis la flexion maximale",
+        "d": "distance des deux points, en tailles du corps",
+        "first": "position du premier point, en tailles du corps",
+        "second": "position du second point, en tailles du corps",
+        "d_ends": "plus grande et plus petite distance depuis le départ",
+        "hips": "position du point entre les hanches, en tailles du corps",
+        "knee": "position du genou",
+        "ankle": "position de la cheville",
+        "lengths": "longueur de la cuisse et de la jambe, 0,245 et 0,246 fois la taille",
+        "sigma": "angle du haut du bras, positif vers l’avant",
+        "epsilon": "flexion du coude",
+        "p_opposite": "part du cycle depuis que le talon de l’autre côté a touché le sol",
+        "hips_up": "hauteur du point entre les hanches, en tailles du corps",
+        "y_both": "hauteur d’un point avant et après, en tailles du corps",
+        "d_both": "distance de deux points avant et après"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pointwalker": {
+          "hip": {
+            "title": "La hanche au contact du talon : 30°",
+            "setting": "L’instant où le talon touche le sol.",
+            "reads": "Quand le talon touche le sol, la hanche est la plus fléchie.",
+            "why": "Vérifie l’angle de la cuisse, lu sur les points dessinés de la hanche et du genou."
+          },
+          "knee": {
+            "title": "Le genou en plein élan : 60°",
+            "setting": "Un cycle entier d’une jambe.",
+            "reads": "Deux ondes ensemble donnent la flexion du genou. Sa plus grande valeur est 21° + 25° + 14°.",
+            "why": "Vérifie la flexion maximale, lue sur la hanche, le genou et la cheville."
+          },
+          "arm": {
+            "title": "Le bras vers l’avant : 16,7°",
+            "setting": "Un cycle entier d’un bras.",
+            "reads": "Le haut du bras oscille autour d’un milieu situé un peu en avant de la verticale.",
+            "why": "Vérifie le plus grand écart vers l’avant avec la moyenne de 36 adultes en bonne santé."
+          },
+          "turn": {
+            "title": "Vers la droite, c’est le sens horaire",
+            "setting": "Seulement les chevilles de la figure debout, qui regarde vers la droite.",
+            "reads": "Le signe de l’aire parcourue donne le sens de rotation. +1 est celui des aiguilles d’une montre, −1 l’autre.",
+            "why": "Vérifie que les chevilles tournent comme lorsque les participants voyaient un mouvement vers la droite."
+          },
+          "bones": {
+            "title": "Il reste onze paires",
+            "setting": "Les onze points, pendant un cycle entier.",
+            "reads": "Quatre membres de deux os chacun, plus les trois paires de la tête, des épaules et des hanches.",
+            "why": "Vérifie que le compte trouve exactement les liaisons rigides et aucune autre.",
+            "step": "La source dit seulement où se trouvent les onze points. On en déduit quelles paires sont sur un même os ou sur le tronc rigide : huit et trois."
+          },
+          "mirror": {
+            "title": "La tête en bas, les chevilles tournent à l’envers",
+            "setting": "Les onze points, la tête en bas.",
+            "reads": "Le miroir renverse la hauteur. L’aire parcourue change donc de signe.",
+            "why": "Vérifie le sens de rotation des chevilles dans la figure renversée.",
+            "step": "La source décrit le renversement comme une symétrie par rapport à un axe horizontal. Un miroir inverse tout sens de rotation : +1 devient −1."
+          }
+        }
+      },
+      "symbols": {
+        "pointwalker_p": "part du cycle depuis que le talon a touché le sol",
+        "pointwalker_theta": "angle de la cuisse, positif vers l’avant",
+        "pointwalker_kappa": "flexion du genou",
+        "pointwalker_phi": "position dans le cycle, comptée depuis la flexion maximale",
+        "pointwalker_sigma": "angle du haut du bras et sa plus grande valeur",
+        "pointwalker_p_opposite": "part du cycle depuis que le talon de l’autre côté a touché le sol",
+        "pointwalker_A": "aire que parcourt la cheville, positive dans le sens antihoraire",
+        "pointwalker_xy": "position de la cheville, en tailles du corps",
+        "pointwalker_u": "sens de rotation, +1 pour le sens horaire",
+        "pointwalker_n": "nombre de paires qui gardent leur distance",
+        "pointwalker_y": "hauteur d’un point avant et après, en tailles du corps"
+      }
+    }
+  }
+}

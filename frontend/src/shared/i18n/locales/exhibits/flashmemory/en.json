@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "flashmemory": {
+      "at": {
+        "cell": "A memory stick is made of many billions of tiny cells. One of them, of the classic kind, is cut open here. In the middle lies an island of silicon, enclosed in glass all round. No wire leads to it.",
+        "you": "Bring electrons onto the island, take the power away and wait a thousand years. A photograph of 3 megabytes needs 12 million such cells."
+      },
+      "view_scene": "A memory cell in section: the plate on top, below it in the glass the island with its electrons, then the glass wall and the silicon; at the bottom the level that is read",
+      "view_wait": "How long an electron takes through the wall on average, over the voltage on the wall, for 8 and 4.5 nm of glass",
+      "time": {
+        "days": "days",
+        "years": "years"
+      },
+      "scene": {
+        "plate": "Plate",
+        "island": "Island",
+        "wall": "Wall, {{nm}} nm",
+        "silicon": "Silicon",
+        "read": "Level read",
+        "switches": "how far the switching point has shifted"
+      },
+      "chart": {
+        "axis_wait": "Wait for one electron",
+        "axis_volts": "Voltage on the wall in volts",
+        "year": "1 year",
+        "rest": "no power",
+        "write": "writing",
+        "wall": "Wall {{nm}} nm",
+        "caption": "The wait in the model. Each step on the vertical axis is a factor of a billion. The dots belong to the cell at the start: the first electron in while writing, and the first to leave a full island without power."
+      },
+      "play": {
+        "title": "Write and wait",
+        "hint": "Write the cell full and leave it alone. Then try it with a wall of 5 and of 4.5 nm.",
+        "write": "Write",
+        "rest": "Wait",
+        "erase": "Erase",
+        "bits": "Bits per cell",
+        "caption": "Each dot is an electron. The clock runs faster and faster: every second here is a multiple of the one before. Island and wall are not drawn to the same scale.",
+        "wall": "Thickness of the wall",
+        "wall_hint": "7 to 8 nm are usual. The thinner the wall, the more easily electrons get through, in as well as out.",
+        "volts": "Voltage for writing",
+        "volts_hint": "It is put on the plate. For erasing it is put on the other way round. A small difference matters a lot.",
+        "size": "Width of the island",
+        "size_hint": "A smaller island holds fewer electrons. Then every single one counts for more.",
+        "electrons": "Electrons, full island",
+        "step": "Electrons from level to level",
+        "written_in": "Writing it full",
+        "erased_in": "Erasing",
+        "first_out": "First one out again after",
+        "misread": "Misread after",
+        "kept": "Still there after 10 years",
+        "shift": "One electron shifts",
+        "status": {
+          "empty": "The island is empty. Level 0 is read.",
+          "writing": "The voltage is on. {{held}} of {{most}} electrons are on the island.",
+          "written": "Full after {{time}}: {{most}} electrons. Level {{level}} is read. The voltage is off now.",
+          "resting": "No power for {{time}}. {{held}} of {{most}} electrons are still there.",
+          "resting_wrong": "No power for {{time}}. {{held}} of {{most}} electrons are still there. Level {{level}} is read instead of {{top}}.",
+          "kept": "{{time}} without power, and in this model not one of the {{most}} electrons has gone.",
+          "rested": "After {{time}}, {{held}} of {{most}} electrons are still there. Level {{top}} is still read correctly.",
+          "forgotten": "After {{time}}, {{held}} of {{most}} electrons are still there. Level {{level}} is read instead of {{top}}: the cell has forgotten.",
+          "erasing": "The voltage is on the other way round. {{held}} electrons are still on the island.",
+          "erased": "After {{time}} the island is empty. Level 0 is read."
+        }
+      },
+      "model": {
+        "answer": "The stick remembers because electrons are trapped on an island in glass. They need no power to stay there. Power is needed only to bring them through the wall, in or out, and to look whether they are there.",
+        "tunnel": "No electron gets over the wall: it lacks the energy. But with a very small chance it can turn up on the other side. This is called tunnelling and has a page of its own:",
+        "wall_intro": "How likely that is depends on the voltage on the wall. Two things add to it: the plate, and the electrons already sitting on the island.",
+        "wall": "While writing, the minus holds: the fuller the island, the more it pushes further electrons away. While erasing, the plus holds. Without power the first part is gone, and only what the electrons do themselves is left.",
+        "wall_numbers": "In the cell at the start, 9.6 V of the plate’s 16 V are on the wall. Without power, with a full island, 1.8 V are left.",
+        "current_intro": "The voltage makes the wall slope, and so thinner for the electron. In 1928 Ralph Fowler and Lothar Nordheim worked out the current through such a slope.",
+        "current": "The field stands in the denominator of the exponent. That is why even a little voltage changes the current enormously. Below 2.9 V the slope no longer cuts right through, and the current falls in a slightly different way.",
+        "current_numbers": "Put 12 V on the plate instead of 16 V, and writing takes 13 s instead of 0.26 ms, some 51,000 times as long.",
+        "read_intro": "The cell is read without touching the island. Beneath it lies a transistor, a tap for the current. The electrons on the island screen the plate, and the tap opens only at a higher voltage.",
+        "read": "This is how far n electrons shift the voltage at which the transistor switches. In the cell at the start a single electron makes 27 mV.",
+        "levels": "Divide the full shift into more levels, and more bits fit into one cell. Four bits need 16 levels. At 30 nm only 7.3 electrons then lie between two levels, and as soon as four are missing the cell is misread.",
+        "dram": "A computer’s main memory holds its charge only briefly and has to be refreshed all the time:"
+      },
+      "symbols": {
+        "U": "voltage on the wall",
+        "UP": "voltage on the plate, naught without power",
+        "d": "thickness of the wall",
+        "do": "thickness of the layer above the island, 5.3 nm here",
+        "n": "electrons on the island",
+        "e": "charge of an electron",
+        "CoCW": "capacitances of the island upwards and through the wall",
+        "j": "current per area",
+        "E": "field in the wall",
+        "A": "prefactor, fixed for the glass",
+        "B": "steepness, fixed for the glass",
+        "dUS": "shift of the switching voltage",
+        "Co": "capacitance of the island upwards",
+        "t": "time until all are through",
+        "Un": "voltage on the wall with n electrons",
+        "S": "area of the island"
+      },
+      "computed": {
+        "sum_intro": "The current says how long it takes on average until the next electron is through the wall. It is worked out anew after each one, since the voltage on the wall has changed.",
+        "sum": "The waits of all the electrons are added up. That gives the times for writing, erasing and leaving it alone.",
+        "low": "Below 2.9 V the reckoning adds two corrections by Schuegraf and Hu, as Andreas Gehring gives them in his dissertation. For the last few electrons on the island they no longer hold: in the model these leave a little too early.",
+        "sources": "The glass is silicon dioxide. We take 2.9 eV for the height of the barrier and half the usual mass for the electron inside it. With these values Islamov and colleagues reproduced measured currents through such glass in 2016.",
+        "chosen": "Two numbers are our choice: the layer above the island, 5.3 nm, and the shift with a full island, 3 V. From them follow 110 electrons at 30 nm and 988 at 90 nm. A patent names about 100 and 1000. Another work names some 200 for 20 nm, our model only 49: cells and figures differ that much.",
+        "left_out": "In reality each electron goes at a random moment; here it always goes after the average time. Real chips write in many small steps and measure in between. They spread the data so that single errors can be repaired. Neighbouring cells, warmth and damage in the glass are missing from the model. Many newer chips hold the electrons in a layer of silicon nitride instead of on an island."
+      },
+      "sweet": {
+        "trick": "The same wall should be open while writing and tight afterwards. That works because the wait depends so strongly on the voltage. With 9.6 V on the wall the first electron is through after 95 ns. With 1.8 V it takes 5.5 trillion years in the model. A fifth of the voltage turns into a number with 27 noughts.",
+        "thin": "If the wall is too thin, this fails. At 4.5 nm, in the model, the first electron has gone after 2.9 days, and after 109 days the cell with two bits is misread. At 5 nm it lasts 56 years, but only 5.8 with four bits.",
+        "real": "A real stick does not last trillions of years. At every writing a field of some 10 million volts per centimetre pulls at the glass and damages it over time. Through the damaged spots electrons escape much sooner. For such cells Wikipedia names mostly more than 10 years. A study of 2015 names typically 1 year at room temperature for the memories of that time."
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashmemory": {
+          "shift": {
+            "title": "One electron shifts 27 mV",
+            "setting": "Wall 8 nm, island 30 nm wide.",
+            "reads": "Spinelli and colleagues: the switching voltage shifts by the charge divided by the capacitance to the plate.",
+            "why": "Checks how much a single electron makes. The capacitance follows from 5.3 nm of silicon dioxide over the island’s area."
+          },
+          "levels": {
+            "title": "Four bits: 7.3 electrons from level to level",
+            "setting": "Island 30 nm wide, four bits per cell.",
+            "reads": "According to Wikipedia a cell with four bits tells 16 levels of charge apart.",
+            "why": "Checks the levels. Between 16 levels there are 15 steps, and 110 electrons are shared among them."
+          },
+          "patent": {
+            "title": "Some 1000 electrons at 90 nm",
+            "setting": "Island 90 nm wide.",
+            "reads": "A US patent names approximately 1000 electrons for cells of the 90 nm generation and about 100 for 30 nm.",
+            "why": "Checks whether our two chosen numbers suit real cells. The patent rounds; 10 % is allowed."
+          },
+          "thinnest": {
+            "title": "How thin may the wall be? Some 4 nm",
+            "setting": "One bit per cell, island 30 nm. We look for the thinnest wall that is still read correctly after ten years; 4.5 nm is set.",
+            "reads": "Spinelli and colleagues: 3.5 to 4.5 nm would do for ten years. The comparison is with the middle.",
+            "why": "Checks the forgetting against published values. The model comes to 4.57 nm, just above the upper end; 15 % is allowed."
+          },
+          "into": {
+            "title": "The first electron in: 95 ns",
+            "setting": "Wall 8 nm, island 30 nm, 16 V on the plate.",
+            "reads": "Fowler and Nordheim’s formula with the values Islamov and colleagues found for silicon dioxide.",
+            "why": "Checks the current while writing.",
+            "step": "Of 16 V the share 8/(8 + 5.3) is on the wall, which is 9.62 V. The formula gives the current per area. An electron’s charge divided by current times area is the wait. We work out the exponent by hand as a sum over the wall."
+          },
+          "out": {
+            "title": "The first electron out: 1.7 · 10²⁰ s",
+            "setting": "Wall 8 nm, island 30 nm, 110 electrons, no power.",
+            "reads": "Schuegraf and Hu’s corrections after Gehring’s dissertation, for voltages below the height of the barrier.",
+            "why": "Checks the rest: the same wall at a small voltage.",
+            "step": "110 electrons divided by the sum of both capacitances give 1.81 V. That is less than 2.9 V, so the barrier stands all the way to the other side. In 2000 steps we add up how much the wave fades on the way."
+          }
+        }
+      },
+      "symbols": {
+        "flashmemory_dU": "shift of the switching voltage by one electron",
+        "flashmemory_e": "charge of an electron",
+        "flashmemory_Co": "capacitance of the island to the plate",
+        "flashmemory_s": "electrons from one level to the next",
+        "flashmemory_N": "electrons on the full island",
+        "flashmemory_d": "thickness of the thinnest wall",
+        "flashmemory_t": "average wait for one electron",
+        "flashmemory_S": "area of the island",
+        "flashmemory_E": "field in the wall, U divided by its thickness",
+        "flashmemory_U": "voltage on the wall",
+        "flashmemory_Phi": "height of the barrier, 2.9 eV",
+        "flashmemory_A": "prefactor for this barrier",
+        "flashmemory_B": "steepness for this barrier and mass",
+        "flashmemory_b12": "corrections for a barrier that reaches the other side"
+      }
+    }
+  }
+}

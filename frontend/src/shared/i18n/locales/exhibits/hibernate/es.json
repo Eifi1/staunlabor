@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "hibernate": {
+      "at": {
+        "marmot": "En otoño, una familia de marmotas cierra su madriguera desde dentro. Luego los animales se enroscan en el heno y caen en un letargo profundo, el torpor. El corazón late solo unas pocas veces por minuto. No tienen provisiones. Hasta la primavera viven de su grasa.",
+        "page": "Aquí el invierno de una sola marmota pasa en menos de medio minuto. Ajuste el frío de la madriguera, cuánto dura el letargo y cuánto tiempo está despierto el animal entre medias. O déjela despierta todo el invierno."
+      },
+      "view_scene": "Una marmota enroscada en su madriguera bajo la nieve; a la derecha, su temperatura corporal y la grasa que le queda",
+      "view_temperature": "La temperatura corporal durante el invierno: baja mucho tiempo, con picos breves al despertar",
+      "view_fat": "La grasa quemada durante el invierno: siempre despierta, hibernando y sin despertar ni una vez",
+      "winters": {
+        "quiet": "Hibernando",
+        "cold": "Madriguera a 0 °C",
+        "restless": "A menudo despierta",
+        "awake": "Siempre despierta"
+      },
+      "scene": {
+        "day": "Día {{day}} de {{all}}",
+        "torpid": "en letargo",
+        "warming": "se calienta",
+        "awake": "despierta",
+        "empty": "sin grasa",
+        "burrow": "Cueva {{burrow}} °C",
+        "body": "Cuerpo",
+        "fat": "Grasa"
+      },
+      "chart": {
+        "body": "Temperatura corporal, °C",
+        "days": "Días desde el otoño",
+        "burnt": "Grasa quemada, g",
+        "awake": "siempre despierta",
+        "sleeping": "hibernando, según los ajustes",
+        "unbroken": "siempre en letargo, sin despertar",
+        "reserve": "grasa en otoño: {{fat}} g",
+        "caption": "La línea discontinua es la temperatura de la madriguera. Cada pico es un despertar. La curva termina cuando se acaba la grasa.",
+        "fat_caption": "Grasa quemada en el modelo con la temperatura de la madriguera elegida arriba. Donde una curva supera la línea discontinua, la grasa se habría acabado. En la curva de la hibernación, cada escalón es un despertar."
+      },
+      "play": {
+        "title": "Un invierno en la madriguera",
+        "hint": "Deje correr el invierno y fíjese en la grasa. Elija después «Siempre despierta».",
+        "caption": "El pelaje azul está frío, el naranja caliente: el color indica la temperatura, no el pelo. La raya del termómetro es la temperatura de la madriguera; el marco discontinuo, la grasa en otoño.",
+        "burrow": "Temperatura de la madriguera",
+        "burrow_hint": "Por debajo de 5 °C, la marmota del modelo se calienta incluso en letargo para no enfriarse más.",
+        "torpor": "Duración de un letargo",
+        "torpor_hint": "En días, hasta que el animal vuelve a calentarse. Las marmotas alpinas despiertan más o menos cada doce días.",
+        "awake": "Tiempo despierta",
+        "awake_hint": "En horas, cada vez. En 53 marmotas alpinas en libertad fueron 27,8 horas de media.",
+        "fat": "Grasa en otoño",
+        "fat_hint": "De 4466 g de peso corporal. Los adultos en libertad pesaban 1551 g menos tras el invierno; aquí todo eso cuenta como grasa.",
+        "awake_tile": "Un día despierta",
+        "torpid_tile": "Un día en letargo profundo",
+        "waking_tile": "Un despertar",
+        "share_tile": "Parte de la grasa gastada en despertar",
+        "burnt_tile": "Necesario hasta la primavera",
+        "awake_note": "solo si hiberna",
+        "status": {
+          "spring": "La grasa alcanza: en el modelo, la marmota necesita {{burnt}} g de {{fat}} g hasta la primavera.",
+          "short": "La grasa no alcanza: en el modelo se acaba el día {{day}} de {{all}}."
+        }
+      },
+      "sweet": {
+        "answer": "Se enfría a propósito. Despierta, su cuerpo está en el modelo 29 grados más caliente que una madriguera a 5 °C y quema 11,9 g de grasa al día. En letargo está solo 1,8 grados más caliente. Así apenas pierde calor y le bastan 0,7 g al día, una dieciseisava parte. Si siguiera despierta, sus 1551 g de grasa se acabarían el día 160, aunque solo estuviera tumbada en la madriguera. En esta página el invierno dura 200 días.",
+        "waking": "Aun así despierta una y otra vez. Más o menos cada doce días se calienta hasta 34 °C y sigue caliente algo más de un día. Cada vez le cuesta 26 g de grasa, tanto como 36 días en letargo profundo. Así, en el modelo, la mayor parte de la grasa, el 77 %, se va en despertar. Sin un solo despertar serían 143 g en vez de 517 g.",
+        "why": "Nadie sabe aún con seguridad por qué despierta. Una hipótesis es que recupera sueño: el letargo frío no sería entonces un sueño de verdad. En esta página el despertar está dado, no explicado.",
+        "real": "Los inviernos reales cuestan más. Las marmotas alpinas adultas en libertad pesaban de media, según estimaciones, 4466 g antes del invierno y 2915 g después. La diferencia es de 1551 g, cerca del triple que en el invierno tranquilo de esta página. En el laboratorio, las marmotas alpinas perdieron 8,56 g al día y pasaron en letargo solo el 62,8 % del tiempo. «A menudo despierta» ajusta más o menos esa proporción; el modelo llega entonces a 5,0 g al día, todavía demasiado poco.",
+        "link_shrew": "Un animal que no aguanta ni un día sin comer:",
+        "link_penguins": "Otros siguen calientes en invierno y se apiñan:"
+      },
+      "model": {
+        "intro": "Un cuerpo caliente cede calor a su entorno. La marmota lo repone quemando grasa. Se mide por el oxígeno que necesita: dos litros por gramo de grasa.",
+        "loss": "Esta es la grasa que cuesta seguir caliente, por kilogramo y hora. Solo cuenta cuánto más caliente está el cuerpo que la madriguera: la mitad de diferencia, la mitad de grasa.",
+        "torpor": "En letargo solo arde una llama pequeña, siempre igual entre 5 y 15 °C en la madriguera. El cuerpo se enfría hasta que la llama repone justo lo que pierde. Eso ocurre 1,8 grados por encima de la madriguera.",
+        "throttle": "La marmota no se enfría sin más. Primero reduce su metabolismo en torno a un 95 % y solo entonces baja la temperatura. Si la madriguera baja de 5 °C, vuelve a avivar la llama. A 0 °C necesita en el modelo 2,8 g de grasa al día en vez de 0,7 g.",
+        "warming": "Esta es la grasa que cuesta calentarse, como parte del peso. El primer término calienta el cuerpo; el segundo repone lo que se pierde mientras tanto. Casi todo está en el primero. Después el animal sigue despierto, y eso cuesta otro tanto y algo más.",
+        "measured": "Con 15 °C alrededor, los investigadores midieron una temperatura corporal de 17,6 °C; el modelo dice 16,8 °C. A 5 °C fueron 7,8 °C, en el modelo 6,8 °C. En las marmotas de vientre amarillo, una especie emparentada, despertar y estar despiertas se llevó el 69,4 % de la energía del invierno, de media entre jóvenes y adultas a 6 y 10 °C. Solo en las adultas fue cerca del 64 %. El modelo calcula con una adulta y llega al 76 % a 6 °C, es decir, demasiado.",
+        "link_cellar": "Por qué en lo hondo del suelo no hace tanto frío como fuera:"
+      },
+      "computed": {
+        "how": "La página calcula con fórmulas, sin pasos de tiempo. Un invierno se compone de rondas iguales: letargo, calentamiento, vigilia. Cada una cuesta la misma grasa por kilogramo.",
+        "cooling": "Así se enfría el cuerpo al empezar el letargo: deprisa mientras aún está caliente, luego cada vez más despacio. En 24,7 horas la diferencia se reduce al 37 %. La curva termina donde el animal vuelve a calentarse.",
+        "fat": "Como el animal pierde peso, con el tiempo también necesita menos. Esta es la grasa quemada cuando se ha sumado la parte b por kilogramo.",
+        "sources": "La pérdida de calor y la llama mínima se midieron en marmotas alpinas, la pérdida de calor solo con una precisión de una cuarta parte. Despierta, la marmota del modelo quema al menos el metabolismo basal medido en invierno, 190 ml de oxígeno por kilogramo y hora. Se calienta a 8,1 grados por hora, el tramo más rápido medido. Con diez horas en vez de algo más de tres, una ronda costaría cerca de una vigésima parte más. Los 200 días de invierno se han elegido para esta página; las fuentes dan de seis a siete meses.",
+        "left_out": "No se tiene en cuenta: en otoño y primavera los animales están despiertos más a menudo, la madriguera se enfría a lo largo del invierno y la familia se da calor, sobre todo a las crías. En libertad, la temperatura corporal bajó hasta 1,8 °C; aquí siempre queda por encima de 6 °C. Y quien pierde peso no pierde solo grasa."
+      },
+      "symbols": {
+        "r": "grasa quemada por kilogramo de animal y hora, como proporción",
+        "C": "pérdida de calor, como oxígeno, 7,65",
+        "T": "temperatura del cuerpo",
+        "TB": "temperatura de la madriguera",
+        "O": "oxígeno para un kilogramo de grasa, 2 000 000",
+        "TS": "temperatura del cuerpo en letargo profundo",
+        "V": "consumo mínimo de oxígeno, 13,6",
+        "w": "grasa para calentarse, como parte del peso",
+        "c": "calor que guarda un kilogramo de cuerpo por grado, 3,5",
+        "TW": "temperatura del cuerpo despierto, 34",
+        "H": "energía de un kilogramo de grasa, 37 000",
+        "D": "diferencia media con la madriguera al calentarse",
+        "tw": "duración del calentamiento",
+        "t": "tiempo desde el comienzo del letargo",
+        "tau": "tiempo en que la diferencia se reduce al 37 %",
+        "F": "grasa quemada",
+        "m0": "peso en otoño, 4466",
+        "b": "grasa quemada hasta ahora por kilogramo, sumada"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hibernate_C": "pérdida de calor, como oxígeno, 7,65",
+        "hibernate_T": "temperatura del cuerpo",
+        "hibernate_TB": "temperatura de la madriguera",
+        "hibernate_O": "oxígeno para un kilogramo de grasa, 2 000 000",
+        "hibernate_TS": "temperatura del cuerpo en letargo profundo",
+        "hibernate_V": "consumo mínimo de oxígeno, 13,6",
+        "hibernate_c": "calor que guarda un kilogramo de cuerpo por grado, 3,5",
+        "hibernate_TW": "temperatura del cuerpo despierto, 34",
+        "hibernate_H": "energía de un kilogramo de grasa, 37 000",
+        "hibernate_t": "tiempo desde el comienzo del letargo",
+        "hibernate_tau": "tiempo en que la diferencia se reduce al 37 %",
+        "hibernate_F": "grasa quemada",
+        "hibernate_m0": "peso en otoño, 4466",
+        "hibernate_a": "parte de despertar y estar despierta",
+        "hibernate_W": "grasa de una ronda para calentarse y estar despierta",
+        "hibernate_S": "grasa de una ronda para el letargo",
+        "hibernate_e": "parte ahorrada",
+        "hibernate_G": "grasa si el animal estuviera despierto toda la ronda",
+        "hibernate_g": "grasa para un día en letargo profundo",
+        "hibernate_n": "días hasta que se acaba la grasa"
+      },
+      "cases": {
+        "hibernate": {
+          "body": {
+            "title": "A 17,6 °C en letargo",
+            "setting": "Una madriguera a 15 °C, al final del primer letargo.",
+            "reads": "La temperatura más baja del cuerpo.",
+            "why": "Comprueba cuánto se enfría el cuerpo, con una medición en marmotas alpinas. El modelo dice 16,8 °C."
+          },
+          "share": {
+            "title": "Despertar cuesta más de dos tercios",
+            "setting": "Hibernación a 6 °C en la madriguera.",
+            "reads": "La parte de la grasa para calentarse y estar despierta.",
+            "why": "Comprueba la proporción en marmotas de vientre amarillo en el laboratorio, de media entre jóvenes y adultas a 6 y 10 °C, de ahí el margen amplio. El modelo es para una marmota alpina adulta y llega al 76 %. Solo las adultas de vientre amarillo necesitaron cerca del 64 %; de ellas queda más lejos."
+          },
+          "saving": {
+            "title": "Hibernar ahorra más de cuatro quintos",
+            "setting": "Hibernación a 6 °C en la madriguera.",
+            "reads": "La parte de la grasa que ahorra el animal frente a un invierno despierto.",
+            "why": "Comprueba el ahorro en marmotas de vientre amarillo adultas a 6 °C. El modelo llega al 76 %; las marmotas alpinas ahorraron menos en el laboratorio porque estaban más tiempo despiertas."
+          },
+          "cold": {
+            "title": "Una madriguera helada: 2,8 g al día",
+            "setting": "Una madriguera a 0 °C, el octavo día, en letargo profundo.",
+            "reads": "La grasa para un día.",
+            "why": "Comprueba lo que cuesta una madriguera fría: casi cuatro veces más que una a 5 °C.",
+            "step": "Por debajo de 5 °C, dice la fuente, el consumo sube en proporción al frío. Aquí se suma por cada grado la pérdida de calor medida: 13,6 y cinco veces 7,65 ml, para 4466 g y 24 horas, dos litros por gramo."
+          },
+          "cooling": {
+            "title": "Tras un día, aún 17,1 °C",
+            "setting": "Una madriguera a 5 °C, 24 horas después de empezar el letargo.",
+            "reads": "La temperatura del cuerpo.",
+            "why": "Comprueba lo rápido que se enfría el animal.",
+            "step": "La ley de Newton con la pérdida de calor medida. Un mililitro de oxígeno equivale a 18,5 J, porque un gramo de grasa da 37 kJ y necesita dos litros. Un kilogramo de cuerpo cede 3,5 kJ por grado."
+          },
+          "awake": {
+            "title": "Siempre despierta: 160 días",
+            "setting": "Siempre despierta en una madriguera a 5 °C, con 1551 g de grasa.",
+            "reads": "Los días hasta que se acaba la grasa.",
+            "why": "Comprueba la respuesta de la página: sin letargo, en el modelo la grasa no alcanza hasta la primavera.",
+            "step": "De 4466 a 2915 g, los pesos medidos. 29 grados por 7,65 ml dan el oxígeno por kilogramo y hora. El logaritmo aparece porque el animal pierde peso."
+          }
+        }
+      }
+    }
+  }
+}

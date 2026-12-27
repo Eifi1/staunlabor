@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "startrails": {
+      "at": {
+        "camera": "Par nuit claire, posez un appareil photo sur un trépied et laissez l’obturateur ouvert une heure ou plus. Sur l’image, aucune étoile n’est plus un point. Chacune a tracé un arc, et tous les arcs entourent le même centre, juste à côté de l’étoile polaire.",
+        "travel": "En voyage avec l’appareil, les arcs seraient partout différents. Ici, vous voyagez du pôle à l’équateur puis dans l’hémisphère sud, et vous y ouvrez l’obturateur. Le ciel est calculé, pas photographié."
+      },
+      "view_sky": "Le ciel nocturne devant l’appareil, en demi-cercle au-dessus de l’horizon, avec les traînées des étoiles",
+      "view_dome": "Le même ciel vu de l’extérieur : le sol en disque et, au-dessus, les cercles des étoiles autour de l’axe du ciel",
+      "view_latitude": "La Terre de profil : l’angle entre l’horizon et l’étoile polaire est aussi grand que la latitude",
+      "drawing": {
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O",
+        "pole": "pôle céleste",
+        "open": "ouvert {{hours}} h",
+        "turned": "tourné de {{deg}}°",
+        "to_pole": "vers l’étoile polaire",
+        "horizon": "horizon",
+        "equator": "équateur"
+      },
+      "play": {
+        "title": "Laisser l’obturateur ouvert",
+        "hint": "Laissez tourner le ciel. Allez ensuite au pôle et à l’équateur et comparez la position des traînées par rapport à l’horizon.",
+        "caption": "La moitié du ciel devant l’appareil : en bas l’horizon, tout en haut le point au-dessus de votre tête. Une heure passe en une seconde. L’étoile marquée est en trait épais. Les autres sont réparties au hasard ; seule l’étoile polaire est à sa vraie distance du pôle céleste.",
+        "dome_caption": "Le même ciel vu de l’extérieur, depuis l’ouest. En trait épais, le cercle de l’étoile marquée ; en pointillé, sa partie sous l’horizon ; le trait au sol montre où l’on regarde. Au pôle, les cercles sont à plat, même si l’image du haut les courbe.",
+        "place": "Lieu",
+        "places": {
+          "pole": "Pôle Nord",
+          "middle": "47° nord",
+          "equator": "Équateur",
+          "south": "34° sud"
+        },
+        "look": "Regard vers",
+        "looks": {
+          "north": "le nord",
+          "east": "l’est",
+          "south": "le sud",
+          "west": "l’ouest"
+        },
+        "latitude": "Latitude",
+        "latitude_hint": "Positive au nord de l’équateur, négative au sud. Exactement au pôle, les lettres manquent à l’horizon, car il n’y a là ni est ni ouest.",
+        "open": "Obturateur ouvert",
+        "open_hint": "Après 23,93 heures, le ciel a fait un tour complet. Hors de la nuit polaire, il ne fait nulle part nuit aussi longtemps ; le Soleil est laissé de côté ici.",
+        "star": "Étoile marquée",
+        "star_hint": "Son angle depuis l’équateur céleste : 90° est le pôle céleste nord, −90° le pôle sud. Véga est à 38,8°. À l’ouverture de l’obturateur, l’étoile est un quart de tour avant son point le plus haut, selon le lieu encore sous l’horizon.",
+        "pole_tile": "Hauteur du pôle céleste",
+        "turned_tile": "Le ciel a tourné de",
+        "trail_tile": "Traînée de l’étoile",
+        "highest_tile": "Au plus haut",
+        "lowest_tile": "Au plus bas",
+        "up_tile": "Au-dessus de l’horizon",
+        "steep_tile": "Angle à l’horizon",
+        "limit_tile": "Ne se couche plus dès",
+        "north_of": "latitude nord",
+        "south_of": "latitude sud",
+        "status": {
+          "north": "Le pôle céleste est à {{pole}}° de hauteur au nord, autant que la latitude.",
+          "south": "Le pôle céleste est à {{pole}}° de hauteur au sud, autant que la latitude.",
+          "equator": "À l’équateur, les étoiles se lèvent à la verticale et se couchent à la verticale.",
+          "pole": "Au pôle, toutes les étoiles tournent en cercles horizontaux ; aucune ne se lève ni ne se couche.",
+          "always": "L’étoile marquée ne se couche jamais ici.",
+          "never": "L’étoile marquée ne se lève jamais ici.",
+          "crosses": "L’étoile marquée est {{hours}} heures au-dessus de l’horizon à chaque tour.",
+          "edge": "L’étoile marquée reste exactement sur l’horizon."
+        },
+        "now": {
+          "ahead": "Elle est maintenant à {{deg}}° de hauteur dans l’image.",
+          "behind": "Elle est maintenant à {{deg}}° de hauteur, mais derrière l’appareil.",
+          "below": "Elle est maintenant sous l’horizon."
+        }
+      },
+      "model": {
+        "intro": "Les étoiles sont si loin que chacune se voit dans la même direction depuis toute la Terre. Ces directions restent ; la Terre tourne dessous. Qui voyage avec elle voit l’inverse : le ciel tourne autour de l’axe de la Terre prolongé. Ses deux bouts dans le ciel s’appellent les pôles célestes, et à mi-chemin entre eux se trouve l’équateur céleste.",
+        "turning": "Voilà de combien le ciel tourne pendant que l’obturateur est ouvert, et la longueur que prend la traînée d’une étoile. Près du pôle céleste, le cercle est petit et la traînée courte.",
+        "numbers": "En une heure, cela fait 15,04°, en trois heures 45°. Un tour complet dure 23 heures et 56 minutes. C’est pourquoi, nuit après nuit, chaque étoile arrive au même endroit 3,9 minutes plus tôt. Une étoile à l’équateur céleste trace en un quart d’heure une traînée de 3,8° ; l’étoile polaire, en trois heures, une traînée d’un demi-degré seulement.",
+        "height": "Voilà la hauteur d’une étoile. Pour le pôle céleste lui-même, δ = 90°, il ne reste que sin φ : il est aussi haut que la latitude.",
+        "ends": "Le point le plus haut et le plus bas du cercle d’une étoile. Au-dessous de zéro signifie sous l’horizon.",
+        "sets": "Si même le point le plus bas est au-dessus de zéro, l’étoile ne se couche jamais. À 47° de latitude nord, cela vaut pour toutes les étoiles à moins de 47° du pôle céleste. Véga le manque de peu : elle descend à 4,2° sous l’horizon et reste levée 19,9 heures sur 23,9. À partir de 51,2° nord, elle ne se couche jamais.",
+        "rises": "Voilà à quel angle de son point le plus haut une étoile se lève ou se couche. Si l’équation n’a pas de solution, son cercle ne coupe pas l’horizon.",
+        "steep": "C’est sous cet angle que la traînée d’une étoile rencontre l’horizon.",
+        "places": "À l’équateur, φ = 0, et l’angle est de 90° pour chaque étoile : toutes montent à la verticale et restent levées un demi-tour. À 47° de latitude, l’équateur céleste coupe l’horizon à 43°. Au pôle, aucun cercle ne coupe l’horizon ; tous lui sont parallèles.",
+        "real": "En réalité, l’air courbe la lumière et relève une étoile à l’horizon d’un bon demi-degré : elle se lève un peu plus tôt et se couche un peu plus tard qu’ici. Et presque partout, le matin met fin à l’image bien avant qu’un cercle soit fermé.",
+        "foucault": "Un pendule montre la même rotation sans un regard vers le ciel :",
+        "seasons": "Le Soleil aussi trace chaque jour un tel arc, haut en été, bas en hiver :",
+        "parallax": "La direction d’une étoile proche ne reste pas tout à fait la même :"
+      },
+      "symbols": {
+        "phi": "latitude, négative au sud de l’équateur",
+        "delta": "angle de l’étoile depuis l’équateur céleste (déclinaison), négatif au sud",
+        "theta": "angle dont le ciel a tourné",
+        "T": "durée d’un tour complet, 23,934 h",
+        "t": "durée d’ouverture de l’obturateur",
+        "ell": "longueur de la traînée dans le ciel, en angle",
+        "a": "hauteur de l’étoile au-dessus de l’horizon",
+        "h": "angle dont l’étoile a tourné depuis son point le plus haut",
+        "a_max": "plus grande hauteur de l’étoile",
+        "a_min": "plus petite hauteur de l’étoile, négative sous l’horizon",
+        "h0": "angle parcouru du point le plus haut à l’horizon",
+        "psi": "angle entre la traînée et l’horizon",
+        "x": "place dans l’image vers la droite ; 1 est le bord",
+        "y": "place dans l’image vers le haut ; 1 est le point au-dessus de la tête",
+        "f": "part de la direction droit devant, là où regarde l’appareil",
+        "r": "part de la direction vers la droite",
+        "u": "part de la direction vers le haut"
+      },
+      "computed": {
+        "closed": "Ici, rien n’est suivi pas à pas. La latitude, l’heure et la place d’une étoile donnent aussitôt sa direction : combien vers le nord, vers l’est et vers le haut. Pour une traînée, on recommence tous les 5° de rotation.",
+        "picture": "Voilà comment une direction entre dans l’image. Cette projection s’appelle stéréographique : tout cercle du ciel reste un cercle dans l’image ou devient une droite, et l’horizon reste droit. L’objectif d’un appareil déforme le plus souvent autrement, surtout près du bord.",
+        "left_out": "Laissés de côté : la réfraction de la lumière dans l’air, la lumière du jour, les montagnes à l’horizon, la lente dérive de l’axe de la Terre et le mouvement propre des étoiles."
+      },
+      "sweet": {
+        "why": "Les étoiles ne tracent aucun cercle ; c’est l’appareil qui le fait. La Terre l’emporte une fois autour de l’axe en 23 heures et 56 minutes. Chaque étoile garde son angle avec l’axe, et tout ce qui reste au même angle d’une ligne se trouve sur un cercle autour d’elle. Au pôle, l’axe pointe droit vers le haut, donc les cercles sont à plat. À l’équateur, l’axe est couché au sol, donc les cercles sont debout.",
+        "latitude": "C’est pourquoi le ciel trahit où l’on se trouve sur la Terre. L’étoile polaire est si loin que les lignes de visée sont parallèles partout. Son angle avec l’horizon est alors le même que l’angle entre votre lieu et l’équateur.",
+        "caption": "Le sol où vous êtes touche la Terre comme une planche appuyée contre une balle. Les deux angles en couleur sont égaux, ici 47°.",
+        "polaris": "L’étoile polaire n’est pas tout à fait exacte : en 2018, elle était à 0,66° du pôle céleste. Qui lit la latitude à sa seule hauteur se trompe donc de 0,66° au plus, soit environ 70 km.",
+        "precession": "Et elle n’y reste pas pour toujours :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "startrails": {
+          "pole": {
+            "title": "Aussi haut que la latitude",
+            "setting": "35° de latitude sud, ouvert 6 heures, une étoile à 35° du pôle céleste sud.",
+            "reads": "Le pôle céleste visible est aussi haut que la latitude.",
+            "why": "Vérifie que le pôle est à sa place aussi dans l’hémisphère sud. L’étoile marquée y effleure juste l’horizon."
+          },
+          "turn": {
+            "title": "Ouvert trois heures",
+            "setting": "47° de latitude nord, ouvert 3 heures, une étoile à l’équateur céleste.",
+            "reads": "Un tour dure 86 164,0905 secondes ; trois heures en font 45,12°.",
+            "why": "Vérifie l’allure du ciel avec la durée d’un tour de la Terre par rapport aux étoiles."
+          },
+          "trail": {
+            "title": "La traînée à 60°",
+            "setting": "47° de latitude nord, ouvert 2 heures, une étoile à 60° de l’équateur céleste.",
+            "reads": "15° par heure, fois cos 60°, fois deux heures : 15°.",
+            "why": "Vérifie que les traînées près du pôle sont plus courtes. La source arrondit à 15° par heure, d’où les 0,3 % admis."
+          },
+          "vega": {
+            "title": "Là où Véga ne se couche jamais",
+            "setting": "52° de latitude nord, ouvert 6 heures, Véga à 38° 47′.",
+            "reads": "Au nord de 51° 13′, Véga ne se couche jamais.",
+            "why": "Vérifie la limite sur une vraie étoile. Avec la réfraction de l’air, elle serait un peu plus au sud."
+          },
+          "tilt": {
+            "title": "En biais depuis l’horizon",
+            "setting": "47° de latitude nord, ouvert 6 heures, une étoile à l’équateur céleste.",
+            "reads": "L’équateur céleste coupe l’horizon à 90° moins la latitude : 43°.",
+            "why": "Vérifie l’angle sous lequel les étoiles se lèvent."
+          },
+          "up": {
+            "title": "Combien de temps Véga est levée",
+            "setting": "47° de latitude nord, ouvert 12 heures, Véga à 38° 47′.",
+            "reads": "À chaque tour, elle est 19,88 heures au-dessus de l’horizon.",
+            "why": "Vérifie où le cercle d’une étoile coupe l’horizon.",
+            "step": "De cos h₀ = −tan 47° · tan 38,78° suit h₀ = 149,5°. Du lever au coucher, le ciel tourne du double, 299,0°. À 15,041° par heure, cela fait 19,88 heures."
+          }
+        }
+      },
+      "symbols": {
+        "startrails_phi": "latitude, négative au sud de l’équateur",
+        "startrails_delta": "angle de l’étoile depuis l’équateur céleste (déclinaison), négatif au sud",
+        "startrails_theta": "angle dont le ciel a tourné",
+        "startrails_T": "durée d’un tour complet, 23,934 h",
+        "startrails_t": "durée d’ouverture de l’obturateur",
+        "startrails_ell": "longueur de la traînée dans le ciel, en angle",
+        "startrails_h0": "angle parcouru du point le plus haut à l’horizon",
+        "startrails_psi": "angle entre la traînée et l’horizon",
+        "startrails_aP": "hauteur du pôle céleste au-dessus de l’horizon",
+        "startrails_phi0": "latitude à partir de laquelle l’étoile ne se couche jamais",
+        "startrails_tup": "temps passé au-dessus de l’horizon en un tour"
+      }
+    }
+  }
+}

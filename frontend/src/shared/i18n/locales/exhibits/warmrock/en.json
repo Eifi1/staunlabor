@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "warmrock": {
+      "at": {
+        "tunnel": "A tunnel runs level beneath a mountain, from valley to valley. Over its middle lie 2450 m of rock, as much as over the Gotthard Base Tunnel. On the summit it is cold. And down there?",
+        "page": "Let the thermometer travel through the tunnel. Then change the mountain: cut the valleys deeper, or fill them in. Beneath the summit the temperature changes, though there is as much rock above as before."
+      },
+      "view_scene": "A mountain between two valleys, cut open: the rock gets warmer downwards, the lines of equal temperature arch up beneath the summit, and a thermometer stands in the tunnel",
+      "view_tunnel": "Temperature along the tunnel: with the values at the start the rule of thumb lies far above the mountain",
+      "view_depth": "Temperature against the depth beneath the summit, by the rule of thumb, under flat land and in this mountain",
+      "scene": {
+        "open": "outdoors"
+      },
+      "chart": {
+        "rule": "rule of thumb: 3 °C every 100 m",
+        "flat": "flat land, as high, with as much rock",
+        "rock": "this mountain",
+        "along": "way through the tunnel, km",
+        "depth": "depth beneath the summit, km",
+        "caption": "How warm it is in the tunnel, from valley to valley. The dot is the thermometer. Where the tunnel is outdoors the lines are missing."
+      },
+      "play": {
+        "title": "Through the mountain with a thermometer",
+        "hint": "Fill in the valleys and watch it get warmer beneath the summit.",
+        "fill": "Fill the valleys",
+        "place": "Place in the tunnel",
+        "place_hint": "Measured from one of the valleys. The summit is in the middle.",
+        "depth": "Depth beneath the summit",
+        "depth_hint": "In the Gotthard Base Tunnel it is 2450 m at most.",
+        "relief": "Summit above the valley",
+        "relief_hint": "The summit stays at 3000 m, the valley sinks. At 0 everything is flat.",
+        "width": "From valley to valley",
+        "width_hint": "The closer together the valleys, the more they cool the mountain.",
+        "flow": "Heat from below",
+        "flow_hint": "The mean over the continents is 65 to 71, depending on the source.",
+        "conducts": "Conductivity of the rock",
+        "conducts_hint": "If the rock conducts well, a small difference is enough to bring the heat up.",
+        "caption": "The redder, the warmer the rock. The thin lines join places of equal temperature, with their degrees at the edge. The mountain is drawn {{times}} times as steep as it is, the tunnel far too thick.",
+        "tiles": "At this place",
+        "rock_tile": "rock in the tunnel",
+        "per_tile": "warmer per 100 m of rock",
+        "cover_tile": "rock above",
+        "top_tile": "at the ground above",
+        "air_tile": "air at the tunnel",
+        "gradient_tile": "warmer per 100 m, far down",
+        "tunnel_tile": "tunnel above the sea",
+        "hectare_tile": "heat through a hectare",
+        "status": {
+          "here": "Under {{cover}} m of rock it is {{rock}} °C here. The rule of thumb would give {{rule}} °C.",
+          "cooler": "Under flat land, as high and with as much rock, it would be {{flat}} °C: the mountain cools through its valleys.",
+          "warmer": "Under flat land, as high and with as much rock, it would be {{flat}} °C: the mountain beside it keeps this place warm.",
+          "same": "Under flat land, as high and with as much rock, it would be just as warm.",
+          "open": "Here the tunnel is outdoors, since the valley is cut deeper. The air has {{air}} °C, averaged over the year."
+        }
+      },
+      "sweet": {
+        "answer": "Deep beneath a high summit it is hot, but less so than the rule of thumb says. Under 2450 m of rock it would give 69.0 °C. In this model it is 37.3 °C, only 1.7 °C per 100 m. There are two reasons.",
+        "caption": "Straight down beneath the summit. The dotted line is the depth of your tunnel.",
+        "rock": "The first is the rock. The rule of thumb is an average. Here we reckon with 60 mW per square metre from below and a rock that conducts well. That gives 2 °C per 100 m far down, and under flat land it would be 44.5 °C. If the rock conducted only two thirds as well, flat land would follow the rule of thumb exactly.",
+        "shape": "The second is the shape. Heat looks for the way out, and a mountain is cold at its sides too. That takes another 7.2 °C away beneath the summit. Beneath the valley floor it is the other way round: with 850 m of rock it is 24.8 °C instead of 22.9 °C. The narrower and deeper the valleys, the stronger this gets. With 10 km from valley to valley and a height of 2000 m, 28.0 °C are left beneath the summit.",
+        "energy": "Warm as the rock is, little heat follows. Through a whole hectare 600 W rise here, as much as six light bulbs of 100 W use.",
+        "link_permafrost": "Where the same heat from below decides how deep the ground is frozen:"
+      },
+      "model": {
+        "intro": "Heat rises from the earth’s interior all the time, very little of it, but everywhere. It gets through solid rock only if it is warmer below than above. How much warmer depends on the rock.",
+        "flow": "How much warmer it gets with every metre: the heat from below, divided by the conductivity of the rock. 0.06 W per square metre and 3.0 W/(m·K) give 0.02 °C per metre, or 2 °C per 100 m.",
+        "flat": "Under flat land this is added to the temperature at the ground. With 0.03 °C per metre it is the rule of thumb.",
+        "sides": "Beneath a mountain that is not enough. Its surface is curved, and colder at the top than at the bottom: in the standard atmosphere the air loses 6.5 °C with every kilometre of height. At 3000 m it has −4.5 °C. Here the ground is everywhere as warm as this air.",
+        "laplace": "Into every piece of rock flows as much heat as flows out. If the temperature curves upwards in one direction, it must curve downwards in the other.",
+        "wave": "One solution. The first part is the flat land. The second is the wave the mountain presses into it. It fades with depth: over every stretch of 1/k, which is 3.2 km for valleys 20 km apart, a good third of it is left.",
+        "numbers": "Deep beneath mountain and valley it is therefore almost equally warm. At the level of this tunnel not yet: 37.3 °C beneath the summit, 24.8 °C beneath the valley.",
+        "real": "Real mountains differ. For the Gotthard Base Tunnel the geophysicist Ladislaus Rybach first reckoned as we do here: dry, in one cut, with the same values for heat and rock, but with the real heights and with ground temperatures from measured data. That gave about 38 °C at most. His full model forecast 43 °C, with a mean error of about 4 °C. Wikipedia gives up to 46 °C. In the Simplon Tunnel 42 °C at most were expected and up to 56 °C measured. In the Mont Blanc Tunnel 29.8 °C were measured, and a good kilometre and a half further on, where much water flowed in, only 11.5 °C.",
+        "left_out": "Water changes the picture most. Where it seeps through cracks, it carries heat away. For a wet zone at the Gotthard Rybach forecast a drop from 43 to about 26 °C. Also missing here: heat the rock itself makes, the rising and wearing down of the Alps, which brings warm rock up, the cold of the ice ages, changing rock, and valleys in front of the cut and behind it.",
+        "link_cellar": "How summer and winter get into the ground:",
+        "link_core": "What lies much deeper still:"
+      },
+      "computed": {
+        "how": "All of it is formulas, no steps in time. Textbooks set up the wave so that it holds for low hills. Here it is turned round: the mountain is exactly the line on which the solution is as warm as the air. Then it holds for high mountains too.",
+        "mountain": "The mountain this gives: a summit sharper than the valley. Its height does not depend on the heat. Only the height of the ground over a place is searched for, by halving.",
+        "sources": "The wave stands in Turcotte and Schubert’s textbook, here after a paper by R. A. Ketcham of 2025. The values for heat and rock are Rybach’s. Chosen are the summit at 3000 m, the height of 1600 m above the valley and the 20 km from valley to valley. That the wave dies away with depth like this follows from an equation of second order."
+      },
+      "symbols": {
+        "G": "how much warmer it gets with depth",
+        "q": "heat that comes from below",
+        "K": "thermal conductivity of the rock",
+        "T": "temperature of the rock",
+        "TB": "temperature at the ground above",
+        "D": "rock above",
+        "x": "way across the mountain, from the summit",
+        "z": "height over the wave’s middle level",
+        "T0": "temperature of the air at that level",
+        "beta": "how much colder the air gets with height",
+        "C": "height of the wave",
+        "k": "wave number: 2π over the distance of the valleys",
+        "u": "height of the summit over the middle level",
+        "H": "height of the summit above the valley"
+      }
+    },
+    "checks": {
+      "cases": {
+        "warmrock": {
+          "flow": {
+            "title": "60 mW through good rock: 2 °C per 100 m",
+            "setting": "Flat land, 60 mW per square metre from below, rock with 3.0 W/(m·K).",
+            "reads": "“warmer per 100 m, far down”, times ten for a kilometre.",
+            "why": "Checks that the rise is the heat from below over the conductivity. Both values stand in the paper on the Gotthard."
+          },
+          "rule": {
+            "title": "The rule of thumb: 3 °C per 100 m",
+            "setting": "Flat land, 1000 m deep, 90 mW per square metre, rock with 3.0 W/(m·K).",
+            "reads": "“warmer per 100 m of rock”.",
+            "why": "Checks with which heat from below this rock gives the rule of thumb."
+          },
+          "summit": {
+            "title": "At 3000 m it is −4.5 °C",
+            "setting": "The mountain of the start, beneath the summit.",
+            "reads": "“at the ground above”.",
+            "why": "Checks the air at the summit against the standard atmosphere: 15 °C at the sea, 6.5 °C less with every kilometre."
+          },
+          "hills": {
+            "title": "Gentle hills by the textbook",
+            "setting": "Summit 400 m above the valley, 40 km from valley to valley, tunnel 2450 m beneath the summit.",
+            "reads": "“rock in the tunnel”.",
+            "why": "Checks the wave against Turcotte and Schubert’s formula. It holds for low hills; a deviation of up to 0.3 % is allowed."
+          },
+          "gotthard": {
+            "title": "A dry cut at the Gotthard: 38 °C",
+            "setting": "The mountain of the start, beneath the summit.",
+            "reads": "“rock in the tunnel”.",
+            "why": "Compares with the highest point of a printed curve, read off to half a degree. It holds for the real heights and for ground temperatures from measured data; here stands a single wave whose height and width are chosen. 3 % are allowed."
+          },
+          "valley": {
+            "title": "Beneath the valley floor: 24.8 °C",
+            "setting": "The mountain of the start, the thermometer at the tunnel’s beginning.",
+            "reads": "“rock in the tunnel”.",
+            "why": "Checks the mountain’s shape and the wave on the other side.",
+            "step": "Summit and valley lie on the same line z = C·e^(kz)·cos kx. At the top cos kx = 1, at the bottom −1. With H as the sum of both heights, w = H / (e^(kH) + 1) follows for the valley. That gives C, and C gives the temperature at the depth d."
+          }
+        }
+      },
+      "symbols": {
+        "warmrock_G": "how much warmer it gets with depth",
+        "warmrock_q": "heat that comes from below",
+        "warmrock_K": "thermal conductivity of the rock",
+        "warmrock_T": "temperature at this place",
+        "warmrock_T0": "temperature of the air at the wave’s middle level",
+        "warmrock_beta": "how much colder the air gets with height",
+        "warmrock_d": "depth of the tunnel beneath that level",
+        "warmrock_dT": "how much warmer it gets over 100 m",
+        "warmrock_h": "height above the sea",
+        "warmrock_h0": "height of the hills over the middle level",
+        "warmrock_lambda": "distance from valley to valley",
+        "warmrock_C": "height of the wave",
+        "warmrock_w": "depth of the valley floor beneath the middle level",
+        "warmrock_H": "height of the summit above the valley"
+      }
+    }
+  }
+}

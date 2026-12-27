@@ -21,7 +21,7 @@ all, the least recently asked going first. Two things follow from it:
   second for one.
 
 Not kept: ``/defaults`` (cheap, and it carries no calculation), the checks
-(an admin changes them), anything but a 200 in JSON, a body that is not JSON,
+(an admin changes them), the day's exhibit (it is another tomorrow), anything but a 200 in JSON, a body that is not JSON,
 and an answer over :data:`MAX_ANSWER_BYTES`. What it deliberately is not: a
 cache in front of the pages (Caddy serves those) or across instances (each
 process keeps its own, and loses it when Cloud Run scales the backend to
@@ -122,6 +122,7 @@ class AnswerCacheMiddleware:
             and path.startswith(self._roots)
             and not path.endswith("/defaults")
             and "/checks" not in path
+            and not path.endswith("/daily")
         )
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:

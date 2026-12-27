@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "falseclimb": {
+      "at": {
+        "dark": "Notte, nuvole, nessun orizzonte: un aereo vola livellato e accelera. A chi è a bordo e non vede nulla, il muso sembra salire.",
+        "ear": "Nell’orecchio interno minuscoli sassolini poggiano su peli sottili: gli otoliti. Se piega la testa all’indietro, scivolano indietro. Se accelera, restano indietro anche allora.",
+        "you": "L’aereo a sinistra mostra ciò che è, quello a destra ciò che si sente. Confronti i quattro voli e lasci vedere l’orizzonte."
+      },
+      "play": {
+        "title": "Una spinta al buio",
+        "hint": "Avvii il volo o ne scelga un altro: dopo ogni modifica l’immagine si ferma alla fine della spinta.",
+        "caption": "A sinistra il reale, a destra ciò che si sente. Peso e inerzia formano insieme un’unica trazione, e il cervello a poco a poco ne prende la direzione per il basso.",
+        "chart_caption": "Il muso nel tempo: la sensazione segue la trazione in ritardo e svanisce dopo la spinta.",
+        "flight": "Volo",
+        "flights": {
+          "level": "Livellato, più veloce",
+          "climb": "Salita costante",
+          "dive": "Scende, più veloce",
+          "brake": "Livellato, più lento"
+        },
+        "view": "Visuale",
+        "views": {
+          "none": "Nulla da vedere",
+          "horizon": "Orizzonte in vista"
+        },
+        "accel": "Accelerazione",
+        "accel_hint": "Lungo il muso. Sotto zero l’aereo rallenta.",
+        "pitch": "Muso sopra l’orizzonte",
+        "pitch_hint": "La posizione reale. Resta uguale durante il volo.",
+        "push": "Durata della spinta",
+        "tau": "Ritardo della sensazione",
+        "tau_hint": "Dopo questo tempo si sente il 63 % dell’inclinazione. Si sono misurati circa 2 s, di più in esperimenti meno recenti.",
+        "status": {
+          "faster": "Dopo {{s}} s di spinta il muso sembra a {{felt}}°; in realtà è a {{real}}°.",
+          "slower": "Dopo {{s}} s di frenata il muso sembra a {{felt}}°; in realtà è a {{real}}°.",
+          "steady": "La velocità non cambia: il muso è a {{real}}° e così lo si sente.",
+          "seen": "L’orizzonte è in vista: decidono gli occhi, e il muso si sente dov’è, a {{real}}°.",
+          "none": "In uno studio in volo l’illusione compariva solo sopra 0,2 m/s².",
+          "some": "Con una variazione così debole, in uno studio in volo non tutti riferirono un’inclinazione.",
+          "all": "Con una variazione così forte, in uno studio in volo tutti riferirono un’inclinazione."
+        },
+        "vector_tile": "Inclinazione secondo la trazione",
+        "felt_tile": "Sentita a fine spinta",
+        "fades_tile": "Tempo finché la sensazione è giusta entro 1°",
+        "strength_tile": "Forza della trazione",
+        "surplus_tile": "Eccesso di spinta per chilogrammo",
+        "climb_tile": "Salita costante con esso",
+        "gained_tile": "Velocità guadagnata"
+      },
+      "view_scene": "Due aerei di lato: a sinistra la posizione reale, a destra quella sentita; con peso, inerzia e i due insieme come frecce",
+      "view_chart": "Grafico: l’inclinazione del muso nel tempo, reale, secondo la trazione e sentita",
+      "view_push": "Grafico: lo stesso eccesso di spinta a ogni inclinazione del muso, reale e sentita",
+      "scene": {
+        "real": "Reale",
+        "felt": "Sentito",
+        "nose": "Muso {{deg}}°",
+        "weight": "Peso",
+        "inertia": "Inerzia",
+        "sum": "Insieme: nell’orecchio"
+      },
+      "chart": {
+        "real": "reale",
+        "pull": "per la trazione",
+        "felt": "sentito",
+        "settled": "sentito dopo un po’",
+        "axis_time": "Tempo, s",
+        "axis_nose": "Muso sopra l’orizzonte, °",
+        "dive": "discesa",
+        "level": "livellato",
+        "climb": "salita"
+      },
+      "sweet": {
+        "ear": "L’orecchio interno misura peso e inerzia solo insieme, e da un’unica direzione non si può capire se si è inclinati o accelerati. Perciò, senza nulla da vedere, il senso dell’alto e del basso non è affidabile.",
+        "surplus": "Ciò che la spinta ha in più della resistenza rende l’aereo più veloce oppure lo solleva. Lungo il muso l’orecchio sente proprio questo eccesso, non a che cosa serve.",
+        "same": "Con un eccesso di 2 m/s², il volo livellato che accelera si sente come 11,5°. Nella salita costante il muso è davvero a 11,8°. E chi scende a 10° accelerando di 3,7 m/s² sente 11,7° verso l’alto.",
+        "caption": "Lo stesso eccesso di 2 m/s² a ogni inclinazione del muso: la sensazione cambia appena. Dove le linee si incrociano la velocità non cambia e la sensazione è giusta.",
+        "trap": "Ecco la trappola: chi abbassa il muso perché sembra troppo alto va più veloce, e in questo modello dopo sembra ancora altrettanto alto. L’orizzonte artificiale in cabina mostra la posizione reale. Una persona vera sente anche l’aereo che ruota; qui manca."
+      },
+      "model": {
+        "intro": "Nell’aereo due cose agiscono sui sassolini: il peso verso il basso e, finché accelera, l’inerzia all’indietro. Insieme tirano di sbieco, in basso e indietro. Il cervello prende questa direzione per «il basso», quindi il pavimento sembra inclinato indietro e il muso in alto.",
+        "pull": "Ecco quanto è alto il muso se la trazione punta verso «il basso»: sopra nella frazione ciò che tira per il lungo, sotto ciò che tira verso il pavimento.",
+        "pull_numbers": "In piano con 2 m/s² sono 11,5°; frenando di 2,8 m/s², 15,9° verso il basso. A 40 m/s², come esperimenti hanno riprodotto per il lancio con catapulta, la trazione si inclina di 76°.",
+        "strength": "In volo orizzontale la trazione è anche più forte del solo peso. Accelerando con il muso abbassato può essere più debole: a 2 m/s² e 10° verso il basso, 0,985 g.",
+        "strength_numbers": "Solo la forza rivelerebbe la differenza da un’inclinazione vera: a 2 m/s², 1,02 g invece di 1 g.",
+        "people": "Il modello fa sentire tutta l’inclinazione. In un esperimento in centrifuga era giusto in media: la trazione era inclinata di 22,5° e se ne sentiva circa altrettanto, con una dispersione di circa 8°. In un altro, a 30°, erano solo 12,4° e 14,5° (Eriksson et al., 2008).",
+        "accident": "Il 23 febbraio 2019 un aereo cargo di Atlas Air precipitò nella baia di Trinity, in Texas; morirono tre persone. L’ente investigativo NTSB concluse che il copilota probabilmente subì questa illusione quando l’aereo accelerò in modo inatteso. Un calcolo successivo sui dati di volo trovò anch’esso l’illusione, ma non poté spiegare con essa la prima spinta verso il basso (Groen et al., 2022)."
+      },
+      "computed": {
+        "system": "L’inclinazione del muso resta fissa; si calcola solo la falsa inclinazione sentita in più. Il suo obiettivo è la differenza tra la trazione e la posizione reale; dopo la spinta è zero.",
+        "lag": "L’inclinazione sentita insegue il suo obiettivo, tanto più in fretta quanto più ne è lontana.",
+        "solved": "Finché dura la spinta la soluzione si scrive senza passi; poi l’inclinazione svanisce allo stesso modo.",
+        "numbers": "All’inizio di questa pagina, con 2 m/s² e 2 s di ritardo, si sentono 7,3° dopo 2 s e 11,4° dopo 10 s. 4,9 s dopo la spinta è meno di 1°. I 2 s vengono da una centrifuga e da un’inclinazione laterale; esperimenti meno recenti trovarono tempi più lunghi.",
+        "left_out": "Sono tralasciati i canali semicircolari, che sentono le rotazioni, la pressione del sedile, ciò che il pilota sa e le traiettorie curve. Chi abbassa in fretta il muso intanto diventa più leggero, e la trazione si inclina ancora di più all’indietro. Che l’orizzonte annulli del tutto l’illusione è una semplificazione.",
+        "sinking": "Lo stesso orecchio si inganna anche in su e in giù:"
+      },
+      "symbols": {
+        "psi": "inclinazione del muso se la trazione puntasse in basso",
+        "a": "accelerazione lungo il muso",
+        "g": "accelerazione di gravità",
+        "theta": "inclinazione reale del muso sopra l’orizzonte",
+        "f": "forza della trazione per chilogrammo",
+        "s": "eccesso di spinta per chilogrammo",
+        "tau": "ritardo della sensazione",
+        "lambda": "falsa inclinazione che si sente",
+        "whole": "il suo obiettivo finché dura la spinta",
+        "t": "tempo dall’inizio della spinta"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "falseclimb_psi": "inclinazione del muso se la trazione puntasse in basso",
+        "falseclimb_a": "accelerazione lungo il muso",
+        "falseclimb_g": "accelerazione di gravità",
+        "falseclimb_theta": "inclinazione reale del muso sopra l’orizzonte",
+        "falseclimb_f": "forza della trazione per chilogrammo",
+        "falseclimb_s": "eccesso di spinta per chilogrammo",
+        "falseclimb_tau": "ritardo della sensazione",
+        "falseclimb_lambda": "falsa inclinazione che si sente"
+      },
+      "cases": {
+        "falseclimb": {
+          "centrifuge": {
+            "title": "22,5° nella centrifuga",
+            "setting": "Livellato, 4,1 m/s².",
+            "reads": "L’inclinazione della trazione che Groen e altri indicano per questa accelerazione.",
+            "why": "Verifica l’inclinazione della trazione con un esperimento. La fonte arrotonda entrambi i numeri."
+          },
+          "half_g": {
+            "title": "27° a mezzo g",
+            "setting": "Livellato, 4,9 m/s².",
+            "reads": "L’inclinazione da un esperimento con quattro astronauti, arrotondata al grado.",
+            "why": "Verifica la stessa inclinazione con una seconda fonte. I quattro sentirono di meno, 20°."
+          },
+          "climb": {
+            "title": "Salire e accelerare: 21,0°",
+            "setting": "Muso 10° in su, 2 m/s².",
+            "reads": "La formula di un modulo didattico della Hong Kong Polytechnic University.",
+            "why": "Verifica la trazione quando l’aereo sale e accelera insieme."
+          },
+          "strength": {
+            "title": "La trazione a 1,055 g",
+            "setting": "Muso 10° in su, 2 m/s².",
+            "reads": "La formula della forza dallo stesso modulo.",
+            "why": "Verifica con quanta forza tirano insieme peso e inerzia."
+          },
+          "delay": {
+            "title": "Dopo 2 s si sentono 7,29°",
+            "setting": "Livellato, 2 m/s², la spinta dura 2 s.",
+            "reads": "L’equazione del ritardo del modulo, con il tempo misurato da Correia Grácio e altri.",
+            "why": "Verifica come la sensazione insegue la trazione.",
+            "step": "Con un obiettivo fisso, dopo il tempo t manca ancora la parte e alla meno t su τ. Dopo un τ c’è 1 − 1/e dell’inclinazione: il 63,2 %."
+          },
+          "dive": {
+            "title": "In discesa, 11,7° verso l’alto",
+            "setting": "Muso 10° sotto l’orizzonte, 3,7 m/s².",
+            "reads": "Peso e inerzia, sommati nella cabina.",
+            "why": "Verifica che lo stesso eccesso si senta quasi uguale in discesa e in volo livellato.",
+            "step": "Dei 3,7 m/s² il peso ne fornisce 1,7, che non si sentono. Per il lungo resta l’eccesso di 2 m/s², verso il pavimento g · cos 10°."
+          }
+        }
+      }
+    }
+  }
+}

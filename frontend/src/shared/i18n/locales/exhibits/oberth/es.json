@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "oberth": {
+      "view_flight": "Dos sondas caen por la misma trayectoria alrededor de un planeta. Una enciende en el punto más bajo, la otra más tarde; a partir de ahí se separan.",
+      "view_wait": "Curva: la velocidad lejos del planeta según cuánto espera la sonda para encender tras el punto más bajo",
+      "view_energy": "Barras: energía que ganan o pierden la sonda y el gas al encender, en el punto más bajo, más tarde y lejos de todo planeta",
+      "at": {
+        "fall": "Dos sondas iguales vienen de muy lejos y caen por la misma trayectoria alrededor de la Tierra. Cuanto más bajan, más rápido van. Después vuelven a subir y se frenan.",
+        "you": "Cada una tiene combustible para un solo impulso corto. Una enciende en el punto más bajo. Usted decide cuándo enciende la otra. ¿Cuál es más rápida al final?"
+      },
+      "play": {
+        "title": "Elija el momento",
+        "hint": "Haga que su sonda encienda antes o después. El impulso es siempre el mismo para las dos.",
+        "caption": "El anillo muestra dónde encendió una sonda. El planeta y las trayectorias están a escala; las sondas son demasiado grandes.",
+        "planet": "Planeta",
+        "earth": "Tierra",
+        "jupiter": "Júpiter",
+        "wait": "Espera tras el punto más bajo",
+        "wait_hint": "Cero significa que su sonda enciende en el punto más bajo, como la otra.",
+        "push": "Impulso",
+        "push_hint": "El combustible acelera la sonda en esta cantidad, encienda donde encienda.",
+        "now_deep": "Enciende en el punto más bajo",
+        "now_late": "Su sonda",
+        "fly": "Volar",
+        "radii": "radios del planeta",
+        "fuel_note": "por cada kilogramo que sigue volando",
+        "tile_deep": "Lejos: encendida abajo",
+        "tile_late": "Lejos: su sonda",
+        "tile_burn_speed": "Su velocidad antes de encender",
+        "tile_burn_radii": "Su distancia al encender, desde el centro",
+        "tile_ahead": "Distancia de la otra en ese momento",
+        "tile_fuel": "Combustible",
+        "status": {
+          "together": "Las dos encienden en el punto más bajo. Lejos conservan {{deep}} km/s, {{times}} veces el impulso de {{push}} km/s.",
+          "late": "Su sonda enciende {{minutes}} minutos después del punto más bajo. Lejos conserva {{late}} km/s; la otra, {{deep}} km/s."
+        }
+      },
+      "chart": {
+        "axis_speed": "Velocidad lejos, km/s",
+        "axis_wait": "Espera, minutos",
+        "alone": "sin planeta: {{speed}}",
+        "caption": "La velocidad que queda lejos según cuánto se espera. Línea discontinua: el mismo impulso en el espacio vacío, lejos de todo planeta."
+      },
+      "energy": {
+        "deep": "En el punto más bajo",
+        "late": "{{minutes}} minutos después",
+        "free": "Lejos de todo planeta",
+        "probe": "Sonda",
+        "gas": "Gas"
+      },
+      "model": {
+        "intro": "Las sondas vienen de tan lejos que allí estaban casi quietas. Toda su velocidad procede de la caída. Basta justo para volver a alejarse del todo, y sin impulso no quedaría nada lejos del planeta.",
+        "fall": "Así de rápida va una sonda a la distancia r del centro del planeta. Es también la velocidad de escape en ese lugar. Cerca del planeta es máxima.",
+        "gain": "Esta es la energía de movimiento que gana cada kilogramo de la sonda con el impulso. En la primera parte está la velocidad v: quien ya va rápido gana más energía con el mismo impulso.",
+        "example": "La energía de movimiento crece con el cuadrado de la velocidad. Por eso pasar de 10 a 11 km/s cuesta 21 veces más energía que pasar de 0 a 1 km/s.",
+        "far": "Al alejarse, el planeta recupera exactamente la energía que dio a la sonda en la caída. La ganancia del impulso se queda. De ella sale la velocidad lejos del planeta.",
+        "numbers": "A 300 km sobre la Tierra la sonda va a 10,9 km/s. Un impulso de 2,7 km/s le deja 8,1 km/s lejos, el triple. Dos horas después ya solo va a 4,5 km/s, y el mismo impulso le deja 5,6 km/s.",
+        "jupiter": "En Júpiter el efecto es mayor, porque allí se cae más rápido. Si la sonda alcanza 50 km/s, un impulso de 5 km/s se convierte lejos en 22,9 km/s.",
+        "slingshot_link": "Ganar velocidad sin combustible, porque el propio planeta se mueve:",
+        "staging_link": "Cuánto impulso puede dar un cohete:"
+      },
+      "computed": {
+        "barker": "Este es el tiempo que pasa desde el punto más bajo hasta que la sonda está a la distancia r. La página despeja D y sabe así dónde está su sonda tras la espera.",
+        "hyperbola": "Tras el impulso la trayectoria es una hipérbola. La magnitud auxiliar H dice en qué punto de ella está la sonda. La página halla H mejorando un valor estimado hasta que se cumple la ecuación.",
+        "fuel": "Arriba: el combustible por cada kilogramo que sigue volando. Abajo: la energía del chorro se reparte entre la sonda y el gas. Lo que la sonda recibe de más le falta al gas.",
+        "constants": "El gas sale de la tobera a 4,44 km/s, como en el motor principal del transbordador espacial en el vacío. La Tierra se rodea a 300 km de altura; Júpiter, allí donde la sonda alcanza 50 km/s.",
+        "left_out": "En el modelo el impulso no dura nada. En realidad un motor funciona durante minutos, y mientras tanto la sonda ya sube. Tampoco se cuentan el aire, el Sol, las lunas ni el achatamiento de los planetas."
+      },
+      "sweet": {
+        "answer": "Un cohete que quiera alejarse lo más rápido posible debe encender donde va más rápido, es decir, en el punto más bajo de su trayectoria. Allí el mismo combustible le da más energía. Se llama efecto Oberth, por el pionero de los cohetes Hermann Oberth. Para otros fines, como inclinar la órbita, conviene otro lugar.",
+        "question": "El mismo combustible y sin embargo más energía: ¿de dónde sale? Las barras muestran quién gana y quién pierde al encender.",
+        "caption": "Ganancia y pérdida al encender, en megajulios por cada kilogramo que sigue volando. Tierra, impulso de 2,7 km/s. Las dos barras suman siempre 8,2 MJ.",
+        "gas": "El combustible da lo mismo en todas partes, 8,2 MJ. Pero abajo la sonda gana 33,1 MJ, cuatro veces más. El resto lo paga el gas. Como combustible cayó también e iba igual de rápido. Expulsado hacia atrás, pierde velocidad y ya no puede alejarse de la Tierra. El planeta no pone nada.",
+        "limits": "Solo funciona con un motor potente. Uno débil, por ejemplo iónico, necesita tanto tiempo para el mismo impulso que la sonda ya está otra vez muy arriba y va despacio."
+      },
+      "symbols": {
+        "v": "velocidad de la sonda antes del impulso",
+        "GM": "constante de gravitación por la masa del planeta",
+        "r": "distancia al centro del planeta",
+        "dE": "energía que gana la sonda, por kilogramo",
+        "dv": "impulso: cuánto más rápida se vuelve la sonda",
+        "vinf": "velocidad lejos del planeta",
+        "t": "tiempo desde el punto más bajo",
+        "q": "distancia en el punto más bajo, desde el centro",
+        "D": "magnitud auxiliar para el lugar en la trayectoria, 0 en el punto más bajo",
+        "H": "magnitud auxiliar para el lugar en la hipérbola",
+        "e": "excentricidad: lo abierta que es la hipérbola",
+        "a": "semieje de la hipérbola",
+        "tau": "tiempo desde el punto de la hipérbola más cercano al planeta",
+        "m": "combustible por kilogramo que sigue volando",
+        "u": "velocidad del gas, vista desde la sonda",
+        "Egas": "energía que gana el gas, por kilogramo de sonda; negativa si pierde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oberth": {
+          "jupiter": {
+            "title": "Júpiter: de 5 a 22,9 km/s",
+            "setting": "Júpiter, las dos encienden en el punto más bajo, impulso de 5 km/s.",
+            "reads": "La velocidad lejos si la sonda, a 50 km/s, gana 5 km/s.",
+            "why": "Comprueba la velocidad lejos con el ejemplo de la fuente. Da tres cifras, por eso se admite un 0,2 por ciento."
+          },
+          "escape": {
+            "title": "A 300 km sobre la Tierra: 10,93 km/s",
+            "setting": "Tierra, las dos encienden en el punto más bajo, impulso de 2,7 km/s.",
+            "reads": "La velocidad de la sonda que cae, en el punto más bajo.",
+            "why": "Comprueba solo la caída. Es la velocidad de escape a esa altura, tal como la da la fuente."
+          },
+          "climbed": {
+            "title": "Tras dos horas: 6,23 radios terrestres",
+            "setting": "Tierra, su sonda espera 120 minutos.",
+            "reads": "Del tiempo salen A y B, de ellos el ángulo desde el punto más bajo y de este la distancia al centro de la Tierra.",
+            "why": "Comprueba dónde enciende la sonda, por un camino distinto al de la página, que calcula con D y no con el ángulo."
+          },
+          "gain": {
+            "title": "Encendida abajo: 33,2 MJ por kilogramo",
+            "setting": "Tierra, las dos encienden en el punto más bajo, impulso de 2,7 km/s.",
+            "reads": "La energía ganada, a partir de la velocidad y el impulso.",
+            "why": "Comprueba la ganancia con la velocidad de la fuente, 10,93 km/s. Está redondeada, por eso la página difiere un poco."
+          },
+          "gas": {
+            "title": "El gas pierde 24,9 MJ",
+            "setting": "Tierra, las dos encienden en el punto más bajo, impulso de 2,7 km/s.",
+            "reads": "Cada pequeña bocanada de gas va más lenta, en u, que la sonda en ese momento. Su pérdida de energía de movimiento se suma a lo largo de todo el impulso.",
+            "why": "Comprueba que el gas paga lo que la sonda gana por encima de lo que da el combustible.",
+            "step": "El impulso se divide en 20 000 pequeñas bocanadas. Para cada una se calcula la energía antes y después. La página lo hace al revés: energía del chorro menos ganancia de la sonda."
+          },
+          "ahead": {
+            "title": "La otra ya está a 10,73 radios terrestres",
+            "setting": "Tierra, su sonda espera 120 minutos, impulso de 2,7 km/s.",
+            "reads": "La gravitación de Newton: el planeta tira con una fuerza que disminuye con el cuadrado de la distancia.",
+            "why": "Comprueba la trayectoria tras el impulso, la hipérbola y su ecuación del tiempo.",
+            "step": "El vuelo se calcula desde el punto más bajo en 20 000 pasos con la ley de Newton, sin hipérbola. A las dos horas se lee la distancia."
+          }
+        }
+      },
+      "symbols": {
+        "oberth_v": "velocidad de la sonda antes del impulso",
+        "oberth_dv": "impulso: cuánto más rápida se vuelve la sonda",
+        "oberth_GM": "constante de gravitación por la masa del planeta",
+        "oberth_q": "distancia en el punto más bajo, desde el centro",
+        "oberth_vinf": "velocidad lejos del planeta",
+        "oberth_r": "distancia al centro del planeta",
+        "oberth_t": "tiempo desde el punto más bajo",
+        "oberth_dE": "energía que gana la sonda, por kilogramo",
+        "oberth_Egas": "energía que gana el gas, por kilogramo de sonda; negativa si pierde",
+        "oberth_u": "velocidad del gas, vista desde la sonda",
+        "oberth_AB": "magnitudes auxiliares",
+        "oberth_nu": "ángulo desde el punto más bajo, visto desde el planeta",
+        "oberth_w": "parte del impulso que ya se ha dado",
+        "oberth_place": "lugar de la sonda, desde el centro del planeta"
+      }
+    }
+  }
+}

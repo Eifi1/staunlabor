@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "coolingtower": {
+      "at": {
+        "station": "The reactor of a nuclear plant makes steam at 280 °C, and the steam turns a turbine with a generator. After that it has to be cooled, so that it becomes water again and can start over.",
+        "set": "The broad band is the heat. Set how hot the steam and how cold the cooling water is, and see how much of it becomes electricity and how much goes into the air or the river. The page starts roughly with the numbers of the Gösgen nuclear plant in Switzerland."
+      },
+      "view_flow": {
+        "tower": "The band of heat parts: electricity above, waste heat to the cooling tower below",
+        "river": "The band of heat parts: electricity above, waste heat into the river below"
+      },
+      "view_chart": "Carnot’s limit over the steam’s temperature, with three real plants and your setting",
+      "scene": {
+        "electricity": "Electricity: {{power}} ({{percent}})",
+        "heat": "{{power}} of heat, {{hot}}",
+        "limit": "at most {{percent}}",
+        "waste": "Waste heat: {{power}} ({{percent}})",
+        "evaporates": "Water that evaporates: {{litres}} litres a second",
+        "warms": "The river gets warmer: {{warmer}}"
+      },
+      "chart": {
+        "up": "Electricity, % of the heat",
+        "along": "Steam, °C",
+        "nuclear": "Gösgen",
+        "coal": "West Thurrock",
+        "geothermal": "Larderello"
+      },
+      "play": {
+        "title": "Where does the heat go?",
+        "hint": "Choose a power station or set the steam and the cooling water yourself. Then try a perfect machine.",
+        "perfect": "Perfect machine",
+        "warmer": "Cooling water +10 °C",
+        "caption": "The heat comes in from the left; the electricity leaves above, all that has to be cooled away below. Dashed: the most a perfect machine could turn into electricity. Tower and river are not to scale.",
+        "plant": "Power station",
+        "plant_nuclear": "Nuclear",
+        "plant_coal": "Coal",
+        "plant_geothermal": "Geothermal",
+        "cooling": "Cooled by",
+        "cooling_tower": "Cooling tower",
+        "cooling_river": "River",
+        "hot": "Steam",
+        "hot_hint": "How hot the steam reaches the turbine: 280 °C in the nuclear plant, 565 °C in the coal plant. The model reckons as if all the heat came in at this temperature.",
+        "cold": "Cooling water",
+        "cold_hint": "How warm the water is that cools the steam. The warmer it is, the less electricity there is.",
+        "share": "Quality of the machine",
+        "share_hint": "How much of Carnot’s limit the machine reaches. 100 % would mean no friction and no other loss at all. The three plants here reach 49 to 72 %.",
+        "heat": "Heat",
+        "river": "Water in the river",
+        "river_hint": "The river Aare at Beznau carries 565 m³/s on average and at least 265 on 347 days a year. The warming is reckoned once all is mixed. In Switzerland cooling water may as a rule warm a river by at most 3 °C, in trout waters by 1.5 °C.",
+        "efficiency": "Efficiency",
+        "limit": "Carnot’s limit",
+        "electric": "Electricity",
+        "waste": "Waste heat",
+        "litres": "Water evaporated",
+        "per_kwh": "Water per kilowatt-hour",
+        "warming": "River warmer by",
+        "status": {
+          "tower": "Of {{heat}} of heat {{power}} become electricity; {{waste}} go into the air through the cooling tower.",
+          "river": "Of {{heat}} of heat {{power}} become electricity; {{waste}} go into the river and warm it by {{warmer}}.",
+          "real": "Even a perfect machine would have to give {{least}} away.",
+          "perfect": "Less waste heat is not possible at these temperatures."
+        }
+      },
+      "model": {
+        "intro": "A turbine lives on heat flowing from hot to cold, as a mill wheel lives on water flowing down. In 1824 Sadi Carnot found that the two temperatures alone set a limit, however the machine is built.",
+        "limit": "At most this part of the heat becomes electricity. The temperatures count from absolute zero, −273.15 °C. For 280 and 22 °C it is 47 %, and without a difference nothing.",
+        "why": "The reason is entropy. It streams into the machine with the heat, and it cannot be destroyed: it has to leave again with heat. The colder it is outside, the less heat is enough for that, but never none at all. From 280 to 22 °C it is still 53 %.",
+        "power": "A real machine reaches only a part of the limit. In the model a single number stands for that, the quality: 72 % for Gösgen.",
+        "waste": "No energy is lost: what does not become electricity has to be cooled away as heat.",
+        "combined": "It is not more than half everywhere. The best gas-fired stations with a gas and a steam turbine turn about 64 % into electricity: their gas is much hotter, and the first turbine’s waste heat drives the second. Electricity from water, wind and solar cells does not come from such a heat engine."
+      },
+      "computed": {
+        "intro": "The station reckoned here runs steadily; nothing changes with time. From the waste heat follows what it does to the water.",
+        "tower": "In the tower the warm water trickles through the air, and a small part evaporates. The page assumes that 77 % of the waste heat leaves that way, by a rule of thumb for air at 10 °C; the rest warms the air. At the start this gives 628 litres a second. For Gösgen 400 to 700 are reported.",
+        "river": "Without a tower all the waste heat warms the river’s water: at the start the average Aare by 0.84 °C, at a low water of 265 m³/s by 1.8 °C.",
+        "plants": "From Gösgen come 280 °C steam, 22 °C cooling water and 1010 MW of electricity from 3002 MW of heat. The coal plant is West Thurrock in England, which reached 36 %, the geothermal one Larderello in Italy with 16 %. The quality is worked out from these measured values; the model does not predict it.",
+        "left_out": "Left out are: that the steam takes up part of the heat at lower temperatures already and condenses somewhat warmer than the cooling water, the heat in a coal plant’s smoke, the weather, the drops and the water a tower loses besides, and that a river gives its heat back to the air."
+      },
+      "sweet": {
+        "answer": "A thermal power station needs cooling because its machine runs only with a cold side. A large part of the heat has to drain away to it: with steam at 280 °C and cooling water at 22 °C even a perfect machine would give 53 % away. Only with steam at 317 °C would it reach one half. The cooling tower takes this heat into the air.",
+        "caption": "Line: Carnot’s limit with your cooling water. The area above it every machine has to give away. Dots: three real plants, the Italian one with a cold side of 80 °C. Ring: your setting.",
+        "tower": "A river would do as well. Beznau has no cooling tower: about 40,000 litres of the Aare’s water a second cool its two blocks and flow back 9 to 10 °C warmer. In 1971 the Swiss government forbade this cooling for new nuclear plants, which is why Gösgen and Leibstadt got a tower. A tower needs far less river water, but part of it evaporates.",
+        "houses": "And heating houses with the waste heat? In Gösgen the cooling water leaves the plant at 36 °C; the heating network of Beznau needs 80 °C in summer and 125 °C in winter. Whoever leads the heat off that hot gives up electricity: in the model, with the numbers from the start, {{summer}} to {{winter}} units for every 100 units of heat. For Beznau less than 13 are reported.",
+        "price": "This much electricity each unit of heat costs that is led off hotter: the machine could still have used it all the way down to the cold cooling water.",
+        "links": "A heat engine to watch, and one that runs backwards:"
+      },
+      "symbols": {
+        "limit": "Carnot’s limit: the largest part of the heat that can become electricity",
+        "Tc": "the absolute temperature of the cooling water",
+        "Th": "the absolute temperature of the steam",
+        "P": "the electricity the station delivers",
+        "Q": "the heat the reactor or the fire delivers",
+        "x": "the part of the waste heat that evaporates water, 0.77",
+        "L": "the heat a kilogram of water takes along as it evaporates",
+        "dT": "by how much the water gets warmer",
+        "rhoc": "the heat that warms a cubic metre of water by one degree",
+        "V": "the water that flows past in a second",
+        "g": "the quality of the machine: what part of the limit it reaches",
+        "Qc": "the waste heat that has to be cooled away",
+        "m": "the water that evaporates in a second",
+        "v": "the electricity given up for each unit of heat",
+        "Ts": "the absolute temperature at which the heat is led off"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingtower_limit": "Carnot’s limit: the largest part of the heat that can become electricity",
+        "coolingtower_Tc": "the absolute temperature of the cooling water",
+        "coolingtower_Th": "the absolute temperature of the steam",
+        "coolingtower_P": "the electricity the station delivers",
+        "coolingtower_Q": "the heat the reactor or the fire delivers",
+        "coolingtower_x": "the part of the waste heat that evaporates water, 0.77",
+        "coolingtower_L": "the heat a kilogram of water takes along as it evaporates",
+        "coolingtower_dT": "by how much the water gets warmer",
+        "coolingtower_rhoc": "the heat that warms a cubic metre of water by one degree",
+        "coolingtower_V": "the water that flows past in a second",
+        "coolingtower_w": "the water evaporated for each unit of electricity"
+      },
+      "cases": {
+        "coolingtower": {
+          "coal": {
+            "title": "Carnot’s limit of a coal plant: 64 %",
+            "setting": "West Thurrock in England: steam 565 °C, cooling water 25 °C.",
+            "reads": "Carnot’s limit.",
+            "why": "Checks the limit on a table that goes back to a textbook. It gives two digits; the page works out 64.4 %."
+          },
+          "beznau": {
+            "title": "Beznau’s cooling water: 9 to 10 °C warmer",
+            "setting": "Two blocks with 2260 MW of heat and 730 MW of electricity together, cooled with 40 m³ of the Aare’s water a second.",
+            "reads": "By how much the water gets warmer.",
+            "why": "Checks the waste heat on a real river. The report gives 9 to 10 °C, the page works out 9.15; the amount of water is rounded. Meant is only the water that runs through the plant, not the whole river."
+          },
+          "loop": {
+            "title": "The water to Gösgen’s cooling tower: 1849 MW",
+            "setting": "3002 MW of heat and 1010 MW of electricity, cooling tower.",
+            "reads": "The waste heat.",
+            "why": "Compares two ways to the same heat. The cooling water carries 93 % of what is left of the heat after the electricity.",
+            "step": "In the loop 31.6 m³ flow each second. They come at 22 °C and leave at 36 °C, 14 °C warmer. A cubic metre takes 4.18 MJ for each degree: 31.6 · 14 · 4.18 = 1849 MW. The page works out 3002 − 1010 = 1992 MW."
+          },
+          "water": {
+            "title": "Water for a kilowatt-hour: 2.54 kg",
+            "setting": "Gösgen with 3002 MW of heat and 1010 MW of electricity, cooling tower.",
+            "reads": "The water evaporated for each kilowatt-hour of electricity.",
+            "why": "Compares with the water used by American nuclear plants with cooling towers: 672 gallons per megawatt-hour in the middle, the estimates range from 2.2 to 3.2 kg per kilowatt-hour. The page comes to 2.24."
+          },
+          "half": {
+            "title": "One half only at 317 °C",
+            "setting": "Steam 317.15 °C, cooling water 22 °C, perfect machine.",
+            "reads": "The efficiency.",
+            "why": "Checks the limit on a case one can work out in the head.",
+            "step": "22 °C are 295.15 K above absolute zero. Twice that is 590.30 K or 317.15 °C. If the steam is twice as warm as the cooling water, counted from absolute zero, 1 − 1/2 = 1/2 remains."
+          }
+        }
+      }
+    }
+  }
+}

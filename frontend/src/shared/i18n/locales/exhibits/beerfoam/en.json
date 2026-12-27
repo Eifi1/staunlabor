@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "beerfoam": {
+      "view_foam": "A beer glass with foam, beside it the measured height of the foam over six minutes and the curve of the chosen rule",
+      "view_halves": "The foam height of the three beers over six minutes on an axis where every halving is a step of the same size",
+      "at": {
+        "mug": "Freshly poured beer in a straight glass, the foam standing 14 to 17 cm high. It sinks, and after a while half of it is gone.",
+        "guess": "Guess first: after the same time again, is all of it gone, or only half of the rest? The points come from three beers measured by the Munich physicist Arnd Leike. They earned him the 2002 Ig Nobel Prize in Physics."
+      },
+      "play": {
+        "title": "Lay the curve through the points",
+        "hint": "Choose a beer and a rule, and set when half of the foam is gone. The points are measured, the curve is computed.",
+        "best": "Best curve",
+        "beer": "Beer",
+        "beer_erdinger": "Erdinger",
+        "beer_augustiner": "Augustiner",
+        "beer_budvar": "Budvar",
+        "law": "In the same time goes",
+        "law_halves": "always half",
+        "law_same": "always the same amount",
+        "half": "Half gone after",
+        "half_hint": "In seconds (s). “Best curve” looks for the value that comes closest to the measured points.",
+        "time": "Time since the start",
+        "time_hint": "In seconds (s), up to 360. That is how long it was measured.",
+        "caption": "Glass and chart share one scale, only the beer below the foam is shortened. Small points: measured, with an error bar. The large point shows the foam in the glass. 1/2, 1/4, 1/8: how much is left by the rule. The bubbles are only drawn. Six minutes pass in twelve seconds.",
+        "height_tile": "Foam height",
+        "left_tile": "Still there",
+        "misfit_tile": "Misfit χ²",
+        "misfit_note": "8 to 18 would be good",
+        "tau_tile": "Lifetime τ",
+        "gone_tile": "All gone after",
+        "status": {
+          "now": "After {{time}} s the rule leaves {{height}} cm of foam; at the start it was {{start}} cm.",
+          "best": "This rule comes no closer to the points, and it agrees with the measurement: χ² = {{misfit}}.",
+          "best_poor": "This rule comes no closer to the points. With χ² = {{misfit}} it still strays further than the measuring errors let one expect.",
+          "good": "The curve agrees with the measurement, though it could come a little closer: χ² = {{misfit}}.",
+          "poor": "The curve misses the points: χ² = {{misfit}}. Another time fits better."
+        }
+      },
+      "chart": {
+        "height": "Height of the foam, cm",
+        "time": "Time, min"
+      },
+      "sweet": {
+        "answer": "By the better rule there is no fixed end, only a half-life. In the experiment, at 19 °C, it was about 191 seconds for Erdinger Weissbier, 116 for Budweiser Budvar and 85 for Augustinerbräu. After six minutes 5.2 of 17 cm were left, and of 14 cm each 0.9 and 0.7.",
+        "why": "What vanishes in a second is not a fixed amount but a fixed share of what is left: much foam loses much, little foam loses little. If the same amount always went, all would be gone after twice the time. That straight line clearly misses all three beers.",
+        "caption": "On this axis every halving is a step of the same size, and the rule of halves becomes a straight line. Points: measured, with an error bar that stops at the lower edge. Lines: the best rule of halves for each beer.",
+        "end": "It does not keep time exactly. The Budvar’s foam fell from 14 to 7 cm in two minutes and to 3.5 in the next two. Two minutes later it should have been 1.75 cm; 0.9 was measured, with an error of 0.4. So the last of it went rather faster.",
+        "dice": "The same rule holds for atomic nuclei, and for dice when the sixes are taken away after every throw. There it follows because no nucleus and no die grows old. Foam bubbles do, their walls get thinner. That the rule fits beer so well is measured, not derived:"
+      },
+      "model": {
+        "measured": "Leike filled a straight mug 7.2 cm across from a freshly opened bottle and read the height of the foam 15 times in six minutes. The Erdinger values are means of seven runs, those of the others of four each. The clock starts when the foam is already sinking.",
+        "share_reads": "The higher the foam, the faster it sinks: every second the same share is lost.",
+        "halves_reads": "From this follows the rule of halves: after every half-life, half of the rest is gone. After the lifetime τ, 37 % is left.",
+        "line": "For comparison, the simpler guess that the same amount of foam vanishes every second:",
+        "line_reads": "The height falls along a straight line. After twice the half-life nothing is left, and it stays that way.",
+        "causes": "Why foam decays, neither rule says. Liquid drains down between the bubbles, the walls get thin, and bubbles merge. Besides, gas moves from small bubbles into large ones, because the pressure in small ones is higher. Both can be slowed, but not stopped.",
+        "soda": "Beer foam lasts for minutes because proteins from the malt support the bubbles’ walls: where a wall gets thin, liquid flows back in. Soda and champagne fizz too, but their foam vanishes quickly. There is no measurement of them here."
+      },
+      "computed": {
+        "search": "Whether a curve fits is told by the misfit χ². This page works it out and searches, by halving, for the time at which it is smallest.",
+        "misfit_reads": "Each point’s distance from the curve, measured by its own error, squared and added up over the 14 points after the start. A distance as large as the error counts 1. With one number fitted, about 13 is to be expected; 8 to 18 is good.",
+        "results": "With the rule of halves the page finds χ² = 11.1, 12.5 and 24.4 for Erdinger, Augustiner and Budvar, with the straight line 129, 86 and 161. These are Leike’s own values. The straight line is out. For the Budvar the rule of halves is a close call too: that much misfit or more would come about by chance in only about 3 % of cases. With three beers, though, it is likelier that one of them is hit, so Leike held the rule to be consistent with all three.",
+        "pattern": "Nor are the deviations well mixed. For the Erdinger the first nine points after the start lie below the best curve and the last five above it. Part of this is because all points come from the same runs and may be too high or too low together.",
+        "other": "A group in Bremen, Sauerbrei, Hass and Plath, measured beer foam too in 2006 and disagreed: it follows no simple exponential function, they found. They read the decay as two processes: liquid drains, and the bubbles rearrange. We could read only the abstract of their paper, so the page does not draw their curve.",
+        "left_out": "Left out are: the first seconds, while the foam is still rising, the shape and cleanness of the glass, the pouring and the age of the beer. A single measurement at 11 °C gave the Erdinger a lifetime of 255 instead of 276 s, with an error of 14 s. The half-life says nothing about how good a beer is."
+      },
+      "symbols": {
+        "h": "height of the foam",
+        "t": "time since the start",
+        "h0": "height at the start, measured",
+        "half": "half-life: after it half is gone",
+        "tau": "lifetime: after it 37 % is left",
+        "chi": "misfit of the curve to the points",
+        "mi": "measured height of point i",
+        "hi": "height of the curve at that point’s time",
+        "sigma": "error of that measurement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "beerfoam": {
+          "erdinger": {
+            "title": "Erdinger: lifetime 276 s",
+            "setting": "Erdinger, always half, half gone after 191 s.",
+            "reads": "The best curve has the same lifetime as Leike’s. So half is gone after about 191 s.",
+            "why": "Tests the copied readings, the rule and the search for the best curve together."
+          },
+          "budvar": {
+            "title": "Budvar: lifetime 168 s",
+            "setting": "Budvar, always half, half gone after 116 s.",
+            "reads": "The page finds 167.6 s; Leike gives whole seconds.",
+            "why": "Tests the same on a beer whose points fit the rule less well."
+          },
+          "misfit": {
+            "title": "Budvar: misfit 24.4",
+            "setting": "Budvar, always half, half gone after 116 s.",
+            "reads": "This is as small as the misfit gets. About 13 would be expected.",
+            "why": "Tests the sum over all 14 points with their errors."
+          },
+          "straight": {
+            "title": "Erdinger: the straight line misses the points",
+            "setting": "Erdinger, always the same amount, half gone after 207 s.",
+            "reads": "Even the best straight line has a misfit of 129, about ten times what is expected.",
+            "why": "Tests the second rule, including the spot where no foam is left."
+          },
+          "six_minutes": {
+            "title": "Erdinger after six minutes: 4.6 cm",
+            "setting": "Erdinger, always half, half gone after 191 s, time 360 s.",
+            "reads": "By the rule 4.60 cm are left. Measured were 5.2 cm with an error of 0.5.",
+            "why": "Tests that the rule of halves is the same as Leike’s formula with the exponential function.",
+            "step": "Into Leike’s formula goes τ = 191 s / ln 2 = 275.6 s: 17 cm · e to the power −(360 / 275.6) = 4.60 cm."
+          },
+          "line_height": {
+            "title": "Budvar on the straight line: 3.5 cm after 200 s",
+            "setting": "Budvar, always the same amount, half gone after 133 s, time 200 s.",
+            "reads": "By the straight line 3.47 cm are left.",
+            "why": "Tests the straight line at a point that is not the half.",
+            "step": "After 2 · 133 = 266 s all is gone, so 14 / 266 = 0.0526 cm go every second. In 200 s that is 10.53 cm, which leaves 3.47 cm."
+          }
+        }
+      },
+      "symbols": {
+        "beerfoam_h": "height of the foam",
+        "beerfoam_t": "time since the start",
+        "beerfoam_h0": "height at the start, measured",
+        "beerfoam_half": "half-life: after it half is gone",
+        "beerfoam_tau": "lifetime: after it 37 % is left",
+        "beerfoam_chi": "misfit of the curve to the points",
+        "beerfoam_mi": "measured height of point i",
+        "beerfoam_hi": "height of the curve at that point’s time",
+        "beerfoam_sigma": "error of that measurement"
+      }
+    }
+  }
+}

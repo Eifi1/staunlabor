@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "parking": {
+      "at": {
+        "gap": "Una calle vista desde arriba, dos coches aparcados y un hueco entre ellos. Usted va en el tercer coche y quiere entrar en una sola maniobra: marcha atrás, primero con el volante girado a tope hacia el bordillo y luego a tope hacia la calzada.",
+        "page": "Tres cosas están en su mano: el hueco, el lugar donde empieza y el momento en que gira el volante al otro lado. El primer intento sale mal. Aquí todo es geometría, con coches como rectángulos exactos y ruedas que nunca patinan."
+      },
+      "view_scene": "La calle desde arriba: dos coches aparcados junto al bordillo y el coche que entra marcha atrás entre ellos",
+      "view_trick": "Dibujo: el círculo por el que la esquina delantera pasa justo junto al coche de delante",
+      "drawing": {
+        "kerb": "Bordillo",
+        "to_kerb": "1.er arco: volante a tope hacia el bordillo",
+        "to_road": "2.º arco: volante a tope hacia la calzada",
+        "centre": "centro del círculo"
+      },
+      "play": {
+        "title": "Aparcar en una sola maniobra",
+        "hint": "Ajuste el hueco y el recorrido y ponga en marcha la maniobra. Al primer contacto el coche se detiene. Si después cambia algo, la imagen muestra enseguida cómo acaba el nuevo recorrido.",
+        "caption": "El coche de color va marcha atrás, es decir, hacia la izquierda. La línea discontinua es el recorrido de su esquina delantera del lado del bordillo.",
+        "car": "Su coche",
+        "compact": "Compacto",
+        "small": "Microcoche",
+        "fit": "Girar lo justo",
+        "least": "Hueco mínimo",
+        "gap": "Hueco",
+        "gap_hint": "Del parachoques trasero del coche de delante al delantero del coche de detrás.",
+        "ahead": "Salida por delante de la trasera del coche de delante",
+        "ahead_hint": "En 0, su trasera está a la altura de la del coche de delante. Menos significa más atrás. A los lados hay medio metro entre los dos coches.",
+        "angle": "Cambiar el giro a los",
+        "angle_hint": "Lo inclinado que está el coche cuando el volante pasa al otro lado.",
+        "way": "Recorrido",
+        "way_hint": "Aquí puede adelantar y atrasar la maniobra a mano. A mitad del recorrido se cambia el giro.",
+        "circle": "Diámetro de giro",
+        "circle_hint": "El círculo de la rueda delantera exterior con el volante a tope, entre bordillos. Cuanto más largo y ancho es el coche, menos cerrado lo permite esta página.",
+        "wheelbase": "Distancia entre ejes",
+        "wheelbase_hint": "Del eje trasero al delantero. También alarga el coche.",
+        "front": "Voladizo delantero",
+        "front_hint": "Del eje delantero al parachoques delantero. También alarga el coche.",
+        "parked": "Anchura de los coches aparcados",
+        "parked_hint": "Cuanto más ancho es el coche de delante, más se mete su esquina en su recorrido.",
+        "least_tile": "Hueco mínimo",
+        "extra_tile": "… de más que el coche",
+        "long_tile": "Longitud del coche",
+        "fit_tile": "Ángulo adecuado",
+        "swing_tile": "El morro se abre hacia la calzada",
+        "nose_tile": "De frente: rueda más allá de la línea",
+        "status": {
+          "waiting": "El coche está listo al lado de la fila, con el volante a tope hacia el bordillo.",
+          "first": "La trasera va hacia el bordillo y el morro se abre hacia la calzada.",
+          "second": "Giro cambiado: el coche se endereza y el morro vuelve de la calzada.",
+          "short": "Choca con el coche de delante. A este hueco le faltan al menos {{cm}} cm para una sola maniobra.",
+          "front": "Choca con el coche de delante. El hueco sería bastante largo, solo que este recorrido no encaja.",
+          "behind": "Choca con el coche de detrás.",
+          "kerb": "Una rueda está en el bordillo antes de que el coche quede recto.",
+          "far": "No ha tocado nada, pero el coche queda a {{kerb}} m del bordillo.",
+          "parked": "Aparcado: a {{kerb}} cm del bordillo, con {{ahead}} m libres delante y {{behind}} m detrás."
+        },
+        "least_note": "redondeado al centímetro hacia arriba"
+      },
+      "model": {
+        "intro": "Con el volante a tope, todo el coche gira alrededor de un punto situado a su lado. Está en la prolongación del eje trasero, porque las ruedas traseras no giran y solo pueden rodar perpendicularmente a él. Cada parte del coche recorre su propio círculo alrededor de ese punto.",
+        "wheel": "Este es el círculo de la rueda trasera del lado del bordillo en el segundo arco, con el volante girado del todo hacia la calzada. Es menor que el de la rueda delantera que tiene delante, el que los fabricantes dan como diámetro de giro entre bordillos: las ruedas traseras recortan la curva.",
+        "corner": "El círculo mayor lo recorre entonces la esquina delantera del mismo lado, porque está por fuera y es la más alejada del eje trasero.",
+        "circles": "En el compacto, con las medidas de un VW Golf, son 4,89 m para la rueda trasera y 6,00 m para la esquina.",
+        "gap": "Si el coche acaba pegado al de detrás, su esquina delantera ha esquivado por poco la esquina del coche de delante. De ese círculo sale el hueco mínimo. La fórmula es del matemático Simon Blackburn, que la escribió en 2009 por encargo del fabricante Vauxhall.",
+        "numbers": "Para el compacto salen 5,95 m, redondeados al centímetro hacia arriba: 4,28 m de coche y algo más de 1,66 m. El microcoche, con las medidas de un Smart Fortwo, necesita 3,95 m entre los mismos vecinos. La anchura del propio coche no aparece en la fórmula, y el voladizo trasero solo cuenta como longitud.",
+        "arcs": "Hacia dentro llevan dos arcos igual de largos. El primero pone el coche inclinado, el segundo lo endereza, y los dos juntos lo desplazan hacia un lado.",
+        "turn": "Así de inclinado tiene que estar el coche para acabar en la fila de los demás. En el compacto son 44,5°.",
+        "start": "En el hueco mínimo empieza con la trasera 35 cm por detrás de la del coche de delante, casi a la misma altura. En el primer arco el morro se abre hasta 1,11 m más hacia la calzada. En el segundo, la esquina trasera sobresale unos 7 cm de la línea de los coches aparcados; el bordillo está aquí 20 cm más allá.",
+        "real": "Este es el límite al milímetro, no un consejo. Y solo vale para una única maniobra: en este modelo, quien va adelante y atrás las veces suficientes entra en cualquier hueco que sea siquiera un poco más largo que el coche.",
+        "differential": "Por qué las ruedas de dentro y de fuera tienen que girar a distinta velocidad:"
+      },
+      "symbols": {
+        "rho": "distancia de la rueda trasera del lado del bordillo al centro del círculo, en el segundo arco",
+        "R": "distancia de la esquina delantera al centro del círculo, en el segundo arco",
+        "r": "mitad del diámetro de giro entre bordillos",
+        "l": "distancia entre ejes",
+        "k": "voladizo delantero",
+        "G": "hueco mínimo",
+        "L": "longitud del coche",
+        "b": "anchura de los coches aparcados",
+        "phi": "ángulo en el que se cambia el giro",
+        "c": "distancia lateral al coche de delante en la salida, aquí 0,5 m",
+        "m": "radio de los arcos que recorre el centro del eje trasero",
+        "w": "anchura del propio coche",
+        "x": "posición del eje trasero a lo largo de la calle",
+        "y": "posición del eje trasero a través de la calle",
+        "start": "posición del eje trasero en la salida",
+        "psi": "giro del coche desde la salida"
+      },
+      "computed": {
+        "closed": "Los círculos no necesitan un cálculo en pasos pequeños: dónde está el coche se deduce en cada punto del recorrido directamente del ángulo que ha girado.",
+        "arc": "Este es el primer arco, para el centro del eje trasero. El segundo es el mismo, girado media vuelta.",
+        "steps": "La página comprueba en 800 puntos del recorrido si el coche choca. Cuenta como contacto que dos rectángulos se solapen más de un milímetro, o que una rueda pase otro tanto del borde del bordillo.",
+        "left_out": "Se dejan fuera la anchura de los neumáticos y su deslizamiento, las esquinas redondeadas, los retrovisores y el tráfico. Las ruedas quedan aquí a ras del costado del coche, y el volante se gira con el coche parado. Cuánto del Golf queda por delante del eje delantero es un supuesto: 85 cm. Diez centímetros más o menos mueven los 1,66 m en 3 cm."
+      },
+      "sweet": {
+        "corner": "Al aparcar se mira hacia atrás, pero lo largo que debe ser el hueco se decide delante: la esquina del lado del bordillo recorre el círculo mayor y tiene que pasar junto a la esquina del coche de delante. Por el recorrido adecuado, la trasera llega sola a su lugar en el segundo arco. Con una salida o un ángulo equivocados también puede tocar detrás o en el bordillo.",
+        "caption": "El coche al final del recorrido, sin margen detrás. Los dos puntos están en el círculo de la esquina delantera. La longitud entre ellos es el sitio que el hueco necesita de más.",
+        "backwards": "Por eso se entra marcha atrás. De frente, el coche tendría que enderezarse por el mismo círculo con la rueda delantera por delante: pasaría 0,66 m de la línea en la que están los coches, es decir, a la acera. Marcha atrás van por delante las ruedas traseras, y no pasan de la línea.",
+        "tighter": "Girar en poco sitio ayuda: con un diámetro de giro de 10,1 en vez de 11,1 m, el compacto necesita 20 cm menos. Un vecino ancho estorba: si el coche de delante mide 2,00 m de ancho en vez de 1,79 m, son 12 cm más."
+      }
+    },
+    "checks": {
+      "cases": {
+        "parking": {
+          "typical": {
+            "title": "El ejemplo de la fuente",
+            "setting": "Diámetro de giro 10,8 m, distancia entre ejes 2,6 m, voladizo delantero 1,3 m, coche de delante de 1,7 m de ancho.",
+            "reads": "El hueco tiene que ser 1,43 m más largo que el coche.",
+            "why": "Comprueba la fórmula de la página con el número que calculó su propio autor. En el hueco de 6,50 m el coche choca de todos modos con este recorrido."
+          },
+          "compact": {
+            "title": "El compacto",
+            "setting": "Diámetro de giro 11,1 m, distancia entre ejes 2,62 m, voladizo delantero 0,85 m, longitud 4,282 m, coches de 1,789 m de ancho.",
+            "reads": "El hueco mínimo mide 5,945 m.",
+            "why": "Comprueba el número del que trata la página, con las medidas de un coche real.",
+            "step": "Las medidas entran en la fórmula de la fuente; el voladizo delantero es un supuesto. La rueda trasera va a 4,893 m del centro, la esquina a 5,998 m. Eso da 5,133 m hasta la esquina del coche de delante, menos 3,47 m, es decir, 1,663 m más que la longitud."
+          },
+          "wall": {
+            "title": "El círculo de la esquina del microcoche",
+            "setting": "Diámetro de giro 6,95 m, distancia entre ejes 1,873 m, voladizo delantero 0,424 m.",
+            "reads": "Entre paredes, el coche necesita un círculo de 7,30 m de diámetro.",
+            "why": "Comprueba el círculo de la esquina delantera, del que sale todo. La página obtiene 7,44 m, porque su coche tiene esquinas vivas y el real las tiene redondeadas."
+          },
+          "turn": {
+            "title": "El ángulo para cambiar el giro",
+            "setting": "Compacto, a 0,5 m del coche de delante.",
+            "reads": "El giro se cambia cuando el coche está inclinado 44,46°.",
+            "why": "Comprueba que los dos arcos desplazan el coche justo a la fila de los coches aparcados.",
+            "step": "Según la fuente, el centro del eje trasero recorre dos arcos opuestos, aquí con un radio de 3,998 m. Cada uno lo desplaza m(1 − cos φ) hacia un lado, y los dos juntos 1,789 m + 0,5 m. De ahí sale el ángulo."
+          },
+          "rolled": {
+            "title": "Rodado paso a paso",
+            "setting": "Compacto, hueco de 6,50 m, salida a la misma altura, cambio de giro a los 38°.",
+            "reads": "El recorrido entero acaba 0,641 m por detrás del coche de delante.",
+            "why": "Comprueba el lugar del coche por otro camino, sin los círculos ya hechos. Se detiene antes, porque choca.",
+            "step": "El coche rueda marcha atrás en 40 000 pasos pequeños, siempre en la dirección en que apunta, y en cada uno gira el recorrido dividido por el radio de los arcos de la fuente."
+          }
+        }
+      },
+      "symbols": {
+        "parking_r": "mitad del diámetro de giro",
+        "parking_l": "distancia entre ejes",
+        "parking_k": "voladizo delantero",
+        "parking_b": "anchura del coche aparcado",
+        "parking_rho": "distancia de la rueda trasera exterior al centro del círculo",
+        "parking_R": "distancia de la esquina delantera al centro del círculo",
+        "parking_e": "sitio que el hueco necesita además de la longitud del coche",
+        "parking_m": "radio de los arcos del eje trasero",
+        "parking_w": "anchura del propio coche",
+        "parking_G": "hueco mínimo",
+        "parking_L": "longitud del coche",
+        "parking_D": "diámetro de giro entre paredes",
+        "parking_phi": "ángulo en el que se cambia el giro",
+        "parking_c": "distancia lateral en la salida",
+        "parking_x": "posición del eje trasero a lo largo de la calle",
+        "parking_psi": "giro del coche desde la salida",
+        "parking_ds": "recorrido en un paso"
+      }
+    }
+  }
+}

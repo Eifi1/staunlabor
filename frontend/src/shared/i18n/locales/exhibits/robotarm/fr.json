@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "robotarm": {
+      "at": {
+        "arm": "Un bras robotisé s’étend au-dessus d’une table, et nous le regardons d’en haut. Il a deux articulations, l’épaule et le coude, et deux segments rigides. Au bout se trouve une fourche qui peut saisir une tasse.",
+        "you": "Tournez d’abord vous-même : amenez la fourche à la tasse avec les deux angles. Laissez ensuite le bras calculer et faites glisser la tasse sur la table. Il la suit tant qu’elle est dans l’anneau gris."
+      },
+      "view_table": "Une table vue d’en haut avec un bras à deux segments, l’anneau qu’il atteint et une tasse",
+      "view_trick": "L’angle du coude selon la distance de la tasse : deux courbes en miroir qui se rejoignent à 0° au bord extérieur, où elles sont très raides",
+      "chart": {
+        "angle": "Angle au coude",
+        "distance": "Distance de la tasse à l’épaule, cm",
+        "right": "coude à droite",
+        "left": "coude à gauche"
+      },
+      "play": {
+        "title": "Amenez la main à la tasse",
+        "hint": "Tournez vous-même l’épaule et le coude, ou laissez le bras calculer. La tasse se déplace en la faisant glisser.",
+        "who": "Qui règle les angles ?",
+        "whos": {
+          "you": "vous tournez",
+          "arm": "le bras calcule"
+        },
+        "side": "De quel côté est le coude ?",
+        "sides": {
+          "left": "à gauche",
+          "right": "à droite"
+        },
+        "shoulder": "Épaule",
+        "elbow": "Coude",
+        "shoulder_hint": "Direction du bras supérieur. 0° pointe vers la droite, on tourne dans le sens inverse des aiguilles d’une montre.",
+        "elbow_hint": "De combien l’avant-bras s’écarte de la direction du bras supérieur. À 0°, le bras est tendu.",
+        "x": "Tasse vers la droite",
+        "x_hint": "Mesuré depuis l’épaule. Négatif veut dire à gauche.",
+        "y": "Tasse vers le haut",
+        "y_hint": "Vers le haut dans l’image, depuis l’épaule. Négatif veut dire en dessous.",
+        "upper": "Longueur du bras supérieur",
+        "fore": "Longueur de l’avant-bras",
+        "before": "À 1 cm du bord",
+        "rim": "Au bord",
+        "beyond": "Trop loin",
+        "caption_you": "Vu d’en haut. En gris : l’anneau que la fourche atteint. La tasse se déplace en la faisant glisser.",
+        "caption_arm": "Vu d’en haut. Trait plein : le bras. Tirets : la seconde réponse, s’il y en a une. Pointillé : le chemin de l’épaule à la tasse.",
+        "miss_tile": "De la fourche à la tasse",
+        "hand_tile": "Fourche, vers la droite",
+        "hand_note": "et vers le haut : {{y}} cm",
+        "distance_tile": "De l’épaule à la tasse",
+        "distance_note": "accessible : de {{inner}} à {{outer}} cm",
+        "turn_tile": "Coude par cm plus loin",
+        "turn_note": "ce dont il tourne là où est la tasse",
+        "turn_rim": "au bord : pas de valeur fixe",
+        "turn_outside": "seulement dans l’anneau",
+        "status": {
+          "you": {
+            "miss": "Encore {{miss}} cm à côté. Quels sont les deux angles qui mènent à la tasse ?",
+            "hit": "Touché : la fourche est à {{miss}} cm du centre de la tasse et peut la saisir.",
+            "far": "Tourner ne sert à rien ici : la tasse est {{gap}} cm trop loin.",
+            "near": "Tourner ne sert à rien ici : la tasse est {{gap}} cm trop près de l’épaule."
+          },
+          "arm": {
+            "inside": "Deux réponses : épaule {{shoulder}}° et coude {{elbow}}°, ou {{other_shoulder}}° et {{other_elbow}}°. Les deux mènent exactement à la tasse.",
+            "stretched": "Juste au bord extérieur : il ne reste qu’une réponse, le bras tendu, épaule {{shoulder}}°. Il ne va pas plus loin.",
+            "folded": "Juste au bord intérieur : il ne reste qu’une réponse, le bras entièrement replié, épaule {{shoulder}}°. Il ne va pas plus près.",
+            "far": "Pas de réponse : le bras se tend entièrement, et il manque encore {{gap}} cm.",
+            "near": "Pas de réponse : le bras se replie entièrement, et la fourche reste à {{gap}} cm de la tasse.",
+            "centre": "La tasse est exactement sur l’épaule : le bras se replie entièrement et l’épaule peut pointer n’importe où. Il y a une infinité de réponses."
+          }
+        }
+      },
+      "sweet": {
+        "answer": "Le bras ne tâtonne pas, il résout un triangle. Ses sommets sont l’épaule, le coude et la tasse. Deux côtés sont les segments du bras, le troisième est la distance à la tasse : il connaît donc les trois. Les angles sont alors fixés eux aussi. Seul le côté où se trouve le coude reste ouvert : d’où deux réponses, l’une image miroir de l’autre.",
+        "caption": "Pour le bras du début de la page, long de 40 et 30 cm. En trait épais : de combien tourne le coude quand la tasse passe de 50 à 51 cm et de 69 à 70 cm.",
+        "numbers": "Au bord extérieur, les deux réponses se rejoignent : le bras y est tendu. Juste avant, le coude a fort à faire. Au milieu de l’anneau, il tourne de 2,4° pour 1 cm ; pour le dernier centimètre, de 19,6°, un peu plus de huit fois plus. Le dernier millimètre à lui seul coûte 6,2°.",
+        "rim": "Si la main doit avancer vers l’extérieur à vitesse constante, le coude devrait, dans le modèle, tourner infiniment vite au bord. De telles positions s’appellent des singularités. Aucun moteur réel ne le peut, il vaut donc mieux ne pas prévoir de trajets jusqu’au bord."
+      },
+      "model": {
+        "arm": "Deux segments rigides tournent dans un plan autour de deux articulations. C’est ainsi que travaille le robot SCARA, qui prend et pose des pièces sur un plan de travail : ses deux axes de rotation sont parallèles. Dans le sens direct, le calcul est simple.",
+        "forward": "Dans le sens direct : le bras supérieur mène au coude, l’avant-bras de là à la main. On additionne les deux trajets. À deux angles correspond exactement un lieu.",
+        "triangle": "Mais le robot connaît le lieu de la tasse et cherche les angles. Cela s’appelle la cinématique inverse. Ici, le triangle formé par l’épaule, le coude et la tasse aide.",
+        "elbow": "D’abord la distance à la tasse par Pythagore, puis le coude par la loi des cosinus. Plus veut dire que le coude est à droite du chemin vers la tasse, moins à gauche.",
+        "shoulder": "L’épaule ne pointe pas vers la tasse mais à côté, de l’angle α du triangle. Pour la tasse du début, avec le coude à gauche, cela donne deux angles droits : épaule 90°, coude −90°. L’autre façon donne 16,3° et 90°.",
+        "alpha": "angle du triangle à l’épaule",
+        "atan2": "direction vers un point, d’abord sa hauteur, puis sa largeur",
+        "ring": "Il n’y a de triangle que si aucun côté n’est plus long que les deux autres réunis. D’où l’anneau : deux réponses à l’intérieur, une sur le bord, aucune au-dehors. Si les deux segments ont la même longueur, le trou du milieu disparaît.",
+        "rate": "Voilà de combien le coude doit tourner pour chaque bout de chemin vers l’extérieur. Bras tendu ou replié, le sinus est nul : au premier instant, tourner le coude ne déplace alors la main que de côté, ni vers l’extérieur ni vers l’intérieur. Le résultat de la formule est en radians ; multiplié par 57,3, il donne des degrés par centimètre.",
+        "w": "rotation du coude par chemin vers l’extérieur, sans signe",
+        "more": "Beaucoup de robots ont six articulations, pour pouvoir aussi incliner et tourner la main. Dans le cas général, selon Wikipédia, jusqu’à 16 positions mènent alors au même but. Le triangle seul ne suffit plus.",
+        "to_linkage": "Des tiges et des articulations sans ordinateur qui tracent d’elles-mêmes une droite :",
+        "to_forearm": "Ce que supporte alors le coude d’un être humain :"
+      },
+      "computed": {
+        "closed": "Ici, les deux sens ont une formule toute prête. Rien n’est cherché ni approché pas à pas : à chaque mouvement de la tasse, la page recalcule les deux angles.",
+        "many": "Pour les bras à plus d’articulations, il n’y a pas toujours de formule. Une méthode par étapes aide alors : on regarde où une petite rotation de chaque articulation mène la main, on tourne un peu dans la bonne direction et on recommence, jusqu’à ce que le reste soit assez petit.",
+        "ours": "Nos choix : les longueurs du début, le fait que la fourche puisse saisir la tasse à partir de 2 cm de distance et que le bras pointe vers une tasse hors d’atteinte. Quand il change de position, les deux articulations tournent en même temps et la main décrit une courbe.",
+        "left_out": "Absent du modèle : les butées des articulations, l’épaisseur et le poids des segments, les moteurs qui cèdent, les obstacles sur la table. La façon dont le robot sait où est la tasse, par une caméra par exemple, est ici supposée connue."
+      },
+      "symbols": {
+        "a": "longueur du bras supérieur",
+        "b": "longueur de l’avant-bras",
+        "r": "distance de la tasse à l’épaule",
+        "xy": "lieu de la main ou de la tasse, depuis l’épaule vers la droite et vers le haut",
+        "theta1": "angle de l’épaule",
+        "theta2": "angle du coude, 0 veut dire tendu"
+      }
+    },
+    "checks": {
+      "cases": {
+        "robotarm": {
+          "forward": {
+            "title": "Sens direct : 52,6 cm vers la droite",
+            "setting": "Vous tournez : épaule 20°, coude 40°, segments de 40 et 30 cm.",
+            "reads": "Les deux segments, chacun avec le cosinus de sa direction.",
+            "why": "Vérifie où se trouve la main pour des angles donnés. L’avant-bras pointe selon la somme des deux angles, ici 60°."
+          },
+          "elbow": {
+            "title": "Un angle droit au coude : −90°",
+            "setting": "Le bras calcule, coude à gauche, tasse 30 cm à droite et 40 cm au-dessus de l’épaule.",
+            "reads": "La loi des cosinus dans le triangle épaule, coude, tasse.",
+            "why": "Vérifie le coude sur un triangle que l’on connaît par cœur : 30, 40 et 50 cm ont un angle droit."
+          },
+          "shoulder": {
+            "title": "L’exemple du cours : épaule 45°",
+            "setting": "Les deux segments de 40 cm, coude à droite, tasse 28,3 cm à droite et 68,3 cm au-dessus.",
+            "reads": "La direction vers la tasse, moins l’angle du triangle à l’épaule.",
+            "why": "Vérifie l’épaule sur un exemple résolu de l’université Columbia. Là-bas, les segments mesurent 1 ; ici, tout est multiplié par 40 cm, et les angles restent les mêmes."
+          },
+          "ring": {
+            "title": "Trop près : il manque 10 cm",
+            "setting": "Segments de 45 et 20 cm, tasse à 15 cm de l’épaule.",
+            "reads": "Le bord intérieur de l’anneau, moins la distance de la tasse.",
+            "why": "Vérifie ce que le bras n’atteint pas. Entièrement replié, la fourche ne s’approche de l’épaule qu’à 25 cm."
+          },
+          "last": {
+            "title": "Le dernier centimètre : 19,6°",
+            "setting": "Segments de 40 et 30 cm, coude à droite, tasse à 69 cm de l’épaule.",
+            "reads": "La moitié de l’angle, à partir des distances aux deux bords de l’anneau.",
+            "why": "Vérifie de combien le coude est encore plié juste avant que le bras soit tendu.",
+            "step": "La loi des cosinus de la source donne le cosinus de θ₂. Le carré de la tangente de l’angle moitié est (1 − cos θ₂) / (1 + cos θ₂) ; en remplaçant, il reste les deux différences sous la racine. La page, elle, calcule avec l’arc cosinus."
+          },
+          "rate": {
+            "title": "À 60 cm, le coude tourne de 3,2° par centimètre",
+            "setting": "Segments de 40 et 30 cm, tasse 36 cm à droite et 48 cm au-dessus.",
+            "reads": "La distance divisée par le double de l’aire du triangle, convertie de radians en degrés.",
+            "why": "Vérifie de combien le coude tourne pour chaque centimètre vers l’extérieur : la grandeur qui croît sans limite au bord.",
+            "step": "En dérivant la loi des cosinus par rapport à l’angle, le coude tourne de r / (a·b·sin θ₂) par unité de chemin. Au dénominateur se trouve le déterminant de la première source. Ici, a·b·sin θ₂ vient des trois côtés : avec q = a·b·cos θ₂, c’est la racine de a²b² − q²."
+          }
+        }
+      },
+      "symbols": {
+        "robotarm_a": "longueur du bras supérieur",
+        "robotarm_b": "longueur de l’avant-bras",
+        "robotarm_r": "distance de la tasse à l’épaule",
+        "robotarm_xy": "lieu de la main ou de la tasse, depuis l’épaule vers la droite et vers le haut",
+        "robotarm_theta1": "angle de l’épaule",
+        "robotarm_theta2": "angle du coude, 0 veut dire tendu",
+        "robotarm_xh": "lieu de la main, depuis l’épaule vers la droite",
+        "robotarm_beta": "angle du triangle au coude",
+        "robotarm_alpha": "angle du triangle à l’épaule",
+        "robotarm_d": "ce qui manque jusqu’à la tasse",
+        "robotarm_w": "rotation du coude par chemin vers l’extérieur, sans signe",
+        "robotarm_q": "nombre auxiliaire tiré des trois côtés"
+      }
+    }
+  }
+}

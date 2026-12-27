@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "docking": {
+      "at": {
+        "ship": "Ein Raumschiff fliegt 5 km hinter einer Raumstation her, auf derselben Bahn und genauso schnell. Auf einer Strasse wäre klar, was zu tun ist: Gas geben. Hier haben Sie dafür vier kleine Schübe, nach vorn, zurück, von der Erde weg und zu ihr hin.",
+        "page": "Dazwischen fliegen Schiff und Station ohne Antrieb um die Erde. Schieben Sie zuerst nach vorn und warten Sie eine Runde ab. Alles auf dieser Seite ist gerechnet, und die Bahn der Station ist als genauer Kreis angenommen."
+      },
+      "view_scene": "Der Weg des Schiffs, von der Station aus gesehen: rechts ist vorn, unten ist die Erde",
+      "view_chart": "Diagramm: wie viel näher das Schiff in der ersten halben Stunde kommt, nach vorn geschoben und gebremst",
+      "drawing": {
+        "flight": "Flugrichtung →",
+        "lap": "Runde {{laps}}",
+        "earth": "zur Erde ↓",
+        "start": "Start",
+        "station": "Station",
+        "ship": "Schiff"
+      },
+      "chart": {
+        "nearer": "näher als am Anfang (m)",
+        "minutes": "Minuten nach dem Schub",
+        "braked": "gebremst",
+        "forwards": "nach vorn geschoben",
+        "caption": "Die erste halbe Stunde nach einem Schub von 0.3 m/s in 400 km Höhe. Der Ring zeigt, wo beide Schiffe wieder gleich weit weg sind wie am Anfang."
+      },
+      "play": {
+        "title": "Die Station einholen",
+        "hint": "Schieben Sie das Schiff an, so oft Sie wollen. Eine Runde um die Erde dauert hier 20 Sekunden. Sie können den Flug anhalten oder die Zeit von Hand einstellen.",
+        "caption": "Das Bild fliegt mit der Station mit, darum steht sie still. Rechts ist vorn, unten ist die Erde. Pfeile zeigen, wo und wohin geschoben wurde. Der Massstab gilt in beiden Richtungen und ändert sich mit dem Weg; Schiff und Station sind viel zu gross gezeichnet.",
+        "push_ahead": "Nach vorn",
+        "push_back": "Bremsen",
+        "push_up": "Nach oben",
+        "push_down": "Nach unten",
+        "stop": "Neben der Station anhalten",
+        "laps": "Ankommen nach Runden",
+        "fit": "Passend bremsen",
+        "push": "Stärke eines Schubs",
+        "push_hint": "Um so viel ändert ein Schub das Tempo des Schiffs. Sie gilt für den nächsten Schub.",
+        "time": "Zeit seit dem ersten Schub",
+        "time_hint": "Schieben Sie nach einem Sprung zurück neu, fallen die späteren Schübe weg.",
+        "gap": "Abstand am Anfang",
+        "gap_hint": "So weit fliegt das Schiff hinter der Station her. Eine Änderung beginnt den Flug neu.",
+        "height": "Höhe der Station",
+        "height_hint": "Über dem Boden. Je höher, desto länger dauert eine Runde. Eine Änderung beginnt den Flug neu.",
+        "ahead_tile": "Vor der Station (minus: dahinter)",
+        "up_tile": "Über der Station (minus: darunter)",
+        "speed_tile": "Tempo gegenüber der Station",
+        "spent_tile": "Bisher geschoben",
+        "brake_tile": "Passendes Bremsen",
+        "both_tile": "… mit dem Schub zum Anhalten",
+        "hurry_tile": "In 10 Minuten hin, beide Schübe",
+        "lap_tile": "Eine Runde",
+        "status": {
+          "waiting": "Das Schiff fliegt {{gap}} km hinter der Station her. Ohne Schub bleibt der Abstand, wie er ist.",
+          "there": "Angekommen, nach {{min}} Minuten: Das Schiff ist keine 50 m mehr von der Station weg und bewegt sich mit {{v}} m/s gegen sie. Jetzt noch anhalten.",
+          "moored": "Geschafft: Das Schiff fliegt neben der Station mit.",
+          "over": "Nach {{laps}} Runden ist das Schiff {{km}} km von der Station weg. Hier endet der Flug.",
+          "past": "Das Schiff ist jetzt vor der Station.",
+          "same": "Das Schiff ist so weit weg wie am Anfang.",
+          "nearer_above": "Das Schiff ist näher als am Anfang und höher als die Station.",
+          "nearer_below": "Das Schiff ist näher als am Anfang und tiefer als die Station.",
+          "farther_above": "Das Schiff ist weiter weg als am Anfang und höher als die Station.",
+          "farther_below": "Das Schiff ist weiter weg als am Anfang und tiefer als die Station.",
+          "nearer_level": "Das Schiff ist näher als am Anfang und gleich hoch wie die Station.",
+          "farther_level": "Das Schiff ist weiter weg als am Anfang und gleich hoch wie die Station."
+        }
+      },
+      "model": {
+        "intro": "In der Umlaufbahn gehören Tempo und Höhe zusammen. Ein Schub nach vorn hebt die Bahn an, und auf der höheren Bahn dauert eine Runde länger: Das Schiff fällt zurück. Bremsen senkt die Bahn, die Runde wird kürzer, und das Schiff holt auf. Nach jeder Runde kommt es wieder dort vorbei, wo der Schub war, nur früher oder später als die Station.",
+        "shift": "So weit verschiebt ein Schub das Schiff in jeder Runde. Das Minus ist die ganze Überraschung: nach vorn geschoben fällt es zurück.",
+        "numbers": "In 400 km Höhe dauert eine Runde 92.6 Minuten. Ein Schub von 0.3 m/s nach vorn, langsamer als ein Spaziergang, kostet darin 5.0 km. Aus 5 km Abstand werden 10.",
+        "brake": "So stark muss man bremsen, um den Abstand in ein, zwei oder drei Runden aufzuholen. Für 5 km in einer Runde sind es 0.30 m/s, in drei Runden 0.10 m/s. Geduld spart Treibstoff.",
+        "height": "So weit liegt das Schiff nach einer halben Runde über oder unter der Station. Bei 0.3 m/s sind es 1061 m.",
+        "front": "Auf dem Weg fliegt das gebremste Schiff unter der Station hindurch, kommt 127 m vor sie und dann von vorn zu ihr zurück. Dort braucht es einen zweiten Schub, gleich stark und nach vorn. Beide zusammen machen 0.60 m/s.",
+        "motion": "So bewegt sich das Schiff, von der Station aus gesehen. Wer aufsteigt, wird nach hinten abgelenkt; wer zurückbleibt, sinkt; und wer höher ist, den zieht es noch höher. Es sind die Gleichungen von Clohessy und Wiltshire aus dem Jahr 1960.",
+        "updown": "Ein Schub von der Erde weg hilft auch nicht: Nach einer halben Runde ist das Schiff bei 0.3 m/s einen guten Kilometer weiter hinten, nach einer ganzen wieder dort, wo es war. Ein Schub zur Erde hin bringt es für eine halbe Runde näher und dann wieder zurück.",
+        "hurry": "Mit viel Kraft geht es auch schneller. Wer die 5 km in 10 Minuten schaffen will, braucht für beide Schübe zusammen 17.6 m/s, 29-mal so viel wie für den Weg in einer Runde, und muss dabei schräg nach unten zielen.",
+        "real": "Wirkliche Schiffe kommen nicht mit zwei Schüben an. Sie werden auf eine tiefere Bahn gestartet, holen dort auf und nähern sich zuletzt in vielen kleinen, überwachten Schritten. Auch dieses Spiel kennt kein Andocken: Als angekommen gilt hier, wer auf 50 m heran ist.",
+        "orbit": "Warum etwas, das schnell genug ist, um die Erde herum fällt:",
+        "weightless": "Warum in der Station alles schwebt:",
+        "slingshot": "Wo eine Sonde ohne Treibstoff schneller wird:"
+      },
+      "symbols": {
+        "ds": "Verschiebung entlang der Bahn in einer Runde, nach vorn positiv",
+        "T": "Dauer einer Runde",
+        "dv": "Schub entlang der Bahn, nach vorn positiv",
+        "brake": "Stärke des Bremsens",
+        "L": "Abstand hinter der Station am Anfang",
+        "k": "Zahl der Runden",
+        "h_half": "Höhe über der Station nach einer halben Runde, darunter negativ",
+        "n": "Winkelgeschwindigkeit der Station, 2π durch die Dauer einer Runde",
+        "s": "Ort entlang der Bahn, von der Station nach vorn",
+        "h": "Höhe über der Station",
+        "t": "Zeit seit dem Schub"
+      },
+      "computed": {
+        "closed": "Die beiden Gleichungen der Bewegung haben eine fertige Lösung. Zwischen zwei Schüben wird darum nichts Schritt für Schritt verfolgt: Ort und Tempo zu jeder Zeit folgen direkt aus Ort und Tempo nach dem letzten Schub.",
+        "push": "Das ist die Lösung für einen einzigen Schub entlang der Bahn. Der Teil mit dem Sinus kommt und geht mit jeder Runde, der Teil mit 3nt wächst immer weiter. Er gewinnt.",
+        "steps": "Jeder weitere Schub ändert nur das Tempo, und die Lösung beginnt von dort neu. Ob das Schiff ankommt, prüft die Seite für jede Sekunde, bis zu 5 Runden lang.",
+        "left_out": "Die Gleichungen gelten für Abstände, die klein sind gegen die Bahn. Zur Probe wurden Schiff und Station einzeln um die Erde gerechnet: Bei 5 km Abstand liegen beide Rechnungen über eine Runde weniger als 1 m auseinander, bei 20 km weniger als 15 m. Weggelassen sind die Reste der Luft, der Bauch der Erde und Schiffe, deren Bahn schräg zur Station liegt."
+      },
+      "sweet": {
+        "why": "Der Trick ist, nicht an den Weg zu denken, sondern an die Uhr. Das Schiff muss nicht schneller sein als die Station, sondern früher herum. Dazu gibt es Tempo her: Es bremst, sinkt und bekommt eine kürzere Runde.",
+        "shorter": "Es geht um wenig. Nach dem Bremsen um 0.30 m/s liegt die Bahn im Mittel 531 m tiefer, und die Runde dauert 0.65 Sekunden weniger. Die Station fliegt aber 7.67 km in jeder Sekunde, und in diesen 0.65 Sekunden sind das genau die fehlenden 5 km.",
+        "minutes": "Der falsche Weg sieht zuerst richtig aus. Wer mit 0.3 m/s nach vorn schiebt, kommt der Station tatsächlich näher, 10.6 Minuten lang und um 127 m. Nach 19 Minuten ist alles wieder verloren, und dann geht es rückwärts. Mit dem Bremsen ist es umgekehrt: Zuerst fällt man zurück.",
+        "gemini": "Darauf fielen auch Astronauten herein. Im Juni 1965 wollte James McDivitt mit Gemini 4 zu seiner ausgebrannten Raketenstufe zurück und schob mehrmals auf sie zu, ohne Erfolg. Die Mannschaft und alle im Raumfahrtzentrum hätten die Bahnmechanik einfach nicht durchschaut, sagte der NASA-Ingenieur André Meyer später. Ein halbes Jahr danach gelang das erste Treffen zweier Raumschiffe."
+      }
+    },
+    "checks": {
+      "cases": {
+        "docking": {
+          "rate": {
+            "title": "Das Beispiel von Wikipedia",
+            "setting": "Höhe 415 km, also 6 793 137 m von der Erdmitte.",
+            "reads": "Die Station dreht sich um 0.00113 im Bogenmass je Sekunde, eine Runde dauert etwa 93 Minuten.",
+            "why": "Prüft das Tempo der Station, aus dem alles andere folgt. Die Quelle gibt drei Stellen; die Seite rechnet 0.001128."
+          },
+          "above": {
+            "title": "Eine halbe Runde nach dem Schub",
+            "setting": "Höhe 400 km, Schub 0.3 m/s nach vorn, eine halbe Runde.",
+            "reads": "Das Schiff ist 1061 m über der Station.",
+            "why": "Prüft, dass ein Schub nach vorn hebt und wie weit.",
+            "step": "In der Tabelle der Quelle steht (2 − 2 cos τ) mal Schub, mit der Zeit in Bogenmass. Nach einer halben Runde ist cos τ = −1, das gibt 4 · 0.3 m/s. Geteilt durch n = 0.0011314 je Sekunde sind es 1061 m."
+          },
+          "behind": {
+            "title": "Eine ganze Runde nach dem Schub",
+            "setting": "Höhe 400 km, Abstand 5 km, Schub 0.3 m/s nach vorn, eine Runde.",
+            "reads": "Das Schiff ist 9998 m hinter der Station.",
+            "why": "Prüft die Überraschung der Seite: nach vorn geschoben und doch zurückgefallen.",
+            "step": "Die Tabelle der Quelle hat dafür (4 sin nt − 3nt)/n. Nach einer Runde ist nt = 2π, und es bleibt −6π · 0.3/n = −4998 m, zu den 5000 m am Anfang dazu."
+          },
+          "phasing": {
+            "title": "Bremsen, aus den Bahnen selbst gerechnet",
+            "setting": "Höhe 400 km, Abstand 5 km, in einer Runde.",
+            "reads": "Das Schiff muss um 0.30014 m/s bremsen; die Seite rechnet 0.30010.",
+            "why": "Ein anderer Weg zum gleichen Ergebnis: zwei Bahnen um die Erde statt der vereinfachten Bewegung neben der Station. Der kleine Unterschied kommt von dieser Vereinfachung.",
+            "step": "Für 5 km braucht die Station 0.65 s. Um so viel muss die Runde des Schiffs kürzer sein. Aus der Dauer folgt die halbe Länge seiner Bahn, daraus sein Tempo dort, wo sich beide Bahnen berühren. Der Unterschied zum Tempo der Station ist das Bremsen."
+          },
+          "upwards": {
+            "title": "Von der Erde weg geschoben",
+            "setting": "Höhe 400 km, Abstand 5 km, Schub 0.3 m/s nach oben, eine halbe Runde.",
+            "reads": "Das Schiff ist 6061 m hinter der Station, einen guten Kilometer weiter als am Anfang.",
+            "why": "Prüft die Schübe quer zur Bahn.",
+            "step": "Die Tabelle der Quelle hat dafür 2(cos nt − 1)/n. Nach einer halben Runde ist das −4/n, mal 0.3 m/s also −1061 m, zu den 5000 m dazu."
+          },
+          "hurry": {
+            "title": "In zehn Minuten hin",
+            "setting": "Höhe 400 km, Abstand 5 km.",
+            "reads": "Beide Schübe zusammen brauchen 17.6 m/s.",
+            "why": "Prüft den eiligen Weg, bei dem beide Schübe schräg zur Bahn stehen.",
+            "step": "In 10 Minuten dreht sich die Station um 38.9°. Mit diesem Winkel wird die Tabelle der Quelle umgekehrt und mit dem Abstand von 5000 m multipliziert, das gibt 8.79 m/s für den ersten Schub. Der zweite ist gleich gross, weil der Weg hin ein Spiegelbild des Wegs zurück ist."
+          }
+        }
+      },
+      "symbols": {
+        "docking_n": "Winkelgeschwindigkeit der Station",
+        "docking_dv": "Stärke des Schubs entlang der Bahn",
+        "docking_mu": "Anziehung der Erde: Gravitationskonstante mal Masse",
+        "docking_a": "Radius der Bahn der Station, von der Erdmitte aus",
+        "docking_L": "Abstand hinter der Station am Anfang",
+        "docking_s": "Ort entlang der Bahn, von der Station nach vorn",
+        "docking_h": "Höhe über der Station",
+        "docking_t": "Zeit seit dem Schub",
+        "docking_T1": "Dauer einer Runde der Station",
+        "docking_T2": "Dauer einer Runde des gebremsten Schiffs",
+        "docking_v1": "Tempo der Station",
+        "docking_a2": "halbe Länge der Bahn des Schiffs",
+        "docking_u": "Stärke des Schubs von der Erde weg",
+        "docking_v0": "erster Schub",
+        "docking_phi": "Tabellen, die Ort und Tempo am Anfang in den Ort nach 10 Minuten umrechnen",
+        "docking_r0": "Ort des Schiffs am Anfang",
+        "docking_both": "beide Schübe zusammen"
+      }
+    }
+  }
+}

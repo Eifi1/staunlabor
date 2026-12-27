@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "downjacket": {
+      "at": {
+        "jacket": "Télen felveszünk egy pehelykabátot, és hamar meleg lesz benne. Honnan jön a meleg? Az üres kabátba tett hőmérő ugyanannyit mutat, mint a mellette lévő.",
+        "page": "Itt ugyanaz a pehelytöltet három dolgot vesz körül: egy nyugodtan ülő embert, egy félkilós jégtömböt és egy hőmérőt. Egy második jégtömb kabát nélkül van mellettük. Állítsa be a levegőt és a kabátot, majd indítsa el az időt."
+      },
+      "view_scene": "Balra egy pehelybe burkolt ember, jobbra fent egy jégtömb pehelyben és egy anélkül, alattuk egy hőmérő üres pehelyburokban; narancssárga nyilak mutatják, merre áramlik a hő",
+      "view_melt": "A megmaradt jég százalékban az órákban mért idő függvényében: két lefelé tartó egyenes, kabátban laposabb, mint anélkül",
+      "view_trick": "Az átengedett hő százalékban a töltet vastagságának függvényében: két csökkenő görbe, egy az emberé, egy a jégé, mindkettőn egy pont az Ön kabátjához",
+      "scene": {
+        "person": "Ember",
+        "wrapped": "kabátban",
+        "bare": "kabát nélkül",
+        "left": "{{share}} % jég",
+        "after": "eltelt: {{time}}",
+        "empty": "üres kabát",
+        "loss": "lead {{watts}} W-ot"
+      },
+      "melt": {
+        "wrapped": "jég kabátban",
+        "bare": "jég kabát nélkül",
+        "up": "megmaradt jég, %",
+        "along": "idő, h",
+        "caption": "A pontok a jelen pillanatot mutatják. Jobbra akkor ér véget az idő, amikor a kabátban lévő jég elfogyott. 0 °C-os vagy hidegebb levegőben egyik sem olvad, és mindkét vonal fent marad."
+      },
+      "trick": {
+        "person": "ember: kifelé tartó hő",
+        "ice": "jég: befelé tartó hő",
+        "up": "átengedett hő, %",
+        "along": "a száraz töltet vastagsága, cm",
+        "caption": "100 % az a hő, amely kabát nélkül áramlik. A pontok az Ön kabátját jelzik. Ezeknél a görbéknél nem számít, milyen meleg a levegő."
+      },
+      "play": {
+        "title": "Ugyanaz a kabát embernek és jégnek",
+        "hint": "Hasonlítsa össze a szobát és a fagyot. A nyilak mindig a melegtől a hideg felé mutatnak, és a vastagabb kabát elvékonyítja őket. A hőmérőnél nincs nyíl. Utána a szobában indítsa el az időt.",
+        "caption": "Narancssárga: úton lévő hő, minél vastagabb a nyíl, annál több; a jégnél saját léptékben. Kék: pehely. Az ember kisebb léptékben van rajzolva, mint a jég. A számításban teljesen be van burkolva, az arca és a keze is.",
+        "room": "Szoba",
+        "frost": "Fagy",
+        "off": "Kabát nélkül",
+        "air": "Levegő",
+        "air_hint": "A mindannyiukat körülvevő levegő, szél és napsütés nélkül. A jel 0 °C-nál áll.",
+        "thickness": "A töltet vastagsága",
+        "thickness_hint": "Szárazon mérve. 0-nál nincs kabát. Nedvesen a töltet az ötödére esik össze.",
+        "filling": "Pehely",
+        "dry": "száraz",
+        "wet": "nedves",
+        "holds_tile": "Az ember nem fázik eddig",
+        "clo_tile": "A kabát szigetelése",
+        "loss_tile": "Az ember lead",
+        "bare_loss_tile": "Ember kabát nélkül",
+        "ice_tile": "A jég felvesz",
+        "bare_ice_tile": "Jég kabát nélkül",
+        "status": {
+          "person_cold": "Az ember {{loss}} W-ot veszít, de csak {{spare}} W-tól kell megszabadulnia: a modellben fázik.",
+          "person_warm": "Az embernek {{spare}} W-tól kell megszabadulnia, de 31,5 °C-os bőrnél csak {{loss}} W jut ki: a bőr 35,5 °C-nál melegebb lesz. A modellben túl melege van.",
+          "person_even": "Az ember {{loss}} W-ot veszít, nagyjából annyit, amennyitől meg kell szabadulnia: a modellben éppen nem fázik.",
+          "ice_wrapped": "A jég kabátban {{melt}}, anélkül {{bare}} alatt olvad el.",
+          "ice_bare": "A jég kabát nélkül {{bare}} alatt olvad el.",
+          "ice_frozen": "{{air}} °C-on a jég nem olvad.",
+          "person_comfortable": "Az embernek {{spare}} W-tól kell megszabadulnia, de 31,5 °C-os bőrnél csak {{loss}} W jut ki: a bőr kicsit melegebb lesz, és a modellben kellemesen érzi magát."
+        }
+      },
+      "sweet": {
+        "answer": "Nem. A kabátnak nincs odaadható melege, csak fékezi a hőt, mégpedig mindkét irányban. A hő a melegtől a hideg felé áramlik: télen kifelé az emberből, a szobában befelé a jégbe. A modellben 3 cm pehely az embernél a hő 16 %-át, a jégnél a 27 %-át engedi még át. Ahol semmi sem fűt, és minden egyforma meleg, mint a hőmérőnél, ott a kabát semmin sem változtat.",
+        "ball": "A jéghez több jut be, mert egy kis tömb körül a kabát kívül sokkal nagyobb, mint belül. Nagy felület több hőt enged át.",
+        "person": "A kabátban azért lesz meleg, mert az ember fűt, nyugodtan ülve mintegy 105 W-tal. Körben 3 cm pehelyben ez a modellben −9 °C-ig elég; kabát nélkül már 25 °C alatt hűvös van. Egy igazi kabát szabadon hagyja az arcot, a kezet és a lábat, ezért nem elég ilyen hidegig.",
+        "air": "Ami szigetel, az a levegő. A nyugvó levegő nagyjából nyolcszor rosszabbul vezeti a hőt, mint a keratin, a toll anyaga. A pehely helyben tartja a levegőt, hogy ne áramoljon, és ne vigye el a hőt.",
+        "wet": "Nedvesen a pehely összeesik. Egy kísérletben elvesztette vastagsága 80 %-át. Egy másikban a nedves pehely csak 16,8 %-kal vezetett jobban, mint a száraz; lehet, hogy ott nem ázott át teljesen. E két számmal a nedves kabát a modellben −9 °C helyett csak 19 °C-ig tartja melegen az embert, és ezért szinte egyedül a hiányzó vastagság felel. Hogy a száradás további hőbe kerül, az nincs beszámítva.",
+        "honest": "A számítás tiszta jéggel készült, mert pontosan tudni, mennyi hő kell az olvadásához. A fagylaltban levegő, zsír és cukor is van. Ezért más ideig tart ki, de a kabát nála is fékezi a hőt.",
+        "link_thermos": "A nyugvó levegőnél is jobban szigetel, ha nincs levegő:"
+      },
+      "model": {
+        "intro": "Mindannyian ugyanabban a levegőben vannak. Belül a hőmérséklet adott: az embernél a bőré, 31,5 °C, a jégnél 0 °C. Közöttük két réteg tartja vissza a hőt: a pehely, és kívül egy kevés nyugvó levegő.",
+        "layer": "Amennyit a pehely visszatart, az R hőellenállása: kétszer olyan vastag kétszer annyit tart vissza.",
+        "layer_numbers": "3 cm száraz pehelyé 0,64 m²·K/W. A ruhákat clóban mérik: 1 clo 0,155 m²·K/W, nagyjából egy öltöny. A 3 cm 4,1 clo.",
+        "loss": "Ennyi hőt veszít az ember. A pehely és a kinti levegő ellenállása összeadódik.",
+        "loss_numbers": "20 °C-os levegőben ez 3 cm pehellyel 27,3 W, kabát nélkül 172,5 W.",
+        "holds": "Ilyen hideg levegőben a bőr éppen 31,5 °C-os marad; ez az alsó széle annak, amit az emberek kellemesnek éreznek. q az a hő, amelynek a kabát minden négyzetméterén ki kell jutnia.",
+        "holds_numbers": "Nyugodtan ülve az ember bőre minden négyzetméterén 58,2 W-ot termel. Ennek 8 %-a a lélegzettel távozik, a kabátra 53,5 W/m² marad, 1,8 m² bőrön 96 W. 35,5 °C-os bőrig marad kellemes. Ennyire 4 °C-kal melegebb levegőben melegszik fel, 3 cm pehellyel tehát −5 °C-ban.",
+        "ice": "Ennyi hő jut a gömbnek számított jégtömbbe. A nevezőben elöl egy pehelyből való gömbhéj ellenállása áll, mögötte a külső oldalán lévő levegőé.",
+        "melt": "Ennyi idő alatt olvad el a jég: a hozzá szükséges hő osztva azzal, amennyi másodpercenként érkezik.",
+        "melt_numbers": "20 °C-os levegőben a jégtömb kabát nélkül 5,4 W-ot vesz fel, és 8,6 h alatt olvad el. 3 cm pehelyben ez 1,4 W és 32,1 h.",
+        "link_igloo": "A hó is levegőt tart fogva, és fűtés nélkül szigetel:",
+        "link_penguins": "Akinek nincs vastagabb kabátja, közelebb húzódhat a többiekhez:"
+      },
+      "computed": {
+        "how": "Az oldal képletekkel számol, időlépések nélkül: a kabát, a bőr és a levegő egyensúlyban van, mintha már régóta így lenne. A jégtömb egy vékony, alakját megtartó zacskóban van, és 0 °C-os marad, amíg az utolsó jég el nem olvad. Ezért minden órában ugyanannyi hő jut be.",
+        "left": "A jégnek az a hányada, amely t idő után még megvan.",
+        "sources": "A pehely értéke olyan mérésekből való, amelyekről a Leedsi Egyetem egy 2015-ös doktori dolgozata számol be: nedvesen 0,055 W/(m·K), 16,8 %-kal több, mint szárazon. Benne van minden, ami a tölteten átjut, a sugárzás is. Egy ugyanehhez a dolgozathoz mért 2 cm-es párnában a bőséges töltet 0,38 m²·K/W-ot tartott vissza; a modell 0,42-t ad.",
+        "left_out": "Kimaradt: ami a bőrről elpárolog, a szél és a nap, a kabát szövete, a rések a nyaknál és a szegélynél, a nedves pehely száradásához szükséges hő, és a levegőből a hideg zacskóra lecsapódó víz. Az oldal nem tanács arra, mit vegyünk fel hidegben."
+      },
+      "symbols": {
+        "R": "a pehely hőellenállása",
+        "d": "a töltet vastagsága",
+        "k": "a pehely hővezetési tényezője, szárazon 0,047, nedvesen 0,055",
+        "P": "az ember által másodpercenként leadott hő",
+        "A": "az ember bőre, 1,8 m²",
+        "TH": "a bőr hőmérséklete, 31,5 °C",
+        "TL": "a levegő hőmérséklete",
+        "RL": "a kinti nyugvó levegő hőellenállása, 0,12 m²·K/W",
+        "Tmin": "a leghidegebb levegő, amelyben az ember nem fázik",
+        "q": "a négyzetméterenként kijutó hő, 53,5 W/m²",
+        "PE": "a jég által másodpercenként felvett hő",
+        "r1": "a jégtömb sugara, 5,07 cm",
+        "r2": "a kabát külső sugara",
+        "ts": "idő, amíg minden jég elolvad",
+        "m": "a jég tömege, 0,5 kg",
+        "L": "a jég olvadáshője, 333 550 J/kg",
+        "x": "a jég megmaradt hányada",
+        "t": "a kezdet óta eltelt idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "downjacket": {
+          "loss": {
+            "title": "Fagyban 98,7 W jut ki",
+            "setting": "A levegő −10 °C, 3 cm száraz pehely.",
+            "reads": "Az ember által elveszített hő.",
+            "why": "A két egymás utáni réteget ellenőrzi a forrás képletével: a hőmérséklet-különbség a hőáram és az ellenállás szorzata."
+          },
+          "bare": {
+            "title": "Fél kilogramm jég kabát nélkül: 8,61 h",
+            "setting": "A levegő 20 °C, nincs kabát.",
+            "reads": "Mennyi ideig tart ki a jég.",
+            "why": "Az olvadáshőt és a jégtömb felületét ellenőrzi, mielőtt pehely kerül rá."
+          },
+          "wrapped": {
+            "title": "Ugyanaz a jég kabátban: 32,1 h",
+            "setting": "A levegő 20 °C, 3 cm száraz pehely.",
+            "reads": "Mennyi ideig tart ki a jég a kabátban.",
+            "why": "A gömbhéjat ellenőrzi, amely a jégnél a sík réteg helyére lép.",
+            "step": "A héj ellenállása (1/r₁ − 1/r₂)/(4π·k), a kinti levegőé 0,12/(4π·r₂²). Összeadva, 20 °C különbséggel 1,44 W-ot adnak; 166 775 J így 32,1 h alatt érkezik meg."
+          },
+          "comfort": {
+            "title": "Öltönyben 17,5 °C-ig nem fázik",
+            "setting": "A levegő 17,5 °C, 0,73 cm pehely, vagyis 1 clo.",
+            "reads": "A leghidegebb levegő, amelyben az ember nem fázik.",
+            "why": "Az embert ellenőrzi hőháztartásának egy közzétett modelljével. Ott kicsit több hőt termel, és a bőréről víz is párolog; az oldal 16,8 °C-ot kap.",
+            "step": "A forrás 1 clo ruházattal számol, és 17,5 és 24,0 °C között találja kellemesnek. Az alsó széléhez ugyanaz a bőrhőmérséklet tartozik, mint itt, 31,5 °C."
+          },
+          "square": {
+            "title": "Egy megmért pehelypárna: 0,38 m²·K/W",
+            "setting": "2 cm száraz pehely.",
+            "reads": "Amennyit a pehely visszatart: a csempén álló szigetelés szorozva 0,155-tel.",
+            "why": "A pehely értékét ellenőrzi egy második méréssel. Az éppen telitől a duzzadásig töltött párnák 0,25 és 0,49 között voltak, ezért tág a tűrés.",
+            "step": "A párna válaszfalai 2 cm magasak voltak, és majdnem kétszer annyi pehely volt benne, mint amennyi lazán belefér. 0,46 m²·K/W-ot mértek, az üres huzaton 0,08-at. A különbség az, amit a pehely hozzáad."
+          },
+          "wet": {
+            "title": "Nedvesen a kabát csak 19,2 °C-ig elég",
+            "setting": "3 cm pehely, nedvesen.",
+            "reads": "A leghidegebb levegő, amelyben az ember nem fázik.",
+            "why": "Azt ellenőrzi, mit tesz a nedvesség: kisebb vastagság és kicsit nagyobb hővezetés.",
+            "step": "A 3 cm-ből az ötöde marad, 6 mm. Osztva 0,055 W/(m·K)-nel ez 0,109 m²·K/W, a kinti levegővel 0,229. Szorozva 53,5 W/m²-rel 12,3 °C-kal kevesebb, mint a bőré."
+          }
+        }
+      },
+      "symbols": {
+        "downjacket_R": "a pehely hőellenállása",
+        "downjacket_d": "a töltet vastagsága",
+        "downjacket_k": "a pehely hővezetési tényezője, szárazon 0,047, nedvesen 0,055",
+        "downjacket_P": "az ember által másodpercenként leadott hő",
+        "downjacket_A": "az ember bőre, 1,8 m²",
+        "downjacket_TH": "a bőr hőmérséklete, 31,5 °C",
+        "downjacket_TL": "a levegő hőmérséklete",
+        "downjacket_RL": "a kinti nyugvó levegő hőellenállása, 0,12 m²·K/W",
+        "downjacket_Tmin": "a leghidegebb levegő, amelyben az ember nem fázik",
+        "downjacket_q": "a négyzetméterenként kijutó hő, 53,5 W/m²",
+        "downjacket_PE": "a jég által másodpercenként felvett hő",
+        "downjacket_r1": "a jégtömb sugara, 5,07 cm",
+        "downjacket_r2": "a kabát külső sugara",
+        "downjacket_ts": "idő, amíg minden jég elolvad",
+        "downjacket_m": "a jég tömege, 0,5 kg",
+        "downjacket_L": "a jég olvadáshője, 333 550 J/kg",
+        "downjacket_kn": "a nedves pehely hővezetési tényezője, 0,055"
+      }
+    }
+  }
+}

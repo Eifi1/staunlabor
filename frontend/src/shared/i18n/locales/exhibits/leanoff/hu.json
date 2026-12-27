@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "leanoff": {
+      "at": {
+        "bend": "A versenypályán a motoros a kanyar előtt lecsúszik az ülésről, és befelé, a gép mellé lóg, amíg a térde az aszfaltot nem súrolja. Úgy fest, mintha még lejjebb akarná húzni a motort. Éppen fordítva van.",
+        "here": "Itt egy motor megy végig egy jobbkanyaron, hátulról nézve. Ön elmozdítja a motorost az ülésről: befelé, kifelé vagy sehogy. A sebesség és a kanyar ugyanaz marad. Figyelje, mit csinál a motor."
+      },
+      "view_bend": "Motor és motoros hátulról egy jobbkanyarban",
+      "view_chart": "A dőlés a sebesség szerint",
+      "view_trick": "Három motoros ugyanabban a kanyarban, mindegyik másként ül",
+      "legend": {
+        "bike": "Motor: {{deg}}°",
+        "inline": "Motor, a motoros egy vonalban: {{deg}}°",
+        "line": "A gumitól a tömegközéppontig: {{deg}}°"
+      },
+      "play": {
+        "title": "Bedőlni a kanyarba",
+        "hint": "Válassza ki, hogyan üljön a motoros. A sebességet, a kanyart és a gumikat a csúszkákkal állíthatja.",
+        "seat": "Így ül a motoros",
+        "seats": {
+          "outside": "kívül",
+          "inline": "egy vonalban",
+          "inside": "belül"
+        },
+        "caption": "A dőlés és a gumi méretarányos, a test és a gép egyszerűsített. A pont a közös tömegközéppont. A térd úgy van rajzolva, hogy soha ne kerüljön az út alá. Ha a kanyar több tapadást kíván, mint amennyi a gumikban van, a kép a lehető legnagyobb sebességnél megáll.",
+        "shift": "A motoros befelé",
+        "shift_hint": "Ennyire van a motoros tömegközéppontja a motor középsíkja mellett. A mínusz azt jelenti: kifelé, a kanyar külső oldala felé.",
+        "speed": "Sebesség",
+        "speed_hint": "Egyenletes az egész kanyarban, gyorsítás és fékezés nélkül.",
+        "radius": "A kanyar sugara",
+        "radius_hint": "A szűk kanyarnak kicsi a sugara.",
+        "tyre": "A gumik szélessége",
+        "tyre_hint": "Az első és a hátsó átlaga. A nulla egy elképzelt, vonalvékony gumi.",
+        "height": "A tömegközéppont magassága",
+        "height_hint": "A motoré és a motorosé együtt, az út fölött, álló helyzetű motornál.",
+        "lean": "A motor dőlése",
+        "inline_lean": "Ha a motoros egy vonalban ül",
+        "faster": "Sebesség az „egy vonalban” dőlésénél",
+        "faster_note": "a gumik többet nem tartanak",
+        "grip": "Szükséges tapadás",
+        "grip_note": "a modell legfeljebb 1,2-t ad",
+        "hold": "Legfeljebb ebben a kanyarban",
+        "status": {
+          "slides": "Ez a kanyar {{needs}} tapadást kíván, a gumik legfeljebb {{grip}} értéket adnak. {{kmh}} km/h fölé itt nem lehet menni, bárhogyan ül is a motoros.",
+          "inline": "A motoros egy vonalban ül a motorral. A gép dőlése {{lean}}°, a széles gumik miatt {{added}}°-kal több, mint a gumitól a tömegközéppontig húzott vonalé.",
+          "even": "A motoros egy vonalban ül a motorral, és a gép annyira dől, mint a gumitól a tömegközéppontig húzott vonal: {{lean}}°.",
+          "inside": "A motoros belül lóg. A motor dőlése csak {{lean}}° a {{inline}}° helyett, vagyis {{apart}}°-kal kevesebb.",
+          "outside": "A motoros kívül marad. A motornak {{lean}}°-ot kell dőlnie {{inline}}° helyett, vagyis {{apart}}°-kal többet.",
+          "away": "Ilyen lassan a kanyar alig kíván dőlést. A motoros belül lóg, a motor pedig ellensúlyként {{lean}}°-ot dől kifelé."
+        }
+      },
+      "chart": {
+        "axis": "sebesség, km/h",
+        "limit": "tapadás {{grip}}: vége",
+        "caption": "A színek a fenti képével egyeznek, a pont az Ön motorja. A vízszintes vonás azt mutatja, hogyan változik a sebesség azonos dőlésnél."
+      },
+      "model": {
+        "answer": "A versenyzők azért lógnak befelé, hogy a motornak kevésbé kelljen dőlnie. Így a lábtartók és az idom később érnek le, vagy azonos dőléssel gyorsabban mennek. Maga a kanyar ettől nem lesz könnyebb: amit megkíván, csak a sebességtől és a sugártól függ.",
+        "line": "A kanyarban a súly és a centrifugális erő együtt ferdén húz, lefelé és kifelé. Senki sem borul fel, ha ez a húzás a közös tömegközéppontból pontosan oda mutat, ahol a gumi az utat éri. Hogy mennyire ferde ez a vonal, azt a sebesség és a sugár mondja meg; a tömeg kiesik.",
+        "grip": "Ugyanez a szám a tapadás, amelyre a gumiknak szükségük van: oldalerő osztva a terheléssel. Száraz aszfalton motorgumikra legfeljebb 1,2 körüli csúcsértékeket mértek. Így a modellben minden vonal 50,2°-nál véget ér. Azon, hogyan ül a motoros, ez nem múlik.",
+        "tyre_intro": "Most a guminak szélessége is van. Megdőlve már nem a közepén áll, hanem az oldalán, kicsit beljebb. Hogy a vonal oda érkezzen, a motornak jobban kell dőlnie nála:",
+        "tyre": "Minél szélesebb a gumi és minél mélyebben van a tömegközéppont, annál több jön hozzá. A gumi keresztmetszete itt kör.",
+        "body_intro": "A modellben a motoros az egész tömeg harmada. Ha oldalra mozdul, a közös tömegközéppont harmadannyit mozdul vele. Ekkor a motor középsíkja mellé kerül, és a gép egyenesebben állhat:",
+        "body": "A második rész megint a gumi, a harmadik a test. Egymás ellen hatnak.",
+        "numbers": "90 km/h-nál és 70 m sugárnál a vonal 42,3°-ot dől. A 16 cm széles gumik nagyjából 6°-ot tesznek hozzá: 48,3°. Ha a motoros 15 cm-rel belül lóg, jó 5° elmegy belőle: 42,7°. Ha 10 cm-rel kívül marad, és maga alatt nyomja be a gépet a kanyarba, annak 51,9° kell. Vagy megtartja a 48,3°-ot, és kilógva 98 km/h-val megy; de akkor a gumiknak 1,08-at kell tartaniuk 0,91 helyett.",
+        "racing": "A kilógás a széles gumikkal vált szokásossá: a Wikipédia szerint az 1970-es években szélesedtek ki, és ez megváltoztatta a kanyartechnikát. Egyesek, például John Surtees, már az 1950-es években is kilógtak. Ma a MotoGP gépei a sorozat saját adata szerint akár 65°-ot is dőlnek. Ehhez olyan versenygumi kell, amely jobban tapad az itteni 1,2-nél: már egy 60°-os vonal is 1,7-et kíván.",
+        "real": "Egy parkolóban végzett kísérletekben két motor szinte mindig jobban dőlt, mint amit az egyszerű képlet mond. A gumik szélessége ennek egy részét magyarázta, nem az egészet, és az értékek erősen szórtak. A kilógó motorosra nem találtunk mérést. A TU Delft egyik diplomamunkája egy részletesebb modellből nagyjából 1°-ot ad 5 cm-re, a tömegek megadása nélkül; itt ez 1,8°. És ez modell, nem vezetési útmutató.",
+        "countersteer": "Hogyan dől be egyáltalán a motor:",
+        "wheelie": "Mit csinál a tömegközéppont, ha gázt adunk:"
+      },
+      "computed": {
+        "backwards": "Mind zárt képlet; semmit sem számolunk lépésenként. Az azonos dőléshez tartozó sebességnél a számítás visszafelé megy: a motor megtartja azt a dőlést, amelye egy vonalban ülő motorossal van, a motoros oldalra mozdul, és a tömegközéppont új helye megmondja, milyen sebesség illik hozzá.",
+        "reads": "Az x azt mondja meg, mennyire van belül a tömegközéppont, az y azt, milyen magasan, mindkettő a gumi érintkezési pontjától nézve. Ha beljebb és lejjebb van, nagyobb sebesség illik hozzá. A legtöbb az a sebesség, amelyet a tapadás megenged.",
+        "assumed": "A motor és a motoros együtt 240 kg, mint a Berkeley Egyetem egyik versenymodelljében. Feltevés a motoros 80 kg-ja felszereléssel, a tömegközéppont 0,6 m-es magassága az út fölött és a gumik 16 cm-es szélessége. Abban a modellben a közös tömegközéppont legfeljebb 5 cm-t mozdul oldalra; ez itt a motorosnál 15 cm.",
+        "left_out": "Nem számoltuk: a kerekek pörgettyűerőit, amelyek kicsivel több dőlést kívánnak; hogy a test kilógáskor lejjebb is kerül; a gumik valódi alakját és azt, hogy engednek; az első és a hátsó közti különbséget; a rugózást, a levegőt és a döntött kanyarokat; és azt, hogy a motor részei leérnek az útra."
+      },
+      "sweet": {
+        "trick": "A kanyar nem azt írja elő, mennyire dől a motor. Csak azt írja elő, hol van a közös tömegközéppont: a vonalon. Hogy a motor és az ember ott hogyan osztozik, az szabad. Ha a test befelé megy, a gép feljebb jön.",
+        "outside": "kívül",
+        "inline": "egy vonalban",
+        "inside": "belül",
+        "caption": "Ugyanaz a kanyar, ugyanaz a sebesség, ugyanaz a vonal: 90 km/h, 70 m sugár. Alatta a motor dőlése.",
+        "not_grip": "A kilógás ebben a modellben nem ad több tapadást. A gumiknak oldalra pontosan ugyanannyit kell tartaniuk."
+      },
+      "symbols": {
+        "phi": "a gumitól a közös tömegközéppontig húzott vonal dőlése a függőlegeshez képest",
+        "mu0": "a motor dőlése, ha a motoros egy vonalban ül",
+        "mu": "a motor dőlése",
+        "t": "a gumi szélességének fele",
+        "h": "a közös tömegközéppont magassága egyenesen álló motornál",
+        "rho": "a tömegközéppont távolsága a gumi keresztmetszetének közepétől",
+        "d": "a közös tömegközéppont távolsága a motor középsíkjától",
+        "s": "a motoros elmozdulása befelé",
+        "x": "a tömegközéppont befelé, az érintkezési ponttól",
+        "y": "a tömegközéppont magassága az út fölött",
+        "v": "sebesség",
+        "g": "nehézségi gyorsulás, 9,81",
+        "r": "a kanyar sugara"
+      }
+    },
+    "checks": {
+      "cases": {
+        "leanoff": {
+          "lean": {
+            "title": "Az egyszerű kanyar",
+            "setting": "10 m/s, 10 m sugár, szélesség nélküli gumi, a motoros egy vonalban.",
+            "reads": "A forrás 45,6°-ot ad.",
+            "why": "A vonal dőlését ellenőrzi."
+          },
+          "wide_tyre": {
+            "title": "Egy 12 hüvelykes gumi",
+            "setting": "Tömegközéppont 26 hüvelyken, a vonal 25°-ot dől, a motoros egy vonalban.",
+            "reads": "A forrás 7,28°-kal többet ad.",
+            "why": "Azt ellenőrzi, mit tesz a széles gumi."
+          },
+          "narrow_tyre": {
+            "title": "Egy 6 hüvelykes gumi",
+            "setting": "Mint az előbb, feleolyan széles gumikkal.",
+            "reads": "A forrás 3,16°-kal többet ad.",
+            "why": "Azt ellenőrzi, hogy a szélesség nem egyszerűen arányosan hat."
+          },
+          "grip": {
+            "title": "Ahol a gumik elengednek",
+            "setting": "Tapadás 1,2, sík kanyar 250 láb sugárral, ez 76,2 m.",
+            "reads": "A forrás óránként 67 mérföldet ad, vagyis 107,8 km/h-t.",
+            "why": "A kanyarban elérhető legnagyobb sebességet ellenőrzi."
+          },
+          "hang": {
+            "title": "A kilógó motoros",
+            "setting": "90 km/h, 70 m sugár, 16 cm-es gumik, a motoros 15 cm-rel belül.",
+            "reads": "Kézzel kiszámolva: 42,74°.",
+            "why": "A dőlést ellenőrzi, amikor a motoros az ülés mellett van.",
+            "step": "A motor és a motoros két tömegként áll az érintkezési ponton: 160 kg 0,5 m magasan, 80 kg 0,8 m magasan. A dőlést felezéssel keressük, amíg a súlyok ugyanolyan erősen forgatnak befelé, mint a centrifugális erők kifelé."
+          },
+          "faster": {
+            "title": "Gyorsabban azonos dőléssel",
+            "setting": "Ugyanaz a kanyar. A motor úgy dől, mint egy vonalban ülő motorossal, ő azonban 15 cm-rel belül lóg.",
+            "reads": "Kézzel kiszámolva: 98,2 km/h.",
+            "why": "A visszafelé menő számítást ellenőrzi.",
+            "step": "Megint két tömeggel: a kilógás nélküli dőlést felezéssel keressük meg és rögzítjük, majd ugyanígy azt a sebességet, amelynél a forgatóhatások a kilógó motorossal kiejtik egymást."
+          }
+        }
+      },
+      "symbols": {
+        "leanoff_mu": "a motor dőlése",
+        "leanoff_phi": "a gumitól a közös tömegközéppontig húzott vonal dőlése a függőlegeshez képest",
+        "leanoff_v": "sebesség",
+        "leanoff_r": "a kanyar sugara",
+        "leanoff_g": "nehézségi gyorsulás, 9,81",
+        "leanoff_t": "a gumi szélességének fele",
+        "leanoff_h": "a közös tömegközéppont magassága egyenesen álló motornál",
+        "leanoff_M": "a motor és a motoros tömege",
+        "leanoff_x": "mennyire van belül a motor és a motoros tömegközéppontja az érintkezési ponttól",
+        "leanoff_y": "milyen magasan van az út fölött"
+      }
+    }
+  }
+}

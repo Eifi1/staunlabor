@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "sunsync": {
+      "at": {
+        "globe": "Ponga alrededor de un globo terráqueo un aro que pase por los dos polos y llévelos en círculo alrededor de una lámpara, sin girar el aro. Al principio apunta a la lámpara. Un cuarto de vuelta después está de través, sobre la tarde y la mañana.",
+        "satellite": "A la órbita de un satélite le pasaría lo mismo si la Tierra fuera una esfera exacta: mantendría su dirección respecto a las estrellas y el satélite pasaría cada día a otra hora. Sin embargo, muchos satélites que fotografían la Tierra pasan siempre a la misma hora local. Aquí puede probar cómo se consigue. Todo está calculado, no medido."
+      },
+      "view_scene": "A la izquierda la Tierra en su camino alrededor del Sol con la órbita del satélite; a la derecha la Tierra vista desde arriba con la órbita como aguja de reloj",
+      "view_lap": "Gráfico: la hora local bajo el satélite durante una vuelta, según la latitud",
+      "view_tilt": "Gráfico: la inclinación con la que la hora se mantiene, según la altura de la órbita",
+      "drawing": {
+        "sun": "Sol",
+        "day": "Día {{day}}",
+        "equator": "En el ecuador: {{time}}"
+      },
+      "chart": {
+        "latitude": "latitud",
+        "local": "hora local (h)",
+        "lap_caption": "Una vuelta: qué hora local es bajo el satélite. En gris, la noche tal como queda en el equinoccio. La línea discontinua es su latitud; los puntos son los dos pasos.",
+        "tilt": "inclinación respecto al ecuador",
+        "height": "altura sobre el suelo (km)",
+        "end": "fin a {{km}} km",
+        "tilt_caption": "Con esta inclinación la hora no cambia en el modelo. 90° significa justo sobre los polos. Cuanto más alta la órbita, menos actúa el abultamiento y más tiene que inclinarse. El punto es Sentinel-2 con su inclinación real."
+      },
+      "play": {
+        "title": "Inclinar la órbita",
+        "hint": "Deje pasar un año. Justo sobre los polos, el satélite pasa cada día un poco antes. Busque la inclinación con la que la hora no cambia.",
+        "caption": "A la izquierda el año, con los meses pasados en pálido. A la derecha la Tierra desde el norte, el Sol siempre a la izquierda, alrededor la hora local. El punto grueso muestra dónde cruza la órbita el ecuador hacia el sur; el anillo de fuera, dónde lo hacía el primer día. Pasan 15 días en un segundo; el satélite está dibujado demasiado lento.",
+        "tilt": "Inclinación",
+        "tilt_hint": "Respecto al ecuador. 0° está en el ecuador, 90° pasa justo sobre los polos. Más allá, el satélite vuela en contra del giro de la Tierra.",
+        "height": "Altura",
+        "height_hint": "Sobre el ecuador. Cuanto más alto, más dura una vuelta y menos nota la órbita el abultamiento de la Tierra.",
+        "hour": "Hora del primer día",
+        "hour_hint": "Hora local a la que el satélite cruza el ecuador hacia el sur. 10,5 h significa 10:30.",
+        "day": "Días desde el inicio",
+        "latitude": "Su latitud",
+        "latitude_hint": "Al norte del ecuador positiva, al sur negativa. El paralelo 47 pasa por el centro de Suiza.",
+        "orbit": "Órbita",
+        "orbits": {
+          "polar": "Sobre los polos",
+          "sentinel": "Sentinel-2",
+          "station": "Estación espacial"
+        },
+        "fit": "Ajustar inclinación",
+        "lat_n": "{{n}}° norte",
+        "lat_s": "{{n}}° sur",
+        "lat_0": "{{n}}° (ecuador)",
+        "place_line": "A {{place}} pasa hacia el sur a las {{south}} hora local y hacia el norte a las {{north}}.",
+        "place_none": "Esta órbita nunca cruza {{place}}.",
+        "node_tile": "La órbita gira al día",
+        "slip_tile": "La hora se desplaza al día",
+        "year_tile": "… y al año",
+        "sync_tile": "Inclinación adecuada",
+        "lap_tile": "Una vuelta",
+        "laps_tile": "Vueltas al día",
+        "status": {
+          "exact": "La hora se mantiene: en este modelo el satélite pasa todo el año a la misma hora local.",
+          "kept": "La hora casi se mantiene: en este modelo solo se desplaza {{min}} minutos en un año.",
+          "early_round": "Cada día el satélite pasa {{min}} minutos antes. Tras {{days}} días ha dado una vuelta entera al reloj.",
+          "late_round": "Cada día el satélite pasa {{min}} minutos después. Tras {{days}} días ha dado una vuelta entera al reloj.",
+          "early": "Cada día el satélite pasa {{min}} minutos antes; en un año son {{hours}} horas.",
+          "late": "Cada día el satélite pasa {{min}} minutos después; en un año son {{hours}} horas.",
+          "none": "A esta altura ninguna inclinación mantiene la hora en el modelo.",
+          "flat": "Esta órbita está en el ecuador. El satélite nunca lo cruza, así que no hay hora que pueda mantenerse."
+        }
+      },
+      "model": {
+        "intro": "La hora local es el ángulo respecto al Sol: 15° son una hora. Como la Tierra gira alrededor del Sol, este da en un año una vuelta ante las estrellas, algo menos de un grado al día. Una órbita que mantiene su dirección respecto a las estrellas se retrasa cada día ese grado. Para que la hora se mantenga, la órbita tiene que girar también.",
+        "turns": "Así de rápido hace girar la órbita el abultamiento de la Tierra. Cuanto más cerca y más próxima al ecuador, más rápido; justo sobre los polos, nada.",
+        "sides": "El signo importa. Si el satélite vuela en el sentido del giro terrestre, la órbita gira hacia el oeste, en la dirección equivocada. Solo por encima de 90° gira hacia el este, tras el Sol.",
+        "sync": "Con esta inclinación la órbita gira tan rápido como avanza el Sol.",
+        "numbers": "A 600 km de altura son 97,8°, a 800 km 98,6°. Más arriba el abultamiento actúa menos y la órbita tiene que inclinarse más. A 5974 km estaría en el ecuador, a 180°. Más arriba, en este modelo ninguna órbita circular sigue el paso.",
+        "slip": "Así se desplaza la hora del paso por el ecuador. Si la órbita no gira, el satélite pasa cada día 3,9 minutos antes, 2 horas en un mes, 24 en un año.",
+        "along": "Inclinada significa también que, por el camino, el satélite cruza otros meridianos. Este es el ángulo entre un lugar y el punto donde el satélite cruza el ecuador.",
+        "places": "Por eso las diez y media valen solo en el ecuador. Sobre el paralelo 47, con la inclinación adecuada, son las 11:07 y, de noche, camino del norte, las 21:53. Pero también estas horas se mantienen todo el año. Cada latitud tiene las suyas.",
+        "real": "Un satélite real necesita más que esta inclinación. Incluso allí arriba el aire lo frena un poco, la Luna y el Sol tiran de él, y la Tierra no es irregular solo en el ecuador. Por eso estos satélites tienen propulsores para corregir su órbita. Sentinel-2 vuela a 98,62°; en este modelo serían 98,54°.",
+        "gyroscope": "Por qué algo que gira se desvía de lado en vez de volcar:",
+        "analemma": "Se trata de la hora de un reloj regular. Un reloj de sol a veces adelanta y a veces atrasa:",
+        "geostation": "Un satélite que no pasa a la misma hora, sino que nunca se va:"
+      },
+      "symbols": {
+        "node": "rapidez con que el plano de la órbita gira en torno al eje terrestre, positiva hacia el este",
+        "J2": "medida del abultamiento de la Tierra, 0,00108",
+        "R": "radio de la Tierra en el ecuador",
+        "a": "radio de la órbita, desde el centro de la Tierra",
+        "n": "velocidad angular del satélite",
+        "i": "inclinación de la órbita respecto al ecuador",
+        "i_sun": "inclinación con la que la hora se mantiene",
+        "t": "hora local al cruzar el ecuador hacia el sur",
+        "t0": "la misma hora el primer día",
+        "sun": "rapidez del Sol ante las estrellas, 0,9856° al día",
+        "d": "días desde el inicio",
+        "Delta": "ángulo entre los meridianos del lugar y del cruce, positivo hacia el este; 15° son una hora",
+        "phi": "latitud del lugar, positiva hacia el norte",
+        "mu": "atracción de la Tierra: constante de gravitación por masa",
+        "h": "altura sobre el ecuador"
+      },
+      "computed": {
+        "closed": "Aquí no se sigue ninguna órbita paso a paso. La fórmula de arriba ya da la media de una vuelta: en una parte de la vuelta el abultamiento hace girar más la órbita y en otra nada. De la altura y la inclinación sale la rapidez de la órbita, y de ella la hora de cada día.",
+        "lap": "La velocidad del satélite sale de la altura. A 786 km una vuelta dura 100,6 minutos, es decir, 14,3 vueltas al día.",
+        "left_out": "Se omiten: el freno del aire, la atracción de la Luna y el Sol, las irregularidades más finas de la Tierra y las órbitas que no son círculos. Como prueba se calculó paso a paso la atracción de la Tierra achatada en tres órbitas durante 15 vueltas: la fórmula se desvía menos de medio por ciento."
+      },
+      "sweet": {
+        "why": "El truco es poner la órbita torcida a propósito. La Tierra es más gruesa en el ecuador, y ese abultamiento tira del satélite un poco hacia el ecuador a ambos lados. Un disco en reposo volcaría así hacia el ecuador. El satélite que gira se comporta como un giroscopio: su órbita mantiene la inclinación y, en cambio, gira lentamente en torno al eje de la Tierra.",
+        "tilt": "Hace falta un giro al año, algo menos de un grado al día. A 786 km basta en el modelo una órbita inclinada 8,5° más allá de los polos. El satélite no gasta combustible en ello: el giro lo hace la Tierra. Pero tiene que ser exacto: un grado de error desplaza la hora 2,8 horas en un año.",
+        "light": "Merece la pena porque así la luz cae de forma parecida en todas las imágenes de un lugar; solo la estación del año la cambia. Sentinel-2 vuela a las 10:30 porque entonces el Sol ya está bastante alto y a menudo aún hay pocas nubes. Otros satélites siguen el crepúsculo y casi siempre tienen sol en sus células solares. Una estación espacial a 400 km, inclinada 51,6°, no respeta ningún reloj: pasa cada día 24 minutos antes y completa la vuelta en 60 días.",
+        "earthbulge": "De dónde viene el abultamiento de la Tierra:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunsync_i": "inclinación de la órbita respecto al ecuador",
+        "sunsync_a": "radio de la órbita, desde el centro de la Tierra",
+        "sunsync_R": "radio de la Tierra en el ecuador",
+        "sunsync_n": "velocidad angular del satélite",
+        "sunsync_J2": "medida del abultamiento de la Tierra, 0,00108",
+        "sunsync_mu": "atracción de la Tierra: constante de gravitación por masa",
+        "sunsync_T": "duración de una vuelta",
+        "sunsync_node": "rapidez con que el plano de la órbita gira en torno al eje terrestre, positiva hacia el este",
+        "sunsync_sun": "rapidez del Sol ante las estrellas, 0,9856° al día",
+        "sunsync_Delta": "ángulo entre los meridianos del lugar y del cruce, positivo hacia el este; 15° son una hora",
+        "sunsync_t": "hora local al cruzar el ecuador hacia el sur"
+      },
+      "cases": {
+        "sunsync": {
+          "sentinel": {
+            "title": "La inclinación de Sentinel-2",
+            "setting": "Altura 786 km, inclinación 98,62°, inicio a las 10:30.",
+            "reads": "Copernicus indica 98,62° para el satélite. La fórmula de la página da 98,54° para su altura.",
+            "why": "Compara el modelo con un satélite real. El modelo solo conoce el abultamiento de la Tierra, no sus irregularidades más finas; por eso se admite un 0,2 %."
+          },
+          "wikipedia": {
+            "title": "El ejemplo de Wikipedia",
+            "setting": "Altura 822 km, es decir, 7200 km desde el centro de la Tierra.",
+            "reads": "Con un radio de 7200 km, una inclinación de 98,7° mantiene la hora.",
+            "why": "Compara la fórmula de la inclinación adecuada con un cálculo ajeno."
+          },
+          "lap": {
+            "title": "Catorce vueltas al día",
+            "setting": "Altura 894 km, inclinación 99°.",
+            "reads": "Una tabla del Jet Propulsion Laboratory da para 893,79 km una vuelta de 6171,43 s.",
+            "why": "De la velocidad del satélite depende lo rápido que gira la órbita. Aquí se comprueba por separado."
+          },
+          "westward": {
+            "title": "La dirección equivocada",
+            "setting": "Altura 800 km, inclinación 56°.",
+            "reads": "Wikipedia, «Nodal precession»: la órbita gira 3,683° al día hacia el oeste.",
+            "why": "Comprueba la rapidez y el signo en una órbita que vuela con la Tierra. La fuente redondea por el camino."
+          },
+          "limit": {
+            "title": "Más arriba no se puede",
+            "setting": "Altura 5974 km, inclinación 179°.",
+            "reads": "A partir de 12 352 km del centro de la Tierra ninguna órbita circular mantiene la hora.",
+            "why": "Comprueba el final de la curva, donde ni la mejor inclinación basta."
+          },
+          "latitude": {
+            "title": "La hora sobre el paralelo 47",
+            "setting": "Altura 786 km, inclinación 98,62°, inicio a las 10:30, latitud 47.",
+            "reads": "Camino del sur son allí las 11,12 h, es decir, las 11:07.",
+            "why": "La página sigue al satélite en su círculo. Aquí el triángulo sobre la esfera llega al mismo resultado.",
+            "step": "La órbita, el ecuador y el meridiano del lugar forman un triángulo rectángulo sobre la esfera. Con tan a = tan A · sen b, a = 47° y A = 180° − 98,62° = 81,38°, sen b = 0,1626 y b = 9,36°. A 15° por hora son 0,62 h después de las diez y media."
+          }
+        }
+      }
+    }
+  }
+}

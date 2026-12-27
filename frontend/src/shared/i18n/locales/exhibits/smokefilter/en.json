@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "smokefilter": {
+      "at": {
+        "lane": "The waste gas of a coal power station flows between two long metal plates. Thin wires hang in the middle, and at the end stands the chimney. The high voltage is still switched off, and thick smoke is rising.",
+        "play": "Switch on the high voltage and watch the chimney. Then make the grains of smoke smaller and smaller. Which ones get through most easily?"
+      },
+      "view_lane": "From above, a lane between two metal plates with wires in the middle and grains of smoke drifting through; to the right, from the side, a chimney with smoke rising from it",
+      "view_left": "The smoke still in the gas, metre by metre: with the voltage on it falls steeply at first, then ever more gently",
+      "view_size": "Two curves over the size of the grains: most gets through at about 0.3 micrometres, less with smaller and larger grains; with plates twice as long, much less",
+      "drawn": {
+        "out": "Goes out: {{share}}% of the smoke",
+        "out_least": "Goes out: under 0.1% of the smoke",
+        "wires": "wires: {{kv}} kV",
+        "wires_off": "wires: switched off",
+        "plates": "plates: {{metres}} m long, earthed"
+      },
+      "chart": {
+        "metres": "way between the plates, m",
+        "left": "still in the gas, %",
+        "left_caption": "Each further metre takes nearly the same share of what is still there. So the curve gets flatter and flatter and never reaches zero.",
+        "size": "size of the grains, µm",
+        "through": "gets through, %",
+        "short": "8 m of plates",
+        "long": "16 m of plates",
+        "size_caption": "Worked out for 30 kV and 1 m per second. From left to right the grain gets a hundred times larger."
+      },
+      "play": {
+        "title": "Switch on the filter",
+        "hint": "After switching it takes a few seconds until the old smoke is through.",
+        "caption": "You see the lane from above and the chimney from the side. How many grains stay on the plates, and where, is computed. Their zigzag, their pace and their size are only drawn.",
+        "power": "High voltage",
+        "power_off": "Off",
+        "power_on": "On",
+        "grain": "Size of the grains",
+        "grain_hint": "1 µm is a thousandth of a millimetre. Here all grains are the same size; real smoke is mixed.",
+        "voltage": "Voltage of the wires",
+        "voltage_hint": "According to the US Environmental Protection Agency (EPA), such filters work at 20 to 100 kV, generally just below the voltage at which sparks jump.",
+        "plates": "Length of the plates",
+        "plates_hint": "One plate on the left, one on the right, each 11.4 cm from the wires.",
+        "speed": "Speed of the gas",
+        "speed_hint": "For fly ash the EPA gives about 1.5 m per second at most; faster gas tears the dust off the plates again. This model does not count that.",
+        "escaped_tile": "Goes out of the chimney",
+        "charges_tile": "Charges on one grain",
+        "drift_tile": "Speed towards the plate, at the end",
+        "seconds_tile": "Time between the plates",
+        "worst_tile": "Hardest to catch",
+        "worst_escaped_tile": "Of these, go out",
+        "no_ions": "only while the filter works",
+        "status": {
+          "off": "The filter is switched off: all the smoke goes out of the chimney.",
+          "weak": "Too little voltage: below {{kv}} kV the wires give off no ions in this model, and all the smoke goes out.",
+          "sparks": "Too much voltage: above {{kv}} kV sparks jump to the plates. In this model the filter then catches nothing any more.",
+          "clean": "In this model less than 0.1% of the smoke goes out of the chimney.",
+          "works": "In this model {{caught}}% of the smoke stays on the plates, and {{escaped}}% goes out of the chimney."
+        }
+      },
+      "model": {
+        "intro": "How does a coal power station hold back its smoke? Not with a sieve: it charges the smoke electrically and pulls it out of the gas. At the thin wires the electric field is so strong that ions, that is charged particles, are formed there. They travel to the plates and on the way stick to the grains of smoke.",
+        "to_ionwind": "Such ions also push the air along:",
+        "charge": "A grain is charged in two ways. The first part: the field drives ions onto the grain until its own charge repels them. That grows with its surface. The second part: ions hit the grain by chance, because heat keeps them moving. That grows only with its diameter.",
+        "counts": "In 8 s at 30 kV a grain of 10 µm collects some 14,500 charges in the model, one of 0.1 µm only about 7.",
+        "to_smokealarm": "Here, too, smoke catches ions:",
+        "drift": "The field pulls at the charged grain, the gas holds it back. The two balance, and the grain moves towards the plate at a steady speed. Very small grains slip between the molecules of the gas and are held back less: at 0.1 µm that makes a factor of four.",
+        "to_millikan": "Charged droplets that float in a field:",
+        "deutsch": "The gas swirls and keeps mixing the smoke. So at every moment the plates take the same share of what is still there. This formula is named after Walter Deutsch, who derived it in 1922.",
+        "dust": "A layer of dust grows on the plates. From time to time it is knocked off and falls into a hopper. Part of it gets back into the gas, and some gas sneaks past the fields altogether. For fly ash the EPA reckons with 12 and 7% on average. A single field would then let at least 18% through, four in a row still 0.1%. Our model leaves both out.",
+        "soot": "The smoke here is fly ash, the ash of the coal. Soot is harder: it conducts well, gives up its charge at the plate at once and jumps back into the gas."
+      },
+      "computed": {
+        "ions": "The voltage gives the field, and the field the current of ions; the number with the fifth power is fitted to waste gas from power stations. The current gives the number of ions, and that the two times in which a grain is charged. The gas is at 149 °C.",
+        "way": "The charge grows on the way, and with it the speed towards the plate. So the speed is added up over time. That can be done without steps in between; shown here is the part for the charge from the field.",
+        "spark": "This rule of thumb from the EPA says when sparks jump: at a distance of 11.4 cm and 149 °C from 35 kV. The wires begin to work at 13.8 kV if they are 2.7 mm thick.",
+        "low": "The model catches small grains less well than the measured filter does, and the largest ones better, for it reckons without losses. For grains of 0.2 to 4.5 µm the report the formulas come from raises the speed towards the plate by a factor fitted to measurements. This page leaves it out.",
+        "left_out": "Also left out are the charge the smoke itself brings into the field, and layers of dust that conduct badly and spray back. Grains below 0.1 µm are missing: some of them get no charge at all."
+      },
+      "sweet": {
+        "share": "The first trick: the force pulls only at the smoke, not at the gas. With the values from the start and the voltage on, from the third metre on each metre takes some 40% of what is still there. After 8 m 2.2% is left, after 16 m still 0.03%.",
+        "size": "The second point is a surprise: the hardest to catch are the middling grains. Large ones carry a lot of charge. The smallest carry little, but slip easily through the gas. In between, at about 0.3 µm, they have neither: in the model 26% get through, at 0.1 µm 19%, at 3 µm only 2.2%.",
+        "measured": "It has been measured so, too. At the filter of a coal power station with as much plate for its gas, the catch was smallest at about 0.4 µm: some 91%. Our model gives 85% there, worked out just below the sparking voltage. By weight this hardly shows, for a grain ten times smaller weighs a thousand times less."
+      },
+      "symbols": {
+        "q": "charge of a grain",
+        "d": "diameter of a grain",
+        "E": "electric field: voltage over distance",
+        "t": "time between the plates",
+        "tau": "time until the field has charged the grain halfway",
+        "t0": "time after which the charge from chance hits grows only slowly",
+        "eps0": "electric constant",
+        "k": "Boltzmann constant",
+        "T": "temperature of the gas, counted from −273.15 °C",
+        "e": "charge of an electron",
+        "w": "speed of the grain towards the plate",
+        "Ep": "field at the plate: E over 1.75",
+        "C": "correction for small grains that slip between the molecules",
+        "eta": "viscosity of the gas",
+        "n": "smoke still in the gas",
+        "n0": "smoke at the start",
+        "A": "area of the plates",
+        "Q": "gas flowing through in a second",
+        "N": "number of ions in a cubic metre",
+        "j": "current of ions onto a square metre of plate",
+        "b": "speed of the ions for each unit of field",
+        "v": "speed of the ions from heat",
+        "s": "distance from the wire to the plate",
+        "Us": "voltage at which sparks jump"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokefilter": {
+          "spark": {
+            "title": "When do sparks jump?",
+            "setting": "Wires 11.4 cm from the plate, gas at 149 °C.",
+            "reads": "EPA, Air Pollution Control Cost Manual (2002): 35,000 V at 11.4 cm and 149 °C.",
+            "why": "Checks the highest voltage at which this filter works."
+          },
+          "onset": {
+            "title": "When do ions form?",
+            "setting": "A wire of 2.7 mm, 11.4 cm from the plate, gas at 149 °C.",
+            "reads": "EPA: the field needed at the wire and the voltage for it; 0.6 times that for wires in use. Report for California (1982): a wire of 2.7 mm.",
+            "why": "Checks the voltage below which nothing happens at all.",
+            "step": "The source gives the formulas but no example. Put in are the wire of a filter from the report and this page’s measures."
+          },
+          "charge": {
+            "title": "How many charges does a grain carry?",
+            "setting": "A grain of 0.3 µm, 8 s at 30 kV.",
+            "reads": "Report for California: the charge as the sum of two parts, which agrees fairly well with measurements. The EPA reckons the same way.",
+            "why": "Checks both ways of charging together, at a size at which both count.",
+            "step": "The report’s equation also has how strongly the grain responds to a field. Here, as with the EPA, it counts as conducting; that factor is then 3."
+          },
+          "steps": {
+            "title": "The way in small steps",
+            "setting": "Grains of 3 µm, 30 kV, 8 m of plates, 1 m per second.",
+            "reads": "Report for California: Deutsch’s law, for each step in time with the charge the grain has by then.",
+            "why": "Checks the formula that does without steps.",
+            "step": "The 8 s are cut into 20,000 steps. In each the grain moves at the speed it has in the middle of the step."
+          },
+          "hardest": {
+            "title": "Hardest to catch",
+            "setting": "30 kV, 8 m of plates, 1 m per second.",
+            "reads": "EPA: the speed towards the plate is usually smallest at about 0.5 µm. Report for California: the catch is smallest between 0.1 and 1 µm.",
+            "why": "Checks whether the middling grains are the hardest. The model finds 0.29 µm; the sources themselves give only rough values."
+          },
+          "plant": {
+            "title": "Measured at a power station",
+            "setting": "Grains of 0.4 µm, 35 kV, as much plate for the gas as at the power station.",
+            "reads": "Report for California, figure 5.1-1: some 91% caught at 0.4 µm, 160 °C and 70 m² for each cubic metre a second.",
+            "why": "Compares the model with a measurement. The power station’s voltage is not given; here it stands just below the sparking voltage. The model catches less, 85 instead of 91%."
+          }
+        }
+      },
+      "symbols": {
+        "smokefilter_s": "distance from the wire to the plate",
+        "smokefilter_T": "temperature of the gas, counted from −273.15 °C",
+        "smokefilter_d": "diameter of a grain",
+        "smokefilter_E": "electric field: voltage over distance",
+        "smokefilter_t": "time between the plates",
+        "smokefilter_share": "share of the smoke that gets through",
+        "smokefilter_w": "speed of the grain towards the plate",
+        "smokefilter_Us": "voltage at which sparks jump",
+        "smokefilter_Uc": "voltage from which the wire gives off ions",
+        "smokefilter_Ec": "field needed at the wire’s surface",
+        "smokefilter_r": "radius of the wire",
+        "smokefilter_delta": "density of the gas, compared with air at 20 °C",
+        "smokefilter_z": "number of charges on a grain",
+        "smokefilter_tau": "time until the field has charged the grain halfway",
+        "smokefilter_t0": "time after which the charge from chance hits grows only slowly",
+        "smokefilter_eps0": "electric constant",
+        "smokefilter_k": "Boltzmann constant",
+        "smokefilter_e": "charge of an electron",
+        "smokefilter_wi": "speed towards the plate in the middle of step i",
+        "smokefilter_dt": "length of a step",
+        "smokefilter_AQ": "area of plate for each cubic metre of gas a second"
+      }
+    }
+  }
+}

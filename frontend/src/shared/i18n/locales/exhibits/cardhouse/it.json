@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cardhouse": {
+      "at": {
+        "house": "Due carte da gioco si appoggiano l’una all’altra. Niente colla, niente pieghe: su una tovaglia restano in piedi, su una lastra di vetro i piedi si allargano facilmente. Sopra vanno altre carte, e su quelle la coppia successiva.",
+        "you": "Qui costruisce il castello piano per piano. Sceglie quanto sono inclinate le carte e quanta presa hanno il tavolo e le carte."
+      },
+      "view_scene": "Un castello di carte visto di lato. Le coppie i cui piedi richiedono più attrito di quanto ce ne sia sono colorate; sotto, due barre con l’attrito necessario e quello disponibile",
+      "view_chart": "Il coefficiente d’attrito necessario al piano più basso con uno fino a otto piani, con il suo limite e quanto dà il tavolo",
+      "view_trick": "Una mappa di inclinazione e coefficiente d’attrito con tre zone: nessuna coppia sta in piedi, solo un castello basso, qualsiasi altezza",
+      "scene": {
+        "table": "tavolo: serve {{need}}, c’è {{there}}",
+        "card": "carte: serve {{need}}, c’è {{there}}",
+        "cards": "{{n}} carte",
+        "height": "alto {{cm}} cm"
+      },
+      "chart": {
+        "need": "necessario al piano più basso, a {{deg}}°",
+        "ceiling": "limite: non lo raggiunge mai del tutto",
+        "table": "quanto dà il tavolo",
+        "storeys": "piani",
+        "caption": "Quanto attrito serve ai piedi sul tavolo secondo il numero di piani. Il punto grande è il Suo castello."
+      },
+      "trick": {
+        "friction": "coefficiente d’attrito",
+        "any": "qualsiasi altezza",
+        "low": "solo basso",
+        "none": "nemmeno una coppia",
+        "lean": "inclinazione rispetto alla verticale",
+        "caption": "Linea superiore: tan θ. Linea inferiore: la metà. In mezzo una coppia da sola sta in piedi, ma un castello alto scivola. Tavolo e carte hanno qui la stessa presa."
+      },
+      "play": {
+        "title": "Costruisca più in alto",
+        "hint": "Avvii: il castello cresce piano per piano. Poi provi un altro tavolo o metta le carte più ripide.",
+        "caption": "Il castello in piedi è in scala, e la scala cambia con l’altezza. Barra: attrito necessario; cornice: attrito disponibile. Le frecce mostrano dove spingono i piedi più caricati. Quando il castello scivola è calcolato; come cade è solo disegnato.",
+        "slippery": "Liscio, {{mu}}",
+        "middle": "Medio, {{mu}}",
+        "grippy": "Con presa, {{mu}}",
+        "enough": "Abbastanza ripido",
+        "storeys": "Piani",
+        "storeys_hint": "Un castello di n piani ha n coppie in basso.",
+        "lean": "Inclinazione delle carte",
+        "lean_hint": "Rispetto alla verticale. Oltre 30° nessuna carta arriva da un colmo all’altro.",
+        "table": "Coefficiente d’attrito del tavolo",
+        "table_hint": "Il massimo attrito diviso per il peso sul piede. Tutti i valori sono ipotizzati, non misurati.",
+        "card": "Coefficiente d’attrito sulle carte",
+        "card_hint": "Per tutti i piedi che poggiano su una carta distesa.",
+        "need": "Necessario sul tavolo",
+        "need_note": "coefficiente d’attrito, piano più basso",
+        "upstairs": "Necessario sulle carte",
+        "upstairs_note": "coefficiente d’attrito, secondo piano",
+        "push": "Spinta verso l’esterno",
+        "push_note": "pesi di carta, con {{press}} verso il basso",
+        "ceiling": "Limite",
+        "ceiling_note": "coefficiente necessario se il castello cresce senza fine",
+        "any": "Qualsiasi altezza fino a",
+        "any_note": "inclinazione, per tavolo e carte insieme",
+        "status": {
+          "none": "Su questo tavolo non sta in piedi nemmeno una coppia: le serve {{bare}}, c’è {{table}}.",
+          "table": "Crollato: al piano più basso serve {{need}}, il tavolo dà solo {{table}}. Massimo numero di piani che qui sta in piedi: {{tallest}}.",
+          "card": "Crollato anche se il tavolo tiene: al secondo piano serve {{upstairs}}, le carte danno solo {{card}}. Massimo numero di piani che qui sta in piedi: {{tallest}}.",
+          "wide": "La coppia sta in piedi: necessario {{need}}, disponibile {{table}}. Più su non si va, perché nessuna carta è lunga abbastanza.",
+          "any": "Sta in piedi, e in questo modello lo farebbe a qualsiasi altezza: gli serve sempre meno di {{ceiling}}.",
+          "eight": "Sta in piedi: necessario {{need}}, disponibile {{table}}. Reggono anche otto piani; questa pagina non calcola oltre.",
+          "last": "Sta in piedi per poco: necessario {{need}}, disponibile {{table}}. Un piano in più e scivola.",
+          "holds": "Sta in piedi: necessario {{need}}, disponibile {{table}}. Massimo numero di piani che qui sta in piedi: {{tallest}}."
+        }
+      },
+      "sweet": {
+        "trick": "È l’attrito a tenere in piedi un castello di carte, e più peso non lo aiuta. Il peso preme i piedi sul tavolo, ma li spinge anche in fuori, e questo cresce più in fretta. In un castello di tre piani i piedi della coppia centrale in basso premono 3,25 volte quanto premono senza carico e spingono in fuori 5,5 volte tanto. Il peso proprio di una carta sta infatti a metà altezza, il carico proprio in cima, sul colmo.",
+        "steep": "Eppure la spinta ha un limite. A una coppia da sola serve metà di tan θ e, con qualunque carico, mai del tutto tan θ. Se le carte sono così ripide che l’attrito basta per tan θ, nel modello sta in piedi qualsiasi altezza. Può provare: metta una carta su una tavola e la inclini finché la carta scivola. Ripeta la prova con una carta sopra una carta fissata alla tavola, perché dal secondo piano in su i piedi poggiano su carte. Conta il più piccolo dei due angoli: le carte possono pendere all’incirca altrettanto rispetto alla verticale, purché il bordo faccia presa quanto la faccia.",
+        "berg": "Secondo Wikipedia il costruttore di castelli di carte Bryan Berg dice che una torre diventa più forte a ogni carta, perché il peso aumenta l’attrito alla base; impilate bene, le carte farebbero inoltre da pareti di irrigidimento. Per coppie appoggiate l’una all’altra questo non segue dal modello."
+      },
+      "model": {
+        "intro": "Due carte uguali si appoggiano l’una all’altra, entrambe inclinate di θ rispetto alla verticale. Poiché sinistra e destra sono uguali, ciascuna spinge l’altra solo in orizzontale. Per ogni carta l’altra è come una parete liscia.",
+        "press": "Un piede porta la propria carta e metà di ciò che sta sul colmo.",
+        "turning": "Attorno al piede si compensano due effetti di rotazione: i pesi fanno cadere la carta, la spinta dell’altra carta la sostiene. Con la stessa forza il piede è spinto in fuori, e l’attrito deve trattenerlo. La spinta R conta la carta stessa solo a metà, il carico come peso sul colmo.",
+        "need": "Il coefficiente d’attrito necessario: spinta in fuori divisa per pressione in basso. Lunghezza e peso della carta si semplificano; resta solo il rapporto fra carico e peso di una carta.",
+        "between": "Senza carico la frazione vale ½, e al crescere del carico si avvicina a 1. A 25° significa 0,233 per una coppia, 0,333 per due piani, 0,395 per tre, 0,441 per otto, e mai del tutto 0,466.",
+        "upstairs": "Ai piani superiori i due piedi di una coppia poggiano sulla stessa carta distesa. La loro spinta tira soltanto quella carta; verso il basso passa solo il peso. Perciò il secondo piano chiede alle carte esattamente ciò che il piano più basso di un castello con un piano in meno chiede al tavolo. Su un tavolo con presa, 0,60, il castello arriva così a quattro piani a 25°. Al quinto scivola il secondo piano: gli serve 0,411, le carte danno 0,40.",
+        "reach": "La carta distesa deve arrivare da un colmo all’altro. A 30° due carte e lo spazio sotto di loro formano un triangolo equilatero. Perciò a nessun castello del genere serve più di tan 30° = 0,577.",
+        "to_ladder": "Una scala contro una parete liscia sta esattamente come una di queste carte:",
+        "to_overhang": "Anche qui niente colla, ma non è l’attrito a decidere:"
+      },
+      "computed": {
+        "down": "Il calcolo va dall’alto in basso: dal colmo libero della coppia più alta fino ai piedi sul tavolo. Non ci sono passi nel tempo.",
+        "ridge": "Su un colmo interno finiscono due carte distese. Ognuna porta la pressione di un piede e metà del proprio peso. Al bordo ce n’è una sola, perciò il centro porta di più.",
+        "count": "Ecco quante carte servono per un castello di n piani: 2, 7, 15, 26 e così via, 100 per otto.",
+        "assumed": "I coefficienti d’attrito 0,20, 0,35 e 0,60 per il tavolo e 0,40 per le carte sono ipotizzati. Non abbiamo trovato un valore misurato per carte da gioco in nessuna fonte che abbiamo potuto leggere.",
+        "left_out": "Non sono nel modello: carte spesse o che si piegano, una costruzione storta, correnti d’aria, un urto di lato, due bordi del colmo che scivolano l’uno sull’altro e piedi di coppie vicine che si toccano e si sostengono. Perciò il modello non dice che un castello molto ripido si rovescia facilmente."
+      },
+      "symbols": {
+        "N": "pressione di un piede sull’appoggio",
+        "G": "peso di una carta",
+        "A": "carico sul colmo, dall’alto",
+        "R": "spinta del piede verso l’esterno, uguale all’attrito necessario",
+        "L": "lunghezza della carta",
+        "theta": "inclinazione della carta rispetto alla verticale",
+        "need": "coefficiente d’attrito necessario al piede",
+        "tan": "distanza del piede dal centro divisa per l’altezza del colmo",
+        "Ai": "carico sul colmo numero i",
+        "Ni": "pressione di un piede di ciascuna delle due coppie che stanno a sinistra e a destra sopra questo colmo",
+        "Z": "numero di carte",
+        "n": "numero di piani"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cardhouse": {
+          "ladder": {
+            "title": "Scala da manuale: coefficiente 0,377",
+            "setting": "Una coppia senza carico, inclinata di 37° rispetto alla verticale. Sono 53° con il tavolo.",
+            "reads": "Il coefficiente d’attrito che serve a un piede.",
+            "why": "Verifica l’equilibrio di una carta su una scala calcolata in un manuale. La sua parete è ciò che qui è l’altra carta."
+          },
+          "ceiling": {
+            "title": "Il limite a 25°: 0,466",
+            "setting": "Due piani, le carte inclinate di 25°.",
+            "reads": "Il coefficiente d’attrito a cui si avvicina un castello sempre più alto.",
+            "why": "Verifica il limite su una scala senza peso con qualcuno proprio in cima.",
+            "step": "La fonte chiede tan α > 1/μ, con α dal pavimento. Con α = 65° il limite è μ = 1/tan 65° = 0,466."
+          },
+          "count": {
+            "title": "Quattro piani: 26 carte",
+            "setting": "Un castello di quattro piani su un tavolo con presa.",
+            "reads": "Il numero di carte.",
+            "why": "Verifica il piano di costruzione sulla successione di numeri registrata per i castelli di carte."
+          },
+          "second": {
+            "title": "Il secondo piano: 0,333",
+            "setting": "Due piani, le carte inclinate di 25°.",
+            "reads": "Il coefficiente d’attrito che serve al piano più basso.",
+            "why": "Verifica quanto aggiunge la prima coppia sopra: il 43 % in più di una coppia da sola.",
+            "step": "Su ciascuno dei due colmi stanno mezza carta distesa e il piede di una carta superiore, in tutto 1½ pesi di carta. La frazione è allora 2½ su 3½, cioè 5/7 di tan 25°."
+          },
+          "reach": {
+            "title": "A 30° la carta arriva appena",
+            "setting": "Due piani con la massima inclinazione possibile.",
+            "reads": "La distanza da colmo a colmo in lunghezze di carta.",
+            "why": "Verifica quanto possono inclinarsi le carte di un castello con carte distese tra i piani.",
+            "step": "Due carte inclinate di 30° ciascuna formano con il tavolo un triangolo equilatero. La distanza è quindi esattamente una lunghezza di carta."
+          },
+          "tilt": {
+            "title": "Qualsiasi altezza fino a 19,3°",
+            "setting": "Otto piani a 19°, tavolo 0,35, carte 0,40.",
+            "reads": "La massima inclinazione con cui sta in piedi qualsiasi altezza.",
+            "why": "La confronta con l’angolo d’attrito, a cui un oggetto comincia a scivolare su un piano inclinato.",
+            "step": "L’angolo d’attrito soddisfa tan θ = μ. Decide il coefficiente minore, 0,35 sul tavolo: 19,3°."
+          }
+        }
+      },
+      "symbols": {
+        "cardhouse_theta": "inclinazione rispetto alla verticale",
+        "cardhouse_need": "coefficiente d’attrito necessario al piede",
+        "cardhouse_mu": "coefficiente d’attrito disponibile",
+        "cardhouse_count": "numero di carte",
+        "cardhouse_storeys": "numero di piani",
+        "cardhouse_load": "carico sul colmo",
+        "cardhouse_weight": "peso di una carta",
+        "cardhouse_gap": "distanza da colmo a colmo",
+        "cardhouse_long": "lunghezza di una carta"
+      }
+    }
+  }
+}

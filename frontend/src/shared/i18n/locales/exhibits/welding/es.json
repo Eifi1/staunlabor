@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "welding": {
+      "at": {
+        "arc": "Dos chapas de acero están una junto a otra. Entre un hilo y el acero arde un arco eléctrico: la corriente pasa por el aire y calienta tanto que el acero de debajo se funde.",
+        "joint": "El arco avanza por la junta. Bajo él los dos bordes se vuelven un solo baño fundido, y detrás el baño se solidifica en una sola pieza.",
+        "you": "Elija el ritmo, la corriente y el grosor de las chapas, y suelde. ¿Llega el baño hasta la cara inferior sin caerse?"
+      },
+      "view_scene": "Arriba, las dos chapas vistas desde arriba, con el arco sobre la junta y la costura detrás; abajo, el corte a través de la costura",
+      "view_current": "Entre qué dos ritmos sale bien la costura con cada corriente, y dónde está su ajuste",
+      "view_plate": "Entre qué dos ritmos sale bien la costura con cada grosor de chapa: la banda se estrecha cada vez más con el grosor",
+      "scene": {
+        "above": "Desde arriba",
+        "across": "Corte de la costura",
+        "bears": "La piel aguanta hasta {{mm}} mm"
+      },
+      "chart": {
+        "axis_pace": "Ritmo en mm/s",
+        "axis_current_a": "Corriente en amperios",
+        "axis_plate_mm": "Grosor de las chapas en mm",
+        "shallow": "no atraviesa",
+        "falls": "se cae",
+        "current_caption": "En la banda de color la costura sale bien: por encima de la línea continua el baño no llega abajo, por debajo de la discontinua se cae. El punto es su ajuste. Cada marca del ritmo es un múltiplo de la anterior.",
+        "plate_caption": "La misma banda a 200 A para chapas de distinto grosor. Con 2 mm es ancha; con 8 mm, casi solo una línea."
+      },
+      "play": {
+        "title": "¿Acierta con el ritmo?",
+        "hint": "Suelde primero tal como está. Pruebe después 10 y 3 mm/s. Por último, tome chapas de 8 mm y busque el ritmo.",
+        "weld": "Soldar",
+        "caption": "Lo que brilla está líquido. La costura es gris medio; a su lado, algo más oscuro que la chapa, está el acero que superó los 727 °C. Donde falta un trozo, se ha caído. Aquí el arco va tres veces más rápido que en la realidad.",
+        "speed": "Ritmo",
+        "speed_hint": "Lo que avanza el arco en un segundo.",
+        "current": "Corriente",
+        "current_hint": "La tensión se queda en 24 V. Más corriente significa más calor.",
+        "plate": "Grosor de las chapas",
+        "plate_hint": "Las dos chapas tienen el mismo grosor y se tocan sin hueco.",
+        "depth": "Fundido hasta",
+        "energy": "Calor por milímetro de costura",
+        "energy_note": "lo que llega al acero",
+        "top": "Anchura arriba",
+        "root": "Anchura abajo",
+        "least": "Ritmo más lento",
+        "least_note": "por debajo, el baño se cae",
+        "most": "Ritmo más rápido",
+        "most_note": "por encima, no atraviesa",
+        "status": {
+          "off": "El arco aún no arde. Entre las chapas hay una junta.",
+          "runs": "El arco avanza por la junta.",
+          "shallow": "Demasiado rápido para esta corriente: solo se han fundido {{depth}} de {{plate}} mm. Por debajo la junta sigue abierta.",
+          "good": "Soldado de lado a lado: abajo el baño mide {{root}} mm de ancho, y su piel aguanta hasta {{bears}} mm.",
+          "falls": "Demasiado lento para esta corriente: abajo el baño mide {{root}} mm de ancho y la piel solo aguanta {{bears}} mm. El acero líquido se cae."
+        }
+      },
+      "model": {
+        "answer": "La corriente en sí no une nada. Solo da calor, pero tanto en tan poco espacio que los bordes de las dos chapas se funden. El metal fundido se junta y se solidifica. Después ya no hay junta, sino una sola pieza de acero.",
+        "heat_intro": "Cuánto se funde depende de la corriente y del tiempo que el arco pasa sobre un mismo punto.",
+        "heat": "Este es el calor que recibe cada milímetro de costura: la potencia del arco dividida por su ritmo. Al soldar con gas protector y un hilo que se funde se cuenta con el 80 % de la potencia; el resto se va al entorno.",
+        "heat_numbers": "Con 200 A y 24 V llegan al acero 3840 W, así que a 5,5 mm/s cada milímetro recibe 0,70 kJ. Pero el mismo calor no significa la misma profundidad. Con 100 A la costura solo atraviesa 5 mm de acero a 2,4 mm/s o menos y necesita 0,80 kJ por milímetro. Con 200 A lo hace ya a 6,1 mm/s y le bastan 0,63 kJ: queda menos tiempo para que el calor se escape hacia los lados.",
+        "skin_intro": "Cuando el baño llega a la cara inferior, debajo ya no hay acero sólido. El metal fundido cuelga solo de su superficie, que se comporta como una piel tensa.",
+        "skin": "Esta es la mayor anchura que puede tener abajo la franja líquida. La piel tira hacia arriba en sus dos bordes, y el peso del acero, hacia abajo. Unas chapas el doble de gruesas solo permiten la mitad de anchura.",
+        "skin_numbers": "Con 5 mm de acero son 5,1 mm; con 2 mm, 12,8 mm. Se cuenta con cascarilla, la capa de óxido de la chapa. Debilita la piel: el hierro limpio aguantaría más del doble.",
+        "altered": "También el acero junto a la costura se calienta, sin fundirse. Por encima de 727 °C cambia su estructura interna. Con el ajuste del principio, esa franja mide arriba 3,0 mm a cada lado.",
+        "link_steel": "Qué le hace un enfriamiento rápido al acero al rojo:",
+        "link_solder": "Unir sin que se fundan las propias piezas:"
+      },
+      "symbols": {
+        "Q": "calor por milímetro de costura",
+        "q": "potencia que llega al acero",
+        "v": "ritmo del arco",
+        "eta": "parte que llega al acero, aquí 0,8",
+        "U": "tensión, aquí 24 V",
+        "I": "corriente",
+        "w": "mayor anchura que aún aguanta abajo",
+        "gamma": "tirón de la piel, aquí 0,88",
+        "rho": "densidad del acero líquido, 7030",
+        "g": "aceleración de la gravedad, 9,81",
+        "d": "grosor de las chapas",
+        "T": "temperatura en un punto",
+        "T0": "temperatura de la chapa fría, 23",
+        "k": "conductividad térmica del acero, 44",
+        "R": "distancia al arco",
+        "xi": "distancia por delante del arco; negativa por detrás",
+        "a": "difusividad térmica del acero, 0,0000062"
+      },
+      "computed": {
+        "source": "Aquí el arco es un punto que avanza desde hace mucho al mismo ritmo. Para ese caso Daniel Rosenthal encontró una fórmula.",
+        "rosenthal": "Así de caliente está el entorno del arco en una chapa muy gruesa. Por delante la temperatura cae en picado, por detrás deja una larga cola.",
+        "mirror": "Una chapa fina tiene una cara inferior por la que aquí no escapa calor. Eso se calcula con arcos reflejados por encima y por debajo de la chapa, cuyo calor se suma. Está fundido lo que en algún momento llega a 1503 °C.",
+        "steel": "Los dos números del acero vienen de ensayos: Phillip Fuerschbach y Richard Eisler ajustaron la fórmula de Rosenthal a costuras medidas en acero HY-80.",
+        "measured": "En 1962 Harold Gurev midió costuras sobre una chapa de acero de 25,4 mm. A 300 A y 6,35 mm/s el acero se había fundido hasta 5,3 mm; en el modelo son 4,2 mm. Entre 4,2 y 14 mm/s sus costuras eran de un 13 a un 47 % más profundas que en el modelo, y entre algo más de una vez y media y casi el doble de anchas. Más despacio ocurre lo contrario: a 1,27 mm/s se quedó en 5,3 mm, según Gurev porque el metal líquido bajo el arco protege el acero de debajo. El modelo no sabe nada de eso y ahí funde 12 mm de lado a lado.",
+        "left_out": "Se dejan fuera el hilo que se funde en la costura, un hueco entre las chapas, las corrientes del baño y la presión del arco. Esa presión ayuda a que el baño se caiga. La anchura que aguanta la piel es por eso un límite superior, y la banda de buenos ritmos, una estimación y no una instrucción de soldadura."
+      },
+      "sweet": {
+        "trick": "No hay un único ritmo correcto, sino una banda, y su anchura la decide el grosor. A 200 A, 2 mm salen bien en el modelo de 6,8 a 42 mm/s, un factor de más de seis. Con 5 mm quedan 4,8 a 6,1 mm/s. Con 8 mm los dos límites están a solo un 4 % uno del otro.",
+        "why": "Se juntan dos cosas. El baño en una chapa gruesa pesa más, así que abajo puede ser menos ancho. Y ahí se ensancha muy deprisa: en cuanto toca la cara inferior, el calor no puede seguir y se acumula. En 8 mm de acero basta entonces con ir un poco más despacio.",
+        "passes": "Algo parecido pasó con un láser solo: Jared Blecher y sus colegas soldaron de lado a lado chapas de 4,8 mm sin pérdidas, y con 9,5 mm salió acero por abajo. Eso sí, la chapa gruesa necesitó también más potencia y un ritmo más lento, y el baño pesaba más. Por eso las piezas gruesas a menudo no se sueldan de una vez. Se biselan los bordes para formar una ranura en V y se rellena capa a capa."
+      }
+    },
+    "checks": {
+      "cases": {
+        "welding": {
+          "heat": {
+            "title": "Calor por milímetro: 0,70 kJ",
+            "setting": "200 A, 24 V, 5,5 mm/s, es decir, 330 mm por minuto.",
+            "reads": "La fórmula del calor aportado tal como la da Wikipedia según el instituto de soldadura TWI, con un rendimiento de 0,8.",
+            "why": "Comprueba la potencia, el rendimiento y la conversión del ritmo."
+          },
+          "thick": {
+            "title": "Chapa gruesa: 3,4 mm de profundidad",
+            "setting": "12 mm de acero, 300 A, 10 mm/s.",
+            "reads": "La fórmula de Rosenthal para una chapa muy gruesa, resuelta a mano para el borde del baño. Se busca la mayor distancia al camino del arco.",
+            "why": "Comprueba cómo encuentra el modelo el borde del baño. La cara inferior, a 12 mm, apenas influye a este ritmo."
+          },
+          "measured": {
+            "title": "Medido en 1962: 5,3 mm de profundidad",
+            "setting": "12 mm de acero, 300 A, 24 V, 6,35 mm/s, es decir, 15 pulgadas por minuto.",
+            "reads": "La costura A-8 de Gurev, sobre una chapa de 25,4 mm, se había fundido hasta 0,207 pulgadas.",
+            "why": "Comprueba el modelo con una costura real. El modelo da 4,2 mm; en la realidad el baño fluye y el arco lo presiona. Por eso se admite un 25 %."
+          },
+          "thin": {
+            "title": "Chapa fina: 8,7 mm de ancho",
+            "setting": "2 mm de acero, 200 A, 10 mm/s.",
+            "reads": "La segunda fórmula de Rosenthal, para chapa fina igual de caliente arriba que abajo. En vez de un punto calienta una línea que atraviesa toda la chapa.",
+            "why": "Comprueba los arcos reflejados: juntos deben actuar casi como una línea. Arriba el baño es algo más ancho; se admite un 1 %."
+          },
+          "skin": {
+            "title": "Lo que aguanta la piel: 5,1 mm",
+            "setting": "5 mm de acero, 200 A, 4,5 mm/s.",
+            "reads": "Según Nunes y Coan, la tensión superficial sostiene el baño en la cara inferior. Blecher y sus colegas toman 0,88 N/m para chapa con cascarilla.",
+            "why": "Comprueba el límite entre aguantar y caerse.",
+            "step": "En un metro de costura la piel tira hacia arriba en los dos bordes con 2 · 0,88 N en total como mucho. Una franja de 1 mm de ancho pesa ahí 7030 · 9,81 · 0,005 · 0,001 N, o sea 0,345 N. Los 1,76 N sostienen, pues, 5,1 mm."
+          },
+          "pace": {
+            "title": "Ritmo más rápido: 6,1 mm/s",
+            "setting": "5 mm de acero, 200 A. Se busca el ritmo con el que la cara inferior apenas llega a fundirse; están puestos 6 mm/s.",
+            "reads": "Nunes y Coan sustituyen la chapa por una fila de arcos separados el doble de su grosor.",
+            "why": "Comprueba el mismo calor por un segundo camino.",
+            "step": "Una fila de puntos a distancia fija también se puede escribir como un valor medio y ondas a través del grosor. El valor medio es la fórmula de Rosenthal para chapa fina; cada onda se apaga con su propio K₀. Bastan doce ondas. Después se busca el ritmo con el que la cara inferior llega como mucho a 1503 °C."
+          }
+        }
+      },
+      "symbols": {
+        "welding_Q": "calor por milímetro de costura",
+        "welding_U": "tensión",
+        "welding_I": "corriente",
+        "welding_S": "ritmo en milímetros por minuto",
+        "welding_eta": "rendimiento, 0,8",
+        "welding_r": "profundidad de la franja fundida",
+        "welding_TS": "temperatura de fusión, 1503",
+        "welding_T0": "temperatura de la chapa fría, 23",
+        "welding_q": "potencia que llega al acero",
+        "welding_k": "conductividad térmica, 44",
+        "welding_a": "difusividad térmica, 0,0000062",
+        "welding_v": "ritmo del arco",
+        "welding_R": "distancia al arco",
+        "welding_xi": "distancia por delante del arco",
+        "welding_t": "profundidad medida",
+        "welding_b": "anchura de la franja fundida",
+        "welding_K0": "función de Bessel, que decrece con la distancia",
+        "welding_d": "grosor de las chapas",
+        "welding_w": "mayor anchura que aguanta abajo",
+        "welding_gamma": "tirón de la piel, 0,88",
+        "welding_rho": "densidad del acero líquido, 7030",
+        "welding_g": "aceleración de la gravedad, 9,81",
+        "welding_v_most": "ritmo que se busca",
+        "welding_c": "lo rápido que se apagan el valor medio y las ondas",
+        "welding_n": "número de la onda"
+      }
+    }
+  }
+}

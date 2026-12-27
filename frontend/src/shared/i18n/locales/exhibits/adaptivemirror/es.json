@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "adaptivemirror": {
+      "at": {
+        "air": "La luz de una estrella llega como una onda plana. En el último tramo atraviesa el aire, un poco más caliente aquí y más frío allá. La onda se deforma, a cada instante de otra manera. En el telescopio la estrella se deshace en manchas que bailan.",
+        "mirror": "La ayuda es un espejo que se deforma con ella. En uno de los grandes telescopios del VLT, en Chile, mide 1,12 m de ancho y solo 2 mm de grosor. 1170 empujadores detrás de él cambian su forma hasta 1000 veces por segundo.",
+        "you": "Usted ve la misma estrella dos veces: con el espejo en reposo y con el espejo trabajando. Usted decide cuántos empujadores tiene, cuántas veces se ajusta y lo inquieto que está el aire."
+      },
+      "view_telescope": "Arriba, un corte de la onda antes y después del espejo; abajo, la misma estrella con el espejo en reposo y trabajando",
+      "view_pushers": "Nitidez según el número de empujadores en una fila, en el infrarrojo y en luz visible",
+      "view_patches": "El mismo telescopio dos veces, dividido en zonas de aire en calma: muchas pequeñas en luz visible, pocas grandes en el infrarrojo",
+      "scene": {
+        "arriving": "Onda antes",
+        "mirror": "Espejo",
+        "leaving": "Onda después",
+        "still": "Espejo en reposo",
+        "working": "Espejo trabajando",
+        "peak": "punto más brillante: {{n}} % del ideal"
+      },
+      "chart": {
+        "sharpness": "Nitidez, %",
+        "across": "Empujadores en una fila",
+        "infrared": "infrarrojo, 2,2 µm",
+        "visible": "visible, 0,5 µm",
+        "caption": "La nitidez que queda según la fórmula, para cada número de empujadores. Los puntos son su espejo. Por debajo de la línea discontinua, en el 10 %, la fórmula ya no vale; allí falta la curva."
+      },
+      "trick": {
+        "patches": "{{n}} zonas de ancho",
+        "caption": "Un telescopio de 8,2 m bajo el mismo aire. Cada casilla es una zona sobre la que la onda sigue siendo bastante plana."
+      },
+      "play": {
+        "title": "Ajuste el espejo",
+        "hint": "Pulse «Pocos empujadores» o «Demasiado lento» y compare la estrella de la derecha. Después cambie el aire.",
+        "caption": "{{n}} veces más lento que en la realidad. Arriba, un corte de la onda y del espejo, con las alturas muy ampliadas; el camino de la luz está desplegado. Abajo, la estrella en el infrarrojo, cada imagen aclarada hasta que su punto más brillante es blanco. El porcentaje de debajo dice lo brillante que es de verdad ese punto, comparado con una onda plana.",
+        "mirrors": "Espejos para probar",
+        "large": "Grande y rápido",
+        "few": "Pocos empujadores",
+        "slow": "Demasiado lento",
+        "across": "Empujadores en una fila",
+        "across_hint": "Contados de lado a lado del espejo. Con 39 hay en total más o menos tantos como en el VLT.",
+        "rate_hz": "Ajustes",
+        "rate_hz_hint": "Cuántas veces por segundo se mide la onda y se ajusta el espejo.",
+        "fried_m": "Zona de aire en calma",
+        "fried_m_hint": "El ancho de una zona sobre la que la luz visible sigue bastante plana. En buenos lugares son de 10 a 20 cm.",
+        "wind_m_s": "Viento",
+        "wind_m_s_hint": "Arrastra el aire inquieto por delante del telescopio.",
+        "diameter_m": "Ancho del telescopio",
+        "diameter_m_hint": "Cuanto más ancho, más fino podría ver, y más empujadores necesita para lograrlo.",
+        "strehl": "Nitidez en el infrarrojo",
+        "visible": "Nitidez en luz visible",
+        "pushers": "Empujadores en total",
+        "gap": "Distancia entre empujadores, referida al telescopio",
+        "calm": "Zona en calma en el infrarrojo",
+        "late": "Retraso del espejo",
+        "steady": "Tiempo en que el aire apenas cambia",
+        "bent": "Deformación de la onda en el modelo",
+        "left": "Lo que queda de ella",
+        "blurred": "Ancho de la estrella sin espejo",
+        "best": "Ancho en el mejor caso",
+        "under": "menos del {{n}} %",
+        "status": {
+          "sharp": "En el modelo queda el {{n}} % de la nitidez.",
+          "blurred": "En el modelo queda menos del {{n}} % de la nitidez.",
+          "fine": "Lo que falta es sobre todo demasiado fino para los empujadores.",
+          "lag": "Lo que falta lo ha cambiado sobre todo el viento antes de que responda el espejo."
+        }
+      },
+      "sweet": {
+        "answer": "El telescopio no necesita conocer el aire. Solo mide cómo llega la onda de una estrella brillante y le opone un espejo con la misma forma.",
+        "half": "El espejo se mueve solo la mitad de lo que está deformada la onda. Donde la onda va retrasada, el espejo se abomba hacia ella. La luz se ahorra ese camino dos veces, a la ida y a la vuelta.",
+        "infrared": "Hace falta más o menos un empujador por cada zona de aire en calma, mejor más. Aquí ayuda el infrarrojo: sus ondas son más largas, la misma deformación las perturba menos y una zona en calma es 5,9 veces más ancha. En la misma superficie caben 35 veces menos zonas.",
+        "time": "Y la respuesta tiene que ser fresca. Con un viento de 10 m/s, el aire apenas cambia durante unos 22 ms en el infrarrojo. El espejo del modelo llega 2 ms tarde, y eso basta. Si solo se ajusta 100 veces por segundo, son 20 ms, y la nitidez baja del 95 al 42 %."
+      },
+      "model": {
+        "intro": "Que una estrella salga nítida depende de lo plana que llegue su onda al telescopio. Lo inquieto que está el aire lo dice un solo número: el ancho de una zona sobre la que la onda sigue siendo bastante plana. La página empieza con 12 cm para la luz visible.",
+        "calm": "Las zonas se ensanchan con la longitud de onda. Los 12 cm de la luz visible pasan a ser 71 cm en el infrarrojo, a 2,2 µm.",
+        "sensor": "La onda se mide a menudo con una matriz de lentes pequeñas. Cada una convierte su trozo de onda en un punto de luz. Si el trozo está inclinado, el punto se desplaza. A partir de todos los puntos, un ordenador calcula la forma de la onda y ajusta los empujadores. En el modelo mide sin error.",
+        "fine": "El espejo no puede copiar bultos más estrechos que dos distancias entre empujadores. Esto es lo que queda de ellos, como media del cuadrado de la fase. Con 39 empujadores en una fila, están a 22 cm uno de otro.",
+        "lag": "Mientras se mide y se calcula, el viento sigue arrastrando el aire. El modelo supone que el espejo llega dos rondas tarde, o sea 2 ms con 1000 ajustes por segundo.",
+        "strehl": "Lo brillante que es el punto más brillante de la estrella, comparado con el de una onda perfectamente plana. Los astrónomos lo llaman razón de Strehl; aquí se llama nitidez. La fórmula vale por encima de un 10 %.",
+        "numbers": "Tal como empieza la página, eso da el 95 % en el infrarrojo. El aire deforma la onda en el modelo en unos 2700 nm; después quedan 83 nm. La estrella pasa a medir 0,055 en vez de 0,64 segundos de arco. En luz visible, el mismo espejo daría solo el 34 %. Con 10 en vez de 39 empujadores en una fila, queda en el infrarrojo el 64 %.",
+        "laser": "Para medir hace falta una estrella brillante justo al lado del objetivo, y rara vez la hay. Entonces ayuda una artificial: un láser amarillo de 589 nm hace brillar átomos de sodio a gran altura. Aun así se necesita una estrella real, aunque sea débil, para notar si toda la imagen se desplaza.",
+        "real": "Un telescopio real queda por debajo de las cifras de esta página. Las estrellas débiles dan medidas imprecisas, el objetivo está al lado de la estrella guía y por tanto detrás de un aire algo distinto, y también el telescopio y la cámara tienen defectos.",
+        "see_also": "Más sobre esto:"
+      },
+      "computed": {
+        "air": "El aire dibujado es una suma de 4704 ondas planas con comienzos al azar. La fuerza de cada una la da la ley de Kolmogórov para remolinos que se deshacen en otros cada vez más pequeños. El viento las arrastra todas sin cambiarlas.",
+        "waves": "Arriba, la fuerza de la deformación para cada finura f. Debajo, lo que el espejo deja de una onda a la que puede seguir: la diferencia con lo que era un tiempo τ antes. Las ondas más finas quedan enteras.",
+        "star": "La imagen de la estrella: para cada dirección α se promedia la onda sobre la abertura, y el cuadrado de eso es el brillo. Para una onda plana vale 1 en el centro.",
+        "steps": "Se calcula en 48 por 48 puntos de la abertura. La estrella dibujada está al principio en el 98 %; la fórmula dice 95. A la imagen le faltan las ondas más finas, y la fórmula también carga al viento ondas que el espejo ni siquiera sigue.",
+        "left_out": "Se han dejado fuera el ruido de la medida, el ángulo entre la estrella guía y el objetivo, los defectos del telescopio, el hueco que el segundo espejo abre en la abertura y las capas de aire con vientos distintos. El aire del dibujo no tiene nada más largo que dos anchos del telescopio. Por eso la estrella de la izquierda se desplaza menos de lo que debería. Las fórmulas suponen que los mayores remolinos del aire no tienen límite de tamaño. Para el lugar del VLT se dan de forma típica unos 22 m. Con ese valor, la onda ante el espejo se deformaría menos de la mitad, y la estrella sin ayuda sería más estrecha."
+      },
+      "symbols": {
+        "r0": "ancho de una zona de aire en calma, a la longitud de onda de la imagen",
+        "lambda": "longitud de onda",
+        "sigma_d": "lo que es demasiado fino para los empujadores",
+        "d": "distancia entre empujadores, referida al telescopio",
+        "D": "ancho del telescopio",
+        "N": "empujadores en una fila",
+        "sigma_tau": "lo que ha cambiado mientras tanto",
+        "v": "viento",
+        "tau": "retraso del espejo",
+        "fR": "ajustes por segundo",
+        "S": "nitidez (razón de Strehl), 1 para una onda plana",
+        "Phi": "fuerza de la deformación para cada finura",
+        "f": "finura: ondas en un metro",
+        "phi": "fase de la onda",
+        "phi_r": "lo que el espejo deja de ella",
+        "B": "brillo, 1 en el mejor caso",
+        "alpha": "dirección en el cielo",
+        "x": "lugar en la abertura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "adaptivemirror": {
+          "calm": {
+            "title": "Una zona en calma en el infrarrojo: 1,18 m",
+            "setting": "Zona de 20 cm, telescopio de 8,2 m.",
+            "reads": "El ancho crece como la longitud de onda elevada a seis quintos.",
+            "why": "Comprueba cuánto más ancha es una zona de aire en calma en el infrarrojo que en luz visible."
+          },
+          "fine": {
+            "title": "Demasiado fino para 20 empujadores: 0,122 rad²",
+            "setting": "20 empujadores en una fila, zona de 12 cm, telescopio de 8,2 m.",
+            "reads": "La distancia entre empujadores dividida por el ancho de la zona, elevada a cinco tercios.",
+            "why": "Comprueba lo que deja un espejo de piel continua, según una clase universitaria de óptica adaptativa."
+          },
+          "late": {
+            "title": "Demasiado tarde con 200 ajustes: 0,262 rad²",
+            "setting": "200 ajustes por segundo, viento de 10 m/s, zona de 12 cm.",
+            "reads": "El retraso por la frecuencia de Greenwood, elevado a cinco tercios.",
+            "why": "Comprueba el retraso por otro camino que el de la página: con la frecuencia de Greenwood en vez del recorrido del viento."
+          },
+          "sharp": {
+            "title": "El espejo del principio: 95 % de nitidez",
+            "setting": "39 empujadores en una fila, 1000 ajustes por segundo.",
+            "reads": "Los dos restos juntos, en la fórmula de Maréchal.",
+            "why": "Comprueba la nitidez que la página da para el telescopio del principio."
+          },
+          "limit": {
+            "title": "Lo más fino posible: 0,055 segundos de arco",
+            "setting": "Telescopio de 8,2 m.",
+            "reads": "La longitud de onda dividida por el ancho del telescopio.",
+            "why": "Comprueba el ancho de la estrella en el mejor caso. Está entre las 30 y 60 milésimas de segundo de arco que se dan para telescopios de 8 a 10 m."
+          },
+          "drawn": {
+            "title": "La estrella dibujada con 10 empujadores: 67 %",
+            "setting": "10 empujadores en una fila, 2000 ajustes por segundo.",
+            "reads": "La fuerza de todas las ondas dibujadas que el espejo no sigue, en la fórmula de la nitidez.",
+            "why": "Comprueba la imagen misma: su punto más brillante, promediado sobre seis instantes. Se admite un 3 %, porque también la fórmula es solo aproximada.",
+            "step": "Todas las ondas más cortas que dos distancias entre empujadores quedan enteras. Sus fuerzas, tomadas del espectro y sumadas, dan la media del cuadrado de la fase. El retraso de 1 ms apenas cuenta a su lado."
+          }
+        }
+      },
+      "symbols": {
+        "adaptivemirror_r0": "ancho de una zona de aire en calma",
+        "adaptivemirror_lambda": "longitud de onda, 2,2 µm",
+        "adaptivemirror_D": "ancho del telescopio",
+        "adaptivemirror_v": "viento",
+        "adaptivemirror_tau": "retraso del espejo, dos rondas",
+        "adaptivemirror_d": "distancia entre empujadores",
+        "adaptivemirror_S": "nitidez (razón de Strehl)",
+        "adaptivemirror_sigma_d": "lo que es demasiado fino para los empujadores",
+        "adaptivemirror_sigma_tau": "lo que ha cambiado mientras tanto",
+        "adaptivemirror_fG": "frecuencia de Greenwood",
+        "adaptivemirror_J": "fuerza de la capa de aire inquieto",
+        "adaptivemirror_k": "2π dividido por la longitud de onda de 0,5 µm para la que se da la zona",
+        "adaptivemirror_theta": "ancho de la estrella",
+        "adaptivemirror_sigma": "media del cuadrado de la fase que queda",
+        "adaptivemirror_f": "finura: ondas en un metro",
+        "adaptivemirror_df": "paso entre las finuras dibujadas, 1/(2D)",
+        "adaptivemirror_Phi": "fuerza de la deformación para cada finura"
+      }
+    }
+  }
+}

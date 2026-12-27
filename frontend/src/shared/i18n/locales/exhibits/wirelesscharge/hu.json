@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wirelesscharge": {
+      "at": {
+        "device": "A töltőben egy lapos huzaltekercs fekszik, a telefon hátában egy másik. Kettejük között csak műanyag, üveg vagy egy asztallap van. Az alsó tekercs váltakozó árama mágneses mezőt kelt, és ez a mező hajt áramot a felsőben.",
+        "you": "Tolja oldalra a telefont, és emelje meg. Keresse meg azt a helyet, ahol semmi sem érkezik, majd tolja tovább."
+      },
+      "view_table": "A töltő és a telefon metszete a tekercsekkel, az erővonalakkal és a megérkező résszel",
+      "view_share": "A megérkező rész a telefon eltolása szerint: kondenzátorral, nélküle és változatlan töltőárammal",
+      "view_coupling": "A csatolás az eltolás szerint: csökken, átmegy a nullán, és kijjebb gyengén negatív",
+      "scene": {
+        "phone": "Telefon",
+        "charger": "Töltő",
+        "arrives": "{{share}}% érkezik"
+      },
+      "chart": {
+        "with": "kondenzátorral",
+        "without": "kondenzátor nélkül",
+        "held": "teljesítmény változatlan töltőáramnál",
+        "percent": "megérkező rész, %",
+        "aside": "eltolás, mm",
+        "coupling": "Csatolás, k",
+        "from_below": "több mező alulról",
+        "from_behind": "több hátulról"
+      },
+      "play": {
+        "title": "Tolja el a telefont",
+        "hint": "Milyen messze érkezik még valami?",
+        "to_middle": "Közép",
+        "to_shifted": "2 cm-rel odébb",
+        "to_spot": "Holtpont",
+        "capacitor": "A telefon tekercse",
+        "with": "kondenzátorral",
+        "without": "kondenzátor nélkül",
+        "caption_table": "Metszet oldalról; a pontok a huzalok. A nyilak azt mutatják, merre halad át a töltő mezeje a telefon tekercsén, nem azt, hogy milyen erős. A sáv a legjobb esetben megérkező részt mutatja.",
+        "caption_share": "Vastagon az Ön beállítása; a pont az Ön telefonja. A harmadik görbe azt mutatja, mennyi maradna a középen mért teljesítményből, ha a töltő nem szabályozná utána az áramát.",
+        "offset": "Eltolás",
+        "offset_hint": "Az egyik tekercs közepétől a másikéig.",
+        "gap": "A tekercsek távolsága",
+        "gap_hint": "Függőlegesen: a ház, egy tok vagy egy asztallap.",
+        "quality": "A tekercsek jósága",
+        "quality_hint": "Minél nagyobb, annál kevésbé melegszik a huzal. Tömeggyártásban 100 körüli érték várható.",
+        "share_tile": "Megérkezik legfeljebb",
+        "share_note_without": "kondenzátor nélkül: {{other}}%",
+        "share_note_with": "kondenzátorral: {{other}}%",
+        "heat_tile": "Hő a tekercsekben",
+        "heat_note": "hogy {{watts}} W megérkezzen",
+        "heat_none": "1%-nál kevesebb érkezne",
+        "held_tile": "Teljesítmény azonos áramnál",
+        "held_note": "a középhez képest, azonos magasságban",
+        "coupling_tile": "Csatolás, k",
+        "coupling_note": "középen: {{middle}}",
+        "merit_tile": "Csatolás szorozva jósággal, U",
+        "merit_note": "kondenzátorral a rész csak ettől függ",
+        "spot_tile": "Holtpont",
+        "spot_note": "ennyire a középtől, ennél a távolságnál",
+        "status": {
+          "middle": "Pontosan egymás fölött: legjobb esetben {{share}}% érkezik meg.",
+          "aside": "{{aside}} mm-rel odébb: legjobb esetben még {{share}}% érkezik meg, középen {{middle}}%.",
+          "dead": "Holtpont {{spot}} mm-nél: a tekercsen ugyanannyi mező halad fel, mint le. Szinte semmi sem érkezik.",
+          "little": "Itt 1%-nál kevesebb érkezik: a tekercseknek túl kevés a közös mezejük.",
+          "beyond": "{{aside}} mm-rel odébb, a {{spot}} mm-es holtponton túl: a visszatérő mező legjobb esetben ismét {{share}}%-ot hoz."
+        }
+      },
+      "sweet": {
+        "answer": "A mágneses mezővel. Az alsó tekercs közepén felszáll, és kívülről tér vissza. Ha a telefon fölötte van, a mező áthalad a tekercsén, és mivel folyton változik, áramot hajt benne. Egy faasztal alig zavarja.",
+        "caption": "A két tekercs csatolása 4 mm távolságban: a mező mekkora része közös. Nulla alatt több mező halad át a telefonon hátulról, mint alulról.",
+        "spot": "A nyitja a visszaút. A tekercs mellett ugyanaz a mező ismét lefelé tart. 4 mm távolságnál a két út a középtől 25,0 mm-re kioltja egymást, noha a tekercsek még átfedik egymást: ott semmi sem érkezik. 30 mm-nél a visszaút van túlsúlyban, és legjobb esetben ismét 66,8% érkezik meg.",
+        "real": "Ez két egyforma, kerek, levegőben lévő tekercs modelljére igaz. Valódi, 30 mm átmérőjű tekercseken ugyanezt a menetet mérték: csökken, átmegy a nullán, majd gyengén negatív. Némelyik újabb töltő nem hagyja idáig jutni: egy mágnesgyűrű középre húzza a telefont."
+      },
+      "model": {
+        "intro": "Itt mindkét tekercs tíz kerek menet egy síkban, 19–40 mm átmérővel. Először azt számoljuk ki, mennyi mezőn osztozik a két tekercs, aztán azt, mennyi teljesítmény válik útközben hővé a huzaljukban.",
+        "turns": "Amit az egyik menet a másiknak átad: összegzés a rövid huzaldarabok minden párjára. Az azonos irányúak pozitívnak számítanak, az ellentétesek negatívnak, a közeliek jobban, mint a távoliak.",
+        "coupling": "Az összes menetpár együtt, egyetlen tekercshez viszonyítva. Az 1 azt jelentené, hogy az egész mező közös. Középen itt 0,625, 20 mm-rel odébb 0,103. A 0,3–0,6 számít tipikusnak.",
+        "losses": "A gyenge csatolás még nem jelenti, hogy a teljesítmény elvész. A telefont elkerülő mező visszatér a tekercsbe. Ebben a modellben csak az vész el, amit az áram a huzalban hővé alakít. Gyenge csatolásnál több áram kell, tehát több hő keletkezik.",
+        "merit": "Csatolás szorozva jósággal. A jóság a tekercs keltette feszültséget veti össze azzal, amennyit a huzala felemészt. Két kétszer olyan jó tekercs kiegyenlíti a fele akkora csatolást.",
+        "share": "A legnagyobb rész, amely megérkezhet, kondenzátorral a telefonban és a legkedvezőbb terheléssel. Csak U-tól függ.",
+        "numbers": "100-as jóságnál és 4 mm távolságnál ez középen 96,9%, 20 mm-rel odébb még 82,4%. Ahhoz, hogy 5 W megérkezzen, a tekercsekben 0,2 W válik hővé, odébb 1,1 W. Még 20 mm-es asztalon át is legfeljebb 85,9% érkezne meg középen.",
+        "capacitor": "A kondenzátor maga a rezonancia. A telefon tekercse épp annak az áramnak áll ellen, amelyet adnia kellene; a hozzá illő kondenzátor ezt pontosan kioltja, mint a jó ütemben lökött hinta. Nélküle középen még 94,3% érkezik, 20 mm-rel odébb viszont csak 34,5%, és 5 W-ért 9,5 W hő az ár.",
+        "held": "Ha a töltő tartaná az áramát, és a terhelés sem változna, a teljesítmény a csatolás négyzetével csökkenne: 9 mm-rel odébb nagyjából a felére, 20 mm-rel odébb 2,7%-ra. Ezért szabályoz utána a töltő.",
+        "to_transformer": "Ha vas megy át mindkét tekercsen, alig kerül el mező:",
+        "to_rfid": "Jóval kisebb teljesítménnyel egy kártya az olvasója mezejéből él:"
+      },
+      "computed": {
+        "closed": "A két tekercs együtt száz menetpárt alkot. Egy menet mezejére képlet van; a másik mentén a fél kerületen 32 egyenlő lépésben összegzünk. A holtpontot az oldal egy szakasz harmincszori felezésével találja meg. Időbeli lépésekre nincs szükség.",
+        "potential": "Egy menet vektorpotenciálja. Egy másik menet mentén összegezve amperenként M₁₂-t adja. K és E a számtani-mértani középpel számolható.",
+        "general": "A rész mindkét esetre: σ kondenzátorral 0, nélküle 1. x a legkedvezőbb terhelés. σ = 0 esetén a fenti egyszerű képletet kapjuk.",
+        "assumed": "A mi választásunk: két egyforma tekercs, tíz menet egy rétegben, 1 mm vastag huzal, 100-as jóság, 4 mm távolság és 5 W a telefonnak. A 19 és 40 mm-es átmérőt a Wikipédia adja meg egy töltő referenciatekercsére; ott 20 menet van két rétegben, a telefonban pedig egy téglalap.",
+        "left_out": "Nincs a modellben: a tekercsek mögötti mágneses lapok, amelyek több mezőt visznek át, a telefon fémje, az elektronika vesztesége, és hogy a valódi terhelés ritkán a legkedvezőbb. Sok töltő ráadásul szándékosan kissé a rezonancia mellett dolgozik. Ha a töltőben is volna kondenzátor, az itt nem a részt változtatná meg, csak a szükséges feszültséget. Egy valódi készülék tehát más értékeket ad, nem csak valamivel kisebbeket."
+      },
+      "symbols": {
+        "M12": "amit két menet átad egymásnak",
+        "M": "amit a teljes tekercsek átadnak egymásnak (kölcsönös induktivitás)",
+        "mu0": "mágneses állandó",
+        "l": "a két huzal rövid darabjai, irányukkal együtt",
+        "s": "a két darab távolsága",
+        "k": "a két tekercs csatolása",
+        "L": "egy tekercs induktivitása",
+        "U": "csatolás szorozva jósággal",
+        "Q": "egy tekercs jósága",
+        "omega": "a váltakozó áram körfrekvenciája",
+        "R": "egy tekercs ellenállása",
+        "eta": "a teljesítmény megérkező része",
+        "P": "a telefon teljesítménye itt és középen",
+        "k0": "csatolás itt és középen",
+        "A": "a menet vektorpotenciálja",
+        "I": "áram a menetben",
+        "a": "a menet sugara",
+        "r": "távolság a tengelyétől",
+        "z": "magasság a síkja fölött",
+        "g": "a két integrálból adódó szám",
+        "KE": "m teljes elliptikus integráljai",
+        "m": "a hely mértéke, 0 és 1 között",
+        "x": "a legkedvezőbb terhelés a tekercs ellenállásához mérve",
+        "N": "nevező: az összes bemenő teljesítmény",
+        "sigma": "0 kondenzátorral, 1 nélküle"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wirelesscharge_mu0": "mágneses állandó",
+        "wirelesscharge_l": "a két huzal rövid darabjai, irányukkal együtt",
+        "wirelesscharge_s": "a két darab távolsága",
+        "wirelesscharge_k": "a két tekercs csatolása",
+        "wirelesscharge_L": "egy tekercs induktivitása",
+        "wirelesscharge_U": "csatolás szorozva jósággal",
+        "wirelesscharge_Q": "egy tekercs jósága",
+        "wirelesscharge_omega": "a váltakozó áram körfrekvenciája",
+        "wirelesscharge_R": "egy tekercs ellenállása",
+        "wirelesscharge_eta": "a teljesítmény megérkező része",
+        "wirelesscharge_M": "kölcsönös induktivitás",
+        "wirelesscharge_Mij": "az i-edik és a j-edik menet kölcsönös induktivitása",
+        "wirelesscharge_r": "mindkét menet sugara",
+        "wirelesscharge_z": "a két sík távolsága",
+        "wirelesscharge_d": "a két közép eltolása",
+        "wirelesscharge_I1": "áram a töltő tekercsében",
+        "wirelesscharge_I2": "áram a telefon tekercsében",
+        "wirelesscharge_RL": "a terhelés ellenállása"
+      },
+      "cases": {
+        "wirelesscharge": {
+          "turns": {
+            "title": "Két menet egymás mellett: −24,57 nH",
+            "setting": "A telefon 30 mm-rel odébb, ahol a csatolás szintén negatív. A számolás a forrás méreteivel történik.",
+            "reads": "Összegzés a két kör rövid huzaldarabjainak minden párjára.",
+            "why": "Azt az építőkockát ellenőrzi, amelyből minden következik, előjelével együtt: a mező hátulról jön. A szám egy cikkben áll, amely egy kézikönyv példáját számolja újra."
+          },
+          "share": {
+            "title": "20 mm-rel odébb: 82,4%",
+            "setting": "4 mm távolság, 100-as jóság, kondenzátorral.",
+            "reads": "A lehető legnagyobb rész, pusztán a csatolás és a jóság szorzatából.",
+            "why": "Azt a képletet ellenőrzi, amely kondenzátorral a részt megszabja. Az U magából az oldalból jön."
+          },
+          "coils": {
+            "title": "A teljes tekercsek darabról darabra: 0,161",
+            "setting": "10 mm távolság, 15 mm eltolás.",
+            "reads": "Mind a száz menetpár, osztva egy tekercs induktivitásával.",
+            "why": "A csatolást egy másik úton ellenőrzi, elliptikus integrálok nélkül.",
+            "step": "Minden menetet 64 egyenes darabra osztunk, és a két körre szóló képletet a darabok minden párjára összegezzük. Ehhez jön az induktivitás: minden menet önmagában, a kerek huzalból való kör képletével, és amit egy tekercs menetei egymásnak átadnak."
+          },
+          "bare": {
+            "title": "Kondenzátor nélkül: 34,5%",
+            "setting": "20 mm-rel odébb, 4 mm távolság, 100-as jóság, kondenzátor nélkül.",
+            "reads": "Az áram a telefonban az átadott feszültségből, majd a legnagyobb rész az összes terhelés közül.",
+            "why": "Azt ellenőrzi, mennyit számít a kondenzátor. A csatolás magából az oldalból jön.",
+            "step": "A források szerint a mező feszültséget kelt a felső tekercsben, és a rezonancia gyenge csatolásnál segít. Ebből áll össze az áramkör, a legjobb terhelést pedig próbálgatással szűkítjük be, nem az oldal képletével."
+          },
+          "measured": {
+            "title": "Valódi tekercseken mérve: 0,43",
+            "setting": "A telefon középen, 6,7 mm távolság.",
+            "reads": "A távolságot az átmérők arányában növeljük; a csatolás közben nem változik.",
+            "why": "Egy méréssel veti össze a modellt. A 0,46 8%-kal nagyobb; a forrás nem közli a mért tekercsek menetszámát és belső átmérőjét.",
+            "step": "Az értéket egy grafikonról olvastuk le, körülbelül 0,01 pontossággal: 30 mm átmérőjű tekercsek, 5 mm távolság, eltolás nélkül. Az oldal tekercsei 40 mm-esek. Ha minden hossz ugyanabban az arányban nő, a csatolás nem változik; az 5-ből így lesz 6,7 mm."
+          }
+        }
+      }
+    }
+  }
+}

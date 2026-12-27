@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "firstgirl": {
+      "at": {
+        "village": "En un pueblo inventado, cada familia desea una niña. Si el primer hijo es una niña, ahí se queda. Si no, llega otro, y otro más, hasta que hay una niña. Entonces la familia para.",
+        "question": "Cada columna es una familia, con el mayor de los hijos abajo. Piénselo primero: ¿hay en este pueblo más niñas, más niños o los mismos? Elija después otras reglas."
+      },
+      "view": {
+        "village": "Las últimas familias, hijo por hijo, y debajo la proporción de niñas, contada de dos maneras",
+        "last": "Las últimas familias, hasta la número {{family}}",
+        "share": "proporción de niñas",
+        "families": "número de familias",
+        "births": "Niñas y niños entre los primeros, segundos, terceros y siguientes hijos",
+        "births_share": "De cada 100 familias, tantas tienen ese hijo",
+        "order": "qué lugar ocupa el hijo en la familia"
+      },
+      "legend": {
+        "by_child": "entre todos los hijos",
+        "by_family": "media de las familias"
+      },
+      "rules": {
+        "girl": "Una niña",
+        "ahead": "Más niñas que niños",
+        "both": "Una niña y un niño",
+        "two": "Dos hijos"
+      },
+      "play": {
+        "title": "Una regla para todas las familias",
+        "hint": "Elija cuándo para una familia. Añada familias de una en una y deje después que lleguen muchas, hasta 100 000.",
+        "one": "Una familia",
+        "other": "Otras familias",
+        "rule": "Una familia para en cuanto tiene:",
+        "caption": "Los círculos llenos son niñas, los cuadrados vacíos son niños. La línea de puntos es la probabilidad de niña que ha fijado.",
+        "families": "Número de familias",
+        "most": "Máximo de hijos",
+        "girl": "Probabilidad de niña",
+        "status": {
+          "running": "Están llegando familias.",
+          "counted": "Familias: {{families}}. Hijos: {{children}}, de ellos niñas: {{girls}}. Es el {{child}} % de todos los hijos y, como media de las familias, el {{family}} %."
+        }
+      },
+      "figures": {
+        "by_child": "Niñas entre todos los hijos",
+        "by_family": "Niñas, media de las familias",
+        "size": "Hijos por familia",
+        "ahead": "Familias con más niñas que niños",
+        "girl_siblings": "Hermanos de una niña, de media",
+        "boy_siblings": "Hermanos de un niño, de media",
+        "expected": "a la larga {{value}}"
+      },
+      "sweet": {
+        "answer": "No. En este modelo, la proporción de niñas entre todos los hijos sigue siendo a la larga la probabilidad de un solo nacimiento, sea cual sea la regla de las familias. En un pueblo pequeño varía mucho, pero eso es azar.",
+        "caption": "Su pueblo con la regla elegida, familias: {{families}}. Lleno: niñas; vacío: niños. Hacia la derecha nunca hay más hijos, a menudo menos, y las dos barras quedan más o menos iguales si hay muchas familias y las probabilidades son iguales.",
+        "next": "Una regla solo decide quién tiene otro hijo. No decide qué será. Con probabilidades iguales, la mitad de los primeros hijos son niñas, la mitad de los segundos y la mitad de los terceros. Así que lo es también la mitad de todos.",
+        "families": "¿Por qué es tan fácil equivocarse? Porque se piensa en familias. Con la primera regla y probabilidades iguales, la mitad de las familias tiene un solo hijo, una niña: su proporción es del 100 %. Los niños están en las pocas familias grandes, y cada una de ellas cuenta una sola vez en la media. Así sale un 69,3 %, aunque entre todos los hijos hay un 50 % de niñas.",
+        "table": "A la larga, con un máximo de {{most}} hijos por familia y una probabilidad de niña del {{chance}} %. Proporciones en tanto por ciento. La regla cambia el número de hijos y la media de las familias, pero no la última columna."
+      },
+      "table": {
+        "name": "Cuatro reglas comparadas",
+        "rule": "Parar con",
+        "size": "Hijos por familia",
+        "by_family": "Niñas, media de las familias",
+        "by_child": "Niñas entre todos los hijos"
+      },
+      "model": {
+        "intro": "En el modelo, cada hijo es una niña con la misma probabilidad p, sin importar lo que vino antes. Una familia solo ve los hijos que ya tiene y decide entonces si para. Al llegar al máximo fijado, para en todo caso.",
+        "wald": "Estas son las niñas que tiene una familia de media: la probabilidad p por su número medio de hijos. Vale para toda regla que no mire al futuro, mientras el número medio de hijos sea finito. Se llama ecuación de Wald. Al dividir por el número de hijos queda p.",
+        "geometric": "La probabilidad de que la primera niña sea el hijo n-ésimo: primero n − 1 niños, luego una niña. Con probabilidades iguales, la mitad de las familias tiene un hijo, un cuarto tiene dos y un octavo tres.",
+        "size": "Estos son los hijos que necesita una familia de media hasta la primera niña. Con p = 50 % son dos: una niña y, de media, un niño. Solo una de cada 4096 familias tiene doce niños seguidos.",
+        "own": "La media de las familias con probabilidades iguales. Una familia con n hijos tiene una niña, es decir, una proporción de 1/n. Multiplicada por su probabilidad y sumado todo, da el logaritmo natural de 2, el 69,3 %. Un máximo de 12 hijos apenas cambia nada.",
+        "siblings": "También los hermanos delatan la regla. Con la primera regla y probabilidades iguales, una niña tiene de media un hermano, un niño tres. Es que los niños viven en las familias grandes.",
+        "ceiling": "Con la regla «Más niñas que niños» y un máximo de 12 hijos, el 77,4 % de las familias acaba con más niñas que niños. Aun así, a la larga hay los mismos: las demás familias tienen 12 hijos, y algunas muchos más niños. Con un máximo de 20 hijos es el 82 % de las familias, pero con 6,2 hijos en vez de 4,6. Sin ningún máximo y con probabilidades iguales, el número medio de hijos no tendría fin, y la ecuación de arriba dejaría de valer.",
+        "natural": "En la realidad nacen unos 105 niños por cada 100 niñas. La probabilidad de niña es entonces del 48,8 %, y una familia necesitaría de media 2,05 hijos hasta la primera.",
+        "couples": "El modelo da a todas las parejas la misma probabilidad. Si variara de una pareja a otra, parar sí podría desplazar un poco la proporción. Un ejemplo calculado: si la mitad de las parejas tiene una probabilidad del 40 % y la otra mitad del 60 %, con la primera regla son niñas el 48 % de los hijos en vez del 50 %, porque las primeras tienen más hijos.",
+        "real": "Los economistas Deepankar Basu y Robert de Jong estudiaron en 2010 familias que esperan un hijo varón. También en ellas, parar por sí solo no cambia la proporción al nacer. Pero las niñas tienen más hermanos que los niños. Lo encontraron en muchos países de Asia meridional, el Sudeste Asiático y el norte de África.",
+        "game_link": "Otro juego que dura hasta el primer acierto:",
+        "runs_link": "Cuántas veces seguidas sale la misma cara de una moneda:"
+      },
+      "computed": {
+        "drawn": "Aquí no hay ninguna ecuación diferencial, solo azar. Un generador aleatorio con un valor inicial fijo da un número a cada hijo. Si está por debajo de la probabilidad de niña, es una niña. Al cambiar la regla, las familias conservan sus números: los hijos que existen con ambas reglas son los mismos.",
+        "exact": "Los valores «a la larga» no salen de un sorteo. Hijo por hijo se sigue calculando la probabilidad de cada familia posible, hasta que la regla o el máximo la terminan. De ahí salen todas las medias.",
+        "left_out": "Se dejan fuera los gemelos, las probabilidades que dependen de la pareja o de la edad de los padres, las muertes y toda selección del sexo."
+      },
+      "symbols": {
+        "p": "probabilidad de que un hijo sea niña",
+        "N": "número medio de hijos de una familia",
+        "M": "número medio de niñas de una familia",
+        "P": "probabilidad de que la primera niña sea el hijo n-ésimo",
+        "n": "número de orden del hijo en la familia",
+        "a": "proporción de niñas, media de las familias"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firstgirl": {
+          "children": {
+            "title": "Hasta la primera niña hacen falta de media dos hijos",
+            "setting": "Regla: una niña. Máximo 20 hijos, probabilidad del 50 %.",
+            "reads": "Uno dividido por la probabilidad.",
+            "why": "Comprueba el número medio de hijos. La fuente no conoce máximo, la página para en 20 hijos. Eso supone una millonésima."
+          },
+          "own": {
+            "title": "Como media de las familias, el 69,3 % son niñas",
+            "setting": "Regla: una niña. Máximo 20 hijos, probabilidad del 50 %.",
+            "reads": "La proporción 1/n de cada familia, por su probabilidad.",
+            "why": "Comprueba la proporción contada por familias y no por hijos. A mano: ln 2 = 0,693.",
+            "step": "La probabilidad de n hijos es 1/2ⁿ, y la proporción de niñas es entonces 1/n. La suma de 1/(2ⁿ · n) es ln 2 según la segunda fuente."
+          },
+          "ahead": {
+            "title": "El 77,4 % de las familias acaba con más niñas",
+            "setting": "Regla: más niñas que niños. Máximo 12 hijos, probabilidad del 50 %.",
+            "reads": "Todas las familias menos aquellas en que las niñas nunca van por delante.",
+            "why": "Comprueba las familias que paran con más niñas que niños. A mano: 1 − 924/4096 = 77,44 %.",
+            "step": "Doce hijos pueden sucederse de 4096 maneras. En 924 de ellas nunca hay más niñas que niños. Solo esas familias no alcanzan nunca su meta."
+          },
+          "natural": {
+            "title": "Con 105 niños por cada 100 niñas: 2,05 hijos",
+            "setting": "Regla: una niña. Máximo 20 hijos, probabilidad del 48,8 %.",
+            "reads": "Todos los nacimientos divididos por las niñas.",
+            "why": "Comprueba el número medio de hijos con la proporción que vale más o menos en todo el mundo. A mano: 205/100 = 2,05.",
+            "step": "La probabilidad de niña es 100/205. Uno dividido por esta probabilidad es 2,05. El máximo de 20 hijos lo cambia en menos de dos millonésimas."
+          },
+          "siblings": {
+            "title": "Un niño tiene de media tres hermanos",
+            "setting": "Regla: una niña. Máximo 20 hijos, probabilidad del 50 %.",
+            "reads": "Las familias grandes tienen más niños, así que cuentan más veces.",
+            "why": "Comprueba los hermanos contados desde los niños. A mano: (2 + 1)/1 = 3. El máximo de 20 hijos lo cambia en 19 millonésimas.",
+            "step": "Una familia con b niños y una niña da a cada uno de sus niños b hermanos. Promediado sobre todos los niños, es la media de b² dividida por la media de b. Según la fuente, b tiene media 1 y varianza 2, así que b² tiene media 3."
+          },
+          "drawn": {
+            "title": "Entre 200 000 hijos, la mitad son niñas",
+            "setting": "100 000 familias del comienzo de la página. Regla: una niña, máximo 12 hijos, probabilidad del 50 %.",
+            "reads": "Todas las niñas del pueblo divididas por todos los hijos.",
+            "why": "Comprueba las familias sorteadas. Con unos 200 000 hijos, la proporción varía en 0,11 puntos porcentuales. Se admite el triple."
+          }
+        }
+      },
+      "symbols": {
+        "firstgirl_N": "número medio de hijos de una familia",
+        "firstgirl_p": "probabilidad de que un hijo sea niña",
+        "firstgirl_a": "proporción de niñas, media de las familias",
+        "firstgirl_n": "número de hijos de una familia",
+        "firstgirl_P": "proporción de familias con más niñas que niños",
+        "firstgirl_g": "número medio de hermanos de un niño",
+        "firstgirl_m": "número medio de niños de una familia",
+        "firstgirl_s": "varianza del número de niños de una familia",
+        "firstgirl_share": "proporción de niñas entre todos los hijos",
+        "firstgirl_M": "número de niñas",
+        "firstgirl_K": "número de hijos"
+      }
+    }
+  }
+}

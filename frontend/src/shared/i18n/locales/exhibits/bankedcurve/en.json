@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bankedcurve": {
+      "at": {
+        "road": "On a motorway slip road, a racetrack or a railway line the bend often lies aslant: higher on the outside than on the inside. At one particular speed, in the model, you would get round even with no grip at all.",
+        "here": "Here the road is tilted by 15°, far steeper than usual, and almost as slippery as ice. Find the speed that fits. Then drive faster and slower until the car slips."
+      },
+      "view_road": "Road and car from behind, the bend’s middle on the left",
+      "view_bend": "The bend from above, the car on the road",
+      "view_chart": "The grip needed over the speed",
+      "view_trick": "Two cars cut open with a plumb line, on a flat and on a tilted road",
+      "legend": {
+        "middle": "← to the bend’s middle",
+        "load": "load: {{deg}}° from the vertical",
+        "limit": "the grip holds up to {{deg}}° aside",
+        "square": "square to the road: {{deg}}°"
+      },
+      "play": {
+        "title": "Drive through the bend",
+        "hint": "Set speed, tilt, radius and grip. The load is your weight and the pull outwards taken together, as you feel it in the car.",
+        "fit": "Speed that fits",
+        "flat": "Flat road",
+        "caption": "The arrow shows only the load’s direction. As long as it stays within the coloured fan, the tyres hold. If the car slips, it stops at the road’s edge. After every change it starts in the middle again.",
+        "bend_caption": "From above, to scale and at the speed you set: the car stands still, the road runs past.",
+        "speed": "Speed",
+        "speed_hint": "It stays the same all through the bend.",
+        "bank": "Tilt of the road",
+        "bank_hint": "How much the road falls towards the bend’s middle. Ordinary roads hardly go beyond 5°, short cycling tracks reach about 45°.",
+        "radius": "Radius of the bend",
+        "radius_hint": "Small means tight. The railway curve in the example further down has 1746 m.",
+        "grip": "Grip of the tyres",
+        "grip_hint": "How much friction a tyre makes of its pressure on the road. A textbook gives 1.0 for rubber on dry concrete, 0.7 on wet and 0.1 for shoes on ice.",
+        "neutral": "Speed that suits the bend",
+        "needed": "Grip needed",
+        "slowest": "Holds from",
+        "fastest": "Holds up to",
+        "lean": "Load from the vertical",
+        "felt": "Load on the people inside",
+        "felt_note": "1 g is one’s own weight",
+        "status": {
+          "slips_out": "Too fast: the car slips outwards and is at the edge after {{edge}} s. It would keep its line up to {{fastest}} km/h.",
+          "slips_in": "Too slow for this slope: the car slips down to the inside and is at the edge after {{edge}} s. It would keep its line from {{slowest}} km/h.",
+          "fits": "It fits: the load presses straight into the road. Sideways the tyres need practically no grip.",
+          "flat": "The car stays, but only thanks to its tyres: the flat road gives no help. It needs a grip of {{needed}} and has {{grip}}.",
+          "faster": "The car stays. It is faster than the {{neutral}} km/h that fit, so the load pulls outwards. It needs a grip of {{needed}} and has {{grip}}.",
+          "slower": "The car stays. It is slower than the {{neutral}} km/h that fit, so the load pulls inwards. It needs a grip of {{needed}} and has {{grip}}."
+        }
+      },
+      "chart": {
+        "axis": "speed in km/h",
+        "needed": "grip needed",
+        "there": "grip there is: {{grip}}",
+        "caption": "In the grey areas the car slips. Where the line touches naught, the speed fits. The dot is your drive; if it needs more grip than 1, it stands at the upper edge."
+      },
+      "model": {
+        "answer": "In a bend you are pulled outwards, the more so the faster you go. A tilted road takes up that pull: it pushes the car a little towards the bend’s middle itself. So the tyres have less to hold.",
+        "load_intro": "In the car you feel two things at once, your weight downwards and the pull outwards. Together they make a load that points aslant, down and outwards.",
+        "load": "How far the load leans depends only on speed and radius. Twice the speed pulls outwards four times as hard.",
+        "neutral": "If the road stands exactly square to the load, α equals θ. Then everything presses straight into the surface and nothing pulls sideways. That gives the speed that fits.",
+        "grip": "At any other speed the load, seen from the road, points a little sideways. The tyres have to take that up, and they cannot do more than their grip.",
+        "limits": "The grip lets the load point aside by an angle φ whose tangent is μ. That gives the highest and the lowest speed. If φ is larger than the tilt, a standing car stays where it is, too.",
+        "numbers": "With a radius of 100 m and a tilt of 15°, 58 km/h fits. With a grip of 0.1 the car keeps its line from 45.6 to 69.3 km/h. On a flat road the same grip would do only up to 35.6 km/h. At 80 km/h the car slips to the outer edge in 2.1 s, standing still to the inner one in 1.8 s.",
+        "road": "Ordinary roads are much flatter. In Germany, according to Wikipedia, the slope can be raised to 8 % in bends, which is 4.6°. In a bend of 200 m that fits only 45 km/h in the model. At 80 km/h the tyres need a grip of 0.17 instead of 0.25 on a flat road: the tilt takes a third off them. In return a standing car stays put on 8 % even with a grip of 0.1, but not on 15°.",
+        "rail": "On a railway the outer rail lies higher. An example from Wikipedia: with a radius of 1746 m and a height difference of 152 mm, 150 km/h fits. For 201 km/h, 119 mm would be missing. Faster trains press harder on the outer rail, slower ones on the inner, so the height is a compromise.",
+        "track": "Cycling tracks 250 m long have bends of 19 to 25 m radius and are tilted there by about 45°. In the model that fits 49 to 56 km/h. A rule of thumb gives 40 to 50 km/h as the speed at which riders stand square to the track.",
+        "real": "The textbook does not give the grip of a tyre on ice, and we found no measurement of a car in a tilted bend. This is a model, not driving advice.",
+        "lean": "Whoever rides on two wheels does the leaning himself:",
+        "wall": "Where the road stands fully upright:"
+      },
+      "computed": {
+        "closed": "Everything here is a closed formula, without time steps. Only when the grip does not suffice does a motion come in: what is left of the load speeds the car up sideways.",
+        "slip": "The first part in the brackets pulls sideways, the second is the friction holding against it. The acceleration and 2.5 m of way give the time to the edge.",
+        "assumed": "Assumed are a road 7 m wide with the car in its middle, and tyres that grip as well slipping as holding. While the car slips, speed, direction and radius stay as they were.",
+        "left_out": "Not reckoned: that a tall vehicle can tip over, the different loads on the wheels, the suspension, the grip that motor and brakes use up, the air, and the way from the straight into the bend."
+      },
+      "sweet": {
+        "trick": "Imagine a plumb line hung in the car. It shows where the load pulls. On a flat road it hangs aslant in the bend, and the tyres have to hold that. On the tilted road, at the speed that fits, it hangs straight to the car’s floor, as if the car stood still.",
+        "flat": "flat",
+        "tilted": "tilted",
+        "needs": "grip needed: {{grip}}",
+        "caption": "The same bend of 100 m, twice at 58 km/h. On the left the road is flat, on the right tilted by 15°.",
+        "mass": "Mass does not matter. A heavy car is pulled outwards harder, but pressed onto the road harder by just as much. So in the model one tilt suits a lorry and a small car equally well, as long as they go equally fast."
+      },
+      "symbols": {
+        "alpha": "angle between the load and the vertical",
+        "theta": "tilt of the road",
+        "v": "speed",
+        "r": "radius of the bend",
+        "g": "acceleration of gravity, 9.81",
+        "v0": "speed that fits",
+        "mu0": "grip needed",
+        "mu": "grip of the tyres, the coefficient of friction",
+        "vmax": "highest speed that holds",
+        "vmin": "lowest speed that holds",
+        "phi": "angle the grip allows",
+        "a": "acceleration sideways",
+        "n": "load divided by the weight"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bankedcurve": {
+          "highway": {
+            "title": "The motorway bend",
+            "setting": "105 km/h at a radius of 1200 m.",
+            "reads": "The textbook gives 4.14°.",
+            "why": "Checks which tilt fits speed and radius. The book reckons with g = 9.80."
+          },
+          "timid": {
+            "title": "Very slowly on the slope",
+            "setting": "20 km/h at a radius of 100 m and a tilt of 15°.",
+            "reads": "The textbook gives a grip of at least 0.234.",
+            "why": "Checks the grip needed by a car that is too slow."
+          },
+          "train": {
+            "title": "The railway curve",
+            "setting": "1746.4 m of radius, 152.4 mm of height over a width of 1511.3 mm.",
+            "reads": "The source gives 149.99 km/h.",
+            "why": "Checks the speed that fits."
+          },
+          "deficiency": {
+            "title": "The faster train",
+            "setting": "201.17 km/h on the same curve.",
+            "reads": "The source gives 118.7 mm.",
+            "why": "Checks how far the load leans: the outer rail would have to lie that much higher for it to fit."
+          },
+          "fastest": {
+            "title": "The highest speed",
+            "setting": "100 m of radius, 15° of tilt, a grip of 0.1.",
+            "reads": "Worked out by hand: 69.32 km/h.",
+            "why": "Checks the upper limit.",
+            "step": "The road’s push follows from everything cancelling up and down, with friction at its limit. Then the speed is narrowed down by halving until push and friction together make exactly the circle."
+          },
+          "slip": {
+            "title": "The slip",
+            "setting": "80 km/h in the same bend.",
+            "reads": "Worked out by hand: 2.08 s for 2.5 m.",
+            "why": "Checks how long the car takes to the edge.",
+            "step": "The pull outwards, weight and friction along the road give the acceleration. From it speed and way are added up in steps of a ten-thousandth of a second until 2.5 m are reached."
+          }
+        }
+      },
+      "symbols": {
+        "bankedcurve_theta": "tilt of the road or the track",
+        "bankedcurve_alpha": "angle between the load and the vertical",
+        "bankedcurve_v": "speed",
+        "bankedcurve_r": "radius of the bend",
+        "bankedcurve_g": "acceleration of gravity, 9.81",
+        "bankedcurve_mu": "grip of the tyres, the coefficient of friction",
+        "bankedcurve_h": "height difference between the two rails",
+        "bankedcurve_w": "width it is measured over",
+        "bankedcurve_dh": "missing height difference",
+        "bankedcurve_n": "push of the road per kilogram",
+        "bankedcurve_q": "pull outwards per kilogram",
+        "bankedcurve_a": "acceleration sideways",
+        "bankedcurve_s": "way sideways",
+        "bankedcurve_t": "time"
+      }
+    }
+  }
+}

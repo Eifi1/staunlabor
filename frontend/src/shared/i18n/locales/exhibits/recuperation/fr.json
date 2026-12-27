@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "recuperation": {
+      "at": {
+        "car": "Une voiture électrique peut ralentir sans utiliser ses freins. Les roues font alors tourner le moteur, qui travaille en générateur : il refait de l’électricité avec le mouvement, et elle va dans la batterie. On appelle cela le freinage récupératif.",
+        "page": "Ici, une telle voiture franchit un col : elle monte d’un côté et descend d’autant de l’autre. Sous la montagne, vous voyez la batterie se vider et se remplir."
+      },
+      "view_scene": "Une voiture franchit un col ; dessous, la charge de la batterie, qui baisse à la montée et remonte à la descente, mais pas jusqu’au départ",
+      "view_balance": "Barres : où est passée l’électricité de tout le col",
+      "view_trick": "La part qui revient sur le plat selon le trajet d’un arrêt à l’autre, à 50 et à 120 km/h",
+      "play": {
+        "title": "Franchissez le col",
+        "hint": "Rendez d’abord le col deux fois plus haut, puis deux fois moins raide. L’un des deux change la part qui revient, l’autre non.",
+        "battery": "La batterie au col",
+        "battery_room": "A de la place",
+        "battery_full": "Est pleine",
+        "height": "Hauteur du col",
+        "height_hint": "Au-dessus de la vallée, la même des deux côtés.",
+        "grade": "Pente",
+        "grade_hint": "De combien de mètres on monte pour 100 m de trajet horizontal.",
+        "speed": "Vitesse",
+        "speed_hint": "La même à la montée et à la descente.",
+        "mass": "Masse de la voiture",
+        "mass_hint": "Avec tout ce qu’elle contient.",
+        "limit": "La batterie accepte au plus",
+        "limit_hint": "Une batterie pleine n’accepte rien, une batterie froide peu. Les freins à friction se chargent du surplus.",
+        "status": {
+          "normal": "Montée : {{up}} kWh ; la descente en rend {{down}} kWh : {{pct}} %.",
+          "limited": "La batterie n’accepte pas plus de {{limit}} kW ; les freins changent le reste en chaleur.",
+          "full": "Montée : {{up}} kWh ; la descente ne rend rien : la batterie n’accepte rien et les freins chauffent.",
+          "flat": "Montée : {{up}} kWh. Le col est trop doux pour cette vitesse : même en descente le moteur doit tirer, et rien ne revient."
+        },
+        "up": "Consommé à la montée",
+        "down": "Gagné à la descente",
+        "net": "Tout le col coûte",
+        "share": "Revient de la montée",
+        "share_note": "de quoi remonter {{m}} m",
+        "wheels": "Puissance des roues en descente",
+        "wheels_note": "dont {{kw}} kW dans la batterie",
+        "way": "Trajet de chaque côté",
+        "way_note": "{{min}} min de route",
+        "charge": "Charge de la batterie",
+        "caption": "Le col est dessiné plus raide qu’il n’est, et le trajet dure toujours 12 s ici. La courbe du bas montre la charge de la batterie, comptée depuis le départ ; son échelle s’adapte. L’écart final avec la ligne tiretée est ce que le col a coûté."
+      },
+      "balance": {
+        "back": "de retour",
+        "tyres": "pneus",
+        "air": "air",
+        "drive": "moteur, batterie",
+        "friction": "freins à friction",
+        "caption": "Où est passée l’électricité donnée par la batterie, montée et descente ensemble. Une barre pleine serait le tout."
+      },
+      "trick": {
+        "town": "50 km/h",
+        "motorway": "120 km/h",
+        "axis": "trajet d’un arrêt à l’autre, km",
+        "caption": "Sur le plat, avec la voiture de 1800 kg : la part de l’électricité qui revient à chaque arrêt. Points : un arrêt tous les 500 m à 50 km/h, un tous les 20 km à 120 km/h. En tirets, la limite supérieure."
+      },
+      "model": {
+        "intro": "Une voiture en haut du col a de l’énergie stockée dans sa hauteur. Elle n’est pas perdue : en redescendant, elle ressort. Ce qui est perdu, c’est ce que prennent les pneus et l’air en chemin, et une part à chaque passage par le moteur et la batterie.",
+        "height": "L’énergie de la hauteur. 1800 kg à 1000 m font 4,9 kWh.",
+        "passes": "À la montée, la batterie paie la hauteur et les résistances, et elle paie plus que ce qui arrive aux roues. À la descente, les pneus et l’air prélèvent d’abord leur part, et de ce que donnent les roues, une partie seulement atteint de nouveau la batterie. Cette formule vaut tant que la batterie accepte tout et que la route est assez raide.",
+        "share": "La part qui revient. La hauteur n’y figure plus : un col deux fois plus haut coûte deux fois plus et rend deux fois plus. Ce qui compte, c’est le rapport entre la force de la pente et les résistances.",
+        "answer": "La réponse pour cette voiture, dans ce modèle : avec 8 % de pente et à 60 km/h, la montée coûte 7,0 kWh et 3,3 kWh reviennent, soit 47 %. Avec 4 % de pente, c’est 30 % ; avec 12 %, 54 %. À 100 km/h au lieu de 60, la part tombe à 35 %, car l’air prend davantage. Elle ne dépasse jamais 71 %, même sans pneus ni air."
+      },
+      "computed": {
+        "forces": "Ce qui retient la voiture : les pneus avec une part fixe du poids, l’air avec le carré de la vitesse.",
+        "limit": "La puissance qui entre dans la batterie en descente. Elle est limitée. Ce que le générateur donnerait en plus devient de la chaleur dans les freins à friction. Si la parenthèse est négative, le moteur doit tirer même en descente.",
+        "stops": "Sur le plat, l’énergie du mouvement prend la place de la hauteur. Elle revient en partie à chaque arrêt ; ce que les pneus et l’air ont pris jusque-là, non. En simplifiant : la résistance agit sur tout le trajet comme à pleine vitesse, et la batterie accepte tout.",
+        "values": "La voiture est inventée, mais ordinaire : 1800 kg, une résistance au roulement de 1 % du poids, une surface de traînée de 0,65 m². De la batterie aux roues et retour, on suppose un rendement de 0,84 dans chaque sens. Ensemble cela fait 71 %, d’après une analyse d’une Nissan Leaf qui donne 70 % pour l’aller et retour.",
+        "real": "Face à la mesure : le club automobile allemand ADAC a fait monter et descendre à trois voitures, sur un banc d’essai, la route du Kesselberg en Bavière, 5,5 km dans chaque sens (rapport de 2024). De ses chiffres de montée et de descente, il résulte qu’une Dacia Spring a récupéré 27 %, une Tesla Model Y 36 % et une BMW i7 44 %. Le modèle donne 29, 36 et 38 % si l’on suppose 253 m de hauteur et 60 km/h ; ni l’un ni l’autre ne figure dans le rapport. L’ADAC lui-même indique 35, 40 et 50 % : il compte apparemment ce qui est entré dans la batterie sans retrancher ce que le moteur a pris par moments à la descente.",
+        "left_out": "Laissés de côté : le chauffage et l’éclairage, un rendement qui change avec la vitesse et la charge, les virages et les arrêts, le vent, les derniers mètres avant l’arrêt, et le fait que seules les roues motrices peuvent récupérer. Le modèle ne vérifie pas non plus si le moteur est assez fort pour la montée."
+      },
+      "sweet": {
+        "trick": "En ville, une voiture électrique récupère beaucoup, sur l’autoroute peu. Ce n’est pas la vitesse, c’est qu’on y freine rarement. Avec un arrêt tous les 500 m à 50 km/h, 41 % reviennent dans ce modèle ; avec un arrêt tous les 20 km à 120 km/h, 5 % seulement.",
+        "same": "À nombre d’arrêts égal, c’est l’inverse. Avec un arrêt par kilomètre, c’est 44 % à 120 km/h et 29 % à 50 km/h : la voiture rapide a tellement plus d’énergie de mouvement que la résistance de l’air, plus grande, ne suit pas. Il faut pour cela que la batterie accepte tout. Depuis 120 km/h, même un freinage doux de 1 m/s² représente 60 kW aux roues.",
+        "measured": "On a mesuré, en moyenne sur 19 voitures, 33 % en ville et 12 % sur l’autoroute, dans un cycle de conduite fixé, sur banc d’essai (mesures de Green NCAP, exploitées par l’ADAC). Récupérer ne rend pas la conduite gratuite : celui qui n’a pas à freiner consomme le moins.",
+        "links": "Ce que coûte une allure régulière, et la longueur d’un freinage :"
+      },
+      "symbols": {
+        "Eh": "énergie de la hauteur",
+        "m": "masse de la voiture",
+        "g": "accélération de la pesanteur",
+        "h": "hauteur du col",
+        "Eup": "électricité que coûte la montée",
+        "Edown": "électricité qui revient en descente",
+        "eta": "rendement entre batterie et roues, dans chaque sens",
+        "F": "force des pneus et de l’air ensemble",
+        "s": "trajet de chaque côté",
+        "alpha": "angle de la pente",
+        "cR": "coefficient de roulement",
+        "rho": "masse volumique de l’air",
+        "cwA": "surface de traînée",
+        "v": "vitesse",
+        "P": "puissance vers la batterie",
+        "Pmax": "puissance maximale qu’accepte la batterie",
+        "q": "part qui revient",
+        "K": "énergie de mouvement de la voiture",
+        "d": "trajet d’un arrêt à l’autre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recuperation": {
+          "spring": {
+            "title": "Dacia Spring au Kesselberg : 26,8 %",
+            "setting": "1180 kg, 253 m de hauteur sur 5,5 km, 60 km/h. La hauteur et la vitesse ne figurent pas dans le rapport ; ce sont celles de la route au-dessus de Kochel am See et de sa limitation.",
+            "reads": "En montée 26,35 kWh/100 km, en descente −7,05 : 26,8 % reviennent.",
+            "why": "Teste le modèle sur une voiture légère. Il donne 28,7 %, soit 7,4 % de plus ; 10 % sont admis, car il prend la même forme et le même rendement pour toutes les voitures."
+          },
+          "model_y": {
+            "title": "Tesla Model Y au Kesselberg : 36,1 %",
+            "setting": "2186 kg, le reste comme pour la Dacia.",
+            "reads": "En montée 48,74 kWh/100 km, en descente −17,6 : 36,1 % reviennent.",
+            "why": "Le modèle donne 35,8 %. Il n’est si proche que pour le rapport : en montée et en descente il est chaque fois plus de 10 % trop bas, et cela se compense."
+          },
+          "i7": {
+            "title": "BMW i7 en montée : 59,34 kWh/100 km",
+            "setting": "2830 kg, le reste comme pour la Dacia. On compare la montée, ramenée à 100 km.",
+            "reads": "En montée, la i7 a consommé 59,34 kWh/100 km.",
+            "why": "Teste la montée seule. Le modèle donne 55,0, soit 7,3 % de moins. Pour récupérer, la vraie voiture fait mieux que le modèle : 44 au lieu de 38 %."
+          },
+          "leaf": {
+            "title": "Aller et retour par le moteur et la batterie : 70 %",
+            "setting": "Le col de la page. Les pneus et l’air sont retirés de la part qui revient.",
+            "reads": "Aller et retour, le rendement du freinage atteint 70 %.",
+            "why": "Teste que chaque passage par le moteur et la batterie compte exactement une fois : 0,84 · 0,84 = 70,6 %. La valeur 0,84 est choisie d’après cette source."
+          },
+          "limit": {
+            "title": "Chargée à 15,9 kW : 2,224 kWh",
+            "setting": "Le col avec 12 % de pente ; la batterie accepte au plus 15,9 kW.",
+            "reads": "C’est la plus grande puissance entrée dans la batterie de la Dacia Spring à la descente.",
+            "why": "Teste la limite : sans elle, 3,564 kWh reviendraient.",
+            "step": "Les roues donneraient davantage, donc la batterie charge à 15,9 kW pendant toute la descente. À 12 %, 1000 m de hauteur font 8,393 km de route, à 60 km/h 8,393 min. 15,9 kW · 8,393/60 h = 2,224 kWh."
+          },
+          "gentle": {
+            "title": "Trop doux : −2,074 kWh",
+            "setting": "2 % de pente et 100 km/h.",
+            "reads": "La résistance au roulement vaut environ un centième du poids, celle de l’air ½·c_x·A·ρ·v².",
+            "why": "Teste le cas où rien ne revient en descente : le rendement doit alors diviser et non multiplier.",
+            "step": "Poids 17 658 N. La hauteur donne 17,658 MJ, les pneus prennent 8,829 MJ sur 50 km de trajet horizontal, l’air, avec 301,95 N sur 50,01 km, 15,101 MJ. Il manque 6,272 MJ = 1,742 kWh ; divisés par 0,84, cela fait 2,074 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "recuperation_q": "part qui revient",
+        "recuperation_eta": "rendement entre batterie et roues, dans chaque sens",
+        "recuperation_m": "masse de la voiture",
+        "recuperation_g": "accélération de la pesanteur",
+        "recuperation_alpha": "angle de la pente",
+        "recuperation_F": "force des pneus et de l’air ensemble",
+        "recuperation_Eup": "électricité que coûte la montée",
+        "recuperation_s": "trajet de chaque côté",
+        "recuperation_Pmax": "puissance maximale qu’accepte la batterie",
+        "recuperation_v": "vitesse",
+        "recuperation_h": "hauteur du col",
+        "recuperation_Edown": "électricité qui revient en descente"
+      }
+    }
+  }
+}

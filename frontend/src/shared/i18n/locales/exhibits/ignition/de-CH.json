@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "ignition": {
+      "at": {
+        "coil": "Im Benzinmotor zündet ein Funke das Gemisch. Eine Zündkerze braucht dafür meist 12 000 bis 25 000 Volt, die Batterie im Auto hat aber nur 12. Dazwischen sitzt die Zündspule: zwei Wicklungen aus Draht auf einem gemeinsamen Eisenkern.",
+        "page": "Hier schliessen Sie den Stromkreis, lassen den Strom in der Spule wachsen und unterbrechen ihn. An einem Spalt in freier Luft sehen Sie, ob die Spannung für einen Funken reicht.",
+        "model": "Gerechnet wird mit den Daten einer Zündspule von Bosch, aber ohne Verluste. Eine echte Spule bleibt darum unter diesen Spannungen."
+      },
+      "view_scene": "Ein Stromkreis mit Batterie, Schalter und Zündspule, rechts ein Spalt zwischen zwei Kugeln",
+      "view_filling": "Der Strom in der Spule, während der Schalter geschlossen ist",
+      "view_voltage": "Die Spannung am Spalt in den Mikrosekunden nach dem Öffnen des Schalters",
+      "view_break": "Die höchste Spannung, je nachdem, wie lange das Abschalten dauert",
+      "scene": {
+        "battery": "Batterie",
+        "capacitor": "Kondensator",
+        "closed": "Schalter zu",
+        "open": "Schalter offen",
+        "turns": "1 : {{v}} Windungen",
+        "spark": "Funke bei {{v}}",
+        "most": "höchstens {{v}}",
+        "caption": "Links fliesst der Strom der Batterie durch den Schalter, die Farbe im Eisen deutet das Magnetfeld an. Rechts steht die Spannung am Spalt. Das Füllen ist stark verlangsamt, das Öffnen noch viel stärker."
+      },
+      "chart": {
+        "amps": "Strom in der Spule, in Ampere",
+        "ms": "Millisekunden seit dem Schliessen",
+        "filling_caption": "So wächst der Strom. Beim Punkt öffnet der Schalter; gestrichelt ist, wie es weiterginge.",
+        "kv": "Spannung am Spalt, in Kilovolt",
+        "us": "Mikrosekunden seit dem Öffnen",
+        "needs": "{{mm}} mm brauchen {{v}}",
+        "voltage_caption": "Reicht die Spannung bis zur gestrichelten Linie, springt der Funke, und sie bricht zusammen. Gepunktet ist, wie sie ohne Funken verliefe.",
+        "peak_kv": "Höchste Spannung, in Kilovolt",
+        "break": "So lange dauert das Abschalten"
+      },
+      "play": {
+        "title": "Den Strom unterbrechen",
+        "hint": "Schalten Sie langsamer ab: Ab wann bleibt der Funke aus? Dann ändern Sie die Windungen.",
+        "break": "Dauer des Abschaltens",
+        "break_hint": "So lange braucht der Strom durch den Schalter, bis er null ist. Brennt zwischen den Kontakten ein Lichtbogen, dauert es länger; der Kondensator daneben hilft dagegen.",
+        "closed": "Schalter geschlossen",
+        "closed_hint": "So lange füllt sich die Spule. Ein Viertaktmotor mit vier Zylindern und einer einzigen Spule braucht bei 6000 Umdrehungen pro Minute alle 5 ms einen Funken.",
+        "turns": "Windungen rechts pro Windung links",
+        "turns_hint": "Die Spule von Bosch hat 80. Bei 1 fehlt die Übersetzung, dann wirkt nur das Abschalten.",
+        "gap": "Spalt",
+        "gap_hint": "Gerechnet mit 3 kV pro Millimeter, wie zwischen runden Kugeln in Luft bei normalem Druck. An Spitzen springt der Funke schon bei weniger.",
+        "amps": "Strom beim Öffnen",
+        "energy": "Energie in der Spule",
+        "primary": "Höchste Spannung links",
+        "peak": "Höchste Spannung rechts",
+        "reach": "Weitester Spalt",
+        "closing": "Spannung rechts beim Einschalten",
+        "status": {
+          "spark": "Nach {{us}} µs hat die Spannung {{needed}} erreicht, so viel braucht der Spalt: Der Funke springt. Ohne Funken stiege sie bis {{peak}}.",
+          "none": "Die Spannung steigt höchstens auf {{peak}}, der Spalt braucht {{needed}}: kein Funke."
+        }
+      },
+      "model": {
+        "intro": "Die linke Wicklung, die Primärwicklung, hat wenige dicke Windungen. Durch sie fliesst der Strom der Batterie. Die rechte, die Sekundärwicklung, hat viele dünne und führt zum Spalt. Beide umschliessen dasselbe Eisen und damit dasselbe Magnetfeld.",
+        "filling": "Ist der Schalter zu, wächst der Strom, erst rasch, dann immer langsamer, bis höchstens 3.9 A. Das Magnetfeld speichert dabei Energie: nach 4 ms sind es 2.8 A und 38 mJ.",
+        "law": "Eine Spule wehrt sich gegen jede Änderung ihres Stroms. Je rascher er sich ändert, desto grösser ist ihre Spannung. Beim Abschalten kommt sie daher ganz ohne die Batterie zustande.",
+        "most": "Beliebig hoch steigt sie nicht. Ist der Schalter offen, fliesst der Strom der Spule in den Kondensator und lädt ihn auf. Am höchsten ist die Spannung, wenn alle Energie dort angekommen ist: hier 333 V, 28-mal die Spannung der Batterie.",
+        "turns": "Jede Windung bekommt gleich viel Spannung. 80-mal so viele Windungen haben also 80-mal so viel: 26.7 kV. Auch die rechte Seite hat eine kleine Kapazität, mit Kerze und Kabel 72 pF. Von links gesehen zählt sie mit dem Quadrat der Windungszahl.",
+        "gap": "In freier Luft braucht ein Funke zwischen runden Kugeln rund 3 kV pro Millimeter. Der Spalt von 6 mm verlangt also 18 kV. Zwischen Spitzen genügt weniger, weil sich das elektrische Feld dort zusammendrängt. Im Zylinder ist das Gemisch verdichtet, dort ist für denselben Spalt mehr nötig.",
+        "real": "So weit weg ist das Modell nicht: Für Zündspulen an 12 V nennt Wikipedia 15 000 bis 30 000 V. Eine Rennspule von Bosch, die P65, gibt laut Datenblatt bei 5 A 24.3 kV und bei 7 A 33.2 kV.",
+        "left_out": "Weggelassen sind die Verluste im Eisen und im Draht beim Abschalten, das Feld, das nicht durch beide Wicklungen geht, die Sättigung des Eisens und was der Funke tut, wenn er brennt. Den Lichtbogen am Schalter vertritt nur die Dauer des Abschaltens."
+      },
+      "computed": {
+        "closed": "Für alles gibt es fertige Formeln, jede Stellung der Regler wird neu ausgerechnet. Angenommen ist, dass der Strom durch den Schalter gleichmässig auf null sinkt. Was er nicht mehr durchlässt, lädt die Kapazität.",
+        "swing": "Bis zum Ende des Abschaltens gilt die erste Zeile, danach die zweite. Spule und Kapazität bilden einen Schwingkreis; gezeigt wird nur sein erster Ausschlag. Die Spannung am Spalt ist n-mal so gross.",
+        "numbers": "Die Spule ist die «K12V» von Bosch: 9.7 mH, 3.1 Ω, 80 Windungen auf eine und 22 pF. Dazu kommen ein Kondensator von 0.22 µF und 50 pF für Kerze und Kabel. Selbst gewählt sind der Anfang mit 4 ms, 10 µs und 6 mm und dass andere Windungszahlen die Kapazität der Wicklung nicht ändern."
+      },
+      "sweet": {
+        "answer": "In zwei Schritten. Zuerst sammelt die Spule Energie aus der Batterie, einige Millisekunden lang. Dann wird der Strom unterbrochen. Weil er in der Spule nicht sofort aufhören kann, drängt er weiter, und aus 12 V werden im Modell 333 V. Die zweite Wicklung mit 80-mal so vielen Windungen macht daraus 26.7 kV.",
+        "speed": "Es kommt darauf an, dass es rasch geht. Dauert das Abschalten eine Millisekunde statt 10 µs, bleiben 4.3 kV übrig, und das reicht zwischen den Kugeln nur für 1.4 mm. Der Spalt von 6 mm bleibt ab 240 µs ohne Funken.",
+        "caption": "Die Spule vom Anfang, nur verschieden rasch abgeschaltet. Links ist die Kurve flach: Noch rascher hilft nicht mehr.",
+        "energy": "Mehr Energie gibt es dabei nicht. Die 38 mJ stammen aus der Batterie, sie werden nur in viel kürzerer Zeit abgegeben. Darum helfen auch mehr Windungen immer weniger: 200 statt 80 geben 31.2 statt 26.7 kV.",
+        "closing": "Im Modell springt beim Einschalten kein Funke. Da liegt an der linken Wicklung nur die Batterie mit ihren 12 V, und rechts sind es höchstens 960 V. Echte Zündspulen haben manchmal eine Diode oder eine zweite Funkenstrecke, damit auch diese kleine Spannung das Gemisch nicht zu früh entzündet.",
+        "transformer": "Wie zwei Spulen Spannung übersetzen:",
+        "spark": "Wann ein Funke überspringt:",
+        "piezo": "Ein Funke ganz ohne Batterie:"
+      },
+      "symbols": {
+        "I": "Strom in der Primärwicklung",
+        "Ib": "Strom beim Öffnen des Schalters",
+        "t": "Zeit seit dem Schliessen",
+        "tb": "Zeit seit dem Öffnen",
+        "U": "Spannung der Batterie, 12 V",
+        "R": "Widerstand der Primärwicklung",
+        "L": "Induktivität der Primärwicklung: wie stark sie sich gegen Änderungen des Stroms wehrt",
+        "E": "Energie im Magnetfeld",
+        "v": "Spannung an der Primärwicklung",
+        "dI": "Änderung des Stroms",
+        "dt": "Zeit, in der er sich ändert",
+        "C": "ganze Kapazität, von der Primärwicklung aus gesehen",
+        "vmax": "höchste Spannung an der Primärwicklung bei raschem Abschalten",
+        "U2": "Spannung an der Sekundärwicklung",
+        "n": "Windungen der Sekundärwicklung pro Windung der Primärwicklung",
+        "C1": "Kapazität des Kondensators am Schalter",
+        "C2": "Kapazität der Sekundärwicklung mit Kerze und Kabel",
+        "UF": "Spannung, bei der der Funke springt",
+        "d": "Weite des Spalts",
+        "T": "Dauer des Abschaltens",
+        "omega": "Tempo der Schwingung von Spule und Kapazität"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ignition": {
+          "turns": {
+            "title": "Aus 9.7 mH werden 62 H",
+            "setting": "Die Spule vom Anfang.",
+            "reads": "Die Induktivität geht mit dem Quadrat der Windungszahl.",
+            "why": "Prüft die Zahlen der Spule: Die Tabelle nennt für die zweite Wicklung 62 H, das Modell kommt auf 62.1 H."
+          },
+          "range": {
+            "title": "26.7 kV aus 12 V",
+            "setting": "Der Anfang der Seite: 4 ms gefüllt, in 10 µs abgeschaltet.",
+            "reads": "Der Strom, mal die Wurzel aus Induktivität durch Kapazität, mal die Windungen.",
+            "why": "Prüft das Ergebnis gegen die Spanne bei Wikipedia, 15 000 bis 30 000 V. Verglichen wird mit der Mitte, erlaubt ist die ganze Spanne."
+          },
+          "dwell": {
+            "title": "Eine Rennspule füllt sich",
+            "setting": "Die Spule P65 von Bosch mit 0.57 Ω an 12 V. Die Seite bleibt wie am Anfang.",
+            "reads": "Der Strom wächst wie auf der Seite, nur mit anderen Werten.",
+            "why": "Prüft das Wachsen des Stroms. Das Datenblatt nennt keine Induktivität; aus 5 A nach 2.36 ms folgen 5.0 mH. Damit gibt das Modell nach 3.1 ms 6.3 A, das Datenblatt 6. Dort ist auch der Transistor dabei, der schaltet."
+          },
+          "ampere": {
+            "title": "Mehr Strom, mehr Spannung",
+            "setting": "Die Spule P65 von Bosch bei 5 und bei 7 A. Die Seite bleibt wie am Anfang.",
+            "reads": "Die Spannung wächst mit dem Strom.",
+            "why": "Prüft, dass 1.4-mal so viel Strom 1.4-mal so viel Spannung gibt. Aus 24.3 kV bei 5 A macht das Modell 34.0 kV bei 7 A, das Datenblatt nennt 33.2."
+          },
+          "energy": {
+            "title": "Alle Energie im Kondensator",
+            "setting": "So rasch wie möglich abgeschaltet, in 1 µs.",
+            "reads": "Die Energie der Spule wird zur Energie der Kapazität.",
+            "why": "Prüft die Grenze, über die auch das rascheste Abschalten nicht hinauskommt.",
+            "step": "Aus ½CU² = ½LI² folgt U = I√(L/C). Mit 2.793 A, 9.7 mH und 0.22 µF + 80² · 72 pF = 0.6808 µF sind das 333.4 V, mal 80 also 26.67 kV. Weil 1 µs nicht null ist, fehlen ein paar Millionstel."
+          },
+          "slope": {
+            "title": "Langsam abgeschaltet: 433 V",
+            "setting": "So langsam wie möglich abgeschaltet, in 10 ms.",
+            "reads": "Zweimal Windungen mal Induktivität mal Strom, geteilt durch die Dauer.",
+            "why": "Prüft das Gesetz der Spule, Spannung gleich Induktivität mal Änderung des Stroms pro Zeit.",
+            "step": "9.7 mH · 2.793 A/10 ms sind 2.71 V, mal 80 gibt 217 V. Um diesen Wert schwingt die Spannung von null an, ihr Gipfel liegt also beim Doppelten: 433 V."
+          }
+        }
+      },
+      "symbols": {
+        "ignition_L2": "Induktivität der Sekundärwicklung",
+        "ignition_U2": "Spannung an der Sekundärwicklung",
+        "ignition_n": "Windungen der Sekundärwicklung pro Windung der Primärwicklung",
+        "ignition_L": "Induktivität der Primärwicklung: wie stark sie sich gegen Änderungen des Stroms wehrt",
+        "ignition_I": "Strom beim Öffnen des Schalters",
+        "ignition_C": "ganze Kapazität, von der Primärwicklung aus gesehen",
+        "ignition_U": "Spannung der Batterie, 12 V",
+        "ignition_R": "Widerstand der Primärwicklung",
+        "ignition_t": "Zeit seit dem Schliessen",
+        "ignition_T": "Dauer des Abschaltens"
+      }
+    }
+  }
+}

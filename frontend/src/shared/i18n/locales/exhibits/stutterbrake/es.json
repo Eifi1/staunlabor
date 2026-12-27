@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "stutterbrake": {
+      "at": {
+        "cars": "Dos coches iguales van hacia el mismo obstáculo. Los dos conductores pisan a fondo el freno en el mismo instante y giran lo mismo a la izquierda. Al primero se le bloquean las ruedas. El segundo lleva un ABS, que suelta el freno un momento una y otra vez.",
+        "you": "Usted elige la velocidad, la calzada, cuánto giran y a qué distancia está el obstáculo. Desde arriba se ve qué coche logra pasar.",
+        "no_advice": "Esto es un modelo, no una clase de conducir: calcula con una sola rueda en vez de cuatro, y un ABS real regula con más finura que este."
+      },
+      "view_scene": "Dos calzadas vistas desde arriba: un coche con las ruedas bloqueadas y otro con ABS, cada uno ante un obstáculo",
+      "view_wheels": "Velocidad del coche y de las ruedas a lo largo del tiempo, y debajo el par de frenado",
+      "view_shares": "Agarre al frenar y al girar, según el deslizamiento de la rueda",
+      "cars": {
+        "locked": "ruedas bloqueadas",
+        "antilock": "con ABS"
+      },
+      "scene": {
+        "hit": "choca a {{v}} km/h",
+        "speed": "{{v}} km/h",
+        "ahead": "{{m}} m hasta el obstáculo"
+      },
+      "play": {
+        "title": "Frenar y esquivar",
+        "hint": "Los dos pedales se pisan en el mismo instante. Cualquier cambio devuelve los coches al inicio. A cámara lenta se ve cómo están las ruedas delanteras.",
+        "speed": "Velocidad",
+        "speed_hint": "A esta velocidad van los dos coches cuando los conductores pisan el freno.",
+        "steer": "Ángulo de giro",
+        "steer_hint": "Cuánto apartan los conductores las ruedas delanteras de la dirección de marcha. Con 0° los dos frenan en línea recta.",
+        "ahead": "Distancia al obstáculo",
+        "ahead_hint": "Desde el morro del coche en el instante en que se pisa el freno. El tiempo de reacción ya ha pasado.",
+        "road": "Calzada",
+        "roads": {
+          "dry": "seca",
+          "wet": "mojada",
+          "gravel": "grava"
+        },
+        "caption": "A lo ancho de la calzada la escala es distinta que a lo largo, y el giro de las ruedas delanteras está dibujado cuatro veces mayor. Huella continua: las ruedas patinan. Pasa el coche que al llegar al obstáculo se ha apartado al menos 2 m.",
+        "status": {
+          "drive": "Los dos coches están frenando.",
+          "locked": {
+            "stops": "Con las ruedas bloqueadas, el coche se para a los {{way}} m, antes del obstáculo.",
+            "passes": "Con las ruedas bloqueadas, el coche patina junto al obstáculo, a {{side}} m de lado.",
+            "hits": "Con las ruedas bloqueadas, el coche choca a {{kmh}} km/h; se ha apartado {{side}} m."
+          },
+          "antilock": {
+            "stops": "Con ABS se para a los {{way}} m, antes del obstáculo.",
+            "passes": "Con ABS pasa junto al obstáculo a {{kmh}} km/h, a {{side}} m de lado.",
+            "hits": "Con ABS choca a {{kmh}} km/h; se ha apartado {{side}} m."
+          }
+        },
+        "locked_side_tile": "De lado, bloqueadas",
+        "antilock_side_tile": "De lado, con ABS",
+        "locked_way_tile": "Frenado, bloqueadas",
+        "antilock_way_tile": "Frenado, con ABS",
+        "lock_tile": "La rueda se para tras",
+        "rate_tile": "El ABS suelta el freno",
+        "longer_tile": "Con ABS, más largo en",
+        "note": "«De lado» vale junto al obstáculo o donde el coche se para antes; las distancias de frenado valen sin obstáculo. Hasta detenerse, este ABS suelta el freno {{times}} veces. La calzada no aguanta más de {{hold}} N·m de par de frenado."
+      },
+      "chart": {
+        "car": "coche (ABS)",
+        "rim_abs": "rueda con ABS",
+        "rim_locked": "bloqueada",
+        "torque": "par de frenado (N·m)",
+        "time": "tiempo (s)",
+        "works": "ABS",
+        "braking": "frena",
+        "steering": "gira",
+        "grip": "agarre",
+        "slip": "deslizamiento (%)",
+        "wheels_caption": "Arriba, la velocidad: una rueda se bloquea enseguida, la otra se recupera una y otra vez. Abajo, con cuánta fuerza se frena. Por encima de la línea discontinua la calzada ya no aguanta; lo que supera la imagen está cortado en el borde. Por debajo de 6 km/h el ABS se desconecta."
+      },
+      "sweet": {
+        "share": "Una rueda puede repartir su agarre mientras rueda: una parte frena y otra empuja el coche hacia un lado. Con un giro de 5° y un deslizamiento del 14 %, en calzada mojada son 0,69 y 0,36 del peso. Si la rueda está parada, el neumático patina simplemente hacia donde va el coche. Entonces aún frena con 0,64, pero no gira nada, por mucho que se mueva el volante.",
+        "caption": "Calzada mojada, giro de 5°. A la izquierda del todo la rueda rueda libre, a la derecha del todo está parada. En la franja gris trabaja el ABS de esta página.",
+        "pedal": "Por eso tiembla el pedal: el ABS suelta el freno en cuanto una rueda empieza a bloquearse y vuelve a apretar en cuanto rueda, unas diez veces por segundo. El líquido que deja salir lo bombea de vuelta hacia el pedal, y eso es lo que nota el pie.",
+        "way": "En este modelo se gana sobre todo el giro, casi nada de distancia, porque en calzada mojada este ABS trabaja por encima del mejor deslizamiento, el 9 %. En línea recta a 70 km/h, los coches se paran en calzada mojada a los 30,7 m bloqueados y a los 29,6 m con ABS; en seca, a los 22,0 y 22,2 m. En grava el ABS necesita un 27 % más: allí una rueda parada empuja delante una cuña que ayuda a frenar. Un ABS real puede acortar la distancia de frenado en calzada mojada; en seca o en suelo suelto puede alargarse."
+      },
+      "model": {
+        "wheel_intro": "De cada rueda frenada tiran dos: la calzada la hace girar, el freno la retiene. Se calcula con un cuarto de coche, 400 kg sobre una rueda.",
+        "wheel": "La rueda gira más despacio en cuanto el freno tira más que la calzada.",
+        "slip": "El deslizamiento dice cuánto más despacio va la rueda que el coche: 0 significa que rueda libre, 1 que está parada.",
+        "runaway": "Al principio el agarre crece con el deslizamiento, y la rueda encuentra un equilibrio. En calzada mojada es máximo al 9 %, en seca al 18 %. Después disminuye: la rueda se frena, pierde agarre y se frena aún más deprisa. Con el pedal a fondo, aquí se para a los 0,16 s. Solo soltando el freno vuelve a rodar.",
+        "shares_intro": "Al girar y frenar a la vez cuenta hacia dónde se desliza el neumático sobre la calzada: a lo largo, de través o en oblicuo. Este modelo es de Kiencke y Nielsen.",
+        "slips": "El deslizamiento a lo largo y de través respecto a la marcha, y los dos juntos. Si la rueda está parada, u es cero, y con ella el deslizamiento de través.",
+        "shares": "El agarre corresponde al deslizamiento total y apunta justo en contra. Así se reparte en una parte que frena y otra que gira. La curva es la «Magic Formula» de Pacejka.",
+        "shares_numbers": "Con una rueda parada, la parte que gira es cero, sea cual sea el ángulo. El coche sigue patinando en la dirección que llevaba al bloquearse. Como hasta entonces ya había girado un poco, aquí se aparta de todos modos 0,7 m; con ABS, 2,5 m.",
+        "gravel": "La curva de la grava no es una medición. Sube hasta la rueda parada, porque delante se amontona una cuña, y está elegida para que a 70 km/h la distancia con ABS sea un 27 % más larga. Es la media que halló un estudio de la NHTSA, la agencia estadounidense de seguridad vial; solo lo conocemos por la Wikipedia en inglés.",
+        "to_brakes": "Qué hace la velocidad con la distancia de frenado:"
+      },
+      "computed": {
+        "intro": "Para cada coche avanzan seis magnitudes en el tiempo: velocidad, dirección, dos coordenadas, el giro de la rueda y el par de frenado.",
+        "way": "La parte del agarre que frena le quita velocidad al coche; la que gira cambia su dirección, tanto más deprisa cuanto más despacio va.",
+        "valve": "El ABS solo conoce dos umbrales. Si el deslizamiento baja de 0,10, aumenta el freno; si sube de 0,18, lo suelta. En medio sigue con lo que esté haciendo. Hemos elegido umbrales y ritmos para que trabaje unas diez veces por segundo. Por debajo de 6 km/h se desconecta.",
+        "driver": "También el conductor es una regla: gira hasta que el coche se ha apartado 1,5 m o se ha desviado 12°, y luego vuelve. A 70 km/h y con un ángulo de giro de al menos 3°, con ABS acaba así de 2 a 3 m al lado y otra vez recto; a poca velocidad el coche se para antes. Con las ruedas bloqueadas no le sirve de nada.",
+        "steps": "Se resuelve paso a paso según Runge y Kutta, cada 0,25 milisegundos. Pasos más pequeños cambian la distancia de frenado en menos de 5 cm.",
+        "left_out": "Se ha dejado fuera: la carga que pasa adelante al frenar, cuatro ruedas distintas, el giro del coche sobre sí mismo, la suspensión, el agua y el calor bajo el neumático y que el agarre depende de la velocidad. Un ABS real también mantiene a ratos la presión constante y vigila lo deprisa que se frena una rueda. El choque no se calcula."
+      },
+      "symbols": {
+        "sL": "deslizamiento a lo largo de la marcha",
+        "sS": "deslizamiento de través",
+        "s": "deslizamiento total",
+        "u": "velocidad del borde de la rueda, dividida por la del coche",
+        "alpha": "ángulo entre la rueda y la dirección de marcha",
+        "muL": "parte del agarre que frena",
+        "muS": "parte del agarre que gira",
+        "mu": "agarre: fuerza sobre el neumático, dividida por la carga",
+        "phi": "magnitud intermedia",
+        "BCDE": "cuatro constantes de la calzada",
+        "J": "momento de inercia de la rueda, 1 kg·m²",
+        "omegadot": "lo deprisa que cambia el giro",
+        "r": "radio de la rueda, 0,3 m",
+        "F": "fuerza de la calzada en el plano de la rueda",
+        "M": "par de frenado",
+        "kappa": "deslizamiento de la rueda",
+        "omega": "giro de la rueda",
+        "v": "velocidad del coche",
+        "theta": "dirección de marcha respecto a la calzada",
+        "x": "camino a lo largo de la calzada",
+        "y": "camino hacia el lado",
+        "g": "aceleración de la gravedad",
+        "Mdot": "lo deprisa que cambia el par de frenado"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stutterbrake": {
+          "cycle": {
+            "title": "Unas diez veces por segundo",
+            "setting": "Calzada mojada, 70 km/h, en línea recta.",
+            "reads": "El ciclo de trabajo de un ABS se repite unas diez veces por segundo.",
+            "why": "Comprueba cuántas veces suelta el freno el ABS. No es una confirmación, pues umbrales y ritmos están elegidos para ello; la calzada y la velocidad cambian el ritmo, por eso se admite un 25 %."
+          },
+          "skid": {
+            "title": "La distancia con las ruedas paradas",
+            "setting": "Calzada mojada, 70 km/h, en línea recta.",
+            "reads": "La distancia de frenado es el cuadrado de la velocidad, dividido por dos veces el agarre por la aceleración de la gravedad.",
+            "why": "Comprueba con la fórmula la distancia calculada paso a paso. Se admite un 3 %, pues la fórmula para las ruedas al instante y en el modelo tardan 0,17 s."
+          },
+          "gravel": {
+            "title": "Más larga en grava",
+            "setting": "Grava, 70 km/h, en línea recta.",
+            "reads": "Un estudio de la NHTSA de junio de 1999 halló en grava suelta distancias con ABS un 27,2 % más largas de media.",
+            "why": "Comprueba si la curva elegida para la grava da esa media. Para eso está elegida; a otra velocidad sale otra cosa."
+          },
+          "hold": {
+            "title": "Lo que aguanta la calzada",
+            "setting": "Todo como al principio de la página.",
+            "reads": "La rueda gira de manera uniforme cuando la calzada tira en su radio tanto como el freno.",
+            "why": "Comprueba el mayor par de frenado que resiste la calzada mojada.",
+            "step": "La calzada mojada no da más de 0,82 de la carga de 400 kg. Con el radio de 0,3 m son 965 N·m."
+          },
+          "side": {
+            "title": "La parte que gira",
+            "setting": "Todo como al principio de la página; el deslizamiento a medio camino entre los umbrales del ABS, 14 %.",
+            "reads": "El deslizamiento total es la raíz de la suma de los cuadrados, y la fuerza está en su misma línea.",
+            "why": "Comprueba cómo se reparte el agarre entre frenar y girar.",
+            "step": "El triángulo de la velocidad del coche, 1, y la del borde de la rueda, 0,86, con 5° entre ellas: el teorema del coseno da el deslizamiento total; el seno, su parte de través. Multiplicado por el agarre son 0,358."
+          },
+          "locked": {
+            "title": "Una rueda parada no gira el coche",
+            "setting": "Calzada mojada, 70 km/h, ángulo de giro 8°.",
+            "reads": "Si los neumáticos se bloquean, no pueden transmitir fuerzas laterales; girar el volante no cambia la dirección.",
+            "why": "Comprueba la frase de la que trata esta página: la parte del agarre que gira es exactamente cero."
+          }
+        }
+      },
+      "symbols": {
+        "stutterbrake_f": "cuántas veces por segundo se suelta el freno",
+        "stutterbrake_n": "cuántas veces se suelta en total",
+        "stutterbrake_t1": "instante de la primera vez",
+        "stutterbrake_tn": "instante de la última vez",
+        "stutterbrake_s": "distancia de frenado",
+        "stutterbrake_v": "velocidad al principio",
+        "stutterbrake_mu": "agarre",
+        "stutterbrake_g": "aceleración de la gravedad",
+        "stutterbrake_p": "cuánto más larga es la distancia con ABS",
+        "stutterbrake_sA": "distancia con ABS",
+        "stutterbrake_sB": "distancia con las ruedas bloqueadas",
+        "stutterbrake_M": "mayor par de frenado que aguanta la calzada",
+        "stutterbrake_D": "mayor agarre de la calzada",
+        "stutterbrake_r": "radio de la rueda",
+        "stutterbrake_m": "masa sobre una rueda",
+        "stutterbrake_muS": "parte del agarre que gira",
+        "stutterbrake_u": "velocidad del borde de la rueda, dividida por la del coche",
+        "stutterbrake_alpha": "ángulo entre la rueda y la dirección de marcha",
+        "stutterbrake_slip": "deslizamiento total",
+        "stutterbrake_sS": "deslizamiento de través"
+      }
+    }
+  }
+}

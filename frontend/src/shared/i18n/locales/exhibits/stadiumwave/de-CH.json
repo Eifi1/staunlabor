@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "stadiumwave": {
+      "at": {
+        "stand": "Auf der Tribüne springt eine Gruppe auf, die Arme in der Luft. Wer daneben sitzt, zieht mit und setzt sich nach einer Sekunde wieder. So läuft eine Welle um das ganze Stadion. Dabei verlässt niemand seinen Platz.",
+        "you": "Hier sitzen 8000 Leute in einem Ring, und jeder folgt derselben einfachen Regel. Sie bestimmen, wie viele anfangen, wie leicht man sich mitreissen lässt, auf wen man achtet und wie lange man danach ausruht."
+      },
+      "view_scene": "Das Stadion von oben: ein Ring aus 20 Reihen, jede Person ein Punkt, gefärbt nach sitzen, stehen und ausruhen",
+      "view_chart": "Diagramm: wer in der mittleren Reihe wann steht, nach Platz und Zeit",
+      "view_front": "Eine Reihe Menschen von der Seite: links ruhen sie aus, in der Mitte stehen sie, rechts sitzen sie bereit; darüber Balken für den Sog der Stehenden",
+      "scene": {
+        "now": "{{s}} s · {{up}} stehen",
+        "ready": "sitzt und ist bereit",
+        "up": "steht",
+        "resting": "ruht sich aus"
+      },
+      "chart": {
+        "time": "Sekunden",
+        "seat": "Platz im Ring",
+        "caption": "Die mittlere Reihe, Platz für Platz, die Zeit läuft nach oben. Kräftig: Die Person steht. Blass: Sie ruht sich aus. Jeder Strich bleibt an seinem Platz; schräg läuft nur das Muster. Platz 200 ist die Mitte der Gruppe."
+      },
+      "front": {
+        "need": "nötig: {{need}} %",
+        "resting": "ruhen aus",
+        "up": "stehen",
+        "ready": "sitzen bereit"
+      },
+      "play": {
+        "title": "Welle machen",
+        "hint": "Wie viele braucht es, damit die Welle nicht verebbt? Und was geschieht, wenn sich niemand ausruht?",
+        "tries": "Fertige Versuche",
+        "caption": "Von oben gesehen, die Gruppe sitzt unten in der Mitte. Ein Lauf wird höchstens eine Minute lang verfolgt.",
+        "group": "Gruppe, die anfängt",
+        "group_hint": "So viele Leute stehen im selben Augenblick auf.",
+        "threshold_pct": "Ansteckungsschwelle",
+        "threshold_pct_hint": "Dieser Anteil der Nachbarn muss stehen, damit jemand mitzieht. Nahe Nachbarn zählen mehr als ferne. Je tiefer die Schwelle, desto leichter lässt man sich mitreissen.",
+        "side_pct": "Einseitigkeit",
+        "side_pct_hint": "Auf wen man achtet. Bei 0 % zählen beide Seiten gleich, bei 100 % fast nur die Leute zur Rechten, bei −100 % fast nur die zur Linken.",
+        "reaction_s": "Reaktionszeit",
+        "reaction_s_hint": "Vom Entschluss bis zum Stehen. Je länger, desto langsamer die Welle.",
+        "rest_s": "Ausruhen",
+        "rest_s_hint": "So lange lässt sich nach dem Hinsetzen niemand mitreissen.",
+        "speed": "Tempo der Welle",
+        "seats_s": "{{seats}} Plätze pro Sekunde",
+        "lap": "Eine Runde",
+        "smallest": "Kleinste Gruppe, die reicht",
+        "not_even": "nicht einmal 80",
+        "width": "Breite in Plätzen",
+        "round": "Wieder bereit nach",
+        "no_front": "keine Welle möglich",
+        "try": {
+          "one": "Eine Welle",
+          "two": "Zwei Wellen",
+          "few": "Zu wenige",
+          "restless": "Ohne Pause"
+        },
+        "status": {
+          "start": "{{group}} Leute sind aufgesprungen. Noch zieht niemand mit.",
+          "spreading": "Die ersten Nachbarn ziehen mit.",
+          "one_cw": "Eine Welle läuft im Uhrzeigersinn um das Stadion.",
+          "one_ccw": "Eine Welle läuft gegen den Uhrzeigersinn um das Stadion.",
+          "two": "Zwei Wellen laufen auseinander. Auf der anderen Seite treffen sie sich.",
+          "many": "Kaum sitzen die Leute, reisst es sie wieder hoch: Welle folgt auf Welle.",
+          "out": "Nach {{s}} s sitzen alle. Die Welle traf nur noch auf Leute, die sich ausruhten.",
+          "fizzled": "Verebbt nach {{s}} s. {{group}} waren zu wenige, hier braucht es mindestens {{need}}.",
+          "never": "Verebbt nach {{s}} s. Mit diesen Einstellungen schaffen es nicht einmal 80 Leute."
+        }
+      },
+      "sweet": {
+        "answer": "Es läuft niemand, nur das Aufstehen läuft. Jeder springt auf, sobald genug Leute neben ihm stehen, und steckt so die nächsten an. Danach setzt er sich und ruht sich kurz aus. Mehr als diese Regel braucht die Welle nicht.",
+        "why": "Warum läuft sie nicht zurück? Wer steht, zieht nach beiden Seiten. Vor der Welle sitzen Leute, die bereit sind, und sie springen auf. Achten alle auf beide Seiten gleich, wie in der Zeichnung, ist der Sog hinter ihr genauso stark. Aber dort haben sich alle eben erst gesetzt. Bei 90 % Einseitigkeit reicht er hinter der Welle ohnehin nicht.",
+        "caption": "Die Welle läuft nach rechts, hier mit Leuten, die auf beide Seiten gleich achten. Die Balken zeigen, welchen Anteil ihrer Nachbarschaft die Stehenden ausmachen, in Prozent. Über der gestrichelten Linie reicht es. Von den Stehenden sind drei gezeichnet, in Wirklichkeit ist das Band breiter.",
+        "mass": "Eine Handvoll Leute reicht nicht. Mit den Einstellungen dieser Seite verebben 14 sofort, und 15 bringen das ganze Stadion hoch. Dazwischen gibt es nichts, denn die Regel kennt nur mitziehen oder sitzen bleiben.",
+        "direction": "Achten alle auf beide Seiten gleich, entstehen zwei Wellen. Nach rund 15 s treffen sie sich gegenüber, jede findet nur noch Ausruhende vor, und beide sind aus. Zählt der rechte Nachbar deutlich mehr, stirbt die eine schon am Start. Übrig bleibt eine Welle im Uhrzeigersinn."
+      },
+      "model": {
+        "intro": "Fachleute nennen so etwas ein erregbares Medium. Jede Person ist entweder bereit, oben oder in der Ruhepause, immer in dieser Reihenfolge. Aufspringen kann nur, wer bereit ist.",
+        "rule": "Die Regel: Jemand springt auf, wenn die Stehenden in der Nähe zusammen mehr Gewicht haben als die Schwelle.",
+        "weights_intro": "Wie viel ein Nachbar zählt, hängt vom Abstand ab und davon, auf welcher Seite er sitzt.",
+        "weights": "Mit jedem Platz Abstand sinkt das Gewicht, nach drei Plätzen ist es noch gut ein Drittel. Weiter als neun Plätze sieht im Modell niemand. Der Winkel wird von der bevorzugten Seite aus gemessen.",
+        "weights_numbers": "Alle Gewichte zusammen ergeben 1. Bei gleicher Aufmerksamkeit liegen 45 % auf jeder Seite, der Rest in der eigenen Spalte. Auf dieser Seite zählt der Nachbar zur Linken nur ein Zehntel dessen, was der zur Rechten zählt.",
+        "front": "Das Tempo einer geraden Welle: In einer Reaktionszeit nimmt sie so viele Spalten mit, wie genug Sog spüren.",
+        "front_numbers": "Vier Plätze vor der Welle spürt man noch 28 % und zieht mit, fünf Plätze davor sind es 18 %, zu wenig. Also vier Plätze in 0.2 s, 20 Plätze pro Sekunde. Bei 0.6 m pro Platz sind das 12 m/s. In der Gegenrichtung kommen höchstens 19 % zusammen, dort läuft nichts.",
+        "lap": "Damit die Welle weiterläuft, müssen die ersten wieder bereit sein, bevor sie zurück ist.",
+        "lap_numbers": "400 Plätze dauern hier 20 s, und nach 3.2 s ist man wieder bereit. Bei 30 s Ausruhen läuft die Welle nach einer Runde in lauter Ausruhende und ist aus. Ganz ohne Ausruhen reisst es die Leute am Start gleich wieder hoch, und von dort läuft Welle um Welle los. Nach 20 s stehen dann rund vier Fünftel des Stadions zugleich.",
+        "nature": "Illés Farkas, Dirk Helbing und Tamás Vicsek haben 14 Wellen auf Videos vermessen, in Stadien mit über 50 000 Leuten: rund 12 m/s oder 20 Plätze pro Sekunde, 6 bis 12 m breit, angestossen von höchstens ein paar Dutzend Leuten. 2002 schrieben sie, die Welle laufe häufiger im Uhrzeigersinn. Vier Jahre später zählten zwei von ihnen in 15 Aufnahmen 7 so herum und 8 andersherum.",
+        "to_nerve": "Dieselben drei Zustände tragen einen Puls durch eine Nervenfaser:",
+        "to_defib": "Im Herzmuskel hält die Ruhepause die Erregung in Ordnung. Was geschieht, wenn Wellen einander nachjagen, zeigt:",
+        "to_reaction": "Auch in einer Flüssigkeit können solche Wellen laufen:"
+      },
+      "symbols": {
+        "w": "Gewicht des Nachbarn j für die Person i; alle zusammen 1",
+        "C": "Ansteckungsschwelle, hier 0.23",
+        "ij": "die Person und ihr Nachbar",
+        "r": "Abstand in Plätzen",
+        "phi": "Winkel zur bevorzugten Seite",
+        "s": "Einseitigkeit, hier 0.9",
+        "delta": "halbe Einseitigkeit",
+        "v": "Tempo in Plätzen pro Sekunde",
+        "k": "Spalten, die auf einmal mitziehen",
+        "tau": "Reaktionszeit",
+        "S": "Anteil der Gewichte, die k oder mehr Spalten weit auf der Seite der Welle liegen",
+        "Tup": "Zeit im Stehen, 1 s",
+        "Trest": "Zeit zum Ausruhen",
+        "U": "Plätze rundum, 400",
+        "z": "Zähler einer Person: 0 heisst bereit, sonst Schritte seit dem Entschluss",
+        "z_next": "Zähler einen Schritt später",
+        "Z": "letzter Schritt der Ruhepause",
+        "pull": "Gewicht der Stehenden in der Nähe"
+      },
+      "computed": {
+        "system": "Die Zeit geht in Schritten von 0.1 s. In jedem Schritt schaut jede der 8000 Personen, wer in der Nähe steht, und alle entscheiden zugleich.",
+        "counter": "Jede Person hat einen Zähler. Er springt auf 1, wenn der Sog reicht, zählt durch Reaktion, Stehen und Ausruhen und steht dann wieder auf 0.",
+        "solved": "Weil nur ganze Plätze und ganze Schritte zählen, ändert sich das Tempo in Stufen und nicht stetig. Die kleinste Gruppe findet die Seite durch Probieren: Sie halbiert den Bereich, bis die Grenze feststeht.",
+        "own": "Regel, Gewichte und Zeiten stammen aus den Arbeiten von Farkas, Helbing und Vicsek. Drei Dinge sind hier anders. Der Zufall fehlt, damit jeder Lauf gleich ausgeht. Der Ring hat 20 Reihen statt 80. Und die Einseitigkeit ist viel stärker als dort; sie ist so gewählt, dass das gemessene Tempo herauskommt. Bei Farkas und Vicsek entscheidet zusätzlich, ob man die Welle auf sich zukommen sieht.",
+        "left_out": "Nicht im Modell: Unterschiede zwischen den Leuten, Vorfreude auf die nahende Welle, Treppen, Lücken und leere Plätze. Und niemand verliert die Lust. Darum läuft die Welle hier endlos weiter, im Stadion nicht."
+      }
+    },
+    "checks": {
+      "cases": {
+        "stadiumwave": {
+          "pace": {
+            "title": "20 Plätze pro Sekunde",
+            "setting": "Start der Seite, nach 10 s.",
+            "reads": "Aus Videos: rund 12 m/s oder 20 Plätze pro Sekunde.",
+            "why": "Prüft, ob die Welle ihr Tempo über 160 Plätze hält. Die Einseitigkeit ist auf dieses Tempo hin gewählt; eine Vorhersage ist es nicht."
+          },
+          "width": {
+            "title": "Wie breit ist das Band?",
+            "setting": "Start der Seite, nach 10 s.",
+            "reads": "Aus Videos: 6 bis 12 m, rund 15 Plätze.",
+            "why": "Prüft die Breite, die niemand eingestellt hat. Das Modell gibt 20 Plätze, das obere Ende des Gemessenen."
+          },
+          "even": {
+            "title": "Beide Seiten gleich: 15 Plätze pro Sekunde",
+            "setting": "Einseitigkeit 0 %, nach 8 s.",
+            "reads": "Drei Spalten vor der Welle spürt man 23.7 %, vier davor nur 16.2 %.",
+            "why": "Prüft das Tempo gegen die von Hand addierten Gewichte.",
+            "step": "Die Gewichte aller Plätze bis 9 Plätze Abstand werden addiert, dann jene, die 3 oder mehr Spalten auf einer Seite liegen. Ihr Anteil liegt über der Schwelle von 23 %, der ab 4 Spalten darunter. Also 3 Plätze in 0.2 s."
+          },
+          "again": {
+            "title": "Nach 20 s kommt sie wieder",
+            "setting": "Start der Seite, nach 25 s.",
+            "reads": "400 Plätze, 20 pro Sekunde.",
+            "why": "Prüft den Ring: Dieselbe Person springt genau eine Runde später wieder auf.",
+            "step": "Wikipedia sagt, die Welle laufe weiter, wenn die Ersten wieder bereit sind. Bereit sind sie nach 3.2 s, die Runde dauert 400 Plätze durch 20 Plätze pro Sekunde."
+          },
+          "stopped": {
+            "title": "Zu langes Ausruhen löscht sie",
+            "setting": "Ausruhen 30 s, nach 25 s.",
+            "reads": "Die Runde dauert 20 s, das Ausruhen 30 s.",
+            "why": "Prüft, ob nach einer Runde niemand mehr steht."
+          },
+          "meeting": {
+            "title": "Zwei Wellen löschen sich aus",
+            "setting": "Einseitigkeit 0 %; der Knopf zeigt den Lauf nach 13 s, gezählt wird bis 25 s.",
+            "reads": "So oft steht die Person genau gegenüber der Gruppe auf: einmal.",
+            "why": "Prüft, dass sich die Wellen nicht durchdringen wie auf Wasser.",
+            "step": "Farkas und Vicsek beschreiben zwei gleiche Wellen in Gegenrichtung. Gegenüber trifft jede auf Leute, die eben erst mit der anderen aufgestanden sind. Wer ausruht, hält eine Welle auf."
+          }
+        }
+      },
+      "symbols": {
+        "stadiumwave_v": "Tempo in Plätzen pro Sekunde",
+        "stadiumwave_T": "Dauer einer Runde",
+        "stadiumwave_b": "Breite des stehenden Bandes in Plätzen",
+        "stadiumwave_k": "Spalten, die auf einmal mitziehen",
+        "stadiumwave_tau": "Reaktionszeit",
+        "stadiumwave_S": "Anteil der Gewichte, die k oder mehr Spalten weit auf einer Seite liegen",
+        "stadiumwave_U": "Plätze rundum",
+        "stadiumwave_Trest": "Zeit zum Ausruhen",
+        "stadiumwave_n": "Leute, die noch stehen",
+        "stadiumwave_m": "wie oft die Person gegenüber der Gruppe aufsteht"
+      }
+    }
+  }
+}

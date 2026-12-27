@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "leanoff": {
+      "at": {
+        "bend": "En el circuito, el piloto se desliza del asiento antes de la curva y se cuelga hacia dentro, junto a la moto, hasta que la rodilla roza el asfalto. Parece que quisiera tumbar la moto todavía más. Es al revés.",
+        "here": "Aquí una moto toma una curva a la derecha, vista desde atrás. Usted mueve al piloto del asiento: hacia dentro, hacia fuera o nada. La velocidad y la curva no cambian. Observe qué hace la moto."
+      },
+      "view_bend": "Moto y piloto desde atrás en una curva a la derecha",
+      "view_chart": "La inclinación según la velocidad",
+      "view_trick": "Tres pilotos en la misma curva, cada uno sentado de otro modo",
+      "legend": {
+        "bike": "Moto: {{deg}}°",
+        "inline": "Moto, piloto alineado: {{deg}}°",
+        "line": "Del neumático al centro de masas: {{deg}}°"
+      },
+      "play": {
+        "title": "Inclinarse en la curva",
+        "hint": "Elija cómo se sienta el piloto. La velocidad, la curva y los neumáticos se ajustan con los reguladores.",
+        "seat": "Así se sienta el piloto",
+        "seats": {
+          "outside": "por fuera",
+          "inline": "alineado",
+          "inside": "por dentro"
+        },
+        "caption": "Inclinación y neumáticos a escala; cuerpo y máquina, simplificados. El punto es el centro de masas común. La rodilla está dibujada de modo que nunca baje de la carretera. Si la curva pide más agarre del que tienen los neumáticos, la imagen se queda en la mayor velocidad posible.",
+        "shift": "Piloto hacia dentro",
+        "shift_hint": "Distancia entre el centro de masas del piloto y el plano medio de la moto. Menos significa hacia fuera de la curva.",
+        "speed": "Velocidad",
+        "speed_hint": "Constante en toda la curva, sin acelerar ni frenar.",
+        "radius": "Radio de la curva",
+        "radius_hint": "Una curva cerrada tiene un radio pequeño.",
+        "tyre": "Anchura de los neumáticos",
+        "tyre_hint": "La media del delantero y el trasero. Cero es un neumático imaginario, fino como una línea.",
+        "height": "Altura del centro de masas",
+        "height_hint": "De la moto y el piloto juntos, sobre la carretera, con la moto derecha.",
+        "lean": "Inclinación de la moto",
+        "inline_lean": "Con el piloto alineado",
+        "faster": "Velocidad con la inclinación de «alineado»",
+        "faster_note": "los neumáticos no aguantan más",
+        "grip": "Agarre necesario",
+        "grip_note": "el modelo da como mucho 1,2",
+        "hold": "Máxima en esta curva",
+        "status": {
+          "slides": "Esta curva pide un agarre de {{needs}}, y los neumáticos dan como mucho {{grip}}. Aquí no se puede pasar de {{kmh}} km/h, vaya como vaya sentado el piloto.",
+          "inline": "El piloto va alineado con la moto. Esta se inclina {{lean}}°, por la anchura de los neumáticos {{added}}° más que la línea del neumático al centro de masas.",
+          "even": "El piloto va alineado con la moto, y esta se inclina tanto como la línea del neumático al centro de masas: {{lean}}°.",
+          "inside": "El piloto se cuelga por dentro. La moto solo se inclina {{lean}}° en vez de {{inline}}°, es decir, {{apart}}° menos.",
+          "outside": "El piloto se queda por fuera. La moto tiene que inclinarse {{lean}}° en vez de {{inline}}°, es decir, {{apart}}° más.",
+          "away": "A tan poca velocidad la curva apenas pide inclinación. El piloto se cuelga por dentro y la moto, para compensar, se inclina {{lean}}° hacia fuera."
+        }
+      },
+      "chart": {
+        "axis": "velocidad en km/h",
+        "limit": "agarre {{grip}}: fin",
+        "caption": "Los colores, como en la imagen de arriba; el punto es su moto. El trazo horizontal muestra cómo cambia la velocidad con la misma inclinación."
+      },
+      "model": {
+        "answer": "Los pilotos se cuelgan hacia dentro para que la moto tenga que inclinarse menos. Así los estribos y el carenado tocan el suelo más tarde, o van más rápido con la misma inclinación. La curva en sí no se vuelve más fácil: lo que pide depende solo de la velocidad y del radio.",
+        "line": "En la curva, el peso y la fuerza centrífuga tiran juntos en oblicuo, hacia abajo y hacia fuera. Nadie vuelca si ese tirón apunta desde el centro de masas común justo al lugar donde el neumático toca la carretera. Cuánto se inclina esa línea lo dicen la velocidad y el radio; la masa se cancela.",
+        "grip": "El mismo número es el agarre que necesitan los neumáticos: fuerza lateral dividida por carga. En asfalto seco se han medido valores máximos de 1,2 para neumáticos de moto. Con eso, en el modelo toda línea termina en 50,2°. Cómo se siente el piloto no cambia nada en ello.",
+        "tyre_intro": "Ahora el neumático tiene anchura. Inclinado, ya no se apoya en su centro, sino en el flanco, un poco más adentro. Para que la línea llegue allí, la moto tiene que inclinarse más que ella:",
+        "tyre": "Cuanto más ancho es el neumático y más bajo el centro de masas, más se añade. La sección del neumático se toma aquí como un círculo.",
+        "body_intro": "En el modelo, el piloto es un tercio de toda la masa. Si se desplaza de lado, el centro de masas común se desplaza un tercio de eso. Queda entonces al lado del plano medio de la moto, y la máquina puede ir más derecha:",
+        "body": "La segunda parte es otra vez el neumático; la tercera, el cuerpo. Actúan una contra otra.",
+        "numbers": "A 90 km/h y con 70 m de radio, la línea se inclina 42,3°. Unos neumáticos de 16 cm de ancho añaden unos 6°: 48,3°. Si el piloto se cuelga 15 cm por dentro, se van algo más de 5°: 42,7°. Si se queda 10 cm por fuera y empuja la moto hacia la curva por debajo de él, esta necesita 51,9°. O mantiene los 48,3° y va colgado a 98 km/h; pero entonces los neumáticos tienen que aguantar 1,08 en vez de 0,91.",
+        "racing": "Descolgarse se hizo habitual con los neumáticos anchos: según Wikipedia, se ensancharon en los años 1970, y eso cambió la técnica en curva. Algunos, como John Surtees, ya se descolgaban en los años 1950. Hoy las MotoGP se inclinan hasta 65°, según el propio campeonato. Eso solo es posible con neumáticos de carreras que agarran mejor que el 1,2 de aquí: una línea de solo 60° pide ya 1,7.",
+        "real": "En ensayos en un aparcamiento, dos motos se inclinaron casi siempre más de lo que dice la fórmula sencilla. La anchura de los neumáticos explicó una parte, no todo, y los valores variaron mucho. Para el piloto colgado no encontramos ninguna medición. Un trabajo de la TU Delft da, con un modelo más detallado, aproximadamente 1° por 5 cm, sin indicar las masas; aquí son 1,8°. Y esto es un modelo, no una guía de conducción.",
+        "countersteer": "Cómo llega la moto a inclinarse:",
+        "wheelie": "Qué hace el centro de masas al dar gas:"
+      },
+      "computed": {
+        "backwards": "Todo son fórmulas cerradas; nada se calcula paso a paso. Para la velocidad con la misma inclinación, la cuenta va al revés: la moto conserva la inclinación que tiene con el piloto alineado, el piloto se desplaza de lado, y la nueva posición del centro de masas dice a qué velocidad corresponde.",
+        "reads": "x dice cuánto hacia dentro está el centro de masas, e y a qué altura, ambos desde el punto de contacto del neumático. Si está más adentro y más bajo, le corresponde una velocidad mayor. El tope es la velocidad que permite el agarre.",
+        "assumed": "Moto y piloto suman 240 kg, como en un modelo de carreras de la Universidad de Berkeley. Son supuestos los 80 kg del piloto con su equipo, el centro de masas a 0,6 m sobre la carretera y los 16 cm de anchura. En aquel modelo el centro de masas común se desplaza como mucho 5 cm de lado; aquí eso son 15 cm del piloto.",
+        "left_out": "No se calcula: las fuerzas giroscópicas de las ruedas, que piden algo más de inclinación; que el cuerpo, al colgarse, también baja; la forma real de los neumáticos y que ceden; la diferencia entre delante y detrás; la suspensión, el aire y las curvas peraltadas; y que partes de la moto tocan la carretera."
+      },
+      "sweet": {
+        "trick": "La curva no dicta cuánto se inclina la moto. Solo dicta dónde está el centro de masas común: en la línea. Cómo se reparten allí moto y persona es libre. Si el cuerpo va hacia dentro, la máquina se levanta.",
+        "outside": "por fuera",
+        "inline": "alineado",
+        "inside": "por dentro",
+        "caption": "La misma curva, la misma velocidad, la misma línea: 90 km/h, 70 m de radio. Debajo, la inclinación de la moto.",
+        "not_grip": "Colgarse no da más agarre en este modelo. Los neumáticos tienen que aguantar de lado exactamente lo mismo."
+      },
+      "symbols": {
+        "phi": "inclinación de la línea del neumático al centro de masas común, respecto a la vertical",
+        "mu0": "inclinación de la moto con el piloto alineado",
+        "mu": "inclinación de la moto",
+        "t": "media anchura del neumático",
+        "h": "altura del centro de masas común con la moto derecha",
+        "rho": "distancia del centro de masas al centro de la sección del neumático",
+        "d": "distancia del centro de masas común al plano medio de la moto",
+        "s": "desplazamiento del piloto hacia dentro",
+        "x": "centro de masas hacia dentro, desde el punto de contacto",
+        "y": "altura del centro de masas sobre la carretera",
+        "v": "velocidad",
+        "g": "aceleración de la gravedad, 9,81",
+        "r": "radio de la curva"
+      }
+    },
+    "checks": {
+      "cases": {
+        "leanoff": {
+          "lean": {
+            "title": "La curva sencilla",
+            "setting": "10 m/s, 10 m de radio, neumáticos sin anchura, piloto alineado.",
+            "reads": "La fuente da 45,6°.",
+            "why": "Comprueba la inclinación de la línea."
+          },
+          "wide_tyre": {
+            "title": "Un neumático de 12 pulgadas",
+            "setting": "Centro de masas a 26 pulgadas, la línea inclinada 25°, piloto alineado.",
+            "reads": "La fuente da 7,28° más.",
+            "why": "Comprueba lo que hace un neumático ancho."
+          },
+          "narrow_tyre": {
+            "title": "Un neumático de 6 pulgadas",
+            "setting": "Como antes, con neumáticos la mitad de anchos.",
+            "reads": "La fuente da 3,16° más.",
+            "why": "Comprueba que la anchura no actúa simplemente en proporción."
+          },
+          "grip": {
+            "title": "Donde los neumáticos ceden",
+            "setting": "Agarre 1,2, curva llana de 250 pies de radio, que son 76,2 m.",
+            "reads": "La fuente da 67 millas por hora, es decir, 107,8 km/h.",
+            "why": "Comprueba la mayor velocidad en la curva."
+          },
+          "hang": {
+            "title": "El piloto colgado",
+            "setting": "90 km/h, 70 m de radio, neumáticos de 16 cm, piloto 15 cm por dentro.",
+            "reads": "Calculado a mano: 42,74°.",
+            "why": "Comprueba la inclinación con el piloto fuera del asiento.",
+            "step": "Moto y piloto se apoyan en el punto de contacto como dos masas: 160 kg a 0,5 m de altura, 80 kg a 0,8 m. La inclinación se busca por bisección hasta que los pesos giran hacia dentro con la misma fuerza que las fuerzas centrífugas hacia fuera."
+          },
+          "faster": {
+            "title": "Más rápido con la misma inclinación",
+            "setting": "La misma curva. La moto se inclina como con el piloto alineado, pero él se cuelga 15 cm por dentro.",
+            "reads": "Calculado a mano: 98,2 km/h.",
+            "why": "Comprueba la cuenta al revés.",
+            "step": "Otra vez con dos masas: la inclinación sin colgarse se busca por bisección y se mantiene; después, del mismo modo, la velocidad a la que los efectos de giro se anulan con el piloto colgado."
+          }
+        }
+      },
+      "symbols": {
+        "leanoff_mu": "inclinación de la moto",
+        "leanoff_phi": "inclinación de la línea del neumático al centro de masas común, respecto a la vertical",
+        "leanoff_v": "velocidad",
+        "leanoff_r": "radio de la curva",
+        "leanoff_g": "aceleración de la gravedad, 9,81",
+        "leanoff_t": "media anchura del neumático",
+        "leanoff_h": "altura del centro de masas común con la moto derecha",
+        "leanoff_M": "masa de la moto y del piloto",
+        "leanoff_x": "cuánto hacia dentro está el centro de masas de la moto y del piloto, desde el punto de contacto",
+        "leanoff_y": "a qué altura está sobre la carretera"
+      }
+    }
+  }
+}

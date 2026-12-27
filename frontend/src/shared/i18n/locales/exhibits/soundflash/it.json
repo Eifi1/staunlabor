@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "soundflash": {
+      "at": {
+        "look": "Un disco bianco lampeggia una volta e due brevi bip suonano a poca distanza. Non di rado si vedono allora due lampi, anche se ce n’è stato uno solo.",
+        "do": "Attivi il suono e guardi la croce, non il disco sotto. Si faccia mostrare una prova, oppure ne conti sedici senza sapere che cosa arriva. Si contano solo i lampi.",
+        "private": "Niente lampeggia o suona prima che lo chieda Lei, al massimo due volte in un secondo, e può interrompere in ogni momento. Lo studio alla base del modello non ha ammesso nessuno con epilessia, sensibilità alla luce o emicrania. Le Sue risposte restano su questa pagina: nulla viene salvato, nulla inviato."
+      },
+      "view_stage": "Campo scuro con una croce e sotto un disco che lampeggia; più in basso gli istanti della luce e del suono",
+      "view_bells": "Con quale sfocatura contano l’occhio e l’orecchio, e quale numero ne esce insieme",
+      "view_counts": "Quante volte ha visto due lampi, accanto al modello, per quattro tipi di prova",
+      "view_delay": "Quanto spesso si contano male i lampi, secondo il ritardo del suono",
+      "stage": {
+        "light": "Luce",
+        "sound": "Suono",
+        "hidden": "nascosto mentre conta"
+      },
+      "kinds": {
+        "k10": "1 lampo, nessun bip",
+        "k11": "1 lampo, 1 bip",
+        "k12": "1 lampo, 2 bip",
+        "k20": "2 lampi, nessun bip",
+        "k21": "2 lampi, 1 bip",
+        "k22": "2 lampi, 2 bip"
+      },
+      "bells": {
+        "eye": "quel che conta l’occhio",
+        "ear": "quel che conta l’orecchio",
+        "together": "insieme, se entrambi leggono bene: {{n}}",
+        "only_eye": "l’occhio da solo, se legge bene: {{n}}",
+        "one": "vale come un lampo",
+        "two": "vale come due"
+      },
+      "counts": {
+        "yours": "Lei: quota di risposte «due»",
+        "model": "modello: quota in cui ne vede due",
+        "caption": "Quattro prove per tipo sono poche: qualche risposta in più o in meno è caso."
+      },
+      "delay": {
+        "from_1": "1 lampo, 2 bip (modello)",
+        "from_2": "2 lampi, 1 bip (modello)",
+        "measured": "misurato su 24 persone",
+        "axis": "Ritardo del suono, ms",
+        "caption": "Quota di prove in cui i lampi sono contati male. Il punto è la Sua impostazione. Con due lampi e un bip il modello sta nettamente sopra la misura."
+      },
+      "run": {
+        "title": "Conti i lampi",
+        "hint": "Si faccia mostrare una prova, oppure ne conti sedici in ordine casuale. Per questo il suono deve essere attivo.",
+        "once": "Mostra una prova",
+        "start": "Conta 16",
+        "stop": "Interrompi",
+        "answers": "Quanti lampi?",
+        "saw_one": "Un lampo",
+        "saw_two": "Due lampi",
+        "flashes": "Lampi",
+        "beeps": "Bip",
+        "delay_ms": "Ritardo del suono",
+        "delay_ms_hint": "A 0 lampo e bip cominciano insieme. Mentre conta le sedici prove è sempre 0.",
+        "sound_hint": "Bip brevi e acuti. Abbassi prima il volume.",
+        "caption": "Sotto il campo scuro sta ciò che arriva davvero. Mentre conta è nascosto.",
+        "status": {
+          "silent": "Il suono è spento. Lo attivi, altrimenti vedrà solo i lampi.",
+          "ready": "Pronto. Guardi la croce, non il disco.",
+          "once": "Guardi la croce e conti i lampi.",
+          "look": "Prova {{n}} di {{all}}: guardi la croce.",
+          "ask": "Prova {{n}} di {{all}}: quanti lampi ha visto?",
+          "done": "Con un lampo e due bip ha visto due lampi in {{two}} prove su {{all}}, con un lampo e un bip in {{one}} su {{all}}."
+        }
+      },
+      "play": {
+        "title": "Occhio e orecchio, un solo giudizio",
+        "hint": "Un modello: occhio e orecchio contano entrambi un po’ sfocati. Chi conta con più esattezza ha più voce, finché tutto sembra un unico evento.",
+        "caption": "Più la curva è stretta, più il conto è esatto. Il rombo è il numero che si vede se entrambi leggono bene e dietro c’è un solo evento. A destra della linea tratteggiata vale come due.",
+        "eye": "Sfocatura dell’occhio",
+        "eye_hint": "In lampi. Media dello studio: 0,63.",
+        "ear": "Sfocatura dell’orecchio",
+        "ear_hint": "In bip. Media dello studio: 0,33.",
+        "common": "In partenza: lampo e bip vanno insieme",
+        "common_hint": "0 vuol dire mai, 1 sempre. Media dello studio: 0,62.",
+        "two_tile": "Vede due lampi",
+        "alone_tile": "Lo stesso senza suono",
+        "one_event_tile": "Lo prende per un solo evento",
+        "ear_weight_tile": "Peso dell’orecchio",
+        "ear_weight_note": "con un solo evento; l’occhio: {{eye}} %",
+        "status": {
+          "sound": "{{kind}}: in questo modello si vedono due lampi nel {{two}} % delle prove, senza suono nel {{alone}} %.",
+          "silent": "{{kind}}: in questo modello si vedono due lampi nel {{two}} % delle prove."
+        }
+      },
+      "model": {
+        "intro": "Ladan Shams, Yukiyasu Kamitani e Shinsuke Shimojo descrissero l’illusione nel 2000. Qui calcola un modello di Haocheng Zhu e colleghi (2026). Occhio e orecchio forniscono ciascuno un numero sfocato. Resta da decidere se dietro ci sia un evento o due.",
+        "fused": "Se dietro c’è un solo evento, il numero migliore è la media di occhio, orecchio e attesa. Ciascuno conta tanto più quanto più è esatto. Con due eventi l’orecchio non entra più nel conto dei lampi; questo dà n₂.",
+        "belief": "Se sia stato un solo evento lo decidono le impressioni: se numero e istante si accordano, la convinzione cresce, altrimenti cala. È la regola di Bayes.",
+        "seen": "Si vede la mescolanza delle due risposte, pesata con questa convinzione. Sopra 1,5 vale come due lampi.",
+        "numbers": "Nella media delle 24 persone la sfocatura dell’occhio è 0,63, quella dell’orecchio 0,33. L’orecchio conta quindi 3,6 volte più dell’occhio. Se entrambi leggono bene, uno e due, e c’è un solo evento, ne esce 1,77: piuttosto due. Con tutte le sfocature, in questo modello si vedono due lampi nel 59 % delle prove, senza suono nel 21 %.",
+        "measured": "Zhu e colleghi hanno misurato: l’unico lampo era contato male nel 57 % delle prove quando il suono cominciava insieme, e nel 22 % quando arrivava mezzo secondo dopo. Il modello dà 59 e 21 %. È però adattato proprio a questi esperimenti: li descrive, non li predice. Nello studio conta come errore anche la risposta zero; il modello conosce solo uno e due.",
+        "opposite": "Viceversa, un solo bip può fare di due lampi uno solo. Qui il nostro modello esagera: 60 % invece del 29 % misurato. Può dipendere dal fatto che Zhu e colleghi lo hanno adattato a ogni persona, mentre noi calcoliamo con una persona fatta di medie. Anche le misure divergono: Shams e colleghi trovarono questo caso trascurabile nel 2002, Mishra e colleghi nel 44 % delle prove nel 2007.",
+        "people": "Le persone sono molto diverse. Da Mishra e colleghi 34 persone videro un secondo lampo nel 37 % delle prove in media, le singole tra il 3 e l’86 %. Le Sue sedici prove sono troppo poche per dire qualcosa di Lei.",
+        "limits": "Il modello non dice dove questo accada nel cervello. Non conosce né l’attenzione, né l’esercizio, né la posizione del disco nel campo visivo."
+      },
+      "symbols": {
+        "n1": "miglior numero di lampi se c’è un solo evento",
+        "n2": "miglior numero di lampi se gli eventi sono due",
+        "seen": "numero di lampi che si vede",
+        "xV": "numero fornito dall’occhio",
+        "xA": "numero fornito dall’orecchio",
+        "mu": "numero atteso in partenza, qui 1,43",
+        "w": "pesi di occhio, orecchio e attesa",
+        "sigma": "sfocatura di occhio, orecchio o attesa",
+        "P": "convinzione di un unico evento dopo le impressioni, da 0 a 1",
+        "p": "la stessa convinzione in partenza, qui 0,62",
+        "L1": "quanto bene un evento spiega le impressioni",
+        "L2": "quanto bene le spiegano due eventi",
+        "n": "numero vero su cui si somma",
+        "N": "curva a campana: delle impressioni attorno a n, del numero n attorno all’attesa"
+      },
+      "computed": {
+        "explained": "L₁ esamina quanto bene un unico numero n spieghi entrambe le impressioni, L₂ quanto bene lo facciano due numeri separati. In entrambi i casi si somma su tutti gli n possibili.",
+        "times": "Con gli istanti è lo stesso. Il modello data i lampi con un’incertezza di 60 ms e i bip di 40 ms. I valori per numero e istante si moltiplicano. Se il suono arriva molto dopo, questo parla per due eventi.",
+        "summed": "Zhu e colleghi hanno fatto estrarre al computer prove casuali. Qui si somma su tutte le impressioni possibili. Così la stessa impostazione dà sempre lo stesso risultato.",
+        "printed": "In un punto ci scostiamo dalla formula stampata. Lì numero e istante sono divisi ciascuno per la propria somma delle due spiegazioni. Ma entrambi hanno la stessa causa, perciò secondo la regola di Bayes dividiamo una volta sola, per la somma comune.",
+        "screen": "Nello studio lampo e bip duravano 10 ms, con 50 ms di pausa prima del successivo. Il Suo schermo mostra il lampo per un’immagine, 17 ms a 60 immagini al secondo. Sul Suo apparecchio immagine e suono possono essere sfasati, soprattutto con cuffie senza fili. Allora l’illusione può essere più debole."
+      },
+      "sweet": {
+        "trick": "Sì, si può vedere un lampo che non c’è stato. L’orecchio conta i bip brevi con più esattezza di quanto l’occhio conti i lampi brevi. Nel modello non si fa metà e metà: chi è più esatto conta di più. Qui è l’orecchio, e così il secondo bip scivola nell’immagine come lampo.",
+        "in_time": "Vale solo finché tutto sembra un unico evento. Se il suono arriva 150 ms dopo, il modello vede ancora due lampi nel 40 % delle prove; dopo mezzo secondo, tanto spesso quanto senza alcun suono.",
+        "helps": "La stessa regola aiuta anche. Se il suono si accorda con il lampo, il modello conta male un lampo solo nel 6 invece che nel 21 % delle prove, e due lampi nel 6 invece che nel 22 %. L’illusione ne è il prezzo.",
+        "bayestest": "La stessa regola di Bayes, in un test medico:",
+        "tapping": "Un clic aiuta anche a tenere il tempo:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundflash": {
+          "fused": {
+            "title": "Uno visto, due sentiti: 1,77",
+            "setting": "1 lampo, 2 bip insieme, le medie dello studio.",
+            "reads": "Il numero migliore se l’occhio legge 1, l’orecchio 2 e c’è un solo evento.",
+            "why": "Verifica l’equazione 11 dello studio su numeri che si possono inserire a mano."
+          },
+          "never": {
+            "title": "Mai un solo evento: il suono non conta",
+            "setting": "1 lampo, 2 bip; in partenza: non vanno mai insieme.",
+            "reads": "La quota di prove con due lampi se conta solo l’occhio.",
+            "why": "Verifica che la somma su tutte le impressioni dia allora esattamente il risultato senza suono.",
+            "step": "Secondo l’equazione 10 l’attesa 1,43 attira un po’ a sé il numero dell’occhio. Perché esca più di 1,5, l’occhio deve leggere almeno x* = 1,516. Della curva a campana attorno a 1 con larghezza 0,63, il 20,7 % sta sopra."
+          },
+          "certain": {
+            "title": "Sempre un solo evento: 83 %",
+            "setting": "1 lampo, 2 bip insieme; in partenza: vanno sempre insieme.",
+            "reads": "La quota di prove con due lampi se si fa sempre la media secondo l’equazione 11.",
+            "why": "Verifica la somma su tutte le impressioni in un caso con formula chiusa.",
+            "step": "La media di numeri sfocati è a sua volta una curva a campana. Il centro sta a 1,768, la larghezza s è 0,279. L’83,2 % sta sopra 1,5."
+          },
+          "together": {
+            "title": "Misurato, suono insieme: 57 %",
+            "setting": "1 lampo, 2 bip insieme, i valori di partenza.",
+            "reads": "La quota di prove contate male è uno meno la quota misurata di risposte giuste.",
+            "why": "Confronta il modello con la misura a cui è stato adattato. È ammesso l’11 %: su 240 prove una tale quota varia all’incirca di tanto per puro caso. Nello studio conta come errore anche la risposta zero; il modello conosce solo uno e due."
+          },
+          "apart": {
+            "title": "Misurato, suono più tardi: 22 %",
+            "setting": "1 lampo, 2 bip, mezzo secondo dopo.",
+            "reads": "La quota di prove contate male è uno meno la quota misurata di risposte giuste.",
+            "why": "Confronta il modello con la misura quando il suono arriva troppo tardi. È ammesso il 24 %, di nuovo quel che fa il caso su 240 prove. Nello studio conta come errore anche la risposta zero; il modello conosce solo uno e due."
+          }
+        }
+      },
+      "symbols": {
+        "soundflash_eye": "sfocatura dell’occhio, 0,63",
+        "soundflash_ear": "sfocatura dell’orecchio, 0,33",
+        "soundflash_spread": "sfocatura dell’attesa, 1,33",
+        "soundflash_mu": "numero atteso in partenza, 1,43",
+        "soundflash_A": "quota delle prove",
+        "soundflash_n1": "numero migliore se c’è un solo evento",
+        "soundflash_Phi": "quota di una curva a campana sotto un valore, in larghezze dal centro",
+        "soundflash_w": "pesi di occhio, orecchio e attesa",
+        "soundflash_x": "numero da cui l’occhio da solo arriva a due",
+        "soundflash_s": "larghezza della curva a campana della media"
+      }
+    }
+  }
+}

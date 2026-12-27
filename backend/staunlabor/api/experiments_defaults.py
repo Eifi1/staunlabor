@@ -17,6 +17,10 @@ from staunlabor.api.experiments_defaults_latest import LATEST_DEFAULTS
 from staunlabor.api.experiments_defaults_newest import NEWEST_DEFAULTS
 from staunlabor.api.experiments_defaults_nineteenth import NINETEENTH_DEFAULTS
 from staunlabor.api.experiments_defaults_twentieth import TWENTIETH_DEFAULTS
+from staunlabor.api.experiments_defaults_twentyfirst import TWENTYFIRST_DEFAULTS
+from staunlabor.api.experiments_defaults_twentysecond import TWENTYSECOND_DEFAULTS
+from staunlabor.api.experiments_defaults_twentythird_a import TWENTYTHIRD_A_DEFAULTS
+from staunlabor.api.experiments_defaults_twentythird_b import TWENTYTHIRD_B_DEFAULTS
 from staunlabor.domain.experiments import (
     BLOCK_HEIGHT_M,
     BLOCK_LENGTH_M,
@@ -488,6 +492,10 @@ DEFAULTS = ExperimentsDefaultsOut(
     **NEWEST_DEFAULTS,
     **NINETEENTH_DEFAULTS,
     **TWENTIETH_DEFAULTS,
+    **TWENTYFIRST_DEFAULTS,
+    **TWENTYSECOND_DEFAULTS,
+    **TWENTYTHIRD_A_DEFAULTS,
+    **TWENTYTHIRD_B_DEFAULTS,
     meter_range_a=METER_RANGE_A,
     settle_s=PAGE_SETTLE_S,
 )

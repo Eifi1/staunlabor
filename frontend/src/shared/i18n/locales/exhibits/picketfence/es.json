@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "picketfence": {
+      "at": {
+        "clap": "A tres metros del extremo de una larga valla de listones, da usted una palmada. Lo que vuelve no es la palmada, sino un tono breve que se desliza deprisa desde muy agudo hacia abajo.",
+        "pickets": "Cada listón devuelve un poco de la palmada, siempre algo más tarde que el anterior. Tan seguidos, los ecos no se oyen uno a uno, sino como un tono.",
+        "oppel": "J. J. Oppel, profesor en Fráncfort, lo oyó en 1848 o 1849 en la barandilla de un puente ferroviario, cuando unos soldados disparaban delante. Le sonaba unas veces a lamento, otras a un «¡hm!» burlón."
+      },
+      "view_scene": "La valla desde arriba, delante la persona que da la palmada, la palmada en camino y los ecos de los listones",
+      "view_chart": "El eco en el tiempo: las respuestas de los listones y su tono",
+      "view_trick": "El tono según el lugar de la valla del que viene, desde 1, 3 y 10 m",
+      "scene": {
+        "fence": "{{pickets}} listones, cada {{spacing}} cm, {{length}} m en total"
+      },
+      "chart": {
+        "caption": "Arriba, un trazo por el eco de cada listón; abajo, el tono de cada dos ecos vecinos: uno dividido por el tiempo entre ellos. A trazos, la nota más grave de la valla. Los tonos por encima de 20 000 Hz, fuera del oído, no se dibujan; en vallas muy largas un trazo o punto vale por varios listones.",
+        "floor": "nota más grave",
+        "axis_time": "tiempo tras el primer eco, hasta {{span}} ms",
+        "axis_hz": "tono (Hz)"
+      },
+      "trick": {
+        "caption": "El tono según a qué altura de la valla nace, estando a 1, 3 o 10 m del primer listón. Todas las curvas caen hacia la misma nota; a trazos, el tono en la línea de la valla.",
+        "line": "en la línea de la valla",
+        "axis_along": "lugar en la valla, de 0 a {{along}} m"
+      },
+      "play": {
+        "title": "Dar una palmada y escuchar",
+        "hint": "«Palmada» envía el golpe a la valla; a cámara lenta los ecos vuelven listón a listón. Con «Sonido» se oye en tiempo real.",
+        "clap": "Palmada",
+        "caption": "Vista desde arriba. El círculo grande es la palmada en camino; los pequeños, ecos de vuelta (solo algunos en vallas largas). En color, los listones cuyo eco ya ha vuelto; la línea señala el último de ellos.",
+        "sound_hint": "La palmada y sus ecos, con los tiempos de la página.",
+        "places": {
+          "front": "Ante la valla",
+          "line": "En su línea"
+        },
+        "spacing_m": "De listón a listón",
+        "spacing_m_hint": "de centro a centro",
+        "pickets": "Listones",
+        "pickets_hint": "Barandilla de Oppel: 1177 barrotes",
+        "distance_m": "Distancia a la línea de la valla",
+        "distance_m_hint": "0 m: en la línea de la valla",
+        "beside_m": "Primer listón desplazado",
+        "beside_m_hint": "a lo largo de la línea de la valla; el primer listón nunca está a menos de 0,5 m",
+        "floor": "Nota más grave, c/2d",
+        "middle": "Tono del centro de la valla",
+        "last": "Tono al final",
+        "first": "Primer eco tras",
+        "span": "El tono dura",
+        "status": {
+          "ready": "Una palmada: el primer eco llega tras {{first}} ms; el último, del listón {{pickets}}, tras {{last}} ms.",
+          "out": "La palmada va camino de la valla.",
+          "first": "El primer listón responde tras {{t}} ms.",
+          "answer": "El listón {{k}} responde tras {{t}} ms y forma con el anterior un tono de {{hz}} Hz.",
+          "answer_high": "El listón {{k}} responde tras {{t}} ms y forma con el anterior un tono fuera del oído.",
+          "done_unheard": "Los {{pickets}} listones han respondido, pero todos los tonos pasan de 20 000 Hz: no se oye nada.",
+          "done_steady": "Los {{pickets}} listones han respondido: un tono constante de {{to}} Hz.",
+          "done_high": "Los {{pickets}} listones han respondido: el tono cayó desde fuera del oído hasta {{to}} Hz, en {{span}} ms.",
+          "done": "Los {{pickets}} listones han respondido: el tono cayó de {{from}} a {{to}} Hz, en {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "En el modelo, la palmada es un golpe breve y cada listón un punto que lo devuelve, todos con la misma fuerza. Así calculó Oppel la barandilla de su puente en 1855. Manos y oído están en el mismo sitio.",
+        "path": "El camino al listón n, por Pitágoras: a de frente hasta la línea de la valla, b + n·d a lo largo de ella.",
+        "pitch": "El eco recorre el camino de ida y vuelta. Dos ecos vecinos se separan el doble de la diferencia de caminos, dividido por la velocidad del sonido; uno dividido por ese tiempo es el tono.",
+        "numbers": "A tres metros de cien listones, el primer eco llega tras 17,5 ms y el último tras 88,3 ms. El camino al segundo listón es solo 3,75 mm más largo que al primero, lo que daría un tono muy fuera del oído. Del centro de la valla vienen 1233 Hz, del final 1167 Hz. Todo dura 70,8 ms.",
+        "angle": "Lo mismo con el ángulo: de la separación solo cuenta la parte en la línea de visión, d·sen θ. De frente es casi nada y el tono muy agudo; en oblicuo, a lo largo de la valla, se acerca a la separación entera.",
+        "floor": "Más que la separación entera no puede ser. Por eso cada valla tiene una nota más grave: la velocidad del sonido dividida por el doble de la separación.",
+        "in_line": "Quien está en la línea de la valla tiene todos los listones en la misma dirección. Cada camino es entonces una separación exacta más largo que el anterior, y en el modelo el tono está en la nota más grave desde el principio. En una valla real, ahí los listones cercanos tapan a los lejanos y el eco es mucho más débil.",
+        "oppel": "La barandilla de Oppel tenía 1177 barrotes a 15,1 cm. Notó el tono en 1848 o 1849 y en octubre de 1854 volvió con una pistola. De media, el tono duraba algo menos de un segundo; el modelo da 0,93 s desde 19,9 m, la marca más cercana de su línea de medida. No dice en qué marca duró tanto. Llamó a estos tonos «Reflexionstöne», tonos de reflexión, y los oyó apagarse deprisa.",
+        "crawford": "En diciembre de 1968, F. S. Crawford pasaba corriendo junto a la pared de chapa ondulada de una fábrica de Estocolmo, dio una palmada y al principio tomó la respuesta por un gorrión. Las ondas estaban a unos 10 cm; en el modelo, el tono allí no bajaría de 1715 Hz."
+      },
+      "computed": {
+        "closed": "Sin pasos de tiempo: el camino, el tiempo y el tono de cada listón tienen forma cerrada. La diferencia de dos caminos largos es pequeña; por eso la página no la calcula restando, sino por el ángulo, sin perder cifras.",
+        "sight": "El seno del ángulo de visión entre dos listones: la suma de sus lugares a lo largo de la línea de la valla, dividida por la suma de sus dos caminos. Es exacto, no una aproximación.",
+        "sound": "Con «Sonido», la página reproduce un breve ruido para la palmada y una copia más débil por cada listón, en el momento calculado. No hay ningún tono guardado; lo que se oye lo hace solo la separación de las copias.",
+        "left_out": "Se deja fuera: lo fuerte que es cada eco, pues cada listón dispersa distinto según la altura del tono y el ángulo, y los cercanos tapan a los lejanos; su anchura y los travesaños; el suelo, el viento y la temperatura (se calcula con 343 m/s, aire a 20 °C); el timbre de la palmada; cómo el oído saca una altura de unos pocos ecos con separación desigual."
+      },
+      "sweet": {
+        "answer": "Una valla responde con un tono porque de una palmada hace muchas, en sucesión regular. Con los listones a 15 cm, el eco del siguiente recorre como mucho 30 cm más, ida y vuelta. El sonido tarda 0,87 ms en ello, que son 1143 Hz: la nota más grave de esta valla.",
+        "place": "La separación decide hasta dónde cae el tono; el lugar de usted, lo deprisa que cae. Desde 1 m el tono acaba en 1146 Hz, desde 3 m en 1167 Hz, desde 10 m aún en 1381 Hz. En la línea de la valla, en el modelo no cae nada: siempre 1143 Hz.",
+        "stairs": "Una escalera responde con la misma regla, pero sus escalones están uno detrás de otro ya desde el primero. Por eso su tono no empieza fuera del oído: en la pirámide de Chichén Itzá cae de 795 a 471 Hz, menos de una octava."
+      },
+      "symbols": {
+        "r": "camino del oído al listón n",
+        "a": "distancia a la línea de la valla",
+        "b": "primer listón, medido a lo largo de la línea de la valla",
+        "d": "separación de listón a listón",
+        "n": "número del listón; el primero es 0",
+        "f": "tono de los listones n y n + 1",
+        "c": "velocidad del sonido",
+        "theta": "ángulo entre el frente y la línea de visión a los dos listones",
+        "f0": "nota más grave de la valla",
+        "x": "lugar del listón n a lo largo de la línea de la valla"
+      }
+    },
+    "checks": {
+      "cases": {
+        "picketfence": {
+          "floor": {
+            "title": "La nota más grave de Oppel: 1056 Hz frente a 1024",
+            "setting": "Barrotes a medio pie de París, 16,24 cm.",
+            "reads": "Oppel: la longitud de onda es siempre menor que el doble de la separación de los barrotes. Si esa longitud se toma como 1 pie de París, son 1024 vibraciones por segundo. Wikipedia: 1 pie de París son 324,8 mm; a 20 °C el sonido va a unos 343 m/s.",
+            "why": "Comprueba la nota más grave de la valla con la cifra de Oppel. Se permite un 3,5 %, pues él hace correr el sonido 1024 pies de París por segundo, 333 m/s, y la página 343 m/s."
+          },
+          "ways": {
+            "title": "Dos caminos a mano: 0,3793 separaciones",
+            "setting": "A cincuenta separaciones de la valla, 7,5 m; listones 20 y 21.",
+            "reads": "Oppel: a cincuenta separaciones de la barandilla, el camino al barrote 21 es √2941 = 54,23098, al barrote 20 √2900 = 53,85165, la diferencia 0,37933.",
+            "why": "Comprueba la diferencia de caminos de dos vecinos con el cálculo de Oppel. Se permite 3·10⁻⁵, pues da cinco cifras."
+          },
+          "octave": {
+            "title": "El doble de lejos: una octava más agudo",
+            "setting": "A 132 separaciones de la valla, 19,8 m, y luego al doble; se ajusta el lugar más cercano.",
+            "reads": "Oppel: si el oyente está junto al tirador, la altura del tono al principio es proporcional a la distancia de ambos a la barandilla. Al doble de distancia, el tono es una octava más agudo.",
+            "why": "Comprueba la razón de los primeros tonos desde 39,6 m y desde 19,8 m: 2. Se permite 2·10⁻⁵, pues su ley omite términos diminutos."
+          },
+          "lasted": {
+            "title": "El tono en el puente: 0,93 s",
+            "setting": "La barandilla de Oppel: 1177 barrotes a 15,09 cm, desde 19,9 m, 70 pies de Fráncfort.",
+            "reads": "Oppel: la barandilla tiene 1177 barrotes, a 6,3636 pulgadas. El tono duraba de media algo menos de un segundo, y menos cuanto más se alejaban. Wikipedia: 1 pie de Fráncfort son 284,6 mm.",
+            "why": "Comprueba la duración del tono con los ensayos de Oppel, leída como 1 s. Se permite un 10 %, pues «algo menos» no es una cifra y no dice dónde estaba; 19,9 m es la marca más cercana de su línea de medida."
+          },
+          "line": {
+            "title": "En la línea: longitud de onda de dos separaciones",
+            "setting": "En la línea de la valla, el primer listón a 3 m.",
+            "reads": "Oppel: si tirador y oyente están al comienzo de la barandilla, la longitud de onda entera es 2, medida en separaciones de los barrotes.",
+            "why": "Comprueba la longitud de onda del último tono en la línea de la valla, dividida por la separación: 2. Se permite 10⁻⁹."
+          },
+          "last": {
+            "title": "El último tono de la página: 1166,66 Hz",
+            "setting": "La valla de la página: cien listones, cada 15 cm, desde 3 m.",
+            "reads": "Crawford: el oído recibe una rápida sucesión de palmadas reflejadas; se oye una nota de frecuencia 1/T, siendo T el tiempo entre dos seguidas. Wikipedia: a 20 °C el sonido va a unos 343 m/s.",
+            "why": "Comprueba el tono de los dos últimos listones, que la página calcula por el ángulo, con los dos caminos a mano. Se permite 10⁻⁹.",
+            "step": "Los dos últimos listones están a 14,7 y 14,85 m a lo largo de la valla. Por Pitágoras los caminos son √(3² + 14,7²) y √(3² + 14,85²). Su diferencia, ida y vuelta y dividida por 343 m/s, es la T de Crawford; uno dividido por T es el tono."
+          }
+        }
+      },
+      "symbols": {
+        "picketfence_f": "tono de dos listones vecinos",
+        "picketfence_c": "velocidad del sonido",
+        "picketfence_d": "separación de listón a listón",
+        "picketfence_a": "distancia a la valla",
+        "picketfence_f0": "nota más grave de la valla",
+        "picketfence_dr": "diferencia de los caminos a dos listones vecinos",
+        "picketfence_dt": "duración del tono",
+        "picketfence_L": "longitud de la barandilla",
+        "picketfence_lambda": "longitud de onda del tono"
+      }
+    }
+  }
+}

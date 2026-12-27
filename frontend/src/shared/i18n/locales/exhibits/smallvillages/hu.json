@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "smallvillages": {
+      "view": "Száz iskola nagyság szerint, mindegyiknél a sikeres tanulók aránya, és a véletlen tölcsére",
+      "axes": {
+        "passed": "sikeres, %",
+        "size": "Tanulók, iskolák nagyság szerint"
+      },
+      "at": {
+        "league": "Száz iskola írja meg minden évben ugyanazt a tesztet. Itt minden tanuló ugyanakkora eséllyel jut át, 100-ból 60-szal. Egyik iskola sem jobb tehát a másiknál. Rangsor mégis van.",
+        "do": "Hagyja múlni az éveket, és nézze meg, honnan kerül ki a tíz legjobb és a tíz legrosszabb. Mi változik, ha minden iskola egyforma nagy? És ha némelyik valóban jobb?"
+      },
+      "play": {
+        "title": "Száz iskola, egy teszt",
+        "hint": "Indítás után telnek az évek, előbb egyesével, majd nagyobb lépésekben. Koppintson egy iskolára, hogy kiválassza.",
+        "caption": "Minden jel egy iskola. Felfelé mutató háromszög: az év tíz legjobbja; lefelé mutató: a tíz legrosszabb. A gyűrű a kiválasztott iskolát jelöli. A szaggatott vonalak között, a tölcsérben van szinte minden iskola, amíg csak a véletlen különbözteti meg őket.",
+        "next": "Még egy év",
+        "smallest": "Legkisebb iskola",
+        "smallest_hint": "A legnagyobbnak mindig 1000 tanulója van, a többi a kettő közé esik. Jobb szélen mind egyforma nagy.",
+        "pupils": "tanuló",
+        "differ": "Valódi különbségek",
+        "differ_hint": "Ennyire szóródnak az iskolák valódi esélyei, százalékpontban. A nagysághoz nincs közük. 0-nál mind egyformán jó.",
+        "points": "pont",
+        "chance": "Esély a sikerre",
+        "chosen": "Kiválasztott iskola",
+        "chosen_hint": "Az 1-es a legkisebb, a 100-as a legnagyobb."
+      },
+      "status": {
+        "year": "{{year}}. év.",
+        "school": "Kiválasztott iskola: {{size}} tanulóból {{passed}} sikeres, {{share}} %, helyezés: {{place}}. a 100-ból.",
+        "ends": "A húsz legkisebb iskolából került ki a tíz legjobb közül {{best}}, a tíz legrosszabb közül {{worst}}.",
+        "equal": "Minden iskola nagyjából egyforma nagy. Nem a nagyság dönti el, ki kerül valamelyik végére."
+      },
+      "figures": {
+        "school_title": "Véletlen a kiválasztott iskolában",
+        "spread": "Szórás",
+        "points": "pont",
+        "above": "Esély: legalább 10 ponttal fölötte",
+        "below": "Esély: legalább 10 ponttal alatta",
+        "years_title": "Az összes eddigi év",
+        "years": "Évek",
+        "outside": "Iskolák a tölcséren kívül, évente"
+      },
+      "fifths": {
+        "view": "Oszlopok öt iskolanagysághoz: balra a részük a tíz legjobb helyeiből, jobbra a tíz legrosszabbéból",
+        "axis": "Tanulók iskolánként, húsz-húsz iskola",
+        "best": "a tíz legjobb között",
+        "worst": "a tíz legrosszabb között",
+        "caption": "Honnan került ki a legjobb és a legrosszabb, százalékban, az összes eddigi évben. Szaggatott vonal: 20 %, ennyi lenne, ha a nagyság nem számítana."
+      },
+      "chance": {
+        "view": "Oszlopok 10–1000 tanulós iskolákhoz: balra annak esélye, hogy az eredmény legalább 10 ponttal a valódi esély fölött van, jobbra, hogy legalább 10 ponttal alatta",
+        "axis": "Tanulók iskolánként",
+        "best": "70 % vagy több sikeres",
+        "worst": "50 % vagy kevesebb sikeres",
+        "caption": "Mekkora egy ennyire eltérő eredmény esélye pusztán véletlenül, százalékban, ha minden tanuló 60 % eséllyel sikeres."
+      },
+      "model": {
+        "intro": "Minden tanuló olyan, mint egy cinkelt érme feldobása: p eséllyel jut át, a többiektől függetlenül. Az iskola megszámolja, n tanulóból hány sikeres, és közli az arányt. Ennyi az egész modell.",
+        "binomial": "Annak esélye, hogy n tanulóból pontosan k sikeres. Az első tényező azt számolja, melyik k lehet az, a másik kettő minden ilyen választás esélyét adja.",
+        "spread": "Ennyire tér el rendszerint egy iskola aránya a valódi esélytől. A tanulók száma a gyökjel alatt áll: négyszer annyi tanulónál a szórás a felére csökken.",
+        "example": "60 %-os esélynél ez 20 tanulónál 11,0 pont, 1000 tanulónál csak 1,5.",
+        "funnel": "A tölcsér mindkét irányban három szórásnyira ér. Ha csak a véletlen uralkodik, az iskolák mintegy 99,7 %-a benne van. Balra tág, jobbra szűk, mert balra kicsi az n.",
+        "real": "Ha az iskolák valóban különböznek, a tölcsér elárulja. 5 pontos valódi különbségeknél az itt kisorsolt bajnokságban 100 iskolából átlagosan 12 van kívül 0,3 helyett, és többnyire nagyok. Kis iskolában ugyanez a különbség elvész a véletlenben.",
+        "galton_link": "Hogyan lesz sok kis véletlenből szórás, azt golyók mutatják egy szöges deszkán:"
+      },
+      "symbols": {
+        "P": "annak esélye, hogy pontosan k tanuló sikeres",
+        "k": "a sikeres tanulók száma",
+        "n": "az iskola tanulóinak száma",
+        "p": "minden tanuló esélye a sikerre, 0 és 1 között",
+        "sigma": "az arány szórása; 0,01 egy százalékpont",
+        "share": "a sikeres tanulók aránya"
+      },
+      "computed": {
+        "league": "A nagyságok a legkisebb iskolától 1000 tanulóig egyenlő arányokban nőnek. A valódi különbségeket egyszer sorsoljuk ki, és az évek során megmaradnak. Mindkettő a mi választásunk.",
+        "years": "A böngésző minden iskolához és minden évhez kihúz egy véletlen számot, és az első képletből leolvassa, hányan sikeresek. Aztán sorba rakja az arányokat; holtversenynél a sors dönt. Így megy ez legfeljebb 1000 évig.",
+        "left_out": "Kimarad, hogy egy iskola tanulói hasonlítanak egymásra, ugyanazokra az órákra járnak, és részben a következő évben is ott vannak. Az első kettőtől a valódi iskolák jobban szóródnak, a harmadiktól az egymást követő évek jobban hasonlítanak egymásra. A magából a nagyságból eredő előnyök és hátrányok is hiányoznak."
+      },
+      "sweet": {
+        "answer": "Mert egy kis iskolában néhány tanuló is sokat mozdít az eredményen. 20 tanulónál minden további sikeres 5 ponttal emeli az arányt, 1000-nél 0,1-del. A kis iskolák ezért gyakran messze az átlag fölött vagy alatt vannak, a nagyok szinte soha. A rangsor mindkét vége a kicsiké.",
+        "long_run": "A fenti bajnokságban, 20–1000 tanulóval és csupa egyformán jó iskolával, 1000 év alatt a húsz legkisebb adja a tíz legjobb 50 %-át és a tíz legrosszabb 49 %-át. A húsz legnagyobb mindkét végen 0,4 %-ra jut.",
+        "hospitals": "Amos Tversky és Daniel Kahneman 1974-ben ezt kérdezte: az egyik kórházban naponta mintegy 45 gyerek születik, a másikban mintegy 15. Melyikben van egy évben több olyan nap, amikor 60 %-nál több a fiú? 95 diákból 53 azt felelte, hogy nagyjából ugyanannyi. Fiúkra és lányokra egyenlő eséllyel számolva a kicsiben 55 nap, a nagyban 25.",
+        "counties": "Howard Wainer statisztikus 2007-ben az Egyesült Államok megyéinek veserákadatain mutatta meg ezt. A legalacsonyabb arányú megyék többnyire nagyon vidékiek, és az ember a jó levegőre gondol. Csakhogy a legmagasabb arányúak is azok. Ami közös bennük: kevesen élnek ott.",
+        "schools": "2000 körül az Egyesült Államokban nagy összegek jutottak kisebb iskolákra, részben mert a legjobbak között sok volt a kicsi. Wainer és Harris Zwerling 1662 pennsylvaniai iskolát vizsgált meg. Az ötödik évfolyam 50 legjobbja között négyszer annyi volt a legkisebbekből, mint várható, az 50 legrosszabb között még több. Összességében az eredmény ott alig függött a nagyságtól; a tizenegyedik évfolyamon a nagy iskolák teljesítettek jobban.",
+        "judge": "Egy rangsor tehát keveset mond, amíg hiányoznak a nagyságok. Ezért hasonlítanak össze például kórházakat tölcsérábrával. Aki kívül van, azt érdemes közelebbről megnézni. Aki belül van, attól még lehet jobb vagy rosszabb; csak nem látszik.",
+        "regression_link": "Miért követ egy csúcsévet többnyire egy közepes:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallvillages": {
+          "coin": {
+            "title": "Hat dobás, négy fej: 5,95 %",
+            "setting": "Egy cinkelt érme, amely 0,3 eséllyel mutat fejet, hatszor feldobva.",
+            "reads": "A pontosan négy fej esélye.",
+            "why": "Azt a képletet ellenőrzi, amely szerint az iskolákat sorsoljuk. Kézzel: 15 · 0,0081 · 0,49 = 0,059535."
+          },
+          "spread": {
+            "title": "100 tanuló: 5 pont szórás",
+            "setting": "A legkisebb iskolának 100 tanulója van, az esély 50 %.",
+            "reads": "A kiválasztott iskola „Szórás” értéke, ha a legkisebbet választotta.",
+            "why": "A gyököt ellenőrzi. Kézzel: √(0,25/100) = 0,05."
+          },
+          "small": {
+            "title": "Kis kórház: 55 nap",
+            "setting": "Napi 15 születés, fiú és lány egyformán valószínű, egy éven át. Iskolaként: 15 tanuló, 50 % esély.",
+            "reads": "Napok, amikor 60 %-nál több a fiú.",
+            "why": "Az eloszlás szélét ellenőrzi kevés gyereknél.",
+            "step": "Tversky és Kahneman csak annyit mond, hogy a kis kórházban több ilyen nap van. A 15 több mint 60 %-a 10 vagy több fiú. A 32 768 lehetséges sorrendből 4944-ben van ennyi, vagyis 15,1 %; szorozva 365 nappal."
+          },
+          "large": {
+            "title": "Nagy kórház: 25 nap",
+            "setting": "Napi 45 születés, fiú és lány egyformán valószínű, egy éven át. Iskolaként: 45 tanuló, 50 % esély.",
+            "reads": "Napok, amikor 60 %-nál több a fiú.",
+            "why": "Azt ellenőrzi, hogy háromszor annyi születésnél ritkább a kiugró nap.",
+            "step": "A 45 több mint 60 %-a 28 vagy több fiú. A 28–45 fiút tartalmazó sorrendeket összeadva és 2⁴⁵-nel osztva 6,8 % marad; szorozva 365 nappal."
+          },
+          "funnel": {
+            "title": "A tölcsérben van a 99,7 %",
+            "setting": "Minden iskolának 1000 tanulója van, az esély 60 %.",
+            "reads": "Annak esélye, hogy az eredmény legfeljebb három szórásnyira van a valódi esélytől.",
+            "why": "A tölcsér szélességét ellenőrzi. A forrás a haranggörbével számol; a tanulók száma egész, ezért 0,1 % megengedett."
+          },
+          "equal": {
+            "title": "Mind egyforma nagy: 100-ból 20",
+            "setting": "Minden iskolának 1000 tanulója van, az esély 60 %, 1000 éven át.",
+            "reads": "Az első húsz iskola része a tíz legjobb helyeiből.",
+            "why": "Azt ellenőrzi, hogy a kicsik előnye eltűnik, ha senki sem kicsi. Sorsolás, ezért 5 % megengedett.",
+            "step": "Wainer szerint a legkisebb 3 %-nyi iskolára a helyek 3 %-a jut, ha a nagyság nem számít. Ugyanígy száz iskolából húszat a helyek 20 %-a illet meg."
+          }
+        }
+      },
+      "symbols": {
+        "smallvillages_p": "minden tanuló esélye a sikerre",
+        "smallvillages_n": "az iskola tanulóinak száma",
+        "smallvillages_k": "a fiúk, illetve a sikeres tanulók száma",
+        "smallvillages_T": "napok az évben",
+        "smallvillages_sigma": "az arány szórása",
+        "smallvillages_P4": "a pontosan négy fej esélye",
+        "smallvillages_P": "annak esélye, hogy a zárójelben álló teljesül",
+        "smallvillages_A": "rész a tíz legjobb helyeiből"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "rulerdrop": {
+      "at": {
+        "ruler": "One person holds a ruler upright. Another keeps two fingers open at its zero, without touching it. Without warning it is let go. At which centimetre do the fingers close?",
+        "do": "Here a metre stick falls, and you catch it five times with the button or the space bar. Below it you read a real ruler and see why a banknote is gone sooner than people catch on average.",
+        "private": "Your times stay on this page: nothing is stored, nothing is sent. Five tries are a game, not a test of you."
+      },
+      "view_stick": "A metre stick between a hand that holds it and one that catches it",
+      "view_drop": "Ruler and banknote at the moment the fingers close",
+      "view_chart": "How far things fall over time, with half a banknote and a school ruler",
+      "view_clock": "A 30 cm ruler with times along its upper edge",
+      "run": {
+        "title": "Your five tries",
+        "hint": "Press “Ready” and watch the upper hand. After 1 to 3 seconds it lets go. Then press the same button or the space bar as fast as you can.",
+        "ready": "Ready",
+        "grab": "Catch!",
+        "next": "Next try",
+        "again": "Five more",
+        "gone": "fell through",
+        "caption": "Above, the hand that lets go; below, the one that catches. The stick falls as fast as a real one. It is a metre long; only part of it is shown.",
+        "middle_tile": "Middle try",
+        "best_tile": "Quickest",
+        "through_tile": "Fell through",
+        "of": "of {{all}}",
+        "early_tile": "Too early",
+        "early_note": "not counted",
+        "status": {
+          "idle": "The stick hangs with its zero between the fingers. Ready?",
+          "watch": "Watch the upper hand …",
+          "early": "Too early: you pressed before the fall or within the first 110 ms of it. This try does not count.",
+          "through": "The whole metre fell through the fingers.",
+          "caught": "Caught at {{cm}} cm, after {{ms}} ms.",
+          "mostly_through": "The stick mostly fell right through. Try again.",
+          "done": "Your middle try: {{ms}} ms. In that time a ruler falls {{cm}} cm. Five tries scatter, and the screen adds its share."
+        }
+      },
+      "play": {
+        "title": "What a real ruler says",
+        "hint": "Set the centimetre at which a ruler was caught on the Earth. Beside it a banknote that was held at its middle falls for the same time.",
+        "place": "Both fall",
+        "earth": "on the Earth",
+        "moon": "on the Moon",
+        "fell": "Ruler caught at",
+        "fell_hint": "Read on the Earth. 20 cm is what the mean of 2584 students comes to, 30 cm is a whole school ruler.",
+        "note": "Length of the banknote",
+        "note_hint": "A Swiss 50-franc note measures 137 mm. The fingers wait at its middle.",
+        "time_tile": "Time to the catch",
+        "time_note": "{{low}} to {{high}} ms at ± 5 mm",
+        "note_tile": "Half the banknote gone after",
+        "speed_tile": "Speed at the catch",
+        "ruler_tile": "30 cm gone after",
+        "caption_drop": "The moment the fingers close. The dashed line is the middle of the banknote, where they were waiting.",
+        "caption_chart": "Dot: the ruler as set. Ring: your middle try from above, if it is under 350 ms.",
+        "status": {
+          "time_earth": "{{cm}} cm means {{ms}} ms.",
+          "time_moon": "{{cm}} cm on the Earth means {{ms}} ms. On the Moon everything falls only {{fallen}} cm in that time.",
+          "gone": "The banknote is gone: it was through after {{note}} ms.",
+          "caught": "The banknote is caught: it would be through only after {{note}} ms.",
+          "early": "So soon after the start it would probably be a guess: Woods and others did not accept answers under 110 ms."
+        }
+      },
+      "drop": {
+        "ruler": "Ruler",
+        "note": "Banknote",
+        "caught": "caught",
+        "gone": "gone"
+      },
+      "chart": {
+        "time": "time since it was let go, ms",
+        "half": "half a banknote",
+        "school": "school ruler"
+      },
+      "trick": {
+        "note": "Banknote: {{ms}} ms",
+        "students": "Students: 202 ± 25 ms",
+        "caption": "Times above, centimetres below. The area shows the mean and the spread of 2584 students, the bar on the left half a 50-franc note."
+      },
+      "sweet": {
+        "trick": "The ruler is a clock. Falling a given distance always takes the same time, so every centimetre stands for a time: 5 cm is 101 ms, 10 cm is 143 ms, 20 cm is 202 ms. The marks of time move ever further apart, because the ruler gets faster. Someone who needs 20 cm instead of 10 is therefore not twice as slow.",
+        "note": "And the bet with the banknote? Held at the middle, it has only half its length to go until it is gone: 118 ms for a 50-franc note. That is 84 ms less than the students needed on average. Whoever catches it has probably guessed.",
+        "choice": "Here there is only one answer. If one has to choose first, it takes longer:"
+      },
+      "model": {
+        "intro": "How fast can one catch? In about a fifth of a second. In that time the eyes have to report the fall, the brain has to give the order and the fingers have to close. The ruler measures it all together, for it keeps falling meanwhile.",
+        "fall": "Let go, a thing falls ever faster: the distance grows with the square of the time. After 100 ms it is 4.9 cm, after 200 ms already 19.6 cm. How heavy the ruler is does not appear in the formula.",
+        "time": "The other way round, the distance says how long it has been falling. 20 cm goes with 202 ms.",
+        "people": "This much is measured: 2584 student athletes in the USA caught a falling measuring stick after 202 ms on average, with a spread of 25 ms from person to person (Caccese and others, 2020). That is 20 cm. Other groups and other rules give other numbers.",
+        "note": "The banknote is gone as soon as half its length is through. For 137 mm that is 118 ms.",
+        "moon": "On the Moon gravity pulls only about a sixth as hard. In 202 ms everything would fall only 3.3 cm, and the banknote would stay between the fingers for 291 ms. There one could catch it, if the hand were as fast as here.",
+        "limits": "The model knows only free fall. Where the time goes between eye and finger, the ruler does not say."
+      },
+      "symbols": {
+        "s": "distance the ruler has fallen",
+        "g": "acceleration of free fall, 9.81 on the Earth, 1.62 on the Moon",
+        "t": "time from letting go to the catch",
+        "tnote": "time until the banknote is through",
+        "L": "length of the banknote",
+        "v": "speed of the ruler at the catch",
+        "ds": "error in reading",
+        "dt": "error of the time that follows from it"
+      },
+      "computed": {
+        "speed": "Caught after 20 cm, the ruler is moving at 2.0 m/s, 2 mm in every millisecond. Someone who misreads it by 5 mm is therefore only about 2.5 ms out.",
+        "run": "The waits are drawn, between 1 and 3 seconds, so that one cannot count along. The middle one of the five tries counts. A stick that fell right through is taken as slower than any that was caught; the metre takes 452 ms.",
+        "screen": "On a screen it takes longer than with the ruler. In a study of 1469 adults the screen and the mouse delayed the measurement by 17.8 ms; the mean was 231 ms, or 213 without the devices. In falling that makes 3.9 cm. How much your device adds, the page does not know. For 94 football players the mean was 203 ms with the measuring stick and 268 ms in a test at the computer (Eckner and others, 2010).",
+        "left_out": "Left out: the air, which slows a banknote and makes it flutter, the ruler’s tilting and rubbing, the time the upper hand takes to open, and how wide the fingers are."
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulerdrop_t": "time from letting go to the catch",
+        "rulerdrop_s": "distance the ruler falls on the Earth",
+        "rulerdrop_g": "acceleration of free fall on the Earth",
+        "rulerdrop_smoon": "distance in the same time on the Moon",
+        "rulerdrop_gmoon": "acceleration of free fall on the Moon",
+        "rulerdrop_tnote": "time until the banknote is through",
+        "rulerdrop_L": "length of the banknote",
+        "rulerdrop_v": "speed of the ruler at the catch"
+      },
+      "cases": {
+        "rulerdrop": {
+          "students": {
+            "title": "20 cm: 202 ms, as measured",
+            "setting": "Ruler caught at 20.0 cm, on the Earth.",
+            "reads": "The time for 20.0 cm of free fall.",
+            "why": "Checks the ruler’s clock against the students’ mean. The 20.0 cm are chosen to fit it: what is checked is the conversion, not the human being."
+          },
+          "moon": {
+            "title": "Moon: a sixth as far",
+            "setting": "The same time, on the Moon.",
+            "reads": "In equal times the distances are as the accelerations of free fall.",
+            "why": "Checks that the Moon changes only the distance and not the hand’s time."
+          },
+          "note": {
+            "title": "Half a 50-franc note: 118 ms",
+            "setting": "Banknote of 137 mm, on the Earth.",
+            "reads": "The middle was between the fingers, so half the length remains.",
+            "why": "Checks when the banknote is gone.",
+            "step": "The Swiss National Bank gives 137 mm. In t = √(2d/g), d is half the length; the two cancels."
+          },
+          "moon_note": {
+            "title": "The same note on the Moon: 291 ms",
+            "setting": "Banknote of 137 mm, on the Moon.",
+            "reads": "Gravity is weaker, the banknote stays longer.",
+            "why": "Checks that the banknote falls at the place chosen.",
+            "step": "As in the case before, with 1.622 m/s² instead of 9.80665."
+          },
+          "speed": {
+            "title": "Speed after 20 cm: 2.0 m/s",
+            "setting": "Ruler caught at 20.0 cm, on the Earth.",
+            "reads": "From the distance alone, without going by the time.",
+            "why": "Checks the speed that the engine makes from the time.",
+            "step": "The source gives v = √(2gd). With d = 0.2 m that is 1.98 m/s."
+          },
+          "whole": {
+            "title": "The whole school ruler: 247 ms",
+            "setting": "Ruler caught at 30.0 cm, on the Earth.",
+            "reads": "Whoever needs longer no longer catches a 30 cm ruler.",
+            "why": "Checks the clock at its end.",
+            "step": "t = √(2d/g) with d = 0.3 m."
+          }
+        }
+      }
+    }
+  }
+}

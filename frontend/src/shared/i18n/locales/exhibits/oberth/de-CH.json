@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "oberth": {
+      "view_flight": "Zwei Sonden fallen auf derselben Bahn um einen Planeten. Die eine zündet im tiefsten Punkt, die andere später; danach trennen sich ihre Wege.",
+      "view_wait": "Kurve: das Tempo weit draussen, je nachdem, wie lange die Sonde nach dem tiefsten Punkt mit dem Zünden wartet",
+      "view_energy": "Balken: Energie, die Sonde und Gas beim Zünden gewinnen oder verlieren, im tiefsten Punkt, später und weit weg von jedem Planeten",
+      "at": {
+        "fall": "Zwei gleiche Sonden kommen von weit her und fallen auf derselben Bahn um die Erde. Je tiefer sie kommen, desto schneller sind sie. Danach steigen sie wieder und werden langsamer.",
+        "you": "Jede hat Treibstoff für einen einzigen kurzen Schub. Die eine zündet im tiefsten Punkt. Wann die andere zündet, bestimmen Sie. Welche ist am Ende schneller?"
+      },
+      "play": {
+        "title": "Wählen Sie den Moment",
+        "hint": "Lassen Sie Ihre Sonde früher oder später zünden. Der Schub ist immer für beide derselbe.",
+        "caption": "Der Ring zeigt, wo eine Sonde gezündet hat. Planet und Bahnen stimmen im Massstab, die Sonden sind viel zu gross.",
+        "planet": "Planet",
+        "earth": "Erde",
+        "jupiter": "Jupiter",
+        "wait": "Warten nach dem tiefsten Punkt",
+        "wait_hint": "Null heisst: Ihre Sonde zündet wie die andere im tiefsten Punkt.",
+        "push": "Schub",
+        "push_hint": "Um so viel schneller macht der Treibstoff eine Sonde, egal wo sie zündet.",
+        "now_deep": "Zündet im tiefsten Punkt",
+        "now_late": "Ihre Sonde",
+        "fly": "Fliegen",
+        "radii": "Planetenradien",
+        "fuel_note": "für jedes Kilogramm, das weiterfliegt",
+        "tile_deep": "Weit draussen: tief gezündet",
+        "tile_late": "Weit draussen: Ihre Sonde",
+        "tile_burn_speed": "Ihr Tempo vor dem Zünden",
+        "tile_burn_radii": "Ihr Abstand beim Zünden, vom Zentrum aus",
+        "tile_ahead": "Abstand der anderen in diesem Moment",
+        "tile_fuel": "Treibstoff",
+        "status": {
+          "together": "Beide zünden im tiefsten Punkt. Weit draussen bleiben ihnen {{deep}} km/s, {{times}}-mal so viel wie der Schub von {{push}} km/s.",
+          "late": "Ihre Sonde zündet {{minutes}} Minuten nach dem tiefsten Punkt. Weit draussen bleiben ihr {{late}} km/s, der anderen {{deep}} km/s."
+        }
+      },
+      "chart": {
+        "axis_speed": "Tempo weit draussen, km/s",
+        "axis_wait": "Warten, Minuten",
+        "alone": "ohne Planet: {{speed}}",
+        "caption": "Was weit draussen vom Tempo bleibt, je nachdem, wie lange man wartet. Gestrichelt: derselbe Schub im leeren Raum, weit weg von jedem Planeten."
+      },
+      "energy": {
+        "deep": "Im tiefsten Punkt",
+        "late": "{{minutes}} Minuten später",
+        "free": "Weit weg von jedem Planeten",
+        "probe": "Sonde",
+        "gas": "Gas"
+      },
+      "model": {
+        "intro": "Die Sonden kommen von so weit her, dass sie dort fast stillstanden. Ihr ganzes Tempo haben sie vom Fallen. Es reicht gerade, um wieder ganz wegzukommen, und weit draussen bliebe ohne Schub nichts übrig.",
+        "fall": "So schnell ist eine Sonde im Abstand r vom Zentrum des Planeten. Es ist zugleich die Fluchtgeschwindigkeit an dieser Stelle. Nahe am Planeten ist sie am grössten.",
+        "gain": "So viel Bewegungsenergie gewinnt jedes Kilogramm der Sonde durch den Schub. Im ersten Teil steht das Tempo v: Wer schon schnell ist, gewinnt mit demselben Schub mehr Energie.",
+        "example": "Bewegungsenergie wächst mit dem Quadrat des Tempos. Von 10 auf 11 km/s braucht es darum 21-mal so viel Energie wie von 0 auf 1 km/s.",
+        "far": "Beim Wegfliegen holt sich der Planet genau die Energie zurück, die er der Sonde beim Fallen gegeben hat. Der Gewinn aus dem Schub bleibt. Aus ihm folgt das Tempo weit draussen.",
+        "numbers": "300 km über der Erde fliegt die Sonde 10.9 km/s. Ein Schub von 2.7 km/s lässt ihr weit draussen 8.1 km/s, dreimal so viel. Zwei Stunden später ist sie nur noch 4.5 km/s schnell, und derselbe Schub lässt ihr 5.6 km/s.",
+        "jupiter": "Beim Jupiter wirkt es stärker, weil man dort schneller fällt. Kommt die Sonde auf 50 km/s, werden aus einem Schub von 5 km/s weit draussen 22.9 km/s.",
+        "slingshot_link": "Schneller werden ohne Treibstoff, weil der Planet selbst fliegt:",
+        "staging_link": "Wie viel Schub eine Rakete überhaupt aufbringt:"
+      },
+      "computed": {
+        "barker": "So lange nach dem tiefsten Punkt ist die Sonde im Abstand r. Die Seite löst die Gleichung nach D auf und weiss so, wo Ihre Sonde nach dem Warten steht.",
+        "hyperbola": "Nach dem Schub ist die Bahn eine Hyperbel. Die Hilfsgrösse H sagt, wo die Sonde darauf ist. Die Seite findet H, indem sie einen Schätzwert so lange verbessert, bis die Gleichung stimmt.",
+        "fuel": "Oben: der Treibstoff für jedes Kilogramm, das weiterfliegt. Unten: Die Energie des Gasstrahls verteilt sich auf Sonde und Gas. Was die Sonde mehr bekommt, fehlt dem Gas.",
+        "constants": "Das Gas verlässt die Düse mit 4.44 km/s, so schnell wie beim Haupttriebwerk des Space Shuttle im leeren Raum. Die Erde wird in 300 km Höhe umflogen, der Jupiter dort, wo die Sonde 50 km/s erreicht.",
+        "left_out": "Im Modell dauert der Schub keine Zeit. In Wirklichkeit brennt ein Triebwerk Minuten lang, und die Sonde steigt dabei schon. Weggelassen sind auch die Luft, die Sonne, die Monde und die Abplattung der Planeten."
+      },
+      "sweet": {
+        "answer": "Will eine Rakete möglichst schnell wegkommen, soll sie dort zünden, wo sie am schnellsten ist, also im tiefsten Punkt ihrer Bahn. Dort bringt derselbe Treibstoff am meisten Energie. Das heisst Oberth-Effekt, nach dem Raketenpionier Hermann Oberth. Für andere Ziele, etwa eine gekippte Bahn, ist ein anderer Ort besser.",
+        "question": "Derselbe Treibstoff und doch mehr Energie: Woher kommt sie? Die Balken zeigen, wer beim Zünden gewinnt und wer verliert.",
+        "caption": "Gewinn und Verlust beim Zünden, in Megajoule für jedes Kilogramm, das weiterfliegt. Erde, Schub 2.7 km/s. Beide Balken zusammen geben immer 8.2 MJ.",
+        "gas": "Der Treibstoff gibt überall gleich viel her, 8.2 MJ. Tief unten gewinnt die Sonde aber 33.1 MJ, viermal so viel. Den Rest zahlt das Gas. Es ist als Treibstoff mitgefallen und war ebenso schnell. Nach hinten ausgestossen, verliert es Tempo und kommt von der Erde nicht mehr weg. Der Planet gibt nichts her.",
+        "limits": "Das klappt nur mit einem kräftigen Triebwerk. Ein schwaches, etwa ein Ionenantrieb, braucht für denselben Schub so lange, dass die Sonde längst wieder weit oben und langsam ist."
+      },
+      "symbols": {
+        "v": "Tempo der Sonde vor dem Schub",
+        "GM": "Gravitationskonstante mal Masse des Planeten",
+        "r": "Abstand vom Zentrum des Planeten",
+        "dE": "Energiegewinn der Sonde, pro Kilogramm",
+        "dv": "Schub: um so viel schneller wird die Sonde",
+        "vinf": "Tempo weit draussen",
+        "t": "Zeit seit dem tiefsten Punkt",
+        "q": "Abstand im tiefsten Punkt, vom Zentrum aus",
+        "D": "Hilfsgrösse für den Ort auf der Bahn, 0 im tiefsten Punkt",
+        "H": "Hilfsgrösse für den Ort auf der Hyperbel",
+        "e": "Exzentrizität: wie offen die Hyperbel ist",
+        "a": "halbe Achse der Hyperbel",
+        "tau": "Zeit seit dem planetennächsten Punkt der Hyperbel",
+        "m": "Treibstoff pro Kilogramm, das weiterfliegt",
+        "u": "Tempo des Gases, von der Sonde aus gesehen",
+        "Egas": "Energiegewinn des Gases, pro Kilogramm Sonde; negativ, wenn es verliert"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oberth": {
+          "jupiter": {
+            "title": "Jupiter: aus 5 werden 22.9 km/s",
+            "setting": "Jupiter, beide zünden im tiefsten Punkt, Schub 5 km/s.",
+            "reads": "Das Tempo weit draussen, wenn die Sonde bei 50 km/s um 5 km/s schneller wird.",
+            "why": "Prüft das Tempo weit draussen am Beispiel der Quelle. Sie nennt drei Stellen, darum sind 0.2 Prozent erlaubt."
+          },
+          "escape": {
+            "title": "300 km über der Erde: 10.93 km/s",
+            "setting": "Erde, beide zünden im tiefsten Punkt, Schub 2.7 km/s.",
+            "reads": "Das Tempo der fallenden Sonde im tiefsten Punkt.",
+            "why": "Prüft das Fallen allein. Es ist die Fluchtgeschwindigkeit in dieser Höhe, wie die Quelle sie angibt."
+          },
+          "climbed": {
+            "title": "Nach zwei Stunden: 6.23 Erdradien",
+            "setting": "Erde, Ihre Sonde wartet 120 Minuten.",
+            "reads": "Aus der Zeit folgen A und B, daraus der Winkel seit dem tiefsten Punkt, daraus der Abstand vom Erdzentrum.",
+            "why": "Prüft, wo die Sonde zündet, über einen anderen Weg als die Seite, die mit D statt mit dem Winkel rechnet."
+          },
+          "gain": {
+            "title": "Tief gezündet: 33.2 MJ pro Kilogramm",
+            "setting": "Erde, beide zünden im tiefsten Punkt, Schub 2.7 km/s.",
+            "reads": "Der Energiegewinn aus Tempo und Schub.",
+            "why": "Prüft den Gewinn mit dem Tempo der Quelle, 10.93 km/s. Es ist gerundet, darum weicht die Seite ein wenig ab."
+          },
+          "gas": {
+            "title": "Das Gas verliert 24.9 MJ",
+            "setting": "Erde, beide zünden im tiefsten Punkt, Schub 2.7 km/s.",
+            "reads": "Jeder kleine Gasstoss ist um u langsamer als die Sonde in diesem Moment. Sein Verlust an Bewegungsenergie wird über den ganzen Schub zusammengezählt.",
+            "why": "Prüft, dass das Gas zahlt, was die Sonde mehr gewinnt, als der Treibstoff hergibt.",
+            "step": "Der Schub wird in 20 000 kleine Gasstösse zerlegt. Für jeden wird die Energie vorher und nachher ausgerechnet. Die Seite rechnet umgekehrt: Energie des Strahls minus Gewinn der Sonde."
+          },
+          "ahead": {
+            "title": "Die andere ist schon 10.73 Erdradien weit",
+            "setting": "Erde, Ihre Sonde wartet 120 Minuten, Schub 2.7 km/s.",
+            "reads": "Newtons Gravitation: Der Planet zieht mit einer Kraft, die mit dem Quadrat des Abstands abnimmt.",
+            "why": "Prüft die Bahn nach dem Schub, die Hyperbel und ihre Zeitgleichung.",
+            "step": "Der Flug wird vom tiefsten Punkt an in 20 000 Schritten nach Newtons Gesetz ausgerechnet, ohne Hyperbel. Nach zwei Stunden wird der Abstand abgelesen."
+          }
+        }
+      },
+      "symbols": {
+        "oberth_v": "Tempo der Sonde vor dem Schub",
+        "oberth_dv": "Schub: um so viel schneller wird die Sonde",
+        "oberth_GM": "Gravitationskonstante mal Masse des Planeten",
+        "oberth_q": "Abstand im tiefsten Punkt, vom Zentrum aus",
+        "oberth_vinf": "Tempo weit draussen",
+        "oberth_r": "Abstand vom Zentrum des Planeten",
+        "oberth_t": "Zeit seit dem tiefsten Punkt",
+        "oberth_dE": "Energiegewinn der Sonde, pro Kilogramm",
+        "oberth_Egas": "Energiegewinn des Gases, pro Kilogramm Sonde; negativ, wenn es verliert",
+        "oberth_u": "Tempo des Gases, von der Sonde aus gesehen",
+        "oberth_AB": "Hilfsgrössen",
+        "oberth_nu": "Winkel seit dem tiefsten Punkt, vom Planeten aus",
+        "oberth_w": "Teil des Schubs, der schon geschehen ist",
+        "oberth_place": "Ort der Sonde, vom Zentrum des Planeten aus"
+      }
+    }
+  }
+}

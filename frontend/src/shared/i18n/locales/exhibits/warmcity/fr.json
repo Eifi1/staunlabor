@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "warmcity": {
+      "at": {
+        "night": "Une nuit d’été claire. Sur le pré, hors de la ville, il fait frais ; entre les maisons, il fait encore chaud. Dans les villes suisses, selon MétéoSuisse, il fait la nuit jusqu’à 5 à 7 °C de plus qu’aux alentours.",
+        "page": "Ici, vous construisez la rue vous-même : la hauteur des maisons, leur matière, l’eau qui s’évapore. La ville est à gauche, le pré à droite, et tous deux ont la même journée claire. Toutes les températures sont calculées, non mesurées."
+      },
+      "view_scene": "À gauche une rue entre deux maisons, à droite un pré ; au-dessus les températures de l’air, au-dessous des flèches pour la chaleur dans le sol",
+      "view_day": "Les températures de l’air en ville, sur le pré et au-dessus des toits au fil de la journée",
+      "view_causes": "Barres : de combien chaque cause seule réchauffe l’air à minuit, et toutes ensemble",
+      "scene": {
+        "town": "Ville",
+        "meadow": "Pré",
+        "surface": "Surface {{celsius}}",
+        "takes": "absorbe : {{watts}}",
+        "gives": "rend : {{watts}}"
+      },
+      "chart": {
+        "town": "Air en ville, °C",
+        "meadow": "Air sur le pré",
+        "above": "Air au-dessus des toits",
+        "hour": "Heure du jour"
+      },
+      "causes": {
+        "stone": "Seulement la pierre au lieu du sol du pré",
+        "dry": "Seulement l’évaporation qui manque",
+        "walls": "Seulement les maisons des deux côtés",
+        "dark": "Seulement la couleur plus sombre",
+        "together": "Tout ensemble : votre ville"
+      },
+      "play": {
+        "title": "Construisez la ville",
+        "hint": "Il est minuit. Laissez passer la journée et voyez quand la pierre absorbe de la chaleur et quand elle la rend. Essayez ensuite de rendre la nuit en ville aussi fraîche que sur le pré.",
+        "caption": "En haut, l’air ; en bas, la chaleur dans le sol, pour la ville murs compris, par mètre carré au sol. La flèche montre où elle va. Les surfaces vont du bleu (5 °C) au rouge (45 °C).",
+        "chart_caption": "Chaque jour ressemble au précédent. L’air au-dessus des toits est le même pour la ville et le pré ; il est ici donné.",
+        "walls": "Hauteur des maisons, en largeurs de rue",
+        "walls_hint": "1 signifie : aussi hautes que la rue est large. À 0, la ville est une place de pierre vide.",
+        "stone": "Capacité de la pierre à stocker",
+        "stone_hint": "L’effusivité thermique en J/(m²·K·√s). La brique a 1000 à 1600, le béton dense 2000, le granit 2000 à 3000. Le sol du pré a ici 700.",
+        "green": "Évaporation en ville",
+        "green_hint": "La part de l’énergie solaire absorbée qui évapore de l’eau au lieu de chauffer la ville. Sur le pré, elle est ici de 60 %.",
+        "wind_m_s": "Vent",
+        "wind_m_s_hint": "Le vent emporte la chaleur plus vite, en ville comme sur le pré. À 8 m/s, la ville de départ n’a plus que 2,3 degrés de plus à minuit.",
+        "sun_w_m2": "Soleil à midi",
+        "sun_w_m2_hint": "Ce qui tombe à midi sur chaque mètre carré de sol dégagé. À 6 h et à 18 h, c’est ici zéro.",
+        "hour": "Heure",
+        "hour_hint": "0 et 24 sont minuit, 12 est midi.",
+        "midnight": "Ville par rapport au pré à minuit",
+        "widest": "Plus grand écart",
+        "widest_at": "à {{clock}}",
+        "stored": "Stocké en ville chaque jour",
+        "town_share": "Ville : part du rayonnement qui va dans la pierre",
+        "town_share_air": "une partie vient de l’air",
+        "meadow_share": "Pré : part qui va dans le sol",
+        "sky": "Ciel vu par le sol et les murs",
+        "status": {
+          "warmer": "{{clock}} : en ville, l’air est plus chaud que sur le pré, de {{gap}} degrés.",
+          "cooler": "{{clock}} : en ville, l’air est plus frais que sur le pré, de {{gap}} degrés.",
+          "same": "{{clock}} : en ville, l’air est aussi chaud que sur le pré.",
+          "takes": "Le sol et les murs absorbent de la chaleur : {{watts}} W par mètre carré au sol.",
+          "gives": "Le sol et les murs rendent de la chaleur : {{watts}} W par mètre carré au sol.",
+          "still": "En ce moment, le sol et les murs n’absorbent ni ne rendent de chaleur."
+        }
+      },
+      "model": {
+        "intro": "La ville et le pré suivent le même bilan. Chaque mètre carré de surface absorbe du soleil, rayonne vers le ciel, réchauffe ou refroidit l’air, et ce qui reste va dans le sol ou dans le mur.",
+        "balance": "Ce qui reste du soleil après réflexion et évaporation, moins ce qui va au ciel, à l’air et en rayonnement supplémentaire, entre dans le sol. La nuit, B est négatif : la chaleur revient.",
+        "numbers": "À minuit, le sol et les murs de la ville de départ rendent 194 W par mètre carré au sol. 114 rayonnent vers le ciel, 80 montent avec l’air. Le sol du pré rend 37 W.",
+        "sky": "Voilà la part du ciel que le sol et les murs voient en moyenne : l’ouverture du haut, divisée par toutes les surfaces qui se la partagent. Le soleil aussi n’entre que par elle.",
+        "street": "Si les maisons sont aussi hautes que la rue est large, il reste en moyenne un tiers du ciel. Mais pour chaque mètre carré au sol, il y a trois mètres carrés de pierre qui absorbent la chaleur le jour et réchauffent l’air la nuit.",
+        "air": "L’air entre les maisons se situe entre la température des surfaces et celle de l’air au-dessus des toits. Plus il y a de surface qui le chauffe, plus il se rapproche de la pierre.",
+        "mixing": "La facilité avec laquelle l’air transmet sa chaleur vers le haut est choisie : m vaut 2 la nuit et monte avec le soleil jusqu’à 8 à midi. Il en résulte k = h·m/(A + m), et h croît avec le vent : 10,8 W/(m²·K) à 1 m/s.",
+        "swing": "Voilà de combien une surface oscille vers le haut et le bas quand la chaleur qui y entre oscille de q au rythme du jour. Ce qui stocke plus oscille moins.",
+        "late": "Pour 100 W/m², cela fait 5,9 degrés pour le béton dense et 16,8 degrés pour le sol du pré. La surface n’est la plus chaude que 3 heures après l’entrée de chaleur la plus forte."
+      },
+      "computed": {
+        "solve": "La journée est divisée en 96 quarts d’heure et se répète. La chaleur qui entre à l’instant dans la pierre dépend de ses températures dans tous les quarts d’heure précédents ; K dit à quel point. Cela donne 96 équations résolues ensemble, une fois pour la ville et une fois pour le pré.",
+        "system": "Pour chaque quart d’heure i : ce qui va dans le sol et ce qui va à l’air et au ciel font ensemble ce qui arrive.",
+        "chosen": "Choisi, non mesuré : 60 % de l’énergie solaire absorbée par le pré évapore de l’eau. Son sol stocke si peu que, le jour, 11 % du rayonnement net y entre ; la FAO compte 10 % sous une herbe dense. La ville renvoie 15 % de la lumière, le pré 23 %. L’air au-dessus des toits oscille entre 16 et 24 °C.",
+        "measured": "MétéoSuisse donne pour les villes suisses jusqu’à 5 à 7 °C d’écart la nuit ; le modèle part de 4,9 degrés. Ce n’est pas une preuve : la facilité avec laquelle l’air transmet la chaleur vers le haut la nuit est choisie pour que l’ordre de grandeur convienne.",
+        "compared": "Selon une formule de T. R. Oke, le plus grand écart croît avec les maisons : 4,70, 7,45 et 10,20 °C quand leur hauteur vaut la moitié, une fois et deux fois la largeur de la rue. Sans vent, le modèle donne 5,1, 5,9 et 7,0. Le sens est bon, la hausse trop faible.",
+        "left_out": "Sont laissés de côté les nuages, la chaleur du chauffage, du trafic et de la climatisation, les toits, l’ombre d’un mur sur l’autre, la rosée et l’air qui va de la ville au pré. Les murs comptent comme infiniment épais."
+      },
+      "sweet": {
+        "answer": "Parce que, le jour, la ville met beaucoup de chaleur dans le sol et les murs et la rend la nuit. Trois choses agissent ensemble : la pierre stocke plus que le sol sous l’herbe, presque pas d’eau ne s’évapore, et les maisons offrent à l’air beaucoup de surface chaude qui voit peu de ciel.",
+        "caption": "Voilà de combien l’air est plus chaud à minuit quand le pré ne reçoit qu’une propriété de votre ville, et à la fin avec toutes.",
+        "together": "Dans la ville de départ, chaque cause seule apporte moins d’un degré, 2,6 degrés une fois additionnées. Quand toutes agissent à la fois, c’est 4,9. Elles se renforcent : ce qui ne s’évapore pas, la pierre peut le stocker, et plus de murs le passent à l’air la nuit.",
+        "day": "À midi, l’écart est plus petit, 1,6 degré à 12 h au départ : la pierre absorbe alors de la chaleur au lieu de la rendre, et le soleil brasse l’air plus fort. De combien, cela est choisi dans le modèle.",
+        "green": "S’il s’évapore autant en ville que sur le pré, l’écart à minuit passe dans le modèle de 4,9 à 2,3 degrés. Il ne disparaît pas tout à fait, car la pierre et les murs restent.",
+        "cellar": "Comment la chaleur d’une année entière descend dans le sol :",
+        "coolroof": "Et combien une surface peut perdre vers le ciel dégagé :"
+      },
+      "symbols": {
+        "psi": "la part du ciel qu’une surface voit en moyenne",
+        "mu": "l’effusivité thermique : la capacité du matériau à stocker la chaleur",
+        "omega": "le rythme du jour, 2π sur 86 400 s",
+        "H": "la hauteur des maisons",
+        "b": "la largeur de la rue",
+        "B": "la chaleur qui entre dans le sol ou le mur",
+        "dT": "de combien la température de la surface oscille en haut et en bas",
+        "q": "de combien oscille la chaleur qui entre dans la surface",
+        "a": "la part de la lumière renvoyée",
+        "e": "la part du reste qui évapore de l’eau",
+        "S": "le soleil sur un sol dégagé",
+        "L": "ce qu’une surface aussi chaude que l’air perd vers tout le ciel clair ; ici 80",
+        "k": "la chaleur qui monte par l’air pour chaque degré",
+        "r": "le rayonnement de chaleur supplémentaire pour chaque degré, 5,4",
+        "T": "la température de la surface",
+        "T0": "la température de l’air au-dessus des toits",
+        "A": "la surface du sol et des murs par mètre carré au sol",
+        "TL": "la température de l’air entre les maisons ou sur l’herbe",
+        "m": "la facilité avec laquelle l’air transmet la chaleur vers le haut, comparée à l’échange sur un mètre carré de surface",
+        "K": "à quel point un réchauffement au quart d’heure j change le flux de chaleur au quart d’heure i, pour μ = 1",
+        "theta": "de combien la surface est plus chaude que 20 °C",
+        "G": "ce qui entrerait si la surface était à 20 °C"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "warmcity_psi": "la part du ciel qu’une surface voit en moyenne",
+        "warmcity_mu": "l’effusivité thermique : la capacité du matériau à stocker la chaleur",
+        "warmcity_omega": "le rythme du jour, 2π sur 86 400 s",
+        "warmcity_H": "la hauteur des maisons",
+        "warmcity_b": "la largeur de la rue",
+        "warmcity_B": "la chaleur qui entre dans le sol ou le mur",
+        "warmcity_dT": "de combien la température de la surface oscille en haut et en bas",
+        "warmcity_q": "de combien oscille la chaleur qui entre dans la surface",
+        "warmcity_Q": "le rayonnement net : soleil absorbé moins rayonnement de chaleur perdu",
+        "warmcity_g": "la part qui en va dans le sol",
+        "warmcity_dTmax": "le plus grand écart entre ville et campagne",
+        "warmcity_t": "de combien la surface est la plus chaude plus tard",
+        "warmcity_P": "la durée d’un jour, 24 h",
+        "warmcity_psib": "la part du ciel que voit la rue",
+        "warmcity_psiH": "la part du ciel que voit un mur"
+      },
+      "cases": {
+        "warmcity": {
+          "grass_day": {
+            "title": "Sous l’herbe, le jour : 10 %",
+            "setting": "Le pré le jour de départ : 850 W/m² de soleil à midi, 1 m/s de vent.",
+            "reads": "Quelle part du rayonnement net entre dans le sol du lever au coucher du soleil.",
+            "why": "Vérifie que le sol du pré est bien choisi : il a été ajusté à cette règle approximative de la FAO."
+          },
+          "grass_night": {
+            "title": "Sous l’herbe, la nuit : 50 %",
+            "setting": "Le pré le jour de départ : 850 W/m² de soleil à midi, 1 m/s de vent.",
+            "reads": "Quelle part de la chaleur rayonnée la nuit vient du sol.",
+            "why": "Vérifie la nuit du pré, pour laquelle rien n’a été ajusté. Avec 56 %, le modèle est un peu au-dessus de la règle."
+          },
+          "oke": {
+            "title": "La formule d’Oke : 7,45 °C",
+            "setting": "La ville de départ sans vent, maisons aussi hautes que la rue est large.",
+            "reads": "Le plus grand écart entre ville et pré au cours de la journée.",
+            "why": "Vérifie l’ordre de grandeur avec une formule pour de vraies villes. Avec 5,9 °C, le modèle reste en dessous ; il lui manque par exemple la chaleur perdue des activités."
+          },
+          "swing": {
+            "title": "Béton à 100 W/m² : 5,9 degrés en haut et en bas",
+            "setting": "La ville de départ : maisons aussi hautes que la rue est large, béton dense, 1 m/s de vent, 850 W/m² de soleil.",
+            "reads": "La part de la température de surface qui oscille une fois par jour, pour chaque 100 W/m² oscillant vers la pierre et hors d’elle.",
+            "why": "Vérifie que les 96 équations font stocker la pierre correctement : la formule vaut pour un corps infiniment épais."
+          },
+          "lag": {
+            "title": "Trois heures de retard",
+            "setting": "La ville de départ : maisons aussi hautes que la rue est large, béton dense, 1 m/s de vent, 850 W/m² de soleil.",
+            "reads": "Combien de temps après l’apport le plus fort la surface est la plus chaude, dans la part qui oscille une fois par jour.",
+            "why": "Vérifie le retard qu’a toute pierre épaisse, qu’elle stocke bien ou mal : un huitième du jour."
+          },
+          "sky": {
+            "title": "Un tiers du ciel : 33,3 %",
+            "setting": "La ville de départ : maisons aussi hautes que la rue est large, béton dense, 1 m/s de vent, 850 W/m² de soleil.",
+            "reads": "La part du ciel que la rue et les deux murs voient en moyenne.",
+            "why": "Vérifie la formule courte 1/(1 + 2H/b) par un autre chemin : point par point, d’après l’angle ouvert vers le ciel.",
+            "step": "La source donne la vue depuis le milieu de la rue. Ici, on fait la moyenne sur 20 000 points : la rue voit 41,4 %, chaque mur 29,3 %. La rue et les deux murs ont la même taille, donc (41,4 + 2 · 29,3) / 3 = 33,3 %."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "submarine": {
+      "at": {
+        "boat": "Un sommergibile sta in mare a motori fermi, a 50 m di profondità. In un serbatoio ha giusto l’acqua che basta per non dover né scendere né salire. Solo che si trova un metro troppo in basso.",
+        "you": "Lei lascia andare il battello e aziona la pompa: acqua nel serbatoio lo appesantisce, acqua fuori lo alleggerisce. Provi a tenerlo dieci minuti fra 40 e 60 m."
+      },
+      "view_sea": "Il sommergibile di lato alla sua profondità, i 50 metri tratteggiati",
+      "play": {
+        "title": "Tenga il battello",
+        "hint": "Un secondo qui è un minuto in mare. Il battello sta fermo finché Lei non lo lascia andare.",
+        "caption": "Battello e profondità nella stessa scala, 50 m tratteggiati. Più l’acqua in basso è scura, più è densa.",
+        "boats": {
+          "steel": "Scafo d’acciaio",
+          "rigid": "Scafo rigido",
+          "layered": "Acqua densa sotto"
+        },
+        "ballast": "Acqua nel serbatoio",
+        "ballast_hint": "Quanta in più o in meno rispetto all’equilibrio a 50 m. Durante il moto Lei fissa la meta; la pompa sposta 454 kg al minuto.",
+        "offset": "Inizio: troppo in basso di",
+        "offset_hint": "Sotto zero il battello è troppo in alto.",
+        "squeeze": "Perdita per la pressione",
+        "squeeze_hint": "L’acqua sostiene il battello di tanto in meno per metro di profondità, perché lo scafo si restringe. Segni: uno scafo pesante del 1943, uno leggero e un vecchio battello riportato alla stessa grandezza.",
+        "layer": "Sotto più densa di",
+        "layer_hint": "Fra 40 e 60 m la densità dell’acqua cresce di tanto, perché diventa più fredda o più salata.",
+        "status": {
+          "ready": "Il battello è a {{depth}} m e aspetta.",
+          "sinks": "Il battello è a {{depth}} m e scende a {{speed}} cm/s.",
+          "rises": "Il battello è a {{depth}} m e sale a {{speed}} cm/s.",
+          "still": "Il battello è a {{depth}} m e si muove appena.",
+          "heavy": "Qui è troppo pesante di {{kg}} kg.",
+          "light": "Qui è troppo leggero di {{kg}} kg.",
+          "even": "Qui pesa quanto l’acqua che sposta.",
+          "top": "Dopo {{minutes}} min il battello è salito a {{depth}} m. La prova finisce qui.",
+          "bottom": "Dopo {{minutes}} min il battello è sceso a {{depth}} m. La prova finisce qui.",
+          "over": "Sono passate due ore e il battello è a {{depth}} m. La prova finisce qui."
+        },
+        "tiles": "I numeri",
+        "slope_tile": "Più pesante per metro",
+        "slope_heavier": "a 50 m; scappa via",
+        "slope_lighter": "a 50 m; ritorna",
+        "slope_even": "a 50 m; quasi uguale",
+        "doubling_tile": "La distanza raddoppia in",
+        "swing_tile": "Un’oscillazione in",
+        "pace_note": "vicino a 50 m, pompa ferma",
+        "reach_tile": "Lasciato andare fino alla fine",
+        "reach_top": "a 10 m",
+        "reach_bottom": "a 90 m",
+        "reach_never": "Resta in mezzo per due ore.",
+        "arrival_tile": "Velocità alla fine",
+        "deep_tile": "Di troppo a 90 m",
+        "deep_note": "con il serbatoio come in equilibrio; sotto zero troppo leggero",
+        "pump_tile": "Tempo di pompaggio per questo",
+        "pump_note": "a 454 kg al minuto",
+        "needed_tile": "Strato che basta appena",
+        "needed_note": "più densa da 40 a 60 m; a zero non serve",
+        "settled_tile": "Velocità a cui la resistenza pareggia",
+        "settled_note": "per ciò che è di troppo o manca all’inizio"
+      },
+      "chart": {
+        "view": "Di quanto il battello è troppo pesante o troppo leggero a ogni profondità",
+        "light": "leggero: su",
+        "heavy": "pesante: giù",
+        "kg": "Peso di troppo (kg)",
+        "caption": "Il punto è il battello. L’acqua nel serbatoio sposta tutta la linea a destra."
+      },
+      "sweet": {
+        "hill": "Il battello non sta in una conca, ma su una cima. Un metro più in basso l’acqua stringe un po’ di più lo scafo. Sposta meno acqua e quindi è sostenuto di meno, ma pesa uguale. Così ogni scarto lo allontana ancora. Equilibrarlo con grande esattezza non basta: bisogna correggere di continuo.",
+        "steel": "Scafo d’acciaio: scappa via",
+        "rigid": "Scafo rigido: ritorna",
+        "layered": "Acqua densa sotto: è trattenuto",
+        "caption": "A destra il battello è troppo pesante, a sinistra troppo leggero. Se a 50 m la linea scende verso destra, niente lo trattiene.",
+        "water": "Anche l’acqua in profondità è compressa e diventa un po’ più densa. Questo aiuta, ma con questi battelli non basta: restituisce 7,6 kg per metro, mentre lo scafo ne perde 38,7. Uno scafo del tutto rigido, invece, nel modello resterebbe da solo vicino alla sua profondità.",
+        "layer": "Spesso l’acqua in basso è più fredda o più salata e quindi più densa. Allora sostiene di più il battello che scende. Per il battello dell’inizio della pagina nel modello basta che l’acqua fra 40 e 60 m diventi più densa di 0,26 kg per metro cubo. Un metro cubo d’acqua di mare pesa poco più di una tonnellata.",
+        "condition": "A sinistra ciò che lo strato sostiene in più per metro; a destra ciò che manca al battello per metro. Se la sinistra è maggiore, torna da solo.",
+        "used": "Con 1 kg per metro cubo il battello nel modello oscilla lentamente intorno ai 50 m, avanti e indietro in 7,7 minuti. I sommergibili se ne sono serviti: il rapporto su cui si basa questa pagina ne conta decine che nella Seconda guerra mondiale si posarono su uno strato simile, uno per 17 ore. Con troppa acqua nel serbatoio il battello lo attraversa.",
+        "to_lake": "Perché l’acqua fredda sta di solito in basso, e quando no:"
+      },
+      "model": {
+        "balance": "L’acqua sostiene un battello con una forza pari al peso dell’acqua spostata. Sott’acqua, dunque, un battello resta sospeso solo se pesa esattamente quanto quell’acqua. Con un serbatoio in cui si fa entrare acqua o da cui la si pompa fuori, l’equipaggio regola il peso.",
+        "squeeze": "Questo battello immerso pesa 2450 tonnellate. A 50 m è in equilibrio. Ogni metro in più rimpicciolisce un po’ lo scafo: sposta 38,7 kg d’acqua in meno. Allo stesso tempo lì l’acqua è un po’ più densa e sostiene 7,6 kg in più. Mancano quindi 31 kg per metro.",
+        "excess": "Di tanto il battello è troppo pesante: ciò che si è aggiunto nel serbatoio e la spinta mancante per il tratto verso il basso. Più in alto di 50 m diventa un peso mancante.",
+        "grows": "Un metro troppo in basso sono solo 31 kg su 2450 tonnellate. Il battello si mette in moto quasi senza che si noti. Ma la distanza cresce come un risparmio con l’interesse composto: nel modello una piccola, una volta avviata, raddoppia circa ogni 88 secondi se il battello trascina tanta acqua quanto pesa. Una grande impiega di più, perché l’acqua frena.",
+        "doubling": "In questo tempo una piccola distanza raddoppia, finché la resistenza dell’acqua è ancora piccola. Più massa inerte lo rallenta, uno scafo più cedevole lo accelera.",
+        "pump": "Lasciato a sé, il battello nel modello dopo 12 minuti è a 90 m e lì è troppo pesante di 1244 kg. Pomparli fuori richiede 2,7 minuti, e intanto scende ancora. Neppure chi interviene presto ha finito: se a 55 m toglie 400 kg e poi non fa altro, dopo 17 minuti arriva a 10 m.",
+        "real": "Un sommergibile in moto ha vita più facile: i suoi timoni di profondità lo guidano nell’acqua come un aereo nell’aria. Qui è fermo. Nella realtà, inoltre, risente di ogni onda, di ogni perdita e di ogni cambiamento di temperatura.",
+        "to_diver": "Lo stesso in piccolo, con una bolla d’aria in una bottiglia:"
+      },
+      "computed": {
+        "intro": "Il calcolo procede a passi di mezzo secondo: di quanto il battello è troppo pesante in quel momento, come ciò cambia il suo moto, quanto ha fatto intanto la pompa.",
+        "motion": "A sinistra massa per accelerazione, a destra il peso di troppo e la resistenza dell’acqua, che cresce con il quadrato della velocità.",
+        "source": "I numeri vengono da un rapporto del 1946 su sommergibili americani della Seconda guerra mondiale. I battelli a scafo leggero perdevano in media 948 kg su 30,5 m, acqua già compresa, e pompare fuori 454 kg richiedeva fino a un minuto.",
+        "assumed": "Ipotesi: il battello trascina tanta acqua quanto pesa lui stesso. Il serbatoio si riempie tanto in fretta quanto lo si svuota. Abbiamo scelto la resistenza in modo che un battello troppo pesante di 1406 kg raggiunga 15,2 cm/s, come nel rapporto. A 5443 kg il modello dà 30 cm/s; ne furono misurati 25. A 227 kg arriverebbe a 6,1 cm/s, il rapporto indica 1,7: in mare i piccoli scarti procedono più lentamente che qui.",
+        "left_out": "Tralasciati: timoni ed elica, onde e correnti, aria intrappolata, l’altezza dello scafo, su cui uno strato si distribuisce, e l’acqua nei serbatoi, che lentamente diventa fredda come lo strato e fa scendere ancora il battello."
+      },
+      "symbols": {
+        "dm": "peso di troppo del battello",
+        "w": "acqua aggiunta nel serbatoio",
+        "s": "spinta che lo scafo perde per metro",
+        "c": "ciò che l’acqua più densa restituisce per metro",
+        "z": "profondità del battello",
+        "z0": "profondità di equilibrio, 50 m",
+        "t2": "tempo in cui la distanza raddoppia",
+        "I": "massa del battello e dell’acqua trascinata",
+        "g": "accelerazione di gravità",
+        "b": "resistenza divisa per la velocità al quadrato",
+        "v": "velocità verso il basso",
+        "K": "volume del battello",
+        "drho": "di quanto l’acqua sotto lo strato è più densa",
+        "h": "spessore dello strato, 20 m"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "submarine_dm": "peso di troppo del battello",
+        "submarine_s": "spinta che lo scafo perde per metro",
+        "submarine_c": "ciò che l’acqua più densa restituisce per metro",
+        "submarine_t2": "tempo in cui la distanza raddoppia",
+        "submarine_I": "massa del battello e dell’acqua trascinata",
+        "submarine_b": "resistenza divisa per la velocità al quadrato",
+        "submarine_v": "velocità verso il basso",
+        "submarine_K": "volume del battello",
+        "submarine_drho": "di quanto l’acqua sotto lo strato è più densa",
+        "submarine_h": "spessore dello strato, 20 m",
+        "submarine_dz": "differenza di profondità",
+        "submarine_T": "tempo di un’oscillazione",
+        "submarine_k": "quanto il battello si alleggerisce per metro",
+        "submarine_x": "distanza sotto i 50 m",
+        "submarine_x0": "questa distanza all’inizio",
+        "submarine_beta": "quanto in fretta la resistenza si adegua lungo il percorso"
+      },
+      "cases": {
+        "submarine": {
+          "water": {
+            "title": "Ciò che restituisce l’acqua più densa",
+            "setting": "Scafo rigido, nessuno strato.",
+            "reads": "Il rapporto calcola 512 libbre di spinta in più su 100 piedi di profondità, cioè 232 kg su 30,5 m.",
+            "why": "Verifica quanto l’acqua diventa più densa per la pressione. I fattori stampati danno 511,2 libbre invece delle 512 stampate; da qui lo 0,2 % ammesso."
+          },
+          "layer": {
+            "title": "Ciò che uno strato sostiene in più",
+            "setting": "Scafo d’acciaio, acqua sotto più densa di 0,4 kg/m³.",
+            "reads": "In un’immersione di misura l’acqua divenne più densa di 0,0004; il rapporto lo valuta 2160 libbre, 980 kg.",
+            "why": "Verifica quanto l’acqua più densa sostiene il battello: su tutto lo strato da 40 a 60 m."
+          },
+          "sinking": {
+            "title": "Cinque tonnellate e mezza di troppo",
+            "setting": "Scafo d’acciaio, nessuno strato, inizio a 50 m con 5443 kg di troppo nel serbatoio.",
+            "reads": "Un battello troppo pesante di 12 000 libbre scendeva a 50 piedi al minuto, 25,4 cm/s.",
+            "why": "Verifica la resistenza con una misura. È adattata a un’altra riga della stessa tabella; si prova quindi solo che cresce con il quadrato della velocità. Il modello è del 18 % sopra; è ammesso il 20 %."
+          },
+          "doubling": {
+            "title": "Quanto in fretta cresce la distanza",
+            "setting": "Scafo d’acciaio, nessuno strato, inizio 0,1 m troppo in basso.",
+            "reads": "Il rapporto dà la perdita di 2090 libbre su 100 piedi e dice che ogni scarto si ingrandisce da sé. Il tempo non lo dà.",
+            "why": "Verifica i passi di tempo della pagina con la formula. Per questo il battello calcolato parte solo un millesimo di millimetro troppo in basso, così la resistenza non interviene.",
+            "step": "Da massa per accelerazione uguale alla spinta mancante segue una crescita come con l’interesse composto; ln 2 ne fa il tempo di un raddoppio."
+          },
+          "swing": {
+            "title": "Su e giù nello strato",
+            "setting": "Scafo d’acciaio, acqua sotto più densa di 1 kg/m³, inizio 1 m troppo in basso.",
+            "reads": "Il rapporto dice che, se l’acqua sotto è abbastanza più densa, un battello torna da solo alla sua profondità. Non dice quanto dura l’oscillazione.",
+            "why": "Verifica che uno strato riporta indietro il battello nel modello, e quanto lentamente. Anche qui il battello calcolato parte solo un millesimo di millimetro fuori.",
+            "step": "Ciò che lo strato sostiene in più per metro, meno ciò che manca al battello per metro, agisce come una molla; il tempo segue come per un peso appeso a una molla."
+          },
+          "speed": {
+            "title": "Quanto è veloce a 90 m",
+            "setting": "Scafo d’acciaio, nessuno strato, inizio 1 m troppo in basso, nessuno alla pompa.",
+            "reads": "Il rapporto dà la perdita con la profondità e la velocità di un battello troppo pesante di 3100 libbre. La velocità a 90 m ne segue solo con il calcolo.",
+            "why": "Verifica tutta la corsa con la resistenza: la pagina la calcola a passi, la formula in una volta.",
+            "step": "Scritta lungo il percorso invece che nel tempo, l’equazione per il quadrato della velocità diventa lineare e si può risolvere."
+          }
+        }
+      }
+    }
+  }
+}

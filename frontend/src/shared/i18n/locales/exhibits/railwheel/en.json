@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "railwheel": {
+      "at": {
+        "axle": "Two wheels are fixed to one axle: a wheelset. Their treads are cones, a little narrower on the outside than on the inside. So the pair rolls along two rails with nobody steering.",
+        "you": "Set it down beside the middle of the track, or send it into a bend. Watch how it steers back to the middle, runs past it and swings to and fro. Then turn the cones round.",
+        "real": "The rim on the inner side of each wheel, the flange, holds the pair only when the cones no longer suffice. Only the geometry is computed here: on a real train friction and springs damp the swing, and at high speed it can build up."
+      },
+      "view_scene": "The wheelset from behind on its two rails, and from above on the track",
+      "view_chart": "The wheelset’s offset along the way, with the flanges’ limits",
+      "view_trick": "Three wheelsets and their paths: cones, cylinders and cones reversed",
+      "view": {
+        "behind": "From behind",
+        "above": "From above",
+        "left": "left",
+        "right": "right"
+      },
+      "play": {
+        "title": "Let it roll",
+        "hint": "Choose the track and the shape of the wheels. The path is rolled anew whenever you change something.",
+        "caption": "Top: from behind, with the two rolling radii. Bottom: from above, the path of the axle’s middle in colour. Offset, cones and bend are greatly exaggerated. The picture always runs at the same pace, for in this model the path does not depend on the speed.",
+        "track": "Track",
+        "tracks": {
+          "bend": "Bend",
+          "straight": "Straight"
+        },
+        "shape": "Wheel shape",
+        "shapes": {
+          "cone": "Cone",
+          "cylinder": "Cylinder",
+          "reversed": "Cone reversed"
+        },
+        "tightest": "Tightest bend in balance",
+        "bend": "Radius of the bend",
+        "bend_hint": "To the middle of the track. The bend begins after 20 m of straight and turns right, so the outside is on the left.",
+        "taper": "Taper",
+        "taper_hint": "How much the radius grows towards the inside. 5 % means 1 in 20, 1 mm for every 20 mm; 2.5 % is 1 in 40. Below zero the wheel narrows towards the inside.",
+        "start": "Offset at the start",
+        "start_hint": "How far off the middle the pair begins, pointing straight ahead. Plus means left, which in the bend is the outside.",
+        "radius": "Radius of the wheels",
+        "radius_hint": "The rolling radius in the middle of the track. Larger wheels take longer swings and need more offset in a bend.",
+        "play": "Play of the flanges",
+        "play_hint": "How far the pair can go to either side before a flange touches the rail. 7 to 10 mm is usual.",
+        "speed": "Speed of the train",
+        "speed_hint": "Does not change the path, only how often a second the pair swings and how hard it shakes.",
+        "balance_tile": "Offset in balance",
+        "difference_tile": "Difference of radii needed",
+        "tightest_tile": "Tightest bend in balance",
+        "wave_tile": "Length of one swing",
+        "frequency_tile": "Swings per second",
+        "shake_tile": "Shaking at a 5 mm swing",
+        "no_swing": "does not swing",
+        "no_steering": "does not steer back",
+        "status": {
+          "poised": "Exactly in the middle the pair rolls straight on. But the smallest offset would grow until a flange hits the rail.",
+          "reversed": "These cones steer away from the middle: after {{x}} m a flange hits the rail. Without flanges the pair would run off the rails.",
+          "centred": "Exactly in the middle both wheels roll on the same radius: the pair runs straight on.",
+          "cylinder": "Cylinders do not steer: the pair stays {{off}} mm off the middle.",
+          "swing": "The pair swings up to {{off}} mm to either side, once every {{wave}} m.",
+          "cylinder_bend": "Cylinders do not steer: the pair runs straight on until, after {{x}} m, the outer flange has to lead.",
+          "led": "This bend asks for {{y}} mm of offset, the flanges allow {{play}} mm: from {{x}} m on, the outer flange leads.",
+          "free": "The pair swings about {{y}} mm on the outside and gets at most {{most}} mm from the middle: no flange touches.",
+          "touch": "At {{y}} mm of offset the pair would roll in balance. But it swings further out, and after {{x}} m a flange touches the rail."
+        }
+      },
+      "chart": {
+        "offset": "Offset in mm, left is up",
+        "way": "Way in m",
+        "caption": "The offset along the way. The lines at the top and bottom are the flanges’ limits; the bend is shaded grey. Dashed: the balance, if it lies within the limits."
+      },
+      "trick": {
+        "cone": "Cones, wide inside: steers back",
+        "cylinder": "Cylinders: stays where it is",
+        "reversed": "Cones, narrow inside: steers away",
+        "caption": "Three wheelsets set down 3 mm off the middle of a straight track, and their paths over 40 m. The outer lines are the flanges’ limits. Offset and cones are greatly exaggerated."
+      },
+      "sweet": {
+        "trick": "Both wheels turn equally fast, for they are fixed to one axle. In a bend, though, the outer rail is longer. At first the pair rolls straight on and so comes a little to the outside. There the outer wheel stands on a wider part of its cone and gets further with every turn: that is how a train steers itself round the bend without a steering wheel. It works only if the cones are wider inside than outside.",
+        "numbers": "In a bend of 2000 m radius, 3.45 mm of offset is enough: the two rolling radii then differ by 0.345 mm. In this model, reversed cones turn 3 mm of offset into a flange against the rail after 4.3 m."
+      },
+      "model": {
+        "intro": "When the wheelset rolls with an offset y to the left, the left wheel stands on a larger circle of its cone, the right one on a smaller.",
+        "radii": "The two rolling radii: each changes by the taper times the offset.",
+        "circle": "As both wheels turn equally fast, the larger one gets further, and the pair rolls on a circle. The larger the offset, the tighter the circle, and it leads back to the middle.",
+        "overshoot": "Once in the middle the radii are equal again, but the axle stands askew. The pair runs past it and steers back on the other side. George Stephenson described this as early as 1821; Johannes Klingel calculated the length of the swing in 1883.",
+        "wave": "Klingel’s formula: the distance for once to and fro. Neither the speed nor the width of the swing appears in it.",
+        "wave_numbers": "With a taper of 1 in 20 and wheels of 46 cm radius it is 16.5 m, with 1 in 40 it is 23.3 m. The formula is an approximation: reckoned exactly, a wheelset in practice swings 2 to 3 % more often (Antali, Stepan and Hogan, 2015).",
+        "bend_intro": "In a bend the outer rail is longer, by 2.36 m in a quarter circle, however wide the bend. At a certain offset to the outside, the difference of the radii makes up for exactly that.",
+        "balance": "Left, the offset at which the pair rolls through the bend in balance (Redtenbacher, 1855). Right, the tightest bend for which this offset still fits into the flanges’ play.",
+        "bend_numbers": "In the bend of 2000 m it is 3.45 mm. But a pair that rolls in from the middle swings out to twice that, 6.9 mm. With 8 mm of play there is a balance down to a radius of 863 m; from the middle the pair rolls without any touch only in bends from 1725 m up. A bend of 300 m would ask for 23 mm: there the flange has to lead.",
+        "flange": "When a flange hits, it stops the sideways motion here and sets the axle straight along the track. This rule is an assumption of this page. In reality the flange rubs against the rail.",
+        "speed_intro": "The path is the same at every speed. Only the swinging gets faster.",
+        "speed": "Swings per second, and the greatest sideways acceleration for a swing of A to either side.",
+        "speed_numbers": "At 100 km/h the pair from the start swings 1.68 times a second; a swing of 5 mm then shakes with 0.56 m/s². Twice as fast, it is four times as much, 2.24 m/s².",
+        "real": "That is why flat cones suit high speed: with them the pair swings more slowly, but it needs wider bends. Whether the swing dies away or grows is decided by forces this model does not know.",
+        "cone": "A double cone on two rails finds a way of its own, too:"
+      },
+      "computed": {
+        "system": "Along the way, the offset y follows the equation of an oscillation, as a spring does in time. The bend comes in as a constant curvature.",
+        "law": "The curvature of the path, seen from the middle of the track: the bend carries outwards, the cones steer back.",
+        "step": "The exact solution over a step of 10 cm, from y and the slant y′ at the step’s start. Where the path would leave the play, it is stopped there.",
+        "sign": "For reversed cones k² is negative. Sine and cosine then become functions that grow ever faster. For a cylinder k is zero, and in the bend the path is a parabola.",
+        "left_out": "Left out: all forces, that is the slight slipping of the wheels as they roll, springs, weight and the pull outwards; the second axle of the bogie; the banking of the track; curved and worn treads; the tilt of the axle.",
+        "maglev": "A train that does without wheels:"
+      },
+      "symbols": {
+        "rlr": "rolling radius on the left and on the right",
+        "r": "rolling radius in the middle of the track",
+        "gamma": "taper",
+        "y": "offset to the left, in the bend to the outside",
+        "Rw": "radius of the circle the pair rolls on",
+        "s": "distance between the two places the wheels stand on, 1.5 m",
+        "lambda": "length of one swing",
+        "ystar": "offset in balance",
+        "R": "radius of the bend",
+        "Rmin": "tightest bend in balance",
+        "p": "play of the flanges to either side",
+        "f": "swings per second",
+        "v": "speed",
+        "a": "greatest sideways acceleration",
+        "A": "swing to either side",
+        "ypp": "curvature of the path against the track",
+        "k": "2π over the length of one swing",
+        "x": "way along the track",
+        "h": "step, 0.1 m",
+        "yp": "slant of the path against the track"
+      }
+    },
+    "checks": {
+      "cases": {
+        "railwheel": {
+          "difference": {
+            "title": "A radius of 300 m asks for a 2.3 mm difference",
+            "setting": "Wheels of 46 cm radius in a bend of 300 m.",
+            "reads": "The table of a doctoral thesis at TU Delft.",
+            "why": "Checks by how much the rolling radii have to differ in a bend."
+          },
+          "forty": {
+            "title": "1 in 40: one swing in about 24 m",
+            "setting": "Taper 2.5 %, straight track. The source does not give the radius; 50 cm is set.",
+            "reads": "German Wikipedia says “ca. 24 m”.",
+            "why": "Checks the length of the swing against a published value. 3 % is allowed, as it is rounded."
+          },
+          "frequency": {
+            "title": "4.76 swings a second",
+            "setting": "200 km/h on straight track, taper 10 %.",
+            "reads": "Klingel’s formula in German Wikipedia.",
+            "why": "Checks how the speed enters the swing."
+          },
+          "mirrored": {
+            "title": "3 mm left, then 3 mm right",
+            "setting": "Wheels of 50 cm radius, set down 3 mm off the middle of a straight track.",
+            "reads": "The cosine in the online book “The Contact Patch”.",
+            "why": "Checks the path as rolled: it swings equally far to both sides."
+          },
+          "balance": {
+            "title": "3.45 mm of offset in the bend",
+            "setting": "The wheelset from the start in the bend of 2000 m.",
+            "reads": "Redtenbacher’s relation of 1855.",
+            "why": "Checks the middle about which the pair swings in the bend, on the path as rolled."
+          },
+          "tightest": {
+            "title": "In balance down to a radius of 862.5 m",
+            "setting": "The wheelset from the start with 8 mm of play, in the tightest bend that still works.",
+            "reads": "Redtenbacher’s relation, solved for the radius.",
+            "why": "Checks from where on the flange has to lead.",
+            "step": "In the tightest bend the offset in balance is just as large as the play. Put the play p for y into Redtenbacher’s relation, and the radius follows."
+          }
+        }
+      },
+      "symbols": {
+        "railwheel_R": "radius of the bend",
+        "railwheel_r": "rolling radius of the wheels",
+        "railwheel_s": "distance between the places the wheels stand on",
+        "railwheel_gamma": "taper",
+        "railwheel_lambda": "length of one swing",
+        "railwheel_b": "half the distance between the places the wheels stand on",
+        "railwheel_dr": "difference of the two rolling radii",
+        "railwheel_f": "swings per second",
+        "railwheel_v": "speed",
+        "railwheel_y": "offset from the middle of the track",
+        "railwheel_x": "way",
+        "railwheel_A": "offset at the start",
+        "railwheel_p": "play of the flanges"
+      }
+    }
+  }
+}

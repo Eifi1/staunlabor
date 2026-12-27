@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "supercapacitor": {
+      "view_scene": "Un supercondensador y diez celdas de batería en la misma línea, con su nivel, tensión y tiempo",
+      "view_chart": "Cuánta energía entrega cada uno a cada potencia",
+      "view_layer": "Dos electrodos de carbón, cada uno con una fina capa de iones delante",
+      "at": {
+        "two": "Ante usted hay dos acumuladores de electricidad de casi el mismo peso: a la izquierda una lata gruesa, un supercondensador; a la derecha diez celdas de ion-litio, como las de los atornilladores sin cable. Los dos cuelgan del mismo cargador.",
+        "bus": "En Shanghái circularon desde 2006 autobuses urbanos con supercondensadores. Se recargaban en las paradas. Con eso no se llega lejos: unos kilómetros, y toca la siguiente carga.",
+        "you": "Llene los dos y mire cuál se llena primero. Luego vacíelos y mire cuál aguanta más."
+      },
+      "play": {
+        "title": "Llenar y vaciar",
+        "hint": "Adivine primero: ¿cuánto tarda la batería si el condensador se llena en segundos?",
+        "task": "Qué ocurre",
+        "task_fill": "Llenar",
+        "task_drain": "Vaciar",
+        "power": "Potencia",
+        "power_hint": "Al llenar, es lo que da el cargador. Al vaciar, es lo que pide el aparato.",
+        "caption": "El nivel muestra lo que se puede aprovechar. El condensador cuenta como vacío cuando sus bornes bajan a la mitad de la tensión.",
+        "pace_real": "Hasta que el condensador termina, el tiempo corre como en la realidad.",
+        "pace_quick": "Hasta que el condensador termina, el tiempo corre {{n}} veces más deprisa que en la realidad.",
+        "pace_then": "Después corre {{n}} veces más deprisa.",
+        "cap_s": "Condensador: tiempo",
+        "battery_s": "Batería: tiempo",
+        "cap_wh": "Condensador: energía",
+        "battery_wh": "Batería: energía",
+        "battery_w": "Batería: potencia",
+        "battery_most": "Batería: máximo permitido",
+        "in_note": "introducida",
+        "out_note": "entregada",
+        "refused": "no entrega nada",
+        "status": {
+          "fill_ready": "Los dos están vacíos. El cargador aún está apagado.",
+          "drain_ready": "Los dos están llenos. El aparato aún está apagado.",
+          "fill_first": "El cargador funciona, los dos se llenan.",
+          "drain_first": "El aparato funciona, los dos se vacían.",
+          "fill_waiting": "El condensador está lleno tras {{cap}}. La batería solo estaba entonces al {{percent}} %.",
+          "drain_waiting": "El condensador está vacío tras {{cap}}. La batería solo había entregado entonces el {{percent}} %.",
+          "fill_done": "Llenos en el modelo: el condensador tras {{cap}}, la batería tras {{battery}}. A cambio, la batería ha tomado {{times}} veces la energía del condensador.",
+          "drain_done": "Vacíos: el condensador tras {{cap}}, la batería tras {{battery}}. La batería ha entregado {{times}} veces la energía del condensador.",
+          "drain_refused": "{{power}} W son demasiado para esta batería: puede dar como mucho {{most}} W y se queda apagada. El condensador los da, pero solo durante {{cap}}."
+        }
+      },
+      "scene": {
+        "cap": "Supercondensador",
+        "battery": "Batería de ion-litio",
+        "cap_mass": "1 celda, 475 g",
+        "battery_mass": "10 celdas, 460 g",
+        "charger": "Cargador",
+        "load": "Aparato"
+      },
+      "chart": {
+        "energy": "Energía en Wh",
+        "power": "Potencia en W",
+        "cap": "Condensador",
+        "battery": "Batería",
+        "caption": "Cuánto entrega cada uno al vaciarse, según la potencia pedida. Los dos ejes van en pasos de diez. A lo largo de una línea inclinada, la energía dura lo mismo. En 1042 W la batería se detiene: no puede dar más."
+      },
+      "layer": {
+        "carbon": "Carbón",
+        "liquid": "Líquido con iones",
+        "gap": "0,3 a 0,8 nm",
+        "caption": "No está a escala: ante cada superficie cargada del carbón se juntan iones de la carga contraria. La distancia entre la carga y los iones apenas supera la de una molécula."
+      },
+      "model": {
+        "answer": "Porque con el mismo peso guarda mucho menos. Este condensador guarda 3,0 Wh; las diez celdas de batería, 103 Wh, es decir, 34 veces esa cantidad. A un autobús que para cada pocos minutos puede bastarle. A un teléfono que debe funcionar todo el día, no.",
+        "energy_intro": "En un condensador solo se separan cargas; ninguna sustancia se transforma en otra. Su tensión sube con la carga y baja con ella. Por eso su energía depende así de la tensión:",
+        "energy": "La energía almacenada crece con la capacidad y con el cuadrado de la tensión.",
+        "energy_numbers": "A media tensión queda, pues, todavía una cuarta parte. A los aparatos no les gusta bajar más, así que la página solo cuenta las tres cuartas partes superiores: 2,3 Wh. Una batería mantiene su tensión mucho mejor hasta que está casi vacía. Comparada con estos 2,3 Wh, la batería guarda 45 veces más; el 34 de arriba compara todo lo que hay en cada uno.",
+        "power_intro": "Cuánto dura un acumulador lo dice una simple fracción:",
+        "power": "El tiempo es la energía dividida por la potencia.",
+        "power_numbers": "Un aparato de 100 W funciona 81 segundos con el condensador y 61 minutos con las celdas de batería. Si se dibuja la energía frente a la potencia, se ven ambas cosas de un vistazo. Esa figura se llama diagrama de Ragone, por David Ragone.",
+        "why_slow": "Al cargar ocurre lo contrario. En la batería, los iones de litio tienen que entrar en materiales sólidos, y el fabricante permite para ello como mucho 8,4 A por celda. Así, las diez celdas solo toman 323 W, aunque el cargador ofrezca más. Hacia el final, una batería real toma aún menos: los 20 minutos son el mínimo. Qué es lo que se mueve lo muestra:"
+      },
+      "computed": {
+        "steady": "El cálculo toma una potencia constante. Cada acumulador tiene por dentro una resistencia en la que una parte se pierde como calor:",
+        "balance": "Lo que recibe el aparato es tensión por corriente, menos la pérdida en la resistencia. Al cargar, la pérdida se suma en vez de restarse.",
+        "sum_intro": "Si baja la tensión, la corriente tiene que subir para que la potencia siga igual. De ahí sale el tiempo:",
+        "sum": "El tiempo es la suma sobre todas las tensiones, del condensador lleno al vacío, cada una dividida por la corriente. Se puede calcular sin pasos de tiempo.",
+        "full": "Al cargar, la potencia sigue igual hasta que los bornes están a 2,7 V. Luego el cargador mantiene esa tensión. El condensador cuenta como lleno con el 99 % de su energía.",
+        "sources": "Las cifras vienen de dos hojas de datos: 3000 F, 0,23 mΩ y 2,7 V para el condensador (Maxwell, 2021), y 2,8 Ah, 10,3 Wh, 20 mΩ y como mucho 35 A para cada celda de batería (Molicel). En el mejor de los casos, el condensador lleno daría 7,9 kW por un instante. La página solo llega a 2 kW.",
+        "left_out": "La batería es aquí más sencilla que en la realidad: su tensión no cambia, mientras que la de una real baja de 4,2 a 2,5 V. Y la última parte se carga más despacio. Para 2,8 A la hoja de datos da 1,5 horas; este cálculo da una. Tampoco se cuentan el calor, el envejecimiento ni que un supercondensador se descarga solo en unas semanas. Además, se trata de cargas sueltas: en uso continuo, el fabricante solo permite al condensador de 170 a 280 A, y al vaciarlo con 1000 W pasan al final 741 A."
+      },
+      "sweet": {
+        "trick": "Un condensador guarda mucho si sus superficies son grandes y están muy juntas. El supercondensador lleva ambas cosas al extremo:",
+        "layer": "La capacidad crece con la superficie y al disminuir la distancia.",
+        "area": "Los electrodos son de carbón activado, lleno de poros finísimos. Contando con 10 µF por centímetro cuadrado, un valor medio para el carbón, cada uno de los dos electrodos necesita 60 000 m². Son algo más de ocho campos de fútbol en una lata de medio kilo.",
+        "stop": "¿Y en la parada? Con la mayor potencia permitida, también la batería ha tomado en algo menos de 27 segundos tanto como el condensador puede llegar a dar. Así que el condensador solo es más rápido en paradas muy cortas. Su segunda ventaja es la resistencia: el fabricante prevé un millón de cargas entre media tensión y tensión plena a 25 °C. Después quedan cuatro quintas partes de la capacidad, y la resistencia se ha duplicado. Según su hoja de datos, la celda de batería está más o menos ahí tras solo 500."
+      },
+      "symbols": {
+        "E": "energía almacenada",
+        "C": "capacidad: carga por voltio",
+        "U": "tensión interior",
+        "t": "tiempo hasta que el acumulador está vacío",
+        "Eout": "energía entregada",
+        "P": "potencia",
+        "I": "corriente",
+        "R": "resistencia interior",
+        "U0": "tensión al principio",
+        "U1": "tensión al final",
+        "eps": "cuánto debilita el líquido el campo (permitividad)",
+        "A": "superficie a la que llegan los iones",
+        "d": "distancia entre el carbón y los iones"
+      }
+    },
+    "checks": {
+      "cases": {
+        "supercapacitor": {
+          "energy": {
+            "title": "A plena carga: 3,04 Wh",
+            "setting": "Vaciar con 100 W.",
+            "reads": "La hoja de datos calcula la mayor energía almacenada como media capacidad por la tensión al cuadrado, dividida por 3600.",
+            "why": "Comprueba cuánto hay en el condensador lleno."
+          },
+          "usable": {
+            "title": "Hasta media tensión: 2,28 Wh",
+            "setting": "Vaciar con 10 W.",
+            "reads": "Según Wikipedia solo cuenta la diferencia entre los cuadrados de la tensión mayor y la menor.",
+            "why": "Comprueba que salen tres cuartas partes de la energía. Incluso con 10 W se pierde algo en la resistencia; de ahí la pequeña diferencia."
+          },
+          "matched": {
+            "title": "Como mucho 16,7 kW por kilogramo",
+            "setting": "Vaciar con 2000 W; se comprueba la mayor potencia posible del condensador lleno, dividida por 475 g.",
+            "reads": "La hoja de datos da al menos 16,7 kW/kg y la fórmula correspondiente.",
+            "why": "Comprueba la resistencia y el límite que ningún aparato supera. La hoja de datos redondea a un decimal."
+          },
+          "battery": {
+            "title": "Diez celdas de batería: 103 Wh",
+            "setting": "Vaciar con 10 W.",
+            "reads": "La hoja de datos da 10,3 Wh por celda.",
+            "why": "Comprueba que con poca potencia la batería entrega casi todo. Un poco se pierde en la resistencia."
+          },
+          "summed": {
+            "title": "1000 W: 7,0 segundos",
+            "setting": "Vaciar con 1000 W.",
+            "reads": "La pérdida en la resistencia es la resistencia por la corriente al cuadrado. La capacidad, la tensión y la resistencia están en la hoja de datos.",
+            "why": "Comprueba la fórmula cerrada de la página con una suma en 2000 pequeños pasos de tensión.",
+            "step": "De potencia igual a tensión por corriente menos la pérdida sale la corriente a cada tensión. La capacidad por el paso de tensión, dividida por esa corriente, es el tiempo del paso. Todos los pasos juntos dan el tiempo."
+          },
+          "charging": {
+            "title": "La batería al límite: 20 minutos",
+            "setting": "Llenar con 1000 W.",
+            "reads": "La hoja de datos da 2,8 Ah por celda y como mucho 8,4 A al cargar.",
+            "why": "Comprueba que la batería no toma más de lo permitido.",
+            "step": "2,8 Ah divididos por 8,4 A son un tercio de hora."
+          }
+        }
+      },
+      "symbols": {
+        "supercapacitor_E": "energía almacenada",
+        "supercapacitor_C": "capacidad",
+        "supercapacitor_U": "tensión",
+        "supercapacitor_Umax": "tensión del condensador lleno",
+        "supercapacitor_Umin": "tensión con la que cuenta como vacío",
+        "supercapacitor_p": "mayor potencia por kilogramo",
+        "supercapacitor_R": "resistencia interior",
+        "supercapacitor_m": "masa del condensador",
+        "supercapacitor_n": "número de celdas de batería",
+        "supercapacitor_E1": "energía de una celda de batería",
+        "supercapacitor_t": "tiempo",
+        "supercapacitor_I": "corriente",
+        "supercapacitor_P": "potencia",
+        "supercapacitor_Q": "carga de una celda de batería"
+      }
+    }
+  }
+}

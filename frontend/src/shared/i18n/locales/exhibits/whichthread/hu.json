@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "whichthread": {
+      "at": {
+        "ball": "Egy golyó fonálon lóg. A golyó alján egy második, ugyanolyan fonál függ, ezt húzza egy kéz, egyenletesen egyre erősebben. Egyszer csak az egyik fonál elszakad.",
+        "you": "Húzza meg egyszer lassan, egyszer egy rántással, és hasonlítsa össze. Aztán keresse meg a csúszkával a határt: milyen gyorsan kell húzni, hogy az alsó fonál szakadjon el? Segít ebben egy nehezebb golyó?",
+        "real": "Minden számítás, nem mérés. Egy igazi kéz sosem húz egészen egyenletesen, és nem minden darab fonál bír ugyanannyit."
+      },
+      "view_scene": "Golyó két fonál között a mennyezet alatt, alul egy kéz húzza. Jobbra két sáv: mennyit tart most az egyes fonál, és mennyit bír",
+      "view_forces": "Az erő a két fonálban a húzás kezdetétől a szakadásig, és a vonal, amelynél egy fonál elszakad",
+      "view_border": "Térkép: jobbra a húzás időtartama, fölfelé a golyó tömege. Balra az a terület, ahol az alsó fonál szakad el, jobbra mutató csúccsal valamivel fél kilogramm fölött, alatta egy keskeny második mező a könnyű golyóknak",
+      "scene": {
+        "upper": "felső fonál",
+        "lower": "alsó fonál",
+        "holds": "elszakad: {{force}} N"
+      },
+      "chart": {
+        "upper": "felső fonál",
+        "lower": "alsó fonál",
+        "axis_force": "erő, N",
+        "axis_time": "idő, s",
+        "caption": "Mennyit tart a két fonál, amíg az egyik elszakad. Szaggatottan: ennyit bír mindkettő. A felső a golyó súlyánál kezd, az alsó nullánál."
+      },
+      "trick": {
+        "axis_mass": "a golyó tömege, kg",
+        "axis_pull": "a húzás időtartama, s",
+        "lower": "az alsó szakad",
+        "upper": "a felső szakad",
+        "caption": "Melyik fonál szakad el, 50 cm hosszú varrócérnánál. A színes területeken az alsó. Jobbra haladva lassabb a húzás; a skála minden lépése valamivel több mint háromszoros."
+      },
+      "play": {
+        "title": "Húzás",
+        "hint": "Válassza a lassú húzást vagy a rántást, vagy állítsa be maga a húzást. Kezdetben a kép egy lassú húzás végén áll.",
+        "caption": "A sávok mutatják, mennyit tart az egyes fonál; a szürke rész a golyó súlya. A fonalak nyúlása a hosszukhoz képest pontos, a golyó és a kéz vázlat. Szakadáskor a kép megáll.",
+        "hands": {
+          "slow": "Lassan húzni",
+          "jerk": "Megrántani"
+        },
+        "at": "Pillanat",
+        "at_hint": "Kézzel végig a húzáson: 0 % a kezdet, 100 % a szakadás.",
+        "pull": "A húzás időtartama",
+        "pull_hint": "Ennyi idő alatt éri el a kéz azt az erőt, amennyit egy fonál bír. Ha a felső szakad el, előbb van vége.",
+        "mass": "A golyó tömege",
+        "mass_hint": "A nehezebb golyó tehetetlenebb, de a felső fonalat húzás nélkül is jobban terheli.",
+        "length": "Egy-egy fonál hossza",
+        "length_hint": "A hosszabb fonál jobban megnyúlik, mielőtt elszakad. Ezért a golyó lassabban leng rajta.",
+        "thread": "Fonál",
+        "threads": {
+          "sewing": "Varrócérna, 12 N",
+          "fishing": "Horgászzsinór, 30 N"
+        },
+        "tiles": "Ez a húzás",
+        "border_tile": "Határ",
+        "border_note": "a rövidebb húzások az alsó fonalat szakítják el",
+        "border_again": "a rövidebb húzások az alsót szakítják el; a lassabbak keskeny ablakokban ismét ({{more}}), az első {{from}} és {{to}} s között",
+        "swing_tile": "A golyó egy lengése",
+        "swing_note": "le és föl a felső fonálon",
+        "snap_tile": "Szakadás ennyi idő után",
+        "upper_tile": "Felül, szakadáskor",
+        "lower_tile": "Alul, szakadáskor",
+        "ball_tile": "Ennyit süllyedt a golyó",
+        "film_tile": "Lassítás",
+        "status": {
+          "start": "A kéz még nem húz: a felső fonál a golyó {{weight}} N súlyát tartja, az alsó semmit.",
+          "pulling": "{{time}} s után a felső fonál {{upper}} N erőt tart, az alsó {{lower}} N erőt. Mindkettő {{holds}} N erőnél szakad el.",
+          "upper": "A felső fonál {{time}} s után elszakad. Ekkor {{holds}} N erőt tart, a kéz pedig {{lower}} N erővel húz.",
+          "lower": "Az alsó fonál {{time}} s után elszakad. Ekkor {{holds}} N erőt tart, a felső {{upper}} N erőt.",
+          "again": "Az alsó fonál {{time}} s után elszakad, pedig egy kicsit gyorsabb húzás a felsőt is elszakíthatja: a golyó leng, és épp most elmarad a húzás mögött. A felső {{upper}} N erőt tart."
+        }
+      },
+      "sweet": {
+        "trick": "Az alsó fonál csak azt tartja, amennyivel a kéz húz. A felső a golyó súlyát tartja és hozzá a húzást, de csak annyira, amennyire a golyó enged: süllyednie kell, hogy megnyújtsa. Lassú húzásnál van erre ideje. Ilyenkor a felső fonál mindig többet tart, mint az alsó, és előbb szakad el.",
+        "time": "Rántásnál nincs meg ez az idő. Ha a húzás 50 ms-ig tart, az 500 g tömegű golyó a szakadáskor még csak 1,0 cm-rel van lejjebb. A kéz 12 N erejéből felül 1,6 N érkezett meg. Az óra maga a golyó: ahhoz, hogy a rántás sikerüljön, ebben a modellben a húzásnak véget kell érnie, mielőtt a golyó fél lengést tehetne, ennél a golyónál már egy harmad után.",
+        "mass": "A nehezebb golyó csak egy pontig segít. Egy könnyű, 100 g tömegű hamar enged: a határ már 0,070 s-nál van. Egy 1,2 kg tömegű lassan enged, de 11,8 N súlya már majdnem annyi, amennyit a fonál bír: a határ 0,029 s-nál van. A határ egy 0,54 kg tömegű golyónál van a legmesszebb. Súlya 44 %-a annak, amennyit a fonál bír. Könnyű golyóknál néhány lassabb húzás is az alsó fonalat szakítja el; erről lejjebb.",
+        "best": "Eddig ér a határ a legjobb golyóval. Már csak az számít, mennyire nyúlik meg egy fonál, amíg elszakad. A varrócérnánál ez 7,1 cm, tehát 0,114 s."
+      },
+      "model": {
+        "intro": "A modell mindkét fonalat egyforma, tömeg nélküli rugónak veszi. A szakítóerőig az erővel arányosan nyúlnak. A kéz húzása egyenletesen nő.",
+        "forces": "Az alsó fonál a kéz húzását tartja. A felső a súlyt tartja és azt az erőt, amellyel a lesüllyedt golyó megnyújtja.",
+        "numbers": "A varrócérna 12 N erőt bír, az 500 g tömegű golyó súlya 4,9 N. Ha a húzás 1 s-ig tart, a felső fonál 0,55 s után elszakad, miközben a kéz még csak 6,6 N erővel húz. Ha 50 ms-ig tart, az alsó szakad el, és a felső még csak 6,5 N erőt tart.",
+        "motion": "A húzás lefelé gyorsítja a golyót, a megnyúlt felső fonál fékezi. A súly nem szerepel benne, mert a felső fonál már előtte is tartja.",
+        "border": "Az alsó fonál szakad el előbb, ha a felső a húzás végén még a szakítóereje alatt van. Az u azt mondja meg, mennyi ideig tart a húzás a golyó lengéséhez képest.",
+        "border_numbers": "A kezdeti értékekkel a határ 0,114 s. A golyó egy lengése 0,34 s, a határ tehát nagyjából ennek a harmada.",
+        "again": "Könnyű golyóknál a feltétel néhány lassabb húzásra ismét teljesül. 100 g tömegnél 0,1 s-nál a felső fonál szakad el, 0,167 és 0,210 s között viszont megint az alsó. A golyó ugyanis lépcsőkben süllyed: lengésenként egyszer egy pillanatra megáll, utána pedig elmarad a húzás mögött. Nem találtuk nyomát, hogy ezt valaki igazi fonalakon megmérte volna.",
+        "tablecloth": "Itt is az dönt, milyen gyorsan húzzuk:"
+      },
+      "computed": {
+        "system": "A golyó rugón függő súly, amelyet növekvő erő húz. A megoldás egy képlet, időlépések nem kellenek.",
+        "solution": "A golyó követi a húzást, és e körül az egyenes körül leng. Mivel sosem megy vissza, a felső fonálban az erő sosem csökken.",
+        "snap": "Hogy a felső fonál mikor éri el a szakítóerejét, és hol vannak a határok, azt az oldal ismételt felezéssel találja meg.",
+        "assumed": "Hogy mennyit bírnak és mennyire nyúlnak a fonalak, egy cikkből való: egy 12 N-os varrócérna és egy 30 N-os horgászzsinór. Hogy a szakadásig egyenletesen nyúlnak, az feltevés. A kétszer olyan hosszú fonál feleannyira merev.",
+        "left_out": "Kimaradt a fonálban ébredő súrlódás, amely csillapítja a lengést, a fonalak tömege és a hullám, amely rántáskor végigfut rajtuk. Az igazi fonalak sem mindig ugyanakkora erőnél szakadnak el. Hogy a szakadás után mi történik, azt nem számoltuk ki."
+      },
+      "symbols": {
+        "Fu": "erő az alsó fonálban, a kéz húzása",
+        "Fo": "erő a felső fonálban",
+        "Fb": "egy fonál szakítóereje",
+        "t": "a húzás kezdete óta eltelt idő",
+        "tau": "a húzás időtartama, amíg a kéz a szakítóerővel húz",
+        "m": "a golyó tömege",
+        "g": "nehézségi gyorsulás, 9,80665 m/s²",
+        "k": "egy fonál rugóállandója",
+        "x": "a golyó süllyedése",
+        "xdd": "a golyó gyorsulása lefelé",
+        "u": "a húzás időtartama a golyó lengéséhez mérve; π fél lengés",
+        "omega": "a golyó körfrekvenciája a felső fonálon",
+        "taumax": "a leghosszabb húzás, amely a legjobb golyóval az alsó fonalat szakítja el",
+        "d": "egy fonál nyúlása szakadáskor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "whichthread": {
+          "swing": {
+            "title": "0,34 s egy lengés",
+            "setting": "Az 500 g tömegű golyó 50 cm varrócérnán.",
+            "reads": "Egy lexikoncikk megadja a rugón függő súly képletét. Egy további állandó erő nem változtat az időn.",
+            "why": "A golyó óráját ellenőrzi, amelyhez a határt mérjük."
+          },
+          "jerk": {
+            "title": "Határ 0,063 s-nál",
+            "setting": "A legkönnyebb golyó, 50 g, 1 m horgászzsinóron.",
+            "reads": "Egy cikk megadja, milyen gyorsan kell nőnie a húzásnak, hogy az alsó fonál szakadjon el. A súlyt elhagyja.",
+            "why": "A rántás és a lassú húzás közti határt ellenőrzi. 2 % eltérés megengedett, mert a golyó súlya itt kicsi, de nem nulla."
+          },
+          "again": {
+            "title": "0,130 s-tól ismét az alsó szakad el",
+            "setting": "Ugyanaz a könnyű golyó, lassabb húzás.",
+            "reads": "Ugyanez a cikk talál egy második ablakot: ott kezdődik, ahol a húzás feleolyan gyorsan nő, mint a határon.",
+            "why": "A lassabb húzások első ablakát ellenőrzi. 2 % eltérés megengedett, mert a cikk elhagyja a súlyt."
+          },
+          "slow": {
+            "title": "A felső 0,55 s után szakad el",
+            "setting": "A kezdeti értékek, 1 s-os húzás.",
+            "reads": "A felső fonál a súlyt és a visszatérítő erőt tartja, a szakadásig a nyúlással arányosan.",
+            "why": "A lassú húzást ellenőrzi.",
+            "step": "A golyó mozgását húzásonként 4000 lépésben számoljuk, amíg a felső fonál 12 N erőt nem tart. Az utolsó lépést addig felezzük, amíg pontosan ott nem ér véget."
+          },
+          "border": {
+            "title": "Határ 0,114 s-nál",
+            "setting": "A kezdeti golyó, a húzás éppen a határ alatt.",
+            "reads": "Ugyanazok a feltevések: egyforma fonalak, egyenletesen növekvő húzás.",
+            "why": "A határt ellenőrzi a golyó súlyával együtt.",
+            "step": "Sok, 0,05 és 0,2 s közötti húzásra lépésenként számoljuk a mozgást. Ha a felső fonál a húzás vége előtt elszakad, a húzás túl lassú volt, különben elég gyors. Így szűkül be a határ."
+          },
+          "best": {
+            "title": "A legjobb golyóval 0,114 s",
+            "setting": "540 g 50 cm varrócérnán, a húzás éppen a határ alatt.",
+            "reads": "Ugyanazok a feltevések: egyforma fonalak, egyenletesen növekvő húzás.",
+            "why": "A leghosszabb húzást ellenőrzi, amely még az alsó fonalat szakítja el.",
+            "step": "A határ feltételében a tömeget u-val fejezzük ki. Az idő ekkor u és sin u szorzatának gyökével nő. Ahol ez a legnagyobb, ott tan u = −u, ezt Newton módszerével oldjuk meg."
+          }
+        }
+      },
+      "symbols": {
+        "whichthread_T": "a golyó egy lengésének ideje",
+        "whichthread_tau": "a húzás időtartama, amíg a kéz a szakítóerővel húz",
+        "whichthread_omega": "a golyó körfrekvenciája a felső fonálon",
+        "whichthread_k": "egy fonál rugóállandója",
+        "whichthread_m": "a golyó tömege",
+        "whichthread_g": "nehézségi gyorsulás, 9,80665 m/s²",
+        "whichthread_Fb": "egy fonál szakítóereje",
+        "whichthread_x": "a golyó süllyedése",
+        "whichthread_xdd": "a golyó gyorsulása lefelé",
+        "whichthread_t": "a húzás kezdete óta eltelt idő",
+        "whichthread_u": "a húzás időtartama a golyó lengéséhez mérve"
+      }
+    }
+  }
+}

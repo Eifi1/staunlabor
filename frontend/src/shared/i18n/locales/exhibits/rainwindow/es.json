@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "rainwindow": {
+      "at": {
+        "pane": "Una ventana bajo la lluvia. Por todas partes hay gotas pequeñas que no se mueven. De pronto se suelta una mayor, corre hacia abajo y se lleva todas las que encuentra en su camino.",
+        "you": "Usted decide el tamaño de la gota de arriba, de qué es el cristal y lo inclinado que está. ¿Se queda la gota o corre? ¿Y a qué velocidad llega abajo?"
+      },
+      "view_scene": "A la izquierda, el cristal de frente con una gota grande y muchas pequeñas; a la derecha, la grande de lado",
+      "view_forces": "Peso y sujeción de una gota según su diámetro",
+      "view_run": "Velocidad de una gota que corre a lo largo de su camino, con ninguna, cuatro y ocho gotas pequeñas en cada centímetro cuadrado",
+      "scene": {
+        "side": "de lado",
+        "stays": "se queda"
+      },
+      "play": {
+        "title": "En la ventana",
+        "hint": "El botón de inicio suelta la gota si es lo bastante grande. Los recorridos de menos de 3 s se ralentizan hasta 3 s.",
+        "surface": "Cristal",
+        "surfaces": {
+          "glass": "Vidrio",
+          "acrylic": "Acrílico",
+          "teflon": "Teflón"
+        },
+        "enough": "Justo demasiado",
+        "caption": "A la izquierda, 15 cm de camino en el cristal visto de frente; la posición de las gotas pequeñas es inventada, su número es correcto en promedio. A la derecha, la gota de lado, algo más de cinco veces mayor, con los ángulos en el borde superior y en el inferior. La flecha solo indica hacia dónde tira el peso.",
+        "at": "Tiempo desde que se soltó",
+        "at_hint": "Elige una sola imagen del recorrido.",
+        "drop": "Diámetro de la gota",
+        "drop_hint": "Como bola en el aire, antes de llegar. En el cristal se vuelve más plana y, sobre vidrio y acrílico, también más ancha.",
+        "tilt": "Inclinación del cristal",
+        "tilt_hint": "90° es una ventana vertical; 10°, una claraboya casi plana.",
+        "crowd": "Gotas pequeñas",
+        "crowd_hint": "Cuántas gotas de 1 mm hay en cada centímetro cuadrado. Por sí solas se quedan en todos los cristales que se pueden elegir aquí.",
+        "tiles": "En cifras",
+        "critical_tile": "La mayor que se queda",
+        "critical_note": "diámetro como bola",
+        "critical_width_tile": "Anchura de esa gota",
+        "volume_tile": "Agua en la gota",
+        "width_tile": "Anchura en el cristal",
+        "height_tile": "Altura en el cristal",
+        "least_tilt_tile": "Corre desde",
+        "least_tilt_note": "se queda incluso en vertical",
+        "steady_tile": "Velocidad sin otras",
+        "steady_note": "una vez estabilizada",
+        "stays_note": "la gota se queda",
+        "end_width_tile": "Anchura al final",
+        "swallowed_tile": "Gotas recogidas",
+        "status": {
+          "stays": "La gota se queda: su peso tira de ella cristal abajo con {{weight}} µN y su borde puede sujetar hasta {{hold}} µN.",
+          "runs": "La gota corre: su peso tira de ella cristal abajo con {{weight}} µN y su borde solo puede sujetar {{hold}} µN.",
+          "foot": "Tras {{s}} s está 15 cm más abajo y va a {{speed}} cm/s. Con las gotas recogidas contiene tanta agua como una de {{mm}} mm.",
+          "foot_alone": "Tras {{s}} s está 15 cm más abajo y va a {{speed}} cm/s.",
+          "slow": "Avanza a rastras: tras 10 s aún no ha recorrido los 15 cm.",
+          "too_fast": "Por encima de 0,7 m/s no se midió el rozamiento; esta velocidad es solo una extrapolación."
+        }
+      },
+      "forces": {
+        "stays": "se queda",
+        "weight": "peso",
+        "hold": "sujeción",
+        "force": "Fuerza (µN)",
+        "size": "Diámetro de la gota (mm)",
+        "caption": "El peso a lo largo del cristal y la máxima sujeción del borde. Donde se cruzan las líneas está la mayor gota que se queda. A trazos, su gota; si es más del doble de grande que aquella, queda fuera de la imagen."
+      },
+      "run": {
+        "speed": "Velocidad (cm/s)",
+        "way": "Camino (cm)",
+        "caption": "Una gota de 2,5 mm en vidrio vertical. El número de la derecha dice cuántas gotas pequeñas hay en cada centímetro cuadrado de su camino."
+      },
+      "sweet": {
+        "cube": "Ser pequeña ayuda a sujetarse. Una gota el doble de grande pesa ocho veces más, pero su borde solo es el doble de ancho. En el vidrio vertical de este modelo, una gota de 1 mm tira con menos de la cuarta parte de lo que su borde puede sujetar. A 2,08 mm las dos fuerzas son iguales, y a 4 mm el peso es 3,7 veces la sujeción.",
+        "difference": "La sujeción no viene solo de que el agua se pegue, sino de una diferencia: abajo la gota se abomba y se alza empinada, arriba se estira y queda plana. Solo cuando abajo se alcanza un ángulo límite y arriba el otro se desplaza el borde. Si los dos ángulos fueran iguales, en este modelo correría hasta la gota más pequeña.",
+        "snowball": "Una vez que corre, crece con cada gota que encuentra, y así va más deprisa. Sola, una gota de 2,5 mm llegaría a 2,1 cm/s. Con cuatro gotas pequeñas en cada centímetro cuadrado va a 12,2 cm/s tras 15 cm; con ocho, a 21,1 cm/s.",
+        "to_raindrop": "Cómo llega la gota a la ventana:"
+      },
+      "model": {
+        "edges": "El borde de una gota de agua toca el cristal con un ángulo, medido a través del agua. En una superficie real ese ángulo no es fijo. El borde solo avanza cuando está más empinado que el ángulo de avance, y solo se retira cuando está más plano que el ángulo de retroceso. Entre ambos queda anclado. Se parece al rozamiento estático.",
+        "hold": "Esto es lo máximo que puede sujetar el borde: tensión superficial por anchura por la diferencia de los dos cosenos. El factor k resume que el ángulo cambia poco a poco alrededor de la gota; 24/π³ es 0,77 y procede de ElSherbini y Jacobi.",
+        "surfaces": "Se midieron 36,1° y 11,6° en vidrio, 70,7° y 25,2° en acrílico (Aouad y otros), 122° y 110° en teflón (Li y otros, 2023). En el teflón el agua forma perlas y los dos ángulos están muy cerca. En el acrílico están muy separados.",
+        "cap": "El modelo toma la gota como un trozo de bola que se apoya con la media de los dos ángulos. Entonces su agua depende solo de la anchura. En vidrio, una gota de 2 mm mide 4,6 mm de ancho y 0,5 mm de alto.",
+        "balance": "Arriba, el límite: la parte del peso que tira cristal abajo es justo igual a la sujeción. Abajo, la anchura que resulta. En un cristal más plano la gota puede ser mayor.",
+        "sizes": "En vidrio vertical esto da un diámetro de 2,08 mm; en acrílico, 3,33 mm; en teflón, 1,40 mm. No es exacto: solo los errores de medida de los dos ángulos en vidrio admiten de 1,7 a 2,4 mm, y Li y otros hallaron para el factor k valores entre 0,43 y 1,46, según el líquido y la superficie.",
+        "friction": "Cuando la gota corre, se añade un rozamiento que crece con la velocidad. Así describieron Li y otros sus medidas con gotas en movimiento hasta 0,7 m/s. Para la parte fija, el modelo toma la sujeción de arriba.",
+        "borrowed": "El número β se midió para el teflón: 63. Para vidrio y acrílico no se encontró ninguna medida. Aquí el vidrio toma prestado el 216 ± 92 de una oblea de silicio con su piel de óxido, y el acrílico, el 104 ± 7 del poliestireno. Cuándo se suelta la gota no depende de ello; lo rápido que va, sí.",
+        "sweep": "En su camino la gota se traga toda el agua de una franja tan ancha como ella. Por eso el cuadrado de su anchura crece de manera uniforme con el camino.",
+        "real": "Una ventana real es más variada. Una gota que corre pierde agua en su rastro, así que no crece sin fin. Las gotas pesadas son más largas y más planas que un trozo de bola. La suciedad también ancla el borde, y una gota sigue a menudo el rastro de otra anterior.",
+        "to_coffeering": "Qué más puede hacer un borde anclado:"
+      },
+      "computed": {
+        "intro": "Dos magnitudes cambian con el tiempo: el camino y la velocidad. La anchura y el agua de la gota se deducen del camino.",
+        "motion": "El peso empuja; la sujeción y el rozamiento frenan. La última parte también frena: las gotas recogidas estaban en reposo y primero hay que ponerlas en marcha.",
+        "solved": "Se resuelve con el método clásico de Runge-Kutta en pasos de 2 ms hasta que la gota ha recorrido 15 cm, pero como máximo durante 10 s.",
+        "left_out": "Se deja fuera: el agua del rastro, la forma alargada de las gotas pesadas y rápidas, que los ángulos cambian con la velocidad, la suciedad y los rastros viejos, el viento, el impacto y la evaporación. El agua tiene aquí 998 kg/m³, una tensión superficial de 0,072 N/m y una viscosidad de 0,92 mPa·s."
+      },
+      "symbols": {
+        "H": "máxima sujeción del borde",
+        "k": "factor de forma, 24/π³",
+        "gamma": "tensión superficial del agua",
+        "w": "anchura de la gota en el cristal",
+        "front": "ángulo de avance, en el borde inferior",
+        "back": "ángulo de retroceso, en el borde superior",
+        "V": "volumen de la gota",
+        "f": "volumen de una gota de anchura 1",
+        "theta": "media de los dos ángulos",
+        "rho": "densidad del agua",
+        "g": "aceleración de la gravedad",
+        "alpha": "inclinación del cristal",
+        "F": "fuerza que frena la gota que corre",
+        "beta": "número de rozamiento del par de agua y superficie",
+        "eta": "viscosidad del agua",
+        "U": "velocidad de la gota",
+        "s": "agua de las gotas pequeñas por superficie, como espesor de una capa",
+        "y": "camino cristal abajo",
+        "w0": "anchura al principio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rainwindow_H": "máxima sujeción del borde",
+        "rainwindow_gamma": "tensión superficial del agua",
+        "rainwindow_w": "anchura de la gota en el cristal",
+        "rainwindow_front": "ángulo de avance, en el borde inferior",
+        "rainwindow_back": "ángulo de retroceso, en el borde superior",
+        "rainwindow_V": "volumen de la gota",
+        "rainwindow_f": "volumen de una gota de anchura 1",
+        "rainwindow_theta": "media de los dos ángulos",
+        "rainwindow_rho": "densidad del agua",
+        "rainwindow_g": "aceleración de la gravedad",
+        "rainwindow_alpha": "inclinación del cristal",
+        "rainwindow_beta": "número de rozamiento del par de agua y superficie",
+        "rainwindow_eta": "viscosidad del agua",
+        "rainwindow_U": "velocidad de la gota",
+        "rainwindow_s": "agua de las gotas pequeñas por superficie, como espesor de una capa",
+        "rainwindow_y": "camino cristal abajo",
+        "rainwindow_w0": "anchura al principio",
+        "rainwindow_r": "radio de la bola de la que la gota es un trozo"
+      },
+      "cases": {
+        "rainwindow": {
+          "dussan": {
+            "title": "La mayor gota en teflón",
+            "setting": "Cristal de teflón, lo demás como al abrir la página.",
+            "reads": "Para diferencias pequeñas entre los dos ángulos hay una fórmula de Dussan, aquí con los ángulos del agua en teflón.",
+            "why": "Comprueba la gota que apenas se queda con una fórmula deducida de otro modo. Da 1,53 mm; la página, 1,40 mm; se admite un 12 %. Vale hasta unos 10° de diferencia; aquí son 12°."
+          },
+          "friction": {
+            "title": "La sujeción en teflón, a partir de gotas en marcha",
+            "setting": "Cristal de teflón, diámetro 3,86 mm, inclinación 10°, sin gotas pequeñas.",
+            "reads": "Gotas de agua de 30 mg en teflón: ángulo de avance 122°, de retroceso 110°, sujeción por anchura 8,0 ± 1 mN/m, extrapolada a velocidad cero a partir del rozamiento de gotas en marcha.",
+            "why": "Comprueba la sujeción en reposo con una medida en gotas en marcha. La página obtiene 10,5 mN/m, un 31 % de más; se admite un 35 %. La causa es el factor de forma: aquí de la medida resulta 0,59 y la página toma siempre 0,77."
+          },
+          "width": {
+            "title": "Qué anchura ocupan 2 mm",
+            "setting": "Todo como al abrir la página.",
+            "reads": "El volumen de un casquete esférico se deduce del radio de la bola y del ángulo en el borde.",
+            "why": "Comprueba la anchura de la gota en el vidrio.",
+            "step": "El ángulo es la media de 36,1° y 11,6°, es decir, 23,85°. El agua de una bola de 2 mm, 4,19 µl, forma así un casquete de 4,63 mm de ancho."
+          },
+          "tilt": {
+            "title": "La inclinación mínima",
+            "setting": "Cristal de teflón, diámetro 3,86 mm, inclinación 10°, sin gotas pequeñas.",
+            "reads": "La sujeción es k·γ·w por la diferencia de los dos cosenos, con k = 24/π³.",
+            "why": "Comprueba desde qué inclinación corre una gota de 30 mg. En la medida, esas gotas corrían a 10°.",
+            "step": "Por cada metro de anchura la gota pesa 79,1 mN y la sujetan 10,5 mN. El seno de la inclinación es su cociente: 7,6°."
+          },
+          "steady": {
+            "title": "La velocidad a 10°",
+            "setting": "Cristal de teflón, diámetro 3,86 mm, inclinación 10°, sin gotas pequeñas.",
+            "reads": "El rozamiento de las gotas en movimiento se describe hasta 0,7 m/s como una parte fija más β·w·η·U.",
+            "why": "Comprueba la velocidad a la que se estabiliza la gota.",
+            "step": "Por cada metro de anchura el peso tira con 13,7 mN, de los que la sujeción se lleva 10,5 mN. El resto, dividido por 63 · 0,92 mPa·s, es 5,6 cm/s."
+          },
+          "sweep": {
+            "title": "Lo crecido tras 15 cm",
+            "setting": "Diámetro 2,5 mm, lo demás como al abrir la página.",
+            "reads": "Una gota que corre hacia abajo recoge las más pequeñas de su camino y crece deprisa.",
+            "why": "Comprueba la anchura de la gota al final de su camino.",
+            "step": "Cuatro gotas de 1 mm en cada centímetro cuadrado son una capa de 0,021 mm. La franja es tan ancha como la gota; así, 5,8 mm de anchura pasan a 9,1 mm."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "quantumzeno": {
+      "view_atoms": "Száz nyíl tíz sorban, minden atomhoz egy: felfelé világos, lefelé sötét, a kettő között megdőlve",
+      "view_chart": "Görbe: mekkora eséllyel találunk egy atomot sötétnek, amíg a rádióhullám hat",
+      "view_looks": "Oszlopok: hány atom sötét a végén 1–64 pillantásnál, számítva és mérve",
+      "at": {
+        "atoms": "Száz atom lebeg egy csapdában. Mindegyik két állapotot ismer, ezek neve itt világos és sötét. Mind világosként indul. Egy rádióhullám lassan sötétbe viszi őket 256 ms alatt, ez nagyjából egy negyed másodperc.",
+        "look": "Egy pillantás itt egy lézer rövid felvillanása. A világos atom ilyenkor felfénylik, a sötét nem. A minta egy 1990-es kísérlet mintegy 5000 berilliumionnal, vagyis elektromosan töltött atommal.",
+        "guess": "Először tippeljen: közbeni pillantás nélkül a végén mind sötét. Hány lesz az, ha négyszer nézünk oda, utoljára egészen a végén?"
+      },
+      "play": {
+        "title": "Odanézni",
+        "hint": "Futtassa le egyszer az atomokat. Aztán nézzen oda gyakrabban, például 16-szor vagy 64-szer.",
+        "again": "Új sorsolás",
+        "looks": "Pillantások száma",
+        "looks_hint": "Egyenlő időközökkel, az utolsó a végén. 1 esetén közben senki sem néz oda.",
+        "turn": "Fordulás pillantás nélkül",
+        "turn_hint": "Ennyit fordít a rádióhullám a nyílon, ha közben senki sem néz oda. 180° a világostól egészen a sötétig visz, 360° oda és vissza.",
+        "kind": "Egy pillantás hossza",
+        "kinds": {
+          "instant": "semennyi",
+          "pulse": "{{length}} ms, mint 1990-ben"
+        },
+        "caption": "Nyíl felfelé: világos, lefelé: sötét. Megdőlve az atom egyszerre mindkettő, és a dőlés mutatja, milyen könnyen találja egy pillantás a másik állapotban. A szín az utolsó pillantást mutatja. A {{field}} ms itt {{seconds}} s-ig tart.",
+        "turned_tile": "Sötét a végén, átlagosan",
+        "tilt_tile": "Dőlés a következő pillantásig",
+        "chance_tile": "Váltás esélye pillantásonként",
+        "never_tile": "Sosem talált sötét, átlagosan",
+        "status": {
+          "running": "Az atomok úton vannak.",
+          "done": "Sötét a végén: {{dark}} atom a {{atoms}} közül. A modell átlagosan ennyit vár: {{share}}."
+        }
+      },
+      "scene": {
+        "looks": "Pillantás:",
+        "dark": "Sötét:"
+      },
+      "chart": {
+        "share": "A sötét esélye, %",
+        "time": "Idő, ms",
+        "caption": "Annak esélye, hogy egy atomot sötétnek találunk. Minden pillantás után eleinte csak lassan változik. Szaggatottan: pillantások nélkül. Az alsó kis vonalak a pillantások."
+      },
+      "trick_chart": {
+        "share": "Sötét a végén, %",
+        "looks": "Pillantások száma",
+        "instant": "Modell, idő nélküli pillantás",
+        "pulse": "Modell, 2,4 ms-os pillantás",
+        "observed": "Mérve 1990-ben, ±2",
+        "caption": "180°-os fordulás, világosból sötétbe. A pontokon lévő vonal a 2 százalékpontos mérési hibát mutatja."
+      },
+      "model": {
+        "intro": "Pillantás nélkül a rádióhullám egyenletesen fordítja minden atom nyilát. A nyíl az állapot képe; az atomban nincs mutató.",
+        "tilt": "Ennyire dől meg a nyíl, ha az utolsó pillantás óta t idő telt el. Négy pillantásnál ez minden alkalommal 45°.",
+        "chance": "Ekkora eséllyel találja egy pillantás a másik állapotot. Utána a nyíl megint függőleges, felfelé vagy lefelé. 45°-nál ez 15 %, feleakkora dőlésnél csak 3,8 %.",
+        "sum": "180°-os fordulásnál és sok pillantásnál az összes esély együtt körülbelül ennyi. Kétszer annyi pillantás, feleannyi váltás.",
+        "share": "Pontosan számolva ekkora a sötét atomok aránya a végén, ha egy pillantás nem vesz időt igénybe. Négy pillantásnál 37,5 %, nyolcnál 23 %, 64-nél már csak 3,7 %.",
+        "what": "Mi egy pillantás? Nem kell hozzá sem szem, sem tudat. Az 1990-es kísérletben senki sem jegyezte fel, mit adtak a közbeni pillantások. Elég, hogy az atomok fényt szórnak, és így elárulják az állapotukat. Hogy ezt miként értelmezzük, vitatott. Az eredmény nem az.",
+        "decay": "Radioaktív bomlást így valószínűleg sosem lehet érezhetően lassítani, írta Wayne Itano, az 1990-es kutatók egyike. Elvben az is egészen lassan kezdődik, de ez a kezdet túl rövid ahhoz, hogy idejében odanézzünk. 2001-ben sikerült olyan atomokkal, amelyek egy fényből készült csapdából szöktek ki.",
+        "name": "A nevet 1977-ben Baidyanath Misra és George Sudarshan adta a görög eleai Zénón után. Egyik rejtvénye mintha azt bizonyította volna, hogy nincs mozgás."
+      },
+      "computed": {
+        "system": "Az oldal pillantásról pillantásra számol. Először elfordítja a nyilakat, aztán összeadja, mekkora részt találunk sötétnek.",
+        "step": "Sötétnek találjuk azt, ami sötét volt és az maradt, és azt, ami világos volt és váltott.",
+        "atoms": "A száz nyíl sorsolás eredménye. Minden pillantásnál egy véletlen szám dönt minden atomról. Ezért tér el a megszámolt érték az átlagtól.",
+        "pulse": "Egy 1990-es pillantás 2,4 ms-ig tartott. Amíg tart, a modellben semmi sem fordul. A fénye ráadásul néhány sötét atomot visszavisz világosba, pillantásonként 0,24 %-ot. Ez egy körülbelül 1 s időállandójú lecsengés. Az oldal így 0,9 százalékpontra megközelíti a kutatók számítását. Ők a rádióhullám mért erősségét vették, az oldal az ideálisat.",
+        "left_out": "Kimaradt az elhangolt rádióhullám, a gyenge pillantás, amely keveset árul el, és az út sötétből világosba. Ezt is megmérték 1990-ben, és ott is több pillantásnál többnyire kevesebb atom ért célba."
+      },
+      "sweet": {
+        "answer": "Igen, ilyen lassú váltásnál sikerül. Egy pillantás csak világosat vagy sötétet hagy, köztük semmit. Ha a nyíl még alig dőlt meg, az atomot szinte mindig még világosnak találja. A nyíl ismét egyenesen áll, és a fordulás elölről kezdődik.",
+        "square": "A lassú kezdet dönt. Kis dőlésnél feleannyi idő csak negyedannyi esélyt ad a váltásra. Aki kétszer annyiszor néz oda, kétszer annyi esélyt ad, de mindegyik negyedakkora. Összesen a fele marad.",
+        "measured": "Az 1990-es kísérletben közbeni pillantás nélkül gyakorlatilag minden ion váltott. 16 pillantásnál még 10 %, 64-nél a szám a mérési hiba alatt maradt. Ennek egy része a pillantások hosszából adódik: 64 darab 2,4 ms-os pillantás elveszi az idő 60 %-át, amelyben a rádióhullám fordíthatna.",
+        "limit": "A több pillantás azonban nem mindig tart fel jobban. Állítsa a fordulást 360°-ra. Közbeni pillantás nélkül a végén egy atom sem sötét, négy idő nélküli pillantással átlagosan a fele az.",
+        "clock_link": "Máshol egy ilyen fordulás az időt méri:"
+      },
+      "symbols": {
+        "theta": "a nyíl dőlése",
+        "Theta": "fordulás pillantás nélkül",
+        "t": "az utolsó pillantás óta eltelt idő",
+        "T": "a rádióhullám hatásának ideje, 256 ms",
+        "p": "a váltás esélye egy pillantásnál",
+        "n": "a pillantások száma",
+        "P": "a sötét atomok aránya a végén",
+        "sk": "a sötét atomok aránya a k-adik pillantásnál",
+        "pk": "a váltás esélye a k-adik pillantásnál"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quantumzeno": {
+          "eight": {
+            "title": "Nyolc pillantás: 23,46 %",
+            "setting": "180°-os fordulás, nyolc idő nélküli pillantás.",
+            "reads": "Ekkora a sötét atomok aránya a végén.",
+            "why": "A pillantásról pillantásra végzett számítást veti össze a kutatók táblázatával, négy tizedesig."
+          },
+          "sixty_four": {
+            "title": "64 pillantás: 3,71 %",
+            "setting": "180°-os fordulás, 64 idő nélküli pillantás.",
+            "reads": "Ugyanez az arány a kísérlet legtöbb pillantásánál.",
+            "why": "Azt ellenőrzi, hogy 64 lépés után is minden stimmel-e. Egy pillantásonkénti hiba itt 64-szer jelentkezne."
+          },
+          "pulses": {
+            "title": "16 darab 2,4 ms-os pillantás: 9,5 %",
+            "setting": "180°-os fordulás, 16 pillantás, olyan hosszú, mint 1990-ben.",
+            "reads": "Ennyit számoltak a kutatók a saját kísérletükre.",
+            "why": "Az időt igénylő pillantásokat ellenőrzi. Az oldal 9,9 %-ot ad. 6 % megengedett, mert a kutatók a rádióhullám mért erősségét vették, amely legfeljebb 3 %-kal tért el az ideálistól."
+          },
+          "observed": {
+            "title": "Nyolc pillantásnál mérve: 19,4 %",
+            "setting": "180°-os fordulás, nyolc pillantás, olyan hosszú, mint 1990-ben.",
+            "reads": "Ennyi ion váltott a kísérletben.",
+            "why": "A modellt a természeten ellenőrzi. Az oldal 20,8 %-ot ad. A mérés körülbelül 2 százalékpontra pontos, ez itt az érték mintegy 10 %-a."
+          },
+          "never": {
+            "title": "64-szer világosnak találva: 96,2 %",
+            "setting": "180°-os fordulás, 64 idő nélküli pillantás.",
+            "reads": "Ennyi atomot egyetlen pillantás sem talál sötétnek.",
+            "why": "Azt ellenőrzi, hogy a végén világos nem ugyanaz, mint mindig világos. A végén 96,3 % világos, mert néhány atom vált, majd visszatér.",
+            "step": "A forrás megadja, mekkora eséllyel találunk egy atomot θ fordulás után még világosnak: cos²(θ/2). 64 pillantásnál θ minden alkalommal 180°/64. Minden pillantás újrakezd, ezért szorozni kell: 64-szer ugyanaz a tényező."
+          },
+          "full_turn": {
+            "title": "Teljes fordulat, négy pillantás: 50 %",
+            "setting": "360°-os fordulás, négy idő nélküli pillantás.",
+            "reads": "Minden pillantásnál keresztben áll a nyíl: olyan, mint a pénzfeldobás.",
+            "why": "Azt az esetet ellenőrzi, amikor éppen a pillantások okozzák a váltást. Közbeni pillantás nélkül a végén egy atom sem volna sötét.",
+            "step": "A forrás fél fordulattal, π-vel számol. Teljesnél ugyanoda 2π kerül: négy pillantásnál ez minden alkalommal negyed fordulat, és annak koszinusza nulla."
+          }
+        }
+      },
+      "symbols": {
+        "quantumzeno_P2": "a sötét atomok aránya a végén",
+        "quantumzeno_P0": "a sosem sötétnek talált atomok aránya",
+        "quantumzeno_n": "a pillantások száma"
+      }
+    }
+  }
+}

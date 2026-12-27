@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "beerfoam": {
+      "view_foam": "Un vaso de cerveza con espuma y, al lado, la altura medida de la espuma durante seis minutos y la curva de la regla elegida",
+      "view_halves": "La altura de la espuma de las tres cervezas durante seis minutos, en un eje en el que cada mitad es un paso igual de grande",
+      "at": {
+        "mug": "Cerveza recién servida en un vaso recto, con 14 a 17 cm de espuma. La espuma baja y, al cabo de un rato, la mitad ha desaparecido.",
+        "guess": "Adivine primero: ¿después del mismo tiempo ha desaparecido todo, o solo la mitad del resto? Los puntos proceden de tres cervezas que midió el físico muniqués Arnd Leike. Por ello recibió en 2002 el premio Ig Nobel de Física."
+      },
+      "play": {
+        "title": "Haga pasar la curva por los puntos",
+        "hint": "Elija una cerveza y una regla, y ajuste cuándo ha desaparecido la mitad de la espuma. Los puntos están medidos, la curva está calculada.",
+        "best": "Mejor curva",
+        "beer": "Cerveza",
+        "beer_erdinger": "Erdinger",
+        "beer_augustiner": "Augustiner",
+        "beer_budvar": "Budvar",
+        "law": "En el mismo tiempo se va",
+        "law_halves": "siempre la mitad",
+        "law_same": "siempre lo mismo",
+        "half": "La mitad se ha ido tras",
+        "half_hint": "En segundos (s). «Mejor curva» busca el valor que más se acerca a los puntos medidos.",
+        "time": "Tiempo desde el inicio",
+        "time_hint": "En segundos (s), hasta 360. Tanto duró la medición.",
+        "caption": "El vaso y el gráfico tienen la misma escala; solo la cerveza bajo la espuma está acortada. Puntos pequeños: medidos, con barra de error. El punto grande muestra la espuma del vaso. 1/2, 1/4, 1/8: lo que queda según la regla. Las burbujas son solo un dibujo. Seis minutos pasan en doce segundos.",
+        "height_tile": "Altura de la espuma",
+        "left_tile": "Queda",
+        "misfit_tile": "Desviación χ²",
+        "misfit_note": "de 8 a 18 sería bueno",
+        "tau_tile": "Vida media τ",
+        "gone_tile": "Nada queda tras",
+        "status": {
+          "now": "Tras {{time}} s, la regla deja {{height}} cm de espuma; al principio eran {{start}} cm.",
+          "best": "Esta regla no se acerca más a los puntos, y concuerda con la medición: χ² = {{misfit}}.",
+          "best_poor": "Esta regla no se acerca más a los puntos. Con χ² = {{misfit}} se desvía aun así más de lo que hacen esperar los errores de medida.",
+          "good": "La curva concuerda con la medición, aunque podría acercarse un poco más: χ² = {{misfit}}.",
+          "poor": "La curva no pasa por los puntos: χ² = {{misfit}}. Otro tiempo encaja mejor."
+        }
+      },
+      "chart": {
+        "height": "Altura de la espuma, cm",
+        "time": "Tiempo, min"
+      },
+      "sweet": {
+        "answer": "Según la mejor regla no hay un final fijo, solo un tiempo de semidesintegración, el tiempo hasta la mitad. En el experimento, a 19 °C, fue de unos 191 segundos con la Erdinger Weissbier, 116 con la Budweiser Budvar y 85 con la Augustinerbräu. A los seis minutos quedaban 5,2 de 17 cm, y de los 14 cm de las otras dos, 0,9 y 0,7.",
+        "why": "Lo que desaparece en un segundo no es una cantidad fija, sino una parte fija de lo que queda: mucha espuma pierde mucho, poca pierde poco. Si se fuera siempre lo mismo, al doble del tiempo no quedaría nada. Esa línea recta falla claramente con las tres cervezas.",
+        "caption": "En este eje cada mitad es un paso igual de grande, y la regla de las mitades se vuelve una recta. Puntos: medidos, con una barra de error que termina en el borde inferior. Rectas: la mejor regla de las mitades para cada cerveza.",
+        "end": "No va exactamente como un reloj. La espuma de la Budvar bajó de 14 a 7 cm en dos minutos y a 3,5 en los dos siguientes. Dos minutos después deberían haber sido 1,75 cm; se midieron 0,9, con un error de 0,4. El último resto se fue, pues, más bien más deprisa.",
+        "dice": "La misma regla vale para los núcleos atómicos, y para dados de los que se retiran los seises tras cada tirada. Allí se deduce de que ningún núcleo ni ningún dado envejece. Las burbujas de la espuma sí: sus paredes se adelgazan. Que la regla encaje tan bien con la cerveza está medido, no deducido:"
+      },
+      "model": {
+        "measured": "Leike llenó un vaso recto de 7,2 cm de diámetro con una botella recién abierta y leyó la altura de la espuma 15 veces en seis minutos. Los valores de la Erdinger son medias de siete ensayos; los de las otras, de cuatro cada una. Se cuenta desde el momento en que la espuma ya está bajando.",
+        "share_reads": "Cuanto más alta es la espuma, más deprisa baja: cada segundo se pierde la misma parte.",
+        "halves_reads": "De ahí sale la regla de las mitades: tras cada tiempo de semidesintegración ha desaparecido la mitad del resto. Tras la vida media τ queda el 37 %.",
+        "line": "Para comparar, la suposición más sencilla, que cada segundo desaparece la misma cantidad de espuma:",
+        "line_reads": "La altura baja por una recta. Al doble del tiempo hasta la mitad no queda nada, y así sigue.",
+        "causes": "Por qué desaparece la espuma no lo dice ninguna de las dos reglas. Entre las burbujas escurre líquido hacia abajo, las paredes se adelgazan y las burbujas se funden. Además, el gas pasa de las burbujas pequeñas a las grandes, porque en las pequeñas la presión es mayor. Ambas cosas se pueden frenar, pero no detener.",
+        "soda": "La espuma de la cerveza dura minutos porque proteínas de la malta sostienen las paredes de las burbujas: donde una pared se adelgaza, vuelve a fluir líquido. En los refrescos y el champán también hay burbujas, pero la espuma desaparece enseguida. De ellos no hay aquí ninguna medición."
+      },
+      "computed": {
+        "search": "Si una curva encaja lo dice la desviación χ². Esta página la calcula y busca, partiendo el intervalo por la mitad, el tiempo con el que es más pequeña.",
+        "misfit_reads": "La distancia de cada punto a la curva, medida con su propio error, elevada al cuadrado y sumada para los 14 puntos posteriores al inicio. Una distancia igual al error cuenta 1. Con un número ajustado cabe esperar alrededor de 13; de 8 a 18 es bueno.",
+        "results": "Con la regla de las mitades la página halla χ² = 11,1, 12,5 y 24,4 para Erdinger, Augustiner y Budvar; con la recta, 129, 86 y 161. Son los valores del propio Leike. La recta queda descartada. Con la Budvar, también la regla de las mitades va justa: una desviación así o mayor saldría por azar solo en un 3 % de los casos. Con tres cervezas, sin embargo, es más fácil que le toque a una; por eso Leike consideró la regla compatible con las tres.",
+        "pattern": "Las desviaciones tampoco están bien mezcladas. Con la Erdinger, los primeros nueve puntos tras el inicio quedan por debajo de la mejor curva y los últimos cinco por encima. En parte se debe a que todos los puntos vienen de los mismos ensayos y pueden estar juntos demasiado altos o demasiado bajos.",
+        "other": "Un grupo de Bremen, Sauerbrei, Hass y Plath, midió también espuma de cerveza en 2006 y discrepó: no sigue una función exponencial simple. Interpreta la caída como dos procesos: el líquido escurre y las burbujas se reordenan. Solo pudimos leer el resumen de su trabajo; por eso la página no dibuja su curva.",
+        "left_out": "Faltan: los primeros segundos, en los que la espuma aún sube, la forma y la limpieza del vaso, el modo de servir y la edad de la cerveza. Una sola medición a 11 °C dio para la Erdinger una vida media de 255 en vez de 276 s, con un error de 14 s. El tiempo hasta la mitad no dice nada sobre la calidad de una cerveza."
+      },
+      "symbols": {
+        "h": "altura de la espuma",
+        "t": "tiempo desde el inicio",
+        "h0": "altura al inicio, medida",
+        "half": "tiempo de semidesintegración: tras él se ha ido la mitad",
+        "tau": "vida media: tras ella queda el 37 %",
+        "chi": "desviación de la curva respecto a los puntos",
+        "mi": "altura medida del punto i",
+        "hi": "altura de la curva en el tiempo de ese punto",
+        "sigma": "error de esa medición"
+      }
+    },
+    "checks": {
+      "cases": {
+        "beerfoam": {
+          "erdinger": {
+            "title": "Erdinger: vida media de 276 s",
+            "setting": "Erdinger, siempre la mitad, la mitad se ha ido tras 191 s.",
+            "reads": "La mejor curva tiene la misma vida media que la de Leike. La mitad se ha ido, pues, tras unos 191 s.",
+            "why": "Comprueba a la vez los valores copiados, la regla y la búsqueda de la mejor curva."
+          },
+          "budvar": {
+            "title": "Budvar: vida media de 168 s",
+            "setting": "Budvar, siempre la mitad, la mitad se ha ido tras 116 s.",
+            "reads": "La página halla 167,6 s; Leike da segundos enteros.",
+            "why": "Comprueba lo mismo con una cerveza cuyos puntos encajan peor en la regla."
+          },
+          "misfit": {
+            "title": "Budvar: desviación de 24,4",
+            "setting": "Budvar, siempre la mitad, la mitad se ha ido tras 116 s.",
+            "reads": "Más pequeña no puede ser la desviación. Cabría esperar alrededor de 13.",
+            "why": "Comprueba la suma de los 14 puntos con sus errores."
+          },
+          "straight": {
+            "title": "Erdinger: la recta no pasa por los puntos",
+            "setting": "Erdinger, siempre lo mismo, la mitad se ha ido tras 207 s.",
+            "reads": "Incluso la mejor recta tiene una desviación de 129, unas diez veces lo esperado.",
+            "why": "Comprueba la segunda regla, incluido el lugar en que ya no queda espuma."
+          },
+          "six_minutes": {
+            "title": "Erdinger a los seis minutos: 4,6 cm",
+            "setting": "Erdinger, siempre la mitad, la mitad se ha ido tras 191 s, tiempo 360 s.",
+            "reads": "Según la regla quedan 4,60 cm. Se midieron 5,2 cm, con un error de 0,5.",
+            "why": "Comprueba que la regla de las mitades es la misma que la fórmula de Leike con la función exponencial.",
+            "step": "En la fórmula de Leike se pone τ = 191 s / ln 2 = 275,6 s: 17 cm · e elevado a −(360 / 275,6) = 4,60 cm."
+          },
+          "line_height": {
+            "title": "Budvar sobre la recta: 3,5 cm tras 200 s",
+            "setting": "Budvar, siempre lo mismo, la mitad se ha ido tras 133 s, tiempo 200 s.",
+            "reads": "Según la recta quedan 3,47 cm.",
+            "why": "Comprueba la recta en un punto que no es la mitad.",
+            "step": "Tras 2 · 133 = 266 s no queda nada, así que cada segundo se van 14 / 266 = 0,0526 cm. En 200 s son 10,53 cm, y quedan 3,47 cm."
+          }
+        }
+      },
+      "symbols": {
+        "beerfoam_h": "altura de la espuma",
+        "beerfoam_t": "tiempo desde el inicio",
+        "beerfoam_h0": "altura al inicio, medida",
+        "beerfoam_half": "tiempo de semidesintegración: tras él se ha ido la mitad",
+        "beerfoam_tau": "vida media: tras ella queda el 37 %",
+        "beerfoam_chi": "desviación de la curva respecto a los puntos",
+        "beerfoam_mi": "altura medida del punto i",
+        "beerfoam_hi": "altura de la curva en el tiempo de ese punto",
+        "beerfoam_sigma": "error de esa medición"
+      }
+    }
+  }
+}

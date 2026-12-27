@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "tyrepressure": {
+      "at": {
+        "glass": "Une voiture est posée sur un sol en verre, et vous la regardez d’en dessous. De chacun des quatre pneus, seule une petite surface touche le verre.",
+        "set": "Dégonflez les pneus : les empreintes grandissent. Chargez la voiture : elles grandissent aussi. Ou posez un vélo sur le verre."
+      },
+      "view_under": {
+        "car": "Une voiture vue d’en dessous avec les quatre empreintes qui la portent",
+        "bike": "Un vélo vu d’en dessous avec les deux empreintes qui le portent"
+      },
+      "view_patch": "L’empreinte sous un pneu, avec une carte postale en pointillé par-dessus",
+      "view_squares": "Cinq carrés : la surface de sol qui porte un kilogramme dans chaque cas",
+      "view_chart": "L’empreinte du pneu selon la pression de l’air : la règle en ligne, un pneu mesuré en points",
+      "play": {
+        "title": "Dégonflez les pneus",
+        "hint": "Réduisez la pression de moitié et comparez l’empreinte à la carte postale. Ajoutez ensuite de la charge.",
+        "halve": "Pression de moitié",
+        "more": "Charger un quart de plus",
+        "caption": "Vu d’en dessous. Véhicule, pneus et empreintes sont dessinés à la même échelle. En couleur, ce qui touche le sol.",
+        "patch_caption": "L’empreinte sous un seul pneu. Pour la voiture, elle garde 15 cm de large sur le dessin, seule sa longueur change. Les rainures de la bande de roulement manquent.",
+        "kind": "Ce qui est posé sur le verre",
+        "kind_car": "Voiture",
+        "kind_bike": "Vélo",
+        "bar": "Pression des pneus",
+        "bar_hint": "Ce qu’indique le manomètre : de combien la pression dans le pneu dépasse celle de l’air extérieur. 1 bar pousse avec 10 N sur chaque centimètre carré.",
+        "mass_car": "Voiture avec sa charge",
+        "mass_bike": "Vélo avec cycliste",
+        "mass_hint": "Tout ce qui pèse sur les roues. Ici, chaque roue porte autant.",
+        "patch": "Empreinte d’un pneu",
+        "total": "Toutes les empreintes ensemble",
+        "load_n": "Poids sur une roue",
+        "long": "Longueur de l’empreinte dessinée",
+        "wide": "Largeur de l’empreinte dessinée",
+        "shoes": "Pression sur le sol, divisée par celle de chaussures plates",
+        "status": {
+          "car": "Selon la règle, chacun des quatre pneus repose sur {{area}}, soit {{cards}} fois la surface d’une carte postale. Il presse le sol avec {{bar}}, autant que son air.",
+          "bike": "Selon la règle, chacun des deux pneus repose sur {{area}}, soit {{cards}} fois la surface d’une carte postale. Il presse le sol avec {{bar}}, autant que son air."
+        }
+      },
+      "scene": {
+        "together": "Toutes les empreintes ensemble : {{area}}",
+        "one": "{{area}}, {{cards}} fois une carte postale",
+        "card": "En pointillé : une carte postale, 10,5 cm × 14,8 cm"
+      },
+      "ground": {
+        "snowshoes": "En raquettes à neige",
+        "shoes": "En chaussures plates",
+        "horse": "Cheval",
+        "racer": "Vélo de course",
+        "yours": "Votre véhicule ci-dessus"
+      },
+      "chart": {
+        "patch": "Empreinte (%)",
+        "bar": "Pression du pneu (bar)",
+        "caption": "Ligne : la règle. Points : un pneu réel, lus sur une figure de Selig et d’autres (2012). Les deux sont fixés à 100 % à 2 bar. Le texte de l’article décrit l’évolution à l’envers ; nous suivons la figure."
+      },
+      "model": {
+        "intro": "Imaginez le pneu comme un sac mou rempli d’air. Là où il est à plat sur la route, l’air le presse de l’intérieur et la route de l’extérieur, aussi fort. L’empreinte grandit jusqu’à porter le poids qui pèse sur la roue.",
+        "patch": "L’empreinte d’un pneu est le poids du véhicule divisé par le nombre de roues et par la pression du pneu. Moitié moins de pression : empreinte double. Deux fois plus de poids : de même.",
+        "over": "Seule compte la surpression qu’indique le manomètre. L’air extérieur presse le pneu de tous côtés et s’annule.",
+        "ground_intro": "Lue dans l’autre sens, la règle dit ce que ressent le sol :",
+        "ground": "La pression sur le sol est celle du pneu, quel que soit le poids du véhicule. Plus de charge agrandit l’empreinte, pas la pression.",
+        "sand": "C’est pourquoi une grande surface aide sur le sable et la neige. Sur un tout-terrain, on l’a mesuré à l’encre : de 2,8 à 1,0 bar, l’empreinte est passée de 19 à 33 cm de long, sa largeur n’a pas changé. C’est 1,7 fois la surface ; la règle promet 2,7 fois. La pression à laquelle rouler figure dans le manuel du véhicule, pas ici."
+      },
+      "computed": {
+        "intro": "La règle ne donne que la taille de l’empreinte. Sa forme est choisie pour le dessin.",
+        "car": "Pour la voiture, c’est un rectangle de 15 cm de large. Sa longueur est la surface divisée par cette largeur.",
+        "bike": "Pour le vélo, c’est une ellipse 6,7 fois plus longue que large. C’est la moyenne d’empreintes à l’encre de pneus de vélo.",
+        "real": "Un vrai pneu n’est pas un sac mou. Ses flancs sont rigides et portent une part, et la pression en dessous n’est pas partout la même. En moyenne, elle peut être supérieure ou inférieure à celle de l’air.",
+        "focus": "Sur une voiture, on a relevé l’empreinte du même pneu à dix pressions différentes. À 1 bar, elle valait un peu plus d’une fois et demie celle à 2 bar, pas le double. À 0,5 bar, presque le double et non le quadruple. Entre 1,8 et 2,2 bar, elle n’a pas changé du tout.",
+        "near": "À la pression habituelle, la règle tombe à peu près juste. Trois pneus d’été pour voiture, sous 440 kg et à 2,2 bar, reposaient sur 214 à 232 cm², rainures comprises ; la règle donne 196 cm². Un pneu de vélo, sous 31 kg et à 6,9 bar, reposait sur 4,6 cm² au lieu de 4,4. Ce n’est qu’une empreinte : sur l’ensemble de ses pneus de vélo, le même chercheur a trouvé l’empreinte plutôt plus petite que selon la règle.",
+        "left_out": "Sont laissés de côté : les flancs rigides, les rainures, les essieux inégalement chargés, les freinages et les virages, un pneu chaud et un sol qui cède."
+      },
+      "sweet": {
+        "answer": "À peu près la taille d’une carte postale. Selon la règle, la voiture du départ repose sur quatre empreintes de 149 cm² chacune. Ensemble, cela fait 597 cm², un peu moins qu’une feuille A4.",
+        "load": "L’astuce : le pneu ne répond pas par plus de pression, mais par plus de surface. Si l’on charge, il s’écrase un peu et pose plus de gomme sur la route. Dans ce modèle, le sol ne ressent jamais que la pression du pneu.",
+        "caption": "Voici la surface de sol qui porte un kilogramme. Plus le carré est petit, plus la pression est forte. Les quatre du haut viennent de valeurs approximatives de Wikipédia, celui du bas de la pression que vous avez réglée.",
+        "bike": "Ce n’est donc pas le véhicule le plus lourd qui presse le plus fort le sol. Le vélo de cette page pèse 85 kg avec cycliste et repose, à 6 bar, sur deux empreintes de 6,95 cm² chacune. Il presse 2,6 fois plus fort que la voiture du départ. Une personne en chaussures plates presse 13,5 fois moins que cette voiture.",
+        "scale": "Lus à l’envers, un manomètre et une règle graduée deviennent une balance : la pression multipliée par toutes les empreintes est le poids. Elle n’est pas exacte. Avec les trois pneus d’été mesurés, une voiture paraîtrait de 9 à 19 % trop lourde.",
+        "press": "Comment la même pression soulève une voiture sur un large piston, on le voit ici :"
+      },
+      "symbols": {
+        "A": "la surface de l’empreinte d’un pneu",
+        "m": "la masse du véhicule avec sa charge",
+        "g": "l’accélération de la pesanteur",
+        "n": "le nombre de roues",
+        "p": "la surpression dans le pneu",
+        "pB": "la pression du pneu sur le sol",
+        "F": "le poids sur une roue",
+        "l": "la longueur de l’empreinte dans le sens de la marche",
+        "b": "la largeur de l’empreinte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tyrepressure": {
+          "inch": {
+            "title": "100 livres à 100 psi : un pouce carré",
+            "setting": "Vélo de 200 livres, soit 90,7 kg, sur des pneus à 100 psi, soit 6,9 bar.",
+            "reads": "La surface de l’empreinte d’un pneu.",
+            "why": "Vérifie la règle elle-même et la conversion des unités. En livres et en pouces, elle se calcule de tête."
+          },
+          "light": {
+            "title": "Un vélo léger à 3,5 bar : 2,7 cm²",
+            "setting": "Vélo sans cycliste, 19,2 kg, pneus à 3,5 bar.",
+            "reads": "La surface de l’empreinte d’un pneu.",
+            "why": "Vérifie la règle sur un exemple chiffré d’une thèse. Elle donne environ 270 mm² ; la page trouve 269."
+          },
+          "print": {
+            "title": "Un pneu de vélo mesuré : 4,62 cm²",
+            "setting": "31 kg sur chaque roue, donc 62 kg en tout, pneus à 6,9 bar.",
+            "reads": "La surface de l’empreinte d’un pneu.",
+            "why": "Compare la règle à une empreinte à l’encre sur une plaque plane. La règle donne 4,41 cm² ; le vrai pneu reposait sur 5 % de plus. Sur l’ensemble de ses pneus, le chercheur a pourtant trouvé l’empreinte plutôt plus petite que selon la règle."
+          },
+          "summer": {
+            "title": "Trois pneus de voiture mesurés : 223 cm² en moyenne",
+            "setting": "970 livres, soit 440 kg, sur chaque roue, 1760 kg en tout, pneus à 32 psi, soit 2,2 bar.",
+            "reads": "La surface de l’empreinte d’un pneu.",
+            "why": "Montre de combien la règle se trompe pour des pneus de voiture : elle donne 196 cm², soit 12 % de moins. On a mesuré la gomme et les rainures ; le pneu était incliné de 2 degrés."
+          },
+          "postcard": {
+            "title": "Quatre cartes postales à 2,3 bar : 1458 kg",
+            "setting": "Voiture de 1458 kg sur des pneus à 2,3 bar.",
+            "reads": "L’empreinte d’un pneu divisée par la surface d’une carte postale.",
+            "why": "Vérifie le titre de cette page.",
+            "step": "Une carte postale mesure 10,5 cm sur 14,8 cm, soit 155,4 cm². À 2,3 bar, chaque centimètre carré porte 23 N, donc la carte entière 3574 N. Quatre cartes portent 14 297 N, et c’est le poids de 1458 kg."
+          }
+        }
+      },
+      "symbols": {
+        "tyrepressure_A": "la surface de l’empreinte d’un pneu",
+        "tyrepressure_m": "la masse du véhicule avec sa charge",
+        "tyrepressure_g": "l’accélération de la pesanteur",
+        "tyrepressure_p": "la surpression dans le pneu",
+        "tyrepressure_F": "le poids sur une roue",
+        "tyrepressure_a": "le petit côté de la carte postale",
+        "tyrepressure_b": "le grand côté de la carte postale"
+      }
+    }
+  }
+}

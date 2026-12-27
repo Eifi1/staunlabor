@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "origami": {
+      "at": {
+        "map": "An A3 map is folded into a small packet. One set of creases runs straight through, the other zigzags across it.",
+        "play": "You pull at two opposite corners, and the whole map opens. Then you set the cross creases at right angles, as on a common map, and compare."
+      },
+      "view_sheet": "The folded map in space, two corners with arrows, the open map dashed",
+      "view_packet": "The closed packet from the front, in front of the open map",
+      "view_chart": "Share of the length that is open against the share of the width, for three crease angles",
+      "play": {
+        "title": "Pull the map open",
+        "hint": "Pull the map open and shut again. Then set the cross creases at right angles and try once more.",
+        "open": "Pull open",
+        "close": "Fold up",
+        "stop": "Stop",
+        "caption": "Dashed is the open map at the same scale. Its short edges follow the zigzag of the creases here.",
+        "packet_caption": "Wholly folded, from the front. Slanted creases shift each column a little past the one before; right-angled ones do not.",
+        "kind": "Cross creases",
+        "slanted": "Slanted",
+        "right": "Right-angled",
+        "pull": "Pulled open",
+        "pull_hint": "Zero is wholly folded, 100 wholly flat. It measures the mean of the angles at the two kinds of crease.",
+        "slant": "Angle of the creases",
+        "slant_hint": "The angle between the straight creases and the zigzag. At 90 degrees the zigzag becomes a straight line.",
+        "columns": "Columns",
+        "columns_hint": "Panels along the map’s length, parted by the cross creases.",
+        "strips": "Strips",
+        "strips_hint": "Panels across the map’s width, parted by the straight creases.",
+        "sheet": "Thickness of the sheet",
+        "sheet_hint": "It counts only for the height of the stack. The folding is reckoned without thickness.",
+        "strip_angle": "Angle at the straight creases",
+        "column_angle": "Angle at the cross creases",
+        "smaller": "Area: map to packet",
+        "layers": "Panels in the stack",
+        "stack": "Stack at most",
+        "status": {
+          "closed": "Folded up: a packet of {{long}} × {{high}} mm.",
+          "open": "Open: the whole map lies flat.",
+          "both": "Both open in one pull: the width by {{width}}%, the length by {{length}}%.",
+          "first": "First the width: it is {{width}}% open. The length stays shut.",
+          "between": "The width is open, the length still wholly shut. Now it takes a second pull.",
+          "second": "Then the length, with a second pull: it is {{length}}% open."
+        }
+      },
+      "scene": {
+        "size": "{{long}} mm long, {{wide}} mm wide, {{high}} mm high",
+        "open": "Open map",
+        "packet": "Packet: {{long}} × {{high}} mm"
+      },
+      "chart": {
+        "length": "Length open (%)",
+        "width": "Width open (%)"
+      },
+      "model": {
+        "intro": "Each panel of the map is a parallelogram that stays flat; only the creases are hinges. Four creases meet at every inner corner. If the cross creases stand at a slant, none can move alone: the angle at the straight creases fixes the one at the cross creases.",
+        "link": "As one crease opens, so does the other. Both are wholly shut together and wholly flat together.",
+        "right": "At 90 degrees the cosine is naught. Then the cross creases stay shut as long as the straight ones do not lie wholly flat. Only afterwards can they be opened, in a motion of their own. That is the common map.",
+        "shares": "From the angle at the straight creases follows how far a panel still reaches: across and along, each as a share of its side.",
+        "widening": "Whoever pulls at the length makes the map wider too, not narrower like a rubber band. The number says by how many per cent when the length grows by one per cent.",
+        "widening_now": "At your setting one per cent more length brings {{share}} per cent more width. The zigzag edge is not counted in.",
+        "widening_none": "At your setting this number has no value: the map is wholly shut, or its creases stand at right angles.",
+        "packet": "Wholly shut, each column lies a little shifted on the one before. Together that makes the map’s length times the cosine, however many columns it is parted into.",
+        "cost": "At 84 degrees that is 44 mm. The packet measures 104 by 60 mm, and the map is 20 times as large as the packet. Folded at right angles it would be 59 by 60 mm, and 35 times."
+      },
+      "computed": {
+        "intro": "Nothing is worked out step by step: a single number, the pull, fixes the whole shape. This page takes the mean of the two angles for it, as a share of 180 degrees. Both angles follow from it at once.",
+        "pull": "Half the sum of the angles gives half their difference. This holds at 90 degrees too, where the formulas for the shares fail once the straight creases are flat.",
+        "rigid": "The formulas for the lengths are by Wei and others. They hold for stiff panels on frictionless hinges. A real map bends, its creases spring back, and paper allows more than this model does.",
+        "left_out": "Left out are the thickness while folding, the force of the pull and the straight-cut edges of a real map. At right angles this page opens all strips together; in reality each straight crease could be moved by itself there."
+      },
+      "sweet": {
+        "answer": "One sets the cross creases at a slant. Then all creases hang together, and one pull at two ends opens the whole. A few degrees off the right angle are enough for that.",
+        "caption": "Each line is the way from shut (bottom left) to open (top right). At 90 degrees it goes round the corner: first the width, then the length. The dot is your map, the fine line its way.",
+        "cost": "The slant has its price: the packet gets longer. A map of 15 by 15 panels is only 70 times as large as its packet at 84 degrees, 129 times at 88 and 225 times at right angles. The finer one folds, the nearer the angle should be to 90 degrees. Only it must not get there.",
+        "history": "Koryo Miura and Masamori Sakamaki worked on packing large, flat things for space and showed the fold on a map. New Scientist reported on it in 1980 and gave about 84 degrees for the map. In 1995 the Japanese satellite Space Flyer Unit was launched with a triangular membrane folded this way.",
+        "lightsail": "What drives a sail in space is shown by another exhibit:"
+      },
+      "symbols": {
+        "alpha": "the angle between a straight crease and the zigzag",
+        "theta": "the angle between two panels at a straight crease",
+        "beta": "the angle between two panels at a cross crease",
+        "xi": "how far a panel reaches across, as a share of its slanted side",
+        "zeta": "how far a panel reaches along, as a share of its side",
+        "b": "a panel’s side on the zigzag",
+        "q": "growth of the width for each per cent of length, in per cent",
+        "L": "the open map’s length along the straight creases",
+        "l": "the closed packet’s length"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "origami_alpha": "the angle between a straight crease and the zigzag",
+        "origami_theta": "the angle between two panels at a straight crease",
+        "origami_beta": "the angle between two panels at a cross crease",
+        "origami_xi": "how far a panel reaches across, as a share of its slanted side",
+        "origami_zeta": "how far a panel reaches along, as a share of its side",
+        "origami_b": "a panel’s side on the zigzag",
+        "origami_q": "growth of the width for each per cent of length, in per cent",
+        "origami_L": "the open map’s length along the straight creases",
+        "origami_a": "a panel’s side on a straight crease",
+        "origami_h": "the map’s height above the table",
+        "origami_W": "the open map’s width",
+        "origami_n": "how many times as large as its packet the map is"
+      },
+      "cases": {
+        "origami": {
+          "angle": {
+            "setting": "Creases at 60 degrees, 7 columns and 5 strips, half pulled open.",
+            "title": "Half open: 109.5 degrees",
+            "reads": "The angle at the straight creases.",
+            "why": "Checks that both kinds of crease move together.",
+            "step": "From the source’s first and second formulas it follows that the tangent of one half angle is that of the other times the cosine of the slant. Half pulled open means here: the half angles add up to 90 degrees. Then the product of their tangents is one. At 60 degrees the cosine is one half, so the tangent at the straight creases is the root of 2."
+          },
+          "length": {
+            "setting": "Creases at 60 degrees, 7 columns and 5 strips, half pulled open.",
+            "title": "Half open: 0.707 of the length",
+            "reads": "The share of the length that is open.",
+            "why": "Checks the length by the source’s formula, which takes only the angle at the straight creases."
+          },
+          "height": {
+            "setting": "Creases at 60 degrees, 7 columns and 5 strips, half pulled open.",
+            "title": "Half open: 42.4 mm high",
+            "reads": "The height of the folded map.",
+            "why": "Checks that the panels keep their size: what is missing in length stands in the height."
+          },
+          "widening": {
+            "setting": "Creases at 60 degrees, 7 columns and 5 strips, half pulled open.",
+            "title": "Half open: a per cent for a per cent",
+            "reads": "Growth of the width for each per cent of length.",
+            "why": "Checks that the map gets wider when pulled, not narrower. The source calls the same number with the opposite sign Poisson’s ratio."
+          },
+          "closed": {
+            "setting": "Creases at 84 degrees, 7 columns and 5 strips, wholly folded.",
+            "title": "Wholly shut: still 0.105 of the length",
+            "reads": "The share of the length that is open.",
+            "why": "Checks the end of the motion: slanted creases cannot be folded wholly onto one column."
+          },
+          "smaller": {
+            "setting": "Creases at 84 degrees, 7 columns and 5 strips, wholly folded.",
+            "title": "Wholly shut: map to packet 20 to 1",
+            "reads": "The map’s area divided by the packet’s.",
+            "why": "Checks what the slanted fold costs in room. At right angles it would be exactly 35.",
+            "step": "Shut, each column reaches further by its side times the cosine, by the source. Seven columns make 43.9 mm, and one slanted side of 59.7 mm comes on top. The packet is one side times the sine high, 59.7 mm. The map’s area, 420 by 297 mm, is divided by this rectangle."
+          }
+        }
+      }
+    }
+  }
+}

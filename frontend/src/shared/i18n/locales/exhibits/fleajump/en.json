@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "fleajump": {
+      "names": {
+        "spring": "with a spring",
+        "muscle": "muscles only"
+      },
+      "view_flight": "The flights of two fleas, one with a spring, one with muscles only",
+      "view_push": "Two fleas pushing off, enlarged, from the side",
+      "view_chart": "The take-off speed plotted over the length of the push",
+      "chart": {
+        "speed": "Take-off speed in m/s",
+        "push": "Length of the push in mm"
+      },
+      "at": {
+        "two": "Two fleas with the same legs and the same muscles have a jumping match. Both push off the ground over less than a millimetre, then their legs are straight.",
+        "guess": "One jumps with muscle alone. The other first lets its muscles load a spring, without haste, and then sets it off. Which gets further, and by how much?"
+      },
+      "play": {
+        "title": "Two fleas jump",
+        "hint": "First guess which one gets further, then start. After that, lengthen the push until the flea without a spring keeps up.",
+        "caption": "Both jumps to the same scale, in slow motion. The fleas are drawn far too large.",
+        "push_caption": "The push-off, slowed down far more still and drawn straight up here. The dot in the flea shows how much work the spring holds. Below stands how long the push took.",
+        "chart_caption": "Level: the speed with the spring. Rising: the most that muscles alone can do. At the ring they are equally fast. The dots show your setting.",
+        "push": "Length of the push",
+        "push_hint": "How far the body moves while the feet touch the ground. 0.91 mm follows from 1.3 m/s and 1.4 ms, measured on hedgehog fleas.",
+        "speed": "Take-off speed with the spring",
+        "speed_hint": "Hedgehog fleas take off at 1.3 m/s on average; 0.9 to 1.85 m/s were measured.",
+        "load": "Time to load the spring",
+        "load_hint": "How long a flea takes for this we did not find. 100 ms is assumed.",
+        "muscle": "Greatest power of the muscles",
+        "muscle_hint": "For each kilogram of muscle. The maxima measured in different animals range from 100 to 500 W/kg.",
+        "share": "Share of the body that is jumping muscle",
+        "share_hint": "15 % is an estimate for praying mantises. For fleas we found no value.",
+        "angle": "Angle of the take-off",
+        "angle_hint": "Measured from the ground. For hedgehog fleas it is 39° on average; at 90° the jump goes straight up.",
+        "mass": "Mass of the flea",
+        "mass_hint": "Here it only matters for the air, which slows a light flea more. Heavier fleas have the same shape in the model.",
+        "air": "With air",
+        "air_hint": "Switched off, both fly as in a vacuum.",
+        "push_tile": "Duration of the push with the spring",
+        "direct_tile": "Muscle power needed for this speed without a spring",
+        "load_tile": "Muscle power needed to load the spring",
+        "alone_tile": "Top speed with muscles only",
+        "range_tile": "Distance with the spring",
+        "range_alone_tile": "Distance with muscles only",
+        "height_tile": "Height with the spring",
+        "height_alone_tile": "Height with muscles only",
+        "lengths_note": "{{lengths}} body lengths",
+        "left_note": "{{share}} % of the height without air",
+        "status": {
+          "before": "The same legs, the same muscles, but only one has a spring. Which gets further?",
+          "load": "The muscles load the spring; the other flea waits.",
+          "push": "Both push off the ground.",
+          "flight": "Both have taken off.",
+          "with": "{{spring}} m/s with the spring, at most {{muscle}} m/s with muscles only: the push is too short for the muscles.",
+          "without": "No spring is needed here: muscles alone manage up to {{muscle}} m/s, the spring gives {{spring}} m/s.",
+          "short": "The spring is not loaded enough in {{load}} ms: that would take {{need}} W/kg, and the muscles give {{most}} W/kg at most. The jump shown with the spring cannot be done this way."
+        }
+      },
+      "sweet": {
+        "answer": "It takes its time before setting off. The push lasts only 1.4 ms. If the muscles had to do all the work in that time, they would need some 4000 W/kg in this model, eight times the most they give. If they load a spring for 100 ms beforehand, 56 W/kg is enough. The spring then hands the work back some seventy times as fast.",
+        "energy": "The muscles are not short of work, only of time. A study of 1967 found for the rabbit flea: a jump takes 0.225 µJ, and the two jumping muscles together can deliver 0.39 µJ. The spring is a pad of resilin, a rubbery protein, one on each side. The two together could store 0.8 µJ.",
+        "lengths": "It is often said that fleas jump two hundred times their own length. For the hedgehog fleas measured, this model gives less: 14.0 cm or 78 body lengths at the average speed, 136 at the highest, 1.85 m/s. Without air that would be 190.",
+        "bow": "People do the same with bow and arrow, drawing slowly and letting go fast:"
+      },
+      "model": {
+        "intro": "A jumper only gets faster while it pushes off. After that, gravity and air slow it down. For a flea that way is shorter than a millimetre. The model assumes that the spring pushes equally hard all the way.",
+        "time": "With an even push the average speed is half the final one. With the starting values the push lasts 1.4 ms, and the flea is accelerated some 95 times as strongly as in free fall.",
+        "power": "The work of the jump, spread over the jumping muscles and over the time they have for it. The shorter the time, the greater the power needed. In 1.4 ms it would be some 4000 W/kg with the starting values.",
+        "load": "The same formula holds for loading the spring. There the time is much longer, and the power falls by the same factor. That nothing is lost in loading and release is an assumption.",
+        "alone": "And without a spring? The model lets the muscles give their greatest power from the first moment. That is generous, since from standstill it would take a force without limit.",
+        "cube_root": "This is the most that muscles alone can reach. With the starting values it is 0.59 m/s, 45 % of the speed with the spring. The cube root makes it slow going: for twice the speed the push must be eight times as long.",
+        "enough": "From this length of push on, the muscles no longer need a spring. With the starting values it is 9.8 mm. Long legs give muscles time.",
+        "real": "How much power a flea’s muscle gives is assumed here, not measured. It changes the result little: even with 1200 W/kg, a top value for vertebrates, it would be only 0.79 m/s. In a real flea the spring does not push evenly; the acceleration swells and fades again. The force reaches the feet through the legs, which act as levers.",
+        "scaling_link": "That size decides how a body is built is also shown by this exhibit:"
+      },
+      "computed": {
+        "push": "Push and loading are given by the formulas in the mathematical background; they need no time steps. The flight is worked out step by step, 200 steps a jump, with the method of Runge and Kutta.",
+        "flight": "This is how the velocity changes in flight: gravity pulls down, and the air slows the flea with the square of its speed, always against the direction of flight.",
+        "drag": "How strongly the air slows comes from an experiment of 1979 that shot fleas straight up with a spring gun: at a speed that would do for 1 m without air, a flea of 0.4 mg rose only about 0.4 m. With the starting values the air takes 17 % of the distance and 10 % of the height in this model.",
+        "sources": "The speed, time, angle, mass and length at the start are averages of hedgehog fleas, from a study of 2011, measured on high-speed images. Of the studies of 1967 and 1979 we read only the summaries.",
+        "left_out": "Left out are: the weight during the push (for the flea without a spring at most 5 % of the work with the starting values), losses in spring and legs, tumbling in flight, wind and the landing."
+      },
+      "symbols": {
+        "t": "time the push takes",
+        "s": "length of the push",
+        "v": "take-off speed",
+        "p": "power needed for each kilogram of jumping muscle",
+        "phi": "share of the body’s mass that is jumping muscle",
+        "vM": "top speed with muscles only",
+        "P": "greatest power of a kilogram of muscle",
+        "g": "acceleration of free fall",
+        "k": "drag of the air, depending on mass and shape",
+        "t_any": "time available: that of the push or of the loading",
+        "s_enough": "length of push from which no spring is needed",
+        "u": "velocity in flight, with its direction",
+        "t_flight": "time since take-off"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fleajump_t": "time the push takes",
+        "fleajump_s": "length of the push",
+        "fleajump_v": "take-off speed",
+        "fleajump_p": "power needed for each kilogram of jumping muscle",
+        "fleajump_phi": "share of the body’s mass that is jumping muscle",
+        "fleajump_vM": "top speed with muscles only",
+        "fleajump_P": "greatest power of a kilogram of muscle",
+        "fleajump_g": "acceleration of free fall",
+        "fleajump_k": "drag of the air, depending on mass and shape",
+        "fleajump_R": "length of the jump without air",
+        "fleajump_theta": "angle of the take-off",
+        "fleajump_eta": "share of the height that the air leaves",
+        "fleajump_h": "height of the jump in air"
+      },
+      "cases": {
+        "fleajump": {
+          "push_time": {
+            "title": "The rabbit flea’s push: 0.75 ms",
+            "setting": "The push is 0.37 mm long, the speed at its end 1 m/s.",
+            "reads": "With an even push the average speed is half the final one.",
+            "why": "Checks how long the push lasts. The source gives 0.5 mm in 1.0 ms, which makes 1 m/s, and 0.37 mm in 0.75 ms. At 1 m/s, 0.37 mm takes 0.74 ms: the source rounded."
+          },
+          "range": {
+            "title": "The hedgehog flea’s average jump: 169 mm",
+            "setting": "1.3 m/s at 39°, without air.",
+            "reads": "The length of a parabola on level ground.",
+            "why": "Checks the flight without air. The source, too, worked this distance out rather than measuring it, and left out the air. By hand: 1.3² · sin 78° / 9.81 = 0.169 m."
+          },
+          "air_left": {
+            "title": "The air leaves 0.8 of the height",
+            "setting": "Straight up at 1.55 m/s, a flea of 0.4 mg.",
+            "reads": "The height in air, divided by the height without air.",
+            "why": "Checks the drag of the air for a jump of about 0.1 m. It was set by another sentence of the same source, the one on 0.4 m instead of 1 m. Without air it would be 0.122 m here; with air 0.81 of that remains."
+          },
+          "straight_up": {
+            "title": "Straight up: 0.0757 m",
+            "setting": "The page’s flea, 1.3 m/s, 90°, with air.",
+            "reads": "If the jump goes exactly straight up, there is a closed formula for the height.",
+            "why": "Checks the 200 steps of the flight. The page finds the same height without using the formula."
+          },
+          "mantis": {
+            "title": "Jumping without a spring: the praying mantis",
+            "setting": "68 W/kg, 15 % jumping muscle, a push of 9.1 mm: the youngest animals of the study.",
+            "reads": "The cube root of three times muscle share, power and distance.",
+            "why": "Checks that our arithmetic agrees with the study’s, on animals that jump without a spring. It does not confirm the model: power and distance were themselves worked out from the measured 0.66 m/s in 20.7 ms, the distance with the model. The result is 0.653 m/s, since the values are means over several animals."
+          },
+          "power": {
+            "title": "What the push would ask of the muscles: 4024 W/kg",
+            "setting": "The page’s start: 1.3 m/s after 1.4 ms, 15 % jumping muscle.",
+            "reads": "The energy of motion for each kilogram of flea, divided by the time and by the share of muscle.",
+            "why": "Checks the figure this page is about. By hand: 0.845 J/kg in 1.4 ms, on 15 % of the mass, makes 4024 W/kg. Muscles give 100 to 500 W/kg at most.",
+            "step": "The speed and time were measured on hedgehog fleas. The share of muscle comes from mantises. The power follows from these as work over time."
+          }
+        }
+      }
+    }
+  }
+}

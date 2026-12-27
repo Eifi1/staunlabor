@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "blockchain": {
+      "view_chain": "Cinque blocchi uno sotto l’altro, ognuno cita l’impronta del blocco precedente",
+      "view_race": "Quanto è probabile che il falsario raggiunga ancora gli altri, secondo il numero dei loro blocchi",
+      "at": {
+        "book": "Un libro di cassa con cinque voci, ognuna in un blocco proprio. Da tutto il contenuto di un blocco si calcola un lungo numero, la sua impronta. Il blocco successivo cita quel numero. Così ogni blocco è legato al precedente: questa è una blockchain, una catena di blocchi.",
+        "here": "Falsifichi una vecchia voce: l’importo riceve uno zero in più. Poi lasci che il falsario ripari la catena e osservi dove va la crepa."
+      },
+      "play": {
+        "title": "Falsificare e riparare",
+        "hint": "Scelga la voce da falsificare. Una volta partito, il falsario rifà un blocco dopo l’altro; «Ripara blocco» rifà subito il prossimo. Tornare all’inizio annulla la falsificazione.",
+        "step": "Ripara blocco",
+        "altered": "Voce falsificata",
+        "none": "nessuna",
+        "caption": "In basso a sinistra di ogni blocco c’è l’impronta che cita del blocco precedente, in basso a destra la propria, ogni volta i primi 8 di 64 caratteri. Tratteggiato è ciò che non combacia più.",
+        "bits": "Zeri richiesti",
+        "bits_hint": "Un’impronta deve cominciare con tanti bit a zero, altrimenti il blocco non vale. Ognuno in più raddoppia il lavoro.",
+        "share": "Potenza del falsario",
+        "share_hint": "La sua parte della potenza di calcolo di tutti quelli che lavorano alla catena.",
+        "behind": "Blocchi degli altri",
+        "behind_hint": "Quanti blocchi hanno trovato gli altri da quando lui ha cominciato una catena propria.",
+        "tries_mean": "tentativi per blocco, in media",
+        "to_remake": "blocchi che deve rifare",
+        "spent": "i suoi tentativi finora",
+        "tries_forged": "i suoi tentativi finché tutto combacia",
+        "bits_turned": "cambiati nel blocco falsificato, su {{all}}",
+        "status": {
+          "whole": "Tutto combacia: ogni blocco cita l’impronta del blocco precedente.",
+          "idle": "Il blocco {{block}} non corrisponde più al suo contenuto: la nuova impronta non comincia con abbastanza zeri.",
+          "crack": "La crepa è prima del blocco {{block}}: cita ancora la vecchia impronta del blocco {{old}}.",
+          "working": "Il falsario rifà il blocco {{block}}: tentativo {{tries}}.",
+          "forged": "Di nuovo senza crepa; tentativi: {{tries}}. Ma la catena finisce in modo diverso da quella di tutti gli altri.",
+          "last": "Nessuna crepa: se non si chiedono zeri, una falsificazione nell’ultimo blocco non si nota nella catena stessa. Ma la catena finisce in modo diverso da quella di tutti gli altri."
+        },
+        "race": {
+          "level": "Finché gli altri non hanno trovato alcun blocco, il falsario è alla pari.",
+          "sure": "Con il {{share}} % della potenza di calcolo, in questo modello il falsario recupera prima o poi qualsiasi vantaggio.",
+          "below": "Potenza: {{share}} %, blocchi degli altri: {{blocks}}. La probabilità che il falsario li raggiunga ancora è sotto lo {{chance}} %.",
+          "chance": "Potenza: {{share}} %, blocchi degli altri: {{blocks}}. La probabilità che il falsario li raggiunga ancora: {{chance}} %."
+        }
+      },
+      "scene": {
+        "nonce": "nonce",
+        "before": "precedente",
+        "own": "propria",
+        "others": "Fine in tutte le altre copie"
+      },
+      "chart": {
+        "blocks": "blocchi degli altri da quando ha cominciato",
+        "caption": "Quanto è probabile che il falsario raggiunga mai gli altri. Ogni linea più in basso è cento volte meno; quella tratteggiata è uno su mille. Un triangolo al bordo inferiore significa ancora meno."
+      },
+      "model": {
+        "intro": "Un’impronta, detta anche hash, trasforma qualsiasi testo in un numero di lunghezza fissa. Qui è SHA-256: 256 bit, scritti come 64 caratteri. Lo stesso testo dà sempre lo stesso numero. Se cambia un carattere, cambia circa metà dei bit; nella seconda voce, con gli zeri iniziali della pagina, sono 132.",
+        "print": "L’impronta di un blocco dipende da tutto ciò che contiene, anche dall’impronta precedente. Per questo l’ultima porta in sé l’intera catena.",
+        "work_intro": "Calcolare un’impronta non costa quasi nulla. Perché falsificare costi qualcosa, la catena richiede degli zeri all’inizio. Nessuno sa quale nonce, un numero di prova, ci porti; bisogna provarli uno dopo l’altro. Se il risultato è giusto, chiunque lo vede con un solo calcolo.",
+        "work": "Ogni tentativo riesce con la probabilità w. Con 8 zeri un blocco richiede in media 256 tentativi, con 12 già 4096.",
+        "remake": "Chi falsifica il blocco k deve rifarlo insieme a tutti i successivi. Per il secondo di cinque sono 4 blocchi, in media 1024 tentativi; in questa pagina per caso sono 735.",
+        "race_intro": "In una rete di computer gli altri intanto continuano a lavorare, e vale la catena che contiene più lavoro. Il falsario deve raggiungerla. Satoshi Nakamoto lo calcolò nel 2008 nell’articolo su Bitcoin.",
+        "ruin": "È la probabilità che recuperi mai un ritardo di d blocchi, finché ha meno della metà della potenza di calcolo. È il calcolo del giocatore che perde il suo denaro.",
+        "energy": "Questa sicurezza costa elettricità, perché tutti calcolano a gara. Il Centro per la finanza alternativa di Cambridge stimava nel rapporto del 2025 il consumo di Bitcoin in 138 TWh all’anno, circa lo 0,5 % dell’elettricità mondiale. Altre blockchain estraggono a sorte chi fa il blocco successivo, secondo il denaro depositato e non secondo il calcolo; ne serve molta meno.",
+        "history": "La catena è più vecchia di Bitcoin. Stuart Haber e W. Scott Stornetta descrissero nel 1991 come legare i documenti in modo che nessuno possa retrodatarli. Dal 1995 la loro ditta fece stampare le impronte ogni settimana sul New York Times: una copia che nessuno può ritirare."
+      },
+      "computed": {
+        "steps": "Le impronte sono vere: il Suo browser calcola SHA-256 e conta il nonce di ogni blocco da zero in su, finché ci sono abbastanza zeri. Il falsario fa qui 1000 tentativi al secondo, perché si possa guardare. La probabilità nella gara è calcolata, non estratta a sorte.",
+        "chance": "La probabilità che il falsario torni mai alla pari, dopo che gli altri hanno trovato z blocchi. Metà è la probabilità che sia lui il primo ad avere z blocchi; l’altra metà, che li raggiunga più tardi.",
+        "numbers": "Con il 10 % della potenza di calcolo e 6 blocchi è lo 0,059 %, con il 30 % già il 15,6 %. Nakamoto suppose che gli altri impieghino esattamente il tempo medio e ottenne per il primo caso lo 0,024 %, troppo poco. Cyril Grunspan e Ricardo Pérez-Marco fecero il calcolo esatto nel 2017; la loro formula dà lo stesso risultato di questa.",
+        "left_out": "Mancano le firme, che regolano chi può pagare, la rete con i suoi ritardi e la ricompensa per i nuovi blocchi. I blocchi veri contengono molti pagamenti. Bitcoin adatta di continuo la difficoltà, così che nasca in media un blocco ogni dieci minuti."
+      },
+      "sweet": {
+        "answer": "Una blockchain è una lista in cui ogni voce contiene l’impronta della precedente e di cui molti hanno una copia. Non impedisce di falsificare. Lo rende visibile e caro.",
+        "crack": "Una falsificazione apre una sola crepa. Ripararla cambia l’impronta, e la crepa si trova un blocco più in là. Alla fine la catena è di nuovo intera, solo che finisce in modo diverso. Chi conosce l’ultimo numero della catena vera se ne accorge subito.",
+        "wait": "A renderlo caro è il lavoro in ogni blocco. Più blocchi stanno sopra una voce, peggiori sono le probabilità di sostituirla ancora. Non diventano mai zero.",
+        "table": {
+          "caption": "Blocchi necessari perché il falsario abbia meno di una probabilità su mille di raggiungere gli altri",
+          "share": "la sua potenza",
+          "blocks": "blocchi",
+          "never": "mai"
+        },
+        "limits": "Dalla metà della potenza di calcolo in poi aspettare non serve più. E la catena protegge solo ciò che contiene: se una voce era falsa fin dall’inizio, la conserva con la stessa fedeltà.",
+        "ruin_link": "Lo stesso calcolo al tavolo da gioco:",
+        "padlock_link": "Come chiudere qualcosa mentre tutti guardano:"
+      },
+      "symbols": {
+        "h": "impronta del blocco i",
+        "before": "impronta del blocco precedente",
+        "H": "regola per l’impronta, SHA-256",
+        "i": "numero del blocco",
+        "e": "la sua voce",
+        "x": "il suo nonce, il numero provato",
+        "w": "probabilità che un tentativo riesca",
+        "b": "zeri richiesti all’inizio",
+        "N": "tentativi per blocco, in media",
+        "Nk": "tentativi in media se il blocco k è falsificato",
+        "n": "quantità di blocchi",
+        "k": "numero del blocco falsificato",
+        "a": "probabilità di recuperare mai d blocchi",
+        "d": "ritardo in blocchi",
+        "q": "parte del falsario nella potenza di calcolo",
+        "p": "parte degli altri",
+        "P": "probabilità di raggiungere mai gli altri",
+        "z": "blocchi degli altri da quando ha cominciato",
+        "j": "blocchi degli altri quando lui stesso ne ha z"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blockchain": {
+          "abc": {
+            "title": "L’impronta di «abc»",
+            "setting": "Il testo «abc», senza catena.",
+            "reads": "I primi 8 dei 64 caratteri, letti come numero.",
+            "why": "Verifica il calcolo con l’esempio del NIST, l’agenzia americana per gli standard. Un solo bit sbagliato darebbe un numero del tutto diverso."
+          },
+          "half": {
+            "title": "Uno zero in più, metà dei bit nuovi",
+            "setting": "8 zeri, voce 2 falsificata.",
+            "reads": "Bit cambiati nell’impronta.",
+            "why": "Verifica che l’impronta sia come estratta a sorte. 256 lanci di moneta si disperdono di 8 attorno alla metà; è ammesso il doppio."
+          },
+          "ten": {
+            "title": "La gara con un decimo",
+            "setting": "10 % della potenza di calcolo, 6 blocchi.",
+            "reads": "Probabilità di raggiungere mai gli altri.",
+            "why": "Verifica la somma con la tabella pubblicata: 0,0005914."
+          },
+          "thirty": {
+            "title": "La gara con tre decimi",
+            "setting": "30 % della potenza di calcolo, 10 blocchi.",
+            "reads": "Probabilità di raggiungere mai gli altri.",
+            "why": "Verifica la somma con la tabella pubblicata: 0,0651067."
+          },
+          "wait": {
+            "title": "Quanto aspettare?",
+            "setting": "40 % della potenza di calcolo.",
+            "reads": "Blocchi finché la probabilità scende sotto uno su mille; sono nella tabella del trucco.",
+            "why": "Verifica la ricerca del primo blocco sotto la soglia con la tabella pubblicata: 133."
+          },
+          "tries": {
+            "title": "Tentativi per 8 zeri",
+            "setting": "8 zeri richiesti.",
+            "reads": "Tentativi per blocco, in media.",
+            "why": "Verifica la potenza di due con la media contata: 256.",
+            "step": "Tutte le impronte sono ugualmente probabili, quindi una comincia con 8 zeri con la probabilità w. Servono esattamente j tentativi se j − 1 falliscono e uno riesce. Ogni numero j per la sua probabilità, tutto sommato, è la media."
+          }
+        }
+      },
+      "symbols": {
+        "blockchain_H": "regola per l’impronta, SHA-256",
+        "blockchain_n": "bit cambiati, in media",
+        "blockchain_P": "probabilità di raggiungere mai gli altri",
+        "blockchain_q": "parte del falsario nella potenza di calcolo",
+        "blockchain_p": "parte degli altri",
+        "blockchain_z": "blocchi degli altri da quando ha cominciato",
+        "blockchain_k": "blocchi del falsario in quel tempo",
+        "blockchain_N": "tentativi per blocco, in media",
+        "blockchain_j": "numero di tentativi",
+        "blockchain_w": "probabilità che un tentativo riesca"
+      }
+    }
+  }
+}

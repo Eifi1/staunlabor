@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "tidalpower": {
+      "view_scene": "A dam cut through, the sea on the left, the basin on the right, in the dam a gate above and a turbine below",
+      "view_course": "One tide from high water to high water: the levels of sea and basin and the power",
+      "view_waits": "The electricity from one ebb against the wait, for two tides of different height",
+      "view": {
+        "since": "{{hours}} h after high water",
+        "sea": "Sea",
+        "basin": "Basin"
+      },
+      "chart": {
+        "sea": "Sea (m)",
+        "basin": "Basin (m)",
+        "power": "Power (MW)",
+        "hours": "Hours after high water",
+        "tide": "Tidal range {{range}} m",
+        "given": "Electricity from one ebb (MWh)",
+        "along": "Wait after high water (h)"
+      },
+      "at": {
+        "dam": "A dam shuts off a bay of the sea. The flood fills the bay through open gates. At high water the gates shut, and outside the sea sinks. Inside the water stays high until it is let out through turbines. The model for this one has stood on the Rance in Brittany since 1966: 24 turbines, 240 MW together.",
+        "page": "On this page you open the turbines yourself. When is the best moment?"
+      },
+      "play": {
+        "title": "Wait for the right moment",
+        "hint": "Start at high water. Once everything is shut you can open the turbines by hand; otherwise they open after the wait that is set.",
+        "caption": "The heights of sea and basin are to scale, all else is schematic. A tide takes 24 seconds here instead of 12 hours and 25 minutes.",
+        "course_caption": "One tide with the wait as set. Heights count from the middle between high and low water; the upright line marks the moment in the picture above.",
+        "open": "Open now",
+        "wait": "Wait after high water",
+        "wait_hint": "The turbines stay shut for so long.",
+        "range": "Tidal range",
+        "range_hint": "How much higher the sea stands at high water than at low water. On the Rance it is 8 m on average, 13.5 m at most.",
+        "area": "Area of the basin",
+        "area_hint": "The basin on the Rance has 22 km² when full and narrows downwards. A basin with upright walls holds as much with 13.6 km².",
+        "turbines": "Turbines",
+        "turbines_hint": "Each gives 10 MW at most. More turbines empty the basin faster, so a longer wait pays.",
+        "tide": "Electricity from one ebb",
+        "share": "Share of what is possible",
+        "best": "Best wait",
+        "best_tide": "Electricity with the best wait",
+        "opened": "Head at the opening",
+        "ran": "Turbines run for",
+        "mean": "Mean power",
+        "year": "In a year of such tides",
+        "status": {
+          "top": "It is high water. The gates stay open until the sea sinks below the basin.",
+          "hold": "Everything is shut and the sea sinks. It stands {{head}} m lower than the basin.",
+          "run": "The water falls {{head}} m through the turbines: {{power}} MW.",
+          "fill": "The flood fills the basin. The last ebb gave {{given}} MWh of electricity."
+        }
+      },
+      "model": {
+        "intro": "Water that stands high can do work as it falls. A tidal power station holds the high water back until the sea beside it stands low enough.",
+        "energy": "This is the energy of a full basin emptied at one stroke at low water. The tidal range counts twice: it sets how much water falls and how far. As the basin empties the head shrinks, on average to half, hence the factor ½. With the values the page starts with it is 1216 MWh.",
+        "power": "The power is water per second times head. So both are needed at once: much water and a difference in height. In the model a tenth is lost.",
+        "turbines": "As through any opening, more head drives more water through. From 4.0 m each turbine gives its 10 MW. If the water stands higher still, less is let through and the power stays the same.",
+        "basin": "What flows through the turbines is gone from the basin: its level sinks. The larger the basin, the more slowly."
+      },
+      "computed": {
+        "steps": "The computer divides a tide into 720 steps of 62 s. In each it compares sea and basin, lets the water flow and adds up the electricity. It goes through as many tides as it takes for each to be like the last.",
+        "sea": "In the model the sea rises and falls as a cosine, to the moon’s beat: high water every 12 h 25 min.",
+        "filling": "When the sea stands higher, H is negative and the water streams in through the gates and the open turbines. In the model this gives no electricity.",
+        "rance": "Turbines, gates and the basin’s content are those of the Rance. With a wait of 3 h the model gives 539 GWh a year, the real plant about 500 GWh. With the wait that is best in the model, 3.7 h, it would be 608 GWh, clearly too much. So coming this close is partly luck, since the model leaves out some things that give more electricity and some that give less.",
+        "left_out": "Not reckoned: running on the flood and pumping, both of which the Rance does; spring and neap tides; the river; standing still for repairs; that real turbines work worse at a small head and stop before; and that the dam can change the tide outside."
+      },
+      "sweet": {
+        "answer": "The secret is patience. Open right at high water and the water runs off with little head, in the model never more than 2.7 m: 454 MWh. Wait six hours and there are almost 8 m of head, but the flood is back before the basin is empty: 616 MWh. The best lies between: in this model 3.7 h and 862 MWh.",
+        "caption": "One basin, two tides. The dot marks the best wait.",
+        "square": "At half the tidal range only a quarter of the energy is in the basin, 304 instead of 1216 MWh. So the best places are coasts where the sea rises and falls far. At 4 m a longer wait is better, 5.0 h: a little water is soon out, and every metre of head counts.",
+        "clock": "This electricity is punctual, but not by our clock: it comes with every ebb, twice in a little over a day, and some 50 minutes later each day. In between a single basin gives nothing.",
+        "real": "The power station on the Rance can do more: it also runs on the flood, and at times it pumps water into the basin that later falls further than it was lifted. The electricity has its price all the same: silt settles behind the dam, and sand eels and plaice have disappeared, though sea bass and cuttlefish have returned.",
+        "tides": "Why the sea rises twice a day:",
+        "fundy": "Why it rises so high in some places:",
+        "reservoir": "How to keep electricity until it is needed:"
+      },
+      "symbols": {
+        "W": "energy of the full basin",
+        "rho": "density of sea water, 1025 kg/m³",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "A": "area of the basin",
+        "R": "tidal range",
+        "H": "head: basin minus sea",
+        "t": "time after high water",
+        "T": "time from high water to high water, 12.42 h",
+        "P": "power",
+        "eta": "share that becomes electricity, 0.9",
+        "Q": "water flowing out per second",
+        "Q0": "greatest flow of all turbines, 275 m³/s each",
+        "H0": "head from which the turbines work at full power, 4.0 m",
+        "z": "level in the basin",
+        "zsea": "sea level over the middle of the tide",
+        "k": "flow through the gates at 1 m of difference, 4293 m³/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tidalpower": {
+          "basin": {
+            "title": "A basin of 9 km²: 4.5 trillion joules",
+            "setting": "Tidal range 10 m, basin 9 km².",
+            "reads": "The energy of the full basin, emptied at low water.",
+            "why": "Tests the formula on a worked example. The source rounds to two figures."
+          },
+          "pool": {
+            "title": "A tide-pool: 1.8 watts per square metre",
+            "setting": "Tidal range 4 m, no losses, on the ebb only.",
+            "reads": "The energy of the full basin, spread over the area and the length of a tide.",
+            "why": "A second, independent derivation. A physicist finds 3.6 W/m² for ebb and flood together, half of that for the ebb alone. He takes fresh water and tides of 12 h."
+          },
+          "year": {
+            "title": "A year on the Rance: 500 GWh",
+            "setting": "The values the page starts with.",
+            "reads": "The electricity of a year of tides all alike.",
+            "why": "Compares the whole model with a real power station. It gives 539 GWh, 8% more. With the wait that is best in the model, 3.7 h, it would be 608 GWh, 22% too much. So the closeness is partly luck: the model does not pump and runs on the ebb only, but it never stands still either."
+          },
+          "ebb": {
+            "title": "A bay in Australia: 61% on the ebb",
+            "setting": "Tidal range 6.71 m, a wait of 4 h, 24 turbines on 6.5 km².",
+            "reads": "The electricity as a share of the full basin’s energy.",
+            "why": "Compares with a study that goes through a whole year of real tides. It finds 30.37% of the energy of ebb and flood together, so 61% of the ebb’s alone. The model gives 71%: its turbines are different and its tides are always the same."
+          },
+          "head": {
+            "title": "After three hours: 3.79 m of head",
+            "setting": "Tidal range 8 m, a wait of 3 h.",
+            "reads": "The difference in height as the turbines open.",
+            "why": "Tests the sea and the wait by themselves. In the model the gates shut 6 minutes after high water, a few millimetres lower.",
+            "step": "The source gives the length of the tide. If the sea falls as a cosine and the basin stays at high water, the head is half the tidal range times one minus the cosine."
+          }
+        }
+      },
+      "symbols": {
+        "tidalpower_W": "energy of the full basin",
+        "tidalpower_rho": "density of sea water, 1025 kg/m³",
+        "tidalpower_g": "acceleration of free fall, 9.81 m/s²",
+        "tidalpower_A": "area of the basin",
+        "tidalpower_R": "tidal range",
+        "tidalpower_H": "head: basin minus sea",
+        "tidalpower_t": "time after high water",
+        "tidalpower_T": "time from high water to high water, 12.42 h",
+        "tidalpower_p": "mean power per square metre of basin",
+        "tidalpower_E": "electricity from one ebb",
+        "tidalpower_Ea": "electricity of a year",
+        "tidalpower_Ta": "a year, 8766 h",
+        "tidalpower_s": "share of what is possible"
+      }
+    }
+  }
+}

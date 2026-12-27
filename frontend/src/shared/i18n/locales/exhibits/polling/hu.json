@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "polling": {
+      "view": "Az utolsó tizenhat felmérés egymás alatt, mindegyik a hibahatárával, és egy függőleges vonal az ország valódi arányánál",
+      "axes": {
+        "truth": "az országban: {{share}}%",
+        "yes": "igen, a megkérdezettek %-ában",
+        "million": "1 millió",
+        "billion": "1 milliárd"
+      },
+      "at": {
+        "country": "Egy kitalált, 8 milliós ország igent vagy nemet mond. 55% az igen mellett áll, de ezt senki sem tudja. Egy felmérés 1000 embert sorsol ki, és megkérdezi őket. Itt a felmérés tetszés szerint megismételhető, és összevethető az igazsággal.",
+        "do": "Tegye az országot kisebbé vagy nagyobbá: mi változik a hibahatárokon? Aztán hagyja, hogy a nem tábora kicsit szívesebben válaszoljon, mint az igené, és kérdezzen meg több embert. Segít ez?"
+      },
+      "play": {
+        "title": "Felmérés felmérés után",
+        "hint": "Indítás után sorra jönnek a felmérések, előbb egyesével, aztán nagyobb lépésekben.",
+        "caption": "Minden sor egy felmérés, a legújabb legfelül: középen az eredménye, két oldalt a hibahatára. Pont: a sáv tartalmazza a valódi arányt. Rombusz: elvéti.",
+        "next": "Még egy felmérés",
+        "people": "Emberek az országban",
+        "people_hint": "Egy 1000 fős falutól egymilliárdig. Ha nincs elég ember, mindenkit megkérdeznek.",
+        "asked": "Megkérdezettek",
+        "asked_hint": "Minden felmérésben ennyi válasz van. Senkit sem kérdeznek meg kétszer.",
+        "eager": "A nem tábor buzgósága",
+        "eager_hint": "Ennyivel szívesebben válaszol, aki nemet mond. 1-nél mindenki egyformán: a megkérdezetteket kisorsolják.",
+        "share": "Igen az egész országban",
+        "digest": "Az 1936-os felmérés",
+        "digest_note": "1936: az igen Rooseveltet jelenti, a nem Landont."
+      },
+      "status": {
+        "latest": "Utolsó felmérés: {{result}}% igen, ± {{margin}}. Az országban: {{truth}}%.",
+        "hit": "Ez a hibahatáron belül van.",
+        "miss": "Ez a hibahatáron kívül van.",
+        "hits": "Találat eddig: {{hits}} / {{polls}}.",
+        "everyone": "Mindenkit megkérdeztek az országban: {{result}}% igen. A véletlennek nem marad semmi."
+      },
+      "figures": {
+        "poll_title": "Mit érnek az ilyen felmérések",
+        "margin": "Hibahatár ±",
+        "points": "pont",
+        "lean": "Átlagos torzítás",
+        "worth": "Ennyi kisorsolttal ér fel",
+        "so_far_title": "Az eddigi felmérések",
+        "polls": "Felmérések",
+        "hits": "Találatok"
+      },
+      "size": {
+        "view": "A hibahatár az ország nagysága szerint: az 1000 és a 4000 megkérdezett vonala előbb emelkedik, aztán vízszintes",
+        "axis": "emberek az országban",
+        "up": "hibahatár, ± pont",
+        "asked": "{{asked}} megkérdezett",
+        "caption": "50% igen mellett. A két pont: egy 20 000 fős város és egy 8 milliós ország."
+      },
+      "more": {
+        "view": "Az átlagos hiba a megkérdezettek száma szerint: sorsolásnál nullához tart, buzgóbb oldalnál négy pont fölött marad",
+        "axis": "megkérdezettek",
+        "up": "átlagos hiba, pont",
+        "fair": "kisorsolva",
+        "lopsided": "a nem 1,2-szer buzgóbb",
+        "caption": "A kitalált, 8 milliós országban, 55% igennel."
+      },
+      "model": {
+        "intro": "Minden felmérés az eredménye mellett hibahatárt is megad. Ezt olyan szélesre választják, hogy nagyon sok sorsolt felmérésből 100 közül mintegy 95 tartalmazza a valódi arányt. 100-ból öt tehát elvéti, akkor is, ha senki sem hibázik.",
+        "margin": "A hibahatár az eredménytől és a megkérdezettek számától függ. Az ország nagysága nem szerepel benne. Mindkét irányban 1,96 szórás egy haranggörbe 95%-át fogja át.",
+        "root": "A gyök miatt a fele akkora hibához négyszer annyi ember kell: 50% igennél ± 3,1 pont 1000 fővel és ± 1,5 pont 4000 fővel. ± 1 ponthoz mintegy 10 000 kell.",
+        "finite": "A hibahatár csak akkor szűkül, ha a megkérdezettek az ország jókora részét teszik ki. Ha mindenkit megkérdeznek, nulla.",
+        "vanishes": "Már egy 20 000 fős városban is, 1000 megkérdezettnél, ez csak 2,5%-ot vesz le a hibahatárból.",
+        "lean": "Ha az egyik oldal szívesebben válaszol, a felmérések átlaga hamis érték lesz. A képlet addig érvényes, amíg az országnak csak kis részét kérdezik meg. Hogy hányan vannak, nem szerepel benne: több embert kérdezni semmit sem egyenesít ki.",
+        "worth": "Ennyi kisorsolt ember téved átlagosan akkorát, mint a torz felmérés. A torzítás és a véletlen is számít, négyzetesen. A képlet nagy országra érvényes."
+      },
+      "symbols": {
+        "M": "hibahatár mindkét irányban, arány",
+        "MN": "hibahatár egy N fős országban, arány",
+        "q": "az igenek aránya a felmérésben",
+        "p": "az igenek aránya az egész országban",
+        "n": "a megkérdezettek száma",
+        "N": "az ország lakóinak száma",
+        "mean": "az igenek átlagos aránya sok ilyen felmérésben",
+        "r": "a nem tábor buzgósága: hányszor szívesebben válaszol",
+        "m": "az ugyanakkora átlagos hibájú kisorsoltak száma",
+        "s": "a felmérések szórása az átlaguk körül, arány"
+      },
+      "computed": {
+        "lot": "Egy felmérés igenjeinek számát a hipergeometrikus eloszlásból húzzuk; ez a visszatevés nélküli húzás pontos számítása. Így senkit sem kérdeznek meg kétszer, faluban sem. A számot a böngésző véletlengenerátora választja, a hibahatár a képletből következik.",
+        "eager": "Ha a nem tábora buzgóbb, mindenki maga dönti el, válaszol-e, és a felmérés azt számolja, ami visszaérkezik. Ez egy rokon eloszlást ad, amely Ronald Fisher nevét viseli. A buzgóság szigorúan véve esélyhányados; amíg kevesen válaszolnak, a válaszadás valószínűségeinek aránya.",
+        "left_out": "Sok minden kimaradt, ami az igazi felméréseket nehézzé teszi: hogyan sorsoljunk ki és érjünk el valakit, akik nem tudják vagy nem mondják meg, a kettőnél több válasz és a választásig változó vélemények. Az igazi felmérések súlyozással részben ki is igazítják a torz mintát; itt ez nem történik meg."
+      },
+      "sweet": {
+        "answer": "1000 ember szólhat egy ország nevében, ha a sors választja ki őket. A véletlen a megkérdezettek számával ingadozik, nem a meg nem kérdezettekével. Olyan ez, mint a leves kóstolása: ha jól megkeverték, elég egy kanál, lábasból és üstből egyaránt.",
+        "numbers": "1000 megkérdezettnél és 50% igennél a hibahatár a 8 milliós országban ± 3,10 pont, a 20 000 fős városban ± 3,02. Csak egy 2000 fős helységben, ahol minden másodikat megkérdezik, csökken ± 2,19-re. Négyszer annyi embert kérdezni többet segít: ± 1,55.",
+        "lopsided": "A tömeg nem gyógyítja meg a torz mintát. Ha a modellben a nem tábora 1,2-szer szívesebben válaszol, a felmérések átlagosan 4,5 ponttal kevesebb igent mutatnak. 1000 megkérdezettel 100-ból még 17 talál. 10 000-rel gyakorlatilag egy sem: a hibahatár szűkül, a tévedés marad.",
+        "digest": "1936-ban a Literary Digest amerikai folyóirat tízmillió szavazólapot küldött szét; csaknem 2,4 millió jött vissza. Csak a két fő jelöltet számolva Franklin Roosevelt 42,9%-ot kapott, a győzelem Alfred Landoné volt. Rooseveltet választották meg, 62,5%-kal. Hat kisorsolt ember téved átlagosan ekkorát.",
+        "why": "A címek főleg telefonkönyvekből és autónyilvántartásokból származtak, és csak 24% válaszolt. Egy 2012-es tanulmány elsősorban a vissza nem küldött lapokat okolja: ezek többnyire Roosevelt híveié voltak. A csúszka a kettőt együtt jelképezi; 1936-hoz úgy van beállítva, hogy 42,9% jöjjön ki. George Gallup 50 000 megkérdezettel eltalálta a győztest, de ő is 6,8 ponttal tévedett.",
+        "today": "A megadott hibahatár ma is csak azt mondja meg, mit művel a véletlen. Az Egyesült Államok tagállamaiban 1998 és 2014 között 608 választás előtt, az utolsó három hétben készült 4221 felmérésben az átlagos hiba mintegy 3,5 pont volt, nagyjából kétszer akkora, mint amit a legtöbb megadott hibahatár sejtetett.",
+        "villages_link": "Mi történik, ha nagy és kis csoportok kerülnek egy ranglistára:",
+        "vote_link": "Ha mindenki szavaz is, még mindig a számláláson múlik:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polling": {
+          "thousand": {
+            "title": "1013 megkérdezett: ± 3,1 pont",
+            "setting": "8 millió ember, 50% igen, 1013 kisorsolt megkérdezett.",
+            "reads": "A hibahatár mindkét irányban.",
+            "why": "A hibahatár képletét ellenőrzi. Kézzel: 0,98/√1013 = 0,0308. A forrás végtelen nagy országgal számol, ezért 0,01% megengedett."
+          },
+          "ten_thousand": {
+            "title": "± 1 ponthoz 10 000 kell",
+            "setting": "8 millió ember, 50% igen, 10 000 kisorsolt megkérdezett.",
+            "reads": "A hibahatár mindkét irányban.",
+            "why": "A gyököt ellenőrzi: harmadakkora hiba, mintegy tízszer annyi ember. A forrás „körülbelül 10 000”-et mond, és az 1,96-ot 2-re kerekíti, ezért 3% megengedett."
+          },
+          "quarter": {
+            "title": "Csaknem minden negyedik ember: ± 0,32 pont",
+            "setting": "300 000 ember, 50% igen, 72 000 kisorsolt megkérdezett.",
+            "reads": "A hibahatár mindkét irányban.",
+            "why": "A kis országokra vonatkozó korrekciót ellenőrzi. Nélküle ± 0,37 pont lenne."
+          },
+          "town": {
+            "title": "A városé az ország hibahatárának 97,5%-a",
+            "setting": "1000 megkérdezett 50% igennél, egyszer egy 20 000 fős városban, egyszer a 8 milliós országban.",
+            "reads": "A két hibahatár aránya.",
+            "why": "Az oldal lényegét ellenőrzi: az ország 400-szor akkora, a hibahatár alig szélesebb.",
+            "step": "Mindkét hibahatárban a 0,25/1000 ugyanazon gyöke áll, ez kiesik. Marad a város korrekciója: √(19 000/19 999) = 0,9747. Az országé csak 0,006%-kal tér el 1-től, ezért 0,01% megengedett."
+          },
+          "cover": {
+            "title": "100 felmérésből 95 talál",
+            "setting": "8 millió ember, 55% igen, 1000 kisorsolt megkérdezett, 10 000 felmérés.",
+            "reads": "Azon felmérések aránya, amelyek hibahatára tartalmazza a valódi arányt.",
+            "why": "A húzást és a hibahatárt együtt ellenőrzi. Sorsolásról van szó, és az emberek egész számok, ezért 1% megengedett."
+          },
+          "digest": {
+            "title": "Kétmillió szavazólap, annyi, mint hat ember",
+            "setting": "1936, csak Roosevelt és Landon: 44,4 millió szavazat, 62,46% Rooseveltre; 2 266 566 lap, a másik oldal 2,314-szer buzgóbb.",
+            "reads": "„Ennyi kisorsolttal ér fel”.",
+            "why": "Azt ellenőrzi, mennyit ér egy torz minta. A buzgóságot úgy választottuk, hogy Rooseveltre 42,9% jöjjön ki; kerekítve van, ezért 0,1% megengedett.",
+            "step": "A kisorsoltak átlagos tévedése √(p(1 − p)/m). Ha ezt az 1936-os hibával, 62,46 − 42,92 ponttal tesszük egyenlővé, és m-re megoldjuk, 0,2345/0,1953² = 6,15 marad. Ennyi lapnál a véletlen alig tesz hozzá valamit."
+          }
+        }
+      },
+      "symbols": {
+        "polling_M": "hibahatár mindkét irányban",
+        "polling_MS": "hibahatár a városban",
+        "polling_ML": "hibahatár az országban",
+        "polling_n": "a megkérdezettek száma",
+        "polling_P": "annak esélye, hogy a zárójelben álló teljesül",
+        "polling_q": "az igenek aránya a felmérésben",
+        "polling_p": "az igenek aránya az egész országban",
+        "polling_m": "az ugyanakkora átlagos hibájú kisorsoltak száma"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "handwarmer": {
+      "at": {
+        "bag": "Un sachet plat en tissu, emballé à l’abri de l’air. Dedans : de la poudre de fer, de l’eau, du sel, du charbon actif et de quoi retenir l’eau.",
+        "open": "Une fois déballé, il chauffe, sans pile et sans flamme, et reste chaud de longues heures. Ensuite il est usé.",
+        "you": "Réglez combien d’air traverse le tissu et laissez filer le temps. De temps en temps, remettez aussi le sachet à l’abri de l’air."
+      },
+      "view_scene": "Le sachet et ses grains de fer, gris ou déjà brun rouille ; de l’oxygène arrive par les côtés",
+      "view_temp": "La température du sachet pendant 48 heures",
+      "view_trick": "La puissance du sachet pendant 48 heures avec peu d’air, un débit moyen et beaucoup d’air",
+      "scene": {
+        "rusted": "{{n}} % rouillé"
+      },
+      "chart": {
+        "axis_temp": "Température (°C)",
+        "axis_power": "Puissance (W)",
+        "axis_hours": "Heures depuis le déballage",
+        "air": "{{l}} L/h d’air",
+        "caption": "En trait fort, ce qui est passé ; en pâle, ce qui vient. En tirets : 40 °C, à partir d’où le sachet compte comme chaud. En bleu, les heures passées à l’abri de l’air.",
+        "trick_caption": "Trois fois le même fer, trois tissus différents. Si chaque sachet va jusqu’au bout, l’aire sous les trois courbes est la même : 155 kJ."
+      },
+      "play": {
+        "title": "Déballer et laisser rouiller",
+        "hint": "Lancez le temps. Essayez ensuite beaucoup d’air, des vêtements minces et un endroit froid.",
+        "caption": "Les paires de points sont de l’oxygène. Plus il y a de fer qui rouille, plus elles arrivent vite et plus de grains brunissent. En réalité, les grains sont bien plus nombreux et bien plus petits.",
+        "shut": "Mettre à l’abri de l’air",
+        "unpack": "Déballer à nouveau",
+        "air": "Air à travers le tissu",
+        "air_hint": "Combien d’air frais atteint le fer en une heure. Le repère : 2,7 litres, comme sur cette page.",
+        "cloth": "Vêtements autour du sachet",
+        "cloth_hint": "Ils retiennent la chaleur. Dans le modèle, ils ne changent pas la quantité d’air.",
+        "around": "Température autour des vêtements",
+        "around_hint": "Près du corps, nous comptons 30 °C, dans une pièce 20 °C. Le sachet a aussi cette température au déballage.",
+        "iron": "Fer dans le sachet",
+        "iron_hint": "Plus de fer, c’est plus de chaleur. Le repère : 21 g, comme dans un sachet de 35 g de contenu.",
+        "peak": "Au plus chaud",
+        "peak_after": "C’est au bout de",
+        "warm": "Au-dessus de 40 °C",
+        "warm_note": "encore chaud après 48 heures",
+        "average": "En moyenne, tant qu’il dépasse 40 °C",
+        "average_note": "n’atteint jamais 40 °C",
+        "heat": "Chaleur dans le fer",
+        "litres": "Air pour tout le fer",
+        "heavier": "Oxygène qu’il fixe",
+        "loss": "Perte de chaleur",
+        "speeds": {
+          "1": "1 h par seconde",
+          "4": "4 h par seconde"
+        },
+        "status": {
+          "start": "Tout juste déballé : {{t}} °C.",
+          "warming": "Il se réchauffe : {{t}} °C. La rouille donne {{w}} W.",
+          "warm": "Il est chaud : {{t}} °C. La rouille donne {{w}} W.",
+          "cooling": "Il refroidit : {{t}} °C. {{rusted}} % du fer a rouillé.",
+          "shut": "À l’abri de l’air, rien ne rouille. Le sachet est à {{t}} °C et {{iron}} g de fer attendent.",
+          "end": "Après 48 heures, l’horloge s’arrête : {{t}} °C, {{rusted}} % du fer a rouillé."
+        }
+      },
+      "model": {
+        "answer": "Le fer du sachet rouille, et rouiller libère de la chaleur. Quatre atomes de fer prennent à l’air trois molécules d’oxygène.",
+        "heat": "En bas, la chaleur que cela donne : le nombre de moles de fer dans le sachet, fois la moitié de la chaleur de formation de l’oxyde, car il contient deux fers.",
+        "heat_numbers": "21 g de fer donnent ainsi 155 kJ, qu’ils rouillent vite ou lentement. Il leur faut l’oxygène de 32 litres d’air, dont ils fixent 9 g.",
+        "brakes": "Deux choses le freinent, l’une après l’autre : l’air doit traverser le tissu, puis le fer doit le prendre. Les deux durées s’ajoutent.",
+        "brakes_numbers": "Au point le plus chaud, 57 °C, l’air seul permettrait 3,6 W et le fer seul 6,0 W. Les deux ensemble donnent 2,2 W.",
+        "iron": "Le fer lui-même rouille d’autant plus vite qu’il en reste davantage et qu’il est plus chaud.",
+        "iron_numbers": "À 60 °C, cela va 2,7 fois plus vite qu’à 30 °C. Cela découle des 28 kJ/mol que le chimiste Peter Bützer a estimés sur un chauffe-mains. Il faut du fer finement moulu et du sel pour que ce soit assez rapide.",
+        "cold": "La chaleur aide donc à chauffer. Avec 20 au lieu de 30 °C autour des vêtements, le sachet du modèle n’atteint que 42 °C, et à 0 °C seulement 11 °C. Dans le modèle, il a donc besoin de la chaleur du corps. Le sachet de Bützer a pourtant commencé à réagir à 5 °C aussi.",
+        "safe": "Selon la norme japonaise, un chauffe-mains ne doit pas dépasser 70 °C. La ville de Tokyo exige sur l’emballage des avis sur les brûlures à basse température, sur le sommeil, et sur les enfants et les personnes à la peau sensible.",
+        "to_heatpack": "Il existe aussi des chauffe-mains que l’on recharge. Notre coussin de 150 g de sel donne 34 kJ, mais encore et encore :",
+        "to_rust": "Là où la rouille n’est pas la bienvenue, et comment la retenir :"
+      },
+      "symbols": {
+        "Q": "chaleur que le fer donne en tout",
+        "m": "masse du fer",
+        "M": "masse d’une mole de fer, 55,845",
+        "H": "chaleur libérée quand se forme une mole d’oxyde de fer, 824,2",
+        "P": "puissance du sachet",
+        "Pair": "puissance si seul le tissu freinait",
+        "PFe": "puissance si seul le fer freinait",
+        "k": "nombre propre à cette poudre de fer",
+        "m_left": "fer pas encore rouillé",
+        "E": "énergie d’activation, 28 000",
+        "R": "constante des gaz, 8,314",
+        "T": "température au-dessus du zéro absolu",
+        "C": "chaleur que le sachet prend par degré",
+        "T_bag": "température du sachet",
+        "t": "temps",
+        "G": "perte de chaleur à travers les vêtements par degré",
+        "Ta": "température autour des vêtements",
+        "q": "chaleur d’un gramme de fer, 7380"
+      },
+      "computed": {
+        "system": "Le sachet se réchauffe tant que la rouille donne plus que ce qui sort par les vêtements. Pendant ce temps, il reste de moins en moins de fer.",
+        "steps": "Les deux équations sont calculées ensemble, par pas de 30 secondes sur 48 heures.",
+        "chosen": "Le sachet est celui d’un brevet américain : 35 g de contenu, dont 60 % de fer et 20 % d’eau. Il y est resté chaud de 18 à 20 heures, à 48 à 52 °C en moyenne. Les 2,7 litres d’air par heure, les 9 mm de vêtements et les 30 °C ne sont pas dans le brevet. Nous les avons choisis pour que le modèle s’y accorde. Le brevet ne dit pas à partir de quelle température il compte ; nous comptons à partir de 40 °C, comme la norme japonaise.",
+        "second": "Un test est le second sachet du brevet, dont le tissu laisse passer un tiers d’air en plus. En moyenne, le modèle tombe juste, avec 52 °C. Mais avec 65 °C il chauffe un peu trop, et avec 17 heures il reste chaud un peu trop longtemps ; on a mesuré 60 à 63 °C et 14 à 16 heures.",
+        "scales": "Une chose ne colle pas : d’après le calcul, un sachet d’à peine 17 g contenant 60 % de fer devrait s’alourdir d’environ 4 g. Sur la balance de Bützer, un sachet de ce poids n’a pris que 0,2 g. Il a laissé la raison ouverte. Si de l’eau s’évapore pendant ce temps, cela allège le sachet.",
+        "left_out": "On laisse de côté l’eau qui s’évapore et refroidit ainsi, l’eau contenue dans la rouille, et l’air déjà présent dans la poudre au déballage. Un vrai sachet chauffe donc plus vite au début. La vitesse à laquelle le fer seul peut rouiller, nous l’avons estimée grossièrement d’après l’essai de Bützer dans l’oxygène pur. Dans l’air, son sachet a chauffé environ un tiers plus lentement que ne le donne notre formule pour le fer seul ; mais là, le tissu freinait aussi."
+      },
+      "sweet": {
+        "trick": "L’astuce, c’est le tissu. Il laisse passer si peu d’air que le fer ne rouille pas d’un seul coup.",
+        "numbers": "La quantité de chaleur est fixée par le fer. Le tissu l’étale. Avec 1,5 litre d’air par heure, le sachet du modèle atteint au plus 46 °C et reste 23 heures au-dessus de 40 °C. Avec 4 litres, c’est 69 °C, mais 16 heures seulement.",
+        "hot": "Sans ce frein, il deviendrait brûlant : le fer chaud rouille plus vite, et cela le chauffe encore plus. Bützer a mis un mélange à lui dans un tissu lâche. En une demi-heure environ, il a dépassé 80 °C.",
+        "shut": "Sans air, la rouille s’arrête. Qui met le sachet à l’abri de l’air garde le reste pour plus tard. Dans le modèle, avec une pause de huit heures, il reste chaud aussi longtemps en tout que sans pause."
+      }
+    },
+    "checks": {
+      "cases": {
+        "handwarmer": {
+          "heat": {
+            "title": "Chaleur de 21 g de fer : 155 kJ",
+            "setting": "21 g de fer, soit 60 % de 35 g de contenu.",
+            "reads": "L’équation de « Science in School » et l’enthalpie de formation de l’oxyde de fer, −824,2 kJ/mol.",
+            "why": "Vérifie toute la chaleur que contient le sachet.",
+            "step": "21 g divisés par 55,845 g/mol font 0,376 mol de fer. Deux fers forment un Fe₂O₃, chacun a donc la moitié de 824,2 kJ. Le produit est 155,0 kJ."
+          },
+          "oxygen": {
+            "title": "Oxygène dans la rouille : 9,0 g",
+            "setting": "21 g de fer, entièrement rouillés.",
+            "reads": "D’après l’équation, il y a trois O₂ pour quatre Fe.",
+            "why": "Vérifie combien d’oxygène il faut au fer ; l’air en découle.",
+            "step": "0,376 mol de fer demandent les trois quarts de cela en O₂, soit 0,282 mol. Fois 31,998 g/mol, cela fait 9,02 g."
+          },
+          "hours": {
+            "title": "Chaud pendant 19 heures",
+            "setting": "Le premier sachet du brevet, avec 2,7 L/h d’air, 9 mm de vêtements et 30 °C.",
+            "reads": "Pour dix sachets portés, le brevet donne 18 à 20 heures ; ici figure le milieu.",
+            "why": "Vérifie la durée. L’air et les vêtements ont été choisis pour qu’elle convienne ; une heure de part et d’autre est admise."
+          },
+          "average": {
+            "title": "50 °C en moyenne",
+            "setting": "Le même sachet, moyenne prise tant qu’il dépasse 40 °C.",
+            "reads": "Le brevet donne 48 à 52 °C ; ici figure le milieu.",
+            "why": "Vérifie la température en même temps que la durée. L’air et les vêtements ont été choisis pour elle aussi ; 2 °C de part et d’autre sont admis."
+          },
+          "second": {
+            "title": "Le sachet avec plus d’air : 61,5 °C",
+            "setting": "Le second sachet du brevet : même contenu, 3,6 au lieu de 2,7 L/h d’air.",
+            "reads": "100 cm³ d’air mettent 6000 au lieu de 8000 secondes à traverser le tissu. Le brevet a mesuré au plus 60 à 63 °C ; ici figure le milieu.",
+            "why": "Vérifie le modèle sur un sachet pour lequel rien n’a été choisi. Il chauffe presque 4 °C de trop ; 7 % sont admis."
+          },
+          "shut": {
+            "title": "À l’abri de l’air : encore 11 % après 20 minutes",
+            "setting": "Le sachet est mis à l’abri de l’air après 3 heures. L’horloge est 20 minutes plus loin.",
+            "reads": "Bützer écrit que la rouille s’arrête dans un sac en plastique. Le sachet ne fait alors plus que refroidir.",
+            "why": "Vérifie que sans air il ne naît plus de chaleur. On compare de combien il est encore plus chaud que ses environs.",
+            "step": "21 g de fer, 7 g d’eau et 7 g du reste prennent 45,0 J par degré, et 0,083 W par degré s’en vont. Après 1200 secondes, il reste e puissance moins 2,22, soit 10,9 %."
+          }
+        }
+      },
+      "symbols": {
+        "handwarmer_m": "masse du fer",
+        "handwarmer_M": "masse d’une mole de fer, 55,845",
+        "handwarmer_Q": "chaleur que le fer donne en tout",
+        "handwarmer_H": "chaleur quand se forme une mole d’oxyde de fer",
+        "handwarmer_mO": "masse de l’oxygène",
+        "handwarmer_MO": "masse d’une mole de O₂",
+        "handwarmer_t40": "durée au-dessus de 40 °C",
+        "handwarmer_Tmean": "température moyenne tant qu’elle dépasse 40 °C",
+        "handwarmer_V1": "air à travers le tissu du premier sachet",
+        "handwarmer_V2": "air à travers le tissu du second sachet",
+        "handwarmer_Tmax": "température la plus haute",
+        "handwarmer_T": "température du sachet",
+        "handwarmer_Ta": "température autour des vêtements",
+        "handwarmer_T0": "température à la fermeture",
+        "handwarmer_G": "perte de chaleur à travers les vêtements par degré",
+        "handwarmer_t": "temps depuis la fermeture",
+        "handwarmer_C": "chaleur que le sachet prend par degré"
+      }
+    }
+  }
+}

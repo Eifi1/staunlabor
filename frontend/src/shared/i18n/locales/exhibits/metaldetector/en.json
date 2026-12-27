@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "metaldetector": {
+      "at": {
+        "device": "A coil on a stick hovers over the sand. A current makes it a magnet and is then suddenly switched off. If a piece of metal lies below, a current springs up in it and dies away by itself. The coil listens to it.",
+        "you": "Move the coil over the sand and change the find. Notice how long each one answers. Then keep the ring-pulls silent and see what else falls silent with them."
+      },
+      "view_sand": "A coil on a stick over the sand, the find buried below it, with the voltage and the length of the answer",
+      "view_answer": "The voltage in the coil over the time after switching off, for the chosen find and, pale, for the four others",
+      "view_trick": "Five bars: the silver franc answers far longer than the ring-pull, the gold ring, today's franc and the foil, which all lie below the limit",
+      "finds": {
+        "silver": "Silver franc",
+        "franc": "Today's franc",
+        "pull": "Ring-pull",
+        "gold": "Gold ring",
+        "foil": "Kitchen foil"
+      },
+      "chart": {
+        "voltage": "Voltage, µV",
+        "time": "Time after switching off, µs",
+        "least": "heard from 5 µV",
+        "limit": "Limit {{us}} µs",
+        "measured": "Length of the answer, µs"
+      },
+      "play": {
+        "title": "Search the sand",
+        "hint": "The coil switches off and listens. How long does the find answer?",
+        "find": "In the sand lies",
+        "mute": "Silence ring-pulls",
+        "all": "Report everything",
+        "caption_sand": "The find is drawn twice its size, the coil seen from a little above. Left, the voltage after 15 µs; right, the length of the answer. Arcs mean the device beeps.",
+        "caption_answer": "Bold: your find. Pale: the four others in the same place. Upright: 15 and 40 µs, the two moments at which the device measures. Each step up is ten times as much.",
+        "side": "Coil beside the find",
+        "side_hint": "How far the coil's middle is from the find. Moved by hand, the sweep stops.",
+        "depth": "Depth",
+        "depth_hint": "From the find to the coil.",
+        "reject": "Silent if shorter than",
+        "reject_hint": "Finds whose answer dies away sooner are not reported. At 0 the device reports everything.",
+        "coil": "Coil diameter",
+        "coil_hint": "A wide coil reaches deeper, but is weaker close above the find.",
+        "sound_hint": "The device beeps over the find: the longer the answer, the higher; the stronger, the louder. The tone is our choice.",
+        "measured_tile": "Length of the answer",
+        "measured_note": "worked out from 15 and 40 µs",
+        "tau_tile": "Slowest current",
+        "tau_note": "time until 37 % is left",
+        "early_tile": "Voltage after 15 µs",
+        "early_note": "after 40 µs: {{late}} µV",
+        "deepest_tile": "Heard down to",
+        "deepest_note": "right under the coil",
+        "field_tile": "Field at the find",
+        "tone_tile": "Tone",
+        "tone_note": "this high when it beeps",
+        "status": {
+          "deep": "Too deep: under this coil the find would be heard only down to {{deepest}} cm.",
+          "beside": "Here beside the find the answer stays below 5 µV; the device hears nothing.",
+          "muted": "The device hears the find but stays silent: its answer lasts {{us}} µs, less than your limit of {{limit}} µs.",
+          "sounds": "The device beeps: {{uv}} µV after 15 µs, length of the answer {{us}} µs."
+        }
+      },
+      "sweet": {
+        "answer": "By how long the answer lasts. In the silver franc the current keeps going for long; the device measures some 70 µs. In the ring-pull it dies away in 20 µs. Set the limit to 25 µs and in this model the ring-pull, whose size we assumed, falls silent, while the silver franc goes on beeping.",
+        "caption": "The length the device measures for each find in this model; the sizes of the rings and the foil are our choice. Each mark on the axis is ten times the last. Bold: what still beeps with a limit of 25 µs.",
+        "franc": "The trick has a price. Today's franc is the same size but conducts 17 times worse. It answers for only 11.6 µs, less than the ring-pull, and falls silent with it. So does the gold ring, with 15.6 µs. The device hears neither silver nor value, only how long a current takes. Whoever wants to find the gold ring digs up ring-pulls too.",
+        "loud": "Loudness does not help either. At a depth of 15 cm today's franc makes a voltage of 88 µV after 15 µs, the silver one only some 30 µV: what dies away fast is loud at first. After 40 µs it is the other way round, 10 against 22 µV."
+      },
+      "model": {
+        "intro": "When the coil's field vanishes, the metal holds against it: a current springs up that keeps the field going for the first instant. The resistance uses it up. As long as it flows, the find is a small magnet, and because that magnet weakens, a voltage arises in the coil.",
+        "disc": "In a flat coin several currents die away side by side, each with a time of its own. The slowest counts in the end. Its time grows with radius and thickness and falls with the resistivity.",
+        "ring": "In a closed ring there is only one current. It dies away with inductance over resistance. The ring is reckoned as a round wire of the same cross-section.",
+        "metals": "That gives 205 µs for the silver franc, 12.1 µs for today's franc, 19.7 µs for the ring-pull, 15.6 µs for the gold ring and 2.6 µs for the foil. Until 1967 the franc was 83.5 % silver; since then it has been copper and nickel.",
+        "field": "The coil's field on its axis before it is switched off. At a depth of 15 cm it is 53 µT here.",
+        "voltage": "The voltage in the coil at the time t. The field is squared: once for the way there and once for the way back. α says how strong a magnet the find becomes, (I) for the flat coin and the foil, (II) for the ring.",
+        "depth": "There and back together, the signal falls with the sixth power of the depth far below the coil.",
+        "deep": "That is why a metal detector does not hear far. For the silver franc, going from 20 to 40 cm makes the signal 31 times weaker; at great depth every doubling makes it 64 times weaker. In this model it is heard down to 23 cm, with a coil 50 cm across down to 34 cm.",
+        "to_coins": "The same currents, woken by a moving magnet, throw coins through the air:",
+        "to_inductionhob": "And without switching off, with alternating current, they heat a pan:"
+      },
+      "computed": {
+        "closed": "Everything is there as a formula; nothing is stepped through time. For the flat coin the page takes the thirty currents of a published table. Together they carry the whole magnet; the slowest alone carries 72 %.",
+        "measured": "This is how the device gets the length: it measures the voltage twice and works out how fast it falls. For the silver franc that is 72 instead of 205 µs, because at first the faster currents still flow too.",
+        "beside": "Beside the axis the field takes two elliptic integrals. Right above the find, at x = 0, they give the simple formula from above. Further out the field runs level past the find; there the coil hears nothing.",
+        "assumed": "Our choices are: 20 turns, 2 A, the moments 15 and 40 µs, the threshold of 5 µV and the tone. So are the finds: a ring-pull 18 mm across with 2 mm² of aluminium 5182, the alloy of many can lids, a gold ring of 19 mm with 3 mm² of four parts gold and one part silver, a round piece of foil 4 cm across and 15 µm thick. Both francs have the size of today's, 23.2 mm and 1.55 mm. For copper-nickel the value of an alloy with 30 % nickel is used; the franc has 25 %.",
+        "left_out": "Not in the model: the ground's own answer, iron, which is magnetised as well, finds that lie aslant, interference, and the time the coil's current needs to build up and to end. Nor does the current reach the middle of the coin at once; in the silver franc that takes about 15 µs, and until then its values are only rough. That touches its voltage after 15 µs and the length worked out from it. Many devices work not with pulses but with alternating current. They too, says Wikipedia, confuse some metals, such as tinfoil and gold."
+      },
+      "symbols": {
+        "taun": "time until the nth current has fallen to 37 %",
+        "mu0": "magnetic constant",
+        "a": "radius of the coin or ring",
+        "d": "thickness of the coin",
+        "rho": "resistivity of the metal",
+        "Lambda": "number from the table for flat discs, 0.877 for the slowest current",
+        "tau": "time until the current has fallen to 37 %",
+        "L": "inductance of the ring",
+        "R": "resistance once round the ring",
+        "s": "cross-section of the ring",
+        "B": "the coil's field at the find, along its axis",
+        "N": "turns of the coil",
+        "I": "current in the coil before switching off",
+        "b": "radius of the coil",
+        "z": "depth of the find below the coil",
+        "V": "voltage in the coil",
+        "alpha": "strength of the magnet in the find, per tesla",
+        "pn": "the nth current's share of the magnet",
+        "t": "time since switching off",
+        "T": "length of the answer as the device works it out",
+        "t12": "the two moments of measuring, 15 and 40 µs",
+        "V12": "the two voltages measured",
+        "x": "distance of the find from the axis",
+        "q": "auxiliary: square of the distance to the coil's farthest point",
+        "g": "auxiliary number in front of the second integral",
+        "KE": "complete elliptic integrals of the first and second kind for the parameter m",
+        "m": "parameter of the two integrals"
+      }
+    },
+    "checks": {
+      "cases": {
+        "metaldetector": {
+          "disc": {
+            "title": "The silver franc: 205 µs",
+            "setting": "Silver franc at a depth of 15 cm, as at the start.",
+            "reads": "Magnetic constant times radius times thickness, over 2π, the table's number and the resistivity.",
+            "why": "Checks how long the slowest current in the coin lives. What the device can tell apart depends on it.",
+            "step": "The source gives a thin disc's answer to a swinging field as a sum with one pole each. A pole on the imaginary axis is a current that dies away; the place of the first, Λ₁, gives its time. Radius 11.6 mm, thickness 1.55 mm, 2.0 µΩ·cm from the range 1.8 to 2.1 for silver with copper."
+          },
+          "ring": {
+            "title": "The ring-pull: 19.7 µs",
+            "setting": "Ring-pull at a depth of 15 cm.",
+            "reads": "The ring's inductance over its resistance.",
+            "why": "Checks the time below which the device should stay silent.",
+            "step": "One source says that L/R sets the length, the other gives L for a loop of round wire. The flat ring is replaced by a wire of the same cross-section: radius 9 mm, 2 mm², 5.6 µΩ·cm."
+          },
+          "metal": {
+            "title": "The same coin, 17 times shorter",
+            "setting": "Today's franc at a depth of 15 cm, compared with the silver franc.",
+            "reads": "For the same shape the times go inversely as the resistivities.",
+            "why": "Checks that the metal alone makes the difference.",
+            "step": "In the formula for the disc, radius and thickness are the same for both coins and cancel. What is left is 34 and 2.0 µΩ·cm."
+          },
+          "field": {
+            "title": "The field at a depth of 15 cm: 0.053 mT",
+            "setting": "Coil 25 cm across, right above the find.",
+            "reads": "The field on the axis of a loop, times 20 turns.",
+            "why": "Checks the field, which is in every signal twice. The page reckons it by the general formula for any place."
+          },
+          "moment": {
+            "title": "The coin as a magnet: 175 µA·m²",
+            "setting": "Silver franc at a depth of 15 cm, right after switching off.",
+            "reads": "Eight thirds of the radius cubed, over the magnetic constant, times the field.",
+            "why": "Checks how strongly the answer begins. In the first instant the metal does not matter, only the radius.",
+            "step": "The source reckons a thin disc that keeps a field out entirely, in Gaussian units: 2a³H/(3π). In this page's units that becomes 8a³B/(3μ₀). The coin that keeps its field is the same case with the sign reversed."
+          },
+          "depth": {
+            "title": "From 20 to 40 cm: 31.5 times weaker",
+            "setting": "Silver franc at a depth of 40 cm, compared with 20 cm.",
+            "reads": "The ratio of the brackets in the field's formula, cubed.",
+            "why": "Checks how fast the signal vanishes with depth.",
+            "step": "On the axis the field falls with the bracket to the power 3/2. The signal contains it twice, there and back, so to the power 3."
+          }
+        }
+      },
+      "symbols": {
+        "metaldetector_taus": "times for the silver franc (A) and today's (B)",
+        "metaldetector_rhos": "their resistivities",
+        "metaldetector_m": "strength of the magnet in the find",
+        "metaldetector_V2040": "voltage at a depth of 20 and of 40 cm",
+        "metaldetector_tau": "time until the current has fallen to 37 %",
+        "metaldetector_mu0": "magnetic constant",
+        "metaldetector_a": "radius of the coin or ring",
+        "metaldetector_d": "thickness of the coin",
+        "metaldetector_rho": "resistivity of the metal",
+        "metaldetector_Lambda": "number from the table for flat discs, 0.877 for the slowest current",
+        "metaldetector_L": "inductance of the ring",
+        "metaldetector_R": "resistance once round the ring",
+        "metaldetector_s": "cross-section of the ring",
+        "metaldetector_B": "the coil's field at the find, along its axis",
+        "metaldetector_N": "turns of the coil",
+        "metaldetector_I": "current in the coil before switching off",
+        "metaldetector_b": "radius of the coil",
+        "metaldetector_z": "depth of the find below the coil"
+      }
+    }
+  }
+}

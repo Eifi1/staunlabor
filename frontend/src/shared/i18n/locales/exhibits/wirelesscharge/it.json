@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wirelesscharge": {
+      "at": {
+        "device": "Nel caricatore c’è una bobina piatta di filo, nel dorso del telefono una seconda. In mezzo ci sono solo plastica, vetro o il piano di un tavolo. La corrente alternata nella bobina in basso crea un campo magnetico, e questo campo muove una corrente in quella in alto.",
+        "you": "Sposti il telefono di lato e lo sollevi. Cerchi il punto in cui non arriva più nulla, poi vada oltre."
+      },
+      "view_table": "Caricatore e telefono in sezione, con le bobine, le linee di campo e la parte che arriva",
+      "view_share": "La parte che arriva secondo lo spostamento del telefono: con condensatore, senza, e a corrente invariata nel caricatore",
+      "view_coupling": "L’accoppiamento secondo lo spostamento: cala, passa per zero e più in là è debolmente negativo",
+      "scene": {
+        "phone": "Telefono",
+        "charger": "Caricatore",
+        "arrives": "Arriva il {{share}}%"
+      },
+      "chart": {
+        "with": "con condensatore",
+        "without": "senza condensatore",
+        "held": "potenza a corrente invariata nel caricatore",
+        "percent": "parte che arriva, %",
+        "aside": "spostamento, mm",
+        "coupling": "Accoppiamento k",
+        "from_below": "più campo da sotto",
+        "from_behind": "più da dietro"
+      },
+      "play": {
+        "title": "Spostare il telefono",
+        "hint": "Fino a che distanza arriva ancora qualcosa?",
+        "to_middle": "Centro",
+        "to_shifted": "2 cm a lato",
+        "to_spot": "Punto morto",
+        "capacitor": "La bobina del telefono è",
+        "with": "con condensatore",
+        "without": "senza condensatore",
+        "caption_table": "In sezione, visto di lato; i punti sono i fili. Frecce: in che verso il campo del caricatore attraversa la bobina del telefono, non quanto è forte. La barra mostra la parte che arriva nel caso migliore.",
+        "caption_share": "In grassetto la Sua impostazione; il punto è il Suo telefono. La terza curva mostra che cosa resterebbe della potenza al centro se il caricatore non regolasse la corrente.",
+        "offset": "Spostamento",
+        "offset_hint": "Dal centro di una bobina al centro dell’altra.",
+        "gap": "Distanza tra le bobine",
+        "gap_hint": "In verticale: il guscio, una custodia o il piano di un tavolo.",
+        "quality": "Qualità delle bobine",
+        "quality_hint": "Più è alta, meno il filo scalda. Nella produzione di massa ci si aspettano valori intorno a 100.",
+        "share_tile": "Arriva, al massimo",
+        "share_note_without": "senza condensatore: {{other}}%",
+        "share_note_with": "con condensatore: {{other}}%",
+        "heat_tile": "Calore nelle bobine",
+        "heat_note": "perché arrivino {{watts}} W",
+        "heat_none": "arriverebbe meno dell’1%",
+        "held_tile": "Potenza a corrente invariata",
+        "held_note": "rispetto al centro, alla stessa altezza",
+        "coupling_tile": "Accoppiamento k",
+        "coupling_note": "al centro: {{middle}}",
+        "merit_tile": "Accoppiamento per qualità, U",
+        "merit_note": "con il condensatore la parte dipende solo da questo",
+        "spot_tile": "Punto morto",
+        "spot_note": "tanto lontano dal centro, a questa distanza",
+        "status": {
+          "middle": "Esattamente una sopra l’altra: nel caso migliore arriva il {{share}}%.",
+          "aside": "A {{aside}} mm dal centro: nel caso migliore arriva ancora il {{share}}%, al centro il {{middle}}%.",
+          "dead": "Punto morto a {{spot}} mm: nella bobina sale tanto campo quanto ne scende. Non arriva quasi nulla.",
+          "little": "Qui arriva meno dell’1%: le bobine condividono troppo poco campo.",
+          "beyond": "A {{aside}} mm, oltre il punto morto a {{spot}} mm: il campo che ritorna porta di nuovo, nel caso migliore, il {{share}}%."
+        }
+      },
+      "sweet": {
+        "answer": "Attraverso il campo magnetico. Sale al centro della bobina in basso e ritorna passando all’esterno. Se il telefono è lì sopra, il campo attraversa la sua bobina e, poiché cambia di continuo, vi muove una corrente. Un tavolo di legno lo disturba appena.",
+        "caption": "L’accoppiamento delle due bobine a 4 mm di distanza: quale parte del campo hanno in comune. Sotto zero attraversa il telefono più campo da dietro che da sotto.",
+        "spot": "Il punto è la via del ritorno. Accanto alla bobina lo stesso campo scende di nuovo. Con 4 mm di distanza le due vie si annullano a 25,0 mm dal centro, benché le bobine si sovrappongano ancora: lì non arriva nulla. A 30 mm prevale il ritorno e, nel caso migliore, arriva di nuovo il 66,8%.",
+        "real": "Questo vale per il modello di due bobine rotonde uguali in aria. Su bobine vere di 30 mm di diametro è stato misurato lo stesso andamento: in calo, attraverso lo zero, poi debolmente negativo. Alcuni caricatori più recenti non lasciano che accada: un anello di magneti attira il telefono al centro."
+      },
+      "model": {
+        "intro": "Ogni bobina qui ha dieci spire rotonde in un piano, da 19 a 40 mm di diametro. Prima si calcola quanto campo le due bobine condividono, poi quanta potenza diventa calore nel loro filo lungo il percorso.",
+        "turns": "Ciò che una spira trasmette a un’altra: si somma su tutte le coppie di pezzetti di filo. Quelli nello stesso verso contano positivi, gli opposti negativi, i vicini più dei lontani.",
+        "coupling": "Tutte le coppie di spire insieme, rispetto a una bobina da sola. 1 vorrebbe dire che tutto il campo è comune. Al centro qui è 0,625, a 20 mm 0,103. Valori tipici sono da 0,3 a 0,6.",
+        "losses": "Un accoppiamento debole non vuol dire ancora che la potenza vada persa. Il campo che manca il telefono ritorna alla bobina. In questo modello si perde solo ciò che la corrente trasforma in calore nel filo. Con un accoppiamento debole serve più corrente, quindi c’è più calore.",
+        "merit": "Accoppiamento per qualità. La qualità confronta la tensione che la bobina genera con quella che il suo filo consuma. Due bobine due volte migliori compensano metà accoppiamento.",
+        "share": "La parte massima che può arrivare, con un condensatore nel telefono e il carico più favorevole. Dipende solo da U.",
+        "numbers": "Con qualità 100 e 4 mm di distanza sono il 96,9% al centro e ancora l’82,4% a 20 mm. Perché arrivino 5 W, nelle bobine 0,2 W diventano calore, a lato 1,1 W. Anche attraverso 20 mm di tavolo al centro arriverebbe al massimo l’85,9%.",
+        "capacitor": "Il condensatore è la risonanza. La bobina del telefono si oppone proprio alla corrente che deve fornire; un condensatore adatto annulla esattamente questo effetto, come un’altalena spinta al ritmo giusto. Senza, al centro arriva ancora il 94,3%, ma a 20 mm solo il 34,5%, e 5 W costano 9,5 W di calore.",
+        "held": "Se il caricatore mantenesse la sua corrente e il carico restasse uguale, la potenza calerebbe con il quadrato dell’accoppiamento: a 9 mm a circa la metà, a 20 mm al 2,7%. Per questo un caricatore si regola.",
+        "to_transformer": "Con il ferro attraverso le due bobine quasi nessun campo si disperde:",
+        "to_rfid": "Con molta meno potenza una carta vive del campo del suo lettore:"
+      },
+      "computed": {
+        "closed": "Le due bobine formano cento coppie di spire. Il campo di una spira è dato da una formula; lungo la seconda si somma in 32 passi uguali su mezzo giro. La pagina trova il punto morto dimezzando un tratto trenta volte. Non servono passi nel tempo.",
+        "potential": "Il potenziale vettore di una spira. Sommato lungo una seconda spira dà M₁₂ per ogni ampere. K ed E si calcolano con la media aritmetico-geometrica.",
+        "general": "La parte nei due casi: σ è 0 con il condensatore e 1 senza. x è il carico più favorevole. Con σ = 0 si ritrova la formula semplice di prima.",
+        "assumed": "Scelte nostre: due bobine uguali, dieci spire in uno strato, filo di 1 mm, qualità 100, 4 mm di distanza e 5 W per il telefono. I diametri di 19 e 40 mm sono quelli che Wikipedia indica per una bobina di riferimento in un caricatore; lì sono 20 spire in due strati e, nel telefono, un rettangolo.",
+        "left_out": "Non sono nel modello: i fogli magnetici dietro le bobine, che portano più campo dall’altra parte, il metallo del telefono, le perdite dell’elettronica e il fatto che un carico vero è di rado il più favorevole. Molti caricatori inoltre lavorano apposta un po’ fuori risonanza. Un condensatore anche nel caricatore qui non cambierebbe la parte, solo la tensione necessaria. Un apparecchio vero dà quindi altri valori, non solo un po’ più bassi."
+      },
+      "symbols": {
+        "M12": "ciò che due spire si trasmettono",
+        "M": "ciò che le bobine intere si trasmettono (mutua induttanza)",
+        "mu0": "costante magnetica",
+        "l": "pezzetti dei due fili, con la loro direzione",
+        "s": "distanza tra i due pezzetti",
+        "k": "accoppiamento delle due bobine",
+        "L": "induttanza di una bobina",
+        "U": "accoppiamento per qualità",
+        "Q": "qualità di una bobina",
+        "omega": "pulsazione della corrente alternata",
+        "R": "resistenza di una bobina",
+        "eta": "parte della potenza che arriva",
+        "P": "potenza nel telefono, qui e al centro",
+        "k0": "accoppiamento qui e al centro",
+        "A": "potenziale vettore della spira",
+        "I": "corrente nella spira",
+        "a": "raggio della spira",
+        "r": "distanza dal suo asse",
+        "z": "altezza sopra il suo piano",
+        "g": "numero dato dai due integrali",
+        "KE": "integrali ellittici completi di m",
+        "m": "misura della posizione, da 0 a 1",
+        "x": "carico più favorevole, rispetto alla resistenza della bobina",
+        "N": "denominatore: tutta la potenza che entra",
+        "sigma": "0 con condensatore, 1 senza"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wirelesscharge_mu0": "costante magnetica",
+        "wirelesscharge_l": "pezzetti dei due fili, con la loro direzione",
+        "wirelesscharge_s": "distanza tra i due pezzetti",
+        "wirelesscharge_k": "accoppiamento delle due bobine",
+        "wirelesscharge_L": "induttanza di una bobina",
+        "wirelesscharge_U": "accoppiamento per qualità",
+        "wirelesscharge_Q": "qualità di una bobina",
+        "wirelesscharge_omega": "pulsazione della corrente alternata",
+        "wirelesscharge_R": "resistenza di una bobina",
+        "wirelesscharge_eta": "parte della potenza che arriva",
+        "wirelesscharge_M": "mutua induttanza",
+        "wirelesscharge_Mij": "mutua induttanza delle spire i e j",
+        "wirelesscharge_r": "raggio di entrambe le spire",
+        "wirelesscharge_z": "distanza tra i due piani",
+        "wirelesscharge_d": "spostamento tra i due centri",
+        "wirelesscharge_I1": "corrente nella bobina del caricatore",
+        "wirelesscharge_I2": "corrente nella bobina del telefono",
+        "wirelesscharge_RL": "resistenza del carico"
+      },
+      "cases": {
+        "wirelesscharge": {
+          "turns": {
+            "title": "Due spire affiancate: −24,57 nH",
+            "setting": "Telefono a 30 mm, dove anche l’accoppiamento è negativo. Si calcola con le misure della fonte.",
+            "reads": "La somma su tutte le coppie di pezzetti di filo dei due cerchi.",
+            "why": "Verifica il mattone da cui segue tutto, segno compreso: il campo arriva da dietro. Il numero sta in un articolo che rifà l’esempio di un manuale."
+          },
+          "share": {
+            "title": "A 20 mm: l’82,4%",
+            "setting": "4 mm di distanza, qualità 100, con condensatore.",
+            "reads": "La parte massima possibile, solo da accoppiamento per qualità.",
+            "why": "Verifica la formula che fissa la parte con il condensatore. L’U viene dalla pagina stessa."
+          },
+          "coils": {
+            "title": "Le bobine intere, pezzo per pezzo: 0,161",
+            "setting": "10 mm di distanza, 15 mm di spostamento.",
+            "reads": "Tutte le cento coppie di spire, divise per l’induttanza di una bobina.",
+            "why": "Verifica l’accoppiamento per un’altra via, senza integrali ellittici.",
+            "step": "Ogni spira è divisa in 64 pezzi diritti e la formula per due cerchi è sommata su tutte le coppie di pezzi. Si aggiunge l’induttanza: ogni spira da sola, con la formula per un cerchio di filo tondo, e ciò che le spire di una bobina si trasmettono."
+          },
+          "bare": {
+            "title": "Senza condensatore: il 34,5%",
+            "setting": "A 20 mm, 4 mm di distanza, qualità 100, senza condensatore.",
+            "reads": "La corrente nel telefono dalla tensione trasmessa, poi la parte massima tra tutti i carichi.",
+            "why": "Verifica quanto conta il condensatore. L’accoppiamento viene dalla pagina stessa.",
+            "step": "Le fonti dicono che il campo crea una tensione nella bobina in alto e che la risonanza aiuta quando l’accoppiamento è debole. Da qui si imposta il circuito, e il carico migliore si restringe per tentativi, non con la formula della pagina."
+          },
+          "measured": {
+            "title": "Misurato su bobine vere: 0,43",
+            "setting": "Telefono al centro, 6,7 mm di distanza.",
+            "reads": "La distanza è ingrandita nel rapporto dei diametri; l’accoppiamento resta uguale.",
+            "why": "Confronta il modello con una misura. Con 0,46 sta l’8% più in alto; la fonte non dà le spire né il diametro interno delle bobine misurate.",
+            "step": "Il valore è letto su un grafico, con una precisione di circa 0,01: bobine di 30 mm di diametro, a 5 mm, non spostate. Quelle della pagina misurano 40 mm. Se tutte le lunghezze crescono nello stesso rapporto, l’accoppiamento resta uguale; così 5 diventano 6,7 mm."
+          }
+        }
+      }
+    }
+  }
+}

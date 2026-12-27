@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "iodineclock": {
+      "view_scene": "Zwei Bechergläser mit klarer oder blauer Flüssigkeit, darunter je ein Balken für den Helfer und die Uhr",
+      "view_inside": "Menge des Helfers, des entstandenen und des übrigen Iods im linken Becher über der Zeit",
+      "view_warmth": "Wartezeit bis zum Blau über der Temperatur, mit vier gemessenen Zeiten",
+      "scene": {
+        "reference": "Vergleich",
+        "you": "Ihr Becher",
+        "helper": "Helfer"
+      },
+      "at": {
+        "pour": "Vor Ihnen stehen zwei Bechergläser. In jedes werden zwei klare Flüssigkeiten zusammengegossen. Eine Weile sieht man nichts. Dann wird der Inhalt innert Sekunden dunkelblau.",
+        "history": "Das Blau ist Iod mit Stärke; die Stärke ist in einer der beiden Flüssigkeiten. Hans Heinrich Landolt beobachtete eine solche Ioduhr 1886 als Erster, mit anderen Stoffen als hier.",
+        "you": "Links steht immer dieselbe Mischung zum Vergleich. Rechts mischen Sie selbst und stellen die Temperatur ein."
+      },
+      "play": {
+        "title": "Zusammengiessen und warten",
+        "hint": "Raten Sie zuerst: Welcher Becher wird früher blau? Am Anfang ist rechts halb so viel Iodid wie links.",
+        "caption": "Der Balken zeigt, wie viel vom Helfer noch da ist. Wie dunkel das Blau bei wie viel Iod aussieht, ist gezeichnet, nicht berechnet.",
+        "iodide": "Iodid",
+        "iodide_hint": "Daraus entsteht das Iod. Links sind es 42.1 mmol/l. Die Einheit mmol/l zählt die Teilchen je Liter; 1 mmol/l sind 1000 µmol/l.",
+        "persulfate": "Persulfat",
+        "persulfate_hint": "Es macht aus Iodid Iod. Links sind es 42.1 mmol/l.",
+        "thiosulfate": "Helfer (Thiosulfat)",
+        "thiosulfate_hint": "Er macht aus Iod wieder Iodid und wird dabei verbraucht. Links sind es 1.26 mmol/l. Bei null gibt es keinen Helfer.",
+        "celsius": "Temperatur",
+        "wait": "Ihr Becher: blau nach",
+        "reference": "Vergleich: blau nach",
+        "rate": "Iod, das entsteht",
+        "rate_note": "am Anfang, in Ihrem Becher",
+        "undone": "Iod, das der Helfer wegräumt",
+        "undone_note": "insgesamt, in Ihrem Becher",
+        "seen": "So viel Iod sieht man",
+        "turn": "Vom letzten Helfer bis zum Blau",
+        "status": {
+          "ready": "Beide Becher sind eben zusammengegossen. Die Uhr steht noch.",
+          "none": "Beide Becher sind klar. Iod entsteht schon, aber es bleibt noch zu wenig übrig.",
+          "reference": "Der Vergleich ist blau, nach {{reference}}. Ihr Becher ist noch klar.",
+          "you": "Ihr Becher ist blau, nach {{you}}. Der Vergleich ist noch klar.",
+          "both": "Beide sind blau. Ihr Becher hat {{ratio}}-mal so lange gewartet wie der Vergleich."
+        }
+      },
+      "inside": {
+        "time": "Zeit in s",
+        "amount": "Menge in mmol/l",
+        "blue": "blau",
+        "helper": "Helfer",
+        "made": "Iod insgesamt",
+        "free": "übriges Iod",
+        "caption": "Der linke Becher im Modell. Gestrichelt: alles Iod, das je entstanden ist. Es entsteht von Anfang an fast gleich schnell."
+      },
+      "warmth": {
+        "celsius": "Temperatur in °C",
+        "wait": "Zeit bis zum Blau in s",
+        "caption": "Linie: das Modell. Punkte: Zeiten aus einem Laborbericht, je das Mittel aus zwei Läufen, mit 42.1 mmol/l Iodid und 21.1 mmol/l Persulfat. Bei 21 °C braucht das Modell 22 % länger als gemessen."
+      },
+      "model": {
+        "answer": "Die Flüssigkeit wartet nicht wirklich. Vom ersten Augenblick an laufen zwei Reaktionen: Eine langsame macht Iod, eine schnelle räumt es weg. Man sieht erst etwas, wenn der schnellen ihr Stoff ausgeht.",
+        "slow": "Die langsame Reaktion: Persulfat nimmt dem Iodid Elektronen weg. Es entstehen Sulfat und Iod.",
+        "fast": "Die schnelle Reaktion: Thiosulfat, der Helfer, gibt dem Iod die Elektronen zurück. Aus dem Iod wird wieder Iodid, und der Helfer ist verbraucht.",
+        "rate_intro": "Wie lange es dauert, bestimmt die langsame Reaktion.",
+        "rate": "Es entsteht umso mehr Iod je Sekunde, je mehr Persulfat und je mehr Iodid da ist.",
+        "wait": "Zwei Teilchen des Helfers räumen ein Iod weg. Ist halb so viel Iod entstanden, wie Helfer da war, ist der Helfer fort. Die Formel gilt, solange nur wenig Persulfat verbraucht ist; im linken Becher sind es bis dahin 1.5 %.",
+        "order": "Die Uhr verrät so, wovon die Reaktion abhängt. Halb so viel Iodid heisst doppelt so lange warten, halb so viel Persulfat auch: Die Reaktion ist in beiden erster Ordnung. Mit halb so viel Helfer vergehen im linken Becher im Modell nur 50 statt 97 s.",
+        "warmth": "Wärme beschleunigt die langsame Reaktion. 10 °C wärmer als im linken Becher, und sie läuft im Modell doppelt so schnell: Es wird nach 48 statt 97 s blau.",
+        "pulse": "Diese Uhr schlägt einmal, dann ist der Helfer fort. Es gibt auch Mischungen, die ihre Farbe immer wieder wechseln:",
+        "pulse_link": "Die pulsierende Reaktion"
+      },
+      "computed": {
+        "before": "Solange Helfer da ist, kommt jedes verbrauchte Iodid sofort zurück. Das Iodid bleibt also gleich, nur das Persulfat nimmt ab.",
+        "gone": "Das Persulfat fällt exponentiell. Aufgelöst nach der Zeit ergibt das, wann der Helfer fort ist: im linken Becher nach 94 s.",
+        "after": "Danach bleibt das Iod übrig, und jedes Iod kostet zwei Iodid. Auch diese Gleichung wird in geschlossener Form gelöst, ohne Zeitschritte.",
+        "seen": "Als blau gilt der Becher ab 20 µmol/l übrigem Iod. So wenig sieht man mit Stärke bereits, schreibt Wikipedia.",
+        "sources": "Wie schnell die Reaktion ist, stammt aus einem Laborbericht vom Montgomery College (2010): die Gerade durch vier Temperaturen von 10 bis 40 °C. Darunter und darüber ist sie verlängert. Das Modell folgt dieser Geraden und nicht den einzelnen Zeiten. Bei 21 °C dauert es darum 22 bis 28 % länger als in den drei Versuchen des Berichts, bei den anderen Temperaturen weicht es höchstens 4 % ab.",
+        "left_out": "Weggelassen sind: das Mischen, dass sich Iod mit Iodid verbindet, dass Salze die Reaktion beschleunigen und dass das Blau der Stärke in der Wärme blasser wird. Die schnelle Reaktion gilt als augenblicklich."
+      },
+      "sweet": {
+        "trick": "Im linken Becher entsteht von der ersten Sekunde an Iod. Der Helfer räumt es weg, so schnell es kommt: 630 µmol/l, über dreissigmal so viel, wie man sehen könnte. Nur der Helfer wird dabei weniger, und der ist farblos.",
+        "sudden": "Nach 94 s ist er im Modell aufgebraucht. Kein Iod verschwindet mehr, und 3 s später ist das Blau zu sehen, nach 97 s. Im Labor wurde dieselbe Mischung schon nach 75.6 s blau. Ganz ohne Helfer wäre es im Modell schon 3 s nach dem Zusammengiessen so weit.",
+        "clock": "Der Helfer ist also die Uhr: Seine Menge misst ab, wie viel Iod entstehen muss, bis man es sieht."
+      },
+      "symbols": {
+        "persulfate": "Persulfat",
+        "iodide": "Iodid",
+        "sulfate": "Sulfat",
+        "iodine": "Iod",
+        "thiosulfate": "Thiosulfat, der Helfer",
+        "tetrathionate": "Tetrathionat",
+        "r": "Iod, das je Liter und Sekunde entsteht",
+        "k": "Geschwindigkeitskonstante der langsamen Reaktion",
+        "P": "Persulfat",
+        "I": "Iodid",
+        "t": "Zeit seit dem Zusammengiessen",
+        "S": "Helfer am Anfang",
+        "A": "Vorfaktor",
+        "E": "Aktivierungsenergie",
+        "R": "Gaskonstante",
+        "T": "absolute Temperatur",
+        "P0": "Persulfat am Anfang",
+        "y": "übriges Iod",
+        "P1": "Persulfat, wenn der Helfer fort ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "iodineclock": {
+          "forty_degrees": {
+            "title": "40 °C: nach 52 s blau",
+            "setting": "42.1 mmol/l Iodid, 21.1 mmol/l Persulfat, 1.26 mmol/l Helfer, 39.85 °C (313 K).",
+            "reads": "Im Laborbericht steht für diese Mischung eine Zeit von 52 s.",
+            "why": "Prüft die Wartezeit in der Wärme. Das Modell folgt der Geraden durch vier Temperaturen und kommt auf 53.9 s."
+          },
+          "thirty_degrees": {
+            "title": "30 °C: nach 108 s blau",
+            "setting": "Dieselbe Mischung bei 29.85 °C (303 K).",
+            "reads": "Im Laborbericht steht dafür eine Zeit von 107.8 s.",
+            "why": "Prüft die Wartezeit bei einer zweiten Temperatur. Das Modell kommt auf 103.9 s."
+          },
+          "half_iodide": {
+            "title": "Halb so viel Iodid: doppelt so lange",
+            "setting": "21.1 statt 42.1 mmol/l Iodid, sonst wie der Vergleich, bei 20.85 °C (294 K).",
+            "reads": "Der Bericht nennt 153.9 und 75.6 s.",
+            "why": "Prüft, wie die Wartezeit vom Iodid abhängt: gemessen das 2.04-Fache, im Modell das 2.00-Fache."
+          },
+          "energy": {
+            "title": "Aktivierungsenergie: 51.4 kJ/mol",
+            "setting": "Die Mischung vom Anfang.",
+            "reads": "Ein Labor in Karachi mass 1979 ohne zusätzliches Salz 51.39 kJ/mol.",
+            "why": "Prüft, wie stark die Wärme wirkt, an einer zweiten Quelle. Die Seite rechnet mit 51.7 kJ/mol."
+          },
+          "ten_degrees": {
+            "title": "10 °C wärmer: doppelt so schnell",
+            "setting": "Die Mischung vom Anfang; verglichen werden 294 und 304 K.",
+            "reads": "Der Bericht nennt die Gerade für den Logarithmus der Geschwindigkeitskonstante. Als Faustregel nennt Wikipedia das Zwei- bis Dreifache.",
+            "why": "Prüft den Einfluss der Temperatur.",
+            "step": "Zwei Punkte der Geraden voneinander abgezogen geben den Logarithmus des Verhältnisses, hier 2.01."
+          },
+          "summed": {
+            "title": "Schritt für Schritt: 193 s",
+            "setting": "Die Mischung vom Anfang.",
+            "reads": "Der Bericht nennt die Reaktion in beiden Stoffen erster Ordnung, Oxford beschreibt das Ende des Helfers, Wikipedia die sichtbare Menge Iod.",
+            "why": "Prüft die geschlossene Formel der Seite gegen eine Summe in kleinen Schritten.",
+            "step": "Jede kleine Menge Iod braucht so lange, wie sie geteilt durch die Geschwindigkeit ergibt. Zusammengezählt wird bis zum Ende des Helfers und weiter, bis 20 µmol/l übrig sind."
+          }
+        }
+      },
+      "symbols": {
+        "iodineclock_t": "Zeit bis zum Blau",
+        "iodineclock_S": "Helfer am Anfang",
+        "iodineclock_k": "Geschwindigkeitskonstante",
+        "iodineclock_P": "Persulfat",
+        "iodineclock_I": "Iodid",
+        "iodineclock_thalf": "Zeit mit halb so viel Iodid",
+        "iodineclock_twhole": "Zeit mit dem ganzen Iodid",
+        "iodineclock_A": "Vorfaktor",
+        "iodineclock_E": "Aktivierungsenergie",
+        "iodineclock_R": "Gaskonstante",
+        "iodineclock_T": "absolute Temperatur",
+        "iodineclock_k1": "Geschwindigkeitskonstante, kälter",
+        "iodineclock_k2": "Geschwindigkeitskonstante, wärmer",
+        "iodineclock_T1": "tiefere Temperatur",
+        "iodineclock_T2": "höhere Temperatur",
+        "iodineclock_dx": "kleine Menge Iod"
+      }
+    }
+  }
+}

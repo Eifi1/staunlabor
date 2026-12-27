@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "riverstones": {
+      "at": {
+        "river": "Un fiume scende ripido nella gola, piano nella valle e quasi per nulla prima del mare. Nella gola ci sono massi, nella valle ghiaia, e al mare arrivano sabbia e fango.",
+        "do": "Metta un sasso spigoloso alla sorgente e lo affidi alla piena. Dove si arrotonda, e dove si ferma? Provi anche con un masso, con la sabbia e con il fango."
+      },
+      "river": {
+        "view": "Il fiume di lato, dalla sorgente al mare, con il sasso sul fondo e lo stesso sasso ingrandito",
+        "gorge": "gola",
+        "valley": "valle",
+        "sea": "mare",
+        "width": "largo {{size}} mm",
+        "largest": "Il sasso più grande che qui rotola, in mm",
+        "km": "chilometri dalla sorgente"
+      },
+      "play": {
+        "title": "Un sasso in viaggio",
+        "hint": "All’avvio il sasso scende dalla sorgente. Se cambia il sasso, l’usura o la piena, vede subito dove finisce.",
+        "caption": "Tratteggiato: il sasso alla sorgente, un cubo. Quota, profondità e sassi non sono nella stessa scala, e i giri del sasso sono solo accennati.",
+        "kind": "Mettere alla sorgente",
+        "kinds": {
+          "boulder": "Masso",
+          "cobble": "Sasso",
+          "pebble": "Ciottolo",
+          "sand": "Sabbia",
+          "mud": "Fango"
+        },
+        "km": "Punto del fiume",
+        "km_hint": "Sposta il sasso in un punto del suo cammino. Non va oltre dove si ferma.",
+        "stone": "Larghezza alla sorgente",
+        "wear": "Usura",
+        "wear_unit": "% per km",
+        "wear_hint": "Di tanto si restringe un sasso tondo a ogni chilometro che rotola. La roccia tenera si consuma molto più in fretta di quella dura.",
+        "depth": "Profondità della piena",
+        "depth_hint": "Nel modello l’acqua è ugualmente profonda dalla sorgente al mare."
+      },
+      "status": {
+        "start": "Alla sorgente: spigoloso, largo {{size}} mm. Il cammino comincia.",
+        "stuck": "Resta alla sorgente: anche qui, dove è più ripido, questa piena fa rotolare solo sassi fino a {{largest}} mm.",
+        "floats": "Chilometro {{km}}: è sospeso nell’acqua, largo {{size}} mm come all’inizio.",
+        "sand": "Chilometro {{km}}: rotola sul fondo, largo {{size}} mm come all’inizio. Nel modello grani così piccoli non si consumano.",
+        "edges": "Chilometro {{km}}: gli spigoli si consumano. Resta il {{left}} % del peso, la larghezza è rimasta: {{size}} mm.",
+        "round": "Chilometro {{km}}: tondo e largo {{size}} mm. Resta il {{left}} % del peso.",
+        "rest": "Chilometro {{km}}: qui il sasso si ferma, largo {{size}} mm, con il {{left}} % del suo peso. Questa piena qui non ne fa più rotolare di più grandi.",
+        "sea": "Nel mare, largo {{size}} mm, con il {{left}} % del peso. Qui finisce la pendenza, e ciò che il fiume portava ancora va a fondo."
+      },
+      "figures": {
+        "title": "Al chilometro {{km}}",
+        "weight": "Peso",
+        "left": "Peso rimasto",
+        "largest": "Qui rotola fino a",
+        "falls": "Affonda in acqua ferma",
+        "rolls": "Rotola dal chilometro",
+        "round": "Ultimo spigolo via a"
+      },
+      "zones": {
+        "view": "Larghezza dei sassi lungo il cammino: in alto restano, in mezzo rotolano, in basso sono sospesi; e i cammini di cinque sassi",
+        "size": "Larghezza, in mm",
+        "lies": "si ferma",
+        "rolls": "rotola",
+        "floats": "sospeso",
+        "caption": "Tratteggiati, cinque sassi larghi 500, 200, 30, 1 e 0,02 mm alla sorgente, con una piena di 2 m e un’usura dell’1 % per km. Il punto mostra dove finisce ciascuno."
+      },
+      "model": {
+        "intro": "A un sasso nel fiume succedono due cose. L’acqua lo trascina, tanto più debolmente quanto più il fiume è piano. E ogni urto gli porta via qualcosa.",
+        "largest": "Quanto l’acqua tira sul fondo lo dicono la sua profondità per la pendenza. Un sasso rotola appena questa trazione raggiunge una parte fissa del suo peso sott’acqua. Albert Shields trovò questa regola; il valore 0,047 lo determinarono Meyer-Peter e Müller. Sott’acqua il quarzo pesa 1,65 volte l’acqua che sposta.",
+        "floats": "Così in fretta affonda un granello in acqua ferma, secondo Ferguson e Church. Se affonda più piano della radice di gravità, profondità e pendenza, i vortici lo reggono e resta sospeso. In realtà il passaggio è graduale: vicino al limite un granello è ora nell’acqua, ora sul fondo. La pagina traccia una linea netta.",
+        "wear": "Ogni chilometro rotolato toglie al sasso la stessa frazione del suo volume. Sternberg descrisse così la grandezza dei sassi; per il volume, secondo prove di Gábor Domokos e altri, vale fin dal primo spigolo.",
+        "width": "Prima spariscono solo gli spigoli e la larghezza resta. Quando rimane la palla che sta nel cubo, cala anche la larghezza. Quella palla ha ancora il 52 % del volume.",
+        "example": "Con 2 m di profondità e il 3 % di pendenza, alla sorgente rotola un masso di 774 mm. Al chilometro 100 sono solo 44 mm, prima del mare 2,6 mm.",
+        "meander_link": "Nella valle piana il fiume si dispone in anse:"
+      },
+      "symbols": {
+        "Dmax": "larghezza del sasso più grande che rotola, in m",
+        "h": "profondità dell’acqua, in m",
+        "S": "pendenza: metri di dislivello per metro di cammino, un numero puro",
+        "w": "velocità di caduta in acqua ferma, in m/s",
+        "D": "larghezza del granello, in m",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "nu": "viscosità dell’acqua, un milionesimo di m²/s",
+        "V": "volume del sasso, in m³",
+        "V0": "volume alla sorgente, in m³",
+        "alpha": "usura della larghezza, 0,01 per km all’apertura della pagina",
+        "x": "cammino rotolato, in km",
+        "b": "larghezza del sasso, in m",
+        "b0": "larghezza alla sorgente, in m"
+      },
+      "computed": {
+        "river": "Il fiume è inventato: lungo 200 km, con il 3 % di pendenza alla sorgente, che ogni 35 km scende al 37 %. Così nasce a 1047 m sul mare. La piena è ovunque ugualmente profonda.",
+        "way": "Per ogni sasso il browser cerca tre punti: da dove non è più sospeso, dove l’ultimo spigolo è sparito, e dove è largo quanto il sasso più grande che lì rotola ancora. Lì si ferma. Ci sono formule per questo; non serve calcolare passo per passo.",
+        "shape": "Tra il cubo e la palla disegniamo un corpo intermedio, largo uguale e con esattamente il volume rimasto. Che il cubo diventi una palla è una semplificazione: i veri sassi di fiume sono raramente sferici.",
+        "left_out": "Molto è tralasciato: il tempo, perché un sasso resta a lungo fermo tra due piene; i sassi che si spezzano; gli urti più violenti nella gola ripida; i sassi piccoli nascosti dietro i grandi; e tutto ciò che versanti e affluenti aggiungono lungo la via. Che i granelli sotto i 2 mm non si consumino è una nostra ipotesi.",
+        "hjulstrom": "Una rappresentazione più vecchia è la curva di Filip Hjulström del 1935, con la velocità dell’acqua al posto di profondità e pendenza. Mostra qualcosa che qui manca: una volta sul fondo, il fango fine si incolla, e per staccarlo serve di nuovo acqua più veloce."
+      },
+      "sweet": {
+        "answer": "È il cammino ad arrotondare un sasso: gli spigoli sporgono, quindi gli urti colpiscono prima loro. Quando l’ultimo è sparito, un cubo ha perso quasi metà del peso ed è ancora largo uguale. Se a valle ci sono sassi sempre più piccoli, è soprattutto per la pendenza, con il fiume e l’usura che abbiamo scelto. Più il fiume è piano, meno l’acqua tira, e i sassi grandi restano indietro.",
+        "both": "Nel nostro fiume il sasso di 200 mm mostra entrambe le cose. Quando si ferma al chilometro 61, ciò che la piena può far rotolare è sceso da 774 a 135 mm, a meno di un quinto. Il sasso si è ristretto solo di un terzo, ma ha perso l’84 % del peso: 18 kg su 21 sono diventati sabbia e fango. Queste cifre valgono per la nostra scelta di fiume e usura.",
+        "nature": "Quanto dipenda dall’usura e quanto dalla selezione è discusso da tempo e varia con la roccia e con il fiume. In un torrente montano tropicale i sassi erano tondi dopo circa un chilometro. Da forma e grandezza dei sassi lungo circa dieci chilometri i ricercatori hanno dedotto con un modello di usura: gli urti hanno tolto loro più di un terzo della massa, ma la larghezza è calata soprattutto per la selezione. E in un canale di 21 m, troppo corto per l’usura, in basso c’erano sassi più fini che in alto.",
+        "mud": "E il fango? In acqua ferma un granello di 0,02 mm impiega 47 minuti per scendere di un metro. Nel fiume i vortici lo risollevano di continuo. Solo nel mare si posa.",
+        "dunes_link": "Anche il vento porta la sabbia e la lascia di nuovo:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverstones": {
+          "largest": {
+            "title": "Alla sorgente rotola un masso di 774 mm",
+            "setting": "Sasso di 200 mm, usura 1 % per km, piena di 2 m, alla sorgente.",
+            "reads": "«Qui rotola fino a».",
+            "why": "Verifica che cosa il fiume può muovere. A mano: 2 · 0,03 diviso 1,65 · 0,047 dà 0,774 m."
+          },
+          "fall": {
+            "title": "Un granello di sabbia scende di 12,6 cm al secondo",
+            "setting": "Sabbia di 1 mm, alla sorgente.",
+            "reads": "«Affonda in acqua ferma».",
+            "why": "Verifica quando un granello resta sospeso. La fonte usa 9,8 invece di 9,81 m/s², perciò è ammesso lo 0,1 %."
+          },
+          "first_km": {
+            "title": "Il primo chilometro toglie circa un decimo",
+            "setting": "Sasso di 200 mm, usura 3 % per km, piena di 2 m, chilometro 1.",
+            "reads": "100 % meno «Peso rimasto».",
+            "why": "Verifica l’usura con la stima di Domokos e altri. Il loro «circa 1 km» è arrotondato, esatto sarebbe 1,17 km; perciò è ammesso il 15 %."
+          },
+          "ball": {
+            "title": "Senza spigoli resta il 52 %",
+            "setting": "Sasso di 200 mm, usura 1 % per km, piena di 2 m, chilometro 21,6.",
+            "reads": "«Peso rimasto», a 200 mm di larghezza.",
+            "why": "Verifica il punto in cui il cubo è diventato una palla: ha π/6 del volume. Il punto è arrotondato a 0,1 km, perciò è ammesso lo 0,2 %."
+          },
+          "end": {
+            "title": "Il sasso si ferma al chilometro 61",
+            "setting": "Sasso di 200 mm, usura 1 % per km, piena di 2 m, alla fine del suo cammino.",
+            "reads": "Il chilometro nella frase sotto l’immagine.",
+            "why": "Verifica come agiscono insieme pendenza e usura. Senza usura il sasso si fermerebbe già al chilometro 47.",
+            "step": "Le due larghezze calano in linea retta nel logaritmo: quella del sasso più grande che rotola di 1/35 per km, quella del sasso tondo di 0,01 per km, ma solo dal chilometro 21,57, dove gli spigoli sono spariti. Uguagliate, le rette si incontrano a 61,23 km."
+          },
+          "sand": {
+            "title": "La sabbia resta sospesa fino al chilometro 126",
+            "setting": "Sabbia di 1 mm, piena di 2 m, chilometro 100.",
+            "reads": "«Rotola dal chilometro».",
+            "why": "Controlla il limite tra restare sospeso e rotolare. La tabella della fonte considera un granello sospeso solo a metà già da un numero di Rouse di 1,2, qui da circa il chilometro 75.",
+            "step": "Secondo la fonte un granello rotola quando il suo numero di Rouse supera 2,5, cioè quando w supera 2,5 · 0,4 = 1 volta √(g·h·S). Con w = 0,1263 m/s accade a una pendenza dello 0,081 %, che il fiume raggiunge a 126,3 km."
+          }
+        }
+      },
+      "symbols": {
+        "riverstones_D": "Larghezza del granello, 0,001 m",
+        "riverstones_Dmax": "Larghezza del sasso più grande che rotola, in m",
+        "riverstones_w": "Velocità di caduta in acqua ferma, in m/s",
+        "riverstones_left": "Parte del volume rimasta, da 0 a 1",
+        "riverstones_x": "Punto cercato, in km dalla sorgente",
+        "riverstones_x1": "Punto in cui l’ultimo spigolo è sparito, in km"
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "hearingage": {
+      "at": {
+        "tone": "Un son monte de 1000 Hz, soit mille oscillations par seconde, jusqu’à 16 000 Hz. Six personnes de 20 à 70 ans écoutent, avec des oreilles saines typiques, telles qu’un modèle les décrit. L’une après l’autre cesse de l’entendre, les plus âgées d’abord.",
+        "you": "Activez le son et vous pourrez écouter aussi. Ce n’est pas un test auditif : votre haut-parleur peut se taire avant votre oreille, et la page ne sait pas avec quelle force le son vous parvient. Elle ne demande rien, n’enregistre rien et n’envoie rien."
+      },
+      "view": "Six personnes de 20 à 70 ans ; au-dessous, une ligne qui descend avec l’âge : le son le plus aigu que chaque âge entend, et, en travers, le son qui monte",
+      "view_trick": "Trois courbes pour 20, 40 et 60 ans : la force qu’il faut à un son selon sa hauteur ; toutes montent brusquement à l’extrémité droite",
+      "scene": {
+        "age": "âge, ans"
+      },
+      "chart": {
+        "age": "{{age}} ans",
+        "needed": "force nécessaire, dB",
+        "pitch": "hauteur du son, Hz"
+      },
+      "play": {
+        "title": "Faites monter le son",
+        "hint": "À votre avis, qui l’entendra le dernier ?",
+        "caption": "Des ondes près de l’oreille : cette personne entend le son. Pâle : elle ne l’entend plus. La surface colorée montre quels sons de cette force l’oreille typique de chaque âge entend. À 16 000 Hz, c’est le dessin qui s’arrête, pas l’ouïe des jeunes.",
+        "ears": "Oreilles de",
+        "men": "Hommes",
+        "women": "Femmes",
+        "ears_note": "Cela ne change quelque chose qu’au-dessous de 9000 Hz. Au-dessus, le modèle a une seule courbe pour tous.",
+        "pitch": "Hauteur du son",
+        "pitch_hint": "Oscillations par seconde. Les doubler, c’est monter d’une octave.",
+        "level": "Force du son",
+        "level_hint": "Le niveau de pression acoustique à l’oreille des six. 10 dB de plus, c’est dix fois la puissance. Ce curseur ne change pas le son de votre appareil.",
+        "sound_hint": "Un son pur et faible de cette hauteur. Si vous ne l’entendez pas, n’augmentez pas le volume : d’autres personnes dans la pièce l’entendent peut-être bien. Quand la hauteur n’a pas bougé pendant 20 secondes, il s’éteint tout seul.",
+        "last_tile": "Entendu jusqu’à l’âge de",
+        "last_note": "dans ce modèle, par l’oreille typique",
+        "last_more": "ou au-delà : les mesures s’arrêtent ici",
+        "last_none": "pas même à 18 ans",
+        "edge_tile": "Son le plus aigu à {{age}} ans",
+        "edge_more": "ou plus aigu",
+        "needed_tile": "Force nécessaire à {{age}} ans",
+        "status": {
+          "all": "Dans ce modèle, tous les six entendent le son de {{hz}} Hz à {{level}} dB.",
+          "some": "Dans ce modèle, l’oreille typique entend {{hz}} Hz à {{level}} dB jusqu’à {{age}} ans. L’entendent encore : {{heard}} sur 6.",
+          "none": "Dans ce modèle, même l’oreille typique de 18 ans n’entend pas {{hz}} Hz à {{level}} dB."
+        }
+      },
+      "sweet": {
+        "trick": "Les jeunes entendent des sons plus aigus parce que l’oreille vieillit en commençant par le haut. Dès l’entrée de la cochlée, dans l’oreille interne, se trouvent les cellules ciliées des sons les plus aigus. C’est là qu’il s’en perd particulièrement beaucoup au cours de la vie, et chez l’être humain elles ne repoussent pas.",
+        "steep": "De plus, même l’oreille jeune est faible là-haut. À 18 ans, l’oreille typique n’a besoin que de 12 dB pour 12 500 Hz, mais de 40 pour 16 000 Hz et de 69 dB pour 18 000 Hz. À 16 000 Hz, un son de 60 dB n’est donc, même pour les jeunes, que de 20 dB plus fort que nécessaire. Dans ce modèle, les années ont épuisé cette marge à un peu plus de 32 ans.",
+        "caption": "Force qu’il faut à un son, dans le modèle, pour que l’oreille typique d’un homme l’entende tout juste. La ligne marquée est celle de 60 dB ; aux points, un son de cette force disparaît. La courbe de 60 ans sort du dessin par le haut.",
+        "louder": "Un son plus fort aide, mais peu. 80 dB au lieu de 60, c’est cent fois la puissance. L’oreille typique du modèle entend alors 16 000 Hz jusqu’à 41 ans au lieu de 32."
+      },
+      "model": {
+        "intro": "La force qu’il faut à un son pour être tout juste entendu s’appelle le seuil d’audition. Il se donne en décibels (dB) : 10 dB de plus, c’est dix fois la puissance. « Typique » désigne ici l’oreille du milieu : la moitié des oreilles saines de cet âge entend mieux, l’autre moitié moins bien.",
+        "loss": "Voilà de combien un son doit être plus fort à l’âge Y qu’à 18 ans. Chaque hauteur a son α et son β. À 14 000 Hz, ils valent 0,32 et 1,5 : à 20 ans la perte est de 0,9 dB, à 40 ans déjà de 33 dB. À 1000 Hz, elle n’est que de 1,6 dB à 40 ans pour l’homme typique.",
+        "fits": "Jusqu’à 8000 Hz, α et β viennent de la norme ISO 7029 de 2017, séparément pour les hommes et les femmes. De 9000 à 16 000 Hz, Milan Jilek, Daniel Šuta et Josef Syka les ont déterminés en 2014 sur 411 personnes de 16 à 70 ans aux oreilles saines, avec une seule courbe pour tous.",
+        "needed": "Voilà la force qu’il faut au son à l’âge Y : le seuil de l’oreille jeune plus ce que les années ont ajouté. T vient d’une seconde norme, ISO 389-7. Additionner les deux est l’étape propre à cette page.",
+        "last": "La même formule, résolue pour l’âge : c’est l’âge de l’oreille typique quand un son de force L disparaît. Pour 16 000 Hz et 60 dB, c’est 32,5 ans.",
+        "spread": "Une oreille donnée peut en être très loin. Déjà parmi les jeunes à l’ouïe saine, une sur dix a besoin d’au moins 62,6 dB pour 16 000 Hz, et une autre sur dix d’au plus 17,8 dB. Personne ne peut donc lire son âge dans sa propre oreille.",
+        "groups": "Les mesures diffèrent aussi. À 14 000 Hz, le seuil médian des hommes de 30 à 39 ans au Japon était de 24,6 dB au-dessus de la norme des oreilles jeunes, celui de personnes de 31 à 40 ans à Jinan, en Chine, de 60 dB. Le modèle donne 22,4 dB à 35 ans. Et un son aigu disparaît rarement tout à fait : à Ostrava, en Tchéquie, 48 % des oreilles d’hommes de 55 à 64 ans entendaient encore 16 000 Hz quand le son était assez fort.",
+        "cells": "En 2020, Pei-zhe Wu et d’autres ont compté les cellules dans 120 oreilles internes de personnes décédées. L’audition qui avait manqué se laissait bien prédire à partir des cellules ciliées perdues. Selon eux, l’âge seul n’est pas en cause : ils soupçonnent le bruit de toute une vie.",
+        "mosquito": "Il existe un appareil qui exploite cette différence. Le « Mosquito » doit éloigner les jeunes de certains lieux avec un son d’environ 17 400 Hz. Il est contesté : selon Wikipédia, l’institut fédéral allemand de la sécurité et de la santé au travail n’a pas pu le certifier entièrement sûr. Les petits enfants seraient particulièrement exposés, parce que les adultes à côté d’eux ne remarquent pas le son.",
+        "to_cochlea": "Pourquoi les sons aigus se trouvent à l’entrée de la cochlée :",
+        "to_equalloud": "Il faut aussi à l’oreille plus de force pour les sons graves que pour les moyens :"
+      },
+      "computed": {
+        "closed": "Il n’y a pas d’équation différentielle ici. On dispose de mesures à 13 hauteurs entre 1000 et 16 000 Hz. Entre elles, la page relie les valeurs.",
+        "between": "Entre deux hauteurs mesurées, la force nécessaire suit une droite sur le logarithme de la hauteur, comme on entend les octaves : autant pour chaque intervalle musical égal.",
+        "search": "Le son audible le plus aigu est là où cette ligne atteint la force du son. Le dernier âge se trouve par moitiés : si l’oreille du milieu de l’intervalle entend encore le son, l’âge cherché est au-dessus, sinon au-dessous. Après 60 étapes, il est exact.",
+        "left_out": "Hors du modèle : l’écart entre les oreilles d’un même âge, le bruit, les maladies, les sons au-delà de 16 000 Hz et tout haut-parleur. Pour les sons aigus et les grands âges, la courbe est la moins sûre, car beaucoup n’y entendent plus rien que l’on puisse mesurer."
+      },
+      "symbols": {
+        "H": "de combien le son doit être plus fort qu’à 18 ans",
+        "Y": "âge en années",
+        "alpha": "facteur de cette hauteur",
+        "beta": "exposant de cette hauteur",
+        "T": "seuil de l’oreille jeune à cette hauteur",
+        "Lmin": "seuil d’audition : force qu’il faut au son",
+        "L": "force du son",
+        "Ystar": "jusqu’à cet âge, le son est entendu",
+        "f": "hauteur du son",
+        "f12": "les hauteurs mesurées au-dessous et au-dessus",
+        "L12": "force nécessaire à ces deux hauteurs",
+        "u": "où se situe le son entre les deux, de 0 à 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hearingage": {
+          "fourteen": {
+            "title": "À 40 ans, 14 000 Hz demandent 51,4 dB",
+            "setting": "14 000 Hz, 60 dB.",
+            "reads": "Le seuil de l’oreille jeune, 18,4 dB, plus la perte de 22 années selon Jilek, Šuta et Syka, 33 dB.",
+            "why": "Vérifie la courbe des sons aigus. Avec l’exposant 2 au lieu de 1,5, on trouverait 173 dB.",
+            "step": "40 ans, c’est 22 de plus que 18. 0,32 fois 22 puissance 1,5 donne une perte de 33,0 dB. Les sources donnent le seuil et la perte séparément ; les additionner est le pas de cette page."
+          },
+          "eight": {
+            "title": "À 40 ans, 8000 Hz demandent 19,4 dB",
+            "setting": "8000 Hz, 60 dB, hommes.",
+            "reads": "Le seuil de l’oreille jeune, 12,6 dB, plus la perte selon la formule de la norme ISO 7029, 6,75 dB.",
+            "why": "Vérifie que la norme vaut au-dessous de 9000 Hz, avec les nombres des hommes. Avec ceux des femmes, ce serait 17,4 dB.",
+            "step": "0,00506 fois 22 puissance 2,328 donne une perte de 6,75 dB. La norme ne donne qu’elle, le seuil se trouve dans une autre source ; les additionner est le pas de cette page."
+          },
+          "sixteen": {
+            "title": "16 000 Hz à 60 dB s’entendent jusqu’à 32,5 ans",
+            "setting": "16 000 Hz, 60 dB.",
+            "reads": "La formule résolue pour l’âge : la marge de 19,8 dB est épuisée après 14,5 années.",
+            "why": "Vérifie la recherche par moitiés avec laquelle la page trouve l’âge.",
+            "step": "La formule de la source donne la perte à un âge. En égalant la perte à la marge et en résolvant pour Y, on obtient l’âge."
+          },
+          "women": {
+            "title": "Les femmes entendent 8000 Hz plus longtemps",
+            "setting": "8000 Hz, 40 dB, femmes.",
+            "reads": "La formule de la norme avec les nombres des femmes, résolue pour l’âge : 63,1 ans. Pour les hommes, 58,2.",
+            "why": "Vérifie que le choix des oreilles a un effet.",
+            "step": "Comme dans l’exemple précédent : la perte est égalée à la marge de 27,4 dB et la formule résolue pour Y."
+          },
+          "edge": {
+            "title": "À 40 ans, l’ouïe s’arrête à 14 632 Hz",
+            "setting": "60 dB, 40 ans.",
+            "reads": "À 14 000 Hz, 51,4 dB suffisent ; à 16 000 Hz, il en faut 77,3. Les 60 dB sont au tiers du chemin.",
+            "why": "Vérifie la ligne du dessin entre deux hauteurs mesurées.",
+            "step": "Les deux valeurs découlent des sources. Qu’une droite sur le logarithme de la hauteur les relie est une hypothèse de cette page."
+          },
+          "japan": {
+            "title": "Mesuré au Japon : 14 000 Hz à 45 ans",
+            "setting": "14 000 Hz, 61,7 dB.",
+            "reads": "Les hommes de 40 à 49 ans avaient besoin, en médiane, de 43,3 dB de plus que ceux de 18 et 19 ans. Le modèle y arrive à 44,4 ans ; le milieu du groupe est 45.",
+            "why": "Le seul exemple de vérification qui compare la courbe à d’autres personnes que celles dont elle vient. L’accord est à 1,4 % près. D’autres mesures sont bien plus éloignées.",
+            "step": "La différence des deux médianes, ajoutée au seuil de l’oreille jeune, donne une force. La page dit à quel âge un son de cette force disparaît."
+          }
+        }
+      },
+      "symbols": {
+        "hearingage_Lmin": "seuil d’audition : force qu’il faut au son",
+        "hearingage_T": "seuil de l’oreille jeune à cette hauteur",
+        "hearingage_Ystar": "jusqu’à cet âge, le son est entendu",
+        "hearingage_fstar": "le son le plus aigu encore entendu",
+        "hearingage_u": "où se situe le son entre les deux, de 0 à 1",
+        "hearingage_L1416": "force nécessaire à 40 ans à 14 000 et 16 000 Hz, 51,4 et 77,3 dB",
+        "hearingage_H": "de combien le son doit être plus fort qu’à 18 ans",
+        "hearingage_L": "force du son"
+      }
+    }
+  }
+}

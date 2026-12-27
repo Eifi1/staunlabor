@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "staircaseswitch": {
+      "at": {
+        "stairs": "Al pie de la escalera hay un interruptor, arriba hay otro, y los dos pertenecen a la misma lámpara. Abajo se enciende la luz y arriba se vuelve a apagar. La próxima vez quizá esté todo al revés, y aun así funciona.",
+        "play": "Aquí el circuito está a la vista, con una pila en lugar de la red eléctrica: dos interruptores y un par de cables entre ellos. Puede poner hasta seis interruptores y probar interruptores sencillos para comparar. Se muestra el principio, no cómo cablear una casa."
+      },
+      "view_circuit": "Esquema del circuito: a la izquierda la pila, en medio los interruptores, a la derecha la lámpara",
+      "view_map": "La lámpara en cada posición de los interruptores: amarillo donde luce, con un anillo en la posición actual",
+      "map_caption": "Cada casilla es una posición de todos los interruptores; amarillo significa luz. Anillo: su posición. Puntos: adonde lleva un solo toque.",
+      "scene": {
+        "up": "Interruptor {{k}}: arriba",
+        "down": "Interruptor {{k}}: abajo",
+        "one": "Interruptor {{k}}",
+        "range": "Interruptores {{from}} a {{to}}"
+      },
+      "play": {
+        "title": "Pulse los interruptores",
+        "hint": "Toque un interruptor. Con el teclado: tabulador e Intro. Es amarillo todo cable unido al polo positivo de la pila y, cuando hay luz, el circuito entero.",
+        "someone": "Alguien pulsa uno",
+        "wiring": "Conexión",
+        "wirings": {
+          "stairs": "Luz de escalera",
+          "series": "En fila",
+          "parallel": "Uno al lado del otro"
+        },
+        "count": "Interruptores",
+        "flips": "Toques",
+        "changed": "de ellos con efecto",
+        "working": "Interruptores que actúan ahora",
+        "of": "de {{n}}",
+        "this_wiring": "Esta conexión, en todas las posiciones",
+        "share": "Toques con efecto",
+        "light": "Posiciones con luz",
+        "contacts": "Contactos",
+        "caption": {
+          "stairs": "El primer interruptor elige uno de dos cables, y el último también. Los de en medio dejan pasar el par recto o lo intercambian.",
+          "series": "Interruptores sencillos uno tras otro, abajo significa cerrado: la lámpara los necesita todos.",
+          "parallel": "Interruptores sencillos uno al lado del otro, abajo significa cerrado: a la lámpara le basta uno."
+        },
+        "status": {
+          "stairs_on": "Luz. Interruptores abajo: {{n}}, un número par.",
+          "stairs_off": "Oscuro. Interruptores abajo: {{n}}, un número impar.",
+          "series_on": "Luz. Todos los interruptores están abajo.",
+          "series_off": "Oscuro. Al menos un interruptor está arriba e interrumpe el circuito.",
+          "parallel_on": "Luz. Al menos un interruptor está abajo y cierra el circuito.",
+          "parallel_off": "Oscuro. Todos los interruptores están arriba.",
+          "idle": "El último toque no tuvo efecto."
+        }
+      },
+      "model": {
+        "intro": "Un interruptor sencillo corta un cable. Los dos de la escalera hacen otra cosa: eligen. Entre ellos van dos cables. El primer interruptor conecta la pila a uno de los dos, el último toma la corriente de la lámpara de uno de los dos. Si ambos han elegido el mismo cable, el circuito está cerrado.",
+        "between": "Estos interruptores se llaman conmutadores. Para cada lugar más se intercala un conmutador de cruce. Deja pasar el par de cables recto o lo intercambia. Así, un toque en él lleva siempre la corriente al otro cable.",
+        "rule": "Si se sigue el cable por todos los interruptores, queda una regla sencilla: la lámpara luce cuando es par el número de interruptores que están abajo. El cero también es par. El signo ⊕ suma y conserva solo si el resultado es par o impar. Se llama «o exclusivo». El 1 del principio viene del cableado: si se intercambian los dos cables en el último interruptor, desaparece, y hay luz con los números impares.",
+        "flip": "Un toque en cualquier interruptor cambia en uno el número de los que están abajo. De par se pasa a impar y al revés. Por eso la lámpara cambia siempre, sin importar los demás interruptores.",
+        "many": "Tras varios toques solo cuenta si fueron un número par o impar. Quién pulsó y en qué orden da igual.",
+        "alone": "El precio: a un solo interruptor no se le nota si la luz está encendida. Si está arriba, la lámpara luce justo en la mitad de las posiciones de los demás.",
+        "rules": "¿Hay otras reglas con las que cada toque tenga efecto? Con dos interruptores se puede fijar de 16 maneras en qué posiciones hay luz, con tres de 256. Cada vez sirven solo dos: luz con par o luz con impar. Porque, en cuanto se fija la lámpara para una posición, queda fijada toque a toque para todas las demás.",
+        "history": "Claude Shannon mostró en 1937, en su tesis en el MIT, que se puede calcular con interruptores. Uno de sus ejemplos es «el conocido circuito para manejar una luz desde n puntos». En la misma idea se basa que los ordenadores puedan sumar con interruptores.",
+        "others": "También allí decide par o impar:"
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial. La página sigue el cable desde la pila por cada interruptor y mira si llega a la lámpara. Las cifras de todas las posiciones se cuentan una a una: con seis interruptores, 64 posiciones con seis toques cada una.",
+        "contacts": "Estos son los contactos que necesita la luz de escalera: dos en cada uno de los dos conmutadores de los extremos, cuatro en cada conmutador de cruce. Con dos interruptores son 4, con seis son 20.",
+        "share": "Con interruptores sencillos en fila, un toque solo actúa si todos los demás están cerrados, y uno al lado del otro solo si todos los demás están abiertos. Es una sola posición de los demás en cada caso. Con dos interruptores actúa la mitad de los toques, con seis solo más o menos uno de cada treinta, si todas las posiciones se dan con la misma frecuencia.",
+        "map": "El tablero bajo el circuito ordena las posiciones de modo que las vecinas difieren justo en un interruptor. Este orden se llama código Gray. También son vecinos el borde izquierdo y el derecho, igual que el de arriba y el de abajo.",
+        "left_out": "Se ha dejado fuera: la tensión y la corriente, el instante en que un contacto está entre dos cables y todas las normas para instalaciones domésticas. En muchas escaleras hay pulsadores en lugar de estos interruptores, y todos accionan el mismo relé. Allí es el relé el que recuerda si hay luz. Aquí la memoria está en los interruptores."
+      },
+      "symbols": {
+        "L": "1 si la lámpara luce, si no 0",
+        "s": "1 si el interruptor de ese número está abajo, si no 0",
+        "n": "número de interruptores",
+        "xor": "«o exclusivo»: sumar, 1 si es impar, 0 si es par",
+        "after": "la lámpara tras un toque, 1 o 0",
+        "Lm": "la lámpara tras m toques, 1 o 0",
+        "L0": "la lámpara al principio, 1 o 0",
+        "m": "número de toques",
+        "mod": "resto de la división: 1 si m es impar, si no 0",
+        "K": "número de contactos",
+        "w": "parte de los toques que cambian la lámpara, con interruptores sencillos"
+      },
+      "trick": {
+        "stairs": "Luz de escalera: cada vecina es distinta.",
+        "series": "En fila: luz en una posición de 16.",
+        "parallel": "Uno al lado del otro: oscuro en una posición de 16.",
+        "view_stairs": "Dieciséis casillas como en un tablero de ajedrez, ocho de ellas amarillas",
+        "view_series": "Dieciséis casillas, una de ellas amarilla",
+        "view_parallel": "Dieciséis casillas, todas amarillas menos una"
+      },
+      "sweet": {
+        "trick": "Ninguno de los dos interruptores enciende ni apaga. Cada uno solo elige uno de dos cables, y la lámpara luce cuando ambos han elegido el mismo. Quien pulsa convierte siempre «igual» en «distinto» y «distinto» en «igual».",
+        "map": "Si se dibujan todas las posiciones de cuatro interruptores como casillas, de modo que un toque lleve siempre a una casilla vecina, se ve la diferencia. Con la luz de escalera sale un tablero de ajedrez: cada paso cambia de color. Con interruptores sencillos, la mayoría de los pasos llevan de oscuro a oscuro o de luz a luz.",
+        "answer": "Entonces, ¿cómo manejan dos interruptores la misma lámpara? Entre ellos van dos cables en lugar de uno, y en cada extremo se elige uno de los dos. Así no importa cómo esté el otro interruptor."
+      }
+    },
+    "checks": {
+      "cases": {
+        "staircaseswitch": {
+          "two": {
+            "title": "Dos interruptores: luz en dos posiciones",
+            "setting": "Luz de escalera con dos interruptores, ambos abajo; el número está en «Posiciones con luz».",
+            "reads": "Wikipedia, Multiway switching: de cuatro posiciones, dos tienen luz y dos no.",
+            "why": "Comprueba el cable seguido con dos interruptores. Hay luz cuando ambos están arriba o ambos abajo. Exactamente igual."
+          },
+          "three": {
+            "title": "Tres interruptores: luz en cuatro posiciones",
+            "setting": "Luz de escalera con tres interruptores, dos abajo; el número está en «Posiciones con luz».",
+            "reads": "Wikipedia, Multiway switching: de ocho posiciones, cuatro tienen luz y cuatro no.",
+            "why": "Comprueba el conmutador de cruce del medio. Hay luz sin ningún interruptor abajo, una posición, y con dos de ellos abajo, tres posiciones. Exactamente igual."
+          },
+          "parity": {
+            "title": "El cable sigue lo par y lo impar",
+            "setting": "Luz de escalera con cinco interruptores, tres abajo: oscuro.",
+            "reads": "Wikipedia, Exclusive or: con varias entradas, el resultado es verdadero si y solo si es impar el número de las verdaderas.",
+            "why": "Comprueba la regla sin usarla: en las 32 posiciones se sigue el cable y, aparte, se cuentan los interruptores que están abajo. Las 32 coinciden. Exactamente igual."
+          },
+          "any": {
+            "title": "Cada toque tiene efecto",
+            "setting": "Luz de escalera con seis interruptores, dos abajo; el número está en «Toques con efecto».",
+            "reads": "Shannon, 1937: si se cambia el interruptor en cualquiera de los puntos, la luz se apaga si estaba encendida y se enciende si estaba apagada.",
+            "why": "Comprueba la frase de Shannon en los 384 toques posibles con seis interruptores. Todos cambian la lámpara, es decir, el 100 %. Exactamente igual."
+          },
+          "contacts": {
+            "title": "Seis lugares, 20 contactos",
+            "setting": "Luz de escalera con seis interruptores; el número está en «Contactos».",
+            "reads": "Shannon, 1937: el circuito para n puntos requiere 4(n − 1) elementos.",
+            "why": "Comprueba las piezas del circuito dibujado: dos contactos en cada extremo y cuatro veces cuatro en medio. Exactamente igual."
+          },
+          "series": {
+            "title": "En fila actúa uno de cada ocho toques",
+            "setting": "Cuatro interruptores sencillos en fila, tres de ellos abajo; el número está en «Toques con efecto».",
+            "reads": "Wikipedia, Series and parallel circuits: los interruptores en serie solo dejan pasar corriente si todos están cerrados.",
+            "why": "Comprueba la comparación con interruptores sencillos, contada en todas las posiciones. Exactamente igual.",
+            "step": "Un toque solo actúa si los otros tres interruptores están cerrados. Es una de sus ocho posiciones, es decir, el 12,5 %."
+          }
+        }
+      },
+      "symbols": {
+        "staircaseswitch_H": "número de posiciones con luz",
+        "staircaseswitch_n": "número de interruptores",
+        "staircaseswitch_L": "1 si la lámpara luce, si no 0",
+        "staircaseswitch_s": "1 si el interruptor está abajo, si no 0",
+        "staircaseswitch_xor": "sumar, 1 si es impar, 0 si es par",
+        "staircaseswitch_after": "la lámpara tras un toque",
+        "staircaseswitch_K": "número de contactos",
+        "staircaseswitch_w": "parte de los toques con efecto"
+      }
+    }
+  }
+}

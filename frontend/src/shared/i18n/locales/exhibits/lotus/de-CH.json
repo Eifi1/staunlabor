@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "lotus": {
+      "at": {
+        "leaf": "Ein staubiges Lotusblatt, leicht geneigt, und darauf ein Wassertropfen. Er liegt wie eine Perle auf dem Blatt. Lassen Sie ihn los, rollt er hinunter, und hinter ihm ist das Blatt sauber.",
+        "you": "Neigen Sie das Blatt, ändern Sie den Tropfen, und legen Sie ihn zum Vergleich auf glattes Wachs oder pressen Sie das Wasser zwischen die Spitzen des Blatts. Wann läuft der Tropfen, und was geschieht mit dem Staub?"
+      },
+      "view_scene": "Ein geneigtes Blatt von der Seite, mit einem Wassertropfen und Staubkörnern",
+      "view_contact": "Stark vergrössert: was unter dem Tropfen liegt",
+      "view_chart": "Die Neigung, ab der der Tropfen läuft, gegen den festen Anteil unter ihm, für drei Oberflächen",
+      "play": {
+        "title": "Ab welcher Neigung läuft der Tropfen?",
+        "hint": "Wählen Sie eine Oberfläche und eine Neigung, dann starten Sie den Tropfen. Er lässt sich nur starten, wenn die Neigung reicht.",
+        "surface": "Oberfläche",
+        "surfaces": {
+          "air": "rau, mit Luft",
+          "wet": "rau, durchnässt",
+          "smooth": "glattes Wachs"
+        },
+        "tilt": "Neigung des Blatts",
+        "tilt_hint": "0° ist waagrecht, 90° senkrecht.",
+        "volume": "Grösse des Tropfens",
+        "volume_hint": "10 µL ergeben eine Kugel von 2.7 mm Durchmesser.",
+        "share": "Fester Anteil unter dem Tropfen",
+        "share_hint": "So viel der Fläche sind Spitzen, der Rest ist Luft. Zählt nur auf dem rauen Blatt mit Luft.",
+        "wax": "Kontaktwinkel auf glattem Wachs",
+        "wax_hint": "Der Winkel, unter dem Wasser auf dem glatten Stoff steht. Bis 90° zieht es sich in die Vertiefungen, und die Luft geht verloren.",
+        "roughness": "Rauheit",
+        "roughness_hint": "So viel Mal grösser als der Grundriss ist die wirkliche Oberfläche. Zählt nur, wenn das Blatt durchnässt ist.",
+        "dirty": "Staub auf dem Blatt",
+        "dirty_hint": "Eine lockere Schicht Körner von 50 µm Durchmesser.",
+        "status": {
+          "crept": "Bei diesem Kontaktwinkel zieht sich das Wasser zwischen die Spitzen, das Blatt ist durchnässt.",
+          "sticks": "Der Tropfen haftet so fest, dass er sogar am senkrechten Blatt bleibt.",
+          "holds": "Der Tropfen bleibt liegen. Er läuft erst ab {{roll}}°, geneigt ist um {{tilt}}°.",
+          "runs": "Der Tropfen läuft ab {{roll}}°, geneigt ist um {{tilt}}°.",
+          "washes": "Der Tropfen läuft ab {{roll}}°, geneigt ist um {{tilt}}°. Er hebt die Körner auf seinem Weg ab und nimmt sie mit.",
+          "smears": "Der Tropfen läuft ab {{roll}}°, geneigt ist um {{tilt}}°. Er benetzt dabei das Blatt. Was mit den Körnern geschieht, rechnet das Modell hier nicht.",
+          "leaves": "Der Tropfen läuft ab {{roll}}°, geneigt ist um {{tilt}}°. Die Körner lässt er in diesem Modell liegen: Sie haften etwas stärker am Wachs, als Wasser ziehen kann."
+        },
+        "tiles": "Zahlen dazu",
+        "roll_tile": "Läuft ab",
+        "roll_never": "bleibt auch am senkrechten Blatt",
+        "angle_tile": "Winkel des Tropfens",
+        "base_tile": "Breite am Boden",
+        "weight_tile": "Gewichtskraft",
+        "hold_tile": "Halt des Randes",
+        "dirt_tile": "Halt durch Körner",
+        "grip_tile": "Haftung eines Korns",
+        "grip_note": "gegen den stärksten Zug des Wassers",
+        "grains_tile": "Körner im Weg",
+        "grains_note": "je Zentimeter, bei lockerer Schicht",
+        "air_tile": "Luft bleibt von selbst",
+        "air_note": "erst ab dieser Rauheit",
+        "air_never": "nie bei diesem Kontaktwinkel"
+      },
+      "scene": {
+        "tilt": "Neigung {{tilt}}°",
+        "from": "läuft ab {{roll}}°",
+        "never": "bleibt auch senkrecht",
+        "caption": "Grösse und Form des Tropfens sind berechnet, für ein waagrechtes Blatt. Die Körner sind sechsmal zu gross und viel zu wenige. Wie schnell der Tropfen läuft, ist nicht berechnet."
+      },
+      "contact": {
+        "water": "Wasser",
+        "air": "Luft",
+        "leaf": "Blatt",
+        "wax": "glattes Wachs",
+        "caption": "Unter dem Tropfen, stark vergrössert. Von oben gesehen nehmen die Spitzen den eingestellten Anteil ein, darum sind sie im Schnitt breiter als dieser. Ihre Höhe ist nur gezeichnet."
+      },
+      "chart": {
+        "air": "Rau, Luft unter dem Tropfen",
+        "wet": "Rau, durchnässt",
+        "smooth": "Glattes Wachs",
+        "stays": "bleibt immer",
+        "no_air": "keine Luft",
+        "axis": "fester Anteil unter dem Tropfen",
+        "caption": "Neigung, ab der dieser Tropfen läuft. Die Kurve gilt für das raue Blatt mit Luft und endet, wo er auch senkrecht bleibt. Der Punkt ist Ihre Einstellung."
+      },
+      "model": {
+        "intro": "Ein Tropfen trifft seine Unterlage unter einem Winkel, gemessen durch das Wasser. Je grösser dieser Kontaktwinkel, desto mehr gleicht der Tropfen einer Kugel. Auf glatten Stoffen kommt Wasser nicht über etwa 120°. Das Lotusblatt übertrifft das, weil es rau ist: Es hat winzige Höcker, und auf ihnen stehen noch feinere Röhrchen aus Wachs.",
+        "tops": "Liegt der Tropfen nur auf den Spitzen, bilden sie den festen Anteil φ, der Rest unter ihm ist Luft. Bei 2 % und 105° steigt der Winkel auf 170°. Das ist die Formel von Cassie und Baxter.",
+        "soaked": "Füllt das Wasser auch die Vertiefungen, gilt die Formel von Wenzel: Die Rauheit r verstärkt nur, was das Wachs schon tut. Aus 105° werden bei r = 2 bloss 121°.",
+        "which": "Welcher Fall eintritt, sagen diese Formeln nicht allein. Von selbst bliebe die Luft hier erst ab einer Rauheit von 3.8. Darunter wäre das durchnässte Blatt der günstigere Zustand, aber das Wasser muss erst hineingedrückt werden. So lange liegt der Tropfen auf Luft.",
+        "edge": "Was einen Tropfen festhält, ist sein Rand. Er rückt vorne erst vor, wenn er steiler steht als der Fortschreitwinkel, und löst sich hinten erst, wenn er flacher steht als der Rückzugswinkel. Der Halt ist umso kleiner, je schmaler der Tropfen steht und je näher diese beiden Winkel beisammen liegen. Auf den Spitzen ist beides der Fall.",
+        "roll": "Der Tropfen läuft, sobald der Teil seines Gewichts, der das Blatt hinunterzieht, den Halt des Randes und den Halt durch die Körner überwindet.",
+        "numbers": "Der Tropfen von 10 µL wiegt 98 µN. Auf dem Blatt steht er auf nur 1.2 mm, auf glattem Wachs auf 3.1 mm. Auf dem Blatt läuft er ab 8.6°, ohne Staub schon ab 3.9°, auf glattem Wachs erst ab 20.8°. Ist das Blatt durchnässt, braucht es sogar 37.2°: Rauheit ohne Luft macht es schlimmer. Kleine Tropfen haben es schwerer: 1 µL läuft auf dem staubigen Blatt erst ab 25°, 50 µL schon ab 4.2°.",
+        "real": "Das Modell verlangt eher zu viel Neigung. Auf Säulchen, die ein Sechzehntel der Fläche einnehmen, massen Geyer und seine Mitautoren für 6 µL 9° bis 10°, das Modell gibt 14°. Für das Lotusblatt werden etwa 3° und Winkel von 162° bis 164° berichtet. Dass ein sauberer Tropfen hier ab 3.9° läuft, ist kein Beleg: Der Anteil von 2 % ist so gewählt. Am wirklichen Blatt sind die Höcker verschieden hoch und lassen das Wasser einer nach dem anderen los, das hält weniger.",
+        "to_rainwindow": "Warum kleine Tropfen an der Scheibe hängen bleiben:",
+        "to_waterstrider": "Wer auf Beinen steht, die kein Wasser benetzt:"
+      },
+      "computed": {
+        "intro": "Zuerst kommt die Form des Tropfens. Selbst bei einem Winkel nahe 180° steht er nicht auf einem Punkt, denn sein Gewicht drückt ihn flach. Seine Seite wird vom Scheitel zum Rand in 120 Schritten verfolgt, und die Krümmung am Scheitel wird so lange eingegrenzt, bis der Inhalt stimmt.",
+        "shape": "Die Gleichung von Young und Laplace: Je tiefer unter dem Scheitel, desto höher der Druck und desto stärker die Krümmung.",
+        "spread": "Der Unterschied der Kosinusse auf den Spitzen, nach Reyssat und Quéré, deren Messungen a = 3.8 ergaben. Wir kennen ihre Arbeit nur aus Berichten anderer. Die Formel passt bis zu einem Anteil von etwa 40 %.",
+        "dirt": "Für die Körner rechnen wir wie Geyer und seine Mitautoren: Die Haut des Tropfens zieht wie eine Feder an jedem Korn, bis es sich löst, und diese Arbeit bremst. Für ihren Tropfen, der auf 0.5 mm stand, gibt das ihre rund 3 µN. Unserer steht auf 1.2 mm und nimmt je Zentimeter knapp 2000 Körner auf, darum sind es 7.9 µN.",
+        "assumed": "Angenommen sind: 105° für das Wachs des Lotus, wäre es glatt; eine Rauheit von 2; auf glattem Wachs 6° Abstand der beiden Randwinkel vom mittleren, wie auf Teflon gemessen; und dass Staub am Wachs so haftet wie an Geyers Beschichtung, mit 0.11 N/m. Höcker und Röhrchen zählen zusammen als ein Anteil.",
+        "left_out": "Weggelassen: wie schnell der Tropfen läuft, seine Schieflage am Hang und der Aufprall des Regens. Auch ein Tropfen, der schon voller Körner ist, fehlt: Auf einer dicken Schmutzschicht blieb er bei Geyer stecken, dann braucht es weitere Tropfen. Körner, die kleiner sind als die Lücken zwischen den Spitzen, können darin hängen bleiben."
+      },
+      "sweet": {
+        "flat": "Glatt heisst nicht sauber. Auf glattem Wachs liegt ein Korn satt auf, und im Modell läuft das Wasser daran vorbei. Auf den Spitzen berührt es das Blatt nur an wenigen Stellen. An derselben Stelle zieht der Tropfen mit seiner ganzen Haut.",
+        "grain": "Links haftet das Korn, rechts zieht das Wasser höchstens. Der Radius R kürzt sich weg: Es kommt nicht auf die Grösse des Korns an, nur darauf, dass weniger als 88 % seiner Auflage wirklich berühren. Auf dem rauen Blatt rechnen wir mit 20 %. Dort könnte das Wasser 4.4-mal so stark ziehen, wie das Korn haftet, auf glattem Wachs nur 0.88-mal. Das ist knapp: Die Haftarbeit ist nur geschätzt. Wäre sie etwas kleiner, nähme der Tropfen die Körner auch dort mit.",
+        "both": "Die Rauheit hilft also zweimal: Der Tropfen haftet kaum am Blatt und läuft ab, und der Schmutz haftet kaum am Blatt und geht mit. Beides braucht die Luft unter dem Tropfen.",
+        "history": "Dass das Raue sauberer bleibt, wollten viele zuerst nicht glauben. Der Botaniker Wilhelm Barthlott erzählt, seine Arbeit mit Christoph Neinhuis sei mehrmals abgelehnt worden; ein Gutachter schrieb, den Lotuseffekt gebe es nur in der Phantasie der Autoren. Sie erschien 1997."
+      },
+      "symbols": {
+        "shown": "Winkel, unter dem der Tropfen steht",
+        "theta": "Kontaktwinkel auf glattem Wachs",
+        "phi": "fester Anteil der Fläche unter dem Tropfen",
+        "r": "Rauheit: wirkliche Oberfläche durch Grundriss",
+        "FK": "Halt des Randes",
+        "kF": "Formzahl, 24/π³ = 0.77",
+        "gamma": "Oberflächenspannung des Wassers, 0.0728 N/m",
+        "w": "Breite, auf der der Tropfen steht",
+        "Delta": "Unterschied der Kosinusse am Rand",
+        "advancing": "Fortschreitwinkel, am vorderen Rand",
+        "receding": "Rückzugswinkel, am hinteren Rand",
+        "alpha": "Neigung, ab der der Tropfen läuft",
+        "FS": "Halt durch die Körner",
+        "rho": "Dichte des Wassers, 998 kg/m³",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "V": "Inhalt des Tropfens",
+        "psi": "Neigung der Tropfenhaut an dieser Stelle",
+        "along": "Weg entlang der Haut, vom Scheitel aus",
+        "b": "Krümmungsradius am Scheitel",
+        "z": "Tiefe unter dem Scheitel",
+        "x": "Abstand von der Mittelachse",
+        "a": "gemessene Zahl, 3.8",
+        "R": "Radius eines Korns",
+        "sigma": "Anteil der Auflage eines Korns, der wirklich berührt",
+        "work": "Haftarbeit zwischen Korn und Wachs, 0.11 N/m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lotus": {
+          "tops": {
+            "title": "Auf den Spitzen",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Liegt die Flüssigkeit auf den Spitzen, gilt cos θ* = φ (cos θ + 1) − 1.",
+            "why": "Prüft den Winkel des Tropfens über Luft: 170.1°."
+          },
+          "soaked": {
+            "title": "Das durchnässte Blatt",
+            "setting": "Rau und durchnässt, sonst alles wie am Anfang.",
+            "reads": "Berührt die Flüssigkeit die ganze raue Fläche, gilt cos θ* = r cos θ.",
+            "why": "Prüft den Winkel des Tropfens ohne Luft: 121.2°."
+          },
+          "air": {
+            "title": "Wann die Luft von selbst bleibt",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Luft unter dem Tropfen ist günstiger, sobald die Rauheit einen Grenzwert übersteigt.",
+            "why": "Prüft diesen Grenzwert: 3.81."
+          },
+          "dust": {
+            "title": "Der Halt durch die Körner",
+            "setting": "Ein Tropfen von 1.95 µL, sonst alles wie am Anfang. Er steht auf 0.5 mm wie der in der Quelle.",
+            "reads": "Bei 0.5 mm Breite und Körnern von 25 µm Radius hält der Staub den Tropfen mit etwa 3 µN zurück.",
+            "why": "Prüft die Kraft, die das Abheben der Körner kostet: 3.25 µN. Erlaubt ist 1 %, weil die Quelle ihre Zahlen rundet."
+          },
+          "edge": {
+            "title": "Der Halt des Randes",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Der Halt ist Formzahl mal Oberflächenspannung mal Breite mal Unterschied der Kosinusse; auf Spitzen folgt dieser aus dem festen Anteil.",
+            "why": "Prüft den Halt des sauberen Tropfens und damit die Breite, auf der er steht.",
+            "step": "Die Breite wird auf einem zweiten Weg bestimmt, in gleich langen statt gleich gedrehten Schritten der Tropfenhaut: 1.226 mm. Damit gibt die Formel 6.64 µN."
+          },
+          "grain": {
+            "title": "Ein Korn auf glattem Wachs",
+            "setting": "Glattes Wachs, sonst alles wie am Anfang.",
+            "reads": "Ein Korn haftet mit drei Halben mal π mal Radius mal Haftarbeit, mal dem Anteil, der wirklich berührt.",
+            "why": "Prüft, ob der Tropfen das Korn mitnehmen kann. Über 1 kann er es nicht. Hier ist es knapp.",
+            "step": "Wasser zieht höchstens mit dem ganzen Umfang des Korns mal der Oberflächenspannung. Der Radius kürzt sich weg, es bleibt 1.13."
+          }
+        }
+      },
+      "symbols": {
+        "lotus_theta": "Kontaktwinkel auf glattem Wachs",
+        "lotus_shown": "Winkel, unter dem der Tropfen steht",
+        "lotus_phi": "fester Anteil der Fläche unter dem Tropfen",
+        "lotus_r": "Rauheit: wirkliche Oberfläche durch Grundriss",
+        "lotus_w": "Breite, auf der der Tropfen steht",
+        "lotus_gamma": "Oberflächenspannung des Wassers",
+        "lotus_work": "Haftarbeit zwischen Korn und Wachs",
+        "lotus_sigma": "Anteil der Auflage eines Korns, der wirklich berührt",
+        "lotus_FS": "Halt durch die Körner",
+        "lotus_k": "Federzahl der Tropfenhaut an einem Korn",
+        "lotus_FK": "Halt des Randes",
+        "lotus_a": "gemessene Zahl, 3.8",
+        "lotus_R": "Radius eines Korns"
+      }
+    }
+  }
+}

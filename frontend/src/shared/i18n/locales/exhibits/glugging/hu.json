@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "glugging": {
+      "at": {
+        "bottles": "Két egyforma üveg áll fejjel lefelé, tele vízzel. Az egyiket egyszerűen kinyitják: kotyog. A másikat előbb körbe lóbálták, így forog benne a víz. Melyik ürül ki előbb?",
+        "you": "Itt egyszerre húzza ki mindkét dugót. Ön választja meg az üveget, a nyílását, és hogy milyen erősen forogjon a víz."
+      },
+      "view_scene": "Két üveg fejjel lefelé: balra kotyogva jön ki a víz, jobbra örvényként egy levegőmag körül",
+      "view_chart": "Mennyi víz van még a két üvegben, az idő függvényében",
+      "view_trick": "Mennyi idő kell az örvénylő üvegnek a levegőmag szélessége szerint, a kotyogóhoz képest",
+      "scene": {
+        "glugging": "kotyog",
+        "swirled": "örvénylik",
+        "left": "még {{percent}} %",
+        "empty": "{{s}} s után üres"
+      },
+      "chart": {
+        "time": "idő, s",
+        "water": "víz, %",
+        "core": "a levegőmag szélessége, a nyílás %-a",
+        "empty": "üres ennyi után, s",
+        "glugging_line": "kotyogva: {{s}} s",
+        "caption": "Kotyogva egyenletesen süllyed a víz, örvénnyel egyre lassabban: minél kevesebb víz áll fölötte, annál gyengébben nyom."
+      },
+      "play": {
+        "title": "Két üveg versenye",
+        "hint": "Nyissa ki mindkét üveget. Aztán keressen olyan örvényt, amely lassabb a kotyogásnál.",
+        "caption": "Minden kottyanáshoz egy buborék, a modell ütemében és méretében. Hogy a buborékok éppen hol vannak, csak vázlatos. A kis üvegek nagyítva, a nagyok kicsinyítve látszanak.",
+        "half_litre": "Fél liter",
+        "narrow": "Szűk nyílás",
+        "strong": "Erős örvény",
+        "time": "Idő",
+        "time_hint": "Megállítja mindkét üveget, és kézzel lépteti az időt.",
+        "core_percent": "A levegőmag szélessége",
+        "core_percent_hint": "A nyílás szélességének mekkora részét foglalja el a levegő az örvényben. Az erősebb örvénynek szélesebb a magja.",
+        "opening_mm": "Nyílás",
+        "opening_mm_hint": "A nyílás és a nyak belső szélessége.",
+        "height_cm": "Az üveg magassága",
+        "height_cm_hint": "Az üveg teste a nyak nélkül.",
+        "width_cm": "Az üveg szélessége",
+        "width_cm_hint": "Az üveg testének belső szélessége.",
+        "neck_cm": "A nyak hossza",
+        "neck_cm_hint": "Ebben a modellben csak a kotyogás ütemét változtatja, az időket nem.",
+        "litres": "Űrtartalom",
+        "glug": "Kotyogva kiürül",
+        "swirl": "Örvénnyel kiürül",
+        "holds": "Ennyivel ritkább levegő tartja meg a vizet",
+        "holds_note": "teli üveg: {{pa}} Pa-lal kevesebb, mint kint",
+        "rhythm": "A kotyogás üteme",
+        "rhythm_note": "félig üresen; kottyanásonként {{ml}} mL",
+        "per_second": "/ s",
+        "turns": "Az örvény fordulatai",
+        "turns_note": "az üveg falánál, az elején",
+        "status": {
+          "ready": "Mindkét üveg tele van és zárva. Nyissa ki őket.",
+          "both": "Balra felváltva megy a víz és a levegő. Jobbra egyszerre jutnak át a nyíláson.",
+          "swirled_empty": "Az örvénylő üveg {{swirl}} s után üres. A másik tovább kotyog.",
+          "glugged_empty": "A kotyogó üveg {{glug}} s után üres. Ennek az örvénynek több idő kell.",
+          "end_faster": "Örvénnyel {{swirl}} s, kotyogva {{glug}} s: {{times}}-szer annyi idő.",
+          "end_slower": "Kotyogva {{glug}} s, örvénnyel {{swirl}} s: {{times}}-szer annyi idő. Ez az örvény nem éri meg.",
+          "end_even": "Majdnem egyforma: kotyogva {{glug}} s, örvénnyel {{swirl}} s."
+        }
+      },
+      "sweet": {
+        "turns": "Az üveg azért kotyog, mert a víznek és a levegőnek ugyanazon a nyíláson kell átjutnia. Ahogy a víz kifolyik, az üvegben lévő levegőnek több helye lesz, és megritkul. 16 cm víznél elég, ha a nyomása 1,5 %-kal a kinti alatt van: ekkor a nyílás alatti levegő megtartja a vizet. Csak akkor folyik tovább, ha bejut egy buborék. Minden buborék egy kottyanás.",
+        "side": "Ha a víz forog, kifelé szorul, és középen szabadon marad egy levegőmag. Azon át száll fel a levegő, miközben körülötte lefolyik a víz. Már senkinek sem kell várnia. Ha a mag feleolyan széles, mint a nyílás, az üveg ebben a modellben 2,6 s után üres, nem 8,5 s után.",
+        "caption": "A félliteres üvegre. Szaggatott: örvénnyel. A pont az a mag, amellyel az oldal indul.",
+        "too_much": "De a nagyobb lendület nem mindig segít. Ha a mag a szélesség 15–65 %-a, az üveg itt legalább kétszer olyan gyorsan kiürül. 80 %-tól a víz már csak vékony gyűrűként folyik ki, és a kotyogás gyorsabb volna. A nagyon keskeny mag fékezi a levegőt. Hogy milyen keskeny lehet, mielőtt megszakad, és az üveg mégis kotyogni kezd, azt a modell nem mondja meg."
+      },
+      "model": {
+        "intro": "A modell az üveget merev, lapos fenekű csőnek veszi egyetlen nyílással, pontosan függőlegesen. Két módot számol ki: a víz és a levegő felváltva, illetve egyszerre, egymás mellett.",
+        "time_intro": "Kotyogva a víz egyenletesen süllyed, telitől üresig. Clanet és Searby 2004-ben laboratóriumi csöveken mutatta meg, hogy főleg a nyílás szabja meg, mennyi ideig tart.",
+        "time": "Az idő az űrtartalommal nő, a nyílással meredeken csökken: egy 1,5-szer szélesebb nyílás 2,8-szor gyorsabban üríti ki az üveget.",
+        "time_measured": "A 3,7-es szám 454 üvegből származik, amelyeket Hans Mayer és hallgatói ürítettek ki (megjelent 2019-ben). Egy-egy üveg jócskán eltérhet tőle: egy 375 mL-es szirupos üveg 6,6 s után volt üres, a szabály 9,8 s-ot mond. A félliteresre 8,5 s-ot ad; a filmen nagyjából 8 s volt. 30 mm-es nyílással 3,7 s volna.",
+        "rhythm": "Az egyik kottyanástól a másikig eltelt idő. A víz fölötti levegő a rugó, a víz a rajta lengő tömeg. A több levegő lágyabb rugó, és lassabban leng.",
+        "rhythm_measured": "Félig üresen a félliteres üveg így másodpercenként 10 kottyanásra jut, egyenként 5,7 mL-rel: ez 22 mm-es buborék, olyan széles, mint a nyílás. Egy 4,25 literes csőben lyoni kutatók nagyjából 6-ot mértek másodpercenként; a modell 5,4-et ad. A puha palackok ritkábban és nagyobb kortyokban kotyognak; ezt a modell nem számolja.",
+        "swirl_intro": "Összehasonlításul egy levágott fenekű üveg szolgál: felülről jön a levegő, és a víz szabadon kifolyik.",
+        "open": "Torricelli ideje. A félliteres üvegnél 1,5 s. Ennél gyorsabban ebben a modellben nem megy. A filmen ez az üveg levágott véggel már nagyjából 1 s után üres volt, a modellnek tehát körülbelül másfélszer annyi idő kell.",
+        "swirl": "Az örvénynek több idő kell, mert a víznek csak egy gyűrű marad. A gyök alatti első tag ez a gyűrű, a második a nyomás, amelyet a levegő a szűk magban elveszít.",
+        "swirl_measured": "Ezt a képletet itt vezettük le, mérés nem ellenőrzi. Hogy a dolog bonyolultabb, azt Caquas, Pastur és Genty 2024-ben találta: a forgatott üveg háromféleképpen ürül, és az dönti el a gyorsaságot, hogy melyik uralkodik.",
+        "to_vessel": "Miért folyik ki egyre lassabban a nyitott edény:",
+        "to_drain": "Honnan jön a középső tölcsér:",
+        "to_bottles": "Itt is rugó az üvegben lévő levegő, és hangként halljuk:"
+      },
+      "computed": {
+        "spring": "Ha a víz ξ-vel elmozdul, a fölötte lévő levegő összenyomódik vagy kitágul, és visszahajtja. A levegő olyan gyorsan tágul, hogy nem tud közben felmelegedni; ezért áll γ a képletben.",
+        "motion": "A tömeg és a gyorsulás szorzata a levegő visszatérítő ereje, mindkettő területegységre. Ez egy rugó egyenlete, és a lengése a fenti T ideig tart. Kis lengésekre érvényes.",
+        "levels": "Minden más időlépések nélküli képlet: a vízszint kotyogva egyenes, örvénnyel négyzetes görbe, amely az üresnél ér véget, a kottyanások száma pedig az összes ütem összege.",
+        "core": "Az örvényben a víz annál gyorsabban forog, minél közelebb van a középhez, 1/r szerint. A Bernoulli-törvény által ekkor megengedett magok közül a modell azt veszi, amelynél a legtöbb víz folyik ki. Így minden maghoz tartozik egy lendület: a feleolyan széles magnál a víz az elején másodpercenként egyszer fut körbe a fal mentén.",
+        "left_out": "Nincs a modellben: az üveg válla, a puha fal, a hab, a viszkozitás, a nyakban lévő víz mint többletmagasság és az útközben gyengülő vagy megszakadó örvény. Itt a mag végig ugyanolyan széles; ez feltevés."
+      },
+      "symbols": {
+        "te": "idő, amíg a kotyogó üveg kiürül",
+        "t0": "idő, amíg a fenék nélküli üveg kiürül",
+        "ts": "idő, amíg az örvénylő üveg kiürül",
+        "volume": "az üveg űrtartalma",
+        "hole": "a nyílás szélessége",
+        "g": "nehézségi gyorsulás",
+        "period": "idő az egyik kottyanástól a másikig",
+        "rho": "a víz sűrűsége",
+        "rhoa": "a levegő sűrűsége",
+        "air": "a víz fölötti levegő magassága",
+        "water": "a víz magassága",
+        "mass": "vízmagasság, amennyit a nyak és a nyílás még számít: (D/d)²·(l + πd/4), l a nyak hossza",
+        "gamma": "a levegő fajhőinek aránya, 1,4",
+        "p0": "a kinti légnyomás",
+        "width": "az üveg szélessége",
+        "height": "az üveg magassága",
+        "core": "a levegőmag részesedése a nyílás területéből",
+        "xi": "a víz elmozdulása"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "glugging_te": "idő, amíg a kotyogó üveg kiürül",
+        "glugging_t0": "idő, amíg a fenék nélküli üveg kiürül",
+        "glugging_ts": "idő, amíg az örvénylő üveg kiürül",
+        "glugging_volume": "az üveg űrtartalma",
+        "glugging_hole": "a nyílás szélessége",
+        "glugging_g": "nehézségi gyorsulás",
+        "glugging_period": "idő az egyik kottyanástól a másikig",
+        "glugging_rho": "a víz sűrűsége",
+        "glugging_rhoa": "a levegő sűrűsége",
+        "glugging_air": "a víz fölötti levegő magassága",
+        "glugging_water": "a víz magassága",
+        "glugging_mass": "vízmagasság, amennyit a nyak és a nyílás még számít: (D/d)²·(l + πd/4), l a nyak hossza",
+        "glugging_gamma": "a levegő fajhőinek aránya, 1,4",
+        "glugging_p0": "a kinti légnyomás",
+        "glugging_width": "az üveg szélessége",
+        "glugging_height": "az üveg magassága",
+        "glugging_core": "a levegőmag részesedése a nyílás területéből",
+        "glugging_neck": "a nyak hossza",
+        "glugging_f": "kottyanások másodpercenként"
+      },
+      "cases": {
+        "glugging": {
+          "scaling": {
+            "title": "Egy 4,25 literes cső: 33,2 s",
+            "setting": "Laboratóriumi cső, 44,7 cm magas és 11 cm széles, 30 mm-es lyukkal, nyak nélkül.",
+            "reads": "Az idő, amíg a cső kotyogva kiürül, Clanet és Searby szerint.",
+            "why": "Két, különböző üvegeken nyert szabályt vet össze. Ez az oldal 32,2 s-ra jut; mindkét szám kerekített, 5 % a megengedett eltérés."
+          },
+          "filmed": {
+            "title": "Filmen: nagyjából 8 s",
+            "setting": "A félliteres üveg, 16 cm magas és 6,25 cm széles, a nyílás 21,6 mm.",
+            "reads": "Az idő, amíg az üveg kotyogva kiürül.",
+            "why": "A szabályt egyetlen üveggel veti össze, amelyet kaliforniai kutatók filmeztek. 17,4 cm magas volt és szűkült; itt ugyanakkora űrtartalmú egyenes cső. 8 % a megengedett eltérés."
+          },
+          "rhythm": {
+            "title": "Mérve: másodpercenként 6 kottyanás",
+            "setting": "Laboratóriumi cső, 44,7 cm magas és 11 cm széles, 30 mm-es lyukkal, nyak nélkül.",
+            "reads": "Milyen gyakran kotyog a cső, ha 21 cm víz áll benne.",
+            "why": "A levegőrugót lyoni nyomásmérésekkel veti össze. Ott a keverék tizede apró golyócska volt. A modell másodpercenként 5,4-re jut; 15 % a megengedett eltérés."
+          },
+          "spring": {
+            "title": "Félig üresen: 0,098 s kottyanásonként",
+            "setting": "A félliteres üveg, 16 cm magas és 6,25 cm széles, a nyílás 21,6 mm.",
+            "reads": "Az idő az egyik kottyanástól a másikig, 8 cm levegővel 8 cm víz fölött és 2,5 cm-es nyakkal.",
+            "why": "Azt az ütemet ellenőrzi, amelyben ezen az oldalon a buborékok jönnek.",
+            "step": "Clanet és Searby a levegőt nevezi meg rugónak, Kenton a P·V^γ törvényt. Egy ξ elmozdulás γ·p₀·ξ/z értékkel változtatja a nyomást. Ez hajtja a h vízoszlopot és még a nyak vizét, amely (D/d)²-szeresen számít. Ebből egy rugón lengő tömeg rezgése adódik."
+          },
+          "torricelli": {
+            "title": "Fenék nélkül: 1,51 s",
+            "setting": "A félliteres üveg, 16 cm magas és 6,25 cm széles, a nyílás 21,6 mm.",
+            "reads": "Az idő, amíg a víz szabadon kifolyik.",
+            "why": "Azt a mércét ellenőrzi, amelyhez ez az oldal az örvényt méri, a képlettel és nem méréssel összevetve: a filmen a levágott végű üveg nagyjából 1 s után üres volt."
+          },
+          "swirl": {
+            "title": "Feleolyan széles maggal: 2,62 s",
+            "setting": "A félliteres üveg, 16 cm magas és 6,25 cm széles, a nyílás 21,6 mm.",
+            "reads": "Az idő, amíg az örvénylő üveg kiürül.",
+            "why": "Kézzel ellenőrzi az örvény számítását. Mérést nem találtunk hozzá.",
+            "step": "A fele szélesség x = 1/4 területet jelent. A Bernoulli-törvény 1/r szerinti forgásnál az y magú gyűrűn Torricelli áramának (1−y)·√(1−S/y) részét engedi át; a legtöbb √((1−x)³/(1+x)). Ehhez jön a nyomás, amelyet a levegő a magban elveszít, a forrás 1 és 1,2 veszteségtényezőjével."
+          }
+        }
+      }
+    }
+  }
+}

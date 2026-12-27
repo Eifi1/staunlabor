@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "dimmer": {
+      "at": {
+        "knob": "Alla parete c’è una manopola, e la lampada si abbassa senza scatti. Si direbbe che la manopola freni la corrente come un rubinetto l’acqua. In realtà dietro c’è un interruttore che lavora molto in fretta.",
+        "page": "La corrente della presa cambia di continuo direzione, la sua tensione sale e scende a onde. Mezza onda dura 10 ms, un centesimo di secondo. Qui si vede quale pezzo il dimmer ne lascia alla lampada."
+      },
+      "view_scene": "A sinistra due semionde della tensione di rete, il pezzo bloccato tratteggiato, quello che passa pieno, e sotto la luce della lampada; a destra l’interruttore e la lampada",
+      "view_chart": "Potenza e luce della lampada secondo il tempo bloccato: all’inizio e alla fine cambia poco, a metà molto",
+      "view_slices": "La potenza di una semionda in quattro fette di uguale durata: quelle esterne portano poco, quelle centrali molto",
+      "scene": {
+        "voltage": "Tensione alla lampada",
+        "light": "Luce della lampada"
+      },
+      "play": {
+        "title": "Giri il dimmer",
+        "hint": "Blocchi prima un quarto del tempo, 2,5 ms, poi la metà. Scelga quindi la lampada senza persistenza.",
+        "edge": "Che cosa blocca il dimmer",
+        "edge_leading": "L’inizio",
+        "edge_trailing": "La fine",
+        "lamps": "Quale lampada",
+        "lamps_filament": "A filamento",
+        "lamps_quick": "Senza persistenza",
+        "blocked": "Tempo bloccato per semionda",
+        "blocked_hint": "Da 0 (piena luce) a 10 ms (buio). Segnati sono uno, due e tre quarti.",
+        "lag": "Inerzia della luce",
+        "lag_hint": "Quanto lentamente la luce segue la potenza. Segnato è un filamento; a 0 la segue subito.",
+        "status": {
+          "full": "Il dimmer lascia passare tutto.",
+          "none": "Il dimmer blocca l’onda intera: la lampada resta al buio.",
+          "leading": "Il dimmer blocca i primi {{ms}} ms di ogni semionda. Passa il {{pct}} % della potenza.",
+          "trailing": "Il dimmer blocca gli ultimi {{ms}} ms di ogni semionda. Passa il {{pct}} % della potenza.",
+          "out": "Finché blocca, questa lampada è spenta.",
+          "swings": "La luce oscilla del {{pct}} % attorno al suo valore di mezzo."
+        },
+        "share": "Potenza che passa",
+        "lamp": "Potenza della lampada",
+        "rms": "Tensione alla lampada",
+        "rms_note": "valore efficace",
+        "jump": "Salto della tensione",
+        "light": "Luce di una lampada a filamento",
+        "light_note": "secondo una regola pratica",
+        "ripple": "Oscillazione della luce",
+        "ripple_note": "attorno al valore di mezzo, 100 volte al secondo",
+        "resistor": "Una resistenza al posto del dimmer brucerebbe",
+        "caption": "Sopra, la tensione di rete, {{peak}} V in cresta: tratteggiato ciò che è bloccato. Sotto, la luce. La luminosità della lampada disegnata segue la sua radice quadrata e perciò oscilla per lo più meno. Tutto va qui duecento volte più piano che nella realtà."
+      },
+      "chart": {
+        "power": "potenza",
+        "light": "luce di una lampada a filamento (regola pratica)",
+        "time": "tempo che passa",
+        "axis": "bloccato, ms per semionda",
+        "caption": "Quello che resta di potenza e luce. I punti sono la Sua impostazione."
+      },
+      "slices": {
+        "caption": "Una semionda in quattro fette da 2,5 ms. Sopra, quanta parte della potenza porta ciascuna."
+      },
+      "model": {
+        "intro": "In ogni semionda il dimmer aspetta un po’ e poi chiude il circuito. Quando la tensione passa per lo zero, lo riapre. Succede cento volte al secondo. Il pezzo d’onda che passa resta com’è; è solo più corto.",
+        "moment": "La potenza in una resistenza cresce con il quadrato della tensione. Vicino al passaggio per lo zero è minuscola, in cresta il doppio della media. Finché il dimmer blocca, è zero. Qui blocca l’inizio; se blocca la fine, vale lo stesso allo specchio.",
+        "share": "Sommata nel tempo che passa, resta questa parte della piena potenza. Con metà del tempo bloccata (α = π/2) è esattamente la metà, se la resistenza non cambia: 30 W su 60.",
+        "lag": "La luce segue la potenza in ritardo. Se la potenza è maggiore della luce, questa aumenta, altrimenti cala. Un filamento è caldo e per raffreddarsi ha bisogno di tempo: qui τ = 10,5 ms, circa una semionda.",
+        "ripple": "Per questo la lampada a filamento non si spegne. In questo modello la sua luce oscilla senza dimmer del 15 % attorno al valore di mezzo, e del 29 % con metà del tempo bloccata. Una lampada senza inerzia, invece, è allora del tutto spenta per 5 ms in ogni semionda.",
+        "eye": "Cento cambi al secondo di solito non si vedono come sfarfallio. Ma ciò che si muove in una luce così può apparire a scatti anziché fluido. Da quando una luce sembra ferma:",
+        "led": "I diodi luminosi non hanno quasi persistenza. Quello che si vede dipende dall’elettronica della lampada: alcune livellano bene la luce, altre no. Certe lampade a diodi oscillano di più con un dimmer che senza, e certe coppie di lampada e dimmer non vanno d’accordo.",
+        "buzz": "Anche il ronzio viene dalla commutazione. Con metà del tempo bloccata la tensione salta di colpo da 0 a 325 V. La corrente improvvisa scuote l’induttanza, una bobina nel dimmer, e a volte il filamento stesso."
+      },
+      "computed": {
+        "how": "Si calcola con 230 V e 50 Hz, un interruttore ideale e una lampada che senza dimmer assorbe 60 W e la cui resistenza non cambia. Tutto ha formule chiuse; si cercano solo il momento più chiaro e quello più scuro.",
+        "effective": "La tensione efficace è la tensione continua che darebbe lo stesso calore. A metà della potenza è 163 V, non 115.",
+        "light": "Una regola pratica per le lampade a filamento: la luce cresce come la tensione elevata a 3,4. A 163 V, che in questo modello sono metà della potenza, resta così solo il 31 % della luce: con il filo meno caldo una parte maggiore della potenza va in calore invisibile e una minore in luce. Una vera lampada a filamento assorbe a 163 V più di metà della potenza, perché il suo filo meno caldo ha meno resistenza.",
+        "measured": "Lontano dalla tensione nominale la regola è grossolana. A metà della tensione dà il 9 % della luce; su lampade vere con dimmer uno studio americano ha misurato circa il 15 %.",
+        "resistor": "Un tempo si abbassava la luce con una resistenza davanti alla lampada. Perché la lampada riceva la stessa potenza, la resistenza brucia quest’altra.",
+        "lag": "L’inerzia τ = 10,5 ms è scelta in modo che la luce senza dimmer oscilli del 15 %, come una rassegna indica per le lampade a filamento a 50 Hz. A 60 Hz il modello darebbe il 13 %; la stessa rassegna vi indica dal 6 al 10 %. Il 29 % con metà del tempo bloccata è dunque una stima.",
+        "left_out": "Si trascura che la resistenza del filamento cambia con la sua temperatura. Anche l’inerzia della lampada cambia con essa, e la sua luce cresce più in fretta del suo calore. Mancano inoltre le piccole perdite del dimmer, la sua bobina e l’elettronica delle lampade a diodi."
+      },
+      "sweet": {
+        "trick": "Un quarto del tempo non è un quarto della potenza. Il primo e l’ultimo quarto della semionda portano solo il 9 % ciascuno, perché lì la tensione è piccola. I due centrali portano il 41 % ciascuno.",
+        "dial": "Per questo agli estremi della manopola non succede quasi nulla, e a metà succede tutto. Se il dimmer blocca un quarto del tempo, resta il 91 % della potenza.",
+        "resistor": "E il dimmer resta quasi freddo. Aperto, non passa corrente; chiuso, non vi cade quasi tensione: entrambe le cose costano quasi nulla. Una resistenza che lascia a una lampada da 60 W metà della potenza brucerebbe 12 W, nel caso peggiore 15 W, quanto riceve allora la lampada stessa.",
+        "mains": "Da dove vengono le cinquanta onde intere al secondo:"
+      },
+      "symbols": {
+        "p": "potenza in ogni istante, in multipli della media senza dimmer",
+        "phi": "posizione nella semionda, da 0 a π",
+        "alpha": "pezzo bloccato della semionda, π è tutta",
+        "s": "parte della potenza che passa",
+        "L": "luce in ogni istante, in multipli della media senza dimmer",
+        "tau": "inerzia della luce",
+        "t": "tempo",
+        "U": "tensione efficace della rete, 230 V",
+        "Ueff": "tensione efficace alla lampada",
+        "Phi": "flusso luminoso della lampada a filamento abbassata",
+        "Phi0": "flusso luminoso senza dimmer",
+        "PR": "potenza bruciata nella resistenza in serie",
+        "P": "potenza della lampada senza dimmer"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dimmer": {
+          "nearly_all": {
+            "title": "Quasi niente bloccato: 97 %",
+            "setting": "È bloccato l’inizio, 1,67 ms (30° su 180°). Si confronta la potenza che passa.",
+            "reads": "Se passano 150° della semionda, passa il 97 % della potenza.",
+            "why": "Verifica l’estremo chiaro della manopola. La pagina dà 97,12 %, la fonte indica due cifre."
+          },
+          "nearly_none": {
+            "title": "Quasi tutto bloccato: 3 %",
+            "setting": "È bloccato l’inizio, 8,33 ms (150° su 180°). Si confronta la potenza che passa.",
+            "reads": "Se passano solo 30° della semionda, passa il 3 % della potenza.",
+            "why": "Verifica l’estremo scuro della manopola. La pagina dà 2,88 %; la fonte arrotonda a una cifra."
+          },
+          "jump": {
+            "title": "Il salto a metà: 325 V",
+            "setting": "Sono bloccati 5 ms, metà della semionda.",
+            "reads": "A metà della potenza il dimmer commuta la sua tensione più alta, oltre 325 V in Europa.",
+            "why": "Verifica la cresta della tensione di rete, dove il dimmer commuta più bruscamente. La pagina dà 325,3 V."
+          },
+          "ripple": {
+            "title": "L’oscillazione di una lampada a filamento: 15 %",
+            "setting": "Niente è bloccato, l’inerzia è quella del filamento, 10,5 ms.",
+            "reads": "A 50 Hz la luce delle lampade a filamento oscilla cento volte al secondo, di circa il 15 %.",
+            "why": "Mostra in base a che cosa è scelta l’inerzia; non è una previsione. La pagina dà 14,99 %."
+          },
+          "half": {
+            "title": "Tensione efficace a metà del tempo: 162,6 V",
+            "setting": "Sono bloccati 5 ms, metà della semionda.",
+            "reads": "Il valore efficace è la tensione continua che compie lo stesso lavoro sulla stessa resistenza.",
+            "why": "Verifica la tensione efficace in un punto in cui la si capisce a mente.",
+            "step": "Le due metà della semionda sono speculari e portano la stessa potenza. Se ne manca una, resta la metà. La potenza va con il quadrato della tensione, quindi la tensione efficace è 230 V/√2 = 162,6 V."
+          },
+          "resistor": {
+            "title": "La resistenza di un tempo: 12,43 W",
+            "setting": "Sono bloccati 5 ms: la lampada riceve 30 W.",
+            "reads": "Una resistenza variabile divide la tensione e trasforma la sua parte in calore.",
+            "why": "Verifica che cosa risparmia il dimmer rispetto alla resistenza.",
+            "step": "Con la rete piena passano 60 W/230 V = 0,261 A, a metà della potenza 0,261/√2 = 0,184 A. Sulla resistenza cade il resto, 230 − 162,6 = 67,4 V. Corrente per tensione, senza arrotondare, dà 12,43 W."
+          }
+        }
+      },
+      "symbols": {
+        "dimmer_s": "parte della potenza che passa",
+        "dimmer_alpha": "pezzo bloccato della semionda, π è tutta",
+        "dimmer_U": "tensione efficace della rete, 230 V",
+        "dimmer_Ueff": "tensione efficace alla lampada",
+        "dimmer_m": "oscillazione della luce attorno al valore di mezzo, come frazione",
+        "dimmer_f": "frequenza di rete",
+        "dimmer_tau": "inerzia della luce",
+        "dimmer_PR": "potenza bruciata nella resistenza in serie",
+        "dimmer_I": "corrente efficace in lampada e resistenza",
+        "dimmer_P": "potenza della lampada senza dimmer",
+        "dimmer_dU": "salto della tensione alla commutazione"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "trampoline": {
+      "at": {
+        "mat": "Someone is jumping on a trampoline, twenty jumps in a row. The mat gives way and pushes back like a spring. The coloured arrow shows how hard it pushes, the short arrow on the left is the body’s weight.",
+        "you": "Start the jumps and watch them grow. Then move the moment at which the legs stretch. What is left of the gain in height if they stretch at touchdown?",
+        "real": "Everything is computed, the figure is a sketch. Real legs need time to stretch, and the arms help."
+      },
+      "view_scene": "Someone above a trampoline: the mat is pressed down, a long arrow shows its push, a short one the body’s weight. On the right a scale for the height",
+      "view_chart": "The height of every jump as a dot, from the first to the twentieth",
+      "view_trick": "The height gained by the legs over the moment of the stretch: an arch, highest in the middle",
+      "scene": {
+        "standing": "standing"
+      },
+      "chart": {
+        "axis_height": "height, in m",
+        "axis_jumps": "jumps",
+        "caption": "How high it goes after each jump. On the dashed line gain and loss would be equal; if it lies far off, it is left out of the picture."
+      },
+      "trick": {
+        "axis_lift": "height gained, in cm",
+        "axis_moment": "moment of the stretch",
+        "ground": "on firm ground: {{cm}} cm",
+        "touch": "touchdown",
+        "deepest": "deepest point",
+        "leave": "take-off",
+        "caption": "The same stretch of 7 cm, after a fall from 2 m. Dashed: what it brings if you stretch slowly on firm ground."
+      },
+      "play": {
+        "title": "Jump",
+        "hint": "Start the jumps or move through them by hand. At first the picture stands at the last jump, with the mat at its deepest.",
+        "caption": "Coloured arrow: the mat’s push, in body weights. Short arrow: the weight. Dot: the centre of mass. Dashed at the scale: how high it goes after this jump. The picture is to scale.",
+        "stretch": "Stretch of the legs",
+        "stretch_hint": "How far the legs stretch on the mat in every jump. In the air they are drawn up again.",
+        "moment": "Moment of the stretch",
+        "moment_hint": "0 % is touchdown, 50 % the deepest point, 100 % take-off.",
+        "loss": "Loss per jump",
+        "loss_hint": "This share of the energy of motion is lost in every jump. 15 % is assumed.",
+        "mass": "Mass",
+        "mass_hint": "A heavier body presses the same mat deeper, but the mat pushes back with fewer body weights.",
+        "first": "Height of the first fall",
+        "first_hint": "How far above standing the first jump begins.",
+        "at": "Jumps so far",
+        "at_hint": "By hand through all the jumps, from highest point to highest point.",
+        "tiles": "Jump {{number}}",
+        "peak_tile": "Hardest push of the mat",
+        "peak_note": "body weights",
+        "deep_tile": "Mat at its deepest",
+        "deep_note": "{{time}} s after touchdown",
+        "work_tile": "Work of the legs",
+        "lift_tile": "Height gained by the legs",
+        "lost_tile": "Height lost",
+        "contact_tile": "Time on the mat",
+        "flight_tile": "Time in the air",
+        "level_tile": "Gain equals loss",
+        "level_note": "at this height",
+        "level_none": "without a loss there is no such height",
+        "status": {
+          "start": "Before the first jump: {{from}} m above standing.",
+          "jump": "Jump {{number}}, from {{from}} m up: the mat pushes with up to {{peak}} body weights. The legs bring {{lift}} cm, {{lost}} cm are lost. After it, it goes {{next}} m high.",
+          "end": "After {{number}} jumps it goes {{next}} m high.",
+          "floor": "In jump {{number}} the mat would go {{deep}} m down. But there is only 1.15 m of room under it: here the model ends."
+        }
+      },
+      "sweet": {
+        "trick": "Legs do work when they stretch against a force. The harder the mat pushes, the more work there is in the same stretch. At the deepest point of the last jump it pushes with nine times the body’s weight in this model. That is why 7 cm of stretch brings 66 cm of height there.",
+        "moment": "The moment is what matters. After a fall from 2 m the stretch brings 54 cm at the deepest point, but only 2 cm at touchdown or at take-off. On firm ground, stretching slowly by 7 cm lifts the body by 7 cm.",
+        "grows": "So every jump grows out of the one before: a higher fall presses the mat deeper, it pushes back harder, and the legs bring more. In twenty jumps this leads from 30 cm to 3.3 m. Without the stretch, almost nothing would be left at the end."
+      },
+      "model": {
+        "intro": "The model takes the mat as a spring without mass. It only pushes and never pulls: once it is flat again, the body flies freely.",
+        "mat": "The deeper the mat, the harder it pushes. N says how many body weights that is.",
+        "measured": "The 5690 N/m come from a measurement with weights of up to 260 kg on the middle of a trampoline mat. It gave way by only some 46 cm, and even there it was getting stiffer. This page carries the straight spring further: in the last jump the mat goes 1.01 m down and pushes with up to 9.7 body weights. On an elite male gymnast, 6 to 11 body weights were measured in jumps on the middle of the mat.",
+        "work": "The legs stretch by s, and the mat goes that much deeper. The work is force times distance; the force still grows a little on the way, hence s/2.",
+        "lift": "Divide the work by the weight and a height is left: about N times the stretch.",
+        "lift_numbers": "After a fall from 2 m the mat is 77 cm deep at the stretch and pushes with 7.4 body weights. The legs do 319 J of work, which is 54 cm of height.",
+        "loss": "A part is lost in every jump. What remains is the next height.",
+        "level": "The loss grows with the height, the gain more slowly. With the opening values the two are equal at 4.1 m: that is where the jumps are heading, ever more slowly.",
+        "pumping": "On a swing, too, the moment at which you do work is what counts:"
+      },
+      "computed": {
+        "system": "On the mat the body swings like a weight on a spring, in the air it falls freely. Both can be worked out without time steps.",
+        "swing": "On the mat the weight pulls down, and the mat pushes up the more, the deeper it is.",
+        "contact": "This is how long a contact lasts without a stretch. The stretch divides it into two such pieces: the body keeps its height and speed, and the mat goes deeper by s.",
+        "row": "The height after one jump is the fall of the next. All twenty take 33 s together. If the mat had to go deeper than the 1.15 m to the floor, the row ends with that jump.",
+        "assumed": "Assumed are 60 kg, 7 cm of stretch and a loss of 15 %. A test body of 14.7 kg lost 14 and 18 % on a trampoline mat; for a person it may be different.",
+        "left_out": "Left out is that a real mat gets stiffer the deeper it goes, and that it has mass of its own and keeps swinging. Also missing are the arms, the air, and whether legs have the strength and speed for so sudden a stretch. All heights are those of the centre of mass, measured from standing on the mat."
+      },
+      "symbols": {
+        "F": "force of the mat upwards",
+        "k": "spring constant of the mat, 5690 N/m",
+        "z": "depth of the mat below its rest",
+        "N": "force of the mat, in body weights",
+        "m": "mass of the body",
+        "g": "acceleration of free fall, 9.80665 m/s²",
+        "W": "work of the legs",
+        "s": "stretch of the legs",
+        "dh": "height gained by the legs",
+        "h2": "height of the next jump",
+        "h": "height fallen from, above standing",
+        "lambda": "share lost in every jump",
+        "zdd": "acceleration downwards",
+        "T": "time on the mat",
+        "omega": "angular frequency of the swing on the mat",
+        "v": "speed at touchdown"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trampoline": {
+          "contact": {
+            "title": "0.36 s on the mat",
+            "setting": "Stiff legs, no loss. The fall is just high enough for the mat to push with seven body weights.",
+            "reads": "A paper by two specialists gives the formula for the time on the mat.",
+            "why": "Checks the time on the mat. The paper works it out from the hardest push, the page from the speed at touchdown."
+          },
+          "flight": {
+            "title": "1.22 s in the air",
+            "setting": "The same jumps: stiff legs, no loss, seven body weights.",
+            "reads": "The same paper gives the formula for the time in the air.",
+            "why": "Checks the time in the air, from take-off to the next touchdown."
+          },
+          "deepest": {
+            "title": "0.18 s to the deepest point",
+            "setting": "60.1 kg, stiff legs, a fall from 4.13 m: touchdown at 9 m/s.",
+            "reads": "A PhD thesis reckons with about 180 ms from touchdown to the deepest point. The 9 m/s come from another example in it; it is this page that pairs the two.",
+            "why": "Checks the model against real jumps. 10 % is allowed, since the value is rounded and a real mat has mass."
+          },
+          "depth": {
+            "title": "75 cm deep",
+            "setting": "Stiff legs, no loss, a fall from 2 m.",
+            "reads": "The energy of a spring is half the spring constant times the stretch squared.",
+            "why": "Checks how deep the mat goes.",
+            "step": "At the deepest point the body stands still for an instant. All the energy of the fall, that of the last stretch inside the mat included, is then in the spring. This gives a quadratic equation for the depth."
+          },
+          "stretch": {
+            "title": "After 2.00 m it goes 2.16 m high",
+            "setting": "A fall from 2 m, the legs stretch by 7 cm at the deepest point.",
+            "reads": "Energy is added by raising the centre of mass while the force is largest, for example by stretching the legs.",
+            "why": "Checks a whole jump with stretch and loss.",
+            "step": "The motion on the mat is worked out in steps of 0.1 ms: down to the deepest point, then 7 cm deeper, then up to take-off. Of the speed squared 85 % remains, and the height follows from it."
+          },
+          "level": {
+            "title": "At 4.1 m gain and loss are equal",
+            "setting": "The opening values.",
+            "reads": "The legs bring energy, the mat loses a part of it.",
+            "why": "Checks the height the jumps are heading for.",
+            "step": "Set the loss equal to the gain and the energy of the fall equal to that of the spring. Together they give a quadratic equation, solved by hand."
+          }
+        }
+      },
+      "symbols": {
+        "trampoline_k": "spring constant of the mat, 5690 N/m",
+        "trampoline_z": "depth of the mat below its rest",
+        "trampoline_N": "force of the mat, in body weights",
+        "trampoline_m": "mass of the body",
+        "trampoline_g": "acceleration of free fall, 9.80665 m/s²",
+        "trampoline_s": "stretch of the legs",
+        "trampoline_dh": "height gained by the legs",
+        "trampoline_h2": "height of the next jump",
+        "trampoline_h": "height fallen from, above standing",
+        "trampoline_lambda": "share lost in every jump",
+        "trampoline_zdd": "acceleration downwards",
+        "trampoline_T": "time on the mat",
+        "trampoline_omega": "angular frequency of the swing on the mat",
+        "trampoline_v": "speed at touchdown",
+        "trampoline_t": "time in the air",
+        "trampoline_td": "time from touchdown to the deepest point",
+        "trampoline_v2": "speed at which the mat lets go of the body, before the loss"
+      }
+    }
+  }
+}

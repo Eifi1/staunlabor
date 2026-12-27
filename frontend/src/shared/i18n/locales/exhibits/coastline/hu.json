@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "coastline": {
+      "view_walk": "Balra a part és körülötte a körző lépései, jobbra a mért hossz minden lépéshosszhoz, mindkét tengely logaritmikus",
+      "view_trick": "A hópehely egyik oldala háromszor, egy, 4 és 16 lépéssel mérve",
+      "scene": {
+        "length": "Mért hossz, km",
+        "stride": "Lépéshossz, km"
+      },
+      "trick": {
+        "sum": "{{n}} × {{km}} = {{total}} km",
+        "caption": "Háromszor ugyanaz az oldal. Minden lépés harmadakkora, mint a tőle balra lévő, de négyszer annyi kell belőle."
+      },
+      "at": {
+        "map": "Nagy-Britannia térképe és egy kéthegyű körző. Beállítjuk egy rögzített nyílásra, a partra tesszük, és hegyről hegyre körbeléptetjük. Megszámoljuk a lépéseket, szorozzuk a nyílással: ilyen hosszú a part.",
+        "try": "Aztán szűkebbre állítjuk a körzőt, és újra körbemegyünk. Ugyanannyi jön ki?"
+      },
+      "play": {
+        "title": "Körzővel a sziget körül",
+        "hint": "Állítsa a körzőt egyre szűkebbre, és figyelje a hosszt. Aztán tegye ugyanezt a körrel.",
+        "caption": "Színesek a körző lépései. Jobbra minden pont egy teljes kör, a gyűrű az Öné. A szaggatott vonal a pontokra legjobban illő egyenes.",
+        "walk": "Körút indítása",
+        "halve": "Fél lépés",
+        "shape": "Mit mérünk",
+        "shapes": {
+          "britain": "Nagy-Britannia",
+          "west": "Csak a nyugati part",
+          "snowflake": "Hópehely",
+          "circle": "Kör"
+        },
+        "ruler": "Lépéshossz",
+        "ruler_hint": "Ilyen messze van egymástól a körző két hegye.",
+        "start": "Kezdőpont",
+        "start_hint": "Hol kezdődik a körút, a part pontjainak százalékában. 0%-nál ez Land’s End, a délnyugati csücsök. A nyugati part mindig ott kezdődik.",
+        "length_tile": "Mért hossz",
+        "steps_tile": "Egész lépések",
+        "rest_tile": "Maradék a végén",
+        "dimension_tile": "Dimenzió, D",
+        "halving_tile": "Hossztöbblet fél lépésnél",
+        "status": {
+          "coasts": {
+            "britain": "Nagy-Britannia",
+            "west": "A nyugati part",
+            "snowflake": "A hópehely",
+            "circle": "A kör"
+          },
+          "walking": "{{coast}}: a körző úton van.",
+          "done": "{{coast}}: {{steps}} lépés, egyenként {{ruler}} km, és {{rest}} km maradék, összesen {{length}} km.",
+          "whole": "{{coast}}: {{steps}} lépés, egyenként {{ruler}} km, összesen {{length}} km."
+        }
+      },
+      "model": {
+        "walk": "A körző egyik hegye a parton áll. A másik az első olyan helyre kerül előrébb, amely pontosan egy lépésnyire van. Ami közte van, minden öblöt és földnyelvet, átugrik.",
+        "sum": "A lépések száma szorozva a lépéshosszal, plusz a maradék, amely a végén már nem elég egy egész lépéshez.",
+        "numbers": "Land’s Endtől indulva 100 km-es lépéssel 30 lépés kell, és marad 95 km, összesen 3095 km. 50 km-nél 3459 km, 10 km-nél már 5310 km.",
+        "richardson": "Lewis Fry Richardson így mért meg különböző partokat és határokat, és mindig ugyanazt az egyszerű képletet kapta. Csak 1961-ben jelent meg, nyolc évvel a halála után.",
+        "law": "A hossz a lépéshossztól függ. Minél nagyobb D, annál jobban nő, ha a lépés rövidül. D = 1 esetén nem változik.",
+        "meaning": "A mi térképünkre D = 1,26: a lépés minden felezése körülbelül 20%-kal több partot hoz. Benoît Mandelbrot 1967-ben dimenzióként értelmezte D-t. A sima vonalé 1, a felületé 2, a csipkézett part a kettő között van.",
+        "snowflake": "Helge von Koch hópelyhénél D kiszámítható. Egy háromszögből indulunk, és minden oldal középső harmadára új csúcsot teszünk, újra meg újra.",
+        "koch": "Ha a körút a háromszög egyik csúcsánál kezdődik (kezdőpont 0%), a hossz a harmadával nő, valahányszor a lépés a harmadára csökken. Az 540 km-es háromszögnél ez 2160, 2880 és 3840 km, ha a lépés 180, 60 és 20 km.",
+        "dimension": "Háromszor rövidebb lépés, négyszer annyi lépés: ebből következik D, bármekkora is a hópehely.",
+        "circle": "Az 500 km átmérőjű körnél a növekedés megáll: 250 km-es lépéssel 1500 km, 10 km-essel 1571 km, és ez a valódi kerülete is."
+      },
+      "computed": {
+        "solved": "A térkép a Natural Earth adataiból való, és 1076 pontból áll, amelyeket egyenes szakaszok kötnek össze. Az oldal minden lépésnél megkeresi az első helyet, ahol az álló hegy köré rajzolt kör metszi a partot. Ezt tizenegy lépéshosszal teszi meg 10 és 320 km között, és a logaritmusokra egyenest illeszt.",
+        "fit": "A legkisebb négyzetek egyenesének meredeksége 1 − D.",
+        "scatter": "Egyetlen körút eredménye szór. A kezdőponttól függően a körző 100 km-nél 2746 és 3095 km közötti értéket talál, 10 km-nél már csak 5298 és 5337 közöttit. D értéke 1,26 és 1,33 között van. Néha a rövidebb lépés kevesebbet is ad: a hópehelynél 40 km-es lépéssel 2415 km, 60 km-essel 2880. Azon múlik, hová esnek a hegyek.",
+        "left_out": "A térkép nagyjából 1 km-re pontos. Ezért az oldal 10 km-nél finomabban nem mér. Csak a fő sziget számít, a sok kis sziget nélkül. Az oldal hópelyhe csak öt kör csúcsot kapott. Kimaradt az árapály is, amely folyton elmozdítja a partot."
+      },
+      "sweet": {
+        "answer": "Egyetlen helyes hossz nincs. Mindig hozzá kell tenni, milyen finoman mértek. A mi körzőnk 100 km-es lépéssel 3095 km-t talál, 10 km-essel 5310 km-t. A brit térképészeti hivatal, az Ordnance Survey a fő szigetre 17 819 km-t ad meg. Ha az egyenesünk így folytatódna, ez 100 és 350 méter közötti lépéseknek felelne meg.",
+        "why": "A rövidebb lépés olyan öblöket is követ, amelyeket a hosszú átugrott. Minden öbölben kisebb öblök vannak. A körnél ez másképp van: közelről szinte egyenes, ott már nincs mit találni.",
+        "real": "Ez nem csak elmélet. A spanyol–portugál határra Richardson a kiadványokban egyszer 987, máskor 1214 km-t talált. De csak az elképzelt hópehely nő a végtelenségig. Egy igazi partnál egy idő után már nem világos, mi számít még partnak: a szikla, a kavics, a hullám?",
+        "map_link": "Maga a térkép is torzítja, amit rajta mérünk:",
+        "ink_link": "Egy másik alak, amelynek dimenziója a vonal és a felület között van:"
+      },
+      "symbols": {
+        "L": "mért hossz",
+        "G": "lépéshossz",
+        "n": "az egész lépések száma",
+        "r": "maradék a végén, rövidebb egy lépésnél",
+        "F": "minden partra állandó érték: az a hossz, amelyet a képlet 1 km-es lépésnél ad",
+        "D": "a part dimenziója",
+        "s": "a hópehely kiinduló háromszögének oldala, itt 540 km",
+        "k": "hányszor csökkent a lépés a harmadára",
+        "Lk": "hossz ennél a lépésnél",
+        "Gk": "lépéshossz, k-szor harmadolva",
+        "x": "az i-edik lépéshossz logaritmusa",
+        "y": "a vele kapott hossz logaritmusa",
+        "mean": "az átlagaik"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coastline": {
+          "hexagon": {
+            "title": "Hat lépés a kör körül",
+            "setting": "Az 500 km átmérőjű kör, 250 km-es lépés.",
+            "reads": "Ha a lépés olyan hosszú, mint a sugár, pontosan hat lépéssel ér körbe.",
+            "why": "A körző útját ellenőrzi sima vonalon: szabályos hatszög, 1500 km."
+          },
+          "koch": {
+            "title": "A hópehely 60 km-rel",
+            "setting": "A hópehely 540 km-es háromszög fölött, 60 km-es lépés.",
+            "reads": "Ahányszor a lépés a harmadára csökken, a hossz annyiszor nő a négyharmadára, itt kétszer.",
+            "why": "Az utat ismert hosszúságú, csipkézett vonalon ellenőrzi: 48 lépés, 2880 km."
+          },
+          "dimension": {
+            "title": "A hópehely dimenziója",
+            "setting": "A hópehely, mind a tizenegy lépéshossz.",
+            "reads": "Háromszor rövidebb lépés, négyszer annyi lépés: ez adja a dimenziót.",
+            "why": "A tizenegy mérésre illesztett egyenest ellenőrzi: 1,265-öt ad, a pontos érték 1,262."
+          },
+          "fifty": {
+            "title": "Nagy-Britannia 50 km-rel",
+            "setting": "Nagy-Britannia Land’s Endtől, 50 km-es lépés.",
+            "reads": "A lépések száma szorozva a lépéshosszal.",
+            "why": "Egy másik térképen végzett, közzétett méréssel veti össze: ott 70 lépés, 3500 km, itt 69 lépés és egy maradék, 3459 km."
+          },
+          "hundred": {
+            "title": "Nagy-Britannia 100 km-rel",
+            "setting": "Nagy-Britannia Land’s Endtől, 100 km-es lépés.",
+            "reads": "A lépések száma szorozva a lépéshosszal.",
+            "why": "Ugyanazzal a forrással veti össze: ott 2800 km, itt 3095. Ennyit számít hosszú lépéseknél a kezdőpont. A legtöbb más helyről a mi körzőnk is 2750 és 2870 km közötti értéket talál."
+          },
+          "west": {
+            "title": "A nyugati part dimenziója",
+            "setting": "A nyugati part Land’s Endtől az északkeleti csücsökig, mind a tizenegy lépéshossz.",
+            "reads": "A dimenziót az adja meg, mennyire nő a hossz rövidebb lépésnél.",
+            "why": "Richardson mérésével veti össze: ő 1,25-öt kapott, a mi térképünk 1,30-at ad. A forrás nem mondja meg, milyen térképet és lépéseket használt."
+          }
+        }
+      },
+      "symbols": {
+        "coastline_L": "a part hossza",
+        "coastline_G": "lépéshossz",
+        "coastline_n": "a lépések száma",
+        "coastline_D": "a part dimenziója",
+        "coastline_F": "minden partra állandó érték",
+        "coastline_s": "a kiinduló háromszög oldala, 540 km",
+        "coastline_k": "hányszor csökkent a lépés a harmadára, itt 2",
+        "coastline_R": "a kör sugara, 250 km"
+      }
+    }
+  }
+}

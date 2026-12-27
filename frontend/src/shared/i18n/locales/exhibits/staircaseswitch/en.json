@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "staircaseswitch": {
+      "at": {
+        "stairs": "There is a switch at the foot of the stairs and a second one at the top, and both belong to the same lamp. You turn the light on below and off again above. Next time everything may stand the other way round, and it still works.",
+        "play": "Here the circuit lies open, with a battery in place of the mains: two switches and a pair of wires between them. You can put in up to six switches, and take plain switches for comparison. What is shown is the principle, not how to wire a house."
+      },
+      "view_circuit": "Circuit diagram: the battery on the left, the switches in between, the lamp on the right",
+      "view_map": "The lamp in every position of the switches: yellow where it is lit, with a ring at the present position",
+      "map_caption": "Each field is one position of all the switches, yellow means light. Ring: your position. Dots: where a single flip leads.",
+      "scene": {
+        "up": "Switch {{k}}: up",
+        "down": "Switch {{k}}: down",
+        "one": "Switch {{k}}",
+        "range": "Switches {{from}} to {{to}}"
+      },
+      "play": {
+        "title": "Flip the switches",
+        "hint": "Tap a switch. With the keyboard: Tab and Enter. Every wire connected to the battery’s positive pole is yellow, and when there is light, so is the whole loop.",
+        "someone": "Someone flips one",
+        "wiring": "Wiring",
+        "wirings": {
+          "stairs": "Stair light",
+          "series": "In a row",
+          "parallel": "Side by side"
+        },
+        "count": "Switches",
+        "flips": "Flips",
+        "changed": "of these with an effect",
+        "working": "Switches that work now",
+        "of": "of {{n}}",
+        "this_wiring": "This wiring, over all positions",
+        "share": "Flips with an effect",
+        "light": "Positions with light",
+        "contacts": "Contacts",
+        "caption": {
+          "stairs": "The first switch chooses one of two wires, and so does the last. The switches in between let the pair straight through or swap it.",
+          "series": "Plain switches one after the other, down means closed: the lamp needs them all.",
+          "parallel": "Plain switches side by side, down means closed: one is enough for the lamp."
+        },
+        "status": {
+          "stairs_on": "Light. Switches down: {{n}}, an even number.",
+          "stairs_off": "Dark. Switches down: {{n}}, an odd number.",
+          "series_on": "Light. All switches are down.",
+          "series_off": "Dark. At least one switch is up and breaks the circuit.",
+          "parallel_on": "Light. At least one switch is down and closes the circuit.",
+          "parallel_off": "Dark. All switches are up.",
+          "idle": "The last flip had no effect."
+        }
+      },
+      "model": {
+        "intro": "A plain switch interrupts a wire. The two switches on the stairs do something else: they choose. Two wires run between them. The first switch puts the battery on one of the two, the last one takes the lamp’s current from one of the two. If both have chosen the same wire, the circuit is closed.",
+        "between": "These switches are called changeover switches. For every further place a crossover switch goes in between. It lets the pair of wires straight through or swaps it. So a flip there always moves the current to the other wire.",
+        "rule": "Follow the wire through all the switches and a simple rule is left: the lamp is lit when an even number of switches is down. Nought is even too. The sign ⊕ adds up and keeps only whether the result is even or odd. It is called “exclusive or”. The 1 in front comes from the wiring: swap the two wires at the last switch and it goes, and there is light at the odd numbers.",
+        "flip": "A flip of any switch changes the number that are down by one. Even becomes odd and odd becomes even. That is why the lamp always changes, regardless of the other switches.",
+        "many": "After several flips all that counts is whether their number was even or odd. Who flipped, and in which order, makes no difference.",
+        "alone": "The price: a single switch does not show whether the light is on. If it is up, the lamp is lit in exactly half of all positions of the others.",
+        "rules": "Are there other rules under which every flip works? With two switches there are 16 ways to lay down in which positions there is light, with three there are 256. Each time only two will do: light at even or light at odd. For once the lamp is settled for one position, it is settled flip by flip for all the others.",
+        "history": "In his thesis at MIT in 1937, Claude Shannon showed that one can calculate with switches. One of his examples is “the familiar circuit for controlling a light from n points”. The same idea lets computers add with switches.",
+        "others": "There too, even or odd decides:"
+      },
+      "computed": {
+        "system": "No differential equation runs here. The page follows the wire from the battery through every switch and looks whether it arrives at the lamp. The figures over all positions are counted one by one, with six switches 64 positions of six flips each.",
+        "contacts": "This is how many contacts the stair light needs: two in each of the two changeover switches at the ends, four in every crossover switch in between. With two switches that is 4, with six it is 20.",
+        "share": "With plain switches in a row a flip works only if all the others are closed, and side by side only if all the others are open. That is one position of the others each time. With two switches half of all flips work, with six only about one in thirty, if every position occurs equally often.",
+        "map": "The board under the circuit orders the positions so that neighbours differ in exactly one switch. This order is called Gray code. The left and right edges are neighbours too, and so are the top and bottom ones.",
+        "left_out": "Left out: voltage and current, the moment when a contact is between two wires, and all rules for house wiring. Many stairwells have push-buttons instead of such switches, which all nudge the same relay. There the relay remembers whether the light is on. Here the memory is in the switches."
+      },
+      "symbols": {
+        "L": "1 if the lamp is lit, otherwise 0",
+        "s": "1 if the switch of that number is down, otherwise 0",
+        "n": "number of switches",
+        "xor": "“exclusive or”: add up, 1 for odd, 0 for even",
+        "after": "the lamp after a flip, 1 or 0",
+        "Lm": "the lamp after m flips, 1 or 0",
+        "L0": "the lamp at the start, 1 or 0",
+        "m": "number of flips",
+        "mod": "remainder of a division: 1 if m is odd, otherwise 0",
+        "K": "number of contacts",
+        "w": "share of flips that change the lamp, with plain switches"
+      },
+      "trick": {
+        "stairs": "Stair light: every neighbour is different.",
+        "series": "In a row: light in one position of 16.",
+        "parallel": "Side by side: dark in one position of 16.",
+        "view_stairs": "Sixteen fields in a chessboard pattern, eight of them yellow",
+        "view_series": "Sixteen fields, one of them yellow",
+        "view_parallel": "Sixteen fields, all but one yellow"
+      },
+      "sweet": {
+        "trick": "Neither of the two switches turns the lamp on or off. Each only chooses one of two wires, and the lamp is lit when both have chosen the same one. Flipping a switch always turns “same” into “different” and “different” into “same”.",
+        "map": "Draw all positions of four switches as fields, so that a flip always leads to a neighbouring field, and you see the difference. The stair light makes a chessboard: every step changes the colour. With plain switches most steps lead from dark to dark or from light to light.",
+        "answer": "So how do two switches work the same lamp? Two wires instead of one run between them, and at each end one of the two is chosen. That way it does not matter how the other switch stands."
+      }
+    },
+    "checks": {
+      "cases": {
+        "staircaseswitch": {
+          "two": {
+            "title": "Two switches: light in two positions",
+            "setting": "Stair light with two switches, both down; the number stands under “Positions with light”.",
+            "reads": "Wikipedia, Multiway switching: of four positions two have light and two have none.",
+            "why": "Checks the followed wire with two switches. There is light when both are up or both are down. Exactly the same."
+          },
+          "three": {
+            "title": "Three switches: light in four positions",
+            "setting": "Stair light with three switches, two down; the number stands under “Positions with light”.",
+            "reads": "Wikipedia, Multiway switching: of eight positions four have light and four have none.",
+            "why": "Checks the crossover switch in the middle. There is light with no switch down, one position, and with two of them down, three positions. Exactly the same."
+          },
+          "parity": {
+            "title": "The wire follows even and odd",
+            "setting": "Stair light with five switches, three down: dark.",
+            "reads": "Wikipedia, Exclusive or: with several inputs the result is true if and only if an odd number of them is true.",
+            "why": "Checks the rule without using it: in all 32 positions the wire is followed, and beside it the switches that are down are counted. All 32 agree. Exactly the same."
+          },
+          "any": {
+            "title": "Every flip works",
+            "setting": "Stair light with six switches, two down; the number stands under “Flips with an effect”.",
+            "reads": "Shannon, 1937: if the switch at any one of the points is changed, the light goes off if it was on, and on if it was off.",
+            "why": "Checks Shannon’s sentence on all 384 flips possible with six switches. All change the lamp, so 100 %. Exactly the same."
+          },
+          "contacts": {
+            "title": "Six places, 20 contacts",
+            "setting": "Stair light with six switches; the number stands under “Contacts”.",
+            "reads": "Shannon, 1937: the circuit for n points requires 4(n − 1) elements.",
+            "why": "Checks the parts of the circuit drawn: two contacts at either end, four times four in between. Exactly the same."
+          },
+          "series": {
+            "title": "In a row one flip in eight works",
+            "setting": "Four plain switches in a row, three of them down; the number stands under “Flips with an effect”.",
+            "reads": "Wikipedia, Series and parallel circuits: switches in series carry current only if all are closed.",
+            "why": "Checks the comparison with plain switches, counted over all positions. Exactly the same.",
+            "step": "A flip works only if the three other switches are closed. That is one of their eight positions, so 12.5 %."
+          }
+        }
+      },
+      "symbols": {
+        "staircaseswitch_H": "number of positions with light",
+        "staircaseswitch_n": "number of switches",
+        "staircaseswitch_L": "1 if the lamp is lit, otherwise 0",
+        "staircaseswitch_s": "1 if the switch is down, otherwise 0",
+        "staircaseswitch_xor": "add up, 1 for odd, 0 for even",
+        "staircaseswitch_after": "the lamp after a flip",
+        "staircaseswitch_K": "number of contacts",
+        "staircaseswitch_w": "share of flips with an effect"
+      }
+    }
+  }
+}

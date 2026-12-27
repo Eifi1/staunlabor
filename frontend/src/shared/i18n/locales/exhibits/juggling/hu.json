@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "juggling": {
+      "view_scene": "Két zsonglőrködő kéz szemből, a kéz magasságától induló skálával",
+      "view_ladder": "A dobások ívekként az ütemek fölött",
+      "view_chart": "A dobás magassága háromtól kilenc labdáig",
+      "at": {
+        "juggler": "Valaki zsonglőrködik: két kéz felváltva dob, és több labda van játékban, mint kéz. Amit éppen egyik kéz sem tart, annak a levegőben kell lennie.",
+        "you": "Ön kiválaszt egy számsort. Minden szám egy dobás, és megmondja, hány ütem múlva dobják el újra azt a labdát. A 3 a szokásos háromlabdás minta, az 5 az ötlabdás.",
+        "real": "A modellben az ütem és a dobások tökéletesen egyenletesek. Az ember szór, és a következő dobással igazít. Beek és Lewbel szerint három labdát gyakran órák vagy napok alatt tanul meg az ember, ötöt hónapok vagy évek alatt."
+      },
+      "play": {
+        "title": "Két kéz, sok labda",
+        "hint": "Válassza először a 3-at, aztán az 5-öt. Vagy írjon be saját sort, és nézze meg, működik-e.",
+        "caption": "Szemből, méretarányosan; csak a labdák kissé nagyobbak. Szaggatottan: eddig emelkedik a legmagasabb dobás a kezek fölé.",
+        "rows": "Számsor",
+        "own": "Saját sor",
+        "own_hint": "1–7 számjegy. 0: üres kéz, 1: átadás, 2: megtartás, 3-tól: dobás. A páratlan dobás a másik kézbe megy, a páros ugyanabba.",
+        "at": "Ütem",
+        "at_hint": "Ennyi ütem telt el az első dobás óta.",
+        "rate": "Dobás kezenként",
+        "rate_hint": "Tiemann és Magnusson másodpercenként 2,5-öt tart jellemzőnek. A gyorsabb kéznek alacsonyabb dobás is elég.",
+        "dwell": "Labda a kézben",
+        "dwell_hint": "Az idő hányada, amíg egy kéz labdát tart; Beek nagyjából 50–80 %-ot mért. Azonos ütemben a tovább tartott labda rövidebben és alacsonyabban repül.",
+        "status": {
+          "works": "A sor működik. Labdák: {{balls}}. A legmagasabb dobás: {{top}}, {{height}} cm-rel a kezek fölé.",
+          "low": "A sor működik. Labdák: {{balls}}. Egyiknek sem kell repülnie: csak tartani vagy átadni kell őket.",
+          "none": "Csupa üres kéz: ehhez a sorhoz nem kell labda.",
+          "crash": "A sor összeomlik: a(z) {{beat}}. ütemben {{landing}} labda érkezik egyszerre ugyanabba a kézbe.",
+          "gap": "A sor összeomlik: a(z) {{beat}}. ütemben a kéznek üresnek kellene lennie, mégis labda érkezik bele."
+        },
+        "tile": {
+          "balls": "Labdák",
+          "mean": "A számok átlaga: {{mean}}",
+          "height": "Legmagasabb dobás",
+          "times": "A 3-ashoz képest",
+          "times_note": "a 3-as dobás magasságához képest",
+          "flight": "Repülési idő",
+          "hold": "Tartási idő",
+          "empty": "Üres kéz",
+          "launch": "Indulási sebesség",
+          "aim": "1° eltérés",
+          "aim_note": "ennyivel a kéz mellett"
+        }
+      },
+      "table": {
+        "throw": "Dobás",
+        "place": "Hely",
+        "lands": "érkezik ide",
+        "caption": "Dobás plusz hely, 0-tól számolva; a végén túl elölről folytatjuk. Ha egyik érkezési hely sem ismétlődik, a sor működik."
+      },
+      "ladder": {
+        "caption": "Minden ív egy labda, egyik dobásától a következőig. Felső számok: dobások, alsók: ütemek. Teli pont: jobb kéz, üres: bal."
+      },
+      "model": {
+        "intro": "Egy kéz felváltva teli és üres, egy labda felváltva van kézben és a levegőben. Claude Shannon összevetette a két nézőpontot. Ha minden dobás egyforma, egyszerű számítás adódik.",
+        "shannon": "A repülési és a tartási idő összege szorozva a kezek számával egyenlő az üres és a tartási idő összegével, szorozva a labdák számával.",
+        "flight": "Az n számú dobás labdáját n ütem múlva dobják el újra. Ennek végén a labda a tartási ideig kézben van, a többit repüli. Ez n = 3-tól érvényes.",
+        "numbers": "Kezenként és másodpercenként 2,5 dobásnál egy ütem 0,2 s. Ha a kéz az idő felében teli, a tartási és az üres idő is 0,2 s. Három labda ekkor 0,4 s-ig repül, öt 0,8 s-ig.",
+        "height": "A labda a repülési idő felében emelkedik, a másik felében esik. A kétszeres repülési idő ezért négyszeres magasságot jelent.",
+        "height_numbers": "0,4 s-ból 20 cm lesz, 0,8 s-ból 78 cm. Ha a kéz az idő kétharmadában teli, 14 és 66 cm: 4,8-szer olyan magas.",
+        "rows_intro": "A dobások keverhetők, de nem minden sor működik. Soha nem érkezhet két labda egyszerre ugyanabba a kézbe.",
+        "rule": "Minden dobás számához hozzáadjuk a helyét a sorban. A sor hosszával való osztás maradéka az érkezési hely, és két dobásé soha nem lehet azonos.",
+        "mean": "Ha a sor működik, annyi labda kell hozzá, amennyi a számai átlaga.",
+        "rows_numbers": "A 441 az 1., 2. és 0. helyre érkezik, és három labda kell hozzá. Az 543 átlaga 4, de mindhárom dobás a 2. helyre érkezik: az átlag egymagában nem elég. Ugyanezek a dobások 534-ként működnek.",
+        "tapping": "Hogy milyen pontosan tartják az emberek az ütemet, egy másik kísérlet mutatja meg:"
+      },
+      "computed": {
+        "system": "A számítógép ütemről ütemre játssza le a sort. Ha van kéznél labda, azt dobja el, különben a kéz újat vesz. Így megszámolja a labdákat, és nem az átlagra hagyatkozik. Minden legfeljebb háromjegyű sorra ellenőriztük, hogy a kettő egyezik.",
+        "ratio": "Öt labda háromhoz képest azonos ütemben; k az idő azon hányada, amikor a kéz teli. k = 1/2-nél 4, k = 2/3-nál 4,84 adódik. Csak akkor lenne 2,8, ha a kéz egyáltalán nem tartaná a labdát.",
+        "aim": "Ennyivel a kéz mellett esik le az a dobás, amelyet függőlegesnek szántak, és a kis δ szöggel eltér.",
+        "aim_numbers": "Az oldal kezdő ütemében egy fok három labdánál 1,4 cm, ötnél 5,5 cm.",
+        "assumed": "A kezdeti ütem és tartási idő Tiemann és Magnusson szerint jellemző érték. A kezek távolságát és az átadás idejét mi választottuk; a magasságokat nem befolyásolják.",
+        "left_out": "Nem számoljuk a levegőt, az útközbeni ütközéseket, az ember szórását és igazításait, sem a több labdás dobásokat."
+      },
+      "sweet": {
+        "trick": "Öt labdával úgy zsonglőrködnek, hogy magasabbra dobnak. A magasság idő: ha a kéz az idő felében teli, ugyanabban az ütemben minden labdának kétszer annyi ideig kell repülnie, mint háromnál, és ez négyszeres magasság, a modellben 20 helyett 78 cm. Ha a kéz tovább tartja a labdákat, az arány még nagyobb.",
+        "price": "Ennek ára van: egy fok eltérés 1,4 helyett 5,5 cm-rel a kéz mellé visz. Aki nem akar magasabbra dobni, annak azonos tartási arány mellett kétszer olyan gyorsan kell dobnia: kezenként másodpercenként 2,5 helyett 5-ször.",
+        "learn": "Az öt labda előgyakorlataként Beek és Lewbel az 5551 sort említi. Csak négy labda kell hozzá, de négyből három dobás már olyan magas, mint ötnél."
+      },
+      "chart": {
+        "caption": "Ilyen magasra kell dobni a kezek fölé: kezenként másodpercenként 2,5 dobás, a kéz az idő felében teli.",
+        "balls": "A labdák száma",
+        "height": "Magasság, cm"
+      },
+      "symbols": {
+        "F": "egy labda repülési ideje",
+        "D": "tartási idő: ennyi ideig van a labda kézben",
+        "V": "az idő, amíg egy kéz üres",
+        "H": "a kezek száma",
+        "N": "a labdák száma",
+        "tau": "egy ütem, dobástól dobásig",
+        "h": "a dobás magassága a kéz fölött",
+        "g": "nehézségi gyorsulás",
+        "a": "az i. helyen álló dobás száma",
+        "i": "hely a sorban, 0-tól számolva",
+        "k": "az idő hányada, amikor egy kéz teli",
+        "h5": "magasság öt labdánál",
+        "h3": "magasság három labdánál",
+        "n": "a dobás száma: ennyi ütem múlva dobják el újra a labdát",
+        "j": "egy másik hely a sorban",
+        "p": "a sor hossza",
+        "mod": "a p-vel való osztás maradéka",
+        "dx": "távolság a kéztől",
+        "delta": "a dobás eltérésének szöge"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "juggling_F": "egy labda repülési ideje",
+        "juggling_D": "tartási idő: ennyi ideig van a labda kézben",
+        "juggling_V": "az idő, amíg egy kéz üres",
+        "juggling_H": "a kezek száma",
+        "juggling_N": "a labdák száma",
+        "juggling_tau": "egy ütem, dobástól dobásig",
+        "juggling_h": "a dobás magassága a kéz fölött",
+        "juggling_g": "nehézségi gyorsulás",
+        "juggling_a": "az i. helyen álló dobás száma",
+        "juggling_i": "hely a sorban, 0-tól számolva",
+        "juggling_k": "az idő hányada, amikor egy kéz teli",
+        "juggling_h5": "magasság öt labdánál",
+        "juggling_h3": "magasság három labdánál"
+      },
+      "cases": {
+        "juggling": {
+          "two_inches": {
+            "title": "A feldobott 2-es",
+            "setting": "Sor: 2; kezenként másodpercenként 2,5 dobás, a kéz az idő felében teli.",
+            "reads": "Tiemann és Magnusson (1991): egy feldobott 2-es csak két hüvelyket, 5,1 cm-t emelkedne.",
+            "why": "A repülési időt és a magasságot ellenőrzi a forrás egy adatán. A modell 4,9 cm-t ad; a forrás kerekít. Az oldalon a 2-est szokás szerint kézben tartják."
+          },
+          "twice": {
+            "title": "Kétszer annyi idő a levegőben",
+            "setting": "Sor: 3; kezenként másodpercenként 2,5 dobás, a kéz az idő felében teli.",
+            "reads": "Beek és Lewbel (1995): három labdánál egy labda akár kétszer annyi időt tölthet a levegőben, mint kézben.",
+            "why": "A repülési és a tartási idő arányát ellenőrzi a Beek által mért legrövidebb tartásnál, az idő nagyjából felénél."
+          },
+          "shannon": {
+            "title": "Shannon tétele",
+            "setting": "Sor: 3; kezenként másodpercenként 2,5 dobás, a kéz az idő háromnegyedében teli.",
+            "reads": "A Wikipédia számítása: (3 + 3) · 2 = (1 + 3) · 3. A repülési és a tartási idő egyenlő, a kéz 0,4 s-os körének háromnegyede, tehát 0,3 s.",
+            "why": "A repülési időt a tétel egy kidolgozott példáján ellenőrzi."
+          },
+          "higher": {
+            "title": "Öt a háromhoz képest",
+            "setting": "Sor: 5; kezenként másodpercenként 2,5 dobás, a kéz az idő kétharmadában teli.",
+            "reads": "Shannon tételéből és a szabadesésből: 4,84-szer olyan magas, mint három labdánál.",
+            "why": "Az oldal válaszát ellenőrzi egy olyan tartási aránynál, amelyet Beek gyakran megfigyelt.",
+            "step": "A kéz köreiben mérve a repülési idő N/2 − 2/3: öt labdánál 11/6, háromnál 5/6. A magasság ennek négyzetével nő: (11/5)² = 4,84."
+          },
+          "three_balls": {
+            "title": "A 45141-hez három labda kell",
+            "setting": "Sor: 45141; kezenként másodpercenként 2,5 dobás, a kéz az idő felében teli.",
+            "reads": "Beek és Lewbel (1995): (4 + 5 + 1 + 4 + 1)/5, vagyis három labda.",
+            "why": "Az átlagot veti össze a labdákkal, amelyeket a számítógép a sor lejátszásakor megszámol."
+          },
+          "together": {
+            "title": "Az 543 összeomlik",
+            "setting": "Sor: 543; kezenként másodpercenként 2,5 dobás, a kéz az idő felében teli.",
+            "reads": "Wikipédia: az 543 átlaga egész szám, 4, de mindhárom dobása egyszerre érkezik.",
+            "why": "Azt ellenőrzi, hogy a modell észreveszi-e az összeomlást, és megszámolja-e az összetalálkozó labdákat."
+          }
+        }
+      }
+    }
+  }
+}

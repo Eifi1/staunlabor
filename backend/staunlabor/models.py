@@ -1,7 +1,7 @@
 """The database's tables: the accounts' (server-kit's ``[sql]`` mixins, 0.29), the
 feedback's and the translation review's (the kit's ``feedback.sql`` and
-``translation_review.sql`` mixins), and the exhibit checks' (the app's own),
-named and constrained here.
+``translation_review.sql`` mixins), and the app's own two, the exhibit checks' and the
+days' exhibits, named and constrained here.
 
 Every account column is the kit's (``eifi1_server_kit.auth.sql``): the account and its
 second factor, its sessions, the mailed links, the invitations, the passkeys and the challenges
@@ -19,7 +19,7 @@ its own.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 
 from eifi1_server_kit.auth.sql import (
@@ -40,13 +40,14 @@ from eifi1_server_kit.feedback.sql import (
     FeedbackVoteColumns,
 )
 from eifi1_server_kit.translation_review.sql import TranslationReviewColumns
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, MetaData, String
+from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, MetaData, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 __all__ = [
     "NAMING_CONVENTION",
     "AdminAction",
     "Base",
+    "DailyExhibit",
     "ExhibitCheck",
     "Feedback",
     "FeedbackAttachment",
@@ -177,3 +178,18 @@ class ExhibitCheck(Base):
     fingerprint: Mapped[str] = mapped_column(String(64))
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     checked_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+
+
+class DailyExhibit(Base):
+    """The exhibit a day shows (``staunlabor/daily_exhibit.py``): decided two weeks
+    before by the rule, or ``chosen`` by an admin, and never changed once the day
+    has begun. The rows are the log of what was shown, which the rule reads to pick
+    what comes next. A choice outlives its admin's account (``SET NULL``)."""
+
+    __tablename__ = "daily_exhibits"
+
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    exhibit: Mapped[str] = mapped_column(String(32))
+    decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    chosen: Mapped[bool] = mapped_column(default=False)
+    chosen_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)

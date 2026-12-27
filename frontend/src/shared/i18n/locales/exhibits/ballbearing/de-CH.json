@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ballbearing": {
+      "view_bearing": "Kugellager von der Seite: zwei Ringe, dazwischen Kugeln, daneben drei Zähler",
+      "view_coast": "Balken: wie lange das Rad auf Kugeln, auf geöltem und auf trockenem Stahl ausläuft",
+      "view_trick": "Eine Kugel zwischen zwei Schienen: unten steht sie still, in der Mitte ist sie halb so schnell wie oben",
+      "at": {
+        "bearing": "Ein Kugellager besteht aus zwei Ringen und einer Reihe Kugeln dazwischen. Ein Käfig hält die Kugeln auf Abstand. Dreht sich der innere Ring mit der Welle, rollen die Kugeln mit, statt dass Stahl auf Stahl reibt.",
+        "you": "Lassen Sie den inneren oder den äusseren Ring drehen und lesen Sie an den Zählern ab, wie weit die Kugeln kommen. Darunter steht, wie lange ein schweres Rad auf diesem Lager ausläuft."
+      },
+      "play": {
+        "title": "Das Lager",
+        "hint": "Zählen Sie mit: eine Umdrehung des Rings, und wie weit kommt die umrandete Kugel?",
+        "caption": "Je kräftiger eine Kugel gefüllt ist, desto mehr Last trägt sie. Das Bild läuft langsamer als das echte Lager.",
+        "driven": "Was sich dreht",
+        "inner": "Welle (innen)",
+        "outer": "Nabe (aussen)",
+        "ball_size": "Dicke der Kugeln",
+        "ball_size_hint": "Der Kreis, auf dem sie laufen, bleibt 39.0 mm weit. Von dicken Kugeln passen weniger hinein.",
+        "balls": "Anzahl Kugeln",
+        "mass": "Masse des Rads",
+        "mass_hint": "Sie ändert die Last auf den Kugeln, aber nicht, wie lange das Rad ausläuft.",
+        "turns": "Drehzahl",
+        "turns_hint": "Gilt für die Zahlen und das Auslaufen, nicht für das Tempo des Bilds.",
+        "one_turn": "Eine Umdrehung",
+        "cage_tile": "Käfig",
+        "cage_note": "so oft laufen die Kugeln herum",
+        "ball_tile": "Eigendrehung",
+        "ball_note": "jeder Kugel, vom Käfig aus gezählt",
+        "passes_tile": "Überrollungen",
+        "passes_note": "So oft rollt eine Kugel über dieselbe Stelle des stehenden Rings. Ein Schaden dort klopft in diesem Takt.",
+        "heaviest_tile": "Grösste Last",
+        "heaviest_note": "auf der Kugel genau in Lastrichtung, von {{weight}} N Gewicht",
+        "carrying_tile": "Tragende Kugeln",
+        "carrying_note": "von {{balls}}, wenn eine genau in Lastrichtung steht",
+        "moment_tile": "Reibung im Lager",
+        "moment_note": "bremsendes Drehmoment; auf geöltem Stahl wäre es 20-mal so gross",
+        "status": {
+          "inner": "Eine Umdrehung der Welle bringt die Kugeln {{cage}} Umdrehungen weit: weniger als die Hälfte.",
+          "outer": "Eine Umdrehung der Nabe bringt die Kugeln {{cage}} Umdrehungen weit: mehr als die Hälfte."
+        }
+      },
+      "scene": {
+        "inner": "Welle",
+        "outer": "Nabe",
+        "cage": "Kugeln im Käfig",
+        "ball": "Kugel um sich selbst",
+        "load": "Gewicht des Rads",
+        "carries": "trägt am meisten",
+        "full": "Welle: volles Tempo",
+        "half": "Kugelmitte: halbes Tempo",
+        "still": "Aussenring: steht"
+      },
+      "chart": {
+        "rolling": "Auf Kugeln",
+        "oiled": "Stahl auf geöltem Stahl",
+        "dry": "Stahl auf trockenem Stahl",
+        "caption": "So lange liefe ein Rad von 40 cm Durchmesser aus, wenn nur diese Reibung es bremst. Luft und Dichtungen halten ein echtes Rad früher an."
+      },
+      "model": {
+        "intro": "Das Modell nimmt an, dass die Kugeln an beiden Ringen rollen, ohne zu rutschen. Alles Weitere über ihr Tempo folgt dann aus der Geometrie.",
+        "middle": "Am stehenden Aussenring steht die Kugel im Berührpunkt still, am inneren Ring ist sie so schnell wie dessen Rand. Ihre Mitte liegt dazwischen und hat das halbe Tempo.",
+        "cage": "Der Kreis der Kugelmitten ist weiter als der innere Ring. Darum bleibt weniger als die Hälfte der Umdrehungen übrig: 0.398 bei diesem Lager. Dreht sich stattdessen der äussere Ring, ist es mehr als die Hälfte, 0.602. Beides zusammen gibt genau eins.",
+        "spin": "Dabei dreht sich jede Kugel um sich selbst, vom Käfig aus gezählt 2.36-mal pro Umdrehung der Welle. Kleine Kugeln drehen sich öfter.",
+        "load": "Unter dem Gewicht sinkt die Welle ein wenig ein und drückt die Kugeln unter ihr. Je weiter eine Kugel von der Lastrichtung weg ist, desto weniger trägt sie; ab 90° trägt sie nichts. Bei neun Kugeln und 981 N Gewicht trägt die unterste bis zu 478 N, fast die Hälfte. Dreht sich die Nabe, hängt das Rad am äusseren Ring, und die obersten Kugeln tragen.",
+        "moment": "Ein wenig Reibung bleibt auch beim Rollen. Sie wird wie beim Gleiten als Bruchteil der Last angegeben, bezogen auf den Rand der Welle: 0.0015 für Kugeln, 0.03 für geölten und 0.3 für trockenen Stahl.",
+        "coast": "Dieses Drehmoment zehrt den Drehimpuls des Rads gleichmässig auf. Ein schweres Rad hat mehr Drehimpuls, aber im gleichen Mass mehr Reibung: Die Masse fällt heraus. Bei 300 Umdrehungen pro Minute sind es 57 min auf Kugeln, 171 s auf geöltem und 17 s auf trockenem Stahl.",
+        "kin": "Dieselbe Rechnung mit Zähnen statt Kugeln, und ein Rad, das lange laufen soll:"
+      },
+      "computed": {
+        "bearing": "Das Lager ist ein gängiges Modell, das 6205: 25 mm Bohrung, neun Kugeln von 7.94 mm auf einem Kreis von 39.0 mm. Die Abmessungen stammen aus der Liste eines Prüfstands der Case Western Reserve University.",
+        "direct": "Hier wird nichts schrittweise gelöst: Jede Zahl folgt direkt aus einer Formel. Nur die Last wird bei jedem Bild neu auf die Kugeln verteilt. Die Quelle rechnet mit einer Kugel genau in Lastrichtung; die Seite nimmt dieselbe Regel auch dazwischen und lässt den kleinen Rest quer zur Last weg.",
+        "friction": "Die 0.0015 stammen von A. Palmgren. B. J. Hamrock und W. J. Anderson von der NASA nennen sie grob, aber nützlich; je nach Schmierung kann die Reibung um den Faktor 5 anders sein. Die Werte für Stahl auf Stahl sind Lehrbuchwerte. Schwimmt die Welle in einem Gleitlager ganz auf Öl, reibt sie viel weniger, als hier steht.",
+        "left_out": "Nicht gerechnet sind Luft, Dichtungen und zähes Fett, das Spiel zwischen Kugeln und Ringen, das leichte Rutschen in den Rillen und die Fliehkraft der Kugeln. Der Regler prüft nur, ob die Kugeln nebeneinander Platz haben; in ein echtes Lager bekäme man oft weniger hinein."
+      },
+      "sweet": {
+        "answer": "Nicht ganz ein halbes Mal. Eine rollende Kugel ist wie ein Hebel, der unten auf dem stehenden Ring aufliegt: Oben schiebt die Welle mit vollem Tempo, die Mitte kommt halb so schnell voran.",
+        "caption": "Eine Kugel zwischen den beiden Ringen, gerade gezeichnet. Die Pfeile zeigen das Tempo.",
+        "circle": "Im runden Lager müssen die Kugeln erst noch weiter aussen herum als der Rand des inneren Rings. Darum wird aus der Hälfte hier nur 0.398. Je kleiner die Kugeln, desto näher kommt man an 0.5.",
+        "sliding": "Weil die Kugeln abrollen, muss kaum etwas gleiten. Mit den Werten dieser Seite reibt es im Kugellager 20-mal weniger als zwischen geölten und 200-mal weniger als zwischen trockenen Stahlflächen."
+      },
+      "symbols": {
+        "vM": "Tempo der Kugelmitte",
+        "v": "Tempo am Rand des inneren Rings",
+        "n": "Umdrehungen des Rings pro Sekunde",
+        "D": "Durchmesser des Kreises der Kugelmitten",
+        "d": "Durchmesser einer Kugel",
+        "nK": "Umdrehungen des Käfigs, wenn der innere Ring dreht",
+        "nKo": "Umdrehungen des Käfigs, wenn der äussere Ring dreht",
+        "nB": "Umdrehungen einer Kugel um sich selbst, vom Käfig aus",
+        "Q": "Last auf einer Kugel",
+        "Q0": "Last auf der Kugel genau in Lastrichtung",
+        "psi": "Winkel einer Kugel von der Lastrichtung aus, unter 90",
+        "F": "Gewicht, das auf dem Lager liegt",
+        "M": "bremsendes Drehmoment",
+        "mu": "Reibungszahl",
+        "r": "Radius der Welle, 0.0125",
+        "t": "Zeit bis zum Stillstand",
+        "m": "Masse des Rads",
+        "R": "Radius des Rads, 0.2",
+        "g": "Fallbeschleunigung, 9.81"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ballbearing_d": "Durchmesser einer Kugel",
+        "ballbearing_D": "Durchmesser des Kreises der Kugelmitten",
+        "ballbearing_n": "Umdrehungen des Rings pro Sekunde",
+        "ballbearing_Q0": "Last auf der Kugel genau in Lastrichtung",
+        "ballbearing_F": "Gewicht, das auf dem Lager liegt",
+        "ballbearing_psi": "Winkel einer Kugel von der Lastrichtung aus, unter 90",
+        "ballbearing_t": "Zeit bis zum Stillstand",
+        "ballbearing_R": "Radius des Rads, 0.2",
+        "ballbearing_mu": "Reibungszahl",
+        "ballbearing_g": "Fallbeschleunigung, 9.81",
+        "ballbearing_r": "Radius der Welle, 0.0125",
+        "ballbearing_k": "Umdrehungen des Käfigs pro Umdrehung des Rings",
+        "ballbearing_b": "Umdrehungen einer Kugel pro Umdrehung des Rings, vom Käfig aus",
+        "ballbearing_f": "Kugeln, die pro Sekunde eine Stelle des stehenden Rings überrollen",
+        "ballbearing_z": "Anzahl Kugeln"
+      },
+      "cases": {
+        "ballbearing": {
+          "cage": {
+            "title": "Der Käfig: 0.39828",
+            "setting": "Der Start der Seite: neun Kugeln von 7.94 mm, die Welle dreht.",
+            "reads": "Die Liste des Prüfstands gibt für den Käfig des 6205 das 0.39828-Fache der Wellendrehzahl an.",
+            "why": "Prüft die Antwort auf die Frage der Seite an einem wirklichen Lager. Auch die Liste ist wohl berechnet, nicht gemessen."
+          },
+          "spin": {
+            "title": "Die Kugel an beiden Ringen: 4.7135",
+            "setting": "Der Start der Seite: neun Kugeln von 7.94 mm, die Welle dreht.",
+            "reads": "Die Liste gibt für eine Stelle auf einer Kugel das 4.7135-Fache der Wellendrehzahl an.",
+            "why": "Prüft die Eigendrehung der Kugeln. Bei jeder eigenen Umdrehung trifft die Stelle einmal den inneren und einmal den äusseren Ring; darum gilt das Doppelte."
+          },
+          "passes": {
+            "title": "Überrollungen: 35.848 pro Sekunde",
+            "setting": "Dasselbe Lager bei 600 Umdrehungen pro Minute, also zehn pro Sekunde.",
+            "reads": "Die Liste gibt für den äusseren Ring das 3.5848-Fache der Wellendrehzahl an, mal zehn.",
+            "why": "Prüft die Anzahl der Kugeln: Nur mit neun stimmt die Zahl. An solchen Frequenzen erkennt man Schäden im Lager."
+          },
+          "hub": {
+            "title": "Wenn die Nabe dreht: 0.628",
+            "setting": "Der äussere Ring dreht, die neun Kugeln sind 10 mm dick.",
+            "reads": "Hamrock und Anderson geben die Formel für beide Ringe zugleich an. Hier steht der innere still.",
+            "why": "Prüft das Vorzeichen: Jetzt sind es mehr als die Hälfte, und dickere Kugeln machen es noch mehr."
+          },
+          "heaviest": {
+            "title": "Die Kugel in Lastrichtung: 956 N",
+            "setting": "Neun Kugeln und ein Rad von 200 kg, also 1962 N Gewicht.",
+            "reads": "Die Tabelle von Oswald, Zaretsky und Poplawski nennt für neun Kugeln die Summe 2.052. So viele Male steckt die grösste Last im Gewicht.",
+            "why": "Prüft, wie sich das Gewicht verteilt. Trügen alle neun gleich viel, wären es nur 218 N."
+          },
+          "coast": {
+            "title": "Auslaufen aus 600 Umdrehungen: 6832 s",
+            "setting": "Ein Rad von 100 kg und 40 cm Durchmesser mit 600 Umdrehungen pro Minute, auf Kugeln.",
+            "reads": "Die Reibungszahl 0.0015 bezieht sich auf die Bohrung des Lagers. Daraus folgt das bremsende Drehmoment.",
+            "why": "Prüft die Rechnung mit dem Drehimpuls. Ein echtes Rad bremsen auch Luft und Dichtungen, und die Reibungszahl ist nur ein grober Wert.",
+            "step": "Der Drehimpuls ist ½·100·0.2²·2π·10 = 125.7 kg·m²/s, das Drehmoment 0.0015·981·0.0125 = 0.0184 N·m. Geteilt ergibt das 6832 s."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "twelvecoins": {
+      "at": {
+        "coins": "Dodici monete sembrano uguali. Undici pesano lo stesso, una è falsa: un po’ troppo leggera o un po’ troppo pesante. Accanto c’è una bilancia a due piatti. Non indica grammi, solo quale piatto scende.",
+        "try": "Trovi la moneta falsa con meno pesate possibile e scopra anche se è troppo leggera o troppo pesante. Ogni moneta può essere falsa in due modi: all’inizio sono 24 casi."
+      },
+      "view_scene": "Bilancia a due piatti; sotto, le monete e per ciascuna i casi «troppo pesante» e «troppo leggera» ancora possibili",
+      "view_first": "Grafico: che cosa rivela la prima pesata a seconda di quante monete stanno sui piatti",
+      "view_tree": "Scala di quattro file: 24 casi, tre volte 8, poi mucchi da 3 e da 2, infine un caso ciascuno e tre posti vuoti",
+      "answers": {
+        "left": "scende il piatto sinistro",
+        "right": "scende il piatto destro",
+        "level": "in equilibrio"
+      },
+      "drawing": {
+        "heavy": "falsa e troppo pesante",
+        "light": "falsa e troppo leggera",
+        "leaves": "{{answer}}: {{left}}"
+      },
+      "chart": {
+        "enough": "Tante pesate bastano allora di sicuro",
+        "placed": "Monete sui due piatti",
+        "caption": "La prima pesata. Barre: quanto rivela in media, in bit; tratteggiato, il massimo che tre risposte possono rivelare. Intense: con che cosa si è sicuri prima. La moneta buona non è contata."
+      },
+      "tree": {
+        "caption": "Tre pesate ottimali per dodici monete, dall’alto in basso. Ogni mucchio si divide in «scende a sinistra», «pari», «scende a destra». In fondo la moneta trovata: + troppo pesante, − troppo leggera. Tratteggiati: risultati che non escono mai."
+      },
+      "play": {
+        "title": "Quale moneta è falsa?",
+        "hint": "Tocchi una moneta: una volta per il piatto sinistro, due per il destro, tre per toglierla. Su ogni piatto ce ne stanno sette.",
+        "caption": "Sotto ogni moneta stanno i suoi due casi, finché sono possibili. Il colore dice con quale risultato un caso rimane.",
+        "weigh": "Pesa",
+        "best": "Pesata migliore",
+        "again": "Da capo, la stessa moneta",
+        "draw": "Nuova moneta falsa",
+        "coins_group": "Monete",
+        "coin_left": "Moneta {{coin}}: piatto sinistro",
+        "coin_right": "Moneta {{coin}}: piatto destro",
+        "coin_off": "Moneta {{coin}}: fuori dalla bilancia",
+        "done": "Pesate fatte",
+        "done_line": "{{left}} contro {{right}}: {{answer}}. Casi possibili dopo: {{cases}}",
+        "cases_tile": "Casi possibili",
+        "more_tile": "Pesate che bastano ancora di sicuro",
+        "bits_tile": "Questa pesata rivela in media",
+        "done_tile": "Pesate fatte",
+        "coins": "Monete, di cui una falsa",
+        "coins_hint": "Da tre a tredici. Con un altro numero si ricomincia. Con due sole monete non si potrebbe dire quale sia falsa.",
+        "spare": "In più una moneta buona",
+        "spare_hint": "Porta il numero 0 ed è autentica di sicuro.",
+        "dodges": "La bilancia si sottrae",
+        "dodges_hint": "Nessuna moneta è falsa in partenza. La bilancia risponde in modo che resti da fare il più possibile. Così niente colpi di fortuna.",
+        "status": {
+          "swinging": "La bilancia oscilla…",
+          "empty": "Sono possibili {{cases}} casi: ognuna delle {{coins}} monete può essere troppo leggera o troppo pesante. Ne metta tante a sinistra quante a destra.",
+          "uneven": "A sinistra {{left}}, a destra {{right}}: il piatto più pieno scende comunque. Solo numeri uguali di monete rivelano qualcosa.",
+          "idle": "Questa pesata non rivela nulla: il suo risultato è già noto.",
+          "ready": "Dopo restano nel caso peggiore {{most}} casi su {{cases}}. Con questa pesata ne bastano da ora {{total}} di sicuro, lei compresa.",
+          "ready_last": "Dopo questa pesata la risposta è certa.",
+          "after": "Sono ancora possibili {{cases}} casi, {{more}} pesate bastano di sicuro. Disponga di nuovo le monete.",
+          "after_last": "Sono ancora possibili {{cases}} casi, una pesata basta di sicuro. Disponga di nuovo le monete.",
+          "which_way": "La moneta {{coin}} è quella falsa. Se sia troppo leggera o troppo pesante lo dirà un’altra pesata contro una buona.",
+          "found_heavy": "Trovata: la moneta {{coin}} è troppo pesante. Pesate usate: {{weighings}}.",
+          "found_light": "Trovata: la moneta {{coin}} è troppo leggera. Pesate usate: {{weighings}}."
+        }
+      },
+      "model": {
+        "intro": "Si cerca uno fra più casi: quale moneta, e se troppo leggera o troppo pesante. La bilancia ha tre risposte. Ogni pesata divide quindi i casi in tre mucchi, e ne resta uno solo.",
+        "count": "I casi possono essere al massimo tanti quante le diverse serie di risposte: tre dopo la prima pesata, nove dopo la seconda, 27 dopo la terza.",
+        "count_numbers": "Dodici monete danno 24 casi. Due pesate quindi non bastano mai di sicuro, perché 9 è meno di 24. Tre potrebbero bastare, perché 27 è di più. Se bastino davvero, il solo contare non lo dice.",
+        "bits": "Tanto rivela in media un risultato, in bit. Un bit è una risposta sì o no con entrambe ugualmente probabili. Tre mucchi uguali rivelano il massimo.",
+        "bits_numbers": "Qui tutti i casi sono presi come ugualmente probabili. Quattro contro quattro divide i 24 casi in 8, 8 e 8 e rivela 1,58 bit. Cinque contro cinque dà 10, 10 e 4, cioè 1,48 bit. Sei contro sei non può mai stare in equilibrio: 12 e 12, solo 1 bit.",
+        "thirteen": "Con tredici monete i casi sono 26, ancora meno di 27. Eppure servono quattro pesate. Sui due piatti devono stare tante monete uguali; se uno scende, resta perciò sempre un numero pari di casi. Altre due pesate ne risolvono al massimo nove, quindi possono essere solo otto: quattro contro quattro. Ma allora restano fuori cinque monete, cioè dieci casi.",
+        "spare": "Una moneta sicuramente buona risolve il problema. Cinque contro quattro più la buona divide i 26 casi in 9, 9 e 8, e tre pesate bastano di nuovo.",
+        "most": "Il massimo numero di monete per cui le pesate bastano di sicuro, senza una moneta buona accanto.",
+        "most_numbers": "Due pesate bastano per tre monete, tre per dodici, quattro per 39 e cinque per 120. Ogni pesata in più ne risolve il triplo e altre tre.",
+        "history": "L’indovinello era già stampato nel 1945. I matematici Richard Guy e Richard Nowakowski raccontano, citati da Wikipedia, che nella Seconda guerra mondiale era così popolare che qualcuno propose di lanciarlo sulla Germania per disturbarne lo sforzo bellico.",
+        "halving": "Lo stesso con domande che ammettono solo sì o no:",
+        "entropy": "Da dove viene la misura in bit:"
+      },
+      "computed": {
+        "marks": "La pagina tiene il conto di ogni moneta: entrambe le cose possibili, solo troppo leggera, solo troppo pesante, oppure buona. Se scende la sinistra, una moneta a sinistra può essere solo troppo pesante, una a destra solo troppo leggera, e quelle fuori sono buone.",
+        "recursion": "Quante pesate bastano di sicuro: una, e poi tante quante ne richiede il peggiore dei tre mucchi. Si sceglie la pesata per cui questo è il minimo. Se resta un solo caso, W è zero.",
+        "all": "Non è una stima: si provano tutte le pesate che differiscono per il numero di monete di ogni tipo. Così risulta anche che con dodici monete solo quattro contro quattro arriva di sicuro in tre pesate; ogni altro inizio può costarne quattro.",
+        "dodge": "La bilancia che si sottrae prende la risposta dopo cui possono servire più pesate e, a parità, quella con più casi. Non mente mai: alla fine c’è sempre una moneta che si accorda con le sue risposte.",
+        "left_out": "È tralasciato ciò che disturba una bilancia vera: l’attrito, la polvere, una differenza troppo piccola per muovere qualcosa. C’è esattamente una moneta falsa, mai nessuna e mai due. Chi cerca solo la moneta, e non se sia troppo leggera o troppo pesante, se la cava con tre pesate persino con tredici."
+      },
+      "sweet": {
+        "thirds": "Al meglio una pesata può garantire che resti solo un terzo dei casi possibili. La bilancia non rivela di più con certezza, perché ha solo tre risposte. L’arte è disporre le monete in modo che tutte e tre lascino altrettanto: da 24 si passa a 8, da 8 al massimo a 3, da 3 a uno.",
+        "off": "Per questo alcune monete devono stare accanto alla bilancia. Se resta in equilibrio, tutte quelle posate sono buone in un colpo solo. Chi pesa sei contro sei spreca questa risposta e si tiene dodici casi.",
+        "swap": "La seconda volta alcune monete passano da un piatto all’altro. Se 1 2 3 4 è sceso contro 5 6 7 8, si mette 1 2 5 contro 3 4 9. Se scende di nuovo lo stesso lato, è una rimasta al suo posto. Se la bilancia pende dall’altra parte, è una che ha cambiato lato. Se resta in equilibrio, è una tolta."
+      },
+      "symbols": {
+        "c": "numero di monete",
+        "w": "numero di pesate",
+        "N": "numero di casi prima della pesata",
+        "H": "quanto rivela in media il risultato",
+        "ni": "numero di casi che la risposta i lascia",
+        "cmax": "massimo numero di monete",
+        "W": "pesate che bastano di sicuro",
+        "S": "stato: ciò che si sa di ogni moneta",
+        "g": "una pesata fra tutte quelle possibili",
+        "i": "risposta: scende a sinistra, a destra, pari",
+        "Sgi": "stato dopo la pesata g e la risposta i"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twelvecoins_c": "numero di monete",
+        "twelvecoins_w": "numero di pesate",
+        "twelvecoins_H": "quanto rivela in media il risultato",
+        "twelvecoins_N": "casi che restano al massimo",
+        "twelvecoins_ceil": "arrotondare all’intero superiore"
+      },
+      "cases": {
+        "twelvecoins": {
+          "twelve": {
+            "title": "Dodici monete, tre pesate",
+            "setting": "12 monete, la bilancia vuota.",
+            "reads": "Tanya Khovanova dà tre pesate per la moneta e il suo difetto. La formula dice lo stesso: il logaritmo di 27 in base 3 è 3.",
+            "why": "Verifica la ricerca fra tutte le pesate sull’indovinello noto."
+          },
+          "thirteen": {
+            "title": "Tredici sono una di troppo",
+            "setting": "13 monete, quattro contro quattro.",
+            "reads": "La formula della tabella di Wikipedia: il logaritmo di 29 in base 3 supera appena 3, arrotondato per eccesso 4. Ammette anche che nessuna moneta sia falsa. Per esattamente una falsa lo stesso articolo dice: con tredici, tre pesate non rivelano sempre se è troppo leggera o troppo pesante.",
+            "why": "Verifica che la pagina faccia più che contare: 26 casi starebbero in 27 serie di risposte."
+          },
+          "reference": {
+            "title": "Una moneta buona aiuta",
+            "setting": "13 monete e in più una buona.",
+            "reads": "Wikipedia: con una moneta autentica di riferimento le sospette possono essere tredici, in tre pesate.",
+            "why": "Verifica le pesate in cui una moneta buona completa il lato più corto."
+          },
+          "eights": {
+            "title": "Quattro contro quattro",
+            "setting": "12 monete, la prima pesata con quattro su ogni piatto.",
+            "reads": "David MacKay: la prima pesata deve dividere i 24 casi in tre gruppi di otto.",
+            "why": "Verifica che cosa lascia una risposta per le monete a sinistra, a destra e fuori."
+          },
+          "half": {
+            "title": "Sei contro sei",
+            "setting": "12 monete, tutte sulla bilancia.",
+            "reads": "MacKay: questa pesata esclude solo metà dei casi.",
+            "why": "Verifica l’inizio più ovvio, che rivela troppo poco."
+          },
+          "second": {
+            "title": "La seconda pesata",
+            "setting": "12 monete; dopo quattro contro quattro è scesa la sinistra ed è pronta la migliore seconda pesata.",
+            "reads": "MacKay divide gli otto casi in 3, 3 e 2. Ne seguono 1,56 bit.",
+            "why": "Verifica che il pulsante trovi la pesata migliore quando le monete possono essere solo troppo leggere o solo troppo pesanti.",
+            "step": "Due risposte hanno 3 casi su 8 ciascuna, una ne ha 2 su 8. Ognuna conta per la sua quota per il logaritmo del suo inverso: due volte 0,5306 e una volta 0,5 fanno 1,5613."
+          }
+        }
+      }
+    }
+  }
+}

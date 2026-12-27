@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "flush": {
+      "view_scene": "Felvágott vécé: fent a tartály szeleppel, úszóval és csappal, lent a csésze, mögötte egy cső, amely egy peremen át emelkedik, majd a lefolyóba esik.",
+      "view_levels": "A víz szintje a csészében az első hat másodpercben, gyors és lassú öblítésnél",
+      "view": {
+        "full": "A cső tetejéig megtelt",
+        "edge": "Perem a csőben",
+        "mouth": "Itt jut be levegő",
+        "drain": "Lefolyó"
+      },
+      "chart": {
+        "quick": "75 mm-es szelep: gyors",
+        "slow": "40 mm-es szelep: lassú",
+        "level": "Vízszint a perem fölött (mm)",
+        "seconds": "Másodpercek a nyitás óta"
+      },
+      "at": {
+        "toilet": "Egy vécé felvágva: fent a tartály, lent a csésze, mögötte egy cső, amely előbb emelkedik, aztán lefelé tart. Csak egy szelepet kell kinyitni. A víz a csészébe zúdul, az bugyogva kiürül, a tartály pedig újra megtelik. Aztán minden magától leáll.",
+        "page": "Ezen az oldalon Ön állítja be, mennyire nyílik a szelep, milyen széles a cső, és milyen magasan áll a víz a tartályban.",
+        "here": "Főleg Észak-Amerikában működnek így a vécék. Európában a lemosó rendszerű vécé az elterjedtebb: ott a víz áttolja a tartalmat a peremen, és a cső nem kezd el húzni."
+      },
+      "play": {
+        "title": "Egy öblítés",
+        "hint": "Öblítsen egyszer gyorsan és egyszer lassan. A tartályban mindkétszer ugyanannyi víz van.",
+        "caption": "A tartály, a csésze és a cső azonos léptékű; a köztük lévő vezeték, az úszó és a csap nem az. Az első három másodperc és a kiürítés a valódi sebesség felével megy, minden más gyorsabban.",
+        "quick": "Gyorsan",
+        "slow": "Lassan",
+        "valve": "A szelep nyílása",
+        "valve_hint": "Szélesebbre nyitva ugyanaz a víz gyorsabban zúdul ki.",
+        "bore": "A cső szélessége",
+        "bore_hint": "A szűk cső könnyebben megtelik. Hét megmért vécében 49 és 57 mm között volt.",
+        "level": "Vízszint a tartályban",
+        "level_hint": "Ennél a szintnél zárja el az úszó a csapot. 10 mm az 0,4 liter.",
+        "poured": "A tartályból az elején",
+        "rule": "Egy gyártó ennyit kér",
+        "narrowest": "A legszűkebb elegendő szelep",
+        "top": "Legmagasabb szint a perem fölött",
+        "ran": "A cső eddig húz",
+        "least": "Legkevesebb víz a csészében",
+        "tap": "Víz a csapból",
+        "shut": "A csap elzárul ennyi idő után",
+        "status": {
+          "ready": "A tartály tele van, a szelep zárva. Kezdődhet az öblítés.",
+          "rising": "A víz {{above}} mm-rel áll a perem fölött. A cső {{bore}} mm-nél telik meg.",
+          "siphon": "A cső megtelt, és kiüríti a csészét, {{drain}} l/s sebességgel.",
+          "broken": "Levegő jutott a csőbe, már nem húz. A csap utántölt.",
+          "over": "A cső nem telt meg: a víz legfeljebb {{top}} mm-rel emelkedett a perem fölé, és csak átfolyik rajta. A csap utántölt.",
+          "done_full": "Kész. Az úszó elzárta a csapot, és a csésze újra megtelt.",
+          "done_short": "Kész. Az úszó elzárta a csapot. A csészében {{short}} mm hiányzik a peremig.",
+          "done_over": "Kész, de semmi sem ürült ki: a víz a csészében sosem süllyedt a perem alá."
+        }
+      },
+      "model": {
+        "intro": "A csésze mögött egy cső egy peremen át emelkedik, majd a lefolyóba esik. A csészében eddig a peremig áll a víz. Ha több zúdul be, mint amennyi átfolyik a peremen, magasabbra emelkedik.",
+        "pour": "Minél magasabban áll a víz a tartályban, és minél szélesebbre nyílik a szelep, annál több zúdul ki (Torricelli törvénye). Az oldal kezdő értékeivel ez eleinte 6,3 l/s.",
+        "balance": "A csésze vize addig gyarapszik, amíg több jön be, mint amennyi elfolyik. A tartályból jön, és egy része közvetlenül a csapból.",
+        "spill": "Amíg a cső tetején levegő van, a víz úgy folyik át a peremen, mint egy bukógáton. A modell ezt a gátat olyan szélesnek veszi, mint a csövet. Ha a víz majdnem a cső tetejéig ér, ez 0,95 l/s.",
+        "draw": "Ha a víz eléri a cső tetejét, a modell telinek veszi a csövet. Most már szivornya: a kifolyásig tartó teljes magasságkülönbség hajtja a vizet, és akár 3,4 l/s folyik, több mint a háromszorosa.",
+        "stop": "A szivornya addig húz, amíg a szint a csészében a cső nyílásának felső széléig nem süllyed. Ekkor levegő jut be, és megszakad. A csésze 2,5 l vizéből ekkor 0,4 l marad."
+      },
+      "computed": {
+        "steps": "A számítógép 0,005 s hosszú lépésekben számolja végig a tartályt és a csészét. Minden lépésben víz jön és megy, ebből adódnak az új szintek.",
+        "bowl": "A modellben a csésze alul szűk, felül széles. A peremig 2,5 l fér bele. Egy szabadalom tizenhét vécéjénél ez 2,1 és 3,0 l között van.",
+        "float": "Az úszó szabályozó. Ha sok víz hiányzik a tartályból, a csap teljesen nyitva van. Az utolsó 20 mm-en annál kevesebbet ad, minél kevesebb hiányzik.",
+        "closing": "Ezen az utolsó 20 mm-en a hiány 10,3 s alatt mindig valamivel több mint a harmadára csökken. Ha már csak 0,5 mm hiányzik, a csap zártnak számít. Ez 80 s után van így, és 6,2 l folyt ki.",
+        "measured": "Néhány szám gyártók szabadalmaiból való. Hét vécé legfeljebb 3,1 és 4,0 l/s között engedett ki; a cső vesztesége ezekhez van igazítva. Egy 55 mm-es csőhöz az egyik gyártó 70–75 mm-es szelepet vesz; a modellnek 74,7 mm kell. Ez részben szerencse, mert a csésze alakja feltevés.",
+        "left_out": "A Wikipédia szerint egy valódi öblítés 4–7 s; a modellben a csésze 2,7 s után kiürült. Nincs benne a levegő, amelyet a víznek ki kell sodornia a csőből, sok csésze vízsugara, a perem lyukai, a víz tehetetlensége, a csőből visszahulló víz és minden, aminek a vízen kívül le kell mennie."
+      },
+      "sweet": {
+        "answer": "A vécének nem kell szivattyú: a tartályban a víz magasabban áll, mint a csésze. De gyorsan kell jönnie. A széles szelepen át 0,8 s után 50 mm-rel áll a perem fölött, a cső megtelik, és kiüríti a csészét. A szűk szelepen át ugyanaz a víz csak 42 mm magasra jut, és elfolyik a peremen át. Ebben a modellben a határ 59 mm.",
+        "caption": "Kétszer ugyanannyi víz a tartályban, egyszer gyorsan, egyszer lassan. Csak a gyors görbe éri el a legfelső vonalat, aztán lezuhan.",
+        "twice": "Az öblítés kétszer áll le magától. A szivornya addig húz, amíg annyira ki nem üríti a csészét, hogy levegő jut bele. A tartályban emelkedő víz pedig megemeli az úszót, amely elzárja a csapot. Mindkétszer a víz vet véget annak, amit elkezdett.",
+        "maker": "Egy gyártó többet kér, mint ez a modell: 0,24 l/s-ot a cső minden cm² felületére, itt 4,7 l/s-ot. A modell már 3,9 l/s-nál húzni kezd, mert nem számol a levegővel, amelyet a víznek előbb ki kell hajtania a csőből.",
+        "siphon": "Miért emelkedik át a víz egy teli csőben a peremen:",
+        "governor": "Egy másik szabályozó, amelynek nem kell áram:"
+      },
+      "symbols": {
+        "q": "a tartályból másodpercenként kifolyó víz",
+        "D": "a szelep nyílása",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "h": "vízszint a tartályban",
+        "V": "víz a csészében",
+        "t": "a nyitás óta eltelt idő",
+        "a": "a másodpercenként elfolyó víz",
+        "s": "a csap vizének a csészébe jutó része, 0,35",
+        "w": "a csapból másodpercenként jövő víz",
+        "w0": "a teljesen nyitott csapból másodpercenként jövő víz, 0,00012 m³/s",
+        "d": "a cső szélessége",
+        "y": "vízszint a csészében a perem fölött",
+        "H": "a perem magassága a kifolyás fölött, 0,25 m",
+        "zeta": "veszteség a hajlatokban és a nyílásnál, 2; veszteség nélkül 1 lenne",
+        "beta": "a csésze alakja, 0,25 m",
+        "y0": "a csésze mélysége a perem alatt, 0,1 m",
+        "m": "ami a tartályból a teli szintig hiányzik",
+        "b": "az a szakasz, amelyen a csap elzárul, 0,02 m",
+        "t_last": "az idő, amióta 20 mm hiányzik",
+        "tau": "időállandó, 10,3 s",
+        "A": "a tartály alapterülete, 0,04 m²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flush": {
+          "valve": {
+            "title": "Melyik szelep elég: 72,5 mm",
+            "setting": "55 mm-es cső, 110 mm magasan megtöltött tartály.",
+            "reads": "A legszűkebb szelep, amellyel a cső megtelik.",
+            "why": "Ehhez a csőhöz és tartályhoz egy gyártó 70–75 mm-t vesz; az összehasonlítás a középpel történik. A modellnek 74,7 mm kell. Mivel a csésze alakja feltevés, szerencse is van benne."
+          },
+          "rule": {
+            "title": "A gyártó szabálya: percenként 181 liter",
+            "setting": "40 mm-es cső.",
+            "reads": "Amit a szabály ehhez a csőhöz kér, liter per percben.",
+            "why": "Azt ellenőrzi, hogy az oldal jól olvassa-e a szabályt. A szabadalomban 0,24 liter per perc áll minden cm²-re, de másodpercet ért rajta: csak így jön ki a saját 181 litere."
+          },
+          "peak": {
+            "title": "Hét megmért vécé: 3,54 l/s",
+            "setting": "Teli tartály, legszélesebb szelep, hét cső 49 és 57 mm között; a beállítás 50,8 mm.",
+            "reads": "Amennyit a teli cső legfeljebb elvezet, a hét átlagában.",
+            "why": "A modell 3,65 l/s-ot ad. A próba nem független, mert a cső vesztesége ezekhez a mérésekhez van igazítva. Egyes vécék eltérése legfeljebb 13 %."
+          },
+          "spill": {
+            "title": "A vékony sugár 28 mm magasan áll",
+            "setting": "50 mm-es cső, egyenletesen 0,4 l/s folyik be.",
+            "reads": "Az a magasság a perem fölött, ahol ugyanannyi folyik el.",
+            "why": "Megmutatja, miért nem elég a lassú öblítés: a víz jóval 50 mm alatt talál olyan magasságot, amelynél elfolyik a peremen át.",
+            "step": "A forrás a magasságból adja meg a vízhozamot. Itt a képlet a magasságra van rendezve, a cső szélessége a gát szélessége. Az oldal ugyanezt a magasságot felezéssel keresi meg."
+          },
+          "closing": {
+            "title": "A csap 37,8 s alatt zárul el",
+            "setting": "Az oldal kezdő értékei.",
+            "reads": "Az idő, amely alatt a hiány 20 mm-ről 0,5 mm-re csökken.",
+            "why": "Az időlépéseket ellenőrzi egy olyan szakaszon, amely pontosan kiszámítható.",
+            "step": "A forrás az úszót arányos szabályozónak nevezi: a hozzáfolyás arányos azzal, ami hiányzik. Ezért a hiány exponenciális görbe szerint csökken, amelynek a logaritmus a megfordítása."
+          }
+        }
+      },
+      "symbols": {
+        "flush_y": "vízszint a csészében a perem fölött",
+        "flush_t": "a nyitás óta eltelt idő",
+        "flush_D": "a szelep nyílása",
+        "flush_d": "a cső szélessége",
+        "flush_a": "a másodpercenként elfolyó víz",
+        "flush_g": "nehézségi gyorsulás, 9,81 m/s²",
+        "flush_H": "a perem magassága a kifolyás fölött, 0,25 m",
+        "flush_zeta": "veszteség a hajlatokban és a nyílásnál, 2; veszteség nélkül 1 lenne",
+        "flush_t_last": "az idő, amióta 20 mm hiányzik",
+        "flush_b": "az a szakasz, amelyen a csap elzárul, 0,02 m",
+        "flush_A": "a tartály alapterülete, 0,04 m²",
+        "flush_s": "a csap vizének a csészébe jutó része, 0,35",
+        "flush_w0": "a teljesen nyitott csapból másodpercenként jövő víz, 0,00012 m³/s",
+        "flush_m": "ami a tartályból a teli szintig hiányzik",
+        "flush_qr": "amit a szabály az egész csőhöz kér",
+        "flush_r": "amit a szabály minden négyzetcentiméterre kér, 0,24"
+      }
+    }
+  }
+}

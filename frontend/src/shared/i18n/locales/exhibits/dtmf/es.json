@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "dtmf": {
+      "at": {
+        "keys": "Quien pulsa teclas en un teléfono oye en cada una un sonido propio. Siempre son dos tonos a la vez: la fila de la tecla decide el grave, la columna el agudo. La central, al otro extremo de la línea, solo recibe ese sonido. Con él tiene que reconocer la tecla.",
+        "try": "Pulse una tecla. Al principio el ruido de la línea es tan fuerte como los tonos, y en la curva apenas se ven los tonos. Suba aún más el ruido y deje que la central escuche menos o más tiempo."
+      },
+      "view_scene": "Arriba a la izquierda, el teclado con la tecla pulsada y sus dos frecuencias; arriba a la derecha, la señal en la línea; abajo, siete barras para los siete filtros y la tecla que indican.",
+      "view_trick": "Tres curvas a lo largo de 30 milisegundos mientras suena un tono de 697 Hz: la suma del filtro que coincide sube en línea recta, la del vecino sube y vuelve a cero, la del filtro lejano queda pequeña.",
+      "view": {
+        "phone": "El teléfono",
+        "line": "En la línea: {{ms}} ms",
+        "filters": "Lo que indican los siete filtros",
+        "rows": "filas, Hz",
+        "columns": "columnas, Hz",
+        "heard": "central"
+      },
+      "trick": {
+        "axis": "suma del filtro",
+        "same": "filtro de 697 Hz: coincide con el tono",
+        "near": "filtro de 770 Hz: el vecino más cercano",
+        "far": "filtro de 1209 Hz: muy lejos",
+        "caption": "Un tono de 697 Hz sin ruido: cómo crecen con el tiempo las sumas de tres filtros. La vertical discontinua marca dónde el vecino vuelve a cero por primera vez."
+      },
+      "play": {
+        "title": "Pulse una tecla",
+        "hint": "La central solo conoce lo que llega por la línea. Escucha durante milésimas de segundo; el dibujo las estira a dos segundos.",
+        "keys": "Teclas del teléfono",
+        "key": "Tecla {{key}}",
+        "again": "Pulsar otra vez",
+        "dice": "Otro ruido",
+        "noise": "Ruido frente a los tonos",
+        "noise_hint": "0 dB: tan fuerte como los dos tonos juntos. 10 dB: diez veces más potencia.",
+        "listen": "Tiempo de escucha",
+        "listen_hint": "La marca está en 25,6 ms, 205 muestras, como en un ejemplo de MathWorks.",
+        "off": "Teléfono desafinado en",
+        "off_hint": "Los dos tonos a la vez. La norma europea permite un 1,5 % arriba o abajo (marcas).",
+        "twist": "Tono agudo más fuerte en",
+        "twist_hint": "Los valores nominales de la norma europea distan 2 dB (marca).",
+        "sound_hint": "Baje primero el volumen. Cada pulsación suena entonces un momento, con el ruido de la línea. No se guarda ni se envía ninguna tecla.",
+        "caption": "Arriba a la derecha, las muestras que llegan. Abajo, lo que indica cada filtro, en color el más fuerte de cada grupo. Ningún otro del grupo puede pasar de su línea discontinua. Las barras muy altas están cortadas por arriba.",
+        "right_tile": "Entendidas",
+        "unsure_tile": "Sin decidir",
+        "wrong_tile": "Confundidas",
+        "of": "de {{n}} pulsaciones",
+        "neighbour_tile": "Un filtro a 73 Hz oye",
+        "kept_tile": "Queda del tono agudo",
+        "noise_tile": "Ruido en un filtro",
+        "status": {
+          "listening": "La central está escuchando.",
+          "right": "La central ha reconocido la tecla {{key}}.",
+          "wrong": "Confundida: la tecla era {{key}} y la central la toma por {{named}}.",
+          "faint": "Sin decisión: para al menos uno de los dos tonos, todos los filtros del grupo indican demasiado poco.",
+          "rival": "Sin decisión: el segundo filtro de un grupo indica el {{share}} % del más fuerte; se permite la mitad."
+        }
+      },
+      "sweet": {
+        "answer": "Por los dos tonos. La central hace siete preguntas sencillas: ¿cuánto hay de 697 Hz, cuánto de 770 Hz, etcétera? La respuesta más fuerte de las filas y la más fuerte de las columnas dan la tecla. El truco está en los filtros: cada uno suma las muestras de la línea al compás de su propia frecuencia.",
+        "sum": "Si el tono coincide, todas las aportaciones van en la misma dirección y la suma no deja de crecer. Si está a 73 Hz, la suma da una vuelta y a los 13,7 ms está otra vez en cero. El ruido no lleva compás: aporta ahora en un sentido, ahora en otro, y avanza despacio.",
+        "long": "Por eso escuchar más tiempo ayuda contra el ruido. Si es diez veces más fuerte que los tonos, en el modelo la central reconoce el 5 en 20 de 100 pulsaciones tras 25,6 ms, y en 88 tras 100 ms. Pero demasiado tampoco es bueno: si el teléfono suena un 1,5 % más alto, el tono agudo del 5 pierde el compás y a los 50 ms su filtro ya casi no indica nada. El tiempo ha de ser lo bastante largo para separar vecinos y lo bastante corto para perdonar pequeños errores."
+      },
+      "model": {
+        "intro": "El teclado es una tabla de cuatro filas y tres columnas. Así bastan {{pitches}} frecuencias para {{keys}} teclas. Al pulsar una, llegan a la central sus dos tonos y el ruido de la línea.",
+        "line": "Lo que llega son 8000 números por segundo: dos tonos sinusoidales cuyo comienzo decide el azar, y ruido.",
+        "line_note": "Los dos tonos juntos tienen potencia 1. El agudo es al principio 2 dB más fuerte, como en la norma europea. Ya L. Schenker, que describió el código en 1960, lo quería más fuerte, porque las líneas atenúan más los tonos agudos.",
+        "goertzel": "El filtro de Goertzel, de 1958: cada muestra nueva se combina con los dos últimos valores intermedios, con una sola multiplicación.",
+        "strength": "Tras N muestras, los dos últimos valores intermedios contienen cuánto había de la frecuencia f. S es más o menos la amplitud del tono.",
+        "decision": "La central de la página toma el filtro más fuerte de cada grupo. Solo decide si indica al menos 0,25 y ningún otro del grupo más de la mitad. La mitad del más fuerte es también el umbral en un ejemplo del fabricante de chips STMicroelectronics, allí entre todos los filtros. El 0,25 lo ha elegido la página. Los receptores reales comprueban más, ya el de Schenker: por ejemplo, si suenan además otros tonos.",
+        "leak": "Esto es lo que indica un filtro de un tono que está a Δ, comparado con uno que coincide. Vale cero por primera vez tras el tiempo 1/Δ.",
+        "leak_numbers": "Los vecinos más próximos, 697 y 770 Hz, distan 73 Hz; 1/Δ son, pues, 13,7 ms. Tras 6 ms el filtro equivocado aún indica el 71 % del correcto, tras 25,6 ms el 7 %.",
+        "noise": "Esto es lo que indica un filtro solo por el ruido, en media cuadrática. Escuchar cuatro veces más lo reduce a la mitad.",
+        "noise_numbers": "Si el ruido es tan fuerte como los tonos (σ = 1), son 0,14 tras 25,6 ms. Los tonos tienen amplitudes de 0,88 y 1,11. Con diez veces la potencia de ruido son 0,44, y tras 100 ms aún 0,22.",
+        "pairs": "También las frecuencias están elegidas con cuidado. En cada grupo suben de una a otra en la proporción de 21 a 19, un 10,5 %. Así los dos tonos de ninguna tecla forman una proporción muy sencilla como 1 : 2 o 3 : 4. El caso más justo es la tecla *, a un 2,8 % de 4 : 5. La razón es la voz: los parciales de una vocal guardan esas proporciones, y la central no debe tomarlos por una tecla. No descarta toda confusión, escribió Schenker.",
+        "history": "Antes de los tonos, el disco interrumpía la corriente de la línea, lo que solo funcionaba por hilos continuos. Los tonos pasan también por amplificadores y por radio. El artículo de Schenker apareció en 1960; en 1963 llegó al público de EE. UU. el primer teléfono de teclas. Su columna más grave, 1094 Hz, ya no está en la norma actual. En cambio hay una cuarta de 1633 Hz para los signos A a D, que falta en los teléfonos corrientes.",
+        "to_sampling": "Por qué bastan 8000 números por segundo para tonos así:",
+        "to_cochlea": "También el oído ordena los sonidos por su altura:"
+      },
+      "computed": {
+        "steps": "No hay ecuación diferencial que resolver. La página sortea el ruido, suma los dos tonos y pasa cada una de las N muestras por siete filtros. El cálculo de Goertzel da lo mismo que la suma directa:",
+        "sum": "Cada muestra por el coseno y el seno de la frecuencia buscada, todo sumado. Para una frecuencia adecuada es un término de la transformada de Fourier. Goertzel necesita para ello un solo coseno.",
+        "hundred": "Para el recuento, la página pulsa la misma tecla cien veces, cada vez con otro ruido y otro comienzo de los tonos. La pulsación dibujada es la primera. Con otro ruido el número puede variar algo.",
+        "left_out": "Se dejan fuera las distorsiones de la línea, el tono de marcar, la voz y lo que además comprueban los receptores reales. El ruido de la página contiene por igual todas las frecuencias hasta 4000 Hz."
+      },
+      "symbols": {
+        "x": "muestra número n de la línea",
+        "n": "número de la muestra, desde 0",
+        "a": "amplitud del tono grave y del agudo",
+        "f12": "frecuencia de la fila y de la columna",
+        "fs": "muestras por segundo, 8000",
+        "phi": "comienzo de los dos tonos, al azar",
+        "sigma": "intensidad del ruido, media cuadrática",
+        "z": "número aleatorio, normal con desviación 1",
+        "s": "valor intermedio del filtro tras la muestra n",
+        "omega": "ángulo que gira la oscilación f por muestra",
+        "f": "frecuencia que busca el filtro",
+        "P": "potencia de la frecuencia f en las N muestras",
+        "N": "número de muestras que espera la central",
+        "S": "lo que indica el filtro, la amplitud del tono",
+        "D": "parte que indica un filtro de un tono cercano",
+        "Delta": "distancia del tono a la frecuencia del filtro",
+        "Ssigma": "lo que indica un filtro solo por el ruido",
+        "i": "unidad imaginaria, i² = −1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dtmf_S": "lo que indica el filtro, la amplitud del tono",
+        "dtmf_x": "muestra número n de la línea",
+        "dtmf_N": "número de muestras que espera la central",
+        "dtmf_fs": "muestras por segundo, 8000",
+        "dtmf_f": "frecuencia que busca el filtro",
+        "dtmf_omega": "ángulo que gira la oscilación f por muestra",
+        "dtmf_a": "amplitud del tono grave y del agudo",
+        "dtmf_Delta": "distancia del tono a la frecuencia del filtro",
+        "dtmf_D": "parte que indica un filtro de un tono cercano",
+        "dtmf_Ssigma": "lo que indica un filtro solo por el ruido",
+        "dtmf_sigma": "intensidad del ruido, media cuadrática",
+        "dtmf_f1": "frecuencia de la primera fila",
+        "dtmf_f2": "frecuencia de la segunda fila",
+        "dtmf_L": "nivel nominal del tono grave y del agudo",
+        "dtmf_t": "tiempo hasta que el filtro vecino no indica nada"
+      },
+      "cases": {
+        "dtmf": {
+          "step": {
+            "title": "La segunda fila: 770 Hz",
+            "setting": "Tecla 4.",
+            "reads": "Schenker, 1960: en cada grupo, cada frecuencia guarda con la siguiente la proporción fija de 21 : 19, desde 697 Hz.",
+            "why": "Comprueba que los tonos de la página siguen el plan. Este da 770,37 Hz; se fijaron 770 Hz."
+          },
+          "sum": {
+            "title": "El filtro de 770 Hz: 0,8842",
+            "setting": "Tecla 5 como al principio de la página, 205 muestras.",
+            "reads": "STMicroelectronics, AN5647: el cálculo de Goertzel equivale a la suma de las muestras por el coseno y por el seno.",
+            "why": "Comprueba el filtro de la página: él calcula paso a paso, la prueba lo suma todo directamente."
+          },
+          "twist": {
+            "title": "El tono agudo: 1,259 veces la amplitud",
+            "setting": "Tecla 5 como al principio de la página, el tono agudo 2 dB más fuerte.",
+            "reads": "ETSI ES 201 235-2: niveles nominales de −9 dBV para los tonos agudos y −11 dBV para los graves.",
+            "why": "Comprueba cómo reparte la página la intensidad entre los dos tonos."
+          },
+          "apart": {
+            "title": "Separar vecinos: 13,70 ms",
+            "setting": "Tecla 5 como al principio de la página. El tiempo solo depende de las frecuencias.",
+            "reads": "STMicroelectronics, AN5647: la resolución es f_s/N, y N debe ser lo bastante grande.",
+            "why": "Comprueba cuánto debe escuchar la central hasta separar 697 y 770 Hz."
+          },
+          "off": {
+            "title": "Desafinado un 1,5 %: queda 0,548",
+            "setting": "Tecla 3, los dos tonos un 1,5 % más altos, casi sin ruido, 205 muestras.",
+            "reads": "ETSI ES 201 235-2: las frecuencias pueden desviarse un 1,5 % de su valor nominal.",
+            "why": "Comprueba cuánto indica aún el filtro de 1477 Hz con la mayor desviación permitida.",
+            "step": "El 1,5 % de 1477 Hz son 22,2 Hz. Cada una de las 205 aportaciones está girada 1,00° respecto a la anterior. Puestas una tras otra como flechas, llegan 0,548 veces tan lejos como en línea recta."
+          },
+          "noise": {
+            "title": "Ruido en el filtro: 0,1397",
+            "setting": "Tecla 5 como al principio de la página: ruido con σ = 1, 205 muestras.",
+            "reads": "El filtro es la suma de las muestras por el coseno y por el seno (STMicroelectronics, AN5647).",
+            "why": "Comprueba por qué la central oye algo entre el ruido: en la suma crece más despacio que el tono.",
+            "step": "Los números aleatorios independientes se suman en sus cuadrados, y coseno² + seno² es 1. Así, 205 muestras dan de media √205 = 14,3 en vez de 205. Por 2/205 son 0,1397."
+          }
+        }
+      }
+    }
+  }
+}

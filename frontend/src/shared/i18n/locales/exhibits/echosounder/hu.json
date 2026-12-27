@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "echosounder": {
+      "at": {
+        "ship": "Egy hajó áll a tengeren. A fenék 3700 m-rel van alatta, nagyjából olyan mélyen, amilyen mély a tenger átlagosan. Fény nem jut le olyan mélyre és vissza, a hang igen.",
+        "call": "Kiáltson le, és várja meg a visszhangot: csaknem öt másodpercig tart. Ebből az időből kiszámítható, milyen messze van a fenék.",
+        "look": "Aztán vigye át a hajót az árok fölött, és hasonlítsa össze: milyen mély az árok, és milyen mélynek hallatszik?"
+      },
+      "view_scene": "A tenger oldalról: a hajó, a hangkúpja, a fenék és a hallott mélységek.",
+      "view_trick": "Milyen mélynek hallatszik az árok közepe, a hangkúp nyílásszöge szerint.",
+      "scene": {
+        "clock": "{{t}} s",
+        "heard": "visszhang {{e}} m-ről",
+        "depth": "fenékmélység {{d}} m"
+      },
+      "trick": {
+        "plain": "síkság: {{d}} m",
+        "bottom": "az árok közepe: {{d}} m",
+        "axis": "a hangkúp nyílásszöge",
+        "caption": "Az árok közepe fölött, az Ön fenékmélységével. A görbe azt mutatja, milyen messziről jön az első visszhang; a pont az Ön hangkúpja. Ami mélyebb, az lejjebb van."
+      },
+      "play": {
+        "title": "Kiáltani és várni",
+        "hint": "Kiáltson le a hajóról, vagy küldje át, hogy közben 41-szer kiáltson. Aztán változtassa meg a hangkúpot.",
+        "call": "Kiáltás",
+        "sail": "Áthajózás",
+        "ground": "Tengerfenék",
+        "grounds": {
+          "trough": "Árok",
+          "mount": "Hegy",
+          "slope": "Lejtő"
+        },
+        "caption": "Oldalról, a magasság ugyanabban a léptékben, mint a szélesség. Világos: a hangkúp. A pontok azt mutatják, milyen mélynek hallatszik a fenék az egyes helyeken. Egyetlen kiáltás valós időben fut, az átkelés jóval gyorsabban.",
+        "place": "A hajó helye",
+        "place_hint": "Milyen messze van a hajó a középtől, jobbra pozitív.",
+        "beam": "A kúp nyílásszöge",
+        "beam_hint": "A teljes szög, amelybe a hang indul, és amelyből a hajó hallgat. A kúpnak itt éles a széle.",
+        "depth": "Fenékmélység",
+        "depth_hint": "Milyen mélyen van a síkság, a lejtőnél annak a közepe. Az árok és a hegy ugyanilyen arányban nő.",
+        "tilt": "A lejtő dőlése",
+        "tilt_hint": "Jobbra egyre mélyebb. A 0° sík fenék.",
+        "surface": "Víz a felszínen",
+        "surface_hint": "Lefelé a víz egyre hidegebb, nagy mélységben 2 °C. A modell ezt feltételezi.",
+        "salt": "Só",
+        "salt_hint": "Ezrelékben, minden mélységben ugyanannyi.",
+        "time_tile": "Idő a visszhangig",
+        "echo_tile": "Hallott mélység",
+        "echo_note": "a hajó alatt: {{h}} m",
+        "round_tile": "1500 m/s-mal számolva",
+        "mean_tile": "A hang átlagosan",
+        "top_tile": "A hang a felszínen",
+        "spot_tile": "A kúp foltja, szélesség",
+        "deepest_tile": "A legmélyebb hallott hely",
+        "deepest_note": "valójában: {{h}} m",
+        "steepest_tile": "A legmeredekebb hallott hely",
+        "steepest_note": "valójában: {{a}}°",
+        "status": {
+          "ready": "A hajó áll. Kiáltson le, vagy indítsa útnak.",
+          "under_way": "A hang {{t}} s óta úton van.",
+          "right": "A visszhang {{t}} s múlva ért vissza, {{e}} m távolságból. A hajó alatt valóban ennyi a mélység.",
+          "short": "A visszhang {{t}} s múlva ért vissza, {{e}} m távolságból. A hajó alatt {{h}} m a mélység: egy közelebbi fenék válaszolt előbb.",
+          "sailing": "{{i}}. kiáltás a {{of}} közül.",
+          "across": "{{of}} kiáltás: a legmélyebb hely {{h}} m mélyen van, a visszhang legfeljebb {{e}} m-t adott."
+        }
+      },
+      "model": {
+        "intro": "A visszhangos mélységmérő nem mélységet mér, hanem időt. Két kérdés áll közöttük: milyen gyorsan fut a hang a tengerben? És melyik fenék válaszolt?",
+        "half": "A hang oda-vissza fut. Az idő fele szorozva az átlagos sebességgel megadja az e távolságot a válaszoló fenékig.",
+        "half_numbers": "3700 m-ről a visszhang 4,95 s múlva ér vissza. Az 1500 m/s-os ökölszabály ebből 3710 m-t ad, azaz 10 m-rel többet.",
+        "speed": "A hang sebessége a hőmérséklettől, a sótól és a nyomástól függ. Mackenzie egyenlete (1981) mérésekhez van igazítva; a nyomás helyett a mélység áll benne.",
+        "speed_numbers": "Ennek az oldalnak a tengerében fent 1507 m/s, 3700 m-ig átlagosan 1496 m/s. A meleg és a só eltolja az eredményt: aki 1500 m/s-mal számol, 3700 m helyett 3762 m-t olvas le hideg, kevéssé sós vízben (2 °C, 25 ‰), és 3677 m-t meleg, nagyon sós vízben (fent 30 °C, 40 ‰). Pontos térképekhez ezért a sebességet a helyszínen mérik.",
+        "spot": "A hang nem vékony sugárként megy le, hanem kúpként. Sík fenéken egy d szélességű kerek foltot ér, és ez a mélységgel nő.",
+        "spot_numbers": "3700 m mélyen a folt 30°-nál csaknem 2 km széles (1983 m), 2°-nál még mindig 129 m.",
+        "slope": "Egyenletes lejtő fölött az első visszhang nem alulról jön, hanem onnan, ahol a hang merőlegesen éri a lejtőt. Ez közelebb van. A kúpnak azonban odáig kell érnie: a nyílásszög felének legalább akkorának kell lennie, mint a θ dőlésnek.",
+        "slope_numbers": "20°-os dőlésnél és legalább 40°-os kúpnál 3700 m úgy hallatszik, mint 3477 m, és a lejtő a térképen 18,9°-osnak látszik. Keskenyebb kúppal a hiba kisebb: a kezdeti 30°-kal 3490 m.",
+        "trough": "Az árokban látszik a legjobban. A közepe 1110 m-rel van a síkság alatt. Egy 30°-os kúp ott 4810 m helyett 4027 m-t hall, mert a falak közelebb vannak, mint a feneke: az árokból 327 m marad.",
+        "more": "Miben több a mélységmérő a modellnél: egy valódi kúpnak nincs éles széle, és a készülék a visszhangban határozott kezdetet keres, nem egyszerűen az első hangot. A felmérő hajók ma gyakran sok keskeny kúpból álló legyezőt adnak ki. Így minden visszhangról tudni, melyik irányból jött.",
+        "link_whalesong": "Az, hogy a hang nem mindenhol egyforma gyors a tengerben, egy csatornában is megtartja:",
+        "link_soundbeam": "Hogyan alkot több hangszóró együtt egy nyalábot, ezt mutatja:",
+        "link_bat": "Ez az állat is távolságokat hall:"
+      },
+      "computed": {
+        "system": "A kúp minden φ irányához megkeressük, hol éri a sugár a feneket. E távolságok közül a legrövidebb az, amelyet hallani. Az idő az odáig vett átlagos sebességből adódik.",
+        "equation": "Fent: a legközelebbi fenék a kúpban. Középen: hol éri a φ irányú sugár a feneket. Lent: a sebesség átlaga; a lassú víz többet számít, mert a hang tovább van benne.",
+        "solved": "A keresés 61 irányt próbál végig, majd felezéssel megkeresi, hol merőleges a sugár a fenékre. Ha nincs ilyen hely, a kúp széle számít. Az integrált a Simpson-szabály adja 100 sávból.",
+        "left_out": "Kimaradt, hogy a ferde sugarak a meleg vízben kissé elhajlanak, hogy a ferde fenék kevesebbet ver vissza, és a hajó dülöngélése. Az útra keresztben a fenék mindenütt egyforma, az árok és a hegy alakját ez az oldal választotta."
+      },
+      "sweet": {
+        "trick": "A visszhang nem azt mondja meg, milyen mély a víz a hajó alatt. Azt mondja meg, milyen messze van a legközelebbi fenék a hangkúpban. Síkság fölött ez ugyanaz. Árok fölött a falak válaszolnak előbb, és sekélyebbnek hallatszik.",
+        "numbers": "Ezen egy keskeny kúp segít. Az árok közepe fölött, 4810 m mély vízben egy 30°-os kúp 4027 m-t hall, egy 10°-os 4575 m-t, egy 2°-os 4798 m-t. Körülbelül 37° fölött már nem lesz rosszabb: akkor a fal legközelebbi helye már a kúpban van."
+      },
+      "symbols": {
+        "e": "távolság az elsőként válaszoló fenékig",
+        "cbar": "a hang átlagos sebessége az úton",
+        "t": "idő a kiáltástól a visszhangig",
+        "c": "a hang sebessége",
+        "T": "a víz hőmérséklete",
+        "S": "só a vízben",
+        "z": "mélység",
+        "a": "kilenc illesztett szám, a₁ = 1448,96 m/s-tól a₉ = −7,139·10⁻¹³-ig",
+        "d": "a folt szélessége a fenéken",
+        "h": "mélység a hajó alatt",
+        "beta": "a hangkúp teljes nyílásszöge",
+        "theta": "a lejtő dőlése",
+        "theta_shown": "a dőlés, ahogy a visszhangok mutatják",
+        "phi": "irány a kúpban, a függőlegestől mérve",
+        "r": "távolság a fenékig ebben az irányban",
+        "h_at": "a fenék mélysége a zárójelben álló helyen",
+        "x": "a hajó helye",
+        "z_hit": "a válaszoló hely mélysége"
+      }
+    },
+    "checks": {
+      "cases": {
+        "echosounder": {
+          "time": {
+            "title": "Az átlagos tenger: 4,9 s",
+            "setting": "Sík fenék 3682 m mélyen.",
+            "reads": "Wikipédia: az idő fele szorozva a hang sebességével, ami körülbelül 1,5 km/s. A NOAA: az óceán átlagosan körülbelül 3682 m mély.",
+            "why": "A visszhangig eltelt időt ellenőrzi: az ökölszabály 4,91 s-ot ad, az oldal 4,92 s-ot. Egy század eltérés megengedett, mert az 1,5 km/s kerekített."
+          },
+          "top": {
+            "title": "Meleg, sós víz: 1537,5 m/s",
+            "setting": "25 °C a felszínen, 38 ‰ só.",
+            "reads": "A Wikipédia közli Mackenzie egyenletét (1981) a kilenc számával.",
+            "why": "A felszíni sebességet ellenőrzi a só két tagjával együtt. Nulla mélységben három tag kiesik."
+          },
+          "spot": {
+            "title": "A folt 1000 m mélyen: 175 m",
+            "setting": "Sík fenék 1000 m mélyen, 10°-os kúp.",
+            "reads": "Simons és Snellen (TU Delft): egy 10°-os kúp 1000 m mélyen 175 m-t különböztet meg.",
+            "why": "A folt szélességét ellenőrzi. A forrás egész méterre kerekít."
+          },
+          "slope": {
+            "title": "A lejtő fölött: 3700 m helyett 3353 m",
+            "setting": "25°-os lejtő, 3700 m-rel a hajó alatt, 60°-os kúp.",
+            "reads": "Shalowitz (U.S. Coast and Geodetic Survey): a visszhang a hajóról a fenékre állított merőlegest méri; a valódi mélység h = e/cos θ.",
+            "why": "Azt ellenőrzi, hogy az oldal a lejtő fölött a merőlegest találja meg, nem a hajó alatti mélységet."
+          },
+          "shown": {
+            "title": "A lejtő a térképen: 25° helyett 22,9°",
+            "setting": "25°-os lejtő, 60°-os kúp.",
+            "reads": "Shalowitz: h = e/cos θ, ahol e a visszhang, θ a dőlés.",
+            "why": "A lejtő fölötti átkelést ellenőrzi: a 41 visszhang a valódinál enyhébb dőlést ad.",
+            "step": "Ha a hajó egy métert halad, alatta a mélység tan θ-val nő, a visszhang pedig tan θ · cos θ = sin θ-val lesz hosszabb. A térkép ezért θ′ dőlést mutat, ahol tan θ′ = sin θ."
+          },
+          "wall": {
+            "title": "Az árok közepe fölött: 4810 m helyett 4027 m",
+            "setting": "Árok, 30°-os kúp, a hajó a közepe fölött.",
+            "reads": "Shalowitz: a visszhang a fenékre állított merőlegest méri. Simons és Snellen: a foltnál keskenyebb árkot elfedik a széleiről jövő visszhangok.",
+            "why": "A legközelebbi fenék keresését ellenőrzi, itt a kúp szélén. Egy százezred eltérés megengedett, mert a második út csak egymástól 9 mm-re lévő helyeket néz.",
+            "step": "Ezt az árkot egyetlen forrás sem számolja ki. A második út a fenék 200 001 helyéhez méri meg a távolságot, elhagyja a kúpon kívülieket, és a legrövidebbet veszi."
+          }
+        }
+      },
+      "symbols": {
+        "echosounder_e": "távolság, ahonnan az első visszhang jön",
+        "echosounder_h": "mélység ezen a helyen",
+        "echosounder_theta": "a lejtő dőlése",
+        "echosounder_beta": "a hangkúp teljes nyílásszöge",
+        "echosounder_t": "idő a visszhangig",
+        "echosounder_c": "a hang sebessége",
+        "echosounder_T": "a víz hőmérséklete",
+        "echosounder_S": "só a vízben",
+        "echosounder_a": "Mackenzie illesztett számai",
+        "echosounder_d": "a folt szélessége a fenéken",
+        "echosounder_shown": "a dőlés, ahogy a visszhangok mutatják",
+        "echosounder_x": "hely a fenéken, a hajó alatti ponttól mérve"
+      }
+    }
+  }
+}

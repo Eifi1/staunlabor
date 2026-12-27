@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "noglare": {
+      "at": {
+        "glasses": "Jemand mit Brille schaut zu einem hellen Fenster. In beiden Gläsern spiegelt sich das Fenster, und die Augen dahinter sind schlecht zu sehen.",
+        "layer": "Das eine Glas bekommt nun eine durchsichtige Schicht, viel dünner als ein Haar. Sie lassen sie wachsen und sehen der Spiegelung beim Verblassen zu. Danach wählen Sie Stoff und Dicke selbst."
+      },
+      "view_glasses": "Ein Gesicht mit Brille: im linken Glas ein helles gespiegeltes Fenster, im rechten Glas mit der Schicht dasselbe Fenster",
+      "view_waves": "Schnitt durch Luft, Schicht und Glas, darunter die Welle von vorn, die Welle aus der Schicht und beide zusammen",
+      "view_colours": "Diagramm: der zurückgeworfene Anteil für jede Farbe von 400 bis 700 nm, mit und ohne Schicht",
+      "view_thickness": "Diagramm: der zurückgeworfene Anteil für Schichten von null bis drei Viertel einer Welle",
+      "scene": {
+        "bare": "ohne Schicht",
+        "coated": "mit Schicht",
+        "air": "Luft",
+        "layer": "Schicht",
+        "glass": "Glas",
+        "front": "von vorn",
+        "inside": "aus der Schicht",
+        "both": "zusammen"
+      },
+      "chart": {
+        "coated": "mit Schicht",
+        "bare": "blankes Glas",
+        "fluoride": "Magnesiumfluorid (1.38)",
+        "ideal": "idealer Stoff (1.23)"
+      },
+      "play": {
+        "title": "Eine Schicht wächst",
+        "hint": "Tragen Sie die Schicht auf und beobachten Sie das Fenster im rechten Glas. Versuchen Sie dann eine doppelt so dicke Schicht.",
+        "grow": "Auftragen",
+        "quarter": "Viertelwelle",
+        "strip": "Entfernen",
+        "stuff": "Stoff der Schicht, je eine Viertelwelle dick",
+        "fluoride": "Magnesiumfluorid",
+        "ideal": "Idealer Stoff",
+        "titania": "Titandioxid",
+        "caption": "Links blankes Glas, rechts dasselbe Glas mit der Schicht. Die Zahl darunter ist der Anteil des Tageslichts, den das Auge zurückkommen sieht. Das gespiegelte Fenster ist zehnmal zu hell gezeichnet; ab einem Zehntel des Tageslichts nimmt die Helligkeit im Bild nicht mehr zu.",
+        "waves_caption": "Oben die Schicht im Schnitt, sehr stark vergrössert. Unten eine Momentaufnahme der zurückgeworfenen Wellen bei der gewählten Farbe, alle drei im selben Massstab. Zur Welle aus der Schicht zählt alles Licht, das darin hin und her gelaufen ist. Bei Dicke null ergeben beide zusammen die Spiegelung am blanken Glas; im Takt sind sie dann, wenn die Brechzahl der Schicht unter der des Glases liegt.",
+        "chart_caption": "Jede Farbe hat ihre eigene Wellenlänge, von Violett (400 nm) bis Rot (700 nm). Senkrecht gestrichelt ist die Farbe, für die oben die Wellen gezeichnet sind.",
+        "thickness": "Dicke der Schicht",
+        "thickness_hint": "Ein Nanometer (nm) ist ein Millionstel Millimeter. Die Marke steht bei einer Viertelwelle.",
+        "layer": "Brechzahl der Schicht",
+        "layer_hint": "Wie viel kürzer die Lichtwelle im Stoff ist als in Luft. Die Marken stehen beim idealen Wert und beim Wert des Glases.",
+        "glass": "Brechzahl des Glases",
+        "glass_hint": "Kronglas hat 1.52. Stärker brechendes Glas spiegelt ohne Schicht mehr.",
+        "wave": "Betrachtete Farbe",
+        "wave_hint": "Ihre Wellenlänge in Luft. 550 nm ist Grün, in der Mitte des sichtbaren Lichts.",
+        "share": "Zurück bei der betrachteten Farbe",
+        "bare": "Zurück am blanken Glas",
+        "visible": "Zurück vom Tageslicht, für das Auge",
+        "mean": "Mittel von 400 bis 700 nm",
+        "first": "Höhe der Welle von vorn",
+        "second": "Höhe der Welle aus der Schicht",
+        "behind": "Umweg der zweiten Welle, in Wellenlängen",
+        "quarter_tile": "Viertelwelle in diesem Stoff",
+        "ideal_tile": "Ideale Brechzahl für dieses Glas",
+        "status": {
+          "growing": "Die Schicht wächst.",
+          "bare": "Ohne Schicht wirft das Glas {{bare}} % des Lichts zurück.",
+          "less": "Bei {{wave}} nm kommen noch {{share}} % zurück statt {{bare}} %. Vom ganzen Tageslicht sind es für das Auge {{visible}} %.",
+          "more": "Bei {{wave}} nm kommen {{share}} % zurück, mehr als die {{bare}} % am blanken Glas: Diese Schicht spiegelt. Vom ganzen Tageslicht sind es für das Auge {{visible}} %.",
+          "same": "Bei {{wave}} nm ändert diese Schicht nichts: Es kommen {{bare}} % zurück wie am blanken Glas. Vom ganzen Tageslicht sind es für das Auge {{visible}} %.",
+          "gone": "Bei {{wave}} nm löschen sich die beiden Wellen aus: Die Spiegelung ist weg. Die anderen Farben bleiben zum Teil, vom ganzen Tageslicht sind es für das Auge {{visible}} %."
+        }
+      },
+      "model": {
+        "intro": "Wo Licht von einem durchsichtigen Stoff in einen anderen tritt, kehrt ein Teil um. Wie viel, hängt davon ab, wie sehr sich ihre Brechzahlen unterscheiden. Luft hat 1, Kronglas 1.52.",
+        "boundary": "Die Welle, die umkehrt, hat den Anteil r der Höhe der ankommenden; mit einem Minus kommt sie auf den Kopf gestellt zurück. Ihre Energie geht mit dem Quadrat: an Glas von 1.52 sind es 4.26 %.",
+        "layer_intro": "Mit einer Schicht gibt es zwei Grenzen, und an beiden kehrt Licht um. Die zweite Welle ist weiter gelaufen, durch die Schicht hin und wieder zurück.",
+        "quarter": "Eine halbe Welle Umweg, und Berg trifft auf Tal. Weil der Weg doppelt zählt, genügt eine Viertelwelle Dicke, gemessen in der Schicht, wo die Welle n-mal kürzer ist. Für Grün und Magnesiumfluorid sind das 99.6 nm, ein Zehntausendstel Millimeter.",
+        "left": "So viel bleibt bei einer Viertelwelle übrig. Magnesiumfluorid lässt auf Glas von 1.52 noch 1.26 % zurück, denn die Welle von vorn ist stärker als die aus der Schicht.",
+        "ideal": "Ganz löschen sich die Wellen nur aus, wenn beide gleich hoch sind. Dafür muss die Brechzahl der Schicht die Wurzel aus der des Glases sein, hier 1.23. Dichte, haltbare Stoffe mit so kleiner Brechzahl gibt es nicht. Auf Glas von 1.90 passt dagegen Magnesiumfluorid fast genau.",
+        "dense": "Optisch dichter als das Glas darf die Schicht nicht sein. An Titandioxid (2.4) kommt die vordere Welle auf den Kopf gestellt zurück, die hintere nicht. Dann verstärken sie sich bei einer Viertelwelle: 33.9 % kommen zurück, und aus der Entspiegelung wird ein Spiegel.",
+        "colour": "Die Dicke passt nur für eine Farbe. Von der Viertelwelle Magnesiumfluorid für Grün kommen bei 400 nm noch 2.20 % zurück, bei 700 nm 1.60 %, bei 550 nm 1.26 %. Blau und Rot überwiegen also ein wenig, und der Rest schimmert violett."
+      },
+      "computed": {
+        "intro": "In der Schicht läuft ein Teil des Lichts noch viele Male hin und her, und jedes Mal tritt vorn etwas aus. Alle diese Wellen zusammen bilden eine geometrische Reihe, deren Summe sich hinschreiben lässt.",
+        "sum": "Die Summe aller zurückkehrenden Wellen. a und b sind die Anteile an den beiden Grenzen, der Faktor mit δ dreht die Welle um ihren Umweg. Das Quadrat von r ist der Anteil des Lichts, der zurückkommt.",
+        "day": "Der Anteil für das ganze Tageslicht. Gerechnet wird er für 81 Wellenlängen von 380 bis 780 nm, jede so gewichtet, wie stark sie im Tageslicht vorkommt und wie hell das Auge sie sieht. Als Tageslicht dient ein Körper, der bei 5778 K glüht. Aus denselben 81 Werten kommt die Farbe des gespiegelten Fensters.",
+        "left_out": "Weggelassen sind: schräg einfallendes Licht (die Farbe mit der kleinsten Spiegelung wandert dann zu kürzeren Wellen), dass die Brechzahlen von der Farbe abhängen, was die Schicht verschluckt, und die Rückseite des Glases."
+      },
+      "sweet": {
+        "answer": "Die Schicht bringt eine zweite Spiegelung hinzu, die gegen die erste arbeitet. Ist sie eine Viertelwelle dick, kommt die zweite Welle eine halbe Welle später zurück: Wo die eine einen Berg hat, hat die andere ein Tal.",
+        "caption": "Der zurückgeworfene Anteil von grünem Licht (550 nm) an Glas von 1.52, über der Dicke der Schicht in Wellenlängen. Bei ¼ und ¾ ist er am kleinsten. Bei ½ sind beide Wellen wieder im Takt, und die Schicht nützt nichts.",
+        "energy": "Verloren geht dabei kein Licht: Was nicht zurückkommt, geht durch. Mit einer Viertelwelle Magnesiumfluorid sind es im Tageslicht 98.7 % statt 95.7 %, an einer Fläche.",
+        "today": "Heutige Brillengläser tragen meist mehrere Schichten, zum Beispiel aus Siliziumdioxid und Zirkonoxid. So bleibt über alle Farben weniger übrig, und der Rest schimmert oft schwach grün oder blau statt violett. Gegen Blendung hilft das nur sehr wenig. Vor allem sieht man die Augen besser.",
+        "history": "Entdeckt wurde die Wirkung an altem Glas. Lord Rayleigh fand 1886, dass angelaufene Stücke mehr Licht durchliessen als neue, blanke. Schichten, die mit der Welle arbeiten, entwickelte 1935 Olexander Smakula bei Carl Zeiss. Sie blieben mehrere Jahre ein deutsches Militärgeheimnis."
+      },
+      "links": {
+        "rings": "Dieselben zwei Spiegelungen, hier um einen Luftspalt:",
+        "silence": "Dasselbe mit Schall:",
+        "polarizer": "Was ein Polarisationsfilter mit Licht macht:"
+      },
+      "symbols": {
+        "r": "die Höhe der zurückgeworfenen Welle, als Anteil der ankommenden",
+        "n1": "die Brechzahl des Stoffs, aus dem das Licht kommt",
+        "n2": "die Brechzahl des Stoffs dahinter",
+        "R": "der Anteil des Lichts, der zurückkommt",
+        "n": "die Brechzahl der Schicht",
+        "d": "die Dicke der Schicht",
+        "lambda": "die Wellenlänge des Lichts in Luft",
+        "Rq": "der zurückgeworfene Anteil bei einer Viertelwelle Dicke",
+        "ng": "die Brechzahl des Glases",
+        "nb": "die ideale Brechzahl der Schicht",
+        "rall": "die Höhe aller zurückkehrenden Wellen zusammen, mit ihrer Verspätung (eine komplexe Zahl)",
+        "a": "r an der Grenze von Luft und Schicht",
+        "b": "r an der Grenze von Schicht und Glas",
+        "delta": "wie weit sich die Welle auf einem Weg durch die Schicht dreht",
+        "Rday": "der Anteil des Tageslichts, den das Auge zurückkommen sieht",
+        "S": "die Stärke des Tageslichts bei dieser Wellenlänge, im Verhältnis zu 560 nm",
+        "ybar": "wie hell das Auge diese Wellenlänge sieht (Normbeobachter der CIE, 1931)"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "noglare_R": "der Anteil des Lichts, der zurückkommt",
+        "noglare_Rq": "der zurückgeworfene Anteil bei einer Viertelwelle Dicke",
+        "noglare_ng": "die Brechzahl des Glases",
+        "noglare_n": "die Brechzahl der Schicht",
+        "noglare_d": "die Dicke der Schicht",
+        "noglare_lambda": "die Wellenlänge des Lichts in Luft",
+        "noglare_Rmean": "der mittlere Anteil über das sichtbare Licht",
+        "noglare_N": "die Anzahl der gerechneten Wellenlängen, alle 5 nm eine: 61",
+        "noglare_Rl": "der Anteil des Lichts einer Wellenlänge, der zurückkommt"
+      },
+      "cases": {
+        "noglare": {
+          "bare": {
+            "title": "Blankes Glas: 4 %",
+            "setting": "Glas von 1.5, ohne Schicht.",
+            "reads": "Der Anteil des grünen Lichts (550 nm), der zurückkommt.",
+            "why": "Prüft die Spiegelung an einer einzigen Grenze, von der alles andere ausgeht."
+          },
+          "coated": {
+            "title": "Eine Viertelwelle Magnesiumfluorid",
+            "setting": "Schicht von 1.38 und 99.6 nm auf Glas von 1.52.",
+            "reads": "Der Anteil des grünen Lichts (550 nm), der zurückkommt.",
+            "why": "Prüft die Summe aller Wellen an der kurzen Formel für die Viertelwelle. Die Quelle nennt 1.25 %, mit einer Brechzahl von ungefähr 1.38."
+          },
+          "average": {
+            "title": "Im Mittel 1.5 %",
+            "setting": "Schicht von 1.38 und 99.6 nm auf Glas von 1.52.",
+            "reads": "Der Anteil, der zurückkommt, im Mittel von 400 bis 700 nm.",
+            "why": "Prüft, wie die Schicht bei den anderen Farben wirkt, an der Rechnung eines Fachlexikons. Es nennt rund 1.5 %, auf zwei Stellen, daher die Toleranz."
+          },
+          "ideal": {
+            "title": "Der ideale Stoff",
+            "setting": "Schicht von √1.52 = 1.2329 und 111.5 nm auf Glas von 1.52.",
+            "reads": "Der Anteil des grünen Lichts (550 nm), der zurückkommt.",
+            "why": "Prüft, dass sich die Wellen ganz auslöschen, wenn beide gleich hoch sind."
+          },
+          "half": {
+            "title": "Eine halbe Welle dick: nichts gewonnen",
+            "setting": "Schicht von 1.38 und 199.3 nm auf Glas von 1.52.",
+            "reads": "Der Anteil des grünen Lichts (550 nm), der zurückkommt.",
+            "why": "Prüft, dass es auf die Dicke ankommt: Die doppelte Schicht hilft bei dieser Farbe gar nicht.",
+            "step": "Der Umweg ist eine ganze Welle. Die zweite Welle ist also im Takt mit der ersten, als wäre die Schicht nicht da, und es bleibt der Anteil des blanken Glases: (0.52/2.52)² = 4.258 %."
+          },
+          "mirror": {
+            "title": "Aus der Entspiegelung wird ein Spiegel",
+            "setting": "Schicht von 2.4 und 57.3 nm auf Glas von 1.52.",
+            "reads": "Der Anteil des grünen Lichts (550 nm), der zurückkommt.",
+            "why": "Prüft das Vorzeichen an den beiden Grenzen: Eine Schicht aus Titandioxid, dichter als das Glas, spiegelt mehr als das Glas allein.",
+            "step": "Die Quelle gibt die Formel für jede Viertelwelle, wir setzen Titandioxid ein: 2.4² = 5.76, also ((1.52 − 5.76)/(1.52 + 5.76))² = 33.92 %."
+          }
+        }
+      }
+    }
+  }
+}

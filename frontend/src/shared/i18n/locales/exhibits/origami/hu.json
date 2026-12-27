@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "origami": {
+      "at": {
+        "map": "Egy A3-as térkép kis csomaggá van összehajtva. Az egyik fajta él egyenesen fut végig, a másik cikcakkban keresztezi.",
+        "play": "Két szemközti sarkát meghúzza, és az egész térkép kinyílik. Aztán állítsa derékszögbe a keresztéleket, mint egy közönséges térképen, és hasonlítsa össze."
+      },
+      "view_sheet": "Az összehajtott térkép a térben, két sarkán nyíllal, szaggatottan a nyitott térkép",
+      "view_packet": "Az összecsukott csomag elölről, a nyitott térkép előtt",
+      "view_chart": "A hossz nyitott hányada a szélesség nyitott hányada szerint, három élszögre",
+      "play": {
+        "title": "Húzza szét a térképet",
+        "hint": "Húzza szét a térképet, majd csukja össze. Aztán állítsa derékszögbe a keresztéleket, és próbálja újra.",
+        "open": "Széthúzás",
+        "close": "Összecsukás",
+        "stop": "Megállítás",
+        "caption": "Szaggatottan a nyitott térkép, ugyanakkora léptékben. Rövid szélei itt az élek cikcakkját követik.",
+        "packet_caption": "Teljesen összehajtva, elölről. A ferde élek minden oszlopot kissé eltolnak az előzőhöz képest, a derékszögűek nem.",
+        "kind": "Keresztélek",
+        "slanted": "Ferde",
+        "right": "Derékszögű",
+        "pull": "Széthúzva",
+        "pull_hint": "Nulla: teljesen összehajtva, 100: teljesen sík. A kétféle él szögének átlagát méri.",
+        "slant": "Az élek szöge",
+        "slant_hint": "Az egyenes élek és a cikcakk közötti szög. 90 foknál a cikcakk egyenessé válik.",
+        "columns": "Oszlopok",
+        "columns_hint": "Mezők a térkép hosszában, a keresztélek között.",
+        "strips": "Sávok",
+        "strips_hint": "Mezők a térkép szélességében, az egyenes élek között.",
+        "sheet": "A lap vastagsága",
+        "sheet_hint": "Csak a halom magasságába számít bele. A hajtást a modell vastagság nélkül számolja.",
+        "strip_angle": "Szög az egyenes éleknél",
+        "column_angle": "Szög a keresztéleknél",
+        "smaller": "Terület: térkép a csomaghoz",
+        "layers": "Mezők a halomban",
+        "stack": "A halom legfeljebb",
+        "status": {
+          "closed": "Összehajtva: {{long}} × {{high}} mm-es csomag.",
+          "open": "Nyitva: az egész térkép síkban fekszik.",
+          "both": "Egyetlen húzásra nyílik mindkettő: szélesség {{width}} %, hossz {{length}} %.",
+          "first": "Előbb a szélesség: {{width}} %-ban nyitva. A hossz zárva marad.",
+          "between": "A szélesség nyitva, a hossz még teljesen zárva. Most kell egy második húzás.",
+          "second": "Aztán a hossz, a második húzásra: {{length}} %-ban nyitva."
+        }
+      },
+      "scene": {
+        "size": "Hossz {{long}} mm, szélesség {{wide}} mm, magasság {{high}} mm",
+        "open": "Nyitott térkép",
+        "packet": "Csomag: {{long}} × {{high}} mm"
+      },
+      "chart": {
+        "length": "Nyitott hossz (%)",
+        "width": "Nyitott szélesség (%)"
+      },
+      "model": {
+        "intro": "A térkép minden mezője sík maradó paralelogramma; csak az élek működnek zsanérként. Minden belső sarokban négy él találkozik. Ha a keresztélek ferdék, egyik sem mozdulhat egyedül: az egyenes élek szöge megszabja a keresztélekét.",
+        "link": "Ha az egyik él nyílik, nyílik a másik is. Egyszerre vannak teljesen zárva, és egyszerre teljesen síkban.",
+        "right": "90 foknál a koszinusz nulla. Ekkor a keresztélek zárva maradnak, amíg az egyenes élek nem fekszenek teljesen síkban. Csak azután nyithatók ki, külön mozdulattal. Ilyen a közönséges térkép.",
+        "shares": "Az egyenes élek szögéből következik, meddig ér még egy mező: keresztben és hosszában, mindkettő az oldalának hányadaként.",
+        "widening": "Aki a hosszánál húzza, szélesebbé is teszi a térképet, nem keskenyebbé, mint egy gumiszalagot. A szám megmondja, hány százalékkal, ha a hossz egy százalékkal nő.",
+        "widening_now": "Az Ön beállításánál egy százalékkal nagyobb hossz ennyi százalékkal nagyobb szélességet hoz: {{share}}. A cikcakkos szél nincs beleszámítva.",
+        "widening_none": "Az Ön beállításánál ennek a számnak nincs értéke: a térkép teljesen zárva van, vagy az élei derékszögűek.",
+        "packet": "Teljesen zárva minden oszlop kissé eltolva fekszik az előzőn. Ez összesen a térkép hossza szorozva a koszinusszal, akárhány oszlopra osztjuk is.",
+        "cost": "84 foknál ez 44 mm. A csomag 104-szer 60 mm, a térkép 20-szor akkora, mint a csomag. Derékszögben hajtva 59-szer 60 mm lenne, és 35-szörös az arány."
+      },
+      "computed": {
+        "intro": "Semmit sem számolunk lépésről lépésre: egyetlen szám, a széthúzás, megszabja az egész alakot. Ez az oldal a két szög átlagát veszi, 180 fok hányadaként. Ebből mindkét szög azonnal adódik.",
+        "pull": "A szögek összegének feléből adódik a különbségük fele. Ez 90 foknál is érvényes, ahol a hányadok képletei csődöt mondanak, amint az egyenes élek síkban vannak.",
+        "rigid": "A hosszak képletei Weitől és társaitól valók. Merev mezőkre és súrlódásmentes zsanérokra érvényesek. Egy igazi térkép meghajlik, az élei rugóznak, és a papír többet enged meg, mint ez a modell.",
+        "left_out": "Kimarad a vastagság hajtás közben, a húzás ereje és egy igazi térkép egyenesre vágott széle. Derékszögnél ez az oldal minden sávot együtt nyit; a valóságban ott minden egyenes él külön is mozgatható volna."
+      },
+      "sweet": {
+        "answer": "Ferdére kell állítani a keresztéleket. Ekkor minden él összefügg, és két végénél meghúzva az egész kinyílik. Ehhez már néhány foknyi eltérés is elég a derékszögtől.",
+        "caption": "Minden vonal az út a zárttól (balra lent) a nyitottig (jobbra fent). 90 foknál sarkot ír le: előbb a szélesség, aztán a hossz. A pont az Ön térképe, a vékony vonal az útja.",
+        "cost": "A ferde szögnek ára van: a csomag hosszabb lesz. Egy 15-ször 15 mezős térkép 84 foknál csak 70-szer akkora, mint a csomagja, 88 foknál 129-szer, derékszögnél 225-ször. Minél finomabb a hajtás, annál közelebb legyen a szög a 90 fokhoz. Csak el ne érje.",
+        "history": "Koryo Miura és Masamori Sakamaki azzal foglalkozott, hogyan csomagolhatók nagy, lapos dolgok az űrbe, és egy térképen mutatták be a hajtást. A New Scientist 1980-ban írt róla, és a térképhez körülbelül 84 fokot adott meg. 1995-ben indult a japán Space Flyer Unit műhold, fedélzetén egy így hajtott háromszög alakú membránnal.",
+        "lightsail": "Hogy mi hajt egy vitorlát az űrben, azt egy másik kiállítási tárgy mutatja meg:"
+      },
+      "symbols": {
+        "alpha": "az egyenes él és a cikcakk közötti szög",
+        "theta": "két mező szöge egy egyenes élnél",
+        "beta": "két mező szöge egy keresztélnél",
+        "xi": "meddig ér egy mező keresztben, a ferde oldala hányadaként",
+        "zeta": "meddig ér egy mező hosszában, az oldala hányadaként",
+        "b": "egy mező oldala a cikcakk mentén",
+        "q": "a szélesség növekedése a hossz minden százalékára, százalékban",
+        "L": "a nyitott térkép hossza az egyenes élek mentén",
+        "l": "a zárt csomag hossza"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "origami_alpha": "az egyenes él és a cikcakk közötti szög",
+        "origami_theta": "két mező szöge egy egyenes élnél",
+        "origami_beta": "két mező szöge egy keresztélnél",
+        "origami_xi": "meddig ér egy mező keresztben, a ferde oldala hányadaként",
+        "origami_zeta": "meddig ér egy mező hosszában, az oldala hányadaként",
+        "origami_b": "egy mező oldala a cikcakk mentén",
+        "origami_q": "a szélesség növekedése a hossz minden százalékára, százalékban",
+        "origami_L": "a nyitott térkép hossza az egyenes élek mentén",
+        "origami_a": "egy mező oldala egy egyenes él mentén",
+        "origami_h": "a térkép magassága az asztal fölött",
+        "origami_W": "a nyitott térkép szélessége",
+        "origami_n": "hányszor akkora a térkép, mint a csomagja"
+      },
+      "cases": {
+        "origami": {
+          "angle": {
+            "setting": "60 fokos élek, 7 oszlop és 5 sáv, félig széthúzva.",
+            "title": "Félig nyitva: 109,5 fok",
+            "reads": "Az egyenes élek szöge.",
+            "why": "Azt ellenőrzi, hogy a kétféle él együtt mozog.",
+            "step": "A forrás első két képletéből következik, hogy az egyik félszög tangense a másiké szorozva a ferdeség koszinuszával. A félig széthúzott itt azt jelenti, hogy a félszögek összege 90 fok. Ekkor tangenseik szorzata egy. 60 foknál a koszinusz egy ketted, így az egyenes éleknél a tangens a 2 négyzetgyöke."
+          },
+          "length": {
+            "setting": "60 fokos élek, 7 oszlop és 5 sáv, félig széthúzva.",
+            "title": "Félig nyitva: a hossz 0,707-szerese",
+            "reads": "A hossz nyitott hányada.",
+            "why": "A hosszt a forrás képletével ellenőrzi, amely csak az egyenes élek szögéből számol."
+          },
+          "height": {
+            "setting": "60 fokos élek, 7 oszlop és 5 sáv, félig széthúzva.",
+            "title": "Félig nyitva: 42,4 mm magas",
+            "reads": "Az összehajtott térkép magassága.",
+            "why": "Azt ellenőrzi, hogy a mezők megtartják a méretüket: ami a hosszból hiányzik, az a magasságban van."
+          },
+          "widening": {
+            "setting": "60 fokos élek, 7 oszlop és 5 sáv, félig széthúzva.",
+            "title": "Félig nyitva: egy százalékért egy százalék",
+            "reads": "A szélesség növekedése a hossz minden százalékára.",
+            "why": "Azt ellenőrzi, hogy a térkép húzásra szélesedik, nem keskenyedik. A forrás ugyanezt a számot ellenkező előjellel Poisson-tényezőnek nevezi."
+          },
+          "closed": {
+            "setting": "84 fokos élek, 7 oszlop és 5 sáv, teljesen összehajtva.",
+            "title": "Teljesen zárva: a hossz 0,105-szerese",
+            "reads": "A hossz nyitott hányada.",
+            "why": "A mozgás végét ellenőrzi: a ferde élek nem hajthatók teljesen egyetlen oszlopra."
+          },
+          "smaller": {
+            "setting": "84 fokos élek, 7 oszlop és 5 sáv, teljesen összehajtva.",
+            "title": "Teljesen zárva: 20 az 1-hez",
+            "reads": "A térkép területe osztva a csomagéval.",
+            "why": "Azt ellenőrzi, mennyi helybe kerül a ferde hajtás. Derékszögnél pontosan 35 lenne.",
+            "step": "Zárva minden oszlop a forrás szerint az oldala és a koszinusz szorzatával nyúlik tovább. Hét oszlop 43,9 mm, ehhez jön egy 59,7 mm-es ferde oldal. A csomag magassága egy oldal szorozva a szinusszal, 59,7 mm. A térkép 420-szor 297 mm-es területét ezzel a téglalappal osztjuk."
+          }
+        }
+      }
+    }
+  }
+}

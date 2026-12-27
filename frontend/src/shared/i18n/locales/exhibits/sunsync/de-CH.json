@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "sunsync": {
+      "at": {
+        "globe": "Legen Sie um einen Globus einen Reif, der über beide Pole führt, und tragen Sie beides im Kreis um eine Lampe, ohne den Reif zu drehen. Zuerst zeigt er zur Lampe. Eine Vierteldrehung später steht er quer dazu, über dem Abend und dem Morgen.",
+        "satellite": "So ginge es auch der Bahn eines Satelliten, wenn die Erde eine genaue Kugel wäre: Sie behielte ihre Richtung zu den Sternen, und der Satellit käme jeden Tag zu einer anderen Uhrzeit. Viele Satelliten, die die Erde fotografieren, kommen trotzdem immer zur gleichen Ortszeit. Wie das geht, probieren Sie hier aus. Alles ist gerechnet, nicht gemessen."
+      },
+      "view_scene": "Links die Erde auf ihrem Weg um die Sonne mit der Satellitenbahn, rechts die Erde von oben mit der Bahn als Uhrzeiger",
+      "view_lap": "Diagramm: die Ortszeit unter dem Satelliten während eines Umlaufs, über der geografischen Breite",
+      "view_tilt": "Diagramm: die Neigung, bei der die Uhrzeit bleibt, über der Höhe der Bahn",
+      "drawing": {
+        "sun": "Sonne",
+        "day": "Tag {{day}}",
+        "equator": "Am Äquator: {{time}}"
+      },
+      "chart": {
+        "latitude": "geografische Breite",
+        "local": "Ortszeit (h)",
+        "lap_caption": "Ein Umlauf: welche Ortszeit unter dem Satelliten gerade gilt. Grau ist die Nacht, wie sie bei Tagundnachtgleiche liegt. Gestrichelt ist Ihr Breitengrad; die Punkte sind die beiden Überflüge.",
+        "tilt": "Neigung gegen den Äquator",
+        "height": "Höhe über dem Boden (km)",
+        "end": "Ende bei {{km}} km",
+        "tilt_caption": "Bei dieser Neigung bleibt die Uhrzeit im Modell stehen. 90° heisst gerade über die Pole. Je höher die Bahn, desto schwächer wirkt der Bauch und desto weiter muss sie sich neigen. Der Punkt ist Sentinel-2 mit seiner wirklichen Neigung."
+      },
+      "play": {
+        "title": "Die Bahn neigen",
+        "hint": "Lassen Sie ein Jahr vergehen. Gerade über die Pole kommt der Satellit jeden Tag etwas früher. Suchen Sie die Neigung, bei der die Uhrzeit stehen bleibt.",
+        "caption": "Links das Jahr, blass die vergangenen Monate. Rechts die Erde von Norden, die Sonne steht immer links, aussen die Ortszeit. Der dicke Punkt zeigt, wo die Bahn nach Süden über den Äquator geht, der Ring aussen, wo sie es am ersten Tag tat. 15 Tage vergehen in einer Sekunde; der Satellit selbst ist viel zu langsam gezeichnet.",
+        "tilt": "Neigung",
+        "tilt_hint": "Gegen den Äquator. 0° liegt im Äquator, 90° führt gerade über die Pole. Darüber fliegt der Satellit gegen die Drehrichtung der Erde.",
+        "height": "Höhe",
+        "height_hint": "Über dem Äquator. Je höher, desto länger dauert ein Umlauf und desto weniger spürt die Bahn vom Bauch der Erde.",
+        "hour": "Uhrzeit am ersten Tag",
+        "hour_hint": "Ortszeit, zu der der Satellit nach Süden über den Äquator fliegt. 10.5 h heisst 10:30.",
+        "day": "Tage seit dem Start",
+        "latitude": "Ihr Breitengrad",
+        "latitude_hint": "Nördlich des Äquators positiv, südlich negativ. Durch die Mitte der Schweiz geht der 47. Breitengrad.",
+        "orbit": "Bahn",
+        "orbits": {
+          "polar": "Über die Pole",
+          "sentinel": "Sentinel-2",
+          "station": "Raumstation"
+        },
+        "fit": "Passend neigen",
+        "lat_n": "{{n}}° Nord",
+        "lat_s": "{{n}}° Süd",
+        "lat_0": "{{n}}° (Äquator)",
+        "place_line": "Über {{place}} fliegt er südwärts um {{south}} Ortszeit, nordwärts um {{north}}.",
+        "place_none": "{{place}} überquert diese Bahn nie.",
+        "node_tile": "Bahn dreht sich am Tag",
+        "slip_tile": "Uhrzeit wandert am Tag",
+        "year_tile": "… und im Jahr",
+        "sync_tile": "Passende Neigung",
+        "lap_tile": "Ein Umlauf",
+        "laps_tile": "Umläufe am Tag",
+        "status": {
+          "exact": "Die Uhrzeit bleibt: In diesem Modell kommt der Satellit das ganze Jahr zur gleichen Ortszeit.",
+          "kept": "Die Uhrzeit bleibt fast: In diesem Modell verschiebt sie sich in einem Jahr nur um {{min}} Minuten.",
+          "early_round": "Jeden Tag kommt der Satellit {{min}} Minuten früher. Nach {{days}} Tagen ist er einmal rund um die Uhr gewandert.",
+          "late_round": "Jeden Tag kommt der Satellit {{min}} Minuten später. Nach {{days}} Tagen ist er einmal rund um die Uhr gewandert.",
+          "early": "Jeden Tag kommt der Satellit {{min}} Minuten früher, in einem Jahr macht das {{hours}} Stunden.",
+          "late": "Jeden Tag kommt der Satellit {{min}} Minuten später, in einem Jahr macht das {{hours}} Stunden.",
+          "none": "So hoch oben hält im Modell keine Neigung die Uhrzeit.",
+          "flat": "Diese Bahn liegt im Äquator. Der Satellit überquert ihn nie, darum gibt es keine Uhrzeit, die bleiben könnte."
+        }
+      },
+      "model": {
+        "intro": "Die Ortszeit ist der Winkel zur Sonne: 15° sind eine Stunde. Weil die Erde um die Sonne läuft, wandert die Sonne vor den Sternen in einem Jahr einmal herum, knapp ein Grad am Tag. Eine Bahn, die ihre Richtung zu den Sternen behält, fällt also jeden Tag um dieses Grad zurück. Soll die Uhrzeit bleiben, muss sich die Bahn mitdrehen.",
+        "turns": "So schnell dreht der Bauch der Erde die Bahn. Je näher und je flacher zum Äquator, desto schneller; gerade über die Pole gar nicht.",
+        "sides": "Das Vorzeichen zählt. Fliegt der Satellit mit der Erddrehung, dreht sich die Bahn nach Westen, also in die falsche Richtung. Erst über 90° hinaus dreht sie sich nach Osten, der Sonne nach.",
+        "sync": "Bei dieser Neigung dreht sich die Bahn so schnell, wie die Sonne wandert.",
+        "numbers": "In 600 km Höhe sind es 97.8°, in 800 km 98.6°. Höher oben wirkt der Bauch schwächer, und die Bahn muss sich weiter neigen. In 5974 km Höhe läge sie im Äquator, bei 180°. Noch höher hält in diesem Modell keine kreisrunde Bahn mehr Schritt.",
+        "slip": "So wandert die Uhrzeit des Überflugs am Äquator. Dreht sich die Bahn nicht, kommt der Satellit jeden Tag 3.9 Minuten früher, in einem Monat 2 Stunden, in einem Jahr 24.",
+        "along": "Schräg heisst auch: Unterwegs überquert der Satellit andere Meridiane. Um diesen Winkel liegt ein Ort neben dem Punkt, an dem der Satellit den Äquator überquert.",
+        "places": "Darum gilt halb elf nur am Äquator. Über dem 47. Breitengrad ist es bei passender Neigung 11:07, in der Nacht auf dem Weg nach Norden 21:53. Aber auch diese Zeiten bleiben das ganze Jahr. Jeder Breitengrad hat seine eigenen.",
+        "real": "Ein wirklicher Satellit braucht mehr als diese eine Neigung. Die Luft bremst ihn auch dort oben noch ein wenig, Mond und Sonne ziehen an ihm, und die Erde ist nicht nur am Äquator ungleichmässig. Darum haben solche Satelliten Triebwerke, mit denen sie ihre Bahn korrigieren. Sentinel-2 fliegt mit 98.62°; in diesem Modell wären es 98.54°.",
+        "gyroscope": "Warum etwas, das kreist, zur Seite ausweicht, statt zu kippen:",
+        "analemma": "Gemeint ist die Zeit einer gleichmässigen Uhr. Eine Sonnenuhr geht manchmal vor und manchmal nach:",
+        "geostation": "Ein Satellit, der nicht zur gleichen Zeit kommt, sondern gar nie weggeht:"
+      },
+      "symbols": {
+        "node": "Tempo, mit dem sich die Bahnebene um die Erdachse dreht, nach Osten positiv",
+        "J2": "Mass für den Bauch der Erde, 0.00108",
+        "R": "Radius der Erde am Äquator",
+        "a": "Radius der Bahn, von der Erdmitte aus",
+        "n": "Winkelgeschwindigkeit des Satelliten",
+        "i": "Neigung der Bahn gegen den Äquator",
+        "i_sun": "Neigung, bei der die Uhrzeit bleibt",
+        "t": "Ortszeit beim Überqueren des Äquators nach Süden",
+        "t0": "die gleiche Zeit am ersten Tag",
+        "sun": "Tempo der Sonne vor den Sternen, 0.9856° am Tag",
+        "d": "Tage seit dem Start",
+        "Delta": "Winkel zwischen den Meridianen von Ort und Überquerung, nach Osten positiv; 15° sind eine Stunde",
+        "phi": "geografische Breite des Ortes, nach Norden positiv",
+        "mu": "Anziehung der Erde: Gravitationskonstante mal Masse",
+        "h": "Höhe über dem Äquator"
+      },
+      "computed": {
+        "closed": "Hier wird keine Bahn Schritt für Schritt verfolgt. Die Formel oben gibt schon den Mittelwert über einen Umlauf: Auf einem Teil des Umlaufs dreht der Bauch die Bahn stärker, auf einem anderen gar nicht. Aus Höhe und Neigung folgt das Tempo der Bahn, daraus die Uhrzeit an jedem Tag.",
+        "lap": "Das Tempo des Satelliten folgt aus der Höhe. In 786 km Höhe dauert ein Umlauf 100.6 Minuten, das sind 14.3 Umläufe am Tag.",
+        "left_out": "Weggelassen: die Bremsung durch die Luft, die Anziehung von Mond und Sonne, die feineren Unebenheiten der Erde und Bahnen, die keine Kreise sind. Zur Probe wurde die Anziehung der abgeplatteten Erde für drei Bahnen über 15 Umläufe Schritt für Schritt gerechnet: Die Formel weicht davon weniger als ein halbes Prozent ab."
+      },
+      "sweet": {
+        "why": "Der Trick ist, die Bahn absichtlich schief zu legen. Die Erde ist am Äquator dicker, und dieser Bauch zieht den Satelliten auf jeder Seite ein wenig zum Äquator hin. Eine ruhende Scheibe würde dadurch in den Äquator kippen. Der kreisende Satellit verhält sich wie ein Kreisel: Seine Bahn behält ihre Neigung und dreht sich stattdessen langsam um die Erdachse.",
+        "tilt": "Gebraucht wird eine Drehung im Jahr, knapp ein Grad am Tag. In 786 km Höhe genügt dafür im Modell eine Bahn, die 8.5° über die Pole hinaus geneigt ist. Der Satellit braucht dafür keinen Treibstoff, das Drehen besorgt die Erde. Genau muss es aber sein: Ein Grad daneben verschiebt die Uhrzeit in einem Jahr um 2.8 Stunden.",
+        "light": "Das lohnt sich, weil so auf allen Bildern eines Ortes das Licht ähnlich einfällt; nur die Jahreszeit ändert es noch. Sentinel-2 fliegt um 10:30, weil dann die Sonne schon genügend hoch steht und oft noch wenig Wolken da sind. Andere Satelliten folgen der Dämmerung und haben fast immer Sonne auf ihren Solarzellen. Eine Raumstation in 400 km Höhe, um 51.6° geneigt, hält sich an keine Uhr: Sie kommt jeden Tag 24 Minuten früher und ist nach 60 Tagen rundherum.",
+        "earthbulge": "Woher der Bauch der Erde kommt:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunsync_i": "Neigung der Bahn gegen den Äquator",
+        "sunsync_a": "Radius der Bahn, von der Erdmitte aus",
+        "sunsync_R": "Radius der Erde am Äquator",
+        "sunsync_n": "Winkelgeschwindigkeit des Satelliten",
+        "sunsync_J2": "Mass für den Bauch der Erde, 0.00108",
+        "sunsync_mu": "Anziehung der Erde: Gravitationskonstante mal Masse",
+        "sunsync_T": "Dauer eines Umlaufs",
+        "sunsync_node": "Tempo, mit dem sich die Bahnebene um die Erdachse dreht, nach Osten positiv",
+        "sunsync_sun": "Tempo der Sonne vor den Sternen, 0.9856° am Tag",
+        "sunsync_Delta": "Winkel zwischen den Meridianen von Ort und Überquerung, nach Osten positiv; 15° sind eine Stunde",
+        "sunsync_t": "Ortszeit beim Überqueren des Äquators nach Süden"
+      },
+      "cases": {
+        "sunsync": {
+          "sentinel": {
+            "title": "Die Neigung von Sentinel-2",
+            "setting": "Höhe 786 km, Neigung 98.62°, Start um 10:30.",
+            "reads": "Copernicus gibt für den Satelliten 98.62° an. Die Formel der Seite findet zu seiner Höhe 98.54°.",
+            "why": "Prüft das Modell an einem wirklichen Satelliten. Das Modell kennt nur den Bauch der Erde, nicht ihre feineren Unebenheiten; darum sind 0.2 % erlaubt."
+          },
+          "wikipedia": {
+            "title": "Das Beispiel von Wikipedia",
+            "setting": "Höhe 822 km, also 7200 km von der Erdmitte.",
+            "reads": "Bei 7200 km Bahnradius hält eine Neigung von 98.7° die Uhrzeit.",
+            "why": "Prüft die Formel für die passende Neigung an einer fremden Rechnung."
+          },
+          "lap": {
+            "title": "Vierzehn Umläufe am Tag",
+            "setting": "Höhe 894 km, Neigung 99°.",
+            "reads": "Eine Tabelle des Jet Propulsion Laboratory gibt für 893.79 km eine Umlaufzeit von 6171.43 s an.",
+            "why": "Vom Tempo des Satelliten hängt ab, wie schnell sich die Bahn dreht. Hier wird es allein geprüft."
+          },
+          "westward": {
+            "title": "Die falsche Richtung",
+            "setting": "Höhe 800 km, Neigung 56°.",
+            "reads": "Wikipedia, «Nodal precession»: Die Bahn dreht sich um 3.683° am Tag nach Westen.",
+            "why": "Prüft Tempo und Vorzeichen bei einer Bahn, die mit der Erde fliegt. Die Quelle rundet unterwegs."
+          },
+          "limit": {
+            "title": "Weiter oben geht es nicht",
+            "setting": "Höhe 5974 km, Neigung 179°.",
+            "reads": "Ab 12 352 km von der Erdmitte hält keine kreisrunde Bahn mehr die Uhrzeit.",
+            "why": "Prüft das Ende der Kurve, wo selbst die günstigste Neigung nicht mehr reicht."
+          },
+          "latitude": {
+            "title": "Die Uhrzeit über dem 47. Breitengrad",
+            "setting": "Höhe 786 km, Neigung 98.62°, Start um 10:30, Breitengrad 47.",
+            "reads": "Auf dem Weg nach Süden ist es dort 11.12 h, also 11:07.",
+            "why": "Die Seite verfolgt den Satelliten auf seinem Kreis. Hier kommt das Dreieck auf der Kugel zum gleichen Ergebnis.",
+            "step": "Bahn, Äquator und Meridian des Ortes bilden ein rechtwinkliges Dreieck auf der Kugel. Mit tan a = tan A · sin b, a = 47° und A = 180° − 98.62° = 81.38° ist sin b = 0.1626 und b = 9.36°. Durch 15° je Stunde sind das 0.62 h nach halb elf."
+          }
+        }
+      }
+    }
+  }
+}

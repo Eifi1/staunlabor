@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "starcolour": {
+      "at": {
+        "sky": "Some stars shine reddish, others white or bluish. Orion has both colours side by side: Betelgeuse and Rigel. On a tap, red stands for hot and blue for cold. With stars it is the other way round.",
+        "turn": "You heat a star or cool it, make it large or small. As you do, you see its colour, its light and its place among ten real stars."
+      },
+      "view_star": "A star in its colour, beside it its light by wavelength with the two filters B and V",
+      "view_map": "Ten real stars and your star, arranged by temperature and luminosity",
+      "view_trick": "The measured colour index of ten stars over the temperature, with the formula’s line",
+      "view": {
+        "light": "Luminosity (Sun = 1)",
+        "index": "Colour index B − V",
+        "hot": "hot",
+        "cool": "cool"
+      },
+      "stars": {
+        "sirius_b": "Sirius B",
+        "bellatrix": "Bellatrix",
+        "rigel": "Rigel",
+        "sirius": "Sirius",
+        "procyon": "Procyon",
+        "sun": "Sun",
+        "arcturus": "Arcturus",
+        "aldebaran": "Aldebaran",
+        "betelgeuse": "Betelgeuse",
+        "proxima": "Proxima",
+        "own": "Your star"
+      },
+      "words": {
+        "deep": "deep bluish white",
+        "bluish": "bluish white",
+        "white": "white",
+        "yellowish": "yellowish white",
+        "orange": "pale yellowish orange",
+        "red": "orange-red"
+      },
+      "play": {
+        "title": "Heat a star and let it grow",
+        "hint": "Choose a real star or set one of your own. How can a cool star be brighter than a hot one?",
+        "star": "Star",
+        "temperature": "Temperature of the star",
+        "temperature_hint": "At the surface, in kelvins: degrees Celsius plus 273.",
+        "radius": "Radius of the star",
+        "radius_hint": "In solar radii R☉: at 1 the star is as large as the Sun.",
+        "caption": "Left, the star’s colour in the model, not its size. Right, its visible light by wavelength, the highest point always drawn equally high. B and V: the mean wavelengths of the two filters.",
+        "map_caption": "Dots: ten stars, temperature and luminosity as in Wikipedia. Ring: your star, calculated. Dashed: stars of equal size, with 0.01, 1 and 100 solar radii. Each step of the scale is a factor of a thousand.",
+        "index_tile": "Colour index B − V, calculated",
+        "blue_tile": "Blue to green-yellow, calculated, Sun = 1",
+        "surface_tile": "Light of one square metre, Sun = 1",
+        "light_tile": "Light of the whole star, Sun = 1",
+        "peak_tile": "Strongest light at",
+        "status": {
+          "star": "{{name}}: {{kelvin}} K, {{word}}.",
+          "sun": "It is the yardstick here: everything else is compared with it.",
+          "hotter": "Hotter than the Sun, so with more blue in its light.",
+          "cooler": "Cooler than the Sun, so with less blue in its light.",
+          "same": "As hot as the Sun, so of the same colour.",
+          "large": "Even so, the whole star shines {{times}} times as strongly as the Sun: it is large enough.",
+          "small": "Even so, the whole star shines only {{times}} times as strongly as the Sun: it is too small.",
+          "plain": "The whole star shines {{times}} times as strongly as the Sun.",
+          "alike": "The whole star shines about as strongly as the Sun."
+        },
+        "index_measured": "measured: {{index}}"
+      },
+      "model": {
+        "intro": "What glows sends out light of many colours at once. The hotter it is, the more it sends, and blue grows faster than red. A cool star therefore looks orange-red, one of 6000 to 7000 K white, a hot one bluish. It never becomes a pure blue: red and green are always there too.",
+        "index_intro": "The colour is turned into a number. One measures a star through a blue filter, B, and through a green-yellow filter, V. Brightness is given in magnitudes, and a smaller magnitude means brighter. The difference between the two is the colour index.",
+        "index": "The more blue there is for the green-yellow, the smaller the index. The constant C is chosen so that the star Vega has about 0.",
+        "thermometer_intro": "In the model the star is a black body: it shines only because it is hot, and nothing takes any of its light away. Then the index alone gives away the temperature.",
+        "thermometer": "Ballesteros’ formula: a small index means hot. For the Sun, with 0.656, it gives 5757 K instead of 5772 K.",
+        "light_intro": "How much light a star sends also depends on its size. At twice the temperature every square metre sends sixteen times as much. But a large star has many more square metres.",
+        "light": "The light of the whole star compared with the Sun. One square metre of Betelgeuse sends only 0.18 times as much. With 640 solar radii, the whole star in the model still comes to some 75,000 Suns."
+      },
+      "computed": {
+        "intro": "From the temperature the page works out the black body’s light at 81 wavelengths, weights it with the sensitivity of the eye and mixes the screen’s colour from that. It finds the index with the formula above, solved for c.",
+        "inverse": "The solution of a quadratic equation. 1.054 is the product of 1.7 and 0.62, 2.32 their sum and 1.16 half the sum.",
+        "data": "Temperature, radius, luminosity and colour index of the ten stars come from their articles in the English Wikipedia, read on 26 December 2026. Betelgeuse varies; the lower values for its radius and luminosity stand here.",
+        "left_out": "Real stars are not black bodies: dark lines take light away, and dust on the way makes it redder. How bright a star looks from here also depends on its distance, which this page leaves out. And a screen shows the colours only roughly."
+      },
+      "sweet": {
+        "answer": "Because their surfaces are not equally hot. A reddish glow is the coolest one can see. It takes far more heat for much blue to join in. That is why the bluish stars are the hot ones.",
+        "tap": "On a tap, red and blue are only signs, for water does not glow. With a star the colour is the light itself, and one can read the temperature from it as from a thermometer.",
+        "caption": "Line: black bodies by the formula. Dots: measured stars. Further up means redder, further left hotter.",
+        "fit": "From Sirius to Aldebaran the formula gives the temperature of all five stars to within 3%. At the ends it fails. In hot stars the colour hardly changes any more: by its index Bellatrix would have 13,800 K, but 22,000 K are measured. Betelgeuse would come out some 450 K too cool.",
+        "size": "But the colour does not tell how much light a star sends. Sirius B is hotter than Bellatrix and yet sends only about a fortieth of the Sun’s light: its radius is less than a hundredth of the Sun’s. Proxima is reddish like Betelgeuse but small, and cannot be seen with the naked eye."
+      },
+      "links": {
+        "glow": "Why glowing things never look green:",
+        "starspectrum": "What the dark lines in a star’s light give away:",
+        "starlife": "Why hot stars do not live long:",
+        "parallax": "How one measures the distance to a star:"
+      },
+      "symbols": {
+        "c": "the colour index: small for bluish stars, large for reddish ones",
+        "BV": "the magnitudes through the blue and the green-yellow filter",
+        "F": "the light that passes the blue and the green-yellow filter",
+        "C": "a constant that sets the zero of the scale",
+        "T": "the temperature at the star’s surface",
+        "L": "the luminosity: all the light of the star and of the Sun in one second",
+        "R": "the radius of the star and of the Sun",
+        "Tsun": "the temperature at the Sun’s surface, 5772 K",
+        "h": "an abbreviation",
+        "u": "the temperature in units of 4600 K"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcolour": {
+          "thermometer": {
+            "title": "The Sun by its colour: 5772 K",
+            "setting": "The Sun: 5772 K, 1 solar radius.",
+            "reads": "The temperature the formula makes of the measured colour index 0.656.",
+            "why": "Checks the page’s thermometer on the star one knows best. The measured index is good to 0.005, which is some 18 K."
+          },
+          "index": {
+            "title": "Procyon’s colour index: 0.42",
+            "setting": "Procyon: 6582 K, 2.043 solar radii.",
+            "reads": "The colour index the formula makes of the temperature.",
+            "why": "Checks the formula solved for the index. The page finds 0.46: Procyon is not a black body, so 10% are allowed."
+          },
+          "sirius": {
+            "title": "Sirius shines like 24.74 Suns",
+            "setting": "Sirius: 9845 K, 1.7144 solar radii.",
+            "reads": "The luminosity of the whole star, Sun = 1.",
+            "why": "Checks the page’s sums and units, not nature: a star’s temperature is defined by this very formula, so the source’s three numbers must fit together. Their own uncertainty is allowed."
+          },
+          "dwarf": {
+            "title": "Sirius B: hot and yet faint",
+            "setting": "Sirius B: 25,369 K, 0.008098 solar radii.",
+            "reads": "The luminosity of the whole star, Sun = 1.",
+            "why": "The same sum for a very small, very hot star. Here too the three numbers fit together from the outset. The source’s own uncertainty is allowed."
+          },
+          "wien": {
+            "title": "Betelgeuse’s strongest light: 767 nm",
+            "setting": "Betelgeuse: 3779 K, 640 solar radii.",
+            "reads": "The wavelength at which the black body shines most strongly.",
+            "why": "Checks the curve against Wien’s law. The strongest light lies beyond the visible red."
+          },
+          "surface": {
+            "title": "One square metre of Betelgeuse: 0.18 of the Sun",
+            "setting": "Betelgeuse: 3779 K, 640 solar radii.",
+            "reads": "What one square metre of the star sends, Sun = 1.",
+            "why": "Checks that a cool star gives little light for its area.",
+            "step": "In the law for the whole star the area drops out when one compares a square metre with a square metre. What is left is the ratio of the temperatures to the fourth power."
+          }
+        }
+      },
+      "symbols": {
+        "starcolour_c": "the colour index: small for bluish stars, large for reddish ones",
+        "starcolour_T": "the temperature at the star’s surface",
+        "starcolour_L": "the luminosity: all the light of the star and of the Sun in one second",
+        "starcolour_R": "the radius of the star and of the Sun",
+        "starcolour_Tsun": "the temperature at the Sun’s surface, 5772 K",
+        "starcolour_lambda": "the wavelength of the strongest light",
+        "starcolour_b": "Wien’s constant, rounded",
+        "starcolour_M": "what one square metre of the star and of the Sun sends"
+      }
+    }
+  }
+}

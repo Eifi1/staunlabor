@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "soliton": {
+      "at": {
+        "russell": "En août 1834, sur l’Union Canal près d’Édimbourg, John Scott Russell observait un bateau tiré par deux chevaux. Le bateau s’arrêta soudain, l’eau non : une bosse lisse quitta la proue et continua seule, longue d’environ 9 m et haute de 30 à 46 cm. Russell la suivit à cheval sur un ou deux milles.",
+        "ride": "Ici, la vague court à l’écran et vous chevauchez à côté. Laissez-la courir seule, ou envoyez une haute à la poursuite d’une basse."
+      },
+      "view_two": "Deux bosses d’eau dans le canal, une haute et une basse",
+      "view_alone": "Une seule bosse d’eau dans le canal",
+      "view_spread": "Une bosse d’eau qui ne fait que s’étaler",
+      "view_steep": "Une bosse d’eau qui ne fait que se raidir",
+      "view_rows": "La même course en 13 images, l’une sous l’autre",
+      "view_heights": "Trois vagues de hauteurs différentes après 20 secondes",
+      "play": {
+        "title": "À cheval à côté de la vague",
+        "hint": "Choisissez ce qui court, et modifiez le canal et les hauteurs. Chaque changement relance la course du début.",
+        "kind": "Ce qui court",
+        "kinds": {
+          "two": "Deux vagues",
+          "alone": "Une vague",
+          "spread": "Étalement seul",
+          "steep": "Raidissement seul"
+        },
+        "to_meeting": "À la rencontre",
+        "height": "Hauteur de la vague haute",
+        "height_one": "Hauteur de la vague",
+        "height_hint": "La vague de Russell était haute d’un pied à un pied et demi, soit 30 à 46 cm.",
+        "share": "Hauteur de la basse, en comparaison",
+        "share_hint": "À l’instant de la rencontre, il y a une seule crête en dessous d’un tiers, et deux au-dessus. À partir d’environ 40 %, il y en a deux tout le temps.",
+        "depth": "Profondeur du canal",
+        "depth_hint": "Russell ne dit pas ici quelle était la profondeur de son canal. Avec 1,2 m, une vague de 40 cm court aussi vite que la sienne.",
+        "caption": "Vous chevauchez à côté : la vague avance même quand elle semble rester sur place. Les hauteurs sont fortement exagérées ; le fond du canal est bien en dessous du bord de l’image. Le temps passe plus vite ou plus lentement qu’en réalité.",
+        "dashed": "En tirets : la vague où les deux effets agissent ensemble.",
+        "clock": "après {{t}}, à {{d}}",
+        "wave_tile": "Vague solitaire de {{h}} cm",
+        "length_note": "longue de {{m}} m à mi-hauteur",
+        "time_tile": "Durée de la course",
+        "ride_tile": "Longueur de la course",
+        "status": {
+          "one_crest": "La vague haute gagne {{gain}} m chaque seconde. À la rencontre, l’eau atteint {{meet}} cm, et non {{sum}} cm. Ensuite, toutes deux sont aussi hautes qu’avant, la haute {{jump}} m plus en avant et la basse {{back}} m plus en arrière que sans la rencontre.",
+          "two_crests": "La vague haute gagne {{gain}} m chaque seconde. À l’instant de la rencontre, il y a deux crêtes, et juste entre elles l’eau atteint {{meet}} cm. Ensuite, toutes deux sont aussi hautes qu’avant, la haute {{jump}} m plus en avant et la basse {{back}} m plus en arrière que sans la rencontre.",
+          "alone": "Dans ce modèle sans frottement, la vague est après {{d}} exactement aussi haute et aussi longue qu’au départ : {{h}} cm de haut, à {{v}} km/h.",
+          "spread": "Sans le raidissement, la bosse s’étale : après {{t}}, elle est encore haute de {{h}} cm au lieu de {{h0}} cm, et de petites vagues la suivent.",
+          "steep": "Sans l’étalement, le front se raidit de plus en plus : après {{t}} et {{d}}, il est vertical. Le modèle ne va pas plus loin."
+        }
+      },
+      "chart": {
+        "caption": "La même course à 13 instants, de haut en bas. En couleur, l’instant le plus proche de l’image du dessus.",
+        "paths": "En tirets : le chemin que suivrait chaque crête sans la rencontre. Ensuite, les crêtes sont à côté."
+      },
+      "model": {
+        "answer": "Oui, dans ce modèle : une bosse seule, de la bonne forme, court aussi loin que va le canal, sans devenir ni plus basse ni plus longue. Dans l’eau réelle, le frottement l’use. La vague de Russell perdit peu à peu de la hauteur, et après un ou deux milles il la perdit dans les méandres du canal.",
+        "two_effects": "Deux effets tirent sur chaque bosse d’eau. L’eau haute court plus vite que la basse : la crête rattrape le pied devant elle, et le front se raidit. Et toute bosse se compose de vagues longues et courtes. Les courtes sont plus lentes et restent en arrière : la bosse s’étale. Ce sont exactement ces deux effets que contient l’équation de Korteweg et de Vries, de 1895 :",
+        "kdv": "Le troisième terme raidit la bosse, le quatrième l’étale. Les deux premiers seuls laisseraient courir n’importe quelle forme à la vitesse c₀.",
+        "shape": "Avec cette forme, les deux effets se compensent partout. La hauteur fixe la largeur Δ : plus la vague est haute, plus elle est étroite.",
+        "speed": "Plus la vague est haute, plus elle court vite. Pour une profondeur de 1,2 m et une hauteur de 40 cm, ce sont 4,0 m/s ou 14,4 km/h. Russell l’estimait à huit ou neuf milles à l’heure, 13 à 14 km/h. La profondeur est choisie ici pour que cela concorde.",
+        "meeting": "C’est pourquoi une vague haute rattrape une basse. Les vagues basses ordinaires se traversent, et leurs hauteurs s’additionnent. Pas ici : quand 40 cm rencontrent 12 cm, l’eau n’atteint que 28 cm, la différence au lieu de la somme. Puis elles se séparent, chacune avec sa hauteur et sa forme d’avant. Il ne reste qu’un décalage :",
+        "shift": "Ensuite, la vague haute est de δ₁ plus en avant et la basse de δ₂ plus en arrière que dans une course sans rencontre. Ici, ce sont 3,0 m et 5,4 m.",
+        "real": "Dans l’eau réelle, ce n’est vrai qu’à peu près : deux vagues de ce genre sortent de la rencontre avec une hauteur légèrement changée, et quelques rides restent derrière.",
+        "fpu": "Le nom de soliton date de 1965. Norman Zabusky et Martin Kruskal trouvèrent de telles ondes par le calcul, sur la piste d’une énigme posée par une chaîne de masses et de ressorts. Cette énigme est montrée par",
+        "tsunami": "Une vague si longue que l’étalement ne compte presque pas est montrée par"
+      },
+      "computed": {
+        "exact": "Rien n’est calculé ici pas à pas. Pour deux vagues, l’équation a une solution exacte, écrite à partir du lieu et de l’instant de la rencontre :",
+        "pair": "Longtemps avant et longtemps après la rencontre, il en reste deux vagues séparées de la forme ci-dessus.",
+        "spread_intro": "« Étalement seul » omet le troisième terme de l’équation. Chaque longueur d’onde court alors pour elle-même, et la bosse est à tout instant leur somme :",
+        "spread": "La somme porte sur 400 ondes. Après 67 secondes, il reste 17 cm sur 40 cm.",
+        "steep": "« Raidissement seul » omet le quatrième terme. Chaque hauteur court alors à sa propre vitesse, c₀·(1 + 3η/2h). Après 1,8 seconde déjà, le front de la vague de 40 cm est vertical.",
+        "left_out": "Le frottement, les rives et les courbes du canal sont laissés de côté. L’équation vaut pour des vagues basses par rapport à la profondeur, et longues. Les vagues très hautes déferlent, ce qu’elle ignore. La règle de Russell lui-même pour la vitesse diffère d’un pour cent à 40 cm sur 1,2 m."
+      },
+      "sweet": {
+        "trick": "La vague tient parce que deux effets se compensent. Seul, le raidissement la ferait basculer ; seul, l’étalement la ferait disparaître. Lequel est le plus fort dépend de la largeur : si une bosse est trop large pour sa hauteur, le raidissement domine. Si elle est trop étroite, c’est l’étalement. Entre les deux se trouve la seule largeur où aucun ne l’emporte.",
+        "heights": "Ainsi, à chaque hauteur correspondent exactement une largeur et une vitesse. Une vague de 40 cm est longue de 4,2 m à mi-hauteur et court à 14,4 km/h ; une vague de 10 cm est deux fois plus longue et court à 12,9 km/h.",
+        "caption": "Trois vagues dans le canal profond de 1,2 m, 20 secondes après un départ commun : hauteur, vitesse, longueur à mi-hauteur. La ligne en tirets court à c₀, la vitesse des vagues longues et très basses, 12,4 km/h."
+      },
+      "symbols": {
+        "eta": "hauteur de l’eau au-dessus du niveau au repos",
+        "x": "position le long du canal",
+        "t": "temps",
+        "c0": "vitesse des vagues longues et très basses, √(g·h)",
+        "h": "profondeur du canal",
+        "H": "hauteur de la vague",
+        "D": "largeur : de la crête jusqu’à l’endroit où il reste 42 % de la hauteur",
+        "c": "vitesse de la vague",
+        "D1": "largeur de la vague haute",
+        "D2": "largeur de la vague basse",
+        "d1": "avance de la vague haute après la rencontre",
+        "d2": "retard de la vague basse après la rencontre",
+        "s": "somme des largeurs sur leur différence",
+        "theta": "distance à l’endroit où seraient la vague haute (1) et la basse (2) si elles se rencontraient sans décalage, en leurs largeurs",
+        "q": "numérote les ondes : un grand q est une onde courte",
+        "Y": "distance à un point qui court à c₀, en largeurs de la vague",
+        "T": "temps, compté en Δ³ sur c₀h²/6"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "soliton_x": "position le long du canal",
+        "soliton_c0": "vitesse des vagues longues et très basses, √(g·h)",
+        "soliton_h": "profondeur du canal",
+        "soliton_H": "hauteur de la vague",
+        "soliton_D": "largeur : de la crête jusqu’à l’endroit où il reste 42 % de la hauteur",
+        "soliton_c": "vitesse de la vague",
+        "soliton_D1": "largeur de la vague haute",
+        "soliton_D2": "largeur de la vague basse",
+        "soliton_d1": "avance de la vague haute après la rencontre",
+        "soliton_g": "accélération de la pesanteur, 9,81",
+        "soliton_L": "longueur à mi-hauteur",
+        "soliton_bend": "courbure de la surface à la crête",
+        "soliton_eta": "hauteur de l’eau à l’endroit de la rencontre",
+        "soliton_F": "déterminant de la solution pour deux vagues, avec ses dérivées par rapport à x",
+        "soliton_tb": "temps jusqu’à ce que le front soit vertical",
+        "soliton_f": "de combien l’eau en x court d’abord plus vite que c₀"
+      },
+      "cases": {
+        "soliton": {
+          "russell": {
+            "title": "La règle de Russell lui-même",
+            "setting": "Une vague haute de 40 cm dans le canal profond de 1,2 m.",
+            "reads": "D’après la règle de Russell, la vague court à √(g·(h + H)), soit 3,96 m/s.",
+            "why": "Vérifie la vitesse à l’aide d’une règle issue d’expériences, non de l’équation. Les deux ne coïncident exactement que pour des vagues basses. Ici, un pour cent les sépare ; 1,2 pour cent est admis."
+          },
+          "length": {
+            "title": "Aussi longue que le veut l’équation",
+            "setting": "Une vague haute de 40 cm dans le canal profond de 1,2 m.",
+            "reads": "La largeur Δ est de 2,4 m, la vague est longue de 4,23 m à mi-hauteur.",
+            "why": "Vérifie que la hauteur et la profondeur fixent ensemble la longueur."
+          },
+          "balance": {
+            "title": "L’équilibre à la crête",
+            "setting": "Une vague haute de 40 cm dans le canal profond de 1,2 m.",
+            "reads": "De l’équation, lue à la crête, résulte une vitesse de 4,003 m/s.",
+            "why": "Vérifie la vitesse à l’aide de l’équation elle-même : le raidissement accélère la crête, l’étalement la freine.",
+            "step": "Pour une forme qui court à c, l’équation peut être sommée une fois le long de x : (c₀ − c)·η + (3c₀/4h)·η² + (c₀h²/6)·η″ = 0. À la crête, η = H et η″ = −2H/Δ². En isolant c, on obtient la formule."
+          },
+          "meeting": {
+            "title": "Différence au lieu de somme",
+            "setting": "Deux vagues, hautes de 40 cm et 12 cm, dans le canal profond de 1,2 m.",
+            "reads": "La solution pour deux vagues donne 0,28 m à l’endroit de la rencontre, et non 0,52 m.",
+            "why": "Vérifie la solution dessinée, à son instant le plus délicat, à l’aide d’une autre écriture de la même solution.",
+            "step": "Wikipédia écrit la solution sous forme de déterminant. Pour deux vagues qui se rencontrent en x = 0, c’est F = 1 + s·e^(−2x/Δ₁) + s·e^(−2x/Δ₂) + e^(−2x/Δ₁ − 2x/Δ₂) avec s = (Δ₂ + Δ₁)/(Δ₂ − Δ₁). Dérivée deux fois par rapport à x et convertie en mètres, il reste la différence des hauteurs."
+          },
+          "jump": {
+            "title": "Le saut en avant",
+            "setting": "Deux vagues, hautes de 40 cm et 12 cm, dans le canal profond de 1,2 m.",
+            "reads": "Après la rencontre, la vague haute est 2,95 m plus en avant que sans elle.",
+            "why": "Vérifie la seule chose qui reste de la rencontre.",
+            "step": "La source calcule sans unités, avec η₁ et η₂. En mètres, ce sont 1/Δ₁ et 1/Δ₂, ici avec 2,4 m et 4,38 m. En remplaçant, on obtient la formule."
+          },
+          "breaking": {
+            "title": "Quand le front devient vertical",
+            "setting": "Raidissement seul, 40 cm de haut, dans le canal profond de 1,2 m.",
+            "reads": "Le front est vertical après 1,82 seconde.",
+            "why": "Vérifie à quelle vitesse le raidissement seul détruirait la vague.",
+            "step": "Sans le quatrième terme, (3c₀/2h)·η est une grandeur u qui obéit à l’équation de Burgers sans viscosité, vue d’un point qui court à c₀. Son temps jusqu’au front vertical est −1 sur la pente descendante la plus forte. On la cherche en 20 000 endroits de la vague."
+          }
+        }
+      }
+    }
+  }
+}

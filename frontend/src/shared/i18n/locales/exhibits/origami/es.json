@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "origami": {
+      "at": {
+        "map": "Un mapa de tamaño A3 está plegado en un paquete pequeño. Unos pliegues van rectos de lado a lado; los otros los cruzan en zigzag.",
+        "play": "Tire de dos esquinas opuestas y el mapa entero se abre. Luego ponga los pliegues transversales en ángulo recto, como en un mapa corriente, y compare."
+      },
+      "view_sheet": "El mapa plegado en el espacio, dos esquinas con flechas; a trazos, el mapa abierto",
+      "view_packet": "El paquete cerrado visto de frente, delante del mapa abierto",
+      "view_chart": "Parte abierta del largo frente a la parte abierta del ancho, para tres ángulos de los pliegues",
+      "play": {
+        "title": "Abra el mapa de un tirón",
+        "hint": "Abra el mapa y vuelva a cerrarlo. Ponga después los pliegues transversales en ángulo recto e inténtelo otra vez.",
+        "open": "Abrir",
+        "close": "Plegar",
+        "stop": "Parar",
+        "caption": "A trazos, el mapa abierto a la misma escala. Sus bordes cortos siguen aquí el zigzag de los pliegues.",
+        "packet_caption": "Plegado del todo, de frente. Los pliegues oblicuos desplazan cada columna un poco respecto a la anterior; los rectos, no.",
+        "kind": "Pliegues transversales",
+        "slanted": "Oblicuos",
+        "right": "En ángulo recto",
+        "pull": "Abierto",
+        "pull_hint": "Cero es del todo plegado; 100, del todo plano. Mide la media de los ángulos en las dos clases de pliegues.",
+        "slant": "Ángulo de los pliegues",
+        "slant_hint": "El ángulo entre los pliegues rectos y el zigzag. A 90 grados el zigzag se vuelve una recta.",
+        "columns": "Columnas",
+        "columns_hint": "Paneles a lo largo del mapa, separados por los pliegues transversales.",
+        "strips": "Franjas",
+        "strips_hint": "Paneles a lo ancho del mapa, separados por los pliegues rectos.",
+        "sheet": "Grosor de la hoja",
+        "sheet_hint": "Solo cuenta para la altura de la pila. El plegado se calcula sin grosor.",
+        "strip_angle": "Ángulo en los pliegues rectos",
+        "column_angle": "Ángulo en los transversales",
+        "smaller": "Superficie: mapa y paquete",
+        "layers": "Paneles en la pila",
+        "stack": "Pila, como máximo",
+        "status": {
+          "closed": "Plegado: un paquete de {{long}} × {{high}} mm.",
+          "open": "Abierto: todo el mapa queda plano.",
+          "both": "Ambos se abren de un tirón: el ancho al {{width}} %, el largo al {{length}} %.",
+          "first": "Primero el ancho: está abierto al {{width}} %. El largo sigue cerrado.",
+          "between": "El ancho está abierto; el largo, aún del todo cerrado. Ahora hace falta un segundo tirón.",
+          "second": "Después el largo, con el segundo tirón: está abierto al {{length}} %."
+        }
+      },
+      "scene": {
+        "size": "{{long}} mm de largo, {{wide}} mm de ancho, {{high}} mm de alto",
+        "open": "Mapa abierto",
+        "packet": "Paquete: {{long}} × {{high}} mm"
+      },
+      "chart": {
+        "length": "Largo abierto (%)",
+        "width": "Ancho abierto (%)"
+      },
+      "model": {
+        "intro": "Cada panel del mapa es un paralelogramo que se mantiene plano; solo los pliegues son bisagras. En cada esquina interior se juntan cuatro pliegues. Si los transversales son oblicuos, ninguno puede moverse solo: el ángulo en los pliegues rectos fija el de los transversales.",
+        "link": "Al abrirse un pliegue, se abre también el otro. Los dos están del todo cerrados a la vez y del todo planos a la vez.",
+        "right": "A 90 grados el coseno es cero. Entonces los pliegues transversales siguen cerrados mientras los rectos no estén del todo planos. Solo después se pueden abrir, con un movimiento propio. Así es el mapa corriente.",
+        "shares": "Del ángulo en los pliegues rectos se sigue hasta dónde llega todavía un panel: a lo ancho y a lo largo, cada vez como parte de su lado.",
+        "widening": "Quien tira a lo largo ensancha también el mapa, en vez de estrecharlo como una goma. El número dice cuántos por ciento cuando el largo crece un uno por ciento.",
+        "widening_now": "Con su ajuste, un uno por ciento más de largo da un {{share}} por ciento más de ancho. El borde en zigzag no se cuenta.",
+        "widening_none": "Con su ajuste este número no tiene valor: el mapa está del todo cerrado o sus pliegues están en ángulo recto.",
+        "packet": "Del todo cerrado, cada columna queda un poco desplazada sobre la anterior. En total es el largo del mapa por el coseno, sin importar en cuántas columnas se divida.",
+        "cost": "A 84 grados son 44 mm. El paquete mide 104 por 60 mm y el mapa es 20 veces mayor que el paquete. Plegado en ángulo recto serían 59 por 60 mm, y 35 veces."
+      },
+      "computed": {
+        "intro": "Nada se calcula paso a paso: un solo número, el tirón, fija toda la forma. Esta página toma para ello la media de los dos ángulos, como parte de 180 grados. De ahí salen enseguida los dos.",
+        "pull": "De la semisuma de los ángulos sale su semidiferencia. Vale también a 90 grados, donde las fórmulas de las partes fallan en cuanto los pliegues rectos están planos.",
+        "rigid": "Las fórmulas de las longitudes son de Wei y otros. Valen para paneles rígidos con bisagras sin rozamiento. Un mapa real se dobla, sus pliegues hacen de muelle y el papel permite más que este modelo.",
+        "left_out": "No se tienen en cuenta el grosor al plegar, la fuerza del tirón ni los bordes rectos de un mapa real. En ángulo recto esta página abre todas las franjas a la vez; en realidad, cada pliegue recto podría moverse por su cuenta."
+      },
+      "sweet": {
+        "answer": "Se ponen oblicuos los pliegues transversales. Entonces todos los pliegues dependen unos de otros, y un tirón por dos extremos lo abre todo. Bastan unos pocos grados de desviación del ángulo recto.",
+        "caption": "Cada línea es el camino de cerrado (abajo a la izquierda) a abierto (arriba a la derecha). A 90 grados dobla la esquina: primero el ancho, luego el largo. El punto es su mapa; la línea fina, su camino.",
+        "cost": "El ángulo oblicuo tiene su precio: el paquete se alarga. Un mapa de 15 por 15 paneles es solo 70 veces mayor que su paquete a 84 grados, 129 veces a 88 y 225 en ángulo recto. Cuanto más fino se pliega, más cerca de 90 grados debe estar el ángulo. Pero sin llegar.",
+        "history": "Koryo Miura y Masamori Sakamaki estudiaban cómo empaquetar cosas grandes y planas para el espacio y mostraron el pliegue en un mapa. New Scientist lo contó en 1980 e indicó unos 84 grados para el mapa. En 1995 se lanzó el satélite japonés Space Flyer Unit con una membrana triangular plegada así.",
+        "lightsail": "Qué impulsa una vela en el espacio lo muestra otra pieza:"
+      },
+      "symbols": {
+        "alpha": "el ángulo entre un pliegue recto y el zigzag",
+        "theta": "el ángulo entre dos paneles en un pliegue recto",
+        "beta": "el ángulo entre dos paneles en un pliegue transversal",
+        "xi": "cuánto llega un panel a lo ancho, como parte de su lado oblicuo",
+        "zeta": "cuánto llega un panel a lo largo, como parte de su lado",
+        "b": "el lado de un panel en el zigzag",
+        "q": "aumento del ancho por cada uno por ciento de largo, en por ciento",
+        "L": "el largo del mapa abierto a lo largo de los pliegues rectos",
+        "l": "el largo del paquete cerrado"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "origami_alpha": "el ángulo entre un pliegue recto y el zigzag",
+        "origami_theta": "el ángulo entre dos paneles en un pliegue recto",
+        "origami_beta": "el ángulo entre dos paneles en un pliegue transversal",
+        "origami_xi": "cuánto llega un panel a lo ancho, como parte de su lado oblicuo",
+        "origami_zeta": "cuánto llega un panel a lo largo, como parte de su lado",
+        "origami_b": "el lado de un panel en el zigzag",
+        "origami_q": "aumento del ancho por cada uno por ciento de largo, en por ciento",
+        "origami_L": "el largo del mapa abierto a lo largo de los pliegues rectos",
+        "origami_a": "el lado de un panel en un pliegue recto",
+        "origami_h": "la altura del mapa sobre la mesa",
+        "origami_W": "el ancho del mapa abierto",
+        "origami_n": "cuántas veces mayor que su paquete es el mapa"
+      },
+      "cases": {
+        "origami": {
+          "angle": {
+            "setting": "Pliegues a 60 grados, 7 columnas y 5 franjas, abierto a medias.",
+            "title": "A medias: 109,5 grados",
+            "reads": "El ángulo en los pliegues rectos.",
+            "why": "Comprueba que las dos clases de pliegues se mueven juntas.",
+            "step": "De la primera y la segunda fórmula de la fuente se sigue que la tangente de un semiángulo es la del otro por el coseno de la oblicuidad. Abierto a medias significa aquí que los semiángulos suman 90 grados. Entonces el producto de sus tangentes es uno. A 60 grados el coseno es un medio, así que la tangente en los pliegues rectos es la raíz de 2."
+          },
+          "length": {
+            "setting": "Pliegues a 60 grados, 7 columnas y 5 franjas, abierto a medias.",
+            "title": "A medias: 0,707 del largo",
+            "reads": "La parte abierta del largo.",
+            "why": "Comprueba el largo con la fórmula de la fuente, que solo usa el ángulo en los pliegues rectos."
+          },
+          "height": {
+            "setting": "Pliegues a 60 grados, 7 columnas y 5 franjas, abierto a medias.",
+            "title": "A medias: 42,4 mm de alto",
+            "reads": "La altura del mapa plegado.",
+            "why": "Comprueba que los paneles conservan su tamaño: lo que falta de largo está en la altura."
+          },
+          "widening": {
+            "setting": "Pliegues a 60 grados, 7 columnas y 5 franjas, abierto a medias.",
+            "title": "A medias: uno por ciento por uno por ciento",
+            "reads": "Aumento del ancho por cada uno por ciento de largo.",
+            "why": "Comprueba que el mapa se ensancha al tirar y no se estrecha. La fuente llama coeficiente de Poisson al mismo número con signo contrario."
+          },
+          "closed": {
+            "setting": "Pliegues a 84 grados, 7 columnas y 5 franjas, del todo plegado.",
+            "title": "Del todo cerrado: aún 0,105 del largo",
+            "reads": "La parte abierta del largo.",
+            "why": "Comprueba el final del movimiento: los pliegues oblicuos no se pueden plegar del todo sobre una sola columna."
+          },
+          "smaller": {
+            "setting": "Pliegues a 84 grados, 7 columnas y 5 franjas, del todo plegado.",
+            "title": "Del todo cerrado: 20 a 1",
+            "reads": "La superficie del mapa dividida por la del paquete.",
+            "why": "Comprueba cuánto espacio cuesta el plegado oblicuo. En ángulo recto serían exactamente 35.",
+            "step": "Cerrado, cada columna avanza, según la fuente, su lado por el coseno. Siete columnas dan 43,9 mm, y se añade un lado oblicuo de 59,7 mm. De alto, el paquete mide un lado por el seno, 59,7 mm. La superficie del mapa, 420 por 297 mm, se divide por este rectángulo."
+          }
+        }
+      }
+    }
+  }
+}

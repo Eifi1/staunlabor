@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "hammernail": {
+      "at": {
+        "nails": "Három egyforma szög áll ugyanazon a fán. Az elsőt kalapács veri be. A másodikat a kéz pontosan akkora erővel nyomja, amekkorával a kalapácsot lendíti. A harmadikra egy 75 kg-os ember nehezedik teljes súlyával.",
+        "you": "Üssön, és hasonlítsa össze, milyen mélyre jut a három szög. A kéz erejét, a lendítés hosszát és a kalapács tömegét Ön állítja be."
+      },
+      "view_scene": "Három szög a fában: egy a kalapács, egy a kéz, egy egy ember súlya alatt",
+      "view_chart": "A fa ereje a szög mélysége szerint, alatta minden ütés munkája területként",
+      "view_trick": "Két majdnem egyenlő területű téglalap: kis erő hosszú úton, nagy erő rövid úton",
+      "scene": {
+        "struck": "ütve",
+        "pressed": "nyomva",
+        "leaned": "ránehezedve",
+        "swing": "{{push}}, {{path}} cm-en",
+        "count": "Ütések: {{n}} / {{of}}"
+      },
+      "chart": {
+        "axis": "Erő, N",
+        "foot": "A szög mélysége, mm",
+        "caption": "Minél mélyebben van a szög, annál erősebben tart ellen a fa. Minden kitöltött terület egy ütés munkája. Mind egyforma nagy, csak az utolsó ütésre marad gyakran kevés. Ezért egyre keskenyebbek. Szaggatva: egy 75 kg-os ember súlya. Épp a nulla fölött: a kéz ereje."
+      },
+      "trick": {
+        "hand": "a kéz: {{force}} N, {{way}} mm-en",
+        "wood": "a fa: {{force}} N, {{way}} mm-en",
+        "foot": "Út, mm",
+        "caption": "A kezdő beállítás negyedik ütése, méretarányosan. A lapos és a keskeny téglalap területe majdnem egyenlő: a kéz munkájának 99 %-a a fába jut. A fa ereje az útra vett átlag."
+      },
+      "play": {
+        "title": "Verje be a szöget",
+        "hint": "Üssön egyet, aztán még egyet: a második ütés már kevesebbet visz. Utána nyújtsa meg a lendítést.",
+        "caption": "A mélységek méretarányosak, a lendítés és a kezek nem. A valóságban egy ütés itt csak ezredmásodpercekig tart. A szaggatott vonal a cél, 50 mm mélyen.",
+        "once": "Egy ütés",
+        "fresh": "Új szög",
+        "push": "A kéz ereje",
+        "push_hint": "Ekkora erővel tolja a kéz a kalapácsot a teljes lendítés alatt, és ugyanekkorával nyomja a második szöget. 25 N nagyjából 2,5 kg súlya.",
+        "path": "A lendítés hossza",
+        "path_hint": "Ezen az úton gyűjti össze a kalapács a kéz munkáját.",
+        "hammer": "A kalapács tömege",
+        "hammer_hint": "A modellből hiányzik a kar. A valóságban azt is gyorsítani kell, ezért egy könnyű kalapács sosem lesz olyan gyors, mint itt.",
+        "energy": "A kéz munkája ütésenként",
+        "speed": "Sebesség a becsapódáskor",
+        "share": "A szöggel való ütközés után marad",
+        "pressed": "Nyomva ütés helyett",
+        "advance": "{{n}}. ütés: ennyivel mélyebbre",
+        "mean": "{{n}}. ütés: átlagos erő",
+        "peak": "{{n}}. ütés: a fa legnagyobb ereje",
+        "lasts": "{{n}}. ütés: időtartam",
+        "status": {
+          "one": "Egyetlen ütés teljesen beveri a szöget. A végén a fa {{goal}} N erővel tart ellen, {{gain}}-szer akkorával, mint amekkorával a kéz tol. Lendítés nélkül ugyanez a {{push}} N csak {{pressed}} mm mélyre jutna.",
+          "more": "{{n}} ütés teljesen beveri a szöget. A végén a fa {{goal}} N erővel tart ellen, {{gain}}-szer akkorával, mint amekkorával a kéz tol. Lendítés nélkül ugyanez a {{push}} N csak {{pressed}} mm mélyre jutna."
+        }
+      },
+      "sweet": {
+        "same": "A kéz ütéskor nem erősebb, mint nyomáskor. Csak máshol tol: a kalapácson, fél méteren át, amíg még semmi sem tart ellen. Utána ez a munka mozgásként van a kalapácsban. A szög azonban csak néhány millimétert enged, és ezen a rövid úton a kalapácsnak mindent le kell adnia. Amit az út veszít, azt az erő megnyeri.",
+        "wood": "Azt tehát, hogy mekkora lesz az erő, a fa szabja meg, nem a kalapács. Ennél a szögnél a végén 2310 N, annyi, mint három ember súlya. Aki 75 kg-mal nehezedik rá, 735 N erőt fejt ki, és ebben a modellben 13,4 mm mélyre jut.",
+        "time": "Az idő is összezsugorodik. A lendítés 0,14 s, a negyedik ütés a fában 1,8 ms, nagyjából 80-szor kevesebb. Az erő és az idő szorzata mindkétszer ugyanannyi: amennyi lendületet a kéz ad a kalapácsnak, annyit vesz el tőle a fa.",
+        "hold": "Benyomott szögek egyébként léteznek, anyagvizsgáló gépekben. Egy 1961-es kiotói cikk szerint a bevert szögek átlagosan nagyjából a 90 %-át bírták annak, amit a benyomottak."
+      },
+      "model": {
+        "intro": "A modellben a kéz állandó erővel tol a teljes lendítés alatt. Utána a kalapács és a szög együtt hatol a fába, amíg az összes energia el nem fogy. Csak az utolsó ütésnél maradhat még energia 50 mm-nél.",
+        "work": "Ez a válasz egy sorban: a munka erő szorozva úttal, és egy kis veszteségtől eltekintve megmarad. Ha az út a fában 80-szor rövidebb, mint a lendítés, az átlagos erő nagyjából 80-szor nagyobb.",
+        "share": "A kalapácsnak előbb magával kell ragadnia a nyugvó szöget, és ez energiába kerül. Egy 4,4 g-os szög egy 500 g-os kalapácsnak 1 %-ába sem kerül, egy 100 g-osnak már 4,2 %-ába. A kalapács tehát legyen jóval nehezebb a szögnél.",
+        "speed": "A kéz munkája a kalapács mozgásává válik. Ugyanakkora erővel egy négyszer nehezebb kalapács csak fele olyan gyorsan érkezik, de ugyanannyi energiát hoz. Ebben a modellben ezért a szög majdnem ugyanolyan mélyre jut, csak az ütés tart kétszer annyi ideig.",
+        "rough": "Az erők egy 65 mm-es szögre érvényesek egy bizonyos fenyőféle fájában, lassan benyomva. Feltevés, hogy a fa a gyors ütésnek ugyanolyan erősen áll ellen. Más szöggel és más fával sok minden változik: egy Santa Barbara-i bemutatón egy szögnek 36 mm-en átlagosan 2000 N kellett, ennek itt 910 N.",
+        "to_hammer": "Mi történik, ha a kalapács visszapattan:",
+        "to_karate": "Ugyanez a számítás puszta kézzel:"
+      },
+      "computed": {
+        "wood": "Ilyen erősen tart ellen a fa. Az első centiméteren a hegy széttolja a rostokat, utána egyre több szár súrlódik a fában. A két egyenest egy mért görbéről olvastuk le, amely közöttük akár egy tizeddel magasabban fut.",
+        "depth": "n ütés után a fa munkája egyenlő az összes ütés együttes energiájával. Ebből kis időlépések nélkül adódik a mélység. 50 mm-ig ez 61 J.",
+        "time": "Hogy meddig tart egy ütés, az a kalapács és a szög lassulásából következik. Mivel az erő minden szakaszon egyenesen nő, mint egy rugónál, a mozgás ott egy szinuszgörbe darabja.",
+        "numbers": "Választott érték az 50 mm mélység, az ember 75 kg-ja és a 65 mm hosszú, 3,3 mm vastag acélszög, amely 4,4 g.",
+        "left_out": "Kimaradt a kar, a súly és a kéz nyomása az ütés alatt, az acél visszapattanása az acélról, a görbe szög és a repedt fa. Hiányzik az a nagyon rövid, jóval nagyobb erő is, amely az acél és az acél találkozásának pillanatában lép fel."
+      },
+      "symbols": {
+        "F": "a kéz ereje",
+        "s": "a lendítés hossza",
+        "Rm": "a fa átlagos ereje",
+        "d": "a szög útja ennél az ütésnél",
+        "eta": "az energia ütközés után megmaradó hányada",
+        "M": "a kalapács tömege",
+        "m": "a szög tömege, 0,0044 kg",
+        "v": "sebesség a becsapódáskor",
+        "R": "a fa ereje",
+        "x": "a szög mélysége",
+        "xn": "mélység n ütés után",
+        "n": "az ütések száma",
+        "t": "idő"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hammernail_x": "a szög mélysége",
+        "hammernail_R": "a fa ereje",
+        "hammernail_F": "a kéz ereje",
+        "hammernail_s": "a lendítés hossza",
+        "hammernail_M": "a kalapács tömege",
+        "hammernail_m": "a szög tömege, 0,0044 kg",
+        "hammernail_eta": "az energia ütközés után megmaradó hányada",
+        "hammernail_n": "az ütések száma",
+        "hammernail_t": "idő",
+        "hammernail_v": "a kalapács és a szög sebessége a fában",
+        "hammernail_W": "a fa ellen végzett munka egy mélységig",
+        "hammernail_x12": "mélység az ütés előtt és után",
+        "hammernail_K": "az ember tömege, 75 kg",
+        "hammernail_g": "nehézségi gyorsulás, 9,81 m/s²"
+      },
+      "cases": {
+        "hammernail": {
+          "curve": {
+            "title": "A mért görbe középen",
+            "setting": "25 N, 50 cm-en, 0,5 kg-os kalapács, a második ütés után.",
+            "reads": "Mekkora erővel tart ellen a fa 25,5 mm mélyen.",
+            "why": "Ott ellenőrzi a két egyenest, ahol nem illesztettük őket. Az ábráról 138 kgf olvasható le, ez 1353 N. Az oldal kissé alatta marad."
+          },
+          "textbook": {
+            "title": "A tankönyvi kalapács",
+            "setting": "22,5 N, 49 cm-en, 0,45 kg-os kalapács, második ütés.",
+            "reads": "Mennyivel hajtja beljebb a szöget egy 7 m/s-mal érkező kalapács.",
+            "why": "Azt mutatja, hogy a nagyságrend helyes. A feladat 1,00 cm-t ad meg, de sem a szöget, sem a fát, sem azt, milyen mélyen volt már a szög. Itt a második ütés illik hozzá."
+          },
+          "blows": {
+            "title": "Öt ütés a célig",
+            "setting": "25 N, 50 cm-en, 0,5 kg-os kalapács, az összes ütés.",
+            "reads": "Hány ütés kell a szögnek 50 mm-ig.",
+            "why": "Az oldal teljes számítása kézzel: a fa munkája osztva egy ütés munkájával.",
+            "step": "10 mm-ig 2,95 J, onnan 50 mm-ig 23,6 J és 34,4 J, összesen 60,95 J. Minden ütés 12,5 J-szor 0,991, vagyis 12,39 J. Ez 4,92-szer van meg benne, tehát öt ütés kell."
+          },
+          "leaned": {
+            "title": "Teljes súllyal",
+            "setting": "A harmadik szög, 75 kg, az első ütés előtt.",
+            "reads": "Milyen mélyre nyomja a szöget egy ember, aki teljes súlyával ránehezedik.",
+            "why": "Az ütés ellenpróbája: a nyomás ott ér véget, ahol a fa akkora erővel tart ellen, mint a súly.",
+            "step": "75 kg súlya 735,5 N. 10 mm után a fa 590 N erővel tart ellen, utána milliméterenként 43 N jön hozzá. A maradék 145,5 N még 3,4 mm-re elég, összesen 13,4 mm."
+          },
+          "share": {
+            "title": "Egy 100 g-os kalapács",
+            "setting": "25 N, 50 cm-en, 0,1 kg-os kalapács.",
+            "reads": "Az energia mekkora része marad meg a szöggel való ütközés után.",
+            "why": "A szög tömege miatti veszteséget ellenőrzi. A forrás szerint a két test együtt marad, a hányad a lendület megmaradásából következik.",
+            "step": "A lendület megmarad, a tömeg 100 g-ról 104,4 g-ra nő. Az energia a lendület négyzete osztva a tömeg kétszeresével, így 100 per 104,4 marad, ez 95,8 %."
+          },
+          "time": {
+            "title": "A második ütés kis lépésekben",
+            "setting": "25 N, 50 cm-en, 0,5 kg-os kalapács, második ütés.",
+            "reads": "Mennyi ideig halad a kalapács és a szög a fában.",
+            "why": "Az oldal az időtartamot egy szinuszgörbe darabjával számolja. Itt egészen más úton adódik.",
+            "step": "Az ütés 21,3 mm-nél kezdődik 12,39 J-lal, ez 7,0 m/s. 0,0001 ms-onként a sebesség a fa ereje osztva 0,5044 kg szerint csökken, a mélység a sebesség szerint nő. 2,62 ms után a szög megáll."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "dtmf": {
+      "at": {
+        "keys": "Press keys on a telephone, and each has a sound of its own. It is always two tones at once: the key’s row sets the low one, its column the high one. The exchange at the other end of the line gets nothing but this sound, and has to tell the key from it.",
+        "try": "Press a key. At first the noise on the line is as strong as the tones, and one can hardly see the tones in the curve. Make the noise stronger still, and let the exchange listen for a shorter or a longer time."
+      },
+      "view_scene": "At the top left the keypad with the pressed key and its two pitches, at the top right the signal on the line, below seven bars for the seven filters and the key they name.",
+      "view_trick": "Three curves over 30 milliseconds while a tone of 697 Hz sounds: the matching filter’s sum climbs straight up, the neighbour’s rises and falls back to zero, the distant filter’s stays small.",
+      "view": {
+        "phone": "The telephone",
+        "line": "On the line: {{ms}} ms",
+        "filters": "What the seven filters say",
+        "rows": "rows, Hz",
+        "columns": "columns, Hz",
+        "heard": "exchange"
+      },
+      "trick": {
+        "axis": "the filter’s sum",
+        "same": "filter for 697 Hz: it matches the tone",
+        "near": "filter for 770 Hz: the nearest neighbour",
+        "far": "filter for 1209 Hz: far away",
+        "caption": "A tone of 697 Hz without noise: how the sums of three filters grow with time. The dashed vertical stands where the neighbour is back at zero for the first time."
+      },
+      "play": {
+        "title": "Press a key",
+        "hint": "The exchange knows only what comes down the line. It listens for thousandths of a second; the drawing stretches them to two seconds.",
+        "keys": "Keys of the telephone",
+        "key": "Key {{key}}",
+        "again": "Press again",
+        "dice": "Other noise",
+        "noise": "Noise against the tones",
+        "noise_hint": "0 dB: as strong as both tones together. 10 dB: ten times the power.",
+        "listen": "Listening time",
+        "listen_hint": "The mark stands at 25.6 ms, 205 samples, as in an example by MathWorks.",
+        "off": "Telephone off pitch by",
+        "off_hint": "Both tones together. The European standard allows 1.5% up or down (marks).",
+        "twist": "High tone stronger by",
+        "twist_hint": "The European standard’s nominal levels lie 2 dB apart (mark).",
+        "sound_hint": "Turn the volume down first. Every press then sounds for a moment, with the noise of the line. No key is stored or sent.",
+        "caption": "At the top right the samples that arrive. Below, what each filter says, in colour the strongest of each group. No other in the group may rise above its dashed line. Very tall bars are cut off at the top.",
+        "right_tile": "Understood",
+        "unsure_tile": "Undecided",
+        "wrong_tile": "Mistaken",
+        "of": "of {{n}} presses",
+        "neighbour_tile": "Filter 73 Hz off hears",
+        "kept_tile": "Left of the high tone",
+        "noise_tile": "Noise in a filter",
+        "status": {
+          "listening": "The exchange is listening.",
+          "right": "The exchange has recognised the key {{key}}.",
+          "wrong": "Mistaken: the key was {{key}}, the exchange takes it for {{named}}.",
+          "faint": "No decision: for at least one of the two tones, all the filters of the group say too little.",
+          "rival": "No decision: the second strongest filter of a group says {{share}}% of the strongest; half is allowed."
+        }
+      },
+      "sweet": {
+        "answer": "By the two tones. The exchange asks seven simple questions: how much 697 Hz is in it, how much 770 Hz, and so on? The strongest answer of the rows and the strongest of the columns name the key. The trick is in the filters: each adds up the samples of the line in time with its own pitch.",
+        "sum": "If the tone matches, all contributions point the same way, and the sum keeps growing. If it is 73 Hz off, the sum runs in a circle and is back at zero after 13.7 ms. Noise keeps no time: it adds now in one direction, now in another, and gets ahead only slowly.",
+        "long": "That is why long listening helps against noise. If it is ten times as strong as the tones, the exchange in the model recognises the 5 in 20 of 100 presses after 25.6 ms, and in 88 after 100 ms. But too long is no good either: if the telephone sounds 1.5% too high, the high tone of the 5 gets out of time, and after 50 ms its filter says next to nothing. The time must be long enough to part neighbours and short enough to forgive small errors."
+      },
+      "model": {
+        "intro": "The keypad is a table of four rows and three columns. So {{pitches}} pitches are enough for {{keys}} keys. Press one, and its two tones and the noise of the line arrive at the exchange.",
+        "line": "What arrives are 8000 numbers a second: two sine tones, where each begins left to chance, and noise.",
+        "line_note": "Both tones together have power 1. The high one starts 2 dB stronger, as in the European standard. L. Schenker, who described the code in 1960, already wanted it stronger, because lines weaken high tones more.",
+        "goertzel": "Goertzel’s filter of 1958: every new sample is combined with the last two intermediate values, by a single multiplication.",
+        "strength": "After N samples the last two intermediate values hold how strongly the pitch f was there. S is about as large as the tone is high.",
+        "decision": "The page’s exchange takes the strongest filter in each group. It decides only if that one says at least 0.25 and no other in the group more than half as much. Half the strongest is also the threshold in an example by the chip maker STMicroelectronics, there over all filters together. The 0.25 is the page’s own choice. Real receivers test more, Schenker’s already did: whether other tones sound as well, for one.",
+        "leak": "This is how much a filter says of a tone that lies Δ beside it, compared with one that matches. It is zero for the first time after the time 1/Δ.",
+        "leak_numbers": "The closest neighbours, 697 and 770 Hz, lie 73 Hz apart, so 1/Δ is 13.7 ms. After 6 ms the wrong filter still says 71% of the right one, after 25.6 ms 7%.",
+        "noise": "This is what a filter says of the noise alone, root mean square. Listening four times as long halves it.",
+        "noise_numbers": "If the noise is as strong as the tones (σ = 1), that is 0.14 after 25.6 ms. The tones themselves are 0.88 and 1.11 high. With ten times the noise power it is 0.44, and after 100 ms still 0.22.",
+        "pairs": "The pitches are chosen with care too. In each group they climb from one to the next in the ratio of 21 to 19, by 10.5%. So no key’s two tones form a very simple ratio like 1 : 2 or 3 : 4. The closest case is the key *, 2.8% beside 4 : 5. The reason is the voice: the partials of a vowel stand in such ratios, and the exchange should not take them for a key. This does not rule out every mix-up, Schenker wrote.",
+        "history": "Before the touch tones, the rotary dial interrupted the current in the line, which worked only over unbroken wires. Tones get through amplifiers and over radio too. Schenker’s paper appeared in 1960; in 1963 the first push-button telephone reached the public in the USA. His lowest column, 1094 Hz, is no longer in today’s standard. Instead there is a fourth of 1633 Hz for the signs A to D, which ordinary telephones lack.",
+        "to_sampling": "Why 8000 numbers a second are enough for such tones:",
+        "to_cochlea": "The ear sorts sounds by pitch as well:"
+      },
+      "computed": {
+        "steps": "There is no differential equation to solve. The page draws the noise by lot, adds the two tones and takes each of the N samples through seven filters. Goertzel’s calculation gives the same as the direct sum:",
+        "sum": "Every sample times the cosine and sine of the pitch looked for, all added up. For a fitting pitch this is one term of the Fourier transform. Goertzel needs a single cosine for it.",
+        "hundred": "For the count the page presses the same key a hundred times, each time with other noise and another start of the tones. The press drawn is the first of them. With other noise the number may come out a little different.",
+        "left_out": "Left out are the line’s distortions, the dial tone, the voice and whatever else real receivers test. The page’s noise holds all pitches up to 4000 Hz equally strongly."
+      },
+      "symbols": {
+        "x": "sample number n on the line",
+        "n": "number of the sample, from 0",
+        "a": "height of the low and of the high tone",
+        "f12": "pitch of the row and of the column",
+        "fs": "samples per second, 8000",
+        "phi": "start of the two tones, random",
+        "sigma": "strength of the noise, root mean square",
+        "z": "random number, normal with spread 1",
+        "s": "intermediate value of the filter after sample n",
+        "omega": "angle the oscillation f turns by from sample to sample",
+        "f": "pitch the filter asks for",
+        "P": "power of the pitch f in the N samples",
+        "N": "number of samples the exchange waits for",
+        "S": "what the filter says, the height of the tone",
+        "D": "share a filter says of a tone beside it",
+        "Delta": "distance of the tone from the filter’s pitch",
+        "Ssigma": "what a filter says of the noise alone",
+        "i": "imaginary unit, i² = −1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dtmf_S": "what the filter says, the height of the tone",
+        "dtmf_x": "sample number n on the line",
+        "dtmf_N": "number of samples the exchange waits for",
+        "dtmf_fs": "samples per second, 8000",
+        "dtmf_f": "pitch the filter asks for",
+        "dtmf_omega": "angle the oscillation f turns by from sample to sample",
+        "dtmf_a": "height of the low and of the high tone",
+        "dtmf_Delta": "distance of the tone from the filter’s pitch",
+        "dtmf_D": "share a filter says of a tone beside it",
+        "dtmf_Ssigma": "what a filter says of the noise alone",
+        "dtmf_sigma": "strength of the noise, root mean square",
+        "dtmf_f1": "pitch of the first row",
+        "dtmf_f2": "pitch of the second row",
+        "dtmf_L": "nominal level of the low and of the high tone",
+        "dtmf_t": "time until the neighbouring filter says nothing"
+      },
+      "cases": {
+        "dtmf": {
+          "step": {
+            "title": "The second row: 770 Hz",
+            "setting": "Key 4.",
+            "reads": "Schenker, 1960: in each group every pitch stands to the next in the fixed ratio of 21 : 19, from 697 Hz on.",
+            "why": "Checks that the page’s tones follow the plan. It gives 770.37 Hz; 770 Hz was laid down."
+          },
+          "sum": {
+            "title": "The filter for 770 Hz: 0.8842",
+            "setting": "Key 5 as at the page’s start, 205 samples.",
+            "reads": "STMicroelectronics, AN5647: Goertzel’s calculation is equivalent to the sum of the samples times cosine and times sine.",
+            "why": "Checks the page’s filter: it works step by step, the test adds everything up directly."
+          },
+          "twist": {
+            "title": "The high tone: 1.259 times as high",
+            "setting": "Key 5 as at the page’s start, the high tone 2 dB stronger.",
+            "reads": "ETSI ES 201 235-2: nominal levels of −9 dBV for the high tones, −11 dBV for the low ones.",
+            "why": "Checks how the page shares the strength between the two tones."
+          },
+          "apart": {
+            "title": "Parting neighbours: 13.70 ms",
+            "setting": "Key 5 as at the page’s start. The time depends on the pitches only.",
+            "reads": "STMicroelectronics, AN5647: the resolution is f_s/N, and N must be high enough.",
+            "why": "Checks how long the exchange must listen until 697 and 770 Hz come apart."
+          },
+          "off": {
+            "title": "1.5% off pitch: 0.548 is left",
+            "setting": "Key 3, both tones 1.5% too high, almost no noise, 205 samples.",
+            "reads": "ETSI ES 201 235-2: the frequencies may be 1.5% off their nominal values.",
+            "why": "Checks how much the filter for 1477 Hz still says at the largest error allowed.",
+            "step": "1.5% of 1477 Hz is 22.2 Hz. Each of the 205 contributions is turned by 1.00° against the one before. Laid end to end as arrows, they reach 0.548 times as far as in a straight line."
+          },
+          "noise": {
+            "title": "Noise in the filter: 0.1397",
+            "setting": "Key 5 as at the page’s start: noise with σ = 1, 205 samples.",
+            "reads": "The filter is the sum of the samples times cosine and times sine (STMicroelectronics, AN5647).",
+            "why": "Checks why the exchange hears anything in noise: in the sum it grows more slowly than the tone.",
+            "step": "Independent random numbers add up in their squares, and cosine² + sine² is 1. So 205 samples make √205 = 14.3 on average instead of 205. Times 2/205 that is 0.1397."
+          }
+        }
+      }
+    }
+  }
+}

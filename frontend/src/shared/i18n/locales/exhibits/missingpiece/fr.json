@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "missingpiece": {
+      "notes": "Do Do♯ Ré Mi♭ Mi Fa Fa♯ Sol Sol♯ La Si♭ Si",
+      "at": {
+        "cough": "Si l’on coupe un son dans une phrase parlée et qu’on met une toux à sa place, la plupart entendent quand même le mot entier. Richard Warren l’a essayé en 1970 : sur 20 personnes, 19 n’ont pas remarqué qu’il manquait quelque chose. Ici, on le fait avec une mélodie, car des notes se comptent.",
+        "try": "Activez le son et écoutez la mélodie avec du silence puis avec du bruit dans le trou. Laissez ensuite entendre moins de voisines : à droite de l’image, vous voyez ce que le modèle sait encore. Et prenez les notes tirées au sort. Tout le monde n’entend pas la même chose."
+      },
+      "view_tune": "Une mélodie en blocs, le temps vers la droite, la hauteur vers le haut, avec un trou ; à côté, la probabilité de chaque note dans ce trou.",
+      "view_trick": "Entre combien de notes il faudrait encore choisir en moyenne, pour une mélodie et pour des notes tirées au sort, sans voisines, avec celles d’avant et avec celles des deux côtés.",
+      "view": {
+        "chance": "Probabilité",
+        "percent": "{{value}} %",
+        "hole": "trou"
+      },
+      "trick": {
+        "none": "aucune voisine",
+        "before": "celles d’avant",
+        "both": "avant et après",
+        "axis": "notes au choix",
+        "caption": "Entre autant de notes également probables il faudrait choisir dans le modèle, moyenne géométrique sur toutes les notes, chacune ôtée une fois. Chaque pas sur l’axe vaut dix fois plus."
+      },
+      "play": {
+        "title": "Remplissez le trou",
+        "hint": "Toutes les notes durent autant, car le modèle ne connaît pas le rythme. Le tour se répète jusqu’à ce que vous l’arrêtiez.",
+        "tune": "Mélodie",
+        "tunes": {
+          "ode": "Ode à la joie",
+          "twinkle": "Ah ! vous dirai-je",
+          "scale": "Gamme",
+          "pair": "Trois notes",
+          "dice": "Tirées au sort"
+        },
+        "filling": "Dans le trou, on entend",
+        "fillings": {
+          "silence": "rien",
+          "noise": "du bruit",
+          "guess": "la supposition"
+        },
+        "next": "Trou suivant",
+        "cut": "Quelle note manque",
+        "cut_hint": "Comptée depuis la gauche.",
+        "before": "Notes entendues avant",
+        "before_hint": "Autant de notes sonnent juste avant le trou. Les pâles restent muettes.",
+        "after": "Notes entendues après",
+        "after_hint": "Autant de notes sonnent juste après le trou. À 0, le modèle doit deviner la suite.",
+        "sound_hint": "Baissez d’abord le volume : le bruit est bien plus fort que la mélodie. Votre navigateur calcule les deux, rien n’est enregistré.",
+        "caption": "Le cadre en pointillé est la note qui manque. À droite, à la même hauteur, se lit sa probabilité dans le modèle ; la barre vive est la meilleure supposition.",
+        "place_tile": "Rang de la note manquante",
+        "bits_tile": "Surprise",
+        "spare_tile": "La note pourrait être plus forte d’autant et rester cachée",
+        "status": {
+          "silence": "Le silence trahit le trou : la note se serait entendue.",
+          "noise": "Le bruit ne prouve rien : dans le modèle, il aurait caché la note.",
+          "guess": "Dans le trou sonne maintenant la supposition du modèle : {{guess}}.",
+          "alone": "Aucune note voisine ne s’entend.",
+          "right": "C’est {{guess}} qui convient le mieux, avec {{best}} %. C’est justement la note qui manque.",
+          "wrong": "C’est {{guess}} qui convient le mieux, avec {{best}} %. Mais il manque {{note}} : {{share}} %, rang {{place}}.",
+          "close": "{{guess}} et {{note}} conviennent presque aussi bien, avec {{best}} % chacune. Il manque {{note}}."
+        },
+        "over_tile": "La note dépasserait d’autant le seuil d’audition"
+      },
+      "sweet": {
+        "answer": "Il faut deux choses. Le bruit couvre le trou : plus rien ne prouve qu’il y manque quelque chose. Et l’entourage dit ce qui y va. Des deux, le cerveau tire le plus plausible : le son était là, seulement caché.",
+        "numbers": "L’image montre ce que sait l’entourage. Sans voisines, ce serait dans l’« Ode à la joie » un choix entre 20 notes. Celles d’avant en laissent 5, celles des deux côtés 3. Ce qui vient après le trou aide donc aussi, bien que cela sonne plus tard.",
+        "wrong": "Avec des notes tirées au sort, le même savoir égare : 19 sans voisines, 457 avec toutes, pire que de piocher à l’aveugle parmi les 25 notes de la page. Ce que l’on complète n’est pas entendu, mais attendu."
+      },
+      "model": {
+        "intro": "Un ordinateur peut deviner ainsi s’il sait comment les mélodies sont faites. David Temperley a dépouillé 6149 chansons populaires européennes et trouvé trois règles : une chanson reste dans un registre étroit, avance à petits pas et suit une tonalité. Il compte les notes en demi-tons, le do central valant 60.",
+        "note": "Telle est la probabilité d’une note x après la note y : proche du milieu de la chanson, proche de la note précédente et fréquente dans la tonalité. Pour la première note, la partie centrale tombe.",
+        "note_numbers": "En majeur, la tonique représente 18,4 % des notes, la quinte 21,4 %, la note juste au-dessus de la tonique 0,1 %.",
+        "tune": "Une suite entière est aussi probable que toutes ses notes l’une après l’autre. On ne connaît ni la tonalité ni le milieu : on additionne donc sur les 24 tonalités et tous les milieux. Le majeur compte pour 88 %, le mineur pour 12 %.",
+        "hole": "Dans le trou, le modèle met tour à tour chacune des 25 notes de la page et demande à quel point la suite entière devient probable. Divisé par la somme, cela donne la probabilité de chaque note : la règle de Bayes. Cette étape est déduite ; Temperley ne demande que la note suivante.",
+        "hole_numbers": "Au départ, il manque le mi dans l’« Ode à la joie ». Avec toutes ses voisines, le modèle lui donne 39,2 %, sans aucune 5,5 %. Sur les 15 notes de cette mélodie, il en trouve 11, et la bonne est toujours parmi les trois meilleures. D’autres mélodies lui conviennent moins : dans « Ah ! vous dirai-je », il en trouve 3 sur 14.",
+        "hidden": "La note manquante aurait pu être plus forte d’autant, et le bruit l’aurait encore cachée. Seul compte ce qui, du bruit, tombe dans le filtre de l’oreille qui écoute la note. La page calcule plus précisément, avec la forme du filtre et le seuil d’audition.",
+        "hidden_numbers": "La mélodie est à 55 dB, le bruit à 75 dB entre 220 et 622 Hz. Le mi se trouve ainsi 7,8 dB sous ce que cache le bruit. Dans le silence, il serait 46,2 dB au-dessus de ce qu’on entend tout juste.",
+        "speech": "Que le bruit aide à comprendre a été mesuré avec la parole. Dans une étude de 2020 avec 20 adultes, des phrases se taisaient sans cesse. Chaque liste comptait dix phrases de quatre mots-clés, un point pour chacun bien répété. Avec des trous silencieux, la moyenne était de 22,5 points ; avec du bruit dedans, de 25,8 à 32,5 selon son niveau, le plus avec le plus fort, 10 dB au-dessus de la voix. Le bruit n’a rendu aucun mot et a aidé quand même.",
+        "music": "Avec des notes, c’est plus embrouillé. DeWitt et Samuel ont trouvé en 1990 que, dans les gammes et les accords, la tonalité renforce la restitution. Dans les mélodies familières et prévisibles, en revanche, on se laissait moins tromper. Le modèle dit donc quelle note y va, pas avec quelle sûreté on l’entend.",
+        "to_tone": "Quand un bruit cache un son, calculé pour un seul :",
+        "to_streams": "Comment l’oreille relie des notes en une mélodie :"
+      },
+      "computed": {
+        "sums": "Ni pas dans le temps ni hasard, seulement des sommes : 25 notes dans le trou, 24 tonalités, 49 milieux possibles. Pour chaque combinaison, la suite est calculée note par note.",
+        "choices": "De la probabilité de la note manquante découle sa surprise en bits. La moyenne sur toutes les notes d’une mélodie, réécrite en nombre, est le nombre de notes au choix de l’image ci-dessus. Il peut dépasser 25 quand le modèle se trompe souvent.",
+        "sound": "Dans le haut-parleur, les notes sont pures, sans harmoniques : ceux-ci seraient au-dessus du bruit, et leur absence trahirait le trou. Le bruit remplit tout le temps, 400 ms.",
+        "left_out": "Laissés de côté : le rythme, l’harmonie, la direction d’un mouvement et toute chanson que l’on connaît. C’est pourquoi, pour la quatrième note de la gamme, sol convient mieux au modèle que fa, avec 34,7 contre 19,9 %, alors que la suite continue simplement de monter. Et ce que fait vraiment le cerveau, il ne le dit pas.",
+        "to_entropy": "Ce que la surprise en bits a à voir avec les messages :"
+      },
+      "symbols": {
+        "R": "probabilité d’une note après la précédente, dans une tonalité et autour d’un milieu",
+        "x": "note, comptée en demi-tons",
+        "Z": "somme sur toutes les notes, pour que les probabilités fassent 1",
+        "c": "milieu de la chanson, autour de 68, variance 13,2",
+        "vr": "variance du registre, 29 demi-tons au carré",
+        "y": "note précédente",
+        "vp": "variance du pas, 7,2 demi-tons au carré",
+        "K": "fréquence de la note dans la tonalité",
+        "P": "probabilité d’une suite de notes",
+        "notes": "les notes dans l’ordre",
+        "k": "tonalité, douze majeures et douze mineures",
+        "p": "probabilité de la note dans le trou",
+        "z": "chacune des 25 notes, mise tour à tour",
+        "D": "écart de la note manquante sous la plus forte qui soit cachée",
+        "N": "niveau de tout le bruit",
+        "b": "largeur du filtre de l’oreille à la note",
+        "edges": "fréquence la plus basse et la plus haute du bruit",
+        "L": "niveau de la note",
+        "S": "surprise",
+        "W": "notes au choix",
+        "mean": "moyenne des surprises sur toutes les notes de la mélodie"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingpiece_p": "probabilité de la note dans le trou",
+        "missingpiece_P": "probabilité d’une suite de notes",
+        "missingpiece_x": "note, comptée en demi-tons",
+        "missingpiece_z": "chacune des 25 notes, mise tour à tour",
+        "missingpiece_D": "écart de la note manquante sous la plus forte qui soit cachée",
+        "missingpiece_N": "niveau de tout le bruit",
+        "missingpiece_b": "largeur du filtre de l’oreille à la note",
+        "missingpiece_edges": "fréquence la plus basse et la plus haute du bruit",
+        "missingpiece_L": "niveau de la note",
+        "missingpiece_S": "surprise",
+        "missingpiece_f": "fréquence de la note"
+      },
+      "cases": {
+        "missingpiece": {
+          "temperley": {
+            "title": "L’exemple de l’auteur : 14,16 %",
+            "setting": "Trois notes, si♭, do et ré ; la troisième manque, on entend les deux d’avant.",
+            "reads": "Temperley, 2006 : après si♭ et do, ré a le logarithme naturel −1,955. Le si♭ y est écrit une octave plus haut ; ce n’est qu’avec le si♭ juste sous le do, comme son article de 2008 décrit le pas, que l’on retrouve sa valeur.",
+            "why": "Vérifie tout le modèle sur un nombre calculé par l’auteur lui-même."
+          },
+          "page": {
+            "title": "La page au départ : 39,23 %",
+            "setting": "« Ode à la joie » : la septième note manque, on entend toutes les autres.",
+            "reads": "Temperley, 2008 : la probabilité d’une note est le produit du registre, de la proximité et de la tonalité, ramené à 1 ; milieu 68, variances 13,2, 29 et 7,2.",
+            "why": "Vérifie la probabilité de la note manquante avec des voisines des deux côtés.",
+            "step": "Chacune des 25 suites est calculée en entier, pour chaque tonalité et chaque milieu, puis divisée par la somme des 25."
+          },
+          "alone": {
+            "title": "Sans voisines : 5,52 %",
+            "setting": "La même note manque et on n’en entend aucune autre.",
+            "reads": "Temperley, 2008 : la probabilité d’une note est le produit du registre, de la proximité et de la tonalité, ramené à 1 ; milieu 68, variances 13,2, 29 et 7,2.",
+            "why": "Vérifie ce que sait le modèle avant d’entendre quoi que ce soit.",
+            "step": "Seuls comptent le registre et la tonalité, sommés sur 24 tonalités et 49 milieux, puis divisés par la somme des 25 notes."
+          },
+          "dice": {
+            "title": "Tirée au sort : 9,36 bits",
+            "setting": "Notes tirées au sort : la troisième manque, on entend toutes les autres.",
+            "reads": "Temperley, 2008 : la probabilité d’une note est le produit du registre, de la proximité et de la tonalité, ramené à 1 ; milieu 68, variances 13,2, 29 et 7,2.",
+            "why": "Vérifie qu’une note qui ne va pas avec son entourage surprend beaucoup.",
+            "step": "La probabilité se calcule comme au départ : 0,15 %. Son inverse est 2 puissance 9,36."
+          },
+          "silence": {
+            "title": "Dans le silence : −46,19 dB",
+            "setting": "La même mélodie, rien ne sonne dans le trou.",
+            "reads": "Painter et Spanias donnent la formule du seuil d’audition dans le silence ; le mi est à 329,6 Hz.",
+            "why": "Vérifie que le silence ne cache pas une note de 55 dB : sous zéro signifie qu’on l’aurait entendue."
+          },
+          "noise": {
+            "title": "Dans le bruit : 7,78 dB",
+            "setting": "La page au départ, du bruit dans le trou.",
+            "reads": "La limite est un rapport fixe au bruit dans le filtre, 0,4 d’après Scharf ; le filtre est large de 24,7 · (4,37 · f + 1) Hz, f en kHz.",
+            "why": "Vérifie que le bruit aurait caché la note manquante.",
+            "step": "75 dB répartis sur 402 Hz font 48,95 dB par hertz. Le filtre de 60,3 Hz ajoute 17,80 dB, le rapport 0,4 retire 3,98 dB. On en ôte les 55 dB de la note."
+          }
+        }
+      }
+    }
+  }
+}

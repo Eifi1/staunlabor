@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "clothesline": {
+      "at": {
+        "line": "Két oszlop között ruhaszárító kötél feszül. A közepén egykilós vizes törölköző lóg, és lefelé húzza.",
+        "pull": "Ön egyre feszesebbre húzza a kötelet. A belógás csökken, a kötélben a húzóerő nő. Vagy a ruhaszárító kötelet slackline-ra cseréli, amelyen valaki áll."
+      },
+      "view_scene": "Kötél két oszlop között, közepén teher; szaggatva az egyenes út",
+      "view_close": "Ugyanaz a kötél, felnagyított belógással",
+      "view_chart": "A kötél szükséges és tényleges húzóereje a belógás függvényében",
+      "view_triangles": "Három erőháromszög három különböző belógásnál",
+      "play": {
+        "title": "Húzza egyenesre a kötelet",
+        "hint": "Felezze meg a belógást többször egymás után, és figyelje a húzóerőt. Utána vegye le a törölközőt.",
+        "halve": "Fele belógás",
+        "unload": "Levétel",
+        "caption": "A fesztáv, a belógás és a teher azonos léptékű, az oszlopok magassága és a kötél vastagsága nem. Szaggatva: az egyenes út.",
+        "close_caption": "Csak a függőleges irány van felnagyítva. A fenti szám mutatja, mennyire.",
+        "kind": "Mi feszül",
+        "kind_line": "Ruhaszárító",
+        "kind_slack": "Slackline",
+        "tight": "Előfeszítés",
+        "tight_hint": "A kötél húzóereje, mielőtt bármi lógna rajta. 10 N nagyjából egy kilogramm súlya.",
+        "load": "Vizes ruha középen",
+        "person": "Személy középen",
+        "load_hint": "Minden egyetlen ponton lóg, pontosan középen, és nem mozog.",
+        "span": "Az oszlopok távolsága",
+        "stiff": "Húzóerő 1 % nyúláshoz",
+        "stiff_hint": "Milyen nehéz a kötelet megnyújtani. 200 N: közel 4 mm-es műanyag zsinór. 2000 N: 1 mm² keresztmetszetű acélhuzal.",
+        "sag": "Belógás",
+        "pull": "Húzóerő a kötélben",
+        "weight": "Súly középen",
+        "times": "Húzóerő osztva a súllyal",
+        "angle": "Lejtés az oszlopnál",
+        "longer": "Ennyivel hosszabb az egyenes útnál",
+        "halve_needs": "Előfeszítés a feleakkora belógáshoz",
+        "status": {
+          "loaded": "A kötél belógása {{sag}}, húzóereje {{pull}}. Ennyiszerese a közepén lévő súlynak: {{times}}.",
+          "bare": "Nem lóg rajta semmi, a kötél belógása mégis {{sag}}: önmagát tartja. Húzóereje {{pull}}."
+        }
+      },
+      "scene": {
+        "sizes": "Belógás {{sag}}, húzóerő {{pull}}",
+        "magnified": "Függőleges nagyítás: {{times}}×",
+        "to_scale": "Nagyítás nélkül",
+        "sag": "Belógás: {{sag}}",
+        "triangle": "Belógás {{sag}}, húzóerő: {{times}} × a súly"
+      },
+      "chart": {
+        "pull": "Húzóerő (N)",
+        "sag": "Belógás ({{unit}})",
+        "caption": "Szaggatva: az a húzóerő, amely ennél a belógásnál a teher megtartásához kell. Folytonos: a kötél húzóereje ennél a belógásnál. Ahol a vonalak találkoznak, ott a kötél nyugalomban van. Ez a fent beállított kötél."
+      },
+      "model": {
+        "intro": "Egy kötél csak a saját irányában tud húzni. Hogy valamit fent tartson, ferdén kell állnia. Mindkét fele a súly felét viseli, húzóerejének azzal a kis részével, amely felfelé mutat.",
+        "slope": "A kötél húzóereje a középen lévő súly, osztva a lejtés szinuszának kétszeresével. Minél laposabb a kötél, annál kisebb a szinusz, és annál nagyobb a húzóerő.",
+        "sag_intro": "A belógást könnyebb megmérni, mint a lejtést. Lapos kötélre csaknem pontosan ez érvényes:",
+        "sag": "A húzóerő a súly szorozva a fesztávval, osztva a belógás négyszeresével. 5 m fesztávnál és 2,5 cm belógásnál ez a súly 50-szerese.",
+        "posts": "A kötél ugyanekkora erővel húzza az oszlopait, csaknem vízszintesen, befelé. Ezen az oldalon a slackline-nál ez 3,6 kN, ha egy 80 kg-os személy nyugodtan áll középen: a súlyának 4,6-szerese. Aki rugózik vagy ugrik, jobban terheli; ezt az oldal nem számolja. Nem slackline kifeszítésére való eszköz.",
+        "sideways": "Fordítva így egy erő megnövelhető: ha valaki egy feszes kötelet középen oldalra nyom, amíg mindkét fele 5 fokkal ferde nem lesz, a végeit a saját erejének 5,7-szeresével húzza. Egy fizikakönyv ezzel mutatja meg, hogyan húzható ki egy autó a sárból."
+      },
+      "computed": {
+        "intro": "Hogy a kötél mennyire lóg be, azt a nyúlása dönti el. Ha belóg, hosszabb az egyenes útnál, és akkor, mint egy rugó, erősebben húz:",
+        "stretch": "A húzóerő az előfeszítés és egy olyan rész összege, amely a megnyúlással nő. A belógó kötél hossza a Pitagorasz-tételből következik.",
+        "solved": "Az oldal felezéssel keresi azt a belógást, amelynél a kötél éppen olyan erősen húz, ahogyan húznia kell. A nagyobb előfeszítés megemeli a folytonos vonalat, és a találkozási pont balra tolódik. Ott azonban a szaggatott vonal vég nélkül emelkedik: a nulla belógást a pont sosem éri el.",
+        "assumed": "A kötél súlyának fele középen számít, a másik felét az oszlopok viselik. Választott értékek: a ruhaszárító kötélnél 15 g méterenként, a slackline-nál 50 g méterenként és 1000 N 1 % nyúláshoz. A ruhaszárító kötél 200 N-ja tömör polipropilén zsinórra van kiszámítva; egy fonott eltérhet ettől.",
+        "left_out": "Kimaradt: az engedő oszlop, a csúszó csomó, az idővel tovább nyúló műanyag, a szél és minden mozgás. Ebben a modellben a kötél sosem szakad el. Egy valódi kötél vagy az oszlopa egyszer csak enged."
+      },
+      "sweet": {
+        "answer": "Mert egy egyenes kötél semmit sem tud megtartani. A súlyt csak a ferdesége tartja, és egészen egyenesen ilyen nem volna. Minél egyenesebb legyen, annál erősebben kell húznia; az egészen egyeneshez végtelen húzóerő kellene.",
+        "caption": "Egy 5 m-es kötél három belógásnál. A rövid függőleges vonal a súly fele, mindig ugyanolyan magas. A ferde vonal a kötél húzóereje. Minél laposabb, annál hosszabbnak kell lennie, hogy elérje ezt a magasságot.",
+        "halves": "Feleakkora belógás ezért körülbelül kétszer akkora húzóerőbe kerül, minden alkalommal újra. A kezdeti kötél belógása 10,7 cm, húzóereje 119 N. Négy felezés után már csak 0,7 cm, de 1895 N, közel 200 kg súlya.",
+        "bare": "Törölköző nélkül sem lesz egyenes, mert neki magának is van súlya. 100 N-nál a puszta kötél belógása 4,6 mm, 2000 N-nál még mindig 0,23 mm. Egyenesnek látszik, mégsem az.",
+        "stretch": "Az előfeszítés nélküli kötél segít magán: minél mélyebben lóg, annál meredekebb és annál jobban megnyúlt. Ebben a modellben 1 kg 20 cm-rel süllyeszti le, nyolcszor annyi csak 40 cm-rel.",
+        "rope": "Hogy milyen görbét formál egy kötél, amely csak önmagát vagy egy utat tart, ezt mutatja meg:"
+      },
+      "symbols": {
+        "T": "a kötél húzóereje",
+        "F": "a középen lévő súly: a teher és a fél kötél",
+        "theta": "a kötél lejtése a vízszinteshez képest",
+        "L": "az oszlopok távolsága",
+        "s": "a belógás középen",
+        "T0": "az előfeszítés, amikor még semmi sem lóg rajta",
+        "K": "az a húzóerő, amely megkétszerezné a kötél hosszát: az 1 % nyúláshoz kellő erő 100-szorosa",
+        "l": "a belógó kötél hossza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "clothesline": {
+          "tightrope": {
+            "title": "A kötélen, 5 fokos lejtés: 3900 N",
+            "setting": "10 m-es slackline, 70 kg-os személy, úgy megfeszítve, hogy az oszlopnál 5 fokban lejtsen.",
+            "reads": "A kötél húzóereje.",
+            "why": "Az erők egyensúlyát ellenőrzi egy fizikakönyv példáján. A könyv a 3935 N-t 3900-ra kerekíti; az oldal a kötél 0,25 kg-ját a személyhez számítja. Ezért 1,3 %-kal nagyobbat kap."
+          },
+          "slackline": {
+            "title": "Slackline, 2,5 fokos lejtés: a súly 11,5-szerese",
+            "setting": "10 m-es slackline, 80 kg-os személy, 2,5 fokos lejtés, vagyis 22 cm belógás.",
+            "reads": "A kötél húzóereje osztva a középen lévő súllyal.",
+            "why": "Egy slackline-táblázat egyik sorát ellenőrzi. Három számjegyre van kerekítve; az oldal 11,46-ot kap."
+          },
+          "fifty": {
+            "title": "2,5 cm belógás 5 m-en: a súly 50-szerese",
+            "setting": "5 m-es ruhaszárító kötél 1 kg-mal, úgy megfeszítve, hogy a belógása 2,5 cm legyen.",
+            "reads": "A kötél húzóereje osztva a középen lévő súllyal.",
+            "why": "Azt a számot ellenőrzi, amelyre ennek az oldalnak a címe épül."
+          },
+          "eight": {
+            "title": "Nyolcszor nehezebb, kétszer mélyebb",
+            "setting": "5 m-es ruhaszárító kötél előfeszítés nélkül. Két középen lévő súlyt hasonlítunk össze, 10 N-t és 80 N-t, a kötélé nélkül; a beállítás 8 kg.",
+            "reads": "A nagyobb súly alatti belógás osztva a kisebb alattival.",
+            "why": "A nyúlást ellenőrzi. A forrás szerint az erő a kitérés köbével nő; a súly tehát nyolcszorosára nő, ha a belógás megkétszereződik. Ez kis belógásokra érvényes; az oldal 2,009-et kap."
+          },
+          "rest": {
+            "title": "A kezdeti kötél: 10,7 cm belógás",
+            "setting": "5 m-es ruhaszárító kötél, 1 kg, 100 N előfeszítés, 200 N 1 % nyúláshoz.",
+            "reads": "A nyugvó kötél belógása.",
+            "why": "A nyugalmi helyzet keresését ellenőrzi egy második úton, a belógás helyett a húzóerőn át.",
+            "step": "A forrás acél biztosítóköteleket számol arra a pillanatra, amikor egy zuhanás véget ér. Itt ugyanezek a lépések egy nyugvó kötélre szolgálnak: feltételezünk egy húzóerőt, ebből adódik a hossz, abból a belógás és a súly, amelyet a kötél így megtart. A húzóerőt felezéssel szűkítjük, amíg ez a súly helyes nem lesz."
+          },
+          "bare": {
+            "title": "A puszta kötél: 4,6 mm belógás",
+            "setting": "5 m-es ruhaszárító kötél, semmi sem lóg rajta, 100 N előfeszítés, 15 g méterenként.",
+            "reads": "Az üres kötél belógása.",
+            "why": "Azt ellenőrzi, hogy a kötelet a saját súlya is meggörbíti.",
+            "step": "A forrás csak annyit mond, hogy már a saját súlya is belógat minden kötelet. A kötél fele μ·g·L/2 súlyú, és az oszloptól L/4 távolságban hat. Középen a kötél vízszintesen húz T erővel, s-sel mélyebben, mint az oszlopnál. A két forgatóhatás az oszlop körül egyenlő: T·s = μ·g·L²/8."
+          }
+        }
+      },
+      "symbols": {
+        "clothesline_T": "a kötél húzóereje",
+        "clothesline_m": "a személy tömege",
+        "clothesline_g": "a nehézségi gyorsulás",
+        "clothesline_theta": "a kötél lejtése a vízszinteshez képest",
+        "clothesline_F": "a középen lévő súly",
+        "clothesline_L": "az oszlopok távolsága",
+        "clothesline_s": "a belógás középen",
+        "clothesline_s8": "a belógás nyolcszoros súlynál",
+        "clothesline_s1": "a belógás egyszeres súlynál",
+        "clothesline_l": "a belógó kötél hossza",
+        "clothesline_l0": "a kötél hossza húzás nélkül",
+        "clothesline_K": "az a húzóerő, amely megkétszerezné a kötél hosszát",
+        "clothesline_mu": "a kötél méterenkénti tömege"
+      }
+    }
+  }
+}

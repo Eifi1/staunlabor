@@ -4,13 +4,16 @@
  * the catalogues the site ships. The kit tests its parts; these hold the site's wiring — which
  * routes, which roles, which areas.
  */
-import { afterEach, describe, expect, it } from "vitest";
-import { screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route, Routes, useLocation } from "react-router";
 import en from "@/shared/i18n/locales/en.json";
 import { renderSignedIn } from "@/test/accounts";
+import { mockApi } from "@eifi1/ui-kit/testing";
+import { api } from "@/shared/api/client";
 import { AdminPage } from "./admin-page";
+import { DailySection } from "./daily-section";
 import { FeedbackInboxPage, MyFeedbackPage } from "./feedback-pages";
 import { TranslationsPage } from "./translations-page";
 
@@ -40,6 +43,8 @@ function Where() {
   return <output data-testid="where">{`${pathname}${search}`}</output>;
 }
 
+// The admin page asks the site's own client for the days' exhibits, not the kit's.
+beforeEach(() => mockApi(api, { "GET /admin/experiments/daily": { days: [] } }));
 afterEach(() => localStorage.clear());
 
 describe("the feedback inbox", () => {
@@ -111,6 +116,55 @@ describe("the admin page", () => {
     expect(screen.getByRole("heading", { level: 1, name: en.account.admin })).toBeInTheDocument();
     // The ideas waiting, as the overview's "To triage" tile.
     expect(await screen.findByText("19")).toBeInTheDocument();
+  });
+});
+
+describe("the experiment of the day", () => {
+  const days = [
+    { day: "2027-04-07", exhibit: "cradle", chosen: false },
+    { day: "2027-04-08", exhibit: "sky", chosen: false },
+    { day: "2027-04-09", exhibit: "arch", chosen: true },
+  ];
+  const title = (exhibit: "cradle" | "sky" | "arch" | "sphere") => en.experiments.exhibits[exhibit].title;
+
+  it("shows today and the days decided, and lets the days to come be changed, not today", async () => {
+    mockApi(api, { "GET /admin/experiments/daily": { days } });
+    renderSignedIn(<DailySection />, { user: admin });
+    expect(await screen.findByText(title("cradle"))).toBeInTheDocument();
+    expect(screen.getAllByRole("combobox").map((field) => (field as HTMLInputElement).value)).toEqual([
+      title("sky"),
+      title("arch"),
+    ]);
+    expect(screen.getByText(en.account.daily.chosen)).toBeInTheDocument();
+  });
+
+  it("saves the exhibit taken from the list, and shows the plan the server answers", async () => {
+    const put = vi.fn();
+    mockApi(api, {
+      "GET /admin/experiments/daily": { days },
+      "PUT /admin/experiments/daily/2027-04-08": (body: unknown) => {
+        put(body);
+        return { days: [days[0], { day: "2027-04-08", exhibit: "sphere", chosen: true }, days[2]] };
+      },
+    });
+    renderSignedIn(<DailySection />, { user: admin });
+    const [field] = await screen.findAllByRole("combobox");
+    await userEvent.clear(field);
+    await userEvent.type(field, title("sphere"));
+    await userEvent.click(await screen.findByRole("option", { name: new RegExp(`^${title("sphere")}`) }));
+    await waitFor(() => expect(screen.getAllByText(en.account.daily.chosen)).toHaveLength(2));
+    expect(put).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByRole("combobox")[0]).toHaveValue(title("sphere"));
+  });
+
+  it("puts the planned exhibit back when nothing was taken", async () => {
+    mockApi(api, { "GET /admin/experiments/daily": { days } });
+    renderSignedIn(<DailySection />, { user: admin });
+    const [field] = await screen.findAllByRole("combobox");
+    await userEvent.clear(field);
+    await userEvent.type(field, "zzz");
+    await userEvent.tab();
+    expect(screen.getAllByRole("combobox")[0]).toHaveValue(title("sky"));
   });
 });
 

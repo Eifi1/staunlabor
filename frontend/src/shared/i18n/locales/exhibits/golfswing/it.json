@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "golfswing": {
+      "at": {
+        "swing": "Un colpo di golf ridotto a due pendoli: le braccia oscillano attorno alle spalle, il bastone attorno ai polsi. In alto tutto è fermo e il bastone forma un angolo con le braccia.",
+        "page": "Poi le spalle fanno girare le braccia verso il basso. Lei vede il movimento al rallentatore e sceglie quanto è piegato il bastone, e se e quando i polsi spingono."
+      },
+      "view_scene": "Uno swing visto di fronte: braccia e bastone dall’alto fino alla palla, con le posizioni precedenti sbiadite dietro, e le velocità della testa del bastone e delle mani",
+      "view_speeds": "Velocità della testa del bastone e delle mani nel tempo, dall’alto alla palla",
+      "view_timing": "Velocità della testa del bastone alla palla secondo la rotazione delle braccia da cui i polsi spingono",
+      "view_energy": "Energia cinetica del bastone e delle braccia nel tempo, dall’alto alla palla",
+      "scene": {
+        "head": "testa",
+        "hands": "mani",
+        "target": "al bersaglio"
+      },
+      "chart": {
+        "speed": "velocità in m/s",
+        "energy": "energia in J",
+        "impact": "testa alla palla, m/s",
+        "time": "tempo in secondi",
+        "from": "rotazione delle braccia a inizio spinta",
+        "release": "il bastone si apre",
+        "free": "senza spinta",
+        "push": "spinta {{push}} N·m",
+        "club": "bastone",
+        "arms": "braccia"
+      },
+      "play": {
+        "title": "Dall’alto alla palla",
+        "hint": "Osservi prima le mani poco prima della palla. Poi faccia spingere i polsi: una volta dall’inizio, una volta tardi.",
+        "cock": "Angolo tra braccia e bastone",
+        "cock_hint": "Finché i polsi tengono. 90° è un angolo retto; a 180° braccia e bastone formerebbero una linea retta.",
+        "push": "Spinta dei polsi",
+        "push_hint": "Il momento con cui i polsi girano il bastone in avanti. A 0 lo lasciano soltanto andare.",
+        "from": "Spinta da una rotazione delle braccia di",
+        "from_hint": "In alto è 0°; a 180° le braccia puntano dritte in basso. Da lì in poi i polsi spingono fino alla palla.",
+        "shoulder": "Momento delle spalle",
+        "shoulder_hint": "Resta uguale per tutto il movimento. 110 N·m danno una velocità da professionisti.",
+        "way_free": "Solo lasciare andare",
+        "way_early": "Spingere dall’inizio",
+        "way_late": "Spingere tardi",
+        "status": {
+          "slowing": "Quando le braccia sono ruotate di {{deg}}°, il bastone si apre da solo. Alla palla la sua testa va a {{head}} m/s in questo modello; le mani a quel punto sono già più lente, {{hands}} invece di {{top}} m/s.",
+          "steady": "Quando le braccia sono ruotate di {{deg}}°, il bastone si apre da solo. Alla palla la sua testa va a {{head}} m/s in questo modello. Così poco piegato non frena le mani: sono al massimo proprio alla palla, {{hands}} m/s.",
+          "gain": "Spingere fa guadagnare qui {{change}} m/s: la testa colpisce la palla a {{head}} invece di {{free}} m/s.",
+          "loss": "Spingere costa qui {{change}} m/s: la testa colpisce la palla a soli {{head}} invece di {{free}} m/s.",
+          "alike": "Spingendo così non cambia quasi nulla: la testa colpisce la palla a {{head}} m/s, come senza spinta."
+        },
+        "speed": "Testa del bastone alla palla",
+        "speed_note": "{{kmh}} km/h, verso il bersaglio",
+        "hands": "Mani alla palla",
+        "hands_note": "al massimo {{top}} m/s",
+        "release": "Rotazione delle braccia quando il bastone si apre",
+        "release_note": "dopo {{time}} di {{whole}} s",
+        "share": "Energia cinetica nel bastone",
+        "share_note": "alla palla: {{club}} J, nelle braccia {{arms}} J",
+        "work": "Lavoro delle spalle",
+        "work_note": "più polsi {{wrist}} J, gravità {{gravity}} J",
+        "stiff": "Braccia e bastone come un’asta dritta",
+        "stiff_note": "stesso momento delle spalle",
+        "coast": "Senza spinta: energia nella testa",
+        "coast_note": "modello più semplice; con una testa di {{kg}} kg le braccia si fermerebbero",
+        "caption": "Visto perpendicolarmente al piano del movimento. Tra due immagini sbiadite passano sempre 0,02 s. La persona dietro è solo accennata e non si muove.",
+        "speeds_caption": "La velocità in ogni momento. In basso a destra il tempo fino alla palla.",
+        "timing_caption": "Quando spingere? Velocità alla palla per una spinta che comincia a rotazioni diverse delle braccia. Finché i polsi non spingono, la curva è disegnata per 15 N·m."
+      },
+      "model": {
+        "intro": "Due aste rigide con una cerniera: le spalle fanno girare la prima, le braccia, con un momento costante. La seconda, il bastone, è appesa ai polsi.",
+        "hold": "All’inizio i polsi devono sostenere il bastone, altrimenti cadrebbe verso l’interno. Più tutto gira veloce, più è tirato verso l’esterno e meno bisogna tenerlo. Quando non serve più, si apre da solo; in questo movimento dopo 54° di rotazione delle braccia.",
+        "hold_reads": "Il momento con cui i polsi devono tenere. La parte centrale è negativa e cresce con il quadrato della velocità di rotazione. Quando M scende a quanto già spingono, il bastone si libera.",
+        "free": "Da lì in poi succedono due cose insieme: le spalle continuano a spingere e il bastone corre avanti alle braccia. Così facendo tira indietro le mani. Lui accelera, loro rallentano.",
+        "energy_reads": "Da dove viene l’energia cinetica di braccia e bastone: dalle spalle, dai polsi se spingono, e dalla caduta. In questo movimento sono 386 J dalle spalle e 46 J dalla caduta; alla palla il 67 % è nel bastone.",
+        "push": "E se i polsi spingono? Con 15 N·m dall’inizio il bastone si apre già dopo 20°. Alla palla le braccia sono allora ruotate solo di 175° invece di 201°, le spalle compiono meno lavoro e la testa, a 45,8 m/s, è più lenta che senza spinta. Spingendo da 120° in poi sono 49,7 m/s.",
+        "coast": "Servono davvero le spalle perché corra avanti? No, mostrò Rod White nel 2006 con il modello più semplice: due masse che prima girano insieme e che poi nulla spinge più. Il bastone si apre, e bastano energia e momento angolare a stabilire quanto è veloce alla fine.",
+        "coast_reads": "Prima entrambi girano alla stessa velocità; dopo il bastone è disteso e ognuno gira per conto suo. Due equazioni per due incognite. Con un angolo retto e una testa di 0,2 kg il 67 % dell’energia finisce nella testa; con 150° solo il 42 %.",
+        "stop_reads": "Tanto dovrebbe pesare la testa perché alla fine le braccia stiano del tutto ferme e lei riceva tutto. Con un angolo retto sarebbero 1,005 kg, cinque volte gli 0,2 kg del modello.",
+        "coast_real": "Nel movimento qui sopra le spalle continuano a tirare fino alla palla. Per questo le braccia rallentano solo un poco e non si fermano."
+      },
+      "computed": {
+        "system": "Due angoli, due equazioni: una per l’insieme attorno alle spalle, una per il bastone attorno ai polsi. Sono legate, perché ognuna contiene entrambe le accelerazioni.",
+        "system_reads": "A sinistra l’inerzia, a destra i momenti: spalle, polsi, gravità e le parti con k, con cui braccia e bastone si tirano a vicenda. Finché i polsi tengono, θ₂ sta fermo e vale solo la prima equazione.",
+        "values": "Equazioni e misure vengono da un lavoro di Chen, Inoue e Shibara del 2007: braccia 7,312 kg e 0,615 m, bastone 0,394 kg e 1,105 m, piano del movimento inclinato di 60°, partenza da fermo con le braccia dritte verso l’alto. Gli autori hanno scelto i 110 N·m delle spalle perché il movimento somigli a quello di un professionista; non sono misurati.",
+        "solved": "Si calcola a passi di un millisecondo con il metodo classico di Runge-Kutta. L’istante in cui il bastone si libera e quello in cui l’asta è verticale alla palla si cercano dentro un passo per bisezione.",
+        "left_out": "Sono tralasciati il tronco, che in realtà ruota anch’esso, la flessione dell’asta, l’aria e la palla stessa. I muscoli tirano meno quando si muovono in fretta; qui il momento resta uguale. E il modello non sa quanto possa ruotare un polso."
+      },
+      "sweet": {
+        "answer": "Perché alla fine tutto il lavoro che le spalle fanno ancora va al bastone, che è leggero. Prima tutto gira insieme, con calma. Poi il bastone si apre, corre avanti e trattiene le braccia. Così toglie loro anche un po’ del loro slancio.",
+        "handover": "Le curve mostrano il passaggio nel movimento con cui comincia la pagina. Negli ultimi 0,065 s le spalle danno ancora 116 J. Eppure le braccia perdono 24 J. Entrambi vanno al bastone, più qualcosa dalla caduta: in tutto 147 J. Se braccia e bastone fossero un’asta dritta, con lo stesso momento la testa arriverebbe solo a 34,5 invece di 47,1 m/s.",
+        "caption": "Energia cinetica nel movimento con cui comincia la pagina. Poco prima della palla la curva delle braccia scende mentre quella del bastone sale ripida.",
+        "early": "Ecco perché l’impazienza non aiuta: chi in questo movimento spinge dall’inizio apre il bastone prima che ci sia molta energia da passare. Questo vale per un bastone molto piegato; con poco angolo, in questo modello aiuta anche spingere presto. Che i polsi lascino soltanto andare un po’ prima o dopo conta poco, secondo White.",
+        "near": "Lo slancio che passa da una parte pesante a una leggera si trova anche qui:"
+      },
+      "symbols": {
+        "arm": "angolo delle braccia, misurato dalla direzione del bersaglio",
+        "wrist": "angolo del bastone rispetto al prolungamento delle braccia",
+        "arm_rate": "velocità di rotazione delle braccia",
+        "arm_gain": "accelerazione angolare delle braccia",
+        "wrist_rate": "velocità di rotazione del bastone rispetto alle braccia",
+        "wrist_gain": "accelerazione angolare del bastone rispetto alle braccia",
+        "club": "momento d’inerzia del bastone attorno ai polsi, qui 0,300",
+        "coupling": "accoppiamento: massa del bastone per lunghezza delle braccia per distanza del suo baricentro dalle mani, qui 0,182",
+        "club_weight": "massimo momento del peso del bastone attorno ai polsi, nel piano inclinato",
+        "arm_weight": "lo stesso per le braccia attorno alle spalle, con il bastone nelle mani",
+        "shoulder": "momento delle spalle",
+        "push": "momento con cui spingono i polsi",
+        "holding": "momento con cui i polsi devono tenere",
+        "arm_energy": "energia cinetica delle braccia",
+        "club_energy": "energia cinetica del bastone",
+        "arm_turned": "angolo di cui sono ruotate le braccia",
+        "wrist_turned": "angolo di cui il bastone si è aperto mentre i polsi spingono",
+        "gravity": "lavoro della gravità",
+        "arm_mass": "massa delle braccia, qui 3 kg in un punto",
+        "head_mass": "massa della testa del bastone",
+        "arm_length": "lunghezza delle braccia, qui 0,67 m",
+        "club_length": "lunghezza del bastone, qui 1 m",
+        "inertia": "momento d’inerzia delle due masse attorno alle spalle finché il bastone è piegato",
+        "together": "velocità di rotazione comune all’inizio",
+        "arm_after": "velocità di rotazione delle braccia alla fine",
+        "club_after": "velocità di rotazione della testa attorno alle spalle alla fine",
+        "cock": "angolo tra braccia e bastone all’inizio",
+        "whole": "momento d’inerzia di braccia e bastone attorno alle spalle; dipende da θ₂",
+        "both": "la parte che lega le due rotazioni: J + k cos θ₂"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "golfswing_v": "velocità della testa del bastone alla palla, verso il bersaglio",
+        "golfswing_a1": "lunghezza delle braccia, 0,615 m",
+        "golfswing_a2": "lunghezza del bastone, 1,105 m",
+        "golfswing_MS": "momento delle spalle",
+        "golfswing_arm_rate": "velocità di rotazione delle braccia",
+        "golfswing_wrist_rate": "velocità di rotazione del bastone rispetto alle braccia",
+        "golfswing_arm": "angolo delle braccia, misurato dalla direzione del bersaglio",
+        "golfswing_E1": "energia cinetica delle braccia",
+        "golfswing_turned": "angolo di cui sono ruotate le braccia",
+        "golfswing_cock": "angolo tra braccia e bastone all’inizio",
+        "golfswing_m2": "massa della testa del bastone",
+        "golfswing_m1": "massa delle braccia, qui 3 kg in un punto",
+        "golfswing_L1": "lunghezza delle braccia, qui 0,67 m",
+        "golfswing_L2": "lunghezza del bastone, qui 1 m",
+        "golfswing_I1": "momento d’inerzia delle braccia attorno alle spalle, 1,150 kg·m²",
+        "golfswing_W": "lavoro delle spalle",
+        "golfswing_W_all": "lavoro delle spalle e della gravità su mezzo giro",
+        "golfswing_I": "momento d’inerzia dell’asta dritta attorno alle spalle",
+        "golfswing_g": "accelerazione di gravità nel piano inclinato di 60°",
+        "golfswing_S": "somma di ogni massa per la sua distanza dalle spalle"
+      },
+      "cases": {
+        "golfswing": {
+          "speed": {
+            "title": "47,07 m/s alla palla",
+            "setting": "Il movimento con cui comincia la pagina.",
+            "reads": "Alla palla l’asta è verticale; la velocità della testa è fatta della rotazione delle braccia e di quella del bastone. La fonte dà 47,0741 m/s.",
+            "why": "Verifica l’intero calcolo con uno pubblicato, con le stesse masse e lunghezze. Quello dà la velocità massima e non il valore della gravità; perciò è ammesso uno scarto dello 0,05 %."
+          },
+          "arms": {
+            "title": "142,7 J restano nelle braccia",
+            "setting": "Il movimento con cui comincia la pagina.",
+            "reads": "L’energia cinetica delle braccia quando il bastone colpisce la palla.",
+            "why": "Verifica il passaggio: prima nelle braccia c’erano già 166 J."
+          },
+          "shoulders": {
+            "title": "386 J dalle spalle",
+            "setting": "Il movimento con cui comincia la pagina.",
+            "reads": "Il lavoro è momento per angolo: 110 N·m finché le braccia sono ruotate di 201°.",
+            "why": "Verifica dove sono le braccia alla palla: 21° oltre la verticale."
+          },
+          "late": {
+            "title": "Spingere tardi fa guadagnare il 5,6 %",
+            "setting": "15 N·m dei polsi non appena le braccia sono ruotate di 120°.",
+            "reads": "Per il momento migliore la fonte dà il 5,6 % in più di 47,0741 m/s, cioè 49,71 m/s.",
+            "why": "Verifica la spinta dei polsi e il suo momento. La fonte prende la velocità massima, fino a 0,08 m/s sopra quella con l’asta verticale; perciò è ammesso lo 0,2 %."
+          },
+          "standing": {
+            "title": "Con 1,005 kg le braccia si fermerebbero",
+            "setting": "Il modello più semplice di White, con il bastone ad angolo retto con le braccia.",
+            "reads": "Con una testa di questa massa, tutta l’energia delle braccia passa in essa.",
+            "why": "Verifica il nocciolo: bastano energia e momento angolare perché il bastone tolga slancio alle braccia. A mano: 3 · 0,67 / (2 · 1 · 1) = 1,005."
+          },
+          "stiff": {
+            "title": "Come asta dritta solo 34,50 m/s",
+            "setting": "Braccia e bastone in linea, 110 N·m, mezzo giro dall’alto in basso.",
+            "reads": "Tutto il lavoro delle spalle e della gravità finisce nella rotazione di un corpo solo.",
+            "why": "Dà il confronto: tanto manca se il bastone non può correre avanti alle braccia.",
+            "step": "S = 7,312 · 0,326 + 0,394 · (0,615 + 0,753) = 2,923 kg·m; g′ = 9,80665 · sin 60° = 8,493 m/s². W = π · 110 + 2 · 8,493 · 2,923 = 395,2 J. I = 1,150 + 0,077 + 0,394 · 1,368² = 1,964 kg·m². Quindi v = 1,72 · √(2 · 395,2 / 1,964) = 34,50 m/s."
+          }
+        }
+      }
+    }
+  }
+}

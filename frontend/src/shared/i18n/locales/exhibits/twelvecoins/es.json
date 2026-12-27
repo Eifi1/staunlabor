@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "twelvecoins": {
+      "at": {
+        "coins": "Doce monedas parecen iguales. Once pesan lo mismo y una es falsa: pesa un poco de menos o un poco de más. Al lado hay una balanza de dos platillos. No indica gramos, solo qué platillo baja.",
+        "try": "Encuentre la moneda falsa con las menos pesadas posibles y averigüe también si pesa de menos o de más. Cada moneda puede fallar de dos maneras: al principio son 24 casos."
+      },
+      "view_scene": "Balanza de dos platillos; debajo, las monedas y para cada una los casos «pesa de más» y «pesa de menos» aún posibles",
+      "view_first": "Gráfico: lo que revela la primera pesada según cuántas monedas hay en los platillos",
+      "view_tree": "Escalera de cuatro filas: 24 casos, tres veces 8, luego montones de 3 y de 2, al final un caso cada uno y tres huecos",
+      "answers": {
+        "left": "baja el platillo izquierdo",
+        "right": "baja el platillo derecho",
+        "level": "en equilibrio"
+      },
+      "drawing": {
+        "heavy": "falsa y pesa de más",
+        "light": "falsa y pesa de menos",
+        "leaves": "{{answer}}: {{left}}"
+      },
+      "chart": {
+        "enough": "Tantas pesadas bastan entonces con seguridad",
+        "placed": "Monedas en ambos platillos",
+        "caption": "La primera pesada. Barras: lo que revela de media, en bits; a trazos, lo máximo que pueden revelar tres respuestas. Intensas: con lo que antes se está seguro. La moneda buena no se cuenta."
+      },
+      "tree": {
+        "caption": "Tres pesadas óptimas para doce monedas, de arriba abajo. Cada montón se divide en «baja el izquierdo», «igual», «baja el derecho». Abajo, la moneda hallada: + pesa de más, − pesa de menos. A trazos: resultados que nunca salen."
+      },
+      "play": {
+        "title": "¿Qué moneda es falsa?",
+        "hint": "Toque una moneda: una vez para el platillo izquierdo, dos para el derecho, tres para retirarla. En cada platillo caben siete.",
+        "caption": "Bajo cada moneda están sus dos casos, mientras sigan siendo posibles. El color dice con qué resultado queda un caso.",
+        "weigh": "Pesar",
+        "best": "Mejor pesada",
+        "again": "Desde el principio, la misma moneda",
+        "draw": "Otra moneda falsa",
+        "coins_group": "Monedas",
+        "coin_left": "Moneda {{coin}}: platillo izquierdo",
+        "coin_right": "Moneda {{coin}}: platillo derecho",
+        "coin_off": "Moneda {{coin}}: fuera de la balanza",
+        "done": "Pesadas hechas",
+        "done_line": "{{left}} contra {{right}}: {{answer}}. Casos posibles después: {{cases}}",
+        "cases_tile": "Casos posibles",
+        "more_tile": "Pesadas que aún bastan con seguridad",
+        "bits_tile": "Esta pesada revela de media",
+        "done_tile": "Pesadas hechas",
+        "coins": "Monedas, una de ellas falsa",
+        "coins_hint": "De tres a trece. Con otro número se empieza de nuevo. Con solo dos monedas no se podría decir cuál es la falsa.",
+        "spare": "Una moneda buena más",
+        "spare_hint": "Lleva el número 0 y es auténtica con seguridad.",
+        "dodges": "La balanza se escabulle",
+        "dodges_hint": "Ninguna moneda es falsa de antemano. La balanza responde de modo que quede el máximo por hacer. Así no hay golpes de suerte.",
+        "status": {
+          "swinging": "La balanza oscila…",
+          "empty": "Hay {{cases}} casos posibles: cada una de las {{coins}} monedas puede pesar de menos o de más. Ponga el mismo número a cada lado.",
+          "uneven": "Izquierda {{left}}, derecha {{right}}: el platillo más lleno baja de todos modos. Solo revela algo el mismo número de monedas.",
+          "idle": "Esta pesada no revela nada: su resultado ya se sabe.",
+          "ready": "Después quedan en el peor caso {{most}} de {{cases}} casos. Con esta pesada bastan desde ahora {{total}} con seguridad, contándola a ella.",
+          "ready_last": "Después de esta pesada la respuesta es segura.",
+          "after": "Aún son posibles {{cases}} casos y {{more}} pesadas bastan con seguridad. Vuelva a colocar monedas.",
+          "after_last": "Aún son posibles {{cases}} casos y una pesada basta con seguridad. Vuelva a colocar monedas.",
+          "which_way": "La moneda {{coin}} es la falsa. Si pesa de menos o de más, lo dirá otra pesada contra una buena.",
+          "found_heavy": "Hallada: la moneda {{coin}} pesa de más. Pesadas empleadas: {{weighings}}.",
+          "found_light": "Hallada: la moneda {{coin}} pesa de menos. Pesadas empleadas: {{weighings}}."
+        }
+      },
+      "model": {
+        "intro": "Se busca uno de varios casos: qué moneda, y si pesa de menos o de más. La balanza tiene tres respuestas. Cada pesada reparte los casos en tres montones, y solo queda uno.",
+        "count": "Puede haber como mucho tantos casos como series distintas de respuestas: tres tras la primera pesada, nueve tras la segunda, 27 tras la tercera.",
+        "count_numbers": "Doce monedas dan 24 casos. Dos pesadas, pues, nunca bastan con seguridad, porque 9 es menos que 24. Tres podrían bastar, porque 27 es más. Si de verdad bastan, contar solo no lo dice.",
+        "bits": "Tanto revela un resultado de media, en bits. Un bit es una respuesta de sí o no con ambas igual de probables. Tres montones iguales son los que más revelan.",
+        "bits_numbers": "Aquí todos los casos se toman como igual de probables. Cuatro contra cuatro reparte los 24 casos en 8, 8 y 8 y revela 1,58 bits. Cinco contra cinco da 10, 10 y 4, es decir 1,48 bits. Seis contra seis nunca queda en equilibrio: 12 y 12, solo 1 bit.",
+        "thirteen": "Con trece monedas son 26 casos, aún menos que 27. Aun así hacen falta cuatro pesadas. En ambos platillos debe haber el mismo número de monedas; si uno baja, queda siempre un número par de casos. Dos pesadas más resuelven nueve como mucho, así que solo pueden ser ocho: cuatro contra cuatro. Pero entonces quedan fuera cinco monedas, que son diez casos.",
+        "spare": "Una moneda buena con seguridad resuelve el problema. Cinco contra cuatro y la buena reparte los 26 casos en 9, 9 y 8, y vuelven a bastar tres pesadas.",
+        "most": "El mayor número de monedas para el que las pesadas bastan con seguridad, sin una moneda buena al lado.",
+        "most_numbers": "Dos pesadas bastan para tres monedas, tres para doce, cuatro para 39 y cinco para 120. Cada pesada más resuelve el triple y tres más.",
+        "history": "El acertijo ya estaba impreso en 1945. Los matemáticos Richard Guy y Richard Nowakowski cuentan, según los cita Wikipedia, que fue tan popular en la Segunda Guerra Mundial que alguien propuso lanzarlo sobre Alemania para estorbar allí el esfuerzo de guerra.",
+        "halving": "Lo mismo con preguntas que solo admiten sí o no:",
+        "entropy": "De dónde viene la medida en bits:"
+      },
+      "computed": {
+        "marks": "La página lleva la cuenta de cada moneda: ambas cosas posibles, solo de menos, solo de más, o buena. Si baja la izquierda, una moneda de la izquierda solo puede pesar de más, una de la derecha solo de menos, y las de fuera son buenas.",
+        "recursion": "Cuántas pesadas bastan con seguridad: una, y luego tantas como necesite el peor de los tres montones. Se elige la pesada para la que esto es mínimo. Si queda un solo caso, W es cero.",
+        "all": "No es una estimación: se prueban todas las pesadas que difieren en el número de monedas de cada clase. Así resulta también que con doce monedas solo cuatro contra cuatro llega con seguridad en tres pesadas; cualquier otro comienzo puede costar cuatro.",
+        "dodge": "La balanza que se escabulle toma la respuesta tras la que pueden hacer falta más pesadas y, en caso de empate, la que deja más casos. Nunca miente: al final siempre hay una moneda que encaja con sus respuestas.",
+        "left_out": "Se omite lo que estorba a una balanza real: el rozamiento, el polvo, una diferencia demasiado pequeña para mover algo. Hay exactamente una moneda falsa, nunca ninguna ni dos. Quien busca solo la moneda, y no si pesa de menos o de más, se arregla con tres pesadas incluso con trece."
+      },
+      "sweet": {
+        "thirds": "Lo mejor que puede garantizar una pesada es que quede solo un tercio de los casos posibles. La balanza no revela más con seguridad, pues solo tiene tres respuestas. El arte está en colocar las monedas de modo que las tres dejen lo mismo: de 24 quedan 8, de 8 a lo sumo 3, de 3 uno.",
+        "off": "Por eso también debe haber monedas fuera de la balanza. Si queda en equilibrio, todas las colocadas son buenas de golpe. Quien pesa seis contra seis regala esa respuesta y se queda con doce casos.",
+        "swap": "La segunda vez, algunas monedas pasan de un platillo al otro. Si bajó 1 2 3 4 contra 5 6 7 8, se pone 1 2 5 contra 3 4 9. Si baja otra vez el mismo lado, es una que se quedó. Si la balanza se inclina al otro lado, es una que cambió. Si queda igual, es una que se retiró."
+      },
+      "symbols": {
+        "c": "número de monedas",
+        "w": "número de pesadas",
+        "N": "número de casos antes de la pesada",
+        "H": "lo que revela el resultado de media",
+        "ni": "número de casos que deja la respuesta i",
+        "cmax": "mayor número de monedas",
+        "W": "pesadas que bastan con seguridad",
+        "S": "estado: lo que se sabe de cada moneda",
+        "g": "una pesada entre todas las posibles",
+        "i": "respuesta: baja izquierda, baja derecha, igual",
+        "Sgi": "estado tras la pesada g y la respuesta i"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twelvecoins_c": "número de monedas",
+        "twelvecoins_w": "número de pesadas",
+        "twelvecoins_H": "lo que revela el resultado de media",
+        "twelvecoins_N": "casos que quedan como mucho",
+        "twelvecoins_ceil": "redondear hacia arriba al entero"
+      },
+      "cases": {
+        "twelvecoins": {
+          "twelve": {
+            "title": "Doce monedas, tres pesadas",
+            "setting": "12 monedas, la balanza vacía.",
+            "reads": "Tanya Khovanova da tres pesadas para la moneda y su defecto. La fórmula dice lo mismo: el logaritmo de 27 en base 3 es 3.",
+            "why": "Comprueba la búsqueda entre todas las pesadas con el acertijo conocido."
+          },
+          "thirteen": {
+            "title": "Trece es una de más",
+            "setting": "13 monedas, cuatro contra cuatro.",
+            "reads": "La fórmula de la tabla de Wikipedia: el logaritmo de 29 en base 3 pasa apenas de 3; hacia arriba, 4. También admite que ninguna moneda sea falsa. Para exactamente una falsa, el mismo artículo dice: con trece, tres pesadas no siempre revelan si pesa de menos o de más.",
+            "why": "Comprueba que la página hace más que contar casos: 26 casos cabrían en 27 series de respuestas."
+          },
+          "reference": {
+            "title": "Una moneda buena ayuda",
+            "setting": "13 monedas y además una buena.",
+            "reads": "Wikipedia: con una moneda auténtica de referencia las sospechosas pueden ser trece, en tres pesadas.",
+            "why": "Comprueba pesadas en las que una moneda buena completa el lado más corto."
+          },
+          "eights": {
+            "title": "Cuatro contra cuatro",
+            "setting": "12 monedas, la primera pesada con cuatro en cada platillo.",
+            "reads": "David MacKay: la primera pesada debe dividir los 24 casos en tres grupos de ocho.",
+            "why": "Comprueba lo que deja una respuesta para monedas a la izquierda, a la derecha y fuera."
+          },
+          "half": {
+            "title": "Seis contra seis",
+            "setting": "12 monedas, todas en la balanza.",
+            "reads": "MacKay: esta pesada solo descarta la mitad de los casos.",
+            "why": "Comprueba el comienzo evidente, que revela demasiado poco."
+          },
+          "second": {
+            "title": "La segunda pesada",
+            "setting": "12 monedas; tras cuatro contra cuatro bajó la izquierda y está puesta la mejor segunda pesada.",
+            "reads": "MacKay divide los ocho casos en 3, 3 y 2. De ahí salen 1,56 bits.",
+            "why": "Comprueba que el botón halla la mejor pesada cuando las monedas ya solo pueden pesar de menos o solo de más.",
+            "step": "Dos respuestas tienen 3 de 8 casos cada una y otra 2 de 8. Cada una cuenta con su parte por el logaritmo de su inverso: dos veces 0,5306 y una 0,5 dan 1,5613."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "longjump": {
+      "at": {
+        "jump": "The long jump counts the distance from the take-off board to the nearest mark in the sand. A body thrown at a given speed goes farthest at 45°, if it lands at the height it started from. Yet top jumpers take off at 15° to 27°.",
+        "you": "Here you choose the take-off angle. The speed that goes with it was measured: for a study of 2005 three experienced long jumpers jumped flat and steep, always with full effort."
+      },
+      "view_scene": "The jump from the side: the jumper on the path of his centre of mass, beside it the same angle at competition speed, flags in the sand",
+      "view_chart": "The distance over the take-off angle, with the jumper's speed and with the speed held",
+      "view_trick": "The speed upwards over the speed ahead, for every angle",
+      "scene": {
+        "own": "your angle, {{deg}}°: {{m}} m",
+        "best": "best, {{deg}}°: {{m}} m",
+        "held": "at competition speed: {{m}} m",
+        "ahead": "ahead {{v}} m/s",
+        "up": "up {{v}} m/s"
+      },
+      "chart": {
+        "axis": "Distance in metres",
+        "foot": "Take-off angle",
+        "own": "with his speed",
+        "held": "speed held",
+        "caption": "Solid: with the speed the jumper reaches at this angle, after a curve through his measured jumps. Dashed: if he kept his competition speed at every angle. The dots belong to your angle."
+      },
+      "trick": {
+        "up": "up, m/s",
+        "ahead": "ahead, m/s",
+        "caption": "Jumper 1. Solid: what he manages from 5° (right) to 50° (left). Dashed: his competition speed turned to other directions. The dots: his best jump and 45° twice."
+      },
+      "play": {
+        "title": "Take off flat or steep",
+        "hint": "Look for the angle that carries farthest. Then jump at 45°.",
+        "caption": "All to scale. The lines are paths of the centre of mass, the flags stand where the sand is broken. Dashed: the same angle at competition speed. The arrows show the speed at the take-off. How he holds his body is drawn, not measured.",
+        "athlete": "Jumper (his best distance)",
+        "take_best": "Best angle",
+        "take_school": "Jump at 45°",
+        "angle": "Take-off angle",
+        "angle_hint": "How steeply the centre of mass leaves the board. Nought would be level.",
+        "pace": "The jumper's speed",
+        "pace_hint": "100 % is measured. Anything else is this page's assumption: the same jumper, that much faster or slower at every angle.",
+        "reach": "Distance",
+        "reach_note": "{{m}} m of it in flight",
+        "best": "At the best angle",
+        "at_deg": "at {{deg}}°",
+        "usual": "Measured at his usual angle",
+        "usual_note": "mean, at {{deg}}°",
+        "speed": "Speed at the take-off",
+        "ahead": "Speed ahead",
+        "up": "Speed upwards",
+        "rise": "Centre of mass rises by",
+        "rise_note": "after the take-off",
+        "drop": "Lands lower by",
+        "drop_note": "the centre of mass",
+        "time": "Time of flight",
+        "held": "At competition speed",
+        "held_note": "{{v}} m/s, rises {{cm}} cm",
+        "athletes": {
+          "first": "1 ({{m}} m)",
+          "second": "2 ({{m}} m)",
+          "third": "3 ({{m}} m)"
+        },
+        "status": {
+          "best": "In this model he gets no farther: {{m}} m at {{deg}}°.",
+          "near": "{{m}} m. Less than 5 cm short of the greatest distance, {{best}} m at {{deg}}°.",
+          "flat": "Flatter than the best angle: only {{up}} m/s go upwards, at {{deg}}° it is {{best_up}} m/s. That makes {{m}} m instead of {{best}} m.",
+          "steep": "Steeper than the best angle: {{v}} m/s of speed are left, at {{deg}}° it is {{best_v}} m/s. That makes {{m}} m instead of {{best}} m."
+        }
+      },
+      "sweet": {
+        "given": "45° is best when the speed is fixed and only the direction is free. The speed is then shared equally between ahead and up. Because the body lands lower here than it takes off, it would be just under 42° for the first jumper.",
+        "legs": "But a jumper has no fixed speed. The run-up takes him ahead, at almost 10 m/s. The take-off leg takes him up, in its short time on the ground. In the model the first jumper reaches at most 3.6 m/s upwards at 5° to 50°, and only 3.9 m/s even straight up. At 45° and competition speed it would have to be 6.8 m/s, and his centre of mass would rise by 2.3 m. In his best jump it rises 0.6 m.",
+        "trade": "So he can only go steeper with less of a run. At 45° he has 4.3 of 9.5 m/s left, and upwards he is not faster then but slower: 3.0 instead of 3.4 m/s. He lands at 2.6 m. The best angle is the one at which a little more height costs just as much run as it gains in time of flight.",
+        "speed": "Speed counts for more than the exact angle. One degree off costs the first jumper 3 cm in the model. If he were 1 % faster at every angle, he would gain a good 12 cm, and his best angle would hardly change."
+      },
+      "model": {
+        "intro": "After the take-off the jumper is a thrown body. What he does with arms and legs in the air does not change the path of his centre of mass, as long as the air is left out.",
+        "sum": "The measured distance has three parts: at the take-off the centre of mass is already ahead of the board, then it flies, and the feet meet the sand ahead of it. At the first jumper's usual angle the flight makes up 92 %.",
+        "flight": "The distance flown is the speed ahead times the time of flight. The flight ends when the centre of mass is lower by h than at the take-off.",
+        "speed": "This is how the speed falls with the angle: almost the top speed while flat, quickly less around the turning point, down to the speed of a jump almost straight up. The formula is fitted to the measured jumps, not derived from the force of the leg.",
+        "run": "The three made the steep jumps from a shorter and slower run-up. The study explains it like this: the jumper plants the foot ahead of his body, to have time to push himself upwards, and that brakes him. From a full run-up, it says, about 30° is the limit.",
+        "to_highjump": "In the high jump only the way up counts, and there another trick helps:",
+        "to_discusthrow": "A discus too goes farthest at less than 45°, but mainly because of the air:"
+      },
+      "computed": {
+        "steps": "To every angle belong a speed, a height at the take-off and the two short stretches before and after the flight. From these the distance follows without steps in time. The program finds the best angle by trying every tenth of a degree from 5° to 50°.",
+        "height": "This is how much lower the centre of mass is at the landing. The upper line is its height at the take-off, the lower one that at the landing. For the first jumper it is 45 to 54 cm.",
+        "compared": "The study found best angles of 20.9°, 21.6° and 25.4°, this page finds 20.8°, 21.5° and 25.4°. In competition the three took off at 21.4°, 23.5° and 22.7° on average, the second in simulated competition jumps.",
+        "sure": "The study gives its best angles with standard errors of 0.7° to 2.1°, the largest for the second jumper. For him the model also reaches too far: 8.60 m at his usual angle, where the measured mean was 7.80 m.",
+        "left_out": "Left out are the air, the wind and falling back after the landing. The landing itself was not filmed in the study: its height and distance were taken from standing jumps. And there are only three jumpers, all men."
+      },
+      "symbols": {
+        "d": "measured distance",
+        "da": "centre of mass ahead of the board at the take-off",
+        "df": "distance the centre of mass flies",
+        "dl": "mark in the sand ahead of the centre of mass at the landing",
+        "v": "speed at the take-off",
+        "theta": "take-off angle",
+        "vx": "speed ahead",
+        "vy": "speed upwards",
+        "h": "how much lower the centre of mass lands",
+        "g": "acceleration of gravity, 9.81 m/s²",
+        "fastest": "top speed, quite flat",
+        "slowest": "speed of a jump almost straight up",
+        "bend": "angle at the curve's turning point",
+        "a": "how steeply the curve falls there",
+        "H": "height of the centre of mass in a jump straight up",
+        "AB": "fitted numbers, B per degree",
+        "l": "height of the body"
+      }
+    },
+    "checks": {
+      "cases": {
+        "longjump": {
+          "best1": {
+            "title": "The first jumper: about 21°",
+            "setting": "Jumper 1, best angle, measured speed.",
+            "reads": "The angle at which he gets farthest.",
+            "why": "Checks the whole calculation against the study's result. Its standard error is 0.7°."
+          },
+          "best2": {
+            "title": "The second jumper: about 22°",
+            "setting": "Jumper 2, best angle, measured speed.",
+            "reads": "The angle at which he gets farthest.",
+            "why": "His speed falls off more slowly than the first one's. The study's standard error here is 2.1°."
+          },
+          "best3": {
+            "title": "The third jumper: about 25°",
+            "setting": "Jumper 3, best angle, measured speed.",
+            "reads": "The angle at which he gets farthest.",
+            "why": "Each has a best angle of his own. This one took off flatter in competition, at 22.7°."
+          },
+          "held": {
+            "title": "42°, if the speed stayed",
+            "setting": "Jumper 1 with his competition speed at every angle.",
+            "reads": "The best angle when the speed is held.",
+            "why": "Shows what the 45° of the schoolbook assume. The source gives whole degrees."
+          },
+          "usual": {
+            "title": "7.89 m in competition",
+            "setting": "Jumper 1 at his usual angle of 21.4°.",
+            "reads": "His distance, the mean of 23 competition jumps.",
+            "why": "Checks that the three parts add up to the measured distance. The jumps scatter by 0.16 m."
+          },
+          "flight": {
+            "title": "The flight at 45°",
+            "setting": "Jumper 1, 45°.",
+            "reads": "How far the centre of mass flies.",
+            "why": "The same distance by the study's formula instead of the time of flight.",
+            "step": "At 45° he has 4.27 m/s, and the centre of mass lands 0.47 m lower. Put into the formula this gives 2.25 m."
+          }
+        }
+      },
+      "symbols": {
+        "longjump_d": "measured distance",
+        "longjump_da": "centre of mass ahead of the board at the take-off",
+        "longjump_df": "distance the centre of mass flies",
+        "longjump_dl": "mark in the sand ahead of the centre of mass at the landing",
+        "longjump_v": "speed at the take-off",
+        "longjump_theta": "take-off angle",
+        "longjump_h": "how much lower the centre of mass lands",
+        "longjump_g": "acceleration of gravity, 9.81 m/s²",
+        "longjump_w": "intermediate value, 1 for a landing at the same height"
+      }
+    }
+  }
+}

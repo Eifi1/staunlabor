@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "sunsync": {
+      "at": {
+        "globe": "Mettete attorno a un mappamondo un cerchio che passi sopra i due poli e portateli in tondo attorno a una lampada, senza girare il cerchio. All’inizio punta verso la lampada. Un quarto di giro dopo sta di traverso, sopra la sera e il mattino.",
+        "satellite": "Lo stesso accadrebbe all’orbita di un satellite se la Terra fosse una sfera esatta: manterrebbe la sua direzione rispetto alle stelle e il satellite passerebbe ogni giorno a un’altra ora. Eppure molti satelliti che fotografano la Terra passano sempre alla stessa ora locale. Qui potete provare come si fa. Tutto è calcolato, non misurato."
+      },
+      "view_scene": "A sinistra la Terra nel suo cammino attorno al Sole con l’orbita del satellite, a destra la Terra dall’alto con l’orbita come lancetta",
+      "view_lap": "Grafico: l’ora locale sotto il satellite durante un giro, secondo la latitudine",
+      "view_tilt": "Grafico: l’inclinazione con cui l’ora resta, secondo la quota dell’orbita",
+      "drawing": {
+        "sun": "Sole",
+        "day": "Giorno {{day}}",
+        "equator": "All’equatore: {{time}}"
+      },
+      "chart": {
+        "latitude": "latitudine",
+        "local": "ora locale (h)",
+        "lap_caption": "Un giro: che ora locale è sotto il satellite. In grigio la notte com’è all’equinozio. Tratteggiata la vostra latitudine; i punti sono i due passaggi.",
+        "tilt": "inclinazione sull’equatore",
+        "height": "quota sopra il suolo (km)",
+        "end": "fine a {{km}} km",
+        "tilt_caption": "Con questa inclinazione l’ora nel modello resta ferma. 90° vuol dire dritto sopra i poli. Più alta è l’orbita, più debole è l’effetto del rigonfiamento e più deve inclinarsi. Il punto è Sentinel-2 con la sua inclinazione reale."
+      },
+      "play": {
+        "title": "Inclinare l’orbita",
+        "hint": "Lasciate passare un anno. Dritto sopra i poli il satellite passa ogni giorno un po’ prima. Cercate l’inclinazione con cui l’ora resta ferma.",
+        "caption": "A sinistra l’anno, in chiaro i mesi passati. A destra la Terra da nord, il Sole sempre a sinistra, attorno l’ora locale. Il punto grosso mostra dove l’orbita passa l’equatore verso sud, l’anello esterno dove lo faceva il primo giorno. In un secondo passano 15 giorni; il satellite stesso è disegnato troppo lento.",
+        "tilt": "Inclinazione",
+        "tilt_hint": "Rispetto all’equatore. 0° sta nell’equatore, 90° passa dritto sopra i poli. Oltre, il satellite vola contro la rotazione della Terra.",
+        "height": "Quota",
+        "height_hint": "Sopra l’equatore. Più in alto, più dura un giro e meno l’orbita sente il rigonfiamento della Terra.",
+        "hour": "Ora del primo giorno",
+        "hour_hint": "Ora locale in cui il satellite passa l’equatore verso sud. 10,5 h vuol dire 10:30.",
+        "day": "Giorni dall’inizio",
+        "latitude": "La vostra latitudine",
+        "latitude_hint": "A nord dell’equatore positiva, a sud negativa. Il 47° parallelo passa per il centro della Svizzera.",
+        "orbit": "Orbita",
+        "orbits": {
+          "polar": "Sopra i poli",
+          "sentinel": "Sentinel-2",
+          "station": "Stazione spaziale"
+        },
+        "fit": "Adatta l’inclinazione",
+        "lat_n": "{{n}}° nord",
+        "lat_s": "{{n}}° sud",
+        "lat_0": "{{n}}° (equatore)",
+        "place_line": "A {{place}} passa verso sud alle {{south}} ora locale, verso nord alle {{north}}.",
+        "place_none": "Questa orbita non attraversa mai {{place}}.",
+        "node_tile": "L’orbita ruota al giorno",
+        "slip_tile": "L’ora si sposta al giorno",
+        "year_tile": "… e all’anno",
+        "sync_tile": "Inclinazione giusta",
+        "lap_tile": "Un giro",
+        "laps_tile": "Giri al giorno",
+        "status": {
+          "exact": "L’ora resta: in questo modello il satellite passa tutto l’anno alla stessa ora locale.",
+          "kept": "L’ora resta quasi ferma: in questo modello si sposta di soli {{min}} minuti in un anno.",
+          "early_round": "Ogni giorno il satellite passa {{min}} minuti prima. Dopo {{days}} giorni ha fatto il giro delle 24 ore.",
+          "late_round": "Ogni giorno il satellite passa {{min}} minuti dopo. Dopo {{days}} giorni ha fatto il giro delle 24 ore.",
+          "early": "Ogni giorno il satellite passa {{min}} minuti prima; in un anno fanno {{hours}} ore.",
+          "late": "Ogni giorno il satellite passa {{min}} minuti dopo; in un anno fanno {{hours}} ore.",
+          "none": "A questa quota nessuna inclinazione mantiene l’ora nel modello.",
+          "flat": "Questa orbita sta nell’equatore. Il satellite non lo attraversa mai, perciò non c’è un’ora che possa restare."
+        }
+      },
+      "model": {
+        "intro": "L’ora locale è l’angolo rispetto al Sole: 15° sono un’ora. Poiché la Terra gira attorno al Sole, in un anno questo fa un giro davanti alle stelle, poco meno di un grado al giorno. Un’orbita che mantiene la direzione rispetto alle stelle resta quindi indietro ogni giorno di quel grado. Perché l’ora resti, anche l’orbita deve ruotare.",
+        "turns": "Ecco quanto in fretta il rigonfiamento della Terra fa ruotare l’orbita. Più è bassa e vicina all’equatore, più in fretta; dritto sopra i poli, per niente.",
+        "sides": "Il segno conta. Se il satellite vola nel verso della rotazione terrestre, l’orbita ruota verso ovest, dalla parte sbagliata. Solo oltre 90° ruota verso est, dietro al Sole.",
+        "sync": "Con questa inclinazione l’orbita ruota tanto in fretta quanto avanza il Sole.",
+        "numbers": "A 600 km di quota sono 97,8°, a 800 km 98,6°. Più in alto il rigonfiamento agisce meno e l’orbita deve inclinarsi di più. A 5974 km starebbe nell’equatore, a 180°. Ancora più in alto, in questo modello nessuna orbita circolare tiene il passo.",
+        "slip": "Così si sposta l’ora del passaggio all’equatore. Se l’orbita non ruota, il satellite passa ogni giorno 3,9 minuti prima, 2 ore in un mese, 24 in un anno.",
+        "along": "Inclinata vuol dire anche che lungo il cammino il satellite attraversa altri meridiani. Questo è l’angolo tra un luogo e il punto in cui il satellite passa l’equatore.",
+        "places": "Perciò le dieci e mezza valgono solo all’equatore. Sopra il 47° parallelo, con l’inclinazione giusta, sono le 11:07 e di notte, verso nord, le 21:53. Ma anche queste ore restano per tutto l’anno. Ogni latitudine ha le sue.",
+        "real": "A un satellite vero non basta questa sola inclinazione. Anche lassù l’aria lo frena ancora un poco, la Luna e il Sole lo attirano, e la Terra non è irregolare solo all’equatore. Perciò questi satelliti hanno propulsori con cui correggono l’orbita. Sentinel-2 vola a 98,62°; in questo modello sarebbero 98,54°.",
+        "gyroscope": "Perché qualcosa che gira si sposta di lato invece di ribaltarsi:",
+        "analemma": "Si intende l’ora di un orologio regolare. Una meridiana a volte è avanti e a volte indietro:",
+        "geostation": "Un satellite che non passa alla stessa ora, ma non se ne va mai:"
+      },
+      "symbols": {
+        "node": "velocità con cui il piano dell’orbita ruota attorno all’asse terrestre, positiva verso est",
+        "J2": "misura del rigonfiamento della Terra, 0,00108",
+        "R": "raggio della Terra all’equatore",
+        "a": "raggio dell’orbita, dal centro della Terra",
+        "n": "velocità angolare del satellite",
+        "i": "inclinazione dell’orbita sull’equatore",
+        "i_sun": "inclinazione con cui l’ora resta",
+        "t": "ora locale del passaggio dell’equatore verso sud",
+        "t0": "la stessa ora il primo giorno",
+        "sun": "velocità del Sole davanti alle stelle, 0,9856° al giorno",
+        "d": "giorni dall’inizio",
+        "Delta": "angolo tra i meridiani del luogo e del passaggio, positivo verso est; 15° sono un’ora",
+        "phi": "latitudine del luogo, positiva verso nord",
+        "mu": "attrazione della Terra: costante di gravitazione per massa",
+        "h": "quota sopra l’equatore"
+      },
+      "computed": {
+        "closed": "Qui nessuna orbita viene seguita passo per passo. La formula qui sopra dà già la media su un giro: in una parte del giro il rigonfiamento fa ruotare di più l’orbita, in un’altra per niente. Da quota e inclinazione segue la velocità dell’orbita, e da questa l’ora di ogni giorno.",
+        "lap": "La velocità del satellite segue dalla quota. A 786 km un giro dura 100,6 minuti, cioè 14,3 giri al giorno.",
+        "left_out": "Tralasciati: il freno dell’aria, l’attrazione della Luna e del Sole, le irregolarità più fini della Terra e le orbite che non sono cerchi. Come prova, l’attrazione della Terra schiacciata è stata calcolata passo per passo per tre orbite su 15 giri: la formula se ne scosta di meno di mezzo per cento."
+      },
+      "sweet": {
+        "why": "Il trucco è mettere l’orbita storta apposta. La Terra è più spessa all’equatore, e questo rigonfiamento tira il satellite un po’ verso l’equatore da entrambi i lati. Un disco fermo si ribalterebbe così nell’equatore. Il satellite che gira si comporta come un giroscopio: la sua orbita mantiene l’inclinazione e ruota invece lentamente attorno all’asse della Terra.",
+        "tilt": "Serve un giro all’anno, poco meno di un grado al giorno. A 786 km basta, nel modello, un’orbita inclinata di 8,5° oltre i poli. Il satellite non consuma carburante per questo: a farla ruotare è la Terra. Ma bisogna essere precisi: un grado di errore sposta l’ora di 2,8 ore in un anno.",
+        "light": "Ne vale la pena, perché così la luce cade in modo simile in tutte le immagini di un luogo; solo la stagione la cambia ancora. Sentinel-2 passa alle 10:30 perché allora il Sole è già abbastanza alto e spesso ci sono ancora poche nuvole. Altri satelliti seguono il crepuscolo e hanno quasi sempre il Sole sulle celle solari. Una stazione spaziale a 400 km, inclinata di 51,6°, non segue nessun orologio: passa ogni giorno 24 minuti prima e completa il giro in 60 giorni.",
+        "earthbulge": "Da dove viene il rigonfiamento della Terra:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunsync_i": "inclinazione dell’orbita sull’equatore",
+        "sunsync_a": "raggio dell’orbita, dal centro della Terra",
+        "sunsync_R": "raggio della Terra all’equatore",
+        "sunsync_n": "velocità angolare del satellite",
+        "sunsync_J2": "misura del rigonfiamento della Terra, 0,00108",
+        "sunsync_mu": "attrazione della Terra: costante di gravitazione per massa",
+        "sunsync_T": "durata di un giro",
+        "sunsync_node": "velocità con cui il piano dell’orbita ruota attorno all’asse terrestre, positiva verso est",
+        "sunsync_sun": "velocità del Sole davanti alle stelle, 0,9856° al giorno",
+        "sunsync_Delta": "angolo tra i meridiani del luogo e del passaggio, positivo verso est; 15° sono un’ora",
+        "sunsync_t": "ora locale del passaggio dell’equatore verso sud"
+      },
+      "cases": {
+        "sunsync": {
+          "sentinel": {
+            "title": "L’inclinazione di Sentinel-2",
+            "setting": "Quota 786 km, inclinazione 98,62°, inizio alle 10:30.",
+            "reads": "Copernicus indica 98,62° per il satellite. La formula della pagina trova 98,54° per la sua quota.",
+            "why": "Confronta il modello con un satellite vero. Il modello conosce solo il rigonfiamento della Terra, non le irregolarità più fini; perciò è ammesso lo 0,2 %."
+          },
+          "wikipedia": {
+            "title": "L’esempio di Wikipedia",
+            "setting": "Quota 822 km, cioè 7200 km dal centro della Terra.",
+            "reads": "Con un raggio di 7200 km un’inclinazione di 98,7° mantiene l’ora.",
+            "why": "Confronta la formula dell’inclinazione giusta con un calcolo altrui."
+          },
+          "lap": {
+            "title": "Quattordici giri al giorno",
+            "setting": "Quota 894 km, inclinazione 99°.",
+            "reads": "Una tabella del Jet Propulsion Laboratory dà per 893,79 km un giro di 6171,43 s.",
+            "why": "Dalla velocità del satellite dipende quanto in fretta ruota l’orbita. Qui viene controllata da sola."
+          },
+          "westward": {
+            "title": "La direzione sbagliata",
+            "setting": "Quota 800 km, inclinazione 56°.",
+            "reads": "Wikipedia, «Nodal precession»: l’orbita ruota di 3,683° al giorno verso ovest.",
+            "why": "Controlla velocità e segno per un’orbita che vola con la Terra. La fonte arrotonda strada facendo."
+          },
+          "limit": {
+            "title": "Più in alto non si può",
+            "setting": "Quota 5974 km, inclinazione 179°.",
+            "reads": "Da 12 352 km dal centro della Terra nessuna orbita circolare mantiene più l’ora.",
+            "why": "Controlla la fine della curva, dove non basta più nemmeno l’inclinazione migliore."
+          },
+          "latitude": {
+            "title": "L’ora sopra il 47° parallelo",
+            "setting": "Quota 786 km, inclinazione 98,62°, inizio alle 10:30, latitudine 47.",
+            "reads": "Verso sud lì sono le 11,12 h, cioè le 11:07.",
+            "why": "La pagina segue il satellite sul suo cerchio. Qui il triangolo sulla sfera arriva allo stesso risultato.",
+            "step": "Orbita, equatore e meridiano del luogo formano un triangolo rettangolo sulla sfera. Con tan a = tan A · sen b, a = 47° e A = 180° − 98,62° = 81,38°, sen b = 0,1626 e b = 9,36°. A 15° all’ora sono 0,62 h dopo le dieci e mezza."
+          }
+        }
+      }
+    }
+  }
+}

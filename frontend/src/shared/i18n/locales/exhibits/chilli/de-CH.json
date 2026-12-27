@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "chilli": {
+      "at": {
+        "bite": "Sie beissen in eine Chilischote, und der Mund brennt. Die Schote ist nicht heisser als eine Gurke. In den Nervenenden sitzen Kanäle, die sich bei Hitze öffnen und so vor dem Verbrennen warnen. Das Capsaicin der Chilischote öffnet dieselben Kanäle.",
+        "you": "Hier stellen Sie ein, wie warm der Mund ist und wie viel Capsaicin an die Kanäle kommt. Wie viele offen stehen, sagt ein Modell, dessen Zahlen aus Messungen an gezüchteten Zellen stammen; die Spannung der Nervenzelle ist angenommen. Wie stark es brennt, sagt es nicht."
+      },
+      "view_scene": "Links ein Thermometer mit der Temperatur im Mund und der, für die der Chili steht; rechts zwanzig Kanäle, offen oder zu",
+      "view_chart": "Wie viele Kanäle offen stehen, über der Temperatur, mit und ohne Chili",
+      "view_trick": "Für welche Temperatur das Capsaicin bei 37 °C steht, über seiner Menge",
+      "scene": {
+        "mouth": "Im Mund",
+        "channels": "20 Kanäle im Nervenende",
+        "degrees": "{{t}} °C",
+        "like": "wie {{t}} °C",
+        "open": "{{n}} von {{all}} offen"
+      },
+      "chart": {
+        "open": "offene Kanäle, %",
+        "temperature": "Temperatur im Mund, °C",
+        "with": "mit Chili",
+        "without": "ohne",
+        "like": "wirkt wie, °C",
+        "capsaicin": "Capsaicin am Kanal, nmol/L",
+        "caption": "Der volle Punkt ist Ihr Mund. Gehen Sie von ihm waagrecht nach rechts: Beim hohlen Punkt stehen ohne Chili gleich viele Kanäle offen. Liegt er über 45 °C, fehlt er im Bild."
+      },
+      "play": {
+        "title": "Chili oder Hitze?",
+        "hint": "Öffnen Sie gleich viele Kanäle, einmal mit Wärme und einmal mit Chili.",
+        "caption": "Ein Punkt über der Haut der Nervenzelle steht für 5 nmol/L Capsaicin. Von den zwanzig Kanälen stehen gerundet so viele offen, wie das Modell sagt. In Wirklichkeit geht jeder ständig auf und zu.",
+        "choice": {
+          "plain": "Nichts",
+          "chilli": "Chili",
+          "soup": "Heisse Suppe",
+          "both": "Heisse Suppe mit Chili",
+          "cold": "Chili und kaltes Wasser"
+        },
+        "temperature_c": "Temperatur im Mund",
+        "temperature_c_hint": "Ohne Essen und Trinken sind es hier 37 °C.",
+        "capsaicin_nm": "Capsaicin am Kanal",
+        "capsaicin_nm_hint": "10 nmol/L sind etwa 3 Millionstel Gramm in einem Liter.",
+        "voltage_mv": "Spannung der Nervenzelle",
+        "voltage_mv_hint": "Innen gegen aussen. −60 mV sind hier angenommen.",
+        "open": "Offene Kanäle",
+        "open_without": "Ohne Chili wären es",
+        "like": "Wirkt wie",
+        "like_note": "so warm wäre es ohne Chili",
+        "half": "Die Hälfte offen ab",
+        "cool": "Kühlen hebt es auf bei",
+        "cool_note": "dann offen wie bei 37 °C ohne Chili",
+        "shift": "Verschiebung durch Chili",
+        "beyond": "Über 45 °C ist das Modell nicht mehr mit Messungen verglichen. Diese Temperatur ist nur gerechnet.",
+        "status": {
+          "plain": "{{t}} °C, kein Chili: In diesem Modell stehen {{open}} % der Kanäle offen.",
+          "chilli": "{{t}} °C mit Chili: In diesem Modell stehen {{open}} % der Kanäle offen, so viele wie ohne Chili bei {{like}} °C.",
+          "cooled": "{{t}} °C mit Chili: In diesem Modell stehen {{open}} % der Kanäle offen, nicht mehr als bei 37 °C ohne Chili ({{usual}} %). Das Capsaicin ist noch da."
+        }
+      },
+      "sweet": {
+        "trick": "Der Kanal hat nur eine Antwort: offen. Ob Wärme ihn geöffnet hat oder Capsaicin, sieht ihm der Nerv nicht an. Darum lässt sich jeder Menge Capsaicin eine Temperatur zuordnen. 10 nmol/L wirken in diesem Modell bei 37 °C wie 43 °C, 28.5 nmol/L wie rund 49 °C. Der Mund wird davon nicht heiss.",
+        "caption": "So warm wirkt ein 37 °C warmer Mund in diesem Modell, je nach Menge des Capsaicins. Der Punkt steht bei 10 nmol/L. Über 45 °C ist die Kurve nur gerechnet.",
+        "cold": "Es geht auch rückwärts. Kühlt der Mund von 37 auf rund 31 °C ab, stehen in diesem Modell trotz 10 nmol/L nicht mehr Kanäle offen als sonst. Doch das Capsaicin bleibt, wo es ist. Wird der Mund wieder warm, öffnen sie sich wieder.",
+        "milk": "Und Milch? Nolden und andere liessen 2019 sieben Getränke nach scharfem Tomatensaft trinken. Alle linderten das Brennen, am stärksten Vollmilch, Magermilch und Kool-Aid, ein Getränk mit Fruchtaroma. Dass Magermilch mithielt, spricht laut der Arbeit eher für das Eiweiss als für das Fett. Als möglichen Grund nennt sie auch den Zucker. Geklärt ist es nicht, und dieses Modell sagt dazu nichts."
+      },
+      "model": {
+        "intro": "Der Kanal heisst TRPV1. Thomas Voets und andere setzten 2004 den menschlichen Kanal in gezüchtete Zellen ein und massen, wie viel Strom er bei verschiedener Wärme und Spannung durchlässt. Ihnen genügte ein Modell mit zwei Zuständen: zu und offen. Beide wechseln ständig, und wärmer heisst öfter offen.",
+        "gate": "Der Anteil P der offenen Kanäle. Öffnen kostet Energie: 184 800 J/mol mehr als Schliessen. Je wärmer es ist, desto leichter wird sie aufgebracht. Die Spannung hilft mit, denn im Kanal sitzt elektrische Ladung. Die Zahl 71.9 stammt aus den gemessenen Geschwindigkeiten des Öffnens und Schliessens.",
+        "shift": "Capsaicin wirkt wie zusätzliche Spannung ΔV, höchstens etwa 200 mV. Die Hälfte davon ist bei 28.5 nmol/L erreicht. Beide Zahlen stehen in der Arbeit. Die Form der Kurve dazwischen ist hier ergänzt.",
+        "measured": "Wie gut stimmt das? Das Modell verfehlt die sieben Messpunkte der Arbeit für verschieden warme Zellen um höchstens etwa 25 mV. Das entspricht rund 3 °C. So genau sind auch die Temperaturen auf dieser Seite zu lesen.",
+        "threshold": "Oft steht, der Kanal öffne sich ab 43 °C. In diesem Modell gibt es keine solche Schwelle: Ohne Chili stehen bei 37 °C schon 20 % offen, bei 43 °C rund die Hälfte. Diese Anteile hängen an der angenommenen Spannung. Bei −100 mV wären es 8 und 26 %. Wie viele offene Kanäle ein Nerv braucht, um Hitze zu melden, sagt das Modell nicht.",
+        "birds": "Vögel fressen Chilischoten, ohne dass es sie stört. Jordt und Julius zeigten 2002 am Huhn, warum: Sein Kanal öffnet sich bei Hitze, aber nicht auf Capsaicin. Die Vögel tragen die Samen weiter.",
+        "scoville": "Die Schärfe in Scoville misst nicht den Kanal, sondern die Zunge: Man verdünnt einen Auszug mit Zuckerwasser, bis von fünf Prüfenden mindestens drei nichts mehr merken. Reines Capsaicin wird mit 16 Millionen angegeben. Ein Gramm wäre demnach erst in rund 16 Tonnen Zuckerwasser für die meisten nicht mehr zu merken.",
+        "to_contact": "Auch ohne Chili meldet die Haut nicht einfach die Temperatur:",
+        "to_nerve": "Wie die Meldung dann durch den Nerv läuft:"
+      },
+      "computed": {
+        "closed": "Hier bewegt sich nichts, und nichts wird Schritt für Schritt gerechnet. Jede Zahl folgt direkt aus einer Formel. Gezeigt ist der Zustand, der sich bei fester Wärme einstellt, wenn gleich viele Kanäle auf- wie zugehen.",
+        "like": "Die Temperatur T*, bei der ohne Capsaicin gleich viele Kanäle offen stehen. Capsaicin senkt den Energiebedarf E, und das zählt so viel wie eine im selben Verhältnis höhere absolute Temperatur. Mit 10 nmol/L sind es 1.9 % mehr: aus 310 K werden 316 K.",
+        "assumed": "Angenommen ist die Spannung der Nervenzelle, −60 mV. Sie ändert die Anteile stark, die Temperatur T* fast nicht. Angenommen ist auch, dass Capsaicin bei jeder Wärme gleich stark verschiebt; gemessen wurde das bei 24 bis 26 °C.",
+        "left_out": "Nicht im Modell: dass der Kanal bei viel Capsaicin ermüdet, laut der Arbeit deutlich ab mehr als 100 nmol/L, weshalb der Regler dort endet. Ebenso fehlen Säure, die den Kanal auch öffnet, wie viel Capsaicin von einem Bissen beim Nerv ankommt, und das Gefühl selbst."
+      },
+      "symbols": {
+        "P": "Anteil der offenen Kanäle, von 0 bis 1",
+        "dE": "Energie zum Öffnen minus Energie zum Schliessen: 184 800 J/mol",
+        "z": "Ladung, die sich beim Öffnen bewegt, in Elementarladungen: 0.71",
+        "F": "Faraday-Konstante: 96 500 C/mol",
+        "V": "Spannung der Nervenzelle, innen gegen aussen",
+        "dV": "Verschiebung durch das Capsaicin",
+        "R": "Gaskonstante: 8.31 J/(mol K)",
+        "T": "absolute Temperatur im Mund: °C plus 273.15",
+        "c": "Capsaicin am Kanal",
+        "like": "absolute Temperatur, die ohne Capsaicin gleich viele Kanäle öffnet",
+        "E": "Energie, die bei der Spannung V zum Öffnen fehlt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chilli_middle": "Spannung, bei der die Hälfte der Kanäle offen steht",
+        "chilli_half": "Temperatur, bei der die Hälfte der Kanäle offen steht",
+        "chilli_ratio": "offene Kanäle geteilt durch geschlossene",
+        "chilli_cool": "absolute Temperatur des gekühlten Mundes",
+        "chilli_shift": "Verschiebung durch das Capsaicin",
+        "chilli_like": "absolute Temperatur, die ohne Capsaicin gleich viele Kanäle öffnet",
+        "chilli_energy": "Energie, die bei der Spannung V zum Öffnen fehlt",
+        "chilli_charge": "Ladung, die sich beim Öffnen bewegt, in Elementarladungen: 0.71",
+        "chilli_faraday": "Faraday-Konstante: 96 500 C/mol"
+      },
+      "cases": {
+        "chilli": {
+          "middle": {
+            "title": "Bei 22 °C braucht es rund 118 mV",
+            "setting": "22 °C, kein Capsaicin.",
+            "reads": "Die Spannung, bei der die Hälfte der Kanäle offen steht, aus dem Diagramm der Arbeit abgelesen.",
+            "why": "Vergleicht das Modell mit einem Messpunkt. Erlaubt ist dessen Fehlerbalken, 14 mV. Andere Punkte trifft das Modell schlechter, bei 25 °C liegt es 19 mV daneben."
+          },
+          "shift": {
+            "title": "100 nmol/L verschieben um rund 152 mV",
+            "setting": "25 °C, 100 nmol/L Capsaicin.",
+            "reads": "Um wie viel Capsaicin die Kurve zu tieferen Spannungen schiebt, aus dem Diagramm der Arbeit abgelesen.",
+            "why": "Prüft die hier ergänzte Form der Kurve; sie gibt 156 mV. Erlaubt ist der Fehlerbalken, 19 mV. Bei 1 nmol/L gibt sie zu wenig: 7 statt etwa 17 mV."
+          },
+          "threshold": {
+            "title": "Die Hälfte offen bei rund 43 °C",
+            "setting": "43 °C, kein Capsaicin, −60 mV.",
+            "reads": "Die Temperatur, bei der ohne Capsaicin die Hälfte der Kanäle offen steht.",
+            "why": "Vergleicht das Modell mit der üblichen Angabe «über 43 °C». Das Modell hat keine Schwelle, und die Übereinstimmung hängt an der angenommenen Spannung: Bei −100 mV wären es 48 °C."
+          },
+          "steep": {
+            "title": "Zehn Grad mehr: rund elfmal so leicht offen",
+            "setting": "Von 25 auf 35 °C, kein Capsaicin, 0 mV.",
+            "reads": "Offene geteilt durch geschlossene Kanäle bei 35 °C, verglichen mit 25 °C.",
+            "why": "Prüft, wie steil die Wärme den Kanal öffnet. Erlaubt sind 5 %, denn der Faktor hängt etwas davon ab, welche zehn Grad gemeint sind, und die Arbeit nennt sie nicht.",
+            "step": "Laut der Arbeit öffnet der Kanal bei zehn Grad mehr 14.8-mal so schnell und schliesst 1.35-mal so schnell. Im Gleichgewicht zählt das Verhältnis: 14.8/1.35 = 10.96. Diese Faktoren folgen aus den Energien allein, darum gilt der Vergleich bei 0 mV."
+          },
+          "like": {
+            "title": "10 nmol/L bei 37 °C wirken wie 42.96 °C",
+            "setting": "37 °C, 10 nmol/L Capsaicin, −60 mV.",
+            "reads": "Die Temperatur, die ohne Capsaicin gleich viele Kanäle öffnet.",
+            "why": "Prüft den Kern der Seite. Die Seite rechnet T* direkt aus. Hier wird die Temperatur gesucht, bei der die beiden Geschwindigkeiten der Arbeit dasselbe Verhältnis haben.",
+            "step": "Die Geschwindigkeiten und die Verschiebung stehen in der Arbeit, −60 mV und die Form der Verschiebung sind angenommen. Die Temperatur wird durch Halbieren gefunden."
+          },
+          "cool": {
+            "title": "Bei 31.16 °C ist der Chili aufgehoben",
+            "setting": "10 nmol/L Capsaicin, −60 mV; der Knopf stellt 31 °C ein.",
+            "reads": "Die Temperatur, bei der trotz Capsaicin nur so viele Kanäle offen stehen wie sonst bei 37 °C.",
+            "why": "Prüft den umgekehrten Weg: wie viel Kühlung das Capsaicin aufwiegt, solange sie anhält.",
+            "step": "Aus denselben Zahlen wie zuvor. Gesucht ist die Temperatur, bei der mit Capsaicin das Verhältnis der Geschwindigkeiten so gross ist wie ohne bei 37 °C."
+          }
+        }
+      }
+    }
+  }
+}

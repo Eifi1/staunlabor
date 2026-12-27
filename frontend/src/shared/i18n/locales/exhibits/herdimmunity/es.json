@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "herdimmunity": {
+      "view": "Ciudad de {{people}} personas, {{open}} sin protección; enfermas ahora: {{ill}}, ya han estado enfermas: {{had}}",
+      "view_hundred": "Barras: cuántos de cien brotes alcanzaron qué parte de las personas sin protección",
+      "hundred_axis": "sin protección que enfermaron, %",
+      "chart": {
+        "view": "La parte que debe ser inmune sube con R₀, primero deprisa y luego despacio hacia el 100 %",
+        "axis_share": "inmunes necesarios, %",
+        "axis_r0": "contagios por persona, R₀",
+        "flu": "Gripe, adicional",
+        "measles": "Sarampión"
+      },
+      "at": {
+        "town": "Una ciudad de 1600 personas. Los cuadrados verdes están vacunados, los puntos azules no. Una persona sin protección contrae el sarampión y contagia a otras, y estas a otras más.",
+        "do": "Ponga en marcha el brote. Suba después la parte de vacunados hasta que las cadenas se rompan. Y por último haga que las personas sin protección vivan juntas."
+      },
+      "play": {
+        "title": "¿Se rompe la cadena?",
+        "hint": "Una vez en marcha, el brote avanza ronda a ronda. El dado sortea otro brote en la misma ciudad. «Hasta el final» muestra enseguida cómo acaba.",
+        "caption": "Cuadrados verdes: vacunados. Puntos azules: sin protección. Rojo: enfermos ahora, con líneas desde quien los contagió. Anillos: han estado enfermos y ahora son inmunes. Quien vive en un borde tiene vecinos en el borde opuesto.",
+        "dice": "Otro brote",
+        "to_end": "Hasta el final",
+        "measles": "Sarampión",
+        "flu": "Gripe",
+        "r0": "Contagio R₀",
+        "r0_hint": "A cuántas personas contagia de media una persona enferma mientras nadie es inmune. Las marcas: 15 para el sarampión y 1,3 para la gripe estacional. El 1,3 se midió cuando muchos ya eran inmunes.",
+        "vaccinated": "Vacunados",
+        "vaccinated_hint": "En el modelo la vacuna protege del todo. Quien no está vacunado cuenta como persona sin protección.",
+        "clustered": "Viven juntos",
+        "clustered_hint": "Esta parte de las personas sin protección vive en cuatro grupos. Con 0 % todas viven dispersas al azar.",
+        "meet": "¿Quién ve a quién?",
+        "neighbours": "sobre todo vecinos",
+        "anyone": "todos por igual"
+      },
+      "status": {
+        "start": "Una de {{all}} personas sin protección está enferma. De los contactos contagiosos de una persona enferma, al principio {{met}} de media son con personas sin protección.",
+        "fades": "Es menos de uno: la mayoría de las cadenas se rompe pronto.",
+        "even": "Es justo uno: casi siempre queda en poco.",
+        "grows": "Es más de uno: puede convertirse en un gran brote.",
+        "gap": "Según la fórmula sencilla hay bastantes vacunados, pero las personas sin protección viven juntas.",
+        "round": "Ronda {{round}}: enfermos nuevos {{fresh}}, hasta ahora {{sofar}} de {{all}} sin protección.",
+        "over": "Se acabó. Enfermaron {{ill}} de {{all}} personas sin protección, se libraron {{spared}}.",
+        "all": "Se acabó. Enfermaron las {{all}} personas sin protección."
+      },
+      "figures": {
+        "title": "La misma ciudad, cien brotes",
+        "threshold": "Inmunes necesarios, 1 − 1/R₀",
+        "mean": "Sin protección enfermos, de media",
+        "small": "Brotes por debajo de un décimo",
+        "caption": "De cien brotes: a la izquierda los pequeños, a la derecha los que alcanzaron a casi todas las personas sin protección. La barra de su brote queda enmarcada cuando termina."
+      },
+      "model": {
+        "intro": "Una persona enferma tiene cierto número de contactos contagiosos. Si uno de ellos es con alguien sin protección, esa persona enferma. Si es con alguien vacunado o con alguien que ya pasó la enfermedad, la cadena acaba ahí. Esta protección, que alcanza también a los no vacunados, se llama inmunidad de grupo o de rebaño.",
+        "threshold": "Sin inmunes, una persona contagia de media a R₀ más. Si la parte p es inmune, quedan R₀·(1 − p). Si eso es menos de 1, los enfermos disminuyen de ronda en ronda. Se supone que todos se encuentran con la misma frecuencia.",
+        "threshold_numbers": "Para el sarampión se suele tomar un R₀ de 12 a 18, lo que da de 92 a 94 % de inmunes. Para la gripe estacional no se puede determinar R₀, porque muchos son inmunes por gripes anteriores o por una vacuna. A pesar de esa inmunidad, una persona contagiaba aún a otras 1,3 de media (intervalo de confianza de 1,2 a 1,4). De quienes siguen sin protección tendría que volverse inmune, por tanto, un 23 % adicional, entre 17 y 29 %. También en el sarampión R₀ depende de cómo vive la gente, y cada método lo estima de forma distinta.",
+        "effect": "Si una vacuna no protege a todos los que la reciben, hacen falta más vacunados que inmunes. Si E es menor que p_c, no basta ni con vacunar a todos.",
+        "effect_numbers": "Un ejemplo con una cifra supuesta: si de 100 vacunados 95 quedaran inmunes, con R₀ = 15 habría que vacunar a algo más del 98 % en vez del 93 %. En la ciudad de arriba la vacuna protege del todo, es decir, E = 1.",
+        "met": "Cuando las personas sin protección viven juntas, se encuentran más a menudo entre ellas. Entonces no cuenta su parte en la ciudad, sino su parte entre los contactos de una persona enferma.",
+        "met_numbers": "En la ciudad con 95 % de vacunados y R₀ = 15, una persona enferma tiene 0,73 contactos con personas sin protección si estas viven dispersas, y 4,53 si viven en cuatro grupos. Los vacunados son los mismos en ambos casos. Los cuatro grupos son un caso extremo que elegimos nosotros.",
+        "epidemic_link": "Cómo sube y baja una ola cuando todos se encuentran por igual:"
+      },
+      "symbols": {
+        "r0": "contagios por una persona enferma, de media, cuando nadie es inmune",
+        "p": "parte de inmunes",
+        "pc": "parte que debe ser inmune",
+        "vc": "parte que debe vacunarse",
+        "e": "parte de los vacunados que quedan inmunes",
+        "r": "contactos contagiosos de una persona enferma con personas sin protección, de media al principio",
+        "q": "parte de los contactos que son con personas sin protección",
+        "pk": "probabilidad de exactamente k contactos contagiosos",
+        "k": "número de contactos contagiosos de una persona enferma",
+        "euler": "número de Euler, 2,718"
+      },
+      "computed": {
+        "town": "La ciudad es un cuadrado de 40 por 40 lugares. Quien ve sobre todo a sus vecinos tiene 8 de cada 10 contactos entre las 48 personas de alrededor y los demás en cualquier sitio. Estos números y los cuatro grupos los elegimos nosotros, no están medidos.",
+        "lot": "Cuántos contactos contagiosos tiene una persona enferma se sortea, con R₀ como media. Después se sortea para cada contacto con quién es.",
+        "hundred": "El navegador calcula cada ciudad cien veces, siempre con otra primera persona y otros contactos. El dado recorre esos cien brotes uno tras otro.",
+        "mean": "El número de contactos con personas sin protección es una media sobre todas ellas al principio. En medio de un grupo son más. Además, se puede encontrar dos veces al mismo vecino, y por eso enferman algo menos de lo que ese número hace esperar.",
+        "left_out": "Se deja fuera mucho: vacunas cuya protección es incompleta o disminuye, cuánto dura la enfermedad, familias, escuelas y viajes. Tampoco aparece que los enfermos se queden en casa ni que algunas personas vean a muchas más que otras."
+      },
+      "sweet": {
+        "answer": "Las cadenas de contagio acaban en los vacunados. Si hay bastantes, una persona enferma se encuentra de media con menos de una persona sin protección. Entonces la cadena se rompe casi siempre antes de llegar a las demás.",
+        "town": "En la ciudad de arriba, con sarampión y las personas sin protección dispersas, esto ayuda poco durante mucho tiempo: con 80 % de vacunados enferma todavía el 83 % de las personas sin protección, de media en cien brotes. Con 90 % es el 13 %, con 95 % solo el 3 %.",
+        "caption": "Por encima de la curva hay bastantes inmunes, si todos se encuentran con la misma frecuencia. En grueso, los márgenes de la gripe y del sarampión. En la gripe, esa parte se suma a la inmunidad que ya existe. El punto verde es su ciudad.",
+        "clusters": "Pero la parte sola no basta. Si en este modelo, con 95 % de vacunados, todas las personas sin protección viven en los cuatro grupos, enferma de media el 85 % de ellas en vez del 3 %. Es un caso extremo, con grupos y contactos que elegimos nosotros: allí una persona enferma se encuentra con unas 6 veces más personas sin protección. En cambio, si todos se encuentran con la misma frecuencia, los grupos apenas cambian nada.",
+        "truelove": "Shaun Truelove y sus colegas lo calcularon en 2019 para el sarampión, con R₀ = 15 y 95 % de inmunes: una fuerte agrupación subió los contagios por persona de 0,75 a 1,29, es decir, solo 1,7 veces, y la inmunidad necesaria del 93 al 96 %. Recuerdan el caso de Ohio, donde en 2014 enfermaron de sarampión 380 personas de una comunidad amish, aunque en todo el estado más del 92 % de los niños de jardín de infancia estaban vacunados.",
+        "who": "Para el sarampión, la Organización Mundial de la Salud indica al menos el 95 % con dos dosis de vacuna. También advierte de que una media nacional alta puede ocultar huecos en algunas comunidades.",
+        "friends_link": "Por qué cuentan más aquí las personas con muchos contactos:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "herdimmunity": {
+          "measles": {
+            "title": "Sarampión: 93 % de inmunes",
+            "setting": "R₀ = 15. El botón pone además 94 % de vacunados, justo por encima.",
+            "reads": "La parte de inmunes a partir de la cual una persona enferma contagia de media a menos de una.",
+            "why": "Comprueba el umbral. A mano: 14/15 = 0,9333, que la fuente redondea a 93 %. Se admite 0,5 %."
+          },
+          "flu": {
+            "title": "Gripe: un 23 % adicional",
+            "setting": "1,3 contagios por persona aunque una parte ya es inmune. El botón pone además 24 % de vacunados, justo por encima; la ciudad representa entonces a quienes siguen sin protección.",
+            "reads": "La parte de quienes siguen sin protección que debe volverse inmune además, para que una persona enferma contagie de media a menos de una.",
+            "why": "Comprueba la misma fórmula con poco contagio. El 1,3 es de Chowell y sus colegas. A mano: 0,3/1,3 = 0,2308, que la tabla de Wikipedia redondea a 23 %. Se admite 0,5 %."
+          },
+          "met": {
+            "title": "95 % de vacunados: 0,75 contactos",
+            "setting": "R₀ = 15, 95 % de vacunados, dispersos, y todos se encuentran con la misma frecuencia.",
+            "reads": "Cuántos contactos contagiosos de una persona enferma son con personas sin protección, contados en la ciudad.",
+            "why": "Comprueba el recuento en la ciudad. Nadie se encuentra consigo mismo, por eso son 79 de 1599 en vez de 80 de 1600, es decir, 0,741. Se admite 2 %."
+          },
+          "clusters": {
+            "title": "Juntos: 96 % en vez de 93 %",
+            "setting": "R₀ = 15. Por la agrupación, una persona enferma se encuentra con 1,72 veces el número de personas sin protección, según Truelove y sus colegas.",
+            "reads": "La parte que debe ser inmune con esta agrupación.",
+            "why": "Comprueba el umbral para personas sin protección que viven juntas. A mano: 1 − 1/25,8 = 0,961. Se admite 0,5 %."
+          },
+          "wave": {
+            "title": "Sin vacuna: enferma el 80 %",
+            "setting": "R₀ = 2, nadie vacunado, todos se encuentran con la misma frecuencia.",
+            "reads": "La parte que enferma, de media en los brotes, entre los cien, que alcanzaron a más de un décimo.",
+            "why": "Comprueba los brotes sorteados con la fórmula del final de una ola, que da r = 0,797. La fórmula no conoce cadenas que se rompen pronto por azar, por eso estas no cuentan. Se admite 1 %."
+          },
+          "who": {
+            "title": "El 95 % de la OMS",
+            "setting": "R₀ = 18, el extremo superior para el sarampión, y 95 % de vacunados.",
+            "reads": "La parte que debe ser inmune con el contagio más alto.",
+            "why": "Compara el umbral con la meta de la Organización Mundial de la Salud. A mano: 17/18 = 0,944, justo por debajo del número redondo 95 %. Se admite 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "herdimmunity_R0": "contagios por una persona enferma, de media, cuando nadie es inmune",
+        "herdimmunity_pc": "parte que debe ser inmune",
+        "herdimmunity_v": "parte de vacunados",
+        "herdimmunity_R": "contactos contagiosos de una persona enferma con personas sin protección, de media",
+        "herdimmunity_pcs": "parte que debe ser inmune cuando las personas sin protección viven juntas",
+        "herdimmunity_phi": "cuántas veces más a menudo un contacto es con personas sin protección que si viven dispersas",
+        "herdimmunity_r": "parte que al final ha estado enferma",
+        "herdimmunity_Rp": "contagios por una persona enferma al principio, de media, cuando una parte ya es inmune",
+        "herdimmunity_extra": "parte de quienes siguen sin protección que debe volverse inmune además"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wirelesscharge": {
+      "at": {
+        "device": "Im Ladegerät liegt eine flache Spule aus Draht, im Rücken des Telefons eine zweite. Zwischen beiden sind nur Kunststoff, Glas oder eine Tischplatte. Wechselstrom in der unteren Spule macht ein Magnetfeld, und dieses Feld treibt in der oberen einen Strom an.",
+        "you": "Schieben Sie das Telefon zur Seite und heben Sie es an. Suchen Sie die Stelle, an der gar nichts mehr ankommt, und schieben Sie dann weiter."
+      },
+      "view_table": "Ladegerät und Telefon im Schnitt, mit ihren Spulen, den Feldlinien und dem Anteil, der ankommt",
+      "view_share": "Der Anteil, der ankommt, über dem Versatz des Telefons: mit Kondensator, ohne Kondensator und bei gleichem Strom im Ladegerät",
+      "view_coupling": "Die Kopplung über dem Versatz: Sie fällt, geht durch null und ist weiter aussen schwach negativ",
+      "scene": {
+        "phone": "Telefon",
+        "charger": "Ladegerät",
+        "arrives": "{{share}} % kommen an"
+      },
+      "chart": {
+        "with": "mit Kondensator",
+        "without": "ohne Kondensator",
+        "held": "Leistung bei gleichem Strom im Ladegerät",
+        "percent": "ankommender Anteil, %",
+        "aside": "Versatz, mm",
+        "coupling": "Kopplung k",
+        "from_below": "mehr Feld von unten",
+        "from_behind": "mehr Feld von hinten"
+      },
+      "play": {
+        "title": "Das Telefon verschieben",
+        "hint": "Wie weit daneben kommt noch etwas an?",
+        "to_middle": "Mitte",
+        "to_shifted": "2 cm daneben",
+        "to_spot": "Toter Punkt",
+        "capacitor": "Das Telefon hat seine Spule",
+        "with": "mit Kondensator",
+        "without": "ohne Kondensator",
+        "caption_table": "Im Schnitt von der Seite, die Punkte sind die Drähte. Pfeile: wohin das Feld des Ladegeräts durch die Spule des Telefons läuft, nicht wie stark es ist. Der Balken zeigt den Anteil, der im besten Fall ankommt.",
+        "caption_share": "Fett: Ihre Einstellung, der Punkt ist Ihr Telefon. Die dritte Kurve zeigt, was von der Leistung in der Mitte bliebe, wenn das Ladegerät seinen Strom nicht nachstellte.",
+        "offset": "Versatz",
+        "offset_hint": "Von der Mitte der einen Spule zur Mitte der anderen.",
+        "gap": "Abstand der Spulen",
+        "gap_hint": "Senkrecht: das Gehäuse, eine Hülle oder eine Tischplatte.",
+        "quality": "Güte der Spulen",
+        "quality_hint": "Je höher, desto weniger Wärme macht der Draht. In der Massenfertigung sind Werte um 100 zu erwarten.",
+        "share_tile": "Kommt an, höchstens",
+        "share_note_without": "ohne Kondensator: {{other}} %",
+        "share_note_with": "mit Kondensator: {{other}} %",
+        "heat_tile": "Wärme in den Spulen",
+        "heat_note": "damit {{watts}} W ankommen",
+        "heat_none": "weniger als 1 % käme an",
+        "held_tile": "Leistung bei gleichem Strom",
+        "held_note": "verglichen mit der Mitte in gleicher Höhe",
+        "coupling_tile": "Kopplung k",
+        "coupling_note": "in der Mitte: {{middle}}",
+        "merit_tile": "Kopplung mal Güte, U",
+        "merit_note": "daran allein hängt mit Kondensator der Anteil",
+        "spot_tile": "Toter Punkt",
+        "spot_note": "so weit neben der Mitte, bei diesem Abstand",
+        "status": {
+          "middle": "Genau übereinander: Im besten Fall kommen {{share}} % an.",
+          "aside": "{{aside}} mm daneben: Im besten Fall kommen noch {{share}} % an, in der Mitte {{middle}} %.",
+          "dead": "Toter Punkt bei {{spot}} mm: Durch die Spule läuft gleich viel Feld hinauf wie hinunter. Es kommt fast nichts an.",
+          "little": "Hier kommt weniger als 1 % an: Die Spulen teilen zu wenig Feld.",
+          "beyond": "{{aside}} mm daneben, hinter dem toten Punkt bei {{spot}} mm: Das zurücklaufende Feld bringt im besten Fall wieder {{share}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Durch das Magnetfeld. Es steigt in der Mitte der unteren Spule auf und kehrt aussen herum zurück. Liegt das Telefon darüber, geht das Feld durch seine Spule, und weil es ständig wechselt, treibt es dort einen Strom an. Ein Tisch aus Holz stört es kaum.",
+        "caption": "Die Kopplung der beiden Spulen bei 4 mm Abstand: welcher Teil des Feldes beiden gemeinsam ist. Unter null läuft mehr Feld von hinten durch das Telefon als von unten.",
+        "spot": "Der Dreh ist der Rückweg. Neben der Spule läuft dasselbe Feld wieder nach unten. Bei 4 mm Abstand heben sich beide Wege 25.0 mm neben der Mitte auf, obwohl sich die Spulen noch überlappen: Dort kommt nichts an. Bei 30 mm überwiegt der Rückweg, und im besten Fall kommen wieder 66.8 % an.",
+        "real": "Das gilt für das Modell mit zwei gleichen runden Spulen in Luft. An echten Spulen von 30 mm Durchmesser wurde derselbe Verlauf gemessen: fallend, durch null, dann schwach negativ. Manche neueren Ladegeräte lassen es nicht so weit kommen: Ein Ring aus Magneten zieht das Telefon in die Mitte."
+      },
+      "model": {
+        "intro": "Jede Spule besteht hier aus zehn runden Windungen in einer Ebene, 19 bis 40 mm im Durchmesser. Zuerst wird gerechnet, wie viel Feld die beiden Spulen teilen, dann, wie viel Leistung unterwegs in ihrem Draht zu Wärme wird.",
+        "turns": "Was eine Windung der anderen überträgt: Über alle Paare kurzer Drahtstücke wird summiert. Gleich gerichtete Stücke zählen positiv, entgegengesetzte negativ, nahe mehr als ferne.",
+        "coupling": "Alle Paare von Windungen zusammen, verglichen mit einer Spule für sich. 1 hiesse: Das ganze Feld ist gemeinsam. In der Mitte sind es hier 0.625, 20 mm daneben 0.103. Als typisch gelten 0.3 bis 0.6.",
+        "losses": "Schwache Kopplung heisst noch nicht, dass die Leistung verloren ist. Feld, das am Telefon vorbeigeht, kehrt in die Spule zurück. In diesem Modell geht nur verloren, was der Strom im Draht zu Wärme macht. Bei schwacher Kopplung braucht es mehr Strom, also mehr Wärme.",
+        "merit": "Kopplung mal Güte. Die Güte vergleicht, was die Spule an Spannung aufbaut, mit dem, was ihr Draht verbraucht. Zwei doppelt so gute Spulen gleichen die halbe Kopplung aus.",
+        "share": "Der grösste Anteil, der ankommen kann, mit Kondensator im Telefon und der günstigsten Last. Er hängt nur von U ab.",
+        "numbers": "Mit der Güte 100 und 4 mm Abstand sind das in der Mitte 96.9 %, 20 mm daneben noch 82.4 %. Damit 5 W ankommen, werden in den Spulen 0.2 W zu Wärme, daneben 1.1 W. Auch durch 20 mm Tisch kämen in der Mitte höchstens 85.9 % an.",
+        "capacitor": "Der Kondensator ist die Resonanz. Die Spule des Telefons wehrt sich gegen den Strom, den sie liefern soll; ein passender Kondensator hebt das genau auf, wie bei einer angestossenen Schaukel im richtigen Takt. Ohne ihn kommen in der Mitte noch 94.3 % an, 20 mm daneben aber nur 34.5 %, und 5 W kosten 9.5 W Wärme.",
+        "held": "Hielte das Ladegerät seinen Strom und bliebe die Last gleich, fiele die Leistung mit dem Quadrat der Kopplung: 9 mm daneben auf rund die Hälfte, 20 mm daneben auf 2.7 %. Darum regelt ein Ladegerät nach.",
+        "to_transformer": "Mit Eisen durch beide Spulen geht fast kein Feld vorbei:",
+        "to_rfid": "Mit viel weniger Leistung lebt eine Karte vom Feld ihres Lesegeräts:"
+      },
+      "computed": {
+        "closed": "Die beiden Spulen haben zusammen hundert Paare von Windungen. Das Feld einer Windung steht als Formel da, über die zweite wird in 32 gleichen Schritten auf dem halben Umfang summiert. Den toten Punkt sucht die Seite, indem sie einen Bereich dreissigmal halbiert. Schritte in der Zeit braucht es keine.",
+        "potential": "Das Vektorpotential einer Windung. Summiert man es entlang einer zweiten Windung, ergibt das M₁₂ je Ampere. K und E werden mit dem arithmetisch-geometrischen Mittel gerechnet.",
+        "general": "Der Anteil für beide Fälle: σ ist 0 mit Kondensator und 1 ohne. x ist die günstigste Last. Mit σ = 0 wird daraus die einfache Formel von oben.",
+        "assumed": "Selbst gewählt sind: zwei gleiche Spulen, zehn Windungen in einer Lage, 1 mm dicker Draht, die Güte 100, 4 mm Abstand und 5 W für das Telefon. Die Durchmesser 19 und 40 mm nennt Wikipedia für eine Referenzspule im Ladegerät; dort sind es 20 Windungen in zwei Lagen, im Telefon ein Rechteck.",
+        "left_out": "Nicht im Modell: die magnetischen Folien hinter den Spulen, die mehr Feld herüberbringen, das Metall im Telefon, die Verluste der Elektronik und dass eine echte Last selten die günstigste ist. Viele Ladegeräte arbeiten zudem absichtlich etwas neben der Resonanz. Ein Kondensator auch im Ladegerät änderte am Anteil hier nichts, nur an der nötigen Spannung. Ein echtes Gerät liegt also anders, nicht nur etwas darunter."
+      },
+      "symbols": {
+        "M12": "was zwei Windungen einander übertragen",
+        "M": "was die ganzen Spulen einander übertragen (Gegeninduktivität)",
+        "mu0": "magnetische Feldkonstante",
+        "l": "kurze Stücke der beiden Drähte, mit ihrer Richtung",
+        "s": "Abstand der beiden Stücke",
+        "k": "Kopplung der beiden Spulen",
+        "L": "Induktivität einer Spule",
+        "U": "Kopplung mal Güte",
+        "Q": "Güte einer Spule",
+        "omega": "Kreisfrequenz des Wechselstroms",
+        "R": "Widerstand einer Spule",
+        "eta": "Anteil der Leistung, der ankommt",
+        "P": "Leistung im Telefon, hier und in der Mitte",
+        "k0": "Kopplung hier und in der Mitte",
+        "A": "Vektorpotential der Windung",
+        "I": "Strom in der Windung",
+        "a": "Radius der Windung",
+        "r": "Abstand von ihrer Achse",
+        "z": "Höhe über ihrer Ebene",
+        "g": "Zahl aus den beiden Integralen",
+        "KE": "vollständige elliptische Integrale von m",
+        "m": "Mass für die Lage, 0 bis 1",
+        "x": "günstigste Last, gemessen am Widerstand der Spule",
+        "N": "Nenner: alle Leistung, die hineingeht",
+        "sigma": "0 mit Kondensator, 1 ohne"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wirelesscharge_mu0": "magnetische Feldkonstante",
+        "wirelesscharge_l": "kurze Stücke der beiden Drähte, mit ihrer Richtung",
+        "wirelesscharge_s": "Abstand der beiden Stücke",
+        "wirelesscharge_k": "Kopplung der beiden Spulen",
+        "wirelesscharge_L": "Induktivität einer Spule",
+        "wirelesscharge_U": "Kopplung mal Güte",
+        "wirelesscharge_Q": "Güte einer Spule",
+        "wirelesscharge_omega": "Kreisfrequenz des Wechselstroms",
+        "wirelesscharge_R": "Widerstand einer Spule",
+        "wirelesscharge_eta": "Anteil der Leistung, der ankommt",
+        "wirelesscharge_M": "Gegeninduktivität",
+        "wirelesscharge_Mij": "Gegeninduktivität der i-ten und der j-ten Windung",
+        "wirelesscharge_r": "Radius beider Windungen",
+        "wirelesscharge_z": "Abstand der beiden Ebenen",
+        "wirelesscharge_d": "Versatz der beiden Mitten",
+        "wirelesscharge_I1": "Strom in der Spule des Ladegeräts",
+        "wirelesscharge_I2": "Strom in der Spule des Telefons",
+        "wirelesscharge_RL": "Widerstand der Last"
+      },
+      "cases": {
+        "wirelesscharge": {
+          "turns": {
+            "title": "Zwei Windungen nebeneinander: −24.57 nH",
+            "setting": "Telefon 30 mm daneben, wo die Kopplung ebenfalls negativ ist. Gerechnet wird mit den Abmessungen aus der Quelle.",
+            "reads": "Summe über alle Paare kurzer Drahtstücke der beiden Kreise.",
+            "why": "Prüft den Baustein, aus dem alles folgt, samt dem Vorzeichen: Das Feld kommt von hinten. Die Zahl steht in einem Fachartikel, der ein Beispiel aus einem Handbuch nachrechnet."
+          },
+          "share": {
+            "title": "20 mm daneben: 82.4 %",
+            "setting": "4 mm Abstand, Güte 100, mit Kondensator.",
+            "reads": "Der grösste mögliche Anteil, aus Kopplung mal Güte allein.",
+            "why": "Prüft die Formel, die mit Kondensator den Anteil bestimmt. Das U dazu kommt von der Seite selbst."
+          },
+          "coils": {
+            "title": "Die ganzen Spulen, Stück für Stück: 0.161",
+            "setting": "10 mm Abstand, 15 mm daneben.",
+            "reads": "Alle hundert Paare von Windungen, geteilt durch die Induktivität einer Spule.",
+            "why": "Prüft die Kopplung auf einem zweiten Weg, ohne elliptische Integrale.",
+            "step": "Jede Windung wird in 64 gerade Stücke geteilt, und die Formel für zwei Kreise wird über alle Paare von Stücken summiert. Dazu kommt die Induktivität: jede Windung für sich nach der Formel für einen Kreis aus rundem Draht, und was die Windungen einer Spule einander übertragen."
+          },
+          "bare": {
+            "title": "Ohne Kondensator: 34.5 %",
+            "setting": "20 mm daneben, 4 mm Abstand, Güte 100, ohne Kondensator.",
+            "reads": "Der Strom im Telefon aus der übertragenen Spannung, dann der grösste Anteil über alle Lasten.",
+            "why": "Prüft, was der Kondensator ausmacht. Die Kopplung dazu kommt von der Seite selbst.",
+            "step": "Die Quellen sagen, dass das Feld in der oberen Spule eine Spannung erzeugt und dass Resonanz bei schwacher Kopplung hilft. Daraus wird der Stromkreis aufgestellt, und die beste Last wird durch Probieren eingegrenzt statt mit der Formel der Seite."
+          },
+          "measured": {
+            "title": "Gemessen an echten Spulen: 0.43",
+            "setting": "Telefon in der Mitte, 6.7 mm Abstand.",
+            "reads": "Der Abstand wird im Verhältnis der Durchmesser vergrössert; die Kopplung bleibt dabei gleich.",
+            "why": "Hält das Modell gegen eine Messung. Es liegt mit 0.46 um 8 % höher; Windungen und Innendurchmesser der gemessenen Spulen nennt die Quelle nicht.",
+            "step": "Der Wert ist aus einem Diagramm abgelesen, auf etwa 0.01 genau: Spulen von 30 mm Durchmesser, 5 mm auseinander, nicht versetzt. Die Spulen der Seite sind 40 mm gross. Wachsen alle Längen im selben Verhältnis, bleibt die Kopplung gleich; aus 5 werden so 6.7 mm."
+          }
+        }
+      }
+    }
+  }
+}

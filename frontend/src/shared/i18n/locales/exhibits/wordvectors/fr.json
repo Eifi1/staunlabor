@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "wordvectors": {
+      "words": {
+        "king": "roi",
+        "queen": "reine",
+        "prince": "prince",
+        "princess": "princesse",
+        "man": "homme",
+        "woman": "femme",
+        "boy": "garçon",
+        "girl": "fille",
+        "pawn": "pion"
+      },
+      "near": {
+        "crown": "couronne",
+        "throne": "trône",
+        "castle": "château",
+        "father": "père",
+        "brother": "frère",
+        "mother": "mère",
+        "sister": "sœur",
+        "house": "maison",
+        "work": "travail",
+        "bread": "pain",
+        "school": "école",
+        "game": "jeu",
+        "chess": "échecs",
+        "board": "plateau"
+      },
+      "result": "résultat",
+      "view": "Carte des neuf mots pour {{question}}, réponse : {{answer}}",
+      "view_likeness": "Ressemblance de chaque mot avec {{question}}",
+      "at": {
+        "words": "Neuf mots se trouvent devant vous sous forme de points : roi, reine, homme, femme et cinq autres. Vous en choisissez trois et calculez avec eux, par exemple roi − homme + femme.",
+        "counts": "Le calcul ne sait pas ce qu’est un roi. Il n’a qu’un court texte et compte quels mots s’y trouvent côte à côte. Où tombe le résultat ?"
+      },
+      "play": {
+        "title": "Calculer avec des mots",
+        "hint": "Choisissez trois mots. Le premier moins le deuxième plus le troisième donne un nouveau point, et l’on cherche le mot qui lui ressemble le plus.",
+        "other": "Autre calcul",
+        "again": "Revenir au début",
+        "map": "Les deux flèches ont la même longueur et la même direction : du deuxième mot au premier, puis encore une fois à partir du troisième. Le cercle marque la réponse. Plus un point est pâle, plus il se trouve en réalité loin au-dessus ou au-dessous de cette feuille.",
+        "map_alone": "Sans calcul : on cherche le mot qui ressemble le plus au premier. Le cercle marque la réponse. Plus un point est pâle, plus il se trouve en réalité loin au-dessus ou au-dessous de cette feuille.",
+        "bars": "Ressemblance de chaque mot avec {{question}}. 1 veut dire mêmes proportions de voisins, 0 ni semblable ni opposé. Au-dessous de 0, les voisins retranchés l’emportent. En pâle, les mots de la question, qui ne comptent pas comme réponse.",
+        "bars_open": "Ressemblance de chaque mot avec {{question}}. 1 veut dire mêmes proportions de voisins, 0 ni semblable ni opposé. Au-dessous de 0, les voisins retranchés l’emportent. Les mots de la question comptent aussi.",
+        "a": "Premier mot",
+        "b": "moins",
+        "c": "plus",
+        "rule": "Ce qui compte comme réponse",
+        "rules": {
+          "usual": "Tous sauf les trois mots",
+          "open": "Les neuf mots",
+          "alone": "Sans calcul : premier mot seul"
+        },
+        "chess": "Lignes sur les échecs",
+        "chess_hint": "Autant de fois, roi apparaît aussi dans le texte comme pièce d’échecs, en plus de ses 4 autres lignes.",
+        "bars_alone": "Ressemblance de chaque mot avec {{question}}. 1 veut dire mêmes proportions de voisins, 0 rien en commun. En pâle, les mots de la question, qui ne comptent pas comme réponse."
+      },
+      "status": {
+        "answer": "{{question}} : le plus ressemblant est {{answer}} ({{value}}).",
+        "alone": "Sans calcul, {{question}} seul : le plus ressemblant est {{answer}} ({{value}}).",
+        "barred": "Plus ressemblant encore serait {{first}}, un mot de la question, qui ne compte pas.",
+        "own": "Le mot {{first}} figure lui-même dans la question."
+      },
+      "text": {
+        "title": "Le texte et ses nombres",
+        "hint": "Chaque nombre dit combien de fois le voisin de gauche figure dans les lignes du mot. Le calcul se fait rangée par rangée.",
+        "table": "Les voisins des mots et le résultat",
+        "neighbour": "Voisin",
+        "lines": "Le texte entier : nous l’avons inventé. Chaque ligne se compose de l’un des neuf mots et de trois voisins, comme si l’on avait rayé les petits mots d’une phrase.",
+        "chess": "{{times}} × {{line}}"
+      },
+      "score": {
+        "usual": "Sans les trois mots de la question",
+        "open": "Les neuf mots permis",
+        "alone": "Sans calcul, avec le premier mot seul",
+        "of": "{{right}} sur {{all}}"
+      },
+      "sweet": {
+        "count": "Les mots deviennent des nombres quand on compte leurs voisins. Dans notre texte, roi se trouve 3 fois avec couronne, 3 fois avec trône et jamais avec mère. Les mots en compagnie semblable reçoivent des nombres semblables.",
+        "direction": "Si l’on retire homme de roi, il reste surtout ce que seul le roi possède : couronne, trône, château. Cette différence est une direction. En faisant le même chemin à partir de femme, on arrive dans notre texte près de reine.",
+        "ours": "Si cela marche si bien, c’est aussi grâce à notre texte. Il est inventé et mieux rangé que n’importe quel vrai texte.",
+        "caption": "Autant de calculs de ce genre, sur 72, tombent juste. Lignes sur les échecs dans le texte : {{lines}}.",
+        "score": "Les barres trahissent une petite tricherie. Sans échecs dans le texte, 67 calculs sur 72 sont justes, mais seulement parce que les trois mots de la question ne valent pas comme réponse. Si on les admet, il y en a 50. Et sans aucun calcul, avec le seul mot le plus ressemblant au premier, 32 sont déjà justes.",
+        "real": "Avec de vrais textes, cela compte encore plus : dans une étude de 2016, sans cette interdiction, l’un des mots de la question était le plus proche dans 98 % des cas.",
+        "two": "Et chaque mot n’a ici qu’un seul point, même s’il veut dire deux choses. Si roi figure comme pièce d’échecs dans 3 lignes, la réponse n’est plus reine, mais princesse. À partir de 4 lignes, c’est pion."
+      },
+      "model": {
+        "company": "Derrière se trouve une idée de la linguistique : les mots qui apparaissent dans un entourage semblable ont un sens semblable. John Rupert Firth écrivait en 1957 qu’on reconnaît un mot à ses fréquentations. Sur cette page, il y a 14 voisins possibles, donc chaque mot a 14 nombres.",
+        "reckon": "Le calcul se fait séparément pour chaque voisin. Pour couronne par exemple : roi 3, homme 0, femme 0, cela fait 3. Pour mère : 0 − 0 + 3 = 3.",
+        "likeness": "La réponse est le mot à la plus grande ressemblance. C’est le cosinus de l’angle entre les deux suites de nombres, vues comme des flèches partant du point zéro. Dans la comparaison, le nombre d’apparitions d’un mot ne joue alors aucun rôle, seules comptent les proportions de ses voisins. C’est pourquoi la réponse n’est pas toujours le point le plus proche sur la carte.",
+        "history": "Ce calcul s’est fait connaître en 2013 par un article de Tomáš Mikolov, Wen-tau Yih et Geoffrey Zweig. Un réseau de neurones y avait appris les nombres à partir de 320 millions de mots de textes d’actualité, jusqu’à 1600 par mot. Sur 8000 questions de grammaire de ce type, la méthode en a résolu près de 40 %.",
+        "bias": "Avec les textes, on apprend aussi leurs préjugés. En 2016, un exemple en anglais a beaucoup circulé : homme est à programmeur ce que femme est à femme au foyer. Un article de 2020 l’a vérifié. Si les mots de la question ont le droit de répondre, c’est de nouveau programmeur qui sort. Il y a bien des préjugés dans de tels nombres, mais ce calcul les mesure mal.",
+        "real": "Dans les vrais textes, les mots fréquents se trouvent à côté de presque tout. On y donne donc plus de poids aux voisins remarquables, ou on laisse un programme chercher des nombres qui permettent de bien prédire les voisins d’un mot.",
+        "babble_link": "Ici aussi, on compte seulement ce qui se trouve côte à côte, des lettres au lieu de mots :",
+        "recommender_link": "Ici, on calcule avec la ressemblance entre des personnes :"
+      },
+      "computed": {
+        "system": "Il n’y a pas d’équation différentielle ici, seulement compter, additionner et comparer. Chaque changement est aussitôt recalculé dans le navigateur, des lignes du texte jusqu’à la carte.",
+        "sheet": "Personne ne peut dessiner des points à 14 nombres. La carte est donc la feuille plate sur laquelle se trouvent les trois mots de la question. Le résultat s’y trouve aussi, et les deux flèches sont exactes. Tous les autres mots sont vus à la verticale, d’en haut.",
+        "questions": "Les 72 calculs sont formés de huit mots, sans pion. Dans chacun, deux paires diffèrent de la même façon : masculin et féminin, de la cour ou non, adulte et enfant. Est juste le mot qui convient d’après ces traits.",
+        "left_out": "Sont laissés de côté les poids pour les voisins remarquables, les petits mots comme « le » et « et », l’ordre dans la phrase et l’apprentissage des nombres à partir de grandes quantités de texte."
+      },
+      "symbols": {
+        "z": "suite de nombres du résultat, un par voisin",
+        "a": "suite de nombres du premier mot",
+        "b": "suite de nombres du deuxième mot, que l’on retranche",
+        "c": "suite de nombres du troisième mot, que l’on ajoute",
+        "w": "ressemblance, de −1 à 1",
+        "u": "suite de nombres du mot que l’on compare ou dessine",
+        "xy": "place sur la carte vers la droite et vers le haut, en nombre de voisins",
+        "e1": "direction de longueur 1 du deuxième mot au troisième",
+        "e2": "direction de longueur 1 sur la feuille, perpendiculaire à celle-ci, du côté du premier mot"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wordvectors": {
+          "royal": {
+            "title": "Roi et reine : 0,75",
+            "setting": "Premier mot roi, sans calcul, 0 ligne sur les échecs.",
+            "reads": "Les voisins communs multipliés et additionnés, divisés par les deux longueurs.",
+            "why": "Vérifie le comptage et le cosinus. À la main : couronne 3 · 3, trône 3 · 2, château 2 · 3, en tout 21. Les carrés de chaque suite font 28, donc 21/28 = 0,75."
+          },
+          "nothing": {
+            "title": "Roi et pion : rien en commun",
+            "setting": "Premier mot roi, sans calcul, 0 ligne sur les échecs.",
+            "reads": "Sans voisin commun, les deux flèches sont perpendiculaires.",
+            "why": "Vérifie le cas limite. Pion se trouve avec échecs, plateau, jeu et maison ; roi, sans lignes sur les échecs, avec aucun d’eux."
+          },
+          "chess": {
+            "title": "Quatre lignes d’échecs : roi ressemble à pion",
+            "setting": "Premier mot roi, sans calcul, 4 lignes sur les échecs.",
+            "reads": "Chaque ligne ajoute à roi un échecs, un plateau et un jeu.",
+            "why": "Vérifie que les nouvelles lignes comptent. À la main : 4 · 4 + 4 · 4 + 4 · 3 = 44, les carrés 28 + 48 = 76 et 42, donc 44/√(76 · 42) = 0,779."
+          },
+          "queen": {
+            "title": "Roi − homme + femme et reine : 0,88",
+            "setting": "Roi − homme + femme, 0 ligne sur les échecs.",
+            "reads": "On calcule d’abord pour chaque voisin, puis on compare avec reine.",
+            "why": "Vérifie tout le calcul. À la main : les carrés du résultat font 36, ceux de reine 28. En commun, 9 + 6 + 6 + 6 + 1 = 28, donc 28/√(36 · 28) = 0,882."
+          },
+          "flip": {
+            "title": "Trois lignes d’échecs : plus que 2/3",
+            "setting": "Roi − homme + femme, 3 lignes sur les échecs.",
+            "reads": "La ressemblance avec reine baisse à chaque ligne sur les échecs.",
+            "why": "Vérifie le point où la réponse bascule. À la main : 28/√(63 · 28) = 2/3. Princesse est alors devant avec 0,70.",
+            "step": "Avec n lignes, le résultat contient n fois échecs, plateau et jeu, qui étaient à 0. Les carrés passent de 36 à 36 + 3n². Reine n’a aucun de ces voisins, le 28 du haut reste donc."
+          },
+          "sheet": {
+            "title": "D’homme à roi : 6,78 sur la carte",
+            "setting": "Roi − homme + femme, 0 ligne sur les échecs.",
+            "reads": "La distance sur la carte est la distance entre les deux suites de nombres.",
+            "why": "Vérifie que la carte ne déforme pas cette longueur. À la main : √(9 + 9 + 4 + 1 + 9 + 9 + 4 + 1) = √46 = 6,78.",
+            "step": "Les deux mots se trouvent sur la feuille de la carte. Le chemin de l’un à l’autre ne la quitte pas, sa longueur est donc conservée."
+          }
+        }
+      },
+      "symbols": {
+        "wordvectors_w": "ressemblance, de −1 à 1",
+        "wordvectors_u": "suite de nombres du mot comparé",
+        "wordvectors_z": "suite de nombres du point cherché",
+        "wordvectors_n": "nombre de lignes sur les échecs",
+        "wordvectors_d": "distance entre les deux mots, en nombre de voisins",
+        "wordvectors_a": "nombre du voisin i pour le premier mot",
+        "wordvectors_b": "nombre du voisin i pour le deuxième mot"
+      }
+    }
+  }
+}

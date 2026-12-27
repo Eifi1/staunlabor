@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "overshootdot": {
+      "at": {
+        "look": "Un point clair traverse une image sombre et s’éteint au milieu de son trajet, sans prévenir.",
+        "point": "Montrez l’endroit où il s’est éteint. Douze fois, à trois vitesses, vers la droite et vers la gauche. Vous n’apprenez qu’à la fin de combien vous vous êtes trompé.",
+        "own": "Vos réponses restent sur cette page : rien n’est enregistré, rien n’est envoyé. C’est un jeu avec la perception, pas un test de la vue."
+      },
+      "view": {
+        "scene": "Image sombre que le point traverse et où vous montrez un endroit",
+        "tries": "Vos douze réponses sur trois lignes, une par vitesse : à droite du milieu trop en avant, à gauche trop en arrière",
+        "places": "Gros plan : où le point s’est éteint, où la règle le place et où les personnes du laboratoire ont montré",
+        "chart": "De combien on a montré trop loin selon la vitesse : le laboratoire, la règle et vos moyennes",
+        "lead": "Neuf barres : le temps de prolongation au laboratoire, de 50 ms pour le point le plus lent à 15 ms pour le plus rapide"
+      },
+      "run": {
+        "title": "Où le point s’est-il éteint ?",
+        "hint": "Suivez le point des yeux. Après l’extinction, l’image reste sombre une demi-seconde, puis vous montrez l’endroit.",
+        "start": "Démarrer",
+        "stop": "Arrêter",
+        "again": "Remontrer ce passage",
+        "model": "Laisser répondre le modèle",
+        "caption": "Cliquez ou touchez l’endroit, ou placez la croix avec le curseur. Seule compte sa position à droite ou à gauche.",
+        "cross": "Croix",
+        "cross_hint": "L’endroit dans l’image, de 0 % au bord gauche à 100 % au bord droit. Le curseur remplace le geste, par exemple si vous travaillez au clavier.",
+        "take": "Il s’est éteint ici",
+        "tiles": "Trop en avant, en moyenne",
+        "private": "On mesure en pour cent de la largeur de l’image. Au-dessous de zéro signifie trop en arrière.",
+        "speeds": {
+          "25": "lent, 25 %/s",
+          "50": "moyen, 50 %/s",
+          "100": "rapide, 100 %/s"
+        },
+        "status": {
+          "idle": "Démarrez la série et suivez le point des yeux.",
+          "look": "Passage {{n}} sur {{all}} : suivez le point.",
+          "ask": "Passage {{n}} sur {{all}} : où le point s’est-il éteint ? Montrez l’endroit.",
+          "stopped": "Arrêté. Vos réponses sont encore là.",
+          "you": "Vos douze réponses :",
+          "model": "Douze réponses du modèle :",
+          "ahead": "en moyenne {{pct}} % de la largeur de l’image trop en avant, ± {{band}} %. Zéro est hors de cette plage : l’erreur a une direction.",
+          "back": "en moyenne {{pct}} % de la largeur de l’image trop en arrière, ± {{band}} %. Zéro est hors de cette plage : l’erreur a une direction, mais pas l’habituelle.",
+          "open": "en moyenne {{pct}} % de la largeur de l’image, ± {{band}} %. Zéro est dans cette plage : cela peut encore être le hasard. Une deuxième série aide."
+        }
+      },
+      "tries": {
+        "caption": "Pour cent de la largeur de l’image, après le douzième passage. Points : réponses isolées. Losange : leur moyenne, la bande pâle sa plage à 95 %. Ce qui dépasse 8 % se trouve au bord.",
+        "back": "trop en arrière",
+        "ahead": "trop en avant"
+      },
+      "play": {
+        "title": "Continue-t-il toujours aussi longtemps ?",
+        "hint": "La règle la plus simple : on montre l’endroit où le point aurait été un temps fixe plus tard. Comparez-la à ce que 27 étudiants ont fait dans un laboratoire de Trèves.",
+        "caption": "Un extrait de 14 % de la largeur de l’image. Anneau : le point s’est éteint ici. Point clair : la règle le place là. Losange bleu : la moyenne du laboratoire à cette vitesse, si elle y a été mesurée.",
+        "speed": "Vitesse",
+        "speed_hint": "En pour cent de la largeur de l’image par seconde. Les repères sont les trois vitesses de votre série.",
+        "run_on": "Temps de prolongation",
+        "run_on_hint": "Selon la règle, le point continue pendant ce temps. À 50 ms, elle tombe juste pour le point le plus lent du laboratoire, à 15 ms pour le plus rapide.",
+        "seat": "Distance en largeurs d’image",
+        "seat_hint": "Combien de fois la largeur de l’image tient entre votre œil et l’écran. Une estimation suffit. On en tire l’angle, que mesure le laboratoire.",
+        "scatter": "Dispersion du modèle",
+        "scatter_hint": "De combien une réponse du modèle s’écarte de la suivante, en pour cent de la largeur de l’image. Un nombre supposé ; il ne joue que si vous laissez répondre le modèle.",
+        "ahead_tile": "Règle : trop loin de",
+        "angle_tile": "Règle, en angle",
+        "lab_tile": "Laboratoire, en angle",
+        "time_tile": "Laboratoire, en temps de prolongation",
+        "width_tile": "Largeur de l’image, en angle",
+        "speed_tile": "Vitesse vue par l’œil",
+        "status": {
+          "same": "À {{speed}} °/s, la règle place le point {{rule}} minutes d’arc trop loin. Cela correspond à peu près au laboratoire : {{lab}}.",
+          "more": "À {{speed}} °/s, la règle place le point {{rule}} minutes d’arc trop loin. C’est plus qu’au laboratoire : {{lab}}.",
+          "less": "À {{speed}} °/s, la règle place le point {{rule}} minutes d’arc trop loin. C’est moins qu’au laboratoire : {{lab}}.",
+          "none": "Sans temps de prolongation, la règle place le point là où il s’est éteint. Au laboratoire, à {{speed}} °/s, les personnes ont montré en moyenne {{lab}} minutes d’arc trop loin.",
+          "silent": "À {{speed}} °/s, la règle place le point {{rule}} minutes d’arc trop loin. Le laboratoire n’a pas mesuré à une vitesse si basse ou si élevée."
+        }
+      },
+      "chart": {
+        "laboratory": "laboratoire, 27 personnes",
+        "rule": "la règle",
+        "own": "votre série ou celle du modèle",
+        "shift": "trop loin de, en minutes d’arc",
+        "speed": "vitesse vue par l’œil, °/s",
+        "caption": "Une minute d’arc est un soixantième de degré. Surface pâle : l’écart type entre les personnes, vers le haut et vers le bas. Tirets : la vitesse choisie, jusqu’à 80 °/s. La hauteur s’adapte à votre série ; ce qui dépasse 480 minutes d’arc se trouve au bord."
+      },
+      "lead": {
+        "time": "temps de prolongation, ms",
+        "speed": "vitesse vue par l’œil, °/s",
+        "caption": "La même mesure, chaque décalage divisé par sa vitesse : moyennes de 27 personnes."
+      },
+      "sweet": {
+        "answer": "Deux raisons sont bien étayées, et aucune ne suffit à elle seule. Les yeux suivent le point et continuent sur leur lancée quand il a déjà disparu. Et l’esprit s’attend à ce qu’un mouvement se poursuive.",
+        "eyes": "En faveur des yeux : qui garde le regard sur un endroit fixe montre moins loin, ou plus du tout trop loin, quand le point avance de façon continue. Mais l’erreur existe aussi avec des images fixes et avec des sons, et là cette explication n’aide pas.",
+        "expect": "En faveur de l’attente : dans des expériences, on ne montrait trop loin que si le point devait vraisemblablement continuer dans la même direction, pas si l’on s’attendait à un demi-tour. La question n’est pas définitivement tranchée.",
+        "time": "La surprise, c’est le temps. Plus vite veut bien dire plus loin : au laboratoire, 6 minutes d’arc pour le point le plus lent, 62 pour le plus rapide. Mais celui-ci allait 35 fois plus vite et n’était décalé que dix fois plus. Compté en temps, le point continue donc de moins en moins : 50 ms à 2 °/s et seulement 15 ms à 69 °/s.",
+        "flashlag": "Un proche parent, peut-être même le même effet :"
+      },
+      "model": {
+        "history": "En 1984, Jennifer Freyd et Ronald Finke ont montré trois rectangles l’un après l’autre, chacun un peu plus tourné. On prenait plus souvent un quatrième pour identique au troisième s’il était tourné un peu plus loin que s’il était tourné un peu en arrière. Ils ont appelé cela « representational momentum », d’après l’élan des choses en mouvement. En 1988, Timothy Hubbard et Jamshed Bharucha ont fait montrer à la souris l’endroit où une cible en mouvement disparaissait : on montrait un peu trop loin, et d’autant plus qu’elle allait vite.",
+        "study": "La page compare avec une mesure que Simon Merz a publiée en 2022. 27 étudiants ont vu un carré clair traverser un écran sombre à neuf vitesses, puis en ont montré la fin à la souris.",
+        "rule": "La règle : le point est vu trop loin de la distance qu’il aurait encore parcourue pendant le temps de prolongation. 1° vaut 60 minutes d’arc.",
+        "fails": "Une règle n’est pas encore une explication, et celle-ci ne tient pas. Avec 30 ms, elle place le point lent de votre série pas assez loin et le rapide trop loin, par rapport au laboratoire (à une distance de 2,5 largeurs d’image). Aucun temps de prolongation unique ne convient à toutes les vitesses.",
+        "angle": "Le laboratoire mesure des angles vus par l’œil. La largeur apparente d’une image découle de la distance, comptée en largeurs d’image.",
+        "home": "31 personnes ont fait la même expérience sur leur propre ordinateur. Elles aussi ont montré trop loin en moyenne, mais à des vitesses comparables un peu moins d’un tiers aussi loin qu’au laboratoire. Attendez-vous donc plutôt à de petits nombres. Les personnes diffèrent en outre beaucoup : aux six vitesses les plus basses, l’écart type est plus grand que la moyenne."
+      },
+      "symbols": {
+        "d": "de combien le point est vu trop loin, en angle vu par l’œil",
+        "v": "vitesse du point vue par l’œil",
+        "T": "temps de prolongation",
+        "phi": "angle sous lequel apparaît toute la largeur de l’image",
+        "n": "distance à l’image, en largeurs d’image",
+        "x": "de combien on a montré en avant, en pour cent de la largeur de l’image",
+        "r": "direction du point : 1 vers la droite, −1 vers la gauche",
+        "p": "endroit montré, depuis le bord gauche",
+        "e": "endroit où le point s’est éteint, depuis le bord gauche",
+        "Delta": "moitié de la largeur de la plage à 95 %",
+        "t": "valeur de la table de la loi t : 3,182 pour quatre réponses, 2,201 pour douze",
+        "s": "écart type des réponses",
+        "N": "nombre de réponses"
+      },
+      "computed": {
+        "run": "Chacune des trois vitesses vient quatre fois, deux fois vers la droite et deux fois vers la gauche. L’endroit où le point s’éteint est tiré au sort.",
+        "shift": "On compte dans le sens de la marche. Qui montre toujours un peu trop à droite est une fois en avant et une fois en arrière ; dans la moyenne, cela s’annule.",
+        "band": "Voilà avec quelle précision la moyenne est connue. Si zéro est dans la plage, la direction de l’erreur reste ouverte. Dans la moyenne des douze, l’écart type contient aussi la différence entre les vitesses.",
+        "model": "Le modèle montre selon la règle et se disperse au hasard. Ce n’est pas un œil reconstruit, il montre seulement à quoi une série peut ressembler. Entre les vitesses mesurées au laboratoire, la page relie les moyennes par des segments droits.",
+        "screen": "Un écran montre le point par sauts. La fin est donc l’endroit où il a été dessiné pour la dernière fois. Que des parts égales de la largeur soient des angles égaux est une approximation ; l’étude calcule de même.",
+        "left_out": "Les mouvements des yeux et l’attente avant de montrer ne sont pas inclus. La page laisse aussi de côté qu’au laboratoire on montrait environ 5 minutes d’arc trop bas : elle ne compte qu’à l’horizontale."
+      }
+    },
+    "checks": {
+      "cases": {
+        "overshootdot": {
+          "screen": {
+            "title": "L’écran du laboratoire : 55,45°",
+            "setting": "À 45 cm d’une image large de 47,3 cm, soit 0,95 largeur d’image.",
+            "reads": "L’angle sous lequel apparaît toute la largeur.",
+            "why": "Vérifie le passage de la distance à l’angle, sur lequel repose toute comparaison avec le laboratoire."
+          },
+          "speed": {
+            "title": "Dix pixels par image : 19,80 °/s",
+            "setting": "La même place ; le point saute de 10 pixels sur 1680 par image, à 60 images par seconde. Cela fait 35,7 % de la largeur par seconde.",
+            "reads": "La part de la largeur parcourue en une seconde, multipliée par l’angle de la largeur.",
+            "why": "Vérifie que la page convertit les vitesses comme l’étude."
+          },
+          "seen": {
+            "title": "Visible sur 450 pixels : 750 ms",
+            "setting": "Le point saute de 10 pixels par image sur un trajet de 450 pixels, soit 26,8 % de la largeur.",
+            "reads": "Le trajet divisé par la vitesse.",
+            "why": "Vérifie l’horloge selon laquelle le point s’éteint aussi dans votre série."
+          },
+          "slow": {
+            "title": "Le point le plus lent : 50 ms",
+            "setting": "Un pixel par image, 1,98 °/s ; les personnes ont montré 5,94 minutes d’arc trop loin.",
+            "reads": "Le décalage au laboratoire, divisé par la vitesse.",
+            "why": "Vérifie une extrémité de la série et le passage des minutes d’arc aux degrés.",
+            "step": "L’étude donne le décalage et la vitesse, pas le temps. 5,94 minutes d’arc font 0,099°. À 1,98 °/s, il faut 0,05 s au point pour cela."
+          },
+          "fast": {
+            "title": "Le point le plus rapide : 15 ms",
+            "setting": "35 pixels par image, 69,31 °/s ; les personnes ont montré 62,22 minutes d’arc trop loin.",
+            "reads": "Le décalage au laboratoire, divisé par la vitesse.",
+            "why": "Vérifie l’autre extrémité : le décalage est dix fois celui du point le plus lent, mais le temps est bien plus court.",
+            "step": "62,22 minutes d’arc font 1,037°. À 69,31 °/s, cela fait 0,015 s. Ce temps n’est pas non plus dans l’étude, il découle de ses deux nombres."
+          }
+        }
+      },
+      "symbols": {
+        "overshootdot_phi": "angle sous lequel apparaît toute la largeur de l’image",
+        "overshootdot_n": "distance à l’image, en largeurs d’image",
+        "overshootdot_u": "vitesse en pour cent de la largeur de l’image par seconde",
+        "overshootdot_v": "vitesse vue par l’œil",
+        "overshootdot_d": "décalage vers l’avant, en angle vu par l’œil",
+        "overshootdot_T": "temps de prolongation",
+        "overshootdot_t": "temps pendant lequel le point est visible",
+        "overshootdot_w": "trajet du point, en pour cent de la largeur de l’image"
+      }
+    }
+  }
+}

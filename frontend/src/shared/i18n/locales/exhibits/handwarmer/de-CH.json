@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "handwarmer": {
+      "at": {
+        "bag": "Ein flacher Stoffbeutel, luftdicht verpackt. Darin sind Eisenpulver, Wasser, Salz, Aktivkohle und etwas, das das Wasser festhält.",
+        "open": "Ausgepackt wird er warm, ohne Batterie und ohne Flamme, und bleibt es viele Stunden. Danach ist er verbraucht.",
+        "you": "Stellen Sie ein, wie viel Luft durch den Stoff kommt, und lassen Sie die Zeit laufen. Packen Sie den Beutel zwischendurch auch einmal luftdicht ein."
+      },
+      "view_scene": "Der Beutel mit seinen Eisenkörnern, grau oder schon rostbraun; von den Seiten kommt Sauerstoff dazu",
+      "view_temp": "Die Temperatur des Beutels über 48 Stunden",
+      "view_trick": "Die Leistung des Beutels über 48 Stunden mit wenig, mittel und viel Luft",
+      "scene": {
+        "rusted": "{{n}} % verrostet"
+      },
+      "chart": {
+        "axis_temp": "Temperatur (°C)",
+        "axis_power": "Leistung (W)",
+        "axis_hours": "Stunden seit dem Auspacken",
+        "air": "{{l}} L/h Luft",
+        "caption": "Kräftig ist, was schon war, blass, was noch kommt. Gestrichelt: 40 °C, ab da zählt der Beutel als warm. Blau hinterlegt sind die Stunden in der luftdichten Hülle.",
+        "trick_caption": "Dreimal gleich viel Eisen, dreimal anderer Stoff. Läuft jeder Beutel bis zum Ende, ist die Fläche unter allen drei Kurven gleich gross: 155 kJ."
+      },
+      "play": {
+        "title": "Auspacken und rosten lassen",
+        "hint": "Starten Sie die Zeit. Versuchen Sie dann viel Luft, dünne Kleidung und einen kalten Ort.",
+        "caption": "Die Punktpaare sind Sauerstoff. Je mehr rostet, desto schneller kommen sie, und desto mehr Körner werden braun. In Wirklichkeit sind es sehr viel mehr und viel kleinere Körner.",
+        "shut": "Luftdicht einpacken",
+        "unpack": "Wieder auspacken",
+        "air": "Luft durch den Stoff",
+        "air_hint": "So viel frische Luft kommt in einer Stunde an das Eisen. Die Marke: 2.7 Liter wie auf dieser Seite.",
+        "cloth": "Kleidung um den Beutel",
+        "cloth_hint": "Sie hält die Wärme zurück. Die Luftmenge ändert sie im Modell nicht.",
+        "around": "Temperatur um die Kleidung",
+        "around_hint": "Nahe am Körper rechnen wir mit 30 °C, im Zimmer mit 20 °C. So warm ist der Beutel auch beim Auspacken.",
+        "iron": "Eisen im Beutel",
+        "iron_hint": "Mehr Eisen heisst mehr Wärme. Die Marke: 21 g, wie in einem Beutel mit 35 g Füllung.",
+        "peak": "Am wärmsten",
+        "peak_after": "Das ist nach",
+        "warm": "Über 40 °C",
+        "warm_note": "nach 48 Stunden noch warm",
+        "average": "Im Mittel, solange über 40 °C",
+        "average_note": "kommt nie auf 40 °C",
+        "heat": "Wärme im Eisen",
+        "litres": "Luft für alles Eisen",
+        "heavier": "Sauerstoff, den es bindet",
+        "loss": "Wärmeverlust",
+        "speeds": {
+          "1": "1 h pro Sekunde",
+          "4": "4 h pro Sekunde"
+        },
+        "status": {
+          "start": "Eben ausgepackt: {{t}} °C.",
+          "warming": "Er wird wärmer: {{t}} °C. Das Rosten gibt {{w}} W.",
+          "warm": "Er ist warm: {{t}} °C. Das Rosten gibt {{w}} W.",
+          "cooling": "Er kühlt ab: {{t}} °C. {{rusted}} % des Eisens sind verrostet.",
+          "shut": "Luftdicht verpackt rostet nichts. Der Beutel hat {{t}} °C, und {{iron}} g Eisen warten.",
+          "end": "Nach 48 Stunden steht die Uhr: {{t}} °C, {{rusted}} % des Eisens sind verrostet."
+        }
+      },
+      "model": {
+        "answer": "Das Eisen im Beutel rostet, und Rosten setzt Wärme frei. Je vier Eisenatome nehmen drei Sauerstoffmoleküle aus der Luft auf.",
+        "heat": "Unten steht, wie viel Wärme das gibt: wie viele Mol Eisen im Beutel sind, mal die halbe Bildungswärme des Oxids, denn darin stecken zwei Eisen.",
+        "heat_numbers": "21 g Eisen geben so 155 kJ, ob sie schnell oder langsam rosten. Dafür brauchen sie den Sauerstoff aus 32 Litern Luft und binden davon 9 g.",
+        "brakes": "Wie schnell es geht, bremsen zwei Dinge nacheinander: Die Luft muss durch den Stoff, und dann muss das Eisen sie aufnehmen. Die Zeiten für beides zählen zusammen.",
+        "brakes_numbers": "Beim wärmsten Punkt, 57 °C, liesse die Luft allein 3.6 W zu, das Eisen allein 6.0 W. Beide zusammen ergeben 2.2 W.",
+        "iron": "Das Eisen selbst rostet umso schneller, je mehr davon noch da ist und je wärmer es ist.",
+        "iron_numbers": "Bei 60 °C geht es 2.7-mal so schnell wie bei 30 °C. Das folgt aus den 28 kJ/mol, die der Chemiker Peter Bützer an einem Handwärmer abgeschätzt hat. Fein gemahlenes Eisen und Salz machen es überhaupt erst schnell genug.",
+        "cold": "Darum hilft Wärme beim Warmwerden. Sind es um die Kleidung 20 statt 30 °C, kommt der Beutel im Modell nur auf 42 °C, bei 0 °C nur auf 11 °C. Im Modell braucht er also die Wärme des Körpers. Bützers Beutel begann allerdings auch bei 5 °C zu reagieren.",
+        "safe": "Nach der japanischen Norm darf ein Handwärmer höchstens 70 °C heiss werden. Die Stadt Tokio verlangt auf der Packung Hinweise zu Verbrennungen bei niedriger Temperatur, zum Schlafen und zu Kindern und Menschen mit empfindlicher Haut.",
+        "to_heatpack": "Es gibt auch Handwärmer, die man wieder aufladen kann. Unser Kissen mit 150 g Salz gibt 34 kJ ab, dafür immer wieder:",
+        "to_rust": "Wo Rosten nicht willkommen ist und wie man es aufhält:"
+      },
+      "symbols": {
+        "Q": "Wärme, die das Eisen insgesamt gibt",
+        "m": "Masse des Eisens",
+        "M": "Masse von einem Mol Eisen, 55.845",
+        "H": "Wärme, die bei der Bildung von einem Mol Eisenoxid frei wird, 824.2",
+        "P": "Leistung des Beutels",
+        "Pair": "Leistung, wenn nur der Stoff bremsen würde",
+        "PFe": "Leistung, wenn nur das Eisen bremsen würde",
+        "k": "Zahl für dieses Eisenpulver",
+        "m_left": "Eisen, das noch nicht verrostet ist",
+        "E": "Aktivierungsenergie, 28 000",
+        "R": "Gaskonstante, 8.314",
+        "T": "Temperatur über dem absoluten Nullpunkt",
+        "C": "Wärme, die der Beutel pro Grad aufnimmt",
+        "T_bag": "Temperatur des Beutels",
+        "t": "Zeit",
+        "G": "Wärmeverlust durch die Kleidung pro Grad",
+        "Ta": "Temperatur um die Kleidung",
+        "q": "Wärme aus einem Gramm Eisen, 7380"
+      },
+      "computed": {
+        "system": "Der Beutel wird wärmer, solange das Rosten mehr gibt, als durch die Kleidung hinausgeht. Dabei wird das Eisen immer weniger.",
+        "steps": "Beide Gleichungen werden zusammen gerechnet, in Schritten von 30 Sekunden über 48 Stunden.",
+        "chosen": "Der Beutel ist der aus einem amerikanischen Patent: 35 g Füllung, davon 60 % Eisen und 20 % Wasser. Dort blieb er 18 bis 20 Stunden warm, im Mittel bei 48 bis 52 °C. Die 2.7 Liter Luft in der Stunde, die 9 mm Kleidung und die 30 °C stehen nicht im Patent. Wir haben sie so gewählt, dass das Modell dazu passt. Das Patent sagt nicht, ab welcher Temperatur es zählt; wir zählen ab 40 °C wie die japanische Norm.",
+        "second": "Eine Probe ist der zweite Beutel im Patent, dessen Stoff ein Drittel mehr Luft durchlässt. Im Mittel stimmt das Modell mit 52 °C. Es wird aber mit 65 °C etwas zu heiss und bleibt mit 17 Stunden etwas zu lange warm; gemessen wurden 60 bis 63 °C und 14 bis 16 Stunden.",
+        "scales": "Eines passt nicht: Ein Beutel von knapp 17 g mit 60 % Eisen müsste nach der Rechnung um etwa 4 g schwerer werden. Auf Bützers Waage nahm ein so schwerer Beutel nur um 0.2 g zu. Er liess offen, warum. Verdunstet dabei Wasser, macht das den Beutel leichter.",
+        "left_out": "Weggelassen sind das Wasser, das verdunstet und dabei kühlt, das Wasser im Rost und die Luft, die beim Auspacken schon im Pulver ist. Ein echter Beutel wird darum am Anfang schneller warm. Wie schnell das Eisen allein rosten kann, haben wir aus Bützers Versuch in reinem Sauerstoff nur grob geschätzt. In Luft wurde sein Beutel etwa ein Drittel langsamer warm, als unsere Formel für das Eisen allein ergibt; dort bremste allerdings auch der Stoff."
+      },
+      "sweet": {
+        "trick": "Der Trick ist der Stoff. Er lässt so wenig Luft durch, dass das Eisen nicht auf einmal rostet.",
+        "numbers": "Wie viel Wärme herauskommt, steht mit dem Eisen fest. Der Stoff verteilt sie. Mit 1.5 Litern Luft in der Stunde wird der Beutel im Modell höchstens 46 °C warm und bleibt 23 Stunden über 40 °C. Mit 4 Litern werden es 69 °C, aber nur 16 Stunden.",
+        "hot": "Ohne diese Bremse würde es heiss: Warmes Eisen rostet schneller und wird dadurch noch wärmer. Bützer füllte eine eigene Mischung in ein lockeres Gewebe. Sie kam in etwa einer halben Stunde auf über 80 °C.",
+        "shut": "Ohne Luft hört das Rosten auf. Wer den Beutel luftdicht einpackt, hebt den Rest für später auf. Im Modell bleibt er mit acht Stunden Pause insgesamt gleich lange warm wie ohne."
+      }
+    },
+    "checks": {
+      "cases": {
+        "handwarmer": {
+          "heat": {
+            "title": "Wärme aus 21 g Eisen: 155 kJ",
+            "setting": "21 g Eisen, das sind 60 % von 35 g Füllung.",
+            "reads": "Die Gleichung aus «Science in School» und die Bildungsenthalpie des Eisenoxids, −824.2 kJ/mol.",
+            "why": "Prüft die ganze Wärme, die im Beutel steckt.",
+            "step": "21 g geteilt durch 55.845 g/mol sind 0.376 mol Eisen. Zwei Eisen bilden ein Fe₂O₃, also gehört zu jedem die Hälfte von 824.2 kJ. Das Produkt ist 155.0 kJ."
+          },
+          "oxygen": {
+            "title": "Sauerstoff im Rost: 9.0 g",
+            "setting": "21 g Eisen, vollständig verrostet.",
+            "reads": "Nach der Gleichung kommen drei O₂ auf vier Fe.",
+            "why": "Prüft, wie viel Sauerstoff das Eisen braucht; daraus folgt die Luft.",
+            "step": "0.376 mol Eisen brauchen drei Viertel davon an O₂, also 0.282 mol. Mal 31.998 g/mol sind das 9.02 g."
+          },
+          "hours": {
+            "title": "Warm während 19 Stunden",
+            "setting": "Der erste Beutel des Patents, mit 2.7 L/h Luft, 9 mm Kleidung und 30 °C.",
+            "reads": "Das Patent gibt für zehn getragene Beutel 18 bis 20 Stunden an; hier steht die Mitte.",
+            "why": "Prüft die Dauer. Luft und Kleidung sind so gewählt, dass sie passt; erlaubt ist eine Stunde nach beiden Seiten."
+          },
+          "average": {
+            "title": "Im Mittel 50 °C",
+            "setting": "Derselbe Beutel, gemittelt, solange er über 40 °C ist.",
+            "reads": "Das Patent gibt 48 bis 52 °C an; hier steht die Mitte.",
+            "why": "Prüft die Temperatur zur selben Zeit wie die Dauer. Auch danach sind Luft und Kleidung gewählt; erlaubt sind 2 °C nach beiden Seiten."
+          },
+          "second": {
+            "title": "Der Beutel mit mehr Luft: 61.5 °C",
+            "setting": "Der zweite Beutel des Patents: gleiche Füllung, 3.6 statt 2.7 L/h Luft.",
+            "reads": "100 cm³ Luft brauchen durch den Stoff 6000 statt 8000 Sekunden. Das Patent mass höchstens 60 bis 63 °C; hier steht die Mitte.",
+            "why": "Prüft das Modell an einem Beutel, nach dem nichts gewählt wurde. Es wird fast 4 °C zu heiss; erlaubt sind 7 %."
+          },
+          "shut": {
+            "title": "Luftdicht: nach 20 Minuten noch 11 %",
+            "setting": "Der Beutel wird nach 3 Stunden luftdicht verpackt. Die Uhr steht 20 Minuten später.",
+            "reads": "Bützer schreibt, dass das Rosten in einem Plastikbeutel aufhört. Dann kühlt der Beutel nur noch ab.",
+            "why": "Prüft, dass ohne Luft keine Wärme mehr entsteht. Verglichen wird, wie viel wärmer als die Umgebung er noch ist.",
+            "step": "21 g Eisen, 7 g Wasser und 7 g Übriges nehmen 45.0 J pro Grad auf, und 0.083 W pro Grad gehen hinaus. Nach 1200 Sekunden bleibt e hoch minus 2.22, das sind 10.9 %."
+          }
+        }
+      },
+      "symbols": {
+        "handwarmer_m": "Masse des Eisens",
+        "handwarmer_M": "Masse von einem Mol Eisen, 55.845",
+        "handwarmer_Q": "Wärme, die das Eisen insgesamt gibt",
+        "handwarmer_H": "Wärme bei der Bildung von einem Mol Eisenoxid",
+        "handwarmer_mO": "Masse des Sauerstoffs",
+        "handwarmer_MO": "Masse von einem Mol O₂",
+        "handwarmer_t40": "Zeit über 40 °C",
+        "handwarmer_Tmean": "mittlere Temperatur, solange sie über 40 °C liegt",
+        "handwarmer_V1": "Luft durch den Stoff des ersten Beutels",
+        "handwarmer_V2": "Luft durch den Stoff des zweiten Beutels",
+        "handwarmer_Tmax": "höchste Temperatur",
+        "handwarmer_T": "Temperatur des Beutels",
+        "handwarmer_Ta": "Temperatur um die Kleidung",
+        "handwarmer_T0": "Temperatur beim Einpacken",
+        "handwarmer_G": "Wärmeverlust durch die Kleidung pro Grad",
+        "handwarmer_t": "Zeit seit dem Einpacken",
+        "handwarmer_C": "Wärme, die der Beutel pro Grad aufnimmt"
+      }
+    }
+  }
+}

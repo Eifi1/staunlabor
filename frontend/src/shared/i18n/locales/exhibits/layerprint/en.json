@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "layerprint": {
+      "view_section": "The ball cut open, as far as it is printed, on the print bed, with its supports",
+      "view_threads": "The rim of the last layers, enlarged: thread upon thread",
+      "at": {
+        "printer": "A 3D printer melts a plastic filament and lays it down through a fine nozzle. When one layer is drawn, it goes on a little higher. So a solid grows out of nothing but slices.",
+        "here": "Here you print a hollow ball, whole or in two halves. The magnifier shows whether the outermost thread still lies on the layer beneath."
+      },
+      "play": {
+        "title": "Print the ball",
+        "hint": "Let the ball grow and watch what happens under the roof of the hollow. Then print two halves.",
+        "way": "What is printed",
+        "ways": {
+          "whole": "Whole ball",
+          "domes": "Halves, open side down",
+          "bowls": "Halves, open side up"
+        },
+        "support": "Supports",
+        "supports": {
+          "on": "Print them too",
+          "off": "Leave them out"
+        },
+        "done": "Printed",
+        "done_hint": "The share of the layers already laid. Two halves grow at the same time.",
+        "layer": "Layer height",
+        "layer_hint": "Thin layers make fine steps and take more time.",
+        "width": "Thread width",
+        "width_hint": "How wide the thread lies once it is pressed onto the layer beneath.",
+        "diameter": "Diameter of the ball",
+        "wall": "Wall thickness",
+        "caption_section": "A cut through the middle. Dashed is the shape that is to come, the ring shows where the magnifier looks.",
+        "caption_threads": "The magnifier: the rim of the last layer and of those beneath. Above it stands how far the last one reaches past the one before. Red threads need a support.",
+        "tiles": {
+          "held": "Rim thread resting",
+          "ridge": "Step on the outside",
+          "limit": "Flattest slope without support, from the vertical",
+          "hanging": "Layers that reach out too far, per piece",
+          "wall": "Plastic of the ball",
+          "support": "Plastic of the supports",
+          "filament": "Filament off the spool",
+          "minutes": "Time spent printing"
+        },
+        "status": {
+          "start": "The print bed is empty. It is to be {{all}} layers.",
+          "first": "Layer {{n}} of {{all}}: it lies on the print bed.",
+          "resting": "Layer {{n}} of {{all}}: its rim lies wholly on the layer beneath.",
+          "holds": "Layer {{n}} of {{all}}: its rim reaches out by {{step}} mm. At least half the thread rests, so it holds.",
+          "carried": "Layer {{n}} of {{all}}: its rim reaches out by {{step}} mm, more than half the thread is in the air. A support carries it.",
+          "sags": "Layer {{n}} of {{all}}: its rim reaches out by {{step}} mm, more than half the thread is in the air. Without a support it sags in this model.",
+          "done_whole": "Done. The supports outside can be broken off. Those inside are locked in: {{inside}} g of plastic.",
+          "done_domes": "Done. The supports stand inside the halves and can be broken out from below. Then comes the glue.",
+          "done_bowls": "Done. The supports stand outside, under the halves, and the hollow is empty. Then comes the glue.",
+          "done_off": "Finished, but not a success. Layers whose rim thread lay more than half in the air, per piece: {{hung}}."
+        }
+      },
+      "legend": {
+        "wall": "Thread that holds",
+        "support": "Support",
+        "air": "More than half in the air"
+      },
+      "model": {
+        "slices": "First a program cuts the ball into flat layers. Each is a ring: outside as wide as the ball at that height, inside as wide as the hollow.",
+        "radius": "The radius of a layer at the height z, counted from the middle of the ball. It holds outside, and inside with the radius of the hollow.",
+        "rim": "At the bottom every layer is wider than the one before, and its rim reaches out. In the roof of the hollow it is the other way round: there the rim moves inwards, over nothing as well.",
+        "reach": "This is how far a layer reaches out. On an upright wall it is nothing, at 45° just one layer’s height, and the flatter the surface, the more it is.",
+        "half": "When does the outermost thread hold? We take a rule from the literature: when at least half its width lies on the thread beneath.",
+        "limit": "This is the flattest slope that holds without a support in this model. With a width of 0.45 mm and a height of 0.2 mm it is 48° from the vertical.",
+        "zones": "A ball has every slope, from the upright side to the level top. So there are always two flat zones: outside at the very bottom and inside at the very top. Supports stand under them.",
+        "inside": "This is the room the support takes up inside a whole ball. The flatter the slope that still holds, the narrower the column.",
+        "steps": "Even where everything holds, the surface remains a staircase.",
+        "ridge": "This is how high a step is, measured square to the surface. On the steep side one hardly sees it, near the top it is a whole layer high."
+      },
+      "computed": {
+        "layers": "The page works layer by layer: radius, reach, support. At the start there are 200 layers. A ball of 100 mm has 1000 at a layer height of 0.1 mm, and reckoned this way its print takes some 9 hours.",
+        "thread": "The thread is taken as a rectangle with half-round ends. Side by side the threads overlap just enough to fill the layer. Two values are our choice: 60 mm of thread a second, and supports whose room is 20 % plastic.",
+        "area": "The thread’s cross-section. With a width of 0.45 mm and a height of 0.2 mm it is 0.081 mm².",
+        "time": "The plastic divided by what leaves the nozzle each second. For the ball at the start it is 42 minutes, the supports included.",
+        "filament": "The same volume as filament on the spool, 1.75 mm thick. With its supports the ball at the start takes 5.1 m of it.",
+        "left_out": "Left out are moves without printing, slowing down in curves, warping as the plastic cools, and bridges, that is short gaps a thread spans freely. So real prints take longer, and a small hole in the roof closes without a support too."
+      },
+      "table": {
+        "layer": "Layer height, mm",
+        "slope": "Holds up to, °",
+        "support": "Supports, g",
+        "time": "Time, min",
+        "caption": "The same whole ball, 40 mm across, from layers of three heights. The slope counts from the vertical."
+      },
+      "sweet": {
+        "answer": "It is printed ring by ring from the bottom up, and every ring must lie on the one before. At the sides that comes of itself. But under the top of the hollow the roof grows so flat that the next ring would lie almost wholly in the air. There it needs a support, and out of the closed ball it never comes again. In our reckoning that is 3.5 g in a ball whose wall weighs 11.3 g.",
+        "ways": "That is why one prints two halves. With the open side down one can get at the supports. With the open side up the hollow needs none at all, and outside 0.67 g will do. The price is a glued seam. Or one leaves the support in: many programs fill the inside of a solid with a loose lattice anyway.",
+        "thin": "Thinner layers help too. Each moves out less far, while the thread stays as wide. So in the model a flatter roof holds, and the support grows narrower. In return the print takes longer.",
+        "rule": "Among people who print, the rule of thumb is 45°. In the model it comes out when the thread is twice as wide as the layer is high. One maker, Prusa, gives 45 to 60°, depending on nozzle and settings, and up to 75° for its printers with especially strong cooling. With the values from the start our model holds up to 48°; a well cooled printer can do more. With very thin layers, though, it promises more than the maker does: 77° at 0.05 mm. It knows only the geometry, neither cooling nor sagging.",
+        "steppermotor_link": "How the print head knows where it is:",
+        "overhang_link": "Here too every layer reaches out a little past the one below:"
+      },
+      "symbols": {
+        "r": "radius of the layer",
+        "R": "radius of the ball",
+        "z": "height of the layer above the middle of the ball",
+        "delta": "reach past the layer beneath",
+        "h": "layer height",
+        "alpha": "slope of the surface, from the vertical",
+        "limit": "flattest slope that holds without a support",
+        "w": "thread width",
+        "Vs": "room of the support inside",
+        "Ri": "radius of the hollow",
+        "s": "height of the step, square to the surface",
+        "A": "cross-section of the thread",
+        "t": "printing time",
+        "V": "volume of the plastic, supports included",
+        "v": "speed of the nozzle",
+        "L": "length of the filament",
+        "d": "diameter of the filament"
+      }
+    },
+    "checks": {
+      "cases": {
+        "layerprint": {
+          "slope": {
+            "title": "The rule of 45°",
+            "setting": "Layer height 0.25 mm, thread width 0.5 mm.",
+            "reads": "Half the thread width divided by the layer height.",
+            "why": "Checks the flattest slope without a support: 45° when the thread is twice as wide as the layer is high.",
+            "step": "The source asks that half the thread rests. So a layer may move out by w/2 while it rises by h. The ratio of the two is the tangent of the slope."
+          },
+          "thread": {
+            "title": "Cross-section of the thread",
+            "setting": "Layer height 0.2 mm, thread width 0.45 mm.",
+            "reads": "A rectangle and two half circles.",
+            "why": "Checks the cross-section from which the printing time follows: 0.0814 mm²."
+          },
+          "wall": {
+            "title": "Weight of the ball",
+            "setting": "Whole ball, 40 mm, wall 2 mm, layer height 0.2 mm.",
+            "reads": "Large ball less small ball, times the density.",
+            "why": "Checks that 200 flat rings together weigh as much as the round shell: 11.26 g."
+          },
+          "spool": {
+            "title": "A kilogram of filament",
+            "setting": "The whole ball from the start, with supports.",
+            "reads": "Mass divided by the density and by the filament’s cross-section.",
+            "why": "Checks how the page turns grams into metres: 335 m to a kilogram."
+          },
+          "ridge": {
+            "title": "Height of a step",
+            "setting": "The ball from the start, layer 171 of 200: 14.1 mm above the middle.",
+            "reads": "Layer height times the cosine of the angle between the vertical and the surface’s normal, on a ball z over R.",
+            "why": "Checks the staircase on the outside against the formula from the literature: 0.141 mm."
+          },
+          "inside": {
+            "title": "The support locked in",
+            "setting": "Whole ball, 40 mm, wall 2 mm, layer height 0.2 mm, thread width 0.45 mm.",
+            "reads": "A column through the hollow, 20 % of it plastic.",
+            "why": "Checks the support that never comes out: 3.5 g. A deviation of 2 % is allowed, since the page reckons in whole layers.",
+            "step": "The support reaches as far from the axis as the roof is too flat: to the radius Rᵢ · cos α. The part of the hollow within this column is the whole hollow less the ring around it, whose volume goes with sin³ α."
+          }
+        }
+      },
+      "symbols": {
+        "layerprint_limit": "flattest slope without a support, from the vertical",
+        "layerprint_w": "thread width",
+        "layerprint_h": "layer height",
+        "layerprint_A": "cross-section of the thread",
+        "layerprint_m": "mass of the plastic",
+        "layerprint_rho": "density of the plastic",
+        "layerprint_R": "radius of the ball",
+        "layerprint_Ri": "radius of the hollow",
+        "layerprint_L": "length of the filament",
+        "layerprint_d": "diameter of the filament",
+        "layerprint_s": "height of the step",
+        "layerprint_z": "height of the layer above the middle",
+        "layerprint_f": "share of plastic in the support’s room"
+      }
+    }
+  }
+}

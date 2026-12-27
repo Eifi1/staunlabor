@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "binarycards": {
+      "at": {
+        "cards": "Alguien piensa un número del 1 al 63. Delante tiene seis tarjetas con 32 números cada una, y solo dice en cuáles está el suyo. Al momento, el mago lo nombra.",
+        "here": "Aquí hacen la magia las tarjetas. Piense un número y toque todas las tarjetas en las que está. Después observe el truco con un número a la vista y haga que una tarjeta se anuncie mal."
+      },
+      "view_cards": "Tarjetas con números, unas junto a otras",
+      "view_sum": "Los primeros números de las tarjetas anunciadas, uno tras otro, y debajo un uno o un cero por cada tarjeta",
+      "view_pattern": "Seis tarjetas como filas, los números del 0 al 63 como columnas",
+      "view": {
+        "card": "Tarjeta {{first}}",
+        "yes": "sí",
+        "no": "no",
+        "wrong_yes": "error: sí",
+        "wrong_no": "error: no"
+      },
+      "play": {
+        "title": "Adivinar números",
+        "hint": "Cada tarjeta se llama como su primer número. Toque todas las tarjetas en las que está su número y pida después que lo nombren.",
+        "mode": "¿Quién conoce el número?",
+        "modes": {
+          "mine": "Solo yo",
+          "given": "Todos"
+        },
+        "cards": "Tarjetas",
+        "cards_hint": "Con cada tarjeta más, los números llegan el doble de lejos. Si cambia la cantidad, su selección empieza de nuevo.",
+        "number": "Número",
+        "number_hint": "Este número aparece enmarcado en todas las tarjetas en las que está.",
+        "slip": "Tarjeta mal anunciada",
+        "slip_none": "ninguna",
+        "name": "Nombrar el número",
+        "draw": "Otro número",
+        "cards_caption": "En color: tarjetas anunciadas. El número se enmarca en cuanto se conoce. A trazos: una tarjeta mal anunciada.",
+        "sum_caption": "Los primeros números de las tarjetas anunciadas, uno tras otro. Debajo, 1 para sí y 0 para no. La marca muestra un número a la vista.",
+        "tiles": {
+          "largest": "número mayor",
+          "each": "números por tarjeta",
+          "found": "suma de los primeros números",
+          "off": "suma menos número",
+          "count": "tarjetas con el número",
+          "alike": "números en igual cantidad de tarjetas"
+        },
+        "status": {
+          "think": "Piense un número del 1 al {{largest}} y toque todas las tarjetas en las que está.",
+          "tapped": "Tarjetas tocadas: {{told}}. ¿Son todas? Entonces pida que nombren el número.",
+          "named": "Su número es {{found}}, siempre que no haya olvidado ninguna tarjeta ni tocado ninguna de más.",
+          "single": "{{number}} está en una sola tarjeta, la que empieza por él.",
+          "sum": "{{number}} está en las tarjetas {{told}}. En total suman {{found}}.",
+          "nothing": "Falta la tarjeta {{slip}}, así que no se ha anunciado ninguna. Solo así se nota un error: todo número está al menos en una tarjeta.",
+          "wrong": "La tarjeta {{slip}} se ha anunciado mal. La suma es {{found}} en vez de {{number}}: se desvía exactamente en {{slip}}."
+        }
+      },
+      "sweet": {
+        "answer": "Todo número del 1 al 63 se obtiene de una sola manera sumando 1, 2, 4, 8, 16 y 32, si no se toma ninguno dos veces: 37, por ejemplo, con 32, 4 y 1. En la tarjeta 4 están justo los números que necesitan para ello el 4, y así ocurre con cada tarjeta. Quien nombra sus tarjetas nombra, pues, los sumandos. El mago solo suma los primeros números.",
+        "caption": "Seis tarjetas como filas, los números del 0 al 63 como columnas. Relleno significa que el número está en la tarjeta. No hay dos columnas iguales. La enmarcada es la del 37.",
+        "binary": "Lea la columna del 37 de arriba abajo, lo relleno como 1 y lo vacío como 0: 100101. Así se escribe 37 con doses en lugar de dieces, y así lo guarda un ordenador. Los síes y los noes ya son el número entero.",
+        "more": "Seis veces sí o no dan 64 dibujos: los números del 1 al 63 y «en ninguna tarjeta». Cada tarjeta más duplica esa cantidad. Diez dedos, estirados o doblados, cuentan así hasta 1023. Con veinte tarjetas se pasaría de un millón, pero en cada una habría más de medio millón de números.",
+        "to_halving": "También aquí bastan el sí y el no, pero cada pregunta depende de la última respuesta:"
+      },
+      "model": {
+        "intro": "Los primeros números se duplican de tarjeta en tarjeta: 1, 2, 4, 8, 16, 32. Con ellos se puede componer cualquier número hasta 63, y de una sola manera si no se toma ninguno dos veces.",
+        "sum": "Todo número es una suma de primeros números, cada uno tomado como mucho una vez. Para 37 son 32, 4 y 1.",
+        "digit": "Un número está en una tarjeta si el primer número de esta cabe entero en él una cantidad impar de veces. El 4 cabe nueve veces en 37, así que 37 está en la tarjeta 4. El 8 cabe cuatro veces, así que no está en la tarjeta 8.",
+        "largest": "Todos los primeros números juntos suman uno menos que el siguiente que vendría. Con seis tarjetas son 63.",
+        "only": "¿Por qué de una sola manera? 1, 2, 4, 8 y 16 suman 31. Un número a partir de 32 necesita, pues, el 32, y en uno menor no cabe. Con el resto pasa lo mismo con el 16, y así hasta el 1.",
+        "slip": "Si una tarjeta se anuncia mal, su primer número falta en la suma o sobra en ella. Si alguien con el 37 olvida la tarjeta 4, sale 33. Las tarjetas no lo notan, porque 33 también es uno de sus números.",
+        "to_hamming": "Una séptima tarjeta con todos los números que están en una, tres o cinco de las seis delataría que una tarjeta se ha anunciado mal. Cuál es, lo averiguan varias pruebas de ese tipo:",
+        "leibniz": "En 1703, Leibniz describió cómo calcular solo con 0 y 1. Con ello explicó por qué basta un número de cada uno de 1, 2, 4, 8, etcétera, para formar todos los números menores que el doble del mayor. Así, a los ensayadores de metales les bastaban pocas pesas. En las columnas de su tabla vio también el dibujo de las tarjetas: 01, luego 0011, luego 00001111, siempre vuelta a empezar.",
+        "to_adder": "Con los mismos unos y ceros calculan los interruptores:"
+      },
+      "computed": {
+        "cards": "La página recorre todos los números del 1 al mayor y divide cada uno entre el primer número de la tarjeta, sin contar el resto. Si el resultado es impar, el número va a la tarjeta. El mago no necesita calcularlo: solo suma.",
+        "alike": "Tantos números están exactamente en m de K tarjetas. El 37 está en tres de las seis, como 20 números en total. Así que cuántas son no delata el número. Cuáles son, sí.",
+        "left_out": "Falta lo que pertenece al espectáculo: la charla, las tarjetas mezcladas, los números en desorden. Si el primer número ya no está delante, se encuentra igualmente, porque es el menor de su tarjeta."
+      },
+      "symbols": {
+        "n": "número pensado",
+        "b": "1 si el número está en la tarjeta, si no 0: b₀ para la tarjeta 1, b₅ para la tarjeta 32",
+        "bk": "1 si el número está en la tarjeta cuyo primer número es 2ᵏ, si no 0",
+        "k": "lugar de la tarjeta, contado desde 0",
+        "floor": "redondeado hacia abajo a un número entero",
+        "mod": "resto al dividir entre 2: 1 en los impares, 0 en los pares",
+        "K": "cantidad de tarjetas",
+        "found": "número que sale",
+        "k_wrong": "lugar de la tarjeta mal anunciada, contado desde 0",
+        "A": "cantidad de números en igual cantidad de tarjetas",
+        "m": "cantidad de tarjetas en las que está el número",
+        "factorial": "factorial: 3! es 3 · 2 · 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "binarycards": {
+          "places": {
+            "title": "100101 es 37",
+            "setting": "Seis tarjetas, número 37, todo bien anunciado.",
+            "reads": "Un número hecho de unos y ceros es la suma de las potencias de dos en las que hay un 1.",
+            "why": "Comprueba la suma con el ejemplo que desarrolla Wikipedia: 37."
+          },
+          "leibniz": {
+            "title": "El 13 de Leibniz: ocho, cuatro y uno",
+            "setting": "Cuatro tarjetas, número 13, todo bien anunciado.",
+            "reads": "Leibniz, 1703: 1101 o 13 es la suma de ocho, cuatro y uno.",
+            "why": "Comprueba la suma con un ejemplo de hace más de trescientos años: 13."
+          },
+          "largest": {
+            "title": "Cinco tarjetas llegan hasta 31",
+            "setting": "Cinco tarjetas.",
+            "reads": "1, 2, 4, 8 y 16 juntos, uno menos que el doble de 16.",
+            "why": "Comprueba el número mayor con la suma publicada: 31."
+          },
+          "half": {
+            "title": "En cada tarjeta está la mitad",
+            "setting": "Seis tarjetas.",
+            "reads": "Cada tarjeta lleva exactamente 32 de los números del 1 al 63.",
+            "why": "Comprueba cómo llena la página las tarjetas. De los 64 números a partir de 0 es la mitad: 32."
+          },
+          "slip": {
+            "title": "Una tarjeta olvidada: 33 en vez de 37",
+            "setting": "Seis tarjetas, número 37, tarjeta 4 mal anunciada.",
+            "reads": "La suma sin el 4.",
+            "why": "Comprueba que un error cambia la suma exactamente en el primer número de la tarjeta: 33.",
+            "step": "En 100101, el 1 del lugar del 4 pasa a ser 0. Quedan 32 y 1."
+          },
+          "alike": {
+            "title": "Veinte números están en tres tarjetas",
+            "setting": "Seis tarjetas, número 37.",
+            "reads": "Tantos números de seis unos o ceros tienen exactamente tres unos.",
+            "why": "Comprueba el coeficiente binomial con una cuenta a mano: 20.",
+            "step": "La fuente da el coeficiente binomial para diez cifras con tres unos. Para seis cifras: 6 · 5 · 4 maneras de elegir tres tarjetas una tras otra, divididas entre sus 3 · 2 · 1 órdenes."
+          }
+        }
+      },
+      "symbols": {
+        "binarycards_n": "número pensado",
+        "binarycards_found": "número que sale",
+        "binarycards_N": "número mayor de las tarjetas",
+        "binarycards_E": "números en una tarjeta",
+        "binarycards_A": "números en igual cantidad de tarjetas"
+      }
+    }
+  }
+}

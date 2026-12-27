@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "doorhandle": {
+      "at": {
+        "door": "Un jour d’hiver sec, quelques pas sur la moquette, la main va vers la poignée, et ça claque. Parfois, on voit même l’étincelle.",
+        "page": "Ici, quelqu’un marche sur une moquette vers la porte. À chaque pas, un peu de charge reste sur le corps. En dessous, vous voyez le doigt et la poignée agrandis, et la tension après chaque pas.",
+        "model": "C’est un modèle de calcul. La charge qu’un pas apporte vraiment dépend de la semelle, du sol et de l’air. Nos valeurs, nous les avons choisies."
+      },
+      "view_scene": "Quelqu’un marche sur une moquette vers une porte et tend la main vers la poignée",
+      "view_spark": "Le bout du doigt et la poignée, très agrandis, avec la distance entre eux",
+      "view_voltage": "La tension du corps après chaque pas",
+      "view_current": "Le courant de la décharge pendant une microseconde",
+      "view_ladder": "Quatre charges comparées : perceptible, cette décharge, clôture électrique, fibrillation",
+      "scene": {
+        "step": "pas {{n}} sur {{of}}",
+        "carpet": "Moquette",
+        "finger": "Bout du doigt",
+        "handle": "Poignée",
+        "caption": "Les points sur le corps sont des charges, ceux sur la moquette les charges contraires. Lequel des deux devient positif dépend des matériaux. La tension du corps est en haut à gauche.",
+        "spark_caption": "Le doigt s’approche jusqu’à ce que l’air entre les deux cède. Ici, l’étincelle dure un quart de seconde ; en réalité, elle est un million de fois plus brève."
+      },
+      "chart": {
+        "voltage": "Tension du corps, en kilovolts",
+        "steps": "Pas",
+        "current": "Courant dans le doigt, en ampères",
+        "ns": "Nanosecondes",
+        "body": "tension du corps",
+        "felt": "à partir d’ici, la décharge se sent",
+        "caption": "La ligne pointillée est la porte, la courbe fine montre la suite sans elle. Avec des semelles conductrices, la courbe reste au sol."
+      },
+      "ladder": {
+        "felt": "Plus petite charge ressentie",
+        "shock": "Cette décharge",
+        "fence": "Clôture électrique, une impulsion",
+        "line": "Dès ici fibrillation, dans un modèle"
+      },
+      "play": {
+        "title": "À la porte, s’il vous plaît",
+        "hint": "Laissez la personne marcher. Baissez ensuite la résistance des semelles : à partir d’où ne sent-on plus rien ?",
+        "steps": "Pas jusqu’à la porte",
+        "steps_hint": "Un pas dure ici une demi-seconde.",
+        "step_charge": "Charge par pas",
+        "step_charge_hint": "Dépend de la semelle et du sol. La valeur est choisie par nous, non mesurée.",
+        "leak": "Résistance des semelles et du sol",
+        "leak_hint": "Tout à gauche, à 0,1 GΩ, se trouve la limite supérieure des chaussures ESD, portées pour travailler sur de l’électronique. L’air sec et la moquette sèche sont à droite.",
+        "body": "Capacité du corps",
+        "body_hint": "La charge que le corps prend par volt. Les testeurs d’électronique comptent avec 100 pF, d’autres estimations vont jusqu’à 300 pF et plus.",
+        "voltage": "Tension à la porte",
+        "charge": "Charge sur le corps",
+        "energy": "Énergie de la décharge",
+        "gap": "Longueur de l’étincelle",
+        "no_gap": "non calculée sous 0,67 kV",
+        "peak": "Courant au début",
+        "tau": "Temps de décroissance de la décharge",
+        "leaks": "Temps de décroissance à l’arrêt",
+        "status": {
+          "steps": "Pas jusqu’à la porte : {{steps}}.",
+          "spark": "Le corps arrive avec {{volts}}, l’étincelle jaillit à {{gap}} mm de distance.",
+          "no_spark": "Le corps arrive avec seulement {{volts}}, trop peu pour une étincelle que nous puissions calculer.",
+          "under": "C’est en dessous de la plus petite charge que des sujets d’essai ont ressentie en moyenne.",
+          "maybe": "Qu’on le sente ou non dépend de la façon et de l’endroit.",
+          "felt": "Cela se sent.",
+          "painful": "Cela se sent nettement. C’est au moins 3,5 fois le seuil ; à partir de là, des sujets d’essai ont dit douloureuse, en moyenne, une décharge au doigt."
+        }
+      },
+      "model": {
+        "charging": "Là où la semelle quitte la moquette, des charges restent séparées : les unes sur la chaussure, les autres sur la moquette. C’est la triboélectricité, même si toucher et séparer suffit. Si la semelle conduit mal, la charge s’accumule sur le corps. À la poignée, elle trouve une sortie.",
+        "intro": "Dans le modèle, le corps est un condensateur, un réservoir de charge, et les semelles et le sol sont une résistance par laquelle elle s’écoule lentement.",
+        "voltage": "La tension monte d’abord vite, puis plus lentement, car la fuite croît avec elle. Après 15 pas, elle vaut 10,0 kV ; en marchant sans fin, la formule atteindrait 32 kV.",
+        "stored": "Dix mille volts, c’est beaucoup, mais le réservoir est petit : seulement 1,00 µC, un millionième de coulomb, et 5,0 mJ. De quoi soulever un gramme d’un demi-mètre.",
+        "current": "Quand l’étincelle jaillit, le corps se décharge par le doigt. Les testeurs d’électronique prennent pour cela 1500 Ω. Le courant commence alors à 6,7 A et tombe à 37 % toutes les 150 ns.",
+        "felt": "Qu’en sent-on ? Pour des secousses si brèves, seule la charge compte pour les nerfs. Reilly et Larkin (1984) ont trouvé, selon l’essai, 0,09 à 0,26 µC comme plus petite charge ressentie en moyenne ; les personnes diffèrent beaucoup sur ce point. Au doigt, 3,5 fois cette charge était dite douloureuse.",
+        "real": "Les vraies décharges sont moins ordonnées. Viheriäkoski et d’autres (2025) en ont mesuré plus de 130 sur onze personnes : la résistance variait beaucoup et dépassait en moyenne nettement celle des testeurs, et souvent plusieurs décharges se suivaient. À 2000 V, la plupart sentaient quelque chose ; à 8000 V, cinq sur onze trouvaient cela désagréable.",
+        "left_out": "Ne sont pas calculés le pied levé, la charge qui s’échappe dans l’air, la peau et la première nanoseconde, où la main se décharge avant le corps."
+      },
+      "computed": {
+        "closed": "Pour la tension et le courant, il existe des formules toutes faites ; chaque position des curseurs est recalculée. Seule la longueur de l’étincelle vient d’une mesure.",
+        "gap": "En 1889, Friedrich Paschen a mesuré à quelle tension une étincelle jaillit entre deux boules. Entre ses points de mesure, nous traçons des droites. Ainsi, 10,0 kV suffisent pour 2,5 mm d’air.",
+        "hand": "Un doigt n’est pas une boule, et l’étincelle s’amorce avec un retard. Une main rapide s’approche donc davantage, et son étincelle est plus courte qu’ici.",
+        "chosen": "La charge par pas, la demi-seconde et les 200 GΩ sont choisis pour donner une charge ordinaire. Wikipédia cite pour le corps 1 à 10 kV en général. Que l’on trouve ici 10 kV ne prouve donc rien."
+      },
+      "sweet": {
+        "answer": "Parce que vous avez accumulé de la charge en chemin et qu’elle ne peut sortir qu’à la poignée. Moquette et semelle séparent des charges à chaque pas, et des semelles sèches la retiennent. Tout près du métal, l’air ne supporte plus la tension, et tout s’écoule d’un coup par un point du doigt.",
+        "little": "Et les dix mille volts ? Ils disent avec quelle force la charge pousse, non combien il y en a. Au début, 6,7 A circulent dans le modèle, presque autant qu’à la clôture électrique. Après une microseconde, il en reste 0,13 %.",
+        "compare": "Pour le cœur aussi, c’est la charge qui compte lors de secousses brèves, et il y en a peu : une impulsion de la clôture électrique, sur sa page ici, en porte environ 750 fois plus. Dans le modèle de Panescu et d’autres (2015), la fibrillation ventriculaire à une microseconde commence à 1 mC, environ 1000 fois plus.",
+        "firm": "L’astuce est dans la prise : Reilly et Larkin écrivent qu’une étincelle de moquette gêne moins avec un contact ferme qu’avec un contact hésitant. La pression masque la piqûre. Avec la frappe la plus forte, il fallait environ le double de la tension nécessaire avec la plus légère pour que quelqu’un sente quelque chose.",
+        "not_all": "L’étincelle n’est pas inoffensive pour tout. Selon Wikipédia, certains composants électroniques souffrent dès 100 V environ, et 0,2 à 2 mJ suffisent pour enflammer des vapeurs d’hydrocarbures. C’est pourquoi ceux qui travaillent avec cela portent des chaussures conductrices. Avec des chaussures ESD de 0,1 GΩ au plus, on arrive, dans le modèle, avec 16 V.",
+        "fence": "Beaucoup de volts et plus de charge :",
+        "balloon": "Ce que peut encore l’électricité par frottement :",
+        "spark": "Quand l’air cède :"
+      },
+      "trick": {
+        "current": "La décharge du début : 10,0 kV, 100 pF, 1500 Ω. La surface colorée est la charge. Toute la largeur est une microseconde.",
+        "ladder": "L’échelle va en puissances de dix, de 0,01 à 10 000 µC. La marque du bas vient d’un modèle et ne sépare pas l’inoffensif du mortel."
+      },
+      "symbols": {
+        "U": "tension du corps",
+        "q": "charge qu’un pas apporte",
+        "T": "durée d’un pas, 0,5 s",
+        "R": "résistance des semelles et du sol",
+        "C": "capacité du corps",
+        "Q": "charge sur le corps",
+        "E": "énergie stockée",
+        "I": "courant dans le doigt",
+        "RK": "résistance lors de la décharge, 1500 Ω",
+        "tau": "temps jusqu’à ce que le courant tombe à 37 %",
+        "d": "longueur de l’étincelle",
+        "d12": "distances des deux points de mesure voisins",
+        "U12": "tensions de ces deux points",
+        "t_walk": "temps depuis le premier pas",
+        "t_shock": "temps depuis l’étincelle"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "doorhandle_Q": "charge sur le corps",
+        "doorhandle_C": "capacité du corps",
+        "doorhandle_U": "tension du corps",
+        "doorhandle_E": "énergie stockée",
+        "doorhandle_d": "longueur de l’étincelle",
+        "doorhandle_d12": "distances des deux points de mesure voisins",
+        "doorhandle_U12": "tensions de ces deux points",
+        "doorhandle_RK": "résistance lors de la décharge, 1500 Ω",
+        "doorhandle_I": "courant dans le doigt",
+        "doorhandle_tau": "temps jusqu’à ce que le courant tombe à 37 %",
+        "doorhandle_q": "charge qu’un pas apporte",
+        "doorhandle_T": "durée d’un pas, 0,5 s",
+        "doorhandle_R": "résistance des semelles et du sol",
+        "doorhandle_t": "temps depuis l’étincelle",
+        "doorhandle_I0": "courant au début"
+      },
+      "cases": {
+        "doorhandle": {
+          "felt": {
+            "title": "2000 V sur 100 pF : 0,2 µC, déjà sensible",
+            "setting": "Un corps de 100 pF à 2000 V. La marche est comme au début.",
+            "reads": "La charge est la capacité fois la tension.",
+            "why": "Relie deux essais. À 2000 V, la plupart de onze personnes sentaient quelque chose (2025). Avec les 100 pF des testeurs, cela fait 0,2 µC ; la source ne donne pas la charge elle-même. La valeur tombe dans la plage de 0,09 à 0,26 µC trouvée par Reilly et Larkin en 1984. On compare au milieu, toute la plage est admise."
+          },
+          "energy": {
+            "title": "60 mJ dans le cas extrême",
+            "setting": "Un corps de 300 pF à 20 000 V, plus que ne permettent les curseurs. La marche est comme au début.",
+            "reads": "La moitié de la capacité fois le carré de la tension.",
+            "why": "Vérifie l’énergie avec une estimation de Wikipédia pour le corps humain."
+          },
+          "gap": {
+            "title": "À 5 kV, environ un millimètre",
+            "setting": "Une étincelle à 5000 V. La marche est comme au début.",
+            "reads": "La droite entre les deux points de mesure les plus proches.",
+            "why": "Compare les boules de Paschen à une étincelle comme celle d’une main tenant du métal : 0,85 mm. La page obtient 0,99 mm. Que la main en mouvement s’approche davantage est attendu ; 20 % sont admis."
+          },
+          "peak": {
+            "title": "À 2000 V, 1,33 A circulent",
+            "setting": "Le circuit des testeurs : 100 pF, 1500 Ω, 2000 V. La marche est comme au début.",
+            "reads": "La tension divisée par la résistance.",
+            "why": "Vérifie le courant au premier instant, avant que le corps ne se soit sensiblement déchargé.",
+            "step": "Au début, toute la tension est aux bornes de la résistance : 2000 V/1500 Ω = 1,333 A."
+          },
+          "gone": {
+            "title": "Après une microseconde, presque tout est passé",
+            "setting": "La marche du début, 1000 ns après l’étincelle.",
+            "reads": "En des temps égaux, le courant tombe aux mêmes fractions.",
+            "why": "Vérifie la brièveté de la décharge : il reste 0,127 % du courant.",
+            "step": "1500 Ω fois 100 pF font 150 ns. 1000 ns en font 6,67, et e^(−6,67) vaut 0,00127."
+          },
+          "shoes": {
+            "title": "Avec des chaussures ESD, 16 V seulement",
+            "setting": "La marche du début, mais avec 0,1 GΩ vers le sol : la valeur la plus haute pour des chaussures ESD.",
+            "reads": "Le courant des pas fois la résistance.",
+            "why": "Vérifie où la tension se stabilise quand la charge peut s’écouler.",
+            "step": "0,08 µC en 0,5 s font 0,16 µA. À travers 100 MΩ, cela donne 16 V. Le temps de stabilisation, 0,01 s, est négligeable face à la marche."
+          }
+        }
+      }
+    }
+  }
+}

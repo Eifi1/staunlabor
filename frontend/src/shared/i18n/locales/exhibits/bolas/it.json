@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "bolas": {
+      "names": {
+        "ball": "Palla {{number}}"
+      },
+      "view_scene": "Una bola vista dall’alto: tre palle attaccate a corde che si uniscono in un nodo, e un palo",
+      "view_turns": "Quante volte ogni corda ha fatto il giro del palo, nel corso del tempo",
+      "view_split": "La velocità di una palla, divisa in una parte lungo la corda e una trasversale",
+      "turns": {
+        "up": "Giri in senso antiorario",
+        "down": "Giri in senso orario",
+        "caption": "Tempo dall’urto. Ogni linea diventa sempre più ripida: i giri si susseguono sempre più in fretta."
+      },
+      "split": {
+        "cord": "corda",
+        "flight": "volo",
+        "across": "trasversale: resta",
+        "along": "lungo la corda: si perde",
+        "caption": "Una palla vista dall’alto nel momento in cui la sua corda si tende. Il disegno è uno schizzo, non in scala."
+      },
+      "at": {
+        "bola": "Una bola è fatta di palle attaccate a corde che si uniscono in un nodo. In Sudamerica la si lanciava per catturare animali: si avvolge attorno alle zampe. Qui una bola con tre palle vola verso un palo.",
+        "guess": "In volo le palle girano attorno al nodo. Il nodo colpisce proprio il centro del palo. Che cosa fanno poi le tre palle?"
+      },
+      "play": {
+        "title": "Lanciare la bola",
+        "hint": "Indovini prima dove andranno le tre palle, poi avvii. In tempo reale tutto finisce in due secondi, perciò la pagina comincia al rallentatore.",
+        "spin": "Rotazioni in volo",
+        "spin_hint": "Quante volte al secondo le palle girano attorno al nodo, in senso antiorario viste dall’alto. Il valore iniziale è ipotizzato.",
+        "speed": "Velocità della bola",
+        "speed_hint": "Quanto velocemente il nodo vola verso il palo. Il valore iniziale è ipotizzato.",
+        "angle": "Angolo della prima corda",
+        "angle_hint": "L’angolo tra la corda 1 e la direzione del volo al momento dell’urto. Dopo 120° le tre corde stanno di nuovo allo stesso modo.",
+        "cord": "Lunghezza di una corda",
+        "cord_hint": "Dal palo alla palla. 1,2 m è la metà degli otto piedi che Darwin indica per la bola più semplice, con due palle.",
+        "post": "Diametro del palo",
+        "post_hint": "Attorno a un palo grosso la corda si avvolge tutta in meno giri.",
+        "caption": "Vista dall’alto, senza gravità. Le linee colorate sono i percorsi delle palle dopo l’urto. Le palle e i pali sottili sono disegnati più grandi di quanto siano.",
+        "ball_tile": "Velocità trasversale alla corda, palla {{number}}",
+        "turns_tile": "Giri finché una palla tocca il palo",
+        "quicker_tile": "Giri al secondo, fine rispetto all’inizio",
+        "half_tile": "Tempo per la prima metà dei giri",
+        "kept_tile": "Energia che resta quando le corde sono tese",
+        "status": {
+          "guess": "La bola vola verso destra, verso il palo. Che cosa faranno le palle dopo l’urto?",
+          "flying": "La bola vola e gira.",
+          "winding": "Il nodo è fermo. Le palle continuano a volare.",
+          "ways": "Palle in senso antiorario: {{left}}, in senso orario: {{right}}.",
+          "turns": "Ogni palla che tocca il palo gli ha girato attorno {{turns}} volte.",
+          "under_way": "Ancora in viaggio dopo {{seconds}} s: {{balls}}.",
+          "strikes": "Volate dritte contro il palo: {{balls}}.",
+          "hangs": "Senza velocità trasversale alla corda, quindi ferme: {{balls}}.",
+          "sags": "Così lente che all’inizio la corda tira meno del peso della palla: {{balls}}. In realtà scenderebbero."
+        },
+        "kept_note": "non tutte le corde si tendono"
+      },
+      "sweet": {
+        "answer": "Il palo ferma solo il nodo, non le palle. Loro continuano a volare e, poiché la corda le trattiene, resta loro solo la via attorno al palo.",
+        "cross": "Con i valori iniziali due palle girano in un senso e una nell’altro. Perciò le corde si incrociano e si trattengono a vicenda. Questo incrociarsi e trattenersi lo descrisse già Darwin, che osservava i gauchos; che le palle girino in sensi diversi segue da questo modello. Se in volo le palle girano più velocemente di quanto avanzi la bola, vanno tutte e tre nello stesso senso.",
+        "faster": "Nessuna palla diventa più veloce. Si accorcia soltanto la corda, e con essa ogni giro. Una palla che all’inizio fa 1,5 giri al secondo alla fine ne fa 26 al secondo, alla stessa velocità. Perciò la prima metà dei giri richiede il 72 % del tempo."
+      },
+      "model": {
+        "intro": "In questo modello accadono due cose: prima ogni corda si tende con uno strappo, poi si avvolge.",
+        "strike": "Prima lo strappo. Una corda può tirare solo nella propria direzione. Toglie alla palla la velocità lungo la corda e le lascia quella trasversale. Quest’ultima si compone della rotazione e del volo.",
+        "across": "Ecco che cosa resta a una palla. Se il valore è positivo gira in senso antiorario, se è negativo in senso orario. I tre angoli distano 120° l’uno dall’altro.",
+        "numbers": "Con i valori iniziali alla prima palla restano 6,9 m/s in senso orario, alla seconda 11,4 m/s e alla terza 18,1 m/s in senso antiorario.",
+        "energy": "Tanta energia resta alle tre palle insieme, comunque siano disposte le corde al momento dell’urto, purché nessuna palla voli dritta contro il palo. L’energia della rotazione resta intera, quella del volo a metà. Con i valori iniziali è il 60 %.",
+        "winding": "Ora l’avvolgimento. La corda va dritta dal bordo del palo alla palla, e la palla vola sempre di traverso rispetto a essa. Perciò la corda non la frena e non la spinge.",
+        "rate": "Quante volte al secondo la palla fa il giro. La velocità resta, la corda libera si accorcia, quindi il numero cresce. Con i valori iniziali alla fine è poco più di 17 volte quello dell’inizio.",
+        "turns": "Quanti giri fa ogni palla prima di toccare il palo. La velocità non vi compare: con i valori iniziali sono 3,6 giri per tutte e tre. La più veloce lo tocca dopo 0,79 s, la più lenta dopo 2,07 s.",
+        "real": "Una vera bola è più disordinata. Di rado è proprio il nodo a colpire, una corda che cede rimanda un po’ indietro la palla, e palle e corde si urtano. La gravità qui disturba meno: con i valori iniziali ogni corda tira fin dall’inizio con più di quattro volte il peso della sua palla. Sotto 3,4 m/s sarebbe meno del peso stesso.",
+        "tetherball_link": "Perché una corda che si avvolge non rende più veloce la palla, mentre una che viene tirata sì:",
+        "capstan_link": "Perché una corda avvolta quasi non scivola più:"
+      },
+      "computed": {
+        "slack": "Se al momento dell’urto una palla vola verso il palo, la sua corda dapprima si allenta. La palla prosegue dritta finché la corda è di nuovo tesa dall’altra parte. Lo strappo le toglie allora tanta velocità quanta gliene avrebbe tolta subito. Se il percorso dritto porta nel palo, il calcolo finisce lì.",
+        "slack_time": "Per tanto tempo la corda resta allentata. Per la seconda palla sono 0,10 s con i valori iniziali.",
+        "cord": "Più corta è la corda libera, più in fretta diminuisce. La soluzione è una formula già pronta, senza passi di tempo.",
+        "sources": "Non abbiamo trovato misure su una bola in volo. Gli esempi verificano perciò i passaggi del modello, non una vera bola. La pagina calcola al massimo 4 s dopo l’urto.",
+        "left_out": "Sono tralasciati: la gravità e l’aria, la massa, lo spessore e l’allungamento delle corde, un urto lontano dal nodo, un nodo che scivola e gli urti tra palle e corde. Tutte le palle pesano uguale e hanno un raggio di 3,5 cm, valore ipotizzato."
+      },
+      "symbols": {
+        "vq": "velocità della palla trasversale alla corda",
+        "omega": "velocità angolare in volo, 2π per i giri al secondo",
+        "l": "lunghezza della corda dal palo alla palla",
+        "V": "velocità della bola",
+        "phi": "angolo tra la corda e la direzione del volo al momento dell’urto",
+        "E": "energia delle tre palle prima dell’urto",
+        "E1": "energia delle tre palle quando tutte le corde sono tese",
+        "n": "giri al secondo",
+        "s": "lunghezza libera della corda",
+        "N": "giri finché la palla tocca il palo",
+        "s1": "corda libera quando la palla tocca il palo",
+        "a": "raggio del palo",
+        "b": "raggio di una palla",
+        "t1": "tempo in cui la corda è allentata",
+        "vl": "velocità della palla lungo la corda",
+        "t": "tempo da quando la corda si avvolge"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bolas": {
+          "across": {
+            "title": "Trasversalmente alla corda restano 14,489 m/s",
+            "setting": "La bola della pagina, ma lanciata senza rotazione. All’urto la corda 1 forma 75° con la direzione del volo.",
+            "reads": "Quando una corda si tende, la velocità nella sua direzione sparisce. Resta la parte trasversale.",
+            "why": "Verifica la velocità della prima palla dopo lo strappo. A mano: 15 · sin 75° = 14,489 m/s."
+          },
+          "half": {
+            "title": "Del volo resta metà dell’energia",
+            "setting": "La bola della pagina, ma lanciata senza rotazione.",
+            "reads": "Ogni palla conserva solo la velocità trasversale alla corda. La sua energia cresce con il quadrato del seno.",
+            "why": "Verifica l’energia che resta quando le corde sono tese. A mano: (0,933 + 0,067 + 0,5)/3 = 0,5.",
+            "step": "La fonte dice solo che la velocità lungo la corda sparisce. Senza rotazione tutte le palle sono prima ugualmente veloci, quindi la quota è la media dei tre quadrati."
+          },
+          "slack": {
+            "title": "La corda è allentata per 0,102 s",
+            "setting": "L’inizio della pagina, la seconda palla.",
+            "reads": "Con la corda allentata nulla tira la palla, che vola dritta. La corda è di nuovo tesa quando la palla è lontana quanto all’inizio.",
+            "why": "Verifica quando la seconda palla comincia ad avvolgersi. A mano: posizione e velocità inserite nella formula come vettori.",
+            "step": "Le fonti dicono che una forza diretta verso il centro non cambia il momento angolare, e che cosa toglie lo strappo. Il tempo segue dal percorso dritto attraverso il cerchio."
+          },
+          "kept_speed": {
+            "title": "Nell’avvolgimento la velocità resta: 18,146 m/s",
+            "setting": "L’inizio della pagina, la terza palla, un millesimo di secondo prima che tocchi il palo.",
+            "reads": "Il palo non compie lavoro sulla corda, né la corda sulla palla. Alla fine è veloce come all’inizio.",
+            "why": "Verifica la velocità letta da due posizioni che la pagina disegna una dopo l’altra. A mano: 2π · 1,2 + 15 · sin 45° = 18,146 m/s."
+          },
+          "turns": {
+            "title": "Ogni corda fa 3,601 giri",
+            "setting": "L’inizio della pagina.",
+            "reads": "Una corda che si avvolge si accorcia esattamente dell’arco su cui poi si appoggia.",
+            "why": "Verifica i giri finché una palla tocca il palo. A mano: allora sono ancora liberi 6,9 cm di corda. Gli altri 1,131 m divisi per la circonferenza di 0,314 m fanno 3,601."
+          },
+          "winding_time": {
+            "title": "L’avvolgimento dura 0,791 s",
+            "setting": "L’inizio della pagina, la terza palla.",
+            "reads": "La lunghezza dell’evolvente del cerchio, divisa per la velocità della palla.",
+            "why": "Verifica la durata dell’avvolgimento. A mano: 0,025 · (24² − 1,375²) = 14,353 m, che a 18,146 m/s sono 0,791 s.",
+            "step": "La fonte dà solo la lunghezza della curva. Il tratto fino al contatto è la differenza di due di queste lunghezze. Poiché la velocità resta, lunghezza divisa per velocità dà il tempo."
+          }
+        }
+      },
+      "symbols": {
+        "bolas_vq": "velocità trasversale alla corda",
+        "bolas_V": "velocità della bola",
+        "bolas_phi": "angolo tra la corda e la direzione del volo",
+        "bolas_E": "energia prima dell’urto",
+        "bolas_E1": "energia quando tutte le corde sono tese",
+        "bolas_phis": "angoli delle tre corde",
+        "bolas_p": "posizione della palla all’urto, dal nodo",
+        "bolas_u": "velocità della palla all’urto, con la direzione",
+        "bolas_t_slack": "tempo con la corda allentata",
+        "bolas_vend": "velocità della palla alla fine",
+        "bolas_omega": "velocità angolare in volo",
+        "bolas_l": "lunghezza della corda",
+        "bolas_N": "giri",
+        "bolas_s1": "corda libera quando la palla tocca il palo",
+        "bolas_a": "raggio del palo",
+        "bolas_b": "raggio della palla",
+        "bolas_t_wind": "durata dell’avvolgimento",
+        "bolas_w": "corda libera divisa per il raggio del palo, all’inizio e alla fine"
+      }
+    }
+  }
+}

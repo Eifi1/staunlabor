@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "coolingtower": {
+      "at": {
+        "station": "Le réacteur d’une centrale nucléaire produit de la vapeur à 280 °C, qui fait tourner une turbine et son alternateur. Il faut ensuite la refroidir pour qu’elle redevienne de l’eau et recommence le tour.",
+        "set": "La large bande est la chaleur. Réglez la température de la vapeur et celle de l’eau de refroidissement, et voyez quelle part devient de l’électricité et quelle part va dans l’air ou dans la rivière. La page commence à peu près avec les chiffres de la centrale nucléaire suisse de Gösgen."
+      },
+      "view_flow": {
+        "tower": "La bande de chaleur se partage : en haut l’électricité, en bas la chaleur perdue vers la tour de refroidissement",
+        "river": "La bande de chaleur se partage : en haut l’électricité, en bas la chaleur perdue vers la rivière"
+      },
+      "view_chart": "La limite de Carnot selon la température de la vapeur, avec trois centrales réelles et votre réglage",
+      "scene": {
+        "electricity": "Électricité : {{power}} ({{percent}})",
+        "heat": "{{power}} de chaleur, {{hot}}",
+        "limit": "au plus {{percent}}",
+        "waste": "Chaleur perdue : {{power}} ({{percent}})",
+        "evaporates": "Eau qui s’évapore : {{litres}} litres par seconde",
+        "warms": "La rivière se réchauffe : {{warmer}}"
+      },
+      "chart": {
+        "up": "Électricité, % de la chaleur",
+        "along": "Vapeur, °C",
+        "nuclear": "Gösgen",
+        "coal": "West Thurrock",
+        "geothermal": "Larderello"
+      },
+      "play": {
+        "title": "Où va la chaleur ?",
+        "hint": "Choisissez une centrale ou réglez vous-même la vapeur et l’eau de refroidissement. Essayez ensuite une machine parfaite.",
+        "perfect": "Machine parfaite",
+        "warmer": "Eau froide +10 °C",
+        "caption": "La chaleur arrive à gauche ; l’électricité part en haut, tout ce qu’il faut refroidir en bas. En pointillé : le plus qu’une machine parfaite pourrait changer en électricité. La tour et la rivière ne sont pas à l’échelle.",
+        "plant": "Centrale",
+        "plant_nuclear": "Nucléaire",
+        "plant_coal": "Charbon",
+        "plant_geothermal": "Géothermie",
+        "cooling": "Refroidi par",
+        "cooling_tower": "Tour",
+        "cooling_river": "Rivière",
+        "hot": "Vapeur",
+        "hot_hint": "La température de la vapeur à l’entrée de la turbine : 280 °C dans la centrale nucléaire, 565 °C dans la centrale à charbon. Le modèle compte comme si toute la chaleur arrivait à cette température.",
+        "cold": "Eau de refroidissement",
+        "cold_hint": "La température de l’eau qui refroidit la vapeur. Plus elle est chaude, moins il y a d’électricité.",
+        "share": "Qualité de la machine",
+        "share_hint": "La part de la limite de Carnot que la machine atteint. 100 % voudrait dire sans frottement ni aucune autre perte. Les trois centrales d’ici atteignent de 49 à 72 %.",
+        "heat": "Chaleur",
+        "river": "Débit de la rivière",
+        "river_hint": "L’Aar à Beznau débite en moyenne 565 m³/s et au moins 265 pendant 347 jours par an. Le calcul vaut une fois tout mélangé. En Suisse, l’eau de refroidissement peut en principe réchauffer une rivière de 3 °C au plus, de 1,5 °C dans les eaux à truites.",
+        "efficiency": "Rendement",
+        "limit": "Limite de Carnot",
+        "electric": "Électricité",
+        "waste": "Chaleur perdue",
+        "litres": "Eau évaporée",
+        "per_kwh": "Eau par kilowattheure",
+        "warming": "Rivière plus chaude de",
+        "status": {
+          "tower": "Sur {{heat}} de chaleur, {{power}} deviennent de l’électricité et {{waste}} partent dans l’air par la tour de refroidissement.",
+          "river": "Sur {{heat}} de chaleur, {{power}} deviennent de l’électricité et {{waste}} vont dans la rivière et la réchauffent de {{warmer}}.",
+          "real": "Même une machine parfaite devrait céder {{least}}.",
+          "perfect": "À ces températures, il est impossible de perdre moins de chaleur."
+        }
+      },
+      "model": {
+        "intro": "Une turbine vit de la chaleur qui va du chaud vers le froid, comme une roue de moulin vit de l’eau qui descend. En 1824, Sadi Carnot découvrit que les deux températures fixent à elles seules une limite, quelle que soit la machine.",
+        "limit": "Au plus cette part de la chaleur devient de l’électricité. Les températures se comptent depuis le zéro absolu, −273,15 °C. Pour 280 et 22 °C, c’est 47 %, et sans différence, rien.",
+        "why": "La raison est l’entropie. Elle entre dans la machine avec la chaleur, et on ne peut pas la détruire : elle doit ressortir avec de la chaleur. Plus il fait froid dehors, moins il en faut, mais il en faut toujours. De 280 à 22 °C, c’est encore 53 %.",
+        "power": "Une machine réelle n’atteint qu’une part de la limite. Dans le modèle, un seul nombre l’exprime, la qualité : 72 % pour Gösgen.",
+        "waste": "Aucune énergie ne disparaît : ce qui ne devient pas de l’électricité doit être évacué sous forme de chaleur.",
+        "combined": "Ce n’est pas partout plus de la moitié. Les meilleures centrales à gaz, avec turbine à gaz et à vapeur, changent environ 64 % en électricité : leur gaz est bien plus chaud, et la chaleur perdue de la première turbine entraîne la seconde. L’électricité de l’eau, du vent et des cellules solaires ne vient pas d’une telle machine thermique."
+      },
+      "computed": {
+        "intro": "On calcule une centrale qui tourne régulièrement ; rien ne change avec le temps. De la chaleur perdue découle ce qu’elle fait à l’eau.",
+        "tower": "Dans la tour, l’eau chaude ruisselle à travers l’air et une petite partie s’évapore. La page suppose que 77 % de la chaleur perdue partent ainsi, selon une règle approchée pour de l’air à 10 °C ; le reste réchauffe l’air. Cela donne au départ 628 litres par seconde. Pour Gösgen, on cite 400 à 700.",
+        "river": "Sans tour, toute la chaleur perdue réchauffe l’eau de la rivière : au départ, l’Aar moyenne de 0,84 °C ; aux basses eaux de 265 m³/s, de 1,8 °C.",
+        "plants": "De Gösgen viennent la vapeur à 280 °C, l’eau à 22 °C et 1010 MW d’électricité pour 3002 MW de chaleur. La centrale à charbon est West Thurrock, en Angleterre, qui atteignait 36 % ; la centrale géothermique est Larderello, en Italie, avec 16 %. La qualité est calculée à partir de ces valeurs mesurées ; le modèle ne la prédit pas.",
+        "left_out": "Sont laissés de côté : la vapeur prend une partie de la chaleur à des températures plus basses et se condense un peu plus chaude que l’eau de refroidissement ; la chaleur des fumées d’une centrale à charbon ; la météo ; les gouttes et l’eau qu’une tour perd en plus ; et la rivière qui rend sa chaleur à l’air."
+      },
+      "sweet": {
+        "answer": "Une centrale thermique a besoin de refroidissement parce que sa machine ne tourne qu’avec un côté froid. Une grande part de la chaleur doit s’y écouler : avec de la vapeur à 280 °C et de l’eau à 22 °C, même une machine parfaite céderait 53 %. Il faudrait de la vapeur à 317 °C pour qu’elle arrive à la moitié. La tour de refroidissement porte cette chaleur dans l’air.",
+        "caption": "Ligne : la limite de Carnot avec votre eau de refroidissement. Toute machine doit céder la surface au-dessus. Points : trois centrales réelles, l’italienne avec un côté froid à 80 °C. Anneau : votre réglage.",
+        "tower": "Une rivière ferait aussi l’affaire. Beznau n’a pas de tour : environ 40 000 litres d’eau de l’Aar par seconde refroidissent ses deux tranches et repartent 9 à 10 °C plus chauds. En 1971, le gouvernement suisse interdit ce refroidissement pour les nouvelles centrales nucléaires ; c’est pourquoi Gösgen et Leibstadt ont une tour. Une tour demande bien moins d’eau de rivière, mais une partie s’évapore.",
+        "houses": "Et si l’on chauffait des maisons avec la chaleur perdue ? À Gösgen, l’eau de refroidissement sort à 36 °C ; le réseau de chaleur de Beznau demande 80 °C en été et 125 °C en hiver. Prélever la chaleur aussi chaude coûte de l’électricité : dans le modèle, avec les chiffres du départ, {{summer}} à {{winter}} unités pour 100 unités de chaleur. Pour Beznau, on cite moins de 13.",
+        "price": "Voilà ce que coûte en électricité chaque unité de chaleur prélevée plus chaude : la machine aurait encore pu l’utiliser jusqu’à la température de l’eau froide.",
+        "links": "Une machine thermique à regarder et une autre qui tourne à l’envers :"
+      },
+      "symbols": {
+        "limit": "la limite de Carnot : la plus grande part de la chaleur qui peut devenir de l’électricité",
+        "Tc": "la température absolue de l’eau de refroidissement",
+        "Th": "la température absolue de la vapeur",
+        "P": "l’électricité que fournit la centrale",
+        "Q": "la chaleur que fournit le réacteur ou le feu",
+        "x": "la part de la chaleur perdue qui évapore de l’eau, 0,77",
+        "L": "la chaleur qu’emporte un kilogramme d’eau en s’évaporant",
+        "dT": "de combien l’eau se réchauffe",
+        "rhoc": "la chaleur qui réchauffe un mètre cube d’eau d’un degré",
+        "V": "l’eau qui passe en une seconde",
+        "g": "la qualité de la machine : la part de la limite qu’elle atteint",
+        "Qc": "la chaleur perdue qu’il faut évacuer",
+        "m": "l’eau qui s’évapore en une seconde",
+        "v": "l’électricité à laquelle on renonce par unité de chaleur",
+        "Ts": "la température absolue à laquelle la chaleur est prélevée"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingtower_limit": "la limite de Carnot : la plus grande part de la chaleur qui peut devenir de l’électricité",
+        "coolingtower_Tc": "la température absolue de l’eau de refroidissement",
+        "coolingtower_Th": "la température absolue de la vapeur",
+        "coolingtower_P": "l’électricité que fournit la centrale",
+        "coolingtower_Q": "la chaleur que fournit le réacteur ou le feu",
+        "coolingtower_x": "la part de la chaleur perdue qui évapore de l’eau, 0,77",
+        "coolingtower_L": "la chaleur qu’emporte un kilogramme d’eau en s’évaporant",
+        "coolingtower_dT": "de combien l’eau se réchauffe",
+        "coolingtower_rhoc": "la chaleur qui réchauffe un mètre cube d’eau d’un degré",
+        "coolingtower_V": "l’eau qui passe en une seconde",
+        "coolingtower_w": "l’eau évaporée par unité d’électricité"
+      },
+      "cases": {
+        "coolingtower": {
+          "coal": {
+            "title": "La limite de Carnot d’une centrale à charbon : 64 %",
+            "setting": "West Thurrock, en Angleterre : vapeur à 565 °C, eau à 25 °C.",
+            "reads": "La limite de Carnot.",
+            "why": "Vérifie la limite sur un tableau tiré d’un manuel. Il donne deux chiffres ; la page calcule 64,4 %."
+          },
+          "beznau": {
+            "title": "L’eau de Beznau : 9 à 10 °C plus chaude",
+            "setting": "Deux tranches totalisant 2260 MW de chaleur et 730 MW d’électricité, refroidies par 40 m³ d’eau de l’Aar par seconde.",
+            "reads": "De combien l’eau se réchauffe.",
+            "why": "Vérifie la chaleur perdue sur une vraie rivière. Le rapport donne 9 à 10 °C, la page calcule 9,15 ; la quantité d’eau est arrondie. Il s’agit seulement de l’eau qui traverse la centrale, pas de toute la rivière."
+          },
+          "loop": {
+            "title": "L’eau vers la tour de Gösgen : 1849 MW",
+            "setting": "3002 MW de chaleur et 1010 MW d’électricité, tour de refroidissement.",
+            "reads": "La chaleur perdue.",
+            "why": "Compare deux chemins vers la même chaleur. L’eau de refroidissement emporte 93 % de ce qui reste de la chaleur après l’électricité.",
+            "step": "Dans le circuit passent 31,6 m³ par seconde. Ils arrivent à 22 °C et repartent à 36 °C, soit 14 °C de plus. Un mètre cube demande 4,18 MJ par degré : 31,6 · 14 · 4,18 = 1849 MW. La page calcule 3002 − 1010 = 1992 MW."
+          },
+          "water": {
+            "title": "L’eau d’un kilowattheure : 2,54 kg",
+            "setting": "Gösgen avec 3002 MW de chaleur et 1010 MW d’électricité, tour de refroidissement.",
+            "reads": "L’eau évaporée par kilowattheure d’électricité.",
+            "why": "Compare avec la consommation d’eau de centrales nucléaires américaines à tour : 672 gallons par mégawattheure au milieu, les estimations vont de 2,2 à 3,2 kg par kilowattheure. La page arrive à 2,24."
+          },
+          "half": {
+            "title": "La moitié seulement à 317 °C",
+            "setting": "Vapeur à 317,15 °C, eau à 22 °C, machine parfaite.",
+            "reads": "Le rendement.",
+            "why": "Vérifie la limite sur un cas qu’on peut calculer de tête.",
+            "step": "22 °C, c’est 295,15 K au-dessus du zéro absolu. Le double est 590,30 K, soit 317,15 °C. Si la vapeur est deux fois plus chaude que l’eau, comptée depuis le zéro absolu, il reste 1 − 1/2 = 1/2."
+          }
+        }
+      }
+    }
+  }
+}

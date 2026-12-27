@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "trampoline": {
+      "at": {
+        "mat": "Valaki trambulinon ugrál, húsz ugrás egymás után. A háló enged, és rugóként tol vissza. A színes nyíl mutatja, mekkora erővel tol, a rövid nyíl balra a testsúly.",
+        "you": "Indítsa el az ugrásokat, és nézze, hogyan nőnek. Aztán tolja el a pillanatot, amikor a láb kinyúlik. Mi marad a nyert magasságból, ha már a leérkezéskor kinyúlik?",
+        "real": "Minden számított, az alak csak vázlat. Az igazi lábnak idő kell a nyújtáshoz, és a kar is segít."
+      },
+      "view_scene": "Valaki egy trambulin fölött: a háló benyomódott, egy hosszú nyíl a tolóerejét mutatja, egy rövid a testsúlyt. Jobbra magasságskála",
+      "view_chart": "Minden ugrás magassága egy-egy pont, az elsőtől a huszadikig",
+      "view_trick": "A lábbal nyert magasság a nyújtás pillanata szerint: ív, középen a legmagasabb",
+      "scene": {
+        "standing": "állva"
+      },
+      "chart": {
+        "axis_height": "magasság, m",
+        "axis_jumps": "ugrások",
+        "caption": "Ilyen magasra jut az egyes ugrások után. A szaggatott vonalon a nyereség és a veszteség egyenlő volna; ha messze esik, nem látszik a képen."
+      },
+      "trick": {
+        "axis_lift": "nyert magasság, cm",
+        "axis_moment": "a nyújtás pillanata",
+        "ground": "szilárd talajon: {{cm}} cm",
+        "touch": "leérkezés",
+        "deepest": "legmélyebb pont",
+        "leave": "elszakadás",
+        "caption": "Ugyanaz a 7 cm-es nyújtás, 2 m-es esés után. Szaggatottan: amennyit akkor ad, ha valaki szilárd talajon lassan nyújtja ki a lábát."
+      },
+      "play": {
+        "title": "Ugrálás",
+        "hint": "Indítsa el az ugrásokat, vagy léptessen kézzel. Kezdetben a kép az utolsó ugrásnál áll, a háló a legmélyebben.",
+        "caption": "Színes nyíl: a háló tolóereje, testsúlyokban. Rövid nyíl: a testsúly. Pont: a tömegközéppont. Szaggatott vonal a skálánál: ilyen magasra jut ez után az ugrás után. A kép méretarányos.",
+        "stretch": "A láb nyújtása",
+        "stretch_hint": "Ennyivel nyúlik ki a láb a hálón minden ugrásnál. A levegőben újra behúzza.",
+        "moment": "A nyújtás pillanata",
+        "moment_hint": "0 % a leérkezés, 50 % a legmélyebb pont, 100 % az elszakadás.",
+        "loss": "Veszteség ugrásonként",
+        "loss_hint": "A mozgási energiának ez a része vész el minden ugrásnál. A 15 % feltevés.",
+        "mass": "Tömeg",
+        "mass_hint": "A nehezebb test mélyebbre nyomja ugyanazt a hálót, de az kevesebb testsúlynyi erővel tol vissza.",
+        "first": "Az első esés magassága",
+        "first_hint": "Ennyivel az álló helyzet fölött kezdődik az első ugrás.",
+        "at": "Ugrások eddig",
+        "at_hint": "Kézzel az összes ugráson át, legmagasabb ponttól legmagasabb pontig.",
+        "tiles": "Ugrás: {{number}}.",
+        "peak_tile": "A háló legnagyobb tolóereje",
+        "peak_note": "testsúly",
+        "deep_tile": "A háló legmélyebb pontja",
+        "deep_note": "{{time}} s a leérkezés után",
+        "work_tile": "A láb munkája",
+        "lift_tile": "A lábbal nyert magasság",
+        "lost_tile": "Elvesztett magasság",
+        "contact_tile": "Idő a hálón",
+        "flight_tile": "Idő a levegőben",
+        "level_tile": "Nyereség és veszteség egyenlő",
+        "level_note": "ennél a magasságnál",
+        "level_none": "veszteség nélkül nincs ilyen magasság",
+        "status": {
+          "start": "Az első ugrás előtt: {{from}} m az álló helyzet fölött.",
+          "jump": "{{number}}. ugrás, {{from}} m magasról: a háló legfeljebb {{peak}} testsúllyal tol. A láb {{lift}} cm-t ad, {{lost}} cm elvész. Utána {{next}} m magasra jut.",
+          "end": "{{number}} ugrás után {{next}} m magasra jut.",
+          "floor": "A(z) {{number}}. ugrásnál a háló {{deep}} m mélyre menne. De alatta csak 1,15 m hely van: itt a modell véget ér."
+        }
+      },
+      "sweet": {
+        "trick": "A láb akkor végez munkát, amikor egy erővel szemben nyúlik ki. Minél erősebben tol a háló, annál több munka van ugyanabban a nyújtásban. Az utolsó ugrás legmélyebb pontján ebben a modellben a testsúly kilencszeresével tol. Ezért ad ott 7 cm nyújtás 66 cm magasságot.",
+        "moment": "A pillanat számít. 2 m-es esés után a nyújtás a legmélyebb ponton 54 cm-t ad, leérkezéskor vagy elszakadáskor csak 2 cm-t. Szilárd talajon a lassú, 7 cm-es nyújtás 7 cm-rel emeli meg a testet.",
+        "grows": "Így nő ki minden ugrás az előzőből: aki magasabbról esik, mélyebbre nyomja a hálót, az erősebben tol vissza, és a láb többet ad. Húsz ugrás alatt így lesz a 30 cm-ből 3,3 m. Nyújtás nélkül a végére szinte semmi sem maradna."
+      },
+      "model": {
+        "intro": "A modell a hálót tömeg nélküli rugónak veszi. Csak tol, sosem húz: ha újra sík, a test szabadon repül.",
+        "mat": "Minél mélyebben van a háló, annál erősebben tol. Az N megmondja, hány testsúlynyi ez.",
+        "measured": "Az 5690 N/m egy mérésből származik, amelyben legfeljebb 260 kg súlyt tettek egy trambulinháló közepére. A háló csak mintegy 46 cm-t engedett, és már ott is egyre merevebb lett. Ez az oldal az egyenes rugót viszi tovább: az utolsó ugrásnál a háló 1,01 m mélyre megy, és legfeljebb 9,7 testsúllyal tol. Egy élvonalbeli férfi tornásznál a háló közepén végzett ugrásoknál 6–11 testsúlyt mértek.",
+        "work": "A láb s-sel nyúlik ki, és a háló ennyivel mélyebbre megy. A munka erő szorozva úttal; az erő közben még kicsit nő, innen az s/2.",
+        "lift": "Ha a munkát elosztjuk a súllyal, magasság marad: körülbelül a nyújtás N-szerese.",
+        "lift_numbers": "2 m-es esés után a háló a nyújtáskor 77 cm mélyen van, és 7,4 testsúllyal tol. A láb 319 J munkát végez, ez 54 cm magasság.",
+        "loss": "Egy rész minden ugrásnál elvész. Ami marad, az a következő magasság.",
+        "level": "A veszteség a magassággal nő, a nyereség lassabban. A kezdeti értékekkel 4,1 m-nél egyenlők: efelé tartanak az ugrások, egyre lassabban.",
+        "pumping": "A hintán is az számít, melyik pillanatban végez munkát az ember:"
+      },
+      "computed": {
+        "system": "A hálón a test úgy leng, mint súly a rugón, a levegőben szabadon esik. Mindkettő kiszámítható időlépések nélkül.",
+        "swing": "A hálón a súly lefelé húz, a háló pedig annál erősebben tol felfelé, minél mélyebben van.",
+        "contact": "Ennyi ideig tart egy érintkezés nyújtás nélkül. A nyújtás két ilyen darabra osztja: a test megtartja magasságát és sebességét, a háló s-sel mélyebbre megy.",
+        "row": "Az egyik ugrás utáni magasság a következő esése. A húsz ugrás együtt 33 s. Ha a hálónak a padlóig lévő 1,15 m-nél mélyebbre kellene mennie, a sor azzal az ugrással véget ér.",
+        "assumed": "Feltevés a 60 kg, a 7 cm nyújtás és a 15 % veszteség. Egy 14,7 kg-os próbatest 14 és 18 %-ot vesztett egy trambulinhálón; embernél ez más lehet.",
+        "left_out": "Kimaradt, hogy az igazi háló annál merevebb, minél mélyebbre megy, és hogy saját tömege van, és tovább leng. Hiányzik a kar, a levegő, és az a kérdés is, van-e a lábnak ereje és gyorsasága ilyen hirtelen nyújtáshoz. Minden magasság a tömegközépponté, a hálón álló helyzettől mérve."
+      },
+      "symbols": {
+        "F": "a háló felfelé ható ereje",
+        "k": "a háló rugóállandója, 5690 N/m",
+        "z": "a háló mélysége a nyugalmi helyzete alatt",
+        "N": "a háló ereje testsúlyokban",
+        "m": "a test tömege",
+        "g": "nehézségi gyorsulás, 9,80665 m/s²",
+        "W": "a láb munkája",
+        "s": "a láb nyújtása",
+        "dh": "a lábbal nyert magasság",
+        "h2": "a következő ugrás magassága",
+        "h": "az esés magassága az álló helyzet fölött",
+        "lambda": "az ugrásonként elvesző rész",
+        "zdd": "lefelé mutató gyorsulás",
+        "T": "idő a hálón",
+        "omega": "a hálón való lengés körfrekvenciája",
+        "v": "sebesség leérkezéskor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trampoline": {
+          "contact": {
+            "title": "0,36 s a hálón",
+            "setting": "Merev láb, nincs veszteség. Az esés éppen akkora, hogy a háló hét testsúllyal toljon.",
+            "reads": "Két szakember cikke megadja a hálón töltött idő képletét.",
+            "why": "A hálón töltött időt ellenőrzi. A cikk a legnagyobb tolóerőből számolja, az oldal a leérkezés sebességéből."
+          },
+          "flight": {
+            "title": "1,22 s a levegőben",
+            "setting": "Ugyanazok az ugrások: merev láb, nincs veszteség, hét testsúly.",
+            "reads": "Ugyanaz a cikk megadja a levegőben töltött idő képletét.",
+            "why": "A levegőben töltött időt ellenőrzi, az elszakadástól a következő leérkezésig."
+          },
+          "deepest": {
+            "title": "0,18 s a legmélyebb pontig",
+            "setting": "60,1 kg, merev láb, esés 4,13 m-ről: leérkezés 9 m/s-mal.",
+            "reads": "Egy doktori értekezés mintegy 180 ms-mal számol a leérkezéstől a legmélyebb pontig. A 9 m/s egy másik példájából való; a kettőt ez az oldal párosítja.",
+            "why": "A modellt valódi ugrásokon ellenőrzi. 10 % megengedett, mert az érték kerekített, és az igazi hálónak tömege van."
+          },
+          "depth": {
+            "title": "75 cm mélyen",
+            "setting": "Merev láb, nincs veszteség, esés 2 m-ről.",
+            "reads": "Egy rugó energiája a rugóállandó és a megnyúlás négyzete szorzatának fele.",
+            "why": "Azt ellenőrzi, milyen mélyre megy a háló.",
+            "step": "A legmélyebb ponton a test egy pillanatra megáll. Az esés teljes energiája, a hálóban megtett utolsó szakaszé is, ekkor a rugóban van. Ebből másodfokú egyenlet adódik a mélységre."
+          },
+          "stretch": {
+            "title": "2,00 m után 2,16 m magasra jut",
+            "setting": "Esés 2 m-ről, a láb a legmélyebb ponton 7 cm-t nyúlik.",
+            "reads": "Energia adódik hozzá, ha a tömegközéppontot akkor emeljük, amikor az erő a legnagyobb, például a láb kinyújtásával.",
+            "why": "Egy teljes ugrást ellenőriz nyújtással és veszteséggel.",
+            "step": "A hálón való mozgást 0,1 ms-os lépésekben számoljuk: a legmélyebb pontig, onnan 7 cm-rel mélyebbre, majd az elszakadásig. A sebesség négyzetéből 85 % marad, ebből következik a magasság."
+          },
+          "level": {
+            "title": "4,1 m-nél a nyereség és a veszteség egyenlő",
+            "setting": "A kezdeti értékek.",
+            "reads": "A láb energiát ad, a háló egy részét elveszti.",
+            "why": "Azt a magasságot ellenőrzi, amely felé az ugrások tartanak.",
+            "step": "A veszteséget egyenlővé tesszük a nyereséggel, az esés energiáját a rugóéval. Együtt másodfokú egyenletet adnak, kézzel megoldva."
+          }
+        }
+      },
+      "symbols": {
+        "trampoline_k": "a háló rugóállandója, 5690 N/m",
+        "trampoline_z": "a háló mélysége a nyugalmi helyzete alatt",
+        "trampoline_N": "a háló ereje testsúlyokban",
+        "trampoline_m": "a test tömege",
+        "trampoline_g": "nehézségi gyorsulás, 9,80665 m/s²",
+        "trampoline_s": "a láb nyújtása",
+        "trampoline_dh": "a lábbal nyert magasság",
+        "trampoline_h2": "a következő ugrás magassága",
+        "trampoline_h": "az esés magassága az álló helyzet fölött",
+        "trampoline_lambda": "az ugrásonként elvesző rész",
+        "trampoline_zdd": "lefelé mutató gyorsulás",
+        "trampoline_T": "idő a hálón",
+        "trampoline_omega": "a hálón való lengés körfrekvenciája",
+        "trampoline_v": "sebesség leérkezéskor",
+        "trampoline_t": "idő a levegőben",
+        "trampoline_td": "idő a leérkezéstől a legmélyebb pontig",
+        "trampoline_v2": "a sebesség, amellyel a háló elengedi a testet, a veszteség előtt"
+      }
+    }
+  }
+}

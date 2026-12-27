@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "oberth": {
+      "view_flight": "Due sonde cadono attorno a un pianeta sulla stessa traiettoria. Una accende nel punto più basso, l’altra più tardi; da lì le loro vie si separano.",
+      "view_wait": "Curva: la velocità lontano dal pianeta secondo quanto la sonda aspetta ad accendere dopo il punto più basso",
+      "view_energy": "Barre: energia che sonda e gas guadagnano o perdono all’accensione, nel punto più basso, più tardi e lontano da ogni pianeta",
+      "at": {
+        "fall": "Due sonde uguali arrivano da molto lontano e cadono attorno alla Terra sulla stessa traiettoria. Più scendono, più vanno veloci. Poi risalgono e rallentano.",
+        "you": "Ognuna ha carburante per una sola breve spinta. Una accende nel punto più basso. Quando accende l’altra lo decide Lei. Quale sarà più veloce alla fine?"
+      },
+      "play": {
+        "title": "Scelga il momento",
+        "hint": "Faccia accendere la Sua sonda prima o dopo. La spinta è sempre la stessa per entrambe.",
+        "caption": "L’anello mostra dove una sonda ha acceso il motore. Pianeta e traiettorie sono in scala, le sonde sono molto più grandi del vero.",
+        "planet": "Pianeta",
+        "earth": "Terra",
+        "jupiter": "Giove",
+        "wait": "Attesa dopo il punto più basso",
+        "wait_hint": "Zero significa che la Sua sonda accende nel punto più basso, come l’altra.",
+        "push": "Spinta",
+        "push_hint": "Il carburante rende la sonda più veloce di tanto, ovunque accenda.",
+        "now_deep": "Accende nel punto più basso",
+        "now_late": "La Sua sonda",
+        "fly": "Volare",
+        "radii": "raggi del pianeta",
+        "fuel_note": "per ogni chilogrammo che prosegue",
+        "tile_deep": "Lontano: accesa in basso",
+        "tile_late": "Lontano: la Sua sonda",
+        "tile_burn_speed": "La Sua velocità prima di accendere",
+        "tile_burn_radii": "La Sua distanza all’accensione, dal centro",
+        "tile_ahead": "Distanza dell’altra in quel momento",
+        "tile_fuel": "Carburante",
+        "status": {
+          "together": "Entrambe accendono nel punto più basso. Lontano restano loro {{deep}} km/s, {{times}} volte la spinta di {{push}} km/s.",
+          "late": "La Sua sonda accende {{minutes}} minuti dopo il punto più basso. Lontano le restano {{late}} km/s, all’altra {{deep}} km/s."
+        }
+      },
+      "chart": {
+        "axis_speed": "Velocità lontano, km/s",
+        "axis_wait": "Attesa, minuti",
+        "alone": "senza pianeta: {{speed}}",
+        "caption": "La velocità che resta lontano, secondo quanto si aspetta. Tratteggiata: la stessa spinta nello spazio vuoto, lontano da ogni pianeta."
+      },
+      "energy": {
+        "deep": "Nel punto più basso",
+        "late": "{{minutes}} minuti dopo",
+        "free": "Lontano da ogni pianeta",
+        "probe": "Sonda",
+        "gas": "Gas"
+      },
+      "model": {
+        "intro": "Le sonde arrivano da così lontano che là erano quasi ferme. Tutta la loro velocità viene dalla caduta. Basta appena per allontanarsi del tutto, e senza spinta lontano non resterebbe nulla.",
+        "fall": "Così veloce va una sonda alla distanza r dal centro del pianeta. È anche la velocità di fuga in quel punto. Vicino al pianeta è massima.",
+        "gain": "Questa è l’energia di moto che ogni chilogrammo della sonda guadagna con la spinta. Nella prima parte c’è la velocità v: chi è già veloce guadagna più energia con la stessa spinta.",
+        "example": "L’energia di moto cresce con il quadrato della velocità. Passare da 10 a 11 km/s richiede perciò 21 volte l’energia che serve per passare da 0 a 1 km/s.",
+        "far": "Mentre la sonda si allontana, il pianeta si riprende esattamente l’energia che le ha dato nella caduta. Il guadagno della spinta resta. Da esso segue la velocità lontano dal pianeta.",
+        "numbers": "A 300 km sopra la Terra la sonda va a 10,9 km/s. Una spinta di 2,7 km/s le lascia lontano 8,1 km/s, il triplo. Due ore dopo va solo a 4,5 km/s, e la stessa spinta le lascia 5,6 km/s.",
+        "jupiter": "Vicino a Giove l’effetto è più forte, perché là si cade più veloci. Se la sonda arriva a 50 km/s, una spinta di 5 km/s diventa lontano 22,9 km/s.",
+        "slingshot_link": "Diventare più veloci senza carburante, perché il pianeta stesso si muove:",
+        "staging_link": "Quanta spinta può dare un razzo:"
+      },
+      "computed": {
+        "barker": "Questo è il tempo passato dal punto più basso quando la sonda è alla distanza r. La pagina risolve l’equazione per D e sa così dov’è la Sua sonda dopo l’attesa.",
+        "hyperbola": "Dopo la spinta la traiettoria è un’iperbole. La grandezza ausiliaria H dice in che punto si trova la sonda. La pagina trova H migliorando una stima finché l’equazione torna.",
+        "fuel": "Sopra: il carburante per ogni chilogrammo che prosegue. Sotto: l’energia del getto si divide tra sonda e gas. Quello che la sonda riceve in più manca al gas.",
+        "constants": "Il gas esce dall’ugello a 4,44 km/s, come nel motore principale dello Space Shuttle nel vuoto. La Terra viene aggirata a 300 km di quota, Giove là dove la sonda arriva a 50 km/s.",
+        "left_out": "Nel modello la spinta non dura nulla. In realtà un motore brucia per minuti, e intanto la sonda già risale. Mancano anche l’aria, il Sole, le lune e lo schiacciamento dei pianeti."
+      },
+      "sweet": {
+        "answer": "Un razzo che vuole allontanarsi il più velocemente possibile deve accendere dove è più veloce, cioè nel punto più basso della sua traiettoria. Là lo stesso carburante gli dà più energia. Si chiama effetto Oberth, dal pioniere dei razzi Hermann Oberth. Per altri scopi, come inclinare l’orbita, è meglio un altro punto.",
+        "question": "Lo stesso carburante eppure più energia: da dove viene? Le barre mostrano chi guadagna e chi perde all’accensione.",
+        "caption": "Guadagno e perdita all’accensione, in megajoule per ogni chilogrammo che prosegue. Terra, spinta di 2,7 km/s. Le due barre insieme danno sempre 8,2 MJ.",
+        "gas": "Il carburante rende ovunque lo stesso, 8,2 MJ. In basso però la sonda guadagna 33,1 MJ, quattro volte tanto. Il resto lo paga il gas. Come carburante è caduto anch’esso ed era altrettanto veloce. Espulso all’indietro, perde velocità e non riesce più ad allontanarsi dalla Terra. Il pianeta non ci mette nulla.",
+        "limits": "Funziona solo con un motore potente. Uno debole, per esempio ionico, impiega così tanto per la stessa spinta che la sonda è da tempo di nuovo in alto e lenta."
+      },
+      "symbols": {
+        "v": "velocità della sonda prima della spinta",
+        "GM": "costante di gravitazione per la massa del pianeta",
+        "r": "distanza dal centro del pianeta",
+        "dE": "energia guadagnata dalla sonda, per chilogrammo",
+        "dv": "spinta: di quanto la sonda diventa più veloce",
+        "vinf": "velocità lontano dal pianeta",
+        "t": "tempo dal punto più basso",
+        "q": "distanza nel punto più basso, dal centro",
+        "D": "grandezza ausiliaria per il punto sulla traiettoria, 0 nel punto più basso",
+        "H": "grandezza ausiliaria per il punto sull’iperbole",
+        "e": "eccentricità: quanto è aperta l’iperbole",
+        "a": "semiasse dell’iperbole",
+        "tau": "tempo dal punto dell’iperbole più vicino al pianeta",
+        "m": "carburante per chilogrammo che prosegue",
+        "u": "velocità del gas, vista dalla sonda",
+        "Egas": "energia guadagnata dal gas, per chilogrammo di sonda; negativa se la perde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oberth": {
+          "jupiter": {
+            "title": "Giove: da 5 a 22,9 km/s",
+            "setting": "Giove, entrambe accendono nel punto più basso, spinta di 5 km/s.",
+            "reads": "La velocità lontano se la sonda, a 50 km/s, guadagna 5 km/s.",
+            "why": "Verifica la velocità lontano con l’esempio della fonte. Dà tre cifre, perciò è ammesso lo 0,2 per cento."
+          },
+          "escape": {
+            "title": "A 300 km sopra la Terra: 10,93 km/s",
+            "setting": "Terra, entrambe accendono nel punto più basso, spinta di 2,7 km/s.",
+            "reads": "La velocità della sonda in caduta nel punto più basso.",
+            "why": "Verifica la sola caduta. È la velocità di fuga a quella quota, come la dà la fonte."
+          },
+          "climbed": {
+            "title": "Dopo due ore: 6,23 raggi terrestri",
+            "setting": "Terra, la Sua sonda aspetta 120 minuti.",
+            "reads": "Dal tempo seguono A e B, da questi l’angolo dal punto più basso e da esso la distanza dal centro della Terra.",
+            "why": "Verifica dove accende la sonda, per una via diversa da quella della pagina, che calcola con D e non con l’angolo."
+          },
+          "gain": {
+            "title": "Accesa in basso: 33,2 MJ per chilogrammo",
+            "setting": "Terra, entrambe accendono nel punto più basso, spinta di 2,7 km/s.",
+            "reads": "L’energia guadagnata, da velocità e spinta.",
+            "why": "Verifica il guadagno con la velocità della fonte, 10,93 km/s. È arrotondata, perciò la pagina si scosta un poco."
+          },
+          "gas": {
+            "title": "Il gas perde 24,9 MJ",
+            "setting": "Terra, entrambe accendono nel punto più basso, spinta di 2,7 km/s.",
+            "reads": "Ogni piccolo sbuffo di gas è più lento di u rispetto alla sonda in quel momento. La sua perdita di energia di moto si somma lungo tutta la spinta.",
+            "why": "Verifica che il gas paga quello che la sonda guadagna oltre a ciò che rende il carburante.",
+            "step": "La spinta è divisa in 20 000 piccoli sbuffi. Per ognuno si calcola l’energia prima e dopo. La pagina fa il contrario: energia del getto meno guadagno della sonda."
+          },
+          "ahead": {
+            "title": "L’altra è già a 10,73 raggi terrestri",
+            "setting": "Terra, la Sua sonda aspetta 120 minuti, spinta di 2,7 km/s.",
+            "reads": "La gravitazione di Newton: il pianeta attira con una forza che cala con il quadrato della distanza.",
+            "why": "Verifica la traiettoria dopo la spinta, l’iperbole e la sua equazione del tempo.",
+            "step": "Il volo è calcolato dal punto più basso in 20 000 passi con la legge di Newton, senza iperbole. Dopo due ore si legge la distanza."
+          }
+        }
+      },
+      "symbols": {
+        "oberth_v": "velocità della sonda prima della spinta",
+        "oberth_dv": "spinta: di quanto la sonda diventa più veloce",
+        "oberth_GM": "costante di gravitazione per la massa del pianeta",
+        "oberth_q": "distanza nel punto più basso, dal centro",
+        "oberth_vinf": "velocità lontano dal pianeta",
+        "oberth_r": "distanza dal centro del pianeta",
+        "oberth_t": "tempo dal punto più basso",
+        "oberth_dE": "energia guadagnata dalla sonda, per chilogrammo",
+        "oberth_Egas": "energia guadagnata dal gas, per chilogrammo di sonda; negativa se la perde",
+        "oberth_u": "velocità del gas, vista dalla sonda",
+        "oberth_AB": "grandezze ausiliarie",
+        "oberth_nu": "angolo dal punto più basso, visto dal pianeta",
+        "oberth_w": "parte della spinta già avvenuta",
+        "oberth_place": "posizione della sonda, dal centro del pianeta"
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "packets": {
+      "at": {
+        "phone": "You send somebody a photo. It does not travel in one go: your device cuts it into small, numbered pieces, and the net hands them on from one router to the next. The net does not promise that all of them arrive.",
+        "here": "Here you see the pieces run, slowed down a great deal. Cut a line while they are on their way, and see whether the picture still becomes whole."
+      },
+      "view_net": "The net of six routers between sender and receiver, with the two pictures below",
+      "view_chart": "The sender’s window over time",
+      "view_trick": "How much is sent on average when {{loss}} % of the pieces get lost",
+      "line": "Cut line {{from}}–{{to}}",
+      "sender": "Sender",
+      "receiver": "Receiver",
+      "signs": {
+        "piece": "piece",
+        "answer": "answer",
+        "lost": "lost"
+      },
+      "chart": {
+        "axis": "Time in the net, in s",
+        "window": "Window, in pieces",
+        "lost": "a piece lost",
+        "caption": "So many pieces may be under way without an answer at once. When the sender notices that one is missing, the window falls."
+      },
+      "play": {
+        "title": "Send a picture",
+        "hint": "Tap a line between the routers A to F to cut it, and once more to mend it.",
+        "caption": "On the left the original: coloured is what is under way without an answer, empty what has surely arrived. On the right the picture grows. Pieces beside a line wait until it is free; four at most are drawn.",
+        "loss": "Lost by chance",
+        "loss_hint": "So many of 100 pieces vanish on the way on average. Pieces for which a router has no room come on top.",
+        "most": "At most under way at once",
+        "most_hint": "Pieces without an answer. At 1 the sender waits for the answer after every piece.",
+        "sent": "Sent",
+        "again": "Of these, once more",
+        "lost": "Lost",
+        "twice": "Arrived twice",
+        "window": "Window",
+        "way": "Without an answer",
+        "cut_upper": "Cut above",
+        "mend_upper": "Mend above",
+        "cut_lower": "Cut below",
+        "mend_lower": "Mend below",
+        "end": "To the end",
+        "dice": "Other chance",
+        "speed": "Slower than the net",
+        "status": {
+          "start": "The first piece goes out. The sender waits for the answer.",
+          "flowing": "Under way, and nothing lost so far. Every answer makes room for more pieces.",
+          "lossy": "Under way, with losses. Where an answer is missing, the sender sends the piece once more.",
+          "silent": "No answer came any more. The sender tries with a single piece and now waits up to {{wait}} s.",
+          "last": "All the pieces are there. The sender does not know it yet, answers are still missing.",
+          "clean": "The picture is whole, after {{seconds}} s in the net. No piece had to be sent once more.",
+          "whole": "The picture is whole, after {{seconds}} s in the net. For 144 pieces the sender has sent {{sent}} times."
+        }
+      },
+      "model": {
+        "answer": "A picture crosses the internet in small, numbered pieces. The net merely hands them on and may lose some. The picture becomes whole because the receiver confirms every piece and the sender sends again what stays unconfirmed.",
+        "ways": "A router looks at each piece by itself. Here it puts it on the line over which it would arrive soonest, those already waiting counted. So the pieces take different ways and overtake one another. The numbers tell the receiver where each belongs.",
+        "answers": "If three pieces sent later are answered before an earlier one, the earlier one counts as lost and goes out again. The sender never learns where a piece vanished. All it sees is that the answer is missing.",
+        "window": "How many pieces may the sender send out without waiting for answers? It does not know how much the net can take, and feels its way. The number allowed is called the window.",
+        "grow": "With every answer the window grows by 1, so it doubles with every round. Above a threshold it grows more carefully, by about 1 in every round.",
+        "halve": "If a piece is missing, the sender takes the net to be overloaded. Threshold and window fall to half of what is under way just then, but never below 2.",
+        "silence": "If no answer comes at all, because both ways are cut for example, the sender starts again with one piece. It waits 0.1 s, then 0.2 s, then 0.4 s and so on, so as not to clog a net in trouble.",
+        "rate": "In the time a piece and its answer take there and back, at most one window full arrives. That is why a small window is slow even when the lines are free. With a large one the lines themselves set the limit.",
+        "numbers": "With the starting setting the picture is whole in the model after 0.93 s, with 150 sendings. From A, 90 pieces take the upper way and 58 the lower. If only one piece at a time were allowed under way, it would take 7.15 s.",
+        "real": "The real internet is less colourful. A recommendation for routers (RFC 2991) advises keeping the pieces of one transfer on the same way, because a piece that has been overtaken looks like a lost one. When a line fails, it takes time until the routers know; here they know at once. The rules for the window come from the standard RFC 5681. There are others too: Linux uses one called CUBIC by default.",
+        "queue": "Why a queue forms in front of a line:",
+        "hamming": "How to mend an error without asking again:"
+      },
+      "computed": {
+        "clock": "The reckoning goes in whole milliseconds. A piece has 1500 bytes, the largest load of an Ethernet packet. An inner line manages 4 Mbit/s and takes 3 ms for it, plus 3 to 6 ms for the way. Lines and speeds are chosen, not measured.",
+        "choice": "At every router the ways to the goal are searched anew for each piece, over the lines that are whole just then. Four pieces can wait at each line. If every place is taken or no line leads on, the piece is lost.",
+        "chance": "Chance is imitated: at every sending a random number decides whether the piece vanishes on one of the first three inner lines. The same setting therefore always gives the same run. Answers are lost only when their line is cut.",
+        "left_out": "Left out: damaged pieces, the greeting before the first piece, and other people’s traffic on the lines. The waiting time of 0.1 s is fixed; the standard RFC 6298 derives it from measured round trips and as a rule asks for at least 1 s."
+      },
+      "sweet": {
+        "trick": "The trick is the numbers. Without them, if anything of the picture were lost, everything would have to be sent again, and again something would get lost. With numbers only a small piece is missing, and only that one goes out again.",
+        "pieces": "Only the missing pieces again",
+        "whole": "The whole picture again for every loss",
+        "count": "{{pieces}} pieces on average",
+        "caption": "With 2 % lost by chance the whole picture arrives without a gap in only 5.5 of 100 tries. On average it takes a good 18 tries.",
+        "sums": "A single piece takes 1/(1 − p) tries on average. The whole picture arrives only if all the pieces are lucky at once, and that gets rarer with every further piece. Both hold for losses by chance alone."
+      },
+      "symbols": {
+        "W": "window: so many pieces may be under way without an answer",
+        "S": "threshold from which the window grows more slowly",
+        "F": "pieces under way without an answer just then",
+        "R": "pieces that arrive per second",
+        "T": "round trip: there with the piece, back with the answer",
+        "A": "sendings on average if only what is missing goes again",
+        "B": "pieces sent on average if the whole picture goes again",
+        "N": "pieces of the picture, 144",
+        "p": "share of the pieces lost by chance"
+      }
+    },
+    "checks": {
+      "cases": {
+        "packets": {
+          "one_by_one": {
+            "title": "One piece at a time",
+            "setting": "No loss, at most one piece under way.",
+            "reads": "Worked out by hand: 6750 ms until the picture is whole.",
+            "why": "Checks the shortest way, the answer and the wait for it.",
+            "step": "The source says: at most one window a round trip. With one piece in the window that is 143 round trips of 47 ms and at last one way there of 29 ms. Both times are added up from the five lines of the upper way."
+          },
+          "doubling": {
+            "title": "Four rounds of doubling",
+            "setting": "No loss by chance, the window after 230 ms.",
+            "reads": "After 1 + 2 + 4 + 8 answers the window stands at 16.",
+            "why": "Checks that the window grows by 1 with every answer."
+          },
+          "halving": {
+            "title": "The first setback",
+            "setting": "The starting setting, the window right after its first fall.",
+            "reads": "There were 32 pieces under way, one is just confirmed: half of 31 is 15.5.",
+            "why": "Checks what the sender does when a piece is missing."
+          },
+          "backoff": {
+            "title": "No way through",
+            "setting": "Both lines beyond A cut, the fourth try.",
+            "reads": "It waits 100, 200 and 400 ms, 700 ms together.",
+            "why": "Checks that the waiting time doubles every time."
+          },
+          "in_pieces": {
+            "title": "Only what is missing again",
+            "setting": "2 % lost by chance.",
+            "reads": "Worked out by hand: 146.94 sendings on average.",
+            "why": "Checks the effort when every piece counts by itself.",
+            "step": "The source gives the probability that a piece arrives at the k-th try. Every number of tries is multiplied by its probability, all is added up and taken 144 times."
+          },
+          "whole": {
+            "title": "The whole picture again and again",
+            "setting": "Again 2 % lost by chance.",
+            "reads": "Worked out by hand: 2641 pieces on average.",
+            "why": "Checks what the numbers save.",
+            "step": "That all 144 pieces get through at once is 0.98 multiplied by itself 144 times, so 5.5 %. With this probability the reckoning goes as for the single piece."
+          }
+        }
+      },
+      "symbols": {
+        "packets_t": "time",
+        "packets_h": "way there of one piece",
+        "packets_T0": "first waiting time, 100",
+        "packets_k": "number of tries",
+        "packets_q": "probability that the whole picture gets through",
+        "packets_N": "pieces of the picture, 144",
+        "packets_p": "share of the pieces lost by chance",
+        "packets_W": "window: so many pieces may be under way without an answer",
+        "packets_T": "round trip: there with the piece, back with the answer",
+        "packets_F": "pieces under way without an answer just then",
+        "packets_A": "sendings on average if only what is missing goes again",
+        "packets_B": "pieces sent on average if the whole picture goes again"
+      }
+    }
+  }
+}

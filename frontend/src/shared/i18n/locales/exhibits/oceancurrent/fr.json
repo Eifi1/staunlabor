@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "oceancurrent": {
+      "at": {
+        "ocean": "Dans l’Atlantique, l’eau chaude coule en surface vers le nord, y devient froide et lourde, plonge et revient en profondeur. Cette circulation agit comme un chauffage pour le nord de l’Atlantique Nord. La pluie et l’eau de fonte rendent l’eau du nord plus douce et donc plus légère : cela la freine.",
+        "page": "Cette page en montre le modèle le plus simple, deux bassins, l’un chaud, l’autre froid, d’après Henry Stommel (1961). C’est un jouet, pas une prévision. Ajoutez lentement de l’eau douce, puis retirez-la."
+      },
+      "view_scene": "Une coupe de la mer : à gauche le bassin chaud, à droite le froid, le courant qui fait le tour des deux et, au-dessus, l’eau douce que l’air apporte au nord",
+      "view_states": "Le courant selon l’eau douce : une ligne qui se replie, avec deux parties stables et une en tirets entre elles",
+      "view_balance": "La quantité d’eau douce emportée selon l’écart de sel : une bosse et un creux, coupés trois fois par la ligne de l’eau douce qui arrive",
+      "view": {
+        "fresh": "eau douce par l’air : {{fresh}} Sv",
+        "salt": "nord : {{salt}} g/kg de sel en moins",
+        "warm": "tropiques chauds",
+        "cold": "nord froid",
+        "flow_axis": "Courant en Sv",
+        "fresh_axis": "Eau douce en Sv",
+        "salt_axis": "Écart de sel en g/kg",
+        "stable": "se maintient",
+        "tips": "bascule",
+        "carried": "est emporté",
+        "arrives": "il arrive {{fresh}} Sv",
+        "runs": "coule",
+        "weak": "faible"
+      },
+      "play": {
+        "title": "Ajouter de l’eau douce",
+        "hint": "Laissez l’eau douce croître lentement jusqu’à ce que le courant s’éteigne. Puis retirez-la, jusqu’à {{from}} Sv : où repart-il ?",
+        "steer": "Au fil des ans",
+        "steer_more": "plus d’eau douce",
+        "steer_hold": "autant",
+        "steer_less": "moins d’eau douce",
+        "caption": "À gauche les tropiques, à droite le nord. L’épaisseur et la vitesse du courant suivent le calcul, sans être à l’échelle. Une seconde vaut 600 ans. Un signe moins veut dire : à l’envers.",
+        "states_caption": "Tous les repos du modèle. Le point est la mer à présent, le trait coloré son chemin. Quand on ajoute lentement de l’eau douce, il dépasse la fin de la ligne, car la mer met des siècles à réagir.",
+        "fresh": "Eau douce pour le nord",
+        "fresh_hint": "Ce que l’air emporte des tropiques vers le nord. 1 Sv vaut un million de mètres cubes par seconde.",
+        "contrast": "Tropiques plus chauds de",
+        "contrast_hint": "Le moteur : 1 Sv par degré, tant que l’eau douce ne freine pas.",
+        "mixing": "Échange sans circulation",
+        "mixing_hint": "Tourbillons et vents mélangent même quand le courant est arrêté. 0 est la version la plus simple du modèle.",
+        "flow": "Courant à présent",
+        "salt": "Tropiques plus salés de",
+        "stop": "Coule au plus jusqu’à",
+        "restart": "Revient au-dessous de",
+        "weakest": "Le plus faible qui tienne",
+        "years": "Temps écoulé",
+        "years_unit": "ans",
+        "status": {
+          "moving": "En chemin : {{flow}} Sv à présent. Si l’eau douce restait telle quelle, le courant se poserait à {{target}} Sv.",
+          "running_two": "Le courant coule : {{flow}} Sv. Avec autant d’eau douce, il pourrait aussi être éteint ({{other}} Sv).",
+          "running_only": "Le courant coule : {{flow}} Sv. Avec si peu d’eau douce, il n’y a pas d’autre état.",
+          "stopped_two": "Le courant vers le nord s’est éteint : {{flow}} Sv. Avec autant d’eau douce, il pourrait aussi couler ({{other}} Sv).",
+          "stopped_only": "Le courant vers le nord s’est éteint : {{flow}} Sv. Avec tant d’eau douce, il ne peut plus couler."
+        }
+      },
+      "sweet": {
+        "answer": "Dans le modèle, oui, et d’un coup : dès qu’il arrive plus de 0,80 Sv d’eau douce, le courant s’éteint, à un faible reste près qui coule à l’envers. Pour l’océan réel, ce n’est pas un calendrier. Le GIEC juge très probable que la circulation faiblisse au XXIe siècle ; il n’attend pas d’effondrement brusque avant 2100 (confiance moyenne). Le Gulf Stream dans son ensemble est poussé par le vent, non par cette circulation.",
+        "feeds": "Le courant s’entretient lui-même. Il apporte de l’eau salée au nord et emporte l’eau douce. L’eau salée est plus lourde, et c’est l’eau lourde du nord qui le fait avancer. S’il ralentit, il reste plus d’eau douce, le nord s’allège, et il ralentit encore.",
+        "caption": "La courbe : l’eau douce que courant et échange emportent selon l’écart de sel. La ligne horizontale : ce qui arrive. Où elles se croisent, les deux s’équilibrent ; les points pleins sont stables, au point ouvert cela bascule.",
+        "two": "Avec 0,60 Sv d’eau douce, il y a donc deux repos : 14,3 Sv vers le nord ou 1,6 Sv à l’envers. Lequel vaut dépend du passé. Comme les températures sont fixes dans le modèle, le courant faible ne porte à lui seul qu’un neuvième de la chaleur. Avec l’échange, il en arrive encore un peu plus d’un quart dans le modèle.",
+        "back": "S’il en arrive plus que la bosse n’est haute, 0,80 Sv, le repos de gauche disparaît et le courant s’éteint. Il ne revient que s’il en arrive moins que le niveau du creux, 0,36 Sv : même pas la moitié."
+      },
+      "model": {
+        "intro": "Deux bassins de même taille, bien mélangés, sont reliés en haut et en bas. L’air porte de l’eau douce du chaud au froid : elle s’évapore là-bas et tombe ici en pluie.",
+        "flow": "Le courant est d’autant plus fort que l’eau du nord est lourde par rapport à celle des tropiques. Le froid l’alourdit, le manque de sel l’allège. Un gramme de sel par kilogramme compte autant que 4,7 °C.",
+        "salt": "L’eau douce creuse l’écart de sel, courant et échange le comblent. Les barres de valeur absolue sont là parce que le courant le comble aussi quand il coule à l’envers.",
+        "ends": "Le courant fort n’existe que jusqu’à la valeur du haut, le faible qu’à partir de celle du bas. Entre les deux, l’un et l’autre sont possibles.",
+        "numbers": "Cette page commence avec un écart de 20 °C. Sans eau douce, il coulerait alors 20 Sv, et l’échange vaut 3 Sv. Cela donne 0,80 et 0,36 Sv. À la limite du haut, il coule encore 8,5 Sv ; plus faible, le courant ne tient pas. 1 Sv (sverdrup) vaut un million de mètres cubes par seconde.",
+        "without": "Sans l’échange, tout s’arrête déjà à 0,61 Sv, à la moitié exacte du courant, 10 Sv. Dans le modèle, il resterait alors éteint tant qu’il arrive la moindre eau douce."
+      },
+      "computed": {
+        "values": "Les nombres pour la chaleur, le sel et la taille d’un bassin (10¹⁷ m³) viennent de Titz et autres (2002). Deux sont choisis ici : 1 Sv de courant par degré, pour qu’il commence à 18,0 Sv, à peu près comme la circulation de l’Atlantique (Rahmstorf 1996 : environ 17 Sv), et l’échange de 3 Sv. Avec d’autres valeurs, les points de bascule sont ailleurs.",
+        "rest": "Le repos fort sous forme fermée. Dès que l’expression sous la racine passe sous zéro, il n’existe plus.",
+        "steps": "Le chemin jusque-là est calculé par pas de deux ans au plus. L’eau douce croît de 0,05 Sv en mille ans, aussi lentement que dans les essais de Rahmstorf. La mer prend pourtant du retard : quand on en ajoute, le courant ne se renverse que vers 0,87 Sv.",
+        "left_out": "Presque tout est laissé de côté : les vents et le Gulf Stream, la glace, un climat plus chaud, les autres océans et le hasard ; les températures sont fixes. Que le courant finisse par couler à l’envers est une bizarrerie des deux bassins, qui disparaît dans des modèles plus riches.",
+        "real": "Dans l’article de Rahmstorf, un modèle de circulation de toute la Terre montrait lui aussi une telle boucle. Si l’Atlantique réel bascule, et où, cette page ne le dit pas."
+      },
+      "symbols": {
+        "q": "courant, positif quand il va vers le nord en surface",
+        "k": "force avec laquelle un écart de densité entraîne le courant",
+        "alpha": "part dont un degré allège l’eau",
+        "dT": "de combien les tropiques sont plus chauds",
+        "beta": "part dont un gramme de sel par kilogramme l’alourdit",
+        "dS": "de combien les tropiques sont plus salés",
+        "V": "volume d’un bassin",
+        "t": "temps",
+        "S0": "sel de l’eau de mer, 35 g/kg",
+        "F": "eau douce que l’air porte vers le nord",
+        "d": "échange qui ne dépend pas de la densité",
+        "Fmax": "le plus d’eau douce avec lequel le courant fort existe",
+        "Fmin": "le moins d’eau douce avec lequel le faible existe",
+        "q0": "courant sans eau douce, k·α·ΔT"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oceancurrent": {
+          "running": {
+            "title": "Le courant avec peu d’eau douce : 17,7 Sv",
+            "setting": "0,25 Sv d’eau douce, 20 °C d’écart, pas d’échange.",
+            "reads": "L’équation 5 de Rahmstorf, l’équation du second degré de Stommel, avec le plus devant la racine.",
+            "why": "Vérifie le repos fort. Tout le reste part de lui."
+          },
+          "stops": {
+            "title": "Où le courant prend fin : 0,61 Sv",
+            "setting": "0,60 Sv d’eau douce, juste avant la fin, 20 °C d’écart, pas d’échange.",
+            "reads": "Juste assez d’eau douce pour qu’il reste zéro sous la racine.",
+            "why": "Vérifie le point de bascule dont parle cette page, dans la version la plus simple."
+          },
+          "half": {
+            "title": "Le plus faible qui tienne : 10 Sv",
+            "setting": "0,60 Sv d’eau douce, juste avant la fin, 20 °C d’écart, pas d’échange.",
+            "reads": "Au point de bascule, il coule moitié moins que sans aucune eau douce.",
+            "why": "Vérifie que le courant ne descend pas peu à peu à zéro, mais s’interrompt en pleine course."
+          },
+          "reversed": {
+            "title": "L’autre état : −1,9 Sv",
+            "setting": "0,25 Sv d’eau douce, 20 °C d’écart, pas d’échange, après l’extinction.",
+            "reads": "La troisième solution des notes de Tziperman, avec leurs signes : bassin froid contre chaud.",
+            "why": "Vérifie qu’avec autant d’eau douce il existe un second état, faible et à l’envers."
+          },
+          "stops_mixed": {
+            "title": "Le point de bascule de cette page : 0,80 Sv",
+            "setting": "0,60 Sv d’eau douce, 20 °C d’écart, 3 Sv d’échange.",
+            "reads": "Le plus d’eau douce que courant et échange puissent emporter ensemble.",
+            "why": "Vérifie la limite du haut avec l’échange, que la formule simple ne contient pas.",
+            "step": "Au repos, courant et échange emportent autant d’eau douce qu’il en arrive : S₀·F = (q + d)·ΔS. S’il en arrive plus que la plus grande valeur du membre de droite, il n’y a plus de repos. Cette plus grande valeur est cherchée ici par essais, non avec la formule de la page."
+          },
+          "restarts": {
+            "title": "Où il revient : 0,36 Sv",
+            "setting": "0,60 Sv d’eau douce, 20 °C d’écart, 3 Sv d’échange, après l’extinction.",
+            "reads": "L’eau douce que l’échange emporte à lui seul quand le courant est exactement à l’arrêt.",
+            "why": "Vérifie la limite du bas, jusqu’à laquelle l’état faible existe.",
+            "step": "Le courant est à l’arrêt quand le sel et la chaleur se compensent : β·ΔS = α·ΔT. Il reste S₀·F = d·ΔS. S’il en arrive moins, l’écart de sel continue de fondre et le courant repart."
+          }
+        }
+      },
+      "symbols": {
+        "oceancurrent_q": "courant, positif quand il va vers le nord en surface",
+        "oceancurrent_k": "force avec laquelle un écart de densité entraîne le courant",
+        "oceancurrent_alpha": "part dont un degré allège l’eau",
+        "oceancurrent_beta": "part dont un gramme de sel par kilogramme l’alourdit",
+        "oceancurrent_dt": "de combien les tropiques sont plus chauds",
+        "oceancurrent_ds": "de combien les tropiques sont plus salés",
+        "oceancurrent_s0": "sel de l’eau de mer, 35 g/kg",
+        "oceancurrent_f": "eau douce que l’air porte vers le nord",
+        "oceancurrent_fmax": "le plus d’eau douce avec lequel le courant fort existe",
+        "oceancurrent_fmin": "le moins d’eau douce avec lequel le faible existe",
+        "oceancurrent_d": "échange qui ne dépend pas de la densité",
+        "oceancurrent_qmin": "le courant le plus faible qui tienne",
+        "oceancurrent_x": "écart de densité dû à la chaleur, bassin froid contre chaud, en proportion",
+        "oceancurrent_y": "écart de densité dû au sel, de même"
+      }
+    }
+  }
+}

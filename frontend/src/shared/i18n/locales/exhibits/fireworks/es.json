@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "fireworks": {
+      "at": {
+        "shell": "Una carcasa de fuegos artificiales es una bola de papel o cartón. Dentro, unas pequeñas pastillas, las estrellas, rodean una carga. En lo alto estalla: la carga enciende las estrellas y las lanza hacia todos los lados.",
+        "you": "Aquí usted hace estallar una de estas carcasas. Elige su tamaño, la velocidad de las estrellas y si todas salen igual de rápido. Y puede quitar el aire."
+      },
+      "view_scene": "El fuego artificial de lado: las estrellas con sus estelas, el contorno de la bola, el lugar del estallido y el centro que desciende",
+      "view_chart": "La anchura de la bola a lo largo del tiempo, con aire y sin él",
+      "view_trick": "La misma carcasa sin aire y con él, cinco contornos cada una a intervalos iguales",
+      "scene": {
+        "after": "{{s}} s tras el estallido",
+        "burnt": "apagadas a los {{s}} s",
+        "metres": "{{m}} m"
+      },
+      "chart": {
+        "axis": "Anchura de la bola en metros",
+        "foot": "Segundos tras el estallido",
+        "air": "con aire",
+        "free": "sin aire",
+        "caption": "El punto avanza con el tiempo por la línea del fuego que se muestra. La línea de puntos es la anchura que una asociación del sector da para esta carcasa."
+      },
+      "trick": {
+        "free": "sin aire",
+        "air": "con aire",
+        "wide": "{{m}} m de ancho",
+        "caption": "La carcasa de 14 cm a 97 m/s, dos veces a la misma escala. Entre dos contornos pasan 0,38 s. Los puntos son los centros."
+      },
+      "play": {
+        "title": "Hacer estallar una carcasa",
+        "hint": "Quite el aire: ¿sigue siendo redondo? Luego haga que las estrellas salgan a velocidades desiguales.",
+        "caption": "Los caminos están a escala; las estrellas, dibujadas mucho más grandes. La cruz es el lugar del estallido; el círculo pequeño, el centro de la bola. En discontinuo, el contorno para estrellas que salen exactamente igual de rápido. La escala se ajusta al fuego.",
+        "shell": "Diámetro de la carcasa",
+        "colour": "Color de las estrellas",
+        "metals": {
+          "strontium": "Rojo: estroncio",
+          "sodium": "Amarillo: sodio",
+          "barium": "Verde: bario",
+          "copper": "Azul: cobre",
+          "aluminium": "Blanco: aluminio"
+        },
+        "air": "Con aire",
+        "air_hint": "Desactivado, ya nada frena. La gravedad sigue.",
+        "speed": "Velocidad de las estrellas",
+        "speed_hint": "Así de rápido se alejan de la carcasa en el instante del estallido.",
+        "take_fit": "La adecuada: {{v}} m/s",
+        "scatter": "Desigualdad, hasta ±",
+        "scatter_hint": "Es lo máximo que las estrellas se apartan de la velocidad elegida.",
+        "drift": "Velocidad propia de la carcasa",
+        "drift_hint": "Así de rápido va aún de lado cuando estalla. Con 0 estalla en lo más alto de un tiro vertical.",
+        "status": {
+          "round": "Prácticamente redonda: al apagarse, la bola mide {{wide}} m de ancho y {{high}} m de alto, y su centro ha caído {{fall}} m.",
+          "free": "Exactamente redonda: al apagarse, la bola mide {{wide}} m de ancho y {{high}} m de alto, y su centro ha caído {{fall}} m.",
+          "dented": "Ya no es del todo redonda: al apagarse, la figura mide {{wide}} m de ancho y {{high}} m de alto, y su centro ha caído {{fall}} m.",
+          "scattered_air": "Estrellas de velocidad desigual: al apagarse están entre {{near}} y {{far}} m del centro. Sin aire serían entre {{free_near}} y {{free_far}} m.",
+          "scattered_free": "Estrellas de velocidad desigual sin aire: al apagarse están entre {{near}} y {{far}} m del centro."
+        },
+        "width": "Anchura de la bola",
+        "height": "Altura de la bola",
+        "outline_note": "contorno discontinuo, al final",
+        "free": "Anchura sin aire",
+        "table": "Anchura habitual",
+        "table_note": "dato de la asociación, valor medio",
+        "near": "Estrella más cercana",
+        "far": "Estrella más lejana",
+        "centre_note": "desde el centro, al final",
+        "fall": "Caída del centro",
+        "aside": "Avance lateral del centro",
+        "end": "Velocidad final",
+        "end_note": "una estrella que salió de lado",
+        "burn": "Tiempo de combustión",
+        "up": "Altura del estallido"
+      },
+      "model": {
+        "intro": "En el modelo, la carga lanza todas las estrellas igual de rápido, solo que en otra dirección. Por eso, al cabo de un segundo todas han llegado igual de lejos, y también al cabo de dos. Todos los puntos a igual distancia de un lugar forman una esfera.",
+        "free": "Sin aire, una estrella ha hecho dos caminos: el recto en su dirección y la caída. El primero mide lo mismo para todas; el segundo es idéntico para todas. La caída desplaza la bola, no la deforma.",
+        "flying": "Si la carcasa aún vuela al estallar, todas las estrellas tienen además esa velocidad. Sin aire, la bola avanza entonces entera y sigue siendo redonda.",
+        "air": "El aire frena con el cuadrado de la velocidad. En 2006 unos investigadores hallaron el coeficiente 0,5 con una estrella ardiendo que dispararon en vertical y filmaron. Como el aire frena igual en todas direcciones, la bola sigue casi redonda, solo que mucho más pequeña.",
+        "colour": "El color lo da un metal de la estrella: el estroncio arde rojo, el sodio amarillo, el bario verde, el cobre azul, el aluminio blanco. En este modelo solo cambia la imagen. En realidad, mezclas distintas arden también a ritmos distintos; los tiempos de aquí se midieron en estrellas plateadas.",
+        "to_flamecolour": "De dónde saca un metal su color lo muestra:",
+        "to_thunder": "El estallido se oye después de verse la luz: a 300 m, unos 0,9 s más tarde. Qué más le pasa al sonido por el camino lo muestra:"
+      },
+      "computed": {
+        "steps": "Cada una de las 160 estrellas se calcula por separado, en sesenta pasos desde la salida hasta que se apaga. Sus direcciones están repartidas por igual sobre la esfera. El contorno discontinuo lo dan otras 72 que salen en el plano de la imagen exactamente a la velocidad elegida. Todo lo calcula su navegador; nada se guarda ni se envía.",
+        "shells": "La masa, el diámetro y el tiempo de combustión de las estrellas proceden de mediciones de 2006, para cuatro tamaños de carcasas japonesas. A qué altura estallan y cuánto se abren figura en una tabla de la asociación pirotécnica japonesa. Usamos el centro de sus intervalos.",
+        "speed": "Ninguna de las fuentes dice a qué velocidad salen las estrellas de estas carcasas. La hemos calculado: es la velocidad con la que una estrella llega al borde de la bola habitual mientras arde. Aquí se omite la gravedad.",
+        "compared": "Para las cuatro carcasas resultan 28, 60, 97 y 101 m/s. T. Shimizu calculó en 1957, a partir de fotografías de carcasas que estallaban, de 50 a 130 m/s; las suyas eran más o menos como las dos medianas de aquí. Su aire frena un quinto más que el nuestro.",
+        "left_out": "Se omite que una estrella se hace más pequeña y ligera al arder. Entonces el aire la frena cada vez más: si se consumiera por igual hasta desaparecer, la bola quedaría cerca de un sexto más pequeña con la misma salida. Para las bolas de la tabla, las estrellas tendrían que salir entonces entre un 28 y un 48 % más rápido; en la carcasa de 14 cm, a unos 141 m/s, por encima del intervalo de Shimizu. Faltan también el viento, el giro de la carcasa y una envoltura que cede antes por un lado. Eso lo representa el control de velocidades desiguales."
+      },
+      "sweet": {
+        "equal": "El fuego artificial es redondo porque ninguna dirección tiene ventaja: todas las estrellas salen igual de rápido, así que todas están siempre igual de lejos.",
+        "fall": "La gravedad no cambia nada de eso, porque acelera por igual a todas las estrellas. Sin aire, el centro baja 17,7 m en 1,9 s; con aire, 8,5 m.",
+        "evens": "El aire incluso ayuda a la bola: lo que sale más rápido se frena más. Si al salir las estrellas se apartan hasta un 30 % de la velocidad elegida, al final sus distancias solo se apartan de −19 a +14 %. Y frena pronto: la mitad de la anchura se alcanza ya a los 0,6 de 1,9 s."
+      },
+      "symbols": {
+        "r": "posición de una estrella desde el estallido",
+        "v": "velocidad de las estrellas al salir",
+        "vt": "velocidad de una estrella, con su dirección",
+        "t": "tiempo desde el estallido",
+        "n": "dirección de la estrella, de longitud 1",
+        "g": "aceleración de la gravedad, 9,8 m/s² hacia abajo",
+        "k": "frenado del aire por metro de camino",
+        "rho": "densidad del aire, 1,205 kg/m³",
+        "CD": "coeficiente de resistencia de una estrella, 0,5",
+        "A": "sección de la estrella",
+        "m": "masa de la estrella",
+        "B": "anchura de la bola al apagarse",
+        "T": "tiempo de combustión de una estrella"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fireworks_v": "velocidad de las estrellas al salir",
+        "fireworks_k": "frenado del aire por metro de camino",
+        "fireworks_T": "tiempo de combustión de una estrella",
+        "fireworks_B": "anchura de la bola al apagarse",
+        "fireworks_rho": "densidad del aire, 1,205 kg/m³",
+        "fireworks_CD": "coeficiente de resistencia de una estrella, 0,5",
+        "fireworks_g": "aceleración de la gravedad, 9,8 m/s²",
+        "fireworks_pull": "fuerza del aire por metro cuadrado de sección, dividida entre el cuadrado de la velocidad",
+        "fireworks_h": "altura máxima de la estrella",
+        "fireworks_s": "caída del centro",
+        "fireworks_d": "avance lateral del centro",
+        "fireworks_u": "velocidad de la carcasa al estallar"
+      },
+      "cases": {
+        "fireworks": {
+          "speed": {
+            "title": "La velocidad de salida de las estrellas",
+            "setting": "Carcasa de 14 cm, bola habitual de 155 m de ancho, combustión de 1,9 s.",
+            "reads": "La velocidad de salida que se deduce de la anchura de la bola. Se compara con el centro de los 50 a 130 m/s que Shimizu calculó a partir de fotografías.",
+            "why": "Nuestro valor cae en el intervalo de Shimizu, siempre que la estrella no encoja al arder. Para muchas cargas la fuente solo da este intervalo amplio; por eso la tolerancia es grande: llega justo hasta sus extremos."
+          },
+          "pull": {
+            "title": "Cuánto frena el aire",
+            "setting": "Aire de 1,205 kg/m³, coeficiente 0,5.",
+            "reads": "El número por el que se multiplica el cuadrado de la velocidad; en Shimizu, 0,366.",
+            "why": "Dos mediciones con estrellas distintas, separadas por medio siglo. La suya es un quinto mayor."
+          },
+          "shot": {
+            "title": "Una estrella disparada en vertical",
+            "setting": "Una estrella de 22 mm y 8,48 g a 91 m/s. Es mayor que las de esta página; solo se ajusta su velocidad.",
+            "reads": "Hasta dónde sube. La altura filmada, unos 90 m, está leída en el diagrama del artículo.",
+            "why": "Comprueba a la vez aire y gravedad. El coeficiente sale del mismo ensayo, así que la altura no es una prueba independiente, pero sí contra errores de cálculo."
+          },
+          "width": {
+            "title": "369 m de ancho sin aire",
+            "setting": "Carcasa de 14 cm, 97 m/s, sin aire.",
+            "reads": "Cuánto mide de ancho la bola cuando las estrellas se apagan.",
+            "why": "El núcleo de la página: la gravedad no aparece en la anchura.",
+            "step": "La estrella que va a la derecha llega a 97 m/s · 1,9 s = 184,3 m; la de la izquierda, igual. En total, 368,6 m."
+          },
+          "fall": {
+            "title": "El centro cae como una piedra",
+            "setting": "Carcasa de 14 cm, 97 m/s, sin aire.",
+            "reads": "Cuánto ha bajado el centro de la bola cuando las estrellas se apagan.",
+            "why": "Muestra que la gravedad solo desplaza la bola.",
+            "step": "La estrella que sube y la que baja quedan ambas ½ · 9,8 m/s² · (1,9 s)² = 17,69 m por debajo de donde estarían sin gravedad. También, por tanto, el punto medio."
+          },
+          "drift": {
+            "title": "La carcasa aún volaba",
+            "setting": "Carcasa de 14 cm, 97 m/s, velocidad propia de 30 m/s, sin aire.",
+            "reads": "Cuánto se ha desplazado de lado el centro de la bola.",
+            "why": "La bola es igual de ancha que sin esa velocidad; solo está en otro sitio.",
+            "step": "Cada estrella tiene además 30 m/s de lado. En 1,9 s son 57 m para todas."
+          }
+        }
+      }
+    }
+  }
+}

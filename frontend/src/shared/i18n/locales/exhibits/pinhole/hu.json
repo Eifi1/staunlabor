@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pinhole": {
+      "at": {
+        "tree": "A Nap átsüt egy fa lombján. A levelek közti rések szögletesek és ferdék, a földön mégis csupa kerek folt van.",
+        "card": "Itt egyetlen rés van: egy lyuk egy kartonban, mögötte egy ernyő, amely a Nap felé néz. Ön választja meg a lyuk alakját, és távolabb viszi az ernyőt. Próbálja ki azt is, hogy a Holdat a Nap elé tolja."
+      },
+      "view_spot": "Balra a Nap az égen és a lyuk, jobbra a fényfolt az ernyőn",
+      "view_widths": "Diagram: a lyuk, a Nap képe és a fény szétterülése, mindegyik szélessége minden távolságnál",
+      "view_discs": "Háromszögletű lyuk, amelynek széléről mindenhonnan kerek Napok indulnak, három távolságnál",
+      "scene": {
+        "sun": "Nap",
+        "hole": "Lyuk {{size}}",
+        "away": "Távolság"
+      },
+      "discs": {
+        "near": "közel",
+        "even": "egyforma széles",
+        "far": "messze"
+      },
+      "chart": {
+        "sun": "A Nap képe",
+        "hole": "Lyuk",
+        "spread": "A fény szétterülése"
+      },
+      "play": {
+        "title": "A lyuktól a Napig",
+        "hint": "Vigye távolabb az ernyőt, és nézze, hogyan lesz a háromszögből kör. Azután tolja a Holdat a Nap elé.",
+        "further": "Távolabb",
+        "nearer": "Közelebb",
+        "moon_on": "Hold be",
+        "moon_off": "Hold ki",
+        "best": "Legjobb lyuk",
+        "shape": "A lyuk alakja",
+        "triangle": "Háromszög",
+        "square": "Négyzet",
+        "round": "Kerek",
+        "caption": "Szaggatva, azonos léptékben: a lyuk és az a kép, amelyet a lyuk egyetlen pontja ad az egész Napról. A képkivágás a folttal együtt nő, a legfényesebb hely mindig egyforma fényesnek látszik.",
+        "chart_caption": "Mindkét skála tízes hatványokban, szaggatva a mostani távolság. Eddig a távolságig: {{even}}, a lyuk szélesebb a Nap képénél, azon túl fordítva.",
+        "distance": "Az ernyő távolsága",
+        "distance_hint": "A lyuktól az ernyőig. Fa alatt ez a fény útja a lombban lévő réstől a talajig.",
+        "hole": "A lyuk szélessége",
+        "hole_hint": "A háromszög vagy a négyzet oldala, kerek lyuknál az átmérő.",
+        "covered": "A Hold takarja",
+        "covered_hint": "A Nap szélességének része. Itt a Hold felülről jön, az égen bármelyik oldalról jöhet.",
+        "sun": "A Nap képének szélessége",
+        "blur": "Életlenség",
+        "details": "A Nap képe, életlenségben mérve",
+        "spot": "A folt széltől szélig",
+        "even": "Lyuk és Nap egyforma széles itt",
+        "best_tile": "Itt a legélesebb lyuk",
+        "fainter": "Hányszor gyengébb a teljes napfénynél",
+        "shining": "A Nap szabad része",
+        "status": {
+          "moving": "Az ernyő úton van.",
+          "hole": "A lyuk ({{hole}}) szélesebb a Nap képénél ({{sun}}): a folt a lyuk alakját mutatja, csak a széle lágy.",
+          "mixed": "A lyuk ({{hole}}) és a Nap képe ({{sun}}) keveredik a foltban. Egyik alak sem győz egyértelműen.",
+          "soft": "A finom lyuk mögött a fény ennyire terül szét: {{spread}}. A Nap képe ({{sun}}) erősen elmosódott.",
+          "washed": "A lyuk olyan finom, hogy mögötte a fény jobban szétterül ({{spread}}), mint amilyen széles a Nap képe ({{sun}}). Csak egy elmosódott folt marad.",
+          "sun": "A folt a Nap képe: szélessége {{sun}}, életlensége {{blur}}.",
+          "eclipsed": "A folt a Nap képe, előtte a Holddal: szélessége {{sun}}, életlensége {{blur}}. Az égen a teteje hiányzik, a foltban az alja, mert a kép fejjel lefelé áll.",
+          "faint": "A folt a Nap képe, szélessége {{sun}}. A legkeskenyebb része {{finest}}, nem több az életlenségnél ({{blur}}): a Hold csak alig vehető ki."
+        }
+      },
+      "model": {
+        "sun_intro": "A Nap nem pont. Az égen 0,533° széles, és a fénye ugyanennyire nyílik szét a lyuk minden pontja mögött.",
+        "sun": "A Nap képe olyan széles, mint a távolság szorozva azzal a szöggel, amely alatt a Napot látjuk. 0,533° az 0,0093 rad, ezért minden méter távolság valamivel több mint 9 mm-t ad: 0,5 m-nél 4,7 mm, 10 m-nél 93 mm.",
+        "hole_intro": "A lyuk minden pontja ad egy ilyen képet, mindegyik kicsit eltolva. Együtt ez a lyuk alakja, a Nap alakjával elkenve.",
+        "edge": "Széltől szélig a folt olyan széles, mint a Nap képe és a lyuk együtt.",
+        "even": "A kettő nagyjából 107 lyukszélességnyi távolságban egyforma széles, 10 mm-es lyuknál tehát 1,07 m-nél. Közelebb a lyuk alakja győz, sokkal távolabb a Napé.",
+        "wave_intro": "A kisebb lyuk élesebb képet ad, de nem a végtelenségig. A fény hullám, és szűk lyuk mögött szétterül.",
+        "spread": "A korong, amellyé a lyuk egy pontot tesz, annál szélesebb, minél szűkebb a lyuk. A számítás 550 nm-es zöld fénnyel készült.",
+        "best": "A kép nagyjából ott a legélesebb, ahol a lyuk és a szétterülés egyforma széles. 10 m-nél ez egy 3,7 mm-es lyuk. Így számolt Young, a szorzó √2,44 = 1,56; Petzval 1,41-ot, Rayleigh 2-t kapott.",
+        "limit": "Ebben a modellben van egy határ, amelyen semmilyen távolság nem segít: 0,14 mm alatt a fény mindig jobban szétterül, mint amilyen széles a Nap képe.",
+        "slant": "Itt az ernyő a Nap felé néz. Sík talajon a körből ellipszis lesz: ha a Nap 30° magasan áll, kétszer olyan hosszú, mint széles. És vándorol: valamivel több mint két perc alatt a saját szélességével odébb kerül."
+      },
+      "computed": {
+        "intro": "Az oldal fordítva számol, az ernyő felől. Az ernyő minden pontjáról visszanézünk a lyukon át, és a Nap egy részét látjuk, vagy semmit.",
+        "light": "Egy pont annyira világos, amekkora részét látni onnan a napkorongnak. 0,5 m-nél a folt közepe a 10 mm-es háromszögletű lyukon át az egész Napot látja. 10 m-nél már csak a 157-ed részét.",
+        "strips": "Ezt a részt 24 vízszintes csíkra vágjuk, 80-szor 80 pont mindegyikére. A Nap csíkjából lejön, amit a Hold eltakar. Ezután egy haranggörbe annyira mossa el a képet, amennyire a fény szétterül.",
+        "blur": "A lyuk és a szétterülés együtt adja az életlenséget. Az, hogy úgy adjuk össze őket, mint egy derékszögű háromszög oldalait, ökölszabály. A folt itt akkor számít a Nap képének, ha az háromszor olyan széles, mint az életlensége.",
+        "left_out": "Kimaradt: a Nap sötétebb széle, a színek, a karton vastagsága és az ernyőre eső más fény. A szétterülés kerek lyukra van számolva, és itt mindhárom alakra érvényes. Széles lyukak mögött a szélen a valóságban finom csíkok vannak, 10 m-nél körülbelül 2,3 mm szélesek."
+      },
+      "sweet": {
+        "answer": "Mert minden folt a Nap képe. Egy rés minden pontja egy kerek Napot vetít a földre. Ezek a Napok majdnem egymáson vannak, csak a rés szélességével eltolva.",
+        "caption": "Egy háromszög szélének pontjairól egy-egy kerek Nap indul. A lyukhoz közel kis Napok rajzolják körbe a háromszöget. Messze a Napok nagyok, és a háromszög elvész bennük.",
+        "far": "A távolsággal nő a Nap képe, a rés viszont ugyanakkora marad. Egy 1 cm-es rés a fény 5 m-es útja után 4,7 cm-es Napot ad. Hogy a rés szögletes, az már csak a lágy szélen látszik.",
+        "eclipse": "A próbát a Hold adja. Részleges napfogyatkozáskor a fák alatt csupa sarló fekszik, pedig a réseken semmi sem változott.",
+        "history": "A kérdés régi. Már az Arisztotelész neve alatt fennmaradt „Problémák” is megkérdezi, miért ad a Nap kerek foltokat a fonott kosár négyszögletes résein át. Ibn al-Hajszam a 11. század elején vizsgálta az elfogyatkozott Nap képét. Európában Francesco Maurolico és Johannes Kepler tisztázta. Kepler azt is felismerte, miért lett ezeken a képeken túl kicsi a Hold: az ernyő túl közel állt a lyukhoz.",
+        "eyes": "A szeméért: nézze az ernyőt, soha ne nézzen át a lyukon. A NASA szerint nem biztonságos közvetlenül a Napba nézni napmegfigyelésre készült szemvédő nélkül."
+      },
+      "links": {
+        "camera": "Mit változtat egy lencse a lyukban:",
+        "eclipse": "Mikor áll a Hold a Nap előtt:",
+        "eye": "A szem lyuka:"
+      },
+      "symbols": {
+        "s": "a Nap képének szélessége",
+        "theta": "a szög, amely alatt a Napot látjuk",
+        "L": "a lyuk és az ernyő távolsága",
+        "B": "a folt szélessége széltől szélig",
+        "d": "a lyuk szélessége",
+        "Leven": "a távolság, amelynél a lyuk és a Nap képe egyforma széles",
+        "a": "mennyire terül szét a fény a lyuk mögött",
+        "db": "a legélesebb lyuk szélessége",
+        "E": "a megvilágítás az ernyő egy pontján",
+        "E0": "a megvilágítás teljes napfényben",
+        "Aseen": "a napkorong onnan a lyukon át látható része",
+        "Asun": "az egész napkorong, azonos léptékben",
+        "b": "az életlenség",
+        "lambda": "a fény hullámhossza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pinhole": {
+          "image": {
+            "title": "56 cm-es Nap",
+            "setting": "Kerek, 15 mm-es lyuk, az ernyő 60 m-rel mögötte.",
+            "reads": "A Nap képének szélessége, a lyuké nélkül.",
+            "why": "A Nap képének szélességét ellenőrzi a cikk számításával, amely ugyanezt a 0,533°-os szöget veszi alapul. Erre az elrendezésre 0,558 m-t ad, milliméterre kerekítve."
+          },
+          "edge": {
+            "title": "Ugyanez a Nap széltől szélig",
+            "setting": "Kerek, 15 mm-es lyuk, az ernyő 60 m-rel mögötte.",
+            "reads": "A folt szélessége széltől szélig.",
+            "why": "Azt ellenőrzi, hogy a lyuk szélessége hozzáadódik a Nap képéhez. A cikk 0,573 m-t ad meg, még a fény szétterülése nélkül."
+          },
+          "ruler": {
+            "title": "Az ernyőn mérve: 3,2 cm",
+            "setting": "Kerek, 5 mm-es lyuk, az ernyő 2,96 m-rel mögötte.",
+            "reads": "A folt szélessége széltől szélig.",
+            "why": "A modellt egy lágy szélen végzett valódi méréssel ellenőrzi. Az oldal 3,25 cm-t számol; a lyuk nélkül csak 2,75 cm lenne."
+          },
+          "best": {
+            "title": "Young legjobb lyuka 10 m-nél",
+            "setting": "Az ernyő 10 m-rel a lyuk mögött.",
+            "reads": "Az a lyuk, amelynél a legkisebb az életlenség.",
+            "why": "A legjobb lyuk képletét ellenőrzi Young szorzójával és 550 nm-es zöld fénnyel."
+          },
+          "even": {
+            "title": "Lyuk és Nap egyforma széles",
+            "setting": "Háromszögletű, 10 mm-es lyuk.",
+            "reads": "Az a távolság, amelynél a Nap képe olyan széles, mint a lyuk.",
+            "why": "Azt a határt ellenőrzi, ahol a lyuk alakja átadja helyét a Napénak.",
+            "step": "A kép szélessége θ szorozva L-lel. Ha ez egyenlő d-vel, akkor L = d/θ, tehát 0,533° = 0,009303 rad mellett 0,010 m osztva 0,009303-mal."
+          },
+          "middle": {
+            "title": "A folt közepe 10 m-nél",
+            "setting": "Kerek, 10 mm-es lyuk, az ernyő 10 m-rel mögötte.",
+            "reads": "A legfényesebb hely megvilágítása, a teljes napfény százalékában.",
+            "why": "Magát a megrajzolt képet ellenőrzi, csíkonként összeadva.",
+            "step": "Középről az egész lyukon át látni a Napot. A lyuk és a Nap képe is kör, ezért az arány a szélességeik négyzete: 10 mm a 93,03 mm-hez."
+          }
+        }
+      },
+      "symbols": {
+        "pinhole_s": "a Nap képének szélessége",
+        "pinhole_d": "a lyuk szélessége",
+        "pinhole_L": "a lyuk és az ernyő távolsága",
+        "pinhole_theta": "a szög, amely alatt a Napot látjuk",
+        "pinhole_B": "a folt szélessége széltől szélig",
+        "pinhole_db": "a legélesebb lyuk szélessége",
+        "pinhole_lambda": "a fény hullámhossza",
+        "pinhole_Leven": "a távolság, amelynél a lyuk és a Nap képe egyforma széles",
+        "pinhole_E": "a megvilágítás az ernyő egy pontján",
+        "pinhole_E0": "a megvilágítás teljes napfényben"
+      }
+    }
+  }
+}

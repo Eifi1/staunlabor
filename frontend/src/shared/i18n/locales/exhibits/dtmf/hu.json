@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "dtmf": {
+      "at": {
+        "keys": "Aki egy telefon gombjait nyomkodja, mindegyiknél más hangzást hall. Mindig két hang szól egyszerre: a gomb sora adja a mélyet, az oszlopa a magasat. A vonal másik végén a központ csak ezt a hangzást kapja meg, ebből kell felismernie a gombot.",
+        "try": "Nyomjon meg egy gombot. Kezdetben a vonal zaja olyan erős, mint a hangok, és a görbén alig látszanak a hangok. Erősítse tovább a zajt, és hagyja a központot rövidebb vagy hosszabb ideig figyelni."
+      },
+      "view_scene": "Balra fent a billentyűzet a megnyomott gombbal és két frekvenciájával, jobbra fent a vonal jele, lent hét oszlop a hét szűrőhöz és a gomb, amelyet megneveznek.",
+      "view_trick": "Három görbe 30 ezredmásodpercen át, miközben egy 697 Hz-es hang szól: a hozzá illő szűrő összege egyenesen nő, a szomszédé felmegy, majd nullára esik vissza, a távoli szűrőé kicsi marad.",
+      "view": {
+        "phone": "A telefon",
+        "line": "A vonalon: {{ms}} ms",
+        "filters": "Amit a hét szűrő jelez",
+        "rows": "sorok, Hz",
+        "columns": "oszlopok, Hz",
+        "heard": "központ"
+      },
+      "trick": {
+        "axis": "a szűrő összege",
+        "same": "697 Hz-es szűrő: illik a hanghoz",
+        "near": "770 Hz-es szűrő: a legközelebbi szomszéd",
+        "far": "1209 Hz-es szűrő: messze van",
+        "caption": "Egy 697 Hz-es hang zaj nélkül: hogyan nő három szűrő összege az idővel. A szaggatott függőleges ott áll, ahol a szomszéd először tér vissza nullára."
+      },
+      "play": {
+        "title": "Nyomjon meg egy gombot",
+        "hint": "A központ csak azt ismeri, ami a vonalon megérkezik. Ezredmásodpercekig figyel, a rajz ezt két másodpercre nyújtja.",
+        "keys": "A telefon gombjai",
+        "key": "{{key}} gomb",
+        "again": "Újra megnyomni",
+        "dice": "Másik zaj",
+        "noise": "Zaj a hangokhoz képest",
+        "noise_hint": "0 dB: olyan erős, mint a két hang együtt. 10 dB: tízszeres teljesítmény.",
+        "listen": "Figyelési idő",
+        "listen_hint": "A jel 25,6 ms-nál áll, ez 205 minta, mint a MathWorks egyik példájában.",
+        "off": "A telefon elhangolása",
+        "off_hint": "Mindkét hang együtt. Az európai szabvány 1,5 % eltérést enged fel és le (jelek).",
+        "twist": "A magas hang erősebb",
+        "twist_hint": "Az európai szabvány névleges szintjei 2 dB-re vannak egymástól (jel).",
+        "sound_hint": "Előbb vegye halkra. Ezután minden gombnyomás röviden megszólal, a vonal zajával együtt. Egyetlen gombot sem tárolunk és nem küldünk el.",
+        "caption": "Jobbra fent a beérkező minták. Lent az, amit az egyes szűrők jeleznek, színesen minden csoport legerősebbje. A csoport többi tagja nem érhet a szaggatott vonal fölé. A nagyon magas oszlopok teteje le van vágva.",
+        "right_tile": "Megértett",
+        "unsure_tile": "Eldöntetlen",
+        "wrong_tile": "Eltévesztett",
+        "of": "{{n}} megnyomásból",
+        "neighbour_tile": "73 Hz-cel arrébb hallja",
+        "kept_tile": "A magas hangból marad",
+        "noise_tile": "Zaj egy szűrőben",
+        "status": {
+          "listening": "A központ figyel.",
+          "right": "A központ felismerte a gombot: {{key}}.",
+          "wrong": "Tévedés: a megnyomott gomb {{key}} volt, a központ ennek véli: {{named}}.",
+          "faint": "Nincs döntés: a két hang legalább egyikénél a csoport minden szűrője túl keveset jelez.",
+          "rival": "Nincs döntés: egy csoport második szűrője a legerősebb {{share}} %-át jelzi, a fele a megengedett."
+        }
+      },
+      "sweet": {
+        "answer": "A két hangról. A központ hét egyszerű kérdést tesz fel: mennyi 697 Hz van benne, mennyi 770 Hz, és így tovább? A sorok legerősebb és az oszlopok legerősebb válasza megadja a gombot. A trükk a szűrőkben van: mindegyik a saját frekvenciájának ütemében adja össze a vonal mintáit.",
+        "sum": "Ha a hang illik, minden járulék ugyanabba az irányba mutat, és az összeg egyre nő. Ha 73 Hz-cel arrébb van, az összeg körbejár, és 13,7 ms után ismét nullánál tart. A zajnak nincs üteme: hol az egyik, hol a másik irányba tol, és csak lassan halad.",
+        "long": "Ezért segít a hosszú figyelés a zaj ellen. Ha a zaj tízszer erősebb a hangoknál, a modellben a központ 25,6 ms után 100 megnyomásból 20-szor ismeri fel az 5-öst, 100 ms után 88-szor. De a túl hosszú sem jó: ha a telefon 1,5 %-kal magasabban szól, az 5-ös magas hangja kiesik az ütemből, és 50 ms után a szűrője már szinte semmit sem jelez. Az idő legyen elég hosszú a szomszédok szétválasztásához, és elég rövid ahhoz, hogy a kis hibákat megbocsássa."
+      },
+      "model": {
+        "intro": "A billentyűzet négy sorból és három oszlopból álló táblázat. Így {{pitches}} frekvencia elég {{keys}} gombhoz. Ha megnyomnak egyet, a két hangja és a vonal zaja érkezik a központba.",
+        "line": "Másodpercenként 8000 szám érkezik: két szinuszhang, amelyek kezdetét a véletlen szabja meg, és zaj.",
+        "line_note": "A két hang teljesítménye együtt 1. A magas kezdetben 2 dB-lel erősebb, ahogy az európai szabványban. Már L. Schenker is, aki 1960-ban leírta a kódot, erősebbnek akarta, mert a vonalak a magas hangokat jobban csillapítják.",
+        "goertzel": "Goertzel 1958-as szűrője: minden új mintát az utolsó két közbenső értékkel kapcsol össze, egyetlen szorzással.",
+        "strength": "N minta után az utolsó két közbenső értékben benne van, mennyire volt jelen az f frekvencia. S nagyjából a hang amplitúdója.",
+        "decision": "Az oldal központja minden csoportból a legerősebb szűrőt veszi. Csak akkor dönt, ha az legalább 0,25-ot jelez, és a csoportból egyik másik sem többet a felénél. A legerősebb fele a küszöb a STMicroelectronics chipgyártó egyik példájában is, ott az összes szűrőre együtt. A 0,25-ot az oldal választotta. Az igazi vevők többet vizsgálnak, már Schenkeré is: például hogy szólnak-e még más hangok.",
+        "leak": "Ennyit jelez egy szűrő egy Δ-val arrébb lévő hangból, egy hozzá illőhöz képest. Először 1/Δ idő után lesz nulla.",
+        "leak_numbers": "A legközelebbi szomszédok, 697 és 770 Hz, 73 Hz-re vannak egymástól, 1/Δ tehát 13,7 ms. 6 ms után a rossz szűrő még a jó 71 %-át jelzi, 25,6 ms után 7 %-át.",
+        "noise": "Ennyit jelez egy szűrő négyzetes középben pusztán a zajból. Négyszer annyi figyelés megfelezi.",
+        "noise_numbers": "Ha a zaj olyan erős, mint a hangok (σ = 1), ez 25,6 ms után 0,14. Maguk a hangok 0,88 és 1,11 amplitúdójúak. Tízszeres zajteljesítménynél 0,44, és 100 ms után még 0,22.",
+        "pairs": "A frekvenciákat is gondosan választották. Mindkét csoportban 21 : 19 arányban, 10,5 %-kal nőnek egyikről a másikra. Így egyetlen gomb két hangja sem alkot egészen egyszerű arányt, mint 1 : 2 vagy 3 : 4. A legszorosabb eset a * gomb, 2,8 %-ra a 4 : 5-től. Az ok az emberi hang: egy magánhangzó részhangjai ilyen arányban állnak, és a központ ne vélje őket gombnak. Minden tévesztést ez sem zár ki, írta Schenker.",
+        "history": "A nyomógombok hangjai előtt a tárcsa megszakította a vonal áramát, ami csak folytonos vezetéken működött. A hangok erősítőkön és rádión át is eljutnak. Schenker cikke 1960-ban jelent meg; 1963-ban került az első nyomógombos telefon a közönség elé az USA-ban. Legmélyebb oszlopa, az 1094 Hz, a mai szabványban már nincs benne. Van viszont egy negyedik, 1633 Hz-es, az A–D jelekhez, ez a közönséges telefonokról hiányzik.",
+        "to_sampling": "Miért elég másodpercenként 8000 szám az ilyen hangokhoz:",
+        "to_cochlea": "A fül is hangmagasság szerint rendezi a hangokat:"
+      },
+      "computed": {
+        "steps": "Nincs megoldandó differenciálegyenlet. Az oldal kisorsolja a zajt, hozzáadja a két hangot, és mind az N mintát átvezeti a hét szűrőn. Goertzel számítása ugyanazt adja, mint a közvetlen összeg:",
+        "sum": "Minden minta szorozva a keresett frekvencia koszinuszával és szinuszával, mind összeadva. Megfelelő frekvenciánál ez a Fourier-transzformáció egy tagja. Goertzelnek ehhez egyetlen koszinusz elég.",
+        "hundred": "A számláláshoz az oldal százszor nyomja meg ugyanazt a gombot, mindig más zajjal és a hangok más kezdetével. A lerajzolt megnyomás az első közülük. Más zajjal a szám kissé eltérhet.",
+        "left_out": "Kimaradnak a vonal torzításai, a tárcsahang, a beszéd, és amit az igazi vevők még vizsgálnak. Az oldal zaja minden frekvenciát egyformán tartalmaz 4000 Hz-ig."
+      },
+      "symbols": {
+        "x": "a vonal n-edik mintája",
+        "n": "a minta sorszáma, 0-tól",
+        "a": "a mély és a magas hang amplitúdója",
+        "f12": "a sor és az oszlop frekvenciája",
+        "fs": "minták másodpercenként, 8000",
+        "phi": "a két hang kezdete, véletlen",
+        "sigma": "a zaj erőssége, négyzetes közép",
+        "z": "véletlen szám, normális eloszlású, 1 szórással",
+        "s": "a szűrő közbenső értéke az n. minta után",
+        "omega": "szög, amellyel az f rezgés mintánként továbbfordul",
+        "f": "a szűrő által keresett frekvencia",
+        "P": "az f frekvencia teljesítménye az N mintában",
+        "N": "ahány mintát a központ kivár",
+        "S": "amit a szűrő jelez, a hang amplitúdója",
+        "D": "hányad, amelyet a szűrő a mellette lévő hangból jelez",
+        "Delta": "a hang távolsága a szűrő frekvenciájától",
+        "Ssigma": "amit a szűrő pusztán a zajból jelez",
+        "i": "képzetes egység, i² = −1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dtmf_S": "amit a szűrő jelez, a hang amplitúdója",
+        "dtmf_x": "a vonal n-edik mintája",
+        "dtmf_N": "ahány mintát a központ kivár",
+        "dtmf_fs": "minták másodpercenként, 8000",
+        "dtmf_f": "a szűrő által keresett frekvencia",
+        "dtmf_omega": "szög, amellyel az f rezgés mintánként továbbfordul",
+        "dtmf_a": "a mély és a magas hang amplitúdója",
+        "dtmf_Delta": "a hang távolsága a szűrő frekvenciájától",
+        "dtmf_D": "hányad, amelyet a szűrő a mellette lévő hangból jelez",
+        "dtmf_Ssigma": "amit a szűrő pusztán a zajból jelez",
+        "dtmf_sigma": "a zaj erőssége, négyzetes közép",
+        "dtmf_f1": "az első sor frekvenciája",
+        "dtmf_f2": "a második sor frekvenciája",
+        "dtmf_L": "a mély és a magas hang névleges szintje",
+        "dtmf_t": "idő, amíg a szomszéd szűrő már semmit sem jelez"
+      },
+      "cases": {
+        "dtmf": {
+          "step": {
+            "title": "A második sor: 770 Hz",
+            "setting": "4-es gomb.",
+            "reads": "Schenker, 1960: mindkét csoportban minden frekvencia rögzített, 21 : 19 arányban áll a következővel, 697 Hz-től.",
+            "why": "Ellenőrzi, hogy az oldal hangjai követik-e a tervet. Az 770,37 Hz-et ad, a rögzített érték 770 Hz."
+          },
+          "sum": {
+            "title": "A 770 Hz-es szűrő: 0,8842",
+            "setting": "5-ös gomb, mint az oldal elején, 205 minta.",
+            "reads": "STMicroelectronics, AN5647: Goertzel számítása egyenértékű a minták koszinusszal és szinusszal szorzott összegével.",
+            "why": "Ellenőrzi az oldal szűrőjét: az lépésről lépésre számol, a próba mindent közvetlenül összead."
+          },
+          "twist": {
+            "title": "A magas hang: 1,259-szeres amplitúdó",
+            "setting": "5-ös gomb, mint az oldal elején, a magas hang 2 dB-lel erősebb.",
+            "reads": "ETSI ES 201 235-2: névleges szintek: −9 dBV a magas, −11 dBV a mély hangoknál.",
+            "why": "Ellenőrzi, hogyan osztja el az oldal az erősséget a két hang között."
+          },
+          "apart": {
+            "title": "Szomszédok szétválasztása: 13,70 ms",
+            "setting": "5-ös gomb, mint az oldal elején. Az idő csak a frekvenciáktól függ.",
+            "reads": "STMicroelectronics, AN5647: a felbontás f_s/N, és N legyen elég nagy.",
+            "why": "Ellenőrzi, meddig kell figyelnie a központnak, hogy a 697 és a 770 Hz szétváljon."
+          },
+          "off": {
+            "title": "1,5 % elhangolás: 0,548 marad",
+            "setting": "3-as gomb, mindkét hang 1,5 %-kal magasabb, szinte zaj nélkül, 205 minta.",
+            "reads": "ETSI ES 201 235-2: a frekvenciák 1,5 %-kal térhetnek el a névleges értéktől.",
+            "why": "Ellenőrzi, mennyit jelez még az 1477 Hz-es szűrő a legnagyobb megengedett eltérésnél.",
+            "step": "1477 Hz 1,5 %-a 22,2 Hz. A 205 járulék mindegyike 1,00°-kal fordul el az előzőhöz képest. Nyilakként egymás után rakva 0,548-szor olyan messzire érnek, mint egyenesben."
+          },
+          "noise": {
+            "title": "Zaj a szűrőben: 0,1397",
+            "setting": "5-ös gomb, mint az oldal elején: zaj σ = 1-gyel, 205 minta.",
+            "reads": "A szűrő a minták koszinusszal és szinusszal szorzott összege (STMicroelectronics, AN5647).",
+            "why": "Ellenőrzi, miért hall a központ bármit is a zajban: az összegben a zaj lassabban nő, mint a hang.",
+            "step": "A független véletlen számok négyzete adódik össze, és koszinusz² + szinusz² = 1. Így 205 minta átlagosan √205 = 14,3-et ad 205 helyett. Szorozva 2/205-tel ez 0,1397."
+          }
+        }
+      }
+    }
+  }
+}

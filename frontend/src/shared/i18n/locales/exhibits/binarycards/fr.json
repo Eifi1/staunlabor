@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "binarycards": {
+      "at": {
+        "cards": "Quelqu’un pense à un nombre de 1 à 63. Devant lui, six cartes de 32 nombres chacune ; il dit seulement sur lesquelles se trouve le sien. Aussitôt, le magicien le nomme.",
+        "here": "Ici, ce sont les cartes qui font la magie. Pensez à un nombre et touchez chaque carte où il se trouve. Observez ensuite le tour avec un nombre connu de tous et faites annoncer une carte de travers."
+      },
+      "view_cards": "Des cartes couvertes de nombres, côte à côte",
+      "view_sum": "Les premiers nombres des cartes annoncées, mis bout à bout, et dessous un un ou un zéro pour chaque carte",
+      "view_pattern": "Six cartes en lignes, les nombres de 0 à 63 en colonnes",
+      "view": {
+        "card": "Carte {{first}}",
+        "yes": "oui",
+        "no": "non",
+        "wrong_yes": "erreur : oui",
+        "wrong_no": "erreur : non"
+      },
+      "play": {
+        "title": "Deviner des nombres",
+        "hint": "Chaque carte porte le nom de son premier nombre. Touchez toutes les cartes où se trouve votre nombre, puis faites-le nommer.",
+        "mode": "Qui connaît le nombre ?",
+        "modes": {
+          "mine": "Moi seul",
+          "given": "Tout le monde"
+        },
+        "cards": "Cartes",
+        "cards_hint": "Avec chaque carte de plus, les nombres vont deux fois plus loin. Si vous en changez le nombre, votre choix repart de zéro.",
+        "number": "Nombre",
+        "number_hint": "Ce nombre est encadré sur toutes les cartes où il se trouve.",
+        "slip": "Carte mal annoncée",
+        "slip_none": "aucune",
+        "name": "Nommer le nombre",
+        "draw": "Autre nombre",
+        "cards_caption": "En couleur : les cartes annoncées. Le nombre est encadré dès qu’il est connu. En tirets : une carte mal annoncée.",
+        "sum_caption": "Les premiers nombres des cartes annoncées, mis bout à bout. Dessous, 1 pour oui et 0 pour non. Le trait montre un nombre connu de tous.",
+        "tiles": {
+          "largest": "plus grand nombre",
+          "each": "nombres par carte",
+          "found": "somme des premiers nombres",
+          "off": "somme moins nombre",
+          "count": "cartes portant le nombre",
+          "alike": "nombres sur autant de cartes"
+        },
+        "status": {
+          "think": "Pensez à un nombre de 1 à {{largest}} et touchez chaque carte où il se trouve.",
+          "tapped": "Cartes touchées : {{told}}. Est-ce tout ? Alors faites nommer le nombre.",
+          "named": "Votre nombre est {{found}}, pourvu que vous n’ayez oublié aucune carte ni touché une de trop.",
+          "single": "{{number}} ne se trouve que sur une carte, celle qui commence par lui.",
+          "sum": "{{number}} se trouve sur les cartes {{told}}. Ensemble, cela fait {{found}}.",
+          "nothing": "La carte {{slip}} manque : aucune carte n’est donc annoncée. C’est la seule façon de remarquer une erreur : chaque nombre se trouve sur au moins une carte.",
+          "wrong": "La carte {{slip}} est mal annoncée. La somme est {{found}} au lieu de {{number}}, soit exactement {{slip}} d’écart."
+        }
+      },
+      "sweet": {
+        "answer": "Tout nombre de 1 à 63 s’obtient d’une seule façon en additionnant 1, 2, 4, 8, 16 et 32, si aucun n’est pris deux fois : 37, par exemple, avec 32, 4 et 1. Sur la carte 4 se trouvent exactement les nombres qui ont besoin du 4 pour cela, et il en va ainsi de chaque carte. Nommer ses cartes, c’est donc nommer les termes de la somme. Le magicien n’a plus qu’à ajouter les premiers nombres.",
+        "caption": "Six cartes en lignes, les nombres de 0 à 63 en colonnes. Une case pleine veut dire que le nombre est sur la carte. Il n’y a pas deux colonnes pareilles. Celle qui est encadrée est 37.",
+        "binary": "Lisez la colonne de 37 de haut en bas, plein pour 1 et vide pour 0 : 100101. C’est 37 écrit avec des deux au lieu des dix, et c’est ainsi qu’un ordinateur le garde en mémoire. Les oui et les non sont déjà le nombre entier.",
+        "more": "Six fois oui ou non donnent 64 motifs : les nombres de 1 à 63 et « sur aucune carte ». Chaque carte de plus double ce total. Dix doigts, tendus ou pliés, comptent ainsi jusqu’à 1023. Vingt cartes iraient au-delà d’un million, mais chacune porterait plus d’un demi-million de nombres.",
+        "to_halving": "Ici aussi, oui et non suffisent, mais chaque question dépend de la dernière réponse :"
+      },
+      "model": {
+        "intro": "Les premiers nombres doublent de carte en carte : 1, 2, 4, 8, 16, 32. Tout nombre jusqu’à 63 peut se composer à partir d’eux, et d’une seule façon si aucun n’est pris deux fois.",
+        "sum": "Tout nombre est une somme de premiers nombres, chacun pris une fois au plus. Pour 37, ce sont 32, 4 et 1.",
+        "digit": "Un nombre se trouve sur une carte si le premier nombre de celle-ci y entre tout entier un nombre impair de fois. 4 entre neuf fois dans 37 : 37 est donc sur la carte 4. 8 y entre quatre fois : il n’est donc pas sur la carte 8.",
+        "largest": "Tous les premiers nombres ensemble font un de moins que le suivant qui viendrait. Pour six cartes, c’est 63.",
+        "only": "Pourquoi d’une seule façon ? 1, 2, 4, 8 et 16 font 31 ensemble. À partir de 32, un nombre a donc besoin du 32, et un plus petit n’a pas de place pour lui. Pour le reste, tout recommence avec 16, et ainsi jusqu’à 1.",
+        "slip": "Si une carte est mal annoncée, son premier nombre manque dans la somme ou s’y trouve en trop. Si quelqu’un oublie la carte 4 pour 37, on trouve 33. Les cartes ne le remarquent pas, car 33 est aussi l’un de leurs nombres.",
+        "to_hamming": "Une septième carte portant tous les nombres qui se trouvent sur une, trois ou cinq des six trahirait qu’une carte est mal annoncée. Laquelle, plusieurs contrôles de ce genre le trouvent :",
+        "leibniz": "En 1703, Leibniz a décrit comment calculer avec 0 et 1 seulement. Il a expliqué ainsi pourquoi un seul nombre de chaque sorte, 1, 2, 4, 8 et ainsi de suite, suffit pour tous les nombres inférieurs au double du plus grand. Les essayeurs de métaux se contentaient ainsi de peu de poids. Dans les colonnes de sa table, il a vu aussi le motif des cartes : 01, puis 0011, puis 00001111, qui recommence toujours.",
+        "to_adder": "Des interrupteurs calculent avec les mêmes uns et zéros :"
+      },
+      "computed": {
+        "cards": "La page parcourt tous les nombres de 1 au plus grand et divise chacun par le premier nombre de la carte, sans compter le reste. Si le résultat est impair, le nombre va sur la carte. Le magicien n’a pas à le calculer : il ne fait qu’ajouter.",
+        "alike": "Autant de nombres se trouvent sur exactement m des K cartes. 37 se trouve sur trois des six, comme 20 nombres en tout. Combien de cartes il y a ne trahit donc pas le nombre. Lesquelles, si.",
+        "left_out": "Ce qui relève du spectacle est laissé de côté : le bavardage, les cartes mélangées, les nombres en désordre. Si le premier nombre n’est plus en tête, on le trouve quand même, car c’est le plus petit de sa carte."
+      },
+      "symbols": {
+        "n": "nombre pensé",
+        "b": "1 si le nombre est sur la carte, sinon 0 : b₀ pour la carte 1, b₅ pour la carte 32",
+        "bk": "1 si le nombre est sur la carte dont le premier nombre est 2ᵏ, sinon 0",
+        "k": "rang de la carte, compté à partir de 0",
+        "floor": "arrondi vers le bas à un nombre entier",
+        "mod": "reste de la division par 2 : 1 pour les nombres impairs, 0 pour les pairs",
+        "K": "nombre de cartes",
+        "found": "nombre obtenu",
+        "k_wrong": "rang de la carte mal annoncée, compté à partir de 0",
+        "A": "combien de nombres se trouvent sur autant de cartes",
+        "m": "nombre de cartes où se trouve le nombre",
+        "factorial": "factorielle : 3! vaut 3 · 2 · 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "binarycards": {
+          "places": {
+            "title": "100101, c’est 37",
+            "setting": "Six cartes, nombre 37, tout bien annoncé.",
+            "reads": "Un nombre fait de uns et de zéros est la somme des puissances de deux où se trouve un 1.",
+            "why": "Vérifie la somme sur l’exemple que Wikipédia développe : 37."
+          },
+          "leibniz": {
+            "title": "Le 13 de Leibniz : huit, quatre et un",
+            "setting": "Quatre cartes, nombre 13, tout bien annoncé.",
+            "reads": "Leibniz, 1703 : 1101 ou 13 est la somme de huit, quatre et un.",
+            "why": "Vérifie la somme sur un exemple vieux de plus de trois cents ans : 13."
+          },
+          "largest": {
+            "title": "Cinq cartes vont jusqu’à 31",
+            "setting": "Cinq cartes.",
+            "reads": "1, 2, 4, 8 et 16 ensemble, un de moins que le double de 16.",
+            "why": "Vérifie le plus grand nombre sur la somme publiée : 31."
+          },
+          "half": {
+            "title": "Chaque carte en porte la moitié",
+            "setting": "Six cartes.",
+            "reads": "Chaque carte porte exactement 32 des nombres de 1 à 63.",
+            "why": "Vérifie comment la page remplit les cartes. Des 64 nombres à partir de 0, c’est la moitié : 32."
+          },
+          "slip": {
+            "title": "Une carte oubliée : 33 au lieu de 37",
+            "setting": "Six cartes, nombre 37, carte 4 mal annoncée.",
+            "reads": "La somme sans le 4.",
+            "why": "Vérifie qu’une erreur change la somme d’exactement le premier nombre de la carte : 33.",
+            "step": "Dans 100101, le 1 à la place du 4 devient 0. Il reste 32 et 1."
+          },
+          "alike": {
+            "title": "Vingt nombres se trouvent sur trois cartes",
+            "setting": "Six cartes, nombre 37.",
+            "reads": "Autant de nombres de six uns ou zéros ont exactement trois uns.",
+            "why": "Vérifie le coefficient binomial par un décompte à la main : 20.",
+            "step": "La source donne le coefficient binomial pour dix chiffres dont trois uns. Pour six chiffres : 6 · 5 · 4 façons de choisir trois cartes l’une après l’autre, divisées par leurs 3 · 2 · 1 ordres."
+          }
+        }
+      },
+      "symbols": {
+        "binarycards_n": "nombre pensé",
+        "binarycards_found": "nombre obtenu",
+        "binarycards_N": "plus grand nombre des cartes",
+        "binarycards_E": "nombres sur une carte",
+        "binarycards_A": "nombres sur autant de cartes"
+      }
+    }
+  }
+}

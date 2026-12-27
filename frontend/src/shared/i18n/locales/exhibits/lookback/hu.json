@@ -1,0 +1,211 @@
+{
+  "experiments": {
+    "lookback": {
+      "view_look": "Fent egy égi objektum és fényének kora. Alatta egy vonal tizenöt objektum fényidejével és tizenegy földi eseménnyel",
+      "view_way": "Két görbe az idő függvényében: milyen messze van tőlünk a fény és az objektum, amely kibocsátotta",
+      "view_horizon": "Görbe: milyen messze vannak ma azok az objektumok, amelyek fénye ennyi ideig úton volt. Jóval a szaggatott egyenes fölé emelkedik, amely táguló tér nélkül érvényes",
+      "at": {
+        "light": "A fény gyors, de időre van szüksége: egy másodperc alatt nagyjából 300 000 km-t tesz meg. Ezért az égi objektumokat sosem olyannak látjuk, amilyenek most. Olyannak látjuk őket, amilyenek akkor voltak, amikor a fényük elindult.",
+        "play": "Nézzen egyre messzebbre, a Holdtól a legrégebbi fényig. Az oldal megmutatja, milyen idős a fény, és mi történt már meg a Földön, amikor elindult. Először tippeljen: hol van a határ?"
+      },
+      "targets": {
+        "moon": "Hold",
+        "sun": "Nap",
+        "neptune": "Neptunusz",
+        "alpha": "Alfa Centauri",
+        "pleiades": "Fiastyúk",
+        "orion": "Orion-köd",
+        "omega": "Omega Centauri",
+        "magellan": "Nagy Magellán-felhő",
+        "andromeda": "Androméda-galaxis",
+        "virgo": "M87 galaxis",
+        "merger": "NGC 4993 galaxis",
+        "quasar": "3C 273 kvazár",
+        "twin": "Ikerkvazár",
+        "young": "MoM-z14 galaxis",
+        "glow": "Legrégebbi fény"
+      },
+      "events": {
+        "telescope": "első távcső",
+        "writing": "első írás",
+        "ice": "az utolsó jégkorszak vége",
+        "sapiens": "első Homo sapiens",
+        "homo": "első emberek (Homo nem)",
+        "dinosaurs_end": "a dinoszauruszok vége",
+        "dinosaurs": "első dinoszauruszok",
+        "cambrian": "a kambrium kezdete",
+        "oxygen": "oxigén a levegőben",
+        "life": "az élet biztos nyomai",
+        "earth": "a Föld keletkezése"
+      },
+      "units": {
+        "time": {
+          "s": "s",
+          "min": "min",
+          "h": "h",
+          "yr": "év",
+          "million": "millió év",
+          "billion": "milliárd év"
+        },
+        "way": {
+          "s": "fénymásodperc",
+          "min": "fényperc",
+          "h": "fényóra",
+          "yr": "fényév",
+          "million": "millió fényév",
+          "billion": "milliárd fényév"
+        }
+      },
+      "ticks": {
+        "s": "1 s",
+        "h": "1 h",
+        "yr": "1 év",
+        "million": "1 millió",
+        "billion": "1 mrd"
+      },
+      "scene": {
+        "age": "Ennek a fénynek a kora:",
+        "earth": "A Földön, amikor elindult",
+        "already": "már megtörtént:",
+        "not_yet": "még nem:"
+      },
+      "way": {
+        "light": "fény",
+        "thing": "a kibocsátó objektum",
+        "distance": "Távolság tőlünk ({{unit}})",
+        "time": "Az indulás óta eltelt idő ({{unit}})"
+      },
+      "far": {
+        "distance": "Távolság ma (milliárd fényév)",
+        "time": "A fény kora (milliárd év)",
+        "still": "táguló tér nélkül",
+        "caption": "Minél régebbi a fény, annál messzebb van ma a forrása. Táguló tér nélkül ez 13,8 milliárd fényév volna, a modellben 45,2."
+      },
+      "play": {
+        "title": "Egyre messzebbre nézni",
+        "hint": "Válasszon objektumot a csúszkával, egy gombbal vagy a vonalra koppintva. Utána még egyszer elrepítheti hozzánk a fényét.",
+        "target": "Amire a távcső néz",
+        "target_hint": "1-től, a Holdtól 15-ig, a legrégebbi fényig.",
+        "way": "A fény repülési ideje",
+        "way_hint": "0% azt jelenti: a fény éppen elindul. 100%-nál megérkezik.",
+        "caption": "A vonalon az egyenlő lépések ugyanannyiszor régebbit jelentenek: 1 h és 1 év között nagyjából 8800-szoros a különbség. A körök a tizenöt objektum, a négyzetek földi események. A kitöltöttek már megtörténtek. Az objektumok csak jelzésszerűek, nem egyforma léptékűek.",
+        "way_caption": "Az NGC 4993 galaxisig az objektum itt a helyén marad. A négy legtávolabbinál a tér tágul, miközben a fény repül.",
+        "status": {
+          "arrived": "{{name}}. Ez a fény ennyi ideig volt úton: {{travel}}.",
+          "recedes": "Úton van: {{elapsed}}. Még hátravan: {{light}}. Bár a fény felénk repül, még távolodik: a köztünk lévő tér gyorsabban tágul.",
+          "nears": "Úton van: {{elapsed}}. Még hátravan: {{light}}. A fény közeledik."
+        },
+        "travel_tile": "A fény ennyi ideig volt úton",
+        "today_tile": "Ilyen messze van ma az objektum",
+        "then_tile": "Ilyen messze volt, amikor a fény elindult",
+        "stretch_tile": "Ennyiszeresére tágult azóta a tér",
+        "age_tile": "Az univerzum kora, amikor a fény elindult",
+        "farthest_tile": "A fény legnagyobb távolsága tőlünk"
+      },
+      "model": {
+        "near": "Egy fényév az az út, amelyet a fény egy év alatt megtesz. A közeli objektumoknál ezért a fényévben mért távolság egyben a fény kora is években.",
+        "division": "Út osztva a sebességgel. A Naptól a fénynek 499 s kell, valamivel több mint 8 perc.",
+        "space": "A nagyon távoli objektumoknál ez nem elég, mert a galaxisok közötti tér tágul. Ez az oldal azzal a modellel és azokkal a számokkal számol, amelyeket a Planck műhold adott. Egy másik modell kissé más időket adna.",
+        "stretch": "A térrel együtt a fény is megnyúlik. A mért nyúlásból kiderül, mekkora volt minden távolság, amikor elindult.",
+        "both": "Az első összeg az időt adja, a második a mai távolságot. A másodikban az út minden darabja annyit számít, amennyire azóta megnőtt. Ezért nagyobb.",
+        "way": "Így változik a fény távolsága tőlünk: a tágulás elviszi, a repülése közelebb hozza. A c/H távolságnál messzebb a tágulás győz.",
+        "earth": "A földi események kerekítettek, és nem egyformán biztosak. Az élet 3,5 milliárd éve jól igazolt, talán régebbi. Első embernek itt a legrégebbi, a Homo nemhez sorolt lelet számít, amely 2,8 millió éves.",
+        "now": "Senki sem látja, mit csinál ma egy távoli objektum. 2017-ben az NGC 4993 galaxisban két neutroncsillag összeütközését látták. Ez nagyjából 140 millió éve történt, amikor a Földön dinoszauruszok éltek."
+      },
+      "computed": {
+        "distances": "A Holdtól az NGC 4993 galaxisig az oldal a mért távolságokat veszi, kerekítve. Ott elhagyja, hogy a tér tágul: 140 millió fényévnél ez 0,5%, kevesebb a mérés bizonytalanságánál. A négy legtávolabbinak a vöröseltolódását mérték meg: 0,158, 1,41, 14,44 és 1090.",
+        "growth": "Ilyen gyorsan tágult az univerzum, amikor minden távolság a mainak a-szorosa volt. A számok: 31,5% anyag, a maradék szinte teljesen sötét energia. A sugárzás csak az elején számított.",
+        "integrals": "Mindkét összeg a Simpson-szabállyal, 200 lépésben készül. Hogy hol jár a fény egy adott időpontban, azt az oldal az intervallum ismételt felezésével találja meg.",
+        "left_out": "Kimaradt, hogyan mozog a Föld és hogyan mozognak maguk az objektumok. Az univerzum sem egy csapásra vált átlátszóvá, hanem évezredek alatt."
+      },
+      "sweet": {
+        "answer": "A legmesszebbre az a fény visz vissza, amely 13,8 milliárd évig volt úton. Akkor indult, amikor az univerzum nagyjából 370 000 éves volt. Előtte minden izzó köd volt, amelyen egyetlen fény sem juthatott át szabadon. Fénnyel nem lehet messzebbre visszalátni, nagyobb távcsővel sem.",
+        "farther": "Ám ami ezt a fényt kibocsátotta, ma nem 13,8, hanem 45,2 milliárd fényévre van. Miközben a fény repült, a tér tágult, az a része is, amelyet a fény már maga mögött hagyott.",
+        "upstream": "Amikor elindult, a forrása csak 41,5 millió fényévre volt. A fény mégis először távolodott tőlünk, 4,1 milliárd évig, egészen 5,9 milliárd fényévig. Olyan ez, mint amikor valaki lassan gyengülő áramlással szemben úszik: először elsodorja, aztán előrejut.",
+        "mirror": "Fordítva is igaz. Ha ma az Androméda-galaxisba a Földről érkezne fény, a 2,5 millió évvel ezelőtti Földet mutatná, egyetlen Homo sapiens nélkül.",
+        "romer_link": "Hogyan vették észre, hogy a fénynek idő kell:",
+        "cosmicglow_link": "Honnan jön a legrégebbi fény:",
+        "hubble_link": "Miért távolodnak a messzi galaxisok:"
+      },
+      "symbols": {
+        "years": "év",
+        "light_years": "fényév",
+        "speed_unit": "fényév/év",
+        "time": "idő, amíg a fény úton van",
+        "distance": "az objektum mai távolsága",
+        "speed": "fénysebesség, évente 1 fényév",
+        "near": "egy közeli objektum távolsága",
+        "size": "minden távolság nagysága, ma = 1",
+        "start": "minden távolság nagysága, amikor a fény elindult",
+        "redshift": "vöröseltolódás: ennyivel nyúlt meg a fény",
+        "hubble": "Hubble-állandó, a mai tágulás, 67,4",
+        "growth": "tágulás abban az időben, ma = 1",
+        "light": "a fény távolsága tőlünk",
+        "rate": "a tér tágulása abban az időben",
+        "radiation": "sugárzás, a kritikus sűrűség részeként",
+        "matter": "anyag, a kritikus sűrűség részeként",
+        "dark": "sötét energia, a kritikus sűrűség részeként"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lookback": {
+          "sun": {
+            "title": "Fény a Naptól: 499 s",
+            "setting": "2. objektum, a Nap.",
+            "reads": "A Föld és a Nap átlagos távolsága, osztva a fénysebességgel.",
+            "why": "A távolság időre váltását ellenőrzi."
+          },
+          "age": {
+            "title": "Az univerzum kora: 13,8 milliárd év",
+            "setting": "15. objektum, a legrégebbi fény.",
+            "reads": "Az idő a = 0-tól máig. Az oldalon ez a fény repülési ideje és az univerzum indulásakori kora együtt.",
+            "why": "A modellt a Planck-csoport által megadott korral veti össze. A megengedett eltérés a csoport saját hibája."
+          },
+          "far": {
+            "title": "A legrégebbi fény forrása: 45,2 milliárd fényév",
+            "setting": "15. objektum, a legrégebbi fény.",
+            "reads": "Egy ismert hosszúság, osztva a szöggel, amely alatt látjuk, a távolságát adja.",
+            "why": "A mai távolságot a Planck két mért értékével veti össze. A megengedett eltérés a hosszúság hibája.",
+            "step": "A Planck megadja az r hosszúságot és a θ szöget. r osztva θ-val 13 873 Mpc, és 1 Mpc 3,26 millió fényév."
+          },
+          "near": {
+            "title": "Akkor csak 42 millió fényévre",
+            "setting": "15. objektum, a legrégebbi fény, induláskor.",
+            "reads": "A mai távolság osztva 1 + z-vel.",
+            "why": "Azt ellenőrzi, milyen közel volt egykor a fény forrása. Az összehasonlító érték kerekített, és kissé régebbi mérésekből való, ezért 1,5% eltérés megengedett."
+          },
+          "young": {
+            "title": "Egy galaxis 280 millió évvel az ősrobbanás után",
+            "setting": "14. objektum, a MoM-z14 galaxis.",
+            "reads": "Az idő a = 0-tól a fény indulásáig.",
+            "why": "A modellt a felfedezők által megadott korral veti össze. Ez kerekített, ezért 1,5% eltérés megengedett."
+          },
+          "edge": {
+            "title": "A fény sosem jut messzebbre: 5,85 milliárd fényév",
+            "setting": "15. objektum, a legrégebbi fény, a repülési idő 29,4%-a.",
+            "reads": "A fény akkor van a legmesszebb, amikor a tér odáig pontosan olyan gyorsan tágul, ahogy a fény repül.",
+            "why": "A görbe fordulópontját egy második, különálló számítással ellenőrzi.",
+            "step": "A távolság H-szor a távolság mínusz c szerint változik. A fordulóponton ez nulla, a távolság tehát c/H. Hogy ez melyik időpont, az integrálból következik, itt a trapézszabállyal ln a szerint."
+          }
+        }
+      },
+      "symbols": {
+        "lookback_t": "idő",
+        "lookback_d": "a Nap távolsága",
+        "lookback_c": "fénysebesség",
+        "lookback_H0": "Hubble-állandó, 67,4",
+        "lookback_a": "minden távolság nagysága, ma = 1",
+        "lookback_a1": "minden távolság nagysága, amikor a fény elindult",
+        "lookback_E": "tágulás abban az időben, ma = 1",
+        "lookback_D": "távolság ma",
+        "lookback_r": "hosszúság a legrégebbi fény mintázatában, mai méretre átszámítva",
+        "lookback_theta": "szög, amely alatt az égen látszik",
+        "lookback_d1": "távolság, amikor a fény elindult",
+        "lookback_z": "vöröseltolódás, 1089,92",
+        "lookback_H": "a tér tágulása abban az időben",
+        "lookback_l": "a fény távolsága tőlünk"
+      }
+    }
+  }
+}

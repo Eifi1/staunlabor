@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "singersformant": {
+      "at": {
+        "stage": "Egy egész zenekar előtt egyetlen ember énekel, mikrofon nélkül. A zenekar hangosabb nála, és mégis hallani őt.",
+        "try": "Itt látja, miből áll a két hangzás: a zenekar felületként, a hang pálcákként, minden részhanghoz egy. Váltson „mint beszédkor” állásról „mint énekléskor” állásra, és figyelje, mely pálcák emelkednek ki a felületből. Bekapcsolt hanggal hallja is."
+      },
+      "view_spectrum": "Hangszint a hangmagasság szerint 0-tól 5 kHz-ig: a zenekar átlaga felületként, a hang részhangjai pálcákként, fölöttük az öt rezonancia.",
+      "view_trick": "Mennyivel van az egyes részhang a zenekar fölött vagy alatt, egyszer beszédkori, egyszer énekléskori rezonanciákkal.",
+      "view": {
+        "orchestra": "a zenekar átlagosan",
+        "heard": "a hang részhangja, amely eléri",
+        "hidden": "részhang, amely alatta marad",
+        "tract": "amit a torok és a száj erősít"
+      },
+      "trick": {
+        "orchestra": "a zenekar",
+        "speaking": "rezonanciák, mint beszédkor",
+        "singing": "rezonanciák, mint énekléskor",
+        "caption": "Az egyes részhangok távolsága a zenekartól a modellben: a hang 87 dB, a zenekar 90 dB, az alaphang 147 Hz. A 0 vonala fölött kiemelkedik."
+      },
+      "play": {
+        "title": "Hozza közelebb a rezonanciákat",
+        "hint": "F1–F5 a torok és a száj rezonanciái, a formánsok. F1 és F2 adja a magánhangzót, itt a helyükön maradnak. F3, F4 és F5 eltolható.",
+        "way": "A felső rezonanciák állása",
+        "ways": {
+          "speaking": "mint beszédkor",
+          "singing": "mint énekléskor"
+        },
+        "span_hz": "F3 és F5 távolsága",
+        "span_hz_hint": "Beszédkor körülbelül 2000 Hz, egy megmért basszusnál körülbelül 600 Hz (a jelölés).",
+        "centre_hz": "F4 helye",
+        "centre_hz_hint": "F3 és F5 egyforma távol van alatta és fölötte. A jelölés az énekelt magánhangzónál áll.",
+        "voice_db": "A hang szintje",
+        "voice_db_hint": "Az összes részhang együtt. A rezonanciák eltolásakor nem változik.",
+        "orchestra_db": "A zenekar szintje",
+        "orchestra_db_hint": "Sundberg számításában 90 dB, ha hangosan játszik.",
+        "pitch_hz": "Énekelt hang",
+        "pitch_hz_hint": "Az alaphang. A részhangok ennek két-, három-, négyszeresénél vannak, és így tovább.",
+        "sound_hint": "Először halkítsa le. A zenekart egy zaj helyettesíti, amelynek ugyanolyan az átlagos színképe. A hang két másodpercig énekel, egyig hallgat. Hogy milyen hangosan szól, azt az oldal nem tudja. Semmit nem tárolunk.",
+        "caption": "Jobbra a hangmagasság, fölfelé a hangszint. Ami 30 dB alatt van, azt nem rajzoltuk meg.",
+        "low_tile": "Legjobb részhang 2 kHz alatt, a zenekar fölött",
+        "high_tile": "Legjobb részhang 2 kHz fölött, a zenekar fölött",
+        "needed_tile": "A hang szükséges szintje",
+        "excess_tile": "F3 ennyivel erősebb, mint beszédkor",
+        "excess_enough": "{{db}} dB-től Sundberg énekesformánsnak nevezi",
+        "excess_little": "énekesformánshoz {{db}} dB kell",
+        "status": {
+          "none": "A modellben a hang egyetlen részhangja sem éri el a zenekart. A legjobbnak {{db}} dB hiányzik.",
+          "low": "A modellben a hang csak 2 kHz alatt emelkedik ki a zenekarból, legfeljebb {{db}} dB-lel.",
+          "high": "A modellben a hang csak 2 kHz fölött emelkedik ki a zenekarból, legfeljebb {{db}} dB-lel.",
+          "both": "A modellben a hang 2 kHz alatt és fölött is kiemelkedik a zenekarból, legfeljebb {{db}} dB-lel."
+        }
+      },
+      "sweet": {
+        "answer": "A hangnak nem kell túlharsognia a zenekart. Elég, ha egy helyen kiemelkedik, és azt a helyet választja, ahol a zenekar gyenge: 3 kHz környékét. Ott a képzett énekesek, főleg a férfiak és az altok, három rezonanciát hoznak közel egymáshoz. Ezt a púpot énekesformánsnak hívják.",
+        "numbers": "A rajz két hangja egyforma hangos. Beszédkori rezonanciákkal minden részhang a zenekar alatt marad. Ha F3, F4 és F5 közel kerül egymáshoz, három kiemelkedik, a legjobb 3,7 dB-lel. Pedig a teljesítménynek csak 5,7 %-a van 2 kHz fölött, előtte 0,3 % volt. A zenekar eléréséhez most 90,0 helyett 83,3 dB is elég: alig több, mint a teljesítmény ötöde.",
+        "notes": "Ez a hangtól függ: ha egyetlen részhang sem esik a púpra, a modellben keveset ér; 262 Hz-nél például semmi sem emelkedik ki. A 80 és 400 Hz közötti összes hangon átlagosan 5,4 dB-t takarít meg. Az igazi hangok vibratóval szólnak: részhangjaik ide-oda vándorolnak, és újra meg újra súrolják a púpot."
+      },
+      "model": {
+        "intro": "Egy énekelt hang sok részhangból áll, egy zenekar rengetegből. Az oldal magasságról magasságra összeveti őket.",
+        "orchestra": "Egy zenekar átlagos színképe: 450 Hz körül a legerősebb, fölötte oktávonként 9 dB-lel csökken. Így foglalta össze Johan Sundberg 1972-ben három Wagner- és Mozart-felvételét.",
+        "orchestra_note": "3 kHz-nél a 90 dB-ből 65,4 marad. Sundberghez hasonlóan az oldal a legmagasabb pontot a teljes szinttel veszi egyenlőnek, ami inkább a zenekarnak kedvez. 450 Hz alatt a vonal itt vízszintes marad, ez egyszerűsítés.",
+        "envelope": "Ilyen erősen hagyja el egy részhang a szájat. Amit a hangszalagok adnak, oktávonként 12 dB-lel csökken, az ajkak sugárzása 6-ot visszaad. Ehhez jön, amit a torok és a száj erősít.",
+        "tract": "Minden rezonancia azt erősíti, ami közel van hozzá. A képlet a rezonanciák mellett érvényes; magukon a rezonanciákon a szélességük szab határt az erősítésnek, és az oldal ezzel számol.",
+        "tract_note": "F1 és F2 500 és 1000 Hz-en áll, egy a és o közötti magánhangzóhoz. Beszédkor F3, F4 és F5 2500, 3500 és 4500 Hz-en van. Az énekléshez az oldal 2500, 2800 és 3100 Hz-et vesz: kerekítve azt, amit Sundberg 1970-ben egy basszusnál az a magánhangzón talált, 2480, 2730 és 3100 Hz-et.",
+        "nearer": "Ha két rezonancia távolsága a felére csökken, mindkettő 6 dB-t nyer. F4-nek két szomszédja van, ezért kétszer annyit nyer.",
+        "numbers": "Beszédkor F3 a modellben 31,7 dB-lel van F1 alatt, énekléskor csak 19,1 dB-lel. Ez 12,6 dB-lel több. Sundberg 1995-ös javaslata szerint 6 dB-től lehet énekesformánsról beszélni.",
+        "larynx": "Hogyan kerülnek közel egymáshoz a rezonanciák? Sundberg szerint úgy, hogy a torok tág lesz a hangszalagok fölötti rövid cső kijáratához képest. Ez a cső akkor magában rezeg, körülbelül 2,8 kHz-en. Sok énekes ehhez leengedi a gégéjét.",
+        "measured": "Maga Sundberg 1972-ben mért átlagokkal számolt: 3 kHz-ig a beszéd 15 dB-t vagy többet esik, a hivatásos ének csak körülbelül 6-ot. Egy 90 dB-es zenekar ellen így körülbelül 80 helyett körülbelül 70 dB is elég. A modell kevesebbet takarít meg, mert nem tudja, hogy a hangosabb hang fent többet erősödik, mint lent.",
+        "who": "Sundberg férfiaknál és altoknál írja le a púpot: basszusnál 2,2 kHz körül, baritonnál 2,7, tenornál 3,2 körül. Szopránoknál nem találta; ők másképp hangolják a rezonanciáikat. Kórusban gyengébb volt, mint szólóban, és aki mikrofonba énekel, annak nincs rá szüksége.",
+        "to_vowels": "Hogyan lesz ugyanabból a zümmögésből a rezonanciáktól más-más magánhangzó:",
+        "to_masking": "Miért fed el egy hangos hang egy halkat:"
+      },
+      "computed": {
+        "closed": "Zárt képletek, időbeli lépések nélkül. Az oldal minden részhanggal számol 5 kHz-ig.",
+        "sum": "A hang szintje az összes részhang teljesítményének összege. Ha a rezonanciák elmozdulnak, minden úgy igazodik, hogy ez ugyanaz maradjon.",
+        "needed": "Legalább ilyen hangosnak kell lennie az egész hangnak, hogy a legjobb részhangja elérje a zenekart.",
+        "heard": "Egy részhang akkor számít hallhatónak, ha eléri a zenekar vonalát. Ez Sundberg 1972-es durva szabálya, amelyet egyetlen személlyel próbáltak ki.",
+        "sound": "A hangszóróból jövő zaj véletlen magasságú hangokból áll, minden harmadoktávban olyan erősekből, amilyet a zenekar vonala kíván. Egy igazi zenekar hangokat játszik, szünetekkel és belépésekkel.",
+        "left_out": "Kimaradt: a vibrato, a szavak, a terem, a zenekar hullámzása, és hogy a fül egy sávjában több részhang segíti egymást. Az F5 fölötti rezonanciák is csak egy 17,5 cm-es egyenes csőéi."
+      },
+      "symbols": {
+        "O": "a zenekar szintje az f frekvencián",
+        "LO": "a zenekar szintje",
+        "f": "frekvencia",
+        "L": "egy részhang szintje az f frekvencián",
+        "L0": "eltolás, amellyel az egész hang a maga szintjét kapja",
+        "T": "a torok és a száj erősítése",
+        "Fk": "rezonanciák: F1, F2, F3 és így tovább",
+        "DeltaL": "F4 nyeresége, ha F3 és F5 fele olyan messze van",
+        "LV": "az egész hang szintje",
+        "Ln": "az n-edik részhang szintje",
+        "Lmin": "az egész hang szükséges szintje",
+        "On": "a zenekar szintje ennél a részhangnál"
+      }
+    },
+    "checks": {
+      "cases": {
+        "singersformant": {
+          "orchestra": {
+            "title": "A zenekar 3 kHz-nél: 65 dB",
+            "setting": "Egy 90 dB-es zenekar.",
+            "reads": "Sundberg, 1972: 3 kHz-nél a zenekar körülbelül 25 dB-t esett, 65 dB-re.",
+            "why": "A zenekar vonalát ellenőrzi. 450 Hz-től oktávonként 9 dB 65,4 dB-t ad."
+          },
+          "speech": {
+            "title": "F3 az F1 alatt beszédkor: 30 dB",
+            "setting": "Rezonanciák, mint beszédkor.",
+            "reads": "Sundberg, 1995: énekesformáns nélkül F3 30 dB-lel van F1 alatt, ha F1 = 500 és F2 = 1000 Hz.",
+            "why": "A hang modelljét ellenőrzi. A forrás egy görbéről olvassa le az értéket, és más rezonanciaszélességekkel számol, ezért az oldal majdnem 2 dB-lel eltér."
+          },
+          "nearer": {
+            "title": "Fele olyan messze: 12,04 dB",
+            "setting": "Rezonanciák, mint énekléskor.",
+            "reads": "Sundberg Fant nyomán: ha két rezonancia távolsága a felére csökken, mindkettő 6 dB-t nyer.",
+            "why": "Azt ellenőrzi, mit hoz a közelítés. A szabály csak nagyon közeli szomszédokra pontos; az oldal 12,14 dB-t kap.",
+            "step": "F3 és F5 távolsága 1200-ról 600 Hz-re csökken. F4-nek két szomszédja van, mindkettő fele távolságra kerül, vagyis kétszer 20 · lg 2."
+          },
+          "spoken": {
+            "title": "Szükséges szint beszédkor: 90,0 dB",
+            "setting": "Rezonanciák, mint beszédkor, alaphang 147 Hz.",
+            "reads": "A forrás oktávonként 12 dB-t esik, a zenekar Sundberg szerint, hallható azonos erősségtől.",
+            "why": "Az oldal egész számítását ellenőrzi egy második úton.",
+            "step": "Az erősítés másképp épül fel: egy egyenes cső 1/cos alakban, amelyből kivesszük az öt legmélyebb rezonanciát, és betesszük a magánhangzóéit. A hetedik részhang, 1029 Hz, éri el elsőként a zenekart."
+          },
+          "sung": {
+            "title": "Szükséges szint énekléskor: 83,3 dB",
+            "setting": "Rezonanciák, mint énekléskor, alaphang 147 Hz.",
+            "reads": "Ugyanazok a feltevések, mint beszédkor.",
+            "why": "Azt ellenőrzi, mennyit takarít meg a közelítés.",
+            "step": "Ugyanaz a második út, F3, F4 és F5 2500, 2800 és 3100 Hz-en. Most a 17. részhang az első, 2499 Hz-en."
+          },
+          "share": {
+            "title": "Teljesítmény 2 kHz fölött: 5,73 %",
+            "setting": "Rezonanciák, mint énekléskor, alaphang 147 Hz.",
+            "reads": "A forrás oktávonként 12 dB-t esik.",
+            "why": "Azt ellenőrzi, a hang milyen kis része teszi a különbséget.",
+            "step": "A második úton a 2 kHz-től számított összes részhang teljesítménye osztva az 5 kHz-ig terjedő összessel."
+          }
+        }
+      },
+      "symbols": {
+        "singersformant_O": "a zenekar szintje az f frekvencián",
+        "singersformant_LO": "a zenekar szintje",
+        "singersformant_Ln": "az n-edik részhang szintje",
+        "singersformant_LV": "az egész hang szintje",
+        "singersformant_Lmin": "az egész hang szükséges szintje",
+        "singersformant_On": "a zenekar szintje ennél a részhangnál",
+        "singersformant_DeltaL": "F4 nyeresége, ha F3 és F5 fele olyan messze van",
+        "singersformant_L13": "szint az első és a harmadik rezonanciánál",
+        "singersformant_F13": "első és harmadik rezonancia",
+        "singersformant_p": "a teljesítmény 2 kHz fölötti része",
+        "singersformant_fn": "az n-edik részhang frekvenciája"
+      }
+    }
+  }
+}

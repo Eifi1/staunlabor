@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "motionsilence": {
+      "at": {
+        "ring": "Intorno a una croce c’è un anello di punti. Ognuno cambia colore di continuo, ciascuno per conto suo. Chi guarda la croce vede bene il cambiamento finché l’anello sta fermo.",
+        "do": "Faccia girare l’anello e tenga lo sguardo sulla croce. I punti continuano a cambiare come prima, eppure sembrano conservare il loro colore. Più sotto misura quanto la rotazione rallenta il cambiamento per Lei.",
+        "private": "Il Suo risultato resta su questa pagina: nulla viene salvato, nulla viene inviato. Tutto si può fermare in ogni momento."
+      },
+      "view": "Una croce e intorno un anello di punti che cambiano di continuo",
+      "play": {
+        "title": "L’anello che nasconde il suo cambiamento",
+        "hint": "Guardi solo la croce. Il posto migliore è a circa 4,4 volte la larghezza dell’anello: così era nella misura.",
+        "turn": "Gira l’anello",
+        "halt": "Ferma l’anello",
+        "look": "Che cosa cambia",
+        "looks": {
+          "colour": "il colore",
+          "grey": "la luminosità"
+        },
+        "caption": "I punti cambiano sempre con lo stesso ritmo, che l’anello giri o no.",
+        "speed": "Rotazione",
+        "speed_hint": "360°/s sarebbero un giro intero al secondo. Il cursore arriva fin dove si è misurato.",
+        "period": "Durata di un ciclo",
+        "period_hint": "Il tempo che un punto impiega a passare per tutti i colori, o da chiaro a scuro e ritorno.",
+        "dots": "Punti nell’anello",
+        "dots_hint": "Si è misurato con 10, 12, 18 e 24 punti.",
+        "threshold_tile": "Soglia: nascosto da",
+        "turns_tile": "Soglia in giri",
+        "index_tile": "Rotazione diviso soglia",
+        "eye_tile": "Velocità per l’occhio",
+        "threshold_eye_tile": "Soglia per l’occhio",
+        "replace_tile": "Punto seguente dopo",
+        "stay_tile": "Un punto copre un posto per",
+        "stay_note": "intanto percorre il {{share}} % del suo ciclo",
+        "distance_tile": "Distanza in larghezze dell’anello",
+        "status": {
+          "stands": "L’anello sta fermo. Ogni punto percorre il suo ciclo una volta in {{period}} s, e lo si vede.",
+          "seen": "L’anello gira a {{speed}}°/s, più lento della soglia per punti grigi, {{threshold}}°/s: il cambiamento dovrebbe vedersi ancora.",
+          "hidden": "L’anello gira a {{speed}}°/s, più veloce della soglia per punti grigi, {{threshold}}°/s: i punti cambiano come prima, ma chi guarda la croce spesso non se ne accorge più."
+        }
+      },
+      "chart": {
+        "view": "La soglia della rotazione secondo la durata di un ciclo, sopra la zona in cui il cambiamento è nascosto, e il Suo anello come punto",
+        "speed": "Rotazione in °/s",
+        "hidden": "cambiamento nascosto",
+        "period": "Durata di un ciclo in s",
+        "caption": "Più i punti cambiano in fretta, più in fretta deve girare l’anello per nasconderlo. Misurato con punti grigi; per i colori la linea è indicativa."
+      },
+      "match": {
+        "title": "Quanto rallenta per Lei?",
+        "hint": "Vale l’anello qui sopra. Gira per tre secondi, poi sta fermo per tre. Mentre è fermo, decide Lei quanto in fretta cambiano i punti.",
+        "start": "Inizia il confronto",
+        "again": "Ancora una volta",
+        "reset": "Ricomincia",
+        "view": "L’anello gira e sta fermo a turno",
+        "standing": "Cambiamento da fermo",
+        "slower": "Da fermo: più lento",
+        "faster": "Da fermo: più veloce",
+        "alike": "Sembra uguale",
+        "status": {
+          "zero": "L’anello qui sopra ha una rotazione di 0. Imposti lì una rotazione.",
+          "idle": "Guardi la croce e inizi il confronto.",
+          "run": "Renda il cambiamento da fermo più lento o più veloce, finché sembra veloce come durante la rotazione.",
+          "same": "Ha trovato il ritmo vero: a {{speed}}°/s la rotazione non ha rallentato il cambiamento per Lei.",
+          "faster": "Da fermo ha impostato il cambiamento {{times}} volte più veloce che durante la rotazione. A {{speed}}°/s, dunque, non ha nascosto nulla. Lo sguardo è rimasto sulla croce?",
+          "slower": "A {{speed}}°/s il cambiamento Le è sembrato {{times}} volte più lento di com’era.",
+          "end": "A {{speed}}°/s il cambiamento Le è sembrato almeno {{times}} volte più lento di com’era. Il confronto non va oltre."
+        }
+      },
+      "symbols": {
+        "vs": "soglia: rotazione da cui il cambiamento si considera nascosto",
+        "v": "rotazione dell’anello",
+        "dx": "angolo da un punto al successivo",
+        "f": "cicli di un punto al secondo",
+        "alpha": "numero adattato per l’effetto della distanza",
+        "beta": "numero adattato per l’altezza della soglia",
+        "a": "esponente adattato per il ritmo del cambiamento",
+        "N": "numero di punti",
+        "T": "durata di un ciclo",
+        "k": "rotazione diviso soglia",
+        "w": "velocità con cui un punto passa davanti all’occhio",
+        "t": "tempo per cui un punto copre un posto dell’anello",
+        "d": "distanza dell’occhio dall’immagine",
+        "B": "larghezza dell’anello, da centro a centro dei punti",
+        "q": "ritmo vero diviso ritmo impostato",
+        "n": "passo del confronto, da −4 a 16"
+      },
+      "model": {
+        "answer": "Perché la rotazione disturba la vista del singolo punto: chi guarda la croce vede, in ogni posto dell’anello, solo punti che si susseguono in fretta, e il lento cambiamento di ciascuno non salta più all’occhio. Da quale rotazione succede è stato misurato. Come faccia il cervello è discusso.",
+        "measured": "Jordan Suchow e George Alvarez descrissero l’effetto nel 2011. Lark Kwon Choi, Alan Bovik e Lawrence Cormack lo misurarono nel 2014 con quattro persone, una delle quali della loro cerchia: dei punti grigi diventavano più chiari e più scuri, oppure no, e si chiedeva se lo facessero. La soglia è la rotazione a cui erano ancora giuste tre risposte su quattro. Tirando a indovinare se ne azzecca una su due.",
+        "fit": "Una formula adattata alle 20 soglie misurate, non una legge di natura: più i punti sono distanti e più cambiano in fretta, più in fretta deve girare l’anello.",
+        "setting": "La distanza dei punti viene dal loro numero, il ritmo del cambiamento dalla durata di un ciclo.",
+        "numbers": "All’inizio l’anello ha 24 punti, con un ciclo di 4 s. La loro soglia è di 130°/s, poco più di un terzo di giro al secondo. Con 10 punti è di 183°/s. Se i 24 punti impiegano 12 s per un ciclo, bastano 97°/s.",
+        "index": "Da 1 in su il cambiamento si considera nascosto. In realtà il limite è graduale: più alto è il valore, più di rado si nota il cambiamento.",
+        "why": "Le spiegazioni sono diverse. Una dice che l’occhio vede ogni punto troppo brevemente. Un’altra, che i punti si perdono tra i loro vicini. Jonathan Peirce trovò nel 2013 che funziona anche al contrario: un cambiamento di colore forte e comune può nascondere un movimento. Nell’esperimento del 2011 il colore saltava anche indietro: le persone esaminate notavano i salti grandi, quelli piccoli appena. Gli scopritori ne conclusero che il colore in sé non va perso e che sfugge solo il suo cambiare.",
+        "changeblind": "Un cambiamento si può nascondere anche senza rotazione, dietro un breve battito dell’immagine:",
+        "crowding": "Come i vicini inghiottono una lettera accanto allo sguardo:"
+      },
+      "computed": {
+        "degrees": "Qui sono in gioco due tipi di gradi: quelli di cui gira l’anello e quelli di cui un punto passa davanti all’occhio. Nella misura l’anello stava a 6,42° dallo sguardo.",
+        "eye": "Così dalla rotazione si ottiene la velocità per l’occhio. 130°/s diventano 14,6°/s; la fonte dà come esempio misurato 14,57°/s.",
+        "seat": "A questa distanza dovrebbe stare l’occhio perché l’anello sia a 6,42° dalla croce. Se sul Suo schermo è largo 10 cm, sono 44 cm.",
+        "match": "Ogni passo del confronto rende il cambiamento da fermo più lento di un quarto di raddoppio, circa il 19 %. Va dal doppio della velocità a 16 volte più lento.",
+        "factor": "Questo confronto lo fecero anche le persone esaminate nel 2011. Più in fretta girava l’anello, più lento sembrava loro il cambiamento. In nessuna delle fonti lette abbiamo trovato una formula, perciò la pagina non prevede il Suo risultato.",
+        "left_out": "Manca quanto l’anello è lontano dallo sguardo. Più in fuori basta una rotazione più lenta: nel 2016 la soglia con 15 punti scese da 240°/s a 4° di distanza a 98°/s a 13°; lì però giravano insieme quattro anelli. Soglia e linea valgono quindi solo per 6,42°. Anche le persone sono diverse, e quattro sono poche.",
+        "others": "Nel 2013 un altro laboratorio usò tre anelli, in quello di mezzo i punti cambiavano grandezza, e trovò una soglia di circa 0,2 giri al secondo, cioè 72°/s. L’allestimento conta; i numeri di questa pagina valgono per il suo unico anello."
+      },
+      "sweet": {
+        "trick": "Pensi a un posto fisso dell’anello. Se sta fermo, lì c’è sempre lo stesso punto, e il suo lento cambiamento è tutto ciò che accade. Se gira a 180°/s, un nuovo punto passa dodici volte al secondo, ognuno di un altro colore. Ciascuno copre il posto solo per 46 ms e intanto avanza dell’1,1 % del suo ciclo. Questo passo minuscolo sta accanto ai grandi salti da punto a punto.",
+        "view": "Due strisce di tre secondi: sopra un colore che cambia lentamente, sotto molti pezzi corti di colori diversi",
+        "stands": "Anello fermo: un punto che cambia lentamente",
+        "turns": "Anello che gira: un punto dopo l’altro",
+        "time": "Tempo in s",
+        "caption": "Che cosa vede passare in tre secondi un posto fisso dell’anello, con i valori iniziali della pagina. Il grigio è lo sfondo tra i punti.",
+        "stay": "La larghezza di un punto, come angolo nell’anello, divisa per la rotazione. Nell’esperimento un punto era largo 0,92°.",
+        "follow": "Questa è geometria e non ancora una spiegazione della vista; gli stessi scopritori ritennero poi che lo sguardo breve da solo non basti. Ma una prova concorda: segua un punto con gli occhi intorno alla croce. Allora sta sempre nello stesso posto dell’occhio, come nella striscia di sopra, e lo si vede di nuovo cambiare."
+      }
+    },
+    "checks": {
+      "cases": {
+        "motionsilence": {
+          "example": {
+            "title": "14,57°/s, l’esempio della fonte",
+            "setting": "I valori iniziali della pagina: 24 punti, un ciclo in 4 s.",
+            "reads": "La soglia, convertita in velocità per l’occhio.",
+            "why": "Controlla la formula adattata con un valore misurato che la fonte riporta. Non dice in quali gradi calcoli la sua formula; solo con i gradi della rotazione si ottiene questo valore."
+          },
+          "fifteen": {
+            "title": "Quindici punti, due anni dopo",
+            "setting": "I valori iniziali con 15 punti.",
+            "reads": "La soglia della rotazione.",
+            "why": "Confronta la formula del 2014 con un esperimento del 2016 con 15 persone. Lì giravano insieme quattro anelli, di cui al massimo uno cambiava, e quello confrontato stava a 7° dallo sguardo invece di 6,42°. Che si accordi così bene è anche fortuna."
+          },
+          "seat": {
+            "title": "A che distanza sedersi?",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "La distanza dell’occhio divisa per la larghezza dell’anello.",
+            "why": "Controlla la distanza consigliata con lo schermo e il posto della misura: circa 57 cm davanti a un anello di due volte 242 pixel."
+          },
+          "index": {
+            "title": "1,38 volte la soglia",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "La rotazione divisa per la soglia.",
+            "why": "Controlla il numero a cui cambia il messaggio della pagina.",
+            "step": "La fonte divide la velocità per la soglia e per questa dà una formula. Si inseriscono 24 punti, un quarto di ciclo al secondo e 180°/s."
+          },
+          "next_dot": {
+            "title": "Un nuovo punto ogni 83 ms",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "Il tempo finché il punto seguente è al posto del precedente.",
+            "why": "Controlla il disegno con le due strisce: così fitti si susseguono i punti.",
+            "step": "La fonte divide la distanza dei punti per la velocità. 24 punti distano 15° l’uno dall’altro, e 15° diviso 180°/s fa un dodicesimo di secondo."
+          },
+          "quicker": {
+            "title": "Sei volte più veloce, 1,63 volte la soglia",
+            "setting": "I valori iniziali con un ciclo in 2 s, confrontati con uno in 12 s.",
+            "reads": "Una soglia divisa per l’altra.",
+            "why": "Controlla come scende la linea del grafico: un cambiamento molto più veloce richiede solo un po’ più di rotazione.",
+            "step": "Nella formula il ritmo del cambiamento ha l’esponente 0,2725. Tutto il resto si semplifica e rimane 6 elevato a 0,2725."
+          }
+        }
+      },
+      "symbols": {
+        "motionsilence_vs": "soglia: rotazione da cui il cambiamento si considera nascosto",
+        "motionsilence_dx": "angolo da un punto al successivo",
+        "motionsilence_v": "rotazione dell’anello",
+        "motionsilence_N": "numero di punti",
+        "motionsilence_T": "durata di un ciclo",
+        "motionsilence_k": "rotazione diviso soglia",
+        "motionsilence_d": "distanza dell’occhio dall’immagine",
+        "motionsilence_B": "larghezza dell’anello, da centro a centro dei punti",
+        "motionsilence_f": "cicli di un punto al secondo",
+        "motionsilence_ws": "soglia come velocità per l’occhio",
+        "motionsilence_abc": "i tre numeri adattati −1,4622, 6,9720 e 0,2725",
+        "motionsilence_dt": "tempo finché il punto seguente è nello stesso posto"
+      }
+    }
+  }
+}

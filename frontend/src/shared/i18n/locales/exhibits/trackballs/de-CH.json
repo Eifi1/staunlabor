@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "trackballs": {
+      "at": {
+        "field": "Zehn gleiche Bälle liegen auf einem dunklen Feld. Einige sind orange markiert. Dann verschwinden die Marken, und alle Bälle laufen acht Sekunden lang durcheinander.",
+        "do": "Behalten Sie die markierten Bälle im Blick und tippen Sie am Schluss an, welche es waren. Beginnen Sie mit vier. Versuchen Sie es danach mit mehr Bällen oder mit schnelleren.",
+        "private": "Ihre Ergebnisse bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Ein Durchgang ist ein Versuch, kein Test Ihrer Person."
+      },
+      "view_field": "Ein dunkles Feld mit gleichen Bällen",
+      "view_kept": "Wie viele Bälle das Modell am Schluss noch hat, über der Zahl der zu verfolgenden",
+      "view_limit": "Wie oft pro Sekunde ein anderer Ball den Platz einnehmen darf: gemessen 7, 4 und 2.6 Mal bei einem, zwei und drei Bällen",
+      "ball": "Ball {{n}}",
+      "chart": {
+        "targets": "Bälle, die man verfolgen soll",
+        "kept": "Am Schluss noch richtig",
+        "limit": "Bälle je Sekunde am selben Platz",
+        "all": "Keiner verloren",
+        "model": "Modell mit einem Blick, der reihum geht",
+        "mine": "Sie, ohne die zufälligen Treffer",
+        "model_limit": "Modell, 70 ms je Blick",
+        "measured": "Gemessen, Holcombe und Chen 2013"
+      },
+      "run": {
+        "title": "Welche waren es?",
+        "hint": "Merken Sie sich die orangen Bälle und starten Sie. Alle Bälle sind gleich schnell und weichen einander aus.",
+        "targets": "Zu verfolgen",
+        "speed": "Tempo",
+        "speed_hint": "Ø ist ein Balldurchmesser. 4 Ø/s heisst: In jeder Sekunde legt ein Ball das Vierfache seiner Breite zurück.",
+        "balls": "Bälle im Feld",
+        "balls_hint": "Je mehr Bälle, desto näher kommen sie sich. Mindestens zwei sind nicht zu verfolgen.",
+        "start": "Los",
+        "stop": "Stopp",
+        "solve": "Auflösen",
+        "caption": "Orange mit Punkt: die Bälle, die Sie sich merken.",
+        "caption_done": "Orange mit Punkt: die gesuchten Bälle. Ring: die Bälle, die Sie angetippt haben.",
+        "right_tile": "Richtig im Mittel",
+        "followed_tile": "Davon verfolgt, nicht geraten",
+        "runs_tile": "Durchgänge mit dieser Einstellung",
+        "status": {
+          "idle": "Bereit. Zu merken: {{n}}.",
+          "shown": "Prägen Sie sich die markierten Bälle ein: {{n}}.",
+          "moving": "Im Blick behalten: {{n}}.",
+          "picking": "Welche waren es? Angetippt: {{picked}} von {{n}}.",
+          "all": "Alle gefunden: {{n}} von {{n}}. Geht es auch schneller?",
+          "some": "Richtig: {{right}} von {{n}}. Falls Sie den Rest geraten haben, sind Sie etwa {{k}} gefolgt.",
+          "chance": "Richtig: {{right}} von {{n}}. Nicht mehr, als man mit blindem Raten im Mittel trifft."
+        }
+      },
+      "play": {
+        "title": "Ein Modell mit einem einzigen Blick",
+        "hint": "Das Modell sieht einen Ball nach dem andern kurz an und merkt sich nur, wo er war. Kommt es zurück, nimmt es den Ball, der dieser Stelle am nächsten ist. Nach Ihrem Durchgang läuft es auf demselben Feld, viermal verlangsamt.",
+        "again": "Neues Feld",
+        "look": "Dauer eines Blicks",
+        "look_hint": "70 ms passen zum gemessenen Wert bei einem einzigen Ball. Es ist eine Annahme des Modells, keine Messung an Ihnen.",
+        "round_tile": "Zurück beim selben Ball nach",
+        "gone_tile": "So weit ist er inzwischen",
+        "limit_tile": "Grenze für Bälle in einer Reihe",
+        "kept_tile": "Am Schluss noch richtig",
+        "kept_note": "von {{n}}, Mittel aus {{runs}} Feldern",
+        "mean": "Im Mittel über {{runs}} Felder hat das Modell am Schluss noch {{held}} von {{n}}.",
+        "now": "Noch richtig: {{held}} von {{n}}.",
+        "end": "Am Schluss noch richtig: {{held}} von {{n}}.",
+        "caption_field": "Orange mit Punkt: die Bälle, die das Modell verfolgen soll. Ring: die Bälle, die es dafür hält. Doppelter Ring: sein Blick.",
+        "caption_kept": "Mittel aus {{runs}} Feldern, bei dieser Ballzahl und diesem Tempo. Mit vielen Bällen hat das Modell auch durch Zufall noch einige richtige; darum kann die Linie rechts wieder steigen."
+      },
+      "model": {
+        "intro": "Das Modell hat nur einen Blick. Er geht reihum: kurz zum ersten Ball, kurz zum zweiten und so fort, dann wieder zum ersten. Dazwischen weiss das Modell von einem Ball nur, wo es ihn zuletzt gesehen hat.",
+        "round": "Eine Runde dauert so lang wie alle Blicke zusammen.",
+        "keeps": "Laufen Bälle in gleichem Abstand hintereinander, so ist der richtige noch der nächste, solange er in einer Runde weniger als den halben Abstand zurücklegt.",
+        "limit": "Daraus folgt, wie viele Bälle pro Sekunde höchstens an derselben Stelle vorbeikommen dürfen. Doppelt so viele zu verfolgen halbiert die Grenze.",
+        "numbers": "Hier dauert ein Blick 70 ms. Bei vier Bällen kommt er nach 280 ms zurück; mit 4 Durchmessern pro Sekunde ist der Ball dann 1.12 Durchmesser weiter. Von zehn Bällen, vier davon zu verfolgen, hat das Modell am Schluss im Mittel noch 2.9 richtige. Bei 1 Durchmesser pro Sekunde behält es in den 40 Feldern bis zu acht, bei 8 nur noch einen einzelnen sicher.",
+        "open": "Ob die Aufmerksamkeit wirklich reihum geht, ist offen. Pylyshyn und Storm schätzten 1988, dass ein solcher Blick in ihrem Versuch höchstens etwa 40 % richtige Antworten brächte. Die Leute schafften 87 %, und die beiden schlossen daraus, dass man mehrere Dinge gleichzeitig verfolgt. Die Grenzen von Holcombe und Chen passen dagegen zu einem Blick, der reihum geht."
+      },
+      "computed": {
+        "balls": "Die Bälle laufen geradeaus und immer gleich schnell. Am Rand kehren sie um. Kommen zwei einander näher als 1.6 Durchmesser, dreht jeder den Teil seines Wegs um, der zum andern führt. Der Rechner setzt sie alle 10 ms weiter. Startplätze und Richtungen sind gelost.",
+        "right": "Wer einige Bälle verfolgt hat und den Rest rät, trifft auch dabei noch einige: so viele, wie unter den übrigen Bällen gesuchte sind.",
+        "followed": "Nach K aufgelöst: so viele Bälle hat man wohl verfolgt. Bei drei Richtigen von vier, unter zehn Bällen, sind es 2.8. Blindes Raten träfe im Mittel 1.6; so viel oder weniger zählt als null.",
+        "one_run": "Ein einzelner Durchgang sagt wenig: Einmal bleiben die Bälle weit auseinander, einmal hat man Glück. Erst das Mittel aus mehreren zeigt etwas. Die Seite rechnet es für jede Einstellung getrennt.",
+        "left_out": "Das Modell merkt sich nur Orte, nicht wohin ein Ball läuft. Es fehlen auch die Bewegungen der Augen, Übung, Müdigkeit und die Unterschiede zwischen Menschen."
+      },
+      "sweet": {
+        "answer": "Es gibt keine feste Zahl. Lange galten etwa vier als Grenze. Alvarez und Franconeri fanden 2007, dass man bei langsamen Dingen bis zu acht verfolgen kann, bei sehr schnellen aber nur noch eines.",
+        "trick": "Das Modell zeigt, wie das kommen kann. Mit zwei Bällen kommt der Blick halb so oft zurück wie mit einem, und jeder Ball ist inzwischen doppelt so weit. Was zählt, ist also Zahl mal Tempo: doppelt so viele Bälle, dafür nur halb so schnell.",
+        "caption": "So oft pro Sekunde durfte ein anderer Ball an die Stelle des verfolgten treten: gemessen 7, 4 und 2.6 Mal. Das Modell, mit 70 ms am ersten Wert eingestellt, ergibt 7.1, 3.6 und 2.4.",
+        "findred": "Auch beim Suchen kann ein Blick reihum gehen:",
+        "sevendigits": "Und wie viel man sich merken kann, ohne dass sich etwas bewegt:"
+      },
+      "symbols": {
+        "N": "Zahl der Bälle, die man verfolgen soll",
+        "tau": "Dauer eines Blicks",
+        "T": "Dauer einer Runde",
+        "v": "Tempo der Bälle, in Durchmessern pro Sekunde",
+        "d": "Abstand von Ball zu Ball, in Durchmessern",
+        "f": "Bälle pro Sekunde, die an derselben Stelle vorbeikommen",
+        "K": "Bälle, die man wirklich verfolgt hat",
+        "n": "Zahl aller Bälle im Feld",
+        "c": "richtig angetippte Bälle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trackballs": {
+          "one": {
+            "title": "Ein Ball: gemessen 7 pro Sekunde",
+            "setting": "1 von 10 Bällen zu verfolgen, 70 ms je Blick.",
+            "reads": "Mit einem Ball ist der Blick nach 70 ms zurück.",
+            "why": "Prüft, dass 70 ms zum ersten gemessenen Wert passen. An ihm ist das Modell eingestellt; die Übereinstimmung ist hier also kein Beweis."
+          },
+          "two": {
+            "title": "Zwei Bälle: gemessen 4 pro Sekunde",
+            "setting": "2 von 10 Bällen zu verfolgen, 70 ms je Blick.",
+            "reads": "Zwei Bälle, doppelt so lange Runde, halbe Grenze.",
+            "why": "Prüft die Vorhersage des Modells an einer Messung, an der nichts eingestellt wurde. Sie liegt 11 % zu tief."
+          },
+          "three": {
+            "title": "Drei Bälle: gemessen 2.6 pro Sekunde",
+            "setting": "3 von 10 Bällen zu verfolgen, 70 ms je Blick.",
+            "reads": "Drei Bälle, dreimal so lange Runde, ein Drittel der Grenze.",
+            "why": "Prüft die Vorhersage an der dritten Messung. Sie liegt 8 % zu tief."
+          },
+          "eight": {
+            "title": "Langsam sind es bis zu acht",
+            "setting": "8 von 16 Bällen zu verfolgen, 1 Durchmesser pro Sekunde, 70 ms je Blick.",
+            "reads": "In 40 Feldern verliert das Modell keinen der acht.",
+            "why": "Prüft, dass langsames Tempo auch im Modell acht Bälle erlaubt. Welches Tempo «langsam» heisst, ist hier gewählt; die gelesene Zusammenfassung nennt keines."
+          },
+          "guess": {
+            "title": "Drei von vier richtig: 2.8 verfolgt",
+            "setting": "10 Bälle, 4 zu verfolgen, 3 davon richtig angetippt.",
+            "reads": "Ein Teil der drei Treffer kann Glück gewesen sein.",
+            "why": "Prüft, wie die Seite zufällige Treffer abzieht, an der veröffentlichten Formel. Dass jemand den Rest wirklich rät, ist ihre Annahme."
+          },
+          "row": {
+            "title": "Eine Reihe von Bällen, bis einer verloren geht",
+            "setting": "4 Bälle zu verfolgen, 70 ms je Blick. Gerechnet wird mit einer langen Reihe von Bällen statt mit dem Feld der Seite.",
+            "reads": "Mehr als 1.79 Bälle pro Sekunde an derselben Stelle, und das Modell nimmt den falschen.",
+            "why": "Prüft die Blicke des Modells selbst: Die Reihe wird schneller, bis es einen Ball verliert, und das Tempo mit der Formel verglichen.",
+            "step": "Nach der Quelle sieht der Blick immer nur einen Ball. Nach 4 · 70 ms = 280 ms ist er zurück. Hat sich die Reihe um mehr als den halben Abstand verschoben, liegt der nächste Ball näher an der gemerkten Stelle. Das sind 0.5 Abstände in 0.28 s, also 1.79 pro Sekunde."
+          }
+        }
+      },
+      "symbols": {
+        "trackballs_f": "Bälle pro Sekunde, die an derselben Stelle vorbeikommen",
+        "trackballs_N": "Zahl der Bälle, die man verfolgen soll",
+        "trackballs_tau": "Dauer eines Blicks",
+        "trackballs_K": "Bälle, die man wirklich verfolgt hat",
+        "trackballs_n": "Zahl aller Bälle im Feld",
+        "trackballs_c": "richtig angetippte Bälle",
+        "trackballs_KM": "Bälle, die das Modell am Schluss noch hat, im Mittel",
+        "trackballs_Kj": "dasselbe in einem einzelnen Feld",
+        "trackballs_j": "Nummer des Feldes"
+      }
+    }
+  }
+}

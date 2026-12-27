@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "maxwelldemon": {
+      "at": {
+        "box": "Dos cajas con gas igual de caliente y, entre ellas, una puerta pequeña. En ella hay un portero que ve cada molécula. A las rápidas solo las deja pasar a la derecha, a las lentas solo a la izquierda. Así la derecha se calienta y la izquierda se enfría, y nadie ha empujado nada.",
+        "story": "James Clerk Maxwell imaginó este ser en 1867. Lord Kelvin lo llamó más tarde demonio. Es un experimento mental. Aquí funciona como un cálculo con 60 moléculas en cajas planas.",
+        "you": "Deje trabajar al demonio o cuide usted mismo la puerta. Fíjese en los cuadritos bajo el dibujo: son sus notas."
+      },
+      "view_scene": "Dos cajas con moléculas rápidas y lentas y una puerta entre ellas; debajo, las últimas notas del portero",
+      "view_account": "Dos barras: el trabajo que daría el gas clasificado y el calor de borrar las notas",
+      "view_course": "Valor de la clasificación y precio de las notas según el número de miradas",
+      "scene": {
+        "left": "izquierda {{t}} K",
+        "right": "derecha {{t}} K"
+      },
+      "account": {
+        "worth": "Trabajo posible, como máximo: {{e}} · 10⁻²¹ J",
+        "price": "Borrar las notas una a una, mínimo: {{e}} · 10⁻²¹ J"
+      },
+      "chart": {
+        "energy": "energía, 10⁻²¹ J",
+        "looks": "miradas del demonio",
+        "price": "borrar las notas",
+        "worth": "valor de la clasificación"
+      },
+      "play": {
+        "title": "¿Quién cuida la puerta?",
+        "hint": "Encárguese de la puerta y lleve los puntos llenos a la derecha y los anillos a la izquierda.",
+        "caption": "Los puntos llenos son moléculas rápidas; los anillos, lentas. Abajo, las últimas cuarenta notas: lleno significa que pasó; vacío, rechazada.",
+        "account_caption": "Ambas barras comparten la misma escala, que crece con ellas. El precio vale si cada nota se borra por separado, como un bit entero.",
+        "keeper": "En la puerta",
+        "keepers": {
+          "demon": "Demonio",
+          "you": "Usted",
+          "open": "Nadie"
+        },
+        "slow": "Lento",
+        "fast": "Rápido",
+        "new": "Sortear de nuevo",
+        "finish": "Terminar",
+        "open_door": "Abrir",
+        "shut_door": "Cerrar",
+        "threshold": "Rápida a partir de",
+        "threshold_hint": "Energía de movimiento respecto a la media inicial. Un cambio empieza de nuevo.",
+        "temperature": "Temperatura inicial",
+        "temperature_hint": "300 K son unos 27 °C. Valor y precio crecen por igual con ella, así que el frío no ayuda al demonio.",
+        "left": "Moléculas a la izquierda",
+        "right": "Moléculas a la derecha",
+        "looks": "Miradas, 1 bit cada una",
+        "bit": "Borrar 1 bit",
+        "worth": "Trabajo, máximo",
+        "price": "Borrar una a una, mínimo",
+        "status": {
+          "demon": "El demonio clasifica. Aún en el lado equivocado: {{n}}.",
+          "you": "Usted cuida la puerta. Aún en el lado equivocado: {{n}}. Cada molécula que llega a la puerta deja una nota, aunque usted solo la mantenga cerrada.",
+          "open": "La puerta está abierta y nadie mira. Las diferencias se igualan, salvo fluctuaciones.",
+          "sorted": "Todas están clasificadas: las rápidas a la derecha, las lentas a la izquierda. Las notas siguen ahí."
+        }
+      },
+      "sweet": {
+        "notes": "El demonio tiene que ver antes de decidir, y lo que ve queda en su cuaderno: un bit por mirada, puerta abierta o cerrada. Con el inicio de esta página necesita 412 miradas. Entonces hay 599 K a la derecha y 127 K a la izquierda.",
+        "caption": "Un recorrido completo del demonio. El valor de la clasificación se aplana; el precio de las notas sube con cada mirada.",
+        "wipe": "Mientras queda sitio en el cuaderno, todo parece gratis. Para empezar de nuevo, el demonio tiene que vaciarlo. Borrar convierte el cero y el uno en la misma casilla vacía, y según Rolf Landauer (1961) eso no se puede hacer sin calor. A 300 K son al menos 2,87 · 10⁻²¹ J por bit.",
+        "answer": "Así que no calienta gratis. Del gas clasificado se podrían sacar como máximo 81 · 10⁻²¹ J de trabajo. Borrar las 412 notas bit a bit cuesta al menos 1183 · 10⁻²¹ J, unas 15 veces más. Como solo 30 dicen «pasa», antes podrían escribirse más cortas. Según esa estimación serían aún unos 445 · 10⁻²¹ J, todavía más de 5 veces más."
+      },
+      "model": {
+        "intro": "La temperatura es la viveza media con que se mueven las moléculas. En todo gas las hay rápidas y lentas. Clasificar no cambia nada en ninguna, solo dónde está. Aun así, el gas clasificado vale algo: entre lo caliente y lo frío puede funcionar una máquina. Según el segundo principio de la termodinámica, esa diferencia no surge por sí sola.",
+        "price": "El calor Q que, según el principio de Landauer, se desprende como mínimo al borrar n notas una a una, cada una como un bit entero. El límite solo se alcanza borrando con lentitud arbitraria. Si casi todas las notas dicen lo mismo, cada una contiene menos de un bit; quien antes las escribe más cortas paga menos.",
+        "worth": "El trabajo W que una máquina ideal obtiene como máximo del gas clasificado si alrededor reina la temperatura inicial. ΔS dice cuánto desorden ha quitado la clasificación. El 30 es el número inicial de moléculas en cada lado.",
+        "ends": "Dónde acaba la clasificación si hubiera muchísimas moléculas. Si lo rápido empieza en la media (θ = 1), de 300 K salen 600 a la derecha y 125 K a la izquierda. Las 60 moléculas de aquí llegan a 599 y 127 K. En el espacio, en vez del plano, los números serían otros.",
+        "measured": "El límite de Landauer también se ha medido. En 2012, un equipo de Lyon, Augsburgo y Kaiserslautern informó del calor de borrar un solo bit: una bolita diminuta estaba en uno de dos hoyos hechos de luz láser. Cuanto más lento el borrado, menos calor. Para un borrado de lentitud arbitraria, un análisis posterior dio 0,72 kT. El límite es 0,693 kT, y los puntos medidos tienen un error de 0,15 kT.",
+        "disputed": "La explicación no es del todo indiscutida. John Earman y John Norton objetaron que ya da por supuesto el segundo principio. Charles Bennett, que la había elaborado en 1982, les dio la razón en eso. Aun así la considera instructiva, porque muestra dónde se paga la cuenta.",
+        "real": "En los laboratorios ya hay aparatos que clasifican partículas sueltas. Para ello necesitan algo de fuera, por ejemplo luz láser, y producen en otra parte al menos tanto desorden como el que quitan.",
+        "to_entropy": "Cuánto hay en una nota y con qué brevedad se puede escribir:",
+        "to_heatpump": "Una máquina que paga abiertamente lo mismo con electricidad:"
+      },
+      "computed": {
+        "gas": "60 puntos vuelan en dos cajas planas, 30 en cada lado. Solo chocan con las paredes, nunca entre sí, por eso cada uno conserva su rapidez. Ambos lados empiezan con las mismas 30 energías, repartidas como en un gas plano en equilibrio. Lugares y direcciones se sortean.",
+        "steps": "Entre dos paredes cada punto vuela en línea recta, y eso se calcula con exactitud. Solo las paredes exteriores lo devuelven en una dirección sorteada; si no, algunos pasarían siempre de largo ante la puerta. Cuando todos están clasificados, el demonio deja la puerta cerrada y ya no mira.",
+        "starts": "Cuántas miradas hacen falta depende del azar. En veinte inicios sorteados fueron entre 264 y 2057, según cuándo encontraban la puerta las últimas rezagadas. En cada uno de esos recorridos, el precio de las notas, borradas bit a bit, fue de principio a fin más del doble del valor de la clasificación.",
+        "left_out": "No está en el modelo: las moléculas reales chocan sin cesar y se reparten de nuevo su rapidez. Cómo ve el demonio y qué le cuesta queda abierto. Que las notas podrían escribirse más cortas solo se estima, para el recorrido de arriba, a partir de la proporción de las dos respuestas: 0,38 bits por mirada. Y para el valor de la clasificación cada lado se toma como un gas en equilibrio, cosa que tras clasificar no es del todo."
+      },
+      "symbols": {
+        "k": "constante de Boltzmann: 1,38 · 10⁻²³ J/K",
+        "T0": "temperatura inicial y del entorno",
+        "Q": "calor al borrar",
+        "n": "número de notas, de un bit cada una",
+        "W": "trabajo que se puede obtener como máximo",
+        "dS": "disminución de la entropía del gas",
+        "Ni": "número de moléculas en el lado i, izquierdo o derecho",
+        "Ti": "temperatura del lado i",
+        "Tr": "temperatura a la derecha, con las rápidas",
+        "Tl": "temperatura a la izquierda, con las lentas",
+        "theta": "a partir de qué energía una molécula se llama rápida, respecto a la media inicial"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "maxwelldemon_heat": "calor al borrar un bit o todas las notas",
+        "maxwelldemon_boltzmann": "constante de Boltzmann: 1,38 · 10⁻²³ J/K",
+        "maxwelldemon_temperature": "temperatura absoluta: 300 K",
+        "maxwelldemon_energy": "energía de una molécula respecto a la media inicial",
+        "maxwelldemon_work": "trabajo que se puede obtener como máximo",
+        "maxwelldemon_share": "proporción de moléculas lentas y rápidas: 0,632 y 0,368",
+        "maxwelldemon_mean": "energía media de las lentas y de las rápidas: 0,418 y 2",
+        "maxwelldemon_right": "temperatura a la derecha",
+        "maxwelldemon_left": "temperatura a la izquierda"
+      },
+      "cases": {
+        "maxwelldemon": {
+          "bit": {
+            "title": "Borrar un bit: unos 3 · 10⁻²¹ J",
+            "setting": "300 K, rápidas a partir de la media, nada clasificado aún.",
+            "reads": "El calor mínimo por bit borrado a 300 K, según el artículo.",
+            "why": "Comprueba el precio de una nota. La fuente da una sola cifra; por eso se admite un 5 %."
+          },
+          "measured": {
+            "title": "Medido: 0,72 kT por bit",
+            "setting": "300 K, rápidas a partir de la media, nada clasificado aún.",
+            "reads": "El calor de borrar, extrapolado de las mediciones a un borrado de lentitud arbitraria, en múltiplos de kT.",
+            "why": "Compara el límite de Landauer con el experimento. Se admite la barra de error de los puntos, 0,15 kT; el artículo no da el error de la extrapolación."
+          },
+          "hot": {
+            "title": "A la derecha se llega a 600 K",
+            "setting": "300 K, rápidas a partir de la media, el demonio ha terminado.",
+            "reads": "La temperatura del lado de las moléculas rápidas cuando todas están clasificadas.",
+            "why": "Comprueba la propia clasificación. Se admite un 0,5 %, pues aquí 60 moléculas representan a muchísimas.",
+            "step": "De la distribución de rapideces en el plano se sigue que la proporción con energía superior a ε es e^(−ε). Se promedia la energía de todas las que pasan de 1. El resultado es 2, es decir, el doble de 300 K."
+          },
+          "cold": {
+            "title": "A la izquierda se baja a 125 K",
+            "setting": "300 K, rápidas a partir de la media, el demonio ha terminado.",
+            "reads": "La temperatura del lado de las moléculas lentas cuando todas están clasificadas.",
+            "why": "Comprueba el otro lado. Con solo 60 moléculas son 127 K; por eso se admite un 2 %.",
+            "step": "El mismo camino que a la derecha, pero con todas las de energía inferior a 1. Su media es 0,418, por 300 K."
+          },
+          "worth": {
+            "title": "La clasificación vale unos 82 · 10⁻²¹ J",
+            "setting": "300 K, rápidas a partir de la media, el demonio ha terminado.",
+            "reads": "El trabajo que se podría obtener como máximo del gas clasificado.",
+            "why": "Comprueba la barra superior. Con 60 moléculas son 81 en vez de 82 · 10⁻²¹ J; por eso se admite un 2 %.",
+            "step": "La entropía del gas ideal está en la fuente; en el plano ĉ_V es 1. Ambas cajas conservan su tamaño, así que solo cuentan temperatura y número. La energía del gas no cambia, luego el trabajo es T por la disminución de la entropía."
+          },
+          "bill": {
+            "title": "Borrar 412 notas una a una: 1183 · 10⁻²¹ J",
+            "setting": "300 K, rápidas a partir de la media, el demonio ha terminado.",
+            "reads": "El calor mínimo si todas las notas de este recorrido se borran una a una, cada una como un bit entero.",
+            "why": "Comprueba la barra inferior al final del recorrido: ¿se cuenta cada mirada exactamente una vez?",
+            "step": "La casilla indica 412 miradas de un bit cada una. Cada bit, borrado por separado, cuesta al menos kT ln 2, según la fuente. El número de miradas corresponde a este inicio sorteado."
+          }
+        }
+      }
+    }
+  }
+}

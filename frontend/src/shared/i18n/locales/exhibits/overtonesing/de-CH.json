@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "overtonesing": {
+      "at": {
+        "voice": "Jemand singt einen tiefen Ton und hält ihn, das ist der Bordun. Darüber schwebt ein zweiter, hoher Ton, klar wie eine Flöte, und dieser spielt eine Melodie. Beide kommen aus demselben Mund. In Tuwa im Süden Russlands hat diese Kunst eine lange Tradition.",
+        "you": "Hier formen Sie den Mund. Heben und senken Sie die Zungenspitze, verschieben Sie die Resonanzen, oder lassen Sie oben die kleine Melodie laufen. Jeder Strich im Bild ist ein Teilton der Stimme. Wenn Sie den Ton einschalten, hören Sie, was das Modell singt."
+      },
+      "view_song": "Oben Mund und Rachen als Rohr mit zwei Engstellen, darunter die Teiltöne der Stimme als Striche über der Frequenz",
+      "view_notes": "Die Teiltöne 2 bis 16 als Punkte über den Tasten einer Oktave, unten wenige, oben viele",
+      "scene": {
+        "uvula": "Zäpfchen",
+        "tip": "Zungenspitze",
+        "folds": "Stimmlippen",
+        "lips": "Lippen",
+        "drone": "Bordun",
+        "melody": "Teilton {{partial}}"
+      },
+      "chart": {
+        "notes": "C D E F G A H C"
+      },
+      "play": {
+        "title": "Formen Sie den Mund",
+        "hint": "Was meinen Sie: Wohin müssen die Resonanzen, damit ein zweiter Ton herauskommt?",
+        "vowel": "Gewöhnlich singen",
+        "two": "Zwei Töne",
+        "miss": "Dazwischen",
+        "caption": "Oben Mund und Rachen, gerade ausgelegt: eine Skizze, die Engstellen sind nicht berechnet. Unten jeder Teilton als Strich; die Linie zeigt, was der Mund an jeder Stelle durchliesse. Was schwächer ist als −46 dB, fehlt im Bild.",
+        "tight": "Zungenspitze oben",
+        "tight_hint": "Bei 0 % liegen die zweite und die dritte Resonanz wie beim gewöhnlichen Singen, bei 100 % aufeinander.",
+        "target": "Treffpunkt der Resonanzen",
+        "target_hint": "Die Marken stehen bei den Teiltönen 8, 9, 10, 12 und 13. Ist die Zungenspitze unten, ändert dieser Schieber nichts.",
+        "pitch": "Bordun",
+        "pitch_hint": "Der gehaltene tiefe Ton. Die drei gemessenen Sänger hielten etwa 140 bis 164 Hz.",
+        "melody_tile": "Lautester hoher Teilton",
+        "melody_note": "Nummer {{partial}}, gesucht ab 700 Hz",
+        "lead_tile": "Über dem lauteren Nachbarn",
+        "lead_note": "ab 15 dB zählt er hier als zweiter Ton",
+        "drone_tile": "Über dem tiefsten Teilton",
+        "drone_note": "dem Bordun selbst",
+        "off_tile": "Neben der Klaviertaste",
+        "off_note": "{{key}} Halbtöne über dem Bordun; 100 ct sind ein Halbton",
+        "status": {
+          "two": "Zwei Töne: Teilton {{partial}} steht {{lead}} dB über seinem lauteren Nachbarn und schwebt über dem Bordun.",
+          "miss": "Kein zweiter Ton: Teilton {{partial}} steht nur {{lead}} dB über seinem lauteren Nachbarn. Hier zählt er ab 15 dB.",
+          "vowel": "Ein Vokal, ein Ton: Die beiden Resonanzen liegen mindestens so weit auseinander wie zwei Teiltöne."
+        },
+        "sound_hint": "Stellen Sie die Lautstärke zuerst niedrig ein. Zu hören ist die berechnete Stimme aus reinen Sinustönen, ohne Atem und Vibrato. Nichts wird gespeichert oder gesendet."
+      },
+      "sweet": {
+        "one": "Er singt nur einen. In jedem gesungenen Ton stecken viele Teiltöne: der tiefste, einer mit der doppelten Frequenz, einer mit der dreifachen und so fort. Sonst verschmelzen sie im Gehör zu einem einzigen Ton. Beim Obertongesang hebt der Mund einen davon so weit heraus, dass man ihn für sich hört.",
+        "lift": "Dafür sorgen zwei Resonanzen von Mund und Rachen. Beim gewöhnlichen Singen liegen sie auseinander und färben den Vokal. Treffen sich beide auf einem Teilton, wirken sie gemeinsam. Im Modell steht Teilton 8 dann 17.4 dB über seinem lauteren Nachbarn, das ist die 55-fache Leistung. Die Stimmlippen schwingen weiter wie zuvor.",
+        "caption": "Die Teiltöne als Noten, jede Zeile eine Oktave, über den Tasten eines Klaviers mit dem Bordun als C. Farbig sind jene, aus denen man in Tuwa nach dem unten genannten Artikel Melodien macht.",
+        "tunes": "Beliebige Melodien gehen so nicht. Über einem festen Bordun gibt es nur seine Vielfachen. Zwischen den Teiltönen 2 und 4 liegt ein einziger, zwischen 8 und 16 liegen sieben. Erst dort oben stehen sie dicht genug für eine Melodie. Laut dem englischen Wikipedia-Artikel «Overtone singing» nimmt man in Tuwa die Teiltöne 6, 8, 9, 10, 12, 13 und manchmal 16 und lässt 7 und 11 aus; ein anderer Artikel dort zählt auch 7 zu den Melodietönen. Teilton 11 liegt fast genau zwischen zwei Klaviertasten. Auch Teilton 13 passt nicht ganz: Er liegt 41 Hundertstel eines Halbtons über der einen Taste und 59 unter der nächsten."
+      },
+      "model": {
+        "source": "Die Stimmlippen erzeugen einen Klang aus vielen Teiltönen. Mund und Rachen ändern nur, wie stark jeder davon nach aussen kommt.",
+        "partials": "Teilton n schwingt n-mal so schnell wie der Bordun.",
+        "measured": "Christopher Bergevin und andere haben 2020 untersucht, wie drei Sänger aus Tuwa im Stil Sygyt singen. Oberhalb von 500 Hz sammelte sich der Klang in einem schmalen Band bei 1.5 bis 2 kHz. Die Teiltöne gleich neben dem der Melodie waren 15 bis 35 dB schwächer. Der Bordun änderte sich dabei kaum. Eine zweite Schallquelle brauchte es für die Erklärung nicht.",
+        "places": "Einen der Sänger haben sie im Kernspintomografen gefilmt. An zwei Stellen war es eng: hinter den oberen Schneidezähnen, wo die Zungenspitze steht, und beim Zäpfchen. In ihrem Rechenmodell bringt die vordere Engstelle die zweite und die dritte Resonanz zusammen. Die hintere bestimmt, bei welcher Frequenz: je enger, desto tiefer.",
+        "together": "Liegen beide Resonanzen genau auf einem Teilton, so schwächt jede die Nachbarn. Die Dezibel der beiden zählen zusammen.",
+        "numbers": "Bei einem Bordun von 150 Hz sind es 13 dB und 9 dB, zusammen 22 dB. Keine der beiden käme hier allein auf 15 dB. Bei einem tiefen Bordun von 100 Hz reicht in diesem Modell für die Teiltöne 8 bis 16 auch das Paar nicht mehr, weil sie zu eng stehen: Teilton 8 ragt nur 9.3 dB heraus.",
+        "hearing": "Warum das Gehör den starken Teilton als eigene Stimme hört und nicht wie sonst dem Klang zuschlägt, ist eine offene Frage. Die Forscher vermuten, dass mehreres hilft: Das Band ist sehr schmal, es setzt plötzlich ein, und es bewegt sich, während der Bordun stehen bleibt.",
+        "to_vowels": "Wie die Form des Mundes die Resonanzen setzt und daraus Vokale werden, zeigt",
+        "to_singersformant": "Auch im Opernhaus rücken Resonanzen zusammen, dort drei und höher oben:",
+        "to_missingtone": "Dass viele Teiltöne sonst als ein einziger Ton gehört werden, zeigt",
+        "to_twostreams": "Wann das Gehör eine Tonfolge in zwei Stimmen trennt, zeigt"
+      },
+      "computed": {
+        "given": "Das Modell hat fünf Resonanzen. Beim gewöhnlichen Singen liegen sie bei 529, 1544, 2438, 3094 und 4236 Hz, wie im Rechenmodell von Bergevin und anderen. Ihre Breiten von 50, 70, 110, 250 und 200 Hz sind die Vorgaben von Dennis Klatt für künstliche Sprache.",
+        "level": "Ohne die Resonanzen wäre Teilton n ein n-tel so stark wie der erste. Die Resonanzen verstärken oder schwächen ihn.",
+        "filter": "Die Wirkungen der fünf Resonanzen werden multipliziert. Jede verstärkt am meisten nahe bei ihrer eigenen Frequenz.",
+        "way": "Hebt sich die Zungenspitze, wandern die zweite und die dritte Resonanz geradewegs vom Vokal zum Treffpunkt. Dieser gerade Weg ist unsere Vereinfachung.",
+        "rule": "Zwei Töne meldet die Seite, wenn der lauteste Teilton ab 700 Hz mindestens 15 dB über beiden Nachbarn steht und die beiden Resonanzen näher beieinander liegen als zwei Teiltöne. 15 dB waren es bei den gemessenen Sängern mindestens. Eine gemessene Grenze des Hörens ist das nicht.",
+        "against": "Bei einem Bordun von 164 Hz ist der lautere Nachbar im Modell 21 dB schwächer, das passt zur Messung. Der übernächste Teilton nach unten ist es nur um 29 dB, bei den Sängern waren es dort mindestens 35 dB: Sie filtern noch schärfer. Die Melodie steht im Modell 16 dB über dem tiefsten Teilton, bei einer Aufnahme der Universität von New South Wales waren es 8 dB.",
+        "left_out": "Nicht im Modell sind: die Form des Mundes, denn die Schieber stellen die Resonanzen direkt ein; was die Engstellen an den übrigen Resonanzen ändern; die gepresste Stimme des Kehlgesangs; Stile mit einer zweiten Schwingung im Kehlkopf wie Kargyraa; das zweite schmale Band bei 3 bis 3.5 kHz, das einer der Sänger hatte; Vibrato und Atem."
+      },
+      "symbols": {
+        "n": "Nummer des Teiltons",
+        "f0": "Frequenz des Borduns",
+        "fn": "Frequenz von Teilton n",
+        "dL": "um so viel überragt der Teilton seine Nachbarn",
+        "B2": "Breite der zweiten Resonanz, 70 Hz",
+        "B3": "Breite der dritten Resonanz, 110 Hz",
+        "lg": "Logarithmus zur Basis 10",
+        "Ln": "Stärke von Teilton n, gegen den Bordun an den Stimmlippen",
+        "T": "Verstärkung durch Mund und Rachen",
+        "f": "Frequenz",
+        "Fk": "Frequenz der Resonanz k",
+        "bk": "halbe Breite der Resonanz k",
+        "rk": "Abstand der Frequenz von der Resonanz, mit deren halber Breite",
+        "F23": "Frequenz der zweiten oder dritten Resonanz",
+        "a": "wie weit die Zungenspitze oben ist, 0 bis 1",
+        "F": "Treffpunkt der Resonanzen",
+        "Fv": "ihre Frequenz beim gewöhnlichen Singen",
+        "log2": "Logarithmus zur Basis 2",
+        "c": "Abstand von der Klaviertaste",
+        "j": "imaginäre Einheit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "overtonesing": {
+          "example": {
+            "title": "Teilton 12 liegt bei 1800 Hz",
+            "setting": "Bordun 150 Hz, Resonanzen bei 1800 Hz.",
+            "reads": "Teilton 12 hat die zwölffache Frequenz des Borduns.",
+            "why": "Prüft, dass das Modell den Teilton findet, auf dem die Resonanzen liegen. Bei falscher Zählung wäre es einer daneben, 150 Hz tiefer oder höher."
+          },
+          "octaves": {
+            "title": "Teilton 8 liegt drei Oktaven höher",
+            "setting": "Bordun 150 Hz, Resonanzen bei 1200 Hz.",
+            "reads": "Von C3 bis C6 sind es 36 Halbtöne.",
+            "why": "Prüft die Umrechnung von Teiltönen in Noten. Jede Verdopplung der Frequenz ist eine Oktave, 8 ist dreimal verdoppelt."
+          },
+          "sixth": {
+            "title": "Teilton 13 passt auf keine Taste",
+            "setting": "Bordun 150 Hz, Resonanzen bei 1950 Hz.",
+            "reads": "Teilton 13 liegt 41 Hundertstel eines Halbtons über der kleinen Sexte.",
+            "why": "Prüft den Abstand zur nächsten Klaviertaste. Die Tabelle rundet auf ganze Hundertstel, die Seite rechnet 40.5."
+          },
+          "singers": {
+            "title": "So scharf wie gemessene Sänger",
+            "setting": "Bordun 164 Hz, Resonanzen bei 1640 Hz.",
+            "reads": "Der lautere Nachbar ist 15 bis 35 dB schwächer als der Teilton der Melodie; verglichen wird mit der Mitte.",
+            "why": "Prüft das Modell an einer Messung, die nicht darin steckt. Mit nur einer der beiden Resonanzen käme es nicht auf 15 dB."
+          },
+          "peak": {
+            "title": "Zusammen 15 dB über der ersten Resonanz",
+            "setting": "Bordun 150 Hz, Resonanzen bei 1800 Hz.",
+            "reads": "Die vereinten Resonanzen verstärken mindestens 15 dB mehr als jede andere.",
+            "why": "Prüft Klatts Breiten am Rechenmodell der Forscher. Die Seite kommt auf 14.8 dB, darum sind 5 % erlaubt."
+          },
+          "hand": {
+            "title": "Teilton 12 gegen 11, nachgerechnet",
+            "setting": "Bordun 150 Hz, Resonanzen bei 1800 Hz.",
+            "reads": "Jede Resonanz ist ein Paar komplexer Zahlen; ihre Beträge werden multipliziert.",
+            "why": "Prüft den Vorsprung von 19.9 dB auf einem zweiten Rechenweg. Ein vergessener Faktor bei einer Resonanz fiele auf.",
+            "step": "Die Quellen nennen Bordun und Treffpunkt. Für die Teiltöne 11 und 12, also 1650 und 1800 Hz, wird das Produkt aus fünf komplexen Brüchen gebildet und durch die Nummer geteilt. Der Unterschied in Dezibel ist der Vorsprung."
+          }
+        }
+      },
+      "symbols": {
+        "overtonesing_n": "Nummer des Teiltons",
+        "overtonesing_f0": "Frequenz des Borduns",
+        "overtonesing_fn": "Frequenz von Teilton n",
+        "overtonesing_Ln": "Stärke von Teilton n, gegen den Bordun an den Stimmlippen",
+        "overtonesing_T": "Verstärkung durch Mund und Rachen",
+        "overtonesing_bk": "halbe Breite der Resonanz k",
+        "overtonesing_Fk": "Frequenz der Resonanz k",
+        "overtonesing_log2": "Logarithmus zur Basis 2",
+        "overtonesing_c": "Abstand von der Klaviertaste",
+        "overtonesing_lg": "Logarithmus zur Basis 10",
+        "overtonesing_j": "imaginäre Einheit"
+      }
+    }
+  }
+}

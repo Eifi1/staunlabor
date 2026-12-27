@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "forecast": {
+      "at": {
+        "service": "To forecast the weather one must know what it is like now. Nobody knows that exactly: measurements have errors and gaps. The European Centre for Medium-Range Weather Forecasts therefore computes not one forecast but 51: one with the best available data and 50 with slightly changed starts and models (as of 2020).",
+        "page": "Here fifty runs forecast the weather of a toy atmosphere: 40 places around the Earth, with a single number at each. One of the places is yours. If its number is above 4, we call that rain. This air has little in common with real weather, except for what matters here: small errors grow."
+      },
+      "view_skies": "Fifty small skies, each with a rain cloud or a sun, and beside them, large, the sky that really came",
+      "view_plume": "The number at your place over fifteen days: fifty thin lines that first keep together and then part",
+      "view_growth": "How far apart the runs lie, over fifteen days, for four errors of the start",
+      "view_told": "Forecast chance of rain against the share of cases in which it rained: ten dots close to the slanted line",
+      "view": {
+        "heading": "Day {{day}}: {{n}} of 50 say rain",
+        "came": "What came",
+        "wet": "rain",
+        "dry": "dry",
+        "runs": "the 50 runs",
+        "days": "{{n}} days",
+        "errors": "Error of the start:",
+        "rained": "how often it rained",
+        "said": "chance of rain forecast"
+      },
+      "play": {
+        "title": "Look fifteen days ahead",
+        "hint": "Let the days run: from when do the fifty no longer agree? Then make the error of the start smaller: how many days do you gain?",
+        "air": "The air",
+        "air_chaotic": "chaotic",
+        "air_ordered": "orderly",
+        "other": "Other weather",
+        "caption": "Each square is one run and stays in its place: a cloud for rain, a sun for dry. On the right, what then really came in the model. Two seconds are a day.",
+        "plume_caption": "The number at your place. Above 4, in the tinted part, it rains. The line is the moment above, the triangle the day up to which the forecast sees. If it is missing, it sees beyond the 15 days.",
+        "day": "Days ahead",
+        "days_unit": "days",
+        "day_hint": "Which day is shown, to six hours.",
+        "error": "Error of the start",
+        "error_hint": "How far off the measurement is, compared with how much the weather varies anyway.",
+        "drive": "Drive of the air",
+        "drive_hint": "What keeps the air moving. Up to about 4 it stays orderly; 8 is the source’s value.",
+        "status": {
+          "all_wet": "All 50 runs say rain.",
+          "all_dry": "All 50 runs say dry.",
+          "some": "For rain: {{n}} of 50 runs, that is {{percent}}%.",
+          "came_wet": "Rain came.",
+          "came_dry": "It stayed dry."
+        },
+        "chance": "Chance of rain",
+        "spread": "Disagreement of the runs",
+        "sees": "How far the forecast sees",
+        "sees_all": "more than 15 days",
+        "doubling": "An error doubles in",
+        "no_doubling": "does not keep growing",
+        "usual": "How often it rains at all"
+      },
+      "sweet": {
+        "answer": "Because nobody knows today’s weather exactly, and the small error in it doubles again and again, in this model every 2.05 days on average. After two weeks it is almost as large as the swings of the weather itself. The fifty runs show how far that has gone: as long as they agree, one knows something.",
+        "better": "Measuring better helps, but only by a bit each time. Halve the error of the start, from 20 to 10, to 5 and to 2.5%, and the forecast sees, averaged over many starts, 2.5, 4.5, 7 and 8.75 days ahead: each halving gains only about two days.",
+        "growth_caption": "How far apart the runs lie. 100%: as far as the weather varies anyway. Dots: half of that is reached here, the forecast sees no further; below, the day.",
+        "seventy": "And what does “70% rain” mean? That 35 of the 50 runs bring rain. A single forecast of that kind can be neither confirmed nor refuted: in the weather the page starts with, 35 runs say rain after 8.75 days and again after 10.5; once it comes, once it does not. Only many together can be tested. Of 2400 forecasts for the fifth day, 112 said between 70 and 80%, 74 on average; in 67% of those cases it rained in the model.",
+        "told_caption": "2400 forecasts for the fifth day, in ten groups. On the slanted line it rained exactly as often as forecast.",
+        "real": "And real forecasts? The US agency NOAA gives about 90% correct for five days, about 80 for seven, and only about half for ten and more. MeteoSwiss writes that after 10 days predictability is practically lost."
+      },
+      "model": {
+        "intro": "40 places lie on a circle of latitude around the Earth. At each stands a number X for the weather there; Edward Lorenz and Kerry Emanuel, whose model this is, thought of temperature or vorticity, perhaps. Three things change it.",
+        "air": "What is carried in from the neighbours (the product), what is lost (−X) and what drives the air (F). After the last place comes the first again.",
+        "chaos": "Up to about F = 4 a regular wave travels round the Earth, and small errors do not keep growing. Above that the air becomes chaotic. At F = 8 a small error doubles in 2.05 days on average; Lorenz and Emanuel give 2.1. On some days it goes much faster or more slowly.",
+        "horizon": "A rule of thumb: this is how often the error of the start must double until it is half as large as the usual swings. From 10 to 50% takes 2.32 doublings, that is 4.75 days.",
+        "tenfold": "Measuring ten times better would gain 6.8 days by this rule. For the real weather of the middle latitudes, Fuqing Zhang and others worked it out in 2019 with two large weather models: up to 5 days more than today’s roughly 10.",
+        "chance": "The chance of rain is nothing but a share here: how many of the fifty runs have rain at your place.",
+        "pendulum": "The same with two pendulums instead of weather:"
+      },
+      "computed": {
+        "steps": "One step is six hours, computed with Runge and Kutta’s method, as in the paper by Lorenz and Emanuel (1998). Five days for one unit of time is their assumption; only that turns the model’s numbers into days.",
+        "starts": "“Nature” is itself a run of the model, after 90 days of lead time. It is measured with a random error at every place. The fifty start from that measurement, each with an error of its own of the same size. Seen from the measurement, nature is therefore one run among the others.",
+        "chosen": "Chosen by us: that it rains above 4, which makes a third of the time wet at F = 8; and that the forecast “sees” for as long as the runs, averaged over all 40 places, lie less than half as far apart as the weather varies anyway. With another limit the days would be others.",
+        "left_out": "Left out is almost everything that makes weather: height, sea and land, seasons, thunderstorms. Above all, nature here obeys exactly the forecast’s equations. In reality the weather model, too, is only roughly right. Forecast probabilities are therefore not reliable of themselves; they can be adjusted with past forecasts."
+      },
+      "symbols": {
+        "X": "number for the weather at a place",
+        "j": "number of the place, 1 to 40",
+        "t": "time, in units of five days",
+        "F": "drive of the air",
+        "T": "how far the forecast sees",
+        "tau": "time in which an error doubles on average",
+        "e0": "error of the start, in per cent of the usual swings",
+        "p": "chance of rain",
+        "n": "number of runs with rain"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "forecast_tau": "time in which an error doubles on average",
+        "forecast_f": "drive of the air",
+        "forecast_p": "chance of rain",
+        "forecast_n": "number of runs with rain",
+        "forecast_lambda": "average growth of a small error (Lyapunov exponent)",
+        "forecast_sigma": "usual swing of the weather (standard deviation of X)",
+        "forecast_mean": "average of X over a long time",
+        "forecast_came": "share of cases in which it rained",
+        "forecast_said": "forecast chance of rain"
+      },
+      "cases": {
+        "forecast": {
+          "doubling": {
+            "title": "An error doubles in 2.1 days",
+            "setting": "The weather the page starts with, F = 8.",
+            "reads": "The growth corresponds to a doubling in 0.42 units of time of five days each.",
+            "why": "Checks the number everything rests on. Here 2.05 days, averaged over 1000 days; the source gives two digits."
+          },
+          "harder": {
+            "title": "Driven harder: 1.5 days",
+            "setting": "The same air driven harder: F = 10.",
+            "reads": "With F = 10 the doubling shortens to 1.5 days.",
+            "why": "Checks that wilder air is harder to forecast, and by how much. Here 1.53 days."
+          },
+          "usual": {
+            "title": "Usual swing: 3.6",
+            "setting": "The weather the page starts with, F = 8.",
+            "reads": "Over a long time X varies around its average of 2.3 with a standard deviation of 3.6.",
+            "why": "Checks the yardstick: the page measures every error by it. Here 3.64."
+          },
+          "balance": {
+            "title": "The energy keeps its balance: 4.37",
+            "setting": "The same air driven harder: F = 10.",
+            "reads": "Average and swing are linked: over a long time as much energy is lost as the drive supplies.",
+            "why": "Checks the steps of the calculation over 1000 days. The relation is exact only over an endless time, hence 0.2% of leeway.",
+            "step": "The source’s equation (2) gives the average of X² as F·X̄; subtract X̄² and take the root. X̄ is the average the page finds over 1000 days, 2.57: √(2.57 · 7.43) = 4.37."
+          },
+          "share": {
+            "title": "30 of 50 runs: 60%",
+            "setting": "Another weather, nine days ahead.",
+            "reads": "If 30 of 50 runs say rain, the probability is 60%.",
+            "why": "To count for yourself: count the clouds."
+          },
+          "seventy": {
+            "title": "Does “70%” keep its promise?",
+            "setting": "The page’s weather after 8.75 days: 35 of 50 say rain. Tested on 112 forecasts for the fifth day.",
+            "reads": "A reliable forecast comes true as often as it says.",
+            "why": "Tests the forecasts that said 70 to under 80%, 74 on average: in 67% of the cases it rained. With only 112 cases, neighbouring places among them, the share scatters, hence 15% of leeway.",
+            "step": "The source only says what reliable means: the share that comes true equals the share announced. Both shares are counted here in the model: 74% announced on average, 67% came true."
+          }
+        }
+      }
+    }
+  }
+}

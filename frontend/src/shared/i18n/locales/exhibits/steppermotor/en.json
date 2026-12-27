@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "steppermotor": {
+      "at": {
+        "printer": "In many 3D printers a toothed belt draws the print head to and fro. The belt is driven by a small motor that does not turn evenly but in steps.",
+        "motor": "Around its toothed wheel stand coils. They are switched one after the other, and each time the magnetic field draws the teeth a little further: 1.8 degrees, 0.2 mm at the belt.",
+        "you": "Give the motor steps to take and see whether the head arrives where the controller has counted it."
+      },
+      "view_scene": "Above, the motor from the front with four coils and a toothed wheel, beside it the steps counted, the place and the currents; below, the head on its rail and, dashed, where the controller has counted it",
+      "view_force": "The coils’ force on the head, by how far it is off the resting place, and where it is now",
+      "view_trace": "Steps counted and the head’s place in the first 50 milliseconds: at 1000 steps a second it follows, at 1300 it is left behind",
+      "scene": {
+        "counted": "Counted: {{n}} steps",
+        "head": "Head: {{n}} steps",
+        "place": "Head at {{n}} mm",
+        "current_1": "Current 1: {{n}}%",
+        "current_2": "Current 2: {{n}}%",
+        "is_counted": "counted here",
+        "is_real": "here it is"
+      },
+      "chart": {
+        "axis_off": "steps off the resting place",
+        "pull": "dashed: pull",
+        "force_caption": "How hard the coils pull the head forwards (above) or back (below). The dot is the head now. At 0 it rests; at −4 and 4 lies the next resting place already. More than two steps off, it is drawn there, and the dot jumps to the other side.",
+        "axis_time": "milliseconds since the start",
+        "axis_steps": "Steps",
+        "run": "{{n}} steps/s",
+        "counted": "dashed: counted",
+        "trace_caption": "The same motor twice from a standstill, the head weighing 300 g and nothing pulling it. At 1000 steps a second it wavers about the counted line and stays with it. At 1300 it is more than four steps behind after 10 milliseconds and never catches up."
+      },
+      "play": {
+        "title": "Counting and arriving",
+        "hint": "Let the motor make a turn. Then set the full steps to 140 or 1250 a second, go back to the start and try again.",
+        "order_one": "One step on",
+        "order_turn": "One turn on",
+        "order_back": "One turn back",
+        "drive": "Coils switched in",
+        "drive_full": "Full steps",
+        "drive_half": "Half",
+        "drive_micro": "Sixteenths",
+        "ramp": "Start and stop",
+        "ramp_off": "Full at once",
+        "ramp_on": "Speed up, slow down",
+        "caption": "Above: the fuller a coil’s colour, the harder it pulls; coils opposite each other belong together. The arrow at the head is the pull backwards. The motor is drawn simplified, a real one has more poles.",
+        "rate": "Full steps a second",
+        "rate_hint": "Half and sixteenth steps come twice and sixteen times as often, so the head goes equally fast.",
+        "mass": "Mass of the head",
+        "mass_hint": "The heavier, the more sluggish: the head swings more slowly and from a standstill keeps up with less.",
+        "pull": "Pull backwards",
+        "pull_hint": "As if a weight on a string hung from the head, always pulling it back equally hard.",
+        "speed_tile": "Speed asked for",
+        "part": "One switching step",
+        "beat": "Its own beat",
+        "beat_note": "small swings about the resting place",
+        "hold": "Holds standing still",
+        "slow": "Still pulls slowly",
+        "slow_note": "step by step, in this model",
+        "lag": "The pull shifts it by",
+        "lag_none": "The pull is too strong.",
+        "status": {
+          "start": "The head stands at the start. Send it one step or one turn along.",
+          "moving": "The controller goes on counting. The dashed outline shows whether the head follows.",
+          "rings": "Counting is done; the head is still moving.",
+          "slides": "The pull is stronger than the coils can hold: the head slides away.",
+          "torn": "The pull keeps the head at the rear stop. The count says {{counted}} steps.",
+          "right": "The count is {{counted}} steps, and there the head stands: at {{mm}} mm.",
+          "sags": "No step is missing at a count of {{counted}}. The pull only keeps the head {{sag}} mm behind its resting place.",
+          "lost": "The count is {{counted}} steps, but the head stands at {{head}}: {{apart}} steps or {{apart_mm}} mm off. The controller notices nothing."
+        }
+      },
+      "model": {
+        "pull_intro": "The current in the coils sets where the wheel comes to rest. If the head is off that resting place, the coils pull it back: harder and harder at first, then less again.",
+        "pull": "The force follows a sine. One step off the resting place it is greatest, two steps off it is naught, and beyond that it pulls the wrong way.",
+        "pull_numbers": "This repeats every four steps: by then the next tooth stands before each coil. 200 steps are one turn, the wheel has 50 teeth.",
+        "windings": "The motor’s holding torque divided by the pulley’s radius is the force at the head. The full torque is there only when both windings carry current; one alone manages about 71% of it.",
+        "windings_numbers": "With both windings the motor here holds 67.5 N, with one 47.8 N. Full steps always switch both on. With half steps, one alone takes every other turn. With sixteenths the two share the current, and the force stays at that of a single one.",
+        "lag": "If something pulls on the standing head, it gives way until the coils hold against it equally hard.",
+        "lag_numbers": "At half the holding force, 33.8 N, that is a third of a step or 0.07 mm. The motor undoes such an offset by itself as soon as the pull ends.",
+        "motion_intro": "On the move the resting place jumps on from step to step. The head is sluggish and has to go after it.",
+        "motion": "Newton’s law for the head: what the coils pull beyond the braking and the pull together makes it faster. The wheel’s own inertia is counted in as a mass at the belt.",
+        "beat_intro": "After every step the head swings past the new resting place and back, as on a spring. For that it has a beat of its own.",
+        "beat": "The harder the motor holds and the lighter wheel and head are, the faster it swings. The formula holds for small swings; wide ones are slower.",
+        "beat_numbers": "With 300 g it is 176 swings a second, with 100 g 240, with 1 kg 109. If full steps come at about this beat, they nudge the head at the right moment each time, like a child on a swing. As wide swings are slower, in the model the head of 300 g stumbles mainly between 130 and 160 steps a second. Half and sixteenth steps nudge more gently; with them it gets through there.",
+        "chance": "Where it then comes to a stop can hardly be foretold: at 140 steps a second, shifting the start by a billionth of a step is enough for it to end somewhere else.",
+        "rotor": "A motor whose field goes round evenly and whose wheel always lags a little:"
+      },
+      "computed": {
+        "steps": "Every 50 microseconds it is worked out anew where the coils are pulling, and from that, bit by bit, how fast the head is and where. On the screen this runs ten times slowed unless you choose otherwise.",
+        "ramp_intro": "With “Speed up, slow down” each step is asked for a little sooner than the one before, and later again towards the end, at 10,000 steps per second squared, 2 m/s² at the belt.",
+        "ramp": "This is the fastest the motor gets on the way if it speeds up over one half and slows down over the other. One turn is enough for 1414 steps a second, even if you ask for 1500.",
+        "chosen": "The holding torque (43 N·cm) and the wheel’s inertia are from the data sheet of a common motor, the 17HS4401S. Belt and pulley are, according to the RepRap wiki, the most common in printers of the Prusa i3 kind: 20 teeth, 2 mm apart. The head’s mass, the ramp and the braking are our choice: 0.002 N·m·s, a twentieth of what would prevent any swinging. On it hangs at which rate the head stumbles.",
+        "left_out": "Left out: the current in a coil takes time, about 0.2 ms at 24 V, and the turning wheel makes a voltage against it. Both weaken a real motor at high rates; at the fastest here a step lasts 0.67 ms. Left out too are the friction that holds a standing head, the belt’s give and the force with which such a wheel clicks into place even without current."
+      },
+      "sweet": {
+        "trick": "The printer does not know: it counts. With every step the resting place moves on by exactly 1.8 degrees, and if the head follows each time, 200 steps are always one turn, here 40 mm. Small errors do not pile up, because the coils always draw the head to the same place.",
+        "stumble": "It becomes risky when the resting place runs away. From a standstill the head must first gather speed. Once the place is more than two steps ahead, the coils pull it back instead of on. In the model, with full steps, a head of 300 g still keeps up from a standstill when 1200 steps a second are asked for; at 1250 only 16 of 200 steps remain. If the switching starts slowly and then quickens, it manages the turn even when 1500 are asked for.",
+        "four": "When the head then comes to rest again, it does so in another resting place. These lie four steps apart, so without a pull and away from the stops it is always 4, 8, 12 … steps short. At 130 steps a second and 300 g it is exactly four in the model.",
+        "home": "Such a controller does not notice the loss and goes on printing in the wrong place. It needs one fixed point all the same: self-built printers of the RepRap family drive every axis against an end switch at the start of a print. From there on, it is counting."
+      },
+      "symbols": {
+        "F": "the coils’ force on the head",
+        "F0": "greatest force with both windings",
+        "n": "resting place the coils pull to, in steps",
+        "q": "place of the head, in steps",
+        "MH": "the motor’s holding torque with both windings, 0.43",
+        "r": "the pulley’s radius, 0.00637",
+        "F1": "greatest force with one winding",
+        "FZ": "the pull backwards",
+        "f": "beat of small swings",
+        "p": "repeats of the force in a turn (pole pairs), 50",
+        "J": "moment of inertia of wheel and head together",
+        "delta": "offset of the standing head, in steps",
+        "mstar": "mass of the head and the wheel, as felt at the belt",
+        "s": "place of the head; one dot above: speed, two: acceleration",
+        "b": "braking per speed",
+        "JR": "moment of inertia of the wheel",
+        "m": "mass of the head",
+        "vmax": "highest rate on the way, steps a second",
+        "a": "gain in rate, 10,000 steps per second squared",
+        "N": "steps of the order, here 200"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steppermotor_F0": "greatest force with both windings",
+        "steppermotor_n": "resting place the coils pull to, in steps",
+        "steppermotor_q": "place of the head, in steps",
+        "steppermotor_MH": "the motor’s holding torque with both windings, 0.43",
+        "steppermotor_r": "the pulley’s radius, 0.00637",
+        "steppermotor_F1": "greatest force with one winding",
+        "steppermotor_FZ": "the pull backwards",
+        "steppermotor_f": "beat of small swings",
+        "steppermotor_p": "repeats of the force in a turn (pole pairs), 50",
+        "steppermotor_J": "moment of inertia of wheel and head together",
+        "steppermotor_theta": "angle the wheel turns through",
+        "steppermotor_N": "number of full steps",
+        "steppermotor_d": "way of the head in a sixteenth of a step",
+        "steppermotor_z": "teeth of the pulley",
+        "steppermotor_P": "distance between the belt’s teeth",
+        "steppermotor_delta": "offset of the standing head"
+      },
+      "cases": {
+        "steppermotor": {
+          "turn": {
+            "title": "200 steps: one turn",
+            "setting": "Full steps, 500 a second, full at once, head 300 g, no pull; 200 steps from a standstill.",
+            "reads": "Wikipedia gives 1.8 degrees a full step, or 200 steps a turn, for many motors of this kind.",
+            "why": "Checks the whole run: after 200 steps and the last swings the wheel must stand turned by 360 degrees."
+          },
+          "sixteenth": {
+            "title": "A sixteenth: 12.5 µm",
+            "setting": "Sixteenth steps, a pulley of 20 teeth, a belt with 2 mm between its teeth.",
+            "reads": "The RepRap wiki’s table has 80 steps a millimetre and 12.5 µm for exactly these parts.",
+            "why": "Checks the conversion from steps to distance."
+          },
+          "beat": {
+            "title": "Its own beat: 176 Hz",
+            "setting": "Full steps, head 300 g, no pull.",
+            "reads": "The resonance formula is Wikipedia’s, holding torque and wheel’s inertia the data sheet’s. The head counts with its mass times the radius squared.",
+            "why": "Checks how stiffly the coils hold and how sluggish wheel and head are together."
+          },
+          "one_winding": {
+            "title": "One winding alone: 47.8 N",
+            "setting": "Sixteenth steps: the two windings share the current so that they pull like a single one.",
+            "reads": "According to Douglas W. Jones the holding torque with two windings is √2 times that with one.",
+            "why": "Checks the force with half and sixteenth steps and the conversion from torque to force at the belt."
+          },
+          "third": {
+            "title": "Half the holding force: a third of a step",
+            "setting": "Full steps, head 300 g, a pull of 33.8 N, no step asked for; waited until the head rests.",
+            "reads": "According to Jones the torque follows a sine with a period of four steps.",
+            "why": "Checks the curve of the force and the coming to rest under load. The head counts as resting when it is within a hundred-thousandth of a step; hence the small deviation allowed.",
+            "step": "The sine is one half at 30 degrees. A full step is 90 degrees, so it is a third of that: 0.2 mm divided by 3."
+          },
+          "four": {
+            "title": "Four are lost at a time",
+            "setting": "Full steps, 130 a second, full at once, head 300 g, no pull; 200 steps from a standstill.",
+            "reads": "According to Wikipedia the motor can, near the resonance, jump 4 steps to the next resting place and end up in the wrong position.",
+            "why": "Checks that the model loses a whole four steps and does not stop somewhere in between. That it happens at just 130 a second hangs on the braking chosen."
+          }
+        }
+      }
+    }
+  }
+}

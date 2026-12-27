@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "horsecart": {
+      "view_scene": "A horse in front of a cart, seen from the side",
+      "view_pairs": "Cart, horse and ground drawn apart, each with the forces acting on it",
+      "view_chart": "Chart: what the ice gives the horse, depending on how hard it pushes",
+      "view": {
+        "speed": "{{value}} km/h",
+        "way": "{{value}} m",
+        "cart": "Cart",
+        "horse": "Horse",
+        "ground": "Ground",
+        "together": "Horse and cart together",
+        "sum": "Sum:"
+      },
+      "chart": {
+        "gives": "what the ground gives the horse (N)",
+        "needs": "what the cart needs before it rolls (N)",
+        "push": "how hard the horse tries to push (N)"
+      },
+      "at": {
+        "cart": "A horse stands in front of a cart. It pulls the cart, and by Newton’s third law the cart pulls the horse just as hard. You might think that the two forces cancel and nothing happens. Yet off they go.",
+        "page": "At the top you see the two on their way. Below, cart, horse and ground are set apart, each with only the forces that act on it. Choose the ground and how hard the horse pushes, and let it set off."
+      },
+      "play": {
+        "title": "Setting off",
+        "hint": "For each body, add up only its own arrows. Then put the horse on ice.",
+        "scene_caption": "The camera goes along. The posts are 4 m apart.",
+        "pairs_caption": "The same colour means a pair: equally large and opposite, but on two different bodies. Forward counts as plus, backward as minus.",
+        "bodies": "What are we looking at?",
+        "apart": "Each on its own",
+        "together": "Horse and cart as one",
+        "ground": "Ground",
+        "grounds": {
+          "firm": "firm",
+          "ice": "ice",
+          "smooth": "no grip at all"
+        },
+        "push_n": "How hard the horse tries to push",
+        "push_n_hint": "The hooves push the ground back, and the ground pushes the horse forward just as hard. If the hooves slip, both forces are smaller than set here.",
+        "cart_kg": "Mass of the cart",
+        "cart_kg_hint": "The heavier the cart, the more its wheels are held back and the more slowly it gathers speed.",
+        "horse_kg": "Mass of the horse",
+        "horse_kg_hint": "A heavy horse has more grip, but it also has to get itself moving.",
+        "rolling": "Rolling resistance of the wheels",
+        "rolling_hint": "The share of the cart’s weight with which the ground holds the wheels back. For a stagecoach on a dirt road it was about 0.04, in soft snow up to 0.07.",
+        "ground_n": "Ground pushes the horse on",
+        "trace_n": "Pull on the cart and on the horse",
+        "wheels_n": "Ground holds the wheels back",
+        "grip_n": "The hooves slip above",
+        "accel": "Acceleration when setting off",
+        "walk_s": "7 km/h reached after"
+      },
+      "status": {
+        "start": "Both stand still. The arrows show the forces at the moment the horse begins to push.",
+        "stuck": "They do not set off. The ground pushes the horse on with {{ground}} and holds the wheels back just as hard. The cart rolls only above {{wheels}}.",
+        "stuck_slips": "The hooves slip. The horse tries to push with {{push}} but finds grip for only {{ground}}. The cart rolls only above {{wheels}}.",
+        "smooth": "The hooves find no grip. The ground does not push the horse on, the horse cannot pull the cart, and all the forces are zero.",
+        "gathers": "{{speed}} km/h. The ground pushes the horse on with {{ground}} and holds the wheels back with only {{wheels}}. What is left over makes both go faster.",
+        "slips": "{{speed}} km/h, and the hooves are slipping. The horse tries to push with {{push}} but finds grip for only {{ground}}. The ground holds the wheels back with {{wheels}}, so they move on all the same.",
+        "walk": "7 km/h, a comfortable walk. The horse now pushes only as hard as the ground holds the wheels back: {{wheels}}. All the sums are zero, and both walk on at the same speed."
+      },
+      "model": {
+        "intro": "Newton’s third law says that forces always come in twos, equally large and opposite. But the two act on two different bodies. Whether a body gathers speed is the business of the second law, and there only the forces acting on that body count. So each body gets a sum of its own.",
+        "apart": "The first line is the horse: the ground pushes it on, the cart pulls it back. The second is the cart: the horse pulls it, the ground holds its wheels back. Both gather speed equally, because they are tied together.",
+        "together": "Add the two lines, and the pull T drops out. For the two as one, only what the ground does still counts: it pushes at the hoof and holds back at the wheel."
+      },
+      "computed": {
+        "trace": "The pull between horse and cart. It overcomes what holds the wheels back and makes the cart go faster. When setting off it is smaller than the ground’s push, because part of that push gets the horse itself moving.",
+        "wheels": "This is how hard the ground holds rolling wheels back. While the cart stands, they hold exactly as much as it is pulled, but at most this value. That starting is no harder than rolling is a simplification.",
+        "grip": "The hooves cannot push harder than this without slipping. If they slip, the smaller number for slipping holds, and it holds for both forces of the pair.",
+        "grounds": "We found no measured numbers for hooves. So the page takes the approximate values the OpenStax textbook gives for shoes: 0.9 on wood, 0.7 when slipping, and 0.1 on ice, 0.05 when slipping. The rolling resistance does not change with the ground here, so that you see the effect of the grip alone.",
+        "walk": "The horse pushes evenly until both go at 7 km/h, roughly the speed of a walking horse. From then on it pushes only as hard as the wheels hold back.",
+        "left_out": "Not included are slopes, the air, the jerk of each step, the weight and stretch of the traces, and the fact that they pull at a slant. The model does not say how long a horse can push so hard."
+      },
+      "sweet": {
+        "answer": "Because the two forces do not pull on the same body. The forward pull acts on the cart, the backward pull on the horse. Only forces on the same body can cancel. The cart sets off as soon as the horse pulls it harder than the ground holds its wheels back. The horse sets off as soon as the ground pushes it harder than the cart pulls it back.",
+        "numbers": "With the numbers at the start: the horse pushes the ground back with 1000 N, and the ground pushes it forward with 1000 N. The cart pulls back with 750 N, which leaves 250 N for the horse. The same 750 N pull the cart forward, the wheels hold back 392 N, which leaves 358 N for the cart.",
+        "together": "If you look at horse and cart as one, the 750 N really do cancel, because now both forces act within the same whole. What is left is 1000 minus 392, that is 608 N, and it comes from the ground.",
+        "steady": "The cart always pulls back just as hard, on the way too. At a steady walk nothing is left over on any body: horse and cart pull on each other with 392 N each, and both simply walk on at the same speed. A force left over is needed only to go faster.",
+        "ice": "Ice shows that the ground decides. With this page’s numbers the hooves hold there up to 686 N. If the horse pushes with 600 N, they set off. If it tries to push with 1000 N, the hooves slip and find grip for only 343 N. But the cart needs more than 392 N and stays where it is. Here, pushing less gets you further.",
+        "chart_caption": "The horse from the start, on ice. They set off only where the solid line lies above the dashed one.",
+        "earth": "And the ground? 608 N act on it, backwards, and it belongs to the Earth. So the Earth is moved too, but immeasurably little: with the momentum it gets until the two go at 7 km/h, it would travel less than two hundredths of a millimetre in a billion years. When the two stop, this momentum goes back as well.",
+        "newton": "The example is as old as the law. Newton wrote that a horse drawing a stone on a rope is drawn back equally towards the stone.",
+        "tugofwar": "Two people pull on one rope, and there, too, the feet decide:",
+        "fanboat": "When a force stays within one’s own cart and does nothing:"
+      },
+      "symbols": {
+        "m": "mass of the horse",
+        "M": "mass of the cart",
+        "a": "acceleration of both",
+        "F": "push of the ground on the horse",
+        "T": "pull between horse and cart",
+        "R": "force with which the ground holds the wheels back",
+        "g": "acceleration of free fall, 9.81",
+        "c": "rolling resistance, a share of the cart’s weight",
+        "Fmax": "hardest push without slipping",
+        "mus": "coefficient of static friction: how well the ground holds"
+      }
+    },
+    "checks": {
+      "cases": {
+        "horsecart": {
+          "professor": {
+            "title": "A professor pushes a cart",
+            "setting": "A professor of 65 kg stands in for the horse, her cart is 19 kg. She pushes with 150 N; 24 N in all hold back.",
+            "reads": "The acceleration of both.",
+            "why": "The same puzzle with smaller numbers, from a textbook. On the page the 24 N are a rolling resistance of 0.129."
+          },
+          "hands": {
+            "title": "What of it reaches the cart",
+            "setting": "The same professor with the same cart.",
+            "reads": "The force between her and the cart.",
+            "why": "The book rounds on the way and gets 53 N, the model 52.5 N. The rest of the 150 N gets the professor herself moving."
+          },
+          "tow": {
+            "title": "A cart at a steady speed",
+            "setting": "A cart of 1000 pounds, that is 454 kg, with a rolling resistance of 0.01.",
+            "reads": "The pull on the cart at a steady speed.",
+            "why": "The source gives 10 pounds of force, that is 44.5 N. So little is enough once nothing has to go faster."
+          },
+          "slip": {
+            "title": "When the hooves slip on ice",
+            "setting": "The horse of 700 kg on ice, pushing with 680 N, just below the limit.",
+            "reads": "The hardest push without slipping.",
+            "why": "Whether they set off on ice depends on this limit.",
+            "step": "The table gives 0.1 for shoes on ice. Times 700 kg, times 9.81 m/s², that makes 686 N."
+          },
+          "walk": {
+            "title": "How long until a walk",
+            "setting": "The numbers at the start: 1000 N, 700 kg and 1000 kg on firm ground.",
+            "reads": "The time until both go at 7 km/h.",
+            "why": "Checks the motion by the momentum instead of the acceleration.",
+            "step": "608 N are left over. The two together are 1700 kg and need a momentum of 3306 kg·m/s to go at 1.94 m/s. Divided by 608 N, that makes 5.4 s."
+          }
+        }
+      },
+      "symbols": {
+        "horsecart_F": "push of the ground on the horse, in the textbook on the professor",
+        "horsecart_m": "mass of the horse, in the textbook of the professor",
+        "horsecart_M": "mass of the cart",
+        "horsecart_R": "force with which the ground holds the wheels back",
+        "horsecart_a": "acceleration of both",
+        "horsecart_T": "pull between horse and cart",
+        "horsecart_g": "acceleration of free fall, 9.81",
+        "horsecart_c": "rolling resistance, a share of the cart’s weight",
+        "horsecart_Fmax": "hardest push without slipping",
+        "horsecart_mus": "coefficient of static friction, 0.1",
+        "horsecart_t": "time until a walk",
+        "horsecart_v": "speed of the walk, 1.94"
+      }
+    }
+  }
+}

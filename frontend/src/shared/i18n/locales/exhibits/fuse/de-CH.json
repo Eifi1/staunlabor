@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "fuse": {
+      "at": {
+        "wire": "In einer Schmelzsicherung steckt ein dünner Metalldraht. Fliesst zu viel Strom, schmilzt er und unterbricht den Stromkreis. Danach ist die Sicherung verbraucht.",
+        "cable": "Hinter ihr führt ein Kabel denselben Strom durch die Wand. Auch sein Kupfer wird warm, und die Hülle aus PVC verträgt auf Dauer nur 70 °C.",
+        "you": "Stellen Sie einen Strom ein und schalten Sie ein. Wer ist zuerst am Ende, der Draht oder das Kabel?"
+      },
+      "view_scene": "Oben der Draht der Sicherung zwischen zwei Klemmen, darunter das Kabel mit seiner Hülle; zu beiden die Temperatur und ein Balken bis zur Grenze",
+      "view_times": "Wie lange Draht und Kabel einen Strom aushalten, und wie lange er schon fliesst",
+      "view_trick": "Wie lange ein Draht von 0.5 mm, einer von 0.8 mm und das Kabel einen Strom aushalten: Der dickere Draht liegt zwischen 33 und 62 A über dem Kabel",
+      "scene": {
+        "wire": "Draht der Sicherung",
+        "cable": "Kupfer im Kabel"
+      },
+      "chart": {
+        "axis_time": "Zeit bis zur Grenze",
+        "axis_current": "Strom in Ampere",
+        "wire": "Draht {{mm}} mm",
+        "cable": "Kabel {{mm2}} mm²",
+        "caption": "Wie lange der Draht bis zum Schmelzen braucht und das Kabel (gestrichelt) bis 160 °C. Jeder Strich auf den Achsen ist ein Mehrfaches des vorigen. Der Punkt steigt, solange Ihr Strom fliesst; die Kurve, die er zuerst trifft, ist zuerst am Ende.",
+        "trick_caption": "Zwei Drähte vor demselben Kabel. Der dünne ist bei jedem Strom schneller als das Kabel. Der dicke ist es im Kurzschluss auch, zwischen 33 und 62 A aber nicht."
+      },
+      "play": {
+        "title": "Wer ist zuerst am Ende?",
+        "hint": "Schalten Sie ein. Versuchen Sie es dann mit 25, 29 und 566 A. Nehmen Sie zum Schluss bei 40 A einen Draht von 0.8 mm.",
+        "switch_on": "Einschalten",
+        "cable": "Kabel",
+        "cable_15": "1.5 mm²",
+        "cable_25": "2.5 mm²",
+        "caption": "Das Kupfer von Draht und Kabel ist im selben Massstab gezeichnet. Die Balken zeigen, wie weit beide von den 20 °C des Raums bis zu ihrer Grenze gekommen sind.",
+        "slower": "Hier läuft die Zeit {{n}}-mal langsamer als in Wirklichkeit.",
+        "faster": "Hier läuft die Zeit {{n}}-mal schneller als in Wirklichkeit.",
+        "real_time": "Hier läuft es in Echtzeit.",
+        "current": "Strom",
+        "current_hint": "Er fliesst durch Draht und Kabel zugleich. Einige hundert Ampere stehen hier für einen Kurzschluss.",
+        "wire": "Dicke des Drahts",
+        "wire_hint": "Je dicker, desto mehr Strom braucht es, bis er schmilzt.",
+        "bears": "Draht trägt auf Dauer",
+        "bears_note": "blank in Luft, nach Preece",
+        "lasting": "Kabel trägt auf Dauer",
+        "lasting_note": "frei in Luft, bis 70 °C",
+        "melts": "Draht schmilzt nach",
+        "burns": "Kabel erreicht 160 °C nach",
+        "never": "nie",
+        "melt_a2s": "Strom² mal Zeit, Draht",
+        "cable_a2s": "Strom² mal Zeit, Kabel",
+        "status": {
+          "off": "Ausgeschaltet. Draht und Kabel haben 20 °C.",
+          "warms": "Es fliessen {{amps}} A. Draht und Kabel werden wärmer.",
+          "wire": "Nach {{time}} ist der Draht am Schmelzpunkt und unterbricht den Strom. Das Kabel kam auf {{cable}} °C.",
+          "cable": "Nach {{time}} hat das Kabel 160 °C. Der Draht ist bei {{wire}} °C und hält noch: So schützt er das Kabel nicht.",
+          "rests": "Nichts schmilzt. Der Draht bleibt bei {{wire}} °C stehen, das Kabel bei {{cable}} °C, und das verträgt es auf Dauer.",
+          "rests_hot": "Der Draht hält, bei {{wire}} °C. Das Kabel bleibt bei {{cable}} °C stehen, und das ist mehr, als es auf Dauer verträgt."
+        }
+      },
+      "model": {
+        "answer": "Die Sicherung im Verteilerkasten schützt vor allem das Kabel. Ihr dünner Draht ist mit Absicht die schwächste Stelle: Er soll durch sein, bevor das Kabel in der Wand zu heiss wird. In vielen Häusern tut das heute ein Schalter, der von selbst auslöst; diese Seite zeigt den Draht.",
+        "balance_intro": "Strom erwärmt jeden Draht, und die Luft kühlt ihn. Was an Wärme übrig bleibt, macht ihn heisser.",
+        "balance": "Links steht, wie schnell sich ein Meter Draht erwärmt. Rechts bringt der Strom Wärme, umso mehr, je heisser das Kupfer schon ist, denn sein Widerstand wächst. Abgezogen wird, was an die Umgebung geht.",
+        "preece_intro": "Bei schwachem Strom halten sich Heizen und Kühlen die Waage, und der Draht bleibt warm stehen. Bei einem bestimmten Strom läge dieses Gleichgewicht genau am Schmelzpunkt.",
+        "preece": "So viel Strom trägt ein blanker Kupferdraht in Luft gerade noch. William Preece fand die Zahl 1888 durch Versuche; umgerechnet auf Millimeter sind es rund 80.",
+        "preece_numbers": "Ein Draht von 0.5 mm trägt demnach 28.3 A. Bei 28 A schmilzt er im Modell nie, bei 29 A nach 18 s. Das Kabel mit 1.5 mm² kommt schon über 21.8 A auf Dauer über 70 °C, bei 25 A auf 90 °C. In diesem Bereich hält der Draht noch, und das Kabel wird wärmer, als ihm guttut. Die 21.8 A gelten für ein Kabel frei in der Luft; in eine Wand eingeschlossen wird es seine Wärme schlechter los und verträgt weniger.",
+        "integral_intro": "Bei sehr viel Strom geht alles so schnell, dass kaum Wärme entweicht. Dann zählt nur noch, wie viel Kupfer zu erwärmen ist.",
+        "integral": "Strom im Quadrat mal Zeit ist dann für jeden Draht eine feste Zahl. Sie hängt nur vom Metall und vom Querschnitt ab, nicht von der Länge. Doppelter Strom, ein Viertel der Zeit.",
+        "integral_numbers": "Bis zum Schmelzpunkt braucht der Draht von 0.5 mm rund 3200 A²s, das Kabel mit 1.5 mm² bis 160 °C rund 50 000. Bei 566 A, dem Zwanzigfachen dessen, was der Draht trägt, ist er nach 10 ms so weit. Bei 29 A sind es 15 100 A²s, denn dort geht das meiste an die Luft verloren.",
+        "person": "Ströme, die für Menschen gefährlich sind, sind viel kleiner. Ein Draht, der 28 A trägt, merkt davon nichts. Darauf achtet ein anderer Schalter:",
+        "inrush": "Ein Draht, der heiss werden soll und trotzdem manchmal durchbrennt:"
+      },
+      "symbols": {
+        "C": "Wärme, die ein Meter Leiter pro Grad aufnimmt",
+        "theta": "Temperatur über der des Raums",
+        "I": "Strom",
+        "R": "Widerstand eines Meters bei 20 °C",
+        "alpha": "Zunahme des Widerstands pro Grad, 0.00393",
+        "G": "Wärme, die ein Meter pro Grad über dem Raum abgibt",
+        "I0": "Strom, den der Draht gerade noch auf Dauer trägt",
+        "d": "Dicke des Drahts",
+        "t": "Zeit",
+        "A": "Querschnitt",
+        "K": "feste Zahl für das Metall; Kupfer von 20 °C bis zum Schmelzpunkt: rund 83 000",
+        "a": "Erwärmung im ersten Augenblick",
+        "b": "wie schnell die Erwärmung nachlässt"
+      },
+      "computed": {
+        "closed": "Für Draht und Kabel gilt dieselbe Gleichung, nur mit anderen Zahlen. Sie lässt sich in einem Zug lösen. Auf dem Bildschirm dauert jeder Lauf fünf Sekunden, wie lang er in Wirklichkeit auch wäre.",
+        "time": "So lange dauert es, bis der Leiter um ϑ wärmer ist als der Raum. Ist b mal ϑ so gross wie a oder grösser, kommt er nie so weit.",
+        "sources": "Der Draht verliert so viel Wärme, dass Preeces Strom ihn gerade am Schmelzpunkt hält. Das Kabel verliert so viel, dass es mit 19.5 A bei 1.5 mm² oder 25 A bei 2.5 mm² in Luft von 30 °C auf 70 °C kommt. Diese Werte und die 160 °C für den Kurzschluss stehen in einem Datenblatt der Bayerischen Kabelwerke nach HD 603 S1. Der Raum hat hier 20 °C.",
+        "real": "Eine wirkliche Sicherung ist mehr als ein blanker Draht: Ihr Schmelzleiter ist eigens geformt und liegt oft in Quarzsand. Eine für 25 A muss laut Hersteller Mersen nach IEC 60269 zehn Sekunden lang 52 A aushalten und bei 260 A nach 0.1 s unterbrechen. Ein blanker Draht, der auf Dauer 40 A trägt, hielte im Modell die 52 A nur 5.1 s aus und brauchte bei 260 A 0.12 s.",
+        "left_out": "Gerechnet wird bis zum Schmelzpunkt. Den Draht ganz durchzuschmelzen, braucht im Kurzschluss rund ein Viertel mehr Zeit, und danach brennt noch kurz ein Lichtbogen. Die Klemmen kühlen einen kurzen Draht von den Enden her; er trägt darum mehr als der im Modell, das keine Enden kennt. Weggelassen ist auch, was die Hülle des Kabels an Wärme aufnimmt; ein wirkliches Kabel wird deshalb langsamer heiss. Und die 160 °C gelten für Kurzschlüsse, nicht für eine lange Überlast. Und der Strom fliesst hier gleichmässig; Wechselstrom aus dem Netz schwankt in jeder Hundertstelsekunde einmal auf und ab."
+      },
+      "sweet": {
+        "trick": "Niemand muss messen, wie heiss das Kabel in der Wand ist. Durch die Sicherung fliesst derselbe Strom, und ihr Draht ist so dünn, dass er dasselbe viel schneller erlebt.",
+        "middle": "Setzt man einen zu dicken Draht ein, fällt das bei einem Kurzschluss nicht auf: Einer von 0.8 mm schmilzt im Modell bei 500 A nach 85 ms, weit vor dem Kabel mit 1.5 mm². Zwischen 33 und 62 A aber kommt das Kabel zuerst an seine Grenze. Bei 40 A hat es nach 52 s 160 °C erreicht. Der Draht ist dann bei 185 °C und würde nie schmelzen.",
+        "why": "Im Kurzschluss zählt nur, wie viel Kupfer zu erwärmen ist; da dürfte der Draht im Modell gut halb so viel Querschnitt haben wie das Kabel. Bei einer mässigen Überlast zählt, wie gut jeder seine Wärme loswird. Ein blanker Draht darf glühen und gibt dabei viel ab, das Kabel in seiner Hülle darf das nicht."
+      }
+    },
+    "checks": {
+      "cases": {
+        "fuse": {
+          "preece": {
+            "title": "Was der Draht gerade noch trägt: 28.3 A",
+            "setting": "Draht 0.5 mm. Gesucht ist der kleinste Strom, der ihn überhaupt zum Schmelzpunkt bringt; eingestellt werden 29 A.",
+            "reads": "Preeces Formel mit seiner Zahl für Kupfer, 10 244, und der Dicke in Zoll, wie Brooks und Adam sie wiedergeben.",
+            "why": "Prüft, dass die Rechnung bei kleinem Strom wirklich dort umschlägt, wo Preece es angibt."
+          },
+          "onderdonk": {
+            "title": "Kurzschluss mit 1000 A: 3.2 ms",
+            "setting": "Draht 0.5 mm, 1000 A.",
+            "reads": "Onderdonks Gleichung ohne jede Kühlung, wie Brooks sie für Kupfer ab 20 °C schreibt. Der Querschnitt steht in Quadraten von tausendstel Zoll.",
+            "why": "Prüft das schnelle Ende. Brooks rundet und nimmt leicht andere Werte für Kupfer; erlaubt ist darum 1 % Abweichung."
+          },
+          "second": {
+            "title": "Eine Sekunde bis 160 °C",
+            "setting": "Kabel mit 1.5 mm², 225 A, also 150 A pro Quadratmillimeter, ab 20 °C. Der Draht ist mit 1.5 mm dick genug, um länger zu halten.",
+            "reads": "Die Tabelle nach HD 603 S1 nennt für Kupfer in PVC ab 20 °C 150 A/mm² während einer Sekunde.",
+            "why": "Prüft das Kabel an einem veröffentlichten Wert. Die Tabelle ist auf ganze Ampere gerundet und rechnet ohne Verlust; erlaubt sind 2 %."
+          },
+          "sixteen": {
+            "title": "Doppelt so dick: 16-mal so lange",
+            "setting": "Draht 1 mm gegen 0.5 mm, beide mit 1000 A.",
+            "reads": "Laut der deutschen Wikipedia hängt das Schmelzintegral nur vom Querschnitt und vom Material ab. Der Querschnitt ist viermal so gross, sein Quadrat sechzehnmal.",
+            "why": "Prüft, dass der Querschnitt im Quadrat zählt. Der dickere Draht braucht länger und verliert dabei etwas Wärme; erlaubt ist 1 %."
+          },
+          "lasting": {
+            "title": "Was das Kabel bei 160 °C hält: 32.1 A",
+            "setting": "Kabel mit 1.5 mm². Gesucht ist der kleinste Strom, der es je auf 160 °C bringt; eingestellt werden 33 A und ein Draht von 0.8 mm.",
+            "reads": "Die Tabelle nach HD 603 S1: 19.5 A für 70 °C in Luft von 30 °C, und 160 °C als Grenze.",
+            "why": "Prüft das Kabel am langsamen Ende.",
+            "step": "19.5 A halten das Kupfer 40 Grad über der Luft. Für 140 Grad über dem Raum braucht es 140/40-mal so viel Wärme, und der Widerstand ist dann im Verhältnis 1.550 zu 1.197 grösser. Die Wurzel daraus mal 19.5 A gibt 32.05 A."
+          },
+          "double": {
+            "title": "Doppelt so viel, wie er trägt: 1.2 s",
+            "setting": "Draht 0.5 mm, 56.6 A, das Doppelte von 28.3 A.",
+            "reads": "Die Wärmebilanz von Brooks und Adam, dazu ein Verlust, der mit der Temperatur wächst und zu Preeces Strom passt.",
+            "why": "Prüft die geschlossene Lösung dort, wo Heizen und Kühlen beide zählen.",
+            "step": "Für 2000 kleine Temperaturschritte wird ausgerechnet, wie lange jeder dauert: Wärme pro Grad, geteilt durch das, was vom Heizen nach dem Verlust übrig bleibt. Die Summe ist die Zeit."
+          }
+        }
+      },
+      "symbols": {
+        "fuse_I0": "Strom, den der Draht gerade noch auf Dauer trägt",
+        "fuse_d_inch": "Dicke des Drahts in Zoll",
+        "fuse_t": "Zeit bis zum Schmelzpunkt",
+        "fuse_A_mil": "Querschnitt in Quadraten von tausendstel Zoll",
+        "fuse_I": "Strom",
+        "fuse_t_cable": "Zeit bis 160 °C",
+        "fuse_j": "Strom pro Querschnitt, den das Kabel eine Sekunde lang aushält",
+        "fuse_S": "Kupferquerschnitt des Kabels",
+        "fuse_t12": "Zeiten des dünnen und des dicken Drahts",
+        "fuse_A12": "Querschnitte des dünnen und des dicken Drahts",
+        "fuse_I_hold": "Strom, der das Kabel auf Dauer bei 160 °C hält",
+        "fuse_IZ": "Strom aus der Tabelle, für 70 °C in Luft von 30 °C",
+        "fuse_alpha": "Zunahme des Widerstands pro Grad, 0.00393",
+        "fuse_theta": "Temperatur über der des Raums",
+        "fuse_theta_melt": "Schmelzpunkt über der Temperatur des Raums",
+        "fuse_C": "Wärme, die ein Meter Draht pro Grad aufnimmt",
+        "fuse_P": "Heizen minus Verlust, für einen Meter",
+        "fuse_R": "Widerstand eines Meters bei 20 °C",
+        "fuse_G": "Wärme, die ein Meter pro Grad abgibt"
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "screwthread": {
+      "at": {
+        "screw": "Egy csavar két lemezt fog össze. Két ujj meghúzza. A lemezek most teljes erővel visszanyomnak, a csavar mégsem fordul ki újra.",
+        "page": "Itt metszetben látja a csavart, mellette pedig a menet egy fordulatát kiterítve. Tegye a lejtőt meredekebbé vagy simábbá, amíg a csavar már nem tart."
+      },
+      "view_scene": "Balra egy csavar két lemezben, jobbra a menet egy fordulata lejtővé kiterítve, rajta egy teher, és szaggatott vonal a legmeredekebb lejtőnek, amelyet a súrlódás még megtart",
+      "view_budget": "Három sáv: mire megy el a nyomaték meghúzáskor, mi tartja utána a csavart, és mi forgatja vissza",
+      "scene": {
+        "starts": "menetek: {{n}}",
+        "ramp": "Lejtő: {{deg}}°",
+        "friction": "A súrlódás eddig tart: {{deg}}°",
+        "round": "egyszer körbe: {{mm}} mm",
+        "lead": "magasság fordulatonként: {{mm}} mm"
+      },
+      "budget": {
+        "ramp": "lejtő",
+        "thread": "súrlódás a menetben",
+        "head": "súrlódás a fej alatt",
+        "tighten": "Meghúzás: {{nm}} N·m",
+        "holds": "Ami tart: {{nm}} N·m",
+        "back": "Ami visszaforgat: {{nm}} N·m"
+      },
+      "play": {
+        "title": "Megtart?",
+        "hint": "Mozgassa a „Menetek” csúszkát, és futtassa a fejet golyókon.",
+        "size": "Méret",
+        "head": "A fej alatt",
+        "head_rubs": "súrlódás",
+        "head_rolls": "golyóscsapágy",
+        "joint": "A lemezek",
+        "joint_still": "nyugszanak",
+        "joint_slides": "csúsznak",
+        "caption": "Narancssárga a lejtő, kék szaggatott a legmeredekebb, amelyet a menetben a súrlódás megtart. A lejtő minden méretnél egyforma hosszúra van rajzolva, a szöge valódi. Hogy a csavar mennyire fordul vissza, azt az oldal nem számítja ki.",
+        "torque_nm": "Az ujjak nyomatéka",
+        "torque_nm_hint": "Erő szorozva az erőkarral meghúzáskor. Kis csavarhúzóval az ujjaik között 60 fogorvos átlagosan 0,34 N·m-t ért el.",
+        "starts": "Menetek",
+        "starts_hint": "Ennyi menet fut egymás mellett a csavar körül. Minden további meredekebbé teszi a lejtőt. A közönséges csavarnak egy menete van.",
+        "friction": "Súrlódási tényező",
+        "friction_hint": "A menetben és a fej alatt. A 0 azt jelentené, hogy egyáltalán nincs súrlódás; a 0,15 szokásos érték a csavarok számításában.",
+        "clamp_tile": "szorítóerő",
+        "kg_tile": "olyan nehéz, mint",
+        "loosen_tile": "nyomaték a lazításhoz",
+        "loosen_none": "Magától visszafordul.",
+        "ramp_tile": "a lejtő szöge",
+        "share_tile": "a lejtőn felfelé jutó rész",
+        "least_tile": "a menet egyedül ettől a súrlódástól tart",
+        "status": {
+          "holds": "A csavar tart. {{newton}} N erővel nyom, mint egy {{kg}} kg-os súly. A lazításhoz {{nm}} N·m kell.",
+          "head": "A menet egyedül nem tartana: a lejtő {{ramp}}°-os, a súrlódás ott csak {{rough}}°-ig tart. A fej alatti súrlódás mégis megtartja a csavart. A lazításhoz {{nm}} N·m kell.",
+          "even": "Épp a határon: ami tart és ami visszaforgat, majdnem egyforma.",
+          "turns": "A csavar magától visszafordul. A lejtő {{ramp}}°-os, a menetben a súrlódás csak {{rough}}°-ig tart. {{nm}} N·m hiányzik.",
+          "slides": "A csavar {{newton}} N erővel nyomott. Most a lemezek ide-oda csúsznak, a súrlódás már nem tartja, és a lejtő {{nm}} N·m nyomatékkal visszaforgatja."
+        }
+      },
+      "model": {
+        "intro": "Vágja fel gondolatban a menet egy fordulatát, és terítse ki. Lejtő lesz belőle: olyan hosszú, mint egyszer körbe a csavaron, és olyan magas, amennyit a csavar egy fordulat alatt halad. A kezdeti M6-os csavarnál 16,8 mm-en 1 mm-t emelkedik, ez 3,4°.",
+        "slope": "Milyen meredek a lejtő: a fordulatonkénti út osztva a menet közepén mért kerülettel.",
+        "tighten": "A meghúzás nyomatéka. Az első rész felfelé tolja a terhet a lejtőn, a súrlódás ellenében. A második a fejet forgatja, amely a lemezen súrlódik.",
+        "head": "Az átmérő 0,625-szöröse a fej alatti súrlódás erőkarja: olyan gyűrűvel számolnak, amely átlagosan 1,25-ször olyan széles, mint a csavar.",
+        "loosen": "A lazítás nyomatéka. Most lefelé megy a lejtőn, és a súrlódás a másik irányban fékez. Ha az eredmény nullánál kisebb, a csavar magától visszafordul.",
+        "lower": "Ezért könnyebb a lazítás, mint a meghúzás: meghúzáskor a lejtő és a súrlódás ellen dolgozunk, lazításkor a lejtő segít. Itt 28 %-kal kevesebb kell. Egy doktori értekezés 15–20 %-ot nevez tipikusnak; minél nagyobb a súrlódás, annál kisebb a különbség.",
+        "link_avalanche": "Egy lejtő, amely bizonyos szögig megtart:",
+        "link_capstan": "Még egy segítő, merő súrlódásból:"
+      },
+      "computed": {
+        "how": "Az oldal képletekkel számol, időlépések nélkül. A nyomatékból következik a szorítóerő, abból a lazítás nyomatéka. A menetben és a fej alatt ugyanaz a súrlódási tényező érvényes.",
+        "flank": "A legmeredekebb szög, amelyet a menetben a súrlódás megtart. A menet oldalai 30°-kal dőlnek, ezért erősebben nyomódnak egymáshoz, mint amennyire a csavar húz. Ettől a súrlódás kissé hatásosabb.",
+        "middle": "A menet középátmérője, ahogyan a metrikus menetek ISO-szabványa megadja.",
+        "sources": "A nyomaték képlete a NASA csavarokról szóló, 1990-es kézikönyvében áll. A menetemelkedések a metrikus normálmenetéi. Több menet ezekkel az emelkedésekkel itt csak eszköz arra, hogy a lejtő meredekebb legyen. A valóságban a súrlódás erősen változik: a kézikönyv 0,04 és 1,10 közötti tényezőket ad meg, anyagtól és kenéstől függően. Egy valódi csavar szorítóerejét ezért a nyomatékból csak hozzávetőleg lehet tudni.",
+        "left_out": "Kimaradt: hogy a tapadási súrlódás többnyire nagyobb a csúszásinál, mennyire enged a csavar és a lemez, és hogy a menet kibírja-e az erőt. Csúszó lemezeknél az oldal nullára teszi a súrlódást. Egy vizsgálat legfeljebb 0,02-t ad meg; a lejtő még így is visszaforgat egy egymenetű csavart, de csak éppen."
+      },
+      "sweet": {
+        "answer": "A csavar azért marad szorosan, mert a lejtője lankásabb annál, amit a súrlódás még megtart. A lemezek ugyan nyomják a lejtőt, de a teher nem csúszik le, ahogy egy láda is ott marad egy enyhén ferde deszkán. Az erősebb nyomás ezen nem változtat, mert az erővel a súrlódás is nő.",
+        "condition": "A menet egyedül addig tart, amíg a lejtő kevésbé meredek a súrlódási szögnél. Ezt önzárásnak nevezik.",
+        "price": "A súrlódásnak ára van. A kezdeti csavarnál a nyomatéknak csak 13 %-a jut fel a lejtőn, 87 %-át elnyeli a súrlódás. Nélküle ugyanazok az ujjak 294 N helyett 2199 N erővel nyomnának. De amint elengednék, a csavar visszafordulna.",
+        "caption": "Az Ön csavarja. Minden sáv azonos léptékű. Ha a középső hosszabb az alsónál, a csavar tart.",
+        "steep": "Több menettel meredekebb a lejtő. Ha a fej golyókon fut, egy M6-os csavar 0,15-os súrlódási tényezővel két menettel még tart, hárommal már nem. Ha a fej súrlódik, ebben a modellben még hat is tart.",
+        "shake": "Akkor miért lazulnak meg mégis a csavarok? A legnagyobb veszély az, ha a lemezek a csavarra keresztben ide-oda csúsznak. Ezt Gerhard Junker mutatta meg 1969-ben. Ami egy irányban már csúszik, azt bármely másik irányba is könnyű eltolni. A súrlódás ekkor már nem tart a forgás ellen, és a lejtőnek szabad az útja.",
+        "back": "Ennyire forgat vissza a lejtő egyedül. A finomabb menet fordulatonként kevesebbet halad, ezért gyengébben fordul vissza.",
+        "link_phonebooks": "Két könyv, amelyet csak a súrlódás tart össze:"
+      },
+      "symbols": {
+        "phi": "a lejtő szöge",
+        "rho": "súrlódási szög, a legmeredekebb lejtő, amelyet a menetben a súrlódás megtart",
+        "l": "a csavar útja fordulatonként: menetemelkedés szorozva a menetek számával",
+        "d2": "a menet középátmérője",
+        "d": "a csavar átmérője",
+        "F": "szorítóerő",
+        "mu": "súrlódási tényező",
+        "T": "a meghúzás nyomatéka",
+        "Tback": "a lazítás nyomatéka",
+        "P": "menetemelkedés, a távolság egyik menettől a következőig",
+        "TR": "nyomaték, amellyel a lejtő visszaforgat"
+      }
+    },
+    "checks": {
+      "cases": {
+        "screwthread": {
+          "slope": {
+            "title": "Az M8-as menet körülbelül 3°-kal emelkedik",
+            "setting": "M8, egy menet.",
+            "reads": "„a lejtő szöge”.",
+            "why": "A kiterített menetet egy csavarokról szóló doktori értekezéssel ellenőrzi. Az egész fokot ad meg, az oldal 3,17°-ot számol; innen az eltérés."
+          },
+          "smooth": {
+            "title": "Súrlódás nélkül a csavar 2199 N erővel nyom",
+            "setting": "M6, egy menet, súrlódás 0, 0,35 N·m.",
+            "reads": "„szorítóerő”.",
+            "why": "Magát a lejtőt ellenőrzi: súrlódás nélkül az ujjak minden munkájának a szorítóerőbe kell mennie."
+          },
+          "rule": {
+            "title": "1 N·m egy M8-ason körülbelül 625 N-t ad",
+            "setting": "M8, egy menet, súrlódás 0,15, 1 N·m.",
+            "reads": "„szorítóerő”.",
+            "why": "Az egész képletet a 0,20-os tényezőjű ökölszabállyal ellenőrzi. A szabály minden méretre kerekíti; itt 0,197. A NASA kézikönyve óva int a vak használatától."
+          },
+          "tenth": {
+            "title": "A fáradság tizede marad meg",
+            "setting": "M8, egy menet, súrlódás 0,20.",
+            "reads": "„a lejtőn felfelé jutó rész”.",
+            "why": "A nyomaték megoszlását ellenőrzi. A forrás csavarokra általában 10 %-ot ad meg; itt 9,7 %."
+          },
+          "three": {
+            "title": "Három menethez 0,155-os súrlódás kell",
+            "setting": "M6, három menet, a fej golyókon.",
+            "reads": "„a menet egyedül ettől a súrlódástól tart”.",
+            "why": "Az önzárás határát ellenőrzi.",
+            "step": "A menet akkor tart, ha a súrlódási szög nagyobb a lejtő szögénél. A lejtő 16,81-en 3-at emelkedik; a dőlt oldalak miatt cos 30° is szorozza. Ez 0,1546."
+          },
+          "loosen": {
+            "title": "A lazításhoz 0,254 N·m kell",
+            "setting": "M6, egy menet, súrlódás 0,15, 0,35 N·m.",
+            "reads": "„nyomaték a lazításhoz”.",
+            "why": "A visszautat ellenőrzi, lefelé a lejtőn.",
+            "step": "A kézikönyv képletében lazításkor a lejtő előjelet vált, a súrlódás továbbra is a mozgás ellen hat. 0,35 N·m-ből 293,7 N következik, abból pedig 0,2537 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "screwthread_l": "a csavar útja fordulatonként: menetemelkedés szorozva a menetek számával",
+        "screwthread_d2": "a menet középátmérője",
+        "screwthread_T": "a meghúzás nyomatéka",
+        "screwthread_F": "szorítóerő",
+        "screwthread_d": "a csavar átmérője",
+        "screwthread_phi": "a lejtő szöge",
+        "screwthread_mu": "súrlódási tényező",
+        "screwthread_Tback": "a lazítás nyomatéka",
+        "screwthread_rho": "súrlódási szög, a legmeredekebb lejtő, amelyet a menetben a súrlódás megtart",
+        "screwthread_eta": "a nyomatéknak a lejtőn felfelé jutó része",
+        "screwthread_mustar": "a legkisebb súrlódási tényező, amellyel a menet egyedül tart"
+      }
+    }
+  }
+}

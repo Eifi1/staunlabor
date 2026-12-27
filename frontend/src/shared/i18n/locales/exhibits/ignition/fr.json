@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "ignition": {
+      "at": {
+        "coil": "Dans un moteur à essence, une étincelle allume le mélange. Une bougie a besoin pour cela, en général, de 12 000 à 25 000 volts, mais la batterie de la voiture n’en a que 12. Entre les deux se trouve la bobine d’allumage : deux enroulements de fil sur un même noyau de fer.",
+        "page": "Ici, vous fermez le circuit, laissez croître le courant dans la bobine et l’interrompez. À un écart à l’air libre, vous voyez si la tension suffit pour une étincelle.",
+        "model": "Le calcul prend les données d’une bobine d’allumage de Bosch, mais sans pertes. Une vraie bobine reste donc en dessous de ces tensions."
+      },
+      "view_scene": "Un circuit avec batterie, interrupteur et bobine d’allumage ; à droite, un écart entre deux boules",
+      "view_filling": "Le courant dans la bobine pendant que l’interrupteur est fermé",
+      "view_voltage": "La tension à l’écart dans les microsecondes qui suivent l’ouverture de l’interrupteur",
+      "view_break": "La tension la plus haute selon la durée de la coupure",
+      "scene": {
+        "battery": "Batterie",
+        "capacitor": "Condensateur",
+        "closed": "Interrupteur fermé",
+        "open": "Interrupteur ouvert",
+        "turns": "1 : {{v}} spires",
+        "spark": "étincelle à {{v}}",
+        "most": "au plus {{v}}",
+        "caption": "À gauche, le courant de la batterie passe par l’interrupteur ; la couleur dans le fer suggère le champ magnétique. À droite figure la tension à l’écart. Le remplissage est très ralenti, l’ouverture bien plus encore."
+      },
+      "chart": {
+        "amps": "Courant dans la bobine, en ampères",
+        "ms": "Millisecondes depuis la fermeture",
+        "filling_caption": "Ainsi croît le courant. Au point, l’interrupteur s’ouvre ; en tirets, la suite sans ouverture.",
+        "kv": "Tension à l’écart, en kilovolts",
+        "us": "Microsecondes depuis l’ouverture",
+        "needs": "{{mm}} mm demandent {{v}}",
+        "voltage_caption": "Si la tension atteint la ligne en tirets, l’étincelle jaillit et la tension s’effondre. En pointillé, son cours sans étincelle.",
+        "peak_kv": "Tension la plus haute, en kilovolts",
+        "break": "Durée de la coupure"
+      },
+      "play": {
+        "title": "Interrompre le courant",
+        "hint": "Coupez plus lentement : à partir de quand n’y a-t-il plus d’étincelle ? Changez ensuite les spires.",
+        "break": "Durée de la coupure",
+        "break_hint": "Le temps que met le courant de l’interrupteur à tomber à zéro. Si un arc brûle entre les contacts, c’est plus long ; le condensateur à côté aide à l’éviter.",
+        "closed": "Interrupteur fermé pendant",
+        "closed_hint": "Le temps de remplissage de la bobine. Un moteur à quatre temps, quatre cylindres et une seule bobine demande une étincelle toutes les 5 ms à 6000 tours par minute.",
+        "turns": "Spires à droite pour une spire à gauche",
+        "turns_hint": "La bobine de Bosch en a 80. À 1, rien n’élève la tension : seule la coupure agit.",
+        "gap": "Écart",
+        "gap_hint": "Calculé avec 3 kV par millimètre, comme entre des boules rondes dans l’air à pression normale. Entre des pointes, l’étincelle jaillit à moins.",
+        "amps": "Courant à l’ouverture",
+        "energy": "Énergie dans la bobine",
+        "primary": "Tension la plus haute, à gauche",
+        "peak": "Tension la plus haute, à droite",
+        "reach": "Écart le plus large",
+        "closing": "Tension à droite à la fermeture",
+        "status": {
+          "spark": "Après {{us}} µs, la tension atteint {{needed}}, ce que demande l’écart : l’étincelle jaillit. Sans étincelle, elle monterait à {{peak}}.",
+          "none": "La tension monte au plus à {{peak}}, l’écart demande {{needed}} : pas d’étincelle."
+        }
+      },
+      "model": {
+        "intro": "L’enroulement de gauche, le primaire, a peu de spires, épaisses. Le courant de la batterie y passe. Celui de droite, le secondaire, a beaucoup de spires fines et mène à l’écart. Tous deux entourent le même fer, donc le même champ magnétique.",
+        "filling": "Interrupteur fermé, le courant croît, vite d’abord, puis de plus en plus lentement, jusqu’à 3,9 A au plus. Le champ magnétique emmagasine de l’énergie : après 4 ms, il y a 2,8 A et 38 mJ.",
+        "law": "Une bobine s’oppose à tout changement de son courant. Plus il change vite, plus la tension de la bobine est grande. À la coupure, cette tension naît donc sans la batterie.",
+        "most": "Elle ne monte pas sans fin. Interrupteur ouvert, le courant de la bobine va dans le condensateur et le charge. La tension est la plus haute quand toute l’énergie y est arrivée : ici 333 V, 28 fois la tension de la batterie.",
+        "turns": "Chaque spire reçoit la même tension. 80 fois plus de spires en ont donc 80 fois plus : 26,7 kV. Le côté droit a lui aussi une petite capacité, 72 pF avec la bougie et le câble. Vue de gauche, elle compte avec le carré du nombre de spires.",
+        "gap": "À l’air libre, une étincelle entre des boules rondes demande environ 3 kV par millimètre. L’écart de 6 mm exige donc 18 kV. Entre des pointes, il en faut moins, car le champ électrique s’y concentre. Dans le cylindre, le mélange est comprimé et le même écart demande davantage.",
+        "real": "Le modèle n’est pas si loin : pour des bobines d’allumage sous 12 V, Wikipédia donne 15 000 à 30 000 V. Une bobine de course de Bosch, la P65, donne d’après sa fiche technique 24,3 kV à 5 A et 33,2 kV à 7 A.",
+        "left_out": "Sont laissés de côté les pertes dans le fer et le fil pendant la coupure, le champ qui ne traverse pas les deux enroulements, la saturation du fer et ce que fait l’étincelle une fois allumée. L’arc à l’interrupteur n’est représenté que par la durée de la coupure."
+      },
+      "computed": {
+        "closed": "Il existe des formules toutes faites pour tout, et chaque position des curseurs est recalculée. On suppose que le courant de l’interrupteur tombe à zéro régulièrement. Ce qu’il ne laisse plus passer charge la capacité.",
+        "swing": "Jusqu’à la fin de la coupure vaut la première ligne, ensuite la seconde. Bobine et capacité forment un circuit oscillant ; seule sa première oscillation est montrée. La tension à l’écart est n fois plus grande.",
+        "numbers": "La bobine est la « K12V » de Bosch : 9,7 mH, 3,1 Ω, 80 spires pour une et 22 pF. S’y ajoutent un condensateur de 0,22 µF et 50 pF pour la bougie et le câble. Nous avons choisi nous-mêmes le début avec 4 ms, 10 µs et 6 mm, et le fait que d’autres nombres de spires ne changent pas la capacité de l’enroulement."
+      },
+      "sweet": {
+        "answer": "En deux étapes. D’abord, la bobine recueille l’énergie de la batterie pendant quelques millisecondes. Puis le courant est interrompu. Comme il ne peut pas s’arrêter d’un coup dans la bobine, il continue de pousser, et dans le modèle les 12 V deviennent 333 V. Le second enroulement, avec 80 fois plus de spires, en fait 26,7 kV.",
+        "speed": "Il faut que ce soit rapide. Si la coupure dure une milliseconde au lieu de 10 µs, il reste 4,3 kV, de quoi franchir seulement 1,4 mm entre les boules. L’écart de 6 mm reste sans étincelle à partir de 240 µs.",
+        "caption": "La bobine du début, coupée plus ou moins vite. À gauche, la courbe est plate : aller encore plus vite n’aide plus.",
+        "energy": "Il n’y a pas plus d’énergie pour autant. Les 38 mJ viennent de la batterie ; ils sont seulement rendus en bien moins de temps. C’est pourquoi davantage de spires aide aussi de moins en moins : 200 au lieu de 80 donnent 31,2 au lieu de 26,7 kV.",
+        "closing": "Dans le modèle, aucune étincelle ne jaillit à la fermeture. L’enroulement de gauche n’a alors que les 12 V de la batterie, et à droite il y a au plus 960 V. Les vraies bobines ont parfois une diode ou un second écart, pour que même cette petite tension n’allume pas le mélange trop tôt.",
+        "transformer": "Comment deux bobines transforment une tension :",
+        "spark": "Quand une étincelle jaillit :",
+        "piezo": "Une étincelle sans aucune batterie :"
+      },
+      "symbols": {
+        "I": "courant dans l’enroulement primaire",
+        "Ib": "courant à l’ouverture de l’interrupteur",
+        "t": "temps depuis la fermeture",
+        "tb": "temps depuis l’ouverture",
+        "U": "tension de la batterie, 12 V",
+        "R": "résistance de l’enroulement primaire",
+        "L": "inductance de l’enroulement primaire : à quel point il s’oppose aux changements du courant",
+        "E": "énergie dans le champ magnétique",
+        "v": "tension aux bornes de l’enroulement primaire",
+        "dI": "changement du courant",
+        "dt": "temps pendant lequel il change",
+        "C": "capacité totale, vue de l’enroulement primaire",
+        "vmax": "tension la plus haute au primaire lors d’une coupure rapide",
+        "U2": "tension aux bornes de l’enroulement secondaire",
+        "n": "spires du secondaire pour une spire du primaire",
+        "C1": "capacité du condensateur à l’interrupteur",
+        "C2": "capacité de l’enroulement secondaire avec bougie et câble",
+        "UF": "tension à laquelle l’étincelle jaillit",
+        "d": "largeur de l’écart",
+        "T": "durée de la coupure",
+        "omega": "rythme de l’oscillation de la bobine et de la capacité"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ignition": {
+          "turns": {
+            "title": "9,7 mH deviennent 62 H",
+            "setting": "La bobine du début.",
+            "reads": "L’inductance va avec le carré du nombre de spires.",
+            "why": "Vérifie les données de la bobine : le tableau donne 62 H pour le second enroulement, le modèle trouve 62,1 H."
+          },
+          "range": {
+            "title": "26,7 kV à partir de 12 V",
+            "setting": "Le début de la page : 4 ms de remplissage, coupure en 10 µs.",
+            "reads": "Le courant, fois la racine de l’inductance sur la capacité, fois les spires.",
+            "why": "Vérifie le résultat avec la plage de Wikipédia, 15 000 à 30 000 V. La comparaison se fait avec le milieu, toute la plage est admise."
+          },
+          "dwell": {
+            "title": "Une bobine de course se remplit",
+            "setting": "La bobine P65 de Bosch, avec 0,57 Ω sous 12 V. La page reste comme au début.",
+            "reads": "Le courant croît comme sur la page, avec d’autres valeurs.",
+            "why": "Vérifie la croissance du courant. La fiche technique ne donne pas l’inductance ; de 5 A après 2,36 ms on tire 5,0 mH. Le modèle donne alors 6,3 A après 3,1 ms, la fiche 6. Celle-ci inclut aussi le transistor qui commute."
+          },
+          "ampere": {
+            "title": "Plus de courant, plus de tension",
+            "setting": "La bobine P65 de Bosch à 5 et à 7 A. La page reste comme au début.",
+            "reads": "La tension croît avec le courant.",
+            "why": "Vérifie que 1,4 fois plus de courant donne 1,4 fois plus de tension. De 24,3 kV à 5 A, le modèle tire 34,0 kV à 7 A ; la fiche technique donne 33,2."
+          },
+          "energy": {
+            "title": "Toute l’énergie dans le condensateur",
+            "setting": "La coupure la plus rapide possible, en 1 µs.",
+            "reads": "L’énergie de la bobine devient celle de la capacité.",
+            "why": "Vérifie la limite que même la coupure la plus rapide ne dépasse pas.",
+            "step": "De ½CU² = ½LI² on tire U = I√(L/C). Avec 2,793 A, 9,7 mH et 0,22 µF + 80² · 72 pF = 0,6808 µF, cela fait 333,4 V, donc 26,67 kV en multipliant par 80. Comme 1 µs n’est pas zéro, il manque quelques millionièmes."
+          },
+          "slope": {
+            "title": "Une coupure lente : 433 V",
+            "setting": "La coupure la plus lente possible, en 10 ms.",
+            "reads": "Deux fois les spires, fois l’inductance, fois le courant, divisé par la durée.",
+            "why": "Vérifie la loi de la bobine : la tension est l’inductance fois le changement du courant par unité de temps.",
+            "step": "9,7 mH · 2,793 A/10 ms font 2,71 V, fois 80 donne 217 V. La tension oscille autour de cette valeur en partant de zéro, son sommet est donc au double : 433 V."
+          }
+        }
+      },
+      "symbols": {
+        "ignition_L2": "inductance de l’enroulement secondaire",
+        "ignition_U2": "tension aux bornes de l’enroulement secondaire",
+        "ignition_n": "spires du secondaire pour une spire du primaire",
+        "ignition_L": "inductance de l’enroulement primaire : à quel point il s’oppose aux changements du courant",
+        "ignition_I": "courant à l’ouverture de l’interrupteur",
+        "ignition_C": "capacité totale, vue de l’enroulement primaire",
+        "ignition_U": "tension de la batterie, 12 V",
+        "ignition_R": "résistance de l’enroulement primaire",
+        "ignition_t": "temps depuis la fermeture",
+        "ignition_T": "durée de la coupure"
+      }
+    }
+  }
+}

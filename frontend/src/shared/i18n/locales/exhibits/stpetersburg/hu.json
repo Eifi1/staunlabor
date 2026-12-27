@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "stpetersburg": {
+      "at": {
+        "game": "A kasszában 2 frank van. Ön feldob egy érmét. Írásnál a kassza megduplázódik, és újra dob. Fejnél a játéknak vége, és a kassza az Öné.",
+        "question": "Minden játékért tétet fizet. Előbb gondolja végig: mennyit érne Önnek egy játék? Itt csak számolunk a pénzzel, nem valódi."
+      },
+      "view": {
+        "game": "Az utolsó játék dobásai, alatta az eddigi játékok átlagos kifizetése",
+        "number": "{{game}}. játék",
+        "paid": "Kifizetés: {{paid}} frank",
+        "mean": "Frank játékonként, az eddigi játékok átlaga",
+        "games": "lejátszott játékok",
+        "steps": "Mennyivel járulnak hozzá az átlaghoz az egy-, két-, három- és többdobásos játékok",
+        "share": "Hozzájárulás az átlaghoz, frank játékonként",
+        "tosses": "dobások a játékban",
+        "worth": "Egy játék értéke a bank pénze és a saját vagyon szerint",
+        "francs": "Frank játékonként",
+        "money": "frank a bankban vagy saját vagyon"
+      },
+      "legend": {
+        "mean": "átlagos kifizetés",
+        "rule": "Feller ökölszabálya",
+        "stake": "az Ön tétje"
+      },
+      "play": {
+        "title": "Tétet mondani és játszani",
+        "hint": "Állítsa be a tétjét. Aztán játsszon néhány játékot egyenként, majd futtasson le sokat, akár bő egymilliót.",
+        "one": "Egy játék",
+        "other": "Más dobások",
+        "caption": "Fent az utolsó játék: a karikák írást, a teli érme fejet jelent. Lent a tengely minden jele százszor annyi játékot jelent.",
+        "stake": "Az Ön tétje játékonként",
+        "francs": "frank",
+        "games": "Lejátszott játékok",
+        "status": {
+          "running": "Futnak a játékok.",
+          "won": "A(z) {{games}}. játék után: átlagosan {{mean}} frank játékonként. {{stake}} frank tétnél Ön {{balance}} frank nyereségben van.",
+          "lost": "A(z) {{games}}. játék után: átlagosan {{mean}} frank játékonként. {{stake}} frank tétnél Ön {{balance}} frank veszteségben van.",
+          "even": "A(z) {{games}}. játék után: átlagosan {{mean}} frank játékonként. {{stake}} frank tétnél Ön sem nyereségben, sem veszteségben nincs."
+        }
+      },
+      "figures": {
+        "mean": "Frank játékonként, átlagosan",
+        "largest": "Legnagyobb kifizetés",
+        "balance": "Nyereség az összes tét után",
+        "covers": "Esély, hogy egy játék fedezi a tétet"
+      },
+      "worth": {
+        "title": "Ami a végtelenből megmarad",
+        "hint": "Egyetlen banknak sincs végtelen pénze, és akinek már sok van, annak egy frank kevesebbet jelent. Bármelyik önmagában is kicsivé teszi a játék értékét.",
+        "caption": "A tengely minden jele ezerszer annyi pénzt jelent. A két vonal szinte egybeesik.",
+        "by_bank": "átlag, ha a banknak ennyi pénze van",
+        "by_wealth": "ár Bernoulli szerint, ha valakinek ennyije van",
+        "says_bank": "Ezzel a bankkal egy játék átlagosan {{value}} frankot fizet.",
+        "says_wealth": "Ezzel a vagyonnal egy játék Bernoulli szerint {{value}} frankig éri meg.",
+        "bank": "A bank pénze",
+        "wealth": "Az Ön vagyona",
+        "francs": "frank"
+      },
+      "sweet": {
+        "answer": "Egyetlen helyes ár nincs. De az átlag itt félrevezet: a játékok fele csak 2 frankot fizet, és 16-ból csak egy fedez 20 frank tétet. Aki egyetlenegyszer játszik, szinte biztosan keveset kap.",
+        "caption": "Az Ön eddigi játékai: {{games}}. Az oszlopok azt mutatják, mennyivel járultak hozzá az átlaghoz a rövid és a hosszú játékok; az egydobásosak {{first}} frankkal. Szaggatva: az az egy frank, amellyel minden hossz hosszú távon hozzájárul.",
+        "why": "Minden további dobás fele olyan valószínű, de kétszer annyit fizet. Ezért minden hossz ugyanannyit ad: játékonként egy frankot. Végtelen sok hossz van, tehát az összegnek nincs vége.",
+        "rare": "Ezeket a frankokat azonban csak az látja, aki meg is éri a hosszú játékokat. Legalább 20 dobásos játék átlagosan bő 500 000 játékonként egyszer fordul elő. Addig a jobb oldali oszlopok hiányoznak.",
+        "many": "Ezért az átlag nő a játékok számával, de lassan: minden megduplázás körülbelül egy frankot ad hozzá. Feller ökölszabálya szerint 10 frank tét 1024 játéknál méltányos, 20 frank csak nagyjából egymilliónál."
+      },
+      "model": {
+        "intro": "Ebben a modellben az érme szabályos, és a játék addig tart, amíg fej nem jön ki. Ha az első dobás fej, 2 frank jár, ha a második, 4, ha a harmadik, 8, és így tovább.",
+        "endless": "Minden kifizetés szorozva a valószínűségével, mindez összeadva. Minden tag 1, és végtelen sok van belőlük. A várható érték minden számnál nagyobb.",
+        "feller": "Nagyjából ennyit fizet átlagosan N játék. William Feller megmutatta: minél több a játék, annál valószínűtlenebb, hogy a két oldal aránya messze legyen 1-től. Ez azonban nagyon lassan megy. Ezer játék többnyire kicsivel 10 frank fölötti átlagot ad, tízből nyolc sorozatban 9 és 27 közöttit. És még egymillió játék után is előfordulhat, hogy egyetlen nagy nyeremény messze az ökölszabály fölé emeli az átlagot.",
+        "bank": "Ha a banknak csak W frankja van, és legfeljebb mindenét kifizeti, az összeg megszakad. Egymillió frankkal ez 20,91 frank játékonként, egymilliárddal 30,86. Ha a banknak annyi pénze volna, amennyit 2020-ban az egész világ megtermelt, 83,8 billió dollár, akkor {{world}} volna.",
+        "utility": "Daniel Bernoulli nem a frankokat számolta, hanem azt, mit jelentenek valakinek: a kétszeres vagyon mindig ugyanannyit érjen, akár szegény valaki, akár gazdag. A logaritmus ezt teszi. Azt a c tétet keressük, amelynél a játék átlagosan éppen még megéri. Akinek 1000 frankja van, legfeljebb 10,95 frankot fizessen, akinek egymilliója, 20,87-et.",
+        "open": "A kérdés ezzel nincs lezárva. Karl Menger 1934-ben megmutatta: ha a kifizetések még gyorsabban nőnek, az ellentmondás Bernoulli mércéjével is visszatér.",
+        "people": "Az emberek még kevesebbet kínálnak. Egy 2009-ben közzétett kísérletben húsz ember ajánlatának mediánja egy valódi játékért {{bid}} dollár volt. Ott a kassza 1 dollárral indult. A kutatók azt gyanítják, hogy a középső játékhoz igazodunk, nem az átlaghoz.",
+        "history": "Nicolaus Bernoulli 1713-ban egy levélben vetette föl a feladatot, még dobókockával. Gabriel Cramer 1728-ban érmét csinált belőle. A nevét a szentpétervári akadémiáról kapta: annak folyóiratában írt róla 1738-ban Daniel Bernoulli. Az ő kasszája egy dukáttal indult, és úgy vélte, minden józan ember örömmel eladná az esélyét húsz dukátért.",
+        "buffon": "Buffon, a természettudós, 2048 játékot dobatott le egy gyerekkel. Az ő kasszája egy écuvel, egy ezüstpénzzel indult. A játékok átlagosan {{mean}} écut fizettek. Ha az első kasszában 2 frank volna, ez 9,8 frank lenne.",
+        "ruin_link": "Mi történik, ha játék közben elfogy a pénz:",
+        "runs_link": "Hányszor jön ki egymás után az érme ugyanazon oldala:"
+      },
+      "buffon": {
+        "table": "Buffon 2048 játéka a kifizetésük szerint",
+        "paid": "Écu",
+        "counted": "megszámolva",
+        "expected": "átlagosan várható",
+        "more": "több"
+      },
+      "computed": {
+        "system": "Itt nincs differenciálegyenlet, csak véletlen. Egy rögzített kezdőértékű véletlenszám-generátor minden játékhoz 32 nullából és egyesből álló számot ad. A nulla írást, az egyes fejet jelent.",
+        "draw": "Az első egyes n dobás után véget vet a játéknak. Ha mind a 32 jegy nulla, a 33. dobás fejnek számít. Ez bő négymilliárd játékonként egyszer fordul elő.",
+        "price": "A Bernoulli szerinti tétet felezéssel találjuk meg: azt a tartományt, ahol lennie kell, ötvenszer megfelezzük. A végtelen összegből ehhez 60 tag elég.",
+        "left_out": "Kimaradt: a hosszú játékok ideje, a nem fizető bank, a kölcsönpénz és más szabályok, amelyek szerint dönteni lehet. A Bernoulli szerinti ár határtalan bankkal számol."
+      },
+      "symbols": {
+        "n": "a dobások száma egy játékban",
+        "E": "a kifizetés várható értéke, frankban",
+        "mean": "átlagos kifizetés játékonként, frankban",
+        "N": "a lejátszott játékok száma",
+        "EW": "várható érték véges bankkal, frankban",
+        "W": "a bank pénze, frankban",
+        "L": "azoknak a kasszáknak a száma, amelyeket a bank egészben ki tud fizetni",
+        "w": "saját vagyon a játék előtt, frankban",
+        "c": "a legnagyobb tét, amely még megéri, frankban",
+        "x": "kifizetés, frankban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stpetersburg": {
+          "thousand": {
+            "title": "Akinek 1000 frankja van, legfeljebb 10,95-öt fizet",
+            "setting": "Saját vagyon: 1000 frank.",
+            "reads": "Az a tét, amelynél a vagyon logaritmusa átlagosan változatlan marad.",
+            "why": "A Bernoulli szerinti árat egy közzétett értékkel ellenőrzi. Ha c = 10,95, az összeg szinte pontosan nulla."
+          },
+          "million": {
+            "title": "Akinek egymilliója van, legfeljebb 20,88-at fizet",
+            "setting": "Saját vagyon: egymillió frank.",
+            "reads": "Ezerszer annyi vagyon csak mintegy 10 frankkal teszi értékesebbé a játékot.",
+            "why": "Ugyanezt az árat ellenőrzi nagy vagyonnál. A forrás 20,88-at ír, az oldal 20,874-et kap. A megengedett eltérés 0,05 %."
+          },
+          "bank": {
+            "title": "Egy 2048 frankos bank átlagosan 12-t fizet",
+            "setting": "A bank pénze: 2048 frank.",
+            "reads": "Tizenegy kassza, egyenként egy frank hozzájárulással, a maradékra pedig az egész bank.",
+            "why": "A véges bankos játékot ellenőrzi. A forrásban a kassza 1 dollárral indul és 1024-nél ér véget, az átlag 6 dollár. Itt minden kétszer akkora. Kézzel: 11 + 2048/2048 = 12.",
+            "step": "Minden kassza 2-től 2048 frankig egy frankot ad, tehát L = 11. Olyan játék, amely tizenegy dobás után is tart, 2048 játékonként egyszer fordul elő, és az egész bankot megkapja."
+          },
+          "covered": {
+            "title": "A játékok negyede fedezi az 5 frank tétet",
+            "setting": "Tét: 5 frank.",
+            "reads": "Minden játék, kivéve azokat, amelyek 2 vagy 4 frankot fizetnek.",
+            "why": "Azt az esélyt ellenőrzi, hogy egy játék fedezi a tétjét. A játékok háromnegyede legfeljebb 4 frankot fizet, a többi 8-at vagy többet."
+          },
+          "first": {
+            "title": "A legrövidebb játékok egy frankot hoznak",
+            "setting": "4096 játék, az oldal kezdő dobásaival.",
+            "reads": "Amennyivel az egydobásos játékok hozzájárulnak az átlaghoz.",
+            "why": "A kisorsolt játékokat ellenőrzi. A felének csak 2 frankot kellene fizetnie, vagyis játékonként egy frankot adnia. 4096 játéknál ez 1,6 %-ot ingadozik. A háromszorosa megengedett."
+          },
+          "buffon": {
+            "title": "Buffon játékai átlagosan 4,9 écut fizettek",
+            "setting": "2048 játék, annyi, mint Buffonnál, de saját dobásokkal. Ezek átlaga más, mert minden sorozat másképp alakul. A 4,9 Buffon játékainak táblázatából származik.",
+            "reads": "Az összes megszámolt kifizetés, osztva a játékok számával.",
+            "why": "Buffon átlagát a Poisson által közölt egyes számokkal ellenőrzi. Kézzel: 10 057/2048 = 4,91."
+          }
+        }
+      },
+      "symbols": {
+        "stpetersburg_w": "saját vagyon, frankban",
+        "stpetersburg_c": "a legnagyobb tét, frankban",
+        "stpetersburg_n": "a dobások száma egy játékban",
+        "stpetersburg_E": "átlagos kifizetés ezzel a bankkal, frankban",
+        "stpetersburg_L": "azoknak a kasszáknak a száma, amelyeket a bank egészben ki tud fizetni",
+        "stpetersburg_W": "a bank pénze, frankban",
+        "stpetersburg_P": "annak esélye, hogy egy játék legalább 5 frankot fizet",
+        "stpetersburg_e1": "az egydobásos játékok hozzájárulása, frank játékonként",
+        "stpetersburg_mean": "átlagos kifizetés, écuben",
+        "stpetersburg_a": "az n dobásos játékok száma"
+      }
+    }
+  }
+}

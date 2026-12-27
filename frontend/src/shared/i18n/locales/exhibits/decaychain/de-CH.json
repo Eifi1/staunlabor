@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "decaychain": {
+      "at": {
+        "stone": "Ein Atom Uran-238 zerfällt und ist danach ein anderes Atom. Auch das zerfällt, und das nächste wieder. Nach vierzehn Zerfällen ist es Blei, und dabei bleibt es.",
+        "page": "Hier beginnen Sie mit einer reinen Probe, zum Beispiel lauter Uran-238, und lassen sie altern, von zehn Sekunden bis zu zehn Milliarden Jahren. Sie sehen, wie oft jede Station der Kette zerfällt und wie viele Atome dort gerade sind."
+      },
+      "view_chain": "Die vierzehn Stationen der Kette und das Blei untereinander: Halbwertszeit, ein Balken für die Zerfälle, ein Balken für die Atome",
+      "view_course": "Verlauf über die Zeit: wie oft jede Station zerfällt, mit einem Strich beim Alter der Probe",
+      "view_gram": "Vierzehn Balken: wie viele Atome jeder Station zu einem Gramm altem Uran gehören, in Zehnerschritten",
+      "units": {
+        "days": "Tage",
+        "years": "Jahre",
+        "myr": "Mio. Jahre",
+        "gyr": "Mrd. Jahre",
+        "gyr_short": "Mrd. Jahre"
+      },
+      "axis": {
+        "minute": "1 min",
+        "hour": "1 h",
+        "day": "1 Tag",
+        "year": "1 Jahr",
+        "kyr": "1000 J.",
+        "myr": "1 Mio. J.",
+        "gyr": "1 Mrd. J."
+      },
+      "chart": {
+        "half_life": "Halbwertszeit",
+        "ticks": "Zerfälle",
+        "atoms": "Atome",
+        "lasts": "bleibt"
+      },
+      "play": {
+        "title": "Lassen Sie eine Probe altern",
+        "hint": "Lassen Sie die Zeit laufen und schauen Sie, wie eine Station nach der anderen aufholt. Beginnen Sie dann mit Radon-222: Was geschieht in den ersten Stunden?",
+        "beginning": "Die reine Probe besteht aus",
+        "age": "Alter der Probe",
+        "age_hint": "Der Regler läuft in Zehnerschritten. Beim Abspielen wird die Probe jede Sekunde zehnmal so alt.",
+        "caption": "Ein voller Balken links heisst: Diese Station zerfällt so oft wie die reine Probe am Anfang. Rechts stehen die Atome in Zehnerschritten, von einem auf 10²² Atome am Anfang bis zu allen. α und β sind zwei Arten von Zerfall. Blass: Stationen vor der reinen Probe.",
+        "course_caption": "Wie oft jede Station zerfällt, gemessen am Anfang. Dick: die reine Probe. Ein Name steht dort, wo eine Station die halbe Höhe erreicht. Manche Linien liegen übereinander, dann fehlt ein Name; andere bleiben zu tief, um sichtbar zu sein.",
+        "left": "{{name}} noch da",
+        "lead": "Schon Blei-206",
+        "total": "Alle Zerfälle, gemessen am Anfang",
+        "status": {
+          "age": "Alter der Probe: {{time}}.",
+          "gone": "{{name}} ist fast ganz verschwunden.",
+          "lead": "Praktisch alles ist Blei-206.",
+          "most": "Das meiste ist jetzt {{most}}.",
+          "untouched": "{{name}} ist noch praktisch vollständig da.",
+          "left": "Von {{name}} sind noch {{p}} % da.",
+          "all": "Im Takt, also auf 2 % genau gleich oft wie {{name}}, zerfallen alle {{n}} Folgestationen.",
+          "some": "Im Takt, also auf 2 % genau gleich oft wie {{name}}, zerfallen {{k}} von {{n}} Folgestationen."
+        }
+      },
+      "model": {
+        "kinds": "Zwei Arten von Zerfall kommen vor. Bei α stösst der Kern ein Paket aus zwei Protonen und zwei Neutronen aus. Bei β wird ein Neutron zu einem Proton, und ein Elektron fliegt davon. Die Zahl hinter dem Namen zählt Protonen und Neutronen zusammen; β lässt sie gleich.",
+        "sum": "Darum sind es vierzehn: Von 238 Teilchen auf 206 braucht es acht α. Die nehmen 16 Protonen mit. Damit aus den 92 des Urans die 82 des Bleis werden, müssen sechs β dazukommen.",
+        "chance": "Wann ein einzelnes Atom zerfällt, lässt sich nicht vorhersagen. Diese Seite rechnet mit sehr vielen Atomen, und dort zählt nur der Durchschnitt. Wie aus Zufall eine glatte Kurve wird, zeigt:",
+        "activity": "Wie oft eine Station zerfällt, hängt von zwei Dingen ab: wie viele Atome dort sind und wie kurz ihre Halbwertszeit ist. In einem Gramm reinem Uran-238 sind es rund 12 400 Zerfälle pro Sekunde.",
+        "change": "Jede Station bekommt, was die vorige verliert, und verliert, was bei ihr zerfällt.",
+        "uranium": "Reines Uran-238 bekommt schnell Gesellschaft: Nach gut vier Monaten sind die ersten zwei Folgestationen im Takt, und die Probe strahlt dreimal so oft wie am Anfang. Dann geht lange nichts mehr. Uran-234 und Thorium-230 brauchen Hunderttausende von Jahren. Erst nach 1.5 Millionen Jahren sind alle dreizehn im Takt.",
+        "radium": "Reines Radium-226 hat nach 22 Tagen fünf Folgestationen im Takt. Die letzten drei warten auf Blei-210 mit seinen 22 Jahren Halbwertszeit; alle acht sind es nach 110 Jahren.",
+        "gas": "Reines Radon-222 zerfällt nach fünf Stunden zusammen mit seinen Folgestationen fast fünfmal so oft wie am Anfang, obwohl nichts dazukam. Radon ist die einzige Station, die ein Gas ist. Was es im Haus tut, zeigt:"
+      },
+      "computed": {
+        "system": "Das Modell ist ein System aus fünfzehn Gleichungen, eine je Station und eine für das Blei. Harry Bateman fand 1910 eine Formel dafür.",
+        "doubling": "Die Tabelle P sagt, welcher Anteil der Atome in einer Zeit von einer Station zu einer anderen gelangt. Zweimal dieselbe Zeit hintereinander ist die doppelte Zeit. So führen rund siebzig Verdopplungen von einer Zehntelmillisekunde zu zehn Milliarden Jahren.",
+        "digits": "Batemans Formel selbst taugt hier schlecht zum Rechnen: Ganz am Anfang heben sich ihre Glieder fast auf, und es bleiben keine richtigen Ziffern übrig. Beim Verdoppeln wird nur addiert und malgenommen, nie abgezogen.",
+        "data": "Die Halbwertszeiten stammen aus der Sammlung NUBASE2020. Die Grenze von 2 % für «im Takt» ist unsere Wahl.",
+        "natural": "In der Natur beginnt kein Stein mit reinem Uran-238. Uran-234 ist auch Uran und kommt immer mit. Dann ist Thorium-230 die langsamste Station, und ein Bericht für die US-Umweltbehörde EPA nennt rund 500 000 Jahre bis zum Gleichgewicht, wenn nichts dazwischenkommt.",
+        "left_out": "Weggelassen: seltene Nebenwege, höchstens 0.16 % an einer Station; dass Wasser und entweichendes Radon Stationen forttragen, was in Erzen häufig vorkommt; und die Ketten von Uran-235 und Thorium-232, die bei anderem Blei enden."
+      },
+      "sweet": {
+        "answer": "Aus Uran wird Blei, aber nicht auf einen Schlag. Nach 4.46 Milliarden Jahren ist erst die Hälfte so weit. Unterwegs liegen dreizehn Stationen, und nach langer Zeit zerfallen sie alle gleich oft, ob ihre Halbwertszeit nun 245 500 Jahre beträgt oder 0.16 Millisekunden.",
+        "fills": "Das regelt sich von selbst. Eine Station füllt sich, solange sie mehr bekommt, als bei ihr zerfällt. Mehr Atome heisst mehr Zerfälle, bis so viel geht, wie kommt. Und was kommt, bestimmt das langsame Uran am Anfang.",
+        "balance": "Zerfallen alle gleich oft, dann verhalten sich die Mengen wie die Halbwertszeiten: Was lange hält, staut sich, was schnell zerfällt, ist fast nie da.",
+        "caption": "Atome je Station, die zu einem Gramm Uran-238 gehören, wenn alle im Takt sind. Die Balken gehen in Zehnerschritten; jede dieser Stationen zerfällt rund 12 400-mal pro Sekunde.",
+        "few": "Vom Polonium-214 sind im Gramm Uran im Mittel nur drei Atome da. Trotzdem zerfallen davon so viele pro Sekunde wie vom Uran selbst, weil ständig neue entstehen.",
+        "radium": "Radium-226 kommt auf 0.34 Gramm je Tonne Uran. So wenig muss herausholen, wer Radium aus Erz gewinnen will.",
+        "clock": "Das alles gilt für Gestein, aus dem nichts entweicht. Dann verrät das angesammelte Blei auch, wie alt der Stein ist, sofern man weiss, wie viel Blei schon am Anfang darin war:"
+      },
+      "symbols": {
+        "nucleons": "Protonen und Neutronen im Uran- und im Bleikern",
+        "protons": "Protonen im Uran- und im Bleikern",
+        "A": "Zerfälle der Station i pro Sekunde",
+        "N": "Atome an der Station i",
+        "lambda": "Anteil, der pro Sekunde zerfällt",
+        "T": "Halbwertszeit der Station i",
+        "before": "Atome an der Station davor",
+        "t": "Zeit",
+        "P": "Tabelle der Anteile, die in der Zeit t von Station zu Station gelangen",
+        "pair_N": "Atome an der Station i und Atome Uran-238",
+        "pair_lambda": "Anteil, der pro Sekunde zerfällt, dort und beim Uran-238",
+        "pair_T": "Halbwertszeiten dort und beim Uran-238"
+      }
+    },
+    "checks": {
+      "cases": {
+        "decaychain": {
+          "fourteen": {
+            "title": "Altes Uran zerfällt vierzehnmal so oft",
+            "setting": "Reines Uran-238, zehn Millionen Jahre alt.",
+            "reads": "Vom Uran bis zum Blei-206 sind es 8 α- und 6 β-Zerfälle, und im Gleichgewicht zerfällt jede Station gleich oft.",
+            "why": "Prüft, dass am Ende alle vierzehn Stationen gleich oft zerfallen. Die Seite liegt 0.15 % tiefer, weil etwas Uran schon weg ist."
+          },
+          "three": {
+            "title": "Nach einem Jahr dreimal so viele Zerfälle",
+            "setting": "Reines Uran-238, ein Jahr alt.",
+            "reads": "Sind die ersten zwei Folgestationen im Gleichgewicht, strahlt reines Uran-238 dreimal so viel wie das Uran allein.",
+            "why": "Prüft den Anfang der Kette: Thorium-234 und Protactinium-234m sind da, alles Weitere noch nicht."
+          },
+          "radium": {
+            "title": "Radium in altem Uran: 0.339 mg je kg",
+            "setting": "Reines Uran-238, zehn Millionen Jahre alt.",
+            "reads": "Die US-Landesvermessung (USGS) gibt für ein Prozent Uran 3.39 · 10⁻⁷ Prozent Radium-226 an.",
+            "why": "Prüft die Menge der sechsten Station. Die Quelle von 1959 zählt alles Uran und rechnet mit damaligen Halbwertszeiten."
+          },
+          "natural": {
+            "title": "Uran-234 im natürlichen Uran: 0.0054 %",
+            "setting": "Reines Uran-238, zehn Millionen Jahre alt; davon 99.2742 %, der Anteil von Uran-238 am natürlichen Uran.",
+            "reads": "Gemessen sind im natürlichen Uran 0.0054 ± 0.0005 % Uran-234.",
+            "why": "Prüft, dass die Kette den gemessenen Anteil erklärt. Die Seite kommt auf 0.00546 %."
+          },
+          "progeny": {
+            "title": "Die Kinder des Radons nach 4½ Stunden: 97 %",
+            "setting": "Reines Radon-222, 4½ Stunden alt.",
+            "reads": "Die US-Umweltbehörde EPA zählt Radon 4½ Stunden nach dem Abtrennen; dann haben die kurzlebigen Folgeprodukte über 97 % des Gleichgewichts erreicht.",
+            "why": "Prüft Wismut-214 gegen das frische Radon. Worauf die 97 % sich beziehen, sagt die Quelle nicht."
+          },
+          "month": {
+            "title": "Radium holt sein Radon in einem Monat zurück",
+            "setting": "Reines Radium-226, 30 Tage alt.",
+            "reads": "Das Radon lässt man rund 30 Tage lang ins Gleichgewicht kommen; Halbwertszeiten 3.8215 Tage und 1600 Jahre.",
+            "why": "Prüft das Verdoppeln gegen Batemans Formel für zwei Stationen.",
+            "step": "Nach 30 Tagen fehlen noch 2 hoch −30/3.8215, das sind 0.43 %. Also zerfällt Radon 99.57 % so oft wie das Radium."
+          }
+        }
+      },
+      "symbols": {
+        "decaychain_T": "Halbwertszeiten",
+        "decaychain_A": "Zerfälle der Station i pro Sekunde",
+        "decaychain_A0": "Zerfälle des reinen Urans am Anfang",
+        "decaychain_m": "Massen von Radium-226 und Uran",
+        "decaychain_N": "Atome von Uran-234 und Uran-238",
+        "decaychain_ABi": "Zerfälle von Wismut-214 nach 4½ Stunden",
+        "decaychain_ARn": "Zerfälle des Radons am Anfang",
+        "decaychain_Apair": "Zerfälle von Radon-222 und Radium-226",
+        "decaychain_lambda": "Anteil, der pro Sekunde zerfällt",
+        "decaychain_t": "Alter der Probe",
+        "decaychain_q": "Faktor, hier fast genau 1"
+      }
+    }
+  }
+}

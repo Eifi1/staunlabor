@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "chilli": {
+      "at": {
+        "bite": "Vous croquez un piment, et la bouche brûle. Le piment n’est pas plus chaud qu’un concombre. Dans les terminaisons nerveuses se trouvent des canaux qui s’ouvrent à la chaleur et avertissent ainsi d’une brûlure. La capsaïcine du piment ouvre ces mêmes canaux.",
+        "you": "Vous réglez ici la chaleur de la bouche et la quantité de capsaïcine qui atteint les canaux. Combien sont ouverts, un modèle le dit : ses nombres viennent de mesures sur des cellules en culture, la tension de la cellule nerveuse est supposée. Il ne dit pas à quel point cela brûle."
+      },
+      "view_scene": "À gauche, un thermomètre avec la température de la bouche et celle que le piment simule ; à droite, vingt canaux, ouverts ou fermés",
+      "view_chart": "Combien de canaux sont ouverts selon la température, avec et sans piment",
+      "view_trick": "Quelle température la capsaïcine simule à 37 °C, selon sa quantité",
+      "scene": {
+        "mouth": "Dans la bouche",
+        "channels": "20 canaux du nerf",
+        "degrees": "{{t}} °C",
+        "like": "comme {{t}} °C",
+        "open": "{{n}} sur {{all}} ouverts"
+      },
+      "chart": {
+        "open": "canaux ouverts, %",
+        "temperature": "température dans la bouche, °C",
+        "with": "avec piment",
+        "without": "sans",
+        "like": "agit comme, °C",
+        "capsaicin": "capsaïcine au canal, nmol/L",
+        "caption": "Le point plein est votre bouche. Suivez l’horizontale vers la droite : au point creux, autant de canaux sont ouverts sans piment. Au-delà de 45 °C, il sort de l’image."
+      },
+      "play": {
+        "title": "Piment ou chaleur ?",
+        "hint": "Ouvrez autant de canaux, une fois par la chaleur, une fois par le piment.",
+        "caption": "Un point au-dessus de la peau de la cellule nerveuse représente 5 nmol/L de capsaïcine. Des vingt canaux, autant sont ouverts que le dit le modèle, en arrondissant. En réalité, chacun s’ouvre et se ferme sans cesse.",
+        "choice": {
+          "plain": "Rien",
+          "chilli": "Piment",
+          "soup": "Soupe chaude",
+          "both": "Soupe chaude au piment",
+          "cold": "Piment et eau froide"
+        },
+        "temperature_c": "Température dans la bouche",
+        "temperature_c_hint": "Sans manger ni boire, c’est 37 °C ici.",
+        "capsaicin_nm": "Capsaïcine au canal",
+        "capsaicin_nm_hint": "10 nmol/L, c’est environ 3 millionièmes de gramme dans un litre.",
+        "voltage_mv": "Tension de la cellule nerveuse",
+        "voltage_mv_hint": "Dedans par rapport à dehors. On suppose ici −60 mV.",
+        "open": "Canaux ouverts",
+        "open_without": "Sans piment, ce serait",
+        "like": "Agit comme",
+        "like_note": "aussi chaud sans piment",
+        "half": "La moitié ouverte dès",
+        "cool": "Refroidir l’annule à",
+        "cool_note": "alors comme à 37 °C sans piment",
+        "shift": "Décalage dû au piment",
+        "beyond": "Au-delà de 45 °C, le modèle n’a pas été comparé à des mesures. Cette température est seulement calculée.",
+        "status": {
+          "plain": "{{t}} °C, sans piment : dans ce modèle, {{open}} % des canaux sont ouverts.",
+          "chilli": "{{t}} °C avec piment : dans ce modèle, {{open}} % des canaux sont ouverts, autant qu’à {{like}} °C sans piment.",
+          "cooled": "{{t}} °C avec piment : dans ce modèle, {{open}} % des canaux sont ouverts, pas plus qu’à 37 °C sans piment ({{usual}} %). La capsaïcine est toujours là."
+        }
+      },
+      "sweet": {
+        "trick": "Le canal n’a qu’une réponse : ouvert. Le nerf ne voit pas si c’est la chaleur ou la capsaïcine qui l’a ouvert. À chaque quantité de capsaïcine on peut donc associer une température. Dans ce modèle, à 37 °C, 10 nmol/L agissent comme 43 °C et 28,5 nmol/L comme environ 49 °C. La bouche n’en devient pas chaude.",
+        "caption": "À quel point une bouche à 37 °C paraît chaude dans ce modèle, selon la quantité de capsaïcine. Le point est à 10 nmol/L. Au-delà de 45 °C, la courbe est seulement calculée.",
+        "cold": "Cela marche aussi à l’envers. Si la bouche passe de 37 à environ 31 °C, il n’y a dans ce modèle pas plus de canaux ouverts que d’habitude, malgré les 10 nmol/L. Mais la capsaïcine reste où elle est. Quand la bouche se réchauffe, ils se rouvrent.",
+        "milk": "Et le lait ? En 2019, Nolden et d’autres ont fait boire sept boissons après un jus de tomate piquant. Toutes ont calmé la brûlure, surtout le lait entier, le lait écrémé et le Kool-Aid, une boisson au goût de fruit. Que le lait écrémé fasse aussi bien plaide, selon l’article, plutôt pour les protéines que pour la graisse. Il cite aussi le sucre comme raison possible. Ce n’est pas tranché, et ce modèle n’en dit rien."
+      },
+      "model": {
+        "intro": "Le canal s’appelle TRPV1. En 2004, Thomas Voets et d’autres ont placé le canal humain dans des cellules cultivées et mesuré le courant qu’il laisse passer selon la chaleur et la tension. Un modèle à deux états leur a suffi : fermé et ouvert. Les deux alternent sans cesse, et plus chaud veut dire plus souvent ouvert.",
+        "gate": "La part P des canaux ouverts. Ouvrir coûte de l’énergie : 184 800 J/mol de plus que fermer. Plus il fait chaud, plus elle est facile à réunir. La tension aide, car le canal porte une charge électrique. Le nombre 71,9 vient des vitesses mesurées d’ouverture et de fermeture.",
+        "shift": "La capsaïcine agit comme une tension supplémentaire ΔV, d’environ 200 mV au plus. La moitié est atteinte à 28,5 nmol/L. Les deux nombres sont dans l’article. La forme de la courbe entre eux est ajoutée ici.",
+        "measured": "Est-ce juste ? Le modèle s’écarte des sept points mesurés de l’article, pour des cellules plus ou moins chaudes, d’environ 25 mV au plus. Cela correspond à environ 3 °C. C’est aussi la précision des températures de cette page.",
+        "threshold": "On lit souvent que le canal s’ouvre à partir de 43 °C. Dans ce modèle, il n’y a pas de tel seuil : sans piment, 20 % sont déjà ouverts à 37 °C, et environ la moitié à 43 °C. Ces parts dépendent de la tension supposée. À −100 mV, ce serait 8 et 26 %. Combien de canaux ouverts il faut à un nerf pour signaler la chaleur, le modèle ne le dit pas.",
+        "birds": "Les oiseaux mangent des piments sans en être gênés. En 2002, Jordt et Julius ont montré pourquoi chez la poule : son canal s’ouvre à la chaleur, mais pas à la capsaïcine. Les oiseaux dispersent les graines.",
+        "scoville": "L’échelle de Scoville ne mesure pas le canal mais la langue : on dilue un extrait dans de l’eau sucrée jusqu’à ce qu’au moins trois goûteurs sur cinq ne sentent plus rien. La capsaïcine pure est donnée à 16 millions. Il faudrait donc quelque 16 tonnes d’eau sucrée pour que la plupart ne sentent plus un gramme.",
+        "to_contact": "Même sans piment, la peau ne signale pas simplement la température :",
+        "to_nerve": "Comment le signal parcourt ensuite le nerf :"
+      },
+      "computed": {
+        "closed": "Rien ne bouge ici, et rien n’est calculé pas à pas. Chaque nombre vient directement d’une formule. On montre l’état qui s’établit à chaleur fixe, quand autant de canaux s’ouvrent que se ferment.",
+        "like": "La température T* à laquelle autant de canaux sont ouverts sans capsaïcine. La capsaïcine abaisse l’énergie E nécessaire, et cela compte autant qu’une température absolue plus élevée dans le même rapport. Avec 10 nmol/L, c’est 1,9 % de plus : 310 K deviennent 316 K.",
+        "assumed": "La tension de la cellule nerveuse, −60 mV, est supposée. Elle change beaucoup les parts, presque pas la température T*. On suppose aussi que la capsaïcine décale autant à toute chaleur ; cela a été mesuré de 24 à 26 °C.",
+        "left_out": "Le modèle ne dit pas que le canal se fatigue avec beaucoup de capsaïcine, selon l’article nettement au-delà de 100 nmol/L ; c’est pourquoi le curseur s’arrête là. Manquent aussi l’acide, qui ouvre également le canal, la quantité de capsaïcine d’une bouchée qui atteint le nerf, et la sensation elle-même."
+      },
+      "symbols": {
+        "P": "part des canaux ouverts, de 0 à 1",
+        "dE": "énergie pour ouvrir moins énergie pour fermer : 184 800 J/mol",
+        "z": "charge qui se déplace à l’ouverture, en charges élémentaires : 0,71",
+        "F": "constante de Faraday : 96 500 C/mol",
+        "V": "tension de la cellule nerveuse, dedans par rapport à dehors",
+        "dV": "décalage dû à la capsaïcine",
+        "R": "constante des gaz : 8,31 J/(mol K)",
+        "T": "température absolue dans la bouche : °C plus 273,15",
+        "c": "capsaïcine au canal",
+        "like": "température absolue qui ouvre autant de canaux sans capsaïcine",
+        "E": "énergie qui manque pour ouvrir à la tension V"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chilli_middle": "tension à laquelle la moitié des canaux est ouverte",
+        "chilli_half": "température à laquelle la moitié des canaux est ouverte",
+        "chilli_ratio": "canaux ouverts divisés par canaux fermés",
+        "chilli_cool": "température absolue de la bouche refroidie",
+        "chilli_shift": "décalage dû à la capsaïcine",
+        "chilli_like": "température absolue qui ouvre autant de canaux sans capsaïcine",
+        "chilli_energy": "énergie qui manque pour ouvrir à la tension V",
+        "chilli_charge": "charge qui se déplace à l’ouverture, en charges élémentaires : 0,71",
+        "chilli_faraday": "constante de Faraday : 96 500 C/mol"
+      },
+      "cases": {
+        "chilli": {
+          "middle": {
+            "title": "À 22 °C, il faut environ 118 mV",
+            "setting": "22 °C, sans capsaïcine.",
+            "reads": "La tension à laquelle la moitié des canaux est ouverte, lue sur le graphique de l’article.",
+            "why": "Compare le modèle à un point mesuré. Sa barre d’erreur, 14 mV, est admise. Le modèle atteint moins bien d’autres points ; à 25 °C, il s’écarte de 19 mV."
+          },
+          "shift": {
+            "title": "100 nmol/L décalent d’environ 152 mV",
+            "setting": "25 °C, 100 nmol/L de capsaïcine.",
+            "reads": "De combien la capsaïcine décale la courbe vers des tensions plus basses, lu sur le graphique de l’article.",
+            "why": "Vérifie la forme de la courbe ajoutée ici ; elle donne 156 mV. La barre d’erreur, 19 mV, est admise. À 1 nmol/L, elle donne trop peu : 7 au lieu d’environ 17 mV."
+          },
+          "threshold": {
+            "title": "La moitié ouverte à environ 43 °C",
+            "setting": "43 °C, sans capsaïcine, −60 mV.",
+            "reads": "La température à laquelle la moitié des canaux est ouverte sans capsaïcine.",
+            "why": "Compare le modèle à la valeur habituelle, « plus de 43 °C ». Le modèle n’a pas de seuil, et l’accord dépend de la tension supposée : à −100 mV, ce serait 48 °C."
+          },
+          "steep": {
+            "title": "Dix degrés de plus : environ onze fois plus ouvert",
+            "setting": "De 25 à 35 °C, sans capsaïcine, 0 mV.",
+            "reads": "Canaux ouverts divisés par canaux fermés à 35 °C, comparés à 25 °C.",
+            "why": "Vérifie avec quelle force la chaleur ouvre le canal. 5 % sont admis, car le facteur dépend un peu des dix degrés choisis, et l’article ne les nomme pas.",
+            "step": "Selon l’article, avec dix degrés de plus, le canal s’ouvre 14,8 fois plus vite et se ferme 1,35 fois plus vite. À l’équilibre, c’est le rapport qui compte : 14,8/1,35 = 10,96. Ces facteurs viennent des seules énergies ; la comparaison vaut donc à 0 mV."
+          },
+          "like": {
+            "title": "10 nmol/L à 37 °C agissent comme 42,96 °C",
+            "setting": "37 °C, 10 nmol/L de capsaïcine, −60 mV.",
+            "reads": "La température qui ouvre autant de canaux sans capsaïcine.",
+            "why": "Vérifie le cœur de la page. La page calcule T* directement. Ici, on cherche la température à laquelle les deux vitesses de l’article ont le même rapport.",
+            "step": "Les vitesses et le décalage sont dans l’article ; −60 mV et la forme du décalage sont supposés. La température est trouvée par dichotomie."
+          },
+          "cool": {
+            "title": "À 31,16 °C, le piment est annulé",
+            "setting": "10 nmol/L de capsaïcine, −60 mV ; le bouton règle 31 °C.",
+            "reads": "La température à laquelle, malgré la capsaïcine, il n’y a qu’autant de canaux ouverts que d’habitude à 37 °C.",
+            "why": "Vérifie le chemin inverse : combien de fraîcheur compense la capsaïcine, tant qu’elle dure.",
+            "step": "Avec les mêmes nombres que précédemment. On cherche la température à laquelle, avec capsaïcine, le rapport des vitesses est le même que sans elle à 37 °C."
+          }
+        }
+      }
+    }
+  }
+}

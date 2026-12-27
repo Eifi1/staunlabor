@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flashcharge": {
+      "at": {
+        "camera": "A beépített vakus fényképezőgépben csak egy kis elem van. Minden villanás után várni kell néhány másodpercet, amíg a következő elkészül. Maga a villanás véget ér, mielőtt igazán láttuk volna.",
+        "page": "Itt az látható, mi történik a várakozás alatt. A számítás egy egyetemi gyakorlat eldobható fényképezőgépének adataival készül: 160 µF-os kondenzátor 320 V-ra töltve, körülbelül 1 Ω a világító csőben, nagyjából 7 s töltési idő. Az igazi vaku zárva marad: a kondenzátora, figyelmeztet a Coloradói Egyetem, elem nélkül is fájdalmas áramütést adhat."
+      },
+      "view_scene": "Balra az elem, középen a kondenzátor a töltöttségi szintjével, jobbra a vakucső a tükre előtt. Közöttük az áll, mekkora teljesítménnyel töltődik és ürül",
+      "view_chart": "Balra a kondenzátor energiája, amely másodperceken át egyenletesen nő. Jobbra a cső teljesítménye, amely a milliszekundum töredékei alatt lecseng",
+      "view_trick": "Négy egyenlő területű téglalap: 1 W 8 s-ig, 2 W 4 s-ig, 4 W 2 s-ig, 8 W 1 s-ig",
+      "play": {
+        "title": "Töltés és villanás",
+        "hint": "Villantson először tele kondenzátorral. Aztán villantson rögtön még egyszer, mielőtt újra megtelne.",
+        "flash": "Villantás",
+        "fill": "Feltöltés",
+        "waited": "Ennyi ideje tölt",
+        "waited_hint": "Mióta töltődik a kondenzátor, üres állapottól számítva. A töltési idő fele van megjelölve.",
+        "volts": "Feszültség tele állapotban",
+        "volts_hint": "Ennél a feszültségnél áll le a töltés. Kétszeres feszültség négyszeres energia. Megjelölve: 160 és 320 V.",
+        "capacitance": "A kondenzátor kapacitása",
+        "capacitance_hint": "Mennyi töltést fogad be voltonként. Megjelölve: az eldobható gép 160 µF-dal és egy nagy vaku 930 µF-dal.",
+        "power": "Töltőteljesítmény",
+        "power_hint": "Ami a kondenzátorba megérkezik. Az elem többet ad le, mert a töltőáramkör maga is melegszik. Az eldobható gép van megjelölve.",
+        "tube": "A cső ellenállása",
+        "tube_hint": "A világító gázé. Három fajta van megjelölve: 0,5 Ω gyors sorozatokhoz, 1 Ω a szokásos, 1,5 Ω hosszabb villanásokhoz.",
+        "status": {
+          "full": "A kondenzátor tele van: {{e}} J.",
+          "part": "Még nincs tele: üresről {{e}} J-ig {{s}} s kell.",
+          "empty": "A kondenzátor üres, így nincs villanás. A feltöltése {{s}} s-ig tart.",
+          "last": "Az utolsó villanás: {{e}} J körülbelül {{ms}} ms alatt, ez {{kw}} kW.",
+          "early": "Túl korán jött, a teljes energiának csak {{pct}} %-a volt benne."
+        },
+        "stored": "Energia a kondenzátorban",
+        "stops": "{{n}} fényértékkel a teljes alatt",
+        "volts_now": "Feszültség",
+        "left": "Hátralévő várakozás",
+        "tau": "A villanás hossza, R·C",
+        "tenth": "A csúcs tizede fölött",
+        "mean": "A villanás teljesítménye, E/RC",
+        "peak": "Teljesítmény az első pillanatban",
+        "amps": "{{a}} A mellett",
+        "squeeze": "Teljesítmény a töltéshez képest",
+        "cells": "AA elemek ugyanekkora teljesítményhez",
+        "lamp": "Ennyi idő alatt ad ugyanennyi fényt egy 800 lumenes lámpa",
+        "caption": "A szint az energiát mutatja, a töltés valós időben zajlik. A villanás sokkal hosszabbnak és lágyabbnak van rajzolva, mint amilyen. A jobb oldali szám egy most indított villanásra érvényes."
+      },
+      "chart": {
+        "fill": "Töltés",
+        "flash": "Villanás",
+        "caption": "Balra másodpercek, jobbra milliszekundumok. A jobb oldali görbe alatti terület a bal oldalon összegyűjtött energia. Túl korán indítva a görbe alacsonyabb marad."
+      },
+      "trick": {
+        "caption": "Minden téglalap területe egyenlő, és a terület az energia: 8 J. Fele olyan hosszú annyit tesz: kétszer olyan magas."
+      },
+      "model": {
+        "intro": "A kondenzátor elektromos töltést tárol két, egymáshoz nagyon közeli fémfelületen. Egy áramkör az elem kis feszültségét néhány száz voltra emeli, és így lassanként feltölti. Amikor a csövet begyújtják, a benne lévő gáz vezetni kezd, és az egész töltés egyszerre zúdul át rajta.",
+        "energy": "A tárolt energia a kapacitással és a feszültség négyzetével nő.",
+        "wait": "A várakozás: energia osztva a töltőteljesítménnyel. Hogy ez a teljesítmény végig ugyanakkora, ennek az oldalnak a feltevése.",
+        "flash": "A villanás teljesítménye úgy számolva, mintha az egész energia egyenletesen érkezne az R·C idő alatt. Valójában az elején több folyik, a végén kevesebb.",
+        "numbers": "Az eldobható gép ebben a modellben: 1,2 W-tal 6,8 s alatt 8,2 J gyűlik össze. A villanás ezt körülbelül 0,16 ms alatt adja vissza, 51 kW-tal, a legelső pillanatban 102 kW-tal. Az energia mindkétszer ugyanannyi. Csak az idő rövidebb körülbelül 43 000-szer, és ezért a teljesítmény ugyanennyiszer nagyobb.",
+        "early": "Ha a töltési idő felénél villant, csak az energia fele van meg. A fényképészek így mondják: egy fényértékkel kevesebb. A feszültség ekkor már 71 %-on áll, mert eleinte gyorsan nő, aztán egyre lassabban."
+      },
+      "computed": {
+        "circuit": "Két egyszerű áramkört számolunk: előbb egy állandó teljesítményű forrást a kondenzátoron, aztán a kondenzátort egy rögzített ellenálláson. Mindkettőre van zárt képlet, semmi sem időlépésekben készül.",
+        "filling": "Töltéskor az energia egyenletesen nő az idővel, a feszültség tehát annak gyökével, amíg az áramkör a teljes feszültségnél le nem áll.",
+        "emptying": "A villanáskor a feszültség minden R·C idő alatt 1/e részére, azaz 37 %-ra esik. A teljesítmény a feszültség négyzetével megy, ezért kétszer olyan gyorsan csökken; R·C után az energia 86 %-a már távozott.",
+        "battery": "A legtöbb, amit egy elem leadhat: amikor a fogyasztó ellenállása ugyanakkora, mint az elemé belül.",
+        "values": "A kapacitás, a feszültség, a cső és a töltési idő a Rensselaer Polytechnic Institute egyik gyakorlatából való. Az 1,2 W ezekből számolt, nem mért érték. Az AA elemnél 1,5 V és 0,2 Ω szerepel; az Energizer friss elemekre mérettől függően 0,15–0,3 Ω-ot ad meg.",
+        "real": "A Wikipédia szerint a beépített vakuk teljes teljesítményen körülbelül 1 ms-ig villannak, nagyjából hatszor annyi ideig, mint itt. Ugyanazzal a 8,2 J-lal a teljesítmény akkor csak körülbelül 8 kW volna. Az alakjuk is más, mert a cső nem rögzített ellenállás, és a vezetékek nem engedik az áramot egy pillanat alatt megnőni. A Wikipédia egyik számpéldája 0,8 ms-ig van a csúcs fele és 2,2 ms-ig a tizede fölött, ez 2,7-szer annyi. Ebben a modellben az arány mindig 3,3.",
+        "left_out": "Kimaradt a begyújtás, a kondenzátor saját ellenállása, a cső kialvásakor megmaradó feszültség, a merülő elem és az elektronika, amely idő előtt elvágja a villanást."
+      },
+      "sweet": {
+        "trick": "A kondenzátor nem termel energiát, hanem gyűjti. Ha feleannyi idő alatt adja le, a teljesítmény megkétszereződik. Az eldobható gép töltési idejétől a villanásáig valamivel több mint 15 ilyen felezés vezet.",
+        "battery": "Miért nem villantunk egyenesen az elemről? Egy AA elem legfeljebb körülbelül 2,8 W-ot adhat le, mert a saját ellenállása fékezi. A villanás 51 kW-jához, amennyi ebben a modellben van, körülbelül 18 000 ilyen elem kellene, mind a határán. Ezért kell a vakunak előbb feltöltődnie.",
+        "light": "A villanás vakító, de nem sok fény. A vakucsövek egyik óvatos ökölszabálya, wattonként 35 lumen szerint egy 800 lumenes lámpa 0,36 s alatt ad ugyanennyi fényt. Csakhogy ennyi idő alatt minden elmosódik, ami mozog.",
+        "charged": "Ugyanezt a fogást használja a defibrillátor, amelynek itt saját oldala van: az is előbb gyűjt, aztán ezredmásodpercek alatt mindent lead."
+      },
+      "symbols": {
+        "E": "energia a kondenzátorban",
+        "C": "a kondenzátor kapacitása",
+        "U": "feszültség a kondenzátoron",
+        "t": "a töltés kezdete óta eltelt idő",
+        "Pin": "a töltő teljesítmény",
+        "Pmean": "a villanás teljesítménye",
+        "R": "a világító cső ellenállása",
+        "P": "teljesítmény a csőben",
+        "U0": "feszültség a villantáskor",
+        "tflash": "a villantás óta eltelt idő",
+        "Pmax": "az elem legnagyobb teljesítménye",
+        "UB": "az elem feszültsége",
+        "r": "az elem belső ellenállása"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashcharge": {
+          "camera": {
+            "title": "Egy szokásos gép: majdnem 15 J",
+            "setting": "330 µF 300 V-ra töltve.",
+            "reads": "A fényképezőgépekben szokásos 330 µF 300 V-on majdnem 15 J-t tárol.",
+            "why": "Egy közölt számhoz méri az energiát. Pontosan számolva 14,85 J, 1,0 %-kal kevesebb a kerek 15-nél."
+          },
+          "gun": {
+            "title": "Egy nagy vaku: 60 J",
+            "setting": "930 µF 360 V-on, 1,5 Ω-os csővel és 6 W töltőteljesítménnyel; ezek az energiát nem befolyásolják.",
+            "reads": "A cső gyártója villanásonként 60 wattszekundummal számol; egy wattszekundum egy joule.",
+            "why": "Jóval nagyobb kondenzátorral ellenőrzi az energiát. A forrás kerekít: pontosan 60,26 J, 0,4 %-kal több."
+          },
+          "beacon": {
+            "title": "Jelzőfény: másodpercenként egy villanás",
+            "setting": "100 µF, 500 V és 12,5 W töltőteljesítmény.",
+            "reads": "Villanásonként 12,5 wattszekundum és másodpercenként egy villanás átlagosan 12,5 W.",
+            "why": "A töltési időt ellenőrzi: ami egy másodperc alatt elvillan, annak egy másodperc alatt kell pótlódnia."
+          },
+          "tenth": {
+            "title": "A csúcs tizede fölött: 0,1842 ms",
+            "setting": "Az eldobható gép: 160 µF és 1 Ω.",
+            "reads": "A feszültség e a −t/RC-ediken szerint esik, a t₀.₁ pedig az az idő, amíg a fény a csúcsa tizede fölött van.",
+            "why": "Azt ellenőrzi, milyen gyorsan cseng le a villanás.",
+            "step": "A teljesítmény a feszültség négyzetével megy, tehát e a −2t/RC-ediken szerint. A tizedét akkor éri el, amikor 2t/RC = ln 10, vagyis t = 1,1513 · RC-nél. RC = 0,16 ms mellett ez 0,1842 ms. Feltesszük, hogy a fény a teljesítményt követi."
+          },
+          "early": {
+            "title": "Egy fényértékkel korábban: 226,3 V",
+            "setting": "Az eldobható gép 3,41 s után, a töltési idő felénél.",
+            "reads": "Egy fényértékkel kevesebb az energia fele, az energia pedig a feszültség négyzetével megy.",
+            "why": "A töltés menetét ellenőrzi: fele idő, fele energia, de nem fele feszültség.",
+            "step": "Állandó töltőteljesítménynél a fele idő után az energia fele van meg. A feszültség ekkor 320 V osztva √2-vel, azaz 226,3 V."
+          },
+          "sum": {
+            "title": "Semmi sem vész el: 8,192 J",
+            "setting": "Az eldobható gép, teljesen feltöltve.",
+            "reads": "A tárolt energia ½ · C · U²; kisüléskor a feszültség e a −t/RC-ediken szerint esik.",
+            "why": "Azt ellenőrzi, hogy a villanás pontosan annyit ad le, amennyi összegyűlt.",
+            "step": "A teljesítmény, U²/R szorozva e a −2t/RC-edikennel, a teljes időre összegezve U²/R · RC/2 = ½ · C · U². Az oldal 2000 lépésben összegzi; az összehasonlítás alapja ½ · 160 µF · (320 V)² = 8,192 J."
+          }
+        }
+      },
+      "symbols": {
+        "flashcharge_E": "energia a kondenzátorban",
+        "flashcharge_C": "a kondenzátor kapacitása",
+        "flashcharge_U": "teljes feszültség a kondenzátoron",
+        "flashcharge_R": "a világító cső ellenállása",
+        "flashcharge_t": "töltési idő üresről telire",
+        "flashcharge_Pin": "a töltő teljesítmény",
+        "flashcharge_t01": "az az idő, amíg a teljesítmény a csúcs tizede fölött van",
+        "flashcharge_Uhalf": "feszültség a töltési idő felénél",
+        "flashcharge_tflash": "a villantás óta eltelt idő"
+      }
+    }
+  }
+}

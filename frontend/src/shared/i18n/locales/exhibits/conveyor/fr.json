@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "conveyor": {
+      "at": {
+        "belt": "Un tapis roulant avance à vitesse constante. Quelqu’un y pose une valise, sans élan. Le tapis glisse dessous et l’entraîne jusqu’à ce qu’elle aille aussi vite que lui.",
+        "you": "Vous choisissez l’adhérence du tapis, sa vitesse et la masse de la valise. Et au lieu d’un seul tapis, vous pouvez en aligner plusieurs, chacun plus rapide d’une marche que le précédent. Observez les deux barres : ce que fournit le moteur, et ce que cela devient."
+      },
+      "view_scene": "Une valise sur un tapis roulant en marche, vue de côté ; dessous, le travail du moteur et ce qu’il devient",
+      "view_speeds": "Vitesse du tapis et de la valise pendant le glissement",
+      "view_belts": "Travail du moteur avec un à cinq tapis, partagé entre mouvement et chaleur",
+      "scene": {
+        "case": "Valise : {{speed}} m/s",
+        "motor": "Travail du moteur : {{joules}} J",
+        "motion": "Mouvement : {{joules}} J",
+        "heat": "Chaleur : {{joules}} J"
+      },
+      "play": {
+        "title": "Poser la valise sur le tapis",
+        "hint": "L’image montre l’instant où la valise atteint la pleine vitesse. Le bouton de départ montre tout depuis le début, deux fois plus lentement qu’en réalité.",
+        "caption": "La bande de couleur sur le tapis est la partie qui a frotté contre la valise ; elle s’éloigne avec le tapis et disparaît à son bout. Sous chaque tapis figure sa vitesse en m/s. Seul le travail que coûte la valise est compté.",
+        "at": "Temps depuis la pose",
+        "at_hint": "Choisir un instant, de la pose jusqu’au bout du dernier tapis.",
+        "friction": "Coefficient de frottement",
+        "friction_hint": "Le frottement rapporté au poids. Du bois qui glisse sur du bois a environ 0,3, du caoutchouc sur du béton sec environ 0,7.",
+        "belts": "Nombre de tapis",
+        "belts_hint": "L’un après l’autre, chacun plus rapide de la même marche. Le dernier va à pleine vitesse.",
+        "speed": "Vitesse finale",
+        "speed_hint": "C’est la vitesse du dernier tapis, et celle que la valise atteint.",
+        "mass": "Masse de la valise",
+        "mass_hint": "20 kg, c’est une valise pleine ; 300 kg, la caisse d’un des exemples.",
+        "status": {
+          "slides": "La valise glisse : elle va à {{speed}} m/s, le tapis à {{runs}} m/s.",
+          "slides_on": "Tapis {{belt}} sur {{belts}} : la valise glisse, elle va à {{speed}} m/s, le tapis à {{runs}} m/s.",
+          "rides": "Tapis {{belt}} sur {{belts}} : la valise avance à {{runs}} m/s sans glisser.",
+          "half": "La valise est à pleine vitesse. Le moteur a fourni {{motor}} J, dont la moitié, {{heat}} J, est devenue de la chaleur.",
+          "less": "La valise est à pleine vitesse. Le moteur a fourni {{motor}} J, dont {{heat}} J sont devenus de la chaleur : {{share}} % au lieu de la moitié."
+        },
+        "tiles": "Les chiffres",
+        "lost_tile": "Devient de la chaleur",
+        "lost_note": "du travail du moteur",
+        "time_tile": "Durée du glissement",
+        "case_tile": "Trajet de la valise",
+        "belt_tile": "Trajet du tapis",
+        "rub_tile": "Partie du tapis qui frotte",
+        "all_note": "pendant le glissement, tous les tapis ensemble",
+        "force_tile": "Force de frottement"
+      },
+      "speeds": {
+        "speed": "Vitesse (m/s)",
+        "time": "Temps de glissement (s)",
+        "motion": "Mouvement",
+        "heat": "Chaleur",
+        "caption": "En haut la vitesse des tapis, dessous, en ligne oblique, celle de la valise. Une aire est ici un trajet et, multipliée par la force de frottement, une énergie. Sous la ligne oblique se trouve le mouvement de la valise, entre les deux la chaleur. La ligne en tirets est l’instant de l’image du haut."
+      },
+      "belts": {
+        "count": "Nombre de tapis",
+        "caption": "La valise du début de la page. En bas de chaque barre son mouvement, toujours le même, et dessus la chaleur. Au-dessus figure la part du travail qui devient de la chaleur."
+      },
+      "model": {
+        "slide_intro": "Tant que la valise est plus lente que le tapis, elle glisse. Le frottement la tire alors vers l’avant, aussi fort qu’elle soit encore immobile ou presque aussi rapide que lui.",
+        "slide": "En haut la force de frottement : le coefficient multiplié par le poids. En bas le temps qu’il faut à la valise pour atteindre la vitesse du tapis. Sa masse disparaît : une valise lourde est tirée plus fort, mais plus difficile à lancer. Au début de la page, cela donne 59 N et 0,68 s.",
+        "ways_intro": "Pendant ce temps, la valise et le tapis parcourent des distances différentes.",
+        "ways": "La valise accélère régulièrement et va en moyenne deux fois moins vite que le tapis. Elle parcourt 0,68 m, le tapis 1,36 m. La différence, encore 0,68 m, est la partie du tapis qui frotte contre elle.",
+        "energy_intro": "La même force agit sur le tapis et sur la valise, mais en sens opposés. Le travail est la force multipliée par le trajet, et celui du tapis est deux fois plus long.",
+        "energy": "En haut le travail du moteur, au milieu l’énergie que la valise emporte dans son mouvement, en bas le reste : la chaleur. Ni le coefficient de frottement ni le temps n’y figurent plus. Pour 20 kg et 2 m/s, cela donne 80 J, 40 J et 40 J.",
+        "belt_view": "Si l’on voyage en pensée avec le tapis, on voit autre chose : la valise arrive à 2 m/s et glisse jusqu’à s’immobiliser. Tout son mouvement, 40 J, devient de la chaleur, qu’elle glisse longtemps ou non.",
+        "to_brakes": "Vu de là, c’est une distance de freinage :",
+        "sand": "Si du sable tombe verticalement sur le tapis à la place de la valise, chaque pelletée doit être lancée à nouveau. À 2 m/s, 10 kg par seconde coûtent 40 W, dont 20 W deviennent de la chaleur.",
+        "left_out": "Sont laissés de côté le choc de la pose, la flexion du tapis, les rouleaux, les pertes du moteur et toute pente ; un vrai tapis roulant demande davantage. Ici la valise passe au tapis suivant par son milieu, d’un seul coup. Et le tapis garde sa vitesse : si un tapis léger ralentissait sous la valise, le compte serait différent."
+      },
+      "computed": {
+        "intro": "Que ce soit la moitié ne dépend même pas d’un frottement régulier. Il peut tirer par à-coups ou faiblir : tant que le tapis garde sa vitesse, la même chose vaut toujours pour le travail du moteur.",
+        "any": "Le travail est la force multipliée par la vitesse, additionnée au fil du temps. La vitesse constante du tapis peut être mise en facteur. Il reste la force au fil du temps, et c’est la quantité de mouvement que reçoit la valise. Le résultat, m·v², est le double de l’énergie de son mouvement.",
+        "solved": "Tous les chiffres de la page viennent de formules, sans pas de temps. Plusieurs tapis vont chacun plus vite de la même marche. Sur chacun, la valise glisse aussi longtemps, puis avance encore d’au moins 0,8 m."
+      },
+      "sweet": {
+        "why": "Tant que la valise glisse, le tapis la tire avec la même force qu’elle oppose au tapis. Mais les trajets diffèrent : la valise part de zéro, va en moyenne deux fois moins vite que le tapis et ne va donc que deux fois moins loin. Même force, trajet double : le moteur fournit deux fois plus de travail que la valise n’en emporte. Le reste devient de la chaleur là où les deux frottent.",
+        "friction": "Un tapis plus adhérent n’y change rien. Avec trois fois plus de frottement, la valise est lancée en un tiers du temps et ne glisse que sur un tiers de la distance, mais avec une force triple. La force multipliée par le trajet reste la même.",
+        "steps": "Ce qui aide, ce sont les marches. Si la valise arrive sur le tapis rapide déjà à mi-vitesse, seule la différence y frotte, et elle compte au carré. Les 40 J de chaleur se réduisent à 20 J avec deux tapis, à 8 J avec cinq. La valise met autant de temps et avance autant que sur un seul tapis. Mais elle glisse moins loin sur les tapis : moitié moins avec deux, un cinquième avec cinq.",
+        "share": "En haut la chaleur de N tapis : N marches, chacune N fois moins haute. En bas sa part dans le travail du moteur : la moitié avec un tapis, un tiers avec deux, un sixième avec cinq.",
+        "luggage": "De telles marches figurent aussi dans des brevets pour les aéroports : les bagages y passent par exemple de 0,5 à 7,6 m/s sur six tapis. Les marches n’y sont pas égales, elles deviennent plus hautes vers la fin."
+      },
+      "symbols": {
+        "F": "force de frottement entre le tapis et la valise",
+        "mu": "coefficient de frottement pendant le glissement",
+        "m": "masse de la valise",
+        "g": "accélération de la chute libre, 9,81 m/s²",
+        "t": "temps pendant lequel la valise glisse",
+        "v": "vitesse du tapis",
+        "sK": "trajet de la valise pendant le glissement",
+        "sB": "trajet du tapis pendant ce temps",
+        "W": "travail du moteur",
+        "E": "énergie du mouvement de la valise à la fin",
+        "Q": "chaleur",
+        "F_any": "force de frottement, qui peut maintenant varier",
+        "time": "temps",
+        "N": "nombre de tapis",
+        "v_last": "vitesse du dernier tapis"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "conveyor_m": "masse de la valise",
+        "conveyor_v": "vitesse du tapis",
+        "conveyor_mu": "coefficient de frottement pendant le glissement",
+        "conveyor_g": "accélération de la chute libre, 9,81 m/s²",
+        "conveyor_W": "travail du moteur",
+        "conveyor_Q": "chaleur",
+        "conveyor_t": "temps pendant lequel la valise glisse",
+        "conveyor_sB": "trajet du tapis pendant ce temps",
+        "conveyor_sK": "trajet de la valise pendant le glissement",
+        "conveyor_N": "nombre de tapis",
+        "conveyor_ds": "partie du tapis qui frotte contre la valise"
+      },
+      "cases": {
+        "conveyor": {
+          "crate": {
+            "title": "La caisse de 300 kg",
+            "setting": "Masse 300 kg, vitesse 1,2 m/s, coefficient de frottement 0,4, un tapis.",
+            "reads": "Dans un exercice très discuté, une caisse de 300 kg tombe sur un tapis à 1,2 m/s. La personne qui interrogeait avait trouvé 216 J, la solution dit 432 J.",
+            "why": "Vérifie le travail du moteur : le double de l’énergie de mouvement. Le coefficient de frottement de l’exercice ne joue aucun rôle, il n’est pas nécessaire."
+          },
+          "heat": {
+            "title": "40 J de chaleur",
+            "setting": "Tout comme au début de la page.",
+            "reads": "La chaleur vaut exactement ½·m·v², autant que l’énergie de mouvement de la valise.",
+            "why": "Vérifie l’autre moitié : ce qui devient de la chaleur pendant le glissement."
+          },
+          "time": {
+            "title": "0,44 s sur un tapis adhérent",
+            "setting": "Vitesse 3 m/s, coefficient de frottement 0,7, le reste comme au début.",
+            "reads": "Le temps pour atteindre la vitesse du tapis est v divisé par μ·g. Pour du caoutchouc sur du béton sec, le tableau donne 0,7.",
+            "why": "Vérifie combien de temps la valise glisse."
+          },
+          "rub": {
+            "title": "La partie du tapis qui frotte",
+            "setting": "Tout comme au début de la page.",
+            "reads": "La différence des deux trajets est v² divisé par 2·μ·g.",
+            "why": "Vérifie la longueur qu’atteint la bande de couleur sur le tapis : 0,68 m."
+          },
+          "twice": {
+            "title": "Deux fois plus loin",
+            "setting": "Coefficient de frottement 0,1, le reste comme au début.",
+            "reads": "La valise va en moyenne deux fois moins vite que le tapis, le tapis parcourt donc le double.",
+            "why": "Vérifie la raison de la moitié sur un tapis glissant : 2,04 m pour la valise, 4,08 m pour le tapis."
+          },
+          "steps": {
+            "title": "Quatre tapis",
+            "setting": "Quatre tapis, le reste comme au début.",
+            "reads": "Un brevet décrit des tapis à bagages en marches, chacun plus rapide que le précédent. La chaleur sur un tapis est ½·m multiplié par le carré de la différence.",
+            "why": "Vérifie ce que les marches épargnent : 10 J au lieu de 40 J.",
+            "step": "Chaque tapis va 0,5 m/s plus vite que la valise qui y arrive. Cela donne ½·20 kg·(0,5 m/s)² à chaque fois, soit 2,5 J, et 10 J avec quatre tapis."
+          }
+        }
+      }
+    }
+  }
+}

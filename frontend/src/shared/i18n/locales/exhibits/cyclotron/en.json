@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "cyclotron": {
+      "view_machine": "A disc of two hollow halves seen from above, in it a particle on ever wider half circles",
+      "view_chart": "A line: how strongly each push drives the particle on or brakes it",
+      "view_circles": "Three particles on three circles, side by side on one line, the outermost the fastest",
+      "at": {
+        "machine": "Between the poles of a large magnet lies a flat chamber without air. In it are two hollow halves of a disc with a narrow gap between them. Almost in the middle a charged particle starts, a proton for example, the nucleus of a hydrogen atom.",
+        "push": "Across the gap lies a voltage that keeps changing its direction. Each time the particle crosses the gap it gets a push. In between, the magnet leads it back to the gap on a half circle.",
+        "guess": "Guess first: the particle gets faster and faster. Does the voltage then have to change faster and faster too?"
+      },
+      "play": {
+        "title": "Push in time",
+        "hint": "Watch the small machine first. Then choose the large one: what does it take for the particle to reach the edge there too?",
+        "size": "Machine",
+        "sizes": {
+          "small": "Small",
+          "large": "Large"
+        },
+        "field": "Magnetic field",
+        "fields": {
+          "uniform": "Even",
+          "growing": "Stronger outside"
+        },
+        "particle": "Particle",
+        "particles": {
+          "proton": "Proton",
+          "deuteron": "Deuteron",
+          "alpha": "Alpha particle"
+        },
+        "pace": "Pace",
+        "paces": {
+          "beat": "In time",
+          "whole": "All in 10 s"
+        },
+        "captions": {
+          "beat": "Seen from above, the magnet left out. The signs + and − show how the halves are charged. Here one change there and back takes a second, in reality {{swing}} ns, billionths of a second.",
+          "whole": "Seen from above, the magnet left out. The thick circle shows how far the particle has come. With many rounds, not all are drawn. In reality one change of the voltage there and back takes {{swing}} ns, billionths of a second."
+        },
+        "gap": "Voltage across the gap",
+        "gap_hint": "The highest value the voltage reaches. At 4 kV one push gives a proton or deuteron at most 4 keV of energy, an alpha particle with its double charge 8 keV.",
+        "tuned": "Beat tuned off by",
+        "tuned_hint": "By so much the voltage changes faster than a slow particle goes round. Minus means slower.",
+        "strength": "Field in the middle",
+        "strength_hint": "More field makes the circles tighter and the beat faster.",
+        "radius": "Radius of the chamber",
+        "radius_hint": "When a circle is as large as the chamber, the particle has reached the edge.",
+        "top_tile": "Highest energy",
+        "radius_tile": "Circle there, radius",
+        "share_tile": "Share of the speed of light",
+        "pushes_tile": "Pushes until then",
+        "time_tile": "Time until then",
+        "beat_tile": "Beat of a slow particle",
+        "turn_tile": "The particle's beat there",
+        "ceiling_tile": "Limit without tuning off",
+        "ceiling_none": "none: every round takes the same time",
+        "edge_tile": "Energy of a circle at the edge",
+        "edge_none": "It would have to be as fast as light",
+        "status": {
+          "running": "The particle is on its way.",
+          "edge": "It has reached the edge. Pushes: {{pushes}}. The particle now has {{energy}} and {{share}} % of the speed of light.",
+          "slipped": "It fell out of step. The particle got no further than {{energy}} on a circle of {{radius}} radius. After that the voltage slowed it down again.",
+          "still": "After {{pushes}} pushes the calculation stops. The particle is still circling, with {{energy}} on a circle of {{radius}} radius."
+        }
+      },
+      "scene": {
+        "pushes": "Pushes:"
+      },
+      "chart": {
+        "push": "Push, as a share of the full voltage",
+        "drives": "drives on",
+        "brakes": "brakes",
+        "count": "Pushes:",
+        "caption": "Every push from the start to the end. At 1 the particle comes exactly in time. Below the zero line the voltage brakes it."
+      },
+      "circles": {
+        "caption": "Three protons in the small machine. The outermost has three times the way of the innermost and three times its speed. All three need 62 ns for half a round."
+      },
+      "model": {
+        "intro": "A magnetic field does not make a particle faster, it only steers it sideways. That makes a circle. A faster particle runs on a larger circle.",
+        "beat": "So often does a slow particle go round in a second. Speed and radius do not appear: the beat stays the same even as the particle gets faster.",
+        "beat_numbers": "In the small machine, at 0.525 T, a proton goes round 8.0 million times a second. This field is in the patent of Ernest Lawrence, the inventor of the cyclotron. There he brought protons into step with a radio wave 37.5 m long.",
+        "push": "Each push gives as much energy as the voltage has to offer at that moment. If the particle crosses the gap exactly at the highest value, φ is zero and the push is full.",
+        "edge": "This is the energy of a slow particle on a circle of radius r. The voltage does not appear: with less voltage it only takes more pushes.",
+        "edge_numbers": "The radius and voltage of the small machine are chosen: 11.5 cm and 4 kV. The proton reaches the edge after 44 pushes, in 2.7 millionths of a second. It then has 176 keV. A kiloelectronvolt, keV for short, is the energy a proton gets from 1000 volts. So 4000 volts have become 176,000.",
+        "fast_intro": "The beat stays quite the same only for slow particles. The closer a particle comes to the speed of light, the more sluggish it gets, and the longer a round takes.",
+        "fast": "γ grows with the energy, and the rounds become rarer. For a proton with 29 MeV, that is 29 million electronvolts, there are 3 % fewer.",
+        "large": "That is enough. The large machine has a radius of 4.5 m and 1.4 million volts across the gap. In the even field the proton still only gets to 29 MeV and a circle of 1.4 m. With every round it comes to the gap a little later, until the voltage has already changed and brakes.",
+        "growing": "The remedy is a field that gets stronger towards the outside, by exactly as much as the particle gets more sluggish. Then every round takes the same time again. In the model the proton reaches the edge that way, with 595 MeV and 79 % of the speed of light.",
+        "psi": "The example for it is the ring cyclotron of the Paul Scherrer Institute in Villigen, Switzerland. There the protons enter with 72 MeV at a radius of 2.1 m and leave the machine at 4.5 m with 590 MeV. The real cyclotron is a ring of eight magnets with four accelerating units between them. The page reckons with a whole disc, one gap and a start from rest."
+      },
+      "computed": {
+        "system": "Between two pushes the path is a half circle, and there are ready formulas for that. So the page reckons push by push. After each push the energy tells how much too late the particle comes to the next one.",
+        "slip": "By so much the particle falls out of step in every half round. δ says how far the beat is tuned off. In the field that grows outwards, γ drops out.",
+        "ceiling_intro": "For many small pushes in the even field a limit follows from this. It holds when the voltage changes exactly in the beat of a slow particle. This formula is derived here.",
+        "ceiling": "Four times the voltage gives only twice the energy.",
+        "tuned": "A trick helps further: let the voltage change a little too slowly. Then the particle first comes too early, makes up for the error and only after that comes too late. In the large machine a beat 3 % slower gives 70 instead of 29 MeV in the model.",
+        "left_out": "Left out are the width of the gap, traces of gas and the repulsion between the particles. A simple cyclotron also needs a field that gets a little weaker towards the outside, or the beam leaves its plane. That puts it out of step sooner. A lecture of the CERN Accelerator School names about 10 MeV as the limit for protons. So the figures for the even field are too favourable here."
+      },
+      "sweet": {
+        "answer": "One gives them many small pushes at the right moment instead of a single big one. For that a magnet leads them back to the same place again and again.",
+        "same": "The voltage can stubbornly keep the same beat. A particle twice as fast runs on a circle twice as large. Way and speed grow alike, so a round takes the same time.",
+        "limit": "This holds as long as the particle is much slower than light. After that every round takes a little longer. The particle comes to the gap later and later, and in the end the voltage brakes instead of driving it on.",
+        "beam_link": "The same beat in a beam that can be seen:"
+      },
+      "symbols": {
+        "f0": "rounds a second of a slow particle",
+        "q": "charge of the particle",
+        "B": "magnetic field, in the growing field the one in the middle",
+        "m": "mass of the particle at rest",
+        "En": "energy after the n-th push",
+        "U": "highest voltage across the gap",
+        "phi": "how far the particle is out of step at the n-th push",
+        "E": "kinetic energy of the particle",
+        "r": "radius of the circle",
+        "f": "rounds a second",
+        "gamma": "factor by which the particle gets more sluggish",
+        "c": "speed of light",
+        "delta": "how far the beat is tuned off, 0.01 means 1 % faster",
+        "gamma_n": "γ after the n-th push",
+        "Emax": "highest energy without tuning off"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cyclotron": {
+          "wave": {
+            "title": "The radio wave in the patent: 37.5 m",
+            "setting": "The small machine: a proton at 0.525 T.",
+            "reads": "This is the length of the radio wave that swings in the proton's beat.",
+            "why": "Checks the beat against Lawrence's patent. With today's constants it is 37.46 m, the patent gives three digits."
+          },
+          "edge": {
+            "title": "Energy at the edge of the small machine",
+            "setting": "A proton at 0.525 T on a circle of 11.5 cm radius.",
+            "reads": "This much energy belongs to the circle as long as the particle is slow.",
+            "why": "Checks the energy at the edge. The page uses γ here too, so it comes out lower by just under a ten-thousandth."
+          },
+          "slower": {
+            "title": "Fast protons go round less often",
+            "setting": "The large machine in the even field, where the proton is fastest.",
+            "reads": "This is how rounds, field and radius belong together, also near the speed of light.",
+            "why": "Checks by another way that γ enters the beat rightly. It is 8.13 instead of 8.38 million rounds a second."
+          },
+          "injected": {
+            "title": "72 MeV is 37 % of the speed of light",
+            "setting": "A proton as it enters the large ring at the Paul Scherrer Institute.",
+            "reads": "This is how the speed follows from the energy.",
+            "why": "Checks the speed against the institute's figure. The page reckons 37.1 %."
+          },
+          "ring": {
+            "title": "At 4.5 m radius: 590 MeV",
+            "setting": "The large machine with the field that grows outwards.",
+            "reads": "If every round takes the same time, the radius grows as the speed does.",
+            "why": "Checks the growing field against a real machine. The page gets 595 MeV, just under 1 % more. The radius of 2.1 m is known to two digits only, so 5 % are allowed.",
+            "step": "The institute gives energy and radius at the entrance and at the exit. From the entrance, 72 MeV at 2.1 m, follows the field in the middle: 0.55 T. With this field the page works out the energy at 4.5 m."
+          },
+          "ceiling": {
+            "title": "The limit in the even field",
+            "setting": "The large machine with only 10 kV across the gap, so that there are many pushes.",
+            "reads": "This is the most energy possible when the voltage changes in the beat of a slow particle.",
+            "why": "Checks the whole run, 320 pushes one after another, against a single formula. Both give 2.44 MeV.",
+            "step": "The source says what a push gives and how far a round puts the particle out of step. Dividing one by the other and adding up over all pushes gives sin φ = π·E²/(2·q·U·m·c²). At sin φ = 1 the braking begins."
+          }
+        }
+      },
+      "symbols": {
+        "cyclotron_lambda": "length of the radio wave",
+        "cyclotron_c": "speed of light",
+        "cyclotron_f0": "rounds a second of a slow particle",
+        "cyclotron_m": "mass of the particle at rest",
+        "cyclotron_q": "charge of the particle",
+        "cyclotron_B": "magnetic field",
+        "cyclotron_E": "kinetic energy",
+        "cyclotron_r": "radius of the circle",
+        "cyclotron_f": "rounds a second",
+        "cyclotron_v": "speed of the particle",
+        "cyclotron_gamma": "factor by which the particle gets more sluggish",
+        "cyclotron_v12": "speed at the entrance and at the exit",
+        "cyclotron_r12": "radius at the entrance and at the exit",
+        "cyclotron_Emax": "highest energy",
+        "cyclotron_U": "highest voltage across the gap"
+      }
+    }
+  }
+}

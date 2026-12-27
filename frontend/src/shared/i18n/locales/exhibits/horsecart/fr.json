@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "horsecart": {
+      "view_scene": "Un cheval devant une charrette, vus de côté",
+      "view_pairs": "Charrette, cheval et sol dessinés séparément, chacun avec les forces qui agissent sur lui",
+      "view_chart": "Graphique : ce que la glace donne au cheval selon la force avec laquelle il pousse",
+      "view": {
+        "speed": "{{value}} km/h",
+        "way": "{{value}} m",
+        "cart": "Charrette",
+        "horse": "Cheval",
+        "ground": "Sol",
+        "together": "Cheval et charrette ensemble",
+        "sum": "Somme :"
+      },
+      "chart": {
+        "gives": "ce que le sol donne au cheval (N)",
+        "needs": "ce qu’il faut pour que la charrette roule (N)",
+        "push": "force avec laquelle le cheval veut pousser (N)"
+      },
+      "at": {
+        "cart": "Un cheval se tient devant une charrette. Il la tire et, selon la troisième loi de Newton, la charrette tire le cheval tout aussi fort. On pourrait croire que les deux forces s’annulent et que rien ne se passe. Pourtant, ils démarrent.",
+        "page": "En haut, vous voyez les deux en route. En dessous, la charrette, le cheval et le sol sont écartés, chacun avec les seules forces qui agissent sur lui. Choisissez le sol et la force avec laquelle le cheval pousse, puis laissez-le démarrer."
+      },
+      "play": {
+        "title": "Le démarrage",
+        "hint": "Pour chaque corps, additionnez seulement ses propres flèches. Mettez ensuite le cheval sur la glace.",
+        "scene_caption": "La caméra les accompagne. Il y a 4 m entre deux poteaux.",
+        "pairs_caption": "Une même couleur désigne une paire : même grandeur, sens opposés, mais sur deux corps différents. Vers l’avant compte en plus, vers l’arrière en moins.",
+        "bodies": "Que regardons-nous ?",
+        "apart": "Chacun pour soi",
+        "together": "Cheval et charrette en un",
+        "ground": "Sol",
+        "grounds": {
+          "firm": "ferme",
+          "ice": "glace",
+          "smooth": "sans aucune prise"
+        },
+        "push_n": "Force avec laquelle le cheval veut pousser",
+        "push_n_hint": "Les sabots poussent le sol vers l’arrière, et le sol pousse le cheval vers l’avant tout aussi fort. Si les sabots glissent, les deux forces sont plus petites que ce qui est réglé ici.",
+        "cart_kg": "Masse de la charrette",
+        "cart_kg_hint": "Plus la charrette est lourde, plus ses roues sont retenues et plus elle prend lentement de la vitesse.",
+        "horse_kg": "Masse du cheval",
+        "horse_kg_hint": "Un cheval lourd a plus de prise, mais il doit aussi se mettre lui-même en mouvement.",
+        "rolling": "Résistance au roulement",
+        "rolling_hint": "La part du poids de la charrette avec laquelle le sol retient les roues. Pour une diligence sur un chemin de terre, c’était environ 0,04, et jusqu’à 0,07 dans la neige molle.",
+        "ground_n": "Le sol pousse le cheval",
+        "trace_n": "Traction sur la charrette et le cheval",
+        "wheels_n": "Le sol retient les roues",
+        "grip_n": "Les sabots glissent au-delà de",
+        "accel": "Accélération au démarrage",
+        "walk_s": "7 km/h atteints après"
+      },
+      "status": {
+        "start": "Tous deux sont immobiles. Les flèches montrent les forces à l’instant où le cheval commence à pousser.",
+        "stuck": "Ils ne démarrent pas. Le sol pousse le cheval avec {{ground}} et retient les roues tout aussi fort. La charrette ne roule qu’au-delà de {{wheels}}.",
+        "stuck_slips": "Les sabots glissent. Le cheval veut pousser avec {{push}}, mais ne trouve de prise que pour {{ground}}. La charrette ne roule qu’au-delà de {{wheels}}.",
+        "smooth": "Les sabots ne trouvent aucune prise. Le sol ne pousse pas le cheval, le cheval ne peut pas tirer la charrette, et toutes les forces sont nulles.",
+        "gathers": "{{speed}} km/h. Le sol pousse le cheval avec {{ground}} et ne retient les roues qu’avec {{wheels}}. Ce qui reste les fait accélérer tous les deux.",
+        "slips": "{{speed}} km/h, et les sabots glissent. Le cheval veut pousser avec {{push}}, mais ne trouve de prise que pour {{ground}}. Le sol retient les roues avec {{wheels}} : ils avancent donc quand même.",
+        "walk": "7 km/h, un pas tranquille. Le cheval ne pousse plus qu’avec la force qui retient les roues : {{wheels}}. Toutes les sommes sont nulles, et tous deux continuent à la même vitesse."
+      },
+      "model": {
+        "intro": "La troisième loi de Newton dit que les forces vont toujours par deux, de même grandeur et de sens opposés. Mais elles agissent sur deux corps différents. C’est la deuxième loi qui dit si un corps accélère, et seules comptent alors les forces qui agissent sur lui. Chaque corps a donc son propre calcul.",
+        "apart": "En haut, le cheval : le sol le pousse, la charrette le tire en arrière. En bas, la charrette : le cheval la tire, le sol retient ses roues. Tous deux accélèrent autant, car ils sont attachés.",
+        "together": "Si l’on additionne les deux lignes, la traction T disparaît. Pour les deux ensemble, seul compte ce que fait le sol : il pousse au sabot et retient à la roue."
+      },
+      "computed": {
+        "trace": "La traction entre le cheval et la charrette. Elle surmonte ce qui retient les roues et fait accélérer la charrette. Au démarrage, elle est plus petite que la poussée du sol, car une partie de celle-ci met le cheval lui-même en mouvement.",
+        "wheels": "C’est la force avec laquelle le sol retient des roues qui roulent. À l’arrêt, elles retiennent exactement autant que l’on tire, mais au plus cette valeur. Que démarrer ne soit pas plus dur que rouler est une simplification.",
+        "grip": "Les sabots ne peuvent pas pousser plus fort sans glisser. S’ils glissent, c’est le nombre plus petit du glissement qui vaut, et il vaut pour les deux forces de la paire.",
+        "grounds": "Nous n’avons pas trouvé de valeurs mesurées pour des sabots. La page prend donc les valeurs approximatives que le manuel d’OpenStax donne pour des chaussures : 0,9 sur du bois, 0,7 en glissant, et 0,1 sur la glace, 0,05 en glissant. La résistance au roulement ne change pas avec le sol ici, pour que l’on voie le seul effet de la prise.",
+        "walk": "Le cheval pousse régulièrement jusqu’à ce que tous deux aillent à 7 km/h, à peu près la vitesse d’un cheval au pas. Ensuite, il ne pousse plus qu’avec la force qui retient les roues.",
+        "left_out": "Ne sont pas calculés : les pentes, l’air, les à-coups de chaque pas, le poids et l’allongement des traits et le fait qu’ils tirent en biais. Le modèle ne dit pas combien de temps un cheval peut pousser si fort."
+      },
+      "sweet": {
+        "answer": "Parce que les deux forces ne tirent pas sur le même corps. La traction vers l’avant agit sur la charrette, la traction vers l’arrière sur le cheval. Seules des forces sur le même corps peuvent s’annuler. La charrette démarre dès que le cheval la tire plus fort que le sol ne retient ses roues. Le cheval démarre dès que le sol le pousse plus fort que la charrette ne le tire en arrière.",
+        "numbers": "Avec les nombres du début : le cheval pousse le sol vers l’arrière avec 1000 N, et le sol le pousse vers l’avant avec 1000 N. La charrette tire en arrière avec 750 N, il reste 250 N pour le cheval. Les mêmes 750 N tirent la charrette vers l’avant, les roues retiennent 392 N, il reste 358 N pour la charrette.",
+        "together": "Si l’on considère le cheval et la charrette comme un tout, les 750 N s’annulent vraiment, car les deux forces agissent alors à l’intérieur du même ensemble. Il reste 1000 moins 392, soit 608 N, et ils viennent du sol.",
+        "steady": "La charrette tire toujours tout aussi fort en arrière, même en route. À pas régulier, il ne reste rien sur aucun corps : cheval et charrette tirent l’un sur l’autre avec 392 N, et tous deux continuent simplement à la même vitesse. Il ne faut une force restante que pour aller plus vite.",
+        "ice": "La glace montre que c’est le sol qui décide. Avec les nombres de cette page, les sabots y tiennent jusqu’à 686 N. Si le cheval pousse avec 600 N, ils démarrent. S’il veut pousser avec 1000 N, les sabots glissent et ne trouvent plus de prise que pour 343 N. Or la charrette a besoin de plus de 392 N et reste sur place. Ici, pousser moins aide davantage.",
+        "chart_caption": "Le cheval du début, sur la glace. Ils ne démarrent que là où la ligne continue passe au-dessus de la ligne en tirets.",
+        "earth": "Et le sol ? 608 N agissent sur lui vers l’arrière, et il fait partie de la Terre. Elle est donc mise en mouvement elle aussi, mais si peu que cela ne se mesure pas : avec l’élan qu’elle reçoit jusqu’à ce que les deux aillent à 7 km/h, elle ne parcourrait pas deux centièmes de millimètre en un milliard d’années. Quand les deux s’arrêtent, cet élan repart lui aussi.",
+        "newton": "L’exemple est aussi ancien que la loi. Newton a écrit qu’un cheval qui tire une pierre au bout d’une corde est tiré tout autant vers la pierre.",
+        "tugofwar": "Deux personnes tirent sur une corde, et là aussi, ce sont les pieds qui décident :",
+        "fanboat": "Quand une force reste dans son propre chariot et ne produit rien :"
+      },
+      "symbols": {
+        "m": "masse du cheval",
+        "M": "masse de la charrette",
+        "a": "accélération des deux",
+        "F": "poussée du sol sur le cheval",
+        "T": "traction entre le cheval et la charrette",
+        "R": "force avec laquelle le sol retient les roues",
+        "g": "accélération de la pesanteur, 9,81",
+        "c": "résistance au roulement, part du poids de la charrette",
+        "Fmax": "poussée la plus forte sans glisser",
+        "mus": "coefficient de frottement statique : à quel point le sol tient"
+      }
+    },
+    "checks": {
+      "cases": {
+        "horsecart": {
+          "professor": {
+            "title": "Une professeure pousse un chariot",
+            "setting": "Une professeure de 65 kg tient lieu de cheval, son chariot pèse 19 kg. Elle pousse avec 150 N ; 24 N en tout la retiennent.",
+            "reads": "L’accélération des deux.",
+            "why": "La même énigme avec des nombres plus petits, tirée d’un manuel. Sur la page, les 24 N correspondent à une résistance au roulement de 0,129."
+          },
+          "hands": {
+            "title": "Ce qui en arrive au chariot",
+            "setting": "La même professeure avec le même chariot.",
+            "reads": "La force entre elle et le chariot.",
+            "why": "Le livre arrondit en chemin et obtient 53 N, le modèle 52,5 N. Le reste des 150 N met la professeure elle-même en mouvement."
+          },
+          "tow": {
+            "title": "Une charrette à vitesse régulière",
+            "setting": "Une charrette de 1000 livres, soit 454 kg, avec une résistance au roulement de 0,01.",
+            "reads": "La traction sur la charrette à vitesse régulière.",
+            "why": "La source donne 10 livres de force, soit 44,5 N. Il en faut si peu quand plus rien ne doit accélérer."
+          },
+          "slip": {
+            "title": "Quand les sabots glissent sur la glace",
+            "setting": "Le cheval de 700 kg sur la glace ; il pousse avec 680 N, juste sous la limite.",
+            "reads": "La poussée la plus forte sans glisser.",
+            "why": "C’est de cette limite que dépend le démarrage sur la glace.",
+            "step": "Le tableau donne 0,1 pour des chaussures sur la glace. Fois 700 kg, fois 9,81 m/s², cela fait 686 N."
+          },
+          "walk": {
+            "title": "Combien de temps jusqu’au pas",
+            "setting": "Les nombres du début : 1000 N, 700 kg et 1000 kg sur un sol ferme.",
+            "reads": "Le temps jusqu’à ce que tous deux aillent à 7 km/h.",
+            "why": "Vérifie le mouvement par l’élan au lieu de l’accélération.",
+            "step": "Il reste 608 N. Les deux ensemble font 1700 kg et ont besoin, pour aller à 1,94 m/s, d’un élan de 3306 kg·m/s. Divisé par 608 N, cela fait 5,4 s."
+          }
+        }
+      },
+      "symbols": {
+        "horsecart_F": "poussée du sol sur le cheval ; dans le manuel, sur la professeure",
+        "horsecart_m": "masse du cheval ; dans le manuel, de la professeure",
+        "horsecart_M": "masse de la charrette",
+        "horsecart_R": "force avec laquelle le sol retient les roues",
+        "horsecart_a": "accélération des deux",
+        "horsecart_T": "traction entre le cheval et la charrette",
+        "horsecart_g": "accélération de la pesanteur, 9,81",
+        "horsecart_c": "résistance au roulement, part du poids de la charrette",
+        "horsecart_Fmax": "poussée la plus forte sans glisser",
+        "horsecart_mus": "coefficient de frottement statique, 0,1",
+        "horsecart_t": "temps jusqu’au pas",
+        "horsecart_v": "vitesse au pas, 1,94"
+      }
+    }
+  }
+}

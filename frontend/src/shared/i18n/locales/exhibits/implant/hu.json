@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "implant": {
+      "at": {
+        "wires": "A cochleáris implantátum siket vagy súlyosan nagyothalló embereknek segíthet. Nem hangosítja a hangot, hanem megkerüli a fül sérült részeit: egy processzor csatornákra bontja a hangot, a belső fülben lévő kis elektródák pedig ezekkel közvetlenül a hallóideget ingerlik. A normális hallást nem állítja helyre.",
+        "try": "Küldjön át egy dallamot 4 csatornán, aztán 20-on, majd öt énekelt magánhangzót. Kapcsolja be a hangot, és hasonlítsa össze az eredetivel. Mi jut át, és mi vész el?"
+      },
+      "view_channels": "Egy kör, az idő jobbra, a hangmagasság felfelé: a hang vonalakként, a csatornák pedig, amelyekbe esik, felületekként.",
+      "view_levels": "Egy pillanat: a hang összetevői pálcikákként, az egyes csatornák erőssége oszlopokként, balra a mély, jobbra a magas hangok.",
+      "view_trick": "Mennyi marad a magánhangzókból és a dallam lépéseiből 1–32 csatornával.",
+      "view": {
+        "in": "ami bemegy: a hang összetevői",
+        "out": "ami kijön: az egyes csatornák erőssége",
+        "vowel": "„{{vowel}}” magánhangzó",
+        "note": "{{note}}. hang a {{notes}} közül"
+      },
+      "levels_caption": "A pálcikák mintájából csatornánként egyetlen szám marad: az oszlop magassága. Hogy a pálcikák hol álltak benne, azt az ideg nem tudja meg.",
+      "trick": {
+        "axis": "Csatornák száma",
+        "vowels": "helyesen felismert magánhangzók",
+        "tune": "a dallam megmaradó lépései",
+        "caption": "A modellben, a dallam 12 hangnemére és 11 hangmagasságú énekhangra átlagolva."
+      },
+      "play": {
+        "title": "Küldjön hangokat a csatornákon át",
+        "hint": "A kör vég nélkül ismétlődik, amíg meg nem állítja.",
+        "sound": "Ami bemegy",
+        "sounds": {
+          "tune": "Dallam",
+          "vowels": "Magánhangzók"
+        },
+        "heard": "Amit Ön hall",
+        "heards": {
+          "original": "Eredeti",
+          "tones": "Csatornák hangként",
+          "noise": "Csatornák zajként"
+        },
+        "take": "{{channels}} csatorna",
+        "channels": "Csatornák száma",
+        "channels_hint": "A belső fülben mind egyforma hosszúak, együtt 100-tól 8000 Hz-ig. A jelek 4-nél és 20-nál állnak.",
+        "note_hz": "A dallam első hangja",
+        "note_hz_hint": "Fütyülve, vagyis tiszta hangokkal. Az elején az a c, amely a zongorán három félhanggal a 440 Hz-es a fölött van.",
+        "voice_hz": "Az énekhang magassága",
+        "voice_hz_hint": "Ilyen magasan szólnak a magánhangzók. Az elején 120 Hz.",
+        "sound_hint": "Először halkítsa le. A hangokat a böngészője számolja. Ez ép fülnek szóló szimuláció, amilyet a kutatás használ; hogy implantátummal hogyan szól, azt ez az oldal nem tudja megmutatni. Semmit sem tárolunk.",
+        "caption": "Minél erősebb a szín, annál erősebb a csatorna. Az azonos csatornába eső hangok egyformán jönnek ki. Ami több mint 50 dB-lel a teljes hang alatt van, azt nem rajzoljuk meg.",
+        "vowels_tile": "Felismert magánhangzók, összesen {{of}}",
+        "changes_tile": "Megmaradó lépések, összesen {{of}}",
+        "off_tile": "Egy hang legnagyobb eltérése, félhangban",
+        "wide_tile": "Egy csatorna a belső fülben",
+        "status": {
+          "tune_none": "A dallam minden hangja ugyanabba a csatornába esik. A dallam eltűnt, a ritmus megmarad.",
+          "tune_some": "A dallam megmaradó lépései: {{changes}} közül {{kept}}. A többinél mindkét hang ugyanabba a csatornába esik, és egyformán jön ki.",
+          "tune_all": "Mind a {{changes}} lépés megmarad: a szomszédos hangok mindig más csatornába esnek.",
+          "vowels_one": "Egyetlen csatorna: minden magánhangzó egyformán jön ki.",
+          "vowels_all": "A modellben mind az öt magánhangzó megkülönböztethető még: mindegyik másként tölti meg a csatornákat.",
+          "vowels_some": "A modell által helyesen felismert magánhangzók: 5 közül {{right}}. A többit összetéveszti."
+        }
+      },
+      "sweet": {
+        "answer": "Csak azt jelzi a hallóidegnek, hogy a hang éppen milyen erős az egyes magasságtartományokban. Hogy a tartományon belül milyen hangok vannak, azt nem mondja meg. Egy magánhangzóhoz ez elég: erős és gyenge tartományok durva mintája. A dallam éppen abban rejlik, ami elvész.",
+        "numbers": "A modellben 4 csatornával a magánhangzók 96 %-a felismerhető, de a dallam lépéseinek csak 12 %-a marad meg. 20 csatornával az összes magánhangzó és a lépések 62 %-a, 32 csatornával 86 %-a.",
+        "people": "Az embereknél ugyanez látszik, saját számokkal: egy kísérletben a beszéd már három csatornával is jól érthető volt (Shannon és mások, 1995). Ahhoz, hogy ismert dallamokat a ritmusuk nélkül felismerjenek, az ép hallásúaknak akár 32 is kellett (Kong és mások, 2004)."
+      },
+      "model": {
+        "intro": "A processzor úgy dolgozik, mint egy vokóder: csatornákra osztja a hangot, mindegyikben megméri az erősséget, a finom hullámot pedig eldobja.",
+        "bands": "Itt vannak a csatornák határai: a belső fül egyforma hosszú darabjai, Greenwood térképével hangmagasságra lefordítva.",
+        "bands_numbers": "4 csatornával egy darab 6,3 mm hosszú, 20-szal már csak 1,3 mm. Az ép fülben ebbe a tartományba nagyjából 30 saját szűrője férne egymás mellé. A valódi processzoroknak saját táblázataik vannak; az egyforma darabok ennek az oldalnak a választása.",
+        "strength": "Egy csatorna erőssége annak a négyzetes középértéke, amit átenged. Egyenletes hangnál ez a csatornába eső részhangok összege.",
+        "lost": "A képlet csak azt ismeri, mekkorák a részhangok, azt nem, hogy a csatornán belül hol vannak. Ezért két azonos csatornába eső hang utána egyformán szól. A valódi implantátumok valamit még átadnak: ha az erősség az énekhang ütemében ingadozik, a magassága sejthető, többnyire 300 vagy 500 Hz-ig.",
+        "output": "Így teszi hallhatóvá az oldal a csatornákat: mindegyikhez egy állandó hang tartozik a közepén, olyan erős, amilyet mértünk. Zajként a csatorna sok véletlen hangja lép a helyére.",
+        "studies": "Ha egy hang burkolóját egy másik hang finom hullámával párosítjuk, a burkoló dönti el, milyen szavakat értünk, a finom hullám pedig azt, milyen magasságot hallunk (Smith, Delgutte és Oxenham, 2002). Az implantátum főleg a burkolót adja át. Az implantátumot viselők a dallamokat valóban főként a ritmusról ismerték fel (Kong és mások, 2004).",
+        "nerve": "A több drót nem segít korlátlanul. Egy 2008-as áttekintésben szereplő implantátumoknak 12–22 elektródájuk van. Egy 2001-es kísérletben viselőik mégis csak nagyjából hét vagy nyolc elektródáig értették egyre jobban a beszédet; az ép hallásúak a szimulációban legalább 20 csatornáig javultak (Friesen és mások). A modellben minden csatorna magában áll; a fülben egy elektróda árama a szomszédokat is eléri.",
+        "to_cochlea": "Miért van minden hangmagasságnak saját helye a belső fülben:",
+        "to_vowels": "Hogyan lesz a zümmögésből öt magánhangzó:"
+      },
+      "computed": {
+        "closed": "Zárt képletek, időbeli lépések nélkül. Hogy egy magánhangzó felismerhető marad-e, azt az öt ismert mintával való összevetés dönti el:",
+        "compare": "Az oldal minden ismert v magánhangzóra decibelben méri, mennyire tér el az egyes csatornák erőssége annak mintájától. Ha mind egyformán tér el, a hang csak hangosabb vagy halkabb. A legkisebb szórású magánhangzó nyer.",
+        "listener": "Ez a hallgató egy számológép: pontosan ismeri a mintákat, nem hall háttérzajt, és a nagyon gyenge csatornákat is felhasználja. Azt mutatja meg, mit tartalmaznak még a csatornák, nem azt, mit ért meg egy ember. 120 Hz-es énekhangnál két csatorna elég neki.",
+        "sound": "A dallam és a magánhangzók számoltak: a dallam tiszta hangokból, a magánhangzók egy énekhang részhangjaiból, olyan toradalakokkal, amelyeket Story mágneses rezonanciával mért ki. Minden hang és magánhangzó egyforma erős.",
+        "left_out": "Kimaradt: a mássalhangzók és minden, ami a hangban gyorsan változik; a hangerők összenyomása az ideg szűk tartományába; hogy egyes készülékek minden pillanatban csak a legerősebb csatornákat küldik; hogy a belső fülben 25 mm mélyen lévő elektróda is csak a nagyjából 513 Hz-nek megfelelő helyen van, így minden magasabban érkezik; és hogy az implantátummal való hallást meg kell tanulni."
+      },
+      "symbols": {
+        "f": "az i-edik határ a csatornák között, 0-tól N-ig",
+        "x": "a helye a belső fülben, a 35 mm-es hossz hányadaként, a belső végétől; x₀ a 100 Hz-hez, x_N a 8000 Hz-hez tartozik",
+        "N": "csatornák száma",
+        "E": "erősség az i-edik csatornában",
+        "s": "hang az i-edik csatornában",
+        "T": "idő, amelyre átlagolunk",
+        "a": "a h-adik részhang kitérése, az i-edik csatorna összes részhangjára",
+        "y": "a kijövő hang",
+        "m": "hangmagasság az i-edik csatorna közepén",
+        "t": "idő",
+        "D": "a v magánhangzótól való eltérések szórása",
+        "d": "eltérés az i-edik csatornában",
+        "mean": "az összes eltérés átlaga",
+        "V": "teljesítmény, amelyet az ismert v magánhangzó az i-edik csatornába vinne"
+      }
+    },
+    "checks": {
+      "cases": {
+        "implant": {
+          "wide": {
+            "title": "Egy csatorna a négyből: 6,337 mm",
+            "setting": "4 csatorna.",
+            "reads": "Greenwood térképe az emberre, 35 mm hosszúság, hangok 100-tól 8000 Hz-ig.",
+            "why": "Ellenőrzi, hogy a csatornák a belső fül egyforma hosszú darabjai.",
+            "step": "A térkép megfordítva: a 100 Hz a hossz 0,0817-énél, a 8000 Hz a 0,8059-énél van. A távolság szorozva 35 mm-rel, osztva 4-gyel."
+          },
+          "ear": {
+            "title": "Az ép fül szűrői: 29,92",
+            "setting": "A processzor tartománya, 100-tól 8000 Hz-ig.",
+            "reads": "A skála a fül szűrőit számolja egy hangmagasság alatt: 21,4 · log₁₀(1 + 4,37 · f), f kHz-ben.",
+            "why": "Ellenőrzi, hány szűrője van az ép fülnek ugyanabban a tartományban. A forrás a 21,33-at 21,4-re kerekíti, ezért az oldal 0,3 %-kal eltér."
+          },
+          "sixth": {
+            "title": "A dallam legmagasabb hangja: 880 Hz",
+            "setting": "A dallam a 440 Hz-es a fölötti c-n kezdődik.",
+            "reads": "A zongorán a hatodik a 880 Hz-es; a dallam c-től a-ig emelkedik.",
+            "why": "Ellenőrzi a dallam hangmagasságait."
+          },
+          "changes": {
+            "title": "20 csatorna: 7 lépésből 5",
+            "setting": "A dallam 523,3 Hz-től, 20 csatorna.",
+            "reads": "A dallam hangjai ismétlések nélkül: c g a g f e d c.",
+            "why": "Ellenőrzi, a dallam mely lépései maradnak meg.",
+            "step": "Minden hangnál megszámoljuk az alatta lévő csatornahatárokat: 5, 7, 8, 7, 7, 6, 6, 5. Kétszer áll egymás mellett ugyanaz a szám, a g–f és az e–d lépésnél. 5 váltás marad."
+          },
+          "off": {
+            "title": "Eltérés: 6,63 félhang",
+            "setting": "A dallam 523,3 Hz-től, 4 csatorna.",
+            "reads": "Greenwood térképe; tizenkét félhang kétszeres frekvencia.",
+            "why": "Ellenőrzi, milyen messze van a csatorna hangja a fütyülttől.",
+            "step": "A négy csatorna közül a másodiknak a közepe 767,4 Hz-nél van. Ez az első hang 1,466-szerese, tehát 6,63 félhanggal több. A többi hang közelebb van."
+          },
+          "power": {
+            "title": "„a” magánhangzó, második csatorna: 0,899",
+            "setting": "Magánhangzók 120 Hz-en, 4 csatorna.",
+            "reads": "A processzor szűri a hangot, és a burkolót veszi; Parseval szerint a négyzetes átlag a részhangok összege.",
+            "why": "Ellenőrzi egy csatorna erősségét magán a hangon.",
+            "step": "Az „a” hullámát egy periódus 400 pontjában számoljuk ki, egyszer teljesen, egyszer csak a 444 és 1269 Hz közötti részhangokkal. A négyzetes átlagok aránya 0,899."
+          }
+        }
+      },
+      "symbols": {
+        "implant_x": "hely a belső fülben, a hossz hányadaként a belső végétől",
+        "implant_f": "hangmagasság",
+        "implant_Delta": "egy csatorna hossza",
+        "implant_n": "az egymás mellé férő szűrők száma",
+        "implant_k": "a csatorna sorszáma 0-tól számolva, a dallam hangjaira",
+        "implant_delta": "távolság félhangban",
+        "implant_p": "a második csatorna része a teljesítményből",
+        "implant_s2": "hang a második csatornában",
+        "implant_s": "a teljes hang",
+        "implant_T": "egy periódus hossza"
+      }
+    }
+  }
+}

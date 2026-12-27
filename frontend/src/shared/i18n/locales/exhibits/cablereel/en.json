@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "cablereel": {
+      "view_reel": "Cut through the cable reel: the layers of the cable, coloured by their temperature, and the device beside it",
+      "view_chart": "Chart: the temperatures of the cable over time",
+      "view_bars": "Bars: what the cable bears for good with zero to six layers on the reel",
+      "view": {
+        "air": "Air: {{c}} °C",
+        "device": "Device",
+        "off": "unrolled: {{m}} m, {{c}}"
+      },
+      "chart": {
+        "hottest": "hottest point",
+        "outer": "outermost layer",
+        "off": "unrolled",
+        "temperature": "Temperature in °C",
+        "time": "Time in min"
+      },
+      "bars": {
+        "layers": "Layers on the reel",
+        "device": "Device: {{watts}} W"
+      },
+      "at": {
+        "reel": "A cable reel with 50 m of extension cable. A device that needs a lot of current is plugged into it. The cable can be unrolled completely, or the rest is simply left on the reel.",
+        "page": "Here you see the reel cut open. Every circle is the cable in cross-section, and its colour shows the temperature. Choose how many layers stay on the reel, and switch on."
+      },
+      "play": {
+        "title": "The reel under load",
+        "hint": "Switch on and watch the middle layers. Then unroll the cable and compare.",
+        "caption": "A cut through the upper half of the reel: the open core below, the layers above it. 12 minutes pass in one second.",
+        "chart_caption": "Starting from the temperature of the air. Dashed: 60 °C, as warm as this cable’s conductor may be for good. The upright line is the moment shown above.",
+        "watts": "Power of the device",
+        "watts_hint": "It is on the rating plate. Several devices on the same reel add up.",
+        "layers": "Layers on the reel",
+        "layers_hint": "Six layers are the whole 50 m. At 0 everything is unrolled.",
+        "room_c": "Temperature of the air",
+        "room_c_hint": "The cooler the air, the more the cable bears. Plug and socket set a limit all the same.",
+        "bears": "The cable bears for good",
+        "rest": "Final temperature, if below 160 °C",
+        "lasting": "60 °C reached after",
+        "amps": "Current",
+        "heat": "Heat in the whole cable",
+        "lost": "Voltage kept by the cable"
+      },
+      "status": {
+        "start": "No current flows yet. The cable is at {{room}} °C everywhere, like the air.",
+        "warm": "After {{min}} min the hottest point is at {{hot}}.",
+        "warm_hot": "After {{min}} min the hottest point is at {{hot}}. For good it may only have 60 °C.",
+        "rest": "After {{min}} min it hardly gets any warmer. The hottest point is at {{hot}}.",
+        "rest_hot": "After {{min}} min it hardly gets any warmer. The hottest point is at {{hot}}, more than the 60 °C allowed.",
+        "short": "After {{min}} min 160 °C is reached. This is where the model stops."
+      },
+      "verdict": {
+        "wound": "Wound like this, the cable bears {{now}} W for good in the model; fully unrolled, {{free}} W.",
+        "unrolled": "Fully unrolled, the cable bears {{free}} W for good in the model.",
+        "no_rest": "At {{watts}} W it goes on getting warmer until 160 °C is reached."
+      },
+      "model": {
+        "intro": "Current warms every cable. How warm it gets depends on how well it gets rid of the heat. For each layer on the reel the model follows what comes in and what goes out.",
+        "heat": "The heat the current makes in one metre of cable. It flows there and back, hence the 2. Twice the current makes four times the heat. The bracket says that hot copper conducts less well.",
+        "balance": "On the left is how fast layer k warms up. On the right is what the current brings, what goes to the air, and what the two neighbouring layers bring or take. Only the innermost and the outermost layer give anything to the air. For all others that part is zero."
+      },
+      "computed": {
+        "cable": "The cable is an H05VV-F with three cores of 1.5 mm², after the data sheet of Klaus Faber AG: 13.3 Ω per kilometre and core, 8.2 mm thick, 16 A in air of 30 °C with at most 60 °C at the conductor. From this follows how much heat it gives off when unrolled. PVC conducts heat at 0.2 W/(K·m), after the table of the standard IEC 60287.",
+        "reel": "The reel is assumed: an open core 155 mm across and 13 turns side by side. That puts the 50 m into six layers.",
+        "volts": "Even unrolled, the cable keeps some voltage for itself. At 2000 W it is about 12 V of 230 V over 50 m. When the cable is hot, it is more.",
+        "solved": "The computer steps all layers together, 10 seconds at a time, for up to eight hours. The final temperature follows directly from a set of equations. At 160 °C the calculation stops: PVC may be that hot at most for the length of a short circuit.",
+        "left_out": "Not included: the side walls of the reel, plugs and sockets, sun or a blanket on top, gaps between the turns, and the thermal switch. In the model the device always draws the same current, even when some voltage is missing."
+      },
+      "sweet": {
+        "answer": "Because the inner layers touch no air. Every metre of cable makes heat, wound up or not. Lying free, it gives it off all round. On the reel the heat of all layers has to leave through the innermost and the outermost one. In air of 30 °C the unrolled cable bears 3680 W for good in the model, but only 1010 W with six layers on the reel.",
+        "bars_caption": "What the cable bears for good in the model, by the number of layers on the reel. The dashed line is the device from the start.",
+        "skin": "You can count it on the cable’s skin. Around a free cable it measures a good 3 diameters. Where it lies beside itself in one layer, the model counts only the flat width at top and bottom, together 2. Every further layer brings new heat but no new skin.",
+        "share": "The share of the unrolled cable’s current that would be left if only the skin counted: 80 % with one layer, 33 % with six. But the heat also has to get through the layers. So in the model it is 27 % with six layers.",
+        "table": "Electricians use a table from the standard DIN VDE 0298-4. For one to five layers it allows 80, 61, 49, 42 and 38 % of the current. The model on this page arrives at 80, 56, 43, 36 and 31 %. From two layers on it is stricter than the standard.",
+        "slow": "The treacherous part is how slowly it happens. At 2000 W the hottest point is at 46 °C after 10 minutes, above 60 °C after 20 minutes and at 160 °C after 146 minutes. The outermost layer, the one you could touch, is then only at 121 °C.",
+        "runaway": "Hot copper conducts less well, so the same current heats a hot cable more. Above 1840 W the full reel no longer comes to rest below 160 °C in the model. At 3500 W there would be no final temperature at all: the heat grows faster than it finds its way out.",
+        "coil": "Does the reel act like an electromagnet? Hardly. The current flows there and back in the same cable, and the two magnetic fields almost cancel. It is the heat.",
+        "real": "Many cable reels carry two numbers, for example 1000 W wound up and 3500 W unrolled. Often a thermal switch is built in; the maker Brennenstuhl has it cut off at about 65 °C. On cable reels at building sites, the Swiss Federal Inspectorate for Heavy Current Installations (ESTI) writes that for large loads the cable must be unrolled completely, and that the maker’s instructions on the rating plate must be followed. The cable of this page is one for home and office; for building sites the same bulletin calls it unsuitable.",
+        "fuse": "What switches off when the current itself is too large:",
+        "downjacket": "Why a cover does not heat and still keeps warm:",
+        "powerline": "Why long lines need a high voltage:"
+      },
+      "symbols": {
+        "P": "heat in one metre of cable",
+        "R": "resistance of one conductor per metre, 0.0133 at 20 °C",
+        "I": "current",
+        "alpha": "growth of the resistance per degree, 0.00393",
+        "T": "temperature of the cable",
+        "Tk": "temperature of layer k, counted from the inside",
+        "t": "time",
+        "C": "heat one metre of cable takes for one degree, 81",
+        "G": "what one metre of layer k gives to the air per degree: 0.084 inside and outside, otherwise zero",
+        "TL": "temperature of the air",
+        "K": "what passes from layer to layer per metre and degree, 0.2",
+        "UV": "voltage kept by the cable",
+        "L": "length of the cable, 50",
+        "f": "share of the unrolled cable’s current",
+        "n": "number of layers"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cablereel": {
+          "one": {
+            "title": "One layer: 80 %",
+            "setting": "One layer on the reel, air at 30 °C.",
+            "reads": "What the cable bears for good, divided by the 3680 W of the unrolled one.",
+            "why": "The standard gives 0.80, the model arrives at 0.798. Both say: lying beside itself, the cable loses part of its skin."
+          },
+          "three": {
+            "title": "Three layers: 49 %",
+            "setting": "Three layers on the reel, air at 30 °C.",
+            "reads": "What the cable bears for good, divided by 3680 W.",
+            "why": "At 0.433 the model is 12 % stricter than the standard. In it the middle layer touches no air at all."
+          },
+          "five": {
+            "title": "Five layers: 38 %",
+            "setting": "Five layers on the reel, air at 30 °C.",
+            "reads": "What the cable bears for good, divided by 3680 W.",
+            "why": "Here the distance from the standard is largest: the model arrives at 0.311, which is 18 % less."
+          },
+          "coiled": {
+            "title": "The label: 1000 W wound up",
+            "setting": "All six layers on the reel, air at 30 °C.",
+            "reads": "What the cable bears for good.",
+            "why": "The model arrives at 1012 W. The label is from a reel with 40 m of rubber cable, but the same number is also printed on reels with only 10 m. So the good agreement is partly luck."
+          },
+          "unrolled": {
+            "title": "The label: 3500 W unrolled",
+            "setting": "Everything unrolled, air at 30 °C.",
+            "reads": "What the cable bears for good.",
+            "why": "The model arrives at 3680 W. That is the data sheet’s 16 A times 230 V. The maker stays a little below. The label is from a reel with 40 m of rubber cable."
+          },
+          "alone": {
+            "title": "One layer for ten minutes",
+            "setting": "One layer on the reel, 2000 W, air at 30 °C.",
+            "reads": "The temperature of the layer after 10 minutes.",
+            "why": "Tests the calculation in small steps on a case that a formula can solve.",
+            "step": "A single layer has no neighbours. Of its balance there remain the heat of the current and two sides towards the air. The solution is an exponential function. After 600 s it is 39.1 °C."
+          }
+        }
+      },
+      "symbols": {
+        "cablereel_f": "share of the unrolled cable’s current",
+        "cablereel_TL": "temperature of the air",
+        "cablereel_alpha": "growth of the resistance per degree, 0.00393",
+        "cablereel_C": "heat one metre of cable takes for one degree, 81",
+        "cablereel_Pn": "power the cable bears for good with n layers",
+        "cablereel_P0": "power it bears for good unrolled",
+        "cablereel_P": "power the cable bears for good",
+        "cablereel_U": "mains voltage, 230",
+        "cablereel_I6": "current at which the hottest of six layers reaches 60 °C",
+        "cablereel_I0": "current at which the unrolled cable reaches 60 °C",
+        "cablereel_T": "temperature of the layer",
+        "cablereel_a": "warming in the first moment",
+        "cablereel_b": "how fast the warming slackens",
+        "cablereel_t": "time since switching on, 600",
+        "cablereel_q": "heat per metre of cable at 20 °C, 2.01",
+        "cablereel_G": "what one unrolled metre gives to the air per degree, 0.263"
+      }
+    }
+  }
+}

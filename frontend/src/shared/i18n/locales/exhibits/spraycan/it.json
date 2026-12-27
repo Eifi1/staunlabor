@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spraycan": {
+      "at": {
+        "can": "Una bomboletta di gas compresso, vista in sezione, come quelle per soffiare via la polvere. Dentro non c’è aria, ma un gas liquefatto: sotto il liquido, sopra il suo vapore. Accanto, un termometro mostra la temperatura della bomboletta.",
+        "play": "Prema il pulsante e lo tenga premuto per un minuto. Poi provi con una bomboletta quasi vuota. E, per confronto, faccia uscire liquido invece di gas. Quando basta per la brina?"
+      },
+      "view_can": "Una bomboletta spray in sezione con del liquido dentro e un getto che esce dall’ugello, accanto un termometro",
+      "view_cooling": "La temperatura della bomboletta durante 60 secondi di spruzzo, sotto, tratteggiato, il punto di ebollizione del gas",
+      "view_filling": "Due curve secondo il contenuto: se esce gas, dopo dieci secondi una bomboletta quasi vuota è molto più fredda di una piena; se esce liquido, tutte restano calde quasi come la stanza",
+      "drawn": {
+        "clock": "dopo {{value}} s",
+        "temperature": "{{value}} °C",
+        "pressure": "pressione: {{value}} bar",
+        "out": "uscito: {{value}} g",
+        "flow": "flusso: {{value}} g/s"
+      },
+      "chart": {
+        "time": "tempo, s",
+        "temperature": "temperatura, °C",
+        "can": "bomboletta",
+        "boiling": "punto di ebollizione del gas",
+        "cooling_caption": "Il punto mostra il momento che vede sopra. La linea punteggiata è a 0 °C.",
+        "filling": "contenuto all’inizio, g",
+        "after_ten": "temperatura dopo dieci secondi, °C",
+        "vapour": "esce gas",
+        "liquid": "esce liquido",
+        "filling_caption": "Calcolato per l’isobutano in una stanza a 20 °C, con una valvola che a quella temperatura lascia passare 1 g/s."
+      },
+      "play": {
+        "title": "Raffreddi la bomboletta spruzzando",
+        "hint": "Un secondo qui sono quattro secondi di spruzzo. Appena cambia qualcosa, si ricomincia.",
+        "caption": "Il termometro mostra la temperatura di tutta la bomboletta, il segno il punto di ebollizione del gas. Getto e brina sono solo accennati; la brina compare appena la bomboletta è a 0 °C.",
+        "tap": "Che cosa esce",
+        "vapour": "Gas",
+        "liquid": "Liquido",
+        "gas": "Nella bomboletta c’è",
+        "butane": "Butano",
+        "isobutane": "Isobutano",
+        "r134a": "R-134a",
+        "fill": "Contenuto all’inizio",
+        "fill_hint": "Liquido e vapore insieme. Nel modello la bomboletta contiene mezzo litro.",
+        "flow": "Flusso dalla valvola a 20 °C",
+        "flow_hint": "La scheda tecnica di uno spray antipolvere indica 0,5 g/s. Secondo un produttore, quelli forti sono fino a tre volte più potenti. Quando la bomboletta si raffredda, il flusso cala.",
+        "room": "Temperatura della stanza",
+        "room_hint": "È anche quella della bomboletta all’inizio.",
+        "evaporated_tile": "Evaporato nella bomboletta",
+        "heat_tile": "Calore che è servito",
+        "latent_tile": "Calore per grammo, alla temperatura della stanza",
+        "frost_tile": "0 °C raggiunti dopo",
+        "never": "non in questo minuto",
+        "boiling_tile": "Punto di ebollizione del gas",
+        "half_tile": "Valvola chiusa: riscaldata a metà in",
+        "warm": "non ancora raffreddata",
+        "status": {
+          "shut": "La bomboletta è alla temperatura della stanza.",
+          "colder": "Nel modello la bomboletta è a {{value}} °C, {{drop}} °C più fredda della stanza.",
+          "frost": "Nel modello la bomboletta è a {{value}} °C. Se l’aria è abbastanza umida, si forma la brina.",
+          "floor": "Più fredda di così non diventa quasi: la bomboletta è al punto di ebollizione, {{boiling}} °C, e non esce quasi più nulla.",
+          "liquid": "Esce liquido. Nella bomboletta non evapora quasi nulla: è solo {{drop}} °C più fredda della stanza.",
+          "dry": "Dopo {{at}} s tutto il liquido è finito, a {{value}} °C. Qui il modello si ferma."
+        }
+      },
+      "model": {
+        "intro": "Perché la bomboletta diventa fredda? Il gas che esce deve prima formarsi dal liquido, dentro la bomboletta. Evaporare richiede calore, e il liquido lo prende da ciò che è più vicino: da sé stesso e dalla lamiera.",
+        "balance": "Il calore che serve all’evaporazione manca poi alla bomboletta. Per l’isobutano a 20 °C sono 334 J per ogni grammo. Con questo calore si riscalderebbero 80 g di acqua di 1 °C.",
+        "capacity": "Quanto scende la temperatura dipende da quanto resta nella bomboletta. Conta soprattutto il liquido, la lamiera poco: con 100 g di isobutano fa il 15 %.",
+        "to_clay": "Lo stesso freddo, con acqua e argilla:",
+        "pressure": "Con la temperatura scende anche la pressione. Nella bomboletta di isobutano ci sono 3,0 bar a 20 °C e ancora 1,6 bar a 0 °C. Per questo il getto si indebolisce quanto più a lungo si spruzza. Al punto di ebollizione la pressione è quella dell’aria esterna, e nulla spinge più fuori il gas.",
+        "to_pump": "Una macchina che vive di un gas che bolle al freddo, a bassa pressione:",
+        "liquid": "Da molte bombolette, per esempio di lacca, esce liquido attraverso un tubo pescante. Allora dentro deve evaporare solo quanto basta perché il vapore riempia lo spazio liberato. Per l’isobutano sono 0,014 g per ogni grammo che esce.",
+        "outside": "Il freddo non è sparito: il liquido evapora solo fuori e raffredda ciò che colpisce. Secondo la scheda tecnica di uno spray antipolvere, il contatto con il liquido può provocare congelamento.",
+        "frost": "La brina è acqua dell’aria congelata. A 20 °C e con il 50 % di umidità la bomboletta si appanna appena è più fredda di circa 9 °C. Sotto 0 °C può diventare brina.",
+        "to_dew": "Quando l’aria cede la sua acqua:"
+      },
+      "computed": {
+        "energy": "Il modello tiene il conto dell’energia nella bomboletta, venti volte al secondo. Il gas che esce porta via energia, l’aria della stanza ne restituisce un poco. Dall’energia e dalla massa che restano segue la temperatura.",
+        "tables": "Pressione, densità e calore di liquido e vapore vengono dalle tabelle dell’istituto americano NIST, da −30 a 30 °C. In mezzo si interpola.",
+        "nozzle": "Il flusso segue la pressione come attraverso un ugello. Finché la pressione nella bomboletta è più di circa 1,7 volte quella esterna, il gas passa nell’ugello alla velocità del suono.",
+        "half": "Richiusa la valvola, la bomboletta si riscalda lentamente. In questo tempo sparisce metà della differenza con la stanza. Dopo un minuto di spruzzo a 1 g/s con la bomboletta piena di isobutano sono 15 minuti. Solo la discesa è rapida: all’inizio l’evaporazione richiede così 334 W, e l’aria ne fornisce solo 13 W perfino a −11,7 °C.",
+        "assumed": "Si suppone una bomboletta di mezzo litro con 85 g di lamiera d’acciaio, 0,04 m² di superficie e uno scambio di 10 W/(m²·K) con l’aria, l’estremo basso di ciò che Wikipedia indica per l’aria.",
+        "measured": "Una misura di Jerry Adams invita alla prudenza. Fece funzionare per tre minuti una cartuccia di butano mezza piena sotto un fornello da campeggio. Ne evaporarono 7 g, e si raffreddò di 4 °C. Calcolato dai soli grammi sarebbero quasi 9 °C. Lui sospetta che sia arrivato calore dall’aria e dalla fiamma. La cartuccia piena si raffreddò di poco meno di 2 °C: anche nella misura, più è vuota, più è fredda.",
+        "left_out": "Sono tralasciati il calore della mano e quello dell’acqua che si deposita sulla bomboletta, le miscele di più gas e tutto ciò che è sciolto nel propellente. Inoltre qui tutta la bomboletta ha una sola temperatura; una vera è più fredda dove dentro c’è il liquido."
+      },
+      "sweet": {
+        "emptier": "Il trucco sta in ciò che c’è ancora dentro. Quando evapora 1 g di isobutano, nel modello una bomboletta con 100 g si raffredda di 1,2 °C, una con 30 g di 2,9 °C. C’è meno materia che possa cedere il calore. Perciò a 1 g/s la bomboletta piena (250 g) dopo dieci secondi è ancora a 15 °C e impiega 47,5 s per arrivare a 0 °C. Quella quasi vuota (30 g) dopo dieci secondi ci è quasi; a 0,5 g/s, il valore di una scheda tecnica, solo dopo 21 s.",
+        "liquid": "Se esce liquido a 1 g/s, negli stessi dieci secondi la bomboletta piena resta a 19,9 °C. Non conta quanto esce, ma quanto ne evapora già dentro la bomboletta.",
+        "floor": "E c’è un limite, il punto di ebollizione alla pressione dell’aria: −11,7 °C per l’isobutano, −26,1 °C per l’R-134a. Il butano puro bolle già a −0,5 °C. Con esso, nel modello, la bomboletta non diventa quasi più fredda del ghiaccio che fonde."
+      },
+      "symbols": {
+        "L": "calore che serve a un grammo per evaporare",
+        "dm": "massa che evapora",
+        "C": "calore che bomboletta e contenuto cedono per grado",
+        "dT": "di quanto si raffredda la bomboletta",
+        "m": "massa del liquido nella bomboletta",
+        "c": "calore che un grammo del liquido cede per grado",
+        "ms": "massa della lamiera d’acciaio",
+        "cs": "calore che un grammo d’acciaio cede per grado",
+        "dmv": "massa che evapora nella bomboletta",
+        "dm_liquid": "massa del liquido che esce",
+        "rho_v": "densità del vapore nella bomboletta",
+        "rho_l": "densità del liquido",
+        "E": "energia della bomboletta e del contenuto",
+        "t": "tempo",
+        "K": "calore che l’aria dà per secondo e per grado di differenza",
+        "Ta": "temperatura della stanza",
+        "T": "temperatura della bomboletta",
+        "flow": "massa che esce al secondo",
+        "h": "energia che un grammo di essa porta con sé",
+        "half": "tempo finché metà della differenza con la stanza è sparita"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spraycan": {
+          "boiling": {
+            "title": "Il punto di ebollizione dell’R-134a",
+            "setting": "R-134a, 30 g, dopo un minuto.",
+            "reads": "MG Chemicals, scheda tecnica di uno spray di R-134a puro: punto di ebollizione −26,2 °C.",
+            "why": "Verifica il limite sotto il quale il gas che esce non può raffreddare la bomboletta. Si confronta la casella «Punto di ebollizione del gas», −26,1 °C; dopo il minuto la bomboletta stessa è arrivata solo a −23,4 °C."
+          },
+          "pressure": {
+            "title": "La pressione nella bomboletta",
+            "setting": "Isobutano, 21,1 °C, valvola ancora chiusa.",
+            "reads": "NIOSH, guida tascabile alle sostanze chimiche: pressione di vapore dell’isobutano 3,1 atm a 70 °F.",
+            "why": "Verifica la pressione che spinge fuori il gas."
+          },
+          "latent": {
+            "title": "Il calore per un grammo di butano",
+            "setting": "Butano, stanza a 5 °C.",
+            "reads": "Jerry Adams (2017): 386 J fanno evaporare 1 g di butano.",
+            "why": "Verifica il calore di evaporazione. Il valore della fonte si adatta a 0 °C; a 5 °C ne serve un po’ meno."
+          },
+          "cooling": {
+            "title": "Dieci secondi calcolati a mano",
+            "setting": "Isobutano, 250 g, dopo 10 s.",
+            "reads": "NIST: isobutano a 20 °C, 334,33 J/g per evaporare, 2,3982 J/(g·K). Adams: 85 g di acciaio, 0,49 J/(g·K).",
+            "why": "Verifica il raffreddamento della bomboletta piena con una sola divisione.",
+            "step": "I 9,27 g usciti dopo 10 s si leggono sulla pagina. Si suppone che ne sia evaporato esattamente altrettanto, e si divide il calore necessario per ciò che liquido e lamiera cedono per grado. Non si conta che il vapore nella bomboletta cambia raffreddandosi; da qui la piccola differenza."
+          },
+          "liquid": {
+            "title": "Vapore per lo spazio vuoto",
+            "setting": "Isobutano, 250 g, esce liquido, dopo 10 s.",
+            "reads": "NIST: isobutano a 20 °C, liquido 556,86 kg/m³, vapore 7,9134 kg/m³.",
+            "why": "Verifica quanto poco evapora nella bomboletta quando esce liquido.",
+            "step": "Liquido e vapore riempiono sempre tutta la bomboletta. Il liquido che se ne va deve essere sostituito da vapore, e da qui segue la frazione. I 9,99 g si leggono sulla pagina."
+          },
+          "warming": {
+            "title": "Riscaldata a metà",
+            "setting": "Isobutano, 250 g, dopo 60 s.",
+            "reads": "Wikipedia: da 10 a 100 W/(m²·K) tra una superficie e l’aria. NIST: 2,3982 J/(g·K) a 20 °C.",
+            "why": "Verifica con quanta lentezza la bomboletta si riprende nella stanza.",
+            "step": "Restano 209,6 g di isobutano e 85 g di lamiera. Con 0,04 m² e 10 W/(m²·K) l’aria dà 0,4 W per grado. La differenza diminuisce poi in modo esponenziale. Il liquido freddo cede per grado un po’ meno che a 20 °C, da qui la piccola differenza."
+          }
+        }
+      },
+      "symbols": {
+        "spraycan_L": "calore che serve a un grammo per evaporare",
+        "spraycan_c": "calore che un grammo del liquido cede per grado",
+        "spraycan_steel": "calore che la lamiera d’acciaio cede per grado: 85 g per 0,49 J/(g·K)",
+        "spraycan_pT": "pressione del vapore sopra il liquido alla temperatura T",
+        "spraycan_Tb": "punto di ebollizione alla pressione dell’aria",
+        "spraycan_p0": "pressione dell’aria",
+        "spraycan_hv": "energia di un grammo di vapore",
+        "spraycan_hl": "energia di un grammo di liquido",
+        "spraycan_dT": "raffreddamento della bomboletta",
+        "spraycan_dm": "massa che è uscita",
+        "spraycan_M": "contenuto all’inizio",
+        "spraycan_dmv": "massa che è evaporata nella bomboletta",
+        "spraycan_rhov": "densità del vapore",
+        "spraycan_rhol": "densità del liquido",
+        "spraycan_half": "tempo finché metà della differenza con la stanza è sparita",
+        "spraycan_m": "massa ancora nella bomboletta",
+        "spraycan_K": "calore che l’aria dà per secondo e per grado di differenza"
+      }
+    }
+  }
+}

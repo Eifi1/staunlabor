@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "rulerbuzz": {
+      "at": {
+        "pluck": "Lay a ruler on the table so that part of it sticks out. Press it down at the edge, bend the free end down and let go. With much sticking out you see it swing; push it back and the swinging becomes a tone, and the tone rises.",
+        "you": "Here you pluck two rulers at once: one that you set, and below it the same one sticking out half as far. Count how often the short one swings while the long one swings once."
+      },
+      "view_scene": "Two rulers from the side, each held down on a table by a finger; the lower one sticks out half as far as the upper one, and both are swinging",
+      "view_trace": "Where the two rulers’ tips are during two swings of the long ruler",
+      "view_tones": "The frequency at each length over the edge for steel, beech and polystyrene: it falls steeply at first, then ever more gently",
+      "scene": {
+        "table": "Table",
+        "finger": "Finger",
+        "tone": "{{long}} cm: {{hz}} Hz"
+      },
+      "chart": {
+        "axis_time": "milliseconds since letting go",
+        "axis_length": "cm over the edge",
+        "whole": "as set",
+        "half": "half as long",
+        "trace_caption": "Where the two tips are: 0 is the plane of the table, −1 the place where they were let go. With the finger at the edge the swings are smooth. With the finger behind it the upper arc lasts longer than the lower one, and from about 1 cm behind the edge it also reaches higher.",
+        "tones_caption": "The frequency against the length for three rulers 1 mm thick, held at the edge. Dashed: 20 Hz, below which the ear no longer hears a tone."
+      },
+      "play": {
+        "title": "Pluck and count",
+        "hint": "First move the length and compare the two frequencies. Then move the finger away from the edge.",
+        "caption": "Slowed down {{times}} times, the swing enlarged. After 40 swings of the long ruler both are plucked again.",
+        "length": "Length over the edge",
+        "length_hint": "From the table’s edge to the tip of the upper ruler. The lower one sticks out half as far.",
+        "gap": "Finger behind the edge",
+        "gap_hint": "At 0 the finger presses right at the edge. Otherwise the ruler lifts off the edge on its way up and slaps it on its way back.",
+        "thickness": "Thickness",
+        "thickness_hint": "Twice as thick means twice as fast. The width does not matter.",
+        "material": "Material",
+        "steel": "Steel",
+        "beech": "Beech",
+        "polystyrene": "Polystyrene",
+        "whole": "The ruler as set",
+        "half": "The ruler half as long",
+        "up": "Tip above",
+        "up_note": "frequency of the ruler in the air",
+        "down": "Tip below",
+        "down_note": "frequency of the ruler on the edge",
+        "lost": "Into overtones, long",
+        "lost_half": "Into overtones, short",
+        "lost_note": "of the energy at each change",
+        "sound_hint": "First the long ruler, then the short one, at their true pitch and equally loud, for as long as the film runs. Small loudspeakers hardly play the low tones.",
+        "status": {
+          "edge": "The finger presses at the edge: the ruler half as long swings exactly four times as fast.",
+          "behind": "The finger presses behind the edge: the ruler half as long swings only {{ratio}} times as fast."
+        },
+        "heard": {
+          "both": "Both swing fast enough for a tone you can hear.",
+          "short": "The long one swings fewer than 20 times a second, its lowest tone is too low to hear; that of the short one can be heard.",
+          "none": "Both swing fewer than 20 times a second, their lowest tone is too low to hear."
+        }
+      },
+      "model": {
+        "tone_intro": "The part over the edge is a beam held at one end and free at the other. Bent, it is pulled back by its stiffness; its mass carries it on past the middle.",
+        "tone": "The frequency of the slowest swing. The length stands squared below the line: half as long, four times as fast. The thickness counts once, the width not at all, since a wider ruler is stiffer and heavier in the same measure.",
+        "tone_numbers": "A steel ruler 1 mm thick that sticks out by 15 cm swings at 36.1 Hz, at 7.5 cm at 144.5 Hz.",
+        "round_intro": "If the finger presses a little behind the edge, two rulers take turns. With the tip above, the ruler lifts off the edge and swings from the finger on, so it is longer. As it comes down it slaps the edge, and only the part in front of the edge still swings widely.",
+        "round": "A whole swing is made of half a swing of each kind. It lasts the mean of the two periods.",
+        "round_numbers": "With the finger 1 cm behind the edge, the ruler from the start has 31.7 Hz above and 35.0 Hz below, together 33.3 Hz. The one half as long comes to 123.0 Hz, 3.7 times as much instead of four times.",
+        "slap": "At each change the motion does not quite fit the new shape. What does not fit goes into faster vibrations, the overtones. In the model, with the finger 1 cm behind the edge, this is 0.1 % of the energy for the long ruler and 0.5 % for the short one; at 3 cm it is already 1.0 % and 3.6 %."
+      },
+      "computed": {
+        "edge_intro": "While the ruler lies on the edge it is clamped at the finger, supported at the edge and free at the tip. Slope and bending must be the same on both sides of the edge. This gives an equation for the frequency that can only be solved by closing in on the answer.",
+        "edge": "The smallest x is wanted. Its square takes the place of 3.516 in the formula for the frequency. As the finger moves to the edge, x becomes 1.8751, whose square is 3.516.",
+        "chosen": "Our choice is how fast the swinging fades: a quality factor of 50, the lower end of what Selfridge and co-authors let one set in their sound model. Stiffness and density are values from tables; your ruler may differ.",
+        "left_out": "Left out: what the overtones do after a slap and how they change the next one, that the ruler also moves behind the finger, that a finger gives way, and the sound of the table. So a real ruler sounds rougher.",
+        "sound": "What you hear is the acceleration of the tip, without the overtones of the slap. The sound stays silent until you switch it on; nothing is stored or sent."
+      },
+      "sweet": {
+        "answer": "A shorter ruler is much stiffer, and lighter too. At half the length it takes eight times the force to bend the tip as far, and only half the mass is swinging. Together that makes sixteen, and the frequency grows with its square root: four times as high, which is two octaves.",
+        "string": "A string cut in half sounds only twice as high, one octave. It is pulled back by its tension, the ruler by its own stiffness.",
+        "material": "Steel is 17 times as stiff as beech, but also 11 times as heavy. So at the same thickness and length it sounds only 1.24 times as high. Polystyrene is light but very soft and stays far behind. A steel ruler 1 mm thick, held at the edge, swings fewer than 20 times a second from about 20 cm on: its lowest tone is then too low to hear.",
+        "table": "And the buzz? That comes from the table. If the finger does not press right at the edge, the ruler slaps it in every swing. This interplay is what gives the twang its distinctive sound, write Selfridge and co-authors, who in 2022 rebuilt it as a sound effect.",
+        "fork": "Two such beams swinging against each other are a tuning fork:",
+        "bars": "And this is how bars sound that are free at both ends:"
+      },
+      "symbols": {
+        "f": "frequency, swings per second",
+        "d": "thickness of the ruler",
+        "L": "length over the edge",
+        "E": "Young’s modulus, the stiffness of the material",
+        "rho": "density of the material",
+        "fo": "frequency of the ruler while the tip is above",
+        "fu": "frequency of the ruler while the tip is below",
+        "x": "number for the swing of the part in front of the edge",
+        "p": "the same number for the part between finger and edge",
+        "a": "distance of the finger from the edge"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulerbuzz_f": "frequency, swings per second",
+        "rulerbuzz_d": "thickness of the ruler",
+        "rulerbuzz_L": "length over the edge",
+        "rulerbuzz_E": "Young’s modulus, the stiffness of the material",
+        "rulerbuzz_rho": "density of the material",
+        "rulerbuzz_fo": "frequency of the ruler while the tip is above",
+        "rulerbuzz_fu": "frequency of the ruler while the tip is below",
+        "rulerbuzz_a": "distance of the finger from the edge",
+        "rulerbuzz_Lo": "length from the finger to the tip",
+        "rulerbuzz_Lu": "length of a ruler held at the edge that swings as fast"
+      },
+      "cases": {
+        "rulerbuzz": {
+          "tone": {
+            "title": "The tone of 15 cm of steel: 36.1 Hz",
+            "setting": "Steel, 1 mm thick, 15 cm over the edge, the finger at the edge.",
+            "reads": "Wikipedia gives the number 3.5160 for the beam clamped at one end, and the second moment of area b·h³/12 for a rectangular section.",
+            "why": "Checks the ruler’s lowest tone, from which all else follows."
+          },
+          "half": {
+            "title": "Half as long, four times as high",
+            "setting": "Steel, 1 mm thick, 15 cm and 7.5 cm over the edge, the finger at the edge.",
+            "reads": "According to Wikipedia the length stands squared below the line.",
+            "why": "Checks the answer to this page’s question."
+          },
+          "thick": {
+            "title": "Twice as thick, twice as high",
+            "setting": "Steel, 2 mm instead of 1 mm thick, 15 cm over the edge, the finger at the edge.",
+            "reads": "Selfridge and co-authors use the radius of gyration h/√12 of a rectangle; the frequency is proportional to it.",
+            "why": "Checks how the thickness counts."
+          },
+          "beech": {
+            "title": "A wooden ruler: 87.4 Hz",
+            "setting": "Beech, 3 mm thick, 15 cm over the edge, the finger at the edge.",
+            "reads": "Selfridge and co-authors give the number 1.8751 for the clamped bar, the Wood Database 11.86 GPa and 720 kg/m³ for American beech.",
+            "why": "Checks a second material against a second source."
+          },
+          "edge": {
+            "title": "On the edge: longer by a quarter of the gap",
+            "setting": "Steel, 1 mm thick, 15 cm over the edge, the finger 0.5 cm behind it; the tip below.",
+            "reads": "Selfridge and co-authors describe how the ruler strikes the desk and the edge forms a second, shorter cantilever.",
+            "why": "Checks the ruler lying on the edge: 35.5 Hz.",
+            "step": "Behind the edge the ruler gives way a little, up to the finger. For a small gap a this lowers the frequency by the share a/(2L), just as if the ruler were longer by a/4. This is only the first step of an approximation, hence the tolerance of 0.1 %."
+          },
+          "round": {
+            "title": "Two half swings: 33.3 Hz",
+            "setting": "Steel, 1 mm thick, 15 cm over the edge, the finger 1 cm behind it.",
+            "reads": "Selfridge and co-authors: above, the ruler swings at its full length; passing through, it strikes the desk; and below, the part in front of the edge swings.",
+            "why": "Checks the tone when air and table take turns.",
+            "step": "Above, the ruler is 16 cm long; below, it acts like 15.25 cm. Half of each period counts. As the quarter is an approximation, a deviation of 0.1 % is allowed."
+          }
+        }
+      }
+    }
+  }
+}

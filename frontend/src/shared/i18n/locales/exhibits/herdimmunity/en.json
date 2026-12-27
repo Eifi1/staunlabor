@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "herdimmunity": {
+      "view": "A town of {{people}} people, {{open}} of them unprotected; ill now: {{ill}}, have been ill: {{had}}",
+      "view_hundred": "Bars: how many of a hundred outbreaks reached which share of the unprotected",
+      "hundred_axis": "unprotected people who fell ill, %",
+      "chart": {
+        "view": "The share that has to be immune rises with R₀, steeply at first, then flat towards 100 %",
+        "axis_share": "immune needed, %",
+        "axis_r0": "infections per person, R₀",
+        "flu": "Flu, in addition",
+        "measles": "Measles"
+      },
+      "at": {
+        "town": "A town of 1600 people. Green squares are vaccinated, blue dots are not. One unprotected person catches measles and infects others, and they infect others again.",
+        "do": "Start the outbreak. Then raise the share of the vaccinated until the chains break off. Last, let the unprotected live close together."
+      },
+      "play": {
+        "title": "Does the chain break off?",
+        "hint": "Once started, the outbreak runs round by round. The dice draw another outbreak in the same town. “To the end” shows at once how it turns out.",
+        "caption": "Green squares: vaccinated. Blue dots: unprotected. Red: ill now, with lines from the person who infected them. Rings: have been ill and are now immune. Whoever lives at an edge has neighbours at the opposite edge.",
+        "dice": "Another outbreak",
+        "to_end": "To the end",
+        "measles": "Measles",
+        "flu": "Flu",
+        "r0": "Contagion R₀",
+        "r0_hint": "How many people one ill person infects on average while nobody is immune. The marks: 15 for measles and 1.3 for the seasonal flu. The 1.3 was measured when many were already immune.",
+        "vaccinated": "Vaccinated",
+        "vaccinated_hint": "In the model the vaccine protects fully. Whoever is not vaccinated counts as unprotected.",
+        "clustered": "Living together",
+        "clustered_hint": "This part of the unprotected lives in four groups. At 0 % they all live scattered at random.",
+        "meet": "Who meets whom?",
+        "neighbours": "mostly neighbours",
+        "anyone": "everyone alike"
+      },
+      "status": {
+        "start": "One of {{all}} unprotected people is ill. Of an ill person’s contagious contacts, {{met}} on average are with unprotected people at the start.",
+        "fades": "That is fewer than one: most chains soon break off.",
+        "even": "That is just one: it mostly stays small.",
+        "grows": "That is more than one: it can grow into a large outbreak.",
+        "gap": "By the simple formula enough are vaccinated, but the unprotected live close together.",
+        "round": "Round {{round}}: newly ill {{fresh}}, so far {{sofar}} of {{all}} unprotected.",
+        "over": "Over. {{ill}} of {{all}} unprotected were ill, {{spared}} were spared.",
+        "all": "Over. All {{all}} unprotected were ill."
+      },
+      "figures": {
+        "title": "The same town, a hundred outbreaks",
+        "threshold": "Immune needed, 1 − 1/R₀",
+        "mean": "Unprotected ill, on average",
+        "small": "Outbreaks under a tenth",
+        "caption": "Of a hundred outbreaks: on the left the small ones, on the right those that reached almost all the unprotected. The bar of your outbreak is outlined once it is over."
+      },
+      "model": {
+        "intro": "An ill person has a number of contagious contacts. If such a contact is with someone unprotected, that person falls ill. If it is with someone vaccinated, or with someone who has had the disease, the chain ends there. This protection, which reaches the unvaccinated too, is called herd immunity.",
+        "threshold": "With nobody immune, one person infects R₀ others on average. If the share p is immune, R₀·(1 − p) of them are left. If that is below 1, the ill become fewer from round to round. This assumes that everyone meets everyone equally often.",
+        "threshold_numbers": "For measles R₀ is usually taken as 12 to 18, which gives 92 to 94 % immune. For the seasonal flu R₀ cannot be determined, because many are immune from earlier flus or a vaccination. Despite that immunity one person still infected 1.3 others on average (confidence interval 1.2 to 1.4). So of those still unprotected another 23 % would have to become immune, between 17 and 29 %. For measles too, R₀ depends on how people live, and different methods estimate it differently.",
+        "effect": "If a vaccine does not protect everyone who gets it, more people have to be vaccinated than immune. If E is smaller than p_c, even vaccinating everyone is not enough.",
+        "effect_numbers": "An example with an assumed figure: if 95 of 100 vaccinated people became immune, a good 98 % would have to be vaccinated at R₀ = 15 instead of 93 %. In the town above the vaccine protects fully, so E = 1.",
+        "met": "When unprotected people live close together, they meet other unprotected people more often. What counts then is not their share of the town but their share among an ill person’s contacts.",
+        "met_numbers": "In the town with 95 % vaccinated and R₀ = 15, an ill person has 0.73 contacts with unprotected people if these live scattered, and 4.53 if they live in four groups. The number of vaccinated is the same in both cases. The four groups are an extreme case that we chose.",
+        "epidemic_link": "How a wave rises and falls when everyone meets everyone alike:"
+      },
+      "symbols": {
+        "r0": "infections by one ill person, on average, when nobody is immune",
+        "p": "share of the immune",
+        "pc": "share that has to be immune",
+        "vc": "share that has to be vaccinated",
+        "e": "share of the vaccinated who become immune",
+        "r": "contagious contacts of an ill person with unprotected people, on average at the start",
+        "q": "share of the contacts that are with unprotected people",
+        "pk": "probability of exactly k contagious contacts",
+        "k": "number of contagious contacts of an ill person",
+        "euler": "Euler’s number, 2.718"
+      },
+      "computed": {
+        "town": "The town is a square of 40 by 40 places. People who mostly meet neighbours have 8 in 10 contacts among the 48 people around them and the rest anywhere. We chose these numbers and the four groups; they are not measured.",
+        "lot": "How many contagious contacts an ill person has is drawn by lot, with R₀ as the mean. Then it is drawn for each contact whom it is with.",
+        "hundred": "The browser runs every town a hundred times, each time with another first person and other contacts. The dice go through these hundred outbreaks in turn.",
+        "mean": "The number of contacts with unprotected people is a mean over all the unprotected at the start. In the middle of a group it is higher. The same neighbour can also be met twice, so slightly fewer people fall ill than the number suggests.",
+        "left_out": "Much is left out: vaccines whose protection is incomplete or wanes, how long someone is ill, families, schools and travel. Nor does the model know that ill people stay at home, or that some people meet far more others than most do."
+      },
+      "sweet": {
+        "answer": "Chains of infection end at vaccinated people. If enough people are vaccinated, an ill person meets fewer than one unprotected person on average. The chain then mostly breaks off before it comes to the other unprotected people.",
+        "town": "In the town above, with measles and the unprotected scattered, this helps little for a long time: with 80 % vaccinated, 83 % of the unprotected still fall ill, on average over a hundred outbreaks. With 90 % it is 13 %, with 95 % only 3 %.",
+        "caption": "Above the curve enough people are immune, if everyone meets everyone equally often. Thick: the ranges for flu and measles. For flu the share comes on top of the immunity already there. The green dot is your town.",
+        "clusters": "But the share alone is not enough. If in this model, with 95 % vaccinated, all the unprotected live in the four groups, 85 % of them fall ill on average instead of 3 %. That is an extreme case with groups and contacts we chose: an ill person there meets about 6 times as many unprotected people. If everyone meets everyone equally often, though, the groups change hardly anything.",
+        "truelove": "Shaun Truelove and colleagues worked this out for measles in 2019, with R₀ = 15 and 95 % immune: strong clustering raised the infections per person from 0.75 to 1.29, only 1.7 times as many, and the immunity needed from 93 to 96 %. They recall Ohio, where 380 people in an Amish community had measles in 2014, although across the state more than 92 % of the children in kindergarten were vaccinated.",
+        "who": "For measles the World Health Organization names at least 95 % with two doses of vaccine. It also warns that a high national average can hide gaps in single communities.",
+        "friends_link": "Why well-connected people count for more here:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "herdimmunity": {
+          "measles": {
+            "title": "Measles: 93 % immune",
+            "setting": "R₀ = 15. The button also sets 94 % vaccinated, just above.",
+            "reads": "The share of the immune from which one ill person infects fewer than one other on average.",
+            "why": "Checks the threshold. By hand: 14/15 = 0.9333, which the source rounds to 93 %. 0.5 % is allowed."
+          },
+          "flu": {
+            "title": "Flu: 23 % in addition",
+            "setting": "1.3 infections per person although some are already immune. The button also sets 24 % vaccinated, just above; the town then stands for those still unprotected.",
+            "reads": "The share of those still unprotected that has to become immune in addition, so that one ill person infects fewer than one other on average.",
+            "why": "Checks the same formula for low contagion. The 1.3 is from Chowell and colleagues. By hand: 0.3/1.3 = 0.2308, which the table on Wikipedia rounds to 23 %. 0.5 % is allowed."
+          },
+          "met": {
+            "title": "95 % vaccinated: 0.75 contacts",
+            "setting": "R₀ = 15, 95 % vaccinated, scattered, and everyone meets everyone equally often.",
+            "reads": "How many of an ill person’s contagious contacts are with unprotected people, counted in the town.",
+            "why": "Checks the counting in the town. Nobody meets themselves, so it is 79 of 1599 instead of 80 of 1600, which gives 0.741. 2 % is allowed."
+          },
+          "clusters": {
+            "title": "Living together: 96 % instead of 93 %",
+            "setting": "R₀ = 15. Because of the clustering an ill person meets 1.72 times as many unprotected people, after Truelove and colleagues.",
+            "reads": "The share that has to be immune with this clustering.",
+            "why": "Checks the threshold for unprotected people who live close together. By hand: 1 − 1/25.8 = 0.961. 0.5 % is allowed."
+          },
+          "wave": {
+            "title": "Without a vaccine: 80 % fall ill",
+            "setting": "R₀ = 2, nobody vaccinated, everyone meets everyone equally often.",
+            "reads": "The share who fall ill, on average over those of the hundred outbreaks that reached more than a tenth.",
+            "why": "Checks the outbreaks drawn by lot against the formula for the end of a wave, which gives r = 0.797. It knows no chains that break off early by chance, so these are not counted. 1 % is allowed."
+          },
+          "who": {
+            "title": "The WHO’s 95 %",
+            "setting": "R₀ = 18, the upper end for measles, and 95 % vaccinated.",
+            "reads": "The share that has to be immune at the highest contagion.",
+            "why": "Compares the threshold with the World Health Organization’s target. By hand: 17/18 = 0.944, just below the round number 95 %. 1 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "herdimmunity_R0": "infections by one ill person, on average, when nobody is immune",
+        "herdimmunity_pc": "share that has to be immune",
+        "herdimmunity_v": "share of the vaccinated",
+        "herdimmunity_R": "contagious contacts of an ill person with unprotected people, on average",
+        "herdimmunity_pcs": "share that has to be immune when the unprotected live close together",
+        "herdimmunity_phi": "how many times more often a contact is with unprotected people than when they are scattered",
+        "herdimmunity_r": "share who have been ill in the end",
+        "herdimmunity_Rp": "infections by one ill person at the start, on average, when some are already immune",
+        "herdimmunity_extra": "share of those still unprotected that has to become immune in addition"
+      }
+    }
+  }
+}

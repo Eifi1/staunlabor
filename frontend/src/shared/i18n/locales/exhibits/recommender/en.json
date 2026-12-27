@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "recommender": {
+      "view": "Table of stars: your row on top with the guess for the western, {{guess}}, below it {{others}} more rows, each with its likeness to you",
+      "view_pushes": "How the others push the guess from your average {{mean}} to {{guess}}",
+      "alike": "alike",
+      "you": "You",
+      "films": {
+        "space": "Space",
+        "love": "Love",
+        "heist": "Heist",
+        "horror": "Horror",
+        "animals": "Animals",
+        "western": "Western"
+      },
+      "rules": {
+        "film": "the film’s average",
+        "strict": "the film’s average, set to your strictness",
+        "like": "weighted by likeness"
+      },
+      "at": {
+        "rate": "You give five kinds of film their stars, as you like them: space, love, heist, horror, animals. About the western you say nothing. Yet there is a number there straight away.",
+        "others": "The calculation knows nothing about the films themselves. All it has is the stars of eight others, whom we made up. Does it get you right?"
+      },
+      "play": {
+        "title": "Rate five films, have the sixth guessed",
+        "hint": "Set your stars and watch the guess for the western. None of it is stored or sent.",
+        "turn": "Turn all round",
+        "again": "Back to the start",
+        "caption": "On the right is how alike someone judges: +1 is exactly like you, −1 exactly the other way round, 0 neither.",
+        "unseen": "0 means not seen. The film then does not count.",
+        "table": "The others",
+        "tables": {
+          "eight": "Eight made up",
+          "paper": "Example of 1994"
+        },
+        "paper": "An example from the research paper of 1994. In it Ken, Lee, Meg and Nan rate messages on the net, not films. You are Ken: 1, 5, 0, 2 and 4 stars. Nan has not rated the sixth and so does not count.",
+        "guess": "Guess for you",
+        "everyone": "Average of the others"
+      },
+      "status": {
+        "none": "No comparison possible yet. It takes two films to which you give different numbers of stars and which others have rated too.",
+        "guess": "Guessed for the western: {{stars}} stars. Most weight: {{names}}.",
+        "edge": "The sum comes to {{value}}, but the scale ends at {{stars}}."
+      },
+      "town": {
+        "title": "Is the guess right?",
+        "hint": "A made-up town: 200 people have seen every film, 100 newcomers only a few. For each newcomer ten further films are guessed and compared with the stars they give themselves.",
+        "other": "Another town",
+        "miss": "typical error in stars",
+        "films": "films rated",
+        "caption": "The lower the line, the better the guess. Dashed upright: the number of films you have set.",
+        "rated": "Films a newcomer has rated",
+        "taste": "Difference in tastes",
+        "taste_hint": "By so many stars one’s own taste typically shifts a rating. At 0 everybody has the same.",
+        "chance": "Chance in every rating",
+        "chance_hint": "By so many stars a rating typically varies for no reason at all, with one’s mood for example.",
+        "figures": "Typical error in stars"
+      },
+      "sweet": {
+        "answer": "This method knows nothing about films. It looks for people whose stars rise and fall with yours, and sees what they gave the film you do not know yet.",
+        "opposite": "Someone who always judges the other way round helps just as much. At the start of this page Dan counts most, with −0.91. Dan gives the western only one star, 1.8 below Dan’s own average. That lifts your guess by 0.29 stars.",
+        "none": "As soon as a comparison is possible, this shows who pushes the guess which way.",
+        "caption": "From your average to the guess. The first number says how alike someone judges, the second how far the western lies above or below that person’s own average. Two equal signs push up, two different ones push down.",
+        "own_mean": "What counts is the distance from one’s own average. So it does not matter if someone is strict: give all five films one star more and the guess rises by one star, as long as everything stays on the scale from 1 to 5. The likenesses stay the same.",
+        "few": "Five films are not much, though. In the first town above the guess is typically off by 1.01 stars after two films, no better than the film’s average with 0.99. After five films it is 0.92, after forty 0.71. These numbers follow from the town’s assumptions.",
+        "same": "And where everybody has the same taste, differences in likeness are mere chance. Weighting by them then does harm while the films are few: with a difference of 0, the guess in the first town is off by 0.85 stars after five films, the average set to one’s strictness by only 0.71. In most other towns the gap is smaller, and after forty films it is gone."
+      },
+      "pushes": {
+        "mean": "Your average",
+        "guess": "Guess"
+      },
+      "model": {
+        "intro": "The method is called collaborative filtering. It assumes that people who have judged alike so far will probably do so with the next film. That is often true, but not always.",
+        "likeness": "The likeness of two people is the correlation of their stars over all films both have rated. It lies between −1 and +1. With only two films in common it is always −1 or +1, provided both gave them different numbers of stars. That does not say much yet.",
+        "guess": "The guess starts at your average. Added to it is how far the others’ stars for the sixth film lie from their own averages, weighted by likeness. A negative weight turns the deviation round. Whatever comes out below 1 or above 5 is set to the end of the scale.",
+        "history": "This is how GroupLens worked in 1994, a service for messages in discussion groups on the net. The example from the research paper can be chosen above: Ken is predicted 4.56, because Meg judges just as he does and Lee almost the other way round.",
+        "factors": "A second method looks for hidden traits. Every film and every person is given a few numbers, chosen so that together they yield the known stars as well as possible. Nobody says beforehand what the numbers mean.",
+        "hidden": "The people in the made-up town give their stars by this formula; chance is added, and the result is rounded to whole stars from 1 to 5. The guess does not know the formula, it only sees the stars.",
+        "prize": "For a competition Netflix released more than 100 million ratings by about 480,000 users. In 2009 a million dollars went to a team whose guesses were about 10% better than those of Netflix’s own method.",
+        "real": "Where there are no stars, services draw on behaviour: what someone buys, watches or searches for. Most now mix several methods. This page shows only one of them.",
+        "bubble": "Does the choice get narrower and narrower this way? Researchers of GroupLens tested that in 2014 on the film service MovieLens. The recommendations did get narrower over time, and so did the films people rated. But with people who followed the recommendations they narrowed less than with people who did not use them.",
+        "guess_link": "Here too, many together know more than one alone:",
+        "pagerank_link": "Here too, a table of connections decides what comes out on top:"
+      },
+      "computed": {
+        "system": "There is no differential equation in this. Every change to your stars works out the likenesses and the guess anew, right in the browser.",
+        "town": "For the town a random generator with a fixed start draws the hidden numbers for every film and every person, and then every rating. Of the newcomers the guess sees only the first films. It is measured on ten others.",
+        "miss": "The typical error is the root of the mean square of the deviations. The mean is taken over 100 newcomers and ten films each.",
+        "left_out": "Left out are gaps in the table of the 200, facts about the films themselves, tastes that change, and learning the hidden numbers from the stars."
+      },
+      "symbols": {
+        "w": "likeness of two people, from −1 to +1",
+        "a": "your stars for a film",
+        "abar": "your average",
+        "b": "the other person’s stars for the same film",
+        "bbar": "the other person’s average",
+        "guess": "guessed stars",
+        "b6": "the other person’s stars for the sixth film",
+        "r": "rating in stars, before rounding",
+        "mu": "average over all films and people, in stars",
+        "f": "the film’s share, in stars: some please everybody more",
+        "s": "the person’s share, in stars: some give every film more",
+        "p": "two likings of the person",
+        "q": "two traits of the film",
+        "F": "typical error in stars",
+        "n": "number of ratings guessed",
+        "given": "stars actually given"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recommender": {
+          "ken": {
+            "title": "Ken is predicted 4.56",
+            "setting": "Example of 1994, your stars: 1, 5, 0, 2, 4.",
+            "reads": "Ken’s average plus the weighted deviations of Lee and Meg.",
+            "why": "Checks the guess against the research paper’s example. By hand: 3 + (2 · 1 + 1 · 0.8)/(1 + 0.8) = 4.56."
+          },
+          "lee": {
+            "title": "Lee judges almost the other way round: −0.8",
+            "setting": "Example of 1994, your stars: 1, 5, 0, 2, 4.",
+            "reads": "The correlation of Ken and Lee over the four messages both have rated.",
+            "why": "Checks a negative likeness. By hand: (−2 − 2 − 2 − 2)/(√10 · √10) = −0.8."
+          },
+          "meg": {
+            "title": "Meg judges just like Ken: 1",
+            "setting": "Example of 1994, your stars: 1, 5, 0, 2, 4.",
+            "reads": "The correlation of Ken and Meg over the two messages both have rated.",
+            "why": "Checks that only messages in common count. By hand: Ken gives 1 and 5, Meg 2 and 4; the deviations are −2, 2 and −1, 1, so 4/(√8 · √2) = 1."
+          },
+          "turned": {
+            "title": "All turned round gives 1.44",
+            "setting": "Example of 1994, your stars: 5, 1, 0, 4, 2.",
+            "reads": "Every star s becomes 6 − s, and so does the guess.",
+            "why": "Checks that every sign turns with the stars. By hand: 6 − 4.56 = 1.44.",
+            "step": "Each a becomes 6 − a and the average 6 minus the average. Every deviation changes its sign, and with it every likeness and every push. What remains is 6 minus the old guess."
+          },
+          "strict": {
+            "title": "One star stricter, one star lower",
+            "setting": "Eight made up, your stars: 4, 2, 3, 3, 1.",
+            "reads": "The guess for someone who gives every film one star less.",
+            "why": "Checks that strictness does not change the likeness. For 5, 3, 4, 4, 2 the calculation with another correlation routine gives 4.46, so 3.46 here.",
+            "step": "A fixed deduction drops out of every deviation from the average. The likenesses stay the same; only one’s own average in front of the sum falls by one."
+          },
+          "shares": {
+            "title": "Without taste and chance 0.577 remains",
+            "setting": "First town, difference in tastes 0, chance 0.",
+            "reads": "The error of the film’s average when people differ only in their strictness.",
+            "why": "Checks the town that was drawn. By hand: √(0.5² + 1/12) = 0.577, on the page 0.573. 10% is allowed, since 100 newcomers and ten films leave some chance.",
+            "step": "Strictness typically varies by 0.5 stars. Rounding to whole stars adds an even deviation from −½ to ½, whose variance is 1/12. Independent variances add up."
+          }
+        }
+      },
+      "symbols": {
+        "recommender_w": "likeness of two people",
+        "recommender_a": "one’s own stars for a film",
+        "recommender_b": "the other person’s stars for the same film",
+        "recommender_abar": "one’s own average",
+        "recommender_bbar": "the other person’s average",
+        "recommender_guess": "guessed stars",
+        "recommender_turned": "guessed stars after the change",
+        "recommender_F": "typical error of the film’s average, in stars",
+        "recommender_s": "typical size of the strictness, in stars"
+      }
+    }
+  }
+}

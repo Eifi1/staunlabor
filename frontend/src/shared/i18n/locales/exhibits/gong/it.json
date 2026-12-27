@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gong": {
+      "view_sheet": "Una lamiera d’acciaio colpita, vista di sbieco dall’alto, con il battente",
+      "view_shares": "Ripartizione dell’energia tra i sedici modi",
+      "view_brightness": "Frequenza media dal momento del colpo",
+      "view_strokes": "Frequenza media dopo tre colpi di forza diversa",
+      "shares": {
+        "up": "Parte dell’energia",
+        "along": "Modi, dal grave all’acuto",
+        "caption": "Pieno: l’ultima lettura. Contorno: la prima dopo il colpo. Modi alti sono quelli da dieci volte il suono più grave."
+      },
+      "brightness": {
+        "up": "Frequenza media, Hz",
+        "along": "Tempo dal colpo",
+        "caption": "Ogni lettura è la media di un ventesimo di secondo."
+      },
+      "at": {
+        "stand": "Un grande disco piatto di metallo pende da un telaio: un tam-tam, il grande gong dell’orchestra. Lo si colpisce al centro con un battente pesante e morbido.",
+        "hear": "Dopo un colpo forte arriva prima un tonfo cupo e grave. In circa un secondo sboccia in un suono chiaro e scintillante, anche se nessuno colpisce più. Dopo un colpo leggero si sente poco più dei suoni gravi.",
+        "twin": "Qui colpisce una lamiera piana d’acciaio al posto del gong. È soltanto calcolata e resta muta. In compenso si vede dove va l’energia del colpo."
+      },
+      "play": {
+        "title": "Colpire la lamiera",
+        "hint": "Colpisca una volta piano e una volta forte. Osservi quanto diventano fini le onde sulla lamiera.",
+        "caption": "Rallentato dieci volte. Il bordo è tenuto fermo, la deformazione è disegnata quindici volte più grande.",
+        "force": "Forza del colpo",
+        "force_hint": "La forza massima con cui preme il battente.",
+        "contact": "Durata del contatto",
+        "contact_hint": "Un battente morbido e pesante resta più a lungo sulla lamiera.",
+        "thickness": "Spessore della lamiera",
+        "thickness_hint": "A parità di forza una lamiera più sottile oscilla di più.",
+        "first": "Frequenza media all’inizio",
+        "now": "Frequenza media adesso",
+        "high": "Energia nei modi alti",
+        "energy": "Energia nella lamiera",
+        "swing": "Oscillazione massima, in spessori di lamiera",
+        "lowest": "Suono più grave della lamiera",
+        "soft": "Piano",
+        "hard": "Forte",
+        "status": {
+          "wait": "La lamiera è ferma. La colpisca.",
+          "running": "La lamiera oscilla.",
+          "early": "Ancora nessuna lettura: il colpo è troppo recente.",
+          "bloom": "È sbocciato: la frequenza media è salita da {{first}} a {{now}} Hz.",
+          "little": "Un po’ più chiaro: la frequenza media è salita da {{first}} a {{now}} Hz.",
+          "plain": "Non sboccia: la frequenza media era di {{first}} Hz all’inizio e adesso è di {{now}} Hz."
+        }
+      },
+      "sweet": {
+        "answer": "Il suono si schiarisce perché l’energia passa dalle vibrazioni gravi a quelle acute. Il battente mette in moto soprattutto le gravi. Le acute ricevono la loro parte solo a poco a poco, dalla lamiera stessa.",
+        "caption": "Tre colpi sulla stessa lamiera, di 24 ms ciascuno. A 10 N la frequenza media resta bassa; a 80 N sale nel primo secondo a circa quattro volte il suo valore.",
+        "why": "Con un colpo leggero la lamiera si piega poco e ogni vibrazione va per conto suo. Con uno forte il metallo deve anche allungarsi. L’allungamento dipende da tutte le vibrazioni insieme, e così l’una mette in moto l’altra.",
+        "limit": "Su questa lamiera il passaggio sta tra 35 e 60 N. Che qui lo sbocciare duri circa un secondo dipende dalla lamiera e dal colpo scelti. Una grande oscillazione non basta in questo modello: 120 N per 40 ms piegano la lamiera di sei spessori, e si schiarisce appena."
+      },
+      "model": {
+        "intro": "Una lamiera può vibrare in molti modi. Ciascuno si chiama proprio modo e ha un suono suo. Un colpo esattamente al centro muove solo i modi che appaiono uguali verso tutti e quattro i lati. Questa pagina ne calcola sedici.",
+        "notes": "Più mezze onde stanno sulla lamiera, più acuto è il suono. Con 1 mm di spessore i sedici suoni vanno da 22 a 1061 Hz.",
+        "stretch": "Finché la lamiera si piega poco, ogni modo vibra per conto suo. Se si piega di più spessori, il metallo si allunga. Allora tira indietro come un telo teso.",
+        "coupled": "A sinistra sta ogni modo da solo, a destra il battente e la trazione del metallo allungato. Questa contiene prodotti di tre spostamenti. Così i modi gravi spingono quelli acuti.",
+        "ratio": "Per il solo modo più grave: con un’oscillazione di 2,9 spessori l’allungamento tira quanto la flessione. A metà oscillazione è un quarto.",
+        "swings": "Il colpo leggero di 10 N sposta il centro di 1,4 spessori al massimo, quello forte di 80 N di 5,3.",
+        "mean": "Come misura della brillantezza serve la frequenza media. Ogni suono conta quanta energia ha il suo modo. Si contano i suoni di un’oscillazione piccola, senza l’energia dell’allungamento. Dopo un colpo forte la lamiera all’inizio oscilla più in fretta di quanto dicano questi suoni.",
+        "numbers": "Dopo il colpo forte la frequenza media comincia a 42 Hz e un secondo più tardi supera i 160 Hz. Intanto l’energia della lamiera cala di continuo: da 254 mJ dopo un decimo di secondo a 60 mJ dopo un secondo. Più chiaro non vuol dire quindi più energia, ma energia ripartita diversamente.",
+        "loss": "Nel modello tutti i modi perdono la vibrazione alla stessa velocità, fino a un millesimo in 9,2 s. Qui il suono non si schiarisce dunque perché i gravi si spengono prima.",
+        "real": "Su un vero tam-tam Legge e Fletcher misurarono nel 1989 che i suoni acuti crescono davvero dopo il colpo. Indicano due cause. Una è il passaggio di energia che mostra questa pagina. L’altra: le vibrazioni forti passano a frazioni della loro frequenza, fino al caos. Un gong ha inoltre una cupola, un bordo, bozze martellate e molti più modi.",
+        "chladni_link": "L’aspetto dei singoli modi di una lastra lo mostra qui la sabbia:"
+      },
+      "computed": {
+        "system": "Si calcola una lamiera d’acciaio di 60 per 40 cm, presa da uno studio sul suono dei gong, con le equazioni di von Kármán per le lastre sottili.",
+        "karman": "La prima riga è il moto della lamiera: inerzia, flessione e perdita, poi allungamento e battente. La seconda dice quale tensione crea nel metallo una deformazione.",
+        "step": "Un passo di tempo: mezza spinta di allungamento e battente, poi ogni modo continua a vibrare per conto suo, poi la seconda mezza spinta. La parte centrale è esatta.",
+        "reading": "Il browser calcola 12 000 di questi passi per ogni secondo della lamiera. Dopo un colpo forte una forza un po’ diversa cambia i valori esatti alla fine, ma non lo sbocciare.",
+        "left_out": "Sono tralasciati la forma del gong, i modi non simmetrici, l’aria e il suono emesso. L’energia che arriva ai più acuti dei sedici modi qui non può andare oltre. A più spessori di oscillazione le equazioni sono al limite della loro validità."
+      },
+      "symbols": {
+        "fmn": "suono del modo con m e n mezze onde",
+        "mn": "mezze onde lungo i due lati",
+        "ab": "lati della lamiera",
+        "h": "spessore della lamiera",
+        "D": "rigidezza a flessione",
+        "rho": "densità dell’acciaio",
+        "qk": "spostamento del modo k",
+        "omega": "pulsazione del modo k",
+        "gamma": "ritmo con cui si spegne la vibrazione",
+        "pk": "accelerazione dovuta al battente",
+        "Gamma": "quanto i modi i, j e l spingono il modo k",
+        "Fs": "richiamo per allungamento",
+        "Fb": "richiamo per flessione",
+        "w": "oscillazione del centro",
+        "fbar": "frequenza media",
+        "fk": "suono del modo k",
+        "Ek": "energia del modo k",
+        "wxy": "spostamento in ogni punto",
+        "F": "funzione di tensione del metallo allungato",
+        "L": "prodotto delle curvature di due superfici",
+        "P": "pressione del battente",
+        "E": "modulo di Young dell’acciaio",
+        "vk": "velocità del modo k",
+        "dt": "passo di tempo",
+        "ck": "accelerazione dovuta all’allungamento, la somma di sopra",
+        "Rk": "vibrazione smorzata del modo k in un passo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gong": {
+          "note": {
+            "title": "Il suono più grave: 21,65 Hz",
+            "setting": "La lamiera di 1 mm, colpita piano con 1 N.",
+            "reads": "Rigidezza, densità e dimensioni della lamiera fissano il suo suono più grave.",
+            "why": "Controlla i suoni della lamiera. A mano: mezza onda lungo ogni lato, con i valori dello studio."
+          },
+          "coupling": {
+            "title": "L’accoppiamento del modo più grave: 20,034",
+            "setting": "La lamiera e il colpo iniziali della pagina.",
+            "reads": "Il numero dice quanto l’allungamento agisce di ritorno sul modo più grave. Moltiplicato per il cubo dell’area non ha unità.",
+            "why": "Controlla il cuore del modello con una tabella pubblicata. La pagina prende 25 termini per la tensione, lo studio 625; la differenza è dello 0,2 %."
+          },
+          "soft_swing": {
+            "title": "Un colpo leggerissimo: 0,154 spessori",
+            "setting": "1 N per 24 ms sulla lamiera di 1 mm.",
+            "reads": "Ogni modo da solo: si sommano le spinte del battente, e ciascuna prosegue come vibrazione smorzata.",
+            "why": "Controlla l’oscillazione del centro, calcolata senza alcun allungamento.",
+            "step": "La fonte dà l’andamento della forza, i suoni e la perdita. Per un solo modo smorzato ne segue l’integrale. I sedici modi si sommano al centro. Il piccolo resto è l’allungamento."
+          },
+          "plain": {
+            "title": "Il colpo leggero resta cupo: 21,8 Hz",
+            "setting": "1 N per 24 ms, mezzo secondo dopo il colpo.",
+            "reads": "La media dei suoni, ciascuno pesato con l’energia del suo modo.",
+            "why": "Controlla che senza un allungamento sensibile nulla si schiarisca.",
+            "step": "Se ogni modo vibra da solo e tutti si spengono alla stessa velocità, l’energia resta ripartita come l’ha lasciata il battente. Segue dall’integrale dell’esempio precedente."
+          },
+          "balance": {
+            "title": "Il conto dell’energia torna: 198 mJ",
+            "setting": "80 N per 24 ms, un quarto di secondo dopo il colpo.",
+            "reads": "Il lavoro del battente, meno ciò che toglie lo smorzamento di tutti i modi.",
+            "why": "Controlla che l’allungamento sposti soltanto energia e non ne crei.",
+            "step": "La forza per la velocità del centro è la potenza del battente. Lo smorzamento toglie a ogni modo 2γM per la sua velocità al quadrato. Entrambi si sommano a ogni passo e si confrontano con l’energia di moto, flessione e allungamento."
+          }
+        }
+      },
+      "symbols": {
+        "gong_f": "suono più grave",
+        "gong_D": "rigidezza a flessione",
+        "gong_rho": "densità",
+        "gong_h": "spessore della lamiera",
+        "gong_ab": "lati della lamiera",
+        "gong_E": "modulo di Young",
+        "gong_nu": "coefficiente di Poisson",
+        "gong_Gammabar": "accoppiamento senza unità",
+        "gong_Gamma": "accoppiamento del modo più grave con se stesso, come lo definisce lo studio",
+        "gong_qk": "spostamento del modo k",
+        "gong_P": "forza del battente e suo valore massimo",
+        "gong_T": "durata del contatto",
+        "gong_M": "massa che vibra in un modo",
+        "gong_dk": "pulsazione del modo k smorzato",
+        "gong_gk": "vibrazione smorzata dopo una breve spinta",
+        "gong_gamma": "ritmo con cui si spegne la vibrazione",
+        "gong_t": "tempi",
+        "gong_fbar": "frequenza media",
+        "gong_fk": "suono del modo k",
+        "gong_Ek": "energia del modo k",
+        "gong_omega": "pulsazione del modo k",
+        "gong_W": "energia della lamiera",
+        "gong_v": "velocità del centro"
+      }
+    }
+  }
+}

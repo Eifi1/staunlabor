@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "oceancurrent": {
+      "at": {
+        "ocean": "Az Atlanti-óceánban a meleg víz felül észak felé áramlik, ott lehűl és nehéz lesz, lesüllyed, majd a mélyben visszafolyik. Ez az átforgás fűtésként működik az óceán északi részén. Az eső és az olvadékvíz édesebbé, ezért könnyebbé teszi az északi vizet: ez fékezi.",
+        "page": "Ez az oldal a legegyszerűbb modelljét mutatja: két medence, egy meleg és egy hideg, Henry Stommel (1961) nyomán. Játékszer, nem előrejelzés. Adjon hozzá lassan édesvizet, aztán vegye el újra."
+      },
+      "view_scene": "A tenger metszete: balra a meleg medence, jobbra a hideg, a kettőn körbefutó áramlás, felette az édesvíz, amelyet a levegő északra visz",
+      "view_states": "Az áramlás az édesvíz függvényében: visszahajló vonal két stabil résszel és egy szaggatottal közöttük",
+      "view_balance": "Mennyi édesvíz távozik a sókülönbség függvényében: egy domb és egy völgy, amelyet az érkező édesvíz vonala háromszor metsz",
+      "view": {
+        "fresh": "édesvíz a levegőn át: {{fresh}} Sv",
+        "salt": "észak: {{salt}} g/kg-mal kevesebb só",
+        "warm": "meleg trópusok",
+        "cold": "hideg észak",
+        "flow_axis": "Áramlás, Sv",
+        "fresh_axis": "Édesvíz, Sv",
+        "salt_axis": "Sókülönbség, g/kg",
+        "stable": "megmarad",
+        "tips": "billen",
+        "carried": "ennyi távozik",
+        "arrives": "{{fresh}} Sv érkezik",
+        "runs": "áramlik",
+        "weak": "gyenge"
+      },
+      "play": {
+        "title": "Édesvíz hozzáadása",
+        "hint": "Hagyja lassan nőni az édesvizet, amíg az áramlás el nem hal. Aztán vegye el újra, vissza {{from}} Sv-ig: hol indul meg ismét?",
+        "steer": "Az évek során",
+        "steer_more": "több édesvíz",
+        "steer_hold": "ugyanannyi",
+        "steer_less": "kevesebb édesvíz",
+        "caption": "Balra a trópusok, jobbra észak. Az áramlás vastagsága és gyorsasága a számítást követi, nem méretarányos. Egy másodperc 600 év. A mínusz azt jelenti: fordítva.",
+        "states_caption": "A modell összes nyugalmi állapota. A pont a tenger most, a színes nyom az útja. Lassú hozzáadáskor túlfut a vonal végén, mert a tengernek évszázadok kellenek, hogy reagáljon.",
+        "fresh": "Édesvíz északra",
+        "fresh_hint": "Mennyit visz a levegő a trópusokról északra. 1 Sv másodpercenként egymillió köbméter.",
+        "contrast": "Trópusok melegebbek",
+        "contrast_hint": "A hajtóerő: fokonként 1 Sv, amíg édesvíz nem fékezi.",
+        "mixing": "Csere átforgás nélkül",
+        "mixing_hint": "Az örvények és a szelek akkor is kevernek, ha az áramlás áll. A 0 a modell legegyszerűbb változata.",
+        "flow": "Áramlás most",
+        "salt": "Trópusok sósabbak",
+        "stop": "Legfeljebb eddig áramlik",
+        "restart": "Ez alatt tér vissza",
+        "weakest": "A leggyengébb, amely megmarad",
+        "years": "Eltelt idő",
+        "years_unit": "év",
+        "status": {
+          "moving": "Úton: most {{flow}} Sv. Ha az édesvíz így maradna, az áramlás {{target}} Sv-nál jutna nyugalomba.",
+          "running_two": "Az áramlás fut: {{flow}} Sv. Ugyanennyi édesvízzel el is halhatott volna ({{other}} Sv).",
+          "running_only": "Az áramlás fut: {{flow}} Sv. Ilyen kevés édesvízzel nincs másik állapot.",
+          "stopped_two": "Az északi áramlás elhalt: {{flow}} Sv. Ugyanennyi édesvízzel futhatna is ({{other}} Sv).",
+          "stopped_only": "Az északi áramlás elhalt: {{flow}} Sv. Ilyen sok édesvízzel már nem futhat."
+        }
+      },
+      "sweet": {
+        "answer": "A modellben igen, mégpedig hirtelen: ha 0,80 Sv-nál több édesvíz érkezik, az áramlás elhal, csak egy gyenge, fordított maradék marad. A valódi óceánra ez nem menetrend. Az IPCC nagyon valószínűnek tartja, hogy az átforgás a 21. században gyengül; hirtelen összeomlást 2100 előtt nem vár (közepes bizonyosság). A Golf-áramlatot egészében a szél hajtja, nem ez az átforgás.",
+        "feeds": "Az áramlás önmagát tartja mozgásban. Sós vizet visz északra, és elhordja az édesvizet. A sós víz nehezebb, és az északi nehéz víz hajtja. Ha lassul, több édesvíz marad ott, észak könnyebb lesz, és még jobban lassul.",
+        "caption": "A görbe: mennyi édesvizet hord el az áramlás és a csere a sókülönbségtől függően. A vízszintes vonal: ennyi érkezik. Ahol metszik egymást, a kettő egyensúlyban van; a teli pontok stabilak, az üresnél billen.",
+        "two": "0,60 Sv édesvíznél ezért két nyugalmi állapot van: 14,3 Sv észak felé vagy 1,6 Sv fordítva. Hogy melyik érvényes, az előzményektől függ. Mivel a modellben a hőmérsékletek rögzítettek, a gyenge áramlás egymaga csak a hő kilencedét viszi. A cserével együtt a modellben még valamivel több mint a negyede megérkezik.",
+        "back": "Ha több érkezik, mint amilyen magas a domb, 0,80 Sv, a bal oldali nyugalmi állapot eltűnik, és az áramlás elhal. Csak akkor tér vissza, ha kevesebb érkezik a völgy szintjénél, 0,36 Sv-nál: ez a felénél is kevesebb."
+      },
+      "model": {
+        "intro": "Két egyforma nagy, jól elkevert medence felül és alul össze van kötve. A levegő édesvizet visz a melegből a hidegbe: ott elpárolog, itt esőként lehull.",
+        "flow": "Az áramlás annál erősebb, minél nehezebb az északi víz a trópusihoz képest. A hideg nehezebbé, a hiányzó só könnyebbé teszi. Kilogrammonként egy gramm só annyit számít, mint 4,7 °C.",
+        "salt": "Az édesvíz növeli a sókülönbséget, az áramlás és a csere kiegyenlíti. Az abszolút érték azért kell, mert az áramlás fordítva is kiegyenlít.",
+        "ends": "Az erős áramlás csak a felső értékig létezik, a gyenge csak az alsótól fölfelé. A kettő között mindkettő lehetséges.",
+        "numbers": "Ez az oldal 20 °C különbséggel indul. Édesvíz nélkül ekkor 20 Sv áramolna, a csere pedig 3 Sv. Ebből 0,80 és 0,36 Sv adódik. A felső határon még 8,5 Sv áramlik; ennél gyengébb áramlás nem marad meg. 1 Sv (sverdrup) másodpercenként egymillió köbméter.",
+        "without": "A csere nélkül már 0,61 Sv-nál vége, az áramlás pontos felénél, 10 Sv-nál. A modellben ekkor halott maradna, amíg egyáltalán érkezik édesvíz."
+      },
+      "computed": {
+        "values": "A hőre, a sóra és a medence méretére (10¹⁷ m³) vonatkozó számok Titztől és társaitól valók (2002). Kettőt itt választottunk: fokonként 1 Sv áramlást, hogy 18,0 Sv-val induljon, nagyjából olyan erősen, mint az Atlanti-óceán átforgása (Rahmstorf 1996: mintegy 17 Sv), és a 3 Sv cserét. Más értékekkel máshol vannak a billenőpontok.",
+        "rest": "Az erős nyugalmi állapot zárt alakban. Ha a gyök alatti kifejezés nulla alá csökken, többé nem létezik.",
+        "steps": "Az odáig vezető utat legfeljebb kétéves lépésekben számítjuk. Az édesvíz ezer év alatt 0,05 Sv-val nő, olyan lassan, mint Rahmstorf kísérleteiben. A tenger mégis késik: hozzáadáskor az áramlás csak mintegy 0,87 Sv-nál fordul meg.",
+        "left_out": "Szinte minden kimaradt: a szelek és a Golf-áramlat, a jég, a melegebb éghajlat, a többi óceán és a véletlen; a hőmérsékletek rögzítettek. Hogy az áramlás a végén visszafelé fut, a két medence furcsasága, és a gazdagabb modellekben eltűnik.",
+        "real": "Rahmstorf munkájában az egész Föld egyik áramlási modellje is ilyen hurkot mutatott. Hogy a valódi Atlanti-óceán átbillen-e, és hol, azt ez az oldal nem mondja meg."
+      },
+      "symbols": {
+        "q": "áramlás, pozitív, ha felül észak felé tart",
+        "k": "milyen erősen hajtja az áramlást egy sűrűségkülönbség",
+        "alpha": "hányad részével teszi könnyebbé a vizet egy fok",
+        "dT": "mennyivel melegebbek a trópusok",
+        "beta": "hányad részével teszi nehezebbé kilogrammonként egy gramm só",
+        "dS": "mennyivel sósabbak a trópusok",
+        "V": "egy medence térfogata",
+        "t": "idő",
+        "S0": "a tengervíz sótartalma, 35 g/kg",
+        "F": "édesvíz, amelyet a levegő északra visz",
+        "d": "csere, amely nem függ a sűrűségtől",
+        "Fmax": "a legtöbb édesvíz, amellyel az erős áramlás létezik",
+        "Fmin": "a legkevesebb édesvíz, amellyel a gyenge létezik",
+        "q0": "áramlás édesvíz nélkül, k·α·ΔT"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oceancurrent": {
+          "running": {
+            "title": "Az áramlás kevés édesvízzel: 17,7 Sv",
+            "setting": "0,25 Sv édesvíz, 20 °C különbség, csere nélkül.",
+            "reads": "Rahmstorf 5. egyenlete, Stommel másodfokú egyenlete, plusszal a gyök előtt.",
+            "why": "Az erős nyugalmi állapotot ellenőrzi. Minden további ebből indul."
+          },
+          "stops": {
+            "title": "Ahol az áramlás véget ér: 0,61 Sv",
+            "setting": "0,60 Sv édesvíz, közvetlenül a vége előtt, 20 °C különbség, csere nélkül.",
+            "reads": "Annyi édesvíz, hogy a gyök alatt éppen nulla marad.",
+            "why": "Azt a billenőpontot ellenőrzi, amelyről ez az oldal szól, a legegyszerűbb változatban."
+          },
+          "half": {
+            "title": "A leggyengébb, amely megmarad: 10 Sv",
+            "setting": "0,60 Sv édesvíz, közvetlenül a vége előtt, 20 °C különbség, csere nélkül.",
+            "reads": "A billenőpontnál feleannyi áramlik, mint édesvíz nélkül.",
+            "why": "Azt ellenőrzi, hogy az áramlás nem fokozatosan csökken nullára, hanem futás közben szakad meg."
+          },
+          "reversed": {
+            "title": "A másik állapot: −1,9 Sv",
+            "setting": "0,25 Sv édesvíz, 20 °C különbség, csere nélkül, az elhalás után.",
+            "reads": "Tziperman jegyzeteinek harmadik megoldása, az ő előjeleivel: hideg medence a meleghez képest.",
+            "why": "Azt ellenőrzi, hogy ugyanennyi édesvízzel van egy második állapot is, gyenge és fordított."
+          },
+          "stops_mixed": {
+            "title": "Ennek az oldalnak a billenőpontja: 0,80 Sv",
+            "setting": "0,60 Sv édesvíz, 20 °C különbség, 3 Sv csere.",
+            "reads": "A legtöbb édesvíz, amelyet az áramlás és a csere együtt el tud hordani.",
+            "why": "A felső határt ellenőrzi a cserével együtt, amelyet az egyszerű képlet nem tartalmaz.",
+            "step": "Nyugalomban az áramlás és a csere annyi édesvizet hord el, amennyi érkezik: S₀·F = (q + d)·ΔS. Ha több érkezik a jobb oldal legnagyobb értékénél, nincs többé nyugalmi állapot. Ezt a legnagyobb értéket itt próbálgatással keressük, nem az oldal képletével."
+          },
+          "restarts": {
+            "title": "Ahol visszatér: 0,36 Sv",
+            "setting": "0,60 Sv édesvíz, 20 °C különbség, 3 Sv csere, az elhalás után.",
+            "reads": "Az édesvíz, amelyet a csere egyedül hord el, amikor az áramlás pontosan áll.",
+            "why": "Az alsó határt ellenőrzi, ameddig a gyenge állapot létezik.",
+            "step": "Az áramlás akkor áll, ha a só és a hő kioltja egymást: β·ΔS = α·ΔT. Marad S₀·F = d·ΔS. Ha kevesebb érkezik, a sókülönbség tovább csökken, és az áramlás megindul."
+          }
+        }
+      },
+      "symbols": {
+        "oceancurrent_q": "áramlás, pozitív, ha felül észak felé tart",
+        "oceancurrent_k": "milyen erősen hajtja az áramlást egy sűrűségkülönbség",
+        "oceancurrent_alpha": "hányad részével teszi könnyebbé a vizet egy fok",
+        "oceancurrent_beta": "hányad részével teszi nehezebbé kilogrammonként egy gramm só",
+        "oceancurrent_dt": "mennyivel melegebbek a trópusok",
+        "oceancurrent_ds": "mennyivel sósabbak a trópusok",
+        "oceancurrent_s0": "a tengervíz sótartalma, 35 g/kg",
+        "oceancurrent_f": "édesvíz, amelyet a levegő északra visz",
+        "oceancurrent_fmax": "a legtöbb édesvíz, amellyel az erős áramlás létezik",
+        "oceancurrent_fmin": "a legkevesebb édesvíz, amellyel a gyenge létezik",
+        "oceancurrent_d": "csere, amely nem függ a sűrűségtől",
+        "oceancurrent_qmin": "a leggyengébb áramlás, amely megmarad",
+        "oceancurrent_x": "sűrűségkülönbség a hő miatt, hideg medence a meleghez képest, arányként",
+        "oceancurrent_y": "sűrűségkülönbség a só miatt, ugyanígy"
+      }
+    }
+  }
+}

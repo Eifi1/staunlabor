@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "moonmirror": {
+      "at": {
+        "mirror": "Depuis 1969, il y a des miroirs sur la Lune : des panneaux pleins de petits prismes de verre qui renvoient la lumière là d’où elle vient.",
+        "pulse": "Un télescope envoie vingt éclairs laser verts par seconde. Un peu plus de deux secondes et demie plus tard, leur lumière est de retour. Ce temps donne la distance.",
+        "look": "Regardez combien il en revient peu, et combien le résultat est pourtant précis. Enlevez ensuite le miroir."
+      },
+      "view_scene": "En haut, la Terre et la Lune avec un éclair laser en route ; en bas, la tache de lumière sur la Lune et celle sur la Terre.",
+      "view_bars": "Combien de photons d’un éclair restent après chaque étape.",
+      "view_trick": "Comment l’erreur de la distance moyenne diminue avec le temps de mesure.",
+      "scene": {
+        "clock": "{{t}} s",
+        "counted": "{{n}} photons comptés",
+        "earth": "Terre",
+        "moon": "Lune",
+        "distance": "{{d}} km",
+        "on_moon": "Sur la Lune : {{d}} km",
+        "on_earth": "Sur la Terre : {{d}} km",
+        "everywhere": "Sur la Terre : partout"
+      },
+      "bars": {
+        "fired": "envoyés",
+        "hit": "sur les prismes",
+        "on_ground": "sur le sol lunaire",
+        "caught": "de retour au télescope",
+        "counted": "comptés",
+        "caption": "Ce qui reste d’un éclair, en moyenne et dans ce modèle. Les barres mesurent en puissances de dix : chaque longueur égale signifie dix fois plus. Le trait marque un seul photon."
+      },
+      "trick": {
+        "axis": "temps de mesure depuis le premier écho",
+        "caption": "Pour votre réglage ; pour le sol lunaire, avec le panneau d’Apollo 15. Les deux axes sont en puissances de dix. La ligne commence au premier photon entier, au plus tôt à 0,01 s ; les points sont à 1 cm et à 1 mm."
+      },
+      "play": {
+        "title": "Vers la Lune et retour",
+        "hint": "L’horloge tourne en temps réel. Changez la cible, le faisceau ou le télescope : le comptage recommence.",
+        "minute": "+1 min",
+        "target": "Cible",
+        "targets": {
+          "apollo15": "Apollo 15",
+          "apollo11": "Apollo 11",
+          "ground": "Sol lunaire"
+        },
+        "prisms": "Prismes",
+        "states": {
+          "dusty": "aujourd’hui",
+          "clean": "à l’état neuf"
+        },
+        "caption": "En haut, à l’échelle : la Terre, la Lune et le chemin entre elles ; sur les vingt éclairs par seconde, un seul à la fois est dessiné. En bas, les taches de lumière, chacune à sa propre échelle ; les points noirs ou blancs, miroir et télescope, sont bien trop grands.",
+        "beam": "Largeur du faisceau",
+        "beam_hint": "En secondes d’arc. Une seconde d’arc est la 3600e partie d’un degré. L’air agité ne permet guère un faisceau plus étroit.",
+        "telescope": "Télescope, diamètre",
+        "telescope_hint": "La taille du miroir qui recueille la lumière. APOLLO, au Nouveau-Mexique, a 3,5 m.",
+        "distance": "Distance",
+        "distance_hint": "Sur son orbite, la Lune est tantôt plus près, tantôt plus loin. Ici, on la prend du télescope au miroir.",
+        "trip_tile": "Aller et retour",
+        "rate_tile": "Photons comptés",
+        "one_in": "un sur {{n}}",
+        "single_tile": "Erreur d’un photon",
+        "photons_tile": "Photons pour 1 cm",
+        "cm_tile": "Compter jusqu’à 1 cm",
+        "mm_tile": "Compter jusqu’à 1 mm",
+        "status": {
+          "ready": "Le laser attend.",
+          "out": "La lumière est en route depuis {{t}} s, encore à l’aller.",
+          "back": "La lumière est en route depuis {{t}} s, déjà au retour.",
+          "few": "Éclairs de retour : {{pulses}}. Photons comptés en moyenne : {{n}}, pas encore un entier.",
+          "ground": "Éclairs de retour : {{pulses}}. Du sol nu, on a compté en moyenne {{n}} photons, et ils viennent d’endroits hauts et bas.",
+          "known": "Éclairs de retour : {{pulses}} ; photons comptés en moyenne : {{n}}. Le hasard laisse encore ±{{e}} mm sur la distance."
+        }
+      },
+      "model": {
+        "time": "La lumière fait l’aller et le retour. La moitié du temps multipliée par la vitesse de la lumière est la distance.",
+        "time_numbers": "À 385 000 km, cela fait 2,57 s, et de 2,38 à 2,71 s selon la place de la Lune sur son orbite. Ce sont les distances de centre à centre ; du télescope au miroir, il y a jusqu’à 8100 km de moins, soit jusqu’à 0,05 s. Un centimètre de plus compte pour 67 ps (picosecondes, millièmes de milliardième de seconde).",
+        "there": "L’air agité élargit le faisceau. Sur la Lune, sa tache est large de θd, et les n prismes de diamètre D n’en captent que cette part.",
+        "there_numbers": "Avec une seconde d’arc, la tache sur la Lune est large de 1,9 km. Sur 8 millions de photons, un seul touche les 300 prismes d’Apollo 15.",
+        "back": "À chaque prisme, la lumière est diffractée et s’étale de nouveau. Le télescope en recueille cette part. Le nombre 0,15 vaut pour de tels prismes, au milieu de la tache.",
+        "back_numbers": "Sur la Terre, la tache est large d’environ 14 km. De prismes neufs, le télescope de 3,5 m recevrait un photon sur 16 millions. Les anciens renvoient à peu près dix fois moins, sans doute à cause de la poussière : il en reste un sur 158 millions.",
+        "fourth": "Les deux taches grandissent avec la distance. La lumière diminue donc avec sa puissance quatrième : de la Lune la plus proche, il en arrive 1,7 fois plus que de la plus lointaine.",
+        "ground": "Sans miroir, le sol lunaire diffuse la lumière de tous côtés. Ce qu’il renvoie est donné par p, l’albédo géométrique. La largeur du faisceau ne compte alors plus : le sol capte tout.",
+        "ground_numbers": "Dans ce modèle, cela fait 225 fois moins de photons qu’avec les anciens prismes, environ un toutes les 9 secondes. De plus, le sol est inégal : un mètre de hauteur décale l’écho de 6,7 ns, et l’on ne sait pas de quel endroit vient un photon.",
+        "error": "Chaque photon est une mesure à lui seul, avec une erreur due au hasard. En moyenne sur N photons, elle diminue. Une part vient de la station, l’autre du panneau : il est le plus souvent un peu de travers, et certains prismes sont plus près que d’autres.",
+        "error_numbers": "La station ajoute 14 mm, le panneau d’Apollo 15 typiquement 30 mm : ensemble, 33 mm pour un seul photon. Onze photons suffisent pour un centimètre ; il en faut 1096 pour un millimètre.",
+        "more": "Ce n’est là que le hasard. Pour connaître la vraie distance, il faut savoir aussi combien l’air retarde la lumière, comment les marées soulèvent le sol sous le télescope et comment la Lune se balance légèrement. Et l’on mesure du télescope au miroir, non de centre à centre.",
+        "link_catseye": "Pourquoi un tel prisme renvoie la lumière exactement :",
+        "link_moonbrake": "La Lune s’éloigne de 3,8 cm par an, et l’écho arrive alors 0,25 ns plus tard. Pourquoi elle le fait :"
+      },
+      "computed": {
+        "system": "Les données sont celles de la station APOLLO, au Nouveau-Mexique : des éclairs de 115 mJ à 532 nm, vingt par seconde. Tous les résultats sont des moyennes ; un vrai éclair n’apporte parfois rien, parfois plusieurs photons.",
+        "equation": "En haut : les photons d’un éclair, 3,1·10¹⁷. Au milieu : ce que l’air, l’optique et le détecteur laissent passer. En bas : ce qui s’additionne de tous les éclairs déjà revenus.",
+        "compared": "η = 0,5 % et le dixième pour les anciens prismes sont des ordres de grandeur tirés de la synthèse de Murphy (2013). Avec eux, le modèle compte 1,2 photon par éclair. APOLLO a annoncé 0,25 sur de longues durées, et 3,15 à son record.",
+        "left_out": "Laissé de côté : la Terre avance pendant le trajet, et le milieu de la tache manque le télescope ; la lumière parasite ; un air mauvais brouille aussi l’image dans le télescope ; à la pleine lune, les prismes sont encore bien moins bons."
+      },
+      "sweet": {
+        "trick": "Deux choses aident. Un prisme renvoie la lumière là d’où elle vient, même si le panneau est un peu de travers ; le sol la diffuse partout. Et chaque photon compté est une mesure à lui seul : quatre fois plus de photons divisent par deux l’erreur due au hasard.",
+        "numbers": "Dans le modèle, le télescope de 3,5 m compte 24 photons par seconde. Dès le premier écho, il suffit de 0,45 s pour un centimètre et de 45 s pour un millimètre. Avec un faisceau deux fois plus large, il n’en arrive qu’un quart, et tout dure quatre fois plus longtemps."
+      },
+      "symbols": {
+        "d": "distance du télescope au miroir",
+        "c": "vitesse de la lumière",
+        "t": "temps aller et retour",
+        "N0": "photons d’un éclair",
+        "N1": "dont sur les prismes",
+        "N2": "dont de retour au télescope",
+        "N3": "photons comptés par éclair",
+        "N": "photons comptés en tout",
+        "n": "nombre de prismes",
+        "D": "diamètre d’un prisme",
+        "theta": "largeur du faisceau, comme angle",
+        "a": "diamètre du télescope",
+        "lambda": "longueur d’onde de la lumière",
+        "s": "part que les prismes renvoient encore : 1 à l’état neuf, environ 0,1 aujourd’hui",
+        "p": "albédo géométrique du sol lunaire, 0,169",
+        "sigma": "erreur due au hasard de la distance moyenne",
+        "sigmaS": "erreur d’un photon due à la station",
+        "sigmaA": "erreur d’un photon due au panneau incliné",
+        "E": "énergie d’un éclair",
+        "h": "constante de Planck",
+        "eta": "part que l’air, l’optique et le détecteur laissent passer",
+        "k": "nombre d’éclairs déjà revenus"
+      }
+    },
+    "checks": {
+      "cases": {
+        "moonmirror": {
+          "trip": {
+            "title": "Aller et retour : 2,56 s",
+            "setting": "La distance moyenne entre les centres, 385 000,6 km.",
+            "reads": "Murphy : la distance moyenne de la Terre à la Lune correspond à 2,56 s de trajet de la lumière, aller et retour.",
+            "why": "Vérifie le temps de trajet : la page donne 2,568 s. On admet une unité du dernier chiffre de la source."
+          },
+          "pulse": {
+            "title": "Photons d’un éclair : 3·10¹⁷",
+            "setting": "Le réglage de la page ; l’éclair est toujours le même.",
+            "reads": "Murphy et d’autres : des éclairs de 115 mJ à 532 nm, 3·10¹⁷ photons.",
+            "why": "Vérifie le nombre de photons : la page donne 3,08·10¹⁷. La source donne un chiffre."
+          },
+          "there": {
+            "title": "Un sur 25 millions touche",
+            "setting": "Panneau d’Apollo 11, faisceau d’une seconde d’arc.",
+            "reads": "Murphy : un photon a une chance sur 25 millions de trouver le panneau d’Apollo 11.",
+            "why": "Vérifie la part de l’aller : la page donne une sur 24,1 millions. La source arrondit."
+          },
+          "back": {
+            "title": "De retour dans un télescope de 1 m : 5·10⁻⁹",
+            "setting": "Apollo 11, prismes à l’état neuf, télescope de 1 m.",
+            "reads": "Murphy : au milieu, la lumière vaut 0,15 fois celle d’une tache uniforme d’angle λ/D ; une ouverture de 1 m en reçoit environ 5·10⁻⁹.",
+            "why": "Vérifie la part du retour : la page donne 5,16·10⁻⁹. La source donne un chiffre."
+          },
+          "ground": {
+            "title": "Sans miroir : 1,1 photon au télescope",
+            "setting": "Sol lunaire, télescope de 3,5 m.",
+            "reads": "Wikipédia : l’albédo géométrique compare à un disque blanc et mat ; celui de la Lune est de 0,169.",
+            "why": "Vérifie la lumière du sol nu, avant les pertes dans l’air et l’appareil.",
+            "step": "Un disque blanc et mat renvoie tout droit la part 1/π par unité d’angle solide. Le télescope en couvre πa²/4 divisé par d², et la Lune donne p fois cela."
+          },
+          "millimetre": {
+            "title": "Jusqu’au millimètre : 45 s",
+            "setting": "Le réglage de la page : Apollo 15, prismes d’aujourd’hui, 3,5 m.",
+            "reads": "Murphy : 14 mm d’erreur par photon dus à la station, typiquement 30 mm au panneau ; 900 mesures de 30 mm donnent environ 1 mm.",
+            "why": "Vérifie toute la chaîne, de l’éclair à l’erreur de la moyenne.",
+            "step": "L’erreur σ/√N vaut 1 mm quand N est la somme des carrés en mm² : 14² + 30² = 1096 photons. Divisé par les 24,2 photons par seconde, cela donne le temps."
+          }
+        }
+      },
+      "symbols": {
+        "moonmirror_d": "distance du télescope au miroir",
+        "moonmirror_theta": "largeur du faisceau, comme angle",
+        "moonmirror_D": "diamètre d’un prisme",
+        "moonmirror_n": "nombre de prismes",
+        "moonmirror_a": "diamètre du télescope",
+        "moonmirror_lambda": "longueur d’onde de la lumière",
+        "moonmirror_c": "vitesse de la lumière",
+        "moonmirror_N0": "photons d’un éclair",
+        "moonmirror_N1": "dont sur les prismes",
+        "moonmirror_N2": "dont de retour au télescope",
+        "moonmirror_t": "temps aller et retour",
+        "moonmirror_E": "énergie d’un éclair",
+        "moonmirror_h": "constante de Planck",
+        "moonmirror_p": "albédo géométrique du sol lunaire, 0,169",
+        "moonmirror_sigmaS": "erreur d’un photon due à la station",
+        "moonmirror_sigmaA": "erreur d’un photon due au panneau incliné",
+        "moonmirror_T": "temps de comptage jusqu’à une erreur de 1 mm",
+        "moonmirror_rate": "photons comptés par seconde"
+      }
+    }
+  }
+}

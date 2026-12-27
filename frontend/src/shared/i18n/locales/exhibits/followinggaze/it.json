@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "followinggaze": {
+      "at": {
+        "wall": "Alla parete è appeso un ritratto, accanto c’è una testa di argilla con lo stesso volto. Di fronte, entrambi La guardano.",
+        "walk": "Ora passi davanti a entrambi. Gli occhi dipinti restano su di Lei; la testa di argilla continua a guardare dritto davanti a sé."
+      },
+      "play": {
+        "title": "Passare davanti al ritratto",
+        "hint": "Si lasci portare avanti e indietro o scelga da sé il posto. Poi cambi la direzione in cui sono dipinti gli occhi.",
+        "caption": "Ciò che vede dal Suo posto: a sinistra il quadro in cornice, a destra la testa di argilla. Sopracciglia, capelli e bocca sono solo disegnati; il calcolo usa gli occhi e il naso.",
+        "room_caption": "Dall’alto: il punto bianco è Lei; il cuneo chiaro è lo sguardo come Lei lo interpreta. La Sua distanza è disegnata sempre uguale.",
+        "angle": "Il Suo posto",
+        "angle_hint": "0° è esattamente davanti; gli angoli positivi stanno a destra.",
+        "gaze": "Sguardo dipinto",
+        "gaze_hint": "0° guarda dritto fuori dalla parete; gli angoli positivi guardano a destra. La testa di argilla ha gli stessi occhi.",
+        "distance": "Distanza",
+        "distance_hint": "Dal Suo occhio al punto medio tra gli occhi del volto.",
+        "straight": "Sguardo dritto",
+        "lisa": "Sguardo della Gioconda ({{deg}}°)",
+        "width_tile": "Larghezza del quadro rispetto alla vista frontale",
+        "reach_tile": "Lo sguardo La raggiunge ancora fino a questo scarto",
+        "picture_iris_tile": "Quadro: iride nell’occhio, da sinistra",
+        "head_iris_tile": "Testa: iride nell’occhio, da sinistra",
+        "picture_past_tile": "Quadro: sguardo accanto al Suo occhio",
+        "head_past_tile": "Testa: sguardo accanto al Suo occhio",
+        "status": {
+          "picture_meets": "Il quadro La guarda.",
+          "picture_right": "Il quadro guarda {{deg}}° alla Sua destra.",
+          "picture_left": "Il quadro guarda {{deg}}° alla Sua sinistra.",
+          "head_meets": "La testa di argilla La guarda.",
+          "head_right": "La testa di argilla guarda {{deg}}° alla Sua destra.",
+          "head_left": "La testa di argilla guarda {{deg}}° alla Sua sinistra.",
+          "beyond": "Così dice il modello; con quadri veri girati a mano, l’impressione finiva in media a {{deg}}°."
+        }
+      },
+      "view": {
+        "faces": "Il ritratto e la testa di argilla visti dal Suo posto",
+        "room": "Il quadro e la testa dall’alto, con i loro sguardi e il Suo posto",
+        "picture": "Quadro",
+        "head": "Testa di argilla",
+        "meets": "La guarda",
+        "past": "{{deg}}° accanto a Lei"
+      },
+      "chart": {
+        "picture": "Quadro",
+        "head": "Testa di argilla",
+        "gaze": "Sguardo accanto al Suo occhio (°)",
+        "angle": "Il Suo posto (°)",
+        "caption": "Tra le due linee orizzontali, 5° per lato, ci si sente guardati. La linea verticale è il Suo posto."
+      },
+      "model": {
+        "intro": "Il Suo occhio non misura gli sguardi. Del quadro e della testa riceve solo una veduta piana, e da quella deve leggere dove guardano gli occhi. Calcoliamo che cosa contiene.",
+        "flat": "Un punto del quadro visto di lato: si avvicina al centro secondo il coseno dell’angolo. Il denominatore è la prospettiva; la metà più vicina appare un po’ più grande.",
+        "squeezed": "Se la distanza è grande rispetto al volto, tutto si restringe quasi dello stesso fattore. L’intero ritratto diventa stretto, ma ugualmente stretto dappertutto.",
+        "share": "Il posto dell’iride nell’occhio è un rapporto: −1 all’angolo sinistro, 0 al centro, 1 al destro. Un fattore comune si semplifica. Nel quadro la quota resta quindi quella dipinta, anche di lato.",
+        "solid": "Con la testa di argilla si aggiunge la profondità, qui per una vista da molto lontano. Ciò che sporge di più si sposta di più di lato.",
+        "shifted": "Per questo il naso va davanti a una guancia e l’iride verso un angolo dell’occhio. Questi spostamenti rivelano che Lei vede la testa di lato. Al quadro mancano: è piatto e Le mostra sempre la vista frontale, solo più stretta.",
+        "gaze": "Chi legge solo i rapporti trova quindi nel quadro, da ovunque, lo sguardo dipinto. Lo sguardo della testa resta fermo nella stanza, e il Suo angolo va sottratto.",
+        "numbers": "Da 30° e a 2 m il quadro è ancora largo l’87 %, l’iride sta sempre al centro e lo sguardo passa a soli 0,6° dal Suo occhio. Nella testa sta al 42 %, e il suo sguardo passa a 30,7°, poco più di un metro, da Lei.",
+        "limit": "Il modello non ha un limite; le persone sì. Girando a mano quadri veri si sentivano guardate in media fino a 38°; con quadri inclinati su uno schermo, al massimo fino a circa 70°. A quel punto, a quanto pare, ci si accorge di guardare una superficie inclinata.",
+        "screen": "Anche la testa di argilla qui sta su uno schermo piatto. In un esperimento con teste sullo schermo, anche lo sguardo delle teste in rilievo seguiva un po’, ma meno di quello dei quadri piatti. La differenza si verifica meglio davanti a una testa vera."
+      },
+      "computed": {
+        "face": "Si calcola con sette punti: due angoli e un’iride per occhio, più la punta del naso. Gli occhi distano 63 mm, la loro apertura è larga 30 mm, il bulbo misura 24 mm. Due misure sono scelte: il naso, 35 mm in avanti, e la posizione del bulbo, 8 mm dietro gli angoli.",
+        "reading": "Dalla veduta di nuovo allo sguardo: il naso rivela di quanto la testa è girata, poi l’iride dice dove guarda. La regola è ricavata dalla geometria ed è esatta per una vista da lontano.",
+        "near": "Da vicino sbaglia un po’, perché entra in gioco la prospettiva. Da 2 m si tratta al massimo di 1,1° per il quadro, da 0,5 m al massimo di 4,3°; per la testa 0,8° e 3°. Questi errori sono compresi in tutte le cifre della pagina.",
+        "left_out": "Sono tralasciati luce e ombra, le sopracciglia e il contorno della testa, il Suo secondo occhio e tutto ciò che il naso o la guancia nascondono. Anche da questo dipende come si giudica davvero uno sguardo."
+      },
+      "sweet": {
+        "answer": "Perché un quadro ha una sola veduta. Il pittore ha dipinto il volto di fronte, con occhi che lo guardavano. Di lato il quadro si restringe, ma l’iride resta al centro dell’occhio. Così appare un volto che La guarda, e quindi La guarda.",
+        "solid": "La testa di argilla ha una veduta diversa per ogni posto. Si sposti di lato e vedrà la sua iride nell’angolo dell’occhio. Da 2 m bastano 17 cm accanto alla linea del suo sguardo per non sentirsi più guardati.",
+        "lisa": "Vale anche il contrario: se la modella guarda oltre il pittore, il quadro guarda oltre tutti. L’effetto prende il nome dalla Monna Lisa, ma proprio lei è un cattivo esempio. 24 persone hanno misurato il suo sguardo: passava 15,4° alla loro destra.",
+        "proof": "Può verificarlo con il telefono. Fotografi qualcuno che guarda nell’obiettivo, metta la foto in piedi e ci passi davanti. Poi chieda alla persona di guardare dritto davanti a sé e passi davanti a lei.",
+        "mask_link": "Una testa resta ferma; un quadro sembra girare con Lei tanto quanto Lei cammina. Una maschera cava gira addirittura del doppio:"
+      },
+      "symbols": {
+        "u": "posto del punto nella Sua veduta, dal centro",
+        "x": "posto del punto sul volto, dal centro verso destra",
+        "theta": "il Suo posto, come angolo dalla posizione frontale",
+        "D": "la Sua distanza",
+        "e": "posto dell’iride nell’occhio, da −1 a 1",
+        "um": "posto del centro dell’iride nella Sua veduta",
+        "ulr": "posti dell’angolo sinistro e di quello destro dell’occhio nella Sua veduta",
+        "z": "di quanto il punto sporge in avanti",
+        "b1": "sguardo del quadro, misurato dalla linea verso il Suo occhio",
+        "b2": "sguardo della testa, misurato allo stesso modo",
+        "g": "sguardo dipinto, misurato dalla direzione frontale",
+        "k": "rotazione della testa che si legge",
+        "q": "posto della punta del naso: 0 a metà tra gli occhi, 1 all’occhio destro",
+        "a": "metà della distanza tra gli occhi",
+        "n": "di quanto sporge la punta del naso",
+        "b": "sguardo che si legge, dalla linea verso il Suo occhio",
+        "w": "metà della larghezza dell’apertura dell’occhio",
+        "t": "di quanto il centro del bulbo sta dietro gli angoli",
+        "R": "raggio del bulbo oculare"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "followinggaze_theta": "il Suo posto, come angolo dalla posizione frontale",
+        "followinggaze_D": "la Sua distanza",
+        "followinggaze_b1": "sguardo del quadro, misurato dalla linea verso il Suo occhio",
+        "followinggaze_b2": "sguardo della testa, misurato allo stesso modo",
+        "followinggaze_g": "sguardo dipinto, misurato dalla direzione frontale",
+        "followinggaze_Bt": "larghezza del quadro visto di lato",
+        "followinggaze_B": "larghezza del quadro visto di fronte",
+        "followinggaze_s": "dove lo sguardo incontra il primo e il secondo righello, accanto al centro",
+        "followinggaze_d": "distanza del primo e del secondo righello dal quadro",
+        "followinggaze_r": "fino a quale scarto dalla linea dello sguardo ci si sente ancora guardati"
+      },
+      "cases": {
+        "followinggaze": {
+          "squeeze": {
+            "title": "Da 60° largo la metà",
+            "setting": "Lei sta 60° a destra, a 2 m.",
+            "reads": "Della larghezza resta il coseno dell’angolo.",
+            "why": "Verifica di quanto il quadro si restringe. Un seno per errore darebbe 87 %.",
+            "step": "La fonte dà l’area proiettata: ogni area per il coseno dell’angolo con la linea di vista. L’altezza resta, quindi il coseno riguarda solo la larghezza. A mano: cos 60° = 0,5."
+          },
+          "follows": {
+            "title": "Da 45° La guarda ancora",
+            "setting": "Lei sta 45° a destra, a 2 m; lo sguardo è dipinto dritto.",
+            "reads": "Lo sguardo del quadro è quello dipinto.",
+            "why": "Verifica l’affermazione principale della pagina con un esperimento su foto girate fino a 45°. Il modello dà 0,8° accanto all’occhio; sono ammessi i 5° entro cui ci si sente guardati. Altre misure hanno dato un esito diverso: con quadri girati a mano l’impressione finiva in media già a 38°. Il modello non ha questo limite."
+          },
+          "lisa": {
+            "title": "La Gioconda guarda a 15,4° di lato",
+            "setting": "Esattamente davanti, a 66 cm come nell’esperimento, lo sguardo a 15,4°.",
+            "reads": "Due righelli davanti al quadro; lo sguardo li incontra entrambi accanto al centro.",
+            "why": "Verifica che la pagina rilegga negli occhi l’angolo che è stato dato loro. Il valore di confronto viene dalle letture sui righelli: 14,0 cm e 19,5 cm accanto al centro."
+          },
+          "head": {
+            "title": "La testa guarda a 40° da Lei",
+            "setting": "Lei sta 40° a destra, a 5 m.",
+            "reads": "Dallo sguardo della testa si sottrae il Suo angolo. Il meno significa alla Sua sinistra.",
+            "why": "Verifica il contrasto con il quadro. In un esperimento con una testa in rilievo filmata e girata di 40°, i più hanno visto il volto girare con la cornice. La pagina dà −40,3°, perché anche da 5 m resta un po’ di prospettiva."
+          },
+          "reach": {
+            "title": "A 17,4 cm di lato è finita",
+            "setting": "Lei sta esattamente davanti, a 2 m.",
+            "reads": "Il bordo del cono entro cui ci si sente guardati.",
+            "why": "Verifica fin dove arriva uno sguardo di lato. Con i 10° della larghezza totale verrebbe il doppio.",
+            "step": "La fonte dà l’angolo, 5° per lato. Un triangolo rettangolo con 200 cm come lato più lungo lo trasforma in una lunghezza. A mano: 200 cm · sen 5° = 17,4 cm."
+          }
+        }
+      }
+    }
+  }
+}

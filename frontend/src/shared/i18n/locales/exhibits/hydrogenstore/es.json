@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "hydrogenstore": {
+      "view_way": "Una corriente de tres kilovatios hora baja por el almacén de hidrógeno y pierde un ramal en cada paso",
+      "view_cost": "El coste de un kilovatio hora entregado por tres almacenes, según las horas que dura el almacén",
+      "view_back": "Lo que devuelven la batería, el embalse y el hidrógeno de tres kilovatios hora",
+      "view_build": "El coste de construcción de los tres almacenes según las horas que duran",
+      "stores": {
+        "battery": "Batería",
+        "lake": "Embalse",
+        "hydrogen": "Hidrógeno"
+      },
+      "view": {
+        "wind": "Viento: {{energy}}",
+        "store": "como hidrógeno: {{energy}}",
+        "back": "de vuelta: {{energy}}",
+        "rectifier": "electrónica",
+        "splitting": "separar el agua",
+        "squeezing": "comprimir",
+        "cell": "pila de combustible",
+        "inverter": "electrónica"
+      },
+      "chart": {
+        "cost": "Coste por kWh entregado (ct)",
+        "build": "Coste de construcción por kW (dólares)",
+        "hours": "Horas que dura el almacén"
+      },
+      "at": {
+        "detour": "En días de viento hay a veces más electricidad de la que se necesita. Una forma de guardarla: separar agua con ella, comprimir el hidrógeno en una cavidad en la sal, a gran profundidad, y durante la calma volver a hacer electricidad con una pila de combustible.",
+        "page": "Aquí envía usted tres kilovatios hora por este rodeo y lo compara con una batería y un embalse al que se sube agua bombeándola con la electricidad."
+      },
+      "play": {
+        "title": "Tres kilovatios hora por el rodeo",
+        "hint": "Inicie el camino del viento al enchufe. Con los controles cambia cada paso y la tarea del almacén.",
+        "caption": "La anchura muestra la energía. Los ramales son pérdidas en kWh y se convierten en calor. La altura no significa nada.",
+        "cost_caption": "Ambos ejes crecen de diez en diez veces. La línea vertical marca las horas elegidas; arriba figuran los costes en ese punto. Precios de 2021 en centavos de dólar, con un cálculo simplificado.",
+        "night": "Cada noche",
+        "lull": "Calma larga",
+        "electrolyser": "Rendimiento de la electrólisis",
+        "electrolyser_hint": "Esta parte de la energía queda en el hidrógeno tras separar el agua. Un informe para el Departamento de Energía de EE. UU. calcula con 72,5 %.",
+        "squeeze_kwh_kg": "Electricidad para comprimir",
+        "squeeze_kwh_kg_hint": "El informe calcula con 5 kWh por kilogramo hasta 200 bar. En estaciones de servicio se midieron de 1,7 a 6,4 kWh; licuarlo suele pedir de 10 a 13 kWh.",
+        "cell": "Rendimiento de la pila",
+        "cell_hint": "Esta parte de la energía del hidrógeno vuelve a ser electricidad; el resto se hace calor. El informe calcula con 50,7 %.",
+        "electronics": "Electrónica, por sentido",
+        "electronics_hint": "La red y la planta usan tensiones y tipos de corriente distintos. Esta parte queda al entrar, y otra vez al salir.",
+        "hours": "El almacén dura",
+        "hours_hint": "Durante estas horas da un kilovatio el almacén lleno. Una noche tiene unas 10 h, dos semanas tienen 336 h.",
+        "fills": "Llenados al año",
+        "fills_hint": "Tantas veces se llena y se vacía el almacén. Cuantas más, mejor se reparte el coste de construcción.",
+        "price_ct": "Precio de la electricidad",
+        "price_ct_hint": "Es lo que cuesta la electricidad que llena el almacén. Con 0 las pérdidas apenas importan: solo cuestan tiempo.",
+        "back": "Vuelve de 3 kWh",
+        "share": "Parte que vuelve",
+        "mass": "Hidrógeno de 3 kWh",
+        "battery": "Construir 1 kW: batería",
+        "lake": "Construir 1 kW: embalse",
+        "hydrogen": "Construir 1 kW: hidrógeno",
+        "status": {
+          "start": "Tres kilovatios hora de electricidad del viento están listos.",
+          "in": "La corriente separa el agua y un compresor comprime el hidrógeno.",
+          "stored": "{{hydrogen}} kWh están ahora en el almacén, en {{grams}} g de hidrógeno.",
+          "out": "La pila de combustible vuelve a hacer electricidad con el hidrógeno.",
+          "done": "De 3 kWh de electricidad del viento vuelven {{back}} kWh, es decir, {{share}} %."
+        }
+      },
+      "verdict": {
+        "battery": "Lo más barato aquí es la batería: {{ct}} ct por kilovatio hora entregado.",
+        "lake": "Lo más barato aquí es el embalse: {{ct}} ct por kilovatio hora entregado.",
+        "hydrogen": "Lo más barato aquí es el hidrógeno: {{ct}} ct por kilovatio hora entregado.",
+        "from": "Con tantos llenados, en el modelo el hidrógeno es siempre el almacén más barato a partir de {{hours}} h.",
+        "never": "Con estos valores, el hidrógeno no es el almacén más barato ni siquiera para 1000 h.",
+        "pressed": "Llenar y vaciar lleva tiempo. Por eso se calcula con estos llenados al año: batería {{battery}}, embalse {{lake}}, hidrógeno {{hydrogen}}."
+      },
+      "model": {
+        "intro": "Un almacén tiene dos precios: la energía que se pierde por el camino y el dinero que cuesta construirlo. En el hidrógeno el primero es alto; el segundo depende de cuánto deba durar el almacén.",
+        "trip": "Arriba está la electricidad que devuelve un kilogramo de hidrógeno; abajo, la que costó: para separar el agua y para comprimir el gas. La electrónica toma su parte dos veces. Con los valores iniciales de la página queda el 31 %.",
+        "build": "Un almacén para un kilovatio cuesta una parte fija por las máquinas y otra más por cada hora que dura. Ambas salen de dos precios totales por almacén del mismo informe.",
+        "cost": "Cada año hay que pagar una parte fija del coste de construcción. Se reparte entre todos los kilovatios hora que el almacén entrega en el año. A eso se suma la electricidad comprada: quien recupera solo el 31 % tiene que comprar algo más de tres por cada uno."
+      },
+      "computed": {
+        "numbers": "Todos los precios y pérdidas proceden de un informe de 2022 para el Departamento de Energía de EE. UU., para plantas de 100 MW con precios de 2021. En él la batería devuelve el 83 % y el embalse el 80 %.",
+        "rate": "Esta parte se paga cada año para que la obra quede pagada, con intereses, en 20 años. Con un interés del 6,52 % es el 9,1 % al año.",
+        "fills": "No caben más llenados en un año si el almacén se carga con la misma potencia con que entrega. El hidrógeno se carga entonces algo más de tres veces el tiempo que entrega. De 365 noches de 10 h logra 208.",
+        "search": "El ordenador lo calcula para muchas duraciones entre 1 y 1000 h y busca a partir de cuál el hidrógeno sigue siendo más barato que los otros dos. Donde una curva del gráfico se quiebra, el año está lleno para ese almacén.",
+        "report": "El modelo favorece al hidrógeno. Para diez horas, el propio informe llega a 35 ct por kilovatio hora y el modelo a 23. El informe cuenta también el recambio de celdas gastadas, el mantenimiento, los impuestos y el tiempo de obra.",
+        "left_out": "Tampoco se calculan las fugas, la lenta autodescarga de la batería, el uso del calor residual ni si en el lugar hay siquiera un valle para un lago o sal para una cavidad."
+      },
+      "sweet": {
+        "answer": "Se pierden algo más de dos tercios. De tres kilovatios hora de electricidad del viento vuelven 0,93 por el hidrógeno, 2,48 de una batería y 2,40 de un embalse.",
+        "back_caption": "Lo que vuelve de 3 kWh, con los valores iniciales de la página.",
+        "steps": "Ningún paso tiene la culpa por sí solo. Separar el agua cuesta 0,73 kWh, comprimir 0,24, la pila de combustible 0,94, la electrónica 0,16. Cada paso toma su parte. Incluso sin comprimir nada volvería solo el 34 %.",
+        "why": "¿Por qué pensar en ello a pesar de todo? Un almacén consta de máquinas que transforman la electricidad y de un sitio donde queda la energía. En el hidrógeno las máquinas cuestan mucho, unos 2897 dólares por kilovatio, pero el sitio casi nada: 6 dólares por kilovatio hora. En el embalse son 2000 y 63 dólares; en la batería, 193 y 337.",
+        "build_caption": "Lo que cuesta construir un almacén para un kilovatio. La línea de la batería sale de la imagen por arriba.",
+        "lull": "Diez horas cada noche: en el modelo gana el embalse con 10 ct por kilovatio hora, ante la batería con 12 y el hidrógeno con 23. Dos semanas de calma, dos veces al año: el kilovatio hora del hidrógeno cuesta 75 ct, el del embalse 3,17 dólares y el de la batería 15,36 dólares.",
+        "when": "En el modelo no hacen falta semanas de calma. Si el almacén se usa solo dos veces al año, el hidrógeno es lo más barato a partir de 16 h. Si trabaja sin descanso, la electricidad perdida pesa más y hay que llegar a 114 h, casi cinco días. El informe del que proceden los precios cuenta también el mantenimiento y las celdas gastadas. En él, sin descanso, el embalse sigue siendo claramente más barato a 100 h, unos 30 frente a 38 ct. Calculado así, el hidrógeno solo compensa con una duración aún mayor. Para Gran Bretaña, que tendría que guardar decenas de teravatios hora, la Royal Society considera prohibitivo el coste de las baterías y demasiado escaso el sitio para embalses.",
+        "electrolysis": "Cómo separa el agua la electricidad:",
+        "fuelcell": "Cómo una pila de combustible vuelve a hacer electricidad:",
+        "reservoir": "Cómo trabaja un embalse:",
+        "lithium": "Qué ocurre en la batería:"
+      },
+      "symbols": {
+        "eta": "parte de la electricidad que vuelve",
+        "etau": "parte que deja la electrónica en cada sentido, 0,96",
+        "H": "energía de un kilogramo de hidrógeno (poder calorífico superior), 39,4 kWh",
+        "etaz": "rendimiento de la pila de combustible",
+        "etae": "rendimiento de la electrólisis",
+        "w": "electricidad para comprimir un kilogramo",
+        "B": "coste de construcción por kilovatio de potencia",
+        "a": "coste de las máquinas",
+        "b": "coste del sitio para cada kilovatio hora",
+        "h": "horas que dura el almacén lleno",
+        "n": "llenados al año",
+        "r": "parte del coste de construcción que se paga cada año",
+        "c": "coste de un kilovatio hora entregado",
+        "p": "precio de la electricidad comprada",
+        "i": "interés anual, 0,0652",
+        "N": "años hasta pagar la obra, 20"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hydrogenstore_eta": "parte de la electricidad que vuelve",
+        "hydrogenstore_etau": "parte que deja la electrónica en cada sentido, 0,96",
+        "hydrogenstore_H": "energía de un kilogramo de hidrógeno (poder calorífico superior), 39,4 kWh",
+        "hydrogenstore_etaz": "rendimiento de la pila de combustible",
+        "hydrogenstore_etae": "rendimiento de la electrólisis",
+        "hydrogenstore_w": "electricidad para comprimir un kilogramo",
+        "hydrogenstore_B": "coste de construcción por kilovatio de potencia",
+        "hydrogenstore_a": "coste de las máquinas",
+        "hydrogenstore_b": "coste del sitio para cada kilovatio hora",
+        "hydrogenstore_h": "horas que dura el almacén lleno",
+        "hydrogenstore_n": "llenados al año",
+        "hydrogenstore_r": "parte del coste de construcción que se paga cada año",
+        "hydrogenstore_p": "precio de la electricidad comprada",
+        "hydrogenstore_i": "interés anual, 0,0652",
+        "hydrogenstore_N": "años hasta pagar la obra, 20",
+        "hydrogenstore_m": "hidrógeno para un kilovatio hora entregado",
+        "hydrogenstore_aHS": "coste de las máquinas: hidrógeno, embalse",
+        "hydrogenstore_bHS": "coste del sitio para cada kilovatio hora: hidrógeno, embalse",
+        "hydrogenstore_etaHS": "parte de la electricidad que vuelve: hidrógeno, embalse"
+      },
+      "cases": {
+        "hydrogenstore": {
+          "trip": {
+            "title": "Ida y vuelta: 31 %",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "La parte de la electricidad que vuelve.",
+            "why": "Comprueba toda la cadena con el informe del que proceden sus eslabones. El informe redondea a dos cifras."
+          },
+          "fuel": {
+            "title": "52 g de hidrógeno por kilovatio hora",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "El hidrógeno para un kilovatio hora entregado.",
+            "why": "Comprueba solo el camino de vuelta: pila y electrónica."
+          },
+          "royal": {
+            "title": "La Royal Society: 40,7 %",
+            "setting": "Electrólisis 74 %, pila 55 %, tal como los da la fuente; nada para comprimir ni para la electrónica.",
+            "reads": "La parte de la electricidad que vuelve.",
+            "why": "Una segunda fuente, con supuestos para 2050. Refiere sus dos rendimientos al poder calorífico inferior del hidrógeno; la página, los suyos al superior. Por eso no se pueden comparar uno a uno. Solo su producto, 40,7 %, no depende de ello. Aun así se pierde más de la mitad."
+          },
+          "lake": {
+            "title": "Un lago para un día: 143 dólares",
+            "setting": "El almacén dura 24 h.",
+            "reads": "El coste de construcción del embalse, dividido entre 24 h.",
+            "why": "El modelo traza una recta por los precios para 10 y 100 h. Este precio intermedio comprueba si es lícito: lo acierta con un 2 % de diferencia."
+          },
+          "annuity": {
+            "title": "Veinte pagos del 9,1 %",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "La parte del coste de construcción que se paga cada año.",
+            "why": "Comprueba la fórmula del pago anual por otro camino.",
+            "step": "Un pago dentro de k años vale hoy menos, por el interés de k años. Veinte pagos iguales deben valer hoy juntos el coste de construcción. Cada uno es, pues, uno dividido entre la suma de los veinte descuentos."
+          },
+          "pays": {
+            "title": "A partir de 16 h compensa el rodeo",
+            "setting": "Dos semanas de calma, dos llenados al año, electricidad a 3 ct.",
+            "reads": "Las horas a partir de las cuales el hidrógeno es el almacén más barato.",
+            "why": "El ordenador busca este punto probando. A mano se halla con una ecuación.",
+            "step": "Se igualan los costes del kilovatio hora del embalse y del hidrógeno y se despejan las horas. Ahí la batería ya es más cara. La comparación vale mientras el año alcance para todos los llenados."
+          }
+        }
+      }
+    }
+  }
+}

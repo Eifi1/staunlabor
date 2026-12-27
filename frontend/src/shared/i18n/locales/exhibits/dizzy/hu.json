@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dizzy": {
+      "at": {
+        "chair": "Csukott szemmel ül egy forgószéken. A szék elindul, majd egyenletesen forog tovább. Eleinte jól érzi a forgást, aztán egyre gyengébben, és egyszer csak úgy tűnik, hogy a szék áll.",
+        "stop": "Most tényleg fékez, és Ön meg van győződve arról, hogy visszafelé forog. Itt a kettőt egymás mellett látja: mit csinál a szék, és mit érzünk belőle."
+      },
+      "view": "A forgószék, az érzés és egy ívjárat a fülben",
+      "view_chart": "A forgás valódi és érzett sebessége az idő függvényében",
+      "view_after": "A megállás utáni hamis forgás a forgás hosszának függvényében",
+      "drawing": {
+        "true": "a valóságban",
+        "felt": "ahogy érezzük",
+        "rest": "áll",
+        "on": "{{speed}} °/s előre",
+        "back": "{{speed}} °/s vissza",
+        "cupula": "kupula",
+        "canal": "folyadék az ívjáratban",
+        "shift": "{{angle}}°-kal eltolódva"
+      },
+      "chart": {
+        "time": "idő (s)",
+        "true": "valódi",
+        "felt": "érzett",
+        "turned": "a forgás hossza (s)",
+        "after": "álló helyzetben érzett, vissza (°/s)",
+        "caption": "A középvonal alatt visszafelé megy. A szürke sávban a forgást itt már nem érezhetőnek vesszük."
+      },
+      "play": {
+        "title": "Forgószék a sötétben",
+        "hint": "Hagyja forogni a széket, és fékezzen, amikor akar. Egy csúszka mozgatása elölről indítja a menetet.",
+        "stop": "Fékezés most",
+        "untrained": "Gyakorlatlan ({{tau}} s)",
+        "dancers": "Balett ({{tau}} s)",
+        "speed": "A szék sebessége",
+        "speed_hint": "90 °/s egy fordulat 4 s alatt.",
+        "turn": "Forgás a fékezésig",
+        "turn_hint": "Az indulástól számítva. A felgyorsulás mindig fél másodperc.",
+        "brake": "Fékezés",
+        "brake_hint": "Ennyi idő alatt áll meg a szék.",
+        "tau": "Az érzés lecsengése",
+        "tau_hint": "Ennyi idő után a forgás érzésének valamivel több mint a harmada marad.",
+        "caption": "Felülnézet: balra a szék, jobbra ugyanaz a szék, ahogyan érezzük. Alul egy ívjárat, ahogyan a vele forgó fej látná. Az eltolódást erősen eltúlozva rajzoltuk, a mellette álló szám a számított.",
+        "lasts_tile": "Megállás után még érezhető",
+        "after_tile": "Álló helyzetben érzett, vissza",
+        "unfelt_tile": "Forgás közben nem érezhető ennyi után",
+        "turns_tile": "Fordulatok",
+        "turns_note": "érzett: {{felt}} előre, ugyanennyi vissza",
+        "shift_tile": "A folyadék legnagyobb eltolódása",
+        "status": {
+          "turns": "A szék forog.",
+          "brakes": "A szék fékez.",
+          "stands": "A szék áll.",
+          "nothing": "Forgás nem érezhető.",
+          "on": "Előre forgás érezhető.",
+          "back": "Visszafelé forgás érezhető."
+        }
+      },
+      "model": {
+        "intro": "Mert a fül forgásérzéke főleg azt jelzi, hogyan változik a forgás, és azt is csak egy ideig. Egy perc egyenletes forgás után a jelzése szinte elhal. A megállás ekkor ugyanakkora változás, mint az indulás, csak fordítva. Ezért visszafelé forgásnak érezzük.",
+        "canal": "Mindkét fülben három félkörös ívjárat van, folyadékkal teli kis gyűrűk. A kép az egyiket mutatja. Egy helyen puha lebeny zárja el, a kupula, amelybe finom érzőszőrök nyúlnak. Amikor a fej forogni kezd, a folyadék kicsit lemarad, és oldalra nyomja a kupulát.",
+        "pendulum": "W. Steinhausen 1933-ban erősen csillapított ingaként írta le ezt, itt a mi jelöléseinkkel. A forgás minden változása meglöki a folyadékot, a szűk csőben a súrlódás fékezi, a kupula pedig visszarugózik.",
+        "shift": "Gyakran mondják, hogy megállás után a folyadék tovább forog a fülben. Ebben a modellben ezt csak néhány ezredmásodpercig teszi. 90 °/s-nál a gyűrű fél fokánál is kevesebbet tolódik el. Csak a visszaút tart sokáig, mert a puha kupula lassan nyomja át a folyadékot a szűk csövön. A számításban T₁ = 5 ms és T₂ = 4,2 s. T₂-re a becslések 20 s-ig terjednek.",
+        "feeling": "Az érzés lassabban cseng le, mint a kupula, mert az agy meghosszabbítja a jelét. Forgószéken, sötétben mérték: az emberek olyan gyorsan forgattak egy kereket, amilyen gyorsan szerintük ők maguk forogtak.",
+        "follows": "Az érzett sebesség követi a forgás minden változását, közben folyamatosan lecseng. A τ idő után 37 % marad belőle. Gyakorlatlan embereknél ez átlagosan 8,89 s volt.",
+        "lasts": "Ennyi ideig érezhető a hamis forgás a megállás után. Határnak 2,8 °/s-ot veszünk, azt az átlagos küszöböt, amelyet sötétben, nagyon lassú, balra vagy jobbra tartó forgatásnál mértek. Közvetlenül megállás után 87 °/s az érték, ebből 31 s adódik.",
+        "angle": "Ennyivel érezzük magunkat elfordulva, itt a modellből levezetve. Ha a szék áll, és az érzés elmúlt, ω és f nulla, így φ is. A modellben tehát pontosan annyit érzünk visszafelé, mint előtte előre: az egy perc alatti 15 fordulatból 2,2-t érzünk előre és 2,2-t vissza.",
+        "people": "Az emberek nagyon különböznek. A vizsgálat gyakorlatlan résztvevőinél τ 5 és 14,5 s között volt, egy másik vizsgálat az összehasonlító csoportban átlagosan 25,6 s-ot talált. A balett-táncosok 7,24 s-ot értek el. Ezzel az utóérzés a modellben 31 helyett 25 s-ig tart.",
+        "eyes": "Mindez csukott szemre érvényes. Nyitott szemmel a szoba látszik forogni. A szem is követi ugyanis a fül jelét: lassan oldalra siklik, majd visszaugrik, újra meg újra.",
+        "sinking": "Ugyanez forgás helyett süllyedéssel:"
+      },
+      "symbols": {
+        "z": "a folyadék eltolódása a gyűrűben, szögként",
+        "omega": "a forgás sebessége; ponttal: milyen gyorsan változik",
+        "T1": "rövid időállandó: ilyen gyorsan nyugszik meg a folyadék",
+        "T2": "hosszú időállandó: ilyen lassan tér vissza a kupula",
+        "f": "a forgás érzett sebessége, visszafelé negatív",
+        "tau": "az érzés időállandója",
+        "tend": "a hamis forgás hossza a megállás után",
+        "f0": "az érzett sebesség abban a pillanatban, amikor a szék megáll",
+        "fmin": "küszöb, amely alatt a forgást nem érezhetőnek vesszük",
+        "phi": "a szög, amennyivel elfordulva érezzük magunkat",
+        "fa": "az érzett sebesség a szakasz elején",
+        "t": "a szakasz eleje óta eltelt idő",
+        "omegadot": "a sebesség másodpercenkénti változása, a szakaszon belül állandó"
+      },
+      "computed": {
+        "phases": "A menetnek négy szakasza van: indulás, egyenletes forgás, fékezés, állás. A sebesség mindegyikben egyenletesen változik, vagy egyáltalán nem. Ezért mindegyikre van kész képlet.",
+        "phase": "Ami az előző szakasz érzéséből megmaradt, lecseng, a sebesség változása pedig újat épít fel.",
+        "liquid": "A folyadékra ugyanez a képlet érvényes, τ helyett T₂-vel, −T₁-gyel szorozva. Az első ezredmásodpercek, amíg mozgásba jön, hiányoznak belőle. Ez körülbelül egy ezreléket tesz ki.",
+        "left_out": "Kimaradt a szem, a megdöntött fej és a hányinger. Egy másik vizsgálatban az érzés a megállás után először egy ideig ugyanolyan erős maradt, itt azonnal lecseng. Azt, hogy a forgás kezdetben milyen gyorsnak érződik, a vizsgálat nem mérte. A modell itt a valódi sebességet veszi."
+      },
+      "sweet": {
+        "trick": "Hogy milyen erős lesz a hamis forgás, azt az időtartam dönti el. Egyetlen, 4 s-os fordulat után az indulásból még sok érezhető, és a megállás ezt nagyrészt kioltja. A modellben 32 °/s marad visszafelé. 10 s forgás után 59 °/s, 30 s után már 85 a legfeljebb 90 °/s-ból.",
+        "caption": "90 °/s, fél másodperc alatt lefékezve, 8,89 s-os lecsengés: ilyen gyorsnak érezzük a visszafelé forgást, amikor a szék áll.",
+        "slowly": "A lassú fékezés segít, de türelem kell hozzá. Ha egy perc forgás után a fékezés fél másodperc helyett 30 s-ig tart, álló helyzetben még 26 °/s érezhető visszafelé, és ez 20 s-ig tart.",
+        "spotting": "Aki piruettezik, a fejét a lehető legtovább előre tartja, aztán gyorsan körbekapja. Egy vizsgálatban a táncosok így kevésbé szédültek. Az ívjáratunk ezt nem magyarázza meg: ha a fej minden fordulat felében nyugszik, ami a mi feltevésünk, tíz, egyenként 4 s-os fordulat és azonnali megállás után a modellben 89 helyett még 99 °/s is marad. Az ok tehát valószínűleg máshol van, talán a szemben, amely így egy rögzített pontot lát."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dizzy": {
+          "untrained": {
+            "title": "Gyakorlatlan emberek",
+            "setting": "Egy perc 90 °/s-mal, fél másodperc alatt lefékezve.",
+            "reads": "Nigmatullina és mások, 2015: gyakorlatlan embereknél az érzés átlagosan 8,89 s időállandóval csengett le.",
+            "why": "Az időállandót a számított érzésből olvassa le, 1 és 6 s-mal a megállás után. Az átlag benne van a modellben; azt ellenőrizzük, hogy valóban így cseng le."
+          },
+          "dancers": {
+            "title": "Balett-táncosok",
+            "setting": "Ugyanaz a menet, az érzés 7,24 s-mal cseng le.",
+            "reads": "Ugyanaz a vizsgálat: a balett-táncosoknál átlagosan 7,24 s volt.",
+            "why": "Ugyanaz a leolvasás a második átlaggal. Az egyéni értékek nagyon szórnak, 3,1-től 11 s-ig."
+          },
+          "cupula": {
+            "title": "A kupula visszatér",
+            "setting": "Egy perc 90 °/s-mal, fél másodperc alatt lefékezve.",
+            "reads": "Dai és mások, 1999: tíz ember átlagában 4,2 ± 0,6 s, a szemmozgásukból becsülve.",
+            "why": "Az időállandót a folyadék számított eltolódásából olvassa le. Rövidebb, mint az érzésé."
+          },
+          "mirror": {
+            "title": "A megállás olyan erős, mint az indulás",
+            "setting": "Egy perc 90 °/s-mal, fél másodperc alatt lefékezve.",
+            "reads": "Nigmatullina és mások: a megállásra és az indulásra adott válasz egyforma nagyságú és ellentétes.",
+            "why": "A fékezés végén érzett sebességet hasonlítja az indulás végén érzetthez. Egy perc után az indulásból még egy ezrelék maradt, ezért két ezrelék megengedett."
+          },
+          "pendulum": {
+            "title": "A teljes inga",
+            "setting": "10 s 90 °/s-mal, fél másodperc alatt lefékezve, 2 s-mal a megállás után nézve.",
+            "reads": "Steinhausen egyenlete lépésről lépésre számolva: a folyadék 0,24°-kal tolódott el.",
+            "why": "Az oldal egyszerű képletét a teljes ingán ellenőrzi. Elhagyja a folyadék megindulását, ezért valamivel több mint egy ezrelékkel tér el; kettő megengedett.",
+            "step": "Steinhausen m, k és a² mennyisége csak két arányban szerepel: k/m = 1/T₁ + 1/T₂ és a²/m = 1/(T₁T₂). Behelyettesítve 5 ms és 4,2 s, Runge és Kutta szerint, ezredmásodperces lépésekben számolva."
+          },
+          "felt_turns": {
+            "title": "Érzett fordulatok",
+            "setting": "10 s 90 °/s-mal, aztán 10 s fékezés.",
+            "reads": "Az érzett sebesség lépésről lépésre összegezve, amíg előre tart: 1,59 fordulat.",
+            "why": "A φ = τ(ω − f) zárt képletet ellenőrzi. Lassú fékezésnél az érzés már átfordul, amikor a szék még forog.",
+            "step": "Az f′ = ω′ − f/τ egyenletből f = τ(ω′ − f′) következik. Összegezve φ = τ(ω − f). φ akkor a legnagyobb, amikor f áthalad a nullán."
+          }
+        }
+      },
+      "symbols": {
+        "dizzy_z": "a folyadék eltolódása a gyűrűben, szögként",
+        "dizzy_omega": "a forgás sebessége; ponttal: milyen gyorsan változik",
+        "dizzy_T1": "rövid időállandó: ilyen gyorsan nyugszik meg a folyadék",
+        "dizzy_T2": "hosszú időállandó: ilyen lassan tér vissza a kupula",
+        "dizzy_f": "a forgás érzett sebessége, visszafelé negatív",
+        "dizzy_tau": "az érzés időállandója",
+        "dizzy_f0": "az érzett sebesség kezdetben",
+        "dizzy_t": "a megállás óta eltelt idő",
+        "dizzy_t12": "két időpont a megállás után, 1 és 6 s",
+        "dizzy_z0": "az eltolódás kezdetben",
+        "dizzy_fstop": "az érzett sebesség a fékezés végén",
+        "dizzy_fstart": "az érzett sebesség az indulás végén",
+        "dizzy_N": "előre érzett fordulatok"
+      }
+    }
+  }
+}

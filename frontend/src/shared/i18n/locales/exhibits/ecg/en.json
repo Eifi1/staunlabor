@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "ecg": {
+      "at": {
+        "heart": "Before the heart contracts, an electrical excitation runs through its muscle. Its voltage can be measured as far away as the arms and legs, and an ECG records it.",
+        "you": "Three electrodes give three curves here: each is the voltage between two of them. Turn the arrow in the heart. The beat stays the same, and yet every curve looks different.",
+        "model": "The beat on this page is made up and only shows the principle. It says nothing about a real ECG."
+      },
+      "view_scene": "A person from the front with electrodes on both arms and the left leg; an arrow in the heart, and its shadows on the three sides of the triangle",
+      "view_chart": "One heartbeat in the leads I, II and III, and the voltages at this moment",
+      "view_trick": "How strongly the spike shows in each lead on average, for every direction of the arrow: three equal waves, 60 degrees apart",
+      "scene": {
+        "right_arm": "right arm",
+        "left_arm": "left arm",
+        "left_leg": "left leg"
+      },
+      "chart": {
+        "axis_direction": "mean direction of the arrow",
+        "leads_caption": "The same beat in the three leads, eight times slower than in reality. A box is 0.2 s wide and 0.5 mV high, like a large box on ECG paper. P: the atria; QRS, the spike: the ventricles; T: the ventricles recover.",
+        "trick_caption": "What each lead shows of the spike on average, with the cables connected correctly. 100 % means that the arrow lies exactly along the lead. The dashed line is your direction."
+      },
+      "play": {
+        "title": "Three views of the same beat",
+        "hint": "Set the direction to 90°: in lead I, up and down cancel out. Then, at 60°, swap the cables on the arms.",
+        "cables": "Swapped cables",
+        "cables_right": "none",
+        "cables_arms": "both arms",
+        "cables_right_leg": "right arm and leg",
+        "cables_left_leg": "left arm and leg",
+        "caption": "The person is facing you, so the right arm is on the left of the picture. R, L and F are the names of the cables. The arrow sums up the whole excitation; the fine loop is the path of its tip. The thick bars are its shadows: that is how large the voltage in each lead is right now.",
+        "axis": "Mean direction of the arrow",
+        "axis_hint": "0° points level to the person’s left, 90° to the feet. It is the average over the whole spike.",
+        "moment": "Time in the beat",
+        "moment_hint": "Dragging this stops the clock.",
+        "lead": "Spike in {{lead}}",
+        "share_note": "up minus down; along the arrow it would be 100 %",
+        "read": "Direction read",
+        "read_note": "from I and II alone",
+        "status": {
+          "up": "On average the arrow points to {{axis}}. Lead {{lead}} lies closest to it: there the spike is strongest on average, and it goes up.",
+          "down": "On average the arrow points to {{axis}}. Lead {{lead}} lies closest to it, but the wrong way round: there the spike is strongest on average, and it goes down.",
+          "across": "On average the arrow points to {{axis}}, at right angles to lead {{lead}}: there the ups and downs of the spike cancel out.",
+          "wrong": "The same heart, other cables: from I and II one reads {{read}} instead of {{axis}}.",
+          "same": "The cables are swapped, and still one reads {{axis}}: at this direction the swap does not show on average."
+        }
+      },
+      "model": {
+        "answer": "An ECG does not show how the heart moves or pumps. It shows how an electrical excitation runs through the heart muscle, and each curve shows only the part that lies along its two electrodes. That is why the same beat looks different in every lead.",
+        "arrow": "While the excitation is on its way, one part of the muscle is already excited and the other still at rest. From outside this acts like a small battery with a plus and a minus. Added together it makes one arrow, whose length and direction keep changing.",
+        "potential": "This is the electric potential at an electrode that lies in the direction β from the heart. It is highest when the arrow points at the electrode. This holds for a body that conducts equally well everywhere. The square root of 3 only sets the scale: p is then the voltage that a lead along the arrow shows.",
+        "leads": "An ECG measures differences between two electrodes. These three are called leads I, II and III.",
+        "shadow": "If right arm, left arm and leg form an equilateral triangle with the heart at its centre, the difference becomes the arrow’s shadow on one side of the triangle. Along the side, the shadow is as long as the arrow itself; at right angles, nothing is left.",
+        "numbers": "When the page opens, the arrow points to 60° on average, exactly along lead II. That lead shows the whole spike; I and III each show half of it on average.",
+        "sum": "This holds at every moment and for every body, even without an equilateral triangle: in the sum the potential of the left arm drops out. The third curve therefore always follows from the other two.",
+        "waves": "First the atria are excited, which gives the small wave P. Then come the ventricles with the tall spike QRS. In the model it lasts 90 ms; in adults 80 to 100 ms are normal. During the wave T the ventricles return to rest. That begins on the outside, where the excitation arrived last. Direction and sign are both reversed, so T mostly points the same way as the spike.",
+        "others": "What the beat does to the blood, and how a single fibre is excited:"
+      },
+      "symbols": {
+        "phi": "potential at an electrode",
+        "p": "length of the arrow, as the voltage along it",
+        "alpha": "direction of the arrow; 0° to the person’s left, 90° to the feet",
+        "beta": "direction from the heart to the electrode",
+        "U": "voltage in leads I, II and III",
+        "U_one": "voltage in one lead",
+        "phis": "potential at the cable for the right arm, the left arm and the leg",
+        "lambda": "direction of leads I, II and III",
+        "p_vec": "the heart’s arrow",
+        "t": "time in the beat",
+        "s": "arrow of wave k at its peak",
+        "tk": "moment of wave k",
+        "w": "duration of wave k (standard deviation)",
+        "alpha_mean": "mean direction of the arrow during the spike",
+        "A": "area of the spike in leads I and II, above minus below"
+      },
+      "computed": {
+        "beat_intro": "The beat is put together from six bell curves, each with a direction of its own. Four of them form the spike. They follow the four steps that the physiologist Richard Klabunde describes: away from the septum, to the tip of the heart, towards the left arm and finally back up. Sizes, durations and moments are chosen, not measured.",
+        "beat": "The arrow is the sum of the six waves. Your slider then turns the whole beat.",
+        "read_intro": "The mean direction is that of the arrow added up over the whole spike. Two leads are enough to read it back.",
+        "read": "This formula, by Novosel, Noll and Lüscher, needs only the curves, not the arrow. The sign of lead I tells which half of the circle the direction lies in.",
+        "cables": "The device only knows what arrives at its cables. If the two arms are swapped, lead I is upside down, and II and III change places. 60° becomes 120°. Only at 90° and at −90° does this swap leave the direction read unchanged.",
+        "left_out": "A real trunk is not an equilateral triangle, and lungs, muscles and bones conduct differently. The arrow also points forwards or backwards, which only electrodes on the chest pick up; that is why six of the twelve leads of a usual ECG come from there. In a real heart, moreover, P, QRS and T do not turn together. This page does not help to judge an ECG of your own."
+      },
+      "sweet": {
+        "trick": "Three curves, but only one arrow: each lead sees its shadow from a different direction. Two shadows are enough to find the arrow again in this plane.",
+        "across": "The lead in which up and down cancel out tells a great deal. On average the arrow then lies at right angles to it, and only two directions remain; the sign of another lead shows which one it is. At 90° this is lead I, while II and III each show 87 % upwards.",
+        "history": "Willem Einthoven, after whom the triangle is named, had people put their hands and feet in pails of salt water. The letters P, Q, R, S and T are his as well. In 1924 he received the Nobel Prize."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ecg": {
+          "along": {
+            "title": "Along the arrow: the whole spike",
+            "setting": "The arrow points to 60° on average and the cables are connected correctly. Wanted is the share in lead II.",
+            "reads": "According to Klabunde, an excitation towards 60° gives the greatest deflection in lead II; Malmivuo and Plonsey call the voltages projections of the arrow.",
+            "why": "Checks that lead II really looks towards 60°. There the shadow is as long as the arrow."
+          },
+          "across": {
+            "title": "Across the arrow: nothing",
+            "setting": "The arrow points to 90° on average. Wanted is the share in lead I.",
+            "reads": "According to Klabunde, lead I then shows no net deflection, because the excitation runs at right angles to it.",
+            "why": "Checks that up and down cancel out in lead I. The curve itself is not flat."
+          },
+          "sum": {
+            "title": "I and III make II: 0.766",
+            "setting": "The arrow points to 20° on average. Wanted is the share in lead II.",
+            "reads": "By Kirchhoff’s law, II is the sum of I and III. Their shadows are cos 20° and cos (−100°).",
+            "why": "Checks that two leads fix the third. Lead III is negative here, so a wrong sign would show."
+          },
+          "read": {
+            "title": "The direction from two curves: −25°",
+            "setting": "The arrow points to −25° on average, slightly upwards. It is read from I and II alone.",
+            "reads": "The formula of Novosel, Noll and Lüscher, with the shadows on the directions 0° and 60°.",
+            "why": "Checks that the direction read is the one that was set, above the horizontal too."
+          },
+          "swapped": {
+            "title": "Arms swapped: 120° instead of 60°",
+            "setting": "The arrow points to 60° on average, and the cables of the two arms are swapped.",
+            "reads": "According to Wikipedia, lead I changes its sign, and II and III switch places.",
+            "why": "Checks that the model mixes up the cables and not the heart.",
+            "step": "Lead I shows −0.5 instead of 0.5. Under II stands what is otherwise III, 0.5. The formula gives arctan(1.5 / −0.866) = −60°. As lead I is negative, half a circle is added: 120°."
+          },
+          "lasts": {
+            "title": "The spike lasts 90 ms",
+            "setting": "Everything as at the start. Counted is the time during which the spike’s arrow is longer than a twentieth of its greatest length.",
+            "reads": "Wikipedia gives 80 to 100 ms for adults; the comparison is with the middle.",
+            "why": "Checks that the made-up beat lasts as long as a normal one. The whole range is allowed, 11 % either way."
+          }
+        }
+      },
+      "symbols": {
+        "ecg_U1": "spike in lead I",
+        "ecg_U2": "spike in lead II",
+        "ecg_U3": "spike in lead III",
+        "ecg_p": "spike in a lead along the arrow",
+        "ecg_alpha": "mean direction of the arrow",
+        "ecg_U1_share": "share in lead I",
+        "ecg_U2_share": "share in lead II",
+        "ecg_alpha_swapped": "direction read with the cables swapped",
+        "ecg_U1_swapped": "share in lead I with the cables swapped",
+        "ecg_U2_swapped": "share in lead II with the cables swapped",
+        "ecg_t": "duration of the spike QRS"
+      }
+    }
+  }
+}

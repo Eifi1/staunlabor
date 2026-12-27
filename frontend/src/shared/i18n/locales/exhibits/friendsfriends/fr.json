@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "friendsfriends": {
+      "view": "{{people}} personnes et {{links}} amitiés, chaque personne avec son nombre d’amis",
+      "view_marketville": "Barres pour 1 à 7 amies : à gauche la part des filles de Marketville, à droite la part des noms sur leurs listes",
+      "marketville_axis": "Nombre d’amies",
+      "at": {
+        "class": "Huit élèves, reliées par des lignes qui sont leurs amitiés. Chaque signe indique combien d’amies a une fille. Cinq sur huit en ont moins que leurs amies en moyenne, deux seulement en ont plus.",
+        "do": "Nouez et dénouez des amitiés, ou passez à une ville entière. Arriverez-vous à ce que la plupart aient plus d’amis que leurs amis ?"
+      },
+      "nets": {
+        "eight": "Huit filles",
+        "star": "Étoile",
+        "six": "Six personnes",
+        "town": "Ville"
+      },
+      "play": {
+        "title": "Qui a plus d’amis ?",
+        "hint": "Touchez deux personnes l’une après l’autre et changez leur amitié. Une fois lancé, le tirage désigne sans cesse une personne, puis quelqu’un de son cercle d’amis.",
+        "caption": "Signes ronds : moins d’amis que leurs propres amis en moyenne. Carrés : plus. Bord en tirets : autant, ou aucun. L’anneau montre la personne choisie, l’anneau en tirets l’autre.",
+        "net": "Qui avec qui",
+        "uneven": "Inégalité",
+        "uneven_hint": "À 0 %, tout le monde est également recherché. Plus la valeur est élevée, plus les amitiés vont à quelques-uns.",
+        "links": "Amitiés",
+        "person": "Personne choisie",
+        "other": "Autre personne",
+        "make": "Nouer l’amitié",
+        "end": "Dénouer l’amitié",
+        "undo": "Annuler les changements",
+        "dice": "Autre ville"
+      },
+      "status": {
+        "chosen": "Amis de la personne choisie : {{own}} ; ses amis en ont en moyenne {{theirs}}.",
+        "nobody": "La personne choisie n’a pas d’amis.",
+        "crowd": "Sur {{people}} personnes, moins que leurs amis : {{fewer}}, plus : {{more}}, autant : {{same}}.",
+        "equal": "Tous ceux qui ont des amis en ont le même nombre. Personne n’est donc au-dessous de ses amis.",
+        "exception": "Une exception : ici, plus de gens sont au-dessus de leurs amis qu’au-dessous.",
+        "alone": "Sans amis et non comptés : {{alone}}."
+      },
+      "figures": {
+        "title": "Amis en moyenne",
+        "mean": "par personne",
+        "listed": "par nom sur toutes les listes",
+        "each": "chez les amis d’une personne",
+        "drawn_title": "Tirage",
+        "drawn": "Tirages",
+        "drawn_people": "Amis des personnes tirées",
+        "drawn_friends": "Amis de leurs amis"
+      },
+      "model": {
+        "intro": "Les gens sont des signes, les amitiés des lignes, et chaque amitié vaut pour les deux. Seuls comptent ceux qui ont au moins un ami. Le raisonnement est celui du sociologue Scott Feld, en 1991, et s’appelle le paradoxe de l’amitié.",
+        "mean": "D’abord la moyenne ordinaire : chaque personne compte une fois.",
+        "listed": "Maintenant, chacun note ses amis. Qui a cinq amis figure sur cinq listes et compte cinq fois avec son cinq, d’où le carré. La moyenne sur tous les noms est donc plus élevée, d’autant plus que les amitiés sont inégalement réparties. Les deux moyennes ne sont égales que si tous ont le même nombre d’amis.",
+        "eight": "Chez les huit filles, il y a 20 noms sur les listes. Ensemble, les filles nommées ont 60 amies, soit 3,0 par nom. Par fille, ce n’est que 2,5.",
+        "each": "On peut aussi prendre d’abord la moyenne des amis de chaque personne, puis la moyenne sur toutes les personnes. Chaque amitié y apporte deux fractions qui, ensemble, ne font jamais moins de 2. Cette moyenne non plus n’est donc jamais au-dessous de l’ordinaire. Chez les huit filles, elle vaut 2,99.",
+        "most": "Ce sont deux affirmations sur des moyennes. Que la plupart des gens aient aussi moins d’amis que leurs amis n’en découle pas forcément, mais c’est le cas habituel. Dans la ville de 40 personnes, telle qu’elle apparaît d’abord, c’est vrai pour 34. Une personne y a 4,0 amis, et les amis d’une personne 8,2 en moyenne.",
+        "exception": "Feld a donné lui-même un contre-exemple : six personnes, dont quatre ont plus d’amis que leurs amis en moyenne. Il jugeait ces cas soigneusement construits, et non ce qu’il faut attendre dans la vie.",
+        "buswait_link": "Le même piège à l’arrêt de bus, où l’on tombe plus souvent sur les longs intervalles que sur les courts :",
+        "smallworld_link": "Ce que les amitiés savent faire encore :"
+      },
+      "symbols": {
+        "mu": "amis par personne, en moyenne",
+        "x": "nombre d’amis de la personne i",
+        "n": "nombre de personnes ayant au moins un ami",
+        "F": "amis par nom sur toutes les listes, en moyenne",
+        "sigma": "dispersion du nombre d’amis (écart type)",
+        "G": "moyenne, sur toutes les personnes, de ce que leurs amis ont en moyenne",
+        "ab": "nombres d’amis des deux personnes qu’une amitié relie ; la somme porte sur toutes les amitiés"
+      },
+      "computed": {
+        "count": "Le navigateur dresse la liste des amis de chaque personne et compte. Pour savoir si quelqu’un est au-dessous de la moyenne de ses amis, il compare des nombres entiers, afin qu’une égalité ne se perde pas dans l’arrondi. Rien n’est approché.",
+        "town": "La ville est tirée au sort. Chacune des 40 personnes reçoit un poids, qui baisse du premier rang au dernier, et d’abord un ami. Ensuite des paires sont tirées selon les poids, jusqu’à ce que toutes les amitiés soient distribuées. Une fois lancé, le navigateur tire une personne quelconque puis l’un de ses amis, jusqu’à 1000 fois.",
+        "left_out": "On laisse de côté les raisons pour lesquelles les gens deviennent amis. Les amis d’une personne se connaissent souvent entre eux, et les gens populaires se lient volontiers entre eux. Cela change le nombre de personnes au-dessous de leurs amis. Les amitiés à sens unique n’existent pas non plus ici."
+      },
+      "sweet": {
+        "answer": "Parce que les gens qui ont beaucoup d’amis apparaissent dans beaucoup de cercles d’amis. Qui a 40 amis figure sur 40 listes, qui en a un sur une seule. Les gens populaires sont donc surreprésentés dans votre cercle, et sa moyenne dépasse le plus souvent votre propre nombre.",
+        "you": "Cela ne dit rien de vous. À votre place, la plupart des autres feraient le même constat. Mais ce n’est pas vrai pour chacun : qui a vraiment beaucoup d’amis est au-dessus d’eux.",
+        "bars_people": "des filles",
+        "bars_names": "des noms sur les listes",
+        "caption": "Marketville, en pour cent. Sont comptées 146 filles ayant au moins une amitié réciproque, d’après Feld 1991.",
+        "marketville": "Feld a repris les données d’une étude sur des écoles américaines, publiée par James Coleman en 1961. 26 % des filles de Marketville avaient quatre amies ou plus, mais 45 % des noms sur les listes étaient les leurs. Cela faisait 2,7 amies par fille et 3,4 par nom. 80 filles avaient moins d’amies que leurs amies en moyenne, 41 en avaient plus et 25 autant.",
+        "facebook": "En mai 2011, on a fait le compte de Facebook, alors 721 millions de personnes actives. 92,7 % avaient moins d’amis que leurs amis en moyenne. Cela ne tient pas seulement à quelques géants : 83,6 % en avaient aussi moins que l’ami du milieu, si l’on range les amis selon leur nombre d’amis.",
+        "use": "On peut tirer parti du piège. Qui cherche des gens bien reliés sans connaître le réseau tire une personne au hasard et lui demande de nommer quelqu’un de son cercle d’amis. Reuven Cohen, Shlomo Havlin et Daniel ben-Avraham ont proposé en 2003 de choisir ainsi qui vacciner. Dans leurs calculs, il fallait alors bien moins de vaccinations qu’avec un choix au hasard.",
+        "flu": "Nicholas Christakis et James Fowler ont suivi la grippe chez 744 étudiants de Harvard à la fin de 2009. Chez ceux qui avaient été nommés comme amis, les diagnostics médicaux sont venus, selon l’estimation, 14,7 jours plus tôt que chez ceux choisis au hasard. Pour les symptômes déclarés par les étudiants eux-mêmes, l’avance n’était que de 3,2 jours.",
+        "epidemic_link": "Comment voyage une grippe quand chacun peut rencontrer chacun :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "friendsfriends": {
+          "listed": {
+            "title": "Huit filles : 3,0 par nom",
+            "setting": "Les huit filles de Marketville, sans changement.",
+            "reads": "La moyenne sur tous les noms des listes.",
+            "why": "Vérifie le comptage des listes. À la main : 20 noms avec 60 amies en tout, 60/20 = 3,0."
+          },
+          "each": {
+            "title": "Huit filles : 2,99 par cercle d’amies",
+            "setting": "Les huit filles de Marketville, sans changement.",
+            "reads": "Pour chaque fille la moyenne de ses amies, puis la moyenne de l’ensemble.",
+            "why": "Vérifie la deuxième moyenne. Feld arrondit en chemin et donne 2,99, la valeur exacte est 2,9896. 0,1 % est admis."
+          },
+          "fewer": {
+            "title": "Cinq sur huit sont au-dessous",
+            "setting": "Les huit filles de Marketville, sans changement.",
+            "reads": "Combien de filles ont moins d’amies que leurs amies en moyenne.",
+            "why": "Vérifie la comparaison personne par personne. Feld nomme Betty, Jane, Pam, Dale et Tina, donc 5."
+          },
+          "star": {
+            "title": "Un seul connaît tout le monde : 8,2",
+            "setting": "L’étoile : une personne avec neuf amis qui ne connaissent qu’elle.",
+            "reads": "Pour chaque personne la moyenne de ses amis, puis la moyenne de l’ensemble.",
+            "why": "Vérifie le cas extrême. À la main : neuf personnes ont un ami qui en a 9, une a des amis qui en ont 1, donc (81 + 1)/10 = 8,2."
+          },
+          "exception": {
+            "title": "L’exception : quatre sur six sont au-dessus",
+            "setting": "Les six personnes, sans changement.",
+            "reads": "Combien de personnes ont plus d’amis que leurs amis en moyenne.",
+            "why": "Vérifie que la règle sur la plupart des gens admet une exception. Quatre ont 3 amis, leurs amis 2,67 en moyenne."
+          },
+          "marketville": {
+            "title": "146 filles : 3,4 par nom",
+            "setting": "Les filles de Marketville selon leur nombre d’amies, d’après la figure de Feld.",
+            "reads": "La moyenne sur tous les noms des listes.",
+            "why": "Vérifie la formule sur des données réelles. À la main : 1302/388 = 3,36, que Feld arrondit à 3,4. 2 % sont admis."
+          }
+        }
+      },
+      "symbols": {
+        "friendsfriends_x": "nombre d’amis de la personne i",
+        "friendsfriends_y": "amis des amis de la personne i, en moyenne",
+        "friendsfriends_n": "nombre de personnes",
+        "friendsfriends_F": "amis par nom sur toutes les listes, en moyenne",
+        "friendsfriends_G": "moyenne, sur toutes les personnes, de ce que leurs amis ont en moyenne",
+        "friendsfriends_N": "personnes ayant moins d’amis que leurs amis en moyenne",
+        "friendsfriends_M": "personnes ayant plus d’amis que leurs amis en moyenne",
+        "friendsfriends_k": "nombre d’amies",
+        "friendsfriends_Nk": "nombre de filles ayant k amies"
+      }
+    }
+  }
+}

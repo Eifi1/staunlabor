@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "bicyclepump": {
+      "at": {
+        "pump": "Egy kerékpárpumpa áll egy gumiabroncs mellett. Aki erősen pumpál, egy idő után érzi, hogy a pumpa melegszik.",
+        "play": "Itt a pumpa felvágva látható. Ugyanaz a löket ismétlődik újra meg újra, egy olyan nyomású gumiba, amilyet Ön választ: gyorsan vagy nagyon lassan."
+      },
+      "view_pump": "Kerékpárpumpa metszetben, tömlővel egy gumiabroncshoz kötve",
+      "view_force": "A kéz ereje a dugattyú útja mentén, gyorsan és nagyon lassan",
+      "view_heat": "A levegő hőmérséklete a löket végén a gumi nyomása szerint",
+      "play": {
+        "title": "Nyomja le a dugattyút",
+        "hint": "Növelje a gumi nyomását, és olvassa le a levegő hőmérsékletét. Utána válassza a „nagyon lassan” lehetőséget.",
+        "manner": "Hogyan pumpál",
+        "quick": "gyorsan",
+        "slow": "nagyon lassan",
+        "caption": "Nem méretarányos. Minél erősebb a narancsszín, annál forróbb a levegő. A pontok egy löket levegőjét jelképezik. A gumi nyomása itt löketről löketre ugyanaz marad.",
+        "bar": "Túlnyomás a gumiban",
+        "bar_hint": "Amit a nyomásmérő mutat: mennyivel nagyobb a nyomás a gumiban, mint a külső levegőben.",
+        "tyre": "A gumi légtere",
+        "tyre_hint": "Egy 28 mm széles gumi 622 mm átmérőjű felnin körülbelül 1,3 L levegőt fogad be, egy 57 mm széles körülbelül 5,4 L levegőt.",
+        "bore": "A pumpa átmérője",
+        "bore_hint": "Belül mérve.",
+        "stroke": "A löket hossza",
+        "hot_tile": "Levegő a löket végén",
+        "force_tile": "A kéz ereje a végén",
+        "air_tile": "Egy löket levegője",
+        "strokes_tile": "Löketek, leeresztett gumitól",
+        "total_tile": "Mindezen löketek munkája",
+        "metal_tile": "100 g fém melegedése ettől, legfeljebb",
+        "status": {
+          "quick": "Gyorsan pumpálva a levegő hőmérséklete a gumiba lépve {{celsius}} °C. Ez a löket a kéznek {{work}} munka, nagyon lassan {{other}} volna.",
+          "slow": "Nagyon lassan pumpálva a levegő hőmérséklete végig {{celsius}} °C. Ez a löket a kéznek {{work}} munka, gyorsan {{other}} volna."
+        }
+      },
+      "drawn": {
+        "air": "levegő a pumpában: {{celsius}} °C",
+        "pressure": "túlnyomás benne: {{bar}} bar",
+        "push": "a kéz ereje: {{force}} N",
+        "shut": "szelep zárva, a levegő sűrűsödik",
+        "open": "szelep nyitva, a levegő átáramlik",
+        "draws": "dugattyú fel, friss levegő jön",
+        "tyre": "gumi"
+      },
+      "chart": {
+        "way": "a dugattyú útja (cm)",
+        "force": "a kéz ereje (N)",
+        "quick": "gyorsan: {{work}}",
+        "slow": "nagyon lassan: {{work}}",
+        "force_caption": "A vonal alatti terület a kéz munkája. Ahol a vonal megtörik, ott nyílik ki a szelep; onnantól az erő nem változik.",
+        "bar": "túlnyomás a gumiban (bar)",
+        "celsius": "levegő a löket végén (°C)",
+        "quick_line": "gyorsan, hőveszteség nélkül",
+        "slow_line": "nagyon lassan",
+        "heat_caption": "Ennyire forrósodik fel a levegő a modellben a gumi nyomása szerint. A pont az Ön fenti beállítása."
+      },
+      "model": {
+        "intro": "A dugattyú összenyomja a pumpában lévő levegőt. A kéz közben munkát végez, és ez az energia a levegőbe kerül: az felforrósodik. A modell két határesetet ismer. Az elsőben a löket olyan gyors, hogy a levegő nem tud hőt leadni.",
+        "heat": "A levegő hőmérséklete csak attól függ, hányszorosára nő a nyomás. A számítás abszolút hőmérséklettel és nyomással történik. 6 bar túlnyomásnál a nyomás a külső 6,9-szerese, és a 20 °C-ból 236 °C lesz.",
+        "valve": "Amikor a pumpában a nyomás eléri a gumiét, kinyílik a szelep. A kezdeti gyors löketnél a dugattyú ekkor már az útja 75 %-át megtette. A maradékon a forró levegőt a gumiba tolja.",
+        "quick": "A kéz munkája egy gyors löketnél: összenyomni és áttolni. A külső levegő segít, mert felülről nyomja a dugattyút; az ő részét levontuk.",
+        "slow": "A második határesetben a löket olyan lassú, hogy a levegő mindig olyan hűvös marad, mint a pumpa. Ekkor kevesebb munkába kerül: a kezdeti beállításnál 28,9 J-ba 38,5 J helyett. Ez a munka teljes egészében hőként a pumpába jut.",
+        "between": "Egy valódi löket a kettő között van. A hő egy része a levegővel a gumiba megy, egy része a fémben marad. Hogy mekkorák ezek a részek, azt ez a modell nem mondja meg."
+      },
+      "computed": {
+        "intro": "A guminak itt kezdettől megvan a teljes térfogata, csak túlnyomása nincs még. A modell feltevése szerint minden löket előtt a levegője újra 20 °C-ra hűlt.",
+        "strokes": "A löketek száma. Mindegyik ugyanannyi levegőt hoz: egy pumpányit a külső nyomáson. A kezdeti beállításnál 53 kell.",
+        "total": "Az összes löket munkája együtt. Az elsők könnyűek, az utolsók nehezek; az integrál mindet összeadja. Gyorsan pumpálva a kezdeti gumi 1225 J munkába kerül.",
+        "metal": "Ennyivel melegedne fel 100 g alumínium, ha ez a munka mind hőként benne maradna. Az összenyomás ennél jobban nem melegítheti fel a pumpát egészében. A 100 g feltételezés.",
+        "left_out": "Kimaradt: a dugattyú súrlódása, amely szintén melegíti a pumpát, a henger alján és a tömlőben maradó levegő, a szelepek, amelyek nyitásához külön nyomás kell, és a gumi tágulása."
+      },
+      "sweet": {
+        "answer": "Mert a kéz összenyomja a levegőt. A munkája felforrósítja a levegőt, és ennek a hőnek egy része a pumpa fémjébe jut. Ehhez jön a dugattyú súrlódása, amelyet itt nem számolunk.",
+        "metal": "Miért csak meleg lesz a pumpa, ha a levegő a modellben eléri a 236 °C-ot? A kezdeti beállítás egy löketében mindössze 0,18 g levegő van. 100 g alumínium fokonként körülbelül 500-szor annyi hőt vesz fel. Ha a teljes felfújás munkája a fémben maradna, az 14 °C-kal melegedne fel. Alul, ahol a levegő a legforróbb, ez több is lehet.",
+        "alone": "A fortély: hogy egy gyors löketnél mennyire forrósodik fel a levegő, csak a nyomástól függ. A pumpa és a gumi mérete ezen nem változtat. Egy keskeny pumpát könnyebb nyomni, de több löket kell hozzá, és a munka a modellben végül ugyanannyi.",
+        "later": "Gyorsan pumpálva meleg levegő kerül a gumiba. Ahogy lehűl, a nyomás csökken. Ha egy 6 bar nyomású gumiban a levegő még 10 °C-kal melegebb volna a külsőnél, a nyomásmérő 0,24 bar értékkel többet mutatna, mint lehűlés után.",
+        "kept": "Ennek a határa: ha a gumi kezdettől megtartaná a gyors löketek összes hőjét, közvetlenül a pumpálás után ez volna az abszolút nyomása.",
+        "limit": "Az a gumi, amely lehűlve {{bar}} bar értéket mutat, ekkor először {{kept}} bar értéket mutatna. Valódi gumi idáig nem jut el: már pumpálás közben is hőt ad le.",
+        "piston": "Hogy mennyire kell összenyomni a levegőt, míg a vatta meggyullad, ezt mutatja:",
+        "tyre": "Hogy mi köze a gumi nyomásának az útra fekvő felületéhez, ezt mutatja:"
+      },
+      "symbols": {
+        "T": "a levegő abszolút hőmérséklete a löket végén",
+        "T0": "a külső levegő abszolút hőmérséklete",
+        "p": "az abszolút nyomás a gumiban",
+        "p0": "a külső abszolút nyomás",
+        "V0": "egy löket térfogata",
+        "V": "a gumi légtere",
+        "N": "a löketek száma",
+        "pmax": "az összes hőt megtartó gumi abszolút nyomása",
+        "W1": "a kéz munkája egy gyors löketnél",
+        "W2": "a kéz munkája egy nagyon lassú löketnél",
+        "WN": "a kéz munkája az összes löketnél",
+        "Wp": "egy löket munkája, amikor a gumiban éppen ez a nyomás van",
+        "pp": "az abszolút nyomás a gumiban felfújás közben",
+        "dT": "a fém melegedése",
+        "m": "a fém tömege",
+        "c": "az alumínium fajlagos hőkapacitása"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bicyclepump_T": "a levegő abszolút hőmérséklete a löket végén",
+        "bicyclepump_T0": "a külső levegő abszolút hőmérséklete",
+        "bicyclepump_p": "az abszolút nyomás a gumiban",
+        "bicyclepump_p0": "a külső abszolút nyomás",
+        "bicyclepump_V0": "egy löket térfogata",
+        "bicyclepump_V": "a gumi légtere",
+        "bicyclepump_N": "a löketek száma",
+        "bicyclepump_pmax": "az összes hőt megtartó gumi abszolút nyomása",
+        "bicyclepump_W": "a kéz munkája egy gyors löketnél",
+        "bicyclepump_F": "a kéz ereje a löket végén",
+        "bicyclepump_d": "a pumpa átmérője"
+      },
+      "cases": {
+        "bicyclepump": {
+          "sixth": {
+            "title": "Hatodára összenyomva: 600 K",
+            "setting": "Gyors löket 11,4 bar túlnyomásnál. Ennyire nő a nyomás, ha a levegőt hőveszteség nélkül a térfogata hatodára nyomják.",
+            "reads": "A levegő abszolút hőmérséklete a löket végén.",
+            "why": "A felmelegedést egy tankönyv kidolgozott példáján ellenőrzi, egy autómotor hengerén. A könyv 293 K-ről indul, az oldal 293,15 K-ről."
+          },
+          "strokes": {
+            "title": "100 pumpányi gumi: 200 löket",
+            "setting": "A pumpa átmérője 15 mm, a löket 10 cm; a gumi 1,77 L levegőt fogad be, százszor annyit. A túlnyomás 2,03 bar, azaz 2 atm.",
+            "reads": "A löketek száma, leeresztett gumitól.",
+            "why": "A löketek számlálását ellenőrzi. Két atmoszféra túlnyomás még kétszer egy guminyi levegő, tehát 200 teli pumpa."
+          },
+          "kept": {
+            "title": "Gumi, amely minden hőt megtart: 4,65 atm",
+            "setting": "Gyors löketek 2,03 bar túlnyomásig, azaz lehűlés után abszolút 3 atm.",
+            "reads": "Az abszolút nyomás közvetlenül a pumpálás után, ha a gumi minden hőt megtartana.",
+            "why": "A meleg gumi határát a forrás példáján ellenőrzi. Kerekítés nélkül 4,656 atm."
+          },
+          "work": {
+            "title": "Egy löket 3 atm-nál: 19,3 J",
+            "setting": "A pumpa átmérője 25 mm, a löket 30 cm, a túlnyomás 2,03 bar, gyors pumpálás.",
+            "reads": "A kéz munkája ennél a löketnél.",
+            "why": "A munkát ellenőrzi, a külső levegő által végzett résszel együtt.",
+            "step": "A forrás a levegőn végzett teljes munkát adja meg: p₀V₀ 2,29-szeresét. Ebből egyszer p₀V₀-t a dugattyút nyomó külső levegő végez. A kézre 1,29-szeres marad. Itt p₀V₀ értéke 14,9 J, ez 19,3 J-t ad."
+          },
+          "push": {
+            "title": "Az erő 2,4 bar nyomásnál: 118 N",
+            "setting": "A pumpa átmérője 25 mm, a túlnyomás 2,4 bar.",
+            "reads": "A kéz ereje a löket végén.",
+            "why": "A felületet és az egységeket egy tankönyv pumpáján ellenőrzi.",
+            "step": "A dugattyú 4,91 cm² nagyságú. 2,4 bar nyomásnál a levegő minden négyzetcentimétert 24 N-nal jobban nyom, mint a külső levegő. Ez 118 N-t ad."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "starspectrum": {
+      "at": {
+        "light": "Devant vous, la lumière d’une étoile, étalée en arc-en-ciel. Il y manque quelques couleurs très étroites : des raies sombres. Au-dessous, on voit pour six éléments où se trouvent leurs raies.",
+        "turn": "Vous rendez l’étoile plus chaude ou plus froide. Le mélange de ses gaz reste toujours le même. Pourtant, des raies apparaissent et disparaissent."
+      },
+      "view_spectrum": "La lumière d’une étoile en arc-en-ciel avec des raies sombres ; au-dessous, l’éclat par couleur et les raies de six éléments",
+      "view_chart": "La part des atomes prêts à avaler de la lumière, selon la température de l’étoile",
+      "view_trick": "Pour quatre éléments du Soleil : combien d’atomes sont là et combien peuvent avaler de la lumière",
+      "view": {
+        "light": "Lumière",
+        "bright": "Éclat"
+      },
+      "elements": {
+        "hydrogen": "hydrogène",
+        "helium": "hélium",
+        "sodium": "sodium",
+        "magnesium": "magnésium",
+        "calcium": "calcium",
+        "iron": "fer"
+      },
+      "play": {
+        "title": "Chauffer une étoile",
+        "hint": "Choisissez une lettre ou chauffez lentement l’étoile. Quand les raies de l’hydrogène sont-elles les plus sombres ?",
+        "letters": "Classe de l’étoile, de chaude à froide",
+        "caption": "En haut, l’arc-en-ciel est dessiné partout aussi clair, pour que seules les raies comptent. La courbe montre la vraie répartition dans le modèle, en tirets sans raies. En bas : des traits forts là où l’étoile montre les raies d’un élément. La largeur et la noirceur d’une raie suivent une échelle choisie.",
+        "chart_caption": "Combien d’atomes peuvent avaler en ce moment la lumière de leur raie, chaque courbe rapportée à son propre maximum. Ca⁺ et He⁺ ont perdu un électron. Trait vertical : votre étoile.",
+        "temperature": "Température de l’étoile",
+        "temperature_hint": "À la surface, en kelvins : degrés Celsius plus 273. Le Soleil a 5772 K.",
+        "pressure": "Pression des électrons libres",
+        "pressure_hint": "Plus le gaz est ténu, plus ses atomes perdent facilement des électrons. Dans le Soleil, c’est environ 1,5 Pa ; la page commence avec 20 Pa pour toutes les étoiles.",
+        "hydrogen_tile": "Hydrogène : prêts sur 1 milliard d’atomes",
+        "calcium_tile": "Calcium : prêt pour ses raies violettes",
+        "bare_tile": "Hydrogène sans son électron",
+        "best_tile": "Raies de l’hydrogène les plus fortes à",
+        "peak_tile": "Couleur la plus vive sans raies à",
+        "status": {
+          "star": "{{kelvin}} K, classe {{letter}}.",
+          "seen": "Se montrent : {{seen}}. La raie la plus sombre est à {{nm}} nm.",
+          "hidden": "Dans le gaz, mais ici à peine ou pas visibles : {{hidden}}.",
+          "nothing": "Sur cette image, on ne voit presque aucune raie. Les six éléments sont pourtant tous dans le gaz."
+        }
+      },
+      "sort": {
+        "title": "Classer cinq étoiles",
+        "hint": "Touchez les étoiles de la plus chaude à la plus froide, d’après leurs seules raies. Attention : l’hydrogène à lui seul induit en erreur. Toucher à nouveau retire l’étoile.",
+        "other": "Cinq autres étoiles",
+        "star": "Étoile {{number}}",
+        "place": "place {{place}}",
+        "next": "Étoile suivante : place {{place}}, en partant de la plus chaude.",
+        "right": "Tout est juste : c’est l’ordre des classes, de chaude à froide.",
+        "wrong": "À la bonne place : {{right}} sur {{all}}. À droite figurent maintenant la classe et la température."
+      },
+      "model": {
+        "intro": "La surface d’une étoile rayonne dans toutes les couleurs. En sortant, la lumière traverse un gaz ténu. Chaque atome n’y avale que certaines couleurs. Là où elles manquent restent des raies sombres.",
+        "step_intro": "Un atome ne peut avoir que certaines énergies, comme les marches d’un escalier. Les raies visibles de l’hydrogène ne sont avalées que par un atome déjà sur la deuxième marche, 10,2 eV au-dessus de la première. Un électronvolt (eV) est l’énergie qu’un électron gagne sous une tension d’un volt.",
+        "boltzmann": "L’équation de Boltzmann : la part des atomes sur une marche. Plus la marche est haute et le gaz froid, moins il y en a.",
+        "loss_intro": "La chaleur arrache aussi des électrons aux atomes. Un atome d’hydrogène sans son électron n’avale plus aucune raie. Un atome de calcium sans son électron le plus externe en a de nouvelles : les deux raies sombres du violet.",
+        "saha": "L’équation de Saha : combien d’atomes ont perdu un électron pour un qui l’a encore. La chaleur et un gaz ténu rendent ce rapport grand. L abrège la parenthèse à la puissance trois demis.",
+        "both": "Ensemble, elles donnent la colline de l’hydrogène du graphique ci-dessus. Dans le Soleil, seul un atome d’hydrogène sur 200 millions est sur la deuxième marche. Plus chaud, il y en a davantage. Mais à 9900 K et 20 Pa, environ deux tiers ont déjà perdu leur électron, et dans les étoiles encore plus chaudes les raies faiblissent.",
+        "dark_intro": "La noirceur d’une raie dépend de trois choses : combien d’atomes de l’élément sont là, combien sont prêts et avec quelle facilité ils avalent la lumière.",
+        "dark": "Au milieu de la raie, il reste de la lumière la part e puissance moins τ. Le nombre K = 10⁸ est le même pour toutes les raies et choisi à l’œil : il rend le dessin lisible mais n’est pas mesuré."
+      },
+      "computed": {
+        "intro": "Pour chaque raie, la page calcule les deux parts et les multiplie. Le temps n’intervient pas. Seul le sommet de l’hydrogène doit être cherché : là, un peu plus de chaleur met autant d’atomes sur la deuxième marche qu’elle en prive de leur électron.",
+        "best": "La condition du sommet, résolue en coupant sans cesse en deux. À 20 Pa il est à 9870 K, à 0,1 Pa à 7670 K et à 100 Pa à 10 790 K.",
+        "data": "La place des raies et les énergies viennent de la base de données du NIST, le mélange d’un tableau pour le Soleil. Les sommes Z sont prises pour environ 5800 K et restent fixes ; en réalité elles croissent avec la température.",
+        "left_out": "Beaucoup de choses sont omises. Les vraies étoiles ont bien plus de raies, et dans les plus froides des molécules comme l’oxyde de titane cachent des bandes entières de couleur. Le gaz affaiblit aussi l’arc-en-ciel lui-même, autrement dans les étoiles chaudes que dans les froides. Et toutes les étoiles n’ont pas exactement le mélange du Soleil. Les forces sont donc ici une comparaison, pas une mesure."
+      },
+      "sweet": {
+        "answer": "On le lit dans la lumière. Chaque élément avale des couleurs à des places bien précises, et au laboratoire on peut mesurer lesquelles. La place des raies sombres nomme donc l’élément. Combien il y en a, seul un calcul le révèle : il faut savoir combien l’étoile est chaude et quelle part des atomes peut avaler de la lumière.",
+        "sun": "L’astuce avec le Soleil : pour 500 000 atomes d’hydrogène, il n’en a qu’un de calcium, et pourtant, dans le modèle, les raies du calcium sont les plus sombres. Car 84 atomes de calcium sur 100 sont prêts, mais seulement un sur 200 millions pour l’hydrogène. Il y a ainsi environ 340 atomes de calcium prêts pour un d’hydrogène. L’hélium, deuxième élément le plus abondant, ne montre aucune raie dans le modèle.",
+        "caption": "Le Soleil dans le modèle. Anneau : atomes pour un d’hydrogène. Point : combien d’entre eux peuvent avaler de la lumière. Chaque trait vers la gauche vaut mille fois moins. Pour l’hélium, le point est loin en dehors, à gauche.",
+        "payne": "Cecilia Payne l’a calculé en 1925 dans sa thèse : les étoiles ont un aspect différent surtout parce que leur température diffère. Et l’hydrogène et l’hélium sont de loin les plus abondants. L’astronome Henry Norris Russell lui déconseilla de l’affirmer pour le Soleil. Quatre ans plus tard, il arriva au même résultat par une autre voie.",
+        "letters": "C’est aussi pourquoi la suite O B A F G K M est si désordonnée. Les lettres indiquaient d’abord la force des raies de l’hydrogène. Annie Jump Cannon les réordonna, et ce fut une suite de chaude à froide."
+      },
+      "links": {
+        "balmer": "Quelles raies vont avec quel élément, comparées à des lampes :",
+        "glow": "D’où vient l’arc-en-ciel avant que des raies n’y manquent :",
+        "starlife": "Pourquoi les étoiles chaudes sont si rares :",
+        "hubble": "Les mêmes raies, décalées vers le rouge, dans des galaxies lointaines :"
+      },
+      "symbols": {
+        "a": "la part des atomes sur cette marche",
+        "g": "de combien de façons un atome peut être sur cette marche",
+        "Z": "le même nombre additionné sur toutes les marches, les hautes comptant moins",
+        "E": "la hauteur de la marche au-dessus de la plus basse",
+        "k": "la constante de Boltzmann",
+        "T": "la température de l’étoile",
+        "N": "atomes avec l’électron et sans lui",
+        "Pe": "la pression des électrons libres",
+        "Zp": "Z pour l’atome sans l’électron",
+        "L": "combien de places un électron libre trouve dans un mètre cube",
+        "chi": "l’énergie qui détache l’électron de l’atome",
+        "me": "la masse de l’électron",
+        "h": "la constante de Planck",
+        "tau": "avec quelle force le gaz avale la lumière de la raie",
+        "K": "l’échelle choisie, la même pour toutes les raies",
+        "A": "atomes de l’élément pour un d’hydrogène",
+        "f": "avec quelle facilité un atome prêt avale la lumière",
+        "n": "la part prête : le produit des deux parts",
+        "I": "la lumière avec la raie et sans elle",
+        "E2": "la hauteur de la deuxième marche de l’hydrogène, 10,2 eV",
+        "y": "la part de l’hydrogène sans électron",
+        "kT": "l’énergie thermique à cette température"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "starspectrum_T": "la température de l’étoile",
+        "starspectrum_E": "la hauteur de la marche au-dessus de la plus basse",
+        "starspectrum_kT": "l’énergie thermique à cette température",
+        "starspectrum_Pe": "la pression des électrons libres",
+        "starspectrum_n": "la part prête : le produit des deux parts",
+        "starspectrum_y": "la part de l’hydrogène sans électron",
+        "starspectrum_N": "atomes avec l’électron et sans lui",
+        "starspectrum_chi": "l’énergie qui détache l’électron de l’atome",
+        "starspectrum_me": "la masse de l’électron",
+        "starspectrum_h": "la constante de Planck",
+        "starspectrum_A": "atomes de l’élément pour un d’hydrogène",
+        "starspectrum_Z": "le nombre pondéré de marches, avec et sans l’électron",
+        "starspectrum_nCa": "la part prête du calcium",
+        "starspectrum_nH": "la part prête de l’hydrogène",
+        "starspectrum_lambda": "la longueur d’onde de la lumière la plus vive",
+        "starspectrum_b": "la constante de Wien, arrondie"
+      },
+      "cases": {
+        "starspectrum": {
+          "peak": {
+            "title": "Raies de l’hydrogène les plus fortes : à 9900 K",
+            "setting": "Une étoile de 9900 K, pression des électrons 20 Pa.",
+            "reads": "La température où le plus d’atomes d’hydrogène sont prêts.",
+            "why": "Vérifie Boltzmann et Saha ensemble sur le résultat principal de la page. Le cours lit le sommet sur une courbe, d’où une tolérance de 1 %."
+          },
+          "hydrogen": {
+            "title": "Hydrogène prêt dans le Soleil : un sur 200 millions",
+            "setting": "Le Soleil du cours : 5777 K, pression des électrons 1,5 Pa.",
+            "reads": "Combien d’atomes d’hydrogène il y a pour un qui peut avaler de la lumière visible.",
+            "why": "Vérifie l’équation de Boltzmann sur la deuxième marche. Le cours arrondit à 200 millions."
+          },
+          "ionized": {
+            "setting": "Le Soleil du cours : 5777 K, pression des électrons 1,5 Pa.",
+            "title": "Calcium dans le Soleil : 918 sans l’électron pour un avec",
+            "reads": "Le rapport des atomes de calcium qui ont perdu un électron aux atomes entiers.",
+            "why": "Vérifie l’équation de Saha sur un atome lourd. Le cours prend 1,32 et 2,30 pour les sommes Z, la page 1,36 et 2,35 du NIST ; d’où le petit écart."
+          },
+          "calcium": {
+            "setting": "Le Soleil du cours : 5777 K, pression des électrons 1,5 Pa.",
+            "title": "Calcium prêt contre hydrogène prêt : environ 400 pour 1",
+            "reads": "Combien d’atomes de calcium prêts il y a pour un d’hydrogène prêt.",
+            "why": "Vérifie l’astuce de la page. La page obtient 335 parce qu’elle compte aussi deux marches basses du calcium où se tiennent des atomes qui ne sont pas prêts. Le cours les omet."
+          },
+          "wien": {
+            "title": "Couleur la plus vive du Soleil sans raies : 502 nm",
+            "setting": "Le Soleil de la page : 5772 K, pression des électrons 20 Pa.",
+            "reads": "La longueur d’onde où la courbe en tirets est la plus haute.",
+            "why": "Vérifie avec la loi de Wien la lueur dans laquelle les raies sont découpées."
+          },
+          "helium": {
+            "setting": "Le Soleil de la page : 5772 K, pression des électrons 20 Pa.",
+            "title": "Hélium prêt dans le Soleil : presque aucun",
+            "reads": "La part des atomes d’hélium qui peuvent avaler la lumière jaune à 587,6 nm.",
+            "why": "Vérifie pourquoi le deuxième élément le plus abondant du Soleil manque sur l’image.",
+            "step": "D’après le NIST, la marche est à 20,96 eV et a 9 places, la plus basse une. Presque tous les atomes sont tout en bas et ont leurs deux électrons. La part est donc 9 fois le facteur de Boltzmann."
+          }
+        }
+      }
+    }
+  }
+}

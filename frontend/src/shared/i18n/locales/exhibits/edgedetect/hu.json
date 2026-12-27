@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "edgedetect": {
+      "view_grid": "Balra egy kép a ráccsal, jobbra a válasz, alattuk egy képpont számítása",
+      "view_disc": "Egy világos korong és élei: csak függőleges, csak vízszintes, minden irány",
+      "labels": {
+        "picture": "Kép",
+        "answer": "Válasz",
+        "disc": "Korong",
+        "across": "Függőleges élek",
+        "down": "Vízszintes élek",
+        "strength": "A kettő együtt"
+      },
+      "at": {
+        "pixels": "A számítógépnek egy szürke kép számokból álló táblázat. Minden szám egy képpont fényessége: a 0 fekete, a 255 fehér. A ház körüli vonal sehol sem szerepel ebben a táblázatban.",
+        "grid": "Csúsztasson végig a képen egy kilenc számból álló rácsot. Minden helyen kilenc képpontból és a kilenc számból egy új szám lesz. Másik kilenc szám ugyanabból a képből egészen mást készít."
+      },
+      "kernels": {
+        "copy": "Másolat",
+        "blur": "Lágy",
+        "sharpen": "Éles",
+        "outline": "Körvonalak",
+        "upright": "Függőleges élek",
+        "level": "Vízszintes élek",
+        "own": "Saját számok"
+      },
+      "pictures": {
+        "house": "Ház",
+        "disc": "Korong",
+        "sharp": "Éles határ",
+        "soft": "Lágy határ"
+      },
+      "play": {
+        "title": "Kilenc szám a képen",
+        "hint": "Válasszon rácsot, és koppintson egy képpontra. A képek alatt ott a számítása. Ha futni hagyja a rácsot, képpontról képpontra halad.",
+        "kernel": "Rács",
+        "picture": "Kép",
+        "noise": "Zaj",
+        "noise_hint": "Véletlen hibák minden képponton, mint egy sötétben készült fotón. A szám a szokásos nagyságuk fényességi fokozatokban.",
+        "column": "Oszlop",
+        "row": "Sor",
+        "own_grid": "Az Ön kilenc száma",
+        "cell": "{{row}}. sor, {{column}}. oszlop: {{weight}}",
+        "weight": "A kijelölt szám",
+        "weight_hint": "Válasszon fent egyet a kilenc mező közül, és itt állítsa be a számát. Ha a kilenc szám összege nulla, csak a különbségek maradnak meg.",
+        "divisor": "Osztó",
+        "caption_change": "Jobbra ott világos, ahol a válasz nagy; az nem látszik, hogy nulla fölött vagy alatt van. A fekete nullát jelent. Lent: kilenc képpont szorozva kilenc számmal, összeadva és elosztva.",
+        "caption_tone": "Jobbra a válasz új fényességként látszik; 0 alatt fekete, 255 fölött fehér marad. Lent: kilenc képpont szorozva kilenc számmal, összeadva és elosztva."
+      },
+      "status": {
+        "change": "A számok összege nulla, itt mégis marad valami: {{answer}}. A fényesség változik.",
+        "cancel": "A számok összege nulla, és itt minden kiegyenlítődik: a válasz {{answer}}.",
+        "copy": "Csak a középső képpont számít: {{from}} helyett {{to}}. A kép olyan marad, amilyen.",
+        "keep": "Az egyenletes felület olyan fényes marad, amilyen volt. Itt {{from}} helyett {{to}} lesz.",
+        "alter": "Osztás után a számok összege {{sum}}: az egyenletes felületek fényessége is megváltozik. Itt {{from}} helyett {{to}} lesz."
+      },
+      "figures": {
+        "answer": "Válasz itt",
+        "strength": "Él itt, bármely irányban",
+        "balance": "A kilenc szám összege, elosztva",
+        "gain": "A zaj ennyiszerese"
+      },
+      "model": {
+        "intro": "A rács közepe egy képponton fekszik, és a nyolc szomszédot is lefedi. Mind a kilenc számot megszorozzuk az alatta lévő fényességgel. Súlyoknak hívják őket, mert azt mondják meg, mennyit számít egy képpont.",
+        "sum": "A kilenc szorzatot összeadjuk és elosztjuk. Ez a válasz erre az egy képpontra; azután a rács továbblép.",
+        "tone": "Kilenc egyforma szám kilenccel osztva az átlagot adja: a kép lágy lesz. Az „Éles” rácsban a közép ötszörösen számít, és négy szomszédot kivonunk: a különbségek nőnek. A súlyok összege mindkét esetben egy, és a felületek fényessége megmarad.",
+        "nought": "Ha a súlyok összege nulla, az egyenletes felület válasza nulla, akár világos, akár sötét. Ettől lesz a rácsból élkereső.",
+        "difference": "A házfal bal szélénél balra 150-es, jobbra 205-ös képpontok vannak. A rács a jobb oldalból kivonja a balt. Ami marad, a különbség: 55.",
+        "upright": "A függőleges élek rácsa, amelyet Irwin Sobel és Gary Feldman 1968-ban mutatott be. A középső sor kétszeresen számít; 4-gyel osztva a válasz pontosan a fényesség ugrása ott, ahol két egyenletes felület függőleges élnél találkozik. A lágy él gyengébben válaszol.",
+        "turned": "A vízszintes élt ez a rács nem veszi észre: ott balra és jobbra egyforma a fényesség. Erre való ugyanez a rács negyed fordulattal elforgatva.",
+        "both": "A két válasz együtt, mint egy derékszög két szára, az él erősségét adja. Az irány most már alig számít: a 45 fokban ferde él csak 6 %-kal válaszol erősebben, mint az egyenes.",
+        "grain": "A fotó zajos: minden képpont egy kicsit eltér. Ezek is különbségek, és a rács éleknek nézi őket.",
+        "gain": "Ennyi marad a zajból a válaszban, ha minden képpont a többitől függetlenül tér el.",
+        "compare": "A „Körvonalak” rács két egyenletes felület közti egyenes élre az ugrás háromszorosával válaszol, a zajra viszont 8,49-szeresével. A „Függőleges élek” rácsnál ez egyszeres és 0,87-szeres. A zajhoz mérve a függőleges él ott 3,3-szer olyan jól kiemelkedik. Növelje a zajt, és hasonlítsa össze."
+      },
+      "computed": {
+        "pictures": "A képeket ez az oldal számokból rajzolja. A ház 48 × 36 képpont. Az éles és a lágy határ két sor a Wikipédia élkeresésről szóló cikkéből.",
+        "drawn": "Ha a súlyok összege nulla, az oldal a válasz nagyságát rajzolja előjel nélkül, különben magát a választ. A kép szélén a legkülső képpontok pótolják a hiányzó szomszédokat.",
+        "turn": "A matematikában az eljárás neve konvolúció. Ott a rácsot először fél fordulattal elforgatják. Itt úgy fekszik, ahogyan látja; a két élrácsnál ez csak az előjelet változtatja meg.",
+        "left_out": "Kimaradtak a színek, a nagyobb rácsok és minden, ami ezután jön: eldönteni, mekkora választól számít valami élnek, elvékonyítani a vastag éleket, vonalakká kötni a darabokat."
+      },
+      "sweet": {
+        "answer": "A számítógép nem vonalat lát, hanem különbséget számol. Ha a kilenc szám összege nulla, az egyenletes felületek eltűnnek, és ahol a fényesség változik, ott marad valami. Minden irányú élhez a lenti példában két rács kell.",
+        "caption": "A függőleges élek rácsa fent és lent nyitva hagyja a korongot, a vízszinteseké balra és jobbra. Együtt bezárják a kört.",
+        "limits": "De a kép éle még nem egy tárgy széle. Egy árnyék vagy egy minta is változtatja a fényességet. És nem minden él egyértelmű: az éles határ legfeljebb 146-tal, a lágy legfeljebb 107-tel válaszol. Hogy hol legyen a küszöb, azt valakinek el kell döntenie.",
+        "network": "A képekkel dolgozó neurális hálók ilyen rácsokat használnak, de a számaikat senki sem kézzel írja be. Egy ismert, 2012-es háló első rétegében 96 rács volt, mindhárom színhez 11 × 11 számmal. 1,2 millió képből tanult. Ezután sok rács egy bizonyos irányú csíkokra válaszolt, mások színfoltokra.",
+        "perceptron_link": "Hogyan tanulja meg egy gép a súlyait a hibáiból:",
+        "cat": "David Hubel és Torsten Wiesel hasonlót talált a macskák agyában. A látókéreg bizonyos idegsejtjeit az egyik sávra eső fény ingerli, a közvetlenül mellé eső fény gátolja. Egy megfelelő irányú él vagy vonal tüzelésre készteti őket. Egyenletes fényben némák maradnak: az ingerlés és a gátlás kioltja egymást, mint kilenc olyan szám, amelynek összege nulla.",
+        "machbands_link": "És amit a szemünk csinál egy fényességi átmenetből:"
+      },
+      "symbols": {
+        "g": "válasz a képponton, fényességi fokozatokban",
+        "xy": "a képpont oszlopa és sora",
+        "ij": "lépések a rács közepétől jobbra és lefelé: −1, 0 vagy 1",
+        "w": "súly: a rács száma azon a helyen, mértékegység nélkül",
+        "f": "fényesség a képen, 0-tól 255 fokozatig",
+        "d": "osztó, mértékegység nélkül",
+        "Gx": "a függőleges élek rácsának válasza, fényességi fokozatokban",
+        "Gy": "a vízszintes élek rácsának válasza, fényességi fokozatokban",
+        "G": "az él erőssége, fényességi fokozatokban",
+        "r": "a válasz zaja osztva a kép zajával, mértékegység nélkül"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "edgedetect_g": "válasz a képponton, fényességi fokozatokban",
+        "edgedetect_Gx": "a függőleges élek rácsának válasza, fényességi fokozatokban",
+        "edgedetect_G": "az él erőssége, fényességi fokozatokban",
+        "edgedetect_r": "a válasz zaja osztva a kép zajával, mértékegység nélkül",
+        "edgedetect_n": "az él helye, a képpontokat 1-től számolva",
+        "edgedetect_mean_g": "az egész kép átlagos válasza, fényességi fokozatokban",
+        "edgedetect_mean_f": "a kép átlagos fényessége, fokozatokban",
+        "edgedetect_h": "a fényesség ugrása az élnél, fokozatokban"
+      },
+      "cases": {
+        "edgedetect": {
+          "place": {
+            "title": "Hol van az él",
+            "setting": "Az éles határ: 5, 7, 6, 4, 152, 148, 149. A függőleges élek rácsa.",
+            "reads": "A két legerősebb választ adó képpont közepe.",
+            "why": "A rácsot azzal veti össze, amit látunk: az él a 4. és az 5. képpont között van, vagyis 4,5-nél."
+          },
+          "even": {
+            "title": "Az üres ég",
+            "setting": "A ház, egy képpont az égen. Prewitt rácsa, a megkétszerezett közép nélkül.",
+            "reads": "A rács válasza.",
+            "why": "Azt ellenőrzi, hogy az egyenletes felület válasza 0."
+          },
+          "average": {
+            "title": "Lágy, de ugyanolyan világos",
+            "setting": "A ház, „Lágy” rács: kilenc egyes, osztva 9-cel.",
+            "reads": "Mind az 1728 válasz átlagos fényessége.",
+            "why": "Azt ellenőrzi, hogy az egyet kiadó súlyok átlagosan ugyanolyan világosan hagyják a képet: 138,9."
+          },
+          "step": {
+            "title": "A házfal",
+            "setting": "A ház, a fal bal széle. A függőleges élek rácsa.",
+            "reads": "A rács válasza.",
+            "why": "Azt ellenőrzi, hogy az egyenes él az ugrásával válaszol: 55.",
+            "step": "A forrás a rácsot a jobb és a bal oldal különbségeként írja le, három soron 1, 2 és 1 súllyal simítva. A különbség minden sorban 205 mínusz 150. Négyszer 55, osztva 4-gyel, 55."
+          },
+          "slant": {
+            "title": "A ferde tető",
+            "setting": "A ház, a tető bal éle, 45 fok.",
+            "reads": "Az él bármely irányban, mindkét rácsból.",
+            "why": "Azt ellenőrzi, milyen erősen válaszol egy ferde él: 95,5 egy 90-es ugrásnál.",
+            "step": "A forrás a két választ Pitagorasz szerint egyesíti. Egy 45 fokos élnél mindkét rácsban csak az 1-es és a 2-es súllyal szemben áll eltérő képpont: mindkettő válasza 3-szor 90, osztva 4-gyel, vagyis 67,5. Együtt ez 95,5."
+          },
+          "noise": {
+            "title": "Kilenc képpont átlaga",
+            "setting": "A ház, „Lágy” rács.",
+            "reads": "A zaj ennyiszerese.",
+            "why": "Azt ellenőrzi, hogy kilenc képpont átlaga harmadára csökkenti a zajt: 0,333.",
+            "step": "A forrás minden átlagra kimondja: a szórása egyetlen érték szórása osztva a darabszám négyzetgyökével. Kilenc képpontnál ez egyharmad."
+          }
+        }
+      }
+    }
+  }
+}

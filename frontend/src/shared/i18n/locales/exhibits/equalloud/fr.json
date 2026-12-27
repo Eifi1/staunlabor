@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "equalloud": {
+      "at": {
+        "tones": "Deux sons paraissent aussi forts : l’un de 1000 Hz, l’autre, grave, de 50 Hz. Le grave demande déjà ici environ 150 fois plus de puissance. Baissez maintenant les deux du même nombre de décibels, comme le fait un bouton de volume.",
+        "try": "Observez le carré : il glisse sous la ligne d’égale sonie. Dans ce modèle, c’est ce qui arrive aux graves d’une musique douce. Les lignes valent pour des sons purs et isolés ; la musique est plus que cela, mais la raison est la même."
+      },
+      "view": "Lignes d’égale sonie selon la hauteur du son, avec un son de 1000 Hz et un second, avant et après la baisse du volume",
+      "view_knob": "Courbes : la sonie que gardent des sons de 50, 100 et 1000 Hz quand on les baisse du même nombre de décibels",
+      "chart": {
+        "pitch": "hauteur du son en Hz",
+        "unheard": "inaudible",
+        "down": "volume baissé de, dB",
+        "caption": "Les trois sons partent de 80 phones. Les lignes s’arrêtent à 20 phones, là où finit la norme."
+      },
+      "play": {
+        "title": "Baisser les deux sons",
+        "hint": "Baissez avec les boutons ou le premier curseur, puis choisissez une autre hauteur.",
+        "quieter": "10 décibels de moins",
+        "louder": "10 décibels de plus",
+        "again": "Revenir au début",
+        "caption": "Point : le son de 1000 Hz. Carré : l’autre son. Vides, là où ils étaient ; pleins, là où ils sont. Sur la ligne épaisse, tout son paraîtrait aussi fort que le point. La barre large est l’écart du carré à cette ligne ; en tirets, le seuil d’audition.",
+        "down": "Les deux baissés de",
+        "down_hint": "Les deux sons s’affaiblissent d’autant de décibels. 10 dB de moins, c’est un dixième de la puissance.",
+        "pitch": "Hauteur de l’autre son",
+        "pitch_hint": "En oscillations par seconde. Le choix se fait parmi les 29 hauteurs de la norme.",
+        "loud": "Les deux au début",
+        "loud_hint": "La sonie des deux sons avant la baisse. 60 phones veut dire : aussi fort qu’un son de 1000 Hz à 60 dB.",
+        "sound_hint": "Les deux sons depuis votre appareil, tour à tour et ici de même puissance, quels que soient les curseurs. Lequel paraît le plus fort ? Les petits haut-parleurs rendent à peine les graves. Réglez l’appareil bas et ne montez pas le volume si vous n’entendez pas le son grave : l’autre serait alors trop fort.",
+        "ear": "À écouter",
+        "weighting": "Afficher la pondération A",
+        "weighting_hint": "La courbe par laquelle un sonomètre atténue les graves. Elle est la même à tout volume.",
+        "weighting_caption": "Longs tirets : la pondération A, retournée et passant par le point.",
+        "phon_tile": "Sonie qui reste à l’autre son",
+        "phon_note": "1000 Hz : {{quiet}} phones",
+        "faint_note": "moins de 20 phones ; la norme ne va pas jusque-là",
+        "silent_note": "sous le seuil d’audition",
+        "now_tile": "Son niveau réel",
+        "now_note": "{{mixed}} dB au début",
+        "needed_tile": "Le niveau qu’il faudrait",
+        "needed_note": "pour paraître aussi fort que 1000 Hz : {{power}} fois sa puissance",
+        "weight_tile": "Pondération A à cette hauteur",
+        "weight_note": "pour l’oreille, ce serait maintenant {{ear}} dB",
+        "status": {
+          "compared": "C’est le son de comparaison lui-même. À 1000 Hz, {{quiet}} phones font {{quiet}} dB par définition.",
+          "equal": "Les deux paraissent aussi forts, {{quiet}} phones. Il faut pour cela au son de {{hz}} Hz {{power}} fois la puissance.",
+          "less": "Les deux sont affaiblis de {{down}} dB. À 1000 Hz il reste {{quiet}} phones, à {{hz}} Hz seulement {{phon}}. Il lui manque {{missing}} dB.",
+          "more": "Les deux sont affaiblis de {{down}} dB. À 1000 Hz il reste {{quiet}} phones, mais {{phon}} à {{hz}} Hz. C’est lui maintenant le plus fort, de {{missing}} dB en trop.",
+          "close": "Les deux sont affaiblis de {{down}} dB et paraissent encore presque aussi forts : {{quiet}} phones à 1000 Hz, {{phon}} à {{hz}} Hz.",
+          "faint": "Les deux sont affaiblis de {{down}} dB. À 1000 Hz il reste {{quiet}} phones. Le son de {{hz}} Hz est sous 20 phones.",
+          "silent": "Les deux sont affaiblis de {{down}} dB. À 1000 Hz il reste {{quiet}} phones. Le son de {{hz}} Hz est sous le seuil d’audition : une oreille moyenne ne l’entend plus.",
+          "close_faint": "Les deux sont affaiblis de {{down}} dB et paraissent encore presque aussi forts : à 1000 Hz il reste {{quiet}} phones, le son de {{hz}} Hz est juste sous 20 phones."
+        }
+      },
+      "model": {
+        "intro": "La force d’un son se mesure au microphone : c’est le niveau de pression acoustique, en décibels (dB). 10 dB de plus, c’est dix fois la puissance. La sonie, elle, c’est l’oreille qui en décide, et elle n’est pas également sensible à toutes les hauteurs.",
+        "phon": "D’où une seconde unité, le phone. Un son a 40 phones s’il paraît aussi fort qu’un son de 1000 Hz à 40 dB. Beaucoup de personnes ont jugé en laboratoire quels sons paraissent aussi forts. De là viennent les lignes de la norme ISO 226.",
+        "contour": "Voici le niveau qu’il faut à un son pour avoir la sonie voulue. Trois nombres vont avec chaque hauteur : le seuil d’audition, ce que l’oreille transmet vers l’intérieur, et l’exposant selon lequel la sonie croît. A et B sont des étapes de calcul.",
+        "numbers": "Pour 40 phones, il faut 77,8 dB à un son de 50 Hz et même 99,9 dB à un son de 20 Hz. À 3150 Hz, 35,6 dB suffisent : parmi les 29 hauteurs de la norme, c’est là que l’oreille est la plus sensible.",
+        "power": "Les décibels donnent le rapport des puissances reçues sur une même surface. Pour 40 phones, un son de 50 Hz demande environ 6000 fois plus qu’un son de 1000 Hz, et un son de 20 Hz presque un million de fois plus.",
+        "why": "Dans le grave, le faible et le fort sont plus proches. Du seuil d’audition à 80 phones, il y a 78 dB à 1000 Hz, mais seulement 58 dB à 50 Hz. Toute l’étendue, de l’à peine audible au fort, y tient en moins de décibels. Chaque décibel de moins y coûte donc plus de sonie.",
+        "knob": "Voici ce qui manque à l’autre son après la baisse : ce qu’il lui faudrait pour suivre celui de 1000 Hz, moins ce qui lui reste.",
+        "knob_numbers": "Baissé de 30 dB depuis 80 phones, un son de 50 Hz manque de 12,2 dB et un son de 100 Hz de 9,1 dB. À partir de 58 dB de moins, le son de 50 Hz passe sous le seuil d’audition, alors que celui de 1000 Hz a encore 22 phones.",
+        "weight": "Un sonomètre doit afficher un seul nombre. Avec la pondération A, il retranche pour cela à chaque hauteur une valeur fixe, la même pour les sons faibles et les sons forts. Le résultat s’appelle dB(A).",
+        "weight_numbers": "À 50 Hz, elle retranche 30,3 dB. Pour l’oreille, cela convient vers 60 phones, où ce serait 30,0 dB. À 40 phones, ce serait 37,8 dB, à 80 phones seulement 21,7 dB. Une courbe fixe ne peut être juste à toutes les sonies.",
+        "history": "Harvey Fletcher et Wilden Munson publièrent en 1933 les premières lignes largement connues. La pondération A repose sur leur ligne de 40 phones. Robinson et Dadson mesurèrent à nouveau ; leurs lignes de 1956 devinrent la norme, mais s’écartaient dans le grave de près de 15 dB. Depuis 2003, la norme s’appuie sur douze études plus récentes.",
+        "decibel_link": "Comment les décibels s’additionnent, et quand un son paraît deux fois plus fort :",
+        "masking_link": "Le seuil d’audition se déplace quand un autre son retentit à côté :",
+        "contrastchart_link": "L’œil non plus n’est pas également sensible à tout :"
+      },
+      "symbols": {
+        "Lf": "niveau du son (niveau de pression acoustique)",
+        "LN": "sonie (niveau d’isosonie), autant de décibels qu’à 1000 Hz",
+        "Tf": "seuil d’audition à cette hauteur",
+        "LU": "ce que l’oreille transmet vers l’intérieur, par rapport à 1000 Hz",
+        "alpha": "exposant selon lequel la sonie croît",
+        "AB": "étapes de calcul ; B est la part du seuil",
+        "P": "puissance par surface de l’autre son et du son de 1000 Hz",
+        "Delta": "ce qui manque à l’autre son",
+        "LfLN": "niveau qu’il faut à l’autre son pour cette sonie",
+        "d": "de combien on baisse le volume",
+        "W": "pondération A : ce qu’on ajoute au niveau mesuré, négatif dans le grave",
+        "f": "hauteur du son (fréquence)",
+        "R": "ce que laisse passer le filtre",
+        "N": "étape de calcul"
+      },
+      "computed": {
+        "system": "Rien ne bouge ici de soi-même, il n’y a pas d’équation dans le temps. Le niveau de départ se lit dans la norme, puis on retranche le nombre de décibels choisi, et un calcul à rebours donne la sonie qui reste.",
+        "back": "L’équation de la norme, résolue pour la sonie. B est la même étape de calcul que plus haut.",
+        "table": "L’équation et les nombres sont ceux de la norme de 2003. La norme elle-même est payante et n’a pas été lue pour cette page. L’équation vient d’un article d’auteurs de la norme, les nombres de deux programmes ouverts qui concordent en tous points. L’édition de 2023 s’en écarte de 0,6 dB au plus. Entre les 29 hauteurs, la ligne est seulement dessinée.",
+        "bounds": "Sous 20 phones, les mesures manquaient aux chercheurs. La page y dit seulement « moins de 20 phones », et sous le seuil d’audition « inaudible ».",
+        "left_out": "Laissés de côté : les bruits, la parole et la musique, dont les nombreuses hauteurs ont ensemble une autre sonie. Tout le monde n’entend pas non plus pareil : les lignes sont des moyennes de jeunes gens à l’ouïe saine pour des sons venus de face, et les mesures se dispersent de 5 à 6 dB. La page ignore à quel niveau un son vous parvient. Ce n’est pas un test auditif."
+      },
+      "sweet": {
+        "trick": "L’astuce : le bouton de volume traite tous les sons de la même façon, l’oreille non. Il ôte à chacun le même nombre de décibels. À 1000 Hz, 80 phones en deviennent 50. Pendant ce temps, le son de 100 Hz tombe à 37,5 phones, celui de 50 Hz à 30,7. Voilà pourquoi la musique douce sonne maigre : c’est du grave qu’il reste le moins à l’oreille.",
+        "button": "Certains amplificateurs ont pour cela une touche, souvent nommée « Loudness ». À faible volume, elle relève les graves, et les aigus aussi. Après 30 dB de moins, il faudrait un peu plus de 12 dB à 50 Hz. Elle ne tombe juste que si l’appareil sait à quel niveau il joue vraiment dans la pièce."
+      }
+    },
+    "checks": {
+      "cases": {
+        "equalloud": {
+          "contour": {
+            "title": "50 Hz à 40 phones : 77,8 dB",
+            "setting": "50 Hz, les deux à 40 phones, rien de baissé.",
+            "reads": "L’équation de la norme avec les trois nombres de 50 Hz : 0,432, −15,9 dB et 44,0 dB.",
+            "why": "Vérifie les lignes sur lesquelles repose tout le reste."
+          },
+          "threshold": {
+            "title": "Au seuil d’audition : 2,4 phones",
+            "setting": "20 Hz, 60 phones au début, baissés de 31 dB : le son est alors à 78,5 dB, juste à son seuil.",
+            "reads": "À 1000 Hz, le seuil d’audition est à 2,4 dB, donc à 2,4 phones. Selon l’équation, un son tout juste audible a la même sonie à toute hauteur.",
+            "why": "Vérifie le calcul à rebours à l’extrémité basse. Qu’il en soit vraiment ainsi est contesté ; c’est pourquoi la page n’y donne pas de nombre."
+          },
+          "weight": {
+            "title": "Pondération A à 50 Hz : −30,3 dB",
+            "setting": "Valeurs de départ : 50 Hz.",
+            "reads": "La formule du filtre avec l’ajout arrondi de 2,00 dB, telle que la donne Wikipédia.",
+            "why": "Vérifie ce qu’un sonomètre retranche au grave."
+          },
+          "sixty": {
+            "title": "La pondération A convient à 60 phones",
+            "setting": "50 Hz, les deux à 60 phones, rien de baissé.",
+            "reads": "La pondération A est plus proche de la ligne actuelle de 60 phones que de l’ancienne de 40 phones.",
+            "why": "Compare deux calculs indépendants : ce qu’il faut de plus à l’oreille à 60 phones et ce que retranche l’appareil. On admet 2 %, car ils ne sont pas égaux."
+          },
+          "million": {
+            "title": "20 Hz à 40 phones : 967 000 fois la puissance",
+            "setting": "20 Hz, les deux à 40 phones, rien de baissé.",
+            "reads": "L’équation de la norme avec les trois nombres de 20 Hz : 0,532, −31,6 dB et 78,5 dB.",
+            "why": "Vérifie le plus grand rapport que cite le texte.",
+            "step": "L’équation donne 99,85 dB, soit 59,85 dB de plus que les 40 dB à 1000 Hz. Chaque tranche de 10 dB est un facteur dix ; en tout, 10 puissance 5,985."
+          },
+          "turned": {
+            "title": "30 dB de moins : 80 phones deviennent 30,7",
+            "setting": "Valeurs de départ : 50 Hz, 80 phones au début, baissés de 30 dB.",
+            "reads": "L’équation de la norme pour 50 Hz, une fois pour 80 phones et une fois pour la sonie cherchée.",
+            "why": "Vérifie la réponse à la question de la page.",
+            "step": "80 phones font 101,7 dB à 50 Hz ; après la baisse, il reste 71,7 dB. En coupant l’intervalle en deux encore et encore, on trouve la sonie pour laquelle l’équation donne juste 71,7 dB : 30,7 phones."
+          }
+        }
+      },
+      "symbols": {
+        "equalloud_Lf": "niveau du son (niveau de pression acoustique)",
+        "equalloud_LN": "sonie (niveau d’isosonie), autant de décibels qu’à 1000 Hz",
+        "equalloud_Tf": "seuil d’audition à cette hauteur",
+        "equalloud_W": "pondération A : ce qu’on ajoute au niveau mesuré, négatif dans le grave",
+        "equalloud_f": "hauteur du son (fréquence)",
+        "equalloud_R": "ce que laisse passer le filtre",
+        "equalloud_N": "étape de calcul",
+        "equalloud_P": "puissance par surface de l’autre son et du son de 1000 Hz",
+        "equalloud_A": "étape de calcul de l’équation"
+      }
+    }
+  }
+}

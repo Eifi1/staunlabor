@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "motionsilence": {
+      "at": {
+        "ring": "Autour d’une croix, des points forment un anneau. Chacun change sans cesse de couleur, chacun pour soi. Quand on regarde la croix, on voit bien ce changement tant que l’anneau est immobile.",
+        "do": "Faites tourner l’anneau et gardez les yeux sur la croix. Les points changent comme avant, et pourtant ils semblent garder leur couleur. Plus bas, vous mesurez combien la rotation ralentit le changement pour vous.",
+        "private": "Votre résultat reste sur cette page : rien n’est enregistré, rien n’est envoyé. Tout peut être arrêté à tout moment."
+      },
+      "view": "Une croix, entourée d’un anneau de points qui changent sans cesse",
+      "play": {
+        "title": "L’anneau qui cache son changement",
+        "hint": "Ne regardez que la croix. Le mieux est de s’asseoir à environ 4,4 fois la largeur de l’anneau : il était ainsi lors de la mesure.",
+        "turn": "Tourner l’anneau",
+        "halt": "Arrêter l’anneau",
+        "look": "Ce qui change",
+        "looks": {
+          "colour": "la couleur",
+          "grey": "la clarté"
+        },
+        "caption": "Les points changent toujours au même rythme, que l’anneau tourne ou non.",
+        "speed": "Rotation",
+        "speed_hint": "360°/s feraient un tour entier par seconde. Le curseur va aussi loin que les mesures.",
+        "period": "Durée d’un cycle",
+        "period_hint": "Le temps qu’il faut à un point pour passer par toutes les couleurs, ou du clair au sombre et retour.",
+        "dots": "Points de l’anneau",
+        "dots_hint": "Les mesures ont été faites avec 10, 12, 18 et 24 points.",
+        "threshold_tile": "Seuil : caché dès",
+        "turns_tile": "Seuil en tours",
+        "index_tile": "Rotation sur seuil",
+        "eye_tile": "Vitesse pour l’œil",
+        "threshold_eye_tile": "Seuil pour l’œil",
+        "replace_tile": "Point suivant après",
+        "stay_tile": "Un point couvre un endroit",
+        "stay_note": "il parcourt alors {{share}} % de son cycle",
+        "distance_tile": "Distance en largeurs d’anneau",
+        "status": {
+          "stands": "L’anneau est immobile. Chaque point parcourt son cycle une fois en {{period}} s, et cela se voit.",
+          "seen": "L’anneau tourne à {{speed}}°/s, plus lentement que le seuil pour des points gris, {{threshold}}°/s : le changement devrait encore se voir.",
+          "hidden": "L’anneau tourne à {{speed}}°/s, plus vite que le seuil pour des points gris, {{threshold}}°/s : les points changent comme avant, mais qui regarde la croix ne le remarque souvent plus."
+        }
+      },
+      "chart": {
+        "view": "Le seuil de rotation selon la durée d’un cycle, au-dessus la zone où le changement est caché, et votre anneau sous forme de point",
+        "speed": "Rotation en °/s",
+        "hidden": "changement caché",
+        "period": "Durée d’un cycle en s",
+        "caption": "Plus les points changent vite, plus l’anneau doit tourner vite pour le cacher. Mesuré avec des points gris ; pour les couleurs, la courbe est un repère."
+      },
+      "match": {
+        "title": "De combien ralentit-il pour vous ?",
+        "hint": "C’est l’anneau du haut qui compte. Il tourne trois secondes, puis reste immobile trois secondes. À l’arrêt, vous décidez à quelle vitesse les points changent.",
+        "start": "Commencer à comparer",
+        "again": "Encore une fois",
+        "reset": "Recommencer",
+        "view": "L’anneau tourne et s’arrête tour à tour",
+        "standing": "Changement à l’arrêt",
+        "slower": "À l’arrêt : plus lent",
+        "faster": "À l’arrêt : plus vite",
+        "alike": "C’est pareil",
+        "status": {
+          "zero": "L’anneau du haut a une rotation de 0. Réglez-y une rotation.",
+          "idle": "Regardez la croix et commencez à comparer.",
+          "run": "Rendez le changement à l’arrêt plus lent ou plus rapide, jusqu’à ce qu’il paraisse aussi rapide que pendant la rotation.",
+          "same": "Vous avez trouvé le vrai rythme : à {{speed}}°/s, la rotation n’a pas ralenti le changement pour vous.",
+          "faster": "À l’arrêt, vous avez réglé le changement {{times}} fois aussi vite que pendant la rotation. À {{speed}}°/s, elle n’a donc rien caché. Vos yeux sont-ils restés sur la croix ?",
+          "slower": "À {{speed}}°/s, le changement vous a paru {{times}} fois plus lent qu’il n’était.",
+          "end": "À {{speed}}°/s, le changement vous a paru au moins {{times}} fois plus lent qu’il n’était. La comparaison ne va pas plus loin."
+        }
+      },
+      "symbols": {
+        "vs": "seuil : rotation à partir de laquelle le changement est tenu pour caché",
+        "v": "rotation de l’anneau",
+        "dx": "angle d’un point au suivant",
+        "f": "cycles d’un point par seconde",
+        "alpha": "nombre ajusté pour l’effet de l’écart",
+        "beta": "nombre ajusté pour la hauteur du seuil",
+        "a": "exposant ajusté pour le rythme du changement",
+        "N": "nombre de points",
+        "T": "durée d’un cycle",
+        "k": "rotation sur seuil",
+        "w": "vitesse à laquelle un point passe devant l’œil",
+        "t": "temps pendant lequel un point couvre un endroit de l’anneau",
+        "d": "distance de l’œil à l’image",
+        "B": "largeur de l’anneau, de centre à centre des points",
+        "q": "vrai rythme sur rythme réglé",
+        "n": "cran de la comparaison, de −4 à 16"
+      },
+      "model": {
+        "answer": "Parce que la rotation gêne la vue de chaque point : qui regarde la croix ne voit, à chaque endroit de l’anneau, que des points qui se succèdent vite, et le changement lent de chacun n’y frappe plus. À partir de quelle rotation cela se produit a été mesuré. Comment le cerveau s’y prend est débattu.",
+        "measured": "Jordan Suchow et George Alvarez ont décrit l’effet en 2011. Lark Kwon Choi, Alan Bovik et Lawrence Cormack l’ont mesuré en 2014 avec quatre personnes, dont une de leur propre équipe : des points gris devenaient plus clairs et plus sombres, ou non, et il fallait dire s’ils le faisaient. Le seuil est la rotation à laquelle trois réponses sur quatre étaient encore justes. En devinant, on en a une sur deux.",
+        "fit": "Une formule ajustée aux 20 seuils mesurés, pas une loi de la nature : plus les points sont écartés et plus ils changent vite, plus l’anneau doit tourner vite.",
+        "setting": "L’écart des points découle de leur nombre, le rythme du changement de la durée d’un cycle.",
+        "numbers": "Au départ, l’anneau a 24 points qui font leur cycle en 4 s. Leur seuil est de 130°/s, un peu plus d’un tiers de tour par seconde. Avec 10 points, il est de 183°/s. Si les 24 points mettent 12 s pour un cycle, 97°/s suffisent.",
+        "index": "À partir de 1, le changement est tenu pour caché. En réalité, la limite est graduelle : plus la valeur est élevée, moins on remarque le changement.",
+        "why": "Il y a plusieurs explications. L’une dit que l’œil voit chaque point trop brièvement. Une autre, que les points se perdent parmi leurs voisins. Jonathan Peirce a trouvé en 2013 que l’inverse marche aussi : un changement de couleur fort et commun peut cacher un mouvement. Dans l’expérience de 2011, la couleur revenait aussi d’un bond en arrière : les personnes testées remarquaient les grands sauts, à peine les petits. Les découvreurs en ont conclu que la couleur elle-même n’est pas perdue et que seul échappe le fait qu’elle change.",
+        "changeblind": "Un changement peut aussi se cacher sans rotation, derrière un bref clignement de l’image :",
+        "crowding": "Comment des voisins engloutissent une lettre à côté du regard :"
+      },
+      "computed": {
+        "degrees": "Deux sortes de degrés sont en jeu ici : ceux dont l’anneau tourne, et ceux dont un point passe devant l’œil. Lors de la mesure, l’anneau était à 6,42° du regard.",
+        "eye": "La rotation donne ainsi la vitesse pour l’œil. 130°/s deviennent 14,6°/s ; la source donne 14,57°/s comme exemple mesuré.",
+        "seat": "L’œil devrait être à cette distance pour que l’anneau soit à 6,42° de la croix. S’il fait 10 cm de large sur votre écran, cela fait 44 cm.",
+        "match": "Chaque cran de la comparaison ralentit le changement à l’arrêt d’un quart de doublement, soit environ 19 %. Elle va de deux fois plus vite à 16 fois plus lent.",
+        "factor": "Les personnes testées en 2011 ont fait cette comparaison elles aussi. Plus l’anneau tournait vite, plus le changement leur semblait lent. Nous n’avons trouvé de formule dans aucune des sources lues ; la page ne prédit donc pas votre résultat.",
+        "left_out": "Il manque ici la distance de l’anneau au regard. Plus loin, une rotation plus lente suffit : en 2016, le seuil avec 15 points est passé de 240°/s à 4° de distance à 98°/s à 13° ; quatre anneaux y tournaient toutefois à la fois. Le seuil et la courbe ne valent donc que pour 6,42°. Les gens diffèrent aussi, et quatre personnes, c’est peu.",
+        "others": "En 2013, un autre laboratoire a pris trois anneaux, dont celui du milieu avait des points qui changeaient de taille, et a trouvé un seuil d’environ 0,2 tour par seconde, soit 72°/s. Le montage compte ; les nombres de cette page valent pour son seul anneau."
+      },
+      "sweet": {
+        "trick": "Pensez à un endroit fixe de l’anneau. À l’arrêt, il s’y trouve toujours le même point, et son lent changement est tout ce qui se passe. À 180°/s, un nouveau point passe douze fois par seconde, chacun d’une autre couleur. Chacun ne couvre l’endroit que 46 ms et n’avance alors que de 1,1 % de son cycle. Ce pas minuscule côtoie les grands sauts d’un point à l’autre.",
+        "view": "Deux bandes sur trois secondes : en haut une couleur qui change lentement, en bas beaucoup de petits morceaux de couleurs différentes",
+        "stands": "Anneau immobile : un point qui change lentement",
+        "turns": "Anneau qui tourne : un point après l’autre",
+        "time": "Temps en s",
+        "caption": "Ce qu’un endroit fixe de l’anneau voit passer en trois secondes, avec les valeurs de départ de la page. Le gris est le fond entre les points.",
+        "stay": "La largeur d’un point, comme angle dans l’anneau, sur la rotation. Dans l’expérience, un point faisait 0,92° de large.",
+        "follow": "C’est de la géométrie, pas encore une explication de la vue ; les découvreurs eux-mêmes ont jugé plus tard que le regard trop bref ne suffit pas à lui seul. Mais un essai s’y accorde : suivez un point des yeux autour de la croix. Il reste alors toujours au même endroit de l’œil, comme dans la bande du haut, et on le voit de nouveau changer."
+      }
+    },
+    "checks": {
+      "cases": {
+        "motionsilence": {
+          "example": {
+            "title": "14,57°/s, l’exemple de la source",
+            "setting": "Les valeurs de départ de la page : 24 points, un cycle en 4 s.",
+            "reads": "Le seuil, converti en vitesse pour l’œil.",
+            "why": "Vérifie la formule ajustée sur une valeur mesurée que donne la source. Elle ne dit pas en quels degrés compte sa formule ; seuls les degrés de la rotation donnent cette valeur."
+          },
+          "fifteen": {
+            "title": "Quinze points, deux ans plus tard",
+            "setting": "Les valeurs de départ avec 15 points.",
+            "reads": "Le seuil de la rotation.",
+            "why": "Compare la formule de 2014 à une expérience de 2016 avec 15 personnes. Quatre anneaux y tournaient à la fois, dont un au plus changeait, et celui comparé était à 7° du regard au lieu de 6,42°. Que l’accord soit si bon tient aussi à la chance."
+          },
+          "seat": {
+            "title": "À quelle distance s’asseoir ?",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "La distance de l’œil divisée par la largeur de l’anneau.",
+            "why": "Vérifie la distance conseillée d’après l’écran et la place de la mesure : environ 57 cm devant un anneau de deux fois 242 pixels."
+          },
+          "index": {
+            "title": "1,38 fois le seuil",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "La rotation divisée par le seuil.",
+            "why": "Vérifie le nombre auquel le message de la page change.",
+            "step": "La source divise la vitesse par le seuil et donne une formule pour celui-ci. On y met 24 points, un quart de cycle par seconde et 180°/s."
+          },
+          "next_dot": {
+            "title": "Un nouveau point toutes les 83 ms",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "Le temps jusqu’à ce que le point suivant soit à la place du précédent.",
+            "why": "Vérifie l’image aux deux bandes : les points se suivent d’aussi près.",
+            "step": "La source divise l’écart des points par la vitesse. 24 points sont à 15° les uns des autres, et 15° sur 180°/s font un douzième de seconde."
+          },
+          "quicker": {
+            "title": "Six fois plus vite, 1,63 fois le seuil",
+            "setting": "Les valeurs de départ avec un cycle en 2 s, comparées à un cycle en 12 s.",
+            "reads": "Un seuil divisé par l’autre.",
+            "why": "Vérifie comment descend la courbe du graphique : un changement bien plus rapide ne demande qu’un peu plus de rotation.",
+            "step": "Dans la formule, le rythme du changement porte l’exposant 0,2725. Tout le reste se simplifie, il reste 6 à la puissance 0,2725."
+          }
+        }
+      },
+      "symbols": {
+        "motionsilence_vs": "seuil : rotation à partir de laquelle le changement est tenu pour caché",
+        "motionsilence_dx": "angle d’un point au suivant",
+        "motionsilence_v": "rotation de l’anneau",
+        "motionsilence_N": "nombre de points",
+        "motionsilence_T": "durée d’un cycle",
+        "motionsilence_k": "rotation sur seuil",
+        "motionsilence_d": "distance de l’œil à l’image",
+        "motionsilence_B": "largeur de l’anneau, de centre à centre des points",
+        "motionsilence_f": "cycles d’un point par seconde",
+        "motionsilence_ws": "seuil comme vitesse pour l’œil",
+        "motionsilence_abc": "les trois nombres ajustés −1,4622, 6,9720 et 0,2725",
+        "motionsilence_dt": "temps jusqu’à ce que le point suivant soit au même endroit"
+      }
+    }
+  }
+}

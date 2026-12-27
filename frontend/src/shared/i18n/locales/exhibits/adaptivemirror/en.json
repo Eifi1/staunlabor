@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "adaptivemirror": {
+      "at": {
+        "air": "A star's light arrives as a flat wave. On the last stretch it goes through the air, which is a little warmer here and cooler there. The wave gets bent, differently every moment. In the telescope the star breaks up into dancing spots.",
+        "mirror": "What helps is a mirror that bends along. On one of the large telescopes of the VLT in Chile it is 1.12 m wide and only 2 mm thick. 1170 pushers behind it change its shape up to 1000 times a second.",
+        "you": "You see the same star twice: once with the mirror at rest, once with it at work. You decide how many pushers the mirror has, how often it is set and how restless the air is."
+      },
+      "view_telescope": "On top a section through the wave before and after the mirror, below the same star with the mirror at rest and at work",
+      "view_pushers": "Sharpness over the number of pushers in a row, in the infrared and in visible light",
+      "view_patches": "The same telescope twice, divided into calm patches of air: many small ones in visible light, a few large ones in the infrared",
+      "scene": {
+        "arriving": "Wave before",
+        "mirror": "Mirror",
+        "leaving": "Wave after",
+        "still": "Mirror at rest",
+        "working": "Mirror at work",
+        "peak": "brightest spot: {{n}} % of ideal"
+      },
+      "chart": {
+        "sharpness": "Sharpness, %",
+        "across": "Pushers in a row",
+        "infrared": "infrared, 2.2 µm",
+        "visible": "visible, 0.5 µm",
+        "caption": "How much sharpness is left by the formula, over the number of pushers. The dots are your mirror. Below the dashed line at 10 % the formula no longer holds; there the curve is missing."
+      },
+      "trick": {
+        "patches": "{{n}} patches wide",
+        "caption": "A telescope of 8.2 m under the same air. Each little box is a patch over which the wave is still fairly flat."
+      },
+      "play": {
+        "title": "Set the mirror",
+        "hint": "Press “Few pushers” or “Too slow” and compare the star on the right. Then change the air.",
+        "caption": "{{n}} times slower than in reality. On top a section through the wave and the mirror, the heights greatly enlarged; the light's path is unfolded. Below, the star in the infrared, each picture made so bright that its brightest spot is white. The percentage under it says how bright that spot really is, compared with a flat wave.",
+        "mirrors": "Mirrors to try",
+        "large": "Large and fast",
+        "few": "Few pushers",
+        "slow": "Too slow",
+        "across": "Pushers in a row",
+        "across_hint": "Counted straight across the mirror. With 39 there are about as many in all as at the VLT.",
+        "rate_hz": "Settings",
+        "rate_hz_hint": "How often a second the wave is measured and the mirror set.",
+        "fried_m": "Calm patch of air",
+        "fried_m_hint": "How wide a patch is over which visible light stays fairly flat. At good sites it is 10 to 20 cm.",
+        "wind_m_s": "Wind",
+        "wind_m_s_hint": "It carries the restless air past the telescope.",
+        "diameter_m": "Width of the telescope",
+        "diameter_m_hint": "The wider, the finer it could see, and the more pushers it takes to get there.",
+        "strehl": "Sharpness in the infrared",
+        "visible": "Sharpness in visible light",
+        "pushers": "Pushers in all",
+        "gap": "Gap between pushers, as seen on the telescope",
+        "calm": "Calm patch in the infrared",
+        "late": "How late the mirror is",
+        "steady": "How long the air stays alike",
+        "bent": "Wave bent in the model by",
+        "left": "Left of it",
+        "blurred": "Width of the star without the mirror",
+        "best": "Width at best",
+        "under": "under {{n}} %",
+        "status": {
+          "sharp": "In the model {{n}} % of the sharpness is left.",
+          "blurred": "In the model less than {{n}} % of the sharpness is left.",
+          "fine": "What is missing is mostly too fine for the pushers.",
+          "lag": "What is missing the wind has mostly changed before the mirror answers."
+        }
+      },
+      "sweet": {
+        "answer": "The telescope need not know the air. It only measures how the wave of a bright star arrives, and meets it with a mirror of the same shape.",
+        "half": "The mirror moves only half as far as the wave is bent. Where the wave lags behind, the mirror bulges towards it. The light saves that way twice, there and back.",
+        "infrared": "It takes roughly one pusher for each calm patch of air, better more. This is where the infrared helps: its waves are longer, the same bend disturbs them less, and a calm patch is 5.9 times as wide. The same area holds 35 times fewer patches.",
+        "time": "And the answer must be fresh. In a wind of 10 m/s the air stays alike for about 22 ms in the infrared. The model's mirror is 2 ms late, which will do. Set only 100 times a second, it is 20 ms late, and the sharpness falls from 95 to 42 %."
+      },
+      "model": {
+        "intro": "Whether a star comes out sharp depends on how flat its wave arrives in the telescope. A single number says how restless the air is: the width of a patch over which the wave is still fairly flat. The page starts with 12 cm for visible light.",
+        "calm": "The patches widen with the wavelength. 12 cm in visible light become 71 cm in the infrared at 2.2 µm.",
+        "sensor": "The wave is often measured with an array of small lenses. Each turns its piece of the wave into a point of light. If the piece is tilted, the point moves aside. From all the points a computer works out the shape of the wave and sets the pushers. In the model it measures without error.",
+        "fine": "The mirror cannot copy bumps narrower than two gaps between pushers. This is how much of them is left, as the mean square of the phase. With 39 pushers in a row they stand 22 cm apart.",
+        "lag": "While the wave is being measured and worked out, the wind carries the air on. The model assumes that the mirror is two rounds late, so 2 ms at 1000 settings a second.",
+        "strehl": "How bright the star's brightest spot is, compared with that of a perfectly flat wave. Astronomers call it the Strehl ratio; here it is called sharpness. The formula holds above some 10 %.",
+        "numbers": "As the page starts, that gives 95 % in the infrared. The air bends the wave in the model by about 2700 nm, afterwards it is still 83 nm. The star gets 0.055 instead of 0.64 arcseconds wide. In visible light the same mirror would give only 34 %. With 10 instead of 39 pushers in a row, 64 % is left in the infrared.",
+        "laser": "Measuring takes a bright star right beside the target, and there rarely is one. An artificial star helps out: a yellow laser of 589 nm makes sodium atoms high up glow. A faint real star is still needed, to notice whether the whole picture is wandering.",
+        "real": "A real telescope stays below this page's figures. Faint stars give imprecise measurements, the target stands beside the guide star and so behind slightly different air, and telescope and camera have faults of their own.",
+        "see_also": "More on this:"
+      },
+      "computed": {
+        "air": "The air in the drawing is a sum of 4704 plane waves with random starts. How strong each one is follows from Kolmogorov's law for whirls that break up into ever smaller ones. The wind carries them all past unchanged.",
+        "waves": "On top, how strong the bending is at each fineness f. Below, what the mirror leaves of a wave it can follow: the difference from what that wave was a time τ ago. Finer waves stay whole.",
+        "star": "The star's picture: for each direction α the wave is averaged over the opening, and the square of that is the brightness. For a flat wave it is 1 in the middle.",
+        "steps": "The reckoning is done on 48 by 48 points of the opening. The star drawn stands at 98 % to begin with, the formula says 95. The picture lacks the very finest waves, and the formula also charges to the wind some waves the mirror does not follow at all.",
+        "left_out": "Left out are the noise of the measurement, the angle between guide star and target, the telescope's faults, the hole that the second mirror cuts into the opening, and layers of air with different winds. The air in the drawing has nothing longer than two telescope widths. That is why the star on the left wanders less than it should. The formulas take the largest whirls of the air as unlimited in size. For the site of the VLT the typical figure given is about 22 m. With that, the wave before the mirror would be bent less than half as much, and the star without help would be narrower."
+      },
+      "symbols": {
+        "r0": "width of a calm patch of air, at the picture's wavelength",
+        "lambda": "wavelength",
+        "sigma_d": "what is too fine for the pushers",
+        "d": "gap between pushers, as seen on the telescope",
+        "D": "width of the telescope",
+        "N": "pushers in a row",
+        "sigma_tau": "what has changed meanwhile",
+        "v": "wind",
+        "tau": "how late the mirror is",
+        "fR": "settings a second",
+        "S": "sharpness (Strehl ratio), 1 for a flat wave",
+        "Phi": "strength of the bending at each fineness",
+        "f": "fineness: waves in a metre",
+        "phi": "phase of the wave",
+        "phi_r": "what the mirror leaves of it",
+        "B": "brightness, 1 at best",
+        "alpha": "direction in the sky",
+        "x": "place in the opening"
+      }
+    },
+    "checks": {
+      "cases": {
+        "adaptivemirror": {
+          "calm": {
+            "title": "A calm patch in the infrared: 1.18 m",
+            "setting": "Patch 20 cm, telescope 8.2 m.",
+            "reads": "The width grows as the wavelength to the power six fifths.",
+            "why": "Checks how much wider a calm patch of air is in the infrared than in visible light."
+          },
+          "fine": {
+            "title": "Too fine for 20 pushers: 0.122 rad²",
+            "setting": "20 pushers in a row, patch 12 cm, telescope 8.2 m.",
+            "reads": "The gap between pushers over the width of a patch, to the power five thirds.",
+            "why": "Checks what a mirror with a continuous skin leaves, against a lecture on adaptive optics."
+          },
+          "late": {
+            "title": "Too late at 200 settings: 0.262 rad²",
+            "setting": "200 settings a second, wind 10 m/s, patch 12 cm.",
+            "reads": "The delay times Greenwood's frequency, to the power five thirds.",
+            "why": "Checks the delay by another road than the page takes: over Greenwood's frequency instead of the way the wind goes."
+          },
+          "sharp": {
+            "title": "The mirror as set: 95 % sharpness",
+            "setting": "39 pushers in a row, 1000 settings a second.",
+            "reads": "Both remainders together, in Maréchal's formula.",
+            "why": "Checks the sharpness the page gives for the telescope it starts with."
+          },
+          "limit": {
+            "title": "As fine as can be: 0.055 arcseconds",
+            "setting": "Telescope 8.2 m.",
+            "reads": "The wavelength over the width of the telescope.",
+            "why": "Checks the width of the star at best. It lies between the 30 and 60 thousandths of an arcsecond given for telescopes of 8 to 10 m."
+          },
+          "drawn": {
+            "title": "The star drawn with 10 pushers: 67 %",
+            "setting": "10 pushers in a row, 2000 settings a second.",
+            "reads": "The strength of all the waves drawn that the mirror does not follow, in the formula for the sharpness.",
+            "why": "Checks the picture itself: its brightest spot, averaged over six moments. 3 % is allowed, since the formula too is only close.",
+            "step": "All waves shorter than two gaps between pushers stay whole. Their strengths from the spectrum, added up, give the mean square of the phase. The delay of 1 ms hardly counts beside it."
+          }
+        }
+      },
+      "symbols": {
+        "adaptivemirror_r0": "width of a calm patch of air",
+        "adaptivemirror_lambda": "wavelength, 2.2 µm",
+        "adaptivemirror_D": "width of the telescope",
+        "adaptivemirror_v": "wind",
+        "adaptivemirror_tau": "how late the mirror is, two rounds",
+        "adaptivemirror_d": "gap between pushers",
+        "adaptivemirror_S": "sharpness (Strehl ratio)",
+        "adaptivemirror_sigma_d": "what is too fine for the pushers",
+        "adaptivemirror_sigma_tau": "what has changed meanwhile",
+        "adaptivemirror_fG": "Greenwood's frequency",
+        "adaptivemirror_J": "strength of the restless layer of air",
+        "adaptivemirror_k": "2π over the wavelength 0.5 µm for which the patch is given",
+        "adaptivemirror_theta": "width of the star",
+        "adaptivemirror_sigma": "mean square of the phase left",
+        "adaptivemirror_f": "fineness: waves in a metre",
+        "adaptivemirror_df": "step between the finenesses drawn, 1/(2D)",
+        "adaptivemirror_Phi": "strength of the bending at each fineness"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "rainwindow": {
+      "at": {
+        "pane": "Une vitre sous la pluie. Partout, de petites gouttes sont posées et ne bougent pas. Puis une plus grosse se détache, coule vers le bas et emporte toutes celles qui se trouvent sur son chemin.",
+        "you": "Vous réglez la taille de la goutte du haut, la matière de la vitre et son inclinaison. La goutte reste-t-elle, ou coule-t-elle ? Et à quelle vitesse arrive-t-elle en bas ?"
+      },
+      "view_scene": "À gauche, la vitre de face avec une grosse goutte et beaucoup de petites ; à droite, la grosse vue de côté",
+      "view_forces": "Poids et retenue d’une goutte selon son diamètre",
+      "view_run": "Vitesse d’une goutte qui coule le long de son chemin, avec aucune, quatre et huit petites gouttes par centimètre carré",
+      "scene": {
+        "side": "vue de côté",
+        "stays": "reste"
+      },
+      "play": {
+        "title": "À la fenêtre",
+        "hint": "Le bouton de départ lâche la goutte si elle est assez grosse. Les parcours de moins de 3 s sont ralentis à 3 s.",
+        "surface": "Vitre",
+        "surfaces": {
+          "glass": "Verre",
+          "acrylic": "Acrylique",
+          "teflon": "Téflon"
+        },
+        "enough": "Juste trop grosse",
+        "caption": "À gauche, 15 cm de chemin sur la vitre vue de face ; la place des petites gouttes est inventée, leur nombre est juste en moyenne. À droite, la goutte de côté, un peu plus de cinq fois plus grande, avec les angles à ses bords supérieur et inférieur. La flèche montre seulement où tire le poids.",
+        "at": "Temps depuis le départ",
+        "at_hint": "Choisit une seule image du parcours.",
+        "drop": "Diamètre de la goutte",
+        "drop_hint": "Comme boule dans l’air, avant de se poser. Sur la vitre, elle devient plus plate et, sur le verre et l’acrylique, plus large aussi.",
+        "tilt": "Inclinaison de la vitre",
+        "tilt_hint": "90°, c’est une fenêtre verticale ; 10°, une fenêtre de toit presque à plat.",
+        "crowd": "Petites gouttes",
+        "crowd_hint": "Combien de gouttes de 1 mm sont posées sur chaque centimètre carré. Seules, elles restent sur toutes les vitres que l’on peut régler ici.",
+        "tiles": "En chiffres",
+        "critical_tile": "La plus grosse qui reste",
+        "critical_note": "diamètre comme boule",
+        "critical_width_tile": "Largeur de celle-ci",
+        "volume_tile": "Eau dans la goutte",
+        "width_tile": "Largeur sur la vitre",
+        "height_tile": "Hauteur sur la vitre",
+        "least_tilt_tile": "Coule dès",
+        "least_tilt_note": "reste même à la verticale",
+        "steady_tile": "Vitesse sans les autres",
+        "steady_note": "une fois stabilisée",
+        "stays_note": "la goutte reste",
+        "end_width_tile": "Largeur à la fin",
+        "swallowed_tile": "Gouttes emportées",
+        "status": {
+          "stays": "La goutte reste : son poids la tire vers le bas de la vitre avec {{weight}} µN, son bord peut retenir jusqu’à {{hold}} µN.",
+          "runs": "La goutte coule : son poids la tire vers le bas de la vitre avec {{weight}} µN, son bord ne peut retenir que {{hold}} µN.",
+          "foot": "Après {{s}} s, elle est 15 cm plus bas et va à {{speed}} cm/s. Avec les gouttes emportées, elle contient autant d’eau qu’une goutte de {{mm}} mm.",
+          "foot_alone": "Après {{s}} s, elle est 15 cm plus bas et va à {{speed}} cm/s.",
+          "slow": "Elle rampe : après 10 s, elle n’a pas encore parcouru les 15 cm.",
+          "too_fast": "Au-delà de 0,7 m/s, le frottement n’a pas été mesuré ; cette vitesse n’est qu’une extrapolation."
+        }
+      },
+      "forces": {
+        "stays": "reste",
+        "weight": "poids",
+        "hold": "retenue",
+        "force": "Force (µN)",
+        "size": "Diamètre de la goutte (mm)",
+        "caption": "Le poids le long de la vitre et la plus grande retenue du bord. Là où les lignes se croisent se trouve la plus grosse goutte qui reste. En tirets, votre goutte ; si elle est plus de deux fois plus grosse que celle-là, elle est hors de l’image."
+      },
+      "run": {
+        "speed": "Vitesse (cm/s)",
+        "way": "Chemin (cm)",
+        "caption": "Une goutte de 2,5 mm sur du verre vertical. Le nombre à droite dit combien de petites gouttes sont posées sur chaque centimètre carré de son chemin."
+      },
+      "sweet": {
+        "cube": "Être petite aide à tenir. Une goutte deux fois plus grosse est huit fois plus lourde, mais son bord n’est que deux fois plus large. Sur le verre vertical de ce modèle, une goutte de 1 mm tire avec moins du quart de ce que son bord peut retenir. À 2,08 mm, les deux forces sont égales, et à 4 mm, le poids vaut 3,7 fois la retenue.",
+        "difference": "La retenue ne vient pas seulement de ce que l’eau colle, mais d’une différence : en bas, la goutte se bombe et se dresse ; en haut, elle s’étire et s’aplatit. Le bord ne se déplace que lorsque l’un des angles limites est atteint en bas et l’autre en haut. Si les deux angles étaient égaux, même la plus petite goutte coulerait dans ce modèle.",
+        "snowball": "Une fois qu’elle coule, elle grossit à chaque goutte rencontrée, et va donc plus vite. Seule, une goutte de 2,5 mm atteindrait 2,1 cm/s. Avec quatre petites gouttes par centimètre carré, elle est à 12,2 cm/s après 15 cm ; avec huit, à 21,1 cm/s.",
+        "to_raindrop": "Comment la goutte arrive à la fenêtre :"
+      },
+      "model": {
+        "edges": "Le bord d’une goutte d’eau touche la vitre sous un angle, mesuré à travers l’eau. Sur une surface réelle, cet angle n’est pas fixe. Le bord n’avance que s’il est plus raide que l’angle d’avancée, et ne recule que s’il est plus plat que l’angle de reculée. Entre les deux, il est accroché. Cela ressemble au frottement statique.",
+        "hold": "Voici ce que le bord peut retenir au plus : la tension superficielle fois la largeur fois la différence des deux cosinus. Le facteur k résume le fait que l’angle change peu à peu autour de la goutte ; 24/π³ vaut 0,77 et vient d’ElSherbini et Jacobi.",
+        "surfaces": "On a mesuré 36,1° et 11,6° sur du verre, 70,7° et 25,2° sur de l’acrylique (Aouad et ses collègues), 122° et 110° sur du téflon (Li et ses collègues, 2023). Sur le téflon, l’eau perle et les deux angles sont proches. Sur l’acrylique, ils sont très éloignés.",
+        "cap": "Le modèle prend la goutte comme un morceau de boule posé sous la moyenne des deux angles. Son eau ne dépend alors que de la largeur. Sur le verre, une goutte de 2 mm fait 4,6 mm de large et 0,5 mm de haut.",
+        "balance": "En haut, la limite : la part du poids qui tire vers le bas de la vitre est juste égale à la retenue. En bas, la largeur qui en découle. Sur une vitre plus à plat, la goutte peut être plus grosse.",
+        "sizes": "Sur du verre vertical, cela donne un diamètre de 2,08 mm ; sur l’acrylique, 3,33 mm ; sur le téflon, 1,40 mm. Ce n’est pas exact : à elles seules, les erreurs de mesure des deux angles sur le verre permettent de 1,7 à 2,4 mm, et Li et ses collègues ont trouvé le facteur k entre 0,43 et 1,46, selon le liquide et la surface.",
+        "friction": "Quand la goutte coule, il s’ajoute un frottement qui croît avec la vitesse. C’est ainsi que Li et ses collègues ont décrit leurs mesures sur des gouttes en mouvement jusqu’à 0,7 m/s. Pour la part fixe, le modèle prend la retenue d’en haut.",
+        "borrowed": "Le nombre β a été mesuré pour le téflon : 63. Pour le verre et l’acrylique, aucune mesure n’a été trouvée. Ici, le verre emprunte les 216 ± 92 d’une plaque de silicium avec sa peau d’oxyde, l’acrylique les 104 ± 7 du polystyrène. Le moment où une goutte se détache n’en dépend pas ; la vitesse qu’elle prend, si.",
+        "sweep": "En chemin, la goutte avale toute l’eau d’une bande aussi large qu’elle. Le carré de sa largeur croît donc régulièrement avec le chemin.",
+        "real": "Une vraie fenêtre est plus variée. Une goutte qui coule perd de l’eau dans sa trace, elle ne grossit donc pas sans fin. Les gouttes lourdes sont plus longues et plus plates qu’un morceau de boule. La saleté accroche aussi le bord, et une goutte suit souvent la trace d’une précédente.",
+        "to_coffeering": "Ce qu’un bord accroché peut faire d’autre :"
+      },
+      "computed": {
+        "intro": "Deux grandeurs changent avec le temps : le chemin et la vitesse. La largeur et l’eau de la goutte découlent du chemin.",
+        "motion": "Le poids entraîne, la retenue et le frottement freinent. La dernière part freine aussi : les gouttes emportées étaient au repos et doivent d’abord être mises en mouvement.",
+        "solved": "On résout cela par la méthode classique de Runge-Kutta, par pas de 2 ms, jusqu’à ce que la goutte ait parcouru 15 cm, mais pendant 10 s au plus.",
+        "left_out": "Sont laissés de côté : l’eau de la trace, la forme allongée des gouttes lourdes et rapides, le fait que les angles changent avec la vitesse, la saleté et les vieilles traces, le vent, l’impact et l’évaporation. L’eau a ici 998 kg/m³, une tension superficielle de 0,072 N/m et une viscosité de 0,92 mPa·s."
+      },
+      "symbols": {
+        "H": "plus grande retenue du bord",
+        "k": "facteur de forme, 24/π³",
+        "gamma": "tension superficielle de l’eau",
+        "w": "largeur de la goutte sur la vitre",
+        "front": "angle d’avancée, au bord inférieur",
+        "back": "angle de reculée, au bord supérieur",
+        "V": "volume de la goutte",
+        "f": "volume d’une goutte de largeur 1",
+        "theta": "moyenne des deux angles",
+        "rho": "masse volumique de l’eau",
+        "g": "accélération de la pesanteur",
+        "alpha": "inclinaison de la vitre",
+        "F": "force qui freine la goutte en mouvement",
+        "beta": "nombre de frottement du couple eau et surface",
+        "eta": "viscosité de l’eau",
+        "U": "vitesse de la goutte",
+        "s": "eau des petites gouttes par surface, comme épaisseur d’une couche",
+        "y": "chemin vers le bas de la vitre",
+        "w0": "largeur au départ"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rainwindow_H": "plus grande retenue du bord",
+        "rainwindow_gamma": "tension superficielle de l’eau",
+        "rainwindow_w": "largeur de la goutte sur la vitre",
+        "rainwindow_front": "angle d’avancée, au bord inférieur",
+        "rainwindow_back": "angle de reculée, au bord supérieur",
+        "rainwindow_V": "volume de la goutte",
+        "rainwindow_f": "volume d’une goutte de largeur 1",
+        "rainwindow_theta": "moyenne des deux angles",
+        "rainwindow_rho": "masse volumique de l’eau",
+        "rainwindow_g": "accélération de la pesanteur",
+        "rainwindow_alpha": "inclinaison de la vitre",
+        "rainwindow_beta": "nombre de frottement du couple eau et surface",
+        "rainwindow_eta": "viscosité de l’eau",
+        "rainwindow_U": "vitesse de la goutte",
+        "rainwindow_s": "eau des petites gouttes par surface, comme épaisseur d’une couche",
+        "rainwindow_y": "chemin vers le bas de la vitre",
+        "rainwindow_w0": "largeur au départ",
+        "rainwindow_r": "rayon de la boule dont la goutte est un morceau"
+      },
+      "cases": {
+        "rainwindow": {
+          "dussan": {
+            "title": "La plus grosse goutte sur le téflon",
+            "setting": "Vitre en téflon, le reste comme à l’ouverture de la page.",
+            "reads": "Pour de petites différences entre les deux angles, il existe une formule de Dussan, ici avec les angles de l’eau sur le téflon.",
+            "why": "Vérifie la goutte qui reste tout juste avec une formule établie autrement. Elle donne 1,53 mm, la page 1,40 mm ; 12 % sont admis. Elle vaut jusqu’à environ 10° de différence, ici il y en a 12°."
+          },
+          "friction": {
+            "title": "La retenue sur le téflon, d’après des gouttes en marche",
+            "setting": "Vitre en téflon, diamètre 3,86 mm, inclinaison 10°, sans petites gouttes.",
+            "reads": "Gouttes d’eau de 30 mg sur du téflon : angle d’avancée 122°, de reculée 110°, retenue par largeur 8,0 ± 1 mN/m, extrapolée à la vitesse nulle à partir du frottement de gouttes en marche.",
+            "why": "Vérifie la retenue au repos avec une mesure sur des gouttes en marche. La page trouve 10,5 mN/m, soit 31 % de trop ; 35 % sont admis. La raison est le facteur de forme : ici, la mesure donne 0,59, la page prend partout 0,77."
+          },
+          "width": {
+            "title": "La largeur que prennent 2 mm",
+            "setting": "Tout comme à l’ouverture de la page.",
+            "reads": "Le volume d’une calotte sphérique découle du rayon de la boule et de l’angle au bord.",
+            "why": "Vérifie la largeur de la goutte sur le verre.",
+            "step": "L’angle est la moyenne de 36,1° et 11,6°, soit 23,85°. L’eau d’une boule de 2 mm, 4,19 µl, forme alors une calotte de 4,63 mm de large."
+          },
+          "tilt": {
+            "title": "La plus petite inclinaison",
+            "setting": "Vitre en téflon, diamètre 3,86 mm, inclinaison 10°, sans petites gouttes.",
+            "reads": "La retenue est k·γ·w fois la différence des deux cosinus, avec k = 24/π³.",
+            "why": "Vérifie à partir de quelle inclinaison une goutte de 30 mg coule. Dans la mesure, de telles gouttes coulaient à 10°.",
+            "step": "Par mètre de largeur, la goutte pèse 79,1 mN et est retenue par 10,5 mN. Le sinus de l’inclinaison est leur rapport, ce qui fait 7,6°."
+          },
+          "steady": {
+            "title": "La vitesse à 10°",
+            "setting": "Vitre en téflon, diamètre 3,86 mm, inclinaison 10°, sans petites gouttes.",
+            "reads": "Le frottement des gouttes en mouvement se décrit jusqu’à 0,7 m/s par une part fixe plus β·w·η·U.",
+            "why": "Vérifie la vitesse à laquelle la goutte se stabilise.",
+            "step": "Par mètre de largeur, le poids tire avec 13,7 mN, dont la retenue prend 10,5 mN. Le reste, divisé par 63 · 0,92 mPa·s, fait 5,6 cm/s."
+          },
+          "sweep": {
+            "title": "Grossie après 15 cm",
+            "setting": "Diamètre 2,5 mm, le reste comme à l’ouverture de la page.",
+            "reads": "Une goutte qui descend ramasse les plus petites sur son chemin et grossit vite.",
+            "why": "Vérifie la largeur de la goutte au bout de son chemin.",
+            "step": "Quatre gouttes de 1 mm par centimètre carré forment une couche de 0,021 mm. La bande est aussi large que la goutte ; de 5,8 mm, la largeur passe ainsi à 9,1 mm."
+          }
+        }
+      }
+    }
+  }
+}

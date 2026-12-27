@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "glassbreak": {
+      "view_glass": "Un altoparlante davanti a un calice da vino, accanto il bordo del calice visto dall’alto, che si deforma in un ovale",
+      "view_stress": "Curva della tensione nel bordo nel tempo, sopra la linea alla quale si rompe",
+      "view_need": "Due curve: quanto forte dev’essere il suono, secondo quanto dista dalla nota del calice",
+      "at": {
+        "glass": "Se si tocca un calice da vino, suona con una sua nota. Qui gli si manda proprio quel suono, per 10 s al massimo.",
+        "guess": "Provi prima a indovinare: una voce fortissima, di 105 dB, basta a rompere il calice?"
+      },
+      "scene": {
+        "side": "Calice di lato",
+        "top": "Bordo dall’alto"
+      },
+      "stress": {
+        "limit": "Quanto regge il bordo: {{mpa}} MPa",
+        "seconds": "Secondi"
+      },
+      "need": {
+        "ordinary": "Calice comune, parete 1 mm, graffio 15 µm",
+        "thin": "Calice sottile, parete 0,5 mm, graffio 100 µm",
+        "voice": "Voce, 105 dB",
+        "axis": "Distanza dalla nota, Hz",
+        "caption": "Verso l’alto il volume in decibel al quale il calice si rompe entro 10 s in questo modello. Ne basta poco solo vicinissimo alla sua nota."
+      },
+      "play": {
+        "title": "Tenere il suono",
+        "hint": "Provi a indovinare, poi avvii il suono. Confronti dopo i quattro casi. Non si sente nulla: volumi simili danneggerebbero l’orecchio.",
+        "kind": "Caso",
+        "caption": "L’oscillazione è disegnata cinque volte più ampia di quanto sia, ma al massimo il 30 % del raggio, e molto rallentata. Il numero la dà da un estremo all’altro. Il cerchio tratteggiato è il bordo a riposo. Dove stanno i cocci è disegnato, non calcolato.",
+        "stress_caption": "La tensione nel bordo finché il suono dura. Quando raggiunge la linea tratteggiata, il calice si rompe.",
+        "level": "Volume sul calice",
+        "level_hint": "105 dB sono stati misurati a un cantante rock che ruppe un calice. Non si sa dove sia stato misurato; la pagina suppone presso il calice. A circa 125 dB i calici sottili vanno in frantumi davanti a un altoparlante.",
+        "off": "Distanza dalla nota",
+        "off_hint": "0 vuol dire: proprio la nota che il calice ha in quel momento. Qui 6,5 Hz sono l’1 % di scarto.",
+        "quality": "Qualità del calice",
+        "quality_hint": "Più è alta, più a lungo il calice risuona. Sono stati misurati valori da circa 1800 a 4200.",
+        "wall": "Spessore della parete",
+        "scratch": "Graffio più profondo del bordo",
+        "scratch_hint": "La maggior parte non si vede a occhio nudo.",
+        "own_tile": "Nota del calice",
+        "width_tile": "Larghezza della risonanza",
+        "ring_tile": "Risuona fino al 37 %",
+        "bears_tile": "Quanto regge il bordo",
+        "stress_tile": "Tensione massima nel bordo",
+        "needed_tile": "Volume necessario con questo suono",
+        "kinds": {
+          "voice": "Voce",
+          "speaker": "Altoparlante",
+          "beside": "1 % di scarto",
+          "thin": "Calice sottile, voce"
+        },
+        "status": {
+          "guess": "C’è silenzio. Il calice si romperà?",
+          "sounds": "Il suono dura, il bordo oscilla.",
+          "holds": "Il calice regge per 10 s. In questo modello, con questo suono, si rompe solo da {{needed}} dB in su.",
+          "breaks": "Dopo {{time}} s il calice si rompe. Il bordo oscillava di {{swing}} mm da un estremo all’altro."
+        }
+      },
+      "model": {
+        "intro": "Il bordo di un calice da vino può oscillare come una molla: dal cerchio all’ovale e all’ovale di traverso. Se un suono centra la sua nota, ogni spinta dell’onda sonora arriva al momento giusto.",
+        "note": "Questa nota dipende da rigidità, densità e forma. Per il calice della pagina sono 647 Hz. Una parete spessa il doppio suona alta il doppio, un’ottava sopra.",
+        "grow": "Così cresce l’oscillazione. Il suono fornisce di continuo energia, il calice ne perde di continuo. Se il suono è fuori nota, si aggiunge un battimento.",
+        "grow_numbers": "Per il calice della pagina il tempo τ è di 1,5 s. Esattamente sulla nota, a quel punto si è raggiunto il 63 % dell’oscillazione massima. Per questo bisogna tenere il suono per alcuni secondi.",
+        "beside": "Fuori dalla nota non resta quasi nulla, perché le spinte arrivano presto al momento sbagliato.",
+        "beside_numbers": "La risonanza è larga solo 0,22 Hz. Con l’1 % di scarto, 6,5 Hz, resta un sessantesimo. Il calice si rompe allora solo con 30 dB in più, che sarebbero 155 dB.",
+        "bend": "L’ovale piega la parete. La sua superficie si allunga, tanto più quanto più spessa è la parete e più stretto il bordo.",
+        "scratch": "Il vetro si rompe al suo graffio peggiore. Alla sua punta si concentra la tensione. Un graffio quattro volte più profondo dimezza quanto regge il bordo.",
+        "scratch_numbers": "Si suppone un graffio di 15 µm. Con questo il bordo regge 97 MPa. La voce di 105 dB lo porta a 10 MPa, con 0,2 mm di oscillazione. L’altoparlante di 125 dB lo rompe dopo 5,4 s, a 1,9 mm.",
+        "real": "Calici diversi reggono in misura molto diversa: alcuni si sono potuti far oscillare di quasi 1 cm, altri si sono rotti già a poco più di 2 mm. Perciò non si può prevedere quale calice si romperà e quando.",
+        "glass_link": "Perché un calice canta, e perché l’acqua ne abbassa il suono:"
+      },
+      "computed": {
+        "loud": "Tutto, tranne il volume, segue da formule. Con quanta forza un suono afferra il calice è invece preso da una misura: ricercatori di Glasgow videro calici sottili andare in frantumi di solito a 125 dB, i più deboli a poco più di 2 mm di oscillazione.",
+        "scale": "La pagina unisce le due cose, per una parete di 1 mm e una qualità di 3000. 20 dB in più vogliono dire dieci volte la pressione sonora e quindi dieci volte l’oscillazione. Una parete spessa la metà oscilla otto volte tanto e subisce quattro volte la tensione.",
+        "doubt": "Quanto sia incerto lo mostra una seconda misura dello stesso gruppo: circa 0,5 mm a circa 120 dB, mentre l’oscillazione cresceva ancora. Questo modello arriva alla fine a 1,1 mm. Corrisponde a 7 dB.",
+        "follow": "Un calice vero diventa più grave quando oscilla forte, secondo le misure di 1 a 2 Hz. È più della larghezza della risonanza. In questa pagina il suono segue la nota; chi restasse fisso sulla nota iniziale farebbe più fatica.",
+        "left_out": "Si suppongono un bordo di 3 cm di raggio, una coppa alta 6,7 cm, un fiato di 10 s e, per il calice comune, un graffio di 15 µm. Sono tralasciati la seconda nota, un po’ diversa, di un calice non del tutto rotondo, i graffi che crescono con l’oscillazione e come dimensioni e altezza del suono cambino la presa del suono sul calice."
+      },
+      "sweet": {
+        "answer": "Sì, ma quasi nessun calice va bene. In questo modello una voce di 105 dB porta un calice comune solo a un decimo di quanto regge. Si suppone qui un graffio di 15 µm. Se la parete è spessa la metà e il graffio sul bordo è profondo 0,1 mm, si rompe dopo 8,4 s. Una sola delle due cose non basta.",
+        "swing": "È come un’altalena: bastano piccole spinte, se ognuna arriva al momento giusto. Qui sono circa 650 al secondo. Quasi altrettanto importante è che il calice risuoni a lungo e ne perda quindi poco.",
+        "record": "Nel 2005 il cantante rock Jamie Vendera ruppe un calice da vino con la sola voce nel programma MythBusters, con 105 dB misurati. Non si sa dove sia stato misurato; la pagina suppone presso il calice. Secondo Scientific American fu la prima prova in video. Provò con dodici calici prima di trovare quello giusto.",
+        "care": "Non lo imiti, per favore: volano schegge e un rumore simile danneggia l’udito. L’istituto statunitense NIDCD indica da 110 a 129 dBA per le sirene e mette in guardia da perdite dell’udito già da 85 dBA, se l’esposizione è lunga o ripetuta."
+      },
+      "symbols": {
+        "f": "nota del calice",
+        "E": "modulo di Young del vetro",
+        "rho": "densità del vetro",
+        "a": "spessore della parete",
+        "R": "raggio del bordo",
+        "H": "altezza della coppa di spessore uniforme",
+        "k": "numero di forma della coppa",
+        "A": "spostamento del bordo dal riposo",
+        "Ainf": "spostamento al quale si stabilizza",
+        "t": "tempo dall’inizio del suono",
+        "tau": "tempo in cui la risonanza cala al 37 %",
+        "Q": "qualità del calice",
+        "df": "distanza del suono dalla nota",
+        "i": "unità immaginaria",
+        "A0": "spostamento al quale si stabilizza proprio sulla nota",
+        "sigma": "tensione sulla superficie della parete",
+        "sigmaB": "tensione alla quale il vetro si rompe",
+        "K": "tenacità a frattura del vetro, 0,75 MPa·√m",
+        "c": "profondità del graffio",
+        "L": "livello sonoro sul calice"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glassbreak": {
+          "note": {
+            "title": "La nota del calice: 650 Hz",
+            "setting": "Il calice della pagina: parete di 1 mm, raggio di 3 cm.",
+            "reads": "La formula dell’oscillazione più grave di una coppa, secondo A. P. French.",
+            "why": "Verifica la nota con quella che il gruppo di Glasgow dà per un calice simile. Non indica l’altezza della coppa, da qui lo 0,4 % di differenza."
+          },
+          "width": {
+            "title": "Quanto è stretta la risonanza",
+            "setting": "Il calice della pagina, il suono viene stonato lentamente.",
+            "reads": "La larghezza della risonanza è la nota divisa per la qualità.",
+            "why": "Verifica con quale scarto resta ancora metà della potenza. Il gruppo dà 0,25 Hz come tipico dei suoi calici."
+          },
+          "ring": {
+            "title": "Quanto a lungo risuona: 1,5 s",
+            "setting": "Il calice della pagina con qualità 3000.",
+            "reads": "Il tempo in cui l’oscillazione cala al 37 %.",
+            "why": "Verifica quanto risuona con la misura. Lì la nota era di circa 630 Hz, da qui la piccola differenza."
+          },
+          "voice": {
+            "title": "La voce: un decimo dell’oscillazione",
+            "setting": "105 dB invece di 125 dB, stesso calice, proprio sulla nota.",
+            "reads": "20 dB in meno sono un decimo della pressione sonora.",
+            "why": "Verifica come l’oscillazione cambia con il volume.",
+            "step": "10 dB in meno sono un decimo della potenza sonora, 20 dB un centesimo. L’oscillazione va con la radice, quindi un decimo: 0,2 mm invece di 2 mm."
+          },
+          "bend": {
+            "title": "Il bordo piegato: 100 MPa",
+            "setting": "Parete di 1 mm, 2 mm di oscillazione da un estremo all’altro.",
+            "reads": "Allungamento per modulo di Young. Lo spostamento dal riposo è la metà, 1 mm.",
+            "why": "Verifica la formula della flessione sulla curva stessa.",
+            "step": "Si calcola la curvatura dell’ovale dove oscilla di più, verso l’esterno e verso l’interno, e la si confronta con quella del cerchio. Per mezzo spessore e per il modulo di Young dà 100,4 MPa. La pagina tralascia i piccoli termini superiori."
+          },
+          "scratch": {
+            "title": "Decide il graffio: 97 MPa",
+            "setting": "Un graffio di 15 µm, 125 dB.",
+            "reads": "La tensione alla quale una fessura sul bordo di una lastra parte.",
+            "why": "Verifica a quale tensione si rompe il calice della pagina.",
+            "step": "La tenacità di 0,75 MPa·√m viene dall’ufficio statunitense delle norme, il fattore 1,122 dalla formula per una breve fessura sul bordo. Insieme danno 97,4 MPa."
+          }
+        }
+      },
+      "symbols": {
+        "glassbreak_f": "nota del calice",
+        "glassbreak_Q": "qualità del calice",
+        "glassbreak_E": "modulo di Young, 60 GPa",
+        "glassbreak_rho": "densità, 2700 kg/m³",
+        "glassbreak_a": "spessore della parete",
+        "glassbreak_R": "raggio del bordo",
+        "glassbreak_H": "altezza della coppa di spessore uniforme",
+        "glassbreak_k": "numero di forma della coppa",
+        "glassbreak_A": "spostamento dal riposo",
+        "glassbreak_width": "larghezza della risonanza",
+        "glassbreak_tau": "tempo in cui la risonanza cala al 37 %",
+        "glassbreak_s": "oscillazione da un estremo all’altro, ai due livelli",
+        "glassbreak_L": "i due livelli sonori",
+        "glassbreak_sigma": "tensione sulla superficie della parete",
+        "glassbreak_sigmaB": "tensione alla quale il vetro si rompe",
+        "glassbreak_K": "tenacità a frattura del vetro",
+        "glassbreak_c": "profondità del graffio"
+      }
+    }
+  }
+}

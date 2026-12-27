@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "dryice": {
+      "view_scene": "Dugattyús edény jéggel, folyadékkal és gázzal, mellette nyomás–hőmérséklet diagram",
+      "view_ladder": "Mekkora nyomástól lehet folyékony a víz és a szén-dioxid",
+      "scene": {
+        "solid": "Jég",
+        "liquid": "Folyadék",
+        "gas": "Gáz"
+      },
+      "ladder": {
+        "water": "Víz",
+        "co2": "Szén-dioxid",
+        "air": "Légnyomás a tengerszinten",
+        "caption": "Sávok: azok a nyomások, amelyeken létezhet folyadék. A légnyomás a víz sávjába esik, de a szén-dioxidé előtt marad."
+      },
+      "at": {
+        "vessel": "Egy edényben szárazjég van: fagyott szén-dioxid, az a gáz, amely az ásványvízben is pezseg. Lassan melegszik, Ön pedig figyeli, mi lesz belőle.",
+        "press": "Egy dugattyú tartja a nyomást. Légköri nyomáson az edény száraz marad: a jégből közvetlenül gáz lesz. Nyomja erősebben, és egyszer csak mégis lesz tócsa.",
+        "model": "Itt minden számított, mért görbékből. Az edényben csak szén-dioxid van, levegő nincs."
+      },
+      "play": {
+        "title": "Melegítse a szárazjeget",
+        "hint": "Hagyja melegedni a jeget légköri nyomáson, majd 10 bar alatt. A diagram pontja mutatja, hol tart.",
+        "caption": "Balra az edény, a rétegek nem méretarányosak: légköri nyomáson a gáznak több százszor több hely kellene. Jobbra az látható, mi a szén-dioxid az egyes nyomásokon és hőmérsékleteken. A kis kör a hármaspont.",
+        "midway": "Átmenet közepe",
+        "in_air": "Levegő: {{bar}} bar",
+        "pressed": "Összenyomva: {{bar}} bar",
+        "pressure": "Nyomás",
+        "pressure_hint": "A teljes nyomás, nem az abroncsnyomásmérő túlnyomása. Tengerszinten a levegő 1,013 bar nyomással nehezedik ránk.",
+        "celsius": "Hőmérséklet",
+        "celsius_hint": "Melegítés közben magától emelkedik, és minden átmenetnél megáll.",
+        "ice": "Szárazjég a helyiségben",
+        "ice_hint": "Mennyi jég válik teljesen gázzá a helyiségben. A fenti edényre nincs hatással.",
+        "room": "A helyiség mérete",
+        "room_hint": "Egy kis fürdőszoba 10 m³, egy 12 m²-es, 2,5 m magas szoba 30 m³. A számítás szellőzés nélküli.",
+        "melts_tile": "Olvadáspont",
+        "boils_tile": "Forráspont",
+        "sublimes_tile": "Gázzá válik",
+        "own_tile": "Gőznyomás ezen a hőmérsékleten",
+        "gas_tile": "A jégből lett gáz 20 °C-on",
+        "gas_note": "a jég helyének {{times}}-szerese",
+        "share_tile": "Arány a helyiség levegőjében, szellőzés nélkül",
+        "status": {
+          "solid_low": "Minden jég. Ezen a nyomáson {{at}} °C-on közvetlenül gázzá válik.",
+          "solid_high": "Minden jég. Ezen a nyomáson {{at}} °C-on olvad meg.",
+          "subliming": "A jég gázzá válik, tócsa nélkül. Amíg van jég, {{at}} °C marad.",
+          "melting": "A jég olvad. Amíg van jég, {{at}} °C marad.",
+          "liquid": "Minden folyékony. Ezen a nyomáson {{at}} °C-on forr.",
+          "boiling": "A folyadék forr. Amíg van belőle, {{at}} °C marad.",
+          "gas_low": "Minden gáz. Ezen a nyomáson semmilyen hőmérsékleten nincs folyadék.",
+          "gas_high": "Minden gáz. Idáig jutva, ezen a nyomáson {{at}} °C-tól folyékony volt."
+        }
+      },
+      "model": {
+        "intro": "A jég felszínéről folyton molekulák válnak le, mások visszarepülnek. Zárt edényben, ahol csak szén-dioxid van, a kettő egy bizonyos nyomáson kiegyenlíti egymást: ez a gőznyomás. Minél melegebb a jég, annál nagyobb. Ha eléri a külső nyomást, a gázt már semmi sem tartja vissza.",
+        "over_ice": "A jég feletti gőznyomás: Span és Wagner mérésekhez illesztett képlete. A hármaspontig érvényes.",
+        "over_liquid": "A folyadék feletti gőznyomás a hármasponttól a kritikus pontig. Ahol eléri a külső nyomást, ott a folyadék forr.",
+        "melting": "Az a nyomás, amelyen a jég adott hőmérsékleten megolvad. Görbéje a diagramon szinte függőleges: a nyomás alig tolja el az olvadáspontot.",
+        "numbers": "A három görbe a hármaspontban találkozik, −56,6 °C-on és 5,18 bar nyomáson. Csak ott létezhet egymás mellett jég, folyadék és gáz. Ennél kisebb nyomáson nincs folyadék. 10 bar alatt a jég −56,5 °C-on olvad és −40,1 °C-on forr.",
+        "room_intro": "Egy kilogramm jégből, amely kétharmad litert sem tölt ki, a szobában mintegy 547 liter gáz lesz: körülbelül 850-szer akkora hely.",
+        "volume": "A gáz helye, ideális gázként számolva 20 °C-on és légköri nyomáson.",
+        "share": "A gáz aránya a helyiség levegőjében, ha egyenletesen eloszlik, nem szellőztetnek, és a réseken annyi távozik, amennyi hozzájön. 1 kg 10 m³-ben 5,3 %-ot, 30 m³-ben 1,8 %-ot ad.",
+        "health": "A német Szövetségi Kockázatértékelő Intézet (BfR) ezt írja: a szén-dioxid körülbelül 5 %-tól kábító hatású, nagyjából 8–10 % felett néhány percen belül halált okozhat. Ezért zárt helyiségben és járműben mindig elegendő szellőzést kér, és olyan tárolót, amely nem légmentes. A gáz nehezebb a levegőnél; a padló közelében az aránya nagyobb az itt számítottnál.",
+        "to_carbondioxide": "Ugyanez a gáz a hőt is visszatartja:"
+      },
+      "computed": {
+        "halving": "A program minden nyomáshoz megkeresi azt a hőmérsékletet, amelyen a gőznyomás eléri. Ehhez 60-szor felezi meg azt a tartományt, amelyben lennie kell.",
+        "solve": "Az olvadáspontot közvetlenül a harmadik képlet adja, a hőmérsékletre megoldva.",
+        "halt": "Minden átmenetnél megáll a hőmérséklet, mert a hő a molekulák szétválasztására megy el. Hogy ez itt meddig tart, azt a szemnek választottuk, nem számoltuk.",
+        "left_out": "Kimaradt: meddig tart ki egy darab szárazjég, és a levegő. Levegőn a szárazjég −78,5 °C alatt is lassan elfogy, mert ott alig repül vissza szén-dioxid; huzatban ezért valamivel hidegebb. A fehér köd nem szén-dioxid, hanem víz."
+      },
+      "sweet": {
+        "own": "A szárazjég gázzá válik, mielőtt elég meleg lenne az olvadáshoz. A jégből molekulák törnek kifelé, saját nyomással, a gőznyomással. −110 °C-on ez 22-szer kisebb a légnyomásnál, −78,5 °C-on ugyanakkora. Ekkor a levegő már nem tartja vissza a gázt. A jég csak 22 fokkal melegebben tudna megolvadni.",
+        "press": "Aki erősebben nyomja, tovább visszatartja a gázt. 5,18 bartól, a légnyomás bő ötszörösétől a jég eléri az olvadáspontját, mielőtt elpárologna. Ekkor van tócsa. Folyékony szén-dioxidot tartalmazó zárt palackban 20 °C-on 57 bar a nyomás.",
+        "water": "A vízjég nem különleges eset, csak más a küszöbe: 6,1 ezred bar, a légnyomásnál 166-szor kisebb. Ennél kisebb nyomáson a vízjég is nedvesség nélkül válik gázzá. Hogy a szárazjég száraz marad, a vízjég pedig nem, az tehát a körülöttünk lévő levegő nyomásán múlik.",
+        "to_pressurecooker": "Hogy a nyomás a forrást is visszatartja, azt a konyhában is használják:",
+        "to_melting": "Hogy mit tesznek a részecskék olvadáskor, azt ez mutatja:"
+      },
+      "symbols": {
+        "ps": "gőznyomás a jég felett",
+        "T": "az abszolút nulla foktól mért hőmérséklet",
+        "pt": "nyomás a hármaspontban, 5,18 bar",
+        "Tt": "hőmérséklet a hármaspontban, 216,592 K",
+        "theta": "távolság a hármasponttól, arányként",
+        "ai": "illesztett számok, három pár",
+        "pv": "gőznyomás a folyadék felett",
+        "pc": "nyomás a kritikus pontban, 73,8 bar; felette már nincs forrás",
+        "Tc": "hőmérséklet a kritikus pontban, 304,1282 K",
+        "vartheta": "távolság a kritikus ponttól, arányként",
+        "bi": "illesztett számok, négy pár",
+        "pm": "az a nyomás, amelyen a jég olvad",
+        "x": "távolság a hármaspont felett, arányként",
+        "ci": "illesztett számok, 1955,539 és 2055,4593",
+        "V": "a gáz helye",
+        "m": "a jég tömege",
+        "R": "gázállandó",
+        "Tr": "a helyiség hőmérséklete, 293,15 K",
+        "M": "egy mol szén-dioxid tömege, 0,0440098 kg",
+        "p0": "légnyomás",
+        "c": "arány a helyiség levegőjében",
+        "Vr": "a helyiség mérete",
+        "Tm": "olvadáspont",
+        "p": "a jégre ható nyomás"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dryice_ps": "gőznyomás a jég felett",
+        "dryice_T": "az abszolút nulla foktól mért hőmérséklet",
+        "dryice_pt": "nyomás a hármaspontban, 5,18 bar",
+        "dryice_pv": "gőznyomás a folyadék felett",
+        "dryice_V": "a gáz helye",
+        "dryice_m": "a jég tömege",
+        "dryice_c": "arány a helyiség levegőjében",
+        "dryice_Vr": "a helyiség mérete",
+        "dryice_v": "egy kilogramm gáz helye",
+        "dryice_ABC": "a NIST illesztett számai"
+      },
+      "cases": {
+        "dryice": {
+          "normal": {
+            "title": "Hol válik gázzá légköri nyomáson",
+            "setting": "A jég légköri nyomáson, 1,01325 bar.",
+            "reads": "Bedford és mások 194,6857 K-t adnak meg, 0,003 K pontossággal: −78,46 °C.",
+            "why": "A jég feletti görbét ott ellenőrzi, ahol a szárazjeget ismerjük. A mérés saját bizonytalansága megengedett."
+          },
+          "triple": {
+            "title": "A legkisebb nyomás, amelynél van tócsa",
+            "setting": "A jég 5,185 bar alatt.",
+            "reads": "A NIST Angus és mások nyomán 5,185 bart ad meg a hármaspontra.",
+            "why": "A küszöböt egy régebbi, 1976-os meghatározással veti össze. 0,2 % megengedett."
+          },
+          "own": {
+            "title": "A hideg jég gőznyomása",
+            "setting": "A jég 180 K-en, azaz −93,15 °C-on.",
+            "reads": "Egy egyszerűbb képlet, amelyet a NIST Giauque és Egan 1937-es méréseihez illesztett, 0,274 bart ad.",
+            "why": "A görbét jóval a légnyomás alatt, más mérésekkel veti össze. 1 % megengedett."
+          },
+          "bottle": {
+            "title": "Hol forr 60 atmoszféra alatt",
+            "setting": "60,795 bar és 22 °C: épp még folyékony.",
+            "reads": "A CRC Handbook táblázata 60 atmoszférára 22,4 °C-ot ad.",
+            "why": "A folyadék feletti görbét a felső végén ellenőrzi. Egy ezred, 0,3 K megengedett."
+          },
+          "volume": {
+            "title": "Egy kilogrammból lett gáz",
+            "setting": "1 kg jég 20 °C-on, légköri nyomáson teljesen gázzá válik.",
+            "reads": "A NIST táblázataiban egy kilogramm 0,54367 m³-t, azaz 543,67 L-t foglal el.",
+            "why": "Az ideális gázzal végzett számítást ellenőrzi. A valódi gáz 0,5 %-kal sűrűbb; 1 % megengedett."
+          },
+          "room": {
+            "title": "A kis fürdőszoba",
+            "setting": "1 kg jég gázzá válik egy 10 m³-es, nem szellőztetett helyiségben.",
+            "reads": "Minél kisebb és kevésbé szellőző a helyiség, annál jobban nő az arány, írja a BfR. A képlet 5,3 %-ot ad.",
+            "why": "Azt ellenőrzi, hogy az arány sosem lépi túl az egészet, és kevés gáznál a térfogatok egyszerű arányát követi.",
+            "step": "Ha egy kevés dV gáz jön hozzá, ugyanannyi kevert levegő távozik. Az arány dc = (1 − c)·dV/V_r értékkel nő. Nullától összegezve c = 1 − e^(−V/V_r)."
+          }
+        }
+      }
+    }
+  }
+}

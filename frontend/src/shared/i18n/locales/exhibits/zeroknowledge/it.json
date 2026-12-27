@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "zeroknowledge": {
+      "at": {
+        "game": "Una carta è colorata con tre colori in modo che due vicini non siano mai uguali. Chi le sta di fronte afferma di conoscere una colorazione simile, ma non vuole mostrarla: ogni Paese è coperto. Lei nomina un confine e i suoi due Paesi vengono scoperti. Se i colori sono uguali, era un bluff.",
+        "try": "Poi tutto viene ricoperto e i tre colori vengono scambiati tra loro a caso. Quindi Lei chiede di nuovo. Lasci rispondere prima chi conosce la colorazione, poi chi bluffa."
+      },
+      "view_map": "Carta con Paesi coperti: al confine richiesto due sono scoperti",
+      "view_notes": "I Suoi appunti sulla carta: quali colori ha mostrato finora ogni Paese",
+      "view_chart": "Grafico: la probabilità che un bluff regga tanti turni",
+      "view_tapes": "Due filmati di otto turni: sempre due colori diversi a un confine",
+      "chart": {
+        "axis": "Turni",
+        "map": "su questa carta",
+        "half": "se una domanda su due scopre il bluff",
+        "enough": "ancora l’1 %",
+        "now": "fin qui"
+      },
+      "play": {
+        "title": "Chieda di un confine",
+        "hint": "Tocchi un confine o lasci chiedere al caso. Cerchio, quadrato e triangolo indicano sempre gli stessi tre colori.",
+        "ask": "Confine a caso",
+        "series": "+{{rounds}} turni",
+        "caption": "Grigio con punto interrogativo: coperto. Linea spessa: il confine richiesto, rosso se i due colori sono uguali. Le aree vuote sono laghi.",
+        "notes_caption": "I Suoi appunti: quante volte ogni Paese ha mostrato ciascun colore. Poiché i colori vengono scambiati ogni volta, col tempo ogni Paese li mostra tutti e tre, e questo non dice nulla.",
+        "notes_caption_known": "I Suoi appunti: senza scambio ogni colore visto vale anche nel turno dopo. Pezzo per pezzo appare la colorazione.",
+        "chart_caption": "Quanto è probabile che un bluff con un solo confine sbagliato resti nascosto per tanti turni.",
+        "prover": "Chi Le sta di fronte",
+        "provers": {
+          "knows": "Conosce una colorazione",
+          "cheats": "Bluffa"
+        },
+        "map": "Carta",
+        "map_borders": "{{borders}} confini",
+        "shuffle": "Scambiare i colori prima di ogni turno",
+        "shuffle_hint": "Senza scambio la prova rivela a poco a poco tutto il segreto.",
+        "shuffle_cheat": "Chi bluffa scambia sempre: altrimenti i colori di un Paese col tempo si contraddirebbero.",
+        "peek": "Guardare sotto tutte le coperture",
+        "peek_hint": "Solo per capire: nella prova vera non lo vedrà mai. In un bluff il confine sbagliato è rosso.",
+        "rounds_tile": "Turni giocati",
+        "cheat_tile": "Probabilità che un bluff arrivi fin qui",
+        "half_tile": "Lo stesso se una domanda su due colpisce",
+        "needed_tile": "Turni per scendere all’1 % al massimo",
+        "status": {
+          "start": "È ancora tutto coperto. Di quale confine chiede?",
+          "running": "Si scoprono confini a caso …",
+          "passed": "Turno {{round}} superato: due colori diversi. Con domande a caso un bluff arriverebbe fin qui con una probabilità del {{percent}} %.",
+          "passed_tiny": "Turno {{round}} superato: due colori diversi. Con domande a caso un bluff arriverebbe fin qui con una probabilità inferiore allo 0,01 %.",
+          "caught": "Turno {{round}}: due volte lo stesso colore. Il bluff è scoperto.",
+          "known_some": "Ma conosce già il colore di {{known}} dei {{countries}} Paesi.",
+          "known_all": "Ma ora conosce i colori di tutti i {{countries}} Paesi: il segreto è rivelato."
+        }
+      },
+      "model": {
+        "intro": "Una carta ha m confini. Si vuole dimostrare una sola frase: «Conosco una colorazione con tre colori in cui due vicini non sono mai uguali». La colorazione stessa deve restare segreta.",
+        "honest": "Chi conosce una colorazione supera ogni turno: a ogni confine ci sono due colori diversi, anche dopo lo scambio. Chi non ne conosce ha almeno un confine con due colori uguali e può solo sperare che Lei non chieda proprio di quello.",
+        "one": "È la probabilità che un bluff superi un turno se un solo confine è sbagliato e Lei chiede a caso. Con 20 confini è del 95 %.",
+        "many": "A ogni turno la probabilità si riduce dello stesso fattore. Dopo 20 turni, con 20 confini, è ancora del 35,8 %. Nessuno può ancora essere sicuro.",
+        "enough": "Servono tanti turni perché la probabilità di un bluff sia al massimo dell’1 %: 44 con 10 confini, 90 con 20 e 136 con 30. Dopo 270 turni, con 20 confini, è sotto un milionesimo.",
+        "meaning": "Il numero dice quanto spesso un bluff arriverebbe fin lì. Non dice quanto è probabile che chi Le sta di fronte bluffi. Un bluff non è mai del tutto escluso.",
+        "cave": "Si va più in fretta se una domanda su due scopre un bluff. L’esempio noto è una grotta ad anello con una porta che si apre solo con una parola magica: qualcuno entra da sinistra o da destra, e solo allora Lei grida da che parte deve uscire. Senza la parola riesce solo una volta su due.",
+        "half": "Nella grotta ogni turno dimezza la probabilità. Dopo 20 turni resta circa una su un milione.",
+        "caps": "Tutto dipende dalle coperture: Lei non deve guardare sotto, e chi Le sta di fronte non deve più cambiare nulla dopo la domanda. Tra computer le sostituisce un messaggio cifrato che si può aprire più tardi, ma non più cambiare. La prova è allora sicura quanto quella cifratura.",
+        "history": "L’idea di queste prove che non rivelano nulla è di Shafi Goldwasser, Silvio Micali e Charles Rackoff (1985). Oded Goldreich, Silvio Micali e Avi Wigderson trovarono la prova con i tre colori. Arriva lontano: un’intera classe di problemi la cui soluzione si verifica in fretta si può tradurre in una colorazione simile, purché esista una cifratura sicura.",
+        "use": "Con metodi affini si può dimostrare a un sito web di avere più di 18 anni senza dire il nome o il Paese d’origine: si dimostra solo di possedere un passaporto con firma valida e quell’età.",
+        "more": "Altro sulle carte e sui segreti condivisi:"
+      },
+      "computed": {
+        "maps": "Le tre carte sono state disegnate per questa pagina: 7, 12 e 17 Paesi con 10, 20 e 30 confini. Il browser cerca una colorazione Paese per Paese e ritira un colore quando non può proseguire.",
+        "rounds": "A ogni turno un generatore casuale sceglie uno dei sei modi di scambiare tre colori tra loro e, se si vuole, il confine. Dopo 400 turni si finisce.",
+        "cheat": "Il bluff qui è il migliore possibile: un solo confine è sbagliato, ed è sorteggiato di nuovo a ogni turno. Un bluff peggiore si scopre prima.",
+        "left_out": "Carte così piccole le colora chiunque; qui il segreto è solo un gioco. La prova diventa utile per problemi la cui soluzione nemmeno un computer trova in tempi ragionevoli."
+      },
+      "sweet": {
+        "films": "Che cosa ha visto davvero dopo molti turni? Ecco due filmati. Uno mostra otto turni con qualcuno che conosce la colorazione. L’altro è inventato: sorteggiato senza alcuna carta. Qual è quello vero?",
+        "film_a": "Filmato A",
+        "film_b": "Filmato B",
+        "caption": "Sopra ogni coppia c’è il numero del confine richiesto, sotto i due colori.",
+        "which": "Quello vero è il filmato A, ma non si vede. Grazie allo scambio ogni confine mostra con la stessa frequenza ciascuna delle sei coppie di colori possibili, sia che qualcuno conosca una colorazione sia che tiri solo i dadi.",
+        "pairs": "Il primo colore è uno di tre, il secondo uno dei due rimasti. Ogni coppia compare quindi in un sesto dei turni.",
+        "live": "Ciò che avrebbe potuto sorteggiare da sé non Le rivela nulla di nuovo. L’ha convinta solo l’aver chiesto Lei, e solo quando tutto era già coperto. Per questo il filmato non convince nessun altro: le domande potrebbero essere concordate.",
+        "answer": "Si può dunque dimostrare un segreto senza rivelarlo? Sì, salvo un resto di dubbio che Lei riduce a ogni turno. Si rivela soltanto che chi Le sta di fronte conosce la colorazione."
+      },
+      "symbols": {
+        "m": "numero di confini della carta",
+        "n": "numero di turni",
+        "N": "turni necessari, numero intero",
+        "p1": "probabilità che un bluff superi un turno",
+        "pn": "probabilità che un bluff superi n turni",
+        "hn": "la stessa probabilità se una domanda su due colpisce",
+        "ln": "logaritmo naturale",
+        "w": "quota dei turni con una data coppia di colori"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zeroknowledge_m": "numero di confini della carta",
+        "zeroknowledge_n": "numero di turni",
+        "zeroknowledge_N": "turni necessari, numero intero",
+        "zeroknowledge_p": "probabilità che un bluff superi tanti turni",
+        "zeroknowledge_R": "turni superati"
+      },
+      "cases": {
+        "zeroknowledge": {
+          "one": {
+            "title": "Un turno",
+            "setting": "Carta con 20 confini, 1 turno con qualcuno che conosce una colorazione.",
+            "reads": "Appunti della Cornell University (2011): a ogni turno un bluff passa con probabilità 1 − 1/m. Con 20 confini è il 95 %.",
+            "why": "Verifica l’elemento di base da cui seguono tutti gli altri numeri."
+          },
+          "two": {
+            "title": "Fortuna due volte",
+            "setting": "Carta con 30 confini, 2 turni con qualcuno che conosce una colorazione.",
+            "reads": "Matthew Green (2014): il bluff riesce due volte di fila con probabilità (E − 1)/E · (E − 1)/E. Con 30 confini invece di 1000 è il 93,4 %.",
+            "why": "Verifica che le probabilità dei turni si moltiplichino."
+          },
+          "many": {
+            "title": "Cinque volte più turni che confini",
+            "setting": "Carta con 10 confini, 50 turni con qualcuno che conosce una colorazione.",
+            "reads": "Appunti della Cornell University (2011): (1 − 1/m) elevato al numero di turni. Con 0,9 alla 50 resta lo 0,515 %.",
+            "why": "Verifica la curva dove è già quasi a terra."
+          },
+          "half": {
+            "title": "Venti volte nella grotta",
+            "setting": "Carta con 20 confini, 20 turni con qualcuno che conosce una colorazione.",
+            "reads": "Wikipedia: chi passa solo una volta su due ci riesce venti volte di fila con probabilità 1 su 2²⁰, circa una su un milione.",
+            "why": "Verifica la curva tratteggiata e la sua casella."
+          },
+          "honest": {
+            "title": "Chi sa passa sempre",
+            "setting": "Carta con 30 confini, 400 turni con qualcuno che conosce una colorazione.",
+            "reads": "Wikipedia: se l’affermazione è vera, un verificatore onesto sarà convinto da un dimostratore onesto. Tutti i 400 turni devono quindi essere superati.",
+            "why": "Verifica la colorazione e lo scambio: un solo errore fermerebbe prima la prova."
+          },
+          "enough": {
+            "title": "Quando basta?",
+            "setting": "Carta con 20 confini, 90 turni con qualcuno che conosce una colorazione.",
+            "reads": "A mano: con una probabilità di 0,95 per turno si scende per la prima volta all’1 % al massimo dopo 90 turni.",
+            "why": "Verifica la linea verticale tratteggiata del grafico.",
+            "step": "Si cerca il più piccolo intero n con 0,95ⁿ ≤ 0,01. Con i logaritmi: n ≥ ln 100 / −ln 0,95 = 4,6052 / 0,051293 = 89,78, cioè 90 turni."
+          }
+        }
+      }
+    }
+  }
+}

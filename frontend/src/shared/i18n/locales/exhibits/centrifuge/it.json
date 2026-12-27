@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "centrifuge": {
+      "at": {
+        "blood": "Se si lascia riposare una provetta di sangue che non può coagulare, i globuli rossi scendono lentamente. In alto resta un liquido giallognolo, il plasma. In laboratorio nessuno vuole aspettare tanto. Lì la provetta va in una centrifuga.",
+        "you": "Qui ci sono due provette uguali: una sta nel portaprovette, l’altra gira. Lasci scorrere il tempo e le confronti. Poi cambi la velocità."
+      },
+      "view_scene": "Sopra, la centrifuga di lato con le provette inclinate verso l’esterno; sotto, la provetta del portaprovette accanto a quella della centrifuga",
+      "view_clear": "Due curve: quanto plasma è limpido dopo quanto tempo, nella centrifuga e molto più tardi nel portaprovette",
+      "view_half": "Due rette che scendono: quanto impiega metà del plasma secondo l’attrazione, per grumi e per cellule singole",
+      "units": {
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "day": "giorno",
+        "days": "giorni",
+        "rpm": "giri/min"
+      },
+      "scene": {
+        "clear": "{{p}} % limpido",
+        "rack": "nel portaprovette",
+        "spun": "nella centrifuga",
+        "speed": "{{rpm}} giri/min · {{rcf}} g",
+        "since": "dal mescolamento"
+      },
+      "chart": {
+        "clear": "Plasma limpido, %",
+        "time": "Tempo dal mescolamento",
+        "rack": "nel portaprovette",
+        "spun": "nella centrifuga",
+        "caption": "Quanta parte del plasma è limpida sopra le cellule se la velocità attuale vale dall’inizio. Ogni segno sull’asse del tempo è un multiplo del precedente. I punti sono le due provette in questo momento."
+      },
+      "play": {
+        "title": "Due provette di sangue",
+        "hint": "Lasci scorrere il tempo o salti avanti di dieci minuti. Poi confronti con un giorno.",
+        "ten_minutes": "+10 min",
+        "one_day": "+1 giorno",
+        "caption": "Il tempo scorre 20 volte più veloce che nella realtà. La provetta a destra è disegnata in piedi per il confronto; sopra sta come gira. La riga chiara tra plasma e cellule indica i globuli bianchi e le piastrine. È solo disegnata, non calcolata.",
+        "rpm": "Velocità di rotazione",
+        "rpm_hint": "Giri al minuto. A velocità doppia l’attrazione è quattro volte più forte. A 0 la centrifuga è ferma ed entrambe le provette sentono solo la Terra.",
+        "radius_cm": "Distanza dall’asse",
+        "radius_cm_hint": "Dall’asse alla metà della provetta inclinata verso l’esterno. A distanza doppia l’attrazione è doppia.",
+        "cells": "Cellule attaccate insieme",
+        "cells_hint": "Nel plasma i globuli rossi si attaccano tra loro. Nel sangue a riposo una misura ha indicato grumi di almeno 15 cellule circa. Quante restino insieme nella centrifuga è qui un’ipotesi. Con 1 ogni cellula scende da sola. Un cambiamento rimescola.",
+        "haematocrit_pct": "Quota di cellule nel sangue",
+        "haematocrit_pct_hint": "L’ematocrito: quanta parte del sangue è fatta di globuli rossi. Più ce ne sono, più si frenano a vicenda. Un cambiamento rimescola.",
+        "rcf": "Attrazione verso l’esterno",
+        "crowd": "Velocità delle cellule all’inizio",
+        "alone": "Velocità che avrebbe un grumo da solo",
+        "clear": "Plasma limpido nella centrifuga",
+        "half": "Metà plasma limpida, centrifuga",
+        "rack_half": "Metà plasma limpida, portaprovette",
+        "same": "Il portaprovette sarebbe a questo punto dopo",
+        "status": {
+          "mixed": "Le due provette sono appena state mescolate.",
+          "standing": "La centrifuga è ferma. Entrambe le provette sentono ora solo la gravità della Terra. Nella centrifuga è limpido il {{spun}} % del plasma, nel portaprovette il {{rack}} %.",
+          "spinning": "Nella centrifuga è limpido il {{spun}} % del plasma, nel portaprovette il {{rack}} %.",
+          "separated": "Nella centrifuga il sangue è in gran parte separato: è limpido il {{spun}} % del plasma. Nel portaprovette è il {{rack}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Una centrifuga non fa nulla di nuovo. Rende tutto più pesante, e ciò che è più denso viene tirato più forte verso l’esterno. I globuli rossi sono solo il 5 % circa più densi del plasma. Perciò sulla Terra scendono appena. A 3000 giri al minuto l’attrazione è 1409 volte più forte, ed essi scendono 1409 volte più veloci.",
+        "why": "Così le cellule si raccolgono all’esterno, sul fondo della provetta, e il plasma resta all’interno, cioè in alto. In mezzo c’è un sottile strato chiaro di globuli bianchi e piastrine.",
+        "caption": "Quanto tempo ci vuole nel modello perché metà del plasma sia limpida, con il 45 % di cellule. I punti: a sinistra nel portaprovette, a destra nella centrifuga a 3000 giri/min. Entrambi gli assi vanno per multipli.",
+        "exchange": "Nel modello conta una cosa sola: attrazione per tempo. Dieci minuti in questa centrifuga valgono quanto 9,8 giorni nel portaprovette. Metà del plasma è limpida dopo un minuto e mezzo invece che dopo 35 ore, se le cellule sono attaccate a 15 a 15. Se ogni cellula scende da sola, sono 9,2 minuti invece di 9 giorni.",
+        "speed": "Per questo le istruzioni di laboratorio danno spesso l’attrazione in g e non la velocità di rotazione. La stessa velocità tira più forte in una centrifuga più grande."
+      },
+      "half": {
+        "title": "Tempo finché metà del plasma è limpida",
+        "axis": "Attrazione; 1 è quella della Terra",
+        "lone": "cellule singole",
+        "clumps": "grumi di 15 cellule"
+      },
+      "model": {
+        "circle": "Ciò che gira in cerchio vorrebbe andare dritto. Dentro la provetta questo si sente come un’attrazione verso l’esterno. Cresce con la distanza dall’asse e con il quadrato della velocità di rotazione.",
+        "pull": "L’attrazione verso l’esterno, confrontata con quella della Terra. Si chiama anche forza centrifuga relativa.",
+        "both": "Con 3000 giri al minuto a 14 cm si arriva a 1409 g. Intanto la Terra continua a tirare verso il basso. La provetta è appesa libera e si mette nella direzione in cui le due tirano insieme. Qui è quasi orizzontale.",
+        "cell": "Su una cellula nel plasma agiscono due forze. Quanto pesa in più dello stesso volume di plasma la tira giù. Il liquido viscoso la frena. Quasi subito scende a velocità costante.",
+        "stokes": "Così veloce scende una sfera secondo la legge di Stokes. Nel portaprovette a è uguale a g, nella centrifuga è più grande in proporzione. Il globulo rosso è piatto; f ne tiene conto.",
+        "clump": "Una cellula sola scende di 0,46 µm al secondo nel portaprovette. Per una provetta di 80 mm le servirebbero due giorni. Un grumo di 15 cellule scende circa 6 volte più veloce, perché con la grandezza il peso cresce più in fretta del freno.",
+        "crowd": "Ma nel sangue le cellule non scendono da sole. Dove vogliono scendere, il plasma deve salire in mezzo a loro. Questo le frena tutte.",
+        "slowed": "L’affollamento secondo Richardson e Zaki. Con il 45 % di cellule scendono circa 16 volte più lentamente di una sola.",
+        "measured": "I numeri per la cellula e il plasma sono di Zhbanov e Yang. Hanno anche misurato: in acqua salata, dove nulla si attacca, il confine è sceso di 0,06 µm al secondo; la formula dà 0,057. Un altro lavoro, sul sangue nella centrifuga, conta con cellule che scendono 7 volte più veloci di una sola qui, e così si accorda con gli esperimenti. È vicino ai grumi di 15.",
+        "rack_test": "La velocità con cui il sangue scende nel portaprovette è già un esame, la velocità di eritrosedimentazione. In un’infiammazione le cellule si attaccano di più, e va più in fretta. Ma possono esserci anche altre cause. In un vero portaprovette i grumi continuano a crescere, e il sangue si assesta piuttosto come un gel lasco. Le ore nel portaprovette sono quindi qui quelle del modello; il sangue vero può scendere molto più in fretta.",
+        "to_spindryer": "La stessa forza spreme l’acqua dal bucato:",
+        "to_oxygen": "A che cosa servono i globuli rossi:"
+      },
+      "symbols": {
+        "RCF": "attrazione verso l’esterno come multiplo di quella della Terra",
+        "omega": "velocità angolare, 2π per i giri al secondo",
+        "r": "distanza della metà della provetta dall’asse",
+        "g": "gravità della Terra, 9,81",
+        "v": "velocità di una cellula o di un grumo da soli",
+        "rhoc": "densità dei globuli rossi, 1095",
+        "rhop": "densità del plasma, 1045",
+        "a": "accelerazione lungo la provetta, g · √(1 + RCF²)",
+        "R": "raggio di una sfera con il volume della cellula, 2,78 µm, o del grumo",
+        "eta": "viscosità del plasma a 24 °C, 0,00165",
+        "f": "correzione per la forma piatta, 1,111",
+        "w": "velocità nell’affollamento",
+        "phi": "quota di volume fatta di cellule in quel punto",
+        "n": "esponente misurato, 4,65",
+        "u": "velocità con cui sale dal fondo uno strato con la quota φ",
+        "t": "momento in cui il confine del plasma incontra questo strato",
+        "phi0": "quota di cellule al mescolamento",
+        "H": "altezza del sangue, 80 mm",
+        "h": "altezza del confine sopra il fondo"
+      },
+      "computed": {
+        "pile": "All’inizio il confine tra plasma e cellule scende a velocità costante. Intanto le cellule si ammassano in basso e il mucchio cresce verso l’alto. Quando incontra il confine, si va avanti solo lentamente: più le cellule sono vicine, più il plasma fatica a uscire.",
+        "edge": "Secondo la teoria di Kynch ogni strato con quota fissa φ sale a velocità fissa. La pagina cerca lo strato che il confine incontra proprio al tempo t; questo dà la sua altezza h.",
+        "path": "Tutto dipende solo dal cammino v · t che un grumo avrebbe percorso da solo. Perciò la pagina segue per ogni provetta solo questo cammino, anche se Lei cambia la velocità strada facendo.",
+        "recipe": "Un confronto con la pratica: un’istruzione di laboratorio per ottenere plasma chiede 10 minuti da 1000 a 2000 g. Nel modello è allora limpido dal 78 all’84 % del plasma se le cellule sono attaccate a 15 a 15, e dal 39 al 63 % se ognuna scende da sola.",
+        "left_out": "Non è nel modello: che a 14 cm di distanza l’attrazione è del 29 % più debole in cima al sangue e del 29 % più forte sul fondo che a metà; l’avvio e la frenata; i grumi che crescono o si sciolgono; la parete della provetta. La legge dell’affollamento vale per sfere dure. I globuli rossi sono molli e si lasciano stringere di più. Una vera centrifuga spreme quindi probabilmente l’ultimo resto di plasma più in fretta del modello."
+      }
+    },
+    "checks": {
+      "cases": {
+        "centrifuge": {
+          "rcf": {
+            "title": "3000 giri tirano con 1409 g",
+            "setting": "A 14 cm dall’asse, 3000 giri/min.",
+            "reads": "La regola pratica per l’attrazione, con la distanza in millimetri.",
+            "why": "Verifica l’attrazione verso l’esterno. La regola pratica è arrotondata."
+          },
+          "lone": {
+            "title": "Una cellula sola: 0,459 µm/s",
+            "setting": "Centrifuga ferma, ogni cellula da sola.",
+            "reads": "Una sfera con il volume di un globulo rosso, con la correzione per la forma piatta.",
+            "why": "Verifica densità, viscosità e grandezza con la tabella della fonte."
+          },
+          "crowd": {
+            "title": "40 volte più lente nell’affollamento",
+            "setting": "55 % di cellule.",
+            "reads": "Quanto più veloce scenderebbe una cellula da sola.",
+            "why": "Verifica la legge dell’affollamento. La fonte arrotonda 41 a 40."
+          },
+          "clump": {
+            "title": "15 cellule scendono 6,1 volte più veloci",
+            "setting": "Grumi di 15 cellule.",
+            "reads": "Un grumo rispetto a una cellula sola.",
+            "why": "Verifica quanto conta la grandezza. La fonte va all’inverso, dal rapporto 6,1 a circa 15 cellule."
+          },
+          "volume": {
+            "title": "Nessuna cellula va persa",
+            "setting": "Dopo 10 minuti a 3000 giri/min.",
+            "reads": "Tutte le cellule dal fondo al confine, come altezza senza plasma in mezzo.",
+            "why": "Verifica gli strati nella provetta: insieme devono contenere tante cellule quante al mescolamento.",
+            "step": "La quota di cellule è sommata lungo l’altezza. Nulla entra e nulla esce, quindi resta il 45 % di 80 mm."
+          },
+          "minutes": {
+            "title": "10 minuti sono 9,8 giorni",
+            "setting": "3000 giri/min, 14 cm.",
+            "reads": "Quanto impiega il portaprovette per lo stesso risultato.",
+            "why": "Verifica che conta solo attrazione per tempo.",
+            "step": "La velocità cresce nella stessa misura dell’attrazione. Quella della Terra e quella verso l’esterno sono ad angolo retto, da qui la radice."
+          }
+        }
+      },
+      "symbols": {
+        "centrifuge_rcf": "attrazione verso l’esterno come multiplo di quella della Terra",
+        "centrifuge_r": "distanza dall’asse",
+        "centrifuge_Nr": "giri al minuto",
+        "centrifuge_v": "velocità di una cellula sola",
+        "centrifuge_rhoc": "densità dei globuli rossi, 1095",
+        "centrifuge_rhop": "densità del plasma, 1045",
+        "centrifuge_g": "gravità della Terra, 9,81",
+        "centrifuge_R": "raggio di una sfera con il volume della cellula",
+        "centrifuge_eta": "viscosità del plasma, 0,00165",
+        "centrifuge_f": "correzione per la forma piatta, 1,111",
+        "centrifuge_w": "velocità nell’affollamento",
+        "centrifuge_phi": "quota di volume fatta di cellule",
+        "centrifuge_vN": "velocità del grumo",
+        "centrifuge_v1": "velocità di una cellula",
+        "centrifuge_N": "cellule nel grumo",
+        "centrifuge_x": "altezza sopra il fondo",
+        "centrifuge_h": "altezza del confine del plasma",
+        "centrifuge_phi0": "quota di cellule al mescolamento",
+        "centrifuge_H": "altezza del sangue",
+        "centrifuge_t1": "tempo nel portaprovette",
+        "centrifuge_t": "tempo nella centrifuga"
+      }
+    }
+  }
+}

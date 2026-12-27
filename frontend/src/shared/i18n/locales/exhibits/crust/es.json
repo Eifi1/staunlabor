@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "crust": {
+      "at": {
+        "dough": "La misma masa, calentada de dos maneras: en el horno se convierte en un pan de corteza dorada; en agua hirviendo, en una bola pálida. También el pan ha quedado claro por dentro.",
+        "page": "Corte el pan con la imaginación y observe cómo se calienta, se seca y se dora desde la superficie. Después meta la misma masa en agua."
+      },
+      "view_oven": "Corte de medio pan en el horno: arriba, la temperatura desde la superficie hasta el centro; abajo, el color de la masa",
+      "view_pot": "Corte de la misma masa en agua hirviendo: arriba, la temperatura desde la superficie hasta el centro; abajo, el color",
+      "view_pace": "Gráfico: cuántas veces más rápido que a 100 °C se dora una corteza según la temperatura; la curva sube cada vez más",
+      "play": {
+        "title": "Hornear o hervir",
+        "hint": "Empiece en el horno y fíjese en la línea de 100 °C. Luego cambie al agua.",
+        "way": "¿Dónde va la masa?",
+        "ways": {
+          "oven": "Al horno",
+          "pot": "A agua hirviendo"
+        },
+        "oven_c": "Temperatura del horno",
+        "minutes": "Tiempo",
+        "water": "Agua por 100 g de materia seca",
+        "water_hint": "58 g tenía la masa de pan de molde cuyos valores se usan aquí; cuenta también la humedad que ya trae la harina. 10 g es casi pan tostado.",
+        "caption": "A la izquierda, la superficie; a la derecha, el centro del pan. Gotas azules: ahí la masa sigue húmeda. Cuánto se dora está calculado; los tonos se han elegido libremente.",
+        "status": {
+          "oven_ready": "La masa está a 24 °C y entra {{minutes}} min en el horno a {{oven}} °C. ¿Dónde se dorará?",
+          "oven_wet": "La superficie sigue húmeda y por eso está a 100 °C como mucho. Primero tiene que evaporarse el agua que hay allí.",
+          "oven_crust": "Por fuera, la masa está seca y pasa de 100 °C: ahí se dora. Por dentro, el agua la mantiene a 100 °C como mucho.",
+          "oven_through": "La masa está seca del todo. Ahora hasta el centro pasa de 100 °C.",
+          "oven_done": "Tras {{minutes}} min: la superficie está a {{surface}} °C y dorada al {{brown}} %; {{dry}} mm están secos. El centro está a {{middle}} °C.",
+          "pot_ready": "La masa está a 24 °C y entra {{minutes}} min en agua hirviendo. ¿Se dorará?",
+          "pot_running": "El agua está a 100 °C. La masa no puede calentarse más en ella, ni tampoco se seca.",
+          "pot_done": "Tras {{minutes}} min: la superficie está a {{surface}} °C y húmeda. Según la fórmula estaría dorada al {{brown}} %; para masa húmeda no está medido. El centro está a {{middle}} °C."
+        },
+        "tiles": {
+          "surface": "Superficie",
+          "brown": "Superficie dorada",
+          "dry": "Capa seca",
+          "times": "Ritmo de dorado frente a 100 °C",
+          "middle": "Centro"
+        }
+      },
+      "scene": {
+        "axis_y": "Temperatura en °C",
+        "axis_x": "Profundidad bajo la superficie en mm",
+        "oven": "Horno: {{celsius}} °C",
+        "boils": "El agua hierve: 100 °C",
+        "pot": "Agua hirviendo: 100 °C",
+        "dry": "Seco: {{depth}} mm",
+        "wet": "húmedo"
+      },
+      "pace": {
+        "axis_y": "Veces el ritmo de 100 °C",
+        "axis_x": "Temperatura en °C",
+        "wet": "masa húmeda",
+        "dry": "corteza seca",
+        "caption": "Con qué rapidez se dora la corteza de pan molida. Se midió de 140 a 250 °C; por debajo, la curva solo continúa con la misma fórmula."
+      },
+      "model": {
+        "intro": "Tres cosas se encadenan: entra calor, se evapora agua, y lo que está seco y caliente se dora.",
+        "heat": "El horno calienta la superficie con aire caliente y con radiación. Cuanto más caliente está ya, menos calor entra.",
+        "front": "Donde la masa llega a 100 °C, su agua se evapora. Esa frontera avanza hacia dentro: más deprisa cuanto más calor le llega y no sigue hacia el interior, y más despacio cuanto más húmeda es la masa.",
+        "water": "El agua frena la temperatura, porque evaporarla cuesta mucho calor: 2330 J por gramo, siete veces los 318 J que la llevan de 24 a 100 °C. Mientras un punto está húmedo, allí el calor se va en vapor y no lo calienta más.",
+        "pot": "En agua hirviendo el calor llega mucho más deprisa, pero viene de algo que está solo a 100 °C. La superficie sigue húmeda y no se forma corteza.",
+        "maillard": "El color dorado viene sobre todo de la reacción de Maillard: azúcares y aminoácidos, las piezas de las proteínas, se unen en pigmentos pardos y muchos aromas. En un medio alcalino va más deprisa; por eso los bretzels bañados en lejía alimentaria quedan tan oscuros.",
+        "meat": "La carne también forma así su costra. En ensayos con ternera en un chorro de aire caliente, tras 20 min la capa parda medía solo 0,2 mm a 124 °C y más de 1 mm a 210 °C.",
+        "link_apple": "Una manzana se oscurece incluso fría, por un camino muy distinto. Lo muestra",
+        "link_steam": "Cuánto calor guarda el vapor lo muestra"
+      },
+      "computed": {
+        "layers": "Se calcula un pan plano que se calienta igual por ambos lados, así que basta la mitad: 3 cm de la superficie al centro, en 30 capas de 1 mm, paso a paso cada 0,5 s.",
+        "conduct": "Entre las capas, el calor pasa de lo caliente a lo frío. Una capa se calienta si entra más de lo que sale.",
+        "brown": "De lo que aún está claro, cada segundo se dora la misma parte k. 0 % es el color de la masa y 100 % el más oscuro que conoce esta fórmula.",
+        "numbers": "En el modelo, tras 40 min a 220 °C, la superficie está a 172 °C y dorada al 75 %, 8,9 mm están secos y el centro está a 79 °C. En agua hirviendo son 100 °C y 10 % por fuera, y 70 °C en el centro.",
+        "measured": "Los valores de la masa vienen de un estudio sobre pan de molde. Tras 40 min en hornos de 190 a 230 °C, indica cortezas de 128,5 a 190,2 °C; el modelo da de 144 a 182 °C, es decir, un 12 % más en el horno más frío y un 4 % menos en el más caliente. Unos porcentajes del mismo párrafo del estudio no concuerdan: darían de 154 a 203 °C. Además, su pan era más grueso y estaba sobre una placa de aluminio caliente. El grosor de la capa seca no se ha comparado con ninguna medición.",
+        "fit": "La fórmula del dorado se obtuvo en 1995 con corteza de pan molida, y por tanto seca, entre 140 y 250 °C. Se probó con muestras de pan en hornos a 200 y 250 °C; según una revisión, resultó aplicable a 250 °C. Con hornos más fríos, los porcentajes son por eso solo orientativos. Para masa húmeda a 100 °C la fórmula solo está prolongada; el 10 % en agua no está medido.",
+        "left_out": "No se calcula: el vapor que va hacia dentro y se condensa allí (calienta antes el interior de un pan real), el crecer y encoger de la masa, el agua que absorbe en la olla, el molde, el quemado, que la corteza seca conduce el calor de otro modo que la masa húmeda (se usa siempre 0,18 W/(m·K)), ni cómo el agua y la acidez cambian el propio dorado. El grosor del pan y el paso de calor en el agua, 1000 W/(m²·K), son supuestos."
+      },
+      "sweet": {
+        "trick": "Se dora lo que está seco, porque solo lo seco pasa de 100 °C. Y la temperatura importa mucho: cada grado más acelera el dorado.",
+        "arrhenius": "Así depende el ritmo de la temperatura (ecuación de Arrhenius). E dice cuánto: cuanto mayor es E, más acelera el calor la reacción.",
+        "numbers": "Según esta fórmula, la corteza se dora a 160 °C a 18 veces el ritmo de 100 °C, y a 200 °C a 79 veces. Hasta estar medio dorada tarda 4,4 h a 100 °C, 15 min a 160 °C y 3,3 min a 200 °C. Una regla habitual habla incluso de dos a tres veces el ritmo por cada 10 °C más; esta medición con pan da menos: 1,5 veces de 150 a 160 °C.",
+        "dry": "Por eso la masa más seca se dora antes. En el modelo, con solo 10 g de agua por 100 g de materia seca, la superficie a los 20 min en el horno a 220 °C está a 185 °C y dorada al 71 %; con 58 g, solo a 153 °C y al 26 %."
+      },
+      "symbols": {
+        "q": "Calor que entra en la superficie",
+        "h": "Paso de calor del aire, 10",
+        "TO": "Temperatura del horno",
+        "TS": "Temperatura de la superficie",
+        "eps": "Emisividad, 0,9: lo bien que la superficie absorbe radiación",
+        "sigma": "Constante de Stefan-Boltzmann, 5,67·10⁻⁸",
+        "s": "Grosor de la capa seca",
+        "t": "Tiempo",
+        "q1": "Calor que llega a la frontera",
+        "q2": "Calor que sigue hacia dentro",
+        "w": "Agua en un metro cúbico de masa",
+        "L": "Calor de vaporización del agua, 2,33·10⁶",
+        "rho": "Densidad de la masa, 402 al principio",
+        "c": "Capacidad calorífica de la masa, 2489 al principio",
+        "T": "Temperatura",
+        "lambda": "Conductividad térmica, 0,18",
+        "x": "Profundidad bajo la superficie",
+        "B": "Dorado, de 0 a 1",
+        "k": "Ritmo de dorado",
+        "k0": "Factor inicial, 42 000",
+        "E": "Energía de activación, 64 151",
+        "R": "Constante de los gases, 8,314"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "crust_q": "Calor que entra en la superficie",
+        "crust_h": "Paso de calor del aire, 10",
+        "crust_TO": "Temperatura del horno",
+        "crust_TS": "Temperatura de la superficie",
+        "crust_eps": "Emisividad, 0,9: lo bien que la superficie absorbe radiación",
+        "crust_sigma": "Constante de Stefan-Boltzmann, 5,67·10⁻⁸",
+        "crust_t": "Tiempo",
+        "crust_k": "Ritmo de dorado",
+        "crust_k0": "Factor inicial, 42 000",
+        "crust_E": "Energía de activación, 64 151",
+        "crust_R": "Constante de los gases, 8,314",
+        "crust_T": "Temperatura",
+        "crust_T1": "La temperatura menor, 100 °C",
+        "crust_T2": "La temperatura mayor, 200 °C",
+        "crust_thalf": "Tiempo hasta medio dorado",
+        "crust_B": "Dorado, de 0 a 1",
+        "crust_TM": "Temperatura en el centro",
+        "crust_T0": "Temperatura inicial, 24",
+        "crust_A": "Factor del primer término, 1,27",
+        "crust_alpha": "Difusividad térmica, 1,80·10⁻⁷",
+        "crust_d": "De la superficie al centro, 0,03",
+        "crust_mu": "Número de μ·tan μ = 167, 1,561"
+      },
+      "cases": {
+        "crust": {
+          "coolest": {
+            "title": "Según el estudio: corteza a 128,5 °C en un horno a 190 °C",
+            "setting": "Horno a 190 °C, 58 g de agua por 100 g de materia seca, 40 min.",
+            "reads": "La temperatura final de la superficie.",
+            "why": "Pone a prueba el modelo con el más frío de cinco hornos medidos. Es donde peor encaja: da un 12 % de más; se admite un 15 %."
+          },
+          "hottest": {
+            "title": "Según el estudio: corteza a 190,2 °C en un horno a 230 °C",
+            "setting": "Horno a 230 °C, 58 g de agua por 100 g de materia seca, 40 min.",
+            "reads": "La temperatura final de la superficie.",
+            "why": "Pone a prueba el modelo con el más caliente de los cinco hornos. Aquí da un 4 % de menos: la corteza medida responde más al horno que la calculada."
+          },
+          "pace": {
+            "title": "200 °C frente a 100 °C: 79 veces el ritmo",
+            "setting": "Horno a 220 °C, 58 g de agua por 100 g de materia seca, 40 min.",
+            "reads": "Cuántas veces el ritmo de 100 °C alcanza el dorado a 200 °C.",
+            "why": "Comprueba la curva del truco. Vale para cualquier ajuste del horno.",
+            "step": "64 151 / 8,314 · (1/373,15 − 1/473,15) = 4,370. e elevado a 4,370 = 79,1."
+          },
+          "half": {
+            "title": "Medio dorada a 160 °C: tras 15 min",
+            "setting": "Horno a 220 °C, 58 g de agua por 100 g de materia seca, 40 min.",
+            "reads": "Cuánto tarda en estar medio dorada una corteza a 160 °C.",
+            "why": "Comprueba a mano el tiempo hasta medio dorado que da el truco.",
+            "step": "k = 42 000 · e^(−64 151 / (8,314 · 433,15)) = 7,71·10⁻⁴ 1/s. 0,693 / k = 899 s = 15,0 min."
+          },
+          "pot": {
+            "title": "En agua hirviendo: dorado al 10 %",
+            "setting": "Agua hirviendo, 58 g de agua por 100 g de materia seca, 40 min.",
+            "reads": "Hasta dónde se ha dorado la superficie según la fórmula, de 0 a 1.",
+            "why": "Comprueba lo poco que logran 100 °C. A mano, la superficie está a 100 °C desde el principio; en la página primero tiene que calentarse, por eso da un 4 % menos.",
+            "step": "k = 42 000 · e^(−64 151 / (8,314 · 373,15)) = 4,394·10⁻⁵ 1/s. Por 2400 s: 0,1055. 1 − e^(−0,1055) = 0,100."
+          },
+          "middle": {
+            "title": "El centro en agua: 70 °C tras 40 min",
+            "setting": "Agua hirviendo, 58 g de agua por 100 g de materia seca, 40 min.",
+            "reads": "La temperatura en el centro.",
+            "why": "Comprueba la conducción del calor sin evaporación con la solución conocida para una placa. La página calcula por capas, la solución no; se admite un 2 ‰.",
+            "step": "1000 · 0,03 / 0,18 = 167; 1000 W/(m²·K) es el paso de calor supuesto del agua hirviendo. μ·tan μ = 167 da μ = 1,561, A = 1,273. α = 0,18 / (402 · 2489) = 1,80·10⁻⁷ m²/s, α·t/d² = 0,480. 1,273 · e^(−2,438 · 0,480) = 0,395. 100 − 76 · 0,395 = 70,0 °C."
+          }
+        }
+      }
+    }
+  }
+}

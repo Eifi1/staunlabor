@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "concerthall": {
+      "at": {
+        "hall": "Qualcuno batte le mani una volta sul palco. Per primo Le arriva il suono che vola dritto. Poco dopo arriva lo stesso battito ancora una volta dalle pareti e dal soffitto, e poi tante riflessioni che si fondono nel riverbero.",
+        "you": "Scelga una sala o imposti Lei la grandezza, il riverbero e il posto. Quali pareti rispondono entro 80 ms? E come si porta la parete di fondo a lanciare un’eco? Qui non si sente nulla, la pagina calcola soltanto."
+      },
+      "view_hall": "Una sala vista dall’alto con i percorsi del suono dal palco al posto passando per quattro pareti; sotto, barre per l’arrivo di cinque riflessioni",
+      "view_width": "Ritardo delle due pareti laterali secondo la larghezza della sala",
+      "scene": {
+        "early": "presto",
+        "late": "tardi",
+        "axis": "ms dopo il suono diretto"
+      },
+      "chart": {
+        "far": "parete laterale lontana",
+        "near": "parete laterale vicina",
+        "delay": "ritardo, ms",
+        "width": "larghezza della sala, m"
+      },
+      "sweet": {
+        "answer": "Quando arriva tardi e spicca da sola. Davanti, nella prima sala, a 5 m dal palco, la parete di fondo risponde solo dopo 218 ms. Eppure nel modello non è un’eco: il riverbero che deve ancora arrivare è più forte di 17 dB e la copre. Emerge solo quando una parete curva concentra il suono. Oppure quando si smorza molto la sala: se risuona solo per 0,6 s, resta troppo poco riverbero per coprirla. Se la parete di fondo rimane dura, la stessa parete piana diventa un’eco.",
+        "sides": "Una sala stretta ha un vantaggio: le sue pareti laterali rispondono presto. Nella prima sala quella lontana arriva dopo 28 ms. Se la sala fosse larga 38 m, arriverebbe dopo più di 80 ms.",
+        "caption": "Con quanto ritardo rispondono le pareti laterali se si allarga la prima sala e si siede a 20 m dal palco. I punti sono la sala com’è; nella fascia colorata la riflessione arriva presto.",
+        "same": "La chiarezza C₈₀ non si accorge di nulla: la sala stretta ha −0,4 dB, quella larga 0,1 dB. Conta solo quando arriva il suono, non da dove. Eppure il suono precoce che viene di lato fa sembrare più larga la sorgente, e questo è ritenuto decisivo per le buone sale. Gli esperti lo misurano perciò con un numero a parte, che questa pagina non calcola."
+      },
+      "model": {
+        "walls": "Il suono percorre 343 m in un secondo. Il percorso per una parete è più lungo di quello dritto, quindi la riflessione arriva più tardi e, poiché il suono si distribuisce lungo la via, anche più debole.",
+        "delay": "Di tanto arriva più tardi una riflessione: la deviazione divisa per la velocità del suono. 80 ms sono 27,4 m di deviazione.",
+        "early": "Tutti i punti per i quali la deviazione è esattamente di 27,4 m stanno su un’ellisse intorno al palco e al posto, tratteggiata nel disegno. Una parete che vi entra risponde presto.",
+        "late": "Nella musica l’orecchio separa appena dal suono diretto ciò che arriva presto; rende il suono più pieno. Il suono tardivo non è per questo un male: tante riflessioni fitte formano il riverbero che avvolge. Una buona sala ha bisogno di entrambi.",
+        "clarity": "La chiarezza confronta i due: il suono dei primi 80 ms, quello diretto compreso, con tutto quello successivo. A 0 dB sono ugualmente forti. Per le sale da concerto l’esperto di acustica Michael Barron raccomanda da −2 a +2 dB.",
+        "eighty": "Gli 80 ms non sono un limite netto dell’orecchio. Sono una convenzione, una media utilizzabile per la musica orchestrale. Nel parlato si sente un’eco già da circa 50 ms, nella musica da circa 100 ms.",
+        "albert": "La Royal Albert Hall di Londra aveva un’eco famosa: la sua grande cupola curva concentrava il suono e lo rimandava circa 170 ms dopo, con 58 m di deviazione. Materiale assorbente e 134 dischi sospesi l’hanno in gran parte eliminata.",
+        "to_precedence": "Due suoni uguali a breve distanza, e che cosa ne fa l’orecchio:",
+        "to_reverb": "Per quanto tempo risuona un ambiente, e perché:",
+        "to_echo": "Un’eco che arriva davvero tardi:"
+      },
+      "computed": {
+        "mirror": "Una parete piana rimanda il suono come se venisse da un’immagine speculare del palco dietro di essa. Il percorso di una riflessione è perciò una linea retta da quell’immagine al posto. Si calcolano le prime riflessioni di quattro pareti e del soffitto, in una sala a forma di scatola.",
+        "barron": "Precoce e tardivo secondo le formule di Barron, rispetto al suono diretto a 10 m. Bastano il volume, il tempo di riverbero e la distanza. In 212 misure in 19 sale la chiarezza data da queste formule si scostava di 1,4 dB in media quadratica.",
+        "stands_out": "Sopra il livello di una riflessione, sotto il riverbero che deve ancora arrivare dopo il tempo t, entrambi rispetto al suono diretto. Nel tempo di riverbero cala di 60 dB. Il numero arrotondato di Barron, 1,11, dà 60,3 dB, e con questo calcola la pagina.",
+        "own_rule": "Questa pagina chiama eco una riflessione che arriva almeno 100 ms dopo il suono diretto ed è più forte di tutto il riverbero che deve ancora arrivare. I 100 ms sono il riferimento abituale per la musica. La seconda condizione è fissata da questa pagina, non è un valore misurato.",
+        "good": "Nessuno di questi numeri dice da solo che cosa suona bene. Barron ha trovato ascoltatori che amano molto riverbero, altri che cercano la vicinanza e altri ancora per cui conta di più la chiarezza.",
+        "left_out": "Non sono nel modello: il pavimento e le poltrone, le balconate, le riflessioni su più pareti come barre a parte, ciò che assorbono le cinque superfici, i suoni gravi e acuti e dove irradiano gli strumenti. Se la parete di fondo concentra il suono, ciò non conta né nella chiarezza né nella forza sonora."
+      },
+      "symbols": {
+        "ti": "ritardo della riflessione",
+        "ri": "percorso della riflessione",
+        "r": "percorso dritto dal palco al posto",
+        "c": "velocità del suono, 343 m/s",
+        "C80": "chiarezza",
+        "d": "suono diretto, rispetto a quello a 10 m",
+        "er": "riflessioni fino a 80 ms, misurate allo stesso modo",
+        "l": "suono dopo 80 ms, misurato allo stesso modo",
+        "lg": "logaritmo in base 10",
+        "e": "tutte le riflessioni insieme",
+        "T": "tempo di riverbero, finché il suono è calato di 60 dB",
+        "V": "volume della sala",
+        "Li": "livello della riflessione rispetto al suono diretto",
+        "g": "concentrazione, solo per la parete di fondo",
+        "N": "riverbero che deve ancora arrivare, rispetto al suono diretto",
+        "t": "tempo dopo il suono diretto"
+      },
+      "play": {
+        "title": "La sala",
+        "hint": "Un battito di mani sul palco, rallentato 25 volte.",
+        "narrow": "Sala stretta",
+        "chamber": "Sala da camera",
+        "wide": "Sala larga",
+        "curved": "Fondo curvo",
+        "damped": "Sala smorzata",
+        "caption": "In alto la sala vista dall’alto: il punto a sinistra è il palco, l’anello il Suo posto. Dentro l’ellisse tratteggiata il suono ritorna entro 80 ms. In basso, che cosa arriva e quando, con i numeri della tabella; il soffitto, numero 5, manca nella pianta. La barra spessa a 0 è il suono diretto, l’area grigia il riverbero che deve ancora arrivare.",
+        "seat_m": "Posto dal palco",
+        "seat_m_hint": "Distanza dal palco lungo la sala. Il posto è a un sesto della larghezza dal centro.",
+        "width_m": "Larghezza",
+        "width_m_hint": "Da una parete laterale all’altra. La prima sala è grande come la sala grande del Musikverein di Vienna.",
+        "length_m": "Lunghezza",
+        "length_m_hint": "Dalla parete dietro il palco a quella di fondo. L’ultimo posto è a 2 m dalla parete di fondo.",
+        "height_m": "Altezza",
+        "height_m_hint": "Dal pavimento al soffitto. Palco e orecchio sono a 1,2 m dal pavimento.",
+        "reverb_s": "Tempo di riverbero",
+        "reverb_s_hint": "Quanto impiega il suono a calare di 60 dB. Per le sale da concerto Barron raccomanda da 1,8 a 2,2 s.",
+        "focus_db": "Concentrazione del fondo",
+        "focus_db_hint": "0 dB è una parete piana. Una curva concentra il suono, e la sua riflessione è più forte di tanto.",
+        "clarity": "Chiarezza C₈₀",
+        "clarity_note": "Raccomandato: da −2 a +2 dB.",
+        "early": "Suono precoce",
+        "early_note": "Parte dei primi 80 ms in tutto il suono.",
+        "strength": "Forza sonora G",
+        "strength_note": "Rispetto al suono diretto a 10 m; raccomandato sopra 0 dB.",
+        "loner": "Riflessione tardiva",
+        "loner_note": "La più evidente dopo 100 ms, rispetto al riverbero che deve ancora arrivare. Sopra 0 dB: eco.",
+        "table": {
+          "wall": "Parete",
+          "counts": "conta come"
+        },
+        "walls": {
+          "front": "parete anteriore",
+          "near": "lato vicino",
+          "far": "lato lontano",
+          "back": "parete di fondo",
+          "ceiling": "soffitto"
+        },
+        "kinds": {
+          "early": "precoce",
+          "late": "tardiva",
+          "echo": "eco"
+        },
+        "status": {
+          "echo": "Eco: {{wall}}, {{ms}} ms dopo il suono diretto e più forte di tutto il riverbero che deve ancora arrivare.",
+          "blurred": "Il riverbero prevale: la chiarezza è sotto i −2 dB raccomandati.",
+          "balanced": "Equilibrato: la chiarezza è tra −2 e +2 dB, come si raccomanda per le sale da concerto.",
+          "clear": "Molto chiaro: la chiarezza è sopra +2 dB. Prevale il suono precoce, il riverbero avvolge meno."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "concerthall": {
+          "albert": {
+            "title": "Royal Albert Hall: sotto 0 dB da 17 m",
+            "setting": "Una sala di 86 650 m³ e 2,4 s di riverbero, posto a 17 m dal palco.",
+            "reads": "A questa distanza tutto il suono insieme è forte quanto quello diretto a 10 m.",
+            "why": "Verifica la forza sonora in un punto che Barron indica per la sua teoria. Dà metri interi, perciò è ammesso il 3 %."
+          },
+          "forty": {
+            "title": "0 dB a 40 m di distanza",
+            "setting": "Una sala di 30 000 m³ e 2 s di riverbero, posto a 40 m dal palco.",
+            "reads": "Il limite di Barron per la forza sonora necessaria tocca 0 dB a 40 m.",
+            "why": "Verifica il calo con la distanza, molto indietro. Con un riverbero ugualmente forte ovunque si avrebbero 3,3 dB."
+          },
+          "decay": {
+            "title": "10 dB nei primi 330 ms",
+            "setting": "La prima sala con 2 s di riverbero.",
+            "reads": "Con 2 s di riverbero cala di 10 dB in 330 ms.",
+            "why": "Verifica quanto in fretta scende il riverbero nel disegno. La fonte arrotonda, perciò è ammesso il 2 %."
+          },
+          "clarity": {
+            "title": "Chiarezza a 20 m di distanza",
+            "setting": "Una sala di 16 000 m³ e 2 s di riverbero, posto a 20 m dal palco.",
+            "reads": "Suono precoce diviso per quello tardivo, come livello; qui calcolato a mano con le formule di Barron.",
+            "why": "Verifica che il suono diretto conti come precoce. Senza, sarebbero −1,3 dB."
+          },
+          "ceiling": {
+            "title": "Il soffitto risponde dopo 26 ms",
+            "setting": "Soffitto 10,5 m sopra le orecchie, posto a 20 m dal palco.",
+            "reads": "Il percorso per il soffitto è lungo quanto quello dritto fino all’immagine sopra di esso; si toglie il percorso diretto.",
+            "why": "Verifica l’immagine speculare. Chi prende l’altezza una volta sola ottiene 7,5 ms.",
+            "step": "Le fonti danno l’immagine speculare e la legge della riflessione, non questo percorso. L’immagine è 21 m sopra le orecchie. 20 m e 21 m sono i lati corti di un triangolo rettangolo il cui lato lungo misura 29 m. La deviazione è quindi di 9 m, divisa per 343 m/s."
+          },
+          "ellipse": {
+            "title": "Quanto è larga l’ellisse",
+            "setting": "Posto a 20 m dal palco.",
+            "reads": "La metà della larghezza dell’ellisse in cui ogni riflessione è precoce.",
+            "why": "Verifica la linea tratteggiata del disegno. Chi prende 80 ms come percorso intero e non come deviazione ottiene solo 9,4 m.",
+            "step": "Palco e posto sono i fuochi. Sull’ellisse il percorso per il bordo è lungo uguale ovunque: 20 m più 343 m/s per 0,08 s. Nel punto più largo le due metà sono uguali, e Pitagora dà la metà della larghezza."
+          }
+        }
+      },
+      "symbols": {
+        "concerthall_r": "percorso dritto dal palco al posto",
+        "concerthall_T": "tempo di riverbero",
+        "concerthall_V": "volume della sala",
+        "concerthall_G": "forza sonora rispetto al suono diretto a 10 m",
+        "concerthall_lg": "logaritmo in base 10",
+        "concerthall_c": "velocità del suono, 343 m/s",
+        "concerthall_N": "riverbero che deve ancora arrivare",
+        "concerthall_C80": "chiarezza",
+        "concerthall_d": "suono diretto",
+        "concerthall_er": "riflessioni fino a 80 ms",
+        "concerthall_l": "suono dopo 80 ms",
+        "concerthall_t": "ritardo della riflessione",
+        "concerthall_h": "altezza del soffitto sopra le orecchie",
+        "concerthall_b": "metà della larghezza dell’ellisse",
+        "concerthall_a": "metà della lunghezza dell’ellisse"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "taxinumbers": {
+      "view": "Taxi visti con i numeri {{numbers}}, sotto i loro numeri su una linea e le stime come barre",
+      "view_towns": "Che cosa stimano quattro regole in {{towns}} città con {{taxis}} taxi ciascuna",
+      "view_gaps": "Le lacune tra i numeri visti e la loro media",
+      "rules": {
+        "largest": "solo il numero più alto",
+        "twice": "doppio della media − 1",
+        "ends": "più alto + più basso − 1",
+        "gap": "più alto + lacuna media"
+      },
+      "bars": {
+        "largest": "Numero più alto: {{value}}",
+        "guess": "La sua stima: {{value}}",
+        "rule": "Numero più alto + lacuna media: {{value}}",
+        "fleet": "Taxi in città: {{value}}"
+      },
+      "at": {
+        "town": "Lei arriva in una città sconosciuta. I suoi taxi sono numerati a partire da 1, senza lacune. Alcuni le passano davanti e lei ne annota i numeri.",
+        "question": "Di più non sa. Quanti taxi ha la città?"
+      },
+      "play": {
+        "title": "Vedere taxi e stimare",
+        "hint": "Faccia prima la sua stima, poi si faccia mostrare la risposta. Ogni città ha da 100 a 999 taxi.",
+        "more": "Un altro taxi",
+        "town": "Altra città",
+        "caption": "I punti sulla linea sono i numeri visti. Le barre hanno la stessa scala.",
+        "guess": "La sua stima",
+        "seen": "Taxi visti",
+        "own": "Numeri suoi",
+        "own_hint": "Numeri della sua città, separati da virgole. Lasci vuoto per la città inventata. Nulla viene salvato o inviato.",
+        "own_wrong": "Al massimo {{most}} numeri interi da 1 a {{highest}}, per favore.",
+        "limit": "Se ci fossero più di {{limit}} taxi, il numero più alto visto sarebbe così piccolo in meno di un caso su 20.",
+        "status": {
+          "start": "Taxi visti: {{seen}}. Numero più alto: {{largest}}. Quanti ce ne sono?",
+          "low": "La sua stima è troppo bassa: ha già visto il taxi {{largest}}.",
+          "shown": "Taxi in città: {{fleet}}. La sua stima sbaglia di {{yours}}, la regola di {{rule}}.",
+          "own": "Taxi visti: {{seen}}. Numero più alto: {{largest}}. La regola stima {{estimate}}."
+        }
+      },
+      "figures": {
+        "largest": "Numero più alto",
+        "gap": "Lacuna media",
+        "estimate": "Stima della regola",
+        "fleet": "Taxi in città",
+        "limit": "Limite superiore"
+      },
+      "towns": {
+        "title": "Mille città in una volta",
+        "hint": "Qui il numero di taxi è noto, lo stesso in ogni città. Così si vede quale regola stima bene.",
+        "caption": "Più una barra è alta, più spesso è uscita quella stima. Tratteggiato: il numero vero. Ø è la media delle stime, ± il loro errore tipico.",
+        "taxis": "Taxi in ogni città",
+        "met": "Visti in ogni città",
+        "miss": "Errore tipico della regola della lacuna, calcolato",
+        "impossible": "Doppio della media minore di un numero visto"
+      },
+      "sweet": {
+        "answer": "Prenda il numero più alto e aggiunga la lacuna media. Delle quattro regole di questa pagina è quella con l’errore tipico più piccolo su molte città, da due taxi visti in poi. In una singola città un’altra può andare più vicino: con 500 taxi e cinque visti, in più di un terzo dei casi lo fa il numero più alto da solo.",
+        "gaps": "Ogni barra mostra quanti numeri mancano sotto un taxi visto. La linea tratteggiata è la loro media. L’ultima barra è la lacuna stimata sopra il numero più alto.",
+        "why": "I numeri visti tagliano la fila in lacune. Quale diventi grande e quale piccola è un caso, e nessuna è favorita. Perciò la lacuna sopra il numero più alto, quella che non si vede, è in media grande quanto le altre.",
+        "small": "I numeri più bassi qui non contano. Tutte le lacune insieme sono sempre il numero più alto meno la quantità di taxi visti, ovunque si trovino gli altri.",
+        "compare": "Anche il doppio della media meno 1 è giusto in media, ma si disperde di più: con 500 taxi e cinque visti sbaglia tipicamente di 129 invece che di 84. E a volte è impossibile: in 226 delle prime 1000 città era inferiore a un numero già visto. Il numero più alto da solo non è mai troppo grande, ma per lo più troppo piccolo.",
+        "chart": "L’errore tipico con {{taxis}} taxi, secondo quanti se ne sono visti. Già il secondo e il terzo taxi aiutano molto.",
+        "miss": "errore tipico",
+        "seen": "taxi visti"
+      },
+      "model": {
+        "intro": "In questo modello i taxi portano i numeri da 1 a N. Ognuno ha la stessa probabilità di essere il prossimo che si vede. Un taxi già noto non conta una seconda volta.",
+        "expected": "Così grande è in media il numero più alto visto. I numeri visti dividono la fila in k + 1 lacune, e in media sono tutte uguali. Con 500 taxi e cinque visti risulta 417,5.",
+        "rule": "Risolto per N: al numero più alto si aggiunge la lacuna media al di sotto. Nella prima città sono 514 + 102 = 616 dopo cinque taxi. In realtà ne ha 556. In media su molte città la regola in questo modello è esattamente giusta.",
+        "spread": "Di tanto sbaglia tipicamente la regola. Con 500 taxi sono 84 dopo cinque visti e 45 dopo dieci.",
+        "limit": "A sinistra sta la probabilità che in una città con N taxi tutti i numeri visti siano al massimo m. Il più grande N per cui vale ancora almeno 1/20 è il limite superiore. Nella prima città è 934 dopo cinque taxi. Il numero vero lo supera al massimo in una città su venti.",
+        "history": "Il problema è noto come «German tank problem», il problema dei carri armati tedeschi. Nella Seconda guerra mondiale gli Alleati stimarono dai numeri di serie quanti carri armati la Germania costruiva al mese. Dopo la guerra si poté confrontare con i registri tedeschi:",
+        "sober": "Nemmeno i numeri di serie colpirono nel segno: per giugno 1940 diedero 47 carri di troppo. Ma i servizi d’informazione consueti ne indicavano poco più di otto volte tanti quanti erano. E il lavoro vero era più faticoso che qui: i numeri dei cambi proseguivano senza interruzioni, ma quelli dei telai avevano lacune tra i modelli.",
+        "turing": "Alan Turing e Andrew Gleason discussero il problema con i taxi in un ristorante di Washington nel 1942. Così riferisce Cory Simon in un articolo del 2023.",
+        "real": "I taxi veri non si attengono al modello. Chi sta sempre allo stesso posteggio vede spesso le stesse auto. E dove mancano numeri perché dei taxi sono stati dismessi, la regola stima piuttosto il numero più alto assegnato che la quantità di taxi.",
+        "guess_link": "Quanto bene stimano molte persone insieme:",
+        "album_link": "Anche qui si tratta di ciò che non si è ancora visto:"
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale, solo caso. Un generatore casuale con un inizio fisso estrae prima il numero di taxi, da 100 a 999, tutti ugualmente probabili, e poi un taxi dopo l’altro. La regola non conosce questi limiti.",
+        "draw": "Il numero casuale sceglie un posto tra i numeri non ancora visti. Così nessun taxi esce due volte.",
+        "towns": "Per il confronto si estraggono 1000 città. L’errore tipico è la radice della media dei quadrati degli scarti dal numero vero. Le curve del trucco non sono estratte a caso, ma calcolate su tutti i campioni possibili.",
+        "left_out": "Sono tralasciati: numeri che non cominciano da 1 o hanno lacune, taxi che si vedono più spesso di altri e tutto ciò che della città si sa già."
+      },
+      "history": {
+        "table": "Carri armati al mese, stimati e secondo i registri",
+        "month": "Mese",
+        "numbers": "Numeri di serie",
+        "agents": "Informazioni consuete",
+        "records": "Registri tedeschi"
+      },
+      "symbols": {
+        "N": "numero di taxi in città",
+        "k": "numero di taxi visti",
+        "m": "numero più alto visto",
+        "guess": "stima di N",
+        "Em": "media del numero più alto su tutti i campioni",
+        "sigma": "errore tipico della regola (deviazione standard)",
+        "z": "posto tra i numeri non ancora visti",
+        "j": "numero di taxi già visti",
+        "u": "numero casuale da 0 a meno di 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "taxinumbers": {
+          "four": {
+            "title": "Quattro numeri danno 74",
+            "setting": "Numeri suoi: 19, 40, 42 e 60.",
+            "reads": "Il numero più alto più la lacuna media al di sotto.",
+            "why": "Verifica la regola su un esempio pubblicato. A mano: 60 + 60/4 − 1 = 74."
+          },
+          "column": {
+            "title": "Cinque numeri danno circa 109",
+            "setting": "Numeri suoi: 20, 31, 43, 78 e 92.",
+            "reads": "Il Guardian toglie l’1 prima di moltiplicare, la regola della pagina solo dopo.",
+            "why": "Verifica la regola sulla formula di un giornale. A mano: 91 · 6/5 = 109,2, sulla pagina 92 · 6/5 − 1 = 109,4. È ammesso lo 0,3 %, perché le formule differiscono di 1/k."
+          },
+          "limit": {
+            "title": "Più di 165 taxi sono improbabili",
+            "setting": "Numeri suoi: 20, 31, 43, 78 e 92.",
+            "reads": "Con cinque taxi il limite sta a 1,82 volte il numero più alto.",
+            "why": "Verifica il limite superiore. A mano: 92/0,05^(1/5) = 167,5. La fonte calcola come se un taxi si potesse vedere due volte e perciò trova un po’ di più. È ammesso il 2 %."
+          },
+          "largest": {
+            "title": "Il numero più alto è in media 417,5",
+            "setting": "Mille città con 500 taxi, cinque visti in ciascuna.",
+            "reads": "In media il più alto di k numeri raggiunge la parte k/(k + 1) della fila.",
+            "why": "Verifica di quanto il numero più alto da solo è troppo basso. A mano: 5 · 501/6 = 417,5."
+          },
+          "spread": {
+            "title": "La regola sbaglia tipicamente di 84,2",
+            "setting": "Mille città con 500 taxi, cinque visti in ciascuna.",
+            "reads": "La deviazione standard della stima, dalla tabella di Johnson.",
+            "why": "Verifica l’errore calcolato della regola della lacuna. A mano: √(495 · 501/35) = 84,2."
+          },
+          "thousand": {
+            "title": "In media su mille città è giusta",
+            "setting": "Mille città con 500 taxi, cinque visti in ciascuna.",
+            "reads": "La stima è a volte troppo alta e a volte troppo bassa, ma in media giusta.",
+            "why": "Verifica le città estratte. La media di 1000 stime oscilla essa stessa di 84,2/√1000 = 2,7. È ammesso il triplo, cioè l’1,6 %."
+          }
+        }
+      },
+      "symbols": {
+        "taxinumbers_guess": "stima del numero di taxi",
+        "taxinumbers_N": "numero di taxi in città",
+        "taxinumbers_m": "numero più alto visto",
+        "taxinumbers_k": "numero di taxi visti",
+        "taxinumbers_column": "stima con la formula del giornale",
+        "taxinumbers_limit": "limite superiore del numero di taxi",
+        "taxinumbers_Em": "media del numero più alto",
+        "taxinumbers_sigma": "errore tipico della regola",
+        "taxinumbers_Eguess": "media della stima su tutti i campioni"
+      }
+    }
+  }
+}

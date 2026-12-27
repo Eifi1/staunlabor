@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "squid": {
+      "at": {
+        "ring": "Un anneau de supraconducteur, coupé en deux endroits par une couche isolante épaisse d’environ un millionième de millimètre seulement. Un courant passe quand même, et le voltmètre indique zéro. Un tel anneau s’appelle un SQUID.",
+        "page": "Ici, un champ magnétique qui traverse l’anneau grandit lentement. Au début, il est plus de cent mille fois plus faible que celui de la Terre. Guettez le moment où le voltmètre bouge.",
+        "model": "C’est un modèle calculé. Un vrai SQUID travaille à très basse température, à l’abri du champ magnétique terrestre, et le courant y est bruité."
+      },
+      "view_scene": "L’anneau vu de dessus avec ses deux fentes, le champ magnétique à l’intérieur, les courants à gauche et à droite et le voltmètre",
+      "view_waves": "Les courants des deux fentes sous forme de flèches qui s’ajoutent, comparés au courant envoyé",
+      "view_voltage": "La tension aux bornes de l’anneau selon le champ magnétique",
+      "view_trick": "La tension aux bornes de l’anneau à 0,50 et à 0,55 nanotesla",
+      "scene": {
+        "caption": "Le courant entre en haut et sort en bas. Les points sont le champ magnétique, qui vient vers vous. Les fentes sont énormément agrandies ; en couleur, elles sont sous tension. Les courants à gauche et à droite sont alors des moyennes."
+      },
+      "waves": {
+        "carried": "sans tension, au plus {{v}} µA",
+        "sent": "envoyé : {{v}} µA",
+        "caption": "Chaque flèche représente les 10 µA qu’une fente laisse passer au plus. Le champ magnétique écarte les flèches en les tournant. Le trait épais est ce qu’elles donnent ensemble."
+      },
+      "chart": {
+        "voltage": "Tension, en microvolts",
+        "field": "Champ magnétique, en nanoteslas",
+        "quantum": "un quantum de flux",
+        "caption": "La courbe se répète à chaque quantum de flux. Le point est le champ du moment."
+      },
+      "play": {
+        "title": "L’anneau dans le champ magnétique",
+        "hint": "Le champ grandit et diminue tout seul jusqu’à ce que vous l’arrêtiez ou le régliez. Le bouton ajoute un millionième du champ magnétique terrestre.",
+        "more": "Un millionième du champ terrestre en plus",
+        "field": "Champ magnétique",
+        "field_hint": "Le champ à travers l’anneau. Celui de la Terre est d’environ 50 000 nT.",
+        "area": "Surface",
+        "area_hint": "La surface qui capte le champ. Dans les vrais appareils, une bobine à part le recueille.",
+        "bias": "Courant",
+        "bias_hint": "Le courant envoyé dans l’anneau. Les deux fentes ensemble laissent passer au plus 20 µA sans tension.",
+        "voltage": "Tension",
+        "step": "Un millionième du champ terrestre en plus la change de",
+        "critical": "Passe sans tension",
+        "frequency": "Le courant oscille à",
+        "quanta": "Flux dans l’anneau",
+        "quantum": "Un quantum de flux vaut",
+        "status": {
+          "none": "Pas de tension : il passe {{bias}} µA et, dans ce champ, l’anneau en laisse passer jusqu’à {{most}} µA.",
+          "volts": "Tension de {{volts}} µV : il passe {{bias}} µA, mais dans ce champ l’anneau n’en laisse passer que {{most}} µA sans tension."
+        }
+      },
+      "model": {
+        "intro": "Dans un supraconducteur, les électrons se déplacent par paires et tous en cadence, comme une seule onde. À une fente mince, les ondes des deux côtés se recouvrent, et des paires passent. Brian Josephson l’a prédit en 1962.",
+        "gap": "Le courant à travers une fente ne dépend que du décalage entre les ondes de ses deux côtés. Il n’a pas besoin de tension. Mais il n’en passe pas plus que I₀ de cette façon.",
+        "loop": "Deux fentes dans un anneau ne sont pas indépendantes. Un champ magnétique à travers l’anneau décale une onde par rapport à l’autre. Un quantum de flux fait un tour complet, et il est minuscule.",
+        "sum": "Les deux courants s’ajoutent donc comme deux ondes. Sans champ, l’anneau laisse passer 20 µA. À un demi-quantum de flux, les courants s’annulent et rien ne passe. À un quantum entier, tout redevient comme au début.",
+        "voltage": "Si l’on envoie plus de courant que l’anneau n’en laisse passer à ce moment, une tension apparaît. La formule vaut en moyenne dans le temps.",
+        "frequency": "Sous tension, les ondes défilent l’une par rapport à l’autre et le courant oscille. Un microvolt, ce sont 483,6 millions d’oscillations par seconde, quel que soit le matériau de l’anneau. Les laboratoires de mesure se servent de ce lien pour réaliser le volt.",
+        "real": "I₀ = 10 µA et R = 3 Ω sont des valeurs typiques tirées de l’article de synthèse de Granata et Vettoliere. Les deux fentes sont supposées égales.",
+        "left_out": "Le modèle laisse de côté le champ magnétique que crée le courant de l’anneau lui-même. Pour un simple anneau d’un millimètre, il serait bien trop grand pour cela. C’est pourquoi les vrais SQUID sont petits, et une bobine supraconductrice recueille le champ pour eux. La surface d’ici représente les deux ensemble. Le bruit et la capacité des fentes manquent aussi."
+      },
+      "computed": {
+        "closed": "Tout est en formules explicites. La tension découle de l’équation de la phase.",
+        "phase": "Si I est plus petit que ce que l’anneau laisse passer, la phase reste immobile et il n’y a pas de tension. Si I est plus grand, elle défile. La durée d’un tour est justement celle qui donne la formule à racine ci-dessus.",
+        "circling": "Sans tension, il ne passe pas autant à gauche qu’à droite : un courant J circule en plus dans l’anneau et rompt l’équilibre. Au-delà d’un demi-quantum de flux, il s’inverse."
+      },
+      "sweet": {
+        "answer": "Avec un anneau qui réagit à des fractions d’un quantum de flux. Un millionième du champ magnétique terrestre, c’est 0,05 nT. À travers un millimètre carré, cela fait un quarante et unième de quantum de flux. Si l’on envoie 20 µA et que l’on place l’anneau sur la partie raide de la courbe, la tension change dans le modèle de 1,6 µV. Cela se lit.",
+        "beyond": "Les vrais appareils vont bien plus loin. Avec une bobine d’environ un centimètre carré, leur bruit n’est que de 1 femtotesla, selon Granata et Vettoliere, pour un hertz de bande passante. C’est 50 000 fois moins que notre millionième. On mesure ainsi les champs magnétiques du cerveau : son rythme alpha produit environ 1000 femtoteslas.",
+        "catch": "Il y a un hic. Après chaque quantum de flux, la courbe recommence, ici tous les 2,07 nT. L’anneau dit donc de combien un champ change, pas combien il vaut. Le champ terrestre entier ferait environ 24 000 quanta de flux.",
+        "superconductor": "Ce qu’un supraconducteur sait faire d’autre :",
+        "tunnel": "Comment quelque chose traverse un mur :"
+      },
+      "trick": {
+        "caption": "20 µA à travers un millimètre carré. Les deux points sont distants d’un millionième du champ magnétique terrestre."
+      },
+      "symbols": {
+        "Igap": "courant à travers une fente",
+        "I0": "le plus grand courant qu’une fente laisse passer sans tension, 10 µA",
+        "phi": "décalage des ondes entre elles, la phase",
+        "phil": "phase à la fente de gauche",
+        "phir": "phase à la fente de droite",
+        "Phi": "flux magnétique à travers l’anneau",
+        "Phi0": "un quantum de flux, 2,068 · 10⁻¹⁵ Wb",
+        "B": "champ magnétique à travers l’anneau",
+        "A": "surface qui capte le champ",
+        "h": "constante de Planck",
+        "e": "charge d’un électron",
+        "Ic": "le plus grand courant que l’anneau laisse passer sans tension",
+        "V": "tension aux bornes de l’anneau, en moyenne",
+        "R": "résistance à côté de chaque fente, 3 Ω",
+        "I": "courant envoyé dans l’anneau",
+        "f": "fréquence à laquelle le courant oscille",
+        "t": "temps",
+        "Ilr": "courant à gauche et à droite",
+        "J": "courant qui circule en plus dans l’anneau"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squid": {
+          "quantum": {
+            "title": "Un quantum de flux à travers un millimètre carré",
+            "setting": "Un demi-quantum de flux : 1,03 nT à travers 1 mm², 20 µA.",
+            "reads": "Le quantum de flux, divisé par la surface.",
+            "why": "Vérifie à quel champ la courbe recommence : après 2,07 nT."
+          },
+          "quarter": {
+            "title": "Un quart de quantum de flux : encore 14,14 µA",
+            "setting": "0,52 nT à travers 1 mm², 10 µA.",
+            "reads": "Deux fois le courant d’une fente, fois le cosinus de 45 degrés.",
+            "why": "Vérifie comment les deux courants s’ajoutent."
+          },
+          "swing": {
+            "title": "De zéro à 30 µV",
+            "setting": "Un demi-quantum de flux : 1,03 nT à travers 1 mm², 20 µA.",
+            "reads": "Le courant d’une fente, fois la résistance.",
+            "why": "Vérifie de combien un demi-quantum de flux change la tension au plus. Sans champ, elle est nulle à 20 µA."
+          },
+          "frequency": {
+            "title": "30 µV font 14,5 GHz",
+            "setting": "Un demi-quantum de flux : 1,03 nT à travers 1 mm², 20 µA.",
+            "reads": "La constante de Josephson, fois la tension.",
+            "why": "Vérifie à quel rythme le courant oscille sous tension."
+          },
+          "millionth": {
+            "title": "Un millionième du champ terrestre : 1,59 µV",
+            "setting": "0,50 nT à travers 1 mm², 20 µA.",
+            "reads": "La tension après le pas, moins celle d’avant.",
+            "why": "Vérifie la réponse à la question de la page.",
+            "step": "À I = 2I₀, la racine de la formule de la tension devient 2I₀ fois le sinus, donc V = I₀R · sin(πBA/Φ₀). À 0,50 nT, cela fait 20,66 µV, à 0,55 nT 22,25 µV."
+          },
+          "circling": {
+            "title": "5 µA circulent dans l’anneau",
+            "setting": "Un quart de quantum de flux : 0,52 nT à travers 1 mm², 10 µA.",
+            "reads": "La moitié de ce qui passe en plus à gauche qu’à droite.",
+            "why": "Vérifie comment le courant se répartit entre les deux côtés.",
+            "step": "L’anneau laisse passer 14,14 µA. Pour 10 µA, il faut sin φ = 0,707, donc 45 degrés. Le champ décale les fentes de 45 degrés vers le haut et vers le bas : à 90 et à 0 degré. À gauche passent 10 µA, à droite rien."
+          }
+        }
+      },
+      "symbols": {
+        "squid_B1": "champ qui fait passer un quantum de flux à travers la surface",
+        "squid_Phi0": "un quantum de flux, 2,068 · 10⁻¹⁵ Wb",
+        "squid_A": "surface de l’anneau, 1 mm²",
+        "squid_Ic": "le plus grand courant que l’anneau laisse passer sans tension",
+        "squid_I0": "le plus grand courant qu’une fente laisse passer sans tension, 10 µA",
+        "squid_Phi": "flux magnétique à travers l’anneau",
+        "squid_dV": "changement de la tension",
+        "squid_R": "résistance à côté de chaque fente, 3 Ω",
+        "squid_f": "fréquence à laquelle le courant oscille",
+        "squid_KJ": "constante de Josephson, 2e/h",
+        "squid_V": "tension aux bornes de l’anneau",
+        "squid_before": "champ avant le pas",
+        "squid_after": "champ après le pas",
+        "squid_J": "courant qui circule dans l’anneau",
+        "squid_phil": "phase à la fente de gauche",
+        "squid_phir": "phase à la fente de droite"
+      }
+    }
+  }
+}

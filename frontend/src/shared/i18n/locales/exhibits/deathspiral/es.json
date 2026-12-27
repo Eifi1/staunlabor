@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "deathspiral": {
+      "view_circle": "La pareja desde arriba: dos círculos alrededor de un eje, con las fuerzas de los brazos y del hielo",
+      "view_lean": "La pareja de lado: el peso y el tirón hacia fuera forman una carga inclinada",
+      "view_chart": "La fuerza de los brazos, la que necesita el hombre y la del hielo, según dónde esté el eje",
+      "at": {
+        "pair": "En el patinaje por parejas hay una figura llamada espiral de la muerte. El hombre clava la punta de un patín en el hielo y sujeta la mano de la mujer. Ella gira a su alrededor, muy cerca del hielo, al menos una vuelta entera.",
+        "guess": "Los dos solo se sujetan de la mano y nadie los empuja. ¿Qué los mantiene en el círculo: los brazos, el hielo o ambos?"
+      },
+      "circle": {
+        "arms": "Los brazos tiran de ambos con {{force}} N",
+        "ice": "El hielo sujeta a la pareja con {{force}} N",
+        "she": "Ella",
+        "he": "Él"
+      },
+      "lean": {
+        "axis": "eje",
+        "parts": "su peso y el tirón hacia fuera",
+        "load": "juntos {{load}} veces su peso, inclinación {{lean}}°"
+      },
+      "chart": {
+        "across": "centro de masas común, distancia al eje en m",
+        "arms": "lo que sujetan los brazos, en N",
+        "he": "lo que necesita el hombre para su círculo, en N",
+        "ice": "lo que aporta el hielo, en N"
+      },
+      "play": {
+        "title": "Mueva el eje",
+        "hint": "Compare lo que sujetan los brazos con lo que sujeta el hielo. «Deslizarse libres» pone el eje en el centro de masas común de los dos.",
+        "offset": "Del centro de masas al eje",
+        "offset_hint": "Lo que dista del eje el centro de masas común, del lado de la mujer y antes de acercarse. Los 0,40 m son de la fuente.",
+        "turn": "Velocidad de giro",
+        "turn_hint": "Antes de acercarse. 3,8 rad/s son una vuelta en 1,65 s.",
+        "closer": "Distancia tras acercarse",
+        "closer_hint": "Lo que queda de todas las distancias cuando los dos se acercan tirando. La pareja gira entonces más deprisa por sí sola.",
+        "apart": "Distancia entre los dos",
+        "apart_hint": "Del centro de masas del hombre al de la mujer, antes de acercarse. Los 1,2 m son un supuesto.",
+        "he_kg": "Masa del hombre",
+        "she_kg": "Masa de la mujer",
+        "anchored": "Punta en el hielo",
+        "free": "Deslizarse libres",
+        "caption": "Visto desde arriba. A es el eje, S el centro de masas común. Las flechas muestran la proporción entre las fuerzas, no su tamaño. Los cuerpos son esbozos.",
+        "lean_caption": "Visto de lado, como si uno girara con ellos. Las flechas muestran dirección y proporción, no tamaño. Muy cerca del eje la mujer está dibujada más pequeña.",
+        "arms_tile": "Fuerza en los brazos",
+        "arms_kg_tile": "Esto pesa lo mismo",
+        "ice_tile": "Fuerza horizontal del hielo",
+        "ice_share_tile": "Fuerza del hielo respecto al peso del hombre",
+        "turn_tile": "Duración de una vuelta",
+        "speed_tile": "Velocidad de la mujer",
+        "work_tile": "Trabajo al acercarse",
+        "status": {
+          "free": "Los dos giran alrededor de su centro de masas común. Los brazos sujetan {{arms}} N, el hielo no tiene que sujetar nada en horizontal.",
+          "both": "Los brazos sujetan {{arms}} N, el hielo sujeta a la pareja con {{ice}} N.",
+          "on_axis": "El centro de masas del hombre está en el eje.",
+          "opposite": "El centro de masas del hombre está {{distance}} m más allá del eje, y su propio impulso ayuda a sujetar.",
+          "her_side": "El centro de masas del hombre está {{distance}} m del lado de la mujer, y el hielo tiene que sujetarlo también a él."
+        }
+      },
+      "sweet": {
+        "answer": "Los brazos sujetan a los dos a la vez. Tiran de la mujer hacia dentro y del hombre hacia ella, con la misma fuerza. Si los dos giran alrededor de su centro de masas común, cada uno necesita justo esa fuerza para su círculo. En este modelo, el hielo no tiene entonces nada que sujetar.",
+        "caption": "Las fuerzas de la pareja con los valores iniciales. Donde el hombre necesita tanto como tiran los brazos, el hielo no tiene nada que hacer. Por debajo de cero necesitaría una fuerza que lo aleje de la mujer. La línea discontinua es el valor inicial.",
+        "anchor": "Pero en la espiral de la muerte el eje está en la punta de su patín. El centro de masas común recorre entonces él mismo un círculo, y solo el hielo puede mantenerlo ahí. Con los valores iniciales son 751 N, el 96 % del peso del hombre. Si él sigue en su sitio y la mujer está más lejos, también el centro común se desplaza hacia fuera, y el hielo debe sostener más. Por eso la punta debe estar bien clavada en el hielo.",
+        "closer": "Nadie tiene que seguir empujando a la pareja. Si los dos se acercan a cuatro quintos, giran incluso 1,56 veces más rápido que antes. Pero los brazos deben sujetar entonces 1,95 veces lo de antes: 1605 en vez de 822 N, si la distancia era de 1,2 m, lo que es un supuesto."
+      },
+      "model": {
+        "intro": "En el modelo los dos son puntos en una línea que pasa por un eje vertical, cada uno en su propio centro de masas. Giran de manera uniforme.",
+        "centre_text": "Primero, el centro de masas común. Está más cerca del que pesa más.",
+        "centre": "A esta distancia del eje están el hombre y la mujer. Con los valores iniciales son 0,06 m y 1,14 m. Con el eje en el centro de masas, R es cero y son 0,46 m y 0,74 m.",
+        "arms_text": "Quien recorre un círculo necesita una fuerza hacia dentro. En el modelo, la de la mujer viene toda de los brazos.",
+        "arms": "Esto sujetan los brazos. Con los valores iniciales son 822 N, el peso de 84 kg. Con el eje en el centro de masas son 533 N.",
+        "ice_text": "Los mismos brazos tiran del hombre hacia la mujer. Para su pequeño círculo él solo necesita 71 N. El resto lo tiene que sujetar el hielo.",
+        "ice": "Queda justo lo que el centro de masas común necesita para su círculo alrededor del eje. Con los valores iniciales son 751 N.",
+        "lean_text": "Sobre la mujer actúan su peso y, para quien gira con ella, un tirón hacia fuera. Juntos son una sola carga inclinada.",
+        "lean": "Así de inclinada respecto a la vertical está la carga, como con una bicicleta en la curva. Con los valores iniciales son 59°, y la carga es 1,95 veces su peso. Hasta ahí puede ella inclinarse hacia el giro.",
+        "real": "En realidad la mujer va más tumbada, con la cabeza cerca del hielo. La mano de su pareja lleva una parte de su peso, y el filo de su patín también. Si el filo sujeta además contra el tirón hacia fuera, los brazos sujetan menos de lo calculado aquí. Lo que sujeta el hielo en total sigue igual.",
+        "tugofwar_link": "Dónde se encuentran dos que se acercan en el hielo tirando de una cuerda:",
+        "platform_link": "Por qué se gira más deprisa al acercarse al eje:"
+      },
+      "computed": {
+        "steady": "Para cada uno de los dos vale la ley de Newton: fuerza es masa por aceleración, y en un círculo la aceleración es ω² por la distancia. Eso da fórmulas acabadas, sin pasos de tiempo.",
+        "closer_text": "Al acercarse, en el modelo todas las distancias se reducen en la misma proporción. Los brazos y el hielo tiran solo a lo largo de la línea que pasa por el eje. Por eso el momento angular no cambia.",
+        "closer": "A cuatro quintos de la distancia, la velocidad de giro es 1,56 veces la de antes, y cada fuerza, 1,95 veces.",
+        "work": "Este es el trabajo de los músculos al acercarse. Hasta cuatro quintos son 264 J con los valores iniciales.",
+        "sources": "Las masas, la velocidad de giro y los 0,40 m vienen de una página sobre la física del patinaje artístico, que los llama típicos. Solo calcula la fuerza del hielo. No encontramos ninguna medición de una espiral de la muerte.",
+        "left_out": "No se tienen en cuenta: el tamaño y el giro propio de los cuerpos, el frenado por el hielo y el aire, el filo de la mujer ni ningún tirón de los brazos hacia arriba."
+      },
+      "symbols": {
+        "d": "distancia entre los centros de masas de los dos",
+        "m1": "masa del hombre",
+        "m2": "masa de la mujer",
+        "r1": "distancia del hombre al eje",
+        "r2": "distancia de la mujer al eje",
+        "R": "distancia del centro de masas común al eje",
+        "F": "fuerza en los brazos",
+        "omega": "velocidad de giro",
+        "FE": "fuerza horizontal del hielo",
+        "alpha": "inclinación de la carga respecto a la vertical",
+        "g": "aceleración de la gravedad",
+        "s": "parte que queda de cada distancia",
+        "omegas": "velocidad de giro antes y después de acercarse",
+        "Fs": "fuerza en los brazos antes y después de acercarse",
+        "W": "trabajo al acercarse",
+        "J": "momento de inercia de la pareja antes de acercarse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "deathspiral": {
+          "equal": {
+            "title": "Dos de igual masa tiran con 277,93 N",
+            "setting": "Dos veces 55 kg, cada uno a 0,80 m del centro de masas común, una vuelta en 2,5 s.",
+            "reads": "Los brazos dan a cada uno la fuerza que necesita en su círculo.",
+            "why": "Comprueba la fuerza en los brazos sin el hielo. A mano: 55 · 0,80 · (2π/2,5)² = 277,93 N."
+          },
+          "twins": {
+            "title": "A 3,125 rad/s ambos van a 2,50 m/s",
+            "setting": "Dos veces 70 kg, cada uno a 0,80 m del centro de masas común.",
+            "reads": "La velocidad en el círculo es la velocidad de giro por la distancia al eje.",
+            "why": "Comprueba la velocidad en el círculo. El ejercicio da 2,50 m/s. A mano: 2,50/0,800 = 3,125 rad/s, y de ahí otra vez 2,50 m/s.",
+            "step": "La fuente da la velocidad, no la velocidad de giro. Esta resulta de dividir la velocidad por la distancia de 0,800 m y es la que se fija aquí. A partir de ella la página vuelve a calcular la velocidad."
+          },
+          "ice": {
+            "title": "El hielo sujeta 750 N",
+            "setting": "Los valores iniciales de la página: 80 kg y 50 kg, 3,8 rad/s, el centro de masas común a 0,40 m del eje.",
+            "reads": "El hielo mantiene el centro de masas común en su círculo.",
+            "why": "Comprueba la fuerza del hielo con un cálculo, no con una medición. A mano: 130 · 3,8² · 0,40 = 750,88 N. La fuente redondea a 750, por eso se admite un 0,2 %."
+          },
+          "centre": {
+            "title": "El centro de masas común está a 0,46 m del hombre",
+            "setting": "Los valores iniciales, pero con el eje en el centro de masas común.",
+            "reads": "El centro de masas divide la distancia al revés que las masas.",
+            "why": "Comprueba dónde está el centro de masas común. A mano: 1,2 · 50/130 = 0,46 m."
+          },
+          "tilt": {
+            "title": "La carga se inclina 59,18°",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "Cuanto más rápido y más cerrado el círculo, más inclinada la carga.",
+            "why": "Comprueba la inclinación de la carga sobre la mujer. A mano: distancia 1,1385 m, velocidad 4,326 m/s, arctan(4,326²/(9,80665 · 1,1385)) = 59,18°.",
+            "step": "La fuente da la fórmula para una bicicleta en la curva. Las dos fuerzas son las mismas: el peso hacia abajo y el tirón hacia fuera."
+          },
+          "closer": {
+            "title": "Más cerca, los brazos sujetan 1605,41 N",
+            "setting": "Los valores iniciales, pero al 80 % de la distancia.",
+            "reads": "Más cerca del eje la pareja gira más deprisa y la fuerza crece.",
+            "why": "Comprueba el acercamiento. A mano: ω′ = 3,8/0,64 = 5,9375 rad/s, luego 50 · 5,9375² · 0,8 · 1,1385 = 1605,41 N.",
+            "step": "El momento angular se conserva, y crece con el cuadrado de la distancia y con ω. Al 80 % de la distancia, ω se divide por tanto entre 0,64. La fuerza sale de la fórmula del círculo."
+          }
+        }
+      },
+      "symbols": {
+        "deathspiral_F": "fuerza en los brazos",
+        "deathspiral_omega": "velocidad de giro",
+        "deathspiral_m": "masa de cada uno de los dos",
+        "deathspiral_r": "distancia de cada uno al eje",
+        "deathspiral_T": "duración de una vuelta",
+        "deathspiral_v": "velocidad en el círculo",
+        "deathspiral_FE": "fuerza del hielo",
+        "deathspiral_ms": "masas del hombre y de la mujer",
+        "deathspiral_R": "distancia del centro de masas común al eje",
+        "deathspiral_r1": "distancia del hombre al centro de masas común",
+        "deathspiral_d": "distancia entre los dos",
+        "deathspiral_alpha": "inclinación de la carga respecto a la vertical",
+        "deathspiral_g": "aceleración de la gravedad",
+        "deathspiral_r2": "distancia de la mujer al eje antes de acercarse",
+        "deathspiral_F1": "fuerza en los brazos después de acercarse",
+        "deathspiral_m2": "masa de la mujer",
+        "deathspiral_omegas": "velocidad de giro antes y después de acercarse",
+        "deathspiral_s": "parte que queda de la distancia"
+      }
+    }
+  }
+}

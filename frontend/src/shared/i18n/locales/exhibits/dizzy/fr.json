@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dizzy": {
+      "at": {
+        "chair": "Vous êtes assis sur une chaise pivotante, les yeux fermés. Elle démarre, puis tourne régulièrement. Vous sentez d’abord nettement la rotation, puis de moins en moins, et à un moment la chaise semble immobile.",
+        "stop": "Maintenant elle freine pour de bon, et vous êtes convaincu de tourner en arrière. Ici, vous voyez les deux côte à côte : ce que fait la chaise et ce qu’on en ressent."
+      },
+      "view": "La chaise pivotante, la sensation et un canal de l’oreille",
+      "view_chart": "Vitesse de rotation réelle et ressentie en fonction du temps",
+      "view_after": "Fausse rotation après l’arrêt en fonction de la durée",
+      "drawing": {
+        "true": "en réalité",
+        "felt": "ce qu’on ressent",
+        "rest": "immobile",
+        "on": "{{speed}} °/s en avant",
+        "back": "{{speed}} °/s en arrière",
+        "cupula": "cupule",
+        "canal": "liquide dans le canal",
+        "shift": "décalé de {{angle}}°"
+      },
+      "chart": {
+        "time": "temps (s)",
+        "true": "réelle",
+        "felt": "ressentie",
+        "turned": "durée de la rotation (s)",
+        "after": "ressenti à l’arrêt, en arrière (°/s)",
+        "caption": "Sous la ligne du milieu, on tourne en arrière. Dans la bande grise, la rotation est considérée ici comme imperceptible."
+      },
+      "play": {
+        "title": "La chaise pivotante dans le noir",
+        "hint": "Laissez tourner la chaise et freinez quand vous voulez. Bouger un curseur relance le trajet.",
+        "stop": "Freiner",
+        "untrained": "Non entraîné ({{tau}} s)",
+        "dancers": "Ballet ({{tau}} s)",
+        "speed": "Vitesse de la chaise",
+        "speed_hint": "90 °/s, c’est un tour en 4 s.",
+        "turn": "Rotation avant le freinage",
+        "turn_hint": "Compté depuis le départ. La mise en vitesse dure toujours une demi-seconde.",
+        "brake": "Freinage",
+        "brake_hint": "Le temps que met la chaise à s’arrêter.",
+        "tau": "Extinction de la sensation",
+        "tau_hint": "Après ce temps, il reste un peu plus d’un tiers de la sensation de rotation.",
+        "caption": "Vu d’en haut : à gauche la chaise, à droite la même chaise telle qu’on la ressent. En bas, un canal vu par la tête qui tourne avec lui. Le décalage est dessiné très exagéré, le nombre à côté est celui du calcul.",
+        "lasts_tile": "Encore ressenti après l’arrêt",
+        "after_tile": "Ressenti à l’arrêt, en arrière",
+        "unfelt_tile": "En tournant, plus ressenti après",
+        "turns_tile": "Tours",
+        "turns_note": "ressentis : {{felt}} en avant, autant en arrière",
+        "shift_tile": "Décalage maximal du liquide",
+        "status": {
+          "turns": "La chaise tourne.",
+          "brakes": "La chaise freine.",
+          "stands": "La chaise est à l’arrêt.",
+          "nothing": "On ne ressent aucune rotation.",
+          "on": "On ressent une rotation en avant.",
+          "back": "On ressent une rotation en arrière."
+        }
+      },
+      "model": {
+        "intro": "Parce que le sens de la rotation, dans l’oreille, signale surtout comment une rotation change, et seulement pendant un moment. Après une minute de rotation régulière, son signal s’est presque éteint. L’arrêt est alors un changement aussi grand que le départ, mais à l’envers. On le ressent donc comme une rotation en arrière.",
+        "canal": "Chaque oreille abrite trois canaux semi-circulaires, de petits anneaux pleins de liquide. L’image en montre un. À un endroit, il est fermé par un clapet souple, la cupule, où plongent de fins cils sensoriels. Quand la tête se met à tourner, le liquide reste un peu en arrière et pousse la cupule de côté.",
+        "pendulum": "W. Steinhausen l’a décrit en 1933 comme un pendule fortement amorti, ici dans notre notation. Chaque changement de rotation pousse le liquide, le frottement dans le tube étroit le freine et la cupule le ramène comme un ressort.",
+        "shift": "On dit souvent qu’après l’arrêt le liquide continue de tourner dans l’oreille. Dans ce modèle, il ne le fait que quelques millièmes de seconde. À 90 °/s, il se décale de moins d’un demi-degré de l’anneau. Seul le retour est long, car la cupule souple repousse lentement le liquide dans le tube étroit. Le calcul prend T₁ = 5 ms et T₂ = 4,2 s. Pour T₂, les estimations vont jusqu’à 20 s.",
+        "feeling": "La sensation s’éteint plus lentement que la cupule, car le cerveau prolonge son signal. On l’a mesurée sur une chaise pivotante dans le noir : les gens tournaient une roue aussi vite qu’ils croyaient tourner eux-mêmes.",
+        "follows": "La vitesse ressentie suit chaque changement de rotation tout en s’éteignant sans cesse. Après le temps τ, il en reste 37 %. Chez les personnes non entraînées, c’était 8,89 s en moyenne.",
+        "lasts": "Voici combien de temps la fausse rotation reste sensible après l’arrêt. Comme limite, nous prenons 2,8 °/s, le seuil moyen mesuré dans le noir pour une rotation très lente vers la gauche ou la droite. Juste après l’arrêt, on est à 87 °/s, ce qui donne 31 s.",
+        "angle": "Voilà de combien on se sent tourné, déduit ici du modèle. Une fois la chaise arrêtée et la sensation éteinte, ω et f sont nuls, et φ aussi. Dans le modèle, on se sent donc ramené en arrière d’autant qu’on s’est senti avancer : des 15 tours en une minute, on en ressent 2,2 en avant et 2,2 en arrière.",
+        "people": "Les gens diffèrent beaucoup. Chez les personnes non entraînées de cette étude, τ allait de 5 à 14,5 s ; une autre étude a trouvé 25,6 s en moyenne dans son groupe témoin. Les danseuses et danseurs de ballet arrivaient à 7,24 s. Dans le modèle, la sensation dure alors 25 s au lieu de 31.",
+        "eyes": "Tout cela vaut les yeux fermés. S’ils sont ouverts, c’est la pièce qui semble tourner. Car les yeux suivent eux aussi le signal de l’oreille : ils dérivent lentement de côté et reviennent d’un bond, encore et encore.",
+        "sinking": "La même chose en descendant au lieu de tourner :"
+      },
+      "symbols": {
+        "z": "décalage du liquide dans l’anneau, en angle",
+        "omega": "vitesse de rotation ; avec un point : la rapidité de son changement",
+        "T1": "constante de temps courte : la vitesse à laquelle le liquide s’arrête",
+        "T2": "constante de temps longue : la lenteur du retour de la cupule",
+        "f": "vitesse de rotation ressentie, négative en arrière",
+        "tau": "constante de temps de la sensation",
+        "tend": "durée de la fausse rotation après l’arrêt",
+        "f0": "vitesse ressentie au moment où la chaise s’arrête",
+        "fmin": "seuil sous lequel nous comptons la rotation comme non ressentie",
+        "phi": "angle dont on se sent tourné",
+        "fa": "vitesse ressentie au début de la phase",
+        "t": "temps écoulé depuis le début de la phase",
+        "omegadot": "changement de vitesse par seconde, constant dans la phase"
+      },
+      "computed": {
+        "phases": "Le trajet a quatre phases : démarrer, tourner régulièrement, freiner, rester à l’arrêt. Dans chacune, la vitesse change régulièrement ou pas du tout. Il existe donc pour chacune une formule toute faite.",
+        "phase": "Ce qui reste de la sensation de la phase précédente s’éteint, et le changement de vitesse en crée une nouvelle.",
+        "liquid": "Pour le liquide, la même formule vaut avec T₂ au lieu de τ, multipliée par −T₁. Il y manque les premiers millièmes de seconde, où il se met en mouvement. Cela représente environ un pour mille.",
+        "left_out": "On a laissé de côté les yeux, une tête penchée et la nausée. Dans une autre étude, la sensation restait d’abord aussi forte un moment après l’arrêt ; ici, elle s’éteint aussitôt. L’étude n’a pas mesuré à quelle vitesse on croit tourner au début. Le modèle y met la vitesse réelle."
+      },
+      "sweet": {
+        "trick": "La force de la fausse rotation dépend de la durée. Après un seul tour en 4 s, on ressent encore beaucoup du départ, et l’arrêt l’annule en grande partie. Dans le modèle, il reste 32 °/s en arrière. Après 10 s de rotation, c’est 59 °/s, après 30 s déjà 85 sur 90 °/s au plus.",
+        "caption": "90 °/s, freinage en une demi-seconde, extinction de 8,89 s : la vitesse à laquelle on se sent tourner en arrière quand la chaise est à l’arrêt.",
+        "slowly": "Freiner lentement aide, mais il faut de la patience. Si, après une minute de rotation, le freinage dure 30 s au lieu d’une demi-seconde, on ressent encore à l’arrêt 26 °/s en arrière, et cela pendant 20 s.",
+        "spotting": "Qui fait des pirouettes garde la tête de face le plus longtemps possible, puis la tourne d’un coup. Dans une étude, les danseurs avaient ainsi moins le tournis. Notre canal ne l’explique pas : si la tête reste immobile la moitié de chaque tour, ce qui est notre hypothèse, il reste même dans le modèle, après dix tours de 4 s et un arrêt net, 99 °/s au lieu de 89. La raison est donc sans doute ailleurs, peut-être dans les yeux, qui voient ainsi un point fixe."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dizzy": {
+          "untrained": {
+            "title": "Personnes non entraînées",
+            "setting": "Une minute à 90 °/s, freinage en une demi-seconde.",
+            "reads": "Nigmatullina et ses collègues, 2015 : chez les personnes non entraînées, la sensation s’éteignait en moyenne avec 8,89 s.",
+            "why": "Lit la constante de temps sur la sensation calculée, 1 et 6 s après l’arrêt. La moyenne est mise dans le modèle ; on vérifie que l’extinction se fait bien ainsi."
+          },
+          "dancers": {
+            "title": "Danseurs de ballet",
+            "setting": "Le même trajet, la sensation s’éteint avec 7,24 s.",
+            "reads": "La même étude : chez les danseurs de ballet, c’était 7,24 s en moyenne.",
+            "why": "La même lecture avec la seconde moyenne. Les valeurs individuelles varient beaucoup, de 3,1 à 11 s."
+          },
+          "cupula": {
+            "title": "La cupule revient",
+            "setting": "Une minute à 90 °/s, freinage en une demi-seconde.",
+            "reads": "Dai et ses collègues, 1999 : 4,2 ± 0,6 s en moyenne chez dix personnes, estimé d’après leurs mouvements oculaires.",
+            "why": "Lit la constante de temps sur le décalage calculé du liquide. Elle est plus courte que celle de la sensation."
+          },
+          "mirror": {
+            "title": "L’arrêt est aussi fort que le départ",
+            "setting": "Une minute à 90 °/s, freinage en une demi-seconde.",
+            "reads": "Nigmatullina et ses collègues : les réponses à l’arrêt et au départ sont de même grandeur et opposées.",
+            "why": "Compare la vitesse ressentie à la fin du freinage à celle de la fin du démarrage. Après une minute, il reste encore un pour mille du départ ; on admet donc deux pour mille."
+          },
+          "pendulum": {
+            "title": "Le pendule entier",
+            "setting": "10 s à 90 °/s, freinage en une demi-seconde, observé 2 s après l’arrêt.",
+            "reads": "L’équation de Steinhausen, calculée pas à pas : le liquide est décalé de 0,24°.",
+            "why": "Vérifie la formule simple de la page sur le pendule entier. Elle néglige la mise en mouvement du liquide et s’écarte donc d’un peu plus d’un pour mille ; on en admet deux.",
+            "step": "Les m, k et a² de Steinhausen n’apparaissent que dans deux rapports, k/m = 1/T₁ + 1/T₂ et a²/m = 1/(T₁T₂). On y met 5 ms et 4,2 s, et on calcule selon Runge et Kutta par pas d’une milliseconde."
+          },
+          "felt_turns": {
+            "title": "Tours ressentis",
+            "setting": "10 s à 90 °/s, puis 10 s de freinage.",
+            "reads": "La vitesse ressentie, additionnée pas à pas tant qu’elle va en avant : 1,59 tour.",
+            "why": "Vérifie la formule φ = τ(ω − f). Quand on freine lentement, la sensation s’inverse déjà alors que la chaise tourne encore.",
+            "step": "De f′ = ω′ − f/τ, on tire f = τ(ω′ − f′). En additionnant, on obtient φ = τ(ω − f). φ est le plus grand au moment où f passe par zéro."
+          }
+        }
+      },
+      "symbols": {
+        "dizzy_z": "décalage du liquide dans l’anneau, en angle",
+        "dizzy_omega": "vitesse de rotation ; avec un point : la rapidité de son changement",
+        "dizzy_T1": "constante de temps courte : la vitesse à laquelle le liquide s’arrête",
+        "dizzy_T2": "constante de temps longue : la lenteur du retour de la cupule",
+        "dizzy_f": "vitesse de rotation ressentie, négative en arrière",
+        "dizzy_tau": "constante de temps de la sensation",
+        "dizzy_f0": "vitesse ressentie au début",
+        "dizzy_t": "temps écoulé depuis l’arrêt",
+        "dizzy_t12": "deux instants après l’arrêt, 1 et 6 s",
+        "dizzy_z0": "décalage au début",
+        "dizzy_fstop": "vitesse ressentie à la fin du freinage",
+        "dizzy_fstart": "vitesse ressentie à la fin du démarrage",
+        "dizzy_N": "tours ressentis en avant"
+      }
+    }
+  }
+}

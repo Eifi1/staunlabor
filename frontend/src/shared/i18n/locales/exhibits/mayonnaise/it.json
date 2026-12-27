@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "mayonnaise": {
+      "view_scene": "A sinistra le gocce d’olio al microscopio, a destra lo stesso in un bicchiere inclinato",
+      "view_chart": "Grafico: la rigidezza secondo la quota di olio",
+      "view_trick": "Grafico: quanto olio regge un tuorlo, secondo l’acqua aggiunta",
+      "at": {
+        "bowl": "In una ciotola un tuorlo, due cucchiai di aceto e molto olio. Chi incorpora l’olio lentamente non ottiene un liquido, ma una crema che sta ferma sul cucchiaio. Eppure è per l’80 % olio, e olio, aceto e tuorlo sono tutti liquidi.",
+        "you": "Qui si sbatte sullo schermo: lei sceglie l’olio, il tuorlo, l’acqua e quanto fini la frusta fa le gocce. A sinistra vede le gocce, a destra, nel bicchiere inclinato, se il tutto è elastico o scorre."
+      },
+      "play": {
+        "title": "Sbattere",
+        "hint": "Scelga una ciotola o la regoli lei. All’avvio si sbatte di nuovo: prima le gocce diventano fini, poi quelle senza protezione si riuniscono.",
+        "caption": "A sinistra un dettaglio largo circa {{um}} µm: olio, intorno a ogni goccia il tuorlo fin dove basta, acqua in mezzo. Disegno piatto, con gocce di grandezza simile; il bicchiere mostra solo se è elastico o scorre. Se inclinato resterebbe davvero al suo posto, la pagina non lo calcola.",
+        "choice": {
+          "mayonnaise": "Maionese",
+          "pinch": "Solo 1 g di tuorlo",
+          "bare": "Senza tuorlo",
+          "much": "Troppo olio",
+          "thin": "Molta acqua"
+        },
+        "status": {
+          "stands": "{{oil}} % di olio: il tuorlo copre tutte le gocce, che restano di {{um}} µm e si premono. La massa è elastica, con una rigidezza di {{pa}} Pa.",
+          "stands_merged": "{{oil}} % di olio: il tuorlo non basta per gocce di {{whisk}} µm. Si riuniscono finché le copre, a {{um}} µm. La massa è elastica, con una rigidezza di {{pa}} Pa.",
+          "runs": "{{oil}} % di olio: il tuorlo copre tutte le gocce, che restano di {{um}} µm. Ma hanno spazio e scivolano una accanto all’altra: scorre.",
+          "runs_merged": "{{oil}} % di olio: il tuorlo non basta per gocce di {{whisk}} µm. Si riuniscono finché le copre, a {{um}} µm. E hanno spazio: scorre.",
+          "breaks": "{{oil}} % di olio, più dell’84 % che il modello ammette: fra le gocce manca l’acqua e la maionese impazzisce. Con più acqua terrebbe.",
+          "splits": "Senza tuorlo niente protegge le gocce: si riuniscono finché l’olio sta di nuovo sopra l’acqua."
+        },
+        "oil_ml": "Olio",
+        "yolk_g": "Tuorlo",
+        "water_ml": "Aceto o acqua",
+        "whisk_um": "Gocce fatte dalla frusta",
+        "share": "Quota di olio",
+        "final": "Gocce alla fine",
+        "surface": "Superficie delle gocce",
+        "covered": "Il tuorlo copre",
+        "stiffness": "Rigidezza",
+        "most": "Olio che l’acqua permette",
+        "oil_ml_hint": "Una tazza è circa 240 mL.",
+        "yolk_g_hint": "Il tuorlo di un uovo grande pesa 17 g. Avvolge le gocce e porta un po’ d’acqua.",
+        "water_ml_hint": "Tutto ciò che è acquoso oltre al tuorlo: aceto, succo di limone, acqua.",
+        "whisk_um_hint": "Quanto diventano grandi le gocce sbattendo, in diametro. Più fini vuol dire più superficie."
+      },
+      "scene": {
+        "drops": "Gocce d’olio: {{um}} µm",
+        "no_drops": "Non ci sono più gocce d’olio",
+        "stands": "È elastica",
+        "runs": "Scorre",
+        "breaks": "Impazzita",
+        "splits": "Separato"
+      },
+      "chart": {
+        "axis": "Rigidezza in Pa, con gocce di {{um}} µm",
+        "share": "Quota di olio",
+        "caption": "Fino al 64 % le gocce hanno spazio, poi si premono e la massa comincia a fare da molla. In grigio: sopra l’84 % nel modello impazzisce. Il punto è la sua ciotola, finché tiene."
+      },
+      "model": {
+        "intro": "Olio e acqua non si mescolano. Sbattere divide soltanto l’olio in gocce, e dove due gocce nude si incontrano tornano a essere una. Due cose tengono insieme la maionese: un involucro intorno a ogni goccia e la ressa fra di esse.",
+        "coat": "L’involucro: proteine e grassi del tuorlo si depositano sull’olio. Ne servono circa 2 mg per metro quadrato; ne sono stati misurati da 1 a 3. Più fini sono le gocce, più superficie c’è da coprire. Se il tuorlo non basta, le gocce si riuniscono finché basta.",
+        "coat_reads": "Le gocce più piccole che il tuorlo può coprire tutt’intorno: tre cose le rendono più grosse, più olio, uno strato più spesso e meno tuorlo.",
+        "press": "La ressa: sfere uguali versate a caso riempiono al massimo circa il 64 % dello spazio. Se c’è più olio, le gocce devono appiattirsi contro le vicine. Ognuna tende a tornare rotonda, perché il suo olio ha una tensione superficiale verso l’acqua. Così fa da molla una massa in cui niente è solido.",
+        "press_reads": "La rigidezza: zero fino al 64 % di olio, poi crescente. Gocce grandi la metà la raddoppiano.",
+        "measured": "Lo si è misurato su cinque maionesi industriali con il 76 % di grassi, preso qui come quota del volume. Con gocce più grandi erano più molli, quasi come dice la formula. Per gocce di 4,5 µm e un taglio lento la linea attraverso i valori misurati dà 377 Pa, la formula 749, circa il doppio. Con un taglio più veloce uno dei campioni era più rigido, quindi la distanza era minore. La formula vale per gocce di una sola grandezza, e quelle miste hanno più spazio. E poi l’acqua: nella produzione l’84 % di olio è considerato il massimo.",
+        "ceiling_reads": "Tanto olio permette la parte acquosa della ciotola, tuorlo compreso. Cresce in proporzione all’acqua.",
+        "broken": "Oltre il limite le pellicole d’acqua fra le gocce sono troppo sottili e si strappano. L’olio in acqua diventa acqua in olio: la maionese è impazzita. Dove sta il limite dipende anche da come si sbatte e da quanto in fretta si aggiunge l’olio.",
+        "to_soap": "Anche il sapone si mette fra il grasso e l’acqua:",
+        "to_packing": "Quanto vicine possono stare le sfere:",
+        "to_ketchup": "Un’altra cosa che sta ferma e di colpo scorre:"
+      },
+      "computed": {
+        "merging": "Quanto in fretta si riuniscono le gocce è un’ipotesi semplice di questa pagina: più una goccia è nuda, più spesso si fonde. Ne viene un’equazione differenziale per la grandezza delle gocce.",
+        "merging_reads": "Le gocce piccole crescono, intanto gli involucri si chiudono, e a D ci si ferma. Senza tuorlo non c’è D, e la crescita non finisce mai.",
+        "solved": "L’equazione ha una soluzione chiusa, la curva logistica; il browser la calcola direttamente. Il tempo è contato in vite medie di una goccia nuda, perché il modello non dice quanti secondi siano.",
+        "assumed": "Si suppone che tutta la proteina del tuorlo, il 16 % del suo peso, vada alle gocce, a 2 mg per metro quadrato. La tensione dell’olio verso l’acqua è 11,6 mN/m, misurata con una delle proteine del tuorlo. E il tuorlo conta tutto come acqua, un grammo come un millilitro.",
+        "left_out": "Tralasciati: quanto sforzo la massa sopporta prima di scorrere, perché appena sopra il 64 % è già elastica, ma nel bicchiere inclinato probabilmente colerebbe via; gocce di grandezza diversa, che stanno più fitte, così che entrambi i limiti salgono; fili di proteina da goccia a goccia; la lenta risalita dell’olio nelle miscele liquide; sale, acido e calore."
+      },
+      "symbols": {
+        "D": "diametro delle gocce più piccole del tutto coperte",
+        "V": "volume dell’olio",
+        "Gamma": "strato: proteina per superficie",
+        "m": "proteina del tuorlo",
+        "G": "rigidezza, il modulo di taglio",
+        "phi": "quota dell’olio nel volume",
+        "gamma": "tensione superficiale dell’olio verso l’acqua",
+        "R": "raggio delle gocce",
+        "Vmax": "il massimo di olio",
+        "Vw": "tuorlo e acqua insieme",
+        "d": "diametro delle gocce",
+        "t": "tempo, in vite medie di una goccia nuda"
+      },
+      "sweet": {
+        "answer": "La maionese sta insieme perché il tuorlo avvolge ogni goccia d’olio, così che non si fondono. E sta su perché c’è così poca acqua che le gocce si premono a vicenda.",
+        "trick": "Sorprende che cosa finisce per primo. Nel modello un tuorlo copre circa 1350 m²; le gocce della maionese qui sopra ne hanno 180. Con gocce di 5 µm basterebbe a rivestire 1,1 L di olio. Ma con 20 mL di aceto ci si ferma a 194 mL, senza a 89: manca l’acqua, non il tuorlo.",
+        "caption": "Quanto olio regge un tuorlo, con gocce di 5 µm. Nella zona colorata l’acqua basta; solo con circa 200 mL d’acqua comincia a mancare il tuorlo.",
+        "rule": "La regola di cucina «una tazza d’olio, 240 mL, per tuorlo» vuol dire lo stesso, secondo il libro di cucina di Wikibooks: conta senza acqua aggiunta. Con acqua a sufficienza un tuorlo basterebbe per almeno 24 L di maionese. Nel modello riesce solo con gocce grosse, 85 µm con l’80 % di olio. La stessa pagina ammette in cucina fino al 95 % di olio, più dell’84 % della fabbrica; il limite non è netto.",
+        "axis_oil": "Olio per un tuorlo, mL",
+        "axis_water": "Aceto o acqua, mL",
+        "by_coat": "Sopra manca il tuorlo",
+        "by_water": "A sinistra manca l’acqua",
+        "here": "La maionese di sopra"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mayonnaise": {
+          "surface": {
+            "title": "100 mL di olio in gocce di 6 µm: 100 m²",
+            "setting": "100 mL di olio, gocce di 6 µm.",
+            "reads": "La superficie di tutte le gocce insieme.",
+            "why": "Verifica a mente quanto c’è da coprire: per le sfere la superficie è 6 volte il volume diviso il diametro."
+          },
+          "coat": {
+            "title": "Con 1 g di tuorlo le gocce arrivano a 11,3 µm",
+            "setting": "150 mL di olio, 1 g di tuorlo, 36 mL di acqua, sbattuto a 5 µm.",
+            "reads": "La grandezza alla quale niente si riunisce più.",
+            "why": "Verifica il cuore della prima parte: è il tuorlo a fissare la grandezza delle gocce, non la frusta.",
+            "step": "La fonte dà la formula per granelli solidi sulle gocce. Qui al posto dell’area di un granello c’è la proteina per superficie: il 15,86 % di 1 g, a 2 mg per m², copre 79,3 m²."
+          },
+          "merge": {
+            "title": "Dopo tre vite medie le gocce misurano 7,7 µm",
+            "setting": "150 mL di olio, 1 g di tuorlo, 36 mL di acqua, sbattuto a 5 µm; tre vite medie di una goccia nuda.",
+            "reads": "La grandezza delle gocce lungo il percorso.",
+            "why": "Verifica la soluzione chiusa contro l’equazione, calcolata in 6000 piccoli passi.",
+            "step": "La fonte dice che la fusione finisce appena è coperto abbastanza. Che il numero di gocce cali al ritmo della superficie nuda è un’ipotesi fatta qui; il numero va come 1/d³, da cui il terzo."
+          },
+          "stiff": {
+            "title": "La maionese qui sopra ha una rigidezza di circa 1000 Pa",
+            "setting": "150 mL di olio, 17 g di tuorlo, 20 mL di aceto, gocce di 5 µm.",
+            "reads": "La rigidezza secondo la seconda formula dello stesso lavoro.",
+            "why": "Confronta due formule per la stessa cosa. Secondo la fonte differiscono di circa il 10 %; tanto è ammesso. Rispetto alla maionese misurata la formula sbaglia di più: circa il doppio della rigidezza a taglio lento."
+          },
+          "finer": {
+            "title": "Gocce più fini, maionese più rigida: 1,58 volte",
+            "setting": "Gocce di 4,53 µm confrontate con 6,85 µm; il pulsante imposta le più fini.",
+            "reads": "Rigidezza della più fine divisa per quella della più grossa di cinque maionesi.",
+            "why": "Confronta con maionese misurata l’effetto della grandezza delle gocce: il modello dà 1,51. È ammesso il 5 %. La linea della misura è adattata ai cinque campioni."
+          },
+          "ceiling": {
+            "title": "Un tuorlo e 20 mL di aceto permettono 194 mL di olio",
+            "setting": "17 g di tuorlo, 20 mL di aceto; il pulsante imposta 194 mL di olio.",
+            "reads": "Il massimo di olio prima che manchi l’acqua.",
+            "why": "Verifica il limite della pagina. Una goccia d’olio in più e la maionese sullo schermo impazzisce.",
+            "step": "84 % di olio vuol dire 84 parti di olio per 16 di parte acquosa. 17 g di tuorlo contano come 17 mL: insieme 37 mL."
+          }
+        }
+      },
+      "symbols": {
+        "mayonnaise_oil": "volume dell’olio",
+        "mayonnaise_drop": "diametro delle gocce",
+        "mayonnaise_end": "diametro delle gocce più piccole del tutto coperte",
+        "mayonnaise_load": "strato: proteina per superficie",
+        "mayonnaise_protein": "proteina del tuorlo",
+        "mayonnaise_time": "tempo, in vite medie di una goccia nuda",
+        "mayonnaise_stiffness": "rigidezza, il modulo di taglio",
+        "mayonnaise_share": "quota dell’olio nel volume",
+        "mayonnaise_tension": "tensione superficiale dell’olio verso l’acqua",
+        "mayonnaise_radius": "raggio delle gocce",
+        "mayonnaise_most": "il massimo di olio",
+        "mayonnaise_surface": "superficie di tutte le gocce",
+        "mayonnaise_over": "quota di olio oltre il 64 %"
+      }
+    }
+  }
+}

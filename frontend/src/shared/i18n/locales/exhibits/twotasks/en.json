@@ -1,0 +1,212 @@
+{
+  "experiments": {
+    "twotasks": {
+      "at": {
+        "cards": "A digit wanders through four boxes. There are two easy questions about it: is it smaller or larger than 5? Is it odd or even? First each question comes alone, then they take turns, and at the end each comes alone again.",
+        "do": "Answer with the two buttons on the page or with the arrow keys: left for smaller and for odd, right for larger and for even. Afterwards you see your times in three heaps. Further down a model shows what happens when two cards come almost together.",
+        "private": "Every card waits until you answer. Your times stay on this page: nothing is stored, nothing is sent. A run is an experiment, not a test of you."
+      },
+      "view_run": "A digit in one of four boxes, the questions above and below; at the bottom the answer times in three heaps",
+      "view_stages": "The model: two cards on an axis of time, between them the one row for deciding",
+      "view_wait": "How long the second answer takes, by how much later the second card comes",
+      "view_measured": "Measured means as three bars: task alone 733 ms, same task in a mixed row 800 ms, new task 836 ms",
+      "kinds": {
+        "alone": "alone",
+        "same": "same question",
+        "new": "new question"
+      },
+      "questions": {
+        "size": "Smaller or larger than 5?",
+        "parity": "Odd or even?"
+      },
+      "keys": {
+        "left_size": "smaller",
+        "right_size": "larger",
+        "left_parity": "odd",
+        "right_parity": "even"
+      },
+      "chart": {
+        "answer": "answer time, seconds",
+        "time": "time from the first card, seconds",
+        "second": "second answer after its own card, seconds",
+        "delay": "delay of the second card, seconds"
+      },
+      "stages": {
+        "first": "card 1",
+        "head": "deciding",
+        "second": "card 2",
+        "see": "seeing",
+        "press": "pressing",
+        "change": "changing question",
+        "wait": "waiting"
+      },
+      "trick": {
+        "alone": "one task alone",
+        "same": "mixed row, same task as before",
+        "new": "mixed row, new task"
+      },
+      "run": {
+        "title": "Two questions taking turns",
+        "hint": "Answer as fast as you can without guessing. The question always stands beside the row in which the digit appears: one above, one below. The digit goes round clockwise, so you always know what comes next.",
+        "start": "Start",
+        "stop": "Stop",
+        "go_on": "Begin the round",
+        "answers": "Your answer",
+        "count": "Cards",
+        "round": "Round {{n}} of {{all}}",
+        "warm_up": "Round {{n}} of {{all}}: this card does not count",
+        "progress": "Card {{n}} of {{all}}",
+        "caption": "Each dot is an answer, an open ring a wrong one, the line the middle time of the right ones. Anything longer than 5 seconds stands at the far right.",
+        "alone_tile": "Question alone",
+        "same_tile": "Mixed, same question",
+        "new_tile": "Mixed, new question",
+        "switching_tile": "Cost of changing",
+        "mixing_tile": "Cost of mixing",
+        "wrong": "middle time; wrong: {{wrong}} of {{all}}",
+        "span": "uncertain between {{low}} and {{high}} ms",
+        "status": {
+          "idle": "This is what a card looks like: the 7 stands in the upper row, so the question is whether it is smaller or larger than 5. Right would be correct.",
+          "ready_alone": "In this round only one question counts: {{question}}",
+          "ready_mixed": "Now the questions take turns: two cards the upper one, two cards the lower one.",
+          "running": "The run is on. Every card waits for your answer.",
+          "few": "Too few right answers for a comparison. It takes three in each heap.",
+          "switching_slower": "After a change of question you took {{ms}} ms longer; anything between {{low}} and {{high}} ms is quite possible.",
+          "switching_faster": "After a change of question you were {{ms}} ms faster here; a second run shows whether it stays so.",
+          "switching_unsure": "Whether changing the question cost you time this run cannot say for sure: measured {{ms}} ms, quite possibly between {{low}} and {{high}} ms.",
+          "mixing_slower": "Mixing alone, with the same question, cost {{ms}} ms ({{low}} to {{high}}).",
+          "mixing_faster": "With the same question you were even {{ms}} ms faster in the mixed round than alone (a difference of {{low}} to {{high}} ms).",
+          "mixing_unsure": "Whether mixing costs time with the same question stays open: measured {{ms}} ms ({{low}} to {{high}})."
+        }
+      },
+      "play": {
+        "title": "Two cards, almost together",
+        "hint": "A model, not a picture of the brain. Each card is seen, decided on and answered with a press. Seeing and pressing may overlap; the middle row has room for one decision at a time.",
+        "caption_stages": "The first card above, the second below. While the middle row is deciding on the first and then changing the question, the second waits (dashed).",
+        "caption_wait": "The later the second card comes, the shorter it waits. Dashed: how long an answer takes alone. The dot is your setting.",
+        "delay_ms": "Delay of the second card",
+        "delay_ms_hint": "0 means that both cards appear at the same moment.",
+        "see_ms": "Seeing",
+        "see_ms_hint": "Until it is clear what stands on the card. This can go on for both cards at the same time.",
+        "decide_ms": "Deciding",
+        "decide_ms_hint": "Which key is the right one. Deciding for longer means that the second card waits longer too.",
+        "switch_ms": "Changing the question",
+        "switch_ms_hint": "0 means that both cards have the same question, or that the change costs nothing.",
+        "press_ms": "Pressing",
+        "press_ms_hint": "From the decision to the press. Nothing waits for it here: the next decision can already begin.",
+        "first_tile": "First answer",
+        "first_note": "as long as alone",
+        "second_tile": "Second answer",
+        "second_note": "from its own card; of this waiting: {{wait}} ms",
+        "both_tile": "Both done",
+        "both_note": "from the first card; strictly one after the other: {{ms}} ms",
+        "free_tile": "No waiting from",
+        "free_note": "delay of the second card",
+        "status": {
+          "waits": "In the model the second answer comes {{second}} ms after its card instead of {{alone}} ms: its decision waits for the difference, {{wait}} ms.",
+          "free": "Here no decision waits: by the time the second card is seen, the first is decided on and the question changed. Each answer takes {{alone}} ms.",
+          "in_turn": "One after the other: the second card comes only once the first is answered. Each answer takes {{alone}} ms."
+        }
+      },
+      "model": {
+        "intro": "The model divides an answer into three pieces: seeing, deciding, pressing. That is how Mariano Sigman and Stanislas Dehaene describe it (2005). Seeing and pressing go on beside anything else; deciding is a bottleneck: two decisions do not fit through side by side.",
+        "alone": "One card alone: the three pieces follow one another. In the model the first of two cards takes exactly as long.",
+        "begins": "The second decision begins once both hold: the first card is decided on and the question changed, and the second card is seen. The later of the two counts.",
+        "second": "From the start of the second decision, deciding and pressing are still to come. The count begins at the moment the second card appears.",
+        "wait": "This is how long the second card waits. Every millisecond it comes later saves it a millisecond of waiting, until there is nothing left to wait for.",
+        "numbers": "With the page’s starting values one answer alone takes 700 ms. If both cards come together, the second takes 1080 ms: it waits 300 ms for the first decision and 80 ms for the change of question. Even so both are done after 1080 ms; strictly one after the other it would be 1400 ms. So in the model overlapping is not for nothing. From a delay of 380 ms on, nothing waits any more.",
+        "assumed": "The sliders’ times are round, assumed numbers, not measurements. Only the change of question lies close to one: in 2018 Patricia Hirsch and others found that a change delayed the second of two tasks by 81 ms on average.",
+        "other": "The bottleneck is one reading. Another says that both tasks share a limited supply of attention. And where the model leaves the first answer untouched, Sigman and Dehaene measured something else: it too came more slowly when a second task was to follow."
+      },
+      "computed": {
+        "costs": "For your heaps the page works out two differences. Changing compares a new and the same question within the mixed round. Mixing compares the same question there with the question alone.",
+        "rounds": "In the mixed round 16 or 32 cards are counted, half of them with a new question, and as many alone. The first card of each round does not count. The single questions come before and after the mixed round: if practice makes you steadily faster, that touches both sides alike.",
+        "sure": "What is compared is the middle time of the right answers; a single very late one hardly changes it. How sure a difference is, the computer tests like this: it draws a thousand times anew from your own times, putting each back, and takes the difference each time. The middle 95 % of these are the span given. With so few cards that too is only an estimate.",
+        "left_out": "Your times also hold the sluggishness of screen and key; it sits in all three heaps and largely drops out of the differences. The model of the two cards lacks chance and mistakes, practice and the cost of mixing. It also changes the question wholly in advance if there is time enough: at a delay of 600 ms the change costs nothing more with the starting values. Hirsch and others found about the same cost there as at 100 ms."
+      },
+      "sweet": {
+        "trick": "Two things at once? Seeing and pressing: yes. Deciding: in the model, no. What feels like at once is there a quick one after the other, and whoever changes the question in between pays for that as well.",
+        "numbers": "Hirsch and others had 32 people sort digits into even and odd and letters into vowels and consonants. Alone they took 733 ms on average. In the mixed row it was 800 ms even when the task stayed the same, and 836 ms when it was new. So mixing cost 67 ms, and changing another 36 ms.",
+        "caption": "Hirsch, Nolden, Declerck and Koch 2018: means of 32 people, corrected for mistakes. In brackets, what is added to the bar above.",
+        "together": "In 2006 Sigman and Dehaene showed a number and played a tone at the same moment; each called for a key. In only 0.8 % of the trials did the two answers lie less than 150 ms apart, although the participants were to answer both as fast as possible.",
+        "more": "Practice helps: in several studies the cost of changing shrank over several sessions. Why even a single decision takes time, and what disturbs it, is shown by:"
+      },
+      "symbols": {
+        "T": "time of one answer alone",
+        "S": "seeing",
+        "E": "deciding",
+        "D": "pressing",
+        "b": "start of the second decision, from the first card",
+        "U": "change of question",
+        "V": "delay of the second card",
+        "T2": "time of the second answer, from its own card",
+        "W": "waiting of the second card",
+        "KU": "cost of changing",
+        "KM": "cost of mixing",
+        "mn": "middle time in the mixed round, new question",
+        "mg": "middle time in the mixed round, same question",
+        "ma": "middle time of the question alone"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twotasks_T2": "time of the second answer, from its own card",
+        "twotasks_U": "change of question",
+        "twotasks_S": "seeing",
+        "twotasks_E": "deciding",
+        "twotasks_D": "pressing",
+        "twotasks_KM": "cost of mixing",
+        "twotasks_mg": "mean time in the mixed row, same task",
+        "twotasks_ma": "mean time of one task alone",
+        "twotasks_V1": "smaller delay of the second card",
+        "twotasks_V2": "larger delay of the second card",
+        "twotasks_V0": "least delay without waiting",
+        "twotasks_q": "share of cards with a new question",
+        "twotasks_nn": "counted cards with a new question",
+        "twotasks_n": "counted cards of the mixed round"
+      },
+      "cases": {
+        "twotasks": {
+          "mixing": {
+            "title": "Mixing costs 67 ms",
+            "setting": "The page’s starting values.",
+            "reads": "The same task in the mixed row, compared with the task alone.",
+            "why": "Checks that the bars at the trick show the 67 ms measured. It has nothing to do with the model."
+          },
+          "change": {
+            "title": "A change delays by 81 ms",
+            "setting": "Delay 100 ms, change of question 81 ms, otherwise the starting values.",
+            "reads": "This much later the second answer comes if the question changes in between.",
+            "why": "Checks that the model passes on the measured extra 81 ms in full. It was measured as the mean over delays of 100 and 600 ms; at 600 ms the model would pass on nothing."
+          },
+          "slope": {
+            "title": "200 ms later, 200 ms less",
+            "setting": "Delay 100 ms, otherwise the starting values; compared with a delay of 300 ms.",
+            "reads": "Where there is waiting, the second answer’s time falls with a slope of −1.",
+            "why": "Checks the sloping line in the chart: the two delays lie 200 ms apart, and that is what the second answer saves."
+          },
+          "second": {
+            "title": "Both at once: 1080 ms for the second",
+            "setting": "The page’s starting values.",
+            "reads": "Seeing, the first card’s decision, the change of question, then its own decision and the press.",
+            "why": "Checks the heart of the page: the second answer takes 1080 ms instead of 700 ms.",
+            "step": "Both cards are seen at once, 200 ms. By the one source the second decision starts only after the first (300 ms), by the other the change lies in between (80 ms). Then 300 and 200 ms follow."
+          },
+          "free": {
+            "title": "No waiting from 380 ms",
+            "setting": "Delay 380 ms, otherwise the starting values.",
+            "reads": "The least delay at which the second answer comes as fast as alone.",
+            "why": "Checks the line’s bend at 380 ms. For this the model is searched millisecond by millisecond.",
+            "step": "Nothing waits if delay and seeing together take as long as seeing, the first decision and the change. Seeing stands on both sides and drops out: 300 + 80 ms."
+          },
+          "runs": {
+            "title": "In the mixed round: 50 % new questions",
+            "setting": "The page’s starting values.",
+            "reads": "How many of the counted cards in the mixed round bring a new question.",
+            "why": "Checks the cards of your run, here with 32 mixed ones: 50 % new and 50 % same questions, so that both heaps are equally large.",
+            "step": "In the pattern AABBAABB every change is followed by a repeat. The first card of the round does not count, after it the two alternate: 16 of 32."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "waterhammer": {
+      "at": {
+        "wall": "A mosógépben elég a víz, a szelepe becsapódik, és a falban durran valami. A csőben a víz az imént még száguldott, most egy csapásra meg kellene állnia. Nem tud: először csak a szelepnél lévő víz áll meg, a többi pedig hátulról tolja.",
+        "you": "Itt egy 10 m hosszú rézcsövet lát a fővezeték és a csap között. Ön dönti el, milyen gyorsan zár a csap, és nézheti, ahogy a nyomáshullám ide-oda fut a csőben."
+      },
+      "view_scene": "Fent a cső a fővezetéktől a csapig, a nyomással és az áramlással; lent a csapnál mért nyomás az időben",
+      "view_trick": "A nyomásnövekedés a csapnál a zárási idő szerint, rézre és puha műanyagra: először állandó, aztán csökken, végül mindkettőre ugyanaz",
+      "scene": {
+        "main": "Fővezeték: {{bar}} bar",
+        "tap": "a csapnál: {{bar}} bar",
+        "pressure": "Nyomás a csapnál, bar",
+        "time": "Idő, ms"
+      },
+      "chart": {
+        "surge": "Nyomásnövekedés, bar",
+        "close": "Zárási idő, ms",
+        "blink": "szempillantás",
+        "copper": "réz",
+        "pe": "puha műanyag (PE)"
+      },
+      "play": {
+        "title": "Zárja el a csapot",
+        "hint": "Indítsa el a hullámot. Aztán zárja a csapot lassabban, míg az ütésből alig marad valami.",
+        "material": "A cső",
+        "materials": {
+          "copper": "Réz",
+          "steel": "Acél",
+          "pvc": "Kemény PVC",
+          "pe": "Puha PE"
+        },
+        "caption": "A teljes görbe a valóságban {{ms}} ms, itt {{s}} s. A szürke sávban a csap éppen zár. A csőben az egyik szín a fővezetéknél nagyobb nyomást jelez, a másik kisebbet; a nyilak mutatják, merre folyik a víz. A csapnál nyíló rést nagyítva rajzoltuk.",
+        "close_ms": "A csap zárási ideje",
+        "close_ms_hint": "Ennyi idő alatt lassul le egyenletesen a víz a csapnál, míg megáll. Jelölések: 5 ms egy mágnesszelep, 100 ms egy rövid szempillantás.",
+        "speed_m_s": "A víz sebessége",
+        "speed_m_s_hint": "Ilyen gyorsan folyik a víz a csőben, mielőtt a csap zár. Kétszeres sebesség kétszeres nyomásnövekedést ad.",
+        "length_m": "A cső hossza",
+        "length_m_hint": "A fővezetéktől a csapig. Hosszú csőben tovább tart a hullám útja, és egy lassabb csap is üt még.",
+        "bore_mm": "Belső átmérő",
+        "bore_mm_hint": "Azonos falvastagságnál a tágabb cső jobban enged. És ugyanaz a nyomás nagyobb felületet tol.",
+        "wall_mm": "Falvastagság",
+        "wall_mm_hint": "A vékony fal enged, és lassítja a hullámot.",
+        "main_bar": "Nyomás a fővezetékben",
+        "main_bar_hint": "A levegő nyomása felett. Az első ütésen nem változtat. De minél nagyobb, annál hamarabb zárja be a rést a csapnál.",
+        "surge": "Nyomásnövekedés",
+        "force": "Lökés a csővégen",
+        "force_note": "nyomásnövekedés szorozva a keresztmetszettel",
+        "wave": "A hullám sebessége",
+        "round": "A hullám oda-vissza útja",
+        "highest": "Legnagyobb nyomás a csapnál",
+        "highest_note": "a modellben, súrlódás nélkül",
+        "gap": "Legnagyobb rés a csapnál",
+        "gap_note": "ahol a víz elszakad",
+        "status": {
+          "full": "A csap {{close}} ms után zárva van, mielőtt a hullám {{round}} ms-nál visszaérne. A nyomás a teljes {{surge}} barral nő.",
+          "part": "A hullám {{round}} ms után visszaér, mielőtt a csap egészen bezárna, és tehermentesíti. A nyomás csak {{surge}} barral nő.",
+          "torn": "Ezután a víz elszakad a csaptól, és rés nyílik."
+        }
+      },
+      "sweet": {
+        "trick": "A cső túlsó végén a víz csak akkor tudja meg, hogy a csap zárva van, amikor odaér a nyomáshullám. Itt 1334 m/s-mal fut, és a 10 m-t oda-vissza 15 ms alatt teszi meg. Ha a csap ennél hamarabb zár, a nyomás a teljes 20 barral nő, bármilyen hosszú is a cső. Ha lassabban zár, a hullám időben visszaér, és enyhíti a nyomást.",
+        "blink": "Egy szempillantás 100 ms vagy annál is hosszabb. Ha a csap 100 ms alatt zár, itt 3 bar marad. Kézzel aligha lehet a 15 ms-ot megközelíteni; részben ezért nevezi a KSB szivattyúgyártó a házi vezetékek nyomáslökéseit jelentéktelennek. A mosó- és mosogatógépek mágnesszelepei viszont ezredmásodpercek alatt zárnak, és akkor durran.",
+        "caption": "Az oldal csöve rézből és puha műanyagból. Amíg a csap hamarabb zár, mint ahogy a hullám oda-vissza fut, a növekedés ugyanaz marad. Utána csökken. Műanyagban a gyors ütés jóval kisebb. Lassú zárásnál a puha fal már nem segít.",
+        "slow": "A növekedés, ha a csap lassabban zár, mint ahogy a hullám oda-vissza fut (Michaud képlete). Azt feltételezi, hogy a víz egyenletesen lassul. Sok szelep a java részét csak az út végén fojtja el; akkor nagyobb az ütés."
+      },
+      "model": {
+        "intro": "Amikor a csap zár, először a mellette lévő víz áll meg. A hátulról nyomuló víz összenyomja, és kissé kitágítja a csövet. Aztán megáll a következő réteg is. Így egy határ fut végig a csövön: mögötte a víz nagy nyomás alatt áll, előtte még úgy folyik, mintha semmi sem történt volna.",
+        "surge": "A nyomásnövekedés, ha a víz egy csapásra megáll (Zsukovszkij képlete). A cső hossza nem szerepel benne.",
+        "numbers": "A víz itt 1,5 m/s-mal halad, olyan gyorsan, mint egy gyalogos. Mégis 20 bar lesz belőle, mert a hullám másodpercenként 1334 m vizet állítana meg. A 13 mm-es cső végét ez a nyomás 265 N erővel löki, ennyi 27 kg súlya.",
+        "wave": "A nyomáshullám sebessége (Korteweg képlete). Fent az áll, milyen merev a víz, lent az, mennyire enged a fal.",
+        "walls": "Szabad vízben 1485 m/s lenne. A rézfal alig enged. Egy ugyanekkora puha polietilén csőben a hullám csak 237 m/s-mal fut, és a 20 barból 3,6 lesz. A műanyag csövek fala azonban vastagabb, a képlet pedig vékony falra készült. Már kevés levegő a vízben is erősen lassítja a hullámot; ez itt hiányzik.",
+        "round": "Ennyi idő múlva ér vissza a hullám a csaphoz. A fővezetékben a nyomás nem változik; ott a hullám megfordul, és magával hozza az alacsony nyomást. A rézcsőnél ez 15 ms, a puha csőnél 84 ms.",
+        "gap": "Amikor a hullám visszaér, a víz visszafelé folyik, és húzza a zárt csapot. Ott a nyomásnak annyival kellene esnie, amennyivel előbb nőtt. De a levegőhöz képest nagyjából −1 bar alatt a víz elpárolog. Elszakad, rés nyílik, és amikor a víz visszatér, újra üt. A második ütés felülmúlhatja az elsőt: a modellben, a kiinduló értékekkel, 31 bar 23 helyett. Ezek a csúcsok apróságokon múlnak, és a valóságban a súrlódás csökkenti őket.",
+        "noise": "Magát a durranást a modell nem számolja. Akkor halljuk, amikor a hullám szelepekhez, könyökökhöz és tartókhoz ér, és a cső megrándul. Ha a csövet jól rögzítik, alig durran, de a nyomás ugyanaz marad.",
+        "to_ram": "Ugyanez az ütés szivattyúként:",
+        "to_cableecho": "A feszültség is hullámként fut, és a végén megfordul:"
+      },
+      "computed": {
+        "system": "A nyomás és az áramlás a cső minden pontján összefügg, és mindkettő csak akkor változik, amikor egy hullám elhalad. A csövet 32 darabra osztjuk. Egy időlépés pontosan addig tart, amíg a hullám egy darabon végigér.",
+        "step": "Az új nyomás egy helyen, a két szomszéd egy lépéssel korábbi értékeiből (karakterisztikák módszere). Hasonlóan adódik az új áramlás.",
+        "solved": "A fővezetéknél a nyomás rögzített, a csapnál az áramlás adott. Ha a nyomás valahol −0,99 bar alá esne, ott megtartjuk. Ekkor rés nyílik, és a víz a két oldalán eltérő sebességgel fut, amíg a rés be nem zárul. A számítás addig tart, amíg a hullám a zárás után még tizenkétszer oda-vissza fut.",
+        "left_out": "Nincs a modellben: a súrlódás, ezért itt a kopogás sosem ér véget, míg a valóságban elhal. Hiányzik a vízben lévő levegő, a könyökök és elágazások, a cső rándulása és az is, ahogyan egy igazi szelep zár.",
+        "values": "A számítás ezekkel a merevségekkel dolgozik: víz K = 2,2 GPa, réz E = 120 GPa, acél 200 GPa, PVC 3 GPa. A puha polietilén 0,75 GPa-ja nem táblázatból való: abból a 231 m/s-ból számoltuk vissza, amelyet Bergant és mások a kísérleti berendezésük műanyag csövére megadnak."
+      },
+      "symbols": {
+        "dp": "nyomásnövekedés a csapnál",
+        "rho": "a víz sűrűsége",
+        "c": "a nyomáshullám sebessége a csőben",
+        "v": "a víz sebessége a zárás előtt",
+        "K": "a víz kompressziós modulusa: mennyire áll ellen az összenyomásnak",
+        "D": "a cső belső átmérője",
+        "E": "a fal rugalmassági modulusa: mennyire merev az anyaga",
+        "e": "falvastagság",
+        "L": "a cső hossza",
+        "tc": "a csap zárási ideje",
+        "T": "a hullám oda-vissza útjának ideje",
+        "p": "új nyomás az adott helyen",
+        "pAB": "nyomás a szomszédoknál, A a fővezeték, B a csap felől",
+        "uAB": "áramlás a szomszédoknál, a csap felé számítva"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "waterhammer_dp": "nyomásnövekedés a csapnál",
+        "waterhammer_rho": "a víz sűrűsége",
+        "waterhammer_c": "a nyomáshullám sebessége a csőben",
+        "waterhammer_v": "a víz sebessége a zárás előtt",
+        "waterhammer_K": "a víz kompressziós modulusa: mennyire áll ellen az összenyomásnak",
+        "waterhammer_D": "a cső belső átmérője",
+        "waterhammer_E": "a fal rugalmassági modulusa: mennyire merev az anyaga",
+        "waterhammer_e": "falvastagság",
+        "waterhammer_L": "a cső hossza",
+        "waterhammer_tc": "a csap zárási ideje",
+        "waterhammer_H": "nyomásmagasság: az ilyen nyomású vízoszlop magassága",
+        "waterhammer_g": "nehézségi gyorsulás",
+        "waterhammer_p": "legnagyobb nyomás a csapnál"
+      },
+      "cases": {
+        "waterhammer": {
+          "speed": {
+            "title": "Acélcső: 1315 m/s",
+            "setting": "Acélcső, belül 100 mm, fala 4 mm, a víz 2 m/s-mal folyik, a zárás 5 ms. A példában 500 m hosszú, itt 50; gyors zárásnál a hossz nem számít.",
+            "reads": "A nyomáshullám sebességét.",
+            "why": "Azt ellenőrzi, hogy az engedő fal annyira lassítja-e a hullámot, mint egy szoftvergyártó kidolgozott példájában."
+          },
+          "surge": {
+            "title": "Acélcső: 26,2 bar",
+            "setting": "Acélcső, belül 100 mm, fala 4 mm, a víz 2 m/s-mal folyik, a zárás 5 ms. A példában 500 m hosszú, itt 50; gyors zárásnál a hossz nem számít.",
+            "reads": "A nyomásnövekedést a csapnál.",
+            "why": "Zsukovszkij képletét ellenőrzi, amelyről ez az oldal szól. A forrás 26,2 barra kerekít."
+          },
+          "plastic": {
+            "title": "PVC-cső: 7,5 bar",
+            "setting": "Ugyanez a vezeték PVC-ből, 5 mm-es fallal, megint 2 m/s és 5 ms.",
+            "reads": "A nyomásnövekedést a csapnál.",
+            "why": "Azt ellenőrzi, hogy a puha fal annyira tompítja-e a gyors ütést, mint a forrásban."
+          },
+          "slow": {
+            "title": "100 ms alatt zárva: 2,99 bar",
+            "setting": "Az oldal 10 m hosszú rézcsöve, a víz 1,5 m/s-mal folyik.",
+            "reads": "A legnagyobb nyomást a csapnál, a fővezetéké nélkül.",
+            "why": "Azt ellenőrzi, hogy a lépésenként számolt hullám lassú zárásnál Michaud képletére vezet-e."
+          },
+          "bench": {
+            "title": "Adelaide-i próbapad: 5,77 bar",
+            "setting": "37,2 m-es rézcső, belül 22 mm, fala 1,6 mm; a víz 0,2 m/s-mal folyik, 32 m nyomásmagasság, zárás 9 ms alatt.",
+            "reads": "A legnagyobb nyomást a csapnál, a levegőé felett.",
+            "why": "Egy kutatócsoport saját kísérleti csövére végzett számításával vet össze: 58,9 m nyomásmagasság. Ők 1319 m/s-ot vesznek a hullámra, a képlet 1327-et ad; 0,4 % a megengedett."
+          },
+          "torn": {
+            "title": "Elszakadt vízoszlop: 10,1 bar",
+            "setting": "Ugyanez a rézcső 0,3 m/s-mal és csak 22 m nyomásmagassággal: a víz elszakad a szeleptől.",
+            "reads": "A legnagyobb nyomást a csapnál, a levegőé felett.",
+            "why": "A csapnál nyíló rést ellenőrzi: az elszakadás utáni csúcsnak annyira kell felülmúlnia az első ütést, mint a csoport számításában, 102,7 m. Itt 110 m, mert hiányzik a súrlódás; 8 % a megengedett."
+          }
+        }
+      }
+    }
+  }
+}

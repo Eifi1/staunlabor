@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "stairclimb": {
+      "at": {
+        "stairs": "Egy lépcső, egy ember és egy tábla csokoládé. Minden lépcsőfok egy kicsit feljebb emeli az egész testet, és az ehhez szükséges energia az ételből származik.",
+        "page": "Küldje fel az illetőt: egy emeletre, egy lépcsőházba, az Eiffel-toronyra vagy olyan magasra, mint az Everest. Előbb tippeljen: elég egy kocka csokoládé, egy sor, vagy az egész tábla kell?"
+      },
+      "view_climb": "Balra egy tábla csokoládé és az, amivé az energiája lett, jobbra egy ember a lépcsőn a cél mellett, magasságskálával",
+      "view_pace": "Két diagram a tempó szerint: a csokoládé lassan csökken, a teljesítmény egyenes vonalban nő",
+      "goals": {
+        "storey": "Egy emelet",
+        "stairwell": "Lépcsőház",
+        "eiffel": "Eiffel-torony",
+        "everest": "Everest"
+      },
+      "scene": {
+        "bar": "100 g tejcsokoládé",
+        "bar_of": "Tábla: {{bar}} / {{bars}}",
+        "became": "Eddig ez lett belőle",
+        "work": "Magasság",
+        "heat": "Izomhő",
+        "rest": "Nyugvó test"
+      },
+      "pace": {
+        "grams": "Csokoládé, g",
+        "watts": "Az emelkedés teljesítménye, W",
+        "muscles": "Izmok",
+        "rest": "Nyugvó test",
+        "axis": "Lépcsőfok percenként",
+        "caption": "Az Eiffel-torony egy 70 kg-os embernek, percenként 20–210 lépcsőfokos tempónál. A 60 és a 120 van megjelölve."
+      },
+      "play": {
+        "title": "Fölfelé",
+        "hint": "Előbb tippeljen, aztán indítsa el. Utána kétszerezze meg a tempót, és hasonlítsa össze a csokoládét és a teljesítményt.",
+        "goal": "Hová",
+        "pace_min": "Tempó",
+        "per_minute": "fok/perc",
+        "pace_hint": "A percenkénti 60 lépcsőfok másodpercenként egy. Egy edzett felnőtt egy óra kemény munka alatt átlagosan 50–150 W-ot ad le.",
+        "person_kg": "Az ember súlya",
+        "step_cm": "Egy lépcsőfok magassága",
+        "efficiency": "Az emelésre jutó rész",
+        "efficiency_hint": "Az izmok által felhasznált energia 18–26 %-a lesz munka, sok percre átlagolva 25 %. A többi hővé válik.",
+        "caption": "Minden négyzet a tábla huszonnegyed része, valamivel több mint 4 g. A magasságskála a célhoz igazodik; az ember és a lépcső nem méretarányos, és a rajzolt idő nem a valódi: az az „Idő szünet nélkül” alatt áll.",
+        "status": {
+          "ready": "{{height}} m áll Ön előtt. Mennyi csokoládé kell ehhez?",
+          "going": "Halad fölfelé, és fogy a csokoládé.",
+          "done": "{{height}} m megvan, ebben a modellben {{grams}} g tejcsokoládéval. A {{food}} kJ-ból {{work}} kJ lett magasság."
+        },
+        "tiles": {
+          "chocolate": "Tejcsokoládé",
+          "squares": "Kocka a táblából",
+          "food": "Energia az ételből",
+          "kcal": "Kilokalóriában",
+          "time": "Idő szünet nélkül",
+          "steps": "Lépcsőfokok",
+          "work_w": "Az emelkedés teljesítménye",
+          "food_w": "Az egész test fogyasztása",
+          "square_storeys": "Emelet (3 m) kockánként"
+        }
+      },
+      "model": {
+        "intro": "Aki lépcsőzik, saját magát emeli. Hogy ez mennyi munka, csak a súlytól és a magasságtól függ, az úttól és a tempótól nem.",
+        "work": "A munka a tömeg, a nehézségi gyorsulás és a magasság szorzata.",
+        "work_numbers": "Az Eiffel-torony felső szintje 276 m magasan van, 1665 lépcsőfokkal a talaj felett. Oda általában csak lifttel lehet feljutni. 70 kg-ra ez 189 kJ.",
+        "food": "Az izmok több energiát használnak fel, mint amennyi munkát végeznek, ezért osztunk a részarányukkal. Ehhez jön, amit a test többi része nyugalmi szinten tovább fogyaszt, amíg a felmenetel tart.",
+        "food_numbers": "Az izmok sok percre átlagolva az energiájuk negyedét alakítják munkává. Így a 189 kJ-ból már 758 lesz. Nyugalomban kilogrammonként és óránként 1 kcal-val számolnak, ez 1,16 W/kg; másodpercenként egy lépcsőfoknál ez további 135 kJ. Összesen 893 kJ vagy 213 kcal: 40 g tejcsokoládé, a tábla 24 kockájából majdnem tíz.",
+        "food_link": "Hogy honnan származik a csokoládé csomagolásán álló szám, azt megmutatja:",
+        "measured": "Mennyire pontos ez? Egy 27 m-es lépcsőn 103 ember átlagosan 19,7 kcal-t használt fel; a modell 17,4-et ad. Egy szakcikkben felsorolt nyolc vizsgálatból hét adja meg a lépcsőfok magasságát, így ezek vethetők össze: eredményük a modellnél 35 %-kal kisebb és 11 %-kal nagyobb érték között szóródik. A 40 g tehát durva becslés.",
+        "down": "A modell csak a felfelé vezető utat számolja. Ugyanazon a lépcsőn lefelé is kellett energia, 9,0 kcal, valamivel kevesebb mint a fele a felfelé kellőnek: az izmok akkor is fogyasztanak, ha csak fékeznek."
+      },
+      "computed": {
+        "closed": "Minden szám egy képletből adódik, semmit sem számolunk lépésenként az időben. A felmenetel csak rajz.",
+        "time": "Az idő a magasság osztva egy lépcsőfok magasságával és a másodpercenkénti lépcsőfokok számával.",
+        "time_numbers": "16,6 cm-es lépcsőfokok, másodpercenként egy: ez 28 perc a felső szintig. Egy 3 m-es emelethez 0,4 g csokoládé kell, egy kocka tizede. Olyan magasra, mint az Everest, a tengertől a csúcsig és szünet nélkül, 15 óra és 1,3 kg lenne.",
+        "left_out": "Nem számoljuk a vízszintes pihenőket, az első perceket, amíg a légzés utoléri a terhelést, a fáradtságot és az Everest ritka levegőjét. Egy rövid sprint olyan tartalékokból is merít, amelyekhez nem kell oxigén; arra a negyedes arány nem érvényes. Hogy mit kell enni, arról ez az oldal nem mond semmit."
+      },
+      "sweet": {
+        "trick": "Kétszer olyan gyorsan menni sokkal megerőltetőbb. Kétszer annyit is fogyaszt? Ebben a modellben nem: a munka ugyanannyi, csak hamarabb kész. Ami megkétszereződik, az a teljesítmény.",
+        "power": "A teljesítmény a munka osztva az idővel. Fele annyi idő kétszeres teljesítményt jelent.",
+        "numbers": "Percenként 60 lépcsőfoknál ez 114 W és 40 g, 120 lépcsőfoknál 228 W és 37 g. A megtakarítás 8 %, mert a test többi része csak fele annyi ideig fogyaszt. Ebben a modellben 70 kg-mal semmilyen tempónál nem lehet 34 g alá menni: ennyi egyedül az izmoknak kell, ha a negyedét alakítják munkává.",
+        "runner": "2019-ben az Eiffel-toronyra futó verseny győztesének kevesebb mint nyolc perc kellett. Aki ezt 70 kg-mal teszi, több mint 395 W-tal emelkedik. Egy edzett felnőtt egy óra kemény munka alatt átlagosan 50–150 W-ot ad le.",
+        "two_steps": "A mérések szerint sem kerül a sietség feltétlenül többe: 14 ember egyszer minden fokra lépett, egyszer pedig kettesével ment, mindig a saját tempójában. Kettesével gyorsabbak voltak, és 15 m-hez a pulzusukból becsülve 12 %-kal kevesebb energia kellett.",
+        "pedal_link": "Hogy mire elég a láb teljesítménye kerékpáron, azt megmutatja:"
+      },
+      "symbols": {
+        "W": "a felmenetel munkája",
+        "m": "az ember tömege",
+        "g": "nehézségi gyorsulás, 9,81",
+        "h": "magasság",
+        "E": "energia az ételből",
+        "eta": "az a rész, amelyet az izmok munkává alakítanak",
+        "r": "nyugalmi fogyasztás kilogrammonként, 1,16",
+        "t": "a felmenetel ideje",
+        "P": "az emelkedés teljesítménye",
+        "s": "egy lépcsőfok magassága",
+        "n": "lépcsőfok másodpercenként"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "stairclimb_W": "a felmenetel munkája",
+        "stairclimb_m": "az ember tömege",
+        "stairclimb_g": "nehézségi gyorsulás, 9,81",
+        "stairclimb_h": "magasság",
+        "stairclimb_E": "energia az ételből",
+        "stairclimb_eta": "az a rész, amelyet az izmok munkává alakítanak",
+        "stairclimb_r": "nyugalmi fogyasztás kilogrammonként, 1,16",
+        "stairclimb_t": "a felmenetel ideje",
+        "stairclimb_P": "az emelkedés teljesítménye",
+        "stairclimb_PE": "az egész test fogyasztása",
+        "stairclimb_v": "másodpercenként nyert magasság",
+        "stairclimb_mS": "tejcsokoládé",
+        "stairclimb_q": "egy gramm csokoládé energiája, 22 400"
+      },
+      "cases": {
+        "stairclimb": {
+          "stairwell": {
+            "title": "27 m lépcső: 19,7 kcal a mérés szerint",
+            "setting": "27 m-es lépcsőház, 61 kg, percenként 95 lépcsőfok, egyenként 15 cm.",
+            "reads": "Az ételből származó energia kilokalóriában.",
+            "why": "Az egész modellt egy méréssel veti össze. Ez 103 ember átlaga; a modell 12 %-kal alatta van, 15 % a megengedett."
+          },
+          "moving": {
+            "title": "Mozgó lépcsőn: 704 W",
+            "setting": "67 kg, percenként 70 lépcsőfok, egyenként 20 cm.",
+            "reads": "Az egész test fogyasztása.",
+            "why": "A másodpercenkénti fogyasztást ellenőrzi. 18 ember átlagosan 10,1 kcal-t használt fel percenként, ez 704 W. A modell nem minden vizsgálatnál esik ilyen közel, 2 %-ra; 5 % a megengedett."
+          },
+          "work": {
+            "title": "A munka a felső szintig: 189,5 kJ",
+            "setting": "Eiffel-torony, 70 kg.",
+            "reads": "A magassággá lett energia.",
+            "why": "Azt ellenőrzi, hogy csak a súly és a magasság számít.",
+            "step": "70 kg · 9,80665 m/s² · 276 m = 189 464 J."
+          },
+          "chocolate": {
+            "title": "Az Eiffel-torony csokoládéban: 39,9 g",
+            "setting": "Eiffel-torony, 70 kg, percenként 60 lépcsőfok, egyenként 16,6 cm, a negyede emel.",
+            "reads": "A tejcsokoládé grammban.",
+            "why": "Azt a számot ellenőrzi, amelyre ez az oldal épül.",
+            "step": "Izmok: 4 · 189 464 J = 757 858 J. Idő: 276 m osztva 0,166 m-rel 1662,7 lépcsőfok, tehát 1662,7 s. Nyugalomban: 70 kg · 4184 J/(kg·h) · 1662,7 s / 3600 s/h = 135 266 J. Összesen 893 124 J; 22 400 J/g-mal osztva 39,87 g."
+          },
+          "run": {
+            "title": "Nyolc perc alatt fel: 395 W",
+            "setting": "Eiffel-torony, 70 kg, percenként 208 lépcsőfok, egyenként 16,6 cm.",
+            "reads": "Az emelkedés teljesítménye.",
+            "why": "A tempót és a teljesítményt egy versenyen ellenőrzi. A győztes nyolc perc alatt maradt; a 70 kg feltevés, nem az ő súlya.",
+            "step": "189 464 J osztva 8 · 60 s-mal 394,7 W. Percenként 208 lépcsőfokkal 7 perc és 59,6 másodperc kell, ezért az oldal kevesebb mint egy ezrelékkel tér el."
+          }
+        }
+      }
+    }
+  }
+}

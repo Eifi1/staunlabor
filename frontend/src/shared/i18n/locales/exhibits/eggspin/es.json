@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "eggspin": {
+      "names": {
+        "raw": "crudo",
+        "boiled": "cocido"
+      },
+      "view_scene": "Un huevo crudo y uno cocido vistos desde arriba, enteros y cortados",
+      "view_speed": "La velocidad de las cáscaras y del líquido a lo largo del tiempo",
+      "view_hold": "Cuánta velocidad vuelve tras sujetarlo más o menos tiempo",
+      "view_thickness": "Cuánta velocidad vuelve según lo viscoso que sea el contenido",
+      "at": {
+        "turn": "Sobre la mesa giran dos huevos, uno crudo y uno cocido. Una mano sujeta los dos un instante y los suelta enseguida.",
+        "look": "El cocido se queda quieto. El crudo vuelve a girar, aunque nadie lo empuja. Abajo se ven también cortados, y se puede seguir lo que ocurre dentro."
+      },
+      "play": {
+        "title": "Detener un instante y soltar",
+        "hint": "Adivine primero qué huevo volverá a girar al soltarlo. Después sujételo más tiempo.",
+        "turns": "{{value}} vueltas/s",
+        "hold": "Tiempo sujeto",
+        "hold_hint": "Durante este tiempo la cáscara está quieta. En el laboratorio fueron de 0,1 a 0,5 s.",
+        "before": "Tiempo girando antes",
+        "before_hint": "Durante este tiempo se hace girar la cáscara de forma uniforme antes de sujetarla. El líquido necesita tiempo para seguirla.",
+        "viscosity": "Viscosidad del contenido",
+        "viscosity_hint": "0,032 Pa·s encaja con mediciones en un huevo de gallina. Cuanto más viscoso, más se parece el huevo crudo al cocido.",
+        "radius": "Radio del huevo",
+        "radius_hint": "Se calcula con una esfera. 25 mm representan un huevo de gallina.",
+        "caption": "Arriba los huevos enteros, abajo un corte por el centro, dibujado siempre del mismo tamaño. El punto grueso está en la cáscara. La línea interior es recta en el instante de la parada.",
+        "back_tile": "Velocidad que vuelve",
+        "end_tile": "Huevo crudo al final",
+        "spun_tile": "Impulso del líquido al pararlo",
+        "kept_tile": "Impulso del líquido al soltarlo",
+        "layer_tile": "Capa frenada, parte del radio",
+        "fade_tile": "Tras sujetarlo más tiempo: lo que tarda el impulso en bajar cada vez al 37 %",
+        "full_tile": "Energía si todo gira",
+        "rest_tile": "Energía al final",
+        "status": {
+          "turning": "Las dos cáscaras giran igual de rápido. La mano está a punto de sujetarlas.",
+          "held": "La mano sujeta las dos cáscaras. En el huevo crudo el líquido conserva el {{left}} % del impulso completo.",
+          "free": "Soltados. El huevo crudo vuelve a girar y alcanza el {{back}} % de la velocidad anterior. El cocido se queda quieto.",
+          "hardly": "Soltados. Tampoco el huevo crudo gira apenas: con estos ajustes, tras {{hold}} s sujetos casi no se distinguen."
+        }
+      },
+      "speed": {
+        "along": "Segundos desde la parada",
+        "shell": "Cáscara, crudo",
+        "liquid": "Líquido",
+        "boiled": "cocido",
+        "caption": "Velocidad comparada con la de antes de la parada. Sombreado: la mano sujeta. Después el líquido arrastra la cáscara hasta que ambos van igual de rápido. Para el líquido se muestra una media que corresponde a su impulso."
+      },
+      "hold": {
+        "up": "Velocidad que vuelve",
+        "along": "Tiempo sujeto, s",
+        "caption": "Curva: el modelo con sus ajustes. Círculos: medido en un huevo de gallina que antes había girado durante minutos (Bertho y otros 2022, leído de su figura)."
+      },
+      "thickness": {
+        "along": "Viscosidad del contenido, Pa·s",
+        "caption": "El modelo para un huevo girado durante 3 s y sujeto 0,2 s. El punto es el huevo de esta página."
+      },
+      "sweet": {
+        "hand": "La mano solo detiene la cáscara. En el huevo cocido todo está unido, así que se para el huevo entero. En el crudo el líquido sigue girando. Cuando la mano suelta, roza la cáscara y la arrastra de nuevo.",
+        "short": "Por eso hay que sujetarlo poco tiempo. En el modelo vuelve el 43 % de la velocidad tras 0,2 s, el 28 % tras 0,5 s, el 15 % tras 1 s y solo el 5 % tras 2 s. Y antes hay que hacerlo girar bastante tiempo: tras solo 0,1 s de giro es el 7 % en vez del 43 %, porque el líquido interior apenas ha empezado a seguir.",
+        "thickness": "También cuenta la viscosidad, y por partida doble. Un contenido viscoso sigue pronto, pero también se frena pronto al sujetarlo. Con 0,1 Pa·s vuelve todavía el 25 %, con 1 Pa·s solo el 0,1 %. El huevo crudo se comporta entonces como uno cocido. Un contenido fluido conserva mucho tiempo su impulso, pero también tarda en seguir. En medio hay una viscosidad óptima, para este huevo unos 0,02 Pa·s con el 46 %."
+      },
+      "model": {
+        "intro": "El modelo toma el huevo como una esfera llena de líquido dentro de una cáscara fina. El líquido se puede imaginar como una cebolla: cada capa gira por su cuenta y roza con sus vecinas.",
+        "layers": "Así cambia la velocidad de giro ω de una capa. Si gira de otro modo que sus vecinas, el rozamiento lo iguala, tanto más rápido cuanto más viscoso es el líquido. Junto a la cáscara el líquido gira tan rápido como ella.",
+        "left": "Con la cáscara parada, tras el tiempo t queda en el líquido esta parte del impulso (más exactamente, del momento angular). La quietud avanza de fuera hacia dentro.",
+        "fade": "Tras sujetarlo más tiempo solo queda el primer término. En el huevo de esta página el impulso baja entonces al 37 % en cada segundo. Con el doble de radio tarda cuatro veces más.",
+        "share": "Al soltarlo, en el modelo ya nada lo frena desde fuera. El impulso del líquido se reparte entre líquido y cáscara hasta que ambos giran igual de rápido.",
+        "shell": "La cáscara supone el 10,5 % del peso. Como está en el exterior, se lleva el 16 % del impulso. De la energía queda menos que de la velocidad: cuando gira del todo, el líquido tiene 0,54 mJ, y al final el huevo entero tiene 0,12 mJ. La mayor parte del resto se ha convertido en calor por rozamiento.",
+        "fitted": "La viscosidad de 0,032 Pa·s no está medida, sino ajustada. En 2022, Yann Bertho y dos colegas detuvieron en el laboratorio un huevo crudo entre 0,1 y 0,5 s. Tras unos 0,16 s volvió cerca de la mitad de la velocidad, en el modelo es el 48 %. Sus 14 puntos se apartan de la curva unos 4 puntos porcentuales de media.",
+        "thin": "En su aparato de medida la clara era mucho más viscosa, de 0,17 a 0,38 Pa·s. Con 0,23 Pa·s, el valor de su cálculo más sencillo, en este modelo solo volvería el 14 % tras 0,16 s. El modelo no dice por qué. Quizá ayude que la clara más externa sea fluida. Aquí no se ha calculado.",
+        "soup_link": "También en una lata que rueda el líquido solo va girando poco a poco:",
+        "tippe_link": "Un huevo cocido que gira mucho más rápido puede incluso ponerse de pie. Algo parecido hace esta peonza:"
+      },
+      "computed": {
+        "two": "Arrastrar y frenar son el mismo proceso, solo que al revés. Por eso los dos se pueden sumar sin más. S es la suma del trasfondo matemático.",
+        "sum": "Esta parte del impulso completo sigue en el líquido al soltarlo. El segundo término resta lo que aún no había recibido antes de la parada.",
+        "steps": "Para el dibujo y la curva en el tiempo, la página calcula en pasos pequeños, con 60 capas y la cáscara. Fuera las capas son más finas, porque allí cambia más. Al final los pasos y la fórmula coinciden.",
+        "left_out": "No se tienen en cuenta: la yema, las capas de clara de distinta viscosidad y que la clara se vuelve más fluida al cizallarla, la cámara de aire, la forma del huevo, la corriente lenta entre los polos y el ecuador y el rozamiento con la mesa. Por eso el huevo crudo gira aquí sin fin, mientras que uno real se detiene."
+      },
+      "symbols": {
+        "omega": "velocidad de giro de una capa",
+        "t": "tiempo",
+        "r": "distancia al centro",
+        "nu": "viscosidad dividida por densidad (viscosidad cinemática)",
+        "S": "parte del impulso que aún queda",
+        "xn": "soluciones de tan x = x: 4,49, 7,73, 10,90…",
+        "R": "radio del huevo",
+        "th": "tiempo en que se sujeta la cáscara",
+        "tv": "tiempo que gira antes",
+        "we": "velocidad final del huevo crudo",
+        "w0": "velocidad antes de la parada, 8 rad/s",
+        "A": "parte del impulso completo al soltarlo",
+        "Il": "momento de inercia del líquido: cuánto cuesta hacerlo girar",
+        "Is": "momento de inercia de la cáscara"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eggspin_wf": "velocidad tras soltarlo",
+        "eggspin_wi": "velocidad antes de la parada, 8 rad/s",
+        "eggspin_t": "tiempo en que se sujeta la cáscara",
+        "eggspin_tv": "tiempo que gira antes",
+        "eggspin_R": "radio del huevo",
+        "eggspin_nu": "viscosidad dividida por densidad (viscosidad cinemática)",
+        "eggspin_xn": "soluciones de tan x = x: 4,49, 7,73, 10,90…",
+        "eggspin_S": "parte del impulso que aún queda",
+        "eggspin_Is": "momento de inercia de la cáscara",
+        "eggspin_Il": "momento de inercia del líquido",
+        "eggspin_delta": "espesor de la capa frenada",
+        "eggspin_eta": "viscosidad dinámica",
+        "eggspin_rho": "densidad del líquido, 1037 kg/m³",
+        "eggspin_K": "energía de giro del líquido",
+        "eggspin_T": "tiempo en que el impulso baja al 37 %"
+      },
+      "cases": {
+        "eggspin": {
+          "half": {
+            "title": "Tras 0,16 s: cerca de la mitad",
+            "setting": "Girado 30 s, sujeto 0,16 s.",
+            "reads": "Si se detiene el huevo crudo unos 160 ms, después gira a cerca de la mitad de velocidad.",
+            "why": "Comprueba el modelo con la medición. La viscosidad se ajustó a los mismos puntos, así que el caso solo muestra lo bien que encaja. El modelo da el 48 %."
+          },
+          "layer": {
+            "title": "Capa frenada: 19 % del radio",
+            "setting": "Sujeto 0,1 s, viscosidad 0,23 Pa·s.",
+            "reads": "Hasta aquí ha penetrado aproximadamente la quietud en el líquido tras el tiempo t.",
+            "why": "Comprueba el espesor de la capa frenada con la viscosidad de la fuente. A mano: √(0,23/1037 · 0,1)/0,025 = 0,188, que la fuente redondea al 19 %."
+          },
+          "energy": {
+            "title": "Energía de giro: 0,54 mJ",
+            "setting": "El huevo de la página: girado 3 s, sujeto 0,2 s.",
+            "reads": "Esta es la energía de una esfera llena de líquido que gira como un todo.",
+            "why": "Comprueba la energía del líquido que gira por completo. A mano: 4π/15 · 1037 · 0,025⁵ · 8² = 0,000543 J."
+          },
+          "spun": {
+            "title": "1 s de giro: 81 % del impulso",
+            "setting": "Girado 1 s, sujeto 0,2 s.",
+            "reads": "Esta parte del impulso completo ha recibido el líquido tras un segundo de giro.",
+            "why": "Comprueba con qué rapidez sigue el líquido. Bastan cinco términos de la suma: 1 − 0,192 = 0,808.",
+            "step": "Las fuentes dan las raíces de la función de Bessel y la viscosidad como difusión del impulso. La ecuación de las capas tiene soluciones que se anulan en la cáscara con j₁. La parte de cada una en el impulso de una esfera es 10/x²."
+          },
+          "back": {
+            "title": "1 s sujeto: 1,22 rad/s",
+            "setting": "Girado 3 s, sujeto 1 s.",
+            "reads": "Así de rápido gira el huevo crudo al final: el impulso que conserva el líquido, repartido con la cáscara.",
+            "why": "Comprueba todo el proceso: girar, sujetar, soltar. A mano: 8 · (0,1918 − 0,0092)/(1 + 0,196) = 1,22 rad/s.",
+            "step": "La ecuación es lineal, así que girar y sujetar son dos sumas que se restan. Sin fuerza externa el impulso se conserva. Los momentos de inercia de la esfera maciza y la hueca y la parte de la cáscara vienen de las fuentes."
+          },
+          "fade": {
+            "title": "El impulso se desvanece: 1,00 s",
+            "setting": "El huevo de la página: girado 3 s, sujeto 0,2 s.",
+            "reads": "En este tiempo el impulso de un líquido sujeto baja al 37 %, cuando solo queda el término más lento.",
+            "why": "Comprueba el ritmo con que la quietud avanza hacia dentro. A mano: 0,025² · 1037/(20,19 · 0,032) = 1,00 s.",
+            "step": "De la primera raíz 4,493409: el término más lento de la suma cae como e^(−x₁²νt/R²), es decir, a 1/e = 37 % en el tiempo R²/(x₁²ν)."
+          }
+        }
+      }
+    }
+  }
+}

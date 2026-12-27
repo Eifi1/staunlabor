@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "steppermotor": {
+      "at": {
+        "printer": "In molte stampanti 3D una cinghia dentata porta la testina avanti e indietro. La muove un piccolo motore che non gira in modo uniforme, ma a passi.",
+        "motor": "Attorno alla sua ruota dentata ci sono delle bobine. Vengono commutate una dopo l’altra, e ogni volta il campo magnetico tira i denti un po’ più avanti: 1,8 gradi, 0,2 mm sulla cinghia.",
+        "you": "Date dei passi al motore e guardate se la testina arriva dove la conta il controllo."
+      },
+      "view_scene": "In alto il motore visto di fronte con quattro bobine e una ruota dentata, accanto i passi contati, la posizione e le correnti; in basso la testina sulla sua guida e, tratteggiato, dove la conta il controllo",
+      "view_force": "La forza delle bobine sulla testina a seconda di quanto è lontana dalla posizione di riposo, e dov’è ora",
+      "view_trace": "Passi contati e posizione della testina nei primi 50 millisecondi: a 1000 passi al secondo segue, a 1300 resta indietro",
+      "scene": {
+        "counted": "Contati: {{n}} passi",
+        "head": "Testina: {{n}} passi",
+        "place": "Testina a {{n}} mm",
+        "current_1": "Corrente 1: {{n}} %",
+        "current_2": "Corrente 2: {{n}} %",
+        "is_counted": "contato qui",
+        "is_real": "è qui"
+      },
+      "chart": {
+        "axis_off": "passi dalla posizione di riposo",
+        "pull": "tratteggio: trazione",
+        "force_caption": "Quanto le bobine tirano la testina in avanti (sopra) o indietro (sotto). Il punto è la testina ora. A 0 riposa; a −4 e 4 c’è già la posizione di riposo successiva. Oltre due passi viene attirata lì, e il punto salta dall’altra parte.",
+        "axis_time": "millisecondi dall’avvio",
+        "axis_steps": "Passi",
+        "run": "{{n}} passi/s",
+        "counted": "tratteggio: contato",
+        "trace_caption": "Due volte lo stesso motore da fermo, con una testina di 300 g e senza trazione. A 1000 passi al secondo oscilla attorno alla linea contata e resta con lei. A 1300 è indietro di oltre quattro passi dopo 10 millisecondi e non la raggiunge più."
+      },
+      "play": {
+        "title": "Contare e arrivare",
+        "hint": "Fate fare un giro al motore. Mettete poi i passi interi a 140 o 1250 al secondo, tornate all’inizio e riprovate.",
+        "order_one": "Un passo avanti",
+        "order_turn": "Un giro avanti",
+        "order_back": "Un giro indietro",
+        "drive": "Commutare a",
+        "drive_full": "Passi interi",
+        "drive_half": "Mezzi",
+        "drive_micro": "Sedicesimi",
+        "ramp": "Partenza e arresto",
+        "ramp_off": "Subito pieno",
+        "ramp_on": "Accelerare e frenare",
+        "caption": "In alto: più una bobina è piena di colore, più tira; le bobine opposte vanno insieme. La freccia sulla testina è la trazione all’indietro. Il motore è disegnato semplificato, uno vero ha più poli.",
+        "rate": "Passi interi al secondo",
+        "rate_hint": "I mezzi passi e i sedicesimi arrivano due e sedici volte più spesso; la testina va altrettanto veloce.",
+        "mass": "Massa della testina",
+        "mass_hint": "Più è pesante, più è inerte: la testina oscilla più lentamente e da ferma tiene un ritmo minore.",
+        "pull": "Trazione all’indietro",
+        "pull_hint": "Come se un peso appeso a un filo tirasse sempre indietro la testina con la stessa forza.",
+        "speed_tile": "Velocità richiesta",
+        "part": "Un passo di commutazione",
+        "beat": "Ritmo proprio",
+        "beat_note": "piccole oscillazioni attorno al riposo",
+        "hold": "Trattiene da fermo",
+        "slow": "Tira ancora piano",
+        "slow_note": "passo per passo, nel modello",
+        "lag": "La trazione la sposta di",
+        "lag_none": "La trazione è troppo forte.",
+        "status": {
+          "start": "La testina è all’inizio. Mandatela avanti di un passo o di un giro.",
+          "moving": "Il controllo continua a contare. Il contorno tratteggiato mostra se la testina segue.",
+          "rings": "Il conteggio è finito; la testina si muove ancora.",
+          "slides": "La trazione supera quanto le bobine trattengono: la testina scivola via.",
+          "torn": "La trazione tiene la testina contro il fermo posteriore. Il conteggio dice {{counted}} passi.",
+          "right": "Il conteggio è di {{counted}} passi, e la testina è lì: a {{mm}} mm.",
+          "sags": "Non manca nessun passo su {{counted}} contati. La trazione tiene solo la testina {{sag}} mm dietro la posizione di riposo.",
+          "lost": "Il conteggio è di {{counted}} passi, ma la testina è a {{head}}: {{apart}} passi o {{apart_mm}} mm di scarto. Il controllo non se ne accorge."
+        }
+      },
+      "model": {
+        "pull_intro": "La corrente nelle bobine stabilisce dove la ruota si ferma. Se la testina è fuori da questa posizione di riposo, le bobine la tirano indietro: prima sempre di più, poi di nuovo meno.",
+        "pull": "La forza segue un seno. A un passo dal riposo è massima, a due passi è nulla, e oltre tira dalla parte sbagliata.",
+        "pull_numbers": "Questo si ripete ogni quattro passi: allora davanti a ogni bobina c’è il dente successivo. 200 passi sono un giro, la ruota ha 50 denti.",
+        "windings": "La coppia di tenuta del motore divisa per il raggio della puleggia è la forza sulla testina. La coppia piena c’è solo se entrambi gli avvolgimenti portano corrente; uno solo ne dà circa il 71 %.",
+        "windings_numbers": "Con entrambi gli avvolgimenti il motore qui trattiene 67,5 N, con uno 47,8 N. I passi interi li accendono sempre entrambi. Con i mezzi passi, una volta su due lavora uno solo. Con i sedicesimi i due si dividono la corrente e la forza resta quella di uno solo.",
+        "lag": "Se qualcosa tira la testina ferma, questa cede finché le bobine non la trattengono con pari forza.",
+        "lag_numbers": "A metà della forza di tenuta, 33,8 N, è un terzo di passo, cioè 0,07 mm. Il motore annulla da sé uno scarto simile appena la trazione cessa.",
+        "motion_intro": "In marcia la posizione di riposo salta di passo in passo. La testina ha inerzia e deve inseguirla.",
+        "motion": "La legge di Newton per la testina: quanto le bobine tirano più di freno e trazione insieme la accelera. L’inerzia della ruota è conteggiata come una massa sulla cinghia.",
+        "beat_intro": "Dopo ogni passo la testina oltrepassa la nuova posizione di riposo e torna indietro, come su una molla. Ha per questo un ritmo proprio.",
+        "beat": "Più il motore trattiene e più leggere sono ruota e testina, più rapida è l’oscillazione. La formula vale per piccole oscillazioni; quelle ampie sono più lente.",
+        "beat_numbers": "Con 300 g sono 176 oscillazioni al secondo, con 100 g 240, con 1 kg 109. Se i passi interi arrivano circa a questo ritmo, spingono la testina ogni volta al momento giusto, come un bambino sull’altalena. Poiché le oscillazioni ampie sono più lente, nel modello la testina di 300 g inciampa soprattutto tra 130 e 160 passi al secondo. I mezzi passi e i sedicesimi spingono più dolcemente; con loro lì passa.",
+        "chance": "Dove poi si ferma è quasi imprevedibile: a 140 passi al secondo basta spostare l’inizio di un miliardesimo di passo perché finisca altrove.",
+        "rotor": "Un motore il cui campo gira in modo uniforme e la cui ruota resta sempre un po’ indietro:"
+      },
+      "computed": {
+        "steps": "Ogni 50 microsecondi si determina di nuovo verso dove tirano le bobine e da lì, a poco a poco, quanto è veloce la testina e dov’è. Sullo schermo scorre dieci volte rallentato, se non scegliete altro.",
+        "ramp_intro": "Con «Accelerare e frenare» ogni passo viene chiesto un po’ prima del precedente e alla fine di nuovo più tardi, a 10 000 passi al secondo quadrato, 2 m/s² sulla cinghia.",
+        "ramp": "È la velocità massima del motore lungo il percorso, se accelera per una metà e frena per l’altra. Un giro basta per 1414 passi al secondo, anche se ne chiedete 1500.",
+        "chosen": "La coppia di tenuta (43 N·cm) e l’inerzia della ruota vengono dalla scheda tecnica di un motore diffuso, il 17HS4401S. Cinghia e puleggia sono, secondo il wiki RepRap, le più comuni nelle stampanti di tipo Prusa i3: 20 denti, a 2 mm. Abbiamo scelto noi la massa della testina, la rampa e il freno: 0,002 N·m·s, un ventesimo di quanto impedirebbe ogni oscillazione. Da esso dipende a quale ritmo la testina inciampa.",
+        "left_out": "Tralasciato: la corrente in una bobina ha bisogno di tempo, circa 0,2 ms con 24 V, e la ruota che gira genera una tensione contraria. Entrambe indeboliscono un motore vero ad alta velocità; alla più alta qui un passo dura 0,67 ms. Mancano anche l’attrito che trattiene una testina ferma, il cedimento della cinghia e la forza con cui una ruota simile scatta in posizione anche senza corrente."
+      },
+      "sweet": {
+        "trick": "La stampante non lo sa: conta. A ogni passo la posizione di riposo avanza di 1,8 gradi esatti, e se la testina segue ogni volta, 200 passi sono sempre un giro, qui 40 mm. I piccoli errori non si sommano, perché le bobine portano la testina sempre allo stesso posto.",
+        "stumble": "Il pericolo nasce quando la posizione di riposo scappa via. Da ferma la testina deve prima prendere slancio. Se la posizione è avanti di più di due passi, le bobine tirano indietro invece che avanti. Nel modello, a passi interi, una testina di 300 g segue ancora da ferma se si chiedono 1200 passi al secondo; a 1250, di 200 passi ne restano solo 16. Se si commuta prima piano e poi sempre più in fretta, compie il giro anche quando se ne chiedono 1500.",
+        "four": "Quando poi la testina torna ferma, lo fa in un’altra posizione di riposo. Distano quattro passi l’una dall’altra; perciò, senza trazione e lontano dai fermi, mancano sempre 4, 8, 12… passi. A 130 passi al secondo e con 300 g nel modello sono esattamente quattro.",
+        "home": "Un controllo del genere non si accorge della perdita e continua a stampare nel posto sbagliato. Un punto fisso però gli serve: le stampanti autocostruite della famiglia RepRap portano ogni asse contro un finecorsa all’inizio di una stampa. Da lì in poi si conta."
+      },
+      "symbols": {
+        "F": "forza delle bobine sulla testina",
+        "F0": "forza massima con entrambi gli avvolgimenti",
+        "n": "posizione di riposo verso cui tirano le bobine, in passi",
+        "q": "posizione della testina, in passi",
+        "MH": "coppia di tenuta del motore con entrambi gli avvolgimenti, 0,43",
+        "r": "raggio della puleggia, 0,00637",
+        "F1": "forza massima con un avvolgimento",
+        "FZ": "trazione all’indietro",
+        "f": "ritmo delle piccole oscillazioni",
+        "p": "ripetizioni della forza per giro (coppie polari), 50",
+        "J": "momento d’inerzia di ruota e testina insieme",
+        "delta": "scarto della testina ferma, in passi",
+        "mstar": "massa della testina e della ruota, riportata alla cinghia",
+        "s": "posizione della testina; un punto sopra: velocità, due: accelerazione",
+        "b": "freno per velocità",
+        "JR": "momento d’inerzia della ruota",
+        "m": "massa della testina",
+        "vmax": "ritmo massimo lungo il percorso, passi al secondo",
+        "a": "aumento del ritmo, 10 000 passi al secondo quadrato",
+        "N": "passi dell’ordine, qui 200"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steppermotor_F0": "forza massima con entrambi gli avvolgimenti",
+        "steppermotor_n": "posizione di riposo verso cui tirano le bobine, in passi",
+        "steppermotor_q": "posizione della testina, in passi",
+        "steppermotor_MH": "coppia di tenuta del motore con entrambi gli avvolgimenti, 0,43",
+        "steppermotor_r": "raggio della puleggia, 0,00637",
+        "steppermotor_F1": "forza massima con un avvolgimento",
+        "steppermotor_FZ": "trazione all’indietro",
+        "steppermotor_f": "ritmo delle piccole oscillazioni",
+        "steppermotor_p": "ripetizioni della forza per giro (coppie polari), 50",
+        "steppermotor_J": "momento d’inerzia di ruota e testina insieme",
+        "steppermotor_theta": "angolo di cui gira la ruota",
+        "steppermotor_N": "numero di passi interi",
+        "steppermotor_d": "percorso della testina per sedicesimo di passo",
+        "steppermotor_z": "denti della puleggia",
+        "steppermotor_P": "distanza tra i denti della cinghia",
+        "steppermotor_delta": "scarto della testina ferma"
+      },
+      "cases": {
+        "steppermotor": {
+          "turn": {
+            "title": "200 passi: un giro",
+            "setting": "Passi interi, 500 al secondo, subito pieno, testina di 300 g, nessuna trazione; 200 passi da fermo.",
+            "reads": "Wikipedia indica per molti motori di questo tipo 1,8 gradi per passo intero, ossia 200 passi per giro.",
+            "why": "Verifica tutto il calcolo in corsa: dopo 200 passi e le ultime oscillazioni la ruota deve essere girata di 360 gradi."
+          },
+          "sixteenth": {
+            "title": "Un sedicesimo: 12,5 µm",
+            "setting": "Sedicesimi di passo, puleggia con 20 denti, cinghia con 2 mm tra i denti.",
+            "reads": "La tabella del wiki RepRap riporta per questi stessi pezzi 80 passi per millimetro e 12,5 µm.",
+            "why": "Verifica la conversione dai passi alla distanza."
+          },
+          "beat": {
+            "title": "Il ritmo proprio: 176 Hz",
+            "setting": "Passi interi, testina di 300 g, nessuna trazione.",
+            "reads": "La formula della risonanza è di Wikipedia, coppia di tenuta e inerzia della ruota della scheda tecnica. La testina conta con la massa per il raggio al quadrato.",
+            "why": "Verifica quanto rigidamente tengono le bobine e quanta inerzia hanno ruota e testina insieme."
+          },
+          "one_winding": {
+            "title": "Un solo avvolgimento: 47,8 N",
+            "setting": "Sedicesimi di passo: i due avvolgimenti si dividono la corrente in modo da tirare come uno solo.",
+            "reads": "Secondo Douglas W. Jones la coppia di tenuta con due avvolgimenti è √2 volte quella con uno.",
+            "why": "Verifica la forza con mezzi passi e sedicesimi e la conversione dalla coppia alla forza sulla cinghia."
+          },
+          "third": {
+            "title": "Metà forza di tenuta: un terzo di passo",
+            "setting": "Passi interi, testina di 300 g, trazione di 33,8 N, nessun passo richiesto; si attende che la testina sia ferma.",
+            "reads": "Secondo Jones la coppia segue un seno con un periodo di quattro passi.",
+            "why": "Verifica la curva della forza e l’arresto sotto carico. La testina vale come ferma entro un centomillesimo di passo; da qui il piccolo scarto ammesso.",
+            "step": "Il seno vale un mezzo a 30 gradi. Un passo intero corrisponde a 90 gradi, quindi è un terzo: 0,2 mm diviso 3."
+          },
+          "four": {
+            "title": "Se ne perdono quattro alla volta",
+            "setting": "Passi interi, 130 al secondo, subito pieno, testina di 300 g, nessuna trazione; 200 passi da fermo.",
+            "reads": "Secondo Wikipedia, vicino alla risonanza il motore può saltare di 4 passi alla posizione di riposo successiva e fermarsi nel posto sbagliato.",
+            "why": "Verifica che il modello perda quattro passi interi e non si fermi a metà strada. Che accada proprio a 130 al secondo dipende dal freno scelto."
+          }
+        }
+      }
+    }
+  }
+}

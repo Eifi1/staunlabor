@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "threeflips": {
+      "at": {
+        "game": "Annoncez trois lancers d’une pièce, par exemple FFP : face, face, pile. Puis la page en annonce trois autres. On lance alors jusqu’à ce que l’un des deux triplets apparaisse, trois lancers de suite. Celui qui l’a annoncé gagne.",
+        "question": "Avec trois lancers seulement, tous les triplets sont également probables. Pourtant, à la longue, la page gagne au moins deux parties sur trois, quoi que vous annonciez. Il n’est pas question d’argent ici."
+      },
+      "view": {
+        "game": "Les deux triplets, les lancers de la partie et la part des parties gagnées par la réponse",
+        "first": "Vos trois",
+        "second": "La réponse",
+        "tosses": "Partie {{game}}, lancer {{toss}}",
+        "share": "Gagnées par la réponse, en %",
+        "games": "parties jouées",
+        "circle": "Les huit triplets, chacun avec une flèche venant du triplet qui le bat le mieux"
+      },
+      "legend": {
+        "won": "gagnées par la réponse",
+        "expected": "attendu à la longue"
+      },
+      "play": {
+        "title": "Annoncer trois lancers et jouer",
+        "hint": "Choisissez vos trois. La page répond selon sa règle, mais vous pouvez aussi choisir la réponse vous-même. Lancez ensuite un par un, ou laissez défiler de nombreuses parties.",
+        "one": "Lancer",
+        "other": "D’autres lancers",
+        "caption": "En haut, les deux triplets et entre eux le score en parties. Les trois lancers qui décident de la partie sont cerclés de couleur. Dans les longues parties, les premiers lancers ne sont pas montrés.",
+        "first": "Vos trois",
+        "second": "La réponse",
+        "games": "Parties jouées",
+        "status": {
+          "running": "Les parties défilent.",
+          "start": "Partie {{game}} : aucun lancer pour l’instant.",
+          "open": "Partie {{game}}, lancer {{toss}} : aucun des deux triplets n’est encore apparu.",
+          "first": "Partie {{game}}, lancer {{toss}} : {{row}} est là, vous gagnez. Score : vous {{you}}, la réponse {{other}}.",
+          "second": "Partie {{game}}, lancer {{toss}} : {{row}} est là, la réponse gagne. Score : vous {{you}}, la réponse {{other}}."
+        }
+      },
+      "figures": {
+        "won": "Gagnées par la réponse",
+        "chance": "Attendu à la longue",
+        "drawn": "Lancers par partie jusqu’ici",
+        "length": "Lancers par partie, attendus",
+        "wait_first": "Lancers avant que vos trois sortent seuls",
+        "wait_second": "Lancers avant que la réponse sorte seule"
+      },
+      "sweet": {
+        "answer": "La règle : prenez le contraire de la pièce du milieu et placez derrière les deux premières pièces de l’autre. Ainsi, FFP devient PFF. Ce triplet sort en premier au moins deux fois plus souvent, et contre trois pièces identiques même sept fois plus souvent.",
+        "caption": "Chaque flèche va de la meilleure réponse au triplet qu’elle bat. À côté figure le nombre de parties qu’elle gagne pour une perdue. Les deux triplets d’en haut sont encadrés en couleur.",
+        "why": "Les deux dernières pièces de la réponse sont les deux premières de votre triplet. Avec FFP, il vous faut d’abord deux fois face. Si pile est tombé ne serait-ce qu’une fois auparavant, un pile précède les deux premiers faces, et PFF est déjà complet. Vous ne gagnez que si les deux tout premiers lancers donnent face, soit une partie sur quatre.",
+        "opposite": "Devant vient le contraire de votre pièce du milieu. Ainsi, la fin de la réponse n’est jamais aussi son propre début, et vos deux dernières pièces ne sont jamais les deux premières de la réponse. L’un comme l’autre réduirait ses chances, comme le montre la formule à l’arrière-plan.",
+        "circle": "Il n’existe donc pas de meilleur triplet. FFP perd contre PFF, PFF contre PPF, PPF contre FPP, et FPP perd à nouveau contre FFP. Celui qui annonce en premier gagne au plus une partie sur trois contre la meilleure réponse."
+      },
+      "model": {
+        "intro": "Dans ce modèle, la pièce est équilibrée et aucun lancer ne dépend du précédent. On lance jusqu’à ce que l’un des deux triplets apparaisse.",
+        "rule": "La réponse B au triplet A : le contraire de la pièce du milieu, puis les deux premières. La troisième pièce de A ne joue aucun rôle dans la règle.",
+        "series": "FFP ne gagne contre PFF que si au moins deux faces sortent avant le premier pile : FFP, FFFP, FFFFP, etc. En tout, cela fait un quart.",
+        "leading": "Le nombre de Conway mesure jusqu’où la fin du triplet X est le début du triplet Y. Si les trois pièces concordent, cela compte 4 ; si deux concordent, 2 ; si une seule concorde, 1. On additionne tout ce qui est vrai.",
+        "odds": "C’est le nombre de parties que B gagne à la longue pour chaque partie gagnée par A. John Conway a donné la formule sans preuve ; d’autres l’ont démontrée.",
+        "example": "Pour A = {{first}} et B = {{second}}, AA = {{aa}}, AB = {{ab}}, BB = {{bb}} et BA = {{ba}}. La cote de la réponse est donc de {{odds}}.",
+        "wait": "C’est le nombre moyen de lancers avant qu’un triplet apparaisse pour la première fois, si on n’attend que lui : 14 pour FFF et PPP, 10 pour FPF et PFP, 8 pour les quatre autres.",
+        "wait_misleads": "Mais l’attente ne décide pas de la victoire. Seuls, FFP et PFF demandent tous deux 8 lancers, et pourtant la cote est de 3 : 1 pour PFF. Seul, FPF demande 10 lancers et PFF seulement 8, mais l’un contre l’autre ils gagnent aussi souvent.",
+        "history": "Walter Penney a présenté le jeu en 1969 dans le Journal of Recreational Mathematics, en un texte de dix lignes seulement. Martin Gardner l’a décrit plus en détail dans Scientific American en 1974.",
+        "dice_link": "Avec ces quatre dés aussi, celui qui choisit en second gagne :",
+        "runs_link": "Ce qui distingue de vrais lancers de lancers inventés :"
+      },
+      "symbols": {
+        "A": "le triplet annoncé en premier",
+        "B": "la réponse à celui-ci",
+        "abc": "les trois pièces de A, chacune face ou pile",
+        "opposite": "le contraire de b : pile pour face, face pour pile",
+        "PA": "probabilité que A sorte en premier, sans unité",
+        "XY": "nombre de Conway de X avec Y, sans unité",
+        "x": "les trois pièces de X",
+        "y": "les trois pièces de Y",
+        "bracket": "1 si l’énoncé entre crochets est vrai, sinon 0",
+        "chances": "probabilités que A ou B sorte en premier, sans unité",
+        "numbers": "nombres de Conway de A et B avec eux-mêmes et entre eux, sans unité",
+        "w": "lancers avant que A seul sorte pour la première fois, en moyenne",
+        "AA": "nombre de Conway de A avec lui-même, sans unité",
+        "length": "lancers par partie, en moyenne"
+      },
+      "computed": {
+        "exact": "Les valeurs attendues ne sont pas comptées : elles découlent des quatre nombres de Conway. Elles ont été vérifiées pour les 56 paires de triplets par un second calcul qui suit les lancers un à un.",
+        "length": "Voici la durée moyenne d’une partie : de 5 à 7 lancers, selon les deux triplets.",
+        "drawn": "Les lancers joués viennent d’un générateur aléatoire à valeur de départ fixe, propres à chaque partie. Si vous annoncez un autre triplet, les mêmes lancers sont jugés à nouveau.",
+        "left_out": "Le modèle ne comprend pas de pièce qui favorise un côté. Si elle tombe presque toujours sur face, même le premier joueur peut avoir l’avantage. Les suites plus longues et la variante avec des cartes rouges et noires manquent aussi."
+      },
+      "coin": {
+        "heads": "F",
+        "tails": "P"
+      }
+    },
+    "checks": {
+      "cases": {
+        "threeflips": {
+          "heads": {
+            "title": "PFF bat FFF dans 87,5 % des parties",
+            "setting": "Vos trois : FFF. La réponse : PFF.",
+            "reads": "La probabilité de la réponse d’après les quatre nombres de Conway 7, 0, 4 et 3.",
+            "why": "Vérifie la probabilité contre trois faces. FFF ne gagne que si les trois tout premiers lancers donnent face, soit une partie sur huit."
+          },
+          "pair": {
+            "title": "PFF bat FFP dans 75 % des parties",
+            "setting": "Vos trois : FFP. La réponse : PFF.",
+            "reads": "La probabilité de la réponse d’après les quatre nombres de Conway 4, 1, 4 et 3.",
+            "why": "Vérifie la probabilité pour deux triplets qui, seuls, demandent autant de lancers. À la main : 3/(3 + 1)."
+          },
+          "even": {
+            "title": "FPP et PFP sont à égalité",
+            "setting": "Vos trois : FPP. La réponse : PFP, non choisie selon la règle.",
+            "reads": "La probabilité de la réponse d’après les quatre nombres de Conway 4, 1, 5 et 2.",
+            "why": "Vérifie une paire où aucun triplet n’a l’avantage. À la main : 3/(3 + 3)."
+          },
+          "wait": {
+            "title": "Trois faces demandent 14 lancers en moyenne",
+            "setting": "Vos trois : FFF.",
+            "reads": "Le double du nombre de Conway du triplet avec lui-même.",
+            "why": "Vérifie l’attente d’un triplet seul. À la main : AA = 4 + 2 + 1 = 7, donc 14 lancers."
+          },
+          "length": {
+            "title": "FFF contre PFF dure 7 lancers en moyenne",
+            "setting": "Vos trois : FFF. La réponse : PFF.",
+            "reads": "Les lancers par partie jusqu’à ce que l’un des deux triplets sorte.",
+            "why": "Vérifie la durée moyenne d’une partie. Elle est plus courte que les deux attentes, 14 et 8 lancers, car chacun des deux triplets met fin à la partie.",
+            "step": "La source calcule avec des paiements qui sont le double des nombres de Conway : 14, 0, 8 et 6. Cela donne (14 · 8 − 0 · 6)/(14 + 8 − 6) = 112/16 = 7."
+          },
+          "drawn": {
+            "title": "En 4096 parties, FFP en gagne environ deux tiers",
+            "setting": "Vos trois : FPP. La réponse : FFP. 4096 parties avec les lancers du début de la page.",
+            "reads": "La part comptée des parties que gagne la réponse.",
+            "why": "Vérifie les lancers tirés d’après la cote de 2 : 1. Sur 4096 parties, la part fluctue de 1,1 % de sa valeur. Le triple est admis."
+          }
+        }
+      },
+      "symbols": {
+        "threeflips_numbers": "nombres de Conway de A et B avec eux-mêmes et entre eux, sans unité",
+        "threeflips_w": "lancers avant que A seul sorte pour la première fois, en moyenne",
+        "threeflips_AA": "nombre de Conway de A avec lui-même, sans unité",
+        "threeflips_length": "lancers par partie, en moyenne",
+        "threeflips_PB": "probabilité que B sorte en premier, sans unité"
+      }
+    }
+  }
+}

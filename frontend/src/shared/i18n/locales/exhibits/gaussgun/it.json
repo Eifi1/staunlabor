@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "gaussgun": {
+      "at": {
+        "rail": "Su una rotaia è fissato un magnete potente, grande quanto le sfere d’acciaio accanto. Da un lato ne sono attaccate tre in fila. Dall’altro lei lascia rotolare piano una quarta sfera d’acciaio.",
+        "you": "Si sente un clic e la sfera all’estremità schizza via. Ne mandi subito un’altra, senza rimettere a posto nulla. Che cosa succede?"
+      },
+      "view_row": "La fila sulla rotaia e, sotto, l’energia delle sfere nel campo magnetico",
+      "view_stages": "La velocità dell’ultima sfera dopo da uno a dieci cannoni in serie",
+      "view_blow": "Quanto arriva all’ultima sfera e quanto costa staccarsi, per due sfere di seguito",
+      "scene": {
+        "energy": "Energia della sfera nel campo magnetico"
+      },
+      "stages": {
+        "speed": "Velocità in m/s dopo 1–10 cannoni",
+        "caption": "Dieci cannoni uguali in serie, ciascuno riceve la sfera del precedente. In questo calcolo lungo il percorso non si perde nulla."
+      },
+      "blow": {
+        "first": "Prima sfera",
+        "second": "Seconda sfera, nulla rimesso a posto",
+        "passed": "arriva all’ultima sfera",
+        "leave": "le serve per staccarsi",
+        "caption": "Con la prima sfera arriva molto più di quanto costa staccarsi. Con la seconda non basta."
+      },
+      "play": {
+        "title": "Lasci andare una sfera",
+        "hint": "Mandi prima una sfera e subito dopo la successiva. Poi rimetta a posto la fila a mano e riprovi.",
+        "send": "Lascia la sfera",
+        "next": "Altra sfera",
+        "reset": "Rimetti a mano",
+        "caption": "Rallentato dieci volte. A colori: la sfera che arriva, il magnete e l’ultima sfera. Sotto, la prima cade in una conca a sinistra, l’ultima deve uscire dalla sua a destra. Una sfera lenta è ancora nell’immagine quando il film finisce.",
+        "middle": "Nel mezzo",
+        "magnet": "Magnete",
+        "steel": "Sfera d’acciaio",
+        "behind": "Sfere dietro il centro",
+        "behind_hint": "Più l’ultima sfera è lontana dal magnete, più facilmente si stacca. Ma ogni sfera assorbe un po’ dell’urto. Davanti e dietro insieme sono al massimo 9.",
+        "front": "Sfere davanti al centro",
+        "front_hint": "Qui arriva la nuova sfera. Con un magnete nel mezzo poi resta attaccata, e ce n’è una in più.",
+        "push": "Velocità al rilascio",
+        "push_hint": "La velocità della sfera finché è lontana dal magnete.",
+        "tiles": "Questo tiro",
+        "impact_tile": "Velocità all’urto",
+        "exit_tile": "Velocità dell’ultima sfera",
+        "pull_tile": "Attrazione del magnete all’urto",
+        "pulled_tile": "Energia dal campo magnetico",
+        "share_tile": "Passa attraverso la fila",
+        "lost_tile": "Persa nella fila",
+        "leave_tile": "Costo per staccarsi",
+        "reset_tile": "Lavoro della mano per rimettere a posto",
+        "reset_note": "sotto zero: qui il magnete aiuta più di quanto costa",
+        "settles_tile": "Dopo moltissimi cannoni",
+        "status": {
+          "ready": "La sfera è pronta. Sfere d’acciaio davanti al centro: {{front}}, dietro: {{behind}}.",
+          "rolls": "La sfera si avvicina e il magnete la attira sempre più forte.",
+          "rolls_steel": "La sfera si avvicina a velocità costante. Nulla la attira.",
+          "times": "L’ultima sfera schizza via a {{exit}} m/s: {{times}} volte la velocità con cui lei ha lasciato la prima ({{push}} m/s).",
+          "faster": "L’ultima sfera parte a {{exit}} m/s, solo un po’ più veloce della prima quando l’ha lasciata ({{push}} m/s).",
+          "same": "L’ultima sfera parte a {{exit}} m/s, praticamente veloce quanto la prima quando l’ha lasciata.",
+          "slower": "L’ultima sfera parte a {{exit}} m/s, più lenta della prima quando l’ha lasciata ({{push}} m/s).",
+          "held": "Nessuna sfera parte. All’ultima arrivano {{passed}} mJ, ma staccarsi costerebbe {{leave}} mJ. Ora resta attaccata anche la nuova sfera.",
+          "full": "Non c’è posto per un’altra sfera. Rimetta a posto la fila a mano."
+        }
+      },
+      "model": {
+        "in_intro": "Lontano dal magnete la sfera quasi non lo sente. Più si avvicina, più forte è l’attrazione. Lungo questo tratto il campo magnetico le dà energia, e la sfera accelera.",
+        "in": "All’energia iniziale si aggiunge quella del campo magnetico. Dalla somma si ricava la velocità all’urto.",
+        "wells": "Un gruppo di Lione ha misurato l’attrazione su sfere d’acciaio di 28 g e ne ha ricavato l’energia: 72 mJ se la sfera colpisce il magnete stesso, 7,2 mJ con una sfera in mezzo, 1,4 mJ con due. Per ogni sfera in più questa pagina suppone che il valore cali ancora nello stesso rapporto che con la seconda. Così la prima sfera urta a 2,27 m/s.",
+        "through_intro": "L’urto passa di sfera in sfera come un’onda di pressione. Lungo la strada si perde una parte dell’energia, molta di più con un magnete nella fila che senza.",
+        "through": "È la parte dell’energia che arriva all’ultima sfera. Ogni sfera della fila costa 2,4 punti percentuali. Senza magnete si mette 0,95 al posto di 0,61. Con il magnete e tre sfere dietro passa il 51 %.",
+        "to_cradle": "Lo stesso urto, senza alcun magnete:",
+        "out": "Ciò che arriva, meno ciò che serve all’ultima sfera per allontanarsi dal magnete. Se non è più di zero, resta attaccata.",
+        "numbers": "Con tre sfere dietro il magnete e 0,10 m/s al rilascio: il campo magnetico dà 72,0 mJ, nella fila se ne perdono 35,1 mJ, staccarsi costa 1,4 mJ. Restano 35,7 mJ, cioè 1,60 m/s, 16 volte la velocità iniziale.",
+        "hand": "È il lavoro della mano che stacca la sfera attaccata davanti e la rimette dietro. Qui sono 70,6 mJ. Lo stesso lavoro solleva la sfera di 26 cm.",
+        "momentum": "Neanche lo slancio nasce dal nulla. Mentre il magnete attira la sfera, lei lo tira con la stessa forza. Non scivola solo perché è fissato alla rotaia. Così è la rotaia a ricevere lo slancio opposto."
+      },
+      "computed": {
+        "intro": "Per il risultato bastano le energie prima e dopo l’urto. Solo per il film bisogna sapere quando la sfera è dove.",
+        "way": "L’energia nel campo magnetico cala con la sesta potenza della distanza. Dà la velocità in ogni punto, e la velocità dà il tempo.",
+        "sum": "Il tempo si somma a passi di 2 mm. Se la sfera colpisce il magnete stesso, questo andamento corrisponde alla forza misurata. Se ci sono già sfere in mezzo, la pagina suppone la stessa forma. L’urto attraversa la fila così in fretta che è disegnato come un istante.",
+        "stages": "Se più cannoni uguali sono in serie, ognuno parte con l’energia del precedente. Si perde sempre la stessa parte e si aggiunge sempre la stessa energia. Perciò la sfera si avvicina a un limite. Qui è 2,29 m/s, e dopo cinque cannoni ne ha il 98 %.",
+        "source": "Il modello e le misure sono di Arsène Chemin e altri quattro ricercatori (American Journal of Physics, 2017). Non indicano la velocità dell’ultima sfera dopo un solo cannone di questa grandezza. Qui è calcolata dai loro numeri. La perdita con il magnete viene da un’unica fila di sette sfere. Hanno misurato dieci cannoni in serie con sfere più piccole: anche lì alla fine la velocità non cresceva più.",
+        "left_out": "Sono tralasciati: l’attrito, l’aria e il rotolamento delle sfere, altre sfere che si staccano con l’ultima e un magnete che scivola comunque un po’."
+      },
+      "sweet": {
+        "near_far": "Il trucco è la distanza. La prima sfera cade fino al magnete, dove l’attrazione è massima. L’ultima parte due sfere più in là, dove l’attrazione è ormai debole. Così il campo magnetico dà molto e riprende poco.",
+        "second": "Poi la prima sfera resta attaccata al magnete. La successiva la colpisce e riceve solo 7,2 mJ. È proprio quanto dovrebbe pagare ora l’ultima, perché da ogni lato c’è una sfera in mezzo. Siccome nell’urto qualcosa si perde, con una spinta leggera non basta.",
+        "hand": "L’energia viene quindi dal campo magnetico, ed è stata la mano a mettercela. Chi stacca la sfera dal magnete e la rimette dietro ricarica il cannone. Nessun tiro è gratis."
+      },
+      "symbols": {
+        "K0": "energia della sfera al rilascio",
+        "K1": "energia all’urto",
+        "Un": "energia dal campo magnetico, con n sfere in mezzo",
+        "Um": "energia per staccarsi, con m − 1 sfere in mezzo",
+        "n": "sfere d’acciaio davanti al centro",
+        "m": "sfere d’acciaio dietro il centro",
+        "v1": "velocità all’urto",
+        "M": "massa di una sfera",
+        "eta": "parte dell’energia che attraversa la fila",
+        "K": "energia che resta all’ultima sfera",
+        "W": "lavoro della mano",
+        "x": "distanza del centro della sfera dal magnete",
+        "x0": "quella distanza a contatto con la fila",
+        "Ux": "energia dal campo magnetico fino a quel punto",
+        "vx": "velocità in quel punto",
+        "t": "tempo",
+        "Ki": "energia dopo il cannone numero i",
+        "Kinf": "energia dopo moltissimi cannoni"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gaussgun_K0": "energia della sfera al rilascio",
+        "gaussgun_v1": "velocità all’urto",
+        "gaussgun_M": "massa di una sfera",
+        "gaussgun_eta": "parte dell’energia che attraversa la fila",
+        "gaussgun_n": "sfere d’acciaio davanti al centro",
+        "gaussgun_m": "sfere d’acciaio dietro il centro",
+        "gaussgun_K": "energia che resta all’ultima sfera",
+        "gaussgun_W": "lavoro della mano",
+        "gaussgun_Kinf": "energia dopo moltissimi cannoni",
+        "gaussgun_U0": "energia dal campo magnetico quando la sfera tocca il magnete",
+        "gaussgun_U2": "energia per staccarsi con due sfere in mezzo",
+        "gaussgun_F": "attrazione del magnete a contatto",
+        "gaussgun_R": "raggio di una sfera",
+        "gaussgun_vinf": "velocità dopo moltissimi cannoni"
+      },
+      "cases": {
+        "gaussgun": {
+          "impact": {
+            "setting": "Magnete, tre sfere dietro, rilascio a 0,10 m/s.",
+            "title": "L’urto: 2,27 m/s",
+            "reads": "La velocità della prima sfera quando tocca il magnete.",
+            "why": "Verifica che tutta l’energia del campo magnetico diventi movimento. Il gruppo lo ha confermato con una telecamera ad alta velocità."
+          },
+          "pull": {
+            "setting": "Magnete, tre sfere dietro, rilascio a 0,10 m/s.",
+            "title": "L’attrazione a contatto: circa 25 N",
+            "reads": "Quanto forte il magnete attira la sfera che lo tocca.",
+            "why": "Verifica come l’energia varia con la distanza. La pagina dà 22,7 N, la fonte dice «tipicamente 25 N»."
+          },
+          "out": {
+            "setting": "Magnete, tre sfere dietro, rilascio a 0,10 m/s.",
+            "title": "Quanto resta all’ultima sfera: 35,7 mJ",
+            "reads": "L’energia di movimento dell’ultima sfera lontano dal magnete.",
+            "why": "Verifica l’intero calcolo di un tiro. La fonte non ne dà un valore misurato.",
+            "step": "Quattro sfere con il magnete lasciano passare 0,61 − 0,024 · 4 = 0,514 dell’energia. Di 72,14 mJ sono 37,1 mJ, e staccarsi costa 1,4 mJ."
+          },
+          "many": {
+            "setting": "Magnete, tre sfere dietro, rilascio a 0,10 m/s.",
+            "title": "Dopo moltissimi cannoni: 2,29 m/s",
+            "reads": "La velocità a cui tende la sfera.",
+            "why": "Verifica dove la serie di cannoni smette di accelerare.",
+            "step": "Al limite ogni cannone toglie quanto dà. Da K = 0,514 · (K + 72) − 1,4 segue K = 73,3 mJ, e da lì la velocità."
+          },
+          "hand": {
+            "setting": "Magnete, tre sfere dietro, rilascio a 0,10 m/s.",
+            "title": "Rimettere a posto a mano: 70,6 mJ",
+            "reads": "Il lavoro per rimettere la fila com’era prima del tiro.",
+            "why": "Verifica da dove viene in fin dei conti l’energia del tiro.",
+            "step": "Staccare la sfera dal magnete costa 72 mJ. Rimettendola dietro, con due sfere in mezzo, il campo magnetico restituisce 1,4 mJ."
+          },
+          "seven": {
+            "setting": "Magnete, due sfere davanti, quattro dietro.",
+            "title": "Sette sfere con magnete: passa il 44 %",
+            "reads": "La parte dell’energia che arriva all’ultima sfera.",
+            "why": "Verifica la formula della perdita sull’unica fila misurata con il magnete. La pagina dà il 44,2 %."
+          }
+        }
+      }
+    }
+  }
+}

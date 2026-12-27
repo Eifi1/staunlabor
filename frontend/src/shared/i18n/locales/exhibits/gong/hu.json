@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gong": {
+      "view_sheet": "Megütött acéllemez ferdén felülről, az ütővel",
+      "view_shares": "Az energia eloszlása a tizenhat módus között",
+      "view_brightness": "Átlagos frekvencia az ütés óta",
+      "view_strokes": "Átlagos frekvencia három különböző erejű ütés után",
+      "shares": {
+        "up": "Részesedés az energiából",
+        "along": "Módusok hangmagasság szerint",
+        "caption": "Kitöltve: a legutóbbi érték. Körvonal: az ütés utáni első. Magas módus az, amelynek hangja legalább tízszerese a legmélyebbnek."
+      },
+      "brightness": {
+        "up": "Átlagos frekvencia, Hz",
+        "along": "Az ütés óta eltelt idő",
+        "caption": "Minden érték egy huszad másodperc átlaga."
+      },
+      "at": {
+        "stand": "Nagy, lapos fémkorong függ egy keretben: tamtam, a zenekar nagy gongja. Nehéz, puha ütővel ütik meg középen.",
+        "hear": "Erős ütés után először tompa, mély puffanás hallatszik. Nagyjából egy másodperc alatt fényes, csillogó hanggá nyílik ki, pedig már senki sem üti. Gyenge ütés után alig hallani többet a mély hangoknál.",
+        "twin": "Itt a gong helyett egy lapos acéllemezt üt meg. A lemez csak számított, és néma marad. Cserébe látszik, hová megy az ütés energiája."
+      },
+      "play": {
+        "title": "Üsse meg a lemezt",
+        "hint": "Üssön egyszer gyengén és egyszer erősen. Figyelje, milyen finomak lesznek a hullámok a lemezen.",
+        "caption": "Tízszeresen lassítva. A perem rögzített, a kitérés tizenötszörösen nagyítva.",
+        "force": "Az ütés ereje",
+        "force_hint": "A legnagyobb erő, amellyel az ütő nyomja a lemezt.",
+        "contact": "Az érintkezés ideje",
+        "contact_hint": "A puha, nehéz ütő tovább marad a lemezen.",
+        "thickness": "A lemez vastagsága",
+        "thickness_hint": "Azonos erőnél a vékonyabb lemez jobban kileng.",
+        "first": "Átlagos frekvencia az elején",
+        "now": "Átlagos frekvencia most",
+        "high": "Energia a magas módusokban",
+        "energy": "Energia a lemezben",
+        "swing": "Legnagyobb kilengés, lemezvastagságban",
+        "lowest": "A lemez legmélyebb hangja",
+        "soft": "Gyenge",
+        "hard": "Erős",
+        "status": {
+          "wait": "A lemez nyugalomban van. Üsse meg.",
+          "running": "A lemez rezeg.",
+          "early": "Még nincs mért érték: az ütés túl friss.",
+          "bloom": "Kinyílt: az átlagos frekvencia {{first}} Hz-ről {{now}} Hz-re nőtt.",
+          "little": "Kissé fényesebb: az átlagos frekvencia {{first}} Hz-ről {{now}} Hz-re nőtt.",
+          "plain": "Nem nyílt ki: az átlagos frekvencia az elején {{first}} Hz volt, most {{now}} Hz."
+        }
+      },
+      "sweet": {
+        "answer": "A hang azért lesz fényesebb, mert energia vándorol a mély rezgésekből a magasakba. Az ütő főleg a mélyeket indítja el. A magasak csak lassanként kapják meg a részüket, magától a lemeztől.",
+        "caption": "Három ütés ugyanarra a lemezre, egyenként 24 ms. 10 N-nál az átlagos frekvencia lent marad, 80 N-nál az első másodpercben nagyjából a négyszeresére nő.",
+        "why": "Gyenge ütésnél a lemez alig hajlik meg, és minden rezgés külön él. Erősnél a fémnek nyúlnia is kell. A nyúlás egyszerre függ az összes rezgéstől, így az egyik elindítja a másikat.",
+        "limit": "Ezen a lemezen az átmenet 35 és 60 N között van. Hogy a kinyílás itt nagyjából egy másodpercig tart, az a választott lemezen és ütésen múlik. A nagy kilengés ebben a modellben önmagában nem elég: 120 N 40 ms-on át hat vastagságnyira hajlítja a lemezt, és az alig lesz fényesebb."
+      },
+      "model": {
+        "intro": "Egy lemez sokféleképpen rezeghet. Minden ilyen rezgésforma egy módus, saját hanggal. A pontosan középre mért ütés csak azokat a módusokat mozgatja, amelyek mind a négy oldal felé egyformák. Ez az oldal tizenhatot számol közülük.",
+        "notes": "Minél több félhullám fér a lemezre, annál magasabb a hang. 1 mm vastagságnál a tizenhat hang 22-től 1061 Hz-ig terjed.",
+        "stretch": "Amíg a lemez kevéssé hajlik, minden módus külön rezeg. Ha több vastagságnyit hajlik, a fém megnyúlik. Ilyenkor úgy húz vissza, mint egy kifeszített vászon.",
+        "coupled": "Balra minden módus önmagában áll, jobbra az ütő és a megnyúlt fém húzása. Ez három kitérés szorzatait tartalmazza. Így hajtják a mély módusok a magasakat.",
+        "ratio": "Csak a legmélyebb módusra: 2,9 vastagságnyi kilengésnél a nyúlás ugyanolyan erősen húz vissza, mint a hajlítás. Fele akkora kilengésnél negyedannyira.",
+        "swings": "A 10 N-os gyenge ütés legfeljebb 1,4 vastagságnyira mozdítja ki a közepet, a 80 N-os erős 5,3-ra.",
+        "mean": "A fényesség mértéke az átlagos frekvencia. Minden hang annyit számít, amennyi energiája a módusának van. A kis kilengéshez tartozó hangokkal számolunk, a nyúlás energiája nélkül. Erős ütés után a lemez eleinte gyorsabban rezeg, mint ahogy ezek a hangok mondják.",
+        "numbers": "Az erős ütés után az átlagos frekvencia 42 Hz-nél kezdődik, és egy másodperccel később 160 Hz fölött van. Közben a lemez energiája folyton csökken: egy tizedmásodperc után 254 mJ, egy másodperc után 60 mJ. A fényesebb tehát nem több energiát jelent, hanem másképp elosztottat.",
+        "loss": "A modellben minden módus egyforma gyorsan veszíti el a rezgését, 9,2 s alatt az ezredére. A hang itt tehát nem azért fényesedik ki, mert a mély hangok előbb halnának el.",
+        "real": "Valódi tamtamon Legge és Fletcher 1989-ben megmérte, hogy a magas hangok tényleg az ütés után erősödnek fel. Két okot neveznek meg. Az egyik az energia vándorlása, amelyet ez az oldal mutat. A másik: az erős rezgések a frekvenciájuk törtrészeire váltanak, sőt káoszba is. A gongnak ráadásul kupolája, pereme, kalapált dudorai és sokkal több módusa van.",
+        "chladni_link": "Hogy egy lemez egyes módusai milyenek, itt a homok mutatja meg:"
+      },
+      "computed": {
+        "system": "A számítás egy 60-szor 40 cm-es acéllemezt követ, egy gonghangokról szóló tanulmányból, Kármán vékony lemezekre felírt egyenleteivel.",
+        "karman": "Az első sor a lemez mozgása: tehetetlenség, hajlítás és veszteség, majd nyúlás és ütő. A második megmondja, milyen feszültséget kelt a fémben egy kitérés.",
+        "step": "Egy időlépés: fél lökés a nyúlástól és az ütőtől, aztán minden módus külön rezeg tovább, majd a második fél lökés. A középső rész pontos.",
+        "reading": "A böngésző a lemez egy másodpercéhez 12 000 ilyen lépést számol. Erős ütés után egy kicsit más erő megváltoztatja a pontos végső értékeket, a kinyílást viszont nem.",
+        "left_out": "Kimaradt a gong alakja, a nem szimmetrikus módusok, a levegő és a kisugárzott hang. A tizenhat módus legmagasabbjaiba érkező energia itt nem mehet tovább. Több vastagságnyi kilengésnél az egyenletek az érvényességük határán vannak."
+      },
+      "symbols": {
+        "fmn": "az m és n félhullámú módus hangja",
+        "mn": "félhullámok a két oldal mentén",
+        "ab": "a lemez oldalai",
+        "h": "a lemez vastagsága",
+        "D": "hajlítómerevség",
+        "rho": "az acél sűrűsége",
+        "qk": "a k módus kitérése",
+        "omega": "a k módus körfrekvenciája",
+        "gamma": "a rezgés elhalásának üteme",
+        "pk": "az ütő okozta gyorsulás",
+        "Gamma": "mennyire hajtja az i, j és l módus a k módust",
+        "Fs": "visszahúzás a nyúlás miatt",
+        "Fb": "visszahúzás a hajlítás miatt",
+        "w": "a közép kilengése",
+        "fbar": "átlagos frekvencia",
+        "fk": "a k módus hangja",
+        "Ek": "a k módus energiája",
+        "wxy": "kitérés minden pontban",
+        "F": "a megnyúlt fém feszültségfüggvénye",
+        "L": "két felület görbületeinek szorzata",
+        "P": "az ütő nyomása",
+        "E": "az acél Young-modulusa",
+        "vk": "a k módus sebessége",
+        "dt": "időlépés",
+        "ck": "a nyúlás okozta gyorsulás, a fenti összeg",
+        "Rk": "a k módus csillapított rezgése egy időlépés alatt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gong": {
+          "note": {
+            "title": "A legmélyebb hang: 21,65 Hz",
+            "setting": "Az 1 mm-es lemez, gyengén megütve 1 N-nal.",
+            "reads": "A lemez merevsége, sűrűsége és mérete szabja meg a legmélyebb hangját.",
+            "why": "A lemez hangjait ellenőrzi. Kézzel: egy félhullám minden oldal mentén, a tanulmány értékeivel."
+          },
+          "coupling": {
+            "title": "A legmélyebb módus csatolása: 20,034",
+            "setting": "Az oldal kezdő lemeze és ütése.",
+            "reads": "A szám megmondja, milyen erősen hat vissza a nyúlás a legmélyebb módusra. A terület köbével szorozva nincs mértékegysége.",
+            "why": "A modell lényegét ellenőrzi egy közölt táblázattal. Az oldal 25 tagot vesz a feszültséghez, a tanulmány 625-öt; ez 0,2 % eltérés."
+          },
+          "soft_swing": {
+            "title": "Nagyon gyenge ütés: 0,154 vastagság",
+            "setting": "1 N 24 ms-on át az 1 mm-es lemezre.",
+            "reads": "Minden módus külön: az ütő lökései összeadódnak, és mindegyik csillapított rezgésként megy tovább.",
+            "why": "A közép kilengését ellenőrzi, nyúlás nélkül számolva.",
+            "step": "A forrás megadja az erő lefolyását, a hangokat és a veszteséget. Egyetlen csillapított módusra ebből következik az integrál. A tizenhat módus középen összeadódik. A kis maradék a nyúlás."
+          },
+          "plain": {
+            "title": "A gyenge ütés tompa marad: 21,8 Hz",
+            "setting": "1 N 24 ms-on át, fél másodperccel az ütés után.",
+            "reads": "A hangok átlaga, mindegyik a módusa energiájával súlyozva.",
+            "why": "Azt ellenőrzi, hogy észrevehető nyúlás nélkül semmi sem lesz fényesebb.",
+            "step": "Ha minden módus külön rezeg, és mind egyforma gyorsan hal el, az energia úgy marad elosztva, ahogy az ütő hagyta. Ez az előző példa integráljából következik."
+          },
+          "balance": {
+            "title": "Az energia mérlege kijön: 198 mJ",
+            "setting": "80 N 24 ms-on át, negyed másodperccel az ütés után.",
+            "reads": "Az ütő munkája, levonva belőle, amit az összes módus csillapítása elvesz.",
+            "why": "Azt ellenőrzi, hogy a nyúlás csak áthelyezi az energiát, és nem teremt.",
+            "step": "Az erő és a közép sebességének szorzata az ütő teljesítménye. A csillapítás minden módustól a sebesség négyzetének 2γM-szeresét veszi el. Mindkettő lépésenként összeadódik, és a mozgás, a hajlítás és a nyúlás energiájával vetjük össze."
+          }
+        }
+      },
+      "symbols": {
+        "gong_f": "legmélyebb hang",
+        "gong_D": "hajlítómerevség",
+        "gong_rho": "sűrűség",
+        "gong_h": "a lemez vastagsága",
+        "gong_ab": "a lemez oldalai",
+        "gong_E": "Young-modulus",
+        "gong_nu": "Poisson-tényező",
+        "gong_Gammabar": "mértékegység nélküli csatolás",
+        "gong_Gamma": "a legmélyebb módus csatolása önmagával, ahogy a tanulmány meghatározza",
+        "gong_qk": "a k módus kitérése",
+        "gong_P": "az ütő ereje és annak legnagyobb értéke",
+        "gong_T": "az érintkezés ideje",
+        "gong_M": "egy módusban rezgő tömeg",
+        "gong_dk": "a csillapított k módus körfrekvenciája",
+        "gong_gk": "csillapított rezgés egy rövid lökés után",
+        "gong_gamma": "a rezgés elhalásának üteme",
+        "gong_t": "időpontok",
+        "gong_fbar": "átlagos frekvencia",
+        "gong_fk": "a k módus hangja",
+        "gong_Ek": "a k módus energiája",
+        "gong_omega": "a k módus körfrekvenciája",
+        "gong_W": "a lemez energiája",
+        "gong_v": "a közép sebessége"
+      }
+    }
+  }
+}

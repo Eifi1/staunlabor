@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "maxwelldemon": {
+      "at": {
+        "box": "Deux boîtes de gaz également chaud et, entre elles, une petite porte. Un portier y voit chaque molécule. Il ne laisse passer les rapides que vers la droite, les lentes que vers la gauche. Il fait donc chaud à droite et froid à gauche, et personne n’a rien poussé.",
+        "story": "James Clerk Maxwell a imaginé cet être en 1867. Lord Kelvin l’a plus tard appelé démon. C’est une expérience de pensée. Ici, elle tourne sous forme de calcul avec 60 molécules dans des boîtes plates.",
+        "you": "Laissez travailler le démon, ou tenez la porte vous-même. Regardez alors les petits carrés sous le dessin : ce sont ses notes."
+      },
+      "view_scene": "Deux boîtes de molécules rapides et lentes, une porte entre elles ; dessous, les dernières notes du portier",
+      "view_account": "Deux barres : le travail que donnerait le gaz trié et la chaleur dégagée en effaçant les notes",
+      "view_course": "Valeur du tri et prix des notes selon le nombre de regards",
+      "scene": {
+        "left": "gauche {{t}} K",
+        "right": "droite {{t}} K"
+      },
+      "account": {
+        "worth": "Travail possible, au plus : {{e}} · 10⁻²¹ J",
+        "price": "Effacer les notes une à une, au moins : {{e}} · 10⁻²¹ J"
+      },
+      "chart": {
+        "energy": "énergie, 10⁻²¹ J",
+        "looks": "regards du démon",
+        "price": "effacer les notes",
+        "worth": "valeur du tri"
+      },
+      "play": {
+        "title": "Qui tient la porte ?",
+        "hint": "Prenez la porte en main : les points pleins à droite, les anneaux à gauche.",
+        "caption": "Les points pleins sont des molécules rapides, les anneaux des lentes. En bas, les quarante dernières notes : plein pour passée, vide pour refusée.",
+        "account_caption": "Les deux barres ont la même échelle, qui grandit avec elles. Le prix vaut si chaque note est effacée séparément, comme un bit entier.",
+        "keeper": "À la porte",
+        "keepers": {
+          "demon": "Démon",
+          "you": "Vous",
+          "open": "Personne"
+        },
+        "slow": "Lent",
+        "fast": "Rapide",
+        "new": "Nouveau tirage",
+        "finish": "Finir le tri",
+        "open_door": "Ouvrir",
+        "shut_door": "Fermer",
+        "threshold": "Rapide à partir de",
+        "threshold_hint": "Énergie de mouvement par rapport à la moyenne du départ. Un changement recommence tout.",
+        "temperature": "Température au départ",
+        "temperature_hint": "300 K font environ 27 °C. Valeur et prix augmentent pareillement, le froid n’aide donc pas le démon.",
+        "left": "Molécules à gauche",
+        "right": "Molécules à droite",
+        "looks": "Regards, 1 bit chacun",
+        "bit": "Effacer 1 bit",
+        "worth": "Travail, au plus",
+        "price": "Effacer une à une, au moins",
+        "status": {
+          "demon": "Le démon trie. Encore du mauvais côté : {{n}}.",
+          "you": "Vous tenez la porte. Encore du mauvais côté : {{n}}. Chaque molécule qui arrive à la porte donne une note, même si vous la laissez simplement fermée.",
+          "open": "La porte est ouverte, personne ne regarde. Les différences s’effacent, aux fluctuations près.",
+          "sorted": "Toutes sont triées : les rapides à droite, les lentes à gauche. Les notes sont toujours là."
+        }
+      },
+      "sweet": {
+        "notes": "Le démon doit voir avant de décider, et ce qu’il voit reste dans son carnet : un bit par regard, porte ouverte ou fermée. Avec le départ de cette page, il lui faut 412 regards. Il fait alors 599 K à droite et 127 K à gauche.",
+        "caption": "Un parcours complet du démon. La valeur du tri plafonne, le prix des notes monte à chaque regard.",
+        "wipe": "Tant qu’il reste de la place dans le carnet, tout semble gratuit. Pour recommencer, le démon doit le vider. Effacer fait du zéro et du un la même case vide et, selon Rolf Landauer (1961), cela ne va pas sans chaleur. À 300 K, c’est au moins 2,87 · 10⁻²¹ J par bit.",
+        "answer": "Il ne chauffe donc pas pour rien. Le gaz trié pourrait donner au plus 81 · 10⁻²¹ J de travail. Effacer les 412 notes bit par bit coûte au moins 1183 · 10⁻²¹ J, environ 15 fois plus. Comme 30 seulement disent « passé », on pourrait d’abord les écrire plus court. Selon cette estimation, il faudrait encore environ 445 · 10⁻²¹ J, toujours plus de 5 fois plus."
+      },
+      "model": {
+        "intro": "La température dit avec quelle vigueur les molécules bougent en moyenne. Tout gaz en a de rapides et de lentes. Trier ne change rien à aucune d’elles, sauf l’endroit où elle est. Pourtant, un gaz trié vaut quelque chose : une machine peut tourner entre le chaud et le froid. Selon le deuxième principe de la thermodynamique, une telle différence ne naît pas d’elle-même.",
+        "price": "La chaleur Q qui, d’après le principe de Landauer, se dégage au moins quand on efface n notes une à une, chacune comme un bit entier. La limite n’est atteinte qu’en effaçant aussi lentement que l’on veut. Si presque toutes les notes disent la même chose, chacune contient moins d’un bit ; qui les écrit d’abord plus court s’en tire à meilleur compte.",
+        "worth": "Le travail W qu’une machine idéale tire au plus du gaz trié quand il règne alentour la température du départ. ΔS dit combien de désordre le tri a supprimé. Le 30 est le nombre de molécules de chaque côté au départ.",
+        "ends": "Où finit le tri s’il y avait énormément de molécules. Si l’on est rapide dès la moyenne (θ = 1), 300 K deviennent 600 à droite et 125 K à gauche. Les 60 molécules d’ici arrivent à 599 et 127 K. Dans l’espace au lieu du plan, les nombres seraient autres.",
+        "measured": "La limite de Landauer a aussi été mesurée. En 2012, une équipe de Lyon, Augsbourg et Kaiserslautern a rapporté la chaleur dégagée en effaçant un seul bit : une bille minuscule se tenait dans l’un de deux creux faits de lumière laser. Plus l’effacement était lent, moins il y avait de chaleur. Pour un effacement aussi lent que l’on veut, une analyse ultérieure a donné 0,72 kT. La limite est de 0,693 kT, et les points mesurés sont précis à 0,15 kT près.",
+        "disputed": "L’explication n’est pas tout à fait incontestée. John Earman et John Norton ont objecté qu’elle suppose déjà le deuxième principe. Charles Bennett, qui l’avait élaborée en 1982, le leur a accordé. Il la juge quand même instructive, car elle montre où l’addition se paie.",
+        "real": "Des laboratoires ont aujourd’hui des appareils qui trient des particules une à une. Il leur faut pour cela un apport extérieur, de la lumière laser par exemple, et ils créent ailleurs au moins autant de désordre qu’ils en enlèvent.",
+        "to_entropy": "Ce que contient une note, et combien on peut l’abréger :",
+        "to_heatpump": "Une machine qui paie ouvertement le même service en électricité :"
+      },
+      "computed": {
+        "gas": "60 points volent dans deux boîtes plates, 30 de chaque côté. Ils ne heurtent que les parois, jamais les uns les autres, et chacun garde donc sa vitesse. Les deux côtés commencent avec les mêmes 30 énergies, réparties comme dans un gaz plat à l’équilibre. Lieux et directions sont tirés au sort.",
+        "steps": "Entre deux parois, chaque point vole tout droit, ce qui se calcule exactement. Seules les parois extérieures le renvoient dans une direction tirée au sort, sinon certains passeraient toujours à côté de la porte. Une fois tout trié, le démon garde la porte fermée et ne regarde plus.",
+        "starts": "Le nombre de regards dépend du hasard. Dans vingt départs tirés au sort, il allait de 264 à 2057, selon le moment où les dernières retardataires trouvaient la porte. Dans chacun de ces parcours, le prix des notes, effacées bit par bit, a dépassé du début à la fin le double de la valeur du tri.",
+        "left_out": "Absent du modèle : les vraies molécules se heurtent sans cesse et se repartagent leurs vitesses. Comment le démon voit, et ce que cela lui coûte, reste ouvert. Que les notes puissent s’écrire plus court n’est qu’estimé, pour le parcours ci-dessus, d’après la part des deux réponses : 0,38 bit par regard. Et pour la valeur du tri, chaque côté est pris comme un gaz à l’équilibre, ce qu’il n’est pas tout à fait après le tri."
+      },
+      "symbols": {
+        "k": "constante de Boltzmann : 1,38 · 10⁻²³ J/K",
+        "T0": "température au départ et alentour",
+        "Q": "chaleur de l’effacement",
+        "n": "nombre de notes, d’un bit chacune",
+        "W": "travail que l’on peut obtenir au plus",
+        "dS": "baisse de l’entropie du gaz",
+        "Ni": "nombre de molécules du côté i, gauche ou droit",
+        "Ti": "température du côté i",
+        "Tr": "température à droite, chez les rapides",
+        "Tl": "température à gauche, chez les lentes",
+        "theta": "à partir de quelle énergie une molécule est dite rapide, par rapport à la moyenne du départ"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "maxwelldemon_heat": "chaleur dégagée en effaçant un bit ou toutes les notes",
+        "maxwelldemon_boltzmann": "constante de Boltzmann : 1,38 · 10⁻²³ J/K",
+        "maxwelldemon_temperature": "température absolue : 300 K",
+        "maxwelldemon_energy": "énergie d’une molécule, par rapport à la moyenne du départ",
+        "maxwelldemon_work": "travail que l’on peut obtenir au plus",
+        "maxwelldemon_share": "part des molécules lentes et des rapides : 0,632 et 0,368",
+        "maxwelldemon_mean": "énergie moyenne des lentes et des rapides : 0,418 et 2",
+        "maxwelldemon_right": "température à droite",
+        "maxwelldemon_left": "température à gauche"
+      },
+      "cases": {
+        "maxwelldemon": {
+          "bit": {
+            "title": "Effacer un bit : environ 3 · 10⁻²¹ J",
+            "setting": "300 K, rapide dès la moyenne, rien n’est encore trié.",
+            "reads": "La chaleur minimale par bit effacé à 300 K, telle que l’article la donne.",
+            "why": "Vérifie le prix d’une note. La source ne donne qu’un chiffre, 5 % sont donc admis."
+          },
+          "measured": {
+            "title": "Mesuré : 0,72 kT pour un bit",
+            "setting": "300 K, rapide dès la moyenne, rien n’est encore trié.",
+            "reads": "La chaleur de l’effacement, extrapolée des mesures à un effacement aussi lent que l’on veut, en multiples de kT.",
+            "why": "Compare la limite de Landauer à l’expérience. On admet la barre d’erreur des points, 0,15 kT ; l’article ne donne pas l’erreur de l’extrapolation."
+          },
+          "hot": {
+            "title": "À droite, on atteint 600 K",
+            "setting": "300 K, rapide dès la moyenne, le démon a fini.",
+            "reads": "La température du côté des molécules rapides une fois toutes triées.",
+            "why": "Vérifie le tri lui-même. 0,5 % sont admis, car 60 molécules en représentent ici énormément.",
+            "step": "De la distribution des vitesses dans le plan, il suit que la part d’énergie supérieure à ε est e^(−ε). On fait la moyenne de l’énergie de toutes celles au-dessus de 1. Le résultat est 2, soit le double de 300 K."
+          },
+          "cold": {
+            "title": "À gauche, on descend à 125 K",
+            "setting": "300 K, rapide dès la moyenne, le démon a fini.",
+            "reads": "La température du côté des molécules lentes une fois toutes triées.",
+            "why": "Vérifie l’autre côté. Avec 60 molécules seulement, c’est 127 K, 2 % sont donc admis.",
+            "step": "Même démarche qu’à droite, mais pour toutes celles d’énergie inférieure à 1. Leur moyenne est 0,418, fois 300 K."
+          },
+          "worth": {
+            "title": "Le tri vaut environ 82 · 10⁻²¹ J",
+            "setting": "300 K, rapide dès la moyenne, le démon a fini.",
+            "reads": "Le travail que l’on pourrait obtenir au plus du gaz trié.",
+            "why": "Vérifie la barre du haut. Avec 60 molécules, c’est 81 au lieu de 82 · 10⁻²¹ J, 2 % sont donc admis.",
+            "step": "L’entropie du gaz parfait est dans la source ; dans le plan, ĉ_V vaut 1. Les deux boîtes gardent leur taille, seuls comptent donc température et nombre. L’énergie du gaz ne change pas, le travail est donc T fois la baisse de l’entropie."
+          },
+          "bill": {
+            "title": "Effacer 412 notes une à une : 1183 · 10⁻²¹ J",
+            "setting": "300 K, rapide dès la moyenne, le démon a fini.",
+            "reads": "La chaleur minimale si toutes les notes de ce parcours sont effacées une à une, chacune comme un bit entier.",
+            "why": "Vérifie la barre du bas à la fin du parcours : chaque regard est-il compté exactement une fois ?",
+            "step": "La tuile indique 412 regards d’un bit chacun. Chaque bit, effacé séparément, coûte au moins kT ln 2, d’après la source. Le nombre de regards tient à ce départ tiré au sort."
+          }
+        }
+      }
+    }
+  }
+}

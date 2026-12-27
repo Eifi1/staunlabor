@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "soapboat": {
+      "at": {
+        "dish": "A light, flat boat lies in a round dish of clean water. A little soap sticks to its stern. As soon as it touches the water the boat sets off, with no motor and no sail.",
+        "you": "You set how strongly the soap works, how big the boat is and how wide the dish. Instead of soap the stern can carry camphor, a substance that evaporates from the water again."
+      },
+      "view_dish": "A round dish from above, the boat on its path in it",
+      "view_pull": "The boat from above with arrows for the water’s pull in front, behind and at the sides",
+      "view_speed": "The boat’s speed over 40 seconds",
+      "play": {
+        "title": "Let it go",
+        "hint": "The boat lies still until you start it. The clock runs as fast as in reality.",
+        "fuel": "At the stern",
+        "fuels": {
+          "soap": "Soap",
+          "camphor": "Camphor"
+        },
+        "caption": "The stronger the dish is tinted, the more of the water is covered. That the boat goes in a circle, and what its trail looks like, is drawn, not calculated; the calculation is for a straight run.",
+        "at": "Time since the start",
+        "at_hint": "Pick a moment of the run.",
+        "drop": "Weakening at the stern",
+        "drop_hint": "How much less the water pulls behind, per metre of the boat’s width. Clean water has 72.8 mN/m. Most soaps about halve that; for a camphor boat a difference of 1.1 mN/m was found.",
+        "width": "Width of the boat",
+        "width_hint": "Try it: does the width change the speed?",
+        "length": "Length of the boat",
+        "length_hint": "A longer boat rubs on more water.",
+        "draft": "Draught",
+        "draft_hint": "How deep the flat bottom lies in the water. The weight follows from it: the boat weighs as much as the water it pushes aside.",
+        "dish": "Diameter of the dish",
+        "dish_hint": "A larger dish takes longer to fill.",
+        "status": {
+          "still": "The water pulls as hard behind as in front: the boat stays where it is.",
+          "ready": "The boat lies ready. In front the water pulls with {{front}} mN, behind with {{back}} mN.",
+          "going": "After {{at}} s the boat moves at {{speed}} cm/s. In front the water pulls with {{front}} mN, behind with {{back}} mN.",
+          "coasting": "After {{full}} s the whole dish was full of soap. Since then the water has pulled alike in front and behind, and the boat coasts at {{speed}} cm/s.",
+          "stopped": "After {{full}} s the whole dish was full of soap. The boat is as good as still."
+        },
+        "tiles": "The numbers",
+        "push_tile": "Pull forward",
+        "push_note": "at the start, front minus stern",
+        "steady_tile": "Balanced speed",
+        "steady_note": "if the water ahead stayed clean",
+        "skin_tile": "Friction on the bottom",
+        "bow_tile": "Drag at the bow",
+        "drag_note": "at that speed",
+        "boat_tile": "Weight of the boat",
+        "boat_note": "from area and draught",
+        "start_tile": "Acceleration at the start",
+        "full_tile": "Dish full after",
+        "full_note": "The camphor leaves again fast enough.",
+        "last_tile": "Lasting speed",
+        "last_note": "as long as the supply lasts",
+        "way_tile": "Distance in 40 s",
+        "last_note_soap": "The dish is full by then."
+      },
+      "pull": {
+        "front": "front {{force}} mN",
+        "back": "behind {{force}} mN",
+        "caption": "The arrows in front and behind are to one scale. The small ones at the sides cancel out."
+      },
+      "speed": {
+        "speed": "Speed (cm/s)",
+        "time": "Time (s)",
+        "full": "full",
+        "caption": "Dashed across: the speed at which pull and drag would be equal in clean water. Dashed upright: the dish is full of soap."
+      },
+      "sweet": {
+        "pull": "In this model the soap does not push at all. The water always pulls at every edge of the boat, only the pulls cancel out. Soap weakens the one behind, and the clean water in front wins. Once there is soap everywhere the difference is gone and the run is over, even if soap still sticks to the stern.",
+        "width": "Is a wider boat faster? Not in this model. A boat five times as wide is pulled five times as hard, but it also weighs five times as much and has five times the drag. The width cancels out.",
+        "no_width": "Pull and drag, both per metre of width: nothing of the width is left. Only the weakening at the stern, the length and the draught count.",
+        "light": "What does make it faster is a shallower boat: with a draught of 1 mm instead of 0.5 mm the balanced speed falls from 25 to 20.5 cm/s. And half the weakening leaves two thirds of the speed, because drag grows steeply with speed.",
+        "to_oilfilm": "How thin and how far a drop spreads on water:"
+      },
+      "model": {
+        "skin_intro": "The particles of water hold on to one another. At the surface this is felt as a pull, the surface tension: a force for every metre of edge. For clean water at 20 °C it is 72.8 mN/m. So the water pulls at the boat all round. Left and right cancel out; front and back do so only while the water is the same at both ends.",
+        "pull": "What is left is the difference between the tensions in front and behind, times the boat’s width.",
+        "soap": "Soap particles gather at the surface and weaken the tension, with most soaps to about half. On the boat from the start of the page, 3 cm wide, 1.08 mN forward are left. That is the weight of 0.11 g, and the boat weighs 0.9 g. It is the most the soap can do: the model assumes that it works fully along the whole stern and that the bow lies in clean water.",
+        "drag": "On the first line the water’s friction on the flat bottom, after Blasius. On the second the drag at the bow, which holds up the water in front of it; the factor 1/2 is our assumption.",
+        "even": "The boat speeds up until the drag is as large as the pull. In clean water, with the settings from the start of the page, that would be at 25 cm/s, with 0.61 mN of friction and 0.47 mN at the bow.",
+        "end": "It does not stay that fast. The soap runs over the water, and soon the pull in front weakens too. In a dish of 40 cm everything is covered after 10 s, and then the boat only coasts, coming to 1.65 m in all. Those 10 s are not a result: we chose how fast the soap spreads because Burton and co-authors (2013) give about that long for a run in a closed vessel.",
+        "camphor": "Camphor pulls the boat much more weakly, at 3.0 cm/s in the model, but it leaves the surface again by itself. So the dish never fills: in the model 18 % stay covered in the end, and the boat goes on at 2.7 cm/s as long as the supply lasts.",
+        "real": "Real soap boats are mostly slower: Burton and co-authors give about 10 cm/s. A silicone boat with a soap-like fuel, on the other hand, reached 25 cm/s, as much as the model. The force is not that simple either: on that boat it was a little larger than the difference in tension times the width. The authors explain this by the soap also setting the water under the boat moving, a flow that carries the boat along.",
+        "to_wineglass": "The same difference draws wine up a glass here:",
+        "to_soap": "Why soap sits at the surface and what else it does:"
+      },
+      "computed": {
+        "intro": "The run is calculated in steps of a hundredth of a second, from rest. In each step the speed changes as pull and drag demand.",
+        "motion": "Mass times acceleration is the pull minus the drag. Missing from the pull is the share of the water that is already covered. The boat’s mass is that of the water it pushes aside.",
+        "cover": "The covered share grows with what the boat gives off and shrinks by what leaves again. No more than everything can be covered. For soap k is zero.",
+        "assumed": "Assumed: soap covers 125 cm² a second, camphor 4 cm², and both spread evenly at once. That camphor leaves at 0.018 per second was measured by Suematsu and co-authors (2014, as quoted by Shimokawa); it takes 56 s for a good third to be left.",
+        "left_out": "Left out: the flow that the soap itself sets off, soap that runs round the boat to the front, the bends of the path and the boat’s sides. Waves are missing too. None on water is slower than 23 cm/s, so a faster boat can raise some and loses force to them."
+      },
+      "symbols": {
+        "F": "force forward",
+        "front": "surface tension in front",
+        "back": "surface tension behind",
+        "w": "width of the boat",
+        "R": "drag of the water",
+        "rho": "density of water, 1000 kg/m³",
+        "mu": "viscosity of water, 0.001 Pa·s",
+        "L": "length of the boat",
+        "d": "draught",
+        "v": "speed of the boat",
+        "m": "mass of the boat",
+        "s": "share of the surface that is covered",
+        "D": "weakening of the tension at the stern",
+        "c": "area covered in each second",
+        "A": "area of the dish",
+        "k": "share that leaves again in each second"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soapboat": {
+          "pull": {
+            "title": "The force on a silicone boat",
+            "setting": "Weakening 46.8 mN/m, boat 4.5 cm long, 1.86 cm wide, 0.93 mm deep, dish 70 cm.",
+            "reads": "Lyu and co-authors filmed a silicone boat of 0.78 g. Its first acceleration gave 0.98 mN; they put tension times width at 0.87 mN.",
+            "why": "Tests the pull at the start against a measured force. 12 % are allowed, because the model, like the authors’ estimate, lies below it. The width is not in the text that was read; it is worked back from the 0.87 mN."
+          },
+          "speed": {
+            "title": "25 cm/s at the peak",
+            "setting": "The same silicone boat.",
+            "reads": "The boat, 45 mm long, reached a peak speed of 250 mm/s.",
+            "why": "Tests the speed against a measurement. 2 % are allowed. That it fits so closely is partly luck: we chose the factor at the bow, and it is a single boat."
+          },
+          "skin": {
+            "title": "The friction on the bottom",
+            "setting": "Everything as at the start of the page.",
+            "reads": "On a plate the water rubs hardest at the front; towards the back the friction falls with the square root of the distance.",
+            "why": "Tests the friction at the balanced speed.",
+            "step": "The bottom is cut into 1000 strips, each with the friction at its place. Together they give 0.61 mN."
+          },
+          "steady": {
+            "title": "Pull equals drag",
+            "setting": "Everything as at the start of the page.",
+            "reads": "The boat speeds up until the drag balances the pull. Most soaps halve the tension.",
+            "why": "Tests the balanced speed.",
+            "step": "Pull and drag per metre of width are set equal and solved for the speed by Newton’s method: 25.0 cm/s."
+          },
+          "camphor": {
+            "title": "Camphor keeps going",
+            "setting": "Camphor with 1.1 mN/m, otherwise as at the start.",
+            "reads": "A camphor boat was driven by 4.2 µN, which corresponds to 1.1 mN/m. The camphor leaves at 0.018 per second.",
+            "why": "Tests the speed that camphor keeps up.",
+            "step": "In the long run as much camphor arrives as leaves. With the assumed 4 cm² per second that is 17.7 % of the dish. The rest of the pull keeps up 2.70 cm/s."
+          },
+          "way": {
+            "title": "How far the boat gets",
+            "setting": "Everything as at the start of the page.",
+            "reads": "The run in a closed vessel lasts about 10 s, because the surface fills with soap.",
+            "why": "Tests the calculation in steps.",
+            "step": "The same run by another rule of calculation and with steps five times finer: 1.648 m in 40 s."
+          }
+        }
+      },
+      "symbols": {
+        "soapboat_w": "width of the boat",
+        "soapboat_rho": "density of water, 1000 kg/m³",
+        "soapboat_mu": "viscosity of water, 0.001 Pa·s",
+        "soapboat_L": "length of the boat",
+        "soapboat_d": "draught",
+        "soapboat_v": "speed of the boat",
+        "soapboat_s": "share of the surface that is covered",
+        "soapboat_D": "weakening of the tension at the stern",
+        "soapboat_c": "area covered in each second",
+        "soapboat_A": "area of the dish",
+        "soapboat_k": "share that leaves again in each second",
+        "soapboat_F": "force",
+        "soapboat_x": "distance from the bow",
+        "soapboat_t": "time since the start"
+      }
+    }
+  }
+}

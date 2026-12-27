@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "tonethroughnoise": {
+      "at": {
+        "gap": "Un tono suena y se interrumpe un instante una y otra vez. Si el hueco queda en silencio, se oye enseguida. Si lo llena un ruido fuerte, el tono parece seguir detrás, aunque falta.",
+        "try": "Active el sonido y llene los huecos con silencio o con ruido. Después suba el ruido una octava: es igual de fuerte, pero el hueco ha vuelto. No todos lo oyen igual."
+      },
+      "view_rounds": "Tres huecos en un tono, el tiempo hacia la derecha, la altura del sonido hacia arriba: arriba lo que suena, abajo lo que se oye según el modelo.",
+      "view_limit": "Qué intensidad puede tener un tono en cada altura para que el ruido lo oculte, y el tono de la página como punto.",
+      "view_trick": "Dos veces el nivel en el oído a 1000 Hz a lo largo del tiempo, con el tono ausente y con el tono que sigue: a la izquierda con ruido en 1000 Hz, a la derecha en 2000 Hz.",
+      "view": {
+        "sounds": "Lo que suena",
+        "heard": "Lo que se oye, según el modelo",
+        "gap": "hueco {{ms}} ms"
+      },
+      "limit": {
+        "hides": "el relleno puede ocultar tonos así de fuertes",
+        "below": "{{db}} dB menos: el tono parece seguir",
+        "tone": "el tono de la página",
+        "caption": "La banda clara muestra qué alturas contiene el ruido. Si el punto está bajo la línea discontinua, en el modelo se oye seguir el tono; sobre la línea superior se oye el hueco."
+      },
+      "trick": {
+        "panel": "ruido en {{hz}} Hz",
+        "cut": "el tono falta en el hueco",
+        "through": "el tono sigue",
+        "caption": "El nivel en el filtro del oído que atiende al tono, antes, durante y después del hueco (modelo, tono 45 dB, ruido 70 dB)."
+      },
+      "play": {
+        "title": "Llene el hueco",
+        "hint": "El tono tiene 1000 Hz y tres huecos en cada ronda. Las rondas se repiten sin fin hasta que usted las detenga.",
+        "fill": "En el hueco hay",
+        "fills": {
+          "silence": "silencio",
+          "noise": "ruido"
+        },
+        "in_gap": "El tono en el hueco",
+        "in_gaps": {
+          "cut": "falta",
+          "through": "sigue"
+        },
+        "high": "Ruido más agudo",
+        "back": "Ruido en el tono",
+        "tone_db": "Intensidad del tono",
+        "tone_db_hint": "En decibelios. 10 dB más son diez veces la potencia.",
+        "noise_db": "Intensidad del ruido",
+        "noise_db_hint": "Todo el ruido junto, en todas sus alturas.",
+        "noise_hz": "Altura del ruido",
+        "noise_hz_hint": "El centro de su banda. La marca está en el tono, 1000 Hz.",
+        "wide_oct": "Anchura del ruido",
+        "wide_oct_hint": "Cuántas octavas abarca. Más ancho significa: la misma potencia repartida en más alturas.",
+        "octaves": "octavas",
+        "gap_ms": "Duración del hueco",
+        "gap_ms_hint": "El tono entre dos huecos dura 250 ms. Hasta la marca, también 250 ms, la impresión fue clara en los experimentos.",
+        "sound_hint": "Baje primero el volumen. Su navegador calcula el tono y el ruido. Con qué fuerza llegan no lo sabe la página, solo su relación es correcta. No se guarda nada.",
+        "caption": "La línea fina es el tono, los bloques son el ruido. Punteado significa: incierto. La línea vertical avanza con el sonido.",
+        "limit_tile": "Oculta tonos hasta",
+        "spare_tile": "El tono está por debajo en",
+        "louder_tile": "Con el tono, más fuerte en",
+        "status": {
+          "silence": "En el modelo se oye el hueco: el silencio no oculta ningún tono de esta intensidad.",
+          "gap": "En el modelo se oye el hueco: el tono es {{db}} dB demasiado fuerte para que este ruido lo oculte.",
+          "edge": "El ruido podría ocultar el tono, pero con solo {{db}} dB de margen. No es seguro que se lo oiga seguir.",
+          "on": "En el modelo se oye seguir el tono aunque falta: está {{db}} dB por debajo de lo que el ruido podría ocultar.",
+          "real_heard": "El tono sigue de verdad, y en el modelo se oye: en su zona llegan al oído {{db}} dB más que sin él.",
+          "real_hidden": "El tono sigue de verdad, pero el ruido lo oculta: en su zona llegan al oído solo {{db}} dB más que sin él.",
+          "long": "Con huecos de más de 250 ms la impresión se debilita."
+        }
+      },
+      "sweet": {
+        "answer": "Sí, a veces. El truco: el ruido no le dice al oído si el tono sigue detrás o falta. Ambas cosas llegan casi iguales. Antes y después del hueco el tono está ahí, así que el cerebro supone lo más natural: estuvo todo el tiempo, solo que oculto.",
+        "numbers": "En el modelo son, a la izquierda, 62,7 dB sin el tono y 62,8 dB con él: una diferencia de 0,07 dB. A la derecha, el ruido, igual de fuerte, está una octava más arriba. Al filtro del tono no le llega casi nada: 12,6 dB sin el tono y 45,0 dB con él. Ahora es imposible no notar que falta.",
+        "picture": "Por eso no importa que el ruido sea fuerte, sino que lo sea donde está el tono. Y el silencio intermedio estorba: en un experimento de 1972, un ruido cambiaba entre tres intensidades y el más débil parecía seguir todo el tiempo. Con 50 ms de silencio entre los sonidos, la impresión no aparecía."
+      },
+      "model": {
+        "intro": "La página plantea una pregunta que se puede calcular: si el tono hubiera seguido, ¿lo habría ocultado el ruido? El oído descompone los sonidos como con muchos filtros. Se calcula con el que está centrado en el tono.",
+        "filter": "Esta parte de un sonido de frecuencia f deja pasar el filtro: todo en el propio tono, y rápidamente menos a su lado.",
+        "filter_numbers": "A 1000 Hz el filtro tiene unos 133 Hz de ancho (fórmula de Glasberg y Moore, 1990), y p es aproximadamente 30.",
+        "passed": "Del ruido entre f₁ y f₂ pasa tanto como si el filtro dejara pasar B hercios enteros y el resto nada.",
+        "limit": "Un tono puede ser como máximo así de fuerte para que el ruido lo oculte: su potencia es entonces K veces la del ruido en el filtro. A eso se suma lo que tampoco se oye en silencio. Que ambas cosas se sumen es una suposición de esta página.",
+        "limit_numbers": "K = 0,4 son 4 dB por debajo del ruido en el filtro. El ruido del comienzo, 70 dB en una octava alrededor de 1000 Hz, oculta así tonos de hasta 58,8 dB. El tono de 45 dB está 13,8 dB por debajo. Repartido en tres octavas, el mismo ruido oculta 5,4 dB menos.",
+        "louder": "En esto aumenta el nivel en el filtro si el tono sigue durante el ruido. Si está justo oculto, son 1,5 dB; por debajo, menos.",
+        "warren": "Que se oye lo que podría estar oculto lo midieron Warren, Obusek y Ackroff en 1972. Pero el tono no podía ser tan fuerte: a 1000 Hz y con un ruido estrecho, el límite estaba unos 10 dB por debajo de lo que el ruido ocultaba (leído en su figura, media de seis personas). La página toma solo esta distancia; en otros experimentos fue mayor o menor. Los niveles de la figura se cuentan desde un umbral de audición medido en alternancia con el sonido más fuerte y no se pueden comparar con los dB de la página.",
+        "notch": "Cuando su ruido tenía un agujero justo en el tono, de 700 a 1400 Hz, la impresión se hundía allí. Lo que cuenta es, pues, si el ruido excita los mismos lugares del oído que el tono.",
+        "time": "La fórmula no conoce el tiempo. Verschuure halló en 1978 que la impresión es clara cuando el tono y el ruido duran de 50 a 250 ms cada uno; con más duración se vuelve menos clara. En esta página, el tono entre dos huecos dura 250 ms. Warren trabajó con 300 ms. Cuando había que completar un ruido estrecho detrás de uno ancho, 8 de 15 personas lo oyeron seguir incluso durante 20 segundos.",
+        "to_masking": "Qué oculta un tono a su lado y cómo lo aprovechan los archivos de música:",
+        "to_cochlea": "De dónde vienen los filtros del oído:"
+      },
+      "computed": {
+        "closed": "Una fórmula cerrada, sin pasos en el tiempo: la integral sobre el filtro se resuelve a mano.",
+        "rest": "R es lo que el filtro aún deja pasar más allá de la frecuencia f, a cada lado del tono por separado. Así vale cuando el tono está dentro del ruido; cuando está al lado, queda la diferencia entre los dos bordes (deducido).",
+        "rule": "Después la página decide: si el tono es más fuerte que el límite, se oye el hueco. Si está al menos 10 dB por debajo, se lo oye seguir. En medio dice: incierto.",
+        "sound": "El ruido del altavoz consta de 160 tonos en alturas al azar dentro de su banda. Así, fuera de ella queda en silencio. El tono y el ruido se relevan en 5 ms.",
+        "left_out": "Se omite: que en el oído real los sonidos graves fuertes ocultan también otros mucho más agudos; que el filtro se ensancha con la intensidad; lo distinto que oyen las personas; y lo que hace el cerebro. El modelo solo dice cuándo podría dejarse engañar."
+      },
+      "symbols": {
+        "W": "parte que pasa",
+        "f": "frecuencia",
+        "f0": "frecuencia del tono, 1000 Hz",
+        "g": "distancia al tono como parte de su frecuencia",
+        "p": "pendiente del filtro",
+        "b": "anchura del filtro en el tono",
+        "B": "anchura del ruido que pasa",
+        "edges": "frecuencia más baja y más alta del ruido",
+        "Lmax": "tono más fuerte que el relleno oculta",
+        "T": "umbral de audición en silencio",
+        "K": "potencia del tono dividida por la del ruido en el filtro cuando está justo oculto: 0,4",
+        "N": "nivel de todo el ruido",
+        "Delta": "aumento del nivel en el filtro por el tono",
+        "L": "nivel del tono",
+        "R": "lo que el filtro deja pasar más allá de f"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tonethroughnoise": {
+          "silence": {
+            "title": "En silencio: 3,37 dB",
+            "setting": "El hueco está en silencio.",
+            "reads": "Painter y Spanias dan la fórmula del umbral de audición en silencio; a 1 kHz.",
+            "why": "Comprueba que sin ruido solo quedan ocultos los tonos que de todos modos no se oyen."
+          },
+          "hirsh": {
+            "title": "Frente a tres personas: 61,16 dB",
+            "setting": "Ruido de 80 dB en tres octavas alrededor de 1000 Hz.",
+            "reads": "Hirsh, 1948: en un ruido blanco de 59,1 dB por hercio, un tono de 1000 Hz se oía a partir de 74,2 dB, es decir, 15,1 dB por encima.",
+            "why": "Comprueba el límite con una medición. Tres personas frente a una regla para todos: la página queda unos 2 dB por encima."
+          },
+          "wide": {
+            "title": "Ruido ancho: 63,31 dB",
+            "setting": "Ruido de 80 dB en tres octavas alrededor de 1000 Hz.",
+            "reads": "El límite es una relación fija con el ruido en el filtro, 0,4 según Scharf; el filtro tiene 24,7 · (4,37 · f + 1) Hz de ancho, f en kHz.",
+            "why": "Comprueba el límite cuando el ruido llena todo el filtro.",
+            "step": "80 dB repartidos en 2475 Hz son 46,06 dB por hercio. El filtro de 132,6 Hz añade 21,23 dB, la relación 0,4 quita 3,98 dB."
+          },
+          "page": {
+            "title": "La página al comienzo: 58,75 dB",
+            "setting": "Ruido de 70 dB en una octava alrededor de 1000 Hz.",
+            "reads": "La curva del filtro (1 + p·g)·e^(−p·g) con p = 4f/ERB; el umbral es la integral del ruido por el filtro.",
+            "why": "Comprueba la fórmula cerrada de la página.",
+            "step": "La curva del filtro se suma de 707 a 1414 Hz en 20 000 franjas en vez de integrarla. Por el ruido por hercio, por 0,4, más el umbral en silencio."
+          },
+          "above": {
+            "title": "Una octava demasiado alta: 8,62 dB",
+            "setting": "El mismo ruido alrededor de 2000 Hz.",
+            "reads": "La misma curva del filtro, la misma relación 0,4 y el umbral en silencio.",
+            "why": "Comprueba que un ruido al lado del tono casi no oculta nada.",
+            "step": "El tono está por debajo del ruido, así que solo cuenta un lado del filtro, de 1414 a 2828 Hz. Pasan 0,0018 Hz. Eso da 7,1 dB, y con el umbral en silencio 8,62 dB."
+          },
+          "louder": {
+            "title": "Justo oculto: 1,46 dB",
+            "setting": "El tono exactamente tan fuerte como el ruido de la página aún puede ocultar.",
+            "reads": "Scharf, 1970, según una clase de la New York University: relación de aproximadamente 0,4.",
+            "why": "Comprueba lo poco que el oído podría notar del tono oculto.",
+            "step": "Al ruido en el filtro, potencia 1, se suma el tono con potencia 0,4. La relación 1,4 son 1,46 dB."
+          }
+        }
+      },
+      "symbols": {
+        "tonethroughnoise_Lmax": "tono más fuerte que el relleno oculta",
+        "tonethroughnoise_T": "umbral de audición en silencio",
+        "tonethroughnoise_N": "nivel de todo el ruido",
+        "tonethroughnoise_edges": "frecuencia más baja y más alta del ruido",
+        "tonethroughnoise_B": "anchura del ruido que pasa",
+        "tonethroughnoise_b": "anchura del filtro en el tono",
+        "tonethroughnoise_R": "lo que el filtro deja pasar más allá de f",
+        "tonethroughnoise_p": "pendiente del filtro",
+        "tonethroughnoise_g": "distancia al tono como parte de su frecuencia",
+        "tonethroughnoise_Delta": "aumento del nivel en el filtro por el tono"
+      }
+    }
+  }
+}

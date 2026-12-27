@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bikecomputer": {
+      "at": {
+        "bicycle": "An einer Speiche sitzt ein kleiner Magnet, an der Gabel ein Schalter. Bei jeder Umdrehung des Rads zieht der Magnet einmal am Schalter vorbei, und der kleine Computer am Lenker bekommt einen Klick. Mehr erfährt er nicht.",
+        "here": "Hier fährt ein Velo gleichmässig, bremst und bleibt stehen. Sie schauen dem Computer beim Rechnen zu, ziehen andere Reifen auf, tippen den falschen Umfang ein und lassen ihn die Zeit zwischen den Klicks messen oder die Klicks zählen."
+      },
+      "view_wheel": "Das Vorderrad mit Magnet und Schalter, daneben die Anzeige des Computers",
+      "view_ride": "Die ganze Fahrt: wirkliches Tempo, Anzeige und Klicks über der Zeit",
+      "view_methods": "Was die Anzeige bei jedem Tempo zeigen kann, wenn sie misst oder zählt",
+      "play": {
+        "title": "Fahren, bremsen, stehen",
+        "hint": "Wählen Sie Reifen, eingetippten Umfang und Tempo. Die Anzeige rechnet nur mit den Klicks und dem eingetippten Umfang.",
+        "caption": "Das Vorderrad in halbem Tempo. Oben rechts der Schalter an der Gabel, vergrössert: Er schliesst, solange der Magnet neben ihm ist.",
+        "open": "Schalter offen",
+        "closed": "Schalter zu: Klick",
+        "display": "Anzeige",
+        "truly": "wirklich",
+        "method": "Der Computer",
+        "method_time": "misst die Zeit",
+        "method_count": "zählt Klicks",
+        "gate": "Er zählt jeweils",
+        "tyre": "Reifen auf dem Rad (Breite-Felge in mm)",
+        "correct": "Umfang richtigstellen",
+        "entered": "Eingetippter Umfang",
+        "entered_hint": "So weit rollt das Rad nach Meinung des Computers bei einer Umdrehung. Der Strich zeigt den Umfang des gewählten Reifens.",
+        "speed": "Tempo vor dem Bremsen",
+        "speed_hint": "Vier Sekunden lang fährt das Velo so schnell, dann bremst es.",
+        "clock": "Zeitpunkt der Fahrt",
+        "clock_hint": "Ziehen Sie durch die Fahrt. Die Bewegung hält dabei an.",
+        "period": "Zeit zwischen zwei Klicks",
+        "error": "Fehler durch den Umfang",
+        "hundred": "Zählt für wirkliche 100 km",
+        "step": "Ein Klick mehr macht",
+        "patience": "Wartet auf den nächsten Klick",
+        "stop": "Das Velo steht nach",
+        "zero": "Die Anzeige bleibt auf 0 nach",
+        "status": {
+          "slow": "Gleichmässige Fahrt mit {{truly}} km/h: Der Computer kommt auf weniger als 4.0 km/h und zeigt 0.",
+          "right": "Gleichmässige Fahrt: alle {{period}} s ein Klick, jedes Mal {{metres}} m. Das macht {{display}} km/h, und so schnell fährt das Velo auch.",
+          "close": "Der eingetippte Umfang liegt um {{error}} % daneben. An der gerundeten Anzeige sieht man es nicht: {{display}} km/h.",
+          "high": "Der eingetippte Umfang ist zu gross: Die Anzeige sagt {{display}} statt {{truly}} km/h, {{error}} % zu viel.",
+          "low": "Der eingetippte Umfang ist zu klein: Die Anzeige sagt {{display}} statt {{truly}} km/h, {{error}} % zu wenig.",
+          "jump": "Zahl der Klicks in {{gate}} s: {{fewest}} oder {{most}}. Die Anzeige kann nur {{low}} oder {{high}} km/h sagen, das Velo fährt {{truly}}.",
+          "even": "Zahl der Klicks in {{gate}} s: immer {{most}}. Die Anzeige sagt {{high}} km/h, das Velo fährt {{truly}}.",
+          "lag": "Nach dem Bremsen steht das Velo, und erst {{lag}} s später bleibt die Anzeige auf 0."
+        }
+      },
+      "chart": {
+        "axis": "Sekunden seit Beginn",
+        "caption": "Zwischen zwei Klicks (Striche unten) bleibt die Anzeige stehen, auch wenn das Velo längst langsamer ist. Die gestrichelte Linie ist der Zeitpunkt oben."
+      },
+      "model": {
+        "answer": "Das Velo weiss nichts vom Tempo. Es merkt nur, wann das Rad wieder einmal herum ist. Mit jeder Umdrehung rollt das Rad seinen Umfang auf der Strasse ab, also eine bekannte Strecke. Strecke durch Zeit ist das Tempo.",
+        "switch": "Der Schalter ist oft ein Reedkontakt: zwei dünne Metallzungen in einem Glasröhrchen, die sich im Feld des Magneten anziehen und berühren. Andere Sensoren spüren das Magnetfeld ohne bewegte Teile:",
+        "rule": "Das angezeigte Tempo ist der eingetippte Umfang, geteilt durch die Zeit zwischen zwei Klicks.",
+        "example": "Ein Rad mit 25 mm breitem Reifen rollt in einer Umdrehung 2.105 m weit. Klickt es alle 0.379 s, so fährt das Velo 20 km/h.",
+        "share": "Rollt das Rad in Wirklichkeit eine andere Länge, so stimmt die Anzeige um genau diesen Anteil nicht, bei jedem Tempo und bei jeder Strecke.",
+        "tyre": "Wer von 25 auf 28 mm breite Reifen wechselt und nichts neu eintippt, rollt 2.136 m pro Klick, und der Computer rechnet weiter mit 2.105. Er zeigt 19.7 statt 20 km/h und zählt für 100 km nur 98.5.",
+        "tables": "Den Umfang liest man meist aus einer Tabelle. Zwei veröffentlichte Tabellen geben demselben 25-mm-Reifen 2105 und 2146 mm, fast 2 % Unterschied. Wie weit das Rad wirklich rollt, hängt auch vom Luftdruck und vom Gewicht der Person ab. Genau weiss es, wer aufsitzt, das Rad eine Umdrehung geradeaus rollen lässt und die Strecke misst.",
+        "silence": "Zwischen zwei Klicks weiss der Computer nichts. Und wenn das Velo steht, kommt gar kein Klick mehr, auch keiner, der «Halt» meldet. Er kann nur warten. Je länger es still bleibt, desto langsamer muss das Rad seit dem letzten Klick gewesen sein.",
+        "wait": "Nach dieser Wartezeit war das Rad im Mittel langsamer als das kleinste Tempo, das der Computer anzeigt. Dann zeigt er 0.",
+        "lag": "CatEye gibt für seinen Velocomputer Velo 9 als kleinstes Tempo über null 4.0 km/h an. Die Seite rechnet damit und wartet bei diesem Rad 1.9 s. Bremst das Velo hier aus 20 km/h, so steht es schon, und die Anzeige sagt noch 0.66 s lang 11.3 km/h: das Tempo der letzten ganzen Umdrehung.",
+        "count": "Der andere Weg: eine feste Zeit lang die Klicks zählen. Aus der Zahl der Klicks mal Umfang wird durch die Zählzeit wieder ein Tempo, aber nur in ganzen Klicks.",
+        "real": "Was ein bestimmter Computer zwischen zwei Klicks tut, sagen die Hersteller selten. Er könnte auch über mehrere Umdrehungen mitteln: Dann zappelt die Anzeige weniger und hinkt mehr nach. Die Seite zeigt die zwei einfachsten Wege.",
+        "gps": "Ein Gerät mit GPS kommt ohne Radumfang aus. Es bestimmt seinen Ort aus den Signalen von Satelliten:"
+      },
+      "computed": {
+        "ride": "Die Fahrt ist ausgedacht: vier Sekunden gleichmässig, dann bremst das Velo mit 2 m/s² bis zum Stillstand, zusammen 16 s. Schon vorher fuhr es gleich schnell. Der letzte Klick vor dem Beginn liegt eine halbe Umdrehung zurück.",
+        "reads": "Zu jedem Klick gehört eine gerollte Strecke. Aus ihr folgt der Zeitpunkt, in der gleichmässigen Fahrt durch Teilen, beim Bremsen aus der Formel für den Bremsweg.",
+        "display": "Aus den Zeitpunkten der Klicks entsteht die Anzeige: beim Messen eine neue Zahl bei jedem Klick und eine 0 nach der Wartezeit, beim Zählen eine neue Zahl am Ende jeder Zählzeit. Der Browser rechnet das ohne Zeitschritte.",
+        "left_out": "Nicht gerechnet: ein Schalter, der prellt oder einen Klick verpasst, blockierte und rutschende Räder, Schlangenlinien, die Feinheit der Uhr und wie sich der Umfang mit Luftdruck und Last ändert. Die Bremse, die Zählzeiten und der Zeitpunkt des ersten Klicks sind angenommen."
+      },
+      "sweet": {
+        "trick": "Naheliegend wäre, die Klicks zu zählen: so viele in einer Sekunde, mal Umfang. Aber es gibt nur ganze Klicks. Bei 20 km/h sind es in einer Sekunde 2 oder 3, und die Anzeige spränge zwischen 15.2 und 22.7 km/h. Darum dreht man die Frage um: nicht wie viele Klicks in einer Sekunde, sondern wie viel Zeit für einen Klick. Eine Uhr teilt viel feiner als eine Handvoll Klicks.",
+        "axis": "wirkliches Tempo (km/h)",
+        "timed": "Zeit gemessen",
+        "counted": "1 s gezählt",
+        "caption": "Zählt der Computer eine Sekunde lang, kann er nur die waagrechten Stufen zeigen. Die Punkte: beide Möglichkeiten bei 20 km/h.",
+        "longer": "Länger zählen macht die Stufen feiner und die Anzeige träger. Mit 5 s sind es Stufen von 1.5 km/h, aber wenn das Velo aus 20 km/h gebremst hat, dauert es im Modell noch 8.2 s, bis die Anzeige auf 0 bleibt."
+      },
+      "symbols": {
+        "V": "angezeigtes Tempo",
+        "Cset": "eingetippter Umfang",
+        "T": "Zeit zwischen zwei Klicks",
+        "v": "wirkliches Tempo",
+        "C": "wirklicher Umfang: Weg pro Umdrehung",
+        "tw": "Wartezeit bis zur 0",
+        "Vmin": "kleinstes angezeigtes Tempo",
+        "n": "Zahl der Klicks in der Zählzeit",
+        "G": "Zählzeit",
+        "sn": "gerollte Strecke beim Klick",
+        "tn": "Zeitpunkt des Klicks",
+        "nth": "Nummer des Klicks",
+        "tb": "Beginn des Bremsens, 4",
+        "a": "Bremsverzögerung, 2"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bikecomputer": {
+          "ticks": {
+            "title": "Zwei Zeitstempel eines Funksensors",
+            "setting": "Ein Umfang von 210.5 cm; zwischen zwei Klicks vergehen 388 Ticks von 1/1024 s.",
+            "reads": "Die Formel des Chipherstellers gibt 20.0 km/h.",
+            "why": "Prüft die Grundregel an den Klicks der Seite."
+          },
+          "tables": {
+            "title": "Zwei Tabellen, ein Reifen",
+            "setting": "Das Rad rollt 2105 mm (CatEye), eingetippt sind 2146 mm (deutsche Wikipedia).",
+            "reads": "2146 durch 2105: 1.95 % zu viel.",
+            "why": "Prüft den Fehler durch den Umfang. Er liegt in den ein bis zwei Prozent, die für Tabellen genannt werden."
+          },
+          "course": {
+            "title": "Auf gemessener Strecke berichtigt",
+            "setting": "28-mm-Reifen, 2136 mm, im Computer noch 2105 mm; 100 km gefahren.",
+            "reads": "Wirkliche Strecke durch angezeigte, mal alter Umfang: 2136 mm.",
+            "why": "Prüft die gezählte Strecke: Die Berichtigung muss den wahren Umfang zurückgeben."
+          },
+          "slowest": {
+            "title": "Das kleinste Tempo",
+            "setting": "Ein Rad von 2.155 m und das kleinste Tempo von CatEyes Velo 9, 4.0 km/h.",
+            "reads": "Eine Umdrehung dauert dann 1.94 s.",
+            "why": "Prüft, wie lange der Computer auf einen Klick wartet.",
+            "step": "Umfang durch Tempo, 4.0 km/h als 4000 m in 3600 s. Dass der Computer genau so lange wartet, ist unsere Lesart der Herstellerangabe."
+          },
+          "whole": {
+            "title": "Ein Klick mehr",
+            "setting": "Ein Rad von 2.105 m, gezählt wird eine Sekunde lang.",
+            "reads": "Ein Klick mehr bedeutet 7.578 km/h mehr.",
+            "why": "Prüft die Stufen beim Zählen.",
+            "step": "Beim Zählen ist die Zahl bis zu einem Klick unsicher. Ein Klick sind 2.105 m, in einer Sekunde also 2.105 m/s."
+          },
+          "standstill": {
+            "title": "Die Anzeige hinkt nach",
+            "setting": "Aus 20 km/h gebremst, Umfang 2.105 m richtig eingetippt.",
+            "reads": "Die Anzeige geht 0.66 s nach dem Stillstand auf 0.",
+            "why": "Prüft Klicks, Bremse und Wartezeit zusammen.",
+            "step": "Vom Stillstand rückwärts gerechnet: Der Rest des Wegs nach dem letzten Klick braucht 1.23 s, die Wartezeit ist 1.89 s; der Unterschied bleibt."
+          }
+        }
+      },
+      "symbols": {
+        "bikecomputer_V": "angezeigtes Tempo",
+        "bikecomputer_Cset": "eingetippter Umfang",
+        "bikecomputer_tw": "Wartezeit bis zur 0",
+        "bikecomputer_C": "wirklicher Umfang: Weg pro Umdrehung",
+        "bikecomputer_Vmin": "kleinstes angezeigtes Tempo",
+        "bikecomputer_G": "Zählzeit",
+        "bikecomputer_a": "Bremsverzögerung, 2",
+        "bikecomputer_e": "Fehler der Anzeige, als Anteil",
+        "bikecomputer_C1": "berichtigter Umfang",
+        "bikecomputer_d": "wirkliche Strecke",
+        "bikecomputer_dshown": "angezeigte Strecke",
+        "bikecomputer_dV": "Stufe der Anzeige",
+        "bikecomputer_dt": "Zeit vom Stillstand bis zur 0",
+        "bikecomputer_x": "Weg vom letzten Klick bis zum Stillstand"
+      }
+    }
+  }
+}

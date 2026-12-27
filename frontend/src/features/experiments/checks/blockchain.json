@@ -1,0 +1,135 @@
+[
+ {
+  "key": "abc",
+  "unit": "",
+  "expected": 3128432319.0,
+  "measured": 3128432319.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": false,
+  "setting": {
+   "altered": 0.0
+  },
+  "sources": [
+   {
+    "cite": "NIST, “Secure Hash Algorithm, Message Digest Length = 256”, the example for FIPS 180-4, One Block Message Sample",
+    "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA256.pdf",
+    "quote": "Input Message: \"abc\" … Message Digest is BA7816BF 8F01CFEA 414140DE 5DAE2223 B00361A3 96177A9C B410FF61 F20015AD"
+   }
+  ]
+ },
+ {
+  "key": "half",
+  "unit": "bit",
+  "expected": 128.0,
+  "measured": 132.0,
+  "deviation": 0.03125,
+  "tolerance": 0.125,
+  "derived": false,
+  "setting": {
+   "bits": 8.0,
+   "altered": 2.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Avalanche effect”, §Strict avalanche criterion",
+    "url": "https://en.wikipedia.org/wiki/Avalanche_effect",
+    "quote": "It is satisfied if, whenever a single input bit is flipped, each of the output bits changes with a 50% probability."
+   }
+  ]
+ },
+ {
+  "key": "ten",
+  "unit": "",
+  "expected": 0.0005914,
+  "measured": 0.00059141216,
+  "deviation": 2.05613797775e-05,
+  "tolerance": 8.5e-05,
+  "derived": false,
+  "setting": {
+   "share": 0.1,
+   "behind": 6.0
+  },
+  "sources": [
+   {
+    "cite": "C. Grunspan and R. Pérez-Marco, “Double spend races”, 2017, § 5, table 2, “Probabilities for q = 0.1”",
+    "url": "https://arxiv.org/abs/1702.02867",
+    "quote": "6 0.0005914 0.0002428"
+   },
+   {
+    "cite": "C. Grunspan and R. Pérez-Marco, “Double spend races”, 2017, proposition 5.3",
+    "url": "https://arxiv.org/abs/1702.02867",
+    "quote": "The probability of success by the attackers after z blocks have been mined by the honest miners is P(z) = 1 − Σ_{k=0}^{z−1} (p^z q^k − q^z p^k) (k+z−1 choose k)."
+   }
+  ]
+ },
+ {
+  "key": "thirty",
+  "unit": "",
+  "expected": 0.0651067,
+  "measured": 0.0651067137626,
+  "deviation": 2.11385338987e-07,
+  "tolerance": 8e-07,
+  "derived": false,
+  "setting": {
+   "share": 0.3,
+   "behind": 10.0
+  },
+  "sources": [
+   {
+    "cite": "C. Grunspan and R. Pérez-Marco, “Double spend races”, 2017, § 5, table 3, “Probabilities for q = 0.3”",
+    "url": "https://arxiv.org/abs/1702.02867",
+    "quote": "10 0.0651067 0.0416605"
+   },
+   {
+    "cite": "C. Grunspan and R. Pérez-Marco, “Double spend races”, 2017, proposition 5.3",
+    "url": "https://arxiv.org/abs/1702.02867",
+    "quote": "The probability of success by the attackers after z blocks have been mined by the honest miners is P(z) = 1 − Σ_{k=0}^{z−1} (p^z q^k − q^z p^k) (k+z−1 choose k)."
+   }
+  ]
+ },
+ {
+  "key": "wait",
+  "unit": "",
+  "expected": 133.0,
+  "measured": 133.0,
+  "deviation": 0.0,
+  "tolerance": 0.0,
+  "derived": false,
+  "setting": {
+   "share": 0.4,
+   "behind": 30.0
+  },
+  "sources": [
+   {
+    "cite": "C. Grunspan and R. Pérez-Marco, “Double spend races”, 2017, § 5, table 4, “Solving for P less than 0.1%”",
+    "url": "https://arxiv.org/abs/1702.02867",
+    "quote": "q 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 / z 6 9 13 20 32 58 133 539"
+   }
+  ]
+ },
+ {
+  "key": "tries",
+  "unit": "",
+  "expected": 256.0,
+  "measured": 256.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "bits": 8.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Cryptographic hash function”",
+    "url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function",
+    "quote": "the probability of a particular n-bit output result (hash value) for a random input string (“message”) is 2⁻ⁿ (as for any good hash), so the hash value can be used as a representative of the message"
+   },
+   {
+    "cite": "S. Nakamoto, “Bitcoin: A Peer-to-Peer Electronic Cash System”, 2008, § 4",
+    "url": "https://bitcoin.org/bitcoin.pdf",
+    "quote": "The average work required is exponential in the number of zero bits required and can be verified by executing a single hash."
+   }
+  ]
+ }
+]

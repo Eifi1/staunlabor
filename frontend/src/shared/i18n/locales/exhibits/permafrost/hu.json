@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "permafrost": {
+      "at": {
+        "meadow": "Egy rét a messzi északon, kettévágva. Télen hó borítja, és a talaj keményre fagyott. Nyáron fű nő rajta, és a talaj felülről olvadni kezd, de csak egy darabig.",
+        "you": "Ön elindítja az évet, és beállítja, milyen hideg a levegő, és a téli hidegből mennyit enged át a hó. Jobbra ugyanazt a talajt látja egy kilométer mélységig. Próbálja meg eltüntetni az örökfagyot úgy, hogy a levegőt nem melegíti."
+      },
+      "view_ground": "Egy rét metszete: balra a felső méterek, jobbra az első kilométer, barna a felolvadt és kék a fagyott",
+      "view_year": "Milyen mélyen felolvadt és fagyott a talaj januártól decemberig",
+      "view_snow": "Az örökfagy mélysége aszerint, hogy a hó a téli hideg mekkora részét engedi át",
+      "scene": {
+        "air": "Levegő {{air}} °C",
+        "thawed": "felolvadt",
+        "frozen": "fagyott",
+        "for_good": "egész évben fagyott",
+        "never": "sosem fagy meg",
+        "frost_to": "fagyott, alja: {{base}} m",
+        "no_frost": "nincs örökfagy"
+      },
+      "play": {
+        "title": "Egy rét egy éven át",
+        "hint": "Az év másodpercenként 30 napot halad. A jobb oldali mély örökfagy azonnal az Ön éghajlatához illő állapotra ugrik. A valóságban ehhez nagyon sok évezred kell.",
+        "caption": "Balra a felső méterek, jobbra az első kilométer. A szaggatott vonal mutatja, meddig olvad fel és fagy vissza a talaj minden évben. Minél kevesebb hideget enged át a hó, annál vastagabbra van rajzolva; ez nem méretarányos.",
+        "bare": "Hó nélkül",
+        "deep_snow": "Sok hó",
+        "soil": "Talaj",
+        "soils": {
+          "peat": "Tőzeg",
+          "silt": "Iszap",
+          "gravel": "Kavics"
+        },
+        "snow": "A havon átjutó téli hideg",
+        "snow_hint": "A 100 % csupasz talajt jelent. Észak-Kanadában a mért medián 29 %, és az értékek negyede 15 % vagy kevesebb. A „Sok hó” gomb 15 %-ot állít be.",
+        "mean": "A levegő évi átlaga",
+        "mean_hint": "Az egész év átlaga, nyár és tél együtt.",
+        "swing": "A nyár és a tél távolsága az átlagtól",
+        "swing_hint": "Július közepén ennyivel melegebb van az évi átlagnál, január közepén ennyivel hidegebb.",
+        "day": "Az év napja",
+        "day_hint": "Napok újév óta. A képen: {{date}}. Amint itt beállít valamit, az év megáll.",
+        "status": {
+          "for_good": "Ebben a modellben nyáron {{layer}} m vastag réteg olvad fel. Alatta a talaj egész évben fagyott marad, a fagy alja: {{base}} m.",
+          "always": "Ebben a modellben a talaj sosem olvad fel. A felszíntől fagyott, a fagy alja: {{base}} m.",
+          "winter": "Nincs örökfagy: ebben a modellben a tél {{layer}} m vastag réteget fagyaszt meg, és a nyár újra teljesen felolvasztja.",
+          "edge": "Éppen a határon: évente {{layer}} m olvad fel és fagy meg. Alatta a talaj ebben a modellben szinte pontosan 0 °C-os.",
+          "never": "Ebben a modellben a talaj sosem fagy meg: télen sincs 0 °C-nál hidegebb."
+        },
+        "tiles": "Számokban",
+        "thawed_tile": "Ezen a napon felolvadt, felülről",
+        "frozen_tile": "Ezen a napon visszafagyott, felülről",
+        "layer_tile": "Évente felolvad és megfagy",
+        "base_tile": "Az örökfagy alja",
+        "base_none": "nincs örökfagy",
+        "top_tile": "Évi átlag e réteg alatt",
+        "warmth_tile": "A nyár melege",
+        "cold_tile": "A tél hidege a hó alatt",
+        "least_tile": "Örökfagyhoz a hónak át kell engednie",
+        "least_none": "itt hó nélkül sincs"
+      },
+      "year": {
+        "depth": "Mélység",
+        "caption": "Ugyanez egész évben: barna a felolvadt, kék a fagyott. Ősszel a talaj felülről zárul újra, alatta még egy ideig nyitva marad. A függőleges vonal a fenti kép napja."
+      },
+      "snow": {
+        "depth": "Mélység",
+        "share": "A havon átjutó téli hideg (%)",
+        "frozen": "fagyott marad",
+        "thawed": "nem fagyott",
+        "caption": "Az örökfagy azzal az éghajlattal és talajjal, amellyel az oldal indul: balra sok hó, jobbra csupasz talaj. Ha a téli hidegnek 24 %-ánál kevesebb jut át, ebben a modellben nincs örökfagy."
+      },
+      "model": {
+        "what": "Az örökfagy olyan talaj, amely legalább két évig megszakítás nélkül 0 °C alatt marad. Többnyire nem tiszta jég, hanem közönséges föld vagy kőzet, amelyben a víz megfagyott.",
+        "warmth_intro": "Mennyi meleget hoz egy nyár? Naponta összeadjuk a nulla feletti fokokat: tíz nap 8 °C-kal 80 foknap. A tél hidegét ugyanígy számoljuk.",
+        "warmth": "A modellben a levegő koszinuszgörbét követ, július közepén a legmelegebb. Az oldal kezdő éghajlatával 896 foknap meleg és 3086 foknap hideg gyűlik össze.",
+        "thaw_intro": "Ez a meleg felülről lefelé olvasztja meg a talaj jegét. Útja a már felolvadt rétegen át vezet.",
+        "thaw": "A mélység a meleg négyzetgyökével nő. Minél jobban vezet a talaj, és minél kevesebb víz van benne, annál mélyebben olvad fel. A kezdő éghajlattal tőzegben 0,76 m, iszapban 1,26 m, kavicsban 1,96 m adódik. A számításban egy nap 86 400 másodperc.",
+        "to_ice": "Ugyanezen törvény szerint vastagszik a tó jege:",
+        "below_intro": "Hogy a réteg alatti talaj fagyott marad-e, azon a tél dönt. Előbb vissza kell fagyasztania, amit a nyár felolvasztott, és csak a maradék hűti az alatta levő talajt.",
+        "below": "A réteg alatti hőmérséklet évi átlaga. A nyár kevesebbet számít, mint a tél, mert a fagyott talaj jobban vezet a felolvadtnál, iszapban körülbelül egyötödével. Ha 0 °C feletti érték jön ki, nincs örökfagy; ekkor a nyár a tél teljes rétegét felolvasztja, és az oldal felcserélt szerepekkel számol.",
+        "deep_intro": "Meddig ér le az örökfagy? A Föld belsejéből folyamatosan érkezik egy kis hő. Ezért lefelé egyre melegebb van, és valahol újra 0 °C-ot érünk el.",
+        "deep": "Minél hidegebb van a rét alatt, és minél jobban vezet a mélyebb talaj, annál mélyebbre ér a fagy. A kezdő éghajlattal ez −2,2 °C és 135 m. A mély talajra mindig az alaszkai Prudhoe Bay értékei érvényesek, bármilyen talajt választ is felül.",
+        "bay": "Prudhoe Bay a Jeges-tenger partján fekszik. A fúrások ott körülbelül 600 m mélységig találtak örökfagyot. Az ott mért értékekből a képlet 666 m-t ad, tehát kissé sokat; a szerzői maguk is közelítésnek nevezik. Az örökfagy ott szokatlanul mély, mert a talaj különösen jól vezeti a hőt. Másutt, ugyanilyen hidegben, gyakran kevésbé mélyre ér.",
+        "time": "Fent és lent más az idő tempója. Az évente felolvadó réteg azonnal követi a melegebb nyarat. A mély fagynak évezredek kellenek: egy számítás szerint Prudhoe Baynél több mint félmillió év telt el, míg ilyen mélyre ért. Régebbi idők maradványa tehát, és az oldal száma olyan éghajlatra érvényes, amely nagyon sokáig változatlan.",
+        "to_cellar": "Hogyan süllyed a nyár és a tél a talajba, ha semmi sem fagy meg benne:",
+        "left_out": "Több minden kimaradt. A talajban tárolódó hő kissé fékezné az olvadást, ezért a mélységek inkább túl nagyok. Nyáron a felszínt olyan melegnek vesszük, mint a levegőt; Észak-Kanadában a mért medián a melegnek csak 79 %-a, ezzel körülbelül egytizeddel sekélyebben olvad fel. Hiányoznak a különböző talajrétegek, a beszivárgó víz, a lejtők, a tavak és az alulról fagyás is."
+      },
+      "computed": {
+        "front_intro": "Milyen gyorsan süllyed a felolvadt és a fagyott rész határa? A felolvadt rétegen átjutó hő annak alsó szélén jeget olvaszt.",
+        "front": "Balra a hő, amelyre az olvadásnak másodpercenként szüksége van, jobbra az, amely megérkezik. A kétszeres vastagság feleakkora sebességet jelent. A meleget napról napra összeadva ebből lesz a matematikai háttér négyzetgyöke. Az egyenletet Josef Stefanról nevezték el.",
+        "solved": "Ősszel ugyanez kezdődik elölről, meleg helyett hideggel és a fagyott talaj vezetőképességével. Új fagyhatár süllyed felülről, amíg el nem éri az örökfagyot. A valóságban a réteg alulról is fagy.",
+        "numbers": "Minden szám közvetlenül ezekből a képletekből jön, időlépések nélkül. A három talaj vezetőképessége és víztartalma egy kínai helyszíneken végzett, olvadásról és fagyásról szóló tanulmányból való, részben ott mérték, részben táblázatból vették; a tőzeg eszerint felolvadva 0,79, fagyottan 1,38 W/(m·K) értékkel vezet."
+      },
+      "sweet": {
+        "brake": "Mert az olvadás önmagát fékezi. A hőnek át kell jutnia mindazon, ami már felolvadt. Minél vastagabb ez a réteg, annál lassabban ér le a hő: kétszeres mélységhez négyszer annyi kell. A kezdő éghajlattal a modellben 1,26 m után vége a nyárnak.",
+        "balance": "De hogy alatta fagyott maradjon a talaj, télen elég hidegnek kell bejutnia ahhoz, hogy e réteg visszafagyjon, és még egy kicsivel többnek. Éppen itt szól közbe a hó.",
+        "snow": "A hó takaró: télen melegen tartja a talajt, nyárra pedig eltűnik. Ugyanolyan levegővel és talajjal a modellben hó nélkül hosszú távon 393 m mélyre ér a fagy. Ha a hó a hideg 29 %-át engedi át, 27 m marad. 15 %-nál a talaj télen már csak 0,99 m mélyen fagy meg, és nyáron újra teljesen felolvad.",
+        "soil": "A talaj is segít. A fagyott tőzeg sokkal jobban vezeti a hőt, mint a felolvadt, így télen könnyebben távozik a hő, mint ahogy nyáron bejut. Csupasz tőzeg alatt a modellben még akkor is fagyott marad a talaj, ha a levegő évi átlaga 0,5 °C (a nyár és a tél 15 K-re van tőle)."
+      },
+      "symbols": {
+        "It": "a nyár melege: a nulla feletti fokok összege minden napra",
+        "If": "a tél hidege: a nulla alatti fokok összege minden napra",
+        "P": "egy év, 365 nap",
+        "A": "a nyár és a tél távolsága az évi átlagtól",
+        "Tm": "a levegő évi átlaga",
+        "a": "a fél nyár szögként, az egész év 2π",
+        "kt": "a felolvadt talaj hővezető képessége",
+        "kf": "a fagyott talaj hővezető képessége",
+        "xi": "a mélység, ameddig a talaj nyáron felolvad",
+        "L": "egy kilogramm jég megolvasztásához szükséges hő",
+        "phi": "a víz részaránya a talaj térfogatában",
+        "rho": "a víz sűrűsége",
+        "n": "a téli hideg hó által átengedett része",
+        "Tu": "a felolvadó és megfagyó réteg alatti évi középhőmérséklet",
+        "z": "a mélység, ameddig a talaj fagyott marad",
+        "K": "a mély fagyott talaj hővezető képessége, 3,37 W/(m·K)",
+        "q": "a Föld belsejéből érkező hő, 0,055 W/m²",
+        "x": "az e pillanatban felolvadt mélység",
+        "t": "idő",
+        "T": "hőmérséklet a felszínen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "permafrost": {
+          "warmth": {
+            "title": "Egy nyár melege",
+            "setting": "Iszap, −3 °C évi átlag, a nyár és a tél 15 K-re tőle, hó nélkül.",
+            "reads": "Minden nulla feletti fok, naponta összeadva. A forrás pontosan erre a menetre 1230 foknapot ad.",
+            "why": "Azt ellenőrzi, mennyi meleget tulajdonít az oldal egy nyárnak."
+          },
+          "depth": {
+            "title": "Milyen mélyen olvaszt ez a nyár",
+            "setting": "Iszap, −3 °C évi átlag, a nyár és a tél 15 K-re tőle, hó nélkül.",
+            "reads": "Stefan egyenlete 1230 foknappal és az oldal iszapjával, köbméterenként 455 kg vízzel: 1,47 m.",
+            "why": "Azt a mélységet ellenőrzi, amelyről az oldal szól, a napok másodpercre váltásával együtt."
+          },
+          "below": {
+            "title": "Hidegebb, mint a felszínen",
+            "setting": "Iszap, −3 °C évi átlag, a nyár és a tél 15 K-re tőle, hó nélkül.",
+            "reads": "A felszínen az évi átlag −3 °C, a réteg alatt −3,6 °C, mert a nyár csak 1,55/1,87 = 0,829 súllyal számít.",
+            "why": "Azt a hőmérsékletet ellenőrzi, amely az örökfagyról dönt."
+          },
+          "prudhoe": {
+            "title": "A mély fagy Prudhoe Baynél",
+            "setting": "−10,9 °C évi átlag, a nyár és a tél 10 K-re tőle, hó nélkül. Így semmi sem olvad fel, és a felszín átlaga alatta is érvényes.",
+            "reads": "A forrás átlagértékeivel a közelítése 666 m-t ad. A fúrásokban a jég körülbelül 600 m-nél ért véget.",
+            "why": "Azt ellenőrzi, hogyan lesz a hidegből az örökfagy mélysége, és megmutatja, mennyire durva ez."
+          },
+          "snow": {
+            "title": "Mikor túl vastag a hó",
+            "setting": "Iszap, −6 °C évi átlag, a nyár és a tél 16 K-re tőle, a hó 24 %-ot enged át.",
+            "reads": "A téli hideg 24,07 %-a éppen elég ahhoz, hogy visszafagyassza, amit a nyár felolvasztott. Az Észak-Kanadában mért értékek negyede 15 % vagy kevesebb.",
+            "why": "Azt a határt ellenőrzi, ahol az örökfagy eltűnik.",
+            "step": "A forrás szerint a tél (k_t/k_f)·I_t része a fagyasztásra megy el. Ha ez egyenlő a havon átjutó teljes n·I_f hideggel, semmi sem marad. Ezt n-re rendezve kapjuk a fenti képletet."
+          },
+          "peat": {
+            "title": "Fagyott az enyhe levegő ellenére",
+            "setting": "Tőzeg, 0,5 °C évi átlag, a nyár és a tél 15 K-re tőle, hó nélkül.",
+            "reads": "A réteg alatt −1,6 °C van, bár a felszín átlagban nulla felett van. A forrás szerint ez előfordulhat.",
+            "why": "Azt ellenőrzi, mennyi beleszólása van magának a talajnak.",
+            "step": "A képlet a forrásban áll, az eset nem. Behelyettesítve az oldal tőzege 0,79/1,38 = 0,572 aránnyal, a koszinuszgörbéből 1835 foknap meleg és a hideg, amely 0,5 · 365-tel kisebb."
+          }
+        }
+      },
+      "symbols": {
+        "permafrost_It": "a nyár melege: a nulla feletti fokok összege minden napra",
+        "permafrost_If": "a tél hidege: a nulla alatti fokok összege minden napra",
+        "permafrost_P": "egy év, 365 nap",
+        "permafrost_A": "a nyár és a tél távolsága az évi átlagtól",
+        "permafrost_Tm": "a levegő évi átlaga",
+        "permafrost_a": "a fél nyár szögként, az egész év 2π",
+        "permafrost_kt": "a felolvadt talaj hővezető képessége",
+        "permafrost_kf": "a fagyott talaj hővezető képessége",
+        "permafrost_xi": "a mélység, ameddig a talaj nyáron felolvad",
+        "permafrost_L": "egy kilogramm jég megolvasztásához szükséges hő",
+        "permafrost_phi": "a víz részaránya a talaj térfogatában",
+        "permafrost_rho": "a víz sűrűsége",
+        "permafrost_n": "a téli hideg hó által átengedett része",
+        "permafrost_Tu": "a felolvadó és megfagyó réteg alatti évi középhőmérséklet",
+        "permafrost_z": "a mélység, ameddig a talaj fagyott marad",
+        "permafrost_K": "a mély fagyott talaj hővezető képessége, 3,37 W/(m·K)",
+        "permafrost_q": "a Föld belsejéből érkező hő, 0,055 W/m²"
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "kitefly": {
+      "at": {
+        "meadow": "On a meadow a kite climbs on a line. The wind blows steadily from the left, the hand holds the line. The kite climbs, slows down and stays where it is in the air.",
+        "you": "Pull the line in, or let it run out. Make the wind stronger and the kite heavier. When does it climb, and when does it sink?"
+      },
+      "view_sky": "The meadow from the side: the hand, the line, the kite and the way it came",
+      "view_forces": "The four forces on the kite as arrows",
+      "view_chart": "The angle of the line in every wind, for this kite",
+      "view_trick": "The angle of the line in every wind, for a kite tied flat and one tied steep",
+      "sky": {
+        "wind": "Wind: {{wind}}"
+      },
+      "forces": {
+        "lift": "Lift",
+        "drag": "Drag",
+        "weight": "Weight",
+        "pull": "Pull of the line",
+        "caption": "The forces at this moment. The longest arrow is always drawn the same length, the numbers say how strong they are. When the kite keeps still, they cancel."
+      },
+      "chart": {
+        "angle": "Angle of the line",
+        "wind": "Wind in m/s",
+        "caption": "How steep the line stands once the kite has come to rest. The dot is for your wind. At rest no wind takes this kite above the dashed line."
+      },
+      "trick": {
+        "flat": "flat: {{deg}}°",
+        "steep": "steep: {{deg}}°",
+        "caption": "The same kite, tied in two ways. The dashed lines show how steep the line can stand at most."
+      },
+      "play": {
+        "title": "Hold the line",
+        "hint": "Wait until the kite stays where it is. Then pull the line in, hold it again and let it out. Try the same in a wind of 2 m/s.",
+        "again": "Let the kite go again",
+        "caption": "The lines are 10 m apart. The kite and the person are drawn far too large. The dots show the way the kite came.",
+        "reel": "The hand",
+        "reel_in": "pull in",
+        "reel_hold": "hold",
+        "reel_out": "let out",
+        "wind": "Wind",
+        "wind_hint": "How fast the air blows over the meadow, the same everywhere.",
+        "tilt": "Tilt of the kite to the wind",
+        "tilt_hint": "How steep the surface stands in the wind. On a real kite it is set with the bridle, the short strings between the kite and the line.",
+        "mass": "Mass of the kite",
+        "mass_hint": "With its frame and tail. The surface always stays 0.5 m².",
+        "pace": "Speed of the hand",
+        "pace_hint": "How fast the line gets shorter or longer, between 10 m and 60 m.",
+        "tiles": "The kite now",
+        "angle_tile": "Angle to the ground",
+        "height_tile": "Height above the hand",
+        "line_tile": "Line out",
+        "felt_tile": "Wind the kite feels",
+        "least_tile": "Least wind it needs",
+        "limit_tile": "Steepest angle at rest",
+        "status": {
+          "rests": "The kite stays where it is. The line rises at {{angle}}°, the kite is {{height}} m up and pulls with {{pull}} N.",
+          "rises": "The kite climbs.",
+          "rises_in": "You pull, the kite feels more wind and climbs.",
+          "rises_out": "The line runs out, and the kite climbs all the same.",
+          "sinks": "The kite sinks.",
+          "sinks_in": "The line gets shorter so fast that the kite loses height.",
+          "sinks_out": "The kite gives way to the wind, feels less of it and sinks.",
+          "level": "The kite is just keeping its height.",
+          "lies": "The kite lies on the ground. As long as you do not pull, only a wind of more than {{least}} m/s carries it.",
+          "lifts": "The kite lies on the ground. This wind could carry it."
+        }
+      },
+      "model": {
+        "intro": "A kite is heavier than air. What holds it up is the air that streams against its slanting surface: it is turned downwards and in return pushes the kite up. This part is called lift. At the same time it pushes the kite away with the wind, and that is drag.",
+        "air": "Both forces grow with the square of the wind: twice the wind, four times the force. How large they are at a given tilt is in the two coefficients.",
+        "balance_intro": "Then there are the weight and the pull of the line. The kite keeps still when all four cancel. The line can only pull along itself. That is why it takes exactly the slope at which it catches what the other three leave.",
+        "balance": "Upwards the lift less the weight remains, along the wind the drag. The two give the angle of the line and its pull.",
+        "numbers": "The kite on this page has a surface of 0.5 m², a mass of 150 g and a tilt of 15° to the wind. At 5 m/s the lift is 5.2 N, the drag 3.4 N and the weight 1.5 N. The line rises at 48° and pulls with 5.0 N. At 10 m/s it is 55°, but 23.6 N: much more pull, hardly more height.",
+        "ends": "There are two limits. Below the first value the lift is smaller than the weight, and the kite stays on the ground. Here that is 2.7 m/s. In a very strong wind the weight hardly counts any more, and the angle comes close to the second value. Here that is 57°.",
+        "felt_intro": "Until the kite keeps still, it moves itself. What counts then is not the wind over the meadow but the wind the kite feels.",
+        "felt": "The kite's own motion is taken off the wind. Whoever pulls it against the wind gives it more wind. Whoever lets it drift with the wind takes some away.",
+        "reel": "An example with 30 m of line at 5 m/s: pull it in at 2 m/s, and after 5 s it stands at 69° instead of 48°. But the kite gains only 0.3 m, then it sinks because the line gets shorter. Let it out from 30 m to 40 m, and the kite first sinks from 22 m to 15 m. Only then does it climb to 30 m. In a wind of only 2 m/s, pulling in fast lifts the kite off the ground up to 18 m if 40 m are out at the start. After that it comes down again.",
+        "to_wing": "Where lift comes from is shown on another page:"
+      },
+      "computed": {
+        "intro": "Here the kite is a flat surface with four corners, 1 m wide and 1 m long. There are formulas for such surfaces.",
+        "plate": "The first formula gives the lift of a short, wide surface. The second gives the drag: one part for the slanting surface, one part for the vortices at its edges.",
+        "source": "The drag and the balance are from NASA's pages on kites, the lift is Helmbold's. NASA works the lift out differently and gets a coefficient of 1.30 at 15°. In a wind tunnel in Málaga it was about 0.63 on a smooth plate, Helmbold's formula gives 0.68. For the drag the plate had only about 0.19, here it is 0.44. The difference stands for frame, cloth and tail, which is an assumption. With the plate's values the line would stand at about 73° in a strong wind instead of 57°.",
+        "motion": "On the way Newton's law holds: the sum of the four forces changes the motion. The line is a stiff spring that can only pull. If it is not taut, it does not pull at all.",
+        "steps": "It is worked out in steps of 5 ms, with the method of Runge and Kutta. The kite always keeps the same tilt to the wind it feels. NASA assumes the same for a kite in balance.",
+        "left_out": "Left out are: the weight of the line and the wind that pushes on it (both keep a kite on a long line lower), gusts, the stronger wind higher up, swinging to the side and the flow breaking away. How the bridle and the tail set the tilt is not worked out here, the page takes it as given."
+      },
+      "sweet": {
+        "line": "It is the line, of all things, that keeps the kite up. Without it the kite would soon drift off with the wind, feel hardly any air streaming by and come down. The line holds it so that the air has to stream past.",
+        "ratio": "Then why does it not climb on and on? More wind makes the lift larger, but the drag in the same measure. Their ratio stays, and in the end only that counts. All a stronger wind does is make the weight matter less.",
+        "bridle": "That is why the tilt matters. At 4 m/s the line of the kite tied steep stands at 43°, that of the flat one only at 17°. At 12 m/s it is the other way round, 55° against 58°: the flat surface brakes less.",
+        "hand": "And with your hand you can make wind yourself. Pulling in gives the kite wind, letting out takes some away. But height is gained for good only if in the end more line is out or the wind picks up."
+      },
+      "symbols": {
+        "L": "lift, across the wind",
+        "D": "drag, along the wind",
+        "rho": "density of the air",
+        "V": "wind the kite feels",
+        "A": "surface of the kite",
+        "CL": "lift coefficient",
+        "CD": "drag coefficient",
+        "beta": "angle of the line to the ground",
+        "W": "weight of the kite",
+        "T": "pull of the line",
+        "V0": "least wind that carries the kite",
+        "betainf": "angle the line comes close to in a strong wind",
+        "Vvec": "wind the kite feels, with its direction",
+        "w": "wind over the meadow",
+        "v": "velocity of the kite",
+        "alpha": "tilt of the kite to the wind",
+        "Lambda": "width squared over the surface, here 2",
+        "m": "mass of the kite",
+        "t": "time",
+        "r": "distance of the kite from the hand",
+        "s": "length of line that is out",
+        "k": "stiffness of the line",
+        "c": "friction in the line"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kitefly": {
+          "plate": {
+            "title": "Lift of a plate in the wind tunnel: about 0.43",
+            "setting": "5 m/s of wind, 10° of tilt.",
+            "reads": "The lift coefficient, the lift without wind and surface.",
+            "why": "Checks the formula for the lift against a measurement. The page has 0.45. The measured value is read off a chart by eye."
+          },
+          "square": {
+            "title": "Twice the wind, four times the lift",
+            "setting": "10 m/s of wind, 15° of tilt.",
+            "reads": "How many times as large the lift is as at 5 m/s.",
+            "why": "Checks that the force grows with the square of the wind."
+          },
+          "pulled": {
+            "title": "Pulling in makes wind: 3 m/s",
+            "setting": "2 m/s of wind, 15° of tilt. The kite lies on the ground, the hand can pull at 1 m/s.",
+            "reads": "The wind the kite feels while it is pulled against the wind at 1 m/s.",
+            "why": "Checks that the kite's motion is added to the wind. The number is for the moment in which it moves along the ground that fast."
+          },
+          "angle": {
+            "title": "The angle at 5 m/s: 48°",
+            "setting": "5 m/s of wind, 15° of tilt, 150 g.",
+            "reads": "How steep the line stands when the kite is at rest.",
+            "why": "Checks the whole balance. No measured angle for such a kite could be found.",
+            "step": "The lift is 5.234 N, the weight 1.471 N, the drag 3.355 N. The quotient is 1.121, the tangent of 48.3°."
+          },
+          "least": {
+            "title": "The least wind: 2.65 m/s",
+            "setting": "2.6 m/s of wind, just too little, 15° of tilt, 150 g.",
+            "reads": "The wind at which the lift just reaches the weight.",
+            "why": "Checks from when on the kite takes off.",
+            "step": "Lift and weight set equal and solved for the wind."
+          },
+          "limit": {
+            "title": "The limit in a strong wind: 57°",
+            "setting": "12 m/s of wind, 15° of tilt, 150 g.",
+            "reads": "The angle the line comes close to. It is never quite reached.",
+            "why": "Checks that more wind does not lift the kite without end.",
+            "step": "In a very strong wind the weight drops out of the equation. What remains is the quotient of the coefficients, 1.560, the tangent of 57.3°."
+          }
+        }
+      },
+      "symbols": {
+        "kitefly_L": "lift, across the wind",
+        "kitefly_D": "drag, along the wind",
+        "kitefly_W": "weight of the kite",
+        "kitefly_CL": "lift coefficient",
+        "kitefly_CD": "drag coefficient",
+        "kitefly_V": "wind the kite feels",
+        "kitefly_rho": "density of the air",
+        "kitefly_A": "surface of the kite",
+        "kitefly_alpha": "tilt of the kite to the wind",
+        "kitefly_Lambda": "width squared over the surface, here 2",
+        "kitefly_L10": "lift at 10 m/s",
+        "kitefly_L5": "lift at 5 m/s",
+        "kitefly_w": "wind over the meadow",
+        "kitefly_u": "speed at which the line is pulled in",
+        "kitefly_beta": "angle of the line to the ground",
+        "kitefly_V0": "least wind that carries the kite",
+        "kitefly_betainf": "angle the line comes close to in a strong wind"
+      }
+    }
+  }
+}

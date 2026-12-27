@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "soundflash": {
+      "at": {
+        "look": "Un disco blanco destella una vez y suenan dos pitidos breves muy seguidos. No es raro ver entonces dos destellos, aunque solo hubo uno.",
+        "do": "Active el sonido y mire la cruz, no el disco que está debajo. Vea un solo ensayo o cuente dieciséis sin saber qué viene. Solo se cuentan los destellos.",
+        "private": "Nada destella ni pita hasta que usted lo pide, como mucho dos veces en un segundo, y puede parar en cualquier momento. El estudio en que se basa el modelo no admitió a nadie con epilepsia, sensibilidad a la luz o migraña. Sus respuestas se quedan en esta página: no se guarda ni se envía nada."
+      },
+      "view_stage": "Campo oscuro con una cruz y debajo un disco que destella; más abajo, los momentos de la luz y del sonido",
+      "view_bells": "Con qué imprecisión cuentan el ojo y el oído, y qué número resulta en conjunto",
+      "view_counts": "Cuántas veces vio usted dos destellos, junto al modelo, en cuatro tipos de ensayo",
+      "view_delay": "Con qué frecuencia se cuentan mal los destellos según cuánto más tarde llega el sonido",
+      "stage": {
+        "light": "Luz",
+        "sound": "Sonido",
+        "hidden": "oculto mientras cuenta"
+      },
+      "kinds": {
+        "k10": "1 destello, sin pitido",
+        "k11": "1 destello, 1 pitido",
+        "k12": "1 destello, 2 pitidos",
+        "k20": "2 destellos, sin pitido",
+        "k21": "2 destellos, 1 pitido",
+        "k22": "2 destellos, 2 pitidos"
+      },
+      "bells": {
+        "eye": "lo que cuenta el ojo",
+        "ear": "lo que cuenta el oído",
+        "together": "juntos, si ambos leen bien: {{n}}",
+        "only_eye": "el ojo solo, si lee bien: {{n}}",
+        "one": "vale como un destello",
+        "two": "vale como dos"
+      },
+      "counts": {
+        "yours": "usted: proporción de respuestas «dos»",
+        "model": "modelo: proporción en que ve dos",
+        "caption": "Cuatro ensayos de cada tipo son pocos: un par de respuestas más o menos es azar."
+      },
+      "delay": {
+        "from_1": "1 destello, 2 pitidos (modelo)",
+        "from_2": "2 destellos, 1 pitido (modelo)",
+        "measured": "medido en 24 personas",
+        "axis": "El sonido llega más tarde, ms",
+        "caption": "Proporción de ensayos en que se cuentan mal los destellos. El punto es su ajuste. Con dos destellos y un pitido el modelo queda claramente por encima de lo medido."
+      },
+      "run": {
+        "title": "Cuente los destellos",
+        "hint": "Vea un solo ensayo o cuente dieciséis en orden aleatorio. Para ello el sonido debe estar activado.",
+        "once": "Mostrar uno",
+        "start": "Contar 16",
+        "stop": "Parar",
+        "answers": "¿Cuántos destellos?",
+        "saw_one": "Un destello",
+        "saw_two": "Dos destellos",
+        "flashes": "Destellos",
+        "beeps": "Pitidos",
+        "delay_ms": "El sonido llega más tarde",
+        "delay_ms_hint": "Con 0, destello y pitido empiezan juntos. Al contar los dieciséis siempre es 0.",
+        "sound_hint": "Pitidos breves y agudos. Ponga antes el volumen bajo.",
+        "caption": "Debajo del campo oscuro está lo que llega de verdad. Mientras cuenta, queda oculto.",
+        "status": {
+          "silent": "El sonido está apagado. Actívelo; si no, solo verá los destellos.",
+          "ready": "Listo. Mire la cruz, no el disco.",
+          "once": "Mire la cruz y cuente los destellos.",
+          "look": "Ensayo {{n}} de {{all}}: mire la cruz.",
+          "ask": "Ensayo {{n}} de {{all}}: ¿cuántos destellos ha visto?",
+          "done": "Con un destello y dos pitidos vio dos destellos en {{two}} de {{all}} ensayos; con un destello y un pitido, en {{one}} de {{all}}."
+        }
+      },
+      "play": {
+        "title": "Ojo y oído, un solo juicio",
+        "hint": "Un modelo: el ojo y el oído cuentan con cierta imprecisión. El que cuenta con más exactitud pesa más, mientras todo parezca un único suceso.",
+        "caption": "Cuanto más estrecha la curva, más exacta la cuenta. El rombo es el número que se ve si ambos leen bien y hay un solo suceso detrás. A la derecha de la línea discontinua vale como dos.",
+        "eye": "Imprecisión del ojo",
+        "eye_hint": "En destellos. Media del estudio: 0,63.",
+        "ear": "Imprecisión del oído",
+        "ear_hint": "En pitidos. Media del estudio: 0,33.",
+        "common": "De antemano: destello y pitido van juntos",
+        "common_hint": "0 significa nunca, 1 siempre. Media del estudio: 0,62.",
+        "two_tile": "Ve dos destellos",
+        "alone_tile": "Lo mismo sin sonido",
+        "one_event_tile": "Lo toma por un solo suceso",
+        "ear_weight_tile": "Peso del oído",
+        "ear_weight_note": "con un solo suceso; el ojo: {{eye}} %",
+        "status": {
+          "sound": "{{kind}}: en este modelo se ven dos destellos en el {{two}} % de los ensayos, sin sonido en el {{alone}} %.",
+          "silent": "{{kind}}: en este modelo se ven dos destellos en el {{two}} % de los ensayos."
+        }
+      },
+      "model": {
+        "intro": "Ladan Shams, Yukiyasu Kamitani y Shinsuke Shimojo describieron la ilusión en 2000. Aquí calcula un modelo de Haocheng Zhu y colegas (2026). El ojo y el oído dan cada uno un número impreciso. Queda por decidir si detrás hay un suceso o dos.",
+        "fused": "Si detrás hay un solo suceso, el mejor número es la media del ojo, el oído y la expectativa. Cada uno pesa más cuanto más exacto es. Con dos sucesos, el oído no cuenta para los destellos; eso da n₂.",
+        "belief": "Si fue un solo suceso lo deciden las impresiones: si número y momento concuerdan, la creencia en ello sube; si no, baja. Es la regla de Bayes.",
+        "seen": "Lo que se ve es la mezcla de ambas respuestas, ponderada con esa creencia. Por encima de 1,5 vale como dos destellos.",
+        "numbers": "En la media de las 24 personas, la imprecisión del ojo es 0,63 y la del oído 0,33. Por eso el oído pesa 3,6 veces más que el ojo. Si ambos leen bien, uno y dos, y hay un solo suceso, resulta 1,77: más bien dos. Con todas las imprecisiones, en este modelo se ven dos destellos en el 59 % de los ensayos, sin sonido en el 21 %.",
+        "measured": "Zhu y colegas midieron: el único destello se contó mal en el 57 % de los ensayos cuando el sonido empezaba a la vez, y en el 22 % cuando llegaba medio segundo después. El modelo da 59 y 21 %. Pero se ajustó a estos mismos experimentos: los describe, no los predice. En el estudio también cuenta como error la respuesta cero; el modelo solo conoce uno y dos.",
+        "opposite": "Al revés, un solo pitido puede convertir dos destellos en uno. Aquí nuestro modelo exagera: 60 % en lugar del 29 % medido. Puede deberse a que Zhu y colegas lo ajustaron a cada persona por separado, mientras que nosotros calculamos con una persona hecha de medias. También las mediciones difieren: Shams y colegas hallaron este caso insignificante en 2002; Mishra y colegas, en el 44 % de los ensayos en 2007.",
+        "people": "Las personas son muy distintas. En el estudio de Mishra y colegas, 34 personas vieron un segundo destello en el 37 % de los ensayos de media, y cada una entre el 3 y el 86 %. Sus dieciséis ensayos son pocos para decir algo sobre usted.",
+        "limits": "El modelo no dice en qué parte del cerebro ocurre. No conoce ni la atención, ni la práctica, ni el lugar del disco en el campo visual."
+      },
+      "symbols": {
+        "n1": "mejor número de destellos si hay un solo suceso",
+        "n2": "mejor número de destellos si son dos sucesos",
+        "seen": "número de destellos que se ve",
+        "xV": "número que da el ojo",
+        "xA": "número que da el oído",
+        "mu": "número esperado de antemano, aquí 1,43",
+        "w": "pesos del ojo, del oído y de la expectativa",
+        "sigma": "imprecisión del ojo, del oído o de la expectativa",
+        "P": "creencia en un único suceso tras las impresiones, de 0 a 1",
+        "p": "la misma creencia de antemano, aquí 0,62",
+        "L1": "lo bien que un suceso explica las impresiones",
+        "L2": "lo bien que las explican dos sucesos",
+        "n": "número verdadero sobre el que se suma",
+        "N": "curva de campana: de las impresiones en torno a n, del número n en torno a la expectativa"
+      },
+      "computed": {
+        "explained": "L₁ examina lo bien que un único número n explica ambas impresiones; L₂, lo bien que lo hacen dos números separados. En ambos casos se suma sobre todos los n posibles.",
+        "times": "Con los momentos es igual. El modelo fecha los destellos con 60 ms de imprecisión y los pitidos con 40 ms. Los valores de número y momento se multiplican. Si el sonido llega mucho después, eso habla a favor de dos sucesos.",
+        "summed": "Zhu y colegas hicieron que el ordenador sorteara ensayos al azar. Aquí se suma sobre todas las impresiones posibles. Así, un mismo ajuste da siempre lo mismo.",
+        "printed": "En un punto nos apartamos de la fórmula impresa. Allí, número y momento se dividen cada uno por su propia suma de las dos explicaciones. Pero ambos tienen la misma causa, así que, según la regla de Bayes, dividimos una sola vez, por la suma conjunta.",
+        "screen": "En el estudio, destello y pitido duraban 10 ms, con 50 ms de pausa hasta el siguiente. Su pantalla muestra el destello durante una imagen, 17 ms con 60 imágenes por segundo. En su aparato, imagen y sonido pueden estar desfasados, sobre todo con auriculares inalámbricos. Entonces la ilusión puede ser más débil."
+      },
+      "sweet": {
+        "trick": "Sí, se puede ver un destello que no existió. El oído cuenta pitidos breves con más exactitud que el ojo destellos breves. En el modelo no se promedia a partes iguales: el más exacto pesa más. Aquí es el oído, y así el segundo pitido se cuela en la imagen como destello.",
+        "in_time": "Esto vale solo mientras todo parezca un único suceso. Si el sonido llega 150 ms después, el modelo aún ve dos destellos en el 40 % de los ensayos; tras medio segundo, tantas veces como sin sonido.",
+        "helps": "La misma regla también ayuda. Si el sonido concuerda con el destello, el modelo cuenta mal un destello solo en el 6 en vez del 21 % de los ensayos, y dos destellos en el 6 en vez del 22 %. La ilusión es el precio.",
+        "bayestest": "La misma regla de Bayes, en una prueba médica:",
+        "tapping": "Un clic también ayuda a mantener el compás:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soundflash": {
+          "fused": {
+            "title": "Uno visto, dos oídos: 1,77",
+            "setting": "1 destello, 2 pitidos a la vez, las medias del estudio.",
+            "reads": "El mejor número si el ojo lee 1, el oído lee 2 y hay un solo suceso.",
+            "why": "Comprueba la ecuación 11 del estudio con números que se pueden poner a mano."
+          },
+          "never": {
+            "title": "Nunca un suceso: el sonido no cuenta",
+            "setting": "1 destello, 2 pitidos; de antemano: nunca van juntos.",
+            "reads": "La proporción de ensayos con dos destellos si solo cuenta el ojo.",
+            "why": "Comprueba que la suma sobre todas las impresiones da entonces exactamente el resultado sin sonido.",
+            "step": "Según la ecuación 10, la expectativa 1,43 atrae un poco el número del ojo. Para que salga más de 1,5, el ojo debe leer al menos x* = 1,516. De la curva de campana en torno a 1 con anchura 0,63, el 20,7 % queda por encima."
+          },
+          "certain": {
+            "title": "Siempre un suceso: 83 %",
+            "setting": "1 destello, 2 pitidos a la vez; de antemano: siempre van juntos.",
+            "reads": "La proporción de ensayos con dos destellos si siempre se promedia con la ecuación 11.",
+            "why": "Comprueba la suma sobre todas las impresiones en un caso con fórmula cerrada.",
+            "step": "La media de números imprecisos es a su vez una curva de campana. Su centro está en 1,768 y su anchura s es 0,279. El 83,2 % queda por encima de 1,5."
+          },
+          "together": {
+            "title": "Medido, sonido a la vez: 57 %",
+            "setting": "1 destello, 2 pitidos a la vez, los valores iniciales.",
+            "reads": "La proporción de ensayos mal contados es uno menos la proporción medida de aciertos.",
+            "why": "Compara el modelo con la medición a la que se ajustó. Se admite el 11 %: en 240 ensayos, una proporción así varía más o menos eso por puro azar. En el estudio también cuenta como error la respuesta cero; el modelo solo conoce uno y dos."
+          },
+          "apart": {
+            "title": "Medido, sonido más tarde: 22 %",
+            "setting": "1 destello, 2 pitidos, medio segundo después.",
+            "reads": "La proporción de ensayos mal contados es uno menos la proporción medida de aciertos.",
+            "why": "Compara el modelo con la medición cuando el sonido llega demasiado tarde. Se admite el 24 %, de nuevo lo que hace el azar en 240 ensayos. En el estudio también cuenta como error la respuesta cero; el modelo solo conoce uno y dos."
+          }
+        }
+      },
+      "symbols": {
+        "soundflash_eye": "imprecisión del ojo, 0,63",
+        "soundflash_ear": "imprecisión del oído, 0,33",
+        "soundflash_spread": "imprecisión de la expectativa, 1,33",
+        "soundflash_mu": "número esperado de antemano, 1,43",
+        "soundflash_A": "proporción de los ensayos",
+        "soundflash_n1": "mejor número si hay un solo suceso",
+        "soundflash_Phi": "proporción de una curva de campana por debajo de un valor, en anchuras desde el centro",
+        "soundflash_w": "pesos del ojo, del oído y de la expectativa",
+        "soundflash_x": "número a partir del cual el ojo solo llega a dos",
+        "soundflash_s": "anchura de la curva de campana de la media"
+      }
+    }
+  }
+}

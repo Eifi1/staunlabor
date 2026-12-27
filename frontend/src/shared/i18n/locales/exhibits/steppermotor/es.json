@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "steppermotor": {
+      "at": {
+        "printer": "En muchas impresoras 3D, una correa dentada lleva el cabezal de un lado a otro. La mueve un motor pequeño que no gira de forma continua, sino a pasos.",
+        "motor": "Alrededor de su rueda dentada hay bobinas. Se conmutan una tras otra, y cada vez el campo magnético arrastra los dientes un poco más: 1,8 grados, 0,2 mm en la correa.",
+        "you": "Mande pasos al motor y mire si el cabezal llega a donde lo cuenta el control."
+      },
+      "view_scene": "Arriba, el motor de frente con cuatro bobinas y una rueda dentada; al lado, los pasos contados, el lugar y las corrientes; abajo, el cabezal en su carril y, a trazos, dónde lo cuenta el control",
+      "view_force": "La fuerza de las bobinas sobre el cabezal según lo lejos que esté de la posición de reposo, y dónde está ahora",
+      "view_trace": "Pasos contados y lugar del cabezal en los primeros 50 milisegundos: a 1000 pasos por segundo sigue, a 1300 se queda atrás",
+      "scene": {
+        "counted": "Contados: {{n}} pasos",
+        "head": "Cabezal: {{n}} pasos",
+        "place": "Cabezal en {{n}} mm",
+        "current_1": "Corriente 1: {{n}} %",
+        "current_2": "Corriente 2: {{n}} %",
+        "is_counted": "contado aquí",
+        "is_real": "aquí está"
+      },
+      "chart": {
+        "axis_off": "pasos fuera del reposo",
+        "pull": "a trazos: tirón",
+        "force_caption": "Con qué fuerza tiran las bobinas del cabezal hacia delante (arriba) o hacia atrás (abajo). El punto es el cabezal ahora. En 0 reposa; en −4 y 4 está ya la siguiente posición de reposo. A más de dos pasos, es atraído hacia ella, y el punto salta al otro lado.",
+        "axis_time": "milisegundos desde el arranque",
+        "axis_steps": "Pasos",
+        "run": "{{n}} pasos/s",
+        "counted": "a trazos: contado",
+        "trace_caption": "El mismo motor dos veces desde parado, con un cabezal de 300 g y sin tirón. A 1000 pasos por segundo oscila en torno a la línea contada y se queda con ella. A 1300 va más de cuatro pasos por detrás a los 10 milisegundos y ya no la alcanza."
+      },
+      "play": {
+        "title": "Contar y llegar",
+        "hint": "Haga que el motor dé una vuelta. Ponga después los pasos enteros a 140 o 1250 por segundo, vuelva al inicio e inténtelo de nuevo.",
+        "order_one": "Un paso adelante",
+        "order_turn": "Una vuelta adelante",
+        "order_back": "Una vuelta atrás",
+        "drive": "Conmutar en",
+        "drive_full": "Pasos enteros",
+        "drive_half": "Medios",
+        "drive_micro": "Dieciseisavos",
+        "ramp": "Arranque y parada",
+        "ramp_off": "Pleno de golpe",
+        "ramp_on": "Acelerar y frenar",
+        "caption": "Arriba: cuanto más llena de color está una bobina, más tira; las bobinas opuestas van juntas. La flecha del cabezal es el tirón hacia atrás. El motor está dibujado de forma simplificada; uno real tiene más polos.",
+        "rate": "Pasos enteros por segundo",
+        "rate_hint": "Los medios pasos y los dieciseisavos llegan dos y dieciséis veces más a menudo; el cabezal va igual de rápido.",
+        "mass": "Masa del cabezal",
+        "mass_hint": "Cuanto más pesado, más inerte: el cabezal oscila más despacio y desde parado sigue a menor ritmo.",
+        "pull": "Tirón hacia atrás",
+        "pull_hint": "Como si del cabezal colgara un peso de un hilo que siempre tira hacia atrás con la misma fuerza.",
+        "speed_tile": "Velocidad pedida",
+        "part": "Un paso de conmutación",
+        "beat": "Ritmo propio",
+        "beat_note": "pequeñas oscilaciones en torno al reposo",
+        "hold": "Retiene parado",
+        "slow": "Arrastra aún despacio",
+        "slow_note": "paso a paso, en el modelo",
+        "lag": "El tirón lo desplaza",
+        "lag_none": "El tirón es demasiado fuerte.",
+        "status": {
+          "start": "El cabezal está en el inicio. Mándelo un paso o una vuelta adelante.",
+          "moving": "El control sigue contando. El contorno a trazos muestra si el cabezal lo sigue.",
+          "rings": "Ya está contado; el cabezal aún se mueve.",
+          "slides": "El tirón es más fuerte de lo que aguantan las bobinas: el cabezal se escapa.",
+          "torn": "El tirón retiene el cabezal en el tope trasero. La cuenta dice {{counted}} pasos.",
+          "right": "La cuenta es de {{counted}} pasos, y ahí está el cabezal: en {{mm}} mm.",
+          "sags": "No falta ningún paso con {{counted}} contados. El tirón solo mantiene el cabezal {{sag}} mm detrás de su reposo.",
+          "lost": "La cuenta es de {{counted}} pasos, pero el cabezal está en {{head}}: {{apart}} pasos o {{apart_mm}} mm de diferencia. El control no nota nada."
+        }
+      },
+      "model": {
+        "pull_intro": "La corriente de las bobinas fija dónde queda en reposo la rueda. Si el cabezal está fuera de esa posición, las bobinas tiran de él: primero cada vez más, luego otra vez menos.",
+        "pull": "La fuerza sigue un seno. A un paso del reposo es máxima, a dos pasos es cero, y más allá tira en el sentido equivocado.",
+        "pull_numbers": "Esto se repite cada cuatro pasos: entonces hay ante cada bobina el diente siguiente. 200 pasos son una vuelta; la rueda tiene 50 dientes.",
+        "windings": "El par de retención del motor dividido por el radio de la polea es la fuerza en el cabezal. El par completo solo se da con corriente en los dos devanados; uno solo alcanza cerca del 71 %.",
+        "windings_numbers": "Con los dos devanados, este motor retiene 67,5 N; con uno, 47,8 N. Los pasos enteros usan siempre los dos. En los medios pasos, uno solo trabaja cada dos veces. En los dieciseisavos los dos se reparten la corriente y la fuerza queda en la de uno solo.",
+        "lag": "Si algo tira del cabezal parado, este cede hasta que las bobinas lo retienen con igual fuerza.",
+        "lag_numbers": "Con la mitad de la fuerza de retención, 33,8 N, es un tercio de paso, o sea 0,07 mm. El motor deshace por sí mismo ese desvío en cuanto cesa el tirón.",
+        "motion_intro": "En marcha, la posición de reposo salta de paso en paso. El cabezal tiene inercia y debe ir detrás.",
+        "motion": "La ley de Newton para el cabezal: lo que las bobinas tiran más que el frenado y el tirón juntos lo acelera. La inercia de la rueda se cuenta como una masa en la correa.",
+        "beat_intro": "Tras cada paso, el cabezal rebasa la nueva posición de reposo y vuelve, como en un muelle. Para ello tiene un ritmo propio.",
+        "beat": "Cuanto más retiene el motor y más ligeros son rueda y cabezal, más rápido oscila. La fórmula vale para oscilaciones pequeñas; las grandes son más lentas.",
+        "beat_numbers": "Con 300 g son 176 oscilaciones por segundo; con 100 g, 240; con 1 kg, 109. Si los pasos enteros llegan más o menos a ese ritmo, empujan el cabezal cada vez en el momento justo, como a un niño en un columpio. Como las oscilaciones grandes son más lentas, en el modelo el cabezal de 300 g tropieza sobre todo entre 130 y 160 pasos por segundo. Los medios pasos y los dieciseisavos empujan con más suavidad; con ellos pasa sin problema.",
+        "chance": "Dónde se detiene entonces apenas se puede predecir: a 140 pasos por segundo basta mover el inicio una milmillonésima de paso para que acabe en otro lugar.",
+        "rotor": "Un motor cuyo campo gira de forma uniforme y cuya rueda siempre va un poco por detrás:"
+      },
+      "computed": {
+        "steps": "Cada 50 microsegundos se determina de nuevo hacia dónde tiran las bobinas y, a partir de ahí, poco a poco, a qué velocidad va el cabezal y dónde está. En pantalla va diez veces más lento si no elige otra cosa.",
+        "ramp_intro": "Con «Acelerar y frenar», cada paso se pide un poco antes que el anterior y al final otra vez más tarde, a 10 000 pasos por segundo al cuadrado, 2 m/s² en la correa.",
+        "ramp": "Es lo más rápido que va el motor en el trayecto si acelera en una mitad y frena en la otra. Una vuelta da para 1414 pasos por segundo, aunque pida 1500.",
+        "chosen": "El par de retención (43 N·cm) y la inercia de la rueda son de la hoja de datos de un motor corriente, el 17HS4401S. Correa y polea son, según la wiki de RepRap, las más habituales en impresoras del tipo Prusa i3: 20 dientes, a 2 mm. Hemos elegido la masa del cabezal, la rampa y el frenado: 0,002 N·m·s, una vigésima parte de lo que impediría toda oscilación. De él depende a qué ritmo tropieza el cabezal.",
+        "left_out": "Omitido: la corriente de una bobina necesita tiempo, unos 0,2 ms con 24 V, y la rueda al girar genera una tensión contraria. Ambas cosas debilitan un motor real a gran velocidad; con la más alta de aquí, un paso dura 0,67 ms. Tampoco están el rozamiento que sujeta un cabezal parado, la elasticidad de la correa ni la fuerza con la que una rueda así encaja incluso sin corriente."
+      },
+      "sweet": {
+        "trick": "La impresora no lo sabe: cuenta. Con cada paso, la posición de reposo avanza exactamente 1,8 grados y, si el cabezal la sigue cada vez, 200 pasos son siempre una vuelta, aquí 40 mm. Los errores pequeños no se acumulan, porque las bobinas llevan siempre el cabezal al mismo sitio.",
+        "stumble": "El peligro llega cuando la posición de reposo se escapa. Desde parado, el cabezal tiene que tomar impulso. Si la posición va más de dos pasos por delante, las bobinas tiran hacia atrás en vez de hacia delante. En el modelo, con pasos enteros, un cabezal de 300 g aún sigue desde parado si se piden 1200 pasos por segundo; a 1250, de 200 pasos quedan solo 16. Si se conmuta primero despacio y luego cada vez más rápido, logra la vuelta incluso si se piden 1500.",
+        "four": "Cuando el cabezal vuelve a parar, lo hace en otra posición de reposo. Están a cuatro pasos unas de otras; por eso, sin tirón y lejos de los topes, le faltan siempre 4, 8, 12… pasos. A 130 pasos por segundo y con 300 g son justo cuatro en el modelo.",
+        "home": "Un control así no nota la pérdida y sigue imprimiendo en el lugar equivocado. Aun así necesita un punto fijo: las impresoras caseras de la familia RepRap llevan cada eje hasta un final de carrera al empezar a imprimir. Desde ahí, se cuenta."
+      },
+      "symbols": {
+        "F": "fuerza de las bobinas sobre el cabezal",
+        "F0": "fuerza máxima con los dos devanados",
+        "n": "posición de reposo a la que tiran las bobinas, en pasos",
+        "q": "lugar del cabezal, en pasos",
+        "MH": "par de retención del motor con los dos devanados, 0,43",
+        "r": "radio de la polea, 0,00637",
+        "F1": "fuerza máxima con un devanado",
+        "FZ": "tirón hacia atrás",
+        "f": "ritmo de las oscilaciones pequeñas",
+        "p": "repeticiones de la fuerza por vuelta (pares de polos), 50",
+        "J": "momento de inercia de rueda y cabezal juntos",
+        "delta": "desvío del cabezal parado, en pasos",
+        "mstar": "masa del cabezal y de la rueda, referida a la correa",
+        "s": "lugar del cabezal; un punto encima: velocidad, dos: aceleración",
+        "b": "frenado por velocidad",
+        "JR": "momento de inercia de la rueda",
+        "m": "masa del cabezal",
+        "vmax": "ritmo máximo en el trayecto, pasos por segundo",
+        "a": "aumento del ritmo, 10 000 pasos por segundo al cuadrado",
+        "N": "pasos de la orden, aquí 200"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steppermotor_F0": "fuerza máxima con los dos devanados",
+        "steppermotor_n": "posición de reposo a la que tiran las bobinas, en pasos",
+        "steppermotor_q": "lugar del cabezal, en pasos",
+        "steppermotor_MH": "par de retención del motor con los dos devanados, 0,43",
+        "steppermotor_r": "radio de la polea, 0,00637",
+        "steppermotor_F1": "fuerza máxima con un devanado",
+        "steppermotor_FZ": "tirón hacia atrás",
+        "steppermotor_f": "ritmo de las oscilaciones pequeñas",
+        "steppermotor_p": "repeticiones de la fuerza por vuelta (pares de polos), 50",
+        "steppermotor_J": "momento de inercia de rueda y cabezal juntos",
+        "steppermotor_theta": "ángulo que gira la rueda",
+        "steppermotor_N": "número de pasos enteros",
+        "steppermotor_d": "recorrido del cabezal por dieciseisavo de paso",
+        "steppermotor_z": "dientes de la polea",
+        "steppermotor_P": "distancia entre los dientes de la correa",
+        "steppermotor_delta": "desvío del cabezal parado"
+      },
+      "cases": {
+        "steppermotor": {
+          "turn": {
+            "title": "200 pasos: una vuelta",
+            "setting": "Pasos enteros, 500 por segundo, pleno de golpe, cabezal de 300 g, sin tirón; 200 pasos desde parado.",
+            "reads": "Wikipedia da para muchos motores de este tipo 1,8 grados por paso entero, o 200 pasos por vuelta.",
+            "why": "Comprueba todo el cálculo en marcha: tras 200 pasos y las últimas oscilaciones, la rueda debe haber girado 360 grados."
+          },
+          "sixteenth": {
+            "title": "Un dieciseisavo: 12,5 µm",
+            "setting": "Dieciseisavos de paso, polea de 20 dientes, correa con 2 mm entre dientes.",
+            "reads": "La tabla de la wiki de RepRap da para estas mismas piezas 80 pasos por milímetro y 12,5 µm.",
+            "why": "Comprueba la conversión de pasos a distancia."
+          },
+          "beat": {
+            "title": "El ritmo propio: 176 Hz",
+            "setting": "Pasos enteros, cabezal de 300 g, sin tirón.",
+            "reads": "La fórmula de la resonancia es de Wikipedia; el par de retención y la inercia de la rueda, de la hoja de datos. El cabezal cuenta con su masa por el radio al cuadrado.",
+            "why": "Comprueba la rigidez con que retienen las bobinas y la inercia de rueda y cabezal juntos."
+          },
+          "one_winding": {
+            "title": "Un solo devanado: 47,8 N",
+            "setting": "Dieciseisavos de paso: los dos devanados se reparten la corriente de modo que tiran como uno solo.",
+            "reads": "Según Douglas W. Jones, el par de retención con dos devanados es √2 veces el de uno.",
+            "why": "Comprueba la fuerza con medios pasos y dieciseisavos y la conversión del par a la fuerza en la correa."
+          },
+          "third": {
+            "title": "Media fuerza de retención: un tercio de paso",
+            "setting": "Pasos enteros, cabezal de 300 g, tirón de 33,8 N, ningún paso pedido; se espera a que el cabezal repose.",
+            "reads": "Según Jones, el par sigue un seno con un periodo de cuatro pasos.",
+            "why": "Comprueba la curva de la fuerza y la llegada al reposo bajo carga. El cabezal se considera en reposo a una cienmilésima de paso; de ahí la pequeña desviación admitida.",
+            "step": "El seno vale un medio a 30 grados. Un paso entero son 90 grados; es, pues, un tercio: 0,2 mm entre 3."
+          },
+          "four": {
+            "title": "Se pierden de cuatro en cuatro",
+            "setting": "Pasos enteros, 130 por segundo, pleno de golpe, cabezal de 300 g, sin tirón; 200 pasos desde parado.",
+            "reads": "Según Wikipedia, cerca de la resonancia el motor puede saltar 4 pasos a la siguiente posición de reposo y acabar en el lugar equivocado.",
+            "why": "Comprueba que el modelo pierde cuatro pasos enteros y no se queda a medio camino. Que ocurra justo a 130 por segundo depende del frenado elegido."
+          }
+        }
+      }
+    }
+  }
+}

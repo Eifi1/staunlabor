@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "sunoven": {
+      "at": {
+        "dish": "A shiny dish looks at the sun. Above its middle stands a black pot with a litre of water, just where the mirror sends all the light.",
+        "page": "Time runs faster here. You choose the mirror, the sun and the water, and you can shade the mirror at any moment. The page calculates; it is no building guide."
+      },
+      "view_scene": "A mirror dish cut through its middle, sending the sun’s rays to a pot, a thermometer beside it",
+      "view_warming": "The water’s temperature over the minutes",
+      "view_balance": "What comes into the pot and what it loses, over its temperature",
+      "scene": {
+        "in": "Into the pot: {{power}}",
+        "out": "Lost again: {{power}}"
+      },
+      "chart": {
+        "water": "Water, °C",
+        "minutes": "Minutes",
+        "in": "Comes in: {{power}}",
+        "out": "Is lost: {{loss}} W per degree above the air",
+        "pot": "Temperature of the pot, °C"
+      },
+      "play": {
+        "title": "Put the water on",
+        "hint": "Let the time run. Then make the mirror smaller until the water no longer boils. Every change puts on cold water.",
+        "cover": "Shade it",
+        "uncover": "Into the sun",
+        "caption": "Mirror and pot to one scale. The stronger the sun, the bolder the rays.",
+        "chart_caption": "Pale: in the sun all the time. Bold: your attempt. Dashed: 100 °C. The sun stays equally strong, even over hours.",
+        "dish_m": "Mirror, diameter",
+        "dish_m_hint": "The dish’s opening. Twice as wide it catches four times the light.",
+        "sun_w_m2": "Sun",
+        "sun_w_m2_hint": "The direct sun on a surface that faces it squarely. The mirror cannot gather light from the bright sky.",
+        "water_kg": "Water",
+        "water_kg_hint": "One kilogram is one litre. The pot stays the same.",
+        "share": "Share of the light in the pot",
+        "share_hint": "How much of the light on the mirror becomes heat in the pot. A dull or badly aimed mirror manages less. 0.42 was measured on another cooker in 1991; a second one managed only about 0.23. With that the litre takes 66 min on the mirror of 1 m.",
+        "loss_w_k": "Loss per degree",
+        "loss_w_k_hint": "What the pot loses for each degree it is warmer than the air. 0.92 W/K was measured on a pot with a lid; wind makes it more.",
+        "air_c": "Air",
+        "air_c_hint": "The water is as warm as this too when it is put on.",
+        "sunlight": "Light on the mirror",
+        "net": "Left for the pot",
+        "kj": "Heat in the water",
+        "boil": "Boils, from cold, after",
+        "boil_never": "never boils",
+        "hottest": "Highest temperature if nothing boiled",
+        "hottest_more": "more than 160 °C",
+        "least": "Smallest mirror that manages",
+        "status": {
+          "shade_cold": "In the shade: the water stays as cold as the air.",
+          "shade": "In the shade: {{water}}, and the pot is cooling.",
+          "boils": "The water boils: {{steam}} g of steam a minute.",
+          "will": "Put on cold, the water boils after {{minutes}} min.",
+          "never": "This water never boils: at {{hottest}} the pot loses as much as it gets."
+        }
+      },
+      "model": {
+        "intro": "The mirror gathers light from a large area onto a small pot. How much arrives as heat depends on the dish’s opening, on the sun, and on how good mirror and pot are.",
+        "power": "Sun times opening is the light on the mirror; the share of it is the heat in the pot.",
+        "share": "On the mirror of one metre 668 W fall. With the share of 0.42, 280 W arrive in the pot, always the same, whether it is cold or hot. The 0.42 comes from another cooker. With 0.23, the value of a second one, the litre boils only after 66 instead of 31 min.",
+        "balance": "What comes in, less what is lost, warms the water and the pot. The more the pot is warmer than the air, the more is lost: Newton’s law of cooling.",
+        "hottest": "Here the loss has caught up: as much goes out as comes in, and the pot gets no warmer.",
+        "boil": "If that value lies above 100 °C, the water boils. It then stays at 100 °C, and what is left over makes steam. If it lies below, no amount of waiting helps."
+      },
+      "computed": {
+        "intro": "The equation is linear, so it has a ready solution. Nothing is calculated in small steps of time.",
+        "way": "What is missing to the highest temperature shrinks by the same share in equal times. So the curve climbs fast at first and then ever more slowly.",
+        "time": "This is how long cold water takes to 100 °C. The formula holds only if the highest temperature lies above that.",
+        "measured": "The loss comes from an Indian master’s thesis of 2019. In it a litre of water in a black pot cooled in the shade from 96 to 55 °C in 100 min. Fitted to its 37 readings that gives 0.92 W/K. The thesis itself arrives at five times as much; it seems to have taken the gap between two readings, five minutes, for one minute.",
+        "compared": "The share of 0.42 is a measured value of 1991 that the thesis quotes. Its own mirror managed only about 0.23, if the sun is taken as 435 W/m²; with that the litre here would need 66 instead of 31 min. In another study a litre under a mirror of the same make, 1.4 m wide, reached 90 °C within 10 to 15 min. With 0.42 the model is at 94 °C after 12.5 min, with 0.23 only at 63 °C. So the two measurements do not agree, and the match shows only that a share of about 0.42 can be reached.",
+        "hot": "Far above 100 °C the straight line is no longer any good, for a hot pot radiates much more heat. In the thesis’s empty pot the air got to about 160 °C. Beyond that this page gives no number.",
+        "left_out": "Left out are: wind and clouds, the sun’s way across the sky, the light that falls straight on the pot, and the shadow the pot throws on the mirror."
+      },
+      "sweet": {
+        "answer": "Yes, if the mirror is large enough. It always sends the same heat into the pot. But the pot loses the more, the hotter it gets. What decides is whether anything is left over at 100 °C.",
+        "caption": "Your cooker from above. The ring shows what the pot loses at 100 °C. If the level line lies above it, the water boils. The dot shows where the lines meet, if they do so below 160 °C.",
+        "size": "This page’s pot loses 74 W at 100 °C. In this sun and with the share of 0.42 a mirror of a little over 51 cm is enough for that. With 40 cm the water stops at 69 °C.",
+        "water": "More water changes nothing about that, it only takes longer: half a litre 19 min, four litres 100 min.",
+        "hotspot": "Where a concave mirror gathers its light:",
+        "cooker": "And how water gets hotter than 100 °C:"
+      },
+      "symbols": {
+        "P": "the heat the pot gets",
+        "C": "the heat that water and pot take up per degree",
+        "T": "the water’s temperature",
+        "t": "the time",
+        "k": "the loss per degree above the air",
+        "Ta": "the air’s temperature",
+        "T0": "the water’s temperature at the start",
+        "s": "the share of the light that becomes heat in the pot",
+        "G": "the direct sun on a surface facing it",
+        "D": "the mirror’s diameter",
+        "Tmax": "the highest temperature if nothing boiled",
+        "tb": "the time until the water boils"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunoven_P": "the heat the pot gets",
+        "sunoven_C": "the heat that water and pot take up per degree",
+        "sunoven_T": "the water’s temperature",
+        "sunoven_t": "the time",
+        "sunoven_k": "the loss per degree above the air",
+        "sunoven_Ta": "the air’s temperature",
+        "sunoven_T0": "the water’s temperature at the start",
+        "sunoven_Pnet": "what is left for the pot",
+        "sunoven_Q": "the heat in the water",
+        "sunoven_m": "the water’s mass",
+        "sunoven_c": "water’s heat capacity"
+      },
+      "cases": {
+        "sunoven": {
+          "cooling": {
+            "title": "100 minutes in the shade: 55.4 °C",
+            "setting": "A litre of water at 96.3 °C, air at 30.8 °C, the mirror in the shade, 100 min later.",
+            "reads": "The water’s temperature.",
+            "why": "Checks the cooling against a reading. The loss was fitted to the same series, so the comparison is not independent."
+          },
+          "ninety": {
+            "title": "A litre with 1.4 m of mirror: 90 °C after 10 to 15 min",
+            "setting": "Mirror 1.4 m, sun 850 W/m², a litre from 25 °C, after 12.5 min. The study gives neither the share of 0.42 nor the 25 °C at the start for this trial.",
+            "reads": "The water’s temperature.",
+            "why": "Compares the model with a trial that did not go into its numbers. It is at 81 °C after 10 min and boils before the 15th minute. The mirror is of the same make as the thesis’s. With the thesis’s share of 0.23 it would be at only 63 °C after 12.5 min: so the comparison shows only that a share of about 0.42 can be reached."
+          },
+          "line": {
+            "title": "The test standard’s straight line: 58 W",
+            "setting": "A cooker that gets 86.2 W when cold and loses 0.57 W per degree, 50 degrees warmer than the air. Here that is a mirror of 0.61 m at 700 W/m².",
+            "reads": "What is left for the pot.",
+            "why": "Checks that the loss is a straight line, as the standard lays it through measured cookers. The example is a panel cooker, not a dish."
+          },
+          "energy": {
+            "title": "A litre from 25 to 90 °C: 272 kJ",
+            "setting": "Mirror 1.4 m, sun 850 W/m², a litre from 25 °C, after 11.7 min.",
+            "reads": "The heat in the water.",
+            "why": "Checks water’s heat capacity and the time at which the model reaches 90 °C."
+          },
+          "rest": {
+            "title": "The small mirror: it ends at 68.8 °C",
+            "setting": "Mirror 40 cm, else as at the start, after 50 hours.",
+            "reads": "The water’s temperature.",
+            "why": "Checks that long waiting leads to the temperature at which the pot loses as much as it gets.",
+            "step": "850 W/m² on 0.126 m² is 107 W, and 0.42 of it 44.9 W. Per degree 0.92 W is lost, so that lasts for 48.8 degrees above the air of 20 °C."
+          },
+          "boil": {
+            "title": "The page’s litre: 31.0 min to the boil",
+            "setting": "Mirror 1 m, sun 850 W/m², share 0.42, a litre from 20 °C.",
+            "reads": "The time until the water boils.",
+            "why": "Checks the formula with the logarithm in another way.",
+            "step": "The balance is added up second by second: 280 W in, 0.92 W per degree out, 5621 J warm water and pot by one degree. It is counted until 100 °C are reached."
+          }
+        }
+      }
+    }
+  }
+}

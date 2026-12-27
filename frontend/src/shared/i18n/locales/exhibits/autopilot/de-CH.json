@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "autopilot": {
+      "at": {
+        "car": "Ein Auto fährt mit Tempomat, eingestellt auf 72 km/h. Nach fünf Sekunden beginnt ein Hang, und der hört nicht mehr auf. Der Tempomat sieht den Hang nicht. Er kennt nur das Tempo und kann nur Gas geben oder wegnehmen.",
+        "you": "Drei Knöpfe bestimmen, wie er das tut: P, I und D. Drehen Sie daran und lassen Sie das Auto fahren. Finden Sie eine Einstellung, bei der es am Hang kaum langsamer wird, rasch wieder 72 km/h fährt und nicht schwankt."
+      },
+      "view_road": "Das Auto auf der Strasse mit dem Hang, darüber sein Tempo auf einer Skala mit der Marke bei 72 km/h",
+      "view_parts": "Balken: das Gas für die Ebene, die Anteile von P, I und D und das Gas, das daraus wird",
+      "view_run": "Zwei Kurven über eine Minute: oben das Tempo, unten das Gas",
+      "view_trick": "Drei Kurven am selben Hang: nur mit P bleibt das Auto zu langsam, mit P und I kommt es zurück und schiesst etwas darüber, mit P, I und D fällt es weniger ab",
+      "chart": {
+        "slope": "Hang: {{slope}}°",
+        "level": "Für die Ebene",
+        "gas_sum": "Gas",
+        "speed": "Tempo, km/h",
+        "gas": "Gas, %",
+        "foot": "Hang",
+        "time": "Zeit, s",
+        "off": "Abweichung von 72 km/h, km/h",
+        "one": "nur P",
+        "two": "P und I",
+        "three": "P, I und D"
+      },
+      "play": {
+        "title": "Halten Sie 72 km/h",
+        "hint": "Stellen Sie die drei Knöpfe ein und lassen Sie das Auto den Hang hinauffahren.",
+        "timid": "Zu zaghaft",
+        "two": "P und I",
+        "eager": "Zu eifrig",
+        "three": "Alle drei",
+        "steep": "Steiler Hang",
+        "knob_p": "P: was jetzt fehlt",
+        "knob_p_hint": "Wie viel Gas dazukommt für jeden m/s, also 3.6 km/h, den das Auto gerade zu langsam ist.",
+        "knob_i": "I: was bisher fehlte",
+        "knob_i_hint": "Ein Gedächtnis: Es sammelt jeden Meter, den das Auto zurückliegt, und gibt für jeden so viel Gas dazu.",
+        "knob_d": "D: wie rasch es schlimmer wird",
+        "knob_d_hint": "Gas schon dafür, dass das Auto langsamer wird, auch wenn noch kaum etwas fehlt. Wird es schneller, nimmt D Gas weg.",
+        "slope": "Steigung",
+        "slope_hint": "4° sind 7 m Höhe auf 100 m Weg, 6° sind 11 m.",
+        "lag": "Trägheit des Motors",
+        "lag_hint": "So lange braucht der Motor, bis er rund zwei Drittel einer Änderung am Gas umgesetzt hat.",
+        "capped": "Wenn das Gas am Anschlag ist",
+        "capped_on": "I sammelt weiter",
+        "capped_back": "I wird zurückgeholt",
+        "caption_road": "Oben das Tempo auf der Skala, das Dreieck zeigt auf 72 km/h. Die Pfosten stehen 50 m auseinander.",
+        "caption_run": "Die ganze Minute im Voraus gerechnet, die Punkte laufen mit. Die Skala oben passt sich an.",
+        "caption_parts": "Was jeder Teil in diesem Augenblick verlangt; zusammen ergeben sie das Gas, zwischen 0 und 100 %. Balken über −50 und 150 % hinaus sind abgeschnitten.",
+        "below_tile": "Am meisten zu langsam",
+        "above_tile": "Am meisten zu schnell",
+        "back_tile": "Für den Rest der Minute auf 1 km/h genau ab",
+        "back_note": "ab Beginn des Hangs",
+        "back_never": "nicht in dieser Minute",
+        "regain_tile": "Erstmals wieder 72 km/h",
+        "regain_never": "in dieser Minute nicht",
+        "need_tile": "Gas für diesen Hang",
+        "need_note": "bei 72 km/h; in der Ebene {{level}} %",
+        "full_tile": "Vollgas oder mehr verlangt",
+        "edge_tile": "Aufschaukeln ab I =",
+        "edge_beyond": "weiter, als der Regler reicht",
+        "status": {
+          "out": "Zu wenig Gas: {{out}} s nach Beginn des Hangs ist das Auto unter 40 km/h, und der Tempomat schaltet ab.",
+          "swings": "Das Tempo kommt nicht zur Ruhe: In der zweiten halben Minute geht es noch zwischen {{low}} und {{high}} km/h hin und her.",
+          "short": "Ohne I bleibt ein Rest: Am Ende der Minute fährt das Auto {{end}} km/h zu langsam.",
+          "late_slow": "Zu zaghaft: Am Ende der Minute fährt das Auto noch {{end}} km/h zu langsam.",
+          "late_fast": "Übers Ziel hinaus: Am Ende der Minute fährt das Auto noch {{end}} km/h zu schnell.",
+          "held": "Gut gehalten: In dieser Minute weicht das Tempo nie mehr als 1 km/h von 72 km/h ab.",
+          "over": "Erst bis {{below}} km/h zu langsam, dann bis {{above}} km/h zu schnell. {{back}} s nach Beginn des Hangs stimmt das Tempo auf 1 km/h.",
+          "clean": "Das Auto wird bis {{below}} km/h zu langsam. {{back}} s nach Beginn des Hangs stimmt das Tempo auf 1 km/h, ohne dass es je mehr als 1 km/h zu schnell war."
+        }
+      },
+      "sweet": {
+        "answer": "Der Tempomat vergleicht ständig das Tempo mit dem eingestellten und gibt aus drei Gründen Gas. P schaut auf jetzt: Es fehlt etwas, also mehr Gas. I schaut zurück: Es hat lange gefehlt, also noch mehr. D schaut voraus: Es wird gerade schlimmer, also schon jetzt Gas. Den Hang braucht er dafür nicht zu kennen.",
+        "caption": "Derselbe Hang von 4° mit einem, zwei und drei Teilen: P 50, dazu I 25, dazu D 50. Grau: höchstens 1 km/h daneben.",
+        "numbers": "Mit P allein bleibt das Auto 3.7 km/h zu langsam: Ohne Fehler gäbe P kein zusätzliches Gas, also muss ein Fehler bleiben. I holt ihn auf, schiesst hier aber 1.8 km/h über das Ziel hinaus. Mit D fällt das Tempo nur 2.5 statt 3.3 km/h ab, und nach 5.6 statt 9.8 s ist es wieder auf 1 km/h genau.",
+        "eager": "Zu viel I ist zu eifrig: Der Motor folgt verspätet, und bis das Auto wieder 72 km/h fährt, hat das Gedächtnis schon zu viel Gas gesammelt. Mit P 20 und I 30 geht das Tempo zwischen 62 und 81 km/h hin und her. Mehr P oder etwas D beruhigt es."
+      },
+      "model": {
+        "loop": "Der Tempomat misst das Tempo, vergleicht es mit dem eingestellten und stellt das Gas. Das ändert das Tempo, und er misst von Neuem: ein Regelkreis. In der Ebene reichen bei 72 km/h 17 % Gas, am Hang von 4° braucht es 69 %. Bliebe das Gas, wie es war, wäre das Auto dort nach 14 s unter 40 km/h.",
+        "controller": "Der Fehler e ist, was am Tempo fehlt. Zum Gas für die Ebene kommen drei Teile: einer nach dem Fehler jetzt, einer nach seiner Summe bis jetzt, einer nach seiner Änderung. Hier ist volles Gas 1; an den Knöpfen steht dasselbe in Prozent.",
+        "three": "P antwortet sofort, aber nur, solange etwas fehlt. I ist am Ende der Teil, der den Hang trägt: Ist der Fehler weg, bleibt seine Summe stehen und gibt am Hang von 4° genau die 52 % Gas dazu, die es braucht. D kann das Tempo nie allein halten. Es bremst nur jede Änderung.",
+        "rest": "Mit P allein kommt das Auto dort zur Ruhe, wo der Fehler gerade das Gas bringt, das am Hang fehlt. Bei P 20 sind das rund 9.3 km/h zu wenig, bei P 100 noch 1.9 km/h. Ganz verschwindet der Rest nie.",
+        "car": "Was das Auto beschleunigt: der Zug des Motors, abzüglich des Rollens der Räder, der Luft und des Hangs. Masse, Motor und Luftwiderstand sind die eines Beispielautos aus dem Lehrbuch «Feedback Systems», im vierten Gang.",
+        "edge": "Solange das gilt, klingt ein kleines Schwanken ab, sonst wächst es. Links steht, was antreibt: I, und zwar umso mehr, je träger der Motor ist. Rechts stehen P und D, die dagegenhalten. Bei P 50 und 1 s Trägheit liegt die Grenze für I bei 50, mit D 50 erst bei 84. P allein schaukelt sich in diesem Modell nie auf.",
+        "windup": "Am steilen Hang von 6° braucht das Auto 94 % Gas, fast alles. Bis es aufgeholt hat, vergeht viel Zeit, und I sammelt weiter, obwohl gar nicht mehr Gas da ist. 43 s lang verlangt es Vollgas oder mehr, auch als das Auto schon zu schnell ist: Es läuft bis 4.7 km/h über das Ziel hinaus. Holt man I zurück, sobald das Gas am Anschlag ist, schiesst nichts darüber, und statt nach 52 s stimmt das Tempo nach 24 s.",
+        "real": "Ein wirkliches Auto kann mehr: Es schaltet am Hang zurück, und manches bremst auch. Es hat aber auch mehr Verzögerungen als dieses Modell, und dann schaukelt sich auch zu viel P auf. D fehlt in der Praxis oft, weil es jedes Zittern der Messung verstärkt.",
+        "history": "Die drei Teile kommen von der Schifffahrt. Nicolas Minorsky beobachtete Steuerleute und beschrieb 1922, wonach sie ein Schiff auf Kurs halten: nach der Abweichung jetzt, nach der bisherigen und danach, wie rasch sie sich ändert.",
+        "to_governor": "Ein Regler ganz ohne Rechner, der nur das Jetzt kennt, also nur P:",
+        "to_shower": "Was geschieht, wenn die Antwort nicht träge kommt, sondern erst nach einer Wartezeit:",
+        "to_cartpole": "Hier muss geregelt werden, sonst fällt alles um:"
+      },
+      "computed": {
+        "steps": "Das Auto fährt die Minute einmal im Voraus: 3000 Schritte von 0.02 s mit dem Verfahren von Runge und Kutta. In jedem Schritt folgt aus Tempo und Summe das Gas, daraus der Zug, daraus das neue Tempo. Der Hang wird innerhalb einer Sekunde steil.",
+        "lag": "Oben: Der Zug f folgt dem Gas verspätet, umso träger, je grösser τ ist. Unten: die Summe von I und das Zurückholen. Verlangt der Tempomat mehr Gas, als es gibt, zieht der zweite Teil die Summe herunter. Beim Weitersammeln fehlt er.",
+        "roots": "Für kleine Abweichungen um 72 km/h wird daraus eine Gleichung dritten Grades. Ihre Lösungen λ sagen, ob ein Schwanken abklingt. Das Kriterium von Routh und Hurwitz liest es an den Vorfaktoren ab, ohne die Gleichung zu lösen: So entsteht die Grenze oben.",
+        "numbers": "Selbst gewählt sind die Trägheit von 1 s am Anfang, ein eher behäbiger Motor, damit man sie sieht, und dass der Tempomat unter 40 km/h abschaltet. Viele wirkliche lassen sich unter 40 bis 50 km/h gar nicht erst einschalten. Mit einem Motor, der mit 0.1 s folgt, liegt die Grenze für I zehnmal so hoch.",
+        "left_out": "Nicht im Modell: Gangwechsel, Bremsen, ein Messgerät, das zittert, Wind, andere Autos und das Ende des Hangs."
+      },
+      "symbols": {
+        "e": "Fehler: was dem Tempo auf 20 m/s fehlt",
+        "v": "Tempo des Autos",
+        "u": "Gas, zwischen 0 und 1",
+        "u0": "Gas, das in der Ebene reicht",
+        "uh": "Gas, das der Hang braucht",
+        "kP": "Knopf P: Gas je fehlendem m/s",
+        "kI": "Knopf I: Gas je Meter Rückstand",
+        "kD": "Knopf D: Gas je m/s² Verzögerung",
+        "tau": "Trägheit des Motors",
+        "a": "wie rasch eine Abweichung von selbst abklänge",
+        "b": "Beschleunigung durch volles Gas bei 72 km/h",
+        "m": "Masse des Autos, 1600 kg",
+        "F": "Zug des Motors bei Vollgas",
+        "Cr": "Rollwiderstand der Räder, 0.01",
+        "k": "Luftwiderstand je Tempo im Quadrat, 0.50",
+        "theta": "Steigung des Hangs",
+        "g": "Fallbeschleunigung, 9.8 m/s²",
+        "f": "Zug des Motors als Anteil von Vollgas",
+        "rest": "Rest, der mit P allein bleibt",
+        "x": "Anteil von I am Gas",
+        "uw": "Gas, das der Tempomat verlangt, auch über 1",
+        "lambda": "Rate, mit der eine Abweichung wächst oder abklingt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "autopilot_e": "Fehler: was dem Tempo auf 20 m/s fehlt",
+        "autopilot_v": "Tempo des Autos",
+        "autopilot_uh": "Gas, das der Hang braucht",
+        "autopilot_u0": "Gas, das in der Ebene reicht",
+        "autopilot_kP": "Knopf P: Gas je fehlendem m/s",
+        "autopilot_kI": "Knopf I: Gas je Meter Rückstand",
+        "autopilot_kD": "Knopf D: Gas je m/s² Verzögerung",
+        "autopilot_tau": "Trägheit des Motors",
+        "autopilot_a": "wie rasch eine Abweichung von selbst abklänge",
+        "autopilot_b": "Beschleunigung durch volles Gas bei 72 km/h",
+        "autopilot_m": "Masse des Autos, 1600 kg",
+        "autopilot_F": "Zug des Motors bei Vollgas",
+        "autopilot_Cr": "Rollwiderstand der Räder, 0.01",
+        "autopilot_k": "Luftwiderstand je Tempo im Quadrat, 0.50",
+        "autopilot_theta": "Steigung des Hangs",
+        "autopilot_mg": "Gewicht des Autos",
+        "autopilot_t": "Zeit vom Beginn des Hangs bis wieder 72 km/h"
+      },
+      "cases": {
+        "autopilot": {
+          "level": {
+            "title": "In der Ebene reichen 16.9 % Gas",
+            "setting": "Nur P, 20 %/(m/s), Hang 4°.",
+            "reads": "Rollen und Luft, geteilt durch den Zug bei Vollgas.",
+            "why": "Prüft das Auto selbst, bevor der Hang kommt. Das Lehrbuch nennt den Wert für dasselbe Auto mit vier Stellen."
+          },
+          "gain": {
+            "title": "Vollgas bringt 1.32 m/s²",
+            "setting": "Nur P, 20 %/(m/s), Hang 4°.",
+            "reads": "Der Zug bei Vollgas, geteilt durch die Masse.",
+            "why": "Prüft, wie stark das Gas wirkt. Dieser Wert bestimmt, wo das Aufschaukeln beginnt."
+          },
+          "hill": {
+            "title": "Am Hang von 4° braucht es 68.7 % Gas",
+            "setting": "P 50 %/(m/s), I 10 %/m, Hang 4°.",
+            "reads": "Rollen, Hang und Luft, geteilt durch den Zug bei Vollgas.",
+            "why": "Prüft das Kräftegleichgewicht am Hang bei 72 km/h. So viel Gas muss der Tempomat finden, ohne den Hang zu kennen."
+          },
+          "windup": {
+            "title": "Am Hang von 6° dauert das Aufholen rund 20 s",
+            "setting": "P 50 %/(m/s), I 10 %/m, Hang 6°, Trägheit 0.1 s.",
+            "reads": "Im Lehrbuch beginnt der Hang bei 5 s, und der Fehler ist bei 25 s aufgeholt.",
+            "why": "Prüft den ganzen Ablauf am Anschlag des Gases gegen die Rechnung des Lehrbuchs. Dessen Motor folgt ohne Verzug, darum steht die Trägheit hier auf dem kleinsten Wert; die 25 s sind aus einem Bild gelesen und gerundet, erlaubt sind 6 %."
+          },
+          "leftover": {
+            "title": "Mit P allein bleiben 9.27 km/h",
+            "setting": "Nur P, 20 %/(m/s), Hang 4°.",
+            "reads": "Der Fehler mal P gibt genau das Gas, das am Hang mehr gebraucht wird als in der Ebene.",
+            "why": "Prüft, dass P allein das Tempo nicht ganz halten kann, und wie viel fehlt.",
+            "step": "Die Quellen geben die Kräfte und sagen, dass mit P allein ein Fehler bleibt. Der Schritt: Steht das Tempo still, ist das verlangte Gas gleich dem gebrauchten. Weil dieses selbst vom Tempo abhängt, setzt man den Fehler so lange wieder ein, bis er sich nicht mehr ändert. Der umgekehrte Weg, die ganze Minute zu fahren, gibt dasselbe."
+          },
+          "edge": {
+            "title": "Das Aufschaukeln beginnt bei I = 50.4 %/m",
+            "setting": "P 50 %/(m/s), I 50 %/m, Hang 4°, Trägheit 1 s.",
+            "reads": "Dort halten sich I auf der einen Seite und P auf der anderen die Waage.",
+            "why": "Prüft die Grenze, um die es beim Einstellen geht. Der Fall steht knapp darunter: Kleine Schwankungen klingen nur ganz langsam ab.",
+            "step": "Die Quelle gibt die Bedingung für jede Gleichung dritten Grades: a₂·a₁ grösser als a₃·a₀. Der Schritt: die Vorfaktoren der Gleichung dieser Seite einsetzen und nach I auflösen. a kommt hier aus der Steigung der Kräfte bei 72 km/h, gemessen mit einer kleinen Änderung des Tempos."
+          }
+        }
+      }
+    }
+  }
+}

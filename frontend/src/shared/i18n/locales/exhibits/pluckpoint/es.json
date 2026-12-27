@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pluckpoint": {
+      "at": {
+        "string": "Una cuerda de acero de un metro suena a 110 Hz al pulsarla. Con este fundamental vibran parciales que van el doble, el triple, el cuádruple de rápido. Cuáles están presentes depende de dónde la pulse.",
+        "finger": "Pulse la cuerda en el centro y apoye luego un dedo muy ligeramente en el mismo sitio. Enmudece. Si la pulsa en otro lugar, bajo el mismo dedo sigue sonando, una octava más aguda."
+      },
+      "view": {
+        "string": "La cuerda entre la cejuela y el puente, la púa encima y el dedo debajo",
+        "partials": "Los dieciséis primeros parciales: su fuerza al pulsar y su fuerza ahora",
+        "mirror": "Dieciséis parciales en un punto de la cuerda: hacia arriba, cuánto despierta cada uno la pulsación; hacia abajo, cuánto lo amortigua el dedo",
+        "nut": "cejuela",
+        "bridge": "puente",
+        "zoom": "ampliada {{times}} veces",
+        "wakes": "lo que despierta aquí la pulsación",
+        "takes": "lo que amortigua aquí el dedo"
+      },
+      "play": {
+        "title": "Pulsar y tocar",
+        "hint": "Pulse la cuerda y apoye el dedo. Después elija otros lugares: ¿cuándo queda un sonido, y cuál?",
+        "pluck": "Pulsar",
+        "finger_on": "Poner dedo",
+        "finger_off": "Quitar dedo",
+        "pluck_at_parts": "Pulsar en",
+        "pluck_at": "Punto de pulsación, fracción de la longitud desde el puente",
+        "pluck_at_hint": "50 % es el centro. Un lugar nuevo vuelve a pulsar la cuerda. El control salta por ciento veinteavos de la longitud, así que acierta exactamente la mitad, los tercios, los cuartos y los quintos.",
+        "touch_at_parts": "Dedo en",
+        "touch_at": "Lugar del dedo, fracción de la longitud desde el puente",
+        "touch_at_hint": "Si el dedo ya ha tocado la cuerda, un lugar nuevo vuelve a pulsarla.",
+        "sound_hint": "Toca los 16 primeros parciales como tonos senoidales, cada uno tan fuerte como tira del puente en ese momento. Los más altos se apagan antes (supuesto).",
+        "volume": "Volumen",
+        "caption": "La cuerda oscila aquí {{slow}} veces más despacio que en la realidad y {{taller}} veces más alto. Se apaga en tiempo real. Lo que deja el dedo suele ser pequeño y entonces se amplía aún más.",
+        "partials_caption": "Tirón de los 16 primeros parciales en el puente, comparado con el más fuerte al pulsar. Contorno: al pulsar. Relleno: ahora. Cruz: falta, porque tiene un nodo donde se pulsó. Punto: el dedo lo respeta, porque tiene un nodo donde está el dedo.",
+        "tone_tile": "Sonido bajo el dedo",
+        "tone_note": "el parcial más grave que deja",
+        "share_tile": "Parcial más fuerte tras 0,5 s",
+        "share_note": "con el dedo puesto, comparado con el más fuerte al pulsar",
+        "fades_tile": "Fundamental bajo el dedo",
+        "fades_note": "así de rápido cae al 37 %; sin dedo, en 2 s (supuesto)",
+        "status": {
+          "ended": "La cuerda se ha apagado. Púlsela de nuevo.",
+          "lifted": "El dedo ya no está. Lo que ha amortiguado solo vuelve con la próxima pulsación.",
+          "missing": "Pulsada en {{pluck}}: fundamental {{hz}} Hz. Faltan los parciales {{gone}}.",
+          "all_there": "Pulsada en {{pluck}}: fundamental {{hz}} Hz. No falta ninguno de los 16 primeros parciales.",
+          "left": "El dedo en {{touch}} deja solo los parciales {{left}}. Queda un sonido de {{tone}} Hz.",
+          "left_one": "De los 16 primeros parciales, el dedo en {{touch}} deja solo el número {{left}}: {{tone}} Hz.",
+          "silent": "El dedo en {{touch}} respeta solo parciales que la pulsación en {{pluck}} nunca produjo. La cuerda enmudece.",
+          "no_node": "En {{touch}} ninguno de los 16 primeros parciales tiene un nodo exacto. El dedo los amortigua todos; el que menos, el número {{slowest}}."
+        }
+      },
+      "sweet": {
+        "answer": "Cada parcial divide la cuerda en vientres de igual longitud. Entre ellos hay nodos, que están quietos. Donde un parcial tiene un nodo, la pulsación no puede despertarlo. Y donde tiene un nodo, el dedo no puede amortiguarlo. Así, en un mismo lugar, pulsar y tocar eligen exactamente al revés: el dedo respeta allí solo lo que la pulsación no despertó. Por eso no queda nada.",
+        "caption": "El lugar en {{at}}, donde usted ha pulsado. Hacia arriba, cuánto oscila allí cada parcial; hacia abajo, su cuadrado: así de fuerte lo amortigua el dedo. Número en negrita: aquí tiene un nodo y ambas cosas son cero.",
+        "helmholtz": "Hermann von Helmholtz describió el experimento en un piano: pulsar una cuerda en el centro y tocarla allí enseguida. Enmudece por completo, escribió, y eso demuestra que faltaban los parciales pares. Que tienen que faltar lo había mostrado Thomas Young.",
+        "play": "En la guitarra y en el violín se aprovecha lo mismo para los armónicos. El dedo se apoya ligeramente en la mitad, un tercio o un cuarto de la longitud, y la cuerda se pulsa o se frota cerca de su extremo. Allí ninguno de los parciales graves tiene un nodo.",
+        "to_timbre": "Qué parciales suenan y con qué fuerza determina el timbre:"
+      },
+      "model": {
+        "intro": "La cuerda mide 1 m, pesa 2,5 g por metro y está tensada con 121 N. Su fundamental es de 110 Hz, y el parcial n-ésimo, n veces eso. Para pulsarla se aparta 5 mm y se suelta.",
+        "pluck": "Cuánto oscila cada parcial tras la pulsación y, con ello, cuánto tira del puente, donde lo recoge la caja. Si n·β es un número entero, el seno es cero: el parcial tiene un nodo en el punto de pulsación y falta. En el centro eso ocurre con uno de cada dos.",
+        "to_pluck": "Más sobre la longitud, la tensión y la forma de la cuerda pulsada:",
+        "finger": "En el modelo, el dedo es un pequeño amortiguador en un solo punto: frena la cuerda tanto más cuanto más rápido se mueve allí. Su fuerza de frenado le cuesta energía a cada parcial, en proporción al cuadrado de su oscilación en ese punto.",
+        "damping": "Con qué rapidez el dedo ligero le quita la oscilación al parcial n-ésimo. Con un nodo bajo el dedo es cero. Deducido de la potencia de la fuerza de frenado, dividida por la energía del parcial.",
+        "numbers": "Cuánto frena de verdad un dedo no lo dice ninguna fuente que hayamos leído. La página supone que su resistencia es un quinto de la impedancia de onda de la cuerda. Entonces, con un dedo en el centro, el fundamental cae al 37 % en 22 ms.",
+        "level": "Lo que aún tira del puente tras el tiempo t. El primer factor es el apagarse de la propia cuerda, más rápido en los parciales altos (supuesto: 2 s para el fundamental). El segundo cuenta solo el tiempo que el dedo está apoyado.",
+        "rule": "Si se escriben ambos lugares como fracciones irreducibles, tras la pulsación faltan los múltiplos de e, y el dedo respeta los múltiplos de d. Si e no divide a d, queda como más grave el parcial d. Si e divide a d, no queda nada, sobre todo cuando ambos lugares coinciden.",
+        "examples": "Dedo en el centro, pulsada a un cuarto: quedan 220 Hz, la octava. Dedo a un tercio: 330 Hz. Pulsada a un tercio, dedo a un cuarto: 440 Hz, dos octavas sobre el fundamental. Pulsada en el centro, la cuerda enmudece también con un dedo a un cuarto, pues el cuarto parcial tiene igualmente un nodo en el centro.",
+        "beside": "No hace falta acertar el nodo exactamente. Con el dedo a 8 mm del tercio, le quita la oscilación al tercer parcial tan despacio (al 37 % en 3,7 s) que este se apaga antes por sí solo (al 37 % en 0,67 s, según el supuesto anterior)."
+      },
+      "computed": {
+        "intro": "Cada parcial es por sí mismo un oscilador amortiguado. La página calcula los dieciséis primeros con fórmulas cerradas en el navegador.",
+        "mode": "La oscilación de un parcial: el amortiguamiento se compone del apagarse de la cuerda y, mientras está apoyado, del dedo. Es tan débil que la altura del sonido prácticamente no cambia.",
+        "sum": "La cuerda dibujada es la suma de los dieciséis parciales.",
+        "exact": "La fórmula sencilla del dedo vale solo mientras toca ligeramente. Comparada con la solución exacta de una cuerda con un amortiguador, aquí se desvía como mucho un 1,2 %, y la altura del sonido cambia menos de 3 cents.",
+        "left_out": "Fuera del modelo: la anchura y la blandura de la yema, la rigidez de la cuerda, el borde redondeado de la púa y todos los parciales por encima del decimosexto. Una yema real cubre más que un punto y, según Joe Wolfe (UNSW), los armónicos por encima del octavo, más o menos, ya no se pueden tocar con seguridad."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluckpoint": {
+          "middle": {
+            "title": "Pulsada y tocada en el centro",
+            "setting": "Pulsar en 1/2, dedo en 1/2, desde el principio.",
+            "reads": "Helmholtz: pulsada en el centro y tocada allí enseguida, la cuerda enmudece por completo.",
+            "why": "Comprueba que no queda nada. La página dice que, tras medio segundo, queda menos de una milmillonésima."
+          },
+          "third": {
+            "title": "Pulsada y tocada a un tercio",
+            "setting": "Pulsar en 1/3, dedo en 1/3, desde el principio.",
+            "reads": "Helmholtz: pulsada a un tercio y tocada allí enseguida, la cuerda calla; falta el tercer parcial.",
+            "why": "Comprueba el mismo silencio en otro lugar. Allí el dedo amortigua el fundamental algo menos que en el centro."
+          },
+          "twelfth": {
+            "title": "El tercer parcial solo",
+            "setting": "Pulsar en 1/4, dedo en 1/3.",
+            "reads": "Helmholtz: para oír el tercer parcial se golpea la cuerda en el nodo del cuarto y se toca en el suyo propio. Su altura resulta de la longitud, la tensión y la masa.",
+            "why": "Comprueba el sonido que queda bajo el dedo."
+          },
+          "quarter": {
+            "title": "Un cuarto da el cuarto",
+            "setting": "Pulsar en 1/3, dedo en 1/4.",
+            "reads": "Joe Wolfe (UNSW): un toque ligero a un cuarto de la longitud produce el cuarto armónico.",
+            "why": "Comprueba la regla de que 1/n de la longitud da el parcial n-ésimo."
+          },
+          "power": {
+            "title": "Lo que quita el dedo",
+            "setting": "Dedo en 1/3, el fundamental.",
+            "reads": "Un amortiguador frena con una fuerza proporcional a la velocidad. Aquí su resistencia es un quinto de la impedancia de onda de la cuerda.",
+            "why": "Comprueba el amortiguamiento con la potencia y la energía, no con la fórmula de la página.",
+            "step": "La potencia media de la fuerza de frenado, dividida por la energía del fundamental, da 66 por segundo. La oscilación cae la mitad de rápido que la energía: 33."
+          },
+          "passes": {
+            "title": "Ondas que pasan por el dedo",
+            "setting": "Dedo en 1/2, el fundamental.",
+            "reads": "Una onda llega al amortiguador. Una parte pasa, otra vuelve y el resto se pierde.",
+            "why": "Comprueba si el dedo es lo bastante ligero para la fórmula sencilla. El cálculo exacto da 44,15 por segundo; la página, 44,00.",
+            "step": "En cada paso queda del fundamental la fracción (2 − g)/(2 + g), 220 veces por segundo. Su logaritmo da el amortiguamiento."
+          }
+        }
+      },
+      "symbols": {
+        "pluckpoint_n": "número del parcial, 1 es el fundamental",
+        "pluckpoint_a": "amplitud del parcial n-ésimo tras la pulsación",
+        "pluckpoint_F": "tirón del parcial n-ésimo en el puente",
+        "pluckpoint_beta": "punto de pulsación, fracción de la longitud desde el puente",
+        "pluckpoint_phi": "lugar del dedo, fracción de la longitud desde el puente",
+        "pluckpoint_h": "cuánto se aparta la cuerda al pulsarla",
+        "pluckpoint_T": "tensión de la cuerda",
+        "pluckpoint_L": "longitud de la cuerda",
+        "pluckpoint_mu": "masa por metro",
+        "pluckpoint_gamma": "rapidez con que el dedo le quita la oscilación al parcial",
+        "pluckpoint_R": "resistencia del dedo: fuerza de frenado por velocidad",
+        "pluckpoint_g": "resistencia del dedo comparada con la impedancia de onda de la cuerda; 0,2 supuesto",
+        "pluckpoint_f1": "frecuencia del fundamental",
+        "pluckpoint_t": "tiempo desde la pulsación",
+        "pluckpoint_tau": "tiempo en que se apaga el fundamental sin dedo; 2 s supuesto",
+        "pluckpoint_tF": "cuánto de ese tiempo ha estado apoyado el dedo",
+        "pluckpoint_e": "denominador del punto de pulsación",
+        "pluckpoint_d": "denominador del lugar del dedo",
+        "pluckpoint_pq": "numeradores de las dos fracciones",
+        "pluckpoint_f": "frecuencia del sonido que queda",
+        "pluckpoint_q": "desplazamiento del parcial n-ésimo",
+        "pluckpoint_y": "desplazamiento de la cuerda",
+        "pluckpoint_x": "distancia al puente",
+        "pluckpoint_S": "parcial más fuerte tras medio segundo, comparado con el más fuerte al pulsar"
+      }
+    }
+  }
+}

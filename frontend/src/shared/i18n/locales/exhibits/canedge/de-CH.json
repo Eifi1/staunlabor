@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "canedge": {
+      "at": {
+        "trick": "Ein Partytrick: Jemand trinkt einen Teil aus der Dose, kippt sie auf die untere Kante, lässt los, und sie bleibt schräg stehen. Kein Kleber, kein Faden. Mit einer vollen Dose klappt es nicht, mit einer leeren auch nicht.",
+        "here": "Hier halten Sie die Dose schräg auf der Kante. Stellen Sie ein, wie viel Wasser darin ist, und lassen Sie los."
+      },
+      "view_edge": "Aufgeschnittene Dose, schräg auf dem Tisch, mit Wasser und Schwerpunkt",
+      "view_chart": "Lage des Schwerpunkts über der Wassermenge",
+      "view_trick": "Dieselbe Dose schräg gehalten: leer, zu einem Drittel voll und voll",
+      "strip": "Schwerpunkt über dem Tisch, farbig die Kante",
+      "play": {
+        "title": "Auf die Kante stellen",
+        "hint": "Wählen Sie eine Dose, füllen Sie Wasser ein und lassen Sie los. Steht sie, können Sie das Wasser weiter ändern, bis sie kippt.",
+        "can": "Dose",
+        "caption": "Der Punkt ist der gemeinsame Schwerpunkt von Dose und Wasser, gestrichelt das Lot auf den Tisch. Die Skala darunter ist vergrössert und gilt für die Dose auf der Kante; 0 ist der innere Fuss. Die Dose gilt als verschlossen. Wie sie umfällt, ist nur gezeichnet, nicht berechnet.",
+        "water": "Wasser in der Dose",
+        "water_hint": "Von leer bis zu der Menge, die auf der Dose steht.",
+        "shell": "Gewicht der leeren Dose",
+        "shell_hint": "Eine kleine Getränkedose aus Aluminium wiegt rund 14 g.",
+        "let_go": "Loslassen",
+        "hold": "Festhalten",
+        "lowest": "Steht ab",
+        "highest": "Steht bis",
+        "share": "So viel vom Inhalt geht",
+        "tilt": "Neigung auf der Kante",
+        "contact": "Abstand der zwei Füsse",
+        "brim": "Randvoll",
+        "status": {
+          "held_over": "Sie halten die Dose. Ihr Schwerpunkt liegt über der Kante, {{mm}} mm vor dem äusseren Fuss.",
+          "held_beside": "Sie halten die Dose. Ihr Schwerpunkt liegt neben der Kante, {{mm}} mm ausserhalb des äusseren Fusses.",
+          "stands": "Die Dose steht von selbst. Bis zum äusseren Fuss hat der Schwerpunkt noch {{mm}} mm.",
+          "never": "Die Dose kippt auf die Seite. So schwer, wie sie leer ist, steht sie mit keiner Wassermenge.",
+          "too_little": "Zu wenig Wasser: Der Schwerpunkt liegt {{mm}} mm neben der Kante, die Dose kippt auf die Seite.",
+          "too_much": "Zu viel Wasser: Der Schwerpunkt liegt {{mm}} mm neben der Kante, die Dose kippt auf die Seite."
+        }
+      },
+      "chart": {
+        "axis": "Wasser in ml",
+        "caption": "Wie viele Millimeter der Schwerpunkt vom inneren Fuss entfernt ist. Das farbige Band ist die Kante: Nur solange die Linie darin verläuft, steht die Dose."
+      },
+      "model": {
+        "answer": "Die Dose bleibt stehen, weil ihre Kante keine Linie ist, sondern eine schmale Stufe, und weil ein wenig Wasser den Schwerpunkt genau über diese Stufe bringt. Leer liegt er zu hoch, voll auch. Dazwischen liegt er tief genug.",
+        "step": "Unten hat die Dose einen schmalen Ring, auf dem sie sonst steht, und weiter aussen eine runde Schulter. Gekippt berührt sie den Tisch mit beiden: zwei Füsse, im Modell 8.5 mm auseinander, bei einer Neigung von 38.9°. Sie steht, solange der gemeinsame Schwerpunkt über der Strecke zwischen den Füssen liegt:",
+        "rule": "x ist die Lage des Schwerpunkts, gemessen auf dem Tisch vom inneren Fuss aus. Sie ist das gewichtete Mittel aus der Lage der Dose und der des Wassers. Wird x grösser als b, kippt die Dose auf die Seite.",
+        "water": "In einer schrägen Dose heisst hoch zugleich weit draussen. Der Schwerpunkt der leeren Dose sitzt auf halber Höhe und damit neben der Kante. Das erste Wasser sammelt sich unten, nahe bei den Füssen, und zieht ihn zurück. Kommt mehr dazu, steigt der Spiegel, das neue Wasser liegt immer höher und schiebt den Schwerpunkt wieder hinaus.",
+        "numbers": "Bei der Dose mit 330 ml liegt er leer 8.4 mm neben der Kante und voll 7.5 mm. Mit 26 bis 219 ml Wasser steht sie im Modell. Am nächsten beim inneren Fuss ist er bei rund 100 ml, knapp einem Drittel.",
+        "tall": "Hohe Dosen sind heikler. Die mit 500 ml steht nur mit 55 bis 204 ml, falls sie leer auch 14 g wiegt. Ab 34 g ginge es mit keiner Menge mehr.",
+        "chance": "Muss man genau zielen? Nein. Bei der Dose mit 330 ml sind es 59 % des Inhalts. Wer sie bei einer zufälligen Menge absetzt, jede gleich wahrscheinlich, hätte im Modell in 59 von 100 Fällen eine, die steht.",
+        "real": "Der Ingenieur Said Shakerin schrieb 2013, bei der Dose mit 12 Unzen, also 355 ml, gehe jede Menge zwischen etwa 40 und 210 ml. Das Modell gibt 31 bis 218 ml. Der Unterschied kann an der Hand liegen, denn an den Enden steht die Dose auch im Modell nur um Haaresbreite, oder daran, dass seine Dose einen etwas anderen Boden hatte. Vorführungen an zwei Universitäten nehmen rund 150 und 165 ml und raten, bei anderen Dosen etwas zu probieren.",
+        "forks": "Ein Schwerpunkt, der unter der Stütze hängt statt darüber:",
+        "crane": "Dieselbe Regel, viel grösser:"
+      },
+      "computed": {
+        "tilt_intro": "Ring und Schulter sind im Schnitt zwei Kreisbögen. Die Neigung folgt daraus, dass der Tisch beide von unten berührt:",
+        "tilt": "Der erste Teil ist die Richtung von einem Kreismittelpunkt zum andern, der zweite berücksichtigt, dass die Schulter viel runder ist als der Ring.",
+        "slices_intro": "Der Wasserspiegel bleibt waagrecht, auch in der schrägen Dose. Dazu wird sie quer zur Achse in 400 Scheiben geschnitten. In jeder steht das Wasser auf einer Seite einer geraden Linie:",
+        "slices": "Das ist die nasse Fläche einer Scheibe. Aus allen zusammen kommen Menge und Schwerpunkt des Wassers. Die Höhe des Spiegels wird so lange halbierend gesucht, bis die Menge stimmt.",
+        "assumed": "Die Abmessungen des Bodens stammen aus dem Patent eines Dosenherstellers für eine Dose mit 12 Unzen, Höhen und Hals aus Angaben von Herstellern und Händlern. Angenommen ist, dass alle drei Dosen denselben Boden haben, dass der Schwerpunkt der leeren Dose auf halber Höhe liegt und dass ein Milliliter ein Gramm wiegt.",
+        "left_out": "Nicht gerechnet: das Schwappen, der Schubs beim Loslassen, das Umfallen, Beulen und ein weicher Tisch. Auch Öffnung und Lasche fehlen. Sie rücken den Schwerpunkt etwas zur Seite; eine echte Dose rollt darum manchmal auf der Kante in eine bevorzugte Lage. Im Modell steht sie nach allen Seiten gleich."
+      },
+      "sweet": {
+        "trick": "Das Wasser ist hier kein Ballast, der einfach schwer macht. Es kommt darauf an, wo es liegt. Ein Drittel voll liegt fast alles tief und nahe bei den Füssen.",
+        "caption": "Dieselbe Dose mit 330 ml, gleich schräg gehalten. Das Lot zeigt, ob der Schwerpunkt über der Kante liegt.",
+        "try": "Und zum Ausprobieren braucht es kein Messglas: Der Bereich ist so breit, dass ein paar kräftige Schlucke genügen.",
+        "stands": "steht",
+        "falls": "fällt um"
+      },
+      "symbols": {
+        "x": "Lage des gemeinsamen Schwerpunkts, vom inneren Fuss aus",
+        "b": "Abstand der zwei Füsse",
+        "m": "Masse der leeren Dose",
+        "M": "Masse des Wassers",
+        "xD": "Lage des Schwerpunkts der leeren Dose, vom inneren Fuss aus",
+        "xW": "Lage des Schwerpunkts des Wassers, vom inneren Fuss aus",
+        "beta": "Neigung der Dose auf der Kante",
+        "a": "wie weit der Kreismittelpunkt der Schulter ausserhalb von dem des Rings liegt",
+        "u": "wie weit er darüber liegt",
+        "R": "Radius der Schulter",
+        "rho": "Radius der Rundung am Ring",
+        "A": "nasse Fläche einer Scheibe",
+        "r": "Radius der Scheibe",
+        "q": "Abstand der Wasserlinie von der Achse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "canedge": {
+          "contact": {
+            "title": "Zwei Füsse",
+            "setting": "Dose mit 355 ml, auf der Kante.",
+            "reads": "Die Quelle nennt etwa 1 cm.",
+            "why": "Prüft, wie breit die Kante ist. Das Modell gibt 8.5 mm."
+          },
+          "lowest": {
+            "title": "Gerade genug Wasser",
+            "setting": "Dose mit 355 ml, 40 ml Wasser.",
+            "reads": "Die Quelle nennt etwa 40 ml als kleinste Menge.",
+            "why": "Prüft das untere Ende. Das Modell gibt 31 ml, dort liegt der Schwerpunkt genau am Rand. Dass die Quelle mehr nennt, kann an der Hand liegen oder an einem etwas anderen Boden der Dose."
+          },
+          "highest": {
+            "title": "Gerade noch nicht zu viel",
+            "setting": "Dose mit 355 ml, 210 ml Wasser.",
+            "reads": "Die Quelle nennt etwa 210 ml als grösste Menge.",
+            "why": "Prüft das obere Ende. Das Modell gibt 218 ml, auch hier genau am Rand."
+          },
+          "tilt": {
+            "title": "Wie schräg",
+            "setting": "Boden nach dem Patent.",
+            "reads": "Von Hand ausgerechnet: 38.9°.",
+            "why": "Prüft die Formel für die Neigung.",
+            "step": "Das Patent nennt Lage und Radius beider Rundungen. Gesucht wird durch Halbieren die Neigung, bei der ihre tiefsten Punkte gleich hoch liegen."
+          },
+          "empty": {
+            "title": "Die leere Dose",
+            "setting": "Dose mit 330 ml, kein Wasser.",
+            "reads": "Von Hand ausgerechnet: 16.9 mm vom inneren Fuss, der äussere ist bei 8.5 mm.",
+            "why": "Prüft, warum die leere Dose fällt.",
+            "step": "Der Schwerpunkt liegt auf halber Höhe der 115.2 mm. Mit der Neigung aus dem Patent wird er auf den Tisch gelotet."
+          },
+          "brim": {
+            "title": "Was hineingeht",
+            "setting": "Dose mit 355 ml, bis zum Rand gefüllt.",
+            "reads": "Von Hand ausgerechnet: 384.6 ml.",
+            "why": "Prüft die Form der Dose. Das Modell gibt 386.7 ml; in Wahrheit ist der Hals geschwungen.",
+            "step": "Zu den 355 ml kommt der leere Raum darüber, nach dem Datenblatt 0.46 Zoll hoch, gerechnet als Kegelstumpf im Hals."
+          }
+        }
+      },
+      "symbols": {
+        "canedge_b": "Abstand der zwei Füsse",
+        "canedge_m": "Masse der leeren Dose",
+        "canedge_M": "Masse des Wassers",
+        "canedge_xD": "Lage des Schwerpunkts der leeren Dose, vom inneren Fuss aus",
+        "canedge_xW": "Lage des Schwerpunkts des Wassers, vom inneren Fuss aus",
+        "canedge_beta": "Neigung der Dose auf der Kante",
+        "canedge_a": "wie weit der Kreismittelpunkt der Schulter ausserhalb von dem des Rings liegt",
+        "canedge_u": "wie weit er darüber liegt",
+        "canedge_R": "Radius der Schulter",
+        "canedge_rho": "Radius der Rundung am Ring",
+        "canedge_H": "Höhe der Dose",
+        "canedge_rS": "Radius des Rings, auf dem sie aufrecht steht",
+        "canedge_V": "Inhalt bis zum Rand",
+        "canedge_h": "Höhe des leeren Raums",
+        "canedge_r12": "Radius des Halses oben und unten am leeren Raum"
+      }
+    }
+  }
+}

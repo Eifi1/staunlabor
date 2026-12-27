@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wavepower": {
+      "at": {
+        "sea": "Une bouée ronde, large de 10 m, flotte au large. Chaque vague la soulève et l’abaisse. Un câble la relie à un générateur au fond de la mer : quand la bouée bouge, le générateur la freine et en tire de l’électricité.",
+        "you": "Vous choisissez la vague, le tirant d’eau de la bouée et la force du freinage. Comparez ce qu’apporte un mètre de vague et ce qu’en prend la bouée. Mettez ensuite la bouée en mesure avec la vague."
+      },
+      "view_scene": "Une bouée dans une vague, vue de côté, reliée par un câble au générateur au fond de la mer ; au-dessus, la puissance qu’apporte un mètre de crête et la puissance dans le générateur",
+      "view_trace": "La hauteur de l’eau et celle de la bouée pendant deux vagues",
+      "view_capture": "La largeur de crête que la bouée peut vider au plus, selon la période de la vague : pour deux tirants d’eau, et la limite",
+      "scene": {
+        "deep": "{{m}} m sous l’eau",
+        "generator": "Générateur",
+        "crest": "Un mètre de vague",
+        "taken": "Dans le générateur",
+        "kw": "{{kw}} kW"
+      },
+      "chart": {
+        "axis_time": "secondes",
+        "axis_period": "période de la vague en secondes",
+        "wave": "Eau",
+        "buoy": "Bouée",
+        "limit": "limite",
+        "deep": "cale {{m}} m",
+        "trace_caption": "La hauteur de l’eau sans la bouée et celle de la bouée. En mesure, la bouée suit la vague avec un quart de période de retard et oscille plus qu’elle.",
+        "capture_caption": "Combien de mètres de crête la bouée vide avec le meilleur frein, pour des vagues de 1,5 m. Chaque tirant d’eau a sa période. En tirets : la largeur de la bouée, 10 m."
+      },
+      "play": {
+        "title": "Mettre la bouée en mesure",
+        "hint": "Commencez par « En mesure ». Cherchez ensuite le meilleur frein, puis changez la hauteur de la vague.",
+        "caption": "Longueur et profondeur à la même échelle, la montée et la descente deux fois plus grandes. La vague est dessinée comme elle irait sans la bouée. Si le réglage demande plus de 3 m de course, la bouée touche ses butées en haut et en bas. Pour les longues vagues, le fond de la mer est dessiné trop près.",
+        "height": "Hauteur de la vague",
+        "height_hint": "Du creux à la crête. Deux fois plus haute, elle apporte quatre fois plus.",
+        "period": "Période de la vague",
+        "period_hint": "Le temps d’une crête à la suivante. Les périodes plus longues vont avec des vagues plus longues.",
+        "draft": "Tirant d’eau de la bouée",
+        "draft_hint": "Jusqu’où la bouée descend dans l’eau. Plus elle descend, plus elle est lourde et plus elle oscille lentement d’elle-même.",
+        "brake": "Frein du générateur",
+        "brake_hint": "La force en kilonewtons à un mètre par seconde. Trop faible, il rapporte peu ; trop fort, il retient la bouée.",
+        "tune": "En mesure",
+        "best": "Meilleur frein",
+        "flux": "Un mètre de crête apporte",
+        "power": "Le générateur prend",
+        "capture": "Autant qu’une crête de",
+        "capture_note": "limite : {{most}} m",
+        "own": "Période de la bouée seule",
+        "own_note": "vague : {{period}} s",
+        "swing": "Oscillation de la bouée",
+        "swing_note": "course : {{most}} m vers le haut et le bas",
+        "late": "Retard de la bouée",
+        "late_note": "en périodes ; 0,25 est en mesure",
+        "status": {
+          "stops": "Ici, la bouée devrait osciller de {{swing}} m, mais elle n’a que 3 m de course. Freinez davantage.",
+          "step": "En mesure : la bouée prend autant que ce qu’apportent {{wide}} m de crête.",
+          "quick": "Trop vive : seule, la bouée oscille en {{own}} s, la vague met {{period}} s. Elle prend autant que ce qu’apportent {{wide}} m de crête.",
+          "slow": "Trop lente : seule, la bouée oscille en {{own}} s, la vague ne met que {{period}} s. Elle prend autant que ce qu’apportent {{wide}} m de crête."
+        }
+      },
+      "model": {
+        "flux_intro": "Une vague porte de l’énergie : de l’eau soulevée au-dessus du repos et de l’eau en mouvement. Cette énergie voyage avec la vague. On cherche combien il en arrive chaque seconde sur un mètre de crête.",
+        "flux": "La hauteur compte au carré : deux fois plus haute, quatre fois plus. La période compte une fois, car les vagues plus longues portent leur énergie plus vite. La formule vaut pour une vague régulière en eau profonde.",
+        "flux_numbers": "La vague du début, haute de 1,5 m avec une période de 8 s, apporte 17,7 kW à chaque mètre. Avec 3 m de hauteur, ce sont 71 kW.",
+        "sea": "En mer, beaucoup de vagues se mêlent. On donne alors la hauteur « significative », et une telle mer apporte la moitié d’une vague régulière de cette hauteur. Wikipédia donne 36 kW par mètre pour 3 m et 8 s, et environ 1,7 MW pour les plus grandes tempêtes, avec 15 m et 15 s.",
+        "own_intro": "Enfoncez une bouée qui flotte et lâchez-la : elle monte et descend. La poussée de l’eau la ramène, sa masse l’emporte plus loin. Elle a donc une période à elle.",
+        "own": "Seul compte jusqu’où descend la bouée, plus un morceau pour l’eau qui oscille avec elle par-dessous. Pour cette bouée large de 10 m, c’est 2,1 m.",
+        "own_numbers": "Avec 5 m de tirant d’eau, elle oscille en 5,4 s, trop vite pour une vague de 8 s. Avec 13,8 m, il lui faut 8,0 s. Mais elle déplace alors 1111 t d’eau au lieu de 403 t, et pèse autant.",
+        "limit_intro": "Ce qui monte et descend fait lui-même des vagues, et dans toutes les directions. Cela coûte de la puissance. Une bouée étroite ne peut donc pas tirer de la vague autant qu’elle veut.",
+        "limit": "En montant et descendant simplement, on n’obtient pas plus que cette bande de crête. La largeur de la bouée n’y figure pas, seulement la longueur de la vague.",
+        "limit_numbers": "À 8 s, la vague est longue de 100 m et la limite est de 15,9 m. Une bouée large de 10 m peut donc prendre plus que ce qui vient droit sur elle."
+      },
+      "computed": {
+        "motion_intro": "La bouée est un oscillateur amorti que la vague entraîne.",
+        "motion": "À gauche, l’inertie, le freinage et la poussée de l’eau ; à droite, la force de la vague. La bouée est freinée deux fois : par le générateur et par les vagues qu’elle fait elle-même.",
+        "push_intro": "La pression de la vague sur le fond de la bouée faiblit avec la profondeur. Ce que coûtent ses propres vagues découle de cette seule force, selon Falnes et Kurniawan.",
+        "push": "La bouée plus profonde en sent donc moins : avec 5 m de tirant d’eau, la vague du début pousse avec 433 kN au plus ; avec 13,8 m, avec 249 kN seulement.",
+        "power_intro": "On en déduit ce que le générateur prend en moyenne.",
+        "power": "X est ce que l’inertie et la poussée de l’eau laissent l’une de l’autre. En mesure, elles s’annulent, et X est nul.",
+        "best": "Le meilleur frein est aussi fort que tout le reste de ce qui retient la bouée. Si la course n’y suffit pas, il freine juste assez pour que la bouée aille à 3 m.",
+        "chosen": "Nous avons choisi la largeur de 10 m et la course de 3 m vers le haut et le bas. L’eau qui oscille avec la bouée est celle sous un corps tout à fait plat, d’après Kuchly et ses coauteurs. Comme la bouée a un fond plat, nous gardons cette valeur pour tout tirant d’eau. Avec la forme de la source pour un corps aussi profond, la bouée de 13,8 m de tirant d’eau oscillerait en 7,8 s au lieu de 8,0 s.",
+        "left_out": "Laissés de côté : beaucoup de vagues mêlées, les vagues raides et déferlantes, le frottement et les tourbillons, les pertes du générateur. Manque aussi le fait que la vague entraîne l’eau autour du fond de la bouée ; cela affaiblirait la force d’environ 13 %, en mesure et à 8 s. À 6 s, la vague n’a que 56 m de long et la bouée n’est plus étroite à côté d’elle : là, les chiffres sont les plus grossiers. Un câble ne peut que tirer ; on calcule comme s’il restait toujours tendu et freinait dans les deux sens. Et le fond n’agit pas ici sur la vague : cela vaut s’il est à plus d’une demi-longueur d’onde, donc, à 12 s, à plus de 112 m."
+      },
+      "sweet": {
+        "answer": "Il y en a beaucoup : avec la vague du début, 17,7 kW arrivent sur chaque mètre, sans relâche. La bouée de 5 m de tirant d’eau en prend 27 kW dans le modèle, autant que ce qu’apportent 1,5 m de crête.",
+        "step": "Mise en mesure, la même bouée avec le même frein prend 190 kW, environ sept fois plus, bien que la vague la pousse moins. Elle oscille de 2,5 m, la vague elle-même de 0,75 m seulement. Tout tient au moment : la bouée monte le plus vite quand la vague la soulève le plus fort. Elle a alors un quart de période de retard.",
+        "waves": "Comment une bouée prend-elle plus que ce qui vient sur elle ? Elle fait ses propres vagues, et derrière elle celles-ci effacent une partie de celles qui arrivent. Ce qui manque là-bas est dans la bouée. À la limite, elle rend dans ses propres vagues autant que ce que prend le générateur.",
+        "way": "Avec le meilleur frein, ce sont 217 kW, ou 12,3 m de crête. Pour atteindre la limite, la course manque. Avec des vagues de 0,5 m, elle suffit, et ce sont 15,9 m. Avec des vagues de 3 m, ce ne sont plus que 7,2 m, mais plus de puissance en tout.",
+        "real": "La période de la mer change, et personne ne construit chaque fois une autre bouée. On peut plutôt piloter le mouvement. Selon Wikipédia, la bouée de CorPower a un « ressort négatif » et règle son retard sur la vague. Cette page ne le calcule pas.",
+        "swell": "Pourquoi les longues vagues d’une tempête arrivent les premières :",
+        "wind": "Le vent non plus ne donne pas tout :"
+      },
+      "symbols": {
+        "J": "puissance par mètre de crête",
+        "rho": "masse volumique de l’eau de mer",
+        "g": "accélération de la pesanteur",
+        "H": "hauteur de la vague du creux à la crête",
+        "T": "période de la vague",
+        "T0": "période de la bouée seule",
+        "d": "tirant d’eau de la bouée",
+        "dw": "supplément pour l’eau qui oscille avec elle",
+        "wmax": "bande de crête la plus large que la bouée peut vider",
+        "lambda": "longueur de la vague",
+        "z": "hauteur de la bouée au-dessus du repos ; un point : vitesse, deux : accélération",
+        "M": "masse de la bouée et de l’eau qui oscille avec elle",
+        "R": "freinage par ses propres vagues",
+        "B": "freinage par le générateur",
+        "stiff": "poussée de l’eau par mètre, avec la section S",
+        "F": "force maximale de la vague",
+        "omega": "pulsation de la vague, 2π divisé par la période",
+        "S": "section de la bouée",
+        "k": "nombre d’onde, 2π divisé par la longueur de la vague",
+        "P": "puissance moyenne dans le générateur",
+        "X": "ce qui reste de l’inertie et de la poussée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wavepower": {
+          "flux": {
+            "title": "Un mètre de vague : 17,7 kW",
+            "setting": "Vague haute de 1,5 m, période de 8 s.",
+            "reads": "Khedkar et ses coauteurs donnent la formule de la puissance par mètre en eau profonde.",
+            "why": "Vérifie la réponse à la question de cette page."
+          },
+          "sea": {
+            "title": "Une mer de 3 m : 36 kW",
+            "setting": "Vague régulière haute de 2,12 m, période de 8 s.",
+            "reads": "Wikipédia calcule 36 kW par mètre pour 3 m de hauteur significative et 8 s. Selon Gambarini et ses coauteurs, une vague régulière en porte autant si elle est √2 fois moins haute.",
+            "why": "Vérifie la puissance sur une mer formée. Wikipédia arrondit le facteur 0,49 à 0,5 ; on admet donc 2,5 %."
+          },
+          "length": {
+            "title": "La longueur de la vague : 99,9 m",
+            "setting": "Période de 8 s, eau profonde.",
+            "reads": "Khedkar et ses coauteurs donnent la longueur en eau profonde.",
+            "why": "Vérifie la longueur dont découle la limite de la bouée."
+          },
+          "own": {
+            "title": "La période de la bouée : 8,0 s",
+            "setting": "Bouée large de 10 m, tirant d’eau de 13,8 m.",
+            "reads": "Kuchly et ses coauteurs calculent l’eau qui oscille avec un cylindre flottant, puis sa période.",
+            "why": "Vérifie quand la bouée est en mesure.",
+            "step": "On prend leur formule pour un corps très plat. L’eau qui oscille agit alors comme si la bouée descendait 4a/(3π) plus bas, ici 2,1 m. « Très plat » n’est pas tout à fait plat ; on admet donc un écart de 0,01 %. Mais la bouée descend à presque trois fois son rayon. Pour un corps aussi profond, la source elle-même donne 7,8 s. La page prend le corps plat parce que le fond de la bouée est plat."
+          },
+          "widest": {
+            "title": "La bande la plus large : 15,9 m",
+            "setting": "Vague haute de 0,5 m, période de 8 s, tirant d’eau de 13,8 m, meilleur frein.",
+            "reads": "Stansell et Pizer : la limite d’une bouée étroite qui monte et descend est la longueur de la vague divisée par 2π.",
+            "why": "Vérifie que la bouée en mesure atteint la limite. Le tirant d’eau est arrondi à 10 cm ; on admet donc 0,1 %."
+          },
+          "short": {
+            "title": "Quand la course manque : 12,3 m",
+            "setting": "Vague haute de 1,5 m, période de 8 s, tirant d’eau de 13,8 m, meilleur frein.",
+            "reads": "Stansell et Pizer donnent ce qui reste avec un volume limité ; Falnes et Kurniawan affaiblissent la pression de la vague avec la profondeur.",
+            "why": "Vérifie la bouée au bout de ses 3 m de course.",
+            "step": "Le volume est la section fois 3 m, réduit du même facteur que la pression de la vague au fond de la bouée, 0,42. Le tirant d’eau est arrondi ; on admet donc un écart de 0,1 %."
+          }
+        }
+      },
+      "symbols": {
+        "wavepower_J": "puissance par mètre de crête",
+        "wavepower_rho": "masse volumique de l’eau de mer",
+        "wavepower_g": "accélération de la pesanteur",
+        "wavepower_H": "hauteur de la vague régulière",
+        "wavepower_T": "période de la vague",
+        "wavepower_lambda": "longueur de la vague",
+        "wavepower_d": "tirant d’eau de la bouée",
+        "wavepower_a": "rayon de la bouée",
+        "wavepower_w": "bande de crête qui apporte autant que ce que prend la bouée",
+        "wavepower_J_kw": "puissance par mètre de crête, en kilowatts",
+        "wavepower_Hs": "hauteur significative de la mer",
+        "wavepower_T0": "période de la bouée seule",
+        "wavepower_dw": "supplément pour l’eau qui oscille avec elle",
+        "wavepower_wmax": "bande de crête la plus large",
+        "wavepower_k": "nombre d’onde",
+        "wavepower_V": "volume efficace",
+        "wavepower_s": "course de la bouée depuis le repos"
+      }
+    }
+  }
+}

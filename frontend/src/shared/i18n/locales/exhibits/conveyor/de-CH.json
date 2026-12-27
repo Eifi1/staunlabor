@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "conveyor": {
+      "at": {
+        "belt": "Ein Förderband läuft mit festem Tempo. Jemand stellt einen Koffer darauf, ohne Schwung. Das Band rutscht unter ihm durch und zieht ihn mit, bis er gleich schnell ist.",
+        "you": "Sie wählen, wie griffig das Band ist, wie schnell es läuft und wie schwer der Koffer ist. Und Sie können statt eines Bandes mehrere hintereinander aufstellen, jedes eine Stufe schneller als das vorige. Achten Sie auf die beiden Balken: was der Motor leistet und was daraus wird."
+      },
+      "view_scene": "Ein Koffer auf einem laufenden Förderband von der Seite, darunter die Arbeit des Motors und was daraus wird",
+      "view_speeds": "Tempo von Band und Koffer über der Zeit des Rutschens",
+      "view_belts": "Arbeit des Motors mit einem bis fünf Bändern, geteilt in Bewegung und Wärme",
+      "scene": {
+        "case": "Koffer: {{speed}} m/s",
+        "motor": "Arbeit des Motors: {{joules}} J",
+        "motion": "Bewegung: {{joules}} J",
+        "heat": "Wärme: {{joules}} J"
+      },
+      "play": {
+        "title": "Koffer aufs Band stellen",
+        "hint": "Das Bild zeigt den Augenblick, in dem der Koffer das volle Tempo hat. Der Startknopf zeigt alles von vorn, halb so schnell wie in Wirklichkeit.",
+        "caption": "Der farbige Streifen auf dem Band ist das Stück, das am Koffer gerieben hat; er läuft mit dem Band davon und verschwindet an dessen Ende. Unter jedem Band steht sein Tempo in m/s. Gezählt wird nur die Arbeit, die der Koffer kostet.",
+        "at": "Zeit seit dem Aufsetzen",
+        "at_hint": "Einen Augenblick auswählen, vom Aufsetzen bis zum Ende des letzten Bandes.",
+        "friction": "Reibungszahl",
+        "friction_hint": "Das Verhältnis der Reibung zum Gewicht. Gleitet Holz auf Holz, sind es etwa 0.3, bei Gummi auf trockenem Beton etwa 0.7.",
+        "belts": "Zahl der Bänder",
+        "belts_hint": "Hintereinander, jedes um die gleiche Stufe schneller. Das letzte hat das volle Tempo.",
+        "speed": "Tempo am Ende",
+        "speed_hint": "So schnell läuft das letzte Band, und so schnell wird der Koffer.",
+        "mass": "Masse des Koffers",
+        "mass_hint": "20 kg sind ein voller Koffer, 300 kg die Kiste aus einem der Beispiele.",
+        "status": {
+          "slides": "Der Koffer rutscht: Er macht {{speed}} m/s, das Band {{runs}} m/s.",
+          "slides_on": "Band {{belt}} von {{belts}}: Der Koffer rutscht, er macht {{speed}} m/s, das Band {{runs}} m/s.",
+          "rides": "Band {{belt}} von {{belts}}: Der Koffer fährt mit {{runs}} m/s mit, ohne zu rutschen.",
+          "half": "Der Koffer hat das volle Tempo. Der Motor hat {{motor}} J geleistet, die Hälfte davon, {{heat}} J, ist Wärme geworden.",
+          "less": "Der Koffer hat das volle Tempo. Der Motor hat {{motor}} J geleistet, {{heat}} J davon sind Wärme geworden: {{share}} % statt der Hälfte."
+        },
+        "tiles": "Zahlen dazu",
+        "lost_tile": "Wird zu Wärme",
+        "lost_note": "der Arbeit des Motors",
+        "time_tile": "Dauer des Rutschens",
+        "case_tile": "Weg des Koffers",
+        "belt_tile": "Weg des Bandes",
+        "rub_tile": "Geriebenes Stück Band",
+        "all_note": "solange er rutscht, alle Bänder zusammen",
+        "force_tile": "Kraft der Reibung"
+      },
+      "speeds": {
+        "speed": "Tempo (m/s)",
+        "time": "Zeit des Rutschens (s)",
+        "motion": "Bewegung",
+        "heat": "Wärme",
+        "caption": "Oben das Tempo der Bänder, darunter als schräge Linie das des Koffers. Eine Fläche ist hier ein Weg, und mal die Kraft der Reibung eine Energie. Unter der schrägen Linie liegt die Bewegung des Koffers, dazwischen die Wärme. Die gestrichelte Linie ist der Augenblick im Bild oben."
+      },
+      "belts": {
+        "count": "Zahl der Bänder",
+        "caption": "Der Koffer vom Anfang der Seite. Unten in jedem Balken seine Bewegung, immer gleich viel, darauf die Wärme. Darüber steht, welcher Teil der Arbeit zu Wärme wird."
+      },
+      "model": {
+        "slide_intro": "Solange der Koffer langsamer ist als das Band, gleitet er. Die Reibung zieht ihn dann nach vorn, und zwar gleich stark, ob er noch steht oder schon fast mitkommt.",
+        "slide": "Oben die Kraft der Reibung: Reibungszahl mal Gewicht. Unten die Zeit, bis der Koffer das Tempo des Bandes hat. Seine Masse fällt heraus: Ein schwerer Koffer wird stärker gezogen und ist träger. Am Anfang der Seite sind es 59 N und 0.68 s.",
+        "ways_intro": "In dieser Zeit legen Koffer und Band verschieden lange Wege zurück.",
+        "ways": "Der Koffer wird gleichmässig schneller und ist im Mittel halb so schnell wie das Band. Er kommt 0.68 m weit, das Band 1.36 m. Der Unterschied, noch einmal 0.68 m, ist das Stück Band, das an ihm reibt.",
+        "energy_intro": "Auf Band und Koffer wirkt die gleiche Kraft, nur in entgegengesetzter Richtung. Arbeit ist Kraft mal Weg, und der Weg des Bandes ist doppelt so lang.",
+        "energy": "Oben die Arbeit des Motors, in der Mitte die Energie, die der Koffer in seiner Bewegung mitnimmt, unten der Rest: die Wärme. Reibungszahl und Zeit kommen nicht mehr vor. Für 20 kg und 2 m/s sind es 80 J, 40 J und 40 J.",
+        "belt_view": "Fährt man in Gedanken mit dem Band mit, sieht es anders aus: Der Koffer kommt mit 2 m/s daher und rutscht, bis er liegen bleibt. Seine ganze Bewegung, 40 J, wird zu Wärme, ob er lange rutscht oder kurz.",
+        "to_brakes": "Von dort aus gesehen ist es ein Bremsweg:",
+        "sand": "Fällt statt des Koffers Sand senkrecht auf das Band, muss jede Schaufel neu auf Tempo gebracht werden. 10 kg in jeder Sekunde kosten bei 2 m/s 40 W, und 20 W davon werden Wärme.",
+        "left_out": "Weggelassen sind der Aufprall beim Aufsetzen, das Biegen des Bandes, die Rollen, die Verluste im Motor und jede Steigung; ein wirkliches Förderband braucht mehr. Auf das nächste Band wechselt der Koffer hier mit seiner Mitte, auf einen Schlag. Und das Band hält sein Tempo: Würde ein leichtes Band unter dem Koffer langsamer, ginge die Rechnung anders aus."
+      },
+      "computed": {
+        "intro": "Dass es die Hälfte ist, hängt nicht einmal daran, dass die Reibung gleichmässig zieht. Sie darf rucken oder nachlassen: Solange das Band sein Tempo hält, gilt für die Arbeit des Motors immer dasselbe.",
+        "any": "Arbeit ist Kraft mal Tempo, über die Zeit zusammengezählt. Das feste Tempo des Bandes lässt sich herausnehmen. Übrig bleibt die Kraft über die Zeit, und das ist der Impuls, den der Koffer bekommt. Das Ergebnis, m·v², ist doppelt so viel wie die Energie seiner Bewegung.",
+        "solved": "Alle Zahlen der Seite folgen aus Formeln, ohne Zeitschritte. Mehrere Bänder laufen jeweils um die gleiche Stufe schneller. Auf jedem rutscht der Koffer gleich lange und fährt danach mindestens 0.8 m mit."
+      },
+      "sweet": {
+        "why": "Solange der Koffer rutscht, zieht ihn das Band mit der gleichen Kraft, mit der er das Band bremst. Aber die Wege sind verschieden: Der Koffer beginnt bei null, ist im Mittel halb so schnell wie das Band und kommt darum nur halb so weit. Gleiche Kraft, doppelter Weg: Der Motor leistet doppelt so viel, wie der Koffer mitnimmt. Der Rest wird dort zu Wärme, wo die beiden aneinander reiben.",
+        "friction": "Ein griffigeres Band ändert daran nichts. Bei dreifacher Reibung ist der Koffer in einem Drittel der Zeit auf Tempo und rutscht nur ein Drittel so weit, aber mit dreifacher Kraft. Kraft mal Weg bleibt gleich.",
+        "steps": "Was hilft, sind Stufen. Kommt der Koffer schon mit halbem Tempo auf das schnelle Band, reibt dort nur noch der Unterschied, und der zählt im Quadrat. Aus 40 J Wärme werden mit zwei Bändern 20 J, mit fünf 8 J. Der Koffer braucht dabei gleich lange und kommt gleich weit voran wie auf einem Band. Aber er rutscht auf den Bändern weniger weit: mit zwei halb so weit, mit fünf ein Fünftel.",
+        "share": "Oben die Wärme von N Bändern: N Stufen, jede nur ein N-tel so hoch. Unten ihr Anteil an der Arbeit des Motors: die Hälfte bei einem Band, ein Drittel bei zweien, ein Sechstel bei fünf.",
+        "luggage": "Solche Stufen gibt es auch in Patentschriften für Flughäfen: Dort wird das Gepäck zum Beispiel über sechs Bänder von 0.5 auf 7.6 m/s gebracht. Die Stufen sind dort nicht gleich gross, sondern werden nach oben hin höher."
+      },
+      "symbols": {
+        "F": "Kraft der Reibung zwischen Band und Koffer",
+        "mu": "Reibungszahl beim Gleiten",
+        "m": "Masse des Koffers",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "t": "Zeit, die der Koffer rutscht",
+        "v": "Tempo des Bandes",
+        "sK": "Weg des Koffers, solange er rutscht",
+        "sB": "Weg des Bandes in dieser Zeit",
+        "W": "Arbeit des Motors",
+        "E": "Energie der Bewegung des Koffers am Ende",
+        "Q": "Wärme",
+        "F_any": "Kraft der Reibung, die sich jetzt ändern darf",
+        "time": "Zeit",
+        "N": "Zahl der Bänder",
+        "v_last": "Tempo des letzten Bandes"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "conveyor_m": "Masse des Koffers",
+        "conveyor_v": "Tempo des Bandes",
+        "conveyor_mu": "Reibungszahl beim Gleiten",
+        "conveyor_g": "Fallbeschleunigung, 9.81 m/s²",
+        "conveyor_W": "Arbeit des Motors",
+        "conveyor_Q": "Wärme",
+        "conveyor_t": "Zeit, die der Koffer rutscht",
+        "conveyor_sB": "Weg des Bandes in dieser Zeit",
+        "conveyor_sK": "Weg des Koffers, solange er rutscht",
+        "conveyor_N": "Zahl der Bänder",
+        "conveyor_ds": "Stück Band, das am Koffer reibt"
+      },
+      "cases": {
+        "conveyor": {
+          "crate": {
+            "title": "Die Kiste von 300 kg",
+            "setting": "Masse 300 kg, Tempo 1.2 m/s, Reibungszahl 0.4, ein Band.",
+            "reads": "In einer viel besprochenen Aufgabe fällt eine Kiste von 300 kg auf ein Band mit 1.2 m/s. Der Fragende hatte 216 J ausgerechnet, die Lösung sagt 432 J.",
+            "why": "Prüft die Arbeit des Motors: das Doppelte der Bewegungsenergie. Die Reibungszahl der Aufgabe spielt keine Rolle, sie wird nicht gebraucht."
+          },
+          "heat": {
+            "title": "40 J Wärme",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Die Wärme ist genau ½·m·v², so viel wie die Bewegungsenergie des Koffers.",
+            "why": "Prüft die andere Hälfte: was beim Rutschen zu Wärme wird."
+          },
+          "time": {
+            "title": "0.44 s auf griffigem Band",
+            "setting": "Tempo 3 m/s, Reibungszahl 0.7, sonst wie am Anfang.",
+            "reads": "Die Zeit bis zum Tempo des Bandes ist v durch μ·g. Für Gummi auf trockenem Beton steht in der Tabelle 0.7.",
+            "why": "Prüft, wie lange der Koffer rutscht."
+          },
+          "rub": {
+            "title": "Das geriebene Stück Band",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Der Unterschied der beiden Wege ist v² durch 2·μ·g.",
+            "why": "Prüft, wie lang der farbige Streifen auf dem Band wird: 0.68 m."
+          },
+          "twice": {
+            "title": "Doppelt so weit",
+            "setting": "Reibungszahl 0.1, sonst wie am Anfang.",
+            "reads": "Der Koffer ist im Mittel halb so schnell wie das Band, also legt das Band den doppelten Weg zurück.",
+            "why": "Prüft den Grund für die Hälfte auf glattem Band: 2.04 m für den Koffer, 4.08 m für das Band."
+          },
+          "steps": {
+            "title": "Vier Bänder",
+            "setting": "Vier Bänder, sonst wie am Anfang.",
+            "reads": "Eine Patentschrift beschreibt Gepäckbänder in Stufen, jedes schneller als das vorige. Die Wärme an einem Band ist ½·m mal das Quadrat des Unterschieds.",
+            "why": "Prüft, was Stufen sparen: 10 J statt 40 J.",
+            "step": "Jedes Band ist 0.5 m/s schneller als der Koffer, der darauf kommt. Das gibt je ½·20 kg·(0.5 m/s)², also 2.5 J, und bei vier Bändern 10 J."
+          }
+        }
+      }
+    }
+  }
+}

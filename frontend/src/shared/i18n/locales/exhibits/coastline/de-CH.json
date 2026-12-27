@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "coastline": {
+      "view_walk": "Links die Küste und die Schritte des Zirkels rundherum, rechts die gemessene Länge für jede Schrittweite, beide Achsen logarithmisch",
+      "view_trick": "Eine Seite der Schneeflocke dreimal, gemessen mit einem Schritt, mit 4 und mit 16 Schritten",
+      "scene": {
+        "length": "Gemessene Länge in km",
+        "stride": "Schrittweite in km"
+      },
+      "trick": {
+        "sum": "{{n}} × {{km}} = {{total}} km",
+        "caption": "Dreimal dieselbe Seite. Jeder Schritt ist ein Drittel so lang wie links davon, aber es braucht viermal so viele."
+      },
+      "at": {
+        "map": "Eine Karte von Grossbritannien und ein Zirkel mit zwei Spitzen. Man stellt ihn auf eine feste Weite, setzt ihn an die Küste und lässt ihn von Spitze zu Spitze rundherum gehen. Schritte zählen, mal Schrittweite: So lang ist die Küste.",
+        "try": "Dann stellt man den Zirkel enger und geht noch einmal. Kommt dasselbe heraus?"
+      },
+      "play": {
+        "title": "Mit dem Zirkel um die Insel",
+        "hint": "Stellen Sie den Zirkel immer enger, und schauen Sie auf die Länge. Machen Sie dasselbe dann mit dem Kreis.",
+        "caption": "Farbig sind die Schritte des Zirkels. Rechts steht jeder Punkt für einen ganzen Rundgang, der Ring für Ihren. Die gestrichelte Linie ist die Gerade durch alle Punkte.",
+        "walk": "Rundgang starten",
+        "halve": "Halber Schritt",
+        "shape": "Was wird gemessen",
+        "shapes": {
+          "britain": "Grossbritannien",
+          "west": "Nur die Westküste",
+          "snowflake": "Schneeflocke",
+          "circle": "Kreis"
+        },
+        "ruler": "Schrittweite",
+        "ruler_hint": "So weit stehen die beiden Spitzen des Zirkels auseinander.",
+        "start": "Startpunkt",
+        "start_hint": "Wo der Rundgang beginnt, in Prozent der Punkte rundherum. Bei 0 % ist es Land’s End ganz im Südwesten. Die Westküste beginnt immer dort.",
+        "length_tile": "Gemessene Länge",
+        "steps_tile": "Ganze Schritte",
+        "rest_tile": "Rest am Schluss",
+        "dimension_tile": "Dimension D",
+        "halving_tile": "Mehr Länge bei halbem Schritt",
+        "status": {
+          "coasts": {
+            "britain": "Grossbritannien",
+            "west": "Die Westküste",
+            "snowflake": "Die Schneeflocke",
+            "circle": "Der Kreis"
+          },
+          "walking": "{{coast}}: Der Zirkel ist unterwegs.",
+          "done": "{{coast}}: {{steps}} Schritte zu {{ruler}} km und {{rest}} km Rest ergeben {{length}} km.",
+          "whole": "{{coast}}: {{steps}} Schritte zu {{ruler}} km ergeben {{length}} km."
+        }
+      },
+      "model": {
+        "walk": "Der Zirkel steht mit einer Spitze an der Küste. Die andere kommt auf die erste Stelle weiter vorn, die genau eine Schrittweite entfernt ist. Was dazwischen liegt, jede Bucht und jede Landzunge, überspringt er.",
+        "sum": "Zahl der Schritte mal Schrittweite, dazu der Rest, der am Schluss für einen ganzen Schritt nicht mehr reicht.",
+        "numbers": "Von Land’s End aus braucht es bei 100 km 30 Schritte und 95 km Rest, zusammen 3095 km. Bei 50 km sind es 3459 km, bei 10 km schon 5310 km.",
+        "richardson": "Lewis Fry Richardson mass so verschiedene Küsten und Grenzen und fand immer dieselbe einfache Formel. Veröffentlicht wurde sie erst 1961, acht Jahre nach seinem Tod.",
+        "law": "Die Länge hängt von der Schrittweite ab. Je grösser D, desto stärker wächst sie, wenn der Schritt kürzer wird. Bei D = 1 bleibt sie gleich.",
+        "meaning": "Für unsere Karte ist D = 1.26: Jedes Halbieren des Schritts bringt rund 20 % mehr Küste. Benoît Mandelbrot deutete D 1967 als Dimension. Eine glatte Linie hat 1, eine Fläche 2, eine zerklüftete Küste liegt dazwischen.",
+        "snowflake": "Bei der Schneeflocke von Helge von Koch lässt sich D ausrechnen. Man beginnt mit einem Dreieck und setzt auf das mittlere Drittel jeder Seite eine neue Zacke, immer wieder.",
+        "koch": "Beginnt der Rundgang an einer Spitze des Dreiecks (Startpunkt 0 %), wächst die Länge jedes Mal um ein Drittel, wenn der Schritt gedrittelt wird. Beim Dreieck von 540 km sind es 2160, 2880 und 3840 km für 180, 60 und 20 km.",
+        "dimension": "Dreimal kürzere Schritte, viermal so viele: Daraus folgt D, unabhängig von der Grösse der Flocke.",
+        "circle": "Beim Kreis von 500 km Durchmesser hört das Wachsen auf: 1500 km bei 250 km Schrittweite, 1571 km bei 10 km, und das ist auch sein wahrer Umfang."
+      },
+      "computed": {
+        "solved": "Die Karte stammt von Natural Earth und besteht aus 1076 Punkten, verbunden durch gerade Stücke. Für jeden Schritt sucht die Seite die erste Stelle, an der ein Kreis um die stehende Spitze die Küste schneidet. Das macht sie bei elf Schrittweiten von 10 bis 320 km und legt eine Gerade durch die Logarithmen.",
+        "fit": "Die Steigung der Geraden mit den kleinsten Fehlerquadraten ist 1 − D.",
+        "scatter": "Ein einzelner Rundgang streut. Je nach Startpunkt findet der Zirkel bei 100 km zwischen 2746 und 3095 km, bei 10 km nur noch zwischen 5298 und 5337. D liegt zwischen 1.26 und 1.33. Manchmal ergibt ein kürzerer Schritt sogar weniger: bei der Schneeflocke 2415 km mit 40 km Schrittweite, 2880 mit 60. Das liegt daran, wo die Spitzen gerade landen.",
+        "left_out": "Die Karte ist auf etwa 1 km genau. Feiner als 10 km misst die Seite deshalb nicht. Es zählt nur die Hauptinsel, ohne die vielen kleinen Inseln. Die Schneeflocke der Seite hat nur fünf Runden Zacken. Weggelassen sind auch die Gezeiten, die die Küste ständig verschieben."
+      },
+      "sweet": {
+        "answer": "Eine einzige richtige Länge gibt es nicht. Man muss immer dazusagen, wie fein gemessen wurde. Mit 100 km Schrittweite findet unser Zirkel 3095 km, mit 10 km 5310 km. Das britische Landesvermessungsamt gibt für die Hauptinsel 17 819 km an. Ginge unsere Gerade so weiter, entspräche das Schritten von 100 bis 350 Metern.",
+        "why": "Ein kürzerer Schritt folgt Buchten, die der lange übersprungen hat. In jeder Bucht stecken kleinere Buchten. Beim Kreis ist das anders: Aus der Nähe ist er fast gerade, da gibt es nichts mehr zu finden.",
+        "real": "Das ist nicht nur Theorie. Für die Grenze zwischen Spanien und Portugal fand Richardson in Veröffentlichungen einmal 987 und einmal 1214 km angegeben. Bis ins Unendliche wächst aber nur die gedachte Schneeflocke. An einer echten Küste ist irgendwann nicht mehr klar, was noch Küste ist: der Fels, der Kiesel, die Welle?",
+        "map_link": "Auch die Karte selbst verzerrt, was man auf ihr misst:",
+        "ink_link": "Eine andere Form mit einer Dimension zwischen Linie und Fläche:"
+      },
+      "symbols": {
+        "L": "gemessene Länge",
+        "G": "Schrittweite",
+        "n": "Zahl der ganzen Schritte",
+        "r": "Rest am Schluss, kürzer als ein Schritt",
+        "F": "fester Wert für jede Küste: die Länge, die die Formel bei 1 km Schrittweite ergibt",
+        "D": "Dimension der Küste",
+        "s": "Seite des Dreiecks, mit dem die Schneeflocke beginnt, hier 540 km",
+        "k": "wie oft die Schrittweite gedrittelt wurde",
+        "Lk": "Länge bei dieser Schrittweite",
+        "Gk": "Schrittweite, k-mal gedrittelt",
+        "x": "Logarithmus der Schrittweite Nummer i",
+        "y": "Logarithmus der Länge, die dabei herauskam",
+        "mean": "ihre Mittelwerte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coastline": {
+          "hexagon": {
+            "title": "Sechs Schritte um den Kreis",
+            "setting": "Der Kreis von 500 km Durchmesser, Schrittweite 250 km.",
+            "reads": "Ist der Schritt so lang wie der Radius, geht er genau sechsmal herum.",
+            "why": "Prüft den Gang des Zirkels an einer glatten Linie: ein regelmässiges Sechseck, 1500 km."
+          },
+          "koch": {
+            "title": "Die Schneeflocke mit 60 km",
+            "setting": "Die Schneeflocke über einem Dreieck von 540 km, Schrittweite 60 km.",
+            "reads": "Mit jedem Dritteln des Schritts wächst die Länge auf vier Drittel, hier zweimal.",
+            "why": "Prüft den Gang an einer zerklüfteten Linie, deren Länge man kennt: 48 Schritte, 2880 km."
+          },
+          "dimension": {
+            "title": "Die Dimension der Schneeflocke",
+            "setting": "Die Schneeflocke, alle elf Schrittweiten.",
+            "reads": "Dreimal kürzere Schritte, viermal so viele: Das gibt die Dimension.",
+            "why": "Prüft die Gerade durch elf Messungen: Sie ergibt 1.265, der genaue Wert ist 1.262."
+          },
+          "fifty": {
+            "title": "Grossbritannien mit 50 km",
+            "setting": "Grossbritannien ab Land’s End, Schrittweite 50 km.",
+            "reads": "Zahl der Schritte mal Schrittweite.",
+            "why": "Prüft gegen eine veröffentlichte Messung auf einer anderen Karte: dort 70 Schritte, 3500 km, hier 69 Schritte und ein Rest, 3459 km."
+          },
+          "hundred": {
+            "title": "Grossbritannien mit 100 km",
+            "setting": "Grossbritannien ab Land’s End, Schrittweite 100 km.",
+            "reads": "Zahl der Schritte mal Schrittweite.",
+            "why": "Prüft gegen dieselbe Quelle: dort 2800 km, hier 3095. So viel macht bei langen Schritten der Startpunkt aus. Von den meisten anderen Stellen aus findet auch unser Zirkel 2750 bis 2870 km."
+          },
+          "west": {
+            "title": "Die Dimension der Westküste",
+            "setting": "Die Westküste von Land’s End bis zur Nordostspitze, alle elf Schrittweiten.",
+            "reads": "Wie stark die Länge mit kürzerem Schritt wächst, gibt die Dimension.",
+            "why": "Prüft gegen Richardsons Messung: Er fand 1.25, unsere Karte ergibt 1.30. Welche Karte und welche Schritte er nahm, sagt die Quelle nicht."
+          }
+        }
+      },
+      "symbols": {
+        "coastline_L": "Länge der Küste",
+        "coastline_G": "Schrittweite",
+        "coastline_n": "Zahl der Schritte",
+        "coastline_D": "Dimension der Küste",
+        "coastline_F": "fester Wert für jede Küste",
+        "coastline_s": "Seite des Dreiecks am Anfang, 540 km",
+        "coastline_k": "wie oft die Schrittweite gedrittelt wurde, hier 2",
+        "coastline_R": "Radius des Kreises, 250 km"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dizzy": {
+      "at": {
+        "chair": "È seduto su una sedia girevole a occhi chiusi. La sedia parte e poi gira in modo uniforme. All’inizio sente bene la rotazione, poi sempre meno, e a un certo punto la sedia sembra ferma.",
+        "stop": "Ora frena davvero, e Lei è convinto di girare all’indietro. Qui vede le due cose fianco a fianco: che cosa fa la sedia e che cosa se ne sente."
+      },
+      "view": "La sedia girevole, la sensazione e un canale dell’orecchio",
+      "view_chart": "Velocità di rotazione reale e sentita nel tempo",
+      "view_after": "Falsa rotazione dopo l’arresto in funzione della durata",
+      "drawing": {
+        "true": "in realtà",
+        "felt": "come lo si sente",
+        "rest": "ferma",
+        "on": "{{speed}} °/s in avanti",
+        "back": "{{speed}} °/s all’indietro",
+        "cupula": "cupola",
+        "canal": "liquido nel canale",
+        "shift": "spostato di {{angle}}°"
+      },
+      "chart": {
+        "time": "tempo (s)",
+        "true": "reale",
+        "felt": "sentita",
+        "turned": "durata del giro (s)",
+        "after": "sentito da fermi, all’indietro (°/s)",
+        "caption": "Sotto la linea di mezzo si gira all’indietro. Nella fascia grigia la rotazione qui si considera non più percepibile."
+      },
+      "play": {
+        "title": "La sedia girevole al buio",
+        "hint": "Lasci girare la sedia e freni quando vuole. Spostando un cursore il giro ricomincia.",
+        "stop": "Frena ora",
+        "untrained": "Non allenato ({{tau}} s)",
+        "dancers": "Balletto ({{tau}} s)",
+        "speed": "Velocità della sedia",
+        "speed_hint": "90 °/s sono un giro in 4 s.",
+        "turn": "Rotazione fino al freno",
+        "turn_hint": "Contato dalla partenza. L’avvio dura sempre mezzo secondo.",
+        "brake": "Frenata",
+        "brake_hint": "Il tempo che la sedia impiega a fermarsi.",
+        "tau": "Svanire della sensazione",
+        "tau_hint": "Dopo questo tempo resta poco più di un terzo della sensazione di girare.",
+        "caption": "Visto dall’alto: a sinistra la sedia, a destra la stessa sedia come la si sente. Sotto, un canale visto dalla testa che gira con lui. Lo spostamento è disegnato molto esagerato, il numero accanto è quello calcolato.",
+        "lasts_tile": "Ancora sentito dopo l’arresto",
+        "after_tile": "Sentito da fermi, all’indietro",
+        "unfelt_tile": "Girando, non più sentito dopo",
+        "turns_tile": "Giri",
+        "turns_note": "sentiti: {{felt}} in avanti, altrettanti indietro",
+        "shift_tile": "Spostamento massimo del liquido",
+        "status": {
+          "turns": "La sedia gira.",
+          "brakes": "La sedia frena.",
+          "stands": "La sedia è ferma.",
+          "nothing": "Non si sente alcuna rotazione.",
+          "on": "Si sente una rotazione in avanti.",
+          "back": "Si sente una rotazione all’indietro."
+        }
+      },
+      "model": {
+        "intro": "Perché il senso della rotazione nell’orecchio segnala soprattutto come una rotazione cambia, e solo per un po’. Dopo un minuto di giro uniforme il suo segnale è quasi svanito. L’arresto è allora un cambiamento grande quanto la partenza, solo al contrario. Perciò lo si sente come una rotazione all’indietro.",
+        "canal": "In ogni orecchio ci sono tre canali semicircolari, piccoli anelli pieni di liquido. L’immagine ne mostra uno. In un punto lo chiude un lembo morbido, la cupola, in cui affondano sottili ciglia sensoriali. Quando la testa comincia a girare, il liquido resta un po’ indietro e spinge la cupola di lato.",
+        "pendulum": "W. Steinhausen lo descrisse nel 1933 come un pendolo fortemente smorzato, qui nella nostra notazione. Ogni cambiamento della rotazione dà una spinta al liquido, l’attrito nel tubo stretto lo frena e la cupola lo riporta indietro come una molla.",
+        "shift": "Si dice spesso che dopo l’arresto il liquido continui a girare nell’orecchio. In questo modello lo fa solo per qualche millesimo di secondo. A 90 °/s si sposta di nemmeno mezzo grado dell’anello. È lungo solo il ritorno, perché la cupola morbida spinge piano il liquido nel tubo stretto. Calcoliamo con T₁ = 5 ms e T₂ = 4,2 s. Per T₂ le stime arrivano fino a 20 s.",
+        "feeling": "La sensazione svanisce più lentamente della cupola, perché il cervello ne prolunga il segnale. È stata misurata su una sedia girevole al buio: le persone facevano girare una ruota tanto veloce quanto credevano di girare loro stesse.",
+        "follows": "La velocità sentita segue ogni cambiamento della rotazione e intanto continua a svanire. Dopo il tempo τ ne resta il 37 %. Nelle persone non allenate erano in media 8,89 s.",
+        "lasts": "Per tanto tempo dopo l’arresto si sente ancora la falsa rotazione. Come limite prendiamo 2,8 °/s, la soglia media misurata al buio con una rotazione molto lenta verso sinistra o destra. Subito dopo l’arresto sono 87 °/s, e questo dà 31 s.",
+        "angle": "Di tanto ci si sente girati, qui dedotto dal modello. Quando la sedia è ferma e la sensazione è svanita, ω e f sono zero, e quindi anche φ. Nel modello ci si sente dunque girati all’indietro esattamente quanto prima in avanti: dei 15 giri in un minuto se ne sentono 2,2 in avanti e 2,2 indietro.",
+        "people": "Le persone sono molto diverse. Nelle persone non allenate di questo studio τ andava da 5 a 14,5 s; un altro studio trovò in media 25,6 s nel suo gruppo di controllo. Ballerine e ballerini arrivavano a 7,24 s. Con questo valore la sensazione dura nel modello 25 invece di 31 s.",
+        "eyes": "Tutto questo vale a occhi chiusi. Se sono aperti, sembra girare la stanza. Anche gli occhi infatti seguono il segnale dell’orecchio: scivolano piano di lato e saltano indietro, ancora e ancora.",
+        "sinking": "Lo stesso scendendo invece di girare:"
+      },
+      "symbols": {
+        "z": "spostamento del liquido nell’anello, come angolo",
+        "omega": "velocità di rotazione; con il punto: quanto rapidamente cambia",
+        "T1": "costante di tempo breve: quanto presto il liquido si ferma",
+        "T2": "costante di tempo lunga: quanto lentamente torna la cupola",
+        "f": "velocità di rotazione sentita, negativa all’indietro",
+        "tau": "costante di tempo della sensazione",
+        "tend": "durata della falsa rotazione dopo l’arresto",
+        "f0": "velocità sentita nel momento in cui la sedia è ferma",
+        "fmin": "soglia sotto la quale consideriamo la rotazione non sentita",
+        "phi": "angolo di cui ci si sente girati",
+        "fa": "velocità sentita all’inizio della fase",
+        "t": "tempo dall’inizio della fase",
+        "omegadot": "variazione della velocità al secondo, uguale in tutta la fase"
+      },
+      "computed": {
+        "phases": "Il giro ha quattro fasi: partire, girare in modo uniforme, frenare, stare fermi. In ognuna la velocità cambia in modo uniforme o non cambia affatto. Perciò per ognuna c’è una formula già pronta.",
+        "phase": "Quel che resta della sensazione della fase precedente svanisce, e il cambiamento di velocità ne crea una nuova.",
+        "liquid": "Per il liquido vale la stessa formula con T₂ al posto di τ, moltiplicata per −T₁. Mancano i primi millesimi di secondo, in cui si mette in moto. È circa l’uno per mille.",
+        "left_out": "Sono tralasciati gli occhi, la testa inclinata e la nausea. In un altro studio, dopo l’arresto, la sensazione restava dapprima ugualmente forte per un po’; qui svanisce subito. Lo studio non ha misurato quanto veloce sembri la rotazione all’inizio. Il modello vi mette la velocità reale."
+      },
+      "sweet": {
+        "trick": "Quanto è forte la falsa rotazione lo decide la durata. Dopo un solo giro in 4 s si sente ancora molto della partenza, e l’arresto lo annulla in gran parte. Nel modello restano 32 °/s all’indietro. Dopo 10 s di giro sono 59 °/s, dopo 30 s già 85 su un massimo di 90 °/s.",
+        "caption": "90 °/s, frenata in mezzo secondo, svanire in 8,89 s: quanto velocemente ci si sente girare all’indietro quando la sedia è ferma.",
+        "slowly": "Frenare piano aiuta, ma ci vuole pazienza. Se dopo un minuto di giro la frenata dura 30 s invece di mezzo secondo, da fermi si sentono ancora 26 °/s all’indietro, e per 20 s.",
+        "spotting": "Chi fa piroette tiene la testa rivolta in avanti il più a lungo possibile e poi la gira di scatto. In uno studio, ai danzatori così girava meno la testa. Il nostro canale non lo spiega: se la testa sta ferma per metà di ogni giro, che è una nostra ipotesi, dopo dieci giri da 4 s e un arresto di colpo nel modello restano perfino 99 invece di 89 °/s. La ragione sta quindi probabilmente altrove, forse negli occhi, che così vedono un punto fisso."
+      }
+    },
+    "checks": {
+      "cases": {
+        "dizzy": {
+          "untrained": {
+            "title": "Persone non allenate",
+            "setting": "Un minuto a 90 °/s, frenata in mezzo secondo.",
+            "reads": "Nigmatullina e altri, 2015: nelle persone non allenate la sensazione svaniva in media con 8,89 s.",
+            "why": "Legge la costante di tempo dalla sensazione calcolata, 1 e 6 s dopo l’arresto. La media è inserita nel modello; si controlla che svanisca davvero così."
+          },
+          "dancers": {
+            "title": "Ballerini",
+            "setting": "Lo stesso giro, la sensazione svanisce con 7,24 s.",
+            "reads": "Lo stesso studio: nei ballerini erano in media 7,24 s.",
+            "why": "La stessa lettura con la seconda media. I valori dei singoli variano molto, da 3,1 a 11 s."
+          },
+          "cupula": {
+            "title": "La cupola ritorna",
+            "setting": "Un minuto a 90 °/s, frenata in mezzo secondo.",
+            "reads": "Dai e altri, 1999: 4,2 ± 0,6 s in media su dieci persone, stimati dai loro movimenti oculari.",
+            "why": "Legge la costante di tempo dallo spostamento calcolato del liquido. È più breve di quella della sensazione."
+          },
+          "mirror": {
+            "title": "L’arresto è forte quanto la partenza",
+            "setting": "Un minuto a 90 °/s, frenata in mezzo secondo.",
+            "reads": "Nigmatullina e altri: le risposte all’arresto e alla partenza sono uguali per grandezza e opposte.",
+            "why": "Confronta la velocità sentita alla fine della frenata con quella alla fine dell’avvio. Dopo un minuto resta ancora l’uno per mille della partenza, perciò è ammesso il due per mille."
+          },
+          "pendulum": {
+            "title": "Il pendolo intero",
+            "setting": "10 s a 90 °/s, frenata in mezzo secondo, osservato 2 s dopo l’arresto.",
+            "reads": "L’equazione di Steinhausen, calcolata passo per passo: il liquido è spostato di 0,24°.",
+            "why": "Controlla la formula semplice della pagina sul pendolo intero. Trascura l’avvio del liquido e perciò si scosta di poco più dell’uno per mille; è ammesso il due.",
+            "step": "Le m, k e a² di Steinhausen compaiono solo in due rapporti, k/m = 1/T₁ + 1/T₂ e a²/m = 1/(T₁T₂). Si inseriscono 5 ms e 4,2 s e si calcola secondo Runge e Kutta a passi di un millisecondo."
+          },
+          "felt_turns": {
+            "title": "Giri sentiti",
+            "setting": "10 s a 90 °/s, poi 10 s di frenata.",
+            "reads": "La velocità sentita, sommata passo per passo finché va in avanti: 1,59 giri.",
+            "why": "Controlla la formula chiusa φ = τ(ω − f). Frenando piano, la sensazione si inverte già mentre la sedia gira ancora.",
+            "step": "Da f′ = ω′ − f/τ segue f = τ(ω′ − f′). Sommando si ottiene φ = τ(ω − f). φ è massimo nel momento in cui f passa per lo zero."
+          }
+        }
+      },
+      "symbols": {
+        "dizzy_z": "spostamento del liquido nell’anello, come angolo",
+        "dizzy_omega": "velocità di rotazione; con il punto: quanto rapidamente cambia",
+        "dizzy_T1": "costante di tempo breve: quanto presto il liquido si ferma",
+        "dizzy_T2": "costante di tempo lunga: quanto lentamente torna la cupola",
+        "dizzy_f": "velocità di rotazione sentita, negativa all’indietro",
+        "dizzy_tau": "costante di tempo della sensazione",
+        "dizzy_f0": "velocità sentita all’inizio",
+        "dizzy_t": "tempo dall’arresto",
+        "dizzy_t12": "due istanti dopo l’arresto, 1 e 6 s",
+        "dizzy_z0": "spostamento all’inizio",
+        "dizzy_fstop": "velocità sentita alla fine della frenata",
+        "dizzy_fstart": "velocità sentita alla fine dell’avvio",
+        "dizzy_N": "giri sentiti in avanti"
+      }
+    }
+  }
+}

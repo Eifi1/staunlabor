@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "glancecount": {
+      "view_card": "Una carta con dei punti e, accanto, le Sue risposte secondo il numero mostrato",
+      "view_answers": "Quante volte il modello dice ogni numero quando si mostrano tanti punti",
+      "view_shares": "Quante volte ogni numero è detto esattamente: nel modello e misurato",
+      "view_cost": "Quanta informazione costa ogni numero da 1 a 15 e quanta ne dà un’occhiata",
+      "percent": "{{pct}} %",
+      "chart": {
+        "answers": "Risposte del modello, in %",
+        "named": "numero detto",
+        "exact": "Risposte esatte, in %",
+        "dots": "punti sulla carta",
+        "model": "Modello con le Sue impostazioni",
+        "people": "Misurato, 120 persone",
+        "bits": "Informazione necessaria, in bit",
+        "budget": "Un’occhiata dà {{bits}} bit"
+      },
+      "at": {
+        "card": "Su una carta appaiono dei punti per 0,2 secondi, poi un motivo li copre. Dica quanti erano. Il tempo per contare quasi non c’è. Sono da 1 a 15, ogni numero altrettanto spesso.",
+        "private": "Le Sue risposte restano su questa pagina: nulla viene salvato, nulla inviato. È un esperimento, non un esame.",
+        "flash": "La carta lampeggia solo quando Lei comincia, al massimo una volta al secondo, e può fermarsi in ogni momento. Il modello qui sotto non lampeggia."
+      },
+      "run": {
+        "title": "Quanti punti erano?",
+        "hint": "Guardi la croce. Dopo ogni carta tocchi il numero. Poi i punti si mostrano ancora una volta.",
+        "start": "Via",
+        "stop": "Ferma",
+        "wipe": "Cancella le risposte",
+        "count": "Carte per serie",
+        "pad": "Risposte da 1 a 20",
+        "progress": "Carta {{n}} di {{all}}",
+        "said": "Detto",
+        "shown": "Mostrato",
+        "caption": "Ogni cerchio è una risposta. Sulla linea tratteggiata era esatta. Per confronto abbiamo contato i dati aperti di uno studio: 120 persone, che vedevano i punti per 0,16–0,64 secondi, hanno risposto esattamente nel 93 % dei casi con 1–4 punti e nel 30 % con 5–15.",
+        "status": {
+          "idle": "Pronto. Ogni carta mostra da 1 a 15 punti.",
+          "lead": "Guardi la croce.",
+          "dropped": "Lo schermo ha mostrato i punti troppo a lungo. Questa carta non conta, ne arriva un’altra.",
+          "look": "Quanti?",
+          "answer": "Quanti erano? Non esiti, stimi.",
+          "right": "Esatto: {{shown}}.",
+          "wrong": "Erano {{shown}}, Lei ha detto {{said}}.",
+          "few": "Le carte sono ancora troppo poche per dire qualcosa. Faccia una serie intera.",
+          "found": "Da 1 a 4 punti: {{few_right}} su {{few_all}} esatte. Da 5 a 15 punti: {{many_right}} su {{many_all}} esatte, con un errore medio del {{off}} %. Le serie successive si aggiungono."
+        }
+      },
+      "play": {
+        "title": "Un’occhiata con risorse limitate",
+        "hint": "A ogni occhiata il modello riceve poca informazione. Imposti che cosa vede.",
+        "shown": "Punti sulla carta",
+        "time": "Tempo",
+        "time_hint": "Fino al limite dell’occhiata ogni millisecondo aggiunge qualcosa, poi più nulla.",
+        "most_bits": "Limite di un’occhiata",
+        "most_bits_hint": "Un bit è la risposta a una domanda da sì o no. Stimato con esperimenti: 4,2 in media, da 2,8 a 5,7 secondo la persona.",
+        "exact_tile": "Risposta esatta",
+        "mean_tile": "Risposta media",
+        "spread_tile": "Dispersione, parte del numero",
+        "glance_tile": "Esatto 9 volte su 10, fino a",
+        "caption_answers": "Quante volte il modello dice ogni numero. In colore pieno, quello giusto.",
+        "caption_shares": "Il punto grande è la Sua impostazione. I cerchi sono misurati, con 0,16 secondi o più.",
+        "status": {
+          "sure": "L’occhiata dà {{bits}} bit, il numero esatto ne richiede {{need}}. Il modello lo dice sempre.",
+          "mostly": "L’occhiata dà {{bits}} bit, il numero esatto ne richiederebbe {{need}}. Il modello per lo più lo dice, nel {{exact}} % dei casi.",
+          "estimate": "L’occhiata dà {{bits}} bit, il numero esatto ne richiederebbe {{need}}. Il modello stima e lo indovina nel {{exact}} % dei casi."
+        }
+      },
+      "model": {
+        "intro": "Nel 2020 Samuel Cheyette e Steven Piantadosi hanno presentato un modello in cui il quattro non compare affatto. Risulta da tre ipotesi.",
+        "prior": "Primo: i numeri piccoli si incontrano molto più spesso dei grandi; il sette circa 49 volte meno dell’uno.",
+        "budget": "Secondo: un’occhiata dà solo un’informazione limitata. Cresce con il tempo finché si raggiunge un limite.",
+        "bound": "Solo di tanto la risposta può allontanarsi da ciò che si direbbe senza guardare. Si misura in bit.",
+        "best": "Terzo: tra tutte le risposte permesse il modello prende quelle che in media sbagliano meno. Più bit ci sono, più β è grande e più stretta è la dispersione.",
+        "numbers": "Con 4,2 bit il modello dice sempre esattamente uno, due e tre, quattro nel 92 % dei casi, cinque nel 74 % e sette nel 40 %.",
+        "time": "Dopo 40 ms ci sono solo 1,9 bit, e soltanto l’uno è sicuro. Dopo 87 ms il limite è raggiunto. Le persone reagiscono al tempo in modo più graduale, scrivono gli autori stessi.",
+        "open": "La questione non è decisa. Nel 2008 Susannah Revkin e colleghi hanno concluso che per i numeri piccoli c’è un sistema a parte: se contasse solo il rapporto, 10, 20 e 30 sarebbero facili da dire quanto 1, 2 e 3. Non lo erano. Il modello qui se la cava con un solo sistema, perché in esso ciò che è raro costa di più."
+      },
+      "computed": {
+        "solved": "La pagina calcola con i numeri da 1 a 100. Trova β dimezzando un intervallo 60 volte, finché l’informazione è esattamente esaurita.",
+        "fitted": "Gli autori hanno adattato i 4,2 bit e i 48,6 bit al secondo alle risposte di 100 persone. I cerchi nell’immagine li abbiamo contati nei loro dati aperti: 120 persone che hanno risposto a tutte le carte. Lo studio escluse le dieci persone con l’errore maggiore; questo conteggio no. Il modello se ne scosta in media di 4,4 punti percentuali. Non è una prova indipendente: è lo stesso esperimento.",
+        "scatter": "Oltre il quattro le risposte del modello si disperdono un po’ più in fretta di quanto cresca il numero: del 10 % del numero con 5 punti, del 18 % con 10 e del 23 % con 15.",
+        "left_out": "Mancano le distrazioni, l’esercizio e le differenze tra le persone. Mancano anche le figure note: il sei di un dado si riconosce senza contare. E la pagina Le dice il numero dopo ogni carta; lo studio non lo faceva."
+      },
+      "sweet": {
+        "answer": "Circa quattro. Fin lì si dice quasi sempre il numero giusto, senza contare. Oltre, si stima, e quanti più sono, tanto più alla buona.",
+        "why": "In questo modello ogni numero costa informazione, e quelli rari costano di più. L’uno richiede 0,7 bit, il tre 3,9, il quattro 4,7, il sette 6,3. Un’occhiata ne dà 4,2. Basta per tre, e quasi per quattro.",
+        "caption": "Barre piene: ciò che l’occhiata copre. Parti chiare: ciò che manca al numero esatto.",
+        "cost": "Tanta informazione richiede il numero esatto n. Ogni raddoppio costa due bit in più.",
+        "people": "Le risorse non sono uguali per tutti. Si sono stimati da 2,8 a 5,7 bit: nel modello bastano per due, oppure per cinque e quasi per sei.",
+        "weber": "Anche con i pesi l’incertezza cresce con la grandezza:",
+        "guess": "E quando sono centinaia:"
+      },
+      "symbols": {
+        "P": "quanto spesso si incontra il numero k, come quota",
+        "Z": "somma di tutti gli 1/k² per k da 1 a 100, 1,635",
+        "k": "numero detto",
+        "I": "informazione di un’occhiata",
+        "B": "limite di un’occhiata, 4,2 bit",
+        "R": "ritmo, 48,6 bit al secondo",
+        "t": "tempo in cui i punti sono visibili",
+        "Q": "quanto spesso con n punti si dice il numero k, come quota",
+        "n": "punti sulla carta",
+        "beta": "con quanta forza le risposte sono attirate verso n",
+        "K": "informazione che richiede il numero esatto n"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glancecount": {
+          "group": {
+            "title": "In media l’occhiata arriva a quattro",
+            "setting": "4 punti, 4,2 bit.",
+            "reads": "Quattro è il numero più grande detto esattamente almeno nove volte su dieci.",
+            "why": "Verifica se dall’informazione stimata segue il limite indicato dallo studio. La soglia di nove su dieci è la nostra lettura."
+          },
+          "least": {
+            "title": "Con le risorse minime arriva a due",
+            "setting": "2 punti, 2,8 bit.",
+            "reads": "Due è qui il numero più grande detto esattamente almeno nove volte su dieci.",
+            "why": "Verifica lo stesso limite per la persona con l’informazione stimata più bassa."
+          },
+          "four": {
+            "title": "Quattro punti: quasi senza errori",
+            "setting": "4 punti, 4,2 bit.",
+            "reads": "La quota di risposte esatte con quattro punti.",
+            "why": "Confronta con un altro laboratorio, dove fino a quattro non ci furono praticamente errori. Il modello è esatto solo nel 92 % dei casi: l’8 % in meno, è ammesso il 10."
+          },
+          "seven": {
+            "title": "Il sette è 49 volte più raro",
+            "setting": "7 punti.",
+            "reads": "Quanto più spesso si incontra l’uno rispetto al sette.",
+            "why": "Verifica l’ipotesi sulla frequenza, ricavata dai bit che costano uno e sette."
+          },
+          "spread": {
+            "title": "Dispersione oltre il quattro: 17 %",
+            "setting": "4,2 bit, media da 5 a 15 punti. Qui sono impostati 10.",
+            "reads": "La dispersione delle risposte come parte del numero, in media.",
+            "why": "Verifica quanto è grossolana la stima del modello. Dà 0,175, il 3 % in più dello studio; è ammesso il 5 %, perché lo studio non dice su quali numeri fa la media."
+          },
+          "by_hand": {
+            "title": "Ricalcolato: cinque punti",
+            "setting": "5 punti, 4,2 bit.",
+            "reads": "La quota di risposte esatte con cinque punti.",
+            "why": "Verifica se la pagina risolve bene le equazioni dello studio.",
+            "step": "Le frequenze 1/k² da 1 a 100 diventano quote, poi si pesano con e elevato a −β(5 − k)². β si cerca con il metodo della secante invece che per dimezzamento, finché la somma dà 4,2 bit. Allora 0,737 delle risposte cade sul cinque."
+          }
+        }
+      },
+      "symbols": {
+        "glancecount_G": "numero più grande detto esattamente almeno nove volte su dieci",
+        "glancecount_I": "informazione di un’occhiata, in bit",
+        "glancecount_Q": "quanto spesso con n punti si dice il numero k, come quota",
+        "glancecount_P": "quanto spesso si incontra il numero k, come quota",
+        "glancecount_n": "punti sulla carta",
+        "glancecount_k": "numero detto",
+        "glancecount_beta": "con quanta forza le risposte sono attirate verso il numero mostrato",
+        "glancecount_s": "dispersione delle risposte con n punti (deviazione standard)"
+      }
+    }
+  }
+}

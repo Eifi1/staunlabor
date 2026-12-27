@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "megaphone": {
+      "at": {
+        "funnel": "You hold a funnel to your mouth and call. There is no battery and no amplifier, and yet you are heard farther away. The funnel cannot make sound. Where does the extra come from?",
+        "you": "Here you see the caller from above. The coloured area shows how far a tone carries in every direction with the funnel, the dashed line how far without. Choose tone and funnel, and move the listener to the side."
+      },
+      "view_scene": "From above: a person with a funnel, and how far the tone carries in every direction, with the funnel and without",
+      "view_chart": "How many decibels the funnel brings straight ahead, over the pitch, split into two reasons",
+      "view_trick": "What percentage of a tone leaves the mouth, over the pitch: without a funnel, with a straight and with a flared one",
+      "scene": {
+        "times": "{{n}}×",
+        "with": "with the funnel",
+        "without": "without",
+        "you": "listener"
+      },
+      "chart": {
+        "gain": "gain straight ahead, dB",
+        "pitch": "pitch, Hz",
+        "out": "gets out, %",
+        "load": "lets more out",
+        "aim": "aims",
+        "flared": "flared",
+        "cone": "straight",
+        "bare": "no funnel",
+        "caption": "The dot is your tone. The lower area is the gain because more sound leaves the mouth, the upper one the gain by aiming. The dashed line stands at the ratio of the two openings: that is what a lossless funnel brings for very high tones. The humps are tones at which the funnel resonates; they can rise above the line."
+      },
+      "play": {
+        "title": "Call through the funnel",
+        "hint": "First compare a low tone with a high one, then step aside at the high one.",
+        "caption": "1× is as far as the tone carries straight ahead without a funnel. The listener stands where he hears the tone with the funnel just as strongly. Next to the distances the funnel is drawn far too large. Behind the caller the model computes nothing.",
+        "tone": {
+          "low": "Low, 200 Hz",
+          "middle": "Middle, 1000 Hz",
+          "high": "High, 4000 Hz",
+          "aside": "High, from the side"
+        },
+        "shape": "Shape of the funnel",
+        "shape_cone": "Straight",
+        "shape_flared": "Flared",
+        "pitch_hz": "Pitch",
+        "pitch_hz_hint": "A voice has many pitches at once. Here each is computed on its own.",
+        "opening_cm": "Width of the opening",
+        "opening_cm_hint": "Diameter at the wide end. The narrow end is as wide as the mouth, here 4 cm.",
+        "length_cm": "Length of the funnel",
+        "length_cm_hint": "The longer, the more gently it opens.",
+        "angle_deg": "Listener off the direction",
+        "angle_deg_hint": "0° means: exactly where the funnel points.",
+        "out_bare": "Leaves the mouth without a funnel",
+        "out": "Leaves the mouth with the funnel",
+        "load": "Gain: more gets out",
+        "aim": "Gain: aimed",
+        "axis": "Together, straight ahead",
+        "axis_note": "6 dB more is twice as far",
+        "rim": "Wave as long as the rim",
+        "rim_note": "below it the opening helps less, except where the funnel resonates",
+        "cutoff": "Cutoff of the flared funnel",
+        "edge": "First silence off the direction",
+        "status": {
+          "farther": "{{hz}} Hz, {{angle}}° off the direction: in this model the tone carries {{times}} times as far with the funnel as without.",
+          "same": "{{hz}} Hz, {{angle}}° off the direction: in this model the tone carries about as far with the funnel as without.",
+          "nearer": "{{hz}} Hz, {{angle}}° off the direction: in this model the tone carries only {{times}} times as far with the funnel as without. The sound goes forward."
+        },
+        "why": {
+          "little": "Straight ahead: the wave is {{wave}} m long. Against it this funnel is small and brings little.",
+          "load": "Straight ahead, what helps most here is that the funnel lets more sound out of the mouth.",
+          "aim": "Straight ahead, what helps most here is that the funnel aims the sound.",
+          "narrow": "Straight ahead: the opening is only a little wider than the mouth. So this funnel brings little."
+        }
+      },
+      "sweet": {
+        "trick": "The funnel makes nothing. It saves sound that would otherwise stay in the mouth. A low tone hardly gets out of a small opening: of 200 Hz about 1 % leaves the mouth in this model, the rest is thrown back at the lips. The sound notices that the narrow tube ends suddenly. The funnel turns the sudden end into a gradual one.",
+        "caption": "Funnels 24 cm wide and 40 cm long in this model. The dotted line stands at the cutoff of the flared one, 245 Hz. Above it, it soon lets almost everything out, below it less than the straight one.",
+        "rule": "A rule of thumb from this model: divide the width of the opening by that of the mouth. Here that is 24 by 4, so six. High tones carry almost that many times as far, 5.6 times at 4000 Hz. For tones whose wave is long against the mouth but short against the opening it is half of it. Single tones lie above or below that: at 300 Hz the funnel resonates, and it is 6.6 times.",
+        "reverse": "It works the other way round too: with its narrow end at the ear a funnel gathers sound. That is how ear trumpets helped people who were hard of hearing."
+      },
+      "model": {
+        "intro": "Two things happen at once, and both need the funnel. It lets more sound out of the mouth, and it sends the sound forward instead of everywhere. Bjørn Kolbrek names the same two tasks for the horn of a loudspeaker.",
+        "bare": "The share τ of a low tone that leaves a mouth without a funnel. It depends on how large the mouth is against the wave. A tone half as high gets out only a quarter as well. At 1000 Hz it is 21 %, at 4000 Hz 85 %; there the approximation no longer holds, and the page computes it exactly.",
+        "funnel": "With the page’s funnel 95 % leaves the mouth at 1000 Hz instead of 21 %. That alone brings 6.5 dB. At the wide end the opening is large enough for the wave, and on the way there it nowhere widens suddenly. Some of it is thrown back at the wide end all the same and runs to and fro in the funnel, as in a wind instrument. That is why the curve has humps: at some tones the funnel resonates.",
+        "beam": "How strong the sound still is off the direction, compared with straight ahead. The larger the opening against the wave, the narrower the beam. At 4000 Hz it first falls silent 26° off the direction, and at 60° the caller is heard better without the funnel.",
+        "both": "At 1000 Hz aiming adds 3.4 dB to the 6.5 dB: together 9.8 dB, or 3.1 times as far. At 4000 Hz it is the other way round. There most gets out even without a funnel, and of 14.9 dB aiming brings 14.2.",
+        "flare": "In the flared funnel the area grows by the same share on every centimetre. An endless one of this kind lets nothing at all through below its cutoff. The more gently it opens, the lower the cutoff: twice as long, half as high.",
+        "shapes": "A finite funnel has no sharp limit. At 200 Hz 5 % leaves the mouth with the straight one, 3 % with the flared one. Just above the cutoff the straight one is still better: at 300 Hz it lets 95 % out, the flared one 32. From about 340 Hz the flared one is ahead, at 500 Hz with 73 against 37 %, and it varies less. Many loudspeakers’ horns have this shape.",
+        "voice": "Not every tone gains the same. At 100 Hz it is only 1.5 dB in this model. Around 300 Hz the funnel resonates and brings 16 dB. After that the gain drops, to 8.4 dB at 470 Hz, and climbs with ups and downs to 14.9 dB at 4000 Hz.",
+        "history": "In 1672 Samuel Morland described his trials with speaking trumpets. The largest was a copper tube of more than 6 m, and it is said to have carried a voice a mile and a half, about 2.4 km. That is not checked here.",
+        "to_loudspeaker": "A membrane has the same trouble with low tones as the mouth:",
+        "to_soundbeam": "Sound can be aimed without a funnel too, with many small loudspeakers:",
+        "to_whisper": "And with a dish instead of a funnel:"
+      },
+      "computed": {
+        "closed": "Nothing is computed step by step. For each pitch the sound in the funnel follows from closed formulas, from the wide end back to the narrow one.",
+        "webster": "Webster’s equation for horns, rearranged: the pressure p times the radius r swings along the funnel like an ordinary wave. In the straight funnel m is zero. In the flared one β² turns negative below the cutoff, and the wave dies away instead of running.",
+        "piston": "What the air sets against a round opening: R carries power away, X only pushes air to and fro. The formulas are in Harry Olson’s textbook of 1940. For the mouth alone a stands in place of b. From R and X at the mouth the share τ follows.",
+        "assumed": "Assumed: the mouth is round and 4 cm wide. The sound comes to the lips once, and what is thrown back is lost. Mouth and opening sit in a wall. And the sound pressure halves at twice the distance.",
+        "left_out": "Not in the model: throat and mouth, which resonate themselves and form the vowels. A funnel shifts that, so with a real voice the gain may differ from tone to tone. The gap at the face, soft walls, wind, ground and noise are missing too. No measurement of a megaphone without a battery to compare with was found."
+      },
+      "symbols": {
+        "tau": "share of the sound that leaves the mouth, from 0 to 1",
+        "k": "wave number: 2π divided by the wavelength",
+        "a": "radius of the mouth: 0.02 m",
+        "lambda": "wavelength",
+        "f": "pitch",
+        "c": "speed of sound: 343 m/s",
+        "D": "sound pressure in this direction over that straight ahead",
+        "alpha": "angle off the funnel’s direction",
+        "J": "Bessel function of the first kind and first order",
+        "b": "radius of the wide opening",
+        "S": "cross-section of the funnel at the place x",
+        "S0": "cross-section at the narrow end",
+        "x": "distance from the narrow end",
+        "m": "how fast the flared funnel opens",
+        "fc": "cutoff of the flared funnel",
+        "Q": "pressure times radius",
+        "r": "radius of the funnel at this place",
+        "p": "sound pressure",
+        "beta": "wave number in the funnel",
+        "R": "resistance of the air over that in an endless pipe",
+        "X": "inertia of the air, over the same",
+        "H": "Struve function of first order"
+      }
+    },
+    "checks": {
+      "cases": {
+        "megaphone": {
+          "bare": {
+            "title": "Of 1000 Hz 21.4 % leaves the mouth",
+            "setting": "1000 Hz, the mouth without a funnel.",
+            "reads": "The share of the sound that is not thrown back at an opening of 4 cm.",
+            "why": "Checks the page’s starting point: how badly a small mouth gives off middle tones.",
+            "step": "Olson’s formula for the load of the air, with both functions worked out as series. What is not thrown back gets out."
+          },
+          "cone": {
+            "title": "With the straight funnel it is 94.7 %",
+            "setting": "1000 Hz, straight funnel, 24 cm wide, 40 cm long.",
+            "reads": "The share that leaves the mouth with the funnel.",
+            "why": "Checks the sound’s way through the straight funnel. The page computes it differently from Olson.",
+            "step": "Olson’s formula for the cone. As printed it would give a negative resistance. So its sign is turned, and a missing cosine is added."
+          },
+          "flared": {
+            "title": "With the flared one at 500 Hz 73.2 %",
+            "setting": "500 Hz, flared funnel, 24 cm wide, 40 cm long.",
+            "reads": "The share that leaves the mouth with the flared funnel.",
+            "why": "Checks the sound’s way through the flared funnel, above its cutoff.",
+            "step": "Olson’s formula for the exponential horn. The two signs of θ are exchanged; only so does an endless funnel match itself."
+          },
+          "cutoff": {
+            "title": "The cutoff is at 244.5 Hz",
+            "setting": "Flared funnel, 24 cm wide, 40 cm long; the button sets 245 Hz.",
+            "reads": "The tone below which an endless funnel of this kind lets nothing through.",
+            "why": "Compares the page’s cutoff with Kolbrek’s formula."
+          },
+          "rim": {
+            "title": "Wave and rim are equally long at 454.9 Hz",
+            "setting": "Opening 24 cm; the button sets 455 Hz.",
+            "reads": "The tone whose wave reaches exactly once round the rim of the opening.",
+            "why": "Compares with Wikipedia’s rule of thumb, which sees a horn’s lower limit here."
+          },
+          "edge": {
+            "title": "At 4000 Hz it is silent 25.8° off",
+            "setting": "4000 Hz, opening 24 cm; the button puts the listener at 26°.",
+            "reads": "The smallest angle at which the sound from the whole opening cancels.",
+            "why": "Checks how narrowly the funnel aims high tones.",
+            "step": "In Olson’s formula for the round surface the Bessel function is zero for the first time. The place is found by halving."
+          }
+        }
+      },
+      "symbols": {
+        "megaphone_out": "share of the sound that leaves the mouth, from 0 to 1",
+        "megaphone_load": "load of the air over that in an endless pipe",
+        "megaphone_wide": "load of the air at the wide end, over the same",
+        "megaphone_wave_number": "wave number: 2π divided by the wavelength",
+        "megaphone_mouth": "radius of the mouth: 0.02 m",
+        "megaphone_opening": "radius of the wide opening",
+        "megaphone_length": "length of the funnel",
+        "megaphone_bessel": "Bessel function of the first kind and first order",
+        "megaphone_struve": "Struve function of first order",
+        "megaphone_tip": "distance from the cone's imagined tip to the narrow end",
+        "megaphone_far": "distance from the imagined tip to the wide end",
+        "megaphone_flare": "how fast the flared funnel opens",
+        "megaphone_beta": "wave number in the funnel",
+        "megaphone_theta": "auxiliary angle",
+        "megaphone_sound": "speed of sound: 343 m/s",
+        "megaphone_cutoff": "cutoff of the flared funnel",
+        "megaphone_rim": "pitch whose wave is as long as the rim",
+        "megaphone_angle": "angle off the funnel's direction"
+      }
+    }
+  }
+}

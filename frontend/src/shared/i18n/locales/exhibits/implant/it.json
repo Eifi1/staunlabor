@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "implant": {
+      "at": {
+        "wires": "Un impianto cocleare può aiutare persone sorde o con una grave perdita dell’udito. Non rende il suono più forte, ma aggira le parti danneggiate dell’orecchio: un processore divide il suono in canali, e con questi piccoli elettrodi nell’orecchio interno stimolano direttamente il nervo acustico. Non ripristina l’udito normale.",
+        "try": "Mandi una melodia per 4 canali, poi per 20, e dopo cinque vocali cantate. Accenda il suono e confronti con l’originale. Che cosa passa, che cosa si perde?"
+      },
+      "view_channels": "Un giro, il tempo verso destra, l’altezza verso l’alto: il suono come linee e i canali in cui cade come superfici.",
+      "view_levels": "Un istante: i toni del suono come tratti e la forza di ogni canale come barre, i gravi a sinistra, gli acuti a destra.",
+      "view_trick": "Quanto resta delle vocali e dei passi della melodia, da 1 a 32 canali.",
+      "view": {
+        "in": "ciò che entra: i toni del suono",
+        "out": "ciò che esce: la forza di ogni canale",
+        "vowel": "Vocale «{{vowel}}»",
+        "note": "Nota {{note}} di {{notes}}"
+      },
+      "levels_caption": "Del disegno dei tratti resta un solo numero per canale: l’altezza della barra. Dove stavano i tratti al suo interno, il nervo non lo viene a sapere.",
+      "trick": {
+        "axis": "Numero di canali",
+        "vowels": "vocali riconosciute bene",
+        "tune": "passi della melodia che restano",
+        "caption": "Nel modello, in media su 12 tonalità della melodia e 11 altezze della voce."
+      },
+      "play": {
+        "title": "Mandi suoni attraverso i canali",
+        "hint": "Il giro si ripete senza fine finché non lo ferma.",
+        "sound": "Ciò che entra",
+        "sounds": {
+          "tune": "Melodia",
+          "vowels": "Vocali"
+        },
+        "heard": "Ciò che sente",
+        "heards": {
+          "original": "Originale",
+          "tones": "Canali come toni",
+          "noise": "Canali come rumore"
+        },
+        "take": "{{channels}} canali",
+        "channels": "Numero di canali",
+        "channels_hint": "Tutti della stessa lunghezza nell’orecchio interno, insieme da 100 a 8000 Hz. I segni stanno a 4 e a 20.",
+        "note_hz": "Prima nota della melodia",
+        "note_hz_hint": "Fischiata, quindi in toni puri. All’inizio è il do che sul pianoforte sta tre semitoni sopra il la di 440 Hz.",
+        "voice_hz": "Altezza della voce",
+        "voice_hz_hint": "A quale altezza sono cantate le vocali. All’inizio 120 Hz.",
+        "sound_hint": "Prima abbassi il volume. Il Suo browser calcola i suoni. È una simulazione per orecchie sane, come la usa la ricerca; come suona con un impianto, questa pagina non può mostrarlo. Non viene salvato nulla.",
+        "caption": "Più il colore è intenso, più il canale è forte. Le note dello stesso canale escono uguali. Ciò che sta oltre 50 dB sotto il suono intero non è disegnato.",
+        "vowels_tile": "Vocali riconosciute, su {{of}}",
+        "changes_tile": "Passi della melodia che restano, su {{of}}",
+        "off_tile": "Scarto massimo di una nota, in semitoni",
+        "wide_tile": "Un canale nell’orecchio interno",
+        "status": {
+          "tune_none": "Tutte le note della melodia cadono nello stesso canale. La melodia è sparita, il ritmo resta.",
+          "tune_some": "Passi della melodia che restano: {{kept}} su {{changes}}. Negli altri le due note cadono nello stesso canale ed escono uguali.",
+          "tune_all": "Restano tutti i {{changes}} passi: le note vicine cadono sempre in canali diversi.",
+          "vowels_one": "Un solo canale: tutte le vocali escono uguali.",
+          "vowels_all": "Nel modello le cinque vocali si distinguono ancora tutte: ognuna riempie i canali in modo diverso.",
+          "vowels_some": "Vocali che il modello riconosce bene: {{right}} su 5. Le altre le confonde."
+        }
+      },
+      "sweet": {
+        "answer": "Dice al nervo acustico soltanto quanto è forte il suono, in quel momento, in ogni zona di altezze. Quali toni stiano nella zona, non lo dice. Per una vocale basta: è un disegno grossolano di zone forti e deboli. Una melodia sta proprio in ciò che si perde.",
+        "numbers": "Nel modello con 4 canali si riconosce il 96 % delle vocali, ma resta solo il 12 % dei passi della melodia. Con 20 canali sono tutte le vocali e il 62 % dei passi, con 32 canali l’86 %.",
+        "people": "Con le persone accade lo stesso, con numeri propri: in un esperimento il parlato si capiva bene già con tre canali (Shannon e altri, 1995). Per riconoscere melodie note senza il loro ritmo, alle persone con udito normale ne servivano fino a 32 (Kong e altri, 2004)."
+      },
+      "model": {
+        "intro": "Il processore lavora come un vocoder: divide il suono in canali, misura la forza in ciascuno e butta via l’onda fine.",
+        "bands": "Ecco dove stanno i confini dei canali: pezzi uguali dell’orecchio interno, tradotti in altezze con la mappa di Greenwood.",
+        "bands_numbers": "Con 4 canali ogni pezzo è lungo 6,3 mm, con 20 è di 1,3 mm. In un orecchio sano in questa zona starebbero, uno accanto all’altro, circa 30 dei suoi filtri. I processori veri hanno tabelle proprie; i pezzi uguali sono una scelta di questa pagina.",
+        "strength": "La forza di un canale è la media quadratica di ciò che lascia passare. Per un suono uniforme è una somma sui toni parziali del canale.",
+        "lost": "La formula conosce solo la grandezza dei toni parziali, non il loro posto nel canale. Per questo due note dello stesso canale suonano poi uguali. Gli impianti veri trasmettono ancora un resto: se la forza oscilla a tempo con la voce, se ne può indovinare l’altezza, per lo più fino a 300 o 500 Hz.",
+        "output": "Così la pagina rende udibili i canali: per ognuno un tono fisso al suo centro, forte quanto misurato. Come rumore, al suo posto ci sono molti toni casuali del canale.",
+        "studies": "Se all’inviluppo di un suono si dà l’onda fine di un altro, l’inviluppo decide quali parole si capiscono e l’onda fine quale altezza si sente (Smith, Delgutte e Oxenham, 2002). L’impianto trasmette soprattutto l’inviluppo. E le persone con un impianto riconoscevano le melodie soprattutto dal ritmo (Kong e altri, 2004).",
+        "nerve": "Più fili non aiutano senza limite. Gli impianti in una rassegna del 2008 hanno da 12 a 22 elettrodi. Ma in un esperimento del 2001 chi li portava capiva il parlato sempre meglio solo fino a circa sette o otto elettrodi; le persone con udito normale continuavano a guadagnare nella simulazione fino ad almeno 20 canali (Friesen e altri). Nel modello ogni canale sta per sé; nell’orecchio la corrente di un elettrodo raggiunge anche i vicini.",
+        "to_cochlea": "Perché ogni altezza ha il suo posto nell’orecchio interno:",
+        "to_vowels": "Come un ronzio diventa cinque vocali:"
+      },
+      "computed": {
+        "closed": "Formule chiuse, nessun passo nel tempo. Se una vocale resta riconoscibile lo decide un confronto con i cinque modelli noti:",
+        "compare": "Per ogni vocale nota v la pagina misura in decibel di quanto ogni canale si scosta dal modello di quella vocale. Se tutti si scostano allo stesso modo, il suono è solo più forte o più debole. Vince la vocale con la dispersione minore.",
+        "listener": "Questo ascoltatore è una calcolatrice: conosce i modelli con esattezza, non sente rumore di fondo e usa anche canali debolissimi. Mostra che cosa i canali contengono ancora, non che cosa capisce una persona. Con una voce di 120 Hz gli bastano due canali.",
+        "sound": "Melodia e vocali sono calcolate: la melodia con toni puri, le vocali con i toni parziali di una voce nelle forme della gola che Story ha misurato con la risonanza magnetica. Tutte le note e le vocali hanno la stessa forza.",
+        "left_out": "Tralasciati: le consonanti e tutto ciò che nel suono cambia in fretta; la compressione delle intensità nel campo ristretto del nervo; che alcuni apparecchi mandano in ogni istante solo i canali più forti; che un elettrodo a 25 mm di profondità nell’orecchio interno sta appena al posto di circa 513 Hz, così che tutto arriva più acuto; e che a sentire con un impianto si deve imparare."
+      },
+      "symbols": {
+        "f": "confine numero i tra i canali, da 0 a N",
+        "x": "il suo posto nell’orecchio interno, come parte della sua lunghezza di 35 mm, dall’estremità interna; x₀ corrisponde a 100 Hz, x_N a 8000 Hz",
+        "N": "numero di canali",
+        "E": "forza nel canale i",
+        "s": "suono nel canale i",
+        "T": "durata su cui si fa la media",
+        "a": "ampiezza del tono parziale h, per tutti i toni parziali nel canale i",
+        "y": "suono che esce",
+        "m": "altezza al centro del canale i",
+        "t": "tempo",
+        "D": "dispersione degli scarti dalla vocale v",
+        "d": "scarto nel canale i",
+        "mean": "media di tutti gli scarti",
+        "V": "potenza che la vocale nota v porterebbe nel canale i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "implant": {
+          "wide": {
+            "title": "Un canale su quattro: 6,337 mm",
+            "setting": "4 canali.",
+            "reads": "La mappa di Greenwood per l’essere umano, lunga 35 mm, suoni da 100 a 8000 Hz.",
+            "why": "Controlla che i canali siano pezzi uguali dell’orecchio interno.",
+            "step": "La mappa rovesciata: 100 Hz sta a 0,0817 della lunghezza, 8000 Hz a 0,8059. La distanza per 35 mm, divisa per 4."
+          },
+          "ear": {
+            "title": "I filtri dell’orecchio sano: 29,92",
+            "setting": "La zona del processore, da 100 a 8000 Hz.",
+            "reads": "La scala conta i filtri dell’orecchio sotto un’altezza: 21,4 · log₁₀(1 + 4,37 · f), f in kHz.",
+            "why": "Controlla quanti filtri ha l’orecchio sano nella stessa zona. La fonte arrotonda 21,33 a 21,4, perciò la pagina se ne scosta dello 0,3 %."
+          },
+          "sixth": {
+            "title": "La nota più alta della melodia: 880 Hz",
+            "setting": "La melodia comincia dal do sopra il la di 440 Hz.",
+            "reads": "Sul pianoforte il sesto la ha 880 Hz; la melodia sale dal do al la.",
+            "why": "Controlla le altezze della melodia."
+          },
+          "changes": {
+            "title": "20 canali: 5 passi su 7",
+            "setting": "La melodia da 523,3 Hz, 20 canali.",
+            "reads": "Le note della melodia, senza ripetizioni: do sol la sol fa mi re do.",
+            "why": "Controlla quali passi della melodia restano.",
+            "step": "Per ogni nota si contano i confini dei canali che stanno sotto: 5, 7, 8, 7, 7, 6, 6, 5. Due volte lo stesso numero sta accanto a sé, in sol–fa e in mi–re. Restano 5 cambi."
+          },
+          "off": {
+            "title": "Scarto: 6,63 semitoni",
+            "setting": "La melodia da 523,3 Hz, 4 canali.",
+            "reads": "La mappa di Greenwood; dodici semitoni sono un raddoppio.",
+            "why": "Controlla quanto il tono del canale dista da quello fischiato.",
+            "step": "Il secondo di quattro canali ha il centro a 767,4 Hz. È 1,466 volte la prima nota, quindi 6,63 semitoni in più. Le altre note sono più vicine."
+          },
+          "power": {
+            "title": "Vocale «a», secondo canale: 0,899",
+            "setting": "Vocali a 120 Hz, 4 canali.",
+            "reads": "Il processore filtra il suono e prende l’inviluppo; secondo Parseval il quadrato medio è la somma sui toni parziali.",
+            "why": "Controlla la forza di un canale sul suono stesso.",
+            "step": "L’onda della «a» è calcolata in 400 punti di un periodo, una volta intera, una volta solo con i toni parziali da 444 a 1269 Hz. Il rapporto dei quadrati medi è 0,899."
+          }
+        }
+      },
+      "symbols": {
+        "implant_x": "posto nell’orecchio interno, come parte della lunghezza dall’estremità interna",
+        "implant_f": "altezza",
+        "implant_Delta": "lunghezza di un canale",
+        "implant_n": "numero di filtri uno accanto all’altro",
+        "implant_k": "numero del canale, contato da 0, per le note della melodia",
+        "implant_delta": "distanza in semitoni",
+        "implant_p": "parte della potenza nel secondo canale",
+        "implant_s2": "suono nel secondo canale",
+        "implant_s": "suono intero",
+        "implant_T": "durata di un periodo"
+      }
+    }
+  }
+}

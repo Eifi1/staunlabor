@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "horsecart": {
+      "view_scene": "Ló egy szekér előtt, oldalról nézve",
+      "view_pairs": "A szekér, a ló és a talaj külön lerajzolva, mindegyik a rá ható erőkkel",
+      "view_chart": "Diagram: mennyit ad a jég a lónak attól függően, milyen erősen tol",
+      "view": {
+        "speed": "{{value}} km/h",
+        "way": "{{value}} m",
+        "cart": "Szekér",
+        "horse": "Ló",
+        "ground": "Talaj",
+        "together": "A ló és a szekér együtt",
+        "sum": "Összeg:"
+      },
+      "chart": {
+        "gives": "ennyit ad a talaj a lónak (N)",
+        "needs": "ennyi kell, hogy a szekér guruljon (N)",
+        "push": "ilyen erősen akar tolni a ló (N)"
+      },
+      "at": {
+        "cart": "Egy ló áll egy szekér előtt. Húzza a szekeret, és Newton harmadik törvénye szerint a szekér ugyanolyan erősen húzza a lovat. Azt gondolhatnánk, hogy a két erő kioltja egymást, és semmi sem történik. Mégis elindulnak.",
+        "page": "Fent a kettőt látja útközben. Alatta a szekér, a ló és a talaj szét van húzva, mindegyik csak azokkal az erőkkel, amelyek őrá hatnak. Válassza ki a talajt és azt, milyen erősen tol a ló, aztán indítsa el."
+      },
+      "play": {
+        "title": "Az indulás",
+        "hint": "Minden testnél csak a saját nyilait adja össze. Aztán állítsa a lovat jégre.",
+        "scene_caption": "A kamera velük halad. Két oszlop között 4 m van.",
+        "pairs_caption": "Az azonos szín egy párt jelöl: egyforma nagyok és ellentétesek, de két különböző testre hatnak. Előre plusz, hátra mínusz.",
+        "bodies": "Mit nézünk?",
+        "apart": "Mindegyiket külön",
+        "together": "A lovat és a szekeret egyben",
+        "ground": "Talaj",
+        "grounds": {
+          "firm": "szilárd",
+          "ice": "jég",
+          "smooth": "semmi tapadás"
+        },
+        "push_n": "Ilyen erősen akar tolni a ló",
+        "push_n_hint": "A paták hátrafelé tolják a talajt, és a talaj ugyanolyan erősen tolja előre a lovat. Ha a paták megcsúsznak, mindkét erő kisebb az itt beállítottnál.",
+        "cart_kg": "A szekér tömege",
+        "cart_kg_hint": "Minél nehezebb a szekér, annál jobban fékeződnek a kerekei, és annál lassabban gyorsul.",
+        "horse_kg": "A ló tömege",
+        "horse_kg_hint": "A nehéz ló jobban tapad, de saját magát is mozgásba kell hoznia.",
+        "rolling": "A kerekek gördülési ellenállása",
+        "rolling_hint": "A szekér súlyának az a része, amellyel a talaj visszatartja a kerekeket. Egy postakocsinál földúton ez körülbelül 0,04 volt, puha hóban legfeljebb 0,07.",
+        "ground_n": "A talaj tolja a lovat",
+        "trace_n": "Húzóerő a szekéren és a lovon",
+        "wheels_n": "A talaj visszatartja a kerekeket",
+        "grip_n": "A paták megcsúsznak e fölött",
+        "accel": "Gyorsulás induláskor",
+        "walk_s": "7 km/h elérve ennyi idő után"
+      },
+      "status": {
+        "start": "Mindkettő áll. A nyilak azokat az erőket mutatják, amelyek abban a pillanatban hatnak, amikor a ló tolni kezd.",
+        "stuck": "Nem indulnak el. A talaj ekkora erővel tolja a lovat: {{ground}}, és ugyanolyan erősen tartja vissza a kerekeket. A szekér csak e fölött gurul: {{wheels}}.",
+        "stuck_slips": "A paták csúsznak. A ló ennyivel akar tolni: {{push}}, de csak ennyihez talál tapadást: {{ground}}. A szekér csak e fölött gurul: {{wheels}}.",
+        "smooth": "A paták nem találnak tapadást. A talaj nem tolja a lovat, a ló nem tudja húzni a szekeret, és minden erő nulla.",
+        "gathers": "{{speed}} km/h. A talaj ekkora erővel tolja a lovat: {{ground}}, a kerekeket viszont csak ekkorával tartja vissza: {{wheels}}. Ami megmarad, mindkettőt gyorsítja.",
+        "slips": "{{speed}} km/h, és a paták csúsznak. A ló ennyivel akar tolni: {{push}}, de csak ennyihez talál tapadást: {{ground}}. A talaj ennyivel tartja vissza a kerekeket: {{wheels}}, így mégis haladnak.",
+        "walk": "7 km/h, kényelmes lépés. A ló már csak olyan erősen tol, ahogyan a talaj visszatartja a kerekeket: {{wheels}}. Minden összeg nulla, és mindketten ugyanolyan gyorsan mennek tovább."
+      },
+      "model": {
+        "intro": "Newton harmadik törvénye szerint az erők mindig párosával járnak, egyforma nagyok és ellentétesek. A kettő azonban két különböző testre hat. Hogy egy test gyorsul-e, azt a második törvény mondja meg, és ott csak az adott testre ható erők számítanak. Ezért minden testnek külön számítása van.",
+        "apart": "Felül a ló: a talaj előretolja, a szekér visszahúzza. Alul a szekér: a ló húzza, a talaj visszatartja a kerekeit. Mindkettő egyformán gyorsul, mert össze vannak kötve.",
+        "together": "Ha a két sort összeadjuk, a T húzóerő kiesik. A kettőre együtt már csak az számít, amit a talaj tesz: a patánál tol, a keréknél visszatart."
+      },
+      "computed": {
+        "trace": "A ló és a szekér közötti húzóerő. Legyőzi azt, ami a kerekeket visszatartja, és gyorsítja a szekeret. Induláskor kisebb, mint a talaj tolása, mert annak egy része magát a lovat hozza mozgásba.",
+        "wheels": "Ilyen erősen tartja vissza a talaj a guruló kerekeket. Amíg a szekér áll, pontosan annyival tartanak vissza, amennyivel húzzák, de legfeljebb ennyivel. Hogy az indulás nem nehezebb a gurulásnál, az egyszerűsítés.",
+        "grip": "A paták ennél erősebben nem tudnak tolni megcsúszás nélkül. Ha megcsúsznak, a csúszásra vonatkozó kisebb szám érvényes, mégpedig a pár mindkét erejére.",
+        "grounds": "Patákra nem találtunk mért értékeket. Az oldal ezért azokat a közelítő értékeket veszi, amelyeket az OpenStax tankönyve cipőre ad meg: fán 0,9, csúszva 0,7, jégen 0,1, csúszva 0,05. A gördülési ellenállás itt nem változik a talajjal, hogy csak a tapadás hatása látsszon.",
+        "walk": "A ló egyenletesen tol, amíg mindketten 7 km/h sebességgel nem mennek. Körülbelül ilyen gyors egy lépésben haladó ló. Utána már csak olyan erősen tol, amennyire a kerekek visszatartanak.",
+        "left_out": "Nem számoljuk az emelkedőt, a levegőt, az egyes lépések rántásait, az istráng súlyát és nyúlását, sem azt, hogy ferdén húz. Hogy egy ló meddig tud ilyen erősen tolni, azt a modell nem mondja meg."
+      },
+      "sweet": {
+        "answer": "Mert a két erő nem ugyanazt a testet húzza. Az előre húzó erő a szekérre hat, a visszahúzó a lóra. Csak ugyanarra a testre ható erők olthatják ki egymást. A szekér elindul, amint a ló erősebben húzza, mint ahogyan a talaj a kerekeit visszatartja. A ló elindul, amint a talaj erősebben tolja, mint ahogyan a szekér visszahúzza.",
+        "numbers": "A kezdeti számokkal: a ló 1000 N erővel tolja hátra a talajt, és a talaj 1000 N erővel tolja előre a lovat. A szekér 750 N erővel húz vissza, a lónak 250 N marad. Ugyanez a 750 N húzza előre a szekeret, a kerekeket 392 N tartja vissza, a szekérnek 358 N marad.",
+        "together": "Ha a lovat és a szekeret egynek tekintjük, a 750 N valóban kiesik, mert most mindkét erő ugyanazon az egészen belül hat. Marad 1000 mínusz 392, vagyis 608 N, és ez a talajtól jön.",
+        "steady": "A szekér mindig ugyanolyan erősen húz vissza, útközben is. Egyenletes lépésnél egyik testen sem marad semmi: a ló és a szekér 392 N erővel húzza egymást, és mindketten egyszerűen ugyanolyan gyorsan mennek tovább. Megmaradó erő csak a gyorsuláshoz kell.",
+        "ice": "A jégen látszik, hogy a talaj dönt. Ennek az oldalnak a számaival a paták ott 686 N erőig tartanak. Ha a ló 600 N erővel tol, elindulnak. Ha 1000 N erővel akar tolni, a paták megcsúsznak, és már csak 343 N erőhöz találnak tapadást. A szekérnek azonban több mint 392 N kell, ezért állva marad. Itt a kevesebb tolás többet segít.",
+        "chart_caption": "A kezdeti ló jégen. Csak ott indulnak el, ahol a folytonos vonal a szaggatott fölött van.",
+        "earth": "És a talaj? Rá 608 N hat hátrafelé, és a talaj a Földhöz tartozik. Így a Föld is megmozdul, de mérhetetlenül kicsit: azzal a lendülettel, amelyet addig kap, amíg a kettő eléri a 7 km/h sebességet, egymilliárd év alatt két századmillimétert sem tenne meg. Amikor a kettő megáll, ez a lendület is visszakerül.",
+        "newton": "A példa egyidős a törvénnyel. Newton azt írta, hogy a követ kötéllel húzó lovat ugyanúgy húzza vissza a kő maga felé.",
+        "tugofwar": "Ketten húznak egy kötelet, és ott is a lábak döntenek:",
+        "fanboat": "Amikor egy erő a saját kocsin belül marad, és semmit sem ér el:"
+      },
+      "symbols": {
+        "m": "a ló tömege",
+        "M": "a szekér tömege",
+        "a": "mindkettő gyorsulása",
+        "F": "a talaj tolóereje a lovon",
+        "T": "húzóerő a ló és a szekér között",
+        "R": "erő, amellyel a talaj visszatartja a kerekeket",
+        "g": "nehézségi gyorsulás, 9,81",
+        "c": "gördülési ellenállás, a szekér súlyának része",
+        "Fmax": "a legnagyobb tolás megcsúszás nélkül",
+        "mus": "tapadási súrlódási együttható: mennyire tart a talaj"
+      }
+    },
+    "checks": {
+      "cases": {
+        "horsecart": {
+          "professor": {
+            "title": "Egy professzornő kocsit tol",
+            "setting": "A lovat egy 65 kg tömegű professzornő helyettesíti, a kocsija 19 kg. 150 N erővel tol, összesen 24 N tartja vissza.",
+            "reads": "Mindkettő gyorsulása.",
+            "why": "Ugyanaz a rejtvény kisebb számokkal, egy tankönyvből. Az oldalon a 24 N 0,129-es gördülési ellenállásnak felel meg."
+          },
+          "hands": {
+            "title": "Mennyi jut el a kocsihoz",
+            "setting": "Ugyanaz a professzornő ugyanazzal a kocsival.",
+            "reads": "Az erő közte és a kocsi között.",
+            "why": "A könyv útközben kerekít, és 53 N jön ki neki, a modellnek 52,5 N. A 150 N többi része magát a professzornőt hozza mozgásba."
+          },
+          "tow": {
+            "title": "Egy szekér egyenletes haladásban",
+            "setting": "1000 font, vagyis 454 kg tömegű szekér, 0,01-es gördülési ellenállással.",
+            "reads": "A szekeret húzó erő egyenletes haladásnál.",
+            "why": "A forrás 10 font erőt ad meg, ez 44,5 N. Ilyen kevés is elég, ha már semminek sem kell gyorsulnia."
+          },
+          "slip": {
+            "title": "Mikor csúsznak meg a paták a jégen",
+            "setting": "A 700 kg tömegű ló jégen; 680 N erővel tol, kevéssel a határ alatt.",
+            "reads": "A legnagyobb tolás megcsúszás nélkül.",
+            "why": "Ettől a határtól függ, hogy jégen elindulnak-e.",
+            "step": "A táblázat cipőre jégen 0,1-et ad. Szorozva 700 kg-mal és 9,81 m/s²-tel ez 686 N."
+          },
+          "walk": {
+            "title": "Mennyi idő a lépésig",
+            "setting": "A kezdeti számok: 1000 N, 700 kg és 1000 kg szilárd talajon.",
+            "reads": "Az idő, amíg mindketten elérik a 7 km/h sebességet.",
+            "why": "A mozgást a gyorsulás helyett a lendülettel ellenőrzi.",
+            "step": "608 N marad meg. A kettő együtt 1700 kg, és az 1,94 m/s sebességhez 3306 kg·m/s lendület kell nekik. Ezt 608 N-nal osztva 5,4 s jön ki."
+          }
+        }
+      },
+      "symbols": {
+        "horsecart_F": "a talaj tolóereje a lovon, a tankönyvben a professzornőn",
+        "horsecart_m": "a ló tömege, a tankönyvben a professzornőé",
+        "horsecart_M": "a szekér tömege",
+        "horsecart_R": "erő, amellyel a talaj visszatartja a kerekeket",
+        "horsecart_a": "mindkettő gyorsulása",
+        "horsecart_T": "húzóerő a ló és a szekér között",
+        "horsecart_g": "nehézségi gyorsulás, 9,81",
+        "horsecart_c": "gördülési ellenállás, a szekér súlyának része",
+        "horsecart_Fmax": "a legnagyobb tolás megcsúszás nélkül",
+        "horsecart_mus": "tapadási súrlódási együttható, 0,1",
+        "horsecart_t": "idő a lépésig",
+        "horsecart_v": "a lépés sebessége, 1,94"
+      }
+    }
+  }
+}

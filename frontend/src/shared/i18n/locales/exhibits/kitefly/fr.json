@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "kitefly": {
+      "at": {
+        "meadow": "Dans un pré, un cerf-volant monte au bout d’un fil. Le vent souffle régulièrement de la gauche, la main tient le fil. Le cerf-volant monte, ralentit et reste immobile en l’air.",
+        "you": "Ramenez le fil ou laissez-le filer. Renforcez le vent et alourdissez le cerf-volant. Quand monte-t-il, et quand descend-il ?"
+      },
+      "view_sky": "Le pré vu de côté : la main, le fil, le cerf-volant et son trajet",
+      "view_forces": "Les quatre forces sur le cerf-volant, sous forme de flèches",
+      "view_chart": "L’angle du fil pour chaque vent, pour ce cerf-volant",
+      "view_trick": "L’angle du fil pour chaque vent, pour un cerf-volant attaché à plat et un autre attaché incliné",
+      "sky": {
+        "wind": "Vent : {{wind}}"
+      },
+      "forces": {
+        "lift": "Portance",
+        "drag": "Traînée",
+        "weight": "Poids",
+        "pull": "Traction du fil",
+        "caption": "Les forces à cet instant. La plus longue flèche est toujours dessinée à la même longueur, les nombres disent leur intensité. Quand le cerf-volant est immobile, elles s’annulent."
+      },
+      "chart": {
+        "angle": "Angle du fil",
+        "wind": "Vent en m/s",
+        "caption": "L’inclinaison du fil une fois le cerf-volant au repos. Le point correspond à votre vent. Au repos, aucun vent ne porte ce cerf-volant au-dessus de la ligne pointillée."
+      },
+      "trick": {
+        "flat": "à plat : {{deg}}°",
+        "steep": "incliné : {{deg}}°",
+        "caption": "Le même cerf-volant, attaché de deux façons. Les pointillés indiquent la plus forte pente possible du fil."
+      },
+      "play": {
+        "title": "Tenez le fil",
+        "hint": "Attendez que le cerf-volant soit immobile. Ramenez alors le fil, tenez-le de nouveau, puis laissez-le filer. Essayez la même chose avec un vent de 2 m/s.",
+        "again": "Relâcher le cerf-volant",
+        "caption": "Les lignes sont espacées de 10 m. Le cerf-volant et la personne sont dessinés beaucoup trop grands. Les points montrent le trajet du cerf-volant.",
+        "reel": "La main",
+        "reel_in": "ramener",
+        "reel_hold": "tenir",
+        "reel_out": "laisser filer",
+        "wind": "Vent",
+        "wind_hint": "La vitesse de l’air au-dessus du pré, la même partout.",
+        "tilt": "Inclinaison du cerf-volant face au vent",
+        "tilt_hint": "L’inclinaison de la surface dans le vent. Sur un vrai cerf-volant, on la règle avec la bride, les petits fils entre le cerf-volant et la ligne.",
+        "mass": "Masse du cerf-volant",
+        "mass_hint": "Avec l’armature et la queue. La surface reste toujours de 0,5 m².",
+        "pace": "Vitesse de la main",
+        "pace_hint": "La vitesse à laquelle le fil raccourcit ou s’allonge, entre 10 m et 60 m.",
+        "tiles": "Le cerf-volant maintenant",
+        "angle_tile": "Angle avec le sol",
+        "height_tile": "Hauteur au-dessus de la main",
+        "line_tile": "Fil déroulé",
+        "felt_tile": "Vent ressenti par le cerf-volant",
+        "least_tile": "Vent minimal nécessaire",
+        "limit_tile": "Angle maximal au repos",
+        "status": {
+          "rests": "Le cerf-volant est immobile. Le fil monte à {{angle}}°, le cerf-volant est à {{height}} m de haut et tire avec {{pull}} N.",
+          "rises": "Le cerf-volant monte.",
+          "rises_in": "Vous tirez, le cerf-volant ressent plus de vent et monte.",
+          "rises_out": "Le fil file, et le cerf-volant monte quand même.",
+          "sinks": "Le cerf-volant descend.",
+          "sinks_in": "Le fil raccourcit si vite que le cerf-volant perd de la hauteur.",
+          "sinks_out": "Le cerf-volant recule avec le vent, en ressent moins et descend.",
+          "level": "Le cerf-volant garde sa hauteur pour l’instant.",
+          "lies": "Le cerf-volant est au sol. Tant que vous ne tirez pas, seul un vent de plus de {{least}} m/s le porte.",
+          "lifts": "Le cerf-volant est au sol. Ce vent pourrait le porter."
+        }
+      },
+      "model": {
+        "intro": "Un cerf-volant est plus lourd que l’air. Ce qui le tient en haut, c’est l’air qui arrive sur sa surface inclinée : il est dévié vers le bas et pousse en retour le cerf-volant vers le haut. Cette part s’appelle la portance. En même temps, l’air le repousse dans le sens du vent, c’est la traînée.",
+        "air": "Les deux forces croissent avec le carré du vent : deux fois plus de vent, quatre fois plus de force. Les deux coefficients disent leur grandeur pour une inclinaison donnée.",
+        "balance_intro": "S’y ajoutent le poids et la traction du fil. Le cerf-volant est immobile quand les quatre s’annulent. Le fil ne peut tirer que dans sa propre direction. Il prend donc exactement la pente qui compense ce que laissent les trois autres.",
+        "balance": "Vers le haut, il reste la portance moins le poids, dans le sens du vent la traînée. Les deux donnent l’angle du fil et sa traction.",
+        "numbers": "Le cerf-volant de cette page a une surface de 0,5 m², une masse de 150 g et une inclinaison de 15° face au vent. À 5 m/s, la portance vaut 5,2 N, la traînée 3,4 N et le poids 1,5 N. Le fil monte à 48° et tire avec 5,0 N. À 10 m/s, c’est 55°, mais 23,6 N : beaucoup plus de traction, à peine plus de hauteur.",
+        "ends": "Il y a deux limites. Sous la première valeur, la portance est plus petite que le poids et le cerf-volant reste au sol. Ici, c’est 2,7 m/s. Par vent très fort, le poids ne compte presque plus et l’angle s’approche de la seconde valeur. Ici, c’est 57°.",
+        "felt_intro": "Avant d’être immobile, le cerf-volant bouge lui-même. Ce qui compte alors n’est pas le vent au-dessus du pré, mais le vent que ressent le cerf-volant.",
+        "felt": "On retranche du vent le mouvement propre du cerf-volant. Qui le tire contre le vent lui donne plus de vent. Qui le laisse partir avec le vent lui en retire.",
+        "reel": "Un exemple avec 30 m de fil à 5 m/s : ramenez-le à 2 m/s, et après 5 s il est à 69° au lieu de 48°. Mais le cerf-volant ne gagne que 0,3 m, puis il descend, car le fil raccourcit. Laissez filer de 30 m à 40 m, et il descend d’abord de 22 m à 15 m. Ensuite seulement il monte à 30 m. Par un vent de 2 m/s seulement, ramener vite le fil soulève le cerf-volant du sol jusqu’à 18 m s’il y a 40 m de fil au départ. Après, il redescend.",
+        "to_wing": "D’où vient la portance, une autre page le montre :"
+      },
+      "computed": {
+        "intro": "Ici, le cerf-volant est une surface plane à quatre coins, de 1 m de large et 1 m de long. Il existe des formules pour ces surfaces.",
+        "plate": "La première formule donne la portance d’une surface courte et large. La seconde donne la traînée : une part pour la surface inclinée, une part pour les tourbillons sur ses bords.",
+        "source": "La traînée et l’équilibre viennent des pages de la NASA sur les cerfs-volants, la portance est celle de Helmbold. La NASA la calcule autrement et trouve un coefficient de 1,30 à 15°. Dans une soufflerie de Málaga, c’était environ 0,63 sur une plaque lisse, la formule de Helmbold donne 0,68. Pour la traînée, la plaque n’avait qu’environ 0,19, ici c’est 0,44. La différence représente l’armature, la toile et la queue, c’est une hypothèse. Avec les valeurs de la plaque, le fil serait par vent fort à environ 73° au lieu de 57°.",
+        "motion": "En chemin, la loi de Newton s’applique : la somme des quatre forces change le mouvement. Le fil est un ressort raide qui ne peut que tirer. S’il n’est pas tendu, il ne tire pas du tout.",
+        "steps": "Le calcul avance par pas de 5 ms, avec la méthode de Runge et Kutta. Le cerf-volant garde toujours la même inclinaison par rapport au vent qu’il ressent. La NASA suppose la même chose pour un cerf-volant en équilibre.",
+        "left_out": "Sont laissés de côté : le poids du fil et le vent qui le pousse (tous deux gardent plus bas un cerf-volant au bout d’un long fil), les rafales, le vent plus fort en hauteur, le balancement latéral et le décrochage. La page ne calcule pas comment la bride et la queue règlent l’inclinaison, elle la suppose donnée."
+      },
+      "sweet": {
+        "line": "C’est justement le fil qui tient le cerf-volant en l’air. Sans lui, il partirait bientôt avec le vent, ne sentirait presque plus d’air et tomberait. Le fil le retient pour que l’air soit obligé de passer.",
+        "ratio": "Alors pourquoi ne monte-t-il pas sans fin ? Plus de vent augmente la portance, mais la traînée dans la même mesure. Leur rapport reste le même, et à la fin lui seul compte. Un vent plus fort fait seulement que le poids compte moins.",
+        "bridle": "C’est pourquoi l’inclinaison compte. À 4 m/s, le fil du cerf-volant attaché incliné est à 43°, celui du cerf-volant à plat seulement à 17°. À 12 m/s, c’est l’inverse, 55° contre 58° : la surface à plat freine moins.",
+        "hand": "Et avec la main, vous pouvez faire du vent vous-même. Ramener le fil donne du vent au cerf-volant, le laisser filer lui en retire. Mais on ne garde de la hauteur que s’il y a finalement plus de fil dehors ou si le vent se renforce."
+      },
+      "symbols": {
+        "L": "portance, perpendiculaire au vent",
+        "D": "traînée, dans le sens du vent",
+        "rho": "masse volumique de l’air",
+        "V": "vent que ressent le cerf-volant",
+        "A": "surface du cerf-volant",
+        "CL": "coefficient de portance",
+        "CD": "coefficient de traînée",
+        "beta": "angle du fil avec le sol",
+        "W": "poids du cerf-volant",
+        "T": "traction du fil",
+        "V0": "vent minimal qui porte le cerf-volant",
+        "betainf": "angle dont le fil s’approche par vent fort",
+        "Vvec": "vent que ressent le cerf-volant, avec sa direction",
+        "w": "vent au-dessus du pré",
+        "v": "vitesse du cerf-volant",
+        "alpha": "inclinaison du cerf-volant face au vent",
+        "Lambda": "largeur au carré divisée par la surface, ici 2",
+        "m": "masse du cerf-volant",
+        "t": "temps",
+        "r": "distance du cerf-volant à la main",
+        "s": "longueur de fil déroulée",
+        "k": "raideur du fil",
+        "c": "frottement dans le fil"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kitefly": {
+          "plate": {
+            "title": "Portance d’une plaque en soufflerie : environ 0,43",
+            "setting": "5 m/s de vent, 10° d’inclinaison.",
+            "reads": "Le coefficient de portance, c’est-à-dire la portance sans le vent ni la surface.",
+            "why": "Vérifie la formule de la portance avec une mesure. La page trouve 0,45. La valeur mesurée a été lue à l’œil sur un graphique."
+          },
+          "square": {
+            "title": "Deux fois plus de vent, quatre fois plus de portance",
+            "setting": "10 m/s de vent, 15° d’inclinaison.",
+            "reads": "Combien de fois la portance est plus grande qu’à 5 m/s.",
+            "why": "Vérifie que la force croît avec le carré du vent."
+          },
+          "pulled": {
+            "title": "Ramener le fil fait du vent : 3 m/s",
+            "setting": "2 m/s de vent, 15° d’inclinaison. Le cerf-volant est au sol, la main peut tirer à 1 m/s.",
+            "reads": "Le vent que ressent le cerf-volant quand on le tire contre le vent à 1 m/s.",
+            "why": "Vérifie que le mouvement du cerf-volant s’ajoute au vent. Le nombre vaut pour l’instant où il avance au sol à cette vitesse."
+          },
+          "angle": {
+            "title": "L’angle à 5 m/s : 48°",
+            "setting": "5 m/s de vent, 15° d’inclinaison, 150 g.",
+            "reads": "La pente du fil quand le cerf-volant est au repos.",
+            "why": "Vérifie tout l’équilibre. Aucun angle mesuré pour un tel cerf-volant n’a été trouvé.",
+            "step": "La portance vaut 5,234 N, le poids 1,471 N, la traînée 3,355 N. Le quotient est 1,121, la tangente de 48,3°."
+          },
+          "least": {
+            "title": "Le vent minimal : 2,65 m/s",
+            "setting": "2,6 m/s de vent, juste trop peu, 15° d’inclinaison, 150 g.",
+            "reads": "Le vent auquel la portance atteint tout juste le poids.",
+            "why": "Vérifie à partir de quand le cerf-volant décolle.",
+            "step": "On égale la portance et le poids, puis on isole le vent."
+          },
+          "limit": {
+            "title": "La limite par vent fort : 57°",
+            "setting": "12 m/s de vent, 15° d’inclinaison, 150 g.",
+            "reads": "L’angle dont le fil s’approche. Il n’est jamais tout à fait atteint.",
+            "why": "Vérifie que plus de vent ne fait pas monter le cerf-volant sans fin.",
+            "step": "Par vent très fort, le poids disparaît de l’équation. Il reste le quotient des coefficients, 1,560, la tangente de 57,3°."
+          }
+        }
+      },
+      "symbols": {
+        "kitefly_L": "portance, perpendiculaire au vent",
+        "kitefly_D": "traînée, dans le sens du vent",
+        "kitefly_W": "poids du cerf-volant",
+        "kitefly_CL": "coefficient de portance",
+        "kitefly_CD": "coefficient de traînée",
+        "kitefly_V": "vent que ressent le cerf-volant",
+        "kitefly_rho": "masse volumique de l’air",
+        "kitefly_A": "surface du cerf-volant",
+        "kitefly_alpha": "inclinaison du cerf-volant face au vent",
+        "kitefly_Lambda": "largeur au carré divisée par la surface, ici 2",
+        "kitefly_L10": "portance à 10 m/s",
+        "kitefly_L5": "portance à 5 m/s",
+        "kitefly_w": "vent au-dessus du pré",
+        "kitefly_u": "vitesse à laquelle on ramène le fil",
+        "kitefly_beta": "angle du fil avec le sol",
+        "kitefly_V0": "vent minimal qui porte le cerf-volant",
+        "kitefly_betainf": "angle dont le fil s’approche par vent fort"
+      }
+    }
+  }
+}

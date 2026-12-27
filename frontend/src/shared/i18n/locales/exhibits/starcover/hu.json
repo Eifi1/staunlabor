@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "starcover": {
+      "view_shadow": "Balra egy kisbolygó árnyéka végigsöpör a megfigyelők során, jobbra mindegyikük mellett áll, mettől meddig nem látszott a csillag",
+      "view_trick": "Ugyanazok a sávok kétszer: balra jó órákkal a kő körvonala, jobbra rossz órákkal egymáshoz képest elcsúszva",
+      "scene": {
+        "ground": "A földön",
+        "record": "A csillag eltűnt",
+        "seconds": "másodperc a közép előtt és után",
+        "km": "{{km}} km"
+      },
+      "trick": {
+        "right": "Jó órák",
+        "wrong": "Rossz órák",
+        "size": "Átmérő {{km}} km",
+        "caption": "Jobbra minden óra másképp jár rosszul, többnyire legfeljebb 1 s-mal. Minden sáv elcsúszik, egyik sem lesz hosszabb vagy rövidebb."
+      },
+      "at": {
+        "night": "Éjszaka van, valahol a Földön. Húsz ember áll egy hosszú sorban, és mind ugyanazt a csillagot nézik. Egy kisbolygó elvonul előtte. Maga a kisbolygó szabad szemmel nem látható, de az árnyéka végigsöpör a talajon.",
+        "watch": "Van, akinél a csillag néhány másodpercre kialszik, másnál nem. Mindenki csak ezt méri. Mit tudnak utána a kőről?"
+      },
+      "play": {
+        "title": "Az árnyék mérése",
+        "hint": "Engedje el az árnyékot. Azután állítsa el az órákat, és figyelje, melyik szám nem mozdul.",
+        "caption": "Balra felülről: az árnyék és a megfigyelők, kitöltve, amíg látják a csillagot. Jobbra minden sáv olyan hosszú, mint az a kődarab, amely a csillagot eltakarta. Nagyon rossz óráknál egyes sávok kicsúsznak a képből.",
+        "pass": "Árnyék indítása",
+        "redraw": "Új hibák sorsolása",
+        "shape": "A kő",
+        "shapes": {
+          "ellipse": "Ovális",
+          "twin": "Két rög"
+        },
+        "outline": "A kő körvonala látsszon",
+        "outline_hint": "A valódi körvonal, amelyet a megfigyelők nem ismernek.",
+        "count": "Megfigyelők",
+        "count_hint": "Egyenletesen állnak. A modellben a sor másfélszer olyan hosszú, mint a kő.",
+        "clock": "Az órák hibája",
+        "clock_hint": "Egy óra jellemző hibája. A kezdetet és a véget egyformán érinti.",
+        "press": "A gombnyomás hibája",
+        "press_hint": "Minden egyes gombnyomás jellemző hibája, hol túl korán, hol túl későn.",
+        "tilt": "A kő elfordulása",
+        "tilt_hint": "A hosszú tengely és az árnyék útja közti szög.",
+        "length": "A kő hossza",
+        "length_hint": "A leghosszabb, amit az árnyéka mérhet.",
+        "ratio": "Szélesség és hossz aránya",
+        "ratio_hint": "Az 1 kerek.",
+        "speed": "Az árnyék sebessége",
+        "speed_hint": "A Föld és a kisbolygó pályájából következik, és előre ismert.",
+        "measured_tile": "Mért átmérő",
+        "measured_note": "±{{km}} km a gombnyomás miatt",
+        "measured_none": "legalább két idő kell hozzá",
+        "true_tile": "Valódi átmérő",
+        "time_tile": "Leghosszabb idő",
+        "chord_tile": "Leghosszabb kődarab",
+        "strip_tile": "Az emberek távolsága",
+        "area_tile": "Az árnyék mért területe",
+        "shift_tile": "Csúszás az óra miatt",
+        "status": {
+          "passing": "Az árnyék éppen elvonul.",
+          "none": "Senki sem jelentett időt. Az árnyék az emberek között haladt át.",
+          "one": "Egyetlen idő: {{time}} s, vagyis ezen a helyen {{km}} km kő. Többet nem árul el.",
+          "sized": "{{of}} emberből {{hits}} jelentett használható időt. Az idejükből {{km}} km közepes átmérő adódik, a valódi {{real}} km.",
+          "clock": "A rossz órák eltolták a sávokat, de nem nyújtották meg őket.",
+          "press": "A pontatlan gombnyomás hosszabbá vagy rövidebbé teszi a sávokat.",
+          "lost": "Az árnyék áthaladt valaki fölött, de nem lett belőle használható idő: a gombnyomás túl pontatlan volt."
+        }
+      },
+      "model": {
+        "shadow": "A csillag olyan messze van, hogy a fénye párhuzamosan érkezik. Ezért az árnyék a Földön akkora, mint maga a kisbolygó. Másodpercenként néhány kilométert halad. Hogy pontosan mennyit, azt a pályák mondják meg.",
+        "chord": "Sebesség szorozva idővel: ez hosszúság. Ennyi kő vonult el a csillag előtt. Mivel mindenki máshol áll, mindenki más darabot mér.",
+        "line": "Ha a darabokat a helyes távolságban egymás mellé tesszük, kirajzolódik a körvonal. Minden darab az embere körüli talajsávot képviseli.",
+        "area": "Az összes darab összege szorozva egy sáv szélességével nagyjából az árnyék területét adja.",
+        "size": "A közepes átmérő egy ugyanekkora területű kör átmérője.",
+        "numbers": "Az oldal köve kezdetben 100 km hosszú és 70 km széles, az emberek 7,5 km-re állnak egymástól. Húszból tízen látják eltűnni a csillagot, legfeljebb 4,43 s időre. Ez 88,7 km kő. Együtt 83,4 km közepes átmérőt adnak, a valódi 83,7.",
+        "clocks": "A rosszul járó óra a kezdetet és a véget egyformán tolja el. A darab előre vagy hátra csúszik a képen.",
+        "shift": "Ennyit csúszik. 20 km/s sebességnél és 1 s hibánál ez már 20 km."
+      },
+      "computed": {
+        "solved": "Az oldal kész képletekkel számol, időlépések nélkül. Az órák és a gombnyomás hibáit haranggörbékből sorsolja.",
+        "spread": "Nagyjából ennyire teszi bizonytalanná a gombnyomás az átmérőt. Nyomásonként 0,2 s hibával és húsz emberrel ez 1,0 km.",
+        "more": "Tíz emberrel 1,5 km, negyvennel 0,7 km: négyszer annyi ember nagyjából felezi a hibát. Ehhez jönnek még az emberek közti hézagok.",
+        "left_out": "Kimaradnak a felhők, a kő forgása, a szélénél elhajló fény és az út téves előrejelzése. Aki szemmel mér, fényes csillagnál legfeljebb körülbelül 1,5 s késéssel reagál. Ma többnyire pontos idejű videokamerák rögzítik. Az árnyék pedig lapos: nem árulja el, milyen vastag a kő a látóirányban."
+      },
+      "sweet": {
+        "answer": "Megmérjük, meddig takar el egy csillagot. Az árnyék sebessége szorozva ezzel az idővel a kő hossza azon a helyen. Sok ember egymás mellett sok ilyen darabot mér, és ezek kirajzolják a körvonalát.",
+        "slide": "A szép benne: a mérethez az óráknak nem is kell egyformán járniuk. A rossz óra eltol egy darabot, de nem teszi hosszabbá. Az összeg megmarad, így a terület is. Csak az alakhoz kell minden órának jól járnia.",
+        "real": "1983. május 29-én 130 helyről követték, ahogy a Pallas kisbolygó eltakart egy csillagot. 2017 júliusában 24 állomás várta az Arrokoth árnyékát, messze a Neptunuszon túl. Öt találkozott vele, és az öt darab két összetapadt rögöt árult el. 2019. január 1-jén egy űrszonda elrepült mellette, és megerősítette ezt.",
+        "transit_link": "Egy távoli bolygó is elárulja magát, amikor elvonul a csillaga előtt:",
+        "rubble_link": "Miből áll sok kisbolygó:"
+      },
+      "symbols": {
+        "L": "a kő hossza, amelyet az i-edik ember mér",
+        "v": "az árnyék sebessége",
+        "T": "az idő, ameddig az i-edik embernél nem látszik a csillag",
+        "A": "az árnyék területe",
+        "w": "az egy emberre jutó sáv szélessége",
+        "d": "közepes átmérő",
+        "x": "a távolság, amennyit egy darab csúszik",
+        "u": "egy óra hibája",
+        "sd": "az átmérő bizonytalansága",
+        "s": "egy gombnyomás jellemző hibája",
+        "n": "az időt jelentő emberek száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcover": {
+          "diomedes": {
+            "title": "6 másodperc 101,5 km-re",
+            "setting": "Kerek kő, 101,504 km, 16,49 km/s, egy ember középen.",
+            "reads": "A hossz osztva a sebességgel megadja, meddig nem látszik a csillag.",
+            "why": "Valódi méréssel vet össze: K. Bender 6,157 s időt mért a Diomedes kisbolygónál 2020. november 1-jén. A modell 6,155 s időt mond."
+          },
+          "central": {
+            "title": "Négy képen át sötét",
+            "setting": "Kerek kő, 40 km, 20 km/s, egy ember középen.",
+            "reads": "A hossz osztva a sebességgel megadja, meddig nem látszik a csillag.",
+            "why": "Az Arrokoth-mérés tervével vet össze: négy kép, egyenként 0,5 s."
+          },
+          "clock": {
+            "title": "0,86 másodperc 21 km",
+            "setting": "25 km/s, az órák hibája 0,86 s.",
+            "reads": "A sebesség szorozva az időhibával megadja, mennyit csúszik egy darab.",
+            "why": "Azt ellenőrzi, mit tesz egy időhiba a hellyel: itt 21,5 km, a forrásban kerekítve 21."
+          },
+          "mathilde": {
+            "title": "A Mathilde átmérője",
+            "setting": "Ovális kő, 68,1-szer 44,0 km, negyven ember.",
+            "reads": "Oválisnál a közepes átmérő a hossz és a szélesség szorzatának gyöke.",
+            "why": "A területen át vezető utat ellenőrzi: 54,8 km a mért időkből, 54,7 km a forrásban."
+          },
+          "band": {
+            "title": "Olyan széles, mint a kő",
+            "setting": "Kerek kő, 100 km, negyven ember, 3,75 km-re egymástól.",
+            "reads": "Az árnyékban álló emberek száma szorozva a távolságukkal megadja a sáv szélességét.",
+            "why": "Azt ellenőrzi, hogy az árnyék sávja olyan széles, mint a kő. 26 ember áll benne, ez 97,5 km; egy távolságnál finomabban nem lehet."
+          },
+          "slid": {
+            "title": "Rossz órák, azonos méret",
+            "setting": "Kerek kő, 100 km, húsz ember, az órák hibája 1 s.",
+            "reads": "A hosszak összege szorozva a távolsággal a területet adja, ebből következik az átmérő.",
+            "why": "Azt ellenőrzi, hogy a rossz órák semmit sem változtatnak az átmérőn: 100,4 km velük és nélkülük.",
+            "step": "A források szerint csak a darabok helye szenved, a hosszuk nem, és az egyforma hosszú darabokból álló területek egyenlők. A kerek kő minden darabja a Pitagorasz-tételből következik."
+          }
+        }
+      },
+      "symbols": {
+        "starcover_T": "az idő, ameddig nem látszik a csillag",
+        "starcover_L": "a kő hossza ezen a helyen",
+        "starcover_v": "az árnyék sebessége",
+        "starcover_x": "a távolság, amennyit egy darab csúszik",
+        "starcover_u": "az óra hibája",
+        "starcover_d": "közepes átmérő",
+        "starcover_a": "az ovális hossza",
+        "starcover_b": "az ovális szélessége",
+        "starcover_n": "az árnyékban álló emberek száma",
+        "starcover_w": "az emberek távolsága",
+        "starcover_Li": "a kő hossza, amelyet az i-edik ember mér"
+      }
+    }
+  }
+}

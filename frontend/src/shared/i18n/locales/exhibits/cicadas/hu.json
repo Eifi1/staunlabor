@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "cicadas": {
+      "at": {
+        "swarm": "Az Egyesült Államok keleti részén élnek olyan kabócák, amelyek csak 13 vagy 17 évente jönnek elő a földből, akkor viszont szinte mind egyszerre és óriási számban. A köztes éveket lárvaként a fák gyökerénél töltik. Miért ilyen sokáig, és miért éppen két prímszám?",
+        "try": "Állítson a rajjal szembe egy vetélytársat, amelynek saját ciklusa van, és nézze meg, mikor jönnek ugyanabban az évben. Minden számított, nem megfigyelt. Hogy ilyen vetélytárs áll-e a 17 év mögött, az csak feltevés."
+      },
+      "view_sheet": "Naptár tizennégy sorral, rajonként eggyel: az első oszlopban a raj évei állnak, mellettük a vetélytárs évei",
+      "view_luck": "Diagram: a megtalált rajok aránya 10–20 éves ciklusokra, a legkedvezőbbtől a legkedvezőtlenebb kezdésig",
+      "key": {
+        "swarm": "csak a raj",
+        "rival": "csak a vetélytárs",
+        "both": "mindkettő ugyanabban az évben"
+      },
+      "drawing": {
+        "year": "Év",
+        "pair": "Raj {{cycle}}, vetélytárs {{rival}} év"
+      },
+      "chart": {
+        "cycle": "A raj ciklusa, év",
+        "caption": "A megtalált rajok aránya, 2–9 éves vetélytársakra átlagolva. Oszlopok: a legkedvezőbbtől a legkedvezőtlenebb kezdésig. Szaggatott vonal: az összes kezdés átlaga, 22,9 %, minden ciklusnál ugyanannyi. 11, 13, 17 és 19 évnél a kezdés nem számít, ezért ott csak egy pont áll. Szürke háttér: a választott ciklus."
+      },
+      "play": {
+        "title": "Két ciklus, egy naptár",
+        "hint": "Változtassa meg a raj ciklusát egy évvel, majd a vetélytárs kezdését. Vagy indítsa újra az éveket az elejétől.",
+        "caption": "Minden kocka egy év, minden sor egy rajjal kezdődik. A vetélytárs végigvándorol az oszlopokon, vagy néhányban fogva marad.",
+        "years": "év",
+        "cycle": "A raj ciklusa",
+        "cycle_hint": "A raj a 0. évben jön, aztán mindig ennyi év múlva. A természetben ez 13 vagy 17.",
+        "rival": "A vetélytárs ciklusa",
+        "rival_hint": "Egy elképzelt ragadozó, amely néhány évente gyakori, vagy egy másik kabóca.",
+        "start": "A vetélytárs első éve",
+        "start_hint": "Ebben az évben jön először. 0-nál a kettő együtt indul.",
+        "shorter": "Egy évvel rövidebb ciklus",
+        "broods": "17 a 13 ellen",
+        "multiple_tile": "Legkisebb közös többszörös",
+        "share_tile": "Megtalált rajok",
+        "worst_tile": "A legkedvezőtlenebb kezdéssel",
+        "average_tile": "Az összes kezdés átlaga",
+        "status": {
+          "running": "Telnek az évek …",
+          "pair": "{{cycle}} év {{rival}} év ellen:",
+          "any_start": "A vetélytárs minden {{every}} rajból egyet talál el, {{gap}} évente. Ez bármely kezdésnél így van.",
+          "this_start": "A vetélytárs minden {{every}} rajból egyet talál el, {{gap}} évente. Van viszont olyan kezdés, amellyel soha egyet sem.",
+          "always": "A vetélytárs minden rajnál ott van. Bármely más kezdéssel egyiknél sem lenne.",
+          "never_all": "Soha nem találkoznak. Ez a kezdésen múlik: ha a vetélytárs a 0. évben indulna, minden rajnál ott lenne.",
+          "never_some": "Soha nem találkoznak. Ez a kezdésen múlik: ha a vetélytárs a 0. évben indulna, minden {{every}} rajból egyet eltalálna."
+        }
+      },
+      "model": {
+        "intro": "A számítás két, egész évekből álló ciklussal dolgozik: a rajéval és egy vetélytárséval. Ez lehet néhány évente gyakori ragadozó vagy egy másik kabóca, amellyel a raj kereszteződne.",
+        "meet": "Ha a kettő találkozik, ennyi év telik el a következő alkalomig: ez a legkisebb közös többszörös. 17 és 4 évnél 68, 16 és 4 évnél csak 16.",
+        "broods": "Két adott, 13 és 17 éves raj csak 221 évente esik egybe. 2024-ben a XIII. raj (17 év) és a XIX. raj (13 év) ugyanabban az évben jött elő. Ez a pár legutóbb 1803-ban tette ezt, és legközelebb 2245-ben fogja. Más pároknak más éveik vannak, a IV. és a XXIII. rajnak például 2015.",
+        "share": "A rajok ekkora részét találja el. A kezdés dönt: ha s nem osztható maradék nélkül g-vel, a kettő soha nem találkozik.",
+        "start": "Például 16 év 4 ellen: ha ugyanabban az évben indulnak, a vetélytárs minden rajnál ott van. Ha egy évvel később indul, soha. 17 évnél bármely kezdésből minden 4 rajból egyet talál el.",
+        "average": "Az összes kezdésre átlagolva a 16 és a 17 évet ugyanolyan gyakran találja el: minden 4 rajból egyet. A prímszám tehát átlagosan nem segít. A legrosszabb esettől véd, cserébe lemond a legjobbról.",
+        "many": "Hogy mind egyszerre jönnek, azt jobban értjük: a madarak jóllaknak. Egy 1982-es vizsgálatban nem ettek többet ott, ahol több kabóca volt, így ott egy-egy állat nagyobb biztonságban élt. Helyenként négyzetméterenként több mint 370 kabóca van.",
+        "satiated": "Ha a ragadozók együtt rögzített számú, E állatot esznek meg, egy kabóca kockázata a raj méretével csökken: kétszer annyi állat, feleakkora kockázat. Ez addig igaz, amíg N nagyobb, mint E.",
+        "guesses": "A prímszámra két feltevés van. Az egyik: a ciklus kitér a rövidebb ciklusú ragadozók elől. A másik: megakadályozza, hogy különböző ciklusú rajok kereszteződjenek, mert az utódok rossz időben és túl kevesen jönnének elő. Számítógépes modellekben a prímszámú ciklusok valóban győztek, de csak bizonyos feltevések mellett, például ha valami időnként összehangolja a rajokat.",
+        "doubts": "Egyik sincs bizonyítva. Nem ismerünk ilyen ciklusú ragadozót, és senki sem talált 13 és 17 év közötti ciklusú kabócákat, amilyeneket a kereszteződésnek adnia kellene. Indiában és Fidzsin más kabócák 4, illetve 8 évente jönnek. Az 1 és 20 közötti számok közül pedig nyolc prím: véletlen is lehet.",
+        "primes": "Mik a prímszámok, és hogyan lehet megtalálni őket:"
+      },
+      "computed": {
+        "closed": "Mindent egész években számolunk. Minden rajnál megnézzük, hogy a vetélytárs ugyanabban az évben jön-e; m raj után a minta ismétlődik.",
+        "mean": "Az átlag mind az m kezdésre: minden g kezdésből egy illik, és ekkor a rajok g/m részét találja el. Így g kiesik, vele együtt a raj ciklusa is.",
+        "lineup": "A diagram 2–9 éves vetélytársakra átlagol, mert mindegyik rövidebb minden ábrázolt ciklusnál. Ez az oldal választása; más vetélytársakkal más százalékok jönnének ki. A legrosszabbul 12 évvel lehet járni: 65 % a legkedvezőtlenebb, 4 % a legkedvezőbb kezdéssel.",
+        "left_out": "Kimarad minden, ami él: hány állat bújik elő, hányat esznek meg, hogyan szaporodnak, és hogy néhányuk egy vagy négy évvel korábban vagy később jön. Az oldal azt mutatja, mit tenne egy ciklus, nem azt, hogyan alakult ki a 17 év."
+      },
+      "sweet": {
+        "why": "Egy prímszámnak semelyik kisebb számmal nincs közös osztója az 1-en kívül. Ezért egyetlen rövidebb ciklus sem tud rákapcsolódni a 17-re: minden rajnál saját ciklusának más évében jár, és mindegyiken végig kell mennie, mire újra egybeesnek.",
+        "product": "Közös osztó nélkül a legkisebb közös többszörös a két ciklus teljes szorzata.",
+        "which": "Ugyanez igaz a 11-re, a 13-ra és a 19-re. 17 évnél a találkozások ritkábbak, mint 13-nál, 19-nél még ritkábbak; a megtalált rajok aránya mindegyiknél ugyanaz. Hogy miért éppen 17, azt ez a számítás tehát nem mondja meg.",
+        "answer": "Miért tehát 17 évente? Az, hogy mind egyszerre jönnek, mindegyiküket védi. A hosszú ciklus talán a jégkorszakok hidegében alakult ki. A prímszám talán segít kitérni más ciklusok elől. Biztosan senki sem tudja."
+      },
+      "symbols": {
+        "T": "évek egyik találkozástól a következőig",
+        "lcm": "legkisebb közös többszörös",
+        "n": "a raj ciklusa",
+        "m": "a vetélytárs ciklusa",
+        "g": "a két ciklus legnagyobb közös osztója",
+        "p": "a vetélytárs által megtalált rajok aránya",
+        "s": "a vetélytárs első éve, az első rajtól számítva",
+        "mod": "az osztás maradéka",
+        "mean": "a megtalált rajok aránya az összes kezdés átlagában",
+        "f": "egy kabóca kockázata, hogy megeszik",
+        "E": "a ragadozók által összesen megevett kabócák száma",
+        "N": "a raj kabócáinak száma"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cicadas_T": "évek egyik találkozástól a következőig",
+        "cicadas_lcm": "legkisebb közös többszörös",
+        "cicadas_n": "a raj ciklusa",
+        "cicadas_m": "a vetélytárs ciklusa",
+        "cicadas_g": "a két ciklus legnagyobb közös osztója",
+        "cicadas_p": "a vetélytárs által megtalált rajok aránya",
+        "cicadas_s": "a vetélytárs első éve, az első rajtól számítva",
+        "cicadas_mod": "az osztás maradéka",
+        "cicadas_mean": "a megtalált rajok aránya az összes kezdés átlagában"
+      },
+      "cases": {
+        "cicadas": {
+          "together": {
+            "setting": "Raj 17 év, vetélytárs 13 év, első év 0.",
+            "title": "13 és 17 év",
+            "reads": "Tanaka és munkatársai (2009): egy 13 és egy 17 éves raj csak 221 évente jön együtt.",
+            "why": "A két találkozás közötti éveket a két valóban létező ciklusnál ellenőrzi."
+          },
+          "divides": {
+            "setting": "Raj 16 év, vetélytárs 8 év, első év 0.",
+            "title": "Az egyik ciklus osztja a másikat",
+            "reads": "Markus, Schulz és Goles (2002): ha a ragadozó ciklusa osztja a rajét, a raj értéke −1. Vagyis minden alkalommal megtalálja, 100 %-ban.",
+            "why": "A legrosszabb esetet ellenőrzi: a 8 osztja a 16-ot, és a kettő együtt indul."
+          },
+          "neighbour": {
+            "setting": "Raj 17 év, vetélytárs 8 év, első év 0.",
+            "title": "Egy évvel több",
+            "reads": "Markus, Schulz és Goles képletéből: a rajok 12,5 %-a, nyolcból egy.",
+            "why": "Azt ellenőrzi, mennyit számít egyetlen év: 17 a 16 helyett, ugyanaz a vetélytárs.",
+            "step": "A forrás a megtalált rajt −1-nek, a megkíméltet +1-nek számolja, és átlagban F = 1 − 2g/m adódik. A megtalált arány tehát (1 − F)/2 = g/m. Ha g = 1 és m = 8, ez 1/8."
+          },
+          "shared": {
+            "setting": "Raj 15 év, vetélytárs 6 év, első év 0.",
+            "title": "Egy közös osztó",
+            "reads": "Ugyanebből a képletből: a rajok fele, 50 %.",
+            "why": "A köztes esetet ellenőrzi: a 6 nem osztja a 15-öt, de mindkettő osztható 3-mal.",
+            "step": "g = 3 és m = 6 esetén F = 1 − 2 · 3/6 = 0: ugyanannyi megtalált, mint megkímélt raj. (1 − 0)/2 = 1/2."
+          },
+          "never": {
+            "setting": "Raj 14 év, vetélytárs 4 év, első év 1.",
+            "title": "Páros és páratlan évek",
+            "reads": "Toivonen és Fromhage (2020): két páros ciklus soha nem találkozik, ha az egyik páros, a másik páratlan években jön. Tehát 0 %.",
+            "why": "Azt ellenőrzi, hogy a kezdés számít: a 14 nem prím, itt mégis mindig megmenekül."
+          },
+          "average": {
+            "setting": "Raj 12 év, vetélytárs 6 év, első év 0.",
+            "title": "Átlagban nincs előny",
+            "reads": "Toivonen és Fromhage (2020): a prímszámú ciklusok általában nem ritkábban találkoznak másokkal. Kézzel számolva itt 16,7 %, ugyanannyi, mint 17 évnél.",
+            "why": "Az átlagot mutató csempét egy nem prím ciklusnál ellenőrzi.",
+            "step": "A 6 osztja a 12-t. A hat lehetséges kezdés közül a 0. évi minden rajt megtalál, a másik öt egyet sem: (100 % + 5 · 0 %)/6 = 16,7 %."
+          }
+        }
+      }
+    }
+  }
+}

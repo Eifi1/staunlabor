@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "soapboat": {
+      "at": {
+        "dish": "En un recipiente redondo con agua limpia hay un barco ligero y plano. En la popa lleva pegado un poco de jabón. En cuanto toca el agua, el barco arranca, sin motor y sin vela.",
+        "you": "Usted decide con qué fuerza actúa el jabón, qué tamaño tiene el barco y qué ancho el recipiente. En lugar de jabón, la popa puede llevar alcanfor, una sustancia que vuelve a evaporarse del agua."
+      },
+      "view_dish": "Un recipiente redondo visto desde arriba, con el barco en su recorrido",
+      "view_pull": "El barco desde arriba con flechas para el tirón del agua delante, detrás y a los lados",
+      "view_speed": "Velocidad del barco durante 40 segundos",
+      "play": {
+        "title": "Dejarlo salir",
+        "hint": "El barco está quieto hasta que usted lo pone en marcha. El reloj va tan rápido como en la realidad.",
+        "fuel": "En la popa",
+        "fuels": {
+          "soap": "Jabón",
+          "camphor": "Alcanfor"
+        },
+        "caption": "Cuanto más teñido está el recipiente, más agua está cubierta. Que el barco vaya en círculo y el aspecto de su estela están dibujados, no calculados; se calcula el viaje en línea recta.",
+        "at": "Tiempo desde la salida",
+        "at_hint": "Elegir un momento del viaje.",
+        "drop": "Debilitación en la popa",
+        "drop_hint": "Cuánto menos tira el agua detrás, por metro de ancho del barco. El agua limpia tiene 72,8 mN/m. La mayoría de los jabones lo reducen más o menos a la mitad; en un barco de alcanfor se halló una diferencia de 1,1 mN/m.",
+        "width": "Ancho del barco",
+        "width_hint": "Pruébelo: ¿cambia el ancho la velocidad?",
+        "length": "Largo del barco",
+        "length_hint": "Un barco más largo roza con más agua.",
+        "draft": "Calado",
+        "draft_hint": "A qué profundidad está el fondo plano. De ahí sale el peso: el barco pesa tanto como el agua que desplaza.",
+        "dish": "Diámetro del recipiente",
+        "dish_hint": "Un recipiente más grande tarda más en llenarse.",
+        "status": {
+          "still": "Detrás el agua tira tanto como delante: el barco no se mueve.",
+          "ready": "El barco está listo. Delante el agua tira con {{front}} mN, detrás con {{back}} mN.",
+          "going": "A los {{at}} s el barco va a {{speed}} cm/s. Delante el agua tira con {{front}} mN, detrás con {{back}} mN.",
+          "coasting": "A los {{full}} s todo el recipiente estaba lleno de jabón. Desde entonces el agua tira igual delante y detrás, y el barco sigue por inercia a {{speed}} cm/s.",
+          "stopped": "A los {{full}} s todo el recipiente estaba lleno de jabón. El barco está prácticamente parado."
+        },
+        "tiles": "Los números",
+        "push_tile": "Tirón hacia delante",
+        "push_note": "a la salida, delante menos detrás",
+        "steady_tile": "Velocidad de equilibrio",
+        "steady_note": "si delante el agua siguiera limpia",
+        "skin_tile": "Rozamiento en el fondo",
+        "bow_tile": "Resistencia en la proa",
+        "drag_note": "a esa velocidad",
+        "boat_tile": "Peso del barco",
+        "boat_note": "según superficie y calado",
+        "start_tile": "Aceleración a la salida",
+        "full_tile": "Recipiente lleno a los",
+        "full_note": "El alcanfor vuelve a irse lo bastante rápido.",
+        "last_tile": "Velocidad duradera",
+        "last_note": "mientras quede reserva",
+        "way_tile": "Camino en 40 s",
+        "last_note_soap": "Para entonces el recipiente está lleno."
+      },
+      "pull": {
+        "front": "delante {{force}} mN",
+        "back": "detrás {{force}} mN",
+        "caption": "Las flechas de delante y de detrás están a la misma escala. Las pequeñas de los lados se anulan."
+      },
+      "speed": {
+        "speed": "Velocidad (cm/s)",
+        "time": "Tiempo (s)",
+        "full": "lleno",
+        "caption": "A trazos, horizontal: la velocidad a la que tirón y resistencia serían iguales en agua limpia. A trazos, vertical: el recipiente está lleno de jabón."
+      },
+      "sweet": {
+        "pull": "En este modelo el jabón no empuja nada. El agua tira siempre de cada borde del barco, solo que los tirones se anulan. El jabón debilita el de detrás y gana el agua limpia de delante. Cuando hay jabón por todas partes, la diferencia desaparece y el viaje se acaba, aunque en la popa aún quede jabón.",
+        "width": "¿Es más rápido un barco más ancho? En este modelo, no. De un barco cinco veces más ancho se tira cinco veces más, pero también pesa cinco veces más y tiene cinco veces más resistencia. El ancho se cancela.",
+        "no_width": "Tirón y resistencia, ambos por metro de ancho: del ancho no queda nada. Solo cuentan la debilitación en la popa, el largo y el calado.",
+        "light": "Lo que sí lo hace más rápido es menos calado: con 1 mm en vez de 0,5 mm, la velocidad de equilibrio baja de 25 a 20,5 cm/s. Y con la mitad de la debilitación quedan dos tercios de la velocidad, porque la resistencia crece mucho con la velocidad.",
+        "to_oilfilm": "Lo fina y lo lejos que se extiende una gota sobre el agua:"
+      },
+      "model": {
+        "skin_intro": "Las partículas del agua se sujetan unas a otras. En la superficie eso se nota como un tirón, la tensión superficial: una fuerza por cada metro de borde. En agua limpia a 20 °C son 72,8 mN/m. El agua tira, pues, del barco por todos lados. A izquierda y derecha se anula; delante y detrás, solo mientras el agua sea igual en ambos extremos.",
+        "pull": "Lo que queda es la diferencia entre las tensiones de delante y de detrás, por el ancho del barco.",
+        "soap": "Las partículas de jabón se juntan en la superficie y debilitan la tensión, con la mayoría de los jabones más o menos a la mitad. En el barco del principio de la página, de 3 cm de ancho, quedan 1,08 mN hacia delante. Es el peso de 0,11 g, y el barco pesa 0,9 g. Es lo máximo que puede hacer el jabón: el modelo supone que actúa por completo en toda la popa y que la proa está en agua limpia.",
+        "drag": "En la primera línea, el rozamiento del agua en el fondo plano, según Blasius. En la segunda, la resistencia en la proa, que frena el agua que tiene delante; el factor 1/2 es una suposición nuestra.",
+        "even": "El barco acelera hasta que la resistencia iguala el tirón. En agua limpia, con los valores del principio, eso sería a 25 cm/s, con 0,61 mN de rozamiento y 0,47 mN en la proa.",
+        "end": "Tan rápido no sigue. El jabón corre por el agua y pronto también delante el tirón se debilita. En un recipiente de 40 cm todo está cubierto a los 10 s; después el barco solo sigue por inercia, y recorre en total 1,65 m. Esos 10 s no son un resultado: elegimos así la rapidez con que se extiende el jabón porque Burton y sus coautores (2013) dan más o menos ese tiempo para el viaje en un recipiente cerrado.",
+        "camphor": "El alcanfor tira mucho menos del barco, a 3,0 cm/s en el modelo, pero vuelve a irse solo de la superficie. Por eso el recipiente nunca se llena: en el modelo queda cubierto al final un 18 %, y el barco sigue a 2,7 cm/s mientras quede reserva.",
+        "real": "Los barcos de jabón reales suelen ser más lentos: Burton y sus coautores hablan de unos 10 cm/s. En cambio, un barco de silicona con un impulsor parecido al jabón alcanzó 25 cm/s, tanto como el modelo. Tampoco la fuerza es tan sencilla: en ese barco fue algo mayor que la diferencia de tensiones por el ancho. Los autores lo explican así: el jabón también pone en movimiento el agua bajo el barco, y esa corriente lo arrastra consigo.",
+        "to_wineglass": "La misma diferencia hace subir aquí el vino por la copa:",
+        "to_soap": "Por qué el jabón se queda en la superficie y qué más hace:"
+      },
+      "computed": {
+        "intro": "El viaje se calcula en pasos de una centésima de segundo, desde el reposo. En cada paso la velocidad cambia como lo piden el tirón y la resistencia.",
+        "motion": "Masa por aceleración es el tirón menos la resistencia. Al tirón le falta la parte del agua que ya está cubierta. La masa del barco es la del agua desplazada.",
+        "cover": "La parte cubierta crece con lo que suelta el barco y mengua con lo que vuelve a irse. No puede estar cubierto más que todo. Para el jabón, k es cero.",
+        "assumed": "Supuesto: el jabón cubre 125 cm² por segundo, el alcanfor 4 cm², y ambos se reparten al instante por igual. Que el alcanfor se va a razón de 0,018 por segundo lo midieron Suematsu y sus coautores (2014, citado por Shimokawa); hasta que queda algo más de un tercio pasan 56 s.",
+        "left_out": "Se omite: la corriente que provoca el propio jabón, el jabón que rodea el barco hacia delante, las curvas del recorrido y los costados del barco. También faltan las olas. En el agua ninguna va a menos de 23 cm/s, así que un barco más rápido puede levantarlas y pierde fuerza en ello."
+      },
+      "symbols": {
+        "F": "fuerza hacia delante",
+        "front": "tensión superficial delante",
+        "back": "tensión superficial detrás",
+        "w": "ancho del barco",
+        "R": "resistencia del agua",
+        "rho": "densidad del agua, 1000 kg/m³",
+        "mu": "viscosidad del agua, 0,001 Pa·s",
+        "L": "largo del barco",
+        "d": "calado",
+        "v": "velocidad del barco",
+        "m": "masa del barco",
+        "s": "parte de la superficie que está cubierta",
+        "D": "debilitación de la tensión en la popa",
+        "c": "superficie que se cubre en cada segundo",
+        "A": "superficie del recipiente",
+        "k": "parte que vuelve a irse en cada segundo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soapboat": {
+          "pull": {
+            "title": "La fuerza sobre un barco de silicona",
+            "setting": "Debilitación 46,8 mN/m, barco de 4,5 cm de largo, 1,86 cm de ancho y 0,93 mm de calado, recipiente de 70 cm.",
+            "reads": "Lyu y sus coautores filmaron un barco de silicona de 0,78 g. De la aceleración inicial salieron 0,98 mN; la tensión por el ancho la estimaron en 0,87 mN.",
+            "why": "Comprueba el tirón a la salida con una fuerza medida. Se admite un 12 %, porque el modelo, como la estimación de los autores, queda por debajo. El ancho no está en el texto leído; se ha deducido de los 0,87 mN."
+          },
+          "speed": {
+            "title": "25 cm/s como máximo",
+            "setting": "El mismo barco de silicona.",
+            "reads": "El barco, de 45 mm de largo, alcanzó una velocidad máxima de 250 mm/s.",
+            "why": "Comprueba la velocidad con una medición. Se admite un 2 %. Que encaje tan bien es también suerte: el factor de la proa lo elegimos nosotros, y es un solo barco."
+          },
+          "skin": {
+            "title": "El rozamiento en el fondo",
+            "setting": "Todo como al principio de la página.",
+            "reads": "En una placa el agua roza más en la parte delantera; hacia atrás el rozamiento baja con la raíz cuadrada de la distancia.",
+            "why": "Comprueba el rozamiento a la velocidad de equilibrio.",
+            "step": "El fondo se corta en 1000 franjas, cada una con el rozamiento de su lugar. Juntas dan 0,61 mN."
+          },
+          "steady": {
+            "title": "Tirón igual a resistencia",
+            "setting": "Todo como al principio de la página.",
+            "reads": "El barco acelera hasta que la resistencia compensa el tirón. La mayoría de los jabones reducen la tensión a la mitad.",
+            "why": "Comprueba la velocidad de equilibrio.",
+            "step": "Tirón y resistencia por metro de ancho se igualan y se despeja la velocidad con el método de Newton: 25,0 cm/s."
+          },
+          "camphor": {
+            "title": "El alcanfor sigue adelante",
+            "setting": "Alcanfor con 1,1 mN/m, lo demás como al principio.",
+            "reads": "A un barco de alcanfor lo movían 4,2 µN, lo que corresponde a 1,1 mN/m. El alcanfor se va a razón de 0,018 por segundo.",
+            "why": "Comprueba la velocidad que el alcanfor mantiene a la larga.",
+            "step": "A la larga llega tanto alcanfor como se va. Con los 4 cm² por segundo supuestos es el 17,7 % del recipiente. El resto del tirón mantiene 2,70 cm/s."
+          },
+          "way": {
+            "title": "Hasta dónde llega el barco",
+            "setting": "Todo como al principio de la página.",
+            "reads": "El viaje en un recipiente cerrado dura unos 10 s, porque la superficie se llena de jabón.",
+            "why": "Comprueba el cálculo por pasos.",
+            "step": "El mismo viaje con otra regla de cálculo y pasos cinco veces más finos: 1,648 m en 40 s."
+          }
+        }
+      },
+      "symbols": {
+        "soapboat_w": "ancho del barco",
+        "soapboat_rho": "densidad del agua, 1000 kg/m³",
+        "soapboat_mu": "viscosidad del agua, 0,001 Pa·s",
+        "soapboat_L": "largo del barco",
+        "soapboat_d": "calado",
+        "soapboat_v": "velocidad del barco",
+        "soapboat_s": "parte de la superficie que está cubierta",
+        "soapboat_D": "debilitación de la tensión en la popa",
+        "soapboat_c": "superficie que se cubre en cada segundo",
+        "soapboat_A": "superficie del recipiente",
+        "soapboat_k": "parte que vuelve a irse en cada segundo",
+        "soapboat_F": "fuerza",
+        "soapboat_x": "distancia a la proa",
+        "soapboat_t": "tiempo desde la salida"
+      }
+    }
+  }
+}

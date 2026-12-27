@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "squid": {
+      "at": {
+        "ring": "Un anillo de superconductor, interrumpido en dos puntos por una capa aislante de solo una millonésima de milímetro de grosor, más o menos. Aun así pasa corriente, y el voltímetro marca cero. Un anillo así se llama SQUID.",
+        "page": "Aquí crece despacio un campo magnético que atraviesa el anillo. Al principio es más de cien mil veces más débil que el de la Tierra. Fíjese en cuándo se mueve el voltímetro.",
+        "model": "Es un modelo calculado. Un SQUID real trabaja a temperaturas muy bajas, protegido del campo magnético terrestre, y su corriente tiene ruido."
+      },
+      "view_scene": "El anillo visto desde arriba con sus dos rendijas, el campo magnético en él, las corrientes a izquierda y derecha y el voltímetro",
+      "view_waves": "Las corrientes de las dos rendijas como flechas que se suman, comparadas con la corriente enviada",
+      "view_voltage": "La tensión en el anillo según el campo magnético",
+      "view_trick": "La tensión en el anillo a 0,50 y a 0,55 nanoteslas",
+      "scene": {
+        "caption": "La corriente entra por arriba y sale por abajo. Los puntos son el campo magnético, que viene hacia usted. Las rendijas están enormemente ampliadas; en color significa que hay tensión en ellas. Entonces las corrientes a izquierda y derecha son valores medios."
+      },
+      "waves": {
+        "carried": "sin tensión, como máximo {{v}} µA",
+        "sent": "enviada: {{v}} µA",
+        "caption": "Cada flecha representa los 10 µA que lleva como máximo una rendija. El campo magnético separa las flechas girándolas. La línea gruesa es lo que logran juntas."
+      },
+      "chart": {
+        "voltage": "Tensión, en microvoltios",
+        "field": "Campo magnético, en nanoteslas",
+        "quantum": "un cuanto de flujo",
+        "caption": "La curva se repite con cada cuanto de flujo. El punto es el campo de ahora."
+      },
+      "play": {
+        "title": "El anillo en el campo magnético",
+        "hint": "El campo crece y mengua solo hasta que usted lo detiene o lo ajusta. El botón añade una millonésima del campo magnético terrestre.",
+        "more": "Una millonésima del campo terrestre más",
+        "field": "Campo magnético",
+        "field_hint": "El campo que atraviesa el anillo. El de la Tierra es de unos 50 000 nT.",
+        "area": "Superficie",
+        "area_hint": "La superficie que capta el campo. En los aparatos reales lo recoge una bobina aparte.",
+        "bias": "Corriente",
+        "bias_hint": "La corriente que se envía por el anillo. Las dos rendijas juntas llevan como máximo 20 µA sin tensión.",
+        "voltage": "Tensión",
+        "step": "Una millonésima del campo terrestre más la cambia en",
+        "critical": "Lleva sin tensión",
+        "frequency": "La corriente oscila a",
+        "quanta": "Flujo en el anillo",
+        "quantum": "Un cuanto de flujo son",
+        "status": {
+          "none": "Sin tensión: pasan {{bias}} µA y, en este campo, el anillo lleva hasta {{most}} µA.",
+          "volts": "Tensión de {{volts}} µV: pasan {{bias}} µA, pero en este campo el anillo solo lleva {{most}} µA sin tensión."
+        }
+      },
+      "model": {
+        "intro": "En un superconductor los electrones se mueven por parejas y todos al compás, como una sola onda. En una rendija fina las ondas de ambos lados se solapan, y las parejas pasan al otro lado. Brian Josephson lo predijo en 1962.",
+        "gap": "La corriente por una rendija depende solo de cuánto están desplazadas entre sí las ondas de sus dos lados. No necesita tensión. Pero así no pasa más de I₀.",
+        "loop": "Dos rendijas en un anillo no son independientes. Un campo magnético que atraviesa el anillo desplaza una onda respecto a la otra. Un cuanto de flujo es una vuelta entera, y es minúsculo.",
+        "sum": "Por eso las dos corrientes se suman como dos ondas. Sin campo, el anillo lleva 20 µA. Con medio cuanto de flujo las corrientes se anulan y no lleva nada. Con uno entero todo vuelve a estar como al principio.",
+        "voltage": "Si se envía más corriente de la que el anillo lleva en ese momento, aparece una tensión. La fórmula vale para la media en el tiempo.",
+        "frequency": "Con tensión, las ondas corren una respecto a la otra y la corriente oscila. Un microvoltio son 483,6 millones de oscilaciones por segundo, sea cual sea el material del anillo. Con esta relación los laboratorios de medida realizan el voltio.",
+        "real": "I₀ = 10 µA y R = 3 Ω son valores típicos del artículo de revisión de Granata y Vettoliere. Las dos rendijas se toman iguales.",
+        "left_out": "No está en el modelo el campo magnético que crea la propia corriente del anillo. En un simple anillo de un milímetro sería demasiado grande para dejarlo fuera. Por eso los SQUID reales son pequeños, y una bobina superconductora recoge el campo para ellos. La superficie de aquí representa ambas cosas juntas. También faltan el ruido y la capacidad de las rendijas."
+      },
+      "computed": {
+        "closed": "Todo está en fórmulas cerradas. La tensión se deduce de la ecuación de la fase.",
+        "phase": "Si I es menor de lo que lleva el anillo, la fase se queda quieta y no hay tensión. Si I es mayor, corre. El tiempo de una vuelta es justo el que da la fórmula de la raíz de más arriba.",
+        "circling": "Sin tensión, por la izquierda no pasa lo mismo que por la derecha: una corriente J circula además por el anillo y rompe el equilibrio. Pasado medio cuanto de flujo, se invierte."
+      },
+      "sweet": {
+        "answer": "Con un anillo que reacciona a fracciones de un cuanto de flujo. Una millonésima del campo magnético terrestre son 0,05 nT. A través de un milímetro cuadrado es la cuadragésima primera parte de un cuanto de flujo. Si se envían 20 µA y se pone el anillo en la parte empinada de la curva, en el modelo la tensión cambia en 1,6 µV. Eso se puede leer.",
+        "beyond": "Los aparatos reales llegan mucho más lejos. Con una bobina de un centímetro cuadrado, más o menos, su ruido es de solo 1 femtotesla, según Granata y Vettoliere, para un hercio de ancho de banda. Es 50 000 veces menos que nuestra millonésima. Así se miden los campos magnéticos del cerebro: su ritmo alfa produce unos 1000 femtoteslas.",
+        "catch": "Hay una pega. Tras cada cuanto de flujo la curva vuelve a empezar, aquí cada 2,07 nT. Así que el anillo dice cuánto cambia un campo, no cuánto vale. Todo el campo terrestre serían unos 24 000 cuantos de flujo.",
+        "superconductor": "Qué más sabe hacer un superconductor:",
+        "tunnel": "Cómo algo atraviesa una pared:"
+      },
+      "trick": {
+        "caption": "20 µA por un milímetro cuadrado. Los dos puntos distan una millonésima del campo magnético terrestre."
+      },
+      "symbols": {
+        "Igap": "corriente por una rendija",
+        "I0": "la mayor corriente que lleva una rendija sin tensión, 10 µA",
+        "phi": "desplazamiento de las ondas entre sí, la fase",
+        "phil": "fase en la rendija izquierda",
+        "phir": "fase en la rendija derecha",
+        "Phi": "flujo magnético a través del anillo",
+        "Phi0": "un cuanto de flujo, 2,068 · 10⁻¹⁵ Wb",
+        "B": "campo magnético a través del anillo",
+        "A": "superficie que capta el campo",
+        "h": "constante de Planck",
+        "e": "carga de un electrón",
+        "Ic": "la mayor corriente que lleva el anillo sin tensión",
+        "V": "tensión en el anillo, en promedio",
+        "R": "resistencia junto a cada rendija, 3 Ω",
+        "I": "corriente enviada por el anillo",
+        "f": "frecuencia con que oscila la corriente",
+        "t": "tiempo",
+        "Ilr": "corriente a la izquierda y a la derecha",
+        "J": "corriente que circula además por el anillo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squid": {
+          "quantum": {
+            "title": "Un cuanto de flujo por un milímetro cuadrado",
+            "setting": "Medio cuanto de flujo: 1,03 nT por 1 mm², 20 µA.",
+            "reads": "El cuanto de flujo, dividido por la superficie.",
+            "why": "Comprueba con qué campo vuelve a empezar la curva: tras 2,07 nT."
+          },
+          "quarter": {
+            "title": "Un cuarto de cuanto de flujo: quedan 14,14 µA",
+            "setting": "0,52 nT por 1 mm², 10 µA.",
+            "reads": "Dos veces la corriente de una rendija, por el coseno de 45 grados.",
+            "why": "Comprueba cómo se suman las dos corrientes."
+          },
+          "swing": {
+            "title": "De cero a 30 µV",
+            "setting": "Medio cuanto de flujo: 1,03 nT por 1 mm², 20 µA.",
+            "reads": "La corriente de una rendija, por la resistencia.",
+            "why": "Comprueba cuánto cambia como máximo la tensión con medio cuanto de flujo. Sin campo, a 20 µA es cero."
+          },
+          "frequency": {
+            "title": "30 µV son 14,5 GHz",
+            "setting": "Medio cuanto de flujo: 1,03 nT por 1 mm², 20 µA.",
+            "reads": "La constante de Josephson, por la tensión.",
+            "why": "Comprueba a qué ritmo oscila la corriente con tensión."
+          },
+          "millionth": {
+            "title": "Una millonésima del campo terrestre: 1,59 µV",
+            "setting": "0,50 nT por 1 mm², 20 µA.",
+            "reads": "La tensión tras el paso, menos la de antes.",
+            "why": "Comprueba la respuesta a la pregunta de la página.",
+            "step": "Con I = 2I₀ la raíz de la fórmula de la tensión se convierte en 2I₀ por el seno, así que V = I₀R · sen(πBA/Φ₀). A 0,50 nT son 20,66 µV; a 0,55 nT, 22,25 µV."
+          },
+          "circling": {
+            "title": "Por el anillo circulan 5 µA",
+            "setting": "Un cuarto de cuanto de flujo: 0,52 nT por 1 mm², 10 µA.",
+            "reads": "La mitad de lo que pasa de más por la izquierda que por la derecha.",
+            "why": "Comprueba cómo se reparte la corriente entre los dos lados.",
+            "step": "El anillo lleva 14,14 µA. Para 10 µA hace falta sen φ = 0,707, es decir, 45 grados. El campo desplaza las rendijas 45 grados hacia arriba y hacia abajo: a 90 y 0 grados. Por la izquierda pasan 10 µA, por la derecha nada."
+          }
+        }
+      },
+      "symbols": {
+        "squid_B1": "campo que hace pasar un cuanto de flujo por la superficie",
+        "squid_Phi0": "un cuanto de flujo, 2,068 · 10⁻¹⁵ Wb",
+        "squid_A": "superficie del anillo, 1 mm²",
+        "squid_Ic": "la mayor corriente que lleva el anillo sin tensión",
+        "squid_I0": "la mayor corriente que lleva una rendija sin tensión, 10 µA",
+        "squid_Phi": "flujo magnético a través del anillo",
+        "squid_dV": "cambio de la tensión",
+        "squid_R": "resistencia junto a cada rendija, 3 Ω",
+        "squid_f": "frecuencia con que oscila la corriente",
+        "squid_KJ": "constante de Josephson, 2e/h",
+        "squid_V": "tensión en el anillo",
+        "squid_before": "campo antes del paso",
+        "squid_after": "campo después del paso",
+        "squid_J": "corriente que circula por el anillo",
+        "squid_phil": "fase en la rendija izquierda",
+        "squid_phir": "fase en la rendija derecha"
+      }
+    }
+  }
+}

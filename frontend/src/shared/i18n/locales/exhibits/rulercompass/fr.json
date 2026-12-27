@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "rulercompass": {
+      "view_halve": "Un angle avec les lignes obtenues par bissection et, en tirets, la ligne au tiers",
+      "view_approach": "L’angle trouvé après chaque bissection : tantôt au-dessus, tantôt au-dessous du tiers, toujours plus près",
+      "view_ruler": "Une règle à deux repères posée sur un cercle et sur la droite prolongée",
+      "view_paper": "Une feuille carrée dont le coin inférieur gauche est rabattu sur un pli",
+      "view_dial": "Un quart de cercle avec tous les degrés entiers ; longues lignes aux multiples de 9°",
+      "names": {
+        "angle": "Angle",
+        "found": "Trouvé",
+        "halvings": "Bissections"
+      },
+      "at": {
+        "tools": "Sur la table se trouvent un compas et une règle sans graduation. Avec eux, on peut couper tout angle en deux. En trois parts égales, pas tous.",
+        "here": "Ici, vous coupez un angle en deux encore et encore et voyez à quel point vous approchez du tiers. Puis vous prenez une aide que l’ancienne règle du jeu interdit : deux repères sur la règle, ou une feuille de papier pliée. Là, cela marche."
+      },
+      "play": {
+        "title": "Cherchez le tiers",
+        "hint": "Choisissez avec quoi vous cherchez. Faites glisser vous-même, ou laissez faire.",
+        "way": "Outils",
+        "ways": {
+          "halve": "Règle et compas",
+          "ruler": "Règle à repères",
+          "paper": "Papier"
+        },
+        "start_halve": "Continuer à couper",
+        "start_ruler": "Ajuster la règle",
+        "start_paper": "Ajuster la feuille",
+        "angle": "Angle",
+        "angle_hint": "L’angle à partager en trois parts égales.",
+        "steps": "Bissections",
+        "steps_hint": "Chacune coupe en deux l’angle entre les deux dernières lignes.",
+        "mark": "Place du premier repère",
+        "mark_hint": "Distance au sommet de l’angle, sur la droite prolongée. La règle passe toujours par le point où le côté supérieur coupe le cercle.",
+        "corner": "Place du coin",
+        "corner_hint": "Où le coin tombe sur le premier pli, mesuré depuis le bord gauche.",
+        "caption_halve": "En gras, l’angle et la dernière ligne ; deux petits arcs de compas s’y coupent. En tirets, le vrai tiers.",
+        "caption_approach": "L’angle trouvé après 1 à 8 bissections ; en tirets, le tiers.",
+        "caption_ruler": "Le premier repère est sur la droite. Le second doit tomber exactement sur le petit anneau, là où la règle entre dans le cercle.",
+        "caption_paper": "Le coin est sur le premier pli. Le point du bord gauche qui était sur le deuxième pli doit tomber sur le côté de l’angle.",
+        "status": {
+          "halve": "Bissections : {{steps}}. On trouve {{found}}° ; un tiers ferait {{third}}°. Sur un cercle de 5 cm de rayon, la ligne est à {{off}} mm à côté.",
+          "ruler_misses": "De la droite au cercle, la règle mesure {{between}} cm ; ses repères sont distants de 5 cm. Cela ne va pas encore.",
+          "ruler_fits": "Les deux repères tombent juste. La règle est à {{found}}°, le tiers de {{angle}}°.",
+          "paper_misses": "Le coin est sur le premier pli, mais le second point est encore à {{off}} cm du côté de l’angle.",
+          "paper_fits": "Les deux points sont sur leurs lignes. De l’ancien coin au nouveau, la direction est de {{found}}°, le tiers de {{angle}}°.",
+          "can": "Pour {{angle}}°, il existe aussi un chemin exact à la règle et au compas seuls.",
+          "cannot": "À la règle et au compas seuls, il n’existe aucun chemin exact pour {{angle}}°."
+        }
+      },
+      "model": {
+        "halving": "Couper en deux marche toujours : deux arcs de compas égaux, centrés sur les deux lignes à égale distance du sommet, se coupent exactement au milieu. Ici, on coupe toujours l’angle entre les deux dernières lignes.",
+        "series": "L’angle après n bissections. L’écart au tiers est chaque fois réduit de moitié, mais n’est jamais nul.",
+        "steps": "Chaque étape à la règle et au compas fait se couper des droites et des cercles. Pour calculer le point d’intersection, il suffit des quatre opérations et de racines carrées.",
+        "root": "Voici à quoi ressemble une nouvelle longueur : p et q se forment à partir des longueurs déjà présentes, par les quatre opérations.",
+        "third": "Tracer un angle, c’est tracer son cosinus comme longueur. Le cosinus d’un angle et celui de son tiers sont liés.",
+        "triple": "c est le cosinus du tiers. Il apparaît à la puissance trois.",
+        "sixty": "Le cosinus de 60° vaut un demi. On cherche alors le cosinus de 20°, environ 0,9397.",
+        "cubic": "L’équation du tiers de 60°. Aucune fraction ne la vérifie.",
+        "degree": "Une chaîne de racines carrées mène à des nombres dont l’équation la plus simple est de degré 1, 2, 4, 8, et ainsi de suite. L’équation de 20° est de degré 3 et ne se simplifie pas, car aucune fraction ne la vérifie. Le 3 n’est pas dans cette suite. Aucune construction ne mène donc au tiers de 60°.",
+        "ruler": "Avec la règle à repères, l’anneau sur le cercle est aussi loin du premier repère que du sommet. Cela donne deux triangles isocèles. Le premier a l’angle β au repère et au sommet, le second l’angle 2β en ses deux points sur le cercle.",
+        "neusis": "L’angle est extérieur au grand triangle formé par le repère, le sommet et le point supérieur du cercle. Il vaut la somme de ses angles au repère et au cercle.",
+        "paper": "Avec la feuille, le pliage est juste quand les deux points sont sur leurs lignes. Trois triangles rectangles égaux remplissent alors l’angle, tous avec leur pointe à l’ancien coin. En face de la pointe, chacun a un côté aussi long que l’écart entre les plis.",
+        "fold": "La place x où le coin doit tomber sur le premier pli et l’écart h des plis donnent le tiers."
+      },
+      "computed": {
+        "closed": "Tout repose sur des formules directes. Pour la règle, la page calcule la distance, le long de celle-ci, de la droite au cercle ; pour la feuille, l’endroit où le pliage amène le second point. S’il manque moins de 0,005 cm, cela compte comme juste. Le cercle a 5 cm de rayon, les plis sont distants de 3 cm.",
+        "degrees": "Un théorème connu dit si un angle se partage exactement en trois à la règle et au compas : 360°/N le peut si, et seulement si, N n’est pas divisible par 3. Pour les degrés entiers, il en résulte que les multiples de 9° le peuvent, et aucun autre. De 1° à 90°, cela fait 10 sur 90.",
+        "left_out": "Ici, les lignes n’ont pas d’épaisseur et rien ne glisse. Après la huitième bissection, à 60°, il ne manque que 0,07 mm sur le cercle. Sur un dessin, personne ne le voit ; c’est la mathématique qui demande un chemin exact. De sa preuve, seule l’idée est racontée ici."
+      },
+      "sweet": {
+        "answer": "Parce que la règle et le compas ne donnent que des racines carrées. Pour couper en deux, une racine carrée suffit. Le tiers demande en général la solution d’une équation du troisième degré, et aucune chaîne de racines carrées, si longue soit-elle, ne la donne. Ce n’est donc pas l’adresse qui manque : il n’y a pas de chemin valable pour tous les angles.",
+        "some": "Pour certains angles, cela marche quand même. Un angle droit se partage en trois, car on peut tracer 30° directement. Pour 60°, c’est impossible. Et en coupant en deux assez souvent, on approche du tiers autant qu’on veut, sans jamais l’atteindre exactement.",
+        "caption": "Les degrés entiers de 1° à 90°. Longues lignes : partageables exactement en trois à la règle et au compas. Il y en a 10, les multiples de 9°.",
+        "more": "Deux repères sur la règle ou une feuille de papier suffisent en revanche pour tous les angles de cette page. Les deux résolvent des équations du troisième degré, car deux choses doivent tomber juste à la fois : les deux repères, ou les deux points. On trouve cette position en faisant glisser. C’est justement ce que l’ancienne règle du jeu interdit : elle n’admet que des droites par deux points et des cercles autour d’un point.",
+        "history": "On cherchait ce chemin depuis l’Antiquité. En 1837, le Français Pierre Wantzel prouva qu’il n’existe pas. La règle à repères figure dans le « Livre des lemmes », attribué à Archimède ; il n’est pas sûr qu’il soit de lui. Le pliage est de H. Abe et parut en 1980.",
+        "bridges_link": "Un autre chemin dont on peut prouver qu’il n’existe pas :",
+        "linkage_link": "Une ligne droite sans aucune règle :"
+      },
+      "symbols": {
+        "theta": "Angle à partager en trois",
+        "beta": "Angle entre la règle et la droite",
+        "a": "Angle après n bissections",
+        "n": "Nombre de bissections",
+        "p": "Nombre formé avec les longueurs présentes",
+        "q": "Second nombre de ce genre, non négatif",
+        "s": "Nouvelle longueur",
+        "c": "Cosinus du tiers",
+        "h": "Écart entre les plis",
+        "x": "Place du coin sur le premier pli, depuis le bord gauche"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulercompass_theta": "Angle à partager en trois",
+        "rulercompass_c": "Cosinus de 20°",
+        "rulercompass_r": "Rayon du cercle, aussi écart entre les deux repères",
+        "rulercompass_d": "Distance du premier repère au sommet",
+        "rulercompass_g": "Longueur sur la règle, de la droite au cercle",
+        "rulercompass_N": "Combien de fois l’angle tient dans le cercle entier",
+        "rulercompass_x": "Second point après le pliage, depuis le bord gauche",
+        "rulercompass_y": "Second point après le pliage, depuis le bord inférieur"
+      },
+      "cases": {
+        "rulercompass": {
+          "ruler": {
+            "title": "Les deux repères tombent juste",
+            "setting": "Règle à repères, angle 60°, premier repère à 9,397 cm du sommet.",
+            "reads": "Longueur sur la règle, de la droite au cercle.",
+            "why": "Vérifie qu’au tiers de 60° la règle tombe vraiment juste : elle y mesure 5 cm, autant que le rayon."
+          },
+          "paper": {
+            "title": "Le second point du pliage",
+            "setting": "Papier, angle 75°. Le coin tombe à 6,434 cm du bord gauche.",
+            "reads": "Angle sous lequel se trouve le second point, vu de l’ancien coin.",
+            "why": "Vérifie que le second point tombe sur le côté à 75° quand le coin est au tiers, à 25°."
+          },
+          "series": {
+            "title": "Quatre bissections",
+            "setting": "Règle et compas, angle 60°, 4 bissections.",
+            "reads": "Angle trouvé après la quatrième bissection.",
+            "why": "Vérifie les bissections d’après la série qui tend vers un tiers : 18,75°."
+          },
+          "cubic": {
+            "title": "Le repère et l’équation",
+            "setting": "Règle à repères, angle 60°, premier repère à la bonne place.",
+            "reads": "Distance du premier repère au sommet quand les deux tombent juste.",
+            "why": "Vérifie que la règle résout l’équation du troisième degré : 9,397 cm.",
+            "step": "Le repère, le point du cercle et le sommet forment un triangle avec deux côtés de longueur r et deux angles de 20°. Son troisième côté vaut 2r fois le cosinus de 20°. Ce cosinus est la solution de l’équation entre 0,9 et 1."
+          },
+          "which": {
+            "title": "Quels degrés entiers conviennent",
+            "setting": "Règle et compas, angle 72°, 1 bissection. On compte tous les degrés entiers de 1° à 90°.",
+            "reads": "Nombre d’angles que l’on peut partager exactement en trois à la règle et au compas.",
+            "why": "Vérifie la règle de la page, multiples de 9°, d’après le théorème sur 360°/N : il y en a 10.",
+            "step": "72° est un cinquième du cercle, et 5 n’est pas divisible par 3. Pour d’autres degrés entiers, on réduit la fraction degrés sur 360 ; son dénominateur décide. Car d’un angle de p/q du cercle, on obtient 1/q en le reportant encore et encore, et inversement."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "recommender": {
+      "view": "Tabla de estrellas: arriba su fila con la estimación para el western, {{guess}}, debajo otras {{others}} filas, cada una con su parecido con usted",
+      "view_pushes": "Cómo los demás empujan la estimación desde su media {{mean}} hasta {{guess}}",
+      "alike": "parecido",
+      "you": "Usted",
+      "films": {
+        "space": "Espacio",
+        "love": "Amor",
+        "heist": "Robo",
+        "horror": "Terror",
+        "animals": "Fauna",
+        "western": "Western"
+      },
+      "rules": {
+        "film": "media de la película",
+        "strict": "media de la película, ajustada a su severidad",
+        "like": "ponderada por parecido"
+      },
+      "at": {
+        "rate": "Usted da estrellas a cinco tipos de película, según le gusten: espacio, amor, robo, terror, fauna. Del western no dice nada. Y sin embargo, allí aparece enseguida un número.",
+        "others": "El cálculo no sabe nada de las películas. Solo conoce las estrellas de otras ocho personas que hemos inventado. ¿Acierta con usted?"
+      },
+      "play": {
+        "title": "Valorar cinco películas y dejar que se adivine la sexta",
+        "hint": "Ajuste sus estrellas y observe la estimación para el western. Nada de esto se guarda ni se envía.",
+        "turn": "Invertir todo",
+        "again": "Volver al inicio",
+        "caption": "A la derecha se ve cuánto se parece cada juicio al suyo: +1 es exactamente igual, −1 exactamente al revés, 0 ni lo uno ni lo otro.",
+        "unseen": "0 significa: no vista. Entonces la película no cuenta.",
+        "table": "Los demás",
+        "tables": {
+          "eight": "Ocho inventados",
+          "paper": "Ejemplo de 1994"
+        },
+        "paper": "Un ejemplo del artículo científico de 1994. En él Ken, Lee, Meg y Nan valoran mensajes en la red, no películas. Usted es Ken: 1, 5, 0, 2 y 4 estrellas. Nan no ha valorado el sexto y por eso no cuenta.",
+        "guess": "Estimación para usted",
+        "everyone": "Media de los demás"
+      },
+      "status": {
+        "none": "Todavía no se puede comparar. Hacen falta dos películas a las que usted dé un número distinto de estrellas y que otros también hayan valorado.",
+        "guess": "Estimación para el western: {{stars}} estrellas. Con más peso: {{names}}.",
+        "edge": "El cálculo da {{value}}, pero la escala termina en {{stars}}."
+      },
+      "town": {
+        "title": "¿Acierta la estimación?",
+        "hint": "Una ciudad inventada: 200 personas han visto todas las películas, 100 recién llegados solo unas pocas. Para cada recién llegado se estiman otras diez películas y se comparan con las estrellas que él mismo da.",
+        "other": "Otra ciudad",
+        "miss": "error típico en estrellas",
+        "films": "películas valoradas",
+        "caption": "Cuanto más baja la línea, mejor la estimación. Vertical discontinua: el número de películas elegido.",
+        "rated": "Películas valoradas por un recién llegado",
+        "taste": "Diferencia de gustos",
+        "taste_hint": "En tantas estrellas suele mover una valoración el gusto propio. Con 0 todos tienen el mismo.",
+        "chance": "Azar en cada valoración",
+        "chance_hint": "En tantas estrellas suele variar una valoración sin motivo alguno, por ejemplo según el humor.",
+        "figures": "Error típico en estrellas"
+      },
+      "sweet": {
+        "answer": "Este método no sabe nada de cine. Busca personas cuyas estrellas suben y bajan con las suyas y mira qué dieron a la película que usted aún no conoce.",
+        "opposite": "Quien siempre juzga al revés ayuda igual. Al principio de esta página, Dan es quien más cuenta, con −0,91. Dan da al western una sola estrella, 1,8 menos que su propia media. Eso sube la estimación de usted en 0,29 estrellas.",
+        "none": "En cuanto se pueda comparar, aquí se verá quién empuja la estimación y hacia dónde.",
+        "caption": "De su media a la estimación. El primer número dice cuánto se parece el juicio de esa persona al suyo; el segundo, cuánto queda el western por encima o por debajo de la media propia de esa persona. Dos signos iguales empujan hacia arriba, dos distintos hacia abajo.",
+        "own_mean": "Se calcula con distancias a la media propia. Por eso no importa que alguien sea severo: dé una estrella más a las cinco películas y la estimación sube una estrella, siempre que todo quede en la escala de 1 a 5. Los parecidos no cambian.",
+        "few": "Eso sí, cinco películas son pocas. En la primera ciudad de arriba, tras dos películas la estimación se desvía típicamente en 1,01 estrellas, no mejor que la media de la película, con 0,99. Tras cinco películas son 0,92 y tras cuarenta, 0,71. Estos números se deben a los supuestos de la ciudad.",
+        "same": "Y donde todos tienen el mismo gusto, las diferencias de parecido son puro azar. Ponderar con ellas perjudica entonces mientras las películas son pocas: con diferencia 0, en la primera ciudad, tras cinco películas la estimación se desvía en 0,85 estrellas y la media ajustada a la severidad, solo en 0,71. En la mayoría de las demás ciudades la distancia es menor, y tras cuarenta películas ha desaparecido."
+      },
+      "pushes": {
+        "mean": "Su media",
+        "guess": "Estimación"
+      },
+      "model": {
+        "intro": "El método se llama filtrado colaborativo. Supone que quienes hasta ahora han juzgado de forma parecida lo harán probablemente también con la próxima película. Muchas veces es cierto, pero no siempre.",
+        "likeness": "El parecido entre dos personas es la correlación de sus estrellas en todas las películas que ambas han valorado. Está entre −1 y +1. Con solo dos películas en común siempre es −1 o +1, si ambas les han dado un número distinto de estrellas. Eso todavía dice poco.",
+        "guess": "La estimación parte de su media. A ella se suma cuánto se apartan las estrellas de los demás para la sexta película de la media de cada uno, ponderado por el parecido. Un peso negativo invierte la desviación. Lo que sale por debajo de 1 o por encima de 5 se lleva al extremo de la escala.",
+        "history": "Así calculaba en 1994 GroupLens, un servicio para mensajes en grupos de discusión de la red. El ejemplo del artículo científico se puede elegir arriba: a Ken se le predice 4,56, porque Meg juzga exactamente como él y Lee casi al revés.",
+        "factors": "Un segundo método busca rasgos ocultos. Cada película y cada persona recibe unos pocos números, elegidos para que juntos den lo mejor posible las estrellas conocidas. Nadie dice de antemano qué significan.",
+        "hidden": "Con esta fórmula reparten sus estrellas las personas de la ciudad inventada; se añade el azar y se redondea a estrellas enteras de 1 a 5. La estimación no conoce la fórmula, solo ve las estrellas.",
+        "prize": "Para un concurso, Netflix publicó más de 100 millones de valoraciones de unos 480 000 usuarios. En 2009, un millón de dólares fue para un equipo que estimaba en torno a un 10 % mejor que el método de la propia Netflix.",
+        "real": "Donde no hay estrellas, los servicios se basan en el comportamiento: lo que alguien compra, mira o busca. Hoy la mayoría mezcla varios métodos. Esta página solo muestra uno.",
+        "bubble": "¿Se estrecha así cada vez más la selección? Investigadores de GroupLens lo examinaron en 2014 en el servicio de cine MovieLens. Las recomendaciones sí se estrecharon con el tiempo, y también las películas valoradas. Pero entre quienes seguían las recomendaciones se estrecharon menos que entre quienes no las usaban.",
+        "guess_link": "También aquí muchos juntos saben más que uno solo:",
+        "pagerank_link": "También aquí una tabla de conexiones decide qué queda arriba:"
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial. Cada cambio en sus estrellas vuelve a calcular los parecidos y la estimación, directamente en el navegador.",
+        "town": "Para la ciudad, un generador aleatorio con un inicio fijo saca los números ocultos de cada película y de cada persona, y después cada valoración. De los recién llegados, la estimación solo ve las primeras películas. Se mide con otras diez.",
+        "miss": "El error típico es la raíz de la media de los cuadrados de las desviaciones. La media se toma sobre 100 recién llegados y diez películas para cada uno.",
+        "left_out": "Se han dejado fuera: los huecos en la tabla de los 200, los datos sobre las propias películas, los gustos que cambian y el aprendizaje de los números ocultos a partir de las estrellas."
+      },
+      "symbols": {
+        "w": "parecido entre dos personas, de −1 a +1",
+        "a": "sus estrellas para una película",
+        "abar": "su media",
+        "b": "estrellas de la otra persona para la misma película",
+        "bbar": "media de la otra persona",
+        "guess": "estrellas estimadas",
+        "b6": "estrellas de la otra persona para la sexta película",
+        "r": "valoración en estrellas, antes de redondear",
+        "mu": "media de todas las películas y personas, en estrellas",
+        "f": "parte de la película, en estrellas: algunas gustan más a todos",
+        "s": "parte de la persona, en estrellas: algunas dan más a todas las películas",
+        "p": "dos preferencias de la persona",
+        "q": "dos rasgos de la película",
+        "F": "error típico en estrellas",
+        "n": "número de valoraciones estimadas",
+        "given": "estrellas dadas realmente"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recommender": {
+          "ken": {
+            "title": "A Ken se le predice 4,56",
+            "setting": "Ejemplo de 1994, sus estrellas: 1, 5, 0, 2, 4.",
+            "reads": "La media de Ken más las desviaciones ponderadas de Lee y Meg.",
+            "why": "Comprueba la estimación con el ejemplo del artículo científico. A mano: 3 + (2 · 1 + 1 · 0,8)/(1 + 0,8) = 4,56."
+          },
+          "lee": {
+            "title": "Lee juzga casi al revés: −0,8",
+            "setting": "Ejemplo de 1994, sus estrellas: 1, 5, 0, 2, 4.",
+            "reads": "La correlación de Ken y Lee en los cuatro mensajes que ambos han valorado.",
+            "why": "Comprueba un parecido negativo. A mano: (−2 − 2 − 2 − 2)/(√10 · √10) = −0,8."
+          },
+          "meg": {
+            "title": "Meg juzga exactamente como Ken: 1",
+            "setting": "Ejemplo de 1994, sus estrellas: 1, 5, 0, 2, 4.",
+            "reads": "La correlación de Ken y Meg en los dos mensajes que ambos han valorado.",
+            "why": "Comprueba que solo cuentan los mensajes en común. A mano: Ken da 1 y 5, Meg 2 y 4; las desviaciones son −2, 2 y −1, 1, es decir, 4/(√8 · √2) = 1."
+          },
+          "turned": {
+            "title": "Todo al revés da 1,44",
+            "setting": "Ejemplo de 1994, sus estrellas: 5, 1, 0, 4, 2.",
+            "reads": "Cada estrella s pasa a ser 6 − s, y la estimación también.",
+            "why": "Comprueba que con las estrellas se invierte cada signo. A mano: 6 − 4,56 = 1,44.",
+            "step": "Cada a pasa a ser 6 − a, y la media, 6 menos la media. Cada desviación cambia de signo, y con ella cada parecido y cada empuje. Queda 6 menos la estimación anterior."
+          },
+          "strict": {
+            "title": "Una estrella más severo, una estrella menos",
+            "setting": "Ocho inventados, sus estrellas: 4, 2, 3, 3, 1.",
+            "reads": "La estimación para alguien que da una estrella menos a todas las películas.",
+            "why": "Comprueba que la severidad no cambia el parecido. Para 5, 3, 4, 4, 2 el cálculo con otra rutina de correlación da 4,46, así que aquí 3,46.",
+            "step": "Un descuento fijo desaparece de cada desviación respecto a la media. Los parecidos no cambian; solo baja en uno la media propia delante de la suma."
+          },
+          "shares": {
+            "title": "Sin gustos ni azar queda 0,577",
+            "setting": "Primera ciudad, diferencia de gustos 0, azar 0.",
+            "reads": "El error de la media de la película cuando las personas solo se distinguen por su severidad.",
+            "why": "Comprueba la ciudad sorteada. A mano: √(0,5² + 1/12) = 0,577; en la página, 0,573. Se permite un 10 %, porque 100 recién llegados y diez películas dejan algo de azar.",
+            "step": "La severidad varía típicamente en 0,5 estrellas. Redondear a estrellas enteras añade una desviación uniforme de −½ a ½, con varianza 1/12. Las varianzas independientes se suman."
+          }
+        }
+      },
+      "symbols": {
+        "recommender_w": "parecido entre dos personas",
+        "recommender_a": "estrellas propias para una película",
+        "recommender_b": "estrellas de la otra persona para la misma película",
+        "recommender_abar": "media propia",
+        "recommender_bbar": "media de la otra persona",
+        "recommender_guess": "estrellas estimadas",
+        "recommender_turned": "estrellas estimadas tras el cambio",
+        "recommender_F": "error típico de la media de la película, en estrellas",
+        "recommender_s": "tamaño típico de la severidad, en estrellas"
+      }
+    }
+  }
+}

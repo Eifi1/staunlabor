@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "indigo": {
+      "at": {
+        "vat": "A white pair of trousers hangs over a yellow-green bath. Dissolved in it is indigo, the dye of jeans. Nothing here is blue.",
+        "air": "The trousers go in and come out yellow. Then they hang in the air, and you watch: they turn green, then blue. With the next dip they get darker.",
+        "play": "Start it, then change the times. What happens if the trousers hang in the air only briefly? And if they stay in the bath for half an hour each time?"
+      },
+      "view_vat": "The trousers on two lines above the yellow-green bath, beside them the colour after every dip",
+      "view_yarn": "A thread cut across: the dyed ring round the white core",
+      "view_chart": "The colour after up to twelve dips: short baths climb almost straight, long ones stay flat",
+      "scene": {
+        "round": "Dip {{which}}/{{of}}",
+        "dip": "in the bath",
+        "air": "in the air",
+        "done": "finished",
+        "turned": "{{pc}}% blue",
+        "ladder": "after dip"
+      },
+      "yarn": {
+        "blue": "blue",
+        "yellow": "still yellow",
+        "core": "undyed"
+      },
+      "chart": {
+        "times": "colour, in dips",
+        "dips": "number of dips",
+        "short": "10 s in the bath each",
+        "long": "30 min in the bath each",
+        "caption": "How much colour adds up, counted in dips. Lines: the model. Circles: a cotton fabric, measured after one to four baths of 30 minutes; the dashed line is fitted to them."
+      },
+      "play": {
+        "title": "Into the bath and into the air",
+        "hint": "The clock runs eight times as fast as the real one, faster still in long baths.",
+        "dips": "Dips",
+        "dip": "Time in the bath",
+        "dip_hint": "For each dip. In the model the thread takes up the same dye whether the bath is short or long; the longer it is, the more old blue dissolves again.",
+        "air": "Time in the air",
+        "air_hint": "After each dip. What is still yellow then counts as washed out in the model. The mark: 60 s, as recommended for dyeing machines.",
+        "bath": "Indigo in the bath",
+        "bath_hint": "More dye makes a darker colour, but also needs more oxygen and so more time in the air.",
+        "ring": "Depth of the colour",
+        "ring_hint": "So far the bath gets into the thread, which is 400 µm thick here. At 200 µm it is dyed right through.",
+        "wear": "Worn off",
+        "wear_hint": "So much of the finished thread is gone on one side.",
+        "finish": "Finish dyeing",
+        "blue_tile": "Until a dip is blue",
+        "turned_tile": "Of that, blue in the time given",
+        "dye_tile": "Indigo on the yarn",
+        "times_tile": "Colour compared",
+        "times_note": "with a single dip",
+        "light_tile": "Lightness L*",
+        "light_note": "0 black, 100 white",
+        "bare_tile": "White after wear",
+        "litres_tile": "Air for 1 kg of yarn",
+        "minutes_tile": "Time in all",
+        "hung_tile": "of that in the air",
+        "caption": "On the right, the colour after every dip. The colours are computed, that of the bath is chosen. For real jeans the threads are dyed before weaving, not the trousers.",
+        "yarn_caption": "A thread cut across, greatly enlarged. The oxygen (O₂) comes from outside, so the blue moves inwards. Dashed: what has been worn off.",
+        "status": {
+          "dip": "In the bath: the thread takes up yellow dye.",
+          "air": "In the air: {{pc}}% of the new dye is blue.",
+          "blue": "In the air: the new dye is all blue.",
+          "done": "Finished: {{dye}} g of indigo on 1 kg of yarn, lightness {{light}}.",
+          "short": "The time in the air was too short: in the model {{pc}}% of every dip stayed yellow and was washed out.",
+          "lost": "Each long bath dissolved {{pc}}% of the old blue again.",
+          "bare": "Worn: across {{pc}}% of the width the white core shows."
+        }
+      },
+      "model": {
+        "intro": "So how do jeans turn blue? Indigo does not dissolve in water, and so it does not get into cotton. A reducing agent makes a yellow form of it, leuco-indigo, which does dissolve. The yarn is dipped into it and hung in the air. There the blue forms, right inside the fibres, and is stuck. This is repeated until the colour is dark enough.",
+        "reaction": "In the air, oxygen takes two hydrogen atoms from the yellow leuco-indigo, and it is indigo again. The model counts one molecule of oxygen for each of dye. For 1 g of indigo, the oxygen in 0.45 litres of air is then enough; a pair of jeans takes 3 to 12 g, according to Wikipedia.",
+        "front": "The oxygen dissolves in the wet thread and wanders inwards. On the way the yellow dye uses it up. So a border moves in, blue outside, yellow inside, and ever more slowly, because the way gets longer.",
+        "minute": "With 2 g of indigo per litre and a depth of 100 µm it takes 54 s in the model. After 10 s almost half is blue already. If the colour reaches only 40 µm deep it takes 10 s, right through the thread 133 s. For dyeing machines a patent gives about 60 s. That fits, but in real baths what is left of the reducing agent uses oxygen too; the model leaves it out.",
+        "dips": "Every dip brings new dye. But the bath can dissolve indigo, the old blue on the yarn too. Of the old only the share q is left, the smaller the longer the bath.",
+        "measured": "This was measured on a cotton fabric with baths of 30 minutes: four of them gave only 1.36 times the colour of one. The model, fitted to these readings, comes to 1.39. Eight baths of 10 s, by contrast, give 7.8 times one in it.",
+        "colour": "How dark does that look? K/S measures how strongly the dye swallows light, compared with how strongly the fabric scatters it. It grows with the amount of dye. The light thrown back, r, falls ever more slowly: the first dip changes the most.",
+        "green": "And the green in between is no third dye. Yellow swallows blue light, indigo orange and red. When both are there, mostly green is left.",
+        "more": "Why dyes have colour, and what else oxygen gets up to:"
+      },
+      "computed": {
+        "source": "Every moment is worked out directly. How far the blue border has come is found by halving, because its formula gives only the time for a place. From the bath, 0.7 litres come along per kilogram of yarn, the middle of the 65 to 75% a patent gives.",
+        "loss": "In the bath the yarn loses the same share of its blue every second. The time τ, about 24 minutes, is fitted to the four measured baths. For short baths this is an extrapolation.",
+        "bands": "The colour needs the swallowing at every wavelength. That of indigo on cotton is fitted to the colour readings of the same fabric, with its peak at 660 nm. That of leuco-indigo lies at 407 nm; how wide and how strong it is, is assumed. How dark 1 g of indigo makes 1 kg of yarn is chosen as well.",
+        "bare": "Wear grinds the thread flat from one side. As long as it goes less deep than the dyed ring, all stays blue. After that the white core appears and quickly gets wider: with a ring of 100 µm, wear of 100 µm shows nothing yet, 110 µm already 22% white.",
+        "left_out": "Left out are: that longer baths bring more dye and dye deeper; that cotton attracts indigo a little; what is left of the reducing agent; acidity and salt; that yarn is made of many fibres. What is still yellow after its time in the air the model counts as lost; on real yarn part of it could still turn blue. The page explains, it is no set of instructions."
+      },
+      "sweet": {
+        "air": "The colour does not form in the bath but in the air. The bath only brings the dye into the fibre, and there it is still soluble. It takes oxygen to make it insoluble and hold it. A dip brings only what clings to the wet yarn; many of them make it dark.",
+        "long": "Staying in the bath for long is therefore little help: the same bath that brings new dye dissolves the old. Dye works dip for seconds only and then let the yarn hang for long. In a machine with eight baths and up to 35 m of yarn running through every minute, up to 280 m of it are in the air at any time, according to a patent.",
+        "ring": "Such short baths dye only the rim of the threads. That is what makes jeans jeans: where they rub, the white core comes out. Dye the thread right through above, then wear it down: it stays blue."
+      },
+      "symbols": {
+        "leuco": "leuco-indigo: the yellow, soluble form",
+        "oxygen": "oxygen from the air",
+        "indigo": "indigo: blue and insoluble",
+        "peroxide": "hydrogen peroxide",
+        "t": "time in the air",
+        "c": "yellow dye in the wet thread",
+        "R": "half the thread’s thickness",
+        "D": "how fast oxygen wanders through water",
+        "cO": "oxygen that dissolves in the water",
+        "X": "share of the cross-section the border has passed",
+        "mn": "indigo on the yarn after n dips",
+        "q": "share of the old blue that survives a bath",
+        "p": "liquid that clings to the yarn",
+        "cg": "indigo in the bath",
+        "f": "share that turns blue in the air",
+        "td": "time in the bath",
+        "tau": "time in which the bath brings the blue down to 37%",
+        "KS": "swallowing compared with scattering",
+        "r": "share of the light the fabric throws back",
+        "m": "blue indigo on the yarn",
+        "tin": "time in the bath",
+        "w": "share of the width that is white",
+        "k": "radius of the white core",
+        "a": "depth worn off"
+      }
+    },
+    "checks": {
+      "cases": {
+        "indigo": {
+          "long_dips": {
+            "title": "Four long baths",
+            "setting": "4 dips of 1800 s.",
+            "reads": "Shin, Cho and Yoo, Table 2: K/S of 5.29 after one bath, 7.18 after four.",
+            "why": "Checks that long baths bring little. One number, τ, is fitted to the four readings; 2.5% is allowed. The second reading is met only within 8%."
+          },
+          "lightness": {
+            "title": "How light is the blue?",
+            "setting": "4 dips of 10 s in 1.59 g/L.",
+            "reads": "Shin, Cho and Yoo, Table 2: L* = 46.39 at K/S = 5.29.",
+            "why": "Checks the way from dye to colour. The curve’s shape has three fitted numbers for twelve readings; 2.5% is allowed."
+          },
+          "minute": {
+            "title": "A minute in the air",
+            "setting": "As at the start: 2 g/L, 100 µm deep.",
+            "reads": "US patent 5 337 586: about 60 s.",
+            "why": "Checks whether wandering oxygen explains the order of magnitude. The patent does not say how deep the colour goes; 12% is allowed, and at 40 µm it would be only 10 s."
+          },
+          "metres": {
+            "title": "280 metres in the air",
+            "setting": "8 dips, 60 s in the air each.",
+            "reads": "US patent 5 337 586: 35 m times 8 is 280 m.",
+            "why": "Checks the whole time in the air: for 8 minutes, 35 m follow every minute."
+          },
+          "bare": {
+            "title": "The white core comes out",
+            "setting": "Ring of 100 µm, 110 µm worn off.",
+            "reads": "US patent 11 578 457: rings of 91, 108 and 92 µm, measured on yarn.",
+            "why": "Checks how wide the white is just after wear breaks through.",
+            "step": "The core has a radius of 100 µm, the cut lies 90 µm from the middle. By Pythagoras, half the white strip is the root of 100² − 90², that is 43.6 µm to each side; divided by the thread’s 200 µm that is 22%."
+          },
+          "air": {
+            "title": "Air for one gram of indigo",
+            "setting": "As at the start.",
+            "reads": "Wikipedia: 262.27 g/mol; 20.95% of air is oxygen.",
+            "why": "Checks the air per gram. The volume of one mole is rounded on the page; 0.05% is allowed.",
+            "step": "1 g of indigo is 3.81 mmol and needs as many molecules of oxygen. At 25 °C they fill 93 mL, and since only 20.95% of air is oxygen, that is 0.45 L of air."
+          }
+        }
+      },
+      "symbols": {
+        "indigo_mn": "colour after one and after four baths",
+        "indigo_q": "share of the old blue that survives a bath",
+        "indigo_dip": "length of a bath",
+        "indigo_tau": "time in which the bath brings the blue down to 37%; fitted",
+        "indigo_L": "lightness, from 0 to 100",
+        "indigo_Y": "brightness of the light from the fabric, as the eye weighs it",
+        "indigo_Yn": "the same for pure white",
+        "indigo_blue": "time until the ring is blue",
+        "indigo_c": "yellow dye in the wet thread",
+        "indigo_R": "half the thread’s thickness",
+        "indigo_D": "how fast oxygen wanders through water",
+        "indigo_cO": "oxygen that dissolves in the water",
+        "indigo_X": "the ring’s share of the cross-section",
+        "indigo_s": "yarn in the air",
+        "indigo_v": "yarn running through per minute",
+        "indigo_N": "number of baths",
+        "indigo_airing": "time in the air after each bath",
+        "indigo_w": "share of the width that is white",
+        "indigo_k": "radius of the white core",
+        "indigo_a": "depth worn off",
+        "indigo_V": "air",
+        "indigo_M": "mass of one mole of indigo",
+        "indigo_Vm": "space taken by one mole of gas",
+        "indigo_Rg": "gas constant",
+        "indigo_T": "temperature, 298.15 K",
+        "indigo_P": "air pressure"
+      }
+    }
+  }
+}

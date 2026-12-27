@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "binarycards": {
+      "at": {
+        "cards": "Qualcuno pensa un numero da 1 a 63. Davanti ha sei carte con 32 numeri ciascuna e dice solo su quali sta il suo. Subito il mago lo nomina.",
+        "here": "Qui la magia la fanno le carte. Pensi un numero e tocchi ogni carta su cui sta. Poi osservi il trucco con un numero scoperto e faccia annunciare male una carta."
+      },
+      "view_cards": "Carte piene di numeri, una accanto all’altra",
+      "view_sum": "I primi numeri delle carte annunciate, uno dopo l’altro, e sotto un uno o uno zero per ogni carta",
+      "view_pattern": "Sei carte come righe, i numeri da 0 a 63 come colonne",
+      "view": {
+        "card": "Carta {{first}}",
+        "yes": "sì",
+        "no": "no",
+        "wrong_yes": "errore: sì",
+        "wrong_no": "errore: no"
+      },
+      "play": {
+        "title": "Indovinare numeri",
+        "hint": "Ogni carta prende il nome dal suo primo numero. Tocchi tutte le carte su cui sta il Suo numero, poi lo faccia nominare.",
+        "mode": "Chi conosce il numero?",
+        "modes": {
+          "mine": "Solo io",
+          "given": "Tutti"
+        },
+        "cards": "Carte",
+        "cards_hint": "Con ogni carta in più i numeri arrivano due volte più lontano. Se ne cambia il numero, la Sua scelta ricomincia da capo.",
+        "number": "Numero",
+        "number_hint": "Questo numero è incorniciato su tutte le carte su cui sta.",
+        "slip": "Carta annunciata male",
+        "slip_none": "nessuna",
+        "name": "Nominare il numero",
+        "draw": "Un altro numero",
+        "cards_caption": "A colori: le carte annunciate. Il numero è incorniciato appena è noto. Tratteggiata: una carta annunciata male.",
+        "sum_caption": "I primi numeri delle carte annunciate, uno dopo l’altro. Sotto, 1 per sì e 0 per no. Il segno mostra un numero scoperto.",
+        "tiles": {
+          "largest": "numero più grande",
+          "each": "numeri per carta",
+          "found": "somma dei primi numeri",
+          "off": "somma meno numero",
+          "count": "carte con il numero",
+          "alike": "numeri su altrettante carte"
+        },
+        "status": {
+          "think": "Pensi un numero da 1 a {{largest}} e tocchi ogni carta su cui sta.",
+          "tapped": "Carte toccate: {{told}}. Sono tutte? Allora faccia nominare il numero.",
+          "named": "Il Suo numero è {{found}}, purché non abbia dimenticato nessuna carta né toccato una di troppo.",
+          "single": "{{number}} sta su una carta sola, quella che comincia con esso.",
+          "sum": "{{number}} sta sulle carte {{told}}. Insieme fanno {{found}}.",
+          "nothing": "Manca la carta {{slip}}, quindi non ne è annunciata nessuna. Solo così si nota un errore: ogni numero sta su almeno una carta.",
+          "wrong": "La carta {{slip}} è annunciata male. La somma è {{found}} invece di {{number}}, con uno scarto di esattamente {{slip}}."
+        }
+      },
+      "sweet": {
+        "answer": "Ogni numero da 1 a 63 si ottiene in un modo solo sommando 1, 2, 4, 8, 16 e 32, se nessuno è preso due volte: 37, per esempio, da 32, 4 e 1. Sulla carta 4 stanno proprio i numeri che per questo hanno bisogno del 4, e così è per ogni carta. Chi nomina le sue carte nomina quindi gli addendi. Il mago somma soltanto i primi numeri.",
+        "caption": "Sei carte come righe, i numeri da 0 a 63 come colonne. Pieno vuol dire che il numero sta sulla carta. Non ci sono due colonne uguali. Quella incorniciata è del 37.",
+        "binary": "Legga la colonna del 37 dall’alto in basso, pieno come 1 e vuoto come 0: 100101. È il 37 scritto con i due invece che con i dieci, ed è così che lo memorizza un computer. I sì e i no sono già il numero intero.",
+        "more": "Sei volte sì o no danno 64 disegni: i numeri da 1 a 63 e «su nessuna carta». Ogni carta in più raddoppia il totale. Dieci dita, tese o piegate, contano così fino a 1023. Con venti carte si supererebbe il milione, ma su ognuna ci sarebbe più di mezzo milione di numeri.",
+        "to_halving": "Anche qui bastano sì e no, ma ogni domanda dipende dall’ultima risposta:"
+      },
+      "model": {
+        "intro": "I primi numeri raddoppiano di carta in carta: 1, 2, 4, 8, 16, 32. Con essi si può comporre ogni numero fino a 63, e in un modo solo se nessuno è preso due volte.",
+        "sum": "Ogni numero è una somma di primi numeri, ciascuno preso al massimo una volta. Per 37 sono 32, 4 e 1.",
+        "digit": "Un numero sta su una carta se il primo numero di questa ci sta per intero un numero dispari di volte. Il 4 sta nove volte nel 37, quindi 37 è sulla carta 4. L’8 ci sta quattro volte, quindi non è sulla carta 8.",
+        "largest": "Tutti i primi numeri insieme fanno uno in meno del successivo che verrebbe. Con sei carte è 63.",
+        "only": "Perché in un modo solo? 1, 2, 4, 8 e 16 insieme fanno 31. Un numero da 32 in su ha quindi bisogno del 32, e uno più piccolo non ha posto per esso. Con il resto si continua allo stesso modo dal 16, giù fino all’1.",
+        "slip": "Se una carta è annunciata male, il suo primo numero manca nella somma o vi sta di troppo. Se qualcuno con il 37 dimentica la carta 4, esce 33. Le carte non se ne accorgono, perché anche 33 è uno dei loro numeri.",
+        "to_hamming": "Una settima carta con tutti i numeri che stanno su una, tre o cinque delle sei rivelerebbe che una carta è annunciata male. Quale sia, lo scoprono più controlli di questo tipo:",
+        "leibniz": "Nel 1703 Leibniz descrisse come calcolare soltanto con 0 e 1. Spiegò così perché un numero per ciascuno di 1, 2, 4, 8 e così via basta per tutti i numeri sotto il doppio del più grande. Ai saggiatori di metalli bastavano così pochi pesi. Nelle colonne della sua tavola vide anche il disegno delle carte: 01, poi 0011, poi 00001111, sempre da capo.",
+        "to_adder": "Con gli stessi uni e zeri calcolano gli interruttori:"
+      },
+      "computed": {
+        "cards": "La pagina passa in rassegna tutti i numeri da 1 al più grande e divide ciascuno per il primo numero della carta, senza il resto. Se il risultato è dispari, il numero va sulla carta. Il mago non deve calcolarlo: somma soltanto.",
+        "alike": "Tanti numeri stanno esattamente su m di K carte. Il 37 sta su tre delle sei, come 20 numeri in tutto. Quante siano le carte non rivela quindi il numero. Quali siano, sì.",
+        "left_out": "È lasciato fuori ciò che appartiene allo spettacolo: le chiacchiere, le carte mescolate, i numeri in disordine. Se il primo numero non sta più davanti, si trova lo stesso, perché è il più piccolo della sua carta."
+      },
+      "symbols": {
+        "n": "numero pensato",
+        "b": "1 se il numero sta sulla carta, altrimenti 0: b₀ per la carta 1, b₅ per la carta 32",
+        "bk": "1 se il numero sta sulla carta il cui primo numero è 2ᵏ, altrimenti 0",
+        "k": "posto della carta, contato da 0",
+        "floor": "arrotondato per difetto a un numero intero",
+        "mod": "resto della divisione per 2: 1 per i numeri dispari, 0 per i pari",
+        "K": "quantità di carte",
+        "found": "numero che esce",
+        "k_wrong": "posto della carta annunciata male, contato da 0",
+        "A": "quanti numeri stanno su altrettante carte",
+        "m": "quantità di carte su cui sta il numero",
+        "factorial": "fattoriale: 3! è 3 · 2 · 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "binarycards": {
+          "places": {
+            "title": "100101 è 37",
+            "setting": "Sei carte, numero 37, tutto annunciato bene.",
+            "reads": "Un numero fatto di uni e zeri è la somma delle potenze di due in cui c’è un 1.",
+            "why": "Verifica la somma sull’esempio che Wikipedia svolge: 37."
+          },
+          "leibniz": {
+            "title": "Il 13 di Leibniz: otto, quattro e uno",
+            "setting": "Quattro carte, numero 13, tutto annunciato bene.",
+            "reads": "Leibniz, 1703: 1101 o 13 è la somma di otto, quattro e uno.",
+            "why": "Verifica la somma su un esempio di oltre trecento anni fa: 13."
+          },
+          "largest": {
+            "title": "Cinque carte arrivano a 31",
+            "setting": "Cinque carte.",
+            "reads": "1, 2, 4, 8 e 16 insieme, uno in meno del doppio di 16.",
+            "why": "Verifica il numero più grande sulla somma pubblicata: 31."
+          },
+          "half": {
+            "title": "Su ogni carta ce n’è la metà",
+            "setting": "Sei carte.",
+            "reads": "Ogni carta porta esattamente 32 dei numeri da 1 a 63.",
+            "why": "Verifica come la pagina riempie le carte. Dei 64 numeri a partire da 0 è la metà: 32."
+          },
+          "slip": {
+            "title": "Una carta dimenticata: 33 invece di 37",
+            "setting": "Sei carte, numero 37, carta 4 annunciata male.",
+            "reads": "La somma senza il 4.",
+            "why": "Verifica che un errore cambia la somma esattamente del primo numero della carta: 33.",
+            "step": "In 100101 l’1 al posto del 4 diventa 0. Restano 32 e 1."
+          },
+          "alike": {
+            "title": "Venti numeri stanno su tre carte",
+            "setting": "Sei carte, numero 37.",
+            "reads": "Tanti numeri di sei uni o zeri hanno esattamente tre uni.",
+            "why": "Verifica il coefficiente binomiale con un conteggio a mano: 20.",
+            "step": "La fonte dà il coefficiente binomiale per dieci cifre con tre uni. Per sei cifre: 6 · 5 · 4 modi di scegliere tre carte una dopo l’altra, divisi per i loro 3 · 2 · 1 ordini."
+          }
+        }
+      },
+      "symbols": {
+        "binarycards_n": "numero pensato",
+        "binarycards_found": "numero che esce",
+        "binarycards_N": "numero più grande sulle carte",
+        "binarycards_E": "numeri su una carta",
+        "binarycards_A": "numeri su altrettante carte"
+      }
+    }
+  }
+}

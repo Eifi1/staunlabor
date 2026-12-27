@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "hurricane": {
+      "at": {
+        "ring": "A ring of air lies still over the sea, 500 km from the middle of a deep low, 15° north of the equator. Still means: it turns along with the earth.",
+        "pull": "Let it go. In the middle the pressure is 60 hPa lower than far out, and that draws the ring in. The narrower it gets, the faster it goes round, like a figure skater pulling in her arms.",
+        "look": "Watch how near it gets to the middle. Then try it on the equator."
+      },
+      "view_scene": "The ring of air from above on its way in, whole on the left, the middle magnified on the right.",
+      "view_chart": "How fast the ring goes round, over its distance from the middle.",
+      "view_trick": "The speed needed and the speed possible, over the distance from the middle.",
+      "scene": {
+        "whole": "Within {{km}} km",
+        "zoom": "Magnified: within {{km}} km",
+        "distance": "{{km}} km from the middle",
+        "round": "going round at {{v}} m/s"
+      },
+      "chart": {
+        "ring": "the ring",
+        "bare": "a ring without friction",
+        "bound": "as much as the sea keeps going",
+        "axis": "Distance from the middle (km)",
+        "caption": "How fast the ring goes round the middle, over its distance. The dot is the ring now. Dotted: the strongest wind that a sea this warm can keep up for long, after Emanuel."
+      },
+      "trick": {
+        "demand": "the angular momentum demands",
+        "given": "the pressure gives at most",
+        "caption": "Without friction, for your storm: dashed, the speed the angular momentum demands; solid, the speed the pressure can give. Where they meet, the ring gets no further. On the equator the angular momentum demands nothing and the dashed line lies at zero."
+      },
+      "play": {
+        "title": "A ring of air",
+        "hint": "Start the ring and watch it come in. The sliders change the place, the sea and the low.",
+        "equator": "On the equator",
+        "smooth": "No friction",
+        "as_first": "As at first",
+        "caption": "Seen from above: 14 pieces of the ring and their paths. All of it on the left, the middle magnified on the right. The bright circle at the end is the middle that stays free. The whole way takes 8 seconds here, however long it really lasts.",
+        "latitude": "Latitude",
+        "latitude_hint": "Degrees north of the equator. On the equator (0°) the ring at rest does not turn about the middle.",
+        "drag": "Friction on the sea",
+        "drag_hint": "The drag coefficient in thousandths. Smith and Vogl take 2.0 for winds over 20 m/s; 0 is a sea without friction.",
+        "low": "Depth of the low",
+        "low_hint": "How much lower the pressure is in the middle than far out. Here it is given and stays.",
+        "start": "Start of the ring",
+        "start_hint": "How far from the middle the ring is let go.",
+        "sea": "Warmth of the sea",
+        "sea_hint": "It changes only the dotted bound, not the ring’s way: the ring’s low is given.",
+        "eye_tile": "Free middle, across",
+        "bare_tile": "Without friction",
+        "round_tile": "Goes round at the end at",
+        "top_tile": "Strongest wind on the way",
+        "kept_tile": "Angular momentum left",
+        "hours_tile": "Time taken",
+        "bound_tile": "The sea’s bound",
+        "none": "none: in to the middle",
+        "no_spin": "none brought along",
+        "bound_note": "after Emanuel",
+        "status": {
+          "ready": "The ring lies still, {{r}} km from the middle. The earth carries it round the middle at {{v}} m/s.",
+          "ready_equator": "The ring lies still, {{r}} km from the middle. On the equator the earth does not carry it round the middle.",
+          "coming": "{{r}} km to go to the middle. The ring goes round at {{v}} m/s.",
+          "turned": "After {{h}} hours the ring gets no nearer: {{r}} km from the middle it goes round at {{v}} m/s. A middle {{eye}} km across stays free.",
+          "far": "After {{h}} hours the ring already gets no nearer, {{r}} km from the middle. The low is too weak for so much turning.",
+          "middle": "After {{h}} hours the ring is in the middle, nearer than 5 km. No eye stays free."
+        }
+      },
+      "model": {
+        "intro": "The model follows a single ring of air, from rest to where it gets no nearer. The pressure in the low is given. It falls all the way to the middle; there is no eye hidden in it.",
+        "spin": "The ring’s angular momentum M, per kilogram of air, is made up of its own going round and the earth’s. Without friction it stays the same. As r gets smaller, v has to get larger.",
+        "spin_numbers": "At 15° the earth already carries the ring at rest round the middle at 9.4 m/s. Without friction it would go round at 45 m/s, or 163 km/h, 100 km from the middle.",
+        "given": "The ring only gets faster because the pressure pushes it inwards. How much speed that gives at most by the distance r, without friction, follows from the energy (Bernoulli). The low’s shape p(r) is this page’s choice, with a = 100 km.",
+        "given_numbers": "Towards the middle the speed the angular momentum demands grows without limit. The speed possible does not. Without friction the two meet 70 km from the middle, at 66 m/s. The ring gets no nearer.",
+        "friction": "The sea brakes the air and takes angular momentum from the ring: the more, the faster it is and the rougher the sea. The coefficient C_D and the depth δ of the braked layer are taken from Smith and Vogl (2008).",
+        "friction_numbers": "So by the end the ring keeps only 30 % of its angular momentum. That is why it gets nearer: to 27 km, at 53 m/s, which is 189 km/h. Friction makes the free middle smaller, 54 instead of 139 km across. Typical eyes measure 30 to 65 km. How well that fits also depends on the low we chose.",
+        "sea_intro": "What keeps the low so deep? The warm sea. Its water evaporates, the vapour rises and gives off its heat in the clouds. The storm can be described as a heat engine between the warm sea and the cold air high up. The ring’s calculation does not contain this.",
+        "bound": "At a certain wind, friction uses up just as much as the engine delivers. The sea cannot keep up more for long. This bound is Kerry Emanuel’s.",
+        "bound_numbers": "Over water at 28 °C it is 88 m/s here, over 20 °C 66 and over 32 °C 102 m/s. For this C_k/C_D is set to 1, and the air is as warm as the sea and 75 % humid. With Smith and Vogl’s coefficients it would be only 66 m/s at 28 °C. It is an upper bound: the vast majority of hurricanes do not reach it, Emanuel writes. And warm water alone does not make a storm.",
+        "equator": "On the equator the ring brings no angular momentum along, for f is zero. It rushes straight into the middle, at up to 67 m/s. At 5°, 16 km stay free in the model, at 10° 34 km, at 20° 75 km. In reality tropical cyclones rarely form within 5° of the equator, because the turning of the earth that sets them going round is missing there.",
+        "more": "Where the hurricane is more than the model: in a real eye air sinks, and it is warmer there and mostly free of rain. How an eye comes about in detail is not settled; there are several theories. The ring only shows why air from far out does not get to the middle. South of the equator such a storm turns the other way.",
+        "link_lows": "Why the wind goes round a low at all is shown by:",
+        "link_tornado": "How air flowing in sets a flame turning is shown by:"
+      },
+      "computed": {
+        "system": "Four quantities change with time: the distance, the angle and the two speeds, outwards and round. The equations are those of Smith and Vogl’s friction layer, here for a single ring.",
+        "equation": "Going round drives the ring outwards (v²/r), the turning of the earth deflects it (f v and f u), the pressure pushes it inwards. K brakes both speeds.",
+        "solved": "It is calculated with the classical Runge–Kutta method, 20 s a step. Steps ten times finer change the nearest point by less than a metre. It ends where u becomes zero, or 5 km from the middle. There the air has to escape upwards, and the page calculates no further.",
+        "left_out": "Left out: air that joins from above and brings new angular momentum; the rising in the eyewall; that the ring itself changes the pressure; a storm that moves. The braked layer is 550 m deep everywhere."
+      },
+      "sweet": {
+        "trick": "The air brings the earth’s turning along and goes round the faster, the nearer it gets to the middle. At some point it would need more speed for that than the pressure can give it. There it gets no further and has to go up: that is where the eyewall stands, and the middle stays free. This much the ring explains; how the eye comes about in detail is not settled yet.",
+        "numbers": "27 km from the middle, a ring that had lost nothing would have to go round at 174 m/s. The pressure can give it at most 80 m/s by then. That the model’s ring gets so far all the same it owes to friction, which has taken 70 % of its angular momentum."
+      },
+      "symbols": {
+        "M": "angular momentum per kilogram of air, the earth’s included",
+        "r": "distance from the middle",
+        "v": "speed round the middle",
+        "f": "Coriolis parameter: how fast the earth turns about the vertical there, times two",
+        "R": "distance at which the ring is let go",
+        "Omega": "turning of the earth, 7.292·10⁻⁵ rad/s",
+        "phi": "latitude",
+        "p": "air pressure at the distance in brackets",
+        "rho": "density of the air, 1.15 kg/m³",
+        "p0": "air pressure far out",
+        "dp": "how much lower the pressure is in the middle",
+        "a": "width of the low, 100 km",
+        "CD": "drag coefficient of the sea",
+        "delta": "depth of the braked layer of air, 550 m",
+        "V": "whole speed of the ring",
+        "t": "time",
+        "vp": "strongest wind the sea keeps up for long",
+        "Ck": "coefficient for the heat that passes from the sea to the air",
+        "Ts": "temperature of the sea",
+        "To": "temperature of the air flowing out high up, 200 K",
+        "dk": "how much more heat (the vapour’s included) saturated air at the water holds than the air above it",
+        "u": "speed outwards, negative inwards",
+        "theta": "angle the ring has gone round",
+        "K": "braking per metre of way"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hurricane": {
+          "spin": {
+            "title": "No friction: the angular momentum stays",
+            "setting": "15° latitude, 60 hPa, start at 500 km, no friction.",
+            "reads": "Emanuel (1991) writes the angular momentum as M = rV + ½ f r². Smith and Vogl (2008): without friction rings of air keep it and spin faster and faster.",
+            "why": "Checks the going round at the end of the calculated way: from the angular momentum at the start 66.4 m/s follow there, and that is how fast the ring is after all its steps."
+          },
+          "nearest": {
+            "title": "No friction: 69.66 km and no nearer",
+            "setting": "15° latitude, 60 hPa, start at 500 km, no friction.",
+            "reads": "The angular momentum after Emanuel; with it Bernoulli’s equation: ½ v² + p/ρ stays the same.",
+            "why": "Checks the nearest point: calculated step by step, the ring gets exactly as far as angular momentum and energy allow.",
+            "step": "No source writes the calculation so. At the nearest point the ring moves only round. So its speed must be both the one from the angular momentum and the one from the pressure. Halving finds the distance at which the two are equal: 69.66 km."
+          },
+          "friction": {
+            "title": "With friction: 30.4 % of the angular momentum stays",
+            "setting": "The storm from the start, with a drag coefficient of 2.0 thousandths.",
+            "reads": "Chen and Chavas (2022): in a braked layer the angular momentum falls as C_d |V| r V, divided by the depth. The coefficient and the depth, 550 m, are in Smith and Vogl.",
+            "why": "Checks what friction takes from the ring: 30.4 % is left, by both ways. A thousandth is allowed, as the second way is coarser.",
+            "step": "The source writes the budget for a steady layer. For a ring that moves along it becomes a loss over time. Here the angular momentum itself is stepped, every 5 s by Heun’s method, instead of being worked out from speed and place."
+          },
+          "equator": {
+            "title": "On the equator: straight in",
+            "setting": "0° latitude, 60 hPa, start at 500 km, no friction.",
+            "reads": "Wikipedia, Bernoulli’s equation: v²/2 + gz + p/ρ stays the same.",
+            "why": "Checks the pressure alone: 5 km from the middle it is 47.1 hPa lower than at the start. That gives 90.55 m/s, all of it inwards. Nothing stops the ring."
+          },
+          "eye": {
+            "title": "The free middle: 54 km",
+            "setting": "The storm from the start.",
+            "reads": "Wikipedia: the eye of a storm typically measures 30 to 65 km across.",
+            "why": "Compares the free middle with real eyes: the page finds 54.0 km. The source’s whole range is allowed, a good third either way from its middle. The low’s shape is the page’s choice; that it fits does not prove the model."
+          },
+          "bound": {
+            "title": "What the sea keeps going: some 80 m/s",
+            "setting": "A sea of 26.85 °C, which is 300 K.",
+            "reads": "Wikipedia: characteristic are 300 K for the sea, 200 K high up, a ratio of the coefficients of 1 and a bound of 80 m/s.",
+            "why": "Checks Emanuel’s bound: the page finds 84.8 m/s with air of 75 % humidity, its own assumption. 10 % are allowed."
+          }
+        }
+      },
+      "symbols": {
+        "hurricane_M": "angular momentum per kilogram of air, the earth’s included",
+        "hurricane_r": "distance from the middle",
+        "hurricane_v": "speed round the middle",
+        "hurricane_f": "Coriolis parameter: how fast the earth turns about the vertical there, times two",
+        "hurricane_R": "distance at which the ring is let go",
+        "hurricane_p": "air pressure at the distance in brackets",
+        "hurricane_rho": "density of the air, 1.15 kg/m³",
+        "hurricane_CD": "drag coefficient of the sea",
+        "hurricane_delta": "depth of the braked layer of air, 550 m",
+        "hurricane_V": "whole speed of the ring",
+        "hurricane_t": "time",
+        "hurricane_vp": "strongest wind the sea keeps up for long",
+        "hurricane_Ck": "coefficient for the heat that passes from the sea to the air",
+        "hurricane_Ts": "temperature of the sea",
+        "hurricane_To": "temperature of the air flowing out high up, 200 K",
+        "hurricane_dk": "how much more heat (the vapour’s included) saturated air at the water holds than the air above it",
+        "hurricane_D": "width of the free middle",
+        "hurricane_u": "speed inwards, 5 km from the middle"
+      }
+    }
+  }
+}

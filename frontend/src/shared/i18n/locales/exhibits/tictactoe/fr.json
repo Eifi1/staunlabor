@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "tictactoe": {
+      "at": {
+        "board": "Neuf cases, deux signes : la croix commence, puis chacun joue à son tour. Qui en a trois alignés, en ligne, en colonne ou en diagonale, gagne. Si le plateau est plein sans que personne y soit arrivé, la partie est nulle.",
+        "play": "Ici, vous jouez contre la page. Elle ne connaît aucune astuce et n’apprend rien. Avant chaque coup, elle joue d’avance jusqu’au bout toutes les parties encore possibles. Ainsi, impossible de la battre. Laissez-la tirer au sort une partie de ses coups, et vous y arriverez."
+      },
+      "view_board": "Le plateau de neuf cases",
+      "view_chart": "Ce qu’obtient celui qui ne fait que deviner : victoire, nulle et défaite, selon la fréquence à laquelle la page tire son coup au sort",
+      "view_tree": "Trois cases vides, à la croix de jouer : tous les coups et réponses en arbre, deux branches coupées",
+      "scene": {
+        "empty": "Case {{n}}, vide",
+        "worth": "Case {{n}}, vide, valeur {{value}}",
+        "cross": "Case {{n}}, croix",
+        "nought": "Case {{n}}, rond"
+      },
+      "chart": {
+        "share": "Coups que la page tire au sort, en %",
+        "chance": "Probabilité en %",
+        "wins": "vous gagnez",
+        "draws": "partie nulle",
+        "losses": "la page gagne"
+      },
+      "play": {
+        "title": "Jouez contre la page",
+        "hint": "Touchez une case vide. Au clavier : tabulation et Entrée. Rien de votre partie n’est enregistré ni envoyé.",
+        "open": "Montrer les valeurs à mon tour aussi",
+        "open_hint": "À son propre tour, la page montre toujours ce qu’elle a calculé.",
+        "caption": "Les cases sont numérotées de 1 à 9.",
+        "caption_open": "Grand nombre : ce que vaut la case pour celui qui doit jouer. Plus : une victoire, 0 : une nulle, moins : une défaite, si les deux jouent ensuite sans faute. Petit nombre : combien de parties restent possibles après.",
+        "chart_caption": "Voici l’issue si vous tirez tous vos coups au sort. Le trait vertical marque le réglage actuel.",
+        "mistakes": "Coups de la page tirés au sort",
+        "mistakes_hint": "À 0 %, la page joue toujours l’un des meilleurs coups. À 100 %, elle prend n’importe quelle case vide.",
+        "first": "Qui commence",
+        "firsts": {
+          "x": "Moi",
+          "o": "La page"
+        },
+        "ahead": "Ce qui peut encore venir d’ici",
+        "games": "Parties possibles",
+        "positions": "Positions dans toutes les parties",
+        "pruned": "Positions si l’on coupe des branches",
+        "different": "Positions différentes",
+        "ends": "Fin de ces parties : × gagne {{cross}}, ○ gagne {{nought}}, nulles {{drawn}}.",
+        "guess": "Si vous ne faites que deviner depuis ce début",
+        "wins": "Vous gagnez",
+        "draws": "Partie nulle",
+        "losses": "La page gagne",
+        "status": {
+          "your_turn": "À vous de jouer. Votre signe est {{mark}}.",
+          "page_sees": "La page voit toutes les parties encore possibles : {{games}}. Elle joue en case {{square}}.",
+          "page_draws": "La page tire ce coup au sort : case {{square}}.",
+          "page_took": "La page a joué en case {{square}}. À vous.",
+          "page_drew": "La page a joué en case {{square}}, tirée au sort. À vous.",
+          "end": {
+            "you": "Vous avez gagné.",
+            "page": "La page a gagné.",
+            "drawn": "Partie nulle."
+          }
+        }
+      },
+      "model": {
+        "intro": "Un jeu entre deux adversaires se dessine comme un arbre : de chaque position part une branche par coup permis, jusqu’à la fin de la partie. Là, on sait qui a gagné. L’ordinateur calcule donc de la fin vers le début.",
+        "end": "Chaque fin reçoit un nombre, vu du côté de la croix. Une victoire compte d’autant plus qu’il reste de cases vides, et une défaite pèse d’autant plus lourd. Ainsi la page prend la victoire rapide et repousse une défaite. Cette gradation est notre choix ; pour savoir qui gagne, +1, 0 et −1 suffisent.",
+        "minimax": "Toute autre position reçoit son nombre des positions un coup plus loin. La croix prend la plus grande valeur, le rond la plus petite. D’où le nom de minimax.",
+        "least_bad": "La page suppose donc que vous répondez toujours au mieux et choisit le coup qui nuit alors le moins. Elle ne tend pas de piège : si plusieurs coups se valent, elle en tire un au sort.",
+        "cut": "Beaucoup de choses n’ont pas besoin d’être regardées. Si la croix a déjà un coup qui lui assure α et que le rond trouve à un autre coup une réponse qui ne donne que β, pas plus que α, cet autre coup est réglé. Ses autres réponses n’y changent plus rien. L’inverse vaut aussi. C’est l’élagage alpha-bêta, et il choisit aussi bien que la recherche entière.",
+        "draw": "Si les deux jouent sans faute, le morpion finit par une nulle, où que la croix commence. Si elle commence dans un coin, seul le centre sauve encore le rond.",
+        "bigger": "Aux échecs, cela ne marche pas, l’arbre est bien trop grand. Un programme qui cherche ainsi ne regarde qu’un certain nombre de coups à l’avance, puis estime ce que vaut la position. Pour les dames anglaises, à 64 cases, on a montré en 2007 que là aussi chacun peut forcer la nulle.",
+        "history": "Dès 1952, un ordinateur de l’université de Cambridge jouait à ce jeu sans faute. A. S. Douglas l’avait programmé pour sa thèse sur les rapports entre l’homme et l’ordinateur.",
+        "others": "Dans la même famille : un jeu auquel une règle suffit, une machine qui apprend de ses erreurs, et la plus simple qui puisse tout calculer :"
+      },
+      "computed": {
+        "system": "Aucune équation différentielle ici. Depuis la position actuelle, la page essaie chaque coup, chaque réponse et ainsi de suite, et tient le compte.",
+        "count": "Le nombre de parties est la somme sur tous les coups suivants ; une fin compte pour une. Depuis le plateau vide, il y en a 255 168. Neuf cases pourraient se remplir dans 362 880 ordres, mais beaucoup de parties finissent avant. La croix en gagne 131 184, le rond 77 904, et 46 080 sont nulles.",
+        "cost": "Qui parcourt toutes ces parties rencontre 549 946 positions. En coupant des branches, il y en a 20 866, soit 3,8 %. Leur nombre dépend de l’ordre dans lequel on examine les cases ; la page va de 1 à 9. Seules 5478 sont vraiment différentes. La page retient donc ce qu’elle a déjà calculé.",
+        "guess": "Pour qui ne fait que deviner, la probabilité à son tour est la moyenne sur toutes les cases vides. Au tour de la page, deux moyennes se mélangent : celle sur toutes les cases, quand elle tire au sort, et celle sur les meilleures, quand elle calcule.",
+        "results": "Contre la page sans faute, personne ne gagne ainsi. Si vous commencez, cela suffit pour une nulle dans 22 % des parties, sinon dans 3 %. Si la page tire la moitié de ses coups au sort et que vous commencez, vous gagnez 28 %. Si les deux devinent, celui qui commence gagne 58 % et l’autre 29 %.",
+        "left_out": "Laissés de côté : le fait que beaucoup de positions se déduisent l’une de l’autre par rotation et reflet, ce qui épargne encore du travail, les plateaux plus grands, et la façon dont on joue vraiment. Les coups tirés au sort n’en sont qu’un substitut simple."
+      },
+      "symbols": {
+        "V": "valeur de la position pour la croix, si personne ne fait ensuite de faute",
+        "f": "cases encore vides à la fin",
+        "ends": "fin : la croix gagne, personne ne gagne, le rond gagne",
+        "Vi": "valeurs des positions après chaque coup possible i",
+        "movers": "à la croix de jouer, au rond de jouer",
+        "alpha": "valeur dont la croix est déjà sûre",
+        "beta": "valeur à laquelle le rond peut déjà la limiter",
+        "N": "nombre de parties possibles depuis une position",
+        "Ni": "nombre de parties après le coup i",
+        "Z": "nombre de coups possibles",
+        "W": "probabilité quand c’est à la page de jouer",
+        "m": "part des coups que la page tire au sort",
+        "Wall": "probabilité moyenne sur toutes les cases vides",
+        "Wbest": "probabilité moyenne sur les meilleurs coups de la page"
+      },
+      "sweet": {
+        "trick": "Trois cases sont encore vides, et c’est à la croix. Le rond en a deux dans la rangée du haut. Lisez l’arbre depuis le bas : le rond prend toujours le plus petit nombre, puis la croix le plus grand.",
+        "caption": "En haut la croix, en bas les réponses du rond. −2 : le rond gagne, une case reste vide. 0 : partie nulle, après le dernier coup aussi. En pointillé, avec un point d’interrogation : plus personne n’a besoin de regarder ces branches.",
+        "answer": "Voilà comment l’ordinateur joue à ce jeu : il essaie tout jusqu’au bout, compte avec la meilleure réponse et prend le coup qui nuit alors le moins. Ici, la croix ne peut plus gagner. Mais un coup garde la nulle, les deux autres perdent. Dès que le rond a une réponse gagnante à l’un d’eux, ce coup est rayé. Pour de grands jeux comme les échecs, cela ne marche pas : un programme qui cherche ainsi n’y regarde qu’un certain nombre de coups à l’avance, puis estime."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tictactoe": {
+          "games": {
+            "title": "255 168 parties",
+            "setting": "Plateau vide ; le nombre se lit à « Parties possibles ».",
+            "reads": "Wikipédia, Game complexity : un décompte exact donne 255 168 parties possibles.",
+            "why": "Vérifie que la page compte chaque partie, et aucune au-delà de sa fin. Exactement égal."
+          },
+          "first": {
+            "title": "La croix gagne 131 184 parties",
+            "setting": "Plateau vide ; le nombre se lit sous les tuiles, à « Fin de ces parties ».",
+            "reads": "OEIS, A061527 : sur le plateau de trois cases sur trois, la croix gagne 131 184 parties.",
+            "why": "Vérifie que chaque fin est portée au compte du bon signe. Exactement égal."
+          },
+          "positions": {
+            "title": "5478 positions",
+            "setting": "Plateau vide ; le nombre se lit à « Positions différentes ».",
+            "reads": "Wikipédia, Game complexity : sans les positions interdites, il en reste 5478.",
+            "why": "Vérifie que la même position issue de parties différentes ne compte qu’une fois et que personne ne joue après une victoire. Exactement égal."
+          },
+          "edge": {
+            "title": "Quatre réponses au bord",
+            "setting": "Croix en case 2, vous êtes le rond ; comptez les cases marquées 0.",
+            "reads": "Wikipédia, Tic-tac-toe : à un début sur le bord, seuls répondent le centre, un coin voisin ou le bord opposé.",
+            "why": "Vérifie le minimax sur un conseil qui pourrait figurer sans calcul dans n’importe quel livre. Exactement égal."
+          },
+          "cut": {
+            "title": "Dix positions au lieu de quatorze",
+            "setting": "Le plateau de « Le tour » ; le nombre se lit à « Positions si l’on coupe des branches ».",
+            "reads": "Wikipédia, Alpha–beta pruning : on cesse d’examiner un coup dès qu’il est prouvé pire qu’un coup déjà examiné.",
+            "why": "Vérifie l’élagage sur un arbre qui tient sur une feuille. Exactement égal.",
+            "step": "L’arbre entier compte le plateau, 3 coups, 6 réponses et 4 derniers coups, 14 en tout. Avec deux des coups, la croix perd dès la première réponse. La deuxième et le dernier coup qui la suit tombent, 2 positions chaque fois."
+          },
+          "guess": {
+            "title": "Moitié au sort, moitié perdues",
+            "setting": "Le même plateau, la page tire 50 % de ses coups au sort ; le nombre se lit à « La page gagne ».",
+            "reads": "Wikipédia, Tic-tac-toe : si l’adversaire en a deux alignés, il faut occuper soi-même la troisième case.",
+            "why": "Vérifie les probabilités quand on devine, sur un début dont on peut écrire toutes les parties. Égal à l’arrondi près.",
+            "step": "Deux des trois cases devinées n’empêchent pas l’alignement. La page gagne alors, sauf si elle tire au sort (une fois sur deux) et tombe sur la mauvaise des deux cases (encore une sur deux) : 2/3 · 3/4 = 1/2."
+          }
+        }
+      },
+      "symbols": {
+        "tictactoe_N": "nombre de parties possibles",
+        "tictactoe_orders": "ordres dans lesquels neuf cases peuvent se remplir : 362 880",
+        "tictactoe_Nx": "parties que la croix gagne",
+        "tictactoe_S": "nombre de positions différentes",
+        "tictactoe_R": "réponses qui gardent la nulle",
+        "tictactoe_K": "positions examinées en coupant des branches",
+        "tictactoe_P": "probabilité que la page gagne",
+        "tictactoe_m": "part des coups tirés au sort"
+      }
+    }
+  }
+}

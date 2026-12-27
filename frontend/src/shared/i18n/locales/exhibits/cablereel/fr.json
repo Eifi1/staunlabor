@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "cablereel": {
+      "view_reel": "Coupe de l’enrouleur : les couches du câble, colorées selon leur température, et l’appareil à côté",
+      "view_chart": "Graphique : les températures du câble au cours du temps",
+      "view_bars": "Barres : ce que le câble supporte en permanence avec zéro à six couches sur l’enrouleur",
+      "view": {
+        "air": "Air : {{c}} °C",
+        "device": "Appareil",
+        "off": "déroulé : {{m}} m, {{c}}"
+      },
+      "chart": {
+        "hottest": "point le plus chaud",
+        "outer": "couche extérieure",
+        "off": "déroulé",
+        "temperature": "Température en °C",
+        "time": "Temps en min"
+      },
+      "bars": {
+        "layers": "Couches sur l’enrouleur",
+        "device": "Appareil : {{watts}} W"
+      },
+      "at": {
+        "reel": "Un enrouleur avec 50 m de rallonge. On y a branché un appareil qui demande beaucoup de courant. On peut dérouler tout le câble, ou laisser simplement le reste sur l’enrouleur.",
+        "page": "Vous voyez ici l’enrouleur en coupe. Chaque cercle est le câble en section, et sa couleur montre la température. Choisissez combien de couches restent sur l’enrouleur, puis mettez sous tension."
+      },
+      "play": {
+        "title": "L’enrouleur sous tension",
+        "hint": "Mettez sous tension et regardez les couches du milieu. Déroulez ensuite le câble et comparez.",
+        "caption": "Coupe de la moitié supérieure de l’enrouleur : en bas le noyau ouvert, au-dessus les couches. En une seconde passent 12 minutes.",
+        "chart_caption": "À partir de la température de l’air. En tirets : 60 °C, la température que le conducteur de ce câble peut avoir en permanence. Le trait vertical est l’instant montré plus haut.",
+        "watts": "Puissance de l’appareil",
+        "watts_hint": "Elle figure sur la plaque signalétique. Plusieurs appareils sur le même enrouleur s’additionnent.",
+        "layers": "Couches sur l’enrouleur",
+        "layers_hint": "Six couches, ce sont les 50 m entiers. À 0, tout est déroulé.",
+        "room_c": "Température de l’air",
+        "room_c_hint": "Plus l’air est frais, plus le câble supporte. La fiche et la prise fixent tout de même une limite.",
+        "bears": "Le câble supporte en permanence",
+        "rest": "Température finale, si elle est inférieure à 160 °C",
+        "lasting": "60 °C atteints après",
+        "amps": "Courant",
+        "heat": "Chaleur dans tout le câble",
+        "lost": "Tension qui reste dans le câble"
+      },
+      "status": {
+        "start": "Aucun courant ne passe encore. Le câble est partout à {{room}} °C, comme l’air.",
+        "warm": "Après {{min}} min, le point le plus chaud est à {{hot}}.",
+        "warm_hot": "Après {{min}} min, le point le plus chaud est à {{hot}}. En permanence, il ne devrait pas dépasser 60 °C.",
+        "rest": "Après {{min}} min, le câble ne chauffe presque plus. Le point le plus chaud est à {{hot}}.",
+        "rest_hot": "Après {{min}} min, le câble ne chauffe presque plus. Le point le plus chaud est à {{hot}}, plus que les 60 °C admis.",
+        "short": "Après {{min}} min, 160 °C sont atteints. Le modèle s’arrête ici."
+      },
+      "verdict": {
+        "wound": "Enroulé ainsi, le câble supporte dans le modèle {{now}} W en permanence ; entièrement déroulé, {{free}} W.",
+        "unrolled": "Entièrement déroulé, le câble supporte dans le modèle {{free}} W en permanence.",
+        "no_rest": "À {{watts}} W, il continue de chauffer jusqu’à atteindre 160 °C."
+      },
+      "model": {
+        "intro": "Le courant chauffe tout câble. Sa température dépend de la facilité avec laquelle il se débarrasse de sa chaleur. Pour chaque couche de l’enrouleur, le modèle suit ce qui entre et ce qui sort.",
+        "heat": "La chaleur que le courant produit dans un mètre de câble. Il fait l’aller et le retour, d’où le 2. Un courant double produit quatre fois plus de chaleur. La parenthèse dit que le cuivre chaud conduit moins bien.",
+        "balance": "À gauche, la vitesse à laquelle la couche k s’échauffe. À droite, ce qu’apporte le courant, ce qui part dans l’air et ce que les deux couches voisines apportent ou prennent. Seules la couche intérieure et la couche extérieure cèdent quelque chose à l’air. Pour toutes les autres, cette part est nulle."
+      },
+      "computed": {
+        "cable": "Le câble est un H05VV-F à trois conducteurs de 1,5 mm², d’après la fiche technique de Klaus Faber AG : 13,3 Ω par kilomètre et par conducteur, 8,2 mm d’épaisseur, 16 A dans l’air à 30 °C avec au plus 60 °C au conducteur. On en déduit la chaleur qu’il cède une fois déroulé. Le PVC conduit la chaleur à raison de 0,2 W/(K·m), d’après le tableau de la norme IEC 60287.",
+        "reel": "L’enrouleur est une hypothèse : un noyau ouvert de 155 mm de diamètre et 13 spires côte à côte. Les 50 m tiennent ainsi en six couches.",
+        "volts": "Même déroulé, le câble garde un peu de tension pour lui. À 2000 W, ce sont environ 12 V sur 230 V pour 50 m. Quand le câble est chaud, c’est davantage.",
+        "solved": "L’ordinateur calcule toutes les couches ensemble par pas de 10 secondes, pendant huit heures au plus. La température finale découle directement d’un système d’équations. À 160 °C, le calcul s’arrête : le PVC ne peut être aussi chaud que le temps d’un court-circuit.",
+        "left_out": "Ne sont pas comptés : les flasques de l’enrouleur, les fiches et les prises, le soleil ou une couverture posée dessus, les vides entre les spires et l’interrupteur thermique. Dans le modèle, l’appareil prend toujours le même courant, même s’il manque un peu de tension."
+      },
+      "sweet": {
+        "answer": "Parce que les couches intérieures ne touchent pas l’air. Chaque mètre de câble produit de la chaleur, enroulé ou non. S’il est libre, il la cède sur tout son pourtour. Sur l’enrouleur, la chaleur de toutes les couches doit sortir par la couche intérieure et la couche extérieure. Dans l’air à 30 °C, le câble déroulé supporte dans le modèle 3680 W en permanence, mais seulement 1010 W avec six couches sur l’enrouleur.",
+        "bars_caption": "Ce que le câble supporte en permanence dans le modèle, selon le nombre de couches sur l’enrouleur. Le trait en tirets est l’appareil du début.",
+        "skin": "On peut le compter sur la peau du câble. Autour d’un câble libre, elle mesure un peu plus de 3 diamètres. S’il est couché contre lui-même en une couche, le modèle ne compte plus que la largeur à plat, dessus et dessous, soit 2 en tout. Chaque couche de plus apporte de la chaleur, mais pas de peau.",
+        "share": "La part du courant du câble déroulé qui resterait si seule la peau comptait : 80 % avec une couche, 33 % avec six. Mais la chaleur doit aussi traverser les couches. Dans le modèle, il reste donc 27 % avec six couches.",
+        "table": "Les électriciens utilisent un tableau de la norme DIN VDE 0298-4. Pour une à cinq couches, il admet 80, 61, 49, 42 et 38 % du courant. Le modèle de cette page arrive à 80, 56, 43, 36 et 31 %. À partir de deux couches, il est plus strict que la norme.",
+        "slow": "Le piège, c’est la lenteur. À 2000 W, le point le plus chaud est à 46 °C après 10 minutes, au-dessus de 60 °C après 20 minutes et à 160 °C après 146 minutes. La couche extérieure, celle que l’on pourrait toucher, n’est alors qu’à 121 °C.",
+        "runaway": "Le cuivre chaud conduit moins bien, et le même courant chauffe donc davantage un câble chaud. Au-dessus de 1840 W, l’enrouleur plein ne se stabilise plus sous 160 °C dans le modèle. À 3500 W, il n’y aurait aucune température finale : la chaleur croît plus vite qu’elle ne trouve la sortie.",
+        "coil": "L’enrouleur agit-il comme un électroaimant ? À peine. Le courant va et vient dans le même câble, et les deux champs magnétiques s’annulent presque. C’est la chaleur.",
+        "real": "Beaucoup d’enrouleurs portent deux chiffres, par exemple 1000 W enroulé et 3500 W déroulé. Souvent, un interrupteur thermique est intégré ; celui du fabricant Brennenstuhl coupe à environ 65 °C. Au sujet des enrouleurs sur les chantiers, l’Inspection fédérale suisse des installations à courant fort (ESTI) écrit que, pour les grandes puissances, le câble doit être entièrement déroulé et qu’il faut suivre les indications du fabricant sur la plaque signalétique. Le câble de cette page est fait pour la maison et le bureau ; pour les chantiers, le même bulletin le juge inadapté.",
+        "fuse": "Ce qui coupe quand le courant lui-même est trop fort :",
+        "downjacket": "Pourquoi une enveloppe ne chauffe pas et garde pourtant la chaleur :",
+        "powerline": "Pourquoi les longues lignes ont besoin d’une haute tension :"
+      },
+      "symbols": {
+        "P": "chaleur dans un mètre de câble",
+        "R": "résistance d’un conducteur par mètre, 0,0133 à 20 °C",
+        "I": "courant",
+        "alpha": "hausse de la résistance par degré, 0,00393",
+        "T": "température du câble",
+        "Tk": "température de la couche k, comptée depuis l’intérieur",
+        "t": "temps",
+        "C": "chaleur qu’il faut à un mètre de câble pour un degré, 81",
+        "G": "ce qu’un mètre de la couche k cède à l’air par degré : 0,084 à l’intérieur et à l’extérieur, sinon zéro",
+        "TL": "température de l’air",
+        "K": "ce qui passe d’une couche à l’autre par mètre et par degré, 0,2",
+        "UV": "tension qui reste dans le câble",
+        "L": "longueur du câble, 50",
+        "f": "part du courant du câble déroulé",
+        "n": "nombre de couches"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cablereel": {
+          "one": {
+            "title": "Une couche : 80 %",
+            "setting": "Une couche sur l’enrouleur, air à 30 °C.",
+            "reads": "Ce que le câble supporte en permanence, divisé par les 3680 W du câble déroulé.",
+            "why": "La norme donne 0,80, le modèle arrive à 0,798. Les deux disent : couché contre lui-même, le câble perd une partie de sa peau."
+          },
+          "three": {
+            "title": "Trois couches : 49 %",
+            "setting": "Trois couches sur l’enrouleur, air à 30 °C.",
+            "reads": "Ce que le câble supporte en permanence, divisé par 3680 W.",
+            "why": "Avec 0,433, le modèle est plus strict que la norme de 12 %. La couche du milieu n’y touche pas du tout l’air."
+          },
+          "five": {
+            "title": "Cinq couches : 38 %",
+            "setting": "Cinq couches sur l’enrouleur, air à 30 °C.",
+            "reads": "Ce que le câble supporte en permanence, divisé par 3680 W.",
+            "why": "C’est ici que l’écart avec la norme est le plus grand : le modèle arrive à 0,311, soit 18 % de moins."
+          },
+          "coiled": {
+            "title": "L’étiquette : 1000 W enroulé",
+            "setting": "Les six couches sur l’enrouleur, air à 30 °C.",
+            "reads": "Ce que le câble supporte en permanence.",
+            "why": "Le modèle arrive à 1012 W. L’étiquette vient d’un enrouleur de 40 m de câble en caoutchouc, mais le même chiffre figure aussi sur des enrouleurs de 10 m seulement. Le bon accord tient donc en partie à la chance."
+          },
+          "unrolled": {
+            "title": "L’étiquette : 3500 W déroulé",
+            "setting": "Tout est déroulé, air à 30 °C.",
+            "reads": "Ce que le câble supporte en permanence.",
+            "why": "Le modèle arrive à 3680 W. Ce sont les 16 A de la fiche technique fois 230 V. Le fabricant reste un peu en dessous. L’étiquette vient d’un enrouleur de 40 m de câble en caoutchouc."
+          },
+          "alone": {
+            "title": "Une couche pendant dix minutes",
+            "setting": "Une couche sur l’enrouleur, 2000 W, air à 30 °C.",
+            "reads": "La température de la couche après 10 minutes.",
+            "why": "Vérifie le calcul par petits pas sur un cas qu’une formule peut résoudre.",
+            "step": "Une couche seule n’a pas de voisines. De son bilan, il reste la chaleur du courant et deux faces vers l’air. La solution est une fonction exponentielle. Après 600 s, on trouve 39,1 °C."
+          }
+        }
+      },
+      "symbols": {
+        "cablereel_f": "part du courant du câble déroulé",
+        "cablereel_TL": "température de l’air",
+        "cablereel_alpha": "hausse de la résistance par degré, 0,00393",
+        "cablereel_C": "chaleur qu’il faut à un mètre de câble pour un degré, 81",
+        "cablereel_Pn": "puissance que le câble supporte en permanence avec n couches",
+        "cablereel_P0": "puissance qu’il supporte en permanence une fois déroulé",
+        "cablereel_P": "puissance que le câble supporte en permanence",
+        "cablereel_U": "tension du réseau, 230",
+        "cablereel_I6": "courant auquel la plus chaude des six couches atteint 60 °C",
+        "cablereel_I0": "courant auquel le câble déroulé atteint 60 °C",
+        "cablereel_T": "température de la couche",
+        "cablereel_a": "échauffement au premier instant",
+        "cablereel_b": "vitesse à laquelle l’échauffement faiblit",
+        "cablereel_t": "temps depuis la mise sous tension, 600",
+        "cablereel_q": "chaleur par mètre de câble à 20 °C, 2,01",
+        "cablereel_G": "ce qu’un mètre déroulé cède à l’air par degré, 0,263"
+      }
+    }
+  }
+}

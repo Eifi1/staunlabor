@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pitchfinder": {
+      "notes": "C C♯ D D♯ E F F♯ G G♯ A A♯ B",
+      "view": "The sound, its shifted copy and the tuner's display",
+      "view_match": "How well the copy fits after every shift",
+      "view_trick": "Right and wrong answers, depending on what is good enough",
+      "at": {
+        "numbers": "A guitar string sounds, and the tuner shows the note. It has no ear for music. All it has is a long row of numbers, here 22,050 a second: how far the sound swung just now, and how far a moment later.",
+        "shift": "Here you see 25 milliseconds of it, and a copy laid over them. Shift the copy until it fits the sound. Then you have found the time of one vibration, or of two."
+      },
+      "play": {
+        "title": "Shift it until it fits",
+        "hint": "Move the copy with the first slider and compare with what the tuner finds.",
+        "snap": "Make it fit",
+        "fresh": "New hiss",
+        "string": "String",
+        "sound": "Sound",
+        "sound_pure": "Pure tone",
+        "sound_full": "Many partials",
+        "sound_octave": "Strong octave",
+        "sound_missing": "No fundamental",
+        "sound_hint": "The string as a steady tone, without the hiss.",
+        "shift": "Shift",
+        "cents": "String out of tune by",
+        "cents_hint": "100 cents make a semitone.",
+        "hiss": "Hiss",
+        "hiss_hint": "How strong it is on average, compared with the sound.",
+        "enough": "Good enough from",
+        "enough_hint": "The tuner takes the first peak that reaches this share of the highest.",
+        "hand_match": "Your copy fits by",
+        "hand_hz": "Pitch for your shift",
+        "found_hz": "The tuner hears",
+        "whole": "With whole samples only",
+        "caption": "Grey is the sound, coloured its copy, moved to the left by your shift. Above, the tuner shows what it finds by itself: the note, the pitch and the distance from the note in cents. The number counts the octave; A4 is 440 Hz.",
+        "match_caption": "How well the copy fits: 100 % is perfect, at 0 the two have nothing in common, below that it is rather upside down. Circles: the peaks. Dashed: good enough. Ringed: the peak the tuner takes. Coloured dot: your shift.",
+        "status": {
+          "right": "The tuner shows {{note}}, {{cents}} cents. That is the string, which is tuned to {{truth}} cents. The copy first fits well enough after {{ms}} ms, by {{match}} %.",
+          "edge": "The tuner is off by less than half a semitone, but now the neighbouring note is nearer: it shows {{note}}, {{cents}} cents, instead of {{played}}, {{truth}} cents.",
+          "pushed": "The hiss has pushed the peak aside: the tuner shows {{note}}, {{cents}} cents; played is {{played}}, {{truth}} cents.",
+          "high": "Too high. After only {{ms}} ms the copy fits by {{match}} %, and that is good enough for the tuner. It shows {{note}} instead of {{played}}.",
+          "low": "Too low. The tuner only takes the peak after {{ms}} ms: that is {{periods}} vibrations instead of one. It shows {{note}} instead of {{played}}."
+        }
+      },
+      "model": {
+        "intro": "A tone is a vibration that repeats. Whoever knows after what time knows the pitch. The tuner on this page tries every time: it lays a piece of the sound over the piece that begins a little later and measures how alike they are.",
+        "match": "The match n: both pieces multiplied point by point and added up, divided by what complete equality would give. It is 1 if everything fits and −1 if one piece is the other upside down.",
+        "again": "After two vibrations the copy fits as well as after one, and after three as well. Which peak is the very highest is decided by accidents such as the hiss. So the tuner does not take the highest but the first that is high enough.",
+        "choice": "Of all the peaks that reach at least the share k of the highest, the one with the smallest shift counts.",
+        "half": "It must not be too modest either. In the sound “Strong octave” the second partial is four times as strong as the fundamental. After only half a vibration the copy fits by 85 %, and whoever settles for that hears the octave above.",
+        "pitch": "The pitch: the samples in a second divided by the samples in one vibration.",
+        "keys": "Which note that is follows from equal temperament: from key to key of the piano the frequency grows by the same factor, and twelve keys double it. The tuner takes the nearest key.",
+        "cents": "How far off the string is comes in cents: 100 make a semitone, 1200 an octave.",
+        "real": "Philip McLeod and Geoff Wyvill described this way for music in 2005; Alain de Cheveigné and Hideki Kawahara had published a related one for speech and music in 2002. Ordinary tuners, according to Wikipedia, also measure how long one vibration lasts on average; by which method a particular device does so, this page's sources do not say. There are other ways: a strobe tuner flashes lamps in time with the tone in front of a disc that turns steadily.",
+        "links": "How the ear fills in a missing fundamental, how close together the samples must lie, and a tone with hardly any partials:"
+      },
+      "computed": {
+        "steps": "The sound is computed, with 22,050 samples a second. The page compares 551 of them, that is 25 ms, with the 551 that begin 0, 1, 2 and up to 551 samples later. Every arch of the curve above naught gives a peak; the first, still almost without a shift, does not count. It looks no further, so it finds no tone below 40 Hz.",
+        "parabola": "The true peak mostly lies between two samples. Exactly one parabola goes through the highest point and its two neighbours; its top lies δ to the side.",
+        "whole": "With whole samples alone, the {{note}} string would be 5.7 cents off without hiss; with the parabola it is less than 0.1.",
+        "left_out": "Left out is what a real string does: it dies away, its partials at different speeds, and the upper ones lie a little too high. The strengths of the partials are this page's choice, not measured on a guitar. Real tuners take in a number of vibrations and average."
+      },
+      "sweet": {
+        "answer": "A tuner can find the note without knowing anything of music: it looks for the time after which the sound repeats. For the {{note}} string that is 9.1 ms, so 110 vibrations a second. Then it looks up which note is nearest.",
+        "first": "The trick lies in one word: it does not take the best match but the first that is good enough. For two vibrations fit as well as one.",
+        "caption": "A hundred snippets of the {{note}} string with a strong octave, each with its own hiss of 20 %. Along the foot: from what share of the highest peak it is good enough.",
+        "right": "right",
+        "high": "too high",
+        "low": "too low",
+        "between": "In this calculation the tuner is content too soon every time up to 82 % and names the octave above. From 88 to 98 % every answer is right. If it demands the very best, 100 %, it is guessing: 48 answers in a hundred are too low."
+      },
+      "symbols": {
+        "n": "match of sound and copy, 1 being perfect",
+        "tau": "shift, in samples",
+        "x": "swing of the sound at sample j",
+        "j": "number of the sample",
+        "taustar": "shift chosen, in samples",
+        "taui": "shift at peak number i (or j)",
+        "k": "share of the highest peak that is good enough",
+        "f": "pitch found",
+        "fs": "samples a second, here 22,050",
+        "fm": "pitch of key m",
+        "m": "number of the piano key from the left, 49 is A4",
+        "c": "distance from the note",
+        "delta": "distance of the top from the highest sample, in samples",
+        "n0": "match at the highest sample",
+        "npm": "match one sample before and after"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "pitchfinder_fm": "pitch of key m",
+        "pitchfinder_m": "number of the piano key from the left, 49 is A4",
+        "pitchfinder_f": "pitch found",
+        "pitchfinder_n": "match of sound and copy, 1 being perfect",
+        "pitchfinder_c": "distance from the note",
+        "pitchfinder_fs": "samples a second, here 22,050",
+        "pitchfinder_gcd": "greatest common divisor",
+        "pitchfinder_G": "strengths of the even partials, squared and added up",
+        "pitchfinder_U": "strengths of the odd partials, squared and added up",
+        "pitchfinder_r": "strength of the hiss compared with the sound"
+      },
+      "cases": {
+        "pitchfinder": {
+          "lowe": {
+            "title": "The lowest string: 82.4 Hz",
+            "setting": "Lowest string, many partials, no hiss, good enough from 90 %.",
+            "reads": "Key 20 of the piano lies 29 keys below A4.",
+            "why": "Checks the whole way from the sound to the pitch on the longest vibration. What remains is the parabola's."
+          },
+          "missing": {
+            "title": "No fundamental: still 110 Hz",
+            "setting": "Second-lowest string, no fundamental, no hiss, good enough from 90 %.",
+            "reads": "The greatest common divisor of the five partials from 220 to 660 Hz.",
+            "why": "Checks that the search is for when the sound repeats, not for the lowest partial. The source speaks of hearing and says that this pitch is not always perceived."
+          },
+          "half": {
+            "title": "Half a vibration fits by 0.845",
+            "setting": "Second-lowest string, strong octave, no hiss, good enough from 80 %.",
+            "reads": "After half a vibration the even partials fit exactly, the odd ones are upside down.",
+            "why": "Checks why the tuner goes an octave too high here. 25 ms are no whole multiple of the vibration, so a little is left over.",
+            "step": "The source only shows the case as a picture. Each partial's power is its strength squared; the even ones count in full, the odd ones negatively, divided by all."
+          },
+          "hiss": {
+            "title": "A third of hiss leaves 0.90",
+            "setting": "Second-lowest string, many partials, 33 % hiss, good enough from 90 %.",
+            "reads": "Only the sound repeats, the hiss does not: what is left is the sound's share of the whole power.",
+            "why": "Checks how the hiss lowers the match. 1 % is allowed, since every hiss turns out a little different.",
+            "step": "The source splits the power into a part that repeats and one that does not. With the sound as 1 and the hiss as r², the first is 1/(1 + r²)."
+          },
+          "second": {
+            "title": "Only the best: an octave too low",
+            "setting": "Third-lowest string, many partials, no hiss, good enough only at 100 %.",
+            "reads": "The second peak stands after two vibrations, which is half the pitch.",
+            "why": "Checks the mistake that “good enough” prevents. Without hiss it is decided by which peak lies nearer to a sample; here it is the second.",
+            "step": "The source has peaks at all multiples of the vibration. At twice its time the pitch is half of 146.8324 Hz."
+          },
+          "whole": {
+            "title": "Whole samples only: 5.7 cents off",
+            "setting": "Second-highest string, many partials, no hiss, good enough from 90 %.",
+            "reads": "One vibration takes 89.29 samples; without the parabola 89 are left.",
+            "why": "Checks the tile “With whole samples only”, and so what the parabola is for.",
+            "step": "The source says the error can reach half a sample. Here it is 0.29: 22,050 over 89 gives 247.75 Hz, which is 5.7 cents above 246.9417."
+          }
+        }
+      }
+    }
+  }
+}

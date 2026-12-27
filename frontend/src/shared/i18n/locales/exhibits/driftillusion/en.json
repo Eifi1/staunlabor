@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "driftillusion": {
+      "at": {
+        "wheels": "A still picture of two wheels. In every ring four tones repeat: black, dark grey, white, light grey. The right wheel is the mirror image of the left one.",
+        "look": "Look at the yellow dot of one wheel and then at that of the other, to and fro. Many people see the wheel creep that they are not looking at. Not everyone sees it equally well, and with age it grows weaker.",
+        "history": "Fraser and Wilcox described such pictures in 1979. They became well known through Akiyoshi Kitaoka's “Rotating Snakes” of 2003. The wheels here are drawings of our own on the same principle. What you see and set stays on the page."
+      },
+      "view_wheels": "Two wheels of rings in black, two greys and white, the right one mirrored, a yellow dot in the middle of each",
+      "view_gone": "Only the grey ground with the two yellow dots; the wheels are gone",
+      "view_map": "All pairs of greys, coloured by the direction the model reports, on them the measured regions and your pair",
+      "view_row": "Black, grey, white, grey, black side by side, at every border the signal of a motion detector before and after the curve, at the right the sum",
+      "map": {
+        "first": "first grey, % of the light of white",
+        "second": "second grey, %",
+        "along": "left wheel clockwise",
+        "against": "left wheel anticlockwise",
+        "caption": "The colours show what the model reports, the deeper the stronger. The ring is your pair. Dashed: where the illusion was marked in 2017. Diamonds: where it was strongest (left) and where it ran weakly the other way (right). It was measured only with the darker grey first."
+      },
+      "row": {
+        "right": "to the right",
+        "left": "to the left",
+        "before": "before the curve",
+        "after": "after it",
+        "sum": "Sum"
+      },
+      "play": {
+        "title": "Does it turn?",
+        "hint": "Let your gaze jump between the yellow dots. Or make the picture vanish for a moment: when it comes back, it often seems to stir.",
+        "blink": "Vanish briefly",
+        "swap": "Swap greys",
+        "curve": "Strong signals are",
+        "curves": {
+          "saturating": "compressed",
+          "straight": "left alone",
+          "accelerating": "exaggerated"
+        },
+        "caption_still": "The wheels stand still, even if they do not look it. Start to really turn them, against the usual illusion.",
+        "caption_turning": "Now the wheels really turn. If the wheel you are not looking at seems to stand still, you have just cancelled your illusion.",
+        "first": "First grey",
+        "second": "Second grey",
+        "grey_hint": "Share of the light of white. In the left wheel the order is, clockwise, black, first grey, white, second grey.",
+        "turn": "Turn back",
+        "turn_hint": "How fast the wheels really turn once started: with positive values the left one anticlockwise, the right one clockwise. About 1 ° a second was measured.",
+        "steepness": "Strength of the curve",
+        "steepness_hint": "How strongly large signals are compressed or exaggerated. The starting value 3 is assumed, not measured.",
+        "along_tile": "For",
+        "along_note": "pulls the left wheel clockwise",
+        "against_tile": "Against",
+        "against_note": "pulls it anticlockwise",
+        "net_tile": "Left over",
+        "net_note": "for minus against, no unit",
+        "share_tile": "Share of the strongest",
+        "share_note": "compared with black and 50 % grey on the same curve",
+        "status": {
+          "along": "At {{first}} % and {{second}} % the model reports movement: the left wheel clockwise, the right one the other way.",
+          "against": "At {{first}} % and {{second}} % the model reports movement: the left wheel anticlockwise, the right one clockwise.",
+          "straight": "If the signals are left as they are, they cancel in the model, for every pair of greys.",
+          "equal": "Both greys are the same. The order reads alike in both directions, and the model reports nothing.",
+          "balanced": "The two greys add up to 100 %. The steps then balance exactly in the model, and it reports nothing."
+        }
+      },
+      "model": {
+        "intro": "The eye has no sensor for movement. The visual system has to infer it from brightnesses that change. A simple model of this is the motion detector of Hassenstein and Reichardt: it compares what one place saw a moment ago with what the place next to it sees now. In 2020 Michael Bach and Lea Atala-Gérard put a row of such detectors in front of the pattern. You meet the same detector here:",
+        "detector": "Before, all places see the same middle grey; then the pattern appears, as after a blink. The detector at the border of two cells then gives half the difference, here left minus right. That a positive value means “to the right” is a convention of Bach and Atala-Gérard, set for a dark shape on a light ground. Taken literally, as on the linked page, the detector gives the opposite sign. Nothing has moved, but the detector does not know that.",
+        "curve": "Strong signals are compressed, as often happens in nerve cells. Bach and Atala-Gérard found that many such curves give the same picture; this is one of them.",
+        "sum": "Only after the curve are the four detectors of one repeat added up. What is left is a comparison of the two greys: when compressed, a grey loses least if it lies halfway between black and white.",
+        "naught": "Nothing is left if both greys are equal or add up to white. On the map these are the two diagonals.",
+        "measured": "This is how Atala-Gérard and Bach measured it in 2017: the disc really turned, and the observers set it so that it seemed to stand still while their gaze jumped to and fro beside it. That took about 1 ° a second. The illusion was marked with a first grey of 0 to 25 % and a second one of 20 to 75 %, strongest at about 20 and 60 %. At about 70 and 95 % it ran weakly the other way.",
+        "fails": "The model tells that the two measured regions run opposite ways. Which way each one runs hangs on the sign convention. It does not get the strengths right. With the starting values it reports only 35 % of its strongest signal at 20 and 60 %, and 65 % the other way at 70 and 95 %. In people it is the other way round. In the model the illusion would be strongest with black and 50 %.",
+        "others": "The question is not settled. In 1999 Faubert and Herbert suggested that light and dark are processed at different speeds. In 2005 Conway and others found cells in the visual cortex of macaques that respond to such still pairs as if they moved. In 2025 George Mather and Patrick Cavanagh objected that these delays are far shorter than the illusion, which lasts for seconds. They take the pupil to be the cause: after a blink or a jump of the gaze it narrows and then slowly widens, and the light on the retina changes with it."
+      },
+      "symbols": {
+        "x": "signal of a detector, no unit",
+        "gl": "light of the left cell, 0 black, 1 white",
+        "gr": "light of the right cell",
+        "half": "the middle grey before",
+        "f": "signal after the curve",
+        "k": "strength of the curve, no unit",
+        "D": "what is left after adding up; positive: in the order black, first grey, white, second grey",
+        "S": "what a grey contributes to its direction",
+        "g1": "light of the first grey, 0 to 1",
+        "g2": "light of the second grey, 0 to 1",
+        "g12": "light of the two greys",
+        "inverse": "signal after the inverse curve",
+        "n": "number sent to the screen, 0 to 255",
+        "g": "share of the light of white"
+      },
+      "computed": {
+        "solved": "Everything here is worked out directly, without steps in time: four differences, a curve, a sum. For the map this is done for 400 pairs of greys.",
+        "inverse": "“Exaggerated” is the inverse curve: it makes strong signals stronger still in proportion. In the model every direction is then reversed.",
+        "screen": "For a grey really to give off this share of the light of white, it is converted by the screen standard sRGB. Very near black a straight piece takes the place of the power. If your screen is not quite true, neither are the shares.",
+        "left_out": "Left out: the jump of the gaze itself (here the pattern appears out of the grey; Bach and Atala-Gérard also reckoned with shifted patterns), the colours, which can make it stronger still, the coarser sight at the edge of the visual field, and how fast the turning looks."
+      },
+      "sweet": {
+        "trick": "The trick lies in the order of the tones. With greys of 20 and 60 %, and the sign as agreed, two detectors pull to the left, with 0.10 and 0.40, and two to the right, with 0.20 and 0.30. Both make 0.5, and that is so for every pair of greys. Added up unchanged, they therefore report: standstill.",
+        "caption": "Four detectors at the four borders, for your greys and your curve. Empty bars: before the curve. Filled bars: after it. At the far right the sum.",
+        "why": "When strong signals are compressed, the 0.40 loses most. With the starting values 0.93 remain on the left and 1.02 on the right. Together the detectors report a movement that does not exist. Swap the two greys and it goes the other way. In ordinary pictures such errors point in all directions; here they all point the same way round."
+      }
+    },
+    "checks": {
+      "cases": {
+        "driftillusion": {
+          "straight": {
+            "title": "Without a curve nothing is left",
+            "setting": "Strong signals “left alone”, 20 and 60 %.",
+            "reads": "If the curve is a straight line, the sum of the four detectors collapses to zero.",
+            "why": "Checks that in the model the illusion comes from the curve alone. No pair of greys is enough for it."
+          },
+          "valley": {
+            "title": "25 and 75 %: the valley",
+            "setting": "25 and 75 %, otherwise the starting values.",
+            "reads": "For this pair the sum is zero for reasons of symmetry.",
+            "why": "Checks the border between the two directions. Here the curve compresses equally on both sides."
+          },
+          "opposite": {
+            "title": "70 and 95 %: the other way",
+            "setting": "70 and 95 %, otherwise the starting values.",
+            "reads": "A weaker illusion in the opposite direction was measured there; −1 stands for the other way.",
+            "why": "Checks against a measurement that the two regions run opposite ways. The model does not get the strength right."
+          },
+          "as_strong": {
+            "title": "Both directions equally strong",
+            "setting": "50 and 100 %, otherwise the starting values.",
+            "reads": "The model predicts the same greatest strength for the opposite turning.",
+            "why": "Checks the greatest value of the opposite direction against that of the usual one. In people the opposite turning is markedly weaker; this is a weakness of the model."
+          },
+          "accelerating": {
+            "title": "Exaggerated: opposite direction",
+            "setting": "Strong signals “exaggerated”, 20 and 60 %.",
+            "reads": "A curve that grows ever steeper turns the sign round; −1 stands for the other way.",
+            "why": "Checks that the way the curve bends is what matters."
+          },
+          "by_hand": {
+            "title": "The starting values by hand",
+            "setting": "20 and 60 %, compressed, strength 3.",
+            "reads": "Four signals through the arc tangent, then added up.",
+            "why": "Checks the number left over on the page with a pocket calculator, in radians.",
+            "step": "The differences are 0.1, 0.4, 0.2 and 0.3. Times 3 they are 0.3, 1.2, 0.6 and 0.9. Take the arc tangent, the last two plus, the first two minus, divided by arctan 3: 0.0846."
+          }
+        }
+      },
+      "symbols": {
+        "driftillusion_D": "sum of the four detectors",
+        "driftillusion_f": "signal after the curve",
+        "driftillusion_sgn": "direction: 1 the usual, −1 the other way",
+        "driftillusion_Dg": "sum for first grey g₁ and second grey g₂"
+      }
+    }
+  }
+}

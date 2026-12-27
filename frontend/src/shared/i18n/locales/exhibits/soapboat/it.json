@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "soapboat": {
+      "at": {
+        "dish": "In una vasca rotonda di acqua pulita c’è una barca leggera e piatta. Alla poppa è attaccato un po’ di sapone. Appena tocca l’acqua, la barca parte, senza motore e senza vela.",
+        "you": "Lei decide quanto agisce il sapone, quanto è grande la barca e quanto è larga la vasca. Al posto del sapone la poppa può portare canfora, una sostanza che dall’acqua evapora di nuovo."
+      },
+      "view_dish": "Una vasca rotonda vista dall’alto, con la barca sul suo percorso",
+      "view_pull": "La barca dall’alto con frecce per la trazione dell’acqua davanti, dietro e ai lati",
+      "view_speed": "Velocità della barca in 40 secondi",
+      "play": {
+        "title": "Farla partire",
+        "hint": "La barca sta ferma finché non la avvia. L’orologio va veloce come nella realtà.",
+        "fuel": "A poppa",
+        "fuels": {
+          "soap": "Sapone",
+          "camphor": "Canfora"
+        },
+        "caption": "Più la vasca è colorata, più acqua è coperta. Che la barca giri in tondo e l’aspetto della sua scia sono disegnati, non calcolati; il calcolo vale per un percorso diritto.",
+        "at": "Tempo dalla partenza",
+        "at_hint": "Scegliere un istante del percorso.",
+        "drop": "Indebolimento a poppa",
+        "drop_hint": "Quanto meno tira l’acqua dietro, per metro di larghezza della barca. L’acqua pulita ha 72,8 mN/m. La maggior parte dei saponi lo dimezza circa; per una barca a canfora si è trovata una differenza di 1,1 mN/m.",
+        "width": "Larghezza della barca",
+        "width_hint": "Provi: la larghezza cambia la velocità?",
+        "length": "Lunghezza della barca",
+        "length_hint": "Una barca più lunga sfrega su più acqua.",
+        "draft": "Pescaggio",
+        "draft_hint": "Quanto è immerso il fondo piatto. Ne segue il peso: la barca pesa quanto l’acqua che sposta.",
+        "dish": "Diametro della vasca",
+        "dish_hint": "Una vasca più grande si riempie più tardi.",
+        "status": {
+          "still": "Dietro l’acqua tira quanto davanti: la barca resta ferma.",
+          "ready": "La barca è pronta. Davanti l’acqua tira con {{front}} mN, dietro con {{back}} mN.",
+          "going": "Dopo {{at}} s la barca va a {{speed}} cm/s. Davanti l’acqua tira con {{front}} mN, dietro con {{back}} mN.",
+          "coasting": "Dopo {{full}} s tutta la vasca era piena di sapone. Da allora l’acqua tira allo stesso modo davanti e dietro, e la barca prosegue per inerzia a {{speed}} cm/s.",
+          "stopped": "Dopo {{full}} s tutta la vasca era piena di sapone. La barca è praticamente ferma."
+        },
+        "tiles": "I numeri",
+        "push_tile": "Trazione in avanti",
+        "push_note": "alla partenza, davanti meno dietro",
+        "steady_tile": "Velocità di equilibrio",
+        "steady_note": "se davanti l’acqua restasse pulita",
+        "skin_tile": "Attrito sul fondo",
+        "bow_tile": "Resistenza a prua",
+        "drag_note": "a questa velocità",
+        "boat_tile": "Peso della barca",
+        "boat_note": "da superficie e pescaggio",
+        "start_tile": "Accelerazione alla partenza",
+        "full_tile": "Vasca piena dopo",
+        "full_note": "La canfora se ne va abbastanza in fretta.",
+        "last_tile": "Velocità duratura",
+        "last_note": "finché dura la scorta",
+        "way_tile": "Percorso in 40 s",
+        "last_note_soap": "A quel punto la vasca è piena."
+      },
+      "pull": {
+        "front": "davanti {{force}} mN",
+        "back": "dietro {{force}} mN",
+        "caption": "Le frecce davanti e dietro sono nella stessa scala. Quelle piccole ai lati si annullano."
+      },
+      "speed": {
+        "speed": "Velocità (cm/s)",
+        "time": "Tempo (s)",
+        "full": "piena",
+        "caption": "Tratteggio orizzontale: la velocità alla quale trazione e resistenza sarebbero uguali in acqua pulita. Tratteggio verticale: la vasca è piena di sapone."
+      },
+      "sweet": {
+        "pull": "In questo modello il sapone non spinge affatto. L’acqua tira sempre ogni bordo della barca, solo che le trazioni si annullano. Il sapone indebolisce quella dietro, e vince l’acqua pulita davanti. Quando c’è sapone dappertutto la differenza sparisce e il viaggio finisce, anche se a poppa c’è ancora sapone.",
+        "width": "Una barca più larga è più veloce? In questo modello no. Una barca cinque volte più larga è tirata cinque volte di più, ma pesa anche cinque volte di più e ha cinque volte più resistenza. La larghezza si semplifica.",
+        "no_width": "Trazione e resistenza, entrambe per metro di larghezza: della larghezza non resta nulla. Contano solo l’indebolimento a poppa, la lunghezza e il pescaggio.",
+        "light": "Più veloce la rende un pescaggio minore: con 1 mm invece di 0,5 mm la velocità di equilibrio scende da 25 a 20,5 cm/s. E metà dell’indebolimento lascia due terzi della velocità, perché la resistenza cresce molto con la velocità.",
+        "to_oilfilm": "Quanto sottile e quanto lontano si allarga una goccia sull’acqua:"
+      },
+      "model": {
+        "skin_intro": "Le particelle dell’acqua si trattengono a vicenda. In superficie lo si avverte come una trazione, la tensione superficiale: una forza per ogni metro di bordo. Per l’acqua pulita a 20 °C sono 72,8 mN/m. L’acqua tira dunque la barca da ogni lato. A sinistra e a destra si annulla; davanti e dietro solo finché l’acqua è uguale alle due estremità.",
+        "pull": "Ciò che resta è la differenza fra le tensioni davanti e dietro, per la larghezza della barca.",
+        "soap": "Le particelle di sapone si raccolgono in superficie e indeboliscono la tensione, con la maggior parte dei saponi a circa la metà. Sulla barca dell’inizio della pagina, larga 3 cm, restano 1,08 mN in avanti. È il peso di 0,11 g, e la barca pesa 0,9 g. È il massimo che il sapone può fare: il modello suppone che agisca in pieno su tutta la poppa e che la prua stia in acqua pulita.",
+        "drag": "Nella prima riga l’attrito dell’acqua sul fondo piatto, secondo Blasius. Nella seconda la resistenza a prua, che trattiene l’acqua davanti a sé; il fattore 1/2 è una nostra ipotesi.",
+        "even": "La barca accelera finché la resistenza è grande quanto la trazione. In acqua pulita, con i valori dell’inizio della pagina, sarebbe a 25 cm/s, con 0,61 mN di attrito e 0,47 mN a prua.",
+        "end": "Così veloce non rimane. Il sapone corre sull’acqua, e presto anche davanti la trazione si indebolisce. In una vasca di 40 cm tutto è coperto dopo 10 s; poi la barca prosegue solo per inerzia, per 1,65 m in tutto. Quei 10 s non sono un risultato: abbiamo scelto così la rapidità con cui il sapone si allarga perché Burton e coautori (2013) indicano all’incirca questa durata per un viaggio in un recipiente chiuso.",
+        "camphor": "La canfora tira la barca molto più debolmente, a 3,0 cm/s nel modello, ma lascia da sola la superficie. Perciò la vasca non si riempie mai: nel modello alla fine resta coperto il 18 %, e la barca continua a 2,7 cm/s finché dura la scorta.",
+        "real": "Le vere barche a sapone sono per lo più più lente: Burton e coautori indicano circa 10 cm/s. Una barca di silicone con un propellente simile al sapone ha invece raggiunto 25 cm/s, quanto il modello. Neppure la forza è così semplice: su quella barca era un po’ maggiore della differenza di tensione per la larghezza. Gli autori lo spiegano così: il sapone mette in moto anche l’acqua sotto la barca, e questa corrente la trascina con sé.",
+        "to_wineglass": "La stessa differenza qui fa salire il vino lungo il bicchiere:",
+        "to_soap": "Perché il sapone sta in superficie e che cos’altro fa:"
+      },
+      "computed": {
+        "intro": "Il viaggio è calcolato a passi di un centesimo di secondo, da ferma. A ogni passo la velocità cambia come chiedono trazione e resistenza.",
+        "motion": "Massa per accelerazione è la trazione meno la resistenza. Alla trazione manca la parte dell’acqua già coperta. La massa della barca è quella dell’acqua spostata.",
+        "cover": "La parte coperta cresce con ciò che la barca rilascia e cala di ciò che se ne va. Più di tutto non può essere coperto. Per il sapone k è zero.",
+        "assumed": "Ipotesi: il sapone copre 125 cm² al secondo, la canfora 4 cm², ed entrambi si distribuiscono subito in modo uniforme. Che la canfora se ne vada a 0,018 al secondo l’hanno misurato Suematsu e coautori (2014, citato da Shimokawa); perché ne resti poco più di un terzo ci vogliono 56 s.",
+        "left_out": "Tralasciati: la corrente che il sapone stesso provoca, il sapone che aggira la barca verso prua, le curve del percorso e i fianchi della barca. Mancano anche le onde. Sull’acqua nessuna è più lenta di 23 cm/s, quindi una barca più veloce può sollevarne e vi perde forza."
+      },
+      "symbols": {
+        "F": "forza in avanti",
+        "front": "tensione superficiale davanti",
+        "back": "tensione superficiale dietro",
+        "w": "larghezza della barca",
+        "R": "resistenza dell’acqua",
+        "rho": "densità dell’acqua, 1000 kg/m³",
+        "mu": "viscosità dell’acqua, 0,001 Pa·s",
+        "L": "lunghezza della barca",
+        "d": "pescaggio",
+        "v": "velocità della barca",
+        "m": "massa della barca",
+        "s": "parte della superficie che è coperta",
+        "D": "indebolimento della tensione a poppa",
+        "c": "superficie coperta in ogni secondo",
+        "A": "superficie della vasca",
+        "k": "parte che se ne va in ogni secondo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soapboat": {
+          "pull": {
+            "title": "La forza su una barca di silicone",
+            "setting": "Indebolimento 46,8 mN/m, barca lunga 4,5 cm, larga 1,86 cm, pescaggio 0,93 mm, vasca di 70 cm.",
+            "reads": "Lyu e coautori hanno filmato una barca di silicone di 0,78 g. Dall’accelerazione iniziale risultavano 0,98 mN; la tensione per la larghezza la stimavano in 0,87 mN.",
+            "why": "Verifica la trazione alla partenza con una forza misurata. È ammesso il 12 %, perché il modello, come la stima degli autori, sta sotto. La larghezza non è nel testo letto; è ricavata dagli 0,87 mN."
+          },
+          "speed": {
+            "title": "25 cm/s di punta",
+            "setting": "La stessa barca di silicone.",
+            "reads": "La barca, lunga 45 mm, ha raggiunto una punta di 250 mm/s.",
+            "why": "Verifica la velocità con una misura. È ammesso il 2 %. Che coincida così bene è anche fortuna: il fattore a prua l’abbiamo scelto noi, ed è una sola barca."
+          },
+          "skin": {
+            "title": "L’attrito sul fondo",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "Su una lastra l’acqua sfrega di più davanti; verso dietro l’attrito cala con la radice quadrata della distanza.",
+            "why": "Verifica l’attrito alla velocità di equilibrio.",
+            "step": "Il fondo è tagliato in 1000 strisce, ciascuna con l’attrito del suo posto. Insieme danno 0,61 mN."
+          },
+          "steady": {
+            "title": "Trazione uguale a resistenza",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "La barca accelera finché la resistenza bilancia la trazione. La maggior parte dei saponi dimezza la tensione.",
+            "why": "Verifica la velocità di equilibrio.",
+            "step": "Trazione e resistenza per metro di larghezza sono poste uguali e risolte per la velocità con il metodo di Newton: 25,0 cm/s."
+          },
+          "camphor": {
+            "title": "La canfora va avanti",
+            "setting": "Canfora con 1,1 mN/m, il resto come all’inizio.",
+            "reads": "Una barca a canfora era mossa da 4,2 µN, che corrispondono a 1,1 mN/m. La canfora se ne va a 0,018 al secondo.",
+            "why": "Verifica la velocità che la canfora mantiene a lungo.",
+            "step": "A lungo andare arriva tanta canfora quanta se ne va. Con i 4 cm² al secondo ipotizzati è il 17,7 % della vasca. Il resto della trazione mantiene 2,70 cm/s."
+          },
+          "way": {
+            "title": "Fin dove arriva la barca",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "Il viaggio in un recipiente chiuso dura circa 10 s, perché la superficie si riempie di sapone.",
+            "why": "Verifica il calcolo a passi.",
+            "step": "Lo stesso viaggio con un’altra regola di calcolo e passi cinque volte più fini: 1,648 m in 40 s."
+          }
+        }
+      },
+      "symbols": {
+        "soapboat_w": "larghezza della barca",
+        "soapboat_rho": "densità dell’acqua, 1000 kg/m³",
+        "soapboat_mu": "viscosità dell’acqua, 0,001 Pa·s",
+        "soapboat_L": "lunghezza della barca",
+        "soapboat_d": "pescaggio",
+        "soapboat_v": "velocità della barca",
+        "soapboat_s": "parte della superficie che è coperta",
+        "soapboat_D": "indebolimento della tensione a poppa",
+        "soapboat_c": "superficie coperta in ogni secondo",
+        "soapboat_A": "superficie della vasca",
+        "soapboat_k": "parte che se ne va in ogni secondo",
+        "soapboat_F": "forza",
+        "soapboat_x": "distanza dalla prua",
+        "soapboat_t": "tempo dalla partenza"
+      }
+    }
+  }
+}

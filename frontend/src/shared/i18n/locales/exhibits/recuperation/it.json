@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "recuperation": {
+      "at": {
+        "car": "Un’auto elettrica può rallentare senza usare i freni. Le ruote fanno allora girare il motore, che lavora da generatore: dal movimento ricava di nuovo elettricità, che va nella batteria. Si chiama frenata rigenerativa o recupero.",
+        "page": "Qui un’auto così attraversa un passo: sale da una parte e scende altrettanto dall’altra. Sotto la montagna si vede come la batteria si svuota e si riempie di nuovo."
+      },
+      "view_scene": "Un’auto attraversa un passo; sotto, la carica della batteria, che cala in salita e risale in discesa, ma non fino all’inizio",
+      "view_balance": "Barre: dove è andata l’elettricità di tutto il passo",
+      "view_trick": "La parte che ritorna in piano secondo il tragitto da una fermata all’altra, a 50 e a 120 km/h",
+      "play": {
+        "title": "Attraversi il passo",
+        "hint": "Renda prima il passo alto il doppio, poi ripido la metà. Una delle due cose cambia la parte che ritorna, l’altra no.",
+        "battery": "La batteria sul passo",
+        "battery_room": "Ha posto",
+        "battery_full": "È piena",
+        "height": "Altezza del passo",
+        "height_hint": "Sopra la valle, uguale dalle due parti.",
+        "grade": "Pendenza",
+        "grade_hint": "Di quanti metri si sale ogni 100 m di tragitto orizzontale.",
+        "speed": "Velocità",
+        "speed_hint": "La stessa in salita e in discesa.",
+        "mass": "Massa dell’auto",
+        "mass_hint": "Con tutto quello che c’è dentro.",
+        "limit": "La batteria accetta al massimo",
+        "limit_hint": "Una batteria piena non accetta nulla, una fredda poco. Di quello che eccede si occupano i freni ad attrito.",
+        "status": {
+          "normal": "Salita: {{up}} kWh; in discesa ne tornano {{down}} kWh: {{pct}} %.",
+          "limited": "La batteria non accetta più di {{limit}} kW; il resto diventa calore nei freni.",
+          "full": "Salita: {{up}} kWh; in discesa non torna nulla: la batteria non accetta nulla e i freni si scaldano.",
+          "flat": "Salita: {{up}} kWh. Il passo è troppo dolce per questa velocità: anche in discesa il motore deve tirare, e non torna nulla."
+        },
+        "up": "Consumata in salita",
+        "down": "Guadagnata in discesa",
+        "net": "Tutto il passo costa",
+        "share": "Ritorna dalla salita",
+        "share_note": "basta per altri {{m}} m di altezza",
+        "wheels": "Potenza delle ruote in discesa",
+        "wheels_note": "di cui {{kw}} kW nella batteria",
+        "way": "Tragitto per lato",
+        "way_note": "{{min}} min di viaggio",
+        "charge": "Carica della batteria",
+        "caption": "Il passo è disegnato più ripido di quanto sia, e il viaggio dura qui sempre 12 s. La curva sotto mostra la carica della batteria, contata dalla partenza; la sua scala si adatta. Il distacco finale dalla linea tratteggiata è quanto è costato il passo."
+      },
+      "balance": {
+        "back": "di ritorno",
+        "tyres": "pneumatici",
+        "air": "aria",
+        "drive": "motore e batteria",
+        "friction": "freni ad attrito",
+        "caption": "Dove è andata l’elettricità data dalla batteria, salita e discesa insieme. Una barra piena sarebbe tutto."
+      },
+      "trick": {
+        "town": "50 km/h",
+        "motorway": "120 km/h",
+        "axis": "tragitto da fermata a fermata, km",
+        "caption": "In piano, con l’auto da 1800 kg: la parte dell’elettricità che ritorna a ogni fermata. Punti: una fermata ogni 500 m a 50 km/h, una ogni 20 km a 120 km/h. Tratteggiato: il limite superiore."
+      },
+      "model": {
+        "intro": "Un’auto in cima al passo ha energia immagazzinata nella sua altezza. Non è persa: scendendo, torna fuori. Si perde quello che pneumatici e aria si prendono per strada, e una parte a ogni passaggio per motore e batteria.",
+        "height": "L’energia dell’altezza. 1800 kg a 1000 m sono 4,9 kWh.",
+        "passes": "In salita la batteria paga l’altezza e le resistenze, e paga più di quello che arriva alle ruote. In discesa pneumatici e aria si prendono prima la loro parte, e di quello che danno le ruote di nuovo solo una parte raggiunge la batteria. Questa formula vale finché la batteria accetta tutto e la strada è abbastanza ripida.",
+        "share": "La parte che ritorna. L’altezza non c’è più: un passo alto il doppio costa il doppio e restituisce il doppio. Conta il rapporto fra la spinta del pendio e le resistenze.",
+        "answer": "La risposta per quest’auto, in questo modello: con una pendenza dell’8 % e a 60 km/h la salita costa 7,0 kWh e ne tornano 3,3 kWh, cioè il 47 %. Con il 4 % è il 30 %, con il 12 % è il 54 %. A 100 km/h invece di 60 la parte scende al 35 %, perché l’aria si prende di più. Non supera mai il 71 %, nemmeno senza pneumatici e aria."
+      },
+      "computed": {
+        "forces": "Ciò che trattiene l’auto: gli pneumatici con una parte fissa del peso, l’aria con il quadrato della velocità.",
+        "limit": "La potenza che in discesa entra nella batteria. È limitata. Quello che il generatore darebbe in più diventa calore nei freni ad attrito. Se la parentesi è negativa, il motore deve tirare anche in discesa.",
+        "stops": "In piano l’energia del movimento prende il posto dell’altezza. A ogni fermata ritorna in parte; quello che pneumatici e aria si sono presi fino a lì, no. Semplificando: la resistenza agisce su tutto il tragitto come a piena velocità, e la batteria accetta tutto.",
+        "values": "L’auto è inventata, ma comune: 1800 kg, una resistenza al rotolamento dell’1 % del peso, un’area di resistenza aerodinamica di 0,65 m². Dalla batteria alle ruote e ritorno si suppone un rendimento di 0,84 in ogni senso. Insieme fa il 71 %, secondo un’analisi di una Nissan Leaf che indica il 70 % per andata e ritorno.",
+        "real": "Di fronte alla misura: il club automobilistico tedesco ADAC fece salire e scendere a tre auto, su un banco di prova, la strada del Kesselberg in Baviera, 5,5 km per senso (rapporto del 2024). Dalle sue cifre per salita e discesa risulta che una Dacia Spring recuperò il 27 %, una Tesla Model Y il 36 % e una BMW i7 il 44 %. Il modello dà 29, 36 e 38 % se si suppongono 253 m di altezza e 60 km/h; nessuno dei due dati è nel rapporto. L’ADAC stesso indica 35, 40 e 50 %: a quanto pare conta ciò che è entrato nella batteria senza sottrarre ciò che il motore ha richiesto a tratti in discesa.",
+        "left_out": "Tralasciati: riscaldamento e luci, un rendimento che cambia con velocità e carico, curve e fermate, il vento, gli ultimi metri prima dell’arresto, e che solo le ruote motrici possono recuperare. Il modello non controlla nemmeno se il motore è abbastanza forte per la salita."
+      },
+      "sweet": {
+        "trick": "In città un’auto elettrica recupera molto, in autostrada poco. Non dipende dalla velocità, ma da quanto di rado lì si frena. Con una fermata ogni 500 m a 50 km/h in questo modello ritorna il 41 %, con una ogni 20 km a 120 km/h solo il 5 %.",
+        "same": "A parità di fermate succede il contrario. Con una fermata per chilometro è il 44 % a 120 km/h e il 29 % a 50 km/h: l’auto veloce ha tanta più energia di movimento che la maggiore resistenza dell’aria non tiene il passo. La condizione è che la batteria accetti tutto. Da 120 km/h anche una frenata dolce di 1 m/s² significa 60 kW alle ruote.",
+        "measured": "Nella media di 19 auto si misurò il 33 % in città e il 12 % in autostrada, in un ciclo di guida fissato su banco di prova (misure di Green NCAP, valutate dall’ADAC). Recuperare non rende gratuito il viaggio: consuma meno elettricità chi non deve proprio frenare.",
+        "links": "Quanto costa viaggiare a velocità costante e quanto è lunga una frenata:"
+      },
+      "symbols": {
+        "Eh": "energia dell’altezza",
+        "m": "massa dell’auto",
+        "g": "accelerazione di gravità",
+        "h": "altezza del passo",
+        "Eup": "elettricità che costa la salita",
+        "Edown": "elettricità che ritorna in discesa",
+        "eta": "rendimento fra batteria e ruote, in ogni senso",
+        "F": "forza di pneumatici e aria insieme",
+        "s": "tragitto per lato",
+        "alpha": "angolo del pendio",
+        "cR": "coefficiente di rotolamento",
+        "rho": "densità dell’aria",
+        "cwA": "area di resistenza aerodinamica",
+        "v": "velocità",
+        "P": "potenza verso la batteria",
+        "Pmax": "potenza massima che la batteria accetta",
+        "q": "parte che ritorna",
+        "K": "energia di movimento dell’auto",
+        "d": "tragitto da una fermata all’altra"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recuperation": {
+          "spring": {
+            "title": "Dacia Spring sul Kesselberg: 26,8 %",
+            "setting": "1180 kg, 253 m di altezza su 5,5 km, 60 km/h. Altezza e velocità non sono nel rapporto; sono quelle della strada sopra Kochel am See e del suo limite di velocità.",
+            "reads": "In salita 26,35 kWh/100 km, in discesa −7,05: ritorna il 26,8 %.",
+            "why": "Prova il modello su un’auto leggera. Dà il 28,7 %, il 7,4 % in più; è ammesso il 10 %, perché prende la stessa forma e lo stesso rendimento per ogni auto."
+          },
+          "model_y": {
+            "title": "Tesla Model Y sul Kesselberg: 36,1 %",
+            "setting": "2186 kg, il resto come per la Dacia.",
+            "reads": "In salita 48,74 kWh/100 km, in discesa −17,6: ritorna il 36,1 %.",
+            "why": "Il modello dà il 35,8 %. È così vicino solo nel rapporto: in salita e in discesa resta ogni volta più del 10 % sotto, e questo si compensa."
+          },
+          "i7": {
+            "title": "BMW i7 in salita: 59,34 kWh/100 km",
+            "setting": "2830 kg, il resto come per la Dacia. Si confronta la salita, riportata a 100 km.",
+            "reads": "In salita la i7 consumò 59,34 kWh/100 km.",
+            "why": "Prova la sola salita. Il modello dà 55,0, il 7,3 % in meno. Nel recuperare l’auto vera è migliore del modello: 44 invece di 38 %."
+          },
+          "leaf": {
+            "title": "Andata e ritorno per motore e batteria: 70 %",
+            "setting": "Il passo della pagina. Dalla parte che ritorna sono tolti pneumatici e aria.",
+            "reads": "Andata e ritorno, il rendimento della frenata raggiunge il 70 %.",
+            "why": "Prova che ogni passaggio per motore e batteria conta esattamente una volta: 0,84 · 0,84 = 70,6 %. Il valore 0,84 è scelto secondo questa fonte."
+          },
+          "limit": {
+            "title": "Caricata con 15,9 kW: 2,224 kWh",
+            "setting": "Il passo con una pendenza del 12 %; la batteria accetta al massimo 15,9 kW.",
+            "reads": "È la massima potenza entrata nella batteria della Dacia Spring in discesa.",
+            "why": "Prova il limite: senza, tornerebbero 3,564 kWh.",
+            "step": "Le ruote darebbero di più, quindi la batteria si carica per tutta la discesa con 15,9 kW. Con il 12 %, 1000 m di altezza sono 8,393 km di strada, a 60 km/h 8,393 min. 15,9 kW · 8,393/60 h = 2,224 kWh."
+          },
+          "gentle": {
+            "title": "Troppo dolce: −2,074 kWh",
+            "setting": "Pendenza del 2 % e 100 km/h.",
+            "reads": "La resistenza al rotolamento è circa un centesimo del peso, quella dell’aria ½·c_x·A·ρ·v².",
+            "why": "Prova il caso in cui in discesa non torna nulla: il rendimento deve allora dividere e non moltiplicare.",
+            "step": "Peso 17 658 N. L’altezza dà 17,658 MJ, gli pneumatici prendono 8,829 MJ su 50 km di tragitto orizzontale, l’aria, con 301,95 N su 50,01 km, 15,101 MJ. Mancano 6,272 MJ = 1,742 kWh; divisi per 0,84 fanno 2,074 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "recuperation_q": "parte che ritorna",
+        "recuperation_eta": "rendimento fra batteria e ruote, in ogni senso",
+        "recuperation_m": "massa dell’auto",
+        "recuperation_g": "accelerazione di gravità",
+        "recuperation_alpha": "angolo del pendio",
+        "recuperation_F": "forza di pneumatici e aria insieme",
+        "recuperation_Eup": "elettricità che costa la salita",
+        "recuperation_s": "tragitto per lato",
+        "recuperation_Pmax": "potenza massima che la batteria accetta",
+        "recuperation_v": "velocità",
+        "recuperation_h": "altezza del passo",
+        "recuperation_Edown": "elettricità che ritorna in discesa"
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "autopilot": {
+      "at": {
+        "car": "Egy autó tempomattal megy, 72 km/h-ra állítva. Öt másodperc után emelkedő kezdődik, és nem ér véget. A tempomat nem látja az emelkedőt. Csak a sebességet ismeri, és csak gázt adhat vagy vehet el.",
+        "you": "Három gomb dönti el, hogyan teszi: P, I és D. Tekerje őket, és indítsa el az autót. Keressen olyan beállítást, amellyel alig lassul az emelkedőn, hamar újra 72 km/h-val megy, és nem ingadozik."
+      },
+      "view_road": "Az autó az úton az emelkedővel, fölötte a sebessége egy skálán, jellel 72 km/h-nál",
+      "view_parts": "Oszlopok: a sík úthoz kellő gáz, a P, az I és a D része, és az ebből adódó gáz",
+      "view_run": "Két görbe egy percen át: fent a sebesség, lent a gáz",
+      "view_trick": "Három görbe ugyanazon az emelkedőn: csak P-vel az autó lassú marad, P-vel és I-vel visszatér és kissé túllő, P-vel, I-vel és D-vel kevésbé esik vissza",
+      "chart": {
+        "slope": "Emelkedő: {{slope}}°",
+        "level": "Sík úthoz",
+        "gas_sum": "Gáz",
+        "speed": "Sebesség, km/h",
+        "gas": "Gáz, %",
+        "foot": "Emelkedő",
+        "time": "Idő, s",
+        "off": "Eltérés 72 km/h-tól, km/h",
+        "one": "csak P",
+        "two": "P és I",
+        "three": "P, I és D"
+      },
+      "play": {
+        "title": "Tartsa a 72 km/h-t",
+        "hint": "Állítsa be a három gombot, és engedje fel az autót az emelkedőn.",
+        "timid": "Túl félénk",
+        "two": "P és I",
+        "eager": "Túl buzgó",
+        "three": "Mindhárom",
+        "steep": "Meredek emelkedő",
+        "knob_p": "P: ami most hiányzik",
+        "knob_p_hint": "Mennyi gáz jön hozzá minden m/s, vagyis 3,6 km/h után, amennyivel az autó éppen lassabb.",
+        "knob_i": "I: ami eddig hiányzott",
+        "knob_i_hint": "Emlékezet: gyűjti a métereket, amennyivel az autó lemaradt, és mindegyikért ennyi gázt ad hozzá.",
+        "knob_d": "D: milyen gyorsan romlik",
+        "knob_d_hint": "Gáz már azért, mert az autó lassul, akkor is, ha még alig hiányzik valami. Ha gyorsul, a D elvesz a gázból.",
+        "slope": "Emelkedés",
+        "slope_hint": "4° 100 m-en 7 m emelkedés, 6° pedig 11 m.",
+        "lag": "A motor késése",
+        "lag_hint": "Ennyi idő alatt követi a motor a gáz változásának nagyjából kétharmadát.",
+        "capped": "Amikor a gáz a végén áll",
+        "capped_on": "Az I tovább gyűjt",
+        "capped_back": "Az I-t visszahúzzuk",
+        "caption_road": "Fent a sebesség a skálán, a háromszög 72 km/h-ra mutat. Az oszlopok 50 m-re állnak egymástól.",
+        "caption_run": "Az egész perc előre kiszámítva, a pontok együtt haladnak. A felső skála igazodik.",
+        "caption_parts": "Amit az egyes részek ebben a pillanatban kérnek; együtt adják a gázt, 0 és 100 % között. A −50 és 150 %-on túli oszlopokat levágtuk.",
+        "below_tile": "Legnagyobb lemaradás",
+        "above_tile": "Legnagyobb többlet",
+        "back_tile": "A perc végéig 1 km/h-n belül ettől",
+        "back_note": "az emelkedő kezdetétől",
+        "back_never": "ebben a percben nem",
+        "regain_tile": "Először újra 72 km/h",
+        "regain_never": "nem ebben a percben",
+        "need_tile": "Gáz ehhez az emelkedőhöz",
+        "need_note": "72 km/h-nál; sík úton {{level}} %",
+        "full_tile": "Teljes gázt vagy többet kér",
+        "edge_tile": "Belengés ettől: I =",
+        "edge_beyond": "túl a csúszkán",
+        "status": {
+          "out": "Kevés a gáz: {{out}} s-mal az emelkedő kezdete után az autó 40 km/h alatt van, és a tempomat kikapcsol.",
+          "swings": "A sebesség nem nyugszik meg: a második fél percben még {{low}} és {{high}} km/h között jár.",
+          "short": "I nélkül marad hiány: a perc végén az autó {{end}} km/h-val lassabb a kelleténél.",
+          "late_slow": "Túl félénk: a perc végén az autó még {{end}} km/h-val lassabb a kelleténél.",
+          "late_fast": "Túl a célon: a perc végén az autó még {{end}} km/h-val gyorsabb a kelleténél.",
+          "held": "Jól tartja: ebben a percben a sebesség soha nem tér el 1 km/h-nál jobban a 72 km/h-tól.",
+          "over": "Előbb legfeljebb {{below}} km/h-val lassabb, majd legfeljebb {{above}} km/h-val gyorsabb. {{back}} s-mal az emelkedő kezdete után a sebesség 1 km/h-n belül jó.",
+          "clean": "Az autó legfeljebb {{below}} km/h-val lassul le. {{back}} s-mal az emelkedő kezdete után a sebesség 1 km/h-n belül jó, és soha nem volt 1 km/h-nál többel gyorsabb."
+        }
+      },
+      "sweet": {
+        "answer": "A tempomat folyton összeveti a sebességet a beállítottal, és három okból ad gázt. A P a mostot nézi: hiányzik valami, tehát több gáz. Az I visszanéz: régóta hiányzik, tehát még több. A D előrenéz: éppen romlik, tehát már most gázt. Ehhez nem kell ismernie az emelkedőt.",
+        "caption": "Ugyanaz a 4°-os emelkedő egy, két és három résszel: P 50, hozzá I 25, hozzá D 50. Szürke: legfeljebb 1 km/h eltérés.",
+        "numbers": "Csak P-vel az autó 3,7 km/h-val lassabb marad: hiba nélkül a P nem adna többletgázt, tehát maradnia kell hibának. Az I behozza, de itt 1,8 km/h-val túllő a célon. D-vel a sebesség csak 2,5 km/h-t esik 3,3 helyett, és 9,8 helyett már 5,6 s után újra 1 km/h-n belül van.",
+        "eager": "A túl sok I túl buzgó: a motor késve követ, és mire az autó újra 72 km/h-val megy, az emlékezet már túl sok gázt gyűjtött. P 20 és I 30 mellett a sebesség 62 és 81 km/h között jár ide-oda. Több P vagy egy kis D megnyugtatja."
+      },
+      "model": {
+        "loop": "A tempomat megméri a sebességet, összeveti a beállítottal, és állítja a gázt. Ettől változik a sebesség, és újra mér: ez a szabályozási kör. Sík úton 72 km/h-hoz elég 17 % gáz, a 4°-os emelkedőn 69 % kell. Ha a gáz maradna, ahogy volt, az autó ott 14 s után 40 km/h alatt lenne.",
+        "controller": "Az e hiba az, ami a sebességből hiányzik. A sík úthoz kellő gázhoz három rész adódik: az egyik a mostani hiba, a másik az eddigi összege, a harmadik a változása szerint. Itt a teljes gáz 1; a gombokon ugyanez százalékban áll.",
+        "three": "A P azonnal válaszol, de csak amíg hiányzik valami. Végül az I az a rész, amely az emelkedőt viszi: ha a hiba eltűnt, az összege megmarad, és a 4°-os emelkedőn éppen a szükséges 52 % gázt adja hozzá. A D egyedül sosem tudja tartani a sebességet. Csak minden változást fékez.",
+        "rest": "Csak P-vel az autó ott állapodik meg, ahol a hiba éppen az emelkedőhöz hiányzó gázt hozza. P 20-nál ez nagyjából 9,3 km/h hiány, P 100-nál még 1,9 km/h. A maradék sosem tűnik el egészen.",
+        "car": "Ami az autót gyorsítja: a motor húzása, levonva belőle a gördülést, a levegőt és az emelkedőt. A tömeg, a motor és a légellenállás a „Feedback Systems” című tankönyv példaautójáé, negyedik fokozatban.",
+        "edge": "Amíg ez teljesül, a kis ingadozás elhal, különben nő. Bal oldalt áll, ami hajtja: az I, annál inkább, minél jobban késik a motor. Jobb oldalt a P és a D, amelyek ellentartanak. P 50 és 1 s késés mellett az I határa 50, D 50-nel csak 84. Ebben a modellben a P egyedül sosem növeli az ingadozást.",
+        "windup": "A meredek, 6°-os emelkedőn az autónak 94 % gáz kell, majdnem az összes. A felzárkózás sokáig tart, és az I tovább gyűjt, bár több gáz már nincs. 43 s-ig kér teljes gázt vagy többet, akkor is, amikor az autó már túl gyors: legfeljebb 4,7 km/h-val lő túl a célon. Ha az I-t visszahúzzuk, amint a gáz a végén áll, semmi sem lő túl, és a sebesség 52 s helyett 24 s után jó.",
+        "real": "Egy igazi autó többre képes: az emelkedőn visszakapcsol, és némelyik fékez is. De több késése is van, mint ennek a modellnek, és akkor a túl sok P is növeli az ingadozást. A gyakorlatban a D sokszor hiányzik, mert a mérés minden remegését felerősíti.",
+        "history": "A három rész a hajózásból jön. Nicolas Minorsky kormányosokat figyelt meg, és 1922-ben leírta, mi alapján tartják a hajót az irányon: a mostani eltérés, az eddigi, és az, hogy milyen gyorsan változik.",
+        "to_governor": "Egy számítógép nélküli szabályozó, amely csak a mostot ismeri, tehát csak P:",
+        "to_shower": "Mi történik, ha a válasz nem lomhán, hanem csak várakozás után jön:",
+        "to_cartpole": "Itt szabályozni kell, különben minden feldől:"
+      },
+      "computed": {
+        "steps": "Az autó előre végigmegy a percen: 3000 lépés, egyenként 0,02 s, Runge és Kutta módszerével. Minden lépésben a sebességből és az összegből adódik a gáz, abból a húzás, abból az új sebesség. Az emelkedő egy másodperc alatt éri el a meredekségét.",
+        "lag": "Fent: az f húzás késve követi a gázt, annál lomhábban, minél nagyobb τ. Lent: az I összege és a visszahúzása. Ha a tempomat több gázt kér, mint amennyi van, a második tag lehúzza az összeget. Ha az I tovább gyűjt, ez a tag hiányzik.",
+        "roots": "A 72 km/h körüli kis eltérésekre ebből harmadfokú egyenlet lesz. A λ megoldásai megmondják, elhal-e az ingadozás. Routh és Hurwitz kritériuma ezt az együtthatókból olvassa ki, az egyenlet megoldása nélkül: innen jön a fenti határ.",
+        "numbers": "Saját választásunk a kezdeti 1 s késés, egy inkább komótos motor, hogy látszódjon, és az, hogy a tempomat 40 km/h alatt kikapcsol. Sok igazit 40–50 km/h alatt be sem lehet kapcsolni. Ha a motor 0,1 s alatt követ, az I határa tízszer olyan magas.",
+        "left_out": "Nincs a modellben: sebességváltás, fék, remegő mérőműszer, szél, más autók és az emelkedő vége."
+      },
+      "symbols": {
+        "e": "hiba: ami a sebességből 20 m/s-ig hiányzik",
+        "v": "az autó sebessége",
+        "u": "gáz, 0 és 1 között",
+        "u0": "a sík úton elegendő gáz",
+        "uh": "az emelkedőhöz kellő gáz",
+        "kP": "P gomb: gáz hiányzó m/s-onként",
+        "kI": "I gomb: gáz a lemaradás minden méteréért",
+        "kD": "D gomb: gáz a lassulás minden m/s²-éért",
+        "tau": "a motor késése",
+        "a": "milyen gyorsan halna el magától egy eltérés",
+        "b": "gyorsulás teljes gázzal 72 km/h-nál",
+        "m": "az autó tömege, 1600 kg",
+        "F": "a motor húzása teljes gázzal",
+        "Cr": "a kerekek gördülési ellenállása, 0,01",
+        "k": "légellenállás a sebesség négyzetére, 0,50",
+        "theta": "az emelkedő szöge",
+        "g": "nehézségi gyorsulás, 9,8 m/s²",
+        "f": "a motor húzása a teljes gázéhoz képest",
+        "rest": "ami csak P-vel megmarad",
+        "x": "az I része a gázban",
+        "uw": "a tempomat által kért gáz, 1 fölött is",
+        "lambda": "az eltérés növekedésének vagy elhalásának üteme"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "autopilot_e": "hiba: ami a sebességből 20 m/s-ig hiányzik",
+        "autopilot_v": "az autó sebessége",
+        "autopilot_uh": "az emelkedőhöz kellő gáz",
+        "autopilot_u0": "a sík úton elegendő gáz",
+        "autopilot_kP": "P gomb: gáz hiányzó m/s-onként",
+        "autopilot_kI": "I gomb: gáz a lemaradás minden méteréért",
+        "autopilot_kD": "D gomb: gáz a lassulás minden m/s²-éért",
+        "autopilot_tau": "a motor késése",
+        "autopilot_a": "milyen gyorsan halna el magától egy eltérés",
+        "autopilot_b": "gyorsulás teljes gázzal 72 km/h-nál",
+        "autopilot_m": "az autó tömege, 1600 kg",
+        "autopilot_F": "a motor húzása teljes gázzal",
+        "autopilot_Cr": "a kerekek gördülési ellenállása, 0,01",
+        "autopilot_k": "légellenállás a sebesség négyzetére, 0,50",
+        "autopilot_theta": "az emelkedő szöge",
+        "autopilot_mg": "az autó súlya",
+        "autopilot_t": "idő az emelkedő kezdetétől az újra elért 72 km/h-ig"
+      },
+      "cases": {
+        "autopilot": {
+          "level": {
+            "title": "Sík úton elég 16,9 % gáz",
+            "setting": "Csak P, 20 %/(m/s), 4°-os emelkedő.",
+            "reads": "Gördülés és levegő, osztva a teljes gáz húzásával.",
+            "why": "Magát az autót ellenőrzi, még az emelkedő előtt. A tankönyv ugyanerre az autóra négy jegyre adja meg az értéket."
+          },
+          "gain": {
+            "title": "A teljes gáz 1,32 m/s²-et ad",
+            "setting": "Csak P, 20 %/(m/s), 4°-os emelkedő.",
+            "reads": "A teljes gáz húzása osztva a tömeggel.",
+            "why": "Azt ellenőrzi, milyen erősen hat a gáz. Ez az érték dönti el, hol kezd nőni az ingadozás."
+          },
+          "hill": {
+            "title": "A 4°-os emelkedőhöz 68,7 % gáz kell",
+            "setting": "P 50 %/(m/s), I 10 %/m, 4°-os emelkedő.",
+            "reads": "Gördülés, emelkedő és levegő, osztva a teljes gáz húzásával.",
+            "why": "Az erők egyensúlyát ellenőrzi az emelkedőn 72 km/h-nál. Ennyi gázt kell a tempomatnak megtalálnia az emelkedő ismerete nélkül."
+          },
+          "windup": {
+            "title": "A 6°-os emelkedőn a felzárkózás kb. 20 s",
+            "setting": "P 50 %/(m/s), I 10 %/m, 6°-os emelkedő, 0,1 s késés.",
+            "reads": "A tankönyvben az emelkedő 5 s-nál kezdődik, és a hiba 25 s-ra tűnik el.",
+            "why": "Az egész menetet ellenőrzi a gáz végállásában a tankönyv számításával szemben. Annak motorja késés nélkül követ, ezért itt a késés a legkisebb; a 25 s egy ábráról leolvasott kerek érték, 6 % megengedett."
+          },
+          "leftover": {
+            "title": "Csak P-vel 9,27 km/h marad",
+            "setting": "Csak P, 20 %/(m/s), 4°-os emelkedő.",
+            "reads": "A hiba szorozva P-vel éppen azt a gázt adja, amennyivel az emelkedő többet kér a sík útnál.",
+            "why": "Azt ellenőrzi, hogy a P egyedül nem tudja egészen tartani a sebességet, és mennyi hiányzik.",
+            "step": "A források megadják az erőket, és azt mondják, hogy csak P-vel hiba marad. A lépés: ha a sebesség már nem változik, a kért gáz egyenlő a szükségessel. Mivel ez magától a sebességtől függ, a hibát addig helyettesítjük vissza, amíg már nem változik. A másik út, az egész perc végigvezetése, ugyanezt adja."
+          },
+          "edge": {
+            "title": "Az ingadozás I = 50,4 %/m-től nő",
+            "setting": "P 50 %/(m/s), I 50 %/m, 4°-os emelkedő, 1 s késés.",
+            "reads": "Ott az egyik oldalon az I, a másikon a P egyensúlyban van.",
+            "why": "Azt a határt ellenőrzi, amelyről a beállítás szól. Az eset épp alatta van: a kis ingadozások csak nagyon lassan halnak el.",
+            "step": "A forrás minden harmadfokú egyenletre megadja a feltételt: a₂·a₁ nagyobb, mint a₃·a₀. A lépés: behelyettesítjük ennek az oldalnak az együtthatóit, és kifejezzük az I-t. Az a itt az erők 72 km/h-nál vett meredekségéből jön, a sebesség kis változtatásával mérve."
+          }
+        }
+      }
+    }
+  }
+}

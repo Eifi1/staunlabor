@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "flytrap": {
+      "at": {
+        "plant": "La feuille de la dionée a deux lobes bordés de dents. À l’intérieur, chaque lobe porte en général trois poils fins. Si l’on touche l’un d’eux une seule fois, brièvement, il ne se passe rien.",
+        "you": "Touchez un poil et attendez un peu. Puis touchez-le de nouveau. Combien de temps pouvez-vous attendre pour que le piège se ferme encore ? Laissez ensuite une horloge toucher en cadence et cherchez le rythme auquel il reste ouvert."
+      },
+      "view_trap": "Le piège en coupe : deux lobes de la feuille avec des poils, une mouche sur celui de droite, la charge et le temps en haut à droite",
+      "view_charge": "La charge dans la feuille au cours du temps, avec le seuil auquel le piège se ferme",
+      "view_shapes": "La courbure de trois feuilles pendant que la plante cherche à les retourner : une plate, une typique et une très bombée",
+      "chart": {
+        "charge": "Charge (µC)",
+        "time": "Temps (s)",
+        "threshold": "Seuil : le piège se ferme",
+        "alone": "Au-dessus, un contact suffit",
+        "bend": "Courbure de la feuille (ouverte = 1)",
+        "natural": "Courbure que la feuille voudrait avoir",
+        "flat": "plate, 7 1/m : glisse",
+        "typical": "typique, 10 1/m : bascule",
+        "bulged": "très bombée, 15 1/m : reste coincée"
+      },
+      "play": {
+        "title": "Touchez les poils",
+        "hint": "Chaque contact apporte de la charge à la feuille, et la charge s’efface peu à peu. Si elle atteint le seuil, le piège se ferme.",
+        "touch": "Toucher un poil",
+        "replay": "La fermeture au ralenti",
+        "by": "Qui touche ?",
+        "touchers": {
+          "hand": "Vous",
+          "clock": "une horloge"
+        },
+        "gap": "Temps entre deux contacts",
+        "gap_hint": "Le temps que l’horloge laisse entre deux contacts. Elle s’arrête après huit.",
+        "bulge": "Bombement de la feuille ouverte",
+        "bulge_hint": "10 1/m veut dire : courbée comme une boule de 10 cm de rayon. La feuille mesure ici 1 cm et a 1 mm d’épaisseur.",
+        "caption_trap": "Coupe, au bombement très exagéré. Le cercle marque le poil touché. Quand les lobes sont proches, le dessin ne fait plus évoluer que leur courbure.",
+        "caption_charge": "La charge de la dernière minute. Chaque signal l’élève de 6 µC, puis elle s’efface.",
+        "charge_tile": "Charge dans la feuille",
+        "charge_note": "seuil : {{threshold}} µC",
+        "left_tile": "Un contact de plus suffit encore pendant",
+        "left_done": "déjà déclenché",
+        "needed_tile": "Contacts jusqu’à la fermeture",
+        "needed_note": "à ce rythme",
+        "needed_never": "ne suffit jamais, dans ce modèle",
+        "quick_tile": "Partie centrale",
+        "quick_note": "pour trois cinquièmes du trajet",
+        "quick_stuck": "ne bascule pas",
+        "alpha_tile": "Ce que coûte l’étirement (α)",
+        "alpha_note": "bascule à partir de {{critical}} environ",
+        "status": {
+          "idle": "Le piège est ouvert. Rien n’a encore touché un poil.",
+          "ready": "Le piège est ouvert. Lancez l’horloge : elle touche un poil toutes les {{gap}} s.",
+          "soon": "C’était trop tôt après le dernier signal : ce contact n’en déclenche pas de nouveau.",
+          "holds": "Le piège s’en souvient. Tant que la courbe est au-dessus de la ligne du bas, un contact de plus suffit.",
+          "faded": "Trop de charge s’est effacée : un seul contact de plus ne suffit plus.",
+          "never": "Toujours ouvert après {{beats}} contacts : toutes les {{gap}} s, c’est trop rare. Dans ce modèle, aucun nombre de contacts ne suffit alors.",
+          "moving": "Le seuil est atteint, la feuille se met en mouvement.",
+          "snap": "Fermé, après {{signals}} signaux. La feuille rampe d’abord, puis bascule : trois cinquièmes du trajet en {{quick}} s.",
+          "smooth": "Fermé, après {{signals}} signaux. Cette feuille est si plate qu’elle glisse au lieu de basculer : trois cinquièmes du trajet en {{quick}} s.",
+          "stuck": "Déclenché, après {{signals}} signaux, mais coincé : cette feuille est si bombée qu’elle ne bascule pas."
+        }
+      },
+      "model": {
+        "signal": "Un contact rapide plie un poil, et un signal électrique parcourt la feuille. Il a toujours la même taille. Dans le modèle, il laisse dans la feuille une quantité fixe de charge, et cette charge est la mémoire du piège : elle s’efface lentement, et un deuxième signal vient s’y ajouter.",
+        "charge": "La charge dans la feuille : chaque signal apporte 6 µC, et cet apport tombe en 39,7 s à un peu plus d’un tiers. À 10 µC, le piège se ferme.",
+        "window": "Deux signaux ne suffisent ensemble que s’ils sont séparés de 16,1 s au plus. Si les contacts viennent à un rythme régulier, espacés de plus de 36,4 s, alors dans ce modèle même une infinité ne suffit pas.",
+        "reports": "La recherche donne des durées différentes : un travail 15 à 20 s, plusieurs environ 30 s. Les charges du modèle ne sont pas des mesures : elles ont été fixées et ajustées pour que le modèle s’accorde avec des essais à un et à deux contacts. Les autres nombres restant les mêmes, il faudrait pour 30 s que la charge s’efface presque deux fois plus lentement, avec 74 s au lieu de 39,7 s.",
+        "leaf": "La fermeture est de la mécanique. Chaque lobe est courbé dans deux directions, comme un bol peu profond, et vers l’extérieur quand il est ouvert. La plante change la courbure que le lobe voudrait avoir en travers de la nervure centrale. Mais on ne retourne pas un bol sans l’étirer, et la feuille y résiste.",
+        "energy": "Ce qu’une forme coûte à la feuille : s’écarter de la courbure qu’elle voudrait avoir, en travers et en long, et s’étirer. La feuille se repose là où le coût est le plus petit. Toutes les courbures sont mesurées en unités du bombement de la feuille ouverte.",
+        "alpha": "Ce que coûte l’étirement par rapport à la flexion. Les feuilles grandes, très bombées et minces ont un grand α. Pour la feuille typique, avec 1 cm, 1 mm et 10 1/m, il vaut 1.",
+        "two_shapes": "Au-dessous de α ≈ 0,8, la feuille glisse sans à-coup de l’ouvert au fermé. Au-dessus, il existe pendant un moment deux formes de repos, une ouverte et une fermée. La feuille reste dans l’ouverte jusqu’à ce que celle-ci disparaisse, puis saute dans l’autre. Pour la taille de feuille prise ici, la limite est à un bombement de 8,9 1/m. À partir de 14,1 1/m, la plante du modèle ne plie pas assez : la feuille reste coincée. Sur de vrais pièges aussi, on a vu des feuilles commencer sans basculer ; une pression des doigts a aidé.",
+        "real_count": "Le vrai piège sait faire plus. Si l’on plie un poil lentement, un seul contact peut déclencher deux signaux et fermer le piège. La chaleur change le comptage. Et des essais de 1916, avec des pauses allant jusqu’à 20 minutes, indiquent une deuxième mémoire, bien plus lente : le « jamais » ne vaut que dans le modèle.",
+        "real_leaf": "Ce qui change la courbure dans la feuille est longtemps resté une question ouverte. Un travail de 2026 trouve que les parois des cellules de la peau extérieure se ramollissent en une seconde environ et libèrent ainsi une tension emmagasinée. L’eau qui s’écoule serait trop lente pour cela. Le modèle d’ici n’en dit rien, il suppose ce changement.",
+        "to_nerve": "Comment court un tel signal, tout ou rien, c’est ce que montre :",
+        "to_dose": "Autre chose qui s’additionne et s’efface :",
+        "to_buckling": "Autre chose qui tient longtemps, puis cède d’un coup :"
+      },
+      "computed": {
+        "closed": "La charge a une formule fermée, que la page recalcule à chaque instant. Deux signaux se suivent à 1,03 s d’écart au moins, comme dans le modèle de la source. L’écart permis entre trois contacts ou plus, la page le cherche en coupant l’intervalle en deux.",
+        "motion": "La feuille va vers là où elle coûte moins, d’autant plus vite que le coût descend en pente raide. L’eau du tissu la freine. La page calcule ce mouvement en 4000 petits pas sur 2 s (Runge et Kutta).",
+        "fit": "Les chercheurs ont ajusté les nombres 3 et 0,05 et le temps de 1/94 s à une feuille filmée. Que la feuille typique fasse ici trois cinquièmes du trajet en 0,10 s, comme la feuille filmée, n’est donc pas une prédiction indépendante. Le premier cinquième dure ici 0,22 s ; on a filmé environ un tiers de seconde. Nous calculons le frein plus simplement que la source, où l’eau qui s’écoule a une courte mémoire.",
+        "left_out": "Absents du modèle : la flexion lente d’un poil, l’influence de la chaleur, la deuxième mémoire plus lente, le temps de parcours du signal, les différences entre plantes et tout ce qui suit la fermeture. On suppose que chaque feuille est pliée aussi fortement que la feuille filmée."
+      },
+      "sweet": {
+        "answer": "Avec une mémoire courte et une feuille qui bascule. Un contact seul ne fait rien bouger. Ce n’est que si un deuxième suit bientôt, comme avec une mouche qui se promène, que la charge suffit et que la feuille saute dans sa deuxième forme.",
+        "touches": "Contacts",
+        "apart": "espacés au plus de",
+        "any": "autant qu’on veut",
+        "why": "Voilà l’écart que peuvent avoir, dans ce modèle, des contacts réguliers. Un seul signal n’est pas, selon les chercheurs, une raison suffisante de fermer le piège : il pourrait venir de n’importe quoi, et chaque piège qui se ferme sur rien coûte quelque chose à la plante.",
+        "flip": "Et la rapidité ? La plante, elle, ne plie que lentement. Comme la feuille résiste, une tension s’y accumule, et elle se libère d’un seul coup quand la feuille bascule.",
+        "caption": "De gauche à droite, la plante cherche à plier la feuille de plus en plus. Seules sont dessinées les formes où elle peut se reposer. Pour la feuille typique, la branche du haut s’arrête : là, elle saute sur celle du bas. Pour la feuille très bombée, elle va jusqu’au bord.",
+        "on": "Le piège continue de compter. Si l’animal se débat et touche encore plusieurs fois les poils, il se ferme plus étroitement, et après environ cinq signaux la plante fabrique les substances qui digèrent. Si plus rien ne bouge, il se rouvre au bout de quelques heures."
+      },
+      "symbols": {
+        "Q": "charge dans la feuille",
+        "Qs": "charge apportée par un signal (6 µC)",
+        "Qc": "charge à laquelle le piège se ferme (10 µC)",
+        "t": "temps",
+        "ti": "instant du signal numéro i",
+        "tau": "temps où la charge tombe à 37 % (39,71 s)",
+        "T2": "plus grand écart auquel deux signaux suffisent",
+        "Tinf": "écart à partir duquel même une infinité ne suffit pas",
+        "U": "coût de la forme (énergie élastique, sans unité)",
+        "Kx": "courbure en travers de la nervure centrale (ouverte = 1)",
+        "Ky": "courbure le long de la nervure centrale (ouverte = 1)",
+        "Kn": "courbure en travers que la feuille voudrait avoir",
+        "alpha": "ce que coûte l’étirement par rapport à la flexion",
+        "L": "taille de la feuille",
+        "kappa": "bombement de la feuille ouverte",
+        "h": "épaisseur de la feuille",
+        "Kdot": "vitesse à laquelle changent les deux courbures",
+        "A": "nombre de freinage de l’eau qui s’écoule (2,01)",
+        "tP": "échelle de temps de l’eau dans le tissu (1/94 s)",
+        "t_shut": "temps écoulé depuis que le seuil est atteint"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flytrap": {
+          "window": {
+            "title": "Deux contacts : 16 s d’écart au plus",
+            "setting": "Une horloge touche toutes les 16 s.",
+            "reads": "Deux signaux suffisent jusqu’à cet écart.",
+            "why": "Vérifie la mémoire du piège sur ce qui est observé : un travail donne 15 à 20 s. On compare au milieu, et tout l’intervalle est admis. D’autres travaux donnent environ 30 s, ce que ce modèle n’atteint pas."
+          },
+          "three": {
+            "title": "Trois contacts : 31,1 s au plus",
+            "setting": "Une horloge touche toutes les 31 s.",
+            "reads": "Ce qui reste de trois signaux donne juste le seuil.",
+            "why": "Vérifie l’addition de plus de deux signaux.",
+            "step": "D’un contact au suivant, il reste la fraction r. Trois signaux donnent une équation du second degré pour r, et r donne l’écart. Les nombres 6, 10 et 39,71 sont dans la source ; la page cherche l’écart en coupant en deux."
+          },
+          "never": {
+            "title": "Dès 36,4 s, aucun nombre ne suffit",
+            "setting": "Une horloge touche toutes les 36,5 s.",
+            "reads": "Une infinité de signaux donne juste le seuil.",
+            "why": "Vérifie la limite à partir de laquelle le piège du modèle reste ouvert. Pour de vrais pièges elle n’est pas stricte : ils ont une deuxième mémoire, plus lente.",
+            "step": "Une infinité de signaux réguliers forme une série géométrique de somme 1/(1 − r). Elle n’atteint le seuil que s’il reste au moins 0,4 de la charge d’un contact au suivant."
+          },
+          "typical": {
+            "title": "La feuille typique : α = 1",
+            "setting": "Feuille de 1 cm, épaisse de 1 mm, bombement 10 1/m.",
+            "reads": "Taille à la puissance quatre fois bombement au carré, sur épaisseur au carré.",
+            "why": "Vérifie le nombre qui décide entre glisser et basculer, sur l’exemple de la source."
+          },
+          "critical": {
+            "title": "Bascule à partir de α = 0,8",
+            "setting": "Bombement 8,9 1/m, juste au-dessous.",
+            "reads": "À partir d’ici, la feuille a pendant un moment deux formes de repos.",
+            "why": "Vérifie la limite entre glisser et basculer. La page cherche à partir de quel α la courbe des formes de repos revient en arrière, et trouve la valeur de la source."
+          },
+          "quick": {
+            "title": "Trois cinquièmes du trajet en 0,1 s",
+            "setting": "La feuille typique, un contact toutes les 5 s.",
+            "reads": "La partie rapide, au milieu du mouvement.",
+            "why": "Vérifie le mouvement sur la feuille filmée. Les nombres du modèle ont été ajustés à cette feuille ; l’accord montre donc que le calcul plus simple suffit ici."
+          }
+        }
+      },
+      "symbols": {
+        "flytrap_Qs": "charge apportée par un signal",
+        "flytrap_Qc": "charge à laquelle le piège se ferme",
+        "flytrap_tau": "temps où la charge tombe à 37 %",
+        "flytrap_T2": "plus grand écart auquel deux signaux suffisent",
+        "flytrap_T3": "plus grand écart auquel trois signaux suffisent",
+        "flytrap_Tinf": "écart à partir duquel aucun nombre ne suffit",
+        "flytrap_r": "fraction de la charge qui reste jusqu’au contact suivant",
+        "flytrap_alpha": "ce que coûte l’étirement par rapport à la flexion",
+        "flytrap_alphac": "valeur de α à partir de laquelle la feuille bascule",
+        "flytrap_L": "taille de la feuille",
+        "flytrap_kappa": "bombement de la feuille ouverte",
+        "flytrap_h": "épaisseur de la feuille",
+        "flytrap_tq": "durée des trois cinquièmes du milieu du trajet"
+      }
+    }
+  }
+}

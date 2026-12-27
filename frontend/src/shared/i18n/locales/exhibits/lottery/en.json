@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "lottery": {
+      "view_ticket": "A lottery slip with the numbers 1 to 42 and the lucky numbers 1 to 6, with your marks and the last draw",
+      "view_wait": "Curves over the years: the chance to have had three, four, five, six right numbers or the jackpot at least once",
+      "at": {
+        "slip": "You fill in a ticket: six numbers and a lucky number, the row with the star on the slip. Then it takes part in every draw, twice a week, year after year.",
+        "guess": "Guess first: after how many years does the jackpot come?",
+        "free": "Nothing is staked here and nothing is stored."
+      },
+      "play": {
+        "title": "Let a ticket play",
+        "hint": "Mark your numbers, start, then speed up the time. At 10,000 years a second the jackpot takes half a minute on average.",
+        "caption": "Filled: your numbers. Ring: a draw. The slip shows about two draws a second at most, but all of them count.",
+        "number": "Number {{number}}",
+        "lucky": "Lucky number {{number}}",
+        "quick": "Random pick",
+        "row": "Mark 1, 2, 3, 4, 5, 6",
+        "clear": "Clear the slip",
+        "speed": "One second is",
+        "speeds": {
+          "week": "1 week",
+          "year": "1 year",
+          "century": "100 years",
+          "myriad": "10,000 years"
+        },
+        "years_tile": "Years played",
+        "staked_tile": "Staked",
+        "won_tile": "Won, without the jackpot",
+        "expected_tile": "Ranks 3 to 8, expected on average",
+        "chance_tile": "Chance of the jackpot by then",
+        "status": {
+          "choose": "Still missing: numbers {{numbers}}, lucky number {{lucky}}.",
+          "guess": "The ticket is filled in. How long until the jackpot?",
+          "running": "Two draws a week, no jackpot so far.",
+          "paused": "Years played: {{years}}. Staked: {{staked}} francs, won: {{won}} francs. No jackpot among them.",
+          "jackpot": "The jackpot! Years played: {{years}}. By then {{staked}} francs were staked and {{won}} francs won, not counting the jackpot."
+        }
+      },
+      "ranks": {
+        "right": "Right",
+        "one_in": "1 ticket in",
+        "prize": "Prize, CHF",
+        "yours": "Your wins",
+        "jackpot": "Jackpot",
+        "caption": "★ is the lucky number; without ★ it was wrong. The prizes are averages, for 6 right without ★ the highest sum."
+      },
+      "wait": {
+        "axis": "Years of two draws a week",
+        "caption": "The chance that one ticket has had that many right numbers or more at least once by then. Each curve says how many; 6 + ★ is the jackpot. From one number of years to the next it is a hundred times as long. Dashed: 60 years."
+      },
+      "model": {
+        "intro": "In the Swiss lottery six of 42 numbers are drawn, and one of six lucky numbers. The order does not matter. The jackpot goes to whoever has everything right.",
+        "count": "This is how many different tickets there are. Six numbers can be marked in 5,245,786 ways, and each goes with six lucky numbers. That makes 31,474,716 tickets, and exactly one of them has everything right.",
+        "matches": "This is how likely exactly k right numbers are. The hits come from your six numbers, the rest of the draw from the 36 others.",
+        "row": "Every ticket is equally likely to win. Even 1, 2, 3, 4, 5, 6 comes up as often as any other choice. It just does not look like chance.",
+        "money": "This is what a ticket for 2.50 francs brings on average in ranks 3 to 8: about 60 centimes. It is reckoned with the prizes that Swisslos expects on average.",
+        "rules": "This fits the rules of the game. They give 24% of the stakes to ranks 3 to 8 and 30.5% to the top two, the jackpot included. So 54.5% in all goes back to the players.",
+        "shared": "Nothing can change the odds. But those who win in the same rank share its money, and popular tickets share with more people. In the Dutch lottery, 6 out of 45, a study of 5.1 million tickets counted the row 1, 2, 3, 4, 5, 6 exactly 1,944 times. Had everyone marked at random, each ticket would have come up 0.63 times on average.",
+        "album_link": "In collecting, too, the last one takes the longest:"
+      },
+      "computed": {
+        "draws": "The page really draws: seven random numbers for every draw, even when many years pass in a second. Every restart begins with new random numbers. On slow devices the years pass more slowly.",
+        "by_then": "The chance to have won at least once after n draws. Never winning means losing n times in a row. What is left over is the chance we are after.",
+        "prizes": "A win counts here as much as Swisslos expects on average; for six right without the lucky number, the highest sum of a million francs. The jackpot differs every time and is not counted.",
+        "left_out": "Left out is the Replay number, which can give the stake back as a new ticket. A real slip has at least two tickets on it; here only one plays. What a win is really worth also depends on how many play and how many win.",
+        "source": "The basis is the rules of Swisslos (version 3.6) and its page “Swiss Lotto kurz erklärt”, read in December 2026. From 1986 to early 2013 the Swiss game was 6 out of 45, without a lucky number."
+      },
+      "sweet": {
+        "answer": "About 300,000 years on average, with one ticket in every draw. Some would hit it much sooner, others much later. Half of all tickets would have had it after about 210,000 years.",
+        "wait": "On average it takes as many draws as there are tickets. With two draws a week, 104 a year, that is 302,642 years.",
+        "memory": "Waiting does not help. The draws know nothing of one another. Whoever has gone without the jackpot for 300,000 years waits just as long again on average from then on.",
+        "life": "Playing one ticket in every draw for 60 years stakes 15,600 francs. Ranks 3 to 8 bring back about 3,750 francs of it on average. In that time about one in 5,000 such tickets hits the jackpot."
+      },
+      "symbols": {
+        "N": "Number of different tickets, lucky number included",
+        "choose": "in how many ways 6 of 42 numbers can be chosen",
+        "Pk": "Probability of exactly k right numbers",
+        "k": "How many numbers are right, 0 to 6",
+        "mine": "in how many ways k of your six numbers can hit",
+        "others": "in how many ways the rest comes from the 36 others",
+        "g_mean": "what a ticket brings on average in ranks 3 to 8",
+        "i": "Number of the rank, 1 is the jackpot",
+        "g_i": "average prize in this rank",
+        "N_i": "one ticket in this many gets this rank",
+        "Pn": "Chance to have won at least once after n draws",
+        "p": "Chance in a single draw",
+        "n": "Number of draws",
+        "T": "average wait in years",
+        "year": "Draws in a year: 2 in each of 52 weeks"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lottery_N": "Number of different tickets, lucky number included",
+        "lottery_choose": "in how many ways 6 of 42 numbers can be chosen",
+        "lottery_gmean": "what a ticket brings on average in ranks 3 to 8",
+        "lottery_i": "Number of the rank, 1 is the jackpot",
+        "lottery_gi": "average prize in this rank",
+        "lottery_Ni": "one ticket in this many gets this rank",
+        "lottery_Pn": "Chance to have won at least once after n draws",
+        "lottery_p": "Chance in a single draw",
+        "lottery_n": "Number of draws",
+        "lottery_T": "average wait in years",
+        "lottery_N3": "one ticket in this many has five right and the lucky number",
+        "lottery_five": "in how many ways five of the six numbers can hit",
+        "lottery_one": "how many wrong numbers there are for the sixth",
+        "lottery_Nany": "one ticket in this many wins anything at all",
+        "lottery_j": "Number of draws in vain before the first jackpot"
+      },
+      "cases": {
+        "lottery": {
+          "jackpot": {
+            "title": "The jackpot: 1 in 31,474,716",
+            "setting": "The ticket from the start, played for 1,000 years.",
+            "reads": "All ways to choose six of 42 numbers, times six lucky numbers.",
+            "why": "Checks the number the whole page rests on against the table in German Wikipedia."
+          },
+          "five": {
+            "title": "Five right and the lucky number: 1 in 145,716",
+            "setting": "The ticket from the start, played for 100 years.",
+            "reads": "Five of your six numbers hit, and the sixth drawn is one of the 36 others.",
+            "why": "Checks that the page keeps the ranks apart, with and without the lucky number too."
+          },
+          "any": {
+            "title": "Any prize at all: 1 in 34",
+            "setting": "The row 1 to 6, played for a year.",
+            "reads": "The chances of all eight ranks added up.",
+            "why": "Checks the sum over all ranks. The table gives 34.41, rounded to two places."
+          },
+          "back": {
+            "title": "24% comes back in small prizes",
+            "setting": "The ticket from the start, played for ten years.",
+            "reads": "The average win of ranks 3 to 8, divided by the price of a ticket.",
+            "why": "Two statements by Swisslos that stand apart: the average prizes, and the share the rules give these ranks. The page comes to 24.03%, because the prizes are rounded."
+          },
+          "wait": {
+            "title": "302,642 years on average",
+            "setting": "The ticket from the start, played for 10,000 years.",
+            "reads": "As many draws as there are tickets, spread over two in each of 52 weeks.",
+            "why": "Checks the answer to the page’s question.",
+            "step": "No source gives the years. The rules give 42 numbers, 6 lucky numbers and two draws a week. What happens with 1/N in every draw takes N draws on average. By hand: 31,474,716 / 104 = 302,641.5."
+          },
+          "sixty": {
+            "title": "In 60 years: 0.02%",
+            "setting": "The ticket from the start, played for 60 years.",
+            "reads": "The first jackpot comes in the first draw, or after one in vain, or after two, and so on: all the cases are added up.",
+            "why": "Checks the chance by then in another way: 6,240 cases one by one instead of a power.",
+            "step": "The rules give the numbers, the lucky numbers and the draws a week. From these follow p = 1/31,474,716 and n = 60 · 104 = 6,240. The sum is 0.000198, about one jackpot in 5,000 such tickets."
+          }
+        }
+      }
+    }
+  }
+}

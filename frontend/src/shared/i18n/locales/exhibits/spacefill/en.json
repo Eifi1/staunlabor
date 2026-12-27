@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "spacefill": {
+      "view_ring": "Solids in space, set round a shared upright edge",
+      "view_block": "One solid in the middle, with a neighbour on each of its faces",
+      "view_edge": "The same pieces seen along the edge: their angles and what stays open of the full turn",
+      "view_walls": "Surface of a cell of volume 1: cube 6, rhombic dodecahedron 5.345, truncated octahedron 5.315, Kelvin’s foam 5.306, Weaire and Phelan’s foam 5.288, ball 4.836",
+      "at": {
+        "blocks": "Cubes can be stacked until space is full, with no gap. With other blocks that rarely works. Whether it can work at all is often given away by a single edge.",
+        "here": "Here you set equal solids round a shared edge, piece by piece. If the round closes, you can build on. If a crack is left, no pushing and no turning helps."
+      },
+      "play": {
+        "title": "Set solids round an edge",
+        "hint": "Choose a solid and put it in piece by piece. If the round closes, the button beside builds a neighbour onto every face.",
+        "start": "Turn",
+        "to_ring": "Only round the edge",
+        "to_block": "Build in all round",
+        "kit": "Block",
+        "kits": {
+          "tetrahedron": "Tetrahedron",
+          "cube": "Cube",
+          "octahedron": "Octahedron",
+          "dodecahedron": "Dodecahedron",
+          "icosahedron": "Icosahedron",
+          "rhombic": "Rhombic dodecahedron",
+          "truncated": "Truncated octahedron",
+          "mixed": "Tetrahedra and octahedra"
+        },
+        "count": "Pieces round the edge",
+        "count_hint": "This many pieces share the edge. Beyond the end of the slider no other fits in.",
+        "pull": "Pulled apart, in edges",
+        "pull_hint": "Pulls the pieces apart so that you can look inside. An edge is 1 long.",
+        "yaw": "Walk round it",
+        "yaw_hint": "Turns only your view. Nothing about the pieces changes.",
+        "caption_ring": "The upright line is the shared edge. Each piece has the colour of its angle in the picture below.",
+        "caption_block": "In the middle one piece, on each of its faces a neighbour. The neighbours in front are drawn see-through.",
+        "caption_edge": "Seen from above, along the edge: each sector is the angle of one piece. Dashed is what stays open.",
+        "filled_tile": "Taken, of 360°",
+        "left_tile": "Stays open",
+        "surface_tile": "Surface at volume 1",
+        "status": {
+          "room": "Put in: {{n}}. Still open: {{left}}°. The next piece needs {{next}}°.",
+          "crack": "Put in: {{n}}. {{left}}° stay open, and one more piece would need {{next}}°. This solid alone does not fill space.",
+          "closed": "Put in: {{n}}. Together that is exactly 360°, and the round is closed. These blocks fill space.",
+          "block": "The piece in the middle has an equal neighbour on every face. It goes on like this in all directions.",
+          "block_mixed": "The octahedron in the middle has a tetrahedron on each of its 8 faces. More octahedra fit into the angles between them.",
+          "pulled": "Here the pieces are pulled apart so that you can look inside."
+        }
+      },
+      "model": {
+        "angle": "Two faces that meet at an edge enclose an angle inside the solid. In a cube it is 90°, in a tetrahedron 70.53°. It can be read off two arrows that stand at right angles on the faces and point outwards.",
+        "dihedral": "The further apart the two arrows point, the sharper the edge. In a tetrahedron the cosine of the angle is one third.",
+        "round": "Solids that stand round an edge share the full turn of 360°. If something is left over, there is a hole.",
+        "crack": "Five tetrahedra need 352.64°, so 7.36° are left. Three dodecahedra leave 10.30°, three octahedra 31.59° and two icosahedra 83.62°. Only four cubes leave nothing.",
+        "flat": "An edge can also lie in the middle of a neighbour’s face. Then 180° are left to fill. That does not come out with any of these four angles either. So of the five regular solids only the cube fills space alone.",
+        "two": "Together more is possible. The angles of the tetrahedron and the octahedron add up to exactly 180°. And if the six tips of an octahedron are cut off, the truncated octahedron is left, with eight hexagons and six squares.",
+        "mixed": "Two tetrahedra and two octahedra, taken in turn, close the round: 70.53° and 109.47°, twice each.",
+        "truncated": "With truncated octahedra three pieces meet at every edge. One has 109.47° there, between two hexagons, and two have 125.26°, between a hexagon and a square. Without rounding that is exactly 360°.",
+        "proof": "The angle can only rule a solid out. That the others really fill space is shown by the building itself: cube, rhombic dodecahedron and truncated octahedron are pushed through each of their faces without turning, and every copy sits exactly against the next."
+      },
+      "computed": {
+        "solved": "The page uses closed formulas, without time steps. It knows the corners of every solid, finds faces and angles from them and sets the pieces round the edge one after the other. All edges are equally long.",
+        "surface": "This is how much surface a solid has once it is brought to volume 1. The cube has 6, the truncated octahedron 5.315.",
+        "foams": "The values of the two foams with curved walls come from the literature; the page does not work them out. The icosahedron would even do with 5.148, but it does not fill space.",
+        "left_out": "Left out are mixtures of other solids, and blocks that must be turned or mirrored to fill space. Real blocks also have rounded edges and a little play; so a crack as narrow as that of five tetrahedra is hardly noticed."
+      },
+      "sweet": {
+        "answer": "Cubes, rhombic dodecahedra and truncated octahedra leave no gap, and so do tetrahedra and octahedra together. These are not all: bricks and hexagonal columns fill space too. Tetrahedra alone cannot do it, however good it looks.",
+        "aristotle": "That is just where Aristotle was wrong. His work On the Heavens says that only two solids fill space: the pyramid and the cube. By the pyramid the regular tetrahedron is meant. In the 15th century Regiomontanus is said to have contradicted Averroes, the commentator on Aristotle; the work is lost. The densest packing of tetrahedra found so far fills 85.63% of space.",
+        "foam": "Which gapless division into cells of equal size needs the least wall? Lord Kelvin asked this in 1887, thinking of soap foam. His proposal was the truncated octahedron with slightly curved walls. The curving saves just under 0.2%.",
+        "weaire": "For more than a hundred years nobody found anything better. In 1993 Denis Weaire and Robert Phelan found, by computer, a foam of two kinds of cells with 12 and 14 faces that saves another 0.3%. Whether it can be beaten is not settled. If the walls must be flat and only shifted copies of one solid are allowed, the truncated octahedron wins, according to a preprint of 2026.",
+        "ice": "Chemistry knows the same pattern. In one form of gas hydrate, with methane for example, water molecules sit at the corners of such cells and the gas is held in the cages.",
+        "honeycomb_link": "Bees face the same question in the plane:",
+        "packing_link": "Balls always leave gaps. How few there can be:"
+      },
+      "walls": {
+        "axis": "Surface of a cell of volume 1",
+        "cube": "Cube",
+        "rhombic": "Rhombic dodecahedron",
+        "truncated": "Truncated octahedron",
+        "kelvin": "Kelvin’s foam, curved",
+        "weaire": "Weaire and Phelan’s foam",
+        "ball": "Ball (leaves gaps)",
+        "caption": "Further left means less wall. The axis does not begin at zero. For Weaire and Phelan’s foam it is the mean of its cells."
+      },
+      "symbols": {
+        "theta": "angle inside the solid between two faces at an edge",
+        "normals": "arrows of length 1, at right angles to the two faces, pointing outwards",
+        "n": "number of pieces round the edge",
+        "delta": "angle that stays open",
+        "thetaT": "angle of the tetrahedron",
+        "thetaO": "angle of the octahedron",
+        "theta66": "angle between two hexagons",
+        "theta46": "angle between a square and a hexagon",
+        "s": "surface at volume 1",
+        "A": "surface of the solid",
+        "V": "volume of the solid"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacefill": {
+          "tetrahedra": {
+            "title": "Five tetrahedra",
+            "setting": "Five tetrahedra round an edge.",
+            "reads": "The open angle as a share of the full turn.",
+            "why": "Checks the crack against a mathematician’s figure: 0.020433 of the turn."
+          },
+          "dodecahedra": {
+            "title": "Three dodecahedra",
+            "setting": "Three dodecahedra round an edge.",
+            "reads": "The angle of the dodecahedron, and what three of them leave open.",
+            "why": "Checks the gap of the dodecahedra: 10.305°.",
+            "step": "The source gives the angle at the edge. Three of them are taken from 360°."
+          },
+          "mixed": {
+            "title": "Tetrahedra and octahedra",
+            "setting": "Two of each, in turn, round an edge.",
+            "reads": "The sum of the four angles.",
+            "why": "Checks that the round closes: 360°.",
+            "step": "The sources give both angles and say that the two solids together fill space. Two of each stand at the edge, and their angles are added."
+          },
+          "truncated": {
+            "title": "Three truncated octahedra",
+            "setting": "Three truncated octahedra round an edge.",
+            "reads": "The sum of the three angles.",
+            "why": "Checks that the round closes: 360°.",
+            "step": "At every edge two hexagons and one square lie between the three pieces. So one piece lies between two hexagons, and two lie between a hexagon and a square."
+          },
+          "rhombic": {
+            "title": "Wall of the rhombic dodecahedron",
+            "setting": "A rhombic dodecahedron, built in all round.",
+            "reads": "Surface at volume 1.",
+            "why": "Checks area and volume against the literature: 5.345."
+          },
+          "least": {
+            "title": "Wall of the truncated octahedron",
+            "setting": "A truncated octahedron, built in all round.",
+            "reads": "Surface at volume 1.",
+            "why": "Checks area and volume against the theorem in the preprint: 5.315."
+          }
+        }
+      },
+      "symbols": {
+        "spacefill_delta": "angle that stays open",
+        "spacefill_theta": "angle of the solid at the edge",
+        "spacefill_sum": "sum of the angles round the edge",
+        "spacefill_s": "surface at volume 1",
+        "spacefill_A": "surface of the solid",
+        "spacefill_V": "volume of the solid"
+      }
+    }
+  }
+}

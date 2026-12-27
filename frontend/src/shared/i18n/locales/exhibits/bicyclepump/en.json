@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "bicyclepump": {
+      "at": {
+        "pump": "A bicycle pump stands beside a tyre. Pump hard, and after a while you feel the pump getting warm.",
+        "play": "Here the pump is cut open. The same stroke runs over and over, into a tyre at the pressure you choose: quick or very slow."
+      },
+      "view_pump": "A bicycle pump cut open, joined to a tyre by a hose",
+      "view_force": "The hand’s force over the piston’s way, quick and very slow",
+      "view_heat": "The air’s temperature at the end of a stroke over the tyre’s pressure",
+      "play": {
+        "title": "Push the piston down",
+        "hint": "Raise the tyre’s pressure and read the air’s temperature. Then choose “very slowly”.",
+        "manner": "How you pump",
+        "quick": "quickly",
+        "slow": "very slowly",
+        "caption": "Not to scale. The stronger the orange, the hotter the air. The dots stand for the air of one stroke. The tyre’s pressure stays the same here from stroke to stroke.",
+        "bar": "Overpressure in the tyre",
+        "bar_hint": "What the gauge shows: how much higher the pressure in the tyre is than in the air outside.",
+        "tyre": "Air space of the tyre",
+        "tyre_hint": "A tyre 28 mm wide on a 622 mm rim holds about 1.3 L, one 57 mm wide about 5.4 L.",
+        "bore": "Diameter of the pump",
+        "bore_hint": "Measured inside.",
+        "stroke": "Length of the stroke",
+        "hot_tile": "Air at the end of the stroke",
+        "force_tile": "Force of the hand at the end",
+        "air_tile": "Air for one stroke",
+        "strokes_tile": "Strokes, from a flat tyre",
+        "total_tile": "Work for all these strokes",
+        "metal_tile": "Warming of 100 g of metal by it, at most",
+        "status": {
+          "quick": "Pumped quickly, the air enters the tyre at {{celsius}} °C. This stroke costs the hand {{work}}; done very slowly it would be {{other}}.",
+          "slow": "Pumped very slowly, the air stays at {{celsius}} °C. This stroke costs the hand {{work}}; done quickly it would be {{other}}."
+        }
+      },
+      "drawn": {
+        "air": "air in the pump: {{celsius}} °C",
+        "pressure": "overpressure in it: {{bar}} bar",
+        "push": "the hand pushes with {{force}} N",
+        "shut": "valve shut, air is squeezed",
+        "open": "valve open, air goes over",
+        "draws": "piston up, fresh air comes in",
+        "tyre": "tyre"
+      },
+      "chart": {
+        "way": "way of the piston (cm)",
+        "force": "force of the hand (N)",
+        "quick": "quickly: {{work}}",
+        "slow": "very slowly: {{work}}",
+        "force_caption": "The area under the line is the work of the hand. Where the line bends, the valve opens; from there on the force stays the same.",
+        "bar": "overpressure in the tyre (bar)",
+        "celsius": "air at the end of the stroke (°C)",
+        "quick_line": "quick, no heat lost",
+        "slow_line": "very slow",
+        "heat_caption": "How hot the air gets in the model, by the tyre’s pressure. The dot is what you set above."
+      },
+      "model": {
+        "intro": "The piston squeezes the air in the pump. The hand does work, and that energy is then in the air: it gets hot. The model knows two limiting cases. In the first the stroke is so quick that the air cannot give off any heat.",
+        "heat": "The air’s temperature depends only on how many times as high the pressure becomes. Temperatures and pressures are absolute. At 6 bar of overpressure the pressure is 6.9 times that outside, and 20 °C become 236 °C.",
+        "valve": "Once the pressure in the pump is as high as in the tyre, the valve opens. In the quick stroke of the start the piston has then already gone 75% of its way. On the rest it pushes the hot air into the tyre.",
+        "quick": "The hand’s work in a quick stroke: squeezing and pushing over. The air outside helps, since it presses on the piston from above; its share is taken off.",
+        "slow": "In the second limiting case the stroke is so slow that the air always stays as cool as the pump. Then it costs less work: 28.9 J instead of 38.5 J at the start’s setting. All of this work goes into the pump as heat.",
+        "between": "A real stroke lies between the two. Part of the heat goes into the tyre with the air, part stays in the metal. How large the parts are, this model does not say."
+      },
+      "computed": {
+        "intro": "Here the tyre has its whole volume from the start, only no overpressure yet. Before every stroke, the model assumes, its air has cooled to 20 °C again.",
+        "strokes": "The number of strokes. Each brings the same amount of air: a pump full at the pressure outside. The start’s setting takes 53.",
+        "total": "The work of all strokes together. The first go easily, the last are hard; the integral adds them all up. Pumped quickly, the start’s tyre costs 1225 J.",
+        "metal": "By so much 100 g of aluminium would warm if all this work stayed in it as heat. The squeezing cannot warm the pump as a whole by more. The 100 g are assumed.",
+        "left_out": "Left out are: the piston’s friction, which warms a pump too, the air left behind at the bottom of the barrel and in the hose, valves that need some pressure of their own to open, and a tyre that stretches."
+      },
+      "sweet": {
+        "answer": "Because the hand squeezes the air. Its work makes the air hot, and part of that heat goes into the metal of the pump. The piston’s friction adds to it, which is not computed here.",
+        "metal": "Why does the pump only get warm if the air reaches 236 °C in the model? One stroke of the start holds a mere 0.18 g of air. For every degree, 100 g of aluminium take up about 500 times as much heat. Were the work of the whole filling to stay in the metal, it would warm by 14 °C. At the bottom, where the air is hottest, it may be more.",
+        "alone": "The trick: how hot the air gets in a quick stroke depends on the pressure alone. The size of the pump and that of the tyre change nothing. A narrow pump is easier to push but needs more strokes, and in the model the work is the same in the end.",
+        "later": "Pumped quickly, warm air comes into the tyre. As it cools, the pressure falls. Were the air in a tyre of 6 bar still 10 °C warmer than outside, the gauge would show 0.24 bar more than after cooling.",
+        "kept": "The limit of this: had the tyre kept all the heat of the quick strokes from the start, this would be its absolute pressure right after pumping.",
+        "limit": "A tyre that shows {{bar}} bar once cooled would then first show {{kept}} bar. No real tyre gets that far: it gives off heat while it is being pumped.",
+        "piston": "How far air must be squeezed for cotton to catch fire is shown by:",
+        "tyre": "What the tyre’s pressure has to do with its patch on the road is shown by:"
+      },
+      "symbols": {
+        "T": "the absolute temperature of the air at the end of the stroke",
+        "T0": "the absolute temperature outside",
+        "p": "the absolute pressure in the tyre",
+        "p0": "the absolute pressure outside",
+        "V0": "the volume of one stroke",
+        "V": "the air space of the tyre",
+        "N": "the number of strokes",
+        "pmax": "the absolute pressure of a tyre that kept all the heat",
+        "W1": "the hand’s work in a quick stroke",
+        "W2": "the hand’s work in a very slow stroke",
+        "WN": "the hand’s work for all strokes",
+        "Wp": "the work of a stroke when the tyre is at just this pressure",
+        "pp": "the absolute pressure in the tyre while it fills",
+        "dT": "the warming of the metal",
+        "m": "the mass of the metal",
+        "c": "the specific heat capacity of aluminium"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bicyclepump_T": "the absolute temperature of the air at the end of the stroke",
+        "bicyclepump_T0": "the absolute temperature outside",
+        "bicyclepump_p": "the absolute pressure in the tyre",
+        "bicyclepump_p0": "the absolute pressure outside",
+        "bicyclepump_V0": "the volume of one stroke",
+        "bicyclepump_V": "the air space of the tyre",
+        "bicyclepump_N": "the number of strokes",
+        "bicyclepump_pmax": "the absolute pressure of a tyre that kept all the heat",
+        "bicyclepump_W": "the hand’s work in a quick stroke",
+        "bicyclepump_F": "the hand’s force at the end of the stroke",
+        "bicyclepump_d": "the diameter of the pump"
+      },
+      "cases": {
+        "bicyclepump": {
+          "sixth": {
+            "title": "Squeezed to a sixth: 600 K",
+            "setting": "A quick stroke at 11.4 bar of overpressure. That is how high the pressure rises when air is squeezed to a sixth of its volume without losing heat.",
+            "reads": "The absolute temperature of the air at the end of the stroke.",
+            "why": "Checks the heating against a worked example in a textbook, the cylinder of a car engine. The book starts from 293 K, the page from 293.15 K."
+          },
+          "strokes": {
+            "title": "A tyre as large as 100 pumps: 200 strokes",
+            "setting": "Pump 15 mm across, stroke 10 cm; the tyre holds 1.77 L, a hundred times as much. Overpressure 2.03 bar, that is 2 atm.",
+            "reads": "The number of strokes, from a flat tyre.",
+            "why": "Checks the counting of strokes. Two atmospheres of overpressure mean two more tyres full of air, so 200 pumps full."
+          },
+          "kept": {
+            "title": "A tyre that keeps all the heat: 4.65 atm",
+            "setting": "Quick strokes up to 2.03 bar of overpressure, so 3 atm absolute once cooled.",
+            "reads": "The absolute pressure right after pumping, had the tyre kept all the heat.",
+            "why": "Checks the limit for the warm tyre against the source’s example. Unrounded it is 4.656 atm."
+          },
+          "work": {
+            "title": "A stroke at 3 atm: 19.3 J",
+            "setting": "Pump 25 mm across, stroke 30 cm, overpressure 2.03 bar, pumped quickly.",
+            "reads": "The hand’s work for this stroke.",
+            "why": "Checks the work, including the share the air outside takes on.",
+            "step": "The source gives the whole work on the air: 2.29 times p₀V₀. Once p₀V₀ of it is done by the air outside, which presses on the piston. That leaves 1.29 times for the hand. p₀V₀ is 14.9 J here, which gives 19.3 J."
+          },
+          "push": {
+            "title": "The force at 2.4 bar: 118 N",
+            "setting": "Pump 25 mm across, overpressure 2.4 bar.",
+            "reads": "The hand’s force at the end of the stroke.",
+            "why": "Checks area and units on a textbook’s pump.",
+            "step": "The piston measures 4.91 cm². At 2.4 bar the air presses on every square centimetre with 24 N more than the air outside. That gives 118 N."
+          }
+        }
+      }
+    }
+  }
+}

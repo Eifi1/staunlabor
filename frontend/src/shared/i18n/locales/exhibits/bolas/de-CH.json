@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "bolas": {
+      "names": {
+        "ball": "Kugel {{number}}"
+      },
+      "view_scene": "Eine Bola von oben: drei Kugeln an Schnüren, die in einem Knoten zusammenlaufen, und ein Pfosten",
+      "view_turns": "Wie oft sich jede Schnur um den Pfosten gelegt hat, im Lauf der Zeit",
+      "view_split": "Das Tempo einer Kugel, zerlegt in ein Stück entlang der Schnur und eines quer dazu",
+      "turns": {
+        "up": "Umläufe gegen den Uhrzeigersinn",
+        "down": "Umläufe im Uhrzeigersinn",
+        "caption": "Zeit seit dem Aufprall. Jede Linie wird immer steiler: Die Umläufe folgen immer rascher aufeinander."
+      },
+      "split": {
+        "cord": "Schnur",
+        "flight": "Flug",
+        "across": "quer: bleibt",
+        "along": "entlang: fällt weg",
+        "caption": "Eine Kugel von oben in dem Moment, in dem sich ihre Schnur strafft. Die Zeichnung ist eine Skizze, nicht massstäblich."
+      },
+      "at": {
+        "bola": "Eine Bola besteht aus Kugeln an Schnüren, die in einem Knoten zusammenlaufen. In Südamerika warf man sie, um Tiere zu fangen: Sie wickelt sich um die Beine. Hier fliegt eine Bola mit drei Kugeln auf einen Pfosten zu.",
+        "guess": "Die Kugeln kreisen dabei um ihren Knoten. Der Knoten trifft genau die Mitte des Pfostens. Was machen die drei Kugeln danach?"
+      },
+      "play": {
+        "title": "Die Bola werfen",
+        "hint": "Raten Sie zuerst, wohin die drei Kugeln gehen, und starten Sie dann. In Echtzeit ist nach zwei Sekunden alles vorbei, darum beginnt die Seite in Zeitlupe.",
+        "spin": "Umdrehungen im Flug",
+        "spin_hint": "So oft pro Sekunde drehen sich die Kugeln um den Knoten, von oben gesehen gegen den Uhrzeigersinn. Der Startwert ist angenommen.",
+        "speed": "Tempo der Bola",
+        "speed_hint": "So schnell fliegt der Knoten auf den Pfosten zu. Der Startwert ist angenommen.",
+        "angle": "Winkel der ersten Schnur",
+        "angle_hint": "Der Winkel zwischen Schnur 1 und der Flugrichtung beim Aufprall. Nach 120° stehen die drei Schnüre wieder gleich.",
+        "cord": "Länge einer Schnur",
+        "cord_hint": "Vom Pfosten bis zur Kugel. 1.2 m ist die Hälfte der acht Fuss, die Darwin für die einfachere Bola mit zwei Kugeln angibt.",
+        "post": "Durchmesser des Pfostens",
+        "post_hint": "Ein dicker Pfosten braucht weniger Umläufe, bis die Schnur aufgewickelt ist.",
+        "caption": "Von oben gesehen, ohne Schwerkraft. Die farbigen Linien sind die Wege der Kugeln seit dem Aufprall. Kugeln und dünne Pfosten sind grösser gezeichnet, als sie sind.",
+        "ball_tile": "Tempo quer zur Schnur, Kugel {{number}}",
+        "turns_tile": "Umläufe, bis eine Kugel anliegt",
+        "quicker_tile": "Umläufe pro Sekunde, Ende gegen Anfang",
+        "half_tile": "Zeit für die erste Hälfte der Umläufe",
+        "kept_tile": "Energie, die nach dem Straffen bleibt",
+        "status": {
+          "guess": "Die Bola fliegt nach rechts auf den Pfosten zu. Was machen die Kugeln nach dem Aufprall?",
+          "flying": "Die Bola fliegt und dreht sich.",
+          "winding": "Der Knoten steht still. Die Kugeln fliegen weiter.",
+          "ways": "Kugeln gegen den Uhrzeigersinn: {{left}}, im Uhrzeigersinn: {{right}}.",
+          "turns": "Jede Kugel, die anliegt, ist {{turns}}-mal um den Pfosten gelaufen.",
+          "under_way": "Nach {{seconds}} s noch unterwegs: {{balls}}.",
+          "strikes": "Geradeaus in den Pfosten geflogen: {{balls}}.",
+          "hangs": "Ohne Schwung quer zur Schnur, also stehen geblieben: {{balls}}.",
+          "sags": "So langsam, dass die Schnur anfangs schwächer zieht als das Gewicht der Kugel: {{balls}}. In Wirklichkeit würde sie absinken."
+        },
+        "kept_note": "nicht jede Schnur strafft sich"
+      },
+      "sweet": {
+        "answer": "Der Pfosten hält nur den Knoten auf, nicht die Kugeln. Sie fliegen weiter, und weil die Schnur sie festhält, bleibt ihnen nur der Weg um den Pfosten herum.",
+        "cross": "Bei den Startwerten laufen zwei Kugeln links herum und eine rechts herum. Darum kreuzen sich die Schnüre und halten einander fest. Dieses Kreuzen und Festhalten beschrieb schon Darwin, der den Gauchos zusah; dass die Kugeln verschieden herum laufen, folgt aus diesem Modell. Drehen sich die Kugeln im Flug schneller, als die Bola fliegt, gehen alle drei gleich herum.",
+        "faster": "Schneller wird dabei keine Kugel. Die Schnur wird nur kürzer und jeder Umlauf mit ihr. Eine Kugel, die am Anfang 1.5-mal pro Sekunde herumkommt, schafft am Schluss 26 Umläufe pro Sekunde, bei gleichem Tempo. Die erste Hälfte der Umläufe braucht darum 72 % der Zeit."
+      },
+      "model": {
+        "intro": "In diesem Modell geschieht zweierlei: Zuerst strafft sich jede Schnur mit einem Ruck, dann wickelt sie sich auf.",
+        "strike": "Zuerst der Ruck. Eine Schnur kann nur in ihrer eigenen Richtung ziehen. Sie nimmt der Kugel das Tempo entlang der Schnur und lässt ihr das Tempo quer dazu. Dieses setzt sich aus der Drehung und dem Flug zusammen.",
+        "across": "Das bleibt einer Kugel. Ist es positiv, läuft sie gegen den Uhrzeigersinn, ist es negativ, im Uhrzeigersinn. Die drei Winkel liegen 120° auseinander.",
+        "numbers": "Mit den Startwerten bleiben der ersten Kugel 6.9 m/s im Uhrzeigersinn, der zweiten 11.4 m/s und der dritten 18.1 m/s gegen den Uhrzeigersinn.",
+        "energy": "So viel Energie bleibt den drei Kugeln zusammen, gleich, wie die Schnüre beim Aufprall stehen, solange keine Kugel geradeaus in den Pfosten fliegt. Die Energie der Drehung bleibt ganz, die des Flugs zur Hälfte. Mit den Startwerten sind es 60 %.",
+        "winding": "Nun das Aufwickeln. Die Schnur läuft vom Rand des Pfostens gerade zur Kugel, und die Kugel fliegt immer quer zu ihr. Darum bremst die Schnur sie nicht und treibt sie nicht an.",
+        "rate": "So oft pro Sekunde kommt die Kugel herum. Das Tempo bleibt, die freie Schnur schrumpft, also steigt die Zahl. Mit den Startwerten ist sie am Schluss gut 17-mal so gross wie am Anfang.",
+        "turns": "So oft läuft jede Kugel herum, bis sie am Pfosten anliegt. Das Tempo kommt darin nicht vor: Mit den Startwerten sind es für alle drei 3.6 Umläufe. Die schnellste liegt nach 0.79 s an, die langsamste nach 2.07 s.",
+        "real": "Eine echte Bola ist unordentlicher. Selten trifft genau der Knoten, eine nachgiebige Schnur wirft die Kugel etwas zurück, und Kugeln und Schnüre stossen aneinander. Die Schwerkraft stört hier weniger: Mit den Startwerten zieht jede Schnur von Anfang an mit mehr als dem vierfachen Gewicht ihrer Kugel. Unter 3.4 m/s wäre es weniger als das einfache.",
+        "tetherball_link": "Warum eine Schnur, die sich aufwickelt, den Ball nicht schneller macht, eine eingezogene aber schon:",
+        "capstan_link": "Warum eine umgewickelte Schnur kaum mehr rutscht:"
+      },
+      "computed": {
+        "slack": "Fliegt eine Kugel beim Aufprall auf den Pfosten zu, wird ihre Schnur zuerst schlaff. Sie fliegt geradeaus weiter, bis die Schnur auf der anderen Seite wieder straff ist. Der Ruck nimmt ihr dann gleich viel Tempo, wie er es sofort getan hätte. Führt die gerade Bahn in den Pfosten, endet die Rechnung dort.",
+        "slack_time": "So lange bleibt die Schnur schlaff. Bei der zweiten Kugel sind es mit den Startwerten 0.10 s.",
+        "cord": "Je kürzer die freie Schnur, desto schneller schwindet sie. Die Lösung ist eine fertige Formel, ohne Zeitschritte.",
+        "sources": "Messungen an einer fliegenden Bola haben wir nicht gefunden. Die Beispiele prüfen darum die Schritte des Modells, nicht eine echte Bola. Die Seite rechnet höchstens 4 s nach dem Aufprall.",
+        "left_out": "Weggelassen sind: Schwerkraft und Luft, die Masse, Dicke und Dehnung der Schnüre, ein Aufprall neben dem Knoten, ein Knoten, der rutscht, und Stösse zwischen Kugeln und Schnüren. Alle Kugeln sind gleich schwer und haben 3.5 cm Radius, was angenommen ist."
+      },
+      "symbols": {
+        "vq": "Tempo der Kugel quer zur Schnur",
+        "omega": "Winkelgeschwindigkeit im Flug, 2π mal die Umdrehungen pro Sekunde",
+        "l": "Länge der Schnur vom Pfosten bis zur Kugel",
+        "V": "Tempo der Bola",
+        "phi": "Winkel zwischen Schnur und Flugrichtung beim Aufprall",
+        "E": "Energie der drei Kugeln vor dem Aufprall",
+        "E1": "Energie der drei Kugeln, wenn alle Schnüre straff sind",
+        "n": "Umläufe pro Sekunde",
+        "s": "freie Länge der Schnur",
+        "N": "Umläufe, bis die Kugel anliegt",
+        "s1": "freie Schnur, wenn die Kugel anliegt",
+        "a": "Radius des Pfostens",
+        "b": "Radius einer Kugel",
+        "t1": "Zeit, in der die Schnur schlaff ist",
+        "vl": "Tempo der Kugel entlang der Schnur",
+        "t": "Zeit, seit die Schnur sich aufwickelt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bolas": {
+          "across": {
+            "title": "Quer zur Schnur bleiben 14.489 m/s",
+            "setting": "Die Bola der Seite, aber ohne Drehung geworfen. Schnur 1 steht beim Aufprall 75° zur Flugrichtung.",
+            "reads": "Strafft sich eine Schnur, verschwindet das Tempo in ihrer Richtung. Was bleibt, ist das Stück quer dazu.",
+            "why": "Prüft das Tempo der ersten Kugel nach dem Ruck. Von Hand: 15 · sin 75° = 14.489 m/s."
+          },
+          "half": {
+            "title": "Vom Flug bleibt die halbe Energie",
+            "setting": "Die Bola der Seite, aber ohne Drehung geworfen.",
+            "reads": "Von jeder Kugel bleibt nur das Tempo quer zur Schnur. Seine Energie wächst mit dem Quadrat des Sinus.",
+            "why": "Prüft die Energie, die nach dem Straffen bleibt. Von Hand: (0.933 + 0.067 + 0.5)/3 = 0.5.",
+            "step": "Die Quelle sagt nur, dass das Tempo entlang der Schnur verschwindet. Ohne Drehung sind alle Kugeln vorher gleich schnell, also ist der Anteil der Mittelwert der drei Quadrate."
+          },
+          "slack": {
+            "title": "So lange ist die Schnur schlaff: 0.102 s",
+            "setting": "Der Start der Seite, die zweite Kugel.",
+            "reads": "Mit schlaffer Schnur zieht nichts an der Kugel, sie fliegt geradeaus. Straff ist die Schnur wieder, wenn die Kugel gleich weit weg ist wie am Anfang.",
+            "why": "Prüft, wann die zweite Kugel aufzuwickeln beginnt. Von Hand: Ort und Geschwindigkeit als Vektoren in die Formel eingesetzt.",
+            "step": "Die Quellen sagen, dass eine Kraft zur Mitte hin den Drehimpuls nicht ändert und was der Ruck wegnimmt. Die Zeit folgt aus der geraden Bahn quer durch den Kreis."
+          },
+          "kept_speed": {
+            "title": "Beim Aufwickeln bleibt das Tempo: 18.146 m/s",
+            "setting": "Der Start der Seite, die dritte Kugel, eine Tausendstelsekunde bevor sie anliegt.",
+            "reads": "Der Pfosten leistet an der Schnur keine Arbeit und die Schnur keine an der Kugel. Am Schluss ist sie so schnell wie am Anfang.",
+            "why": "Prüft das Tempo aus zwei Orten, die die Seite kurz nacheinander zeichnet. Von Hand: 2π · 1.2 + 15 · sin 45° = 18.146 m/s."
+          },
+          "turns": {
+            "title": "Jede Schnur läuft 3.601-mal herum",
+            "setting": "Der Start der Seite.",
+            "reads": "Eine Schnur, die sich aufwickelt, wird um genau den Bogen kürzer, auf dem sie danach liegt.",
+            "why": "Prüft die Umläufe, bis eine Kugel anliegt. Von Hand: Dann sind noch 6.9 cm Schnur frei. Die übrigen 1.131 m durch den Umfang von 0.314 m sind 3.601."
+          },
+          "winding_time": {
+            "title": "So lange dauert das Aufwickeln: 0.791 s",
+            "setting": "Der Start der Seite, die dritte Kugel.",
+            "reads": "Die Länge der Kreisevolvente, geteilt durch das Tempo der Kugel.",
+            "why": "Prüft die Dauer des Aufwickelns. Von Hand: 0.025 · (24² − 1.375²) = 14.353 m, bei 18.146 m/s also 0.791 s.",
+            "step": "Die Quelle nennt nur die Länge der Kurve. Das Stück bis zum Anliegen ist der Unterschied zweier solcher Längen. Weil das Tempo bleibt, gibt Länge durch Tempo die Zeit."
+          }
+        }
+      },
+      "symbols": {
+        "bolas_vq": "Tempo quer zur Schnur",
+        "bolas_V": "Tempo der Bola",
+        "bolas_phi": "Winkel zwischen Schnur und Flugrichtung",
+        "bolas_E": "Energie vor dem Aufprall",
+        "bolas_E1": "Energie, wenn alle Schnüre straff sind",
+        "bolas_phis": "Winkel der drei Schnüre",
+        "bolas_p": "Ort der Kugel beim Aufprall, vom Knoten aus",
+        "bolas_u": "Geschwindigkeit der Kugel beim Aufprall",
+        "bolas_t_slack": "Zeit mit schlaffer Schnur",
+        "bolas_vend": "Tempo der Kugel am Schluss",
+        "bolas_omega": "Winkelgeschwindigkeit im Flug",
+        "bolas_l": "Länge der Schnur",
+        "bolas_N": "Umläufe",
+        "bolas_s1": "freie Schnur, wenn die Kugel anliegt",
+        "bolas_a": "Radius des Pfostens",
+        "bolas_b": "Radius der Kugel",
+        "bolas_t_wind": "Dauer des Aufwickelns",
+        "bolas_w": "freie Schnur geteilt durch den Radius des Pfostens, am Anfang und am Schluss"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "welding": {
+      "at": {
+        "arc": "Two steel plates lie close together. An electric arc burns between a wire and the steel: current flows through the air and heats so strongly that the steel beneath it melts.",
+        "joint": "The arc travels along the joint. Under it both edges turn into one shared pool of melt, and behind it the pool sets into a single piece.",
+        "you": "Choose the pace, the current and the thickness of the plates, and weld. Does the pool reach the underside without falling out?"
+      },
+      "view_scene": "At the top the two plates from above, with the arc on the joint and the seam behind it; below, the cut across the seam",
+      "view_current": "Between which two paces the seam works at which current, and where your setting lies",
+      "view_plate": "Between which two paces the seam works for which thickness of plate: the band gets ever narrower as the plate gets thicker",
+      "scene": {
+        "above": "From above",
+        "across": "Cut across the seam",
+        "bears": "The skin holds up to {{mm}} mm"
+      },
+      "chart": {
+        "axis_pace": "Pace in mm/s",
+        "axis_current_a": "Current in amperes",
+        "axis_plate_mm": "Thickness of the plates in mm",
+        "shallow": "does not go through",
+        "falls": "falls out",
+        "current_caption": "In the coloured band the seam works: above the solid line the pool does not reach the underside, below the dashed one it falls out. The dot is your setting. Each mark for the pace is a multiple of the one before.",
+        "plate_caption": "The same band at 200 A for plates of different thickness. At 2 mm it is broad, at 8 mm hardly more than a line."
+      },
+      "play": {
+        "title": "Is your pace right?",
+        "hint": "First weld with the settings as they are. Then try 10 and 3 mm/s. Last of all, take plates of 8 mm and look for the pace.",
+        "weld": "Weld",
+        "caption": "What glows brightly is liquid. The seam is mid-grey; beside it, a little darker than the plate, is the steel that got above 727 °C. Where a piece is missing, it has fallen out. The arc runs three times as fast here as in reality.",
+        "speed": "Pace",
+        "speed_hint": "This is how far the arc gets in one second.",
+        "current": "Current",
+        "current_hint": "The voltage stays at 24 V. More current means more heat.",
+        "plate": "Thickness of the plates",
+        "plate_hint": "Both plates are equally thick and touch without a gap.",
+        "depth": "Melted down to",
+        "energy": "Heat per millimetre of seam",
+        "energy_note": "what reaches the steel",
+        "top": "Width at the top",
+        "root": "Width at the underside",
+        "least": "Slowest pace",
+        "least_note": "below it the pool falls out",
+        "most": "Fastest pace",
+        "most_note": "above it, it does not go through",
+        "status": {
+          "off": "The arc is not burning yet. There is a joint between the plates.",
+          "runs": "The arc is travelling along the joint.",
+          "shallow": "Too fast for this current: only {{depth}} of {{plate}} mm have melted. Below that the joint is still open.",
+          "good": "Welded right through: at the underside the pool is {{root}} mm wide, and its skin holds up to {{bears}} mm.",
+          "falls": "Too slow for this current: at the underside the pool is {{root}} mm wide, and the skin holds only {{bears}} mm. The liquid steel falls out."
+        }
+      },
+      "model": {
+        "answer": "The current itself joins nothing. It only makes heat, but so much in so small a space that the edges of both plates melt. The melt runs together and sets. After that there is no joint any more, just one single piece of steel.",
+        "heat_intro": "How much melts depends on the current, and on how long the arc stays over one spot.",
+        "heat": "This is the heat each millimetre of seam gets: the power of the arc divided by its pace. For welding under a shielding gas with a wire that melts one reckons with 80 % of the power; the rest goes to the surroundings.",
+        "heat_numbers": "At 200 A and 24 V, 3840 W reach the steel, so at 5.5 mm/s each millimetre gets 0.70 kJ. But equal heat does not mean equal depth. At 100 A the seam goes through 5 mm of steel only at 2.4 mm/s or slower and needs 0.80 kJ per millimetre. At 200 A it does so at 6.1 mm/s and needs only 0.63 kJ: there is less time for heat to flow away sideways.",
+        "skin_intro": "Once the pool reaches the underside, there is no solid steel left beneath it. The melt hangs only from its surface, which behaves like a stretched skin.",
+        "skin": "This is the greatest width the liquid strip may have at the underside. The skin pulls upwards at its two edges, the weight of the steel pulls down. Plates twice as thick allow only half the width.",
+        "skin_numbers": "With 5 mm of steel that is 5.1 mm, with 2 mm it is 12.8 mm. This reckons with mill scale, the layer of oxide on the sheet. It weakens the skin: clean iron would hold more than twice as much.",
+        "altered": "The steel beside the seam gets hot too, without melting. Above 727 °C its inner structure changes. With the settings at the start this strip is 3.0 mm wide on each side at the top.",
+        "link_steel": "What fast cooling does to glowing steel:",
+        "link_solder": "Joining without melting the parts themselves:"
+      },
+      "symbols": {
+        "Q": "heat per millimetre of seam",
+        "q": "power that reaches the steel",
+        "v": "pace of the arc",
+        "eta": "share that reaches the steel, 0.8 here",
+        "U": "voltage, 24 V here",
+        "I": "current",
+        "w": "greatest width that still holds at the underside",
+        "gamma": "pull of the skin, 0.88 here",
+        "rho": "density of the liquid steel, 7030",
+        "g": "acceleration of gravity, 9.81",
+        "d": "thickness of the plates",
+        "T": "temperature at a place",
+        "T0": "temperature of the cold plate, 23",
+        "k": "thermal conductivity of the steel, 44",
+        "R": "distance from the arc",
+        "xi": "distance ahead of the arc; negative behind it",
+        "a": "thermal diffusivity of the steel, 0.0000062"
+      },
+      "computed": {
+        "source": "Here the arc is a point that has been travelling at the same pace for a long time. For this case Daniel Rosenthal found a formula.",
+        "rosenthal": "This is how hot it is around the arc in a very thick plate. Ahead of it the temperature drops steeply, behind it trails a long tail.",
+        "mirror": "A thin plate has an underside, through which no heat escapes here. That is reckoned with mirrored arcs above and below the plate, whose heat is added up. Whatever reaches 1503 °C at some moment has melted.",
+        "steel": "The two numbers for the steel come from experiments: Phillip Fuerschbach and Richard Eisler fitted Rosenthal’s formula to measured seams in the steel HY-80.",
+        "measured": "In 1962 Harold Gurev measured seams on a steel plate of 25.4 mm. At 300 A and 6.35 mm/s the steel had melted 5.3 mm deep; in the model it is 4.2 mm. Between 4.2 and 14 mm/s his seams were 13 to 47 % deeper than in the model, and a good one and a half times to almost twice as wide. Slower still, it is the other way round: at 1.27 mm/s it stayed at 5.3 mm, according to Gurev because the liquid metal under the arc shields the steel beneath. The model knows nothing of that and melts right through 12 mm there.",
+        "left_out": "Left out are the wire that melts into the seam, a gap between the plates, the flow in the pool and the pressure of the arc. That pressure helps the pool to fall out. The width the skin holds is therefore an upper limit, and the band of good paces is a rough estimate, not a welding instruction."
+      },
+      "sweet": {
+        "trick": "There is not one right pace but a band of them, and how broad it is depends on the thickness. At 200 A, 2 mm work in the model from 6.8 to 42 mm/s, a factor of more than six. At 5 mm it is only 4.8 to 6.1 mm/s. At 8 mm the two limits are a mere 4 % apart.",
+        "why": "Two things come together. The pool in a thick plate is heavier, so it may be less wide at the underside. And there it widens very quickly: as soon as it touches the underside, the heat cannot go any further and piles up. In 8 mm of steel, going just a little slower is then enough.",
+        "passes": "It was similar with a laser alone: Jared Blecher and his colleagues welded right through plates of 4.8 mm without a loss, while at 9.5 mm steel came out at the bottom. The thick plate, though, also took more power and a slower pace, and the pool was heavier. That is why thick parts are often not welded in one go. Their edges are bevelled to form a V-shaped groove, which is filled layer by layer."
+      }
+    },
+    "checks": {
+      "cases": {
+        "welding": {
+          "heat": {
+            "title": "Heat per millimetre: 0.70 kJ",
+            "setting": "200 A, 24 V, 5.5 mm/s, which is 330 mm a minute.",
+            "reads": "The formula for the heat input as Wikipedia gives it after the welding institute TWI, with an efficiency of 0.8.",
+            "why": "Checks the power, the efficiency and the conversion of the pace."
+          },
+          "thick": {
+            "title": "Thick plate: 3.4 mm deep",
+            "setting": "12 mm of steel, 300 A, 10 mm/s.",
+            "reads": "Rosenthal’s formula for a very thick plate, solved by hand for the edge of the pool. We look for the greatest distance from the arc’s path.",
+            "why": "Checks how the model finds the edge of the pool. The underside, 12 mm down, hardly matters at this pace."
+          },
+          "measured": {
+            "title": "Measured in 1962: 5.3 mm deep",
+            "setting": "12 mm of steel, 300 A, 24 V, 6.35 mm/s, which is 15 inches a minute.",
+            "reads": "Gurev’s weld A-8, on a plate 25.4 mm thick, had melted 0.207 inches deep.",
+            "why": "Checks the model against a real seam. The model gets 4.2 mm; in reality the pool flows and the arc presses into it. That is why 25 % is allowed."
+          },
+          "thin": {
+            "title": "Thin sheet: 8.7 mm wide",
+            "setting": "2 mm of steel, 200 A, 10 mm/s.",
+            "reads": "Rosenthal’s second formula, for thin sheet that is equally hot at the top and at the underside. Instead of a point, a line right through the sheet does the heating.",
+            "why": "Checks the mirrored arcs: together they must act almost like a line. At the top the pool is a little wider; 1 % is allowed."
+          },
+          "skin": {
+            "title": "What the skin holds: 5.1 mm",
+            "setting": "5 mm of steel, 200 A, 4.5 mm/s.",
+            "reads": "According to Nunes and Coan, surface tension holds the pool at the underside. Blecher and his colleagues take 0.88 N/m for sheet with mill scale.",
+            "why": "Checks the limit between holding and falling out.",
+            "step": "On one metre of seam the skin pulls upwards at both edges with at most 2 · 0.88 N together. A strip 1 mm wide weighs 7030 · 9.81 · 0.005 · 0.001 N there, that is 0.345 N. So the 1.76 N hold 5.1 mm."
+          },
+          "pace": {
+            "title": "Fastest pace: 6.1 mm/s",
+            "setting": "5 mm of steel, 200 A. We look for the pace at which the underside only just melts; 6 mm/s is set.",
+            "reads": "Nunes and Coan replace the plate by a row of arcs spaced at twice its thickness.",
+            "why": "Checks the same heat by a second route.",
+            "step": "A row of points at a fixed distance can also be written as a mean value and waves across the thickness. The mean value is Rosenthal’s formula for thin sheet; each wave dies away with a K₀ of its own. Twelve waves are enough. Then we look for the pace at which the underside gets to 1503 °C at most."
+          }
+        }
+      },
+      "symbols": {
+        "welding_Q": "heat per millimetre of seam",
+        "welding_U": "voltage",
+        "welding_I": "current",
+        "welding_S": "pace in millimetres per minute",
+        "welding_eta": "efficiency, 0.8",
+        "welding_r": "depth of the melted strip",
+        "welding_TS": "melting temperature, 1503",
+        "welding_T0": "temperature of the cold plate, 23",
+        "welding_q": "power that reaches the steel",
+        "welding_k": "thermal conductivity, 44",
+        "welding_a": "thermal diffusivity, 0.0000062",
+        "welding_v": "pace of the arc",
+        "welding_R": "distance from the arc",
+        "welding_xi": "distance ahead of the arc",
+        "welding_t": "measured depth",
+        "welding_b": "width of the melted strip",
+        "welding_K0": "Bessel function, falling off with distance",
+        "welding_d": "thickness of the plates",
+        "welding_w": "greatest width that holds at the underside",
+        "welding_gamma": "pull of the skin, 0.88",
+        "welding_rho": "density of the liquid steel, 7030",
+        "welding_g": "acceleration of gravity, 9.81",
+        "welding_v_most": "the pace we look for",
+        "welding_c": "how fast the mean value and the waves die away",
+        "welding_n": "number of the wave"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "magicmug": {
+      "at": {
+        "mug": "Una taza oscura con un recubrimiento que responde al calor. Si se echa té caliente, lo oscuro desaparece y aparece un dibujo. Al lado, una lupa muestra las diminutas cápsulas de que está hecho el recubrimiento.",
+        "play": "Eche té y espere hasta que se enfríe. Tome después como recubrimiento la tinta de un bolígrafo borrable. ¿Vuelve también ahí el color?"
+      },
+      "view_mug": "Una taza con una bebida; a través de su recubrimiento oscuro se ve, según el calor, un dibujo, y al lado, bajo una lupa, cuarenta cápsulas con color o sin él",
+      "view_loop": "La parte con color según la temperatura: una línea al calentarse, otra más a la izquierda al enfriarse, y el camino de la taza",
+      "view_memory": "Tres recubrimientos, cada uno con una franja para el calentamiento y otra para el enfriamiento, que muestran a qué temperatura tienen color; una línea marca la temperatura ambiente",
+      "drawn": {
+        "seconds": "a los {{value}} s",
+        "minutes": "a los {{value}} min",
+        "hours": "a las {{hours}} h {{minutes}} min",
+        "coloured": "{{value}} % con color",
+        "wall": "taza: {{value}} °C",
+        "drink": "bebida: {{value}} °C"
+      },
+      "chart": {
+        "share": "con color, %",
+        "temperature": "temperatura del recubrimiento, °C",
+        "warming": "al calentarse",
+        "cooling": "al enfriarse",
+        "room": "sala {{value}} °C",
+        "loop_caption": "El punto es la taza en este momento; la banda ancha, su camino hasta aquí. La línea de puntos marca la temperatura ambiente.",
+        "memory_caption": "Cuanto más alta la franja, más parte tiene color. En la sala, la tinta borrable tiene color en un {{cold}} % si viene del frío y en un {{hot}} % si ha estado caliente."
+      },
+      "play": {
+        "title": "Eche té en la taza",
+        "hint": "Al principio el reloj va como en la realidad, luego cada vez más rápido, hasta que pasan cuatro horas. En cuanto cambie algo, vuelve a empezar.",
+        "caption": "Cuarenta cápsulas representan a todas: los círculos llenos tienen color, los vacíos no. La taza y el dibujo son un esbozo. Por encima de la bebida el modelo no calcula; ahí el recubrimiento queda como estaba al principio.",
+        "coating": "El recubrimiento es",
+        "mixture": "Mezcla medida",
+        "capsules": "Mezcla para el frío",
+        "pen": "Tinta borrable",
+        "before": "Antes la taza estaba",
+        "cold": "en el congelador",
+        "hot": "muy caliente",
+        "drink": "Temperatura de la bebida",
+        "drink_hint": "250 g, al echarla. Por debajo de la temperatura ambiente es una bebida fría.",
+        "room": "Temperatura de la sala",
+        "room_hint": "Así de caliente está también la taza antes de echar nada.",
+        "warmest_tile": "Taza, máximo",
+        "coldest_tile": "Taza, mínimo",
+        "clear_tile": "Último color desaparecido tras",
+        "back_tile": "El color empieza a volver tras",
+        "never": "aquí no ocurre",
+        "final_tile": "Con color cuando todo vuelve a la temperatura de la sala",
+        "width_tile": "Distancia entre desaparecer y volver",
+        "status": {
+          "start": "Recién echada la bebida: el {{share}} % de las cápsulas tiene color.",
+          "same": "La bebida y la sala están igual de calientes. Sigue teniendo color el {{share}} % de las cápsulas.",
+          "iced": "La bebida está más fría que la sala. En este momento tiene color el {{share}} % de las cápsulas.",
+          "dark": "Todas las cápsulas tienen color. Del dibujo no se ve nada.",
+          "fading": "Las cápsulas pierden el color una tras otra: el {{share}} % aún lo tiene.",
+          "clear": "Ninguna cápsula tiene color. El dibujo se ve entero.",
+          "kept": "La taza ya está solo a {{wall}} °C y, aun así, el dibujo se ve entero. Si viniera del frío, ahora estaría toda oscura.",
+          "returning": "Las cápsulas recuperan el color una tras otra: el {{share}} % tiene color.",
+          "holds": "El {{share}} % de las cápsulas tiene color, y de momento eso no cambia."
+        }
+      },
+      "model": {
+        "three": "¿Cómo puede desaparecer un color? En el recubrimiento hay tres sustancias juntas: un colorante, un ácido débil y un disolvente parecido a la cera. El colorante solo tiene color mientras está unido al ácido.",
+        "melting": "Mientras el disolvente es sólido, deja juntos a los dos. Cuando se funde, atrae el ácido hacia sí. En la molécula del colorante se cierra un anillo y pierde el color. No se gasta nada: cuando el disolvente vuelve a solidificarse, vuelve también el color.",
+        "to_glasses": "Aquí la luz da color y el calor lo quita:",
+        "warming": "En el modelo cada cápsula se funde a su propia temperatura. Al calentarse, esta parte aún tiene color. En la mezcla medida el color empieza a perderse a 22 °C, y a 38 °C ha desaparecido el último resto. En realidad, pues, ya palidece cuando aún es sólida; solo el final coincide con la fusión. En el modelo, las distintas cápsulas representan este paso gradual.",
+        "cooling": "Al enfriarse vale otra línea. En la mezcla medida el color vuelve a partir de 36 °C y está completo a 20 °C. Tiene que ver con la solidificación: esta mezcla se funde a 37,7 °C, pero no empieza a solidificarse de nuevo hasta los 34,5 °C, con más fuerza a 33,4 °C. El primer color apareció ya poco antes.",
+        "to_heatpack": "Otra cosa que sigue líquida muy por debajo de su punto de fusión:",
+        "receipt": "En algunos recibos de caja ocurre al revés: allí la fusión trae el color. La impresora calienta un punto, el colorante y el ácido se encuentran en lo fundido y, si se solidifica con bastante rapidez, el punto queda oscuro."
+      },
+      "computed": {
+        "heat": "En el modelo, la bebida y la pared de la taza tienen cada una una sola temperatura. La bebida calienta la pared y la pared cede calor a la sala. Con té a 90 °C y una sala a 20 °C, la pared llega a su máximo a los 96 s, con 70,6 °C.",
+        "to_coffee": "Cómo se enfría una taza de café:",
+        "held": "Entre las dos líneas cada cápsula queda como estaba. Por eso sigue valiendo la parte anterior hasta que choca con una de las líneas.",
+        "straight": "Las cuatro temperaturas están medidas; entre ellas el modelo traza líneas rectas. Las curvas reales se doblan: en la mezcla medida el color cambia más deprisa entre unos 30 y 35 °C, unos grados por debajo del punto de fusión. Ahí el disolvente, aún sólido, probablemente cambia su estructura interna. Tampoco en otros casos van siempre tan unidos el color y la fusión: otra mezcla recuperó el color cuando aún era líquida.",
+        "assumed": "Se suponen 250 g de bebida, una pared de 300 g de porcelana y 0,5 W/K hacia la sala. Por dentro la bebida toca 0,025 m² con 500 W/(m²·K), el extremo inferior de lo que Wikipedia da para el agua. No sabemos qué lleva una taza comprada; la mezcla medida ocupa su lugar. Para la tinta borrable se supone que empieza a perder color a 50 °C.",
+        "left_out": "Se deja fuera el tiempo que el calor tarda en atravesar la pared. En el modelo el dibujo está entero a los 8 s; en un vídeo de Wikipedia pasan unos 20 s hasta que la mayor parte de la taza está clara. También se dejan fuera la evaporación, que al principio enfría más deprisa el té caliente, y que la luz ultravioleta daña el colorante con el tiempo."
+      },
+      "sweet": {
+        "memory": "El truco: el color no se va y vuelve a la misma temperatura. Entre una y otra cuenta dónde estuvo antes la taza. Si la temperatura de la sala está por debajo de ese intervalo, el color vuelve solo. Si está en medio, todo queda como está.",
+        "pen": "De eso vive la tinta borrable. Según su fabricante se vuelve invisible por encima de 60 °C, y al frotar se calienta tanto. No vuelve hasta bajar de −10 °C, y del todo a unos −20 °C. Por eso en la sala lo escrito sigue visible y lo borrado, invisible.",
+        "capsules": "También las cápsulas ensanchan el intervalo. Unos investigadores midieron una mezcla suelta y en cápsulas de unas 9 milésimas de milímetro. En las cápsulas la mayor parte no se solidificó hasta unos 20 °C más abajo. Nuestra taza calcula con una mezcla que se midió suelta. Así que una taza real con cápsulas puede conservar su dibujo más que los 56 minutos tras los que aquí empieza a volver el color."
+      },
+      "symbols": {
+        "f_up": "parte con color al calentarse",
+        "f_down": "parte con color al enfriarse",
+        "T": "temperatura de la pared y del recubrimiento",
+        "T1": "aquí empieza a perderse el color",
+        "T2": "aquí ha desaparecido el último color",
+        "T3": "aquí empieza a volver el color",
+        "T4": "aquí todo vuelve a tener color",
+        "Td": "temperatura de la bebida",
+        "Tr": "temperatura de la sala",
+        "dT": "cambio de las dos temperaturas por segundo",
+        "C": "calor que toman la bebida y la pared por grado",
+        "G": "calor que pasa de la bebida a la pared por segundo y grado de diferencia",
+        "K": "calor que pasa a la sala por segundo y grado de diferencia",
+        "f": "parte con color ahora",
+        "f_old": "parte con color antes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "magicmug": {
+          "melting": {
+            "title": "Sin color una vez fundida",
+            "setting": "Mezcla medida, té a 90 °C, a los 9 s.",
+            "reads": "Panák y otros (2017): la mezcla se funde a 37,7 °C.",
+            "why": "Comprueba si el último color desaparece donde se funde la mezcla. La fuente da los colores solo en grados enteros."
+          },
+          "width": {
+            "title": "El intervalo en cápsulas",
+            "setting": "Mezcla para el frío.",
+            "reads": "Bašnec y otros (2018): en microcápsulas el intervalo mide 18 °C.",
+            "why": "Comprueba cuánto distan la pérdida y la vuelta del color. El modelo traza rectas entre cuatro temperaturas medidas y las curvas reales no son rectas; por eso la desviación es grande."
+          },
+          "pen": {
+            "title": "Lo borrado sigue borrado",
+            "setting": "Tinta borrable, té a 90 °C, a las cuatro horas.",
+            "reads": "Pilot: la tinta se vuelve invisible por encima de 60 °C y reaparece por debajo de −10 °C.",
+            "why": "Comprueba que la tinta no vuelve sola en la sala."
+          },
+          "warm_day": {
+            "title": "Un día muy caluroso",
+            "setting": "Mezcla medida, sala a 30 °C, té recién echado.",
+            "reads": "Panák y otros (2017): el color se pierde de 22 a 38 °C.",
+            "why": "Comprueba la parte con color a medio camino.",
+            "step": "30 °C está justo en medio de 22 y 38 °C. En el modelo las cápsulas se funden repartidas por igual, así que la mitad aún tiene color. La curva medida se dobla y a 30 °C queda algo más arriba."
+          },
+          "evening": {
+            "title": "El té y la taza se igualan",
+            "setting": "Té a 90 °C, sala a 20 °C, a los 96 s.",
+            "reads": "Wikipedia: regla de las mezclas, agua 4184 J/(kg·K). Engineering ToolBox: porcelana 1,07 kJ/(kg·K).",
+            "why": "Comprueba cuánto se calienta la taza como máximo.",
+            "step": "250 g de agua y 300 g de porcelana se reparten el calor como si no se perdiera nada. En realidad la taza ya cede calor a la sala en ese tiempo, por eso en el modelo queda algo más fría."
+          },
+          "returning": {
+            "title": "Cuándo vuelve el color",
+            "setting": "Mezcla medida, té a 90 °C, a los 56 minutos.",
+            "reads": "Wikipedia: ley de enfriamiento de Newton. Panák y otros (2017): color a partir de 36 °C.",
+            "why": "Comprueba el enfriamiento con un solo logaritmo.",
+            "step": "La bebida y la pared cuentan desde el principio como un solo cuerpo a su temperatura común de 73,6 °C. Se enfría hasta 36 °C. En el modelo la pared va un poco por detrás de la bebida, y de ahí la pequeña diferencia."
+          }
+        }
+      },
+      "symbols": {
+        "magicmug_Tclear": "temperatura de la taza cuando desaparece el último color",
+        "magicmug_Tmelt": "punto de fusión de la mezcla",
+        "magicmug_width": "distancia de las dos líneas a mitad de color",
+        "magicmug_T1": "aquí empieza a perderse el color",
+        "magicmug_T2": "aquí ha desaparecido el último color",
+        "magicmug_T3": "aquí empieza a volver el color",
+        "magicmug_T4": "aquí todo vuelve a tener color",
+        "magicmug_f": "parte con color",
+        "magicmug_Tmax": "temperatura más alta de la taza",
+        "magicmug_T": "temperatura de la taza",
+        "magicmug_Tm": "temperatura común de bebida y taza",
+        "magicmug_Td": "temperatura de la bebida al echarla",
+        "magicmug_Tr": "temperatura de la sala",
+        "magicmug_Cd": "calor que toma la bebida por grado: 1046 J/K",
+        "magicmug_Cw": "calor que toma la pared por grado: 321 J/K",
+        "magicmug_K": "calor que pasa a la sala por segundo y grado: 0,5 W/K",
+        "magicmug_t": "tiempo hasta que el color empieza a volver"
+      }
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "chimneyspiral": {
+      "at": {
+        "chimney": "Su molti camini snelli d’acciaio una striscia di lamiera si avvolge attorno alla cima del tubo. Non regge nulla e non guida il fumo. È lì per il vento.",
+        "you": "Qui un camino così, alto 18 m e spesso 50 cm, sta nel vento. Lo lasci un minuto e guardi come comincia a oscillare. Poi gli dia una spirale."
+      },
+      "view_scene": "A sinistra il camino di fronte, che oscilla a sinistra e a destra; a destra la sua cima dall’alto con i vortici dietro",
+      "view_wind": "Curva: quanto oscilla la cima con ogni vento, con una gobba ripida in un intervallo stretto",
+      "view_trace": "Quanto ha oscillato la cima negli ultimi due minuti",
+      "view_shares": "Il camino in dieci pezzi; accanto, quanto ognuno contribuisce alla spinta, molto in alto, quasi nulla in basso",
+      "scene": {
+        "sways": "Cima: ±{{mm}} mm",
+        "above": "La cima dall’alto",
+        "front": "vista col vento",
+        "wind": "Vento {{v}} m/s"
+      },
+      "chart": {
+        "sway": "Oscillazione per lato, mm",
+        "wind": "Vento, m/s",
+        "time": "Tempo, s; a destra è adesso",
+        "wind_caption": "Quanto oscilla alla fine la cima con vento costante, secondo la formula approssimata. Dove sono possibili due oscillazioni è disegnata la più ampia. Tratteggiato, lo stesso camino senza spirale. Il punto è il camino in questo momento.",
+        "time_caption": "Gli ultimi due minuti: fin dove arriva la cima."
+      },
+      "shares": {
+        "title": "Quota della spinta, per decimo dell’altezza",
+        "foot": "Piede"
+      },
+      "play": {
+        "title": "Il camino nel vento",
+        "hint": "Lasci il camino un minuto nel vento. Poi porti la spirale al 30 %, oppure cambi un poco il vento.",
+        "minute": "+1 min",
+        "to_critical": "Vento al ritmo del camino",
+        "caption": "L’oscillazione è disegnata troppo grande: rispetto allo spessore del tubo, circa 16 volte a sinistra e 8 a destra; e a sinistra il tubo è troppo spesso per la sua altezza. Le frecce a sinistra mostrano dove spingono ora i vortici; dove c’è la spirale, nel modello non spingono. I vortici a destra sono uno schema.",
+        "wind_m_s": "Vento",
+        "wind_m_s_hint": "Un vento costante di fronte. Già un decimo in più o in meno cambia molto.",
+        "spiral_pct": "Spirale, dall’alto",
+        "spiral_pct_hint": "Quale parte dell’altezza porta la spirale. La norma per i camini d’acciaio usa la sua formula solo dal 30 % in su.",
+        "decrement": "Smorzamento",
+        "decrement_hint": "Il decremento logaritmico: con 0,02 ogni oscillazione nell’acciaio è circa il 2 % più piccola della precedente. La norma dà 0,012 per un camino saldato senza isolamento e 0,02 per uno isolato.",
+        "height_m": "Altezza",
+        "height_m_hint": "Un camino più alto oscilla più lentamente. Il vento che gli corrisponde è allora più debole.",
+        "now": "Oscilla ora di ±",
+        "steady": "A regime, circa ±",
+        "own": "Ritmo del camino",
+        "vortex": "Ritmo dei vortici, se stesse fermo",
+        "band": "Intervallo in cui i vortici si agganciano",
+        "band_note": "da {{low}} a {{high}} m/s",
+        "push": "Spinta che resta",
+        "scruton": "Numero di Scruton",
+        "scruton_low": "sotto 8: qui la norma non ammette la sua formula per le spirali",
+        "status": {
+          "locked": "I vortici seguono il camino: si staccano al suo ritmo, {{own}} volte al secondo. A regime la cima va di circa {{sway}} mm per lato.",
+          "either": "Al bordo dell’intervallo sono possibili due oscillazioni, una di circa {{sway}} mm e una di pochi millimetri. Quale si stabilisca dipende da come è cominciata.",
+          "left_over": "Il camino oscilla ancora da prima, benché secondo la formula qui i vortici non si aggancino più. Per lo più si spegne; appena sopra l’intervallo può restare.",
+          "near": "I vortici si staccano quasi al ritmo del camino, ma non lo seguono. A regime restano circa {{sway}} mm per lato.",
+          "slow": "I vortici si staccano più lentamente di quanto oscilli il camino: {{vortex}} volte al secondo invece di {{own}}. A regime restano circa {{sway}} mm per lato.",
+          "fast": "I vortici si staccano più in fretta di quanto oscilli il camino: {{vortex}} volte al secondo invece di {{own}}. A regime restano circa {{sway}} mm per lato."
+        },
+        "band_none": "qui non si agganciano più con nessun vento"
+      },
+      "sweet": {
+        "answer": "Perché il vento non li faccia oscillare. Dietro un tubo rotondo si staccano vortici, a sinistra e a destra a turno, e ognuno spinge un poco il tubo di lato. Con un certo vento lo fanno al ritmo del camino, e l’oscillazione cresce. La spirale fa sì che l’aria si stacchi in un punto diverso a ogni altezza. Allora i vortici non hanno più un ritmo comune.",
+        "why": "L’insidia: una volta che il camino oscilla, i vortici lo seguono. Anche se il vento rinforza o cala un poco, restano al suo ritmo. Gli specialisti lo chiamano aggancio. E non serve una tempesta: al camino della pagina bastano 12 km/h.",
+        "caption": "Quanto ogni decimo del camino contribuisce alla spinta quando i vortici vanno ovunque allo stesso ritmo. I tre in alto sono disegnati con la spirale.",
+        "top": "Perché la spirale sta spesso solo in alto? Lì il camino si muove di più, e una spinta sull’estremità che si muove dà più slancio. Nel modello i tre decimi superiori danno il 66 % della spinta, il decimo più basso lo 0,1 %.",
+        "price": "La spirale ha il suo prezzo: il vento preme di più su un camino con la spirale che su uno liscio. Il camino deve essere abbastanza robusto."
+      },
+      "model": {
+        "vortices": "Dietro un tubo rotondo nel vento si formano due file di vortici. Con vento costante si staccano a un ritmo fisso. Accelera con il vento e rallenta con lo spessore del tubo.",
+        "critical": "A sinistra il ritmo dei vortici, a destra il vento con cui è quello del camino.",
+        "numbers": "Il camino della pagina oscilla 1,35 volte al secondo. Gli corrisponde un vento di 3,39 m/s, cioè 12 km/h.",
+        "lock": "Fin qui è risonanza comune. Ma il camino agisce a sua volta: la sua oscillazione detta il ritmo ai vortici. Il modello della pagina descrive perciò entrambi, il camino e i suoi vortici, come due oscillatori che si tirano a vicenda.",
+        "coupled": "Sopra il camino: i vortici lo spingono, l’acciaio e l’aria lo frenano. Sotto i vortici: oscillano da sé, e l’accelerazione del camino li trascina. Un punto sopra una lettera significa variazione al secondo.",
+        "both_ways": "Nel camino della pagina i vortici si agganciano tra 3,19 e 3,62 m/s secondo la formula approssimata. Da fermo, a 3,4 m/s, la cima oscilla di 20 mm dopo 20 s, di 37 mm dopo un minuto e alla fine di 44 mm per lato. Oltre non va, perché allora il freno toglie quanto la spinta porta.",
+        "spiral": "Dove c’è la spirale, il modello non ammette una spinta comune. Resta la parte sotto. Conta tanto meno quanto più è bassa, perché lì il camino si muove appena.",
+        "share": "La quota della spinta che resta. La stessa formula sta nella norma europea per i camini d’acciaio (EN 1993-3-2), per spirali di tre strisce.",
+        "share_numbers": "Una spirale sul 30 % superiore lascia il 34 % della spinta, una sulla metà superiore il 12,5 %. L’oscillazione a 3,4 m/s scende nel modello da 44 a 12 e a 4 mm, più della spinta, perché un camino più calmo tiene anche meno al passo i vortici.",
+        "measured": "La spirale fu sviluppata da Christopher Scruton e Denis Walshe al National Physical Laboratory britannico. Il loro brevetto riporta una misura in galleria del vento: un modello di camino pochissimo smorzato oscillava di 0,75 diametri senza spirali e di 0,05 con tre. Il terzo inferiore restava liscio.",
+        "to_vortex": "I vortici dietro un’asta che non si muove:",
+        "to_aeolian": "I fili sottili cantano per effetto dei loro vortici:",
+        "to_damper": "Un altro rimedio contro l’oscillazione è un peso che oscilla in senso contrario:"
+      },
+      "computed": {
+        "chimney": "Il camino è un tubo d’acciaio spesso 50 cm con parete di 5 mm. Con l’isolamento pesa 80 kg al metro; questo peso è un’ipotesi. La pagina stima il suo ritmo con la formula della norma europea del vento (EN 1991-1-4).",
+        "own": "Il ritmo del camino: più alto vuol dire molto più lento, più spesso più veloce. Il numero 1000 vale per i camini d’acciaio, con le lunghezze in metri e il risultato in hertz.",
+        "loop": "La pagina calcola il moto a passi di al massimo 5 millesimi di secondo, secondo Runge e Kutta. Per l’oscillazione finale c’è una formula approssimata. Suppone che camino e vortici oscillino a un solo ritmo.",
+        "steady": "La prima riga dà il ritmo comune, l’ultima l’oscillazione in diametri. Se la prima riga ha tre soluzioni, sono possibili due oscillazioni.",
+        "near": "A 3,4 m/s l’approssimazione coglie l’oscillazione entro l’1 %. Ai bordi dell’intervallo si scosta: nel calcolo a passi stanno, per il camino della pagina, fino a circa 0,05 m/s più in alto.",
+        "standard": "Il modello è adattato a prove con cilindri che oscillano e non serve a dimensionare. La norma del vento stima per questo camino 60 mm invece di 44. Con il 30 % di spirale arriva a 47 mm, con il 50 % a 17 mm. Lì suppone i vortici al passo su tutta l’altezza, senza spirale solo su un tratto.",
+        "left_out": "Non nel modello: le raffiche e il vento che cresce con l’altezza; che i vortici tengono il passo solo per alcuni diametri d’altezza; quanto spinge ancora la spirale stessa e quanto di più preme il vento su di essa; le oscillazioni più rapide del camino; altri camini vicini, dietro i quali una spirale può servire meno."
+      },
+      "symbols": {
+        "f": "ritmo dei vortici, coppie al secondo",
+        "St": "numero di Strouhal, 0,2",
+        "U": "vento",
+        "b": "spessore del camino, 0,5 m",
+        "Uc": "vento al ritmo del camino",
+        "n": "ritmo del camino",
+        "y": "oscillazione della cima, in diametri",
+        "q": "spinta laterale dei vortici; 2 con il camino fermo",
+        "omega": "ritmo del camino per 2π",
+        "omegaf": "ritmo dei vortici per 2π",
+        "zeta": "smorzamento nell’acciaio, decremento diviso 2π",
+        "gamma": "freno dell’aria, 0,8",
+        "mu": "massa del camino rispetto a quella dell’aria",
+        "M": "forza della spinta, tanto minore quanto più pesante è il camino",
+        "alpha": "quota della spinta che la spirale lascia",
+        "eps": "quanto in fretta i vortici trovano la loro forza, 0,3",
+        "A": "quanto il camino trascina i vortici, 12",
+        "s": "parte dell’altezza con spirale",
+        "x": "altezza, come parte dell’intero camino",
+        "h": "altezza del camino",
+        "Ws": "acciaio al metro, 61,7 kg",
+        "Wt": "tutto al metro, 80 kg",
+        "W": "ritmo comune diviso quello dei vortici, al quadrato",
+        "D": "abbreviazione della seconda riga",
+        "delta": "ritmo del camino diviso quello dei vortici",
+        "lambda": "tutto il freno, 2ζδ + γ/μ",
+        "q0": "massima spinta dei vortici",
+        "y0": "massima oscillazione, in diametri",
+        "above": "come nel modello sopra",
+        "beta": "quanto si muove il camino dove spingono i vortici; 0,6 senza spirale"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chimneyspiral": {
+          "critical": {
+            "title": "Il vento al ritmo giusto: 3,39 m/s",
+            "setting": "Il camino della pagina, alto 18 m, spesso 50 cm.",
+            "reads": "Il vento con cui i vortici si staccano al ritmo del camino.",
+            "why": "Verifica insieme il ritmo del camino e quello dei vortici."
+          },
+          "scruton": {
+            "title": "Numero di Scruton 10,2",
+            "setting": "Smorzamento 0,02, 80 kg al metro.",
+            "reads": "Smorzamento e peso rispetto al peso dell’aria.",
+            "why": "Verifica massa e smorzamento. Sotto 8 la norma non ammette la sua formula per le spirali."
+          },
+          "spiral": {
+            "title": "Il 30 % di spirale lascia il 34 %",
+            "setting": "Spirale sul 30 % superiore dell’altezza.",
+            "reads": "Il fattore della norma per tre strisce.",
+            "why": "Verifica che la spirale conti in alto: messa in basso, lascerebbe il 97 %."
+          },
+          "upper_half": {
+            "title": "La metà superiore dà l’87,5 %",
+            "setting": "Spirale sulla metà superiore.",
+            "reads": "La quota della spinta che viene dalla metà superiore.",
+            "why": "Verifica il fattore della spirale con una seconda norma.",
+            "step": "La norma del vento dice quanta spinta dà un tratto in cima su cui i vortici vanno al passo. Ciò che la spirale toglie lì deve essere uguale: il tutto meno quello che lascia la norma dei camini."
+          },
+          "standard": {
+            "title": "La norma stima 60 mm",
+            "setting": "Camino liscio, vento al suo ritmo.",
+            "reads": "Il massimo spostamento secondo il primo metodo della norma del vento.",
+            "why": "Verifica l’ordine di grandezza, non di più: il modello dà 44 mm. Perciò è ammesso uno scarto del 30 %."
+          },
+          "from_rest": {
+            "title": "Da fermo a 44 mm",
+            "setting": "Camino liscio, vento al suo ritmo, 300 s da fermo.",
+            "reads": "L’oscillazione quando camino e vortici vanno allo stesso ritmo.",
+            "why": "Verifica il calcolo a passi con la formula. Questa tralascia le armoniche dei vortici; perciò è ammesso l’1 %.",
+            "step": "Nel vento giusto i tre ritmi sono uguali. Messo nelle due equazioni, dell’oscillazione resta solo spinta diviso freno, e la spinta è proprio quella che i vortici riescono a mantenere."
+          }
+        }
+      },
+      "symbols": {
+        "chimneyspiral_b": "spessore del camino, 0,5 m",
+        "chimneyspiral_n": "ritmo del camino",
+        "chimneyspiral_h": "altezza del camino, 18 m",
+        "chimneyspiral_Ws": "acciaio al metro",
+        "chimneyspiral_Wt": "tutto al metro, 80 kg",
+        "chimneyspiral_Uc": "vento al ritmo del camino",
+        "chimneyspiral_St": "numero di Strouhal",
+        "chimneyspiral_Sc": "numero di Scruton",
+        "chimneyspiral_ds": "decremento logaritmico dello smorzamento",
+        "chimneyspiral_m": "massa del camino al metro",
+        "chimneyspiral_rho": "densità dell’aria, 1,25 kg/m³",
+        "chimneyspiral_alpha": "quota della spinta che resta",
+        "chimneyspiral_s": "parte dell’altezza con spirale, dall’alto",
+        "chimneyspiral_KW": "quota della spinta del tratto su cui i vortici vanno al passo",
+        "chimneyspiral_K": "numero per la forma della flessione",
+        "chimneyspiral_clat": "numero per la spinta laterale",
+        "chimneyspiral_y": "oscillazione della cima",
+        "chimneyspiral_M": "forza della spinta dei vortici",
+        "chimneyspiral_lambda": "tutto il freno",
+        "chimneyspiral_A": "quanto il camino trascina i vortici",
+        "chimneyspiral_eps": "quanto in fretta i vortici trovano la loro forza",
+        "chimneyspiral_beta": "quanto si muove in media il camino, rispetto alla cima"
+      }
+    }
+  }
+}

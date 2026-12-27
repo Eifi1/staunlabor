@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "boltstretch": {
+      "at": {
+        "nut": "Két lemez, egy csavar, egy anya. Ön csavarkulccsal húzza meg az anyát. Ha már szorosan ül, csábító egy csövet tolni a kulcsra, és még egy kicsit fordítani rajta.",
+        "page": "Itt megteheti. Hosszabbítsa meg a kulcsot, húzza erősebben vagy gyengébben, és terhelje meg a lemezeket. Az oldal megmutatja, mit szól hozzá a csavar."
+      },
+      "view_scene": "Egy csavar az anyájával két felmetszett lemezt tart össze, az anyán csavarkulcs. Mellette az erők, alatta egy sáv, amely megmutatja, mekkora nyomatéknál nyílik szét a kötés, mikor tart, mikor nyúlik meg a csavar végleg, és mikor szakad el",
+      "view_friction": "Hat sáv: mekkora erővel szorítja össze a lemezeket ugyanaz a nyomaték, ha a súrlódási tényező 0,08 és 0,30 között van",
+      "scene": {
+        "hand": "{{newton}} N, {{cm}} cm-en",
+        "bolt": "A csavar húzóereje",
+        "joint": "A lemezek még ennyivel nyomnak",
+        "load": "A terhelés",
+        "torque": "Nyomaték: {{nm}} N·m"
+      },
+      "zones": {
+        "opens": "a terhelés szétnyitja",
+        "holds": "tart",
+        "gives": "végleg megnyúlik",
+        "snaps": "elszakad"
+      },
+      "rows": {
+        "title": "Szorítóerő {{nm}} N·m-nél",
+        "needed": "kell: {{kn}} kN",
+        "snapped": "elszakad"
+      },
+      "play": {
+        "title": "Húzza meg",
+        "hint": "Hosszabbítsa a kulcsot centiméterről centiméterre.",
+        "size": "Csavar",
+        "grade": "Szilárdsági osztály",
+        "caption": "A kulcs méretarányos; 16 cm fölött cső van rajta. A körben lévő kereszt a kéz, a kép belseje felé húz. Hogy mennyire nyílnak szét a lemezek, azt az oldal nem számolja. Ha a mutató a jobb szélen áll, a nyomaték ennyi vagy nagyobb.",
+        "spanner_cm": "A kulcs hossza",
+        "spanner_cm_hint": "Az anya közepétől a kézig.",
+        "hand_n": "A kéz húzása",
+        "hand_n_hint": "150 N annyi, amennyit egy 15 kg-os teher nyom.",
+        "load_kn": "A kötés terhelése",
+        "load_kn_hint": "Meghúzás után széthúzza a lemezeket. 10 kN körülbelül egy tonna súlya.",
+        "friction": "Súrlódási tényező",
+        "friction_hint": "A menetben és az anya alatt. Olajozva kicsi, szárazon és érdesen nagy.",
+        "clamp_tile": "szorítóerő terhelés nélkül",
+        "open_tile": "terhelés, amely szétnyitja a lemezeket",
+        "stretch_tile": "a csavar rugalmas megnyúlása",
+        "used_tile": "igénybevétel, 100 % a folyáshatár",
+        "share_tile": "a nyomaték része, amely a csavart feszíti",
+        "least_tile": "legalább ennyi kell",
+        "give_tile": "végleg megnyúlik ettől",
+        "snap_tile": "elszakad ettől",
+        "snapped": "elszakadt",
+        "status": {
+          "holds": "Tart. A csavar {{clamp}} kN erővel szorítja össze a lemezeket, ez {{tonnes}} tonna súlya. A {{load}} kN terhelés alatt ebből {{joint}} kN marad.",
+          "opens": "Túl laza: a {{load}} kN terhelés szétnyitja a kötést. Legalább {{least}} N·m kellene, Önnek {{nm}} N·m van.",
+          "gives": "Túl szoros: {{nm}} N·m nyomatéktól a csavar végleg megnyúlik. Ez itt {{give}} N·m nyomatéknál kezdődik, {{snap}} N·m nyomatéknál pedig elszakad.",
+          "snaps": "Elszakadt. A csavar itt legfeljebb {{snap}} N·m nyomatékot bír, Önnek {{nm}} N·m van.",
+          "none": "Itt egyetlen nyomaték sem jó. Ahhoz, hogy a {{load}} kN terhelés semmit ne nyisson szét, {{least}} N·m kellene, de a csavar már {{give}} N·m nyomatéktól végleg megnyúlik.",
+          "weak": "Ez a csavar túl gyenge: a {{load}} kN terhelés egymagában végleg megnyújtja vagy elszakítja, akármennyire húzza is meg."
+        }
+      },
+      "model": {
+        "intro": "A csavar nagyon merev rugó. Az anya felkúszik a meneten, és megnyújtja a csavart, az oldal elején 0,09 mm hosszal. A csavar vissza akar húzódni, és összenyomja a lemezeket. Ezt az erőt szorítóerőnek vagy előfeszítő erőnek hívják.",
+        "clamp": "A szorítóerő: a nyomaték osztva az átmérővel és egy számmal, amelyben főleg a súrlódás rejlik.",
+        "spring": "A lemezek is rugóznak, csak sokkal merevebbek; az oldal ötször olyan merevnek veszi őket. Ha terhelés húzza a kötést, a csavar kicsit megnyúlik, a lemezek kicsit fellélegeznek. Ketten osztoznak a terhelésen.",
+        "shared": "Ennyit visel a csavar terhelés alatt, amíg a lemezek összeérnek. A terhelésből itt csak egy hatod jut rá: 10 kN-ból 1,7 kN erőt érez.",
+        "opens": "Az a terhelés, amelynél a lemezek szétválnak. A kezdeti számokkal ez 20,7 kN. Utána a csavar egyedül viseli az egész terhelést.",
+        "stress": "Amit a csavarnak ki kell bírnia. A meghúzás nemcsak húzza, hanem csavarja is, és a kettő összeadódik.",
+        "grade": "A fejére rá van írva, mennyit bír, például 8.8. Az első szám százszorosa a szakítószilárdság, 800 MPa: ott elszakad. A második megmondja, ennek mekkora részénél nyúlik meg végleg: a 0,8 részénél, vagyis 640 MPa feszültségnél. Addig visszarugózik.",
+        "link_screwthread": "Miért nem fordul vissza magától az anya:",
+        "link_straingauge": "Még egy fém, amely a terhelés alatt láthatatlanul megnyúlik:"
+      },
+      "computed": {
+        "how": "Az oldal képletekkel számol, időlépések nélkül. A kézből és a kulcsból adódik a nyomaték, abból a szorítóerő és az igénybevétel. A sáv három határa ugyanezekből a képletekből jön, a nyomatékra megoldva.",
+        "factor": "A nyomaték és a szorítóerő közti szám. Az első része a menet mint súrlódó lejtő, a második a súrlódás az anya alatt.",
+        "twist": "Mennyire csavarja meg a meghúzás a csavart a húzáshoz képest.",
+        "stretch": "Mennyivel lesz hosszabb a csavar, amíg rugózik. Az oldal 40 mm megfeszített hosszal számol, végig menettel.",
+        "sources": "A nyomaték képlete és a lemezek ötszörös merevsége a NASA 1990-es kézikönyvében áll. A húzást és a csavarást az oldal úgy egyesíti, mint a VDI 2230 irányelv. Az irányelv szerinti táblázatok többnyire a folyáshatár 90 % értékével számolnak; az oldal egy ilyen táblázatot egy M8 és egy M12 csavarnál legfeljebb valamivel több mint egy százalék eltéréssel talál el.",
+        "left_out": "Nincs benne: hogy a menet kiszakadhat, hogy a felületek megülnek és a szorítóerő csökken, hogy a lemezek puhák lehetnek, és hogy a csavarok változó terhelés alatt kifáradnak. Hogy egy csavar mennyivel nyúlik meg végleg, azt az oldal nem számolja; a folyáshatáron túl egyszerűen tovább növeli az erőt a nyomatékkal. A meghúzás csavarása a számításban egészen a csavarban marad, a valóságban egy része eltűnik. Valódi kötésekre a gyártó adatai érvényesek, nem ez az oldal."
+      },
+      "sweet": {
+        "answer": "Elég szoros a csavar, ha a terhelés nem választja szét a lemezeket, és nem túl szoros, amíg visszarugózik. A kettő között van egy ablak. A kezdeti csavarnál 10 kN terhelés alatt ez 10,9 és 25,2 N·m között van.",
+        "lever": "Egy 15 cm hosszú kulccsal és 150 N húzással Ön 22,5 N·m nyomatéknál tart, jócskán az ablakban. A csavar ekkor 115-ször akkora erővel nyom, mint amekkorával a keze húz. Ebben a modellben, 10 kN terheléssel és 0,12-es súrlódással, 17 cm hosszú kulccsal végleg megnyúlik, 22 cm hosszúval elszakad. Ezért olyan veszélyes a cső: a kéz semmivel sem húz erősebben, mint előtte.",
+        "friction": "A második csapda láthatatlan. A nyomatéknak itt csak 15 % része feszíti a csavart, 85 % részét a súrlódás emészti fel. Ha az egy kicsit változik, a szorítóerő nagyot változik. Itt látja a saját nyomatékát hat egyforma csavaron, a jól olajozottól a szárazig:",
+        "caption": "Balra a súrlódási tényező, jobbra a szorítóerő. A szaggatott vonal az, amit a terhelés legalább megkíván. A színek a fenti sáv színei: a kék szétnyílik, a zöld tart, a narancs végleg megnyúlik, a piros elszakad.",
+        "scatter": "A kezdeti számokkal az olajozott csavar 24,1 kN erővel nyom, és végleg megnyúlik, a legszárazabb 7,6 kN erővel, és szétnyílik. Ez több mint háromszoros különbség ugyanakkora nyomatéknál. A nyomatékkulcs tehát nem azt méri, mekkora erővel nyom a csavar. A Sandia laboratórium egyik jelentése száraz csavaroknál ±35 %, kenteknél ±25 % pontosságot ad meg rá.",
+        "why": "És miért kell egyáltalán ennyire meghúzni? Amíg a lemezek összeérnek, a csavarra minden terhelésnek csak kis része jut. Ha a terhelés ingadozik, alig érzi, és tovább bírja. Laza kötésben a csavar minden ingadozást teljes egészében visel."
+      },
+      "symbols": {
+        "T": "nyomaték az anyán: a kéz húzása szorozva a kulcs hosszával",
+        "F": "szorítóerő",
+        "K": "a menet és a súrlódás száma, az elején 0,16",
+        "d": "a csavar átmérője",
+        "d2": "a menet középátmérője",
+        "d0": "a feszültségkeresztmetszet átmérője",
+        "phi": "a lejtővé kiterített menet szöge",
+        "rho": "súrlódási szög a menetben",
+        "A": "feszültségkeresztmetszet, a csavar teherviselő felülete",
+        "k": "a csavarás a húzáshoz viszonyítva",
+        "L": "a kötés terhelése",
+        "C": "a terhelés része, amelyet a csavar visel, itt egy hatod",
+        "FS": "a csavarban ható erő terhelés alatt",
+        "Lstar": "terhelés, amelynél a lemezek szétválnak",
+        "sigma": "igénybevétel húzásból és csavarásból",
+        "mu": "súrlódási tényező",
+        "dl": "a csavar megnyúlása",
+        "l": "megfeszített hossz, 40 mm",
+        "E": "az acél rugalmassági modulusa, 210 GPa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boltstretch": {
+          "table": {
+            "title": "21,6 N·m egy M8 csavart 19,1 kN erővel feszít",
+            "setting": "M8, 8.8 osztály, súrlódás 0,10, 135 N 16 cm-en, terhelés nélkül.",
+            "reads": "„szorítóerő terhelés nélkül”.",
+            "why": "A nyomatéktól a szorítóerőig vezető utat ellenőrzi egy gyártó táblázatán. Az oldal 19,3 kN erőt kap; az anya alatt valamivel kisebb gyűrűvel számol."
+          },
+          "twelve": {
+            "title": "93 N·m egy M12 csavart 41,9 kN erővel feszít",
+            "setting": "M12, 8.8 osztály, súrlódás 0,14, 310 N 30 cm-en, terhelés nélkül.",
+            "reads": "„szorítóerő terhelés nélkül”.",
+            "why": "Ugyanaz a táblázat, vastagabb csavar és nagyobb súrlódás."
+          },
+          "ninety": {
+            "title": "A táblázat a folyáshatár 90 % értékét használja",
+            "setting": "M8, 8.8 osztály, súrlódás 0,10, 135 N 16 cm-en, terhelés nélkül.",
+            "reads": "„igénybevétel”.",
+            "why": "Azt ellenőrzi, hogyan adódik össze húzás és csavarás. A táblázat 90 % értékre készült, az oldal 91 % értéket talál, mert a szorítóereje is kicsit nagyobb."
+          },
+          "stretch": {
+            "title": "A csavar 0,09 mm hosszal nyúlik meg",
+            "setting": "A kezdeti számok.",
+            "reads": "„a csavar rugalmas megnyúlása”.",
+            "why": "A csavart mint rugót ellenőrzi.",
+            "step": "A NASA kézikönyvének képletével 22,5 N·m nyomatékból 17,28 kN lesz. 36,6 mm² acélon és 40 mm hosszon a Hooke-törvény szerint ez 0,0899 mm."
+          },
+          "opens": {
+            "title": "20,7 kN terhelésnél szétválnak a lemezek",
+            "setting": "A kezdeti számok.",
+            "reads": "„terhelés, amely szétnyitja a lemezeket”.",
+            "why": "Azt ellenőrzi, hogyan osztozik a csavar és a lemez a terhelésen.",
+            "step": "Ha a lemezek ötször olyan merevek, a csavar a terhelés egy hatodát viseli. A lemezek akkor szabadulnak fel, amikor a terhelés öt hatoda egyenlő a szorítóerővel: 17,28 kN szorozva 1,2 értékkel 20,73 kN."
+          },
+          "snaps": {
+            "title": "Terhelés nélkül az M8 33,6 N·m nyomatéknál szakad el",
+            "setting": "M8, 8.8 osztály, súrlódás 0,12, terhelés nélkül.",
+            "reads": "„elszakad ettől”.",
+            "why": "Az ablak felső szélét ellenőrzi.",
+            "step": "Az irányelv képletében a folyáshatár helyére a szakítószilárdság kerül, 800 MPa. Ebből adódik a szorítóerő, amelynél a csavar elszakad, és a nyomaték képletével 33,64 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "boltstretch_T": "nyomaték az anyán: a kéz húzása szorozva a kulcs hosszával",
+        "boltstretch_F": "szorítóerő",
+        "boltstretch_K": "a menet és a súrlódás száma, az elején 0,16",
+        "boltstretch_d": "a csavar átmérője",
+        "boltstretch_A": "feszültségkeresztmetszet, a csavar teherviselő felülete",
+        "boltstretch_k": "a csavarás a húzáshoz viszonyítva",
+        "boltstretch_dl": "a csavar megnyúlása",
+        "boltstretch_l": "megfeszített hossz, 40 mm",
+        "boltstretch_E": "az acél rugalmassági modulusa, 210 GPa",
+        "boltstretch_Lstar": "terhelés, amelynél a lemezek szétválnak",
+        "boltstretch_C": "a terhelés része, amelyet a csavar visel, itt egy hatod",
+        "boltstretch_eta": "igénybevétel a folyáshatár részeként",
+        "boltstretch_Re": "a csavar folyáshatára",
+        "boltstretch_Tm": "nyomaték, amelynél a csavar elszakad",
+        "boltstretch_Rm": "a csavar szakítószilárdsága"
+      }
+    }
+  }
+}

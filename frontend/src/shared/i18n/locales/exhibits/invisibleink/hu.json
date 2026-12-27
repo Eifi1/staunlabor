@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "invisibleink": {
+      "view_sheet": "Egy papírlap felülről. Melegben egy ház, egy út és egy kereszt jelenik meg rajta.",
+      "view_pace": "Mennyire barnul a tinta és a papír az idővel",
+      "view_window": "Mennyi idő alatt színeződik el a tinta és a papír, hőmérséklet szerint",
+      "unit": {
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "d": "d"
+      },
+      "chart": {
+        "ink": "Tinta",
+        "paper": "Papír",
+        "delta": "Eltérés a fehértől (ΔE)",
+        "time": "Melegben töltött idő",
+        "ink_turns": "A tinta elszíneződik",
+        "paper_turns": "A papír elszíneződik",
+        "temperature": "A lap hőmérséklete (°C)"
+      },
+      "at": {
+        "sheet": "Valaki citromlével rajzolt fehér papírra, és hagyta megszáradni. Semmi sem látszik. Ha a lap felforrósodik, például vasaló alatt, a rajz barnán előtűnik.",
+        "page": "Ezen az oldalon Ön választja meg, milyen forrón tartsuk a lapot, és elindítja az időt. A tinta és a papír is megbarnul, csak nem egyforma gyorsan."
+      },
+      "play": {
+        "title": "A lap a melegben",
+        "hint": "Indítsa el az időt. Egyre gyorsabban telik: a másodpercekből órák, majd napok lesznek.",
+        "caption": "Balra a hőmérséklet, jobbra a melegben töltött idő. A színek hevített szűrőpapíron mért színek, a tintáé is.",
+        "chart_caption": "Az időtengely tízes lépésekben halad. A nagyobb hő mindkét görbét ugyanannyival tolja balra. A szaggatott vonaltól a szín jól látszik.",
+        "temperature": "A lap hőmérséklete",
+        "temperature_hint": "Vasalni többnyire 180 és 220 °C között szokás. A papírt csak 180 °C-ig mérték; fölötte az oldal ugyanazzal a képlettel számol tovább.",
+        "head_start": "A tinta előnye",
+        "head_start_hint": "Hányszor olyan gyorsan barnul a tinta, mint a puszta papír. 1-nél ez víz. A 100 nagyságrend, egy pamutszövettel és citromsavval végzett kísérletből, nem citromlén mért érték.",
+        "time": "Melegben töltött idő",
+        "time_hint": "Mióta ilyen forró a lap. A felmelegedés és a száradás itt nem számít bele.",
+        "ink_turns": "A tinta elszíneződik ennyi után",
+        "paper_turns": "A papír elszíneződik ennyi után",
+        "ink_delta": "Tinta, eltérés a fehértől (ΔE)",
+        "paper_delta": "Papír, eltérés a fehértől (ΔE)",
+        "ink_then": "Tinta, amikor a papír elszíneződik (ΔE)",
+        "matching": "A tinta olyan gyorsan barnul, mint a papír, itt:",
+        "water": "Vízzel",
+        "juice": "Citromlével",
+        "status": {
+          "blank": "Még nem vehető ki írás.",
+          "clear": "Az írás látszik, és a papír még világos.",
+          "browned": "Most már a papír is barnul. Az írás még kivehető.",
+          "lost": "A papír elszíneződött, és az írás nem válik el tőle."
+        }
+      },
+      "model": {
+        "intro": "A forró papír megbarnul, tinta és láng nélkül is. Matsuo, Umemura és Kawai fehér szűrőpapírt tett kemencébe 90, 120, 150 és 180 °C-on, legfeljebb 1,8 évre, és megmérte a színét. Hogy mennyire barna, azt egyetlen szám mondja meg: színének eltérése a fehér papírétól.",
+        "distance": "A színnek három koordinátája van: a világosság és két színtengely. Az eltérés a szokásos térbeli távolság. Nagyjából 5 fölött két különböző színt látunk.",
+        "curve": "A logaritmikus időtengelyen a barnaság elnyújtott S alakban nő. Ezt a görbét tíz, 180 °C-on mért értékhez illesztettük, és nagyjából 1 pontossággal követi őket. A kémiáról semmit sem mond.",
+        "grown": "Hol tart ezen a görbén a tinta vagy a papír: idő szorozva a tempóval. A papírnál az előny 1, az oldal tintájánál 100.",
+        "pace": "A tempó a hőmérséklettel az Arrhenius-egyenlet szerint nő. A mérések 120 kJ/mol-t adnak. 180 °C körül tíz fokkal több megkétszerezi a tempót.",
+        "hundred": "Papírra vitt citromlére nem találtunk mérést. A 100 pamutszövetből ered: 7 %-os citromsavval és egy foszfáttal átitatva 90 s után 180 °C-on megsárgult, 41-es CIE-fehérségig. A puszta szűrőpapírnak ehhez a modellben valamivel kevesebb mint három óra kell, jó százszor annyi. Ez nagyságrend, nem pontos érték.",
+        "acid": "Hogy a sav miért számít ennyit, azt a szöveten vizsgálták: a hevített citromsavból telítetlen savak, például akonitsav keletkezik, és ezek megsárgítják. A lében cukrok is vannak, ezek hőben karamellizálódnak."
+      },
+      "computed": {
+        "intro": "Nincsenek időlépések: hogy valami egy idő után mennyire barna, egyetlen képletben áll. Megfordítva azt a pillanatot adja, amikor a szín már látszik.",
+        "turns": "180 °C-on a tinta 46 s, a papír 76 min után színeződik el. A két idő aránya mindig az előny.",
+        "matching": "A tinta alacsonyabb hőmérsékleten barnul olyan gyorsan, mint a papír a lapén. 180 °C-hoz ez 123 °C, 57 fokkal kevesebb.",
+        "measured": "A 180 °C-os görbét, csupán lelassítva, összevetettük a 90, 120 és 150 °C-on mért értékekkel. Ott legfeljebb 8-cal siet előre, leginkább 120 °C-on. 180 °C fölött semmit sem mértek.",
+        "left_out": "Nem számoljuk a lap felmelegedését és száradását, az elszenesedést és a tüzet. Más papír, mint ez a szűrőpapír, például a fatartalmú, a maga tempójában barnul. Az utolsó mérésen túl, 59-es eltérésnél a rajzolt szín megáll, a görbe még kissé tovább nő."
+      },
+      "sweet": {
+        "answer": "A tinta semmi olyat nem tesz, amit a papír ne tenne: hőben mindkettő barnul. A tinta csak sokkal korábban kezdi. 180 °C-on a modellben az írás 46 s után megjelenik, a papír csak 76 min után követi. A kettő között olvasható az üzenet.",
+        "caption": "A két vonal között az írás világos papíron áll. Az időtengely tízes lépésekben halad; a pontok az Ön lapját mutatják.",
+        "heat": "A nagyobb hő a modellben nem teszi élesebbé az írást, csak gyorsabbá: 220 °C-on 3,5 s áll szemben 5,8 min-cel, 120 °C-on 1,6 h 6,8 nappal. Amikor a papír elszíneződik, a tinta mindig ugyanolyan sötét. A vasaló alatt viszont kevesebb idő marad abbahagyni.",
+        "others": "Alma-, narancs- vagy hagymalével is működik. Más láthatatlan tintákhoz nem kell hő.",
+        "indicator": "Egyes tinták színt váltanak, ha sav vagy lúg kerül rájuk, akárcsak a vöröskáposzta leve:",
+        "uv": "Mások világítanak ultraibolya lámpa alatt. Honnan jön ez a fény:",
+        "pace": "Hogy a hő a tempót változtatja meg, nem az utat, azt két világítórúd is mutatja:",
+        "apple": "Barna hő nélkül, és itt a citrom még vissza is tartja:"
+      },
+      "symbols": {
+        "E": "a szín eltérése a fehér papírtól",
+        "Em": "az eltérés, amelyhez az illesztett görbe tart, 69,5",
+        "x": "haladás a görbén, 1 a végérték felénél",
+        "n": "a görbe meredeksége, 0,75",
+        "A": "a tinta előnye, 100; a papíré 1",
+        "p": "a tempó a 180 °C-oshoz képest",
+        "t": "melegben töltött idő",
+        "th": "idő a végérték feléig 180 °C-on, 38,5 h",
+        "Ea": "aktiválási energia, 120 000",
+        "R": "gázállandó, 8,314",
+        "T0": "az illesztett mérések hőmérséklete, 453 K",
+        "T": "a lap abszolút hőmérséklete",
+        "ts": "idő, amíg a szín jól látszik",
+        "Es": "eltérés, amelytől két színt látunk, 5",
+        "Tp": "az abszolút hőmérséklet, amelyen a tinta ilyen gyorsan barnul",
+        "dL": "a világosság különbsége",
+        "da": "különbség a zöldtől vörösig tartó tengelyen",
+        "db": "különbség a kéktől sárgáig tartó tengelyen"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "invisibleink_E": "a szín eltérése a fehér papírtól",
+        "invisibleink_Em": "az eltérés, amelyhez az illesztett görbe tart, 69,5",
+        "invisibleink_x": "haladás a görbén, 1 a végérték felénél",
+        "invisibleink_n": "a görbe meredeksége, 0,75",
+        "invisibleink_A": "a tinta előnye, 100; a papíré 1",
+        "invisibleink_p": "a tempó a 180 °C-oshoz képest",
+        "invisibleink_t": "melegben töltött idő",
+        "invisibleink_th": "idő a végérték feléig 180 °C-on, 38,5 h",
+        "invisibleink_Ea": "aktiválási energia, 120 000",
+        "invisibleink_R": "gázállandó, 8,314",
+        "invisibleink_T0": "az illesztett mérések hőmérséklete, 453 K",
+        "invisibleink_T": "a lap abszolút hőmérséklete",
+        "invisibleink_ts": "idő, amíg a szín jól látszik",
+        "invisibleink_Es": "eltérés, amelytől két színt látunk, 5",
+        "invisibleink_Tp": "az abszolút hőmérséklet, amelyen a tinta ilyen gyorsan barnul",
+        "invisibleink_W": "CIE-fehérség",
+        "invisibleink_Y": "fénysűrűségi tényező, az ideális fehérre 100",
+        "invisibleink_xy": "a minta színessége",
+        "invisibleink_xyn": "a D65 nappali fény színessége"
+      },
+      "cases": {
+        "invisibleink": {
+          "day": {
+            "title": "Egy nap 180 °C-on: 29,5-es eltérés",
+            "setting": "A lap 180 °C-on, 24 h után. A forrás ábrájáról leolvasva.",
+            "reads": "Mennyire barna a puszta papír.",
+            "why": "Azt mutatja, mennyire találja el az illesztett görbe a tíz mérés egyikét, amelyből származik. Ez nem független próba."
+          },
+          "cooler": {
+            "title": "16 nap 150 °C-on: 32,5-es eltérés",
+            "setting": "A lap 150 °C-on, 384 h után. A forrás ábrájáról leolvasva.",
+            "reads": "Mennyire barna a puszta papír.",
+            "why": "Azt ellenőrzi, hogy más hőmérséklet csak a tempót változtatja meg. Ez a mérés nem szerepelt a görbében. A modell 35,3-at ad, vagyis kissé előresiet."
+          },
+          "ten": {
+            "title": "Tíz fokkal több: kétszer olyan gyors",
+            "setting": "A lap 190 °C-on, a 180 °C-hoz hasonlítva.",
+            "reads": "Hányszor olyan gyorsan színeződik el a papír.",
+            "why": "A képletet azzal az ökölszabállyal veti össze, amely szerint a kutatók a kemenceidőket tervezték. A modell itt 1,99-et ad, 90 és 100 °C között viszont 2,9-et."
+          },
+          "cloth": {
+            "title": "Citromsavas szövet: 41-es fehérség 90 s után",
+            "setting": "Tinta 100-as előnnyel, a lap 180 °C-on, 90 s után.",
+            "reads": "A tinta CIE-fehérsége, a színéből számolva.",
+            "why": "Az előny ebből a kísérletből ered, kerekítve: 112-vel a modell eltalálná a 41-et, 100-zal 44,3-at ad. Így csak a nagyságrendet ellenőrizzük, azt is szöveten."
+          },
+          "turns": {
+            "title": "A tinta 45,8 s után színeződik el",
+            "setting": "Tinta 100-as előnnyel, a lap 180 °C-on.",
+            "reads": "Az idő, amíg a tinta eltérése 5 lesz.",
+            "why": "A megfordított képletet más úton ellenőrzi.",
+            "step": "A görbe mindig emelkedik. Ezért az időt 0 és egy óra közé szorítjuk: ha középen az eltérés 5 alatti, a felső fél számít, különben az alsó, és így tovább."
+          },
+          "matching": {
+            "title": "Olyan gyors, mint a papír 180 °C-on: tinta 122,8 °C-on",
+            "setting": "Tinta 100-as előnnyel, a lap 180 °C-on.",
+            "reads": "Az a hőmérséklet, amelyen a tinta olyan gyorsan barnul, mint a papír 180 °C-on.",
+            "why": "A logaritmusos képletet más úton ellenőrzi.",
+            "step": "Azt a hőmérsékletet keressük, amelyen a tempó a 180 °C-os századrésze, mert a tinta ezt az előnyével behozza. 0 és 180 °C között felezéssel szorítjuk közre."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "honeycoil": {
+      "view_fall": "A mézszál a nyílástól a tányérig, mellette az alja nagyító alatt",
+      "view_chart": "Menetek másodpercenként az esési magasság szerint, az Ön beállításával",
+      "at": {
+        "spoon": "Csorgasson mézet egy kanálról. Közvetlenül a kenyér fölött a szál nem fut tovább egyenesen: körben fekszik le, menet menetre, mint egy kötél.",
+        "here": "Itt beállíthatja, milyen magasról esik, milyen sűrű a méz, és mennyi folyik belőle. A nagyító a szál alját mutatja, szükség esetén lassítva."
+      },
+      "play": {
+        "title": "Csorgassa a mézet",
+        "hint": "Emelje feljebb a nyílást, és figyelje, mi lesz a szállal, a körrel és a tempóval.",
+        "thick": "Sűrű méz",
+        "runny": "Folyós méz",
+        "height": "Esési magasság",
+        "height_hint": "A nyílástól odáig, ahol a méz megáll.",
+        "viscosity": "Viszkozitás",
+        "viscosity_hint": "Kinematikai viszkozitás. A gombok két megmért mézet állítanak be: 350 és 60 cm²/s. A meleg méz folyósabb.",
+        "flow": "Átfolyás",
+        "flow_hint": "Ennyi méz folyik másodpercenként. Egy teáskanál körülbelül 5 mL.",
+        "opening": "Nyílás",
+        "opening_hint": "Ilyen széles a szál legfelül.",
+        "caption_fall": "Balra az egész esés arányosan, a nagyon vékony szálak kissé megerősítve. Jobbra a szál alja nagyító alatt.",
+        "slower": "A forgás {{times}}-szoros lassításban látható.",
+        "real_time": "A forgás valós idejű.",
+        "caption_chart": "Minden vonal felfelé tízszer gyorsabb. A pont az Ön beállítása. A szürke sávban az igazi méznek több lehetséges tempója van.",
+        "tiles": {
+          "turns": "Menet másodpercenként",
+          "coil": "A kör átmérője",
+          "thread": "A szál vastagsága a körben",
+          "hanging": "Vastagság közvetlenül fölötte",
+          "landing": "Sebesség lent",
+          "start": "Sebesség a nyílásban"
+        },
+        "status": {
+          "none": "{{height}} cm-ről a kör nem lenne szélesebb magánál a szálnál. A modellben így nem alakul ki menet.",
+          "push": "{{height}} cm-ről: {{turns}} menet másodpercenként. Főleg a felülről jövő tolás tartja fenn a kört.",
+          "weight": "{{height}} cm-ről: {{turns}} menet másodpercenként. Főleg a szál saját súlya hajlítja körbe.",
+          "hop": "{{height}} cm-ről: a modellben {{turns}} menet másodpercenként. Itt az igazi méznek két-három tempója is lehet, és ugrálhat közöttük.",
+          "inertia": "{{height}} cm-ről: {{turns}} menet másodpercenként. Itt főleg a gyors szál lendülete számít."
+        }
+      },
+      "chart": {
+        "turns": "Menet másodpercenként",
+        "height": "Esési magasság, cm"
+      },
+      "model": {
+        "fall": "A szál a nyílásról lóg, és a saját súlyával húzza önmagát. Lefelé egyre gyorsabb, ezért vékonyabb, hiszen minden keresztmetszeten ugyanannyi méz halad át. A viszkozitás fékezi ezt a nyúlást.",
+        "stretch": "Bal oldalt egy mézdarab gyorsulása, jobb oldalt a súlya és a szomszédos darabok viszkózus húzása.",
+        "squeezed": "Lent a gyors szál már nyugvó mézbe ütközik. Összenyomódik, és kissé megvastagszik. Az 1,2-es tényezőt egy doktori értekezés két fényképéből vettük.",
+        "thread": "A szál átmérőjének fele a körben, az átfolyásból és a lenti sebességből.",
+        "circle": "A körnek pontosan annyi szálat kell felvennie, amennyi felülről érkezik.",
+        "laid": "Bal oldalt a kör által másodpercenként lerakott hossz, jobb oldalt az érkező hossz.",
+        "three": "Hogy milyen szűk a kör, azt a méz hajlítással szembeni ellenállása dönti el. Ezt valami kiegyensúlyozza: a felső tolás, a súly vagy a tehetetlenség. A kutatás mindhárom esetre ismer egy forgási sebességet.",
+        "rates": "A három forgási sebesség: a tolással, a súllyal és a tehetetlenséggel szemben.",
+        "joined": "Ez az egyenlet összekapcsolja a hármat. Egy tartomány mélyén szinte csak a sajátja marad meg.",
+        "hop": "A súly és a tehetetlenség között nyugtalanabb a helyzet. Ott a szál lógó része ingaként együtt lenghet, és ugyanaz a méz ugyanabból a magasságból két-három különböző tempót vehet fel. A modell csak egyet ismer, és az túl gyors: a szilikonolajjal végzett mérésekhez képest itt 1,2–2-szer olyan gyorsan forog.",
+        "measured": "Ezen a nyugtalan tartományon kívül a modell a szilikonolajjal mért pontok többségét valamivel több mint 10 %-on belül eltalálja. Ez nem egészen független: az 1,36-os és a 0,43-os tényező ugyanezekből a kísérletekből származik. A sűrű mézre 7 cm-ről, tehát a nyugtalan tartományban, a modell 4,0 menetet ad másodpercenként. A mért érték 2,5, és ennyit ad a disszertáció saját számítása is.",
+        "thick": "Magasabbról a szál többnyire gyorsabban forog, de nem mindig. Ahol főleg a tolás tartja fenn a kört, ott a forgás a magassággal lassul. Ilyen a nagyon sűrű folyadék vékony szála, ha a nyílás egy centiméternél alacsonyabban van: a modellben az 1000 cm²/s-os szilikonolaj 0,4 cm-ről 1,3 menetet tesz másodpercenként, 0,8 cm-ről csak 0,8-at (0,0038 mL/s, 0,68 mm-es nyílás)."
+      },
+      "computed": {
+        "upwards": "A számítás a szál aljától halad felfelé, lépésről lépésre. Ott lent már semmi sem húzza a szálat, ezért a nyúlás az alján nulla.",
+        "system": "Ugyanaz az egyenlet két lépésre bontva: hogyan változik a sebesség, és hogyan változik ez a változás.",
+        "search": "A szál aljának sebessége előre nem ismert. Az oldal kipróbál egyet, felfelé számol, amíg a szál olyan lassú nem lesz, mint a nyílásban, és megnézi, milyen magasan van. Aztán javít, amíg a magasság stimmel. A görbe 60 ilyen szálból áll.",
+        "left_out": "Kimaradt a felületi feszültség, a levegő és a halom, amely rövidíti az esést. A modellben a szál egyenesen lóg, a kanál nem mozog, és a méz mindenütt egyforma meleg. A rajzolt torony alul olyan gyorsan süllyed, ahogy felül nő."
+      },
+      "table": {
+        "height": "Magasság, cm",
+        "speed": "Seb. lent, cm/s",
+        "thread": "Szál, mm",
+        "coil": "Kör, mm",
+        "turns": "Menet / s",
+        "caption": "Ugyanaz a sűrű méz, minden alkalommal kétszeres magasságból. A szál és a kör átmérő. A 6 cm a nyugtalan tartományba esik: ott az igazi méz inkább lassabban forog, mint itt a modellben."
+      },
+      "sweet": {
+        "answer": "Mert a szál gyorsabban érkezik, mint ahogy lent a méz el tud folyni. Már ott fekvő mézbe ütközik. Felülről jön az utánpótlás, ezért az alja összenyomódik. Ilyen karcsú dolog ezt nem bírja: oldalra kihajlik. A szál lefekszik, az utánpótlás pedig egyre tovább tolja. Körben ez visszafordulás nélkül a végtelenségig mehet. Hogy balra vagy jobbra, az mindegy neki.",
+        "faster": "Ha a méz magasabbról esik, a szál gyorsabban és vékonyabban érkezik. 12-ről 24 cm-re lent 3,2-szer olyan gyors lesz, és mivel a vékony szál könnyebben hajlik, a kör is összehúzódik. Több szál rövidebb kerületen: ez 5,5-ször annyi menet másodpercenként.",
+        "low": "Ha a kanalat körülbelül 1 cm-nél alacsonyabban tartja, a szál vastag marad, és nem alakul ki kör. Ha pedig csorgatás közben mozgatja, a körök hurkokká és hullámokká húzódnak szét. A kutatók ezt folyékony varrógépnek hívják.",
+        "buckling_link": "Az acélvonalzó is kihajlik, ha felülről nyomják:"
+      },
+      "symbols": {
+        "v": "a méz sebessége",
+        "dash": "változás lefelé centiméterenként",
+        "g": "nehézségi gyorsulás",
+        "nu": "kinematikai viszkozitás",
+        "v1": "sebesség a szál alján",
+        "a": "a szál sugara a körben",
+        "Q": "átfolyás",
+        "R": "a kör sugara",
+        "Omega": "szögsebesség, 2π-szer a másodpercenkénti menetek",
+        "OmegaV": "ugyanez, ha a tolás számít",
+        "OmegaG": "ugyanez, ha a súly számít",
+        "OmegaI": "ugyanez, ha a tehetetlenség számít",
+        "H": "esési magasság",
+        "u": "a sebesség természetes logaritmusa",
+        "s": "nyúlás: a sebesség relatív növekedése centiméterenként"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "honeycoil_a": "a szál sugara a körben",
+        "honeycoil_Q": "átfolyás",
+        "honeycoil_v1": "sebesség a szál alján",
+        "honeycoil_H": "esési magasság",
+        "honeycoil_g": "nehézségi gyorsulás",
+        "honeycoil_nu": "kinematikai viszkozitás",
+        "honeycoil_n": "menetek másodpercenként",
+        "honeycoil_v0": "sebesség a nyílásban",
+        "honeycoil_k": "segédszám: mennyire nyújtja a súly a szálat"
+      },
+      "cases": {
+        "honeycoil": {
+          "photo": {
+            "title": "A szál a fényképen",
+            "setting": "300 cm²/s-os szilikonolaj 5 cm-ről, 0,093 mL/s egy 5 mm-es nyílásból.",
+            "reads": "A szál átmérője a körben.",
+            "why": "Az 1,2-es tényező ebből és egy másik fényképből származik. Az eset megmutatja, mennyire illik."
+          },
+          "slow": {
+            "title": "Nagyon alacsonyan, nagyon lassan",
+            "setting": "1000 cm²/s-os szilikonolaj 0,48 cm-ről, 0,0038 mL/s egy 0,68 mm-es nyílásból.",
+            "reads": "Ennyi menetet rak le az olaj másodpercenként.",
+            "why": "Egy nyomtatott ábráról leolvasva, egy kör a mért pontok közül. A modell két tényezője ugyanebből a kísérletsorozatból származik."
+          },
+          "middle": {
+            "title": "Közepes magasságból",
+            "setting": "300 cm²/s-os szilikonolaj 13,9 cm-ről, 0,094 mL/s egy 5 mm-es nyílásból.",
+            "reads": "Ennyi menetet rak le az olaj másodpercenként.",
+            "why": "Egy nyomtatott ábráról leolvasva, egy kör a mért pontok közül. A modell két tényezője ugyanebből a kísérletsorozatból származik."
+          },
+          "fast": {
+            "title": "Nagy magasságból",
+            "setting": "300 cm²/s-os szilikonolaj 20,6 cm-ről, 0,094 mL/s egy 5 mm-es nyílásból.",
+            "reads": "Ennyi menetet rak le az olaj másodpercenként.",
+            "why": "Ezt is az ábráról olvastuk le. Itt szinte csak a tehetetlenség számít, és egy kicsivel vékonyabb szál már sokkal gyorsabban forog. A modell két tényezője ugyanebből a kísérletsorozatból származik."
+          },
+          "stretch": {
+            "title": "Csak a viszkozitás fékez",
+            "setting": "A legsűrűbb méz, 2000 cm²/s, 2 cm-ről, 0,08 mL/s egy 8 mm-es nyílásból.",
+            "reads": "A szál aljának sebessége.",
+            "why": "Ilyen lassan és sűrűn a tehetetlenség nem játszik szerepet, és az egyenlet kézzel is megoldható.",
+            "step": "A forrás a k egyenletét adja meg. Tehetetlenség és az alján ható húzás nélkül a nyúlás egyenletéből v₁ = v₀/cos²(k/2) következik."
+          },
+          "fall": {
+            "title": "Majdnem szabadesés",
+            "setting": "A legfolyósabb méz, 5 cm²/s, 30 cm-ről, 0,1 mL/s a legszélesebb, 50 mm-es nyílásból.",
+            "reads": "A szál aljának sebessége.",
+            "why": "A folyós méz nagy magasságból szinte kőként zuhan. A viszkozitás még egy kicsit fékezi.",
+            "step": "A forrás a vastagságot adja meg: a₁ ∼ (Q²/gH)^¼. A Q = π·a²·v összefüggéssel és az esés törvényével v₁ = √(2gH) adódik."
+          }
+        }
+      }
+    }
+  }
+}

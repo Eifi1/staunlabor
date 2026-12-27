@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "honeycoil": {
+      "view_fall": "Il filo di miele dall’apertura al piatto e, accanto, il suo piede sotto la lente",
+      "view_chart": "Giri al secondo in funzione dell’altezza di caduta, con la sua impostazione",
+      "at": {
+        "spoon": "Lasci colare del miele da un cucchiaio. Appena sopra il pane il filo non prosegue dritto: si adagia in cerchi, spira su spira, come una corda.",
+        "here": "Qui imposta da quale altezza cade, quanto è denso il miele e quanto ne scorre. La lente mostra il piede del filo, al rallentatore se serve."
+      },
+      "play": {
+        "title": "Faccia colare il miele",
+        "hint": "Alzi l’apertura e osservi che cosa succede a filo, cerchio e velocità.",
+        "thick": "Miele denso",
+        "runny": "Miele liquido",
+        "height": "Altezza di caduta",
+        "height_hint": "Dall’apertura fino a dove il miele si ferma.",
+        "viscosity": "Viscosità",
+        "viscosity_hint": "Viscosità cinematica. I pulsanti impostano due mieli misurati: 350 e 60 cm²/s. Il miele caldo è più liquido.",
+        "flow": "Portata",
+        "flow_hint": "Quanto miele scorre al secondo. Un cucchiaino contiene circa 5 mL.",
+        "opening": "Apertura",
+        "opening_hint": "La larghezza del filo in cima.",
+        "caption_fall": "A sinistra l’intera caduta in scala, i fili molto sottili un po’ rinforzati. A destra il piede sotto la lente.",
+        "slower": "La rotazione è rallentata {{times}} volte.",
+        "real_time": "La rotazione è mostrata in tempo reale.",
+        "caption_chart": "Ogni linea verso l’alto è dieci volte più veloce. Il punto è la sua impostazione. Nella fascia grigia il miele vero ha più velocità possibili.",
+        "tiles": {
+          "turns": "Giri al secondo",
+          "coil": "Diametro del cerchio",
+          "thread": "Spessore del filo nel cerchio",
+          "hanging": "Spessore appena sopra",
+          "landing": "Velocità in basso",
+          "start": "Velocità nell’apertura"
+        },
+        "status": {
+          "none": "Da {{height}} cm il cerchio non sarebbe più largo del filo stesso. Così nel modello non si forma alcun giro.",
+          "push": "Da {{height}} cm: {{turns}} giri al secondo. È soprattutto la spinta dall’alto a mantenere il cerchio.",
+          "weight": "Da {{height}} cm: {{turns}} giri al secondo. È soprattutto il peso del filo a curvarlo in cerchio.",
+          "hop": "Da {{height}} cm: {{turns}} giri al secondo nel modello. Qui il miele vero può avere due o tre velocità e saltare dall’una all’altra.",
+          "inertia": "Da {{height}} cm: {{turns}} giri al secondo. Qui conta soprattutto lo slancio del filo veloce."
+        }
+      },
+      "chart": {
+        "turns": "Giri al secondo",
+        "height": "Altezza di caduta, cm"
+      },
+      "model": {
+        "fall": "Il filo pende dall’apertura e tira su sé stesso con il proprio peso. Verso il basso va più veloce e quindi si assottiglia, perché da ogni sezione passa la stessa quantità di miele. La viscosità frena questo allungamento.",
+        "stretch": "A sinistra l’accelerazione di un pezzetto di miele, a destra il suo peso e la trazione viscosa dei pezzetti vicini.",
+        "squeezed": "In basso il filo veloce incontra miele già fermo. Viene compresso e si ispessisce un po’. Il fattore 1,2 lo abbiamo ricavato da due foto di una tesi di dottorato.",
+        "thread": "Metà del diametro del filo nel cerchio, dalla portata e dalla velocità in basso.",
+        "circle": "Il cerchio deve accogliere esattamente tanto filo quanto ne arriva dall’alto.",
+        "laid": "A sinistra la lunghezza che il cerchio depone al secondo, a destra quella che arriva.",
+        "three": "Quanto è stretto il cerchio lo decide la resistenza del miele a piegarsi. Qualcosa la bilancia: la spinta dall’alto, il peso o l’inerzia. Per ciascuno dei tre casi la ricerca conosce una velocità di rotazione.",
+        "rates": "Le tre velocità di rotazione: contro la spinta, contro il peso, contro l’inerzia.",
+        "joined": "Questa equazione unisce le tre. Ben dentro un intervallo resta quasi solo la sua.",
+        "hop": "Tra peso e inerzia c’è agitazione. Lì la parte sospesa del filo può oscillare come un pendolo, e lo stesso miele può assumere due o tre velocità diverse dalla stessa altezza. Il modello ne conosce una sola, ed è troppo alta: rispetto a misure con olio di silicone, qui gira da 1,2 a 2 volte più in fretta.",
+        "measured": "Fuori da questa zona agitata il modello coglie la maggior parte dei punti misurati con olio di silicone con uno scarto di poco più del 10 %. Non è del tutto indipendente: i fattori 1,36 e 0,43 vengono dagli stessi esperimenti. Per il miele denso da 7 cm, quindi nella zona agitata, il modello dà 4,0 giri al secondo. Ne sono stati misurati 2,5, e tanti ne dà anche il calcolo della tesi.",
+        "thick": "Da più in alto il filo di solito gira più in fretta, ma non sempre. Dove è soprattutto la spinta a mantenere il cerchio, la velocità di rotazione cala con l’altezza. È così per un liquido molto denso e un filo sottile, con l’apertura a meno di un centimetro: nel modello l’olio di silicone da 1000 cm²/s fa 1,3 giri al secondo da 0,4 cm, ma solo 0,8 da 0,8 cm (0,0038 mL/s, apertura di 0,68 mm)."
+      },
+      "computed": {
+        "upwards": "Si calcola dal piede verso l’alto, passo dopo passo. Laggiù nulla tira più il filo, quindi l’allungamento al piede è zero.",
+        "system": "La stessa equazione in due passi: come cambia la velocità e come cambia quel cambiamento.",
+        "search": "La velocità al piede non è nota in anticipo. La pagina ne prova una, risale finché il filo è lento come nell’apertura e guarda a che altezza si trova. Poi corregge finché l’altezza torna. La curva è fatta di 60 fili così.",
+        "left_out": "Sono tralasciati la tensione superficiale, l’aria e il mucchio, che accorcia la caduta. Nel modello il filo pende dritto, il cucchiaio sta fermo e il miele è ovunque alla stessa temperatura. La torre disegnata affonda in basso tanto in fretta quanto cresce in alto."
+      },
+      "table": {
+        "height": "Altezza, cm",
+        "speed": "Vel. in basso, cm/s",
+        "thread": "Filo, mm",
+        "coil": "Cerchio, mm",
+        "turns": "Giri al s",
+        "caption": "Lo stesso miele denso, ogni volta da altezza doppia. Filo e cerchio sono diametri. 6 cm cade nella zona agitata: lì il miele vero gira piuttosto più lentamente che qui nel modello."
+      },
+      "sweet": {
+        "answer": "Perché il filo arriva più in fretta di quanto il miele in basso possa scorrere via. Incontra miele già fermo. Dall’alto ne spinge altro, quindi il suo piede viene compresso. Una cosa così snella non regge: si piega di lato. Il filo si corica, e quello che segue lo spinge sempre avanti. In cerchio può continuare all’infinito senza tornare indietro. A sinistra o a destra, per lui è uguale.",
+        "faster": "Se il miele cade da più in alto, il filo arriva più veloce e più sottile. Da 12 a 24 cm in basso è 3,2 volte più veloce e, poiché un filo sottile si piega più facilmente, si restringe anche il cerchio. Più filo su una circonferenza più corta: ecco 5,5 volte più giri al secondo.",
+        "low": "Se tiene il cucchiaio a meno di circa 1 cm, il filo resta spesso e non si forma alcun cerchio. E se lo muove mentre versa, i cerchi si stirano in anelli e onde. I ricercatori la chiamano la macchina da cucire fluida.",
+        "buckling_link": "Anche un righello d’acciaio si piega di lato se lo si preme dall’alto:"
+      },
+      "symbols": {
+        "v": "velocità del miele",
+        "dash": "variazione per centimetro verso il basso",
+        "g": "accelerazione di gravità",
+        "nu": "viscosità cinematica",
+        "v1": "velocità al piede del filo",
+        "a": "raggio del filo nel cerchio",
+        "Q": "portata",
+        "R": "raggio del cerchio",
+        "Omega": "velocità angolare, 2π per i giri al secondo",
+        "OmegaV": "la stessa quando conta la spinta",
+        "OmegaG": "la stessa quando conta il peso",
+        "OmegaI": "la stessa quando conta l’inerzia",
+        "H": "altezza di caduta",
+        "u": "logaritmo naturale della velocità",
+        "s": "allungamento: aumento relativo della velocità per centimetro"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "honeycoil_a": "raggio del filo nel cerchio",
+        "honeycoil_Q": "portata",
+        "honeycoil_v1": "velocità al piede del filo",
+        "honeycoil_H": "altezza di caduta",
+        "honeycoil_g": "accelerazione di gravità",
+        "honeycoil_nu": "viscosità cinematica",
+        "honeycoil_n": "giri al secondo",
+        "honeycoil_v0": "velocità nell’apertura",
+        "honeycoil_k": "numero ausiliario: quanto il peso allunga il filo"
+      },
+      "cases": {
+        "honeycoil": {
+          "photo": {
+            "title": "Il filo della foto",
+            "setting": "Olio di silicone da 300 cm²/s da 5 cm, 0,093 mL/s da un’apertura di 5 mm.",
+            "reads": "Il diametro del filo nel cerchio.",
+            "why": "Il fattore 1,2 viene da questa foto e da una seconda. Il caso mostra quanto si adatta."
+          },
+          "slow": {
+            "title": "Bassissimo, lentissimo",
+            "setting": "Olio di silicone da 1000 cm²/s da 0,48 cm, 0,0038 mL/s da un’apertura di 0,68 mm.",
+            "reads": "Quanti giri depone l’olio al secondo.",
+            "why": "Letto da una figura stampata, un cerchio tra i punti misurati. Due fattori del modello vengono dalla stessa serie di esperimenti."
+          },
+          "middle": {
+            "title": "Da media altezza",
+            "setting": "Olio di silicone da 300 cm²/s da 13,9 cm, 0,094 mL/s da un’apertura di 5 mm.",
+            "reads": "Quanti giri depone l’olio al secondo.",
+            "why": "Letto da una figura stampata, un cerchio tra i punti misurati. Due fattori del modello vengono dalla stessa serie di esperimenti."
+          },
+          "fast": {
+            "title": "Da molto in alto",
+            "setting": "Olio di silicone da 300 cm²/s da 20,6 cm, 0,094 mL/s da un’apertura di 5 mm.",
+            "reads": "Quanti giri depone l’olio al secondo.",
+            "why": "Anche questo letto dalla figura. Qui conta quasi solo l’inerzia, e un filo appena più sottile gira già molto più in fretta. Due fattori del modello vengono dalla stessa serie di esperimenti."
+          },
+          "stretch": {
+            "title": "Frena solo la viscosità",
+            "setting": "Il miele più denso, 2000 cm²/s, da 2 cm, 0,08 mL/s da un’apertura di 8 mm.",
+            "reads": "La velocità al piede del filo.",
+            "why": "Così lento e denso, l’inerzia non ha alcun ruolo e l’equazione si risolve a mano.",
+            "step": "La fonte dà l’equazione per k. Senza inerzia e senza trazione al piede, l’equazione dell’allungamento dà v₁ = v₀/cos²(k/2)."
+          },
+          "fall": {
+            "title": "Caduta quasi libera",
+            "setting": "Il miele più liquido, 5 cm²/s, da 30 cm, 0,1 mL/s dall’apertura più larga, 50 mm.",
+            "reads": "La velocità al piede del filo.",
+            "why": "Il miele liquido da molto in alto cade quasi come un sasso. La viscosità lo frena ancora un po’.",
+            "step": "La fonte dà lo spessore, a₁ ∼ (Q²/gH)^¼. Con Q = π·a²·v e la legge di caduta si ottiene v₁ = √(2gH)."
+          }
+        }
+      }
+    }
+  }
+}

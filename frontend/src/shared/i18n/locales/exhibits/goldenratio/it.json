@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "goldenratio": {
+      "at": {
+        "claim": "Se si divide una linea in modo che il tutto stia alla parte maggiore come la maggiore sta alla minore, si ha la sezione aurea: circa 1,618 a 1. Si dice che si nasconda in templi, quadri e conchiglie. Qui misura Lei: una stella a cinque punte, il Partenone di Atene e bastoncini di lunghezza sorteggiata.",
+        "try": "Scelga due lunghezze e veda quante volte la più corta sta nella più lunga. In basso ogni coppia dell’oggetto è un trattino. Poi riduca la tolleranza, cioè affini il righello, e guardi quali centri restano."
+      },
+      "lengths": {
+        "whole": "linea intera",
+        "long": "parte lunga fino al taglio",
+        "short": "parte corta fino al taglio",
+        "middle": "parte centrale tra i tagli",
+        "low_step": "larghezza del gradino più basso",
+        "top_step": "larghezza del gradino più alto",
+        "column": "spessore di una colonna",
+        "gap": "spazio tra due colonne",
+        "height": "altezza: {{from}} → {{to}}",
+        "ground": "suolo",
+        "step": "gradino più alto",
+        "capital": "cima delle colonne",
+        "beam": "bordo superiore delle travi",
+        "apex": "punta del frontone",
+        "stick": "bastoncino {{number}}"
+      },
+      "view": {
+        "beyond": "altri {{number}} oltre 4"
+      },
+      "view_pentagram": "Una stella a cinque punte con due lunghezze segnate a colori; sotto, i rapporti di tutte le coppie su una scala da 1 a 4.",
+      "view_parthenon": "Uno schizzo della facciata del Partenone con due lunghezze segnate a colori; sotto, i rapporti di tutte le coppie su una scala da 1 a 4.",
+      "view_sticks": "Bastoncini di lunghezza sorteggiata uno accanto all’altro, due a colori; sotto, i rapporti di tutte le coppie su una scala da 1 a 4.",
+      "view_trick": "Quante coppie centrano la sezione aurea quando la tolleranza scende dal 10 % allo 0,01 %: per la stella ne restano 3, per i bastoncini sorteggiati il numero scende verso zero. La linea del Partenone corre vicino a quella dei bastoncini e finisce all’1 %.",
+      "trick": {
+        "pentagram": "stella, 6 coppie",
+        "parthenon": "Partenone, 91 coppie",
+        "lots": "bastoncini a sorte, 91 coppie, in media",
+        "axis": "tolleranza",
+        "caption": "Centri per la sezione aurea. Verso sinistra il righello si fa più fine, dieci volte a ogni passo dell’asse. La linea del Partenone finisce all’1 %, perché qui le sue misure non sono note con più precisione."
+      },
+      "play": {
+        "title": "Appoggi il metro",
+        "hint": "Si confronta sempre la lunghezza maggiore con la minore.",
+        "thing": "Si misura",
+        "things": {
+          "pentagram": "Stella",
+          "parthenon": "Partenone",
+          "sticks": "Bastoncini"
+        },
+        "first": "Lunghezza A",
+        "second": "Lunghezza B",
+        "tolerance": "Tolleranza",
+        "tolerance_hint": "Di tanto un rapporto può scostarsi da quello cercato e valere ancora come centro.",
+        "target": "Rapporto cercato",
+        "sticks": "Numero di bastoncini",
+        "sticks_hint": "Ogni lunghezza fino a un metro è ugualmente probabile.",
+        "next": "Prossimo centro",
+        "draw": "Altri bastoncini",
+        "caption": "In basso: ogni trattino è una coppia, la fascia colorata la tolleranza, il triangolino la coppia mostrata. La facciata del Partenone è solo uno schizzo. Le sue misure sono per lo più arrotondate al piede intero: sotto l’1 % circa di tolleranza i centri lì non dicono nulla.",
+        "ratio_tile": "Rapporto tra A e B",
+        "hits_tile": "Centri",
+        "expected_tile": "Bastoncini a sorte, in media",
+        "status": {
+          "hits": "Centri per {{target}} ± {{tolerance}} %: {{hits}} su {{pairs}} coppie.",
+          "exact": "La coppia mostrata: {{ratio}}, a meno dello 0,01 % da {{target}}.",
+          "above": "La coppia mostrata: {{ratio}}, sopra {{target}} di {{off}} %.",
+          "below": "La coppia mostrata: {{ratio}}, sotto {{target}} di {{off}} %.",
+          "counts": "Vale.",
+          "misses": "Non vale."
+        }
+      },
+      "sweet": {
+        "answer": "No, non dappertutto. Nella stella a cinque punte c’è davvero: lì si può dimostrare, e i tre centri restano, per quanto fine sia il righello. Anche al Partenone ci sono centri, ma non più di quanti ce ne si aspetta da bastoncini sorteggiati.",
+        "numbers": "Da 14 lunghezze del Partenone nascono 91 coppie. Con una tolleranza del 2 %, 2 di esse centrano la sezione aurea. Se fossero bastoncini sorteggiati, centrerebbero in media 2,25. Se ne trovano dunque altrettanti dove non c’è nulla di nascosto. Un righello più fine qui non aiuta: le colonne e l’altezza totale sono arrotondate al piede intero, e sotto l’1 % circa è l’arrotondamento a decidere che cosa centra. Questo non smentisce un’intenzione, manca soltanto la prova.",
+        "others": "Cerchi √3 invece di φ al Partenone: al 2 % ci sono 4 centri, più che per la sezione aurea. Chi cerca un solo numero non se ne accorge."
+      },
+      "model": {
+        "intro": "La sezione aurea è una regola per dividere. Ne segue un solo numero.",
+        "definition": "Se si divide la parte maggiore per la minore, si ottiene lo stesso che dividendo le due insieme per la maggiore. Ne segue un’equazione per φ con una sola soluzione positiva.",
+        "star": "Nella stella a cinque punte non è voluta, segue dagli angoli. Il pentagono regolare che la circonda ha lati lunghi quanto la parte lunga di ogni linea. E il triangolo fatto di due linee e di un lato ne contiene uno più piccolo della stessa forma.",
+        "cuts": "Dai triangoli simili segue la riga in alto, cioè la stessa regola di prima. E si continua: ogni lunghezza sulla linea è φ volte la successiva più corta. Sono i tre centri.",
+        "hit": "Nessuna misura è esatta, perciò serve una tolleranza. Una coppia fa centro se il suo rapporto si scosta da quello cercato al massimo di questa parte. George Markowsky, nella sua critica del 1992, ammetteva circa il 2 %; la pagina comincia da lì.",
+        "tape": "Al Partenone il risultato dipende da dove comincia il metro. Il gradino più alto è largo 101 piedi. Misurando fino al bordo superiore delle travi, è 2,25 volte l’altezza; fino alla punta del frontone, 1,72 volte. Se l’altezza parte dal suolo e non dal gradino più alto, è 1,56 volte. Da qualche parte nei gradini c’è dunque un inizio che dà 1,618.",
+        "disputed": "Adolf Zeising sosteneva nell’Ottocento che la cima delle colonne divide l’intera altezza nella sezione aurea. Con le misure arrotondate di questa pagina torna: 65 su 40 piedi fa 1,625. I due centri al 2 % sono quest’unica divisione, letta due volte. Se i costruttori lo volessero è controverso.",
+        "beauty": "E piace di più? Verso il 1876 Gustav Fechner trovò che i rettangoli vicini alla sezione aurea erano scelti più spesso. Esperimenti successivi si contraddissero. In una rassegna del 1995 Christopher Green concluse che effetti simili sembrano esistere, ma che sono sensibili a metodi trascurati.",
+        "nature": "Si cita spesso anche il guscio del nautilo. Cresce come una spirale logaritmica, ma le misure non vi confermano la sezione aurea. Nelle spirali di molte piante, invece, c’è davvero.",
+        "to_sunflower": "Come ci arriva un girasole:",
+        "to_penrose": "Un disegno che non può farne a meno:"
+      },
+      "computed": {
+        "lengths": "Della stella sono dati solo cinque punti su un cerchio. I tagli e le lunghezze si calcolano da lì; φ non compare in nessun punto del calcolo. Del Partenone, cinque altezze e quattro larghezze vengono da due libri, e conta ogni distanza tra due altezze. La lunghezza dei bastoncini è sorteggiata.",
+        "chance": "Così spesso fa centro una coppia di bastoncini sorteggiati. Che il più lungo superi r volte il più corto ha la probabilità 1/r. La differenza tra i valori ai due bordi della tolleranza è la probabilità di stare in mezzo. Questo passo è ricavato qui.",
+        "expected": "Tra n bastoncini ci sono n(n − 1)/2 coppie. In media ne centrano tante così, anche se due coppie condividono un bastoncino.",
+        "numbers": "Per φ e il 2 %, una coppia fa centro con una probabilità del 2,47 %. Già 10 bastoncini danno 45 coppie, e in circa due sorteggi su tre almeno una fa centro. Per 3 : 2 la probabilità è ancora dell’8 % maggiore che per φ: i rapporti piccoli capitano più spesso.",
+        "left_out": "Le lunghezze del Partenone non sono né sorteggiate né indipendenti tra loro. Il confronto con i bastoncini è quindi un riferimento, non un test. Le fonti arrotondano in modo diverso, e l’altezza totale di 65 piedi viene da un opuscolo sulla replica di Nashville. Che cosa volessero i costruttori, nessuna misura può dirlo."
+      },
+      "symbols": {
+        "larger": "parte maggiore",
+        "smaller": "parte minore",
+        "phi": "sezione aurea, 1,618…",
+        "whole": "linea intera della stella",
+        "side": "lato del pentagono attorno alla stella",
+        "long": "parte lunga della linea",
+        "short": "parte corta della linea",
+        "middle": "parte centrale tra i due tagli",
+        "r": "rapporto tra la lunghezza maggiore e la minore",
+        "z": "rapporto cercato",
+        "t": "tolleranza come frazione, 0,02 per il 2 %",
+        "p": "probabilità che una coppia faccia centro",
+        "E": "centri in media",
+        "n": "numero di bastoncini"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "goldenratio_a": "linea intera della stella",
+        "goldenratio_b": "parte lunga della linea",
+        "goldenratio_c": "parte corta della linea",
+        "goldenratio_m": "parte centrale tra i due tagli",
+        "goldenratio_phi": "sezione aurea, 1,618…",
+        "goldenratio_w": "larghezza del gradino più alto",
+        "goldenratio_h": "altezza sopra il gradino più alto",
+        "goldenratio_H": "altezza totale",
+        "goldenratio_s": "altezza dei tre gradini, 65 − 59",
+        "goldenratio_d": "altezza delle colonne",
+        "goldenratio_E": "centri in media",
+        "goldenratio_n": "numero di bastoncini",
+        "goldenratio_t": "tolleranza come frazione"
+      },
+      "cases": {
+        "goldenratio": {
+          "cosine": {
+            "title": "Stella: 1,618034",
+            "setting": "La stella, la linea intera e la sua parte lunga.",
+            "reads": "Wikipedia: la sezione aurea è due volte il coseno di 36°, e ogni taglio nella stella divide così la linea.",
+            "why": "Verifica le lunghezze misurate con un angolo e non con φ stesso."
+          },
+          "cuts": {
+            "title": "Tre centri con il righello più fine",
+            "setting": "La stella con la tolleranza minima, 0,01 %.",
+            "reads": "Wikipedia: linea e parte lunga, lunga e corta, corta e parte centrale stanno tutte nel rapporto φ.",
+            "why": "Verifica che queste tre coppie restino e che non se ne aggiunga nessun’altra."
+          },
+          "front": {
+            "title": "Partenone fino alle travi: 2,25",
+            "setting": "La larghezza del gradino più alto e l’altezza da lì al bordo superiore delle travi.",
+            "reads": "Livio: 101 piedi e 3,75 pollici diviso 45 piedi e 1 pollice fa circa 2,25.",
+            "why": "Verifica le misure della facciata con un rapporto calcolato in un libro, arrotondato a due decimali."
+          },
+          "gable": {
+            "title": "Partenone fino al frontone: 1,72",
+            "setting": "La stessa larghezza, l’altezza ora fino alla punta del frontone.",
+            "reads": "Livio, da Markowsky: con 59 piedi di altezza fa circa 1,72.",
+            "why": "Verifica che un’altra fine del metro dia un altro rapporto. Il libro arrotonda a due decimali."
+          },
+          "column": {
+            "title": "La divisione di Zeising: 1,625",
+            "setting": "L’altezza intera dal suolo alla punta del frontone e la parte fino alla cima delle colonne.",
+            "reads": "Livio: Zeising vedeva l’intera altezza divisa nella sezione aurea dalla cima delle colonne. Wilson: 65 piedi in tutto, colonne di 34 piedi.",
+            "why": "Verifica il centro migliore al Partenone.",
+            "step": "I gradini sono alti 65 − 59 = 6 piedi. La cima delle colonne sta quindi a 6 + 34 = 40 piedi, e 65/40 = 1,625."
+          },
+          "lots": {
+            "title": "A sorte: 2,25 centri in media",
+            "setting": "14 bastoncini sorteggiati, tolleranza del 2 %.",
+            "reads": "Wikipedia: due grandezze stanno nella sezione aurea se il loro rapporto è uguale a quello tra la loro somma e la maggiore, cioè φ.",
+            "why": "Verifica quanti centri dà il caso da solo.",
+            "step": "Il più lungo di due bastoncini supera r volte l’altro con la probabilità 1/r. Tra 0,98 φ e 1,02 φ sta il 2,47 % delle coppie, e 14 bastoncini danno 91 coppie."
+          }
+        }
+      }
+    }
+  }
+}

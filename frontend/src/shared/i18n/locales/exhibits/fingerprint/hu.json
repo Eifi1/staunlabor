@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "fingerprint": {
+      "view_finger": "Balra az ujj az érzékelőn, megjelölt pontjaival, jobbra a tárolt pontok gyűrűkként a leolvasottakra fektetve",
+      "view_errors": "Hány pont egyezett az egyes próbákon, felül a saját ujjal, alul idegen ujjakkal",
+      "view_strangers": "Idegen ujjak hány pontja egyezik: egyetlen helyzetben kiszámítva és a legjobb helyzetben megszámolva",
+      "at": {
+        "lines": "Az ujjbegyet finom bőrvonalak borítják. Itt-ott egy vonal véget ér, vagy kettéágazik. Az ilyen helyek neve minúcia, itt egyszerűen pont. Az automatikus összehasonlítás többnyire ezekre támaszkodik.",
+        "sensor": "Itt egy ujj fekszik egy érzékelőn. A saját ujjról csak egy lista van eltárolva: 36 pont, mindegyiknek a helye és a vonal iránya. Tegye fel a saját vagy egy idegen ujjat, és döntse el, hány pontnak kell egyeznie.",
+        "drawn": "Minden ujj sorsolt, egyik sem valódi lenyomat. Az Ön ujjáról ez az oldal semmit sem olvas le és semmit sem tárol."
+      },
+      "finger": {
+        "sensor": "az érzékelőn",
+        "compared": "összehasonlítva",
+        "caption": "Balra: a körök vonalvégek, a négyzetek elágazások; az elmosódott helyeket az érzékelő nem olvasta le. Jobbra: a gyűrűk a tárolt pontok, akkorák, mint a tűrés. A kitöltött gyűrűnél a hely és az irány is egyezik."
+      },
+      "errors": {
+        "owner": "Saját ujj: {{tries}} próbából {{out}} elutasítva",
+        "strangers": "Idegen ujjak: {{tries}} próbából {{let_in}} beengedve",
+        "axis": "egyező pontok",
+        "caption": "Minden próba annál a pontszámnál számít, amelyet elért. A szaggatott vonaltól jobbra a zár kinyílik. A hibák más színűek."
+      },
+      "strangers": {
+        "once": "egyetlen helyzetben (számítva)",
+        "best": "a legjobb helyzetben (100 idegen ujj)"
+      },
+      "play": {
+        "title": "Ujj az érzékelőre",
+        "hint": "Tegye fel a saját, majd egy idegen ujjat. Azután számoltasson további próbákat, és tolja el a küszöböt.",
+        "again": "Új ujjak",
+        "who": "Kinek az ujja?",
+        "owner": "Saját",
+        "stranger": "Idegen",
+        "needed": "Szükséges pontok",
+        "needed_hint": "Ennyi pontnak kell egyeznie, hogy a zár kinyíljon.",
+        "read": "Leolvasott pontok",
+        "read_hint": "A 36 pontból átlagosan ennyit ismer fel az érzékelő. Rossz lenyomatnál kevesebbet. A számlálás ezután elölről kezdődik.",
+        "tries": "Próbák fajtánként",
+        "tries_hint": "Ennyiszer került fel a saját ujj, és ennyi idegen. A rajz az utolsó próbát mutatja.",
+        "agree_tile": "Egyező pontok",
+        "needed_tile": "Ebből szükséges",
+        "strangers_tile": "Beengedett idegenek",
+        "owner_tile": "Elutasított saját ujj",
+        "status": {
+          "count": "Egyező pontok: {{agree}}, szükséges: {{needed}}.",
+          "owner_open": "A zár felismeri a saját ujjat.",
+          "owner_shut": "A zár elutasítja a saját ujjat: ez hiba.",
+          "stranger_shut": "Az idegen ujj kint marad.",
+          "stranger_open": "A zár beengedi az idegen ujjat: ez hiba."
+        }
+      },
+      "sweet": {
+        "answer": "Ebben a modellben a telefon nem a teljes képről ismeri fel az ujjat. A tárolt pontokat úgy fekteti a leolvasottakra, hogy minél több egybeessen, és megszámolja őket. Ha elég van belőlük, kinyílik.",
+        "twelve": "Elég tizenkettő? Ha egy idegen ujj pontjait egyetlenegyszer fektetjük le, egy tanulmány számítása szerint átlagosan csak 1,3 egyezik. Tizenkettő vagy több nagyjából 2 milliárd esetből egyszer fordulna elő. Az összehasonlítás azonban sok helyzet közül a legjobbat keresi, és sok ujjon hasonlóan futnak a vonalak. Így az első sorsolás 100 idegen ujja átlagosan 7,9 pontot ér el, és közülük 4 eljut tizenkettőig.",
+        "caption": "Idegen ujjak, ha a pontok 80 %-át olvassák le: az ennyi egyező pontot adó esetek aránya.",
+        "choice": "Ha több pontot követelünk, az idegenek inkább kint maradnak, de a saját ujjat is inkább elutasítja a zár. Ha a pontok 80 %-át olvassák le, az első sorsolásban minden 14 és 21 pont közötti küszöb az összes próbát helyesen ítéli meg. 50 %-nál egyik sem. Akkor csak az marad, hogy eldöntsük, melyik hiba a kevésbé súlyos."
+      },
+      "model": {
+        "intro": "A bőrön vonalak vannak, közöttük barázdák. Ahol új vonal jelenik meg, ott vagy magában kezdődik, és egy véget látunk, vagy egy barázda kezdődik egy vonal közepén, és a vonal elágazik. Mindkettő ugyanaz a fajta hely, ezért egy egész lenyomat egyetlen képlettel megrajzolható.",
+        "lines": "Ahol ψ koszinusza pozitív, ott vonal van, másutt barázda. Az első rész egyenletes vonalakat rajzol egy középpont köré. Az összeg minden tagja egy vonalat ad hozzá a saját pontjánál. Hogy ott vég vagy elágazás keletkezik, az a többi pontból adódik.",
+        "tolerance": "Ugyanannak az ujjnak két lenyomata sosem egészen egyforma: a bőr összenyomódik és megnyúlik, és az érzékelő nem olvas le mindent. Ezért az összehasonlításhoz tűrés kell.",
+        "agree": "Két pont egyezik, ha legfeljebb 0,76 mm-re vannak egymástól, és irányuk legfeljebb 22,5°-kal tér el. Egy tanulmányban mindkét feltétel külön-külön ugyanazon ujj pontjainak 97,5 %-ára teljesült.",
+        "chance": "Milyen gyakran egyeznek véletlenül különböző ujjak pontjai? A tanulmány M helyre osztja a lenyomatot, és mindkét ujj pontjait úgy osztja szét rajtuk, mint a kihúzott kártyákat.",
+        "once": "Ennyi az esélye annak, hogy egyetlen, rögzített helyzetben pontosan q pont egyezik: először ugyanarra a helyre kell esniük, azután az irányuknak is egyeznie kell.",
+        "study": "Két, egyenként 36 pontos ujjnál a tanulmány pontosan tizenkét közös pontra 6,1 · 10⁻⁸-t ad meg. Valódi lenyomatokkal és a legjobb helyzetet kereső programmal jóval többet talált: átlagosan 26 pontos lenyomatoknál különböző ujjak 100 párjából 3-nak tíz vagy több közös pontja volt.",
+        "phone": "Egy telefon a pontokon kívül mást is felhasználhat. Az Apple azt írja, hogy a Touch ID a pórusok okozta apró eltéréseket is figyeli, és nem tárol képet az ujjról. Annak esélye, hogy egy idegen ujjat egy tárolttal összetéveszt, szerinte 1 az 50 000-hez. Egy négyjegyű kódot 1 a 10 000-hez eséllyel lehet kitalálni.",
+        "police": "A kézi összehasonlításhoz Angliában és Walesben 2001-ig legalább 16 közös pontot követeltek meg, azóta ott nincs rögzített szám. Franciaországra a Wikipédia 12-t említ. Ilyenkor emberek az ellentmondásokat is keresik. Ez a modell csak azt számolja, ami egyezik.",
+        "touch_link": "Hogyan veszi észre az üveg egyáltalán az ujjat:",
+        "birthday_link": "Miért illik össze sok közül könnyebben kettő:"
+      },
+      "computed": {
+        "fingers": "Minden ujj 12,2 mm széles és 15,3 mm magas ovális, 36 ponttal sorsolt helyeken; két pont sosincs 1 mm-nél közelebb egymáshoz. Ez négyzetmilliméterenként 0,246, annyi, amennyit 100 valódi lenyomaton számoltak. A vonalak egy középpontot vesznek körül, vagy hurokban visszafordulnak. Feltevés, hogy három ujjból kettő hurkos.",
+        "place": "Az ujj minden próbán véletlenül elforgatva, legfeljebb 20°-kal, és eltolva, legfeljebb 1 mm-rel kerül az érzékelőre; ez is feltevés. Minden leolvasott pont kissé elcsúszik, úgy, hogy 97,5 % a tűrésen belül marad. Ha az ujj a helyén van, kezdődik az összehasonlítás.",
+        "best": "Minden tárolt pontot minden leolvasottra ráfektetünk, ha ehhez legfeljebb 30° fordítás kell. Minden helyzetben megszámoljuk, hány pont talál párt. A legnagyobb szám érvényes.",
+        "fit": "Végül a legjobb helyzetet az összes párjához igazítjuk, amíg ez újabb párokat hoz. Azt nem hasonlítjuk össze, hogy egy pont vég vagy elágazás: tisztátlan lenyomaton ez nem különböztethető meg biztosan.",
+        "picked": "Az első sorsolás válogatott, mert a saját ujján szép, tiszta örvény van. Az utána következő új sorsolások már nem.",
+        "left_out": "Kimaradtak a hamis pontok, amelyeket az érzékelő ott lát, ahol nincsenek, a bőr nyúlása, valamint a valódi lenyomatok ívei és háromszögei. A hurok közepén a képlet néha túl széles vonalat rajzol."
+      },
+      "symbols": {
+        "psi": "a vonalmintázat fázisa",
+        "d": "távolság a mintázat középpontjától",
+        "w": "két vonal távolsága, 0,463 mm",
+        "pn": "forgásirány az n-edik pontnál, 1 vagy −1",
+        "alpha": "szög, amely alatt a hely az n-edik pontból látszik",
+        "xy": "hely az ujjon",
+        "xyn": "az n-edik pont helye",
+        "dxy": "a két pont távolsága széltében és hosszában",
+        "dtheta": "a két irány különbsége",
+        "r0": "a hely tűrése, 0,762 mm",
+        "theta0": "az irány tűrése, 22,5°",
+        "P": "pontosan q egyező pont esélye",
+        "q": "helyben és irányban egyező pontok",
+        "rho": "helyben egyező pontok",
+        "A": "annak esélye, hogy ρ pont ugyanarra a helyre esik",
+        "B": "annak esélye, hogy ezek közül q iránya is egyezik",
+        "M": "helyek a lenyomaton",
+        "mn": "tárolt és leolvasott pontok",
+        "l": "annak esélye, hogy ugyanazon a helyen az irány is egyezik, 0,267",
+        "N": "egyező pontok a legjobb helyzetben",
+        "phi": "a tárolt pontok elforgatása",
+        "v": "a tárolt pontok eltolása",
+        "a": "1, ha az i-edik tárolt pont párt talál, különben 0"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fingerprint_P": "pontosan q egyező pont esélye",
+        "fingerprint_q": "helyben és irányban egyező pontok",
+        "fingerprint_rho": "helyben egyező pontok",
+        "fingerprint_M": "helyek a lenyomaton",
+        "fingerprint_mn": "tárolt és leolvasott pontok",
+        "fingerprint_l": "annak esélye, hogy ugyanazon a helyen az irány is egyezik, 0,267",
+        "fingerprint_area": "a lenyomat területe",
+        "fingerprint_w": "két vonal távolsága, 0,463 mm",
+        "fingerprint_r0": "a hely tűrése, 0,762 mm",
+        "fingerprint_D": "pontok területegységenként",
+        "fingerprint_ab": "az ovális fél szélessége és fél magassága",
+        "fingerprint_mean": "az egyező pontok átlagos száma",
+        "fingerprint_psi": "a vonalmintázat fázisa",
+        "fingerprint_pn": "forgásirány az n-edik pontnál, 1 vagy −1"
+      },
+      "cases": {
+        "fingerprint": {
+          "shared": {
+            "title": "Tizenkét közös pont 36-ból",
+            "setting": "Az első sorsolás hatodik idegen ujja: a legjobb helyzetében tizenkét pont egyezik.",
+            "reads": "Pontosan tizenkét egyező pont esélye egyetlen helyzetben.",
+            "why": "A tanulmány számítását ellenőrzi a legismertebb példáján, 6,10 · 10⁻⁸. A kis eltérés abból ered, hogy a tanulmány a 0,267-et kerekítve adja meg."
+          },
+          "guideline": {
+            "title": "Egy nyom mind a tizenkét pontja",
+            "setting": "Az első sorsolás hatodik idegen ujja: a legjobb helyzetében tizenkét pont egyezik.",
+            "reads": "Annak esélye, hogy egy kis lenyomat mind a tizenkét pontja tizenkét idegennel egyezik.",
+            "why": "Ugyanazt a számítást ellenőrzi ott, ahol mindennek egyeznie kell. A tanulmány 1,22 · 10⁻²⁰-t ad meg."
+          },
+          "cells": {
+            "title": "104 hely egy kis érzékelőn",
+            "setting": "Az oldal kezdete: a saját ujj, a pontok 80 %-a leolvasva.",
+            "reads": "A vonalak teljes hossza, osztva a tűrés kétszeresével.",
+            "why": "Azt ellenőrzi, hány helyre oszlik egy lenyomat. A tanulmány érzékelője átlagosan 28 383 képpontot látott, ez 73,2 mm²."
+          },
+          "density": {
+            "title": "36 pont az oválison",
+            "setting": "A saját ujj, minden pont leolvasva.",
+            "reads": "A pontok száma, osztva az ovális területével.",
+            "why": "Azt ellenőrzi, hogy a pontok itt olyan sűrűn vannak-e, mint valódi ujjakon. A számlálás négyzetmilliméterenként 0,246-ot adott."
+          },
+          "by_chance": {
+            "title": "Átlagosan 1,34 pont véletlenül",
+            "setting": "Az első sorsolás tizedik idegen ujja.",
+            "reads": "A tárolt pontok szorozva a leolvasottakkal, szorozva a hely és az irány esélyével.",
+            "why": "Az egyetlen helyzet teljes eloszlását ellenőrzi egyszerre. Kézzel: 36 · 29 · 0,267/208 = 1,34.",
+            "step": "Minden leolvasott pont m/M eséllyel esik egy tárolt pont helyére, és l eséllyel akkor az iránya is egyezik. Ez mind az n pontra igaz, és az átlagok összeadhatók."
+          },
+          "one_line": {
+            "title": "Egyszer egy pont körül: eggyel több vonal",
+            "setting": "A saját ujj, minden pont leolvasva.",
+            "reads": "A fázis, az első pont körül egyszer végigösszegezve, teljes fordulatokban.",
+            "why": "Azt ellenőrzi, hogy minden pont pontosan egy vonalat ad hozzá. Ha a körben nem volna pont, 0 jönne ki.",
+            "step": "Körbehaladva a ponthoz tartozó szög egy teljes fordulattal nő. A fázis minden más része visszatér a kezdeti értékéhez. A fázis egy fordulata egy vonal a barázdájával."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "rollingshutter": {
+      "view_film": "A film egy képe: táj, amelyen vízszintes sötét csíkok futnak át",
+      "view_time": "A fény az idő mentén világos sávokként, és rajtuk ferdén, hogy mikor van nyitva a kamera egy-egy sora; jobbra a sorok világossága",
+      "view_trick": "Mennyi fény hiányzik a legsötétebb csíkból az expozíciós idő szerint: 10, 20 és 30 ms-nál semmi, közöttük egyre kevesebb",
+      "at": {
+        "phone": "Ha telefonnal filmez le egy képernyőt, néha sötét csíkok futnak át a képen. Szabad szemmel semmi sem látszik belőlük.",
+        "here": "Itt Ön állítja be a fényt és a kamerát. Fent fut a film, alatta látszik, mikor ég a fény, és mikor kap fényt a kép egy-egy sora."
+      },
+      "play": {
+        "title": "Villogó fény filmen",
+        "hint": "Először tolja el egy kicsit a fényt: a képszám többszörösénél a csíkok állnak, mellette emelkednek vagy süllyednek. Azután változtassa az expozíciót.",
+        "clean": "Csíkok nélkül",
+        "light": "Amit filmezünk",
+        "lights": {
+          "screen": "Képernyő",
+          "lamp": "Lámpa"
+        },
+        "fps": "Kép másodpercenként",
+        "light_hz": "Fény másodpercenként",
+        "light_hz_hint": "Ennyiszer jön a fény egy másodperc alatt. Az 50 Hz-es hálózaton égő lámpáé 100-szor, a 60 Hz-esen 120-szor.",
+        "duty": "Világítási idő",
+        "duty_hint": "Az idő azon része, amelyben a képernyő világítása ég. Minél kisebb, annál sötétebbnek látszik a képernyő. A lámpának nincs ilyenje: a fénye erősödik és gyengül. Itt hálózati periódusonként kétszer teljesen elsötétül; az izzólámpa csak kissé halványul, a csíkjai sokkal halványabbak.",
+        "exposure": "Expozíció",
+        "exposure_hint": "Ennyi ideig gyűjt fényt minden sor, legfeljebb addig, ameddig egy kép tart.",
+        "readout": "Kiolvasás",
+        "readout_hint": "Ennyivel az első sor után kerül sorra az utolsó. A kezdeti 20 ms feltevés; a kamerák ebben különböznek.",
+        "caption_film": "A film egy képe. Minden sor annyira fekete, amennyi fény a legvilágosabbhoz képest hiányzik belőle.",
+        "caption_time": "Jobbra az idő, lefelé a sorok. Színes: ég a fény. Ferde: ennyi ideig van nyitva egy-egy sor, ennél a képnél és a következőnél.",
+        "real_time": "A film valós időben fut.",
+        "slowed": "A film {{times}}× lassabban fut, hogy itt semmi se villanjon gyorsan.",
+        "stripes_tile": "Csíkok a képen",
+        "lacking_tile": "A legsötétebből hiányzó fény",
+        "passes_tile": "Egy helyen áthaladó csíkok",
+        "speed_tile": "Sebesség képmagasságban",
+        "status": {
+          "none": "Nem látszik csík: minden sor gyakorlatilag ugyanannyi fényt gyűjt, mindegyik {{periods}} perióduson át.",
+          "part_still": "Egy csíknál kevesebb fér a képbe, és az is áll.",
+          "part": "Egy csíknál kevesebb fér a képbe: az egész kép másodpercenként {{passes}} alkalommal világosodik és sötétedik.",
+          "still": "A csíkok állnak: két kép között a fénynek pontosan {{whole}} periódusa telik el. A legsötétebb csíkból a fény {{dark}} %-a hiányzik.",
+          "half": "Képről képre a csíkok a távolságuk felével ugranak. Nem lehet megmondani, hogy emelkednek-e vagy süllyednek.",
+          "up": "A csíkok emelkednek. Minden helyen másodpercenként {{passes}} alkalommal halad át egy. A legsötétebből a fény {{dark}} %-a hiányzik.",
+          "down": "A csíkok süllyednek. Minden helyen másodpercenként {{passes}} alkalommal halad át egy. A legsötétebből a fény {{dark}} %-a hiányzik."
+        }
+      },
+      "model": {
+        "light": "Sok képernyőt úgy sötétítenek, hogy a világítását gyorsan ki- és bekapcsolják. Minél tovább van kikapcsolva minden alkalommal, annál sötétebbnek látszik a kép. Némelyik ezt másodpercenként csak 180-szor teszi. A szem ezt többnyire egyenletes fénnyé olvasztja össze.",
+        "camera": "A telefon kamerája a képet többnyire nem egyszerre veszi fel. Egyik sort a másik után exponálja, fentről lefelé. A kész képen tehát különböző pillanatok sorai állnak egymás alatt.",
+        "open": "Ebben a pillanatban nyílik meg egy sor: összeadódik a kép kezdetéig eltelt idő és a képen lefelé megtett út ideje.",
+        "stripes": "Ennyi csík áll a képen. Amíg a kamera kiolvassa a képet, a fény ennyiszer jön. Az expozíció ezen nem változtat.",
+        "rolling": "Két kép között is telik az idő. Ha ez a fénynek pontosan egész számú periódusa, minden sor megint ugyanazt találja, és a csíkok állnak. Ha marad valami, ennyivel mennek tovább.",
+        "passes": "Ennyiszer halad át másodpercenként egy csík a kép egy helyén. Ha az érték pozitív, a csíkok emelkednek, ha negatív, süllyednek. 180,5 Hz-nél és másodpercenként 30 képnél ez 0,5.",
+        "speed": "Ennyi képmagasságot emelkednek a csíkok egy másodperc alatt. A kezdeti értékekkel egy csík 7,2 s alatt ér át az egész képen.",
+        "moving": "Ugyanezért torzítja el az ilyen kamera azt, ami gyorsan mozog: a haladó autó mellett a kerítés megdől, a légcsavar pedig görbének látszik. Ott is minden sor más pillanathoz tartozik."
+      },
+      "computed": {
+        "solved": "Az oldal zárt képletekkel számol, időlépések nélkül. 120 sorra határozza meg, mennyi fény esik abba az időbe, amíg a sor nyitva van.",
+        "screen": "A legvilágosabb és a legsötétebb sor fénye képernyő előtt, egy mindig világító képernyőéhez mérve. Az egész periódusok minden sornál egyformán számítanak. Csak a maradék eshet a világosba vagy a sötétbe.",
+        "lamp": "Ugyanez a lámpára, amelynek a fénye egy szinusz négyzeteként erősödik és gyengül. A plusz a legvilágosabb sorra érvényes, a mínusz a legsötétebbre. Az, hogy a lámpa hálózati periódusonként kétszer teljesen elsötétül, feltevés. A lámpák nagyon különbözők: az izzólámpa fénye csak kissé csökken, és a csíkjai sokkal halványabbak.",
+        "film": "Ha másodpercenként 2,5-nél több csík haladna át, a film villogna. Az oldal ilyenkor annyiszor lassabban mutatja, hogy ennyinél maradjon. A számok mindig a valós időre érvényesek.",
+        "left_out": "Kimaradtak azok a képernyők, amelyek maguk is soronként gyulladnak ki, mint a képcsövesek és sok szerves fénydiódás: ott más a csíkok száma. Hiányzik az utánvilágítás, a zaj és a valódi kamera javításai is."
+      },
+      "sweet": {
+        "answer": "A képernyő valóban villog, csak a szemnek túl gyorsan. A kamera a sorait egymás után exponálja. Egyes sorok több fényt kapnak el, mások kevesebbet, és így az időbeli villogásból csík lesz a képen. Ha a képek nem járnak egészen együtt a villogással, a csíkok vándorolnak.",
+        "exposure": "Eltűnnek, ha minden sor pontosan egész számú perióduson át van nyitva. Akkor mindegyik ugyanannyi világosat és sötétet lát, bármikor kezdi is. Az 50 Hz-es hálózaton égő lámpánál ez 1/100 s, 1/50 s és így tovább.",
+        "clean": "Ezeknél az expozíciós időknél nincsenek csíkok. A képszám ebben nem játszik szerepet.",
+        "still": "A jól választott képszám csak megállítja a csíkokat. Másodpercenként 25 képnél és 100 Hz-es fénynél állnak, de még ott vannak.",
+        "strobe_link": "Ugyanez csíkok helyett kerékkel:",
+        "sampling_link": "És ami akkor történik, ha egy hangot túl ritkán mérünk:"
+      },
+      "trick": {
+        "lacking": "A legsötétebb csíkból hiányzó fény, %",
+        "exposure": "Expozíció, ms",
+        "screen": "Képernyő, félidőben ég",
+        "lamp": "Hálózati lámpa",
+        "caption": "Másodpercenként 100-szor jövő fény. 10, 20 és 30 ms-nál semmi sem hiányzik. 15 ms-nál a képernyő előtt a fele hiányzik, a lámpa előtt 35 %. Ez a lámpa közben teljesen elsötétül."
+      },
+      "time": {
+        "lines": "Sorok, fentről lefelé",
+        "light": "Fény és nyitott sorok",
+        "picture": "Kép",
+        "axis": "Idő, ms"
+      },
+      "symbols": {
+        "t": "a sor megnyílásának pillanata",
+        "k": "a kép sorszáma, 0-tól",
+        "F": "képek száma másodpercenként",
+        "y": "a sor helye: 0 fent, 1 lent",
+        "T": "idő az első sortól az utolsóig",
+        "n": "a csíkok száma a képen",
+        "f": "hányszor jön a fény másodpercenként",
+        "s": "csíkok másodpercenként egy helyen",
+        "N": "az az egész szám, amelynél s a legközelebb van nullához",
+        "v": "sebesség felfelé, képmagasság másodpercenként",
+        "E": "egy sor expozíciós ideje",
+        "m": "periódusok egész száma",
+        "H": "a legvilágosabb sor fénye",
+        "h": "a legsötétebb sor fénye",
+        "x": "az expozíciós idő a fény periódusaiban",
+        "r": "az expozíció maradéka, kisebb egy periódusnál",
+        "D": "az idő azon része, amelyben a képernyő világít"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingshutter": {
+          "vga": {
+            "title": "4,4 csík a képen",
+            "setting": "Lámpa 120 Hz-cel, másodpercenként 25 kép, 36,7 ms az első sortól az utolsóig.",
+            "reads": "A másodpercenkénti fény szorozva a kiolvasás idejével.",
+            "why": "A csíkok számát ellenőrzi egy szabadalomban kiszámolt kamerán: az 523 sorból 480 lesz a kép."
+          },
+          "cycle": {
+            "title": "Egy egész perióduson át nyitva",
+            "setting": "Lámpa 100 Hz-cel, expozíció 10 ms.",
+            "reads": "Ha az expozíció egy periódusig tart, a legsötétebb csíkból semmi sem hiányzik.",
+            "why": "Azt ellenőrzi, hogy ennél az expozíciónál a csíkok teljesen eltűnnek."
+          },
+          "still": {
+            "title": "Álló csíkok",
+            "setting": "Lámpa 100 Hz-cel, másodpercenként 25 kép.",
+            "reads": "Ha a fény a képszám egész számú többszöröse, a sebesség nulla.",
+            "why": "Azt ellenőrzi, hogy minden kép ugyanott mutatja a csíkokat. A forrás szerint ha két ilyen képet kivonunk egymásból, nem marad csík."
+          },
+          "passes": {
+            "title": "Másodpercenként tízszer",
+            "setting": "Lámpa 100 Hz-cel, másodpercenként 30 kép.",
+            "reads": "A fény legkisebb távolsága a képszám egy többszörösétől.",
+            "why": "Azt ellenőrzi, hányszor halad át egy csík egy helyen: másodpercenként 10-szer.",
+            "step": "A forrás megnevezi mindazokat a frekvenciákat, amelyeket a mintavétel nem különböztet meg: a képszám többszöröseit adjuk hozzá vagy vonjuk le. A 100 Hz-ből így 10 Hz marad a legkisebb érték, mert a 90 háromszor 30."
+          },
+          "lamp": {
+            "title": "Sötét csíkok a lámpa alatt",
+            "setting": "Közben teljesen elsötétülő lámpa 100 Hz-cel, expozíció 4 ms.",
+            "reads": "Egy mínusz a legsötétebb és a legvilágosabb fény aránya.",
+            "why": "Azt ellenőrzi, mennyi hiányzik a legsötétebb csíkból: 0,862, vagyis 86 %.",
+            "step": "A forrás képletében egy koszinusz sorról sorra 1 és −1 között változik. A két széle adja a legvilágosabb és a legsötétebb sort. Az ottani f a hálózat frekvenciája, 50 Hz; a fény kétszer olyan gyakran jön."
+          },
+          "climb": {
+            "title": "Ilyen gyorsan emelkednek",
+            "setting": "Képernyő 180,5 Hz-cel, másodpercenként 30 kép, 20 ms kiolvasás.",
+            "reads": "A másodpercenkénti maradék osztva a képen lévő csíkok számával.",
+            "why": "A sebességet ellenőrzi: 0,139 képmagasság másodpercenként.",
+            "step": "A forrás szerint a sebesség attól függ, mennyit halad a fény a periódusában két kép között. Ez itt 6 periódus és egy hatvanad. A kép magassága 3,61 periódus, és ez másodpercenként 30-szor történik."
+          }
+        }
+      },
+      "symbols": {
+        "rollingshutter_f": "hányszor jön a fény másodpercenként",
+        "rollingshutter_F": "képek száma másodpercenként",
+        "rollingshutter_T": "idő az első sortól az utolsóig",
+        "rollingshutter_n": "a csíkok száma a képen",
+        "rollingshutter_E": "egy sor expozíciós ideje",
+        "rollingshutter_q": "a legsötétebb csíkból hiányzó fény aránya",
+        "rollingshutter_s": "csíkok másodpercenként egy helyen",
+        "rollingshutter_N": "egész szám",
+        "rollingshutter_v": "sebesség felfelé, képmagasság másodpercenként",
+        "rollingshutter_a": "a fény által az expozíció alatt befutott szög fele"
+      }
+    }
+  }
+}

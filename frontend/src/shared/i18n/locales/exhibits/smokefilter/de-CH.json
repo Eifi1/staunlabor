@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "smokefilter": {
+      "at": {
+        "lane": "Das Abgas eines Kohlekraftwerks strömt zwischen zwei langen Metallplatten hindurch. In der Mitte hängen dünne Drähte, am Ende steht der Kamin. Noch ist die Hochspannung ausgeschaltet, und dichter Rauch steigt auf.",
+        "play": "Schalten Sie die Hochspannung ein, und schauen Sie auf den Kamin. Machen Sie die Rauchkörner danach immer kleiner. Welche kommen am leichtesten durch?"
+      },
+      "view_lane": "Von oben eine Gasse zwischen zwei Metallplatten mit Drähten in der Mitte, durch die Rauchkörner ziehen; rechts daneben von der Seite ein Kamin, aus dem Rauch steigt",
+      "view_left": "Der Rauch, der noch im Gas ist, Meter für Meter: Unter Spannung sinkt er zuerst steil, dann immer flacher",
+      "view_size": "Zwei Kurven über der Grösse der Körner: Bei rund 0.3 Mikrometern kommt am meisten durch, bei kleineren und grösseren Körnern weniger; mit doppelt so langen Platten viel weniger",
+      "drawn": {
+        "out": "Geht hinaus: {{share}} % des Rauchs",
+        "out_least": "Geht hinaus: unter 0.1 % des Rauchs",
+        "wires": "Drähte: {{kv}} kV",
+        "wires_off": "Drähte: ausgeschaltet",
+        "plates": "Platten: {{metres}} m lang, geerdet"
+      },
+      "chart": {
+        "metres": "Weg zwischen den Platten, m",
+        "left": "Noch im Gas, %",
+        "left_caption": "Jeder weitere Meter nimmt fast denselben Anteil von dem, was noch da ist. Darum wird die Kurve immer flacher und erreicht null nie.",
+        "size": "Grösse der Körner, µm",
+        "through": "Kommt durch, %",
+        "short": "8 m Platten",
+        "long": "16 m Platten",
+        "size_caption": "Gerechnet für 30 kV und 1 m pro Sekunde. Von links nach rechts wird das Korn hundertmal grösser."
+      },
+      "play": {
+        "title": "Schalten Sie den Filter ein",
+        "hint": "Nach dem Umschalten dauert es einige Sekunden, bis der alte Rauch durch ist.",
+        "caption": "Die Gasse sehen Sie von oben, den Kamin von der Seite. Wie viele Körner an den Platten bleiben und wo, ist gerechnet. Ihr Zickzack, ihr Tempo und ihre Grösse sind nur gezeichnet.",
+        "power": "Hochspannung",
+        "power_off": "Aus",
+        "power_on": "Ein",
+        "grain": "Grösse der Körner",
+        "grain_hint": "1 µm ist ein Tausendstel Millimeter. Hier sind alle Körner gleich gross; echter Rauch ist gemischt.",
+        "voltage": "Spannung der Drähte",
+        "voltage_hint": "Laut der US-Umweltbehörde EPA arbeiten solche Filter mit 20 bis 100 kV, meist knapp unter der Spannung, bei der Funken springen.",
+        "plates": "Länge der Platten",
+        "plates_hint": "Eine Platte links, eine rechts, je 11.4 cm von den Drähten entfernt.",
+        "speed": "Tempo des Gases",
+        "speed_hint": "Für Flugasche nennt die EPA höchstens etwa 1.5 m pro Sekunde; schnelleres Gas reisst den Staub wieder von den Platten. Das rechnet dieses Modell nicht mit.",
+        "escaped_tile": "Geht zum Kamin hinaus",
+        "charges_tile": "Ladungen auf einem Korn",
+        "drift_tile": "Tempo zur Platte, am Ende",
+        "seconds_tile": "Zeit zwischen den Platten",
+        "worst_tile": "Am schwersten zu fangen",
+        "worst_escaped_tile": "Davon gehen hinaus",
+        "no_ions": "nur wenn der Filter arbeitet",
+        "status": {
+          "off": "Der Filter ist ausgeschaltet: Der ganze Rauch geht zum Kamin hinaus.",
+          "weak": "Zu wenig Spannung: Unter {{kv}} kV geben die Drähte in diesem Modell keine Ionen ab, und der ganze Rauch geht hinaus.",
+          "sparks": "Zu viel Spannung: Über {{kv}} kV springen Funken zu den Platten. In diesem Modell fängt der Filter dann nichts mehr.",
+          "clean": "In diesem Modell geht weniger als 0.1 % des Rauchs zum Kamin hinaus.",
+          "works": "In diesem Modell bleiben {{caught}} % des Rauchs an den Platten, und {{escaped}} % gehen zum Kamin hinaus."
+        }
+      },
+      "model": {
+        "intro": "Wie hält ein Kohlekraftwerk seinen Rauch zurück? Nicht mit einem Sieb: Es lädt den Rauch elektrisch auf und zieht ihn aus dem Gas. An den dünnen Drähten ist das elektrische Feld so stark, dass dort Ionen entstehen, also geladene Teilchen. Sie wandern zu den Platten und bleiben unterwegs an den Rauchkörnern hängen.",
+        "to_ionwind": "Solche Ionen schieben auch die Luft an:",
+        "charge": "Ein Korn lädt sich auf zwei Arten auf. Der erste Teil: Das Feld treibt Ionen auf das Korn, bis dessen eigene Ladung sie abstösst. Das wächst mit der Oberfläche. Der zweite Teil: Ionen treffen das Korn zufällig, weil sie sich in der Wärme bewegen. Das wächst nur mit dem Durchmesser.",
+        "counts": "In 8 s bei 30 kV sammelt ein Korn von 10 µm im Modell rund 14 500 Ladungen, eines von 0.1 µm nur etwa 7.",
+        "to_smokealarm": "Auch hier fängt Rauch Ionen ein:",
+        "drift": "Das Feld zieht am geladenen Korn, das Gas bremst es. Beides hält sich die Waage, und das Korn wandert mit stetigem Tempo zur Platte. Sehr kleine Körner schlüpfen zwischen den Gasmolekülen hindurch und werden schwächer gebremst: Bei 0.1 µm macht das ein Vierfaches aus.",
+        "to_millikan": "Geladene Tröpfchen, die in einem Feld schweben:",
+        "deutsch": "Das Gas wirbelt und mischt den Rauch immer neu. Darum nehmen die Platten in jedem Augenblick denselben Anteil von dem, was noch da ist. Diese Formel heisst nach Walter Deutsch, der sie 1922 herleitete.",
+        "dust": "An den Platten wächst eine Staubschicht. Sie wird von Zeit zu Zeit abgeklopft und fällt in einen Trichter. Ein Teil gerät dabei wieder ins Gas, und etwas Gas schleicht ganz an den Feldern vorbei. Die EPA rechnet bei Flugasche im Mittel mit 12 und 7 %. Ein einzelnes Feld liesse so mindestens 18 % durch, vier hintereinander noch 0.1 %. Unser Modell lässt beides weg.",
+        "soot": "Der Rauch ist hier Flugasche, die Asche der Kohle. Russ ist schwieriger: Er leitet gut, gibt seine Ladung an der Platte sofort ab und springt zurück ins Gas."
+      },
+      "computed": {
+        "ions": "Aus der Spannung folgt das Feld und daraus der Strom der Ionen; die Zahl mit der fünften Potenz ist an Abgas aus Kraftwerken angepasst. Der Strom gibt die Zahl der Ionen und diese die beiden Zeiten, in denen sich ein Korn auflädt. Das Gas ist 149 °C warm.",
+        "way": "Die Ladung wächst unterwegs, und mit ihr das Tempo zur Platte. Darum wird das Tempo über die Zeit aufsummiert. Das geht ohne Zwischenschritte; hier steht der Teil für die Feldladung.",
+        "spark": "Diese Faustformel der EPA sagt, wann Funken springen: bei 11.4 cm Abstand und 149 °C ab 35 kV. Ab 13.8 kV beginnen die Drähte zu wirken, wenn sie 2.7 mm dick sind.",
+        "low": "Kleine Körner fängt das Modell schlechter als der gemessene Filter, die grössten besser, denn es rechnet ohne Verluste. Für Körner von 0.2 bis 4.5 µm vergrössert der Bericht, aus dem die Formeln stammen, das Tempo zur Platte mit einem an Messungen angepassten Faktor. Diese Seite lässt ihn weg.",
+        "left_out": "Weggelassen sind auch die Ladung, die der Rauch selbst in das Feld bringt, und Staubschichten, die schlecht leiten und zurücksprühen. Körner unter 0.1 µm fehlen: Manche von ihnen bekommen gar keine Ladung."
+      },
+      "sweet": {
+        "share": "Der erste Trick: Die Kraft zieht nur am Rauch, nicht am Gas. Mit den Werten vom Anfang und eingeschalteter Spannung nimmt vom dritten Meter an jeder Meter rund 40 % dessen, was noch da ist. Nach 8 m sind 2.2 % übrig, nach 16 m noch 0.03 %.",
+        "size": "Der zweite Punkt überrascht: Am schwersten zu fangen sind mittelgrosse Körner. Grosse tragen viel Ladung. Die kleinsten tragen wenig, schlüpfen aber leicht durch das Gas. Dazwischen, bei rund 0.3 µm, fehlt beides: Im Modell kommen 26 % durch, bei 0.1 µm 19 %, bei 3 µm nur 2.2 %.",
+        "measured": "So ist es auch gemessen. Am Filter eines Kohlekraftwerks mit gleich viel Plattenfläche für das Gas war die Ausbeute bei etwa 0.4 µm am kleinsten: rund 91 %. Unser Modell kommt dort auf 85 %, knapp unter der Funkenspannung gerechnet. Nach Gewicht fällt das kaum auf, denn ein zehnmal kleineres Korn wiegt tausendmal weniger."
+      },
+      "symbols": {
+        "q": "Ladung eines Korns",
+        "d": "Durchmesser eines Korns",
+        "E": "elektrisches Feld: Spannung durch Abstand",
+        "t": "Zeit zwischen den Platten",
+        "tau": "Zeit, bis das Feld das Korn zur Hälfte aufgeladen hat",
+        "t0": "Zeit, nach der die Ladung durch Zufallstreffer nur noch langsam wächst",
+        "eps0": "elektrische Feldkonstante",
+        "k": "Boltzmann-Konstante",
+        "T": "Temperatur des Gases, von −273.15 °C an gezählt",
+        "e": "Ladung eines Elektrons",
+        "w": "Tempo des Korns zur Platte",
+        "Ep": "Feld an der Platte: E durch 1.75",
+        "C": "Korrektur für kleine Körner, die zwischen den Molekülen hindurchschlüpfen",
+        "eta": "Zähigkeit des Gases",
+        "n": "Rauch, der noch im Gas ist",
+        "n0": "Rauch am Anfang",
+        "A": "Fläche der Platten",
+        "Q": "Gas, das in einer Sekunde durchströmt",
+        "N": "Zahl der Ionen in einem Kubikmeter",
+        "j": "Strom der Ionen auf einen Quadratmeter Platte",
+        "b": "Tempo der Ionen je Feldstärke",
+        "v": "Tempo der Ionen durch die Wärme",
+        "s": "Abstand vom Draht zur Platte",
+        "Us": "Spannung, bei der Funken springen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokefilter": {
+          "spark": {
+            "title": "Wann springen Funken?",
+            "setting": "Drähte 11.4 cm von der Platte, Gas von 149 °C.",
+            "reads": "EPA, Handbuch zu den Kosten der Luftreinhaltung (2002): 35 000 V bei 11.4 cm und 149 °C.",
+            "why": "Prüft die höchste Spannung, bei der dieser Filter arbeitet."
+          },
+          "onset": {
+            "title": "Wann entstehen Ionen?",
+            "setting": "Ein Draht von 2.7 mm, 11.4 cm von der Platte, Gas von 149 °C.",
+            "reads": "EPA: das nötige Feld am Draht und die Spannung dazu; bei Drähten im Betrieb das 0.6-Fache. Bericht für Kalifornien (1982): ein Draht von 2.7 mm.",
+            "why": "Prüft die Spannung, unter der gar nichts geschieht.",
+            "step": "Die Quelle nennt die Formeln, aber kein Beispiel. Eingesetzt sind der Draht eines Filters aus dem Bericht und die Masse dieser Seite."
+          },
+          "charge": {
+            "title": "Wie viele Ladungen trägt ein Korn?",
+            "setting": "Ein Korn von 0.3 µm, 8 s bei 30 kV.",
+            "reads": "Bericht für Kalifornien: die Ladung als Summe zweier Teile, was recht gut zu Messungen passt. Die EPA rechnet ebenso.",
+            "why": "Prüft beide Arten der Aufladung zusammen, bei einer Grösse, bei der beide zählen.",
+            "step": "In der Gleichung des Berichts steht noch, wie gut das Korn elektrisch reagiert. Hier gilt es wie bei der EPA als leitend; dann wird dieser Faktor 3."
+          },
+          "steps": {
+            "title": "Der Weg in kleinen Schritten",
+            "setting": "Körner von 3 µm, 30 kV, 8 m Platten, 1 m pro Sekunde.",
+            "reads": "Bericht für Kalifornien: Das Gesetz von Deutsch, für jeden Zeitschritt mit der Ladung, die das Korn dann hat.",
+            "why": "Prüft die Formel, die ohne Schritte auskommt.",
+            "step": "Die 8 s werden in 20 000 Schritte geteilt. In jedem wandert das Korn mit dem Tempo, das es in der Mitte des Schritts hat."
+          },
+          "hardest": {
+            "title": "Am schwersten zu fangen",
+            "setting": "30 kV, 8 m Platten, 1 m pro Sekunde.",
+            "reads": "EPA: Das Tempo zur Platte ist meist bei rund 0.5 µm am kleinsten. Bericht für Kalifornien: Die Ausbeute ist zwischen 0.1 und 1 µm am kleinsten.",
+            "why": "Prüft, ob die mittleren Körner die schwierigsten sind. Das Modell findet 0.29 µm; die Quellen nennen selbst nur ungefähre Werte."
+          },
+          "plant": {
+            "title": "Gemessen an einem Kraftwerk",
+            "setting": "Körner von 0.4 µm, 35 kV, gleich viel Plattenfläche für das Gas wie am Kraftwerk.",
+            "reads": "Bericht für Kalifornien, Abbildung 5.1-1: rund 91 % Ausbeute bei 0.4 µm, 160 °C und 70 m² für jeden Kubikmeter pro Sekunde.",
+            "why": "Vergleicht das Modell mit einer Messung. Die Spannung am Kraftwerk ist nicht angegeben, hier steht sie knapp unter der Funkenspannung. Das Modell fängt weniger, 85 statt 91 %."
+          }
+        }
+      },
+      "symbols": {
+        "smokefilter_s": "Abstand vom Draht zur Platte",
+        "smokefilter_T": "Temperatur des Gases, von −273.15 °C an gezählt",
+        "smokefilter_d": "Durchmesser eines Korns",
+        "smokefilter_E": "elektrisches Feld: Spannung durch Abstand",
+        "smokefilter_t": "Zeit zwischen den Platten",
+        "smokefilter_share": "Anteil des Rauchs, der durchkommt",
+        "smokefilter_w": "Tempo des Korns zur Platte",
+        "smokefilter_Us": "Spannung, bei der Funken springen",
+        "smokefilter_Uc": "Spannung, ab der der Draht Ionen abgibt",
+        "smokefilter_Ec": "nötiges Feld an der Oberfläche des Drahts",
+        "smokefilter_r": "Radius des Drahts",
+        "smokefilter_delta": "Dichte des Gases, verglichen mit Luft von 20 °C",
+        "smokefilter_z": "Zahl der Ladungen auf einem Korn",
+        "smokefilter_tau": "Zeit, bis das Feld das Korn zur Hälfte aufgeladen hat",
+        "smokefilter_t0": "Zeit, nach der die Ladung durch Zufallstreffer nur noch langsam wächst",
+        "smokefilter_eps0": "elektrische Feldkonstante",
+        "smokefilter_k": "Boltzmann-Konstante",
+        "smokefilter_e": "Ladung eines Elektrons",
+        "smokefilter_wi": "Tempo zur Platte in der Mitte des Schritts i",
+        "smokefilter_dt": "Dauer eines Schritts",
+        "smokefilter_AQ": "Plattenfläche für jeden Kubikmeter Gas pro Sekunde"
+      }
+    }
+  }
+}

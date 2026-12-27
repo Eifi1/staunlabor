@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wirelesscharge": {
+      "at": {
+        "device": "In the charger lies a flat coil of wire, in the back of the phone a second one. Between them is nothing but plastic, glass or a table top. Alternating current in the lower coil makes a magnetic field, and that field drives a current in the upper one.",
+        "you": "Slide the phone aside and lift it. Find the place where nothing arrives at all, and then slide on."
+      },
+      "view_table": "Charger and phone cut through, with their coils, the field lines and the share that arrives",
+      "view_share": "The share that arrives over how far the phone lies aside: with a capacitor, without one, and with the charger’s current unchanged",
+      "view_coupling": "The coupling over the shift: it falls, passes through nought and is weakly negative further out",
+      "scene": {
+        "phone": "Phone",
+        "charger": "Charger",
+        "arrives": "{{share}}% arrives"
+      },
+      "chart": {
+        "with": "with capacitor",
+        "without": "without capacitor",
+        "held": "power with the charger’s current unchanged",
+        "percent": "share arriving, %",
+        "aside": "shift, mm",
+        "coupling": "Coupling k",
+        "from_below": "more field from below",
+        "from_behind": "more from behind"
+      },
+      "play": {
+        "title": "Shift the phone",
+        "hint": "How far aside does anything still arrive?",
+        "to_middle": "Middle",
+        "to_shifted": "2 cm aside",
+        "to_spot": "Dead spot",
+        "capacitor": "The phone has its coil",
+        "with": "with a capacitor",
+        "without": "without one",
+        "caption_table": "Cut through and seen from the side; the dots are the wires. Arrows: which way the charger’s field runs through the phone’s coil, not how strong it is. The bar shows the share that arrives at best.",
+        "caption_share": "Bold: your setting; the dot is your phone. The third curve shows what would be left of the power in the middle if the charger did not adjust its current.",
+        "offset": "Shift",
+        "offset_hint": "From the middle of one coil to the middle of the other.",
+        "gap": "Distance between the coils",
+        "gap_hint": "Upright: the casing, a cover or a table top.",
+        "quality": "Quality of the coils",
+        "quality_hint": "The higher, the less heat the wire makes. In mass production values around 100 are to be expected.",
+        "share_tile": "Arrives, at most",
+        "share_note_without": "without a capacitor: {{other}}%",
+        "share_note_with": "with a capacitor: {{other}}%",
+        "heat_tile": "Heat in the coils",
+        "heat_note": "for {{watts}} W to arrive",
+        "heat_none": "less than 1% would arrive",
+        "held_tile": "Power at the same current",
+        "held_note": "against the middle at the same height",
+        "coupling_tile": "Coupling k",
+        "coupling_note": "in the middle: {{middle}}",
+        "merit_tile": "Coupling times quality, U",
+        "merit_note": "with a capacitor the share depends on this alone",
+        "spot_tile": "Dead spot",
+        "spot_note": "this far from the middle, at this distance",
+        "status": {
+          "middle": "Exactly one above the other: at best {{share}}% arrives.",
+          "aside": "{{aside}} mm aside: at best {{share}}% still arrives, in the middle {{middle}}%.",
+          "dead": "Dead spot at {{spot}} mm: as much field runs up through the coil as down. Almost nothing arrives.",
+          "little": "Less than 1% arrives here: the coils share too little field.",
+          "beyond": "{{aside}} mm aside, beyond the dead spot at {{spot}} mm: the field on its way back brings {{share}}% again at best."
+        }
+      },
+      "sweet": {
+        "answer": "By way of the magnetic field. It rises in the middle of the lower coil and returns round the outside. If the phone lies above, the field passes through its coil, and because it changes all the time it drives a current there. A wooden table hardly disturbs it.",
+        "caption": "The coupling of the two coils 4 mm apart: what part of the field they have in common. Below nought more field runs through the phone from behind than from below.",
+        "spot": "The twist is the way back. Beside the coil the same field runs down again. With the coils 4 mm apart the two ways cancel 25.0 mm from the middle, although the coils still overlap: nothing arrives there. At 30 mm the way back prevails, and at best 66.8% arrives again.",
+        "real": "That holds for the model of two equal round coils in air. On real coils 30 mm across the same course was measured: falling, through nought, then weakly negative. Some newer chargers do not let it come to that: a ring of magnets pulls the phone to the middle."
+      },
+      "model": {
+        "intro": "Each coil here is ten round turns in one plane, 19 to 40 mm across. First comes how much field the two coils share, then how much power turns to heat in their wire on the way.",
+        "turns": "What one turn passes to another: a sum over all pairs of short pieces of wire. Pieces pointing the same way count positive, opposite ones negative, near ones more than far ones.",
+        "coupling": "All pairs of turns together, against one coil by itself. 1 would mean that the whole field is shared. In the middle it is 0.625 here, 20 mm aside 0.103. Typical values are 0.3 to 0.6.",
+        "losses": "Weak coupling does not yet mean that the power is lost. Field that misses the phone returns to the coil. In this model only that is lost which the current turns to heat in the wire. Weak coupling takes more current, and so makes more heat.",
+        "merit": "Coupling times quality. The quality compares the voltage the coil builds up with what its wire uses. Two coils twice as good make up for half the coupling.",
+        "share": "The largest share that can arrive, with a capacitor in the phone and the most favourable load. It depends on U alone.",
+        "numbers": "With a quality of 100 and 4 mm between them that is 96.9% in the middle and still 82.4% at 20 mm aside. For 5 W to arrive, 0.2 W turns to heat in the coils, aside 1.1 W. Even through 20 mm of table at most 85.9% would arrive in the middle.",
+        "capacitor": "The capacitor is the resonance. The phone’s coil resists the very current it is to deliver; a matching capacitor cancels that exactly, like a swing pushed in the right rhythm. Without it 94.3% still arrives in the middle, but at 20 mm aside only 34.5%, and 5 W cost 9.5 W of heat.",
+        "held": "If the charger held its current and the load stayed the same, the power would fall with the square of the coupling: to about half at 9 mm aside, to 2.7% at 20 mm. That is why a charger adjusts.",
+        "to_transformer": "With iron through both coils hardly any field goes astray:",
+        "to_rfid": "On far less power a card lives off its reader’s field:"
+      },
+      "computed": {
+        "closed": "The two coils have a hundred pairs of turns between them. The field of one turn is there as a formula; along the second the page sums in 32 even steps over half the way round. It finds the dead spot by halving a stretch thirty times. No steps in time are needed.",
+        "potential": "The vector potential of one turn. Summed along a second turn it gives M₁₂ for each ampere. K and E are worked out by the arithmetic–geometric mean.",
+        "general": "The share for both cases: σ is 0 with a capacitor and 1 without. x is the most favourable load. With σ = 0 this becomes the simple formula from above.",
+        "assumed": "Our choices are: two equal coils, ten turns in one layer, wire 1 mm thick, a quality of 100, a distance of 4 mm and 5 W for the phone. The diameters of 19 and 40 mm are what Wikipedia gives for a reference coil in a charger; there it is 20 turns in two layers, and in the phone a rectangle.",
+        "left_out": "Not in the model: the magnetic sheets behind the coils, which bring more field across, the metal in the phone, the losses of the electronics, and that a real load is seldom the most favourable. Many chargers also work a little off resonance on purpose. A capacitor in the charger too would not change the share here, only the voltage needed. A real device therefore gives other figures, not just slightly lower ones."
+      },
+      "symbols": {
+        "M12": "what two turns pass to each other",
+        "M": "what the whole coils pass to each other (mutual inductance)",
+        "mu0": "magnetic constant",
+        "l": "short pieces of the two wires, with their direction",
+        "s": "distance between the two pieces",
+        "k": "coupling of the two coils",
+        "L": "inductance of one coil",
+        "U": "coupling times quality",
+        "Q": "quality of a coil",
+        "omega": "angular frequency of the alternating current",
+        "R": "resistance of one coil",
+        "eta": "share of the power that arrives",
+        "P": "power in the phone, here and in the middle",
+        "k0": "coupling here and in the middle",
+        "A": "vector potential of the turn",
+        "I": "current in the turn",
+        "a": "radius of the turn",
+        "r": "distance from its axis",
+        "z": "height above its plane",
+        "g": "number from the two integrals",
+        "KE": "complete elliptic integrals of m",
+        "m": "measure of the place, 0 to 1",
+        "x": "most favourable load, against the coil’s resistance",
+        "N": "denominator: all the power that goes in",
+        "sigma": "0 with a capacitor, 1 without"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wirelesscharge_mu0": "magnetic constant",
+        "wirelesscharge_l": "short pieces of the two wires, with their direction",
+        "wirelesscharge_s": "distance between the two pieces",
+        "wirelesscharge_k": "coupling of the two coils",
+        "wirelesscharge_L": "inductance of one coil",
+        "wirelesscharge_U": "coupling times quality",
+        "wirelesscharge_Q": "quality of a coil",
+        "wirelesscharge_omega": "angular frequency of the alternating current",
+        "wirelesscharge_R": "resistance of one coil",
+        "wirelesscharge_eta": "share of the power that arrives",
+        "wirelesscharge_M": "mutual inductance",
+        "wirelesscharge_Mij": "mutual inductance of the ith and the jth turn",
+        "wirelesscharge_r": "radius of both turns",
+        "wirelesscharge_z": "distance between the two planes",
+        "wirelesscharge_d": "shift between the two middles",
+        "wirelesscharge_I1": "current in the charger’s coil",
+        "wirelesscharge_I2": "current in the phone’s coil",
+        "wirelesscharge_RL": "resistance of the load"
+      },
+      "cases": {
+        "wirelesscharge": {
+          "turns": {
+            "title": "Two turns side by side: −24.57 nH",
+            "setting": "Phone 30 mm aside, where the coupling is negative too. Reckoned with the source’s measures.",
+            "reads": "The sum over all pairs of short pieces of wire of the two circles.",
+            "why": "Checks the building block everything follows from, its sign included: the field comes from behind. The number is in a paper that reworks a handbook’s example."
+          },
+          "share": {
+            "title": "20 mm aside: 82.4%",
+            "setting": "4 mm apart, quality 100, with a capacitor.",
+            "reads": "The largest possible share, from coupling times quality alone.",
+            "why": "Checks the formula that sets the share with a capacitor. The U in it comes from the page itself."
+          },
+          "coils": {
+            "title": "The whole coils, piece by piece: 0.161",
+            "setting": "10 mm apart, 15 mm aside.",
+            "reads": "All hundred pairs of turns, divided by one coil’s inductance.",
+            "why": "Checks the coupling by a second way, without elliptic integrals.",
+            "step": "Each turn is cut into 64 straight pieces, and the formula for two circles is summed over all pairs of pieces. The inductance is added up too: each turn by itself by the formula for a circle of round wire, and what the turns of one coil pass to each other."
+          },
+          "bare": {
+            "title": "Without a capacitor: 34.5%",
+            "setting": "20 mm aside, 4 mm apart, quality 100, without a capacitor.",
+            "reads": "The current in the phone from the voltage passed to it, then the largest share over all loads.",
+            "why": "Checks what the capacitor is worth. The coupling in it comes from the page itself.",
+            "step": "The sources say that the field makes a voltage in the upper coil and that resonance helps when the coupling is weak. From that the circuit is set up, and the best load is closed in on by trying rather than by the page’s formula."
+          },
+          "measured": {
+            "title": "Measured on real coils: 0.43",
+            "setting": "Phone in the middle, 6.7 mm apart.",
+            "reads": "The distance is enlarged in the ratio of the diameters; the coupling stays the same.",
+            "why": "Holds the model against a measurement. At 0.46 it lies 8% higher; the source does not give the measured coils’ turns and inner diameter.",
+            "step": "The value is read off a graph, to about 0.01: coils 30 mm across, 5 mm apart, not shifted. The page’s coils are 40 mm across. If all lengths grow in the same ratio the coupling stays the same; so 5 becomes 6.7 mm."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "stethoscope": {
+      "at": {
+        "setup": "A la izquierda hay un pecho en el que late un corazón. Un trozo de piel tiembla con los ruidos del corazón, muy débilmente. Arriba se apoya en él la campana de un estetoscopio, una copa poco profunda, y un tubo lleva hasta el oído. Abajo, la misma piel está desnuda y un oído escucha sin tubo a la misma distancia.",
+        "you": "Ajuste el tono, la longitud del tubo y con qué firmeza se apoya la campana. La página calcula un modelo de piel y aire. No mide nada de usted ni dice nada sobre su salud."
+      },
+      "view": "La misma piel dos veces: arriba con campana y tubo hasta el oído, abajo libre, con capas de aire que se extienden y palidecen",
+      "view_pitch": "Curva: lo que llega al oído según el tono, con varios picos; a trazos, lo mismo con la campana apoyada sin apretar",
+      "view_trick": "Dos curvas según la distancia al oído: en el tubo el nivel se queda cerca de cero, al aire libre está muy por debajo y cae",
+      "scene": {
+        "chest": "pecho",
+        "tube": "por el tubo",
+        "open": "por el aire",
+        "ear": "al oído {{level}} dB",
+        "way": "{{cm}} cm"
+      },
+      "chart": {
+        "level": "nivel en el oído, dB",
+        "pitch": "tono, Hz",
+        "way": "distancia al oído, cm"
+      },
+      "play": {
+        "title": "Con tubo y sin él",
+        "hint": "¿Qué cree usted: cuánto se pierde en un tubo el doble de largo?",
+        "caption": "Los puntos son aire en el tubo: se apiña cuando la piel se levanta. Al aire libre, el empuje se dispersa. Todo a cámara lenta, con el movimiento enormemente exagerado y el tubo y la campana más gruesos que la escala de la longitud. 0 dB es la presión bajo la piel.",
+        "caption_pitch": "Lo que llega al oído por el tubo. El punto es su ajuste; a trazos, la campana apoyada sin apretar. Los picos son tonos propios del tubo; en uno real son más planos.",
+        "loose": "Apoyada sin apretar",
+        "pressed": "Apretada con firmeza",
+        "pitch": "Tono",
+        "pitch_hint": "Vibraciones por segundo. Los ruidos normales del corazón están entre unos 20 y 200 Hz.",
+        "tension": "Tensión de la piel",
+        "tension_hint": "Lo tirante que está la piel bajo la campana. Cuanto más se aprieta, más tirante.",
+        "length": "Longitud del tubo",
+        "length_hint": "El oído sin tubo está a la misma distancia.",
+        "bell": "Anchura de la campana",
+        "bell_hint": "El trozo de piel desnuda tiene la misma anchura.",
+        "tube_tile": "Por el tubo",
+        "tube_note": "frente a la presión bajo la piel",
+        "open_tile": "Por el aire libre",
+        "open_note": "a la misma distancia",
+        "wave_tile": "Longitud de la onda sonora",
+        "air_tile": "Aire encerrado",
+        "lows_tile": "Tonos graves frente a sin apretar",
+        "lows_note": "media de 20 a 100 Hz",
+        "highs_tile": "Tonos agudos frente a sin apretar",
+        "highs_note": "media de 500 a 1000 Hz",
+        "status": {
+          "alike": "En el modelo llegan {{tube}} dB por el tubo y {{open}} dB por el aire libre. El tubo aporta {{lead}} dB más. La presión es casi igual en sus dos extremos.",
+          "waves": "En el modelo llegan {{tube}} dB por el tubo y {{open}} dB por el aire libre. El tubo aporta {{lead}} dB más. Mide el {{share}} % de una onda, por eso la presión no es igual en todo él."
+        }
+      },
+      "sweet": {
+        "room": "Delante de la piel desnuda, el aire puede apartarse. Lo que la piel empuja se reparte hacia todos los lados, y cada vez que se duplica la distancia la presión se reduce a la mitad. En el tubo el aire no puede ir a ninguna parte: en un extremo empuja la piel y el otro lo cierra el oído. Así que se comprime.",
+        "long_wave": "A 50 Hz, un tono grave como los del corazón, una onda sonora mide 6,9 m. Un tubo de 60 cm es corto en comparación, por eso la presión sube y baja en él casi en todas partes a la vez. En el modelo llegan al oído 85 dB más que por el aire libre, unas 17 000 veces la presión.",
+        "caption": "En el modelo a 50 Hz, con una campana de 30 mm apoyada sin apretar. El tubo no pierde nada con la longitud. Incluso gana un poco, porque se acerca a un cuarto de onda.",
+        "pressing": "Si se aprieta la campana con firmeza, la piel se tensa y cede menos a los tonos graves. En el modelo faltan entonces de media 7,4 dB entre 20 y 100 Hz, y solo 1,6 entre 500 y 1000 Hz. Cuánto exactamente depende de las tensiones que hemos elegido. El modelo trata la membrana del otro lado de la pieza como una piel más tensa: no añade tonos agudos, quita graves.",
+        "measured": "Se dice a menudo: la campana para los tonos graves, la membrana para los agudos. En 2018, L. J. Nowak y K. M. Nowak compararon los dos lados de un estetoscopio con ruidos cardíacos reales. En los tonos más graves diferían como mucho en 8 dB; por encima de 200 Hz eran casi iguales."
+      },
+      "model": {
+        "intro": "Todos los niveles se comparan con la presión bajo la piel. 0 dB significa que en el oído es igual de grande. 20 dB menos es una décima parte de la presión.",
+        "closed": "La presión en el tubo: la piel le quita al aire encerrado el volumen ΔV. Cuanto menor es el espacio V, más sube la presión. Al principio, campana y tubo contienen juntos 16 ml. Solo es tan sencillo mientras el tubo sea mucho más corto que la onda.",
+        "open": "La presión al aire libre a la distancia r. Crece con el aire U que la piel mueve de un lado a otro por segundo, y con el tono. Vale si el trozo de piel es pequeño frente a la onda y a la distancia y el pecho está detrás como una pared.",
+        "skin": "En el modelo, la piel bajo la campana es una membrana redonda y tensa. Arriba figura el volumen que se abomba por cada pascal: muy tensa, cede poco. Abajo, la rapidez con que oscila por sí sola: 57 Hz sin apretar y 255 Hz apretada con firmeza.",
+        "own_tones": "Un tubo tiene también tonos propios. Con 60 cm, el primero está en el modelo a 125 Hz, y en el oído hay entonces 17 dB más que bajo la piel. Un cuarto de onda cabe en el tubo a 143 Hz; el tono queda algo más bajo porque el aire de la campana participa. Las paredes blandas y las fugas faltan en el modelo; aplanan esos picos.",
+        "laennec": "En 1816, el médico René Laennec enrolló un cuadernillo de papel en forma de cilindro, porque no era decoroso poner el oído sobre el pecho de una joven paciente. Oyó el corazón con más claridad que nunca con el oído desnudo, escribió. Su primer instrumento fue un cilindro hueco de madera de 25 cm de largo y 2,5 cm de grueso.",
+        "to_megaphone": "La contrapartida, un sonido que debe salir de un tubo:",
+        "to_heart": "Lo que hace mientras tanto el corazón:",
+        "to_bloodflow": "También la sangre misma se puede oír, pero con ultrasonidos:"
+      },
+      "computed": {
+        "no_time": "Aquí no corre el tiempo. Para cada tono, la página calcula con qué fuerza oscilan juntas la piel y el aire. Usa números complejos: uno solo lleva la fuerza y el retraso de una vibración.",
+        "skin": "Esta es la presión que necesita la piel por cada flujo de aire que empuja: un muelle amortiguado con masa, como en el curso. Por debajo de su propio tono cuenta la tensión; muy por encima, solo la masa. Por eso apretar cuesta sobre todo tonos graves.",
+        "tube": "La presión bajo la piel frente a la del oído. B dice cuánto mayor es la presión en la campana que en el oído. F es el flujo de aire que el tubo y la campana exigen a la piel por cada pascal en el oído. Γ contiene la longitud de la onda y el rozamiento en la pared estrecha.",
+        "chosen": "Elegidos, no medidos, son los 2 kg de tejido que oscilan por metro cuadrado, la amortiguación ζ = 0,5, el calibre de 5 mm, la profundidad de la campana de 6 mm y las tensiones: 10 N/m sin apretar, 200 N/m apretada con firmeza. En el brazo, C. Flynn y otros hallaron en 2011 entre 5,6 y 11,4 N/m según el lugar. Con otros valores, los números cambian. Pero con todos los ajustes de esta página el tubo aporta más de 50 dB.",
+        "left_out": "No están en el modelo: la bifurcación hacia los dos oídos, el tímpano que cede, las paredes blandas del tubo, las fugas, el ruido de la sala, la membrana como placa propia y el camino del sonido del corazón a la piel."
+      },
+      "symbols": {
+        "p": "presión en el tubo",
+        "p_open": "presión al aire libre",
+        "rho": "densidad del aire, 1,2",
+        "c": "velocidad del sonido, 343,2",
+        "dV": "volumen que la piel se abomba hacia dentro",
+        "V": "volumen del aire en la campana y el tubo",
+        "f": "tono",
+        "U": "flujo de aire que empuja la piel",
+        "r": "distancia al oído",
+        "Cs": "elasticidad de la piel: volumen por pascal",
+        "a": "radio de la campana",
+        "T": "tensión de la piel",
+        "f0": "tono en que la piel oscila por sí sola",
+        "sigma": "masa que oscila por metro cuadrado, 2",
+        "p0": "presión bajo la piel",
+        "L": "longitud del tubo",
+        "p_ear": "presión en el oído",
+        "omega": "2π por el tono",
+        "Zs": "resistencia de la piel: presión por flujo",
+        "x": "tono frente al propio de la piel",
+        "zeta": "amortiguación, 0,5",
+        "B": "presión en la campana frente a la del oído",
+        "F": "flujo que aporta la piel por pascal en el oído",
+        "Gamma": "amortiguación y giro de la onda por metro",
+        "S": "sección del tubo",
+        "VB": "volumen de la campana"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "stethoscope_rho": "densidad del aire, 1,2",
+        "stethoscope_c": "velocidad del sonido, 343,2",
+        "stethoscope_V": "volumen del aire en la campana y el tubo",
+        "stethoscope_f": "tono",
+        "stethoscope_U": "flujo de aire que empuja la piel",
+        "stethoscope_r": "distancia al oído",
+        "stethoscope_Cs": "elasticidad de la piel: volumen por pascal",
+        "stethoscope_a": "radio de la campana",
+        "stethoscope_T": "tensión de la piel",
+        "stethoscope_f0": "tono en que la piel oscila por sí sola",
+        "stethoscope_sigma": "masa que oscila por metro cuadrado, 2",
+        "stethoscope_p0": "presión bajo la piel",
+        "stethoscope_L": "longitud del tubo",
+        "stethoscope_C": "elasticidad del aire: volumen por presión",
+        "stethoscope_gamma": "cociente de las capacidades caloríficas del aire",
+        "stethoscope_P": "presión del aire al nivel del mar",
+        "stethoscope_D": "pérdida en la pared del tubo",
+        "stethoscope_level": "nivel en el oído frente a la presión bajo la piel",
+        "stethoscope_along": "nivel en el oído frente al de la campana",
+        "stethoscope_alpha": "amortiguación de la onda por metro",
+        "stethoscope_beta": "giro de la onda por metro",
+        "stethoscope_d": "calibre del tubo, 0,005",
+        "stethoscope_nu": "viscosidad del aire"
+      },
+      "cases": {
+        "stethoscope": {
+          "spring": {
+            "title": "El aire del tubo es un muelle",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "16,0 ml de aire ceden 0,113 ml por kilopascal.",
+            "why": "Comprueba el volumen de la campana y el tubo y la rigidez del aire. La página usa ρc² a 20 °C en lugar de γP al nivel del mar, lo que supone un 0,4 %."
+          },
+          "skin": {
+            "title": "La piel sin tensar oscila a 57 Hz",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "Una membrana redonda de 30 mm oscila por sí sola 57,1 veces por segundo.",
+            "why": "Comprueba la fórmula del tambor. Con el diámetro en vez del radio saldría la mitad."
+          },
+          "wall": {
+            "title": "La pared absorbe solo 0,4 dB",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "En 60 cm, una onda de 50 Hz pierde 0,43 dB por rozamiento y calor.",
+            "why": "Comprueba la fórmula de Kirchhoff para un tubo estrecho. Dice por qué la longitud cuesta tan poco."
+          },
+          "open": {
+            "title": "Sin tubo quedan −83 dB",
+            "setting": "50 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "El flujo de aire de la piel desnuda, repartido en la media esfera delante del pecho, a 60 cm: −83,24 dB.",
+            "why": "Comprueba la otra mitad de la comparación. Sin el pecho como pared serían 6 dB menos.",
+            "step": "La fuente da la presión de una fuente puntual en todo el espacio. Delante de una pared todo va hacia delante, es decir, el doble. El flujo se deduce de la piel amortiguada con ζ = 0,5."
+          },
+          "quarter": {
+            "title": "Un cuarto de onda en el tubo",
+            "setting": "143 Hz, 10 N/m, 60 cm, 30 mm.",
+            "reads": "En el oído, la presión es 18,5 dB mayor que en la campana.",
+            "why": "Comprueba la onda en el tubo cuando este ya no es corto. Sin pérdida en la pared casi no habría límite.",
+            "step": "Las ondas de ida y vuelta, con el oído cerrando, suman cosh(α + iβ)L. Su módulo al cuadrado es sinh² αL + cos² βL."
+          },
+          "springs": {
+            "title": "Dos muelles enfrentados",
+            "setting": "20 Hz, 500 N/m, 10 cm, 30 mm.",
+            "reads": "La piel tensa cede menos que el aire de delante: quedan −6,5 dB.",
+            "why": "Comprueba que una piel tensa cuesta tonos graves. La página da −6,7 dB, un 3 % de diferencia, porque la pared estrecha calienta y enfría el aire y lo hace algo más blando.",
+            "step": "Un muelle es la piel, el otro el aire de delante. La presión se reparte según lo que cede cada uno. Se omiten masa, rozamiento y onda; a 20 Hz y 10 cm apenas cuentan."
+          }
+        }
+      }
+    }
+  }
+}

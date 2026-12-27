@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "sofa": {
+      "view_corner": "Von oben: ein Gang mit einer rechtwinkligen Ecke und das Sofa auf seinem Weg herum",
+      "view_ride": "Vom Sofa aus: Es steht still, und der Gang dreht sich um es herum",
+      "view_trick": "Die Fläche des Sofas über dem Radius des Lochs: Sie steigt, hat bei 0.64 ihren höchsten Punkt und fällt wieder; knapp darüber liegt Gervers Sofa",
+      "scene": {
+        "width": "Gang {{m}} m",
+        "area": "{{area}} m²",
+        "passes": "kommt herum",
+        "stuck": "bleibt stecken"
+      },
+      "trick": {
+        "area": "Fläche in Gangquadraten",
+        "hole": "Radius des Lochs in Gangbreiten",
+        "half": "halbe Scheibe {{area}}",
+        "best": "bestes Loch {{area}}",
+        "gerver": "Gerver {{area}}",
+        "caption": "Jeder Punkt der Kurve ist ein Sofa, dessen Mittelstück so lang ist, wie das Loch es gerade noch erlaubt."
+      },
+      "at": {
+        "corridor": "Ein Gang biegt rechtwinklig ab und ist vorher und nachher gleich breit. Davor steht ein Sofa. Man darf es schieben und drehen, aber nicht kippen und nicht heben.",
+        "shape": "Von oben ist das Sofa nur eine flache Form. Wie viel Platz zum Sitzen kann sie haben und trotzdem um die Ecke kommen?"
+      },
+      "play": {
+        "title": "Das Sofa schieben",
+        "hint": "Schieben Sie das Sofa um die Ecke. Machen Sie beim Hörer dann das Mittelstück länger, und schauen Sie, wie gross das Loch dafür sein muss.",
+        "caption": "Der Punkt ist die innere Ecke, gestrichelt ist ihr Weg über das Sofa. Rot ist, was in der Wand stecken würde.",
+        "push": "Sofa schieben",
+        "best": "Bestes Loch",
+        "shape": "Die Form",
+        "shapes": {
+          "square": "Quadrat",
+          "halfdisc": "Halbe Scheibe",
+          "handset": "Hörer",
+          "gerver": "Gerver"
+        },
+        "ride": "Mit dem Sofa mitgehen",
+        "ride_hint": "Das Sofa steht dann still, und der Gang dreht sich.",
+        "way": "Weg um die Ecke",
+        "way_hint": "Von Hand schieben, vor und zurück.",
+        "middle": "Mittelstück in Gangbreiten",
+        "middle_hint": "So weit sind die beiden runden Enden auseinandergerückt.",
+        "hole": "Radius des Lochs in Gangbreiten",
+        "hole_hint": "Ein halbrundes Loch in der Mitte der Vorderseite.",
+        "width": "Breite des Gangs",
+        "width_hint": "Alle Formen wachsen mit dem Gang mit.",
+        "area_tile": "Fläche des Sofas",
+        "squares_tile": "Fläche in Gangquadraten",
+        "length_tile": "Länge des Sofas",
+        "neck_tile": "Dicke in der Mitte",
+        "cut_tile": "So tief schnitte die Ecke ein",
+        "status": {
+          "square": "Das Quadrat kommt herum, ganz ohne sich zu drehen: {{area}} m².",
+          "halfdisc": "Die halbe Scheibe dreht sich um die innere Ecke und kommt herum: {{area}} m².",
+          "gerver": "Gervers Sofa kommt herum: {{area}} m². Eine grössere Form kennt niemand.",
+          "cut": "So kommt es nicht herum. Die innere Ecke müsste {{cut}} cm tief ins Sofa schneiden. Das Loch braucht mindestens das halbe Mittelstück als Radius.",
+          "spare": "Es kommt herum: {{area}} m². Das Loch ist grösser als nötig.",
+          "fits": "Es kommt herum: {{area}} m². Kleiner dürfte das Loch nicht sein.",
+          "best": "Es kommt herum: {{area}} m². Mehr ist mit einem runden Loch nicht zu holen."
+        }
+      },
+      "model": {
+        "square": "Ein Quadrat so breit wie der Gang rutscht bis an die hintere Wand und dann seitlich weg. Es dreht sich nie. Eine halbe Scheibe ist grösser, weil sie sich dreht: Ihr Mittelpunkt liegt dabei an der inneren Ecke, und ihr Rand streift die äusseren Wände.",
+        "half": "Die Fläche der halben Scheibe. Ihr Radius ist die Breite des Gangs. Bei 1 m sind das 1.57 m².",
+        "handset": "Nun sägt man die halbe Scheibe entzwei, rückt die Hälften auseinander und füllt die Lücke mit einem Mittelstück. Die runden Enden berühren beim Drehen beide äusseren Wände, und damit steht fest, wo die innere Ecke ist: mitten im Sofa. Also braucht es dort ein Loch. John Hammersley schlug 1968 so eine Form vor. Sie sieht aus wie ein alter Telefonhörer.",
+        "path": "Der Weg der inneren Ecke, vom Sofa aus gesehen und von der Mitte der Vorderseite aus gemessen: ein Halbkreis über dem Mittelstück. Dreht sich das Sofa um φ, ist die Ecke darauf schon um das Doppelte weiter.",
+        "fits": "Das Loch muss diesen Halbkreis ganz enthalten, sonst bleibt das Sofa beim Drehen stecken.",
+        "area": "Zwei Viertelscheiben, dazu das Mittelstück, weniger das halbrunde Loch.",
+        "best": "Hier halten sich Gewinn und Verlust die Waage. Wächst der Radius ein wenig, darf das Mittelstück um das Zweifache davon wachsen, und das Loch nimmt das πr-Fache weg. Gleich sind beide bei r = 2/π, also bei 0.64 Gangbreiten."
+      },
+      "computed": {
+        "solved": "Die Seite rechnet mit fertigen Formeln, ohne Zeitschritte. Sie zeichnet den Umriss Punkt für Punkt, und aus den Punkten folgt die Fläche.",
+        "largest": "So gross wird der Hörer mit dem besten Loch: 2.2074 Quadrate von der Breite des Gangs.",
+        "gerver": "Für Gervers Sofa nimmt die Seite die Zahlen von Dan Romik (2016). Der Weg der inneren Ecke besteht dort aus fünf Stücken statt aus einem Halbkreis. Wo die Wände das Sofa unterwegs berühren, ist sein Rand.",
+        "left_out": "Weggelassen ist, was echte Möbel haben: Höhe, Füsse und weiche Kissen. Ein echtes Sofa kann man kippen, heben oder hochkant stellen. Und hier passt alles haargenau, in Wirklichkeit braucht es etwas Luft zur Wand."
+      },
+      "sweet": {
+        "answer": "In einem Gang von 1 m Breite kommt ein flaches Sofa von 2.22 m² um die Ecke. Das ist mehr als doppelt so viel wie beim Quadrat, und eine grössere Form ist nicht bekannt.",
+        "hole": "Der Trick ist, etwas wegzunehmen. Beim Drehen zeichnet die innere Ecke einen Bogen ins Sofa. Schneidet man ihn heraus, darf das Sofa länger werden, und das bringt zuerst mehr, als das Loch kostet.",
+        "gerver": "Ganz ausgereizt ist das mit dem runden Loch nicht. Joseph Gerver fand 1992 eine Form, die noch gut ein halbes Prozent grösser ist. Ihr Rand besteht aus 3 geraden und 15 gebogenen Stücken.",
+        "proof": "Ob es noch grösser geht, blieb lange offen. Eine Rechnung von 2018 zeigt nur, dass spätestens bei 2.37 Gangquadraten Schluss ist. Im November 2024 legte Jineon Baek einen Beweis von 119 Seiten vor, dass Gervers Sofa das grösste ist. Im Dezember 2026 kam Jerry Anunrojwong in einer Arbeit über Gänge mit beliebigem Winkel zum selben Ergebnis. Beide Arbeiten sind als Vorabdruck erschienen.",
+        "rupert_link": "Noch etwas, das durch eine Öffnung passt, durch die es nicht zu passen scheint:"
+      },
+      "symbols": {
+        "A": "Fläche des Sofas",
+        "w": "Breite des Gangs",
+        "m": "Länge des Mittelstücks in Gangbreiten",
+        "r": "Radius des Lochs in Gangbreiten",
+        "x": "Ort der inneren Ecke entlang der Vorderseite, in Gangbreiten",
+        "y": "Ort der inneren Ecke von der Vorderseite nach hinten, in Gangbreiten",
+        "phi": "Winkel, um den sich das Sofa gedreht hat"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sofa_A": "Fläche des Sofas",
+        "sofa_w": "Breite des Gangs",
+        "sofa_m": "Länge des Mittelstücks in Gangbreiten",
+        "sofa_r": "Radius des Lochs in Gangbreiten",
+        "sofa_d": "Tiefe, um die die Ecke ins Sofa schnitte",
+        "sofa_G": "Fläche von Gervers Sofa in Gangquadraten, 2.21953166"
+      },
+      "cases": {
+        "sofa": {
+          "half": {
+            "title": "Die halbe Scheibe",
+            "setting": "Halbe Scheibe, Gang 1 m breit.",
+            "reads": "Halbe Kreisfläche mit der Breite des Gangs als Radius.",
+            "why": "Prüft die Fläche, die die Seite aus dem gezeichneten Umriss bestimmt: 1.571 m²."
+          },
+          "family": {
+            "title": "Hörer mit kleinerem Loch",
+            "setting": "Mittelstück 1, Loch 0.5, Gang 1 m breit.",
+            "reads": "Zwei Viertelscheiben und das Mittelstück, weniger das Loch.",
+            "why": "Prüft Hammersleys Formel an einer Form, die nicht die beste ist: 2.178 m²."
+          },
+          "largest": {
+            "title": "Das beste runde Loch",
+            "setting": "Mittelstück 4/π, Loch 2/π, Gang 1 m breit.",
+            "reads": "Die halbe Scheibe und dazu, was das beste Loch bringt.",
+            "why": "Prüft Hammersleys Sofa von 1968: 2.207 m²."
+          },
+          "gerver": {
+            "title": "Gervers Sofa",
+            "setting": "Gervers Form, Gang 1 m breit.",
+            "reads": "Die Zahl der Quelle mal die Breite des Gangs im Quadrat.",
+            "why": "Prüft den Umriss aus 18 Stücken: Seine Fläche ist 2.2195 m², wie in der Quelle."
+          },
+          "stuck": {
+            "title": "Das Loch ist zu klein",
+            "setting": "Mittelstück 1, Loch 0.3, Gang 1 m breit.",
+            "reads": "Halbes Mittelstück weniger Radius des Lochs, mal die Breite des Gangs.",
+            "why": "Prüft, wie tief die Ecke einschnitte: 0.2 m. Dieses Sofa hätte 2.43 m², kommt aber nicht herum.",
+            "step": "Die Quelle sagt, dass die äusseren Wände zwei Viertelkreise vom Radius 1 berühren. Nach 45° treffen sich diese Wände 0.5 + √2 über der Mitte der Vorderseite. Die innere Ecke liegt um √2 tiefer, also bei 0.5. Das Loch reicht nur bis 0.3."
+          },
+          "narrow": {
+            "title": "Ein schmalerer Gang",
+            "setting": "Gervers Form, Gang 0.8 m breit.",
+            "reads": "Die Zahl der Quelle mal die Breite des Gangs im Quadrat.",
+            "why": "Prüft, wie schnell der Platz schwindet: Ein Fünftel weniger Breite lässt nur 1.42 m² übrig, gut ein Drittel weniger.",
+            "step": "Die eine Quelle gibt die Fläche für einen Gang der Breite 1. Die andere sagt, dass Flächen ähnlicher Figuren mit dem Quadrat der Längen wachsen. 0.8 im Quadrat ist 0.64."
+          }
+        }
+      }
+    }
+  }
+}

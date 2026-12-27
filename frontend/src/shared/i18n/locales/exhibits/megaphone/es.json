@@ -1,0 +1,190 @@
+{
+  "experiments": {
+    "megaphone": {
+      "at": {
+        "funnel": "Usted se pone un embudo delante de la boca y grita. No hay pilas ni amplificador, y sin embargo se le oye desde más lejos. El embudo no puede crear sonido. ¿De dónde sale el que se añade?",
+        "you": "Aquí ve desde arriba a la persona que grita. La superficie de color muestra hasta dónde llega un tono en cada dirección con el embudo; la línea discontinua, hasta dónde sin él. Elija el tono y el embudo, y ponga al oyente a un lado."
+      },
+      "view_scene": "Desde arriba: una persona con un embudo y hasta dónde llega el tono en cada dirección, con el embudo y sin él",
+      "view_chart": "Cuántos decibelios aporta el embudo de frente, según el tono, repartidos en dos causas",
+      "view_trick": "Qué porcentaje de un tono sale de la boca, según su altura: sin embudo, con uno recto y con uno acampanado",
+      "scene": {
+        "times": "{{n}}×",
+        "with": "con embudo",
+        "without": "sin embudo",
+        "you": "oyente"
+      },
+      "chart": {
+        "gain": "ganancia de frente, dB",
+        "pitch": "altura del tono, Hz",
+        "out": "sale, %",
+        "load": "deja salir más",
+        "aim": "concentra",
+        "flared": "acampanado",
+        "cone": "recto",
+        "bare": "sin embudo",
+        "caption": "El punto es su tono. La superficie inferior es la ganancia porque sale más sonido de la boca; la superior, la ganancia por concentrarlo. La línea discontinua está en la proporción de las dos aberturas: eso aporta un embudo sin pérdidas con tonos muy agudos. Las jorobas son tonos con los que el embudo resuena; pueden sobrepasar la línea."
+      },
+      "play": {
+        "title": "Grite por el embudo",
+        "hint": "Compare primero un tono grave con uno agudo; después, con el agudo, hágase a un lado.",
+        "caption": "1× es la distancia a la que llega el tono de frente sin embudo. El oyente está donde oye el tono con embudo igual de intenso. Comparado con las distancias, el embudo está dibujado demasiado grande. Detrás de la persona que grita el modelo no calcula nada.",
+        "tone": {
+          "low": "Grave, 200 Hz",
+          "middle": "Medio, 1000 Hz",
+          "high": "Agudo, 4000 Hz",
+          "aside": "Agudo, desde un lado"
+        },
+        "shape": "Forma del embudo",
+        "shape_cone": "Recto",
+        "shape_flared": "Acampanado",
+        "pitch_hz": "Altura del tono",
+        "pitch_hz_hint": "Una voz contiene muchos tonos a la vez. Aquí se calcula cada uno por separado.",
+        "opening_cm": "Anchura de la abertura",
+        "opening_cm_hint": "Diámetro del extremo ancho. El extremo estrecho es tan ancho como la boca, aquí 4 cm.",
+        "length_cm": "Longitud del embudo",
+        "length_cm_hint": "Cuanto más largo, más suavemente se abre.",
+        "angle_deg": "Oyente fuera de la dirección",
+        "angle_deg_hint": "0° significa: justo hacia donde apunta el embudo.",
+        "out_bare": "Sale de la boca sin embudo",
+        "out": "Sale de la boca con embudo",
+        "load": "Ganancia: sale más",
+        "aim": "Ganancia: concentrado",
+        "axis": "En total, de frente",
+        "axis_note": "6 dB más son el doble de lejos",
+        "rim": "Onda tan larga como el borde",
+        "rim_note": "por debajo la abertura ayuda menos, salvo donde el embudo resuena",
+        "cutoff": "Tono límite del embudo acampanado",
+        "edge": "Primer silencio fuera de la dirección",
+        "status": {
+          "farther": "{{hz}} Hz, {{angle}}° fuera de la dirección: en este modelo el tono llega con el embudo {{times}} veces tan lejos como sin él.",
+          "same": "{{hz}} Hz, {{angle}}° fuera de la dirección: en este modelo el tono llega con el embudo más o menos tan lejos como sin él.",
+          "nearer": "{{hz}} Hz, {{angle}}° fuera de la dirección: en este modelo el tono llega con el embudo solo {{times}} veces tan lejos como sin él. El sonido va hacia delante."
+        },
+        "why": {
+          "little": "De frente: la onda mide {{wave}} m. Frente a ella este embudo es pequeño y aporta poco.",
+          "load": "De frente ayuda aquí sobre todo que el embudo deja salir más sonido de la boca.",
+          "aim": "De frente ayuda aquí sobre todo que el embudo concentra el sonido.",
+          "narrow": "De frente: la abertura es solo un poco más ancha que la boca. Por eso este embudo aporta poco."
+        }
+      },
+      "sweet": {
+        "trick": "El embudo no crea nada. Rescata sonido que de otro modo se quedaría en la boca. Un tono grave apenas sale por una abertura pequeña: de 200 Hz sale de la boca en este modelo alrededor del 1 %; el resto rebota en los labios. El sonido nota que el tubo estrecho se acaba de golpe. El embudo convierte ese final brusco en uno gradual.",
+        "caption": "Embudos de 24 cm de ancho y 40 cm de largo en este modelo. La línea de puntos está en el tono límite del acampanado, 245 Hz. Por encima pronto deja salir casi todo; por debajo, menos que el recto.",
+        "rule": "Una regla práctica de este modelo: divida la anchura de la abertura entre la de la boca. Aquí son 24 entre 4, es decir, seis. Los tonos agudos llegan casi tantas veces más lejos: 5,6 veces a 4000 Hz. Con tonos cuya onda es larga frente a la boca pero corta frente a la abertura es la mitad. Algunos tonos quedan por encima o por debajo: a 300 Hz el embudo resuena y son 6,6 veces.",
+        "reverse": "También funciona al revés: con el extremo estrecho en la oreja, un embudo recoge sonido. Así ayudaban las trompetillas a las personas que oían mal."
+      },
+      "model": {
+        "intro": "Ocurren dos cosas a la vez, y ambas necesitan el embudo. Deja salir más sonido de la boca y lo envía hacia delante en lugar de a todas partes. Bjørn Kolbrek nombra las mismas dos tareas para la bocina de un altavoz.",
+        "bare": "La parte τ de un tono grave que sale de una boca sin embudo. Depende de lo grande que es la boca frente a la onda. Un tono con la mitad de frecuencia sale cuatro veces peor. A 1000 Hz es el 21 %, a 4000 Hz el 85 %; allí la aproximación ya no vale, y la página calcula con exactitud.",
+        "funnel": "Con el embudo de la página, a 1000 Hz sale de la boca el 95 % en lugar del 21 %. Solo eso aporta 6,5 dB. En el extremo ancho la abertura es bastante grande para la onda, y en el camino hasta allí no se ensancha de golpe en ningún sitio. Aun así, una parte rebota en el extremo ancho y va y viene dentro del embudo, como en un instrumento de viento. Por eso la curva tiene jorobas: con algunos tonos el embudo resuena.",
+        "beam": "Qué intensidad conserva el sonido fuera de la dirección, comparada con la de frente. Cuanto mayor es la abertura frente a la onda, más estrecho es el haz. A 4000 Hz hay silencio por primera vez a 26° de la dirección, y a 60° se oye mejor a la persona sin el embudo.",
+        "both": "A 1000 Hz, a los 6,5 dB se suman 3,4 dB por concentrar: en total 9,8 dB, o 3,1 veces tan lejos. A 4000 Hz es al revés. Allí casi todo sale también sin embudo, y de 14,9 dB la concentración aporta 14,2.",
+        "flare": "En el embudo acampanado la sección crece en cada centímetro en la misma proporción. Uno infinito de este tipo no deja pasar nada por debajo de su tono límite. Cuanto más suavemente se abre, más bajo está el límite: el doble de largo, la mitad de alto.",
+        "shapes": "Un embudo finito no tiene un límite nítido. A 200 Hz sale de la boca el 5 % con el recto y el 3 % con el acampanado. También justo por encima del tono límite el recto es aún mejor: a 300 Hz deja salir el 95 %, el acampanado el 32. Desde unos 340 Hz va por delante el acampanado, a 500 Hz con el 73 frente al 37 %, y varía menos. Muchas bocinas de altavoz tienen esa forma.",
+        "voice": "No todos los tonos ganan lo mismo. A 100 Hz son solo 1,5 dB en este modelo. Hacia los 300 Hz el embudo resuena y aporta 16 dB. Después la ganancia baja, hasta 8,4 dB a 470 Hz, y sube con altibajos hasta 14,9 dB a 4000 Hz.",
+        "history": "Samuel Morland describió en 1672 sus pruebas con bocinas. La mayor era un tubo de cobre de más de 6 m, y se dice que llevó una voz a milla y media, unos 2,4 km. Aquí no se ha comprobado.",
+        "to_loudspeaker": "Una membrana tiene con los tonos graves el mismo problema que la boca:",
+        "to_soundbeam": "También se puede dirigir el sonido sin embudo, con muchos altavoces pequeños:",
+        "to_whisper": "Y con un plato cóncavo en lugar de un embudo:"
+      },
+      "computed": {
+        "closed": "Nada se calcula paso a paso. Para cada tono, el sonido en el embudo se obtiene de fórmulas cerradas, desde el extremo ancho hacia el estrecho.",
+        "webster": "La ecuación de Webster para bocinas, reescrita: la presión p por el radio r oscila a lo largo del embudo como una onda corriente. En el embudo recto m es cero. En el acampanado β² se vuelve negativo por debajo del tono límite, y la onda se extingue en lugar de avanzar.",
+        "piston": "Lo que opone el aire en una abertura redonda: R se lleva potencia, X solo mueve aire de un lado a otro. Las fórmulas están en el manual de Harry Olson de 1940. Para la boca sola va a en lugar de b. De R y X en la boca resulta la parte τ.",
+        "assumed": "Se supone que la boca es redonda y mide 4 cm. El sonido llega una sola vez a los labios, y lo que rebota se pierde. Boca y abertura están en una pared. Y la presión sonora se reduce a la mitad al doble de distancia.",
+        "left_out": "No está en el modelo: la garganta y la boca, que resuenan ellas mismas y forman las vocales. Un embudo lo desplaza, así que con una voz real la ganancia puede cambiar de un tono a otro. Tampoco están la rendija junto a la cara, las paredes blandas, el viento, el suelo ni el ruido. No se encontró ninguna medición de un megáfono sin pilas con la que comparar."
+      },
+      "symbols": {
+        "tau": "parte del sonido que sale de la boca, de 0 a 1",
+        "k": "número de onda: 2π dividido entre la longitud de onda",
+        "a": "radio de la boca: 0,02 m",
+        "lambda": "longitud de onda",
+        "f": "frecuencia del tono",
+        "c": "velocidad del sonido: 343 m/s",
+        "D": "presión sonora en esta dirección dividida entre la de frente",
+        "alpha": "ángulo respecto a la dirección del embudo",
+        "J": "función de Bessel de primera especie y primer orden",
+        "b": "radio de la abertura ancha",
+        "S": "sección del embudo en el lugar x",
+        "S0": "sección en el extremo estrecho",
+        "x": "distancia desde el extremo estrecho",
+        "m": "con qué rapidez se abre el embudo acampanado",
+        "fc": "tono límite del embudo acampanado",
+        "Q": "presión por radio",
+        "r": "radio del embudo en este lugar",
+        "p": "presión sonora",
+        "beta": "número de onda en el embudo",
+        "R": "resistencia del aire dividida entre la de un tubo sin fin",
+        "X": "inercia del aire, dividida entre lo mismo",
+        "H": "función de Struve de primer orden"
+      }
+    },
+    "checks": {
+      "cases": {
+        "megaphone": {
+          "bare": {
+            "title": "De 1000 Hz sale de la boca el 21,4 %",
+            "setting": "1000 Hz, la boca sin embudo.",
+            "reads": "La parte del sonido que no rebota en una abertura de 4 cm.",
+            "why": "Comprueba el punto de partida de la página: lo mal que una boca pequeña emite tonos medios.",
+            "step": "La fórmula de Olson para la carga del aire, con las dos funciones calculadas como series. Lo que no rebota sale."
+          },
+          "cone": {
+            "title": "Con el embudo recto es el 94,7 %",
+            "setting": "1000 Hz, embudo recto, 24 cm de ancho, 40 cm de largo.",
+            "reads": "La parte que sale de la boca con el embudo.",
+            "why": "Comprueba el camino del sonido por el embudo recto. La página lo calcula de otro modo que Olson.",
+            "step": "La fórmula de Olson para el cono. Tal como está impresa daría una resistencia negativa. Por eso se ha cambiado el signo y añadido un coseno que falta."
+          },
+          "flared": {
+            "title": "Con el acampanado, a 500 Hz, el 73,2 %",
+            "setting": "500 Hz, embudo acampanado, 24 cm de ancho, 40 cm de largo.",
+            "reads": "La parte que sale de la boca con el embudo acampanado.",
+            "why": "Comprueba el camino del sonido por el embudo acampanado, por encima de su tono límite.",
+            "step": "La fórmula de Olson para la bocina exponencial. Los dos signos de θ están intercambiados; solo así un embudo sin fin concuerda consigo mismo."
+          },
+          "cutoff": {
+            "title": "El tono límite está en 244,5 Hz",
+            "setting": "Embudo acampanado, 24 cm de ancho, 40 cm de largo; el botón pone 245 Hz.",
+            "reads": "El tono por debajo del cual un embudo sin fin de este tipo no deja pasar nada.",
+            "why": "Compara el tono límite de la página con la fórmula de Kolbrek."
+          },
+          "rim": {
+            "title": "Onda y borde son iguales a 454,9 Hz",
+            "setting": "Abertura de 24 cm; el botón pone 455 Hz.",
+            "reads": "El tono cuya onda da exactamente una vuelta al borde de la abertura.",
+            "why": "Compara con la regla práctica de Wikipedia, que ve aquí el límite inferior de una bocina."
+          },
+          "edge": {
+            "title": "A 4000 Hz hay silencio a 25,8°",
+            "setting": "4000 Hz, abertura de 24 cm; el botón pone al oyente a 26°.",
+            "reads": "El menor ángulo en el que el sonido de toda la abertura se anula.",
+            "why": "Comprueba lo estrecho que es el haz de los tonos agudos.",
+            "step": "En la fórmula de Olson para la superficie redonda, la función de Bessel se anula por primera vez. El punto se halla por bisección."
+          }
+        }
+      },
+      "symbols": {
+        "megaphone_out": "parte del sonido que sale de la boca, de 0 a 1",
+        "megaphone_load": "carga del aire dividida entre la de un tubo sin fin",
+        "megaphone_wide": "carga del aire en el extremo ancho, dividida entre lo mismo",
+        "megaphone_wave_number": "número de onda: 2π dividido entre la longitud de onda",
+        "megaphone_mouth": "radio de la boca: 0,02 m",
+        "megaphone_opening": "radio de la abertura ancha",
+        "megaphone_length": "longitud del embudo",
+        "megaphone_bessel": "función de Bessel de primera especie y primer orden",
+        "megaphone_struve": "función de Struve de primer orden",
+        "megaphone_tip": "distancia de la punta imaginaria del cono al extremo estrecho",
+        "megaphone_far": "distancia de la punta imaginaria al extremo ancho",
+        "megaphone_flare": "con qué rapidez se abre el embudo acampanado",
+        "megaphone_beta": "número de onda en el embudo",
+        "megaphone_theta": "ángulo auxiliar",
+        "megaphone_sound": "velocidad del sonido: 343 m/s",
+        "megaphone_cutoff": "tono límite del embudo acampanado",
+        "megaphone_rim": "tono cuya onda es tan larga como el borde",
+        "megaphone_angle": "ángulo respecto a la dirección del embudo"
+      }
+    }
+  }
+}

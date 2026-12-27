@@ -1,0 +1,140 @@
+{
+  "experiments": {
+    "plasticsort": {
+      "at": {
+        "tub": "Egy kádban hat műanyagdarab sodródik: egy kupakból, egy kannából, egy CD-tokból, egy játékkockából, egy üdítős palackból és egy csőből. A víz megnyugszik, és szétválnak: kettő feljön, négy lesüllyed.",
+        "play": "Aztán alkoholt vagy sót kevernek a vízbe, és mások jönnek fel. Jegyezze fel egyik fürdőt a másik után: hány műanyagot tud megkülönböztetni a hatból?"
+      },
+      "view_tub": "Kád hat műanyagdarabbal: a könnyebbek fent úsznak, a sűrűbbek a fenéken fekszenek",
+      "view_line": "A hat műanyag sűrűsége egy vonalon, a kádban lévő fürdővel és a feljegyzett fürdőkkel",
+      "view_cuts": "A hat műanyag sűrűsége egy vonalon, amelyet négy fürdő öt mezőre oszt",
+      "line_caption": "Pont: a kádban lévő darab. Sáv: a fajtájának tartománya töltőanyag nélkül, az oldal forrásai szerint. Vastag vonal: a fürdő. Szaggatott: feljegyzett fürdők. Ami egy vonaltól balra van, abban a fürdőben úszik.",
+      "cuts_caption": "Négy vágás, öt mező: 40 % alkohol, tiszta víz, 7,9 % és 14 % só.",
+      "drawn": {
+        "bath": "Fürdő",
+        "axis": "Sűrűség, g/cm³"
+      },
+      "play": {
+        "title": "Úszik vagy süllyed?",
+        "hint": "Változtassa meg a fürdőt, és nézze, mi jön fel. A „Fürdő feljegyzése” megőrzi a határt.",
+        "caption": "PP: kupak, PE: kanna, PS: CD-tok, ABS: játékkocka, PET: üdítős palack, PVC: cső. A számítás 3 mm nagyságú darabkákra szól, a rajz azokat a tárgyakat mutatja, amelyekből valók. A számok sűrűségek g/cm³-ben.",
+        "additive": "A vízbe kerül",
+        "alcohol": "Alkohol",
+        "salt": "Só",
+        "share": "Arány a fürdőben",
+        "share_hint_alcohol": "Az alkohol könnyebbé teszi a fürdőt. Tömegarány: 40 % térfogatban nagyjából 47 %.",
+        "share_hint_salt": "A konyhasó sűrűbbé teszi a fürdőt. 26 % a vége: több alig oldódik.",
+        "talc": "Talkum a polipropilénben",
+        "talc_hint": "Kőpor, amely a PP-t merevebbé teszi, és sűrűbbé.",
+        "apart": "Megkülönböztetve: {{groups}}",
+        "groups_tile": "Csoportok",
+        "noted_tile": "Feljegyzett fürdők",
+        "sorted_tile": "Amíg minden fent vagy lent van",
+        "sorted_note": "durva érték, 10 cm út",
+        "talc_tile": "Talkum, amellyel a PP itt lebeg",
+        "note": "Fürdő feljegyzése",
+        "forget": "Feljegyzett fürdők törlése",
+        "status": {
+          "up": "Fent: {{up}}.",
+          "none_up": "Fent: semmi.",
+          "hang": "Lebeg: {{hang}}.",
+          "down": "Lent: {{down}}."
+        }
+      },
+      "model": {
+        "intro": "Miről ismerhető fel, melyik műanyag? A külsejéről alig, a sűrűségéről gyakran: mennyit nyom egy köbcentiméter belőle. Aki nem akarja megmérni, ismert sűrűségű fürdőbe teszi a darabot. A fürdő annyit felel: fent vagy lent.",
+        "floats": "Ha a műanyag kevésbé sűrű, mint a fürdő, kevesebbet nyom, mint a kiszorított folyadék, és úszik. A 20 °C hőmérsékletű víz sűrűsége 0,998 g/cm³. A PP (polipropilén) 0,910-del és a PE (polietilén) 0,953-mal feljön; a PS (polisztirol) 1,040-nel, az ABS 1,070-nel, a PET 1,35-dal és a PVC 1,345-del lesüllyed.",
+        "kinds": "Ezek a számok egy-egy minőségre érvényesek. PE-ből van lágyabb és sűrűbb; itt a sűrű, a HDPE szerepel. A PP és a PE tartománya 0,93-nál összeér, a PS-é és az ABS-é 1,04 és 1,06 között átfedi egymást. Az a fürdő, amely itt tisztán választ szét, ott néhány darabnál téved.",
+        "bubble_intro": "És az egész palack? Üresen, lezárva úszik, a benne lévő levegő miatt. Ezért a műanyagot előbb felaprítják, megmossák és erősen kavarják: már egy kis buborék is megtéveszt.",
+        "bubble": "Ennyi levegő tartja lebegve a darabot, a saját térfogatához mérve. Vízben a PS-nek 4 % is elég, a PET-nek 35 % kell.",
+        "talc_intro": "A gyártók mást is kevernek a műanyagba. A talkum majdnem háromszor olyan sűrű, mint a polipropilén. Egy 2024-es vizsgálatban a régi elektromos készülékekből származó polipropilén 44,15 %-a elsüllyedt a csapvízben; a kutatók ezt főleg a belekevert talkummal magyarázzák.",
+        "talc": "A talkum és a műanyag térfogata összeadódik. Ebben a modellben a polipropilén akkor lebeg a vízben, ha 13,3 % talkum van benne; többel a nehezek közé süllyed.",
+        "plant": "A valóságban kevésbé tisztán válnak szét, mint itt. Egy 2022-es kísérletben, egy 800 literes tartályban, 1,055 g/cm³ sűrűségű sós vízben a polisztirolból 80,3 % jött fel, nem az egész.",
+        "more": "Rokon kísérletek:"
+      },
+      "computed": {
+        "source": "A PP, a PE, a PS és az ABS sűrűsége a 2022-es kísérlet anyagaié; a PET-nél és a PVC-nél az ott említett tartományok közepe áll. A fürdők sűrűsége táblázatokból való: alkohol vízben 20 °C hőmérsékleten és konyhasó vízben.",
+        "bath": "A táblázat két sora között a sűrűség egyenes mentén halad. A 40 % alkoholt tartalmazó fürdő 0,935 g/cm³, a 26 % sót tartalmazó 1,193 g/cm³.",
+        "speed": "Egy darabka sebessége, úgy számolva, mint egy golyóé, és azonnal elérve. Az 1-es közegellenállási tényező választott érték, ezért az idők durvák: a PE vízben így 2,4 s alatt tesz meg 10 cm utat. Minél közelebb vannak a sűrűségek, annál lassabb: ha 0,0005 g/cm³ értéknél kevesebb a különbség, az oldal lebegve mutatja a darabot.",
+        "left_out": "Kimaradt: a légbuborékok és a rossz nedvesedés, az egymást magukkal sodró darabok, a vékony fóliák, a fürdők viszkozitása, a többi műanyag töltőanyagai, a sűrűség változása a hőmérséklettel."
+      },
+      "sweet": {
+        "answer": "Minden sűrűség egyetlen vonalon van, és minden fürdő egy vágás rajta. Itt négy fürdő elég, hogy hat műanyagból öt csoport legyen: PP, PE, PS, ABS, és PET a PVC-vel. A víz egy résbe esik: az egyik oldalon a PP és a PE úszik, a másikon a többi süllyed.",
+        "groups": "Minden fürdő legfeljebb egy csoportot ad hozzá, és csak akkor, ha a sűrűsége két műanyag közé esik. A fürdők sorrendje a csoportokon nem változtat.",
+        "stuck": "A PET és a PVC együtt marad. A konyhasó itt csak 1,193 g/cm³ sűrűségig viszi a vizet, és mindkettő sűrűbb. Nehezebb fürdő sem segítene sokat: a 2022-es munka szerint a PET 1,33–1,37 g/cm³, a PVC 1,32–1,37. Más táblázatok a PET-re 1,38-at, a kemény PVC-re 1,3–1,45-öt adnak meg; ott is átfedik egymást. Ehhez más eljárás kell, például elektromos töltés vagy infravörös fény."
+      },
+      "symbols": {
+        "rho_K": "a műanyag sűrűsége",
+        "rho_B": "a fürdő sűrűsége",
+        "a": "a levegő térfogata osztva a darabéval",
+        "rho": "a töltött polipropilén sűrűsége",
+        "w": "a talkum tömegaránya",
+        "rho_T": "a talkum sűrűsége, 2,705 g/cm³",
+        "rho_PP": "a polipropilén sűrűsége, 0,910 g/cm³",
+        "x": "az alkohol vagy a só aránya a fürdő tömegében",
+        "x01": "arányok a táblázat alatta és fölötte lévő sorában",
+        "rho01": "a sűrűségek ebben a két sorban",
+        "v": "a darabka sebessége",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "d": "a darabka átmérője, 0,003 m",
+        "c": "közegellenállási tényező, 1",
+        "G": "a csoportok száma",
+        "n": "a fürdők száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "plasticsort": {
+          "water": {
+            "title": "Csapvíz: 2 úszik",
+            "setting": "Tiszta víz, talkum nélkül.",
+            "reads": "Hány műanyag úszik a hatból.",
+            "why": "A határt egy kísérleten ellenőrzi: a PP és a HDPE úszott, a PS, az ABS és a PET lesüllyedt. PVC ott nem volt."
+          },
+          "brine": {
+            "title": "1,055 g/cm³ sűrűségű sós víz: 3 úszik",
+            "setting": "7,9 % só, talkum nélkül.",
+            "reads": "Hány műanyag úszik a hatból.",
+            "why": "A gyenge sós fürdőt ugyanazon a kísérleten ellenőrzi: most a polisztirol is feljött, 80,3 % arányban, az ABS lent maradt."
+          },
+          "alcohol": {
+            "title": "22 % alkohol: 0,966 g/cm³",
+            "setting": "22 % alkohol.",
+            "reads": "A fürdő sűrűsége.",
+            "why": "A 20 és 25 % közötti egyenest a táblázat egy olyan sorával ellenőrzi, amelyet az oldal nem használ."
+          },
+          "salt": {
+            "title": "7 % só: 1,049 g/cm³",
+            "setting": "7 % só.",
+            "reads": "A fürdő sűrűsége.",
+            "why": "A 6 és 8 % közötti egyenest a táblázat egy olyan sorával ellenőrzi, amelyet az oldal nem használ."
+          },
+          "talc": {
+            "title": "40 % talkummal: 1,12–1,25 g/cm³",
+            "setting": "26 % só, 40 % talkum a PP-ben.",
+            "reads": "A töltött polipropilén sűrűsége.",
+            "why": "A keveréket elektromos készülékekből való darabokon ellenőrzi. Két fürdő közé estek; az összevetés a középpel történik, a távolság fele megengedett. A talkum arányát a kutatók becsülték."
+          },
+          "limit": {
+            "title": "13,3 % talkumtól a PP süllyed",
+            "setting": "Tiszta víz, 13,3 % talkum a PP-ben.",
+            "reads": "A talkum aránya, amellyel a PP vízben lebeg.",
+            "why": "A határt ellenőrzi, amelyet egyik forrás sem ad meg.",
+            "step": "A keverék legyen olyan sűrű, mint a fürdő, 0,99823 g/cm³. A keverési képletből a talkum aránya 2,705 · 0,08823 / (0,99823 · 1,795) = 13,3 %."
+          }
+        }
+      },
+      "symbols": {
+        "plasticsort_rho_K": "a műanyag sűrűsége",
+        "plasticsort_rho_B": "a fürdő sűrűsége",
+        "plasticsort_rho": "a töltött polipropilén sűrűsége",
+        "plasticsort_w": "a talkum tömegaránya",
+        "plasticsort_rho_T": "a talkum sűrűsége, 2,705 g/cm³",
+        "plasticsort_rho_PP": "a polipropilén sűrűsége, 0,910 g/cm³",
+        "plasticsort_x": "az alkohol vagy a só aránya a fürdő tömegében",
+        "plasticsort_x01": "arányok a táblázat alatta és fölötte lévő sorában",
+        "plasticsort_rho01": "a sűrűségek ebben a két sorban"
+      }
+    }
+  }
+}

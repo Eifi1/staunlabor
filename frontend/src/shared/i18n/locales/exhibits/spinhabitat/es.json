@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "spinhabitat": {
+      "at": {
+        "ring": "Está de pie en el interior del borde de un anillo que gira en el espacio. El suelo le empuja sin cesar en círculo, y eso se siente como peso. Nadie ha construido todavía un anillo así para personas; aquí gira en la pantalla.",
+        "ball": "Suelte una bola. Ya nada la empuja, sigue simplemente en línea recta hasta que el suelo la alcanza. En un anillo pequeño cae claramente apartada de sus pies."
+      },
+      "view_inside": "La bola en el anillo, vista desde dentro",
+      "view_outside": "La bola en el anillo, vista desde fuera",
+      "view_turns": "Vueltas por minuto según el radio del anillo",
+      "view_offset": "Distancia de la bola a los pies según el radio del anillo",
+      "drawing": {
+        "turning": "Giro",
+        "never": "La bola no cae al suelo.",
+        "feet": "justo en los pies",
+        "behind": "{{d}} en contra del giro",
+        "ahead": "{{d}} en el sentido del giro",
+        "drifts": "tarda más de 5 minutos en caer"
+      },
+      "chart": {
+        "radius": "radio del anillo (m)",
+        "turns": "vueltas por minuto",
+        "behind": "bola por detrás de los pies (cm)",
+        "caption": "Su anillo es el punto. En la línea continua se pesa lo mismo que en la Tierra (1 g). A trazos: 3, 4 y 6 vueltas, los límites que ponen cinco propuestas de anillos cómodos."
+      },
+      "play": {
+        "title": "La bola en el anillo giratorio",
+        "hint": "Cambie el anillo o el lanzamiento, y la bola vuelve a salir de la mano.",
+        "seen": "Mirar desde",
+        "inside": "dentro",
+        "outside": "fuera",
+        "throw": "La bola se",
+        "throws": {
+          "drop": "suelta",
+          "up": "lanza hacia arriba",
+          "with": "lanza con el giro",
+          "against": "lanza en contra"
+        },
+        "one_g": "Poner peso terrestre",
+        "float": "Hacerla flotar",
+        "radius": "Radio",
+        "radius_hint": "Del eje de giro al suelo en el que se está de pie.",
+        "rpm": "Giro",
+        "rpm_hint": "Vueltas por minuto. El doble de rápido da cuatro veces más peso.",
+        "height": "Altura de la mano",
+        "height_hint": "A qué altura sobre el suelo sale la bola de la mano.",
+        "speed": "Rapidez del lanzamiento",
+        "speed_hint": "Con qué rapidez sale la bola de la mano, medida desde dentro. Al soltarla no cuenta.",
+        "caption_inside": "Quien viaja en el anillo ve la bola seguir una curva. En color, en el suelo: la distancia a los pies, por el camino más corto. En anillos muy grandes la figura se dibuja mayor de lo que sería.",
+        "caption_outside": "Desde fuera la bola vuela recta o está quieta. Es la persona quien gira con el suelo. En tono pálido: donde la soltó. En anillos muy grandes la figura se dibuja mayor de lo que sería.",
+        "feet_tile": "Peso en los pies",
+        "head_tile": "Peso en la cabeza",
+        "head_note": "{{percent}} % menos",
+        "rim_tile": "Rapidez del suelo",
+        "drop_tile": "Solo soltada: detrás de los pies",
+        "one_tile": "Radio para el peso terrestre con este giro",
+        "status": {
+          "behind": "La bola cae a los {{s}} s, a {{d}} de sus pies, en contra del giro.",
+          "ahead": "La bola cae a los {{s}} s, a {{d}} de sus pies, en el sentido del giro.",
+          "feet": "La bola cae a los {{s}} s prácticamente en sus pies.",
+          "never": "La bola no cae: vista desde fuera está quieta, y el anillo gira por debajo de ella.",
+          "all": "Las cinco propuestas permiten un giro tan lento.",
+          "some": "{{k}} de cinco propuestas permiten este giro.",
+          "none": "Ninguna de las cinco propuestas permite un giro tan rápido.",
+          "drifts": "La bola tarda más de cinco minutos en caer: vista desde fuera solo se desplaza muy despacio."
+        }
+      },
+      "model": {
+        "intro": "Sí, se puede crear peso, pero no gravedad. Lejos de los planetas nada tira hacia abajo. Cuando el anillo gira, su suelo tiene que desviarle sin cesar hacia el eje, o saldría volando en línea recta. Ese empuje en los pies es lo que siente como peso.",
+        "weight": "Con esta intensidad debe acelerarle el suelo hacia el eje. El radio cuenta una vez, el giro al cuadrado. En las casillas figura como parte del peso terrestre; 1 g son 9,81 m/s².",
+        "rings": "Por eso girar despacio exige anillos enormes. Para el peso terrestre, con 6 vueltas por minuto hace falta un radio de 25 m, con 4 son 56 m, con 2 ya 224 m y con una sola 894 m.",
+        "head": "La cabeza está más cerca del eje, donde hay menos peso. Para una persona de 1,75 m es un 17,5 % menos que en los pies en un anillo de 10 m de radio, y todavía un 3 % menos en uno de 56 m.",
+        "ball": "Sobre la bola suelta no empuja ningún suelo. Conserva la rapidez de la mano y vuela recta hasta dar con el suelo. La mano está más cerca del eje que los pies y por eso va más despacio: la bola se queda por detrás de los pies.",
+        "drop": "A esta distancia por detrás de los pies cae una bola que solo se suelta. Los pies recorren R·tan φ por el suelo, la bola avanza solo R·φ. El giro no aparece en la fórmula. Está deducida aquí; no la hallamos en ninguna fuente.",
+        "forces": "Quien viaja en el anillo ve la misma trayectoria como una curva y necesita para ella dos fuerzas aparentes: la primera empuja hacia fuera, la segunda, la fuerza de Coriolis, de través al movimiento.",
+        "comfort": "¿Por qué no girar simplemente más deprisa los anillos pequeños? Quien gira la cabeza en un anillo que gira estimula el órgano del equilibrio del oído, y eso puede causar mareo y náuseas. Cuanto más lento el anillo, menos.",
+        "proposals": "Los expertos no se ponen de acuerdo en qué giro es todavía cómodo. Cinco propuestas de 1962 a 1985 permiten como máximo 3, 4 y, tres veces, 6 vueltas por minuto. Se apoyan en ensayos en tierra, y en ensayos hubo personas que se acostumbraron también a giros más rápidos. La página solo cuenta este límite. Las propuestas dan otros, por ejemplo para el radio.",
+        "coriolis": "La fuerza de Coriolis en una plataforma plana que gira la muestra"
+      },
+      "symbols": {
+        "a": "aceleración en el suelo, el peso artificial por kilogramo",
+        "Omega": "velocidad angular del anillo",
+        "R": "radio del anillo, del eje al suelo",
+        "n": "vueltas por minuto",
+        "aH": "aceleración en la cabeza",
+        "H": "estatura",
+        "d": "distancia a la que la bola cae detrás de los pies",
+        "phi": "ángulo en el eje entre la suelta y la caída, visto desde fuera",
+        "h": "altura de la mano sobre el suelo",
+        "r": "posición de la bola desde el eje, medida en el anillo",
+        "rdot": "su velocidad y su aceleración en el anillo",
+        "p": "posición de la mano desde el eje, al soltar",
+        "v": "velocidad de la bola vista desde fuera, v su magnitud",
+        "vy": "su parte hacia el eje",
+        "rho": "distancia de la mano al eje, R − h",
+        "t": "tiempo de vuelo hasta el suelo"
+      },
+      "computed": {
+        "line": "Se calcula desde fuera, porque allí la trayectoria es sencilla: una recta. La bola parte con la velocidad de la mano, a la que se suma el lanzamiento. Ha caído cuando está tan lejos del eje como el suelo.",
+        "lands": "Una ecuación cuadrática para el tiempo de vuelo; cuenta la solución posterior. Para v = 0 no hay ninguna: quien lanza la bola hacia atrás justo tan rápido como la mano da la vuelta la deja flotando.",
+        "back": "Para la vista desde dentro, cada punto se gira hacia atrás el ángulo que el anillo ha avanzado entretanto. Sale la misma curva si se calcula paso a paso con las fuerzas centrífuga y de Coriolis; así lo comprueba uno de los ejemplos.",
+        "left_out": "Se omite el aire, que gira con el anillo y arrastraría un poco la bola. El anillo está vacío hasta el eje, la bola es un punto y no rebota. La página no calcula si uno se marea."
+      },
+      "sweet": {
+        "trick": "Girar más deprisa da más peso, pero la bola no cae por ello más cerca de los pies. Si el anillo gira el doble de rápido, la mano, la bola y los pies van todos el doble de rápido: ocurre lo mismo en la mitad de tiempo y en el mismo lugar. Solo ayuda un anillo mayor.",
+        "numbers": "Soltada desde 1,5 m de altura, la bola cae 65 cm por detrás de los pies con 10 m de radio, 24 cm con 56 m y 12 cm con 224 m: un anillo cuatro veces mayor, más o menos la mitad de distancia. En ninguno cae justo en los pies.",
+        "caption": "Una bola soltada desde 1,5 m de altura: a qué distancia cae por detrás de los pies. La curva vale para cualquier giro."
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinhabitat": {
+          "four_turns": {
+            "title": "56 m y 4 vueltas",
+            "setting": "Radio 56 m, 4 vueltas por minuto.",
+            "reads": "Clément, Bukley y Paloski, 2015: 4 vueltas por minuto dan 1 G a 56 m del eje.",
+            "why": "Comprueba el peso en el suelo con un número de la bibliografía. La fuente redondea, por eso se admite medio por ciento."
+          },
+          "two_turns": {
+            "title": "¿De qué tamaño con 2 vueltas?",
+            "setting": "Radio 224 m, 2 vueltas por minuto.",
+            "reads": "D. W. Jensen: un radio de 224 m da 1 g con 2 vueltas por minuto.",
+            "why": "Comprueba el cálculo al revés: del giro al anillo que da el peso terrestre. La fuente redondea a metros enteros."
+          },
+          "wheel": {
+            "title": "La rueda de 1952",
+            "setting": "Radio 38 m, 3 vueltas por minuto.",
+            "reads": "La estación espacial de Wernher von Braun y Willy Ley, 76 m de diámetro, 3 vueltas por minuto. Con a = Ω²R son 3,75 m/s².",
+            "why": "Comprueba la fórmula con un diseño famoso. Resulta 0,38 del peso terrestre, mientras que la fuente habla de un tercio."
+          },
+          "hopping": {
+            "title": "La bola que da la vuelta a saltos",
+            "setting": "Radio 25 m, soltada desde 4,74 m de altura.",
+            "reads": "P. Fraundorf sobre su animación: una bola que da la vuelta en cinco saltos se retrasa cerca de un sexto de vuelta.",
+            "why": "Comprueba cuánto se retrasa la bola. Cinco saltos, subida y bajada, son diez caídas, en total 0,154 de vuelta. «Cerca de un sexto» admite un ocho por ciento."
+          },
+          "forces": {
+            "title": "La misma trayectoria con dos fuerzas",
+            "setting": "Radio 10 m, 9,5 vueltas por minuto, lanzada en contra del giro a 3 m/s.",
+            "reads": "Calculada paso a paso con las fuerzas centrífuga y de Coriolis, la bola cae a 4,06 m en contra del giro.",
+            "why": "Comprueba la trayectoria recta de fuera con la curva de dentro. Son dos caminos distintos al mismo lugar.",
+            "step": "En el anillo la bola empieza justo con los 3 m/s del lanzamiento. Luego actúan Ω²r hacia fuera y 2Ωv de través, en pasos de un milisegundo según Runge y Kutta, hasta que está a 10 m del eje."
+          },
+          "head": {
+            "title": "La cabeza más ligera",
+            "setting": "Radio 10 m, 9,5 vueltas por minuto, una persona de 1,75 m.",
+            "reads": "La fuerza centrífuga crece en proporción a la distancia al eje. En la cabeza falta un 17,5 %.",
+            "why": "Comprueba la diferencia entre cabeza y pies. En la Tierra no se nota; en un anillo pequeño es grande.",
+            "step": "La cabeza está a 10 − 1,75 = 8,25 m del eje, los pies a 10 m. Los pesos son como las distancias, 8,25/10 = 0,825."
+          }
+        }
+      },
+      "symbols": {
+        "spinhabitat_a": "aceleración en el suelo, el peso artificial por kilogramo",
+        "spinhabitat_Omega": "velocidad angular del anillo",
+        "spinhabitat_R": "radio del anillo, del eje al suelo",
+        "spinhabitat_n": "vueltas por minuto",
+        "spinhabitat_aH": "aceleración en la cabeza",
+        "spinhabitat_H": "estatura",
+        "spinhabitat_phi": "ángulo en el eje entre la suelta y la caída, visto desde fuera",
+        "spinhabitat_h": "altura de la mano sobre el suelo",
+        "spinhabitat_r": "posición de la bola desde el eje, medida en el anillo",
+        "spinhabitat_g": "gravedad terrestre, 9,80665",
+        "spinhabitat_R1": "radio que da el peso terrestre",
+        "spinhabitat_u": "retraso tras diez caídas, en vueltas"
+      }
+    }
+  }
+}

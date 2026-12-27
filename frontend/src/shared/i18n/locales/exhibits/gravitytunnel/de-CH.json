@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "gravitytunnel": {
+      "at": {
+        "hole": "Ein gerader Schacht führt durch die Erde bis auf die andere Seite, ohne Luft darin. Man lässt eine Kapsel hineinfallen. Gegraben hat so etwas niemand: Das tiefste Bohrloch reicht 12.3 km hinab, bis zur Erdmitte sind es 6371 km. Hier fällt die Kapsel auf dem Bildschirm.",
+        "race": "Zugleich fällt eine zweite Kapsel durch einen Tunnel, dessen Ende Sie selbst wählen, etwa zu einem Ort auf demselben Kontinent. Welche ist zuerst da?"
+      },
+      "view_uniform": "Zwei Tunnel durch eine überall gleich dichte Erde",
+      "view_layered": "Zwei Tunnel durch die geschichtete Erde",
+      "view_time": "Fallzeit gegen die Entfernung der Tunnelenden",
+      "view_pull": "Erdanziehung gegen den Abstand von der Erdmitte",
+      "legend": {
+        "yours": "Ihr Tunnel",
+        "middle": "durch die Mitte",
+        "satellite": "Satellit dicht über dem Boden"
+      },
+      "chart": {
+        "distance": "Entfernung am Boden (km)",
+        "time": "Fallzeit (min)",
+        "from_middle": "Abstand von der Erdmitte (km)",
+        "pull": "Anziehung (am Boden = 1)",
+        "uniform": "gleich dicht",
+        "layered": "geschichtet",
+        "caption": "Ihr Tunnel ist der Punkt. Gestrichelt: die überall gleich dichte Erde. Ausgezogen: die geschichtete. Die Zeitachse beginnt erst bei 37 Minuten."
+      },
+      "play": {
+        "title": "Zwei Kapseln im Fall",
+        "hint": "Verschieben Sie das Ende Ihres Tunnels oder wechseln Sie die Erde, und beide Kapseln fallen von Neuem.",
+        "earth": "Die Erde ist",
+        "earths": {
+          "uniform": "überall gleich dicht",
+          "layered": "geschichtet wie die echte"
+        },
+        "pace": "In einer Sekunde vergehen",
+        "pace_of": "{{m}} min",
+        "through_middle": "Durch die Mitte graben",
+        "distance": "Bis zum anderen Ende",
+        "distance_hint": "Entlang des Bodens gemessen, nicht durch den Tunnel. Bei 20 015 km liegt das Ende auf der anderen Seite der Erde.",
+        "caption": "Beide Tunnel beginnen oben. Die gestrichelte Linie überträgt die Höhe des Satelliten auf den mittleren Tunnel. Sehr kurze Tunnel sind hier nur ein Fleck am oberen Rand.",
+        "time_tile": "Ihr Tunnel dauert",
+        "middle_tile": "Durch die Mitte dauert es",
+        "speed_tile": "Schnellstes Tempo, in der Tunnelmitte",
+        "length_tile": "Länge des Tunnels",
+        "deepest_tile": "Tiefste Stelle",
+        "dip_note": "Neigung am Anfang {{deg}}°",
+        "status": {
+          "same": "In der überall gleich dichten Erde dauert jeder gerade Tunnel gleich lang: {{t}} Minuten.",
+          "longer": "In der geschichteten Erde braucht Ihre Kapsel {{t}} Minuten, {{d}} Minuten länger als die durch die Mitte.",
+          "least": "In der geschichteten Erde sind es {{t}} Minuten. Merklich schneller geht es durch keinen geraden Tunnel."
+        }
+      },
+      "model": {
+        "answer": "Ohne Luft fiele man in gut 38 Minuten auf die andere Seite, wenn man die Schichten der Erde mitrechnet. Wäre sie überall gleich dicht, wären es 42.2 Minuten. Am anderen Ende steht man einen Augenblick still. Wer sich dort nicht festhält, fällt zurück.",
+        "hollow": "Unterwegs zieht nur noch der Teil der Erde, der näher bei der Mitte liegt als Sie. Die Schale über Ihnen zieht nach allen Seiten, und das hebt sich genau auf. In der Mitte zieht gar nichts mehr.",
+        "pull": "So stark zieht die Erde im Abstand r von der Mitte. Es zählt nur die Masse weiter innen, m(r).",
+        "swing": "In der überall gleich dichten Erde: Die Beschleunigung entlang eines geraden Tunnels wächst mit dem Abstand von der Tunnelmitte und zeigt immer zu ihr hin. Das ist die Gleichung einer Feder, die Kapsel schwingt. Wie weit der Tunnel an der Erdmitte vorbeiführt, steht nicht darin.",
+        "time": "Eine halbe Schwingung führt vom einen Ende zum anderen. Mit 6371 km und 9.82 m/s² sind es 42.2 Minuten, für jeden geraden Tunnel.",
+        "satellite": "Gleich lang braucht ein Satellit, der ohne Luft dicht über dem Boden kreiste, bis auf die andere Seite. In der gleich dichten Erde bleibt die Kapsel im mittleren Tunnel immer auf seiner Höhe, und in der Mitte ist sie so schnell wie er, 7.9 km/s.",
+        "layers": "Die echte Erde ist innen viel dichter als aussen. Zum Kern hin lässt die Anziehung deshalb nicht nach: An seinem Rand, 2891 km tief, ist sie 1.09-mal so stark wie am Boden. Durch die Mitte wird die Kapsel 9.9 km/s schnell und ist nach 38.2 Minuten da. Kurze Tunnel bleiben nahe der Oberfläche, wo sich beide Erden kaum unterscheiden: Bei 3000 km sind es 42.0 Minuten.",
+        "air": "Mit Luft im Tunnel ginge es nicht. Zwei Physiker rechneten es für Stickstoff und eine Kapsel mit Grösse und Form eines Airbus A380 durch: Schon bis zur Mitte dauerte es knapp zwei Jahre. Und so tief unten würde das Gas unter seinem eigenen Druck fest.",
+        "orbit": "Wie schnell man sein muss, um ohne Tunnel um die Erde herumzufallen, zeigt",
+        "core": "Woher man die Schichten kennt, obwohl nie jemand dort war, zeigt"
+      },
+      "computed": {
+        "shells": "Die geschichtete Erde ist das Referenzmodell von Dziewonski und Anderson (1981), gewonnen aus Erdbebenwellen und Schwingungen der Erde. Es gibt die Dichte für jede Tiefe an. Gerechnet wird mit zehn Schalen, die äusserste ist ein Ozean von 3 km. Beide Erden haben denselben Radius und dieselbe Masse.",
+        "speed": "Wie schnell die Kapsel an einer Stelle ist, folgt aus der Anziehung auf dem ganzen Weg nach unten. Es zählt nur, wie weit die Stelle von der Erdmitte weg ist, nicht der Weg dorthin.",
+        "phase": "Die Zeit ist die Summe aller Wegstücke, jedes durch sein Tempo geteilt. An den Tunnelenden ist das Tempo null. Zählt man statt des Wegs einen Winkel φ, macht das keine Mühe: Gerechnet wird mit 720 gleichen Schritten bis zur Tunnelmitte, der Rest ist das Spiegelbild.",
+        "same": "In der gleich dichten Erde wächst der Winkel φ gleichmässig mit der Zeit. Es ist der Winkel, um den der Satellit weitergeflogen ist.",
+        "left_out": "Weggelassen ist die Drehung der Erde: Sie drückte die Kapsel an die Tunnelwand, ausser in einem Tunnel von Pol zu Pol. Auch Reibung, Luft und die Abplattung der Erde fehlen. Hitze und Druck in der Tiefe liessen keinen solchen Tunnel offen stehen."
+      },
+      "sweet": {
+        "trick": "Warum dauert ein kurzer Tunnel gleich lang wie ein langer? Er ist flacher, darum zieht die Kapsel am Anfang weniger kräftig los. In der gleich dichten Erde passt das genau zusammen: Halb so lang heisst halb so viel Beschleunigung und an jeder entsprechenden Stelle das halbe Tempo. Halber Weg, halbes Tempo, gleiche Zeit.",
+        "real": "In der geschichteten Erde geht die Rechnung nicht mehr auf. Dort ist die Anziehung in jeder Tiefe grösser, als sie es bei gleicher Dichte wäre. Je tiefer ein Tunnel führt, desto mehr hat die Kapsel davon.",
+        "caption": "Wie stark die Erde zieht, links in ihrer Mitte, rechts am Boden. Der Knick der ausgezogenen Linie ist der Rand des Kerns."
+      },
+      "symbols": {
+        "gr": "Anziehung der Erde im Abstand r von der Mitte",
+        "G": "Gravitationskonstante",
+        "m": "Masse, die näher bei der Mitte liegt als r",
+        "r": "Abstand von der Erdmitte",
+        "s": "Ort im Tunnel, von der Tunnelmitte aus gemessen",
+        "g": "Fallbeschleunigung am Boden, 9.82",
+        "R": "Radius der Erde, 6371 km",
+        "T": "Fallzeit von einem Ende zum anderen",
+        "v": "Tempo der Kapsel",
+        "sdd": "Beschleunigung der Kapsel entlang des Tunnels",
+        "H": "halbe Länge des Tunnels",
+        "phi": "Winkel, der die Stelle im Tunnel angibt: 0 am Anfang, π/2 in der Tunnelmitte"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gravitytunnel_gr": "Anziehung der Erde im Abstand r von der Mitte",
+        "gravitytunnel_m": "Masse, die näher bei der Mitte liegt als r",
+        "gravitytunnel_r": "Abstand von der Erdmitte",
+        "gravitytunnel_s": "Ort im Tunnel, von der Tunnelmitte aus gemessen",
+        "gravitytunnel_g": "Fallbeschleunigung am Boden, 9.82",
+        "gravitytunnel_R": "Radius der Erde, 6371 km",
+        "gravitytunnel_T": "Fallzeit von einem Ende zum anderen",
+        "gravitytunnel_v": "Tempo der Kapsel",
+        "gravitytunnel_t": "tiefste Stelle des Tunnels",
+        "gravitytunnel_D": "Entfernung der Enden am Boden",
+        "gravitytunnel_M": "Masse der ganzen Erde"
+      },
+      "cases": {
+        "gravitytunnel": {
+          "even": {
+            "title": "Durch die gleich dichte Erde",
+            "setting": "Überall gleich dichte Erde, das Ende 9000 km entfernt.",
+            "reads": "Wikipedia, «Gravity train»: Die Reise dauert 2530.30 Sekunden, knapp 42.2 Minuten.",
+            "why": "Prüft die halbe Schwingung an einem schrägen Tunnel, der nicht durch die Mitte führt. Die Quelle nennt ihre Werte für g und R nicht, darum ist eine Viertelsekunde erlaubt."
+          },
+          "layered": {
+            "title": "Durch die geschichtete Erde",
+            "setting": "Geschichtete Erde, der Tunnel durch die Mitte.",
+            "reads": "A. R. Klotz, 2015: 38 Minuten und 11 Sekunden, also 2291 Sekunden.",
+            "why": "Prüft die zehn Schalen und die Fallzeit zugleich. Klotz rechnete Schritt für Schritt aus Tabellenwerten, diese Seite aus den Formeln für die Dichte."
+          },
+          "paris": {
+            "title": "Von London nach Paris",
+            "setting": "Das Ende 350 km entfernt.",
+            "reads": "Wikipedia, «Gravity train»: Der gerade Tunnel reicht höchstens 2.4 km tief.",
+            "why": "Prüft die Geometrie des schrägen Tunnels. Die Quelle nennt zwei Ziffern, darum ist ein halbes Prozent erlaubt."
+          },
+          "pull": {
+            "title": "Am Rand des Kerns",
+            "setting": "Geschichtete Erde, 3480 km von der Mitte.",
+            "reads": "A. R. Klotz, 2015: Die Anziehung wächst unter der Oberfläche bis auf etwa 1.09 g.",
+            "why": "Prüft die Anziehung dort, wo sie am grössten ist. Die Quelle rundet auf ein Hundertstel."
+          },
+          "orbit": {
+            "title": "So schnell wie der Satellit",
+            "setting": "Überall gleich dichte Erde, der Tunnel durch die Mitte.",
+            "reads": "Das Tempo in der Mitte ist das eines Satelliten dicht über dem Boden, 7.91 km/s.",
+            "why": "Prüft das höchste Tempo. Klotz nennt nur «nahe 8 km/s», sagt aber, dass es dem der Kreisbahn gleicht.",
+            "step": "Auf der Kreisbahn hält die Anziehung den Satelliten: v²/R = g, also v = √(g·R) mit 9.82 m/s² und 6371 km. Die Kapsel gewinnt auf dem Weg zur Mitte v² = 2·(g·R/2), dasselbe."
+          },
+          "stepped": {
+            "title": "Eine Viertelstunde Schritt für Schritt",
+            "setting": "Geschichtete Erde, das Ende 9000 km entfernt, nach 900 Sekunden.",
+            "reads": "Aus der Anziehung Schritt für Schritt gerechnet, ist die Kapsel dann noch 1713 km vor der Tunnelmitte.",
+            "why": "Prüft den Ort der Kapsel unterwegs, nicht nur ihre Ankunft. Es sind zwei verschiedene Rechenwege für denselben Fall.",
+            "step": "Von der Anziehung g(r) wirkt entlang des Tunnels nur der Anteil s/r. Damit werden Ort und Tempo von der Ruhe am Tunnelende aus Sekunde für Sekunde weitergerechnet, nach Runge und Kutta."
+          }
+        }
+      }
+    }
+  }
+}

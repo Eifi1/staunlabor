@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "buswait": {
+      "at": {
+        "stop": "Una parada sin horario. De media pasa un autobús cada diez minutos, a veces poco después del anterior, a veces mucho después. La gente llega en cualquier momento, y todos toman el siguiente autobús.",
+        "you": "Deje correr el tiempo y vaya usted a la parada una, dos, diez veces. Es un cálculo, no una línea real. Sus esperas se quedan en esta página: no se guarda ni se envía nada."
+      },
+      "view_scene": "La parada como franja de tiempo: los últimos autobuses y, por cada persona, una barra tan larga como su espera",
+      "view_shares": "Dos barras: la parte de intervalos largos y la parte de personas que llegan durante uno largo",
+      "view_chart": "Espera media según la dispersión de los intervalos, con dos puntos de los tranvías de Tokio de 1922",
+      "scene": {
+        "every": "{{m}} min, intervalo medio",
+        "now": "ahora"
+      },
+      "shares": {
+        "gaps": "Intervalos largos: {{p}} % de todos",
+        "people": "Personas que caen en uno largo: {{p}} %"
+      },
+      "chart": {
+        "wait": "Espera media, en intervalos medios",
+        "spread": "Dispersión de los intervalos, % de la media",
+        "half": "medio intervalo",
+        "north": "Tokio 1922, hacia el norte",
+        "south": "Tokio 1922, hacia el sur"
+      },
+      "play": {
+        "title": "En la parada",
+        "hint": "Deje correr el tiempo y llegue en algún momento. El salto deja pasar unos 10 000 autobuses.",
+        "caption": "Cada barra es una persona: empieza cuando llega y termina con su autobús. Si el intervalo supera el medio, cambia el color. Su propia barra está abajo del todo, del color del texto. Los autobuses uno debajo de otro llegaron juntos.",
+        "shares_caption": "Largo quiere decir más largo que el intervalo medio. Ambas partes valen a la larga, no solo para los autobuses del dibujo.",
+        "come": "Llego",
+        "jump": "Salto",
+        "slow": "Lento",
+        "fast": "Rápido",
+        "spread": "Dispersión de los intervalos",
+        "spread_hint": "La desviación estándar, en porcentaje del intervalo medio. 0 % es un reloj, 100 % puro azar; por encima, algunos autobuses llegan juntos. Un cambio empieza de nuevo.",
+        "every": "Intervalo medio",
+        "every_hint": "Los minutos que hay de media entre dos autobuses. Todos los tiempos crecen en la misma proporción.",
+        "half": "Medio intervalo",
+        "wait": "Espera a la larga",
+        "over": "Esperan más de {{m}} min",
+        "buses": "Autobuses hasta ahora",
+        "mean_gap": "Intervalo medio hasta ahora",
+        "mean_wait": "Espera media hasta ahora",
+        "rides": "Sus viajes",
+        "my_wait": "Su espera media",
+        "status": {
+          "clock": "Los autobuses van como un reloj. De media se esperan {{wait}} min, justo medio intervalo.",
+          "uneven": "Los intervalos varían. A la larga se esperan {{wait}} min de media, un {{extra}} % más que medio intervalo.",
+          "chance": "Los autobuses pasan totalmente al azar. A la larga se esperan {{wait}} min de media, tanto como el intervalo medio entero.",
+          "together": "Algunos autobuses llegan juntos y luego queda un hueco. A la larga se esperan {{wait}} min de media, más que el intervalo medio."
+        }
+      },
+      "sweet": {
+        "long": "Un intervalo largo dura más. Por eso llega más gente mientras dura, y además cada persona espera más. Con autobuses totalmente al azar, en este modelo solo el 37 % de los intervalos son más largos que el medio. Pero el 74 % de la gente cae en uno de ellos.",
+        "caption": "La espera media crece con la dispersión. Los puntos se calcularon con los intervalos que Torahiko Terada anotó en los tranvías de Tokio en 1922.",
+        "answer": "La mitad del tiempo solo es correcta si los autobuses van como un reloj. Cualquier irregularidad alarga la espera, aunque de media pasen los mismos autobuses. Con puro azar es el doble: diez minutos en lugar de cinco."
+      },
+      "model": {
+        "intro": "Quien va a la parada sin horario cae en algún punto del tiempo entre dos autobuses. De media espera entonces la mitad de ese intervalo concreto. Pero ese intervalo no es uno medio: los largos se encuentran más a menudo. Los expertos lo llaman la paradoja del tiempo de espera.",
+        "gaps": "La espera media W para unos intervalos X dados. Un intervalo el doble de largo cuenta cuatro veces: llega el doble de gente y cada uno espera de media el doble.",
+        "example": "Un ejemplo de Naoki Masuda y Mason Porter: en una hora hay seis intervalos de 4 minutos y tres de 12 minutos entre los autobuses. Solo uno de cada tres es largo, pero los largos llenan 36 de los 60 minutos. Así se esperan de media 4 minutos y 24 segundos en vez de 3 minutos y 20.",
+        "spread": "Lo mismo a la larga: solo cuentan el intervalo medio m y la dispersión s. Si s es cero, queda medio intervalo. Si s es uno, es el intervalo entero.",
+        "chance": "Con puro azar la parada no tiene memoria: el siguiente autobús está de media igual de lejos, sin importar cuándo salió el último. Haber esperado ya mucho tampoco ayuda.",
+        "tokyo": "El físico Torahiko Terada ya lo describió en 1922. En una parada de Tokio anotó una noche cuándo pasaban los tranvías. Naoki Masuda y Takayuki Hiraoka volvieron a analizar sus tiempos: hacia el sur había de media 130 segundos entre los tranvías, pero quien llegara al azar habría esperado de media 149. Hacia el norte eran 147 y 108. Contaron también como intervalo el tiempo desde el inicio de la observación hasta el primer tranvía, y la muestra es pequeña.",
+        "seattle": "Pero los autobuses reales no van puramente al azar: siguen más o menos un horario. Con llegadas registradas en Seattle, Jake VanderPlas calculó cuánto se espera con un servicio cada diez minutos: de media entre 5,5 y 7,8 minutos, según la línea y el sentido. Es más de cinco, pero menos de diez. En la fórmula de arriba le corresponde una dispersión del 32 al 75 %.",
+        "elsewhere": "El mismo sesgo está en muchas cosas que se eligen al azar. Sus amigos suelen tener de media más amigos que usted, pues quien tiene muchos amigos es también más a menudo uno de los suyos.",
+        "to_queue": "También en la caja el azar alarga la espera:",
+        "to_geiger": "Sucesos que de verdad llegan sin horario:"
+      },
+      "computed": {
+        "gaps": "Cada intervalo se sortea por separado. Hasta una dispersión del 100 % consta de una parte fija y otra al azar. Por encima, algunos autobuses llegan junto con el anterior y los demás después de un tiempo tanto más largo. Esta mezcla es elección nuestra. La espera media depende solo de la media y la dispersión; las partes de las barras, también de la forma.",
+        "draw": "Así un número aleatorio U se convierte en un intervalo X. Por encima del 100 % de dispersión esto vale solo para la parte q de los autobuses; los demás llegan junto con el anterior.",
+        "people": "La gente llega en momentos al azar, de media tres por intervalo. Se calcula de suceso en suceso: llega una persona, sale un autobús. Así nada depende de la velocidad de la imagen.",
+        "long_run": "Los valores a la larga son fórmulas; los valores hasta ahora se cuentan. Tras el salto ambos quedan muy cerca: en veinte sorteos con autobuses al azar, la espera contada se desvió como mucho un 5 %.",
+        "left_out": "No está en el modelo: autobuses llenos, gente que lee el horario o que sigue a pie. Y en la realidad los intervalos dependen unos de otros. Un autobús retrasado encuentra a más gente esperando, para más tiempo y se retrasa aún más, mientras el siguiente lo alcanza."
+      },
+      "symbols": {
+        "W": "espera media",
+        "X": "intervalo entre dos autobuses",
+        "n": "número de intervalos",
+        "m": "intervalo medio",
+        "s": "dispersión de los intervalos respecto a la media, 1 es 100 %",
+        "sigma": "desviación estándar de los intervalos",
+        "U": "número aleatorio entre 0 y 1, todos igual de probables",
+        "q": "parte de los autobuses que no llegan junto con el anterior"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "buswait_wait": "espera media",
+        "buswait_spread": "desviación estándar de los intervalos, dividida por su media",
+        "buswait_mean": "intervalo medio: 10 min",
+        "buswait_sigma": "desviación estándar de los intervalos: 10 min",
+        "buswait_people": "parte de las personas que llegan durante un intervalo largo",
+        "buswait_random": "parte aleatoria del intervalo, respecto a su media"
+      },
+      "cases": {
+        "buswait": {
+          "timetable": {
+            "title": "Seis veces 4, tres veces 12 minutos: 4,4 min",
+            "setting": "Intervalo medio 6,7 min, dispersión del 57 %: los de estos nueve intervalos.",
+            "reads": "La espera media a la larga.",
+            "why": "Comprueba la fórmula con un horario ya calculado. La página sortea otros intervalos, pero con la misma media y la misma dispersión, y solo eso cuenta."
+          },
+          "random": {
+            "title": "Autobuses totalmente al azar: 10 min",
+            "setting": "Un autobús cada 10 min de media, dispersión del 100 %.",
+            "reads": "La espera media a la larga.",
+            "why": "Comprueba el caso principal. La misma fuente halló esperas más cortas con autobuses reales en Seattle: no van puramente al azar."
+          },
+          "south": {
+            "title": "Tokio 1922, hacia el sur: 149 s",
+            "setting": "Intervalo medio 130,1 s, es decir, 2,2 min, dispersión del 114 %.",
+            "reads": "La espera media a la larga.",
+            "why": "Aquí se espera más que el intervalo medio. El artículo calculó la espera a partir de los intervalos, no la midió. La dispersión está redondeada a dos decimales, por eso se admite un 0,5 %."
+          },
+          "north": {
+            "title": "Tokio 1922, hacia el norte: 108 s",
+            "setting": "Intervalo medio 146,9 s, es decir, 2,4 min, dispersión del 69 %.",
+            "reads": "La espera media a la larga.",
+            "why": "La misma tabla para el otro sentido, con intervalos más regulares: aunque pasaban menos tranvías, la espera era más corta."
+          },
+          "people": {
+            "title": "El 55 % de la gente cae en un intervalo largo",
+            "setting": "Un autobús cada 10 min de media, dispersión del 50 %.",
+            "reads": "La barra inferior de las dos.",
+            "why": "Comprueba por qué se espera más: los intervalos largos atrapan a más gente. De los propios intervalos, solo el 37 % son largos.",
+            "step": "Según la fuente, cada intervalo cuenta con su longitud. En este modelo, con una dispersión del 50 %, la mitad es fija y la mitad aleatoria. Se suman todos los que superan la media."
+          },
+          "stop": {
+            "title": "Mucho tiempo en la parada: 10 min",
+            "setting": "Un autobús cada 10 min de media, dispersión del 100 %, tras unos 20 000 autobuses.",
+            "reads": "La espera media contada de toda la gente en esta parada.",
+            "why": "Comprueba la propia parada sorteada, no solo la fórmula. Incluso tras tantos autobuses el valor aún oscila, por eso se admite un 3 %.",
+            "step": "Con puro azar la desviación estándar es igual a la media, ambas de 10 min. En la fórmula de la fuente: 5 min más 5 min."
+          }
+        }
+      }
+    }
+  }
+}

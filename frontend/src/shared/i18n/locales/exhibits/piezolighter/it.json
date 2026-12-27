@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "piezolighter": {
+      "at": {
+        "lighter": "Molti accendini a gas e accendigrill non hanno né pila né pietrina. Premendo il pulsante si tende una molla. Con uno scatto si libera e lancia un martelletto contro una barretta di ceramica. Tra due fili scocca una scintilla, e il gas brucia.",
+        "page": "Qui il colpo lo dà Lei, abbastanza lentamente da poterlo guardare, oppure preme la barra solo con il pollice. Sceglie quanto forte batte il martello, quanto è grande la barra e quanta distanza deve superare la scintilla."
+      },
+      "view_scene": "A sinistra il martello con la sua molla, o il pollice; al centro la barra di ceramica, dalle cui estremità due fili portano allo spazio a destra, dove scocca la scintilla",
+      "view_chart": "La tensione ai capi dello spazio in funzione della forza: sale in linea retta finché scocca la scintilla, poi riparte da zero",
+      "view_trick": "Forza e corsa del pollice sul pulsante e del martello sulla barra, come barre a passi di dieci",
+      "play": {
+        "title": "Dia il colpo",
+        "hint": "Prema prima con il pollice. Poi prenda il martello e allarghi o stringa lo spazio: la scintilla scocca ancora, e basta per il gas?",
+        "by": "Che cosa preme sulla barra",
+        "by_thumb": "Solo il pollice",
+        "by_hammer": "Il martello",
+        "force_n": "Forza sulla barra",
+        "force_n_hint": "Tutto a sinistra il pollice con 10 N. Sono segnati 1000 N, supposti per il martello.",
+        "gap_mm": "Spazio tra i fili",
+        "gap_mm_hint": "La distanza che la scintilla deve superare. Sono segnati 3 mm.",
+        "length_mm": "Lunghezza della barra",
+        "length_mm_hint": "Lunga il doppio dà il doppio della tensione. Sono segnati 8 e 16 mm.",
+        "diameter_mm": "Diametro della barra",
+        "diameter_mm_hint": "Spessa la metà dà quattro volte la tensione. Sono segnati 6,5 mm.",
+        "status": {
+          "none": "Nessuna scintilla: tra i fili ci sono {{volts}} kV, e l’aria regge fino a {{need}} kV. Servirebbero {{newton}} N.",
+          "weak": "A {{newton}} N scocca una scintilla, ma ha solo {{energy}} mJ. Al butano ne servono almeno {{least}} mJ.",
+          "lights": "A {{newton}} N scocca la scintilla, con {{energy}} mJ. In questo modello basta: al butano servono almeno {{least}} mJ.",
+          "beyond": "La barra è a {{stress}} MPa. Il calcolo è documentato solo fino a {{straight}} MPa; oltre, i numeri sono incerti."
+        },
+        "open": "Tensione senza scintilla",
+        "breakdown": "La scintilla scocca a",
+        "spark_n": "Prima scintilla a",
+        "sparks": "Scintille fino alla forza piena",
+        "spark_mj": "Energia di una scintilla",
+        "stress": "Pressione nella barra",
+        "charge": "Carica spostata",
+        "capacitance": "Capacità della barra",
+        "squeeze": "Accorciamento della barra",
+        "work_note": "Lavoro {{work}} mJ; nella molla ci sono {{spring}} mJ",
+        "caption": "La rincorsa e il colpo sono rallentati. Qui la forza impiega 3 s a salire, in un accendigrill misurato circa 6 µs: mezzo milione di volte meno. Dopo il colpo la scintilla resta, più pallida. Barra e spazio sono nella stessa scala; l’accorciamento è troppo piccolo per vedersi."
+      },
+      "chart": {
+        "across": "tensione tra i fili",
+        "open": "senza scintilla",
+        "limit": "qui scocca la scintilla",
+        "caption": "La tensione in funzione della forza. In questo modello ogni scintilla la riporta a zero, poi la forza che cresce ricarica la barra."
+      },
+      "trick": {
+        "thumb": "Il pollice sul pulsante",
+        "hammer": "Il martello sulla barra",
+        "force": "Forza",
+        "path": "Corsa",
+        "caption": "Ogni fattore dieci è disegnato con la stessa lunghezza. La corsa del martello è l’accorciamento della barra, calcolato per 1000 N, 16 mm di lunghezza e 6,5 mm di diametro."
+      },
+      "model": {
+        "intro": "Comprimendo alcuni cristalli, le cariche positive si spostano al loro interno rispetto a quelle negative, e alle due estremità compare carica. È la piezoelettricità; Jacques e Pierre Curie la scoprirono nel 1880.",
+        "charge": "La carica cresce in proporzione alla forza. La grandezza della barra non conta.",
+        "capacitor": "Le due estremità sono anche le armature di un condensatore, con la ceramica in mezzo. La sua capacità dice quanta carica accoglie per ogni volt. Una barra lunga e sottile ne accoglie pochissima.",
+        "voltage": "Poca carica su una capacità ancora più piccola dà una tensione alta. Più forza, una barra più lunga o più sottile: tutte e tre la aumentano.",
+        "numbers": "Con una barra lunga 16 mm e di 6,5 mm di diametro: 1000 N spostano 385 nC, pochi decimilionesimi di coulomb. Ma la barra ha solo 32 pF, quindi nascono 12,0 kV. I 3 mm d’aria tra i fili reggono circa 9 kV, raggiunti già a 751 N: la scintilla scocca.",
+        "quartz": "Funziona anche al contrario: applicando una tensione, il cristallo si deforma. Così si tiene in vibrazione un quarzo:"
+      },
+      "computed": {
+        "ceramic": "A rigore la barretta non è un solo cristallo, ma una ceramica di tanti cristalli minuscoli, il titanato zirconato di piombo. Quando viene prodotta, una tensione alta li orienta. Tutto ha formule chiuse; nulla è calcolato a passi di tempo. Dopo ogni scintilla la tensione qui riparte da zero. È una semplificazione: quando poi la ceramica cede, una parte della tensione ritorna, e le scintille successive verrebbero prima e sarebbero di più.",
+        "gap": "L’aria regge circa 3 milioni di volt al metro, cioè 3 kV al millimetro. Oltre comincia a condurre.",
+        "energy": "L’energia di una scintilla è quella di un condensatore carico. Ma la scintilla è così breve che la ceramica intanto non può muoversi; ferma, cede solo la parte 1 − k², qui il 49 %.",
+        "squeeze": "Di tanto si accorcia la barra finché non se ne va carica. Metà della forza per questa corsa è il lavoro che vi entra.",
+        "values": "I valori della ceramica vengono da un manuale di dati Philips del 1986, per il tipo PXE 21, sviluppato per l’accensione: d = 385 · 10⁻¹² C/N, ε 1750 volte quella del vuoto, s = 18,6 · 10⁻¹² per Pa. La grandezza della barra e i 1000 N sono qui supposti. Da 0,25 mJ in su si può accendere il butano nell’aria, se la miscela è la più favorevole.",
+        "real": "Un accendigrill è stato misurato (Jaenicke e altri, 2020): 10 N sul pulsante, una molla con 62 mJ, una salita di circa 6 µs. Lì scoccavano due scintille insieme, una a ogni estremità della barra, con 0,96 mJ in tutto, l’1,5 % dell’energia della molla. Qui è una scintilla di 0,63 mJ. La grandezza di quella barra non è indicata; si può quindi confrontare solo l’ordine di grandezza.",
+        "air": "I 3 kV al millimetro sono una regola tonda, e gli spazi stretti reggono di più. Tra due sfere distanti 1 mm Paschen misurò 5,0 kV; nell’accendigrill erano circa 5 kV su 1,3 mm. Da che cosa dipende lo mostra:",
+        "left_out": "Tralasciato: come il colpo percorre la barra come onda, che cosa succede quando la forza cessa, le perdite nel filo, i fili appuntiti o sporchi e l’aria umida, e come il gas arriva tra i fili."
+      },
+      "sweet": {
+        "trick": "Perché il pollice non preme semplicemente sul cristallo? I suoi 10 N darebbero 120 V. Non bastano per nessuno spazio come quello di un accendino: secondo la curva di Paschen nell’aria servono almeno 330 V circa. Il pulsante scambia corsa con forza: il pollice tende la molla per 12 mm. Il martello si ferma in poco più di 4 millesimi di millimetro, e su una corsa così breve basta poca energia per 1000 N. In questo modello sono 2,2 dei 62 mJ della molla.",
+        "slow": "La velocità qui non conta, conta solo la forza. Un peso di 77 kg, posato lentamente sulla barra, darebbe in questo modello la stessa scintilla. Il tempo basterebbe: attraverso la ceramica stessa la carica impiega circa 26 minuti a scendere a poco più di un terzo. Su una superficie umida o sporca può andarsene prima.",
+        "gap": "Uno spazio stretto aiuta la scintilla e nuoce alla fiamma. A 1 mm la scintilla scocca già a 250 N, ma ha solo 0,07 mJ, troppo pochi per il butano. In questo modello basta da circa 1,9 mm in su. A 4 mm i 1000 N non bastano più, per un soffio."
+      },
+      "symbols": {
+        "Q": "carica a ogni estremità della barra",
+        "d": "carica per newton, fissa per la ceramica",
+        "F": "forza sulla barra",
+        "C": "capacità della barra",
+        "epsilon": "permittività della ceramica: quanto aiuta a immagazzinare carica",
+        "A": "area di un’estremità della barra",
+        "h": "lunghezza della barra",
+        "U": "tensione tra le estremità",
+        "Ud": "tensione a cui scocca la scintilla",
+        "Ed": "campo che l’aria regge",
+        "a": "distanza tra i fili",
+        "W": "energia di una scintilla",
+        "k": "fattore di accoppiamento: quanto sono legate pressione e tensione",
+        "s": "cedevolezza della ceramica",
+        "y": "accorciamento della barra"
+      }
+    },
+    "checks": {
+      "cases": {
+        "piezolighter": {
+          "cylinder": {
+            "title": "Il cilindro del manuale: 25 kV",
+            "setting": "Una barra lunga 20 mm a 50 MPa; con 6,5 mm di diametro sono 1659 N. Si confronta la casella «Tensione senza scintilla».",
+            "reads": "Un cilindro lungo 20 mm dà 25 kV a 50 000 kPa, e fin lì la tensione è proporzionale alla pressione.",
+            "why": "Verifica il cuore della pagina, dalla forza alla tensione, con una curva del produttore. Il tipo non è indicato; la pagina calcola con PXE 21 e ottiene 24,86 kV, lo 0,6 % in meno."
+          },
+          "coupling": {
+            "title": "Il fattore di accoppiamento: 0,72",
+            "setting": "È proprio della ceramica e non dipende da nessun cursore.",
+            "reads": "La tabella dà per PXE 21 un fattore di accoppiamento di 0,72.",
+            "why": "Verifica che carica per newton, permittività e cedevolezza siano state lette bene: ne risulta 0,717. Da questo fattore dipende quanta energia riceve la scintilla."
+          },
+          "leak": {
+            "title": "Quanto resta la carica: oltre 25 min",
+            "setting": "Anche questo tempo è proprio della ceramica e non dipende da nessun cursore.",
+            "reads": "La tabella dà per PXE 21 una costante di tempo di oltre 25 minuti.",
+            "why": "Verifica la resistività e la frase sul premere lentamente. La tabella dà un limite inferiore; il calcolo dà 25,8 minuti, poco sopra."
+          },
+          "spring": {
+            "title": "La molla dell’accendigrill: 62,4 mJ",
+            "setting": "867 N/m, tesa di 12 mm.",
+            "reads": "Dalla costante e dalla corsa misurate risultano 62,4 mJ, con un margine di 4,1 mJ.",
+            "why": "Verifica la riserva a cui attingono martello e scintilla."
+          },
+          "thumb": {
+            "title": "Il pollice sulla barra: 119,9 V",
+            "setting": "10 N sulla barra lunga 16 mm e di 6,5 mm di diametro.",
+            "reads": "Per comprimere le molle dell’accendigrill servono 10 N.",
+            "why": "Verifica perché senza martello non funziona.",
+            "step": "La carica è 385 · 10⁻¹² C/N per 10 N, cioè 3,85 nC. La capacità è 1750 · 8,85 · 10⁻¹² F/m per 33,18 mm² diviso 16 mm, cioè 32,12 pF. Il quoziente è 119,9 V."
+          },
+          "spark": {
+            "title": "L’energia di una scintilla: 0,632 mJ",
+            "setting": "Uno spazio di 3 mm con la barra lunga 16 mm e di 6,5 mm di diametro.",
+            "reads": "L’aria comincia a cedere a circa 3 kV al millimetro.",
+            "why": "Verifica il numero che decide se il gas brucia.",
+            "step": "3 mm reggono 9 kV. k² = (385 · 10⁻¹²)² / (18,6 · 10⁻¹² · 1750 · 8,85 · 10⁻¹²) = 0,5145. Dei 32,12 pF restano quindi 15,59 pF. La metà per 9000² dà 0,632 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "piezolighter_U": "tensione tra le estremità",
+        "piezolighter_d": "carica per newton, fissa per la ceramica",
+        "piezolighter_epsilon": "permittività della ceramica: quanto aiuta a immagazzinare carica",
+        "piezolighter_F": "forza sulla barra",
+        "piezolighter_h": "lunghezza della barra",
+        "piezolighter_A": "area di un’estremità della barra",
+        "piezolighter_C": "capacità della barra",
+        "piezolighter_k": "fattore di accoppiamento: quanto sono legate pressione e tensione",
+        "piezolighter_s": "cedevolezza della ceramica",
+        "piezolighter_W": "energia di una scintilla",
+        "piezolighter_sigma": "pressione nella barra",
+        "piezolighter_tau": "tempo in cui la carica scende a poco più di un terzo",
+        "piezolighter_rho": "resistività della ceramica",
+        "piezolighter_Wf": "energia della molla tesa",
+        "piezolighter_c": "costante della molla",
+        "piezolighter_x": "corsa per cui la molla è tesa"
+      }
+    }
+  }
+}

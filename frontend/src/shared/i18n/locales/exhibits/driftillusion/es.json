@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "driftillusion": {
+      "at": {
+        "wheels": "Una imagen quieta con dos ruedas. En cada anillo se repiten cuatro tonos: negro, gris oscuro, blanco, gris claro. La rueda derecha es la imagen especular de la izquierda.",
+        "look": "Mire el punto amarillo de una rueda y luego el de la otra, de un lado a otro. Muchas personas ven moverse despacio la rueda que no están mirando. No todas lo ven igual de bien, y con la edad se debilita.",
+        "history": "Fraser y Wilcox describieron imágenes así en 1979. Se hicieron conocidas por las «Rotating Snakes» de Akiyoshi Kitaoka, de 2003. Las ruedas de aquí son dibujos propios según el mismo principio. Lo que usted ve y ajusta se queda en la página."
+      },
+      "view_wheels": "Dos ruedas de anillos en negro, dos grises y blanco, la derecha reflejada, con un punto amarillo en cada centro",
+      "view_gone": "Solo el fondo gris con los dos puntos amarillos; las ruedas han desaparecido",
+      "view_map": "Todos los pares de grises, coloreados según la dirección que indica el modelo, con las zonas medidas y su par",
+      "view_row": "Negro, gris, blanco, gris y negro uno junto a otro; en cada borde, la señal de un detector de movimiento antes y después de la curva; a la derecha, la suma",
+      "map": {
+        "first": "primer gris, % de la luz del blanco",
+        "second": "segundo gris, %",
+        "along": "rueda izquierda en sentido horario",
+        "against": "rueda izquierda en sentido antihorario",
+        "caption": "Los colores muestran lo que indica el modelo: cuanto más intensos, más fuerte. El anillo es su par. A trazos: donde la ilusión fue clara en 2017. Rombos: donde fue más fuerte (izquierda) y donde iba débilmente en sentido contrario (derecha). Solo se midió con el gris más oscuro en primer lugar."
+      },
+      "row": {
+        "right": "a la derecha",
+        "left": "a la izquierda",
+        "before": "antes",
+        "after": "después",
+        "sum": "Suma"
+      },
+      "play": {
+        "title": "¿Gira?",
+        "hint": "Deje saltar la mirada entre los puntos amarillos. O haga desaparecer la imagen un momento: al volver, a menudo parece moverse.",
+        "blink": "Ocultar",
+        "swap": "Cambiar grises",
+        "curve": "Las señales fuertes",
+        "curves": {
+          "saturating": "se comprimen",
+          "straight": "quedan igual",
+          "accelerating": "se exageran"
+        },
+        "caption_still": "Las ruedas están quietas, aunque no lo parezca. Inicie para hacerlas girar de verdad, en contra de la ilusión habitual.",
+        "caption_turning": "Ahora las ruedas giran de verdad. Si la rueda que no mira parece quieta, acaba de compensar su ilusión.",
+        "first": "Primer gris",
+        "second": "Segundo gris",
+        "grey_hint": "Parte de la luz del blanco. En la rueda izquierda el orden es, en sentido horario, negro, primer gris, blanco, segundo gris.",
+        "turn": "Giro en contra",
+        "turn_hint": "La velocidad con que las ruedas giran de verdad una vez iniciadas: con valores positivos, la izquierda en sentido antihorario y la derecha en sentido horario. Se midió alrededor de 1 ° por segundo.",
+        "steepness": "Fuerza de la curva",
+        "steepness_hint": "Cuánto se comprimen o exageran las señales grandes. El valor inicial 3 es un supuesto, no una medida.",
+        "along_tile": "A favor",
+        "along_note": "tira de la rueda izquierda en sentido horario",
+        "against_tile": "En contra",
+        "against_note": "tira de ella en sentido antihorario",
+        "net_tile": "Lo que queda",
+        "net_note": "a favor menos en contra, sin unidad",
+        "share_tile": "Parte del máximo",
+        "share_note": "comparado con negro y gris del 50 % con la misma curva",
+        "status": {
+          "along": "Con {{first}} % y {{second}} % el modelo indica movimiento: la rueda izquierda en sentido horario, la derecha al revés.",
+          "against": "Con {{first}} % y {{second}} % el modelo indica movimiento: la rueda izquierda en sentido antihorario, la derecha en sentido horario.",
+          "straight": "Si las señales quedan como están, se anulan en el modelo, con cualquier par de grises.",
+          "equal": "Los dos grises son iguales. El orden es el mismo en ambos sentidos, y el modelo no indica nada.",
+          "balanced": "Los dos grises suman 100 %. Entonces los escalones se compensan exactamente en el modelo, y este no indica nada."
+        }
+      },
+      "model": {
+        "intro": "El ojo no tiene un sensor de movimiento. El sistema visual debe deducirlo de luminosidades que cambian. Un modelo sencillo es el detector de movimiento de Hassenstein y Reichardt: compara lo que un punto vio hace un momento con lo que ve ahora el punto vecino. En 2020 Michael Bach y Lea Atala-Gérard pusieron una fila de tales detectores ante el patrón. El mismo detector aparece aquí:",
+        "detector": "Antes, todos los puntos ven el mismo gris medio; luego aparece el patrón, como tras un parpadeo. El detector en el borde de dos campos da entonces la mitad de la diferencia, aquí izquierda menos derecha. Que un valor positivo signifique «a la derecha» es una convención de Bach y Atala-Gérard, fijada para una forma oscura sobre fondo claro. Tomado al pie de la letra, como en la página enlazada, el detector da el signo contrario. Nada se ha movido, pero el detector no lo sabe.",
+        "curve": "Las señales fuertes se comprimen, como sucede a menudo en las células nerviosas. Bach y Atala-Gérard hallaron que muchas curvas así dan la misma imagen; esta es una de ellas.",
+        "sum": "Solo después de la curva se suman los cuatro detectores de una repetición. Lo que queda es una comparación de los dos grises: al comprimirse, un gris pierde menos si está a medio camino entre negro y blanco.",
+        "naught": "No queda nada si los dos grises son iguales o suman blanco. En el mapa son las dos diagonales.",
+        "measured": "Atala-Gérard y Bach lo midieron en 2017 así: el disco giraba de verdad, y los participantes lo ajustaban hasta que parecía quieto mientras su mirada saltaba de un lado a otro junto a él. Hizo falta alrededor de 1 ° por segundo. La ilusión fue clara con un primer gris de 0 a 25 % y un segundo de 20 a 75 %, y más fuerte hacia 20 y 60 %. Hacia 70 y 95 % iba débilmente en sentido contrario.",
+        "fails": "El modelo dice que las dos zonas medidas van en sentidos opuestos. Hacia dónde va cada una depende de la convención del signo. Las intensidades no las acierta. Con los valores iniciales da solo el 35 % de su señal máxima con 20 y 60 %, y el 65 % en el otro sentido con 70 y 95 %. En las personas es al revés. En el modelo la ilusión sería más fuerte con negro y 50 %.",
+        "others": "La cuestión no está resuelta. En 1999 Faubert y Herbert propusieron que lo claro y lo oscuro se procesan a distinta velocidad. En 2005 Conway y otros hallaron en la corteza visual de macacos células que responden a estos pares quietos como si se movieran. En 2025 George Mather y Patrick Cavanagh objetaron que esos retrasos son mucho más cortos que la ilusión, que dura segundos. Para ellos la causa es la pupila: tras un parpadeo o un salto de la mirada se estrecha y luego se ensancha despacio, y con ella cambia la luz en la retina."
+      },
+      "symbols": {
+        "x": "señal de un detector, sin unidad",
+        "gl": "luz del campo izquierdo, 0 negro, 1 blanco",
+        "gr": "luz del campo derecho",
+        "half": "el gris medio de antes",
+        "f": "señal después de la curva",
+        "k": "fuerza de la curva, sin unidad",
+        "D": "lo que queda tras sumar; positivo: en el orden negro, primer gris, blanco, segundo gris",
+        "S": "lo que un gris aporta a su sentido",
+        "g1": "luz del primer gris, de 0 a 1",
+        "g2": "luz del segundo gris, de 0 a 1",
+        "g12": "luz de los dos grises",
+        "inverse": "señal después de la curva inversa",
+        "n": "número que recibe la pantalla, de 0 a 255",
+        "g": "parte de la luz del blanco"
+      },
+      "computed": {
+        "solved": "Aquí todo se calcula directamente, sin pasos en el tiempo: cuatro diferencias, una curva, una suma. Para el mapa se hace con 400 pares de grises.",
+        "inverse": "«Se exageran» es la curva inversa: hace las señales fuertes aún más fuertes en proporción. En el modelo se invierte entonces cada sentido.",
+        "screen": "Para que un gris emita de verdad esta parte de la luz del blanco, se convierte según la norma de pantalla sRGB. Muy cerca del negro, un tramo recto sustituye a la potencia. Si su pantalla no es exacta, tampoco lo son las partes.",
+        "left_out": "No se incluye: el salto de la mirada en sí (aquí el patrón aparece desde el gris; Bach y Atala-Gérard calcularon también con patrones desplazados), los colores, que pueden reforzarla aún más, la visión más gruesa en el borde del campo visual y la rapidez aparente del giro."
+      },
+      "sweet": {
+        "trick": "El truco está en el orden de los tonos. Con grises del 20 y el 60 % y el signo convenido, dos detectores tiran a la izquierda, con 0,10 y 0,40, y dos a la derecha, con 0,20 y 0,30. Ambos suman 0,5, y así es con cualquier par de grises. Sumados sin cambios indican, por tanto: reposo.",
+        "caption": "Cuatro detectores en los cuatro bordes, con sus grises y su curva. Barras vacías: antes de la curva. Barras llenas: después. A la derecha del todo, la suma.",
+        "why": "Si se comprimen las señales fuertes, el 0,40 es el que más pierde. Con los valores iniciales quedan 0,93 a la izquierda y 1,02 a la derecha. Juntos, los detectores indican un movimiento que no existe. Cambie los dos grises entre sí y va en el otro sentido. En las imágenes corrientes estos errores apuntan a todas partes; aquí apuntan todos en el mismo sentido de giro."
+      }
+    },
+    "checks": {
+      "cases": {
+        "driftillusion": {
+          "straight": {
+            "title": "Sin curva no queda nada",
+            "setting": "Las señales fuertes «quedan igual», 20 y 60 %.",
+            "reads": "Si la curva es una recta, la suma de los cuatro detectores se reduce a cero.",
+            "why": "Comprueba que en el modelo la ilusión viene solo de la curva. Ningún par de grises basta."
+          },
+          "valley": {
+            "title": "25 y 75 %: el valle",
+            "setting": "25 y 75 %, por lo demás los valores iniciales.",
+            "reads": "Con este par la suma es cero por razones de simetría.",
+            "why": "Comprueba el límite entre los dos sentidos. Aquí la curva comprime lo mismo en ambos lados."
+          },
+          "opposite": {
+            "title": "70 y 95 %: al revés",
+            "setting": "70 y 95 %, por lo demás los valores iniciales.",
+            "reads": "Allí se midió una ilusión más débil en sentido contrario; −1 significa al revés.",
+            "why": "Comprueba con una medición que las dos zonas van en sentidos opuestos. El modelo no acierta la intensidad."
+          },
+          "as_strong": {
+            "title": "Ambos sentidos igual de fuertes",
+            "setting": "50 y 100 %, por lo demás los valores iniciales.",
+            "reads": "El modelo predice la misma intensidad máxima para el giro contrario.",
+            "why": "Comprueba el valor máximo del sentido contrario frente al habitual. En las personas el giro contrario es claramente más débil; es una debilidad del modelo."
+          },
+          "accelerating": {
+            "title": "Exageradas: sentido contrario",
+            "setting": "Las señales fuertes «se exageran», 20 y 60 %.",
+            "reads": "Una curva cada vez más empinada invierte el signo; −1 significa al revés.",
+            "why": "Comprueba que lo que cuenta es cómo se dobla la curva."
+          },
+          "by_hand": {
+            "title": "Los valores iniciales a mano",
+            "setting": "20 y 60 %, señales comprimidas, fuerza 3.",
+            "reads": "Cuatro señales por el arco tangente y luego sumadas.",
+            "why": "Comprueba con la calculadora, en radianes, el número que queda en la página.",
+            "step": "Las diferencias son 0,1, 0,4, 0,2 y 0,3. Por 3 dan 0,3, 1,2, 0,6 y 0,9. Se toma el arco tangente, las dos últimas con más y las dos primeras con menos, dividido por arctan 3: 0,0846."
+          }
+        }
+      },
+      "symbols": {
+        "driftillusion_D": "suma de los cuatro detectores",
+        "driftillusion_f": "señal después de la curva",
+        "driftillusion_sgn": "sentido: 1 el habitual, −1 el contrario",
+        "driftillusion_Dg": "suma para el primer gris g₁ y el segundo gris g₂"
+      }
+    }
+  }
+}

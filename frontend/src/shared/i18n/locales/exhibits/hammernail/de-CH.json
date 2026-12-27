@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "hammernail": {
+      "at": {
+        "nails": "Drei gleiche Nägel stehen auf demselben Holz. Den ersten treibt ein Hammer hinein. Auf den zweiten drückt die Hand mit genau der Kraft, mit der sie sonst den Hammer schwingt. Auf den dritten lehnt sich ein Mensch von 75 kg mit seinem ganzen Gewicht.",
+        "you": "Schlagen Sie zu, und vergleichen Sie, wie tief die drei Nägel kommen. Die Kraft der Hand, die Länge des Schwungs und die Masse des Hammers bestimmen Sie."
+      },
+      "view_scene": "Drei Nägel im Holz: einer unter dem Hammer, einer unter der Hand, einer unter dem Gewicht eines Menschen",
+      "view_chart": "Die Kraft des Holzes über der Tiefe des Nagels, darunter die Arbeit jedes Schlags als Fläche",
+      "view_trick": "Zwei fast gleich grosse Rechtecke: kleine Kraft über einen langen Weg, grosse Kraft über einen kurzen",
+      "scene": {
+        "struck": "geschlagen",
+        "pressed": "gedrückt",
+        "leaned": "angelehnt",
+        "swing": "{{push}} über {{path}} cm",
+        "count": "Schläge: {{n}} von {{of}}"
+      },
+      "chart": {
+        "axis": "Kraft in N",
+        "foot": "Tiefe des Nagels in mm",
+        "caption": "Je tiefer der Nagel steckt, desto stärker hält das Holz dagegen. Jede gefüllte Fläche ist die Arbeit eines Schlags. Alle sind gleich gross, nur für den letzten Schlag bleibt oft ein kleiner Rest. Darum werden sie immer schmaler. Gestrichelt: das Gewicht eines Menschen von 75 kg. Knapp über null: die Kraft der Hand."
+      },
+      "trick": {
+        "hand": "die Hand: {{force}} N über {{way}} mm",
+        "wood": "das Holz: {{force}} N über {{way}} mm",
+        "foot": "Weg in mm",
+        "caption": "Der vierte Schlag der Einstellung vom Anfang, massstäblich. Das flache und das schmale Rechteck haben fast dieselbe Fläche: 99 % der Arbeit der Hand kommen im Holz an. Die Kraft des Holzes ist über den Weg gemittelt."
+      },
+      "play": {
+        "title": "Den Nagel einschlagen",
+        "hint": "Schlagen Sie einmal zu, und dann noch einmal: Der zweite Schlag bringt schon weniger. Verlängern Sie danach den Schwung.",
+        "caption": "Die Tiefen sind massstäblich, Schwung und Hände nicht. In Wirklichkeit dauert ein Schlag hier nur Millisekunden. Die gestrichelte Linie ist das Ziel, 50 mm tief.",
+        "once": "Einmal zuschlagen",
+        "fresh": "Neuer Nagel",
+        "push": "Kraft der Hand",
+        "push_hint": "Mit dieser Kraft schiebt die Hand den Hammer über den ganzen Schwung an, und mit derselben drückt sie auf den zweiten Nagel. 25 N sind das Gewicht von rund 2.5 kg.",
+        "path": "Länge des Schwungs",
+        "path_hint": "Über diesen Weg sammelt der Hammer die Arbeit der Hand.",
+        "hammer": "Masse des Hammers",
+        "hammer_hint": "Der Arm fehlt im Modell. In Wirklichkeit muss die Hand auch ihn beschleunigen, darum wird ein leichter Hammer nie so schnell wie hier.",
+        "energy": "Arbeit der Hand je Schlag",
+        "speed": "Tempo beim Aufprall",
+        "share": "Bleibt nach dem Stoss mit dem Nagel",
+        "pressed": "Gedrückt statt geschlagen",
+        "advance": "Schlag {{n}}: tiefer um",
+        "mean": "Schlag {{n}}: mittlere Kraft",
+        "peak": "Schlag {{n}}: grösste Kraft des Holzes",
+        "lasts": "Schlag {{n}}: Dauer",
+        "status": {
+          "one": "Ein einziger Schlag treibt den Nagel ganz hinein. Am Schluss hält das Holz mit {{goal}} N dagegen, {{gain}}-mal so stark, wie die Hand drückt. Ohne Schwung kämen dieselben {{push}} N nur {{pressed}} mm tief.",
+          "more": "{{n}} Schläge treiben den Nagel ganz hinein. Am Schluss hält das Holz mit {{goal}} N dagegen, {{gain}}-mal so stark, wie die Hand drückt. Ohne Schwung kämen dieselben {{push}} N nur {{pressed}} mm tief."
+        }
+      },
+      "sweet": {
+        "same": "Die Hand ist beim Schlagen nicht stärker als beim Drücken. Sie drückt nur an einer anderen Stelle: auf den Hammer, einen halben Meter lang, solange noch nichts dagegenhält. Diese Arbeit steckt danach als Bewegung im Hammer. Der Nagel gibt aber nur wenige Millimeter nach, und auf diesem kurzen Weg muss der Hammer alles wieder abgeben. Was der Weg verliert, gewinnt die Kraft.",
+        "wood": "Wie gross die Kraft wird, bestimmt also das Holz, nicht der Hammer. Bei diesem Nagel sind es am Schluss 2310 N, so viel wie das Gewicht von drei Menschen. Wer sich mit 75 kg anlehnt, bringt 735 N auf und kommt in diesem Modell 13.4 mm tief.",
+        "time": "Auch die Zeit schrumpft. Der Schwung dauert 0.14 s, der vierte Schlag im Holz 1.8 ms, rund 80-mal weniger. Kraft mal Zeit ist beide Male gleich: So viel Impuls, wie die Hand dem Hammer gibt, nimmt ihm das Holz wieder ab.",
+        "hold": "Gedrückte Nägel gibt es übrigens, in Prüfmaschinen. In einer Arbeit aus Kyoto von 1961 hielten die eingeschlagenen Nägel im Mittel rund 90 % so fest wie die eingedrückten."
+      },
+      "model": {
+        "intro": "Im Modell drückt die Hand mit gleichbleibender Kraft über den ganzen Schwung. Danach gehen Hammer und Nagel gemeinsam ins Holz, bis die ganze Energie verbraucht ist. Nur beim letzten Schlag kann bei 50 mm noch Energie übrig sein.",
+        "work": "Das ist die Antwort in einer Zeile: Arbeit ist Kraft mal Weg, und bis auf einen kleinen Verlust bleibt sie gleich. Ist der Weg im Holz 80-mal kürzer als der Schwung, ist die mittlere Kraft rund 80-mal grösser.",
+        "share": "Der Hammer muss den ruhenden Nagel erst mitnehmen, und das kostet Energie. Ein Nagel von 4.4 g kostet einen Hammer von 500 g nicht einmal 1 %, einen von 100 g schon 4.2 %. Schwerer als der Nagel sollte der Hammer also deutlich sein.",
+        "speed": "Die Arbeit der Hand wird zur Bewegung des Hammers. Ein viermal so schwerer Hammer kommt bei gleicher Kraft nur halb so schnell an, bringt aber gleich viel Energie. Der Nagel geht darum in diesem Modell fast gleich tief, der Schlag dauert nur doppelt so lang.",
+        "rough": "Die Kräfte gelten für einen Nagel von 65 mm in einem bestimmten Nadelholz, langsam eingedrückt. Dass das Holz beim schnellen Schlag gleich stark dagegenhält, ist eine Annahme. Mit anderem Nagel und anderem Holz ändert sich viel: In einem Vorführversuch in Santa Barbara brauchte ein Nagel auf 36 mm im Mittel 2000 N, dieser hier 910 N.",
+        "to_hammer": "Was geschieht, wenn der Hammer zurückspringt:",
+        "to_karate": "Dieselbe Rechnung mit der blossen Hand:"
+      },
+      "computed": {
+        "wood": "So stark hält das Holz dagegen. Auf dem ersten Zentimeter drängt die Spitze die Fasern auseinander, danach reibt immer mehr Schaft im Holz. Die beiden Geraden sind aus einer gemessenen Kurve abgelesen, die dazwischen bis zu einem Zehntel höher liegt.",
+        "depth": "Nach n Schlägen ist die Arbeit des Holzes gleich der Energie aller Schläge zusammen. Daraus folgt die Tiefe ohne kleine Zeitschritte. Bis 50 mm sind es 61 J.",
+        "time": "Wie lang ein Schlag dauert, folgt aus der Bremsung von Hammer und Nagel. Weil die Kraft auf jedem Stück geradlinig wächst wie bei einer Feder, ist die Bewegung dort ein Stück einer Sinuskurve.",
+        "numbers": "Gewählt sind die 50 mm Tiefe, die 75 kg des Menschen und der Nagel aus Stahl, 65 mm lang und 3.3 mm dick, das sind 4.4 g.",
+        "left_out": "Weggelassen sind der Arm, das Gewicht und der Druck der Hand während des Schlags, das Zurückspringen von Stahl auf Stahl, krumme Nägel und gespaltenes Holz. Auch die sehr kurze, viel höhere Kraft im Augenblick, in dem Stahl auf Stahl trifft, fehlt."
+      },
+      "symbols": {
+        "F": "Kraft der Hand",
+        "s": "Länge des Schwungs",
+        "Rm": "mittlere Kraft des Holzes",
+        "d": "Weg des Nagels bei diesem Schlag",
+        "eta": "Anteil der Energie, der nach dem Zusammenstoss bleibt",
+        "M": "Masse des Hammers",
+        "m": "Masse des Nagels, 0.0044 kg",
+        "v": "Tempo beim Aufprall",
+        "R": "Kraft des Holzes",
+        "x": "Tiefe des Nagels",
+        "xn": "Tiefe nach n Schlägen",
+        "n": "Zahl der Schläge",
+        "t": "Zeit"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hammernail_x": "Tiefe des Nagels",
+        "hammernail_R": "Kraft des Holzes",
+        "hammernail_F": "Kraft der Hand",
+        "hammernail_s": "Länge des Schwungs",
+        "hammernail_M": "Masse des Hammers",
+        "hammernail_m": "Masse des Nagels, 0.0044 kg",
+        "hammernail_eta": "Anteil der Energie, der nach dem Zusammenstoss bleibt",
+        "hammernail_n": "Zahl der Schläge",
+        "hammernail_t": "Zeit",
+        "hammernail_v": "Tempo von Hammer und Nagel im Holz",
+        "hammernail_W": "Arbeit gegen das Holz bis zu einer Tiefe",
+        "hammernail_x12": "Tiefe vor und nach dem Schlag",
+        "hammernail_K": "Masse des Menschen, 75 kg",
+        "hammernail_g": "Fallbeschleunigung, 9.81 m/s²"
+      },
+      "cases": {
+        "hammernail": {
+          "curve": {
+            "title": "Die gemessene Kurve in der Mitte",
+            "setting": "25 N über 50 cm, Hammer 0.5 kg, nach dem zweiten Schlag.",
+            "reads": "Mit welcher Kraft das Holz bei 25.5 mm Tiefe dagegenhält.",
+            "why": "Prüft die beiden Geraden dort, wo sie nicht angepasst sind. Aus der Abbildung sind 138 kgf abgelesen, das sind 1353 N. Die Seite liegt etwas darunter."
+          },
+          "textbook": {
+            "title": "Der Hammer aus dem Lehrbuch",
+            "setting": "22.5 N über 49 cm, Hammer 0.45 kg, zweiter Schlag.",
+            "reads": "Wie weit ein Hammer, der mit 7 m/s ankommt, den Nagel treibt.",
+            "why": "Zeigt, dass die Grössenordnung stimmt. Die Aufgabe nennt 1.00 cm, aber weder Nagel noch Holz noch wie tief der Nagel schon steckte. Hier passt der zweite Schlag dazu."
+          },
+          "blows": {
+            "title": "Fünf Schläge bis zum Ziel",
+            "setting": "25 N über 50 cm, Hammer 0.5 kg, alle Schläge.",
+            "reads": "Wie viele Schläge der Nagel bis 50 mm braucht.",
+            "why": "Die ganze Rechnung der Seite von Hand: Arbeit des Holzes geteilt durch Arbeit je Schlag.",
+            "step": "Bis 10 mm sind es 2.95 J, von dort bis 50 mm 23.6 J und 34.4 J, zusammen 60.95 J. Jeder Schlag bringt 12.5 J mal 0.991, also 12.39 J. Das geht 4.92-mal, es braucht also fünf Schläge."
+          },
+          "leaned": {
+            "title": "Mit dem ganzen Gewicht",
+            "setting": "Der dritte Nagel, 75 kg, vor dem ersten Schlag.",
+            "reads": "Wie tief ein Mensch den Nagel drückt, der sich mit seinem ganzen Gewicht anlehnt.",
+            "why": "Die Gegenprobe zum Schlagen: Das Drücken endet dort, wo das Holz so stark dagegenhält wie das Gewicht.",
+            "step": "75 kg wiegen 735.5 N. Nach 10 mm hält das Holz mit 590 N dagegen, danach kommen je Millimeter 43 N dazu. Die übrigen 145.5 N reichen für 3.4 mm mehr, zusammen 13.4 mm."
+          },
+          "share": {
+            "title": "Ein Hammer von 100 g",
+            "setting": "25 N über 50 cm, Hammer 0.1 kg.",
+            "reads": "Welcher Teil der Energie nach dem Zusammenstoss mit dem Nagel übrig ist.",
+            "why": "Prüft den Verlust an die Masse des Nagels. In der Quelle steht, dass beide danach zusammenbleiben, der Anteil folgt aus der Erhaltung des Impulses.",
+            "step": "Der Impuls bleibt gleich, die Masse wächst von 100 g auf 104.4 g. Die Energie ist Impuls im Quadrat durch zweimal Masse, also bleiben 100 durch 104.4, das sind 95.8 %."
+          },
+          "time": {
+            "title": "Der zweite Schlag in kleinen Schritten",
+            "setting": "25 N über 50 cm, Hammer 0.5 kg, zweiter Schlag.",
+            "reads": "Wie lang Hammer und Nagel im Holz unterwegs sind.",
+            "why": "Die Seite rechnet die Dauer mit einem Stück einer Sinuskurve. Hier folgt sie auf einem ganz anderen Weg.",
+            "step": "Der Schlag beginnt bei 21.3 mm mit 12.39 J, das sind 7.0 m/s. Alle 0.0001 ms wird das Tempo um die Kraft des Holzes durch 0.5044 kg kleiner und die Tiefe um das Tempo grösser. Nach 2.62 ms steht der Nagel."
+          }
+        }
+      }
+    }
+  }
+}

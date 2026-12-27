@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "layerprint": {
+      "view_section": "La sfera in sezione, fin dove è stampata, sul piano di stampa, con i suoi supporti",
+      "view_threads": "Il bordo degli ultimi strati, ingrandito: filo su filo",
+      "at": {
+        "printer": "La stampante 3D fonde un filamento di plastica e lo deposita attraverso un ugello sottile. Disegnato uno strato, prosegue un po’ più in alto. Così cresce un corpo fatto solo di fette.",
+        "here": "Qui Lei stampa una sfera cava, intera o in due metà. La lente mostra se il filo più esterno poggia ancora sullo strato sottostante."
+      },
+      "play": {
+        "title": "Stampi la sfera",
+        "hint": "Lasci crescere la sfera e guardi che cosa succede sotto il tetto della cavità. Poi stampi due metà.",
+        "way": "Si stampa",
+        "ways": {
+          "whole": "Sfera intera",
+          "domes": "Metà, apertura in basso",
+          "bowls": "Metà, apertura in alto"
+        },
+        "support": "Supporti",
+        "supports": {
+          "on": "Stamparli",
+          "off": "Ometterli"
+        },
+        "done": "Stampato",
+        "done_hint": "Quota degli strati già deposti. Le due metà crescono insieme.",
+        "layer": "Altezza dello strato",
+        "layer_hint": "Strati sottili danno gradini fini e richiedono più tempo.",
+        "width": "Larghezza del filo",
+        "width_hint": "Quanto è largo il filo una volta premuto sullo strato sottostante.",
+        "diameter": "Diametro della sfera",
+        "wall": "Spessore della parete",
+        "caption_section": "Sezione al centro. Tratteggiata la forma da ottenere; l’anello indica dove guarda la lente.",
+        "caption_threads": "La lente: il bordo dell’ultimo strato e di quelli sotto. In alto è scritto di quanto l’ultimo sporge dal precedente. I fili rossi hanno bisogno di un supporto.",
+        "tiles": {
+          "held": "Filo del bordo appoggiato",
+          "ridge": "Gradino all’esterno",
+          "limit": "Pendenza massima senza supporto, dalla verticale",
+          "hanging": "Strati che sporgono troppo, per pezzo",
+          "wall": "Plastica della sfera",
+          "support": "Plastica dei supporti",
+          "filament": "Filamento dalla bobina",
+          "minutes": "Tempo di sola stampa"
+        },
+        "status": {
+          "start": "Il piano di stampa è vuoto. Gli strati saranno {{all}}.",
+          "first": "Strato {{n}} di {{all}}: poggia sul piano di stampa.",
+          "resting": "Strato {{n}} di {{all}}: il bordo poggia del tutto sullo strato sottostante.",
+          "holds": "Strato {{n}} di {{all}}: il bordo sporge di {{step}} mm. Almeno mezzo filo poggia, e tiene.",
+          "carried": "Strato {{n}} di {{all}}: il bordo sporge di {{step}} mm, più di mezzo filo è in aria. Lo regge un supporto.",
+          "sags": "Strato {{n}} di {{all}}: il bordo sporge di {{step}} mm, più di mezzo filo è in aria. Senza supporto in questo modello cede.",
+          "done_whole": "Finito. I supporti esterni si possono staccare. Quelli interni restano chiusi dentro: {{inside}} g di plastica.",
+          "done_domes": "Finito. I supporti stanno dentro le metà e si possono togliere da sotto. Poi si incolla.",
+          "done_bowls": "Finito. I supporti stanno fuori, sotto le metà, e la cavità è vuota. Poi si incolla.",
+          "done_off": "Finito, ma non riuscito. Strati con più di mezzo filo del bordo in aria, per pezzo: {{hung}}."
+        }
+      },
+      "legend": {
+        "wall": "Filo che tiene",
+        "support": "Supporto",
+        "air": "Più di metà in aria"
+      },
+      "model": {
+        "slices": "Prima un programma taglia la sfera in strati piatti. Ognuno è un anello: fuori largo come la sfera a quell’altezza, dentro come la cavità.",
+        "radius": "Il raggio di uno strato all’altezza z, contata dal centro della sfera. Vale fuori e, con il raggio della cavità, anche dentro.",
+        "rim": "In basso ogni strato è più largo del precedente e il suo bordo sporge. Nel tetto della cavità è il contrario: il bordo avanza verso l’interno, anche lì sopra il nulla.",
+        "reach": "Di tanto sporge uno strato. Nulla con una parete verticale, a 45° giusto l’altezza di uno strato, e tanto più quanto più la superficie è piatta.",
+        "half": "Quando tiene il filo più esterno? Prendiamo una regola dalla letteratura: quando almeno metà della sua larghezza poggia sul filo sottostante.",
+        "limit": "È la massima pendenza che in questo modello tiene senza supporto. Con 0,45 mm di larghezza e 0,2 mm di altezza sono 48° dalla verticale.",
+        "zones": "Una sfera ha tutte le pendenze, dal fianco verticale alla cima orizzontale. Perciò ci sono sempre due zone piatte: fuori in fondo e dentro in cima. Sotto stanno i supporti.",
+        "inside": "Questo spazio occupa il supporto dentro una sfera intera. Più la pendenza che ancora tiene è piatta, più la colonna è stretta.",
+        "steps": "Anche dove tutto tiene, la superficie resta una scala.",
+        "ridge": "Questa è l’altezza di un gradino, misurata perpendicolarmente alla superficie. Sul fianco ripido si vede appena, vicino alla cima è alto uno strato intero."
+      },
+      "computed": {
+        "layers": "La pagina calcola strato per strato: raggio, sporgenza, supporto. All’inizio sono 200 strati. Una sfera di 100 mm ne ha 1000 con strati di 0,1 mm, e la stampa così calcolata dura circa 9 ore.",
+        "thread": "Il filo è considerato un rettangolo con estremità semicircolari. Affiancati, i fili si sovrappongono quel tanto che basta a riempire lo strato. Due valori li abbiamo scelti noi: 60 mm di filo al secondo e supporti il cui spazio è plastica al 20 %.",
+        "area": "La sezione del filo. Con 0,45 mm di larghezza e 0,2 mm di altezza sono 0,081 mm².",
+        "time": "La plastica divisa per ciò che esce dall’ugello ogni secondo. Per la sfera iniziale sono 42 minuti, supporti compresi.",
+        "filament": "Lo stesso volume come filamento sulla bobina, spesso 1,75 mm. Con i supporti la sfera iniziale ne richiede 5,1 m.",
+        "left_out": "Sono tralasciati gli spostamenti a vuoto, i rallentamenti nelle curve, la deformazione nel raffreddamento e i ponti, cioè brevi tratti che un filo supera libero. Le stampe vere durano quindi di più, e un piccolo foro nel tetto si chiude anche senza supporto."
+      },
+      "table": {
+        "layer": "Altezza dello strato, mm",
+        "slope": "Tiene fino a, °",
+        "support": "Supporti, g",
+        "time": "Tempo, min",
+        "caption": "La stessa sfera intera, di 40 mm, con strati di tre altezze. La pendenza si conta dalla verticale."
+      },
+      "sweet": {
+        "answer": "Si stampa anello su anello, dal basso in alto, e ogni anello deve poggiare sul precedente. Sui fianchi riesce da sé. Ma sotto la cima della cavità il tetto diventa così piatto che l’anello seguente starebbe quasi tutto in aria. Lì serve un supporto, che dalla sfera chiusa non esce più. Nel nostro calcolo sono 3,5 g in una sfera la cui parete pesa 11,3 g.",
+        "ways": "Per questo si stampano due metà. Con l’apertura in basso si arriva ai supporti. Con l’apertura in alto la cavità non ne vuole, e fuori bastano 0,67 g. Il prezzo è una giuntura incollata. Oppure si lascia dentro il supporto: molti programmi riempiono comunque l’interno di un corpo con un reticolo rado.",
+        "thin": "Aiutano anche strati più sottili. Ognuno avanza di meno e il filo resta largo uguale. Così nel modello tiene un tetto più piatto e il supporto si restringe. In cambio la stampa dura di più.",
+        "rule": "Tra chi stampa vale la regola pratica dei 45°. Nel modello risulta quando il filo è largo il doppio dell’altezza dello strato. Un produttore, Prusa, indica da 45 a 60°, secondo l’ugello e le impostazioni, e fino a 75° per le sue stampanti con raffreddamento molto forte. Con i valori iniziali il nostro modello regge fino a 48°; una stampante ben raffreddata può di più. Con strati molto sottili, invece, promette più del produttore: 77° a 0,05 mm. Conosce solo la geometria, non il raffreddamento né il cedimento del filo.",
+        "steppermotor_link": "Come fa la testina a sapere dov’è:",
+        "overhang_link": "Anche qui ogni pezzo sporge un po’ da quello sotto:"
+      },
+      "symbols": {
+        "r": "raggio dello strato",
+        "R": "raggio della sfera",
+        "z": "altezza dello strato sopra il centro della sfera",
+        "delta": "sporgenza sullo strato sottostante",
+        "h": "altezza dello strato",
+        "alpha": "pendenza della superficie, dalla verticale",
+        "limit": "massima pendenza che tiene senza supporto",
+        "w": "larghezza del filo",
+        "Vs": "spazio del supporto interno",
+        "Ri": "raggio della cavità",
+        "s": "altezza del gradino, perpendicolare alla superficie",
+        "A": "sezione del filo",
+        "t": "tempo di stampa",
+        "V": "volume della plastica, supporti compresi",
+        "v": "velocità dell’ugello",
+        "L": "lunghezza del filamento",
+        "d": "diametro del filamento"
+      }
+    },
+    "checks": {
+      "cases": {
+        "layerprint": {
+          "slope": {
+            "title": "La regola dei 45°",
+            "setting": "Altezza dello strato 0,25 mm, larghezza del filo 0,5 mm.",
+            "reads": "Metà larghezza del filo divisa per l’altezza dello strato.",
+            "why": "Verifica la massima pendenza senza supporto: 45° quando il filo è largo il doppio dell’altezza dello strato.",
+            "step": "La fonte chiede che mezzo filo poggi. Uno strato può quindi avanzare di w/2 mentre sale di h. Il rapporto dei due è la tangente della pendenza."
+          },
+          "thread": {
+            "title": "Sezione del filo",
+            "setting": "Altezza dello strato 0,2 mm, larghezza del filo 0,45 mm.",
+            "reads": "Un rettangolo e due semicerchi.",
+            "why": "Verifica la sezione da cui segue il tempo di stampa: 0,0814 mm²."
+          },
+          "wall": {
+            "title": "Peso della sfera",
+            "setting": "Sfera intera, 40 mm, parete 2 mm, altezza dello strato 0,2 mm.",
+            "reads": "Sfera grande meno sfera piccola, per la densità.",
+            "why": "Verifica che 200 anelli piatti pesino insieme quanto il guscio rotondo: 11,26 g."
+          },
+          "spool": {
+            "title": "Un chilogrammo di filamento",
+            "setting": "La sfera intera iniziale, con supporti.",
+            "reads": "Massa divisa per la densità e per la sezione del filamento.",
+            "why": "Verifica come la pagina converte i grammi in metri: 335 m per chilogrammo."
+          },
+          "ridge": {
+            "title": "Altezza di un gradino",
+            "setting": "La sfera iniziale, strato 171 di 200: 14,1 mm sopra il centro.",
+            "reads": "Altezza dello strato per il coseno dell’angolo tra la verticale e la normale alla superficie, nella sfera z diviso R.",
+            "why": "Verifica la scala esterna con la formula della letteratura: 0,141 mm."
+          },
+          "inside": {
+            "title": "Il supporto chiuso dentro",
+            "setting": "Sfera intera, 40 mm, parete 2 mm, altezza dello strato 0,2 mm, larghezza del filo 0,45 mm.",
+            "reads": "Una colonna attraverso la cavità, al 20 % di plastica.",
+            "why": "Verifica il supporto che non esce più: 3,5 g. È ammesso il 2 %, perché la pagina calcola a strati interi.",
+            "step": "Il supporto si estende dall’asse fin dove il tetto è troppo piatto: fino al raggio Rᵢ · cos α. La parte di cavità entro questa colonna è l’intera cavità meno l’anello attorno, il cui volume va con sin³ α."
+          }
+        }
+      },
+      "symbols": {
+        "layerprint_limit": "massima pendenza senza supporto, dalla verticale",
+        "layerprint_w": "larghezza del filo",
+        "layerprint_h": "altezza dello strato",
+        "layerprint_A": "sezione del filo",
+        "layerprint_m": "massa della plastica",
+        "layerprint_rho": "densità della plastica",
+        "layerprint_R": "raggio della sfera",
+        "layerprint_Ri": "raggio della cavità",
+        "layerprint_L": "lunghezza del filamento",
+        "layerprint_d": "diametro del filamento",
+        "layerprint_s": "altezza del gradino",
+        "layerprint_z": "altezza dello strato sopra il centro",
+        "layerprint_f": "quota di plastica nello spazio del supporto"
+      }
+    }
+  }
+}

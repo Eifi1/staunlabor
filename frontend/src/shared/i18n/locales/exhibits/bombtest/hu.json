@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "bombtest": {
+      "view_chain": "Két vízszintes pálya, köztük nyalábosztók, jobbra két detektor, és egy foton útközben",
+      "view_tally": "Sávok: hogyan végezték eddig a fotonok, vonással a várt aránynál",
+      "view_efficiency": "Görbék: a megszólalás nélkül megtalált érzékelők aránya 2–50 nyalábosztónál",
+      "at": {
+        "ways": "Egyetlen foton, a fény legkisebb adagja, egy nyalábosztóhoz ér. Ez egy tükör, amely a fény egy részét átengedi. Mögötte két pálya van. Egy második nyalábosztó egyesíti őket, és a két kijáratnál egy-egy detektor áll, amely kattan, ha foton érkezik.",
+        "sensor": "Ha mindkét pálya szabad, csak a világos detektor kattan, a sötét néma marad. Így van beállítva a berendezés. Az alsó pályán azonban állhat egy érzékelő. Minden fotont elnyel, amelyet megtalál, és közben jelez. Avshalom Elitzur és Lev Vaidman 1993-ban bombát képzelt a helyére.",
+        "guess": "Először tippeljen: kideríthető-e, hogy ott van-e az érzékelő, anélkül hogy jelezne?"
+      },
+      "play": {
+        "title": "Fotonok küldése",
+        "hint": "Nézzen végig néhány fotont, aztán küldjön egyszerre százat. Utána vegye el az érzékelőt.",
+        "many": "Még száz foton",
+        "way": "Az alsó pályán",
+        "ways": {
+          "sensor": "egy érzékelő",
+          "empty": "semmi"
+        },
+        "splitters": "Nyalábosztók száma",
+        "splitters_hint": "Minél több van, annál kevesebb fényt enged át mindegyik a másik pályára. Szabad pályáknál, veszteség nélkül mégis minden alul érkezik meg.",
+        "loss": "Veszteség szakaszonként",
+        "loss_hint": "Ennyi foton vész el két nyalábosztó között, például tükrökön.",
+        "caption": "A pontok területe azt mutatja, mekkora eséllyel található a foton azon a pályán. Kettőnél több nyalábosztónál az út ki van terítve: a foton újra meg újra ugyanazon érzékelő mellett halad el. Ha az jelzett, a következő fotonhoz kicserélik.",
+        "tally_caption": "Így végezték eddig a fotonok. A vonás a modell szerint várt arányt mutatja.",
+        "dark_tile": "Kattanás a sötét detektornál",
+        "swallowed_tile": "Az érzékelő jelez",
+        "efficiency_tile": "Megtalálva, mielőtt jelez",
+        "crossing_tile": "Fény, amelyet egy nyalábosztó a másik pályára enged",
+        "status": {
+          "none": "Még egy foton sem ért célba.",
+          "empty": "Fotonok eddig: {{sent}}. A sötét detektornál nincs kattanás, mert mindkét pálya szabad.",
+          "quiet": "Fotonok eddig: {{sent}}. A sötét detektornál még nem volt kattanás.",
+          "found": "Fotonok eddig: {{sent}}. Kattanások a sötét detektornál: {{dark}}. Mindegyik elárulja az érzékelőt, anélkül hogy az jelzett volna."
+        }
+      },
+      "scene": {
+        "sensor": "érzékelő",
+        "dark": "sötét detektor",
+        "bright": "világos detektor"
+      },
+      "ends": {
+        "dark": "Kattanás a sötét detektornál",
+        "bright": "Kattanás a világos detektornál",
+        "swallowed": "Elnyelte az érzékelő",
+        "lost": "Útközben elveszett"
+      },
+      "trick_chart": {
+        "share": "Megtalálva, mielőtt jelez, %",
+        "splitters": "Nyalábosztók száma",
+        "half": "két különböző: legfeljebb",
+        "lossless": "veszteség nélkül",
+        "loss": "{{loss}} % veszteség",
+        "caption": "Addig küldünk fotonokat, amíg a sötét detektor kattan vagy az érzékelő jelez. A görbék azt mutatják, milyen gyakran előzi meg a detektor az érzékelőt. Szaggatva: a határ csupán két nyalábosztónál, ha szabadon megválasztható, mennyit engednek át."
+      },
+      "model": {
+        "intro": "A modell két számmal írja le a fotont, pályánként eggyel. A négyzetük az esély, hogy ott található.",
+        "crossing": "Ennyi fényt enged át egy nyalábosztó a másik pályára. Két nyalábosztónál ez a fele, 50-nél csak 0,1 %.",
+        "empty": "Szabad pályáknál a nyalábosztók hatása összeadódik: N-szer α az 90°. Ha semmi sem vész el, minden foton a világos detektornál végzi.",
+        "dark": "Ha ott az érzékelő, a fotonnak N-szer a felső pályán kell maradnia, és N−1 szakaszon nem szabad elvesznie. Két nyalábosztónál, veszteség nélkül ez egy negyed, 20-nál 88 %.",
+        "swallowed": "Az érzékelő minden szakaszon megtalálhatja a fotont, ha az addig még úton van. A szakaszok esélyeit összeadjuk.",
+        "efficiency": "Ha addig küldünk fotonokat, amíg a sötét detektor kattan vagy az érzékelő jelez, ekkora eséllyel jön előbb a kattanás.",
+        "touch": "Tényleg nem érintette a fény az érzékelőt? Nem nyelt el semmit, különben egyik detektor sem kattant volna. Vitatott azonban, hogy ezt szabad-e érintésmentesnek nevezni. Maga Elitzur és Vaidman is azt írta, hogy ez a kvantumfizika értelmezésétől függ. Annyi világos: az érzékelő csak azért hat, mert kivehetné a fotont az alsó pályáról. Ha változatlanul átengedné, a sötét detektor néma maradna.",
+        "history": "1994-ben Paul Kwiat, Harald Weinfurter, Anton Zeilinger és Thomas Herzog egyes fotonokkal próbálta ki az ötletet. Érzékelő helyett kis tükör állt az útban, amely egy további detektorhoz vezetett. A fotonok nagyjából fele ott végezte, nagyjából negyede a sötét detektornál."
+      },
+      "computed": {
+        "system": "Az oldal nyalábosztóról nyalábosztóra számol, és viszi magával a két számot. Kezdetben a felső egy, az alsó nulla.",
+        "step": "Egy nyalábosztó α szöggel forgatja el a két számot. A mínuszjel miatt olthatják ki egymást a részek.",
+        "sensor": "Ezután jön az érzékelő. Az alsó pálya esélyét neki számítjuk be. Ha nem talál semmit, a foton teljesen fent van, és a két szám ismét egy és nulla. A veszteség mindkét pályát egyformán éri.",
+        "photons": "Hogy egy-egy foton hogyan végzi, azt véletlen szám dönti el. Ezért tér el a megszámolt érték a várt aránytól.",
+        "left_out": "Kimarad, ami az igazi készülékeket zavarja: a nem egyforma hosszú pályák, a pontatlan nyalábosztók és az olyan detektorok, amelyek elszalasztanak egy fotont, vagy foton nélkül kattannak. Egy igazi sötét detektor sosem egészen néma. Hiányzik az olyan érzékelő is, amely átenged némi fényt."
+      },
+      "sweet": {
+        "answer": "Ebben az értelemben igen: ha a sötét detektor kattan, ott az érzékelő, mert szabad pályáknál az sosem kattan. Az érzékelő pedig nem találta meg a fotont. Különben elnyelte volna, és egyik detektor sem kattant volna.",
+        "waves": "Szabad pályáknál mindkettőn érkezik valami a második nyalábosztóhoz. A sötét kijáratnál a részek kioltják egymást, mint a hullámhegy és a hullámvölgy. Az érzékelő elveszi az alsó részt. A felsőnek így nincs párja, és a sötét detektor kattanhat.",
+        "price": "Két egyforma nyalábosztónál ennek ára van: a fotonok felénél az érzékelő jelez, és csak egy negyedük kattan a sötét detektornál. Aki addig küld fotonokat, amíg a kettő közül az egyik bekövetkezik, az érzékelők harmadát találja meg, mielőtt jeleznének. Két különbözővel majdnem a feléig lehet eljutni.",
+        "chain": "A több nyalábosztó segít. Mindegyik csak kevés fényt enged az alsó pályára, és valahányszor az érzékelő nem talál semmit, a foton újra teljesen fentről indul. 20-nál az érzékelők 89 %-át találjuk meg, mielőtt jeleznének, 50-nél 95 %-át.",
+        "real": "Ez addig igaz, amíg semmi sem vész el. Szakaszonként 5 % veszteséggel ebben a modellben 32 nyalábosztó a legjobb, 83,5 %-kal. Azon túl romlik, mert a kattanáshoz a fotonnak végig kell jutnia az úton. Kwiat és munkatársai 1999-ben legfeljebb 74,4 ± 1,2 %-ot mértek. Ha azokat a fotonokat is beszámították, amelyeket a detektoraik elszalasztottak, a legjobb esetben 62,9 ± 1,3 % maradt.",
+        "zeno_link": "Hogy a nézés feltarthat egy folyamatot, azt ez is mutatja:",
+        "electrons_link": "Részecskék, amelyek egyesével jönnek, és mégis kioltják egymást:"
+      },
+      "symbols": {
+        "N": "nyalábosztók száma",
+        "alpha": "elforgatás nyalábosztónként",
+        "q": "rész, amelyet egy nyalábosztó a másik pályára enged",
+        "PH": "kattanás esélye a világos detektornál, szabad pályákkal",
+        "PD": "kattanás esélye a sötét detektornál",
+        "PS": "esély, hogy az érzékelő jelez",
+        "T": "rész, amely túljut egy szakaszon",
+        "k": "a szakasz száma",
+        "eta": "a jelzés előtt megtalált érzékelők aránya",
+        "before": "a felső és az alsó pálya száma a nyalábosztó előtt",
+        "after": "ugyanezek a számok utána"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bombtest": {
+          "quarter": {
+            "title": "Kattanás a sötét detektornál: egy negyed",
+            "setting": "Érzékelő az útban, két nyalábosztó, nincs veszteség.",
+            "reads": "A fotonnak kétszer kell a felső pályán maradnia, mindkétszer ½ eséllyel.",
+            "why": "Azt a számot ellenőrzi, amelyet Elitzur és Vaidman 1993-ban megadott."
+          },
+          "half": {
+            "title": "Az érzékelő jelez: a fele",
+            "setting": "Érzékelő az útban, két nyalábosztó, nincs veszteség.",
+            "reads": "Az első nyalábosztó a felét az alsó pályára küldi.",
+            "why": "Az egyszerű elrendezés árát ellenőrzi."
+          },
+          "third": {
+            "title": "Megtalálva, mielőtt jelez: egy harmad",
+            "setting": "Érzékelő az útban, két nyalábosztó, nincs veszteség.",
+            "reads": "Minden fotonnál egy negyed, és egy negyed nyitva marad a következőnek.",
+            "why": "Azt ellenőrzi, mi jön ki, ha addig küldünk fotonokat, amíg eldől a dolog."
+          },
+          "six": {
+            "title": "Hat nyalábosztó: 66,0 %",
+            "setting": "Érzékelő az útban, hat nyalábosztó, nincs veszteség.",
+            "reads": "A fotonnak hatszor kell fent maradnia, mindannyiszor cos² 15° eséllyel.",
+            "why": "A nyalábosztóról nyalábosztóra haladó számítást veti össze Paul Kwiat zárt képletével."
+          },
+          "empty": {
+            "title": "Semmi az útban: minden a világos detektornál",
+            "setting": "Szabad pályák, hat nyalábosztó, nincs veszteség.",
+            "reads": "Minden foton a világos detektorhoz érkezik, egy sem a sötéthez.",
+            "why": "Azt ellenőrzi, amin az egész kimutatás nyugszik: érzékelő nélkül a sötét detektor sosem kattan."
+          },
+          "loss": {
+            "title": "5 % veszteséggel: 83,5 %",
+            "setting": "Érzékelő az útban, 32 nyalábosztó, szakaszonként 5 % veszteség.",
+            "reads": "Ennyi érzékelőt találunk meg, mielőtt jeleznének, a legjobb számú nyalábosztóval.",
+            "why": "A veszteséget ellenőrzi, amely miatt a több nyalábosztó nem mindig jobb.",
+            "step": "A forrás köröket számol: a foton mindegyikben találkozik az érzékelővel és a veszteséggel. Itt N nyalábosztó között csak N−1 szakasz van. Ezért áll N−1 a veszteségnél és az érzékelőnél, a kattanáshoz pedig még egyszer hozzájön az utolsó nyalábosztó."
+          }
+        }
+      },
+      "symbols": {
+        "bombtest_PD": "kattanás esélye a sötét detektornál",
+        "bombtest_PS": "esély, hogy az érzékelő jelez",
+        "bombtest_PH": "kattanás esélye a világos detektornál",
+        "bombtest_eta": "a jelzés előtt megtalált érzékelők aránya",
+        "bombtest_N": "nyalábosztók száma",
+        "bombtest_c": "esély, hogy a foton egy nyalábosztónál a felső pályán marad",
+        "bombtest_T": "rész, amely túljut egy szakaszon"
+      }
+    }
+  }
+}

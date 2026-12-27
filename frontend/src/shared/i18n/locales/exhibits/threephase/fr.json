@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "threephase": {
+      "at": {
+        "pylon": "Le courant a besoin d’un aller et d’un retour, donc de deux fils. Mais sur les grands pylônes, les fils vont par trois : trois, six ou douze. Tout en haut court souvent un câble plus fin, qui protège de la foudre et n’apporte pas de courant aux maisons. Où est le retour ?",
+        "you": "Ici, un transformateur alimente trois maisons. Ses trois enroulements donnent chacun 230 V, chacun un tiers de période après le précédent. Commencez avec six fils, réunissez les trois retours en un seul, puis supprimez-le. Ensuite, donnez aux maisons des tâches différentes."
+      },
+      "view_wires": "À gauche les trois enroulements du transformateur, à droite trois maisons, entre eux les fils avec une flèche pour chaque courant",
+      "view_curves": "En haut, les trois courants et leur somme pendant une période ; en bas, la puissance des trois maisons ensemble",
+      "view_chain": "Les trois courants sous forme de flèches, chacune posée sur la pointe de la précédente",
+      "scene": {
+        "transformer": "Transformateur",
+        "houses": "Maisons",
+        "shared": "retour commun",
+        "no_back": "pas de retour"
+      },
+      "chart": {
+        "currents": "Courant en A ; trait épais : les trois ensemble",
+        "power": "Puissance des trois maisons ensemble, en kW",
+        "nothing": "Aucun courant ne circule.",
+        "chain_caption": "Les courants de vos trois maisons, flèche après flèche. En tirets : le courant qui ferme l’ouverture. Le retour le porte.",
+        "curves_caption": "Une période, 20 ms. La ligne en tirets marque l’instant montré plus haut."
+      },
+      "play": {
+        "title": "Économiser le retour",
+        "hint": "Choisissez le nombre de fils et réglez ce que chaque maison consomme à 230 V. L’image va 250 fois plus lentement que dans la prise.",
+        "alike": "Toutes comme la première",
+        "wires": "Fils",
+        "wires_six": "6 fils",
+        "wires_four": "4 fils",
+        "wires_three": "3 fils",
+        "caption": "Les flèches montrent dans quel sens et avec quelle force le courant circule en ce moment, par rapport au fil le plus chargé. Les nombres sont des valeurs efficaces.",
+        "a_kw": "Première maison",
+        "b_kw": "Deuxième maison",
+        "c_kw": "Troisième maison",
+        "back": "Les trois courants ensemble",
+        "back_six": "Un retour commun porterait cela.",
+        "back_four": "Le retour commun porte cela.",
+        "back_three": "Sans retour, les courants ne peuvent avoir d’autre somme.",
+        "power": "Puissance moyenne",
+        "swing": "La puissance oscille de",
+        "swing_note": "vers le haut et vers le bas",
+        "heat": "Chaleur dans les fils",
+        "heat_note": "par rapport aux mêmes maisons sur six fils identiques",
+        "between": "Entre deux fils aller",
+        "between_note": "on dit 400 V",
+        "status": {
+          "off": "Aucune maison ne consomme de courant.",
+          "six_alike": "Chaque courant a son propre retour. Réunis, les trois retours ne porteraient rien.",
+          "four_alike": "Le retour commun ne porte rien. On peut le supprimer.",
+          "three_alike": "Trois fils suffisent : chaque maison reçoit ses 230 V.",
+          "six_unlike": "Chaque courant a son propre retour. Réunis, les trois retours porteraient {{amps}} A.",
+          "four_unlike": "Le retour commun porte {{amps}} A, pas plus que l’aller le plus chargé.",
+          "three_unlike": "Sans retour, les tensions s’écartent : les maisons reçoivent de {{low}} à {{high}} V.",
+          "three_one": "Sans retour, une maison seule reste dans le noir.",
+          "three_two": "Sans retour, les deux maisons sont en série : elles reçoivent {{low}} et {{high}} V."
+        }
+      },
+      "model": {
+        "sum_intro": "Chacun des trois courants oscille comme une onde. Le deuxième arrive un tiers de période après le premier, le troisième encore un tiers plus tard. Si l’on additionne trois ondes égales ainsi décalées, on trouve toujours zéro.",
+        "sum": "À chaque instant, les trois oscillations s’annulent.",
+        "sum_numbers": "À 4 kW, 17,4 A circulent dans chaque fil, 24,6 A à la crête. Pendant qu’ils partent par le premier fil, 12,3 A reviennent au même instant par chacun des deux autres. Les trois allers sont donc le retour les uns des autres.",
+        "back_intro": "Si les maisons consomment différemment, il reste quelque chose. Le retour commun porte alors :",
+        "back": "Le courant dans le retour commun, calculé à partir des trois courants. S’ils sont égaux, il est nul.",
+        "back_numbers": "Avec 6, 3 et 1 kW, cela fait 19 A, quand le premier fil porte 26 A. Ici, le retour ne porte jamais plus que l’aller le plus chargé. Les fils dégagent alors 71 % de la chaleur que donneraient six fils.",
+        "power_intro": "La puissance d’une seule maison bat : deux fois par période, elle tombe à zéro. Avec trois maisons identiques, les unes comblent les creux des autres, et la somme reste la même à chaque instant, ici 12 kW.",
+        "power": "La puissance de trois maisons identiques ne dépend pas du temps.",
+        "between_intro": "Les 400 V viennent eux aussi du décalage. Mesurées d’un aller à l’autre, les deux tensions ne se soustraient pas simplement, car elles n’atteignent pas leur crête en même temps. Il reste 398 V, et on dit 400.",
+        "between": "La tension entre deux allers vaut racine de trois fois la tension par rapport au retour.",
+        "history": "Dans le brevet de Nikola Tesla de 1888, six fils vont encore du générateur au moteur. En 1891, AEG et Maschinenfabrik Oerlikon montrèrent à Francfort un transport par trois fils, depuis la centrale de Lauffen.",
+        "others": "Ce que le triphasé sait faire d’autre, et pourquoi les fils portent une tension si élevée :"
+      },
+      "computed": {
+        "arrows": "Aucune équation différentielle ne tourne ici. La page calcule chaque courant comme une flèche : sa longueur est la valeur efficace, sa direction le décalage. Les flèches s’additionnent, et en les tournant une fois par période, on obtient le courant à chaque instant. Une maison est une résistance qui, à 230 V, consomme la puissance choisie.",
+        "shift": "Sans retour, les maisons sont reliées à un point commun que rien ne retient. Voici la tension qu’il prend par rapport au transformateur. Chaque maison reçoit la tension de son enroulement moins celle-ci, calculées comme des flèches.",
+        "heat": "La chaleur d’un fil croît avec le carré du courant. On compare avec les mêmes maisons sur six fils, tous de même grosseur et de même longueur.",
+        "left_out": "Laissés de côté : la tension perdue dans les fils ; les moteurs et bobines, dont le courant suit la tension avec retard ; et les alimentations électroniques. Leurs courants ne sont pas des ondes pures, et une partie s’additionne dans le retour au lieu de s’annuler. Il peut alors porter même plus qu’un aller. En réalité, la résistance d’un appareil change aussi avec la tension, et une tension trop forte le détruit. Il manque la terre et les fusibles : on montre le principe, pas une installation."
+      },
+      "symbols": {
+        "phi": "position dans l’oscillation, une période vaut 2π",
+        "IN": "courant dans le retour commun, valeur efficace",
+        "I": "courants des trois allers, valeurs efficaces",
+        "P": "puissance des trois maisons ensemble à un instant",
+        "U": "tension entre un aller et le retour, valeur efficace",
+        "R": "résistance d’une maison, la même pour toutes",
+        "U12": "tension entre deux allers, valeur efficace",
+        "US": "tension du point commun des maisons par rapport au transformateur, comme flèche",
+        "Uk": "tensions des trois enroulements, comme flèches",
+        "Rk": "résistances des trois maisons"
+      },
+      "sweet": {
+        "trick": "Mettons les trois courants bout à bout comme des flèches, chacune tournée d’un tiers de tour de plus : trois flèches égales forment un triangle et ramènent au départ. La somme est nulle, le retour est inutile. Si leurs longueurs diffèrent, il reste une ouverture, et c’est exactement ce courant que le retour doit porter.",
+        "pylon": "Pourquoi donc les fils vont-ils par trois ? Parce que chacun est en même temps le retour des deux autres. À charges égales, cela épargne la moitié du fil et la moitié de la chaleur. Sur les grandes lignes, cela marche bien, car de très nombreux consommateurs dépendent de chaque fil, répartis aussi également que possible. Dans certains pays, le chemin de fer roule en monophasé ; ses lignes ont besoin du retour.",
+        "house": "Le quatrième fil va quand même jusqu’à la maison, car là, chacun consomme quand il veut. Supprimez-le avec 6, 3 et 1 kW : la première maison ne reçoit plus que 144 V, la deuxième 261 et la troisième 316. Pour des appareils faits pour 230 V, c’est trop. Un retour coupé est donc une panne redoutée."
+      }
+    },
+    "checks": {
+      "cases": {
+        "threephase": {
+          "alike": {
+            "title": "Trois maisons identiques, retour vide",
+            "setting": "Quatre fils, trois fois 4 kW ; le nombre se lit à « Les trois courants ensemble ».",
+            "reads": "Wikipedia, Mathematics of three-phase electric power : à charges égales sur les trois phases, aucun courant ne circule dans le neutre.",
+            "why": "Vérifie que trois courants de 17,4 A s’annulent vraiment. Il reste tout au plus un reste d’arrondi."
+          },
+          "unlike": {
+            "title": "Trois maisons différentes",
+            "setting": "Quatre fils, 6, 3 et 1 kW ; le nombre se lit à « Les trois courants ensemble ».",
+            "reads": "Wikipedia, Mathematics of three-phase electric power : le courant du neutre comme racine des carrés des trois courants moins leurs produits.",
+            "why": "Vérifie la somme des flèches par la formule sans flèches. De 26,1, 13,0 et 4,3 A, on tire 18,95 A. Exactement égal."
+          },
+          "between": {
+            "title": "De 230 à 400 volts",
+            "setting": "Six fils, trois fois 4 kW ; le nombre se lit à « Entre deux fils aller ».",
+            "reads": "Wikipedia, Three-phase electric power : la tension entre deux phases vaut √3 fois la tension par rapport au neutre.",
+            "why": "Vérifie le décalage d’un tiers de période. Un autre angle donnerait un autre nombre que 398,4 V. Exactement égal."
+          },
+          "steady": {
+            "title": "Une puissance sans battement",
+            "setting": "Trois fils, trois fois 4 kW ; on compare la plus haute puissance de la période, moyenne et oscillation ensemble.",
+            "reads": "Wikipedia, Mathematics of three-phase electric power : la puissance totale ne varie pas dans le temps et vaut 3U²/R.",
+            "why": "Vérifie que la puissance n’a vraiment aucune pointe. Une maison de 4 kW a 13,2 Ω, et les trois ensemble consomment 12 kW, même à l’instant le plus haut. Exactement égal."
+          },
+          "half": {
+            "title": "Moitié moins de chaleur",
+            "setting": "Trois fils, trois fois 4 kW ; le nombre se lit à « Chaleur dans les fils ».",
+            "reads": "Wikipedia (en allemand), Dreiphasenwechselstrom : la même puissance arrive à la même tension avec la moitié du métal conducteur.",
+            "why": "Vérifie la comparaison avec six fils. 0,5 veut dire 50 %. Exactement égal.",
+            "step": "La source épargne la moitié du métal à courant égal par section. Trois fils identiques parcourus par le même courant dégagent donc la moitié de la chaleur de six."
+          },
+          "missing": {
+            "title": "Sans retour : la troisième maison",
+            "setting": "Trois fils, 6, 3 et 1 kW ; le nombre se lit à côté de la troisième maison du dessin.",
+            "reads": "Wikipedia, Millman's theorem : la tension du point commun comme moyenne des tensions, pondérée par la conductance.",
+            "why": "Vérifie les tensions sans retour. La maison la moins chargée reçoit le plus, 316,2 V. Exactement égal.",
+            "step": "La conductance 1/R d’une maison croît avec sa puissance ; les poids sont donc 6, 3 et 1. Le point commun se déplace de 92,0 V vers le premier enroulement et de 39,8 V en travers. Il reste à la troisième maison la distance de là jusqu’à la pointe de sa flèche."
+          }
+        }
+      },
+      "symbols": {
+        "threephase_I": "courants des trois allers",
+        "threephase_IN": "courant dans le retour commun",
+        "threephase_U": "tension d’un enroulement",
+        "threephase_U12": "tension entre deux allers",
+        "threephase_P": "puissance des trois maisons ensemble",
+        "threephase_R": "résistance d’une maison",
+        "threephase_w": "chaleur de trois fils par rapport à six",
+        "threephase_I_each": "courant dans chaque fil",
+        "threephase_US": "tension du point commun des maisons, comme flèche",
+        "threephase_Uk": "tensions des trois enroulements, comme flèches",
+        "threephase_Pk": "puissances choisies des trois maisons",
+        "threephase_UH": "tension à la troisième maison"
+      }
+    }
+  }
+}

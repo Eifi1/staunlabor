@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "clothesline": {
+      "at": {
+        "line": "Une corde à linge est tendue entre deux poteaux. En son milieu pend une serviette mouillée d’un kilogramme, qui la tire vers le bas.",
+        "pull": "Vous tendez la corde de plus en plus. La flèche diminue, la traction dans la corde grandit. Ou bien vous remplacez la corde à linge par une slackline sur laquelle quelqu’un se tient debout."
+      },
+      "view_scene": "Une corde entre deux poteaux, une charge en son milieu ; en tirets, le chemin droit",
+      "view_close": "La même corde, flèche agrandie",
+      "view_chart": "La traction nécessaire et la traction réelle de la corde selon la flèche",
+      "view_triangles": "Trois triangles de forces pour trois flèches différentes",
+      "play": {
+        "title": "Tendez la corde bien droite",
+        "hint": "Réduisez la flèche de moitié plusieurs fois de suite et observez la traction. Enlevez ensuite la serviette.",
+        "halve": "Moitié de flèche",
+        "unload": "Enlever",
+        "caption": "La portée, la flèche et la charge sont à la même échelle ; la hauteur des poteaux et l’épaisseur de la corde ne le sont pas. En tirets : le chemin droit.",
+        "close_caption": "Seule la verticale est agrandie. Le nombre au-dessus dit de combien.",
+        "kind": "Ce qui est tendu",
+        "kind_line": "Corde à linge",
+        "kind_slack": "Slackline",
+        "tight": "Tension préalable",
+        "tight_hint": "La traction dans la corde avant d’y suspendre quoi que ce soit. 10 N, c’est à peu près le poids d’un kilogramme.",
+        "load": "Linge mouillé au milieu",
+        "person": "Personne au milieu",
+        "load_hint": "Tout pend en un seul point, exactement au milieu, et ne bouge pas.",
+        "span": "Distance entre les poteaux",
+        "stiff": "Traction pour 1 % d’allongement",
+        "stiff_hint": "La difficulté d’étirer la corde. 200 N : un cordon en plastique de presque 4 mm. 2000 N : un fil d’acier de 1 mm² de section.",
+        "sag": "Flèche",
+        "pull": "Traction dans la corde",
+        "weight": "Poids au milieu",
+        "times": "Traction sur poids",
+        "angle": "Pente au poteau",
+        "longer": "Plus longue que le chemin droit",
+        "halve_needs": "Tension préalable pour moitié moins de flèche",
+        "status": {
+          "loaded": "La corde a une flèche de {{sag}} et tire avec {{pull}}. C’est {{times}} fois le poids en son milieu.",
+          "bare": "Rien n’y pend, et pourtant la corde a une flèche de {{sag}} : elle se porte elle-même. Elle tire avec {{pull}}."
+        }
+      },
+      "scene": {
+        "sizes": "Flèche {{sag}}, traction {{pull}}",
+        "magnified": "Verticale agrandie {{times}} fois",
+        "to_scale": "Sans agrandissement",
+        "sag": "Flèche : {{sag}}",
+        "triangle": "Flèche de {{sag}} : {{times}} fois le poids"
+      },
+      "chart": {
+        "pull": "Traction (N)",
+        "sag": "Flèche ({{unit}})",
+        "caption": "En tirets : la traction nécessaire à cette flèche pour porter la charge. En trait plein : la traction que la corde a à cette flèche. Là où les lignes se croisent, la corde est au repos. C’est la corde que vous avez réglée plus haut."
+      },
+      "model": {
+        "intro": "Une corde ne peut tirer que dans sa propre direction. Pour retenir quelque chose vers le haut, elle doit être inclinée. Chaque moitié porte la moitié du poids, avec la petite part de sa traction qui est dirigée vers le haut.",
+        "slope": "La traction de la corde est le poids au milieu divisé par deux fois le sinus de la pente. Plus la corde est plate, plus le sinus est petit et plus la traction est grande.",
+        "sag_intro": "La flèche est plus facile à mesurer que la pente. Pour une corde plate, on a presque exactement :",
+        "sag": "La traction est le poids multiplié par la portée, divisé par quatre fois la flèche. Pour 5 m de portée et 2,5 cm de flèche, c’est 50 fois le poids.",
+        "posts": "La corde tire ses poteaux avec la même force, presque à l’horizontale et vers l’intérieur. Pour la slackline de cette page, cela fait 3,6 kN quand une personne de 80 kg se tient immobile au milieu, soit 4,6 fois son poids. Rebondir ou sauter la charge davantage ; la page ne le calcule pas. Elle n’est pas un outil pour installer une slackline.",
+        "sideways": "Inversement, on peut ainsi augmenter une force : si l’on pousse de côté une corde tendue, en son milieu, jusqu’à ce que chaque moitié soit inclinée de 5 degrés, elle tire à ses extrémités avec 5,7 fois la force exercée. Un manuel de physique montre ainsi comment tirer une voiture de la boue."
+      },
+      "computed": {
+        "intro": "C’est l’allongement de la corde qui décide de sa flèche. Quand elle pend, elle est plus longue que le chemin droit et, comme un ressort, elle tire alors plus fort :",
+        "stretch": "La traction est la tension préalable, plus une part qui grandit avec l’allongement. La longueur de la corde qui pend découle du théorème de Pythagore.",
+        "solved": "Par dichotomie, la page cherche la flèche à laquelle la corde tire exactement aussi fort qu’il le faut. Plus de tension préalable relève la ligne pleine, et le croisement se déplace vers la gauche. Mais là, la ligne en tirets monte sans fin : le croisement n’atteint jamais la flèche nulle.",
+        "assumed": "La moitié du poids de la corde compte au milieu, les poteaux portent l’autre. Valeurs choisies : 15 g par mètre pour la corde à linge, 50 g par mètre et 1000 N pour 1 % d’allongement pour la slackline. Les 200 N de la corde à linge sont calculés pour un cordon plein en polypropylène ; un cordon tressé peut s’en écarter.",
+        "left_out": "Sont laissés de côté : les poteaux qui cèdent, les nœuds qui glissent, le plastique qui continue de s’allonger avec le temps, le vent et tout mouvement. Dans ce modèle, la corde ne casse jamais non plus. Une vraie corde, ou son poteau, finit par céder."
+      },
+      "sweet": {
+        "answer": "Parce qu’une corde droite ne peut rien porter. Seule son inclinaison retient le poids, et tout à fait droite, elle n’en aurait aucune. Plus elle doit être droite, plus elle doit tirer fort ; pour être tout à fait droite, il faudrait une traction infinie.",
+        "caption": "Une corde de 5 m pour trois flèches. Le petit trait vertical est la moitié du poids, toujours de même hauteur. Le trait incliné est la traction de la corde. Plus il est plat, plus il doit être long pour atteindre cette hauteur.",
+        "halves": "Une flèche moitié moindre coûte donc environ deux fois plus de traction, à chaque fois. La corde du début a une flèche de 10,7 cm et tire avec 119 N. Après quatre réductions de moitié, il reste 0,7 cm, mais la traction est de 1895 N, le poids de presque 200 kg.",
+        "bare": "Même sans serviette, elle ne devient pas droite, car elle pèse elle-même quelque chose. À 100 N, la corde nue a une flèche de 4,6 mm, à 2000 N encore de 0,23 mm. Elle a l’air droite et ne l’est pas.",
+        "stretch": "Une corde sans tension préalable s’aide elle-même : plus elle pend, plus elle est inclinée et plus elle est étirée. Dans ce modèle, 1 kg l’abaisse de 20 cm, huit fois plus de seulement 40 cm.",
+        "rope": "La courbe d’une corde qui ne porte qu’elle-même, ou une route, est montrée par :"
+      },
+      "symbols": {
+        "T": "la traction dans la corde",
+        "F": "le poids au milieu : la charge et la moitié de la corde",
+        "theta": "la pente de la corde par rapport à l’horizontale",
+        "L": "la distance entre les poteaux",
+        "s": "la flèche au milieu",
+        "T0": "la tension préalable, sans rien sur la corde",
+        "K": "la traction qui doublerait la longueur de la corde : 100 fois la traction pour 1 % d’allongement",
+        "l": "la longueur de la corde qui pend"
+      }
+    },
+    "checks": {
+      "cases": {
+        "clothesline": {
+          "tightrope": {
+            "title": "Sur la corde, pente de 5 degrés : 3900 N",
+            "setting": "Slackline de 10 m, une personne de 70 kg, tendue de sorte que sa pente au poteau soit de 5 degrés.",
+            "reads": "La traction dans la corde.",
+            "why": "Vérifie l’équilibre des forces sur un exemple d’un manuel de physique. Le livre arrondit 3935 N à 3900 ; la page ajoute à la personne 0,25 kg de corde. Elle se trouve donc 1,3 % plus haut."
+          },
+          "slackline": {
+            "title": "Slackline, pente de 2,5 degrés : 11,5 fois le poids",
+            "setting": "Slackline de 10 m, une personne de 80 kg, pente de 2,5 degrés, soit 22 cm de flèche.",
+            "reads": "La traction dans la corde divisée par le poids au milieu.",
+            "why": "Vérifie une ligne d’un tableau pour slacklines. Elle est arrondie à trois chiffres ; la page donne 11,46."
+          },
+          "fifty": {
+            "title": "2,5 cm de flèche sur 5 m : 50 fois le poids",
+            "setting": "Corde à linge de 5 m avec 1 kg, tendue de sorte que sa flèche soit de 2,5 cm.",
+            "reads": "La traction dans la corde divisée par le poids au milieu.",
+            "why": "Vérifie le nombre sur lequel s’appuie le titre de cette page."
+          },
+          "eight": {
+            "title": "Huit fois plus lourd, deux fois plus bas",
+            "setting": "Corde à linge de 5 m sans tension préalable. On compare deux poids au milieu, 10 N et 80 N, sans celui de la corde ; le réglage est de 8 kg.",
+            "reads": "La flèche sous le grand poids divisée par celle sous le petit.",
+            "why": "Vérifie l’allongement. La source dit que la force croît avec le cube de la déviation ; le poids est donc huit fois plus grand quand la flèche double. Cela vaut pour de petites flèches ; la page donne 2,009."
+          },
+          "rest": {
+            "title": "La corde du début : 10,7 cm de flèche",
+            "setting": "Corde à linge de 5 m, 1 kg, 100 N de tension préalable, 200 N pour 1 % d’allongement.",
+            "reads": "La flèche de la corde au repos.",
+            "why": "Vérifie la recherche du repos par un second chemin, par la traction au lieu de la flèche.",
+            "step": "La source calcule des lignes de vie en acier au moment où une chute s’arrête. Ici, les mêmes étapes servent à une corde au repos : supposer une traction, en tirer la longueur, puis la flèche et le poids que la corde porte ainsi. La traction est cernée par dichotomie jusqu’à ce que ce poids soit le bon."
+          },
+          "bare": {
+            "title": "La corde nue : 4,6 mm de flèche",
+            "setting": "Corde à linge de 5 m, rien dessus, 100 N de tension préalable, 15 g par mètre.",
+            "reads": "La flèche de la corde vide.",
+            "why": "Vérifie que son propre poids suffit à courber la corde.",
+            "step": "La source dit seulement que son propre poids fait pendre toute corde. Une moitié de la corde pèse μ·g·L/2 et agit à la distance L/4 du poteau. Au milieu, la corde tire à l’horizontale avec T, plus bas de s qu’au poteau. Les deux effets de rotation autour du poteau sont égaux : T·s = μ·g·L²/8."
+          }
+        }
+      },
+      "symbols": {
+        "clothesline_T": "la traction dans la corde",
+        "clothesline_m": "la masse de la personne",
+        "clothesline_g": "l’accélération de la pesanteur",
+        "clothesline_theta": "la pente de la corde par rapport à l’horizontale",
+        "clothesline_F": "le poids au milieu",
+        "clothesline_L": "la distance entre les poteaux",
+        "clothesline_s": "la flèche au milieu",
+        "clothesline_s8": "la flèche sous huit fois le poids",
+        "clothesline_s1": "la flèche sous le poids simple",
+        "clothesline_l": "la longueur de la corde qui pend",
+        "clothesline_l0": "la longueur de la corde sans aucune traction",
+        "clothesline_K": "la traction qui doublerait la longueur de la corde",
+        "clothesline_mu": "la masse de la corde par mètre"
+      }
+    }
+  }
+}

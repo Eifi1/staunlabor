@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pluckpoint": {
+      "at": {
+        "string": "Une corde d’acier d’un mètre, pincée, sonne à 110 Hz. Avec ce fondamental vibrent des partiels deux, trois, quatre fois plus rapides. Lesquels sont présents dépend de l’endroit où vous pincez.",
+        "finger": "Pincez la corde au milieu, puis posez très légèrement un doigt au même endroit. Elle se tait. Pincez-la ailleurs : sous le même doigt, elle continue de sonner, une octave plus haut."
+      },
+      "view": {
+        "string": "La corde entre le sillet et le chevalet, le médiator au-dessus, le doigt au-dessous",
+        "partials": "Les seize premiers partiels : leur force au pincement et leur force maintenant",
+        "mirror": "Seize partiels en un endroit de la corde : vers le haut, combien le pincement y éveille chacun ; vers le bas, combien le doigt y amortit chacun",
+        "nut": "sillet",
+        "bridge": "chevalet",
+        "zoom": "agrandie {{times}} fois",
+        "wakes": "ce que le pincement éveille ici",
+        "takes": "ce que le doigt amortit ici"
+      },
+      "play": {
+        "title": "Pincer et toucher",
+        "hint": "Pincez la corde et posez le doigt. Choisissez ensuite d’autres endroits : quand reste-t-il un son, et lequel ?",
+        "pluck": "Pincer",
+        "finger_on": "Poser le doigt",
+        "finger_off": "Lever le doigt",
+        "pluck_at_parts": "Pincer à",
+        "pluck_at": "Point de pincement, part de la longueur depuis le chevalet",
+        "pluck_at_hint": "50 % est le milieu. Un nouvel endroit pince la corde à nouveau. Le curseur avance par cent-vingtièmes de la longueur : il tombe donc juste sur la moitié, les tiers, les quarts et les cinquièmes.",
+        "touch_at_parts": "Doigt à",
+        "touch_at": "Place du doigt, part de la longueur depuis le chevalet",
+        "touch_at_hint": "Si le doigt a déjà touché la corde, un nouvel endroit la pince à nouveau.",
+        "sound_hint": "Joue les 16 premiers partiels en sons sinusoïdaux, chacun aussi fort qu’il tire à l’instant sur le chevalet. Les plus aigus s’éteignent plus vite (supposé).",
+        "volume": "Volume",
+        "caption": "La corde oscille ici {{slow}} fois plus lentement qu’en réalité et {{taller}} fois plus haut. Elle s’éteint en temps réel. Ce que le doigt laisse est souvent petit ; c’est alors encore agrandi.",
+        "partials_caption": "Traction des 16 premiers partiels sur le chevalet, comparée au plus fort au pincement. Contour : au pincement. Plein : maintenant. Croix : il manque, car il a un nœud là où la corde a été pincée. Point : le doigt l’épargne, car il a un nœud là où est le doigt.",
+        "tone_tile": "Son sous le doigt",
+        "tone_note": "le partiel le plus grave qu’il laisse",
+        "share_tile": "Partiel le plus fort après 0,5 s",
+        "share_note": "avec le doigt, comparé au plus fort au pincement",
+        "fades_tile": "Fondamental sous le doigt",
+        "fades_note": "temps pour tomber à 37 % ; sans doigt, 2 s (supposé)",
+        "status": {
+          "ended": "La corde s’est éteinte. Pincez-la à nouveau.",
+          "lifted": "Le doigt est levé. Ce qu’il a amorti ne revient qu’au prochain pincement.",
+          "missing": "Pincée à {{pluck}} : fondamental {{hz}} Hz. Il manque les partiels {{gone}}.",
+          "all_there": "Pincée à {{pluck}} : fondamental {{hz}} Hz. Aucun des 16 premiers partiels ne manque.",
+          "left": "Le doigt à {{touch}} ne laisse que les partiels {{left}}. Il reste un son de {{tone}} Hz.",
+          "left_one": "Des 16 premiers partiels, le doigt à {{touch}} ne laisse que le numéro {{left}} : {{tone}} Hz.",
+          "silent": "Le doigt à {{touch}} n’épargne que des partiels que le pincement à {{pluck}} n’a jamais fait naître. La corde se tait.",
+          "no_node": "À {{touch}}, aucun des 16 premiers partiels n’a exactement un nœud. Le doigt les amortit tous, le plus lentement le numéro {{slowest}}."
+        }
+      },
+      "sweet": {
+        "answer": "Chaque partiel divise la corde en ventres de même longueur. Entre eux se trouvent des nœuds, immobiles. Là où un partiel a un nœud, le pincement ne peut pas l’éveiller. Et là où il a un nœud, le doigt ne peut pas l’amortir. Au même endroit, pincer et toucher choisissent donc exactement à l’inverse : le doigt n’y épargne que ce que le pincement n’a pas éveillé. C’est pourquoi il ne reste rien.",
+        "caption": "L’endroit à {{at}}, où vous avez pincé. Vers le haut, combien chaque partiel y oscille ; vers le bas, le carré de cela : c’est la force avec laquelle le doigt l’amortit. Chiffre gras : il a ici un nœud, et les deux sont nuls.",
+        "helmholtz": "Hermann von Helmholtz a décrit l’expérience sur un piano : pincer une corde au milieu et la toucher aussitôt au même endroit. Elle se tait complètement, écrit-il, ce qui prouve que les partiels pairs manquaient. Qu’ils doivent manquer, Thomas Young l’avait montré.",
+        "play": "À la guitare et au violon, on s’en sert pour les sons harmoniques. Le doigt effleure la corde à la moitié, au tiers ou au quart de la longueur, et on la pince ou on la frotte près de son extrémité. Là, aucun des partiels graves n’a de nœud.",
+        "to_timbre": "Quels partiels résonnent, et avec quelle force, fait le timbre :"
+      },
+      "model": {
+        "intro": "La corde mesure 1 m, pèse 2,5 g par mètre et est tendue avec 121 N. Son fondamental est à 110 Hz, le n-ième partiel à n fois cela. Pour la pincer, on l’écarte de 5 mm et on la lâche.",
+        "pluck": "De combien chaque partiel oscille après le pincement, et donc avec quelle force il tire sur le chevalet, où la caisse le recueille. Si n·β est un nombre entier, le sinus est nul : le partiel a un nœud au point de pincement et il manque. Au milieu, c’est le cas d’un sur deux.",
+        "to_pluck": "Pour en savoir plus sur la longueur, la tension et la forme de la corde pincée :",
+        "finger": "Dans le modèle, le doigt est un petit amortisseur en un seul point : il freine la corde d’autant plus qu’elle y bouge vite. Sa force de freinage coûte de l’énergie à chaque partiel, en proportion du carré de son oscillation à cet endroit.",
+        "damping": "À quelle vitesse le doigt léger prend son oscillation au n-ième partiel. Avec un nœud sous le doigt, c’est zéro. Déduit de la puissance de la force de freinage, divisée par l’énergie du partiel.",
+        "numbers": "Combien un doigt freine vraiment, aucune source que nous ayons lue ne le dit. La page suppose que sa résistance vaut un cinquième de l’impédance d’onde de la corde. Sous un doigt au milieu, le fondamental tombe alors à 37 % en 22 ms.",
+        "level": "Ce qui tire encore sur le chevalet après le temps t. Le premier facteur est l’extinction de la corde elle-même, plus rapide pour les partiels aigus (supposé : 2 s pour le fondamental). Le second ne compte que le temps où le doigt est posé.",
+        "rule": "Écrivons les deux endroits en fractions irréductibles : après le pincement manquent les multiples de e, et le doigt épargne les multiples de d. Si e ne divise pas d, le partiel d reste comme le plus grave. Si e divise d, il ne reste rien, surtout quand les deux endroits sont les mêmes.",
+        "examples": "Doigt au milieu, corde pincée au quart : il reste 220 Hz, l’octave. Doigt au tiers : 330 Hz. Pincée au tiers, doigt au quart : 440 Hz, deux octaves au-dessus du fondamental. Pincée au milieu, la corde se tait aussi sous un doigt au quart, car le quatrième partiel a lui aussi un nœud au milieu.",
+        "beside": "Il n’est pas nécessaire de tomber exactement sur le nœud. À 8 mm du tiers, le doigt prend si lentement son oscillation au troisième partiel (37 % après 3,7 s) que celui-ci s’éteint avant de lui-même (37 % après 0,67 s, selon l’hypothèse ci-dessus)."
+      },
+      "computed": {
+        "intro": "Chaque partiel est à lui seul un oscillateur amorti. La page calcule les seize premiers, par des formules fermées dans le navigateur.",
+        "mode": "L’oscillation d’un partiel : l’amortissement se compose de l’extinction de la corde et, tant qu’il est posé, du doigt. Il est si faible que la hauteur du son ne change pratiquement pas.",
+        "sum": "La corde dessinée est la somme des seize partiels.",
+        "exact": "La formule simple du doigt ne vaut que s’il touche légèrement. Comparée à la solution exacte pour une corde munie d’un amortisseur, elle s’écarte ici de 1,2 % au plus, et la hauteur du son se déplace de moins de 3 cents.",
+        "left_out": "Absents du modèle : la largeur et la souplesse du bout du doigt, la raideur de la corde, le bord arrondi du médiator et tous les partiels au-delà du seizième. Un vrai doigt couvre plus qu’un point et, selon Joe Wolfe (UNSW), les sons harmoniques au-delà du huitième environ ne se jouent plus de façon fiable."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluckpoint": {
+          "middle": {
+            "title": "Pincée et touchée au milieu",
+            "setting": "Pincer à 1/2, doigt à 1/2, dès le début.",
+            "reads": "Helmholtz : pincée au milieu et aussitôt touchée au même endroit, la corde se tait complètement.",
+            "why": "Vérifie qu’il ne reste rien. La page dit qu’après une demi-seconde, il reste moins d’un milliardième."
+          },
+          "third": {
+            "title": "Pincée et touchée au tiers",
+            "setting": "Pincer à 1/3, doigt à 1/3, dès le début.",
+            "reads": "Helmholtz : pincée au tiers et aussitôt touchée au même endroit, la corde est muette ; le troisième partiel manque.",
+            "why": "Vérifie le même silence à un autre endroit. Le doigt y amortit le fondamental un peu moins qu’au milieu."
+          },
+          "twelfth": {
+            "title": "Le troisième partiel seul",
+            "setting": "Pincer à 1/4, doigt à 1/3.",
+            "reads": "Helmholtz : pour entendre le troisième partiel, on frappe la corde au nœud du quatrième et on la touche au sien. Sa hauteur découle de la longueur, de la tension et de la masse.",
+            "why": "Vérifie le son qui reste sous le doigt."
+          },
+          "quarter": {
+            "title": "Un quart donne le quatrième",
+            "setting": "Pincer à 1/3, doigt à 1/4.",
+            "reads": "Joe Wolfe (UNSW) : un léger effleurement au quart de la longueur produit le quatrième harmonique.",
+            "why": "Vérifie la règle selon laquelle 1/n de la longueur donne le n-ième partiel."
+          },
+          "power": {
+            "title": "Ce que prend le doigt",
+            "setting": "Doigt à 1/3, le fondamental.",
+            "reads": "Un amortisseur freine avec une force proportionnelle à la vitesse. Sa résistance est ici un cinquième de l’impédance d’onde de la corde.",
+            "why": "Vérifie l’amortissement par la puissance et l’énergie, et non par la formule de la page.",
+            "step": "La puissance moyenne de la force de freinage, divisée par l’énergie du fondamental, donne 66 par seconde. L’oscillation baisse deux fois moins vite que l’énergie : 33."
+          },
+          "passes": {
+            "title": "Des ondes qui passent sous le doigt",
+            "setting": "Doigt à 1/2, le fondamental.",
+            "reads": "Une onde arrive sur l’amortisseur. Une partie passe, une partie revient, le reste est perdu.",
+            "why": "Vérifie que le doigt est assez léger pour la formule simple. Le calcul exact donne 44,15 par seconde, la page 44,00.",
+            "step": "À chaque passage, il reste du fondamental la part (2 − g)/(2 + g), 220 fois par seconde. Son logarithme donne l’amortissement."
+          }
+        }
+      },
+      "symbols": {
+        "pluckpoint_n": "numéro du partiel, 1 est le fondamental",
+        "pluckpoint_a": "amplitude du n-ième partiel après le pincement",
+        "pluckpoint_F": "traction du n-ième partiel sur le chevalet",
+        "pluckpoint_beta": "point de pincement, part de la longueur depuis le chevalet",
+        "pluckpoint_phi": "place du doigt, part de la longueur depuis le chevalet",
+        "pluckpoint_h": "de combien on écarte la corde en la pinçant",
+        "pluckpoint_T": "tension de la corde",
+        "pluckpoint_L": "longueur de la corde",
+        "pluckpoint_mu": "masse par mètre",
+        "pluckpoint_gamma": "vitesse à laquelle le doigt prend son oscillation au partiel",
+        "pluckpoint_R": "résistance du doigt : force de freinage par vitesse",
+        "pluckpoint_g": "résistance du doigt comparée à l’impédance d’onde de la corde ; 0,2 supposé",
+        "pluckpoint_f1": "fréquence du fondamental",
+        "pluckpoint_t": "temps depuis le pincement",
+        "pluckpoint_tau": "temps d’extinction du fondamental sans doigt ; 2 s supposé",
+        "pluckpoint_tF": "part de ce temps où le doigt a été posé",
+        "pluckpoint_e": "dénominateur du point de pincement",
+        "pluckpoint_d": "dénominateur de la place du doigt",
+        "pluckpoint_pq": "numérateurs des deux fractions",
+        "pluckpoint_f": "fréquence du son qui reste",
+        "pluckpoint_q": "écart du n-ième partiel",
+        "pluckpoint_y": "écart de la corde",
+        "pluckpoint_x": "distance au chevalet",
+        "pluckpoint_S": "partiel le plus fort après une demi-seconde, comparé au plus fort au pincement"
+      }
+    }
+  }
+}

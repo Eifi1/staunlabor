@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "pointwalker": {
+      "view_walker": "Világító pontok egy sétáló ember ízületein, oldalról nézve",
+      "view_left": "Diagram: hány pontpár tartotta meg a távolságát az indulás óta",
+      "view_loops": "Ugyanaz az alak állva és fejjel lefelé, a bokák útjával és forgásirányával",
+      "at": {
+        "dark": "Valaki a sötétben kis lámpákat visel az ízületein. Magából az emberből semmi sem látszik, csak tizenegy pont.",
+        "guess": "Nézze meg először az álló képet. Aztán indítsa el a pontokat: mennyi idő múlva látja, hogy valaki sétál?"
+      },
+      "play": {
+        "title": "Pontok a sötétben",
+        "hint": "Először hagyja állni a pontokat, aztán indítsa el őket. Utána állítsa őket fejjel lefelé, vagy szórja szét őket.",
+        "caption": "Oldalról nézve, mint egy futópadon, jobbra fordulva. Egy pont a fejen van, egy a vállak között és egy a csípők között, a többi a könyökön, a csuklón, a térden és a bokán.",
+        "which": "Mely pontok világítanak",
+        "choices": {
+          "all": "Mind a tizenegy",
+          "inner": "Kéz és láb nélkül",
+          "ends": "Csak kéz és láb",
+          "ankles": "Csak a bokák"
+        },
+        "upside_down": "Fejjel lefelé",
+        "scattered": "Szétszórva",
+        "scattered_hint": "Minden pont úgy mozog, mint előbb, csak máshol.",
+        "again": "Újraszórás",
+        "lines": "Vonalak mutatása",
+        "lines_hint": "Összeköti a testen összetartozó pontokat.",
+        "cycle": "Egy lépésciklus hossza",
+        "cycle_hint": "Egy ciklus két lépés, a sarok talajra érkezésétől ugyanannak a lábnak a következő érkezéséig.",
+        "dots_tile": "Világító pontok",
+        "pairs_tile": "Párok az álló képen",
+        "look_tile": "Azonos távolság 0,2 s után",
+        "cycle_tile": "Azonos távolság egy ciklus után",
+        "status": {
+          "still": "A pontok állnak. Bármelyik pár összetartozhat: {{all}} / {{pairs}}.",
+          "moving": "Egy teljes cikluson át azonos távolságú párok: {{kept}} / {{pairs}}.",
+          "clockwise": "A bokák az óramutató járásával egyezően keringenek.",
+          "counter": "A bokák az óramutató járásával ellentétesen keringenek.",
+          "covered": "Néhány pont fedi egymást: a karok és a lábak épp egymás mellett haladnak el."
+        }
+      },
+      "left": {
+        "title": "Azonos távolságú párok",
+        "time": "Az indulás óta eltelt idő, s",
+        "caption": "A számlálás az indulástól egy lépéscikluson át tart. A görbén lévő pont mutatja, meddig jutott az alak. Az első ciklus után a végén marad."
+      },
+      "loops": {
+        "upright": "Állva",
+        "inverted": "Fejjel lefelé",
+        "caption": "Mindkét alak jobbra néz. Állva a bokák az óramutató járásával egyezően keringenek, fejjel lefelé azzal ellentétesen."
+      },
+      "model": {
+        "johansson": "Gunnar Johansson pszichológus 1973-ban tette ismertté az ilyen képeket. Lámpákat erősített színészekre, és a sötétben filmezte őket. Ha a pontok mozogtak, a nézők felismerték, mit csinál valaki. Ha álltak, akkor nem. Itt Ön már tudja, mi következik, ezért talán az álló képen is embert lát.",
+        "intro": "Ezt az alakot nem filmezték, hanem kiszámították. Minden ízület egyszerű hullámokban leng ide-oda.",
+        "hip": "Amikor a sarok talajt ér, a comb 30°-kal előre mutat. Fél ciklussal később 10°-kal hátra.",
+        "knee": "A térd ciklusonként kétszer hajlik be: 10°-kal, amíg a láb a talajon van, és 60°-kal, amíg a láb előrelendül.",
+        "moving": "Mit árul el a mozgás? Ugyanannak a csontnak a két ízülete mindig azonos távolságra marad. Szinte minden más pár távolsága változik.",
+        "pair": "Egy pár addig számít, amíg a távolsága az indulás óta legfeljebb a testmagasság 2 ezredével változott. 1,75 m magasságnál ez 3,5 mm.",
+        "count": "Az álló képen mind az 55 pár szóba jön. Ha az alak másodpercenként egy ciklust tesz meg, 0,2 s után 13 marad, egy teljes ciklus után 11. Ezek a karok és a lábak nyolc csontja és a törzs három párja: fej, vállak és csípők.",
+        "no_eye": "Ez a számlálás azt mutatja meg, mi rejlik a mozgásban. Nem modellje annak, hogyan dolgozik a szem vagy az agy.",
+        "triangle_link": "Itt is többet látunk, mint amit megrajzoltak:"
+      },
+      "computed": {
+        "system": "Itt nincs differenciálegyenlet. Minden pillanatra közvetlenül kiszámíthatók a szögek, és belőlük a pontok.",
+        "limb": "A csípők közötti ponttól a comb mentén jutunk a térdhez, onnan a lábszár mentén a bokához. A karokat ugyanígy számítjuk.",
+        "arm": "Mindkét kar az ellenkező oldali lábbal leng. A váll és a könyök 36 egészséges felnőtt átlagos szélső értékeit éri el: 16,7° előre és 7,7° hátra, a könyök 27,4°-ig hajlik és 0,6°-kal túlnyúlik.",
+        "hips": "A test ciklusonként kétszer emelkedik és süllyed. Akkor van a legmagasabban, amikor a lábak elhaladnak egymás mellett. 1,75 m magasságnál ez 5 cm. Ezt az értéket választottuk, nem mérték.",
+        "lengths": "A testrészek hossza ízelt próbabábuk táblázatából való. Választott érték az is, hogy a ciklus mely pontján hajlik be legjobban a térd: 72 %-nál.",
+        "scattered": "Szétszóráskor minden pálya véletlenszerűen új helyre kerül. Ilyenkor többnyire csak a törzs három párja marad, mert ezek a pontok pontosan egyformán mozognak föl és le.",
+        "left_out": "Kimaradt a fej bólogatása, a vállak és a medence elfordulása, az oldalirányú mozgás, és az, hogy a test eltakar néhány lámpát. Egy valódi ember kevésbé egyenletesen jár."
+      },
+      "sweet": {
+        "answer": "Nagyon kevés is elég: nagyjából egy tucat pont az ízületeken, és mozogniuk kell. A kísérletekben ehhez körülbelül 0,2 s elég volt.",
+        "bones": "Maguk a pontok szinte semmit sem mondanak. Csak a mozgás árulja el, melyek vannak mereven összekötve.",
+        "mirror": "Fejjel lefelé az alak tükörkép. Minden távolság ugyanaz marad. Pusztán a távolságok alapján ugyanolyan könnyű volna felismerni.",
+        "harder": "A kísérletekben az emberek mégis rosszabbul ismerik fel. A látás tehát többet használ, mint a távolságokat.",
+        "feet": "Az egyik támpont a lábakban van. Szétszórt pontoknál a résztvevők még elég jól meg tudták mondani, merre néz az alak. Ha a lábak az óramutató járásával egyezően keringtek, jobbra tartó mozgást láttak. Ha minden fejjel lefelé állt, ez már nem sikerült. Ezt valódi emberek felvételeivel mutatták ki. Ennél a kiszámított alaknál másképp lehet."
+      },
+      "symbols": {
+        "theta": "a comb szöge, előre pozitív",
+        "p": "a ciklus hányada, mióta a sarok talajt ért",
+        "kappa": "a térd hajlása",
+        "phi": "hely a ciklusban, a legnagyobb hajlástól számolva",
+        "d": "a két pont távolsága, testmagasságban",
+        "first": "az első pont helye, testmagasságban",
+        "second": "a második pont helye, testmagasságban",
+        "d_ends": "a legnagyobb és a legkisebb távolság az indulás óta",
+        "hips": "a csípők közötti pont helye, testmagasságban",
+        "knee": "a térd helye",
+        "ankle": "a boka helye",
+        "lengths": "a comb és a lábszár hossza, 0,245 és 0,246 testmagasság",
+        "sigma": "a felkar szöge, előre pozitív",
+        "epsilon": "a könyök hajlása",
+        "p_opposite": "a ciklus hányada, mióta a másik oldal sarka talajt ért",
+        "hips_up": "a csípők közötti pont magassága, testmagasságban",
+        "y_both": "egy pont magassága előtte és utána, testmagasságban",
+        "d_both": "két pont távolsága előtte és utána"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pointwalker": {
+          "hip": {
+            "title": "A csípő a sarok érkezésekor: 30°",
+            "setting": "Az a pillanat, amikor a sarok a talajhoz ér.",
+            "reads": "Amikor a sarok talajt ér, a csípő a leginkább behajlított.",
+            "why": "A comb szögét ellenőrzi, a csípő és a térd megrajzolt pontjairól leolvasva."
+          },
+          "knee": {
+            "title": "A térd lendítés közben: 60°",
+            "setting": "Egy láb teljes lépésciklusa.",
+            "reads": "Két hullám együtt adja a térd hajlását. Legnagyobb értéke 21° + 25° + 14°.",
+            "why": "A legnagyobb hajlást ellenőrzi, a csípőről, a térdről és a bokáról leolvasva."
+          },
+          "arm": {
+            "title": "A kar előre: 16,7°",
+            "setting": "Egy kar teljes lépésciklusa.",
+            "reads": "A felkar olyan középhelyzet körül leng, amely kissé a függőleges előtt van.",
+            "why": "A legnagyobb előrelendülést veti össze 36 egészséges felnőtt átlagával."
+          },
+          "turn": {
+            "title": "A jobbra haladás az óramutató iránya",
+            "setting": "Csak a jobbra néző, álló alak bokái.",
+            "reads": "A körüljárt terület előjele adja meg a forgásirányt. +1 az óramutató járásával egyező, −1 az ellentétes.",
+            "why": "Azt ellenőrzi, hogy a bokák úgy keringenek-e, ahogyan a résztvevők jobbra tartó mozgást láttak."
+          },
+          "bones": {
+            "title": "Tizenegy pár marad",
+            "setting": "Mind a tizenegy pont, egy teljes lépéscikluson át.",
+            "reads": "Négy végtag két-két csonttal, és a fej, a vállak és a csípők három párja.",
+            "why": "Azt ellenőrzi, hogy a számlálás pontosan a merev kapcsolatokat találja-e meg, mást nem.",
+            "step": "A forrás csak azt mondja meg, hol van a tizenegy pont. Ebből következik, mely párok vannak egy csonton vagy a merev törzsön: nyolc és három."
+          },
+          "mirror": {
+            "title": "Fejjel lefelé a bokák fordítva keringenek",
+            "setting": "Mind a tizenegy pont, fejjel lefelé állítva.",
+            "reads": "A tükrözés megfordítja a magasságot. Ezért a körüljárt terület előjelet vált.",
+            "why": "A bokák forgásirányát ellenőrzi a megfordított alaknál.",
+            "step": "A forrás a megfordítást vízszintes tengelyre való tükrözésként írja le. A tükrözés minden forgásirányt megfordít: a +1-ből −1 lesz."
+          }
+        }
+      },
+      "symbols": {
+        "pointwalker_p": "a ciklus hányada, mióta a sarok talajt ért",
+        "pointwalker_theta": "a comb szöge, előre pozitív",
+        "pointwalker_kappa": "a térd hajlása",
+        "pointwalker_phi": "hely a ciklusban, a legnagyobb hajlástól számolva",
+        "pointwalker_sigma": "a felkar szöge és legnagyobb értéke",
+        "pointwalker_p_opposite": "a ciklus hányada, mióta a másik oldal sarka talajt ért",
+        "pointwalker_A": "a boka által körüljárt terület, az óramutatóval ellentétesen pozitív",
+        "pointwalker_xy": "a boka helye, testmagasságban",
+        "pointwalker_u": "forgásirány, +1 az óramutató járásával egyező",
+        "pointwalker_n": "a távolságukat megtartó párok száma",
+        "pointwalker_y": "egy pont magassága előtte és utána, testmagasságban"
+      }
+    }
+  }
+}

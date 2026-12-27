@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "vocalfolds": {
+      "at": {
+        "paper": "Tenga due fogli di carta uno accanto all’altro e soffi in mezzo. Si avvicinano invece di allontanarsi. Spesso si spiega così anche la voce: nella laringe ci sono due pieghe, le corde vocali, e il fiato passa tra di loro.",
+        "set": "Qui vede le due pieghe di fronte, in sezione e rallentate 200 volte. Lei regola quanto preme il fiato, quanto sono tese le pieghe e quanto distano. E può bloccarne i bordi: allora la voce tace."
+      },
+      "view_folds": "Le due corde vocali di fronte, in sezione: sotto preme l’aria dei polmoni; ogni piega ha un bordo inferiore e uno superiore",
+      "view_trace": "La distanza tra i bordi inferiori e tra quelli superiori negli ultimi 30 millisecondi",
+      "view_loop": "La pressione sui bordi inferiori in funzione della loro distanza, durante un’oscillazione",
+      "scene": {
+        "mouth": "verso la bocca",
+        "lungs": "aria dai polmoni",
+        "width": "Distanza tra i bordi (mm)",
+        "last": "ultimi {{time}}",
+        "lower": "bordi inferiori",
+        "upper": "bordi superiori"
+      },
+      "chart": {
+        "push": "Pressione sui bordi inferiori (cm d’acqua)",
+        "width": "Distanza tra i bordi inferiori (mm)",
+        "out": "Andata: la fessura si apre",
+        "back": "Ritorno: la fessura si chiude",
+        "none": "Nessuna oscillazione, nessun anello"
+      },
+      "play": {
+        "title": "Faccia suonare le pieghe",
+        "hint": "Blocchi i bordi e guardi l’oscillazione spegnersi. Li liberi di nuovo. Poi tenda le pieghe, oppure apra la fessura come per respirare.",
+        "edges": "Bordo superiore e inferiore",
+        "free": "liberi",
+        "locked": "bloccati",
+        "pressure": "Pressione del fiato (colonna d’acqua)",
+        "pressure_hint": "È l’altezza a cui questa pressione potrebbe sollevare l’acqua in un tubo. 8 cm è il valore abituale delle fonti.",
+        "tension": "Tensione delle pieghe",
+        "tension_hint": "1 è il valore abituale delle fonti. Qui le pieghe più tese sono anche più leggere: tensione doppia, massa dimezzata.",
+        "gap": "Fessura a riposo",
+        "gap_hint": "Quanto distano le pieghe prima di oscillare. All’inizio sono 0,36 mm, un valore delle fonti.",
+        "pitch": "Altezza del suono",
+        "threshold": "Pressione necessaria (colonna d’acqua)",
+        "widest": "Apertura massima",
+        "shut": "Tempo in cui la fessura è chiusa",
+        "flow": "Aria espirata, in media",
+        "work": "Energia dall’aria, per piega e oscillazione",
+        "sound_hint": "Il suono grezzo appena sopra le pieghe, senza gola né bocca: un ronzio.",
+        "caption": "Le frecce verso l’esterno mostrano quanto preme l’aria sui bordi inferiori. La forma delle pieghe è semplificata.",
+        "trace_caption": "Con i bordi liberi, quelli inferiori si aprono e si chiudono per primi. Zero significa che i bordi si toccano.",
+        "status": {
+          "locked": "I due bordi si muovono come uno solo. In questo modello l’aria non dà allora nulla alle pieghe, e ogni oscillazione si spegne.",
+          "quiet": "Nessun suono: con questa tensione e questa fessura il modello richiede almeno {{needs}} cm di pressione.",
+          "open": "Le pieghe oscillano {{pitch}} volte al secondo e lasciano sempre aperta una fessura.",
+          "shut": "Le pieghe oscillano {{pitch}} volte al secondo e ogni volta chiudono la fessura."
+        }
+      },
+      "sweet": {
+        "answer": "Come fa allora la gola a produrre una voce? Appena due pieghe si schiudono, il fiato le allarga, queste tornano indietro come molle, e ciò più di cento volte al secondo. La fessura taglia il fiato in sbuffi, e gli sbuffi sono il suono. Nessun nervo dà questo ritmo. È solo l’aria a mantenerlo.",
+        "suction": "Il risucchio tra i fogli di carta non basta ancora a spiegarlo. Se la forza dell’aria dipendesse solo da dove si trovano le pieghe, all’andata le frenerebbe esattamente quanto le aiuta al ritorno. In totale non resterebbe nulla, e l’attrito fermerebbe le pieghe. Lo studioso della voce Ingo Titze scrisse nel 2019 che la spiegazione sbagliata sopravvive comunque.",
+        "lag": "Il trucco sono due bordi. Quello superiore è in ritardo su quello inferiore, qui di circa un ottavo di oscillazione. Quando la fessura si apre, è più stretta in alto, e l’aria si accumula e spinge. Quando si chiude, è più larga in alto, e la pressione sui bordi inferiori viene meno. Così le pieghe ricevono più spinta all’andata che al ritorno, a ogni oscillazione.",
+        "caption": "Un’oscillazione delle Sue pieghe. L’area nell’anello rappresenta l’energia che prendono dall’aria. Con i bordi bloccati non c’è anello.",
+        "balance": "Con i valori iniziali l’aria spinge in media con 6,5 cm all’andata e con solo 0,1 cm al ritorno. Ogni piega guadagna così 17,5 microjoule per oscillazione, e altrettanto ne perde per attrito. Per questo l’oscillazione mantiene la sua ampiezza. Con i bordi bloccati si riduce ogni volta a un terzo.",
+        "real": "Secondo Titze una vera gola ha anche un secondo aiuto: la colonna d’aria sopra le pieghe ha inerzia e le tira mentre si chiudono. In questo modello manca.",
+        "links": "Come il ronzio diventa una voce con le vocali:"
+      },
+      "model": {
+        "intro": "Il modello è di Ina Steinecke e Hanspeter Herzel (1995). Ogni piega è fatta di due masse una sopra l’altra, ciascuna su una molla, e una terza molla le unisce. Sinistra e destra sono uguali. L’aria arriva dal basso e si stacca dalle pieghe come getto nel punto più stretto.",
+        "push": "Così forte preme l’aria sui bordi inferiori. Se solo quelli superiori sono chiusi, è tutta la pressione. Se sono aperti la metà di quelli inferiori, sono tre quarti. Se sono aperti altrettanto o di più, non resta nulla. Finché i bordi inferiori sono chiusi, il modello non conta alcuna spinta; allora sono le molle ad aprire la fessura.",
+        "onset": "Serve almeno questa pressione perché l’oscillazione non si spenga: il doppio con tensione doppia e il doppio con fessura doppia. All’inizio sono 2,35 cm. Alle persone servono circa 2–3 cm, secondo Wikipedia. Con la fessura aperta 3 mm il modello richiederebbe 19,6 cm. Per questo può respirare con le pieghe aperte senza emettere suoni.",
+        "pitch": "Con i valori iniziali le pieghe oscillano 136 volte al secondo. Le voci maschili stanno in media sui 125 Hz, quelle femminili sui 210 Hz. Il modello arriva a 210 Hz se porta la tensione a 1,57. Nel corpo la causa sono pieghe più corte e sottili, anch’esse più leggere. Più fiato alza il suono solo di poco, qui di 1,4 Hz per centimetro. Nelle persone sono da 3 a 5 Hz secondo una fonte, probabilmente perché la pressione allunga anche le pieghe.",
+        "sources": "Le equazioni e i valori vengono da due lavori ad accesso libero, di Zhang e altri (2018) e di Robertson e altri (2016). Del lavoro del 1995 è stato letto solo il riassunto."
+      },
+      "computed": {
+        "intro": "Quattro numeri descrivono una piega: dove sono i suoi due bordi e a che velocità si muovono. Due equazioni accoppiate dicono come prosegue.",
+        "system": "L’aria preme sulla massa inferiore, non su quella superiore. Molle e attrito le trattengono entrambe, e la molla comune le tira l’una verso l’altra. Dove i bordi si toccano si aggiunge una molla tre volte più rigida che li allontana.",
+        "steps": "La pagina risolve le equazioni a piccoli passi di al massimo 0,025 ms, secondo Runge e Kutta. Dopo ogni modifica fa oscillare le pieghe mezzo secondo in anticipo, meno con più tensione, e poi misura una sola oscillazione: da lì vengono altezza, apertura ed energia.",
+        "scale": "Nelle equazioni c’è una scorciatoia: con tensione doppia e pressione doppia lo stesso movimento va esattamente al doppio della velocità. E conta solo quanto è grande la pressione rispetto a tensione per fessura. Per la pressione necessaria basta quindi un solo numero fisso, ricavato una volta dal calcolo.",
+        "sound": "Per il suono la pagina calcola quanto in fretta cambia il flusso d’aria e lo scompone nel suono fondamentale e in 23 armonici. Il fondamentale è il più forte.",
+        "left_out": "Non sono nel modello: l’aria sopra e sotto le pieghe con la sua risonanza, il fatto che le pieghe sono nastri tesi a strati e si muovono anche su e giù, l’attrito dell’aria e le piccole differenze tra sinistra e destra."
+      },
+      "symbols": {
+        "p1": "pressione sui bordi inferiori",
+        "p": "pressione del fiato",
+        "wmin": "punto più stretto tra le pieghe",
+        "w1": "distanza tra i bordi inferiori",
+        "pmin": "pressione necessaria, in colonna d’acqua",
+        "c": "numero fisso dal calcolo, 6,53",
+        "Q": "tensione delle pieghe, 1 come nelle fonti",
+        "w0": "fessura a riposo",
+        "x": "quanto si scostano dal riposo il bordo inferiore e quello superiore",
+        "m": "massa inferiore e superiore, 0,125 e 0,025 g",
+        "k": "molle della massa inferiore e superiore, 80 e 8 N/m",
+        "kc": "molla tra le due masse, 25 N/m",
+        "r": "attrito di ciascuna massa, 0,02 kg/s",
+        "L": "lunghezza delle pieghe, 14 mm",
+        "d": "altezza della massa inferiore, 2,5 mm"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "vocalfolds_p1": "pressione sui bordi inferiori",
+        "vocalfolds_p": "pressione del fiato",
+        "vocalfolds_wmin": "punto più stretto tra le pieghe",
+        "vocalfolds_w1": "distanza tra i bordi inferiori",
+        "vocalfolds_pmin": "pressione necessaria, in colonna d’acqua",
+        "vocalfolds_c": "numero fisso dal calcolo, 6,53",
+        "vocalfolds_Q": "tensione delle pieghe, 1 come nelle fonti",
+        "vocalfolds_w0": "fessura a riposo",
+        "vocalfolds_m": "massa inferiore e superiore, 0,125 e 0,025 g",
+        "vocalfolds_k": "molle della massa inferiore e superiore, 80 e 8 N/m",
+        "vocalfolds_L": "lunghezza delle pieghe, 14 mm",
+        "vocalfolds_f": "altezza, oscillazioni al secondo",
+        "vocalfolds_T": "durata di un’oscillazione",
+        "vocalfolds_U": "flusso d’aria",
+        "vocalfolds_rho": "densità dell’aria a 37 °C, 1,138 kg/m³",
+        "vocalfolds_x": "scostamento dopo un’oscillazione",
+        "vocalfolds_x0": "scostamento iniziale, 0,1 mm",
+        "vocalfolds_gamma": "quanto in fretta si spegne l’oscillazione",
+        "vocalfolds_r": "attrito di una massa, 0,02 kg/s; due volte, diviso due volte la massa"
+      },
+      "cases": {
+        "vocalfolds": {
+          "onset": {
+            "title": "La pressione necessaria: da 2 a 3 cm",
+            "setting": "Tensione 1, fessura 0,36 mm, bordi liberi. La pressione è a 2,5 cm, appena sopra.",
+            "reads": "La pressione necessaria.",
+            "why": "Verifica se il modello comincia a suonare a una pressione come quella che serve alle persone. Si confronta con il centro dell’intervallo; l’intervallo stesso è la tolleranza."
+          },
+          "man": {
+            "title": "Una voce maschile: circa 125 Hz",
+            "setting": "I valori iniziali: pressione 8 cm, tensione 1, fessura 0,36 mm.",
+            "reads": "L’altezza del suono.",
+            "why": "Verifica se le masse e le molle delle fonti danno un’altezza umana. 125 Hz è una media su molti uomini, il modello una sola piega; da qui l’ampia tolleranza."
+          },
+          "push": {
+            "title": "In alto aperto la metà: tre quarti della pressione",
+            "setting": "Pressione 8 cm. I bordi inferiori distano 1 mm, quelli superiori 0,5 mm.",
+            "reads": "La pressione che la pagina calcola in quell’istante sui bordi inferiori.",
+            "why": "Verifica la legge di Bernoulli nella fessura: dove l’aria scorre più veloce, la sua pressione è minore."
+          },
+          "flow": {
+            "title": "Aria attraverso un millimetro: 0,52 litri al secondo",
+            "setting": "Pressione 8 cm. Il punto più stretto è largo 1 mm e lungo 14 mm.",
+            "reads": "Il flusso d’aria che la pagina calcola in quell’istante.",
+            "why": "Verifica il getto nella fessura. Va a 37 m/s; in media ne passa meno, perché la fessura è per lo più più stretta."
+          },
+          "fade": {
+            "title": "Bordi bloccati: dopo un’oscillazione resta un terzo",
+            "setting": "Bordi bloccati, tensione 1. All’inizio entrambi i bordi sono spostati di 0,1 mm dal riposo.",
+            "reads": "Lo scostamento di un bordo dopo esattamente un’oscillazione.",
+            "why": "Verifica i passi del calcolo con una formula: con i bordi bloccati la piega è una semplice molla smorzata.",
+            "step": "Le due masse insieme sono 0,15 g, le due molle 88 N/m. Due volte 0,02 kg/s di attrito diviso due volte la massa dà 133 al secondo. Un’oscillazione dura 8,33 ms. L’esponente è 1,11, e 0,1 mm diventano 0,0329 mm."
+          },
+          "double": {
+            "title": "Tensione doppia, pressione doppia: il doppio più acuto",
+            "setting": "Pressione 16 cm e tensione 2, a confronto con 8 cm e tensione 1. La fessura resta a 0,36 mm.",
+            "reads": "L’altezza, divisa per quella iniziale.",
+            "why": "Verifica come la tensione entra nel calcolo: rende le molle più rigide e le masse più leggere.",
+            "step": "Molle doppie e masse dimezzate accelerano quattro volte di più, l’attrito su mezza massa il doppio. In metà tempo è lo stesso movimento, se anche la pressione raddoppia."
+          }
+        }
+      }
+    }
+  }
+}

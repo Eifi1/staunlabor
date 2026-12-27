@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "stutterbrake": {
+      "at": {
+        "cars": "Deux voitures identiques roulent vers le même obstacle. Au même instant, les deux conducteurs écrasent la pédale de frein et braquent autant vers la gauche. Les roues de la première se bloquent. La seconde a un ABS, qui relâche le frein un instant, encore et encore.",
+        "you": "Vous réglez la vitesse, la route, l’angle de braquage et la distance de l’obstacle. Vu d’en haut, on voit quelle voiture passe.",
+        "no_advice": "C’est un modèle, pas une leçon de conduite : il compte avec une seule roue au lieu de quatre, et un vrai ABS règle plus finement que celui-ci."
+      },
+      "view_scene": "Deux routes vues d’en haut : une voiture aux roues bloquées et une avec ABS, un obstacle devant chacune",
+      "view_wheels": "Vitesse de la voiture et des roues au cours du temps, et dessous le couple de freinage",
+      "view_shares": "Adhérence pour freiner et pour braquer, selon le glissement de la roue",
+      "cars": {
+        "locked": "roues bloquées",
+        "antilock": "avec ABS"
+      },
+      "scene": {
+        "hit": "choc à {{v}} km/h",
+        "speed": "{{v}} km/h",
+        "ahead": "{{m}} m jusqu’à l’obstacle"
+      },
+      "play": {
+        "title": "Freiner et éviter",
+        "hint": "Les deux pédales sont enfoncées au même instant. Tout changement ramène les voitures au départ. Au ralenti, on voit comment sont tournées les roues avant.",
+        "speed": "Vitesse",
+        "speed_hint": "La vitesse des deux voitures quand les conducteurs freinent.",
+        "steer": "Angle de braquage",
+        "steer_hint": "De combien les conducteurs écartent les roues avant de la direction de marche. À 0°, les deux freinent tout droit.",
+        "ahead": "Distance de l’obstacle",
+        "ahead_hint": "Depuis l’avant de la voiture, à l’instant où la pédale s’enfonce. Le temps de réaction est déjà passé.",
+        "road": "Route",
+        "roads": {
+          "dry": "sèche",
+          "wet": "mouillée",
+          "gravel": "gravier"
+        },
+        "caption": "En travers de la route, l’échelle n’est pas la même qu’en long, et le braquage des roues avant est dessiné quatre fois trop grand. Trace continue : les roues glissent. Une voiture passe si, à hauteur de l’obstacle, elle s’est écartée d’au moins 2 m.",
+        "status": {
+          "drive": "Les deux voitures freinent.",
+          "locked": {
+            "stops": "Roues bloquées, la voiture s’arrête après {{way}} m, avant l’obstacle.",
+            "passes": "Roues bloquées, la voiture glisse à côté de l’obstacle, à {{side}} m.",
+            "hits": "Roues bloquées, la voiture percute à {{kmh}} km/h ; elle s’est écartée de {{side}} m."
+          },
+          "antilock": {
+            "stops": "Avec l’ABS, elle s’arrête après {{way}} m, avant l’obstacle.",
+            "passes": "Avec l’ABS, elle passe à côté de l’obstacle à {{kmh}} km/h, à {{side}} m.",
+            "hits": "Avec l’ABS, elle percute à {{kmh}} km/h ; elle s’est écartée de {{side}} m."
+          }
+        },
+        "locked_side_tile": "Écart, bloquées",
+        "antilock_side_tile": "Écart, avec ABS",
+        "locked_way_tile": "Freinage, bloquées",
+        "antilock_way_tile": "Freinage, avec ABS",
+        "lock_tile": "Roue arrêtée après",
+        "rate_tile": "L’ABS relâche le frein",
+        "longer_tile": "Avec ABS, plus long de",
+        "note": "L’écart vaut à l’obstacle, ou là où la voiture s’arrête avant ; les distances de freinage valent sans obstacle. Jusqu’à l’arrêt, cet ABS relâche le frein {{times}} fois. La route ne retient pas plus de {{hold}} N·m de couple de freinage."
+      },
+      "chart": {
+        "car": "voiture (ABS)",
+        "rim_abs": "roue avec ABS",
+        "rim_locked": "roue bloquée",
+        "torque": "couple de freinage (N·m)",
+        "time": "temps (s)",
+        "works": "ABS",
+        "braking": "freine",
+        "steering": "dirige",
+        "grip": "adhérence",
+        "slip": "glissement (%)",
+        "wheels_caption": "En haut, la vitesse : une roue se bloque aussitôt, l’autre est rattrapée encore et encore. En bas, la force du freinage. Au-dessus de la ligne tiretée, la route ne résiste plus ; ce qui dépasse l’image est coupé au bord. Au-dessous de 6 km/h, l’ABS se coupe."
+      },
+      "sweet": {
+        "share": "Une roue peut partager son adhérence tant qu’elle roule : une part freine, une part pousse la voiture de côté. Avec un braquage de 5° et 14 % de glissement, sur route mouillée, ce sont 0,69 et 0,36 du poids. Si la roue est arrêtée, le pneu glisse simplement là où va la voiture. Il freine alors encore avec 0,64, mais ne dirige plus du tout, même volant tourné à fond.",
+        "caption": "Route mouillée, braquage de 5°. Tout à gauche la roue roule librement, tout à droite elle est arrêtée. L’ABS de cette page travaille dans la bande grise.",
+        "pedal": "Voilà pourquoi la pédale vibre : l’ABS relâche le frein dès qu’une roue commence à se bloquer et resserre dès qu’elle roule, une dizaine de fois par seconde. Le liquide qu’il laisse sortir, il le repompe vers la pédale, et c’est ce que sent le pied.",
+        "way": "Dans ce modèle, on gagne surtout la direction, presque pas de distance, car sur route mouillée cet ABS travaille au-dessus du meilleur glissement, 9 %. Tout droit à 70 km/h, les voitures s’arrêtent sur route mouillée après 30,7 m roues bloquées et 29,6 m avec l’ABS, sur route sèche après 22,0 et 22,2 m. Sur gravier, il faut à l’ABS 27 % de plus : là, une roue arrêtée pousse devant elle un coin de cailloux qui aide à freiner. Un vrai ABS peut raccourcir la distance de freinage sur route mouillée ; sur route sèche ou sol meuble, elle peut s’allonger."
+      },
+      "model": {
+        "wheel_intro": "Deux choses tirent sur chaque roue freinée : la route la fait tourner, le frein la retient. On compte avec un quart de voiture, 400 kg sur une roue.",
+        "wheel": "La roue ralentit dès que le frein tire plus fort que la route.",
+        "slip": "Le glissement dit de combien la roue va moins vite que la voiture : 0, elle roule librement ; 1, elle est arrêtée.",
+        "runaway": "D’abord l’adhérence croît avec le glissement, et la roue trouve un équilibre. Sur route mouillée elle est maximale à 9 %, sur route sèche à 18 %. Ensuite elle diminue : la roue ralentit, perd de l’adhérence et ralentit encore plus vite. Pédale à fond, elle est ici arrêtée après 0,16 s. Il faut relâcher le frein pour qu’elle roule de nouveau.",
+        "shares_intro": "Quand on braque et freine à la fois, ce qui compte est la direction dans laquelle le pneu glisse sur la route : en long, en travers ou en biais. Ce modèle est celui de Kiencke et Nielsen.",
+        "slips": "Le glissement en long et en travers de la direction de marche, et les deux ensemble. Si la roue est arrêtée, u est nul, et le glissement en travers aussi.",
+        "shares": "L’adhérence dépend du glissement total et pointe exactement à l’opposé. Elle se partage ainsi en une part qui freine et une part qui dirige. La courbe est la « Magic Formula » de Pacejka.",
+        "shares_numbers": "Avec une roue arrêtée, la part qui dirige est nulle, quel que soit le braquage. La voiture continue de glisser dans la direction qu’elle avait au blocage. Comme elle avait déjà un peu tourné, elle s’écarte tout de même ici de 0,7 m, avec l’ABS de 2,5 m.",
+        "gravel": "La courbe du gravier n’est pas une mesure. Elle monte jusqu’à la roue arrêtée, parce qu’un coin s’amasse devant elle, et elle est choisie pour que la distance avec l’ABS à 70 km/h soit 27 % plus longue. C’est la moyenne trouvée par une étude de la NHTSA, l’agence américaine de la sécurité routière ; nous ne la connaissons que par la Wikipédia anglaise.",
+        "to_brakes": "Ce que la vitesse fait de la distance de freinage :"
+      },
+      "computed": {
+        "intro": "Pour chaque voiture, six grandeurs évoluent dans le temps : la vitesse, la direction, deux coordonnées, la rotation de la roue et le couple de freinage.",
+        "way": "La part de l’adhérence qui freine enlève de la vitesse à la voiture, celle qui dirige tourne sa direction, d’autant plus vite que la voiture va lentement.",
+        "valve": "L’ABS ne connaît que deux seuils. Si le glissement tombe sous 0,10, il serre le frein ; s’il dépasse 0,18, il le relâche. Entre les deux, il continue ce qu’il est en train de faire. Nous avons choisi les seuils et les rythmes pour qu’il travaille une dizaine de fois par seconde. Au-dessous de 6 km/h, il se coupe.",
+        "driver": "Le conducteur aussi est une règle : il braque jusqu’à ce que la voiture se soit écartée de 1,5 m ou ait tourné de 12°, puis contrebraque. À 70 km/h et avec un angle de braquage d’au moins 3°, il finit ainsi, avec l’ABS, 2 à 3 m à côté, de nouveau tout droit ; à faible vitesse, la voiture s’arrête avant. Avec des roues bloquées, cela ne lui sert à rien.",
+        "steps": "On résout pas à pas selon Runge et Kutta, toutes les 0,25 millisecondes. Des pas plus petits changent la distance de freinage de moins de 5 cm.",
+        "left_out": "On a laissé de côté : la charge qui passe vers l’avant au freinage, quatre roues différentes, la rotation de la voiture sur elle-même, la suspension, l’eau et la chaleur sous le pneu, et le fait que l’adhérence dépend de la vitesse. Un vrai ABS maintient aussi par moments la pression constante et surveille à quelle vitesse une roue ralentit. Le choc n’est pas calculé."
+      },
+      "symbols": {
+        "sL": "glissement en long",
+        "sS": "glissement en travers",
+        "s": "glissement total",
+        "u": "vitesse du bord de la roue, divisée par celle de la voiture",
+        "alpha": "angle entre la roue et la direction de marche",
+        "muL": "part de l’adhérence qui freine",
+        "muS": "part de l’adhérence qui dirige",
+        "mu": "adhérence : force sur le pneu, divisée par la charge",
+        "phi": "grandeur intermédiaire",
+        "BCDE": "quatre constantes de la route",
+        "J": "moment d’inertie de la roue, 1 kg·m²",
+        "omegadot": "rapidité avec laquelle la rotation change",
+        "r": "rayon de la roue, 0,3 m",
+        "F": "force de la route dans le plan de la roue",
+        "M": "couple de freinage",
+        "kappa": "glissement de la roue",
+        "omega": "rotation de la roue",
+        "v": "vitesse de la voiture",
+        "theta": "direction de marche par rapport à la route",
+        "x": "chemin le long de la route",
+        "y": "chemin de côté",
+        "g": "accélération de la pesanteur",
+        "Mdot": "rapidité avec laquelle le couple de freinage change"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stutterbrake": {
+          "cycle": {
+            "title": "Une dizaine de fois par seconde",
+            "setting": "Route mouillée, 70 km/h, tout droit.",
+            "reads": "Le cycle de travail d’un ABS se répète une dizaine de fois par seconde.",
+            "why": "Vérifie combien de fois l’ABS relâche le frein. Ce n’est pas une confirmation, car les seuils et les rythmes sont choisis pour cela ; la route et la vitesse changent le rythme, d’où les 25 % admis."
+          },
+          "skid": {
+            "title": "La distance roues arrêtées",
+            "setting": "Route mouillée, 70 km/h, tout droit.",
+            "reads": "La distance de freinage est le carré de la vitesse, divisé par deux fois l’adhérence fois l’accélération de la pesanteur.",
+            "why": "Vérifie par la formule la distance calculée pas à pas. On admet 3 %, car la formule arrête les roues aussitôt, alors que dans le modèle il leur faut 0,17 s."
+          },
+          "gravel": {
+            "title": "Plus long sur gravier",
+            "setting": "Gravier, 70 km/h, tout droit.",
+            "reads": "Une étude de la NHTSA de juin 1999 a trouvé sur gravier meuble, avec ABS, des distances plus longues de 27,2 % en moyenne.",
+            "why": "Vérifie que la courbe choisie pour le gravier donne cette moyenne. Elle est choisie pour cela ; à une autre vitesse, le résultat est autre."
+          },
+          "hold": {
+            "title": "Ce que la route retient",
+            "setting": "Tout comme au début de la page.",
+            "reads": "La roue tourne régulièrement quand la route tire sur son rayon aussi fort que le frein.",
+            "why": "Vérifie le plus grand couple de freinage auquel la route mouillée résiste.",
+            "step": "La route mouillée ne donne pas plus de 0,82 de la charge de 400 kg. Au rayon de 0,3 m, cela fait 965 N·m."
+          },
+          "side": {
+            "title": "La part qui dirige",
+            "setting": "Tout comme au début de la page ; le glissement à mi-chemin entre les seuils de l’ABS, 14 %.",
+            "reads": "Le glissement total est la racine de la somme des carrés, et la force est sur la même ligne que lui.",
+            "why": "Vérifie comment l’adhérence se partage entre freiner et braquer.",
+            "step": "Le triangle de la vitesse de la voiture, 1, et de celle du bord de la roue, 0,86, avec 5° entre elles : la loi des cosinus donne le glissement total, le sinus sa part en travers. Multiplié par l’adhérence, cela fait 0,358."
+          },
+          "locked": {
+            "title": "Une roue arrêtée ne dirige pas",
+            "setting": "Route mouillée, 70 km/h, braquage de 8°.",
+            "reads": "Si les pneus se bloquent, aucune force latérale ne passe ; braquer ne change pas la direction.",
+            "why": "Vérifie la phrase dont parle cette page : la part de l’adhérence qui dirige est exactement nulle."
+          }
+        }
+      },
+      "symbols": {
+        "stutterbrake_f": "combien de fois par seconde le frein est relâché",
+        "stutterbrake_n": "combien de fois il est relâché en tout",
+        "stutterbrake_t1": "instant du premier relâchement",
+        "stutterbrake_tn": "instant du dernier relâchement",
+        "stutterbrake_s": "distance de freinage",
+        "stutterbrake_v": "vitesse au départ",
+        "stutterbrake_mu": "adhérence",
+        "stutterbrake_g": "accélération de la pesanteur",
+        "stutterbrake_p": "de combien la distance avec ABS est plus longue",
+        "stutterbrake_sA": "distance avec ABS",
+        "stutterbrake_sB": "distance roues bloquées",
+        "stutterbrake_M": "plus grand couple de freinage que la route retient",
+        "stutterbrake_D": "plus grande adhérence de la route",
+        "stutterbrake_r": "rayon de la roue",
+        "stutterbrake_m": "masse sur une roue",
+        "stutterbrake_muS": "part de l’adhérence qui dirige",
+        "stutterbrake_u": "vitesse du bord de la roue, divisée par celle de la voiture",
+        "stutterbrake_alpha": "angle entre la roue et la direction de marche",
+        "stutterbrake_slip": "glissement total",
+        "stutterbrake_sS": "glissement en travers"
+      }
+    }
+  }
+}

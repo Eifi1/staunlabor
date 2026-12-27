@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "twelvecoins": {
+      "at": {
+        "coins": "Tizenkét érme egyformának látszik. Tizenegy ugyanannyit nyom, egy hamis: kicsit túl könnyű vagy kicsit túl nehéz. Mellettük egy kétserpenyős mérleg áll. Grammot nem mutat, csak azt, melyik serpenyő süllyed le.",
+        "try": "Találja meg a hamis érmét minél kevesebb méréssel, és derítse ki azt is, hogy túl könnyű vagy túl nehéz. Minden érme kétféleképpen lehet hamis, ez kezdetben 24 eset."
+      },
+      "view_scene": "Kétserpenyős mérleg, alatta az érmék és mindegyikhez a még lehetséges „túl nehéz” és „túl könnyű” eset",
+      "view_first": "Diagram: mit árul el az első mérés attól függően, hány érme van a serpenyőkön",
+      "view_tree": "Négysoros lépcső: 24 eset, háromszor 8, majd 3-as és 2-es kupacok, végül egy-egy eset és három üres hely",
+      "answers": {
+        "left": "a bal serpenyő süllyed",
+        "right": "a jobb serpenyő süllyed",
+        "level": "egyensúlyban"
+      },
+      "drawing": {
+        "heavy": "hamis és túl nehéz",
+        "light": "hamis és túl könnyű",
+        "leaves": "{{answer}}: {{left}}"
+      },
+      "chart": {
+        "enough": "Ennyi mérés ekkor biztosan elég",
+        "placed": "Érmék a két serpenyőn együtt",
+        "caption": "Az első mérés. Oszlopok: mennyit árul el átlagosan, bitben; szaggatva a legtöbb, amit három válasz elárulhat. Erős szín: amivel leghamarabb biztosat tudunk. A jó érme nincs beleszámolva."
+      },
+      "tree": {
+        "caption": "Három legjobb mérés tizenkét érméhez, fentről lefelé. Minden kupac „bal süllyed”, „egyenlő”, „jobb süllyed” részre oszlik. Alul a megtalált érme: + túl nehéz, − túl könnyű. Szaggatott: eredmények, amelyek sosem fordulnak elő."
+      },
+      "play": {
+        "title": "Melyik érme hamis?",
+        "hint": "Koppintson egy érmére: egyszer a bal serpenyőhöz, kétszer a jobbhoz, háromszor, hogy visszavegye. Egy serpenyőre hét fér.",
+        "caption": "Minden érme alatt ott áll a két esete, amíg még lehetséges. A szín azt mutatja, melyik eredménynél marad meg egy eset.",
+        "weigh": "Mérés",
+        "best": "Legjobb mérés",
+        "again": "Elölről, ugyanaz az érme",
+        "draw": "Új hamis érme",
+        "coins_group": "Érmék",
+        "coin_left": "{{coin}}. érme: bal serpenyő",
+        "coin_right": "{{coin}}. érme: jobb serpenyő",
+        "coin_off": "{{coin}}. érme: nincs a mérlegen",
+        "done": "Eddigi mérések",
+        "done_line": "{{left}} – {{right}}: {{answer}}. Lehetséges esetek utána: {{cases}}",
+        "cases_tile": "Lehetséges esetek",
+        "more_tile": "Mérés, amennyi még biztosan elég",
+        "bits_tile": "Ez a mérés átlagosan elárul",
+        "done_tile": "Elvégzett mérések",
+        "coins": "Érmék, köztük egy hamis",
+        "coins_hint": "Háromtól tizenháromig. Más számmal elölről kezdődik. Két érménél nem lehetne megmondani, melyik a hamis.",
+        "spare": "Egy jó érme is",
+        "spare_hint": "A 0 számot viseli, és biztosan valódi.",
+        "dodges": "A mérleg kitér",
+        "dodges_hint": "Egyik érme sem hamis előre. A mérleg úgy válaszol, hogy a lehető legtöbb tennivaló maradjon. Így nincs szerencsés találat.",
+        "status": {
+          "swinging": "A mérleg leng…",
+          "empty": "{{cases}} eset lehetséges: a {{coins}} érme mindegyike lehet túl könnyű vagy túl nehéz. Tegyen balra és jobbra ugyanannyit.",
+          "uneven": "Balra {{left}}, jobbra {{right}}: a telibb serpenyő mindenképp lesüllyed. Csak egyenlő számú érme árul el valamit.",
+          "idle": "Ez a mérés semmit sem árul el: az eredménye már előre tudható.",
+          "ready": "Utána legrosszabb esetben {{cases}} esetből {{most}} marad. Ezzel a méréssel mostantól {{total}} mérés biztosan elég, ezt is beleszámítva.",
+          "ready_last": "E mérés után a válasz biztos.",
+          "after": "Még {{cases}} eset lehetséges, {{more}} mérés biztosan elég. Rakja fel újra az érméket.",
+          "after_last": "Még {{cases}} eset lehetséges, egy mérés biztosan elég. Rakja fel újra az érméket.",
+          "which_way": "A(z) {{coin}}. érme a hamis. Hogy túl könnyű vagy túl nehéz, azt még egy mérés mondja meg egy jó érmével szemben.",
+          "found_heavy": "Megvan: a(z) {{coin}}. érme túl nehéz. Felhasznált mérések: {{weighings}}.",
+          "found_light": "Megvan: a(z) {{coin}}. érme túl könnyű. Felhasznált mérések: {{weighings}}."
+        }
+      },
+      "model": {
+        "intro": "Több eset közül keresünk egyet: melyik érme, és túl könnyű vagy túl nehéz. A mérlegnek három válasza van. Minden mérés tehát három kupacba osztja az eseteket, és csak egy marad meg.",
+        "count": "Legfeljebb annyi eset lehet, ahány különböző válaszsorozat: az első mérés után három, a második után kilenc, a harmadik után 27.",
+        "count_numbers": "Tizenkét érme 24 esetet ad. Két mérés tehát sosem elég biztosan, mert 9 kevesebb, mint 24. Három elég lehet, mert 27 több. Hogy tényleg elég-e, azt a számlálás egymaga még nem mondja meg.",
+        "bits": "Ennyit árul el egy eredmény átlagosan, bitben. Egy bit egy olyan igen-nem válasz, ahol mindkettő egyformán valószínű. Három egyforma kupac árulja el a legtöbbet.",
+        "bits_numbers": "Itt minden esetet egyformán valószínűnek veszünk. Négy négy ellen a 24 esetet 8, 8 és 8 részre osztja, és 1,58 bitet árul el. Öt öt ellen 10, 10 és 4, az 1,48 bit. Hat hat ellen sosem lehet egyensúlyban: 12 és 12, csak 1 bit.",
+        "thirteen": "Tizenhárom érménél 26 eset van, még mindig kevesebb, mint 27. Mégis négy mérés kell. A két serpenyőn ugyanannyi érmének kell lennie, ezért ha az egyik süllyed, mindig páros számú eset marad. Két további mérés legfeljebb kilencet old meg, tehát csak nyolc lehet: négy négy ellen. Ekkor viszont öt érme marad ki, és az tíz eset.",
+        "spare": "Egy biztosan jó érme megoldja a gondot. Öt a négy és a jó ellen a 26 esetet 9, 9 és 8 részre osztja, és ismét elég három mérés.",
+        "most": "Az a legnagyobb érmeszám, amelynél a mérések biztosan elegendők, külön jó érme nélkül.",
+        "most_numbers": "Két mérés három érméhez elég, három tizenkettőhöz, négy 39-hez, öt 120-hoz. Minden további mérés háromszor annyit old meg, és még hármat.",
+        "history": "A rejtvény 1945-ben már nyomtatásban is megjelent. Richard Guy és Richard Nowakowski matematikusok a Wikipédia idézete szerint azt írják, hogy a második világháborúban olyan népszerű volt, hogy valaki javasolta: dobják le Németország fölött, hogy zavarja ott a hadi munkát.",
+        "halving": "Ugyanez olyan kérdésekkel, amelyekre csak igen vagy nem a válasz:",
+        "entropy": "Honnan ered a bitben mért mennyiség:"
+      },
+      "computed": {
+        "marks": "Az oldal minden érméről nyilvántartást vezet: még mindkettő lehetséges, csak túl könnyű, csak túl nehéz, vagy jó. Ha a bal süllyed, egy bal oldali érme már csak túl nehéz lehet, egy jobb oldali csak túl könnyű, a kimaradtak pedig jók.",
+        "recursion": "Hány mérés elég biztosan: egy, majd annyi, amennyit a három kupac közül a legrosszabb kíván. Azt a mérést választjuk, amelynél ez a legkevesebb. Ha egyetlen eset marad, W nulla.",
+        "all": "Ez nem becslés: minden olyan mérést végigpróbál, amely az egyes fajta érmék számában különbözik. Így derül ki az is, hogy tizenkét érménél csak négy négy ellen visz biztosan célba három mérésben; minden más kezdés négybe kerülhet.",
+        "dodge": "A kitérő mérleg azt a választ adja, amely után még a legtöbb mérésre lehet szükség, egyenlőségnél a több esettel járót. Sosem hazudik: a végén mindig van egy érme, amelyre illenek a válaszai.",
+        "left_out": "Kimarad, ami egy valódi mérleget zavar: a súrlódás, a por, a különbség, amely túl kicsi ahhoz, hogy bármit megmozdítson. Pontosan egy hamis érme van, sosem nulla és sosem kettő. Aki csak az érmét keresi, és azt nem, hogy túl könnyű vagy túl nehéz, három méréssel még tizenhárommal is boldogul."
+      },
+      "sweet": {
+        "thirds": "Egy mérés legjobb esetben azt garantálhatja, hogy a lehetséges eseteknek csak a harmada marad meg. Ennél többet a mérleg nem árul el biztosan, mert csak három válasza van. A művészet úgy felrakni az érméket, hogy mindhárom ugyanannyit hagyjon: 24-ből 8 lesz, 8-ból legfeljebb 3, 3-ból egy.",
+        "off": "Ezért kell érméknek a mérleg mellett is maradniuk. Ha egyensúlyban marad, a felrakottak egy csapásra mind jók. Aki hatot mér hat ellen, elpazarolja ezt a választ, és tizenkét esete marad.",
+        "swap": "Másodszorra érmék vándorolnak át az egyik serpenyőről a másikra. Ha 1 2 3 4 süllyedt 5 6 7 8 ellen, akkor 1 2 5 kerül 3 4 9 ellen. Ha ismét ugyanaz az oldal süllyed, egy helyben maradt érme az. Ha a mérleg a másik oldalra billen, egy olyan, amelyik átkerült. Ha egyensúlyban áll, egy olyan, amelyet levettünk."
+      },
+      "symbols": {
+        "c": "az érmék száma",
+        "w": "a mérések száma",
+        "N": "az esetek száma a mérés előtt",
+        "H": "amennyit az eredmény átlagosan elárul",
+        "ni": "az i válasz után maradó esetek száma",
+        "cmax": "a legnagyobb érmeszám",
+        "W": "mérések, amennyi biztosan elég",
+        "S": "állás: mit tudunk az egyes érmékről",
+        "g": "egy mérés az összes lehetséges közül",
+        "i": "válasz: bal süllyed, jobb süllyed, egyenlő",
+        "Sgi": "állás a g mérés és az i válasz után"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twelvecoins_c": "az érmék száma",
+        "twelvecoins_w": "a mérések száma",
+        "twelvecoins_H": "amennyit az eredmény átlagosan elárul",
+        "twelvecoins_N": "legfeljebb ennyi eset marad",
+        "twelvecoins_ceil": "felkerekítés a következő egészre"
+      },
+      "cases": {
+        "twelvecoins": {
+          "twelve": {
+            "title": "Tizenkét érme, három mérés",
+            "setting": "12 érme, a mérleg üres.",
+            "reads": "Tanya Khovanova három mérést ad meg az érméhez és a hibájához. A képlet ugyanezt mondja: 27 hármas alapú logaritmusa 3.",
+            "why": "Az összes mérés átvizsgálását ellenőrzi az ismert rejtvényen."
+          },
+          "thirteen": {
+            "title": "Tizenhárom eggyel több",
+            "setting": "13 érme, négy négy ellen.",
+            "reads": "A Wikipédia táblázatának képlete: 29 hármas alapú logaritmusa alig több 3-nál, felkerekítve 4. Azt is megengedi, hogy egyik érme se legyen hamis. Pontosan egy hamisra ugyanez a szócikk azt írja: tizenháromnál három mérés nem mindig árulja el, hogy túl könnyű vagy túl nehéz-e.",
+            "why": "Azt ellenőrzi, hogy az oldal nemcsak eseteket számol: 26 eset elférne 27 válaszsorozatban."
+          },
+          "reference": {
+            "title": "Egy jó érme segít",
+            "setting": "13 érme és még egy jó.",
+            "reads": "Wikipédia: egy valódi érmével összehasonlításul tizenhárom gyanús is lehet, három méréssel.",
+            "why": "Olyan méréseket ellenőriz, amelyeknél egy jó érme egészíti ki a rövidebb oldalt."
+          },
+          "eights": {
+            "title": "Négy négy ellen",
+            "setting": "12 érme, az első mérés négy-négy érmével.",
+            "reads": "David MacKay: az első mérésnek a 24 esetet három nyolcas csoportra kell osztania.",
+            "why": "Azt ellenőrzi, mit hagy egy válasz a bal, a jobb oldali és a kimaradt érméknél."
+          },
+          "half": {
+            "title": "Hat hat ellen",
+            "setting": "12 érme, mind a mérlegen.",
+            "reads": "MacKay: ez a mérés az eseteknek csak a felét zárja ki.",
+            "why": "A kézenfekvő kezdést ellenőrzi, amely túl keveset árul el."
+          },
+          "second": {
+            "title": "A második mérés",
+            "setting": "12 érme; négy négy ellen után a bal süllyedt, és a legjobb második mérés van felrakva.",
+            "reads": "MacKay a nyolc esetet 3, 3 és 2 részre osztja. Ebből 1,56 bit következik.",
+            "why": "Azt ellenőrzi, hogy a gomb megtalálja a legjobb mérést, amikor az érmék már csak túl könnyűek vagy csak túl nehezek lehetnek.",
+            "step": "Két válasznál 8-ból 3 eset marad, egynél 8-ból 2. Mindegyik a részaránya szorozva a reciproka logaritmusával: kétszer 0,5306 és egyszer 0,5 együtt 1,5613."
+          }
+        }
+      }
+    }
+  }
+}

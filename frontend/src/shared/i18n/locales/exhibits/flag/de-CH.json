@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flag": {
+      "at": {
+        "hold": "Halten Sie ein Blatt Papier an seiner Kante vor einen Ventilator, senkrecht wie eine Fahne am Mast. In schwachem Wind steht es fast still. Drehen Sie auf, beginnt es auf einmal zu schlagen.",
+        "you": "Hier ist die Fahne ein Blatt Papier von 16 cm Länge, von oben gesehen. Eine Beule ist schon darin, so flach, dass man sie kaum sieht. Stellen Sie den Wind ein und schauen Sie, was aus ihr wird."
+      },
+      "view_scene": "Die Fahne von oben: links der Mast, der Wind weht nach rechts, Wellen laufen über das Blatt nach hinten, und die Luft weicht ihnen aus",
+      "view_threshold": "Der Wind, ab dem Beulen wachsen, je nach Länge der Fahne, mit einem Punkt für die eingestellte Fahne",
+      "view_push": "Wie stark Luft und Trägheit eine Beule hinausstossen, je nachdem, wie schnell sie läuft, bei 3 und bei 5 m/s Wind, verglichen mit der Steifigkeit",
+      "scene": {
+        "wind": "Wind {{wind}} m/s",
+        "pole": "Mast"
+      },
+      "chart": {
+        "limit": "Grenze",
+        "grows": "hier wachsen Beulen",
+        "axis_length": "Länge der Fahne in cm",
+        "threshold_caption": "Der Grenzwind je nach Länge für das eingestellte Blatt. Der Punkt ist Ihre Fahne: Liegt er in der getönten Fläche, wächst die Beule.",
+        "wind": "{{wind}} m/s Wind",
+        "stiffness": "Steifigkeit",
+        "axis_push": "Tempo der Beule in % des Winds",
+        "push_caption": "Der Stoss nach aussen für ein 16 cm langes Papier, gemessen am Zug der Steifigkeit (gestrichelt: 1). Die Punkte zeigen das günstigste Tempo."
+      },
+      "play": {
+        "title": "Wind auf das Blatt",
+        "hint": "Beginnen Sie mit wenig Wind und erhöhen Sie ihn langsam. Machen Sie danach das Blatt bei gleichem Wind länger oder schwerer.",
+        "caption": "{{times}}-mal verlangsamt. Bei 12 % der Länge hält die Zeichnung die Beule fest; im Modell wüchse sie weiter. Die hellen Linien zeigen, wie die Luft ausweicht.",
+        "wind": "Wind",
+        "wind_hint": "5 m/s sind 18 km/h.",
+        "length": "Länge der Fahne",
+        "length_hint": "Vom Mast bis zum freien Ende. Auf die Fahne passt im Modell genau eine Welle.",
+        "mass": "Masse des Blatts",
+        "mass_hint": "Je Quadratmeter, bei gleicher Steifigkeit, als klebten schmale Metallstreifen auf dem Blatt. Kopierpapier hat meist 80 g.",
+        "sheet": "Material",
+        "paper": "Papier",
+        "film": "Folie, 0.16 mm",
+        "thick": "Folie, 0.28 mm",
+        "cotton": "Baumwolle",
+        "threshold": "Grenzwind",
+        "least": "Kleinster Stoss",
+        "least_note": "Steifigkeit = 1; über 1 wächst die Beule",
+        "wave": "Tempo der Beule",
+        "beat": "Beulen pro Sekunde",
+        "double": "Verdoppelt sich in",
+        "status": {
+          "calm": "Kein Wind: Die Beule bleibt, wo sie ist, und wird nicht grösser.",
+          "still": "Unter der Grenze: Die Beule läuft nach hinten und wird nicht grösser. Die Fahne liegt ruhig.",
+          "grows": "Über der Grenze: Jede Beule wächst. Die Fahne flattert."
+        },
+        "cloth": "Gerechnet ist ein glatt gespanntes Tuch. Ein wirkliches hängt bei schwachem Wind an seinem Gewicht herab."
+      },
+      "model": {
+        "push_intro": "Eine kleine Beule steht im Wind. Über ihr strömt die Luft schneller, und der Druck sinkt; auf der hohlen Seite ist es umgekehrt. So drückt die Luft die Beule weiter hinaus, und die Steifigkeit des Blatts zieht sie zurück.",
+        "run_intro": "Die Beule kann ausweichen, indem sie mit dem Wind läuft: Dann strömt weniger Luft an ihr vorbei. Doch wie ein Wagen auf einer Kuppe drängt nun auch das bewegte Blatt nach aussen. Eine Beule, die unverändert läuft, hält die beiden Stösse und den Zug im Gleichgewicht:",
+        "balance": "Druck der Luft und Trägheit des Blatts stossen hinaus, die Steifigkeit zieht zurück.",
+        "threshold_intro": "In schwachem Wind geht das bei zwei Geschwindigkeiten V auf. In starkem bei keiner mehr: Selbst beim günstigsten Tempo ist der Stoss grösser als der Zug, und die Beule wächst. Die Grenze liegt bei diesem Wind:",
+        "threshold": "Je steifer das Blatt und je kürzer die Welle, desto mehr Wind braucht es. Mehr Masse und dichtere Luft senken die Grenze.",
+        "numbers": "In diesem Modell flattert Papier von 16 cm Länge ab 3.9 m/s, von 10 cm ab 7.2 m/s, ein A4-Blatt der Länge nach ab 1.8 m/s. Bei 5 m/s läuft die Beule auf den 16 cm mit 2.2 m/s nach hinten, und das Blatt schlägt 13.5-mal pro Sekunde hin und her, bei doppeltem Wind doppelt so schnell.",
+        "real": "Wirkliche Blätter halten sich nur ungefähr daran. Im Windkanal der EPFL in Lausanne begann ein solches Papier von 16 cm Länge erst bei 6.7 m/s zu flattern. Eine Folie von 8.6 cm Länge flatterte in Marseille dagegen schon bei 5.5 m/s, wo das Modell 9.8 m/s verlangt. Es sagt, warum es eine Grenze gibt und wovon sie abhängt, aber nicht genau, wo sie liegt."
+      },
+      "computed": {
+        "equation_intro": "Das Modell stammt von Shelley, Vandenberghe und Zhang (2005): ein endloses Blatt, auf beiden Seiten der gleiche Wind, Luft ohne Reibung. Für eine flache Welle gilt:",
+        "equation": "Hat diese Gleichung für ω keine reelle Lösung mehr, wächst die Welle, statt nur zu laufen.",
+        "length": "Die Länge der Fahne kommt nur dadurch hinein, dass genau eine Welle auf sie passt. Das ist eine Annahme; am flatternden Papier in Lausanne waren die Wellen länger als das Blatt.",
+        "values": "Die Steifigkeiten sind gemessen: Papier in Lausanne, die Folien in Marseille, die Baumwolle, schräg zu den Fäden, in Kaunas. Die Luft wiegt 1.2 kg/m³. Selbst gewählt haben wir die erste Beule, 1 % der Länge hoch, und die Höhe, bei der die Zeichnung sie festhält. Dass die Welle am Mast klein ist und nach hinten höher wird, ist gezeichnet, nicht gerechnet.",
+        "left_out": "Nicht im Modell sind die beiden Enden und die Höhe der Fahne, die Wirbel hinter ihr, die Reibung, die sie straff zieht, ihr Gewicht und das, was das Wachsen beendet. Unter der Grenze schwillt die Beule im Modell endlos an und ab; eine wirkliche kommt zur Ruhe. Und im Windkanal flattert eine Fahne weiter, wenn der Wind wieder etwas unter die Grenze sinkt, bei der sie begonnen hat."
+      },
+      "sweet": {
+        "answer": "Weil der Wind jede kleine Beule weiter hinausdrückt. Solange die Steifigkeit stärker ist, bleibt die Fahne ruhig. Ab einer bestimmten Windstärke ist der Stoss bei jedem Tempo der Beule grösser als der Zug, und sie wächst.",
+        "chart": "Bei 3 m/s gibt es ein Tempo, bei dem der Stoss nur 0.59 der Steifigkeit beträgt: Die Beule läuft und bleibt klein. Bei 5 m/s sind es selbst im günstigsten Fall 1.65.",
+        "heavy": "Überraschend ist die Masse. Im Modell flattert ein doppelt so schweres Blatt gleicher Steifigkeit nicht später, sondern früher: ab 3.4 statt 3.9 m/s. Ein Blatt ganz ohne Masse würde darin nie flattern: Seine Beulen liefen mit dem Wind davon, und dann stösst nichts mehr.",
+        "cloth": "Und ein Fahnentuch? Die Baumwolle hier ist rund 35-mal weniger steif als das Papier. Läge sie glatt im Wind, würde sie im Modell mit 16 cm Länge schon ab 0.6 m/s flattern. Dass eine Fahne in schwachem Wind ruhig ist, liegt an ihrem Gewicht, das hier fehlt: Sie hängt herab, bis der Wind sie hebt.",
+        "pole": "Oft heisst es, die Wirbel hinter dem Mast schüttelten die Fahne. Nötig sind sie nicht: Versuche in Luft und in einem strömenden Seifenfilm zeigten, dass sie auch ohne solche Wirbel flattert.",
+        "bridge": "Auch eine Brücke kann der Wind so aufschaukeln:",
+        "hose": "Und so schlägt ein Schlauch, durch den Wasser strömt:"
+      },
+      "symbols": {
+        "rho": "Dichte der Luft",
+        "k": "Wellenzahl: 2π durch die Länge einer Welle",
+        "U": "Wind",
+        "V": "Tempo der Beule",
+        "m": "Masse des Blatts je Fläche",
+        "B": "Biegesteifigkeit des Blatts",
+        "L": "Länge der Fahne",
+        "Uc": "Grenzwind, ab dem Beulen wachsen",
+        "omega": "Kreisfrequenz der Welle, 2π mal die Schläge pro Sekunde"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "flag_rho": "Dichte der Luft",
+        "flag_k": "Wellenzahl: 2π durch die Länge einer Welle",
+        "flag_U": "Wind",
+        "flag_V": "Tempo der Beule",
+        "flag_m": "Masse des Blatts je Fläche",
+        "flag_B": "Biegesteifigkeit des Blatts",
+        "flag_L": "Länge der Fahne",
+        "flag_Uc": "Grenzwind, ab dem Beulen wachsen",
+        "flag_omega": "Kreisfrequenz der Welle, 2π mal die Schläge pro Sekunde",
+        "flag_Us": "gemessener Grenzwind ohne Einheit, 10.9",
+        "flag_ws": "gemessene Kreisfrequenz ohne Einheit, 2.5",
+        "flag_f": "Schläge pro Sekunde",
+        "flag_eta": "Höhe der Beule",
+        "flag_t": "Zeit"
+      },
+      "cases": {
+        "flag": {
+          "threshold": {
+            "title": "Der Grenzwind für 16 cm Papier: 3.9 m/s",
+            "setting": "Papier, 80 g/m², 16 cm lang.",
+            "reads": "Shelley und seine Mitautoren geben die Formel ohne Einheiten an, Raynaud und Mulleners die gemessene Steifigkeit des Papiers.",
+            "why": "Prüft die Grenze, um die es auf dieser Seite geht."
+          },
+          "film": {
+            "title": "Eine Folie im Windkanal: 2.8 m/s",
+            "setting": "Folie, 0.16 mm dick, 140 g/m², 22.6 cm lang.",
+            "reads": "Eloy und seine Mitautoren massen für diese Folie den Grenzwind 10.9, gerechnet in Einheiten aus Länge, Masse und Steifigkeit.",
+            "why": "Vergleicht das Modell mit einer Messung. Die Folie hat Enden, das Modell nicht, darum sind 10 % Abweichung erlaubt. So gut trifft es nicht jedes Blatt: Beim Papier liegt es weit darunter."
+          },
+          "film_beat": {
+            "title": "Wie schnell die Folie schlägt: 4.9 Hz",
+            "setting": "Folie, 0.16 mm dick, 140 g/m², 22.6 cm lang, 2.8 m/s Wind.",
+            "reads": "Eloy und seine Mitautoren massen an der Grenze die Kreisfrequenz 2.5, in Einheiten von Wind durch Länge.",
+            "why": "Prüft das Tempo der Beulen an der Grenze, mit 10 % erlaubter Abweichung."
+          },
+          "paper_beat": {
+            "title": "Wie schnell das Papier schlägt: 24.8 Hz",
+            "setting": "Papier, 80 g/m², 16 cm lang, 7.5 m/s Wind.",
+            "reads": "Raynaud und Mulleners massen, dass Frequenz mal Länge durch Wind immer etwa 0.53 ergibt.",
+            "why": "Prüft das volle Schlagen: Im Windkanal liegen 7.5 m/s knapp über der gemessenen Grenze, im Modell weit darüber. Das Modell kennt nur die erste kleine Beule und ist 18 % zu langsam; erlaubt sind 20 %."
+          },
+          "least": {
+            "title": "Der kleinste Stoss bei 3 m/s: 0.59",
+            "setting": "Papier, 80 g/m², 16 cm lang, 3 m/s Wind.",
+            "reads": "Shelley und seine Mitautoren geben die Gleichung der Wellen an, aus der die beiden Stösse folgen.",
+            "why": "Prüft, warum es unter der Grenze ruhig bleibt.",
+            "step": "Mit ω = kV wird aus der Wellengleichung das Gleichgewicht von Stoss und Zug. Wir suchen das Tempo V mit dem kleinsten Stoss, ohne die Formel für die Grenze zu benutzen, und teilen durch den Zug. Heraus kommt das Quadrat von Wind durch Grenzwind."
+          },
+          "grown": {
+            "title": "Eine Beule nach 30 ms: 3.2 % der Länge",
+            "setting": "Papier, 80 g/m², 16 cm lang, 5 m/s Wind; die Beule beginnt mit 1 % der Länge.",
+            "reads": "Shelley und seine Mitautoren geben die Gleichung der Wellen an.",
+            "why": "Prüft, wie schnell die Beule über der Grenze wächst.",
+            "step": "Aus der Wellengleichung wird eine Gleichung für die Höhe der Beule in der Zeit. Wir rechnen sie in 2000 kleinen Schritten durch und vergleichen mit der Formel der Seite."
+          }
+        }
+      }
+    }
+  }
+}

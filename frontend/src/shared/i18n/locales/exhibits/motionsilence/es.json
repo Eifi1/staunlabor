@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "motionsilence": {
+      "at": {
+        "ring": "Alrededor de una cruz hay un anillo de puntos. Cada uno cambia de color sin parar, cada cual por su cuenta. Quien mira la cruz ve bien el cambio mientras el anillo está quieto.",
+        "do": "Haga girar el anillo y mantenga la mirada en la cruz. Los puntos siguen cambiando como antes y, sin embargo, parecen conservar su color. Más abajo mide cuánto frena el giro el cambio para usted.",
+        "private": "Su resultado se queda en esta página: no se guarda ni se envía nada. Todo puede detenerse en cualquier momento."
+      },
+      "view": "Una cruz y a su alrededor un anillo de puntos que cambian sin parar",
+      "play": {
+        "title": "El anillo que oculta su cambio",
+        "hint": "Mire solo la cruz. Lo mejor es sentarse a unas 4,4 veces el ancho del anillo: así estaba en la medición.",
+        "turn": "Girar el anillo",
+        "halt": "Parar el anillo",
+        "look": "Qué cambia",
+        "looks": {
+          "colour": "el color",
+          "grey": "el brillo"
+        },
+        "caption": "Los puntos cambian siempre al mismo ritmo, gire o no el anillo.",
+        "speed": "Giro",
+        "speed_hint": "360°/s serían una vuelta entera por segundo. El control llega hasta donde se midió.",
+        "period": "Tiempo de un ciclo",
+        "period_hint": "Lo que tarda un punto en pasar por todos los colores, o de claro a oscuro y de vuelta.",
+        "dots": "Puntos en el anillo",
+        "dots_hint": "Se midió con 10, 12, 18 y 24 puntos.",
+        "threshold_tile": "Umbral: oculto desde",
+        "turns_tile": "Umbral en vueltas",
+        "index_tile": "Giro entre umbral",
+        "eye_tile": "Velocidad para el ojo",
+        "threshold_eye_tile": "Umbral para el ojo",
+        "replace_tile": "Siguiente punto tras",
+        "stay_tile": "Un punto cubre un lugar",
+        "stay_note": "entretanto recorre el {{share}} % de su ciclo",
+        "distance_tile": "Distancia en anchos del anillo",
+        "status": {
+          "stands": "El anillo está quieto. Cada punto recorre su ciclo una vez en {{period}} s, y se ve.",
+          "seen": "El anillo gira a {{speed}}°/s, más despacio que el umbral para puntos grises, {{threshold}}°/s: el cambio debería verse todavía.",
+          "hidden": "El anillo gira a {{speed}}°/s, más deprisa que el umbral para puntos grises, {{threshold}}°/s: los puntos cambian como antes, pero quien mira la cruz a menudo ya no lo nota."
+        }
+      },
+      "chart": {
+        "view": "El umbral del giro según el tiempo de un ciclo, encima la zona en que el cambio queda oculto y su anillo como un punto",
+        "speed": "Giro en °/s",
+        "hidden": "cambio oculto",
+        "period": "Tiempo de un ciclo en s",
+        "caption": "Cuanto más rápido cambian los puntos, más rápido debe girar el anillo para ocultarlo. Medido con puntos grises; para los colores la línea es orientativa."
+      },
+      "match": {
+        "title": "¿Cuánto lo frena para usted?",
+        "hint": "Vale el anillo de arriba. Gira tres segundos y luego está quieto otros tres. Mientras está quieto, usted decide lo rápido que cambian los puntos.",
+        "start": "Empezar a comparar",
+        "again": "Otra vez",
+        "reset": "Empezar de nuevo",
+        "view": "El anillo gira y se para por turnos",
+        "standing": "Cambio con el anillo quieto",
+        "slower": "Quieto: más lento",
+        "faster": "Quieto: más rápido",
+        "alike": "Se ve igual",
+        "status": {
+          "zero": "El anillo de arriba tiene un giro de 0. Ajuste allí un giro.",
+          "idle": "Mire la cruz y empiece a comparar.",
+          "run": "Haga más lento o más rápido el cambio del anillo quieto hasta que parezca tan rápido como al girar.",
+          "same": "Ha acertado el ritmo verdadero: a {{speed}}°/s el giro no frenó el cambio para usted.",
+          "faster": "Con el anillo quieto ha puesto el cambio {{times}} veces tan rápido como al girar. Así que a {{speed}}°/s el giro no ocultó nada. ¿Siguió mirando la cruz?",
+          "slower": "A {{speed}}°/s el cambio le pareció {{times}} veces más lento de lo que era.",
+          "end": "A {{speed}}°/s el cambio le pareció al menos {{times}} veces más lento de lo que era. La comparación no llega más lejos."
+        }
+      },
+      "symbols": {
+        "vs": "umbral: giro desde el que el cambio se considera oculto",
+        "v": "giro del anillo",
+        "dx": "ángulo de un punto al siguiente",
+        "f": "ciclos de un punto por segundo",
+        "alpha": "número ajustado para el efecto de la separación",
+        "beta": "número ajustado para la altura del umbral",
+        "a": "exponente ajustado para el ritmo del cambio",
+        "N": "número de puntos",
+        "T": "tiempo de un ciclo",
+        "k": "giro entre umbral",
+        "w": "velocidad con que un punto pasa ante el ojo",
+        "t": "tiempo que un punto cubre un lugar del anillo",
+        "d": "distancia del ojo a la imagen",
+        "B": "ancho del anillo, de centro a centro de los puntos",
+        "q": "ritmo verdadero entre ritmo ajustado",
+        "n": "paso de la comparación, de −4 a 16"
+      },
+      "model": {
+        "answer": "Porque el giro estorba la vista de cada punto: quien mira la cruz solo ve, en cada lugar del anillo, puntos que se suceden deprisa, y el cambio lento de cada uno ya no llama la atención. Desde qué giro ocurre está medido. Cómo lo hace el cerebro se discute.",
+        "measured": "Jordan Suchow y George Alvarez describieron el efecto en 2011. Lark Kwon Choi, Alan Bovik y Lawrence Cormack lo midieron en 2014 con cuatro personas, una de ellas de su propio círculo: unos puntos grises se aclaraban y oscurecían, o no, y se preguntaba si lo hacían. El umbral es el giro con el que aún acertaban tres de cada cuatro respuestas. Adivinando se acierta la mitad.",
+        "fit": "Una fórmula ajustada a los 20 umbrales medidos, no una ley de la naturaleza: cuanto más separados están los puntos y más rápido cambian, más rápido debe girar el anillo.",
+        "setting": "La separación de los puntos sale de su número; el ritmo del cambio, del tiempo de un ciclo.",
+        "numbers": "Al principio hay 24 puntos en el anillo, con un ciclo de 4 s. Su umbral es de 130°/s, algo más de un tercio de vuelta por segundo. Con 10 puntos son 183°/s. Si los 24 puntos tardan 12 s en un ciclo, bastan 97°/s.",
+        "index": "Desde 1 el cambio se considera oculto. En realidad el límite es gradual: cuanto mayor es el valor, menos veces se nota el cambio.",
+        "why": "Hay varias explicaciones. Una dice que el ojo ve cada punto demasiado poco tiempo. Otra, que los puntos se pierden entre sus vecinos. Jonathan Peirce halló en 2013 que también ocurre al revés: un cambio de color fuerte y común puede ocultar un movimiento. En el experimento de 2011 el color también saltaba hacia atrás: las personas estudiadas notaban los saltos grandes, los pequeños apenas. De ahí concluyeron los descubridores que el color en sí no se pierde y que solo se escapa que cambia.",
+        "changeblind": "Un cambio también se puede esconder sin giro, tras un breve parpadeo de la imagen:",
+        "crowding": "Cómo los vecinos se tragan una letra junto a la mirada:"
+      },
+      "computed": {
+        "degrees": "Aquí hay dos clases de grados: los que gira el anillo y los que recorre un punto ante el ojo. En la medición el anillo estaba a 6,42° de la mirada.",
+        "eye": "Así sale del giro la velocidad para el ojo. 130°/s se convierten en 14,6°/s; la fuente da como ejemplo medido 14,57°/s.",
+        "seat": "A esta distancia debe estar el ojo para que el anillo quede a 6,42° de la cruz. Si en su pantalla mide 10 cm de ancho, son 44 cm.",
+        "match": "Cada paso de la comparación hace el cambio del anillo quieto un cuarto de duplicación más lento, un 19 % más o menos. Va del doble de rápido a 16 veces más lento.",
+        "factor": "Esta comparación la hicieron también las personas estudiadas en 2011. Cuanto más rápido giraba el anillo, más lento les parecía el cambio. En ninguna de las fuentes leídas hallamos una fórmula, y por eso la página no predice su resultado.",
+        "left_out": "Queda fuera lo lejos que está el anillo de la mirada. Más afuera basta un giro más lento: en 2016 el umbral con 15 puntos bajó de 240°/s a 4° de distancia a 98°/s a 13°, aunque allí giraban cuatro anillos a la vez. Así que el umbral y la línea solo valen para 6,42°. Además, las personas son distintas, y cuatro son pocas.",
+        "others": "En 2013 otro laboratorio usó tres anillos, en el del medio los puntos cambiaban de tamaño, y halló un umbral de unas 0,2 vueltas por segundo, es decir, 72°/s. El montaje cuenta; los números de esta página valen para su único anillo."
+      },
+      "sweet": {
+        "trick": "Piense en un lugar fijo del anillo. Si está quieto, allí hay siempre el mismo punto, y su cambio lento es todo lo que ocurre. Si gira a 180°/s, pasa un punto nuevo doce veces por segundo, cada uno de otro color. Cada uno cubre el lugar solo 46 ms y avanza entretanto un 1,1 % de su ciclo. Ese paso diminuto queda junto a los grandes saltos de punto a punto.",
+        "view": "Dos franjas de tres segundos: arriba un color que cambia despacio, abajo muchos trozos cortos de colores distintos",
+        "stands": "Anillo quieto: un punto que cambia despacio",
+        "turns": "Anillo en giro: un punto tras otro",
+        "time": "Tiempo en s",
+        "caption": "Lo que llega a ver un lugar fijo del anillo en tres segundos, con los valores iniciales de la página. El gris es el fondo entre los puntos.",
+        "stay": "El ancho de un punto, como ángulo en el anillo, entre el giro. En el experimento un punto medía 0,92° de ancho.",
+        "follow": "Esto es geometría y todavía no explica la vista; los propios descubridores consideraron después que la mirada breve por sí sola no basta. Pero hay una prueba que encaja: siga un punto con los ojos alrededor de la cruz. Entonces está siempre en el mismo lugar del ojo, como en la franja de arriba, y se lo ve cambiar de nuevo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "motionsilence": {
+          "example": {
+            "title": "14,57°/s, el ejemplo de la fuente",
+            "setting": "Los valores iniciales de la página: 24 puntos, un ciclo en 4 s.",
+            "reads": "El umbral, convertido en velocidad para el ojo.",
+            "why": "Comprueba la fórmula ajustada con un valor medido que da la fuente. No dice en qué grados calcula su fórmula; solo con los grados del giro sale este valor."
+          },
+          "fifteen": {
+            "title": "Quince puntos, dos años después",
+            "setting": "Los valores iniciales con 15 puntos.",
+            "reads": "El umbral del giro.",
+            "why": "Compara la fórmula de 2014 con un experimento de 2016 con 15 personas. Allí giraban cuatro anillos a la vez, de los que cambiaba como mucho uno, y el comparado estaba a 7° de la mirada en vez de 6,42°. Que encaje tan bien es también suerte."
+          },
+          "seat": {
+            "title": "¿A qué distancia sentarse?",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "La distancia del ojo dividida entre el ancho del anillo.",
+            "why": "Comprueba la distancia recomendada con la pantalla y el asiento de la medición: unos 57 cm ante un anillo de dos veces 242 píxeles."
+          },
+          "index": {
+            "title": "1,38 veces el umbral",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "El giro dividido entre el umbral.",
+            "why": "Comprueba el número en el que cambia el mensaje de la página.",
+            "step": "La fuente divide la velocidad entre el umbral y da una fórmula para este. Se ponen 24 puntos, un cuarto de ciclo por segundo y 180°/s."
+          },
+          "next_dot": {
+            "title": "Un punto nuevo cada 83 ms",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "El tiempo hasta que el siguiente punto ocupa el lugar del anterior.",
+            "why": "Comprueba el dibujo de las dos franjas: así de seguidos pasan los puntos.",
+            "step": "La fuente divide la separación de los puntos entre la velocidad. 24 puntos están a 15° unos de otros, y 15° entre 180°/s son un doceavo de segundo."
+          },
+          "quicker": {
+            "title": "Seis veces más rápido, 1,63 veces el umbral",
+            "setting": "Los valores iniciales con un ciclo en 2 s, comparados con uno en 12 s.",
+            "reads": "Un umbral dividido entre el otro.",
+            "why": "Comprueba cómo baja la línea del gráfico: un cambio mucho más rápido solo pide un poco más de giro.",
+            "step": "En la fórmula el ritmo del cambio lleva el exponente 0,2725. Todo lo demás se cancela y queda 6 elevado a 0,2725."
+          }
+        }
+      },
+      "symbols": {
+        "motionsilence_vs": "umbral: giro desde el que el cambio se considera oculto",
+        "motionsilence_dx": "ángulo de un punto al siguiente",
+        "motionsilence_v": "giro del anillo",
+        "motionsilence_N": "número de puntos",
+        "motionsilence_T": "tiempo de un ciclo",
+        "motionsilence_k": "giro entre umbral",
+        "motionsilence_d": "distancia del ojo a la imagen",
+        "motionsilence_B": "ancho del anillo, de centro a centro de los puntos",
+        "motionsilence_f": "ciclos de un punto por segundo",
+        "motionsilence_ws": "umbral como velocidad para el ojo",
+        "motionsilence_abc": "los tres números ajustados −1,4622, 6,9720 y 0,2725",
+        "motionsilence_dt": "tiempo hasta que el siguiente punto está en el mismo lugar"
+      }
+    }
+  }
+}

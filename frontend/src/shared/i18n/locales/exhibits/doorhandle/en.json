@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "doorhandle": {
+      "at": {
+        "door": "A dry winter’s day, a few steps over the carpet, your hand goes to the door handle, and there is a crack. Sometimes you can even see the spark.",
+        "page": "Here someone walks over a carpet to the door. With every step a little charge stays on the body. Below, you see finger and handle enlarged, and the voltage after each step.",
+        "model": "It is a calculated model. How much charge a step really brings depends on sole, floor and air. We chose our values for it."
+      },
+      "view_scene": "Someone walks over a carpet to a door and reaches for the handle",
+      "view_spark": "Fingertip and door handle, much enlarged, with the distance between them",
+      "view_voltage": "The body’s voltage after each step",
+      "view_current": "The current of the shock during one microsecond",
+      "view_ladder": "Four charges compared: what can be felt, this shock, electric fence, fibrillation",
+      "scene": {
+        "step": "step {{n}} of {{of}}",
+        "carpet": "Carpet",
+        "finger": "Fingertip",
+        "handle": "Door handle",
+        "caption": "The dots on the body are charges, those on the carpet the opposite charges. Which of the two turns positive depends on the materials. The body’s voltage stands at the top left.",
+        "spark_caption": "The finger comes nearer until the air between gives way. Here the spark stands for a quarter of a second; in reality it is a million times shorter."
+      },
+      "chart": {
+        "voltage": "Body’s voltage, in kilovolts",
+        "steps": "Steps",
+        "current": "Current through the finger, in amperes",
+        "ns": "Nanoseconds",
+        "body": "the body’s voltage",
+        "felt": "from here a shock is felt",
+        "caption": "The dashed line is the door, the thin curve shows how it would go on without it. With conductive soles the curve stays on the ground."
+      },
+      "ladder": {
+        "felt": "Least charge felt",
+        "shock": "This shock",
+        "fence": "Electric fence, one pulse",
+        "line": "From here fibrillation, in a model"
+      },
+      "play": {
+        "title": "To the door, please",
+        "hint": "Let the person walk. Then pull the resistance of the soles down: from where on is nothing felt any more?",
+        "steps": "Steps to the door",
+        "steps_hint": "A step takes half a second here.",
+        "step_charge": "Charge per step",
+        "step_charge_hint": "Depends on sole and floor. The value is our choice, not measured.",
+        "leak": "Resistance of soles and floor",
+        "leak_hint": "At the far left, at 0.1 GΩ, lies the upper limit for ESD shoes, as worn for work with electronics. Dry air and dry carpet belong to the right.",
+        "body": "Body’s capacitance",
+        "body_hint": "How much charge the body takes up per volt. Testers of electronics reckon with 100 pF, other estimates go to 300 pF and more.",
+        "voltage": "Voltage at the door",
+        "charge": "Charge on the body",
+        "energy": "Energy of the shock",
+        "gap": "Length of the spark",
+        "no_gap": "not computed below 0.67 kV",
+        "peak": "Current at the start",
+        "tau": "Decay time of the shock",
+        "leaks": "Decay time standing still",
+        "status": {
+          "steps": "Steps to the door: {{steps}}.",
+          "spark": "The body arrives with {{volts}}, the spark jumps at a distance of {{gap}} mm.",
+          "no_spark": "The body arrives with only {{volts}}, too little for a spark we could compute.",
+          "under": "That is below the least charge test subjects felt on average.",
+          "maybe": "Whether it is felt depends on how and where it hits.",
+          "felt": "That is felt.",
+          "painful": "That is clearly felt. It is at least 3.5 times the threshold; from there on test subjects on average called a shock on the finger painful."
+        }
+      },
+      "model": {
+        "charging": "Where the sole parts from the carpet, charges stay behind separated: some on the shoe, the others on the carpet. This is the triboelectric effect; touching and parting is enough, no rubbing is needed. If the sole conducts badly, the charge gathers on the body. At the handle it finds a way out.",
+        "intro": "In the model the body is a capacitor, a store of charge, and soles and floor are a resistance through which it slowly drains.",
+        "voltage": "The voltage rises quickly at first, then more slowly, since the drain grows with it. After 15 steps it is 10.0 kV; walking on for ever, the formula would reach 32 kV.",
+        "stored": "Ten thousand volts are a lot, but the store is small: only 1.00 µC, a millionth of a coulomb, and 5.0 mJ. That could lift one gram by half a metre.",
+        "current": "When the spark jumps, the body discharges through the finger. Testers of electronics take 1500 Ω for it. The current then starts at 6.7 A and falls to 37% every 150 ns.",
+        "felt": "What of it is felt? With jolts this short only the charge counts for the nerves. Reilly and Larkin (1984) found 0.09 to 0.26 µC as the least charge felt on average, depending on the procedure; people differ greatly in this. On the finger, 3.5 times as much was called painful.",
+        "real": "Real shocks are messier. Viheriäkoski and others (2025) measured over 130 of them on eleven people: the resistance varied greatly and was on average well above the testers’, and often there were several discharges in a row. At 2000 V most felt something, at 8000 V five of the eleven found it uncomfortable.",
+        "left_out": "Not computed are the lifted foot, charge that escapes into the air, the skin, and the first nanosecond, in which the hand discharges before the body."
+      },
+      "computed": {
+        "closed": "For voltage and current there are closed formulas; every position of the sliders is worked out anew. Only the length of the spark comes from a measurement.",
+        "gap": "In 1889 Friedrich Paschen measured at which voltage a spark jumps between two balls. Between his measured points we draw straight lines. In this way 10.0 kV are enough for 2.5 mm of air.",
+        "hand": "A finger is not a ball, and the spark sets in with a delay. A quick hand therefore comes nearer, and its spark is shorter than here.",
+        "chosen": "The charge per step, the half second and the 200 GΩ are chosen so that an ordinary charging comes out. Wikipedia names 1 to 10 kV as common for the body. That 10 kV stand here therefore proves nothing."
+      },
+      "sweet": {
+        "answer": "Because you gathered charge on the way, and only at the handle can it get out. Carpet and sole separate charge at every step, and dry soles hold on to it. Close to the metal the air can no longer bear the voltage, and everything flows at once through one point on the finger.",
+        "little": "And the ten thousand volts? They say how hard the charge pushes, not how much of it there is. In the model 6.7 A flow at first, nearly as much as at the electric fence. After a microsecond 0.13% of that is left.",
+        "compare": "For the heart, too, the charge counts with short jolts, and there is little of it: a pulse of the electric fence on its page here carries about 750 times as much. In the model of Panescu and others (2015), ventricular fibrillation at one microsecond sets in from 1 mC, about 1000 times as much.",
+        "firm": "The trick lies in the grip: Reilly and Larkin write that a carpet spark is less bothersome with a firm touch than with a tentative one. The pressure masks the sting. With the strongest tap it took about twice the voltage of the lightest one until someone felt anything.",
+        "not_all": "The spark is not harmless for everything. According to Wikipedia, some electronic devices are damaged at about 100 V, and 0.2 to 2 mJ are enough to ignite hydrocarbon vapours. That is why people who work with such things wear shoes that conduct. With ESD shoes of at most 0.1 GΩ one arrives, in the model, with 16 V.",
+        "fence": "Many volts and more charge:",
+        "balloon": "What else charge from rubbing can do:",
+        "spark": "When the air gives way:"
+      },
+      "trick": {
+        "current": "The shock from the start: 10.0 kV, 100 pF, 1500 Ω. The coloured area is the charge. The whole width is one microsecond.",
+        "ladder": "The scale goes in powers of ten, from 0.01 to 10,000 µC. The lowest mark comes from a model and does not part harmless from deadly."
+      },
+      "symbols": {
+        "U": "the body’s voltage",
+        "q": "charge that a step brings",
+        "T": "time a step takes, 0.5 s",
+        "R": "resistance of soles and floor",
+        "C": "the body’s capacitance",
+        "Q": "charge on the body",
+        "E": "stored energy",
+        "I": "current through the finger",
+        "RK": "resistance during the shock, 1500 Ω",
+        "tau": "time until the current has fallen to 37%",
+        "d": "length of the spark",
+        "d12": "distances of the two measured points beside it",
+        "U12": "voltages of these two points",
+        "t_walk": "time since the first step",
+        "t_shock": "time since the spark"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "doorhandle_Q": "charge on the body",
+        "doorhandle_C": "the body’s capacitance",
+        "doorhandle_U": "the body’s voltage",
+        "doorhandle_E": "stored energy",
+        "doorhandle_d": "length of the spark",
+        "doorhandle_d12": "distances of the two measured points beside it",
+        "doorhandle_U12": "voltages of these two points",
+        "doorhandle_RK": "resistance during the shock, 1500 Ω",
+        "doorhandle_I": "current through the finger",
+        "doorhandle_tau": "time until the current has fallen to 37%",
+        "doorhandle_q": "charge that a step brings",
+        "doorhandle_T": "time a step takes, 0.5 s",
+        "doorhandle_R": "resistance of soles and floor",
+        "doorhandle_t": "time since the spark",
+        "doorhandle_I0": "current at the start"
+      },
+      "cases": {
+        "doorhandle": {
+          "felt": {
+            "title": "2000 V on 100 pF: 0.2 µC, already felt",
+            "setting": "A body of 100 pF at 2000 V. The walk is as at the start.",
+            "reads": "Charge is capacitance times voltage.",
+            "why": "Joins two experiments. At 2000 V most of eleven people felt something (2025). Reckoned with the testers’ 100 pF that is 0.2 µC; the source does not give the charge itself. The value falls into the range of 0.09 to 0.26 µC that Reilly and Larkin found in 1984. It is compared with the middle, the whole range is allowed."
+          },
+          "energy": {
+            "title": "60 mJ in the extreme case",
+            "setting": "A body of 300 pF at 20,000 V, more than the sliders allow. The walk is as at the start.",
+            "reads": "Half the capacitance times the square of the voltage.",
+            "why": "Checks the energy against an estimate in Wikipedia for the human body."
+          },
+          "gap": {
+            "title": "About a millimetre at 5 kV",
+            "setting": "A spark at 5000 V. The walk is as at the start.",
+            "reads": "The straight line between the two nearest measured points.",
+            "why": "Checks Paschen’s balls against a spark as it jumps from a hand holding metal: 0.85 mm. The page gets 0.99 mm. That a moving hand comes nearer is to be expected; 20% are allowed."
+          },
+          "peak": {
+            "title": "At 2000 V, 1.33 A flow",
+            "setting": "The testers’ circuit: 100 pF, 1500 Ω, 2000 V. The walk is as at the start.",
+            "reads": "Voltage divided by resistance.",
+            "why": "Checks the current in the first instant, before the body has noticeably discharged.",
+            "step": "At the start the whole voltage lies across the resistance: 2000 V/1500 Ω = 1.333 A."
+          },
+          "gone": {
+            "title": "After a microsecond nearly all is over",
+            "setting": "The walk from the start, 1000 ns after the spark.",
+            "reads": "In equal times the current falls to equal shares.",
+            "why": "Checks how short the shock is: 0.127% of the current is left.",
+            "step": "1500 Ω times 100 pF are 150 ns. 1000 ns are 6.67 of these, and e^(−6.67) is 0.00127."
+          },
+          "shoes": {
+            "title": "With ESD shoes only 16 V",
+            "setting": "The walk from the start, but with 0.1 GΩ to the ground: the highest value for ESD shoes.",
+            "reads": "The current of the steps times the resistance.",
+            "why": "Checks where the voltage settles when the charge can drain away.",
+            "step": "0.08 µC in 0.5 s are 0.16 µA. Driven through 100 MΩ that makes 16 V. The time to settle, 0.01 s, is negligible against the walk."
+          }
+        }
+      }
+    }
+  }
+}

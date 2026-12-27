@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "coastline": {
+      "view_walk": "On the left the coast and the dividers’ strides round it, on the right the measured length for each stride, both axes logarithmic",
+      "view_trick": "One side of the snowflake three times, measured with one stride, with 4 and with 16 strides",
+      "scene": {
+        "length": "Measured length in km",
+        "stride": "Stride in km"
+      },
+      "trick": {
+        "sum": "{{n}} × {{km}} = {{total}} km",
+        "caption": "The same side three times. Each stride is a third as long as the one to its left, but it takes four times as many."
+      },
+      "at": {
+        "map": "A map of Great Britain and a pair of dividers with two points. You set them to a fixed width, place them on the coast and let them walk round it, point over point. Count the strides, times the width: that is how long the coast is.",
+        "try": "Then you set the dividers closer and walk again. Does the same come out?"
+      },
+      "play": {
+        "title": "Round the island with dividers",
+        "hint": "Set the dividers closer and closer, and watch the length. Then do the same with the circle.",
+        "caption": "The dividers’ strides are in colour. On the right each dot stands for a whole walk round, the ring for yours. The dashed line is the straight line through all the dots.",
+        "walk": "Start the walk",
+        "halve": "Half the stride",
+        "shape": "What is measured",
+        "shapes": {
+          "britain": "Great Britain",
+          "west": "West coast only",
+          "snowflake": "Snowflake",
+          "circle": "Circle"
+        },
+        "ruler": "Stride",
+        "ruler_hint": "How far apart the two points of the dividers stand.",
+        "start": "Starting point",
+        "start_hint": "Where the walk begins, in per cent of the points round the coast. At 0% it is Land’s End in the far south-west. The west coast always begins there.",
+        "length_tile": "Measured length",
+        "steps_tile": "Whole strides",
+        "rest_tile": "Rest at the end",
+        "dimension_tile": "Dimension D",
+        "halving_tile": "More length at half the stride",
+        "status": {
+          "coasts": {
+            "britain": "Great Britain",
+            "west": "The west coast",
+            "snowflake": "The snowflake",
+            "circle": "The circle"
+          },
+          "walking": "{{coast}}: the dividers are on their way.",
+          "done": "{{coast}}: {{steps}} strides of {{ruler}} km and a rest of {{rest}} km make {{length}} km.",
+          "whole": "{{coast}}: {{steps}} strides of {{ruler}} km make {{length}} km."
+        }
+      },
+      "model": {
+        "walk": "One point of the dividers stands on the coast. The other comes down on the first place further on that is exactly one stride away. Whatever lies between, every bay and every headland, is skipped.",
+        "sum": "The number of strides times the stride, plus the rest at the end that is too short for a whole one.",
+        "numbers": "From Land’s End, a stride of 100 km takes 30 strides and leaves a rest of 95 km, 3095 km together. At 50 km it is 3459 km, at 10 km already 5310 km.",
+        "richardson": "Lewis Fry Richardson measured various coasts and borders in this way and found the same simple formula each time. It was published only in 1961, eight years after his death.",
+        "law": "The length depends on the stride. The larger D, the more it grows as the stride gets shorter. At D = 1 it stays the same.",
+        "meaning": "For our map D = 1.26: each halving of the stride brings about 20% more coast. In 1967 Benoît Mandelbrot read D as a dimension. A smooth line has 1, a surface 2, a ragged coast lies between.",
+        "snowflake": "For Helge von Koch’s snowflake, D can be worked out. You begin with a triangle and set a new spike on the middle third of every side, again and again.",
+        "koch": "If the walk begins at a tip of the triangle (starting point 0%), the length grows by a third each time the stride shrinks to a third. For the triangle of 540 km it is 2160, 2880 and 3840 km at 180, 60 and 20 km.",
+        "dimension": "Strides three times shorter, four times as many: D follows from that, whatever the snowflake’s size.",
+        "circle": "For the circle 500 km across the growing stops: 1500 km at a stride of 250 km, 1571 km at 10 km, and that is its true circumference too."
+      },
+      "computed": {
+        "solved": "The map comes from Natural Earth and consists of 1076 points joined by straight pieces. For each stride the page looks for the first place where a circle round the standing point cuts the coast. It does so for eleven strides from 10 to 320 km and lays a straight line through the logarithms.",
+        "fit": "The slope of the line with the least squared errors is 1 − D.",
+        "scatter": "A single walk scatters. Depending on the starting point, the dividers find between 2746 and 3095 km at 100 km, but only between 5298 and 5337 at 10 km. D lies between 1.26 and 1.33. Sometimes a shorter stride even gives less: for the snowflake 2415 km at a stride of 40 km, 2880 at 60. It depends on where the points happen to land.",
+        "left_out": "The map is accurate to about 1 km. That is why the page measures no finer than 10 km. Only the main island counts, without the many small ones. The page’s snowflake has only five rounds of spikes. The tides, which shift the coast all the time, are left out too."
+      },
+      "sweet": {
+        "answer": "There is no single right length. You always have to say how finely it was measured. With a stride of 100 km our dividers find 3095 km, with 10 km 5310 km. Britain’s mapping agency, Ordnance Survey, gives 17,819 km for the main island. If our straight line went on like this, that would correspond to strides of 100 to 350 metres.",
+        "why": "A shorter stride follows bays that the long one skipped. Inside every bay there are smaller bays. With the circle it is different: seen from close up it is almost straight, and there is nothing more to find.",
+        "real": "This is not only theory. For the border between Spain and Portugal, Richardson found 987 km given in one publication and 1214 km in another. But only the imagined snowflake grows without end. On a real coast it is no longer clear at some point what still counts as coast: the rock, the pebble, the wave?",
+        "map_link": "The map itself also distorts what is measured on it:",
+        "ink_link": "Another shape with a dimension between line and surface:"
+      },
+      "symbols": {
+        "L": "measured length",
+        "G": "stride",
+        "n": "number of whole strides",
+        "r": "rest at the end, shorter than a stride",
+        "F": "fixed value for each coast: the length the formula gives at a stride of 1 km",
+        "D": "dimension of the coast",
+        "s": "side of the triangle the snowflake begins with, here 540 km",
+        "k": "how often the stride was cut to a third",
+        "Lk": "length at that stride",
+        "Gk": "stride, cut to a third k times",
+        "x": "logarithm of stride number i",
+        "y": "logarithm of the length found with it",
+        "mean": "their mean values"
+      }
+    },
+    "checks": {
+      "cases": {
+        "coastline": {
+          "hexagon": {
+            "title": "Six strides round the circle",
+            "setting": "The circle 500 km across, a stride of 250 km.",
+            "reads": "If the stride is as long as the radius, it goes round exactly six times.",
+            "why": "Checks the dividers’ walk on a smooth line: a regular hexagon, 1500 km."
+          },
+          "koch": {
+            "title": "The snowflake at 60 km",
+            "setting": "The snowflake over a triangle of 540 km, a stride of 60 km.",
+            "reads": "Each time the stride is cut to a third the length grows to four thirds, here twice.",
+            "why": "Checks the walk on a ragged line whose length is known: 48 strides, 2880 km."
+          },
+          "dimension": {
+            "title": "The snowflake’s dimension",
+            "setting": "The snowflake, all eleven strides.",
+            "reads": "Strides three times shorter, four times as many: that gives the dimension.",
+            "why": "Checks the straight line through eleven measurements: it gives 1.265, the exact value is 1.262."
+          },
+          "fifty": {
+            "title": "Great Britain at 50 km",
+            "setting": "Great Britain from Land’s End, a stride of 50 km.",
+            "reads": "The number of strides times the stride.",
+            "why": "Checks against a published measurement on another map: 70 strides there, 3500 km, here 69 strides and a rest, 3459 km."
+          },
+          "hundred": {
+            "title": "Great Britain at 100 km",
+            "setting": "Great Britain from Land’s End, a stride of 100 km.",
+            "reads": "The number of strides times the stride.",
+            "why": "Checks against the same source: 2800 km there, 3095 here. That is how much the starting point matters with long strides. From most other places our dividers find 2750 to 2870 km too."
+          },
+          "west": {
+            "title": "The west coast’s dimension",
+            "setting": "The west coast from Land’s End to the north-eastern tip, all eleven strides.",
+            "reads": "How strongly the length grows with a shorter stride gives the dimension.",
+            "why": "Checks against Richardson’s measurement: he found 1.25, our map gives 1.30. The source does not say which map and which strides he used."
+          }
+        }
+      },
+      "symbols": {
+        "coastline_L": "length of the coast",
+        "coastline_G": "stride",
+        "coastline_n": "number of strides",
+        "coastline_D": "dimension of the coast",
+        "coastline_F": "fixed value for each coast",
+        "coastline_s": "side of the triangle at the start, 540 km",
+        "coastline_k": "how often the stride was cut to a third, here 2",
+        "coastline_R": "radius of the circle, 250 km"
+      }
+    }
+  }
+}

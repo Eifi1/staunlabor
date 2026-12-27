@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "teslacoil": {
+      "at": {
+        "coil": "En bas, quelques grosses spires de fil ; au milieu se dresse une haute bobine de très nombreuses spires fines, coiffée d’une boule nue ou d’un anneau de métal. Aucun fil ne relie la source à la haute bobine. Pourtant, des éclairs jaillissent de la boule dans l’air. Nikola Tesla l’a inventée en 1891.",
+        "page": "Vous voyez ici une seule décharge, ralentie environ 170 000 fois : l’énergie disparaît en bas et réapparaît en haut. Et vous pouvez désaccorder les deux circuits."
+      },
+      "view_scene": "À gauche le circuit du bas avec condensateur, éclateur et quelques spires ; au milieu la haute bobine et sa boule ; à droite trois barres : où se trouve l’énergie en ce moment",
+      "view_chart": "Deux courbes au fil du temps : la tension du bas s’éteint pendant que celle du haut grandit, et inversement",
+      "view_tuning": "La part de la tension idéale selon le désaccord pour trois couplages : un sommet au milieu, d’autant plus étroit que le couplage est lâche",
+      "scene": {
+        "gap": "éclateur",
+        "energy": "énergie",
+        "below": "bas",
+        "above": "haut",
+        "heat": "chaleur"
+      },
+      "chart": {
+        "first": "tension en bas, kV",
+        "second": "tension en haut, kV",
+        "time": "temps depuis l’étincelle, µs",
+        "caption": "Les deux tensions au fil du temps, chacune à son échelle. En pointillé : à partir d’ici, l’air claque autour de la boule. Si les lignes manquent, cette limite se trouve au-dessus de l’image."
+      },
+      "trick": {
+        "axis": "circuit du bas plus rapide, %",
+        "caption": "Quelle part de la tension idéale on atteint au plus si le circuit du bas oscille trop lentement (à gauche) ou trop vite (à droite). Calculé sans pertes, pour trois couplages k."
+      },
+      "play": {
+        "title": "Allumez la bobine",
+        "hint": "Regardez d’abord l’énergie monter puis redescendre. Désaccordez ensuite le circuit du bas de 10 % et comparez la tension la plus haute.",
+        "caption": "Environ 170 000 fois plus lent qu’en réalité ; après 120 µs, tout recommence. Les éclairs sur la boule indiquent seulement que la tension leur suffit. Ils ne font pas partie du calcul.",
+        "time": "Instant",
+        "time_hint": "Le temps écoulé depuis l’étincelle dans l’éclateur. Si vous le déplacez, le dessin s’arrête.",
+        "tuning": "Désaccord du circuit du bas",
+        "tuning_hint": "De combien le circuit du bas oscille seul plus vite (+) ou plus lentement (−) que celui du haut. À 0, les deux sont accordés. Sur une vraie bobine, on déplace pour cela une prise sur la bobine du bas.",
+        "coupling": "Couplage k",
+        "coupling_hint": "La part du champ magnétique que les deux bobines partagent : 0 rien, 1 tout. Repères : 0,05 et 0,2, entre lesquels se situent les bobines Tesla usuelles, et 0,6.",
+        "capacitor": "Condensateur du bas C₁",
+        "capacitor_hint": "Une plus grande capacité stocke plus d’énergie à tension égale. La bobine du bas est modifiée en même temps pour garder le même rythme.",
+        "volts": "Tension de charge V₁",
+        "volts_hint": "À cette tension, l’étincelle franchit l’éclateur et ferme le circuit du bas.",
+        "loss": "Perte en bas par oscillation",
+        "loss_hint": "C’est ce que perdrait à chaque fois l’oscillation du circuit du bas seul, surtout par la chaleur de l’étincelle. En haut, c’est ici toujours 1 %.",
+        "peak_tile": "Tension maximale en haut",
+        "ideal_tile": "Idéale, sans pertes",
+        "gain_tile": "Gain idéal √(C₁/C₂)",
+        "joules_tile": "Énergie dans le condensateur",
+        "handover_tile": "Durée d’un transfert, sans pertes",
+        "handover_note": "{{n}} oscillations du circuit du haut",
+        "low_tile": "Fréquence la plus basse",
+        "high_tile": "Fréquence la plus haute",
+        "first_tile": "Bobine du bas L₁",
+        "second_tile": "Bobine du haut L₂",
+        "status": {
+          "peak": "En haut, on atteint au plus {{u}} kV, {{us}} µs après l’étincelle ; {{pct}} % de l’énergie s’y trouve alors.",
+          "tuned": "Les deux circuits sont accordés.",
+          "detuned": "Les circuits sont désaccordés : même sans pertes, au plus {{pct}} % de la tension idéale seraient possibles.",
+          "sparks": "Cela suffit pour des éclairs : autour de cette boule, l’air claque à partir de {{breaks}} kV.",
+          "dark": "Cela ne suffit pas pour des éclairs : cette boule demande {{breaks}} kV."
+        }
+      },
+      "model": {
+        "intro": "Un condensateur et une bobine forment ensemble un circuit oscillant : la charge va et vient dans la bobine comme un pendule. La bobine Tesla en contient deux. Celui du bas a un gros condensateur et peu de spires, celui du haut a de très nombreuses spires et presque aucune capacité, seulement celle des spires elles-mêmes et de la boule. Un transformateur charge le condensateur du bas jusqu’à ce qu’une étincelle franchisse l’éclateur. L’étincelle ferme le circuit et l’oscillation commence.",
+        "frequency": "La vitesse à laquelle un circuit oscille seul dépend à la fois de la bobine et du condensateur. On construit les deux circuits de façon que f₁ = f₂.",
+        "handover": "La bobine du bas partage un peu de son champ magnétique avec celle du haut. Chaque oscillation du bas donne à celle du haut une petite poussée. Au même rythme, les poussées s’additionnent : en haut l’oscillation grandit, en bas elle s’éteint, jusqu’à ce que presque toute l’énergie soit en haut. Puis tout se déroule à l’envers, et cela va et vient ainsi, comme avec deux pendules couplés.",
+        "energy": "Sans pertes, il y a à la fin autant d’énergie dans le circuit du haut qu’au début dans le condensateur du bas. L’énergie d’un condensateur est la moitié de sa capacité multipliée par le carré de la tension.",
+        "volts": "En isolant V₂ : la même énergie dans une capacité bien plus petite signifie une tension bien plus haute. C’est la réponse à la question de cette page. Ce n’est pas le rapport des nombres de spires qui compte, comme dans un transformateur ordinaire.",
+        "numbers": "En chiffres : en bas 47 nF à 20 kV, soit 9,4 J. En haut 25 pF, 1880 fois moins. La racine carrée de ce rapport est 43,4 ; 867 kV seraient donc possibles. Avec les pertes supposées ici, 86 % de l’énergie arrive en haut dans ce modèle et l’on obtient 805 kV, après 21,6 millionièmes de seconde. D’ici là, le circuit du haut a oscillé 4,7 fois.",
+        "air": "Une vraie bobine qui lance des éclairs ne monte pas si haut. L’air supporte environ 30 kV par centimètre. Sur une boule isolée de 15 cm de rayon, cette limite est atteinte à 450 kV, sur une arête ou une pointe bien plus tôt. La charge s’écoule alors dans l’air et la tension ne monte presque plus. Le modèle ne tient pas compte de cette fuite."
+      },
+      "computed": {
+        "circuits": "Les deux circuits sont calculés ensemble, à partir de l’étincelle. Au début, toute l’énergie est dans le condensateur du bas et aucun courant ne circule.",
+        "equations": "Dans chaque circuit, les tensions doivent s’annuler : sur sa propre bobine, par le champ de l’autre, sur la résistance et sur le condensateur. Un prime désigne la variation par seconde, deux primes la variation de cette variation.",
+        "split": "Réunis, deux circuits accordés n’ont plus une fréquence mais deux : ici 209 et 230,5 kHz au lieu de 218,7. Les deux ensemble donnent un battement. Après le temps T, un demi-battement, l’énergie est de l’autre côté : ici après 22,7 µs. Avec des pertes, le point le plus haut est atteint un peu plus tôt.",
+        "detuned": "Si les circuits oscillent à des vitesses différentes, une partie seulement de l’énergie passe de l’autre côté. On n’obtient alors pas plus que cette part de la tension idéale. Établi pour des circuits sans pertes.",
+        "steps": "Avec pertes, la décharge est suivie en 1200 pas de 0,1 µs. Les équations étant linéaires, chaque pas est exact aux arrondis près ; la tension maximale est aussi cherchée entre les pas. Le champ magnétique que partagent les deux bobines compte, dans l’énergie, pour moitié en bas et pour moitié en haut.",
+        "values": "D’où viennent les chiffres : 47 nF, 20 kV et 25 pF figurent dans un exemple de calcul de Richie Burnett, les 218,7 kHz appartiennent à une autre bobine de ses pages. Les deux bobines, 11,3 µH et 21,2 mH, en découlent. Les pertes sont supposées : 2 % par oscillation en bas et 1 % en haut. Ainsi, 86 % de l’énergie arrive en haut ; selon Wikipédia, c’est plus de 85 % dans les bobines modernes.",
+        "left_out": "Laissés de côté : les éclairs du haut, qui prennent de l’énergie et limitent la tension ; le fait que l’étincelle du bas ne perd pas la même part à chaque oscillation et finit par s’éteindre ; le fait que la haute bobine est longue et ne porte pas partout le même courant ; et la recharge avant l’étincelle suivante."
+      },
+      "sweet": {
+        "trick": "Tout est affaire de rythme. Qui pousse une balançoire au bon moment a besoin de peu de force. Si le circuit du bas oscille 10 % trop lentement, il a une demi-oscillation de retard après cinq oscillations du haut : chaque poussée freine alors au lieu d’entraîner, et l’énergie repart avant d’être toute en haut. Au lieu de 805, on obtient 566 kV, et 337 kV à 20 % trop lent. Il y a pourtant autant d’énergie qu’avant dans le condensateur.",
+        "coupling": "Plus le couplage est serré, plus le transfert est rapide : 46 µs pour k = 0,05, 23 µs pour 0,1 et 11 µs pour 0,2. Un transfert rapide pardonne davantage de désaccord et perd moins en route. La tension idéale n’en est pas changée. En 1904, Paul Drude a calculé que, si les pertes ne sont pas trop grandes, k = 0,6 est le plus favorable : la fréquence la plus haute est alors exactement le double de la plus basse.",
+        "quench": "En fait, l’étincelle du bas devrait s’éteindre dès que toute l’énergie est en haut : le circuit du bas serait alors ouvert et elle ne pourrait plus revenir. Selon Burnett, cela ne réussit guère du premier coup, car l’air de l’éclateur est encore trop chaud. Ici, l’étincelle continue de brûler ; c’est pourquoi vous voyez l’énergie redescendre."
+      },
+      "symbols": {
+        "f": "fréquence du circuit du bas et de celui du haut, chacun seul",
+        "L": "inductance de la bobine du bas et de celle du haut",
+        "C": "capacité du circuit du bas et de celui du haut",
+        "V1": "tension aux bornes du condensateur du bas à l’amorçage",
+        "V2": "tension idéale en haut : circuits accordés, sans pertes",
+        "V": "tension maximale en haut",
+        "q": "charge du condensateur du bas et de celui du haut",
+        "R": "résistance qui représente les pertes en bas et en haut",
+        "M": "inductance mutuelle des deux bobines",
+        "k": "couplage, de 0 à 1",
+        "fpm": "fréquences haute et basse des circuits réunis",
+        "falone": "fréquence commune des deux circuits pris seuls",
+        "T": "durée d’un transfert",
+        "delta": "mesure du désaccord, 0 si accordés"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "teslacoil_V1": "tension aux bornes du condensateur du bas à l’amorçage",
+        "teslacoil_V2": "tension idéale en haut : circuits accordés, sans pertes",
+        "teslacoil_V": "tension maximale en haut",
+        "teslacoil_k": "couplage, de 0 à 1",
+        "teslacoil_f": "fréquence commune des deux circuits pris seuls",
+        "teslacoil_delta": "mesure du désaccord, 0 si accordés",
+        "teslacoil_f12": "fréquence du circuit du bas et de celui du haut, chacun seul",
+        "teslacoil_C1": "capacité du condensateur du bas",
+        "teslacoil_C2": "capacité en haut",
+        "teslacoil_low": "fréquence basse des circuits réunis",
+        "teslacoil_high": "fréquence haute des circuits réunis",
+        "teslacoil_W": "énergie du condensateur chargé"
+      },
+      "cases": {
+        "teslacoil": {
+          "joules": {
+            "title": "Énergie du condensateur : 9,4 J",
+            "setting": "47 nF, chargé à 20 kV : le début de cette page.",
+            "reads": "L’auteur trouve 9,4 J pour le même condensateur.",
+            "why": "Vérifie l’énergie dont part tout le reste."
+          },
+          "volts": {
+            "title": "Tout en haut : 867 kV",
+            "setting": "47 nF à 20 kV en bas, 25 pF en haut. On compare la case « Idéale, sans pertes ».",
+            "reads": "Chez l’auteur, les mêmes 9,4 J dans 25 pF donnent 867 kV.",
+            "why": "Vérifie le cœur de la page : la tension découle du rapport des capacités. Cette page donne 867,2 kV, la source arrondit à trois chiffres."
+          },
+          "split": {
+            "title": "Une fréquence en devient deux : 209 kHz",
+            "setting": "Les deux circuits seuls à 218,7 kHz, couplage 0,1. On compare la plus basse des deux fréquences.",
+            "reads": "Le spectre a deux pics, à 209 et à 230 kHz.",
+            "why": "Vérifie de combien le couplage écarte les fréquences ; il en découle la durée d’un transfert. Cette page donne 208,5 kHz."
+          },
+          "twice": {
+            "title": "Couplage 0,6 : exactement le double",
+            "setting": "Les deux circuits accordés, couplage 0,6. On compare la fréquence haute divisée par la basse.",
+            "reads": "Pour 2ω₁ = ω₂, le couplage doit valoir 0,6. C’est ainsi qu’est conçu un générateur d’impulsions de 500 kV de l’Institut Paul Scherrer à Villigen, en Suisse.",
+            "why": "Vérifie les deux fréquences loin du couplage lâche, là où une approximation pour k petit échouerait."
+          },
+          "drude": {
+            "title": "Le calcul de Drude de 1904 : 87 %",
+            "setting": "Couplage 0,6 et 25,2 % de perte en bas : avec le 1 % du haut, cela correspond en moyenne à l’amortissement 0,15 de Drude. On compare la tension maximale divisée par la tension idéale.",
+            "reads": "Drude trouve 1,74 au lieu du 2 que l’on aurait sans amortissement : 13 % de moins.",
+            "why": "Confronte le calcul pas à pas avec pertes à un calcul indépendant fait à la main. Cette page donne 0,868 ; Drude a négligé que les pertes décalent un peu les fréquences."
+          },
+          "detuned": {
+            "title": "Désaccord de 10 % : 69 % de la tension",
+            "setting": "Le circuit du bas 10 % plus lent que celui du haut, couplage 0,1. On compare la part indiquée dans la ligne d’état, sans pertes.",
+            "reads": "Si les circuits ne sont pas accordés exactement, l’énergie ne passe qu’en partie.",
+            "why": "Vérifie la formule pour des circuits désaccordés. Aucune source ne donne la valeur.",
+            "step": "Les deux équations sans résistance donnent deux fréquences ; la tension en haut est la différence de deux oscillations d’égale ampleur à ces fréquences. Avec δ = 0,9 − 1/0,9 = −0,2111 et 2k = 0,2, on a δ/2k = −1,0556 et la part vaut 1/√(1 + 1,0556²) = 0,6877."
+          }
+        }
+      }
+    }
+  }
+}

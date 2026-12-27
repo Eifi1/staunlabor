@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "illusorytriangle": {
+      "view_scene": "Trois disques noirs à une entaille chacun sur fond blanc, aux sommets d’un triangle",
+      "view_side": "Un côté du triangle : ses bouts dessinés et le morceau ajouté",
+      "view_leeway": "De combien on peut tourner les disques selon la largeur des entailles",
+      "at": {
+        "discs": "Trois disques noirs sur du papier blanc, à chacun il manque un coin. Quand les entailles se font face, la plupart des gens voient un triangle blanc posé sur les disques, souvent plus clair que le papier. Pourtant rien n’est dessiné entre les disques, et le blanc est partout le même.",
+        "turn": "Quand on tourne les disques, le triangle se défait, bien que chaque disque garde autant de noir et la même entaille. Il n’est donc pas dans les disques, mais dans la position de leurs bords les uns par rapport aux autres."
+      },
+      "play": {
+        "title": "Tourner les entailles",
+        "hint": "Regardez d’abord sans lignes d’aide et tournez lentement. À quel angle le triangle a-t-il disparu pour vous ? La page ne calcule que la géométrie ; elle ne sait pas ce que vous voyez et n’enregistre rien.",
+        "aligned": "Ajustées",
+        "twisted": "Tournées",
+        "away": "Détournées",
+        "opened": "Grandes ouvertes",
+        "lines": "Montrer les lignes d’aide",
+        "lines_hint": "Prolonge les bords dessinés et trace la courbe qui pourrait les relier.",
+        "caption": "Seuls les trois disques sont dessinés. Le blanc est partout le même.",
+        "caption_lines": "Bleu : les bords dessinés, prolongés. Orange : une courbe qui les relie et ne plie que dans un sens. Si elle manque, il n’y en a pas.",
+        "turn_deg": "Rotation des disques",
+        "turn_deg_hint": "Les trois disques tournent d’autant, dans le même sens. À 180°, les entailles regardent vers l’extérieur.",
+        "notch_deg": "Largeur de l’entaille",
+        "notch_deg_hint": "60° convient au sommet du triangle. Des entailles plus larges bombent les côtés vers l’extérieur, plus étroites vers l’intérieur.",
+        "share": "Diamètre des disques",
+        "share_hint": "En pour cent du côté du triangle, mesuré de centre à centre des disques.",
+        "side_cm": "Côté du triangle",
+        "side_cm_hint": "Mesurez sur votre écran de centre à centre des disques. Le dessin ne change pas, seulement le calcul.",
+        "distance_cm": "Distance des yeux",
+        "distance_cm_hint": "De vos yeux à l’écran.",
+        "support": "Part dessinée",
+        "gap": "Morceau ajouté",
+        "miss": "Décalage à l’œil",
+        "bend": "Pli de la courbe",
+        "free": "Rotation permise, stricte",
+        "limit": "Rotation permise, avec tolérance",
+        "picture": "Triangle à l’œil",
+        "status": {
+          "joins": "Les bords sont sur une même ligne. {{support}} % de chaque côté est dessiné ; dans ce modèle, l’œil peut ajouter le reste.",
+          "bent": "Une courbe qui plie de {{bend}}° relie les bords. {{support}} % de chaque côté est dessiné ; dans ce modèle, l’œil peut ajouter le reste.",
+          "close": "Les bords se manquent de {{miss}} minutes d’arc. Jusqu’à environ {{most}}, le modèle les relie encore, mais plus faiblement.",
+          "apart": "Les bords se manquent de {{miss}} minutes d’arc, plus que les {{most}} environ qui passent encore. Dans ce modèle, rien ne les relie.",
+          "sharp": "La courbe devrait plier de {{bend}}°, plus de 90°. Dans ce modèle, rien ne relie les bords.",
+          "away": "Les bords ne mènent plus l’un vers l’autre. Dans ce modèle, rien ne les relie."
+        }
+      },
+      "strip": {
+        "none": "Rien ne relie les bords",
+        "drawn": "dessiné : {{share}} %",
+        "added": "ajouté : {{share}} %",
+        "caption": "Un côté mis à plat : épais ce qui est dessiné, fin ce que l’œil devrait ajouter."
+      },
+      "trick": {
+        "turn": "rotation des disques",
+        "wedge": "largeur de l’entaille",
+        "fits": "convient juste",
+        "caption": "Foncé : une courbe qui ne plie que dans un sens relie les bords. Clair : avec la tolérance de 15 minutes d’arc. À droite de 150°, elle devrait trop plier. Calculé pour le départ de la page."
+      },
+      "sweet": {
+        "answer": "Un bord qui s’interrompt soudain au milieu d’un disque est l’indice d’une chose posée devant. Si le bord d’un disque se poursuit dans celui du suivant, la vue les traite comme un seul et ajoute le morceau manquant. Trois côtés de ce genre font un triangle que personne n’a dessiné.",
+        "leeway": "Les entailles qui conviennent juste sont le cas le plus délicat : en toute rigueur, on ne pourrait pas les tourner du tout, et avec la tolérance de l’œil de 1,9° seulement (un côté de 8 cm vu de 60 cm). Ouvertes à 100°, avec des disques de 60 % du côté, elles laissent 8,9° de jeu même sans tolérance, car un côté courbe peut plier un peu plus ici ou là. Avec des disques plus petits (30 % du côté), c’est 14,5°, avec de plus grands (90 %) seulement 3,2°."
+      },
+      "model": {
+        "intro": "Philip Kellman et Thomas Shipley ont décrit en 1991 quels bords la vue relie : ceux entre lesquels passe une courbe lisse qui ne plie que dans un sens, et de 90° au plus. En formule, avec les perpendiculaires aux bouts des deux bords :",
+        "relatable": "La perpendiculaire d’un bout, projetée sur celle de l’autre, ne doit pas la dépasser. Sinon la courbe devrait plier dans un sens puis dans l’autre, comme un S.",
+        "nature": "Pourquoi cette règle ? Dans des images de la nature, deux morceaux de bord qui appartiennent au même contour la respectent bien plus souvent que l’inverse. Qui complète ainsi a donc le plus souvent raison.",
+        "miss": "Quand les disques tournent, les bords d’un côté passent en parallèle sans se rejoindre. En toute rigueur, ce n’est jamais permis. Mais dans une expérience de Shipley et Kellman (1992), le bord ne disparaissait pas d’un coup : sa netteté baissait rapidement avec le décalage, et au-delà d’environ 15 minutes d’arc elle était faible ou nulle.",
+        "doubt": "À 60 cm de distance et avec un côté de 8 cm, cela fait 1,9° de rotation ; à 5°, le décalage est déjà de 40 minutes d’arc. À 120 cm, selon ce calcul, 3,8° seraient permis. Les chercheurs eux-mêmes doutent qu’un angle fixe à l’œil soit ce qui compte : ce serait plutôt le décalage comparé au vide. Pour les côtés courbes, cette page a repris la même tolérance ; cela n’a pas été mesuré.",
+        "support": "La netteté du bord dépend surtout de la part qui en est dessinée.",
+        "measured": "Sur une large plage de tailles, la force du bord ajouté croît régulièrement avec cette part. Takayuki Takiura a trouvé la même croissance en 2013, mais aux petites parts aussi un avantage pour les images plus grandes. Il montrait des carrés faits de quatre disques, pas des triangles. La page donne donc la part et pas de force.",
+        "brain": "Où cela se passe dans le cerveau n’est pas définitivement établi ; on pense à des aires précoces du cortex visuel, V1 et V2. Le modèle n’en dit rien. Il calcule seulement si les bords s’accordent.",
+        "see_also": "Vus aussi autrement que dessinés :"
+      },
+      "computed": {
+        "system": "Les trois côtés sont pareils, un seul suffit donc. Les deux bords prolongés doivent se rencontrer en avant des deux bouts. Il en découle de combien on peut tourner les disques :",
+        "free": "Avec l’entaille qui convient, β est nul, et le jeu aussi. Plus l’entaille s’écarte de l’angle qui convient, plus il est grand, et les grands disques le mangent.",
+        "arc": "Sans rotation, le morceau ajouté est un arc de cercle qui touche les deux bords. Avec une rotation, un morceau droit s’y ajoute.",
+        "left_out": "Un arc et une droite sont une forme permise ; la courbe que quelqu’un voit vraiment peut être autre. Hors du modèle : la clarté du triangle, la distance à laquelle il semble flotter, où et combien de temps vous regardez. Dans les expériences, les limites sont graduelles ; seule la formule en fait une ligne nette."
+      },
+      "symbols": {
+        "R": "perpendiculaire au bout d’un bord jusqu’au point de rencontre, la plus longue",
+        "r": "perpendiculaire au bout de l’autre bord, la plus courte",
+        "theta": "angle entre les perpendiculaires, qui est aussi le pli de la courbe",
+        "m": "décalage des bords parallèles",
+        "L": "côté du triangle, de centre à centre des disques",
+        "phi": "rotation des disques",
+        "D": "distance des yeux",
+        "S": "part dessinée d’un côté",
+        "d": "longueur dessinée d’un côté, un diamètre de disque",
+        "g": "morceau ajouté",
+        "phi0": "plus grande rotation sans tolérance",
+        "beta": "inclinaison de chaque bord sur le côté",
+        "beta_rad": "inclinaison de chaque bord sur le côté, en radians",
+        "kappa": "largeur de l’entaille",
+        "disc": "diamètre des disques",
+        "t": "longueur du bout d’un bord au point où les deux droites se croisent"
+      }
+    },
+    "checks": {
+      "cases": {
+        "illusorytriangle": {
+          "large": {
+            "title": "Grands disques : 80 % dessinés",
+            "setting": "Des disques de 1,40 cm, 1,75 cm de centre à centre, vus de 57,3 cm, où 1 cm fait juste 1°.",
+            "reads": "La part dessinée d’un côté.",
+            "why": "Vérifie la part contre un nombre que Takiura donne pour ses figures. Il montrait des carrés ; pour un côté, le calcul est le même."
+          },
+          "small": {
+            "title": "Petits disques : 20 % dessinés",
+            "setting": "Les mêmes disques de 1,40 cm, 7,00 cm de centre à centre, vus de 57,3 cm.",
+            "reads": "La part dessinée d’un côté.",
+            "why": "Vérifie la part à l’autre bout de l’expérience de Takiura, où le bord était jugé bien plus faible."
+          },
+          "tolerance": {
+            "title": "Après 1,9°, c’est fini",
+            "setting": "Les disques de la page, entailles ajustées, côté de 8 cm, distance de 60 cm.",
+            "reads": "La rotation jusqu’où va la tolérance.",
+            "why": "Vérifie la limite de rotation contre les 15 minutes d’arc mesurées.",
+            "step": "La source donne le décalage à l’œil. Tournés de φ, les deux bords sont à L·sin φ l’un de l’autre ; vu de la distance D, cet écart peut paraître large de 15 minutes d’arc au plus."
+          },
+          "leeway": {
+            "title": "Grandes ouvertes : 8,9° de jeu",
+            "setting": "Entailles de 100°, disques de 60 % du côté.",
+            "reads": "La rotation jusqu’à laquelle une courbe passe encore, sans tolérance.",
+            "why": "Vérifie la formule de la page contre l’inégalité d’origine avec les deux perpendiculaires.",
+            "step": "Le calcul à la main trace les perpendiculaires aux deux bouts, cherche leur croisement et tourne jusqu’à ce que R·cos θ ≤ r devienne une égalité."
+          },
+          "widest": {
+            "title": "L’entaille la plus large : 150°",
+            "setting": "Entailles de 150°, sans rotation.",
+            "reads": "Le pli de la courbe qui relie.",
+            "why": "Vérifie où se trouve la limite de 90° sur cette page.",
+            "step": "Une entaille de 60° convient au triangle. Chaque degré de plus se partage entre ses deux bords, et sur un côté deux de ces bords se rencontrent : la courbe plie d’autant que l’entaille dépasse 60°."
+          },
+          "bent": {
+            "title": "Un côté courbe : 57 % dessinés",
+            "setting": "Entailles de 100°, disques de 60 % du côté, sans rotation.",
+            "reads": "La part dessinée d’un côté.",
+            "why": "Vérifie la longueur de l’arc ajouté.",
+            "step": "La source divise la longueur dessinée par la longueur dessinée plus le vide. Le vide est ici un arc de cercle qui touche les deux bords : rayon t/tan β, angle 2β."
+          }
+        }
+      },
+      "symbols": {
+        "illusorytriangle_S": "part dessinée d’un côté",
+        "illusorytriangle_d": "diamètre des disques",
+        "illusorytriangle_L": "distance entre les centres des disques, le côté du triangle",
+        "illusorytriangle_phi": "rotation des disques",
+        "illusorytriangle_D": "distance des yeux",
+        "illusorytriangle_R": "perpendiculaire au bout d’un bord, la plus longue",
+        "illusorytriangle_r": "perpendiculaire au bout d’un bord, la plus courte",
+        "illusorytriangle_theta": "angle entre les perpendiculaires",
+        "illusorytriangle_beta": "inclinaison de chaque bord sur le côté",
+        "illusorytriangle_g": "morceau ajouté",
+        "illusorytriangle_t": "longueur du bout d’un bord au point où les deux droites se croisent"
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "smallvillages": {
+      "view": "Cento scuole per grandezza, ognuna con la quota di alunni che hanno superato la prova, e l’imbuto del caso",
+      "axes": {
+        "passed": "promossi, in %",
+        "size": "Alunni, scuole in ordine di grandezza"
+      },
+      "at": {
+        "league": "Cento scuole fanno ogni anno la stessa prova. Qui ogni alunno la supera con la stessa probabilità, 60 su 100. Nessuna scuola è quindi migliore di un’altra. Una classifica c’è lo stesso.",
+        "do": "Lasci passare gli anni e guardi da dove vengono le dieci migliori e le dieci peggiori. Che cosa cambia se tutte le scuole sono grandi uguali? E se alcune sono davvero migliori?"
+      },
+      "play": {
+        "title": "Cento scuole, una prova",
+        "hint": "Una volta avviato, passa un anno dopo l’altro, prima uno alla volta, poi a passi più grandi. Tocchi una scuola per sceglierla.",
+        "caption": "Ogni segno è una scuola. Triangoli in su: le dieci migliori dell’anno; in giù: le dieci peggiori. L’anello indica la scuola scelta. Tra le linee tratteggiate, nell’imbuto, stanno quasi tutte le scuole finché le distingue solo il caso.",
+        "next": "Un anno in più",
+        "smallest": "Scuola più piccola",
+        "smallest_hint": "La più grande ha sempre 1000 alunni, le altre stanno in mezzo. All’estrema destra sono tutte grandi uguali.",
+        "pupils": "alunni",
+        "differ": "Differenze reali",
+        "differ_hint": "Quanto si disperdono le vere probabilità delle scuole, in punti percentuali. Non hanno a che fare con la grandezza. Con 0 sono tutte ugualmente buone.",
+        "points": "punti",
+        "chance": "Probabilità di farcela",
+        "chosen": "Scuola scelta",
+        "chosen_hint": "La numero 1 è la più piccola, la numero 100 la più grande."
+      },
+      "status": {
+        "year": "Anno {{year}}.",
+        "school": "Scuola scelta: promossi {{passed}} alunni su {{size}}, il {{share}} %, posto {{place}} su 100.",
+        "ends": "Dalle venti scuole più piccole vengono {{best}} delle dieci migliori e {{worst}} delle dieci peggiori.",
+        "equal": "Tutte le scuole sono grandi più o meno uguali. Non è la grandezza a decidere chi finisce a un estremo."
+      },
+      "figures": {
+        "school_title": "Il caso nella scuola scelta",
+        "spread": "Dispersione",
+        "points": "punti",
+        "above": "Probabilità di 10 punti sopra o più",
+        "below": "Probabilità di 10 punti sotto o più",
+        "years_title": "Tutti gli anni finora",
+        "years": "Anni",
+        "outside": "Scuole fuori dall’imbuto, all’anno"
+      },
+      "fifths": {
+        "view": "Barre per cinque grandezze di scuola: a sinistra la loro quota dei posti tra le dieci migliori, a destra tra le dieci peggiori",
+        "axis": "Alunni per scuola, venti scuole ogni volta",
+        "best": "tra le dieci migliori",
+        "worst": "tra le dieci peggiori",
+        "caption": "Da dove venivano le migliori e le peggiori, in percentuale, in tutti gli anni finora. Tratteggiato: 20 %, come sarebbe se la grandezza non contasse."
+      },
+      "chance": {
+        "view": "Barre per scuole da 10 a 1000 alunni: a sinistra la probabilità di un risultato almeno 10 punti sopra la vera probabilità, a destra almeno 10 punti sotto",
+        "axis": "Alunni per scuola",
+        "best": "promosso il 70 % o più",
+        "worst": "promosso il 50 % o meno",
+        "caption": "Quanto è probabile un risultato così lontano per puro caso, in percentuale, se ogni alunno ce la fa con una probabilità del 60 %."
+      },
+      "model": {
+        "intro": "Ogni alunno è come il lancio di una moneta truccata: ce la fa con la probabilità p, indipendentemente dagli altri. La scuola conta quanti su n ce l’hanno fatta e comunica la quota. Il modello è tutto qui.",
+        "binomial": "La probabilità che ce la facciano esattamente k alunni su n. Il primo fattore conta quali k possono essere, gli altri due danno la probabilità di ognuna di queste scelte.",
+        "spread": "Di tanto la quota di una scuola si scosta di solito dalla vera probabilità. Il numero di alunni sta sotto la radice: con il quadruplo di alunni la dispersione si dimezza.",
+        "example": "Con una probabilità del 60 % sono 11,0 punti per 20 alunni e solo 1,5 per 1000.",
+        "funnel": "L’imbuto arriva a tre dispersioni da ogni lato. Se regna solo il caso, circa il 99,7 % delle scuole sta dentro. È largo a sinistra e stretto a destra, perché a sinistra n è piccolo.",
+        "real": "Se le scuole sono davvero diverse, l’imbuto lo rivela. Con differenze reali di 5 punti, nella classifica sorteggiata qui stanno fuori in media 12 scuole su 100 invece di 0,3, e per lo più grandi. In una scuola piccola la stessa differenza si perde nel caso.",
+        "galton_link": "Come da tanti piccoli casi nasce una dispersione lo mostrano le biglie su una tavola di chiodi:"
+      },
+      "symbols": {
+        "P": "probabilità che ce la facciano esattamente k alunni",
+        "k": "numero di alunni che ce l’hanno fatta",
+        "n": "numero di alunni della scuola",
+        "p": "probabilità di farcela di ogni alunno, da 0 a 1",
+        "sigma": "dispersione della quota (deviazione standard); 0,01 è un punto percentuale",
+        "share": "quota degli alunni che ce l’hanno fatta"
+      },
+      "computed": {
+        "league": "Le grandezze salgono dalla scuola più piccola fino a 1000 alunni in rapporti uguali. Le differenze reali si sorteggiano una volta e restano negli anni. Entrambe le cose sono una nostra scelta.",
+        "years": "Per ogni scuola e ogni anno il browser estrae un numero a caso e legge dalla prima formula quanti ce la fanno. Poi ordina le quote; a parità decide la sorte. Così fino a 1000 anni.",
+        "left_out": "Si tralascia che gli alunni di una scuola si somigliano, seguono le stesse lezioni e in parte ci sono ancora l’anno dopo. Le prime due cose fanno disperdere di più le scuole vere, la terza rende un anno più simile al successivo. Mancano anche i vantaggi e gli svantaggi dovuti alla grandezza stessa."
+      },
+      "sweet": {
+        "answer": "Perché in una scuola piccola pochi alunni spostano molto il risultato. Con 20 alunni ognuno in più che ce la fa alza la quota di 5 punti, con 1000 di 0,1. Le scuole piccole stanno quindi spesso molto sopra o molto sotto la media, le grandi quasi mai. I due estremi della classifica sono delle piccole.",
+        "long_run": "Nella classifica qui sopra, con 20–1000 alunni e scuole tutte ugualmente buone, le venti più piccole danno in 1000 anni il 50 % delle dieci migliori e il 49 % delle dieci peggiori. Le venti più grandi arrivano allo 0,4 % a ogni estremo.",
+        "hospitals": "Nel 1974 Amos Tversky e Daniel Kahneman chiesero: in un ospedale nascono circa 45 bambini al giorno, in un altro circa 15. Quale registra in un anno più giorni con oltre il 60 % di maschi? Su 95 studenti, 53 risposero più o meno lo stesso. Calcolando con probabilità uguali per maschi e femmine, sono 55 giorni nel piccolo e 25 nel grande.",
+        "counties": "Lo statistico Howard Wainer lo mostrò nel 2007 con il tumore del rene nelle contee degli Stati Uniti. Quelle con i tassi più bassi sono per lo più molto rurali, e si pensa all’aria sana. Ma lo sono anche quelle con i tassi più alti. In comune hanno che ci vive poca gente.",
+        "schools": "Intorno al 2000 negli Stati Uniti grandi somme andarono a scuole più piccole, anche perché tra le migliori ce n’erano molte piccole. Wainer e Harris Zwerling esaminarono 1662 scuole della Pennsylvania. Tra le 50 migliori di quinta c’erano quattro volte più scuole piccolissime del previsto, tra le 50 peggiori ancora di più. Nell’insieme il risultato lì dipendeva appena dalla grandezza; all’undicesimo anno andavano meglio le grandi.",
+        "judge": "Una classifica dice quindi poco finché mancano le grandezze. Per questo gli ospedali, per esempio, si confrontano con un grafico a imbuto. Chi sta fuori merita uno sguardo più attento. Chi sta dentro può comunque essere migliore o peggiore; solo che non si vede.",
+        "regression_link": "Perché a un anno eccellente ne segue di solito uno medio:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallvillages": {
+          "coin": {
+            "title": "Sei lanci, quattro teste: 5,95 %",
+            "setting": "Una moneta truccata che dà testa con la probabilità 0,3, lanciata sei volte.",
+            "reads": "La probabilità di esattamente quattro teste.",
+            "why": "Verifica la formula con cui si sorteggiano le scuole. A mano: 15 · 0,0081 · 0,49 = 0,059535."
+          },
+          "spread": {
+            "title": "100 alunni: 5 punti di dispersione",
+            "setting": "La scuola più piccola ha 100 alunni, la probabilità di farcela è del 50 %.",
+            "reads": "«Dispersione» della scuola scelta, se è la più piccola.",
+            "why": "Verifica la radice. A mano: √(0,25/100) = 0,05."
+          },
+          "small": {
+            "title": "Ospedale piccolo: 55 giorni",
+            "setting": "15 nascite al giorno, maschi e femmine ugualmente probabili, per un anno. Come scuola: 15 alunni, probabilità del 50 %.",
+            "reads": "Giorni con più del 60 % di maschi.",
+            "why": "Verifica il margine della distribuzione con pochi bambini.",
+            "step": "Tversky e Kahneman dicono solo che nell’ospedale piccolo sono di più. Più del 60 % di 15 sono 10 maschi o più. Dei 32 768 ordini possibili, 4944 ne hanno tanti, cioè il 15,1 %; per 365 giorni."
+          },
+          "large": {
+            "title": "Ospedale grande: 25 giorni",
+            "setting": "45 nascite al giorno, maschi e femmine ugualmente probabili, per un anno. Come scuola: 45 alunni, probabilità del 50 %.",
+            "reads": "Giorni con più del 60 % di maschi.",
+            "why": "Verifica che con il triplo di nascite gli scostamenti sono più rari.",
+            "step": "Più del 60 % di 45 sono 28 maschi o più. Sommando gli ordini con 28–45 maschi e dividendo per 2⁴⁵ resta il 6,8 %; per 365 giorni."
+          },
+          "funnel": {
+            "title": "Nell’imbuto sta il 99,7 %",
+            "setting": "Tutte le scuole hanno 1000 alunni, la probabilità di farcela è del 60 %.",
+            "reads": "La probabilità di stare al massimo a tre dispersioni dalla vera probabilità.",
+            "why": "Verifica la larghezza dell’imbuto. La fonte calcola con la curva a campana; gli alunni si contano in numeri interi, perciò è ammesso lo 0,1 %."
+          },
+          "equal": {
+            "title": "Tutte grandi uguali: 20 su 100",
+            "setting": "Tutte le scuole hanno 1000 alunni, la probabilità è del 60 %, per 1000 anni.",
+            "reads": "Quota delle prime venti scuole nei posti tra le dieci migliori.",
+            "why": "Verifica che il vantaggio delle piccole sparisce quando nessuna è piccola. È un sorteggio, perciò è ammesso il 5 %.",
+            "step": "Wainer si aspetta che il 3 % più piccolo delle scuole occupi il 3 % dei posti se la grandezza non conta. Allo stesso modo a venti scuole su cento spetta il 20 % dei posti."
+          }
+        }
+      },
+      "symbols": {
+        "smallvillages_p": "probabilità di farcela di ogni alunno",
+        "smallvillages_n": "numero di alunni della scuola",
+        "smallvillages_k": "numero di maschi, o di alunni che ce la fanno",
+        "smallvillages_T": "giorni all’anno",
+        "smallvillages_sigma": "dispersione della quota (deviazione standard)",
+        "smallvillages_P4": "probabilità di esattamente quattro teste",
+        "smallvillages_P": "probabilità che valga quanto sta tra parentesi",
+        "smallvillages_A": "quota dei posti tra le dieci migliori"
+      }
+    }
+  }
+}

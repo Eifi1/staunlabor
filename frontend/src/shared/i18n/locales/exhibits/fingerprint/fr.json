@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "fingerprint": {
+      "view_finger": "À gauche, le doigt sur le capteur avec ses points marqués ; à droite, les points enregistrés, en anneaux, posés sur les points lus",
+      "view_errors": "Combien de points concordaient à chaque essai, en haut avec le doigt du propriétaire, en bas avec des doigts étrangers",
+      "view_strangers": "Combien de points de doigts étrangers concordent : calculés pour une seule position et comptés dans la meilleure position",
+      "at": {
+        "lines": "Le bout du doigt est couvert de fines crêtes de peau. Par endroits, l’une s’arrête ou se divise en deux. Ces endroits s’appellent des minuties ; ici, ce sont simplement des points. Les comparaisons automatiques s’appuient surtout sur eux.",
+        "sensor": "Ici, un doigt est posé sur un capteur. Du doigt du propriétaire, seule une liste est enregistrée : 36 points, avec pour chacun l’endroit et la direction de la crête. Posez ce doigt ou un doigt étranger et décidez combien de points doivent concorder.",
+        "drawn": "Tous les doigts sont tirés au sort, aucun n’est une vraie empreinte. Cette page ne lit et n’enregistre rien de votre doigt."
+      },
+      "finger": {
+        "sensor": "sur le capteur",
+        "compared": "comparé",
+        "caption": "À gauche : les cercles sont des arrêts, les carrés des bifurcations ; les endroits flous n’ont pas été lus. À droite : les anneaux sont les points enregistrés, aussi grands que la tolérance. Rempli signifie que l’endroit et la direction concordent."
+      },
+      "errors": {
+        "owner": "Doigt du propriétaire : {{out}} refus sur {{tries}}",
+        "strangers": "Doigts étrangers : {{let_in}} admis sur {{tries}}",
+        "axis": "points qui concordent",
+        "caption": "Chaque essai compte au nombre de points qu’il a atteint. À droite de la ligne tiretée, la serrure s’ouvre. Les erreurs ont une autre couleur."
+      },
+      "strangers": {
+        "once": "dans une seule position (calculé)",
+        "best": "dans la meilleure position (100 doigts étrangers)"
+      },
+      "play": {
+        "title": "Poser un doigt",
+        "hint": "Posez le doigt du propriétaire, puis un doigt étranger. Laissez ensuite compter d’autres essais et déplacez le seuil.",
+        "again": "Nouveaux doigts",
+        "who": "À qui est le doigt ?",
+        "owner": "Au propriétaire",
+        "stranger": "À un autre",
+        "needed": "Points exigés",
+        "needed_hint": "Autant de points doivent concorder pour que la serrure s’ouvre.",
+        "read": "Points lus",
+        "read_hint": "La part des 36 points que le capteur distingue en moyenne. Avec une mauvaise empreinte, il y en a moins. Le compte repart ensuite de zéro.",
+        "tries": "Essais de chaque sorte",
+        "tries_hint": "Autant de fois le doigt du propriétaire a été posé, et autant de doigts étrangers. Le dernier essai est dessiné.",
+        "agree_tile": "Points qui concordent",
+        "needed_tile": "Points exigés",
+        "strangers_tile": "Étrangers admis",
+        "owner_tile": "Propriétaire refusé",
+        "status": {
+          "count": "Points qui concordent : {{agree}}, exigés : {{needed}}.",
+          "owner_open": "Le doigt du propriétaire est reconnu.",
+          "owner_shut": "Le doigt du propriétaire est refusé : une erreur.",
+          "stranger_shut": "Le doigt étranger reste dehors.",
+          "stranger_open": "Le doigt étranger est admis : une erreur."
+        }
+      },
+      "sweet": {
+        "answer": "Dans ce modèle, le téléphone ne reconnaît pas le doigt à l’image entière. Il pose les points enregistrés sur les points lus de façon que le plus grand nombre coïncide, et il les compte. S’il y en a assez, il s’ouvre.",
+        "twelve": "Douze suffisent-ils ? Si l’on pose une seule fois les points d’un doigt étranger, 1,3 seulement concordent en moyenne, d’après le calcul d’une étude. Douze ou plus arriveraient environ une fois sur 2 milliards. Mais la comparaison cherche la meilleure de nombreuses positions, et beaucoup de doigts ont des crêtes au tracé semblable. Ainsi, les 100 doigts étrangers du premier tirage atteignent en moyenne 7,9 points, et 4 d’entre eux arrivent à douze.",
+        "caption": "Doigts étrangers quand 80 % des points sont lus : part des cas où autant de points concordent.",
+        "choice": "Si l’on exige plus de points, les étrangers restent plus sûrement dehors, mais le doigt du propriétaire est aussi plus souvent refusé. Quand 80 % des points sont lus, tout seuil de 14 à 21 points juge bien tous les essais du premier tirage. À 50 %, aucun n’y parvient. Il ne reste alors qu’à choisir l’erreur la moins grave."
+      },
+      "model": {
+        "intro": "La peau a des crêtes et, entre elles, des sillons. Là où une crête s’ajoute, soit elle commence seule, et l’on voit un arrêt ; soit un sillon commence au milieu d’une crête, et la crête se divise. Les deux sont le même genre d’endroit, si bien qu’une empreinte entière se dessine avec une seule formule.",
+        "lines": "Là où le cosinus de ψ est positif, il y a une crête, ailleurs un sillon. La première partie trace des crêtes régulières autour d’un centre. Chaque terme de la somme ajoute une crête à son point. Qu’il y apparaisse un arrêt ou une bifurcation résulte des autres points.",
+        "tolerance": "Deux empreintes du même doigt ne sont jamais tout à fait pareilles : la peau est pressée et étirée, et le capteur ne lit pas tout. La comparaison a donc besoin d’une tolérance.",
+        "agree": "Deux points concordent s’ils sont à 0,76 mm au plus l’un de l’autre et si leurs directions diffèrent de 22,5° au plus. Dans une étude, chacune de ces conditions valait pour 97,5 % des points du même doigt.",
+        "chance": "Combien de fois des points de doigts différents concordent-ils par hasard ? L’étude divise l’empreinte en M places et y répartit les points des deux doigts comme des cartes tirées.",
+        "once": "Voici la probabilité que, dans une seule position fixe, exactement q points concordent : ils doivent d’abord tomber à la même place, puis leurs directions doivent aussi correspondre.",
+        "study": "Pour deux doigts de 36 points chacun, l’étude donne 6,1 · 10⁻⁸ pour exactement douze points communs. Avec de vraies empreintes et un programme qui cherche la meilleure position, elle en a trouvé bien plus : avec des empreintes de 26 points en moyenne, 3 paires de doigts différents sur 100 en avaient dix ou plus en commun.",
+        "phone": "Un téléphone peut utiliser autre chose que des points. Apple écrit que Touch ID observe aussi d’infimes variations dues aux pores et n’enregistre aucune image du doigt. La probabilité qu’un doigt étranger soit pris pour un doigt enregistré serait de 1 sur 50 000. Un code à quatre chiffres se devine avec 1 chance sur 10 000.",
+        "police": "Pour la comparaison à la main, on exigeait en Angleterre et au pays de Galles au moins 16 points communs jusqu’en 2001 ; depuis, aucun nombre fixe n’y est plus imposé. Pour la France, Wikipédia cite 12 points. Dans cette comparaison, des personnes cherchent aussi des contradictions. Ce modèle ne compte que ce qui correspond.",
+        "touch_link": "Comment le verre remarque un doigt :",
+        "birthday_link": "Pourquoi, parmi beaucoup, deux correspondent plus facilement :"
+      },
+      "computed": {
+        "fingers": "Chaque doigt est un ovale de 12,2 mm sur 15,3 mm avec 36 points tirés au sort, jamais deux à moins de 1 mm. Cela fait 0,246 par millimètre carré, autant que dans un comptage sur 100 vraies empreintes. Les crêtes entourent un centre ou font demi-tour en boucle. Que deux doigts sur trois soient des boucles est une hypothèse.",
+        "place": "À chaque essai, le doigt se pose tourné au hasard, jusqu’à 20°, et décalé, jusqu’à 1 mm ; c’est aussi une hypothèse. Chaque point lu glisse un peu, de sorte que 97,5 % restent dans la tolérance. Une fois le doigt posé, la comparaison commence.",
+        "best": "Chaque point enregistré est posé sur chaque point lu, si une rotation de 30° au plus y suffit. Dans chaque position, on compte combien de points trouvent un partenaire. Le plus grand nombre est retenu.",
+        "fit": "À la fin, la meilleure position est ajustée à toutes ses paires tant que cela en apporte de nouvelles. On ne compare pas si un point est un arrêt ou une bifurcation : sur une empreinte peu nette, on ne les distingue pas à coup sûr.",
+        "picked": "Le premier tirage est choisi, parce que le doigt du propriétaire y a un tourbillon bien net. Les nouveaux tirages ne le sont plus.",
+        "left_out": "Sont omis les faux points, qu’un capteur voit là où il n’y en a pas, l’étirement de la peau, ainsi que les arcs et les triangles des vraies empreintes. Au milieu d’une boucle, la formule dessine parfois une crête trop large."
+      },
+      "symbols": {
+        "psi": "phase du dessin des crêtes",
+        "d": "distance au centre du dessin",
+        "w": "distance de crête à crête, 0,463 mm",
+        "pn": "sens de rotation au n-ième point, 1 ou −1",
+        "alpha": "angle sous lequel on voit l’endroit depuis le n-ième point",
+        "xy": "endroit sur le doigt",
+        "xyn": "endroit du n-ième point",
+        "dxy": "distances entre les deux points, en largeur et en longueur",
+        "dtheta": "différence entre les deux directions",
+        "r0": "tolérance de lieu, 0,762 mm",
+        "theta0": "tolérance de direction, 22,5°",
+        "P": "probabilité d’exactement q points qui concordent",
+        "q": "points qui concordent en lieu et en direction",
+        "rho": "points qui concordent en lieu",
+        "A": "probabilité que ρ points tombent à la même place",
+        "B": "probabilité que la direction de q d’entre eux corresponde aussi",
+        "M": "places sur l’empreinte",
+        "mn": "points enregistrés et points lus",
+        "l": "probabilité qu’à la même place la direction corresponde aussi, 0,267",
+        "N": "points qui concordent dans la meilleure position",
+        "phi": "rotation des points enregistrés",
+        "v": "décalage des points enregistrés",
+        "a": "1 si le i-ième point enregistré trouve un partenaire, sinon 0"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fingerprint_P": "probabilité d’exactement q points qui concordent",
+        "fingerprint_q": "points qui concordent en lieu et en direction",
+        "fingerprint_rho": "points qui concordent en lieu",
+        "fingerprint_M": "places sur l’empreinte",
+        "fingerprint_mn": "points enregistrés et points lus",
+        "fingerprint_l": "probabilité qu’à la même place la direction corresponde aussi, 0,267",
+        "fingerprint_area": "surface de l’empreinte",
+        "fingerprint_w": "distance de crête à crête, 0,463 mm",
+        "fingerprint_r0": "tolérance de lieu, 0,762 mm",
+        "fingerprint_D": "points par surface",
+        "fingerprint_ab": "demi-largeur et demi-hauteur de l’ovale",
+        "fingerprint_mean": "nombre moyen de points qui concordent",
+        "fingerprint_psi": "phase du dessin des crêtes",
+        "fingerprint_pn": "sens de rotation au n-ième point, 1 ou −1"
+      },
+      "cases": {
+        "fingerprint": {
+          "shared": {
+            "title": "Douze points communs sur 36",
+            "setting": "Le sixième doigt étranger du premier tirage : dans sa meilleure position, douze points concordent.",
+            "reads": "La probabilité d’exactement douze points qui concordent dans une seule position.",
+            "why": "Vérifie le calcul de l’étude sur son exemple le plus connu, 6,10 · 10⁻⁸. Le petit écart vient de ce que l’étude donne 0,267 arrondi."
+          },
+          "guideline": {
+            "title": "Les douze points d’une trace",
+            "setting": "Le sixième doigt étranger du premier tirage : dans sa meilleure position, douze points concordent.",
+            "reads": "La probabilité que les douze points d’une petite empreinte correspondent à douze points étrangers.",
+            "why": "Vérifie le même calcul là où tout doit correspondre. L’étude donne 1,22 · 10⁻²⁰."
+          },
+          "cells": {
+            "title": "104 places sur un petit capteur",
+            "setting": "Le début de la page : le doigt du propriétaire, 80 % des points lus.",
+            "reads": "La longueur totale des crêtes, divisée par le double de la tolérance.",
+            "why": "Vérifie en combien de places une empreinte se divise. Le capteur de l’étude voyait en moyenne 28 383 pixels, soit 73,2 mm²."
+          },
+          "density": {
+            "title": "36 points sur l’ovale",
+            "setting": "Le doigt du propriétaire, tous les points lus.",
+            "reads": "Le nombre de points, divisé par la surface de l’ovale.",
+            "why": "Vérifie si les points sont ici aussi serrés que sur de vrais doigts. Le comptage a donné 0,246 par millimètre carré."
+          },
+          "by_chance": {
+            "title": "En moyenne 1,34 point par hasard",
+            "setting": "Le dixième doigt étranger du premier tirage.",
+            "reads": "Points enregistrés fois points lus fois la probabilité du lieu et de la direction.",
+            "why": "Vérifie d’un coup toute la répartition pour une seule position. À la main : 36 · 29 · 0,267/208 = 1,34.",
+            "step": "Chaque point lu tombe à la place d’un point enregistré avec la probabilité m/M, et avec la probabilité l la direction correspond alors aussi. Cela vaut pour chacun des n points, et les moyennes s’additionnent."
+          },
+          "one_line": {
+            "title": "Un tour autour d’un point : une crête de plus",
+            "setting": "Le doigt du propriétaire, tous les points lus.",
+            "reads": "La phase, additionnée une fois autour du premier point, en tours entiers.",
+            "why": "Vérifie que chaque point ajoute exactement une crête. Sans point dans le cercle, on trouverait 0.",
+            "step": "Pendant le tour, l’angle par rapport au point lui-même augmente d’un tour entier. Toutes les autres parties de la phase reviennent à leur valeur de départ. Un tour de la phase, c’est une crête avec son sillon."
+          }
+        }
+      }
+    }
+  }
+}

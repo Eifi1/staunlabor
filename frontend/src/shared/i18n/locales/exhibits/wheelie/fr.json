@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "wheelie": {
+      "at": {
+        "bike": "Une moto et son pilote, vus de côté. Sous les roues, deux barres montrent ce que chacune porte. Le point au milieu est le centre de masse : on peut y imaginer toute la masse réunie.",
+        "you": "Accélérez de plus en plus et regardez ce qui reste à l’avant. Freinez ensuite : c’est maintenant la roue arrière qui s’allège. Déplacez le centre de masse, et la limite se déplace avec lui.",
+        "real": "Notre moto est calculée : un corps rigide sur deux roues, sans suspension et sans vent. Les nombres ne disent rien d’une moto réelle précise."
+      },
+      "view_scene": "Une moto et son pilote, de côté. Une flèche oblique va du centre de masse à la route, et sous chaque roue une barre indique sa charge",
+      "view_load": "La charge de la roue arrière et de la roue avant pour chaque accélération et chaque freinage : l’une monte quand l’autre baisse",
+      "view_hold": "La poussée qui garde en l’air la roue levée, selon son angle : elle tombe à zéro au point d’équilibre",
+      "view_trick": "Un triangle formé par le centre de masse et les deux endroits où les pneus touchent la route",
+      "scene": {
+        "rear": "arrière {{n}} N",
+        "front": "avant {{n}} N",
+        "time": "temps : {{s}} s",
+        "angle": "basculée : {{deg}}°"
+      },
+      "chart": {
+        "rear": "roue arrière",
+        "front": "roue avant",
+        "needed": "maintient la roue",
+        "held": "vos gaz ou votre frein",
+        "axis_push": "frein (−) et gaz (+), m/s²",
+        "axis_load": "charge, 100 % = tout le poids",
+        "axis_angle": "angle de la roue levée, degrés",
+        "axis_hold": "gaz, m/s²",
+        "axis_brake": "frein, m/s²",
+        "load_caption": "Qui porte combien ? Les lignes s’arrêtent là où le pneu ne transmet plus davantage de poussée. On voit la charge à l’instant où la poussée commence.",
+        "hold_caption": "Tant que la ligne pointillée est au-dessus de la courbe, la roue continue de monter. L’écart grandit à chaque degré."
+      },
+      "trick": {
+        "centre": "centre de masse",
+        "throttle": "gaz : {{g}} g",
+        "brake": "frein : {{g}} g",
+        "front_lifts": "la roue avant se lève",
+        "rear_lifts": "la roue arrière se lève",
+        "caption": "La moto du début. En pointillé, la traction vers le bas à l’arrêt ; en couleur, la traction oblique aux deux limites."
+      },
+      "play": {
+        "title": "Mettez les gaz",
+        "hint": "Poussez le curseur lentement vers la droite, jusqu’à ce que la roue avant se lève. Puis vers la gauche : qu’est-ce qui se lève au freinage ?",
+        "caption": "Les roues, l’empattement et le centre de masse sont à la même échelle ; la machine et le pilote sont une esquisse. La flèche est la traction du poids et de l’inertie ensemble. L’image s’arrête au point d’équilibre. Le modèle tourne autour d’un endroit fixe : c’est pourquoi le pneu s’enfonce un peu dans la route.",
+        "machine": "Véhicule",
+        "machines": {
+          "sport": "moto",
+          "bicycle": "vélo",
+          "long": "longue et basse"
+        },
+        "just_up": "Gaz jusqu’au décollage",
+        "just_over": "Frein jusqu’au décollage",
+        "push": "Gaz (+) et frein (−)",
+        "push_hint": "À quel rythme le véhicule doit gagner ou perdre de la vitesse. 9,8 m/s² font 1 g, autant que la chute libre.",
+        "height": "Hauteur du centre de masse",
+        "height_hint": "Au-dessus de la route, pilote compris.",
+        "centre": "Centre de masse en avant de la roue arrière",
+        "centre_hint": "Mesuré à l’horizontale, depuis l’endroit où le pneu arrière touche la route.",
+        "wheelbase": "Empattement",
+        "wheelbase_hint": "D’une roue à l’autre. Il change la charge, mais pas la limite à l’accélération.",
+        "mass": "Masse avec pilote",
+        "mass_hint": "Elle change la charge, mais aucune des deux limites.",
+        "grip": "Adhérence des pneus",
+        "grip_hint": "Un pneu pousse au plus ce nombre de fois sa charge. 1,2 est supposé, pour un pneu très adhérent sur route sèche.",
+        "in_g": "= {{g}} g",
+        "liftoff_tile": "La roue avant se lève à",
+        "tip_tile": "La roue arrière se lève au freinage à",
+        "drive_tile": "Le pneu arrière ne transmet pas plus de",
+        "brake_tile": "Le pneu avant seul ne freine pas plus de",
+        "foot_tile": "La flèche touche la route à cette distance en avant de la roue arrière",
+        "balance_tile": "Point d’équilibre de la roue avant",
+        "hold_tile": "Gaz qui maintiennent la roue à mi-chemin",
+        "power_tile": "Puissance pour la lever à 50 km/h",
+        "status": {
+          "rest": "Sans gaz ni frein, la roue avant porte {{front}} % du poids, la roue arrière {{rear}} %.",
+          "drive": "La roue avant porte encore {{share}} % du poids. À {{a}} m/s², il ne reste rien.",
+          "drive_never": "La roue avant porte encore {{share}} % du poids. Ici, elle ne peut pas se lever : au-dessus de {{a}} m/s², la roue arrière patine d’abord.",
+          "drive_slip": "La roue arrière patine : le pneu ne transmet pas plus de {{a}} m/s². La roue avant reste au sol.",
+          "drive_up": "La roue avant se lève. Si les gaz restent ainsi, le point d’équilibre est atteint après {{s}} s.",
+          "drive_slow": "La roue avant se lève, mais lentement : après {{s}} s, le point d’équilibre n’est pas encore atteint.",
+          "brake": "La roue arrière porte encore {{share}} % du poids. À un freinage de {{a}} m/s², il ne reste rien.",
+          "brake_never": "La roue arrière porte encore {{share}} % du poids. Ici, elle ne peut pas se lever : au-dessus de {{a}} m/s², la roue avant glisse d’abord.",
+          "brake_slip": "La roue avant glisse : à elle seule, elle ne freine pas plus de {{a}} m/s². La roue arrière reste au sol.",
+          "brake_up": "La roue arrière se lève. Si le frein reste ainsi, le point d’équilibre est atteint après {{s}} s.",
+          "brake_slow": "La roue arrière se lève, mais lentement : après {{s}} s, le point d’équilibre n’est pas encore atteint.",
+          "slip_too": "Le pneu glisse en même temps et ne transmet que {{a}} m/s²."
+        }
+      },
+      "sweet": {
+        "trick": "La route pousse tout en bas, sur le pneu arrière. La masse à accélérer se trouve plus haut. La poussée en bas et la masse paresseuse en haut font basculer la moto vers l’arrière, et seul son poids s’y oppose.",
+        "pull": "Une seule flèche suffit à le lire. Prenez ensemble le poids, qui tire vers le bas, et l’inertie, qui tire vers l’arrière à l’accélération : cela donne une traction oblique. Tant qu’elle touche la route entre les roues, les deux restent au sol. Si elle tombe juste sous la roue arrière, la roue avant ne porte plus rien.",
+        "foot": "C’est à cette distance en avant de la roue arrière que la traction oblique touche la route. Sans gaz, c’est la distance b, un peu moins à chaque peu de gaz, et à zéro la roue avant se lève.",
+        "after": "Ensuite, cela devient délicat. Une fois la roue en l’air, le centre de masse est plus haut et plus en arrière, et moins de gaz suffiraient à la tenir là. Si on laisse les gaz tels quels, la moto bascule donc de plus en plus vite. Au point d’équilibre, le centre de masse est juste au-dessus de la roue arrière, et il ne faudrait plus de gaz du tout."
+      },
+      "model": {
+        "intro": "Deux roues portent le poids, et la route pousse sur la roue arrière. Si l’on calcule la rotation autour de l’endroit où un pneu repose, il ne reste que la charge de l’autre roue.",
+        "loads": "La charge à l’avant et à l’arrière. Ensemble, elles font tout le poids. Ce qui disparaît à l’avant s’ajoute à l’arrière : pour une poussée a, la quantité m·a·h/L. Au freinage, a est négative et tout s’inverse.",
+        "load_numbers": "Avec les valeurs du début, chaque roue porte 1177 N à l’arrêt. À 5 m/s², il reste 577 N à l’avant et il y a 1777 N à l’arrière.",
+        "limits": "À la première accélération, la roue avant ne porte plus rien ; à la seconde décélération, la roue arrière. La masse n’apparaît dans aucune des deux.",
+        "limit_numbers": "Notre centre de masse est à 70 cm en avant de la roue arrière et à 70 cm de haut, ce qui donne 1,00 g. S’il recule de 10 cm, 0,86 g suffit. Sur un vélo à position droite, il est, d’après Wikipédia, à environ 60 cm derrière la roue avant et à 120 cm de haut : au freinage, la roue arrière se lève alors dès 0,5 g.",
+        "measured": "Un bureau d’ingénieurs l’a mesuré sur trois motos sportives, freinées à l’avant jusqu’au basculement : 0,80 à 0,86 g en moyenne. Notre moto atteindrait 1,00 g. Le résumé ne dit pas où était le centre de masse des trois, et le nôtre est supposé.",
+        "grip_intro": "Pour que la roue se lève, il faut aussi que la route encaisse la poussée. Un pneu pousse au plus μ fois sa charge.",
+        "grip": "Voilà l’accélération que peut donner le pneu arrière tant que les deux roues sont au sol. Plus la charge passe à l’arrière, mieux il tient. Si μ est au moins aussi grand que b/h, la roue avant se lève avant que la roue arrière patine.",
+        "grip_numbers": "Il faut pour cela à notre moto une adhérence d’au moins 1,0. Pour du caoutchouc sur de l’asphalte sec, Wikipédia donne souvent 0,5 à 0,8. Avec 0,8, seuls 6,5 m/s² seraient possibles, et la roue avant resterait au sol. C’est pourquoi les machines longues et basses glissent plutôt qu’elles ne lèvent une roue.",
+        "power": "La puissance minimale pour lever la roue. Elle croît avec la vitesse : c’est donc plus facile lentement que vite. Le vent n’est pas compté.",
+        "power_numbers": "Il faut à notre moto 32,7 kW à 50 km/h, et le double à 100 km/h.",
+        "countersteer": "Comment une moto entre dans un virage, c’est ce que montre"
+      },
+      "computed": {
+        "system": "Une fois la roue levée, la moto tourne comme un corps rigide autour de l’endroit où l’autre roue repose.",
+        "turn": "La poussée fait monter la moto, le poids la ramène. À chaque degré, le bras de levier de la poussée s’allonge et celui du poids raccourcit.",
+        "turn_numbers": "À 11 m/s², notre moto est au point d’équilibre après 0,99 s, à 45°, et y tourne à 161 degrés par seconde.",
+        "hold": "Ces gaz garderaient la roue en l’air à l’angle θ. Au sol, c’est la limite pour se lever ; au point d’équilibre, c’est zéro.",
+        "cartpole": "Un chariot qui garde une tige debout résout le même problème :",
+        "solved": "Les charges et les limites sont des formules. La page calcule la rotation par pas de 1 ms avec la méthode de Runge-Kutta, jusqu’au point d’équilibre, pendant 3 s au plus. Le freinage part de 90 km/h, avec le frein avant seul.",
+        "assumed": "La masse de 240 kg et l’inertie au basculement viennent d’un modèle publié de moto de course. L’empattement de 1,4 m est celui d’une moto sportive. Sont supposés la position du centre de masse et l’adhérence, pour le vélo aussi sa masse et son empattement, et tout ce qui concerne la machine longue et basse.",
+        "left_out": "On a laissé de côté la suspension, la traction de la chaîne, le vent et les mouvements du pilote. Il manque aussi que les roues elles-mêmes doivent tourner plus vite : cela lève la roue avant un peu plus tôt. Et la charge que la montée change sur le pneu n’est pas comptée dans l’adhérence."
+      },
+      "symbols": {
+        "Nf": "charge de la roue avant",
+        "Nr": "charge de la roue arrière",
+        "m": "masse avec pilote",
+        "a": "accélération, négative au freinage",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "L": "empattement",
+        "b": "distance du centre de masse en avant de la roue arrière",
+        "h": "hauteur du centre de masse",
+        "amax": "accélération à laquelle la roue avant se lève",
+        "dmax": "décélération à laquelle la roue arrière se lève",
+        "amu": "plus grande accélération transmise par le pneu arrière",
+        "mu": "adhérence du pneu, sans unité",
+        "P": "puissance nécessaire",
+        "v": "vitesse",
+        "theta": "angle dont la moto a basculé",
+        "phi": "angle du centre de masse au-dessus de la route, vu de la roue arrière, au sol",
+        "r": "distance du centre de masse à l’endroit où le pneu repose",
+        "k": "rayon de giration, 0,5 m : à quel point la masse est répartie autour de son centre",
+        "ahold": "gaz qui gardent la roue en l’air",
+        "x": "endroit où la traction oblique touche la route, mesuré en avant de la roue arrière"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelie": {
+          "liftoff": {
+            "title": "La roue se lève à 14,7 m/s²",
+            "setting": "Empattement 1,5 m, centre de masse à 75 cm en avant de la roue arrière et à 50 cm de haut : les mesures d’un modèle publié.",
+            "reads": "La formule de Wikipédia, « Wheelie ».",
+            "why": "Vérifie la limite où la roue avant ne porte plus rien."
+          },
+          "transfer": {
+            "title": "À 5 m/s², 600 N passent à l’arrière",
+            "setting": "La moto du début, gaz 5 m/s².",
+            "reads": "L’équation du transfert de charge de Wikipédia.",
+            "why": "Vérifie combien de charge la roue avant perd à l’accélération."
+          },
+          "bicycle": {
+            "title": "Le vélo droit bascule à un demi-g",
+            "setting": "Centre de masse à 60 cm derrière la roue avant et à 120 cm de haut.",
+            "reads": "Pour ces mesures, Wikipédia donne 0,5 g au plus.",
+            "why": "Vérifie la limite au freinage où la roue arrière se lève."
+          },
+          "sliding": {
+            "title": "Les deux roues glissent : encore 235 N à l’arrière",
+            "setting": "La moto du début, freinée à 0,8 g ; le curseur affiche −7,8.",
+            "reads": "La formule de Wikipédia pour deux roues bloquées avec une adhérence de 0,8.",
+            "why": "Vérifie la charge de la roue arrière peu avant la limite."
+          },
+          "power": {
+            "title": "32,7 kW pour lever la roue à 50 km/h",
+            "setting": "La moto du début.",
+            "reads": "La puissance minimale de Wikipédia, « Wheelie ».",
+            "why": "Vérifie la puissance minimale nécessaire."
+          },
+          "turning": {
+            "title": "Au point d’équilibre à 2,81 rad/s",
+            "setting": "La moto du début, gaz 11 m/s².",
+            "reads": "L’énergie : le travail de la poussée et du poids jusque-là.",
+            "why": "Vérifie la rotation que la page calcule pas à pas.",
+            "step": "Par kilogramme, la poussée fournit le travail a·b, car le centre de masse recule de b. Le poids en retire g·(r − h), car il monte de r − h. Ce qui reste est l’énergie de la rotation."
+          }
+        }
+      },
+      "symbols": {
+        "wheelie_a": "accélération",
+        "wheelie_g": "accélération de la pesanteur",
+        "wheelie_b": "distance du centre de masse en avant de la roue arrière",
+        "wheelie_h": "hauteur du centre de masse",
+        "wheelie_L": "empattement",
+        "wheelie_m": "masse avec pilote",
+        "wheelie_amin": "plus petite accélération qui lève la roue",
+        "wheelie_dN": "charge qui passe de la roue avant à la roue arrière",
+        "wheelie_dmax": "plus grande décélération avant le basculement",
+        "wheelie_c": "distance du centre de masse derrière la roue avant",
+        "wheelie_Nr": "charge de la roue arrière",
+        "wheelie_mu": "adhérence des pneus",
+        "wheelie_P": "puissance minimale nécessaire",
+        "wheelie_v": "vitesse",
+        "wheelie_omega": "vitesse de rotation au point d’équilibre",
+        "wheelie_k": "rayon de giration",
+        "wheelie_r": "distance du centre de masse à l’appui de la roue arrière"
+      }
+    }
+  }
+}

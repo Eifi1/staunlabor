@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "bicyclepump": {
+      "at": {
+        "pump": "Une pompe à vélo se trouve à côté d’un pneu. En pompant fort, on sent au bout d’un moment que la pompe chauffe.",
+        "play": "Ici, la pompe est coupée en deux. Le même coup se répète sans cesse, dans un pneu à la pression que vous choisissez : rapide ou très lent."
+      },
+      "view_pump": "Une pompe à vélo en coupe, reliée à un pneu par un tuyau",
+      "view_force": "La force de la main selon la course du piston, rapide et très lent",
+      "view_heat": "La température de l’air à la fin d’un coup selon la pression du pneu",
+      "play": {
+        "title": "Enfoncez le piston",
+        "hint": "Augmentez la pression du pneu et lisez la température de l’air. Choisissez ensuite « très lentement ».",
+        "manner": "Comment on pompe",
+        "quick": "vite",
+        "slow": "très lentement",
+        "caption": "Pas à l’échelle. Plus l’orange est vif, plus l’air est chaud. Les points représentent l’air d’un coup. Ici, la pression du pneu ne change pas d’un coup à l’autre.",
+        "bar": "Surpression dans le pneu",
+        "bar_hint": "Ce que montre le manomètre : de combien la pression du pneu dépasse celle de l’air extérieur.",
+        "tyre": "Volume d’air du pneu",
+        "tyre_hint": "Un pneu large de 28 mm sur une jante de 622 mm contient environ 1,3 L, un pneu de 57 mm environ 5,4 L.",
+        "bore": "Diamètre de la pompe",
+        "bore_hint": "Mesuré à l’intérieur.",
+        "stroke": "Longueur de la course",
+        "hot_tile": "Air à la fin du coup",
+        "force_tile": "Force de la main à la fin",
+        "air_tile": "Air d’un coup",
+        "strokes_tile": "Coups, à partir d’un pneu à plat",
+        "total_tile": "Travail de tous ces coups",
+        "metal_tile": "Échauffement de 100 g de métal par ce travail, au plus",
+        "status": {
+          "quick": "En pompant vite, l’air entre dans le pneu à {{celsius}} °C. Ce coup coûte {{work}} à la main ; très lentement, ce serait {{other}}.",
+          "slow": "En pompant très lentement, l’air reste à {{celsius}} °C. Ce coup coûte {{work}} à la main ; vite, ce serait {{other}}."
+        }
+      },
+      "drawn": {
+        "air": "air dans la pompe : {{celsius}} °C",
+        "pressure": "surpression dedans : {{bar}} bar",
+        "push": "la main pousse avec {{force}} N",
+        "shut": "valve fermée, l’air se comprime",
+        "open": "valve ouverte, l’air passe",
+        "draws": "piston levé, l’air frais entre",
+        "tyre": "pneu"
+      },
+      "chart": {
+        "way": "course du piston (cm)",
+        "force": "force de la main (N)",
+        "quick": "vite : {{work}}",
+        "slow": "très lentement : {{work}}",
+        "force_caption": "L’aire sous la ligne est le travail de la main. Là où la ligne se casse, la valve s’ouvre ; à partir de là, la force reste la même.",
+        "bar": "surpression dans le pneu (bar)",
+        "celsius": "air à la fin du coup (°C)",
+        "quick_line": "vite, sans perte de chaleur",
+        "slow_line": "très lentement",
+        "heat_caption": "La température que l’air atteint dans le modèle, selon la pression du pneu. Le point est votre réglage ci-dessus."
+      },
+      "model": {
+        "intro": "Le piston comprime l’air dans la pompe. La main fournit un travail, et cette énergie se retrouve dans l’air : il devient brûlant. Le modèle connaît deux cas limites. Dans le premier, le coup est si rapide que l’air ne peut céder aucune chaleur.",
+        "heat": "La température de l’air dépend seulement du facteur par lequel la pression est multipliée. Températures et pressions sont absolues. À 6 bar de surpression, la pression vaut 6,9 fois celle de l’extérieur, et 20 °C deviennent 236 °C.",
+        "valve": "Quand la pression dans la pompe atteint celle du pneu, la valve s’ouvre. Dans le coup rapide du départ, le piston a alors déjà fait 75 % de sa course. Sur le reste, il pousse l’air chaud dans le pneu.",
+        "quick": "Le travail de la main lors d’un coup rapide : comprimer, puis pousser dans le pneu. L’air extérieur aide, car il appuie sur le piston par le haut ; sa part est déduite.",
+        "slow": "Dans le second cas limite, le coup est si lent que l’air reste toujours aussi frais que la pompe. Il coûte alors moins de travail : 28,9 J au lieu de 38,5 J avec le réglage de départ. Tout ce travail passe dans la pompe sous forme de chaleur.",
+        "between": "Un vrai coup de pompe se situe entre les deux. Une partie de la chaleur va dans le pneu avec l’air, une autre reste dans le métal. Ce modèle ne dit pas quelle est la part de chacune."
+      },
+      "computed": {
+        "intro": "Ici, le pneu a dès le départ tout son volume, mais encore aucune surpression. Le modèle suppose qu’avant chaque coup son air est revenu à 20 °C.",
+        "strokes": "Le nombre de coups. Chacun apporte la même quantité d’air : une pompe pleine à la pression extérieure. Avec le réglage de départ, il en faut 53.",
+        "total": "Le travail de tous les coups réunis. Les premiers sont faciles, les derniers durs ; l’intégrale les additionne tous. Pompé vite, le pneu de départ coûte 1225 J.",
+        "metal": "De combien 100 g d’aluminium s’échaufferaient si tout ce travail y restait sous forme de chaleur. La compression ne peut pas chauffer davantage la pompe dans son ensemble. Les 100 g sont supposés.",
+        "left_out": "Sont laissés de côté : le frottement du piston, qui chauffe lui aussi une pompe, l’air qui reste au fond du corps de pompe et dans le tuyau, les valves qui exigent une pression propre pour s’ouvrir et un pneu qui s’étire."
+      },
+      "sweet": {
+        "answer": "Parce que la main comprime l’air. Son travail rend l’air brûlant, et une partie de cette chaleur passe dans le métal de la pompe. S’y ajoute le frottement du piston, qui n’est pas calculé ici.",
+        "metal": "Pourquoi la pompe devient-elle seulement tiède si l’air atteint 236 °C dans le modèle ? Un coup du réglage de départ ne contient que 0,18 g d’air. Pour chaque degré, 100 g d’aluminium absorbent environ 500 fois plus de chaleur. Si le travail de tout le gonflage restait dans le métal, celui-ci s’échaufferait de 14 °C. En bas, là où l’air est le plus chaud, cela peut être davantage.",
+        "alone": "L’astuce : la température de l’air lors d’un coup rapide ne dépend que de la pression. La taille de la pompe et celle du pneu n’y changent rien. Une pompe étroite se pousse plus facilement, mais demande plus de coups, et dans le modèle le travail est finalement le même.",
+        "later": "En pompant vite, de l’air chaud entre dans le pneu. En refroidissant, il fait baisser la pression. Si l’air d’un pneu à 6 bar était encore 10 °C plus chaud que dehors, le manomètre montrerait 0,24 bar de plus qu’après refroidissement.",
+        "kept": "La limite de cet effet : si le pneu gardait dès le début toute la chaleur des coups rapides, voici quelle serait sa pression absolue juste après le gonflage.",
+        "limit": "Un pneu qui affiche {{bar}} bar une fois refroidi afficherait alors d’abord {{kept}} bar. Aucun vrai pneu ne va jusque-là : il cède de la chaleur déjà pendant le gonflage.",
+        "piston": "Jusqu’où il faut comprimer l’air pour que du coton prenne feu, c’est ce que montre :",
+        "tyre": "Le rapport entre la pression du pneu et son empreinte sur la route, c’est ce que montre :"
+      },
+      "symbols": {
+        "T": "la température absolue de l’air à la fin du coup",
+        "T0": "la température absolue à l’extérieur",
+        "p": "la pression absolue dans le pneu",
+        "p0": "la pression absolue à l’extérieur",
+        "V0": "le volume d’un coup",
+        "V": "le volume d’air du pneu",
+        "N": "le nombre de coups",
+        "pmax": "la pression absolue d’un pneu qui garderait toute la chaleur",
+        "W1": "le travail de la main lors d’un coup rapide",
+        "W2": "le travail de la main lors d’un coup très lent",
+        "WN": "le travail de la main pour tous les coups",
+        "Wp": "le travail d’un coup quand le pneu est justement à cette pression",
+        "pp": "la pression absolue dans le pneu pendant le gonflage",
+        "dT": "l’échauffement du métal",
+        "m": "la masse du métal",
+        "c": "la capacité thermique massique de l’aluminium"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bicyclepump_T": "la température absolue de l’air à la fin du coup",
+        "bicyclepump_T0": "la température absolue à l’extérieur",
+        "bicyclepump_p": "la pression absolue dans le pneu",
+        "bicyclepump_p0": "la pression absolue à l’extérieur",
+        "bicyclepump_V0": "le volume d’un coup",
+        "bicyclepump_V": "le volume d’air du pneu",
+        "bicyclepump_N": "le nombre de coups",
+        "bicyclepump_pmax": "la pression absolue d’un pneu qui garderait toute la chaleur",
+        "bicyclepump_W": "le travail de la main lors d’un coup rapide",
+        "bicyclepump_F": "la force de la main à la fin du coup",
+        "bicyclepump_d": "le diamètre de la pompe"
+      },
+      "cases": {
+        "bicyclepump": {
+          "sixth": {
+            "title": "Comprimé au sixième : 600 K",
+            "setting": "Coup rapide à 11,4 bar de surpression. C’est la pression atteinte quand l’air est comprimé au sixième de son volume sans perte de chaleur.",
+            "reads": "La température absolue de l’air à la fin du coup.",
+            "why": "Vérifie l’échauffement sur un exemple résolu d’un manuel, le cylindre d’un moteur de voiture. Le livre part de 293 K, la page de 293,15 K."
+          },
+          "strokes": {
+            "title": "Un pneu grand comme 100 pompes : 200 coups",
+            "setting": "Pompe de 15 mm de diamètre, course de 10 cm ; le pneu contient 1,77 L, cent fois plus. Surpression de 2,03 bar, soit 2 atm.",
+            "reads": "Le nombre de coups, à partir d’un pneu à plat.",
+            "why": "Vérifie le décompte des coups. Deux atmosphères de surpression, c’est encore deux fois le pneu plein d’air, donc 200 pompes pleines."
+          },
+          "kept": {
+            "title": "Un pneu qui garde toute la chaleur : 4,65 atm",
+            "setting": "Coups rapides jusqu’à 2,03 bar de surpression, soit 3 atm en absolu après refroidissement.",
+            "reads": "La pression absolue juste après le gonflage, si le pneu gardait toute la chaleur.",
+            "why": "Vérifie la limite du pneu chaud sur l’exemple de la source. Sans arrondi, on trouve 4,656 atm."
+          },
+          "work": {
+            "title": "Un coup à 3 atm : 19,3 J",
+            "setting": "Pompe de 25 mm de diamètre, course de 30 cm, surpression de 2,03 bar, pompage rapide.",
+            "reads": "Le travail de la main pour ce coup.",
+            "why": "Vérifie le travail, y compris la part fournie par l’air extérieur.",
+            "step": "La source donne le travail total sur l’air : 2,29 fois p₀V₀. Une fois p₀V₀ est fournie par l’air extérieur, qui appuie sur le piston. Il reste 1,29 fois pour la main. Ici, p₀V₀ vaut 14,9 J, ce qui donne 19,3 J."
+          },
+          "push": {
+            "title": "La force à 2,4 bar : 118 N",
+            "setting": "Pompe de 25 mm de diamètre, surpression de 2,4 bar.",
+            "reads": "La force de la main à la fin du coup.",
+            "why": "Vérifie l’aire et les unités sur la pompe d’un manuel.",
+            "step": "Le piston mesure 4,91 cm². À 2,4 bar, l’air appuie sur chaque centimètre carré avec 24 N de plus que l’air extérieur. Cela donne 118 N."
+          }
+        }
+      }
+    }
+  }
+}

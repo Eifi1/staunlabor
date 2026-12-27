@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "supercooling": {
+      "at": {
+        "tubes": "In einem Kältebad stehen zehn Glasröhrchen mit sehr reinem Wasser. Das Bad ist kälter als null Grad, das Wasser auch, und doch ist es flüssig: Es ist unterkühlt. Klopft man an ein solches Röhrchen, schiessen oft augenblicklich Eisnadeln hindurch.",
+        "page": "Hier stellen Sie das Bad kälter oder wärmer, klopfen, werfen ein Eiskorn hinein oder warten eine Stunde lang ab. Wie lange das Wasser wartet, ist an einem Röhrchen mit 0.2 ml gemessen, das über 290-mal gefroren und wieder aufgetaut wurde. Von −3.15 °C an wirkt ein Klopfen hier jedes Mal; das haben wir so gesetzt."
+      },
+      "view_rack": "Zehn Glasröhrchen in einem Kältebad: blau, solange das Wasser flüssig ist, voller Nadeln, sobald darin Eis ist",
+      "view_chance": "Die Chance auf Eis in einer Stunde über der Temperatur des Bads: zwei steile Kurven, die mit Silberiodid bei etwa −5 °C, die des reinen Wassers bei etwa −12 °C; ein Punkt zeigt das Bad",
+      "view_seed": "Der kleinste Eiskeim, der wächst, über der Temperatur: rund 54 nm bei −1 °C, 6.7 nm bei −8 °C, gut 3 nm bei −16 °C",
+      "scene": {
+        "bath": "Bad: {{cold}} °C",
+        "clock": "{{minutes}} min gewartet",
+        "liquid": "Flüssig: {{still}}, bei {{cold}} °C",
+        "frozen": "Gefroren: {{iced}}, bei 0 °C, zu {{ice}} % Eis",
+        "no_ice": "Gefroren: keines"
+      },
+      "chart": {
+        "axis_bath": "Bad, °C",
+        "axis_chance": "Chance auf Eis in einer Stunde, je Röhrchen",
+        "axis_seed": "kleinster Keim, der wächst: Radius in nm",
+        "iodide": "mit Silberiodid",
+        "glass": "reines Wasser",
+        "grows": "grösserer Keim: wächst",
+        "melts": "schmilzt",
+        "caption": "Wie leicht ein Röhrchen von selbst gefriert, im Modell: In zwei, drei Grad kippt es von fast nie auf fast sicher. Gemessen ist etwa von −4 bis −7 °C mit Silberiodid und von −12 bis −15 °C ohne; der Rest ist die weitergeführte Formel.",
+        "seed_caption": "Unter der Kurve schmilzt ein Keim wieder, darüber wächst er. Je kälter das Wasser, desto kleiner darf er sein."
+      },
+      "play": {
+        "title": "Klopfen Sie an kaltes Wasser",
+        "hint": "Klopfen Sie zuerst bei −8 °C. Lassen Sie dann eine Stunde laufen, ohne zu klopfen, und machen Sie das Bad Schritt für Schritt kälter.",
+        "caption": "Die Stunde läuft in 15 Sekunden ab. Je mehr Nadeln, desto grösser der Anteil Eis; wie schnell Eis wirklich wächst, zeigt das Bild nicht. Auch nicht, dass das Bad die gefrorenen Röhrchen danach langsam ganz durchfrieren lässt.",
+        "tap": "Klopfen",
+        "ice": "Eiskorn",
+        "water": "Im Röhrchen",
+        "glass": "reines Wasser",
+        "iodide": "mit Silberiodid",
+        "below": "Grad unter null",
+        "below_hint": "So kalt sind Bad und Wasser. 8 heisst −8 °C.",
+        "chance": "Chance auf Eis in einer Stunde, je Röhrchen",
+        "seed": "Kleinster Keim, der wächst: Radius",
+        "molecules": "Moleküle in diesem Keim, rund",
+        "ice_tile": "Eis gleich nach dem Gefrieren",
+        "status": {
+          "start": "Zehn Röhrchen bei −{{below}} °C, alle flüssig. Klopfen Sie, oder lassen Sie die Stunde laufen.",
+          "liquid": "Nach {{minutes}} min bei −{{below}} °C sind alle zehn noch flüssig.",
+          "some": "Nach {{minutes}} min bei −{{below}} °C von selbst gefroren: {{frozen}} von zehn.",
+          "all": "Alle zehn sind von selbst gefroren. Jedes hat sich dabei auf 0 °C erwärmt, und {{ice}} % seines Wassers sind Eis.",
+          "tap": "Einmal geklopft, und in allen zehn ist Eis. Sie haben sich von −{{below}} auf 0 °C erwärmt, und {{ice}} % des Wassers sind Eis.",
+          "ice": "Ein Eiskorn in jedem Röhrchen, und in allen zehn wächst Eis. Sie haben sich von −{{below}} auf 0 °C erwärmt, und {{ice}} % des Wassers sind Eis.",
+          "weak": "Geklopft, und nichts geschieht: Wärmer als −{{limit}} °C lässt diese Seite kein Klopfen wirken. Ein Eiskorn wirkt immer."
+        }
+      },
+      "model": {
+        "intro": "Eis braucht einen Anfang: einen Keim aus vielen tausend Molekülen, hier als Kugel gerechnet; wie viele es sein müssen, hängt von der Kälte ab. Sein Inneres spart Energie, denn unter null ist Eis der günstigere Zustand. Seine Oberfläche kostet welche. Beim kleinen Keim überwiegt die Oberfläche.",
+        "energy": "Was ein Keim an Energie kostet: seine Oberfläche mal ihren Preis, minus sein Volumen mal den Gewinn. Der Gewinn wächst mit den Graden unter null.",
+        "critical": "Der Gipfel dieses Energiebergs: der Radius, von dem an ein Keim wächst, und die Energie bis dorthin.",
+        "critical_numbers": "Bei −8 °C sind das 6.7 nm, rund 39 000 Moleküle, und der Berg ist etwa 1500-mal so hoch wie die Wärmeenergie: Mitten im Wasser entsteht so ein Keim nie. Gerechnet ist mit 0.030 J/m²; Messungen liegen zwischen 0.025 und 0.035, der Radius also zwischen 5.6 und 7.8 nm.",
+        "rate": "Wie oft ein Röhrchen je Sekunde gefriert, und die Chance, dass es bis zur Zeit t geschehen ist. An einer Oberfläche bleibt vom Berg nur der Anteil f.",
+        "measured": "Das Eis beginnt darum am Glas oder an einem Kristall. Heneghan, Wilson und Haymet haben 2002 dasselbe Röhrchen mit 0.2 ml reinem Wasser 294-mal gefrieren lassen und mit einem Kristall aus Silberiodid 354-mal. P und f sind Anpassungszahlen, keine gezählten Anläufe. Sie folgen aus zwei Wartezeiten, die an den Kurven der Forscher abgelesen sind: Mit Silberiodid wartet das Wasser bei −4.8 °C im Mittel 4100 s, bei −5.6 °C noch 770 s. Ohne den Kristall gilt dasselbe 7.65 Grad tiefer.",
+        "rate_numbers": "So kippt es schnell: Reines Wasser gefriert im Modell bei −11 °C mit 2 % Chance in einer Stunde, bei −12 °C mit 26 %, bei −13 °C mit 94 %. Bei −8 °C wartet es rechnerisch rund 80 000 Jahre. Das ist die Formel weit unter die Messung hinaus verlängert und keine Zusage: Ein Staubkorn genügt, und es geht schneller.",
+        "ice": "Wie viel sofort zu Eis wird: Gefrierendes Wasser gibt Wärme ab. Das Eis wächst, bis diese Wärme den Rest auf 0 °C gebracht hat. Bei −8 °C ist dann ein Zehntel Eis; auf einen Schlag ganz gefrieren würde Wasser erst bei −79 °C.",
+        "tap": "Das Klopfen ist nicht gerechnet, sondern gesetzt: Es wirkt hier von −3.15 °C an jedes Mal. In alten Versuchen, die Claudia Marcolli 2017 gesammelt hat, liessen Stösse und Schütteln Wasser bei bis zu −3 °C gefrieren. Wie sie das tun, ist umstritten; womöglich dehnt der Stoss das Wasser für einen Augenblick, oder kleine Blasen fallen darin zusammen."
+      },
+      "computed": {
+        "closed": "Alles folgt direkt aus den Formeln, ohne Zeitschritte. Die beiden Unbekannten P und f sind für jedes Wasser so bestimmt, dass die Kurve durch die zwei abgelesenen Wartezeiten geht.",
+        "draw": "Wann ein Röhrchen gefriert, lost die Seite aus: In jedem Augenblick ist die Chance gleich gross, egal wie lange es schon wartet. Beim Neustart wird neu gelost.",
+        "cooled": "Eine Unstimmigkeit bleibt. Die Forscher haben das Wasser gleichmässig gekühlt, um 1.08 Grad in der Minute, und daraus die Kurven für feste Temperaturen berechnet. Die Hälfte war bei −13.78 °C gefroren, mit Silberiodid bei −6.13 °C. Rechnen wir mit den abgelesenen Wartezeiten zurück, kommen wir auf −14.9 und −7.7 °C. Warum, wissen wir nicht.",
+        "left_out": "Weggelassen: Staub, andere Gefässe und grössere Mengen Wasser, die meist früher gefrieren; dass sich Wärmekapazität und Oberfläche mit der Kälte etwas ändern; wie schnell das Eis wächst; und das langsame Durchfrieren danach."
+      },
+      "sweet": {
+        "trick": "Ja: Wasser kann unter null flüssig bleiben, solange ihm ein Anfang fehlt. Null Grad ist die Temperatur, bei der Eis schmilzt. Damit Wasser gefriert, muss zuerst ein Keim da sein, und ein zu kleiner Keim ist fast nur Oberfläche und schmilzt wieder, auch unter null. Bei −1 °C muss er 54 nm Radius haben, bei −8 °C noch 6.7 nm.",
+        "help": "Ein Eiskorn, das man sieht, ist längst gross genug und erspart das Warten. An manchen Oberflächen, etwa an Silberiodid, bildet sich ein Keim viel leichter. Darum gefriert dasselbe Wasser damit rund acht Grad wärmer. Leitungswasser und Regen enthalten fast immer etwas, woran Eis beginnt; Wikipedia nennt für verunreinigtes Wasser −5 °C oder wärmer.",
+        "tenth": "Nach dem Klopfen ist das Röhrchen wärmer als vorher. Wasser gibt beim Gefrieren Wärme ab, und die reicht bei −8 °C, um alles auf 0 °C zu bringen, sobald ein Zehntel Eis ist. Mehr gefriert erst, wenn das Bad diese Wärme abführt.",
+        "to_crystalgrow": "Dieselbe Hürde hat ein Salzkristall in seiner Lösung:",
+        "to_heatpack": "Ein Kissen, das man wegen dieser Wärme benutzt:",
+        "to_lakefreeze": "Wie es im Winter auf einem See weitergeht:"
+      },
+      "symbols": {
+        "dG": "Energie, die ein Keim kostet",
+        "r": "Radius des Keims",
+        "gamma": "Preis der Oberfläche zwischen Eis und Wasser, 0.030 J/m²",
+        "dg": "Gewinn je Volumen Eis",
+        "L": "Wärme, die beim Gefrieren frei wird, 333 550 J/kg",
+        "rho": "Dichte von Eis, 916.7 kg/m³",
+        "dT": "Grade unter null",
+        "Tm": "Schmelztemperatur, 273.15 K",
+        "rc": "Radius, von dem an ein Keim wächst",
+        "dGc": "Höhe des Energiebergs",
+        "kT": "Wärmeenergie, bei −8 °C 3.66·10⁻²¹ J",
+        "t": "Wartezeit",
+        "x": "Anteil, der zu Eis wird",
+        "c": "Wärmekapazität von Wasser, 4217.6 J/(kg·K)",
+        "k": "Rate, mit der ein Röhrchen gefriert",
+        "P": "eine Zahl je Sekunde, an die Messung angepasst",
+        "f": "Anteil des Bergs, der an der Oberfläche bleibt: am Glas etwa 1/44, am Silberiodid etwa 1/665",
+        "p": "Chance, dass es bis dahin gefroren ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "supercooling": {
+          "middle": {
+            "title": "Zwischen den Stützpunkten: 13.9 % noch flüssig",
+            "setting": "Mit Silberiodid, 5.1 Grad unter null.",
+            "reads": "Heneghan und andere 2002, Bild 4, die Kurve für 5.1 K: Nach 4000 s sind noch 13.9 % flüssig, am Bild abgelesen.",
+            "why": "Prüft die Form der Kurve zwischen den zwei Wartezeiten, auf die sie eingestellt ist. Die Seite kommt auf 13.5 %."
+          },
+          "held": {
+            "title": "Eine Stunde bei −4.9 °C: 38 % noch flüssig",
+            "setting": "Mit Silberiodid, 4.9 Grad unter null.",
+            "reads": "Heneghan und andere 2002: 248 Versuche bei 4.9 ± 0.1 K unter null; nach 3600 s waren 38.3 % noch flüssig, am Bild abgelesen.",
+            "why": "Prüft das Modell an gezählten Versuchen. Die Seite kommt auf 32 %. Ein Zehntelgrad macht viel aus: Bei −4.8 °C wären es 42 %, bei −5.0 °C 24 %; daher die Toleranz."
+          },
+          "cooled": {
+            "title": "Gleichmässig gekühlt: halb gefroren bei −13.78 °C",
+            "setting": "Reines Wasser, 13.8 Grad unter null.",
+            "reads": "Heneghan und andere 2002: Beim Kühlen um 1.08 Grad je Minute war die Hälfte bei 13.78 ± 1.4 K unter null gefroren.",
+            "why": "Rechnet auf die Messung zurück, aus der die Forscher ihre Kurven berechnet haben: Die Raten der Seite werden beim Kühlen zusammengezählt. Das Modell kommt auf 14.9 K, 1.1 Grad zu kalt; mit Silberiodid sind es 7.7 statt 6.13 K, 1.6 Grad zu kalt."
+          },
+          "radius": {
+            "title": "Keim bei −15 °C: 4 nm Radius",
+            "setting": "Reines Wasser, 15.0 Grad unter null.",
+            "reads": "Sanz und andere 2013: In der Simulation einzelner Wassermoleküle hat der kritische Keim 15 K unter dem Schmelzpunkt 4 nm Radius.",
+            "why": "Prüft die Grösse des Keims an einer Rechnung, die ohne unsere Formel auskommt. Die Seite kommt auf 3.57 nm; die 4 ist auf eine Stelle gerundet, und der Preis der Oberfläche ist in dieser Simulation auf 10 % genau."
+          },
+          "hill": {
+            "title": "Der Berg bei −8 °C: 1541-mal die Wärmeenergie",
+            "setting": "Reines Wasser, 8.0 Grad unter null.",
+            "reads": "Wikipedia nennt die Höhe des Bergs ohne den Umweg über den Radius, dazu die Schmelzwärme; der Preis der Oberfläche steht bei Heneghan und anderen.",
+            "why": "Prüft die Höhe des Bergs auf einem zweiten Rechenweg. Bis auf das Runden genau.",
+            "step": "Δg = 333 550 · 916.7 · 8 / 273.15 = 8.96·10⁶ J/m³. Dann ist 16π · 0.030³ / (3 · (8.96·10⁶)²) = 5.64·10⁻¹⁸ J, geteilt durch 3.66·10⁻²¹ J also 1541."
+          },
+          "ice": {
+            "title": "Von −8 °C aus: 10.1 % Eis",
+            "setting": "Reines Wasser, 8.0 Grad unter null.",
+            "reads": "Wikipedia nennt die Schmelzwärme, 333.55 kJ/kg, und die Wärmekapazität von Wasser bei 0 °C, 4.2176 J/(g·K).",
+            "why": "Prüft die Wärmebilanz nach dem Gefrieren: was frei wird, gegen was das Wasser erwärmt.",
+            "step": "Um 8 Grad zu erwärmen, braucht ein Kilogramm 4.2176 · 8 = 33.7 kJ. Geteilt durch 333.55 kJ je Kilogramm Eis sind das 10.1 %."
+          }
+        }
+      },
+      "symbols": {
+        "supercooling_t": "Wartezeit",
+        "supercooling_dT": "Grade unter null",
+        "supercooling_L": "Wärme, die beim Gefrieren frei wird, 333 550 J/kg",
+        "supercooling_r": "Radius, von dem an ein Keim wächst",
+        "supercooling_dG": "Höhe des Energiebergs",
+        "supercooling_kT": "Wärmeenergie, bei −8 °C 3.66·10⁻²¹ J",
+        "supercooling_gamma": "Preis der Oberfläche zwischen Eis und Wasser, 0.030 J/m²",
+        "supercooling_dg": "Gewinn je Volumen Eis",
+        "supercooling_rho": "Dichte von Eis, 916.7 kg/m³",
+        "supercooling_x": "Anteil, der zu Eis wird",
+        "supercooling_c": "Wärmekapazität von Wasser, 4217.6 J/(kg·K)",
+        "supercooling_u": "Anteil, der noch flüssig ist"
+      }
+    }
+  }
+}

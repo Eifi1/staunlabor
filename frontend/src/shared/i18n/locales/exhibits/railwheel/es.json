@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "railwheel": {
+      "at": {
+        "axle": "Dos ruedas fijas a un mismo eje forman un eje montado. Sus bandas de rodadura son conos, algo más estrechos por fuera que por dentro. Así el par rueda por dos carriles sin que nadie lo guíe.",
+        "you": "Colóquelo junto al centro de la vía o mándelo a una curva. Observe cómo vuelve al centro, lo sobrepasa y oscila de un lado a otro. Después dé la vuelta a los conos.",
+        "real": "El reborde de la cara interior de cada rueda, la pestaña, solo sujeta el par cuando los conos ya no bastan. Aquí se calcula únicamente la geometría: en un tren real, el rozamiento y los muelles amortiguan la oscilación, y a gran velocidad esta puede crecer."
+      },
+      "view_scene": "El eje montado visto desde atrás sobre sus dos carriles y desde arriba sobre la vía",
+      "view_chart": "El desplazamiento del eje montado a lo largo del camino, con los límites de las pestañas",
+      "view_trick": "Tres ejes montados y sus caminos: conos, cilindros y conos invertidos",
+      "view": {
+        "behind": "Desde atrás",
+        "above": "Desde arriba",
+        "left": "izq.",
+        "right": "der."
+      },
+      "play": {
+        "title": "Déjelo rodar",
+        "hint": "Elija la vía y la forma de las ruedas. El camino se recorre de nuevo cada vez que cambia algo.",
+        "caption": "Arriba, desde atrás, con los dos radios de rodadura; abajo, desde arriba, el camino del centro del eje en color. Desplazamiento, conos y curva están muy exagerados. La imagen va siempre al mismo ritmo, porque en este modelo el camino no depende de la velocidad.",
+        "track": "Vía",
+        "tracks": {
+          "bend": "Curva",
+          "straight": "Recta"
+        },
+        "shape": "Forma de las ruedas",
+        "shapes": {
+          "cone": "Cono",
+          "cylinder": "Cilindro",
+          "reversed": "Cono invertido"
+        },
+        "tightest": "Curva más cerrada en equilibrio",
+        "bend": "Radio de la curva",
+        "bend_hint": "Hasta el centro de la vía. La curva empieza tras 20 m de recta y gira a la derecha, así que el exterior queda a la izquierda.",
+        "taper": "Conicidad",
+        "taper_hint": "Cuánto crece el radio hacia dentro. 5 % significa 1 en 20, es decir, 1 mm cada 20 mm; 2,5 % es 1 en 40. Por debajo de cero, la rueda se estrecha hacia dentro.",
+        "start": "Desplazamiento inicial",
+        "start_hint": "A qué distancia del centro empieza el par, dirigido en línea recta. Más significa izquierda, que en la curva es el exterior.",
+        "radius": "Radio de las ruedas",
+        "radius_hint": "El radio de rodadura en el centro de la vía. Las ruedas mayores oscilan más despacio y necesitan más desplazamiento en la curva.",
+        "play": "Juego de las pestañas",
+        "play_hint": "Cuánto puede moverse el par a cada lado hasta que una pestaña toca el carril. Lo habitual son de 7 a 10 mm.",
+        "speed": "Velocidad del tren",
+        "speed_hint": "No cambia el camino, solo cuántas veces por segundo oscila el par y con qué fuerza sacude.",
+        "balance_tile": "Desplazamiento en equilibrio",
+        "difference_tile": "Diferencia de radios necesaria",
+        "tightest_tile": "Curva más cerrada en equilibrio",
+        "wave_tile": "Longitud de una oscilación",
+        "frequency_tile": "Oscilaciones por segundo",
+        "shake_tile": "Sacudida al oscilar 5 mm",
+        "no_swing": "no oscila",
+        "no_steering": "no vuelve al centro",
+        "status": {
+          "poised": "Justo en el centro, el par rueda en línea recta. Pero el menor desplazamiento crecería hasta que una pestaña chocara con el carril.",
+          "reversed": "Estos conos alejan del centro: a los {{x}} m una pestaña choca con el carril. Sin pestañas, el par se saldría de la vía.",
+          "centred": "Justo en el centro, las dos ruedas giran sobre el mismo radio: el par va en línea recta.",
+          "cylinder": "Los cilindros no guían: el par se queda a {{off}} mm del centro.",
+          "swing": "El par oscila hasta {{off}} mm a cada lado, una vez cada {{wave}} m.",
+          "cylinder_bend": "Los cilindros no guían: el par sigue recto hasta que, a los {{x}} m, tiene que guiar la pestaña exterior.",
+          "led": "Esta curva pide {{y}} mm de desplazamiento y las pestañas permiten {{play}} mm: desde los {{x}} m guía la pestaña exterior.",
+          "free": "El par oscila en torno a {{y}} mm hacia fuera y se aleja como mucho {{most}} mm del centro: ninguna pestaña toca.",
+          "touch": "Con {{y}} mm de desplazamiento el par rodaría en equilibrio. Pero oscila más hacia fuera, y a los {{x}} m una pestaña toca el carril."
+        }
+      },
+      "chart": {
+        "offset": "Desplazamiento en mm, izquierda arriba",
+        "way": "Camino en m",
+        "caption": "El desplazamiento a lo largo del camino. Las líneas de arriba y de abajo son los límites de las pestañas; la curva tiene fondo gris. A trazos, el equilibrio, si cae dentro de los límites."
+      },
+      "trick": {
+        "cone": "Conos anchos por dentro: vuelve al centro",
+        "cylinder": "Cilindros: se queda donde está",
+        "reversed": "Conos estrechos por dentro: se aleja",
+        "caption": "Tres ejes montados, colocados a 3 mm del centro de una vía recta, y su camino a lo largo de 40 m. Las líneas exteriores son los límites de las pestañas. Desplazamiento y conos están muy exagerados."
+      },
+      "sweet": {
+        "trick": "Las dos ruedas giran igual de deprisa, porque van fijas a un mismo eje. En la curva, en cambio, el carril exterior es más largo. Al principio el par sigue rodando recto y así queda un poco hacia fuera. Allí la rueda exterior se apoya en una parte más ancha de su cono y avanza más en cada vuelta: así toma el tren la curva sin volante. Solo funciona si los conos son más anchos por dentro que por fuera.",
+        "numbers": "En una curva de 2000 m de radio bastan 3,45 mm de desplazamiento: los dos radios de rodadura se diferencian entonces en 0,345 mm. Con los conos invertidos, en este modelo 3 mm de desplazamiento acaban a los 4,3 m con una pestaña contra el carril."
+      },
+      "model": {
+        "intro": "Si el eje montado rueda desplazado y hacia la izquierda, la rueda izquierda se apoya en un círculo mayor de su cono y la derecha en uno menor.",
+        "radii": "Los dos radios de rodadura: cada uno cambia en la conicidad por el desplazamiento.",
+        "circle": "Como las dos ruedas giran igual de deprisa, la mayor avanza más y el par rueda en círculo. Cuanto mayor es el desplazamiento, más cerrado es el círculo, y lleva de vuelta al centro.",
+        "overshoot": "Al llegar al centro los radios vuelven a ser iguales, pero el eje está torcido. El par sigue de largo y al otro lado vuelve a girar hacia el centro. George Stephenson lo describió ya en 1821; Johannes Klingel calculó en 1883 la longitud de la oscilación.",
+        "wave": "La fórmula de Klingel: la distancia de una ida y vuelta. Ni la velocidad ni la amplitud aparecen en ella.",
+        "wave_numbers": "Con una conicidad de 1 en 20 y ruedas de 46 cm de radio son 16,5 m; con 1 en 40, 23,3 m. La fórmula es una aproximación: calculado con exactitud, un eje montado oscila en la práctica entre un 2 y un 3 % más a menudo (Antali, Stepan y Hogan, 2015).",
+        "bend_intro": "En la curva el carril exterior es más largo: 2,36 m en un cuarto de círculo, sea cual sea el radio. Con cierto desplazamiento hacia fuera, la diferencia de los radios lo compensa exactamente.",
+        "balance": "A la izquierda, el desplazamiento con el que el par recorre la curva en equilibrio (Redtenbacher, 1855). A la derecha, la curva más cerrada en la que ese desplazamiento cabe aún en el juego de las pestañas.",
+        "bend_numbers": "En la curva de 2000 m son 3,45 mm. Pero un par que entra por el centro oscila hasta el doble, 6,9 mm. Con 8 mm de juego hay equilibrio hasta un radio de 863 m; entrando por el centro, el par solo rueda sin ningún contacto en curvas a partir de 1725 m. Una curva de 300 m pediría 23 mm: allí tiene que guiar la pestaña.",
+        "flange": "Cuando una pestaña choca, aquí detiene el movimiento lateral y endereza el eje a lo largo de la vía. Esta regla es una suposición de esta página. En realidad, la pestaña roza contra el carril.",
+        "speed_intro": "El camino es el mismo a cualquier velocidad. Solo la oscilación se hace más rápida.",
+        "speed": "Oscilaciones por segundo y mayor aceleración lateral con una amplitud A.",
+        "speed_numbers": "A 100 km/h el par del inicio oscila 1,68 veces por segundo; una amplitud de 5 mm sacude entonces con 0,56 m/s². Al doble de velocidad es cuatro veces más, 2,24 m/s².",
+        "real": "Por eso los conos poco inclinados convienen a las grandes velocidades: con ellos el par oscila más despacio, pero necesita curvas más amplias. Si la oscilación se apaga o crece lo deciden fuerzas que este modelo no conoce.",
+        "cone": "También un doble cono sobre dos carriles busca su propio camino:"
+      },
+      "computed": {
+        "system": "A lo largo del camino, el desplazamiento y sigue la ecuación de una oscilación, como un muelle en el tiempo. La curva se suma como una curvatura constante.",
+        "law": "La curvatura del camino vista desde el centro de la vía: la curva lleva hacia fuera, los conos hacen volver.",
+        "step": "La solución exacta para un paso de 10 cm, a partir de y y de la inclinación y′ al comienzo del paso. Si el camino se sale del juego, se detiene allí.",
+        "sign": "Con los conos invertidos, k² es negativo. El seno y el coseno se convierten entonces en funciones que crecen cada vez más deprisa. En el cilindro k es cero, y en la curva el camino es una parábola.",
+        "left_out": "No se incluyen: las fuerzas, es decir, el ligero deslizamiento de las ruedas al rodar, los muelles, el peso y el empuje hacia fuera; el segundo eje del bogie; el peralte de la vía; las bandas de rodadura curvas y desgastadas; la inclinación del eje.",
+        "maglev": "Un tren que prescinde de las ruedas:"
+      },
+      "symbols": {
+        "rlr": "radio de rodadura a la izquierda y a la derecha",
+        "r": "radio de rodadura en el centro de la vía",
+        "gamma": "conicidad",
+        "y": "desplazamiento hacia la izquierda, en la curva hacia fuera",
+        "Rw": "radio del círculo por el que rueda el par",
+        "s": "distancia entre los dos puntos donde se apoyan las ruedas, 1,5 m",
+        "lambda": "longitud de una oscilación",
+        "ystar": "desplazamiento en equilibrio",
+        "R": "radio de la curva",
+        "Rmin": "curva más cerrada en equilibrio",
+        "p": "juego de las pestañas a cada lado",
+        "f": "oscilaciones por segundo",
+        "v": "velocidad",
+        "a": "mayor aceleración lateral",
+        "A": "amplitud",
+        "ypp": "curvatura del camino respecto a la vía",
+        "k": "2π entre la longitud de una oscilación",
+        "x": "camino a lo largo de la vía",
+        "h": "paso, 0,1 m",
+        "yp": "inclinación del camino respecto a la vía"
+      }
+    },
+    "checks": {
+      "cases": {
+        "railwheel": {
+          "difference": {
+            "title": "Un radio de 300 m pide 2,3 mm de diferencia",
+            "setting": "Ruedas de 46 cm de radio en una curva de 300 m.",
+            "reads": "La tabla de una tesis doctoral de la TU Delft.",
+            "why": "Comprueba cuánto deben diferenciarse los radios de rodadura en la curva."
+          },
+          "forty": {
+            "title": "1 en 40: una oscilación en unos 24 m",
+            "setting": "Conicidad del 2,5 %, vía recta. La fuente no indica el radio; se toman 50 cm.",
+            "reads": "La Wikipedia alemana dice «ca. 24 m».",
+            "why": "Comprueba la longitud de la oscilación con un valor publicado. Se admite un 3 % porque está redondeado."
+          },
+          "frequency": {
+            "title": "4,76 oscilaciones por segundo",
+            "setting": "200 km/h en vía recta, conicidad del 10 %.",
+            "reads": "La fórmula de Klingel en la Wikipedia alemana.",
+            "why": "Comprueba cómo entra la velocidad en la oscilación."
+          },
+          "mirrored": {
+            "title": "3 mm a la izquierda, luego 3 mm a la derecha",
+            "setting": "Ruedas de 50 cm de radio, colocadas a 3 mm del centro de una vía recta.",
+            "reads": "El coseno del libro en línea «The Contact Patch».",
+            "why": "Comprueba el camino recorrido: oscila lo mismo a ambos lados."
+          },
+          "balance": {
+            "title": "3,45 mm de desplazamiento en la curva",
+            "setting": "El eje montado del inicio en la curva de 2000 m.",
+            "reads": "La relación de Redtenbacher de 1855.",
+            "why": "Comprueba, en el camino recorrido, el centro en torno al que oscila el par en la curva."
+          },
+          "tightest": {
+            "title": "En equilibrio hasta un radio de 862,5 m",
+            "setting": "El eje montado del inicio, con 8 mm de juego, en la curva más cerrada que aún permite.",
+            "reads": "La relación de Redtenbacher, despejado el radio.",
+            "why": "Comprueba a partir de cuándo debe guiar la pestaña.",
+            "step": "En la curva más cerrada, el desplazamiento en equilibrio es justo igual al juego. Si en la relación de Redtenbacher se pone el juego p en lugar de y, se obtiene el radio."
+          }
+        }
+      },
+      "symbols": {
+        "railwheel_R": "radio de la curva",
+        "railwheel_r": "radio de rodadura de las ruedas",
+        "railwheel_s": "distancia entre los puntos donde se apoyan las ruedas",
+        "railwheel_gamma": "conicidad",
+        "railwheel_lambda": "longitud de una oscilación",
+        "railwheel_b": "mitad de la distancia entre los puntos donde se apoyan las ruedas",
+        "railwheel_dr": "diferencia de los dos radios de rodadura",
+        "railwheel_f": "oscilaciones por segundo",
+        "railwheel_v": "velocidad",
+        "railwheel_y": "desplazamiento respecto al centro de la vía",
+        "railwheel_x": "camino",
+        "railwheel_A": "desplazamiento inicial",
+        "railwheel_p": "juego de las pestañas"
+      }
+    }
+  }
+}

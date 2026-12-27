@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "thermocouple": {
+      "at": {
+        "wires": "Two wires of different metals are joined at one end. This tip sits in the furnace; the other ends are fixed to a terminal outside. A meter behind the terminal shows a few thousandths of a volt. The whole is called a thermocouple.",
+        "page": "Here you heat the furnace, change the wires and warm the terminal. The page works with the tables of the American standards institute NIST for two standardised pairs of wires."
+      },
+      "metals": {
+        "nicr": "Nickel-chromium",
+        "ni": "Nickel",
+        "ptrh": "Platinum-rhodium",
+        "pt": "Platinum"
+      },
+      "terminal": "Terminal",
+      "view_scene": "On the left the furnace cut open with the tip of the two wires, in the middle the terminal, on the right the meter with millivolts and degrees",
+      "view_chart": "The tables of both pairs: the voltage grows with the temperature, much more for the nickel pair than for the platinum pair",
+      "view_trick": "Three bars for a terminal at 0, 20 and 50 °C: the measured voltage differs, together with the terminal’s share it is always the same",
+      "chart_caption": "The voltage over the temperature, counted from 0 °C. The dots are the two ends of the wires, the upright line is the voltage at the meter.",
+      "play": {
+        "title": "Heat the furnace",
+        "hint": "First compare the degrees on the meter with those in the furnace. Then change the terminal’s temperature and have it counted in.",
+        "pair": "The two wires",
+        "pairs": {
+          "k": "Nickel-chromium and nickel",
+          "s": "Platinum-rhodium and platinum",
+          "same": "The same wire twice"
+        },
+        "counting": "The meter reckons",
+        "countings": {
+          "without": "Without the terminal",
+          "with": "With the terminal"
+        },
+        "caption": "The meter’s upper line is the voltage, the lower one the temperature it reads from it. The colour of the glow is computed, its brightness is not.",
+        "hot": "Temperature in the furnace",
+        "hot_hint": "The hot end of the wires. Marked is 1000 °C.",
+        "cold": "Temperature of the terminal",
+        "cold_hint": "The cold end of the wires. Marked is 20 °C, a room.",
+        "volts": "Voltage at the meter",
+        "cold_mv": "Table value of the terminal",
+        "hot_mv": "Table value of the furnace",
+        "slope": "Voltage per degree in the furnace",
+        "uncorrected": "Read without the terminal",
+        "added": "Terminal’s degrees added",
+        "status": {
+          "same": "The same wire twice: the way there and the way back cancel, and the meter shows nothing, however hot the furnace is.",
+          "counted": "{{u}} mV measured, plus {{cold}} mV for the terminal: by the table, the sum belongs to {{hot}} °C, the temperature in the furnace.",
+          "level": "Both ends are at {{hot}} °C. Without a difference there is no voltage, and the meter reads 0 °C.",
+          "ice": "{{u}} mV. The terminal is at 0 °C, where the table begins too: the meter reads {{hot}} °C correctly.",
+          "alone": "{{u}} mV. The meter reads {{read}} °C, {{off}} °C too little: the terminal’s temperature is missing."
+        }
+      },
+      "model": {
+        "intro": "Where a wire reaches from hot to cold, a small electric voltage arises along the slope of temperature: the Seebeck effect. How large it is per degree depends on the metal.",
+        "along": "The meter sees the difference between the two wires, added up over every degree from the terminal to the furnace. Where the temperature stays the same nothing is added, not even at the tip itself.",
+        "difference": "One table E is therefore enough for a pair of wires, beginning with nought at 0 °C. The voltage is the difference of two table values.",
+        "reading": "Turned round, this is the measurement: to the voltage one adds the table value of the terminal, whose temperature an ordinary thermometer measures. Beside the sum the table has the temperature of the furnace.",
+        "numbers": "With 1000 °C in the furnace and 20 °C at the terminal, the pair of nickel-chromium and nickel gives 40.48 mV, the platinum pair 9.47 mV. One degree more in the furnace brings 39 and 11.5 microvolts, millionths of a volt. On this page “nickel” is short for alumel, an alloy of about 95 % nickel with a little aluminium, manganese and silicon.",
+        "flame": "Some gas appliances have a thermocouple too: its tip sits in the pilot flame, and its current holds a magnetic valve open. If the flame goes out, the tip cools and the valve closes. For such valves Wikipedia gives 25 mV as typical with no coil connected. This page’s nickel pair would need about 620 °C at the tip for that, with 20 °C at the terminal."
+      },
+      "computed": {
+        "table": "The table of the nickel pair (type K) is a formula NIST fitted to measurements: nine powers of the temperature, a constant and a small bell curve around 127 °C. For the platinum pair (type S) there are two polynomials that meet at 1064.18 °C.",
+        "slope": "What one more degree brings is the slope of the table, the difference between the Seebeck coefficients of the two wires.",
+        "backwards": "From the voltage to the temperature there is no formula here. The range from 0 to 1300 °C is halved 60 times, and each time the half stays in which the voltage sought lies.",
+        "real": "Real wires differ from the table: for type K the narrower tolerance class allows 0.4 % of the temperature, the wider one 0.75 %, which at 1000 °C is 4 and 7.5 °C (figures from Wikipedia). In a hot furnace the wires also age, and their voltage drifts.",
+        "left_out": "Not reckoned are: how long the tip takes to become as hot as the furnace, the small current through the meter, and the error of the thermometer at the terminal."
+      },
+      "symbols": {
+        "V": "voltage at the meter",
+        "Splus": "Seebeck coefficient of the wire at the positive pole",
+        "Sminus": "Seebeck coefficient of the wire at the negative pole",
+        "Th": "temperature in the furnace",
+        "Tk": "temperature of the terminal",
+        "E": "table of the pair of wires, nought at 0 °C",
+        "T": "temperature",
+        "ci": "fitted numbers of the polynomial",
+        "a0": "height of the bell curve",
+        "a1": "narrowness of the bell curve, negative",
+        "a2": "middle of the bell curve",
+        "S": "voltage of the pair per degree"
+      },
+      "sweet": {
+        "trick": "This is how one measures 1000 degrees: one measures only a difference and adds the cold end. The two wires tell how much hotter the furnace is than the terminal. If the terminal stands in ice water, that is enough. If it is warmer a piece is missing, and that piece stands in the same table.",
+        "caption": "Always 1000 °C in the furnace, the terminal at 0, 20 and 50 °C. Long bar: measured voltage. Short piece at the end: table value of the terminal.",
+        "degrees": "Only millivolts may be added, though, not degrees. With the platinum pair and 50 °C at the terminal the meter shows 9.288 mV; taken alone that would mean 974 °C. 974 and 50 are 1024, which is 24 degrees too many. For at 50 °C a degree brings only 6.5 microvolts, at 1000 °C it is 11.5.",
+        "myth": "It is often said that the voltage arises at the joined tip. In fact it arises along the wires, where the temperature changes. That is why two different metals are needed: the same wire there and back cancels out."
+      }
+    },
+    "checks": {
+      "symbols": {
+        "thermocouple_V": "voltage at the meter",
+        "thermocouple_E": "table of the pair of wires, nought at 0 °C",
+        "thermocouple_Th": "temperature in the furnace",
+        "thermocouple_Tk": "temperature of the terminal",
+        "thermocouple_S": "voltage of the pair per degree",
+        "thermocouple_T0": "temperature read without the terminal",
+        "thermocouple_dn": "NIST’s numbers for the way back, d₀ to d₉"
+      },
+      "cases": {
+        "thermocouple": {
+          "table_k": {
+            "title": "Nickel pair at 1000 °C: 41.276 mV",
+            "setting": "Nickel-chromium and nickel, 1000 °C in the furnace, 0 °C at the terminal.",
+            "reads": "The table for type K has 41.276 mV at 1000 °C.",
+            "why": "Checks the nickel pair’s formula against the printed table. Here it is 41.2756 mV; the table’s rounding is allowed."
+          },
+          "table_s": {
+            "title": "Platinum pair at 1000 °C: 9.587 mV",
+            "setting": "Platinum-rhodium and platinum, 1000 °C in the furnace, 0 °C at the terminal.",
+            "reads": "The table for type S has 9.587 mV at 1000 °C.",
+            "why": "Checks the platinum pair’s formula against the printed table. Here it is 9.5871 mV; the table’s rounding is allowed."
+          },
+          "cold_end": {
+            "title": "The terminal counts: 40.478 mV",
+            "setting": "Nickel-chromium and nickel, 1000 °C in the furnace, 20 °C at the terminal.",
+            "reads": "The voltage is E(1000 °C) − E(20 °C), that is 41.276 − 0.798 mV.",
+            "why": "Checks that the meter sees a difference. Here it is 40.4775 mV; the rounding of both table values is allowed."
+          },
+          "forgotten": {
+            "title": "The terminal forgotten: 974.0 °C",
+            "setting": "Platinum-rhodium and platinum, 1000 °C in the furnace, 50 °C at the terminal. Compared is the tile “Read without the terminal”.",
+            "reads": "NIST gives numbers of its own for the way from the voltage to the temperature. With them 9.587 − 0.299 = 9.288 mV lead to 974.0 °C.",
+            "why": "Checks the backward reading of the table, which is done here without NIST’s formula for the way back. Allowed is what the rounded voltages amount to, about a tenth of a degree."
+          },
+          "sensitivity": {
+            "title": "About 41 microvolts per degree",
+            "setting": "Nickel-chromium and nickel, 100 °C in the furnace, 0 °C at the terminal.",
+            "reads": "Wikipedia gives type K a sensitivity of approximately 41 µV/°C. Over 100 °C that is 4.1 mV.",
+            "why": "Holds the table to the usual rule of thumb. Here it is 4.096 mV; the rounding of 41 is allowed."
+          },
+          "slope": {
+            "title": "One degree more at 1000 °C: 39.0 µV",
+            "setting": "Nickel-chromium and nickel, 1000 °C in the furnace. Compared is the tile “Voltage per degree in the furnace”.",
+            "reads": "The table E is the integral of the Seebeck coefficients, so its slope is the difference of the two.",
+            "why": "Checks the formula’s slope against the table’s neighbouring values. Here it is 38.98 µV/K; the table’s rounding allows 0.05.",
+            "step": "The table has 40.885 mV at 990 °C and 41.665 mV at 1010 °C. The difference is 0.780 mV over 20 °C, so 0.0390 mV or 39.0 µV per degree."
+          }
+        }
+      }
+    }
+  }
+}
