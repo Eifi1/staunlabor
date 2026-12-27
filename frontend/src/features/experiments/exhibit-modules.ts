@@ -304,6 +304,8 @@ import { TWENTYFIRST_MODULES } from "./exhibit-modules-twentyfirst";
 import { TWENTYSECOND_MODULES } from "./exhibit-modules-twentysecond";
 import { TWENTYTHIRD_A_MODULES } from "./exhibit-modules-twentythird-a";
 import { TWENTYTHIRD_B_MODULES } from "./exhibit-modules-twentythird-b";
+import { TWENTYFOURTH_A_MODULES } from "./exhibit-modules-twentyfourth-a";
+import { TWENTYFOURTH_B_MODULES } from "./exhibit-modules-twentyfourth-b";
 
 export const EXHIBIT_MODULES = exhibitModules({
   chair: exhibitModule(() => import("./chair-page"), "Chair", Armchair),
@@ -592,4 +594,6 @@ export const EXHIBIT_MODULES = exhibitModules({
   ...TWENTYSECOND_MODULES,
   ...TWENTYTHIRD_A_MODULES,
   ...TWENTYTHIRD_B_MODULES,
+  ...TWENTYFOURTH_A_MODULES,
+  ...TWENTYFOURTH_B_MODULES,
 });

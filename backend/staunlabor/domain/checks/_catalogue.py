@@ -301,6 +301,8 @@ from staunlabor.domain.checks import (
 from staunlabor.domain.checks._catalogue_latest import LATEST_CASES
 from staunlabor.domain.checks._catalogue_twentieth import TWENTIETH_CASES
 from staunlabor.domain.checks._catalogue_twentyfirst import TWENTYFIRST_CASES
+from staunlabor.domain.checks._catalogue_twentyfourth_a import TWENTYFOURTH_A_CASES
+from staunlabor.domain.checks._catalogue_twentyfourth_b import TWENTYFOURTH_B_CASES
 from staunlabor.domain.checks._catalogue_twentysecond import TWENTYSECOND_CASES
 from staunlabor.domain.checks._catalogue_twentythird_a import TWENTYTHIRD_A_CASES
 from staunlabor.domain.checks._catalogue_twentythird_b import TWENTYTHIRD_B_CASES
@@ -592,4 +594,6 @@ CASES: dict[str, tuple[Case, ...]] = {
     **TWENTYSECOND_CASES,
     **TWENTYTHIRD_A_CASES,
     **TWENTYTHIRD_B_CASES,
+    **TWENTYFOURTH_A_CASES,
+    **TWENTYFOURTH_B_CASES,
 }

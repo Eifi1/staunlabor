@@ -1314,6 +1314,12 @@ export const TWENTYSECOND_SERIES = "2026-12-27";
  */
 export const TWENTYTHIRD_SERIES = "2026-12-27";
 
+/**
+ * The day the twenty-fourth series ships (`docs/plan.md`, "The twenty-fourth
+ * series"): two hundred exhibits, over all the topics. Provisional until they ship.
+ */
+export const TWENTYFOURTH_SERIES = "2026-12-31";
+
 // The list in two halves: TypeScript compares every entry of one with every other and
 // gives up at a million pairs, so with 1045 in one ("union type that is too complex") it
 // no longer said that an entry lacked its lessons. A half stays under a thousand.
@@ -7122,6 +7128,7 @@ const LATER_EXHIBITS: readonly ExhibitEntry[] = [
     lessons: [],
     since: TWENTYTHIRD_SERIES,
   },
+  // The twenty-fourth series: from TWENTYFOURTH_SERIES on.
 ];
 
 /** Every exhibit, in the order they came. */

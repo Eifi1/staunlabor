@@ -2094,6 +2094,220 @@ topic. The rows were written from memory; the builders rewrite them after readin
   in groups of five. Exhibits about the body or about risk stay sober: a model's result
   is told as one, no advice.
 
+## The twenty-fourth series: two hundred, over all the topics (decided 2026-12-27)
+
+Marcel, 2026-12-27: "fange die nächste Serie mit 200 neuen Exponaten an". Ninety-seven of the ideas kept
+back when the twenty-third was cut, and 103 new ones, more of them on angular momentum, atoms and
+momentum, the topics with the fewest exhibits. No new topic. The rows were written from memory; the builders rewrite them after reading the sources.
+
+| # | Exhibit (id) | At the exhibit | Checked against | Topic | Model at the museum |
+| --- | --- | --- | --- | --- | --- |
+| 856 | The green copper roof (patina) | Brown for years, then green, and then hardly anything more. | Wikipedia 'Patina', 'Copper', 'Verdigris' | chemistry, electricity | – |
+| 857 | Jump on, and the roundabout slows (roundabout) | A child runs up, jumps on the playground roundabout, and it turns differently from then on. | Wikipedia 'Angular momentum', 'Roundabout (play)' | angular_momentum, momentum | – |
+| 858 | The machine that writes (writingdoll) | A stack of cams moves a hand, and it writes your name. | Wikipedia 'Jaquet-Droz automata', 'Cam' | technique, information | – |
+| 859 | The baton tumbles, its middle does not (baton) | A thrown baton whirls wildly, and one point of it flies a perfect arc. | Wikipedia 'Center of mass', 'Baton twirling' | angular_momentum, momentum | – |
+| 860 | Fast though frozen (fermisea) | At absolute zero the electrons in copper still race at 1500 kilometres a second. | Wikipedia 'Fermi energy', 'Pauli exclusion principle' | atoms, heat | – |
+| 861 | The giant swing on the high bar (giantswing) | A gymnast circles the bar with straight arms, and a small bend at the right moment makes up for all the friction. | Wikipedia 'Giant swing', 'Horizontal bar', 'Parametric oscillator' | angular_momentum, energy | – |
+| 862 | Chance comes in clumps (poissonrain) | Three accidents in one week and none in the next is just what chance does. | Wikipedia 'Poisson distribution', 'Clustering illusion' | chance | – |
+| 863 | Half of it stays in the rubbing (spinup) | A still disc is pressed on a turning one: both turn at half the speed, and half the energy is gone. | Wikipedia 'Clutch', 'Moment of inertia', 'Inelastic collision' | angular_momentum, energy | – |
+| 864 | The light that never goes out (standbypower) | One watt all year long is nearly nine kilowatt-hours. | Wikipedia 'Standby power', 'Kilowatt-hour' | energy, electricity | – |
+| 865 | Why the Moon always shows us the same face (moonface) | Billions of years ago it still turned. The Earth held on to its bulge until it stopped. | Wikipedia 'Tidal locking', 'Moon' | angular_momentum, space | – |
+| 866 | The pillar before the exit (exitcrowd) | Everyone hurries, and it takes longer. | Wikipedia 'Crowd dynamics', 'Social force model' | flow, information, chance | – |
+| 867 | The coin rolls into a circle (leaningcoin) | A rolling coin does not fall over when it leans: it takes the bend. | Wikipedia 'Rolling', 'Euler's Disk', 'Gyroscope' | angular_momentum, geometry | – |
+| 868 | Spam or not? (spamfilter) | Each word tips the scale a little, and the sum decides. | Wikipedia 'Naive Bayes spam filtering' | information, chance | – |
+| 869 | The lasso lies flat in the air (trickroping) | The hand draws a small circle, and a big loop of rope hovers round it. | Wikipedia 'Trick roping', 'Lasso' | angular_momentum, oscillation | – |
+| 870 | The wheelbarrow carries half (wheelbarrow) | Move the load towards the wheel, and it gets lighter. | Wikipedia 'Lever', 'Wheelbarrow' | equilibrium, technique | – |
+| 871 | Throttle in the air lifts the nose (motojump) | In mid-jump a motocross rider turns the throttle, and the whole machine tips backwards. | Wikipedia 'Motocross', 'Angular momentum' | angular_momentum, technique | – |
+| 872 | The diabolo stays level (diabolo) | Pull on one stick only, and the spool on the string turns instead of tipping. | Wikipedia 'Diabolo', 'Precession' | angular_momentum, technique | – |
+| 873 | The plate on the stick (spinningplate) | It stands on a point, and it falls as soon as it turns too slowly. | Wikipedia 'Plate spinning', 'Spinning top', 'Precession' | angular_momentum, equilibrium | – |
+| 874 | Sweden is still rising (risingland) | The ice has been gone for 10,000 years, and the land still comes up a centimetre a year. | Wikipedia 'Post-glacial rebound' | earth, equilibrium | – |
+| 875 | The mug catches itself (loopingpendulum) | A mug and a small nut on one string over a pencil: let go, and the string winds itself up before the mug lands. | Wikipedia 'Looping pendulum', 'Capstan equation' | angular_momentum, energy | – |
+| 876 | The shortest network (shortestnet) | Four towns, and the shortest roads cross where no town is. | Wikipedia 'Steiner tree problem' | geometry, information | – |
+| 877 | The carpet that gets faster and faster (carpet) | Give a rolled carpet a nudge, and the smaller the roll, the faster it runs. | Wikipedia 'Rolling', 'Conservation of energy' | angular_momentum, energy | – |
+| 878 | One jump, and you are gone (jumpoff) | On a small asteroid a jump is for ever. | Wikipedia 'Escape velocity' | space, energy | – |
+| 879 | Four gyros turn a space station (spacegyros) | 400 tonnes are turned without a drop of fuel, until the gyros all point the same way. | Wikipedia 'Control moment gyroscope', 'International Space Station' | angular_momentum, space | – |
+| 880 | How long is a minute? (oneminute) | Press when you think a minute is over. | Wikipedia 'Time perception', 'Scalar expectancy' | perception, information | – |
+| 881 | Why bones show in an X-ray (xrayvision) | Calcium has only a few more electrons than oxygen, and it stops far more of the rays. | Wikipedia 'X-ray', 'Mass attenuation coefficient', 'Photoelectric effect' | atoms, life | – |
+| 882 | The string of lights with a gap (lightstring) | One lamp fails and all go out, or none does. | Wikipedia 'Series and parallel circuits', 'Holiday lighting' | electricity, technique | – |
+| 883 | Lead does not stop a neutron, water does (neutronbrake) | A ball bounces off a cannonball as fast as before, but off its equal it stands still. | Wikipedia 'Neutron moderator', 'Neutron temperature' | atoms, momentum | – |
+| 884 | The fish and its bubble of gas (fishbladder) | Dragged up fast, a fish swells and cannot get back down. | Wikipedia 'Swim bladder', 'Boyle's law' | life, equilibrium, flow | – |
+| 885 | Atoms change places in solid metal (atomhop) | Press gold on lead for years, and each wanders into the other. | Wikipedia 'Atomic diffusion', 'Vacancy defect', 'William Chandler Roberts-Austen' | atoms, heat | – |
+| 886 | The rower pushes the boat back (rowingboat) | Between strokes the boat goes fastest, while nobody pulls. | Wikipedia 'Rowing (sport)', 'Drag (physics)' | momentum, flow | – |
+| 887 | Two plates, pushed together by nothing (emptyforce) | In empty space two uncharged mirrors attract each other, once they are close enough. | Wikipedia 'Casimir effect' | atoms, light | – |
+| 888 | A thousand clap in time (applause) | Applause falls into step all by itself, and out again. | Wikipedia 'Synchronization', 'Applause' | sound, chance | – |
+| 889 | A football that is a wave (buckywave) | Sixty carbon atoms fly through a grating, one ball at a time, and draw stripes. | Wikipedia 'Matter wave', 'Buckminsterfullerene' | atoms, light | – |
+| 890 | The drop that defies the hammer (glasstear) | Hammer its head, and nothing happens; snip its tail, and it is dust. | Wikipedia 'Prince Rupert's drop', 'Tempered glass' | chemistry, equilibrium | – |
+| 891 | A single layer, and one can see it (graphene) | One layer of carbon atoms swallows 2.3 percent of the light, enough for the naked eye. | Wikipedia 'Graphene', 'Fine-structure constant' | atoms, light | – |
+| 892 | Ninety degrees, and no burn (sauna) | Air at 90 degrees is bearable; water at 60 is not. | Wikipedia 'Sauna', 'Heat transfer coefficient' | heat, life | – |
+| 893 | Falling light turns bluer (fallinglight) | In a tower of 22 metres gamma rays gained a few parts in a thousand million million, and two nuclei noticed. | Wikipedia 'Pound–Rebka experiment', 'Gravitational redshift', 'Mössbauer effect' | atoms, space | – |
+| 894 | Where the bubble turns black (bubblecolours) | Just before it bursts, the bubble's top goes black. | Wikipedia 'Soap bubble', 'Thin-film interference', 'Newton black film' | light, chemistry, flow | – |
+| 895 | Numbers that nuclei like (magicnuclei) | With 2, 8, 20, 28, 50, 82 or 126 building blocks a nucleus holds together better than it should. | Wikipedia 'Magic number (physics)', 'Nuclear shell model', 'Semi-empirical mass formula' | atoms | – |
+| 896 | The load hangs still (craneload) | Move, wait half a swing, move again: the load does not swing at all. | Wikipedia 'Overhead crane', 'Input shaping' | oscillation, technique | – |
+| 897 | Elements for the blink of an eye (superheavy) | Weeks of bombardment for a single atom, and it is gone within a millisecond. | Wikipedia 'Superheavy element', 'Oganesson', 'Island of stability' | atoms, chance | – |
+| 898 | The lift does not fall (liftsafety) | Cut the rope, and two wedges bite the rails. | Wikipedia 'Elevator', 'Elisha Otis', 'Wedge' | technique, equilibrium | – |
+| 899 | Matter out of light (pairmaking) | A gamma ray vanishes near a nucleus, and two particles fly apart that were not there before. | Wikipedia 'Pair production', 'Positron' | atoms, energy | – |
+| 900 | An atom as large as a speck (giantatom) | Lift the electron high enough, and the atom is a thousand times larger. | Wikipedia 'Rydberg atom' | atoms, space, light | – |
+| 901 | Head-on counts for more (collider) | Two protons that meet head-on have thousands of times more to give than one that hits a resting one. | Wikipedia 'Collider', 'Center-of-momentum frame', 'Large Hadron Collider' | atoms, momentum | – |
+| 902 | Everyone gets the wrong present (wrongpresent) | Whether ten or ten thousand guests: one chance in three that nobody draws their own. | Wikipedia 'Derangement' | chance | – |
+| 903 | Nearly fifty years of power without the Sun (nuclearbattery) | A lump of plutonium keeps the Voyager probes awake, a little weaker every year. | Wikipedia 'Radioisotope thermoelectric generator', 'Voyager 1', 'Plutonium-238' | atoms, energy, space | – |
+| 904 | Steel on steel rolls on (rollingtyre) | Let go at 50, a train rolls for kilometres, a car for some hundred metres. | Wikipedia 'Rolling resistance' | energy, technique | – |
+| 905 | The board sticks to the feet (ollie) | Nobody holds it, and still the skateboard jumps along with its rider. | Wikipedia 'Ollie (skateboarding)', 'Impulse (physics)' | momentum, angular_momentum | – |
+| 906 | The wedge splits (wedge) | A thin wedge pushes sideways far harder than the blow comes down. | Wikipedia 'Wedge', 'Splitting maul' | equilibrium, technique | – |
+| 907 | The small ball flies over the roof (stackedballs) | Drop a tennis ball on top of a basketball, and it shoots up many times higher than it fell. | Wikipedia 'Galilean cannon', 'Coefficient of restitution' | momentum, energy | – |
+| 908 | Better much air, slowly (propeller) | With four times the disc the same thrust costs half the power. | Wikipedia 'Propeller', 'Momentum theory', 'Disk loading' | flow, momentum | – |
+| 909 | The woodpecker gets no headache (woodpecker) | It hits the trunk twenty times a second, with hundreds of times its weight. | Wikipedia 'Woodpecker' | momentum, life | – |
+| 910 | The hoop that comes back (backspinhoop) | Throw a hoop forwards with backspin: it slides away, stops and rolls home. | Wikipedia 'Rolling', 'Sliding (motion)' | angular_momentum, momentum | – |
+| 911 | A hundred metres of flight, a soft landing (skijump) | The slope falls away as steeply as the jumper does. | Wikipedia 'Ski jumping', 'Ski jumping hill' | momentum, flow | – |
+| 912 | Where the sea's salt comes from (seasalt) | Rivers bring four billion tonnes a year, and the sea does not get saltier. | Wikipedia 'Salinity', 'Residence time', 'Age of Earth' | earth, chemistry | – |
+| 913 | Run until the ball rises evenly (outfielder) | Nobody works out where a high ball lands: one runs so that it seems to rise at a steady rate. | Wikipedia 'Gaze heuristic', 'Optical flow' | momentum, perception | – |
+| 914 | Why A4 has such odd measures (papersize) | Halve it, and it keeps its shape. | Wikipedia 'ISO 216', 'Paper size', 'Exponential growth' | geometry | – |
+| 915 | Two equal balls, one does not bounce (deadball) | They look and weigh the same. One jumps back, the other lies there, and only one knocks the block over. | Wikipedia 'Coefficient of restitution', 'Polynorbornene', 'Impulse (physics)' | momentum, energy | – |
+| 916 | Round the Moon and home by itself (freereturn) | Apollo 13 came back without an engine worth the name. | Wikipedia 'Free-return trajectory', 'Apollo 13' | space, momentum | – |
+| 917 | The apple falls, and the ball hits it anyway (fallingapple) | Aim straight at an apple on the branch. It lets go as you throw, and you hit. | Wikipedia 'Monkey and hunter', 'Projectile motion' | momentum, geometry | – |
+| 918 | Sand that turns to liquid (glassmaking) | Add soda, and sand melts at hundreds of degrees less. | Wikipedia 'Glass', 'Soda–lime glass', 'Viscosity' | chemistry, heat | – |
+| 919 | The wagon on the hump (shunting) | A wagon of 80 tonnes rolls down a hill and is to touch the next at walking pace. | Wikipedia 'Classification yard', 'Buffer (rail transport)', 'Inelastic collision' | momentum, energy | – |
+| 920 | Steps that turn into music (numbersound) | A handful of resistors turns numbers into sound. | Wikipedia 'Digital-to-analog converter', 'Resistor ladder' | electricity, information, sound | – |
+| 921 | The high throw has the bigger basket (freethrow) | From a flat throw the ring looks like a slit, from above like a circle. | Wikipedia 'Free throw', 'Basketball', 'Projectile motion' | momentum, geometry, chance | – |
+| 922 | The web catches without bouncing (spidersilk) | A fly at full speed stops within a few centimetres and is not thrown back. | Wikipedia 'Spider silk', 'Spider web' | life, equilibrium, energy | – |
+| 923 | The light weight holds up the heavy one (swingingmasses) | Two weights on one string over two pulleys: the light one swings, and the heavy one does not fall. | Wikipedia 'Swinging Atwood's machine', 'Atwood machine' | oscillation, momentum | – |
+| 924 | The drop jumps back (dropjet) | A drop falls into the milk, and a jet throws one up again. | Wikipedia 'Worthington jet', 'Splash (fluid mechanics)' | momentum, energy | – |
+| 925 | Which magnet wins? (magnetpendulum) | A pendulum over three magnets: a hair's breadth decides where it comes to rest. | Wikipedia 'Fractal', 'Magnetic pendulum', 'Basin of attraction' | oscillation, chance | – |
+| 926 | One pipe, one tone, a hundred colours (didgeridoo) | One note for minutes, and the mouth paints on it. | Wikipedia 'Didgeridoo', 'Circular breathing' | sound, life | – |
+| 927 | Tones a chain will not pass (silentchain) | Light and heavy balls in turn on springs: slow shaking runs through, fast too, but one band gets stuck. | Wikipedia 'Phonon', 'Acoustic metamaterial', 'Band gap' | oscillation, sound | – |
+| 928 | One colour, two colours (greystrip) | A grey strip looks green on red and red on green. | Wikipedia 'Contrast effect', 'Chubb illusion' | perception, light | – |
+| 929 | Shaken uphill (shakerfeed) | A bowl trembles, and the screws climb a spiral track out of it by themselves. | Wikipedia 'Bowl feeder', 'Vibrating feeder', 'Stick-slip phenomenon' | oscillation, technique | – |
+| 930 | The room felt out with light (lidar) | A pulse out and back in a hundred millionth of a second gives fifteen metres. | Wikipedia 'Lidar', 'Simultaneous localization and mapping' | technique, light, information | – |
+| 931 | Half full is more dangerous than full (tanker) | When the tanker brakes, its milk goes on driving. | Wikipedia 'Slosh dynamics', 'Tank truck', 'Baffle (heat transfer)' | oscillation, technique | – |
+| 932 | The buttress holds the cathedral (buttress) | The vault pushes the walls apart, and a stone arm pushes back. | Wikipedia 'Flying buttress', 'Line of thrust' | equilibrium, technique | – |
+| 933 | The Earth rings like a bell (ringingearth) | After a great earthquake it trembles for weeks, once every 54 minutes at its slowest. | Wikipedia 'Normal mode', 'Seismology', '1960 Valdivia earthquake' | oscillation, earth | – |
+| 934 | The lid on the pot (potlid) | Without a lid the pot needs several times the power just to keep boiling. | Wikipedia 'Evaporation', 'Energy conservation' | heat, energy | – |
+| 935 | Run-up turns into height (polevault) | The pole swallows the run and gives it back upwards. | Wikipedia 'Pole vault' | energy, momentum | – |
+| 936 | What no light microscope sees (microscopelimit) | Two points closer than half a wave run into one, however good the lens. | Wikipedia 'Diffraction-limited system', 'Airy disk' | light, life | – |
+| 937 | The half litre in the washing (tumbledryer) | Spinning wrings a litre out for next to nothing. The dryer needs hundreds of times as much for the same. | Wikipedia 'Clothes dryer', 'Enthalpy of vaporization' | energy, heat | – |
+| 938 | Half as fast as it is pushed (faradaywaves) | Shake a dish up and down, and the ripples swing half as fast. | Wikipedia 'Faraday wave', 'Parametric oscillator' | oscillation, energy | – |
+| 939 | The electric car in winter (winterrange) | In the cold the same battery takes one a good deal less far, and least on short trips. | Wikipedia 'Electric vehicle', 'Range anxiety', 'Heat pump' | energy, technique | – |
+| 940 | Mass that is not in the parts (protonmass) | Three quarks weigh one hundredth of the proton they make. | Wikipedia 'Proton', 'Quantum chromodynamics binding energy' | atoms, energy | – |
+| 941 | Why ice is slippery (slipperyice) | It is not the pressure of the skate. The top layer of ice is never quite solid. | Wikipedia 'Ice', 'Premelting', 'Ice skating' | heat, atoms | – |
+| 942 | How full does the street get? (randomparking) | Parked at random, a street is full at three quarters. | Wikipedia 'Random sequential adsorption', 'Rényi's parking constant' | chance, geometry | – |
+| 943 | Embers that heat slowly (firewalk) | A bed of glowing coal at 500 degrees gives a foot less heat in a step than a hot sheet of metal would. | Wikipedia 'Firewalking', 'Thermal effusivity' | heat, life | – |
+| 944 | The crane that stores power (blocktower) | A 35-tonne block raised 100 metres stores about as much as two hot baths need. | Wikipedia 'Gravity battery' | energy, technique | – |
+| 945 | Fins cool the processor (coolingfins) | A chip as big as a thumbnail heats like a hob, and a comb of aluminium saves it. | Wikipedia 'Heat sink', 'Fin (extended surface)' | heat, technique | – |
+| 946 | In the slipstream (slipstream) | Behind another rider one saves a third of the push. | Wikipedia 'Drafting (aerodynamics)' | flow, technique | – |
+| 947 | The lamp in which wax rises and sinks (lavalamp) | Below it is lighter than water, above heavier, and only a few degrees lie between. | Wikipedia 'Lava lamp', 'Thermal expansion', 'Buoyancy' | heat, flow | – |
+| 948 | Eight rules, a pattern without end (eightrules) | Rule 30 looks like chance, rule 90 like lace. | Wikipedia 'Elementary cellular automaton', 'Rule 30' | information, chance | – |
+| 949 | Empty for the torch, full for the clock (tiredbattery) | The torch goes dark, and the same battery drives the wall clock for months more. | Wikipedia 'Internal resistance', 'Alkaline battery' | electricity, chemistry | – |
+| 950 | The thread from two liquids (nylonrope) | Where two clear liquids touch, a thread can be drawn, metre after metre. | Wikipedia 'Nylon 66', 'Interfacial polymerization' | chemistry, technique | – |
+| 951 | The blocked motor gets hot (stallcurrent) | A motor that turns holds the current back by itself. Hold it still, and it takes many times as much. | Wikipedia 'Counter-electromotive force', 'DC motor', 'Stall torque' | electricity, technique | – |
+| 952 | The swing ride does not ask your weight (chairoplane) | A child and a grown-up hang at the same angle. | Wikipedia 'Conical pendulum', 'Swing ride' | angular_momentum, equilibrium | – |
+| 953 | A hundred thousand volts, and one's hair stands up (hairraiser) | A rubber belt carries charge up to a ball, spoonful by spoonful, until the air gives way. | Wikipedia 'Van de Graaff generator', 'Dielectric strength' | electricity | – |
+| 954 | The line in the sky (contrail) | One plane draws a line, the next none, at the same height. | Wikipedia 'Contrail', 'Schmidt–Appleman criterion' | earth, heat, chemistry | – |
+| 955 | Current runs on the outside (hollowwire) | In a thick cable the middle carries almost nothing, once the current changes fast enough. | Wikipedia 'Skin effect', 'Litz wire' | electricity, technique | – |
+| 956 | Whose field is this? (voronoi) | Everyone gets what lies nearest, and a giraffe appears. | Wikipedia 'Voronoi diagram', 'Lloyd's algorithm', '1854 Broad Street cholera outbreak' | geometry, life, information | – |
+| 957 | How a cloud charges itself (cloudcharge) | Ice grains and soft hail brush past each other in the updraught, and after minutes there is lightning. | Wikipedia 'Thunderstorm', 'Lightning', 'Graupel' | electricity, earth | – |
+| 958 | Ninety percent fuel (rocketequation) | To add a little speed one must also carry the fuel for the fuel. | Wikipedia 'Tsiolkovsky rocket equation' | space, momentum, energy | – |
+| 959 | The board that roars (bullroarer) | A slat on a string whirled round the head hums, louder and lower, for kilometres. | Wikipedia 'Bullroarer' | sound, angular_momentum | – |
+| 960 | Switching a magnet off (magnetswitch) | Turn a knob, and the strong magnet lets go, with no current at all. | Wikipedia 'Magnetic switchable device', 'Magnetic circuit' | electricity, technique | – |
+| 961 | The pop of the cork (corkpop) | The cork flies as fast as a car in town, and behind it the gas turns so cold that it freezes. | Wikipedia 'Champagne', 'Adiabatic process' | sound, momentum | – |
+| 962 | The calendar in the wood (treerings) | Overlap old beams with living trees, and the years run back 12,000. | Wikipedia 'Dendrochronology' | life, earth, information | – |
+| 963 | The microphone that howls (feedbackhowl) | Too near to the loudspeaker, and out of nothing comes a shrill tone. | Wikipedia 'Audio feedback', 'Barkhausen stability criterion' | sound, electricity | – |
+| 964 | The squid is a rocket (squidjet) | One squeeze, and the squid is several body lengths away. | Wikipedia 'Squid', 'Jet propulsion' | momentum, life | – |
+| 965 | The sea in the shell (seashell) | It is neither the sea nor one's blood: the shell picks its tones out of the noise of the room. | Wikipedia 'Seashell resonance', 'Helmholtz resonance' | sound, life | – |
+| 966 | The string nobody plucks (pianoanswers) | Sing into a piano with the pedal down, and it answers. | Wikipedia 'Sympathetic resonance', 'Sympathetic string' | sound, oscillation | – |
+| 967 | Did it push? (causality) | One disc stops, the other sets off. Wait a tenth of a second too long, and the push is gone. | Wikipedia 'Michotte', 'Causality', 'Perception' | perception, momentum | – |
+| 968 | The joint that jerks (cardanjoint) | Turn one shaft evenly, and the bent one runs fast and slow twice a turn. | Wikipedia 'Universal joint', 'Constant-velocity joint' | technique, geometry, angular_momentum | – |
+| 969 | The line behind the bar (brokenline) | A slanting line vanishes behind a bar and seems to come out in the wrong place. | Wikipedia 'Poggendorff illusion' | perception, geometry | – |
+| 970 | A ton of stone on water (granitefountain) | A child turns a granite ball that weighs more than a car. | Wikipedia 'Kugel fountain', 'Fluid bearing' | equilibrium, flow, angular_momentum | – |
+| 971 | The hand that stands still (eyejump) | Look over at the clock, and its first second lasts too long. | Wikipedia 'Chronostasis', 'Saccade' | perception, information | – |
+| 972 | One reads whole words (wholewords) | A letter in a word is seen better than the letter alone. | Wikipedia 'Word superiority effect', 'Transposed letter effect' | perception, information | – |
+| 973 | Upside down one does not notice (upsidedownface) | The mouth and the eyes are turned over, and only when the face stands upright does one get a fright. | Wikipedia 'Thatcher effect', 'Face perception' | perception | – |
+| 974 | The roast goes on cooking (roast) | Out of the oven, the middle gets hotter for another quarter of an hour. | Wikipedia 'Thermal diffusivity', 'Resting (cooking)' | heat, life | – |
+| 975 | Which one is Bouba? (boubakiki) | A round shape and a spiky one, two made-up words, and nearly everybody chooses alike. | Wikipedia 'Bouba/kiki effect', 'Sound symbolism' | perception, sound | – |
+| 976 | Light under the ocean (glassfibre) | After 100 kilometres one hundredth of the light is left, and that is plenty. | Wikipedia 'Optical fiber', 'Submarine communications cable' | light, information | – |
+| 977 | The lens in steps (lighthouse) | A lens for a lighthouse would weigh tonnes. Leave out the glass that does nothing, and rings remain. | Wikipedia 'Fresnel lens', 'Lighthouse' | light, geometry | – |
+| 978 | The road to chaos (perioddoubling) | Turn one knob: one beat, two, four, eight, then none. | Wikipedia 'Logistic map', 'Bifurcation diagram', 'Feigenbaum constants' | oscillation, chance | – |
+| 979 | White is not a pure light (newtonprism) | A prism fans sunlight out, and a second one can split no colour further. | Wikipedia 'Prism (optics)', 'Dispersion (optics)', 'Opticks' | light | – |
+| 980 | One gram of antimatter (antimatter) | Half a gram meets half a gram, and a city has power for days. | Wikipedia 'Annihilation', 'Antimatter' | atoms, energy, space | – |
+| 981 | The mill that turns the wrong way (lightmill) | In a bulb with almost no air a small wheel turns in the light, but the black sides flee. | Wikipedia 'Crookes radiometer', 'Thermal transpiration' | light, heat | – |
+| 982 | Rock, paper, scissors against you (rockpaper) | Play thirty rounds, and the computer starts to win. | Wikipedia 'Rock paper scissors', 'Markov chain' | chance, information, life | – |
+| 983 | A cogwheel times the light (lightcogwheel) | Light goes out through one gap, 8.6 kilometres to a mirror, and comes back upon a tooth. | Wikipedia 'Fizeau–Foucault apparatus', 'Hippolyte Fizeau', 'Speed of light' | light, technique | – |
+| 984 | A person runs like a light bulb (candlepower) | Sitting still you use about as much power as an old light bulb. | Wikipedia 'Basal metabolic rate', 'Human power' | energy, life | – |
+| 985 | Why a brilliant sparkles (cutdiamond) | Cut too flat or too deep, and the light leaks out at the bottom. | Wikipedia 'Brilliant (diamond cut)', 'Total internal reflection' | light, geometry | – |
+| 986 | The standing wave in the river (riverwave) | A surfer rides a wave that does not move. | Wikipedia 'River surfing', 'Hydraulic jump', 'Froude number' | flow, earth | – |
+| 987 | Good odds, too much staked (howmuchbet) | The game is in your favour, and still almost everyone who stakes half goes broke. | Wikipedia 'Kelly criterion', 'Gambler's ruin' | chance, information | – |
+| 988 | The fingerprint of a text (hashing) | Change one letter, and half of all bits flip. | Wikipedia 'Cryptographic hash function', 'Avalanche effect' | information | – |
+| 989 | Chance with stripes (badrandom) | The numbers look random. Turn the cloud of points, and they all lie on fifteen planes. | Wikipedia 'RANDU', 'Linear congruential generator', 'Marsaglia's theorem' | chance, information | – |
+| 990 | The hit that turns (airhockeyspin) | Hit a puck off-centre: it flies just as fast, and spins as well. | Wikipedia 'Impulse (physics)', 'Center of percussion' | angular_momentum, momentum | – |
+| 991 | When does the water get through? (percolate) | At 59 percent open cells hardly anything seeps to the bottom; at 60 it runs. | Wikipedia 'Percolation theory', 'Percolation threshold' | chance, flow | – |
+| 992 | Why clouds are flat below (cloudform) | The base of the cloud is where the air has cooled to its dew point. | Wikipedia 'Lifted condensation level', 'Cumulus cloud' | earth, heat | – |
+| 993 | Twenty tests, one hit (twentytests) | Nothing works, but whoever tests twenty colours of jelly bean finds one that does. | Wikipedia 'Multiple comparisons problem', 'Data dredging', 'Bonferroni correction' | chance, information | – |
+| 994 | Two squares fill a third (pythagoras) | Tip the wheel, and the water of the two small boxes just fills the big one. | Wikipedia 'Pythagorean theorem' | geometry | – |
+| 995 | Counting areas, not measuring (pegboard) | Count the nails inside and on the rubber band, and the area is known exactly. | Wikipedia 'Pick's theorem', 'Geoboard' | geometry, information | – |
+| 996 | The arm is a traffic jam (galaxyspiral) | The stars pass through the spiral arm, and the arm stays. | Wikipedia 'Density wave theory', 'Spiral galaxy' | space, angular_momentum, flow | – |
+| 997 | The square that goes missing (missingsquare) | Four pieces, laid differently, and one square is left over. | Wikipedia 'Missing square puzzle', 'Fibonacci sequence' | geometry, perception | – |
+| 998 | The magnet with a switch (electromagnet) | Current on, and a car hangs; current off, and it falls. | Wikipedia 'Electromagnet', 'Magnetic circuit' | electricity, technique | – |
+| 999 | When does the flower close? (spirograph) | A cogwheel rolls in a ring, a pen in its hole, and the number of teeth decides the petals. | Wikipedia 'Spirograph', 'Hypotrochoid' | geometry, technique | – |
+| 1000 | Who can give blood to whom (bloodtype) | Two parents with A and B can have a child with none of either. | Wikipedia 'ABO blood group system', 'Hardy–Weinberg principle' | life, chance | – |
+| 1001 | To Tokyo by way of Greenland? (shortestflight) | On the map the flight takes a huge detour. On the globe it is a tight string. | Wikipedia 'Great-circle navigation', 'Rhumb line' | geometry, earth | – |
+| 1002 | The shot starts at the shoulder (shotput) | From two metres up the best angle is below 45 degrees, and lower still for a real arm. | Wikipedia 'Shot put', 'Projectile motion' | momentum, geometry | – |
+| 1003 | One more metre of rope round the Earth (ropeearth) | Lengthen a rope round the equator by one metre, and a cat fits under it everywhere. | Wikipedia 'String girdling Earth' | geometry | – |
+| 1004 | The crack before the shot (gunshot) | A supersonic bullet cracks first, and the gun is heard later. | Wikipedia 'Supersonic speed', 'Gunfire locator' | sound, earth, momentum | – |
+| 1005 | Grey below, sun above (valleyfog) | In autumn cold air lies in the valley like water in a tub, with a lid of warm air. | Wikipedia 'Inversion (meteorology)', 'Radiation fog', 'Swiss Plateau' | earth, heat | – |
+| 1006 | The zip (zipper) | A slider bends the rows open just enough for one tooth at a time. | Wikipedia 'Zipper' | technique, geometry | – |
+| 1007 | When the ground turns to soup (liquefaction) | The earth shakes, and houses tip over whole while pipes float up. | Wikipedia 'Soil liquefaction', '1964 Niigata earthquake', 'Effective stress' | earth, oscillation | – |
+| 1008 | Why the hare does not sink in (snowshoe) | A stiletto heel presses harder than an elephant. | Wikipedia 'Snowshoe', 'Ground pressure' | equilibrium, life | – |
+| 1009 | Columns nobody carved (basaltcolumns) | Lava cools, shrinks and cracks, almost always into six corners. | Wikipedia 'Columnar jointing', 'Giant's Causeway' | earth, geometry, heat | – |
+| 1010 | The egg without a shell (vinegaregg) | A day in vinegar, and the egg is soft as rubber, and bigger. | Wikipedia 'Eggshell', 'Calcium carbonate' | chemistry, life | – |
+| 1011 | One step, thirty-two times as much (magnitude) | Between a quake of 5 and one of 9 lies a factor of a million. | Wikipedia 'Moment magnitude scale', 'Gutenberg–Richter law' | earth, energy | – |
+| 1012 | The giant at the end of the corridor (corridor) | Two equal figures, and the far one looks huge. | Wikipedia 'Ponzo illusion', 'Size constancy' | perception, geometry | – |
+| 1013 | Bacteria that wait for company (quorum) | One alone stays dark. Once there are enough, all begin to glow together. | Wikipedia 'Quorum sensing', 'Aliivibrio fischeri' | life, information | – |
+| 1014 | The glass cracks (crackedglass) | Boiling water cracks a thick glass sooner than a thin one. | Wikipedia 'Thermal shock', 'Borosilicate glass' | heat, technique | – |
+| 1015 | Why leaves are green (greenleaf) | They leave the green light lying, though the Sun sends plenty of it. | Wikipedia 'Chlorophyll', 'Photosynthetically active radiation' | life, light | – |
+| 1016 | Blue without a dye (morpho) | Wet the wing and it turns green; grind it and it is brown. | Wikipedia 'Morpho', 'Structural coloration' | light, life | – |
+| 1017 | A billion heartbeats (billionbeats) | A shrew's heart races, a whale's dawdles, and at the end they have beaten about equally often. | Wikipedia 'Allometry', 'Heart rate', 'Rate-of-living theory' | life, chance | – |
+| 1018 | The Brazil nut comes to the top (brazilnut) | Shake the muesli, and the big nuts are on top. | Wikipedia 'Granular convection' | oscillation, chance, momentum | – |
+| 1019 | Why there are as many females as males (evensexes) | One male could father them all. Yet the rarer sex always has the better prospects. | Wikipedia 'Fisher's principle', 'Sex ratio' | life, chance | – |
+| 1020 | Why the ruby is red (ruby) | One atom in a hundred swapped, and a clear stone turns red. | Wikipedia 'Ruby', 'Crystal field theory', 'Emerald' | atoms, light, chemistry | – |
+| 1021 | Shooting stars from one point (meteorradiant) | In August they all seem to come from Perseus, though they fly side by side. | Wikipedia 'Radiant (meteor shower)', 'Perseids', 'Zenithal hourly rate' | space, geometry | – |
+| 1022 | Counting fish without catching them all (capturefish) | Mark a hundred, catch a hundred again: ten marked means a thousand. | Wikipedia 'Mark and recapture' | chance, life | – |
+| 1023 | Steering eight minutes late (delayedrover) | You see the rock on Mars when the rover has long since hit it. | Wikipedia 'Mars rover', 'Speed of light', 'Teleoperation' | space, technique | – |
+| 1024 | The revolving door keeps the heat (revolvingdoor) | An open swing door lets a whole room of warm air out. | Wikipedia 'Revolving door', 'Stack effect' | energy, heat, flow | – |
+| 1025 | Venus as a crescent (venusphases) | Galileo saw her thin and large, then round and small, and an old picture of the world fell. | Wikipedia 'Phases of Venus', 'Galileo Galilei' | space, light | – |
+| 1026 | The thread in the pipe tears (inkthread) | The ink runs as a straight thread, a little faster and it is torn to a cloud. | Wikipedia 'Reynolds number', 'Laminar flow', 'Pipe flow' | flow, energy | – |
+| 1027 | How high can a mountain get? (highestmountain) | On Mars one stands two and a half times as tall as Everest above its foot. | Wikipedia 'Olympus Mons', 'Hydrostatic equilibrium' | space, earth, equilibrium | – |
+| 1028 | Four words beat eight characters (password) | Each extra word multiplies the thief's work by thousands. | Wikipedia 'Password strength', 'Diceware' | information, chance | – |
+| 1029 | Pluto does not circle alone (dancingpair) | Pluto and its moon dance round a point in empty space between them. | Wikipedia 'Barycenter (astronomy)', 'Charon (moon)' | space, angular_momentum | – |
+| 1030 | The Catherine wheel (firewheel) | Two small rockets on a rim spin a wheel until the air holds it. | Wikipedia 'Catherine wheel (firework)', 'Torque' | angular_momentum, momentum, energy | – |
+| 1031 | The paper plane and the paper clip (paperplane) | Without weight in the nose it bucks; with too much it dives. | Wikipedia 'Paper plane', 'Phugoid', 'Longitudinal stability' | flow, equilibrium | – |
+| 1032 | North was once in the south (polereversal) | The compass has turned round hundreds of times, and the seabed kept count. | Wikipedia 'Geomagnetic reversal', 'Rikitake dynamo', 'Vine–Matthews–Morley hypothesis' | earth, electricity, chance | – |
+| 1033 | When the wall is suddenly gone (dambreak) | The water at the wall runs off forwards, and a dip runs backwards into the lake. | Wikipedia 'Dam break', 'Shallow water equations' | flow, earth | – |
+| 1034 | How often does one hit us? (impactodds) | Every day dust by the ton, every century a Tunguska, every hundred million years the end of an age. | Wikipedia 'Impact event', 'Tunguska event' | space, chance | – |
+| 1035 | Bubbles that rise downwards (stoutbubbles) | In a glass of stout the bubbles sink, though they are lighter than the beer. | Wikipedia 'Guinness', 'Bubble (physics)' | flow, chemistry | – |
+| 1036 | The lights go out across a country (blackout) | One line drops out, and the next takes its load, until nothing is left. | Wikipedia 'Cascading failure', 'Power outage' | electricity, chance | – |
+| 1037 | Ice, water and vapour at once (triplepoint) | At 0.01 degrees and very little pressure water boils while it freezes. | Wikipedia 'Triple point', 'Phase diagram' | chemistry, heat | – |
+| 1038 | The skin as a screen (camouflage) | A cuttlefish changes its pattern in under a second. | Wikipedia 'Chromatophore', 'Cuttlefish' | life, light, information | – |
+| 1039 | Ice cream is half air (icecream) | Stirred while it freezes, it stays soft; left alone, it turns to a block. | Wikipedia 'Ice cream', 'Freezing-point depression', 'Ostwald ripening' | chemistry, heat | – |
+| 1040 | The ball in the moving train (movingtrain) | Dropped from the mast, the ball lands at its foot, not behind. | Wikipedia 'Galilean invariance', 'Galileo's ship' | momentum, space | – |
+| 1041 | The garden of salt and water glass (chemgarden) | Drop in a few grains, and coloured stalks grow upwards within minutes. | Wikipedia 'Chemical garden', 'Sodium silicate' | chemistry, life | – |
+| 1042 | The bird sings in two voices (birdduet) | One bird, two tones at once that belong to no chord. | Wikipedia 'Syrinx (bird anatomy)', 'Bird vocalization' | sound, life | – |
+| 1043 | The wire that remembers (memorywire) | Bend it as you like; in warm water it jumps back into its old shape. | Wikipedia 'Shape-memory alloy', 'Nickel titanium' | chemistry, technique | – |
+| 1044 | Pins that are music (musicbox) | A drum full of pins plucks a comb, and the tune comes round. | Wikipedia 'Music box' | technique, sound | – |
+| 1045 | A sheet of paper carries a book (corrugated) | Flat it sags under itself. Folded into a zigzag it carries a hundred times its weight. | Wikipedia 'Corrugated fiberboard', 'Second moment of area' | equilibrium, geometry | – |
+| 1046 | Three kinds of lever (levers) | Scissors, nutcracker, tweezers: what one gains in force it pays in way. | Wikipedia 'Lever', 'Mechanical advantage' | equilibrium, life | – |
+| 1047 | Standing on eggs (eggstrength) | From inside a chick pecks it open; from outside, on its tip, it carries dozens of kilos. | Wikipedia 'Eggshell', 'Thin-shell structure' | equilibrium, life | – |
+| 1048 | One litre becomes seven hundred (liquidnitrogen) | Liquid nitrogen poured on a table boils away without wetting it. | Wikipedia 'Liquid nitrogen' | chemistry, heat | – |
+| 1049 | The float that reads the sugar (hydrometer) | In grape juice it stands higher than in water, and the winegrower knows the day of the harvest. | Wikipedia 'Hydrometer', 'Oechsle scale', 'Archimedes' principle' | equilibrium, chemistry | – |
+| 1050 | Bent twenty times, and it breaks (paperclip) | No single bend was too much for the paper clip. It was all of them together. | Wikipedia 'Fatigue (material)', 'August Wöhler', 'de Havilland Comet' | technique, atoms | – |
+| 1051 | Four propellers, four motions (drone) | Two turn left, two turn right, and out of their differences come tilting, turning and climbing. | Wikipedia 'Quadcopter', 'PID controller' | technique, angular_momentum | – |
+| 1052 | The steam works on after it is shut off (steamlocomotive) | Whoever lets steam in for the whole stroke wastes most of it. | Wikipedia 'Steam engine', 'Cutoff (steam engine)', 'Indicator diagram' | technique, heat | – |
+| 1053 | Seventeen numbers are enough (sudoku) | A computer fills in, gets stuck, steps back, and still is done in an instant. | Wikipedia 'Sudoku solving algorithms', 'Mathematics of Sudoku' | information | – |
+| 1054 | Four weights weigh forty loads (fourweights) | 1, 3, 9 and 27: with these a scale weighs every whole kilo up to 40. | Wikipedia 'Balanced ternary', 'Bachet's problem' | information, equilibrium | – |
+| 1055 | The machine that never writes itself (enigma) | Type A, and any letter may light up, but never A. That was its undoing. | Wikipedia 'Enigma machine', 'Cryptanalysis of the Enigma', 'Marian Rejewski' | information, technique | – |
+
+- **One start date,** `TWENTYFOURTH_SERIES`, the deploy's day; provisional until then.
+- **As the ones before:** in two parts of a hundred, ten builders at most, the heavy tests last, independent readers
+  in groups of five. Exhibits about the body or about risk stay sober: a model's result
+  is told as one, no advice.
+
 ## Areas not yet touched, for the next series (noted 2026-12-21)
 
 Asked "Sind noch Themenbereiche gar nicht angetastet?", the thirteen topics
