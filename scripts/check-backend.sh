@@ -12,4 +12,5 @@ cd "$(dirname "$0")/../backend"
 uv run ruff check .
 uv run ruff format --check .
 # junit.xml is what CI's tests-ran guard reads.
-uv run pytest -q -n auto --cov=staunlabor --cov-report=term-missing --junitxml=junit.xml "$@"
+# worksteal: a worker that is done takes over what waits behind another's long test.
+uv run pytest -q -n auto --dist worksteal --cov=staunlabor --cov-report=term-missing --junitxml=junit.xml "$@"

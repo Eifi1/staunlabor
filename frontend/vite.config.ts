@@ -44,6 +44,12 @@ function linkPagesPlugin(): Plugin {
   };
 }
 
+/** The part of the tests this run is, where CI's machines share them (`--shard=2/8`).
+ *  A part holds no floor: they are the whole suite's, held where the parts are put
+ *  together. And only the first counts the files no test loads: each part has most of
+ *  the source unloaded, 90 s and 100 MB of zeros apiece. */
+const SHARD = process.argv.find((argument) => argument.startsWith("--shard="))?.slice("--shard=".length);
+
 const vendorChunk = kitManualChunks();
 
 export default defineConfig({
@@ -102,7 +108,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text-summary", "html"],
-      include: ["src/**"],
+      include: SHARD && !SHARD.startsWith("1/") ? undefined : ["src/**"],
       // preview-card.tsx is, like main.tsx, an entry that only mounts: the
       // dev-only page scripts/write-previews.mjs photographs.
       exclude: ["src/test/**", "src/**/*.test.*", "src/main.tsx", "src/preview-card.tsx", "src/vite-env.d.ts"],
@@ -111,7 +117,7 @@ export default defineConfig({
       // differently from run to run, and a floor at the measure failed CI's
       // first run on that. Raised in the commit that earns it, never lowered
       // to pass.
-      thresholds: { statements: 85, branches: 75.9, functions: 77, lines: 86.3 },
+      thresholds: SHARD ? undefined : { statements: 85, branches: 75.9, functions: 77, lines: 86.3 },
     },
   },
 });

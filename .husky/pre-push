@@ -1,7 +1,8 @@
-# Local first: everything CI runs — version sync and commit messages, security,
-# dead code, code size, the frontend's format/lint/types/tests/build and the backend's
-# lint/format/suite — passes here before anything leaves the machine, and CI only
-# confirms it. The same `npm run check` CI's jobs call piece by piece.
+# What is quick, and what the branch touches (Marcel, 2026-12-27): version sync and
+# commit messages, security, dead code, code size, both sides' format, lint and types,
+# the build, the site's own tests and those of every exhibit the branch changes
+# (scripts/check-changed.py). The whole suite, with coverage, is CI's on every pull
+# request; `npm run check` runs it here (over an hour).
 # Bypass only in an emergency: `git push --no-verify`.
 #
 # First, the commits themselves (Eifi1/shared-workflows v1.3.2):
@@ -20,4 +21,4 @@ printf '%s\n' "$pushed" | eifi1-pushed-commits "$1" || exit 1
 # (backend/pyproject.toml). It replaces Dependabot's npm and uv version-update
 # PRs. SKIP_DEPENDENCY_CHECK=1 skips it.
 uv run --directory backend --frozen python -I -m eifi1_server_kit.dependency_check </dev/null || exit 1
-npm run check
+npm run check:push

@@ -20211,6 +20211,11 @@ def cases() -> dict[str, Any]:
     return out
 
 
+def writers() -> list[str]:
+    """The later exhibits' writers, ``_<exhibit>_cases``, in their order."""
+    return [name for name in _second_series.__code__.co_names if name.endswith("_cases")]
+
+
 def share(number: int, of: int) -> dict[str, Any]:
     """One of ``of`` parts of ``cases()``, to work them out side by side: on one core
     the whole took twelve minutes with 845 exhibits, and the other test runners waited.
@@ -20220,8 +20225,7 @@ def share(number: int, of: int) -> dict[str, Any]:
         out["inputs"] = _inputs()
     else:
         out = _first_lists() | {"constants": {}}
-    writers = [name for name in _second_series.__code__.co_names if name.endswith("_cases")]
-    for name in writers[number::of]:
+    for name in writers()[number::of]:
         globals()[name](out)
     # A first exhibit's list still empty is another part's to answer.
     empty = _first_lists()
