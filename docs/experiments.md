@@ -58725,7 +58725,9 @@ nucleus", "Human genome", "Compact disc", "Circle packing", "Hair", "Neptune", "
 
 **What it shows.** 2.07 m of thread are 6.5 µm³, 5.7 % of a nucleus of 6 µm: it fits because it is thin. Ten times as thick it would not. As a football the
 nucleus holds 76 km of thread 0.073 mm thick, a hair. All threads of a human end to end: 6.2·10⁹ km, 41 times to the Sun, beyond Neptune. The fern's 105 m
-need a nucleus of 8.9 µm; its real width was not found, and the page says so.
+need a nucleus of 8.9 µm; no measurement of its real width was found, and the page says so. The button "Fern" takes 23 µm, an estimate (2026-12-27): the
+fern's pairs as dense as in *Fritillaria camtschatcensis* (99.6·10⁹ pairs in 2022 µm³, Fujimoto and others 2005, table 1). That paper's "at most 3 %" is not
+used: it reckons 0.34 nm³ a pair, a third of this page's cylinder. A nucleus too narrow has a broken red rim and says so in the drawing.
 
 **The page.** The nucleus with a tangle that runs out past a disc, which fills as the thread is read (one disc for the whole reading, so that nothing flashes; the caption says it stands for all);
 under it a ruler from the nucleus to Neptune. Two buttons (human, fern), a choice of real sizes or the football's, two sliders. "The trick": the filled share

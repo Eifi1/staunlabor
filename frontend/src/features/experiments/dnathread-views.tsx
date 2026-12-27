@@ -72,7 +72,10 @@ function tangle(left: number, reach: number): string {
   }).join(" ");
 }
 
-/** The nucleus with what is left of its thread in it; the tangle stands out of a nucleus too small for it. */
+/**
+ * The nucleus with what is left of its thread in it. The tangle stands out of a nucleus too small for it, whose rim is then red
+ * and broken: without that, and the scene's words under it, it looks like a slip of the drawing (Marcel, 2026-12-27).
+ */
 function Nucleus({ left, bursts, colour }: { left: number; bursts: boolean; colour: string }) {
   const { x, y, r } = SCENE;
   return (
@@ -87,7 +90,15 @@ function Nucleus({ left, bursts, colour }: { left: number; bursts: boolean; colo
           strokeLinejoin="round"
         />
       )}
-      <circle cx={x} cy={y} r={r} fill="none" stroke="currentColor" strokeWidth={2} />
+      <circle
+        cx={x}
+        cy={y}
+        r={r}
+        fill="none"
+        stroke={bursts ? "var(--danger)" : "currentColor"}
+        strokeWidth={bursts ? 2.5 : 2}
+        strokeDasharray={bursts ? "6 4" : undefined}
+      />
     </g>
   );
 }
@@ -117,6 +128,8 @@ export function SceneView({ thread, f, scale }: { thread: Thread; f: ThreadFigur
     : `${formatNumber(100 * FOOTBALL_M, 0, locale)}\u00a0cm`;
   const thick = real ? `${formatNumber(THICK_NM, 0, locale)}\u00a0nm` : `${twoFigures(f.football_mm, locale)}\u00a0mm`;
   const { x, y, r, words } = SCENE;
+  // With all of it out nothing stands over the rim any more.
+  const bursts = f.share > PACKED && thread.pulled < 1;
   return (
     <svg
       viewBox={`0 0 ${SCENE.width} ${SCENE.height}`}
@@ -133,7 +146,12 @@ export function SceneView({ thread, f, scale }: { thread: Thread; f: ThreadFigur
       <text x={words} y={58} fontSize={12} className="fill-current">
         {say("scene.whole", { length: lengthText(whole, locale) })}
       </text>
-      <Nucleus left={1 - thread.pulled} bursts={f.share > PACKED} colour={hue(0)} />
+      <Nucleus left={1 - thread.pulled} bursts={bursts} colour={hue(0)} />
+      {bursts && (
+        <text x={x} y={218} fontSize={13} fontWeight={600} textAnchor="middle" fill="var(--danger)">
+          {say("scene.bursts")}
+        </text>
+      )}
       {thread.pulled > 0 && thread.pulled < 1 && (
         <line x1={x + r} y1={y} x2={SCENE.disc - SCENE.rim} y2={y} stroke={hue(0)} strokeWidth={1.6} />
       )}

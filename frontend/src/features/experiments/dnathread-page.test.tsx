@@ -1,7 +1,7 @@
 /**
  * Two metres in a cell, the page against a mocked engine whose answer is the real engine's (`src/test/experiments.ts`): the
- * nucleus, the ruler and the trick, every equation explained; the human's thread fits; the fern's does not; a narrow nucleus
- * holds it only packed; the football's sizes; the whole thread pulled out; a check case's "Set it up"; and the preview.
+ * nucleus, the ruler and the trick, every equation explained; the human's thread fits, the fern's in its own nucleus;
+ * a nucleus too narrow says so in the drawing, one just wide enough holds it only packed; the football's sizes; the whole thread pulled out; a check case's "Set it up"; and the preview.
  *
  * The frames are the test's own, so eight seconds of pulling take none.
  */
@@ -61,13 +61,21 @@ describe("two metres in a cell", () => {
     await says(M.play.status.fits, HUMAN);
   });
 
-  it("finds no room for the fern's thread in a human's nucleus, and lets the human's back in", async () => {
+  it("gives the fern its own nucleus, and says in the drawing when a human's is too small for its thread", async () => {
     renderWithProviders(<DnathreadPage />);
-    await scene();
+    const drawing = await scene();
     press(M.play.fern);
+    await says(M.play.status.fits, { length: "105 m", share: "5.2" });
+    expect(plain(drawing.textContent)).toContain(fill(M.scene.nucleus, { size: "23.0 µm" }));
+    expect(drawing).not.toHaveTextContent(M.scene.bursts);
+    const field = screen.getByRole("textbox", { name: `${M.play.nucleus} (µm)` });
+    fireEvent.change(field, { target: { value: "6" } });
+    fireEvent.blur(field);
     await says(M.play.status.bursts, { length: "105 m", width: "8.9" });
+    expect(drawing).toHaveTextContent(M.scene.bursts);
     press(M.play.human);
     await says(M.play.status.fits, HUMAN);
+    expect(drawing).not.toHaveTextContent(M.scene.bursts);
   });
 
   it("asks for tight packing in a narrow nucleus", async () => {

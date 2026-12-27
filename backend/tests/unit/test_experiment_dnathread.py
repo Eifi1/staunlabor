@@ -93,6 +93,14 @@ def test_the_ferns_thread_is_105_metres_long_and_needs_a_wider_nucleus():
     assert round(FERN.letters_bn / 2) == 160
 
 
+def test_the_ferns_nucleus_is_estimated_from_a_fritillarys(page):
+    # Fujimoto and others, Genes Genet. Syst. 80, 345 (2005), table 1: 2C = 99 600 Mbp in 2022 µm³.
+    volume = 2022 * FERN.letters_bn / 99.6
+    assert round((6 * volume / math.pi) ** (1 / 3)) == 23
+    assert "23 µm" in page["sweet"]["fern"] and "23 µm" in page["play"]["nucleus_hint"]
+    assert f"{100 * dnathread_figures(replace(FERN, nucleus_um=23.0)).share:.1f}" == "5.2"
+
+
 def test_the_longest_chromosome_is_8_centimetres_long():
     assert f"{100 * dnathread_figures(replace(HUMAN, letters_bn=0.248956422)).length_m:.1f}" == "8.1"
 

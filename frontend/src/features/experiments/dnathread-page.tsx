@@ -37,6 +37,11 @@ const STILL_S = 4;
 const TIGHT = 0.5;
 /** The plant with the most DNA known, *Tmesipteris oblanceolata*: twice its 160.45 thousand million pairs. */
 const FERN_BN = 320.9;
+/**
+ * Its nucleus across, µm, an estimate (no measurement was found): as densely filled as *Fritillaria camtschatcensis*'s, whose
+ * 99.6 thousand million pairs lie in 2022 µm³ (Fujimoto and others, 2005). `test_experiment_dnathread.py` reckons it.
+ */
+const FERN_NUCLEUS_UM = 23;
 
 const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v));
 
@@ -153,7 +158,7 @@ function ThreadControls({
         step={0.1}
         digits={1}
         log
-        marks={[6]}
+        marks={[6, FERN_NUCLEUS_UM]}
         hint={p("nucleus_hint")}
         onChange={(v) => onThread({ nucleus_um: clamp(v, NUCLEUS_UM) })}
       />
@@ -239,7 +244,11 @@ function DnathreadPlay({
           <Button variant="secondary" size="sm" onClick={() => set(first)}>
             {p("human")}
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => set({ letters_bn: FERN_BN })}>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => set({ letters_bn: FERN_BN, nucleus_um: FERN_NUCLEUS_UM })}
+          >
             {p("fern")}
           </Button>
         </div>
