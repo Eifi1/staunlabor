@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach, vi } from "vitest";
-import { cleanup, configure } from "@testing-library/react";
+import { cleanup, configure, getConfig } from "@testing-library/react";
 import { settled } from "@eifi1/ui-kit/testing/react";
 import { configureMockApi, stubJsdomGaps, watchActWarnings } from "@eifi1/ui-kit/testing";
 
@@ -75,6 +75,22 @@ afterEach(function failOnActWarnings() {
 // text it was looking for named, rather than as a bare test timeout that says
 // only that the file ran out of clock.
 configure({ asyncUtilTimeout: 10_000 });
+
+// A `findBy*` or `waitFor` asks again at every change of the page, and each time
+// the element is still missing Testing Library prints the whole document into an
+// error it then throws away: a seventh of a page test's time (2026-12-26). While it
+// waits the error is its message alone. Nothing is lost: when the wait gives up,
+// Testing Library asks here once more, outside the wait, and that error has the DOM.
+const withDocument = getConfig().getElementError;
+configure({
+  getElementError(message, container) {
+    if (!(getConfig() as { _disableExpensiveErrorDiagnostics?: boolean })._disableExpensiveErrorDiagnostics)
+      return withDocument(message, container);
+    const error = new Error(message ?? "");
+    error.name = "TestingLibraryElementError";
+    return error;
+  },
+});
 
 // What jsdom lacks and a page needs to mount quietly — a `ResizeObserver` for
 // recharts, `scrollIntoView`, a canvas context that is quietly null, object

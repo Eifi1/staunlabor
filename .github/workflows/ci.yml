@@ -1,13 +1,14 @@
 name: CI
 
-# Backend and frontend are independent jobs, so a red suite on one side does
-# not hide the other's result. The commit check is a third, because it is the
+# Backend, frontend and the frontend's tests are independent jobs, so a red suite on one side does
+# not hide the other's result. The commit check stands apart, because it is the
 # only step that needs the whole history.
 #
-# Local first: every check here is an npm script that `npm run check` (and the
-# pre-push hook) already ran on the machine the push came from, and this only
-# confirms it, piece by piece, nothing allowed to fail quietly. Two steps exist
-# only here, because only here is there a push to check: the commit range
+# Every check here is an npm script, the pieces of `npm run check`. The pre-push hook
+# ran the quick ones and the tests of the exhibits the branch touches
+# (`npm run check:push`); the whole suite, with its coverage, runs only here, so a red
+# test on a pull request can be news. Two steps exist only here, because only here is
+# there a push to check: the commit range
 # (Eifi1/shared-workflows' commit-check) and that the suite ran rather than
 # skipped (its tests-ran). Both are pinned to a release commit; Dependabot's
 # github-actions entry moves the pin.
@@ -120,7 +121,7 @@ jobs:
         run: npm run check:size:backend
 
   frontend:
-    name: Frontend (format · lint · types · tests · build · security · dead code)
+    name: Frontend (format · lint · types · build · security · dead code)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -129,13 +130,61 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # With coverage, so the thresholds in vite.config.ts are a gate here as
-      # they are on the machine the push came from.
-      - name: Format, lint, types, tests, build
-        run: npm run check:frontend
+      - name: Format, lint, types, build
+        run: npm run check:frontend:static
       - name: Security (npm audit, high and above, the kit's eifi1-npm-audit)
         run: npm run check:security:frontend
       - name: Dead code (ts-prune, the kit's eifi1-dead-code)
         run: npm run check:deadcode:frontend
       - name: Code size (files, functions, complexity, against frontend/.code-size-baseline)
         run: npm run check:size:frontend
+
+  # The tests on eight machines: on one, 1045 exhibits' pages took an hour and a
+  # half (2026-12-27). Every part runs to its end, so one red page does not hide
+  # another part's.
+  frontend-tests:
+    name: Frontend tests (part ${{ matrix.shard }} of 8)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Tests with coverage, this part
+        run: npm run check:frontend:shard
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vitest-blob-${{ matrix.shard }}
+          path: frontend/vitest-blobs
+          if-no-files-found: error
+          retention-days: 1
+
+  # The parts put together: the coverage thresholds in vite.config.ts are the whole
+  # suite's, and only here is the whole suite.
+  frontend-coverage:
+    name: Frontend coverage (the eight parts together)
+    needs: frontend-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vitest-blob-*
+          path: frontend/vitest-blobs
+          merge-multiple: true
+      - name: Coverage against the thresholds
+        run: npm run check:frontend:coverage

@@ -50,12 +50,13 @@ Test Task* is `npm run check`; `.vscode/tasks.json` has the rest, and
 | --- | --- |
 | `npm install` | The workspace, `@eifi1/ui-kit` included |
 | `npm run dev` | The API (`:8002`) and the site (`:5176`) |
-| `npm run check` | Everything CI runs, all blocking (the pre-push hook runs it): the six below, in order |
+| `npm run check:push` | The pre-push hook's: the quick checks (lint and format from a cache by content, CI's without), the site's own tests and those of every exhibit the branch touches (`scripts/check-changed.py`, `--list` to see which) |
+| `npm run check` | The whole suite here, over an hour; CI runs it on every pull request, the frontend's tests on eight machines and with coverage: the six below, in order |
 | `npm run check:versioning` | The versions agree across the release's files; the branch's commits are Conventional Commits |
 | `npm run check:security` | server-kit's dependency audit + the UI kit's `eifi1-npm-audit` (`npm audit`, high and up; `--ignore-until-fixed ID=reason` as server-kit's) |
 | `npm run check:deadcode` | vulture and ts-prune against their baselines (empty, and to stay so) |
 | `npm run check:size` | Files, functions and complexity against the two `.code-size-baseline` ratchets, both empty (`scripts/check-code-size.py`, `.cjs`) |
-| `npm run check:frontend` | prettier + eslint + tsc + vitest with coverage + build |
+| `npm run check:frontend` | prettier + eslint + tsc + build (`:static`), then vitest (`:tests`); the coverage floors are CI's to hold |
 | `npm run check:backend` | `scripts/check-backend.sh`: ruff check + ruff format + pytest with coverage (the accounts' tests on PostgreSQL) |
 | `npm run format` | Prettier rewrites the frontend (120 columns) |
 | `npm run db:setup` | Once: the local role `staunlabor` (CREATEDB) and the databases `staunlabor` and `staunlabor_test` |

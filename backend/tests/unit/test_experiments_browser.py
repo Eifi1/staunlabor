@@ -35,11 +35,15 @@ def stored(writer: Any) -> Any:
     return writer.stored()
 
 
-#: The cases are worked out in this many parts, side by side under ``-n``.
-SHARES = 8
+#: The parts the cases are worked out in, one a writer, the first exhibits' cases
+#: with the first: eight parts of a hundred writers each took up to three minutes,
+#: and the whole suite waited for the last of them.
+WRITERS = [
+    name.removeprefix("_").removesuffix("_cases") for name in load_script("write-experiments-cases.py").writers()
+]
 
 
-@pytest.mark.parametrize("number", range(SHARES))
+@pytest.mark.parametrize("number", range(len(WRITERS)), ids=WRITERS)
 def test_the_browser_s_cases_are_what_the_engine_answers(writer: Any, stored: Any, number: int):
     """Held as `simulate.test.ts` holds the ports: within 1e-9, a curve's points
     within 1e-9 of the curve's largest value. Point by point to 1e-12, CI's
@@ -48,7 +52,7 @@ def test_the_browser_s_cases_are_what_the_engine_answers(writer: Any, stored: An
     slot's 1.4e-17, a hyperbola's crossing of zero, as 2.8e-17. A changed model
     moves its numbers by far more."""
     # Through JSON, as the files went.
-    fresh = json.loads(json.dumps(writer.share(number, SHARES)))
+    fresh = json.loads(json.dumps(writer.share(number, len(WRITERS))))
     held = {name: stored.get(name) for name in fresh}
     held["constants"] = {name: stored["constants"].get(name) for name in fresh["constants"]}
     found = differences(held, fresh, rel_tol=1e-9, curves=True)

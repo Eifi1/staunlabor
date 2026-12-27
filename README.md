@@ -21,7 +21,8 @@ Node 26 and [uv](https://docs.astral.sh/uv/) (Python 3.14):
 npm install
 cd backend && uv sync && cd ..
 npm run dev          # the API on :8002, the site on http://localhost:5176
-npm run check        # everything CI runs
+npm run check:push   # before a push: the quick checks and the tests of what changed
+npm run check        # the whole suite, over an hour; CI runs it on every pull request
 ```
 
 `CLAUDE.md` is the short guide to the code, `docs/experiments.md` the long one

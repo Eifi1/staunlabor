@@ -10,6 +10,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
+import sys
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,8 @@ def load_script(name: str) -> Any:
     spec = importlib.util.spec_from_file_location(script.stem.replace("-", "_"), script)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
+    # A dataclass looks its own module up here.
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
