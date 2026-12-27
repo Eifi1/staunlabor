@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
+import { ropePath } from "./bungee-rope";
 import {
   CORD_KG_M,
   HEAD_M,
@@ -69,14 +70,10 @@ function Jumper({ x, y, color }: { x: number; y: number; color: string }) {
   );
 }
 
-/** The rope: folded beside the jumper while slack (its free side to the bend at `(L + y)/2`), straight once taut. */
+/** The rope: a loop round the jumper while slack, its bend half the slack below the feet, straight once taut. */
 function Rope({ jump, depth, yOf, color }: { jump: Jump; depth: number; yOf: (m: number) => number; color: string }) {
-  const x = SCENE.anchor;
-  if (depth >= jump.rope_m) {
-    return <line x1={x} y1={SCENE.top} x2={x} y2={feetAt(depth, yOf)} stroke={color} strokeWidth={2} />;
-  }
-  const bend = yOf((jump.rope_m + Math.max(depth, 0)) / 2);
-  const path = `M${x - 4},${SCENE.top} L${x - 4},${bend} Q${x},${bend + 7} ${x + 1},${bend} L${x + 1},${feetAt(depth, yOf)}`;
+  const drop = yOf((jump.rope_m - Math.max(depth, 0)) / 2) - yOf(0);
+  const path = ropePath(SCENE.anchor, SCENE.top, feetAt(depth, yOf), drop);
   return <path d={path} fill="none" stroke={color} strokeWidth={2} />;
 }
 

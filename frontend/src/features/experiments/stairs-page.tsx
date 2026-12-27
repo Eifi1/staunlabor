@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
-import { formatNumber } from "@/shared/lib/format";
+import { formatNumber, padNumber } from "@/shared/lib/format";
 import type { StairsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
@@ -76,11 +76,12 @@ function statusOf(
   const back = arrivals.filter((a) => a <= clock).length;
   if (back === 1) return s("foot", { t: ms(arrivals[0]) });
   const k = back - 1;
+  // Each number as wide as its widest of this clap, or the line breaks jump as they run (Marcel, 2026-12-27).
   return s("step", {
-    k: String(back),
-    t: ms(arrivals[k]),
+    k: padNumber(String(back), steps),
+    t: padNumber(ms(arrivals[k]), ms(shown.last_s)),
     gap: n(1000 * (arrivals[k] - arrivals[k - 1]), 2),
-    hz: n(pitchHz(setup, k - 1), 0),
+    hz: padNumber(n(pitchHz(setup, k - 1), 0), n(Math.max(shown.first_hz, shown.last_hz), 0)),
   });
 }
 
@@ -163,7 +164,8 @@ function StairsControls({
       <SliderField {...slider("riser_m", "cm", RISER_CM, 100)} step={0.1} digits={1} marks={[26.4]} />
       <SliderField {...slider("distance_m", "m", DISTANCE_M, 1)} step={0.1} digits={1} marks={[10]} />
       <SliderField {...slider("ear_m", "m", EAR_M, 1)} step={0.01} digits={2} marks={[1.8]} />
-      <p className="text-sm font-medium text-primary" role="status">
+      {/* Three lines kept free: the sentences on the way are shorter, and the figures below would jump. */}
+      <p className="min-h-[3lh] text-sm font-medium text-primary tabular-nums" role="status">
         {status}
       </p>
       <Figures

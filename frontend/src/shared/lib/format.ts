@@ -24,3 +24,17 @@ export function formatNumber(value: number, digits: number, locale: string): str
 export function formatSig(value: number, locale: string, significant = 4): string {
   return kitFormatNumber(value, { significant, locale });
 }
+
+/** The spaces that stand in for a digit and for a separator: neither lets a line break. */
+const FIGURE_SPACE = "\u2007";
+const NARROW_SPACE = "\u202f";
+
+/**
+ * `text`, a formatted number, filled up in front to the width of `widest`, so
+ * that a sentence whose numbers run keeps its line breaks. Only as good as its
+ * figures are equally wide: the sentence wants `tabular-nums`.
+ */
+export function padNumber(text: string, widest: string): string {
+  const missing = widest.slice(0, Math.max(0, widest.length - text.length));
+  return missing.replace(/./gsu, (c) => (/\d/.test(c) ? FIGURE_SPACE : NARROW_SPACE)) + text;
+}

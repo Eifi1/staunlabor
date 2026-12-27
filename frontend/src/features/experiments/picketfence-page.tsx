@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
-import { formatNumber } from "@/shared/lib/format";
+import { formatNumber, padNumber } from "@/shared/lib/format";
 import type { PicketfenceRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
@@ -79,8 +79,11 @@ function statusOf(
     const back = arrivals.filter((a) => a <= clock).length;
     if (back === 1) return say("first", { t: ms(shown.first_s) });
     const tone = pitchHz(fence, back - 2);
-    const answer = { k: n(back, 0), t: ms(arrivals[back - 1]) };
-    return tone > HEARING_HZ ? say("answer_high", answer) : say("answer", { ...answer, hz: n(tone, 0) });
+    // Each number as wide as its widest of this clap, or the line breaks jump as they run (Marcel, 2026-12-27).
+    const answer = { k: padNumber(n(back, 0), pickets), t: padNumber(ms(arrivals[back - 1]), ms(shown.last_s)) };
+    if (tone > HEARING_HZ) return say("answer_high", answer);
+    const highest = n(Math.min(shown.first_hz, HEARING_HZ), 0);
+    return say("answer", { ...answer, hz: padNumber(n(tone, 0), highest) });
   }
   if (shown.unheard === fence.pickets - 1) return say("done_unheard", { pickets });
   const [from, to] = [n(shown.first_hz, 0), n(shown.last_hz, 0)];
@@ -167,7 +170,8 @@ function PicketfenceControls({
       />
       <SliderField {...slider("distance_m", "m", DISTANCE_M, 1)} step={0.1} digits={1} marks={[3]} />
       <SliderField {...slider("beside_m", "m", BESIDE_M, 1)} step={0.1} digits={1} />
-      <p className="text-sm font-medium text-primary" role="status">
+      {/* Three lines kept free: the sentences on the way are shorter, and the figures below would jump. */}
+      <p className="min-h-[3lh] text-sm font-medium text-primary tabular-nums" role="status">
         {status}
       </p>
       <Figures

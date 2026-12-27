@@ -23370,6 +23370,8 @@ its 60 s run thinned and twelve moments, the rope slack at six depths, the pull 
 states, steps split at the rope's end and at a turning point, and the stretch rule at six points. The page adds
 seven equations (six in the mathematical background, one in how it is computed), twelve with the checks'. No
 sound. The preview runs the page's jump in real time; its picture at 3.3 s, the jumper at the lowest point.
+The rope is drawn from one fixed point on the bridge throughout, its loop round the jumper closing as it
+straightens (`bungee-rope.ts`): it used to hang a little to the left while slack and jumped (Marcel, 2026-12-27).
 
 **Feet and head** (Marcel, 2026-12-27: the lowest point was the jumper's feet, "wo es eigentlich der Kopf vom Springer sein
 sollte"). The model's depth is the rope's end, so the feet's; the head hangs 1.8 m lower (`HEAD_M`, assumed) and is what comes near
@@ -63195,6 +63197,8 @@ Run/Pause, and the two places, in front of the fence and in its line; sliders fo
 (`useClapEcho` in `stairs-sound.ts`, which has no words): a crack of noise and a copy at every arrival, off until switched on. **Nothing is held**: the page asks why, and a button
 sets each place. For reduced motion a clap goes straight to its end. The trick's chart lays the tone over the place along the fence for 1, 3 and 10 m. Five equations, eleven with
 the checks'. No lesson (closed forms). The preview claps every 5.5 s at a fiftieth of real time.
+The status line's running numbers are filled up to the width of their widest (`padNumber`) and three lines are kept free, so neither its
+line breaks nor the figures below move while the echoes come in; `stairs` has the same (Marcel, 2026-12-27).
 
 **Left out, and said:** how loud each echo is (Oppel heard the tone fade; seen along the fence the near pickets hide the far ones, so a real fence answers much more weakly
 there), the pickets' width and rails, ground, wind and temperature, the clap's own sound, how the ear makes a pitch of a few unevenly spaced echoes.
