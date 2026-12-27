@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { FourdegreesRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -20,6 +20,17 @@ import { DENSEST_C } from "./simulate/lakefreeze";
 import { TEMP_C, VESSELS, figures, type FourdegreesFigures, type Setup, type Vessel } from "./simulate/fourdegrees";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.fourdegrees.play.status",
+  widest: {
+    contracts: { above: "00.0" },
+    swells: { above: "00.0" },
+    freezing: { above: "000" },
+    over: { share: "000.0" },
+  },
+};
 
 /** The run: so many degrees a second; then this share of ice a second, faster once the tube has long run over. */
 const COOLING_K_S = 1.5;
@@ -232,7 +243,7 @@ function FourdegreesPlay({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{status}</StatusLine>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <div className="space-y-4" onFocusCapture={() => setRunning(false)}>
             <FourdegreesSliders setup={setup} onSetup={set} />
           </div>

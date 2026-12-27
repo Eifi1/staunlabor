@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { GroverRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -29,6 +29,16 @@ import {
 } from "./simulate/grover";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.grover.play.status",
+  widest: {
+    flipped: { under_way: "00", chance: "00.00" },
+    past: { rounds: "00" },
+    spoiled: { rounds: "00", chance: "00.0" },
+  },
+};
 
 const clamp = (v: number, lo: number, hi: number) => Math.round(Math.min(hi, Math.max(lo, v)));
 
@@ -282,7 +292,7 @@ function GroverPlay({ start, preview = false, paused = false }: { start: GroverR
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{p(`status.${line}`, words)}</StatusLine>
+          <StatusLine room={ROOM}>{p(`status.${line}`, words)}</StatusLine>
           <GroverControls setup={setup} onSetup={(next) => change(next)} />
           <GroverTiles shown={shown} measured={opened !== null} />
         </div>

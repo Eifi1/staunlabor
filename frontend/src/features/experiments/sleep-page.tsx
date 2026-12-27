@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SleepRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -34,6 +34,16 @@ import { SleepComputed, SleepModel, SleepTrick } from "./sleep-sections";
 import { PressureView, SleepyView, WeekView, clockOf } from "./sleep-views";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.sleep.play.status",
+  widest: {
+    awake: { awake: "00.0" },
+    over: { over: "00" },
+    asleep: { s: "00", mark: "00" },
+  },
+};
 
 /** The sliders' ends: the two time constants, h, and the clock's swing, points;
  *  then the hours kept awake, the nap's hour and length, the shifts, the zones. */
@@ -297,7 +307,7 @@ function SleepControls({
     <>
       <DisturbanceSliders sleeper={sleeper} onSleeper={onSleeper} />
       <SleeperSliders sleeper={sleeper} onSleeper={onSleeper} />
-      <StatusLine>{status}</StatusLine>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <p className="text-sm">
         {drifting
           ? p("wanders")

@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { GreenhouseRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -34,6 +34,14 @@ import {
 } from "./simulate/greenhouse";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.greenhouse.play.status",
+  widest: {
+    warming: { year: "00.0", t: "−00.0" },
+  },
+};
 
 /** The sliders' ends: the sun in W/m², the albedo and the air's share as fractions, the CO₂ in ppm. */
 const SUN = { lowest: 900, highest: 1600 } as const;
@@ -181,7 +189,7 @@ function GreenhouseControls({
         hint={p("co2_hint")}
         onChange={(v) => onPlanet({ ...planet, co2_ppm: clamp(v, CO2.lowest, CO2.highest) })}
       />
-      <StatusLine>
+      <StatusLine room={ROOM}>
         {statusOf((key, o) => t(`experiments.greenhouse.play.status.${key}`, o), planet, path, year, locale)}
       </StatusLine>
       {capped(planet) && <p className="text-sm text-muted">{p("capped")}</p>}

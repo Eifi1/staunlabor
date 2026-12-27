@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SamplingRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -29,6 +29,15 @@ import {
 } from "./simulate/sampling";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.sampling.play.status",
+  widest: {
+    alias: { tone: "00'000", back: "0'000" },
+    same: { tone: "0'000", back: "0'000" },
+  },
+};
 
 /** How fast the tone climbs while the page runs, Hz a second, and the steps it climbs in, which leave whole hertz. */
 const CLIMB_HZ_S = 1000;
@@ -160,7 +169,7 @@ function SamplingControls({ setup, onChange, shown }: Controls) {
         checked={setup.filtered}
         onCheckedChange={(filtered: boolean) => onChange({ ...setup, filtered })}
       />
-      <StatusLine>{status}</StatusLine>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           {

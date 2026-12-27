@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { YeastRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -19,6 +19,17 @@ import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { YeastComputed, YeastModel, YeastTrick } from "./yeast-sections";
 import { CourseView, FlaskView, PaceView } from "./yeast-views";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.yeast",
+  widest: {
+    "flask.amount": { n: "00.0" },
+    "play.status.growing": { n: "000", grown: "00" },
+    "play.status.slowing": { hour: "00.0", grown: "00" },
+    "play.status.full": { share: "000.0" },
+  },
+};
 
 /** The sliders' ends: the pace an hour, the flask's most, the yeast sown, the harvest an hour, its first hour. */
 const RATE = { lowest: 0.1, highest: 1.5 } as const;
@@ -217,7 +228,7 @@ function YeastControls({
         hint={p("from_hint")}
         onChange={(v) => onFlask({ ...flask, harvest_from_h: clamp(v, FROM.lowest, FROM.highest) })}
       />
-      <StatusLine>{status}</StatusLine>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "doubled", label: p("doubled_tile"), value: shown.doubled_h, digits: 2, unit: "h" },

@@ -6,7 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ParrondoRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -33,6 +33,15 @@ import {
 } from "./simulate/parrondo";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.parrondo",
+  widest: {
+    "scene.round": { n: "000" },
+    "play.status.round": { n: "000", mean: "−0.00", expected: "−0.00", ahead: "00.0" },
+  },
+};
 
 /** Everything the reader sets: ε, the pattern, the rounds, the crowd and its seed. */
 type Setup = ParrondoRequest;
@@ -252,7 +261,7 @@ function ParrondoControls({
         hint={p("players_hint")}
         onChange={(v) => onSetup({ ...setup, players: Math.round(clamp(v, PLAYERS.lowest, PLAYERS.highest)) })}
       />
-      <StatusLine>{statusOf(t, setup, shown, play, locale)}</StatusLine>
+      <StatusLine room={ROOM}>{statusOf(t, setup, shown, play, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "rate", label: p("rate"), value: shown.rate, digits: 4 },

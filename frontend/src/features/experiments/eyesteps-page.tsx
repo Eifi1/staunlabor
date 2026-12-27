@@ -5,7 +5,7 @@ import { ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -34,6 +34,14 @@ import {
 } from "./simulate/eyesteps";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.eyesteps.play.status",
+  widest: {
+    climbing: { tries: "000", kept: "000", better: "000", any: "000" },
+  },
+};
 
 /** Blind changes a second. */
 const PACE = 60;
@@ -290,7 +298,7 @@ function EyestepsPlay({ start }: { start: Setup }) {
     >
       <div className={`${SIDE.grid} ${SIDE.cap["2xl"]}`}>
         <div className={`${SIDE.top} space-y-3`}>
-          <StatusLine className="min-h-16 text-sm md:min-h-10 font-medium text-primary">
+          <StatusLine room={ROOM} className="min-h-16 text-sm md:min-h-10 font-medium text-primary">
             {statusOf(p, setup, run, locale)}
           </StatusLine>
         </div>

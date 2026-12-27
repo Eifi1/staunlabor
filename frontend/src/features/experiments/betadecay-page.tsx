@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BetadecayRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BetadecayComputed, BetadecayModel, BetadecayTrick } from "./betadecay-sections";
 import { digitsOf, EndChart, SceneView, SpectrumChart } from "./betadecay-views";
@@ -30,6 +30,14 @@ import {
 } from "./simulate/betadecay";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.betadecay.play.status",
+  widest: {
+    shared: { count: "000", last: "0'000.0", gone: "0'000.0" },
+  },
+};
 
 const KINDS = Object.keys(NUCLEI) as Nucleus[];
 const PARTNERS: readonly Partner[] = ["shared", "alone"];
@@ -259,7 +267,7 @@ function BetadecayPlay({ start, preview = false, paused = false }: { start: Beta
           )}
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{status}</StatusLine>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <SliderField
             label={p("mass")}
             unit="eV"

@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { FpuRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -19,6 +19,17 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { figures, MOST_SWINGS, run, STRONGEST, type Chain, type FpuFigures } from "./simulate/fpu";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.fpu",
+  widest: {
+    "scene.swing": { value: "000" },
+    "play.status.leads": { swing: "000", first: "000" },
+    "play.status.out": { swing: "000", first: "00" },
+    "play.status.back": { first: "00" },
+  },
+};
 
 /** Many swings one after the other, or a single one slowly. */
 type Pace = "fast" | "slow";
@@ -283,7 +294,7 @@ function FpuPlay({ start }: { start: Chain }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{says}</StatusLine>
+          <StatusLine room={ROOM}>{says}</StatusLine>
           <FpuControls
             chain={chosen}
             swing={swing}

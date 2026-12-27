@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { LayerprintRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -30,6 +30,16 @@ import {
 } from "./simulate/layerprint";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.layerprint.play.status",
+  widest: {
+    carried: { n: "000" },
+    holds: { n: "000" },
+    resting: { n: "000" },
+  },
+};
 
 /** A print runs through in so many seconds, however long the printer would take. */
 const RUN_S = 16;
@@ -119,7 +129,7 @@ function Outcome({ setup, shown }: { setup: Setup; shown: LayerprintFigures }) {
   };
   return (
     <>
-      <StatusLine>{t(`experiments.layerprint.play.status.${statusKey(setup, shown)}`, values)}</StatusLine>
+      <StatusLine room={ROOM}>{t(`experiments.layerprint.play.status.${statusKey(setup, shown)}`, values)}</StatusLine>
       <Figures
         tiles={[
           {

@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { UraniumpelletRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -27,6 +27,15 @@ import { SIDE } from "./stage";
 import { UraniumpelletComputed, UraniumpelletModel, UraniumpelletTrick } from "./uraniumpellet-sections";
 import { AtomsView, HeapView } from "./uraniumpellet-views";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.uraniumpellet",
+  widest: {
+    "view.coal": { coal: "00.0" },
+    "play.status.running": { heat: "00.0", coal: "000" },
+  },
+};
 
 /** The pellet's years in the reactor take so many of the reader's seconds. */
 const YEARS_S = 8;
@@ -141,7 +150,7 @@ function Verdict({ now, whole, share }: { now: UraniumpelletFigures; whole: Uran
   const missing = TONNE_KG - Math.round(whole.coal_kg);
   return (
     <div className="space-y-2 text-sm">
-      <StatusLine className="font-medium text-primary">
+      <StatusLine room={ROOM} className="font-medium text-primary">
         {p(`status.${place}`, {
           heat: formatNumber(now.heat_gj, 1, locale),
           coal: formatNumber(now.coal_kg, 0, locale),

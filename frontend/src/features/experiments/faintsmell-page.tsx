@@ -4,7 +4,7 @@ import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import type { FaintsmellRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -28,6 +28,16 @@ import {
 } from "./simulate/faintsmell";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.faintsmell",
+  widest: {
+    "play.in_sniff": { n: "000'000" },
+    "play.status.smelled": { over: "0.00" },
+    "play.status.lost": { under: "000'000" },
+  },
+};
 
 /** While it runs, half a step of a tenth a second. */
 const PACE = 0.5;
@@ -108,7 +118,7 @@ function Status({ setup, shown }: { setup: Setup; shown: SmellFigures }) {
     least: written(amount(shown.least_g), locale),
   };
   return (
-    <StatusLine>
+    <StatusLine room={ROOM}>
       {p(`status.${never ? "never" : state}`, values)}{" "}
       {p(SUBSTANCES[setup.substance].wine ? "in_sip" : "in_sniff", { n: count(shown.sample, locale) })}
     </StatusLine>

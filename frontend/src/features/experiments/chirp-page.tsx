@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { ChirpRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -32,6 +32,15 @@ import {
 } from "./simulate/chirp";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.chirp.play.status",
+  widest: {
+    circling: { hz: "00.0", turns: "00.0", time: "00.0" },
+    rough: { hz: "00.0", time: "0.000" },
+  },
+};
 
 type PairName = keyof typeof PAIRS;
 /** How much higher than it is the wave is played: as it is, or two octaves. */
@@ -381,7 +390,7 @@ function ChirpPlay({ setup, onSetup }: { setup: Setup; onSetup: (next: Setup) =>
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{statusOf(t, setup, shown, locale)}</StatusLine>
+          <StatusLine room={ROOM}>{statusOf(t, setup, shown, locale)}</StatusLine>
           <ChirpSliders setup={setup} onSetup={change} onHz={(hz) => change({ ...setup, hz })} shown={shown} />
           <ChirpTiles shown={shown} />
         </div>

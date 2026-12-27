@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { RedmoonRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -19,6 +19,16 @@ import { EarthView, MoonView, ShadowChart } from "./redmoon-views";
 import { ARCMIN, TOP_KM, figures, profile, speedRadH, type Eclipse, type RedmoonFigures } from "./simulate/redmoon";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.redmoon.play.status",
+  widest: {
+    total: { times: "00'000", red: "000" },
+    partial: { times: "0'000" },
+    penumbral: { left: "000" },
+  },
+};
 
 /** The sliders' ends: hours from the middle, minutes of arc from the axis, the dust's optical depth, the clouds' km. */
 const HOURS = { lowest: -3, highest: 3 } as const;
@@ -291,7 +301,7 @@ function RedmoonPlay({ start, preview = false, paused = false }: { start: Redmoo
         </div>
         <div className={SIDE.column}>
           <RedmoonSliders now={now} onChange={setNow} />
-          <StatusLine>{status}</StatusLine>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <RedmoonTiles now={now} shown={shown} />
         </div>
       </div>

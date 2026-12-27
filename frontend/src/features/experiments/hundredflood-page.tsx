@@ -6,7 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HundredfloodRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
@@ -32,6 +32,14 @@ import {
 } from "./simulate/hundredflood";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.hundredflood.status",
+  widest: {
+    after: { year: "00", wet: "00", expected: "00" },
+  },
+};
 
 type Setup = HundredfloodRequest;
 
@@ -180,7 +188,7 @@ function Status({ setup, floods, year }: { setup: Setup; floods: readonly (reado
   const expected = (years: number) => formatNumber(100 * (1 - outlook({ ...setup, years }).never), 1, locale);
   const times = floods.map((found) => found.filter((one) => one <= year).length);
   return (
-    <StatusLine>
+    <StatusLine room={ROOM}>
       {year === 0
         ? s("before", { years: String(setup.years), expected: expected(setup.years) })
         : s("after", {

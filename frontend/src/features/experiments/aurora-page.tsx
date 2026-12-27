@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { AuroraRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { AuroraComputed, AuroraModel, AuroraTrick } from "./aurora-sections";
 import { SceneView } from "./aurora-views";
@@ -30,6 +30,14 @@ import {
 } from "./simulate/aurora";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.aurora.play.status",
+  widest: {
+    off: { green: "0.000" },
+  },
+};
 
 /** For a reader who asked for reduced motion the lights go straight to this long after the electrons stopped, s. */
 const STILL_OFF_S = 2;
@@ -151,7 +159,7 @@ function AuroraStatus({ sky, shown }: { sky: Sky; shown: AuroraFigures }) {
   const s = (key: string, values: Record<string, string>) => t(`experiments.aurora.play.status.${key}`, values);
   const { wait } = shown;
   return (
-    <StatusLine>
+    <StatusLine room={ROOM}>
       {s("wait", {
         km: formatSig(sky.height_km, locale),
         green: lasting(wait.green_hit_s, locale),

@@ -25,9 +25,11 @@ describe("the site's numbers", () => {
 
 describe("padNumber", () => {
   it("fills a running number up to the widest, with spaces that do not break the line", () => {
-    expect(padNumber("9", "1'177")).toBe("\u2007\u202f\u2007\u20079");
+    expect(padNumber("9", "1'177")).toBe("\u2007\u2007\u2007\u202f9");
     expect(padNumber("595.2", "1'041.2")).toBe("\u2007\u202f595.2");
     expect(padNumber("1'177", "1'177")).toBe("1'177");
     expect(padNumber("1'177", "9")).toBe("1'177");
+    // As many characters, but a point is narrower than a digit.
+    expect(padNumber("7.7", "103")).toBe("\u202f7.7");
   });
 });

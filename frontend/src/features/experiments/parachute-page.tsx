@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ParachuteRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -31,6 +31,15 @@ import {
 } from "./simulate/parachute";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.parachute.play.status",
+  widest: {
+    faster: { v: "000" },
+    opening: { v: "000" },
+  },
+};
 
 const KMH = 3.6;
 /** The sliders' ends where the engine takes more: the jumper with his gear, kg, and where the canopy opens, m. */
@@ -368,7 +377,7 @@ function ParachutePlay({ start, preview = false, paused = false }: { start: Para
           </div>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>
+          <StatusLine room={ROOM}>
             {p(`play.status.${statusKind(jump, fallen, at)}`, {
               v: formatNumber(at.speed_m_s * KMH, 0, locale),
               load: formatNumber(at.load, 1, locale),

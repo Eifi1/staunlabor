@@ -4,7 +4,7 @@ import { Button, Input, Select, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ZipRequest } from "@/shared/types/experiments";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, Param, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -33,6 +33,15 @@ import { useExperimentsDefaults } from "./use-experiments";
 import { AgainCard } from "./zip-again";
 import { ZipComputed, ZipModel, ZipTrick } from "./zip-sections";
 import { Bars, FileLine, lettersOf, TextView, type Letter } from "./zip-views";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.zip.play.status",
+  widest: {
+    letter: { i: "00" },
+    pointer: { back: "00", length: "00" },
+  },
+};
 
 /** Everything the reader sets: the start's choices, and the text, null while
  *  it is the language's own. */
@@ -367,7 +376,9 @@ function ZipPlay({
           )}
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), content, built, sizes, locale)}</StatusLine>
+          <StatusLine room={ROOM}>
+            {statusOf((key, o) => p(`status.${key}`, o), content, built, sizes, locale)}
+          </StatusLine>
           {sizes && <Figures tiles={tilesOf(p, sizes, locale)} />}
         </div>
       </div>

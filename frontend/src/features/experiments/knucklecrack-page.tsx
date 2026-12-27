@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { KnucklecrackRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -28,6 +28,15 @@ import {
 } from "./simulate/knucklecrack";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.knucklecrack.play.status",
+  widest: {
+    sticks: { pull: "00", kpa: "00" },
+    tension: { kpa: "−000" },
+  },
+};
 
 /** The run button's pull grows by so much, N a second; the preview starts here, and holds the crack so long, s. */
 const PULLING_N_S = 20;
@@ -83,7 +92,7 @@ function Status({ joint, now }: { joint: Joint; now: KnuckleFigures }) {
   // Rounded up: at the minute it names, the gas is gone.
   const wait = Math.ceil(now.life_min - joint.minutes);
   return (
-    <StatusLine>
+    <StatusLine room={ROOM}>
       {t(`experiments.knucklecrack.play.status.${now.state}`, {
         pull: n(joint.pull_n, 0),
         kpa: n((now.centre_pa ?? 0) / 1000, 0),

@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { LungRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -29,6 +29,15 @@ import {
 } from "./simulate/lung";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.lung",
+  widest: {
+    "scene.divisions": { depth: "00" },
+    "play.status.smooth": { depth: "00", area: "0.00", share: "0.00" },
+  },
+};
 
 /** The sliders' ends: the shrink factor, the air through the windpipe in mL/s. */
 const SHRINK = { lowest: 0.65, highest: 0.9 } as const;
@@ -164,7 +173,7 @@ function LungControls({
         hint={p("flow_hint")}
         onChange={(v) => change({ flow_ml_s: clamp(v, FLOW.lowest, FLOW.highest) })}
       />
-      <StatusLine>{statusOf(status, lung, shown, locale)}</StatusLine>
+      <StatusLine room={ROOM}>{statusOf(status, lung, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "surface", label: p("surface"), value: shown.surface_m2, digits: 2, unit: "m²" },

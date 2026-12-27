@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { NeutrinoRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -29,6 +29,15 @@ import {
 } from "./simulate/neutrino";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.neutrino",
+  widest: {
+    "hours.due": { due: "000" },
+    "play.status.going": { hour: "00", hits: "000", due: "000", through: "0.0" },
+  },
+};
 
 /** An hour of the tank takes a second here; the button goes a day on. */
 const HOURS_A_SECOND = 1;
@@ -268,7 +277,7 @@ function NeutrinoPlay({ start, preview = false, paused = false }: { start: Neutr
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{status}</StatusLine>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <NeutrinoControls setup={setup} onSetup={change} />
           <NeutrinoTiles shown={shown} />
         </div>

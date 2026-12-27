@@ -4,7 +4,7 @@ import { useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -18,6 +18,16 @@ import { PreviewPending, type PreviewProps } from "./preview-mode";
 import { ATOMS, figures, onsetNk, TEMPERATURE_NK, TRAP_HZ, type Gas, type GasFigures } from "./simulate/condensate";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.condensate.play.status",
+  widest: {
+    cloud: { ground: "00" },
+    some: { share: "00" },
+    most: { nk: "000", share: "00.0", ordinary: "000" },
+  },
+};
 
 /** The cooling: the temperature falls by this share of itself a second, down to this share of the onset's. */
 const COOLS = 0.22;
@@ -227,7 +237,7 @@ function CondensatePlay({ start }: { start: Gas }) {
         </div>
         <div className={SIDE.column}>
           <CondensateSliders gas={gas} shown={shown} onGas={set} />
-          <StatusLine className="min-h-16 text-sm font-medium text-primary">
+          <StatusLine room={ROOM} className="min-h-16 text-sm font-medium text-primary">
             {statusOf(p, gas, shown, locale)}
           </StatusLine>
           <CondensateReadings shown={shown} />

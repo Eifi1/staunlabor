@@ -6,7 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { FireflyRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -34,6 +34,14 @@ import {
 } from "./simulate/firefly";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.firefly.play.status",
+  widest: {
+    crowd: { largest: "00", flashes: "000" },
+  },
+};
 
 /** How many fireflies the reader can choose; a check case's own number is one of them. */
 const COUNTS = [2, 10, 100, 1000] as const;
@@ -187,7 +195,7 @@ function FireflyControls({
         hint={p("reach_hint")}
         onChange={(v) => onSwarm({ ...swarm, reach_pct: Math.round(clamp(v, LEAST_REACH_PCT, ALL_PCT)) })}
       />
-      <StatusLine>
+      <StatusLine room={ROOM}>
         {statusOf((key, o) => t(`experiments.firefly.play.status.${key}`, o), swarm, run, shown, locale)}
       </StatusLine>
       <Figures tiles={tilesOf(p, swarm, run, shown)} />

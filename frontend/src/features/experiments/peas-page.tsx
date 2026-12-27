@@ -6,7 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PeasRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -20,6 +20,15 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { MOST_SEEDS, POD, children, crop, figures, type Bed, type Partner, type PeasFigures } from "./simulate/peas";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.peas",
+  widest: {
+    "tree.wrinkled": { n: "0'000" },
+    "play.status.skipped": { n: "0'000", w: "0'000", share: "00.0" },
+  },
+};
 
 /** The harvest while it runs: so many peas a second, and this share of those there are more. */
 const PICKING = { peas: 6, share: 0.6 } as const;
@@ -195,7 +204,7 @@ function PeasControls({
         hint={p("seeds_hint")}
         onChange={(v) => onSeeds(cropped(v))}
       />
-      <StatusLine>{status}</StatusLine>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           tile("round", f.round, 0),

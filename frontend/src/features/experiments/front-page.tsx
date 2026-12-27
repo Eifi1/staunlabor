@@ -5,7 +5,7 @@ import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
-import { useSteadyNumbers } from "@/shared/ui/status-line";
+import { useSteadyNumbers, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -29,6 +29,14 @@ import {
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { RestartButton, RunPauseButton } from "./play-controls";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.front",
+  widest: {
+    "play.running": { time: "00.0", distance: "0'000" },
+  },
+};
 
 /** Real seconds from the gate to the walls, at either scale: the clock runs
  *  as a share of the way, so a changed tank keeps the fronts' stage. */
@@ -254,7 +262,7 @@ function FrontStatus({ front, share }: { front: Front; share: number }) {
             time: timeText(time, locale),
             distance: lengthText(frontM(front, time), locale),
           });
-  const steady = useSteadyNumbers(state);
+  const steady = useSteadyNumbers(state, [], ROOM);
   return (
     <div className="space-y-1 text-sm tabular-nums" role="status">
       <p className="font-medium text-primary">{steady}</p>

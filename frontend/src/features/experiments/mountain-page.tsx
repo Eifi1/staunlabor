@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { MountainRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -35,6 +35,16 @@ import {
 } from "./simulate/mountain";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.mountain.play.status",
+  widest: {
+    rising: { z: "0'000" },
+    cloud: { t: "−0.0" },
+    sinking: { z: "0'000", t: "00.0" },
+  },
+};
 
 /** The crest's slider starts at 500 m: a hill lower than that makes no cloud worth the name. */
 const CREST_LOWEST = 500;
@@ -189,7 +199,7 @@ function MountainControls({
           })
         }
       />
-      <StatusLine>
+      <StatusLine room={ROOM}>
         {statusOf((key, o) => t(`experiments.mountain.play.status.${key}`, o), f, parcel, way, locale)}
       </StatusLine>
       {!f.cloudy && (

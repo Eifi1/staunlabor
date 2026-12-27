@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ClingballoonRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -31,6 +31,15 @@ import {
 } from "./simulate/clingballoon";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.clingballoon",
+  widest: {
+    "play.status.hangs": { time: "00.0", angle: "00.0" },
+    "scene.time": { minutes: "00.0" },
+  },
+};
 
 /** However long the balloon hangs, the run takes this many seconds up to its fall. */
 const RUN_S = 8;
@@ -312,7 +321,7 @@ function ClingballoonPlay({ balloon, onBalloon }: { balloon: Balloon; onBalloon:
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{says}</StatusLine>
+          <StatusLine room={ROOM}>{says}</StatusLine>
           <TimeSlider balloon={balloon} onChange={change} onHold={() => setRunning(false)} />
           <ToggleGroup
             label={p("wall")}

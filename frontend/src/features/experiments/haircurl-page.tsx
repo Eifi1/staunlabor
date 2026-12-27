@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HaircurlRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -19,6 +19,15 @@ import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-m
 import { figures, HELD_S, RH_PCT, TIME_S, type Curl, type CurlFigures } from "./simulate/haircurl";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.haircurl",
+  widest: {
+    "scene.keeps": { share: "000" },
+    "play.status.dry": { time: "000" },
+  },
+};
 
 /** The clock runs in powers of ten: so many of them in a second of the reader's. */
 const DECADES_PER_S = 1 / 3;
@@ -135,7 +144,7 @@ function Readout({ curl, shown }: { curl: Curl; shown: CurlFigures }) {
   const half = shown.half_s === null ? null : timeSpan(shown.half_s, locale);
   return (
     <>
-      <StatusLine>
+      <StatusLine room={ROOM}>
         {p(`status.${curl.wet ? "wet" : "dry"}`, {
           time: timeSpan(curl.time_s, locale).text,
           air: formatNumber(curl.rh_pct, 0, locale),

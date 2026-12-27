@@ -5,7 +5,7 @@ import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -35,6 +35,14 @@ import {
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { IconAction, RunPauseButton } from "./play-controls";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.cloud.play.status",
+  widest: {
+    counting: { n: "000", seconds: "00" },
+  },
+};
 
 /** Everything the reader sets: the chamber (its plate), the muon's way down, time dilation on or off, the run's seed. */
 interface Setup {
@@ -268,7 +276,7 @@ function CloudPlay({
         </div>
         <div className={SIDE.column}>
           <CloudControls setup={setup} onSetup={onSetup} />
-          <StatusLine>{statusOf(t, setup, shown, count, locale)}</StatusLine>
+          <StatusLine room={ROOM}>{statusOf(t, setup, shown, count, locale)}</StatusLine>
           <CloudFiguresTiles shown={shown} count={count.now} clock={clock} locale={locale} />
         </div>
       </div>

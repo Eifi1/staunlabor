@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BatterycarRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BatterycarComputed, BatterycarModel, BatterycarTrick } from "./batterycar-sections";
 import { boxStops, LanesView, MassChart, massText } from "./batterycar-views";
@@ -32,6 +32,14 @@ import {
 } from "./simulate/batterycar";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.batterycar.status",
+  widest: {
+    under_way_car: { km: "000", left: "00.0" },
+  },
+};
 
 /** The whole way takes so many of the reader's seconds, whatever the range. */
 const WAY_S = 8;
@@ -258,7 +266,7 @@ function BatterycarPlay({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{status}</StatusLine>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <Verdict vehicle={vehicle} shown={shown} />
           <div className="space-y-4">
             <BatterycarSliders setup={setup} onChange={(part) => set({ ...setup, ...part })} />

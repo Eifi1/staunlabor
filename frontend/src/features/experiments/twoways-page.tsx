@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TwowaysRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -29,6 +29,14 @@ import { SIDE } from "./stage";
 import { TwowaysComputed, TwowaysModel, TwowaysTrick } from "./twoways-sections";
 import { PhaseChart, SceneView, type Counts } from "./twoways-views";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.twoways.play.status",
+  widest: {
+    all_one: { sent: "000" },
+  },
+};
 
 /** What the reader sets: something in one way, in none, or a covered box in way 2 that may hold something. */
 type Place = Way | "box";
@@ -335,7 +343,7 @@ function TwowaysPlay({ start, preview = false, paused = false }: { start: Twoway
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{status}</StatusLine>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <TwowaysControls choice={choice} onChoice={change} />
           <TwowaysTiles choice={choice} setup={setup} />
         </div>

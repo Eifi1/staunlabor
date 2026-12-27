@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CatRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { CatComputed, CatModel, CatTrick } from "./cat-sections";
@@ -36,6 +36,15 @@ import {
 import { degrees } from "./simulate/python";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.cat",
+  widest: {
+    "scene.turn": { turn: "000.0" },
+    "play.status.turning": { round: "000", turn: "000.0" },
+  },
+};
 
 /** The sliders' ends: the bend, °; each half's length over its thickness; a round, s; the drop, m. */
 const BEND = { lowest: 0, highest: 120 } as const;
@@ -253,7 +262,7 @@ function CatControls({
           onChange={(v) => onFall({ ...fall, drop_m: clamp(v / 100, DROP.lowest, DROP.highest) })}
         />
       )}
-      <StatusLine>{status}</StatusLine>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "turn", label: p("turn_tile"), value: shown.turn_deg, digits: 1, unit: "°" },

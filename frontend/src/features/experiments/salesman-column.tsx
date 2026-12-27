@@ -14,11 +14,19 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SalesmanRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures } from "@/shared/ui/widget";
 import { A_SECOND } from "./salesman-charts";
 import type { Known } from "./salesman-page";
 import { LEAST_PINS, MOST_PINS, length, nearest, tours, untangle, type Search, type Tour } from "./simulate/salesman";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.salesman.play.status",
+  widest: {
+    trying: { tried: "000" },
+  },
+};
 
 type Say = (key: string, o?: Record<string, string>) => string;
 
@@ -112,7 +120,7 @@ export function SalesmanColumn({
           </Button>
         )}
       </div>
-      <StatusLine>{statusOf(p, shown, locale)}</StatusLine>
+      <StatusLine room={ROOM}>{statusOf(p, shown, locale)}</StatusLine>
       <p className="text-sm">
         {p("count", { n: String(pins), all: big(all, locale), time: spell(p, all / A_SECOND, locale) })}
       </p>

@@ -29,12 +29,17 @@ export function formatSig(value: number, locale: string, significant = 4): strin
 const FIGURE_SPACE = "\u2007";
 const NARROW_SPACE = "\u202f";
 
+/** How wide a formatted number is drawn, in halves of a digit: a digit and a minus two, a separator one. */
+export function numberWidth(text: string): number {
+  return [...text].reduce((sum, c) => sum + (/[\d\u2212]/.test(c) ? 2 : 1), 0);
+}
+
 /**
  * `text`, a formatted number, filled up in front to the width of `widest`, so
  * that a sentence whose numbers run keeps its line breaks. Only as good as its
  * figures are equally wide: the sentence wants `tabular-nums`.
  */
 export function padNumber(text: string, widest: string): string {
-  const missing = widest.slice(0, Math.max(0, widest.length - text.length));
-  return missing.replace(/./gsu, (c) => (/[\d\u2212]/.test(c) ? FIGURE_SPACE : NARROW_SPACE)) + text;
+  const missing = Math.max(0, numberWidth(widest) - numberWidth(text));
+  return FIGURE_SPACE.repeat(Math.floor(missing / 2)) + NARROW_SPACE.repeat(missing % 2) + text;
 }

@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { LinkageRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -33,6 +33,14 @@ import {
 } from "./simulate/linkage";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.linkage.play.status",
+  widest: {
+    watt_far: { off: "00.0" },
+  },
+};
 
 /** Once round in eight seconds, degrees a second. */
 const PACE_DEG_S = 45;
@@ -164,7 +172,9 @@ function LinkageControls({
   return (
     <>
       {/* Not read out while the drive turns: its number runs with it. */}
-      <StatusLine aria-live={running ? "off" : "polite"}>{status}</StatusLine>
+      <StatusLine room={ROOM} aria-live={running ? "off" : "polite"}>
+        {status}
+      </StatusLine>
       <SliderField
         label={p("turn")}
         unit="°"

@@ -6,7 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { IslandsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -31,6 +31,15 @@ import {
 } from "./simulate/islands";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.islands.play.status",
+  widest: {
+    filling: { y: "00", n: "00" },
+    steady: { y: "000" },
+  },
+};
 
 /** Years a second. */
 const SPEEDS = [2, 10, 50] as const;
@@ -253,7 +262,7 @@ function IslandsPlay({ start, preview = false, paused = false }: { start: Island
           {figure(<TimeView run={run} span={SPANS.find((s) => s >= year) ?? MOST_YEARS} />, "caption_time")}
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{status}</StatusLine>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <IslandsSliders island={island} onChange={setIsland} />
           <IslandsTiles shown={shown} />
         </div>

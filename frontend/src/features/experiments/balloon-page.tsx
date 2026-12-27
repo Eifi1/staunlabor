@@ -6,7 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BalloonRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BalloonComputed, BalloonModel, BalloonTrick } from "./balloon-sections";
 import { LiftChart, SceneView } from "./balloon-views";
@@ -29,6 +29,15 @@ import {
 } from "./simulate/balloon";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.balloon.play.status",
+  widest: {
+    grounded: { lift: "000", missing: "000" },
+    floats: { inside: "000.0", height: "0'000" },
+  },
+};
 
 /** How fast the burner warms the bag on the page, kelvin a second, and how fast the drawn balloon nears its height:
  *  the time in which two thirds of the way are gone, seconds. Both are the drawing's, not the model's. */
@@ -98,7 +107,7 @@ function Status({ balloon, shown }: { balloon: Balloon; shown: BalloonFigures })
   const locale = useLocale();
   const n = (v: number, digits = 0) => formatNumber(v, digits, locale);
   return (
-    <StatusLine>
+    <StatusLine room={ROOM}>
       {t(`experiments.balloon.play.status.${statusKind(balloon, shown)}`, {
         lift: n(shown.lift_kg),
         load: n(shown.load_kg),

@@ -4,7 +4,7 @@ import { ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -28,6 +28,15 @@ import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 import { ZirconComputed, ZirconModel, ZirconTrick } from "./zircon-sections";
 import { ClocksView, ConcordiaView, type Looked } from "./zircon-views";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.zircon.play.status",
+  widest: {
+    line: { younger: "0'000" },
+    agree: { n: "0'000" },
+  },
+};
 
 /** A crystal grows from its birth to today in so many seconds. */
 const LIFE_S = 8;
@@ -304,7 +313,7 @@ function ZirconPlay({ start }: { start: Setup }) {
             onCrystal={(crystal) => choose(crystal)}
             onSpot={(spot) => choose(looked.crystal, spot)}
           />
-          <StatusLine className="min-h-16 text-sm font-medium text-primary">
+          <StatusLine room={ROOM} className="min-h-16 text-sm font-medium text-primary">
             {statusOf(p, looked, shown, locale)}
           </StatusLine>
         </div>

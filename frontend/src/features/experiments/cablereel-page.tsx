@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CablereelRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { CablereelComputed, CablereelModel, CablereelTrick } from "./cablereel-sections";
@@ -30,6 +30,15 @@ import {
 } from "./simulate/cablereel";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.cablereel.status",
+  widest: {
+    warm: { min: "000", hot: "000.0" },
+    warm_hot: { min: "000", hot: "000.0" },
+  },
+};
 
 /** So many of the reel's minutes pass in one of the reader's seconds. */
 const MINUTES_A_SECOND = 12;
@@ -234,7 +243,7 @@ function CablereelPlay({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine>{status}</StatusLine>
+          <StatusLine room={ROOM}>{status}</StatusLine>
           <Verdict setup={setup} shown={shown} />
           <div className="space-y-4">
             <CablereelSliders setup={setup} onChange={(part) => set({ ...setup, ...part })} />

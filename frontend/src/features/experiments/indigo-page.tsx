@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { IndigoRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -31,6 +31,14 @@ import {
 } from "./simulate/indigo";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.indigo.play.status",
+  widest: {
+    air: { pc: "000" },
+  },
+};
 
 /** The clock runs eight times as fast as the real one; a long dip is over in four seconds. */
 const TIMES = 8;
@@ -331,7 +339,7 @@ function IndigoPlay({ start, preview = false, paused = false }: { start: Vat } &
         </div>
         <div className={SIDE.column}>
           <IndigoSliders vat={vat} onVat={change} onWear={(wear_um) => finish({ ...vat, wear_um })} />
-          <StatusLine>{statusOf(t, vat, now, shown, locale)}</StatusLine>
+          <StatusLine room={ROOM}>{statusOf(t, vat, now, shown, locale)}</StatusLine>
           <IndigoTiles shown={shown} />
         </div>
       </div>

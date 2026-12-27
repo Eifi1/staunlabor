@@ -13,10 +13,19 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { FASTEST, HAND_SPEED, many, METHODS, MOST_MANY, SLOWEST } from "./simulate/sorting";
 import { powerOfTen } from "./sorting-views";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.sorting.play.status",
+  widest: {
+    none: { k: "00" },
+    some: { k: "000" },
+  },
+};
 
 /** The reader's many cards and comparisons a second. */
 export interface Many {
@@ -103,7 +112,7 @@ export function ManyCard({ many: chosen, onMany }: { many: Many; onMany: (next: 
           onChange={(v) => onMany({ ...chosen, speed: Math.min(FASTEST, Math.max(SLOWEST, v)) })}
         />
       </div>
-      <StatusLine>{status}</StatusLine>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures
         tiles={[
           ...METHODS.map((m, i) =>

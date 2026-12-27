@@ -4,7 +4,7 @@ import { useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -33,6 +33,15 @@ import { TerrellaComputed, TerrellaModel, TerrellaTrick } from "./terrella-secti
 import { LatitudeView, PoleView, SideView, type Strike, type Trail } from "./terrella-views";
 import { useExperimentsDefaults } from "./use-experiments";
 import { RestartButton, RunPauseButton } from "./play-controls";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.terrella.play.status",
+  widest: {
+    flying: { sent: "0'000" },
+    struck: { struck: "000", sent: "00'000" },
+  },
+};
 
 /** Electrons sent a second, and at most this many in one frame (a tab in the background). */
 const RATE = 1000;
@@ -354,7 +363,7 @@ function TerrellaControls({
         hint={p("tilt_hint")}
         onChange={(deg) => onSetup({ ...setup, tilt_deg: clamp(Math.round(deg), -MOST_TILT_DEG, MOST_TILT_DEG) })}
       />
-      <StatusLine>{status}</StatusLine>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <Figures tiles={tiles} />
     </>
   );

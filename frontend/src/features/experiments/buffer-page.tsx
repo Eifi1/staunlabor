@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BufferRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BufferComputed, BufferModel, BufferTrick } from "./buffer-sections";
 import { SceneView } from "./buffer-views";
@@ -28,6 +28,15 @@ import {
 } from "./simulate/buffer";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.buffer.play.status",
+  widest: {
+    neither: { n: "00" },
+    lid: { n: "000" },
+  },
+};
 
 /** The first drops fall one by one, since the first already sours the water; then faster. Drops a second. */
 const SLOW = 1.5;
@@ -141,7 +150,7 @@ function BufferControls({
         hint={p("breath_hint")}
         onChange={(v) => onBreath(clamp(v, PCO2_MMHG[0], PCO2_MMHG[1]))}
       />
-      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), drip, shown, locale)}</StatusLine>
+      <StatusLine room={ROOM}>{statusOf((key, o) => p(`status.${key}`, o), drip, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "acid", label: p("acid_tile"), value: shown.acid_mmol_l, digits: 2, unit: "mmol/L" },

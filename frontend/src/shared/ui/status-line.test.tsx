@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { StatusLine } from "./status-line";
+import { roomIn, StatusLine } from "./status-line";
 
 const F = "\u2007";
 /** The line as it is drawn: its text with the drawn filling in place. */
@@ -30,6 +30,19 @@ describe("the status line", () => {
 
   it("is wide enough from the start where the page knows the widest", () => {
     render(<StatusLine widest={["Picket 1'177"]}>{"Picket 9"}</StatusLine>);
-    expect(said()).toBe(`Picket ${F}\u202f${F}${F}9`);
+    expect(said()).toBe(`Picket ${F}${F}${F}\u202f9`);
+  });
+
+  it("finds a named value's number wherever a language puts it, beside words and other sentences", () => {
+    const de = roomIn("Es regnet. Nach 3 s: Boot A, 12.5 m weit.", [
+      ["Nach {{time}} s: {{boat}}, {{way}} m weit.", { time: "00", way: "000.0" }],
+    ]);
+    expect([...de]).toEqual([
+      [16, "00"],
+      [29, "000.0"],
+    ]);
+    expect([...roomIn("12.5 m after 3 s", [["{{way}} m after {{time}} s", { time: "00" }]])]).toEqual([[13, "00"]]);
+    expect([...roomIn("Pull: 5", [["Pull: {{n}}", { n: "000" }]])]).toEqual([[6, "000"]]);
+    expect(roomIn("Another sentence, 5.", [["Pull: {{n}}", { n: "000" }]]).size).toBe(0);
   });
 });

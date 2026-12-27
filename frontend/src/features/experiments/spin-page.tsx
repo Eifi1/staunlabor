@@ -5,7 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SpinRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
-import { StatusLine } from "@/shared/ui/status-line";
+import { StatusLine, type Room } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -34,6 +34,14 @@ import { SpinComputed, SpinModel, SpinTrick } from "./spin-sections";
 import { PlateView, SceneView } from "./spin-views";
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
+
+/** The widest numbers the status line comes to from the start, so that its line breaks stay (measured 2026-12-27). */
+const ROOM: Room = {
+  at: "experiments.spin.play.status",
+  widest: {
+    atoms: { landed: "0'000", up: "000", down: "000", middle: "00" },
+  },
+};
 
 /** The atoms of a run, how many leave the oven a second, how many are on their way at once,
  *  and how many the button sends. */
@@ -273,7 +281,7 @@ function SpinControls({
           />
         </>
       )}
-      <StatusLine>{status}</StatusLine>
+      <StatusLine room={ROOM}>{status}</StatusLine>
       <SpinFigureTiles setup={setup} shown={shown} />
     </>
   );
