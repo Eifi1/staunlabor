@@ -19,6 +19,7 @@ export const LB_KG = 0.45359237;
 export const FOOT_M = 0.3048;
 export const CORD_KL_N = 800.0;
 export const CORD_KG_M = (14 * LB_KG) / (100 * FOOT_M);
+export const HEAD_M = 1.8;
 export const DAMPING = 0.1;
 export const STEP_S = 1e-3;
 export const HALVINGS = 40;
@@ -97,6 +98,8 @@ export interface BungeeFigures {
   lowest_m: number;
   stretched: number;
   clearance_m: number;
+  head_m: number;
+  head_clearance_m: number;
   pull_n: number;
   pull_weights: number;
   hang_m: number;
@@ -363,6 +366,8 @@ export function figures(j: Jump): BungeeFigures {
     lowest_m: lowest,
     stretched: lowest / j.rope_m,
     clearance_m: j.height_m - lowest,
+    head_m: lowest + HEAD_M,
+    head_clearance_m: j.height_m - (lowest + HEAD_M),
     pull_n: k * x,
     pull_weights: pullWeightsAt(lowest / j.rope_m, ratio(j)),
     hang_m: hangM(j),

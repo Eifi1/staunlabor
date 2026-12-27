@@ -210,18 +210,31 @@ function StairsPlay({
 
   /** A clap: the clock from naught, the sound if it is on; for a reader who asked for reduced motion, every echo back at once. */
   const clap = () => {
-    sound.play(arrivals);
     if (startsRunning()) {
+      sound.play(arrivals, speed);
       setClock(0);
       setRunning(true);
-    } else setClock(end);
+    } else {
+      sound.play(arrivals);
+      setClock(end);
+    }
   };
   const run = (next: boolean) => {
     if (next && (clock === null || clock >= end)) clap();
-    else setRunning(next);
+    else {
+      if (next) sound.play(arrivals, speed, clock ?? 0);
+      else sound.stop();
+      setRunning(next);
+    }
+  };
+  /** Another speed on the way: the sound goes on with the picture. */
+  const changeSpeed = (next: Speed) => {
+    setSpeed(next);
+    if (running) sound.play(arrivals, next, clock ?? 0);
   };
   /** Any change to the stairs: nothing clapped yet. */
   const change = (next: Stairs) => {
+    sound.stop();
     setRunning(false);
     setClock(null);
     onSetup?.(fitted(next));
@@ -253,7 +266,7 @@ function StairsPlay({
     >
       <div className={`${SIDE.grid} ${SIDE.cap["3xl"]}`}>
         <div className={`${SIDE.top} flex flex-wrap items-end gap-3`}>
-          <SpeedToggle speeds={SPEEDS} value={speed} onChange={setSpeed} />
+          <SpeedToggle speeds={SPEEDS} value={speed} onChange={changeSpeed} />
           <SoundSwitch checked={soundOn} onChange={setSound} available={sound.available} hint={p("sound_hint")} />
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-3xl`}>

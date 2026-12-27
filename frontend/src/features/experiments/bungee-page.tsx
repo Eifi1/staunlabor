@@ -110,7 +110,8 @@ function statusOf(
   locale: string,
 ) {
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
-  if (shown.clearance_m < 0) return s("water", { depth: n(-shown.clearance_m, 1), lowest: n(shown.lowest_m, 1) });
+  if (shown.head_clearance_m < 0)
+    return s("water", { depth: n(-shown.head_clearance_m, 1), lowest: n(shown.head_m, 1) });
   if (clock <= 0) {
     return s("ready", {
       kg: n(jump.jumper_kg, 0),
@@ -124,7 +125,7 @@ function statusOf(
   if (clock < taut) return jump.rope_mass ? s("falling", { g: n(now.accel_g, 3) }) : s("free");
   const low = course.events.find((e) => e[1] === "low");
   if (low && clock < low[0]) return s("stretching", { n: n(now.pull, 2) });
-  if (clock < RUN_S) return s("bouncing", { lowest: n(shown.lowest_m, 1), pull: n(shown.pull_weights, 2) });
+  if (clock < RUN_S) return s("bouncing", { lowest: n(shown.head_m, 1), pull: n(shown.pull_weights, 2) });
   return s("hanging", { hang: n(now.depth_m, 1) });
 }
 
@@ -199,8 +200,9 @@ function BungeeControls({
       </p>
       <Figures
         tiles={[
-          { key: "lowest", label: p("lowest_tile"), value: shown.lowest_m, digits: 1, unit: "m" },
-          { key: "clear", label: p("clear_tile"), value: shown.clearance_m, digits: 1, unit: "m" },
+          { key: "lowest", label: p("lowest_tile"), value: shown.head_m, digits: 1, unit: "m" },
+          { key: "feet", label: p("feet_tile"), value: shown.lowest_m, digits: 1, unit: "m" },
+          { key: "clear", label: p("clear_tile"), value: shown.head_clearance_m, digits: 1, unit: "m" },
           { key: "pull", label: p("pull_tile"), value: shown.pull_n / 1000, digits: 2, unit: "kN" },
           { key: "weights", label: p("weights_tile"), value: shown.pull_weights, digits: 2 },
           { key: "end", label: p("end_tile"), value: shown.end_g, digits: 3, unit: "g" },

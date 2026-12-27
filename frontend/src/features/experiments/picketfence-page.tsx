@@ -29,10 +29,12 @@ const DISTANCE_M = { lowest: 0, highest: 30 } as const;
 const BESIDE_M = { lowest: 0, highest: 20 } as const;
 /** The first picket is never nearer than this, m: the engine's bound. */
 const NEAREST_M = 0.5;
-/** The two buttons: straight in front of the first picket, and in the fence's own line. */
+/** The buttons: straight in front of the first picket, in the fence's own line, and Oppel's railing, whose tone is long enough to
+ *  follow by ear in real time. */
 const PLACES = [
   ["front", { distance_m: 3, beside_m: 0 }],
   ["line", { distance_m: 0, beside_m: 3 }],
+  ["oppel", { spacing_m: 0.151, pickets: 1177, distance_m: 19.9, beside_m: 0 }],
 ] as const;
 /** How long the clock runs on past the last echo, as a share of its time. */
 const AFTER = 0.06;
@@ -210,18 +212,31 @@ function PicketfencePlay({
 
   /** A clap: the clock from naught, the sound if it is on; for a reader who asked for reduced motion, every echo back at once. */
   const clap = () => {
-    sound.play(arrivals);
     if (startsRunning()) {
+      sound.play(arrivals, speed);
       setClock(0);
       setRunning(true);
-    } else setClock(end);
+    } else {
+      sound.play(arrivals);
+      setClock(end);
+    }
   };
   const run = (next: boolean) => {
     if (next && (clock === null || clock >= end)) clap();
-    else setRunning(next);
+    else {
+      if (next) sound.play(arrivals, speed, clock ?? 0);
+      else sound.stop();
+      setRunning(next);
+    }
+  };
+  /** Another speed on the way: the sound goes on with the picture. */
+  const changeSpeed = (next: Speed) => {
+    setSpeed(next);
+    if (running) sound.play(arrivals, next, clock ?? 0);
   };
   /** Any change to the fence or the place: nothing clapped yet. */
   const change = (next: Fence) => {
+    sound.stop();
     setRunning(false);
     setClock(null);
     onFence?.(fitted(next));
@@ -253,7 +268,7 @@ function PicketfencePlay({
     >
       <div className={`${SIDE.grid} ${SIDE.cap["3xl"]}`}>
         <div className={`${SIDE.top} flex flex-wrap items-end gap-3`}>
-          <SpeedToggle speeds={SPEEDS} value={speed} onChange={setSpeed} />
+          <SpeedToggle speeds={SPEEDS} value={speed} onChange={changeSpeed} />
           <SoundSwitch checked={soundOn} onChange={setSound} available={sound.available} hint={p("sound_hint")} />
           <div className="flex flex-wrap gap-2">
             {PLACES.map(([key, place]) => (

@@ -79,6 +79,9 @@ FOOT_M = 0.3048
 CORD_KL_N = 800.0
 #: λ: one cord's mass a metre, 14 lb per 100 ft.
 CORD_KG_M = 14 * LB_KG / (100 * FOOT_M)
+#: How far the head hangs below the feet, where the rope is tied and every depth of the model
+#: is counted (assumed: a grown person, arms at the side).
+HEAD_M = 1.8
 #: ζ: the rope's damping while it contracts (assumed).
 DAMPING = 0.1
 #: The step, the halvings that place an event within it, the samples a second.
@@ -465,6 +468,9 @@ class BungeeFigures:
     lowest_m: float
     stretched: float
     clearance_m: float
+    #: The same two for the head, :data:`HEAD_M` further down: what first meets the water.
+    head_m: float
+    head_clearance_m: float
     #: The rope's pull at the lowest point, and in weights.
     pull_n: float
     pull_weights: float
@@ -495,6 +501,8 @@ def figures(jump: Jump) -> BungeeFigures:
         lowest_m=lowest,
         stretched=lowest / jump.rope_m,
         clearance_m=jump.height_m - lowest,
+        head_m=lowest + HEAD_M,
+        head_clearance_m=jump.height_m - (lowest + HEAD_M),
         pull_n=k * x,
         pull_weights=pull_weights_at(lowest / jump.rope_m, ratio(jump)),
         hang_m=hang_m(jump),

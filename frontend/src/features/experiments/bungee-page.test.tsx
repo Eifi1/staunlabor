@@ -65,10 +65,10 @@ describe("the bungee jump", () => {
     renderWithProviders(<BungeePage />);
     await scene();
     setSlider(B.play.rope, "60");
-    await waitFor(() => expect(status()).toBe(fill(B.play.status.water, { lowest: "119.8", depth: "69.8" })));
+    await waitFor(() => expect(status()).toBe(fill(B.play.status.water, { lowest: "121.6", depth: "71.6" })));
     setSlider(B.play.rope, "20");
     setSlider(B.play.cords, "1");
-    await waitFor(() => expect(status()).toBe(fill(B.play.status.water, { lowest: "71.3", depth: "21.3" })));
+    await waitFor(() => expect(status()).toBe(fill(B.play.status.water, { lowest: "73.1", depth: "23.1" })));
   });
 
   it("without the rope's mass falls at 1 g and is jerked with 4.11 weights", async () => {

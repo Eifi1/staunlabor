@@ -11,7 +11,7 @@
       "view_trick": "El tirón en el punto más bajo según la longitud a la que se estira la cuerda",
       "scene": {
         "rope": "longitud de la cuerda",
-        "lowest": "punto más bajo",
+        "lowest": "punto más bajo, cabeza",
         "stone": "piedra",
         "depth": "profundidad bajo el puente (m)"
       },
@@ -39,19 +39,19 @@
         "title": "Saltar",
         "hint": "Inicie el salto, si quiere a cámara lenta. Cada cambio devuelve a quien salta al puente.",
         "jumper": "Quien salta",
-        "jumper_hint": "Su masa. Quien pesa más cae más hondo, pero menos que en proporción, y siente un tirón más suave: 100 kg llegan a 43,2 m y sienten 3,79 veces su peso. La marca: 75 kg.",
+        "jumper_hint": "Su masa. Quien pesa más cae más hondo, pero menos que en proporción, y siente un tirón más suave: 100 kg llegan a 45,0 m y sienten 3,79 veces su peso. La marca: 75 kg.",
         "rope": "Longitud de la cuerda",
         "rope_hint": "Sin estirar. Los mismos cordones, cortados más largos, caen más hondo pero tiran casi igual de fuerte: 10 m con 4,15 veces el peso, 40 m con 4,27. La marca: 20 m.",
         "cords": "Cordones de goma",
-        "cords_hint": "Cordones según la norma militar de EE. UU., cada uno con 800 N por su longitud y 0,208 kg por metro: más cordones, más rígida y más pesada. Un solo cordón sostiene 75 kg con 2,79 veces el peso, pero solo a 71,3 m. La marca: 4.",
+        "cords_hint": "Cordones según la norma militar de EE. UU., cada uno con 800 N por su longitud y 0,208 kg por metro: más cordones, más rígida y más pesada. Un solo cordón sostiene 75 kg con 2,79 veces el peso, pero solo a 73,1 m. La marca: 4.",
         "height": "Altura del puente",
         "height_hint": "Sobre el agua; la cuerda debe ser bastante más corta. La marca: 50 m, como en el ejemplo del MIT.",
         "mass": "Masa de la cuerda",
         "mass_on": "incluida",
         "mass_off": "omitida",
-        "caption": "A la izquierda el puente de lado con la profundidad en metros, el agua debajo, la cuerda en un bucle mientras está floja y recta en cuanto tira, discontinuas su longitud y el punto más bajo; mientras la cuerda está floja cae una piedra al lado. A la derecha la velocidad (hacia abajo positiva) y el tirón de la cuerda en pesos corporales durante los primeros 30 s.",
-        "lowest_tile": "Punto más bajo",
-        "clear_tile": "Queda hasta el agua",
+        "caption": "A la izquierda el puente de lado con la profundidad en metros, el agua debajo, la cuerda en un bucle mientras está floja y recta en cuanto tira, discontinuas su longitud y el punto más bajo; mientras la cuerda está floja cae una piedra al lado. A la derecha la velocidad (hacia abajo positiva) y el tirón de la cuerda en pesos corporales durante los primeros 30 s. La profundidad se cuenta en los pies, donde va atada la cuerda; la cabeza cuelga 1,8 m más abajo (supuesto) y solo cuenta para el punto más bajo y el agua. La figura está dibujada más grande de lo que es.",
+        "lowest_tile": "Punto más bajo, cabeza",
+        "clear_tile": "De la cabeza al agua",
         "pull_tile": "Mayor tirón",
         "weights_tile": "En pesos corporales",
         "end_tile": "Al final de la cuerda",
@@ -67,7 +67,8 @@
           "stretching": "La cuerda está tensa y se estira: tira con {{n}} veces el peso.",
           "bouncing": "Lo lanza de vuelta. El punto más bajo fue {{lowest}} m y el tirón allí {{pull}} veces el peso; cada rebote es más bajo.",
           "hanging": "Cuelga quieto a {{hang}} m."
-        }
+        },
+        "feet_tile": "Punto más bajo, pies"
       },
       "model": {
         "intro": "El modelo sigue a quien salta en tres tramos: cae mientras la cuerda está floja; la cuerda recta se estira como un muelle que solo tira; y lo lanza de vuelta, y la goma pierde cada vez algo de energía.",
@@ -77,7 +78,7 @@
         "speed": "Resuelto, da su velocidad a cada profundidad. Al final de la cuerda tiene también la energía que la cuerda perdió al caer, m·g·L/4, y cae con a(L).",
         "speed_numbers": "Para el salto de esta página, 1,117 g al final de la cuerda: llega allí tras 2,002 s, 17,5 ms antes que una piedra, a 20,3 m/s en vez de 19,8. Con una cuerda tan pesada como quien salta son 1,625 g; el bloque de madera de los alumnos, con una cadena 5,44 veces más pesada, cayó al final con 7,42 g.",
         "energy": "Una vez tensa, la cuerda se estira x hasta que quien salta se detiene. Sin aire y sin pérdidas en la bajada, toda la altura de la caída queda en el estiramiento de la cuerda: la de quien salta, L + x, y la de la propia cuerda.",
-        "energy_numbers": "Para el salto de esta página, x = 19,3 m: el punto más bajo está 39,3 m bajo el puente, la cuerda estirada al 196 % de su longitud, y quedan 10,7 m hasta el agua. Sin la masa de la cuerda serían 38,9 m. Quien pesa 100 kg llega a 43,2 m: un tercio más de peso, pero solo 1,21 veces el estiramiento.",
+        "energy_numbers": "Para el salto de esta página, x = 19,3 m: los pies llegan a 39,3 m bajo el puente, la cuerda estirada al 196 % de su longitud, y quedan 10,7 m hasta el agua, 8,9 m desde la cabeza. Sin la masa de la cuerda serían 38,9 m. Quien pesa 100 kg llega a 43,2 m: un tercio más de peso, pero solo 1,21 veces el estiramiento.",
         "pull": "Allí la cuerda tira con k·x. Dividido por M·g, solo queda cuánto está estirada: lo fuerte que es el tirón lo muestra el estiramiento por sí solo.",
         "pull_numbers": "Aquí 3,08 kN, 4,19 veces el peso de quien salta. Se midió menos: en la cadera de diez saltadores, 2,7 g de media y 3,0 g como máximo (Fehren, Stallkamp y Nicol, 1998), con cuerdas desconocidas; el modelo no pierde nada en la bajada.",
         "hang": "Al final quien salta cuelga donde la cuerda soporta su peso, y las oscilaciones pequeñas allí duran T_p.",
