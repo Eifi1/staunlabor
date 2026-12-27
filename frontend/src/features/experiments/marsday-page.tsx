@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { MarsdayRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -116,7 +117,7 @@ function Status({ setup, shown }: { setup: Setup; shown: MarsdayFigures }) {
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
   const night = shown.night_h < NO_NIGHT_H ? "day" : "night";
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {s("shift", {
         sol: String(setup.sol),
         date: date.format(shown.day * 86_400_000),
@@ -125,7 +126,7 @@ function Status({ setup, shown }: { setup: Setup; shown: MarsdayFigures }) {
       })}
       {Math.abs(shown.gap_h) < ALIKE_H && ` ${s("alike")}`}{" "}
       {s(night, { hours: formatNumber(shown.night_h, 1, locale) })}
-    </p>
+    </StatusLine>
   );
 }
 

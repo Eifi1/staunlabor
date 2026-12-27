@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ConcreteRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -272,9 +273,7 @@ function ConcretePlay({ start }: { start: Setup }) {
         </div>
         <div className={SIDE.column}>
           <ConcreteSliders setup={setup} onChange={(change) => setSetup((was) => ({ ...was, ...change }))} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <ConcreteTiles setup={setup} hour={hour} shown={shown} />
         </div>
       </div>

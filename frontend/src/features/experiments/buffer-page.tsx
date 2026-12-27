@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BufferRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BufferComputed, BufferModel, BufferTrick } from "./buffer-sections";
 import { SceneView } from "./buffer-views";
@@ -140,9 +141,7 @@ function BufferControls({
         hint={p("breath_hint")}
         onChange={(v) => onBreath(clamp(v, PCO2_MMHG[0], PCO2_MMHG[1]))}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), drip, shown, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), drip, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "acid", label: p("acid_tile"), value: shown.acid_mmol_l, digits: 2, unit: "mmol/L" },

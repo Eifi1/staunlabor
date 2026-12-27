@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { MapleseedRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -325,7 +326,7 @@ function MapleseedPlay({ start, preview = false, paused = false }: { start: Mapl
           </div>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {p(`play.status.${kind}`, {
               t: formatNumber(done ? figures.time_s : now, 1, locale),
               u: formatNumber(figures.flat_time_s, 1, locale),
@@ -335,7 +336,7 @@ function MapleseedPlay({ start, preview = false, paused = false }: { start: Mapl
               m: formatNumber(figures.drift_m, 0, locale),
               w: formatNumber(figures.flat_drift_m, 0, locale),
             })}
-          </p>
+          </StatusLine>
           <MapleseedSliders seed={seed} onChange={change} />
           <MapleseedTiles figures={figures} />
         </div>

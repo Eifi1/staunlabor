@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { GreenhouseRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -180,9 +181,9 @@ function GreenhouseControls({
         hint={p("co2_hint")}
         onChange={(v) => onPlanet({ ...planet, co2_ppm: clamp(v, CO2.lowest, CO2.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {statusOf((key, o) => t(`experiments.greenhouse.play.status.${key}`, o), planet, path, year, locale)}
-      </p>
+      </StatusLine>
       {capped(planet) && <p className="text-sm text-muted">{p("capped")}</p>}
       <Figures
         tiles={[

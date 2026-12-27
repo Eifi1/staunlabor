@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { DescentRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -377,9 +378,7 @@ function DescentPlay({ start, preview = false, paused = false }: { start: Descen
         </div>
         <div className={SIDE.column}>
           <DescentSliders setup={setup} onChange={set} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <DescentTiles setup={setup} shown={shown} at={at} steps={steps} />
         </div>
       </div>

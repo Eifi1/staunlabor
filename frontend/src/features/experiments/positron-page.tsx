@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PositronRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -203,9 +204,7 @@ function PositronControls({
         hint={p("clock_hint")}
         onChange={(v) => onChange({ clock_ps: clamp(v, CLOCK_PS[0], CLOCK_PS[1]) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "energy", label: p("energy_tile"), value: flashKev(), digits: 0, unit: "keV" },

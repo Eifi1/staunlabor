@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { GroverRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -281,9 +282,7 @@ function GroverPlay({ start, preview = false, paused = false }: { start: GroverR
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {p(`status.${line}`, words)}
-          </p>
+          <StatusLine>{p(`status.${line}`, words)}</StatusLine>
           <GroverControls setup={setup} onSetup={(next) => change(next)} />
           <GroverTiles shown={shown} measured={opened !== null} />
         </div>

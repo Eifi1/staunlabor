@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { DecaychainRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -225,9 +226,7 @@ function DecaychainPlay({ start, preview = false, paused = false }: { start: Sam
               setSample({ first, seconds: within(next) });
             }}
           />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <SampleTiles first={first} shown={shown} />
         </div>
       </div>

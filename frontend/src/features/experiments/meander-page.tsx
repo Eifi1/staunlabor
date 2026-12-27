@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { MeanderRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -202,9 +203,7 @@ function MeanderControls({
         hint={p("depth_hint")}
         onChange={(v) => onSetup({ ...setup, depth_m: clamp(v, SHALLOWEST_M, DEEPEST_M) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "sinuosity", label: p("sinuosity"), value: shown.sinuosity, digits: 2 },

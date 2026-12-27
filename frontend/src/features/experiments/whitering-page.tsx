@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { WhiteringRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -255,13 +256,13 @@ function WhiteringPlay({ start, preview = false, paused = false }: { start: Whit
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {p(`status.${stateOf(course, seconds, shown.first_s, done)}`, {
               time: time(seconds),
               cm: cm(picture.share),
               other: cm(1 - picture.share),
             })}
-          </p>
+          </StatusLine>
           <WhiteringSliders tube={tube} onChange={(next) => setTube({ ...tube, ...next })} />
           <WhiteringTiles tube={tube} shown={shown} />
         </div>

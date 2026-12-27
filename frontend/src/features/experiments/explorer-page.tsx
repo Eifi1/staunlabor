@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { ExplorerRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -186,9 +187,7 @@ function BodyReadout({ setup, shown }: { setup: Setup; shown: ExplorerFigures })
   const percent = (share: number) => ({ value: 100 * share, digits: share < 0.1 ? 1 : 0, unit: "%" });
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, setup, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, setup, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "ratio", label: p("ratio"), value: shown.ratio, digits: shown.ratio < 10 ? 2 : 0, unit: "×" },

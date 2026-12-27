@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ConwayRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -263,9 +264,7 @@ function Controls({ first, onStart, shot }: { first: Start; onStart: (next: Star
           onChange={(v) => onStart({ ...first, setup: { ...first.setup, density: Math.round(v) / 100 } })}
         />
       )}
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => t(`experiments.conway.play.status.${key}`, o), shot, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => t(`experiments.conway.play.status.${key}`, o), shot, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "generation", label: p("generation"), value: s.generation, digits: 0 },

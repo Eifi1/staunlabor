@@ -4,6 +4,7 @@ import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import type { FaintsmellRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -107,10 +108,10 @@ function Status({ setup, shown }: { setup: Setup; shown: SmellFigures }) {
     least: written(amount(shown.least_g), locale),
   };
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {p(`status.${never ? "never" : state}`, values)}{" "}
       {p(SUBSTANCES[setup.substance].wine ? "in_sip" : "in_sniff", { n: count(shown.sample, locale) })}
-    </p>
+    </StatusLine>
   );
 }
 

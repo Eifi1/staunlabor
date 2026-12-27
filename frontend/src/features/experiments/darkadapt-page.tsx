@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { DarkadaptRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -96,14 +97,14 @@ function Status({ minute, at }: { minute: number; at: Moment }) {
   const locale = useLocale();
   const kind = at.lit ? "lit" : at.by_rods ? "rods" : "cones";
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {t(`experiments.darkadapt.play.status.${kind}`, {
         min: formatNumber(minute, 1, locale),
         seen: String(at.seen),
         all: String(CATS_CD_M2.length),
         coloured: String(at.coloured),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

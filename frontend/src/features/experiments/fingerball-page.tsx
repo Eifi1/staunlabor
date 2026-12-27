@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { FingerballRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -191,9 +192,7 @@ function FingerballControls({
         hint={p("lean_hint")}
         onChange={(v) => set({ lean_deg: clamp(v, LEAN_DEG.lowest, LEAN_DEG.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "least", label: p("least_tile"), value: shown.least_hz, digits: 1, unit: turns },

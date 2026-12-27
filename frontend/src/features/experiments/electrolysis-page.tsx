@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ElectrolysisRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -170,9 +171,7 @@ function ElectrolysisControls({
         hint={p("room_hint")}
         onChange={(v) => onCell({ ...cell, room_c: clamp(v, ROOM.lowest, ROOM.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), cell, run, shown, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), cell, run, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           {

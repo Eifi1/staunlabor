@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -151,14 +152,14 @@ function ContactTouch({ table, onTable }: { table: ContactTable; onTable: (next:
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {t("experiments.contact.touch.status", {
               block: name,
               finger: formatNumber(finger, 1, locale),
               hand: formatNumber(table.hand_c, 1, locale),
               room: formatNumber(table.room_c, 0, locale),
             })}
-          </p>
+          </StatusLine>
           <Figures
             tiles={[
               { key: "finger", label: t("experiments.contact.figures.finger"), value: finger, digits: 1, unit: "°C" },
@@ -343,9 +344,7 @@ function ContactIce({
           <StaticLegend entries={seriesLegendEntries(iceSeries)} />
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <Figures
             tiles={[
               { key: "time", label: t("experiments.contact.figures.time"), value: clock, digits: 0, unit: "s" },

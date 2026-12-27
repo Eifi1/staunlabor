@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PhasesRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -163,9 +164,7 @@ function PhasesControls({
         hint={p("node_hint")}
         onChange={(v) => onOrbit({ ...orbit, node_deg: wrap(clamp(v, 0, 360) - (360 * clock) / eclipseYearD(), 360) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "lit", label: p("lit_tile"), value: 100 * shown.lit, digits: 1, unit: "%" },

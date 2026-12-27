@@ -4,6 +4,7 @@ import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { formatNumber } from "@/shared/lib/format";
 import type { RetainingwallRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -322,9 +323,7 @@ function RetainingwallPlay({ setup, onSetup }: { setup: Setup; onSetup: (next: S
               }}
             />
           </div>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <WallSliders setup={setup} onSetup={set} />
           <WallTiles f={f} />
         </div>

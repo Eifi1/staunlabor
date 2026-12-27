@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SharesRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -250,9 +251,7 @@ function SharesControls({
         hint={p("distance_hint")}
         onChange={(v) => onSetup({ ...setup, distance_m: clamp(v, DISTANCE_M.lowest, DISTANCE_M.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, setup, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, setup, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "light", label: p("light"), value: pct(shown.light), digits: 1, unit: "%" },

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { EntangledRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -268,9 +269,7 @@ function EntangledControls({
   return (
     <>
       <GameControls game={game} onGame={onGame} />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, game, shown, counted, locale)}
-      </p>
+      <StatusLine>{statusOf(t, game, shown, counted, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "win", label: p("win"), value: 100 * shown.win, digits: 1, unit: "%" },

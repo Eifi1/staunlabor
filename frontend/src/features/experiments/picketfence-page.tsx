@@ -2,9 +2,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
-import { formatNumber, padNumber } from "@/shared/lib/format";
+import { formatNumber } from "@/shared/lib/format";
 import type { PicketfenceRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -79,17 +80,26 @@ function statusOf(
     const back = arrivals.filter((a) => a <= clock).length;
     if (back === 1) return say("first", { t: ms(shown.first_s) });
     const tone = pitchHz(fence, back - 2);
-    // Each number as wide as its widest of this clap, or the line breaks jump as they run (Marcel, 2026-12-27).
-    const answer = { k: padNumber(n(back, 0), pickets), t: padNumber(ms(arrivals[back - 1]), ms(shown.last_s)) };
-    if (tone > HEARING_HZ) return say("answer_high", answer);
-    const highest = n(Math.min(shown.first_hz, HEARING_HZ), 0);
-    return say("answer", { ...answer, hz: padNumber(n(tone, 0), highest) });
+    const answer = { k: n(back, 0), t: ms(arrivals[back - 1]) };
+    return tone > HEARING_HZ ? say("answer_high", answer) : say("answer", { ...answer, hz: n(tone, 0) });
   }
   if (shown.unheard === fence.pickets - 1) return say("done_unheard", { pickets });
   const [from, to] = [n(shown.first_hz, 0), n(shown.last_hz, 0)];
   if (from === to) return say("done_steady", { pickets, to });
   const fallen = { pickets, to, span: ms(shown.span_s) };
   return shown.unheard > 0 ? say("done_high", fallen) : say("done", { ...fallen, from });
+}
+
+/** A picket's answer with the widest numbers of this clap, so that the line breaks stay from the first echo on. */
+function widestOf(
+  t: (key: string, o?: Record<string, string>) => string,
+  shown: FenceFigures,
+  k: number,
+  locale: string,
+) {
+  const n = (v: number, digits: number) => formatNumber(v, digits, locale);
+  const answer = { k: n(k, 0), t: n(1000 * shown.last_s, 1), hz: n(Math.min(shown.first_hz, HEARING_HZ), 0) };
+  return ["answer", "answer_high"].map((key) => t(`experiments.picketfence.play.status.${key}`, answer));
 }
 
 /**
@@ -147,6 +157,7 @@ function PicketfenceControls({
   shown: FenceFigures;
 }) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const p = (key: string) => t(`experiments.picketfence.play.${key}`);
   const slider = (key: keyof Fence, unit: string, range: { lowest: number; highest: number }, by: number) => ({
     label: p(key),
@@ -171,9 +182,12 @@ function PicketfenceControls({
       <SliderField {...slider("distance_m", "m", DISTANCE_M, 1)} step={0.1} digits={1} marks={[3]} />
       <SliderField {...slider("beside_m", "m", BESIDE_M, 1)} step={0.1} digits={1} />
       {/* Three lines kept free: the sentences on the way are shorter, and the figures below would jump. */}
-      <p className="min-h-[3lh] text-sm font-medium text-primary tabular-nums" role="status">
+      <StatusLine
+        className="min-h-[3lh] text-sm font-medium text-primary"
+        widest={widestOf(t, shown, fence.pickets, locale)}
+      >
         {status}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "floor", label: p("floor"), value: shown.floor_hz, digits: 0, unit: "Hz" },

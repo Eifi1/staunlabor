@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SortingRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -229,9 +230,7 @@ function Controls({
         hint={p("cards_hint")}
         onChange={(v) => onDeck({ ...deck, cards: Math.round(clamp(v, CARDS.fewest, CARDS.most)) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "bits", label: p("bits"), value: shown.bits, digits: 1, note: p("orders_note", { orders }) },

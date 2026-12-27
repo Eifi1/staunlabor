@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BeerfoamRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BeerfoamComputed, BeerfoamModel, BeerfoamTrick } from "./beerfoam-sections";
 import { FoamView } from "./beerfoam-views";
@@ -110,14 +111,14 @@ function BeerfoamReadout({ setup, shown }: { setup: Setup; shown: BeerfoamFigure
   const halves = setup.law === "halves";
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {p("status.now", {
           time: n(setup.time_s, 0),
           height: n(shown.height_cm, 1),
           start: n(shown.start_cm, 0),
         })}{" "}
         {p(`status.${fitKey(setup, shown)}`, { misfit: n(shown.misfit, 1) })}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "height", label: p("height_tile"), value: shown.height_cm, digits: 1, unit: "cm" },

@@ -6,6 +6,7 @@ import { formatNumber, formatSig } from "@/shared/lib/format";
 import { useTones } from "@/shared/lib/use-tones";
 import type { RadioRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -271,9 +272,7 @@ function RadioPlay({ start }: { start: Setup }) {
         </div>
         <RadioViews setup={setup} shown={shown} />
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <RadioSliders setup={setup} onSetup={change} />
           <RadioTiles shown={shown} />
         </div>

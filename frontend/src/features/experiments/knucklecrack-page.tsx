@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { KnucklecrackRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -82,7 +83,7 @@ function Status({ joint, now }: { joint: Joint; now: KnuckleFigures }) {
   // Rounded up: at the minute it names, the gas is gone.
   const wait = Math.ceil(now.life_min - joint.minutes);
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {t(`experiments.knucklecrack.play.status.${now.state}`, {
         pull: n(joint.pull_n, 0),
         kpa: n((now.centre_pa ?? 0) / 1000, 0),
@@ -90,7 +91,7 @@ function Status({ joint, now }: { joint: Joint; now: KnuckleFigures }) {
         mm: n(now.gap_mm, 2),
         wait: n(wait, 0),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

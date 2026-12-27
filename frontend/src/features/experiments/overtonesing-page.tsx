@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { OvertonesingRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -259,9 +260,9 @@ function OvertonePlay({ start }: { start: Song }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {p(`status.${shown.kind}`, { partial: String(shown.partial), lead: n(shown.lead_db, 1) })}
-          </p>
+          </StatusLine>
           <Sliders song={song} onChange={change} />
           <Tiles shown={shown} />
           <Sound song={song} />

@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { AntibodyRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { AntibodyComputed, AntibodyModel, AntibodyTrick } from "./antibody-sections";
 import { GrowthChart, SceneView } from "./antibody-views";
@@ -328,9 +329,7 @@ function AntibodyPlay({ start, preview = false, paused = false }: { start: Antib
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <SliderField
             label={p("days")}
             unit="d"

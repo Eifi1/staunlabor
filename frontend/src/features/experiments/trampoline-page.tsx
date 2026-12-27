@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TrampolineRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -313,9 +314,7 @@ function TrampolinePlay({ start, preview = false, paused = false }: { start: Tra
               setAt(v > last - 0.005 ? last : Math.max(0, v));
             }}
           />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <TrampolineSliders jumper={jumper} onJumper={change} />
           <TrampolineTiles shown={shown} />
         </div>

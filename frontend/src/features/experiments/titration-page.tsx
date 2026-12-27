@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TitrationRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -204,9 +205,7 @@ function TitrationControls({
         onChange={(v: string) => onFlask({ ...flask, strength_mol_l: Number(v) })}
         options={STRENGTHS.map((c, i) => ({ value: String(c), label: p(`strengths.${i}`) }))}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), flask, shown, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), flask, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "ph", label: p("ph_tile"), value: shown.ph, digits: 2 },

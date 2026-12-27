@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CdrainbowRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { CdrainbowComputed, CdrainbowModel, CdrainbowTrick } from "./cdrainbow-sections";
@@ -272,9 +273,7 @@ function CdrainbowPlay({ start, preview = false, paused = false }: { start: Cdra
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           {/* A reader who types an angle is not overtaken by the swinging lamp. */}
           <div className="space-y-4" onFocus={() => setRunning(false)}>
             <CdrainbowSliders setup={setup} onSetup={change} />

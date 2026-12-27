@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { ElectroplatingRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -138,9 +139,7 @@ function ElectroplatingControls({
         hint={p("area_hint")}
         onChange={(v) => onBath({ ...bath, area_cm2: clamp(v, AREA.lowest, AREA.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {shown.grade === "none" ? called : `${coat} ${called}`}
-      </p>
+      <StatusLine>{shown.grade === "none" ? called : `${coat} ${called}`}</StatusLine>
       <Figures
         tiles={[
           { key: "mass", label: p("mass_tile"), value: shown.mass_mg, digits: 0, unit: "mg", note: p("mass_note") },

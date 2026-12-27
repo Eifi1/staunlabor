@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CosmicglowRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -217,9 +218,9 @@ function CosmicglowPlay({ start }: { start: Look }) {
             </figure>
           </div>
           <div className={SIDE.column}>
-            <p className="text-sm font-medium text-primary" role="status">
+            <StatusLine>
               {p(`status.${shown.era}`, { temperature: n(shown.temperature_k, kelvinDigits(shown.temperature_k)) })}
-            </p>
+            </StatusLine>
             <SliderField
               label={p("stretch")}
               unit="×"

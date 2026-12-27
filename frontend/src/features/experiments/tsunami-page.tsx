@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { TsunamiRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -310,9 +311,7 @@ function TsunamiPlay({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, trial, run, shown, step, locale)}
-          </p>
+          <StatusLine>{statusOf(t, trial, run, shown, step, locale)}</StatusLine>
           <TsunamiSliders
             trial={trial}
             onTrial={onTrial}

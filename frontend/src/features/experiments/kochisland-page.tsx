@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { KochislandRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -113,9 +114,7 @@ function Controls({
   };
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {t(`experiments.kochisland.play.status.${statusKey(setup, shown)}`, values)}
-      </p>
+      <StatusLine>{t(`experiments.kochisland.play.status.${statusKey(setup, shown)}`, values)}</StatusLine>
       <SliderField
         label={p("steps")}
         unit=""

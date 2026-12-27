@@ -4,6 +4,7 @@ import { ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -97,9 +98,7 @@ function QuantumdotReadings({ grain, shown }: { grain: Grain; shown: QuantumdotF
   const p = (key: string, o?: Record<string, string>) => t(`experiments.quantumdot.play.${key}`, o);
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(p, grain, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(p, grain, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "colour", label: p("wavelength_tile"), value: shown.wavelength_nm, digits: 0, unit: "nm" },

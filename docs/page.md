@@ -298,3 +298,12 @@ means in words, and a legend of every symbol in it with its meaning and unit.
   their words got shorter too (`docs/translations.md`), and all seven are one line at both
   widths. A hint that names an action whose glyph stands alone on a phone ("«Neue Würfel»
   …") still names it by its words, which are its name.
+- **A status line whose numbers run keeps its line breaks** (Marcel, 2026-12-27, on /picketfence):
+  it is a `StatusLine` (`shared/ui/status-line.tsx`). Each number has the width of the widest
+  it has had in that sentence, drawn and not written, so a screen reader has the sentence as
+  it is. Where the page knows how wide the numbers will get, it says so with `widest`; without
+  it a line may still break anew once, the first time a number gains a digit. Measured in
+  German on all 1059 pages at 390 px and on the 309 whose numbers run at 360 px, each played
+  for up to 45 s: before, 194 pages broke anew on the way at one width or the other; after,
+  96, nearly all of them once a sentence as a digit came. The 265 pages where they did, or
+  where a number changed its length, have it.

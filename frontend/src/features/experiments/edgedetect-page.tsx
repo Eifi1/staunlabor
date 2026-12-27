@@ -4,6 +4,7 @@ import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -215,9 +216,7 @@ function Status({ setup, shown }: { setup: Setup; shown: EdgedetectFigures }) {
   const difference = Math.abs(shown.answer) < 0.05 ? "cancel" : "change";
   const tone = shown.balance === 1 ? (lone ? "copy" : "keep") : "alter";
   return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {t(`experiments.edgedetect.status.${shown.balance === 0 ? difference : tone}`, values)}
-    </p>
+    <StatusLine>{t(`experiments.edgedetect.status.${shown.balance === 0 ? difference : tone}`, values)}</StatusLine>
   );
 }
 

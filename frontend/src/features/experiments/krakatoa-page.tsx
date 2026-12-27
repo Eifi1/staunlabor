@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { KrakatoaRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -308,7 +309,7 @@ function KrakatoaPlay({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {p(`status.${phaseOf(hours, wayKm, passed)}`, {
               h: n(hours, 1),
               km: n(wayKm, 0),
@@ -318,7 +319,7 @@ function KrakatoaPlay({ start }: { start: Setup }) {
               last: n(Math.max(...shown.passages_h), 1),
               place: t(`experiments.krakatoa.stations.${setup.station}`),
             })}
-          </p>
+          </StatusLine>
           <KrakatoaSliders setup={setup} hours={hours} onChange={change} onHours={setHours} />
           <KrakatoaTiles shown={shown} wayKm={wayKm} />
         </div>

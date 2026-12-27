@@ -16,6 +16,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { ON } from "./adder-views";
 import { IconAction } from "./play-controls";
@@ -164,12 +165,12 @@ export function WideCard({
             hint={w("width_hint")}
             onChange={(v) => onWidth(Math.min(MOST_WIDTH, Math.max(1, Math.round(v))))}
           />
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {w(shown.longest === 0 ? "status_none" : "status", {
               longest: String(shown.longest),
               largest: BigInt(shown.largest).toLocaleString(locale),
             })}
-          </p>
+          </StatusLine>
           <Figures
             tiles={[
               { key: "longest", label: w("longest"), value: shown.longest, digits: 0, note: w("longest_note") },

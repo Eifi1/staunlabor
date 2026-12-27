@@ -4,6 +4,7 @@ import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import type { CentrifugeRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { CentrifugeComputed, CentrifugeModel, CentrifugeTrick } from "./centrifuge-sections";
@@ -117,9 +118,7 @@ function Status({ scene }: { scene: Scene }) {
     rack: percent(clearPct(scene.rack, scene.setup.haematocrit_pct), locale),
   };
   return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {t(`experiments.centrifuge.play.status.${statusKey(scene.setup, scene, spun)}`, values)}
-    </p>
+    <StatusLine>{t(`experiments.centrifuge.play.status.${statusKey(scene.setup, scene, spun)}`, values)}</StatusLine>
   );
 }
 

@@ -8,6 +8,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useTones } from "@/shared/lib/use-tones";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { CHECKS } from "./checks/beats";
 import { ExhibitFrame } from "./exhibit-frame";
@@ -306,7 +307,7 @@ function BeatsPlay({
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {!ringing
               ? t("experiments.beats.play.waiting")
               : time >= silentAfter
@@ -315,7 +316,7 @@ function BeatsPlay({
                     time: formatNumber(time, 1, locale),
                     loud: formatNumber(now * 100, 0, locale),
                   })}
-          </p>
+          </StatusLine>
           <Figures
             tiles={[
               {

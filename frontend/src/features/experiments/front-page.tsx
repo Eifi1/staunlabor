@@ -5,6 +5,7 @@ import { SeriesChart } from "@/shared/charts/series-chart";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { useSteadyNumbers } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -253,9 +254,10 @@ function FrontStatus({ front, share }: { front: Front; share: number }) {
             time: timeText(time, locale),
             distance: lengthText(frontM(front, time), locale),
           });
+  const steady = useSteadyNumbers(state);
   return (
-    <div className="space-y-1 text-sm" role="status">
-      <p className="font-medium text-primary">{state}</p>
+    <div className="space-y-1 text-sm tabular-nums" role="status">
+      <p className="font-medium text-primary">{steady}</p>
       {share > 0 && (
         <p>{t(f.clouds ? "experiments.front.play.cloud_yes" : "experiments.front.play.cloud_no", where)}</p>
       )}

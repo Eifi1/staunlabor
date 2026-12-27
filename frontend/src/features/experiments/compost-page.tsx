@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CompostRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -154,9 +155,9 @@ function CompostControls({
         hint={p("food_hint")}
         onChange={(v) => onHeap({ ...heap, food: clamp(v, FOOD.lowest, FOOD.highest) / 100 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {statusOf((key, o) => t(`experiments.compost.play.status.${key}`, o), heap, course, day, locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "peak", label: p("peak_tile"), value: f.peak_c, digits: 1, unit: "°C" },

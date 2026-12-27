@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { ChirpRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -380,9 +381,7 @@ function ChirpPlay({ setup, onSetup }: { setup: Setup; onSetup: (next: Setup) =>
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, setup, shown, locale)}
-          </p>
+          <StatusLine>{statusOf(t, setup, shown, locale)}</StatusLine>
           <ChirpSliders setup={setup} onSetup={change} onHz={(hz) => change({ ...setup, hz })} shown={shown} />
           <ChirpTiles shown={shown} />
         </div>

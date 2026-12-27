@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CabbageRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { CabbageComputed, CabbageModel, CabbageTrick } from "./cabbage-sections";
@@ -109,7 +110,7 @@ function Status({ setup, shown }: { setup: Setup; shown: CabbageFigures }) {
   const locale = useLocale();
   const [red, purple, blue, yellow] = shown.shares.map((share) => formatNumber(100 * share, 0, locale));
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {t(`experiments.cabbage.play.status.${shown.word}`, {
         ph: formatNumber(setup.ph, 2, locale),
         red,
@@ -117,7 +118,7 @@ function Status({ setup, shown }: { setup: Setup; shown: CabbageFigures }) {
         blue,
         yellow,
       })}
-    </p>
+    </StatusLine>
   );
 }
 

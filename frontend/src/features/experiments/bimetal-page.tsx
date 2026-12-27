@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BimetalRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BimetalComputed, BimetalModel, BimetalTrick } from "./bimetal-sections";
 import { CoilView, SceneView } from "./bimetal-views";
@@ -275,9 +276,7 @@ function BimetalReadout({ strip, shown }: { strip: Strip; shown: BimetalFigures 
   ];
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, strip, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, strip, shown, locale)}</StatusLine>
       <Figures tiles={tiles} />
     </>
   );

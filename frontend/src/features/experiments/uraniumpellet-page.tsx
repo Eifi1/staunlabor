@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { UraniumpelletRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -140,12 +141,12 @@ function Verdict({ now, whole, share }: { now: UraniumpelletFigures; whole: Uran
   const missing = TONNE_KG - Math.round(whole.coal_kg);
   return (
     <div className="space-y-2 text-sm">
-      <p className="font-medium text-primary" role="status">
+      <StatusLine className="font-medium text-primary">
         {p(`status.${place}`, {
           heat: formatNumber(now.heat_gj, 1, locale),
           coal: formatNumber(now.coal_kg, 0, locale),
         })}
-      </p>
+      </StatusLine>
       <p>{missing > 0 ? p("tonne.missing", { coal: formatNumber(missing, 0, locale) }) : p("tonne.reached")}</p>
     </div>
   );

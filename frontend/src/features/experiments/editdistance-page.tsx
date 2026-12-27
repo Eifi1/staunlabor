@@ -4,6 +4,7 @@ import { Button, Input, Select, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit"
 import { useLocale } from "@/shared/i18n/index";
 import type { EditdistanceRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting, type CheckSetting } from "./check-setting";
@@ -326,9 +327,9 @@ function TableCard({ setup, typed, shown, onTyped }: CardProps) {
         </div>
         <div className={SIDE.column}>
           {/* Silent while it runs: several boxes a second would drown a screen reader. */}
-          <p className="text-sm font-medium text-primary" role="status" aria-live={running ? "off" : "polite"}>
+          <StatusLine aria-live={running ? "off" : "polite"}>
             {statusOf((key, values) => p(`status.${key}`, values), setup, d, steps, built, locale)}
-          </p>
+          </StatusLine>
           <SliderField
             label={p("built")}
             unit=""
@@ -374,9 +375,7 @@ function GuessCard({ setup, typed, shown, onTyped }: CardProps) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {g(`status.${said}`, values)}
-          </p>
+          <StatusLine>{g(`status.${said}`, values)}</StatusLine>
           <p className="text-sm text-secondary">{g("half")}</p>
         </div>
       </div>

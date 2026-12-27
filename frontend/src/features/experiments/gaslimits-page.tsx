@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { GaslimitsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -105,14 +106,14 @@ function Status({ setup, shown }: { setup: Setup; shown: LimitFigures }) {
   const state = shown.verdict === "lean" && setup.share_pct < shown.smell_pct ? "faint" : shown.verdict;
   const share = (pct: number) => formatNumber(pct, pct < 1 ? 2 : 1, locale);
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {p(`status.${state}`)}{" "}
       {p("parts", {
         gas: share(setup.share_pct),
         oxygen: share(shown.oxygen_pct),
         burnable: share(shown.burnable_pct),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

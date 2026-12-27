@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@eifi1/ui-kit";
 import type { BanditRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BanditPlayers } from "./bandit-players";
 import { BanditRound, BanditRounds } from "./bandit-round";
@@ -127,9 +128,7 @@ function TestCard({ setup, onSetup }: { setup: Setup; onSetup: (next: Setup) => 
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {p(`status.${statusKey(setup, shown)}`)}
-          </p>
+          <StatusLine>{p(`status.${statusKey(setup, shown)}`)}</StatusLine>
           <TestSliders setup={setup} best={best} onSetup={onSetup} />
           <Figures
             tiles={[

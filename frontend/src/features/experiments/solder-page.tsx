@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SolderRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -139,9 +140,7 @@ function SolderControls({
         hint={p("minutes_hint")}
         onChange={(v) => onAlloy({ ...alloy, seconds: clamp(v, 0, longest) * 60 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), shown, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "begins", label: p("begins_tile"), value: shown.begins_c, digits: 1, unit: "°C" },

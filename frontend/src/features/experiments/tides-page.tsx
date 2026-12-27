@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TidesRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -215,9 +216,7 @@ function TidesControls({
         readoutClassName="w-40"
         onChange={(v) => onSky({ ...sky, sun_km: clamp(v * MILLION, SUN_NEAREST_KM, SUN_FARTHEST_KM) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, sky, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, sky, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "range", label: p("range_tile"), value: shown.range_now_m * 100, digits: 1, unit: "cm" },

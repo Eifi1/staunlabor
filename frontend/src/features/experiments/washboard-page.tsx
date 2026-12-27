@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { WashboardRequest } from "@/shared/types";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -150,9 +151,7 @@ function WashboardControls({
         hint={p("mass_hint")}
         onChange={(v) => onBlade({ ...blade, mass_kg: clamp(v / 1000, LEAST_KG, MOST_KG) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "limit", label: p("limit"), value: shown.critical_ms, digits: 2, unit: "m/s" },

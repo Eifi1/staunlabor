@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { WhipcrackRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -117,7 +118,7 @@ function Status({ whip, left, now }: { whip: Whip; left: number; now: WhipFigure
   const locale = useLocale();
   const n = (v: number, digits: number) => formatNumber(v, digits, locale);
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {t(`experiments.whipcrack.play.status.${statusKind(whip, left, now)}`, {
         hand: n(whip.hand_m_s, 1),
         tip: n(now.tip_m_s, now.tip_m_s < 100 ? 1 : 0),
@@ -125,7 +126,7 @@ function Status({ whip, left, now }: { whip: Whip; left: number; now: WhipFigure
         cm: n(100 * (now.crack_m ?? 0), 1),
         mach: n(now.tip_m_s / SOUND_M_S, 1),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

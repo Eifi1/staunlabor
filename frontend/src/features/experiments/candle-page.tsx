@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CandleRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { CandleComputed, CandleModel, CandleTrick } from "./candle-sections";
@@ -244,9 +245,7 @@ function CandleControls({
         onChange={(v) => onCandle({ ...candle, rate_g_h: clamp(v, ...RATE) })}
       />
       <OwnSliders candle={candle} onCandle={onCandle} />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), candle, shown, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), candle, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "burnt", label: p("burnt_tile"), value: shown.burnt_g, digits, unit: "g" },

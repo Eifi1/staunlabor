@@ -4,6 +4,7 @@ import { LoadingState, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -211,9 +212,7 @@ function DopplerPlay({
               {t("experiments.doppler.play.caption")}
             </figcaption>
           </figure>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
         </div>
         <div className={SIDE.column}>
           <SpeedToggle speeds={SPEEDS} value={speed} onChange={setSpeed} />

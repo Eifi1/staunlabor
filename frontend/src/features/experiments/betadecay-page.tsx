@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BetadecayRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BetadecayComputed, BetadecayModel, BetadecayTrick } from "./betadecay-sections";
 import { digitsOf, EndChart, SceneView, SpectrumChart } from "./betadecay-views";
@@ -258,9 +259,7 @@ function BetadecayPlay({ start, preview = false, paused = false }: { start: Beta
           )}
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <SliderField
             label={p("mass")}
             unit="eV"

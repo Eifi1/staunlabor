@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { Button, ToggleGroup } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { CountsView } from "./shares-views";
 import { figures, run, RUN_SHEETS, SCHEMES, type Picture, type Scheme, type SheetTest } from "./simulate/shares";
@@ -96,9 +97,7 @@ export function TestCard({ made, probe, onProbe }: { made: Made; probe: Probe; o
               <figcaption className="text-center text-caption text-muted">{p("caption")}</figcaption>
             </figure>
             <div className="space-y-3">
-              <p className="text-sm font-medium text-primary" role="status">
-                {p(`verdict.${verdict}`, { p: pText })}
-              </p>
+              <StatusLine>{p(`verdict.${verdict}`, { p: pText })}</StatusLine>
               <Figures
                 tiles={[
                   { key: "chi", label: p("chi"), value: test.chi, digits: 2 },

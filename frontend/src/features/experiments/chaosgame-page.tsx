@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ChaosgameRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { ChaosgameComputed, ChaosgameModel, ChaosgameTrick } from "./chaosgame-sections";
@@ -125,9 +126,7 @@ function Controls({
   };
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {t(`experiments.chaosgame.play.status.${statusKey(setup, shown)}`, values)}
-      </p>
+      <StatusLine>{t(`experiments.chaosgame.play.status.${statusKey(setup, shown)}`, values)}</StatusLine>
       {/* The jumping stops as soon as their number is taken in hand, or its next frame would write over a number being typed. */}
       <div onFocus={onHold}>
         <SliderField

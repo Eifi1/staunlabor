@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PapertowelRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -256,9 +257,7 @@ function PapertowelPlay({ race, onRace }: { race: Race; onRace: (next: Race) => 
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {says}
-          </p>
+          <StatusLine>{says}</StatusLine>
           <TimeSlider race={race} onChange={change} onHold={() => setRunning(false)} />
           <RaceSliders race={race} onChange={change} />
           <PapertowelTiles shown={shown} />

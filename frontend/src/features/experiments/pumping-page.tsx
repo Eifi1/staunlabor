@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { PumpingRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -293,9 +294,7 @@ function PumpingControls({
         hint={p("start_hint")}
         onChange={(v) => set({ start_deg: clamp(v, START_DEG.lowest, START_DEG.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, frame, locale)}
-      </p>
+      <StatusLine>{statusOf(t, frame, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "amplitude", label: p("amplitude"), value: amplitude, digits: 1, unit: "°" },

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BlockchainRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BlockchainComputed, BlockchainModel, BlockchainTrick } from "./blockchain-sections";
 import { ChainView, RaceChart, type Working } from "./blockchain-views";
@@ -287,9 +288,7 @@ function BlockchainPlay({ start }: { start: BlockchainRequest }) {
               label: entry === 0 ? p("none") : count(entry),
             }))}
           />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(p, state, count)}
-          </p>
+          <StatusLine>{statusOf(p, state, count)}</StatusLine>
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-xl`}>
           <figure className="space-y-2">

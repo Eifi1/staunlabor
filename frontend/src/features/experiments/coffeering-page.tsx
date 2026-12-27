@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CoffeeringRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -149,9 +150,7 @@ function Readout({ drop, done, shown }: { drop: Drop; done: number; shown: Coffe
   };
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {p(`status.${statusKey(drop, done)}`, values)}
-      </p>
+      <StatusLine>{p(`status.${statusKey(drop, done)}`, values)}</StatusLine>
       <Figures
         tiles={[
           { key: "ring", label: p("ring_tile"), value: 100 * shown.ring, digits: 0, unit: "%" },

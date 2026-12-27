@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { DriftRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -160,9 +161,7 @@ function DriftControls({
         hint={p("share_hint")}
         onChange={(v) => onSetup({ ...setup, share: Math.min(99, Math.max(1, v)) / 100 })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status()}
-      </p>
+      <StatusLine>{status()}</StatusLine>
       <Figures
         tiles={[
           { key: "takes_over", label: p("takes_over_tile"), value: 100 * shown.takes_over, digits: 1, unit: "%" },

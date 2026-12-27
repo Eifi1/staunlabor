@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { AuroraRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { AuroraComputed, AuroraModel, AuroraTrick } from "./aurora-sections";
 import { SceneView } from "./aurora-views";
@@ -150,7 +151,7 @@ function AuroraStatus({ sky, shown }: { sky: Sky; shown: AuroraFigures }) {
   const s = (key: string, values: Record<string, string>) => t(`experiments.aurora.play.status.${key}`, values);
   const { wait } = shown;
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {s("wait", {
         km: formatSig(sky.height_km, locale),
         green: lasting(wait.green_hit_s, locale),
@@ -165,7 +166,7 @@ function AuroraStatus({ sky, shown }: { sky: Sky; shown: AuroraFigures }) {
           green: percent(shown.green_left, locale),
           red: percent(shown.red_left, locale),
         })}`}
-    </p>
+    </StatusLine>
   );
 }
 

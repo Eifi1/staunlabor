@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useTones } from "@/shared/lib/use-tones";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -98,7 +99,7 @@ function PreviewPlay({ start, paused = false }: { start: Setup } & PreviewMode) 
 }
 
 /** What the device does: too deep, too far beside, kept silent, or sounding. */
-function StatusLine({ setup, shown }: { setup: Setup; shown: DetectorFigures }) {
+function Says({ setup, shown }: { setup: Setup; shown: DetectorFigures }) {
   const { p, n } = useWords();
   const says = () => {
     if (!shown.heard && setup.depth_m > shown.deepest_m)
@@ -108,11 +109,7 @@ function StatusLine({ setup, shown }: { setup: Setup; shown: DetectorFigures }) 
     if (!shown.passes) return p("status.muted", { us, limit: n(setup.reject_us, 0) });
     return p("status.sounds", { us, uv: n(shown.early_uv, shown.early_uv < 10 ? 1 : 0) });
   };
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {says()}
-    </p>
-  );
+  return <StatusLine>{says()}</StatusLine>;
 }
 
 function Controls({
@@ -302,7 +299,7 @@ function MetaldetectorPlay({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine setup={setup} shown={shown} />
+          <Says setup={setup} shown={shown} />
           <SoundSwitch checked={soundOn} onChange={setSoundOn} available={tones.available} hint={p("sound_hint")} />
           <Controls setup={setup} onChange={change} onTyping={() => setRunning(false)} />
           <Tiles shown={shown} />

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ParachuteRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -367,13 +368,13 @@ function ParachutePlay({ start, preview = false, paused = false }: { start: Para
           </div>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {p(`play.status.${statusKind(jump, fallen, at)}`, {
               v: formatNumber(at.speed_m_s * KMH, 0, locale),
               load: formatNumber(at.load, 1, locale),
               peak: formatNumber(figures.peak_load, 1, locale),
             })}
-          </p>
+          </StatusLine>
           <ParachuteSliders jump={jump} onChange={change} />
           <ParachuteTiles figures={figures} />
         </div>

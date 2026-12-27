@@ -5,6 +5,7 @@ import type { DoughRequest } from "@/shared/types/experiments";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -101,7 +102,7 @@ function PreviewPlay({ start, paused = false }: { start: Dough } & PreviewMode) 
 }
 
 /** What the dough is doing, in one sentence. */
-function StatusLine({ ends, now }: { ends: DoughLimit; now: DoughState }) {
+function Says({ ends, now }: { ends: DoughLimit; now: DoughState }) {
   const { p, n } = useWords();
   const justTorn = now.phase === "leaking" && now.lost_l < JUST_TORN_L;
   const values = {
@@ -110,11 +111,7 @@ function StatusLine({ ends, now }: { ends: DoughLimit; now: DoughState }) {
     thin: n(now.thin_um, 0),
     lost: n(now.lost_l, 1),
   };
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {p(`status.${justTorn ? "torn" : now.phase}`, values)}
-    </p>
-  );
+  return <StatusLine>{p(`status.${justTorn ? "torn" : now.phase}`, values)}</StatusLine>;
 }
 
 function Controls({ dough, onChange }: { dough: Dough; onChange: (change: Partial<Dough>) => void }) {
@@ -264,7 +261,7 @@ function DoughPlay({ start }: { start: Dough }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine ends={ends} now={now} />
+          <Says ends={ends} now={now} />
           {/* The run stops as soon as the reader is in the field, or the next frame would overwrite what is typed. */}
           <div onFocusCapture={() => setRunning(false)}>
             <SliderField

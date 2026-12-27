@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ParrondoRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -251,9 +252,7 @@ function ParrondoControls({
         hint={p("players_hint")}
         onChange={(v) => onSetup({ ...setup, players: Math.round(clamp(v, PLAYERS.lowest, PLAYERS.highest)) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, setup, shown, play, locale)}
-      </p>
+      <StatusLine>{statusOf(t, setup, shown, play, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "rate", label: p("rate"), value: shown.rate, digits: 4 },

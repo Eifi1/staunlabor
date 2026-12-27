@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BalloonRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BalloonComputed, BalloonModel, BalloonTrick } from "./balloon-sections";
 import { LiftChart, SceneView } from "./balloon-views";
@@ -97,7 +98,7 @@ function Status({ balloon, shown }: { balloon: Balloon; shown: BalloonFigures })
   const locale = useLocale();
   const n = (v: number, digits = 0) => formatNumber(v, digits, locale);
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {t(`experiments.balloon.play.status.${statusKind(balloon, shown)}`, {
         lift: n(shown.lift_kg),
         load: n(shown.load_kg),
@@ -106,7 +107,7 @@ function Status({ balloon, shown }: { balloon: Balloon; shown: BalloonFigures })
         height: n(shown.ceiling_m ?? 0),
         inside: n(balloon.inside_c, 1),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

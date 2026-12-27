@@ -4,6 +4,7 @@ import { useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -226,9 +227,9 @@ function CondensatePlay({ start }: { start: Gas }) {
         </div>
         <div className={SIDE.column}>
           <CondensateSliders gas={gas} shown={shown} onGas={set} />
-          <p className="min-h-16 text-sm font-medium text-primary" role="status">
+          <StatusLine className="min-h-16 text-sm font-medium text-primary">
             {statusOf(p, gas, shown, locale)}
-          </p>
+          </StatusLine>
           <CondensateReadings shown={shown} />
         </div>
       </div>

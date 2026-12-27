@@ -5,6 +5,7 @@ import type { PixelsRequest } from "@/shared/types/experiments";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
@@ -104,9 +105,9 @@ function Column({
   const said = (value: number) => formatNumber(value, 1, locale);
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {p(`status.${line}`, { share: said(100 * result.share), size: said(size ?? 0), waves: String(waves) })}
-      </p>
+      </StatusLine>
       <ToggleGroup
         label={p("way")}
         labelPlacement="above"

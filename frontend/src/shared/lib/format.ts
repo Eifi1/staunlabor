@@ -25,7 +25,7 @@ export function formatSig(value: number, locale: string, significant = 4): strin
   return kitFormatNumber(value, { significant, locale });
 }
 
-/** The spaces that stand in for a digit and for a separator: neither lets a line break. */
+/** The spaces that stand in for a digit or a minus and for a separator: neither lets a line break. */
 const FIGURE_SPACE = "\u2007";
 const NARROW_SPACE = "\u202f";
 
@@ -36,5 +36,5 @@ const NARROW_SPACE = "\u202f";
  */
 export function padNumber(text: string, widest: string): string {
   const missing = widest.slice(0, Math.max(0, widest.length - text.length));
-  return missing.replace(/./gsu, (c) => (/\d/.test(c) ? FIGURE_SPACE : NARROW_SPACE)) + text;
+  return missing.replace(/./gsu, (c) => (/[\d\u2212]/.test(c) ? FIGURE_SPACE : NARROW_SPACE)) + text;
 }

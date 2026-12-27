@@ -5,6 +5,7 @@ import type { EggwhiteRequest } from "@/shared/types/experiments";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -109,18 +110,14 @@ function outcomeOf(bowl: Bowl, shown: FoamFigures): Outcome {
   return shown.lump_cm < STANDS_CM ? "soft" : "stands";
 }
 
-function StatusLine({ bowl, shown }: { bowl: Bowl; shown: FoamFigures }) {
+function Says({ bowl, shown }: { bowl: Bowl; shown: FoamFigures }) {
   const { p, n } = useWords();
   const values = {
     air: n(100 * shown.air_share, 0),
     lump: n(shown.lump_cm, 1),
     volume: n(shown.volume_ml, 0),
   };
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {p(`status.${outcomeOf(bowl, shown)}`, values)}
-    </p>
-  );
+  return <StatusLine>{p(`status.${outcomeOf(bowl, shown)}`, values)}</StatusLine>;
 }
 
 function Tiles({ shown }: { shown: FoamFigures }) {
@@ -220,7 +217,7 @@ function EggwhitePlay({ start }: { start: Bowl }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <StatusLine bowl={bowl} shown={shown} />
+          <Says bowl={bowl} shown={shown} />
           {/* The whisk stops as soon as the reader is in the field, or the next frame would overwrite what is typed. */}
           <div onFocusCapture={() => setRunning(false)}>
             <SliderField

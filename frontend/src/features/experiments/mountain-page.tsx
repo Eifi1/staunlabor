@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { MountainRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -188,9 +189,9 @@ function MountainControls({
           })
         }
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {statusOf((key, o) => t(`experiments.mountain.play.status.${key}`, o), f, parcel, way, locale)}
-      </p>
+      </StatusLine>
       {!f.cloudy && (
         <p className="text-sm text-muted">
           {t("experiments.mountain.play.clear", { z: formatNumber(f.cloud_base_m, 0, locale) })}

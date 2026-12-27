@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BayestestRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BayestestComputed, BayestestModel, BayestestTrick } from "./bayestest-sections";
 import { CrowdKey, CrowdView, CurveView, sorted } from "./bayestest-views";
@@ -280,9 +281,7 @@ function TestCard({ start }: { start: Setup }) {
         </div>
         <div className={SIDE.column}>
           <Sliders setup={setup} onChange={change} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf(t, setup, shown, people, tested, locale)}
-          </p>
+          <StatusLine>{statusOf(t, setup, shown, people, tested, locale)}</StatusLine>
           <Tiles kind={setup.kind} shown={shown} />
         </div>
       </div>

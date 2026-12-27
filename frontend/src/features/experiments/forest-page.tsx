@@ -7,6 +7,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -290,11 +291,7 @@ function ForestStatus({ lit, out, step, fire }: { lit: boolean; out: boolean; st
           steps: fire.steps,
           share,
         });
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {text}
-    </p>
-  );
+  return <StatusLine>{text}</StatusLine>;
 }
 
 /** The forest's density and side. */

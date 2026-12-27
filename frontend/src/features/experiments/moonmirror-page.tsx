@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { MoonmirrorRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -148,9 +149,7 @@ function MoonmirrorControls({
       {row("beam_arcsec", "beam", "″", BEAM_ARCSEC, 0.1, 1)}
       {row("telescope_m", "telescope", "m", TELESCOPE_M, 0.1, 1)}
       {row("distance_km", "distance", "km", DISTANCE_KM, 100, 0)}
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "trip", label: p("trip_tile"), value: f.trip_s, digits: 3, unit: "s" },

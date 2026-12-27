@@ -4,6 +4,7 @@ import { Shuffle } from "lucide-react";
 import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import type { MaxwelldemonRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -92,11 +93,7 @@ export function MaxwelldemonPreview({ paused }: PreviewProps) {
 function Status({ keeper, now }: { keeper: Keeper; now: DemonFigures }) {
   const { t } = useTranslation();
   const kind = keeper === "open" ? "open" : now.astray === 0 ? "sorted" : keeper;
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {t(`experiments.maxwelldemon.play.status.${kind}`, { n: String(now.astray) })}
-    </p>
-  );
+  return <StatusLine>{t(`experiments.maxwelldemon.play.status.${kind}`, { n: String(now.astray) })}</StatusLine>;
 }
 
 function Controls({ play, now, onPlay }: { play: Play; now: DemonFigures; onPlay: (next: Play) => void }) {

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { AntikytheraRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { AntikytheraComputed, AntikytheraModel, AntikytheraTrick } from "./antikythera-sections";
 import { DialView, SarosView, TrainView, WobbleChart } from "./antikythera-views";
@@ -122,7 +123,7 @@ function Status({ setup, shown }: { setup: Setup; shown: MoonFigures }) {
   const anew = shown.saros_over >= 1 && shown.saros_month === 1;
   const said = verdict(shown);
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {said !== "start" &&
         `${s("so_far", {
           years: String(setup.years),
@@ -132,7 +133,7 @@ function Status({ setup, shown }: { setup: Setup; shown: MoonFigures }) {
         })} `}
       {s(said, { hours: n(24 * off), days: n(off) })}
       {anew && ` ${s("anew")}`}
-    </p>
+    </StatusLine>
   );
 }
 

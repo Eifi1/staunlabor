@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { LinkageRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -163,9 +164,7 @@ function LinkageControls({
   return (
     <>
       {/* Not read out while the drive turns: its number runs with it. */}
-      <p className="text-sm font-medium text-primary" role="status" aria-live={running ? "off" : "polite"}>
-        {status}
-      </p>
+      <StatusLine aria-live={running ? "off" : "polite"}>{status}</StatusLine>
       <SliderField
         label={p("turn")}
         unit="°"

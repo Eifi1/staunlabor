@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { StillRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -143,9 +144,7 @@ function StillControls({
         hint={p(`start_hint_${still.pair}`)}
         onChange={(v) => onStill({ ...still, start_pct: clamp(v, POT_PCT.lowest, POT_PCT.highest) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), still, shown, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), still, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "liquid", label: p("liquid_tile"), value: shown.liquid_pct, digits: 1, unit: "%", note: rounded },

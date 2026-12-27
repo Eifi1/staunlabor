@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SmallvillagesRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
@@ -221,11 +222,7 @@ function Status({ scene: { schools, now, chosen }, years }: { scene: Scene; year
       ? s("ends", { best: small(now.ranking.slice(0, PICKED)), worst: small(now.ranking.slice(-PICKED)) })
       : s("equal"),
   ];
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {lines.join(" ")}
-    </p>
-  );
+  return <StatusLine>{lines.join(" ")}</StatusLine>;
 }
 
 /** The league itself: the smallest school, everyone's chance, and how much the schools really differ. */

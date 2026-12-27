@@ -2,9 +2,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
-import { formatNumber, padNumber } from "@/shared/lib/format";
+import { formatNumber } from "@/shared/lib/format";
 import type { StairsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -76,12 +77,28 @@ function statusOf(
   const back = arrivals.filter((a) => a <= clock).length;
   if (back === 1) return s("foot", { t: ms(arrivals[0]) });
   const k = back - 1;
-  // Each number as wide as its widest of this clap, or the line breaks jump as they run (Marcel, 2026-12-27).
   return s("step", {
-    k: padNumber(String(back), steps),
-    t: padNumber(ms(arrivals[k]), ms(shown.last_s)),
+    k: String(back),
+    t: ms(arrivals[k]),
     gap: n(1000 * (arrivals[k] - arrivals[k - 1]), 2),
-    hz: padNumber(n(pitchHz(setup, k - 1), 0), n(Math.max(shown.first_hz, shown.last_hz), 0)),
+    hz: n(pitchHz(setup, k - 1), 0),
+  });
+}
+
+/** A step's answer with the widest numbers of this clap, so that the line breaks stay from the first echo on. */
+function widestOf(
+  t: (key: string, o?: Record<string, string>) => string,
+  shown: StairsFigures,
+  k: number,
+  locale: string,
+) {
+  const n = (v: number, digits: number) => formatNumber(v, digits, locale);
+  const hz = n(Math.max(shown.first_hz, shown.last_hz), 0);
+  return t("experiments.stairs.play.status.step", {
+    k: String(k),
+    t: n(1000 * shown.last_s, 1),
+    gap: n(1000 * shown.mean_gap_s, 2),
+    hz,
   });
 }
 
@@ -141,6 +158,7 @@ function StairsControls({
   shown: StairsFigures;
 }) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const p = (key: string) => t(`experiments.stairs.play.${key}`);
   const slider = (key: keyof Stairs, unit: string, range: { lowest: number; highest: number }, by: number) => ({
     label: p(key),
@@ -165,9 +183,12 @@ function StairsControls({
       <SliderField {...slider("distance_m", "m", DISTANCE_M, 1)} step={0.1} digits={1} marks={[10]} />
       <SliderField {...slider("ear_m", "m", EAR_M, 1)} step={0.01} digits={2} marks={[1.8]} />
       {/* Three lines kept free: the sentences on the way are shorter, and the figures below would jump. */}
-      <p className="min-h-[3lh] text-sm font-medium text-primary tabular-nums" role="status">
+      <StatusLine
+        className="min-h-[3lh] text-sm font-medium text-primary"
+        widest={[widestOf(t, shown, setup.steps, locale)]}
+      >
         {status}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "first", label: p("first"), value: 1000 * shown.first_s, digits: 1, unit: "ms" },

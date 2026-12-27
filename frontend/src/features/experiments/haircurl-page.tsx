@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HaircurlRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -134,14 +135,14 @@ function Readout({ curl, shown }: { curl: Curl; shown: CurlFigures }) {
   const half = shown.half_s === null ? null : timeSpan(shown.half_s, locale);
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {p(`status.${curl.wet ? "wet" : "dry"}`, {
           time: timeSpan(curl.time_s, locale).text,
           air: formatNumber(curl.rh_pct, 0, locale),
           wave: percent(shown.wave),
           perm: percent(shown.perm),
         })}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           {

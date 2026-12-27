@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { OrbitalsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -277,9 +278,7 @@ function OrbitalsControls({
         hint={p("tilt_hint")}
         onChange={(v) => onView({ ...view, tilt: Math.round(clamp(v, 0, 90)) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), state, shown, run.count, view, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), state, shown, run.count, view, locale)}</StatusLine>
       <Figures
         tiles={[
           {

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { AnalemmaRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { AnalemmaComputed, AnalemmaModel, AnalemmaTrick } from "./analemma-sections";
 import { dateText, SkyView, YearChart, yearPath, type Orbit } from "./analemma-views";
@@ -107,17 +108,12 @@ function Status({ day, now, year }: { day: number; now: Moment; year: YearFigure
   const crossing = year.crossing_deg ?? 0;
   const shape = year.shape === "eight" ? (crossing < 0 ? "eight_below" : "eight_above") : year.shape;
   const s = (key: string, values?: Record<string, string>) => t(`experiments.analemma.play.status.${key}`, values);
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {s(today, {
-        date: dateText(day, locale),
-        time: sundialTime(now.ahead_min),
-        min: size(now.ahead_min),
-        deg: size(now.right_deg),
-      })}{" "}
-      {s(shape, { deg: size(crossing) })}
-    </p>
-  );
+  const says = (date: number, ahead: number) => {
+    const values = { date: dateText(date, locale), min: size(ahead), deg: size(now.right_deg) };
+    return `${s(today, { ...values, time: sundialTime(now.ahead_min) })} ${s(shape, { deg: size(crossing) })}`;
+  };
+  // Each month is a sentence of its own: room from its 1st for a day and for minutes of two digits.
+  return <StatusLine widest={[says(day + 9, 10)]}>{says(day, now.ahead_min)}</StatusLine>;
 }
 
 function Sliders({

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber, formatSig } from "@/shared/lib/format";
 import type { DramRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -101,7 +102,7 @@ function Status({ memory, shown, now }: { memory: Memory; shown: DramFigures; no
   const { t } = useTranslation();
   const locale = useLocale();
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {t(`experiments.dram.play.status.${statusKind(memory, shown, now)}`, {
         time: duration(now, locale),
         full: formatNumber(shown.full, 0, locale),
@@ -109,7 +110,7 @@ function Status({ memory, shown, now }: { memory: Memory; shown: DramFigures; no
         weakest: duration(shown.weakest_s, locale),
         interval: duration(memory.interval_s, locale),
       })}
-    </p>
+    </StatusLine>
   );
 }
 

@@ -9,6 +9,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import type { SmallworldRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -197,11 +198,7 @@ function Status({ scene, net }: { scene: Scene; net: Net }) {
     s("mean", { mean: formatNumber(net.mean, 1, locale) }),
     ...(net.apart > 0 ? [s("apart", { pairs: formatNumber(net.apart, 0, locale) })] : []),
   ];
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {lines.join(" ")}
-    </p>
-  );
+  return <StatusLine>{lines.join(" ")}</StatusLine>;
 }
 
 function Controls({

@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { TuningForkRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -235,9 +236,7 @@ function TuningForkControls({
         hint={p("turn_hint")}
         onChange={(v) => onSetup({ ...setup, ear: { ...ear, turn_deg: clamp(v, TURN.lowest, TURN.highest) } })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "fundamental", label: p("fundamental"), value: shown.frequencies_hz[0], digits: 1, unit: "Hz" },

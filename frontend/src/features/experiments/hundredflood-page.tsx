@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HundredfloodRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { useCheckSetting } from "./check-setting";
@@ -179,7 +180,7 @@ function Status({ setup, floods, year }: { setup: Setup; floods: readonly (reado
   const expected = (years: number) => formatNumber(100 * (1 - outlook({ ...setup, years }).never), 1, locale);
   const times = floods.map((found) => found.filter((one) => one <= year).length);
   return (
-    <p className="text-sm font-medium text-primary" role="status">
+    <StatusLine>
       {year === 0
         ? s("before", { years: String(setup.years), expected: expected(setup.years) })
         : s("after", {
@@ -188,7 +189,7 @@ function Status({ setup, floods, year }: { setup: Setup; floods: readonly (reado
             again: String(times.filter((n) => n > 1).length),
             expected: expected(year),
           })}
-    </p>
+    </StatusLine>
   );
 }
 

@@ -8,6 +8,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
+import { StatusLine } from "@/shared/ui/status-line";
 import { WidgetCard } from "@/shared/ui/widget";
 import { passes, rarity } from "./simulate/zip";
 import { SIDE } from "./stage";
@@ -49,7 +50,7 @@ export function AgainCard({ data, back }: { data: readonly number[]; back: numbe
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {a(outcome(sizes), {
               raw: n(sizes[0]),
               once: n(sizes[1]),
@@ -58,7 +59,7 @@ export function AgainCard({ data, back }: { data: readonly number[]; back: numbe
               least: n(least),
               k: n(sizes.indexOf(least, 1)),
             })}
-          </p>
+          </StatusLine>
           <p className="text-sm text-secondary">
             {saved > 0
               ? a("rare", { raw: n(sizes[0]), saved: n(saved), power: raised(Math.floor(rarity(saved))) })

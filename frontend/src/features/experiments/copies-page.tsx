@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CopiesRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -146,13 +147,13 @@ function CopiesControls({
         hint={p("rounds_hint")}
         onChange={(v) => onRounds(Math.round(v))}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {p(`status.${statusKey(n, shown)}`, {
           n: formatNumber(n, 0, locale),
           copies: formatCopies(shown.copies, locale),
           light: formatNumber(Math.ceil(shown.light), 0, locale),
         })}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "growth", label: p("growth_tile"), value: shown.growth, digits: 2, unit: "×" },

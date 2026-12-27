@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SunspotsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -220,9 +221,7 @@ function SunspotsPlay({ start }: { start: Watch }) {
               { value: "stars", label: p("from_stars") },
             ]}
           />
-          <p className="min-h-12 text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine className="min-h-12 text-sm font-medium text-primary">{status}</StatusLine>
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-2xl`}>
           <figure className="space-y-2">

@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HerdimmunityRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -212,11 +213,7 @@ function Status({
     // Enough by the simple formula, and still more than one: only where the unprotected live together.
     if (shown > 100 && setup.clustered > 0 && setup.vaccinated >= threshold(setup.r0)) lines.push(s("gap"));
   }
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {lines.join(" ")}
-    </p>
-  );
+  return <StatusLine>{lines.join(" ")}</StatusLine>;
 }
 
 /** How contagious, how many vaccinated, how the unprotected live, and who meets whom. */

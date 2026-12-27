@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { WorldmapRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -173,9 +174,7 @@ function WorldmapControls({
   const area = p("million_km2");
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(t, setup, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(t, setup, shown, locale)}</StatusLine>
       <SliderField
         label={p("lat")}
         unit="°"

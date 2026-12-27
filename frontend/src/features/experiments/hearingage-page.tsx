@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HearingageRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -112,11 +113,7 @@ function Status({ tone, shown }: { tone: Tone; shown: HearingFigures }) {
     age: n(Math.floor((shown.last_age ?? 0) + 1e-6), 0),
     heard: n(heard, 0),
   };
-  return (
-    <p className="text-sm font-medium text-primary" role="status">
-      {p(`status.${kind}`, values)}
-    </p>
-  );
+  return <StatusLine>{p(`status.${kind}`, values)}</StatusLine>;
 }
 
 function Sliders({ tone, onChange }: { tone: Tone; onChange: (change: Partial<Tone>) => void }) {

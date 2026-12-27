@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { MothRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -188,14 +189,14 @@ function MothControls({
         hint={p("start_hint")}
         onChange={(v) => onPlace({ ...place, start: clamp(v / 100, LEAST_START, MOST_START) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {p(`status.${statusKey(place, year, shown)}`, {
           year: String(year),
           dark: percent(shown.dark),
           pale: percent(1 - shown.dark),
           genes: percent(shown.pale_genes),
         })}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "dark", label: p("dark_tile"), value: 100 * shown.dark, digits: 1, unit: "%" },

@@ -63197,8 +63197,8 @@ Run/Pause, and the two places, in front of the fence and in its line; sliders fo
 (`useClapEcho` in `stairs-sound.ts`, which has no words): a crack of noise and a copy at every arrival, off until switched on. **Nothing is held**: the page asks why, and a button
 sets each place. For reduced motion a clap goes straight to its end. The trick's chart lays the tone over the place along the fence for 1, 3 and 10 m. Five equations, eleven with
 the checks'. No lesson (closed forms). The preview claps every 5.5 s at a fiftieth of real time.
-The status line's running numbers are filled up to the width of their widest (`padNumber`) and three lines are kept free, so neither its
-line breaks nor the figures below move while the echoes come in; `stairs` has the same (Marcel, 2026-12-27).
+The status line's running numbers have the width of their widest from the first echo on (`StatusLine`'s `widest`, `docs/page.md`) and
+three lines are kept free, so neither its line breaks nor the figures below move; `stairs` has the same (Marcel, 2026-12-27).
 
 **Left out, and said:** how loud each echo is (Oppel heard the tone fade; seen along the fence the near pickets hide the far ones, so a real fence answers much more weakly
 there), the pickets' width and rails, ground, wind and temperature, the clap's own sound, how the ear makes a pitch of a few unevenly spaced echoes.

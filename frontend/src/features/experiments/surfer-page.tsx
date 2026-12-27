@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SurferRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -347,9 +348,7 @@ function SurferControls({
       >
         {p("links_back")}
       </Button>
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(p, run.walk, own, chosen, slow, locale)}
-      </p>
+      <StatusLine>{statusOf(p, run.walk, own, chosen, slow, locale)}</StatusLine>
       <SurferFigures walk={run.walk} shown={shown} own={own} chosen={chosen} />
     </>
   );

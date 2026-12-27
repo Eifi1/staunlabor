@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SoapRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -128,9 +129,7 @@ function SoapControls({ bath, onBath, shown }: { bath: Bath; onBath: (next: Bath
         hint={p("tail_hint")}
         onChange={(v) => onBath({ ...bath, tail: Math.round(clamp(v, TAIL.lowest, TAIL.highest)) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf((key, o) => p(`status.${key}`, o), bath, shown, locale)}
-      </p>
+      <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), bath, shown, locale)}</StatusLine>
       <Figures
         tiles={[
           { key: "singles", label: p("singles_tile"), value: shown.singles_mmol, digits: 1, unit: "mmol/L" },

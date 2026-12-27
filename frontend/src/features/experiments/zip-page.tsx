@@ -4,6 +4,7 @@ import { Button, Input, Select, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { ZipRequest } from "@/shared/types/experiments";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, Param, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -366,9 +367,7 @@ function ZipPlay({
           )}
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {statusOf((key, o) => p(`status.${key}`, o), content, built, sizes, locale)}
-          </p>
+          <StatusLine>{statusOf((key, o) => p(`status.${key}`, o), content, built, sizes, locale)}</StatusLine>
           {sizes && <Figures tiles={tilesOf(p, sizes, locale)} />}
         </div>
       </div>

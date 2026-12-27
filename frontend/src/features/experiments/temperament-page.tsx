@@ -6,6 +6,7 @@ import { formatNumber } from "@/shared/lib/format";
 import { useTones } from "@/shared/lib/use-tones";
 import type { TemperamentRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -184,9 +185,7 @@ function TemperamentControls({
         digits={0}
         onChange={(v) => onTuning({ ...tuning, laid: clamp(Math.round(v), 0, NOTES) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "miss", label: p("miss"), value: clean(shown.miss_ct), digits: 1, unit: "ct" },

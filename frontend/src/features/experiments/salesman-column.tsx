@@ -14,6 +14,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { SalesmanRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures } from "@/shared/ui/widget";
 import { A_SECOND } from "./salesman-charts";
 import type { Known } from "./salesman-page";
@@ -111,9 +112,7 @@ export function SalesmanColumn({
           </Button>
         )}
       </div>
-      <p className="text-sm font-medium text-primary" role="status">
-        {statusOf(p, shown, locale)}
-      </p>
+      <StatusLine>{statusOf(p, shown, locale)}</StatusLine>
       <p className="text-sm">
         {p("count", { n: String(pins), all: big(all, locale), time: spell(p, all / A_SECOND, locale) })}
       </p>

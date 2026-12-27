@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { FireflyRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -186,9 +187,9 @@ function FireflyControls({
         hint={p("reach_hint")}
         onChange={(v) => onSwarm({ ...swarm, reach_pct: Math.round(clamp(v, LEAST_REACH_PCT, ALL_PCT)) })}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {statusOf((key, o) => t(`experiments.firefly.play.status.${key}`, o), swarm, run, shown, locale)}
-      </p>
+      </StatusLine>
       <Figures tiles={tilesOf(p, swarm, run, shown)} />
     </>
   );

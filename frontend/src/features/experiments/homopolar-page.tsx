@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HomopolarRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
@@ -221,9 +222,9 @@ function HomopolarControls({
         marks={[CELL_OHM]}
         onChange={set("cell_ohm")}
       />
-      <p className="text-sm font-medium text-primary" role="status">
+      <StatusLine>
         {statusOf((key, o) => t(`experiments.homopolar.play.status.${key}`, o), shown, omega, locale)}
-      </p>
+      </StatusLine>
       <Figures
         tiles={[
           { key: "current", label: p("current_tile"), value: shown.start_current_a, digits: 2, unit: "A" },

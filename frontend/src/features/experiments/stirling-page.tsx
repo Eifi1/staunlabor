@@ -5,6 +5,7 @@ import { Button, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { sameBuild, settingNumber, useCheckSetting, useTakeCheckRequest, type CheckSetting } from "./check-setting";
@@ -199,12 +200,12 @@ function StirlingPlay({
               {t("experiments.stirling.play.caption", { room: formatNumber(engine.room_c, 0, locale) })}
             </figcaption>
           </figure>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {t(`experiments.stirling.play.${motion}`, {
               rpm: formatNumber(Math.abs(rpm(shown.speed_rad_s)), 0, locale),
             })}{" "}
             {t(`experiments.stirling.play.${plate}`)}
-          </p>
+          </StatusLine>
         </div>
         <div className={SIDE.column}>
           <SliderField

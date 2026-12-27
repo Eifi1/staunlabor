@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { CatRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { CatComputed, CatModel, CatTrick } from "./cat-sections";
@@ -252,9 +253,7 @@ function CatControls({
           onChange={(v) => onFall({ ...fall, drop_m: clamp(v / 100, DROP.lowest, DROP.highest) })}
         />
       )}
-      <p className="text-sm font-medium text-primary" role="status">
-        {status}
-      </p>
+      <StatusLine>{status}</StatusLine>
       <Figures
         tiles={[
           { key: "turn", label: p("turn_tile"), value: shown.turn_deg, digits: 1, unit: "°" },

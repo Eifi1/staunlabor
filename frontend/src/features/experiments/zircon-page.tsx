@@ -4,6 +4,7 @@ import { ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -303,9 +304,9 @@ function ZirconPlay({ start }: { start: Setup }) {
             onCrystal={(crystal) => choose(crystal)}
             onSpot={(spot) => choose(looked.crystal, spot)}
           />
-          <p className="min-h-16 text-sm font-medium text-primary" role="status">
+          <StatusLine className="min-h-16 text-sm font-medium text-primary">
             {statusOf(p, looked, shown, locale)}
-          </p>
+          </StatusLine>
         </div>
         <div className={`${SIDE.views} mx-auto w-full max-w-2xl`}>
           <figure className="space-y-2">

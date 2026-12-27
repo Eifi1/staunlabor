@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { IslandsRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -252,9 +253,7 @@ function IslandsPlay({ start, preview = false, paused = false }: { start: Island
           {figure(<TimeView run={run} span={SPANS.find((s) => s >= year) ?? MOST_YEARS} />, "caption_time")}
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <IslandsSliders island={island} onChange={setIsland} />
           <IslandsTiles shown={shown} />
         </div>

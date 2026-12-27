@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { LayerprintRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -118,9 +119,7 @@ function Outcome({ setup, shown }: { setup: Setup; shown: LayerprintFigures }) {
   };
   return (
     <>
-      <p className="text-sm font-medium text-primary" role="status">
-        {t(`experiments.layerprint.play.status.${statusKey(setup, shown)}`, values)}
-      </p>
+      <StatusLine>{t(`experiments.layerprint.play.status.${statusKey(setup, shown)}`, values)}</StatusLine>
       <Figures
         tiles={[
           {

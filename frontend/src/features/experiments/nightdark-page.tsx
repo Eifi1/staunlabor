@@ -6,6 +6,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatSig } from "@/shared/lib/format";
 import type { NightdarkRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard, type Tile } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -315,9 +316,7 @@ function NightdarkPlay({ start, preview = false, paused = false }: { start: Nigh
         </div>
         <div className={SIDE.column}>
           <NightdarkSliders setup={setup} onChange={change} />
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <NightdarkTiles setup={setup} shown={shown} />
         </div>
       </div>

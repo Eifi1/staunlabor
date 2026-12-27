@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { HubbleRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting } from "./check-setting";
@@ -272,9 +273,7 @@ function SkyPlay({ look, moved, onLook }: { look: Look; moved: boolean; onLook: 
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <Sliders look={look} onLook={byHand} />
           <Tiles f={f} />
         </div>
@@ -313,10 +312,10 @@ function OldCard({ line, onLine }: { line: number; onLine: (line: number) => voi
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
+          <StatusLine>
             {t(o(`status.${best ? "best" : side}`), values)}{" "}
             {t(o(years < EARTH_GYR ? "status.young" : "status.old"), values)}
-          </p>
+          </StatusLine>
           <SliderField
             label={t(o("line"))}
             unit="km/s/Mpc"

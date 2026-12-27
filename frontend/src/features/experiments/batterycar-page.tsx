@@ -5,6 +5,7 @@ import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import type { BatterycarRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
+import { StatusLine } from "@/shared/ui/status-line";
 import { Figures, WidgetCard } from "@/shared/ui/widget";
 import { BatterycarComputed, BatterycarModel, BatterycarTrick } from "./batterycar-sections";
 import { boxStops, LanesView, MassChart, massText } from "./batterycar-views";
@@ -257,9 +258,7 @@ function BatterycarPlay({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <p className="text-sm font-medium text-primary" role="status">
-            {status}
-          </p>
+          <StatusLine>{status}</StatusLine>
           <Verdict vehicle={vehicle} shown={shown} />
           <div className="space-y-4">
             <BatterycarSliders setup={setup} onChange={(part) => set({ ...setup, ...part })} />
