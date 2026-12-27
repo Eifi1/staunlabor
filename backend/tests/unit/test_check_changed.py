@@ -59,3 +59,10 @@ def test_the_site_s_own_tests_run_whatever_changed_and_a_shared_file_is_named(sc
     assert plan.shared == [f"{PAGES}exhibit-frame.tsx"]
     assert "src/features/site/site.test.tsx" in plan.vitest
     assert "tests/api" in plan.pytest
+
+
+def test_the_choice_goes_file_by_file_so_that_pytest_collects_each_file_once(script: Any) -> None:
+    plan = script.planned({f"{PAGES}crust-page.tsx", f"{PAGES}adder-page.tsx", f"{PAGES}zebra-page.tsx"})
+    files = [chosen.split("::")[0] for chosen in plan.pytest]
+    turns = [file for i, file in enumerate(files) if i == 0 or files[i - 1] != file]
+    assert len(turns) == len(set(turns))
