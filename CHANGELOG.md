@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.37](https://github.com/Eifi1/staunlabor/compare/v0.1.36...v0.1.37) (2026-12-27)
+
+### Added
+
+* **exhibits:** 400 new exhibits, 1045 in all, and the experiment of the day ([#33](https://github.com/Eifi1/staunlabor/issues/33)) ([fa6fa94](https://github.com/Eifi1/staunlabor/commit/fa6fa9458828fe0908e83138be8d709085903bb4))
+
 ## [0.1.36](https://github.com/Eifi1/staunlabor/compare/v0.1.35...v0.1.36) (2026-12-25)
 
 ### Added
