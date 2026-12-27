@@ -94,6 +94,7 @@ export function AtomclockPage() {
         <>
           <p>{t("experiments.atomclock.at.count")}</p>
           <p>{t("experiments.atomclock.at.fountain")}</p>
+          <p>{t("experiments.atomclock.at.watches")}</p>
           <p>{t("experiments.atomclock.at.you")}</p>
         </>
       }

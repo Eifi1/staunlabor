@@ -33470,7 +33470,9 @@ one flash; 10⁻¹⁵ is a good seven minutes since the Big Bang.
 toss; the fringes over ±5 Hz with a dot for each toss; with the clock in charge a third drawing, the
 mean's error over the tosses against chance. "Ask everywhere" sweeps the window with 101 tosses,
 "+1000 tosses" runs the clock on; where it settles on an outer fringe and asks past the window, an
-arrow in the margin says so. A status line, four figures. **Nothing is held.** "The trick" lays
+arrow in the margin says so. "At the exhibit" explains the two passes by two wristwatches set alike and
+compared later, one lap ahead looking right again; the hint names three places to try, 0, 0.9 and 1.8 Hz
+(Marcel could not judge the page without them, 2026-12-27). A status line, four figures. **Nothing is held.** "The trick" lays
 one flash's curve over two flashes'. Topics atoms and quanta, technique; no lesson. **No route**: the
 defaults carry the start and the seed, the port (`simulate/atomclock.ts`) is held to the engine by
 `simulate/cases/`.
