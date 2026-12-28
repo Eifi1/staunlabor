@@ -104,7 +104,7 @@ describe("which one is Bouba?", () => {
   it("keeps the sounds off until they are switched on", async () => {
     await open();
     expect(screen.getByRole("switch", { name: E.play.sound })).not.toBeChecked();
-    for (const name of Object.values(G.noises)) expect(screen.getByRole("button", { name })).toBeDisabled();
+    for (const name of Object.values<string>(G.noises)) expect(screen.getByRole("button", { name })).toBeDisabled();
   });
 
   it("previews the first word, no controls", async () => {

@@ -30,7 +30,7 @@ function ends(setup: Setup): string {
   const { hits, first_ms, chance_pct } = study(setup);
   if (hits.length === 0) return S.none;
   if (hits.length > 1) return fill(S.several, { hits: String(hits.length) });
-  const names = Object.values(X.colours);
+  const names = Object.values<string>(X.colours);
   return fill(first_ms[hits[0]] > 0 ? S.faster : S.slower, {
     name: names[hits[0]] ?? fill(P.number, { number: String(hits[0] + 1) }),
     ms: english(Math.abs(first_ms[hits[0]]), 1),

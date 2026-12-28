@@ -116,7 +116,7 @@ describe("the steps that turn into music", () => {
     renderWithProviders(<NumbersoundPage />);
     await scene();
     expect(screen.getByRole("switch", { name: E.play.sound })).not.toBeChecked();
-    for (const name of Object.values(P.sounds)) expect(screen.getByRole("button", { name })).toBeDisabled();
+    for (const name of Object.values<string>(P.sounds)) expect(screen.getByRole("button", { name })).toBeDisabled();
   });
 
   it("previews the ladder, no controls", async () => {

@@ -43636,8 +43636,8 @@ describe("the port of the way round the Moon and home (freereturn)", () => {
     for (const { setup, figures, steps, path } of c.rows) {
       const says = JSON.stringify(setup);
       const { flight, ...rest } = freereturn.figures(setup as freereturn.Setup);
-      expect(flight.outcome, says).toBe(figures.flight.outcome);
-      const { path: way, outcome: _, ...ends } = flight;
+      const { path: way, outcome, ...ends } = flight;
+      expect(outcome, says).toBe(figures.flight.outcome);
       for (const [name, value] of Object.entries(ends))
         near(figures.flight[name as keyof typeof ends], value, 1e-3, `${name} ${says}`);
       for (const [name, value] of Object.entries(rest))
