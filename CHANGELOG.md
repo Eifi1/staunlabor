@@ -2,6 +2,12 @@
 
 All notable changes to Staunlabor are documented in this file, generated from the commit messages by commit-and-tag-version at each release.
 
+## [0.1.41](https://github.com/Eifi1/staunlabor/compare/v0.1.40...v0.1.41) (2026-12-28)
+
+### Fixed
+
+* **site:** the reader's theme and a skeleton from the first paint, the dilemma's bound ([#37](https://github.com/Eifi1/staunlabor/issues/37)) ([9efa99f](https://github.com/Eifi1/staunlabor/commit/9efa99fabb91f56e4dce1e8250c9aa05d34c5594))
+
 ## [0.1.40](https://github.com/Eifi1/staunlabor/compare/v0.1.39...v0.1.40) (2026-12-28)
 
 ### Added
