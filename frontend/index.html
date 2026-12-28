@@ -24,8 +24,156 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Staunlabor</title>
+    <!-- Before the first paint: the reader's own theme, and a skeleton of the page until the
+      page itself stands (page-start.ts takes "starting" away). The words the page is sent with
+      (link-pages.ts) are for readers without script; one who has it saw bare German text in the
+      light theme flash by first (Marcel, 2026-12-28), so they are kept out of sight. Should the
+      app not start within eight seconds, they come after all and the skeleton goes. The theme's
+      rule is the kit's applyPersistedTheme, which main.tsx calls too late for this;
+      first-paint.test.ts holds the two to each other. The skeleton's measures are the site's
+      header, sidebar and exhibit page; on the front page its title and its large card. -->
+    <style>
+      #skeleton {
+        display: none;
+      }
+      .starting #root > main[data-sent] {
+        visibility: hidden;
+        animation: sent-words 0s 8s forwards;
+      }
+      .starting #skeleton {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        overflow: hidden;
+        background: var(--bg-page);
+        color: var(--text-primary);
+        animation: skeleton-gone 0s 8s forwards;
+      }
+      #skeleton header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 57px;
+        padding: 0 12px 0 56px;
+        border-bottom: 1px solid var(--border);
+        font-weight: 600;
+      }
+      #skeleton img {
+        width: 24px;
+        height: 24px;
+      }
+      #skeleton aside {
+        display: none;
+      }
+      #skeleton section {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 1208px;
+        margin: 0 auto;
+        padding: 20px 12px;
+      }
+      #skeleton i {
+        display: block;
+        width: 100%;
+        height: 12px;
+        border-radius: 4px;
+        background: var(--bg-active);
+        animation: skeleton-pulse 2s ease-in-out infinite;
+      }
+      #skeleton i.title {
+        width: 70%;
+        height: 24px;
+      }
+      #skeleton i.card {
+        height: 400px;
+        margin-top: 12px;
+        border-radius: 12px;
+      }
+      .front #skeleton section {
+        align-items: center;
+        max-width: 832px;
+      }
+      .front #skeleton i.title {
+        height: 60px;
+      }
+      @media (min-width: 768px) {
+        #skeleton section {
+          padding: 20px 24px;
+        }
+      }
+      @media (min-width: 1024px) {
+        #skeleton header {
+          padding: 0 24px;
+        }
+        #skeleton aside {
+          display: block;
+          float: left;
+          width: 240px;
+          height: 100%;
+          border-right: 1px solid var(--border);
+          background: var(--bg-surface);
+        }
+        .folded #skeleton aside {
+          width: 56px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #skeleton i {
+          animation: none;
+        }
+      }
+      @keyframes sent-words {
+        to {
+          visibility: visible;
+        }
+      }
+      @keyframes skeleton-gone {
+        to {
+          visibility: hidden;
+        }
+      }
+      @keyframes skeleton-pulse {
+        50% {
+          opacity: 0.5;
+        }
+      }
+    </style>
+    <script>
+      (function (root) {
+        root.classList.add("starting");
+        if (location.pathname === "/") root.classList.add("front");
+        var known = { light: true, dark: true, system: true };
+        var theme = "system";
+        try {
+          var state = JSON.parse(localStorage.getItem("staunlabor-theme")).state;
+          theme = known[state.preference] ? state.preference : known[state.mode] ? state.mode : "system";
+        } catch (e) {}
+        if (theme === "system") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        root.classList.toggle("dark", theme === "dark");
+        root.style.colorScheme = theme;
+        try {
+          if (localStorage.getItem("staunlabor.sidebarCollapsed") === "1") root.classList.add("folded");
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
   </head>
   <body>
+    <div id="skeleton" aria-hidden="true">
+      <header><img src="/favicon.svg" alt="" />Staunlabor</header>
+      <aside></aside>
+      <section>
+        <i style="width: 30%"></i>
+        <i class="title"></i>
+        <i></i>
+        <i style="width: 85%"></i>
+        <i class="card"></i>
+        <i style="width: 40%"></i>
+        <i></i>
+        <i class="card"></i>
+      </section>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

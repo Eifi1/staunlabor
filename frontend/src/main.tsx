@@ -11,6 +11,7 @@ import { AccountsProvider } from "@eifi1/ui-kit/accounts";
 import { accounts } from "@/shared/api/accounts";
 import { AppRoutes } from "@/app/routes";
 import { KitProviders } from "@/app/kit-providers";
+import { useEndsSkeleton } from "@/app/page-start";
 import "./app.css";
 
 // Before the first paint, so a dark-mode reader never sees a white flash.
@@ -18,6 +19,7 @@ applyPersistedTheme(STORAGE.theme);
 
 function Root() {
   useApplyTheme();
+  useEndsSkeleton();
   const mode = useTheme((s) => s.mode);
   const labels = useKitLabels();
   const locale = useLocale();

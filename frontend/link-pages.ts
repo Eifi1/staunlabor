@@ -18,7 +18,8 @@
  *   pages' links to every exhibit. Google renders the script and reads the
  *   page as drawn; Bing, the engines that use it, and the AI search tools read
  *   only what is sent. The app replaces the body as it starts
- *   (`createRoot`), so a reader sees these words only while it loads.
+ *   (`createRoot`), and `index.html` keeps them out of sight until then, so
+ *   a reader sees them only without script or when the app does not start.
  * - **The status.** An address that is no page of the site had the shell with
  *   a 200, so a scanner's guesses and mistyped links looked like pages ("soft
  *   404s"). Every page has its file now, so Caddy can answer the rest with 404.
@@ -169,8 +170,9 @@ export function prose(section: unknown): string[] {
 const paragraphs = (texts: readonly string[]) => texts.map((text) => `<p>${escapeHtml(text)}</p>`).join("");
 
 /** The body's frame: the site's measure, so the words a reader may glimpse
- *  while the app loads sit where the page will. */
-const main = (inner: string) => `<main class="mx-auto max-w-3xl space-y-4 px-4 py-8">${inner}</main>`;
+ *  while the app loads sit where the page will. `data-sent` is what `index.html`
+ *  hides them by, for a reader whose browser runs the app. */
+const main = (inner: string) => `<main data-sent class="mx-auto max-w-3xl space-y-4 px-4 py-8">${inner}</main>`;
 
 /** An exhibit as the page has it, in its parts' order (`docs/page.md`): at the
  *  exhibit, the trick, the mathematical background, how it is computed. The

@@ -64,6 +64,13 @@ play's numbers), which the app replaces as it starts. Any other address is `404.
 with a 404 (`deploy/Caddyfile`). Search engines' crawlers read the site in Swiss German
 (`main.tsx`): the addresses are German pages, and a crawler's browser says "en-US".
 
+**Nobody sees those words flash by, since 2026-12-28.** Marcel caught them on his phone:
+bare German text, in the light theme though he had chosen dark, until the app stood. A
+script in `index.html` now sets the reader's theme before the first paint and hides the
+words while the app loads; in their place stands a skeleton of the page (header, sidebar,
+title, cards), which goes when the first page stands, its chunk included (`page-start.ts`). Without script they stand as before, and they come after eight
+seconds should the app not start. `first-paint.test.ts` holds the theme's rule to the kit's.
+
 ## Before 2026-12-14, and what still holds
 
 Every exhibit gets one page in one shape:

@@ -31,7 +31,7 @@ function PowerEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`r_\text{wall} = 1 - \frac{J_1(2ka)}{ka} \;\approx\; \tfrac12\,(ka)^2 \ \text{for}\ ka \ll 1, \qquad k = \frac{2\pi f}{c}`}
+        tex={String.raw`r_\text{wall} = 1 - \frac{J_1(2ka)}{ka} \;\approx\; \tfrac12\,(ka)^2 \quad (ka \ll 1), \qquad k = \frac{2\pi f}{c}`}
         reads={m("wall")}
         symbols={[
           { tex: String.raw`r_\text{wall}`, meaning: s("rwall") },
